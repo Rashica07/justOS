@@ -654,7 +654,11 @@ su DejaVu Sans Mono.
 scheda di rete) e i loro indirizzi IPv4 (`system/kernel/src/linux/netlink.rs`).
 Li usano `getifaddrs` e `if_nameindex` della glibc, e attraverso loro
 `nsiproxy` di Wine (GetAdaptersAddresses, NetworkInterface di .NET): prima
-`if_nameindex` dava NULL e Wine ci leggeva dentro a ogni avvio.
+`if_nameindex` dava NULL e Wine ci leggeva dentro a ogni avvio. Per le
+rotte `nsiproxy` legge `/proc/net/route` (e `ipv6_route`, `arp`), che il
+kernel scrive dalle stesse interfacce: senza, GetAdaptersAddresses con i
+gateway rispondeva ERROR_NOT_SUPPORTED, e Steam e Chromium non trovavano
+nessuna scheda di rete.
 
 **Programmi a 32 bit.** Wine li esegue nel suo modo "nuovo WoW64": il
 caricatore resta a 64 bit e passa al codice a 32 bit cambiando segmento,
@@ -708,8 +712,12 @@ compaiono più sullo schermo.
 
 **Steam.** L'installatore ufficiale (a 32 bit, `SteamSetup.exe /S`) si
 installa da solo; Steam si aggiorna dalla rete, si riavvia e avvia la sua
-interfaccia (`steamwebhelper`, anche lei Chromium), che però si chiude e
-riparte senza mostrare la finestra principale.
+interfaccia (`steamwebhelper`, anche lei Chromium, in CEF). Il suo processo
+GPU si fermava tre volte e Steam chiudeva l'interfaccia: ora la patch
+`ntdll-chromium-nogpu.patch` riconosce anche i programmi CEF (`libcef.dll`
+accanto all'eseguibile) e l'interfaccia resta su; la finestra principale
+non si vede ancora (`scripts/gui/steam.steps` raccoglie i giornali di
+Steam).
 
 ## Programmi Java e app Android
 
