@@ -1,6 +1,7 @@
 # Steam updates itself and starts steamwebhelper (Chromium), which closed
 # and started again without showing the main window (winapps2): its logs
-# after a first start (it updates itself) and a second one.
+# after a first start (it updates itself twice), then started with
+# -no-cef-sandbox.
 #
 # download steam.exe https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe
 serial export WAYLAND_DISPLAY=
@@ -16,30 +17,34 @@ serial export M=inst
 serial ./wine64 cmd /v:on /c "start /wait Z:\home\steam.exe /S & echo !M!-steam=!errorlevel!"
 until 600 inst-steam=
 serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" &
-wait 420
+wait 480
 shot steam-plain
-wait 120
-shot steam-plain2
 serial ps
 wait 5
 serial ./wine64 taskkill /f /t /im steam.exe
-wait 20
-serial ./wine64 cmd /c dir "C:\Program Files (x86)\Steam\logs"
-wait 10
-serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\bootstrap_log.txt"
-wait 10
-serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\webhelper.txt" "C:\Program Files (x86)\Steam\logs\cef_log.txt"
+wait 30
+serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\connection_log.txt"
 wait 15
 serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\console_log.txt"
 wait 15
-serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" &
-wait 120
-shot steam-again
-wait 120
-shot steam-again2
 serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\webhelper.txt"
 wait 15
+serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\cef_log.txt"
+wait 15
+serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\steamui_html.txt"
+wait 15
+serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\service_log.txt"
+wait 15
+serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" -no-cef-sandbox &
+wait 180
+shot steam-nosandbox
+wait 120
+shot steam-nosandbox2
 serial ./wine64 taskkill /f /t /im steam.exe
-wait 10
+wait 30
+serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\connection_log.txt"
+wait 15
+serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\webhelper.txt"
+wait 15
 serial shutdown
 wait 20
