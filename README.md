@@ -86,7 +86,7 @@ notification, the music player or a ringing alarm. Everything is drawn with
 <td width="33%" valign="top">
 
 **🧩 Runs real software**<br>
-Firefox, GTK 3 and Debian `.deb` packages; Windows programs through Wine; Android apps (early); and [justScript](https://github.com/justapps-it/justScript) apps with no compile step.
+Firefox, GTK 3 and Debian `.deb` packages; Windows programs through Wine; Android apps; and [justScript](https://github.com/justapps-it/justScript) apps with no compile step.
 
 </td>
 <td width="33%" valign="top">
@@ -293,7 +293,7 @@ name, date and time, privacy, wallpaper.
 | **Firefox** | Firefox ESR is the default browser. It presents itself to websites as Firefox for Windows, so they offer Windows downloads, and those run. |
 | **Windows** | Double-clicking an `.exe`, `.msi` or `.bat` starts it with Wine 10, 64-bit and 32-bit, in justOS windows and with sound. OpenGL, Direct3D 9–12 and Vulkan are rendered by the CPU; .NET runs with Wine Mono and HTML with Wine Gecko. |
 | **justScript** | [justScript](https://github.com/justapps-it/justScript) programs (`.as`) start with a double click or from the Terminal, with no compile step. A program with a view gets a just UI window, menus and the theme; with a sidebar it looks like a system app. It can use HTTP and HTTPS once it has the network permission. |
-| **Android** | *App Android* in the Store installs the Android Translation Layer; an `.apk` then opens in a window. Without it, simple apps (screens from XML layouts, strings and colours from their resources) run in justOS's own Dalvik interpreter. Early: many apps don't run yet. |
+| **Android** | *App Android* in the Store installs the Android Translation Layer; an `.apk` then opens in a window. Without it, simple apps (screens from XML layouts, strings and colours from their resources) run in justOS's own Dalvik interpreter. Tested: F-Droid, NewPipe, KeePassDX, VLC, Thunderbird, Catima, Fossify's apps and Organic Maps (its world map drawn with OpenGL ES, with zoom, pan and menus). Not yet: the camera and Google Play services. |
 | **Store** | Games, justScript apps, and programs installed from Debian with one click: LibreOffice, GIMP, Inkscape, Thunderbird, Gnumeric, Xournal++, FileZilla, Remmina and more, plus Blender from blender.org and command-line tools such as ripgrep, fd and bat. Filter by origin, install from the keyboard. |
 | **Phone** | **Link** (JustOS Connect): the Android app pairs with a six-digit code and then sends and receives files, shows and controls the computer's screen, works as a trackpad and keyboard, and brings notifications, battery and clipboard to the desktop. Encrypted, on the home network. |
 | **Writing programs** | Native programs in Rust talk to the kernel through `justdk` and open windows with `justui` (menus, theme, events). See [docs/programmi.md](docs/programmi.md). |
@@ -365,7 +365,7 @@ An honest account of what works and what doesn't yet.
 | USB webcams | 🔵 In progress | The UVC driver (YUY2, NV12, MJPEG) and xHCI isochronous transfers are written; QEMU has no webcam to test them with. |
 | Multiple monitors | 🟡 Partly | With virtio-gpu at the same resolution; one monitor on real graphics cards. |
 | Wi-Fi | 🔵 In progress | WPA2/WPA3 tested with a simulated access point; Intel and Realtek drivers not yet tried on a real card. |
-| Android apps | 🔵 In progress | Through the Android Translation Layer; a Dalvik interpreter for simple apps, XML layouts and resources included. |
+| Android apps | 🔵 In progress | Through the Android Translation Layer: many open-source apps work, OpenGL ES ones (Organic Maps) included; no camera or Google Play services yet. A Dalvik interpreter for simple apps. |
 | Graphics acceleration | ⚪ Not yet | The desktop and 3D are rendered by the CPU. |
 | macOS apps | ⚪ No | `.pkg` files open, Mach-O programs don't run. |
 
