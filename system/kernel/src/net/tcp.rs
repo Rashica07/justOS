@@ -655,6 +655,8 @@ fn segment(tab: &mut Table, id: u32, src: Ip, s: &Seg<'_>, out: &mut Vec<Out>) -
             }
             if s.flags & RST != 0 {
                 if s.flags & ACK != 0 {
+                    let (ip, port) = c.remote;
+                    crate::debug!("tcp", "connect to {}.{}.{}.{}:{} refused", ip.0[0], ip.0[1], ip.0[2], ip.0[3], port);
                     c.error = Some("connection refused");
                     c.state = State::Closed;
                     c.rtx_at = None;
