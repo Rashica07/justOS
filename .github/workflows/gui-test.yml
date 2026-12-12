@@ -101,6 +101,9 @@ jobs:
             case "$src" in
               gh:*) spec=${src#gh:}; repo=${spec%%:*}
                     url=$(gh api "repos/$repo/releases?per_page=10" --jq '.[] | select(.prerelease | not) | .assets[].browser_download_url' | grep -E "/${spec#*:}\$" | head -1)
+                    # Projects with many nightly builds (Brave) push the stable
+                    # release out of the first page: ask for the latest one.
+                    [ -n "$url" ] || url=$(gh api "repos/$repo/releases/latest" --jq '.assets[].browser_download_url' | grep -E "/${spec#*:}\$" | head -1)
                     [ -n "$url" ] || gh api "repos/$repo/releases/latest" --jq '"  assets of " + .tag_name + ": " + ([.assets[].name] | join(" "))'
                     [ -n "$url" ] && curl -fsSL --retry 3 -o "build/dl/$name" "$url" ;;
               *) curl -fsSL --retry 3 -o "build/dl/$name" "$src" ;;

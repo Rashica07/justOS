@@ -1,0 +1,58 @@
+# What winapps8 left open: Krita's crash (with winedbg's backtrace: the
+# image turns winedbg off, the test turns it back on), Node.js's MSI that
+# fails with 1603 on its .url shortcut (its verbose log), Discord whose
+# updater fails (its logs) and Brave (not downloaded in winapps8).
+#
+# download krita.exe https://download.kde.org/stable/krita/5.2.9/krita-x64-5.2.9-setup.exe
+# download node.msi https://nodejs.org/dist/v22.12.0/node-v22.12.0-x64.msi
+# download discord.exe https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64
+# download brave.exe gh:brave/brave-browser:BraveBrowserStandaloneSetup\.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 reg add "HKCU\Software\Wine\DllOverrides" /v winedbg.exe /d builtin /f
+wait 20
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\node.msi /qn /l*v C:\node.log & echo !M!-node=!errorlevel!" &
+until 900 inst-node=
+wait 10
+serial ./wine64 cmd /c findstr /i /c:"Return value 3" /c:"error" /c:"WixCreateInternetShortcuts" /c:"WixSchedInternetShortcuts" /c:"shortcut" C:\node.log
+wait 40
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\krita.exe /S & echo !M!-krita=!errorlevel!" &
+until 900 inst-krita=
+serial ./wine64 "C:\Program Files\Krita (x64)\bin\krita.exe" &
+wait 200
+shot krita
+serial ./wine64 taskkill /f /im krita.exe
+wait 15
+serial ./wine64 taskkill /f /im winedbg.exe
+wait 15
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\brave.exe --system-level --do-not-launch-chrome & echo !M!-brave=!errorlevel!" &
+until 900 inst-brave=
+serial ./wine64 cmd /c "for /r "C:\Program Files\BraveSoftware" %f in (brave.exe) do if exist "%f" start "" "%f" --no-first-run about:version"
+wait 150
+shot brave
+serial ./wine64 taskkill /f /t /im brave.exe
+wait 15
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\discord.exe --silent & echo !M!-discord=!errorlevel!" &
+until 900 inst-discord=
+shot discord-setup
+serial ./wine64 taskkill /f /t /im discord.exe
+wait 15
+serial ./wine64 "C:\users\root\AppData\Local\Discord\Update.exe" --processStart Discord.exe
+wait 150
+shot discord
+serial ./wine64 taskkill /f /t /im Discord.exe
+wait 15
+serial ./wine64 cmd /c dir /s /b C:\users\root\AppData\Local\SquirrelTemp C:\users\root\AppData\Local\Discord C:\users\root\AppData\Roaming\discord
+wait 30
+serial ./wine64 cmd /c "for %d in (C:\users\root\AppData\Local\SquirrelTemp C:\users\root\AppData\Local\Discord C:\users\root\AppData\Roaming\discord C:\users\root\AppData\Roaming\discord\logs) do for %f in (%d\*.log %d\*.txt) do (echo == %f & type "%f")"
+wait 60
+serial shutdown
+wait 30
