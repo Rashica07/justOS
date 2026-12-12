@@ -517,6 +517,11 @@ fn virtual_file(text: &str) -> Option<Kind> {
             let bytes = real.filter(|b| b.starts_with(b"TZif")).unwrap_or_else(|| tzif(&crate::time::tz_rule()));
             Some(Kind::Virtual { data: bytes, pos: IrqLock::new(0), sink: None })
         }
+        // The network as /proc/net shows it: the IPv4 routes, no IPv6 route
+        // and an empty neighbour table (Wine's nsiproxy reads all three).
+        "/proc/net/route" => data(super::netlink::proc_route()),
+        "/proc/net/ipv6_route" => data(String::new()),
+        "/proc/net/arp" => data(String::from("IP address       HW type     Flags       HW address            Mask     Device\n")),
         "/proc/mounts" | "/etc/mtab" => proc_file(task::current_pid(), "mounts").and_then(data),
         // What uname says (LibreOffice looks here to see that /proc is there).
         "/proc/version" => data(String::from("Linux version 6.1.0-justos (justOS) #1 SMP justOS\n")),

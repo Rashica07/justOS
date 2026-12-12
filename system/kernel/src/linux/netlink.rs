@@ -205,6 +205,31 @@ fn interfaces() -> Vec<(u32, String, Option<[u8; 6]>, Option<crate::net::Config>
     v
 }
 
+/// /proc/net/route, as Linux writes it: each configured card's subnet and
+/// its default route through the gateway, the addresses as the hexadecimal
+/// of their bytes read in the machine's order. Wine's nsiproxy reads it for
+/// the IPv4 routes (GetAdaptersAddresses with gateways, GetIpForwardTable),
+/// and without it GetAdaptersAddresses failed with ERROR_NOT_SUPPORTED:
+/// Steam and Chromium found no network adapter.
+pub fn proc_route() -> String {
+    const RTF_UP: u32 = 1;
+    const RTF_GATEWAY: u32 = 2;
+    let hex = |b: [u8; 4]| alloc::format!("{:08X}", u32::from_le_bytes(b));
+    let mut text = String::from("Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT\n");
+    let mut line = |name: &str, dst: [u8; 4], gw: [u8; 4], flags: u32, mask: [u8; 4]| {
+        text.push_str(&alloc::format!("{name}\t{}\t{}\t{flags:04X}\t0\t0\t100\t{}\t0\t0\t0\n", hex(dst), hex(gw), hex(mask)));
+    };
+    for (_, name, mac, config) in interfaces() {
+        let (Some(_), Some(c)) = (mac, config) else { continue };
+        if c.gateway.0 != [0; 4] {
+            line(&name, [0; 4], c.gateway.0, RTF_UP | RTF_GATEWAY, [0; 4]);
+        }
+        let net = (u32::from_be_bytes(c.ip.0) & u32::from_be_bytes(c.mask.0)).to_be_bytes();
+        line(&name, net, [0; 4], RTF_UP, c.mask.0);
+    }
+    text
+}
+
 fn links(out: &mut Vec<u8>, seq: u32, port: u32) {
     const IFF_UP: u32 = 1;
     const IFF_BROADCAST: u32 = 2;
