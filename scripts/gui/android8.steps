@@ -1,5 +1,5 @@
 # Organic Maps downloads its world map and shows it; buttons take their
-# enabled and pressed colors; closing its dialog and zooming in. File Manager and Catima as a check.
+# enabled and pressed colors; closing its dialog, zooming, panning and opening its menu. File Manager and Catima as a check.
 #
 # download maps.apk gh:organicmaps/organicmaps:[^/]*\.apk
 # download files.apk gh:FossifyOrg/File-Manager:[^/]*\.apk
@@ -24,6 +24,14 @@ wait 3
 click 1246 342
 wait 20
 shot maps-zoom
+drag 800 360 1000 460
+wait 15
+shot maps-pan
+click 908 648
+wait 10
+shot maps-menu
+key esc
+wait 5
 key alt-f4
 wait 10
 serial sys:/home/files.apk &
