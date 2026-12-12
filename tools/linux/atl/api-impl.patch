@@ -3830,7 +3830,7 @@ index 2e9bb82..4e73b28 100644
  
  	public void setSurfaceTextureListener(SurfaceTextureListener surfaceTextureListener) {
 diff --git a/src/api-impl/android/view/View.java b/src/api-impl/android/view/View.java
-index ab26061..457ece4 100644
+index ab26061..903ebe3 100644
 --- a/src/api-impl/android/view/View.java
 +++ b/src/api-impl/android/view/View.java
 @@ -26,6 +26,7 @@ import android.os.Bundle;
@@ -3841,7 +3841,15 @@ index ab26061..457ece4 100644
  import android.os.Parcelable;
  import android.os.SystemClock;
  import android.os.Vibrator;
-@@ -1125,11 +1126,36 @@ public class View implements Drawable.Callback {
+@@ -1035,6 +1036,7 @@ public class View implements Drawable.Callback {
+ 		this.context = context;
+ 
+ 		widget = native_constructor(context, attrs);
++		installTouchPassthrough();
+ 
+ 		TypedArray a = context.obtainStyledAttributes(attrs, com.android.internal.R.styleable.View, defStyle, defStyleRes);
+ 		this.id = a.getResourceId(com.android.internal.R.styleable.View_id, View.NO_ID);
+@@ -1125,11 +1127,36 @@ public class View implements Drawable.Callback {
  	}
  
  	protected int[] onCreateDrawableState(int extraSpace) {
@@ -3881,7 +3889,7 @@ index ab26061..457ece4 100644
  	}
  
  	public View findViewById(int id) {
-@@ -1149,8 +1175,11 @@ public class View implements Drawable.Callback {
+@@ -1149,8 +1176,11 @@ public class View implements Drawable.Callback {
  			native_drawChildren(widget, ((GskCanvas)canvas).snapshot);
  	}
  	public void draw(Canvas canvas) {
@@ -3894,7 +3902,68 @@ index ab26061..457ece4 100644
  		onDraw(canvas);
  		// HACK: catch non critical exceptions happening in some composeUI apps
  		try {
-@@ -1334,12 +1363,18 @@ public class View implements Drawable.Callback {
+@@ -1213,6 +1243,60 @@ public class View implements Drawable.Callback {
+ 
+ 	private OnTouchListener on_touch_listener = null;
+ 
++	/* GTK sends a touch only to the topmost widget under the pointer and
++	 * its ancestors, while Android lets a touch that no view consumes
++	 * fall through to the views below. Apps often stack a full-window
++	 * layout (a bottom sheet's CoordinatorLayout, a FrameLayout of
++	 * overlays) over the rest of the UI, so with GTK's rule every touch
++	 * ended in that empty layout. libatl_extra.so makes ATL's widgets ask
++	 * touchPassthrough() when GTK picks one: a layout that cannot consume
++	 * touches itself then lets the pick go on to the widgets below, while
++	 * its children stay pickable. */
++	private static boolean touch_passthrough_installed;
++	private static native boolean nativeInstallTouchPassthrough();
++	private static void installTouchPassthrough() {
++		if (touch_passthrough_installed)
++			return;
++		try {
++			System.loadLibrary("atl_extra");
++			/* false until GTK's WrapperWidget type exists: try again */
++			touch_passthrough_installed = nativeInstallTouchPassthrough();
++		} catch (Throwable e) {
++			touch_passthrough_installed = true;
++			System.err.println("View: no touch passthrough: " + e);
++		}
++	}
++	private static final java.util.HashMap<Class, Boolean> touch_passthrough_classes = new java.util.HashMap<>();
++	private static boolean overrides(Class c, String name, Class... params) {
++		try {
++			Class d = c.getMethod(name, params).getDeclaringClass();
++			return d != View.class && d != ViewGroup.class;
++		} catch (Throwable e) {
++			return true;
++		}
++	}
++	private static boolean isCoordinatorLayout(Class c) {
++		for (; c != null; c = c.getSuperclass())
++			if (c.getName().equals("androidx.coordinatorlayout.widget.CoordinatorLayout"))
++				return true;
++		return false;
++	}
++	/* Called from native code: whether a touch on this view's own area
++	 * (not on one of its children) should go to the views below it. */
++	public boolean touchPassthrough() {
++		if (!(this instanceof ViewGroup) || on_touch_listener != null || on_click_listener != null || on_long_click_listener != null)
++			return false;
++		Class c = getClass();
++		Boolean pass = touch_passthrough_classes.get(c);
++		if (pass == null) {
++			/* A CoordinatorLayout handles touches through its children's
++			 * behaviors, which work on the children's own areas. */
++			pass = isCoordinatorLayout(c) || !(overrides(c, "onTouchEvent", MotionEvent.class) || overrides(c, "dispatchTouchEvent", MotionEvent.class));
++			touch_passthrough_classes.put(c, pass);
++		}
++		return pass;
++	}
++
+ 	public boolean onTouchEventInternal(MotionEvent event, boolean handle_gestures) {
+ 		boolean handled = false;
+ 		if (on_touch_listener != null)
+@@ -1334,12 +1418,18 @@ public class View implements Drawable.Callback {
  		Slog.w(TAG, "calling setPressed on " + this + " with value: " + pressed);
  		if (this.pressed != pressed) {
  			this.pressed = pressed;
@@ -3916,7 +3985,7 @@ index ab26061..457ece4 100644
  
  	public native Window native_get_window(long widget);
  	public ViewTreeObserver getViewTreeObserver() {
-@@ -1349,7 +1384,10 @@ public class View implements Drawable.Callback {
+@@ -1349,7 +1439,10 @@ public class View implements Drawable.Callback {
  				window.view_tree_observer = new ViewTreeObserver(window);
  			return window.view_tree_observer;
  		} else {
@@ -3928,7 +3997,7 @@ index ab26061..457ece4 100644
  			return floating_observer;
  		}
  	}
-@@ -1530,6 +1568,7 @@ public class View implements Drawable.Callback {
+@@ -1530,6 +1623,7 @@ public class View implements Drawable.Callback {
  	}
  
  	public void refreshDrawableState() {
@@ -3936,7 +4005,7 @@ index ab26061..457ece4 100644
  	}
  
  	public void setDescendantFocusability(int value) {}
-@@ -1538,6 +1577,14 @@ public class View implements Drawable.Callback {
+@@ -1538,6 +1632,14 @@ public class View implements Drawable.Callback {
  
  	public static class AccessibilityDelegate {
  		public void sendAccessibilityEvent(View view, int eventType) {}
@@ -3951,7 +4020,7 @@ index ab26061..457ece4 100644
  	}
  
  	public Drawable getBackground() {
-@@ -1547,8 +1594,11 @@ public class View implements Drawable.Callback {
+@@ -1547,8 +1649,11 @@ public class View implements Drawable.Callback {
  	public void setClickable(boolean clickable) {}
  
  	public void setEnabled(boolean enabled) {
@@ -3963,7 +4032,7 @@ index ab26061..457ece4 100644
  	}
  
  	public CharSequence getContentDescription() {
-@@ -1729,6 +1779,8 @@ public class View implements Drawable.Callback {
+@@ -1729,6 +1834,8 @@ public class View implements Drawable.Callback {
  			backgroundDrawable.setCallback(this);
  			if (backgroundTint != 0)
  				backgroundDrawable.setTint(backgroundTint);
@@ -3972,7 +4041,7 @@ index ab26061..457ece4 100644
  		}
  		native_setBackgroundDrawable(widget, backgroundDrawable != null ? backgroundDrawable.paintable : 0);
  	}
-@@ -1821,7 +1873,7 @@ public class View implements Drawable.Callback {
+@@ -1821,7 +1928,7 @@ public class View implements Drawable.Callback {
  			on_layout_change_listeners.remove(listener);
  	}
  
@@ -3981,7 +4050,7 @@ index ab26061..457ece4 100644
  
  	public void sendAccessibilityEvent(int eventType) {}
  
-@@ -1832,9 +1884,14 @@ public class View implements Drawable.Callback {
+@@ -1832,9 +1939,14 @@ public class View implements Drawable.Callback {
  		this.minWidth = minWidth;
  	}
  
@@ -3998,7 +4067,7 @@ index ab26061..457ece4 100644
  
  	public int getVisibility() { return visibility; }
  
-@@ -1851,12 +1908,7 @@ public class View implements Drawable.Callback {
+@@ -1851,12 +1963,7 @@ public class View implements Drawable.Callback {
  	}
  
  	public final int[] getDrawableState() {
@@ -4012,7 +4081,7 @@ index ab26061..457ece4 100644
  	}
  
  	public float getRotation() { return 0.f; }
-@@ -1962,6 +2014,17 @@ public class View implements Drawable.Callback {
+@@ -1962,6 +2069,17 @@ public class View implements Drawable.Callback {
  	}
  
  	public static class BaseSavedState extends AbsSavedState {

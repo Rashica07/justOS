@@ -62,3 +62,56 @@ JNIEXPORT void JNICALL Java_android_widget_TextView_native_1setGravity(JNIEnv *e
 	gtk_label_set_justify(label, justify);
 	gtk_widget_set_hexpand(GTK_WIDGET(label), TRUE);
 }
+
+/* Touch passthrough (see View.touchPassthrough() in the api-impl patch).
+ * GTK picks the widget for a touch by asking each widget's children
+ * first, topmost first, then the widget's own contains(). ATL's
+ * WrapperWidget (one per View) keeps GtkWidget's contains(); here it
+ * also asks the View, so an empty layout stacked over other views lets
+ * the pick go on below it, as Android does. The start of ATL's
+ * WrapperWidget struct, up to the View it wraps: */
+struct atl_wrapper {
+	GtkWidget parent_instance;
+	GtkWidget *child;
+	GtkWidget *background;
+	JavaVM *jvm;
+	jobject jobj;
+};
+
+static gboolean (*wrapper_contains)(GtkWidget *, double, double);
+static jmethodID touch_passthrough;
+
+static gboolean passthrough_contains(GtkWidget *widget, double x, double y)
+{
+	struct atl_wrapper *wrapper = (struct atl_wrapper *)widget;
+	JNIEnv *env = NULL;
+
+	if (!wrapper_contains(widget, x, y))
+		return FALSE;
+	if (!wrapper->jvm || !wrapper->jobj || (*wrapper->jvm)->GetEnv(wrapper->jvm, (void **)&env, JNI_VERSION_1_6) != JNI_OK || !env)
+		return TRUE;
+	jboolean pass = (*env)->CallBooleanMethod(env, wrapper->jobj, touch_passthrough);
+	if ((*env)->ExceptionCheck(env)) {
+		(*env)->ExceptionClear(env);
+		return TRUE;
+	}
+	return !pass;
+}
+
+JNIEXPORT jboolean JNICALL Java_android_view_View_nativeInstallTouchPassthrough(JNIEnv *env, jclass class)
+{
+	GType type = g_type_from_name("WrapperWidget");
+	if (!type || !g_type_is_a(type, GTK_TYPE_WIDGET))
+		return JNI_FALSE;
+	touch_passthrough = (*env)->GetMethodID(env, class, "touchPassthrough", "()Z");
+	if (!touch_passthrough) {
+		(*env)->ExceptionClear(env);
+		return JNI_FALSE;
+	}
+	GtkWidgetClass *klass = GTK_WIDGET_CLASS(g_type_class_ref(type));
+	if (klass->contains != passthrough_contains) {
+		wrapper_contains = klass->contains;
+		klass->contains = passthrough_contains;
+	}
+	return JNI_TRUE;
+}
