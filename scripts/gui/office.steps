@@ -1,0 +1,45 @@
+# Microsoft 365 with Microsoft's own online installer (Click-to-Run), as
+# installed by hand for Word and Excel: then PowerPoint, Word and Excel each
+# open in their window (not signed in: Office asks to activate).
+#
+# download office.exe https://c2rsetup.officeapps.live.com/c2r/download.aspx?ProductreleaseID=O365ProPlusRetail&platform=x64&language=it-it&version=O16GA
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial ./wine64 Z:\home\office.exe &
+wait 300
+shot office-setup
+serial ./sh -c "n=0; while [ ! -f '/home/.wine/drive_c/Program Files/Microsoft Office/root/Office16/POWERPNT.EXE' ] && [ $n -lt 200 ]; do sleep 15; n=$((n+1)); done; ls '/home/.wine/drive_c/Program Files/Microsoft Office/root/Office16/' | grep -i -c . ; echo office-files-$(echo ready)"
+until 3300 office-files-ready
+shot office-installing
+wait 300
+shot office-installed
+serial ./wine64 taskkill /f /t /im OfficeClickToRun.exe
+wait 20
+serial ./wine64 taskkill /f /t /im office.exe
+wait 20
+serial ./wine64 "C:\Program Files\Microsoft Office\root\Office16\POWERPNT.EXE" &
+wait 240
+shot powerpoint
+wait 60
+shot powerpoint2
+serial ./wine64 taskkill /f /t /im POWERPNT.EXE
+wait 20
+serial ./wine64 "C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE" &
+wait 180
+shot word
+serial ./wine64 taskkill /f /t /im WINWORD.EXE
+wait 20
+serial ./wine64 "C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE" &
+wait 180
+shot excel
+serial ./wine64 taskkill /f /t /im EXCEL.EXE
+wait 20
+serial shutdown
+wait 20
