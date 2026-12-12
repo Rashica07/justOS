@@ -233,9 +233,17 @@ pub fn sys_connect(fd: i32, addr: u64, len: u64) -> i64 {
     let s = sock(&d);
     let (ip, port) = match read_addr(addr, len) {
         Ok(a) => a,
-        Err(e) => return e,
+        Err(e) => {
+            // An IPv6 address off the IPv4 network, said in the log: which
+            // program tried where, when a program finds no way through.
+            if let Ok(b) = user_bytes(addr, 24.min(len)) {
+                crate::debug!("socket", "connect to an unreachable address {:02x?}", &b[..]);
+            }
+            return e;
+        }
     };
     if s.isolated {
+        crate::debug!("socket", "connect to {}.{}.{}.{}:{port} from an isolated network", ip.0[0], ip.0[1], ip.0[2], ip.0[3]);
         return -err::ENETUNREACH;
     }
     if !s.stream {
@@ -282,7 +290,10 @@ pub fn sys_connect(fd: i32, addr: u64, len: u64) -> i64 {
                     *s.state.lock() = State::Connecting(c);
                     c
                 }
-                Err(e) => return tcp_err(e),
+                Err(e) => {
+                    crate::debug!("socket", "connect to {}.{}.{}.{}:{port} failed: {e}", ip.0[0], ip.0[1], ip.0[2], ip.0[3]);
+                    return tcp_err(e);
+                }
             }
         }
     };
