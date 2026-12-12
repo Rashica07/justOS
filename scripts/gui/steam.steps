@@ -1,0 +1,44 @@
+# Steam updates itself and starts steamwebhelper (Chromium), which closed
+# and started again without showing the main window (winapps2): its logs
+# after a plain start, then Steam with the switches that keep its
+# Chromium in one process and off the GPU.
+#
+# download steam.exe https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\steam.exe /S & echo !M!-steam=!errorlevel!"
+until 600 inst-steam=
+serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" &
+wait 300
+shot steam-plain
+serial ps
+wait 5
+serial ./wine64 taskkill /f /t /im steam.exe
+wait 20
+serial ./wine64 cmd /c dir "C:\Program Files (x86)\Steam\logs"
+wait 10
+serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\bootstrap_log.txt"
+wait 10
+serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\webhelper.txt" "C:\Program Files (x86)\Steam\logs\cef_log.txt"
+wait 15
+serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\console_log.txt"
+wait 15
+serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" -no-cef-sandbox -cef-disable-gpu -cef-disable-gpu-compositing -cef-in-process-gpu -cef-single-process &
+wait 240
+shot steam-flags
+serial ps
+wait 5
+serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\webhelper.txt" "C:\Program Files (x86)\Steam\logs\cef_log.txt"
+wait 15
+serial ./wine64 taskkill /f /t /im steam.exe
+wait 10
+serial shutdown
+wait 20
