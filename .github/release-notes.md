@@ -2,6 +2,21 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
 
+## Novità della 0.18.0
+
+- **App Android vere**: *App Android* dal Negozio fa girare gli `.apk` in una finestra di justOS. Provate: F-Droid (sfoglia e scarica il catalogo in HTTPS), NewPipe, KeePassDX, VLC, Thunderbird, Catima, Aegis, Markor, Binary Eye e le app Fossify (Orologio, Calendario, Galleria, Musica, File). **Organic Maps** scarica la mappa del mondo e la disegna con OpenGL ES; zoom, trascinamento e menu funzionano.
+- **Android più completo**: le app vedono la rete (prima dicevano di essere offline), si fidano dei certificati HTTPS, seguono il fuso orario del sistema, mostrano le immagini WebP e PNG, chiedono i permessi in un popup. Sfumature, disegni ruotati e scalati, pulsanti con i colori di premuto e disattivato, testo centrato. I tocchi passano alle viste sotto i pannelli vuoti, come su Android.
+- **Programmi Windows**: Chromium (pagine disegnate senza scheda grafica), Telegram Desktop e Zoom Workplace si installano e partono; appunti condivisi con justOS, il puntatore bloccato per i giochi, le finestre di aiuto invisibili di Windows non si vedono più. Steam si aggiorna da solo.
+- **Microfono**: viene chiesto solo quando un programma registra davvero (VLC lo chiedeva appena partito).
+- **Rete**: socket IPv6 anche per IPv4, attese di ricezione e invio sui socket (i download lunghi non si bloccano più), dati TCP fuori ordine gestiti anche quando i numeri di sequenza ricominciano da capo.
+- **Terminale**: `ps` mostra la chiamata di sistema in cui aspetta ogni processo; `taskkill /im` chiude tutti i processi con quel nome.
+
+### Correzioni
+
+- Errori di pagina dovuti a voci vecchie della TLB, dopo che un programma ingrandiva la sua memoria.
+- Un titolo lungo nella riga della finestra finisce prima dei menu (gli installer di Windows ci scrivevano sopra).
+- Il Negozio segue i reindirizzamenti nei download (i file delle release di GitHub).
+
 ## Novità della 0.17.0
 
 - **Microsoft Word, quello vero**: Word di Microsoft 365 parte con Wine, senza emulazioni, in una finestra di justOS. Si scrive nei documenti. Segue il tema del sistema (scuro o chiaro), anche nei colori di Windows con cui Word disegna la pagina, e riempie la finestra e si ridimensiona con lei; la riga del titolo resta quella di Word, con i pulsanti di justOS nella pillola, colorata come la riga del titolo. Le finestre di dialogo di Office si aprono nella loro finestra, senza le ombre nere e il doppio bordo. Wine disegna con Wayland, attraverso il compositore `justwl`, che gira fuori dal kernel. L'accesso con l'account Microsoft, che attiva la licenza, non è ancora provato.
