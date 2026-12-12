@@ -2363,6 +2363,26 @@ const OWN_TITLE: &[&str] = &[
     "mspub.exe",
     "visio.exe",
     "winproj.exe",
+    // Programs with a title row of their own on Windows: Qt's frameless
+    // windows, Electron's and Chromium's.
+    "telegram.exe",
+    "discord.exe",
+    "code.exe",
+    "cursor.exe",
+    "spotify.exe",
+    "slack.exe",
+    "ms-teams.exe",
+    "notion.exe",
+    "obsidian.exe",
+    "figma.exe",
+    "whatsapp.exe",
+    "signal.exe",
+    "postman.exe",
+    "githubdesktop.exe",
+    "steamwebhelper.exe",
+    "chrome.exe",
+    "msedge.exe",
+    "brave.exe",
 ];
 
 fn own_title(app_id: &str) -> bool {
