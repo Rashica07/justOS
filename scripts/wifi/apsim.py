@@ -26,6 +26,7 @@ import os
 import select
 import socket
 import struct
+import zlib
 import sys
 import time
 
@@ -33,6 +34,9 @@ from cryptography.hazmat.primitives.ciphers.aead import AESCCM
 from cryptography.hazmat.primitives.keywrap import aes_key_wrap, aes_key_unwrap
 from cryptography.hazmat.primitives.cmac import CMAC
 from cryptography.hazmat.primitives.ciphers import algorithms
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import eapsrv  # noqa: E402
 
 ETHERTYPE_SIM = 0x88B5
 BROADCAST = b"\xff" * 6
@@ -255,6 +259,102 @@ def ccmp_encrypt(tk, hdr, pn, keyid, body):
     ccmp_hdr = bytes([p[0], p[1], 0, 0x20 | (keyid << 6), p[2], p[3], p[4], p[5]])
     return ccmp_hdr + AESCCM(tk, tag_length=8).encrypt(nonce, body, aad)
 
+# TKIP (the group cipher of mixed WPA/WPA2 networks), written after the
+# standard's reference code: S-box from the AES S-box, two key-mixing
+# phases, RC4, CRC-32 ICV, Michael.
+
+def _aes_sbox():
+    sbox, p, q = [0] * 256, 1, 1
+    while True:
+        p = p ^ ((p << 1) & 0xFF) ^ (0x1B if p & 0x80 else 0)
+        q ^= q << 1; q ^= q << 2; q ^= q << 4; q &= 0xFF
+        if q & 0x80: q ^= 0x09
+        x = q ^ ((q << 1) | (q >> 7)) ^ ((q << 2) | (q >> 6)) ^ ((q << 3) | (q >> 5)) ^ ((q << 4) | (q >> 4))
+        sbox[p] = (x ^ 0x63) & 0xFF
+        if p == 1:
+            break
+    sbox[0] = 0x63
+    return sbox
+
+_SB = _aes_sbox()
+_TS = []
+for _v in _SB:
+    _x2 = ((_v << 1) ^ (0x1B if _v & 0x80 else 0)) & 0xFF
+    _TS.append((_x2 << 8) | (_x2 ^ _v))
+
+def _S(v):
+    hi = _TS[v >> 8]
+    return (_TS[v & 0xFF] ^ (((hi & 0xFF) << 8) | (hi >> 8))) & 0xFFFF
+
+def _mk16(b, i):
+    return b[i] | (b[i + 1] << 8)
+
+def _rotr1(v):
+    return ((v >> 1) | ((v & 1) << 15)) & 0xFFFF
+
+def tkip_seed(tk, ta, iv32, iv16):
+    p = [iv32 & 0xFFFF, iv32 >> 16, _mk16(ta, 0), _mk16(ta, 2), _mk16(ta, 4)]
+    for i in range(8):
+        j = 2 * (i & 1)
+        p[0] = (p[0] + _S(p[4] ^ _mk16(tk, j))) & 0xFFFF
+        p[1] = (p[1] + _S(p[0] ^ _mk16(tk, 4 + j))) & 0xFFFF
+        p[2] = (p[2] + _S(p[1] ^ _mk16(tk, 8 + j))) & 0xFFFF
+        p[3] = (p[3] + _S(p[2] ^ _mk16(tk, 12 + j))) & 0xFFFF
+        p[4] = (p[4] + _S(p[3] ^ _mk16(tk, j)) + i) & 0xFFFF
+    k = p + [(p[4] + iv16) & 0xFFFF]
+    k[0] = (k[0] + _S(k[5] ^ _mk16(tk, 0))) & 0xFFFF
+    k[1] = (k[1] + _S(k[0] ^ _mk16(tk, 2))) & 0xFFFF
+    k[2] = (k[2] + _S(k[1] ^ _mk16(tk, 4))) & 0xFFFF
+    k[3] = (k[3] + _S(k[2] ^ _mk16(tk, 6))) & 0xFFFF
+    k[4] = (k[4] + _S(k[3] ^ _mk16(tk, 8))) & 0xFFFF
+    k[5] = (k[5] + _S(k[4] ^ _mk16(tk, 10))) & 0xFFFF
+    k[0] = (k[0] + _rotr1(k[5] ^ _mk16(tk, 12))) & 0xFFFF
+    k[1] = (k[1] + _rotr1(k[0] ^ _mk16(tk, 14))) & 0xFFFF
+    for i in range(2, 6):
+        k[i] = (k[i] + _rotr1(k[i - 1])) & 0xFFFF
+    seed = bytes([iv16 >> 8, ((iv16 >> 8) | 0x20) & 0x7F, iv16 & 0xFF, ((k[5] ^ _mk16(tk, 0)) >> 1) & 0xFF])
+    return seed + b"".join(struct.pack("<H", x) for x in k)
+
+def rc4(key, data):
+    s = list(range(256)); j = 0
+    for i in range(256):
+        j = (j + s[i] + key[i % len(key)]) & 0xFF
+        s[i], s[j] = s[j], s[i]
+    out = bytearray(); i = j = 0
+    for b in data:
+        i = (i + 1) & 0xFF; j = (j + s[i]) & 0xFF
+        s[i], s[j] = s[j], s[i]
+        out.append(b ^ s[(s[i] + s[j]) & 0xFF])
+    return bytes(out)
+
+def michael(key, msg):
+    M = 0xFFFFFFFF
+    rol = lambda x, n: ((x << n) | (x >> (32 - n))) & M
+    l, r = struct.unpack("<II", key)
+    msg = msg + b"\x5a" + b"\x00" * 4
+    msg += b"\x00" * (-len(msg) % 4)
+    for (m,) in struct.iter_unpack("<I", msg):
+        l ^= m
+        r ^= rol(l, 17); l = (l + r) & M
+        r ^= ((l & 0xFF00FF00) >> 8) | ((l & 0x00FF00FF) << 8); l = (l + r) & M
+        r ^= rol(l, 3); l = (l + r) & M
+        r ^= rol(l, 30); l = (l + r) & M
+    return struct.pack("<II", l, r)
+
+assert michael(b"\x00" * 8, b"") == bytes.fromhex("82925c1ca1d130b8")
+assert michael(bytes.fromhex("d55e100510128986"), b"Michael") == bytes.fromhex("0a942b124ecaa546")
+assert rc4(b"Key", b"Plaintext") == bytes.fromhex("bbf316e8d940af0ad3")
+
+def tkip_encrypt(key, ta, da, sa, prio, tsc, keyid, msdu):
+    """`key`: 32 bytes, the encryption key then the AP's Michael key."""
+    mic = michael(key[16:24], da + sa + bytes([prio, 0, 0, 0]) + msdu)
+    plain = msdu + mic
+    plain += struct.pack("<I", zlib.crc32(plain))
+    iv16, iv32 = tsc & 0xFFFF, tsc >> 16
+    seed = tkip_seed(key[:16], ta, iv32, iv16)
+    hdr = bytes([iv16 >> 8, ((iv16 >> 8) | 0x20) & 0x7F, iv16 & 0xFF, 0x20 | (keyid << 6)]) + struct.pack("<I", iv32)
+    return hdr + rc4(seed, plain)
+
 def ccmp_decrypt(tk, hdr, body):
     if len(body) < 16:
         return None
@@ -272,8 +372,9 @@ def bip_protect(igtk, keyid, ipn, frame):
     mic = aes_cmac(igtk, aad + body + mmie + b"\x00" * 8)[:8]
     return frame + mmie + mic
 
-def rsn_ie(akms, caps):
-    d = struct.pack("<H", 1) + OUI + b"\x04" + struct.pack("<H", 1) + OUI + b"\x04"
+def rsn_ie(akms, caps, group=4):
+    pairwise = [4, 2] if group == 2 else [4]
+    d = struct.pack("<H", 1) + OUI + bytes([group]) + struct.pack("<H", len(pairwise)) + b"".join(OUI + bytes([c]) for c in pairwise)
     d += struct.pack("<H", len(akms)) + b"".join(OUI + bytes([a]) for a in akms) + struct.pack("<H", caps)
     return ie(48, d)
 
@@ -319,13 +420,16 @@ class Sta:
         self.rekeyed = False
         self.up_at = None
         self.pmf = False
+        self.eap = None
 
 class Bss:
     def __init__(self, sim, index, ssid, channel, security, password, rssi):
         self.sim = sim
         self.ssid = ssid.encode()
         self.channel = channel
-        self.security = security  # open, wpa2, mixed, wpa3, wpa3-h2e
+        self.security = security  # open, wpa2, wpa2-tkip, mixed, wpa3, wpa3-h2e, peap, ttls
+        # WPA/WPA2 mixed mode: CCMP between station and AP, TKIP broadcasts.
+        self.group_tkip = security == "wpa2-tkip"
         self.password = password.encode() if password else None
         self.rssi = rssi
         self.bssid = bytes([0x02, 0xA0, 0, 0, 0, index + 1])
@@ -335,7 +439,7 @@ class Bss:
         self.seq = 0
         self.stas = {}
         self.gtk_id = 1
-        self.gtk = os.urandom(16)
+        self.gtk = os.urandom(32 if self.group_tkip else 16)
         self.gtk_pn = 0
         self.igtk = os.urandom(16)
         self.igtk_id = 4
@@ -343,10 +447,12 @@ class Bss:
         self.next_beacon = 0
         if security == "open":
             self.akms, self.caps = [], 0
-        elif security == "wpa2":
+        elif security in ("wpa2", "wpa2-tkip"):
             self.akms, self.caps = [2], 0
         elif security == "mixed":
             self.akms, self.caps = [2, 8], 0x80
+        elif security in ("peap", "ttls"):
+            self.akms, self.caps = [1], 0x80  # 802.1X, PMF capable
         else:
             self.akms, self.caps = [8], 0xC0
         self.h2e = security == "wpa3-h2e"
@@ -363,7 +469,7 @@ class Bss:
         self.sim.send(self.channel, self.rssi, frame)
 
     def rsn(self):
-        return rsn_ie(self.akms, self.caps) if self.akms else b""
+        return rsn_ie(self.akms, self.caps, 2 if self.group_tkip else 4) if self.akms else b""
 
     def elements(self):
         rates = b"\x82\x84\x8b\x96\x0c\x12\x18\x24" if self.channel <= 14 else b"\x8c\x12\x98\x24\xb0\x48\x60\x6c"
@@ -432,7 +538,7 @@ class Bss:
         alg, tseq, status = struct.unpack("<HHH", body[:6])
         rest = body[6:]
         if alg == 0 and tseq == 1:
-            if self.akms and 2 not in self.akms:
+            if self.akms and not set(self.akms) & {1, 2}:
                 self.tx(self.auth_frame(sa, 0, 2, 13))  # SAE only
                 return
             self.stas[sa] = Sta(sa)
@@ -489,6 +595,9 @@ class Bss:
                 status = 43
             else:
                 akm = rsn[14 + 3]
+                if rsn[2:6] != OUI + bytes([2 if self.group_tkip else 4]):
+                    self.log("association with the wrong group cipher")
+                    status = 41
                 caps = struct.unpack("<H", rsn[18:20])[0] if len(rsn) >= 20 else 0
                 if akm not in self.akms:
                     status = 43
@@ -511,6 +620,8 @@ class Bss:
         sta.state = "assoc"
         if not self.akms:
             self.station_up(sta)
+        elif sta.akm == 1:
+            self.eap_start(sta)
         else:
             sta.anonce = os.urandom(32)
             sta.tries = 0
@@ -519,10 +630,34 @@ class Bss:
     # -- EAPOL --------------------------------------------------------------
 
     def version(self, sta):
-        return {2: 2, 6: 3, 8: 0}[sta.akm]
+        return {1: 2, 2: 2, 6: 3, 8: 0}[sta.akm]
+
+    # -- 802.1X -------------------------------------------------------------
+
+    def eap_start(self, sta):
+        method = eapsrv.PEAP if self.security == "peap" else eapsrv.TTLS
+
+        def send(p):
+            self.send_data(sta, self.bssid, 0x888E, struct.pack("!BBH", 2, 0, len(p)) + p, encrypt=False)
+
+        def done(msk):
+            sta.pmk = msk[:32]
+            sta.eap = None
+            self.log("802.1X: %s authenticated" % mac_str(sta.mac))
+            sta.anonce = os.urandom(32)
+            sta.tries = 0
+            self.send_msg1(sta)
+
+        def failed(why):
+            self.log("802.1X: %s refused (%s)" % (mac_str(sta.mac), why))
+            sta.eap = None
+
+        sta.eap = eapsrv.EapServer(method, self.log, send, done, failed)
+        sta.state = "eap"
+        sta.eap.start()
 
     def mic(self, sta, kck, data):
-        if sta.akm == 2:
+        if sta.akm in (1, 2):
             return hmac_sha1(kck, data)[:16]
         return aes_cmac(kck, data)
 
@@ -554,14 +689,14 @@ class Bss:
         a, b = sorted([self.bssid, sta.mac])
         n1, n2 = sorted([sta.anonce, snonce])
         data = a + b + n1 + n2
-        if sta.akm == 2:
+        if sta.akm in (1, 2):
             k = prf_sha1(sta.pmk, b"Pairwise key expansion", data, 48)
         else:
             k = kdf_sha256(sta.pmk, b"Pairwise key expansion", data, 384)
         return k[:16], k[16:32], k[32:48]
 
     def gtk_kde(self):
-        return b"\xdd" + bytes([6 + 16]) + OUI + b"\x01" + bytes([self.gtk_id, 0]) + self.gtk
+        return b"\xdd" + bytes([6 + len(self.gtk)]) + OUI + b"\x01" + bytes([self.gtk_id, 0]) + self.gtk
 
     def igtk_kde(self):
         return b"\xdd" + bytes([4 + 8 + 16]) + OUI + b"\x09" + struct.pack("<H", self.igtk_id) + self.igtk_pn.to_bytes(6, "little") + self.igtk
@@ -574,6 +709,13 @@ class Bss:
         return aes_key_wrap(kek, data)
 
     def eapol(self, sta, frame):
+        if len(frame) >= 4 and frame[1] == 1 and sta.eap:  # EAPOL-Start
+            sta.eap.start()
+            return
+        if len(frame) >= 8 and frame[1] == 0 and sta.eap:  # EAP
+            n = struct.unpack("!H", frame[2:4])[0]
+            sta.eap.input(frame[4:4 + n])
+            return
         if len(frame) < 99 or frame[1] != 3:
             return
         info = struct.unpack("!H", frame[5:7])[0]
@@ -631,7 +773,7 @@ class Bss:
         if sta.state != "up":
             return
         self.gtk_id = 2 if self.gtk_id == 1 else 1
-        self.gtk = os.urandom(16)
+        self.gtk = os.urandom(32 if self.group_tkip else 16)
         self.gtk_pn = 0
         data = self.gtk_kde()
         if sta.pmf:
@@ -670,7 +812,11 @@ class Bss:
             hdr = hdr[:1] + bytes([hdr[1] | 0x40]) + hdr[2:]
             if broadcast:
                 self.gtk_pn += 1
-                body = ccmp_encrypt(self.gtk, hdr, self.gtk_pn, self.gtk_id, body)
+                if self.group_tkip:
+                    prio = hdr[24] & 0x0F if qos else 0
+                    body = tkip_encrypt(self.gtk, self.bssid, da, src, prio, self.gtk_pn, self.gtk_id, body)
+                else:
+                    body = ccmp_encrypt(self.gtk, hdr, self.gtk_pn, self.gtk_id, body)
             else:
                 sta.pn += 1
                 body = ccmp_encrypt(sta.tk, hdr, sta.pn, 0, body)
@@ -875,6 +1021,9 @@ def main():
         "justOS-misto,11,mixed,password-misto,-70",
         "justOS-wpa3,36,wpa3,password-wpa3,-55",
         "justOS-h2e,44,wpa3-h2e,password-h2e,-66",
+        "justOS-peap,48,peap,,-58",
+        "justOS-ttls,40,ttls,,-63",
+        "justOS-wpa-misto,6,wpa2-tkip,password-tkip,-60",
     ]
     for i, s in enumerate(specs):
         ssid, ch, sec, pw, rssi = s.split(",")

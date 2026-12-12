@@ -20,6 +20,7 @@ use crate::time;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 use justjson::Value;
+use justwifi::eap::EapConfig;
 use justwifi::frame::Security;
 use justwifi::sta::{Failure, Out, State, Station};
 
@@ -38,7 +39,7 @@ struct Dev {
     /// A scan the station is making to join a known network.
     auto_scan: bool,
     /// The connection being made was asked by the user (to save it once up).
-    asked: Option<(Vec<u8>, Option<Vec<u8>>)>,
+    asked: Option<Saved>,
     /// Known networks whose password was refused: not tried by themselves
     /// again until the user gives one.
     refused: Vec<Vec<u8>>,
@@ -52,6 +53,36 @@ static SAVED_LOCK: Mutex<Option<Vec<Saved>>> = Mutex::new(None);
 pub struct Saved {
     pub ssid: Vec<u8>,
     pub password: Option<Vec<u8>>,
+    /// The user name of an 802.1X (Enterprise) network.
+    pub identity: Option<Vec<u8>>,
+    /// The SHA-256 of the authentication server's certificate seen on the
+    /// first join: another server is refused later.
+    pub pin: Option<[u8; 32]>,
+}
+
+impl Saved {
+    /// Asks the station to join this network.
+    fn join(&self, sta: &mut Station, now: u64) {
+        match &self.identity {
+            Some(id) => sta.connect_enterprise(
+                &self.ssid,
+                EapConfig {
+                    identity: id.clone(),
+                    anonymous: None,
+                    password: self.password.clone().unwrap_or_default(),
+                    ttls_pap: false,
+                    domain: None,
+                    pin: self.pin,
+                },
+                now,
+            ),
+            None => sta.connect(&self.ssid, self.password.as_deref(), now),
+        }
+    }
+}
+
+fn rng(out: &mut [u8]) {
+    crate::rand::fill(out);
 }
 
 /// Something to do for the Wi-Fi thread (safe in interrupt handlers).
@@ -113,7 +144,8 @@ fn adopt() {
         }
         let mut seed = [0u8; 32];
         crate::rand::fill(&mut seed);
-        let sta = Station::new(r.mac, &seed, &r.channels);
+        let mut sta = Station::new(r.mac, &seed, &r.channels);
+        sta.set_tls(crate::net::http::roots(), rng, time::unix_now());
         let iface = nic::register_kernel(r.device, r.mac, 1500, send_from_ip);
         crate::info!("wifi", "wifi{}: station on net{iface}", r.index);
         DEVS.lock().push(Dev {
@@ -165,9 +197,12 @@ fn carry_out(d: &mut Dev) {
                     let name = String::from_utf8_lossy(&l.ssid).into_owned();
                     crate::info!("wifi", "wifi{}: connected to \"{name}\" ({}), channel {}", d.radio, justwifi::sta::mac_text(&l.bssid), l.channel);
                     // Joined: remember it (with the password the user gave).
-                    if let Some((ssid, pw)) = d.asked.take() {
-                        if ssid == l.ssid {
-                            remember(&ssid, pw.as_deref());
+                    if let Some(mut k) = d.asked.take() {
+                        if k.ssid == l.ssid {
+                            if k.identity.is_some() {
+                                k.pin = d.sta.eap_pin().or(k.pin);
+                            }
+                            remember(k);
                         }
                     }
                     d.refused.retain(|s| *s != l.ssid);
@@ -206,7 +241,8 @@ fn auto_join(d: &mut Dev, now: u64) {
         if let Some(k) = pick {
             crate::info!("wifi", "wifi{}: joining the known network \"{}\"", d.radio, String::from_utf8_lossy(&k.ssid));
             d.asked = None;
-            d.sta.connect(&k.ssid, k.password.as_deref(), now);
+            d.sta.set_tls(crate::net::http::roots(), rng, time::unix_now());
+            k.join(&mut d.sta, now);
         }
         d.next_scan = now + RESCAN_MS;
         return;
@@ -246,7 +282,9 @@ fn load() -> Vec<Saved> {
                 }
                 (None, None) => None,
             };
-            Some(Saved { ssid, password })
+            let identity = n.get("identity").as_str().map(|s| s.as_bytes().to_vec());
+            let pin = n.get("pin").as_str().and_then(unhex);
+            Some(Saved { ssid, password, identity, pin })
         })
         .collect();
     if plain {
@@ -268,6 +306,13 @@ fn store(list: &[Saved]) {
         .iter()
         .map(|s| {
             let mut fields = alloc::vec![("ssid", Value::string(&String::from_utf8_lossy(&s.ssid)))];
+            if let Some(id) = &s.identity {
+                fields.push(("identity", Value::string(&String::from_utf8_lossy(id))));
+            }
+            if let Some(pin) = &s.pin {
+                let hex: String = pin.iter().map(|b| alloc::format!("{b:02x}")).collect();
+                fields.push(("pin", Value::string(&hex)));
+            }
             if let Some(p) = &s.password {
                 match crate::secret::seal("wifi", &s.ssid, p) {
                     Some(sealed) => fields.push(("sealed", Value::string(&sealed))),
@@ -289,12 +334,25 @@ pub fn saved() -> Vec<Saved> {
     with_saved(|l| l.clone())
 }
 
-fn remember(ssid: &[u8], password: Option<&[u8]>) {
+fn remember(k: Saved) {
     with_saved(|l| {
-        l.retain(|s| s.ssid != ssid);
-        l.insert(0, Saved { ssid: ssid.to_vec(), password: password.map(|p| p.to_vec()) });
+        l.retain(|s| s.ssid != k.ssid);
+        l.insert(0, k);
         store(l);
     });
+}
+
+fn unhex(s: &str) -> Option<[u8; 32]> {
+    let b = s.as_bytes();
+    if b.len() != 64 {
+        return None;
+    }
+    let mut out = [0u8; 32];
+    for (i, o) in out.iter_mut().enumerate() {
+        let d = |c: u8| (c as char).to_digit(16);
+        *o = (d(b[2 * i])? * 16 + d(b[2 * i + 1])?) as u8;
+    }
+    Some(out)
 }
 
 /// Forgets a known network (and leaves it if joined). False if unknown.
@@ -434,21 +492,39 @@ pub fn wait_scan(ms: u64) {
 
 /// Joins network `ssid`; with no password given, a known network's is used.
 pub fn connect(ssid: &str, password: Option<&str>) -> Result<(), &'static str> {
+    connect_as(ssid, None, password)
+}
+
+/// Joins network `ssid`, with a user name for 802.1X (Enterprise) networks;
+/// what is not given is taken from the known network.
+pub fn connect_as(ssid: &str, identity: Option<&str>, password: Option<&str>) -> Result<(), &'static str> {
     let known = saved().into_iter().find(|s| s.ssid == ssid.as_bytes());
     let pw: Option<Vec<u8>> = match password {
         Some(p) => Some(p.as_bytes().to_vec()),
-        None => known.and_then(|k| k.password),
+        None => known.as_ref().and_then(|k| k.password.clone()),
     };
     if pw.as_ref().is_some_and(|p| p.len() > 128) {
         return Err("password too long");
     }
+    let known_id = known.as_ref().and_then(|k| k.identity.clone());
+    let id: Option<Vec<u8>> = match identity {
+        Some(i) if !i.is_empty() => Some(i.as_bytes().to_vec()),
+        _ => known_id.clone(),
+    };
+    if id.as_ref().is_some_and(|i| i.len() > 253) {
+        return Err("user name too long");
+    }
+    // The certificate seen before counts only for the same user's login.
+    let pin = known.as_ref().filter(|_| id.is_some() && id == known_id).and_then(|k| k.pin);
+    let target = Saved { ssid: ssid.as_bytes().to_vec(), password: pw, identity: id, pin };
     let mut devs = DEVS.lock();
     let Some(d) = devs.first_mut() else { return Err("no Wi-Fi card") };
     d.auto = true;
     d.auto_scan = false;
     d.refused.retain(|s| s != ssid.as_bytes() || password.is_none());
-    d.asked = Some((ssid.as_bytes().to_vec(), pw.clone()));
-    d.sta.connect(ssid.as_bytes(), pw.as_deref(), time::uptime_ms());
+    d.sta.set_tls(crate::net::http::roots(), rng, time::unix_now());
+    target.join(&mut d.sta, time::uptime_ms());
+    d.asked = Some(target);
     carry_out(d);
     drop(devs);
     kick();
@@ -540,6 +616,7 @@ pub fn request(v: &Value) -> Value {
                         ("ssid", Value::string(&n.name)),
                         ("security", Value::string(n.security.name())),
                         ("password", Value::Bool(n.security.needs_password())),
+                        ("username", Value::Bool(n.security.needs_username())),
                         ("rssi", Value::Num(n.rssi as f64)),
                         ("bars", Value::Num(n.bars as f64)),
                         ("channel", Value::Num(n.channel as f64)),
@@ -555,7 +632,7 @@ pub fn request(v: &Value) -> Value {
             if ssid.is_empty() || ssid.len() > 32 {
                 return err("nome di rete non valido");
             }
-            match connect(ssid, v.get("password").as_str()) {
+            match connect_as(ssid, v.get("identity").as_str(), v.get("password").as_str()) {
                 Ok(()) if v.get("wait").as_bool() == Some(true) => match wait_connected(20_000) {
                     Ok(()) => ok(),
                     Err(f) => err(&f.text()),

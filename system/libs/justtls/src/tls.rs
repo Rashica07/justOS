@@ -202,6 +202,9 @@ enum Share {
 
 pub struct Client<'a> {
     host: String,
+    /// For 802.1X: TLS 1.2 only, and `host` is the domain the
+    /// authentication server's certificate must be in ("" for any).
+    eap: bool,
     roots: &'a [Root],
     now: u64,
     rng: fn(&mut [u8]),
@@ -317,6 +320,7 @@ impl<'a> Client<'a> {
         rng(&mut k);
         let mut c = Client {
             host: String::from(host.trim_end_matches('.')),
+            eap: false,
             roots,
             now,
             rng,
@@ -357,6 +361,38 @@ impl<'a> Client<'a> {
         c
     }
 
+    /// Starts the TLS tunnel of 802.1X (EAP-PEAP, EAP-TTLS): TLS 1.2 only,
+    /// as almost every authentication server speaks, without the server
+    /// name. With a `domain`, the server's certificate must be for it or for
+    /// one of its subdomains and come from one of `roots`; without, any
+    /// certificate is taken (the caller can remember the one it saw:
+    /// [`Client::peer_certificates`]).
+    pub fn new_eap(domain: Option<&str>, roots: &'a [Root], now: u64, rng: fn(&mut [u8])) -> Client<'a> {
+        let mut c = Client::new("", roots, now, rng, &[]);
+        c.host = String::from(domain.unwrap_or("").trim_end_matches('.'));
+        c.eap = true;
+        // The hello made by new() offered TLS 1.3: make it again.
+        c.out.clear();
+        c.transcript.clear();
+        c.hasher = None;
+        let hello = c.client_hello(None);
+        c.send_handshake(&hello);
+        c
+    }
+
+    /// Keying material from the TLS 1.2 master secret (RFC 5705 without a
+    /// context): the MSK of EAP-PEAP ("client EAP encryption") and EAP-TTLS
+    /// ("ttls keying material").
+    pub fn export_keying_material(&self, label: &[u8], len: usize) -> Option<Vec<u8>> {
+        let s = self.suite?;
+        if s.tls13 || self.master.is_empty() {
+            return None;
+        }
+        let mut seed = self.client_random.to_vec();
+        seed.extend_from_slice(&self.server_random);
+        Some(hash::prf12(s.hash, &self.master, label, &seed, len))
+    }
+
     /// The first key share: always X25519 (a HelloRetryRequest may ask for
     /// another group).
     fn key_share_entry(&self) -> (u16, Vec<u8>) {
@@ -373,7 +409,9 @@ impl<'a> Client<'a> {
         put_vec(&mut b, 1, &self.session_id);
         let mut suites = Vec::new();
         for s in SUITES {
-            put_u16(&mut suites, s);
+            if !(self.eap && s >> 8 == 0x13) {
+                put_u16(&mut suites, s);
+            }
         }
         put_vec(&mut b, 2, &suites);
         put_vec(&mut b, 1, &[0]);
@@ -383,7 +421,7 @@ impl<'a> Client<'a> {
             put_vec(ext, 2, data);
         };
         // server_name
-        if x509_ip(&self.host).is_none() {
+        if !self.eap && x509_ip(&self.host).is_none() {
             let mut sn = Vec::new();
             let mut entry = vec![0u8];
             put_vec(&mut entry, 2, self.host.as_bytes());
@@ -415,6 +453,13 @@ impl<'a> Client<'a> {
             let mut al = Vec::new();
             put_vec(&mut al, 2, &protos);
             add(&mut ext, 16, &al);
+        }
+        if self.eap {
+            put_vec(&mut b, 2, &ext);
+            let mut msg = vec![HS_CLIENT_HELLO];
+            put_u24(&mut msg, b.len());
+            msg.extend(b);
+            return msg;
         }
         add(&mut ext, 43, &[4, 0x03, 0x04, 0x03, 0x03]); // supported_versions
         add(&mut ext, 45, &[1, 1]); // psk_key_exchange_modes: psk_dhe_ke
@@ -735,7 +780,16 @@ impl<'a> Client<'a> {
     }
 
     fn check_chain(&mut self, chain: Vec<Vec<u8>>) -> Result<(), Error> {
-        let key = x509::verify_chain(&chain, &self.host, self.now, self.roots).map_err(Error::Certificate)?;
+        let key = if self.eap && self.host.is_empty() {
+            let leaf = chain.first().and_then(|d| x509::parse(d)).ok_or(Error::Certificate("bad certificate"))?;
+            x509::parse_spki(leaf.spki).ok_or(Error::Certificate("unsupported key in the certificate"))?
+        } else if self.eap {
+            let domain = self.host.clone();
+            x509::verify_chain_with(&chain, self.now, self.roots, |leaf| x509::domain_suffix_matches(leaf, &domain))
+                .map_err(Error::Certificate)?
+        } else {
+            x509::verify_chain(&chain, &self.host, self.now, self.roots).map_err(Error::Certificate)?
+        };
         self.server_key = Some(key);
         self.chain = chain;
         Ok(())
@@ -790,7 +844,9 @@ impl<'a> Client<'a> {
         let sid = r.vec(1)?;
         let suite_id = r.u16()?;
         let _comp = r.u8()?;
-        let s = suite(suite_id).filter(|_| SUITES.contains(&suite_id)).ok_or(Error::Unsupported)?;
+        let s = suite(suite_id)
+            .filter(|s| SUITES.contains(&suite_id) && !(self.eap && s.tls13))
+            .ok_or(Error::Unsupported)?;
         let mut version = 0x0303;
         let mut key_share: Option<(u16, Vec<u8>)> = None;
         let mut cookie = None;

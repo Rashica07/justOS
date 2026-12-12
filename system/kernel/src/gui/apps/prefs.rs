@@ -388,6 +388,8 @@ enum Ctl {
     AppUpdates,
     /// Network `i` heard: its signal and "Connetti".
     Net(usize),
+    /// The user name for an Enterprise (802.1X) network being joined.
+    NetUser,
     /// The password of the network being joined, and "Connetti".
     NetPassword,
     /// Known network `i`: "Dimentica".
@@ -546,6 +548,9 @@ pub struct Prefs {
     asking: Option<usize>,
     net_password: String,
     editing_net: bool,
+    /// The user name typed for an Enterprise network.
+    net_user: String,
+    editing_user: bool,
 }
 
 /// An app as Privacy shows it: its permissions with what the user said
@@ -744,6 +749,8 @@ impl Prefs {
             asking: None,
             net_password: String::new(),
             editing_net: false,
+            net_user: String::new(),
+            editing_user: false,
         }
     }
 
@@ -806,6 +813,9 @@ impl Prefs {
             }
             rows.push(row(&n.name, &desc, Ctl::Net(i)));
             if self.asking == Some(i) {
+                if n.security.needs_username() {
+                    rows.push(row("", "", Ctl::NetUser));
+                }
                 rows.push(row("", "", Ctl::NetPassword));
             }
         }
@@ -823,15 +833,21 @@ impl Prefs {
     fn join(&mut self, i: usize, password: Option<String>) {
         let Some(n) = self.nets.get(i).cloned() else { return };
         let name = String::from_utf8_lossy(&n.ssid).into_owned();
-        if password.is_none() && n.security.needs_password() && !n.saved {
+        let enterprise = n.security.needs_username();
+        if (password.is_none() && n.security.needs_password() && !n.saved) || (enterprise && password.is_some() && self.net_user.trim().is_empty() && !n.saved) {
             self.asking = Some(i);
-            self.editing_net = true;
-            self.net_password.clear();
+            self.editing_user = enterprise && self.net_user.trim().is_empty();
+            self.editing_net = !self.editing_user;
+            if password.is_none() {
+                self.net_password.clear();
+            }
             return;
         }
         self.asking = None;
         self.editing_net = false;
-        let _ = crate::net::wifi::connect(&name, password.as_deref());
+        self.editing_user = false;
+        let user = Some(self.net_user.trim()).filter(|u| enterprise && !u.is_empty());
+        let _ = crate::net::wifi::connect_as(&name, user, password.as_deref());
         self.net_password.clear();
         self.refresh_wifi();
     }
@@ -1268,6 +1284,7 @@ impl Prefs {
             }
             Ctl::Net(_) => (BARS_W + 12 + button_w("Connetti"), BUTTON_H),
             Ctl::NetPassword => (inner.min(380), 40),
+            Ctl::NetUser => (inner.min(380) - button_w("Connetti") - 10, 40),
             Ctl::Known(_) => (button_w("Dimentica"), BUTTON_H),
             Ctl::Wallpapers => {
                 let (cols, _, th) = thumb_grid(inner);
@@ -1420,6 +1437,7 @@ impl Prefs {
                 let (f, b) = field_and_button(r, "Connetti");
                 vec![f, b]
             }
+            Ctl::NetUser => vec![r],
         }
     }
 
@@ -1648,6 +1666,9 @@ impl Prefs {
                 let dots: String = self.net_password.chars().map(|_| '•').collect();
                 ui::text_field(c, f, &dots, "Password della rete", self.editing_net);
                 ui::button(c, b, "Connetti", true, hot(1));
+            }
+            Ctl::NetUser => {
+                ui::text_field(c, r, &self.net_user, "Nome utente (mario.rossi@uni.it)", self.editing_user);
             }
             Ctl::Chime => ui::toggle(c, r, settings::get().startup_sound),
             Ctl::Contrast => ui::toggle(c, r, settings::get().contrast),
@@ -2075,6 +2096,9 @@ impl Prefs {
                 let i = *i;
                 self.join(i, None);
             }
+            Ctl::NetUser => {
+                self.editing_user = true;
+            }
             Ctl::NetPassword => {
                 if k == 0 {
                     self.editing_net = true;
@@ -2251,6 +2275,7 @@ impl App for Prefs {
         self.editing_device = false;
         self.editing_password = false;
         self.editing_net = false;
+        self.editing_user = false;
         self.editing_ip = None;
         self.searching = false;
         match target {
@@ -2359,6 +2384,24 @@ impl App for Prefs {
     }
 
     fn key(&mut self, ev: KeyEvent) -> Action {
+        if self.editing_user {
+            match ev.key {
+                Key::Enter | Key::Tab => {
+                    self.editing_user = false;
+                    self.editing_net = true;
+                }
+                Key::Escape => {
+                    self.net_user.clear();
+                    self.net_password.clear();
+                    self.editing_user = false;
+                    self.asking = None;
+                }
+                _ => {
+                    ui::edit_text(&mut self.net_user, &ev, 128);
+                }
+            }
+            return Action::Redraw;
+        }
         if self.editing_net {
             match ev.key {
                 Key::Enter => {

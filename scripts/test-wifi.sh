@@ -2,12 +2,15 @@
 # Checks Wi-Fi without a Wi-Fi card. QEMU has none, so justOS's test radio
 # carries 802.11 frames inside Ethernet frames (type 0x88B5) over a virtio
 # network card, whose other end (-netdev dgram, UDP on this machine) is
-# scripts/wifi/apsim.py: five simulated access points (open, WPA2, WPA2/WPA3,
-# WPA3, WPA3 with hash-to-element only) with DHCP and a gateway that pings.
+# scripts/wifi/apsim.py: seven simulated access points (open, WPA2, WPA2/WPA3,
+# WPA3, WPA3 with hash-to-element only, WPA2-Enterprise with PEAP and with
+# TTLS, whose RADIUS side is scripts/wifi/eapsrv.py) with DHCP and a gateway
+# that pings.
 #
 #   1. the station alone against the simulator (cargo test, on this machine)
 #   2. justOS: scan, a wrong password, WPA2 (with a new group key), WPA3,
-#      WPA3 hash-to-element, an open network, DHCP and ping on each, the
+#      WPA3 hash-to-element, Enterprise (PEAP, TTLS with a wrong password
+#      and the right one), an open network, DHCP and ping on each, the
 #      known networks (their passwords encrypted), forgetting one
 #   3. justOS again on the disk the first session left: it joins a known
 #      network by itself, and another with the password it saved
@@ -68,6 +71,16 @@ wifi connect justOS-h2e password-h2e
 @sleep 8
 ping 192.168.14.1 2
 @sleep 3
+wifi connect justOS-peap password-eap mario@uni.example
+@sleep 10
+ping 192.168.15.1 2
+@sleep 3
+wifi connect justOS-ttls sbagliata anna
+@sleep 14
+wifi connect justOS-ttls password-anna anna
+@sleep 10
+ping 192.168.16.1 2
+@sleep 3
 wifi connect justOS-aperta
 @sleep 6
 ping 192.168.10.1 2
@@ -122,6 +135,12 @@ check ap.txt 'associated 52:54:00:12:34:d6 PMF'
 check out1.txt 'connected to "justOS-h2e", address 192.168.14.100'
 check ap.txt '(hash-to-element)'
 check out1.txt 'connected to "justOS-aperta", address 192.168.10.100'
+check out1.txt 'connected to "justOS-peap", address 192.168.15.100'
+check ap.txt 'MS-CHAPv2: mario@uni.example authenticated'
+check ap.txt '4-way handshake done with 52:54:00:12:34:d6 (AKM 1)'
+check out1.txt '"justOS-ttls": wrong password'
+check out1.txt 'connected to "justOS-ttls", address 192.168.16.100'
+check out1.txt 'enterprise, as mario@uni.example'
 check out1.txt 'forgot "justOS-wpa3"'
 # The passwords are kept encrypted, never in clear.
 check out1.txt '"sealed"'
@@ -140,5 +159,5 @@ if [ "${VERBOSE:-0}" = 1 ] || [ $FAILED != 0 ]; then
     echo "----- session 2"; cat out2.txt
     echo "----- access points"; cat ap.txt
 fi
-[ $FAILED = 0 ] && echo "  ok    wifi (host station, scan, WPA2, WPA3 H&P and H2E, open, PMF, rekey, DHCP, ping, known networks)"
+[ $FAILED = 0 ] && echo "  ok    wifi (host station, scan, WPA2, WPA3 H&P and H2E, open, WPA2-Enterprise PEAP and TTLS, PMF, rekey, DHCP, ping, known networks)"
 exit $FAILED

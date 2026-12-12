@@ -13,8 +13,11 @@ extern crate alloc;
 extern crate std;
 
 pub mod crypto;
+pub mod eap;
 pub mod eapol;
 pub mod frame;
+pub mod mschap;
+pub mod tkip;
 pub mod sae;
 pub mod sim;
 pub mod sta;

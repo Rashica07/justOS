@@ -320,13 +320,51 @@ fn signed_by(c: &Cert<'_>, key: &PublicKey) -> bool {
 /// (seconds since 1970, give or take a day; 0 skips the dates). Returns the
 /// leaf's key.
 pub fn verify_chain(chain: &[Vec<u8>], host: &str, now: u64, roots: &[Root]) -> Result<PublicKey, &'static str> {
-    let certs: Vec<Cert<'_>> = chain.iter().map(|d| parse(d)).collect::<Option<_>>().ok_or("bad certificate")?;
-    let leaf = certs.first().ok_or("no certificate")?;
-    let name_ok = match ip_bytes(host) {
+    verify_chain_with(chain, now, roots, |leaf| match ip_bytes(host) {
         Some(ip) => leaf.ips.iter().any(|i| *i == ip),
         None => leaf.dns.iter().any(|n| name_matches(n, host)),
+    })
+}
+
+/// Whether one of the certificate's names is `domain` or one of its
+/// subdomains (the check 802.1X supplicants make on an authentication
+/// server: "radius.example.org" for "example.org"). The subject's common
+/// name counts too: many such servers have no other name.
+pub fn domain_suffix_matches(cert: &Cert<'_>, domain: &str) -> bool {
+    let domain = domain.trim_end_matches('.').as_bytes();
+    let ok = |n: &[u8]| {
+        n.eq_ignore_ascii_case(domain)
+            || (n.len() > domain.len()
+                && n[n.len() - domain.len() - 1] == b'.'
+                && n[n.len() - domain.len()..].eq_ignore_ascii_case(domain))
     };
-    if !name_ok {
+    cert.dns.iter().any(|n| ok(n)) || common_name(cert.subject).is_some_and(ok)
+}
+
+/// The common name (2.5.4.3) in a Name (its DER, tag included).
+pub fn common_name(name: &[u8]) -> Option<&[u8]> {
+    let (seq, _) = tlv(name)?;
+    for set in children(seq.body)? {
+        for atv in children(set.body)? {
+            let kids = children(atv.body)?;
+            if kids.len() == 2 && kids[0].body == [0x55, 0x04, 0x03] {
+                return Some(kids[1].body);
+            }
+        }
+    }
+    None
+}
+
+/// [`verify_chain`] with another check of the leaf's names.
+pub fn verify_chain_with(
+    chain: &[Vec<u8>],
+    now: u64,
+    roots: &[Root],
+    name_ok: impl Fn(&Cert<'_>) -> bool,
+) -> Result<PublicKey, &'static str> {
+    let certs: Vec<Cert<'_>> = chain.iter().map(|d| parse(d)).collect::<Option<_>>().ok_or("bad certificate")?;
+    let leaf = certs.first().ok_or("no certificate")?;
+    if !name_ok(leaf) {
         return Err("the certificate is for another site");
     }
     let leaf_key = parse_spki(leaf.spki).ok_or("unsupported key in the certificate")?;

@@ -2755,10 +2755,10 @@ fn wifi_command(rest: &[&str]) {
         }
         "connect" => {
             let Some(ssid) = rest.get(1) else {
-                println!("usage: wifi connect <network> [password]");
+                println!("usage: wifi connect <network> [password] [user name, for Enterprise networks]");
                 return;
             };
-            if let Err(e) = wifi::connect(ssid, rest.get(2).copied()) {
+            if let Err(e) = wifi::connect_as(ssid, rest.get(3).copied(), rest.get(2).copied()) {
                 println!("{ERR}{e}{RESET}");
                 return;
             }
@@ -2798,7 +2798,11 @@ fn wifi_command(rest: &[&str]) {
                 println!("no known networks");
             }
             for s in list {
-                let kind = if s.password.is_some() { "with password" } else { "open" };
+                let kind = match (&s.identity, &s.password) {
+                    (Some(id), _) => alloc::format!("enterprise, as {}", String::from_utf8_lossy(id)),
+                    (None, Some(_)) => String::from("with password"),
+                    (None, None) => String::from("open"),
+                };
                 println!("  {:<24} {DIM}{kind}{RESET}", String::from_utf8_lossy(&s.ssid));
             }
         }
@@ -2812,7 +2816,7 @@ fn wifi_command(rest: &[&str]) {
                 Err(e) => println!("{ERR}net{n}: {e}{RESET}"),
             }
         }
-        _ => println!("usage: wifi [status | scan | connect <network> [password] | disconnect | auto | forget <network> | saved | sim net<N>]"),
+        _ => println!("usage: wifi [status | scan | connect <network> [password] [user] | disconnect | auto | forget <network> | saved | sim net<N>]"),
     }
 }
 

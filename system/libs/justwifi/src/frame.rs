@@ -141,6 +141,7 @@ pub const CIPHER_CCMP: u8 = 4;
 pub const CIPHER_BIP_CMAC: u8 = 6;
 pub const AKM_8021X: u8 = 1;
 pub const AKM_PSK: u8 = 2;
+pub const AKM_8021X_SHA256: u8 = 5;
 pub const AKM_PSK_SHA256: u8 = 6;
 pub const AKM_SAE: u8 = 8;
 
@@ -237,7 +238,8 @@ pub enum Security {
     /// WPA2 and WPA3 together (transition mode).
     Wpa2Wpa3,
     Wpa3,
-    /// 802.1X (company networks): not supported yet.
+    /// 802.1X (company and university networks, eduroam): a user name
+    /// and a password, checked by the network's server.
     Enterprise,
 }
 
@@ -249,12 +251,17 @@ impl Security {
             Security::Wpa2 => "WPA2",
             Security::Wpa2Wpa3 => "WPA2/WPA3",
             Security::Wpa3 => "WPA3",
-            Security::Enterprise => "WPA2 Enterprise",
+            Security::Enterprise => "WPA2/WPA3 Enterprise",
         }
     }
 
     pub fn needs_password(self) -> bool {
-        matches!(self, Security::Wpa2 | Security::Wpa2Wpa3 | Security::Wpa3)
+        matches!(self, Security::Wpa2 | Security::Wpa2Wpa3 | Security::Wpa3 | Security::Enterprise)
+    }
+
+    /// A user name too (802.1X).
+    pub fn needs_username(self) -> bool {
+        self == Security::Enterprise
     }
 }
 
@@ -297,7 +304,7 @@ impl Bss {
                     Security::Wpa3
                 } else if psk {
                     Security::Wpa2
-                } else if r.akms.contains(&AKM_8021X) {
+                } else if r.akms.iter().any(|&a| a == AKM_8021X || a == AKM_8021X_SHA256) {
                     Security::Enterprise
                 } else {
                     Security::Legacy

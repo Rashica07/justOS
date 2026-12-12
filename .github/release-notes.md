@@ -2,6 +2,11 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
 
+## Novità della 0.19.0
+
+- **Wi-Fi delle università e delle aziende**: le reti WPA2/WPA3-Enterprise (802.1X), eduroam compresa. Si scrivono nome utente e password in Impostazioni › Wi-Fi (o `wifi connect <rete> <password> <utente>` nel terminale). Metodi EAP-PEAP con MSCHAPv2 ed EAP-TTLS con MSCHAPv2 o PAP, dentro un tunnel TLS 1.2; l'identità esterna è anonima (`anonymous@dominio`). Il certificato del server viene ricordato al primo accesso e un server diverso, dopo, viene rifiutato, come fanno Windows e Android. Le credenziali restano cifrate con la chiave della macchina.
+- **Router vecchi**: le reti miste WPA/WPA2, con la chiave di gruppo TKIP, ora si collegano (prima: «non supportata»).
+
 ## Novità della 0.18.0
 
 - **App Android vere**: *App Android* dal Negozio fa girare gli `.apk` in una finestra di justOS. Provate: F-Droid (sfoglia e scarica il catalogo in HTTPS), NewPipe, KeePassDX, VLC, Thunderbird, Catima, Aegis, Markor, Binary Eye e le app Fossify (Orologio, Calendario, Galleria, Musica, File). **Organic Maps** scarica la mappa del mondo e la disegna con OpenGL ES; zoom, trascinamento e menu funzionano.

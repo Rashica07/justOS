@@ -6,6 +6,7 @@
 //! Needs python3 with the 'cryptography' package; `make test-wifi` runs it
 //! (`cargo test -p justwifi -- --ignored`).
 
+use crate::eap::EapConfig;
 use crate::frame::{Mac, Security};
 use crate::sim;
 use crate::sta::{Failure, Out, RxInfo, State, Station};
@@ -36,11 +37,14 @@ struct Rig {
     xid: u32,
     pongs: u32,
     link: bool,
+    /// Where the simulator writes its certificate authority (ca.der).
+    pki: std::path::PathBuf,
 }
 
 impl Drop for Rig {
     fn drop(&mut self) {
         let _ = self.ap.kill();
+        let _ = std::fs::remove_dir_all(&self.pki);
     }
 }
 
@@ -82,9 +86,12 @@ impl Rig {
         let probe = UdpSocket::bind("127.0.0.1:0").unwrap();
         let theirs = probe.local_addr().unwrap().port();
         drop(probe);
+        let pki = std::env::temp_dir().join(format!("apsim-pki-{}", std::process::id()));
+        std::fs::create_dir_all(&pki).unwrap();
         let script = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../scripts/wifi/apsim.py");
         let mut ap = Command::new("python3")
             .args([script, "--listen", &theirs.to_string(), "--peer", &ours.to_string(), "--rekey", "2"])
+            .env("APSIM_PKI", &pki)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .spawn()
@@ -102,7 +109,7 @@ impl Rig {
         });
         std::thread::sleep(Duration::from_millis(500));
         Rig {
-            sta: Station::new(MAC, &[7; 32], &[1, 6, 11, 36, 44, 52]),
+            sta: Station::new(MAC, &[7; 32], &[1, 6, 11, 36, 40, 44, 48, 52]),
             sock,
             peer: format!("127.0.0.1:{theirs}"),
             channel: 0,
@@ -116,6 +123,7 @@ impl Rig {
             xid: 0x1234,
             pongs: 0,
             link: false,
+            pki,
         }
     }
 
@@ -251,6 +259,25 @@ impl Rig {
     fn join(&mut self, ssid: &str, pw: Option<&str>) {
         let now = self.now();
         self.sta.connect(ssid.as_bytes(), pw.map(|p| p.as_bytes()), now);
+        self.online(ssid);
+    }
+
+    /// Joins an 802.1X network, gets an address, pings twice.
+    fn join_enterprise(&mut self, ssid: &str, login: EapConfig) {
+        let now = self.now();
+        self.sta.connect_enterprise(ssid.as_bytes(), login, now);
+        self.online(ssid);
+    }
+
+    /// Tries an 802.1X network that must refuse us.
+    fn refused(&mut self, ssid: &str, login: EapConfig) -> Option<Failure> {
+        let now = self.now();
+        self.sta.connect_enterprise(ssid.as_bytes(), login, now);
+        assert!(self.run(15000, &|r| r.sta.status().state == State::Idle), "{ssid} never gave up");
+        self.sta.status().failure
+    }
+
+    fn online(&mut self, ssid: &str) {
         assert!(self.run(8000, &|r| r.link), "joined {ssid}: {:?}", self.sta.status());
         self.xid += 1;
         self.dhcp(1, None);
@@ -281,6 +308,7 @@ fn station_against_simulated_access_points() {
     assert_eq!(sec("justOS-misto"), Some(Security::Wpa2Wpa3));
     assert_eq!(sec("justOS-wpa3"), Some(Security::Wpa3));
     assert_eq!(sec("justOS-h2e"), Some(Security::Wpa3));
+    assert_eq!(sec("justOS-wpa-misto"), Some(Security::Wpa2));
     assert_eq!(nets[0].name(), "justOS-aperta"); // the strongest first
 
     // Open network.
@@ -317,8 +345,94 @@ fn station_against_simulated_access_points() {
     r.join("justOS-h2e", Some("password-h2e"));
     assert!(r.ap_said("(hash-to-element)"));
 
+    // WPA/WPA2 mixed mode: CCMP for us, broadcasts under TKIP; the
+    // simulator's ARP request after a new TKIP group key gets its answer.
+    r.join("justOS-wpa-misto", Some("password-tkip"));
+    assert!(r.run(5000, &|r| r.ap_said("ap justOS-wpa-misto: ARP reply")), "TKIP group key");
+    r.sta.disconnect();
+
     // Transition mode: SAE is chosen.
     r.join("justOS-misto", Some("password-misto"));
     assert!(r.ap_said("4-way handshake done with 52:54:00:12:34:56 (AKM 8)"));
     r.sta.disconnect();
+}
+
+fn login(identity: &str, password: &str) -> EapConfig {
+    EapConfig {
+        identity: identity.as_bytes().to_vec(),
+        anonymous: None,
+        password: password.as_bytes().to_vec(),
+        ttls_pap: false,
+        domain: None,
+        pin: None,
+    }
+}
+
+fn wall() -> u64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs()
+}
+
+#[test]
+#[ignore]
+fn station_against_simulated_enterprise_networks() {
+    let mut r = Rig::new();
+    let now = r.now();
+    r.sta.scan(now);
+    assert!(r.run(5000, &|r| !r.sta.status().scanning));
+    let nets = r.sta.networks();
+    let peap = nets.iter().find(|n| n.name() == "justOS-peap").expect("justOS-peap");
+    assert_eq!(peap.security(), Security::Enterprise);
+    assert!(peap.security().needs_username());
+
+    // No login: the user must be asked for one.
+    let now = r.now();
+    r.sta.connect(b"justOS-peap", Some(b"x"), now);
+    r.run(300, &|_| false);
+    assert_eq!(r.sta.status().failure, Some(Failure::NeedPassword));
+
+    // PEAP with MS-CHAPv2, trusting the first certificate seen.
+    r.join_enterprise("justOS-peap", login("mario@uni.example", "password-eap"));
+    assert!(r.ap_said("MS-CHAPv2: mario@uni.example authenticated"));
+    assert!(r.ap_said("4-way handshake done"));
+    let pin = r.sta.eap_pin().expect("the server's certificate");
+    r.sta.disconnect();
+
+    // The CA the simulator made: a domain check against it.
+    let ca = std::fs::read(r.pki.join("ca.der")).expect("ca.der");
+    let cert = justtls::x509::parse(&ca).expect("CA certificate");
+    let root = justtls::x509::Root {
+        subject: cert.subject.to_vec(),
+        key: justtls::x509::parse_spki(cert.spki).expect("CA key"),
+    };
+    let roots: &'static [justtls::x509::Root] = Vec::leak(vec![root]);
+    r.sta.set_tls(roots, |b| b.iter_mut().enumerate().for_each(|(i, x)| *x = (i as u8).wrapping_mul(37) ^ 0x5A), wall());
+
+    // TTLS with MS-CHAPv2, the domain checked.
+    let mut l = login("anna", "password-anna");
+    l.domain = Some("uni.example".to_string());
+    r.join_enterprise("justOS-ttls", l);
+    assert!(r.ap_said("MS-CHAPv2: anna authenticated"));
+    r.sta.disconnect();
+
+    // TTLS with PAP, the certificate pinned.
+    let mut l = login("mario@uni.example", "password-eap");
+    l.ttls_pap = true;
+    l.pin = Some(pin);
+    r.join_enterprise("justOS-ttls", l);
+    assert!(r.ap_said("TTLS/PAP: mario@uni.example authenticated"));
+    r.sta.disconnect();
+
+    // The wrong password.
+    assert_eq!(r.refused("justOS-peap", login("mario@uni.example", "sbagliata")), Some(Failure::WrongPassword));
+    let mut l = login("mario@uni.example", "sbagliata");
+    l.ttls_pap = true;
+    assert_eq!(r.refused("justOS-ttls", l), Some(Failure::WrongPassword));
+
+    // A server for another domain, or with another certificate.
+    let mut l = login("mario@uni.example", "password-eap");
+    l.domain = Some("other.example".to_string());
+    assert_eq!(r.refused("justOS-peap", l), Some(Failure::Certificate));
+    let mut l = login("mario@uni.example", "password-eap");
+    l.pin = Some([0x42; 32]);
+    assert_eq!(r.refused("justOS-peap", l), Some(Failure::Certificate));
 }

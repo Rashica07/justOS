@@ -3,7 +3,7 @@
 //! PSK-SHA256 and SAE (WPA3), all with CCMP.
 
 use crate::crypto::{cmac, hmac_sha1, kdf_sha256, key_unwrap, key_wrap, prf_sha1};
-use crate::frame::{Mac, AKM_PSK, AKM_PSK_SHA256, AKM_SAE, OUI_IEEE};
+use crate::frame::{Mac, AKM_8021X, AKM_8021X_SHA256, AKM_PSK, AKM_PSK_SHA256, AKM_SAE, OUI_IEEE};
 use alloc::vec::Vec;
 
 pub const ETHERTYPE: u16 = 0x888E;
@@ -25,6 +25,9 @@ pub enum Akm {
     Psk,
     PskSha256,
     Sae,
+    /// 802.1X (Enterprise): the PMK comes from EAP.
+    Eap,
+    EapSha256,
 }
 
 impl Akm {
@@ -33,6 +36,8 @@ impl Akm {
             AKM_PSK => Some(Akm::Psk),
             AKM_PSK_SHA256 => Some(Akm::PskSha256),
             AKM_SAE => Some(Akm::Sae),
+            AKM_8021X => Some(Akm::Eap),
+            AKM_8021X_SHA256 => Some(Akm::EapSha256),
             _ => None,
         }
     }
@@ -42,13 +47,16 @@ impl Akm {
             Akm::Psk => AKM_PSK,
             Akm::PskSha256 => AKM_PSK_SHA256,
             Akm::Sae => AKM_SAE,
+            Akm::Eap => AKM_8021X,
+            Akm::EapSha256 => AKM_8021X_SHA256,
         }
     }
 
     /// The key descriptor version in the key information.
     pub fn version(self) -> u16 {
         match self {
-            Akm::Psk => 2,       // HMAC-SHA1-128, AES key wrap
+            Akm::Psk | Akm::Eap => 2, // HMAC-SHA1-128, AES key wrap
+            Akm::EapSha256 => 3,
             Akm::PskSha256 => 3, // AES-128-CMAC, AES key wrap
             Akm::Sae => 0,       // as the AKM says: AES-128-CMAC
         }
@@ -79,8 +87,8 @@ pub fn derive_ptk(akm: Akm, pmk: &[u8], aa: &Mac, spa: &Mac, anonce: &[u8; 32], 
     let data = [a1, a2, n1, n2].concat();
     let label = b"Pairwise key expansion";
     let k = match akm {
-        Akm::Psk => prf_sha1(pmk, label, &data, 48),
-        Akm::PskSha256 | Akm::Sae => kdf_sha256(pmk, label, &data, 384),
+        Akm::Psk | Akm::Eap => prf_sha1(pmk, label, &data, 48),
+        Akm::PskSha256 | Akm::Sae | Akm::EapSha256 => kdf_sha256(pmk, label, &data, 384),
     };
     Ptk { kck: k[..16].try_into().unwrap(), kek: k[16..32].try_into().unwrap(), tk: k[32..48].try_into().unwrap() }
 }
@@ -88,8 +96,8 @@ pub fn derive_ptk(akm: Akm, pmk: &[u8], aa: &Mac, spa: &Mac, anonce: &[u8; 32], 
 /// The MIC of an EAPOL frame (with its MIC field zero).
 pub fn mic(akm: Akm, kck: &[u8], frame: &[u8]) -> [u8; 16] {
     match akm {
-        Akm::Psk => hmac_sha1(kck, &[frame])[..16].try_into().unwrap(),
-        Akm::PskSha256 | Akm::Sae => cmac(kck, &[frame]),
+        Akm::Psk | Akm::Eap => hmac_sha1(kck, &[frame])[..16].try_into().unwrap(),
+        Akm::PskSha256 | Akm::Sae | Akm::EapSha256 => cmac(kck, &[frame]),
     }
 }
 

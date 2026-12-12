@@ -8,6 +8,7 @@
 //! frames (it adds and checks the FCS, acknowledges, retries).
 
 use crate::crypto::{bip_check, ccmp_decrypt, ccmp_encrypt, psk};
+use crate::eap::{EapConfig, EapError, Peer};
 use crate::eapol::{self, Akm, GroupKey, Key, Ptk};
 use crate::frame::{self, Bss, Header, Mac, Rsn, Security};
 use crate::sae::{self, Sae};
@@ -16,6 +17,7 @@ use alloc::format;
 use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
+use justtls::x509::Root;
 use justtls::Drbg;
 
 /// What the card says about a frame it received.
@@ -78,6 +80,10 @@ pub enum Failure {
     Deauthenticated(u16),
     /// The access point is no longer heard.
     Lost,
+    /// 802.1X: the server's certificate is not the expected one.
+    Certificate,
+    /// 802.1X: the authentication server broke off (or is not genuine).
+    AuthServer,
 }
 
 impl Failure {
@@ -91,6 +97,8 @@ impl Failure {
             Failure::Timeout => String::from("il router non risponde"),
             Failure::Deauthenticated(r) => format!("disconnesso dal router (motivo {r})"),
             Failure::Lost => String::from("segnale perso"),
+            Failure::Certificate => String::from("il certificato del server non è quello atteso"),
+            Failure::AuthServer => String::from("il server di autenticazione non risponde come dovrebbe"),
         }
     }
 
@@ -105,6 +113,8 @@ impl Failure {
             Failure::Timeout => String::from("the access point does not answer"),
             Failure::Deauthenticated(r) => format!("disconnected by the access point (reason {r})"),
             Failure::Lost => String::from("signal lost"),
+            Failure::Certificate => String::from("the server's certificate is not the expected one"),
+            Failure::AuthServer => String::from("the authentication server broke off"),
         }
     }
 }
@@ -122,6 +132,8 @@ struct Scan {
 struct Target {
     ssid: Vec<u8>,
     password: Option<Vec<u8>>,
+    /// The login of an Enterprise network.
+    eap: Option<EapConfig>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -145,6 +157,8 @@ struct Conn {
     rsn_ie: Vec<u8>,
     rsnx: bool,
     pmf: bool,
+    /// The group cipher is TKIP (a mixed WPA/WPA2 network).
+    group_tkip: bool,
     step: Step,
     deadline: u64,
     tries: u32,
@@ -164,6 +178,10 @@ struct Conn {
     got_msg1: bool,
     last_beacon: u64,
     last_seq: Option<(u8, u16)>,
+    /// 802.1X: the EAP peer, and the last request answered (repeated by
+    /// the access point when our answer was lost).
+    eap: Option<Peer>,
+    eap_last: Option<(u8, Vec<u8>)>,
 }
 
 /// How long to listen on a channel while scanning (ms).
@@ -209,6 +227,29 @@ pub struct Station {
     reconnects: u32,
     reconnect_at: Option<u64>,
     out: Vec<Out>,
+    /// For 802.1X: trusted roots, randomness for TLS, the time (seconds
+    /// since 1970, 0 if unknown).
+    roots: &'static [Root],
+    tls_rng: fn(&mut [u8]),
+    wall: u64,
+    /// The SHA-256 of the authentication server's certificate, after an
+    /// 802.1X login.
+    eap_pin: Option<[u8; 32]>,
+}
+
+/// Randomness for TLS until [`Station::set_tls`] gives the system's:
+/// unpredictable enough for tests only.
+fn weak_rng(out: &mut [u8]) {
+    use core::sync::atomic::{AtomicU64, Ordering};
+    static STATE: AtomicU64 = AtomicU64::new(0x9E37_79B9_7F4A_7C15);
+    for b in out.iter_mut() {
+        let mut x = STATE.load(Ordering::Relaxed);
+        x ^= x << 13;
+        x ^= x >> 7;
+        x ^= x << 17;
+        STATE.store(x, Ordering::Relaxed);
+        *b = x as u8;
+    }
 }
 
 /// What [`Station::status`] reports.
@@ -243,7 +284,25 @@ impl Station {
             reconnects: 0,
             reconnect_at: None,
             out: Vec::new(),
+            roots: &[],
+            tls_rng: weak_rng,
+            wall: 0,
+            eap_pin: None,
         }
+    }
+
+    /// What 802.1X's TLS needs: the trusted roots, the system's random
+    /// generator, the time of day (seconds since 1970).
+    pub fn set_tls(&mut self, roots: &'static [Root], rng: fn(&mut [u8]), wall: u64) {
+        self.roots = roots;
+        self.tls_rng = rng;
+        self.wall = wall;
+    }
+
+    /// The SHA-256 of the certificate of the last 802.1X server that let
+    /// us in (to check it is the same next time).
+    pub fn eap_pin(&self) -> Option<[u8; 32]> {
+        self.eap_pin
     }
 
     /// Mixes more randomness in.
@@ -380,8 +439,21 @@ impl Station {
 
     /// Joins the network `ssid` with `password` (None for an open network).
     pub fn connect(&mut self, ssid: &[u8], password: Option<&[u8]>, now: u64) {
+        self.start_connect(Target { ssid: ssid.to_vec(), password: password.map(|p| p.to_vec()), eap: None }, now);
+    }
+
+    /// Joins the Enterprise (802.1X) network `ssid` with this login.
+    pub fn connect_enterprise(&mut self, ssid: &[u8], login: EapConfig, now: u64) {
+        let password = Some(login.password.clone());
+        self.start_connect(Target { ssid: ssid.to_vec(), password, eap: Some(login) }, now);
+    }
+
+    fn start_connect(&mut self, t: Target, now: u64) {
+        let ssid = t.ssid.clone();
+        let ssid = &ssid[..];
         self.leave(3, false);
-        self.target = Some(Target { ssid: ssid.to_vec(), password: password.map(|p| p.to_vec()) });
+        self.target = Some(t);
+        self.eap_pin = None;
         self.failure = None;
         self.reconnects = 0;
         self.reconnect_at = None;
@@ -439,7 +511,7 @@ impl Station {
             }
         }
         self.failure = Some(f);
-        let hopeless = matches!(f, Failure::WrongPassword | Failure::NeedPassword | Failure::Unsupported);
+        let hopeless = matches!(f, Failure::WrongPassword | Failure::NeedPassword | Failure::Unsupported | Failure::Certificate);
         if (was_up || self.reconnects > 0) && !hopeless && self.reconnects < 5 && self.target.is_some() {
             self.state = State::Searching;
             self.reconnect_at = Some(0);
@@ -461,7 +533,14 @@ impl Station {
         let rsn = bss.rsn.clone();
         let (akm, pmk) = match sec {
             Security::Open => (None, None),
-            Security::Legacy | Security::Enterprise => return self.fail(Failure::Unsupported),
+            Security::Legacy => return self.fail(Failure::Unsupported),
+            Security::Enterprise => {
+                if self.target.as_ref().is_none_or(|t| t.eap.is_none()) {
+                    return self.fail(Failure::NeedPassword);
+                }
+                let akms = &rsn.as_ref().unwrap().akms;
+                (Some(if akms.contains(&frame::AKM_8021X_SHA256) { Akm::EapSha256 } else { Akm::Eap }), None)
+            }
             _ => {
                 let Some(pw) = password.clone() else { return self.fail(Failure::NeedPassword) };
                 let akms = &rsn.as_ref().unwrap().akms;
@@ -497,7 +576,7 @@ impl Station {
             let ap_mfpc = ap.caps & frame::RSN_CAP_MFPC != 0;
             let ap_mfpr = ap.caps & frame::RSN_CAP_MFPR != 0;
             let bip_ok = ap.group_mgmt.is_none_or(|g| g == frame::CIPHER_BIP_CMAC);
-            if ap.group != frame::CIPHER_CCMP {
+            if ap.group != frame::CIPHER_CCMP && ap.group != frame::CIPHER_TKIP {
                 return self.fail(Failure::Unsupported);
             }
             if ap_mfpr && !bip_ok {
@@ -540,6 +619,7 @@ impl Station {
             rsn_ie,
             rsnx,
             pmf,
+            group_tkip: rsn.as_ref().is_some_and(|r| r.group == frame::CIPHER_TKIP),
             step: Step::Auth,
             deadline: 0,
             tries: 0,
@@ -558,6 +638,8 @@ impl Station {
             got_msg1: false,
             last_beacon: now,
             last_seq: None,
+            eap: None,
+            eap_last: None,
         });
         self.state = State::Authenticating;
         if akm == Some(Akm::Sae) {
@@ -797,12 +879,21 @@ impl Station {
         c.aid = u16::from_le_bytes([body[4], body[5]]) & 0x3FFF;
         c.tries = 0;
         let (aid, open) = (c.aid, c.akm.is_none());
+        let dot1x = matches!(c.akm, Some(Akm::Eap | Akm::EapSha256));
         if !open {
             c.step = Step::Keys;
             c.deadline = now + 5000;
             self.state = State::Handshake;
         }
         self.log(format!("associated, AID {aid}"));
+        if dot1x {
+            let login = self.target.as_ref().and_then(|t| t.eap.clone()).unwrap_or_default();
+            let c = self.conn.as_mut().unwrap();
+            c.eap = Some(Peer::new(login, self.roots, self.wall, self.tls_rng));
+            c.deadline = now + 10_000;
+            // EAPOL-Start: the access point asks who we are at once.
+            self.send_eapol(vec![2, 1, 0, 0]);
+        }
         if open {
             self.up();
         }
@@ -904,7 +995,14 @@ impl Station {
                 if body.len() < 8 || (body[3] >> 6) != gtk.id {
                     return;
                 }
-                let Some((pn, p)) = ccmp_decrypt(&gtk.key, &f[..h.len], body) else { return };
+                let got = if c.group_tkip {
+                    // From the access point (FromDS): DA is addr1, SA addr3.
+                    let prio = h.qos.map_or(0, |q| (q & 0x0F) as u8);
+                    crate::tkip::decrypt(&gtk.key, &h.addr2, &h.addr1, &h.addr3, prio, body)
+                } else {
+                    ccmp_decrypt(&gtk.key, &f[..h.len], body)
+                };
+                let Some((pn, p)) = got else { return };
                 if pn <= c.gtk_pn {
                     return;
                 }
@@ -950,7 +1048,61 @@ impl Station {
         self.send_frame(&eth, true);
     }
 
+    /// An EAP packet (EAPOL type 0) from the authenticator.
+    fn on_eap(&mut self, raw: &[u8], now: u64) {
+        let Some(c) = &mut self.conn else { return };
+        if c.step != Step::Keys || raw.len() < 8 {
+            return;
+        }
+        let len = (u16::from_be_bytes([raw[2], raw[3]]) as usize).min(raw.len() - 4);
+        let p = &raw[4..4 + len];
+        let Some(peer) = c.eap.as_mut() else { return };
+        // A request we answered already: the access point lost our answer.
+        if p[0] == crate::eap::CODE_REQUEST {
+            if let Some((id, reply)) = &c.eap_last {
+                if *id == p[1] {
+                    let r = reply.clone();
+                    return self.send_eapol(r);
+                }
+            }
+        }
+        let step = peer.input(p);
+        c.deadline = now + 10_000;
+        let method = peer.method_name();
+        let pin = peer.server_pin();
+        if let Some(r) = step.reply {
+            let mut f = vec![raw[0].clamp(1, 2), 0];
+            f.extend_from_slice(&(r.len() as u16).to_be_bytes());
+            f.extend_from_slice(&r);
+            c.eap_last = Some((p[1], f.clone()));
+            self.send_eapol(f);
+        }
+        match step.done {
+            None => {}
+            Some(Ok(msk)) => {
+                let c = self.conn.as_mut().unwrap();
+                c.pmk = msk.get(..32).and_then(|k| k.try_into().ok());
+                c.eap = None;
+                c.deadline = now + 5000;
+                self.eap_pin = pin;
+                self.log(format!("802.1X: authenticated ({method})"));
+            }
+            Some(Err(e)) => {
+                self.log(format!("802.1X: {method} failed: {e:?}"));
+                self.fail(match e {
+                    EapError::Credentials => Failure::WrongPassword,
+                    EapError::Certificate => Failure::Certificate,
+                    EapError::Unsupported => Failure::Unsupported,
+                    EapError::Protocol => Failure::AuthServer,
+                });
+            }
+        }
+    }
+
     fn on_eapol(&mut self, raw: &[u8], now: u64) {
+        if raw.len() >= 4 && raw[1] == 0 {
+            return self.on_eap(raw, now);
+        }
         let Some(k) = Key::parse(raw) else { return };
         let Some(c) = &mut self.conn else { return };
         let Some(akm) = c.akm else { return };
