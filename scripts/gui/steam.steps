@@ -1,7 +1,6 @@
 # Steam updates itself and starts steamwebhelper (Chromium), which closed
 # and started again without showing the main window (winapps2): its logs
-# after a plain start, then Steam with the switches that keep its
-# Chromium in one process and off the GPU.
+# after a first start (it updates itself) and a second one.
 #
 # download steam.exe https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe
 serial export WAYLAND_DISPLAY=
@@ -31,12 +30,10 @@ serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\webhelper.txt" "C
 wait 15
 serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\console_log.txt"
 wait 15
-serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" -no-cef-sandbox -cef-disable-gpu -cef-disable-gpu-compositing -cef-in-process-gpu -cef-single-process &
+serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" &
 wait 240
-shot steam-flags
-serial ps
-wait 5
-serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\webhelper.txt" "C:\Program Files (x86)\Steam\logs\cef_log.txt"
+shot steam-again
+serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\cef_log.txt"
 wait 15
 serial ./wine64 taskkill /f /t /im steam.exe
 wait 10

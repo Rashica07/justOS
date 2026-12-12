@@ -10,7 +10,9 @@ process, which shows nothing under Wine; --in-process-gpu keeps the
 compositor in the process that owns the window, and the page appears.
 
 A program counts as built on Chromium when Chromium's V8 snapshot
-(v8_context_snapshot.bin or snapshot_blob.bin) is next to it, or, for the
+(v8_context_snapshot.bin or snapshot_blob.bin) or CEF's libcef.dll is next
+to it (Steam's steamwebhelper: its GPU process crashed three times and
+Steam closed it, with no window shown), or, for the
 browsers (Chromium, Chrome, Edge, Brave), which keep it in a folder named
 after their version, when their chrome_proxy.exe or msedge_proxy.exe is;
 only its browser process (no --type= on its command line) gets the
@@ -32,12 +34,12 @@ still gets --in-process-gpu: without it its window stays black.
 + * --disable-gpu-compositing, so Chromium draws with the processor, and
 + * --in-process-gpu, so the compositor runs in the process that owns the
 + * window (a GPU process drawing on another process's window shows nothing
-+ * under Wine). Its children, started with --type=, get them from it. */
++ * under Wine). CEF's programs (libcef.dll: Steam's steamwebhelper) too. Its children, started with --type=, get them from it. */
 +static void chromium_no_gpu(void)
 +{
 +    static const WCHAR flag[] = L" --disable-gpu --disable-gpu-compositing --in-process-gpu";
 +    static const WCHAR *files[] = { L"v8_context_snapshot.bin", L"snapshot_blob.bin",
-+                                    L"chrome_proxy.exe", L"msedge_proxy.exe" };
++                                    L"chrome_proxy.exe", L"msedge_proxy.exe", L"libcef.dll" };
 +    RTL_USER_PROCESS_PARAMETERS *params = NtCurrentTeb()->Peb->ProcessParameters;
 +    UNICODE_STRING *cmd = &params->CommandLine, *image = &params->ImagePathName, name;
 +    OBJECT_ATTRIBUTES attr;
