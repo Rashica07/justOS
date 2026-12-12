@@ -16,8 +16,10 @@ serial export M=inst
 serial ./wine64 cmd /v:on /c "start /wait Z:\home\steam.exe /S & echo !M!-steam=!errorlevel!"
 until 600 inst-steam=
 serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" &
-wait 300
+wait 420
 shot steam-plain
+wait 120
+shot steam-plain2
 serial ps
 wait 5
 serial ./wine64 taskkill /f /t /im steam.exe
@@ -31,9 +33,11 @@ wait 15
 serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\console_log.txt"
 wait 15
 serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" &
-wait 240
+wait 120
 shot steam-again
-serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\cef_log.txt"
+wait 120
+shot steam-again2
+serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\webhelper.txt"
 wait 15
 serial ./wine64 taskkill /f /t /im steam.exe
 wait 10
