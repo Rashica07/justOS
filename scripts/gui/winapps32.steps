@@ -1,0 +1,67 @@
+# More everyday Windows programs: Spotify, Slack, Notion, Obsidian and the
+# Epic Games Launcher, each installed with its own installer (inst-<name>=
+# in the serial log), then opened in its window (<name>.jpg) and closed.
+#
+# download spotify.exe https://download.scdn.co/SpotifySetup.exe
+# download slack.exe https://slack.com/ssb/download-win64
+# download notion.exe https://www.notion.so/desktop/windows/download
+# download obsidian.exe gh:obsidianmd/obsidian-releases:Obsidian-[0-9.]+\.exe
+# download epic.msi https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\spotify.exe /silent & echo !M!-spotify=!errorlevel!" &
+until 900 inst-spotify=
+wait 60
+serial ./wine64 taskkill /f /im Spotify.exe
+wait 10
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\slack.exe -s & echo !M!-slack=!errorlevel!" &
+until 900 inst-slack=
+wait 60
+serial ./wine64 taskkill /f /im slack.exe
+wait 10
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\notion.exe /S & echo !M!-notion=!errorlevel!"
+until 900 inst-notion=
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\obsidian.exe /S & echo !M!-obsidian=!errorlevel!"
+until 900 inst-obsidian=
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\epic.msi /qn & echo !M!-epic=!errorlevel!"
+until 1200 inst-epic=
+serial ./wine64 taskkill /f /im Notion.exe /im Obsidian.exe
+wait 10
+shot installed
+serial ./wine64 cmd /c dir /s /b C:\Spotify.exe C:\slack.exe C:\Notion.exe C:\Obsidian.exe C:\EpicGamesLauncher.exe
+wait 90
+serial ./wine64 "C:\users\root\AppData\Roaming\Spotify\Spotify.exe" &
+wait 120
+shot spotify
+serial ./wine64 taskkill /f /im Spotify.exe
+wait 10
+serial ./wine64 "C:\users\root\AppData\Local\slack\slack.exe" &
+wait 120
+shot slack
+serial ./wine64 taskkill /f /im slack.exe
+wait 10
+serial ./wine64 "C:\users\root\AppData\Local\Programs\Notion\Notion.exe" &
+wait 120
+shot notion
+serial ./wine64 taskkill /f /im Notion.exe
+wait 10
+serial ./wine64 "C:\users\root\AppData\Local\Programs\Obsidian\Obsidian.exe" &
+wait 120
+shot obsidian
+serial ./wine64 taskkill /f /im Obsidian.exe
+wait 10
+serial ./wine64 "C:\Program Files (x86)\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe" &
+wait 180
+shot epic
+serial ./wine64 taskkill /f /im EpicGamesLauncher.exe
+wait 10
+serial shutdown
+wait 20
