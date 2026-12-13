@@ -1,0 +1,69 @@
+services: with a display, start services on the user's desktop.
+
+Services ran in their own window station, where Wine has only its null
+display driver: a service that sets up Direct3D (the Epic Games
+Launcher's updater, an Unreal program) got no OpenGL pixel format from
+wined3d ("Failed to find a suitable pixel format") and crashed, so the
+launcher downloaded its update again and again and never opened. When
+services.exe has a display (WAYLAND_DISPLAY or DISPLAY), services run on
+the user's desktop and get the variables the display driver needs, as
+they get Direct3D in session 0 on Windows. Without one, nothing changes.
+
+--- a/programs/services/services.c
++++ b/programs/services/services.c
+@@ -908,6 +908,15 @@
+     return ERROR_NOT_ENOUGH_SERVER_MEMORY;
+ }
+ 
++/* Whether services.exe was started with a display (Wayland or X11) to reach. */
++static BOOL have_display(void)
++{
++    WCHAR val[MAX_PATH];
++
++    return GetEnvironmentVariableW( L"WAYLAND_DISPLAY", val, ARRAY_SIZE(val) ) ||
++           GetEnvironmentVariableW( L"DISPLAY", val, ARRAY_SIZE(val) );
++}
++
+ static DWORD service_start_process(struct service_entry *service_entry, struct process_entry **new_process,
+                                    BOOL *shared_process)
+ {
+@@ -1022,7 +1031,11 @@
+ 
+     ZeroMemory(&si, sizeof(STARTUPINFOW));
+     si.cb = sizeof(STARTUPINFOW);
+-    if (!(service_entry->config.dwServiceType & SERVICE_INTERACTIVE_PROCESS))
++    /* With a display, services run on the user's desktop, where Direct3D
++     * and OpenGL work (in the services' own window station Wine has only its
++     * null driver, and wined3d gets no pixel format), and they get what the
++     * display driver needs to reach it. */
++    if (!(service_entry->config.dwServiceType & SERVICE_INTERACTIVE_PROCESS) && !have_display())
+     {
+         si.lpDesktop = (WCHAR *)L"__wineservice_winstation\\Default";
+     }
+@@ -1041,6 +1054,26 @@
+         }
+         CloseHandle(token);
+     }
++    if (environment && have_display())
++    {
++        static const WCHAR *display_vars[] =
++        {
++            L"WAYLAND_DISPLAY", L"XDG_RUNTIME_DIR", L"DISPLAY", L"XAUTHORITY",
++            L"GALLIUM_OVERRIDE_CPU_CAPS", L"PULSE_SERVER",
++        };
++        WCHAR val[MAX_PATH];
++        unsigned int i;
++
++        for (i = 0; i < ARRAY_SIZE(display_vars); i++)
++        {
++            UNICODE_STRING name, value;
++
++            if (!GetEnvironmentVariableW( display_vars[i], val, ARRAY_SIZE(val) )) continue;
++            RtlInitUnicodeString( &name, display_vars[i] );
++            RtlInitUnicodeString( &value, val );
++            RtlSetEnvironmentVariable( (WCHAR **)&environment, &name, &value );
++        }
++    }
+ 
+     service_entry->status.dwCurrentState = SERVICE_START_PENDING;
+     service_entry->status.dwControlsAccepted = 0;

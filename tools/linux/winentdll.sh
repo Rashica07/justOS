@@ -104,6 +104,12 @@
 #    was created is created again before files go there;
 #  - zz-msi-keep-unpatched.patch: with WINE_MSI_KEEP_UNPATCHED set, a file
 #    whose patch fails stays at its old version and the install goes on;
+#  - services-desktop-display.patch (services.exe, also built here): with a
+#    display, services run on the user's desktop with the variables of its
+#    driver, not in a window station of their own where Wine has only its
+#    null driver: the Epic Games Launcher's updater service (an Unreal
+#    program) got no OpenGL pixel format for Direct3D there, crashed, and
+#    the launcher downloaded its update again and again;
 #  - winemenubuilder-wait-for-icon.patch (winemenubuilder.exe, also built
 #    here): a shortcut whose icon file is not there yet (an installer writes
 #    its icons after its shortcuts) waits for the installer to end, rather
@@ -178,7 +184,7 @@ KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
 DLLS="ntdll cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite"
 DLLS32="ntdll shell32 dwrite"
-PROGRAMS="cmd taskkill winemenubuilder"
+PROGRAMS="cmd taskkill winemenubuilder services"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows
 
 [ -f "$WIN/ntdll.dll" ] || exit 0
