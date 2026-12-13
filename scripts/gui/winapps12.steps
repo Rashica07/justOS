@@ -1,0 +1,50 @@
+# Node.js runs once installed; Brave starts from where its installer put it
+# (per user); Discord's Squirrel installer: its log; Krita: the crash
+# report DrMingw writes (kritacrash.log, with the nearest exported names).
+#
+# download node.msi https://nodejs.org/dist/v22.12.0/node-v22.12.0-x64.msi
+# download krita.exe https://download.kde.org/stable/krita/5.2.9/krita-x64-5.2.9-setup.exe
+# download brave.exe gh:brave/brave-browser:BraveBrowserStandaloneSilentSetup\.exe
+# download discord.exe https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\node.msi /qn & echo !M!-node=!errorlevel!" &
+until 900 inst-node=
+wait 10
+serial ./wine64 "C:\Program Files\nodejs\node.exe" -p "'node-ok-'+(6*7)"
+wait 40
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\discord.exe --silent & echo !M!-discord=!errorlevel!" &
+until 900 inst-discord=
+wait 30
+shot discord
+serial ./wine64 taskkill /f /t /im discord.exe
+wait 15
+serial ./wine64 cmd /c findstr /n /c:"Exception" /c:"rror" /c:"ailed" "C:\users\root\AppData\Local\SquirrelTemp\SquirrelSetup.log"
+wait 20
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\brave.exe & echo !M!-brave=!errorlevel!" &
+until 900 inst-brave=
+wait 30
+serial ./wine64 "C:\users\root\AppData\Local\BraveSoftware\Brave-Browser\Application\brave.exe" --no-first-run https://example.com &
+wait 180
+shot brave
+serial ./wine64 taskkill /f /t /im brave.exe
+wait 20
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\krita.exe /S & echo !M!-krita=!errorlevel!" &
+until 900 inst-krita=
+serial ./wine64 "C:\Program Files\Krita (x64)\bin\krita.exe" &
+wait 200
+shot krita
+serial ./wine64 taskkill /f /im krita.exe
+wait 20
+serial ./wine64 cmd /c type "C:\users\root\AppData\Local\kritacrash.log"
+wait 30
+serial shutdown
+wait 30
