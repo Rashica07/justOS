@@ -13,15 +13,18 @@ wait 120
 serial export WAYLAND_DISPLAY=wayland-0
 serial export XDG_RUNTIME_DIR=/home/tmp
 serial export WINEDEBUG=err+all,fixme-all
-serial ./wine64 Z:\home\d3dtest.exe gl 20
-wait 60
+serial ./wine64 Z:\home\d3dtest.exe gl 60 &
+wait 40
+shot d3d-gl
+wait 40
 serial ./wine64 Z:\home\d3dtest.exe d3d11 20
 wait 60
 serial export M=inst
-serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\epic.msi /qn & echo !M!-epic=!errorlevel!"
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\epic.msi /qn > Z:\home\i.log 2>&1 & echo !M!-epic=!errorlevel!"
 until 1200 inst-epic=
-serial export WINEDEBUG=err+all,fixme-all,+wgl,+d3d_caps
-serial ./wine64 "C:\Program Files\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe" > /home/e.log 2>&1 &
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme-all,+wgl,+d3d_caps ./wine64 'C:\Program Files\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe' > /home/e.log 2>&1" &
+serial cd sys:/usr/lib/wine
 wait 120
 shot epic
 serial export WINEDEBUG=-all
