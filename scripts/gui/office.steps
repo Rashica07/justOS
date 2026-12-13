@@ -15,7 +15,9 @@ serial export WINEDEBUG=err+all,fixme-all
 serial ./wine64 Z:\home\office.exe &
 wait 300
 shot office-setup
+serial cd sys:/usr/bin
 serial ./sh -c "n=0; while [ ! -f '/home/.wine/drive_c/Program Files/Microsoft Office/root/Office16/POWERPNT.EXE' ] && [ $n -lt 200 ]; do sleep 15; n=$((n+1)); done; ls '/home/.wine/drive_c/Program Files/Microsoft Office/root/Office16/' | grep -i -c . ; echo office-files-$(echo ready)"
+serial cd sys:/usr/lib/wine
 until 3300 office-files-ready
 shot office-installing
 wait 300

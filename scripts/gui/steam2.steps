@@ -23,14 +23,20 @@ wait 480
 shot steam-first
 serial ./wine64 taskkill /f /t /im steam.exe
 wait 40
-serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme+all,warn+font,warn+gdi,warn+bitmap,warn+uniscribe,warn+winhttp,warn+winsock,warn+wininet ./wine64 'C:\Program Files (x86)\Steam\steam.exe' 2>/home/steam-trace.log" &
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme+all,warn+font,warn+gdi,warn+bitmap,warn+uniscribe,warn+winhttp,warn+winsock,warn+wininet,warn+dwrite ./wine64 'C:\Program Files (x86)\Steam\steam.exe' 2>/home/steam-trace.log" &
+serial cd sys:/usr/lib/wine
 wait 240
 shot steam-trace
 serial ./wine64 taskkill /f /t /im steam.exe
 wait 40
+serial cd sys:/usr/bin
 serial ./sh -c "wc -l /home/steam-trace.log; sed 's/^[0-9a-f]*://; s/0x[0-9a-f]*/X/g; s/[0-9][0-9]*/N/g' /home/steam-trace.log | cut -c1-160 | sort | uniq -c | sort -rn | head -150"
+serial cd sys:/usr/lib/wine
 wait 60
+serial cd sys:/usr/bin
 serial ./sh -c "grep -a -i -m 60 'websocket\|winhttp:\|font:.*fail\|string length\|transport' /home/steam-trace.log | cut -c1-220"
+serial cd sys:/usr/lib/wine
 wait 40
 serial ./wine64 cmd /c type "C:\Program Files (x86)\Steam\logs\webhelper.txt"
 wait 15
