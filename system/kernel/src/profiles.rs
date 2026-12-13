@@ -1,4 +1,4 @@
-//! The profiles chosen in the setup (Base, Strumenti Studio, JustOS Dev
+//! The profiles chosen in the setup (Base, School Kit, JustOS Dev
 //! Kit): their manifests on disk and the installation of their programs in
 //! the background.
 //!

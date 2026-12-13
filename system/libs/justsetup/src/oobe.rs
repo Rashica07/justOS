@@ -29,7 +29,7 @@ pub enum Step {
     Appearance,
     /// Pairing a phone with JustOS Link (can be skipped).
     Link,
-    /// Base, Strumenti Studio, JustOS Dev Kit (several at once).
+    /// Base, School Kit, JustOS Dev Kit (several at once).
     Profiles,
     Done,
 }

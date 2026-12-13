@@ -273,11 +273,12 @@ fn is_android(name: &str) -> bool {
     lower.ends_with(".apk") || lower.ends_with(".dex") || lower.ends_with(".jar")
 }
 
-/// justScript programs: sources (`.as`, the old `.arcs`) and packages
-/// (`.arc`, or a file that starts with `ARC\0`), which `justscript` runs.
+/// justScript programs: sources (`.as`, the old `.arcs`), packages (`.arc`,
+/// or a file that starts with `ARC\0`) and projects the Negozio installed
+/// (`.asp`, a zip), which `justscript` runs.
 pub fn is_script(name: &str) -> bool {
     let lower = name.to_ascii_lowercase();
-    lower.ends_with(".as") || lower.ends_with(".arcs") || lower.ends_with(".arc")
+    lower.ends_with(".as") || lower.ends_with(".arcs") || lower.ends_with(".arc") || lower.ends_with(".asp")
 }
 
 /// The program that runs justScript programs (system/apps/justscript).

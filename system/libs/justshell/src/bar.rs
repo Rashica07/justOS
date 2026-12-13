@@ -23,8 +23,8 @@ const SPLIT_QUICK: u32 = 2;
 pub const SCALE_MS: u32 = 500;
 pub const BOTTOM_MS: u32 = 600;
 pub const BG_MS: u32 = 500;
-/// The view going out: out of focus and away (eased), and its scale.
-pub const OUT_FADE_MS: u32 = 300;
+/// The view going out: faded away quickly (eased), and its scale.
+pub const OUT_FADE_MS: u32 = 160;
 pub const VIEW_SCALE_MS: u32 = 450;
 /// The view coming in waits so that the bar has started to change shape,
 /// then comes into focus on the bar's spring.
@@ -738,7 +738,7 @@ mod tests {
         let (inn, out) = b.views(1000 + IN_DELAY_MS as u64 + 100);
         assert!(inn.alpha > 0.4 && inn.alpha < 0.9, "{}", inn.alpha);
         let o = out.unwrap().alpha;
-        assert!(o > 0.05 && o < 0.4, "{o}");
+        assert!(o < 0.4, "{o}");
         assert_eq!(b.views(1000 + OUT_FADE_MS as u64).1.unwrap().alpha, 0.0);
         let (inn, out) = b.views(1000 + (IN_DELAY_MS + IN_FADE_MS) as u64);
         assert_eq!((inn.alpha, inn.scale), (1.0, 1.0));

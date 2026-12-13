@@ -1,6 +1,6 @@
-# Strumenti Studio.
+# School Kit.
 id=student
-name=Strumenti Studio
+name=School Kit
 icon=graduation-cap
 summary=Modalità Focus ed esame con timer Pomodoro nella barra, scrivanie salvate come sessioni, annotazioni e testo dalle catture.
 order=1

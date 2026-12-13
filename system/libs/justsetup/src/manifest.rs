@@ -3,7 +3,7 @@
 //!
 //! ```text
 //! id=student
-//! name=Strumenti Studio
+//! name=School Kit
 //! icon=graduation-cap
 //! summary=Modalità Focus con timer, sessioni delle scrivanie...
 //! order=1

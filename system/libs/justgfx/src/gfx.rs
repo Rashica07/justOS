@@ -840,6 +840,21 @@ impl Canvas {
 
     /// Copies `src` from (`sx`, `sy`) into the rounded rectangle `r`.
     pub fn blit_round_from(&mut self, src: &Canvas, sx: i32, sy: i32, r: Rect, rad: i32, tint: u32) {
+        self.blit_round_faded_from(src, sx, sy, r, rad, tint, 255);
+    }
+
+    /// [`blit_round`](Self::blit_round), the glass all faded by `opacity`
+    /// (0..=255): glass coming in, not the blur at once and its tint after.
+    pub fn blit_round_faded(&mut self, src: &Canvas, r: Rect, rad: i32, tint: u32, opacity: u32) {
+        self.blit_round_faded_from(src, r.x, r.y, r, rad, tint, opacity);
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn blit_round_faded_from(&mut self, src: &Canvas, sx: i32, sy: i32, r: Rect, rad: i32, tint: u32, opacity: u32) {
+        let opacity = opacity.min(255);
+        if opacity == 0 {
+            return;
+        }
         let r = self.up(r);
         let rad = (rad * self.scale).min(r.w / 2).min(r.h / 2);
         let area = r.intersect(&self.clip);
@@ -861,7 +876,7 @@ impl Canvas {
                 }
                 let px = src.pixel(sxx, syy);
                 let s = blend(px, tint, ta);
-                self.put(x, y, s, (px >> 24) * cov / 16);
+                self.put(x, y, s, (px >> 24) * cov * opacity / (16 * 255));
             }
         }
     }
@@ -1089,6 +1104,52 @@ impl Canvas {
                 if a != 0 {
                     let i = row + x as usize;
                     self.px[i] = if self.layer { over(self.px[i], s, a) } else { blend(self.px[i], s, a) };
+                }
+            }
+        }
+    }
+
+    /// Draws `img` bent: its rows spread evenly from `top` to `bottom`, and
+    /// the row drawn at height y goes from `span(y).0` to `span(y).1` (all in
+    /// units, fractions allowed). The genie of a window going into the
+    /// dock, narrower where it is nearer. Nearest pixel, fast enough to
+    /// animate; with its alpha and faded by `opacity`.
+    pub fn draw_warped(&mut self, img: &Canvas, top: f32, bottom: f32, span: impl Fn(f32) -> (f32, f32), opacity: u32) {
+        if img.pw <= 0 || img.ph <= 0 || opacity == 0 || bottom - top < 0.5 {
+            return;
+        }
+        let s = self.scale as f32;
+        let (py0, py1) = ((top * s) as i32, (bottom * s + 0.999) as i32);
+        let (y0, y1) = (py0.max(self.clip.y), py1.min(self.clip.bottom()));
+        let rows = (bottom - top) * s;
+        for y in y0..y1 {
+            let v = (y as f32 + 0.5 - top * s) / rows;
+            if !(0.0..1.0).contains(&v) {
+                continue;
+            }
+            let sy = ((v * img.ph as f32) as i32).min(img.ph - 1);
+            let (l, r) = span((y as f32 + 0.5) / s);
+            let (l, r) = (l * s, r * s);
+            if r - l < 0.5 {
+                continue;
+            }
+            let x0 = (l as i32).max(self.clip.x);
+            let x1 = ((r + 0.999) as i32).min(self.clip.right());
+            if x0 >= x1 {
+                continue;
+            }
+            let step = ((img.pw as f32 / (r - l)) * 65536.0) as i64;
+            let srow = (sy * img.pw) as usize;
+            let row = (y * self.pw) as usize;
+            let mut fx = ((x0 as f32 + 0.5 - l) * img.pw as f32 / (r - l) * 65536.0) as i64;
+            for x in x0..x1 {
+                let sx = ((fx >> 16) as i32).clamp(0, img.pw - 1);
+                fx += step;
+                let c = img.px[srow + sx as usize];
+                let a = (c >> 24) * opacity / 255;
+                if a != 0 {
+                    let i = row + x as usize;
+                    self.px[i] = if self.layer { over(self.px[i], c, a) } else { blend(self.px[i], c, a) };
                 }
             }
         }

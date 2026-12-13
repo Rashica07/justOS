@@ -13,18 +13,19 @@ use crate::dev::input::{Key, KeyEvent};
 use crate::gui::gfx::{Canvas, Rect};
 use crate::gui::res;
 use crate::gui::text::{self, Font};
-use crate::gui::ui;
+use crate::gui::ui::{self, LineEdit};
 use crate::gui::wm::{Action, App};
 use crate::store::{self, Asset, CatalogApp, GhRepo, PackageInfo, Platform};
 use crate::sync::IrqLock;
 use crate::util::Size;
 use alloc::format;
 use alloc::string::{String, ToString};
+use alloc::vec;
 use alloc::vec::Vec;
 
 const SIDEBAR: i32 = 224;
 /// The categories and their symbols (names of lucide.dev).
-const SECTIONS: [(&str, &str); 11] = [
+const SECTIONS: [(&str, &str); 12] = [
     ("Scopri", "compass"),
     ("Ufficio", "file-text"),
     ("Multimedia", "music"),
@@ -34,14 +35,17 @@ const SECTIONS: [(&str, &str); 11] = [
     ("Strumenti", "wrench"),
     ("Internet", "globe"),
     ("Windows", "app-window"),
+    ("GitHub", "git-fork"),
     ("Installate", "download"),
     ("Aggiornamenti", "refresh-cw"),
 ];
 /// The filter by where apps come from: all, then each [`Origin`], then
 /// justOS's own (justScript included).
 const ORIGINS: [&str; 5] = ["Tutte", "Windows", "Linux", "Android", "justOS"];
-const UPDATES: usize = 10;
-const INSTALLED: usize = 9;
+const UPDATES: usize = 11;
+const INSTALLED: usize = 10;
+/// The page where a project's GitHub link is pasted.
+const GITHUB: usize = 9;
 const CARD_H: i32 = 90;
 /// The corners of an app's card (a ModularPanel) and of the featured one.
 const CARD_RAD: i32 = 22;
@@ -130,7 +134,8 @@ impl Item {
             Item::Remote(a) => match a.platform {
                 Platform::Windows => Some(Origin::Windows),
                 Platform::Linux => Some(Origin::Linux),
-                Platform::Justos => None,
+                Platform::Android => Some(Origin::Android),
+                Platform::Justos | Platform::Script => None,
             },
         }
     }
@@ -176,6 +181,20 @@ enum Remote {
 }
 
 static REMOTE: IrqLock<Remote> = IrqLock::new(Remote::Idle);
+
+/// The project of a pasted link, looked up by a background thread.
+#[derive(Clone)]
+enum Link {
+    Idle,
+    /// Looking for a release of this project (`owner/repo`).
+    Busy(String),
+    /// The project, the release found and its files for justOS (none: no
+    /// release has one).
+    Found(GhRepo, String, Vec<Asset>),
+    Failed(String),
+}
+
+static LINK: IrqLock<Link> = IrqLock::new(Link::Idle);
 static CATALOG_READY: IrqLock<bool> = IrqLock::new(false);
 
 /// What the content shows.
@@ -204,6 +223,11 @@ pub struct Store {
     last: Rect,
     /// The filter by where apps come from, an index into [`ORIGINS`].
     origin: usize,
+    /// The GitHub page's field, whether it has the keyboard, and the
+    /// project last looked up from it.
+    link: LineEdit,
+    linking: bool,
+    looked: String,
 }
 
 fn load_items() -> Vec<Item> {
@@ -235,6 +259,9 @@ impl Store {
             sel: None,
             last: Rect::new(0, 0, 960, 620),
             origin: 0,
+            link: LineEdit::new("", 200),
+            linking: false,
+            looked: String::new(),
         }
     }
 
@@ -354,6 +381,7 @@ impl Store {
         self.scroll = 0;
         self.search.clear();
         self.searching = false;
+        self.linking = self.section == GITHUB;
         self.sel = None;
         Action::Redraw
     }
@@ -709,7 +737,7 @@ impl Store {
                         Font::Body,
                         ct.x + 14,
                         ct.y + 130,
-                        "Nessuna versione per justOS (Linux statico o Windows x64) in questa release.",
+                        "Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.",
                         ui::text_dim(),
                     );
                 }
@@ -721,7 +749,7 @@ impl Store {
                     k.row_box(c, r, justkit::corners(i, n, ROW_RAD, 6, false), false, false);
                     platform_chip(c, r.x + 16, r.y + 20, a.platform);
                     text::draw(c, Font::Strong16, r.x + 96, r.y + 12, &text::fit(Font::Strong16, &a.name, r.w - 240), ui::text());
-                    text::draw(c, Font::Small, r.x + 96, r.y + 34, &format!("{}", Size(a.size)), ui::text_dim());
+                    text::draw(c, Font::Small, r.x + 96, r.y + 34, &if a.platform == Platform::Script { String::from("app per justOS") } else { format!("{}", Size(a.size)) }, ui::text_dim());
                     let it = Item::Remote(self.asset_app(&repo, a));
                     self.draw_button(c, Self::get_btn(r), &it);
                 }
@@ -735,6 +763,251 @@ impl Store {
                 );
             }
         }
+    }
+
+    // ------------------------------------------------------------------------
+    // GitHub: a pasted link
+
+    fn on_link_page(&self) -> bool {
+        self.section == GITHUB && self.search.is_empty() && matches!(self.view, View::List)
+    }
+
+    /// The field, the found project's card and its two buttons (Annulla,
+    /// Installa).
+    fn link_parts(area: Rect) -> (Rect, Rect, Rect, Rect) {
+        let ct = Self::content(area);
+        let field = Rect::new(ct.x + 14, ct.y + 92, ct.w - 28, 40);
+        let card = Rect::new(ct.x + 12, ct.y + 152, ct.w - 24, 196);
+        let install = Rect::new(card.right() - 20 - 120, card.bottom() - 20 - 36, 120, 36);
+        let cancel = Rect::new(install.x - 10 - 110, install.y, 110, 36);
+        (field, card, cancel, install)
+    }
+
+    /// The rows of the release's other files, under the card.
+    fn link_rows(area: Rect, n: usize) -> Vec<Rect> {
+        let (_, card, _, _) = Self::link_parts(area);
+        (0..n).map(|i| Rect::new(card.x, card.bottom() + 44 + i as i32 * (62 + ROW_GAP), card.w, 62)).collect()
+    }
+
+    /// Looks the field's project up, once per project.
+    fn check_link(&mut self, again: bool) {
+        let Some(repo) = store::parse_repo_link(&self.link.text) else {
+            self.looked.clear();
+            *LINK.lock() = Link::Idle;
+            return;
+        };
+        if repo == self.looked && !again {
+            return;
+        }
+        self.looked = repo.clone();
+        *LINK.lock() = Link::Busy(repo.clone());
+        crate::task::spawn("store-link", move || {
+            let r = match store::github_compatible(&repo) {
+                Ok((p, tag, assets)) => Link::Found(p, tag, assets),
+                Err(e) => Link::Failed(e),
+            };
+            // A newer link may have been pasted meanwhile.
+            let mut l = LINK.lock();
+            if matches!(&*l, Link::Busy(r) if *r == repo) {
+                *l = r;
+            }
+        });
+    }
+
+    /// Forgets the link (Annulla).
+    fn clear_link(&mut self) {
+        self.link.set("");
+        self.looked.clear();
+        self.linking = true;
+        *LINK.lock() = Link::Idle;
+    }
+
+    /// The found project and its first (best) file, as an item.
+    fn link_item(&self) -> Option<(GhRepo, Vec<Asset>)> {
+        match LINK.lock().clone() {
+            Link::Found(p, _, assets) if !assets.is_empty() => Some((p, assets)),
+            _ => None,
+        }
+    }
+
+    fn draw_link(&mut self, c: &mut Canvas, area: Rect, focused: bool) {
+        let ct = Self::content(area);
+        let k = ui::kit();
+        let (field, card, cancel, install) = Self::link_parts(area);
+        text::draw(c, Font::Title, ct.x + 14, ct.y + 8, "GitHub", ui::text());
+        text::draw(
+            c,
+            Font::Body,
+            ct.x + 14,
+            ct.y + 56,
+            &text::fit(Font::Body, "Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.", ct.w - 30),
+            ui::text_dim(),
+        );
+        self.link.draw(c, field, "https://github.com/autore/progetto", self.linking && focused);
+        let state = LINK.lock().clone();
+        let mid = ct.x + ct.w / 2;
+        match state {
+            Link::Idle => {
+                let w = (ct.w - 24).min(460);
+                let (title, about) = if self.link.text.trim().is_empty() {
+                    ("Incolla un link con Ctrl+V", "Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.")
+                } else {
+                    ("Questo non sembra un link di GitHub", "Un link è fatto così: github.com/autore/progetto")
+                };
+                let h = k.empty_height(w, true, title, Some(about));
+                k.empty(c, Rect::new(mid - w / 2, card.y + 16, w, h), ui::symbol("git-fork"), title, Some(about));
+            }
+            Link::Busy(repo) => {
+                k.spinner(c, mid, card.y + 50, spin());
+                let msg = format!("Cerco una versione di {repo} per justOS…");
+                text::draw_centered(c, Font::Body, mid, card.y + 84, &text::fit(Font::Body, &msg, ct.w - 40), ui::text_dim());
+            }
+            Link::Failed(e) => {
+                let w = (ct.w - 24).min(460);
+                let h = k.alert_height(w, "danger", None, "GitHub non risponde", Some(&e));
+                k.alert(c, Rect::new(mid - w / 2, card.y, w, h), "danger", None, "GitHub non risponde", Some(&e));
+            }
+            Link::Found(p, tag, assets) if assets.is_empty() => {
+                let w = (ct.w - 24).min(500);
+                let about = if tag.is_empty() {
+                    format!("{} non ha ancora pubblicato release.", p.full_name)
+                } else {
+                    format!("Nessuna release di {} (l'ultima è {tag}) ha un programma per Linux statico, Windows x64 o Android.", p.full_name)
+                };
+                let h = k.alert_height(w, "warning", None, "Nessuna versione per justOS", Some(&about));
+                k.alert(c, Rect::new(mid - w / 2, card.y, w, h), "warning", None, "Nessuna versione per justOS", Some(&about));
+            }
+            Link::Found(p, tag, assets) => {
+                k.modular(c, card, [CARD_RAD; 4], false);
+                let name = p.full_name.rsplit('/').next().unwrap_or("");
+                draw_tile(c, Rect::new(card.x + 20, card.y + 20, 58, 58), name, 0xFF3B_4252);
+                let tx = card.x + 96;
+                text::draw(c, Font::Strong20, tx, card.y + 20, &text::fit(Font::Strong20, &p.full_name, card.right() - tx - 120), ui::text());
+                let stars = format!("{}", p.stars);
+                let sw = text::width(Font::Small, &stars);
+                k.text_mid(c, Font::Small, card.right() - 20 - sw, card.y + 32, &stars, ui::text_dim());
+                k.icon(c, "star", 14, card.right() - 20 - sw - 20, card.y + 25, ui::text_dim());
+                let about = if p.description.is_empty() { "Nessuna descrizione" } else { p.description.as_str() };
+                text::draw(c, Font::Small, tx, card.y + 50, &text::fit(Font::Small, about, card.right() - tx - 20), ui::text_dim());
+                k.tag(c, tx, card.y + 74, &format!("Versione {tag}"), ui::symbol("tag"), "info");
+                let a = &assets[0];
+                platform_chip(c, card.x + 20, card.y + 112, a.platform);
+                text::draw(
+                    c,
+                    Font::Body,
+                    card.x + 100,
+                    card.y + 112,
+                    &text::fit(Font::Body, &if a.platform == Platform::Script { format!("{} · app per justOS", a.name) } else { format!("{} · {}", a.name, Size(a.size)) }, card.w - 120),
+                    ui::text(),
+                );
+                let it = Item::Remote(self.asset_app(&p, a));
+                let fresh = self.button_state(&it).0 == "Ottieni";
+                let question = if fresh { "Vuoi installarla?" } else if it.installed().is_some() { "È installata." } else { "La sto installando…" };
+                k.text_mid(c, Font::Strong16, card.x + 20, install.y + install.h / 2, question, ui::text());
+                if fresh {
+                    ui::button(c, cancel, "Annulla", false, self.hover == Some(cancel));
+                    ui::button(c, install, "Installa", true, self.hover == Some(install));
+                } else {
+                    self.draw_button(c, install, &it);
+                }
+                if assets.len() > 1 {
+                    k.caps(c, Font::Caps, card.x + 4, card.bottom() + 18, "Altri file di questa versione", 1, ui::text_faint());
+                    let n = assets.len() - 1;
+                    for (i, (r, a)) in Self::link_rows(area, n).into_iter().zip(assets[1..].iter()).enumerate() {
+                        if r.bottom() > ct.bottom() - 34 {
+                            break;
+                        }
+                        k.row_box(c, r, justkit::corners(i, n, ROW_RAD, 6, false), false, false);
+                        platform_chip(c, r.x + 16, r.y + 20, a.platform);
+                        text::draw(c, Font::Strong16, r.x + 96, r.y + 12, &text::fit(Font::Strong16, &a.name, r.w - 240), ui::text());
+                        text::draw(c, Font::Small, r.x + 96, r.y + 34, &if a.platform == Platform::Script { String::from("app per justOS") } else { format!("{}", Size(a.size)) }, ui::text_dim());
+                        let it = Item::Remote(self.asset_app(&p, a));
+                        self.draw_button(c, Self::get_btn(r), &it);
+                    }
+                }
+                text::draw(
+                    c,
+                    Font::Small,
+                    ct.x + 14,
+                    ct.bottom() - 26,
+                    "Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.",
+                    ui::text_faint(),
+                );
+            }
+        }
+    }
+
+    fn link_targets(&self, area: Rect) -> Vec<Rect> {
+        let (field, _, cancel, install) = Self::link_parts(area);
+        let mut v = vec![field];
+        if let Some((_, assets)) = self.link_item() {
+            v.push(cancel);
+            v.push(install);
+            v.extend(Self::link_rows(area, assets.len() - 1).into_iter().map(Self::get_btn));
+        }
+        v
+    }
+
+    fn press_link(&mut self, area: Rect, ax: i32, ay: i32, double: bool) -> Action {
+        let (field, _, cancel, install) = Self::link_parts(area);
+        if field.contains(ax, ay) {
+            self.linking = true;
+            self.link.press(field, ax, double);
+            return Action::Redraw;
+        }
+        self.linking = false;
+        if let Some((p, assets)) = self.link_item() {
+            let first = Item::Remote(self.asset_app(&p, &assets[0]));
+            let fresh = self.button_state(&first).0 == "Ottieni";
+            if install.contains(ax, ay) {
+                return self.act(&first);
+            }
+            if fresh && cancel.contains(ax, ay) {
+                self.clear_link();
+                return Action::Redraw;
+            }
+            let ct = Self::content(area);
+            for (r, a) in Self::link_rows(area, assets.len() - 1).into_iter().zip(assets[1..].iter()) {
+                if r.bottom() <= ct.bottom() - 34 && Self::get_btn(r).contains(ax, ay) {
+                    let it = Item::Remote(self.asset_app(&p, a));
+                    return self.act(&it);
+                }
+            }
+        }
+        Action::Redraw
+    }
+
+    /// Keys on the GitHub page: the field's while it has the keyboard;
+    /// Invio installs what was found. None: not handled here.
+    fn key_link(&mut self, ev: &KeyEvent) -> Option<Action> {
+        if ev.key == Key::Enter {
+            if let Some((p, assets)) = self.link_item() {
+                let it = Item::Remote(self.asset_app(&p, &assets[0]));
+                return Some(self.act(&it));
+            }
+            self.check_link(true);
+            return Some(Action::Redraw);
+        }
+        // Typing on the page writes in the field.
+        if !self.linking && !ev.ctrl && matches!(ev.key, Key::Char(c) if !c.is_control()) {
+            self.linking = true;
+        }
+        if !self.linking {
+            return None;
+        }
+        if ev.key == Key::Escape {
+            self.linking = false;
+            return Some(Action::Redraw);
+        }
+        if self.link.key(ev) {
+            self.check_link(false);
+            return Some(Action::Redraw);
+        }
+        // Ctrl+1…0, Ctrl+F and the rest still work.
+        if ev.ctrl {
+            return None;
+        }
+        Some(Action::None)
     }
 
     /// A catalog entry for one file of a GitHub release.
@@ -946,6 +1219,8 @@ fn platform_chip(c: &mut Canvas, x: i32, y: i32, p: Platform) {
         Platform::Justos => ("sparkles", "info"),
         Platform::Windows => ("app-window", "neutral"),
         Platform::Linux => ("terminal", "neutral"),
+        Platform::Android => ("smartphone", "neutral"),
+        Platform::Script => ("code", "info"),
     };
     ui::kit().tag(c, x, y, p.name(), ui::symbol(icon), tone);
 }
@@ -1066,6 +1341,11 @@ impl App for Store {
         }
         if self.section == UPDATES && self.search.is_empty() {
             self.draw_updates(c, area);
+            c.set_clip(saved);
+            return;
+        }
+        if self.on_link_page() {
+            self.draw_link(c, area, focused);
             c.set_clip(saved);
             return;
         }
@@ -1205,6 +1485,9 @@ impl App for Store {
         if self.section == UPDATES && self.search.is_empty() {
             return self.press_updates(area, ax, ay);
         }
+        if self.on_link_page() {
+            return self.press_link(area, ax, ay, _double);
+        }
         if let Some(f) = Self::origin_rect(area) {
             if let Some(o) = ui::segments(f, ORIGINS.len()).iter().position(|s| s.contains(ax, ay)) {
                 return self.set_origin(o);
@@ -1253,6 +1536,7 @@ impl App for Store {
                     targets.extend(Self::repo_rows(area, r.len(), self.scroll));
                 }
             }
+            View::List if self.on_link_page() => targets.extend(self.link_targets(area)),
             View::List if self.section == UPDATES && self.search.is_empty() => {
                 targets.push(Self::check_btn(area));
                 targets.push(Self::all_btn(area));
@@ -1287,11 +1571,17 @@ impl App for Store {
     }
 
     fn key(&mut self, ev: KeyEvent) -> Action {
+        if self.on_link_page() {
+            if let Some(a) = self.key_link(&ev) {
+                return a;
+            }
+        }
         if ev.ctrl {
             return match ev.key {
                 // Ctrl+1…9 and 0: the categories down the sidebar.
                 Key::Char(c @ '1'..='9') => self.go(c as usize - '1' as usize),
-                Key::Char('0') => self.go(9),
+                Key::Char('0') => self.go(INSTALLED),
+                Key::Char('g' | 'G') => self.go(GITHUB),
                 Key::Char('u' | 'U') => self.go(UPDATES),
                 Key::Char('f' | 'F' | 'k' | 'K') => {
                     self.searching = true;
@@ -1442,6 +1732,7 @@ impl App for Store {
     fn animating(&self) -> bool {
         self.watching.iter().any(|id| store::job(id).is_some())
             || matches!(self.view, View::GitHub) && matches!(*REMOTE.lock(), Remote::Busy)
+            || self.on_link_page() && matches!(*LINK.lock(), Link::Busy(_))
             || appupdate::checking()
             || appupdate::list().iter().any(|u| matches!(u.state, appupdate::State::Downloading { .. }))
     }
@@ -1482,6 +1773,6 @@ impl App for Store {
             return true;
         }
         // Updates change from the service's thread.
-        matches!(self.view, View::GitHub) || self.section == UPDATES || appupdate::pending_count() > 0
+        matches!(self.view, View::GitHub) || self.section == UPDATES || self.on_link_page() || appupdate::pending_count() > 0
     }
 }

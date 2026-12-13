@@ -172,6 +172,13 @@ pub fn draw_icon_resampled(c: &mut Canvas, name: &str, big: i32, x: i32, y: i32,
     }
 }
 
+/// The same, at `opacity`: the launchpad's icons as they come in.
+pub fn draw_icon_resampled_faded(c: &mut Canvas, name: &str, big: i32, x: i32, y: i32, size: i32, opacity: u32) {
+    if with_icon_at(name, big, c.scale(), |img| c.draw_resampled(img, x, y, size, size, opacity)).is_none() {
+        draw_icon_faded(c, name, size >> 8, x >> 8, y >> 8, opacity);
+    }
+}
+
 /// A wallpaper that is a picture of one's own ("sys:/home/Immagini/x.png"),
 /// not one of the system's by name.
 fn is_path(name: &str) -> bool {
@@ -262,11 +269,16 @@ pub fn make_icon(name: &str, color: u32, platform: crate::store::Platform) -> Ve
     };
     let (lh, _) = text::metrics(Font::Title);
     text::draw_centered(&mut c, Font::Title, CELL / 2, CELL / 2 - lh / 2 - 6, &initials, 0xFFFF_FFFF);
-    // A badge: ">_" for Linux, a window for Windows.
+    // A badge: ">_" for Linux, "win" for Windows, "apk" for Android; a
+    // justScript app is justOS's own and has none.
+    if platform == crate::store::Platform::Script {
+        return super::qoi::encode(&c);
+    }
     let badge = Rect::new(CELL - 46, CELL - 40, 34, 24);
     c.fill_round(badge, 8, 0x8C00_0000);
     let label = match platform {
         crate::store::Platform::Windows => "win",
+        crate::store::Platform::Android => "apk",
         _ => ">_",
     };
     let (sh, _) = text::metrics(Font::Small);

@@ -1,12 +1,13 @@
 //! justscript: runs justScript programs on justOS.
 //!
 //! ```text
-//! justscript [--window] <program.as | project folder | package> [args...]
+//! justscript [--window] <program.as | project folder | project.asp | package> [args...]
 //! ```
 //!
 //! A source file (`.as`, the old `.arcs` too) is compiled here, with the
 //! modules it imports from its folder; a project folder (with `Arc.toml`)
-//! runs its `src/main.as` under the project's title; a package (an
+//! runs its `src/main.as` under the project's title, and so does a zip of
+//! one (`.asp`, how the Negozio keeps the justScript apps it installs); a package (an
 //! `ARC\0` file, the payload of a built app) runs as it is, with its
 //! pictures. A program with a `view` gets a window drawn in just UI
 //! ([`view`]); what a program prints goes to the terminal it was started
@@ -322,6 +323,10 @@ fn load(path: &str) -> Result<Loaded, String> {
         return Ok(l);
     }
     let data = justrt::fs::read(path).map_err(|e| alloc::format!("{path}: {e:?}"))?;
+    // A project the Negozio installed: a zip of its folder (`.asp`).
+    if data.starts_with(b"PK\x03\x04") {
+        return load_zipped(path, &data);
+    }
     if data.starts_with(&arcc_core::package::MAGIC) {
         let pkg = ArcPackage::from_bytes(&data).map_err(|e| alloc::format!("{path}: pacchetto non valido ({e:?})"))?;
         let name = pkg.manifest.get("name").unwrap_or("justScript").to_string();
@@ -331,6 +336,41 @@ fn load(path: &str) -> Result<Loaded, String> {
         return Ok(Loaded { program: pkg.program, title, app_id, base: parent(path), assets });
     }
     compile(path)
+}
+
+/// Compiles a project packed in a zip (how the Negozio keeps a justScript
+/// app it downloaded, `<id>.asp`): its `Arc.toml` names it, `src/main.as`
+/// and the modules beside it are the program, the rest are its files
+/// (pictures in `assets/`).
+fn load_zipped(path: &str, data: &[u8]) -> Result<Loaded, String> {
+    let files: Vec<(String, Vec<u8>)> = justzip::unzip(data)
+        .ok_or_else(|| alloc::format!("{path}: il progetto è danneggiato"))?
+        .into_iter()
+        .filter(|e| !e.dir && e.link.is_none())
+        .map(|e| (e.name.trim_start_matches("./").to_string(), e.data))
+        .collect();
+    let text = |name: &str| files.iter().find(|(n, _)| n == name).map(|(_, d)| String::from_utf8_lossy(d).into_owned());
+    let toml = text("Arc.toml").unwrap_or_default();
+    let stem = path.rsplit('/').next().unwrap_or(path).split('.').next().unwrap_or("app").to_string();
+    let name = toml_value(&toml, "name").unwrap_or(stem);
+    let title = toml_value(&toml, "title").unwrap_or_else(|| name.clone());
+    let app_id = toml_value(&toml, "app_id").unwrap_or_else(|| arcc_core::package::app_id(&name));
+    let main = ["src/main.as", "main.as", "src/main.arcs"].into_iter().find(|m| text(m).is_some()).ok_or_else(|| alloc::format!("{path}: nessun src/main.as nel progetto"))?;
+    let src = text(main).unwrap_or_default();
+    let dir = main.rsplit_once('/').map_or("", |(d, _)| d);
+    let file = main.rsplit('/').next().unwrap_or(main).to_string();
+    let mut load_module = |module: &str| -> Result<(String, String), String> {
+        for ext in ["as", "arcs"] {
+            let n = if dir.is_empty() { alloc::format!("{module}.{ext}") } else { alloc::format!("{dir}/{module}.{ext}") };
+            if let Some(t) = text(&n) {
+                return Ok((alloc::format!("{module}.{ext}"), t));
+            }
+        }
+        Err(alloc::format!("modulo `{module}` non trovato nel progetto"))
+    };
+    let out = arcc_core::compile_with_modules(&file, &src, CompileOptions::DEBUG, &mut load_module).map_err(|f| f.render())?;
+    let assets = files.iter().filter(|(n, _)| !n.ends_with(".as") && n != "Arc.toml").map(|(n, d)| (n.strip_prefix("assets/").unwrap_or(n).to_string(), d.clone())).collect();
+    Ok(Loaded { program: out.program, title, app_id, base: parent(path), assets })
 }
 
 /// Compiles a source file and the modules it imports from its folder.
