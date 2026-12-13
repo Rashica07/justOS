@@ -1,0 +1,32 @@
+# The Epic Games Launcher: which process fails to get an OpenGL context and
+# crashes after each self-update (+process, in Wine's services too), and the
+# services Epic installs.
+#
+# download epic.msi https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=-all,+process
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\epic.msi /qn > Z:\home\i.log 2>&1 & echo !M!-epic=!errorlevel!"
+until 1200 inst-epic=
+serial export WINEDEBUG=err+all,fixme-all
+serial ./wine64 "C:\Program Files\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe" &
+wait 300
+shot epic
+serial export WINEDEBUG=-all
+serial ./wine64 tasklist
+wait 15
+serial cd sys:/usr/bin
+serial ./sh -c "cd /home/.wine/drive_c/users/root/AppData/Local/EpicGamesLauncher/Saved/Logs && ls && f=$(ls EpicGamesLauncher-backup* | sed -n 2p) && grep -a -v 'LogSlateD3D\|LogStreaming\|LogBuildPatch\|LogVerifier\|LogHttp: Warning: \|LogUObject\|LogCore\|LogPakFile\|LogConfig' $f | cut -c1-180 | tail -n 70; tail -n 25 $(ls EpicGamesUpdater-* | sed -n 2p) | cut -c1-180"
+wait 30
+serial ./sh -c "cd /home/.wine; grep -a -i -n -A12 'Services.\{1,4\}Epic' system.reg | cut -c1-200 | head -n 50"
+wait 20
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 20
