@@ -18,6 +18,13 @@ frame, and justOS's compositor knows it by them and leaves it out of the
 window, which the desktop frames (windows_frame in
 system/kernel/src/linux/wayland/mod.rs). Change them together.
 
+Windows's font folder (C:\\windows\\Fonts) gets the system's typefaces:
+Wine finds them without it, but programs that list the folder themselves,
+as those built with fontconfig (Krita, GIMP, Inkscape) when they bring no
+configuration, found it empty, and Krita ended on a null pointer laying
+out its first text. They are copied (usr/share/wine/winfonts, a copy of
+the files, since links may not survive the image) by wine.inf's CopyFiles.
+
 Windows programs that crash get no winedbg either: it is disabled in the
 prefix's DLL overrides here (also for programs started in the terminal),
 and by WINEDLLOVERRIDES in system/kernel/src/gui/apps/mod.rs for prefixes
@@ -93,9 +100,16 @@ METRIC = {
 OFFICE_PROGRAMS = ["WINWORD.EXE", "EXCEL.EXE", "POWERPNT.EXE", "OUTLOOK.EXE", "ONENOTE.EXE",
                    "MSACCESS.EXE", "MSPUB.EXE"]
 FONT_DIRS = ["usr/share/fonts/truetype/liberation", "usr/share/fonts/truetype/crosextra"]
+# Typefaces for C:\\windows\\Fonts: Wine's own, the ones with Windows's
+# measures, DejaVu and justOS's.
+WIN_FONT_DIRS = ["usr/share/wine/fonts", "usr/share/fonts/truetype/wine", "usr/share/fonts/truetype/liberation",
+                 "usr/share/fonts/truetype/crosextra", "usr/share/fonts/truetype/dejavu",
+                 "usr/share/fonts/truetype/justos"]
+WIN_FONTS = "usr/share/wine/winfonts"
+FONTS_SECTION = SECTION + "Fonts"
 
 
-def section(metric: bool = False) -> list[str]:
+def section(metric: bool = False, fonts: list[str] = ()) -> list[str]:
     lines = [f"[{SECTION}]"]
     lines += [f'HKCU,"Control Panel\\Colors","{name}",,"{value}"' for name, value in COLORS.items()]
     subst = "Software\\Microsoft\\Windows NT\\CurrentVersion\\FontSubstitutes"
@@ -134,14 +148,22 @@ def section(metric: bool = False) -> list[str]:
     # (MSI error 1627). Wine's services.exe reads the value only as a string
     # (programs/services/services.c), unlike Windows's DWORD.
     lines += ['HKLM,"System\\CurrentControlSet\\Control","ServicesPipeTimeout",,"180000"']
+    # The typefaces' files, from Wine's data folder (WINEDATADIR) to the
+    # font folder (20); sections of the same name add to Wine's.
+    if fonts:
+        lines += ["", "[WineSourceDirs]", f"{FONTS_SECTION} = winfonts",
+                  "", "[DestinationDirs]", f"{FONTS_SECTION} = 20",
+                  "", f"[{FONTS_SECTION}]"] + list(fonts)
     return lines
 
 
-def patch(text: str, metric: bool = False) -> str:
+def patch(text: str, metric: bool = False, fonts: list[str] = ()) -> str:
     if f"\n[{SECTION}]\n" in text:
         # Patched before: the section (last in the file) is made anew.
         head = text.split(f"\n[{SECTION}]\n")[0]
-        return head.rstrip("\n") + "\n\n" + "\n".join(section(metric)) + "\n"
+        if fonts and f",{FONTS_SECTION}" not in head:
+            head = add_copy(head)
+        return head.rstrip("\n") + "\n\n" + "\n".join(section(metric, fonts)) + "\n"
     lines = text.split("\n")
     out = []
     i = 0
@@ -164,7 +186,51 @@ def patch(text: str, metric: bool = False) -> str:
                 out.append(lines[i].rstrip() + ",\\")
                 out.append(f"    {SECTION}")
                 i += 1
-    return "\n".join(out).rstrip("\n") + "\n\n" + "\n".join(section(metric)) + "\n"
+    text = "\n".join(out)
+    if fonts:
+        text = add_copy(text)
+    return text.rstrip("\n") + "\n\n" + "\n".join(section(metric, fonts)) + "\n"
+
+
+def add_copy(text: str) -> str:
+    """Adds the typefaces' section to the CopyFiles of [DefaultInstall]
+    and its per-platform variants."""
+    header = re.compile(r"^\[DefaultInstall(\.NT|\.ntamd64|\.ntarm64)?\]\s*$")
+    out = []
+    in_install = False
+    for line in text.split("\n"):
+        if line.startswith("["):
+            in_install = bool(header.match(line))
+        if in_install and line.replace(" ", "").startswith("CopyFiles=") and FONTS_SECTION not in line:
+            line = line.rstrip() + "," + FONTS_SECTION
+        out.append(line)
+    return "\n".join(out)
+
+
+def copy_fonts(tree: Path) -> list[str]:
+    """Copies the typefaces to WIN_FONTS; returns their names."""
+    dest = tree / WIN_FONTS
+    names = []
+    for d in WIN_FONT_DIRS:
+        src = tree / d
+        if not src.is_dir():
+            continue
+        for f in sorted(src.iterdir()):
+            if f.suffix.lower() not in (".ttf", ".ttc", ".otf") or f.name in names:
+                continue
+            real = f
+            # A link in the tree may point at the build machine's root.
+            for _ in range(8):
+                if not real.is_symlink():
+                    break
+                t = Path(real.readlink())
+                real = tree / str(t).lstrip("/") if t.is_absolute() else real.parent / t
+            if not real.is_file():
+                continue
+            dest.mkdir(parents=True, exist_ok=True)
+            (dest / f.name).write_bytes(real.read_bytes())
+            names.append(f.name)
+    return names
 
 
 def main() -> int:
@@ -176,7 +242,8 @@ def main() -> int:
         return 0
     text = inf.read_text(encoding="utf-8", errors="surrogateescape")
     metric = all((Path(sys.argv[1]) / d).is_dir() for d in FONT_DIRS)
-    patched = patch(text, metric)
+    fonts = copy_fonts(Path(sys.argv[1]))
+    patched = patch(text, metric, fonts)
     if patched != text:
         inf.write_text(patched, encoding="utf-8", errors="surrogateescape")
         print(f"winelook: justOS's look for Windows programs in {inf}")

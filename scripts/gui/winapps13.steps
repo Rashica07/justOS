@@ -1,0 +1,42 @@
+# Krita with the system's typefaces in C:\windows\Fonts (winelook.py);
+# Discord's Squirrel installer: the end of its log; the bytes of crypt32
+# where Office's Click-to-Run service stopped (an invalid instruction at
+# crypt32.dll+0x3d081), as loaded outside Office.
+#
+# download dumpmod.exe cc:scripts/gui/src/dumpmod.c
+# download krita.exe https://download.kde.org/stable/krita/5.2.9/krita-x64-5.2.9-setup.exe
+# download discord.exe https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 Z:\home\dumpmod.exe crypt32.dll 3d040 128
+wait 30
+serial ./wine64 cmd /c dir /b C:\windows\Fonts
+wait 20
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\krita.exe /S & echo !M!-krita=!errorlevel!" &
+until 900 inst-krita=
+serial ./wine64 "C:\Program Files\Krita (x64)\bin\krita.exe" &
+wait 240
+shot krita
+serial ./wine64 taskkill /f /im krita.exe
+wait 20
+serial ./wine64 cmd /c type "C:\users\root\AppData\Local\kritacrash.log"
+wait 20
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\discord.exe --silent & echo !M!-discord=!errorlevel!" &
+until 900 inst-discord=
+wait 20
+serial ./wine64 taskkill /f /t /im discord.exe
+wait 15
+serial cd sys:/usr/bin
+serial ./sh -c "tail -n 70 /home/.wine/drive_c/users/root/AppData/Local/SquirrelTemp/SquirrelSetup.log | cut -c1-220"
+wait 20
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30

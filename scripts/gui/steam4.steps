@@ -1,0 +1,40 @@
+# Steam's client and its web helper do not connect ("websocket error"),
+# though TCP over the loopback works (loop.steps). Here: which Winsock
+# functions the two use (a count of the traced ones), and what happens to
+# the sockets Steam listens on.
+#
+# download steam.exe https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\steam.exe /S & echo !M!-steam=!errorlevel!" &
+until 600 inst-steam=
+serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" &
+wait 480
+shot steam-first
+serial ./wine64 taskkill /f /t /im steam.exe
+wait 40
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,+winsock ./wine64 'C:\Program Files (x86)\Steam\steam.exe' 2>/home/s.log" &
+serial cd sys:/usr/lib/wine
+wait 240
+shot steam-sock
+serial ./wine64 taskkill /f /t /im steam.exe
+wait 40
+serial cd sys:/usr/bin
+serial ./sh -c "grep -a -o 'trace:winsock:[A-Za-z_0-9]*' /home/s.log | sort | uniq -c | sort -rn | head -50"
+wait 20
+serial ./sh -c "for h in $(grep -a -o 'listen socket 0x[0-9a-f]*' /home/s.log | cut -d' ' -f3 | sort -u); do echo == $h; grep -a \"socket $h\\b\|handle $h\\b\" /home/s.log | grep -a -v 'WSAEnumNetworkEvents\|WSAEventSelect' | cut -c1-200 | head -25; done"
+wait 20
+serial ./sh -c "grep -a -i 'acceptex\|accept ret\|connectex\|WSAE\|status 0xc0000\(0b5\|236\|23d\|120\)' /home/s.log | sed 's/^[0-9a-f]*://' | cut -c1-160 | sort | uniq -c | sort -rn | head -30"
+wait 20
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30
