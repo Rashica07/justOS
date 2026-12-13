@@ -12,10 +12,10 @@ wait 120
 serial export WAYLAND_DISPLAY=wayland-0
 serial export XDG_RUNTIME_DIR=/home/tmp
 serial cd sys:/usr/bin
-serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=-all,+file ./wine64 Z:\\\\home\\\\discord.exe --silent 2>/home/f.log; echo inst-discord=$?" &
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=-all,+file ./wine64 /home/discord.exe --silent 2>/home/f.log; echo inst'-'discord=$?" &
 until 1200 inst-discord=
 wait 60
-serial ./sh -c "grep -a -c . /home/f.log; grep -a 'Discord Inc' /home/f.log | grep -a -v 'Discord Inc\\\\\\\\Discord\|lnk' | head -n 40 | cut -c1-230"
+serial ./sh -c "grep -a -c . /home/f.log; grep -a 'Discord Inc' /home/f.log | grep -a -v lnk | head -n 40 | cut -c1-230"
 wait 30
 serial ./sh -c "grep -a 'Discord Inc' /home/f.log | grep -a -i 'create\|director' | head -n 30 | cut -c1-230"
 wait 30
