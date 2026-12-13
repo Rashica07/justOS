@@ -1,0 +1,45 @@
+# Steam's client and its web helper do not connect ("websocket error"),
+# though AcceptEx over the loopback works in one process (loop2.steps).
+# First the same between two processes, the client connecting without
+# blocking and waiting with select (loopacc.exe x); then Steam with the
+# sockets it binds, listens on and connects, with the process of each.
+#
+# download loopacc.exe cc:scripts/gui/src/loopacc.c
+# download loopacc32.exe cc:scripts/gui/src/loopacc.c
+# download steam.exe https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WINEDEBUG=err+all,fixme-all
+serial ./wine64 Z:\home\loopacc.exe x
+wait 50
+serial ./wine64 Z:\home\loopacc32.exe x
+wait 50
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\steam.exe /S & echo !M!-steam=!errorlevel!" &
+until 600 inst-steam=
+serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" &
+wait 480
+shot steam-first
+serial ./wine64 taskkill /f /t /im steam.exe
+wait 40
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,+pid,+winsock ./wine64 'C:\Program Files (x86)\Steam\steam.exe' 2>/home/s.log" &
+serial cd sys:/usr/lib/wine
+wait 240
+shot steam-sock
+serial ./wine64 taskkill /f /t /im steam.exe
+wait 40
+serial cd sys:/usr/bin
+serial ./sh -c "grep -a 'trace:winsock:\(bind\|listen\|connect\|WS2_ConnectEx \|closesocket\|WSASocketW created\|WS2_AcceptEx listener\)' /home/s.log | grep -a -v 'port 80\b\|port 443\b' | cut -c1-190 | head -90"
+wait 30
+serial ./sh -c "grep -a 'trace:winsock:select' /home/s.log | cut -c1-190 | sort | uniq -c | sort -rn | head -12; grep -a 'trace:winsock:select' /home/s.log | tail -6 | cut -c1-190"
+wait 20
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30
