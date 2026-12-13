@@ -1,0 +1,35 @@
+# 3D under Wine in the GUI test image: the triangle of scripts/compat/
+# d3dtest.c with OpenGL, Direct3D 9 and 11 (d3d-<mode>.jpg), then the Epic
+# Games Launcher (Unreal's Slate on Direct3D 11) with wined3d's errors.
+#
+# download d3dtest.exe cc:scripts/compat/d3dtest.c
+# download epic.msi https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial ./wine64 Z:\home\d3dtest.exe gl 20
+wait 60
+serial ./wine64 Z:\home\d3dtest.exe d3d11 20
+wait 60
+serial export M=inst
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\epic.msi /qn & echo !M!-epic=!errorlevel!"
+until 1200 inst-epic=
+serial export WINEDEBUG=err+all,fixme-all,+waylanddrv,+wgl,+d3d_caps
+serial ./wine64 "C:\Program Files\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe" > /home/e.log 2>&1 &
+wait 120
+shot epic
+serial export WINEDEBUG=-all
+serial ./wine64 taskkill /f /im EpicGamesLauncher.exe
+wait 10
+serial cd sys:/usr/bin
+serial ./sh -c "grep -a -c . /home/e.log; grep -a -i 'egl\|pixel\|format\|err:' /home/e.log | grep -a -v 'fixme' | head -n 80 | cut -c1-200"
+wait 30
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 20
