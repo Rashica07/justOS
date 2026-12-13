@@ -1,0 +1,23 @@
+# TCP over the loopback accepted with AcceptEx on a completion port, as
+# Steam's client accepts its web helper (scripts/gui/src/loopacc.c), 64
+# and 32-bit; then the 64-bit one with Wine's winsock trace.
+#
+# download loopacc.exe cc:scripts/gui/src/loopacc.c
+# download loopacc32.exe cc:scripts/gui/src/loopacc.c
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WINEDEBUG=err+all,fixme-all
+serial ./wine64 Z:\home\loopacc.exe
+wait 40
+serial ./wine64 Z:\home\loopacc32.exe
+wait 40
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=+winsock ./wine64 'Z:\home\loopacc.exe' >/home/loop.log 2>&1; grep -a -v 'WSAEnumNetworkEvents' /home/loop.log | tail -50 | cut -c1-200"
+wait 60
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 20
