@@ -1,0 +1,56 @@
+# Checks of winapps10's fixes: Node.js's MSI (the Internet shortcut is
+# saved while WiX holds its properties) and Discord's updater (revocation
+# that cannot be checked soft-fails). Brave: where its installer put it.
+# Krita: what it printed (OutputDebugString) before its null read in
+# libkritaflake.dll.
+#
+# download node.msi https://nodejs.org/dist/v22.12.0/node-v22.12.0-x64.msi
+# download krita.exe https://download.kde.org/stable/krita/5.2.9/krita-x64-5.2.9-setup.exe
+# download brave.exe gh:brave/brave-browser:BraveBrowserStandaloneSilentSetup\.exe
+# download discord.exe https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\node.msi /qn /l*v C:\node.log & echo !M!-node=!errorlevel!" &
+until 900 inst-node=
+wait 10
+serial ./wine64 cmd /c findstr /c:"Return value 3" /c:"Error 0x8" C:\node.log
+wait 20
+serial ./wine64 cmd /c "C:\Program Files\nodejs\node.exe" -e "console.log('node-' + process.version + '-ok')"
+wait 40
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\discord.exe --silent & echo !M!-discord=!errorlevel!" &
+until 900 inst-discord=
+wait 120
+shot discord
+serial ./wine64 taskkill /f /t /im discord.exe
+wait 15
+serial ./wine64 cmd /c type "C:\users\root\AppData\Local\Discord\Discord_updater_rCURRENT.log"
+wait 20
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\brave.exe & echo !M!-brave=!errorlevel!" &
+until 900 inst-brave=
+wait 30
+serial cd sys:/usr/bin
+serial ./sh -c "find /home/.wine/drive_c -iname brave.exe | head -5"
+serial cd sys:/usr/lib/wine
+wait 30
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\krita.exe /S & echo !M!-krita=!errorlevel!" &
+until 900 inst-krita=
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,+debugstr,+loaddll ./wine64 'C:\Program Files\Krita (x64)\bin\krita.exe' 2>/home/krita-trace.log" &
+serial cd sys:/usr/lib/wine
+wait 200
+serial ./wine64 taskkill /f /im krita.exe
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "grep -a 'debugstr\|loaddll' /home/krita-trace.log | grep -a -v 'Loaded L.*builtin' | sed 's/^[0-9a-f]*://' | cut -c1-200 | tail -70"
+serial cd sys:/usr/lib/wine
+wait 60
+serial shutdown
+wait 30

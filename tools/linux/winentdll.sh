@@ -18,6 +18,9 @@
 #    certificate known to be revoked; one whose revocation could not be
 #    checked passes, as in browsers (Discord's updater failed with
 #    CERT_E_REVOCATION_FAILURE for updates.discord.com);
+#  - ieframe-intshcut-save.patch: an Internet shortcut (.url) is saved
+#    while its caller still holds its properties open (Node.js's installer,
+#    through WiX, rolled back with 1603);
 #  - wintrust-msix-timestamp.patch: WinVerifyTrust takes the signature of
 #    an MSIX package (AppxSignature.p7x, given as a blob, as the MSIX SDK
 #    does) and checks a signature at the time of its RFC 3161 time stamp,
@@ -146,7 +149,7 @@ SUM=c5e0b3f5f7efafb30e9cd4d9c624b85c583171d33549d933cd3402f341ac3601
 WIN=$OUT/usr/lib/x86_64-linux-gnu/wine/x86_64-windows
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll crypt32 user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata"
+DLLS="ntdll crypt32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata"
 PROGRAMS="cmd taskkill winemenubuilder"
 
 [ -f "$WIN/ntdll.dll" ] || exit 0

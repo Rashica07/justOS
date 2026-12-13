@@ -1,0 +1,21 @@
+description: an Internet shortcut is saved while its properties are open
+
+Node.js's installer (WiX's WixCreateInternetShortcuts) opens the
+shortcut's property set to write its icon and saves the shortcut before
+releasing it: Save could not open the set again and failed with
+STG_E_ACCESSDENIED, and the installation rolled back (1603).
+
+--- a/dlls/ieframe/intshcut.c
++++ b/dlls/ieframe/intshcut.c
+@@ -630,7 +630,11 @@
+             }
+             else
+             {
++               /* The caller may still hold the property set open (WiX's
++                * WixCreateInternetShortcuts saves before releasing it):
++                * the shortcut is written, without its icon. */
+                TRACE("Unable to get the IPropertyStorage.\n");
++               hr = S_OK;
+             }
+ 
+             CloseHandle(file);
