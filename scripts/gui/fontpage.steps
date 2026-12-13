@@ -1,0 +1,32 @@
+# Which text Chromium draws (Electron as released): the system's fonts, a
+# font of the page's own (@font-face, loaded from memory through DirectWrite)
+# and a canvas. Steam's login window shows its fields but none of its text.
+#
+# download fontpage.exe cc:scripts/gui/src/fontpage.c
+# download wintext.exe cc:scripts/gui/src/wintext.c
+# download electron/ https://github.com/electron/electron/releases/download/v43.8.13/electron-v43.8.13-win32-x64.zip
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial ./wine64 Z:\home\fontpage.exe
+until 60 fontpage-done
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all,+dwrite
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\electron\electron.exe' 'C:\fontpage.html' > /home/e.log 2>&1" &
+serial cd sys:/usr/lib/wine
+wait 180
+shot fontpage
+serial export WINEDEBUG=-all
+serial ./wine64 Z:\home\wintext.exe
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "grep -a -c . /home/e.log; grep -a -i 'err:\|warn:\|fail\|stream\|loader\|memory' /home/e.log | sort | uniq -c | sort -rn | head -n 40 | cut -c1-200"
+wait 30
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30
