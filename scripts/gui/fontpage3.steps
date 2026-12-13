@@ -1,0 +1,32 @@
+# Chromium 126 (Electron 31) draws only the page's own fonts: none of the
+# system's (Steam's missing text). Which DirectWrite calls its renderer makes
+# through the font proxy, from a trace of DirectWrite.
+#
+# download fontpage.exe cc:scripts/gui/src/fontpage.c
+# download hang.exe cc:scripts/gui/src/hang.c
+# download electron/ https://github.com/electron/electron/releases/download/v31.7.7/electron-v31.7.7-win32-x64.zip
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial ./wine64 Z:\home\fontpage.exe
+until 60 fontpage-done
+serial ./wine64 Z:\home\hang.exe &
+until 60 hang-listening
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme-all,+dwrite ./wine64 'Z:\home\electron\electron.exe' 'C:\fontpage.html' > /home/e.log 2>&1" &
+serial cd sys:/usr/lib/wine
+wait 180
+shot fontpage
+serial cd sys:/usr/bin
+serial ./sh -c "grep -a -c . /home/e.log; grep -a -o 'trace:dwrite:[a-z_0-9A-Z]*\|warn:dwrite:[a-z_0-9A-Z]*\|err:dwrite:[a-z_0-9A-Z]*' /home/e.log | sort | uniq -c | sort -rn | head -n 70"
+wait 40
+serial ./sh -c "grep -a 'warn:dwrite\|err:dwrite\|Custom\|collectionloader\|fileloader\|FromKey\|FindFamilyName\|GetFontFamily(' /home/e.log | cut -c1-200 | head -n 80"
+wait 40
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30
