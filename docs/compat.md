@@ -745,6 +745,18 @@ Allo, e così via (`scripts/gui/fontpage4.steps`). La finestra di accesso di
 Steam si apre in italiano con tutte le scritte, il codice QR e i campi per
 nome e password (`scripts/gui/winapps25.steps`).
 
+**Epic Games Launcher.** L'installatore MSI ufficiale si installa da solo
+(`msiexec /i ... /qn`); il launcher scarica il suo aggiornamento e lo fa
+applicare al servizio "Epic Games Updater". Wine avviava i servizi in una
+window station a parte, dove ha solo il suo driver vuoto e nessun formato
+di pixel OpenGL: il servizio (un programma Unreal con Direct3D) si fermava
+e il launcher riscaricava l'aggiornamento all'infinito. Con
+`services-desktop-display.patch`, quando c'è uno schermo i servizi girano
+sulla scrivania con le sue variabili (`WAYLAND_DISPLAY`, `XDG_RUNTIME_DIR`):
+l'aggiornamento si applica, il launcher ripartito installa Epic Online
+Services e apre la finestra di accesso a Epic Games, in italiano
+(`scripts/gui/d3d9.steps`).
+
 **Spotify, Slack, Notion, Obsidian.** Ognuno si installa col suo
 installatore (Spotify con `/silent`, Slack con `-s`, Notion e Obsidian con
 `/S`) e apre la sua finestra: Spotify la pagina iniziale con l'accesso e il
