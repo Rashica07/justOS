@@ -1125,6 +1125,24 @@ pub fn ready(id: Conn) -> (bool, bool, bool) {
     }
 }
 
+/// The connection's state as Linux numbers it (tcp_info's tcpi_state):
+/// Wine's wineserver reads it for GetExtendedTcpTable.
+pub fn linux_state(id: Conn) -> u8 {
+    match TABLE.lock().conns.get(&id).map(|c| c.state) {
+        Some(State::Established) => 1,
+        Some(State::SynSent) => 2,
+        Some(State::SynReceived) => 3,
+        Some(State::FinWait1) => 4,
+        Some(State::FinWait2) => 5,
+        Some(State::TimeWait) => 6,
+        Some(State::CloseWait) => 8,
+        Some(State::LastAck) => 9,
+        Some(State::Listen) => 10,
+        Some(State::Closing) => 11,
+        Some(State::Closed) | None => 7,
+    }
+}
+
 /// The two ends of a connection: (local port, remote address and port).
 pub fn endpoints(id: Conn) -> Option<(u16, Ip, u16)> {
     TABLE.lock().conns.get(&id).map(|c| (c.local_port, c.remote.0, c.remote.1))

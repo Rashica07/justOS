@@ -954,6 +954,31 @@ pub fn sys_getsockopt(fd: i32, level: u64, name: u64, val: u64, lenp: u64) -> i6
         }
         return 0;
     }
+    // TCP_INFO: only tcpi_state, its first byte. Wine's wineserver lists
+    // the TCP connections (GetExtendedTcpTable) with their states from it,
+    // and Steam accepts its web helper's WebSocket connection only once it
+    // finds it established there.
+    const IPPROTO_TCP: u64 = 6;
+    const TCP_INFO: u64 = 11;
+    if (level, name) == (IPPROTO_TCP, TCP_INFO) {
+        let state = match &*s.state.lock() {
+            State::Connecting(c) | State::Connected(c) | State::Listening(c, _) => tcp::linux_state(*c),
+            _ => 7,
+        };
+        let mut info = [0u8; 232];
+        info[0] = state;
+        if val != 0 {
+            let cap = user_bytes(lenp, 4).map(|b| u32::from_le_bytes(b[..4].try_into().unwrap()) as usize).unwrap_or(0);
+            let k = cap.min(info.len());
+            if let Ok(b) = user_bytes(val, k as u64) {
+                b.copy_from_slice(&info[..k]);
+            }
+            if let Ok(b) = user_bytes(lenp, 4) {
+                b.copy_from_slice(&(k as u32).to_le_bytes());
+            }
+        }
+        return 0;
+    }
     let v: i32 = match (level, name) {
         (SOL_SOCKET, SO_ERROR) => {
             let e = core::mem::replace(&mut *s.error.lock(), 0);
