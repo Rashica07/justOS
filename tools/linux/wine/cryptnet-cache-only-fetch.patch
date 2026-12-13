@@ -1,0 +1,23 @@
+description: revocation checked from the cache alone fetches the status
+
+Discord's updater (reqwest over Schannel) asks for revocation from the
+cache only, and got CERT_E_REVOCATION_FAILURE for updates.discord.com:
+Windows has the status from the OCSP response stapled to the handshake,
+Wine has nothing cached and reported it offline.
+
+--- a/dlls/cryptnet/cryptnet_main.c
++++ b/dlls/cryptnet/cryptnet_main.c
+@@ -2176,6 +2176,13 @@
+     FILETIME next_update = {0};
+     PCERT_EXTENSION ext;
+ 
++    /* Windows answers a check from the cache alone with the OCSP response
++     * the server staples to its TLS handshake, which Wine's schannel does
++     * not ask for: with nothing cached the status was always "offline"
++     * and the SSL policy refused the server (Discord's updater). The
++     * status is fetched instead. */
++    dwFlags &= ~CERT_VERIFY_CACHE_ONLY_BASED_REVOCATION;
++
+     if (find_cached_revocation_status(cert, pRevPara, pTime, pRevStatus))
+     {
+         if (pRevStatus->dwError == ERROR_SUCCESS || pRevStatus->dwError == CRYPT_E_REVOKED)

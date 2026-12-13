@@ -1,0 +1,42 @@
+# Microsoft 365 with crypt32 back to Debian's (the Click-to-Run service
+# stopped on an invalid instruction in a crypt32 built here): does the
+# service survive, and what Word says about the license, with the
+# licensing calls traced on the serial line.
+#
+# download office.exe https://c2rsetup.officeapps.live.com/c2r/download.aspx?ProductreleaseID=O365ProPlusRetail&platform=x64&language=it-it&version=O16GA
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial ./wine64 Z:\home\office.exe &
+wait 300
+serial cd sys:/usr/bin
+serial ./sh -c "n=0; while [ ! -f '/home/.wine/drive_c/Program Files/Microsoft Office/root/Office16/WINWORD.EXE' ] && [ $n -lt 220 ]; do sleep 15; n=$((n+1)); done; echo office-files-$(echo ready)"
+serial cd sys:/usr/lib/wine
+until 3500 office-files-ready
+wait 600
+shot office-installed
+serial ./wine64 taskkill /f /t /im office.exe
+wait 20
+serial ./wine64 sc query ClickToRunSvc
+wait 10
+serial ./wine64 cmd /c tasklist
+wait 15
+serial export WINEDEBUG=-all,err+all,+sppc,+slc,+slwga
+serial ./wine64 "C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE" &
+wait 300
+shot word
+serial export WINEDEBUG=-all
+serial ./wine64 cmd /c tasklist
+wait 15
+serial ./wine64 taskkill /f /t /im WINWORD.EXE
+wait 20
+serial ./wine64 sc query ClickToRunSvc
+wait 10
+serial shutdown
+wait 20

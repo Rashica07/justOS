@@ -14,10 +14,12 @@
 #    Automation) answer "not here", as Windows does without them. Chromium
 #    (Electron, so AutoCAD's sign-in window) loads them when first called
 #    and stops the program on purpose when one is missing;
-#  - crypt32-revocation-softfail.patch: the SSL policy refuses only a
-#    certificate known to be revoked; one whose revocation could not be
-#    checked passes, as in browsers (Discord's updater failed with
-#    CERT_E_REVOCATION_FAILURE for updates.discord.com);
+#  - cryptnet-cache-only-fetch.patch: a revocation check asked of the
+#    cache alone fetches the status (Windows has it from the OCSP response
+#    the server staples to the handshake; Discord's updater failed with
+#    CERT_E_REVOCATION_FAILURE for updates.discord.com). crypt32 stays
+#    Debian's: Office's Click-to-Run service patches its code in memory
+#    and ended on an invalid instruction in a build of it from here;
 #  - ieframe-intshcut-save.patch: an Internet shortcut (.url) is saved
 #    while its caller still holds its properties open (Node.js's installer,
 #    through WiX, rolled back with 1603);
@@ -149,7 +151,7 @@ SUM=c5e0b3f5f7efafb30e9cd4d9c624b85c583171d33549d933cd3402f341ac3601
 WIN=$OUT/usr/lib/x86_64-linux-gnu/wine/x86_64-windows
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll crypt32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata"
+DLLS="ntdll cryptnet ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata"
 PROGRAMS="cmd taskkill winemenubuilder"
 
 [ -f "$WIN/ntdll.dll" ] || exit 0

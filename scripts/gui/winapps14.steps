@@ -1,0 +1,45 @@
+# Discord with the TrayNotify key Squirrel reads (winelook.py) and the
+# revocation status fetched by cryptnet: install, then the app itself;
+# Visual Studio Code (user installer, Inno Setup) and Python 3.13.
+#
+# download discord.exe https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64
+# download vscode.exe https://update.code.visualstudio.com/latest/win32-x64-user/stable
+# download python.exe https://www.python.org/ftp/python/3.13.1/python-3.13.1-amd64.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\discord.exe --silent & echo !M!-discord=!errorlevel!" &
+until 900 inst-discord=
+wait 60
+shot discord-first
+serial ./wine64 taskkill /f /t /im discord.exe
+wait 20
+serial ./wine64 "C:\users\root\AppData\Local\Discord\Update.exe" --processStart Discord.exe &
+wait 300
+shot discord
+serial ./wine64 taskkill /f /t /im discord.exe
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "tail -n 25 /home/.wine/drive_c/users/root/AppData/Local/SquirrelTemp/SquirrelSetup.log | cut -c1-200; ls /home/.wine/drive_c/users/root/AppData/Local/Discord"
+serial cd sys:/usr/lib/wine
+wait 20
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\vscode.exe /VERYSILENT /NORESTART & echo !M!-vscode=!errorlevel!" &
+until 900 inst-vscode=
+serial ./wine64 "C:\users\root\AppData\Local\Programs\Microsoft VS Code\Code.exe" &
+wait 240
+shot vscode
+serial ./wine64 taskkill /f /t /im Code.exe
+wait 20
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\python.exe /quiet InstallAllUsers=0 Include_launcher=0 & echo !M!-python=!errorlevel!" &
+until 900 inst-python=
+serial ./wine64 "C:\users\root\AppData\Local\Programs\Python\Python313\python.exe" -c "import ssl,sqlite3,json;print('py'+'-ok', 6*7)"
+wait 60
+serial shutdown
+wait 30

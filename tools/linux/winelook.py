@@ -148,6 +148,12 @@ def section(metric: bool = False, fonts: list[str] = ()) -> list[str]:
     # (MSI error 1627). Wine's services.exe reads the value only as a string
     # (programs/services/services.c), unlike Windows's DWORD.
     lines += ['HKLM,"System\\CurrentControlSet\\Control","ServicesPipeTimeout",,"180000"']
+    # The notification area's saved icons, as Windows keeps them: a header
+    # and no icon. Squirrel's installers (Discord) read it to tidy up the
+    # icons of old versions and failed at the end when it was not there.
+    # Kept when there (0x3: binary, no overwrite).
+    tray = "Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\TrayNotify"
+    lines += [f'HKCU,"{tray}","IconStreams",0x3,14,00,00,00,07,00,00,00,01,00,01,00,00,00,00,00,14,00,00,00']
     # The typefaces' files, from Wine's data folder (WINEDATADIR) to the
     # font folder (20); sections of the same name add to Wine's.
     if fonts:
