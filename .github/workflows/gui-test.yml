@@ -109,7 +109,7 @@ jobs:
                     [ -n "$url" ] || gh api "repos/$repo/releases/latest" --jq '"  assets of " + .tag_name + ": " + ([.assets[].name] | join(" "))'
                     [ -n "$url" ] && curl -fsSL --retry 3 -o "build/dl/$name" "$url" ;;
               cc:*) case "$name" in *32.exe) cc=i686-w64-mingw32-gcc ;; *) cc=x86_64-w64-mingw32-gcc ;; esac
-                    $cc -O2 -o "build/dl/$name" "${src#cc:}" -lws2_32 ;;
+                    $cc -O2 -o "build/dl/$name" "${src#cc:}" -lws2_32 -liphlpapi -ldbghelp -lpsapi ;;
               *) curl -fsSL --retry 3 -o "build/dl/$name" "$src" ;;
             esac || { echo "::warning::not downloaded: $name ($src)"; continue; }
             tools/target/release/justtool fs build/justos-gui.img put "build/dl/$name" "/home/$name"
