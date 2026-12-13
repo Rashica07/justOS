@@ -1,0 +1,22 @@
+# The registry's font list against wine.inf's: which of justOS's typefaces
+# wine.inf lists, and which reach the registry.
+#
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/bin
+serial ./sh -c "grep -c TrueType /usr/share/wine/wine.inf; grep -n 'CurrentVersion.Fonts' /usr/share/wine/wine.inf | head -8; grep -n 'JustOSLook' /usr/share/wine/wine.inf | head"
+wait 15
+serial cd sys:/usr/lib/wine
+serial export WINEDEBUG=err+all,warn+setupapi,fixme-all
+serial ./wine64 wineboot --init
+wait 120
+serial export WINEDEBUG=-all
+serial ./wine64 reg query "HKLM\Software\Microsoft\Windows NT\CurrentVersion\Fonts"
+wait 15
+serial ./wine64 reg query "HKLM\Software\Microsoft\Windows NT\CurrentVersion\FontSubstitutes"
+wait 15
+serial ./wine64 reg query "HKCU\Software\Wine\Fonts\External Fonts"
+wait 15
+serial shutdown
+wait 20
