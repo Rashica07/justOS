@@ -18,7 +18,11 @@ serial cd sys:/usr/bin
 serial ./sh -c "n=0; while [ ! -f '/home/.wine/drive_c/Program Files/Microsoft Office/root/Office16/WINWORD.EXE' ] && [ $n -lt 220 ]; do sleep 15; n=$((n+1)); done; echo office-files-$(echo ready)"
 serial cd sys:/usr/lib/wine
 until 3500 office-files-ready
-wait 1500
+serial cd sys:/usr/bin
+serial ./sh -c "p=0; k=0; n=0; while [ $k -lt 4 ] && [ $n -lt 90 ]; do sleep 60; c=$(du -s '/home/.wine/drive_c/Program Files/Microsoft Office' | cut -f1); if [ $c = $p ]; then k=$((k+1)); else k=0; fi; p=$c; n=$((n+1)); done; echo office-$(echo settled) $c"
+serial cd sys:/usr/lib/wine
+until 5500 office-settled
+wait 120
 shot office-installed
 serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayInclude /d "slc.*;sppc.*;combase.RoGetActivationFactory" /f
 wait 10
