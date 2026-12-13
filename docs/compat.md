@@ -710,6 +710,20 @@ scrive). Zoom Workplace (l'MSI a 64 bit) mostra la sua finestra per entrare
 in una riunione; le tre finestre di aiuto di un pixel che apre non
 compaiono più sullo schermo.
 
+**Programmi Electron (Visual Studio Code, Discord).** Electron chiede a
+DirectWrite il carattere di sistema; DirectWrite di Wine costruiva la sua
+raccolta solo dall'elenco dei caratteri del registro, che nomina i soli
+caratteri di Wine, e Chromium, non trovando né quello né un ripiego,
+richiedeva il carattere di sistema all'infinito finché lo stack finiva
+(0xC00000FD all'apertura della prima finestra). Con
+`tools/linux/wine/dwrite-fonts-folder.patch` la raccolta prende anche i
+caratteri copiati in `C:\windows\Fonts` (DejaVu, Liberation, Carlito,
+Caladea, Allo): Electron com'è pubblicato apre la sua finestra, e Visual
+Studio Code (l'installatore per utente, `/VERYSILENT`) si installa e apre
+l'editor. Visual Studio Code tiene i file di Chromium in una cartella col
+nome della sua build accanto a `Code.exe`: `ntdll-chromium-nogpu.patch` lo
+riconosce anche lì e lo fa disegnare senza scheda grafica.
+
 **Steam.** L'installatore ufficiale (a 32 bit, `SteamSetup.exe /S`) si
 installa da solo; Steam si aggiorna dalla rete, si riavvia e avvia la sua
 interfaccia (`steamwebhelper`, anche lei Chromium, in CEF). Il suo processo
