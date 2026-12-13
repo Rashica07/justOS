@@ -1,0 +1,24 @@
+# TCP over the loopback with sockets driven by WSAEventSelect, as Steam's
+# client and its web helper use it (scripts/gui/src/looptcp.c), 64 and
+# 32-bit; then the same with Wine's winsock trace, the last lines.
+#
+# download looptcp.exe cc:scripts/gui/src/looptcp.c
+# download looptcp32.exe cc:scripts/gui/src/looptcp.c
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WINEDEBUG=err+all,fixme-all
+serial ./wine64 Z:\home\looptcp.exe
+wait 40
+serial ./wine64 Z:\home\looptcp32.exe
+wait 40
+serial export WINEDEBUG=+winsock
+serial ./wine64 Z:\home\looptcp32.exe > /home/loop.log 2>&1
+wait 40
+serial cd sys:/usr/bin
+serial ./sh -c "grep -a -v 'WSAEnumNetworkEvents\|WSAEventSelect' /home/loop.log | grep -a 'winsock\|loop\|client\|server\|connect\|listen' | tail -60"
+wait 10
+serial cd sys:/usr/lib/wine
