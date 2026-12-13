@@ -1,0 +1,28 @@
+# Discord's updater stops with "InconsistentInstallerState: Attempt to install
+# host that is currently running": it wants to install again the version it
+# runs from. Its whole log, the installer's folder and its state.
+#
+# download discord.exe https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\discord.exe --silent & echo !M!-discord=!errorlevel!" &
+until 900 inst-discord=
+wait 240
+serial cd sys:/usr/bin
+serial ./sh -c "cd /home/.wine/drive_c/users/root/AppData/Local/Discord && ls -laR | grep -v '^-.* [a-z0-9_]*\.\(js\|node\|pak\|dll\|bin\|dat\|json\)$' | head -n 60"
+wait 30
+serial ./sh -c "cd /home/.wine/drive_c/users/root/AppData/Roaming/discord/logs && fold -w 180 Discord_updater_rCURRENT.log | grep -v 'INFO \[updater\]: Logging' | head -n 90"
+wait 40
+serial ./sh -c "cd /home/.wine/drive_c/users/root/AppData/Local/Discord && grep -a -i 'error\|fail\|exception' SquirrelSetup.log | grep -v '^  at' | fold -w 180 | head -n 30"
+wait 30
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30
