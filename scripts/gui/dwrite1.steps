@@ -1,0 +1,26 @@
+# DirectWrite's system fonts: Chromium-based programs recursed on the
+# system font until their stack ran out, Skia finding no typeface.
+#
+# download dwfonts.exe cc:scripts/gui/src/dwfonts.c
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,warn+dwrite,fixme-all
+serial ./wine64 Z:\home\dwfonts.exe
+wait 60
+serial export WINEDEBUG=-all
+serial ./wine64 reg query "HKLM\Software\Microsoft\Windows NT\CurrentVersion\Fonts"
+wait 15
+serial ./wine64 reg query "HKCU\Software\Wine\Fonts\External Fonts"
+wait 15
+serial cd sys:/usr/bin
+serial ./sh -c "ls /home/.wine/drive_c/windows/Fonts | head -30; ls /usr/share/wine/fonts | head; ls /usr/share/fonts | head; ls /usr/share/fonts/* | head -30"
+wait 15
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 20
