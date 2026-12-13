@@ -745,6 +745,12 @@ Allo, e così via (`scripts/gui/fontpage4.steps`). La finestra di accesso di
 Steam si apre in italiano con tutte le scritte, il codice QR e i campi per
 nome e password (`scripts/gui/winapps25.steps`).
 
+**Spotify, Slack, Notion, Obsidian.** Ognuno si installa col suo
+installatore (Spotify con `/silent`, Slack con `-s`, Notion e Obsidian con
+`/S`) e apre la sua finestra: Spotify la pagina iniziale con l'accesso e il
+codice QR, Slack e Notion l'accesso, Obsidian la scelta del vault
+(`scripts/gui/winapps32.steps`).
+
 **Discord.** L'installatore ufficiale crea la cartella `Discord Inc` del menu
 Start: Windows toglie il punto finale dai nomi ("Discord Inc."), Wine non lo
 faceva e la cartella restava irraggiungibile (`ntdll-trailing-dots.patch`).
