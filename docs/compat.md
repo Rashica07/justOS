@@ -735,9 +735,15 @@ TCP (`GetExtendedTcpTable`, che Wine riempie da `getsockname` e
 `getpeername`) con entrambi i capi: il kernel dava come indirizzo locale di
 una connessione sul loopback quello della rete invece di 127.0.0.1, Steam la
 rifiutava ("Connection rejected") e mostrava "Errore di trasporto
-inatteso". Ora la finestra di accesso si apre col suo codice QR
-(`scripts/gui/winapps22.steps`); le scritte dell'interfaccia non si vedono
-ancora.
+inatteso". Le scritte dell'interfaccia non si vedevano: Chromium 126 (quello
+di Steam) chiede a DirectWrite una famiglia di riserva tra Arial, Segoe UI,
+Microsoft Sans Serif, Times New Roman e Courier New, e se non ne trova
+nessuna disegna il testo invisibile. `winelook.py` ora scrive queste
+famiglie anche in `HKCU\Software\Wine\Fonts\Replacements`, che il
+DirectWrite di Wine legge: Arial diventa Liberation Sans, Segoe UI diventa
+Allo, e così via (`scripts/gui/fontpage4.steps`). La finestra di accesso di
+Steam si apre in italiano con tutte le scritte, il codice QR e i campi per
+nome e password (`scripts/gui/winapps25.steps`).
 
 ## Programmi Java e app Android
 
