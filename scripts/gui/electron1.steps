@@ -1,0 +1,27 @@
+# Electron as released (its symbols are public, unlike those of Visual
+# Studio Code's own build), with its default window, under stkwatch: Visual
+# Studio Code's main thread recursed until its stack ran out.
+#
+# download electron/ https://github.com/electron/electron/releases/download/v43.8.13/electron-v43.8.13-win32-x64.zip
+# download stkwatch.exe cc:scripts/gui/src/stkwatch.c
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=-all ./wine64 'Z:\home\stkwatch.exe' 'Z:\home\electron\electron.exe' --no-sandbox > /home/s.log 2>&1" &
+serial cd sys:/usr/lib/wine
+wait 240
+shot electron
+serial ./wine64 taskkill /f /t /im electron.exe
+wait 30
+serial cd sys:/usr/bin
+serial ./sh -c "grep -a stkwatch /home/s.log | head -150"
+wait 40
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30
