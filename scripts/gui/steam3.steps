@@ -1,0 +1,45 @@
+# Steam's client and its web helper do not connect ("Failed to reconnect to
+# websocket"). CrossOver's users report it gone with Windows 7 as the
+# version. Here: the sockets Steam makes (Winsock traced: families, binds,
+# connects), then a start as Windows 7.
+#
+# download steam.exe https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\steam.exe /S & echo !M!-steam=!errorlevel!" &
+until 600 inst-steam=
+serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" &
+wait 480
+shot steam-first
+serial ./wine64 taskkill /f /t /im steam.exe
+wait 40
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,+winsock ./wine64 'C:\Program Files (x86)\Steam\steam.exe' 2>/home/steam-sock.log" &
+serial cd sys:/usr/lib/wine
+wait 240
+shot steam-sock
+serial ./wine64 taskkill /f /t /im steam.exe
+wait 40
+serial cd sys:/usr/bin
+serial ./sh -c "wc -l /home/steam-sock.log; grep -a 'trace:winsock:\(WSASocketW\|bind\|connect\|listen\|accept\|WSAConnect\)' /home/steam-sock.log | sed 's/^[0-9a-f]*://; s/0x[0-9a-f]*/X/g' | cut -c1-160 | sort | uniq -c | sort -rn | head -60; grep -a -i 'family 1\|af_unix\|\\.sock\|returning -1\|WSAE' /home/steam-sock.log | cut -c1-200 | head -40"
+serial cd sys:/usr/lib/wine
+wait 60
+serial ./wine64 reg add "HKCU\Software\Wine\AppDefaults\steam.exe" /v Version /d win7 /f
+wait 10
+serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" &
+wait 300
+shot steam-win7
+wait 120
+shot steam-win7b
+serial ./wine64 cmd /c findstr /c:"websocket" "C:\Program Files (x86)\Steam\logs\webhelper.txt" "C:\Program Files (x86)\Steam\logs\console_log.txt"
+wait 15
+serial shutdown
+wait 20
