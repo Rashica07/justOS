@@ -1,0 +1,28 @@
+sppc: SLGetLicensingStatusInformation gives an empty list.
+
+With no licensing service there are no licenses to report, which is not an
+error: Word, Excel and PowerPoint (Microsoft 365) took the old
+SL_E_RIGHT_NOT_CONSUMED for a broken licensing platform and said that Office
+could not verify its license and had to be repaired.
+
+--- a/dlls/sppc/sppc.c
++++ b/dlls/sppc/sppc.c
+@@ -34,9 +34,16 @@
+ HRESULT WINAPI SLGetLicensingStatusInformation(HSLC handle, const SLID *app, const SLID *product,
+                                                LPCWSTR name, UINT *count, SL_LICENSING_STATUS **status)
+ {
+-    FIXME("(%p %p %p %s %p %p) stub\n", handle, app, product, debugstr_w(name), count, status );
++    FIXME("(%p %s %s %s %p %p) stub\n", handle, wine_dbgstr_guid(app), wine_dbgstr_guid(product),
++          debugstr_w(name), count, status );
+ 
+-    return SL_E_RIGHT_NOT_CONSUMED;
++    /* No licensing service holds licenses: the answer is an empty list, not
++     * an error, which Office takes for a broken licensing platform. */
++    if (!handle || !count || !status)
++        return E_INVALIDARG;
++    *count = 0;
++    *status = NULL;
++    return S_OK;
+ }
+ 
+ HRESULT WINAPI SLOpen(HSLC *handle)
