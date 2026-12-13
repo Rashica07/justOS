@@ -1,0 +1,26 @@
+description: SSL policy soft-fails revocation that cannot be checked
+
+Discord's updater (reqwest over Schannel) got CERT_E_REVOCATION_FAILURE
+for updates.discord.com: the revocation status was unknown, not revoked.
+
+--- a/dlls/crypt32/chain.c
++++ b/dlls/crypt32/chain.c
+@@ -3518,15 +3518,9 @@
+          CERT_TRUST_IS_REVOKED, &pPolicyStatus->lChainIndex,
+          &pPolicyStatus->lElementIndex);
+     }
+-    else if (pChainContext->TrustStatus.dwErrorStatus &
+-     CERT_TRUST_IS_OFFLINE_REVOCATION &&
+-     !(checks & SECURITY_FLAG_IGNORE_REVOCATION))
+-    {
+-        pPolicyStatus->dwError = CERT_E_REVOCATION_FAILURE;
+-        find_element_with_error(pChainContext,
+-         CERT_TRUST_IS_OFFLINE_REVOCATION, &pPolicyStatus->lChainIndex,
+-         &pPolicyStatus->lElementIndex);
+-    }
++    /* Revocation that could not be checked (no CRL or OCSP responder
++     * reachable, or none listed, as for issuers that dropped OCSP) soft-fails
++     * as in browsers: only a certificate known to be revoked is refused. */
+     else if (pChainContext->TrustStatus.dwErrorStatus &
+      CERT_TRUST_HAS_NOT_SUPPORTED_CRITICAL_EXT)
+     {
