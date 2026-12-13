@@ -20,7 +20,7 @@ wait 60
 serial export M=inst
 serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\epic.msi /qn & echo !M!-epic=!errorlevel!"
 until 1200 inst-epic=
-serial export WINEDEBUG=err+all,fixme-all,+waylanddrv,+wgl,+d3d_caps
+serial export WINEDEBUG=err+all,fixme-all,+wgl,+d3d_caps
 serial ./wine64 "C:\Program Files\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe" > /home/e.log 2>&1 &
 wait 120
 shot epic
@@ -28,7 +28,7 @@ serial export WINEDEBUG=-all
 serial ./wine64 taskkill /f /im EpicGamesLauncher.exe
 wait 10
 serial cd sys:/usr/bin
-serial ./sh -c "grep -a -c . /home/e.log; grep -a -i 'egl\|pixel\|format\|err:' /home/e.log | grep -a -v 'fixme' | head -n 80 | cut -c1-200"
+serial ./sh -c "grep -a -c . /home/e.log; grep -a -i 'egl\|pixel\|format\|err:' /home/e.log | grep -a -v 'fixme' | cut -c1-200 | uniq -c | head -n 80 | cut -c1-200"
 wait 30
 serial cd sys:/usr/lib/wine
 serial shutdown
