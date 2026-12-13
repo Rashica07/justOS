@@ -1,0 +1,33 @@
+# The Epic Games Launcher after its first update: with its updater service on
+# the desktop it applies the update and starts again; shots along the way.
+#
+# download epic.msi https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\epic.msi /qn > Z:\home\i.log 2>&1 & echo !M!-epic=!errorlevel!"
+until 1200 inst-epic=
+serial export WINEDEBUG=err-all
+serial ./wine64 "C:\Program Files\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe" &
+wait 300
+shot epic1
+wait 300
+shot epic2
+wait 300
+shot epic3
+serial export WINEDEBUG=-all
+serial ./wine64 tasklist
+wait 15
+serial cd sys:/usr/bin
+serial ./sh -c "cd /home/.wine/drive_c/users/root/AppData/Local/EpicGamesLauncher/Saved/Logs && ls && grep -a -i 'error\|fail\|Login\|Startup' EpicGamesLauncher.log | grep -v 'LogSlateD3D\|LogHttp: Warning' | cut -c1-180 | tail -n 50; tail -n 15 $(ls -t EpicGamesUpdater-* | head -n 1) | cut -c1-180"
+wait 30
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 20
