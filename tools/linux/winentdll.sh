@@ -120,7 +120,17 @@
 #  - winewayland-clipboard.patch (the same winewayland.so): the clipboard,
 #    which Wine 10.0's Wayland driver did not have: text copied in a Windows
 #    program goes to justOS's clipboard (through justwl's data device) and
-#    text copied in justOS comes into Windows programs.
+#    text copied in justOS comes into Windows programs;
+#  - shell32-user-program-files.patch (shell32.dll, also built here for
+#    32-bit programs, see below): FOLDERID_UserProgramFiles and its Common
+#    folder have a path, %LOCALAPPDATA%\Programs, as on Windows; Inno Setup
+#    installers that install for one user (Visual Studio Code's) stopped
+#    with "Failed to expand shell folder constant userpf".
+#
+# The DLLs in DLLS32 are built for 32-bit programs too (i386-windows, used
+# by 32-bit programs in Wine's WoW64 mode), with a MinGW compiler for i686
+# (Debian and Ubuntu: gcc-mingw-w64-i686); without it they stay Debian's
+# for those programs and a warning says so.
 #
 # Of Debian's patches of Wine 10.0, the one for binutils 2.44 changes how
 # winebuild lays out delay imports (without it the build's ntdll.dll
@@ -151,8 +161,10 @@ SUM=c5e0b3f5f7efafb30e9cd4d9c624b85c583171d33549d933cd3402f341ac3601
 WIN=$OUT/usr/lib/x86_64-linux-gnu/wine/x86_64-windows
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll cryptnet ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata"
+DLLS="ntdll cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata"
+DLLS32="shell32"
 PROGRAMS="cmd taskkill winemenubuilder"
+WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows
 
 [ -f "$WIN/ntdll.dll" ] || exit 0
 if ! grep -q "^wine $VERSION~" "$OUT/usr/PACKAGES" 2>/dev/null; then
@@ -175,10 +187,18 @@ else
     echo "winentdll: warning: no Wayland, xkbcommon or EGL headers or no XML::LibXML, winewayland.so stays Debian's (Excel's sheet stays blank)" >&2
 fi
 
+ARCHS=x86_64
+if command -v i686-w64-mingw32-gcc > /dev/null && [ -d "$WIN32" ]; then
+    ARCHS=i386,x86_64
+else
+    echo "winentdll: warning: no i686-w64-mingw32-gcc (or no 32-bit Wine), $DLLS32 stay Debian's for 32-bit programs" >&2
+    DLLS32=
+fi
+
 mkdir -p "$CACHE"
 CACHE=$(cd "$CACHE" && pwd)
 # The build is kept for these patches: any change to them builds again.
-STAMP=$(cat "$HERE"/wine/*.patch | sha256sum | cut -c1-16)
+STAMP=$( (cat "$HERE"/wine/*.patch; echo "$DLLS / $DLLS32 / $PROGRAMS") | sha256sum | cut -c1-16)
 [ $WAYLAND = no ] || STAMP=$STAMP-wl
 BUILT=$CACHE/dlls-$STAMP
 if [ ! -d "$BUILT" ]; then
@@ -211,21 +231,22 @@ if [ ! -d "$BUILT" ]; then
         GL=--with-opengl; WL=--with-wayland; UNIX=dlls/winewayland.drv/winewayland.so
     fi
     echo "winentdll: building $DLLS $PROGRAMS (log: $CACHE/build/build.log)"
-    # Only what these DLLs need: no Unix libraries, one architecture.
+    # Only what these DLLs need: no Unix libraries, x86_64 (and i386 for DLLS32).
     # Debian's paths, for the wineserver (it finds its NLS files by them).
-    (cd "$CACHE/build" && "$CACHE/src/wine-$VERSION/configure" --enable-win64 --enable-archs=x86_64 \
+    (cd "$CACHE/build" && "$CACHE/src/wine-$VERSION/configure" --enable-win64 --enable-archs=$ARCHS \
         --prefix=/usr --bindir=/usr/lib/wine --datadir=/usr/share/wine \
         --without-x --without-freetype --without-gstreamer --without-cups --without-sane --without-krb5 \
         --without-gphoto --without-pulse --without-alsa --without-vulkan $GL $WL \
         --without-dbus --without-netapi --without-unwind --without-gnutls --without-pcap --without-usb \
         --without-v4l2 --without-udev --without-capi --without-sdl --without-osmesa --without-ffmpeg \
-        > build.log 2>&1 && make -j"$(nproc)" $(for d in $DLLS; do echo dlls/$d/x86_64-windows/$d.dll; done) $(for d in $PROGRAMS; do echo programs/$d/x86_64-windows/$d.exe; done) server/wineserver $UNIX >> build.log 2>&1) \
+        > build.log 2>&1 && make -j"$(nproc)" $(for d in $DLLS; do echo dlls/$d/x86_64-windows/$d.dll; done) $(for d in $DLLS32; do echo dlls/$d/i386-windows/$d.dll; done) $(for d in $PROGRAMS; do echo programs/$d/x86_64-windows/$d.exe; done) server/wineserver $UNIX >> build.log 2>&1) \
         || { echo "winentdll: the build failed, see $CACHE/build/build.log; its errors:" >&2
              grep -a -B2 -A6 "error:" "$CACHE/build/build.log" | head -60 >&2
              tail -15 "$CACHE/build/build.log" >&2; exit 1; }
     mkdir -p "$BUILT.part"
     for d in $DLLS; do cp "$CACHE/build/dlls/$d/x86_64-windows/$d.dll" "$BUILT.part/"; done
     for d in $PROGRAMS; do cp "$CACHE/build/programs/$d/x86_64-windows/$d.exe" "$BUILT.part/"; done
+    for d in $DLLS32; do mkdir -p "$BUILT.part/i386" && cp "$CACHE/build/dlls/$d/i386-windows/$d.dll" "$BUILT.part/i386/"; done
     cp "$CACHE/build/server/wineserver" "$BUILT.part/wineserver64"
     strip "$BUILT.part/wineserver64" 2>/dev/null || true
     if [ -n "$UNIX" ]; then
@@ -237,6 +258,7 @@ if [ ! -d "$BUILT" ]; then
 fi
 for d in $DLLS; do cp "$BUILT/$d.dll" "$WIN/$d.dll"; done
 for d in $PROGRAMS; do cp "$BUILT/$d.exe" "$WIN/$d.exe"; done
+for d in $DLLS32; do cp "$BUILT/i386/$d.dll" "$WIN32/$d.dll"; done
 if [ -f "$OUT/usr/lib/wine/wineserver64" ]; then
     cp "$BUILT/wineserver64" "$OUT/usr/lib/wine/wineserver64"
 fi
@@ -246,4 +268,4 @@ if [ -f "$BUILT/winewayland.so" ] && [ -f "$UNIXDIR/winewayland.so" ]; then
     cp "$BUILT/winewayland.so" "$UNIXDIR/winewayland.so"
     WLDRV=", winewayland.so"
 fi
-echo "winentdll: $DLLS, $PROGRAMS$WLDRV and the wineserver of Wine $VERSION with $(ls "$HERE"/wine/*.patch | wc -l) patches"
+echo "winentdll: $DLLS${DLLS32:+ (32-bit too: $DLLS32)}, $PROGRAMS$WLDRV and the wineserver of Wine $VERSION with $(ls "$HERE"/wine/*.patch | wc -l) patches"

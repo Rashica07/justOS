@@ -1,0 +1,27 @@
+description: the folders of programs installed for one user have a path
+
+FOLDERID_UserProgramFiles (%LOCALAPPDATA%\Programs) and
+FOLDERID_UserProgramFilesCommon (its Common folder) had no path in Wine:
+Inno Setup installers that install for one user, as Visual Studio Code's,
+stopped with "Failed to expand shell folder constant userpf".
+
+--- a/dlls/shell32/shellpath.c
++++ b/dlls/shell32/shellpath.c
+@@ -2044,7 +2044,7 @@
+     },
+     { /* 0x6e */
+         .id         = &FOLDERID_UserProgramFiles,
+-        .type       = CSIDL_Type_Disallowed, /* FIXME */
++        .type       = CSIDL_Type_User,
+         .category   = KF_CATEGORY_PERUSER,
+         .name       = L"UserProgramFiles",
+         .parent     = &FOLDERID_LocalAppData,
+@@ -2052,7 +2052,7 @@
+     },
+     { /* 0x6f */
+         .id         = &FOLDERID_UserProgramFilesCommon,
+-        .type       = CSIDL_Type_Disallowed, /* FIXME */
++        .type       = CSIDL_Type_User,
+         .category   = KF_CATEGORY_PERUSER,
+         .name       = L"UserProgramFilesCommon",
+         .parent     = &FOLDERID_UserProgramFiles,

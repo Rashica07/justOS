@@ -1,0 +1,46 @@
+# Visual Studio Code with FOLDERID_UserProgramFiles (shell32 for 32-bit
+# programs, shell32-user-program-files.patch); Discord, which installs
+# but whose app stopped on a stack overflow: its exceptions traced.
+#
+# download vscode.exe https://update.code.visualstudio.com/latest/win32-x64-user/stable
+# download discord.exe https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\vscode.exe /VERYSILENT /NORESTART & echo !M!-vscode=!errorlevel!" &
+until 900 inst-vscode=
+wait 30
+serial ./wine64 taskkill /f /t /im Code.exe
+wait 20
+serial ./wine64 "C:\users\root\AppData\Local\Programs\Microsoft VS Code\Code.exe" &
+wait 240
+shot vscode
+serial ./wine64 taskkill /f /t /im Code.exe
+wait 20
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\discord.exe --silent & echo !M!-discord=!errorlevel!" &
+until 900 inst-discord=
+wait 60
+serial ./wine64 taskkill /f /t /im discord.exe
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,+pid,+seh ./wine64 'C:\users\root\AppData\Local\Discord\Update.exe' --processStart Discord.exe 2>/home/d.log" &
+serial cd sys:/usr/lib/wine
+wait 240
+shot discord
+serial ./wine64 taskkill /f /t /im discord.exe
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "grep -a -c . /home/d.log; grep -a 'seh:' /home/d.log | sed 's/^[0-9a-f:]*//; s/=0x[0-9a-f]*/=X/g; s/ [0-9a-f]\{8,16\}/ X/g' | cut -c1-120 | sort | uniq -c | sort -rn | head -30"
+wait 30
+serial ./sh -c "grep -a -n -B40 'stack overflow' /home/d.log | grep -a -v 'trace:seh:call_\|unwind' | cut -c1-210 | head -70"
+wait 30
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30
