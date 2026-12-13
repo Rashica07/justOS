@@ -177,8 +177,9 @@ jobs:
           find build/stash -type f -print0 | xargs -0 -r gh release upload "$tag" -R "$REPO" --clobber
           rm -rf build/stash
 
-      # The serial log's markers and each screenshot (a small JPEG, in base64)
-      # in the job's log too: readable through the API where the artifact
+      # The serial log's markers and each screenshot (a small JPEG, in base64;
+      # a shot whose name ends in _full keeps its whole size) in the job's
+      # log too: readable through the API where the artifact
       # storage is not reachable.
       - name: Shots in the log
         if: always()
@@ -191,7 +192,8 @@ jobs:
             [ -f "$f" ] || continue
             echo "::group::shot $(basename "$f" .png)"
             python3 -c 'import sys, io, base64; from PIL import Image
-          im = Image.open(sys.argv[1]).convert("RGB"); im = im.resize((im.width // 2, im.height // 2)); b = io.BytesIO()
+          im = Image.open(sys.argv[1]).convert("RGB"); b = io.BytesIO()
+          if not sys.argv[1].endswith("_full.png"): im = im.resize((im.width // 2, im.height // 2))
           im.save(b, "JPEG", quality=70); s = base64.b64encode(b.getvalue()).decode()
           print("\n".join(s[i:i + 200] for i in range(0, len(s), 200)))' "$f" || true
             echo "::endgroup::"

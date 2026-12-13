@@ -1,0 +1,30 @@
+# Steam's login window draws its fields but none of its text: the window at
+# its whole size, the webhelper's folder and its JavaScript log.
+#
+# download steam.exe https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\steam.exe /S & echo !M!-steam=!errorlevel!" &
+until 600 inst-steam=
+wait 20
+serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" &
+wait 720
+shot steam_full
+serial cd sys:/usr/bin
+serial ./sh -c "cd '/home/.wine/drive_c/Program Files (x86)/Steam'; ls bin/cef; ls bin/cef/*; head -c 300 bin/cef/cef.win64/steamwebhelper.exe | od -c | head -n 3"
+wait 20
+serial ./sh -c "cd '/home/.wine/drive_c/Program Files (x86)/Steam/logs' && grep -a -v 'Transport\|websocket\|CWebSocket' webhelper_js.txt | tail -n 60 | cut -c1-220"
+wait 30
+serial ./sh -c "cd '/home/.wine/drive_c/Program Files (x86)/Steam/logs' && tail -n 40 cef_log.txt | cut -c1-220"
+wait 30
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30
