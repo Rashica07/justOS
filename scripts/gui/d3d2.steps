@@ -1,6 +1,6 @@
 # The Epic Games Launcher: which of its processes cannot get an OpenGL pixel
 # format for wined3d ("Failed to find a suitable pixel format"), with the
-# WGL calls of every process (+wgl), the process list and the launcher's own
+# WGL calls of every process (+opengl), the process list and the launcher's own
 # log about its renderer.
 #
 # download epic.msi https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi
@@ -16,7 +16,7 @@ serial export WINEDEBUG=err+all,fixme-all
 serial export M=inst
 serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\epic.msi /qn > Z:\home\i.log 2>&1 & echo !M!-epic=!errorlevel!"
 until 1200 inst-epic=
-serial export WINEDEBUG=err+all,fixme-all,+wgl
+serial export WINEDEBUG=err+all,fixme-all,+opengl
 serial ./wine64 "C:\Program Files\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe" &
 wait 240
 shot epic
@@ -26,6 +26,8 @@ wait 15
 serial cd sys:/usr/bin
 serial ./sh -c "cd /home/.wine/drive_c/users/root/AppData/Local/EpicGamesLauncher/Saved/Logs && grep -a -i 'RHI\|D3D\|OpenGL\|Vulkan\|adapter\|fatal\|Error:' EpicGamesLauncher*.log | grep -a -v LogStreaming | cut -c1-200 | head -n 60"
 wait 30
+serial ./sh -c "cd '/home/.wine/drive_c/Program Files/Epic Games/Launcher' && find . -iname '*.dll' | grep -i 'gl\|d3d\|dxgi\|vulkan\|egl' ; find . -iname '*.exe' | head -n 20"
+wait 20
 serial cd sys:/usr/lib/wine
 serial shutdown
 wait 20
