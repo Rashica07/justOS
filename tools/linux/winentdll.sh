@@ -130,6 +130,10 @@
 #    folder have a path, %LOCALAPPDATA%\Programs, as on Windows; Inno Setup
 #    installers that install for one user (Visual Studio Code's) stopped
 #    with "Failed to expand shell folder constant userpf".
+#  - shell32-shelllink-propertystore.patch (shell32.dll): a shortcut's
+#    property store keeps the values set on it, and a key never set reads
+#    as empty; Electron's shell.readShortcutLink (Discord) gave up on every
+#    shortcut because the AppUserModelID could not be read.
 #  - dwrite-fonts-folder.patch (dwrite.dll, also for 32-bit programs):
 #    DirectWrite's system collection takes the fonts in %windir%\fonts
 #    that the registry's font list does not name, as Windows lists every

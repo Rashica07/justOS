@@ -1,0 +1,129 @@
+description: the property store of a shortcut keeps its values
+
+IShellLink's IPropertyStore was all stubs, and GetValue failed: Chromium's
+shortcut reader (Electron's shell.readShortcutLink) asks every shortcut for
+its AppUserModelID and gave up on the whole link, so Discord could not read
+the shortcuts its installer had just made. The values given to SetValue are
+kept while the object lives; a key never set reads as VT_EMPTY, as on
+Windows.
+
+--- a/dlls/shell32/shelllink.c	2026-12-13 11:19:40.012461550 +0000
++++ b/dlls/shell32/shelllink.c	2026-12-13 11:19:40.037494911 +0000
+@@ -153,6 +153,12 @@
+ 	IUnknown      *site;
+ 
+ 	LPOLESTR      filepath; /* file path returned by IPersistFile::GetCurFile */
++
++	/* The values given to IPropertyStore::SetValue (the AppUserModelID of
++	 * the programs that set one), kept while the object lives. */
++	PROPERTYKEY   *prop_keys;
++	PROPVARIANT   *prop_values;
++	DWORD         prop_count;
+ } IShellLinkImpl;
+ 
+ static inline IShellLinkImpl *impl_from_IShellLinkA(IShellLinkA *iface)
+@@ -1644,6 +1650,10 @@
+     free(This->sProduct);
+     free(This->sComponent);
+     free(This->filepath);
++    while (This->prop_count)
++        PropVariantClear(&This->prop_values[--This->prop_count]);
++    free(This->prop_keys);
++    free(This->prop_values);
+ 
+     if (This->site)
+         IUnknown_Release( This->site );
+@@ -2622,35 +2632,85 @@
+ static HRESULT WINAPI propertystore_GetCount(IPropertyStore *iface, DWORD *props)
+ {
+     IShellLinkImpl *This = impl_from_IPropertyStore(iface);
+-    FIXME("(%p)->(%p): stub\n", This, props);
+-    return E_NOTIMPL;
++    TRACE("(%p)->(%p)\n", This, props);
++    if (!props) return E_POINTER;
++    *props = This->prop_count;
++    return S_OK;
+ }
+ 
+ static HRESULT WINAPI propertystore_GetAt(IPropertyStore *iface, DWORD propid, PROPERTYKEY *key)
+ {
+     IShellLinkImpl *This = impl_from_IPropertyStore(iface);
+-    FIXME("(%p)->(%ld %p): stub\n", This, propid, key);
+-    return E_NOTIMPL;
++    TRACE("(%p)->(%ld %p)\n", This, propid, key);
++    if (!key) return E_POINTER;
++    if (propid >= This->prop_count) return E_INVALIDARG;
++    *key = This->prop_keys[propid];
++    return S_OK;
+ }
+ 
++static DWORD propertystore_find(IShellLinkImpl *This, REFPROPERTYKEY key)
++{
++    DWORD i;
++    for (i = 0; i < This->prop_count; i++)
++        if (IsEqualGUID(&This->prop_keys[i].fmtid, &key->fmtid) && This->prop_keys[i].pid == key->pid)
++            return i;
++    return ~0u;
++}
++
++/* A key that was never set reads as VT_EMPTY, as on Windows: Chromium's
++ * shortcut reader (Electron's shell.readShortcutLink, Discord) asks for the
++ * AppUserModelID of every shortcut and gave up on the whole link when this
++ * failed. */
+ static HRESULT WINAPI propertystore_GetValue(IPropertyStore *iface, REFPROPERTYKEY key, PROPVARIANT *value)
+ {
+     IShellLinkImpl *This = impl_from_IPropertyStore(iface);
+-    FIXME("(%p)->(%p %p): stub\n", This, key, value);
+-    return E_NOTIMPL;
++    DWORD i;
++
++    TRACE("(%p)->(%p %p)\n", This, key, value);
++    if (!key || !value) return E_POINTER;
++    if ((i = propertystore_find(This, key)) == ~0u)
++    {
++        PropVariantInit(value);
++        return S_OK;
++    }
++    return PropVariantCopy(value, &This->prop_values[i]);
+ }
+ 
+ static HRESULT WINAPI propertystore_SetValue(IPropertyStore *iface, REFPROPERTYKEY key, REFPROPVARIANT value)
+ {
+     IShellLinkImpl *This = impl_from_IPropertyStore(iface);
+-    FIXME("(%p)->(%p %p): stub\n", This, key, value);
++    PROPERTYKEY *keys;
++    PROPVARIANT *values, copy;
++    DWORD i;
++    HRESULT hr;
++
++    TRACE("(%p)->(%p %p)\n", This, key, value);
++    if (!key || !value) return E_POINTER;
++    if (FAILED(hr = PropVariantCopy(&copy, value))) return hr;
++    if ((i = propertystore_find(This, key)) != ~0u)
++    {
++        PropVariantClear(&This->prop_values[i]);
++        This->prop_values[i] = copy;
++        return S_OK;
++    }
++    keys = realloc(This->prop_keys, (This->prop_count + 1) * sizeof(*keys));
++    if (keys) This->prop_keys = keys;
++    values = realloc(This->prop_values, (This->prop_count + 1) * sizeof(*values));
++    if (values) This->prop_values = values;
++    if (!keys || !values)
++    {
++        PropVariantClear(&copy);
++        return E_OUTOFMEMORY;
++    }
++    This->prop_keys[This->prop_count] = *key;
++    This->prop_values[This->prop_count++] = copy;
+     return S_OK;
+ }
+ 
+ static HRESULT WINAPI propertystore_Commit(IPropertyStore *iface)
+ {
+     IShellLinkImpl *This = impl_from_IPropertyStore(iface);
+-    FIXME("(%p): stub\n", This);
++    TRACE("(%p)\n", This);
+     return S_OK;
+ }
+ 
