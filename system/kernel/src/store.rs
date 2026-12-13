@@ -50,6 +50,11 @@ pub enum Platform {
     Justos,
     Linux,
     Windows,
+    /// An Android app (`.apk`), which the Android Translation Layer opens.
+    Android,
+    /// A justScript project from a folder of its GitHub repository, kept as
+    /// one `.asp` file (a zip of the project) that justscript runs.
+    Script,
 }
 
 impl Platform {
@@ -58,6 +63,8 @@ impl Platform {
             Platform::Justos => "justOS",
             Platform::Linux => "Linux",
             Platform::Windows => "Windows",
+            Platform::Android => "Android",
+            Platform::Script => "justScript",
         }
     }
 
@@ -66,6 +73,8 @@ impl Platform {
             Platform::Justos => "native",
             Platform::Linux => "linux",
             Platform::Windows => "windows",
+            Platform::Android => "android",
+            Platform::Script => "justscript",
         }
     }
 
@@ -73,6 +82,8 @@ impl Platform {
         match s {
             "linux" => Platform::Linux,
             "windows" => Platform::Windows,
+            "android" => Platform::Android,
+            "justscript" => Platform::Script,
             _ => Platform::Justos,
         }
     }
@@ -212,6 +223,8 @@ pub fn program_path(p: &PackageInfo) -> String {
         Platform::Justos => format!("{APPS}/{}.app", p.id),
         Platform::Linux => format!("{APPS}/{}", p.id),
         Platform::Windows => format!("{APPS}/{}.exe", p.id),
+        Platform::Android => format!("{APPS}/{}.apk", p.id),
+        Platform::Script => format!("{APPS}/{}.asp", p.id),
     }
 }
 
@@ -330,6 +343,9 @@ pub struct CatalogApp {
     /// Android Translation Layer, which opens .apk files): no `.desktop`
     /// file, so the launcher does not list it.
     pub runtime: bool,
+    /// For a justScript app: the folder of its repository with the project
+    /// (`Arc.toml`, `src/main.as`); "justos" when not said.
+    pub folder: String,
 }
 
 static CATALOG: IrqLock<Option<Vec<CatalogApp>>> = IrqLock::new(None);
@@ -367,6 +383,7 @@ fn parse_catalog(v: &Value) -> Vec<CatalogApp> {
                 tree: a.get("tree").str().to_string(),
                 version: a.get("version").str().to_string(),
                 runtime: a.get("runtime").as_bool().unwrap_or(false),
+                folder: a.get("folder").as_str().unwrap_or(SCRIPT_FOLDER).trim_matches('/').to_string(),
                 command,
                 id,
             })
@@ -468,6 +485,9 @@ pub struct Asset {
 /// Which platform a release file is for, if justOS can use it.
 pub fn asset_platform(name: &str) -> Option<Platform> {
     let n = name.to_ascii_lowercase();
+    if n.ends_with(".apk") {
+        return Some(Platform::Android);
+    }
     let x64 = n.contains("x86_64") || n.contains("amd64") || n.contains("x64") || n.contains("linux64") || n.contains("win64");
     let packed = n.ends_with(".tar.gz")
         || n.ends_with(".tgz")
@@ -489,7 +509,6 @@ pub fn asset_platform(name: &str) -> Option<Platform> {
         ".tar.xz",
         ".tar.bz2",
         ".7z",
-        ".apk",
         ".appimage",
         ".dmg",
         ".pkg",
@@ -515,7 +534,38 @@ pub fn asset_platform(name: &str) -> Option<Platform> {
 /// static Linux builds first.
 pub fn github_release(repo: &str) -> Result<(String, Vec<Asset>), String> {
     let v = github_json(&format!("https://api.github.com/repos/{repo}/releases/latest"))?;
-    let tag = v.get("tag_name").str().to_string();
+    Ok((v.get("tag_name").str().to_string(), release_assets(&v)))
+}
+
+/// The project (`owner/repo`) a pasted GitHub link names:
+/// `https://github.com/owner/repo`, with or without `https://` or `www.`,
+/// a path after it (`/releases`, `/tree/main`…), `.git`, `?…` or `#…`; or a
+/// bare `owner/repo`.
+pub fn parse_repo_link(link: &str) -> Option<String> {
+    let mut s = link.trim();
+    for p in ["https://", "http://", "git@github.com:", "www."] {
+        if s.len() >= p.len() && s[..p.len()].eq_ignore_ascii_case(p) {
+            s = &s[p.len()..];
+        }
+    }
+    let bare = !(s.len() >= 11 && s[..11].eq_ignore_ascii_case("github.com/"));
+    if !bare {
+        s = &s[11..];
+    }
+    let s = s.split(['?', '#']).next().unwrap_or("");
+    let mut parts = s.split('/').filter(|p| !p.is_empty());
+    let owner = parts.next()?;
+    let repo = parts.next()?;
+    let repo = repo.strip_suffix(".git").unwrap_or(repo);
+    if bare && parts.next().is_some() {
+        return None;
+    }
+    let ok = |p: &str| !p.is_empty() && p.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.')) && p != "." && p != "..";
+    (ok(owner) && ok(repo)).then(|| format!("{owner}/{repo}"))
+}
+
+/// The files of a release's JSON that justOS could use, the best first.
+fn release_assets(v: &Value) -> Vec<Asset> {
     let mut assets: Vec<Asset> = v
         .get("assets")
         .as_array()
@@ -537,11 +587,54 @@ pub fn github_release(repo: &str) -> Result<(String, Vec<Asset>), String> {
             Platform::Linux if n.contains("musl") || n.contains("static") => 0,
             Platform::Linux => 1,
             Platform::Windows if n.contains("gnu") || n.contains("mingw") => 2,
-            _ => 3,
+            Platform::Windows => 3,
+            _ => 4,
         }
     };
     assets.sort_by_key(rank);
-    Ok((tag, assets))
+    assets
+}
+
+/// A project's newest release that has a file for justOS: the project, the
+/// release's tag and its usable files, the best first. Stable releases win
+/// over pre-releases; no usable release gives an empty list (the tag is
+/// then the newest release's, or "").
+pub fn github_compatible(repo: &str) -> Result<(GhRepo, String, Vec<Asset>), String> {
+    let info = github_json(&format!("https://api.github.com/repos/{repo}"))
+        .map_err(|e| if e.ends_with(" 404") { "Progetto non trovato su GitHub".to_string() } else { e })?;
+    let project = GhRepo {
+        full_name: match info.get("full_name").str() {
+            "" => repo.to_string(),
+            n => n.to_string(),
+        },
+        description: info.get("description").str().to_string(),
+        stars: info.get("stargazers_count").as_f64().unwrap_or(0.0) as u64,
+    };
+    // An app written for justOS, in justScript, in the project's `justos/`
+    // folder, comes first: it needs nothing else to run.
+    if let Some(toml) = repo_script(&project.full_name) {
+        let version = toml_value(&toml, "version").unwrap_or_default();
+        let title = toml_value(&toml, "title").unwrap_or_else(|| project.full_name.rsplit('/').next().unwrap_or("").to_string());
+        let asset = Asset {
+            name: format!("{title} ({SCRIPT_FOLDER}/)"),
+            url: format!("https://github.com/{}/tree/HEAD/{SCRIPT_FOLDER}", project.full_name),
+            size: 0,
+            platform: Platform::Script,
+        };
+        return Ok((project, version, alloc::vec![asset]));
+    }
+    let list = github_json(&format!("https://api.github.com/repos/{}/releases?per_page=20", project.full_name))?;
+    let releases: Vec<&Value> = list.as_array().iter().filter(|r| !r.get("draft").as_bool().unwrap_or(false)).collect();
+    let newest = releases.first().map(|r| r.get("tag_name").str().to_string()).unwrap_or_default();
+    for pre in [false, true] {
+        for r in releases.iter().filter(|r| r.get("prerelease").as_bool().unwrap_or(false) == pre) {
+            let assets = release_assets(r);
+            if !assets.is_empty() {
+                return Ok((project, r.get("tag_name").str().to_string(), assets));
+            }
+        }
+    }
+    Ok((project, newest, Vec::new()))
 }
 
 fn matches_pattern(name: &str, pattern: &str) -> bool {
@@ -675,12 +768,28 @@ pub fn deb_installed(name: &str) -> bool {
     crate::apt::installed().iter().any(|p| p.name == name)
 }
 
+/// The catalog entry of the Android Translation Layer, and its program.
+const ANDROID_RUNTIME: &str = "android";
+const ATL_RUN: &str = "sys:/opt/android/atl-run";
+
+/// Whether Android apps can open (the Android Translation Layer is in).
+pub fn android_ready() -> bool {
+    path(ATL_RUN).is_ok_and(|p| fs::exists(&p))
+}
+
 fn install_remote(app: &CatalogApp) -> Result<(), String> {
     if !app.tarball.is_empty() {
         return install_tarball(app);
     }
     if !app.deb.is_empty() {
         return install_deb(app);
+    }
+    if app.platform == Platform::Android && !android_ready() {
+        // Android apps open with the Android Translation Layer: it comes
+        // first, from its own catalog entry.
+        set_phase(&app.id, "Installo App Android");
+        let rt = catalog().into_iter().find(|a| a.id == ANDROID_RUNTIME).ok_or("il catalogo non ha il runtime App Android")?;
+        install_tarball(&rt)?;
     }
     let id = app.id.clone();
     let mut report = |done: u64, total: Option<u64>| {
@@ -703,6 +812,9 @@ pub fn download_release(
     report: http::Progress<'_>,
 ) -> Result<(String, String, Vec<u8>), String> {
     phase("Cerco la versione");
+    if app.platform == Platform::Script {
+        return script_project(app, phase, report);
+    }
     let (version, url, asset_name) = if !app.url.is_empty() {
         (String::new(), app.url.clone(), app.url.rsplit('/').next().unwrap_or("").to_string())
     } else {
@@ -720,14 +832,143 @@ pub fn download_release(
         return Err(format!("il download non è riuscito ({})", r.status));
     }
     phase("Installo");
+    if app.platform == Platform::Android {
+        // The app is the .apk itself (a zip).
+        if !r.body.starts_with(b"PK\x03\x04") {
+            return Err("il download non è un'app Android (.apk)".to_string());
+        }
+        return Ok((version, url, r.body));
+    }
     let (_, program) = unpack(&r.body, &asset_name, &app.file, &app.command, app.platform)?;
     Ok((version, url, program))
+}
+
+// ----------------------------------------------------------------------------
+// justScript apps: a project in a folder of a GitHub repository
+
+/// The folder of a repository a justScript app is in, when the catalog
+/// does not say.
+pub const SCRIPT_FOLDER: &str = "justos";
+/// How much of a project is downloaded at most: files, folders deep, bytes.
+const SCRIPT_FILES: usize = 300;
+const SCRIPT_DEPTH: usize = 6;
+const SCRIPT_BYTES: u64 = 16 << 20;
+
+/// A file of a project on GitHub: its path in the project, where to
+/// download it, its size.
+struct ScriptFile {
+    name: String,
+    url: String,
+    size: u64,
+}
+
+/// The files under `folder` of `repo` (its default branch), with GitHub's
+/// contents API, one request a folder.
+fn script_files(repo: &str, folder: &str) -> Result<Vec<ScriptFile>, String> {
+    let mut out = Vec::new();
+    let mut todo = alloc::vec![(String::from(folder), 0usize)];
+    while let Some((dir, depth)) = todo.pop() {
+        let v = match github_json(&format!("https://api.github.com/repos/{repo}/contents/{dir}")) {
+            Ok(v) => v,
+            Err(e) if e.contains("404") && dir == folder => return Err(format!("{repo} non ha la cartella {folder}/ con l'app per justOS")),
+            Err(e) => return Err(e),
+        };
+        for it in v.as_array() {
+            let path = it.get("path").str();
+            let name = path.strip_prefix(folder).unwrap_or(path).trim_start_matches('/').to_string();
+            match it.get("type").str() {
+                "dir" if depth + 1 < SCRIPT_DEPTH => todo.push((path.to_string(), depth + 1)),
+                "file" => {
+                    let url = it.get("download_url").str();
+                    if url.is_empty() || name.is_empty() {
+                        continue;
+                    }
+                    out.push(ScriptFile { name, url: url.to_string(), size: it.get("size").as_f64().unwrap_or(0.0) as u64 });
+                    if out.len() > SCRIPT_FILES {
+                        return Err(String::from("il progetto ha troppi file"));
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+    if out.iter().map(|f| f.size).sum::<u64>() > SCRIPT_BYTES {
+        return Err(String::from("il progetto è troppo grande"));
+    }
+    Ok(out)
+}
+
+/// A value of `Arc.toml` (`version = "1.2.0"`), in its `[package]`.
+pub fn toml_value(toml: &str, key: &str) -> Option<String> {
+    toml.lines().find_map(|l| {
+        let (k, v) = l.split_once('=')?;
+        (k.trim() == key).then(|| v.trim().trim_matches('"').to_string())
+    })
+}
+
+/// Whether a project's files make an app justscript can run.
+fn is_project(names: &[&str]) -> bool {
+    names.contains(&"Arc.toml") && (names.contains(&"src/main.as") || names.contains(&"main.as"))
+}
+
+/// Downloads a justScript project and packs it into one `.asp` (a zip):
+/// (its version from `Arc.toml`, where it came from, the zip).
+fn script_project(app: &CatalogApp, phase: &mut dyn FnMut(&'static str), report: http::Progress<'_>) -> Result<(String, String, Vec<u8>), String> {
+    let folder = if app.folder.is_empty() { SCRIPT_FOLDER } else { &app.folder };
+    let files = script_files(&app.github, folder)?;
+    if !is_project(&files.iter().map(|f| f.name.as_str()).collect::<Vec<_>>()) {
+        return Err(format!("{folder}/ non è un progetto justScript (servono Arc.toml e src/main.as)"));
+    }
+    phase("Scarico");
+    let total: u64 = files.iter().map(|f| f.size).sum();
+    let mut done = 0u64;
+    let mut got: Vec<(String, Vec<u8>)> = Vec::new();
+    for f in &files {
+        let base = done;
+        let r = http::fetch(&http::Request::get(&f.url), &mut |n, _| report(base + n, Some(total)))?;
+        if !r.ok() {
+            return Err(format!("{}: il download non è riuscito ({})", f.name, r.status));
+        }
+        done += r.body.len() as u64;
+        got.push((f.name.clone(), r.body));
+    }
+    phase("Installo");
+    let toml = got.iter().find(|(n, _)| n == "Arc.toml").map(|(_, d)| String::from_utf8_lossy(d).into_owned()).unwrap_or_default();
+    let version = toml_value(&toml, "version").unwrap_or_default();
+    let entries: Vec<justzip::NewEntry<'_>> = got.iter().map(|(n, d)| justzip::NewEntry { name: n, data: d, mode: 0o644 }).collect();
+    Ok((version, format!("https://github.com/{}/tree/HEAD/{folder}", app.github), justzip::zip(&entries)))
+}
+
+/// The newest version of a catalog program: the tag of its latest release,
+/// or for a justScript app the `version` of its project's `Arc.toml`.
+pub fn latest_version(app: &CatalogApp) -> Result<String, String> {
+    if app.platform == Platform::Script {
+        let folder = if app.folder.is_empty() { SCRIPT_FOLDER } else { &app.folder };
+        let v = github_json(&format!("https://api.github.com/repos/{}/contents/{folder}/Arc.toml", app.github))?;
+        let url = v.get("download_url").str();
+        let r = http::get(url)?;
+        if !r.ok() {
+            return Err(format!("GitHub ha risposto {}", r.status));
+        }
+        return toml_value(&String::from_utf8_lossy(&r.body), "version").ok_or_else(|| String::from("Arc.toml non dice la versione"));
+    }
+    Ok(github_release(&app.github)?.0)
+}
+
+/// Whether `repo` has a justScript app for justOS in its `justos/` folder:
+/// its `Arc.toml`, when it does.
+pub fn repo_script(repo: &str) -> Option<String> {
+    let v = github_json(&format!("https://api.github.com/repos/{repo}/contents/{SCRIPT_FOLDER}/Arc.toml")).ok()?;
+    let r = http::get(v.get("download_url").str()).ok()?;
+    r.ok().then(|| String::from_utf8_lossy(&r.body).into_owned())
 }
 
 /// Where a catalog program is installed.
 pub fn program_file(app: &CatalogApp) -> String {
     match app.platform {
         Platform::Windows => format!("{APPS}/{}.exe", app.command),
+        Platform::Android => format!("{APPS}/{}.apk", app.command),
+        Platform::Script => format!("{APPS}/{}.asp", app.command),
         _ => format!("{APPS}/{}", app.command),
     }
 }
@@ -735,7 +976,7 @@ pub fn program_file(app: &CatalogApp) -> String {
 /// The `info` of a catalog program installed from `url`.
 pub fn info_text(app: &CatalogApp, version: &str, url: &str) -> String {
     format!(
-        "name={}\ncategory={}\nabout={}\nversion={}\ndeveloper={}\ntype={}\ncommand={}\nprogram={}\ncolor={:06x}\nsource={url}\nopen={}\n",
+        "name={}\ncategory={}\nabout={}\nversion={}\ndeveloper={}\ntype={}\ncommand={}\nprogram={}\ncolor={:06x}\nsource={url}\nopen={}\n{}",
         app.name,
         app.category,
         app.about,
@@ -746,6 +987,8 @@ pub fn info_text(app: &CatalogApp, version: &str, url: &str) -> String {
         program_file(app),
         app.color & 0xFF_FFFF,
         app.open,
+        // Android apps and justScript projects have a window of their own.
+        if matches!(app.platform, Platform::Android | Platform::Script) { "gui=yes\n" } else { "" },
     )
 }
 
@@ -803,7 +1046,16 @@ fn install_deb(app: &CatalogApp) -> Result<(), String> {
     let before = deb_names();
     let names: Vec<&str> = app.deb.split_whitespace().collect();
     install_debs(id, &names, &before, 1000)?;
-    let (program, icon) = debinst::desktop_program(&app.desktop).ok_or_else(|| format!("{} non ha una finestra da aprire", app.name))?;
+    // A tool without a window (FFmpeg, Pandoc): its `command` in Debian's
+    // PATH, which the Terminal and the apps (justScript's `os.run`) find.
+    let tool = app.desktop.is_empty();
+    let (program, icon) = if tool {
+        let command = if app.command.is_empty() { names.first().copied().unwrap_or(id) } else { app.command.as_str() };
+        let program = crate::user::find_linux_program(command).ok_or_else(|| format!("{} non ha installato il comando {command}", app.name))?;
+        (program.to_string(), String::new())
+    } else {
+        debinst::desktop_program(&app.desktop).ok_or_else(|| format!("{} non ha una finestra da aprire", app.name))?
+    };
     let extra: Vec<String> = deb_names().into_iter().filter(|n| !before.contains(n) && !names.contains(&n.as_str())).collect();
     let version = crate::apt::installed()
         .into_iter()
@@ -811,8 +1063,9 @@ fn install_deb(app: &CatalogApp) -> Result<(), String> {
         .map(|p| p.version)
         .unwrap_or_default();
     let icon = if icon.starts_with('@') { icon } else { String::new() };
-    let info = format!(
-        "name={}\ncategory={}\nabout={}\nversion={}\ndeveloper={}\ntype=linux\ngui=yes\nprogram={program}\ncolor={:06x}\nsource=https://packages.debian.org/trixie/{}\ndeb={}\nextra={}\nicon={icon}\n",
+    let gui = if tool { "no" } else { "yes" };
+    let mut info = format!(
+        "name={}\ncategory={}\nabout={}\nversion={}\ndeveloper={}\ntype=linux\ngui={gui}\nprogram={program}\ncolor={:06x}\nsource=https://packages.debian.org/trixie/{}\ndeb={}\nextra={}\nicon={icon}\n",
         app.name,
         app.category,
         app.about,
@@ -823,6 +1076,11 @@ fn install_deb(app: &CatalogApp) -> Result<(), String> {
         app.deb,
         extra.join(" "),
     );
+    if tool {
+        let command = program.rsplit('/').next().unwrap_or(id);
+        let open = if app.open.is_empty() { command } else { app.open.as_str() };
+        info.push_str(&format!("command={command}\nopen={open}\n"));
+    }
     fs::write_file(&path(&format!("{APPS}/{id}.info")).map_err(|e| e.to_string())?, info.as_bytes()).map_err(|e| e.to_string())?;
     Ok(())
 }

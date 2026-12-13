@@ -8,10 +8,11 @@ use alloc::vec::Vec;
 const BASE: &str = include_str!("../../../../rootfs/system/profiles/base.profile");
 const STUDENT: &str = include_str!("../../../../rootfs/system/profiles/student.profile");
 const DEVELOPER: &str = include_str!("../../../../rootfs/system/profiles/developer.profile");
+const MUSIC: &str = include_str!("../../../../rootfs/system/profiles/music.profile");
 const CATALOG: &str = include_str!("../../../../rootfs/system/store-catalog.json");
 
 fn shipped() -> Vec<Profile> {
-    let (list, bad) = manifest::load_all([("developer", DEVELOPER), ("base", BASE), ("student", STUDENT)]);
+    let (list, bad) = manifest::load_all([("developer", DEVELOPER), ("music", MUSIC), ("base", BASE), ("student", STUDENT)]);
     assert!(bad.is_empty(), "{bad:?}");
     list
 }
@@ -24,8 +25,12 @@ fn s(v: &[&str]) -> Vec<String> {
 fn shipped_manifests_read_and_sort() {
     let l = shipped();
     let ids: Vec<&str> = l.iter().map(|p| p.id.as_str()).collect();
-    assert_eq!(ids, ["base", "student", "developer"]);
-    assert!(l[0].required && !l[1].required && !l[2].required);
+    assert_eq!(ids, ["base", "student", "developer", "music"]);
+    assert!(l[0].required && !l[1].required && !l[2].required && !l[3].required);
+    assert!(l[3].packages.contains(&Package::Store(String::from("justchords"))));
+    assert!(l[3].packages.contains(&Package::Store(String::from("audacity"))));
+    assert!(l[3].packages.contains(&Package::Store(String::from("musescore"))));
+    assert_eq!(l[1].name, "School Kit");
     assert!(l[0].packages.is_empty(), "Base installs nothing");
     assert!(l[1].features.has(Feature::Focus) && l[1].features.has(Feature::Ocr));
     assert!(l[2].features.has(Feature::FilesGit) && !l[2].features.has(Feature::Focus));

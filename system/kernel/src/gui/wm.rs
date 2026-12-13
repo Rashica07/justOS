@@ -859,8 +859,7 @@ impl Window {
     fn draw_controls(&self, c: &mut Canvas, focused: bool) {
         let full = self.full();
         let pill = self.controls();
-        let full_icon = if full { "minimize-2" } else { "maximize-2" };
-        let k = ui::kit();
+        let full_icon = if full { "win-unmax" } else { "win-max" };
         let tone = self.tone();
         let th = |d: u32, l: u32| pick(tone, d, l);
         // Over a program's own title row the pill is made of that row's
@@ -880,7 +879,7 @@ impl Window {
             c.fill_round(pill, pill.h / 2, th(CTL_PILL, 0x0F00_0000));
             c.stroke_round(pill, pill.h / 2, 1, th(CTL_PILL_EDGE, 0x1400_0000));
         }
-        for (i, (b, icon)) in self.buttons().iter().zip(["chevron-down", full_icon, "x"]).enumerate() {
+        for (i, (b, icon)) in self.buttons().iter().zip(["chev-d", full_icon, "x"]).enumerate() {
             if b.w == 0 {
                 continue;
             }
@@ -909,7 +908,10 @@ impl Window {
             if edge != 0 {
                 c.stroke_round(*b, r, 1, edge);
             }
-            k.icon_mid(c, icon, if self.app.own_title() { 13 } else { 15 }, cx, cy, ink);
+            // Thicker than the other symbols (3 of 24): they read at a
+            // glance on the small buttons.
+            let size = if self.app.own_title() { 13 } else { 15 };
+            super::icons::draw_stroke(c, icon, size, cx - size / 2, cy - size / 2, 300, ink);
         }
     }
 

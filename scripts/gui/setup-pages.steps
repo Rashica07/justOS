@@ -1,5 +1,5 @@
 # The pages of the setup assistant that come from justsetup: Aspetto,
-# JustOS Link (no phone: waiting, or no network), Profili (Strumenti Studio
+# JustOS Link (no phone: waiting, or no network), Profili (School Kit
 # chosen with the keyboard), the summary. Run on a new image, alone.
 wait 22
 key ret

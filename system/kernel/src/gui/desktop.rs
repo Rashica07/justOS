@@ -17,6 +17,7 @@ use super::settings;
 use super::text::{self, Font};
 use super::ui::{self, Anim, Event, Looper, View};
 use super::wm::{self, Action, App, Hit, Window};
+use super::cursor::Shape;
 use super::Display;
 use crate::dev::input::{self, Key, KeyEvent};
 use crate::fs;
@@ -33,7 +34,9 @@ mod snip;
 mod shell;
 use keys::{draw_cheat, Cheat};
 pub(super) mod widgets;
+use justshell::anim::{EASE, SPRING};
 use justshell::bar::BarState;
+use justshell::round;
 use shell::Shell;
 use widgets::Desk;
 
@@ -317,39 +320,87 @@ struct Fx {
 impl Fx {
     fn ms(kind: FxKind) -> u64 {
         match kind {
-            FxKind::Open => 230,
+            FxKind::Open => 420,
             FxKind::Close => 170,
-            FxKind::Minimize | FxKind::Restore => 450,
+            FxKind::Minimize | FxKind::Restore => 380,
             FxKind::Zoom(_) => 230,
         }
     }
 
-    fn genie(at: Rect, dock: Rect, t: u32) -> Rect {
-        wm::from_r(justshell::wm::genie_at(wm::to_r(at), wm::to_r(dock), t as f32 / 1000.0))
+    /// The dock icon it comes from or goes into; the middle of the dock's
+    /// row for a window whose app has no icon there.
+    fn icon(&self) -> Rect {
+        if self.dock.w > 0 {
+            self.dock
+        } else {
+            Rect::new(self.at.x + self.at.w / 2 - 24, self.at.bottom() - 48, 48, 48)
+        }
     }
 
-    /// Where the picture goes now, and how opaque it is.
+    /// How far into the dock it is, 0 (the window) ..= 1 (in its icon).
+    fn genie_t(&self) -> f32 {
+        let t = self.anim.t() as f32 / 1000.0;
+        match self.kind {
+            FxKind::Restore => 1.0 - t,
+            _ => t,
+        }
+    }
+
+    /// Where the picture goes now (all it may cover, for a genie), and how
+    /// opaque it is.
     fn place(&self) -> (Rect, u32) {
         match self.kind {
+            // Out of its icon in the dock: it grows from there to its place,
+            // on a spring (just past its size, and back).
             FxKind::Open => {
-                let t = self.anim.out();
-                (ui::scale_rect(self.at, ui::lerp(860, 1000, t)), t * 255 / 1000)
+                let t = self.anim.t() as f32 / 1000.0;
+                let k = SPRING.eval(t);
+                let from = self.icon();
+                let mix = |a: i32, b: i32| a + round((b - a) as f32 * k);
+                let (w, h) = (mix(from.w, self.at.w).max(1), mix(from.h, self.at.h).max(1));
+                let (cx, cy) = (mix(from.x * 2 + from.w, self.at.x * 2 + self.at.w), mix(from.y * 2 + from.h, self.at.y * 2 + self.at.h));
+                let a = ((t * 3.0).min(1.0) * 255.0) as u32;
+                (Rect::new((cx - w) / 2, (cy - h) / 2, w, h), a)
             }
             FxKind::Close => {
                 let t = self.anim.out();
                 (ui::scale_rect(self.at, ui::lerp(1000, 900, t)), (1000 - t) * 255 / 1000)
             }
-            // The genie: smaller and smaller towards its dock icon.
-            FxKind::Minimize => {
-                let t = self.anim.in_out();
-                (Self::genie(self.at, self.dock, t), 255 - t * 235 / 1000)
-            }
-            FxKind::Restore => {
-                let t = self.anim.in_out();
-                (Self::genie(self.at, self.dock, 1000 - t), 20 + t * 235 / 1000)
+            // The genie: drawn bent (see `draw_genie`), within these.
+            FxKind::Minimize | FxKind::Restore => {
+                let t = self.genie_t();
+                (self.at.union(&self.icon()), (255.0 * (1.0 - ((t - 0.8) / 0.2).clamp(0.0, 1.0) * 0.7)) as u32)
             }
             FxKind::Zoom(from) => (ui::lerp_rect(from, self.at, self.anim.out()), 255),
         }
+    }
+}
+
+impl Fx {
+    /// The genie: the window pours into its dock icon. First its bottom
+    /// narrows towards the icon, the sides bending in a long S, then it
+    /// slides down through that neck into the icon, narrower the lower each
+    /// row is. Backwards to come out.
+    fn draw_genie(&self, c: &mut Canvas, opacity: u32) {
+        let t = self.genie_t();
+        let smooth = |v: f32| {
+            let v = v.clamp(0.0, 1.0);
+            v * v * (3.0 - 2.0 * v)
+        };
+        let (a, d) = (self.at, self.icon());
+        // The neck forms in the first half, the slide takes the rest.
+        let bend = smooth(t / 0.45);
+        let slide = smooth((t - 0.3) / 0.7);
+        let (ay, ab, db) = (a.y as f32, a.bottom() as f32, d.bottom() as f32);
+        let top = ay + (d.y as f32 - ay) * slide;
+        let bottom = ab + (db - ab) * slide;
+        let reach = (db - ay).max(1.0);
+        let (al, ar, dl, dr) = (a.x as f32, a.right() as f32, d.x as f32, d.right() as f32);
+        let span = |y: f32| {
+            let k = bend * smooth((y - ay) / reach);
+            (al + (dl - al) * k, ar + (dr - ar) * k)
+        };
+        c.draw_warped(&self.snap, top, bottom, span, opacity);
     }
 }
 
@@ -417,6 +468,17 @@ impl Overview {
             1000 - t
         } else {
             t
+        }
+    }
+
+    /// How far the windows have glided to the grid, 0..=1: with a little
+    /// spring coming in, eased going back.
+    fn glide(&self) -> f32 {
+        let t = self.anim.t() as f32 / 1000.0;
+        if self.closing {
+            1.0 - EASE.eval(t)
+        } else {
+            SPRING.eval(t)
         }
     }
 }
@@ -1240,7 +1302,7 @@ impl Desktop {
             let (pic, at) = w.snapshot(&self.blur, Some(w.id) == focused);
             snaps.push((w.id, shrink(pic, half), at, w.rect));
         }
-        self.overview = Some(Overview { anim: Anim::new(300), closing: false, settled: false, snaps, held: None });
+        self.overview = Some(Overview { anim: Anim::new(460), closing: false, settled: false, snaps, held: None });
         l.damage(self.screen());
     }
 
@@ -1248,7 +1310,7 @@ impl Desktop {
         if let Some(o) = &mut self.overview {
             if !o.closing {
                 o.closing = true;
-                o.anim = Anim::new(240);
+                o.anim = Anim::new(300);
                 o.held = None;
             }
         }
@@ -1305,27 +1367,20 @@ impl Desktop {
             })
             .collect();
         let own: Vec<usize> = (0..wins.len()).filter(|&i| anchor[i].is_none()).collect();
-        let n = own.len() as i32;
-        if n == 0 {
+        if own.is_empty() {
             return Vec::new();
         }
         let top = self.space_thumbs().0.first().map_or(24, |t| t.bottom()) + 50;
         let m = self.main_mon();
-        let area = Rect::new(m.x + 40, top, m.w - 80, m.bottom() - top - 50);
-        let cols = (1..=n).find(|c| c * c >= n).unwrap_or(1);
-        let rows = (n + cols - 1) / cols;
-        let (cw, ch) = (area.w / cols, area.h / rows);
-        let mut tiles = alloc::vec![Rect::EMPTY; wins.len()];
-        for (k, &i) in own.iter().enumerate() {
-            let r = wins[i].1;
-            let (col, row) = (k as i32 % cols, k as i32 / cols);
-            // The last row is centred.
-            let in_row = if row == rows - 1 { n - row * cols } else { cols };
-            let x0 = area.x + (area.w - in_row * cw) / 2;
-            let s = 1000.min((cw - 40) * 1000 / r.w.max(1)).min((ch - 48) * 1000 / r.h.max(1)).max(40);
-            let (w, h) = (r.w * s / 1000, r.h * s / 1000);
-            tiles[i] = Rect::new(x0 + col * cw + (cw - w) / 2, area.y + row * ch + (ch - 28 - h) / 2, w, h);
-        }
+        let area = Rect::new(m.x + 40, top, m.w - 80, m.bottom() - top - 60);
+        let tiles = arrange(&own.iter().map(|&i| wins[i].1).collect::<Vec<_>>(), area);
+        let mut tiles = {
+            let mut all = alloc::vec![Rect::EMPTY; wins.len()];
+            for (k, &i) in own.iter().enumerate() {
+                all[i] = tiles[k];
+            }
+            all
+        };
         for i in 0..wins.len() {
             if let Some(a) = anchor[i] {
                 let (ra, ta, r) = (wins[a].1, tiles[a], wins[i].1);
@@ -2816,13 +2871,17 @@ impl Desktop {
             text::draw_centered(c, Font::Body, m.x + m.w / 2, m.y + m.h / 2, "Nessuna finestra su questo desktop", alpha(ui::WHITE_DIM));
         }
         let mut lifted = None;
+        let g = o.glide();
+        // In the order they are stacked now, so the one picked ends on top.
+        let mut slots = slots;
+        slots.sort_by_key(|s| self.windows.iter().position(|w| w.id == s.0).unwrap_or(0));
         for &(id, to) in &slots {
             let Some((_, pic, at, r)) = o.snaps.iter().find(|s| s.0 == id) else { continue };
             if dragging.is_some_and(|h| h.0 == id) {
                 lifted = Some((pic, *at, *r, to));
                 continue;
             }
-            let frame = ui::lerp_rect(*r, to, t);
+            let frame = glide_rect(*r, to, g);
             c.draw_scaled(pic, place_snap(*at, *r, frame), 255);
             if still && dragging.is_none() && to.contains(mx, my) {
                 c.stroke_round(to.grow(4), 16, 3, WALL_EDGE_STRONG);
@@ -2892,6 +2951,61 @@ fn below(up: &[Option<usize>], mut j: usize, i: usize) -> bool {
 fn place_over(parent: Rect, w: i32, h: i32, area: Rect) -> (i32, i32) {
     let (x, y) = (parent.x + (parent.w - w) / 2, parent.y + (parent.h - h) / 2);
     (x.clamp(area.x, (area.right() - w).max(area.x)), y.clamp(area.y, (area.bottom() - h).max(area.y)))
+}
+
+/// `a` on the way to `b`, `g` of the way (past 1 overshoots).
+fn glide_rect(a: Rect, b: Rect, g: f32) -> Rect {
+    let l = |p: i32, q: i32| round(p as f32 + (q - p) as f32 * g) as i32;
+    Rect::new(l(a.x, b.x), l(a.y, b.y), l(a.w, b.w).max(1), l(a.h, b.h).max(1))
+}
+
+/// The overview's places for windows whose frames are `rs`, inside `area`:
+/// in rows, by where they are on the screen, each row centred, all at the
+/// one scale that fits best (never larger than they are).
+fn arrange(rs: &[Rect], area: Rect) -> Vec<Rect> {
+    let n = rs.len();
+    const GAP: i64 = 40;
+    const LABEL: i64 = 40;
+    let mut order: Vec<usize> = (0..n).collect();
+    order.sort_by_key(|&i| (rs[i].y + rs[i].h / 2, rs[i].x));
+    let (aw, ah) = (area.w as i64, area.h as i64);
+    // For each number of rows, the windows of each row and the scale, 1/1000.
+    let mut best: (i64, Vec<Vec<usize>>) = (0, Vec::new());
+    for nrows in 1..=n {
+        let per = n.div_ceil(nrows);
+        let mut rows: Vec<Vec<usize>> = order.chunks(per).map(|c| c.to_vec()).collect();
+        for r in &mut rows {
+            r.sort_by_key(|&i| rs[i].x + rs[i].w / 2);
+        }
+        let mut s = 900i64;
+        for r in &rows {
+            let w: i64 = r.iter().map(|&i| rs[i].w.max(1) as i64).sum();
+            s = s.min((aw - GAP * (r.len() as i64 - 1)).max(1) * 1000 / w);
+        }
+        let h: i64 = rows.iter().map(|r| r.iter().map(|&i| rs[i].h.max(1) as i64).max().unwrap_or(1)).sum();
+        let k = rows.len() as i64;
+        s = s.min((ah - LABEL * k - GAP * (k - 1)).max(1) * 1000 / h).max(40);
+        if s > best.0 {
+            best = (s, rows);
+        }
+    }
+    let (s, rows) = best;
+    let sc = |v: i32| (v as i64 * s / 1000) as i32;
+    let heights: Vec<i32> = rows.iter().map(|r| r.iter().map(|&i| sc(rs[i].h)).max().unwrap_or(0)).collect();
+    let total: i32 = heights.iter().sum::<i32>() + (LABEL as i32) * rows.len() as i32 + GAP as i32 * (rows.len() as i32 - 1);
+    let mut y = area.y + (area.h - total) / 2;
+    let mut out = alloc::vec![Rect::EMPTY; n];
+    for (r, &rh) in rows.iter().zip(&heights) {
+        let w: i32 = r.iter().map(|&i| sc(rs[i].w)).sum::<i32>() + GAP as i32 * (r.len() as i32 - 1);
+        let mut x = area.x + (area.w - w) / 2;
+        for &i in r {
+            let (tw, th) = (sc(rs[i].w), sc(rs[i].h));
+            out[i] = Rect::new(x, y + (rh - th) / 2, tw, th);
+            x += tw + GAP as i32;
+        }
+        y += rh + LABEL as i32 + GAP as i32;
+    }
+    out
 }
 
 /// Where a window's picture goes when its frame `r` is drawn at `to` (the
@@ -3062,7 +3176,12 @@ impl View for Desktop {
     }
 
     fn event(&mut self, l: &mut Looper, ev: Event) -> bool {
+        let pointer = matches!(ev, Event::Move { .. } | Event::Press { .. } | Event::Release);
+        let was = self.mouse;
         let quit = self.handle(l, ev);
+        if pointer {
+            self.pointer_shape(l, was);
+        }
         // Into or out of full screen: the bar goes down or comes back.
         self.sync_hidden(l);
         quit
@@ -3074,6 +3193,43 @@ impl View for Desktop {
 }
 
 impl Desktop {
+    /// What the pointer looks like: over a window's side or corner, that
+    /// edge; while resizing, the edge with the way it is being dragged.
+    fn pointer_shape(&mut self, l: &mut Looper, was: (i32, i32)) {
+        let (x, y) = self.mouse;
+        let shape = match self.drag {
+            Some(Drag::Resize(_, handle, ..)) => {
+                let sign = |d: i32, kept: i8| if d > 0 { 1 } else if d < 0 { -1 } else { kept };
+                // A still axis keeps the way it last went.
+                let last = match l.cursor.shape() {
+                    Shape::Resize { dir, .. } => dir,
+                    Shape::Arrow => (0, 0),
+                };
+                Shape::Resize { handle, dir: (sign(x - was.0, last.0), sign(y - was.1, last.1)) }
+            }
+            None if self.overview.is_none()
+                && self.popup.is_none()
+                && self.snip.is_none()
+                && self.carry.is_none()
+                && !self.sh.locked
+                && self.sh.bar.state == BarState::Idle =>
+            {
+                let hit = self
+                    .windows
+                    .iter()
+                    .rev()
+                    .filter(|w| w.shown(self.space) && !self.moving(w.id))
+                    .find_map(|w| w.hit(x, y));
+                match hit {
+                    Some(Hit::Edge(handle)) => Shape::Resize { handle, dir: (0, 0) },
+                    _ => Shape::Arrow,
+                }
+            }
+            _ => Shape::Arrow,
+        };
+        l.cursor.set_shape(shape);
+    }
+
     /// Locks the screen after the minutes chosen in the settings without
     /// input, when a password is set.
     fn idle_lock(&mut self, l: &mut Looper) {
@@ -3193,6 +3349,7 @@ impl Desktop {
             Event::Tick => {
                 self.cheat_tick(l);
                 self.snip_tick(l);
+                self.shell_warm();
                 let d = now();
                 let minute = d.hour * 60 + d.min;
                 if minute != self.minute {
@@ -3405,7 +3562,10 @@ impl Desktop {
         for f in self.fx.iter_mut() {
             let (dst, opacity) = f.place();
             if r.overlaps(&dst) {
-                c.draw_scaled(&f.snap, dst, opacity);
+                match f.kind {
+                    FxKind::Minimize | FxKind::Restore => f.draw_genie(c, opacity),
+                    _ => c.draw_scaled(&f.snap, dst, opacity),
+                }
                 // Time has passed since the frame event that asked for this
                 // drawing: remember where the picture really went, so that
                 // the next frame clears all of it.

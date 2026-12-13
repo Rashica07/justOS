@@ -1039,10 +1039,6 @@ impl Anim {
         ease_out(self.t())
     }
 
-    pub fn in_out(&self) -> u32 {
-        ease_in_out(self.t())
-    }
-
     /// Milliseconds since it started.
     pub fn elapsed(&self) -> u64 {
         crate::time::uptime_ms().saturating_sub(self.start)
@@ -1327,9 +1323,11 @@ impl Looper {
                     self.damage(super::magnifier::lens_at(self.cursor.x, self.cursor.y, w, h));
                 }
             }
-            if moved {
-                self.cursor.hide(d);
-            }
+            // The pointer took another shape (over a window's edge): drawn
+            // again like a move.
+            moved |= self.cursor.take_changed();
+            // The pointer stays on the screen while the frame is drawn, and
+            // moves once it is done.
             let drew = self.flush(d, view);
             if moved {
                 self.cursor.show(d);

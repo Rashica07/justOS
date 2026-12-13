@@ -87,6 +87,10 @@ pub const ICONS: &[(&str, &[El])] = &[
     ("max", &[P("M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7", S)]),
     ("unmax", &[P("M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7", S)]),
     ("x", &[P("M18 6 6 18M6 6l12 12", S)]),
+    // The windows' buttons: just the arrows' two solid heads, pointing
+    // out to the corners (bigger) or in to the middle (back to its size).
+    ("win-max", &[P("M20 4v8l-8-8z", B), P("M4 20v-8l8 8z", B)]),
+    ("win-unmax", &[P("M14 10V3l7 7z", B), P("M10 14v7l-7-7z", B)]),
     ("sliders", &[P("M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4", S)]),
     ("back", &[P("M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z", S), P("M18 9l-6 6M12 9l6 6", S)]),
     ("globe", &[C(12.0, 12.0, 10.0, S), P("M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z", S)]),

@@ -19,7 +19,7 @@ use crate::sandbox::Choice;
 use alloc::collections::VecDeque;
 use core::sync::atomic::{AtomicU32, Ordering};
 use justgfx::gfx::even;
-use justshell::anim::{Drop, Tween, DROP_MS, EASE, LINEAR};
+use justshell::anim::{Drop, Tween, DROP_MS, EASE, LINEAR, SPRING};
 use justshell::bar::{self as jbar, Bar, BarState, Geometry, ViewFade, CHARGE_MS, DOWNLOAD_MS, HUD_MS, NOTIFY_MS, SILENT_MS};
 use justshell::launchpad;
 use justshell::round;
@@ -395,6 +395,14 @@ pub(super) struct Shell {
     /// Where the bar (and its head) was painted since its area was last
     /// damaged.
     painted: Cell<Rect>,
+    /// The views fading in or out, each drawn once for its change of state
+    /// (the state, when it changed, the picture), so that a frame of the
+    /// fade only scales and blends a picture.
+    view_pics: core::cell::RefCell<Vec<(BarState, u64, Canvas)>>,
+    /// The control centre was drawn once, unseen, while nothing happened:
+    /// the first drawing of its icons and letters is slow, and opening it
+    /// the first time stalled.
+    warm: bool,
     /// Something moved on the last frame: one more, to paint where it
     /// stopped (a slow frame may have skipped the end).
     busy: bool,
@@ -524,7 +532,7 @@ impl Shell {
         Shell {
             bar: Bar::new(state, w as f32, h as f32),
             dim: Tween::at(0.0, 300, EASE),
-            lp: Tween::at(0.0, 280, EASE),
+            lp: Tween::at(0.0, LP_MS, LINEAR),
             fold: Tween::at(0.0, 260, EASE),
             groups: Vec::new(),
             recent: Vec::new(),
@@ -535,6 +543,8 @@ impl Shell {
             menu_folder: None,
             black: Tween::at(0.0, 500, LINEAR),
             painted: Cell::new(Rect::EMPTY),
+            view_pics: core::cell::RefCell::new(Vec::new()),
+            warm: false,
             busy: false,
             queue: VecDeque::new(),
             note: None,
@@ -3017,11 +3027,14 @@ impl Desktop {
 
     /// The launchpad: the blurred wallpaper, its veil, the apps.
     pub(super) fn draw_launchpad(&self, c: &mut Canvas) {
-        let a = self.sh.lp.value(ms());
-        if a <= 0.0 {
+        let t = self.sh.lp.value(ms());
+        if t <= 0.0 {
             return;
         }
+        let a = EASE.eval(t);
         let a8 = (a * 255.0) as u32;
+        let m = self.main_mon();
+        let wave = LpIn::new(t, m);
         let screen = self.screen();
         c.blit_faded(&self.blur, screen.x, screen.y, screen, a8);
         c.fill(screen, fade(LP_VEIL, a8));
@@ -3030,20 +3043,26 @@ impl Desktop {
         let (lh, _) = text::metrics(Font::Label13);
         for (i, r) in self.lp_cells() {
             let e = &self.sh.entries[i];
+            let p = wave.progress(r);
+            let o8 = wave.opacity(p);
+            if o8 == 0 {
+                continue;
+            }
             let ix = r.x + (r.w - launchpad::ICON) / 2;
             let lift = if hover == Some(Part::Cell(i)) { -3 } else { 0 };
             let icon = Rect::new(ix, r.y + lift, launchpad::ICON, launchpad::ICON);
+            let (x, y, w, _) = wave.place(icon, p);
             if first == Some(i) {
-                c.stroke_round(icon.grow(5), 23, 3, fade(BRAND, a8));
+                c.stroke_round(Rect::new(x >> 8, y >> 8, w >> 8, w >> 8).grow(5), 23, 3, fade(BRAND, o8));
             }
-            res::draw_icon_faded(c, &e.icon, launchpad::ICON, icon.x, icon.y, a8);
+            res::draw_icon_resampled_faded(c, &e.icon, launchpad::ICON, x, y, w, o8);
             let name = text::fit(Font::Label13, &e.name, r.w - 8);
-            let ty = r.y + launchpad::ICON + 9;
-            text::draw_centered(c, Font::Label13, r.x + r.w / 2, ty + 1, &name, fade(0x8C00_0000, a8));
-            text::draw_centered(c, Font::Label13, r.x + r.w / 2, ty, &name, fade(WHITE, a8));
+            let (mid, ty) = ((x + w / 2) >> 8, ((y + w) >> 8) + 9);
+            text::draw_centered(c, Font::Label13, mid, ty + 1, &name, fade(0x8C00_0000, o8));
+            text::draw_centered(c, Font::Label13, mid, ty, &name, fade(WHITE, o8));
             let _ = lh;
         }
-        self.draw_library(c, a8);
+        self.draw_library(c, &wave);
         let (bh, _) = text::metrics(Font::Strong);
         let (sh, _) = text::metrics(Font::Small);
         for (i, r) in self.lp_found_rows().into_iter().enumerate() {
@@ -3080,14 +3099,22 @@ impl Desktop {
 
     /// The folders' cards: four big icons in a row (three and a cluster of
     /// small ones when there are more), the folder's name under the card.
-    fn draw_library(&self, c: &mut Canvas, a8: u32) {
+    fn draw_library(&self, c: &mut Canvas, wave: &LpIn) {
         let hover = self.sh.hover;
         let (th, _) = text::metrics(Font::Strong13);
-        let rr = even(launchpad::LIB_CARD_R);
-        for (g, card) in self.lp_cards() {
+        for (g, home) in self.lp_cards() {
             let open = self.sh.folder == Some(g);
             let hot = hover == Some(Part::Folder(g));
             let lone = self.sh.groups[g].1.len() == 1;
+            // Each card comes in on its own, with what it holds.
+            let p = wave.progress(home);
+            let a8 = wave.opacity(p);
+            if a8 == 0 {
+                continue;
+            }
+            let (cx, cy, cw, ch) = wave.place(home, p);
+            let card = Rect::new(cx >> 8, cy >> 8, cw >> 8, ch >> 8);
+            let rr = even(launchpad::LIB_CARD_R * card.w / home.w.max(1));
             if !lone {
                 c.fill_squircle(card, rr, fade(if hot { 0x2EFF_FFFF } else { 0x1FFF_FFFF }, a8));
                 c.stroke_squircle(card, rr, 1, fade(LINE, a8));
@@ -3096,19 +3123,21 @@ impl Desktop {
                 // It grows into the open folder.
                 continue;
             }
-            let (icons, cluster) = self.card_icons(g, card);
+            let (icons, cluster) = self.card_icons(g, home);
             for (i, r) in &icons {
                 let lift = if hover == Some(Part::Cell(*i)) { -2 } else { 0 };
-                res::draw_icon_faded(c, &self.sh.entries[*i].icon, r.w, r.x, r.y + lift, a8);
+                let (x, y, w, _) = wave.place(Rect::new(r.x, r.y + lift, r.w, r.w), p);
+                res::draw_icon_resampled_faded(c, &self.sh.entries[*i].icon, r.w, x, y, w, a8);
             }
             if let Some(r) = cluster {
                 let apps = &self.sh.groups[g].1;
                 let ms_ = launchpad::LIB_MINI;
                 for (k, &i) in apps.iter().skip(3).take(4).enumerate() {
-                    let (cx, cy) = ((k % 2) as i32, (k / 2) as i32);
-                    let x = r.x + cx * (ms_ + launchpad::LIB_MINI_GAP);
-                    let y = r.y + cy * (ms_ + launchpad::LIB_MINI_GAP);
-                    res::draw_icon_faded(c, &self.sh.entries[i].icon, ms_, x, y, a8);
+                    let (kx, ky) = ((k % 2) as i32, (k / 2) as i32);
+                    let x = r.x + kx * (ms_ + launchpad::LIB_MINI_GAP);
+                    let y = r.y + ky * (ms_ + launchpad::LIB_MINI_GAP);
+                    let (x, y, w, _) = wave.place(Rect::new(x, y, ms_, ms_), p);
+                    res::draw_icon_resampled_faded(c, &self.sh.entries[i].icon, ms_, x, y, w, a8);
                 }
             }
             // An app on its own goes by its name, a folder by the folder's.
@@ -3117,7 +3146,8 @@ impl Desktop {
             // A folder's name under the middle of its card, an app's under
             // its icon.
             let (mid, room) = if lone {
-                let i = self.card_icons(g, card).0[0].1;
+                let (x, _, w, _) = wave.place(self.card_icons(g, home).0[0].1, p);
+                let i = Rect::new(x >> 8, 0, w >> 8, 0);
                 (i.x + i.w / 2, card.w / 2)
             } else {
                 (card.x + card.w / 2, card.w)
@@ -3297,6 +3327,24 @@ impl Desktop {
             let (h, _) = text::metrics(Font::Label13);
             text::draw(c, Font::Label13, r.x + 40, r.y + (36 - h) / 2, &label, fade(WHITE, a));
         }
+    }
+
+    /// Draws the control centre once where nobody sees it, a moment
+    /// after the desktop has gone quiet: what its first drawing makes
+    /// (icons, letters at its sizes) is ready before it is first opened.
+    pub(super) fn shell_warm(&mut self) {
+        let quiet = time::uptime_ms().saturating_sub(self.last_input) > 1500;
+        if self.sh.warm || !quiet || self.sh.locked || self.sh.bar.state != BarState::Idle || !self.fx.is_empty() {
+            return;
+        }
+        self.sh.warm = true;
+        let k = self.blur.scale();
+        let (vw, vh) = self.view_size(BarState::Control);
+        let mut layer = Canvas::new_layer_at(vw, vh, k);
+        self.draw_view(&mut layer, BarState::Control, (0, 0));
+        let g = self.sh.bar.geometry(ms());
+        let mut scratch = Canvas::new_layer_at(self.w, self.h, k);
+        self.draw_head(&mut scratch, BarState::Control, g, 1.0);
     }
 
     /// The bar, its head over the control centre, and what they show.
@@ -3526,18 +3574,39 @@ impl Desktop {
         let (ox, oy, k) = self.view_place(f.state, g, f.scale);
         let (vw, vh) = self.view_size(f.state);
         if a >= 255 && (k - 1.0).abs() < 0.002 {
+            // At rest: the pictures of the fade are not needed any more.
+            if let Ok(mut p) = self.sh.view_pics.try_borrow_mut() {
+                p.clear();
+            }
             self.draw_view(c, f.state, (round(ox), round(oy)));
             return;
         }
-        let mut layer = Canvas::new_layer_at(vw, vh, c.scale());
-        self.draw_view(&mut layer, f.state, (0, 0));
-        // A view comes in and goes out of focus (6 px of blur when hidden).
-        let blur = ((1.0 - f.alpha) * 6.0) as i32;
-        if blur >= 1 {
-            layer.blur(blur);
-        }
         let dst = Rect::new(round(ox), round(oy), round(vw as f32 * k), round(vh as f32 * k));
-        c.draw_scaled(&layer, dst, a);
+        // The dock and the control centre's pages are drawn once for the
+        // fade, and only scaled and blended on each frame (drawing them
+        // again every frame, and blurring them, made opening slow). The
+        // search and the others are drawn every frame: what is typed shows
+        // at once.
+        let keep = f.state == BarState::Idle || f.state.is_cc();
+        if !keep {
+            let mut layer = Canvas::new_layer_at(vw, vh, c.scale());
+            self.draw_view(&mut layer, f.state, (0, 0));
+            c.draw_scaled(&layer, dst, a);
+            return;
+        }
+        let when = self.sh.bar.changed_at;
+        let mut pics = self.sh.view_pics.borrow_mut();
+        pics.retain(|p| p.1 == when);
+        let i = match pics.iter().position(|p| p.0 == f.state) {
+            Some(i) => i,
+            None => {
+                let mut layer = Canvas::new_layer_at(vw, vh, c.scale());
+                self.draw_view(&mut layer, f.state, (0, 0));
+                pics.push((f.state, when, layer));
+                pics.len() - 1
+            }
+        };
+        c.draw_scaled(&pics[i].2, dst, a);
     }
 
     fn draw_head(&self, c: &mut Canvas, s: BarState, g: Geometry, alpha: f32) -> Rect {
@@ -3556,7 +3625,7 @@ impl Desktop {
         for r in glass {
             let rad = r.h / 2;
             c.shadow(r, rad, 18, a * 70 / 255);
-            c.blit_round(&self.blur, r, rad, fade(GLASS, a));
+            c.blit_round_faded(&self.blur, r, rad, GLASS, a);
             c.stroke_round(r, rad, 1, fade(LINE, a));
         }
         let mut layer = Canvas::new_layer_at(hw, 56, c.scale());
@@ -5065,4 +5134,72 @@ impl Desktop {
         let y = r.bottom() as f32 - size;
         ((x * 256.0) as i32, (y * 256.0) as i32, (size * 256.0) as i32)
     }
+}
+
+/// How long the launchpad takes to come in (or go), its wave included.
+const LP_MS: u32 = 460;
+
+/// The launchpad coming in: a wave from the middle of the screen out. Each
+/// icon and card has its own share of the way, later the farther it is
+/// from the middle; it starts a little bigger and farther out, and springs
+/// into its place (just past it, and back). Going, the same backwards: the
+/// outer ones leave first.
+struct LpIn {
+    t: f32,
+    cx: f32,
+    cy: f32,
+    hw: f32,
+    hh: f32,
+}
+
+impl LpIn {
+    /// The share of the run the wave takes to reach the corners.
+    const WAVE: f32 = 0.4;
+    /// How much bigger (and farther out) a thing starts.
+    const GROW: f32 = 0.16;
+
+    fn new(t: f32, m: Rect) -> LpIn {
+        LpIn {
+            t,
+            cx: m.x as f32 + m.w as f32 / 2.0,
+            cy: m.y as f32 + m.h as f32 / 2.0,
+            hw: (m.w as f32 / 2.0).max(1.0),
+            hh: (m.h as f32 / 2.0).max(1.0),
+        }
+    }
+
+    /// How far the thing at `r` has come, 0..1.
+    fn progress(&self, r: Rect) -> f32 {
+        let nx = (r.x as f32 + r.w as f32 / 2.0 - self.cx) / self.hw;
+        let ny = (r.y as f32 + r.h as f32 / 2.0 - self.cy) / self.hh;
+        let d = root((nx * nx + ny * ny) / 2.0).min(1.0);
+        ((self.t - Self::WAVE * d) / (1.0 - Self::WAVE)).clamp(0.0, 1.0)
+    }
+
+    /// Its opacity, 0..255: there well before it has settled.
+    fn opacity(&self, p: f32) -> u32 {
+        ((p * 2.2).min(1.0) * 255.0) as u32
+    }
+
+    /// Where `r` is drawn at `p`, in 1/256 of a unit: x, y, w, h.
+    fn place(&self, r: Rect, p: f32) -> (i32, i32, i32, i32) {
+        let s = 1.0 + Self::GROW * (1.0 - SPRING.eval(p));
+        let (w, h) = (r.w as f32 * s, r.h as f32 * s);
+        let mx = self.cx + (r.x as f32 + r.w as f32 / 2.0 - self.cx) * s;
+        let my = self.cy + (r.y as f32 + r.h as f32 / 2.0 - self.cy) * s;
+        let q = |v: f32| (v * 256.0) as i32;
+        (q(mx - w / 2.0), q(my - h / 2.0), q(w), q(h))
+    }
+}
+
+/// The square root of `v` in 0..1 (a few steps of Newton's).
+fn root(v: f32) -> f32 {
+    if v <= 0.0 {
+        return 0.0;
+    }
+    let mut x = if v < 0.25 { 0.5 } else { 1.0 };
+    for _ in 0..6 {
+        x = 0.5 * (x + v / x);
+    }
+    x
 }

@@ -1,7 +1,7 @@
 //! The first start's logic, kept apart from the drawing so that it can be
 //! tested on the host without a screen:
 //!
-//! - [`manifest`]: the profiles (Base, Strumenti Studio, JustOS Dev Kit),
+//! - [`manifest`]: the profiles (Base, School Kit, JustOS Dev Kit),
 //!   each a `.profile` file in `sys:/system/profiles` with what it turns
 //!   on ([`manifest::Feature`]) and what it installs
 //!   ([`manifest::Package`]: a program of the store's catalog or a Debian

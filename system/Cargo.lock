@@ -314,6 +314,7 @@ dependencies = [
  "justkit",
  "justrt",
  "justui",
+ "justzip",
 ]
 
 [[package]]

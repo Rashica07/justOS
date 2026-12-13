@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-11-28",
+  "updated": "2026-12-13",
   "apps": [
     {
       "id": "libreoffice",
@@ -120,6 +120,88 @@
       "runtime": true,
       "size": "circa 700 MB",
       "platform": "linux"
+    },
+    {
+      "id": "justchords",
+      "name": "JustChords",
+      "category": "Multimedia",
+      "developer": "JustApps",
+      "license": "GPL-3.0",
+      "platform": "justscript",
+      "about": "Cerca gli accordi, trasponili e suona.",
+      "details": "L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.",
+      "color": "#7C4DFF",
+      "tags": [
+        "accordi",
+        "chitarra",
+        "musica",
+        "canzoni",
+        "justscript"
+      ],
+      "github": "justapps-it/JustChords",
+      "featured": true,
+      "folder": "justos"
+    },
+    {
+      "id": "justclip",
+      "name": "JustClip",
+      "category": "Multimedia",
+      "developer": "JustApps",
+      "license": "GPL-3.0",
+      "platform": "justscript",
+      "about": "Le clip migliori di una live, dalla chat.",
+      "details": "Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.",
+      "color": "#FF4081",
+      "tags": [
+        "clip",
+        "video",
+        "twitch",
+        "streaming",
+        "justscript"
+      ],
+      "github": "justapps-it/JustClip",
+      "folder": "justos"
+    },
+    {
+      "id": "justconvert",
+      "name": "JustConvert",
+      "category": "Strumenti",
+      "developer": "JustApps",
+      "license": "GPL-3.0",
+      "platform": "justscript",
+      "about": "Converti video, audio, immagini e documenti.",
+      "details": "Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.",
+      "color": "#2979FF",
+      "tags": [
+        "convertire",
+        "video",
+        "audio",
+        "immagini",
+        "documenti",
+        "justscript"
+      ],
+      "github": "justapps-it/JustConvert",
+      "folder": "justos"
+    },
+    {
+      "id": "justcode",
+      "name": "JustCode",
+      "category": "Sviluppatori",
+      "developer": "JustApps",
+      "license": "GPL-3.0",
+      "platform": "justscript",
+      "about": "Un assistente AI che lavora nei tuoi progetti.",
+      "details": "Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.",
+      "color": "#00C853",
+      "tags": [
+        "ai",
+        "codice",
+        "programmare",
+        "assistente",
+        "justscript"
+      ],
+      "github": "justapps-it/JustCode",
+      "folder": "justos"
     },
     {
       "id": "thunderbird",
@@ -689,6 +771,114 @@
       "file": "rg.exe",
       "command": "rgw",
       "open": "rgw --version"
+    },
+    {
+      "id": "audacity",
+      "name": "Audacity",
+      "category": "Multimedia",
+      "developer": "Audacity Team",
+      "license": "GPL-2.0",
+      "about": "Registra e modifica l'audio, traccia per traccia.",
+      "details": "Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.",
+      "color": "#0000CC",
+      "tags": [
+        "audio",
+        "registrare",
+        "musica",
+        "podcast",
+        "mp3"
+      ],
+      "deb": "audacity",
+      "desktop": "audacity.desktop",
+      "size": "circa 60 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "musescore",
+      "name": "MuseScore 3",
+      "category": "Multimedia",
+      "developer": "MuseScore",
+      "license": "GPL-2.0",
+      "about": "Scrivi spartiti e ascoltali.",
+      "details": "MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.",
+      "color": "#1A70B8",
+      "tags": [
+        "spartiti",
+        "partitura",
+        "note",
+        "musica",
+        "midi"
+      ],
+      "deb": "musescore3",
+      "desktop": "mscore3.desktop",
+      "size": "circa 120 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "category": "Multimedia",
+      "developer": "FFmpeg",
+      "license": "GPL-2.0",
+      "about": "Converte e taglia audio e video.",
+      "details": "FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.",
+      "color": "#007808",
+      "tags": [
+        "video",
+        "audio",
+        "convertire",
+        "mp4",
+        "mp3"
+      ],
+      "deb": "ffmpeg",
+      "command": "ffmpeg",
+      "open": "ffmpeg -version",
+      "size": "circa 100 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "imagemagick",
+      "name": "ImageMagick",
+      "category": "Creatività",
+      "developer": "ImageMagick Studio",
+      "license": "ImageMagick",
+      "about": "Converte e ridimensiona le immagini.",
+      "details": "ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.",
+      "color": "#7B1FA2",
+      "tags": [
+        "immagini",
+        "convertire",
+        "png",
+        "jpg",
+        "webp"
+      ],
+      "deb": "imagemagick",
+      "command": "magick-im7.q16",
+      "open": "magick-im7.q16 -version",
+      "size": "circa 30 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "pandoc",
+      "name": "Pandoc",
+      "category": "Ufficio",
+      "developer": "John MacFarlane",
+      "license": "GPL-2.0",
+      "about": "Converte i documenti tra Markdown, Word e HTML.",
+      "details": "Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.",
+      "color": "#455A64",
+      "tags": [
+        "documenti",
+        "markdown",
+        "word",
+        "convertire",
+        "epub"
+      ],
+      "deb": "pandoc",
+      "command": "pandoc",
+      "open": "pandoc --version",
+      "size": "circa 200 MB",
+      "platform": "linux"
     }
   ]
 }

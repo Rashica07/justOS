@@ -95,13 +95,19 @@ pub const BUILT_IN: [(&str, &str, &str); 25] = [
 ];
 
 /// The just apps, written in justScript and installed with the system:
-/// folder in `JUST_DIR` (a justScript project), name, icon.
-pub const JUST_APPS: [(&str, &str, &str); 1] = [("chords", "Just Chords", "just-chords")];
+/// folder in `JUST_DIR` (a justScript project), name, icon. None for now:
+/// JustChords, JustClip, JustConvert and JustCode come from the Negozio,
+/// which downloads them from the `justos/` folder of their repositories.
+pub const JUST_APPS: [(&str, &str, &str); 0] = [];
 pub const JUST_DIR: &str = "sys:/system/just";
+
+/// Window icons of the just apps the Negozio installs, by their title
+/// (`title` in their Arc.toml).
+const JUST_ICONS: [(&str, &str); 1] = [("Just Chords", "just-chords")];
 
 /// The icon of a just app's windows, by the window's title.
 pub fn just_app_icon(title: &str) -> Option<&'static str> {
-    JUST_APPS.iter().find(|a| a.1 == title).map(|a| a.2)
+    JUST_APPS.iter().map(|a| (a.1, a.2)).chain(JUST_ICONS).find(|a| a.0 == title).map(|a| a.1)
 }
 
 /// Opens an app by id.

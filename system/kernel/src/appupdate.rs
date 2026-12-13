@@ -282,14 +282,15 @@ fn read_index(src: &Source, min_serial: u64) -> Result<Index, String> {
     Ok(Index { serial, apps: out, system })
 }
 
-/// Newer releases of the installed Linux and Windows programs from GitHub.
+/// Newer releases of the installed Linux, Windows and Android programs
+/// from GitHub, and newer versions of the justScript apps.
 fn github_updates() -> Vec<Update> {
     store::installed_all()
         .into_iter()
         .filter(|p| !p.native && !p.version.is_empty())
         .filter_map(|p| {
             let app = store::catalog_app_for(&p)?;
-            let (tag, _) = store::github_release(&app.github).ok()?;
+            let tag = store::latest_version(&app).ok()?;
             let version = tag.trim_start_matches(['v', 'V']).to_string();
             crate::update::newer(&version, &p.version).then(|| Update {
                 id: p.id.clone(),
