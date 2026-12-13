@@ -1,0 +1,43 @@
+# Visual Studio Code (its files in a folder named after its build: is the
+# V8 snapshot next to Code.exe?) with and without Chromium's software
+# drawing switches by hand, and Discord with DirectWrite's fonts folder.
+#
+# download vscode.exe https://update.code.visualstudio.com/latest/win32-x64-user/stable
+# download discord.exe https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\vscode.exe /VERYSILENT /NORESTART & echo !M!-vscode=!errorlevel!" &
+until 900 inst-vscode=
+wait 30
+serial ./wine64 taskkill /f /t /im Code.exe
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "cd '/home/.wine/drive_c/users/root/AppData/Local/Programs/Microsoft VS Code' && ls -l && ls -l */ | head -60"
+wait 20
+serial cd sys:/usr/lib/wine
+serial ./wine64 "C:\users\root\AppData\Local\Programs\Microsoft VS Code\Code.exe" --disable-gpu --disable-gpu-compositing --in-process-gpu &
+wait 300
+shot vscode-switches
+serial ./wine64 taskkill /f /t /im Code.exe
+wait 20
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\discord.exe --silent & echo !M!-discord=!errorlevel!" &
+until 900 inst-discord=
+wait 120
+shot discord-first
+serial ./wine64 taskkill /f /t /im discord.exe
+wait 20
+serial ./wine64 "C:\users\root\AppData\Local\Discord\Update.exe" --processStart Discord.exe &
+wait 300
+shot discord
+serial ./wine64 taskkill /f /t /im discord.exe
+wait 20
+serial shutdown
+wait 30
