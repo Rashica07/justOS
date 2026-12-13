@@ -1,0 +1,60 @@
+ntdll: The dots and spaces at the end of the elements of a \\?\X:\ path do not make another file.
+
+Windows drops them from the elements of a DOS path ("Discord Inc." is the
+folder "Discord Inc") but keeps them in a \\?\ path. Programs built on
+.NET under Mono name a folder both ways: Squirrel's Update.exe, Discord's
+installer, made "\\?\C:\...\Start Menu\Programs\Discord Inc." and then
+wrote its shortcut into "\\?\C:\...\Programs\Discord Inc\Discord.lnk",
+which was not found, and Discord's installation stopped there. The NT
+path of a \\?\X:\ path loses them as well (elements made only of dots
+are kept).
+
+--- a/dlls/ntdll/path.c	2026-12-13 10:02:18.279010532 +0000
++++ b/dlls/ntdll/path.c	2026-12-13 10:02:32.512966937 +0000
+@@ -163,6 +163,35 @@
+     return TRUE;
+ }
+ 
++/* Drops the dots and spaces at the end of each element of a \\?\X:\ path, as RtlGetFullPathName_U
++ * does for DOS paths. Windows keeps them there, but programs built on .NET under Mono name a folder
++ * both ways: Squirrel (Discord's installer) made "Start Menu\Programs\Discord Inc." and then wrote
++ * its shortcut into "Discord Inc", which was not found. Elements made only of dots are kept.
++ * Returns the new length in characters. */
++static ULONG trim_element_ends( WCHAR *path, ULONG len )
++{
++    ULONG src = 0, dst = 0, start = 0;
++
++    while (src <= len)
++    {
++        if (src == len || path[src] == '\\')
++        {
++            ULONG end = dst, all_dots = 1, i;
++            for (i = start; i < dst; i++) if (path[i] != '.') all_dots = 0;
++            if (!all_dots) while (end > start && (path[end - 1] == '.' || path[end - 1] == ' ')) end--;
++            dst = end;
++            if (src == len) break;
++            path[dst++] = '\\';
++            start = dst;
++            src++;
++            continue;
++        }
++        path[dst++] = path[src++];
++    }
++    path[dst] = 0;
++    return dst;
++}
++
+ /**************************************************************************
+  *                 RtlDosPathNameToNtPathName_U_WithStatus    [NTDLL.@]
+  *
+@@ -207,6 +236,10 @@
+         memcpy( ntpath->Buffer, dos_path, ntpath->MaximumLength );
+         ntpath->Buffer[1] = '?';  /* change \\?\ to \??\ */
+         ntpath->Buffer[2] = '?';
++        if (ntpath->Length >= 7 * sizeof(WCHAR) && ntpath->Buffer[5] == ':' && ntpath->Buffer[6] == '\\' &&
++            ((ntpath->Buffer[4] | 0x20) >= 'a' && (ntpath->Buffer[4] | 0x20) <= 'z'))
++            ntpath->Length = trim_element_ends( ntpath->Buffer + 7, ntpath->Length / sizeof(WCHAR) - 7 ) * sizeof(WCHAR)
++                             + 7 * sizeof(WCHAR);
+         if (file_part)
+         {
+             if ((ptr = wcsrchr( ntpath->Buffer, '\\' )) && ptr[1]) *file_part = ptr + 1;

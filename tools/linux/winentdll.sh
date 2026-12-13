@@ -61,6 +61,10 @@
 #  - riched20-readable-text.patch: a document's text colour that its
 #    background hides (black RTF licences on the dark theme) takes the
 #    theme's text colour;
+#  - ntdll-trailing-dots.patch: the dots and spaces at the end of the
+#    elements of a \\?\ path go as in DOS paths, so the folder that
+#    Discord's installer (Squirrel, under Mono) makes as "Discord Inc." is
+#    the "Discord Inc" it then writes its Start menu shortcut into;
 #  - ntdll-volume-hardlinks.patch: a volume Wine calls NTFS says it takes
 #    hard links (FILE_SUPPORTS_HARD_LINKS), which Wine makes, so installers
 #    that put their files in place as hard links go ahead;
