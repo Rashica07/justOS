@@ -1,0 +1,53 @@
+# Folders whose name ends in a dot (Squirrel's "Discord Inc." in the Start
+# menu, where its install stopped), then Discord's install; Steam's
+# transport logs for its "unexpected transport error".
+#
+# download dotdir.exe cc:scripts/gui/src/dotdir.c
+# download wintext.exe cc:scripts/gui/src/wintext.c
+# download discord.exe https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64
+# download steam.exe https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial ./wine64 Z:\home\dotdir.exe C:\dotdir
+wait 15
+serial ./wine64 Z:\home\dotdir.exe "C:\users\root\AppData\Roaming\Microsoft\Windows\Start Menu\Programs"
+wait 15
+serial cd sys:/usr/bin
+serial ./sh -c "ls -la /home/.wine/drive_c/dotdir '/home/.wine/drive_c/users/root/AppData/Roaming/Microsoft/Windows/Start Menu/Programs'"
+wait 10
+serial ./sh -c "rmdir '/home/.wine/drive_c/users/root/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Discord Inc' '/home/.wine/drive_c/users/root/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Discord Inc.'"
+serial cd sys:/usr/lib/wine
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\discord.exe --silent & echo !M!-discord=!errorlevel!" &
+until 900 inst-discord=
+wait 300
+shot discord
+serial ./wine64 Z:\home\wintext.exe
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "cd /home/.wine/drive_c/users/root/AppData; ls -la 'Roaming/Microsoft/Windows/Start Menu/Programs'; grep -a -v '^  at' Local/Discord/SquirrelSetup.log | tail -n 30 | cut -c1-200"
+wait 20
+serial cd sys:/usr/lib/wine
+serial ./wine64 taskkill /f /t /im discord.exe
+wait 20
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\steam.exe /S & echo !M!-steam=!errorlevel!" &
+until 600 inst-steam=
+wait 20
+serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" &
+wait 600
+shot steam
+serial cd sys:/usr/bin
+serial ./sh -c "cd '/home/.wine/drive_c/Program Files (x86)/Steam/logs' && for f in transport_client.txt transport_steamui.txt console_log.txt systemmanager.txt service_log.txt cef_log.txt; do echo == $f; tail -n 30 $f | cut -c1-200; done"
+wait 30
+serial ./sh -c "cd '/home/.wine/drive_c/Program Files (x86)/Steam/logs' && grep -a -i 'error\|fail\|transport' webhelper_js.txt | tail -n 30 | cut -c1-200"
+wait 30
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30
