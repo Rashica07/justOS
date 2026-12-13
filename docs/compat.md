@@ -745,6 +745,17 @@ Allo, e così via (`scripts/gui/fontpage4.steps`). La finestra di accesso di
 Steam si apre in italiano con tutte le scritte, il codice QR e i campi per
 nome e password (`scripts/gui/winapps25.steps`).
 
+**Discord.** L'installatore ufficiale crea la cartella `Discord Inc` del menu
+Start: Windows toglie il punto finale dai nomi ("Discord Inc."), Wine non lo
+faceva e la cartella restava irraggiungibile (`ntdll-trailing-dots.patch`).
+Electron legge i collegamenti che Discord crea, con le loro proprietà
+(`AppUserModelID`, `shell32-shelllink-propertystore.patch`). Con
+l'installatore normale Discord si aggiorna, apre la sua finestra e mostra
+l'accesso con e-mail, password e codice QR, e apre Firefox per il passaggio
+dal browser (`scripts/gui/winapps31.steps`). L'installatore con `--silent`
+ha un errore noto anche su Windows ("InconsistentInstallerState"): Discord si
+avvia comunque con `Discord.exe --squirrel-firstrun`.
+
 ## Programmi Java e app Android
 
 Le app Android e i programmi Java compilati per Android sono bytecode
