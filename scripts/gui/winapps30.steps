@@ -1,0 +1,32 @@
+# Discord through Update.exe --processStart, as its shortcut does, and the
+# keys the installer wrote in installer.db.
+#
+# download discord.exe https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\discord.exe --silent & echo !M!-discord=!errorlevel!" &
+until 900 inst-discord=
+wait 240
+serial ./wine64 taskkill /f /im Discord.exe
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "cd /home/.wine/drive_c/users/root/AppData/Local/Discord && ls && WINEDEBUG=err+all,fixme-all /usr/lib/wine/wine64 ./Update.exe --processStart Discord.exe --process-start-args --enable-logging > /home/d.log 2>&1" &
+wait 150
+shot discord
+serial ./sh -c "grep -a -v 'Sha256\|AddRef\|fixme' /home/d.log | grep -a -i 'updater\|error\|err:' | head -n 40 | cut -c1-200"
+wait 30
+serial ./sh -c "cd /home/.wine/drive_c/users/root/AppData/Local/Discord && ls -R | grep -v pak | head -n 30; cd app-1.0.9273 && grep -a -o '\"[a-z_]*\":' installer.db | sort | uniq -c | sort -rn | head -n 30; grep -a -o '\"install_state.\{0,120\}' installer.db; grep -a -o '.\{0,60\}[Cc]:.\{0,80\}' installer.db | head"
+wait 30
+serial ./sh -c "tail -n 30 /home/.wine/drive_c/users/root/AppData/Local/Discord/SquirrelSetup.log | cut -c1-200"
+wait 20
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30
