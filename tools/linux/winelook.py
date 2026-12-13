@@ -23,7 +23,13 @@ Wine finds them without it, but programs that list the folder themselves,
 as those built with fontconfig (Krita, GIMP, Inkscape) when they bring no
 configuration, found it empty, and Krita ended on a null pointer laying
 out its first text. They are copied (usr/share/wine/winfonts, a copy of
-the files, since links may not survive the image) by wine.inf's CopyFiles.
+the files, since links may not survive the image) by wine.inf's CopyFiles, and listed in the registry's font list
+(HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts) by their
+full names: DirectWrite knows the system's typefaces only from that list,
+and Wine's has none of these (it finds them for GDI by itself). Without
+them DirectWrite had no typeface at all, and Chromium-based programs
+(Electron's: Visual Studio Code, Discord; Steam's web helper) recursed
+looking for the system font until their stack ran out.
 
 Windows programs that crash get no winedbg either: it is disabled in the
 prefix's DLL overrides here (also for programs started in the terminal),
@@ -31,6 +37,7 @@ and by WINEDLLOVERRIDES in system/kernel/src/gui/apps/mod.rs for prefixes
 the new wine.inf has not reached yet.
 """
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -109,7 +116,8 @@ WIN_FONTS = "usr/share/wine/winfonts"
 FONTS_SECTION = SECTION + "Fonts"
 
 
-def section(metric: bool = False, fonts: list[str] = ()) -> list[str]:
+def section(metric: bool = False, fonts: list[str] = (), names: dict[str, str] | None = None) -> list[str]:
+    names = names or {}
     lines = [f"[{SECTION}]"]
     lines += [f'HKCU,"Control Panel\\Colors","{name}",,"{value}"' for name, value in COLORS.items()]
     subst = "Software\\Microsoft\\Windows NT\\CurrentVersion\\FontSubstitutes"
@@ -156,6 +164,9 @@ def section(metric: bool = False, fonts: list[str] = ()) -> list[str]:
     lines += [f'HKCU,"{tray}","IconStreams",0x3,14,00,00,00,07,00,00,00,01,00,01,00,00,00,00,00,14,00,00,00']
     # The typefaces' files, from Wine's data folder (WINEDATADIR) to the
     # font folder (20); sections of the same name add to Wine's.
+    # The typefaces in the registry's font list (DirectWrite's only source).
+    lines += [f'HKLM,"Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts","{name}",,"{file}"'
+              for file, name in names.items()]
     if fonts:
         lines += ["", "[WineSourceDirs]", f"{FONTS_SECTION} = winfonts",
                   "", "[DestinationDirs]", f"{FONTS_SECTION} = 20",
@@ -163,13 +174,13 @@ def section(metric: bool = False, fonts: list[str] = ()) -> list[str]:
     return lines
 
 
-def patch(text: str, metric: bool = False, fonts: list[str] = ()) -> str:
+def patch(text: str, metric: bool = False, fonts: list[str] = (), names: dict[str, str] | None = None) -> str:
     if f"\n[{SECTION}]\n" in text:
         # Patched before: the section (last in the file) is made anew.
         head = text.split(f"\n[{SECTION}]\n")[0]
         if fonts and f",{FONTS_SECTION}" not in head:
             head = add_copy(head)
-        return head.rstrip("\n") + "\n\n" + "\n".join(section(metric, fonts)) + "\n"
+        return head.rstrip("\n") + "\n\n" + "\n".join(section(metric, fonts, names)) + "\n"
     lines = text.split("\n")
     out = []
     i = 0
@@ -195,7 +206,7 @@ def patch(text: str, metric: bool = False, fonts: list[str] = ()) -> str:
     text = "\n".join(out)
     if fonts:
         text = add_copy(text)
-    return text.rstrip("\n") + "\n\n" + "\n".join(section(metric, fonts)) + "\n"
+    return text.rstrip("\n") + "\n\n" + "\n".join(section(metric, fonts, names)) + "\n"
 
 
 def add_copy(text: str) -> str:
@@ -211,6 +222,47 @@ def add_copy(text: str) -> str:
             line = line.rstrip() + "," + FONTS_SECTION
         out.append(line)
     return "\n".join(out)
+
+
+def font_name(data: bytes) -> str | None:
+    """The full name (name ID 4) of a TrueType or OpenType font, or of a
+    collection's first; None if there is none."""
+    try:
+        base = struct.unpack_from(">I", data, 12)[0] if data[:4] == b"ttcf" else 0
+        count = struct.unpack_from(">H", data, base + 4)[0]
+        for i in range(count):
+            tag, _, offset, _ = struct.unpack_from(">4sIII", data, base + 12 + 16 * i)
+            if tag != b"name":
+                continue
+            _, n, strings = struct.unpack_from(">HHH", data, offset)
+            found = {}
+            for j in range(n):
+                platform, encoding, lang, nid, length, at = struct.unpack_from(">6H", data, offset + 6 + 12 * j)
+                raw = data[offset + strings + at:offset + strings + at + length]
+                if nid != 4:
+                    continue
+                if platform == 3 and encoding in (0, 1, 10):
+                    found.setdefault(0 if lang == 0x409 else 1, raw.decode("utf-16-be", "replace"))
+                elif platform == 1 and encoding == 0:
+                    found.setdefault(2, raw.decode("latin-1"))
+            if found:
+                return found[min(found)].replace('"', "").strip() or None
+    except (struct.error, IndexError):
+        pass
+    return None
+
+
+def font_names(tree: Path, files: list[str]) -> dict[str, str]:
+    """The registry's names (full name and "(TrueType)" or "(OpenType)")
+    of the typefaces copied to WIN_FONTS, one name each."""
+    names: dict[str, str] = {}
+    for f in files:
+        data = (tree / WIN_FONTS / f).read_bytes()
+        kind = "OpenType" if data[:4] == b"OTTO" else "TrueType"
+        name = f"{font_name(data) or Path(f).stem} ({kind})"
+        if name not in names.values():
+            names[f] = name
+    return names
 
 
 def copy_fonts(tree: Path) -> list[str]:
@@ -249,7 +301,7 @@ def main() -> int:
     text = inf.read_text(encoding="utf-8", errors="surrogateescape")
     metric = all((Path(sys.argv[1]) / d).is_dir() for d in FONT_DIRS)
     fonts = copy_fonts(Path(sys.argv[1]))
-    patched = patch(text, metric, fonts)
+    patched = patch(text, metric, fonts, font_names(Path(sys.argv[1]), fonts))
     if patched != text:
         inf.write_text(patched, encoding="utf-8", errors="surrogateescape")
         print(f"winelook: justOS's look for Windows programs in {inf}")

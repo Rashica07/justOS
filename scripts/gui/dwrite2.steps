@@ -1,0 +1,43 @@
+# DirectWrite with justOS's typefaces in the registry's font list
+# (winelook.py): Electron as released and Visual Studio Code, which
+# recursed on the system font until their stack ran out.
+#
+# download dwfonts.exe cc:scripts/gui/src/dwfonts.c
+# download stkwatch.exe cc:scripts/gui/src/stkwatch.c
+# download electron/ https://github.com/electron/electron/releases/download/v43.8.13/electron-v43.8.13-win32-x64.zip
+# download vscode.exe https://update.code.visualstudio.com/latest/win32-x64-user/stable
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial ./wine64 Z:\home\dwfonts.exe
+wait 40
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=-all ./wine64 'Z:\home\stkwatch.exe' 'Z:\home\electron\electron.exe' > /home/s.log 2>&1" &
+serial cd sys:/usr/lib/wine
+wait 180
+shot electron
+serial ./wine64 taskkill /f /t /im electron.exe
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "grep -a stkwatch /home/s.log | head -40"
+wait 20
+serial cd sys:/usr/lib/wine
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\vscode.exe /VERYSILENT /NORESTART & echo !M!-vscode=!errorlevel!" &
+until 900 inst-vscode=
+wait 30
+serial ./wine64 taskkill /f /t /im Code.exe
+wait 20
+serial ./wine64 "C:\users\root\AppData\Local\Programs\Microsoft VS Code\Code.exe" &
+wait 240
+shot vscode
+serial ./wine64 taskkill /f /t /im Code.exe
+wait 20
+serial shutdown
+wait 30
