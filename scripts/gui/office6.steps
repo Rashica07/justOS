@@ -1,0 +1,55 @@
+# Office (Click-to-Run): Word opens but says it cannot verify the license.
+# Word never calls sppc: the COM class {5b99fa76-...} it asks a local
+# server for is "not registered". Where Office registers that class (the
+# prefix's registry, Click-to-Run's files), whether its service runs, and
+# the COM calls around it (WINEDEBUG=+ole).
+#
+# download wintext.exe cc:scripts/gui/src/wintext.c
+# download office.exe https://c2rsetup.officeapps.live.com/c2r/download.aspx?ProductreleaseID=O365ProPlusRetail&platform=x64&language=it-it&version=O16GA
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial ./wine64 Z:\home\office.exe &
+wait 300
+serial cd sys:/usr/bin
+serial ./sh -c "n=0; while [ ! -f '/home/.wine/drive_c/Program Files/Microsoft Office/root/Office16/WINWORD.EXE' ] && [ $n -lt 220 ]; do sleep 15; n=$((n+1)); done; echo office-files-$(echo ready)"
+serial cd sys:/usr/lib/wine
+until 3500 office-files-ready
+wait 1500
+shot office-installed
+serial ./wine64 Z:\home\wintext.exe
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "cd /home/.wine; grep -a -i -n -B2 -A12 '5b99fa76' system.reg user.reg | cut -c1-200 | head -n 80"
+wait 30
+serial ./sh -c "cd '/home/.wine/drive_c/Program Files'; grep -a -i -l -r '5b99fa76' 'Microsoft Office' 'Common Files/microsoft shared/ClickToRun' 2>/dev/null | head -n 20"
+wait 120
+serial ./sh -c "cd /home/.wine; grep -a -i -n 'ClickToRunSvc' system.reg | head -n 10; grep -a -i -n -A8 'Services\\\\\\\\ClickToRunSvc]' system.reg | head -n 20"
+wait 20
+serial cd sys:/usr/lib/wine
+serial ./wine64 sc query ClickToRunSvc
+wait 15
+serial ./wine64 tasklist
+wait 15
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=-all,err+all,+ole,+combase ./wine64 'C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE' 2>/home/w.log" &
+serial cd sys:/usr/lib/wine
+wait 240
+shot word
+serial export WINEDEBUG=-all
+serial ./wine64 taskkill /f /t /im WINWORD.EXE
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "grep -a -c . /home/w.log; grep -a -i -B12 '5b99fa76' /home/w.log | grep -a -v 'AddRef\|Release' | head -n 70 | cut -c1-220"
+wait 60
+serial ./sh -c "grep -a -i 'CoCreateInstance\|CoGetClassObject' /home/w.log | sed 's/^[0-9a-f]*://' | cut -c1-120 | sort | uniq -c | sort -rn | head -n 40"
+wait 40
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 20
