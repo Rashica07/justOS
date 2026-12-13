@@ -1,0 +1,25 @@
+# Epic Games Launcher: installed with its MSI, then opened from Program Files
+# (epic_full.jpg) with its errors in the serial log.
+#
+# download epic.msi https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\epic.msi /qn & echo !M!-epic=!errorlevel!"
+until 1200 inst-epic=
+serial ./wine64 "C:\Program Files\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe" &
+wait 300
+shot epic_full
+serial cd sys:/usr/bin
+serial ./sh -c "ls /home/.wine/drive_c/users/root/AppData/Local/EpicGamesLauncher/Saved/Logs; grep -a -i 'error\|fatal\|crash' /home/.wine/drive_c/users/root/AppData/Local/EpicGamesLauncher/Saved/Logs/EpicGamesLauncher.log | head -n 40 | cut -c1-200"
+wait 30
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 20
