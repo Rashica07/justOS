@@ -1,0 +1,43 @@
+# Discord left to update itself after its silent install (killing it in
+# the middle left "InconsistentInstallerState"), with the text of its
+# dialogs; Steam's "unexpected transport error" with its own logs.
+#
+# download wintext.exe cc:scripts/gui/src/wintext.c
+# download discord.exe https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64
+# download steam.exe https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\discord.exe --silent & echo !M!-discord=!errorlevel!" &
+until 900 inst-discord=
+wait 600
+shot discord
+serial ./wine64 Z:\home\wintext.exe
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "cd /home/.wine/drive_c/users/root/AppData; ls Local/Discord Local/Discord/app-*; ls Roaming/discord; tail -n 40 Local/Discord/SquirrelSetup.log | cut -c1-200; ls Roaming/discord/logs 2>/dev/null"
+wait 20
+serial cd sys:/usr/lib/wine
+serial ./wine64 taskkill /f /t /im discord.exe
+wait 20
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\steam.exe /S & echo !M!-steam=!errorlevel!" &
+until 600 inst-steam=
+wait 20
+serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" &
+wait 600
+shot steam
+serial ./wine64 Z:\home\wintext.exe
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "cd '/home/.wine/drive_c/Program Files (x86)/Steam/logs' && ls -l && for f in bootstrap_log.txt connection_log.txt webhelper.txt cef_log.txt stderr.txt; do echo == $f; tail -n 25 $f | cut -c1-200; done"
+wait 30
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30

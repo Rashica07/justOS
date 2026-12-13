@@ -11,7 +11,13 @@ static BOOL CALLBACK child(HWND hwnd, LPARAM depth)
     if (!IsWindowVisible(hwnd)) return TRUE;
     GetClassNameW(hwnd, cls, 64);
     if (GetWindowTextW(hwnd, text, 1024) > 0)
-        printf("wintext:   [%ls] %ls\n", cls, text);
+    {
+        /* In pieces of 60 characters: the serial console cuts long lines. */
+        size_t len = wcslen(text), i;
+        printf("wintext:   [%ls]\n", cls);
+        for (i = 0; i < len; i += 60)
+            printf("wintext:   | %.60ls\n", text + i);
+    }
     return TRUE;
 }
 
