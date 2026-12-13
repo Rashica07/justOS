@@ -846,9 +846,22 @@ pub fn sys_getsockname(fd: i32, addr: u64, lenp: u64) -> i64 {
     if let Some(u) = local(&d) {
         return u.sockname(addr, lenp);
     }
-    let me = net::local_ip().unwrap_or(Ip::ANY);
+    let mut me = net::local_ip().unwrap_or(Ip::ANY);
     let port = match *sock(&d).state.lock() {
-        State::Connected(c) | State::Connecting(c) => tcp::endpoints(c).map(|e| e.0).unwrap_or(0),
+        State::Connected(c) | State::Connecting(c) => match tcp::endpoints(c) {
+            // A connection over the loopback is between two 127.0.0.1
+            // addresses, as Linux gives them: Steam looks its webhelper's
+            // connection up in the TCP table by both ends (Wine fills it
+            // from getsockname and getpeername) and refused it while this
+            // end read as the network's address.
+            Some((port, remote, _)) => {
+                if remote.0[0] == 127 {
+                    me = Ip([127, 0, 0, 1]);
+                }
+                port
+            }
+            None => 0,
+        },
         State::Listening(_, p) | State::Fresh { port: p } | State::Udp { port: p, .. } => p,
         State::Closed => 0,
     };

@@ -1,0 +1,33 @@
+# Steam with getsockname giving 127.0.0.1 for loopback connections: its
+# client looks the webhelper's connection up in the TCP table by both ends
+# and refused it ("Connection rejected", "unexpected transport error").
+#
+# download tcptable.exe cc:scripts/gui/src/tcptable.c
+# download steam.exe https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial ./wine64 Z:\home\tcptable.exe
+until 60 tcptable-done
+wait 5
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\steam.exe /S & echo !M!-steam=!errorlevel!" &
+until 600 inst-steam=
+wait 20
+serial ./wine64 "C:\Program Files (x86)\Steam\steam.exe" &
+wait 720
+shot steam
+serial cd sys:/usr/bin
+serial ./sh -c "cd '/home/.wine/drive_c/Program Files (x86)/Steam/logs' && for f in transport_client.txt transport_steamui.txt; do echo == $f; tail -n 12 $f | cut -c1-200; done"
+wait 20
+serial ./sh -c "cd '/home/.wine/drive_c/Program Files (x86)/Steam/logs' && grep -a -i 'error\|fail\|transport' webhelper_js.txt | tail -n 20 | cut -c1-200"
+wait 20
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30
