@@ -128,6 +128,18 @@ def section(metric: bool = False, fonts: list[str] = (), names: dict[str, str] |
     else:
         # Without them, Arial and Courier New look like the rest.
         lines += [f'HKLM,"{subst}","Arial",,"{TYPEFACE}"', f'HKLM,"{subst}","Courier New",,"{MONO_TYPEFACE}"']
+    # The same names for DirectWrite, which reads Wine's Replacements and not
+    # FontSubstitutes: its system collection gets families called Arial,
+    # Segoe UI... made of these typefaces. Chromium 126 (Steam's interface)
+    # falls back on Arial, Microsoft Sans Serif or Segoe UI and, finding none,
+    # drew no text in a font that was not on the page (all of Steam's).
+    repl = "Software\\Wine\\Fonts\\Replacements"
+    lines += [f'HKCU,"{repl}","{face}",,"{TYPEFACE}"' for face in SUBSTITUTED]
+    lines += [f'HKCU,"{repl}","{face}",,"{MONO_TYPEFACE}"' for face in MONO_SUBSTITUTED]
+    if metric:
+        lines += [f'HKCU,"{repl}","{face}",,"{free}"' for face, free in METRIC.items()]
+    else:
+        lines += [f'HKCU,"{repl}","Arial",,"{TYPEFACE}"', f'HKCU,"{repl}","Courier New",,"{MONO_TYPEFACE}"']
     # Smooth (greyscale) text, as justOS's own.
     lines += ['HKCU,"Control Panel\\Desktop","FontSmoothing",,"2"',
               'HKCU,"Control Panel\\Desktop","FontSmoothingType",0x10001,1']
