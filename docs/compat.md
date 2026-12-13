@@ -729,9 +729,15 @@ installa da solo; Steam si aggiorna dalla rete, si riavvia e avvia la sua
 interfaccia (`steamwebhelper`, anche lei Chromium, in CEF). Il suo processo
 GPU si fermava tre volte e Steam chiudeva l'interfaccia: ora la patch
 `ntdll-chromium-nogpu.patch` riconosce anche i programmi CEF (`libcef.dll`
-accanto all'eseguibile) e l'interfaccia resta su; la finestra principale
-non si vede ancora (`scripts/gui/steam.steps` raccoglie i giornali di
-Steam).
+accanto all'eseguibile) e l'interfaccia resta su. Il client accetta la
+connessione WebSocket della sua interfaccia solo se la trova nella tabella
+TCP (`GetExtendedTcpTable`, che Wine riempie da `getsockname` e
+`getpeername`) con entrambi i capi: il kernel dava come indirizzo locale di
+una connessione sul loopback quello della rete invece di 127.0.0.1, Steam la
+rifiutava ("Connection rejected") e mostrava "Errore di trasporto
+inatteso". Ora la finestra di accesso si apre col suo codice QR
+(`scripts/gui/winapps22.steps`); le scritte dell'interfaccia non si vedono
+ancora.
 
 ## Programmi Java e app Android
 
