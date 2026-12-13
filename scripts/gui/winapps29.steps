@@ -1,0 +1,31 @@
+# Discord's updater stops with "InconsistentInstallerState: Attempt to install
+# host that is currently running": the whole message and what the installer
+# wrote in installer.db.
+#
+# download discord.exe https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\discord.exe --silent & echo !M!-discord=!errorlevel!" &
+until 900 inst-discord=
+wait 240
+serial ./wine64 taskkill /f /im Discord.exe
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "cd /home/.wine/drive_c/users/root/AppData/Local/Discord && ls && cd app-* && WINEDEBUG=err+all,fixme-all /usr/lib/wine/wine64 ./Discord.exe --enable-logging --v=0 > /home/d.log 2>&1" &
+wait 150
+shot discord
+serial ./sh -c "grep -a 'InconsistentInstallerState\|ERROR \[' /home/d.log | head -n 4 | fold -w 180"
+wait 30
+serial ./sh -c "cd /home/.wine/drive_c/users/root/AppData/Local/Discord/app-1.0.9273 && grep -a -o '[[:print:]]\{6,\}' installer.db | head -n 40 | cut -c1-180"
+wait 30
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30
