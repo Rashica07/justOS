@@ -204,7 +204,11 @@ pub fn theme() -> u64 {
 
 pub fn set_title(pid: u32, handle: u64, title: &str) -> Result<(), sys::Error> {
     let win = get(handle, pid).ok_or(sys::Error::BadHandle)?;
-    win.lock().title = String::from(title);
+    // Invisible format characters (direction marks, zero-width spaces)
+    // have no glyph and were drawn as "?": Microsoft 365's installer puts
+    // U+200E around its title.
+    let invisible = |c: char| matches!(c, '\u{ad}' | '\u{200b}'..='\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2060}'..='\u{2064}' | '\u{2066}'..='\u{2069}' | '\u{feff}');
+    win.lock().title = title.chars().filter(|&c| !invisible(c)).collect();
     Ok(())
 }
 
