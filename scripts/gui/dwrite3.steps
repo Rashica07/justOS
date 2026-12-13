@@ -1,0 +1,20 @@
+# Which of the registry's typefaces DirectWrite takes, and why not the
+# others (its trace).
+#
+# download dwfonts.exe cc:scripts/gui/src/dwfonts.c
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial ./wine64 reg query "HKLM\Software\Microsoft\Windows NT\CurrentVersion\Fonts"
+wait 15
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=+dwrite ./wine64 'Z:\home\dwfonts.exe' > /home/d.log 2>&1; grep -a -c . /home/d.log; grep -a 'dwfonts\|Unsupported\|Ignoring\|err:\|warn:\|fail' /home/d.log | cut -c1-200 | head -60; grep -a -i 'tahoma\|dejavu' /home/d.log | cut -c1-200 | head -30"
+wait 60
+serial ./sh -c "ls -l /home/.wine/drive_c/windows/Fonts | head -60"
+wait 15
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 20
