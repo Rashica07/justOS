@@ -1,6 +1,6 @@
-# DirectWrite with justOS's typefaces in the registry's font list
-# (winelook.py): Electron as released and Visual Studio Code, which
-# recursed on the system font until their stack ran out.
+# DirectWrite with the fonts in %windir%\fonts (dwrite-fonts-folder.patch):
+# Electron as released and Visual Studio Code, which recursed on the
+# system font until their stack ran out.
 #
 # download dwfonts.exe cc:scripts/gui/src/dwfonts.c
 # download stkwatch.exe cc:scripts/gui/src/stkwatch.c
