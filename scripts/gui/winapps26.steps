@@ -1,0 +1,30 @@
+# Steam's login window has no text: Chromium 126 finds no last-resort font
+# (remote_font_face_source NOTREACHED). The renderer gets its fonts from the
+# browser through the DirectWrite font proxy (file handles): Steam without
+# the CEF sandbox, with DirectWrite's warnings in a log.
+#
+# download steam.exe https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\steam.exe /S & echo !M!-steam=!errorlevel!" &
+until 600 inst-steam=
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,warn+dwrite,fixme-all ./wine64 'C:\Program Files (x86)\Steam\steam.exe' -no-cef-sandbox > /home/s.log 2>&1" &
+wait 720
+shot steam_full
+serial ./sh -c "grep -a -i 'dwrite\|font' /home/s.log | cut -c1-200 | sort | uniq -c | sort -rn | head -n 40"
+wait 30
+serial ./sh -c "cd '/home/.wine/drive_c/Program Files (x86)/Steam/logs' && grep -a -i 'font\|NOTREACHED\|sandbox' cef_log.txt | tail -n 20 | cut -c1-220"
+wait 30
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30
