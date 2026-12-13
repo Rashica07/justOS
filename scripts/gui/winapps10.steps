@@ -1,0 +1,64 @@
+# winapps9's leftovers. Node.js's MSI: only the lines of its log about the
+# Internet shortcut that fails. Krita: where its null read is (the modules
+# it loaded, from Wine's loaddll trace). Brave: its silent installer, which
+# takes no arguments (the standalone one refused ours: 0x80040c01). Discord:
+# its updater gets CERT_E_REVOCATION_FAILURE from Schannel (Wine's cryptnet
+# traced).
+#
+# download node.msi https://nodejs.org/dist/v22.12.0/node-v22.12.0-x64.msi
+# download krita.exe https://download.kde.org/stable/krita/5.2.9/krita-x64-5.2.9-setup.exe
+# download brave.exe gh:brave/brave-browser:BraveBrowserStandaloneSilentSetup\.exe
+# download discord.exe https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\node.msi /qn /l*v C:\node.log & echo !M!-node=!errorlevel!" &
+until 900 inst-node=
+wait 10
+serial ./wine64 cmd /c findstr /c:"Return value 3" /c:"Error 0x" /c:"Creating IUniformResourceLocatorW" /c:"Creating IShellLinkW" /c:"failed to" /c:"WixCreateInternetShortcuts" C:\node.log
+wait 40
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\krita.exe /S & echo !M!-krita=!errorlevel!" &
+until 900 inst-krita=
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,+loaddll,+seh ./wine64 'C:\Program Files\Krita (x64)\bin\krita.exe' 2>/home/krita-trace.log" &
+serial cd sys:/usr/lib/wine
+wait 200
+shot krita
+serial ./wine64 taskkill /f /im krita.exe
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "grep -a -c . /home/krita-trace.log; grep -a -m 3 -i 'page fault\|exception code\|EXCEPTION_ACCESS' /home/krita-trace.log | cut -c1-200; grep -a 'loaddll' /home/krita-trace.log | grep -a -o 'Loaded L.* at [0-9A-Fa-f]*' | sed 's/.*\\\\//' | sort -t' ' -k3 | tail -120"
+serial cd sys:/usr/lib/wine
+wait 60
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\brave.exe & echo !M!-brave=!errorlevel!" &
+until 900 inst-brave=
+wait 30
+serial ./wine64 cmd /c "for /r "C:\Program Files\BraveSoftware" %f in (brave.exe) do if exist "%f" start "" "%f" --no-first-run about:version"
+wait 150
+shot brave
+serial ./wine64 taskkill /f /t /im brave.exe
+wait 15
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\discord.exe --silent & echo !M!-discord=!errorlevel!" &
+until 900 inst-discord=
+serial ./wine64 taskkill /f /t /im discord.exe
+wait 15
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,+cryptnet,warn+crypt,warn+chain,warn+wininet,warn+winhttp,warn+secur32 ./wine64 'C:\users\root\AppData\Local\Discord\Update.exe' --processStart Discord.exe 2>/home/discord-trace.log" &
+serial cd sys:/usr/lib/wine
+wait 150
+shot discord
+serial ./wine64 taskkill /f /t /im Discord.exe
+wait 15
+serial cd sys:/usr/bin
+serial ./sh -c "grep -a -c . /home/discord-trace.log; grep -a 'cryptnet\|:crypt:\|:chain:\|wininet' /home/discord-trace.log | sed 's/^[0-9a-f]*://' | cut -c1-200 | sort | uniq -c | sort -rn | head -60; grep -a -m 40 'cryptnet' /home/discord-trace.log | cut -c1-220"
+serial cd sys:/usr/lib/wine
+wait 60
+serial shutdown
+wait 30
