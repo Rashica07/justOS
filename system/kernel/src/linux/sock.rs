@@ -231,6 +231,22 @@ pub fn sys_connect(fd: i32, addr: u64, len: u64) -> i64 {
         return u.connect(&d, addr, len);
     }
     let s = sock(&d);
+    // AF_UNSPEC undoes a datagram socket's connect, as on Linux (Chromium
+    // does it to the sockets it probes routes with); a stream socket not
+    // yet connected stays as it is.
+    if len >= 2 && matches!(user_bytes(addr, 2), Ok(b) if b[0] == 0 && b[1] == 0) {
+        if s.stream {
+            return match *s.state.lock() {
+                State::Fresh { .. } => 0,
+                _ => -err::EINVAL,
+            };
+        }
+        let mut st = s.state.lock();
+        if let State::Udp { port, .. } = *st {
+            *st = State::Udp { port, peer: None };
+        }
+        return 0;
+    }
     let (ip, port) = match read_addr(addr, len) {
         Ok(a) => a,
         Err(e) => {
