@@ -1,0 +1,32 @@
+# Discord with ntdll-trailing-dots.patch (Squirrel's "Discord Inc." folder);
+# the TCP table with owners that Steam checks before taking its webhelper's
+# loopback connection ("Connection rejected", "unexpected transport error").
+#
+# download tcptable.exe cc:scripts/gui/src/tcptable.c
+# download wintext.exe cc:scripts/gui/src/wintext.c
+# download discord.exe https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial ./wine64 Z:\home\tcptable.exe
+until 60 tcptable-done
+wait 5
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\discord.exe --silent & echo !M!-discord=!errorlevel!" &
+until 900 inst-discord=
+wait 420
+shot discord
+serial ./wine64 Z:\home\wintext.exe
+wait 20
+serial cd sys:/usr/bin
+serial ./sh -c "cd /home/.wine/drive_c/users/root/AppData; ls -la 'Roaming/Microsoft/Windows/Start Menu/Programs' 'Roaming/Microsoft/Windows/Start Menu/Programs/Discord Inc'; grep -a -v '^  at' Local/Discord/SquirrelSetup.log | tail -n 20 | cut -c1-200"
+wait 20
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30

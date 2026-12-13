@@ -1,0 +1,55 @@
+ntdll: The dots and spaces at the end of a path element do not make another file.
+
+Windows drops them from the elements of a DOS path ("Discord Inc." is
+the folder "Discord Inc"), but not from a name given whole (\\?\ paths,
+NtCreateFile). Programs built on .NET under Mono, such as Squirrel's
+Update.exe that installs Discord, create "Start Menu\Programs\Discord
+Inc." the second way and then write into it through a DOS path, which
+names "Discord Inc": the folder was not found and Discord's installation
+stopped there. A missing element is looked for without them, and a new
+one is made without them.
+
+--- a/dlls/ntdll/unix/file.c	2026-12-13 09:20:00.912677134 +0000
++++ b/dlls/ntdll/unix/file.c	2026-12-13 09:20:06.208183182 +0000
+@@ -3416,6 +3416,16 @@
+ }
+ 
+ 
++/* length of a path element without the dots and spaces Windows drops from its end ("Discord Inc."
++ * is the folder "Discord Inc"); an element made only of dots and spaces keeps its length */
++static int trimmed_element_len( const WCHAR *name, int len )
++{
++    int trimmed = len;
++    while (trimmed && (name[trimmed - 1] == '.' || name[trimmed - 1] == ' ')) trimmed--;
++    return trimmed ? trimmed : len;
++}
++
++
+ /******************************************************************************
+  *           lookup_unix_name
+  *
+@@ -3500,6 +3510,14 @@
+ 
+         status = find_file_in_dir( unix_name, pos, name, end - name, is_unix );
+ 
++        /* a name given whole (\\?\ paths, NtCreateFile) keeps the dots and spaces at the end of its
++         * elements: programs built on .NET under Mono create "Start Menu\Programs\Discord Inc." that
++         * way and then open it through a DOS path, where Windows drops them, so the element without
++         * them is the same file */
++        if (status == STATUS_OBJECT_NAME_NOT_FOUND && !is_unix &&
++            trimmed_element_len( name, end - name ) < end - name)
++            status = find_file_in_dir( unix_name, pos, name, trimmed_element_len( name, end - name ), is_unix );
++
+         /* if this is the last element, not finding it is not necessarily fatal */
+         if (!name_len)
+         {
+@@ -3507,7 +3525,8 @@
+             {
+                 if (disposition != FILE_OPEN && disposition != FILE_OVERWRITE)
+                 {
+-                    ret = ntdll_wcstoumbs( name, end - name, unix_name + pos + 1, MAX_DIR_ENTRY_LEN + 1, TRUE );
++                    ret = ntdll_wcstoumbs( name, is_unix ? end - name : trimmed_element_len( name, end - name ),
++                                           unix_name + pos + 1, MAX_DIR_ENTRY_LEN + 1, TRUE );
+                     if (ret > 0 && ret <= MAX_DIR_ENTRY_LEN)
+                     {
+                         unix_name[pos] = '/';
