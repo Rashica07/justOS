@@ -1,0 +1,30 @@
+# Chromium 126 (Electron 31, the version of Steam's webhelper) with the
+# fontpage: Steam's text stays invisible while its fonts load, because the
+# last-resort font is not found (remote_font_face_source NOTREACHED).
+#
+# download fontpage.exe cc:scripts/gui/src/fontpage.c
+# download hang.exe cc:scripts/gui/src/hang.c
+# download electron/ https://github.com/electron/electron/releases/download/v31.7.7/electron-v31.7.7-win32-x64.zip
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial ./wine64 Z:\home\fontpage.exe
+until 60 fontpage-done
+serial ./wine64 Z:\home\hang.exe &
+until 60 hang-listening
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme-all,warn+dwrite ./wine64 'Z:\home\electron\electron.exe' --enable-logging --v=0 'C:\fontpage.html' > /home/e.log 2>&1" &
+serial cd sys:/usr/lib/wine
+wait 180
+shot fontpage
+serial cd sys:/usr/bin
+serial ./sh -c "grep -a -i 'font\|NOTREACHED\|dwrite' /home/e.log | cut -c1-200 | sort | uniq -c | sort -rn | head -n 40"
+wait 30
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30
