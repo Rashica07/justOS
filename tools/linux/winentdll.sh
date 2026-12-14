@@ -91,6 +91,9 @@
 #  - kernelbase-process-group-affinity.patch: GetProcessGroupAffinity
 #    answers group 0, the only one; Java warned at start that the call is
 #    not implemented;
+#  - gdi32-d3dkmt-scheduling-priority.patch:
+#    D3DKMTSetProcessSchedulingPriorityClass and its Get counterpart, which
+#    OBS Studio calls once Direct3D 11 is up (it stopped there);
 #  - kernel32-set-file-short-name.patch: SetFileShortNameA/W, which Word
 #    calls at start, exist and fail as on a volume without short names;
 #  - msvcp140-tzdb.patch: std::chrono's time zone database (Word asks for
@@ -187,7 +190,7 @@ SUM=c5e0b3f5f7efafb30e9cd4d9c624b85c583171d33549d933cd3402f341ac3601
 WIN=$OUT/usr/lib/x86_64-linux-gnu/wine/x86_64-windows
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite"
+DLLS="ntdll gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite"
 DLLS32="ntdll shell32 dwrite"
 PROGRAMS="cmd taskkill winemenubuilder services"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows

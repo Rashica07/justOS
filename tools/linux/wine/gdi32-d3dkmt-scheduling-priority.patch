@@ -1,0 +1,62 @@
+gdi32: D3DKMTSetProcessSchedulingPriorityClass and its Get counterpart.
+
+OBS Studio sets its GPU scheduling class when it starts drawing with
+Direct3D 11; Wine 10.0 has no such export and OBS stopped there. There is
+no GPU scheduler to give the class to, so it is only remembered.
+
+--- a/dlls/gdi32/gdi32.spec
++++ b/dlls/gdi32/gdi32.spec
+@@ -119,6 +119,7 @@
+ @ stdcall D3DKMTEnumAdapters2(ptr) win32u.NtGdiDdDDIEnumAdapters2
+ @ stdcall D3DKMTEscape(ptr) win32u.NtGdiDdDDIEscape
+ @ stdcall D3DKMTOpenAdapterFromDeviceName(ptr) win32u.NtGdiDdDDIOpenAdapterFromDeviceName
++@ stdcall D3DKMTGetProcessSchedulingPriorityClass(ptr ptr)
+ @ stdcall D3DKMTOpenAdapterFromGdiDisplayName(ptr)
+ @ stdcall D3DKMTOpenAdapterFromHdc(ptr) win32u.NtGdiDdDDIOpenAdapterFromHdc
+ @ stdcall D3DKMTOpenAdapterFromLuid(ptr) win32u.NtGdiDdDDIOpenAdapterFromLuid
+@@ -138,6 +139,7 @@
+ @ stdcall D3DKMTQueryStatistics(ptr) win32u.NtGdiDdDDIQueryStatistics
+ @ stdcall D3DKMTQueryVideoMemoryInfo(ptr) win32u.NtGdiDdDDIQueryVideoMemoryInfo
+ @ stdcall D3DKMTSetQueuedLimit(ptr) win32u.NtGdiDdDDISetQueuedLimit
++@ stdcall D3DKMTSetProcessSchedulingPriorityClass(ptr long)
+ @ stdcall D3DKMTSetVidPnSourceOwner(ptr) win32u.NtGdiDdDDISetVidPnSourceOwner
+ @ stdcall D3DKMTShareObjects(long ptr ptr long ptr) win32u.NtGdiDdDDIShareObjects
+ @ stdcall DPtoLP(long ptr long)
+--- a/dlls/gdi32/objects.c
++++ b/dlls/gdi32/objects.c
+@@ -897,6 +897,35 @@
+     return NtUserD3DKMTOpenAdapterFromGdiDisplayName( desc );
+ }
+ 
++/* The GPU scheduling class of each process: there is no GPU scheduler to
++ * pass it to, so it is only remembered for the current process. */
++static INT scheduling_priority_class = 2; /* D3DKMT_SCHEDULINGPRIORITYCLASS_NORMAL */
++
++/***********************************************************************
++ *           D3DKMTSetProcessSchedulingPriorityClass    (GDI32.@)
++ */
++NTSTATUS WINAPI D3DKMTSetProcessSchedulingPriorityClass( HANDLE process, INT priority )
++{
++    TRACE( "(%p, %d)\n", process, priority );
++
++    if (priority < 0 || priority > 5) return STATUS_INVALID_PARAMETER;
++    if (process == GetCurrentProcess() || GetProcessId( process ) == GetCurrentProcessId())
++        scheduling_priority_class = priority;
++    return STATUS_SUCCESS;
++}
++
++/***********************************************************************
++ *           D3DKMTGetProcessSchedulingPriorityClass    (GDI32.@)
++ */
++NTSTATUS WINAPI D3DKMTGetProcessSchedulingPriorityClass( HANDLE process, INT *priority )
++{
++    TRACE( "(%p, %p)\n", process, priority );
++
++    if (!priority) return STATUS_INVALID_PARAMETER;
++    *priority = scheduling_priority_class;
++    return STATUS_SUCCESS;
++}
++
+ /***********************************************************************
+  *           SetObjectOwner    (GDI32.@)
+  */
