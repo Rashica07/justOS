@@ -1,13 +1,16 @@
-sppc: SLGetLicensingStatusInformation gives an empty list.
+sppc: licensing answers for a program whose licenses were installed.
 
-With no licensing service there are no licenses to report, which is not an
-error: Word, Excel and PowerPoint (Microsoft 365) took the old
-SL_E_RIGHT_NOT_CONSUMED for a broken licensing platform and said that Office
-could not verify its license and had to be repaired.
+With no licensing service the licenses an installer puts in are taken but
+not kept. Windows grants such a program its rights (at first those of a
+grace period) and reports its licensing status; Wine refused the right and
+failed the status, and Word, Excel and PowerPoint (Microsoft 365) said that
+Office could not verify its license and had to be repaired, instead of
+asking to sign in. The status is now an empty list and the right is
+granted.
 
 --- a/dlls/sppc/sppc.c
 +++ b/dlls/sppc/sppc.c
-@@ -34,9 +34,16 @@
+@@ -35,9 +35,16 @@
  HRESULT WINAPI SLGetLicensingStatusInformation(HSLC handle, const SLID *app, const SLID *product,
                                                 LPCWSTR name, UINT *count, SL_LICENSING_STATUS **status)
  {
@@ -26,3 +29,18 @@ could not verify its license and had to be repaired.
  }
  
  HRESULT WINAPI SLOpen(HSLC *handle)
+@@ -355,7 +362,13 @@
+     FIXME("(%p %s %s %s %p) stub\n", handle, wine_dbgstr_guid(app), wine_dbgstr_guid(sku),
+           debugstr_w(right), reserved);
+ 
+-    return SL_E_RIGHT_NOT_GRANTED;
++    /* Windows grants a program the rights of the licenses its installer put
++     * in, a grace period at first: Office then asks to sign in to activate.
++     * Refused, Word, Excel and PowerPoint said that Office could not verify
++     * its license and had to be repaired. */
++    if (!handle || !app)
++        return E_INVALIDARG;
++    return S_OK;
+ }
+ 
+ HRESULT WINAPI SLFireEvent(HSLC handle, const WCHAR *event, const SLID *app)
