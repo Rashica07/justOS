@@ -3,7 +3,8 @@
 # the graphical tests of justOS's GPU path: QEMU 10.1 with virglrenderer
 # 1.3 (built with venus), and tools/qemu/egl-surfaceless.patch, which lets
 # -display egl-headless run without a render node (a CI runner has no GPU:
-# OpenGL then comes from Mesa's llvmpipe and Vulkan from lavapipe).
+# OpenGL then comes from Mesa's llvmpipe and Vulkan from lavapipe) and
+# screendump take the picture egl-headless reads back from a GL scanout.
 #
 # Usage: scripts/build-qemu-venus.sh [directory]
 # The default directory is build/qemu-venus; the binary ends up in

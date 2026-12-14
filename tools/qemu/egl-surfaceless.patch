@@ -1,3 +1,4 @@
+diff -ruN a/ui/egl-helpers.c b/ui/egl-helpers.c
 --- a/ui/egl-helpers.c
 +++ b/ui/egl-helpers.c
 @@ -230,6 +230,9 @@
@@ -39,3 +40,26 @@
      if (b == EGL_FALSE || n != 1) {
          error_report("egl: eglChooseConfig failed (%s mode): %s",
                       gles ? "gles" : "core", qemu_egl_get_error_string());
+diff -ruN a/ui/ui-qmp-cmds.c b/ui/ui-qmp-cmds.c
+--- a/ui/ui-qmp-cmds.c
++++ b/ui/ui-qmp-cmds.c
+@@ -23,6 +23,7 @@
+ #include "qemu/cutils.h"
+ #include "trace.h"
+ #include "ui/console.h"
++#include "console-priv.h"
+ #include "ui/dbus-display.h"
+ #include "ui/qemu-spice.h"
+ #ifdef CONFIG_PNG
+@@ -363,6 +364,11 @@
+      * an image ref before that.
+      */
+     surface = qemu_console_surface(con);
++    if (!surface && con->scanout.kind == SCANOUT_TEXTURE) {
++        /* a GL scanout: egl-headless reads it back into the console's
++         * surface on every flush */
++        surface = con->surface;
++    }
+     if (!surface) {
+         error_setg(errp, "no surface");
+         return;
