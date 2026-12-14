@@ -1,0 +1,32 @@
+# OBS Studio past its own warning about Wine: a click on "Avvia comunque"
+# (Enter is "Chiudi"), its errors and its log.
+#
+# download obs.exe gh:obsproject/obs-studio:OBS-Studio-[0-9.]+-Windows(-x64)?-Installer\.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\obs.exe /S & echo !M!-obs=!errorlevel!"
+until 900 inst-obs=
+serial ./wine64 cmd /c "cd /d C:\Program Files\obs-studio\bin\64bit && obs64.exe --disable-updater" &
+wait 120
+shot obs-warning
+click 894 444
+wait 120
+shot obs
+wait 60
+shot obs2
+serial ./wine64 taskkill /f /im obs64.exe
+wait 10
+serial cd sys:/usr/bin
+serial ./sh -c "tail -n 40 /home/.wine/drive_c/users/root/AppData/Roaming/obs-studio/logs/*.txt | cut -c1-160"
+wait 20
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 20
