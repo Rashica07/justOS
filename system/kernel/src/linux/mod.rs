@@ -24,6 +24,7 @@
 
 mod ashmem;
 mod binder;
+mod drm;
 pub mod calls;
 pub mod fd;
 mod inotify;

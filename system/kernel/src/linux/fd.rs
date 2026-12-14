@@ -78,6 +78,12 @@ pub enum Kind {
     Signal(Arc<super::signal::SignalFd>),
     /// /dev/justos/wayland: the compositor's end of the bridge to the desktop.
     Wayland(Arc<super::wayland::Bridge>),
+    /// /dev/dri/renderD128: a DRM file of the GPU.
+    Drm(Arc<super::drm::Drm>),
+    /// A GPU buffer passed between processes (PRIME).
+    DmaBuf(Arc<super::drm::Bo>),
+    /// A GPU fence (sync_file): readable once the work is done.
+    Fence(Arc<super::drm::Fence>),
 }
 
 pub struct Desc {
@@ -314,6 +320,9 @@ pub(super) fn proc_exe(text: &str) -> Option<Result<String, i64>> {
 /// ns and task folders, with what is in them.
 fn virtual_dir(text: &str) -> Option<Vec<(String, bool)>> {
     let entries = |names: &[&str], dir: bool| names.iter().map(|n| (String::from(*n), dir)).collect::<Vec<_>>();
+    if let Some(v) = super::drm::dir(text) {
+        return Some(v);
+    }
     let mut v = entries(&[".", ".."], true);
     if text.trim_end_matches('/') == "/proc" {
         // The processes the caller can see, and the links to itself.
@@ -366,6 +375,14 @@ fn virtual_stat(text: &str, follow: bool) -> Option<Result<StatInfo, i64>> {
     if let Some(ctx) = super::binder::device(text) {
         // Without opening it (an open is a binder process).
         return Some(Ok(StatInfo { mode: 0o020666, size: 0, time: now, ino: 2 + BINDER_RDEV + ctx as u64, rdev: BINDER_RDEV + ctx as u64 }));
+    }
+    if super::drm::is_node(text) {
+        let rdev = super::drm::RDEV;
+        return Some(Ok(StatInfo { mode: 0o020666, size: 0, time: now, ino: 2 + rdev, rdev }));
+    }
+    if let Some(link) = super::drm::link(text) {
+        let mode = if follow { 0o040555 } else { 0o120777 };
+        return Some(Ok(StatInfo { mode, size: link.len() as u64, time: now, ino: 5, rdev: 0 }));
     }
     if super::ashmem::device(text) {
         // The same numbers as an open region's (libcutils compares them).
@@ -497,6 +514,7 @@ fn virtual_file(text: &str) -> Option<Kind> {
         _ if super::binder::device(text).is_some() => super::binder::device(text).map(|ctx| Kind::Binder(super::binder::open(ctx))),
         _ if super::ashmem::device(text) => Some(Kind::Ashmem(super::ashmem::open())),
         justdk::wlbridge::DEVICE => super::wayland::open_device().map(Kind::Wayland),
+        t if t.starts_with("/dev/dri/") || t.starts_with("/sys/dev/char/226:") => super::drm::file(t),
         "/etc/resolv.conf" => {
             let dns = crate::net::dns_server().map(|ip| alloc::format!("{ip}")).unwrap_or_else(|| String::from("10.0.2.3"));
             data(alloc::format!("nameserver {dns}\n"))
@@ -750,6 +768,7 @@ impl Waits {
             Kind::Wayland(b) => self.queue(&b.wq),
             Kind::Inotify(i) => self.queue(&i.wq),
             Kind::Binder(b) => self.queue(&b.wq),
+            Kind::Fence(f) => self.queue(&f.wq),
             Kind::Timer(t) => {
                 self.queue(&t.wq);
                 if let Some(at) = t.deadline_ms() {
@@ -895,6 +914,9 @@ pub fn read_desc(d: &Desc, buf: &mut [u8]) -> i64 {
         Kind::Inotify(i) => i.read(d, buf),
         // Binder is read and written through its ioctl.
         Kind::Binder(_) => -err::EINVAL,
+        // No DRM events are sent; buffers and fences are not read.
+        Kind::Drm(_) => -err::EAGAIN,
+        Kind::DmaBuf(_) | Kind::Fence(_) => -err::EINVAL,
         Kind::Ashmem(a) => a.read(buf),
         Kind::Timer(t) => t.read(d, buf),
         Kind::Signal(s) => s.read(d, buf),
@@ -1190,6 +1212,9 @@ pub fn stat_of_desc(d: &Desc) -> Result<StatInfo, i64> {
         Kind::Binder(_) => device(0o020666, BINDER_RDEV),
         Kind::Ashmem(_) => device(0o020666, super::ashmem::RDEV),
         Kind::Wayland(_) => device(0o020600, 0x0a3f),
+        Kind::Drm(_) => device(0o020666, super::drm::RDEV),
+        Kind::DmaBuf(b) => Ok(StatInfo { mode: 0o100600, size: b.size(), time: crate::time::unix_now(), ino: Arc::as_ptr(b) as u64 >> 4, rdev: 0 }),
+        Kind::Fence(_) => simple(0o100600),
     }
 }
 
@@ -1563,7 +1588,7 @@ pub fn sys_linkat(olddir: i32, old: u64, newdir: i32, new: u64) -> i64 {
 pub fn sys_readlinkat(dirfd: i32, path_ptr: u64, buf: u64, cap: u64) -> i64 {
     let text = super::path_text_at(dirfd, path_ptr).unwrap_or_default();
     let me = task::current_pid();
-    if let Some(link) = ns_link(&text) {
+    if let Some(link) = ns_link(&text).or_else(|| super::drm::link(&text)) {
         return copy_link(&link, buf, cap);
     }
     // ICU (Firefox) takes the zone's name from where this link leads.
@@ -1590,6 +1615,9 @@ pub fn sys_readlinkat(dirfd: i32, path_ptr: u64, buf: u64, cap: u64) -> i64 {
                 Kind::File { path, .. } | Kind::Dir { path, .. } => show_path(path),
                 Kind::Memfd { shm, .. } => shm.name.clone(),
                 Kind::Ashmem(_) => String::from("/dev/ashmem"),
+                Kind::Drm(_) => String::from(super::drm::NODE),
+                Kind::DmaBuf(_) => String::from("/dmabuf:"),
+                Kind::Fence(_) => String::from("anon_inode:sync_file"),
                 _ => String::from("anon_inode:[justos]"),
             }) {
                 Some(s) => s,
@@ -1737,6 +1765,7 @@ pub fn sys_ioctl(fd: i32, req: u64, arg: u64) -> i64 {
             Kind::Binder(b) => super::binder::ioctl(b, req, arg, d.nonblocking()),
             Kind::Ashmem(a) => super::ashmem::ioctl(a, req, arg),
             Kind::Wayland(b) => super::wayland::ioctl(b, req, arg),
+            Kind::Drm(f) => super::drm::ioctl(f, req, arg),
             _ => -err::ENOTTY,
         },
     }
@@ -1767,6 +1796,7 @@ pub fn readiness(d: &Desc) -> (bool, bool, bool) {
         Kind::Binder(b) => (super::binder::readable(b), false, false),
         Kind::Timer(t) => (t.ready(), false, false),
         Kind::Signal(s) => (s.ready(), false, false),
+        Kind::Fence(f) => (f.ready(), false, false),
         _ => (true, true, false),
     }
 }
@@ -1785,6 +1815,7 @@ pub fn edges(d: &Desc, want: u32) -> Option<u64> {
         Kind::Inotify(i) => Some(i.wq.notified()),
         Kind::Binder(b) => Some(b.wq.notified()),
         Kind::Timer(t) => Some(t.edges()),
+        Kind::Fence(f) => Some(f.wq.notified()),
         Kind::Signal(_) => Some(super::signal::SIGNALS.notified()),
         Kind::Unix(u) => Some(u.edges(want)),
         Kind::Socket(_) => Some(EVENTS.notified()),
@@ -1817,5 +1848,8 @@ pub fn kind_name(d: &Desc) -> &'static str {
         Kind::Ashmem(_) => "ashmem",
         Kind::Timer(_) => "timerfd",
         Kind::Signal(_) => "signalfd",
+        Kind::Drm(_) => "drm",
+        Kind::DmaBuf(_) => "dmabuf",
+        Kind::Fence(_) => "sync_file",
     }
 }

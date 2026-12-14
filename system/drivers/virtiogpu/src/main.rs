@@ -1,9 +1,16 @@
-//! virtio GPU display driver (2D).
+//! virtio GPU driver: the display (2D) and, when the host offers it, 3D
+//! (virgl and Venus contexts, blob resources) for programs.
 //!
 //! The screen is a resource on the host backed by a framebuffer in guest
 //! memory: justOS draws into that memory, and every change is copied to the
-//! host and shown with two commands (transfer, flush). Commands go one at a
-//! time through the control queue and are polled.
+//! host and shown with two commands (transfer, flush).
+//!
+//! Commands go through the control queue, several at once: each slot has
+//! two descriptors and its own command and answer pages. The host answers
+//! a fenced command only once the work it fences is done, while it keeps
+//! answering the others, so a program's fence never holds up the screen.
+//! Waiting calls poll the queue; commands sent with a `done` callback (the
+//! kernel's 3D fences) are reaped by a thread that polls while any is out.
 //!
 //! The device has up to 16 outputs (scanouts), one per monitor. They all
 //! show the same resource, each its own rectangle of it: monitors side by
@@ -19,16 +26,16 @@ extern crate alloc;
 use alloc::boxed::Box;
 use alloc::vec::Vec;
 use justdrv::{
-    DeviceInfo, DisplayDesc, DisplayHead, DisplayMode, DisplayOutput, Dma, Framebuffer, Mutex, Status, E_INVAL, E_IO, E_NODEV, E_NOMEM, OK,
-    OUTPUT_CONNECTED,
+    DeviceInfo, DisplayDesc, DisplayHead, DisplayMode, DisplayOutput, Dma, Event, Framebuffer, GpuDesc, GpuDone, Mutex, Status, E_BUSY, E_INVAL,
+    E_IO, E_NODEV, E_NOMEM, OK, OUTPUT_CONNECTED,
 };
 use justvirtio::{Queue, Virtio, DESC_NEXT, DESC_WRITE};
 use core::ffi::c_void;
-use core::sync::atomic::{AtomicI32, Ordering};
+use core::sync::atomic::{AtomicI32, AtomicUsize, Ordering};
 
 justdrv::driver! {
     name: "virtiogpu",
-    version: "1.2.0",
+    version: "1.3.0",
     probe: probe,
 }
 
@@ -42,6 +49,14 @@ const RESOURCE_ATTACH_BACKING: u32 = 0x0106;
 const RESP_OK_NODATA: u32 = 0x1100;
 const RESP_OK_DISPLAY_INFO: u32 = 0x1101;
 
+/// Features: 3D (virgl), blob resources, context types, blob alignment.
+const F_VIRGL: u64 = 1 << 0;
+const F_RESOURCE_BLOB: u64 = 1 << 3;
+const F_CONTEXT_INIT: u64 = 1 << 4;
+const F_BLOB_ALIGNMENT: u64 = 1 << 5;
+/// The host-visible shared memory region (blob resources mapped there).
+const SHM_HOST_VISIBLE: u8 = 1;
+
 /// Blue, green, red, unused: 0x00RRGGBB in a little-endian word.
 const FORMAT_B8G8R8X8: u32 = 2;
 const HEADER: usize = 24;
@@ -50,16 +65,30 @@ const MAX_SIZE: (u32, u32) = (3840, 2160);
 const MAX_SCREEN: (u32, u32) = (7680, 4320);
 /// Outputs in a display info answer.
 const MAX_OUTPUTS: usize = 16;
-/// The device's configuration: events to read and to clear, outputs.
+/// The device's configuration: events to read and to clear, outputs,
+/// capability sets, blob alignment.
 const CONFIG_EVENTS_READ: usize = 0;
 const CONFIG_EVENTS_CLEAR: usize = 4;
 const CONFIG_SCANOUTS: usize = 8;
+const CONFIG_CAPSETS: usize = 12;
+const CONFIG_BLOB_ALIGNMENT: usize = 16;
 /// The event of a monitor attached or taken away.
 const EVENT_DISPLAY: u32 = 1;
 /// How often the thread looks for monitors coming and going (ms).
 const WATCH_MS: u64 = 500;
 /// The PCI command register's "interrupt disable" bit.
 const PCI_INTX_OFF: u16 = 1 << 10;
+
+/// Control queue entries asked for, and the slots they make (two
+/// descriptors each).
+const QUEUE: u16 = 128;
+/// A slot's own command and answer pages; larger ones get memory of
+/// their own for the command's time.
+const PAGE: usize = 4096;
+/// The largest command and answer taken.
+const MAX_CMD: usize = 16 << 20;
+/// How long a waiting call waits for its answer (ms).
+const WAIT_MS: u64 = 10_000;
 
 const MODES: &[(u32, u32)] = &[
     (800, 600),
@@ -86,10 +115,52 @@ struct Screen {
     heads: Vec<DisplayHead>,
 }
 
+#[derive(Clone, Copy)]
+enum Use {
+    Free,
+    /// A caller waits for the answer.
+    Waited,
+    /// Answered: the type, for the caller that waits.
+    Answered(u32),
+    /// The caller gave up waiting: freed once answered.
+    Abandoned,
+    /// Done is called once answered.
+    Callback(GpuDone, *mut c_void),
+}
+
+struct Slot {
+    cmd: Dma,
+    answer: Dma,
+    /// Memory for a command or answer larger than a page.
+    big_cmd: Option<Dma>,
+    big_answer: Option<Dma>,
+    state: Use,
+}
+
+impl Slot {
+    fn answer_page(&self) -> &Dma {
+        self.big_answer.as_ref().unwrap_or(&self.answer)
+    }
+}
+
+/// The control queue and its slots.
+struct Ring {
+    q: Queue,
+    slots: Vec<Slot>,
+}
+
+// SAFETY: the cookies belong to the kernel, which takes them back from
+// any thread.
+unsafe impl Send for Ring {}
+
 struct Gpu {
     vio: Virtio,
-    /// The control queue, its command page and the current screen.
-    state: Mutex<(Queue, Dma, Screen)>,
+    ring: Mutex<Ring>,
+    /// The current screen.
+    screen: Mutex<Screen>,
+    /// Commands out with a callback; the reaper polls while there are.
+    callbacks: AtomicUsize,
+    reaper: Event,
     /// The host's preferred size for the first output.
     preferred: (u32, u32),
     /// The features agreed on (again after sleep).
@@ -101,16 +172,160 @@ struct Gpu {
     display: AtomicI32,
 }
 
+/// Callbacks of answered commands, called once the queue is let go.
+type Answered = Vec<(GpuDone, *mut c_void, u32)>;
+
+impl Ring {
+    /// Takes the device's answers: waiting slots marked, callbacks
+    /// collected into `out`.
+    fn reap(&mut self, out: &mut Answered) {
+        while let Some((id, _)) = self.q.take_used() {
+            let Some(slot) = self.slots.get_mut(id as usize / 2) else { continue };
+            let kind = slot.answer_page().read::<u32>(0);
+            match slot.state {
+                Use::Waited => {
+                    slot.state = Use::Answered(kind);
+                    continue;
+                }
+                Use::Callback(done, cookie) => out.push((done, cookie, kind)),
+                _ => {}
+            }
+            slot.state = Use::Free;
+            slot.big_cmd = None;
+            slot.big_answer = None;
+        }
+    }
+
+    /// Ends every command under way (the device was reset): waiting
+    /// callers and callbacks get answer 0.
+    fn drop_all(&mut self, out: &mut Answered) {
+        for slot in &mut self.slots {
+            match slot.state {
+                Use::Waited => slot.state = Use::Answered(0),
+                Use::Callback(done, cookie) => {
+                    out.push((done, cookie, 0));
+                    slot.state = Use::Free;
+                }
+                Use::Abandoned => slot.state = Use::Free,
+                _ => {}
+            }
+        }
+    }
+}
+
+fn call_back(list: Answered) {
+    for (done, cookie, kind) in list {
+        // SAFETY: the kernel's callback with its own cookie.
+        unsafe { done(cookie, kind) };
+    }
+}
+
 impl Gpu {
+    /// Sends `cmd` (header included). With `then` the answer goes to the
+    /// callback; without, the call waits and copies the answer into
+    /// `answer` (when given), returning its type (0: no answer in time).
+    fn exec(&self, cmd: &[u8], answer: Option<&mut [u8]>, then: Option<(GpuDone, *mut c_void)>) -> Result<u32, Status> {
+        if cmd.len() < HEADER || cmd.len() > MAX_CMD {
+            return Err(E_INVAL);
+        }
+        let answer_len = answer.as_ref().map_or(HEADER, |a| a.len()).clamp(HEADER, MAX_CMD);
+        let big_cmd = if cmd.len() > PAGE { Some(Dma::new(cmd.len()).ok_or(E_NOMEM)?) } else { None };
+        let big_answer = if answer_len > PAGE { Some(Dma::new(answer_len).ok_or(E_NOMEM)?) } else { None };
+        let mut answered = Answered::new();
+        let mut big = Some((big_cmd, big_answer));
+        let start = justdrv::time_ms();
+        // A free slot, the command in it, the device told.
+        let index = loop {
+            let mut r = self.ring.lock();
+            r.reap(&mut answered);
+            if let Some(i) = r.slots.iter().position(|s| matches!(s.state, Use::Free)) {
+                let (bc, ba) = big.take().unwrap_or((None, None));
+                let slot = &mut r.slots[i];
+                slot.big_cmd = bc;
+                slot.big_answer = ba;
+                let page = slot.big_cmd.as_ref().unwrap_or(&slot.cmd);
+                page.as_mut_slice()[..cmd.len()].copy_from_slice(cmd);
+                let ans = slot.answer_page();
+                ans.as_mut_slice()[..HEADER].fill(0);
+                let (cp, ap) = (page.phys(), ans.phys());
+                slot.state = match then {
+                    Some((done, cookie)) => Use::Callback(done, cookie),
+                    None => Use::Waited,
+                };
+                let d = i as u16 * 2;
+                r.q.desc(d, cp, cmd.len() as u32, DESC_NEXT, d + 1);
+                r.q.desc(d + 1, ap, answer_len as u32, DESC_WRITE, 0);
+                r.q.publish(d);
+                self.vio.notify(&r.q);
+                break i;
+            }
+            drop(r);
+            call_back(core::mem::take(&mut answered));
+            if justdrv::time_ms().saturating_sub(start) > WAIT_MS {
+                return Err(E_BUSY);
+            }
+            justdrv::yield_now();
+        };
+        if then.is_some() {
+            self.callbacks.fetch_add(1, Ordering::AcqRel);
+            self.reaper.signal();
+            call_back(answered);
+            return Ok(0);
+        }
+        call_back(core::mem::take(&mut answered));
+        // Wait for the answer.
+        loop {
+            let mut r = self.ring.lock();
+            r.reap(&mut answered);
+            let slot = &mut r.slots[index];
+            if let Use::Answered(kind) = slot.state {
+                if let Some(out) = answer {
+                    let n = out.len().min(answer_len);
+                    out[..n].copy_from_slice(&slot.answer_page().as_slice()[..n]);
+                }
+                slot.state = Use::Free;
+                slot.big_cmd = None;
+                slot.big_answer = None;
+                drop(r);
+                call_back(answered);
+                return Ok(kind);
+            }
+            if justdrv::time_ms().saturating_sub(start) > WAIT_MS {
+                slot.state = Use::Abandoned;
+                drop(r);
+                call_back(answered);
+                return Ok(0);
+            }
+            drop(r);
+            call_back(core::mem::take(&mut answered));
+            justdrv::yield_now();
+        }
+    }
+
+    /// A display command built by `build` (after its header); returns the
+    /// answer's type, the answer in `answer`.
+    fn command(&self, kind: u32, answer: Option<&mut [u8]>, build: impl FnOnce(&mut Cmd<'_>)) -> u32 {
+        let mut buf = [0u8; 256];
+        let mut c = Cmd { buf: &mut buf, len: 0 };
+        c.u32(kind).u32(0).u64(0).u32(0).u32(0);
+        build(&mut c);
+        let len = c.len;
+        self.exec(&buf[..len], answer, None).unwrap_or(0)
+    }
+
+    fn ok(&self, kind: u32, build: impl FnOnce(&mut Cmd<'_>)) -> bool {
+        self.command(kind, None, build) == RESP_OK_NODATA
+    }
+
     /// Shows `screen` on its monitors: a resource of its size on the host,
     /// backed by its memory, and each head's rectangle of it on that head's
     /// output. Outputs without a head go dark.
-    fn show(&self, q: &mut Queue, page: &Dma, screen: &Screen) -> bool {
+    fn show(&self, screen: &Screen) -> bool {
         let Some(memory) = &screen.memory else { return false };
         let (id, w, h) = (screen.resource, screen.width, screen.height);
-        let made = self.ok(q, page, RESOURCE_CREATE_2D, |c| {
+        let made = self.ok(RESOURCE_CREATE_2D, |c| {
             c.u32(id).u32(FORMAT_B8G8R8X8).u32(w).u32(h);
-        }) && self.ok(q, page, RESOURCE_ATTACH_BACKING, |c| {
+        }) && self.ok(RESOURCE_ATTACH_BACKING, |c| {
             c.u32(id).u32(1).u64(memory.phys()).u32(memory.len() as u32).u32(0);
         });
         if !made {
@@ -123,7 +338,7 @@ impl Gpu {
                 Some(h) => ([h.x, h.y, h.width, h.height], id),
                 None => ([0; 4], 0),
             };
-            let ok = self.ok(q, page, SET_SCANOUT, |c| {
+            let ok = self.ok(SET_SCANOUT, |c| {
                 c.u32(r[0]).u32(r[1]).u32(r[2]).u32(r[3]).u32(output).u32(res);
             });
             shown &= ok || res == 0;
@@ -134,20 +349,20 @@ impl Gpu {
     /// The outputs as the host sees them: for each, its preferred size and
     /// whether a monitor (a window of the host's) shows it.
     fn outputs(&self) -> Vec<DisplayOutput> {
-        let mut st = self.state.lock();
-        let (q, page, _) = &mut *st;
         let n = (self.scanouts as usize).min(MAX_OUTPUTS);
-        if self.command(q, page, GET_DISPLAY_INFO, |_| {}) != RESP_OK_DISPLAY_INFO {
+        let mut page = [0u8; HEADER + MAX_OUTPUTS * 24];
+        if self.command(GET_DISPLAY_INFO, Some(&mut page), |_| {}) != RESP_OK_DISPLAY_INFO {
             return alloc::vec![DisplayOutput::default(); n];
         }
         // Each output: a rectangle (x, y, width, height), enabled, flags.
         (0..n)
             .map(|i| {
-                let at = 2048 + HEADER + i * 24;
-                let enabled = page.read::<u32>(at + 16) != 0;
+                let at = HEADER + i * 24;
+                let word = |o: usize| u32::from_le_bytes([page[at + o], page[at + o + 1], page[at + o + 2], page[at + o + 3]]);
+                let enabled = word(16) != 0;
                 DisplayOutput {
-                    width: page.read::<u32>(at + 8),
-                    height: page.read::<u32>(at + 12),
+                    width: word(8),
+                    height: word(12),
                     flags: if enabled { OUTPUT_CONNECTED } else { 0 },
                     _pad: 0,
                 }
@@ -172,16 +387,15 @@ impl Gpu {
             return E_INVAL;
         }
         let Some(memory) = Dma::new(w as usize * h as usize * 4) else { return E_NOMEM };
-        let mut st = self.state.lock();
-        let (q, page, screen) = &mut *st;
+        let mut screen = self.screen.lock();
         let (phys, virt) = (memory.phys(), memory.as_ptr() as u64);
         let new = Screen { resource: screen.resource + 1, width: w, height: h, memory: Some(memory), heads };
-        if !self.show(q, page, &new) {
+        if !self.show(&new) {
             return E_IO;
         }
         if screen.resource != 0 {
             let old = screen.resource;
-            self.ok(q, page, RESOURCE_UNREF, |c| {
+            self.ok(RESOURCE_UNREF, |c| {
                 c.u32(old).u32(0);
             });
         }
@@ -195,8 +409,19 @@ impl Gpu {
 unsafe extern "C" fn suspend(ctx: *mut c_void) -> Status {
     // SAFETY: ctx is the leaked Gpu.
     let g = unsafe { &*(ctx as *const Gpu) };
-    let _st = g.state.lock();
+    let _screen = g.screen.lock();
+    let mut r = g.ring.lock();
+    // What is under way gets a moment to end; the rest is dropped.
+    let mut answered = Answered::new();
+    let start = justdrv::time_ms();
+    while r.slots.iter().any(|s| !matches!(s.state, Use::Free)) && justdrv::time_ms().saturating_sub(start) < 500 {
+        r.reap(&mut answered);
+        justdrv::yield_now();
+    }
     g.vio.reset();
+    r.drop_all(&mut answered);
+    drop(r);
+    call_back(answered);
     OK
 }
 
@@ -205,23 +430,29 @@ unsafe extern "C" fn suspend(ctx: *mut c_void) -> Status {
 unsafe extern "C" fn resume(ctx: *mut c_void) -> Status {
     // SAFETY: ctx is the leaked Gpu.
     let g = unsafe { &*(ctx as *const Gpu) };
-    let mut st = g.state.lock();
-    let (q, page, screen) = &mut *st;
-    if !g.vio.restore(g.features, &mut [&mut *q]) {
-        return E_IO;
+    let screen = g.screen.lock();
+    {
+        let mut r = g.ring.lock();
+        let mut answered = Answered::new();
+        r.drop_all(&mut answered);
+        if !g.vio.restore(g.features, &mut [&mut r.q]) {
+            return E_IO;
+        }
+        r.q.quiet();
+        g.vio.ready();
+        drop(r);
+        call_back(answered);
     }
-    q.quiet();
-    g.vio.ready();
     if screen.memory.is_none() {
         return OK;
     }
-    if !g.show(q, page, screen) {
+    if !g.show(&screen) {
         return E_IO;
     }
     let (id, w, h) = (screen.resource, screen.width, screen.height);
-    let whole = g.ok(q, page, TRANSFER_TO_HOST_2D, |c| {
+    let whole = g.ok(TRANSFER_TO_HOST_2D, |c| {
         c.u32(0).u32(0).u32(w).u32(h).u64(0).u32(id).u32(0);
-    }) && g.ok(q, page, RESOURCE_FLUSH, |c| {
+    }) && g.ok(RESOURCE_FLUSH, |c| {
         c.u32(0).u32(0).u32(w).u32(h).u32(id).u32(0);
     });
     if whole {
@@ -248,32 +479,6 @@ impl Cmd<'_> {
         self.buf[self.len..self.len + 8].copy_from_slice(&v.to_le_bytes());
         self.len += 8;
         self
-    }
-}
-
-impl Gpu {
-    /// Sends a command built by `build` (after its header) and waits for
-    /// the answer. Returns the answer's type; the answer stays in the page
-    /// at offset 2048.
-    fn command(&self, q: &mut Queue, page: &Dma, kind: u32, build: impl FnOnce(&mut Cmd<'_>)) -> u32 {
-        let buf = page.as_mut_slice();
-        buf[..4096].fill(0);
-        let mut c = Cmd { buf: &mut buf[..2048], len: 0 };
-        c.u32(kind).u32(0).u64(0).u32(0).u32(0);
-        build(&mut c);
-        let len = c.len;
-        q.desc(0, page.phys(), len as u32, DESC_NEXT, 1);
-        q.desc(1, page.phys() + 2048, 2048, DESC_WRITE, 0);
-        q.publish(0);
-        self.vio.notify(q);
-        if !justdrv::wait_until(1000, || q.take_used().is_some()) {
-            return 0;
-        }
-        page.read::<u32>(2048)
-    }
-
-    fn ok(&self, q: &mut Queue, page: &Dma, kind: u32, build: impl FnOnce(&mut Cmd<'_>)) -> bool {
-        self.command(q, page, kind, build) == RESP_OK_NODATA
     }
 }
 
@@ -345,19 +550,64 @@ unsafe extern "C" fn watch(ctx: *mut c_void) {
 unsafe extern "C" fn flush(ctx: *mut c_void, x: u32, y: u32, w: u32, h: u32) {
     // SAFETY: ctx is the leaked Gpu.
     let g = unsafe { &*(ctx as *const Gpu) };
-    let mut st = g.state.lock();
-    let (q, page, screen) = &mut *st;
+    let screen = g.screen.lock();
     if screen.memory.is_none() || x >= screen.width || y >= screen.height {
         return;
     }
     let (w, h) = (w.min(screen.width - x), h.min(screen.height - y));
     let (id, pitch) = (screen.resource, screen.width as u64 * 4);
-    g.ok(q, page, TRANSFER_TO_HOST_2D, |c| {
+    g.ok(TRANSFER_TO_HOST_2D, |c| {
         c.u32(x).u32(y).u32(w).u32(h).u64(y as u64 * pitch + x as u64 * 4).u32(id).u32(0);
     });
-    g.ok(q, page, RESOURCE_FLUSH, |c| {
+    g.ok(RESOURCE_FLUSH, |c| {
         c.u32(x).u32(y).u32(w).u32(h).u32(id).u32(0);
     });
+}
+
+/// Takes the answers of commands sent with a callback, polling while any
+/// is out (the device's interrupt line stays down).
+unsafe extern "C" fn reap(ctx: *mut c_void) {
+    // SAFETY: ctx is the leaked Gpu.
+    let g = unsafe { &*(ctx as *const Gpu) };
+    loop {
+        if g.callbacks.load(Ordering::Acquire) == 0 {
+            g.reaper.wait(1000);
+            continue;
+        }
+        let mut answered = Answered::new();
+        g.ring.lock().reap(&mut answered);
+        g.callbacks.fetch_sub(answered.len(), Ordering::AcqRel);
+        call_back(answered);
+        justdrv::sleep_ms(1);
+    }
+}
+
+/// The kernel's 3D commands (`GpuDesc::submit`).
+unsafe extern "C" fn submit(
+    ctx: *mut c_void,
+    cmd: *const u8,
+    len: usize,
+    answer: *mut u8,
+    answer_len: usize,
+    done: Option<GpuDone>,
+    cookie: *mut c_void,
+) -> Status {
+    if cmd.is_null() || !(HEADER..=MAX_CMD).contains(&len) || answer_len > MAX_CMD {
+        return E_INVAL;
+    }
+    // SAFETY: ctx is the leaked Gpu; the kernel passes `len` bytes at cmd
+    // and room for `answer_len` at answer.
+    let (g, cmd) = unsafe { (&*(ctx as *const Gpu), core::slice::from_raw_parts(cmd, len)) };
+    let out = if done.is_none() && !answer.is_null() && answer_len > 0 {
+        // SAFETY: as above.
+        Some(unsafe { core::slice::from_raw_parts_mut(answer, answer_len) })
+    } else {
+        None
+    };
+    match g.exec(cmd, out, done.map(|d| (d, cookie))) {
+        Ok(kind) => kind as Status,
+        Err(e) => e,
+    }
 }
 
 fn probe(dev: &DeviceInfo) -> Status {
@@ -365,13 +615,22 @@ fn probe(dev: &DeviceInfo) -> Status {
         justdrv::warn!("no usable virtio registers");
         return E_NODEV;
     };
-    let Some(features) = vio.negotiate(0) else {
+    let Some(features) = vio.negotiate(F_VIRGL | F_RESOURCE_BLOB | F_CONTEXT_INIT | F_BLOB_ALIGNMENT) else {
         return E_IO;
     };
-    let (Some(q), Some(page)) = (vio.queue(0, 16), Dma::new(4096)) else {
+    let Some(q) = vio.queue(0, QUEUE) else {
         vio.set_status(justvirtio::STATUS_FAILED);
         return E_IO;
     };
+    let mut slots = Vec::new();
+    for _ in 0..q.size / 2 {
+        let (Some(cmd), Some(answer)) = (Dma::new(PAGE), Dma::new(PAGE)) else { break };
+        slots.push(Slot { cmd, answer, big_cmd: None, big_answer: None, state: Use::Free });
+    }
+    if slots.is_empty() {
+        vio.set_status(justvirtio::STATUS_FAILED);
+        return E_NOMEM;
+    }
     q.quiet();
     // Commands are polled and a thread watches the monitors: the device's
     // interrupt line stays down. A monitor attached or taken away (or a
@@ -383,7 +642,10 @@ fn probe(dev: &DeviceInfo) -> Status {
     let scanouts = vio.config32(CONFIG_SCANOUTS).clamp(1, MAX_OUTPUTS as u32);
     let mut g = Gpu {
         vio,
-        state: Mutex::new((q, page, Screen { resource: 0, width: 0, height: 0, memory: None, heads: Vec::new() })),
+        ring: Mutex::new(Ring { q, slots }),
+        screen: Mutex::new(Screen { resource: 0, width: 0, height: 0, memory: None, heads: Vec::new() }),
+        callbacks: AtomicUsize::new(0),
+        reaper: Event::new(),
         preferred: (0, 0),
         features,
         scanouts,
@@ -413,5 +675,29 @@ fn probe(dev: &DeviceInfo) -> Status {
         justdrv::spawn("virtiogpu-watch", watch, ctx);
     }
     justdrv::power_hooks(dev.id, ctx, Some(suspend), resume);
+    if g.features & F_VIRGL != 0 {
+        three_d(dev, g, ctx);
+    }
     OK
+}
+
+/// Offers the device's 3D to programs: the kernel's render node.
+fn three_d(dev: &DeviceInfo, g: &'static Gpu, ctx: *mut c_void) {
+    let capsets = g.vio.config32(CONFIG_CAPSETS);
+    let blob_alignment = if g.features & F_BLOB_ALIGNMENT != 0 { g.vio.config32(CONFIG_BLOB_ALIGNMENT) } else { 0 };
+    let (shm_phys, shm_size) = if g.features & F_RESOURCE_BLOB != 0 { g.vio.shared_memory(dev, SHM_HOST_VISIBLE).unwrap_or((0, 0)) } else { (0, 0) };
+    justdrv::info!(
+        "3D: {capsets} capsets, blob {}, contexts {}, host memory {} MiB",
+        g.features & F_RESOURCE_BLOB != 0,
+        g.features & F_CONTEXT_INIT != 0,
+        shm_size >> 20
+    );
+    if justdrv::spawn("virtiogpu-reap", reap, ctx) < 0 {
+        return;
+    }
+    let desc: &'static GpuDesc = Box::leak(Box::new(GpuDesc { ctx, features: g.features, capsets, blob_alignment, shm_phys, shm_size, submit }));
+    let n = justdrv::gpu_register(dev.id, desc);
+    if n < 0 {
+        justdrv::warn!("3D not offered: {n}");
+    }
 }

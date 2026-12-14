@@ -64,6 +64,7 @@ const CFG_COMMON: u8 = 1;
 const CFG_NOTIFY: u8 = 2;
 const CFG_ISR: u8 = 3;
 const CFG_DEVICE: u8 = 4;
+const CFG_SHARED_MEMORY: u8 = 8;
 
 enum Regs {
     Legacy { io: u16 },
@@ -113,6 +114,27 @@ impl Virtio {
             _ => return None,
         };
         Some(Virtio { regs, pci, queues: AtomicU16::new(0), msix: AtomicBool::new(false) })
+    }
+
+    /// Shared memory region `id` of a modern device (a window of the
+    /// host's memory in one of its BARs): its physical address and size.
+    pub fn shared_memory(&self, dev: &DeviceInfo, id: u8) -> Option<(u64, u64)> {
+        let mut at = 0;
+        while let Some(cap) = self.pci.find_capability(CAP_VENDOR, at) {
+            at = cap;
+            if self.pci.read8(cap + 3) != CFG_SHARED_MEMORY || self.pci.read8(cap + 5) != id {
+                continue;
+            }
+            let bar = self.pci.read8(cap + 4) as usize;
+            let offset = self.pci.read32(cap + 8) as u64 | (self.pci.read32(cap + 16) as u64) << 32;
+            let length = self.pci.read32(cap + 12) as u64 | (self.pci.read32(cap + 20) as u64) << 32;
+            let res = dev.resources.get(bar).filter(|r| r.kind == RES_MEMORY && r.base != 0)?;
+            if length == 0 || offset.checked_add(length)? > res.size {
+                return None;
+            }
+            return Some((res.base + offset, length));
+        }
+        None
     }
 
     pub fn is_modern(&self) -> bool {

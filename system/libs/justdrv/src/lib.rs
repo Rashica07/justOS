@@ -842,6 +842,13 @@ pub fn capture_register(device: u32, desc: &'static CaptureDesc) -> Status {
     unsafe { (api().capture_register)(device, desc) }
 }
 
+/// Registers a GPU for programs' graphics commands; returns its number or
+/// an error.
+pub fn gpu_register(device: u32, desc: &'static GpuDesc) -> Status {
+    // SAFETY: kernel call with a valid descriptor.
+    unsafe { (api().gpu_register)(device, desc) }
+}
+
 /// Registers a camera; returns its number or an error.
 pub fn camera_register(device: u32, desc: &'static CameraDesc) -> Status {
     // SAFETY: kernel call with a valid descriptor.

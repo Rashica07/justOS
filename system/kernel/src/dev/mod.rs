@@ -13,6 +13,7 @@ pub mod audio;
 pub mod capture;
 pub mod block;
 pub mod camera;
+pub mod gpu;
 pub mod display;
 pub mod input;
 pub mod irq;

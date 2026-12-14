@@ -1,8 +1,10 @@
 # virtio GPU: the paravirtual display of QEMU/KVM (-vga virtio) and other
-# hypervisors. 2D only: justOS draws everything itself. Several outputs
-# (max_outputs) are several monitors, side by side or mirrored.
+# hypervisors. justOS draws the desktop itself (2D); with virgl on the
+# host (QEMU's virtio-gpu-gl, venus=on) programs get 3D: OpenGL and Vulkan
+# through Mesa (virgl, Venus). Several outputs (max_outputs) are several
+# monitors, side by side or mirrored.
 name        = virtiogpu
-version     = 1.2.0
+version     = 1.3.0
 class       = display
 description = virtio GPU display
 author      = justOS

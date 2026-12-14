@@ -61,6 +61,8 @@ pub enum Backing {
     Shm(Arc<Shm>, bool),
     /// A file mapped MAP_SHARED: its frames, the same for every mapping.
     SharedFile(Arc<SharedFile>),
+    /// A GPU buffer: the host's memory, where the device shows it.
+    Device(Arc<super::drm::Bo>),
 }
 
 /// A reserved area.
@@ -606,6 +608,18 @@ pub fn sys_mmap(addr: u64, len: u64, prot: u32, flags: u32, fd: i32, off: u64) -
                 }
                 return at;
             }
+            super::fd::Kind::Drm(f) => {
+                return match super::drm::mmap_target(f, off, len) {
+                    Ok((bo, inner)) => map(addr, len, prot, flags, Backing::Device(bo), inner),
+                    Err(e) => e,
+                };
+            }
+            super::fd::Kind::DmaBuf(bo) => {
+                return match super::drm::mmap_dmabuf(bo, off, len) {
+                    Ok(inner) => map(addr, len, prot, flags, Backing::Device(bo.clone()), inner),
+                    Err(e) => e,
+                };
+            }
             super::fd::Kind::Ashmem(a) => match a.map(len, prot) {
                 Ok(shm) if shared => Some(shm),
                 // A private mapping of a region is zeroes of its own.
@@ -863,6 +877,18 @@ fn fault_in(pid: u32, cr3: u64, addr: u64, write: bool) -> bool {
     })
     .flatten();
     let Some((start, vma)) = found else { return false };
+    if let Backing::Device(bo) = &vma.backing {
+        // The device's memory: mapped as it is, never copied.
+        if let Some(e) = paging::entry_in(cr3, page) {
+            return e & paging::PRESENT != 0 && (!write || e & paging::WRITE != 0) && paging::user_accessible(cr3, page);
+        }
+        if write && vma.prot & PROT_WRITE == 0 {
+            return false;
+        }
+        let Some((phys, cache)) = bo.page(vma.off + (page - start)) else { return false };
+        let w = if vma.prot & PROT_WRITE != 0 { paging::WRITE } else { 0 };
+        return paging::map_vacant_in(cr3, page, phys, paging::USER | paging::SHARED | w | cache).is_some();
+    }
     if let Some(e) = paging::entry_in(cr3, page) {
         if let (Backing::SharedFile(_), true) = (&vma.backing, write && e & paging::WRITE == 0 && vma.prot & PROT_WRITE != 0) {
             // Mapped before mprotect let it write: the same frame, writable.
@@ -896,6 +922,7 @@ fn fault_in(pid: u32, cr3: u64, addr: u64, write: bool) -> bool {
             Some(f) => (Some((f, 0)), None),
             None => return false,
         },
+        Backing::Device(_) => return false,
     };
     if let Some((f, write)) = shared {
         return paging::map_vacant_in(cr3, page, f, paging::USER | paging::SHARED | write).is_some();

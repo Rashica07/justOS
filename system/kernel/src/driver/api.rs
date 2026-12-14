@@ -254,6 +254,13 @@ unsafe extern "C" fn api_camera_frame(camera: u32, format: u32, width: u32, heig
     let _ = dev::camera::raw_frame(camera, format, width, height, data);
 }
 
+unsafe extern "C" fn api_gpu_register(device: u32, desc: *const GpuDesc) -> Status {
+    if desc.is_null() {
+        return E_INVAL;
+    }
+    dev::gpu::register(device, desc)
+}
+
 unsafe extern "C" fn api_display_register(device: u32, desc: *const DisplayDesc) -> Status {
     if desc.is_null() {
         return E_INVAL;
@@ -407,4 +414,5 @@ pub static KERNEL_API: KernelApi = KernelApi {
     i2c_bus: api_i2c_bus,
     camera_register: api_camera_register,
     camera_frame: api_camera_frame,
+    gpu_register: api_gpu_register,
 };

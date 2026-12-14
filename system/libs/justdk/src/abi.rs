@@ -655,7 +655,59 @@ pub struct KernelApi {
     /// pictures a program looks at. Safe from any thread and from a USB
     /// controller's callbacks (not from interrupt handlers).
     pub camera_frame: unsafe extern "C" fn(camera: u32, format: u32, width: u32, height: u32, data: *const u8, len: usize),
+    // 3D graphics
+    /// Registers a GPU that runs programs' graphics commands (see
+    /// [`GpuDesc`]); returns its number. Programs reach it as a Linux
+    /// render node (/dev/dri/renderD128 and on).
+    pub gpu_register: unsafe extern "C" fn(device: u32, desc: *const GpuDesc) -> Status,
 }
+
+// ----------------------------------------------------------------------------
+// 3D graphics
+
+/// Called once a command sent with [`GpuSubmit`] is done (for a fenced
+/// command: once the work it fences is), with the type of the device's
+/// answer. From the driver's own thread, never from an interrupt handler.
+pub type GpuDone = unsafe extern "C" fn(cookie: *mut c_void, answer: u32);
+
+/// Sends a command to the GPU: `len` bytes at `cmd`, a virtio-gpu control
+/// command with its header. Without `done` it waits: the answer (header
+/// included) goes into `answer`, `answer_len` bytes at most, and the call
+/// returns the answer's type. With `done` it returns [`OK`] at once and
+/// calls `done(cookie, type)` later; `answer` is not used then.
+pub type GpuSubmit = unsafe extern "C" fn(
+    ctx: *mut c_void,
+    cmd: *const u8,
+    len: usize,
+    answer: *mut u8,
+    answer_len: usize,
+    done: Option<GpuDone>,
+    cookie: *mut c_void,
+) -> Status;
+
+/// A GPU that runs graphics commands for programs: virtio-gpu with 3D
+/// (virgl and Venus contexts). The kernel builds the commands (the Linux
+/// virtio_gpu DRM interface programs use); the driver carries them.
+#[repr(C)]
+pub struct GpuDesc {
+    pub ctx: *mut c_void,
+    /// The virtio-gpu features agreed on (bit 0 3D, 3 blob resources, 4
+    /// context types).
+    pub features: u64,
+    /// How many capability sets the device has.
+    pub capsets: u32,
+    /// The alignment blob resources need (0: a page).
+    pub blob_alignment: u32,
+    /// The memory the host shows blob resources in (the host-visible
+    /// shared memory region): its physical address and size, 0 if none.
+    pub shm_phys: u64,
+    pub shm_size: u64,
+    pub submit: GpuSubmit,
+}
+
+// SAFETY: the context belongs to the driver, whose submit is thread-safe.
+unsafe impl Send for GpuDesc {}
+unsafe impl Sync for GpuDesc {}
 
 // ----------------------------------------------------------------------------
 // Cameras
