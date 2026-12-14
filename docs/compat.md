@@ -779,7 +779,7 @@ configurazione dell'account, Krita la pagina iniziale, Everything la sua
 finestra, e `node.exe` esegue uno script (`scripts/gui/winapps33.steps`). Java
 (l'MSI di Temurin 21) dice la sua versione; avvisava che la chiamata
 `GetProcessGroupAffinity` non c'era (`kernelbase-process-group-affinity.patch`,
-`scripts/gui/winapps36.steps`).
+`scripts/gui/winapps37.steps`, senza più l'avviso).
 OBS Studio si avvia e mostra il suo avviso che sotto Wine alcune funzioni
 sono limitate. L'installatore di Brave senza opzioni arriva a
 "Installazione completata" e mette il browser in `C:\Program
