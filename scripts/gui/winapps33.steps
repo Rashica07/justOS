@@ -28,7 +28,7 @@ serial ./wine64 cmd /v:on /c "start /wait Z:\home\obs.exe /S & echo !M!-obs=!err
 until 900 inst-obs=
 serial ./wine64 cmd /v:on /c "start /wait Z:\home\krita.exe /S & echo !M!-krita=!errorlevel!"
 until 900 inst-krita=
-serial ./wine64 cmd /v:on /c "start /wait Z:\home\brave.exe --system-level --do-not-launch-chrome & echo !M!-brave=!errorlevel!"
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\brave.exe & echo !M!-brave=!errorlevel!" &
 until 900 inst-brave=
 serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\temurin.msi /qn & echo !M!-temurin=!errorlevel!"
 until 900 inst-temurin=
@@ -66,7 +66,7 @@ serial ./wine64 taskkill /f /im krita.exe
 wait 15
 wait 150
 wait 15
-serial ./wine64 cmd /c "for /r "C:\Program Files\BraveSoftware" %f in (brave.exe) do if exist "%f" start "" "%f" --no-first-run about:version"
+serial ./wine64 cmd /c "for /r "C:\users\root\AppData\Local\BraveSoftware" %f in (brave.exe) do if exist "%f" start "" "%f" --no-first-run about:version"
 wait 150
 shot brave
 serial ./wine64 taskkill /f /t /im brave.exe
