@@ -768,7 +768,9 @@ chiudere Word (`scripts/gui/office13.steps`). Con l'attivazione per computer
 condivisi (`HKLM\SOFTWARE\Microsoft\Office\ClickToRun\Configuration`,
 `SharedComputerLicensing=1`), che usa l'account invece di SPP, Word apre
 "Documento1" e la finestra "Accedi per configurare Office"
-(`scripts/gui/office16.steps`); senza accesso si chiude. Resta da provare
+(`scripts/gui/office16.steps`); senza accesso si chiude. PowerPoint fa lo
+stesso: apre la sua Home con "Presentazione vuota" e i modelli, poi la
+richiesta di accesso (`scripts/gui/office18.steps`). Resta da provare
 l'accesso con un account Microsoft 365 aziendale; i piani personali non
 hanno questa modalità.
 
