@@ -1,0 +1,35 @@
+# Windows programs on the host's GPU through venus: d3dtest's triangle with
+# Vulkan (winevulkan), Direct3D 12 (Wine's vkd3d) and Direct3D 11 and 9
+# through DXVK (its DLLs next to the program, WINEDLLOVERRIDES).
+#
+# gpu: venus
+# download d3dtest.exe cc:scripts/compat/d3dtest.c
+# download dxvk.tar.gz gh:doitsujin/dxvk:dxvk-[0-9.]+\.tar\.gz
+serial cd sys:/usr/bin
+serial ./sh -c "cd /home && tar xzf dxvk.tar.gz && mkdir -p dx && cp dxvk-*/x64/*.dll dx/ && cp d3dtest.exe dx/ && ls dx"
+wait 10
+serial cd sys:/usr/lib/wine
+serial export WINEDEBUG=err+all,fixme-all
+serial ./wine64 Z:\home\d3dtest.exe vulkan 25 &
+wait 40
+shot win-vulkan
+wait 10
+serial ./wine64 Z:\home\d3dtest.exe d3d12 25 &
+wait 40
+shot win-d3d12
+wait 10
+serial export WINEDLLOVERRIDES=d3d11,d3d9,dxgi,d3d10core=n,b
+serial export DXVK_LOG_LEVEL=info
+serial ./wine64 Z:\home\dx\d3dtest.exe d3d11 25 &
+wait 40
+shot dxvk-d3d11
+wait 10
+serial ./wine64 Z:\home\dx\d3dtest.exe d3d9 25 &
+wait 40
+shot dxvk-d3d9
+wait 10
+serial cd sys:/usr/bin
+serial ./sh -c "ls /home/dx; cat /home/dx/*.log 2>/dev/null | head -n 60"
+wait 10
+serial shutdown
+wait 20

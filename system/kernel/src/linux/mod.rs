@@ -673,6 +673,9 @@ fn default_env(own: &[String]) -> Vec<String> {
         // llvmpipe's texture reads then fault far outside the texture
         // (Excel stopped on its splash). On a real processor it keeps all.
         .chain(crate::arch::cpu::emulated().then(|| String::from("GALLIUM_OVERRIDE_CPU_CAPS=sse4.1")))
+        // Vulkan on a GPU (venus, through virtio-gpu) shows its frames
+        // through shared memory (wl_shm): the compositor takes no dma-buf.
+        .chain(crate::dev::gpu::get().is_some().then(|| String::from("MESA_VK_WSI_DEBUG=sw")))
         // GTK and GLib: settings in a file (there is no dconf service), so
         // that justOS's defaults in /etc/glib-2.0/settings/defaults apply
         // (the file chooser opens in the program's folder, not on an empty
