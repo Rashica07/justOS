@@ -801,6 +801,16 @@ KeePassXC la pagina per creare o aprire un database, ShareX il suo
 benvenuto. `python.exe` (3.13) importa `ssl` e `sqlite3`, `git.exe` dice
 la sua versione (`scripts/gui/winapps39.steps`, `scripts/gui/winapps40.steps`).
 
+**LibreOffice, VLC.** L'MSI di LibreOffice 25.2 si installa con `/qn`; al
+primo avvio LibreOffice si riavvia da solo alcune volte ("LibreOffice
+Update") e poi apre Writer con il dialogo "Lo sapevi?", sia con Skia
+predefinito sia con `SAL_SKIA=raster` (`scripts/gui/winapps41.steps`).
+L'installatore NSIS di VLC 3.0.21 non va salvato come `vlc.exe`: controlla
+se `vlc.exe` è in esecuzione, trova sé stesso e chiude senza copiare nulla.
+Salvato come `vlcsetup.exe` finisce con `/S` e VLC apre la finestra
+"Lettore multimediale VLC" (`scripts/gui/winapps44.steps`); anche lo zip
+funziona.
+
 **Spotify, Slack, Notion, Obsidian.** Ognuno si installa col suo
 installatore (Spotify con `/silent`, Slack con `-s`, Notion e Obsidian con
 `/S`) e apre la sua finestra: Spotify la pagina iniziale con l'accesso e il
