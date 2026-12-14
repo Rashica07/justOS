@@ -1,0 +1,19 @@
+# Vulkan drawing on the host's GPU (venus) shown in a window: vkcube on
+# Wayland, first with the presentation through shared memory (wl_shm,
+# MESA_VK_WSI_DEBUG=sw), then as it comes (dma-buf).
+#
+# gpu: venus
+serial cd sys:/usr/bin
+serial ./sh -c "MESA_VK_WSI_DEBUG=sw VN_DEBUG=init ./vkcube --wsi wayland --c 2000 > /home/c1.log 2>&1" &
+wait 30
+shot vkcube-sw
+wait 5
+serial ./sh -c "cat /home/c1.log | head -n 30"
+wait 40
+serial ./sh -c "./vkcube --wsi wayland --c 600 > /home/c2.log 2>&1" &
+wait 30
+shot vkcube
+serial ./sh -c "cat /home/c2.log | head -n 30"
+wait 10
+serial shutdown
+wait 20
