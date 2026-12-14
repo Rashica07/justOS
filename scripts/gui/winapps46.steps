@@ -1,0 +1,36 @@
+# HandBrake (WPF) with the .NET 10 desktop runtime it asks for, and Joplin
+# (Electron), which stops on switches it does not know: Wine gives it only
+# --disable-gpu (ntdll-chromium-nogpu.patch). Each opens in its window.
+# download dotnet10.exe https://aka.ms/dotnet/10.0/windowsdesktop-runtime-win-x64.exe
+# download handbrake.exe gh:HandBrake/HandBrake:HandBrake-[0-9.]+-x86_64-Win_GUI\.exe
+# download joplin.exe gh:laurent22/joplin:Joplin-Setup-[0-9.]+\.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 150
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\dotnet10.exe /install /quiet /norestart & echo !M!-dotnet10=!errorlevel!"
+until 1200 inst-dotnet10=
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\handbrake.exe /S & echo !M!-handbrake=!errorlevel!"
+until 900 inst-handbrake=
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\joplin.exe /S /allusers & echo !M!-joplin=!errorlevel!"
+until 900 inst-joplin=
+serial ./wine64 "C:\Program Files\HandBrake\HandBrake.exe" &
+wait 240
+shot handbrake
+serial ./wine64 taskkill /f /im HandBrake.exe
+wait 15
+serial ./wine64 cmd /c "if exist "C:\Program Files\Joplin\Joplin.exe" (start "" "C:\Program Files\Joplin\Joplin.exe") else (start "" "%LOCALAPPDATA%\Programs\Joplin\Joplin.exe")"
+wait 240
+shot joplin
+wait 60
+shot joplin2
+serial ./wine64 taskkill /f /t /im Joplin.exe
+wait 15
+serial shutdown
+wait 30

@@ -20,10 +20,12 @@ switches, which it passes on. Visual Studio Code keeps Chromium's files in
 a folder named after its build (c1c08d4bc3\v8_context_snapshot.bin): a
 folder of the program's own folder with the snapshot counts as well. A program started with --disable-gpu by hand
 still gets --in-process-gpu: without it its window stays black.
+Joplin stops on any switch it does not know ("Unknown flag:
+--disable-gpu-compositing") but --disable-gpu, so it gets only that.
 
 --- a/dlls/ntdll/loader.c
 +++ b/dlls/ntdll/loader.c
-@@ -4318,6 +4318,124 @@
+@@ -4318,6 +4318,137 @@
  #endif
  }
  
@@ -99,6 +101,11 @@ still gets --in-process-gpu: without it its window stays black.
 +static void chromium_no_gpu(void)
 +{
 +    static const WCHAR flag[] = L" --disable-gpu --disable-gpu-compositing --in-process-gpu";
++    /* Joplin stops on any switch it does not know but --disable-gpu */
++    static const WCHAR strict_flag[] = L" --disable-gpu";
++    static const WCHAR *strict[] = { L"Joplin.exe" };
++    const WCHAR *add = flag;
++    SIZE_T add_len = ARRAY_SIZE(flag);
 +    static const WCHAR *files[] = { L"v8_context_snapshot.bin", L"snapshot_blob.bin",
 +                                    L"chrome_proxy.exe", L"msedge_proxy.exe", L"libcef.dll" };
 +    RTL_USER_PROCESS_PARAMETERS *params = NtCurrentTeb()->Peb->ProcessParameters;
@@ -133,10 +140,18 @@ still gets --in-process-gpu: without it its window stays black.
 +    RtlFreeHeap( GetProcessHeap(), 0, path );
 +    if (!chromium) chromium = chromium_in_subfolder( image->Buffer, dir );
 +    if (!chromium) goto done;
++    for (i = 0; i < ARRAY_SIZE(strict); i++)
++    {
++        if (wcslen( strict[i] ) != image->Length / sizeof(WCHAR) - dir) continue;
++        if (wcsnicmp( slash + 1, strict[i], wcslen( strict[i] ) )) continue;
++        if (wcsstr( line, L"--disable-gpu" )) goto done;
++        add = strict_flag;
++        add_len = ARRAY_SIZE(strict_flag);
++    }
 +
-+    wcscpy( line + len, flag );
++    wcscpy( line + len, add );
 +    cmd->Buffer = line;
-+    cmd->Length = (len + ARRAY_SIZE(flag) - 1) * sizeof(WCHAR);
++    cmd->Length = (len + add_len - 1) * sizeof(WCHAR);
 +    cmd->MaximumLength = cmd->Length + sizeof(WCHAR);
 +    TRACE( "Chromium program, command line now %s\n", debugstr_w(line) );
 +    return;
@@ -148,7 +163,7 @@ still gets --in-process-gpu: without it its window stays black.
  /******************************************************************
   *		loader_init
   *
-@@ -4363,6 +4481,7 @@
+@@ -4363,6 +4494,7 @@
              InitializeListHead( &hash_table[i] );
  
          init_user_process_params();
