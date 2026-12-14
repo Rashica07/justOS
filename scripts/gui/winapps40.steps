@@ -1,0 +1,57 @@
+# Follow-up of winapps39.steps: what VLC's installer leaves (vlc.exe was
+# missing), LibreOffice's crash at start (once with Skia, with +seh, then
+# with SAL_DISABLESKIA=1), GIMP with more time for its first plug-in scan,
+# and ShareX with its installer's current name.
+# download vlc.exe https://download.videolan.org/pub/videolan/vlc/3.0.21/win64/vlc-3.0.21-win64.exe
+# download libreoffice.msi https://downloadarchive.documentfoundation.org/libreoffice/old/25.2.5.2/win/x86_64/LibreOffice_25.2.5.2_Win_x86-64.msi
+# download gimp.exe https://download.gimp.org/gimp/v3.0/windows/gimp-3.0.4-setup.exe
+# download sharex.exe gh:ShareX/ShareX:ShareX-[0-9.]+-setup-x64\.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 150
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\vlc.exe /S & echo !M!-vlc=!errorlevel!"
+until 900 inst-vlc=
+wait 120
+serial ./wine64 cmd /c dir /s /b "C:\Program Files\VideoLAN" | head -40
+wait 20
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\libreoffice.msi /qn & echo !M!-libreoffice=!errorlevel!"
+until 1500 inst-libreoffice=
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\gimp.exe /VERYSILENT /ALLUSERS /NORESTART /SUPPRESSMSGBOXES & echo !M!-gimp=!errorlevel!"
+until 1200 inst-gimp=
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\sharex.exe /VERYSILENT /NORESTART /SUPPRESSMSGBOXES /NORUN & echo !M!-sharex=!errorlevel!"
+until 900 inst-sharex=
+serial ./wine64 "C:\Program Files\VideoLAN\VLC\vlc.exe" --no-qt-privacy-ask &
+wait 120
+shot vlc
+serial ./wine64 taskkill /f /im vlc.exe
+wait 15
+serial WINEDEBUG=err+all,fixme-all,+seh ./wine64 "C:\Program Files\LibreOffice\program\soffice.exe" --writer 2>&1 | grep -v -i 'trace:seh:.*dispatch\|ntlm' | tail -60 &
+wait 180
+shot libreoffice
+serial ./wine64 taskkill /f /t /im soffice.exe /im soffice.bin
+wait 15
+serial export SAL_DISABLESKIA=1
+serial ./wine64 "C:\Program Files\LibreOffice\program\soffice.exe" --writer &
+wait 180
+shot libreoffice-noskia
+serial ./wine64 taskkill /f /t /im soffice.exe /im soffice.bin
+wait 15
+serial ./wine64 cmd /c "cd /d C:\Program Files\GIMP 3\bin && for %f in (gimp-3*.exe) do start %f"
+wait 600
+shot gimp
+wait 120
+shot gimp2
+serial ./wine64 taskkill /f /t /im gimp-3.exe /im gimp-3.0.exe
+wait 15
+serial ./wine64 "C:\Program Files\ShareX\ShareX.exe" &
+wait 120
+shot sharex
+serial ./wine64 taskkill /f /im ShareX.exe
+wait 15
