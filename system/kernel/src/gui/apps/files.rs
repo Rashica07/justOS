@@ -1295,6 +1295,22 @@ impl Files {
 }
 
 /// Lucide's symbol for a place in the sidebar, by its name.
+/// The colour of a place's badge in the sidebar.
+fn place_tint(name: &str) -> u32 {
+    use ui::tint::*;
+    match name {
+        "Home" => BLUE,
+        "Scrivania" => INDIGO,
+        "Scaricati" => GREEN,
+        "Immagini" => TEAL,
+        "Musica" => PINK,
+        "Video" => PURPLE,
+        "Cestino" | "Sistema" => GREY,
+        "Progetti" => ORANGE,
+        _ => BLUE,
+    }
+}
+
 fn place_symbol(name: &str) -> &'static str {
     match name {
         "Home" => "house",
@@ -1457,7 +1473,7 @@ impl App for Files {
         for (i, (name, _)) in PLACES.iter().enumerate() {
             let r = Self::place_rect(i, area);
             let radii = justkit::group_corners(i, PLACES.len(), open, 20, 6, false);
-            k.segment(c, r, radii, name, ui::symbol(place_symbol(name)), open == Some(i), self.hot == Some(Hot::Place(i)), false, false);
+            ui::nav_row(c, r, radii, place_symbol(name), place_tint(name), name, open == Some(i), self.hot == Some(Hot::Place(i)), 0);
             if self.drop_at == Some(Target::Place(i)) {
                 c.fill_round(r, PLACE_H / 2, DROP_FILL);
                 c.stroke_round(r, PLACE_H / 2, 2, DROP_EDGE);

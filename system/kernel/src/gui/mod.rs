@@ -48,6 +48,7 @@ mod thumbs;
 mod ui;
 pub mod window;
 pub mod wm;
+mod zoom;
 
 use crate::console::FbInfo;
 use crate::sync::IrqLock;
@@ -58,10 +59,46 @@ use gfx::{Canvas, Rect};
 pub struct Display {
     fb: FbInfo,
     pub scene: Canvas,
+    /// Screen pixels per unit, in thousandths: the scene's scale times
+    /// 1000, or less at an in-between size (1250 for 125%), when the scene
+    /// is shrunk onto the screen ([`zoom`]).
+    zoom: i32,
+    /// For an in-between size: the weights of each screen column and row.
+    cols: Vec<zoom::Tap>,
+    rows: Vec<zoom::Tap>,
 }
 
 /// Pixels per unit on the screen: 1, or 2 on a high-density screen.
 static SCALE: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new(1);
+/// Screen pixels per unit, in thousandths (1500 at 150%): [`Display::zoom`].
+static ZOOM: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new(1000);
+
+/// Screen pixels per unit, in thousandths: 1000 or 2000, or in between
+/// (1250, 1500, 1750) when the interface is drawn at two pixels per unit
+/// and shrunk onto the screen.
+pub fn zoom() -> i32 {
+    ZOOM.load(core::sync::atomic::Ordering::Relaxed)
+}
+
+/// Screen pixels (a tablet's or a touch screen's position) in units.
+pub fn pixels_to_units(px: i32) -> i32 {
+    (px as i64 * 1000 / zoom().max(1) as i64) as i32
+}
+
+/// The interface sizes the user can choose, in percent (0: automatic),
+/// for a screen of `w` x `h` pixels: those that leave it at least 800 x 600
+/// units.
+pub fn scale_choices(w: usize, h: usize) -> Vec<u32> {
+    let mut v = alloc::vec![0, 1];
+    v.extend(SIZES.iter().copied().filter(|&p| scale_for(w, h, p).1 == p as i32 * 10));
+    if scale_for(w, h, 2).0 == 2 {
+        v.push(2);
+    }
+    v
+}
+
+/// The in-between sizes, in percent.
+const SIZES: [u32; 3] = [125, 150, 175];
 
 /// The monitors (their outputs and where they are on the screen, in units,
 /// left to right) and which of them is the primary.
@@ -82,18 +119,17 @@ pub fn primary() -> usize {
     MONITORS.lock().1
 }
 
-/// Takes note of the monitors of the screen just set up at `scale`, and of
+/// Takes note of the monitors of the screen just set up at `zoom`, and of
 /// the primary the user chose (the first output's monitor, if none).
-fn note_monitors(scale: i32, chosen: Option<u32>) {
-    let list: Vec<(u32, Rect)> = crate::dev::display::monitors()
-        .iter()
-        .map(|m| (m.output, Rect::new(m.x / scale, m.y / scale, m.w / scale, m.h / scale)))
-        .collect();
+fn note_monitors(zoom: i32, chosen: Option<u32>) {
+    let u = |px: i32| (px as i64 * 1000 / zoom.max(1) as i64) as i32;
+    let mons = crate::dev::display::monitors();
+    let list: Vec<(u32, Rect)> = mons.iter().map(|m| (m.output, Rect::new(u(m.x), u(m.y), u(m.w), u(m.h)))).collect();
     let at = |o: u32| list.iter().position(|m| m.0 == o);
     let primary = chosen.and_then(at).or_else(|| at(0)).unwrap_or(0);
-    if let Some(&(_, r)) = list.get(primary) {
-        PRIMARY_X.store(r.x * scale, core::sync::atomic::Ordering::Relaxed);
-        PRIMARY_W.store(r.w * scale, core::sync::atomic::Ordering::Relaxed);
+    if let Some(m) = mons.get(primary) {
+        PRIMARY_X.store(m.x as i32, core::sync::atomic::Ordering::Relaxed);
+        PRIMARY_W.store(m.w as i32, core::sync::atomic::Ordering::Relaxed);
     }
     *MONITORS.lock() = (list, primary);
 }
@@ -109,16 +145,18 @@ pub fn scale() -> i32 {
     SCALE.load(core::sync::atomic::Ordering::Relaxed)
 }
 
-/// The scale for a screen of `w` x `h` pixels: what the user chose
-/// (`choice`, 0 for automatic), if the screen is big enough for it.
+/// The scale and the zoom ([`zoom`]) for a screen of `w` x `h` pixels:
+/// what the user chose (`choice`: 0 for automatic, 1 or 2, or a size in
+/// percent, 125, 150 or 175), if the screen is big enough for it.
 /// Automatic is 2 from 2560 x 1440 up (the interface then has the room of
 /// 1280 x 720).
-pub fn scale_for(w: usize, h: usize, choice: u32) -> i32 {
+pub fn scale_for(w: usize, h: usize, choice: u32) -> (i32, i32) {
     let fits = |s: usize| w.is_multiple_of(s) && h.is_multiple_of(s) && w / s >= 800 && h / s >= 600;
     match choice {
-        2 if fits(2) => 2,
-        0 if w >= 2560 && h >= 1440 && fits(2) => 2,
-        _ => 1,
+        2 if fits(2) => (2, 2000),
+        0 if w >= 2560 && h >= 1440 && fits(2) => (2, 2000),
+        p if SIZES.contains(&p) && w * 100 / p as usize >= 800 && h * 100 / p as usize >= 600 => (2, p as i32 * 10),
+        _ => (1, 1000),
     }
 }
 
@@ -137,9 +175,68 @@ impl Display {
         self.scene.scale()
     }
 
-    /// A back buffer for `fb` at `scale` pixels per unit.
-    fn scene_for(fb: &FbInfo, scale: i32) -> Canvas {
-        Canvas::new_at(fb.width as i32 / scale, fb.height as i32 / scale, 0xFF00_0000, scale)
+    /// A back buffer for `fb` at `scale` pixels per unit, `zoom` screen
+    /// pixels per unit (in thousandths).
+    fn scene_for(fb: &FbInfo, scale: i32, zoom: i32) -> Canvas {
+        let u = |px: usize| (px as i64 * 1000 / zoom.max(1) as i64) as i32;
+        Canvas::new_at(u(fb.width), u(fb.height), 0xFF00_0000, scale)
+    }
+
+    /// A display on `fb`, drawn at `scale` and `zoom`.
+    fn new(fb: FbInfo, scale: i32, zoom: i32) -> Display {
+        let mut d = Display { fb, scene: Canvas::new(0, 0, 0), zoom: 1000, cols: Vec::new(), rows: Vec::new() };
+        d.take(fb, scale, zoom);
+        d
+    }
+
+    /// Whether the scene is shrunk onto the screen (an in-between size).
+    fn shrunk(&self) -> bool {
+        self.zoom != self.scene.scale() * 1000
+    }
+
+    /// The screen pixels under `r` (in units), on the screen.
+    pub fn screen_rect(&self, r: Rect) -> Rect {
+        let z = self.zoom as i64;
+        let lo = |v: i32| (v as i64 * z / 1000) as i32;
+        let hi = |v: i32| ((v as i64 * z + 999) / 1000) as i32;
+        let (w, h) = (self.fb.width as i32, self.fb.height as i32);
+        let (x0, y0) = (lo(r.x).clamp(0, w), lo(r.y).clamp(0, h));
+        Rect::new(x0, y0, hi(r.right()).clamp(0, w) - x0, hi(r.bottom()).clamp(0, h) - y0)
+    }
+
+    /// The colours of screen row `y`, columns `x0..x1`, as the scene shows
+    /// them shrunk (an in-between size).
+    fn shrunk_row(&self, y: i32, x0: i32, x1: i32, out: &mut Vec<u32>) {
+        let (pw, ph) = (self.scene.pixel_width() as usize, self.scene.pixel_height() as usize);
+        zoom::row(&self.scene.px, pw, ph, &self.rows[y as usize], &self.cols, x0 as usize, x1 as usize, out);
+    }
+
+    /// Writes `src` to screen row `y` from column `x` (brightness and the
+    /// framebuffer's colour order applied).
+    fn write_row(&self, x: i32, y: i32, src: &[u32]) {
+        let level = if DARK.load(core::sync::atomic::Ordering::Acquire) { 0 } else { brightness() };
+        let dst = (self.fb.virt + y as u64 * self.fb.pitch as u64 + x as u64 * 4) as *mut u32;
+        if level < 100 {
+            // Software brightness: every channel scaled down.
+            let k = level * 256 / 100;
+            for (i, &p) in src.iter().enumerate() {
+                let (r, g, b) = ((p >> 16) & 0xFF, (p >> 8) & 0xFF, p & 0xFF);
+                let p = ((r * k) >> 8) << 16 | ((g * k) >> 8) << 8 | (b * k) >> 8;
+                let v = self.convert(p);
+                // SAFETY: the caller keeps row y, columns x..x + len, on
+                // the mapped framebuffer.
+                unsafe { dst.add(i).write_volatile(v) };
+            }
+        } else if self.fb.shift == (16, 8, 0) {
+            // SAFETY: as above.
+            unsafe { core::ptr::copy_nonoverlapping(src.as_ptr(), dst, src.len()) };
+        } else {
+            for (i, &p) in src.iter().enumerate() {
+                let v = self.convert(p);
+                // SAFETY: as above.
+                unsafe { dst.add(i).write_volatile(v) };
+            }
+        }
     }
 
     /// Copies a region of the back buffer to the screen (`r` in units).
@@ -148,35 +245,21 @@ impl Display {
         if r.is_empty() {
             return;
         }
+        if self.shrunk() {
+            let s = self.screen_rect(r);
+            let mut line = Vec::with_capacity(s.w as usize);
+            for y in s.y..s.bottom() {
+                self.shrunk_row(y, s.x, s.right(), &mut line);
+                self.write_row(s.x, y, &line);
+            }
+            crate::dev::display::flush(s.x, s.y, s.w, s.h);
+            return;
+        }
         let k = self.scene.scale();
         let r = Rect::new(r.x * k, r.y * k, r.w * k, r.h * k);
         let stride = self.scene.pixel_width();
-        let level = if DARK.load(core::sync::atomic::Ordering::Acquire) { 0 } else { brightness() };
-        let fast = self.fb.shift == (16, 8, 0) && level >= 100;
         for y in r.y..r.bottom() {
-            let src = &self.scene.px[(y * stride + r.x) as usize..(y * stride + r.right()) as usize];
-            let dst = (self.fb.virt + y as u64 * self.fb.pitch as u64 + r.x as u64 * 4) as *mut u32;
-            if level < 100 {
-                // Software brightness: every channel scaled down.
-                let k = level * 256 / 100;
-                for (i, &p) in src.iter().enumerate() {
-                    let (r, g, b) = ((p >> 16) & 0xFF, (p >> 8) & 0xFF, p & 0xFF);
-                    let p = ((r * k) >> 8) << 16 | ((g * k) >> 8) << 8 | (b * k) >> 8;
-                    let v = self.convert(p);
-                    // SAFETY: as below.
-                    unsafe { dst.add(i).write_volatile(v) };
-                }
-            } else if fast {
-                // SAFETY: row y, columns r.x..r.right() lie inside the mapped
-                // framebuffer (r is clipped to the screen).
-                unsafe { core::ptr::copy_nonoverlapping(src.as_ptr(), dst, src.len()) };
-            } else {
-                for (i, &p) in src.iter().enumerate() {
-                    let v = self.convert(p);
-                    // SAFETY: as above.
-                    unsafe { dst.add(i).write_volatile(v) };
-                }
-            }
+            self.write_row(r.x, y, &self.scene.px[(y * stride + r.x) as usize..(y * stride + r.right()) as usize]);
         }
         crate::dev::display::flush(r.x, r.y, r.w, r.h);
     }
@@ -186,8 +269,8 @@ impl Display {
     pub fn set_mode(&mut self, mode: justdk::DisplayMode) -> Result<(), &'static str> {
         let fb = crate::dev::display::set_mode(mode)?;
         let (w, h) = monitor_pixels(&fb);
-        let scale = scale_for(w, h, settings::get().scale);
-        self.adopt(fb, scale);
+        let (scale, zoom) = scale_for(w, h, settings::get().scale);
+        self.adopt(fb, scale, zoom);
         Ok(())
     }
 
@@ -195,25 +278,19 @@ impl Display {
     /// changed (the back buffer then starts black, like after a new mode).
     pub fn apply_scale(&mut self) -> bool {
         let (w, h) = monitor_pixels(&self.fb);
-        let scale = scale_for(w, h, settings::get().scale);
-        if scale == self.scene.scale() {
+        let (scale, zoom) = scale_for(w, h, settings::get().scale);
+        if scale == self.scene.scale() && zoom == self.zoom {
             return false;
         }
         let fb = self.fb;
-        self.adopt(fb, scale);
+        self.adopt(fb, scale, zoom);
         true
     }
 
-    /// Draws on `fb` at `scale` from now on.
-    fn adopt(&mut self, fb: FbInfo, scale: i32) {
-        if scale > 1 {
-            text::load_sharp();
-        }
-        self.fb = fb;
-        self.scene = Canvas::new(0, 0, 0);
-        self.scene = Display::scene_for(&fb, scale);
-        SCALE.store(scale, core::sync::atomic::Ordering::Relaxed);
-        note_monitors(scale, settings::get().primary);
+    /// Draws on `fb` at `scale` and `zoom` from now on.
+    fn adopt(&mut self, fb: FbInfo, scale: i32, zoom: i32) {
+        self.take(fb, scale, zoom);
+        note_monitors(zoom, settings::get().primary);
         let mut panic = Canvas::new_at(PANIC_W, PANIC_H, 0, scale);
         if let Some(p) = PANIC.lock().as_mut() {
             p.0 = fb;
@@ -221,12 +298,31 @@ impl Display {
         }
     }
 
+    /// The back buffer for `fb` at `scale` and `zoom` (the settings are
+    /// not read: they may not be readable yet).
+    fn take(&mut self, fb: FbInfo, scale: i32, zoom: i32) {
+        if scale > 1 {
+            text::load_sharp();
+        }
+        self.fb = fb;
+        self.scene = Canvas::new(0, 0, 0);
+        self.scene = Display::scene_for(&fb, scale, zoom);
+        self.zoom = zoom;
+        (self.cols, self.rows) = if self.shrunk() {
+            (zoom::taps(self.scene.pixel_width(), fb.width as i32), zoom::taps(self.scene.pixel_height(), fb.height as i32))
+        } else {
+            (Vec::new(), Vec::new())
+        };
+        SCALE.store(scale, core::sync::atomic::Ordering::Relaxed);
+        ZOOM.store(zoom, core::sync::atomic::Ordering::Relaxed);
+    }
+
     /// After sleep the display driver may have set the same mode again with
     /// another framebuffer (a virtio GPU's own memory instead of the VGA
     /// window the firmware used): draw there from now on.
     pub fn follow_framebuffer(&mut self) {
         let Some(fb) = crate::console::framebuffer() else { return };
-        if fb.virt == self.fb.virt || fb.width as i32 != self.scene.pixel_width() || fb.height as i32 != self.scene.pixel_height() {
+        if fb.virt == self.fb.virt || fb.width != self.fb.width || fb.height != self.fb.height {
             return;
         }
         self.fb = fb;
@@ -280,16 +376,11 @@ pub fn boot_start() {
     let Some(fb) = crate::console::framebuffer() else { return };
     // The settings are not readable yet: the automatic scale until the
     // desktop starts.
-    let scale = scale_for(fb.width, fb.height, 0);
-    if scale > 1 {
-        text::load_sharp();
-    }
-    SCALE.store(scale, core::sync::atomic::Ordering::Relaxed);
-    let scene = Display::scene_for(&fb, scale);
-    let panic = Canvas::new_at(PANIC_W, PANIC_H, 0, scale);
-    *DISPLAY.lock() = Some(Display { fb, scene });
-    *PANIC.lock() = Some((fb, panic));
-    note_monitors(scale, None);
+    let (scale, zoom) = scale_for(fb.width, fb.height, 0);
+    *PANIC.lock() = Some((fb, Canvas::new_at(PANIC_W, PANIC_H, 0, scale)));
+    let d = Display::new(fb, scale, zoom);
+    note_monitors(zoom, None);
+    *DISPLAY.lock() = Some(d);
     ACTIVE.store(true, core::sync::atomic::Ordering::Relaxed);
     splash::show(0);
 }
@@ -581,14 +672,21 @@ fn take_mode_request() -> Option<justdk::DisplayMode> {
 /// The user chose another size for the interface.
 static SCALE_REQUEST: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 
-/// Sets the size of the interface (0: automatic, 1: normal, 2: double),
+/// Draws everything again: the theme or the accent changed.
+pub fn restyle() {
+    SCALE_REQUEST.store(true, core::sync::atomic::Ordering::Release);
+    crate::dev::input::wake_gui_soon();
+}
+
+/// Sets the size of the interface (0: automatic, 1: normal, 2: double, or
+/// 125, 150, 175 percent),
 /// remembers it and applies it.
 pub fn change_scale(choice: u32) -> Result<(), &'static str> {
     if !active() {
         return Err("the interface size can change only with the graphical interface");
     }
-    if choice > 2 {
-        return Err("the size is 0 (automatic), 1 or 2");
+    if choice > 2 && !SIZES.contains(&choice) {
+        return Err("the size is 0 (automatic), 1, 2, 125, 150 or 175");
     }
     settings::update(|s| s.scale = choice);
     SCALE_REQUEST.store(true, core::sync::atomic::Ordering::Release);
@@ -613,12 +711,6 @@ pub fn set_fluidity(hz: u32) -> Result<(), &'static str> {
         pace::set_choice(hz);
     }
     Ok(())
-}
-
-/// Whether the screen is big enough for the double size (800 x 600 units
-/// or more).
-pub fn can_double() -> bool {
-    crate::dev::display::monitor_size().is_some_and(|(w, h)| scale_for(w, h, 2) == 2)
 }
 
 fn take_scale_request() -> bool {

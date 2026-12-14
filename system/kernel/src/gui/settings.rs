@@ -31,8 +31,8 @@ pub struct Settings {
     pub pin: u32,
     /// Lock the screen after this many minutes without input (0: never).
     pub lock_after: u32,
-    /// Pixels per unit: 0 chooses by the screen, 1 or 2 as the user wants
-    /// (the size of the interface).
+    /// The size of the interface: 0 chooses by the screen, 1 or 2 pixels
+    /// per unit, or 125, 150 or 175 percent, as the user wants.
     pub scale: u32,
     /// The widgets on the desktop.
     pub widgets: bool,
@@ -66,8 +66,11 @@ pub struct Settings {
     pub ip_manual: String,
     pub ip_gateway: String,
     pub ip_dns: String,
-    /// The light theme inside windows (the dock and the bar stay dark).
+    /// The light theme, in windows, the dock and the bar.
     pub light: bool,
+    /// The accent (`0xRRGGBB`; 0: just UI's white, black in the light
+    /// theme): primary buttons, switches that are on, the row selected.
+    pub accent: u32,
     /// The theme follows the time of day: light from 7 to 19.
     pub auto_theme: bool,
     /// High contrast: opaque window backgrounds, stronger text and lines.
@@ -116,6 +119,7 @@ impl Default for Settings {
             ip_gateway: String::new(),
             ip_dns: String::new(),
             light: false,
+            accent: 0,
             auto_theme: false,
             contrast: false,
             welcomed: false,
@@ -164,6 +168,7 @@ pub fn turn_theme() -> bool {
 /// What takes effect at once outside the settings.
 fn apply(s: &Settings) {
     justkit::color::set_light(light_now(s));
+    justkit::color::set_accent(s.accent);
     super::apps::wine_theme(true);
     super::ui::set_contrast(s.contrast);
     super::pace::set_choice(s.fluidity);
@@ -209,7 +214,7 @@ fn load() -> Settings {
             "password" => s.password = String::from(v),
             "pin" => s.pin = v.parse::<u32>().unwrap_or(0).min(8),
             "lock-after" => s.lock_after = v.parse().unwrap_or(5),
-            "scale" => s.scale = v.parse::<u32>().unwrap_or(0).min(2),
+            "scale" => s.scale = v.parse::<u32>().ok().filter(|v| matches!(v, 0 | 1 | 2 | 125 | 150 | 175)).unwrap_or(0),
             "widgets" => s.widgets = v == "on",
             "desk" => s.desk = Some(String::from(v)),
             "dock" => s.dock = Some(v.split(';').filter(|e| !e.is_empty()).map(String::from).collect()),
@@ -230,6 +235,7 @@ fn load() -> Settings {
             "profiles" => s.profiles = v.split(',').map(str::trim).filter(|p| !p.is_empty()).map(String::from).collect(),
             "features" => s.features = String::from(v),
             k if k.starts_with("open-") => s.open_with.push((String::from(&k[5..]), String::from(v.trim()))),
+            "accent" => s.accent = u32::from_str_radix(v.trim_start_matches('#'), 16).unwrap_or(0) & 0x00FF_FFFF,
             "theme" => {
                 s.light = v == "light";
                 s.auto_theme = v == "auto";
@@ -304,6 +310,9 @@ pub fn update(f: impl FnOnce(&mut Settings)) {
         text.push_str("theme=auto\n");
     } else if s.light {
         text.push_str("theme=light\n");
+    }
+    if s.accent != 0 {
+        text.push_str(&format!("accent=#{:06X}\n", s.accent));
     }
     if s.contrast {
         text.push_str("contrast=on\n");

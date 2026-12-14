@@ -34,7 +34,12 @@ const LIB_STEP: i32 = 45;
 const FAVS: &str = "sys:/home/.cache/music-favorites";
 const MINE: &str = "La mia musica";
 const SYSTEM: &str = "Suoni di justOS";
-const LIBRARY: [(&str, &str); 4] = [("Tutti i brani", "list-music"), (MINE, "music"), (SYSTEM, "audio-lines"), ("Preferiti", "heart")];
+const LIBRARY: [(&str, &str, u32); 4] = [
+    ("Tutti i brani", "list-music", ui::tint::PINK),
+    (MINE, "music", ui::tint::PURPLE),
+    (SYSTEM, "audio-lines", ui::tint::GREY),
+    ("Preferiti", "heart", ui::tint::RED),
+];
 
 struct Song {
     path: String,
@@ -472,14 +477,14 @@ impl Music {
     fn draw_sidebar(&self, c: &mut Canvas, area: Rect) {
         let k = ui::kit();
         k.caps(c, Font::Caps, area.x + 26, area.y + 18, "Libreria", 2, ui::text_faint());
-        for (i, (name, icon)) in LIBRARY.iter().enumerate() {
+        for (i, (name, icon, tint)) in LIBRARY.iter().enumerate() {
             let r = Self::lib_rect(area, i);
             let on = self.lib == i;
             let radii = justkit::group_corners(i, LIBRARY.len(), Some(self.lib), 20, 6, false);
             k.segment(c, r, radii, "", None, on, self.hot == Some(Hot::Lib(i)), false, false);
             let ink = if on { ui::text() } else { ui::text_dim() };
-            k.icon(c, icon, 16, r.x + 14, r.y + r.h / 2 - 8, ink);
-            k.text_fit(c, if on { Font::Strong } else { Font::Body }, r.x + 40, r.y + r.h / 2, r.w - 80, name, ink);
+            ui::nav_badge(c, r, icon, *tint);
+            k.text_fit(c, if on { Font::Strong } else { Font::Body }, r.x + ui::NAV_TEXT, r.y + r.h / 2, r.w - 84, name, ink);
             let n = self.songs.iter().filter(|s| self.in_lib(i, s)).count();
             text::draw_right(
                 c,

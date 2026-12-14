@@ -209,6 +209,11 @@ fn send(dev: u32, events: &[Event]) {
             }
             Event::Button(b, down) => justdrv::input_event(dev, INPUT_BUTTON, b as u32, down as i32),
             Event::Wheel(n) => justdrv::input_event(dev, INPUT_REL, AXIS_WHEEL, n),
+            Event::Swipe(x, y) => {
+                justdrv::input_event(dev, justdrv::INPUT_GESTURE, justdrv::GESTURE_X, x);
+                justdrv::input_event(dev, justdrv::INPUT_GESTURE, justdrv::GESTURE_Y, y);
+            }
+            Event::SwipeEnd => justdrv::input_event(dev, justdrv::INPUT_GESTURE, justdrv::GESTURE_END, 0),
         }
     }
 }

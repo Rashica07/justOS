@@ -104,6 +104,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("notify", "<titolo> <testo> [icona]", "mostra una notifica sulla scrivania"),
     ("anim", "slow <volte> | normal", "rallenta le animazioni della barra (per filmarle)"),
     ("desk", "usb <nome> | usb off", "una chiavetta USB finta sulla scrivania (per le schermate)"),
+    ("gesture", "<dx> <dy> | end", "come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza"),
     ("clip", "[testo]", "mostra il testo degli appunti, o ci mette quello dato"),
     ("clear", "", "pulisce lo schermo (anche: cls)"),
     ("restart", "", "riavvia il computer (anche: reboot)"),
@@ -120,7 +121,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("hostname", "[nome | check]", "il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda"),
     ("setup", "[skip]", "la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)"),
     ("profiles", "[add <profilo> | retry]", "i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti"),
-    ("display", "[LxA | scale auto|1|2 | primary N | mirror on|off | order N,N...]", "elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor"),
+    ("display", "[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]", "elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor"),
     ("fps", "[auto|60|120|144|240]", "quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo"),
 ];
 
@@ -1490,6 +1491,13 @@ impl Shell {
             },
             "display" => self.display(rest.first().copied(), rest.get(1).copied()),
             "fps" => self.fps(rest.first().copied()),
+            "gesture" => match (rest.first().copied(), rest.get(1).and_then(|v| v.parse::<i32>().ok())) {
+                (Some("end"), None) => crate::dev::input::inject_swipe(crate::dev::input::Swipe::End),
+                (Some(x), Some(y)) if x.parse::<i32>().is_ok() => {
+                    crate::dev::input::inject_swipe(crate::dev::input::Swipe::Move(x.parse().unwrap_or(0), y));
+                }
+                _ => println!("{ERR}usage: gesture <dx> <dy> | end{RESET}"),
+            },
             _ => {
                 let prog_args = line.trim_start()[args[0].len()..].trim();
                 if crate::user::find_program(&args[0], &self.cwd).is_some() {
@@ -1937,7 +1945,8 @@ impl Shell {
                     0 => "auto",
                     _ => "chosen",
                 };
-                println!("interface: {} pixels per unit ({choice})", crate::gui::scale());
+                let z = crate::gui::zoom();
+                println!("interface: {}% ({} pixels per unit when drawn, {choice})", z / 10, crate::gui::scale());
             }
             match crate::dev::display::controller() {
                 Some(name) => {
@@ -1962,15 +1971,19 @@ impl Shell {
         if arg == "scale" {
             let choice = match value {
                 Some("auto") => 0,
-                Some("1") => 1,
-                Some("2") => 2,
+                Some("1") | Some("100") => 1,
+                Some("2") | Some("200") => 2,
+                Some("125") => 125,
+                Some("150") => 150,
+                Some("175") => 175,
                 _ => {
-                    println!("{ERR}usage: display scale auto|1|2{RESET}");
+                    println!("{ERR}usage: display scale auto|100|125|150|175|200{RESET}");
                     return;
                 }
             };
-            if choice == 2 && !crate::gui::can_double() {
-                println!("{ERR}the screen is too small for the double size (it needs 1600x1200 pixels){RESET}");
+            let (w, h) = crate::dev::display::monitor_size().unwrap_or((0, 0));
+            if choice != 0 && !crate::gui::scale_choices(w, h).contains(&choice) {
+                println!("{ERR}the screen is too small for that size (the interface needs 800x600 units){RESET}");
                 return;
             }
             match crate::gui::change_scale(choice) {
@@ -1979,12 +1992,40 @@ impl Shell {
             }
             return;
         }
+        if arg == "theme" {
+            let Some(v) = value.filter(|v| matches!(*v, "dark" | "light" | "auto")) else {
+                println!("{ERR}usage: display theme dark|light|auto{RESET}");
+                return;
+            };
+            crate::gui::settings::update(|s| {
+                s.light = v == "light";
+                s.auto_theme = v == "auto";
+            });
+            crate::gui::restyle();
+            println!("theme: {v}");
+            return;
+        }
+        if arg == "accent" {
+            let rgb = match value {
+                Some("none") => Some(0),
+                Some(v) => u32::from_str_radix(v.trim_start_matches('#'), 16).ok().filter(|c| *c <= 0xFF_FFFF),
+                None => None,
+            };
+            let Some(rgb) = rgb else {
+                println!("{ERR}usage: display accent RRGGBB|none{RESET}");
+                return;
+            };
+            crate::gui::settings::update(|s| s.accent = rgb);
+            crate::gui::restyle();
+            println!("accent: {}", value.unwrap_or(""));
+            return;
+        }
         if matches!(arg, "primary" | "mirror" | "order") {
             return self.arrange(arg, value);
         }
         let mode = arg.split_once('x').and_then(|(w, h)| Some(justdk::DisplayMode { width: w.parse().ok()?, height: h.parse().ok()? }));
         let Some(mode) = mode else {
-            println!("{ERR}usage: display [WxH | scale auto|1|2 | primary N | mirror on|off | order N,N...]{RESET}");
+            println!("{ERR}usage: display [WxH | scale auto|100|125|150|175|200 | theme dark|light|auto | accent RRGGBB|none | primary N | mirror on|off | order N,N...]{RESET}");
             return;
         };
         match crate::gui::change_resolution(mode) {

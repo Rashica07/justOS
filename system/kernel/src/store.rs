@@ -132,6 +132,11 @@ pub struct PackageInfo {
     /// `.desktop` file written for it (programs from a `"tarball"`).
     pub tree: String,
     pub desktop: String,
+    /// What is new in this version (`news=`, lines apart by `\n`) and
+    /// pictures of it at work (`screenshots=`, apart by commas), for its
+    /// page in the store.
+    pub news: String,
+    pub screenshots: Vec<String>,
 }
 
 impl PackageInfo {
@@ -168,6 +173,8 @@ pub fn parse_info(text: &str, id: &str) -> PackageInfo {
             "icon" => p.icon = v,
             "tree" => p.tree = v,
             "desktop" => p.desktop = v,
+            "news" => p.news = v.replace("\\n", "\n"),
+            "screenshots" => p.screenshots = v.split(',').map(str::trim).filter(|s| !s.is_empty()).map(String::from).collect(),
             _ => {}
         }
     }
@@ -346,6 +353,11 @@ pub struct CatalogApp {
     /// For a justScript app: the folder of its repository with the project
     /// (`Arc.toml`, `src/main.as`); "justos" when not said.
     pub folder: String,
+    /// Pictures of the program at work for its page: addresses (http(s))
+    /// or paths on this computer, PNG, JPEG or QOI.
+    pub screenshots: Vec<String>,
+    /// What is new in its latest version, for the page's «Novità».
+    pub news: String,
 }
 
 static CATALOG: IrqLock<Option<Vec<CatalogApp>>> = IrqLock::new(None);
@@ -384,6 +396,8 @@ fn parse_catalog(v: &Value) -> Vec<CatalogApp> {
                 version: a.get("version").str().to_string(),
                 runtime: a.get("runtime").as_bool().unwrap_or(false),
                 folder: a.get("folder").as_str().unwrap_or(SCRIPT_FOLDER).trim_matches('/').to_string(),
+                screenshots: a.get("screenshots").as_array().iter().filter_map(|t| t.as_str().map(String::from)).collect(),
+                news: a.get("news").str().to_string(),
                 command,
                 id,
             })
@@ -898,6 +912,35 @@ fn script_files(repo: &str, folder: &str) -> Result<Vec<ScriptFile>, String> {
     Ok(out)
 }
 
+/// What a justScript project shows of itself on its page, read once from
+/// its repository: the pictures in `<folder>/screenshots/` (at most 6, by
+/// name) and `<folder>/NEWS.md`. Empty when it has none.
+pub fn script_extras(repo: &str, folder: &str) -> (Vec<String>, String) {
+    let folder = if folder.is_empty() { SCRIPT_FOLDER } else { folder };
+    let mut shots: Vec<String> = github_json(&format!("https://api.github.com/repos/{repo}/contents/{folder}/screenshots"))
+        .map(|v| {
+            v.as_array()
+                .iter()
+                .filter(|it| it.get("type").str() == "file")
+                .filter(|it| {
+                    let n = it.get("name").str().to_ascii_lowercase();
+                    n.ends_with(".png") || n.ends_with(".jpg") || n.ends_with(".jpeg") || n.ends_with(".qoi")
+                })
+                .map(|it| it.get("download_url").str().to_string())
+                .filter(|u| !u.is_empty())
+                .collect()
+        })
+        .unwrap_or_default();
+    shots.sort();
+    shots.truncate(6);
+    let news = http::get(&format!("https://raw.githubusercontent.com/{repo}/HEAD/{folder}/NEWS.md"))
+        .ok()
+        .filter(|r| r.ok())
+        .and_then(|r| String::from_utf8(r.body).ok())
+        .unwrap_or_default();
+    (shots, news)
+}
+
 /// A value of `Arc.toml` (`version = "1.2.0"`), in its `[package]`.
 pub fn toml_value(toml: &str, key: &str) -> Option<String> {
     toml.lines().find_map(|l| {
@@ -915,7 +958,8 @@ fn is_project(names: &[&str]) -> bool {
 /// (its version from `Arc.toml`, where it came from, the zip).
 fn script_project(app: &CatalogApp, phase: &mut dyn FnMut(&'static str), report: http::Progress<'_>) -> Result<(String, String, Vec<u8>), String> {
     let folder = if app.folder.is_empty() { SCRIPT_FOLDER } else { &app.folder };
-    let files = script_files(&app.github, folder)?;
+    // The pictures for its page in the Negozio are not part of the app.
+    let files: Vec<ScriptFile> = script_files(&app.github, folder)?.into_iter().filter(|f| !f.name.starts_with("screenshots/")).collect();
     if !is_project(&files.iter().map(|f| f.name.as_str()).collect::<Vec<_>>()) {
         return Err(format!("{folder}/ non è un progetto justScript (servono Arc.toml e src/main.as)"));
     }
@@ -1283,9 +1327,22 @@ fn save(app: &CatalogApp, version: &str, url: &str, program: &[u8]) -> Result<()
     fs::write_file(&fp, program).map_err(|e| format!("{file}: {e}"))?;
     let info = info_text(app, version, url);
     fs::write_file(&path(&format!("{APPS}/{}.info", app.id)).map_err(|e| e.to_string())?, info.as_bytes()).map_err(|e| e.to_string())?;
-    let icon = crate::gui::res::make_icon(&app.name, app.color, app.platform);
+    let icon = own_icon(app, program).unwrap_or_else(|| crate::gui::res::make_icon(&app.name, app.color, app.platform));
     let _ = fs::write_file(&path(&format!("{APPS}/{}.qoi", app.id)).map_err(|e| e.to_string())?, &icon);
     Ok(())
+}
+
+/// The picture a program brings for its icon (QOI, 128 x 128): a
+/// justScript project's `assets/icon.png`, else the one justOS carries for
+/// the catalog's app (`rootfs/system/store-icons`). `None`: make one.
+fn own_icon(app: &CatalogApp, program: &[u8]) -> Option<Vec<u8>> {
+    let from_project = (app.platform == Platform::Script)
+        .then(|| justzip::unzip(program))
+        .flatten()
+        .and_then(|files| files.into_iter().find(|f| f.name == "assets/icon.png"))
+        .and_then(|f| justimage::decode(&f.data))
+        .map(|img| crate::gui::qoi::encode(&img.scaled(128, 128)));
+    from_project.or_else(|| fs::read_file(&path(&format!("{ICONS}/{}.qoi", app.id)).ok()?).ok())
 }
 
 /// A catalog entry for a GitHub project picked from a search.

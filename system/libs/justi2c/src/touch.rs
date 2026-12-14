@@ -5,6 +5,8 @@
 //! * A tap is a click; a tap with two fingers the right button, with
 //!   three the middle one. Tap, then touch again and move: drag.
 //! * Two fingers scroll — the page follows the fingers.
+//! * Three (or four) fingers swipe: how far they went goes to the desktop,
+//!   which follows them (another desktop beside, the overview above).
 //! * Pressing a clickpad: the left button, or the right one with two
 //!   fingers or in the bottom right corner.
 //! * Palms (contacts the device does not trust) are left out.
@@ -238,6 +240,10 @@ pub enum Event {
     Button(u8, bool),
     /// Wheel notches; positive scrolls down.
     Wheel(i32),
+    /// Three or more fingers moved this far (µm) since the swipe began.
+    Swipe(i32, i32),
+    /// The swipe's fingers lifted.
+    SwipeEnd,
 }
 
 /// Longest touch that is still a tap.
@@ -248,6 +254,8 @@ pub const TAP_MOVE_UM: i32 = 1500;
 pub const DRAG_MS: u64 = 200;
 /// Finger travel per wheel notch, in µm.
 pub const SCROLL_UM: i32 = 2500;
+/// How far three fingers go before they are a swipe, in µm.
+pub const SWIPE_UM: i32 = 2000;
 
 /// The gesture recognizer.
 pub struct Gestures {
@@ -270,6 +278,10 @@ pub struct Gestures {
     rem_scroll: i32,
     /// Whether the touch scrolled (it is then no tap).
     scrolled: bool,
+    /// Three fingers' travel (µm) since they touched, and whether that is
+    /// a swipe yet.
+    swipe: (i32, i32),
+    swiping: bool,
     pub size: (i32, i32),
 }
 
@@ -289,6 +301,8 @@ impl Gestures {
             rem_y: 0,
             rem_scroll: 0,
             scrolled: false,
+            swipe: (0, 0),
+            swiping: false,
             size,
         }
     }
@@ -335,6 +349,8 @@ impl Gestures {
             self.touch_travel = 0;
             self.scrolled = self.clicked.is_some();
             self.rem_scroll = 0;
+            self.swipe = (0, 0);
+            self.swiping = false;
             if self.tap_up_at.take().is_some() {
                 // Touched again right after a tap: drag (or a double tap).
                 self.dragging = true;
@@ -346,7 +362,24 @@ impl Gestures {
         let moved: Vec<(i32, i32)> =
             fingers.iter().filter_map(|c| self.last.iter().find(|l| l.id == c.id && l.confident).map(|l| (c.x - l.x, c.y - l.y))).collect();
         let pointer_fingers = if self.clicked.is_some() || self.dragging { 1 } else { fingers.len() };
-        if fingers.len() >= 2 && self.clicked.is_none() && !self.dragging {
+        if (fingers.len() >= 3 || self.swiping) && self.clicked.is_none() && !self.dragging {
+            // Three fingers: a swipe, once they went far enough; it lasts
+            // until they all lift, even if one leaves first.
+            if !moved.is_empty() {
+                let dx = moved.iter().map(|m| m.0).sum::<i32>() / moved.len() as i32;
+                let dy = moved.iter().map(|m| m.1).sum::<i32>() / moved.len() as i32;
+                self.touch_travel += dx.abs() + dy.abs();
+                self.swipe.0 += dx;
+                self.swipe.1 += dy;
+                if !self.swiping && self.swipe.0.abs().max(self.swipe.1.abs()) >= SWIPE_UM {
+                    self.swiping = true;
+                    self.scrolled = true;
+                }
+                if self.swiping && (dx != 0 || dy != 0) {
+                    out.push(Event::Swipe(self.swipe.0, self.swipe.1));
+                }
+            }
+        } else if fingers.len() >= 2 && self.clicked.is_none() && !self.dragging {
             // Scrolling with two (or more) fingers: their average.
             if !moved.is_empty() {
                 let dy = moved.iter().map(|m| m.1).sum::<i32>() / moved.len() as i32;
@@ -375,6 +408,10 @@ impl Gestures {
         }
 
         if fingers.is_empty() {
+            if self.swiping {
+                self.swiping = false;
+                out.push(Event::SwipeEnd);
+            }
             if let Some(start) = self.touch_start.take() {
                 let tap = now.saturating_sub(start) <= TAP_MS && self.touch_travel <= TAP_MOVE_UM && !self.scrolled;
                 if self.dragging {

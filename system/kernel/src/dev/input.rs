@@ -51,6 +51,16 @@ pub struct KeyEvent {
     pub shift: bool,
 }
 
+/// A swipe of three fingers on a touchpad, as the desktop follows it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Swipe {
+    /// The fingers went this far (µm, right and down positive) since
+    /// they began.
+    Move(i32, i32),
+    /// They lifted.
+    End,
+}
+
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Pointer {
     pub x: i32,
@@ -93,6 +103,10 @@ struct State {
     /// Button presses and releases in order (button, down, x, y), so a quick
     /// click is not lost between two looks at the pointer.
     clicks: VecDeque<(u8, bool, i32, i32)>,
+    /// A touchpad's swipe of three fingers: how far it went (µm), and what
+    /// the interface has yet to see of it.
+    swipe: (i32, i32),
+    swipes: VecDeque<Swipe>,
     serial: [u8; 8],
     serial_len: usize,
     /// The queue filled up with serial input: the console stopped reading
@@ -119,6 +133,8 @@ static STATE: IrqLock<State> = IrqLock::new(State {
     pointer: Pointer { x: 0, y: 0, buttons: 0, wheel: 0, absolute: false, touch: false },
     pointer_seen: false,
     clicks: VecDeque::new(),
+    swipe: (0, 0),
+    swipes: VecDeque::new(),
     serial: [0; 8],
     serial_len: 0,
     serial_held: false,
@@ -317,6 +333,23 @@ pub fn driver_event(_device: u32, kind: u32, code: u32, value: i32) {
                 _ => {}
             }
         }
+        justdk::INPUT_GESTURE => {
+            let mut s = STATE.lock();
+            match code {
+                justdk::GESTURE_X => s.swipe.0 = value,
+                // The motion is whole with its second half.
+                justdk::GESTURE_Y => {
+                    s.swipe.1 = value;
+                    let at = Swipe::Move(s.swipe.0, s.swipe.1);
+                    push_swipe(&mut s, at);
+                }
+                justdk::GESTURE_END => {
+                    s.swipe = (0, 0);
+                    push_swipe(&mut s, Swipe::End);
+                }
+                _ => return,
+            }
+        }
         INPUT_BUTTON if code < 8 => {
             let mut s = STATE.lock();
             s.pointer_seen = true;
@@ -471,6 +504,28 @@ pub fn inject(ev: KeyEvent) {
 /// x, y in the device's units, as [`Pointer`] gives them).
 pub fn take_clicks() -> alloc::vec::Vec<(u8, bool, i32, i32)> {
     STATE.lock().clicks.drain(..).collect()
+}
+
+fn push_swipe(s: &mut State, at: Swipe) {
+    // Only where the fingers are now counts: an older place gives way.
+    if let (Swipe::Move(..), Some(Swipe::Move(..))) = (at, s.swipes.back()) {
+        s.swipes.pop_back();
+    }
+    if s.swipes.len() < 32 {
+        s.swipes.push_back(at);
+    }
+}
+
+/// The swipes since the last call, the newest last.
+pub fn take_swipes() -> alloc::vec::Vec<Swipe> {
+    STATE.lock().swipes.drain(..).collect()
+}
+
+/// A swipe from elsewhere (the shell's `gesture`, to try the desktop
+/// without a touchpad).
+pub fn inject_swipe(at: Swipe) {
+    push_swipe(&mut STATE.lock(), at);
+    GUI_WAKE.signal();
 }
 
 pub fn pointer() -> Option<Pointer> {

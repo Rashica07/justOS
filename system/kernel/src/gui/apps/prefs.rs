@@ -83,7 +83,22 @@ const FLASH_MS: u64 = 1400;
 const LOCK_AFTER: [(u32, &str); 4] = [(0, "Mai"), (2, "2 min"), (5, "5 min"), (15, "15 min")];
 
 /// The sizes of the interface (pixels per unit; 0: by the screen).
-const SIZES: [(u32, &str); 3] = [(0, "Auto"), (1, "100%"), (2, "200%")];
+/// The interface sizes this screen allows (see `gui::scale_choices`).
+fn sizes() -> Vec<u32> {
+    let (w, h) = crate::dev::display::monitor_size().unwrap_or((0, 0));
+    crate::gui::scale_choices(w, h)
+}
+
+fn size_label(choice: u32) -> &'static str {
+    match choice {
+        0 => "Auto",
+        1 => "100%",
+        2 => "200%",
+        125 => "125%",
+        150 => "150%",
+        _ => "175%",
+    }
+}
 
 /// The choices of "Fluidità", as `pace::CHOICES` (0: automatic).
 const FLUIDITY: [&str; 5] = ["Automatica", "60 Hz", "120 Hz", "144 Hz", "240 Hz"];
@@ -283,6 +298,26 @@ impl Section {
         }
     }
 
+    /// The colour of its badge in the sidebar.
+    fn tint(self) -> u32 {
+        use ui::tint::*;
+        match self {
+            Section::General => GREY,
+            Section::Wifi => BLUE,
+            Section::Look => PINK,
+            Section::Screen => INDIGO,
+            Section::Sound => RED,
+            Section::Bluetooth => BLUE,
+            Section::Keyboard => GREY,
+            Section::Time => ORANGE,
+            Section::Lock => YELLOW,
+            Section::Privacy => TEAL,
+            Section::Access => INDIGO,
+            Section::Apps => PURPLE,
+            Section::Updates => GREEN,
+        }
+    }
+
     /// A few words under the title, if any.
     fn intro(self) -> &'static str {
         match self {
@@ -341,8 +376,10 @@ enum Ctl {
     Password,
     /// When the screen locks by itself.
     LockAfter,
-    /// The theme of the windows: dark or light.
+    /// The theme: dark or light.
     Theme,
+    /// The accent: a dot for each colour.
+    Accent,
     /// The dynamic bar: always there, or aside under a window.
     Bar,
     /// The address from DHCP (on) or by hand.
@@ -416,6 +453,21 @@ fn bt_button_rects(r: Rect, labels: &[&str]) -> Vec<Rect> {
         })
         .collect()
 }
+
+/// The accents to choose from (`0xRRGGBB`; 0: just UI's white).
+const ACCENTS: [(u32, &str); 8] = [
+    (0, "Neutro"),
+    (0x8652FF, "Viola"),
+    (0x0A84FF, "Blu"),
+    (0x30B0C7, "Turchese"),
+    (0x30D158, "Verde"),
+    (0xFFB020, "Giallo"),
+    (0xFF6A14, "Arancione"),
+    (0xFF375F, "Rosa"),
+];
+/// An accent's dot, and the room between two.
+const DOT: i32 = 22;
+const DOT_GAP: i32 = 12;
 
 impl Ctl {
     /// Laid out under its label, the whole width of the card.
@@ -492,6 +544,8 @@ pub struct Prefs {
     focus: Option<(usize, usize)>,
     /// The area of the last drawing, for the keys.
     last: Rect,
+    /// When the section shown was opened (anim_ms): it fades in.
+    page_at: u64,
     /// What is typed in the search field, and whether keys go there.
     query: String,
     searching: bool,
@@ -738,6 +792,7 @@ impl Prefs {
             hot: None,
             focus: None,
             last: Rect::new(0, 0, 900, 620),
+            page_at: 0,
             flash: None,
             reveal: false,
             bt_seen: String::new(),
@@ -907,11 +962,10 @@ impl Prefs {
                 ]),
             ],
             Section::Look => vec![
-                card(vec![row(
-                    "Tema",
-                    "Le finestre e i loro menu; il dock e la barra restano scuri. Automatico: chiaro dalle 7 alle 19",
-                    Ctl::Theme,
-                )]),
+                card(vec![
+                    row("Tema", "Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19", Ctl::Theme),
+                    row("Colore d'accento", "Pulsanti, interruttori e ciò che è selezionato", Ctl::Accent),
+                ]),
                 card(vec![row("Barra", "Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso", Ctl::Bar)]),
                 card(vec![row("Sfondo", "Dietro le finestre e nella schermata di blocco", Ctl::Wallpapers)]),
             ],
@@ -922,10 +976,10 @@ impl Prefs {
                 } else {
                     row(L_MODES, &crate::dev::display::controller().unwrap_or_default(), Ctl::Modes)
                 };
-                let scale = if crate::gui::can_double() {
+                let scale = if sizes().len() > 2 {
                     row(L_SCALE, "Testo e finestre più grandi", Ctl::Scale)
                 } else {
-                    row(L_SCALE, "Il 200% vuole uno schermo di almeno 1600 × 1200", Ctl::Info(String::from("100%")))
+                    row(L_SCALE, "Il 125% vuole uno schermo di almeno 1000 × 750", Ctl::Info(String::from("100%")))
                 };
                 // The display does not say its refresh rate: automatic is 60.
                 let auto = crate::gui::pace::display_hz().unwrap_or(60);
@@ -971,10 +1025,10 @@ impl Prefs {
                 }
             }
             Section::Access => {
-                let scale = if crate::gui::can_double() {
+                let scale = if sizes().len() > 2 {
                     row(L_SCALE, "Testo e finestre più grandi", Ctl::Scale)
                 } else {
-                    row(L_SCALE, "Il 200% vuole uno schermo di almeno 1600 × 1200", Ctl::Info(String::from("100%")))
+                    row(L_SCALE, "Il 125% vuole uno schermo di almeno 1000 × 750", Ctl::Info(String::from("100%")))
                 };
                 vec![
                     card(vec![
@@ -1221,7 +1275,10 @@ impl Prefs {
     fn choices(ctl: &Ctl) -> (Vec<&'static str>, usize) {
         let s = settings::get();
         match ctl {
-            Ctl::Scale => (SIZES.iter().map(|(_, l)| *l).collect(), SIZES.iter().position(|(k, _)| *k == s.scale).unwrap_or(0)),
+            Ctl::Scale => {
+                let v = sizes();
+                (v.iter().map(|&c| size_label(c)).collect(), v.iter().position(|&c| c == s.scale).unwrap_or(0))
+            }
             Ctl::Layout => (LAYOUTS.iter().map(|(_, l)| *l).collect(), LAYOUTS.iter().position(|(k, _)| *k == s.layout).unwrap_or(0)),
             Ctl::LockAfter => {
                 (LOCK_AFTER.iter().map(|(_, l)| *l).collect(), LOCK_AFTER.iter().position(|(m, _)| *m == s.lock_after).unwrap_or(2))
@@ -1276,6 +1333,7 @@ impl Prefs {
                 (inner, th + 10 + bh)
             }
             Ctl::Volume => (inner.min(300), 26),
+            Ctl::Accent => (ACCENTS.len() as i32 * (DOT + DOT_GAP) - DOT_GAP, DOT + 8),
             Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::Fluidity | Ctl::Theme | Ctl::Bar | Ctl::Lens | Ctl::OpenKind(_) => (segmented_w(&Self::choices(ctl).0).min(inner), 36),
             Ctl::Go(..) => (CHEVRON, CHEVRON),
             Ctl::WifiState => {
@@ -1408,6 +1466,7 @@ impl Prefs {
             Ctl::Monitors if crate::gui::monitor_choice().2 => Vec::new(),
             Ctl::Monitors => monitor_tiles(r).iter().map(|t| t.1).collect(),
             Ctl::Volume => vec![volume_bar(r).grow(8)],
+            Ctl::Accent => (0..ACCENTS.len() as i32).map(|i| Rect::new(r.x + i * (DOT + DOT_GAP), r.y + (r.h - DOT) / 2, DOT, DOT)).collect(),
             Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::Fluidity | Ctl::Theme | Ctl::Bar | Ctl::Lens | Ctl::OpenKind(_) => ui::segments(r, Self::choices(&p.row.ctl).0.len()),
             Ctl::Wallpapers => {
                 let (sh, _) = text::metrics(Font::Small);
@@ -1575,14 +1634,13 @@ impl Prefs {
     fn draw_sidebar(&self, c: &mut Canvas, area: Rect) {
         ui::search_field(c, Self::search_rect(area), &self.query, "Cerca", self.searching);
         let searching = !self.query.trim().is_empty();
-        let k = ui::kit();
         let list = self.visible();
         let n = list.len();
         let chosen = if searching { None } else { list.iter().position(|s| *s == self.section) };
         for (i, s) in list.iter().enumerate() {
             let r = Self::side_rect(area, i);
             let radii = justkit::group_corners(i, n, chosen, 20, ROW_RAD, false);
-            k.segment(c, r, radii, s.name(), ui::symbol(s.icon()), chosen == Some(i), self.hot == Some(Target::Side(*s)), false, false);
+            ui::nav_row(c, r, radii, s.icon(), s.tint(), s.name(), chosen == Some(i), self.hot == Some(Target::Side(*s)), 0);
         }
     }
 
@@ -1704,6 +1762,24 @@ impl Prefs {
                 let (labels, sel) = Self::choices(&p.row.ctl);
                 ui::segmented(c, r, &labels, sel);
             }
+            Ctl::Accent => {
+                let current = settings::get().accent;
+                for (k, d) in self.parts(p).iter().enumerate() {
+                    let (rgb, _) = ACCENTS[k];
+                    // None: just UI's own, white (black in the light theme).
+                    let col = if rgb == 0 { if ui::is_light() { 0xFF1D_1D1F } else { 0xFFFF_FFFF } } else { 0xFF00_0000 | rgb };
+                    let m = d.w / 2;
+                    if rgb == current {
+                        c.stroke_round(d.grow(4), m + 4, 2, col);
+                    } else if hot(k) {
+                        c.stroke_round(d.grow(4), m + 4, 2, ui::fg(0x3D));
+                    }
+                    c.fill_circle(d.x + m, d.y + m, m, col);
+                    if rgb == 0 {
+                        c.stroke_round(*d, m, 1, ui::fg(0x33));
+                    }
+                }
+            }
             Ctl::Wallpapers => {
                 let (_, tw, th) = thumb_grid(r.w);
                 if self.thumbs.first().is_none_or(|t| t.w != tw || t.h != th || t.scale() != c.scale()) {
@@ -1816,6 +1892,9 @@ impl Prefs {
 
     /// Shows section `s`.
     fn open(&mut self, s: Section) {
+        if s != self.section {
+            self.page_at = crate::gui::anim_ms();
+        }
         self.section = s;
         self.query.clear();
         self.searching = false;
@@ -1916,6 +1995,11 @@ impl Prefs {
                 settings::update(|s| s.wallpaper = String::from(res::WALLPAPERS[k].0));
                 return Action::Wallpaper;
             }
+            // Every window is drawn again in the new colour.
+            Ctl::Accent => {
+                settings::update(|s| s.accent = ACCENTS[k].0);
+                return Action::Wallpaper;
+            }
             Ctl::Monitors | Ctl::Swap | Ctl::Mirror => {
                 let mut order = crate::dev::display::order();
                 let (_, chosen, mirror) = crate::gui::monitor_choice();
@@ -1938,7 +2022,7 @@ impl Prefs {
                 }
             }
             Ctl::Scale => {
-                if crate::gui::change_scale(SIZES[k].0).is_err() {
+                if sizes().get(k).is_none_or(|&c| crate::gui::change_scale(c).is_err()) {
                     self.note = (L_SCALE, "Dimensione non disponibile");
                 }
             }
@@ -2209,6 +2293,7 @@ impl App for Prefs {
         }
         let saved = c.clip();
         c.set_clip(saved.intersect(&main.grow(-1)));
+        let veil = ui::page_veil(c, main, self.page_at);
         let (bh, _) = text::metrics(Font::Body);
         let title = text::fit(Font::Display, &page.title, page.w);
         text::draw(c, Font::Display, page.x + 2, page.title_y, &title, ui::text());
@@ -2260,6 +2345,7 @@ impl App for Prefs {
             let y = main.y + 12 + (track - h) * self.scroll / self.max_scroll;
             c.fill_round(Rect::new(main.right() - 9, y, 4, h), 2, ui::text_faint());
         }
+        ui::page_unveil(c, main, veil, self.page_at);
         c.set_clip(saved);
     }
 
@@ -2355,6 +2441,13 @@ impl App for Prefs {
         // Opened again from somewhere that wants a section shown.
         if let Some(s) = take_requested() {
             self.open(s);
+            return true;
+        }
+        // A page coming in; and once more when it is in.
+        if self.page_at != 0 {
+            if !ui::page_moving(self.page_at) {
+                self.page_at = 0;
+            }
             return true;
         }
         if self.section == Section::Bluetooth || self.section == Section::Sound {

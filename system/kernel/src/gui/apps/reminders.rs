@@ -437,12 +437,11 @@ impl Reminders {
             };
             let radii = justkit::group_corners(i, SMART.len(), active, 20, 6, false);
             k.segment(c, r, radii, "", None, on, self.hot == Some(Hot::Smart(i)), false, false);
-            c.fill_circle(r.x + 22, r.y + r.h / 2, 12, *col);
-            k.icon_mid(c, icon, 14, r.x + 22, r.y + r.h / 2, ui::WHITE);
+            ui::nav_badge(c, r, icon, *col);
             k.text_mid(
                 c,
                 if on { Font::Strong } else { Font::Body },
-                r.x + 44,
+                r.x + ui::NAV_TEXT,
                 r.y + r.h / 2,
                 name,
                 if on { ui::text() } else { ui::text_dim() },
