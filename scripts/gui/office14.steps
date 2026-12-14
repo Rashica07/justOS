@@ -1,0 +1,40 @@
+# Office (Click-to-Run): the licenses its integrator installs, which a
+# license store in sppc would keep (names, the grace license of Microsoft
+# 365 ProPlus and the policies in it).
+#
+# download office.exe https://c2rsetup.officeapps.live.com/c2r/download.aspx?ProductreleaseID=O365ProPlusRetail&platform=x64&language=it-it&version=O16GA
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial ./wine64 Z:\home\office.exe &
+wait 300
+serial cd sys:/usr/bin
+serial ./sh -c "n=0; while [ ! -f '/home/.wine/drive_c/Program Files/Microsoft Office/root/Office16/WINWORD.EXE' ] && [ $n -lt 220 ]; do sleep 15; n=$((n+1)); done; echo office-files-$(echo ready)"
+serial cd sys:/usr/lib/wine
+until 3500 office-files-ready
+serial cd sys:/usr/bin
+serial ./sh -c "p=0; k=0; n=0; while [ $k -lt 4 ] && [ $n -lt 90 ]; do sleep 60; c=$(du -s '/home/.wine/drive_c/Program Files/Microsoft Office' | cut -f1); if [ $c = $p ]; then k=$((k+1)); else k=0; fi; p=$c; n=$((n+1)); done; echo office-$(echo settled) $c"
+serial cd sys:/usr/lib/wine
+until 5500 office-settled
+wait 120
+shot office-installed
+serial cd sys:/usr/bin
+serial ./sh -c "cd '/home/.wine/drive_c/Program Files/Microsoft Office/root/Licenses16' && ls | wc -l && ls | grep -i 'O365ProPlus\|ProPlus.*Grace\|Client' | head -n 40 && file * 2>/dev/null | cut -d: -f2 | sort | uniq -c"
+wait 30
+serial ./sh -c "cd '/home/.wine/drive_c/Program Files/Microsoft Office/root/Licenses16' && f=$(ls | grep -i 'O365ProPlusR_Grace' | head -n 1) && echo == $f && wc -c $f && head -c 6000 $f | tr '\r' ' ' | fold -w 200"
+wait 60
+serial ./sh -c "cd '/home/.wine/drive_c/Program Files/Microsoft Office/root/Licenses16' && f=$(ls | grep -i 'O365ProPlusR_Grace' | head -n 1) && grep -a -o 'name=.[A-Za-z0-9_:.{}-]*.' $f | sort | uniq -c | sort -rn | head -n 80; grep -a -o '<[a-z]*:[A-Za-z]*' $f | sort | uniq -c"
+wait 60
+serial ./sh -c "cd '/home/.wine/drive_c/Program Files/Microsoft Office/root/Licenses16' && grep -a -l 'DC5CCACD' * | head; grep -a -h -o '.\{200\}DC5CCACD.\{300\}' * | head -n 3"
+wait 30
+serial ./sh -c "cd /home/.wine && grep -a -i -c 'xrm-ms' system.reg; ls /home/.wine/drive_c/windows/system32/spp 2>&1 | head"
+wait 20
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 30
