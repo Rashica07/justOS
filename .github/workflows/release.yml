@@ -30,7 +30,7 @@ jobs:
           sudo apt-get update
           # MinGW, flex and bison build Wine's ntdll.dll with justOS's
           # changes (tools/linux/winentdll.sh).
-          sudo apt-get install -y nasm gcc-mingw-w64-x86-64 gcc-mingw-w64-i686 flex bison libwayland-dev libxkbcommon-dev libxkbregistry-dev libegl-dev libxml-libxml-perl
+          sudo apt-get install -y nasm gcc-mingw-w64-x86-64 gcc-mingw-w64-i686 flex bison libwayland-dev libxkbcommon-dev libxkbregistry-dev libvulkan-dev libegl-dev libxml-libxml-perl
           # rust-toolchain.toml picks the toolchain, targets and rust-src.
           rustup show
 
