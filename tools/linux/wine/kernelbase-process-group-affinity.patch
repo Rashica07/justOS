@@ -1,0 +1,33 @@
+kernelbase: GetProcessGroupAffinity says the process is in group 0.
+
+Wine has one processor group. Java (HotSpot) asks for it at start and
+printed a warning that the call is not implemented.
+
+--- a/dlls/kernelbase/process.c
++++ b/dlls/kernelbase/process.c
+@@ -845,9 +845,22 @@
+  */
+ BOOL WINAPI DECLSPEC_HOTPATCH GetProcessGroupAffinity( HANDLE process, USHORT *count, USHORT *array )
+ {
+-    FIXME( "(%p,%p,%p): stub\n", process, count, array );
+-    SetLastError( ERROR_CALL_NOT_IMPLEMENTED );
+-    return FALSE;
++    TRACE( "(%p,%p,%p)\n", process, count, array );
++    /* All processors are in group 0, so every process is in that group alone. */
++    if (!count)
++    {
++        SetLastError( ERROR_INVALID_PARAMETER );
++        return FALSE;
++    }
++    if (*count < 1 || !array)
++    {
++        *count = 1;
++        SetLastError( ERROR_INSUFFICIENT_BUFFER );
++        return FALSE;
++    }
++    array[0] = 0;
++    *count = 1;
++    return TRUE;
+ }
+ 
+ 

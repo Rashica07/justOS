@@ -772,11 +772,14 @@ condivisi (`HKLM\SOFTWARE\Microsoft\Office\ClickToRun\Configuration`,
 l'accesso con un account Microsoft 365 aziendale; i piani personali non
 hanno questa modalità.
 
-**Firefox, Thunderbird, Brave, Krita, Everything, Node.js, OBS Studio.** Gli
+**Firefox, Thunderbird, Brave, Krita, Everything, Java, Node.js, OBS Studio.** Gli
 installatori ufficiali (gli MSI di Mozilla con `/qn`, gli altri con `/S`)
 finiscono senza errori; Firefox apre il suo benvenuto, Thunderbird la
 configurazione dell'account, Krita la pagina iniziale, Everything la sua
-finestra, e `node.exe` esegue uno script (`scripts/gui/winapps33.steps`).
+finestra, e `node.exe` esegue uno script (`scripts/gui/winapps33.steps`). Java
+(l'MSI di Temurin 21) dice la sua versione; avvisava che la chiamata
+`GetProcessGroupAffinity` non c'era (`kernelbase-process-group-affinity.patch`,
+`scripts/gui/winapps36.steps`).
 OBS Studio si avvia e mostra il suo avviso che sotto Wine alcune funzioni
 sono limitate. L'installatore di Brave senza opzioni arriva a
 "Installazione completata" e mette il browser in `C:\Program

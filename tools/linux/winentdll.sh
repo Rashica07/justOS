@@ -88,6 +88,9 @@
 #  - kernelbase-threadpool-ex.patch: SetThreadpoolTimerEx and
 #    SetThreadpoolWaitEx (Windows 8), which Wine 10.0 leaves out: Zoom
 #    stops at its first call;
+#  - kernelbase-process-group-affinity.patch: GetProcessGroupAffinity
+#    answers group 0, the only one; Java warned at start that the call is
+#    not implemented;
 #  - kernel32-set-file-short-name.patch: SetFileShortNameA/W, which Word
 #    calls at start, exist and fail as on a volume without short names;
 #  - msvcp140-tzdb.patch: std::chrono's time zone database (Word asks for
