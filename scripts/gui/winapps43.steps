@@ -1,0 +1,29 @@
+# VLC's NSIS installer creates C:\Program Files\VideoLAN\VLC and ends with
+# code 0 in seconds, with no file copied (winapps42.steps; the zip version
+# works). Here with +process and warn+all to see which step gives up.
+# download vlc.exe https://download.videolan.org/pub/videolan/vlc/3.0.21/win64/vlc-3.0.21-win64.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 150
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,warn+all,fixme+all,+process,warn-dbghelp
+serial export M=inst
+serial ./wine64 cmd /v:on /c "Z:\home\vlc.exe /S & echo !M!-vlcexe=!errorlevel!"
+until 900 inst-vlcexe=
+wait 120
+serial export WINEDEBUG=err+all
+serial ./wine64 cmd /c dir /s "C:\Program Files\VideoLAN"
+wait 30
+serial ./wine64 cmd /v:on /c "Z:\home\vlc.exe & echo !M!-vlcgui=!errorlevel!" &
+wait 60
+shot installer
+key ret
+wait 20
+shot installer2
+key ret
+wait 20
+shot installer3
