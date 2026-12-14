@@ -1,12 +1,10 @@
-sppc: licensing answers for a program whose licenses were installed.
+sppc: SLGetLicensingStatusInformation gives an empty list.
 
-With no licensing service the licenses an installer puts in are taken but
-not kept. Windows grants such a program its rights (at first those of a
-grace period) and reports its licensing status; Wine refused the right and
-failed the status, and Word, Excel and PowerPoint (Microsoft 365) said that
-Office could not verify its license and had to be repaired, instead of
-asking to sign in. The status is now an empty list and the right is
-granted.
+With no licensing service there are no licenses to report, which is not an
+error. (Office still says it cannot verify its license: it consumes its
+right and reads the policies of the licenses its integrator installed,
+which are taken but not kept. Granting the right without them makes Word
+say it has a problem and close.)
 
 --- a/dlls/sppc/sppc.c
 +++ b/dlls/sppc/sppc.c
@@ -29,18 +27,3 @@ granted.
  }
  
  HRESULT WINAPI SLOpen(HSLC *handle)
-@@ -355,7 +362,13 @@
-     FIXME("(%p %s %s %s %p) stub\n", handle, wine_dbgstr_guid(app), wine_dbgstr_guid(sku),
-           debugstr_w(right), reserved);
- 
--    return SL_E_RIGHT_NOT_GRANTED;
-+    /* Windows grants a program the rights of the licenses its installer put
-+     * in, a grace period at first: Office then asks to sign in to activate.
-+     * Refused, Word, Excel and PowerPoint said that Office could not verify
-+     * its license and had to be repaired. */
-+    if (!handle || !app)
-+        return E_INVALIDARG;
-+    return S_OK;
- }
- 
- HRESULT WINAPI SLFireEvent(HSLC handle, const WCHAR *event, const SLID *app)

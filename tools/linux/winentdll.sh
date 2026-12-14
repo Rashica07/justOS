@@ -77,8 +77,7 @@
 #  - sppc-licenses.patch: licenses are taken without a licensing service,
 #    so Office's integrator installs them (Microsoft 365 at 92%, 17002);
 #  - sppc-licensing-status.patch: the licensing status is an empty list, not
-#    an error, and a program's right is granted, as Windows does in the
-#    grace period, so Word no longer says it cannot verify Office's license;
+#    an error;
 #  - appxdeploymentclient-packagemanager6.patch: the package manager has
 #    IPackageManager6, so Office's service no longer crashes at 95%;
 #  - ntdll-new-security-object.patch: valid descriptors are called valid
