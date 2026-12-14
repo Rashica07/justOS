@@ -1,0 +1,18 @@
+# Vulkan through the host's GPU: virtio-gpu with venus (the workflow starts
+# QEMU with it, see "# gpu: venus"), Mesa's venus driver on justOS's render
+# node /dev/dri/renderD128. vulkaninfo lists the devices: the one of venus
+# ("Virtio-GPU Venus") and lavapipe's.
+#
+# gpu: venus
+serial cd sys:/usr/bin
+serial ./sh -c "ls -l /dev/dri; ls /sys/dev/char/226:128/device; cat /sys/dev/char/226:128/device/uevent"
+wait 5
+serial ./sh -c "ls /usr/share/vulkan/icd.d"
+wait 5
+serial ./sh -c "VN_DEBUG=init MESA_DEBUG=1 ./vulkaninfo --summary 2>&1 | head -n 80"
+wait 60
+shot vulkaninfo
+serial ./sh -c "VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/virtio_icd.json VN_DEBUG=init ./vulkaninfo 2>&1 | grep -a -i -E 'deviceName|driverName|apiVersion|ERROR|venus|vn_' | head -n 40"
+wait 60
+serial shutdown
+wait 20

@@ -137,9 +137,11 @@ LINUX_SKIP ?= dictionaries-common
 WINE_PKGS := wine wine64 libwine fonts-wine
 # 3D drawn by the processor, for Windows programs (Direct3D through
 # wined3d, OpenGL, Vulkan) and Firefox's WebGL: Mesa's llvmpipe behind EGL
-# on Wayland (wl_shm buffers, no GPU), and lavapipe for Vulkan (debroot.py
-# keeps only that one of Mesa's Vulkan drivers).
-WINE_PKGS += libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libwayland-egl1 mesa-vulkan-drivers libvulkan1
+# on Wayland (wl_shm buffers, no GPU), and lavapipe for Vulkan; with a
+# virtio-gpu offering 3D, venus hands Vulkan to the host's GPU (debroot.py
+# keeps only those two of Mesa's Vulkan drivers). vulkaninfo and vkcube to
+# check which one answers.
+WINE_PKGS += libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libwayland-egl1 mesa-vulkan-drivers libvulkan1 vulkan-tools
 # Typefaces with the measures of Windows's: Liberation (Arial, Times New
 # Roman, Courier New), Carlito (Calibri), Caladea (Cambria); winelook.py
 # puts them in place of those names, so documents and dialogs laid out for

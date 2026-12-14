@@ -68,11 +68,12 @@ DOCS = ("usr/share/doc/", "usr/share/man/", "usr/share/info/", TRANSLATIONS, "us
         "usr/lib/x86_64-linux-gnu/gconv/", "usr/share/hunspell-bdic/")
 
 # Mesa's Vulkan drivers for graphics cards justOS has no driver for (and
-# their layers): only lavapipe, which draws with the processor, is kept
-# (libvulkan_lvp.so, icd.d/lvp_icd.json). 70 MiB.
+# their layers): only lavapipe, which draws with the processor, and venus
+# (libvulkan_virtio.so, icd.d/virtio_icd.json), which hands Vulkan to the
+# host's GPU through virtio-gpu, are kept. 60 MiB.
 VULKAN = "usr/lib/x86_64-linux-gnu/libvulkan_"
-DROPPED = tuple(f"{VULKAN}{d}.so" for d in ("intel", "intel_hasvk", "nouveau", "radeon", "virtio", "gfxstream")) + \
-    tuple(f"usr/share/vulkan/icd.d/{d}_icd.json" for d in ("intel", "intel_hasvk", "nouveau", "radeon", "virtio", "gfxstream_vk")) + \
+DROPPED = tuple(f"{VULKAN}{d}.so" for d in ("intel", "intel_hasvk", "nouveau", "radeon", "gfxstream")) + \
+    tuple(f"usr/share/vulkan/icd.d/{d}_icd.json" for d in ("intel", "intel_hasvk", "nouveau", "radeon", "gfxstream_vk")) + \
     ("usr/lib/x86_64-linux-gnu/libVkLayer_", "usr/share/vulkan/implicit_layer.d/", "usr/share/vulkan/explicit_layer.d/",
      "usr/bin/mesa-overlay-control.py")
 

@@ -73,6 +73,29 @@ jobs:
           sudo apt-get install -y nasm qemu-system-x86 musl-tools gcc-mingw-w64-x86-64 gcc-mingw-w64-i686 ovmf flex bison libwayland-dev libxkbcommon-dev libxkbregistry-dev libegl-dev libxml-libxml-perl
           rustup show
 
+      # A steps script with the line "# gpu: venus" runs with a GPU that
+      # does 3D: virtio-gpu with venus (Vulkan), from a QEMU built by
+      # scripts/build-qemu-venus.sh (kept in the cache between runs).
+      - name: GPU
+        id: gpu
+        run: |
+          if grep -q '^# gpu: venus' "scripts/gui/${{ inputs.steps }}.steps"; then echo venus=1 >> "$GITHUB_OUTPUT"; fi
+
+      - name: QEMU cache
+        if: steps.gpu.outputs.venus == '1'
+        uses: actions/cache@v4
+        with:
+          path: build/qemu-venus
+          key: qemu-venus-${{ hashFiles('scripts/build-qemu-venus.sh', 'tools/qemu/egl-surfaceless.patch') }}
+
+      - name: QEMU with venus
+        if: steps.gpu.outputs.venus == '1'
+        run: |
+          sudo apt-get install -y meson ninja-build python3-venv libglib2.0-dev libpixman-1-dev libslirp-dev \
+            libepoxy-dev libgbm-dev libdrm-dev libvulkan-dev libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers
+          scripts/build-qemu-venus.sh build/qemu-venus
+          rm -rf build/qemu-venus/src/*/build
+
       - name: Build
         run: make image IMAGE=build/justos-gui.img SIZE=${{ inputs.size }}
 
@@ -143,8 +166,18 @@ jobs:
             python3 scripts/fake-disk.py build/win.img 16G gpt-free
             export USB=1 QEMU_OPTS="-drive file=build/win.img,format=raw,if=none,id=w -device nvme,drive=w,serial=win00001"
           fi
+          DISPLAY_DEV="VGA,xres=${SCREEN%x*},yres=${SCREEN#*x}"
+          if [ "${{ steps.gpu.outputs.venus }}" = 1 ]; then
+            # Guest memory shared with virglrenderer (blob resources), the
+            # host's GL through EGL without a window (llvmpipe), and Vulkan
+            # through lavapipe.
+            export QEMU=build/qemu-venus/bin/qemu-system-x86_64 LD_LIBRARY_PATH=$PWD/build/qemu-venus/lib
+            DISPLAY_DEV="virtio-gpu-gl-pci,venus=on,blob=on,hostmem=2G,xres=${SCREEN%x*},yres=${SCREEN#*x}"
+            export QEMU_OPTS="${QEMU_OPTS:-} -L /usr/share/qemu -L /usr/share/seabios -display egl-headless \
+              -object memory-backend-memfd,id=mem,size=8G,share=on -machine memory-backend=mem"
+          fi
           UEFI=1 SCREEN="$SCREEN" timeout 6000 python3 scripts/gui-shots.py build/justos-gui.img build/gui.steps build/gui-shots \
-            -m 8G -smp 4 -enable-kvm -cpu host -vga none -device "VGA,xres=${SCREEN%x*},yres=${SCREEN#*x}" | tee build/gui-shots/shots.txt
+            -m 8G -smp 4 -enable-kvm -cpu host -vga none -device "$DISPLAY_DEV" | tee build/gui-shots/shots.txt
           grep -a -E 'FATAL|breakpoint at|Check failed' build/gui-shots/serial.log | sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' | cut -c1-300 | head -20 || true
 
       - name: Collect
