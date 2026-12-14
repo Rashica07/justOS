@@ -1,0 +1,34 @@
+# VLC alone: its NSIS installer (it ends in seconds and vlc.exe does not
+# start, c0000135), what it leaves in Program Files, and the zip version
+# started from its folder.
+# download vlc.exe https://download.videolan.org/pub/videolan/vlc/3.0.21/win64/vlc-3.0.21-win64.exe
+# download vlczip/ https://download.videolan.org/pub/videolan/vlc/3.0.21/win64/vlc-3.0.21-win64.zip
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 150
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ls -la /home /home/vlczip
+serial ./wine64 cmd /v:on /c "Z:\home\vlc.exe /S & echo !M!-vlcexe=!errorlevel!"
+until 900 inst-vlcexe=
+wait 180
+shot installer
+serial ./wine64 cmd /c dir /s "C:\Program Files\VideoLAN"
+wait 30
+serial ls -la "/home/.wine/drive_c/Program Files/VideoLAN/VLC"
+wait 10
+serial ./wine64 "C:\Program Files\VideoLAN\VLC\vlc.exe" --no-qt-privacy-ask &
+wait 120
+shot vlc
+serial ./wine64 taskkill /f /im vlc.exe
+wait 15
+serial ./wine64 cmd /c "cd /d Z:\home\vlczip\vlc-3.0.21 && dir vlc.exe libvlc.dll && start vlc.exe --no-qt-privacy-ask"
+wait 120
+shot vlczip
+serial ./wine64 taskkill /f /im vlc.exe
+wait 15
