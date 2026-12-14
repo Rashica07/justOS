@@ -781,11 +781,25 @@ finestra, e `node.exe` esegue uno script (`scripts/gui/winapps33.steps`). Java
 `GetProcessGroupAffinity` non c'era (`kernelbase-process-group-affinity.patch`,
 `scripts/gui/winapps37.steps`, senza più l'avviso).
 OBS Studio si avvia e mostra il suo avviso che sotto Wine alcune funzioni
-sono limitate. L'installatore di Brave senza opzioni arriva a
+sono limitate; con "Avvia comunque" si apre la finestra principale con la
+configurazione guidata (`scripts/gui/winapps38.steps`). Si fermava su
+`D3DKMTSetProcessSchedulingPriorityClass`, che in Wine mancava
+(`gdi32-d3dkmt-scheduling-priority.patch`), e l'anteprima restava senza
+swap chain perché `GetFrameLatencyWaitableObject` delle swap chain D3D11
+dava NULL (`dxgi-swapchain-frame-latency-waitable.patch`). L'installatore di Brave senza opzioni arriva a
 "Installazione completata" e mette il browser in `C:\Program
 Files\BraveSoftware`; Brave apre la sua pagina "Nuova scheda"
 (`scripts/gui/winapps35.steps`). Con `--system-level` l'installatore si
 ferma invece con l'errore 0x80040c01.
+
+**GIMP, Audacity, KeePassXC, ShareX, Python, Git.** Gli installatori
+ufficiali finiscono senza errori (Inno Setup con `/VERYSILENT`, gli MSI con
+`/qn`, Python con `/quiet InstallAllUsers=1`). GIMP 3.0.4 cerca i plug-in
+al primo avvio (alcuni minuti) e poi apre la finestra con "Benvenuti a
+GIMP"; Audacity apre il progetto vuoto con la domanda sugli aggiornamenti,
+KeePassXC la pagina per creare o aprire un database, ShareX il suo
+benvenuto. `python.exe` (3.13) importa `ssl` e `sqlite3`, `git.exe` dice
+la sua versione (`scripts/gui/winapps39.steps`, `scripts/gui/winapps40.steps`).
 
 **Spotify, Slack, Notion, Obsidian.** Ognuno si installa col suo
 installatore (Spotify con `/silent`, Slack con `-s`, Notion e Obsidian con
