@@ -1,0 +1,24 @@
+# VLC's NSIS installer, saved as vlcsetup.exe: in winapps43.steps, saved as
+# vlc.exe, it found itself with nsProcess ("is vlc.exe running?") and left
+# silently with nothing copied. Then VLC plays a sound file in its window.
+# download vlcsetup.exe https://download.videolan.org/pub/videolan/vlc/3.0.21/win64/vlc-3.0.21-win64.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 150
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\vlcsetup.exe /S & echo !M!-vlc=!errorlevel!"
+until 900 inst-vlc=
+wait 60
+serial ./wine64 cmd /c dir "C:\Program Files\VideoLAN\VLC\*.exe"
+wait 20
+serial ./wine64 "C:\Program Files\VideoLAN\VLC\vlc.exe" --no-qt-privacy-ask "C:\windows\Media\tada.wav" &
+wait 120
+shot vlc
+serial ./wine64 taskkill /f /im vlc.exe
+wait 15
