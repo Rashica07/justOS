@@ -1,0 +1,46 @@
+# More Windows programs, each with its own installer, run silently
+# (inst-<name>=<code>): the .NET 8 desktop runtime with HandBrake (WPF),
+# ONLYOFFICE Desktop Editors and Joplin (Electron). Then each program opens
+# in its window (<name>.jpg) and is closed.
+# download dotnet8.exe https://aka.ms/dotnet/8.0/windowsdesktop-runtime-win-x64.exe
+# download handbrake.exe gh:HandBrake/HandBrake:HandBrake-[0-9.]+-x86_64-Win_GUI\.exe
+# download onlyoffice.exe gh:ONLYOFFICE/DesktopEditors:DesktopEditors_x64\.exe
+# download joplin.exe gh:laurent22/joplin:Joplin-Setup-[0-9.]+\.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 150
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\dotnet8.exe /install /quiet /norestart & echo !M!-dotnet8=!errorlevel!"
+until 1200 inst-dotnet8=
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\handbrake.exe /S & echo !M!-handbrake=!errorlevel!"
+until 900 inst-handbrake=
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\onlyoffice.exe /VERYSILENT /ALLUSERS /NORESTART /SUPPRESSMSGBOXES & echo !M!-onlyoffice=!errorlevel!"
+until 1200 inst-onlyoffice=
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\joplin.exe /S /allusers & echo !M!-joplin=!errorlevel!"
+until 900 inst-joplin=
+shot installed
+serial ./wine64 cmd /c dir /b "C:\Program Files" "C:\Program Files\dotnet\shared\Microsoft.WindowsDesktop.App"
+wait 10
+serial ./wine64 "C:\Program Files\HandBrake\HandBrake.exe" &
+wait 180
+shot handbrake
+serial ./wine64 taskkill /f /im HandBrake.exe
+wait 15
+serial ./wine64 "C:\Program Files\ONLYOFFICE\DesktopEditors\DesktopEditors.exe" &
+wait 180
+shot onlyoffice
+serial ./wine64 taskkill /f /t /im DesktopEditors.exe /im editors.exe
+wait 15
+serial ./wine64 cmd /c "if exist "C:\Program Files\Joplin\Joplin.exe" (start "" "C:\Program Files\Joplin\Joplin.exe") else (start "" "%LOCALAPPDATA%\Programs\Joplin\Joplin.exe")"
+wait 180
+shot joplin
+serial ./wine64 taskkill /f /t /im Joplin.exe
+wait 15
+serial shutdown
+wait 30
