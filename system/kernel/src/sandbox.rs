@@ -140,9 +140,27 @@ pub fn who(pid: u32) -> Option<App> {
     if !crate::user::is_linux(pid) {
         return None;
     }
+    // A Windows program is the one Wine runs in this process, not the
+    // launcher the run started from ("start.exe" for a double-clicked
+    // program, "cmd.exe"): the microphone question named "start".
+    if let Some(own) = crate::user::thread_name(pid).filter(|t| windows_program(t)) {
+        let exe = crate::user::exe_of(pid)?;
+        return Some(linux_app(&format!("{exe}"), Some(&own)));
+    }
     let run = crate::user::run_of(pid);
     let exe = crate::user::exe_of(run)?;
     Some(linux_app(&format!("{exe}"), crate::user::thread_name(run).as_deref()))
+}
+
+/// A thread name Wine gives a Windows program's process ("obs64.exe"), but
+/// not one of Wine's own launchers and services.
+fn windows_program(thread: &str) -> bool {
+    const WINE: [&str; 12] = [
+        "start.exe", "cmd.exe", "conhost.exe", "explorer.exe", "services.exe", "winedevice.exe",
+        "rundll32.exe", "wineboot.exe", "plugplay.exe", "svchost.exe", "rpcss.exe", "winemenubuilder.exe",
+    ];
+    let t = thread.to_ascii_lowercase();
+    t.ends_with(".exe") && !WINE.contains(&t.as_str())
 }
 
 /// The app a Linux program file is (`exe`, "sys:/usr/lib/firefox-esr/
