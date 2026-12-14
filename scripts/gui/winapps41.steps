@@ -1,0 +1,47 @@
+# VLC from its MSI (the NSIS installer left no vlc.exe in winapps40.steps)
+# and from the NSIS installer again, listing what each leaves; LibreOffice
+# with SAL_SKIA=raster, then with the defaults and +seh, to find where it
+# crashed at its first start in winapps39.steps.
+# download vlc.msi https://download.videolan.org/pub/videolan/vlc/3.0.21/win64/vlc-3.0.21-win64.msi
+# download vlc.exe https://download.videolan.org/pub/videolan/vlc/3.0.21/win64/vlc-3.0.21-win64.exe
+# download libreoffice.msi https://downloadarchive.documentfoundation.org/libreoffice/old/25.2.5.2/win/x86_64/LibreOffice_25.2.5.2_Win_x86-64.msi
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 150
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ls -la /home
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\vlc.exe /S & echo !M!-vlcexe=!errorlevel!"
+until 900 inst-vlcexe=
+wait 120
+serial ./wine64 cmd /c dir /s "C:\Program Files\VideoLAN"
+wait 20
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\vlc.msi /qn & echo !M!-vlcmsi=!errorlevel!"
+until 900 inst-vlcmsi=
+serial ./wine64 cmd /c dir "C:\Program Files\VideoLAN\VLC"
+wait 20
+serial ./wine64 "C:\Program Files\VideoLAN\VLC\vlc.exe" --no-qt-privacy-ask &
+wait 120
+shot vlc
+serial ./wine64 taskkill /f /im vlc.exe
+wait 15
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\libreoffice.msi /qn & echo !M!-libreoffice=!errorlevel!"
+until 1500 inst-libreoffice=
+serial export SAL_SKIA=raster
+serial ./wine64 "C:\Program Files\LibreOffice\program\soffice.exe" --writer &
+wait 600
+shot libreoffice-raster
+serial ./wine64 taskkill /f /t /im soffice.exe /im soffice.bin
+wait 15
+serial unset SAL_SKIA
+serial export WINEDEBUG=err+all,fixme-all,+seh,+loaddll
+serial ./wine64 "C:\Program Files\LibreOffice\program\soffice.exe" --writer &
+wait 300
+shot libreoffice
+serial ./wine64 taskkill /f /t /im soffice.exe /im soffice.bin
+wait 15
