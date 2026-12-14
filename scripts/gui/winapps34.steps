@@ -1,0 +1,52 @@
+# What winapps33.steps left open: where Brave's per-user installer puts
+# brave.exe and whether it opens, Java's version (on stderr), and OBS Studio
+# past its own warning about Wine (Enter: "Avvia comunque").
+#
+# download obs.exe gh:obsproject/obs-studio:OBS-Studio-[0-9.]+-Windows(-x64)?-Installer\.exe
+# download brave.exe gh:brave/brave-browser:BraveBrowserStandaloneSetup\.exe
+# download temurin.msi gh:adoptium/temurin21-binaries:OpenJDK21U-jdk_x64_windows_hotspot_[0-9_.]+\.msi
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\obs.exe /S & echo !M!-obs=!errorlevel!"
+until 900 inst-obs=
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\temurin.msi /qn & echo !M!-temurin=!errorlevel!"
+until 900 inst-temurin=
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\brave.exe & echo !M!-brave=!errorlevel!" &
+until 1200 inst-brave=
+wait 30
+shot brave-installed
+serial cd sys:/usr/bin
+serial ./sh -c "find /home/.wine/drive_c -iname brave.exe -o -iname java.exe | head -8; echo find-$(echo done)"
+until 300 find-done
+serial ./sh -c "j=$(find /home/.wine/drive_c -iname java.exe | head -1); echo java=$j"
+wait 20
+serial cd sys:/usr/lib/wine
+serial ./wine64 cmd /v:on /c "for /d %d in ("C:\Program Files\Eclipse Adoptium\jdk-*") do "%d\bin\java.exe" -version 2>&1 & echo java-!M:inst=ok!=!errorlevel!"
+wait 90
+serial cd sys:/usr/bin
+serial ./sh -c "b=$(find /home/.wine/drive_c -iname brave.exe | grep -iv 'update\|temp' | head -1); echo brave=$b; cd /usr/lib/wine && ./wine64 \"$b\" --no-first-run about:version &"
+serial cd sys:/usr/lib/wine
+wait 180
+shot brave
+serial ./wine64 taskkill /f /t /im brave.exe
+wait 15
+serial ./wine64 cmd /c "cd /d C:\Program Files\obs-studio\bin\64bit && start obs64.exe --disable-updater"
+wait 120
+shot obs-warning
+key ret
+wait 120
+shot obs
+wait 60
+shot obs2
+serial ./wine64 taskkill /f /im obs64.exe
+wait 10
+serial shutdown
+wait 20
