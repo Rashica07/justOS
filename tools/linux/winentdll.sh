@@ -94,6 +94,9 @@
 #  - gdi32-d3dkmt-scheduling-priority.patch:
 #    D3DKMTSetProcessSchedulingPriorityClass and its Get counterpart, which
 #    OBS Studio calls once Direct3D 11 is up (it stopped there);
+#  - dxgi-swapchain-frame-latency-waitable.patch: the frame latency
+#    waitable object of D3D11 swap chains, a semaphore freed by each
+#    Present; OBS Studio's preview stayed black without it;
 #  - kernel32-set-file-short-name.patch: SetFileShortNameA/W, which Word
 #    calls at start, exist and fail as on a volume without short names;
 #  - msvcp140-tzdb.patch: std::chrono's time zone database (Word asks for

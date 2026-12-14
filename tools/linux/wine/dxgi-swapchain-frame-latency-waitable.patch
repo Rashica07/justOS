@@ -1,0 +1,134 @@
+dxgi: frame latency waitable object for D3D11 swap chains.
+
+GetFrameLatencyWaitableObject returned NULL and Set/GetMaximumFrameLatency
+were E_NOTIMPL stubs, so OBS Studio failed to create its preview swap chain
+("Failed to GetFrameLatencyWaitableObject") and the preview stayed black.
+A semaphore now backs the waitable object: it starts with one frame slot,
+each Present frees one slot, and SetMaximumFrameLatency adds slots.
+
+(Applied after dxgi-sequential-keep-contents.patch, whose Present it extends.)
+
+--- a/dlls/dxgi/dxgi_private.h
++++ b/dlls/dxgi/dxgi_private.h
+@@ -183,6 +183,9 @@
+     IDXGIOutput *target;
+     LONG present_count;
+     LONG in_set_fullscreen_state;
++
++    HANDLE frame_latency_event;
++    UINT frame_latency;
+ };
+ 
+ HRESULT d3d11_swapchain_init(struct d3d11_swapchain *swapchain, struct dxgi_device *device,
+--- a/dlls/dxgi/device.c
++++ b/dlls/dxgi/device.c
+@@ -468,6 +468,15 @@
+         return hr;
+     }
+ 
++    object->frame_latency = 1;
++    if (desc->Flags & DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT)
++    {
++        /* The waitable object is signaled once for each frame the application may queue. */
++        if (!(object->frame_latency_event = CreateSemaphoreW(NULL, 1,
++                DXGI_FRAME_LATENCY_MAX, NULL)))
++            WARN("Failed to create frame latency semaphore, error %lu.\n", GetLastError());
++    }
++
+     TRACE("Created swapchain %p.\n", object);
+ 
+     *swapchain = (IDXGISwapChain1 *)&object->IDXGISwapChain4_iface;
+--- a/dlls/dxgi/swapchain.c
++++ b/dlls/dxgi/swapchain.c
+@@ -240,6 +240,8 @@
+             IDXGIOutput_Release(swapchain->target);
+         }
+         IWineDXGIFactory_Release(swapchain->factory);
++        if (swapchain->frame_latency_event)
++            CloseHandle(swapchain->frame_latency_event);
+         wined3d_swapchain_decref(swapchain->wined3d_swapchain);
+         IWineDXGIDevice_Release(device);
+     }
+@@ -352,6 +354,9 @@
+     {
+         InterlockedIncrement(&swapchain->present_count);
+         d3d11_swapchain_keep_contents(swapchain);
++        /* Presentation is synchronous here, so the frame slot is free again right away. */
++        if (swapchain->frame_latency_event)
++            ReleaseSemaphore(swapchain->frame_latency_event, 1, NULL);
+     }
+     return hr;
+ }
+@@ -809,23 +814,66 @@
+ 
+ static HRESULT STDMETHODCALLTYPE d3d11_swapchain_SetMaximumFrameLatency(IDXGISwapChain4 *iface, UINT max_latency)
+ {
+-    FIXME("iface %p, max_latency %u stub!\n", iface, max_latency);
++    struct d3d11_swapchain *swapchain = d3d11_swapchain_from_IDXGISwapChain4(iface);
+ 
+-    return E_NOTIMPL;
++    TRACE("iface %p, max_latency %u.\n", iface, max_latency);
++
++    if (!swapchain->frame_latency_event)
++    {
++        WARN("DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT not set for swap chain %p.\n", iface);
++        return DXGI_ERROR_INVALID_CALL;
++    }
++
++    if (!max_latency || max_latency > DXGI_FRAME_LATENCY_MAX)
++    {
++        WARN("Invalid maximum frame latency %u.\n", max_latency);
++        return DXGI_ERROR_INVALID_CALL;
++    }
++
++    if (max_latency > swapchain->frame_latency)
++        ReleaseSemaphore(swapchain->frame_latency_event, max_latency - swapchain->frame_latency, NULL);
++    swapchain->frame_latency = max_latency;
++    return S_OK;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d3d11_swapchain_GetMaximumFrameLatency(IDXGISwapChain4 *iface, UINT *max_latency)
+ {
+-    FIXME("iface %p, max_latency %p stub!\n", iface, max_latency);
++    struct d3d11_swapchain *swapchain = d3d11_swapchain_from_IDXGISwapChain4(iface);
+ 
+-    return E_NOTIMPL;
++    TRACE("iface %p, max_latency %p.\n", iface, max_latency);
++
++    if (!max_latency)
++        return DXGI_ERROR_INVALID_CALL;
++    if (!swapchain->frame_latency_event)
++    {
++        WARN("DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT not set for swap chain %p.\n", iface);
++        return DXGI_ERROR_INVALID_CALL;
++    }
++
++    *max_latency = swapchain->frame_latency;
++    return S_OK;
+ }
+ 
+ static HANDLE STDMETHODCALLTYPE d3d11_swapchain_GetFrameLatencyWaitableObject(IDXGISwapChain4 *iface)
+ {
+-    FIXME("iface %p stub!\n", iface);
++    struct d3d11_swapchain *swapchain = d3d11_swapchain_from_IDXGISwapChain4(iface);
++    HANDLE dup;
++
++    TRACE("iface %p.\n", iface);
+ 
+-    return NULL;
++    if (!swapchain->frame_latency_event)
++    {
++        WARN("DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT not set for swap chain %p.\n", iface);
++        return NULL;
++    }
++
++    if (!DuplicateHandle(GetCurrentProcess(), swapchain->frame_latency_event,
++            GetCurrentProcess(), &dup, 0, FALSE, DUPLICATE_SAME_ACCESS))
++    {
++        WARN("Failed to duplicate frame latency handle, error %lu.\n", GetLastError());
++        return NULL;
++    }
++    return dup;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d3d11_swapchain_SetMatrixTransform(IDXGISwapChain4 *iface,
