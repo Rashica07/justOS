@@ -94,6 +94,10 @@ jobs:
           sudo apt-get install -y meson ninja-build python3-venv libglib2.0-dev libpixman-1-dev libslirp-dev \
             libepoxy-dev libgbm-dev libdrm-dev libvulkan-dev libegl-mesa0 libgl1-mesa-dri mesa-vulkan-drivers
           scripts/build-qemu-venus.sh build/qemu-venus
+          # lavapipe exports and imports sync files (what venus needs for a
+          # swapchain) only with /dev/udmabuf.
+          sudo modprobe udmabuf && sudo chmod 666 /dev/udmabuf || echo "no udmabuf"
+          ls -l /dev/udmabuf || true
           rm -rf build/qemu-venus/src/*/build
 
       - name: Build
