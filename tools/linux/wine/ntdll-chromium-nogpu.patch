@@ -21,11 +21,13 @@ a folder named after its build (c1c08d4bc3\v8_context_snapshot.bin): a
 folder of the program's own folder with the snapshot counts as well. A program started with --disable-gpu by hand
 still gets --in-process-gpu: without it its window stays black.
 Joplin stops on any switch it does not know ("Unknown flag:
---disable-gpu-compositing") but --disable-gpu, so it gets only that.
+--disable-gpu-compositing") but --disable-gpu, and stops reading them at
+the first word without a dash: it gets --disable-gpu, then the other two
+written with a slash, which Chromium takes on Windows.
 
 --- a/dlls/ntdll/loader.c
 +++ b/dlls/ntdll/loader.c
-@@ -4318,6 +4318,137 @@
+@@ -4318,6 +4318,139 @@
  #endif
  }
  
@@ -101,8 +103,10 @@ Joplin stops on any switch it does not know ("Unknown flag:
 +static void chromium_no_gpu(void)
 +{
 +    static const WCHAR flag[] = L" --disable-gpu --disable-gpu-compositing --in-process-gpu";
-+    /* Joplin stops on any switch it does not know but --disable-gpu */
-+    static const WCHAR strict_flag[] = L" --disable-gpu";
++    /* Joplin stops on any switch it does not know but --disable-gpu; it
++     * stops reading switches at the first word without a dash, and on
++     * Windows Chromium takes a switch written with a slash too */
++    static const WCHAR strict_flag[] = L" --disable-gpu /disable-gpu-compositing /in-process-gpu";
 +    static const WCHAR *strict[] = { L"Joplin.exe" };
 +    const WCHAR *add = flag;
 +    SIZE_T add_len = ARRAY_SIZE(flag);
@@ -163,7 +167,7 @@ Joplin stops on any switch it does not know ("Unknown flag:
  /******************************************************************
   *		loader_init
   *
-@@ -4363,6 +4494,7 @@
+@@ -4363,6 +4496,7 @@
              InitializeListHead( &hash_table[i] );
  
          init_user_process_params();
