@@ -811,6 +811,18 @@ Salvato come `vlcsetup.exe` finisce con `/S` e VLC apre la finestra
 "Lettore multimediale VLC" (`scripts/gui/winapps44.steps`); anche lo zip
 funziona.
 
+**ONLYOFFICE, HandBrake, Joplin.** ONLYOFFICE Desktop Editors si installa
+con `/VERYSILENT` e apre la pagina iniziale con Documento, Foglio di
+calcolo, Presentazione e PDF (`scripts/gui/winapps45.steps`). HandBrake
+(WPF) chiede il runtime desktop di .NET 10: con quello installato
+(`/install /quiet`) apre la sua finestra principale. Joplin (Electron)
+rifiuta gli switch che non conosce ("Unknown flag:
+--disable-gpu-compositing"), tranne `--disable-gpu`, e smette di leggerli
+alla prima parola senza trattino: `ntdll-chromium-nogpu.patch` gli passa
+gli altri due scritti con la barra (`/in-process-gpu`), che Chromium accetta
+su Windows, e Joplin apre i suoi taccuini (`scripts/gui/winapps46.steps`,
+`scripts/gui/winapps47.steps`).
+
 **Spotify, Slack, Notion, Obsidian.** Ognuno si installa col suo
 installatore (Spotify con `/silent`, Slack con `-s`, Notion e Obsidian con
 `/S`) e apre la sua finestra: Spotify la pagina iniziale con l'accesso e il

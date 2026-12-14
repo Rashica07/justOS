@@ -8,7 +8,8 @@
 #  - ntdll-chromium-nogpu.patch: programs built on Chromium (Electron,
 #    CEF, and the browsers: Chromium, Chrome, Edge) draw in software
 #    inside the process that owns their window:
-#    Skia on llvmpipe fails and leaves their windows black;
+#    Skia on llvmpipe fails and leaves their windows black (Joplin, which
+#    refuses switches it does not know, gets them written with a slash);
 #  - stubs-electron.patch: functions Wine 10.0 leaves out (pen and touch
 #    devices, snapped windows, conditional ACEs, AppContainer SIDs, UI
 #    Automation) answer "not here", as Windows does without them. Chromium
