@@ -447,6 +447,25 @@ fn two_fingers_scroll() {
 }
 
 #[test]
+fn three_fingers_swipe() {
+    let mut g = Gestures::new((100_000, 60_000));
+    let mut frames = Vec::new();
+    for k in 0..=20 {
+        let x = 30_000 - k * 1000;
+        frames.push((k as u64 * 10, touch(&[(0, x, 30_000), (1, x + 12_000, 30_000), (2, x + 24_000, 30_000)])));
+    }
+    frames.push((300, touch(&[])));
+    let ev = run(&mut g, &frames);
+    // 20 mm to the left: a swipe that ends where the fingers did, with no
+    // click, scroll or motion of the pointer.
+    let swipes: Vec<(i32, i32)> = ev.iter().filter_map(|e| if let Event::Swipe(x, y) = e { Some((*x, *y)) } else { None }).collect();
+    assert_eq!(swipes.first(), Some(&(-2000, 0)));
+    assert_eq!(swipes.last(), Some(&(-20_000, 0)));
+    assert_eq!(ev.last(), Some(&Event::SwipeEnd));
+    assert!(ev.iter().all(|e| matches!(e, Event::Swipe(..) | Event::SwipeEnd)), "{ev:?}");
+}
+
+#[test]
 fn clickpad_and_palms() {
     let mut g = Gestures::new((100_000, 60_000));
     let mut press = touch(&[(0, 30_000, 30_000)]);

@@ -252,6 +252,16 @@ pub const INPUT_BUTTON: u32 = 3;
 /// Absolute position (tablets, touch screens): `code` is [`AXIS_X`] or
 /// [`AXIS_Y`], `value` goes from 0 to [`ABS_MAX`] across the screen.
 pub const INPUT_ABS: u32 = 4;
+/// A swipe of three or more fingers on a touchpad, which the desktop
+/// follows (desktops side by side, the overview above): `code`
+/// [`GESTURE_X`] or [`GESTURE_Y`] with how far the fingers went since the
+/// swipe began, in µm (right and down positive), then [`GESTURE_END`]
+/// when they lift.
+pub const INPUT_GESTURE: u32 = 5;
+
+pub const GESTURE_X: u32 = 0;
+pub const GESTURE_Y: u32 = 1;
+pub const GESTURE_END: u32 = 2;
 
 pub const ABS_MAX: i32 = 0x7FFF;
 

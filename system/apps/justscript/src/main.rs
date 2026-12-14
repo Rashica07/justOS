@@ -184,6 +184,11 @@ fn show(mut vm: Vm, title: String, base: String, assets: Vec<(String, Vec<u8>)>)
     win.set_menus(&menu_text);
     let mut light = justkit::color::light_chosen();
     arc_vm::theme::set_light(light);
+    // What the window showed before the program changed it, and since
+    // when: the change crossfades in over FADE_MS.
+    let mut fade: Option<(Vec<u32>, u64)> = None;
+    // The window's `every` handler, and when it last ran.
+    let mut last_tick = justrt::time::uptime_ms();
     loop {
         // The theme switched in Impostazioni: drawn again in the new one.
         justui::ui::refresh_theme();
@@ -194,6 +199,14 @@ fn show(mut vm: Vm, title: String, base: String, assets: Vec<(String, Vec<u8>)>)
         }
         if dirty {
             v.frame(&mut win.canvas, &nodes);
+            if let Some((old, at)) = &fade {
+                let t = justrt::time::uptime_ms().saturating_sub(*at);
+                if t >= FADE_MS || old.len() != win.canvas.px.len() {
+                    fade = None;
+                } else {
+                    crossfade(&mut win.canvas.px, old, ease(t));
+                }
+            }
             // A sidebar and the content: the window's two panes, as the
             // system's apps have them.
             if v.sidebar != sidebar {
@@ -203,15 +216,46 @@ fn show(mut vm: Vm, title: String, base: String, assets: Vec<(String, Vec<u8>)>)
             win.present();
             dirty = false;
         }
-        let wait = if v.animating {
+        let every = ticker(&nodes);
+        let now = justrt::time::uptime_ms();
+        if let Some((ms, action)) = every {
+            if now.saturating_sub(last_tick) >= ms {
+                last_tick = now;
+                match vm.dispatch(arc_vm::ui::UiEvent::Click(action)) {
+                    Ok(()) => v.error = None,
+                    Err(e) => v.error = Some(e.to_string()),
+                }
+                if let Some(code) = vm.exit_code() {
+                    return code;
+                }
+                match vm.render_view() {
+                    Ok(n) => {
+                        nodes = n;
+                        v.load_images(&nodes);
+                    }
+                    Err(e) => v.error = Some(e.to_string()),
+                }
+                dirty = true;
+                continue;
+            }
+        } else {
+            last_tick = now;
+        }
+        let wait = if fade.is_some() {
+            16
+        } else if v.animating {
             40
         } else if v.editing() {
             530
         } else {
             3_600_000
         };
+        let wait = match every {
+            Some((ms, _)) => wait.min((last_tick + ms).saturating_sub(now).max(1)),
+            None => wait,
+        };
         let Some(ev) = win.event(wait.min(2_000)) else {
-            if v.animating || v.blink() {
+            if fade.is_some() || v.animating || v.blink() {
                 dirty = true;
             }
             continue;
@@ -230,6 +274,7 @@ fn show(mut vm: Vm, title: String, base: String, assets: Vec<(String, Vec<u8>)>)
             return 0;
         }
         if let Some(e) = out.event {
+            fade = Some((win.canvas.px.clone(), justrt::time::uptime_ms()));
             match vm.dispatch(e) {
                 Ok(()) => v.error = None,
                 Err(e) => v.error = Some(e.to_string()),
@@ -259,6 +304,39 @@ fn show(mut vm: Vm, title: String, base: String, assets: Vec<(String, Vec<u8>)>)
         }
         dirty |= out.redraw;
     }
+}
+
+/// How long a change of the view takes to fade in.
+const FADE_MS: u64 = 180;
+
+/// How far into the fade (0..=255 of the new frame), easing out.
+fn ease(t: u64) -> u32 {
+    let x = 255 - (t.min(FADE_MS) * 255 / FADE_MS) as u32;
+    255 - x * x / 255
+}
+
+/// The old frame over the new one at 255 - `a`, channel by channel (alpha
+/// too: the window is glass); pixels that did not change stay as they are.
+fn crossfade(px: &mut [u32], old: &[u32], a: u32) {
+    for (p, &o) in px.iter_mut().zip(old) {
+        if *p == o {
+            continue;
+        }
+        let mut out = 0;
+        for sh in [0, 8, 16, 24] {
+            let n = (*p >> sh) & 0xFF;
+            let b = (o >> sh) & 0xFF;
+            out |= ((b * (255 - a) + n * a) / 255) << sh;
+        }
+        *p = out;
+    }
+}
+
+/// The window's `every: ms` and its handler, when it has both.
+fn ticker(nodes: &[UiNode]) -> Option<(u64, arc_vm::ui::ActionId)> {
+    let w = nodes.iter().find(|n| n.kind == UiKind::Window)?;
+    let ms = w.number(Attr::Every)?;
+    (ms >= 1.0).then_some((ms.max(16.0) as u64, w.action?))
 }
 
 /// The program's `print` and `input`.

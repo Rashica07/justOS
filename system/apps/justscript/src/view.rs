@@ -642,15 +642,15 @@ impl View {
         let sub = p.text_attr(Attr::Description);
         let block = self.kit.line(tf) + sub.map_or(0, |_| self.kit.line(sf) + 2);
         let mut y = r.y + 16 - block / 2;
-        self.kit.text_fit(c, tf, x, y + self.kit.line(tf) / 2, close.x - 8 - x, &p.text, TEXT);
+        self.kit.text_fit(c, tf, x, y + self.kit.line(tf) / 2, close.x - 8 - x, &p.text, text());
         y += self.kit.line(tf) + 2;
         if let Some(s) = sub {
-            self.kit.text_fit(c, sf, x, y + self.kit.line(sf) / 2, close.x - 8 - x, s, MUTED);
+            self.kit.text_fit(c, sf, x, y + self.kit.line(sf) / 2, close.x - 8 - x, s, muted());
         }
         let hot = self.is_hot(id | 2);
         c.fill_round(close, 14, if hot { white(18) } else { white(6) });
         c.stroke_round(close, 14, 1, white(12));
-        self.kit.icon_mid(c, "x", 16, close.x + 14, close.y + 14, if hot { TEXT } else { DIM });
+        self.kit.icon_mid(c, "x", 16, close.x + 14, close.y + 14, if hot { text() } else { dim() });
         if let Some(a) = p.action {
             self.hit(close, id | 2, Act::Click(a));
         }
@@ -892,7 +892,7 @@ impl View {
             }
             UiKind::Item => self.item(c, n, r, None),
             UiKind::Section => {
-                let color = self.color(n, Attr::Color).unwrap_or(MUTED);
+                let color = self.color(n, Attr::Color).unwrap_or(muted());
                 self.kit.section(c, r.x, r.y, r.w, &n.text, n.text_attr(Attr::Trailing), color);
             }
             UiKind::Panel => {
@@ -910,11 +910,11 @@ impl View {
                 let phase = (justrt::time::uptime_ms() % 800) as u32 * 1000 / 800;
                 self.kit.spinner(c, r.x + r.w / 2, r.y + 14, phase);
                 if !n.text.is_empty() {
-                    self.kit.text_center(c, Font::Body, r.x + r.w / 2, r.y + 44 + self.kit.line(Font::Body) / 2, &n.text, MUTED);
+                    self.kit.text_center(c, Font::Body, r.x + r.w / 2, r.y + 44 + self.kit.line(Font::Body) / 2, &n.text, muted());
                 }
             }
             UiKind::Metric => {
-                let color = self.color(n, Attr::Color).unwrap_or(TEXT);
+                let color = self.color(n, Attr::Color).unwrap_or(text());
                 self.kit.metric(c, r.x, r.y, n.text_attr(Attr::Text), &n.text, n.text_attr(Attr::Description), color);
             }
             UiKind::Detail => self.kit.detail(c, r, &n.text, n.text_attr(Attr::Trailing)),
@@ -1197,7 +1197,7 @@ impl View {
 
     fn label(&mut self, c: &mut Canvas, n: &UiNode, r: Rect) {
         let (f, size) = Self::label_font(n);
-        let color = self.color(n, Attr::Color).unwrap_or(TEXT);
+        let color = self.color(n, Attr::Color).unwrap_or(text());
         let line = self.kit.line(f);
         let mut x = r.x;
         if let Some(ch) = n.icon() {
@@ -1621,7 +1621,7 @@ impl View {
         }
         if kind != FieldKind::Search {
             if let Some(hint) = n.text_attr(Attr::Description) {
-                self.kit.paragraph(c, Font::Small, r.x, y + fh + 6, r.w, hint, MUTED, justkit::Align::Start);
+                self.kit.paragraph(c, Font::Small, r.x, y + fh + 6, r.w, hint, muted(), justkit::Align::Start);
             }
         }
     }
@@ -1632,7 +1632,7 @@ impl View {
         match n.choice(Attr::Style).unwrap_or("view") {
             "form" => (Font::Title, Font::Body, white(55), 4, 12),
             "hero" => (Font::Title, Font::Text16, white(65), 14, 12),
-            _ => (Font::Title, Font::Text16, MUTED, 6, 20),
+            _ => (Font::Title, Font::Text16, muted(), 6, 20),
         }
     }
 
@@ -1675,7 +1675,7 @@ impl View {
                 self.kit.online_dot(c, cx + 44 - 9, r.y + 88 - 9);
             }
             let mut y = r.y + 88 + 20;
-            self.kit.text_center(c, Font::Title, cx, y + self.kit.line(Font::Title) / 2, &n.text, TEXT);
+            self.kit.text_center(c, Font::Title, cx, y + self.kit.line(Font::Title) / 2, &n.text, text());
             y += self.kit.line(Font::Title) + 6;
             if let Some(s) = n.text_attr(Attr::Description) {
                 self.kit.text_center(c, Font::Text16, cx, y + self.kit.line(Font::Text16) / 2, s, white(60));
@@ -1694,10 +1694,10 @@ impl View {
         let mut tx = x;
         let line = self.kit.line(tf);
         if let Some(ch) = n.icon() {
-            self.kit.glyph(c, ch, 26, tx, r.y + line / 2 - 13, TEXT);
+            self.kit.glyph(c, ch, 26, tx, r.y + line / 2 - 13, text());
             tx += 26 + 12;
         }
-        let mut y = r.y + self.kit.paragraph(c, tf, tx, r.y, tw - (tx - x), &n.text, TEXT, justkit::Align::Start).max(line);
+        let mut y = r.y + self.kit.paragraph(c, tf, tx, r.y, tw - (tx - x), &n.text, text(), justkit::Align::Start).max(line);
         if let Some(s) = n.text_attr(Attr::Description) {
             y += gap;
             self.kit.paragraph(c, sf, x, y, tw, s, sc, justkit::Align::Start);
@@ -1756,7 +1756,7 @@ impl View {
             }
             None => {
                 c.fill_round(r, rad.max(8), white(4));
-                self.kit.icon_mid(c, "image-off", 24, r.x + r.w / 2, r.y + r.h / 2, MUTED);
+                self.kit.icon_mid(c, "image-off", 24, r.x + r.w / 2, r.y + r.h / 2, muted());
             }
         }
         if let Some(b) = self.color(n, Attr::Border) {
@@ -1853,7 +1853,7 @@ impl View {
         let x0 = r.x;
         // Header: the month in bold, the two arrows joined at the right.
         let title = format!("{} {}", MONTHS[m as usize - 1], y);
-        self.kit.text_mid(c, Font::Strong20, x0 + 4, r.y + 23, &title, TEXT);
+        self.kit.text_mid(c, Font::Strong20, x0 + 4, r.y + 23, &title, text());
         for (i, (glyph, step, radii)) in
             [("chevron-left", -1, [23, 8, 8, 23]), ("chevron-right", 1, [8, 23, 23, 8])].into_iter().enumerate()
         {
@@ -1861,7 +1861,7 @@ impl View {
             let pid = id | (4 + i as u64);
             let fill = if self.is_hot(pid) { rgba(40, 40, 47, 168) } else { rgba(22, 22, 27, 148) };
             c.fill_round_corners(piece, radii, fill);
-            self.kit.icon_mid(c, glyph, 20, piece.x + 23, piece.y + 23, TEXT);
+            self.kit.icon_mid(c, glyph, 20, piece.x + 23, piece.y + 23, text());
             self.hit(piece, pid, Act::Month(id, step));
         }
         // Weekdays, Monday first.
@@ -1900,9 +1900,9 @@ impl View {
         } else if d.outside {
             (white(4), white(45), radii, justkit::font(15, justkit::Weight::Regular))
         } else if d.today {
-            (white(22), TEXT, radii, Font::Strong15)
+            (white(22), text(), radii, Font::Strong15)
         } else {
-            (if d.hover { white(18) } else { white(10) }, TEXT, radii, justkit::font(15, justkit::Weight::Regular))
+            (if d.hover { white(18) } else { white(10) }, text(), radii, justkit::font(15, justkit::Weight::Regular))
         };
         c.fill_round_corners(r, radii, fill);
         self.kit.text_center(c, f, r.x + r.w / 2, r.y + r.h / 2, &format!("{label}"), ink);

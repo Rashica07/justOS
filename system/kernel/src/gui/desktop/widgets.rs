@@ -22,25 +22,16 @@
 
 use super::*;
 use crate::sync::IrqLock;
+use super::shell::th;
 use justgfx::gfx::even;
 use justshell::anim::{Curve, Drop, Tween, DROP_MS, EASE, SPRING};
 use justshell::round;
 use justshell::widgets::{Chip, Chips, Grid, Kind, Layout, Placed, Size as WSize, CHIP_GAP, CHIP_H, CHIP_W};
 
 // The bar's dark glass and its text: full, .62 and .42 white.
-const T1: u32 = 0xFFFF_FFFF;
-const T2: u32 = 0x9EFF_FFFF;
-const T3: u32 = 0x6BFF_FFFF;
-const FILL: u32 = 0x12FF_FFFF;
-const FILL_H: u32 = 0x24FF_FFFF;
-const LINE: u32 = 0x1FFF_FFFF;
-const TRACK: u32 = 0x26FF_FFFF;
-const GLASS: u32 = 0xAD10_121A;
-const GLASS_SOLID: u32 = 0xE610_121A;
 const GREEN: u32 = 0xFF30_D158;
 const RED: u32 = 0xFFFF_6B61;
 const ORANGE: u32 = 0xFFFF_5A14;
-const INK: u32 = 0xFF00_0000;
 
 /// A widget's corner and the room inside its edge.
 const RAD: i32 = 30;
@@ -116,6 +107,9 @@ pub(super) struct Desk {
     read: Option<(bool, Option<String>)>,
     /// Each widget's frame as it moves (x, y, w, h).
     frames: Vec<(Kind, [Tween; 4])>,
+    /// Where the moving widgets were at the last frame, to draw the
+    /// wallpaper there again (a slow frame can leave a gap behind).
+    trail: Vec<Rect>,
     /// Widgets that came a moment ago, and those taken away (with their
     /// frame then).
     born: Vec<(Kind, u64)>,
@@ -140,6 +134,7 @@ impl Desk {
             mon: Rect::EMPTY,
             read: None,
             frames: Vec::new(),
+            trail: Vec::new(),
             born: Vec::new(),
             gone: Vec::new(),
             edit: None,
@@ -646,8 +641,14 @@ impl Desktop {
     pub(super) fn desk_frame(&mut self, l: &mut Looper) {
         let now = ms();
         let moving = self.desk.frames.iter().any(|(_, f)| f.iter().any(|t| t.moving(now) || now < t.end() + 40));
+        for r in core::mem::take(&mut self.desk.trail) {
+            l.damage(r);
+        }
         if moving || self.desk.born.iter().any(|(_, at)| now < at + POP_MS + 40) || !self.desk.gone.is_empty() {
             self.damage_widgets(l);
+            if moving {
+                self.desk.trail = self.desk.frames.iter().filter_map(|(k, _)| self.frame_of(*k, now)).map(|f| ui::with_shadow(f).grow(14)).collect();
+            }
             for (p, r, _) in &self.desk.gone {
                 let _ = p;
                 l.damage(ui::with_shadow(*r).grow(14));
@@ -1074,6 +1075,13 @@ impl Desktop {
 
     /// The widgets and the chips, on the wallpaper.
     pub(super) fn draw_desk(&self, c: &mut Canvas, r: Rect) {
+        // In the light theme too, as the dock is.
+        let was = justkit::color::themed(true);
+        self.draw_desk_themed(c, r);
+        justkit::color::themed(was);
+    }
+
+    fn draw_desk_themed(&self, c: &mut Canvas, r: Rect) {
         let now = ms();
         let held = self.desk.edit.as_ref().and_then(|e| e.held).filter(|h| h.moved && !h.resize).map(|h| h.kind);
         let edit_k = self.edit_k(now);
@@ -1104,8 +1112,8 @@ impl Desktop {
                     let (cc, rr) = self.desk.grid.cell_near(f.x - m.x, f.y - m.y);
                     if let Some((c2, r2)) = self.desk.layout.nearest(&self.desk.grid, p.size, cc, rr, Some(i)) {
                         let g = self.place_rect(&Placed { col: c2, row: r2, ..p });
-                        c.fill_squircle(g, even(RAD), 0x1FFF_FFFF);
-                        c.stroke_squircle(g, even(RAD), 2, 0x59FF_FFFF);
+                        c.fill_squircle(g, even(RAD), th::w(0x1FFF_FFFF));
+                        c.stroke_squircle(g, even(RAD), 2, th::w(0x59FF_FFFF));
                     }
                 }
             }
@@ -1142,6 +1150,13 @@ impl Desktop {
     /// Over the windows: the widget held, the arranging's buttons, the
     /// gallery, the chip by the clock.
     pub(super) fn draw_desk_over(&self, c: &mut Canvas, _r: Rect) {
+        // In the light theme too, as the dock is.
+        let was = justkit::color::themed(true);
+        self.draw_desk_over_themed(c, _r);
+        justkit::color::themed(was);
+    }
+
+    fn draw_desk_over_themed(&self, c: &mut Canvas, _r: Rect) {
         let now = ms();
         if let Some(e) = &self.desk.edit {
             let k = self.edit_k(now);
@@ -1164,6 +1179,13 @@ impl Desktop {
     /// The widget held, over everything but the bar (over the launchpad
     /// too, as it goes, when it is a folder brought out of it).
     pub(super) fn draw_desk_held(&self, c: &mut Canvas) {
+        // In the light theme too, as the dock is.
+        let was = justkit::color::themed(true);
+        self.draw_desk_held_themed(c);
+        justkit::color::themed(was);
+    }
+
+    fn draw_desk_held_themed(&self, c: &mut Canvas) {
         let now = ms();
         let Some(e) = &self.desk.edit else { return };
         if let Some(h) = e.held.filter(|h| h.moved && !h.resize) {
@@ -1179,11 +1201,11 @@ impl Desktop {
         c.shadow(r, rad, 26, a * 90 / 255);
         let rr = even(rad);
         if solid {
-            c.fill_squircle(r, rr, fade(GLASS_SOLID, a));
+            c.fill_squircle(r, rr, fade(th::glass_solid(), a));
         } else {
-            c.blit_squircle(&self.blur, r, rr, fade(GLASS, a));
+            c.blit_squircle(&self.blur, r, rr, fade(th::glass(), a));
         }
-        c.stroke_squircle(r, rr, 1, fade(LINE, a));
+        c.stroke_squircle(r, rr, 1, fade(th::line(), a));
     }
 
     /// Widget `p` at `f`, `k` times its size, `a` opaque, with its handles
@@ -1198,7 +1220,7 @@ impl Desktop {
         self.desk_glass(c, g, rad, alpha, false);
         let hot = self.desk.hot;
         if hot == Some(Hot::Widget(p.kind)) && !self.editing() && p.kind != Kind::Greeting {
-            c.fill_squircle(g, even(rad), 0x0DFF_FFFF);
+            c.fill_squircle(g, even(rad), th::w(0x0DFF_FFFF));
         }
         let saved = c.clip();
         if (k - 1.0).abs() < 0.002 && a >= 0.999 {
@@ -1226,13 +1248,13 @@ impl Desktop {
                 c.shadow(b, b.w / 2, 10, 70);
                 c.fill_circle(b.x + b.w / 2, b.y + b.h / 2, b.w / 2, if lit { 0xFFFF_FFFF } else { 0xFFE9_E9EE });
                 let bar = Rect::new(b.x + b.w / 2 - b.w / 4, b.y + b.h / 2 - 1, b.w / 2, 3);
-                c.fill_round(bar, 1, INK);
+                c.fill_round(bar, 1, th::ink());
             }
             if p.kind.sizes().len() > 1 {
                 let cr = corner(g);
                 let lit = hot == Some(Hot::Corner(p.kind))
                     || self.desk.edit.as_ref().and_then(|e| e.held).is_some_and(|h| h.resize && h.kind == p.kind);
-                let col = fade(if lit { T1 } else { 0xC8FF_FFFF }, (s.min(1.0) * 255.0) as u32);
+                let col = fade(if lit { th::white() } else { th::w(0xC8FF_FFFF) }, (s.min(1.0) * 255.0) as u32);
                 // A quarter of a ring hugging the corner.
                 let rr = RAD - 8;
                 c.arc_span(g.right() - 8 - rr, g.bottom() - 8 - rr, rr, 4, 0, 250, col);
@@ -1255,63 +1277,63 @@ impl Desktop {
                     _ => ("Buonanotte", "moon"),
                 };
                 let date = format!("{} {} {}", WEEKDAYS[d.weekday as usize % 7], d.day, MONTHS[(d.month as usize + 11) % 12]);
-                ui::caps(c, inner.x + 2, inner.y + 2, &date, T2);
+                ui::caps(c, inner.x + 2, inner.y + 2, &date, th::t2());
                 kit.icon(c, icon, 26, inner.right() - 26, inner.y - 2, ORANGE);
-                text::draw(c, Font::Title, inner.x, inner.y + 26, &text::fit(Font::Title, hello, inner.w), T1);
+                text::draw(c, Font::Title, inner.x, inner.y + 26, &text::fit(Font::Title, hello, inner.w), th::white());
                 let name = settings::get().name;
                 if !name.is_empty() {
-                    text::draw(c, Font::Text20, inner.x + 1, inner.bottom() - 26, &text::fit(Font::Text20, &name, inner.w), T2);
+                    text::draw(c, Font::Text20, inner.x + 1, inner.bottom() - 26, &text::fit(Font::Text20, &name, inner.w), th::t2());
                 }
             }
-            Kind::Calendar if p.size == WSize::Large => draw_month(c, g.grow(-4), &d, T1, T2),
+            Kind::Calendar if p.size == WSize::Large => draw_month(c, g.grow(-4), &d, th::white(), th::t2()),
             Kind::Calendar => {
                 ui::caps(c, inner.x + 2, inner.y + 2, WEEKDAYS[d.weekday as usize % 7], ORANGE);
-                text::draw(c, Font::LockClock, inner.x - 4, inner.y + 6, &format!("{}", d.day), T1);
+                text::draw(c, Font::LockClock, inner.x - 4, inner.y + 6, &format!("{}", d.day), th::white());
                 let month = capitalize(MONTHS[(d.month as usize + 11) % 12]);
                 let next = crate::gui::apps::calendar::next_event();
                 match next {
                     Some((_, what)) => {
-                        text::draw(c, Font::Label13, inner.x + 2, inner.bottom() - 16, &text::fit(Font::Label13, &what, inner.w), T2)
+                        text::draw(c, Font::Label13, inner.x + 2, inner.bottom() - 16, &text::fit(Font::Label13, &what, inner.w), th::t2())
                     }
-                    None => text::draw(c, Font::Label13, inner.x + 2, inner.bottom() - 16, &month, T2),
+                    None => text::draw(c, Font::Label13, inner.x + 2, inner.bottom() - 16, &month, th::t2()),
                 };
             }
             Kind::Events => {
                 let n = if p.size == WSize::Large { 5 } else { 2 };
-                ui::caps(c, inner.x + 2, inner.y + 2, "Prossimi eventi", T2);
-                kit.icon(c, "calendar-clock", 18, inner.right() - 18, inner.y - 2, T2);
+                ui::caps(c, inner.x + 2, inner.y + 2, "Prossimi eventi", th::t2());
+                kit.icon(c, "calendar-clock", 18, inner.right() - 18, inner.y - 2, th::t2());
                 let ev = crate::gui::apps::calendar::upcoming(n);
                 if ev.is_empty() {
-                    text::draw(c, Font::Body, inner.x + 2, inner.y + 40, "Nessun evento questa settimana", T3);
+                    text::draw(c, Font::Body, inner.x + 2, inner.y + 40, "Nessun evento questa settimana", th::t3());
                 }
                 let mut y = inner.y + 30;
                 for (when, what) in ev {
                     c.fill_round(Rect::new(inner.x, y + 4, 4, 38), 2, ORANGE);
-                    text::draw(c, Font::Strong15, inner.x + 14, y, &text::fit(Font::Strong15, &what, inner.w - 14), T1);
-                    text::draw(c, Font::Label13, inner.x + 14, y + 22, &when, T2);
+                    text::draw(c, Font::Strong15, inner.x + 14, y, &text::fit(Font::Strong15, &what, inner.w - 14), th::white());
+                    text::draw(c, Font::Label13, inner.x + 14, y + 22, &when, th::t2());
                     y += 50;
                 }
             }
             Kind::Reminders => {
                 let all = crate::gui::apps::reminders::open_items();
                 let n = if p.size == WSize::Large { 7 } else { 3 };
-                ui::caps(c, inner.x + 2, inner.y + 2, "Promemoria", T2);
+                ui::caps(c, inner.x + 2, inner.y + 2, "Promemoria", th::t2());
                 text::draw_right(c, Font::Strong15, inner.right(), inner.y - 2, &format!("{}", all.len()), ORANGE);
                 if all.is_empty() {
-                    text::draw(c, Font::Body, inner.x + 2, inner.y + 40, "Niente da fare", T3);
+                    text::draw(c, Font::Body, inner.x + 2, inner.y + 40, "Niente da fare", th::t3());
                 }
                 let mut y = inner.y + 28;
                 for t in all.iter().take(n) {
-                    c.stroke_round(Rect::new(inner.x, y + 1, 18, 18), 9, 2, T3);
-                    text::draw(c, Font::Body, inner.x + 28, y, &text::fit(Font::Body, t, inner.w - 28), T1);
+                    c.stroke_round(Rect::new(inner.x, y + 1, 18, 18), 9, 2, th::t3());
+                    text::draw(c, Font::Body, inner.x + 28, y, &text::fit(Font::Body, t, inner.w - 28), th::white());
                     y += 34;
                 }
             }
             Kind::Notes => match crate::gui::apps::notes::latest() {
                 Some((title, lines, when)) => {
                     ui::caps(c, inner.x + 2, inner.y + 2, "Nota", ORANGE);
-                    text::draw_right(c, Font::Label13, inner.right(), inner.y, &when, T3);
-                    text::draw(c, Font::Strong18, inner.x, inner.y + 24, &text::fit(Font::Strong18, &title, inner.w), T1);
+                    text::draw_right(c, Font::Label13, inner.right(), inner.y, &when, th::t3());
+                    text::draw(c, Font::Strong18, inner.x, inner.y + 24, &text::fit(Font::Strong18, &title, inner.w), th::white());
                     let n = if p.size == WSize::Large { 9 } else { 2 };
                     let mut y = inner.y + 54;
                     let mut shown = 0;
@@ -1320,15 +1342,15 @@ impl Desktop {
                             if shown >= n {
                                 break 'out;
                             }
-                            text::draw(c, Font::Body, inner.x, y, &w, T2);
+                            text::draw(c, Font::Body, inner.x, y, &w, th::t2());
                             y += 24;
                             shown += 1;
                         }
                     }
                 }
                 None => {
-                    ui::caps(c, inner.x + 2, inner.y + 2, "Note", T2);
-                    text::draw(c, Font::Body, inner.x + 2, inner.y + 40, "Nessuna nota", T3);
+                    ui::caps(c, inner.x + 2, inner.y + 2, "Note", th::t2());
+                    text::draw(c, Font::Body, inner.x + 2, inner.y + 40, "Nessuna nota", th::t3());
                 }
             },
             Kind::Music => self.music_body(c, p, g),
@@ -1337,18 +1359,18 @@ impl Desktop {
                 let (used, _, total) = crate::mem::usage();
                 let pct = (used * 100).checked_div(total).unwrap_or(0) as u32;
                 if p.size == WSize::Small {
-                    ring(c, inner, pct * 10, T1, &format!("{pct}%"), "memoria");
+                    ring(c, inner, pct * 10, th::white(), &format!("{pct}%"), "memoria");
                 } else {
-                    ui::caps(c, inner.x + 2, inner.y + 2, "Sistema", T2);
-                    kit.icon(c, "activity", 18, inner.right() - 18, inner.y - 2, T2);
+                    ui::caps(c, inner.x + 2, inner.y + 2, "Sistema", th::t2());
+                    kit.icon(c, "activity", 18, inner.right() - 18, inner.y - 2, th::t2());
                     let bar = Rect::new(inner.x, inner.y + 34, inner.w, 8);
-                    c.fill_round(bar, 4, TRACK);
-                    c.fill_round(Rect::new(bar.x, bar.y, (bar.w * pct as i32 / 100).max(8), bar.h), 4, T1);
-                    text::draw(c, Font::Label13, inner.x, inner.y + 50, &format!("Memoria {} su {}", Size(used), Size(total)), T2);
+                    c.fill_round(bar, 4, th::track());
+                    c.fill_round(Rect::new(bar.x, bar.y, (bar.w * pct as i32 / 100).max(8), bar.h), 4, th::white());
+                    text::draw(c, Font::Label13, inner.x, inner.y + 50, &format!("Memoria {} su {}", Size(used), Size(total)), th::t2());
                     let up = time::uptime_ms() / 60_000;
                     let net = if crate::net::online() { "connessa" } else { "assente" };
-                    text::draw(c, Font::Label13, inner.x, inner.y + 74, &format!("Acceso da {} h {} min", up / 60, up % 60), T2);
-                    text::draw(c, Font::Label13, inner.x, inner.y + 96, &format!("Rete {net}"), T2);
+                    text::draw(c, Font::Label13, inner.x, inner.y + 74, &format!("Acceso da {} h {} min", up / 60, up % 60), th::t2());
+                    text::draw(c, Font::Label13, inner.x, inner.y + 96, &format!("Rete {net}"), th::t2());
                 }
             }
             Kind::Battery => match crate::acpi::power::battery() {
@@ -1358,7 +1380,7 @@ impl Desktop {
                     } else if pct <= 15 {
                         RED
                     } else {
-                        T1
+                        th::white()
                     };
                     let what = if charging { "in carica" } else { "batteria" };
                     if p.size == WSize::Small {
@@ -1367,8 +1389,8 @@ impl Desktop {
                         let rr = Rect::new(inner.x, inner.y, inner.h, inner.h);
                         ring(c, rr, pct as u32 * 10, col, &format!("{pct}%"), "");
                         let tx = rr.right() + 18;
-                        ui::caps(c, tx, inner.y + 18, "Batteria", T2);
-                        text::draw(c, Font::Strong20, tx, inner.y + 40, if charging { "In carica" } else { "Con la batteria" }, T1);
+                        ui::caps(c, tx, inner.y + 18, "Batteria", th::t2());
+                        text::draw(c, Font::Strong20, tx, inner.y + 40, if charging { "In carica" } else { "Con la batteria" }, th::white());
                         let tail = if charging {
                             "Collegata all'alimentatore"
                         } else if pct <= 15 {
@@ -1376,12 +1398,12 @@ impl Desktop {
                         } else {
                             "Carica sufficiente"
                         };
-                        text::draw(c, Font::Label13, tx, inner.y + 70, tail, T2);
+                        text::draw(c, Font::Label13, tx, inner.y + 70, tail, th::t2());
                     }
                 }
                 None => {
-                    kit.icon_mid(c, "plug", 30, inner.x + inner.w / 2, inner.y + inner.h / 2 - 14, T2);
-                    text::draw_centered(c, Font::Label13, inner.x + inner.w / 2, inner.y + inner.h / 2 + 14, "Alimentazione di rete", T2);
+                    kit.icon_mid(c, "plug", 30, inner.x + inner.w / 2, inner.y + inner.h / 2 - 14, th::t2());
+                    text::draw_centered(c, Font::Label13, inner.x + inner.w / 2, inner.y + inner.h / 2 + 14, "Alimentazione di rete", th::t2());
                 }
             },
             Kind::Storage => {
@@ -1398,23 +1420,23 @@ impl Desktop {
                     match vols.first() {
                         Some((_, t, f)) => {
                             let used = ((t - f) * 1000 / t) as u32;
-                            ring(c, inner, used, T1, &bytes(*f), "liberi");
+                            ring(c, inner, used, th::white(), &bytes(*f), "liberi");
                         }
                         None => {
-                            text::draw_centered(c, Font::Label13, inner.x + inner.w / 2, inner.y + inner.h / 2 - 8, "Nessun disco", T2);
+                            text::draw_centered(c, Font::Label13, inner.x + inner.w / 2, inner.y + inner.h / 2 - 8, "Nessun disco", th::t2());
                         }
                     }
                 } else {
-                    ui::caps(c, inner.x + 2, inner.y + 2, "Spazio", T2);
-                    kit.icon(c, "hard-drive", 18, inner.right() - 18, inner.y - 2, T2);
+                    ui::caps(c, inner.x + 2, inner.y + 2, "Spazio", th::t2());
+                    kit.icon(c, "hard-drive", 18, inner.right() - 18, inner.y - 2, th::t2());
                     let mut y = inner.y + 28;
                     for (name, t, f) in vols.iter().take(2) {
-                        text::draw(c, Font::Strong15, inner.x, y, &text::fit(Font::Strong15, name, inner.w - 110), T1);
-                        text::draw_right(c, Font::Label13, inner.right(), y + 2, &format!("{} liberi", bytes(*f)), T2);
+                        text::draw(c, Font::Strong15, inner.x, y, &text::fit(Font::Strong15, name, inner.w - 110), th::white());
+                        text::draw_right(c, Font::Label13, inner.right(), y + 2, &format!("{} liberi", bytes(*f)), th::t2());
                         let bar = Rect::new(inner.x, y + 24, inner.w, 6);
-                        c.fill_round(bar, 3, TRACK);
+                        c.fill_round(bar, 3, th::track());
                         let used = ((t - f) * bar.w as u64 / t) as i32;
-                        c.fill_round(Rect::new(bar.x, bar.y, used.max(6), bar.h), 3, if f * 10 < *t { RED } else { T1 });
+                        c.fill_round(Rect::new(bar.x, bar.y, used.max(6), bar.h), 3, if f * 10 < *t { RED } else { th::white() });
                         y += 46;
                     }
                 }
@@ -1428,14 +1450,14 @@ impl Desktop {
     fn folder_body(&self, c: &mut Canvas, p: &Placed, g: Rect, name: &str) {
         let apps = self.folder_apps(name);
         let inner = g.grow(-folder_pad(p.size));
-        ui::caps(c, inner.x + 2, inner.y + 2, &text::fit(Font::Label13, name, inner.w - 50), T2);
+        ui::caps(c, inner.x + 2, inner.y + 2, &text::fit(Font::Label13, name, inner.w - 50), th::t2());
         if p.size != WSize::Small && !apps.is_empty() {
             let n = if apps.len() == 1 { String::from("1 app") } else { format!("{} app", apps.len()) };
-            text::draw_right(c, Font::Label13, inner.right(), inner.y, &n, T3);
+            text::draw_right(c, Font::Label13, inner.right(), inner.y, &n, th::t3());
         }
         if apps.is_empty() {
-            ui::kit().icon_mid(c, "folder", 30, inner.x + inner.w / 2, inner.y + inner.h / 2 - 2, T3);
-            text::draw_centered(c, Font::Label13, inner.x + inner.w / 2, inner.y + inner.h / 2 + 24, "Nessuna app", T3);
+            ui::kit().icon_mid(c, "folder", 30, inner.x + inner.w / 2, inner.y + inner.h / 2 - 2, th::t3());
+            text::draw_centered(c, Font::Label13, inner.x + inner.w / 2, inner.y + inner.h / 2 + 24, "Nessuna app", th::t3());
             return;
         }
         let (slots, more) = folder_slots(p.size, g, apps.len());
@@ -1447,20 +1469,20 @@ impl Desktop {
             if names {
                 let cw = r.w + 18;
                 let label = text::fit(Font::Small, &apps[*i].name, cw);
-                text::draw_centered(c, Font::Small, r.x + r.w / 2, r.bottom() + 5, &label, T1);
+                text::draw_centered(c, Font::Small, r.x + r.w / 2, r.bottom() + 5, &label, th::white());
             }
         }
         if let Some(r) = more {
             let gap = (r.w / 12).max(3);
             let mini = (r.w - gap) / 2;
-            c.fill_squircle(r, even(r.w * 215 / 824), FILL);
+            c.fill_squircle(r, even(r.w * 215 / 824), th::fill());
             for (k, e) in apps.iter().skip(slots.len()).take(4).enumerate() {
                 let (cx, cy) = ((k % 2) as i32, (k / 2) as i32);
                 res::draw_icon(c, &e.icon, mini, r.x + cx * (mini + gap), r.y + cy * (mini + gap));
             }
             if names {
                 let label = format!("Altre {}", apps.len() - slots.len());
-                text::draw_centered(c, Font::Small, r.x + r.w / 2, r.bottom() + 5, &label, T2);
+                text::draw_centered(c, Font::Small, r.x + r.w / 2, r.bottom() + 5, &label, th::t2());
             }
         }
     }
@@ -1479,28 +1501,28 @@ impl Desktop {
         if song.is_some() {
             Self::cover(c, art, &title);
         } else {
-            c.fill_squircle(art, even(art.w * 215 / 824), FILL);
-            kit.icon_mid(c, "music", art.w / 3, art.x + art.w / 2, art.y + art.h / 2, T3);
+            c.fill_squircle(art, even(art.w * 215 / 824), th::fill());
+            kit.icon_mid(c, "music", art.w / 3, art.x + art.w / 2, art.y + art.h / 2, th::t3());
         }
         if p.size == WSize::Small {
-            text::draw(c, Font::Strong15, inner.x, inner.bottom() - 40, &text::fit(Font::Strong15, &title, inner.w), T1);
-            text::draw(c, Font::Label13, inner.x, inner.bottom() - 18, &text::fit(Font::Label13, &album, inner.w), T2);
+            text::draw(c, Font::Strong15, inner.x, inner.bottom() - 40, &text::fit(Font::Strong15, &title, inner.w), th::white());
+            text::draw(c, Font::Label13, inner.x, inner.bottom() - 18, &text::fit(Font::Label13, &album, inner.w), th::t2());
         } else {
             let tx = art.right() + 16;
             let tw = inner.right() - tx;
-            text::draw(c, Font::Strong16, tx, inner.y + 2, &text::fit(Font::Strong16, &title, tw), T1);
-            text::draw(c, Font::Label13, tx, inner.y + 26, &text::fit(Font::Label13, &album, tw), T2);
+            text::draw(c, Font::Strong16, tx, inner.y + 2, &text::fit(Font::Strong16, &title, tw), th::white());
+            text::draw(c, Font::Label13, tx, inner.y + 26, &text::fit(Font::Label13, &album, tw), th::t2());
             if len > 0 {
                 let bar = Rect::new(tx, inner.y + 52, tw, 4);
-                c.fill_round(bar, 2, TRACK);
-                c.fill_round(Rect::new(bar.x, bar.y, (bar.w as u64 * pos.min(len) as u64 / len as u64) as i32, bar.h), 2, T1);
+                c.fill_round(bar, 2, th::track());
+                c.fill_round(Rect::new(bar.x, bar.y, (bar.w as u64 * pos.min(len) as u64 / len as u64) as i32, bar.h), 2, th::white());
             }
             let rr = even(next.h / 2);
-            c.fill_squircle(next, rr, if hot == Some(Hot::Next) { FILL_H } else { FILL });
-            crate::gui::icons::centered(c, "next", 15, next.x + next.w / 2, next.y + next.h / 2, T1);
+            c.fill_squircle(next, rr, if hot == Some(Hot::Next) { th::fill_h() } else { th::fill() });
+            crate::gui::icons::centered(c, "next", 15, next.x + next.w / 2, next.y + next.h / 2, th::white());
         }
-        c.fill_squircle(play, even(play.h / 2), if hot == Some(Hot::Play) { 0xFFE6_E6EA } else { T1 });
-        crate::gui::icons::centered(c, if playing { "pause" } else { "play" }, 16, play.x + play.w / 2, play.y + play.h / 2, INK);
+        c.fill_squircle(play, even(play.h / 2), if hot == Some(Hot::Play) { 0xFFE6_E6EA } else { th::white() });
+        crate::gui::icons::centered(c, if playing { "pause" } else { "play" }, 16, play.x + play.w / 2, play.y + play.h / 2, th::ink());
     }
 
     /// Chip `i` at `r`, `d` of its drop.
@@ -1539,14 +1561,14 @@ impl Desktop {
             }
             if primary {
                 c.shadow(g, g.h / 2, 20, a * 80 / 255);
-                c.fill_squircle(g, even(g.h / 2), fade(if lit { 0xFFE6_E6EA } else { T1 }, a));
+                c.fill_squircle(g, even(g.h / 2), fade(if lit { 0xFFE6_E6EA } else { th::white() }, a));
             } else {
                 self.desk_glass(c, g, g.h / 2, a, false);
                 if lit {
-                    c.fill_squircle(g, even(g.h / 2), fade(FILL, a));
+                    c.fill_squircle(g, even(g.h / 2), fade(th::fill(), a));
                 }
             }
-            let ink = if primary { fade(INK, a) } else { fade(T1, a) };
+            let ink = if primary { fade(th::ink(), a) } else { fade(th::white(), a) };
             let saved = c.clip();
             c.set_clip(saved.intersect(&g));
             let mut x = g.x + (g.w - text::width(Font::Strong15, label) - if icon.is_some() { 24 } else { 0 }) / 2;
@@ -1566,24 +1588,24 @@ impl Desktop {
         let mut layer = Canvas::new_layer_at(g.w, g.h, c.scale());
         let o = (g.x, g.y);
         let kit = ui::kit();
-        text::draw(&mut layer, Font::Strong18, 22, 20, "Aggiungi un widget", T1);
-        text::draw_right(&mut layer, Font::Label13, g.w - 22, 24, "Clic per aggiungerlo", T3);
+        text::draw(&mut layer, Font::Strong18, 22, 20, "Aggiungi un widget", th::white());
+        text::draw_right(&mut layer, Font::Label13, g.w - 22, 24, "Clic per aggiungerlo", th::t3());
         if rows.is_empty() {
-            text::draw(&mut layer, Font::Body, 22, 78, "Sulla scrivania ci sono già tutti.", T2);
+            text::draw(&mut layer, Font::Body, 22, 78, "Sulla scrivania ci sono già tutti.", th::t2());
         }
         for (r, kind) in &rows {
             let r = r.offset(-o.0, -o.1);
             if self.desk.hot == Some(Hot::Gallery(*kind)) {
-                layer.fill_squircle(r, even(18), FILL_H);
+                layer.fill_squircle(r, even(18), th::fill_h());
             }
             let tile = Rect::new(r.x + 10, r.y + (r.h - 40) / 2, 40, 40);
-            layer.fill_squircle(tile, even(12), FILL_H);
-            kit.icon_mid(&mut layer, kind.icon(), 20, tile.x + 20, tile.y + 20, T1);
-            text::draw(&mut layer, Font::Strong15, tile.right() + 14, r.y + 10, kind.title(), T1);
-            text::draw(&mut layer, Font::Label13, tile.right() + 14, r.y + 32, &text::fit(Font::Label13, kind.subtitle(), r.w - 120), T2);
+            layer.fill_squircle(tile, even(12), th::fill_h());
+            kit.icon_mid(&mut layer, kind.icon(), 20, tile.x + 20, tile.y + 20, th::white());
+            text::draw(&mut layer, Font::Strong15, tile.right() + 14, r.y + 10, kind.title(), th::white());
+            text::draw(&mut layer, Font::Label13, tile.right() + 14, r.y + 32, &text::fit(Font::Label13, kind.subtitle(), r.w - 120), th::t2());
             let plus = Rect::new(r.right() - 40, r.y + (r.h - 28) / 2, 28, 28);
-            layer.fill_circle(plus.x + 14, plus.y + 14, 14, T1);
-            kit.icon_mid(&mut layer, "plus", 16, plus.x + 14, plus.y + 14, INK);
+            layer.fill_circle(plus.x + 14, plus.y + 14, 14, th::white());
+            kit.icon_mid(&mut layer, "plus", 16, plus.x + 14, plus.y + 14, th::ink());
         }
         let blur = round((1.0 - a) * 6.0);
         if blur >= 1 {
@@ -1663,14 +1685,14 @@ fn music_btns(g: Rect, size: WSize) -> [Rect; 2] {
 fn ring(c: &mut Canvas, r: Rect, permille: u32, col: u32, big: &str, small: &str) {
     let rad = r.w.min(r.h) / 2 - 4;
     let (cx, cy) = (r.x + r.w / 2, r.y + r.h / 2);
-    c.arc(cx, cy, rad, 9, 1000, TRACK);
+    c.arc(cx, cy, rad, 9, 1000, th::track());
     c.arc(cx, cy, rad, 9, permille.clamp(10, 1000), col);
     let (bh, _) = text::metrics(Font::Strong20);
     let (sh, _) = text::metrics(Font::Label13);
     let total = if small.is_empty() { bh } else { bh + sh };
-    text::draw_centered(c, Font::Strong20, cx, cy - total / 2, big, T1);
+    text::draw_centered(c, Font::Strong20, cx, cy - total / 2, big, th::white());
     if !small.is_empty() {
-        text::draw_centered(c, Font::Label13, cx, cy - total / 2 + bh, small, T2);
+        text::draw_centered(c, Font::Label13, cx, cy - total / 2 + bh, small, th::t2());
     }
 }
 
@@ -1697,21 +1719,21 @@ fn chip_body(c: &mut Canvas, chip: &Chip<ChipInfo>, btn_lit: bool, lit: bool) {
     let tint = match info.act {
         ChipAct::Battery | ChipAct::Disk => RED,
         ChipAct::Updates => ORANGE,
-        _ => T1,
+        _ => th::white(),
     };
-    c.fill_circle(tile.x + tile.w / 2, tile.y + tile.h / 2, tile.w / 2, if lit { 0x33FF_FFFF } else { FILL_H });
+    c.fill_circle(tile.x + tile.w / 2, tile.y + tile.h / 2, tile.w / 2, if lit { th::w(0x33FF_FFFF) } else { th::fill_h() });
     kit.icon_mid(c, info.icon, 16, tile.x + tile.w / 2, tile.y + tile.h / 2, tint);
     let tx = tile.right() + 10;
     let tw = CHIP_W - tx - 44;
     let (h1, _) = text::metrics(Font::Strong13);
     let (h2, _) = text::metrics(Font::Label13);
     let ty = (CHIP_H - h1 - h2) / 2;
-    text::draw(c, Font::Strong13, tx, ty, &text::fit(Font::Strong13, &info.title, tw), T1);
-    text::draw(c, Font::Label13, tx, ty + h1, &text::fit(Font::Label13, &info.text, tw), T2);
+    text::draw(c, Font::Strong13, tx, ty, &text::fit(Font::Strong13, &info.title, tw), th::white());
+    text::draw(c, Font::Label13, tx, ty + h1, &text::fit(Font::Label13, &info.text, tw), th::t2());
     let b = chip_btn(Rect::new(0, 0, CHIP_W, CHIP_H));
     if btn_lit {
-        c.fill_circle(b.x + b.w / 2, b.y + b.h / 2, b.h / 2, FILL_H);
+        c.fill_circle(b.x + b.w / 2, b.y + b.h / 2, b.h / 2, th::fill_h());
     }
     let icon = if matches!(info.act, ChipAct::Volume(_)) { "eject" } else { "x" };
-    kit.icon_mid(c, icon, 15, b.x + b.w / 2, b.y + b.h / 2, T2);
+    kit.icon_mid(c, icon, 15, b.x + b.w / 2, b.y + b.h / 2, th::t2());
 }

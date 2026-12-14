@@ -27,3 +27,9 @@ Thunderbird's Ubuntu package is a snap stub without an icon, hence Papirus.
 Each icon keeps the license of the package it comes from (its
 `/usr/share/doc/<package>/copyright`); the logos are trademarks of their
 projects and are shown only to name the app that gets installed.
+
+The Just Apps (`justchords.qoi`, `justclip.qoi`, `justconvert.qoi`,
+`justcode.qoi`) are our own: drawn by us, taken from each app's repository
+(`public/icons/icon-512.png`, for JustCode `desktop/build/icon.png`) and
+shrunk to 128 x 128. Their `justos/assets/icon.png` is the same picture,
+which the Store prefers when it installs the app.

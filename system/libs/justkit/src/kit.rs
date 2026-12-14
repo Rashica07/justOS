@@ -418,7 +418,10 @@ impl<'a> Kit<'a> {
     /// A button in `r` (it rises by a unit under the pointer).
     pub fn button(&self, c: &mut Canvas, r: Rect, b: &Button<'_>) {
         let (mut bg, mut fg, mut border) = match b.style {
-            Style::Primary => (if b.hover { fg(95) } else { text() }, ink(), 0),
+            Style::Primary => match crate::color::accent_chosen() {
+                Some(a) => (if b.hover { mix(a, crate::color::on(a), 30) } else { a }, crate::color::on(a), 0),
+                None => (if b.hover { fg(95) } else { text() }, ink(), 0),
+            },
             Style::Danger => {
                 if b.hover {
                     (rgba(239, 68, 68, 71), text(), rgba(239, 68, 68, 153))
@@ -651,6 +654,8 @@ impl<'a> Kit<'a> {
     pub fn toggle(&self, c: &mut Canvas, x: i32, y: i32, on: bool, highlight: u32, disabled: bool) {
         let f = |col: u32| if disabled { fade(col, 40) } else { col };
         let track = Rect::new(x, y, TOGGLE_W, TOGGLE_H);
+        // just UI's white (black, in the light theme) is the accent's place.
+        let highlight = if highlight == text() || highlight == TEXT { crate::color::accent() } else { highlight };
         if on {
             c.fill_round(track, TOGGLE_H / 2, f(highlight));
             c.fill_round(Rect::new(x + 24, y + 4, 26, 26), 13, f(crate::color::on(highlight)));

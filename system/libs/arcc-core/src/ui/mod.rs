@@ -155,7 +155,7 @@ use Arg::{None as NoArg, Optional, Required};
 
 /// Indexed by `UiKind as usize`.
 pub const KINDS: [KindSpec; 42] = [
-    kind(UiKind::Window, "window", true, Optional(ArgType::Text), Event::None, "the app's window (just UI AppWindow): the content on a glass panel"),
+    kind(UiKind::Window, "window", true, Optional(ArgType::Text), Event::Press, "the app's window (just UI AppWindow): the content on a glass panel; its handler runs every `every` milliseconds"),
     kind(UiKind::Column, "column", true, NoArg, Event::None, "stacks children vertically"),
     kind(UiKind::Row, "row", true, NoArg, Event::None, "places children side by side"),
     kind(UiKind::Label, "label", false, Required(ArgType::Text), Event::None, "a piece of text"),
@@ -437,6 +437,7 @@ pub enum Attr {
     Direction = 37,
     Tone = 38,
     Digits = 39,
+    Every = 40,
 }
 
 /// Value type of an attribute.
@@ -560,7 +561,7 @@ pub fn styles_of(kind: UiKind) -> &'static [&'static str] {
 }
 
 /// Indexed by `Attr as usize`.
-pub const ATTRS: [AttrSpec; 40] = [
+pub const ATTRS: [AttrSpec; 41] = [
     attr(Attr::Width, "width", LENGTH, CONTAINERS | BOXES, "fixed width in points (initial width for `window`)"),
     attr(
         Attr::Height,
@@ -758,6 +759,13 @@ pub const ATTRS: [AttrSpec; 40] = [
         kinds(&[K::Input]),
         "a code of this many digits in boxes (just UI CodeInput)",
     ),
+    attr(
+        Attr::Every,
+        "every",
+        AttrType::Number { min: 0.0, max: 3_600_000.0 },
+        kinds(&[K::Window]),
+        "calls the window's `->` handler every this many milliseconds (0: never): a clock, a metronome, a timer",
+    ),
 ];
 
 /// A value about to be assigned to an attribute, independent of the VM's
@@ -796,8 +804,8 @@ pub enum AttrValue {
 }
 
 impl Attr {
-    pub const ALL: [Attr; 40] = {
-        let mut all = [Attr::Width; 40];
+    pub const ALL: [Attr; 41] = {
+        let mut all = [Attr::Width; 41];
         let mut i = 0;
         while i < ATTRS.len() {
             all[i] = ATTRS[i].attr;

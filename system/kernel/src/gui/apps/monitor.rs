@@ -83,6 +83,16 @@ impl View {
             View::Disk => "hard-drive",
         }
     }
+
+    fn tint(self) -> u32 {
+        match self {
+            View::Processes => ui::tint::GREY,
+            View::Cpu => ui::tint::GREEN,
+            View::Memory => ui::tint::PURPLE,
+            View::Network => ui::tint::BLUE,
+            View::Disk => ui::tint::ORANGE,
+        }
+    }
 }
 
 /// A column of the table, to order by.
@@ -607,7 +617,7 @@ impl Monitor {
             let on = chosen == Some(i);
             k.segment(c, r, radii, "", None, on, self.hot == Some(Hot::View(i)), false, false);
             let ink = if on { ui::text() } else { ui::text_dim() };
-            k.icon(c, v.icon(), 18, r.x + 14, r.y + r.h / 2 - 9, ink);
+            ui::nav_badge(c, r, v.icon(), v.tint());
             let value = match v {
                 View::Processes => format!("{} app · {} programmi", self.windows.len(), self.procs.len()),
                 View::Cpu => pct(self.cpu_hist.last().copied().unwrap_or(0)),
@@ -615,7 +625,7 @@ impl Monitor {
                 View::Network => format!("{}/s", Size(last(&self.rx_hist) + last(&self.tx_hist))),
                 View::Disk => format!("{}/s", Size(last(&self.read_hist) + last(&self.write_hist))),
             };
-            let x = r.x + 42;
+            let x = r.x + ui::NAV_TEXT;
             let spark = Rect::new(r.right() - 12 - 48, r.y + 14, 48, r.h - 28);
             let text_w = if *v == View::Processes { r.right() - 12 - x } else { spark.x - 8 - x };
             k.text_fit(c, if on { Font::Strong } else { Font::Body }, x, r.y + 17, text_w, v.name(), ink);

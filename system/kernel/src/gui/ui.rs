@@ -177,6 +177,9 @@ pub fn fg(a: u32) -> u32 {
 /// The highlight ([`ACCENT`] in the dark theme, near black in the light).
 #[inline]
 pub fn accent() -> u32 {
+    if let Some(c) = justkit::color::accent_chosen() {
+        return c;
+    }
     if is_light() {
         0xFF1D_1D1F
     } else {
@@ -187,6 +190,9 @@ pub fn accent() -> u32 {
 /// What goes on [`accent`] ([`INK`] in the dark theme, white in the light).
 #[inline]
 pub fn ink() -> u32 {
+    if let Some(c) = justkit::color::accent_chosen() {
+        return justkit::color::on(c);
+    }
     if is_light() {
         WHITE
     } else {
@@ -519,6 +525,46 @@ pub fn button_color(c: &mut Canvas, r: Rect, label: &str, bg: u32, fg: u32) {
 
 /// A round button with a Lucide symbol (a name of lucide.dev, or of the
 /// old glyphs): just UI's toolbar button.
+/// The badge of a sidebar row: a tinted circle with a white icon, 22 units in
+/// from the row's left edge. Every app's sidebar uses it, so the rows of
+/// Impostazioni, Orologio, Musica and the rest look alike; the label starts
+/// at `r.x + NAV_TEXT`.
+pub fn nav_badge(c: &mut Canvas, r: Rect, icon: &str, tint: u32) {
+    let (cx, cy) = (r.x + 22, r.y + r.h / 2);
+    c.fill_circle(cx, cy, 12, tint);
+    kit().icon_mid(c, icon, 14, cx, cy, WHITE);
+}
+
+/// Where the label of a sidebar row starts, after its [`nav_badge`].
+pub const NAV_TEXT: i32 = 44;
+
+/// A whole sidebar row: the segment (pill when chosen), the badge and the
+/// label, which ends `room` units before the right edge (for a count).
+#[allow(clippy::too_many_arguments)]
+pub fn nav_row(c: &mut Canvas, r: Rect, radii: [i32; 4], icon: &str, tint: u32, label: &str, on: bool, hover: bool, room: i32) {
+    let k = kit();
+    k.segment(c, r, radii, "", None, on, hover, false, false);
+    nav_badge(c, r, icon, tint);
+    let ink = if on { text() } else { text_dim() };
+    let f = if on { Font::Strong } else { Font::Body };
+    k.text_fit(c, f, r.x + NAV_TEXT, r.y + r.h / 2, r.w - NAV_TEXT - 12 - room, label, ink);
+}
+
+/// The tints of sidebar badges, so the same idea gets the same colour in
+/// every app.
+pub mod tint {
+    pub const BLUE: u32 = 0xFF60_A5FA;
+    pub const ORANGE: u32 = 0xFFFB_923C;
+    pub const GREEN: u32 = 0xFF4A_DE80;
+    pub const PURPLE: u32 = 0xFFA7_8BFA;
+    pub const GREY: u32 = 0xFF94_A3B8;
+    pub const RED: u32 = 0xFFF8_7171;
+    pub const PINK: u32 = 0xFFF4_72B6;
+    pub const TEAL: u32 = 0xFF2D_D4BF;
+    pub const YELLOW: u32 = 0xFFFB_BF24;
+    pub const INDIGO: u32 = 0xFF81_8CF8;
+}
+
 pub fn icon_button(c: &mut Canvas, r: Rect, glyph: &str, hover: bool) {
     let rad = r.w.min(r.h) / 2;
     c.fill_round(r, rad, if hover { fg(0x1F) } else { fg(0x0F) });
@@ -974,6 +1020,14 @@ pub enum Event {
     Wheel {
         lines: i32,
     },
+    /// Three fingers on a touchpad have gone this far (µm, right and down
+    /// positive) since they began to swipe.
+    Swipe {
+        dx: i32,
+        dy: i32,
+    },
+    /// The swipe's fingers lifted.
+    SwipeEnd,
     Key(KeyEvent),
     /// A key with the logo key held (Just+Q, Just+W...): a system shortcut.
     Shortcut(KeyEvent),
@@ -1037,6 +1091,24 @@ impl Anim {
     /// Eased progress (fast start, gentle stop), 0..=1000.
     pub fn out(&self) -> u32 {
         ease_out(self.t())
+    }
+
+    /// One of `ms` already at eased progress `out` (0..=1000): it goes on
+    /// from where a finger left it.
+    pub fn from_out(ms: u64, out: u32) -> Anim {
+        let ms = ms.max(1);
+        // The inverse of the ease, by halves.
+        let (mut lo, mut hi) = (0u32, 1000u32);
+        while lo < hi {
+            let mid = (lo + hi) / 2;
+            if ease_out(mid) < out {
+                lo = mid + 1;
+            } else {
+                hi = mid;
+            }
+        }
+        let done = ms * lo as u64 / 1000;
+        Anim { start: crate::time::uptime_ms().saturating_sub(done), ms }
     }
 
     /// Milliseconds since it started.
@@ -1296,6 +1368,12 @@ impl Looper {
             if self.cursor.scrolled != 0 {
                 events.push(Event::Wheel { lines: self.cursor.scrolled });
             }
+            for s in input::take_swipes() {
+                events.push(match s {
+                    input::Swipe::Move(dx, dy) => Event::Swipe { dx, dy },
+                    input::Swipe::End => Event::SwipeEnd,
+                });
+            }
             while let Some((k, logo)) = input::gui_key() {
                 events.push(if logo { Event::Shortcut(k) } else { Event::Key(k) });
             }
@@ -1392,3 +1470,30 @@ impl Looper {
 /// other threads: `input::wake_gui` and `wake_gui_soon`), so this is a
 /// safety net for what does not, at the pace of the tick.
 const IDLE_LOOK_MS: u64 = 100;
+
+/// How long a page takes to come in (Impostazioni, the Store).
+pub const PAGE_MS: u64 = 240;
+
+/// A page shown at `since` (anim_ms) is coming in: what is under it now
+/// (the window's background, before the page is drawn), to lay over it
+/// fading. None once it is in.
+pub fn page_veil(c: &Canvas, r: Rect, since: u64) -> Option<Canvas> {
+    page_moving(since).then(|| c.crop(r))
+}
+
+/// Lays `veil` back over the page drawn in `r`, weaker as the page comes
+/// in.
+pub fn page_unveil(c: &mut Canvas, r: Rect, veil: Option<Canvas>, since: u64) {
+    let Some(v) = veil else { return };
+    let t = (super::anim_ms().saturating_sub(since) * 1000 / PAGE_MS).min(1000) as u32;
+    let a = (1000 - ease_out(t)) * 255 / 1000;
+    if a > 0 {
+        c.blit_faded(&v, 0, 0, r, a);
+    }
+}
+
+/// Is a page shown at `since` still coming in? (A moment more: the last
+/// frame is drawn without the veil.)
+pub fn page_moving(since: u64) -> bool {
+    since != 0 && super::anim_ms() < since + PAGE_MS + 80
+}

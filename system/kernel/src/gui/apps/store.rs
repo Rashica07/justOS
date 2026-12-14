@@ -18,26 +18,28 @@ use crate::gui::wm::{Action, App};
 use crate::store::{self, Asset, CatalogApp, GhRepo, PackageInfo, Platform};
 use crate::sync::IrqLock;
 use crate::util::Size;
+use alloc::collections::BTreeMap;
 use alloc::format;
+use alloc::sync::Arc;
 use alloc::string::{String, ToString};
 use alloc::vec;
 use alloc::vec::Vec;
 
 const SIDEBAR: i32 = 224;
 /// The categories and their symbols (names of lucide.dev).
-const SECTIONS: [(&str, &str); 12] = [
-    ("Scopri", "compass"),
-    ("Ufficio", "file-text"),
-    ("Multimedia", "music"),
-    ("Giochi", "gamepad-2"),
-    ("Creatività", "palette"),
-    ("Sviluppatori", "code"),
-    ("Strumenti", "wrench"),
-    ("Internet", "globe"),
-    ("Windows", "app-window"),
-    ("GitHub", "git-fork"),
-    ("Installate", "download"),
-    ("Aggiornamenti", "refresh-cw"),
+const SECTIONS: [(&str, &str, u32); 12] = [
+    ("Scopri", "compass", ui::tint::BLUE),
+    ("Ufficio", "file-text", ui::tint::INDIGO),
+    ("Multimedia", "music", ui::tint::PINK),
+    ("Giochi", "gamepad-2", ui::tint::RED),
+    ("Creatività", "palette", ui::tint::ORANGE),
+    ("Sviluppatori", "code", ui::tint::GREY),
+    ("Strumenti", "wrench", ui::tint::YELLOW),
+    ("Internet", "globe", ui::tint::TEAL),
+    ("Windows", "app-window", ui::tint::BLUE),
+    ("GitHub", "git-fork", ui::tint::PURPLE),
+    ("Installate", "download", ui::tint::GREEN),
+    ("Aggiornamenti", "refresh-cw", ui::tint::GREEN),
 ];
 /// The filter by where apps come from: all, then each [`Origin`], then
 /// justOS's own (justScript included).
@@ -146,7 +148,10 @@ impl Item {
 
     fn matches(&self, q: &str) -> bool {
         let q = q.to_lowercase();
+        // "Just Chords" finds JustChords: names are written both ways.
+        let tight: String = q.chars().filter(|c| !c.is_whitespace()).collect();
         self.name().to_lowercase().contains(&q)
+            || (!tight.is_empty() && self.name().to_lowercase().replace(' ', "").contains(&tight))
             || self.about().to_lowercase().contains(&q)
             || self.category().to_lowercase().contains(&q)
             || matches!(self, Item::Remote(a) if a.tags.iter().any(|t| t.contains(&q)) || a.command.contains(&q))
@@ -197,6 +202,98 @@ enum Link {
 static LINK: IrqLock<Link> = IrqLock::new(Link::Idle);
 static CATALOG_READY: IrqLock<bool> = IrqLock::new(false);
 
+/// A picture of an app at work, for its page: being fetched, ready (at
+/// [`SHOT_H`] units high, sharp at scale 2), or not to be had.
+#[derive(Clone)]
+enum Shot {
+    Loading,
+    Ready(Arc<Canvas>),
+    Failed,
+}
+
+/// The pictures fetched so far, by address.
+static SHOTS: IrqLock<BTreeMap<String, Shot>> = IrqLock::new(BTreeMap::new());
+/// What a justScript project shows of itself (its pictures and NEWS.md),
+/// by app id; `None` while it is read.
+static EXTRAS: IrqLock<BTreeMap<String, Option<(Vec<String>, String)>>> = IrqLock::new(BTreeMap::new());
+
+/// How high a picture is shown on an app's page.
+const SHOT_H: i32 = 200;
+/// The widest one may be.
+const SHOT_MAX_W: i32 = 360;
+
+/// A picture, fetched in the background the first time it is asked for.
+fn shot(src: &str) -> Option<Arc<Canvas>> {
+    let mut shots = SHOTS.lock();
+    match shots.get(src) {
+        Some(Shot::Ready(img)) => return Some(img.clone()),
+        Some(_) => return None,
+        None => {}
+    }
+    shots.insert(String::from(src), Shot::Loading);
+    drop(shots);
+    let url = String::from(src);
+    let spawned = crate::task::spawn("store-shot", move || {
+        let bytes = if url.starts_with("http://") || url.starts_with("https://") {
+            crate::net::http::get(&url).ok().filter(|r| r.ok()).map(|r| r.body)
+        } else {
+            crate::fs::abs(&url).ok().and_then(|p| crate::fs::read_file(&p).ok())
+        };
+        let img = bytes.and_then(|b| justimage::decode(&b)).filter(|i| i.w > 0 && i.h > 0).map(|i| {
+            let w = (i.w * SHOT_H / i.h).clamp(60, SHOT_MAX_W);
+            Arc::new(i.scaled_at(w, SHOT_H, 2))
+        });
+        SHOTS.lock().insert(url, img.map_or(Shot::Failed, Shot::Ready));
+    });
+    if spawned.is_none() {
+        SHOTS.lock().insert(String::from(src), Shot::Failed);
+    }
+    None
+}
+
+/// Whether a picture is still on its way.
+fn shots_loading() -> bool {
+    SHOTS.lock().values().any(|s| matches!(s, Shot::Loading)) || EXTRAS.lock().values().any(Option::is_none)
+}
+
+/// An app's pictures and what is new in it: from its package or the
+/// catalog, else, for a justScript project, from its repository.
+fn media(it: &Item) -> (Vec<String>, String) {
+    let (shots, news, repo) = match it {
+        Item::Local(p) => (p.screenshots.clone(), p.news.clone(), None),
+        Item::Remote(a) => (
+            a.screenshots.clone(),
+            a.news.clone(),
+            (a.platform == Platform::Script && !a.github.is_empty()).then(|| (a.github.clone(), a.folder.clone())),
+        ),
+    };
+    // What the installed copy brought (its `info`).
+    let (shots, news) = match it.installed() {
+        Some(p) if shots.is_empty() && news.is_empty() => (p.screenshots, p.news),
+        _ => (shots, news),
+    };
+    let Some((repo, folder)) = repo.filter(|_| shots.is_empty() && news.is_empty()) else {
+        return (shots, news);
+    };
+    let id = String::from(it.id());
+    let mut extras = EXTRAS.lock();
+    match extras.get(&id) {
+        Some(Some(got)) => return got.clone(),
+        Some(None) => return (shots, news),
+        None => {}
+    }
+    extras.insert(id.clone(), None);
+    drop(extras);
+    let spawned = crate::task::spawn("store-extras", move || {
+        let got = store::script_extras(&repo, &folder);
+        EXTRAS.lock().insert(id, Some(got));
+    });
+    if spawned.is_none() {
+        EXTRAS.lock().insert(String::from(it.id()), Some((Vec::new(), String::new())));
+    }
+    (shots, news)
+}
+
 /// What the content shows.
 #[derive(Clone)]
 enum View {
@@ -228,6 +325,17 @@ pub struct Store {
     link: LineEdit,
     linking: bool,
     looked: String,
+    /// What the content showed last, and when that page came (anim_ms):
+    /// it fades in.
+    page_key: String,
+    page_at: u64,
+    /// How far an app's page is scrolled below its facts, how tall that
+    /// part was last drawn, its pictures as drawn (to click), and the one
+    /// shown large.
+    page_scroll: i32,
+    page_h: i32,
+    shot_rects: Vec<(Rect, String)>,
+    zoom: Option<String>,
 }
 
 fn load_items() -> Vec<Item> {
@@ -240,6 +348,114 @@ fn load_items() -> Vec<Item> {
 }
 
 impl Store {
+    /// What is shown, to tell when the page changes (not the search's
+    /// letters: the results change as they are typed).
+    fn shown_key(&self) -> String {
+        let view = match &self.view {
+            View::List => String::from("list"),
+            View::Page(it) => format!("page:{}", it.name()),
+            View::GitHub => String::from("github"),
+        };
+        format!("{view}:{}:{}", self.section, self.search.is_empty())
+    }
+
+    /// The content beside the categories, clipped to it.
+    fn draw_content(&mut self, c: &mut Canvas, area: Rect, focused: bool) {
+        let ct = Self::content(area);
+        match self.view.clone() {
+            View::Page(it) => {
+                self.draw_page(c, area, &it);
+                return;
+            }
+            View::GitHub => {
+                self.draw_github(c, area);
+                return;
+            }
+            View::List => {}
+        }
+        if self.section == UPDATES && self.search.is_empty() {
+            self.draw_updates(c, area);
+            return;
+        }
+        if self.on_link_page() {
+            self.draw_link(c, area, focused);
+            return;
+        }
+        let title = if self.search.is_empty() { SECTIONS[self.section].0 } else { "Risultati" };
+        text::draw(c, Font::Title, ct.x + 14, ct.y + 8, title, ui::text());
+        let k = ui::kit();
+        let filter = Self::origin_rect(area);
+        if let Some(f) = filter {
+            let hover = ui::segments(f, ORIGINS.len()).iter().position(|s| Some(*s) == self.hover);
+            ui::segmented_hover(c, f, &ORIGINS, self.origin, hover);
+        }
+        if !self.note.is_empty() {
+            let x = filter.map_or(ct.right() - 16, |f| f.x - 16);
+            text::draw_right(c, Font::Small, x, ct.y + 22, &self.note, ui::text_faint());
+        }
+        let shown = self.shown();
+        if self.show_banner() {
+            let b = Self::banner(area);
+            if let Some(fi) = self.featured() {
+                let it = self.items[fi].clone();
+                // A ModularPanel with a soft light in its corner.
+                k.modular(c, b, [BANNER_RAD; 4], self.hover == Some(b));
+                c.glow_round(b, BANNER_RAD, b.x + b.w / 5, b.y, b.w * 2 / 3, ui::GLOW, 170);
+                k.tag(c, b.x + 28, b.y + 20, "In evidenza", ui::symbol("star"), "info");
+                text::draw(c, Font::Title, b.x + 28, b.y + 44, it.name(), ui::text());
+                for (k, l) in text::wrap(Font::Body, it.about(), b.w - 260).iter().take(2).enumerate() {
+                    text::draw(c, Font::Body, b.x + 28, b.y + 88 + k as i32 * 22, l, ui::text_dim());
+                }
+                Self::draw_icon(c, &it, 112, b.right() - 150, b.y + 28);
+                let btn = Rect::new(b.x + 28, b.bottom() - 52, 104, 36);
+                self.draw_button(c, btn, &it);
+            }
+            k.caps(c, Font::Caps, ct.x + 16, b.bottom() + 20, "Tutte le app", 2, ui::text_faint());
+        }
+        if shown.is_empty() && self.search.is_empty() {
+            let msg = if self.section == INSTALLED { "Nessuna app installata dal Negozio" } else { "Nessuna app" };
+            let w = (ct.w - 24).min(420);
+            let h = k.empty_height(w, true, msg, None);
+            k.empty(c, Rect::new(ct.x + (ct.w - w) / 2, self.grid_top(area) + 12, w, h), ui::symbol("package-open"), msg, None);
+        }
+        // Scrolled up, the cards go under the title, not over it.
+        let saved = c.clip();
+        c.set_clip(saved.intersect(&Rect::new(ct.x, ct.y + 52, ct.w, ct.h - 52)));
+        for (n, &i) in shown.iter().enumerate() {
+            let r = self.card(area, n);
+            if r.bottom() < ct.y || r.y > ct.bottom() {
+                continue;
+            }
+            let it = self.items[i].clone();
+            k.modular(c, r, [CARD_RAD; 4], self.hover == Some(r));
+            Self::draw_icon(c, &it, 58, r.x + 16, r.y + 16);
+            text::draw(c, Font::Strong16, r.x + 90, r.y + 14, &text::fit(Font::Strong16, it.name(), r.w - 220), ui::text());
+            item_chip(c, r.x + 90, r.y + 38, &it);
+            text::draw(c, Font::Small, r.x + 90, r.y + 64, &text::fit(Font::Small, it.about(), r.w - 220), ui::text_faint());
+            self.draw_button(c, Self::get_btn(r), &it);
+            if self.sel == Some(n) && focused {
+                c.stroke_round(r, CARD_RAD, 2, ui::accent());
+            }
+        }
+        if !self.search.is_empty() {
+            let g = self.github_row(area);
+            if g.y < ct.bottom() {
+                // A ListItem with its chevron.
+                let title = format!("Cerca «{}» su GitHub", self.search);
+                let row = justkit::Row {
+                    title: &title,
+                    description: Some("Programmi Linux e Windows dai progetti open source"),
+                    icon: ui::symbol("search"),
+                    chevron: justkit::Chevron::Right,
+                    hover: self.hover == Some(g),
+                    ..Default::default()
+                };
+                k.row(c, g, [CARD_RAD; 4], &row);
+            }
+        }
+        c.set_clip(saved);
+    }
+
     pub fn new() -> Store {
         *CATALOG_READY.lock() = false;
         crate::task::spawn("store-catalog", || {
@@ -262,6 +478,12 @@ impl Store {
             link: LineEdit::new("", 200),
             linking: false,
             looked: String::new(),
+            page_key: String::new(),
+            page_at: 0,
+            page_scroll: 0,
+            page_h: 0,
+            shot_rects: Vec::new(),
+            zoom: None,
         }
     }
 
@@ -1071,7 +1293,13 @@ impl Store {
                 installed.as_ref().map(|p| p.version.clone()).filter(|v| !v.is_empty()).unwrap_or_else(|| String::from("Ultima")),
                 String::from(if a.github.is_empty() { "—" } else { "GitHub" }),
                 if a.license.is_empty() { String::from("—") } else { a.license.clone() },
-                String::from("Terminale"),
+                // Programs with a window: justScript's, Windows' and Android's,
+                // and Linux's that come with a .desktop file.
+                String::from(match a.platform {
+                    Platform::Script | Platform::Windows | Platform::Android => "App",
+                    _ if !a.desktop.is_empty() || installed.as_ref().is_some_and(|p| p.gui) => "App",
+                    _ => "Terminale",
+                }),
             ),
         };
         let from = String::from(match it.origin() {
@@ -1092,7 +1320,74 @@ impl Store {
             }
         }
         c.fill(Rect::new(ct.x + 16, ct.y + 276, ct.w - 32, 1), ui::line());
-        ui::kit().caps(c, Font::Caps, ct.x + 16, ct.y + 294, "Descrizione", 1, ui::text_faint());
+        // Below the facts the page scrolls: pictures, what is new, the
+        // description.
+        let lower = Self::page_lower(area);
+        let saved = c.clip();
+        c.set_clip(saved.intersect(&lower));
+        let top = lower.y - self.page_scroll;
+        let mut y = top + 16;
+        let (shots, news) = media(it);
+        self.shot_rects.clear();
+        if !shots.is_empty() {
+            let mut x = ct.x + 16;
+            for src in &shots {
+                let img = shot(src);
+                let w = img.as_ref().map_or(SHOT_H * 16 / 10, |i| i.w);
+                let r = Rect::new(x, y, w, SHOT_H);
+                if r.x < lower.right() {
+                    match &img {
+                        Some(i) => c.with_round_corners(r, [12; 4], |c| c.draw_scaled(i, r, 255)),
+                        None => {
+                            c.fill_round(r, 12, ui::cell());
+                            if SHOTS.lock().get(src).is_some_and(|s| matches!(s, Shot::Loading)) {
+                                c.arc(r.x + r.w / 2, r.y + r.h / 2, 12, 3, 250, ui::text_faint());
+                            }
+                        }
+                    }
+                    c.stroke_round(r, 12, 1, ui::line());
+                    if img.is_some() && r.intersect(&lower) == r {
+                        self.shot_rects.push((r, src.clone()));
+                    }
+                }
+                x += w + 12;
+            }
+            y += SHOT_H + 24;
+        }
+        if !news.trim().is_empty() {
+            ui::kit().caps(c, Font::Caps, ct.x + 16, y, "Novità", 1, ui::text_faint());
+            let version = match it {
+                Item::Local(p) => p.version.clone(),
+                Item::Remote(a) => a.version.clone(),
+            };
+            if !version.is_empty() {
+                let label = format!("Versione {version}");
+                let lw = text::width(Font::Small, &label);
+                text::draw(c, Font::Small, ct.right() - 16 - lw, y - 2, &label, ui::text_faint());
+            }
+            y += 30;
+            for para in news.lines().map(|l| l.trim_end()).filter(|l| !l.starts_with('#')) {
+                // A list in Markdown reads as dots.
+                let (dot, para) = match para.trim_start().strip_prefix("- ").or_else(|| para.trim_start().strip_prefix("* ")) {
+                    Some(rest) => (true, rest),
+                    None => (false, para),
+                };
+                let indent = if dot { 18 } else { 0 };
+                for (k, line) in text::wrap(Font::Body, para, ct.w - 40 - indent).iter().enumerate() {
+                    if dot && k == 0 {
+                        c.fill_round(Rect::new(ct.x + 20, y + 8, 6, 6), 3, ui::accent());
+                    }
+                    text::draw(c, Font::Body, ct.x + 16 + indent, y, line, ui::text_dim());
+                    y += 22;
+                }
+                if para.is_empty() {
+                    y += 4;
+                }
+            }
+            y += 18;
+            c.fill(Rect::new(ct.x + 16, y - 10, ct.w - 32, 1), ui::line());
+        }
+        ui::kit().caps(c, Font::Caps, ct.x + 16, y, "Descrizione", 1, ui::text_faint());
         let details = match it {
             Item::Local(p) => p.details.replace("\\n", "\n"),
             Item::Remote(a) => a.details.clone(),
@@ -1119,19 +1414,46 @@ impl Store {
                 body.push_str(" È un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.");
             }
         }
-        let mut y = ct.y + 326;
+        y += 32;
         for para in body.split('\n') {
             for line in text::wrap(Font::Body, para, ct.w - 40) {
-                if y > ct.bottom() - 20 {
-                    break;
+                if y > lower.y - 30 && y < lower.bottom() + 30 {
+                    text::draw(c, Font::Body, ct.x + 16, y, &line, ui::text_dim());
                 }
-                text::draw(c, Font::Body, ct.x + 16, y, &line, ui::text_dim());
                 y += 22;
             }
             if para.is_empty() {
                 y += 4;
             }
         }
+        self.page_h = y + 16 - top;
+        // A thin bar says how much more there is.
+        if self.page_h > lower.h && lower.h > 40 {
+            let bh = (lower.h * lower.h / self.page_h).max(24);
+            let by = lower.y + 4 + (lower.h - 8 - bh) * self.page_scroll / (self.page_h - lower.h).max(1);
+            c.fill_round(Rect::new(lower.right() - 6, by, 3, bh - 8), 2, ui::text_faint());
+        }
+        c.set_clip(saved);
+    }
+
+    /// The part of an app's page that scrolls, below its facts.
+    fn page_lower(area: Rect) -> Rect {
+        let ct = Self::content(area);
+        Rect::new(ct.x, ct.y + 277, ct.w, (ct.h - 277).max(0))
+    }
+
+    /// A picture large over the window; a click or Esc closes it.
+    fn draw_zoom(&self, c: &mut Canvas, area: Rect, src: &str) {
+        c.fill(area, 0xC000_0000);
+        let Some(img) = shot(src) else { return };
+        let (mw, mh) = (area.w - 80, area.h - 80);
+        let (mut w, mut h) = (mw, mw * img.h / img.w.max(1));
+        if h > mh {
+            h = mh;
+            w = mh * img.w / img.h.max(1);
+        }
+        let r = Rect::new(area.x + (area.w - w) / 2, area.y + (area.h - h) / 2, w, h);
+        c.with_round_corners(r, [14; 4], |c| c.draw_scaled(&img, r, 255));
     }
 }
 
@@ -1308,11 +1630,11 @@ impl App for Store {
         k.caps(c, Font::Caps, area.x + 22, area.y + 70, "Categorie", 2, ui::text_faint());
         // The categories: a ButtonGroup, the one shown a pill.
         let chosen = (self.search.is_empty() && matches!(self.view, View::List)).then_some(self.section);
-        for (i, (name, icon)) in SECTIONS.iter().enumerate() {
+        for (i, (name, icon, tint)) in SECTIONS.iter().enumerate() {
             let r = Self::place(area, i);
             let radii = justkit::group_corners(i, SECTIONS.len(), chosen, 20, 6, false);
-            k.segment(c, r, radii, name, ui::symbol(icon), chosen == Some(i), self.hover == Some(r), false, false);
             let n = if i == UPDATES { appupdate::pending_count() } else { 0 };
+            ui::nav_row(c, r, radii, icon, *tint, name, chosen == Some(i), self.hover == Some(r), if n > 0 { 36 } else { 0 });
             if n > 0 {
                 // How many updates wait: a small white pill at the end.
                 let label = format!("{n}");
@@ -1324,105 +1646,30 @@ impl App for Store {
             }
         }
         let ct = Self::content(area);
+        // Another page: it fades in.
+        let key = self.shown_key();
+        if key != self.page_key {
+            self.page_key = key;
+            self.page_at = crate::gui::anim_ms();
+            self.page_scroll = 0;
+            self.zoom = None;
+        }
         let saved = c.clip();
         c.set_clip(saved.intersect(&ct));
-        match self.view.clone() {
-            View::Page(it) => {
-                self.draw_page(c, area, &it);
-                c.set_clip(saved);
-                return;
-            }
-            View::GitHub => {
-                self.draw_github(c, area);
-                c.set_clip(saved);
-                return;
-            }
-            View::List => {}
-        }
-        if self.section == UPDATES && self.search.is_empty() {
-            self.draw_updates(c, area);
-            c.set_clip(saved);
-            return;
-        }
-        if self.on_link_page() {
-            self.draw_link(c, area, focused);
-            c.set_clip(saved);
-            return;
-        }
-        let title = if self.search.is_empty() { SECTIONS[self.section].0 } else { "Risultati" };
-        text::draw(c, Font::Title, ct.x + 14, ct.y + 8, title, ui::text());
-        let k = ui::kit();
-        let filter = Self::origin_rect(area);
-        if let Some(f) = filter {
-            let hover = ui::segments(f, ORIGINS.len()).iter().position(|s| Some(*s) == self.hover);
-            ui::segmented_hover(c, f, &ORIGINS, self.origin, hover);
-        }
-        if !self.note.is_empty() {
-            let x = filter.map_or(ct.right() - 16, |f| f.x - 16);
-            text::draw_right(c, Font::Small, x, ct.y + 22, &self.note, ui::text_faint());
-        }
-        let shown = self.shown();
-        if self.show_banner() {
-            let b = Self::banner(area);
-            if let Some(fi) = self.featured() {
-                let it = self.items[fi].clone();
-                // A ModularPanel with a soft light in its corner.
-                k.modular(c, b, [BANNER_RAD; 4], self.hover == Some(b));
-                c.glow_round(b, BANNER_RAD, b.x + b.w / 5, b.y, b.w * 2 / 3, ui::GLOW, 170);
-                k.tag(c, b.x + 28, b.y + 20, "In evidenza", ui::symbol("star"), "info");
-                text::draw(c, Font::Title, b.x + 28, b.y + 44, it.name(), ui::text());
-                for (k, l) in text::wrap(Font::Body, it.about(), b.w - 260).iter().take(2).enumerate() {
-                    text::draw(c, Font::Body, b.x + 28, b.y + 88 + k as i32 * 22, l, ui::text_dim());
-                }
-                Self::draw_icon(c, &it, 112, b.right() - 150, b.y + 28);
-                let btn = Rect::new(b.x + 28, b.bottom() - 52, 104, 36);
-                self.draw_button(c, btn, &it);
-            }
-            k.caps(c, Font::Caps, ct.x + 16, b.bottom() + 20, "Tutte le app", 2, ui::text_faint());
-        }
-        if shown.is_empty() && self.search.is_empty() {
-            let msg = if self.section == INSTALLED { "Nessuna app installata dal Negozio" } else { "Nessuna app" };
-            let w = (ct.w - 24).min(420);
-            let h = k.empty_height(w, true, msg, None);
-            k.empty(c, Rect::new(ct.x + (ct.w - w) / 2, self.grid_top(area) + 12, w, h), ui::symbol("package-open"), msg, None);
-        }
-        for (n, &i) in shown.iter().enumerate() {
-            let r = self.card(area, n);
-            if r.bottom() < ct.y || r.y > ct.bottom() {
-                continue;
-            }
-            let it = self.items[i].clone();
-            k.modular(c, r, [CARD_RAD; 4], self.hover == Some(r));
-            Self::draw_icon(c, &it, 58, r.x + 16, r.y + 16);
-            text::draw(c, Font::Strong16, r.x + 90, r.y + 14, &text::fit(Font::Strong16, it.name(), r.w - 220), ui::text());
-            item_chip(c, r.x + 90, r.y + 38, &it);
-            text::draw(c, Font::Small, r.x + 90, r.y + 64, &text::fit(Font::Small, it.about(), r.w - 220), ui::text_faint());
-            self.draw_button(c, Self::get_btn(r), &it);
-            if self.sel == Some(n) && focused {
-                c.stroke_round(r, CARD_RAD, 2, ui::accent());
-            }
-        }
-        if !self.search.is_empty() {
-            let g = self.github_row(area);
-            if g.y < ct.bottom() {
-                // A ListItem with its chevron.
-                let title = format!("Cerca «{}» su GitHub", self.search);
-                let row = justkit::Row {
-                    title: &title,
-                    description: Some("Programmi Linux e Windows dai progetti open source"),
-                    icon: ui::symbol("search"),
-                    chevron: justkit::Chevron::Right,
-                    hover: self.hover == Some(g),
-                    ..Default::default()
-                };
-                k.row(c, g, [CARD_RAD; 4], &row);
-            }
-        }
+        let veil = ui::page_veil(c, ct, self.page_at);
+        self.draw_content(c, area, focused);
+        ui::page_unveil(c, ct, veil, self.page_at);
         c.set_clip(saved);
+        if let Some(src) = self.zoom.clone() {
+            self.draw_zoom(c, area, &src);
+        }
     }
 
     fn press(&mut self, x: i32, y: i32, _double: bool, area: Rect) -> Action {
         let (ax, ay) = (area.x + x, area.y + y);
+        if self.zoom.take().is_some() {
+            return Action::Redraw;
+        }
         if Self::search_rect(area).contains(ax, ay) {
             self.searching = true;
             self.view = View::List;
@@ -1446,6 +1693,10 @@ impl App for Store {
                 }
                 if remove.contains(ax, ay) && it.installed().is_some() {
                     return self.remove(&it);
+                }
+                if let Some((_, src)) = self.shot_rects.iter().find(|(r, _)| r.contains(ax, ay)) {
+                    self.zoom = Some(src.clone());
+                    return Action::Redraw;
                 }
                 return Action::None;
             }
@@ -1529,6 +1780,7 @@ impl App for Store {
             View::Page(_) => {
                 targets.push(Self::back_btn(area));
                 targets.extend(Self::page_btns(area));
+                targets.extend(self.shot_rects.iter().map(|(r, _)| *r));
             }
             View::GitHub => {
                 targets.push(Self::back_btn(area));
@@ -1602,6 +1854,11 @@ impl App for Store {
                 Key::Down => self.go((self.section + 1) % SECTIONS.len()),
                 _ => Action::None,
             };
+        }
+        // The picture made big goes first, whatever the key.
+        if self.zoom.is_some() && matches!(ev.key, Key::Escape | Key::Enter | Key::Backspace) {
+            self.zoom = None;
+            return Action::Redraw;
         }
         if ev.key == Key::Escape {
             if self.searching && !self.search.is_empty() {
@@ -1714,7 +1971,10 @@ impl App for Store {
 
     fn scroll(&mut self, lines: i32) -> bool {
         if matches!(self.view, View::Page(_)) {
-            return false;
+            let old = self.page_scroll;
+            let room = (Self::page_lower(self.last).h - self.page_h).min(0);
+            self.page_scroll = (self.page_scroll + lines * 40).clamp(0, -room);
+            return self.page_scroll != old;
         }
         let old = self.scroll;
         let n = match &self.view {
@@ -1772,7 +2032,7 @@ impl App for Store {
             self.note.clear();
             return true;
         }
-        // Updates change from the service's thread.
-        matches!(self.view, View::GitHub) || self.section == UPDATES || self.on_link_page() || appupdate::pending_count() > 0
+        // Updates change from the service's thread; a page fades in.
+        ui::page_moving(self.page_at) || (matches!(self.view, View::Page(_)) && shots_loading()) || matches!(self.view, View::GitHub) || self.section == UPDATES || self.on_link_page() || appupdate::pending_count() > 0
     }
 }

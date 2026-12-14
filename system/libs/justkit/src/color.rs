@@ -6,10 +6,42 @@
 //! ([`text`], [`fg`]...) follow the theme in use where [`themed`] says it
 //! applies (inside windows: the dock and the bar stay dark).
 
-use core::sync::atomic::{AtomicBool, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 static LIGHT: AtomicBool = AtomicBool::new(false);
 static THEMED: AtomicBool = AtomicBool::new(false);
+static ACCENT: AtomicU32 = AtomicU32::new(0);
+
+/// The accent chosen (`0xRRGGBB`), or 0 for none: then just UI's own,
+/// white pills in the dark theme and black ones in the light.
+pub fn set_accent(rgb: u32) {
+    ACCENT.store(rgb & 0x00FF_FFFF, Ordering::Relaxed);
+}
+
+/// The accent chosen, opaque, if there is one.
+#[inline]
+pub fn accent_chosen() -> Option<u32> {
+    match ACCENT.load(Ordering::Relaxed) {
+        0 => None,
+        c => Some(0xFF00_0000 | c),
+    }
+}
+
+/// The colour of what is chosen or done: primary buttons, switches that
+/// are on, the row selected. [`text`] without an accent.
+#[inline]
+pub fn accent() -> u32 {
+    accent_chosen().unwrap_or_else(text)
+}
+
+/// What is drawn on [`accent`].
+#[inline]
+pub fn on_accent() -> u32 {
+    match accent_chosen() {
+        Some(c) => on(c),
+        None => ink(),
+    }
+}
 
 /// The theme chosen: light (true) or dark.
 pub fn set_light(on: bool) {
@@ -137,6 +169,9 @@ pub fn field() -> u32 {
 /// The active pill of a ButtonGroup.
 #[inline]
 pub fn selected() -> u32 {
+    if let Some(c) = accent_chosen() {
+        return alpha(c, if light() { 22 } else { 38 });
+    }
     if light() {
         black(10)
     } else {

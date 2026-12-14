@@ -547,9 +547,8 @@ impl Cursor {
         let (old_x, old_y) = (self.x, self.y);
         if p.absolute {
             // Tablets report screen pixels.
-            let k = self.img.scale();
-            self.x = p.x / k;
-            self.y = p.y / k;
+            self.x = super::pixels_to_units(p.x);
+            self.y = super::pixels_to_units(p.y);
             self.abs = Some((self.x, self.y));
         } else {
             if let Some((rx, ry)) = self.raw {
@@ -573,8 +572,7 @@ impl Cursor {
         self.scrolled = self.wheel.map_or(0, |w| p.wheel - w);
         self.wheel = Some(p.wheel);
         if p.absolute {
-            let k = self.img.scale();
-            let now = (p.x / k, p.y / k);
+            let now = (super::pixels_to_units(p.x), super::pixels_to_units(p.y));
             let moved = self.abs.map_or((0, 0), |(ax, ay)| (now.0 - ax, now.1 - ay));
             self.abs = Some(now);
             moved
@@ -590,8 +588,7 @@ impl Cursor {
     pub fn click_at(&self, x: i32, y: i32, w: i32, h: i32) -> (i32, i32) {
         match input::pointer() {
             Some(p) if p.absolute => {
-                let k = self.img.scale();
-                ((x / k).clamp(0, w - 1), (y / k).clamp(0, h - 1))
+                (super::pixels_to_units(x).clamp(0, w - 1), super::pixels_to_units(y).clamp(0, h - 1))
             }
             _ => (self.x, self.y),
         }
@@ -631,6 +628,35 @@ impl Cursor {
         let r = self.rect().intersect(&d.scene.bounds());
         let pic = turning.as_ref().unwrap_or(&self.img);
         let hot = if turning.is_some() { (RS / 2, RS / 2) } else { self.hot };
+        if d.zoom != k * 1000 {
+            // An in-between size: the arrow shrunk like the scene, over the
+            // screen's pixels.
+            let s = d.screen_rect(r);
+            let z = d.zoom as i64;
+            let at = |v: i32| (v as i64 * z / 1000) as i32;
+            let (ox, oy) = (at(self.x - hot.0), at(self.y - hot.1));
+            let size = |v: i32| ((v as i64 * z + 999) / 1000) as i32;
+            let small = pic.scaled_at(size(pic.w).max(1), size(pic.h).max(1), 1);
+            let mut line = Vec::with_capacity(s.w as usize);
+            for y in s.y..s.bottom() {
+                d.shrunk_row(y, s.x, s.right(), &mut line);
+                for (i, px) in line.iter_mut().enumerate() {
+                    let (sx, sy) = (s.x + i as i32 - ox, y - oy);
+                    if sx < 0 || sy < 0 || sx >= small.pixel_width() || sy >= small.pixel_height() {
+                        continue;
+                    }
+                    let p = small.pixel(sx, sy);
+                    let a = p >> 24;
+                    if a != 0 {
+                        *px = blend(*px, p, a);
+                    }
+                }
+                d.write_row(s.x, y, &line);
+            }
+            crate::dev::display::flush(s.x, s.y, s.w, s.h);
+            self.drawn = Some(r);
+            return;
+        }
         let (ox, oy) = ((self.x - hot.0) * k, (self.y - hot.1) * k);
         for y in r.y * k..r.bottom() * k {
             for x in r.x * k..r.right() * k {

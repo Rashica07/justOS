@@ -30,11 +30,114 @@ use justwifi::sta::State as WifiState;
 // just UI's colours: text at full, .62 and .42 white; fills of .07 and
 // .11 white; lines of .12 white; the brand violet, its green and red;
 // glass of rgba(16,18,26,.68) over the blurred wallpaper.
-const T2: u32 = 0x9EFF_FFFF;
-const T3: u32 = 0x6BFF_FFFF;
-const FILL: u32 = 0x12FF_FFFF;
-const FILL_H: u32 = 0x1CFF_FFFF;
-const LINE: u32 = 0x1FFF_FFFF;
+
+/// The bar's colours: just UI's dark ones, turned over where the light
+/// theme reaches (the dock and the bar, when it is chosen: see
+/// `justkit::color::themed`). The lock screen and the launchpad, over the
+/// wallpaper, stay dark.
+pub(super) mod th {
+    use justkit::color::light;
+
+    /// A white at alpha `a` in the dark theme; black (a little weaker) in
+    /// the light.
+    #[inline]
+    fn fg(dark: u32) -> u32 {
+        if light() {
+            let a = dark >> 24;
+            if a == 0xFF {
+                0xFF1D_1D1F
+            } else {
+                (a * 3 / 4) << 24
+            }
+        } else {
+            dark
+        }
+    }
+
+    /// A dark well in the glass (black at alpha `a`); a faint grey one in
+    /// the light.
+    #[inline]
+    pub fn well(dark: u32) -> u32 {
+        if light() {
+            ((dark >> 24) / 5) << 24
+        } else {
+            dark
+        }
+    }
+    /// Any of just UI's whites, turned over as the others are.
+    #[inline]
+    pub fn w(dark: u32) -> u32 {
+        fg(dark)
+    }
+    /// Text and icons.
+    #[inline]
+    pub fn white() -> u32 {
+        fg(0xFFFF_FFFF)
+    }
+    /// Secondary text.
+    #[inline]
+    pub fn t2() -> u32 {
+        fg(0x9EFF_FFFF)
+    }
+    /// Faint text.
+    #[inline]
+    pub fn t3() -> u32 {
+        fg(0x6BFF_FFFF)
+    }
+    /// A surface on the glass.
+    #[inline]
+    pub fn fill() -> u32 {
+        fg(0x12FF_FFFF)
+    }
+    /// A surface under the pointer.
+    #[inline]
+    pub fn fill_h() -> u32 {
+        fg(0x1CFF_FFFF)
+    }
+    /// The glass's edge.
+    #[inline]
+    pub fn line() -> u32 {
+        fg(0x1FFF_FFFF)
+    }
+    /// A separator.
+    #[inline]
+    pub fn sep() -> u32 {
+        fg(0x29FF_FFFF)
+    }
+    /// A track (a ring, a slider) under its value.
+    #[inline]
+    pub fn track() -> u32 {
+        fg(0x26FF_FFFF)
+    }
+    /// What goes on a white pill (black), or on a black one (white).
+    #[inline]
+    pub fn ink() -> u32 {
+        if light() {
+            0xFFFF_FFFF
+        } else {
+            0xFF00_0000
+        }
+    }
+    /// The bar's glass over the blurred wallpaper.
+    #[inline]
+    pub fn glass() -> u32 {
+        if light() {
+            0xB8F4_F4F7
+        } else {
+            0xAD10_121A
+        }
+    }
+    /// The bar's glass over a window (no blur there).
+    #[inline]
+    pub fn glass_solid() -> u32 {
+        if light() {
+            0xEBF4_F4F7
+        } else {
+            0xE610_121A
+        }
+    }
+}
+
 const BRAND: u32 = 0xFF86_52FF;
 const GREEN: u32 = 0xFF4A_DE80;
 /// The charge's green (iOS's).
@@ -57,15 +160,11 @@ const CLIP_FIELD: Rect = Rect::new(12, 64, CLIP_W - 24, 40);
 /// The Drop Zone's view: its size and its three tiles.
 const DROP_W: i32 = 560;
 const DROP_H: i32 = 116;
-const WHITE: u32 = 0xFFFF_FFFF;
 /// justOS's orange (the Just button, the notification's countdown).
 const ORANGE: u32 = 0xFFFF_5A14;
-const INK: u32 = 0xFF00_0000;
 /// rgba(16,18,26,.68) over the blurred wallpaper.
-const GLASS: u32 = 0xAD10_121A;
 /// Over a window (which the blurred wallpaper does not hold): the opaque
 /// fallback, rgba(16,18,26,.9).
-const GLASS_SOLID: u32 = 0xE610_121A;
 /// The music player: the accent at 20% over rgba(16,16,20,.8).
 const GLASS_MUSIC: u32 = 0xD629_1D43;
 const DARK: u32 = 0xFF0B_0B0F;
@@ -127,9 +226,7 @@ const SEP_GAP: i32 = 12;
 const STATUS_W: i32 = 96;
 const RING_W: i32 = 3;
 /// The lines between the dock's groups, white at 16%.
-const SEP: u32 = 0x29FF_FFFF;
 /// The rings' track, white at 15%.
-const TRACK: u32 = 0x26FF_FFFF;
 /// The control centre: 712 x 316, 12 inside, boxes 6 apart, their corners
 /// 16 at the panel's corners (its 28 less the 12) and 8 elsewhere.
 const CC_H: i32 = 316;
@@ -667,14 +764,14 @@ impl Desktop {
     fn status_icons(&self) -> Vec<(&'static str, i32, u32)> {
         let mut v = Vec::new();
         if self.sh.battery.is_some_and(|b| b.1) {
-            v.push(("bolt", 15, WHITE));
+            v.push(("bolt", 15, th::white()));
         }
         if self.quiet {
-            v.push(("moon", 17, WHITE));
+            v.push(("moon", 17, th::white()));
         }
         let (wi, on) = wifi_icon();
-        v.push((wi, 19, if on { WHITE } else { fade(WHITE, 77) }));
-        v.push((vol_icon(self.sh.levels.0), 19, WHITE));
+        v.push((wi, 19, if on { th::white() } else { fade(th::white(), 77) }));
+        v.push((vol_icon(self.sh.levels.0), 19, th::white()));
         v
     }
 
@@ -1255,8 +1352,8 @@ impl Desktop {
                 i if i + 1 == n => [inn, out, out, inn],
                 _ => [inn; 4],
             };
-            c.fill_squircle(r, corners, if hot { WHITE } else if ok { FILL_H } else { FILL });
-            let ink = if hot { INK } else if ok { WHITE } else { T3 };
+            c.fill_squircle(r, corners, if hot { th::white() } else if ok { th::fill_h() } else { th::fill() });
+            let ink = if hot { th::ink() } else if ok { th::white() } else { th::t3() };
             let cy = r.y + r.h / 2 - (lh + 2 + sh_) / 2 - 2;
             icons::centered(c, off.icon, 22, r.x + r.w / 2, cy - 4, ink);
             text::draw_centered(c, Font::Strong15, r.x + r.w / 2, cy + 14, off.label, ink);
@@ -1269,7 +1366,7 @@ impl Desktop {
                     crate::dropzone::Action::Text => "Negli appunti",
                 },
             };
-            text::draw_centered(c, Font::Small, r.x + r.w / 2, cy + 16 + lh, sub, if hot { INK } else { T3 });
+            text::draw_centered(c, Font::Small, r.x + r.w / 2, cy + 16 + lh, sub, if hot { th::ink() } else { th::t3() });
         }
     }
 
@@ -1360,10 +1457,10 @@ impl Desktop {
         let hover = self.sh.hover;
         let hot = |p: Part| hover == Some(p);
         let icon = at(o, Rect::new(12, 16, 36, 36));
-        c.fill_circle(icon.x + 18, icon.y + 18, 18, FILL_H);
-        icons::centered(c, "clipboard", 18, icon.x + 18, icon.y + 18, WHITE);
+        c.fill_circle(icon.x + 18, icon.y + 18, 18, th::fill_h());
+        icons::centered(c, "clipboard", 18, icon.x + 18, icon.y + 18, th::white());
         let (hh, _) = text::metrics(Font::Strong18);
-        text::draw(c, Font::Strong18, icon.right() + 12, icon.y + (36 - hh) / 2, "Appunti", WHITE);
+        text::draw(c, Font::Strong18, icon.right() + 12, icon.y + (36 - hh) / 2, "Appunti", th::white());
         let all = ui::clip_history().len();
         if all > 0 {
             let b = at(o, Self::clip_clear_rect());
@@ -1373,29 +1470,29 @@ impl Desktop {
         }
         // The field: a search over the history as it is typed.
         let f = at(o, CLIP_FIELD);
-        c.fill_squircle(f, even(14), FILL);
-        icons::centered(c, "search", 16, f.x + 14 + 8, f.y + f.h / 2, T2);
+        c.fill_squircle(f, even(14), th::fill());
+        icons::centered(c, "search", 16, f.x + 14 + 8, f.y + f.h / 2, th::t2());
         let (bh, _) = text::metrics(Font::Body);
         let tx = f.x + 14 + 16 + 10;
         let ty = f.y + (f.h - bh) / 2;
         if self.sh.clip_query.is_empty() {
-            text::draw(c, Font::Body, tx, ty, "Cerca negli appunti", T3);
+            text::draw(c, Font::Body, tx, ty, "Cerca negli appunti", th::t3());
             c.fill(Rect::new(tx - 1, f.y + 11, 2, f.h - 22), BRAND);
         } else {
             let q = text::fit(Font::Body, &self.sh.clip_query, f.right() - 14 - tx);
-            text::draw(c, Font::Body, tx, ty, &q, WHITE);
+            text::draw(c, Font::Body, tx, ty, &q, th::white());
             c.fill(Rect::new(tx + text::width(Font::Body, &q) + 1, f.y + 11, 2, f.h - 22), BRAND);
         }
         if self.sh.clips.is_empty() {
             let cy = f.bottom() + (CLIP_H - CLIP_FIELD.bottom() - 40) / 2;
-            icons::centered(c, "clipboard", 28, o.0 + CLIP_W / 2, cy - 22, T3);
+            icons::centered(c, "clipboard", 28, o.0 + CLIP_W / 2, cy - 22, th::t3());
             let (msg, sub) = if all == 0 {
                 ("Niente negli appunti", "Quello che copi resta qui, anche dal telefono con Link.")
             } else {
                 ("Nessun risultato", "Prova con altre parole.")
             };
-            text::draw_centered(c, Font::Body, o.0 + CLIP_W / 2, cy + 6, msg, T2);
-            text::draw_centered(c, Font::Small, o.0 + CLIP_W / 2, cy + 30, sub, T3);
+            text::draw_centered(c, Font::Body, o.0 + CLIP_W / 2, cy + 6, msg, th::t2());
+            text::draw_centered(c, Font::Small, o.0 + CLIP_W / 2, cy + 30, sub, th::t3());
         }
         let (nh, _) = text::metrics(Font::Body);
         for j in 0..CLIP_ROWS {
@@ -1405,7 +1502,7 @@ impl Desktop {
             let chosen = i == self.sh.clip_sel;
             let top = if j == 0 { 14 } else { 6 };
             let bottom = if j + 1 == CLIP_ROWS || i + 1 == self.sh.clips.len() { 14 } else { 6 };
-            c.fill_squircle(r, [top, top, bottom, bottom], if chosen || hot(Part::Clip(i)) { FILL_H } else { FILL });
+            c.fill_squircle(r, [top, top, bottom, bottom], if chosen || hot(Part::Clip(i)) { th::fill_h() } else { th::fill() });
             // One line: the text's lines joined, its spaces folded.
             let line: String = t.split_whitespace().collect::<Vec<_>>().join(" ");
             let lines = t.lines().count();
@@ -1413,21 +1510,21 @@ impl Desktop {
             let w = del.x - 8 - (r.x + 14);
             let tail = if lines > 1 { format!("{lines} righe") } else { String::new() };
             let tw = if tail.is_empty() { 0 } else { text::width(Font::Small, &tail) + 10 };
-            text::draw(c, Font::Body, r.x + 14, r.y + (r.h - nh) / 2, &text::fit(Font::Body, &line, w - tw), WHITE);
+            text::draw(c, Font::Body, r.x + 14, r.y + (r.h - nh) / 2, &text::fit(Font::Body, &line, w - tw), th::white());
             if !tail.is_empty() {
                 let (sh_, _) = text::metrics(Font::Small);
-                text::draw_right(c, Font::Small, del.x - 8, r.y + (r.h - sh_) / 2, &tail, T3);
+                text::draw_right(c, Font::Small, del.x - 8, r.y + (r.h - sh_) / 2, &tail, th::t3());
             }
             if hot(Part::ClipDel(i)) {
-                c.fill_circle(del.x + 15, del.y + 15, 15, FILL_H);
+                c.fill_circle(del.x + 15, del.y + 15, 15, th::fill_h());
             }
-            icons::centered(c, "x", 14, del.x + 15, del.y + 15, if hot(Part::ClipDel(i)) { WHITE } else { T3 });
+            icons::centered(c, "x", 14, del.x + 15, del.y + 15, if hot(Part::ClipDel(i)) { th::white() } else { th::t3() });
         }
         // How it works, and the sync with the phone.
         let (sh_, _) = text::metrics(Font::Small);
         let link = crate::connect::enabled() && !crate::connect::paired().is_empty();
         let foot = if link { "Invio incolla · Canc toglie · in sync con Link" } else { "Invio incolla · Canc toglie" };
-        text::draw_centered(c, Font::Small, o.0 + CLIP_W / 2, o.1 + CLIP_H - 12 - sh_, foot, T3);
+        text::draw_centered(c, Font::Small, o.0 + CLIP_W / 2, o.1 + CLIP_H - 12 - sh_, foot, th::t3());
     }
 
     /// The dock's width follows its content.
@@ -2497,8 +2594,24 @@ impl Desktop {
         self.sh.recent.retain(|n| *n != name);
         self.sh.recent.insert(0, name);
         self.sh.recent.truncate(4);
+        self.launched_from = self.cell_icon(i).map(|r| (r, ms()));
         self.go(l, BarState::Idle);
         self.launch(l, e);
+    }
+
+    /// Where the launchpad shows app `i`'s icon now.
+    fn cell_icon(&self, i: usize) -> Option<Rect> {
+        let top_square = |r: Rect, size: i32| Rect::new(r.x + (r.w - size) / 2, r.y, size, size);
+        if self.sh.folder.is_some() {
+            let size = launchpad::ICON.min(launchpad::FOLDER_CELL_W);
+            return self.folder_cells().into_iter().find(|(j, _)| *j == i).map(|(_, r)| top_square(r, size));
+        }
+        for (g, card) in self.lp_cards() {
+            if let Some((_, r)) = self.card_icons(g, card).0.into_iter().find(|(j, _)| *j == i) {
+                return Some(Rect::new(r.x, r.y, r.w, r.w));
+            }
+        }
+        self.lp_cells().into_iter().find(|(j, _)| *j == i).map(|(_, r)| top_square(r, launchpad::ICON))
     }
 
     /// Does what a search result is for: copies a result, opens the rest.
@@ -3059,7 +3172,7 @@ impl Desktop {
             let name = text::fit(Font::Label13, &e.name, r.w - 8);
             let (mid, ty) = ((x + w / 2) >> 8, ((y + w) >> 8) + 9);
             text::draw_centered(c, Font::Label13, mid, ty + 1, &name, fade(0x8C00_0000, o8));
-            text::draw_centered(c, Font::Label13, mid, ty, &name, fade(WHITE, o8));
+            text::draw_centered(c, Font::Label13, mid, ty, &name, fade(th::white(), o8));
             let _ = lh;
         }
         self.draw_library(c, &wave);
@@ -3076,23 +3189,23 @@ impl Desktop {
             let nw = text::width(Font::Strong, &name);
             match f.mark {
                 // The words found, brighter.
-                Some(mark) => draw_marked(c, Font::Strong, (x, ny), &name, mark, fade(T2, a8), fade(WHITE, a8)),
+                Some(mark) => draw_marked(c, Font::Strong, (x, ny), &name, mark, fade(th::t2(), a8), fade(th::white(), a8)),
                 None => {
-                    text::draw(c, Font::Strong, x, ny, &name, fade(WHITE, a8));
+                    text::draw(c, Font::Strong, x, ny, &name, fade(th::white(), a8));
                 }
             }
             let detail = text::fit(Font::Small, &f.detail, r.right() - 14 - (x + nw + 12) - text::width(Font::Small, f.section) - 12);
-            text::draw(c, Font::Small, x + nw + 12, r.y + (r.h - sh) / 2, &detail, fade(T2, a8));
-            text::draw_right(c, Font::Small, r.right() - 14, r.y + (r.h - sh) / 2, f.section, fade(T3, a8));
+            text::draw(c, Font::Small, x + nw + 12, r.y + (r.h - sh) / 2, &detail, fade(th::t2(), a8));
+            text::draw_right(c, Font::Small, r.right() - 14, r.y + (r.h - sh) / 2, f.section, fade(th::t3(), a8));
         }
         let page = self.sh.page;
         for (i, d) in self.lp_dots().into_iter().enumerate() {
-            c.fill_circle(d.x + 4, d.y + 4, 4, fade(if i == page { WHITE } else { 0x59FF_FFFF }, a8));
+            c.fill_circle(d.x + 4, d.y + 4, 4, fade(if i == page { th::white() } else { 0x59FF_FFFF }, a8));
         }
         if !self.lp_library() && self.lp_cells().is_empty() && self.lp_found_rows().is_empty() {
             let m = self.main_mon();
             let msg = format!("Nessun risultato per “{}”", self.sh.query.trim());
-            text::draw_centered(c, Font::Text17, m.x + m.w / 2, m.y + m.h / 2 - 60, &msg, fade(T2, a8));
+            text::draw_centered(c, Font::Text17, m.x + m.w / 2, m.y + m.h / 2 - 60, &msg, fade(th::t2(), a8));
         }
         self.draw_folder(c, a8);
     }
@@ -3117,7 +3230,7 @@ impl Desktop {
             let rr = even(launchpad::LIB_CARD_R * card.w / home.w.max(1));
             if !lone {
                 c.fill_squircle(card, rr, fade(if hot { 0x2EFF_FFFF } else { 0x1FFF_FFFF }, a8));
-                c.stroke_squircle(card, rr, 1, fade(LINE, a8));
+                c.stroke_squircle(card, rr, 1, fade(th::line(), a8));
             }
             if open && self.sh.fold.value(ms()) > 0.0 {
                 // It grows into the open folder.
@@ -3154,7 +3267,7 @@ impl Desktop {
             };
             let name = text::fit(Font::Strong13, name, room);
             text::draw_centered(c, Font::Strong13, mid, ty + 1, &name, fade(0x8C00_0000, a8));
-            text::draw_centered(c, Font::Strong13, mid, ty, &name, fade(WHITE, a8));
+            text::draw_centered(c, Font::Strong13, mid, ty, &name, fade(th::white(), a8));
         }
     }
 
@@ -3174,8 +3287,8 @@ impl Desktop {
         let r = Rect::new(mix(from.x, to.x), mix(from.y, to.y), mix(from.w, to.w), mix(from.h, to.h));
         let rad = mix(launchpad::LIB_CARD_R, 34);
         c.shadow(r, rad, 40, (110.0 * t) as u32);
-        c.blit_squircle(&self.blur, r, even(rad), fade(GLASS, a8));
-        c.stroke_squircle(r, even(rad), 1, fade(LINE, a8));
+        c.blit_squircle(&self.blur, r, even(rad), fade(th::glass(), a8));
+        c.stroke_squircle(r, even(rad), 1, fade(th::line(), a8));
         // The content comes in once the panel is mostly open.
         let k = ((t - 0.45) / 0.55).clamp(0.0, 1.0);
         let ca = (k * a8 as f32) as u32;
@@ -3190,10 +3303,10 @@ impl Desktop {
         let nx = to.x + launchpad::FOLDER_PAD;
         let count = if apps.len() == 1 { String::from("1 app") } else { format!("{} app", apps.len()) };
         let shown = text::fit(Font::Strong22, name, pin.x - 24 - 12 - text::width(Font::Small, &count) - nx);
-        text::draw(c, Font::Strong22, nx, to.y + (launchpad::FOLDER_HEAD - hh) / 2, &shown, fade(WHITE, ca));
+        text::draw(c, Font::Strong22, nx, to.y + (launchpad::FOLDER_HEAD - hh) / 2, &shown, fade(th::white(), ca));
         let (sh, _) = text::metrics(Font::Small);
         let cx = nx + text::width(Font::Strong22, &shown) + 12;
-        text::draw(c, Font::Small, cx, to.y + (launchpad::FOLDER_HEAD - sh) / 2 + 2, &count, fade(T3, ca));
+        text::draw(c, Font::Small, cx, to.y + (launchpad::FOLDER_HEAD - sh) / 2 + 2, &count, fade(th::t3(), ca));
         // On the desktop or not: a pill, filled when it is.
         let hover = self.sh.hover;
         let on = self.folder_pinned(name);
@@ -3206,9 +3319,9 @@ impl Desktop {
         };
         c.fill_squircle(pin, pr, fade(fill, ca));
         if !on {
-            c.stroke_squircle(pin, pr, 1, fade(LINE, ca));
+            c.stroke_squircle(pin, pr, 1, fade(th::line(), ca));
         }
-        let ink = if on { 0xFF10_121A } else { WHITE };
+        let ink = if on { 0xFF10_121A } else { th::white() };
         let label = if on { "Sulla scrivania" } else { "Aggiungi alla scrivania" };
         let lw = text::width(Font::Label13, label);
         let lx = pin.x + (pin.w - lw - 22) / 2;
@@ -3221,7 +3334,7 @@ impl Desktop {
             let lift = if hover == Some(Part::Cell(i)) { -3 } else { 0 };
             res::draw_icon_faded(c, &e.icon, icon, cell.x + (cell.w - icon) / 2, cell.y + lift, ca);
             let label = text::fit(Font::Label13, &e.name, cell.w - 8);
-            text::draw_centered(c, Font::Label13, cell.x + cell.w / 2, cell.y + icon + 8, &label, fade(WHITE, ca));
+            text::draw_centered(c, Font::Label13, cell.x + cell.w / 2, cell.y + icon + 8, &label, fade(th::white(), ca));
         }
         // More rows than fit: where the ones shown are.
         let rows = apps.len().div_ceil(f.cols);
@@ -3257,7 +3370,7 @@ impl Desktop {
         let d = now();
         let clock = format!("{}:{:02}", d.hour, d.min);
         let top = m.y + m.h * 7 / 100;
-        text::draw_centered(c, Font::LockClock, m.x + m.w / 2, top, &clock, WHITE);
+        text::draw_centered(c, Font::LockClock, m.x + m.w / 2, top, &clock, th::white());
         // The date right under the digits' baseline.
         let (_, ascent) = text::metrics(Font::LockClock);
         let date = format!("{} {} {}", WEEKDAYS[d.weekday as usize % 7], d.day, MONTHS[(d.month as usize + 11) % 12]);
@@ -3301,11 +3414,11 @@ impl Desktop {
                     icons::centered(c, icon, 20, t.x + 20, t.y + 20, fade(0xFFFF_7A45, a));
                 } else {
                     c.fill_round_grad(t, 12, fade(g0, a), fade(g1, a));
-                    icons::centered(c, icon, 18, t.x + 20, t.y + 20, fade(WHITE, a));
+                    icons::centered(c, icon, 18, t.x + 20, t.y + 20, fade(th::white(), a));
                 }
                 let tx = t.right() + 14;
                 let tw = r.right() - 16 - tx - if icon == "note" { 26 } else { 0 };
-                text::draw(c, Font::Strong15, tx, r.y + 14, &text::fit(Font::Strong15, &title, tw), fade(WHITE, a));
+                text::draw(c, Font::Strong15, tx, r.y + 14, &text::fit(Font::Strong15, &title, tw), fade(th::white(), a));
                 text::draw(c, Font::Label13, tx, r.y + 18 + th, &text::fit(Font::Label13, &sub, tw), fade(0xB3FF_FFFF, a));
                 if icon == "note" && a > 200 {
                     self.draw_eq(c, r.right() - 34, r.y + 27, playing);
@@ -3323,9 +3436,9 @@ impl Desktop {
             let bar = self.bar_rest();
             let r = Rect::new(m.x + (m.w - w) / 2, bar.y - 16 - 36, w, 36);
             glass(c, r, 18);
-            icons::draw(c, "bell", 16, r.x + 16, r.y + 10, fade(WHITE, a));
+            icons::draw(c, "bell", 16, r.x + 16, r.y + 10, fade(th::white(), a));
             let (h, _) = text::metrics(Font::Label13);
-            text::draw(c, Font::Label13, r.x + 40, r.y + (36 - h) / 2, &label, fade(WHITE, a));
+            text::draw(c, Font::Label13, r.x + 40, r.y + (36 - h) / 2, &label, fade(th::white(), a));
         }
     }
 
@@ -3347,8 +3460,15 @@ impl Desktop {
         self.draw_head(&mut scratch, BarState::Control, g, 1.0);
     }
 
-    /// The bar, its head over the control centre, and what they show.
+    /// The bar, its head over the control centre, and what they show: in
+    /// the light theme too, as windows are.
     pub(super) fn draw_bar(&self, c: &mut Canvas) {
+        let was = justkit::color::themed(true);
+        self.draw_bar_themed(c);
+        justkit::color::themed(was);
+    }
+
+    fn draw_bar_themed(&self, c: &mut Canvas) {
         let now = ms();
         let b = &self.sh.bar;
         let g = b.geometry(now);
@@ -3403,10 +3523,10 @@ impl Desktop {
             painted = painted.union(&self.draw_capsule(c, cg, d.show.min((d.widen - 0.75) / 0.2)));
         }
         let over_window = !self.sh.locked && self.windows.iter().any(|w| w.shown(self.space) && w.rect.overlaps(&r));
-        let tint = if b.state == BarState::Music { GLASS_MUSIC } else { GLASS };
+        let tint = if b.state == BarState::Music { GLASS_MUSIC } else { th::glass() };
         let rr = even(rad);
         if over_window {
-            c.fill_squircle(r, rr, if b.state == BarState::Music { GLASS_MUSIC | 0xFF00_0000 } else { GLASS_SOLID });
+            c.fill_squircle(r, rr, if b.state == BarState::Music { GLASS_MUSIC | 0xFF00_0000 } else { th::glass_solid() });
         } else {
             c.blit_squircle(&self.blur, r, rr, tint);
         }
@@ -3414,7 +3534,7 @@ impl Desktop {
         if dark > 0.0 {
             c.fill_squircle(r, rr, fade(DARK, (dark * 255.0) as u32));
         }
-        c.stroke_squircle(r, rr, 1, LINE);
+        c.stroke_squircle(r, rr, 1, th::line());
         let saved = c.clip();
         // The icons the wave grows stand out over the dock.
         let up = if inn.state == BarState::Idle && out.is_none() { round(TILE as f32 * (ZOOM - 1.0) * g.k) + 4 } else { 0 };
@@ -3434,11 +3554,11 @@ impl Desktop {
         let drop = self.note_drop().filter(|_| self.sh.note.is_some()).or_else(|| self.merge_drop());
         if let Some(d) = drop {
             let (t, prad, _) = self.toast_shape(d);
-            c.goo(src, r, rad, t, prad.min(t.h / 2), give(d), GLASS, GLASS_SOLID, LINE, 255);
+            c.goo(src, r, rad, t, prad.min(t.h / 2), give(d), th::glass(), th::glass_solid(), th::line(), 255);
         }
         if let Some((cg, d)) = split {
             if self.capsule_out() {
-                c.goo(src, r, rad, self.geom_rect(cg), round(cg.r), give(d), GLASS, GLASS_SOLID, LINE, 255);
+                c.goo(src, r, rad, self.geom_rect(cg), round(cg.r), give(d), th::glass(), th::glass_solid(), th::line(), 255);
             }
         }
         self.sh.painted.set(self.sh.painted.get().union(&painted));
@@ -3450,11 +3570,11 @@ impl Desktop {
         let over_window = self.windows.iter().any(|w| w.shown(self.space) && w.rect.overlaps(&r));
         let rr = even(rad);
         if over_window {
-            c.fill_squircle(r, rr, fade(GLASS_SOLID, a));
+            c.fill_squircle(r, rr, fade(th::glass_solid(), a));
         } else {
-            c.blit_squircle(&self.blur, r, rr, fade(GLASS, a));
+            c.blit_squircle(&self.blur, r, rr, fade(th::glass(), a));
         }
-        c.stroke_squircle(r, rr, 1, fade(LINE, a));
+        c.stroke_squircle(r, rr, 1, fade(th::line(), a));
     }
 
     /// The notification rising out of the bar; returns what it covers.
@@ -3473,7 +3593,7 @@ impl Desktop {
             let (w, h) = (self.pill_w(), PILL_H);
             let mut layer = Canvas::new_layer_at(w, h, c.scale());
             if self.sh.hover == Some(Part::Note) {
-                layer.fill_squircle(Rect::new(0, 0, w, h), even(PILL_R), FILL);
+                layer.fill_squircle(Rect::new(0, 0, w, h), even(PILL_R), th::fill());
             }
             res::draw_icon(&mut layer, &n.icon, PILL_ICON, PILL_PAD, (h - PILL_ICON) / 2);
             let tx = PILL_PAD + PILL_ICON + 12;
@@ -3481,8 +3601,8 @@ impl Desktop {
             let (th, _) = text::metrics(Font::Strong15);
             let (oh, _) = text::metrics(Font::Label13);
             let title = text::fit(Font::Strong15, &n.title, w - tx - 18 - ow - 16);
-            text::draw(&mut layer, Font::Strong15, tx, (h - th) / 2, &title, WHITE);
-            text::draw_right(&mut layer, Font::Label13, w - 16, (h - oh) / 2, "ora", T3);
+            text::draw(&mut layer, Font::Strong15, tx, (h - th) / 2, &title, th::white());
+            text::draw_right(&mut layer, Font::Label13, w - 16, (h - oh) / 2, "ora", th::t3());
             focus(&mut layer, a);
             // At its full size, round the middle, cut to the pill as it is.
             let k = self.sh.bar.geometry(ms()).k;
@@ -3526,17 +3646,17 @@ impl Desktop {
                 tx,
                 ty,
                 &text::fit(Font::Strong15, &song.title, tw),
-                if hot(Part::NowPlaying) { WHITE } else { 0xF2FF_FFFF },
+                if hot(Part::NowPlaying) { th::white() } else { th::w(0xF2FF_FFFF) },
             );
             let artist = if song.album.is_empty() { String::from("Musica") } else { song.album.clone() };
-            text::draw(&mut layer, Font::Label13, tx, ty + h1 + 3, &text::fit(Font::Label13, &artist, tw), T2);
+            text::draw(&mut layer, Font::Label13, tx, ty + h1 + 3, &text::fit(Font::Label13, &artist, tw), th::t2());
             // A ButtonGroup: pause is the active pill, skip turns its
             // corners towards it.
-            layer.fill_squircle(play, even(CAP_BTN_H / 2), if hot(Part::Play) { 0xFFE6_E6EA } else { WHITE });
-            icons::centered(&mut layer, if song.playing { "pause" } else { "play" }, 16, play.x + play.w / 2, play.y + play.h / 2, INK);
+            layer.fill_squircle(play, even(CAP_BTN_H / 2), if hot(Part::Play) { 0xFFE6_E6EA } else { th::white() });
+            icons::centered(&mut layer, if song.playing { "pause" } else { "play" }, 16, play.x + play.w / 2, play.y + play.h / 2, th::ink());
             let nc = justkit::kit::group_corners(1, 2, Some(0), CAP_BTN_H / 2, justkit::kit::size::SEGMENT_RADIUS, true);
-            layer.fill_squircle(next, nc, if hot(Part::Next) { FILL_H } else { FILL });
-            icons::centered(&mut layer, "next", 15, next.x + next.w / 2, next.y + next.h / 2, WHITE);
+            layer.fill_squircle(next, nc, if hot(Part::Next) { th::fill_h() } else { th::fill() });
+            icons::centered(&mut layer, "next", 15, next.x + next.w / 2, next.y + next.h / 2, th::white());
             focus(&mut layer, a);
             // At its full width from its left end, cut to it as it is.
             let fh = round(jbar::IDLE_H * cg.k);
@@ -3549,10 +3669,10 @@ impl Desktop {
             c.set_clip(saved);
             let rr = even(rad);
             let ring = (round(RING_W as f32 * cg.k)).max(1);
-            c.ring_squircle(r, rr, ring, 0, 1000, fade(TRACK, (a * 255.0) as u32));
+            c.ring_squircle(r, rr, ring, 0, 1000, fade(th::track(), (a * 255.0) as u32));
             if song.len > 0 {
                 let p = (song.pos.min(song.len) as u64 * 1000 / song.len as u64) as u32;
-                c.ring_squircle(r, rr, ring, 0, p, fade(WHITE, (a * 255.0) as u32));
+                c.ring_squircle(r, rr, ring, 0, p, fade(th::white(), (a * 255.0) as u32));
             }
         }
         r.grow(40).offset(0, 14)
@@ -3625,8 +3745,8 @@ impl Desktop {
         for r in glass {
             let rad = r.h / 2;
             c.shadow(r, rad, 18, a * 70 / 255);
-            c.blit_round_faded(&self.blur, r, rad, GLASS, a);
-            c.stroke_round(r, rad, 1, fade(LINE, a));
+            c.blit_round_faded(&self.blur, r, rad, th::glass(), a);
+            c.stroke_round(r, rad, 1, fade(th::line(), a));
         }
         let mut layer = Canvas::new_layer_at(hw, 56, c.scale());
         let name = self.account_name();
@@ -3635,15 +3755,15 @@ impl Desktop {
         layer.fill_circle(av.right() - 5, av.bottom() - 5, 8, 0xFF16_161A);
         layer.fill_circle(av.right() - 5, av.bottom() - 5, 6, GREEN);
         let tx = av.right() + 12;
-        text::draw(&mut layer, Font::Strong16, tx, 9, &name, WHITE);
-        text::draw(&mut layer, Font::Small, tx, 31, "Account di questo computer", T2);
+        text::draw(&mut layer, Font::Strong16, tx, 9, &name, th::white());
+        text::draw(&mut layer, Font::Small, tx, 31, "Account di questo computer", th::t2());
         let hot = |p: Part| self.sh.hover == Some(p);
         if hot(Part::Gear) {
-            layer.fill_circle(gear.x + 28, gear.y + 28, 28, 0x33FF_FFFF);
+            layer.fill_circle(gear.x + 28, gear.y + 28, 28, th::w(0x33FF_FFFF));
         }
-        icons::centered(&mut layer, "gear", 22, gear.x + 28, gear.y + 28, WHITE);
+        icons::centered(&mut layer, "gear", 22, gear.x + 28, gear.y + 28, th::white());
         if hot(Part::Account) {
-            layer.fill_round(chip, 28, 0x14FF_FFFF);
+            layer.fill_round(chip, 28, th::w(0x14FF_FFFF));
         }
         // The two pages: the one shown white with dark ink, the count of
         // the notifications not seen yet in orange.
@@ -3653,11 +3773,11 @@ impl Desktop {
                 let Some(r) = find(Part::Tab(i)) else { continue };
                 let on = (i == 0) == (s == BarState::Control);
                 if on {
-                    layer.fill_squircle(r, even(r.h / 2), WHITE);
+                    layer.fill_squircle(r, even(r.h / 2), th::white());
                 } else if hot(Part::Tab(i)) {
-                    layer.fill_squircle(r, even(r.h / 2), FILL_H);
+                    layer.fill_squircle(r, even(r.h / 2), th::fill_h());
                 }
-                let ink = if on { INK } else { WHITE };
+                let ink = if on { th::ink() } else { th::white() };
                 let n = if i == 1 && !on { self.sh.unseen } else { 0 };
                 let badge = if n > 0 { format!("{}", n.min(99)) } else { String::new() };
                 let bw = if n > 0 { (text::width(Font::Label13, &badge) + 10).max(18) + 6 } else { 0 };
@@ -3670,7 +3790,7 @@ impl Desktop {
                     let b = Rect::new(x + w - bw + 6, my - 9, bw - 6, 18);
                     layer.fill_round(b, 9, ORANGE);
                     let (bh, _) = text::metrics(Font::Label13);
-                    text::draw_centered(&mut layer, Font::Label13, b.x + b.w / 2, my - bh / 2, &badge, WHITE);
+                    text::draw_centered(&mut layer, Font::Label13, b.x + b.w / 2, my - bh / 2, &badge, th::white());
                 }
             }
         }
@@ -3682,9 +3802,9 @@ impl Desktop {
     fn avatar(c: &mut Canvas, r: Rect, name: &str, font: Font) {
         c.fill_round_grad(r, r.w / 2, 0xFFC7_A8FF, 0xFF3E_1C9C);
         c.glow_round(r, r.w / 2, r.x + r.w * 3 / 10, r.y + r.h / 6, r.w, 0xFFC7_A8FF, 150);
-        c.stroke_round(r, r.w / 2, 1, 0x2EFF_FFFF);
+        c.stroke_round(r, r.w / 2, 1, th::w(0x2EFF_FFFF));
         let (h, _) = text::metrics(font);
-        text::draw_centered(c, font, r.x + r.w / 2, r.y + (r.h - h) / 2, &initials(name), WHITE);
+        text::draw_centered(c, font, r.x + r.w / 2, r.y + (r.h - h) / 2, &initials(name), th::white());
     }
 
     fn draw_view(&self, c: &mut Canvas, s: BarState, o: (i32, i32)) {
@@ -3705,23 +3825,28 @@ impl Desktop {
                 let (h, _) = text::metrics(Font::Title15);
                 let w = 30 + 10 + text::width(Font::Title15, "Notifica silenziata");
                 let x = o.0 + (300 - w) / 2;
-                c.fill_circle(x + 15, o.1 + 28, 15, WHITE);
-                icons::centered(c, "moon", 16, x + 15, o.1 + 28, INK);
-                text::draw(c, Font::Title15, x + 40, o.1 + (56 - h) / 2, "Notifica silenziata", WHITE);
+                c.fill_circle(x + 15, o.1 + 28, 15, th::white());
+                icons::centered(c, "moon", 16, x + 15, o.1 + 28, th::ink());
+                text::draw(c, Font::Title15, x + 40, o.1 + (56 - h) / 2, "Notifica silenziata", th::white());
             }
-            BarState::Music => self.draw_music(c, o),
+            BarState::Music => {
+                // On its own dark violet, whatever the theme.
+                let was = justkit::color::themed(false);
+                self.draw_music(c, o);
+                justkit::color::themed(was);
+            }
             BarState::Power => self.draw_power(c, o),
             BarState::Spin => {
                 let turn = (ms() % 900 * 1000 / 900) as u32;
-                icons::spinner(c, o.0 + 21, o.1 + 21, 30, 1000, 3, 0x33FF_FFFF);
-                icons::spinner(c, o.0 + 21, o.1 + 21, 30, turn, 3, WHITE);
+                icons::spinner(c, o.0 + 21, o.1 + 21, 30, 1000, 3, th::w(0x33FF_FFFF));
+                icons::spinner(c, o.0 + 21, o.1 + 21, 30, turn, 3, th::white());
             }
             BarState::Boot => {
                 // The wordmark, breathing.
                 let p = (ms() % 1800) as i32;
                 let tri = if p < 900 { p } else { 1800 - p };
                 let a = (130 + tri * 125 / 900) as u32;
-                crate::gui::splash::draw_logo(c, o.0 + 75, o.1 + 48, WORDMARK_H, fade(WHITE, a));
+                crate::gui::splash::draw_logo(c, o.0 + 75, o.1 + 48, WORDMARK_H, fade(th::white(), a));
             }
             BarState::Off => {}
             BarState::Charge => self.draw_charge(c, o),
@@ -3752,12 +3877,12 @@ impl Desktop {
         // The Just button: the launchpad's tile, orange with the mark.
         icon(c, "launcher", lay.logo, sw[0], 0);
         if self.sh.bar.state == BarState::Launch {
-            c.fill_round(Rect::new(dot_x(lay.logo, sw[0]), o.1 + DOCK_PAD + TILE + 3, 4, 4), 2, WHITE);
+            c.fill_round(Rect::new(dot_x(lay.logo, sw[0]), o.1 + DOCK_PAD + TILE + 3, 4, 4), 2, th::white());
         }
         // The lines move with the icons on either side of them.
         let n = sw.len();
         for (x, s) in lay.seps.iter().zip([(sw[0].shift + TILE as f32 * (sw[0].zoom - 1.0) / 2.0), (sw[n - 1].shift)]) {
-            c.fill(Rect::new(o.0 + x + round(s), o.1 + 16, 1, 36), SEP);
+            c.fill(Rect::new(o.0 + x + round(s), o.1 + 16, 1, 36), th::sep());
         }
         let items = self.bar_items();
         for (i, r) in lay.apps.iter().enumerate() {
@@ -3777,7 +3902,7 @@ impl Desktop {
             icon(c, &item.icon, *r, sw[i + 1], dy);
             let open = item.kind != "trash" && self.windows.iter().any(|w| w.app.kind() == item.kind);
             if open {
-                c.fill_round(Rect::new(dot_x(*r, sw[i + 1]), o.1 + DOCK_PAD + TILE + 3, 4, 4), 2, WHITE);
+                c.fill_round(Rect::new(dot_x(*r, sw[i + 1]), o.1 + DOCK_PAD + TILE + 3, 4, 4), 2, th::white());
             }
         }
         // The status: Wi-Fi and the volume in a wide squircle, the battery
@@ -3785,11 +3910,11 @@ impl Desktop {
         let sr = at(o, lay.status).offset(round(sw[n - 1].shift), 0);
         let rr = even(TILE_R);
         let bg = if self.sh.bar.state.is_cc() {
-            0x2EFF_FFFF
+            th::w(0x2EFF_FFFF)
         } else if hover == Some(Part::Status) {
-            0x6600_0000
+            th::well(0x6600_0000)
         } else {
-            0x4D00_0000
+            th::well(0x4D00_0000)
         };
         c.fill_squircle(sr, rr, bg);
         match self.sh.battery {
@@ -3799,12 +3924,12 @@ impl Desktop {
                 } else if pct <= 20 {
                     RED
                 } else {
-                    WHITE
+                    th::white()
                 };
-                c.ring_squircle(sr, rr, RING_W, 0, 1000, TRACK);
+                c.ring_squircle(sr, rr, RING_W, 0, 1000, th::track());
                 c.ring_squircle(sr, rr, RING_W, 0, pct.min(100) as u32 * 10, col);
             }
-            None => c.stroke_squircle(sr, rr, 1, LINE),
+            None => c.stroke_squircle(sr, rr, 1, th::line()),
         }
         let icons_w = lay.icons.iter().map(|i| i.1).sum::<i32>() + 12 * (lay.icons.len() as i32 - 1);
         let mut x = sr.x + (sr.w - icons_w) / 2;
@@ -3830,7 +3955,7 @@ impl Desktop {
     }
 
     fn draw_search(&self, c: &mut Canvas, o: (i32, i32)) {
-        icons::draw(c, "search", 20, o.0 + 20, o.1 + 20, T2);
+        icons::draw(c, "search", 20, o.0 + 20, o.1 + 20, th::t2());
         let (h, _) = text::metrics(Font::Text17);
         let x = o.0 + 52;
         let y = o.1 + (60 - h) / 2;
@@ -3838,17 +3963,17 @@ impl Desktop {
         let max = 540 - 52 - 14 - kw - 16;
         let q = &self.sh.query;
         let w = if q.is_empty() {
-            text::draw(c, Font::Text17, x + 3, y, "Cerca app", T3);
+            text::draw(c, Font::Text17, x + 3, y, "Cerca app", th::t3());
             0
         } else {
             let shown = text::fit(Font::Text17, q, max);
-            text::draw(c, Font::Text17, x, y, &shown, WHITE)
+            text::draw(c, Font::Text17, x, y, &shown, th::white())
         };
-        c.fill(Rect::new(x + w + 1, o.1 + 20, 2, 20), WHITE);
+        c.fill(Rect::new(x + w + 1, o.1 + 20, 2, 20), th::white());
         let kr = Rect::new(o.0 + 540 - 18 - kw, o.1 + 18, kw, 24);
-        c.fill_round(kr, 12, FILL_H);
+        c.fill_round(kr, 12, th::fill_h());
         let (sh, _) = text::metrics(Font::Small);
-        text::draw_centered(c, Font::Small, kr.x + kr.w / 2, kr.y + (kr.h - sh) / 2, "esc", T2);
+        text::draw_centered(c, Font::Small, kr.x + kr.w / 2, kr.y + (kr.h - sh) / 2, "esc", th::t2());
     }
 
     /// The lock screen's bar at rest: the account, a hint, the status.
@@ -3856,13 +3981,13 @@ impl Desktop {
         let name = self.account_name();
         let w = jbar::LOCK_W as i32;
         Self::avatar(c, Rect::new(o.0 + 10, o.1 + 10, 44, 44), &name, Font::Strong18);
-        icons::draw(c, "lock", 18, o.0 + 68, o.1 + 23, WHITE);
+        icons::draw(c, "lock", 18, o.0 + 68, o.1 + 23, th::white());
         let hint = if settings::has_password() { "premi un tasto per sbloccare" } else { "premi un tasto per entrare" };
         let sep = self.draw_lock_status(c, o, w);
         let (h, _) = text::metrics(Font::Text17);
         let line = format!("{name} · {hint}");
         let shown = text::fit(Font::Text17, &line, sep - 96 - 16);
-        text::draw(c, Font::Text17, o.0 + 96, o.1 + (64 - h) / 2, &shown, WHITE);
+        text::draw(c, Font::Text17, o.0 + 96, o.1 + (64 - h) / 2, &shown, th::white());
     }
 
     /// The Wi-Fi and the battery at the right end of a lock bar `w` wide,
@@ -3873,13 +3998,13 @@ impl Desktop {
         let pw = pct.as_ref().map_or(0, |p| 6 + text::width(Font::Label13, p));
         let right = w - 22;
         let x = right - 18 - pw;
-        icons::draw(c, if on { wifi } else { "wifi-off" }, 18, o.0 + x, o.1 + 23, if on { WHITE } else { T2 });
+        icons::draw(c, if on { wifi } else { "wifi-off" }, 18, o.0 + x, o.1 + 23, if on { th::white() } else { th::t2() });
         if let Some(p) = &pct {
             let (h, _) = text::metrics(Font::Label13);
-            text::draw(c, Font::Label13, o.0 + x + 24, o.1 + (64 - h) / 2, p, T2);
+            text::draw(c, Font::Label13, o.0 + x + 24, o.1 + (64 - h) / 2, p, th::t2());
         }
         let sep = x - 14;
-        c.fill(Rect::new(o.0 + sep, o.1 + 18, 1, 28), 0x29FF_FFFF);
+        c.fill(Rect::new(o.0 + sep, o.1 + 18, 1, 28), th::w(0x29FF_FFFF));
         sep
     }
 
@@ -3896,13 +4021,13 @@ impl Desktop {
         } else if self.sh.wrong_at != 0 {
             (if pin { "PIN errato" } else { "Password errata" }, RED)
         } else if pin {
-            ("PIN", T2)
+            ("PIN", th::t2())
         } else {
-            ("Password", T2)
+            ("Password", th::t2())
         };
         let nx = o.0 + 66;
         let nw = UNLOCK_FIELD_X - 66 - 10;
-        text::draw(c, Font::Strong15, nx, o.1 + 13, &text::fit(Font::Strong15, &name, nw), WHITE);
+        text::draw(c, Font::Strong15, nx, o.1 + 13, &text::fit(Font::Strong15, &name, nw), th::white());
         text::draw(c, Font::Label13, nx, o.1 + 34, &text::fit(Font::Label13, msg, nw), col);
         self.draw_lock_status(c, o, w);
         // The shake of a wrong PIN or password.
@@ -3921,7 +4046,7 @@ impl Desktop {
         let fw = if pin { UNLOCK_FIELD_W + 52 } else { UNLOCK_FIELD_W };
         let f = Rect::new(o.0 + UNLOCK_FIELD_X + shake, o.1 + 10, fw, 44);
         c.fill_round(f, 22, 0x5900_0000);
-        let edge = if self.sh.wrong_at != 0 { fade(RED, 200) } else { 0x73FF_FFFF };
+        let edge = if self.sh.wrong_at != 0 { fade(RED, 200) } else { th::w(0x73FF_FFFF) };
         c.stroke_round(f, 22, 1, edge);
         if pin {
             let n = self.sh.pin_len as i32;
@@ -3932,7 +4057,7 @@ impl Desktop {
             } else if self.sh.wrong_at != 0 {
                 RED
             } else {
-                WHITE
+                th::white()
             };
             for i in 0..n {
                 let (cx, cy) = (x0 + i * 26 + 6, f.y + 22);
@@ -3940,7 +4065,7 @@ impl Desktop {
                 if filled {
                     c.fill_circle(cx, cy, 6, dot_col);
                 } else {
-                    c.stroke_round(Rect::new(cx - 6, cy - 6, 12, 12), 6, 1, fade(WHITE, 140));
+                    c.stroke_round(Rect::new(cx - 6, cy - 6, 12, 12), 6, 1, fade(th::white(), 140));
                 }
             }
             return;
@@ -3949,20 +4074,20 @@ impl Desktop {
         let (h, _) = text::metrics(Font::Text17);
         let tx = f.x + 20;
         let w = if dots.is_empty() {
-            text::draw(c, Font::Body, tx, f.y + (f.h - text::metrics(Font::Body).0) / 2, "Scrivi la password", T3);
+            text::draw(c, Font::Body, tx, f.y + (f.h - text::metrics(Font::Body).0) / 2, "Scrivi la password", th::t3());
             0
         } else {
             let shown = text::fit(Font::Text17, &dots, f.w - 40);
-            text::draw(c, Font::Text17, tx, f.y + (f.h - h) / 2, &shown, WHITE)
+            text::draw(c, Font::Text17, tx, f.y + (f.h - h) / 2, &shown, th::white())
         };
         if self.sh.ok_at == 0 {
-            c.fill(Rect::new(tx + w + if w > 0 { 2 } else { -2 }, f.y + 12, 2, 20), WHITE);
+            c.fill(Rect::new(tx + w + if w > 0 { 2 } else { -2 }, f.y + 12, 2, 20), th::white());
         }
         // The arrow.
         let a = Rect::new(o.0 + UNLOCK_FIELD_X + UNLOCK_FIELD_W + 8, o.1 + 10, 44, 44);
         let hot = self.sh.hover == Some(Part::Submit);
-        c.fill_circle(a.x + 22, a.y + 22, 22, if hot { 0xFFE6_E6EA } else { WHITE });
-        icons::centered(c, "arrow-r", 20, a.x + 22, a.y + 22, INK);
+        c.fill_circle(a.x + 22, a.y + 22, 22, if hot { 0xFFE6_E6EA } else { th::white() });
+        icons::centered(c, "arrow-r", 20, a.x + 22, a.y + 22, th::ink());
     }
 
     /// A box of the control centre: corners of 8, 16 at the panel's own
@@ -4002,16 +4127,16 @@ impl Desktop {
         let (bh, _) = text::metrics(Font::Strong15);
         for (p, r, corners, icon, name, sub, on, more) in tiles {
             let r = at(o, r);
-            Self::cc_box(c, r, corners, if hot(p) { FILL_H } else { FILL });
+            Self::cc_box(c, r, corners, if hot(p) { th::fill_h() } else { th::fill() });
             let (bx, by) = (r.x + 12 + 18, r.y + r.h / 2);
-            c.fill_circle(bx, by, 18, if on { WHITE } else { 0x1AFF_FFFF });
-            icons::centered(c, icon, 18, bx, by, if on { INK } else { WHITE });
+            c.fill_circle(bx, by, 18, if on { th::white() } else { th::w(0x1AFF_FFFF) });
+            icons::centered(c, icon, 18, bx, by, if on { th::ink() } else { th::white() });
             let tx = r.x + 12 + 36 + 10;
             let tw = r.right() - tx - if more.is_some() { 36 } else { 12 };
-            text::draw(c, Font::Strong15, tx, by - bh + 1, &text::fit(Font::Strong15, name, tw), WHITE);
-            text::draw(c, Font::Small, tx, by + 3, &text::fit(Font::Small, &sub, tw), T2);
+            text::draw(c, Font::Strong15, tx, by - bh + 1, &text::fit(Font::Strong15, name, tw), th::white());
+            text::draw(c, Font::Small, tx, by + 3, &text::fit(Font::Small, &sub, tw), th::t2());
             if let Some(m) = more {
-                icons::centered(c, "chev-r", 16, r.right() - 12 - 8, by, if hot(m) { WHITE } else { T3 });
+                icons::centered(c, "chev-r", 16, r.right() - 12 - 8, by, if hot(m) { th::white() } else { th::t3() });
             }
         }
         // The sliders: white from the bottom, the value at the top, the
@@ -4021,22 +4146,22 @@ impl Desktop {
         let full = CC_H - 2 * CC_PAD;
         for (col, value, icon) in [(c1, v, vol_icon(v)), (c2, b, "sun")] {
             let r = at(o, Rect::new(col.0, r0.0, col.1, full));
-            Self::cc_box(c, r, [i_; 4], FILL);
+            Self::cc_box(c, r, [i_; 4], th::fill());
             let fh = r.h * value.min(100) as i32 / 100;
             if fh > 0 {
                 let saved = c.clip();
                 c.set_clip(saved.intersect(&Rect::new(r.x, r.bottom() - fh, r.w, fh)));
-                c.fill_squircle(r, [i_; 4], WHITE);
+                c.fill_squircle(r, [i_; 4], th::white());
                 c.set_clip(saved);
             }
             let fill_top = r.bottom() - fh;
-            let ink = |y: i32| if y >= fill_top { INK } else { T2 };
+            let ink = |y: i32| if y >= fill_top { th::ink() } else { th::t2() };
             text::draw_centered(c, Font::Strong13, r.x + r.w / 2, r.y + 14, &format!("{value}"), ink(r.y + 14 + ph / 2));
-            icons::centered(c, icon, 22, r.x + r.w / 2, r.bottom() - 14 - 11, if fill_top <= r.bottom() - 25 { INK } else { WHITE });
+            icons::centered(c, icon, 22, r.x + r.w / 2, r.bottom() - 14 - 11, if fill_top <= r.bottom() - 25 { th::ink() } else { th::white() });
         }
         // What plays: the cover, the title, pause and skip joined.
         let np = at(o, Rect::new(c3.0, r0.0, c3.1, r0.1));
-        Self::cc_box(c, np, [i_, o_, i_, i_], if hot(Part::Art) { FILL_H } else { FILL });
+        Self::cc_box(c, np, [i_, o_, i_, i_], if hot(Part::Art) { th::fill_h() } else { th::fill() });
         let art = Rect::new(np.x + 12, np.y + (np.h - 44) / 2, 44, 44);
         let (title, artist, playing) = match &self.sh.song {
             Some(s) => (s.title.clone(), if s.album.is_empty() { String::from("Musica") } else { s.album.clone() }, s.playing),
@@ -4045,21 +4170,21 @@ impl Desktop {
         if self.sh.song.is_some() {
             Self::cover(c, art, &title);
         } else {
-            c.fill_squircle(art, even(44 * 215 / 824), FILL_H);
-            icons::centered(c, "note", 20, art.x + 22, art.y + 22, T2);
+            c.fill_squircle(art, even(44 * 215 / 824), th::fill_h());
+            icons::centered(c, "note", 20, art.x + 22, art.y + 22, th::t2());
         }
         let [play, next] = Self::cc_buttons();
         let (play, next) = (at(o, play), at(o, next));
         let tx = art.right() + 10;
         let tw = play.x - 8 - tx;
         let (th, _) = text::metrics(Font::Strong15);
-        text::draw(c, Font::Strong15, tx, np.y + np.h / 2 - th, &text::fit(Font::Strong15, &title, tw), WHITE);
-        text::draw(c, Font::Small, tx, np.y + np.h / 2 + 2, &text::fit(Font::Small, &artist, tw), T2);
-        c.fill_squircle(play, even(play.h / 2), if hot(Part::Play) { 0xFFE6_E6EA } else { WHITE });
-        icons::centered(c, if playing { "pause" } else { "play" }, 15, play.x + play.w / 2, play.y + play.h / 2, INK);
+        text::draw(c, Font::Strong15, tx, np.y + np.h / 2 - th, &text::fit(Font::Strong15, &title, tw), th::white());
+        text::draw(c, Font::Small, tx, np.y + np.h / 2 + 2, &text::fit(Font::Small, &artist, tw), th::t2());
+        c.fill_squircle(play, even(play.h / 2), if hot(Part::Play) { 0xFFE6_E6EA } else { th::white() });
+        icons::centered(c, if playing { "pause" } else { "play" }, 15, play.x + play.w / 2, play.y + play.h / 2, th::ink());
         let nc = justkit::kit::group_corners(1, 2, Some(0), next.h / 2, justkit::kit::size::SEGMENT_RADIUS, true);
-        c.fill_squircle(next, nc, if hot(Part::Next) { FILL_H } else { FILL });
-        icons::centered(c, "next", 14, next.x + next.w / 2, next.y + next.h / 2, WHITE);
+        c.fill_squircle(next, nc, if hot(Part::Next) { th::fill_h() } else { th::fill() });
+        icons::centered(c, "next", 14, next.x + next.w / 2, next.y + next.h / 2, th::white());
         // Lock, restart, power off (in just UI's danger red).
         let (lh, _) = text::metrics(Font::Small);
         for (p, r) in self.parts(BarState::Control) {
@@ -4074,10 +4199,10 @@ impl Desktop {
             let bg = match (danger, hot(p)) {
                 (true, false) => RED_SOFT,
                 (true, true) => 0x3DFF_453A,
-                (false, false) => FILL,
-                (false, true) => FILL_H,
+                (false, false) => th::fill(),
+                (false, true) => th::fill_h(),
             };
-            let ink = if danger { RED_TEXT } else { WHITE };
+            let ink = if danger { RED_TEXT } else { th::white() };
             Self::cc_box(c, r, [i_; 4], bg);
             let top = r.y + (r.h - 18 - 6 - lh) / 2;
             icons::centered(c, icon, 18, r.x + r.w / 2, top + 9, ink);
@@ -4085,7 +4210,7 @@ impl Desktop {
         }
         // The battery (or the mains).
         let br = at(o, Rect::new(c3.0, r2.0, c3.1, r2.1));
-        Self::cc_box(c, br, [i_, i_, o_, i_], if hot(Part::Battery) || hot(Part::AppsMore) { FILL_H } else { FILL });
+        Self::cc_box(c, br, [i_, i_, o_, i_], if hot(Part::Battery) || hot(Part::AppsMore) { th::fill_h() } else { th::fill() });
         let (x0, x1) = (br.x + 14, br.right() - 44);
         match self.sh.battery {
             Some((pct, charging)) => {
@@ -4096,37 +4221,37 @@ impl Desktop {
                 } else {
                     "In uso"
                 };
-                text::draw(c, Font::Small, x0, br.y + 12, "Batteria", T3);
-                text::draw_right(c, Font::Small, x1, br.y + 12, sub, T3);
+                text::draw(c, Font::Small, x0, br.y + 12, "Batteria", th::t3());
+                text::draw_right(c, Font::Small, x1, br.y + 12, sub, th::t3());
                 let mut x = x0;
                 if charging {
                     icons::draw(c, "bolt", 18, x, br.y + 36, CHARGE_GREEN);
                     x += 22;
                 }
-                text::draw(c, Font::Strong22, x, br.y + 31, &format!("{pct} %"), WHITE);
+                text::draw(c, Font::Strong22, x, br.y + 31, &format!("{pct} %"), th::white());
                 let bar = Rect::new(x0, br.bottom() - 14 - 5, x1 - x0, 5);
-                c.fill_round(bar, 3, 0x1AFF_FFFF);
+                c.fill_round(bar, 3, th::w(0x1AFF_FFFF));
                 let col = if charging {
                     CHARGE_GREEN
                 } else if pct <= 20 {
                     RED_TEXT
                 } else {
-                    WHITE
+                    th::white()
                 };
                 c.fill_round(Rect::new(bar.x, bar.y, (bar.w * pct.min(100) as i32 / 100).max(5), 5), 3, col);
             }
             None => {
-                text::draw(c, Font::Small, x0, br.y + 12, "Alimentazione", T3);
+                text::draw(c, Font::Small, x0, br.y + 12, "Alimentazione", th::t3());
                 icons::draw(c, "bolt", 16, x0, br.y + 37, CHARGE_GREEN);
-                text::draw(c, Font::Strong18, x0 + 22, br.y + 34, "Corrente", WHITE);
-                text::draw(c, Font::Small, x0, br.y + 66, "Nessuna batteria", T3);
+                text::draw(c, Font::Strong18, x0 + 22, br.y + 34, "Corrente", th::white());
+                text::draw(c, Font::Small, x0, br.y + 66, "Nessuna batteria", th::t3());
             }
         }
         // The arrow to the "Attività" page, with the snowflake when a
         // program is paused.
         let more = at(o, Rect::new(c3.0 + c3.1 - 44, r2.0, 44, r2.1));
         let cy = more.y + more.h / 2 + 2;
-        icons::centered(c, "chev-r", 16, more.x + 44 - 14 - 8, cy, if hot(Part::AppsMore) { WHITE } else { T3 });
+        icons::centered(c, "chev-r", 16, more.x + 44 - 14 - 8, cy, if hot(Part::AppsMore) { th::white() } else { th::t3() });
         if crate::freeze::count() > 0 {
             icons::centered(c, "snowflake", 14, more.x + 44 - 14 - 8, cy - 22, FREEZE_BLUE);
         }
@@ -4136,60 +4261,60 @@ impl Desktop {
         let hover = self.sh.hover;
         let hot = |p: Part| hover == Some(p);
         let back = at(o, Rect::new(12, 16, 36, 36));
-        c.fill_circle(back.x + 18, back.y + 18, 18, if hot(Part::Back) { 0x29FF_FFFF } else { FILL_H });
-        icons::centered(c, "chev-l", 18, back.x + 18, back.y + 18, WHITE);
+        c.fill_circle(back.x + 18, back.y + 18, 18, if hot(Part::Back) { th::w(0x29FF_FFFF) } else { th::fill_h() });
+        icons::centered(c, "chev-l", 18, back.x + 18, back.y + 18, th::white());
         let (hh, _) = text::metrics(Font::Strong18);
-        text::draw(c, Font::Strong18, back.right() + 12, back.y + (36 - hh) / 2, "Attività", WHITE);
+        text::draw(c, Font::Strong18, back.right() + 12, back.y + (36 - hh) / 2, "Attività", th::white());
         let paused = self.sh.apps.iter().filter(|a| a.frozen).count();
         if paused > 0 {
             let t = if paused == 1 { String::from("1 in pausa") } else { format!("{paused} in pausa") };
             let (sh_, _) = text::metrics(Font::Small);
             let x = o.0 + 440 - 16 - text::width(Font::Small, &t);
             icons::centered(c, "snowflake", 14, x - 12, back.y + 18, FREEZE_BLUE);
-            text::draw(c, Font::Small, x, back.y + (36 - sh_) / 2, &t, T2);
+            text::draw(c, Font::Small, x, back.y + (36 - sh_) / 2, &t, th::t2());
         }
-        text::draw(c, Font::Small, o.0 + 16, o.1 + 64, "Programmi aperti · metti in pausa quelli che non usi", T3);
+        text::draw(c, Font::Small, o.0 + 16, o.1 + 64, "Programmi aperti · metti in pausa quelli che non usi", th::t3());
         let (nh, _) = text::metrics(Font::Strong);
         let (sh_, _) = text::metrics(Font::Small);
         if self.sh.apps.is_empty() {
             let cy = o.1 + 84 + 116;
-            icons::centered(c, "snowflake", 28, o.0 + 220, cy - 22, T3);
-            text::draw_centered(c, Font::Body, o.0 + 220, cy + 6, "Nessun programma in esecuzione", T2);
-            text::draw_centered(c, Font::Small, o.0 + 220, cy + 30, "Le app di sistema non si mettono in pausa.", T3);
+            icons::centered(c, "snowflake", 28, o.0 + 220, cy - 22, th::t3());
+            text::draw_centered(c, Font::Body, o.0 + 220, cy + 6, "Nessun programma in esecuzione", th::t2());
+            text::draw_centered(c, Font::Small, o.0 + 220, cy + 30, "Le app di sistema non si mettono in pausa.", th::t3());
         }
         for (i, a) in self.sh.apps.iter().take(APPS_ROWS).enumerate() {
             let r = at(o, Self::apps_row(i));
             let top = if i == 0 { 14 } else { 6 };
-            c.fill_squircle(r, [top, top, 6, 6], FILL);
+            c.fill_squircle(r, [top, top, 6, 6], th::fill());
             let (cx, cy) = (r.x + 12 + 15, r.y + 27);
-            c.fill_circle(cx, cy, 15, if a.frozen { FREEZE_BLUE } else { FILL_H });
+            c.fill_circle(cx, cy, 15, if a.frozen { FREEZE_BLUE } else { th::fill_h() });
             match a.frozen {
-                true => icons::centered(c, "snowflake", 16, cx, cy, WHITE),
+                true => icons::centered(c, "snowflake", 16, cx, cy, th::white()),
                 false => {
                     let ch: String = a.name.chars().next().map_or(String::from("?"), |ch| ch.to_uppercase().collect());
                     let (h, _) = text::metrics(Font::Strong);
-                    text::draw_centered(c, Font::Strong, cx, cy - h / 2, &ch, WHITE);
+                    text::draw_centered(c, Font::Strong, cx, cy - h / 2, &ch, th::white());
                 }
             }
             let btn = Rect::new(r.right() - 12 - APPS_BTN_W, r.y + (r.h - 32) / 2, APPS_BTN_W, 32);
             let tx = r.x + 12 + 30 + 12;
             let tw = btn.x - 10 - tx;
             let ty = r.y + (54 - nh - 2 - sh_) / 2;
-            text::draw(c, Font::Strong, tx, ty, &text::fit(Font::Strong, &a.name, tw), WHITE);
+            text::draw(c, Font::Strong, tx, ty, &text::fit(Font::Strong, &a.name, tw), th::white());
             let sub = if a.frozen {
                 format!("In pausa · {}", crate::freeze::memory_text(a.memory))
             } else {
                 format!("{} · {}", crate::freeze::share_text(a.cpu), crate::freeze::memory_text(a.memory))
             };
-            text::draw(c, Font::Small, tx, ty + nh + 2, &text::fit(Font::Small, &sub, tw), if a.frozen { FREEZE_BLUE } else { T2 });
+            text::draw(c, Font::Small, tx, ty + nh + 2, &text::fit(Font::Small, &sub, tw), if a.frozen { FREEZE_BLUE } else { th::t2() });
             let on = hot(Part::Freeze(i));
             let bg = match (a.frozen, on) {
-                (true, false) => WHITE,
+                (true, false) => th::white(),
                 (true, true) => 0xFFE6_E6EA,
-                (false, false) => FILL_H,
-                (false, true) => 0x29FF_FFFF,
+                (false, false) => th::fill_h(),
+                (false, true) => th::w(0x29FF_FFFF),
             };
-            let ink = if a.frozen { INK } else { WHITE };
+            let ink = if a.frozen { th::ink() } else { th::white() };
             c.fill_squircle(btn, even(16), bg);
             let label = if a.frozen { "Riprendi" } else { "Pausa" };
             let (bh, _) = text::metrics(Font::Label13);
@@ -4199,10 +4324,10 @@ impl Desktop {
             text::draw(c, Font::Label13, lx + 20, btn.y + (32 - bh) / 2, label, ink);
         }
         let more = at(o, Rect::new(12, 384 - 12 - 48, 416, 48));
-        c.fill_squircle(more, [6, 6, 16, 16], if hot(Part::More) { FILL_H } else { FILL });
+        c.fill_squircle(more, [6, 6, 16, 16], if hot(Part::More) { th::fill_h() } else { th::fill() });
         let (bh, _) = text::metrics(Font::Body);
-        text::draw(c, Font::Body, more.x + 16, more.y + (48 - bh) / 2, "Gestione attività…", WHITE);
-        icons::centered(c, "chev-r", 16, more.right() - 16 - 8, more.y + 24, T2);
+        text::draw(c, Font::Body, more.x + 16, more.y + (48 - bh) / 2, "Gestione attività…", th::white());
+        icons::centered(c, "chev-r", 16, more.right() - 16 - 8, more.y + 24, th::t2());
     }
 
     /// The notification centre: the control centre's other page.
@@ -4234,20 +4359,20 @@ impl Desktop {
         let (o_, i_) = (CC_OUT, CC_IN);
         // The month, like the clock's old panel (a click opens Calendar).
         let m = at(o, Rect::new(CC_PAD, CC_PAD, NOTE_LIST_X - CC_GAP - CC_PAD, CC_H - 2 * CC_PAD));
-        Self::cc_box(c, m, [o_, i_, i_, o_], if hot(Part::Month) { FILL_H } else { FILL });
-        super::draw_month(c, Rect::new(m.x - 4, m.y - 2, m.w + 8, m.h), &super::now(), WHITE, T3);
+        Self::cc_box(c, m, [o_, i_, i_, o_], if hot(Part::Month) { th::fill_h() } else { th::fill() });
+        super::draw_month(c, Rect::new(m.x - 4, m.y - 2, m.w + 8, m.h), &super::now(), th::white(), th::t3());
         let rows = Self::note_rows();
         let foot = at(o, Self::note_foot());
         let n = self.history.len();
         if n == 0 {
             let r = at(o, Rect::new(rows[0].x, rows[0].y, rows[0].w, foot.bottom() - o.1 - rows[0].y));
-            Self::cc_box(c, r, [i_, o_, o_, i_], FILL);
+            Self::cc_box(c, r, [i_, o_, o_, i_], th::fill());
             let (lh, _) = text::metrics(Font::Strong15);
             let cy = r.y + r.h / 2;
-            c.fill_circle(r.x + r.w / 2, cy - 34, 24, FILL_H);
-            icons::centered(c, "bell", 22, r.x + r.w / 2, cy - 34, T2);
-            text::draw_centered(c, Font::Strong15, r.x + r.w / 2, cy + 2, "Nessuna notifica", WHITE);
-            text::draw_centered(c, Font::Small, r.x + r.w / 2, cy + 6 + lh, "Le notifiche che arrivano restano qui.", T3);
+            c.fill_circle(r.x + r.w / 2, cy - 34, 24, th::fill_h());
+            icons::centered(c, "bell", 22, r.x + r.w / 2, cy - 34, th::t2());
+            text::draw_centered(c, Font::Strong15, r.x + r.w / 2, cy + 2, "Nessuna notifica", th::white());
+            text::draw_centered(c, Font::Small, r.x + r.w / 2, cy + 6 + lh, "Le notifiche che arrivano restano qui.", th::t3());
             return;
         }
         let (th, _) = text::metrics(Font::Strong15);
@@ -4257,26 +4382,26 @@ impl Desktop {
             let r = at(o, *r);
             let corners = if j == 0 { [i_, o_, i_, i_] } else { [i_; 4] };
             let Some((title, body, icon, when)) = (i < n).then(|| &self.history[n - 1 - i]) else {
-                Self::cc_box(c, r, corners, 0x08FF_FFFF);
+                Self::cc_box(c, r, corners, th::w(0x08FF_FFFF));
                 continue;
             };
-            Self::cc_box(c, r, corners, FILL);
+            Self::cc_box(c, r, corners, th::fill());
             res::draw_icon(c, icon, 40, r.x + 14, r.y + (r.h - 40) / 2);
             let x = r.x + 14 + 40 + 12;
             let close = Rect::new(r.right() - 12 - 30, r.y + (r.h - 30) / 2, 30, 30);
             let right = close.x - 10;
             let ww = text::width(Font::Small, when);
             let top = r.y + (r.h - th - 3 - 2 * sh) / 2;
-            text::draw(c, Font::Strong15, x, top, &text::fit(Font::Strong15, title, right - x - ww - 10), WHITE);
-            text::draw_right(c, Font::Small, right, top + 2, when, T3);
+            text::draw(c, Font::Strong15, x, top, &text::fit(Font::Strong15, title, right - x - ww - 10), th::white());
+            text::draw_right(c, Font::Small, right, top + 2, when, th::t3());
             for (k, line) in text::wrap(Font::Small, body, right - x).iter().take(2).enumerate() {
-                text::draw(c, Font::Small, x, top + th + 3 + k as i32 * sh, line, T2);
+                text::draw(c, Font::Small, x, top + th + 3 + k as i32 * sh, line, th::t2());
             }
-            c.fill_circle(close.x + 15, close.y + 15, 15, if hot(Part::NoteDel(i)) { 0x29FF_FFFF } else { 0x14FF_FFFF });
-            icons::draw_stroke(c, "x", 14, close.x + 8, close.y + 8, 260, WHITE);
+            c.fill_circle(close.x + 15, close.y + 15, 15, if hot(Part::NoteDel(i)) { th::w(0x29FF_FFFF) } else { th::w(0x14FF_FFFF) });
+            icons::draw_stroke(c, "x", 14, close.x + 8, close.y + 8, 260, th::white());
         }
         // How many, which are shown, and the button that clears them.
-        Self::cc_box(c, foot, [i_, i_, o_, i_], FILL);
+        Self::cc_box(c, foot, [i_, i_, o_, i_], th::fill());
         let what = if n == 1 { String::from("1 notifica") } else { format!("{n} notifiche") };
         let shown = if n > NOTE_ROWS {
             format!("{what} · {}–{} (rotella per le altre)", self.sh.notes_top + 1, (self.sh.notes_top + NOTE_ROWS).min(n))
@@ -4284,29 +4409,29 @@ impl Desktop {
             what
         };
         let b = at(o, Rect::new(Self::note_foot().right() - 10 - 140, Self::note_foot().y + (Self::note_foot().h - 36) / 2, 140, 36));
-        text::draw(c, Font::Small, foot.x + 16, foot.y + (foot.h - sh) / 2, &text::fit(Font::Small, &shown, b.x - foot.x - 26), T2);
-        c.fill_squircle(b, even(b.h / 2), if hot(Part::ClearAll) { 0x29FF_FFFF } else { FILL_H });
+        text::draw(c, Font::Small, foot.x + 16, foot.y + (foot.h - sh) / 2, &text::fit(Font::Small, &shown, b.x - foot.x - 26), th::t2());
+        c.fill_squircle(b, even(b.h / 2), if hot(Part::ClearAll) { th::w(0x29FF_FFFF) } else { th::fill_h() });
         let (bh, _) = text::metrics(Font::Strong13);
-        text::draw_centered(c, Font::Strong13, b.x + b.w / 2, b.y + (b.h - bh) / 2, "Cancella tutto", WHITE);
+        text::draw_centered(c, Font::Strong13, b.x + b.w / 2, b.y + (b.h - bh) / 2, "Cancella tutto", th::white());
     }
 
     fn draw_sub(&self, c: &mut Canvas, o: (i32, i32), wifi: bool) {
         let hover = self.sh.hover;
         let hot = |p: Part| hover == Some(p);
         let back = at(o, Rect::new(12, 16, 36, 36));
-        c.fill_circle(back.x + 18, back.y + 18, 18, if hot(Part::Back) { 0x29FF_FFFF } else { FILL_H });
-        icons::centered(c, "chev-l", 18, back.x + 18, back.y + 18, WHITE);
+        c.fill_circle(back.x + 18, back.y + 18, 18, if hot(Part::Back) { th::w(0x29FF_FFFF) } else { th::fill_h() });
+        icons::centered(c, "chev-l", 18, back.x + 18, back.y + 18, th::white());
         let (hh, _) = text::metrics(Font::Strong18);
-        text::draw(c, Font::Strong18, back.right() + 12, back.y + (36 - hh) / 2, if wifi { "Wi-Fi" } else { "Bluetooth" }, WHITE);
+        text::draw(c, Font::Strong18, back.right() + 12, back.y + (36 - hh) / 2, if wifi { "Wi-Fi" } else { "Bluetooth" }, th::white());
         let on = if wifi { Self::wifi_connected() } else { crate::bt::adapter().is_some_and(|b| b.2) };
         let present = if wifi { crate::net::wifi::present() } else { crate::bt::present() };
         if present {
             let sw = at(o, Rect::new(440 - 12 - 46, 20, 46, 28));
-            c.fill_round(sw, 14, if on { BRAND } else { 0x33FF_FFFF });
+            c.fill_round(sw, 14, if on { BRAND } else { th::w(0x33FF_FFFF) });
             let kx = if on { sw.right() - 14 } else { sw.x + 14 };
-            c.fill_circle(kx, sw.y + 14, 11, WHITE);
+            c.fill_circle(kx, sw.y + 14, 11, th::white());
         }
-        text::draw(c, Font::Small, o.0 + 16, o.1 + 64, if wifi { "Reti disponibili" } else { "I miei dispositivi" }, T3);
+        text::draw(c, Font::Small, o.0 + 16, o.1 + 64, if wifi { "Reti disponibili" } else { "I miei dispositivi" }, th::t3());
         let (nh, _) = text::metrics(Font::Strong);
         let joining = self.sh.joining.as_ref().map(|j| j.0.clone());
         let rows: Vec<(String, &'static str, bool, &'static str)> = if wifi {
@@ -4370,25 +4495,25 @@ impl Desktop {
                 "Nessun dispositivo"
             };
             let cy = o.1 + 84 + 116;
-            icons::centered(c, if wifi { "wifi" } else { "bt" }, 28, o.0 + 220, cy - 22, T3);
-            text::draw_centered(c, Font::Body, o.0 + 220, cy + 6, msg, T2);
+            icons::centered(c, if wifi { "wifi" } else { "bt" }, 28, o.0 + 220, cy - 22, th::t3());
+            text::draw_centered(c, Font::Body, o.0 + 220, cy + 6, msg, th::t2());
         }
         for (i, (name, icon, current, trail)) in rows.iter().enumerate() {
             let r = at(o, Rect::new(12, 84 + i as i32 * 56, 416, 54));
             let top = if i == 0 { 14 } else { 6 };
-            c.fill_squircle(r, [top, top, 6, 6], if hot(Part::Row(i)) { FILL_H } else { FILL });
+            c.fill_squircle(r, [top, top, 6, 6], if hot(Part::Row(i)) { th::fill_h() } else { th::fill() });
             let (cx, cy) = (r.x + 12 + 15, r.y + 27);
-            c.fill_circle(cx, cy, 15, if *current { BRAND } else { FILL_H });
-            icons::centered(c, icon, 16, cx, cy, WHITE);
-            text::draw(c, Font::Strong, r.x + 12 + 30 + 12, r.y + (54 - nh) / 2, &text::fit(Font::Strong, name, 300), WHITE);
+            c.fill_circle(cx, cy, 15, if *current { BRAND } else { th::fill_h() });
+            icons::centered(c, icon, 16, cx, cy, th::white());
+            text::draw(c, Font::Strong, r.x + 12 + 30 + 12, r.y + (54 - nh) / 2, &text::fit(Font::Strong, name, 300), th::white());
             match *trail {
-                "spin" => icons::spinner(c, r.right() - 16 - 18, r.y + 18, 18, (ms() % 900 * 1000 / 900) as u32, 2, WHITE),
+                "spin" => icons::spinner(c, r.right() - 16 - 18, r.y + 18, 18, (ms() % 900 * 1000 / 900) as u32, 2, th::white()),
                 "" => {}
-                t => icons::centered(c, t, 18, r.right() - 16 - 9, cy, if t == "check" { WHITE } else { T3 }),
+                t => icons::centered(c, t, 18, r.right() - 16 - 9, cy, if t == "check" { th::white() } else { th::t3() }),
             }
         }
         let more = at(o, Rect::new(12, 384 - 12 - 48, 416, 48));
-        c.fill_squircle(more, [6, 6, 16, 16], if hot(Part::More) { FILL_H } else { FILL });
+        c.fill_squircle(more, [6, 6, 16, 16], if hot(Part::More) { th::fill_h() } else { th::fill() });
         let (bh, _) = text::metrics(Font::Body);
         text::draw(
             c,
@@ -4396,9 +4521,9 @@ impl Desktop {
             more.x + 16,
             more.y + (48 - bh) / 2,
             if wifi { "Impostazioni Wi-Fi…" } else { "Impostazioni Bluetooth…" },
-            WHITE,
+            th::white(),
         );
-        icons::centered(c, "chev-r", 16, more.right() - 16 - 8, more.y + 24, T2);
+        icons::centered(c, "chev-r", 16, more.right() - 16 - 8, more.y + 24, th::t2());
     }
 
     fn draw_hud(&self, c: &mut Canvas, o: (i32, i32)) {
@@ -4407,16 +4532,16 @@ impl Desktop {
             Level::Volume => (v, vol_icon(v)),
             Level::Brightness => (b, "sun"),
         };
-        icons::draw(c, icon, 20, o.0 + 24, o.1 + 24, WHITE);
+        icons::draw(c, icon, 20, o.0 + 24, o.1 + 24, th::white());
         // just UI's slider: white on a track of white at 10%.
         let track = Rect::new(o.0 + 58, o.1 + 31, 276, 6);
-        c.fill_round(track, 3, 0x1AFF_FFFF);
+        c.fill_round(track, 3, th::w(0x1AFF_FFFF));
         let fw = track.w * value.min(100) as i32 / 100;
         if fw > 0 {
-            c.fill_round(Rect::new(track.x, track.y, fw.max(6), 6), 3, WHITE);
+            c.fill_round(Rect::new(track.x, track.y, fw.max(6), 6), 3, th::white());
         }
         let (h, _) = text::metrics(Font::Strong15);
-        text::draw_right(c, Font::Strong15, o.0 + 400 - 24, o.1 + (68 - h) / 2, &format!("{value}"), T2);
+        text::draw_right(c, Font::Strong15, o.0 + 400 - 24, o.1 + (68 - h) / 2, &format!("{value}"), th::t2());
     }
 
     fn draw_note(&self, c: &mut Canvas, o: (i32, i32)) {
@@ -4430,24 +4555,24 @@ impl Desktop {
         let (h2, _) = text::metrics(Font::Strong16);
         let (h3, _) = text::metrics(Font::Body);
         let y = o.1 + (92 - h1 - 2 - h2 - 2 - h3) / 2;
-        text::draw(c, Font::Label13, x, y, &text::fit(Font::Label13, &n.app, w), T3);
-        text::draw(c, Font::Strong16, x, y + h1 + 2, &text::fit(Font::Strong16, &n.title, w), WHITE);
-        text::draw(c, Font::Body, x, y + h1 + h2 + 4, &text::fit(Font::Body, &n.body, w), T2);
+        text::draw(c, Font::Label13, x, y, &text::fit(Font::Label13, &n.app, w), th::t3());
+        text::draw(c, Font::Strong16, x, y + h1 + 2, &text::fit(Font::Strong16, &n.title, w), th::white());
+        text::draw(c, Font::Body, x, y + h1 + h2 + 4, &text::fit(Font::Body, &n.body, w), th::t2());
         // How long it stays: a ring round the X that empties.
         let t = ms().saturating_sub(self.sh.bar.changed_at);
         let left = 1000 - (t.min(NOTIFY_MS as u64) * 1000 / NOTIFY_MS as u64) as u32;
         let round_ = even(close.w / 2);
-        c.fill_squircle(close, round_, if self.sh.hover == Some(Part::NoteClose) { FILL_H } else { 0x14FF_FFFF });
-        c.ring_squircle(close, round_, 3, 0, 1000, TRACK);
+        c.fill_squircle(close, round_, if self.sh.hover == Some(Part::NoteClose) { th::fill_h() } else { th::w(0x14FF_FFFF) });
+        c.ring_squircle(close, round_, 3, 0, 1000, th::track());
         c.ring_squircle(close, round_, 3, 0, left, ORANGE);
-        icons::draw_stroke(c, "x", 14, close.x + 10, close.y + 10, 260, WHITE);
+        icons::draw_stroke(c, "x", 14, close.x + 10, close.y + 10, 260, th::white());
     }
 
     fn draw_music(&self, c: &mut Canvas, o: (i32, i32)) {
         let hover = self.sh.hover;
         let hot = |p: Part| hover == Some(p);
         let Some(s) = &self.sh.song else {
-            text::draw_centered(c, Font::Body, o.0 + 260, o.1 + 92, "Nessuna musica", T2);
+            text::draw_centered(c, Font::Body, o.0 + 260, o.1 + 92, "Nessuna musica", th::t2());
             return;
         };
         let cover = at(o, MUSIC_COVER);
@@ -4460,16 +4585,16 @@ impl Desktop {
         let (h2, _) = text::metrics(Font::Strong20);
         let (h3, _) = text::metrics(Font::Body);
         let y = cover.y + (cover.h - h1 - 3 - h2 - 2 - h3) / 2;
-        text::draw(c, Font::Label13, x, y, "In riproduzione", T3);
-        text::draw(c, Font::Strong20, x, y + h1 + 3, &text::fit(Font::Strong20, &s.title, tw), WHITE);
+        text::draw(c, Font::Label13, x, y, "In riproduzione", th::t3());
+        text::draw(c, Font::Strong20, x, y + h1 + 3, &text::fit(Font::Strong20, &s.title, tw), th::white());
         let album = if s.album.is_empty() { "Musica" } else { s.album.as_str() };
-        text::draw(c, Font::Body, x, y + h1 + h2 + 5, &text::fit(Font::Body, album, tw), T2);
+        text::draw(c, Font::Body, x, y + h1 + h2 + 5, &text::fit(Font::Body, album, tw), th::t2());
         let liked = self.sh.liked.iter().any(|t| *t == s.title);
         for (p, r, icon, on) in
             [(Part::Like, like, if liked { "heart-on" } else { "heart" }, liked), (Part::Cast, at(o, MUSIC_CAST), "cast", false)]
         {
-            c.fill_circle(r.x + r.w / 2, r.y + r.h / 2, r.w / 2, if hot(p) { FILL_H } else { FILL });
-            icons::centered(c, icon, 16, r.x + r.w / 2, r.y + r.h / 2, if on || hot(p) { WHITE } else { T2 });
+            c.fill_circle(r.x + r.w / 2, r.y + r.h / 2, r.w / 2, if hot(p) { th::fill_h() } else { th::fill() });
+            icons::centered(c, icon, 16, r.x + r.w / 2, r.y + r.h / 2, if on || hot(p) { th::white() } else { th::t2() });
         }
         // The position: just UI's slider, the times at its ends.
         let pos = match self.sh.seek {
@@ -4479,15 +4604,15 @@ impl Desktop {
         let track = at(o, MUSIC_SEEK);
         let (sh, _) = text::metrics(Font::Small);
         let ty = track.y + track.h / 2 - sh / 2;
-        text::draw(c, Font::Small, o.0 + 16, ty, &mmss(pos), T3);
-        text::draw_right(c, Font::Small, o.0 + 520 - 16, ty, &mmss(s.len), T3);
-        c.fill_round(track, 3, 0x1AFF_FFFF);
+        text::draw(c, Font::Small, o.0 + 16, ty, &mmss(pos), th::t3());
+        text::draw_right(c, Font::Small, o.0 + 520 - 16, ty, &mmss(s.len), th::t3());
+        c.fill_round(track, 3, th::w(0x1AFF_FFFF));
         let fw = if s.len > 0 { track.w * pos.min(s.len) as i32 / s.len as i32 } else { 0 };
         if fw > 0 {
-            c.fill_round(Rect::new(track.x, track.y, fw.max(5), track.h), 3, WHITE);
+            c.fill_round(Rect::new(track.x, track.y, fw.max(5), track.h), 3, th::white());
         }
         if hot(Part::Seek) || self.sh.seek.is_some() {
-            c.fill_circle(track.x + fw, track.y + track.h / 2, 7, WHITE);
+            c.fill_circle(track.x + fw, track.y + track.h / 2, 7, th::white());
         }
         // The controls: a ButtonGroup whose active item, pause, is a white
         // pill, its neighbours' corners turned towards it; its ends follow
@@ -4499,32 +4624,32 @@ impl Desktop {
             let corners = justkit::kit::group_corners(i, n, Some(2), MUSIC_BTN_H / 2, justkit::kit::size::SEGMENT_RADIUS, true);
             let active = *p == Part::MPlay;
             let bg = match (active, hot(*p)) {
-                (true, false) => WHITE,
+                (true, false) => th::white(),
                 (true, true) => 0xFFE6_E6EA,
-                (false, false) => FILL,
-                (false, true) => FILL_H,
+                (false, false) => th::fill(),
+                (false, true) => th::fill_h(),
             };
             c.fill_squircle(r, corners.map(|v| v.min(r.h / 2)), bg);
             let (icon, size, col) = match p {
-                Part::Shuffle => ("shuffle", 17, if s.shuffle { WHITE } else { T2 }),
-                Part::Prev => ("prev", 19, WHITE),
-                Part::MPlay => (if s.playing { "pause" } else { "play" }, 20, INK),
-                Part::MNext => ("next", 19, WHITE),
-                _ => ("repeat", 17, if s.repeat { WHITE } else { T2 }),
+                Part::Shuffle => ("shuffle", 17, if s.shuffle { th::white() } else { th::t2() }),
+                Part::Prev => ("prev", 19, th::white()),
+                Part::MPlay => (if s.playing { "pause" } else { "play" }, 20, th::ink()),
+                Part::MNext => ("next", 19, th::white()),
+                _ => ("repeat", 17, if s.repeat { th::white() } else { th::t2() }),
             };
             icons::centered(c, icon, size, r.x + r.w / 2, r.y + r.h / 2, col);
         }
         // The volume.
         let vol = at(o, MUSIC_VOL);
         let v = self.sh.levels.0;
-        icons::centered(c, vol_icon(v), 16, vol.x - 18, vol.y + vol.h / 2, T2);
-        c.fill_round(vol, 2, 0x1AFF_FFFF);
+        icons::centered(c, vol_icon(v), 16, vol.x - 18, vol.y + vol.h / 2, th::t2());
+        c.fill_round(vol, 2, th::w(0x1AFF_FFFF));
         let vw = vol.w * v.min(100) as i32 / 100;
         if vw > 0 {
-            c.fill_round(Rect::new(vol.x, vol.y, vw.max(4), vol.h), 2, WHITE);
+            c.fill_round(Rect::new(vol.x, vol.y, vw.max(4), vol.h), 2, th::white());
         }
         if hot(Part::MVol) || matches!(self.drag, Some(Drag::MVol)) {
-            c.fill_circle(vol.x + vw, vol.y + vol.h / 2, 6, WHITE);
+            c.fill_circle(vol.x + vw, vol.y + vol.h / 2, 6, th::white());
         }
     }
 
@@ -4536,8 +4661,8 @@ impl Desktop {
         let (h1, _) = text::metrics(Font::Strong18);
         let (h2, _) = text::metrics(Font::Body);
         let ty = badge.y + (40 - h1 - 2 - h2) / 2;
-        text::draw(c, Font::Strong18, badge.right() + 12, ty, "Spegnere il computer?", WHITE);
-        text::draw(c, Font::Body, badge.right() + 12, ty + h1 + 2, "Le app aperte verranno chiuse.", T2);
+        text::draw(c, Font::Strong18, badge.right() + 12, ty, "Spegnere il computer?", th::white());
+        text::draw(c, Font::Body, badge.right() + 12, ty + h1 + 2, "Le app aperte verranno chiuse.", th::t2());
         let (bh, _) = text::metrics(Font::Strong15);
         let parts = self.parts(BarState::Power);
         let n = parts.len();
@@ -4549,8 +4674,8 @@ impl Desktop {
             let (bg, ink) = match (p, hover == Some(p)) {
                 (Part::Confirm, false) => (RED_SOFT, RED_TEXT),
                 (Part::Confirm, true) => (0x3DFF_453A, RED_TEXT),
-                (_, false) => (FILL, WHITE),
-                (_, true) => (FILL_H, WHITE),
+                (_, false) => (th::fill(), th::white()),
+                (_, true) => (th::fill_h(), th::white()),
             };
             c.fill_squircle(r, corners, bg);
             let label = if p == Part::Confirm { "Spegni" } else { "Annulla" };
@@ -4607,7 +4732,7 @@ impl Desktop {
         let tile = Rect::new(o.0 + 22, o.1 + 22, 60, 60);
         let (top, bottom) = if v.failed { (0xFF55_5260, 0xFF3A_3844) } else { ui::ORANGE_GRAD };
         c.fill_squircle_grad(tile, even(60 * 215 / 824), top, bottom);
-        let squares = if v.failed { WHITE } else { ui::INK };
+        let squares = if v.failed { th::white() } else { ui::INK };
         for (i, j) in [(0, 0), (1, 0), (0, 1), (1, 1)] {
             c.fill_round(Rect::new(tile.x + 17 + i * 15, tile.y + 17 + j * 15, 12, 12), 3, squares);
         }
@@ -4619,12 +4744,12 @@ impl Desktop {
             (false, true) => "Aggiorno i programmi Windows",
             (false, false) => "Preparo i programmi Windows",
         };
-        text::draw(c, Font::Strong16, x, o.1 + 20, &text::fit(Font::Strong16, heading, room), WHITE);
+        text::draw(c, Font::Strong16, x, o.1 + 20, &text::fit(Font::Strong16, heading, room), th::white());
         let who = if v.more > 0 { format!("«{}» e altri {}", v.name, v.more) } else { format!("«{}»", v.name) };
         if v.failed {
-            text::draw(c, Font::Small, x, o.1 + 42, &text::fit(Font::Small, &format!("Puoi riprovare ({})", v.why), 520 - 98 - 22), T2);
+            text::draw(c, Font::Small, x, o.1 + 42, &text::fit(Font::Small, &format!("Puoi riprovare ({})", v.why), 520 - 98 - 22), th::t2());
         } else {
-            text::draw(c, Font::Small, x, o.1 + 42, &text::fit(Font::Small, &format!("{who} si apre da solo"), room), T2);
+            text::draw(c, Font::Small, x, o.1 + 42, &text::fit(Font::Small, &format!("{who} si apre da solo"), room), th::t2());
             // The bar glides to the target, never backwards.
             let now = ms();
             let (mut shown, last) = self.sh.prep_shown.get();
@@ -4638,7 +4763,7 @@ impl Desktop {
             }
             self.sh.prep_shown.set((shown, now));
             let track = Rect::new(x, o.1 + 72, 520 - 98 - 22, 6);
-            c.fill_round(track, 3, 0x29FF_FFFF);
+            c.fill_round(track, 3, th::w(0x29FF_FFFF));
             let fw = (track.w as i64 * shown.min(1000) as i64 / 1000) as i32;
             if fw > 0 {
                 c.fill_round_grad(Rect::new(track.x, track.y, fw.max(6), 6), 3, ui::ORANGE_GRAD.0, ui::ORANGE_GRAD.1);
@@ -4654,8 +4779,8 @@ impl Desktop {
             } else {
                 String::from("Calcolo il tempo che manca…")
             };
-            text::draw(c, Font::Small, x, o.1 + 82, &format!("{}%", shown / 10), T3);
-            text::draw_right(c, Font::Small, track.right(), o.1 + 82, &note, T3);
+            text::draw(c, Font::Small, x, o.1 + 82, &format!("{}%", shown / 10), th::t3());
+            text::draw_right(c, Font::Small, track.right(), o.1 + 82, &note, th::t3());
         }
         if v.cancelling {
             return;
@@ -4665,11 +4790,11 @@ impl Desktop {
             let r = at(o, r);
             let hot = self.sh.hover == Some(p);
             let (bg, label) = match p {
-                Part::Confirm => (if hot { 0xF2FF_FFFF } else { WHITE }, "Riprova"),
-                _ => (if hot { 0x29FF_FFFF } else { FILL_H }, if v.failed { "Chiudi" } else { "Annulla" }),
+                Part::Confirm => (if hot { th::w(0xF2FF_FFFF) } else { th::white() }, "Riprova"),
+                _ => (if hot { th::w(0x29FF_FFFF) } else { th::fill_h() }, if v.failed { "Chiudi" } else { "Annulla" }),
             };
             c.fill_squircle(r, even(r.h / 2), bg);
-            let ink = if matches!(p, Part::Confirm) { ui::INK } else { WHITE };
+            let ink = if matches!(p, Part::Confirm) { ui::INK } else { th::white() };
             text::draw_centered(c, Font::Strong15, r.x + r.w / 2, r.y + (r.h - bh) / 2, label, ink);
         }
     }
@@ -4764,17 +4889,17 @@ impl Desktop {
         // edges, concentric with the bar's corners (34).
         let (cx, cy) = (o.0 + 16 + 18, o.1 + 34);
         c.fill_circle(cx, cy, 18, 0xFF0A_84FF);
-        icons::centered(c, if *to { "upload" } else { "download" }, 18, cx, cy, WHITE);
+        icons::centered(c, if *to { "upload" } else { "download" }, 18, cx, cy, th::white());
         let x = o.0 + 16 + 36 + 12;
         let bar = Rect::new(o.0 + 440 - 18 - 90, o.1 + 31, 90, 6);
         let pct = format!("{} %", far / 10);
         let room = bar.x - 10 - text::width(Font::Small, &pct) - 12 - x;
-        text::draw(c, Font::Strong15, x, o.1 + 34 - h, &text::fit(Font::Strong15, file, room), WHITE);
+        text::draw(c, Font::Strong15, x, o.1 + 34 - h, &text::fit(Font::Strong15, file, room), th::white());
         let what = if *to { format!("Verso {phone}") } else { format!("Da {phone}") };
-        text::draw(c, Font::Small, x, o.1 + 36, &text::fit(Font::Small, &what, room), T2);
-        c.fill_round(bar, 3, 0x1AFF_FFFF);
+        text::draw(c, Font::Small, x, o.1 + 36, &text::fit(Font::Small, &what, room), th::t2());
+        c.fill_round(bar, 3, th::w(0x1AFF_FFFF));
         c.fill_round(Rect::new(bar.x, bar.y, (bar.w * *far as i32 / 1000).max(6), 6), 3, 0xFF0A_84FF);
-        text::draw_right(c, Font::Small, bar.x - 10, o.1 + (68 - sh) / 2, &pct, T2);
+        text::draw_right(c, Font::Small, bar.x - 10, o.1 + (68 - sh) / 2, &pct, th::t2());
     }
 
     fn draw_download(&self, c: &mut Canvas, o: (i32, i32)) {
@@ -4783,13 +4908,13 @@ impl Desktop {
         let (sh, _) = text::metrics(Font::Small);
         let (cx, cy) = (o.0 + 16 + 18, o.1 + 34);
         c.fill_circle(cx, cy, 18, if *over { CHARGE_GREEN } else { 0xFF0A_84FF });
-        icons::centered(c, if *over { "check" } else { "download" }, 18, cx, cy, if *over { INK } else { WHITE });
+        icons::centered(c, if *over { "check" } else { "download" }, 18, cx, cy, if *over { th::ink() } else { th::white() });
         let x = o.0 + 16 + 36 + 12;
         let what = if *over { "Installata" } else { "Download in corso" };
-        text::draw(c, Font::Strong15, x, o.1 + 34 - h, &text::fit(Font::Strong15, name, 200), WHITE);
-        text::draw(c, Font::Small, x, o.1 + 36, what, T2);
+        text::draw(c, Font::Strong15, x, o.1 + 34 - h, &text::fit(Font::Strong15, name, 200), th::white());
+        text::draw(c, Font::Small, x, o.1 + 36, what, th::t2());
         let bar = Rect::new(o.0 + 440 - 18 - 90, o.1 + 31, 90, 6);
-        c.fill_round(bar, 3, 0x1AFF_FFFF);
+        c.fill_round(bar, 3, th::w(0x1AFF_FFFF));
         match far {
             Some(p) => {
                 c.fill_round(
@@ -4798,7 +4923,7 @@ impl Desktop {
                     if *over { CHARGE_GREEN } else { 0xFF0A_84FF },
                 );
                 let pct = format!("{} %", p / 10);
-                text::draw_right(c, Font::Small, bar.x - 10, o.1 + (68 - sh) / 2, &pct, T2);
+                text::draw_right(c, Font::Small, bar.x - 10, o.1 + (68 - sh) / 2, &pct, th::t2());
             }
             // The size is not known yet: a piece that moves.
             None => {
@@ -4813,12 +4938,12 @@ impl Desktop {
         let pct = self.sh.battery.map_or(100, |b| b.0) as i32;
         let (h, _) = text::metrics(Font::Strong15);
         c.fill_circle(o.0 + 16 + 18, o.1 + 34, 18, CHARGE_GREEN);
-        icons::centered(c, "bolt", 18, o.0 + 16 + 18, o.1 + 34, INK);
-        text::draw(c, Font::Strong15, o.0 + 16 + 36 + 12, o.1 + (68 - h) / 2, "In carica", WHITE);
+        icons::centered(c, "bolt", 18, o.0 + 16 + 18, o.1 + 34, th::ink());
+        text::draw(c, Font::Strong15, o.0 + 16 + 36 + 12, o.1 + (68 - h) / 2, "In carica", th::white());
         let bar = Rect::new(o.0 + 330 - 18 - 56, o.1 + 31, 56, 6);
-        c.fill_round(bar, 3, 0x1AFF_FFFF);
+        c.fill_round(bar, 3, th::w(0x1AFF_FFFF));
         c.fill_round(Rect::new(bar.x, bar.y, (bar.w * pct.clamp(0, 100) / 100).max(6), 6), 3, CHARGE_GREEN);
-        text::draw_right(c, Font::Strong15, bar.x - 12, o.1 + (68 - h) / 2, &format!("{pct} %"), T2);
+        text::draw_right(c, Font::Strong15, bar.x - 12, o.1 + (68 - h) / 2, &format!("{pct} %"), th::t2());
     }
 }
 
@@ -4882,7 +5007,7 @@ impl Desktop {
         // 56: the bar's 31 is their 15 plus the 16 round them.
         res::draw_icon(c, &q.icon, 56, o.0 + 16, o.1 + 16);
         let tile = Rect::new(o.0 + 80, o.1 + 16, 56, 56);
-        c.fill_squircle(tile, even(15), WHITE);
+        c.fill_squircle(tile, even(15), th::white());
         icons::centered(c, prompt::symbol(&q.perm), 26, tile.x + 28, tile.y + 28, ui::INK);
         let x = o.0 + 152;
         let room = 560 - 152 - 16;
@@ -4892,8 +5017,8 @@ impl Desktop {
             let (h1, _) = text::metrics(Font::Strong18);
             let (h2, _) = text::metrics(Font::Label13);
             let ty = o.1 + 16 + (56 - h1 - 4 - h2) / 2;
-            text::draw(c, Font::Strong18, x, ty, &q.text, WHITE);
-            text::draw(c, Font::Label13, x, ty + h1 + 4, &text::fit(Font::Label13, &q.detail, room), T2);
+            text::draw(c, Font::Strong18, x, ty, &q.text, th::white());
+            text::draw(c, Font::Label13, x, ty + h1 + 4, &text::fit(Font::Label13, &q.detail, room), th::t2());
         } else {
             let lines = text::wrap(Font::Strong16, &q.text, room);
             let (h1, _) = text::metrics(Font::Strong16);
@@ -4905,7 +5030,7 @@ impl Desktop {
                 } else {
                     line.clone()
                 };
-                text::draw(c, Font::Strong16, x, ty + i as i32 * (h1 + 2), &line, WHITE);
+                text::draw(c, Font::Strong16, x, ty + i as i32 * (h1 + 2), &line, th::white());
             }
         }
         let (bh, _) = text::metrics(Font::Strong15);
@@ -4913,10 +5038,10 @@ impl Desktop {
             let r = at(o, *r);
             let lit = self.sh.hover == Some(Part::Choice(i)) || self.sh.ask_focus == i;
             let (bg, ink) = match (choice, lit) {
-                (Choice::Allow, false) => (WHITE, ui::INK),
+                (Choice::Allow, false) => (th::white(), ui::INK),
                 (Choice::Allow, true) => (0xFFE6_E8EC, ui::INK),
-                (_, false) => (0x17FF_FFFF, WHITE),
-                (_, true) => (0x29FF_FFFF, WHITE),
+                (_, false) => (0x17FF_FFFF, th::white()),
+                (_, true) => (0x29FF_FFFF, th::white()),
             };
             c.fill_squircle(r, justkit::corners(i, 3, 15, 6, true), bg);
             text::draw_centered(c, Font::Strong15, r.x + r.w / 2, r.y + (r.h - bh) / 2, label, ink);
@@ -4995,9 +5120,9 @@ impl Desktop {
         let title = if b.alarm { b.time.clone() } else { String::from("Il tempo è scaduto") };
         let font = if b.alarm { Font::Title } else { Font::Strong18 };
         let (fh, _) = text::metrics(font);
-        text::draw(c, font, x, ty + (h1 - fh) / 2, &title, WHITE);
+        text::draw(c, font, x, ty + (h1 - fh) / 2, &title, th::white());
         let sub = if b.alarm { format!("Sveglia · {}", b.label) } else { String::from("Timer") };
-        text::draw(c, Font::Label13, x, ty + h1 + 2, &text::fit(Font::Label13, &sub, room), T2);
+        text::draw(c, Font::Label13, x, ty + h1 + 2, &text::fit(Font::Label13, &sub, room), th::t2());
         let (bh, _) = text::metrics(Font::Strong15);
         let labels = [if b.alarm { "Posticipa (9 min)" } else { "Ancora" }, "Ferma"];
         for (i, (r, label)) in BELL_BTNS.iter().zip(labels).enumerate() {
@@ -5006,8 +5131,8 @@ impl Desktop {
             let (bg, ink) = match (i, lit) {
                 (1, false) => (ui::ORANGE, ui::INK),
                 (1, true) => (0xFFFD_E08A, ui::INK),
-                (_, false) => (0x17FF_FFFF, WHITE),
-                (_, true) => (0x40FF_FFFF, WHITE),
+                (_, false) => (0x17FF_FFFF, th::white()),
+                (_, true) => (0x40FF_FFFF, th::white()),
             };
             c.fill_squircle(r, justkit::corners(i, 2, 15, 6, true), bg);
             text::draw_centered(c, Font::Strong15, r.x + r.w / 2, r.y + (r.h - bh) / 2, label, ink);

@@ -41,8 +41,12 @@ const FAVS: &str = "sys:/home/.cache/photos-favorites";
 const MINE: [&str; 3] = ["sys:/home/Immagini", "sys:/home/Scrivania", "sys:/home/Scaricati"];
 const WALLS: &str = "sys:/system/gui/wallpapers";
 
-const ALBUMS: [(&str, &str); 4] =
-    [("Tutte le foto", "images"), ("Preferite", "heart"), ("Le mie immagini", "image"), ("Sfondi", "wallpaper")];
+const ALBUMS: [(&str, &str, u32); 4] = [
+    ("Tutte le foto", "images", ui::tint::BLUE),
+    ("Preferite", "heart", ui::tint::RED),
+    ("Le mie immagini", "image", ui::tint::TEAL),
+    ("Sfondi", "wallpaper", ui::tint::PURPLE),
+];
 
 struct Photo {
     path: String,
@@ -379,14 +383,14 @@ impl Photos {
     fn draw_sidebar(&self, c: &mut Canvas, area: Rect) {
         let k = ui::kit();
         k.caps(c, Font::Caps, area.x + 26, area.y + 18, "Libreria", 2, ui::text_faint());
-        for (i, (name, icon)) in ALBUMS.iter().enumerate() {
+        for (i, (name, icon, tint)) in ALBUMS.iter().enumerate() {
             let r = Self::album_rect(area, i);
             let on = self.album == i;
             let radii = justkit::group_corners(i, ALBUMS.len(), Some(self.album), 20, 6, false);
             k.segment(c, r, radii, "", None, on, self.hot == Some(Hot::Album(i)), false, false);
             let ink = if on { ui::text() } else { ui::text_dim() };
-            k.icon(c, icon, 16, r.x + 14, r.y + r.h / 2 - 8, ink);
-            k.text_mid(c, if on { Font::Strong } else { Font::Body }, r.x + 40, r.y + r.h / 2, name, ink);
+            ui::nav_badge(c, r, icon, *tint);
+            k.text_mid(c, if on { Font::Strong } else { Font::Body }, r.x + ui::NAV_TEXT, r.y + r.h / 2, name, ink);
             let n = self.photos.iter().filter(|p| self.in_album(i, p)).count();
             let s = format!("{n}");
             text::draw_right(c, Font::Small, r.right() - 14, r.y + r.h / 2 - 8, &s, if on { ui::text_dim() } else { ui::text_faint() });

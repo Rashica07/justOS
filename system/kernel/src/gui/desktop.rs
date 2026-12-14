@@ -458,11 +458,16 @@ struct Overview {
     snaps: Vec<(u32, Canvas, Rect, Rect)>,
     /// A window pressed: which, where, and whether it is being dragged.
     held: Option<(u32, i32, i32, bool)>,
+    /// Three fingers are swiping it in or out: how far it is, 0..=1000.
+    follow: Option<u32>,
 }
 
 impl Overview {
     /// How far it has come in, 0..=1000.
     fn shown(&self) -> u32 {
+        if let Some(p) = self.follow {
+            return p;
+        }
         let t = self.anim.out();
         if self.closing {
             1000 - t
@@ -474,6 +479,9 @@ impl Overview {
     /// How far the windows have glided to the grid, 0..=1: with a little
     /// spring coming in, eased going back.
     fn glide(&self) -> f32 {
+        if let Some(p) = self.follow {
+            return p as f32 / 1000.0;
+        }
         let t = self.anim.t() as f32 / 1000.0;
         if self.closing {
             1.0 - EASE.eval(t)
@@ -486,6 +494,29 @@ impl Overview {
 const MAX_SPACES: usize = 6;
 /// How long the desktop's name stays up after a switch.
 const SPACE_HUD_MS: u64 = 900;
+
+/// How far three fingers go to bring a whole desktop across (µm).
+const SWIPE_ACROSS_UM: i32 = 70_000;
+/// How far they go up to bring the whole overview in (µm).
+const SWIPE_UP_UM: i32 = 40_000;
+/// How long the desktops take to glide to their place once the fingers lift.
+const SWIPE_SETTLE_MS: u64 = 300;
+
+/// A swipe of three fingers that the desktop follows: sideways the
+/// desktops move with them, up and down the overview comes and goes.
+struct DeskSwipe {
+    sideways: bool,
+    /// Sideways: how far the desktops have moved (units; positive, the one
+    /// before comes in from the left).
+    off: i32,
+    /// The fingers lifted: from where to where the desktops glide, and the
+    /// desktop shown after.
+    settle: Option<(Anim, i32, i32, usize)>,
+    /// Up and down: whether the overview was open when the fingers began,
+    /// and how far in it is now (0..=1000).
+    was_open: bool,
+    shown: u32,
+}
 
 #[derive(Clone, Copy)]
 enum Ending {
@@ -546,6 +577,9 @@ struct Desktop {
     /// When a delayed snip starts (uptime in milliseconds).
     snip_at: Option<u64>,
     fx: Vec<Fx>,
+    /// The launchpad's icon an app was opened from, and when: its window
+    /// grows out of there instead of the dock.
+    launched_from: Option<(Rect, u64)>,
     /// An icon bouncing because its app is starting.
     bounce: Option<(String, Anim)>,
     /// Programs launched that have no window yet.
@@ -573,6 +607,8 @@ struct Desktop {
     overview: Option<Overview>,
     /// The desktop's name, shown for a moment after a switch.
     space_hud: Option<Anim>,
+    /// A swipe of three fingers going on.
+    swipe: Option<DeskSwipe>,
     /// Files being dragged out of a window.
     carry: Option<Carry>,
     /// The dynamic bar and what it shows.
@@ -926,7 +962,15 @@ impl Desktop {
         self.fx.retain(|f| f.id != id || matches!(f.kind, FxKind::Close));
         let focused = self.focused() == Some(id) || kind == FxKind::Open;
         let blur = core::mem::replace(&mut self.blur, Canvas::new(0, 0, 0));
-        let dock = self.window(id).map(|w| self.dock_icon_of(w.app.kind())).unwrap_or_default();
+        let mut dock = self.window(id).map(|w| self.dock_icon_of(w.app.kind())).unwrap_or_default();
+        // Opened a moment ago from the launchpad: out of that icon.
+        if kind == FxKind::Open {
+            if let Some((r, at)) = self.launched_from.take() {
+                if crate::gui::anim_ms() < at + 4000 {
+                    dock = r;
+                }
+            }
+        }
         let Some(win) = self.window_mut(id) else {
             self.blur = blur;
             return;
@@ -1277,6 +1321,116 @@ impl Desktop {
         l.damage(self.screen());
     }
 
+    /// Three fingers moved (µm since they began): the desktops, or the
+    /// overview, follow them.
+    fn swipe_move(&mut self, l: &mut Looper, dx: i32, dy: i32) {
+        if self.sh.ending.is_some() {
+            return;
+        }
+        if self.swipe.as_ref().is_none_or(|s| s.settle.is_some()) {
+            // A new swipe: the last one's glide jumps to its end.
+            self.swipe_finish(l);
+            let sideways = dx.abs() >= dy.abs();
+            let open = self.overview.as_ref().is_some_and(|o| !o.closing);
+            if sideways && self.overview.is_some() {
+                return;
+            }
+            if !sideways {
+                // Down with no overview: nothing to take away.
+                if !open && dy > 0 {
+                    return;
+                }
+                if !open {
+                    self.open_overview(l);
+                }
+            }
+            self.swipe = Some(DeskSwipe { sideways, off: 0, settle: None, was_open: open, shown: if open { 1000 } else { 0 } });
+        }
+        let (w, space, spaces) = (self.w.max(1), self.space, self.spaces);
+        let Some(s) = &mut self.swipe else { return };
+        if s.sideways {
+            let mut off = (dx as i64 * w as i64 / SWIPE_ACROSS_UM as i64) as i32;
+            let there = if off < 0 { space + 1 < spaces } else { space > 0 };
+            if !there {
+                // No desktop that way: it gives a little, as on a rubber band.
+                off /= 6;
+            }
+            s.off = off.clamp(-w, w);
+        } else {
+            let p = (-dy as i64 * 1000 / SWIPE_UP_UM as i64) as i32;
+            let shown = if s.was_open { 1000 + p } else { p };
+            s.shown = shown.clamp(0, 1000) as u32;
+            if let Some(o) = &mut self.overview {
+                o.follow = Some(s.shown);
+                o.closing = false;
+                o.held = None;
+            }
+        }
+        l.damage(self.screen());
+    }
+
+    /// The fingers lifted: the desktops glide to the nearer one (or the
+    /// next, if they went a fifth of the way), the overview opens or goes.
+    fn swipe_end(&mut self, l: &mut Looper) {
+        let (w, space, spaces) = (self.w.max(1), self.space, self.spaces);
+        let Some(s) = &mut self.swipe else { return };
+        if s.settle.is_some() {
+            return;
+        }
+        if s.sideways {
+            let next = if s.off < 0 { (space + 1 < spaces).then(|| (-w, space + 1)) } else { space.checked_sub(1).map(|n| (w, n)) };
+            let (to, then) = match next {
+                Some(n) if s.off.abs() > w / 5 => n,
+                _ => (0, space),
+            };
+            s.settle = Some((Anim::new(SWIPE_SETTLE_MS), s.off, to, then));
+        } else {
+            let open = if s.was_open { s.shown > 700 } else { s.shown > 300 };
+            let shown = s.shown;
+            self.swipe = None;
+            if let Some(o) = &mut self.overview {
+                o.follow = None;
+                o.settled = false;
+                if open {
+                    o.closing = false;
+                    o.anim = Anim::from_out(460, shown);
+                } else {
+                    o.closing = true;
+                    o.anim = Anim::from_out(300, 1000 - shown);
+                }
+            }
+        }
+        l.damage(self.screen());
+    }
+
+    /// A frame of the desktops' glide after the fingers lifted.
+    fn swipe_settle(&mut self, l: &mut Looper) {
+        let Some(s) = &mut self.swipe else { return };
+        let Some((a, from, to, _)) = s.settle else { return };
+        s.off = from + ((to - from) as i64 * a.out() as i64 / 1000) as i32;
+        l.damage(self.screen());
+        if a.done() {
+            self.swipe_finish(l);
+        }
+    }
+
+    /// Ends a swipe at once: its desktop is shown.
+    fn swipe_finish(&mut self, l: &mut Looper) {
+        let Some(s) = self.swipe.take() else { return };
+        if let Some((.., then)) = s.settle {
+            if then != self.space {
+                self.space = then;
+                self.space_hud = Some(Anim::new(SPACE_HUD_MS));
+            }
+        }
+        if !s.sideways {
+            if let Some(o) = &mut self.overview {
+                o.follow = None;
+            }
+        }
+        l.damage(self.screen());
+    }
+
     fn space_hud_rect(&self) -> Rect {
         let m = self.main_mon();
         Rect::new(m.x + (m.w - 220) / 2, m.y + (m.h - 96) / 2, 220, 96)
@@ -1302,7 +1456,7 @@ impl Desktop {
             let (pic, at) = w.snapshot(&self.blur, Some(w.id) == focused);
             snaps.push((w.id, shrink(pic, half), at, w.rect));
         }
-        self.overview = Some(Overview { anim: Anim::new(460), closing: false, settled: false, snaps, held: None });
+        self.overview = Some(Overview { anim: Anim::new(460), closing: false, settled: false, snaps, held: None, follow: None });
         l.damage(self.screen());
     }
 
@@ -3162,6 +3316,7 @@ impl View for Desktop {
             || self.windows.iter().any(|w| w.shown(self.space) && w.app.animating())
             || self.overview.as_ref().is_some_and(|o| !o.settled || o.closing || o.held.is_some())
             || self.space_hud.is_some()
+            || self.swipe.as_ref().is_some_and(|s| s.settle.is_some())
             || self.desk_animating()
     }
 
@@ -3322,6 +3477,8 @@ impl Desktop {
             }
             Event::Release => self.released(l),
             Event::Move { x, y, held } => self.moved(l, x, y, held),
+            Event::Swipe { dx, dy } => self.swipe_move(l, dx, dy),
+            Event::SwipeEnd => self.swipe_end(l),
             Event::Wheel { lines } => {
                 let (x, y) = self.mouse;
                 if self.shell_wheel(l, lines) {
@@ -3500,6 +3657,9 @@ impl Desktop {
                         l.damage(self.screen());
                     }
                 }
+                if self.swipe.as_ref().is_some_and(|s| s.settle.is_some()) {
+                    self.swipe_settle(l);
+                }
                 if let Some(a) = &self.space_hud {
                     l.damage(ui::with_shadow(self.space_hud_rect()));
                     if a.elapsed() > SPACE_HUD_MS {
@@ -3544,7 +3704,29 @@ impl Desktop {
             Some(Drag::Move(id, ..)) => Some(id),
             _ => None,
         };
+        // Three fingers moving the desktops: this one and the next side by side.
+        let slide = self.swipe.as_ref().filter(|s| s.sideways && s.off != 0).map(|s| s.off);
+        let (space, wide) = (self.space, self.w);
         for w in self.windows.iter_mut() {
+            if let Some(off) = slide {
+                let dx = match off {
+                    _ if w.minimized => None,
+                    _ if w.app.floating() => Some(0),
+                    _ if w.space == space => Some(off),
+                    o if o < 0 && w.space == space + 1 => Some(off + wide),
+                    o if o > 0 && w.space + 1 == space => Some(off - wide),
+                    _ => None,
+                };
+                if let Some(dx) = dx {
+                    w.rect.x += dx;
+                    if r.overlaps(&w.bounds()) && !fx.iter().any(|f| f.id == w.id) {
+                        let f = Some(w.id) == focused;
+                        w.draw(c, blur, f, r);
+                    }
+                    w.rect.x -= dx;
+                }
+                continue;
+            }
             if let (Some(zone), true) = (self.snap_preview, Some(w.id) == dragged) {
                 // Where the window will go, under it.
                 if r.overlaps(&zone.grow(4)) {
@@ -3684,6 +3866,7 @@ pub fn run(d: &mut Display) {
         snip: None,
         snip_at: None,
         fx: Vec::new(),
+        launched_from: None,
         bounce: None,
         starting: Vec::new(),
         crashed: Vec::new(),
@@ -3699,6 +3882,7 @@ pub fn run(d: &mut Display) {
         spaces: 1,
         overview: None,
         space_hud: None,
+        swipe: None,
         carry: None,
         sh,
         pinned: load_pinned(pins.as_deref()),
