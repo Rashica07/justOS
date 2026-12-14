@@ -1,25 +1,80 @@
-# Epic Games Launcher: installed with its MSI, then opened from Program Files
-# (epic_full.jpg) with its errors in the serial log.
-#
-# download epic.msi https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi
+# The everyday Windows programs of winapps7.steps again, on the current
+# image: Firefox and Thunderbird (MSI), OBS Studio, Krita, Brave, Java,
+# Node.js and Everything. Each installer runs silently (inst-<name>=<code>),
+# then each program opens in its window (<name>.jpg) and is closed.
+# download firefox.msi https://download.mozilla.org/?product=firefox-msi-latest-ssl&os=win64&lang=it
+# download thunderbird.msi https://download.mozilla.org/?product=thunderbird-msi-latest-ssl&os=win64&lang=it
+# download obs.exe gh:obsproject/obs-studio:OBS-Studio-[0-9.]+-Windows(-x64)?-Installer\.exe
+# download krita.exe https://download.kde.org/stable/krita/5.2.9/krita-x64-5.2.9-setup.exe
+# download brave.exe gh:brave/brave-browser:BraveBrowserStandaloneSetup\.exe
+# download temurin.msi gh:adoptium/temurin21-binaries:OpenJDK21U-jdk_x64_windows_hotspot_[0-9_.]+\.msi
+# download node.msi https://nodejs.org/dist/v22.12.0/node-v22.12.0-x64.msi
+# download everything.exe https://www.voidtools.com/Everything-1.4.1.1026.x64-Setup.exe
 serial export WAYLAND_DISPLAY=
 serial export XDG_RUNTIME_DIR=
 serial export WINEDEBUG=-all
 serial cd sys:/usr/lib/wine
 serial ./wine64 wineboot --init
-wait 120
+wait 150
 serial export WAYLAND_DISPLAY=wayland-0
 serial export XDG_RUNTIME_DIR=/home/tmp
 serial export WINEDEBUG=err+all,fixme-all
 serial export M=inst
-serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\epic.msi /qn & echo !M!-epic=!errorlevel!"
-until 1200 inst-epic=
-serial ./wine64 "C:\Program Files\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe" &
-wait 300
-shot epic_full
-serial cd sys:/usr/bin
-serial ./sh -c "ls /home/.wine/drive_c/users/root/AppData/Local/EpicGamesLauncher/Saved/Logs; grep -a -i 'error\|fatal\|crash' /home/.wine/drive_c/users/root/AppData/Local/EpicGamesLauncher/Saved/Logs/EpicGamesLauncher.log | head -n 40 | cut -c1-200"
-wait 30
-serial cd sys:/usr/lib/wine
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\firefox.msi /qn & echo !M!-firefox=!errorlevel!"
+until 900 inst-firefox=
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\thunderbird.msi /qn & echo !M!-thunderbird=!errorlevel!"
+until 900 inst-thunderbird=
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\obs.exe /S & echo !M!-obs=!errorlevel!"
+until 900 inst-obs=
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\krita.exe /S & echo !M!-krita=!errorlevel!"
+until 900 inst-krita=
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\brave.exe --system-level --do-not-launch-chrome & echo !M!-brave=!errorlevel!"
+until 900 inst-brave=
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\temurin.msi /qn & echo !M!-temurin=!errorlevel!"
+until 900 inst-temurin=
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\node.msi /qn & echo !M!-node=!errorlevel!"
+until 900 inst-node=
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\everything.exe /S & echo !M!-everything=!errorlevel!"
+until 600 inst-everything=
+shot installed
+serial ./wine64 cmd /c dir /b "C:\Program Files" "C:\Program Files (x86)" "C:\users\root\AppData\Local"
+wait 10
+wait 60
+serial ./wine64 cmd /v:on /c "for /d %d in ("C:\Program Files\Eclipse Adoptium\jdk-*") do "%d\bin\java.exe" -version && echo java-!M:inst=ok!"
+wait 60
+serial ./wine64 "C:\Program Files\nodejs\node.exe" -e "console.log('node-' + 'ok ' + process.version + ' ' + require('os').platform())"
+wait 40
+serial ./wine64 "C:\Program Files\Mozilla Firefox\firefox.exe" -no-remote about:support &
+wait 150
+shot firefox
+serial ./wine64 taskkill /f /t /im firefox.exe
+wait 15
+serial ./wine64 "C:\Program Files\Mozilla Thunderbird\thunderbird.exe" -no-remote &
+wait 150
+shot thunderbird
+serial ./wine64 taskkill /f /t /im thunderbird.exe
+wait 15
+serial ./wine64 cmd /c "cd /d C:\Program Files\obs-studio\bin\64bit && start obs64.exe --disable-updater"
+wait 150
+shot obs
+serial ./wine64 taskkill /f /im obs64.exe
+wait 15
+serial ./wine64 "C:\Program Files\Krita (x64)\bin\krita.exe" &
+wait 150
+shot krita
+serial ./wine64 taskkill /f /im krita.exe
+wait 15
+wait 150
+wait 15
+serial ./wine64 cmd /c "for /r "C:\Program Files\BraveSoftware" %f in (brave.exe) do if exist "%f" start "" "%f" --no-first-run about:version"
+wait 150
+shot brave
+serial ./wine64 taskkill /f /t /im brave.exe
+wait 15
+serial ./wine64 "C:\Program Files\Everything\Everything.exe" &
+wait 60
+shot everything
+serial ./wine64 taskkill /f /im Everything.exe
+wait 10
 serial shutdown
 wait 20
