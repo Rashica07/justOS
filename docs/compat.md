@@ -772,16 +772,17 @@ condivisi (`HKLM\SOFTWARE\Microsoft\Office\ClickToRun\Configuration`,
 l'accesso con un account Microsoft 365 aziendale; i piani personali non
 hanno questa modalità.
 
-**Firefox, Thunderbird, Krita, Everything, Node.js, OBS Studio.** Gli
+**Firefox, Thunderbird, Brave, Krita, Everything, Node.js, OBS Studio.** Gli
 installatori ufficiali (gli MSI di Mozilla con `/qn`, gli altri con `/S`)
 finiscono senza errori; Firefox apre il suo benvenuto, Thunderbird la
 configurazione dell'account, Krita la pagina iniziale, Everything la sua
 finestra, e `node.exe` esegue uno script (`scripts/gui/winapps33.steps`).
 OBS Studio si avvia e mostra il suo avviso che sotto Wine alcune funzioni
-sono limitate. L'installatore di Brave per tutto il computer
-(`--system-level`) si ferma con l'errore 0x80040c01; quello per l'utente
-arriva a "Installazione completata", ma il browser non è stato ancora
-trovato e avviato dal test.
+sono limitate. L'installatore di Brave senza opzioni arriva a
+"Installazione completata" e mette il browser in `C:\Program
+Files\BraveSoftware`; Brave apre la sua pagina "Nuova scheda"
+(`scripts/gui/winapps35.steps`). Con `--system-level` l'installatore si
+ferma invece con l'errore 0x80040c01.
 
 **Spotify, Slack, Notion, Obsidian.** Ognuno si installa col suo
 installatore (Spotify con `/silent`, Slack con `-s`, Notion e Obsidian con
