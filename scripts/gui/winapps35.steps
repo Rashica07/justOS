@@ -1,0 +1,52 @@
+# As winapps34.steps: Brave opened from where its installer puts it, Java's
+# version written to a file, and OBS Studio past its own warning about Wine
+# (a click on "Avvia comunque"), with its log.
+#
+# download obs.exe gh:obsproject/obs-studio:OBS-Studio-[0-9.]+-Windows(-x64)?-Installer\.exe
+# download brave.exe gh:brave/brave-browser:BraveBrowserStandaloneSetup\.exe
+# download temurin.msi gh:adoptium/temurin21-binaries:OpenJDK21U-jdk_x64_windows_hotspot_[0-9_.]+\.msi
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme-all
+serial export M=inst
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\obs.exe /S & echo !M!-obs=!errorlevel!"
+until 900 inst-obs=
+serial ./wine64 cmd /v:on /c "msiexec /i Z:\home\temurin.msi /qn & echo !M!-temurin=!errorlevel!"
+until 900 inst-temurin=
+serial ./wine64 cmd /v:on /c "start /wait Z:\home\brave.exe & echo !M!-brave=!errorlevel!" &
+until 1200 inst-brave=
+wait 30
+shot brave-installed
+serial cd sys:/usr/bin
+serial cd sys:/usr/lib/wine
+serial ./wine64 cmd /c "for /d %d in ("C:\Program Files\Eclipse Adoptium\jdk-*") do "%d\bin\java.exe" -version 2>C:\java.txt"
+wait 120
+serial ./wine64 cmd /c "type C:\java.txt & echo java-done"
+wait 30
+serial ./wine64 "C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe" --no-first-run about:version &
+wait 180
+shot brave
+serial ./wine64 taskkill /f /t /im brave.exe
+wait 15
+serial ./wine64 cmd /c "cd /d C:\Program Files\obs-studio\bin\64bit && start obs64.exe --disable-updater"
+wait 120
+shot obs-warning
+click 892 444
+wait 120
+shot obs
+wait 60
+shot obs2
+serial ./wine64 taskkill /f /im obs64.exe
+wait 10
+serial cd sys:/usr/bin
+serial ./sh -c "tail -n 40 /home/.wine/drive_c/users/root/AppData/Roaming/obs-studio/logs/*.txt | cut -c1-160"
+wait 20
+serial cd sys:/usr/lib/wine
+serial shutdown
+wait 20
