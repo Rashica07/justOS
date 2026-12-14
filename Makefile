@@ -295,6 +295,9 @@ root: live-root $(LINUX)/usr/PACKAGES
 	# Wine's ntdll.dll with justOS's changes (tools/linux/wine/), built from
 	# Wine's sources: needs MinGW, flex and bison, else Debian's stays.
 	$(if $(filter 0,$(WINE)),,sh tools/linux/winentdll.sh $(ROOT) $(BUILD)/winentdll)
+	# Venus (Vulkan on virtio-gpu) from Mesa 26: Debian's (Mesa 25.0) lacks
+	# what DXVK needs, which then draws with the processor.
+	sh tools/linux/mesavenus.sh $(ROOT) $(BUILD)/mesavenus
 	# ICU (icuuc.dll, icuin.dll, icu.dll), as in Windows's system32, for
 	# programs built on Qt 6.
 	$(if $(filter 0,$(WINE)),,sh tools/linux/wineicu.sh $(ROOT) $(BUILD)/wineicu)
