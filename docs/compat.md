@@ -757,6 +757,21 @@ l'aggiornamento si applica, il launcher ripartito installa Epic Online
 Services e apre la finestra di accesso a Epic Games, in italiano
 (`scripts/gui/d3d9.steps`).
 
+**Microsoft 365 (Office).** L'installatore Click-to-Run (`OfficeSetup.exe`)
+scarica e installa Word, Excel, PowerPoint e gli altri programmi
+(`scripts/gui/office12.steps`). Word si apre, ma non riesce a verificare la
+licenza: le licenze che Office installa (`Licenses16`, file `.xrm-ms`)
+passano dal servizio licenze di Windows (SPP), che Wine non ha. `sppc`
+risponde che non ci sono licenze (`sppc-licenses.patch`,
+`sppc-licensing-status.patch`); concedere il diritto senza le loro regole fa
+chiudere Word (`scripts/gui/office13.steps`). Con l'attivazione per computer
+condivisi (`HKLM\SOFTWARE\Microsoft\Office\ClickToRun\Configuration`,
+`SharedComputerLicensing=1`), che usa l'account invece di SPP, Word apre
+"Documento1" e la finestra "Accedi per configurare Office"
+(`scripts/gui/office16.steps`); senza accesso si chiude. Resta da provare
+l'accesso con un account Microsoft 365 aziendale; i piani personali non
+hanno questa modalità.
+
 **Spotify, Slack, Notion, Obsidian.** Ognuno si installa col suo
 installatore (Spotify con `/silent`, Slack con `-s`, Notion e Obsidian con
 `/S`) e apre la sua finestra: Spotify la pagina iniziale con l'accesso e il
