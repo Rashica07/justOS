@@ -173,7 +173,7 @@ jobs:
             # through lavapipe.
             export QEMU=build/qemu-venus/bin/qemu-system-x86_64 LD_LIBRARY_PATH=$PWD/build/qemu-venus/lib
             DISPLAY_DEV="virtio-gpu-gl-pci,venus=on,blob=on,hostmem=2G,xres=${SCREEN%x*},yres=${SCREEN#*x}"
-            export QEMU_OPTS="${QEMU_OPTS:-} -L /usr/share/qemu -L /usr/share/seabios -display egl-headless \
+            export QEMU_OPTS="${QEMU_OPTS:-} -L /usr/share/qemu -L /usr/share/seabios -L /usr/lib/ipxe/qemu -display egl-headless \
               -object memory-backend-memfd,id=mem,size=8G,share=on -machine memory-backend=mem"
           fi
           UEFI=1 SCREEN="$SCREEN" timeout 6000 python3 scripts/gui-shots.py build/justos-gui.img build/gui.steps build/gui-shots \
