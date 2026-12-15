@@ -514,9 +514,7 @@ pub fn ioctl(f: &I915, req: u64, arg: u64) -> i64 {
         }),
         0x71 => reg_read(f, &mut a),
         0x72 => reset_stats(f, &mut a),
-        // USERPTR: buffers of the program's own memory are not offered
-        // (USERPTR_PROBE is 0, and Mesa does without).
-        0x73 => -err::ENODEV,
+        0x73 => userptr(f, &mut a),
         0x74 => context_getparam(f, &mut a),
         0x75 => context_setparam(f, &a),
         0x79 => query(f, &a),
@@ -525,6 +523,11 @@ pub fn ioctl(f: &I915, req: u64, arg: u64) -> i64 {
         0x7c => gem_create(f, &mut a),
         _ => -err::EINVAL,
     };
+    // What a driver asked that failed, to see what Mesa misses (waits
+    // that time out and busy buffers are no faults).
+    if r < 0 && r != -err::ETIME && r != -err::EBUSY && r != -err::EINTR && r != -err::EAGAIN {
+        crate::debug!("i915", "{}: ioctl 0x{nr:02x} (size {size}) failed: {r}", crate::user::current_name());
+    }
     if r >= 0 && dir & 2 != 0 && size > 0 {
         match user_bytes(arg, size as u64) {
             Ok(b) => b.copy_from_slice(&a.buf[..size]),
@@ -614,6 +617,48 @@ fn gem_create(f: &I915, a: &mut Arg) -> i64 {
     a.set64(0, bo.size());
     let h = f.st.lock().add(Arc::new(bo));
     a.set32(8, h);
+    0
+}
+
+/// USERPTR {user_ptr, user_size, flags, handle}: a buffer of the
+/// program's own pages (anv imports a Wayland shm buffer so, for
+/// VK_EXT_external_memory_host). The pages are made present (and its own,
+/// for writing) now and kept while the buffer lives.
+fn userptr(f: &I915, a: &mut Arg) -> i64 {
+    const READ_ONLY: u32 = 1;
+    const PROBE: u32 = 2;
+    let (ptr, size, flags) = (a.u64(0), a.u64(8), a.u32(16));
+    if flags & !(READ_ONLY | PROBE) != 0 {
+        return -err::EINVAL;
+    }
+    if ptr % 4096 != 0 || size % 4096 != 0 || size == 0 || size > MAX_BUFFER {
+        return -err::EINVAL;
+    }
+    if ptr.checked_add(size).is_none_or(|e| e > crate::user::USER_TOP) {
+        return -err::EFAULT;
+    }
+    let write = flags & READ_ONLY == 0;
+    let cr3 = crate::arch::cpu::read_cr3();
+    let mut pages = Vec::new();
+    if pages.try_reserve_exact((size / 4096) as usize).is_err() {
+        return -err::ENOMEM;
+    }
+    let mut p = ptr;
+    while p < ptr + size {
+        let entry = crate::mem::paging::entry_in(cr3, p);
+        let ready = entry.is_some_and(|e| e & crate::mem::paging::USER != 0 && (!write || e & crate::mem::paging::WRITE != 0));
+        if !ready && !super::mm::fault(p, write) {
+            return -err::EFAULT;
+        }
+        match crate::mem::paging::translate_in(cr3, p) {
+            Some(phys) => pages.push(phys & !0xfff),
+            None => return -err::EFAULT,
+        }
+        p += 4096;
+    }
+    let bo = Bo::user(NEXT_BO.fetch_add(1, Ordering::Relaxed), pages);
+    let h = f.st.lock().add(Arc::new(bo));
+    a.set32(20, h);
     0
 }
 

@@ -440,7 +440,14 @@ impl Bo {
         Some(Bo { res: id, size: n as u64 * 4096, blob_mem: 0, flags: 0, map: Mutex::new(None), pages })
     }
 
-    /// Whether the buffer is pages of the computer's memory.
+    /// A buffer of pages a program already has (i915's USERPTR): each
+    /// frame is kept until the buffer goes, whatever the program does
+    /// with its mapping meanwhile.
+    pub fn user(id: u32, pages: Vec<u64>) -> Bo {
+        pages.iter().for_each(|&p| crate::mem::frame::share(p));
+        Bo { res: id, size: pages.len() as u64 * 4096, blob_mem: 0, flags: 0, map: Mutex::new(None), pages }
+    }
+
     /// The physical pages of a buffer of the computer's memory.
     pub fn frames(&self) -> &[u64] {
         &self.pages
