@@ -605,6 +605,39 @@ falliva, e con lui wined3d). E i processori: `sched_getaffinity`,
 li elencano tutti, perché Wine ne ricava `GetLogicalProcessorInformation` e
 llvmpipe disegna con tanti thread quanti processori vede.
 
+**Grafica 3D sulla GPU, con virtio-gpu (venus).** In una macchina virtuale
+con una virtio-gpu che offre il 3D (QEMU con `virtio-gpu-gl-pci,venus=on,blob=on`
+e virglrenderer con venus) justOS disegna con la scheda dell'host. Il driver
+`virtiogpu` registra la GPU 3D nel kernel (`dev/gpu.rs`) e il livello Linux
+le dà un *render node* DRM (`/dev/dri/renderD128`, `linux/drm.rs`) con gli
+ioctl di virtio-gpu che Mesa usa (contesti con capset, risorse blob mappate,
+EXECBUFFER con le sync file), più il sysfs con cui libdrm lo trova.
+- **Vulkan**: *venus* di Mesa passa i comandi Vulkan all'host. Quello di
+  Debian (Mesa 25.0) non ha `VK_KHR_load_store_op_none`, che DXVK chiede:
+  `tools/linux/mesavenus.sh` costruisce `libvulkan_virtio.so` da Mesa 26 e
+  lo mette al suo posto. Il compositor non prende dma-buf, quindi Vulkan
+  presenta in `wl_shm` (`MESA_VK_WSI_DEBUG=sw`, di serie con una GPU 3D).
+- **OpenGL**: *zink* (OpenGL su Vulkan) su venus. justwl offre
+  `zwp_linux_dmabuf_v1` 4 con il render node nel feedback, così EGL trova la
+  GPU; con `MESA_LOADER_DRIVER_OVERRIDE=zink` (di serie con una GPU 3D) zink
+  presenta con il WSI di Vulkan, in `wl_shm`. Dove zink non può (un host
+  senza GPU) Mesa torna a llvmpipe da sola.
+- **Programmi Windows**: Direct3D 9, 10 e 11 con DXVK (Vulkan) o con wined3d
+  (OpenGL, quindi zink), Direct3D 12 con vkd3d, Vulkan con winevulkan: il
+  driver Wayland di Wine è costruito con Vulkan (`tools/linux/winentdll.sh`).
+
+I test GUI con `# gpu: venus` nel file dei passi usano un QEMU costruito da
+`scripts/build-qemu-venus.sh` (QEMU 10.1, virglrenderer 1.3, una patch per
+`-display egl-headless` senza render node). Sul runner, che non ha GPU,
+l'host disegna con lavapipe, che venus dichiara come processore: zink allora
+vuole `D3D_ALWAYS_SOFTWARE=1`. Risultati (`scripts/gui/gpu.steps`,
+`vulkan3.steps`, `gl2.steps`): vkcube gira; DXVK crea il dispositivo su
+«Virtio-GPU Venus» e il triangolo di d3dtest esce giusto con Direct3D 9, 11
+e 12; eglinfo dice «zink Vulkan 1.4 (Virtio-GPU Venus)» con OpenGL 4.6;
+es2gears fa 60 fotogrammi al secondo con la sincronia e circa 600 senza.
+Manca: i driver per le schede vere (Intel, AMD, NVIDIA) fuori da una
+macchina virtuale, e i buffer dma-buf senza copie.
+
 `make test-win3d` (a mano, non nelle 14 suite: vuole l'immagine con Wine
 e ci mette circa 8 minuti) avvia `scripts/compat/d3dtest.c`, un programma
 Windows che disegna un triangolo giallo su fondo blu con OpenGL, Direct3D 9
@@ -1251,10 +1284,10 @@ Wine e Firefox vedono solo i file del volume di sistema (`sys:`).
   rete, i servizi di Google Play, il codice nativo (`.so`) e le lambda
   compilate con `invokedynamic` (quelle trasformate da `d8` vanno bene). I
   thread girano uno dopo l'altro.
-- **Linux**: OpenGL e Vulkan ci sono, ma
-  con il processore (Mesa, *llvmpipe* e *lavapipe*: niente scheda video,
-  niente `linux-dmabuf`), e non c'è un server X11: servono programmi che
-  parlano Wayland.
+- **Linux**: OpenGL e Vulkan ci sono; sulla GPU solo in una macchina
+  virtuale con virtio-gpu 3D (venus e zink), altrimenti con il processore
+  (Mesa, *llvmpipe* e *lavapipe*); niente buffer dma-buf, e non c'è un
+  server X11: servono programmi che parlano Wayland.
 - **Windows a 32 bit**: solo con Wine (nell'immagine di disco, non nel CD live); `winrun` esegue solo programmi a 64 bit.
 
 ## Provarlo
