@@ -169,6 +169,9 @@ enum Iface {
     ConfinedPointer,
     RelManager,
     RelPointer,
+    Dmabuf,
+    DmabufFeedback,
+    DmabufParams,
 }
 
 /// The globals, by name (index + 1), with the versions offered.
@@ -185,7 +188,27 @@ const GLOBALS: &[(&str, u32, Iface)] = &[
     ("wp_viewporter", 1, Iface::Viewporter),
     ("zwp_pointer_constraints_v1", 1, Iface::Constraints),
     ("zwp_relative_pointer_manager_v1", 1, Iface::RelManager),
+    // Only offered with a GPU's render node (render_node()).
+    ("zwp_linux_dmabuf_v1", 4, Iface::Dmabuf),
 ];
+
+/// The GPU's render node (its device number), when the kernel has one: the
+/// dma-buf feedback names it, which is how EGL finds the GPU to draw with
+/// (Mesa's zink, on Vulkan through venus). The frames still come here in
+/// shared memory: zink shows them through Vulkan's WSI, which on justOS
+/// draws into wl_shm buffers (MESA_VK_WSI_DEBUG=sw); dma-buf buffers
+/// themselves are refused.
+fn render_node() -> Option<u64> {
+    static NODE: std::sync::OnceLock<Option<u64>> = std::sync::OnceLock::new();
+    *NODE.get_or_init(|| {
+        use std::os::unix::fs::MetadataExt;
+        std::fs::metadata("/dev/dri/renderD128").ok().map(|m| m.rdev())
+    })
+}
+
+/// DRM_FORMAT_ARGB8888 and DRM_FORMAT_XRGB8888, with the linear layout:
+/// the dma-buf format table (format, padding, modifier).
+const DMABUF_FORMATS: [u32; 2] = [0x3432_5241, 0x3432_5258];
 
 /// The monitors in units, the primary first.
 fn screens() -> Vec<Rect> {
@@ -715,7 +738,10 @@ impl Client {
             (Iface::Display, 1) => {
                 let id = a.uint();
                 self.add(id, Iface::Registry, 1, Data::None);
-                for (i, (name, v, _)) in GLOBALS.iter().enumerate() {
+                for (i, (name, v, kind)) in GLOBALS.iter().enumerate() {
+                    if *kind == Iface::Dmabuf && render_node().is_none() {
+                        continue;
+                    }
                     self.out.event(id, 0).uint(i as u32 + 1).string(name).uint(*v);
                 }
                 // A wl_output more for each monitor after the primary, named
@@ -922,6 +948,29 @@ impl Client {
                 self.add(id, Iface::Viewport, 1, Data::Surface(surf));
             }
             (Iface::Viewport, _) => self.viewport_request(obj, op, a),
+            // zwp_linux_dmabuf_v1: destroy, create_params,
+            // get_default_feedback, get_surface_feedback.
+            (Iface::Dmabuf, 0) => self.destroyed(obj),
+            (Iface::Dmabuf, 1) => {
+                let id = a.uint();
+                self.add(id, Iface::DmabufParams, ver, Data::None);
+            }
+            (Iface::Dmabuf, 2 | 3) => {
+                let id = a.uint();
+                self.add(id, Iface::DmabufFeedback, ver, Data::None);
+                self.send_dmabuf_feedback(id);
+            }
+            (Iface::DmabufFeedback, 0) => self.destroyed(obj),
+            // zwp_linux_buffer_params_v1: the planes' descriptors are let
+            // go; a buffer is never made (see render_node()).
+            (Iface::DmabufParams, 0) => self.destroyed(obj),
+            (Iface::DmabufParams, 1) => drop(a.fd()),
+            (Iface::DmabufParams, 2) => {
+                self.out.event(obj, 1); // failed
+            }
+            (Iface::DmabufParams, 3) => {
+                return self.error(obj, 7, "dma-buf buffers are not taken: draw into wl_shm");
+            }
             // zwp_pointer_constraints_v1: a game locks the pointer (it then
             // gets only relative motion), a CAD program confines it to its
             // window. The desktop does it, for the whole window.
@@ -1006,6 +1055,30 @@ impl Client {
             }
             _ => {}
         }
+    }
+
+    /// A dma-buf feedback: the render node as the main device, with one
+    /// tranche of the linear ARGB and XRGB formats.
+    fn send_dmabuf_feedback(&mut self, id: u32) {
+        let dev = render_node().unwrap_or(0).to_le_bytes();
+        let mut table = Vec::new();
+        for f in DMABUF_FORMATS {
+            table.extend_from_slice(&f.to_le_bytes());
+            table.extend_from_slice(&[0; 4]);
+            table.extend_from_slice(&0u64.to_le_bytes());
+        }
+        let Some(d) = sys::memfd_with("dmabuf-formats", &table) else {
+            crate::warn!("client {}: no memory for the dma-buf formats", self.pid);
+            return;
+        };
+        let indices: Vec<u8> = (0..DMABUF_FORMATS.len() as u16).flat_map(|i| i.to_le_bytes()).collect();
+        self.out.event(id, 1).fd(d).uint(table.len() as u32); // format_table
+        self.out.event(id, 2).array(&dev); // main_device
+        self.out.event(id, 4).array(&dev); // tranche_target_device
+        self.out.event(id, 5).array(&indices); // tranche_formats
+        self.out.event(id, 6).uint(0); // tranche_flags
+        self.out.event(id, 3); // tranche_done
+        self.out.event(id, 0); // done
     }
 
     /// What wl_output `id` (of version `v`) says about monitor `i`: where

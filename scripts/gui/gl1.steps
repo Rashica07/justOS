@@ -1,0 +1,25 @@
+# OpenGL on the host's GPU through venus: Mesa's zink, which EGL finds
+# through justwl's dma-buf feedback. The runner's GPU is lavapipe, which
+# venus reports as a processor: D3D_ALWAYS_SOFTWARE lets zink take it,
+# VK_DRIVER_FILES keeps the guest's own lavapipe out.
+#
+# gpu: venus
+# download d3dtest.exe cc:scripts/compat/d3dtest.c
+serial eglinfo -B -p wayland
+wait 20
+serial export D3D_ALWAYS_SOFTWARE=1
+serial export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/virtio_icd.json
+serial eglinfo -B -p wayland
+wait 20
+serial es2gears_wayland &
+wait 40
+shot gl-gears
+wait 20
+serial cd sys:/usr/lib/wine
+serial export WINEDEBUG=err+all,fixme-all
+serial ./wine64 Z:\home\d3dtest.exe d3d11 60 &
+wait 50
+shot wined3d-gl
+wait 30
+serial shutdown
+wait 20

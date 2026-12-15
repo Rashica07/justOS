@@ -676,6 +676,10 @@ fn default_env(own: &[String]) -> Vec<String> {
         // Vulkan on a GPU (venus, through virtio-gpu) shows its frames
         // through shared memory (wl_shm): the compositor takes no dma-buf.
         .chain(crate::dev::gpu::get().is_some().then(|| String::from("MESA_VK_WSI_DEBUG=sw")))
+        // OpenGL on that GPU: Mesa's zink, on Vulkan (venus). EGL finds the
+        // render node in justwl's dma-buf feedback; where zink cannot draw
+        // there (a host with no GPU), Mesa falls back to llvmpipe.
+        .chain(crate::dev::gpu::get().is_some().then(|| String::from("MESA_LOADER_DRIVER_OVERRIDE=zink")))
         // GTK and GLib: settings in a file (there is no dconf service), so
         // that justOS's defaults in /etc/glib-2.0/settings/defaults apply
         // (the file chooser opens in the program's folder, not on an empty

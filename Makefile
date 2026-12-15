@@ -139,9 +139,10 @@ WINE_PKGS := wine wine64 libwine fonts-wine
 # wined3d, OpenGL, Vulkan) and Firefox's WebGL: Mesa's llvmpipe behind EGL
 # on Wayland (wl_shm buffers, no GPU), and lavapipe for Vulkan; with a
 # virtio-gpu offering 3D, venus hands Vulkan to the host's GPU (debroot.py
-# keeps only those two of Mesa's Vulkan drivers). vulkaninfo and vkcube to
+# keeps only those two of Mesa's Vulkan drivers) and OpenGL goes to it
+# through zink. vulkaninfo, vkcube and eglinfo (mesa-utils) to
 # check which one answers.
-WINE_PKGS += libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libwayland-egl1 mesa-vulkan-drivers libvulkan1 vulkan-tools
+WINE_PKGS += libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libwayland-egl1 mesa-vulkan-drivers libvulkan1 vulkan-tools mesa-utils
 # Typefaces with the measures of Windows's: Liberation (Arial, Times New
 # Roman, Courier New), Carlito (Calibri), Caladea (Cambria); winelook.py
 # puts them in place of those names, so documents and dialogs laid out for
