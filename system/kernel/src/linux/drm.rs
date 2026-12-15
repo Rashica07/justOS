@@ -441,6 +441,11 @@ impl Bo {
     }
 
     /// Whether the buffer is pages of the computer's memory.
+    /// The physical pages of a buffer of the computer's memory.
+    pub fn frames(&self) -> &[u64] {
+        &self.pages
+    }
+
     pub fn is_system(&self) -> bool {
         !self.pages.is_empty()
     }

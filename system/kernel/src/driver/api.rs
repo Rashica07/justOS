@@ -254,6 +254,19 @@ unsafe extern "C" fn api_camera_frame(camera: u32, format: u32, width: u32, heig
     let _ = dev::camera::raw_frame(camera, format, width, height, data);
 }
 
+unsafe extern "C" fn api_i915_register(device: u32, desc: *const justdk::I915Desc) -> Status {
+    if desc.is_null() {
+        return E_INVAL;
+    }
+    let Some(info) = dev::info(device) else { return E_INVAL };
+    // SAFETY: the driver leaks the descriptor.
+    if crate::linux::i915::register_driver(&info, unsafe { &*desc }) {
+        OK
+    } else {
+        justdk::E_BUSY
+    }
+}
+
 unsafe extern "C" fn api_gpu_register(device: u32, desc: *const GpuDesc) -> Status {
     if desc.is_null() {
         return E_INVAL;
@@ -415,4 +428,5 @@ pub static KERNEL_API: KernelApi = KernelApi {
     camera_register: api_camera_register,
     camera_frame: api_camera_frame,
     gpu_register: api_gpu_register,
+    i915_register: api_i915_register,
 };

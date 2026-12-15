@@ -10,7 +10,10 @@
 //!   engine is showing;
 //! * makes the render engine run commands: it builds a ring and a logical
 //!   ring context, maps them in the global GTT and submits them through the
-//!   execlists, then checks the engine wrote what the commands said.
+//!   execlists, then checks the engine wrote what the commands said;
+//! * offers the render engine to programs through the kernel's i915
+//!   interface, so that Mesa's iris (OpenGL) and anv (Vulkan) run on it
+//!   (see `run`).
 //!
 //! Every step writes `intelgpu stage N` in the journal, so a run on a real
 //! computer (`log save` writes the journal to a USB stick) says how far it
@@ -21,6 +24,8 @@
 #![no_main]
 
 extern crate alloc;
+
+mod run;
 
 use alloc::boxed::Box;
 use alloc::format;
@@ -86,6 +91,7 @@ fn take_screen(dev: &DeviceInfo, name: &str) -> bool {
 // The chip
 
 struct Gpu {
+    id: u32,
     plat: Platform,
     pci: Pci,
     device: u16,
@@ -125,6 +131,7 @@ fn probe(dev: &DeviceInfo) -> Status {
     let screen = take_screen(dev, &name);
     let aperture = dev.resources[2];
     let gpu = Box::leak(Box::new(Gpu {
+        id: dev.id,
         plat,
         pci,
         device: dev.device,
@@ -188,10 +195,20 @@ impl Gpu {
         hw.forcewake(true)?;
         let cap = mmio.read32(reg::RP_STATE_CAP);
         let (rp0, rp1, rpn) = (cap & 0xFF, (cap >> 8) & 0xFF, (cap >> 16) & 0xFF);
-        let topo = match self.plat.graphics {
-            12 => format!("{:?}", intel_gt::topology_gen12(mmio.read32(reg::GEN11_GT_SUBSLICE_DISABLE), mmio.read32(reg::GEN11_EU_DISABLE))),
-            11 => format!("{:?}", intel_gt::topology_gen11(mmio.read32(reg::GEN11_GT_SUBSLICE_DISABLE), mmio.read32(reg::GEN11_EU_DISABLE))),
-            _ => format!("fuse2 {:#010x}", mmio.read32(reg::GEN8_FUSE2)),
+        let (ss, eu) = (mmio.read32(reg::GEN11_GT_SUBSLICE_DISABLE), mmio.read32(reg::GEN11_EU_DISABLE));
+        let (topo, units) = match self.plat.graphics {
+            12 => {
+                let t = intel_gt::topology_gen12(ss, eu);
+                let per = t.eus / t.subslices.max(1);
+                (format!("{t:?}"), run::Units { slice_mask: 1, subslice_mask: ss & 0xFF, eu_per_subslice: per })
+            }
+            11 => {
+                let t = intel_gt::topology_gen11(ss, eu);
+                let per = t.eus / t.subslices.max(1);
+                (format!("{t:?}"), run::Units { slice_mask: 1, subslice_mask: !ss & 0xFF, eu_per_subslice: per })
+            }
+            // Gen9: a GT2's 3 subslices of 8 EUs (the fuses are not read yet).
+            _ => (format!("fuse2 {:#010x}", mmio.read32(reg::GEN8_FUSE2)), run::Units { slice_mask: 1, subslice_mask: 0x7, eu_per_subslice: 8 }),
         };
         justdrv::info!(
             "intelgpu stage 3: awake; {topo}; frequencies {}-{} MHz (efficient {} MHz); engines fuse {:#010x}",
@@ -236,13 +253,20 @@ impl Gpu {
             justdrv::info!("intelgpu stage 5: {} takes work only through the GuC firmware: not yet", self.plat.name());
             return Ok(());
         }
-        let r = hw.render_test(&shown);
-        if r.is_err() {
-            hw.dump();
-        }
-        hw.forcewake(false)?;
+        let hwsp = match hw.render_test(&shown) {
+            Ok(h) => h,
+            Err(e) => {
+                hw.dump();
+                hw.forcewake(false)?;
+                return Err(e);
+            }
+        };
         let _ = (self.device, self.revision);
-        r
+
+        // Stage 10: programs' batches. The GT stays awake from now on.
+        let top = hw.entries * 4096 - OWN_GGTT;
+        let hw: &'static Hw = Box::leak(Box::new(hw));
+        run::start(self.id, hw, self.plat, hwsp, top, units).map_err(|e| format!("stage 10 failed: {e}"))
     }
 }
 
@@ -346,14 +370,15 @@ impl Hw {
         Ok(())
     }
 
-    fn render_test(&self, shown: &[(u64, u64)]) -> Result<(), String> {
+    fn render_test(&self, shown: &[(u64, u64)]) -> Result<Buf, String> {
         // Stage 6: the engine's status page, a ring, a context image and an
         // empty top-level page table, at the top of the global GTT.
         let top = self.entries * 4096;
-        if top < 2 * OWN_GGTT {
+        let used = OWN_GGTT + run::GGTT_SLOTS;
+        if top < used + OWN_GGTT {
             return Err(format!("stage 6 failed: the global GTT is only {} MiB", top >> 20));
         }
-        if let Some((a, b)) = shown.iter().find(|&&(a, b)| b > top - OWN_GGTT && a < top) {
+        if let Some((a, b)) = shown.iter().find(|&&(a, b)| b > top - used && a < top) {
             return Err(format!("stage 6 failed: the screen uses the top of the GTT ({a:#x}..{b:#x})"));
         }
         self.reset_render()?;
@@ -412,14 +437,7 @@ impl Hw {
 
         // Stage 7: the engine in execlist mode, then the submission.
         let m = &self.mmio;
-        m.write32(self.rcs(reg::RING_HWSTAM), !0);
-        m.write32(self.rcs(reg::RING_HWS_PGA), hwsp.ggtt);
-        let _ = m.read32(self.rcs(reg::RING_HWS_PGA));
-        m.write32(
-            self.rcs(reg::RING_MODE),
-            intel_gt::masked_enable(if self.plat.graphics >= 11 { reg::GEN11_GFX_DISABLE_LEGACY_MODE } else { reg::GFX_RUN_LIST_ENABLE }),
-        );
-        m.write32(self.rcs(reg::RING_MI_MODE), intel_gt::masked_disable(reg::STOP_RING));
+        self.engine_init(hwsp.ggtt);
         let desc = intel_gt::descriptor(&self.plat, ctx.ggtt, 1);
         let start = justdrv::time_ms();
         self.submit(desc);
@@ -494,8 +512,40 @@ impl Hw {
         }
         justdrv::info!("intelgpu: the GPU works (execlists, saved contexts, per-process page tables)");
         // The buffers stay mapped: the engine keeps the status page.
-        core::mem::forget((hwsp, ring, ctx, pml4, pdp, pd, pt, batch, target));
-        Ok(())
+        core::mem::forget((ring, ctx, pml4, pdp, pd, pt, batch, target));
+        Ok(hwsp)
+    }
+
+    /// The engine in execlist mode, with its status page at `hwsp` and the
+    /// page attributes programs' buffers are mapped with.
+    fn engine_init(&self, hwsp: u32) {
+        let m = &self.mmio;
+        for (r, v) in intel_gt::pat_setup(&self.plat) {
+            m.write32(r, v);
+        }
+        m.write32(self.rcs(reg::RING_HWSTAM), !0);
+        m.write32(self.rcs(reg::RING_HWS_PGA), hwsp);
+        let _ = m.read32(self.rcs(reg::RING_HWS_PGA));
+        m.write32(
+            self.rcs(reg::RING_MODE),
+            intel_gt::masked_enable(if self.plat.graphics >= 11 { reg::GEN11_GFX_DISABLE_LEGACY_MODE } else { reg::GFX_RUN_LIST_ENABLE }),
+        );
+        m.write32(self.rcs(reg::RING_MI_MODE), intel_gt::masked_disable(reg::STOP_RING));
+    }
+
+    /// Allocates `pages` pages and maps them at global GTT address `ggtt`.
+    fn map_at(&self, ggtt: u64, pages: usize) -> Option<Buf> {
+        let mem = Dma::new(pages * 4096)?;
+        for i in 0..pages as u64 {
+            self.set_pte(ggtt / 4096 + i, intel_gt::ggtt_pte(mem.phys() + i * 4096));
+        }
+        Some(Buf { mem, ggtt: ggtt as u32 })
+    }
+
+    /// Makes the GPU see the global GTT entries written.
+    fn flush_ggtt(&self) {
+        let _ = self.pte(self.entries - 1);
+        self.mmio.write32(reg::GFX_FLSH_CNTL, 1);
     }
 
     fn submit(&self, desc: u64) {

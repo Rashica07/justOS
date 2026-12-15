@@ -116,8 +116,12 @@ pub fn signal(f: &Fence) {
 
 /// Tiger Lake GT2's topology: one slice of 6 dual subslices of 16
 /// execution units each.
-fn tgl_topology() -> Vec<u8> {
-    let (slices, subslices, eus) = (1u16, 6u16, 16u16);
+/// The topology query's answer: the slices in `slice_mask`, each with the
+/// subslices in `subslice_mask`, each with `eus` EUs.
+fn topology(slice_mask: u32, subslice_mask: u32, eus: u32) -> Vec<u8> {
+    let slices = (32 - slice_mask.leading_zeros()).max(1) as u16;
+    let subslices = (32 - subslice_mask.leading_zeros()).max(1) as u16;
+    let eus = eus.clamp(1, 64) as u16;
     let ss_stride = subslices.div_ceil(8);
     let eu_stride = eus.div_ceil(8);
     let ss_offset = slices.div_ceil(8);
@@ -126,12 +130,117 @@ fn tgl_topology() -> Vec<u8> {
     for x in [0, slices, subslices, eus, ss_offset, ss_stride, eu_offset, eu_stride] {
         v.extend_from_slice(&x.to_le_bytes());
     }
-    v.push(1);
-    v.push(0x3f);
+    v.extend_from_slice(&slice_mask.to_le_bytes()[..ss_offset as usize]);
+    for _ in 0..slices {
+        v.extend_from_slice(&subslice_mask.to_le_bytes()[..ss_stride as usize]);
+    }
+    let eu_mask = if eus >= 64 { u64::MAX } else { (1u64 << eus) - 1 };
     for _ in 0..slices * subslices {
-        v.extend_from_slice(&[0xff, 0xff]);
+        v.extend_from_slice(&eu_mask.to_le_bytes()[..eu_stride as usize]);
     }
     v
+}
+
+fn memory() -> u64 {
+    crate::mem::frame::stats().0.saturating_mul(4096).min(8 << 30).max(1 << 30)
+}
+
+// ----------------------------------------------------------------------------
+// A driver's GPU
+
+struct Driver {
+    desc: &'static justdk::I915Desc,
+}
+
+/// A batch the driver runs: its fence, and the buffers kept until it is done.
+struct Job {
+    done: Arc<Fence>,
+    _objects: Vec<Arc<Bo>>,
+}
+
+unsafe extern "C" fn job_done(cookie: *mut core::ffi::c_void, answer: u32) {
+    // SAFETY: the cookie is the Job `submit` leaked, given back once.
+    let job = unsafe { Box::from_raw(cookie as *mut Job) };
+    if answer != 0 {
+        crate::warn!("i915", "a batch hung; the render engine was reset");
+    }
+    signal(&job.done);
+}
+
+impl Backend for Driver {
+    fn vm_create(&self) -> Result<u32, i64> {
+        // SAFETY: the driver's call with its context.
+        let r = unsafe { (self.desc.vm_create)(self.desc.ctx) };
+        if r <= 0 {
+            Err(-err::ENOMEM)
+        } else {
+            Ok(r as u32)
+        }
+    }
+
+    fn vm_destroy(&self, vm: u32) {
+        // SAFETY: as above.
+        unsafe { (self.desc.vm_destroy)(self.desc.ctx, vm) }
+    }
+
+    fn submit(&self, vm: u32, engine: u32, objects: &[(Arc<Bo>, u64, bool)], batch: usize, start: u32, len: u32, done: Arc<Fence>) -> Result<(), i64> {
+        if objects.iter().any(|(bo, _, _)| !bo.is_system()) {
+            return Err(-err::EINVAL);
+        }
+        let list: Vec<justdk::I915Object> = objects
+            .iter()
+            .map(|(bo, addr, write)| justdk::I915Object {
+                addr: addr & ((1 << 48) - 1),
+                pages: bo.frames().as_ptr(),
+                count: bo.frames().len(),
+                key: bo.id() as u64,
+                flags: *write as u32,
+                _pad: 0,
+            })
+            .collect();
+        let at = (objects[batch].1 & ((1 << 48) - 1)) + start as u64;
+        let job = Box::into_raw(Box::new(Job { done, _objects: objects.iter().map(|o| o.0.clone()).collect() }));
+        // SAFETY: the list and its pages live for the call; the buffers until
+        // job_done, which gets the job back.
+        let r = unsafe {
+            (self.desc.submit)(self.desc.ctx, vm, engine, list.as_ptr(), list.len(), at, len as u64, job_done, job as *mut core::ffi::c_void)
+        };
+        if r < 0 {
+            // SAFETY: the driver refused it, so it will not call job_done.
+            drop(unsafe { Box::from_raw(job) });
+            return Err(-err::EIO);
+        }
+        Ok(())
+    }
+
+    fn reg_read(&self, offset: u64) -> Option<u64> {
+        let mut v = 0u64;
+        // SAFETY: as above; v lives for the call.
+        let r = unsafe { (self.desc.reg_read)(self.desc.ctx, offset, &mut v) };
+        (r >= 0).then_some(v)
+    }
+}
+
+/// An Intel graphics driver offers its GPU (`i915_register`).
+pub fn register_driver(dev: &justdk::DeviceInfo, desc: &'static justdk::I915Desc) -> bool {
+    let subslices = desc.subslice_mask.count_ones() * desc.slice_mask.count_ones().max(1);
+    let info = Info {
+        device: dev.device,
+        revision: dev.revision,
+        subsystem_vendor: dev.subsystem_vendor,
+        subsystem: dev.subsystem,
+        location: dev.location,
+        timestamp_hz: desc.timestamp_hz,
+        topology: topology(desc.slice_mask, desc.subslice_mask, desc.eu_per_subslice),
+        eu_total: subslices * desc.eu_per_subslice,
+        subslice_total: subslices,
+        slice_mask: desc.slice_mask,
+        subslice_mask: desc.subslice_mask,
+        memory: memory(),
+        llc: desc.llc != 0,
+    };
+    crate::info!("i915", "Intel GPU {:04x} for programs at {NODE}: {} EUs, timestamp {} Hz", dev.device, info.eu_total, info.timestamp_hz);
+    register(Device { info, backend: Box::new(Driver { desc }) })
 }
 
 struct NoHardware {
@@ -167,12 +276,12 @@ pub fn register_test_device() -> bool {
         // Bus 0xfe, so as not to look like any real device.
         location: 0xfe00,
         timestamp_hz: 19_200_000,
-        topology: tgl_topology(),
+        topology: topology(1, 0x3f, 16),
         eu_total: 96,
         subslice_total: 6,
         slice_mask: 1,
         subslice_mask: 0x3f,
-        memory: crate::mem::frame::stats().0.saturating_mul(4096).min(8 << 30).max(1 << 30),
+        memory: memory(),
         llc: true,
     };
     register(Device { info, backend: Box::new(NoHardware { next_vm: AtomicU32::new(1) }) })

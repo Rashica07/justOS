@@ -473,6 +473,160 @@ pub fn topology_gen11(subslice_disable: u32, eu_disable: u32) -> Topology {
     Topology { slices: 1, subslices: ss, eus: ss * eus }
 }
 
+// ----------------------------------------------------------------------------
+// Running programs' batches
+
+impl Platform {
+    /// Whether the GPU shares the processor's last-level cache (the Atom
+    /// chips do not: their buffers would need flushing by hand).
+    pub fn llc(&self) -> bool {
+        !matches!(self.family, Family::Broxton | Family::GeminiLake | Family::ElkhartLake)
+    }
+}
+
+/// The page attribute table: register writes that make PAT index 0 (the one
+/// the page table entries use) cached write-back in the LLC, the others as
+/// Linux sets them.
+pub fn pat_setup(plat: &Platform) -> Vec<(usize, u32)> {
+    const UC: u32 = 0;
+    const WC: u32 = 1;
+    const WT: u32 = 2;
+    const WB: u32 = 3;
+    const LLC: u32 = 1 << 2;
+    const LLCELLC: u32 = 2 << 2;
+    let age = |a: u32| a << 4;
+    match plat.graphics {
+        9 => {
+            let v: [u32; 8] = [WB | LLC, WC | LLCELLC, WT | LLCELLC, UC, WB | LLCELLC, WB | LLCELLC | age(1), WB | LLCELLC | age(2), WB | LLCELLC | age(3)];
+            let pack = |a: &[u32]| a.iter().enumerate().fold(0u32, |acc, (i, &x)| acc | x << (i * 8));
+            alloc::vec![(0x40E0, pack(&v[..4])), (0x40E4, pack(&v[4..]))]
+        }
+        11 => {
+            let v = [WB | LLC, WC | LLCELLC, WT | LLCELLC, UC, WB | LLCELLC, WB | LLCELLC | age(1), WB | LLCELLC | age(2), WB | LLCELLC | age(3)];
+            v.iter().enumerate().map(|(i, &x)| (0x40E0 + i * 4, x)).collect()
+        }
+        _ => [WB, WC, WT, UC, WB, WB, WB, WB].iter().enumerate().map(|(i, &x)| (0x4800 + i * 4, x)).collect(),
+    }
+}
+
+/// The command streamer's timestamp frequency in Hz, from RPM_CONFIG0
+/// (0xD00) on Gen11 and later; Gen9 counts at 12 MHz.
+pub fn timestamp_hz(plat: &Platform, rpm_config0: u32) -> u64 {
+    if plat.graphics < 11 {
+        return 12_000_000;
+    }
+    let crystal = match (rpm_config0 >> 3) & 7 {
+        0 => 24_000_000,
+        1 => 19_200_000,
+        2 => 38_400_000,
+        _ => 25_000_000,
+    };
+    crystal >> (3 - ((rpm_config0 >> 1) & 3))
+}
+
+const GFX_OP_PIPE_CONTROL: u32 = (3 << 29) | (3 << 27) | (2 << 24) | (6 - 2);
+const PC_DEPTH_CACHE_FLUSH: u32 = 1 << 0;
+const PC_STATE_CACHE_INVALIDATE: u32 = 1 << 2;
+const PC_CONST_CACHE_INVALIDATE: u32 = 1 << 3;
+const PC_VF_CACHE_INVALIDATE: u32 = 1 << 4;
+const PC_DC_FLUSH: u32 = 1 << 5;
+const PC_TEXTURE_CACHE_INVALIDATE: u32 = 1 << 10;
+const PC_INSTRUCTION_CACHE_INVALIDATE: u32 = 1 << 11;
+const PC_RENDER_TARGET_CACHE_FLUSH: u32 = 1 << 12;
+const PC_QW_WRITE: u32 = 1 << 14;
+const PC_TLB_INVALIDATE: u32 = 1 << 18;
+const PC_CS_STALL: u32 = 1 << 20;
+const PC_GLOBAL_GTT: u32 = 1 << 24;
+const PC_TILE_CACHE_FLUSH: u32 = 1 << 28;
+/// MI_ARB_ON_OFF, on: the engine may switch contexts between commands.
+pub const MI_ARB_ENABLE: u32 = (0x08 << 23) | 1;
+
+/// Before a batch: invalidate the TLBs and the read caches (the TLB
+/// invalidation needs a write after it: a qword at `scratch`, a global GTT
+/// address).
+pub fn invalidate(scratch: u32) -> [u32; 6] {
+    let flags = PC_CS_STALL
+        | PC_TLB_INVALIDATE
+        | PC_INSTRUCTION_CACHE_INVALIDATE
+        | PC_TEXTURE_CACHE_INVALIDATE
+        | PC_VF_CACHE_INVALIDATE
+        | PC_CONST_CACHE_INVALIDATE
+        | PC_STATE_CACHE_INVALIDATE
+        | PC_QW_WRITE
+        | PC_GLOBAL_GTT;
+    [GFX_OP_PIPE_CONTROL, flags, scratch, 0, 0, 0]
+}
+
+/// After a batch: write back the render caches, then store `seqno` at
+/// global GTT address `addr` once everything before is done.
+pub fn flush_and_store(plat: &Platform, addr: u32, seqno: u32) -> [u32; 6] {
+    let mut flags = PC_CS_STALL | PC_RENDER_TARGET_CACHE_FLUSH | PC_DEPTH_CACHE_FLUSH | PC_DC_FLUSH | PC_QW_WRITE | PC_GLOBAL_GTT;
+    if plat.graphics >= 12 {
+        flags |= PC_TILE_CACHE_FLUSH;
+    }
+    [GFX_OP_PIPE_CONTROL, flags, addr, 0, seqno, 0]
+}
+
+/// Where per-process page tables live: what a [`Ppgtt`] needs of memory.
+pub trait Tables {
+    /// A zeroed page for a table: its physical address.
+    fn alloc(&mut self) -> Option<u64>;
+    fn read(&self, table: u64, index: usize) -> u64;
+    fn write(&mut self, table: u64, index: usize, v: u64);
+}
+
+/// A 4-level per-process GTT (48-bit addresses), as the PML4's address.
+pub struct Ppgtt {
+    pub root: u64,
+}
+
+impl Ppgtt {
+    pub fn new(t: &mut impl Tables) -> Option<Ppgtt> {
+        Some(Ppgtt { root: t.alloc()? })
+    }
+
+    /// The page table holding `addr`'s entry, made if `make`.
+    fn table(&self, t: &mut impl Tables, addr: u64, make: bool) -> Option<u64> {
+        let idx = ppgtt_indices(addr);
+        let mut table = self.root;
+        for &i in &idx[..3] {
+            let e = t.read(table, i);
+            table = if e & 1 != 0 {
+                e & 0x7F_FFFF_F000
+            } else if make {
+                let next = t.alloc()?;
+                t.write(table, i, ppgtt_entry(next));
+                next
+            } else {
+                return None;
+            };
+        }
+        Some(table)
+    }
+
+    /// Maps `pages` from `addr` on (page aligned). False if out of memory.
+    pub fn map(&self, t: &mut impl Tables, addr: u64, pages: &[u64]) -> bool {
+        let mut table = None;
+        for (n, &page) in pages.iter().enumerate() {
+            let a = addr + n as u64 * 4096;
+            let i = ppgtt_indices(a)[3];
+            if i == 0 || table.is_none() {
+                table = self.table(t, a, true);
+            }
+            let Some(pt) = table else { return false };
+            t.write(pt, i, ppgtt_entry(page));
+        }
+        true
+    }
+
+    /// The page `addr` maps, if any.
+    pub fn lookup(&self, t: &mut impl Tables, addr: u64) -> Option<u64> {
+        let pt = self.table(t, addr, false)?;
+        let e = t.read(pt, ppgtt_indices(addr)[3]);
+        (e & 1 != 0).then_some(e & 0x7F_FFFF_F000)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -564,5 +718,58 @@ mod tests {
         // Tiger Lake GT2: 6 dual subslices, 16 EUs each.
         assert_eq!(topology_gen12(0x3F, 0), Topology { slices: 1, subslices: 6, eus: 96 });
         assert_eq!(topology_gen11(0xF0, 0), Topology { slices: 1, subslices: 4, eus: 32 });
+    }
+    struct Mem(alloc::collections::BTreeMap<u64, [u64; 512]>);
+
+    impl Tables for Mem {
+        fn alloc(&mut self) -> Option<u64> {
+            let p = (self.0.len() as u64 + 1) << 12;
+            self.0.insert(p, [0; 512]);
+            Some(p)
+        }
+        fn read(&self, table: u64, index: usize) -> u64 {
+            self.0[&table][index]
+        }
+        fn write(&mut self, table: u64, index: usize, v: u64) {
+            self.0.get_mut(&table).unwrap()[index] = v;
+        }
+    }
+
+    #[test]
+    fn page_tables() {
+        let mut m = Mem(Default::default());
+        let vm = Ppgtt::new(&mut m).unwrap();
+        // Across a page table boundary (2 MiB) and high in the space.
+        let base = 0x7FFF_001F_E000u64;
+        assert!(vm.map(&mut m, base, &[0xA000, 0xB000, 0xC000, 0xD000]));
+        assert_eq!(vm.lookup(&mut m, base), Some(0xA000));
+        assert_eq!(vm.lookup(&mut m, base + 0x3000), Some(0xD000));
+        assert_eq!(vm.lookup(&mut m, base + 0x4000), None);
+        assert_eq!(vm.lookup(&mut m, 0x1000), None);
+        // PML4, PDP, PD, then two page tables.
+        assert_eq!(m.0.len(), 5);
+        // Mapping again changes entries only.
+        assert!(vm.map(&mut m, base + 0x1000, &[0xE000]));
+        assert_eq!(vm.lookup(&mut m, base + 0x1000), Some(0xE000));
+        assert_eq!(m.0.len(), 5);
+    }
+
+    #[test]
+    fn batch_commands() {
+        let tgl = platform(0x9A49).unwrap();
+        let skl = platform(0x1916).unwrap();
+        assert_eq!(invalidate(0x80)[0], 0x7A00_0004);
+        assert_ne!(invalidate(0x80)[1] & (1 << 18), 0);
+        assert_ne!(flush_and_store(&tgl, 0x200, 5)[1] & (1 << 28), 0);
+        assert_eq!(flush_and_store(&skl, 0x200, 5)[1] & (1 << 28), 0);
+        assert_eq!(flush_and_store(&skl, 0x200, 5)[4], 5);
+        // Tiger Lake: 19.2 MHz crystal, no divider shift (3).
+        assert_eq!(timestamp_hz(&tgl, (1 << 3) | (3 << 1)), 19_200_000);
+        assert_eq!(timestamp_hz(&tgl, (2 << 3) | (2 << 1)), 19_200_000);
+        assert_eq!(timestamp_hz(&skl, 0), 12_000_000);
+        assert_eq!(pat_setup(&tgl)[0], (0x4800, 3));
+        assert_eq!(pat_setup(&skl)[0], (0x40E0, 0x000A_0907));
+        assert_eq!(pat_setup(&platform(0x8A52).unwrap()).len(), 8);
+        assert!(tgl.llc() && !platform(0x4E61).unwrap().llc());
     }
 }
