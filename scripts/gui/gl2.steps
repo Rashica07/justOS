@@ -1,18 +1,19 @@
 # zink on venus: how fast es2gears turns, with the present modes.
 #
 # gpu: venus
+serial cd sys:/usr/bin
 serial export D3D_ALWAYS_SOFTWARE=1
 serial export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/virtio_icd.json
-serial timeout 25 es2gears_wayland
+serial ./sh -c "es2gears_wayland & p=$!; sleep 25; kill $p"
 wait 40
 serial export vblank_mode=0
-serial timeout 25 es2gears_wayland
+serial ./sh -c "es2gears_wayland & p=$!; sleep 25; kill $p"
 wait 40
 serial export MESA_VK_WSI_PRESENT_MODE=immediate
-serial timeout 25 es2gears_wayland
+serial ./sh -c "es2gears_wayland & p=$!; sleep 25; kill $p"
 wait 40
 serial export ZINK_DEBUG=sync
-serial timeout 25 es2gears_wayland
+serial ./sh -c "es2gears_wayland & p=$!; sleep 25; kill $p"
 wait 40
 serial shutdown
 wait 20
