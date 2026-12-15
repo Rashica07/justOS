@@ -1,0 +1,39 @@
+# The GPU through venus, all together, for the screenshots: Vulkan
+# (vkcube), OpenGL (es2gears on zink, and before that on llvmpipe, to
+# compare), Direct3D 11 with DXVK and with wined3d (OpenGL, so zink).
+# coreutils' timeout ends each one (timer_create, SIGALRM...).
+#
+# gpu: venus
+# download d3dtest.exe cc:scripts/compat/d3dtest.c
+# download dxvk.tar.gz gh:doitsujin/dxvk:dxvk-[0-9.]+\.tar\.gz
+serial cd sys:/usr/bin
+serial ./sh -c "cd /home && tar xzf dxvk.tar.gz && mkdir -p dx && cp dxvk-*/x64/*.dll dx/ && cp d3dtest.exe dx/"
+wait 10
+serial timeout 20 es2gears_wayland
+wait 30
+serial export D3D_ALWAYS_SOFTWARE=1
+serial export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/virtio_icd.json
+serial eglinfo -B -p wayland
+wait 15
+serial timeout 30 es2gears_wayland &
+wait 20
+shot gl-zink
+wait 15
+serial timeout 30 vkcube &
+wait 20
+shot vkcube
+wait 15
+serial cd sys:/usr/lib/wine
+serial export WINEDEBUG=err+all,fixme-all
+serial ./wine64 Z:\home\d3dtest.exe d3d11 45 &
+wait 35
+shot wined3d-zink
+wait 25
+serial export WINEDLLOVERRIDES=d3d11,d3d9,dxgi,d3d10core=n,b
+serial export DXVK_HUD=devinfo,fps
+serial ./wine64 Z:\home\dx\d3dtest.exe d3d11 45 &
+wait 35
+shot dxvk-d3d11
+wait 25
+serial shutdown
+wait 20
