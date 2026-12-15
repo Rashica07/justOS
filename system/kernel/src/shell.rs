@@ -96,7 +96,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("date", "", "data e ora"),
     ("tz", "[list | set <zona> | sync | test]", "il fuso orario e l'ora dalla rete"),
     ("uptime", "", "da quanto tempo il computer è acceso"),
-    ("log", "[righe]", "il giornale di sistema"),
+    ("log", "[righe | save]", "il giornale di sistema; save lo scrive sulle chiavette USB"),
     ("verbose", "[on|off]", "mostra sullo schermo i messaggi di debug"),
     ("strace", "[on|off] [failed] [n,n…] [t<tid>]", "scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread"),
     ("export", "[NOME=valore | NOME=]", "l'ambiente dei programmi Linux avviati da adesso in poi"),
@@ -1207,6 +1207,27 @@ impl Shell {
             "uptime" => {
                 let s = time::uptime_ms() / 1000;
                 println!("up {}h {:02}m {:02}s", s / 3600, s / 60 % 60, s % 60);
+            }
+            "log" | "journal" if rest.first() == Some(&"save") => {
+                let j = crate::console::journal();
+                let mut saved = 0;
+                for v in fs::volumes() {
+                    if !v.removable() || v.read_only() {
+                        continue;
+                    }
+                    let path = fs::Path::root(&v.name).join("justos-log.txt");
+                    match fs::write_file(&path, &j) {
+                        Ok(()) => {
+                            fs::sync_all();
+                            println!("saved {path} ({} KiB)", j.len() / 1024);
+                            saved += 1;
+                        }
+                        Err(e) => println!("{path}: {e}"),
+                    }
+                }
+                if saved == 0 {
+                    println!("no USB stick to write to");
+                }
             }
             "log" | "journal" => {
                 let n: usize = rest.first().and_then(|s| s.parse().ok()).unwrap_or(40);

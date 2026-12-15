@@ -169,6 +169,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "intelgpu"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "ipc"
 version = "1.0.0"
 dependencies = [

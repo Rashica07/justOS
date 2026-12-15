@@ -1,0 +1,466 @@
+//! The driver for Intel integrated graphics, Skylake (Gen9) to Raptor Lake
+//! (Xe-LP), with Meteor Lake and Lunar Lake recognised.
+//!
+//! What it does today:
+//!
+//! * keeps the screen the firmware set up (like `fbgeneric`), under the
+//!   card's real name;
+//! * reads the chip: its family, the global GTT and stolen memory, the
+//!   execution units from the fuses, the frequencies, and what the display
+//!   engine is showing;
+//! * makes the render engine run commands: it builds a ring and a logical
+//!   ring context, maps them in the global GTT and submits them through the
+//!   execlists, then checks the engine wrote what the commands said.
+//!
+//! Every step writes `intelgpu stage N` in the journal, so a run on a real
+//! computer (`log save` writes the journal to a USB stick) says how far it
+//! got. The work runs on its own thread: a GPU that does not answer never
+//! holds up the start.
+
+#![no_std]
+#![no_main]
+
+extern crate alloc;
+
+use alloc::boxed::Box;
+use alloc::format;
+use alloc::string::String;
+use core::ffi::c_void;
+use intel_gt::{reg, Platform};
+use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Dma, Framebuffer, Mmio, Pci, Status, E_INVAL, E_NODEV, OK, RES_MEMORY};
+
+justdrv::driver! {
+    name: "intelgpu",
+    version: "0.1.0",
+    probe: probe,
+}
+
+// ----------------------------------------------------------------------------
+// The screen the firmware left
+
+unsafe extern "C" fn modes(ctx: *mut c_void, out: *mut DisplayMode, max: usize) -> usize {
+    // SAFETY: ctx is the leaked framebuffer description.
+    let fb = unsafe { &*(ctx as *const Framebuffer) };
+    if max == 0 {
+        return 0;
+    }
+    // SAFETY: out holds at least one mode.
+    unsafe { out.write(DisplayMode { width: fb.width, height: fb.height }) };
+    1
+}
+
+unsafe extern "C" fn set_mode(ctx: *mut c_void, mode: DisplayMode, out: *mut Framebuffer) -> Status {
+    // SAFETY: ctx is the leaked description; out is valid for the call.
+    let fb = unsafe { &*(ctx as *const Framebuffer) };
+    if (mode.width, mode.height) != (fb.width, fb.height) {
+        return E_INVAL;
+    }
+    // SAFETY: as above.
+    unsafe { *out = *fb };
+    OK
+}
+
+/// Registers the firmware's framebuffer if it is on this card.
+fn take_screen(dev: &DeviceInfo, name: &str) -> bool {
+    let Some(fb) = justdrv::boot_framebuffer() else {
+        return false;
+    };
+    let size = fb.pitch as u64 * fb.height as u64;
+    let holds = dev.resources.iter().any(|r| r.kind == RES_MEMORY && fb.phys >= r.base && fb.phys + size <= r.base + r.size);
+    if !holds {
+        justdrv::info!("intelgpu: the screen is on another card (framebuffer at {:#x})", fb.phys);
+        return false;
+    }
+    let fb: &'static Framebuffer = Box::leak(Box::new(fb));
+    let desc: &'static DisplayDesc = Box::leak(Box::new(DisplayDesc {
+        ctx: fb as *const Framebuffer as *mut c_void,
+        modes,
+        set_mode,
+        flush: None,
+        name: justdrv::model_name(name),
+    }));
+    justdrv::display_register(dev.id, desc) >= 0
+}
+
+// ----------------------------------------------------------------------------
+// The chip
+
+struct Gpu {
+    plat: Platform,
+    pci: Pci,
+    device: u16,
+    revision: u8,
+    /// Registers, then the global GTT's entries in the second half.
+    bar0: u64,
+    bar0_size: u64,
+    /// The graphics aperture (the CPU's window on the global GTT).
+    aperture: u64,
+    aperture_size: u64,
+    fb_phys: Option<u64>,
+}
+
+fn probe(dev: &DeviceInfo) -> Status {
+    let Some(plat) = intel_gt::platform(dev.device) else {
+        return E_NODEV;
+    };
+    let bar0 = dev.resources[0];
+    if bar0.kind != RES_MEMORY || bar0.base == 0 || bar0.size < (4 << 20) {
+        justdrv::warn!("intelgpu stage 1 failed: no register BAR");
+        return E_NODEV;
+    }
+    let pci = Pci(dev.id);
+    pci.enable(false, true, true);
+    let revision = pci.read8(0x08);
+    let name = format!("Intel {} graphics", plat.name());
+    justdrv::info!(
+        "intelgpu stage 1: {:04x}:{:04x} rev {:#x}, {} ({}), Mesa {} / {}",
+        dev.vendor,
+        dev.device,
+        revision,
+        plat.name(),
+        plat.graphics_name(),
+        plat.mesa().0,
+        plat.mesa().1
+    );
+    let screen = take_screen(dev, &name);
+    let aperture = dev.resources[2];
+    let gpu = Box::leak(Box::new(Gpu {
+        plat,
+        pci,
+        device: dev.device,
+        revision,
+        bar0: bar0.base,
+        bar0_size: bar0.size,
+        aperture: if aperture.kind == RES_MEMORY { aperture.base } else { 0 },
+        aperture_size: if aperture.kind == RES_MEMORY { aperture.size } else { 0 },
+        fb_phys: if screen { justdrv::boot_framebuffer().map(|f| f.phys) } else { None },
+    }));
+    justdrv::spawn("intelgpu", worker, gpu as *mut Gpu as *mut c_void);
+    OK
+}
+
+unsafe extern "C" fn worker(ctx: *mut c_void) {
+    // SAFETY: ctx is the leaked Gpu.
+    let gpu = unsafe { &*(ctx as *const Gpu) };
+    if let Err(e) = gpu.bring_up() {
+        justdrv::warn!("intelgpu {e}");
+    }
+}
+
+/// The global GTT addresses the driver uses: the top 4 MiB.
+const OWN_GGTT: u64 = 4 << 20;
+
+impl Gpu {
+    fn bring_up(&self) -> Result<(), String> {
+        // Stage 2: the register window and the global GTT.
+        let gmch = self.pci.read16(intel_gt::GMCH_CTRL);
+        let gsm = intel_gt::gsm_size(gmch);
+        let stolen = intel_gt::stolen_size(gmch);
+        let bdsm = if self.plat.graphics >= 11 {
+            self.pci.read32(intel_gt::BDSM_GEN11) as u64 | (self.pci.read32(intel_gt::BDSM_GEN11 + 4) as u64) << 32
+        } else {
+            self.pci.read32(intel_gt::BDSM) as u64
+        } & !0xF_FFFF;
+        justdrv::info!(
+            "intelgpu stage 2: registers at {:#x} ({} MiB), aperture {:#x} ({} MiB), GMCH {gmch:#06x}: GTT {} KiB of entries, stolen {} MiB at {bdsm:#x}",
+            self.bar0,
+            self.bar0_size >> 20,
+            self.aperture,
+            self.aperture_size >> 20,
+            gsm >> 10,
+            stolen >> 20
+        );
+        if gsm == 0 || gsm > self.bar0_size / 2 {
+            return Err(format!("stage 2 failed: no global GTT ({gsm:#x} bytes of entries)"));
+        }
+        let mmio = Mmio::map(self.bar0, (self.bar0_size / 2) as usize).ok_or("stage 2 failed: cannot map the registers")?;
+        let gtt = Mmio::map(self.bar0 + self.bar0_size / 2, gsm as usize).ok_or("stage 2 failed: cannot map the GTT")?;
+        let probe = mmio.read32(reg::GDRST);
+        if probe == u32::MAX {
+            return Err(String::from("stage 2 failed: the registers read all ones"));
+        }
+
+        // Stage 3: wake the GT and read what it is made of.
+        let hw = Hw { mmio, gtt, plat: self.plat, entries: gsm / 8 };
+        hw.forcewake(true)?;
+        let cap = mmio.read32(reg::RP_STATE_CAP);
+        let (rp0, rp1, rpn) = (cap & 0xFF, (cap >> 8) & 0xFF, (cap >> 16) & 0xFF);
+        let topo = match self.plat.graphics {
+            12 => format!("{:?}", intel_gt::topology_gen12(mmio.read32(reg::GEN11_GT_SUBSLICE_DISABLE), mmio.read32(reg::GEN11_EU_DISABLE))),
+            11 => format!("{:?}", intel_gt::topology_gen11(mmio.read32(reg::GEN11_GT_SUBSLICE_DISABLE), mmio.read32(reg::GEN11_EU_DISABLE))),
+            _ => format!("fuse2 {:#010x}", mmio.read32(reg::GEN8_FUSE2)),
+        };
+        justdrv::info!(
+            "intelgpu stage 3: awake; {topo}; frequencies {}-{} MHz (efficient {} MHz); engines fuse {:#010x}",
+            rpn * 50,
+            rp0 * 50,
+            rp1 * 50,
+            mmio.read32(reg::GEN11_GT_VEBOX_VDBOX_DISABLE)
+        );
+
+        // Stage 4: what the display engine shows.
+        let mut shown: alloc::vec::Vec<(u64, u64)> = alloc::vec::Vec::new();
+        for pipe in 0..4usize {
+            let o = pipe * reg::PIPE_STRIDE;
+            let conf = mmio.read32(reg::TRANSCONF + o);
+            let ctl = mmio.read32(reg::PLANE_CTL + o);
+            if conf & (1 << 31) == 0 && ctl & (1 << 31) == 0 {
+                continue;
+            }
+            let src = mmio.read32(reg::PIPESRC + o);
+            let surf = mmio.read32(reg::PLANE_SURF + o) & !0xFFF;
+            let stride = mmio.read32(reg::PLANE_STRIDE + o) & 0x7FF;
+            let page = intel_gt::pte_page(hw.pte((surf >> 12) as u64));
+            if ctl & (1 << 31) != 0 {
+                shown.push((surf as u64, surf as u64 + (stride as u64 * 64).max(4096) * ((src & 0xFFFF) as u64 + 1)));
+            }
+            justdrv::info!(
+                "intelgpu stage 4: pipe {} {}x{}, plane {} at GTT {surf:#x} (memory {}), stride {} bytes, aperture {:#x}{}",
+                (b'A' + pipe as u8) as char,
+                (src >> 16) + 1,
+                (src & 0xFFFF) + 1,
+                if ctl & (1 << 31) != 0 { "on" } else { "off" },
+                page.map(|p| format!("{p:#x}")).unwrap_or_else(|| String::from("not mapped")),
+                stride * 64,
+                self.aperture + surf as u64,
+                if self.fb_phys == Some(self.aperture + surf as u64) { " (the screen)" } else { "" }
+            );
+        }
+
+        // Stage 5 on: make the render engine work.
+        if !self.plat.execlists() {
+            hw.forcewake(false)?;
+            justdrv::info!("intelgpu stage 5: {} takes work only through the GuC firmware: not yet", self.plat.name());
+            return Ok(());
+        }
+        let r = hw.render_test(&shown);
+        if r.is_err() {
+            hw.dump();
+        }
+        hw.forcewake(false)?;
+        let _ = (self.device, self.revision);
+        r
+    }
+}
+
+struct Hw {
+    mmio: Mmio,
+    gtt: Mmio,
+    plat: Platform,
+    /// Entries in the global GTT.
+    entries: u64,
+}
+
+/// Writes the CPU's cached copy of `len` bytes at `p` back to memory, which
+/// the GPU reads without snooping.
+fn flush(p: *const u8, len: usize) {
+    let mut a = p as usize & !63;
+    while a < p as usize + len {
+        // SAFETY: clflush on mapped memory has no other effect.
+        unsafe { core::arch::asm!("clflush [{}]", in(reg) a, options(nostack, preserves_flags)) };
+        a += 64;
+    }
+    // SAFETY: a fence.
+    unsafe { core::arch::asm!("mfence", options(nostack, preserves_flags)) };
+}
+
+/// A buffer mapped in the global GTT.
+struct Buf {
+    mem: Dma,
+    ggtt: u32,
+}
+
+impl Buf {
+    fn write32(&self, dword: usize, v: u32) {
+        self.mem.write::<u32>(dword * 4, v);
+    }
+
+    fn read32(&self, dword: usize) -> u32 {
+        flush(self.mem.as_ptr().wrapping_add(dword * 4), 4);
+        self.mem.read::<u32>(dword * 4)
+    }
+
+    fn flush(&self) {
+        flush(self.mem.as_ptr(), self.mem.len());
+    }
+}
+
+impl Hw {
+    fn rcs(&self, off: usize) -> usize {
+        reg::RCS_BASE + off
+    }
+
+    fn pte(&self, index: u64) -> u64 {
+        if index >= self.entries {
+            return 0;
+        }
+        // SAFETY: inside the mapped GTT.
+        unsafe { core::ptr::read_volatile((self.gtt.base() as *const u64).add(index as usize)) }
+    }
+
+    fn set_pte(&self, index: u64, v: u64) {
+        // SAFETY: inside the mapped GTT; entries are written whole.
+        unsafe { core::ptr::write_volatile((self.gtt.base() as *mut u64).add(index as usize), v) }
+    }
+
+    fn forcewake(&self, on: bool) -> Result<(), String> {
+        for (req, ack, what) in [
+            (reg::FORCEWAKE_GT, reg::FORCEWAKE_ACK_GT, "GT"),
+            (reg::FORCEWAKE_RENDER, reg::FORCEWAKE_ACK_RENDER, "render"),
+        ] {
+            let v = if on { intel_gt::masked_enable(reg::FORCEWAKE_KERNEL) } else { intel_gt::masked_disable(reg::FORCEWAKE_KERNEL) };
+            self.mmio.write32(req, v);
+            if on && !justdrv::wait_until(50, || self.mmio.read32(ack) & reg::FORCEWAKE_KERNEL != 0) {
+                return Err(format!("stage 3 failed: the {what} domain does not wake (ack {:#010x})", self.mmio.read32(ack)));
+            }
+        }
+        Ok(())
+    }
+
+    /// Allocates `pages` pages and maps them at the next free address of
+    /// the driver's part of the global GTT.
+    fn map(&self, next: &mut u64, pages: usize) -> Result<Buf, String> {
+        let mem = Dma::new(pages * 4096).ok_or("stage 6 failed: out of memory")?;
+        mem.as_mut_slice().fill(0);
+        let ggtt = *next;
+        for i in 0..pages as u64 {
+            self.set_pte(ggtt / 4096 + i, intel_gt::ggtt_pte(mem.phys() + i * 4096));
+        }
+        *next += pages as u64 * 4096;
+        Ok(Buf { mem, ggtt: ggtt as u32 })
+    }
+
+    /// Resets the render engine, so that it starts from a known state.
+    fn reset_render(&self) -> Result<(), String> {
+        self.mmio.write32(self.rcs(reg::RING_RESET_CTL), intel_gt::masked_enable(reg::RESET_CTL_REQUEST_RESET));
+        let ready = justdrv::wait_until(50, || self.mmio.read32(self.rcs(reg::RING_RESET_CTL)) & reg::RESET_CTL_READY_TO_RESET != 0);
+        self.mmio.write32(reg::GDRST, reg::GRDOM_RENDER);
+        if !justdrv::wait_until(50, || self.mmio.read32(reg::GDRST) & reg::GRDOM_RENDER == 0) {
+            return Err(String::from("stage 5 failed: the render engine does not come out of reset"));
+        }
+        self.mmio.write32(self.rcs(reg::RING_RESET_CTL), intel_gt::masked_disable(reg::RESET_CTL_REQUEST_RESET));
+        justdrv::info!("intelgpu stage 5: render engine reset{}", if ready { "" } else { " (it was not ready: forced)" });
+        Ok(())
+    }
+
+    fn render_test(&self, shown: &[(u64, u64)]) -> Result<(), String> {
+        // Stage 6: the engine's status page, a ring, a context image and an
+        // empty top-level page table, at the top of the global GTT.
+        let top = self.entries * 4096;
+        if top < 2 * OWN_GGTT {
+            return Err(format!("stage 6 failed: the global GTT is only {} MiB", top >> 20));
+        }
+        if let Some((a, b)) = shown.iter().find(|&&(a, b)| b > top - OWN_GGTT && a < top) {
+            return Err(format!("stage 6 failed: the screen uses the top of the GTT ({a:#x}..{b:#x})"));
+        }
+        self.reset_render()?;
+        let mut next = top - OWN_GGTT;
+        let old = self.pte(next / 4096);
+        let hwsp = self.map(&mut next, 1)?;
+        let ring = self.map(&mut next, 4)?;
+        let ctx = self.map(&mut next, intel_gt::LRC_PAGES)?;
+        let pml4 = Dma::new(4096).ok_or("stage 6 failed: out of memory")?;
+        pml4.as_mut_slice().fill(0);
+        flush(pml4.as_ptr(), 4096);
+        // The GPU sees the new entries only after a flush.
+        let _ = self.pte(next / 4096 - 1);
+        self.mmio.write32(reg::GFX_FLSH_CNTL, 1);
+        justdrv::info!(
+            "intelgpu stage 6: mapped at GTT {:#x}..{next:#x} (the entry there was {old:#x}), status page {:#x}, ring {:#x}, context {:#x}",
+            top - OWN_GGTT,
+            hwsp.ggtt,
+            ring.ggtt,
+            ctx.ggtt
+        );
+
+        // The commands: store a value, then the engine's timestamp.
+        const MAGIC: u32 = 0x1A7E_11C0;
+        let mut cmds: alloc::vec::Vec<u32> = alloc::vec::Vec::new();
+        cmds.extend_from_slice(&intel_gt::store_dword(hwsp.ggtt + 0x100, MAGIC));
+        cmds.extend_from_slice(&intel_gt::store_register((reg::RCS_BASE + reg::RING_TIMESTAMP) as u32, hwsp.ggtt + 0x104));
+        cmds.extend_from_slice(&intel_gt::store_dword(hwsp.ggtt + 0x108, MAGIC + 1));
+        while cmds.len() % 2 != 0 {
+            cmds.push(intel_gt::MI_NOOP);
+        }
+        for (i, &c) in cmds.iter().enumerate() {
+            ring.write32(i, c);
+        }
+        let tail = cmds.len() as u32 * 4;
+        let state = intel_gt::lrc_state(&self.plat, ring.ggtt, 4 * 4096, tail, pml4.phys());
+        for (i, &v) in state.iter().enumerate() {
+            ctx.write32(intel_gt::LRC_STATE_PAGE * 1024 + i, v);
+        }
+        hwsp.flush();
+        ring.flush();
+        ctx.flush();
+
+        // Stage 7: the engine in execlist mode, then the submission.
+        let m = &self.mmio;
+        m.write32(self.rcs(reg::RING_HWSTAM), !0);
+        m.write32(self.rcs(reg::RING_HWS_PGA), hwsp.ggtt);
+        let _ = m.read32(self.rcs(reg::RING_HWS_PGA));
+        m.write32(
+            self.rcs(reg::RING_MODE),
+            intel_gt::masked_enable(if self.plat.graphics >= 11 { reg::GEN11_GFX_DISABLE_LEGACY_MODE } else { reg::GFX_RUN_LIST_ENABLE }),
+        );
+        m.write32(self.rcs(reg::RING_MI_MODE), intel_gt::masked_disable(reg::STOP_RING));
+        let desc = intel_gt::descriptor(&self.plat, ctx.ggtt, 1);
+        let start = justdrv::time_ms();
+        if self.plat.graphics >= 11 {
+            m.write32(self.rcs(reg::RING_EXECLIST_SQ_LO), desc as u32);
+            m.write32(self.rcs(reg::RING_EXECLIST_SQ_HI), (desc >> 32) as u32);
+            m.write32(self.rcs(reg::RING_EXECLIST_CONTROL), 1);
+        } else {
+            // Two elements, the second first; the second is empty.
+            m.write32(self.rcs(reg::RING_ELSP), 0);
+            m.write32(self.rcs(reg::RING_ELSP), 0);
+            m.write32(self.rcs(reg::RING_ELSP), (desc >> 32) as u32);
+            m.write32(self.rcs(reg::RING_ELSP), desc as u32);
+        }
+        justdrv::info!("intelgpu stage 7: context {desc:#018x} submitted");
+
+        // Stage 8: the engine wrote the values.
+        let done = justdrv::wait_until(1000, || hwsp.read32(0x42) == MAGIC + 1);
+        let ms = justdrv::time_ms() - start;
+        let (first, stamp) = (hwsp.read32(0x40), hwsp.read32(0x41));
+        let (csb, wp) = intel_gt::csb_index(&self.plat);
+        let events: alloc::vec::Vec<String> =
+            (0..6).map(|i| format!("{:08x}:{:08x}", hwsp.read32(csb + 2 * i), hwsp.read32(csb + 2 * i + 1))).collect();
+        justdrv::info!(
+            "intelgpu stage 8: {} in {ms} ms; values {first:#x}, timestamp {stamp:#x}; head {:#x}, status {:#010x}, switch events (write pointer {:#x}) {}",
+            if done { "the render engine ran the commands" } else { "no answer from the render engine" },
+            m.read32(self.rcs(reg::RING_HEAD)),
+            m.read32(self.rcs(reg::RING_EXECLIST_STATUS_LO)),
+            hwsp.read32(wp),
+            events.join(" ")
+        );
+        if !done {
+            self.reset_render()?;
+            return Err(String::from("stage 8 failed: the commands did not run"));
+        }
+        justdrv::info!("intelgpu: the GPU works");
+        // The buffers stay mapped: the engine keeps the status page.
+        core::mem::forget((hwsp, ring, ctx, pml4));
+        Ok(())
+    }
+
+    /// The engine's state, for the journal, when something went wrong.
+    fn dump(&self) {
+        let m = &self.mmio;
+        justdrv::info!(
+            "intelgpu render engine: head {:#x} tail {:#x} start {:#x} ctl {:#x} acthd {:#x} ipehr {:#x} instdone {:#x} mi_mode {:#x} mode {:#x} el_status {:#010x}:{:#010x} csb_ptr {:#x}",
+            m.read32(self.rcs(reg::RING_HEAD)),
+            m.read32(self.rcs(reg::RING_TAIL)),
+            m.read32(self.rcs(reg::RING_START)),
+            m.read32(self.rcs(reg::RING_CTL)),
+            m.read32(self.rcs(reg::RING_ACTHD)),
+            m.read32(self.rcs(reg::RING_IPEHR)),
+            m.read32(self.rcs(reg::RING_INSTDONE)),
+            m.read32(self.rcs(reg::RING_MI_MODE)),
+            m.read32(self.rcs(reg::RING_MODE)),
+            m.read32(self.rcs(reg::RING_EXECLIST_STATUS_HI)),
+            m.read32(self.rcs(reg::RING_EXECLIST_STATUS_LO)),
+            m.read32(self.rcs(reg::RING_CONTEXT_STATUS_PTR))
+        );
+    }
+}
