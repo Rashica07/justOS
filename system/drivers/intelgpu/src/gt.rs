@@ -311,6 +311,30 @@ pub fn store_register(reg: u32, addr: u32) -> [u32; 4] {
     [MI_STORE_REGISTER_MEM | MI_USE_GGTT | 2, reg, addr, 0]
 }
 
+const MI_BATCH_BUFFER_START: u32 = 0x31 << 23;
+/// MI_BATCH_BUFFER_START: the address is in the context's own page tables.
+const MI_BB_PPGTT: u32 = 1 << 8;
+
+/// Stores `value` at `addr` in the context's own page tables.
+pub fn store_dword_ppgtt(addr: u64, value: u32) -> [u32; 4] {
+    [MI_STORE_DATA_IMM | 2, addr as u32, (addr >> 32) as u32, value]
+}
+
+/// Runs the batch buffer at `addr` in the context's own page tables.
+pub fn batch_start(addr: u64) -> [u32; 3] {
+    [MI_BATCH_BUFFER_START | MI_BB_PPGTT | 1, addr as u32, (addr >> 32) as u32]
+}
+
+/// An entry of the per-process page tables (any level): present, writable.
+pub fn ppgtt_entry(phys: u64) -> u64 {
+    (phys & 0x7F_FFFF_F000) | 3
+}
+
+/// The four table indices (PML4, PDP, PD, PT) of a 48-bit address.
+pub fn ppgtt_indices(addr: u64) -> [usize; 4] {
+    [(addr >> 39) as usize & 511, (addr >> 30) as usize & 511, (addr >> 21) as usize & 511, (addr >> 12) as usize & 511]
+}
+
 // ----------------------------------------------------------------------------
 // Contexts
 
@@ -389,6 +413,16 @@ pub fn lrc_state(plat: &Platform, ring: u32, ring_size: u32, tail: u32, pml4: u6
     s[ctx::PDP0_UDW] = (pml4 >> 32) as u32;
     s[ctx::PDP0_LDW] = pml4 as u32;
     s
+}
+
+/// CONTEXT_CONTROL for the next submissions of a context the engine has
+/// saved: it loads its state back.
+pub fn context_control_restore(plat: &Platform) -> u32 {
+    let mut ctl = masked_enable(CTX_CTRL_INHIBIT_SYN_CTX_SWITCH) | masked_disable(CTX_CTRL_ENGINE_CTX_RESTORE_INHIBIT);
+    if plat.graphics < 11 {
+        ctl |= masked_disable(CTX_CTRL_ENGINE_CTX_SAVE_INHIBIT | CTX_CTRL_RS_CTX_ENABLE);
+    }
+    ctl
 }
 
 /// The descriptor that submits a context: its image at global GTT address
@@ -514,6 +548,15 @@ mod tests {
         assert_eq!(d >> 37, 1);
         let skl = platform(0x1916).unwrap();
         assert_eq!(descriptor(&skl, 0x1000, 5) >> 32, 5);
+    }
+
+    #[test]
+    fn ppgtt() {
+        assert_eq!(ppgtt_indices(0x10000), [0, 0, 0, 16]);
+        assert_eq!(ppgtt_indices(0x0000_8040_2010_3000), [256, 256, 256, 259]);
+        assert_eq!(ppgtt_entry(0x5000), 0x5003);
+        assert_eq!(batch_start(0x10000), [0x1880_0101, 0x10000, 0]);
+        assert_eq!(store_dword_ppgtt(0x2_0000_0040, 9), [0x1000_0002, 0x40, 2, 9]);
     }
 
     #[test]

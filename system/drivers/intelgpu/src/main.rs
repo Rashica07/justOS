@@ -149,6 +149,9 @@ unsafe extern "C" fn worker(ctx: *mut c_void) {
 
 /// The global GTT addresses the driver uses: the top 4 MiB.
 const OWN_GGTT: u64 = 4 << 20;
+/// Addresses in the test context's own page tables.
+const BATCH: u64 = 0x1_0000;
+const TARGET: u64 = 0x2_0000;
 
 impl Gpu {
     fn bring_up(&self) -> Result<(), String> {
@@ -359,9 +362,22 @@ impl Hw {
         let hwsp = self.map(&mut next, 1)?;
         let ring = self.map(&mut next, 4)?;
         let ctx = self.map(&mut next, intel_gt::LRC_PAGES)?;
-        let pml4 = Dma::new(4096).ok_or("stage 6 failed: out of memory")?;
-        pml4.as_mut_slice().fill(0);
-        flush(pml4.as_ptr(), 4096);
+        // The context's own page tables: a batch buffer at BATCH and the
+        // page it writes to at TARGET.
+        let page = || -> Result<Dma, String> {
+            let d = Dma::new(4096).ok_or("stage 6 failed: out of memory")?;
+            d.as_mut_slice().fill(0);
+            Ok(d)
+        };
+        let (pml4, pdp, pd, pt, batch, target) = (page()?, page()?, page()?, page()?, page()?, page()?);
+        pml4.write::<u64>(0, intel_gt::ppgtt_entry(pdp.phys()));
+        pdp.write::<u64>(0, intel_gt::ppgtt_entry(pd.phys()));
+        pd.write::<u64>(0, intel_gt::ppgtt_entry(pt.phys()));
+        pt.write::<u64>(intel_gt::ppgtt_indices(BATCH)[3] * 8, intel_gt::ppgtt_entry(batch.phys()));
+        pt.write::<u64>(intel_gt::ppgtt_indices(TARGET)[3] * 8, intel_gt::ppgtt_entry(target.phys()));
+        for d in [&pml4, &pdp, &pd, &pt, &target] {
+            flush(d.as_ptr(), 4096);
+        }
         // The GPU sees the new entries only after a flush.
         let _ = self.pte(next / 4096 - 1);
         self.mmio.write32(reg::GFX_FLSH_CNTL, 1);
@@ -406,17 +422,7 @@ impl Hw {
         m.write32(self.rcs(reg::RING_MI_MODE), intel_gt::masked_disable(reg::STOP_RING));
         let desc = intel_gt::descriptor(&self.plat, ctx.ggtt, 1);
         let start = justdrv::time_ms();
-        if self.plat.graphics >= 11 {
-            m.write32(self.rcs(reg::RING_EXECLIST_SQ_LO), desc as u32);
-            m.write32(self.rcs(reg::RING_EXECLIST_SQ_HI), (desc >> 32) as u32);
-            m.write32(self.rcs(reg::RING_EXECLIST_CONTROL), 1);
-        } else {
-            // Two elements, the second first; the second is empty.
-            m.write32(self.rcs(reg::RING_ELSP), 0);
-            m.write32(self.rcs(reg::RING_ELSP), 0);
-            m.write32(self.rcs(reg::RING_ELSP), (desc >> 32) as u32);
-            m.write32(self.rcs(reg::RING_ELSP), desc as u32);
-        }
+        self.submit(desc);
         justdrv::info!("intelgpu stage 7: context {desc:#018x} submitted");
 
         // Stage 8: the engine wrote the values.
@@ -438,10 +444,73 @@ impl Hw {
             self.reset_render()?;
             return Err(String::from("stage 8 failed: the commands did not run"));
         }
-        justdrv::info!("intelgpu: the GPU works");
+        justdrv::info!("intelgpu: the GPU runs commands");
+
+        // Stage 9: the same context again, now loading the state the engine
+        // saved, with a batch buffer in its own page tables.
+        let at = cmds.len();
+        cmds.extend_from_slice(&intel_gt::store_dword(hwsp.ggtt + 0x10C, MAGIC + 2));
+        cmds.extend_from_slice(&intel_gt::batch_start(BATCH));
+        cmds.extend_from_slice(&intel_gt::store_dword(hwsp.ggtt + 0x110, MAGIC + 4));
+        while cmds.len() % 2 != 0 {
+            cmds.push(intel_gt::MI_NOOP);
+        }
+        for (i, &c) in cmds.iter().enumerate().skip(at) {
+            ring.write32(i, c);
+        }
+        ring.flush();
+        let mut b: alloc::vec::Vec<u32> = alloc::vec::Vec::new();
+        b.extend_from_slice(&intel_gt::store_dword_ppgtt(TARGET, MAGIC + 3));
+        b.push(intel_gt::MI_BATCH_BUFFER_END);
+        b.push(intel_gt::MI_NOOP);
+        for (i, &c) in b.iter().enumerate() {
+            batch.write::<u32>(i * 4, c);
+        }
+        flush(batch.as_ptr(), 4096);
+        // Wait until the engine has saved the context, then change it.
+        justdrv::sleep_ms(20);
+        ctx.flush();
+        let st = intel_gt::LRC_STATE_PAGE * 1024;
+        let saved_head = ctx.read32(st + intel_gt::ctx::RING_HEAD);
+        ctx.write32(st + intel_gt::ctx::CONTEXT_CONTROL, intel_gt::context_control_restore(&self.plat));
+        ctx.write32(st + intel_gt::ctx::RING_TAIL, cmds.len() as u32 * 4);
+        ctx.flush();
+        let start = justdrv::time_ms();
+        self.submit(desc);
+        let done = justdrv::wait_until(1000, || hwsp.read32(0x44) == MAGIC + 4);
+        flush(target.as_ptr(), 64);
+        justdrv::info!(
+            "intelgpu stage 9: {} in {} ms; saved head {saved_head:#x}; values {:#x}, batch wrote {:#x}; head {:#x}, status {:#010x}",
+            if done { "the restored context ran its batch buffer" } else { "no answer" },
+            justdrv::time_ms() - start,
+            hwsp.read32(0x43),
+            target.read::<u32>(0),
+            m.read32(self.rcs(reg::RING_HEAD)),
+            m.read32(self.rcs(reg::RING_EXECLIST_STATUS_LO))
+        );
+        if !done {
+            self.reset_render()?;
+            return Err(String::from("stage 9 failed: the second submission did not finish"));
+        }
+        justdrv::info!("intelgpu: the GPU works (execlists, saved contexts, per-process page tables)");
         // The buffers stay mapped: the engine keeps the status page.
-        core::mem::forget((hwsp, ring, ctx, pml4));
+        core::mem::forget((hwsp, ring, ctx, pml4, pdp, pd, pt, batch, target));
         Ok(())
+    }
+
+    fn submit(&self, desc: u64) {
+        let m = &self.mmio;
+        if self.plat.graphics >= 11 {
+            m.write32(self.rcs(reg::RING_EXECLIST_SQ_LO), desc as u32);
+            m.write32(self.rcs(reg::RING_EXECLIST_SQ_HI), (desc >> 32) as u32);
+            m.write32(self.rcs(reg::RING_EXECLIST_CONTROL), 1);
+        } else {
+            // Two elements, the second first; the second is empty.
+            m.write32(self.rcs(reg::RING_ELSP), 0);
+            m.write32(self.rcs(reg::RING_ELSP), 0);
+            m.write32(self.rcs(reg::RING_ELSP), (desc >> 32) as u32);
+            m.write32(self.rcs(reg::RING_ELSP), desc as u32);
+        }
     }
 
     /// The engine's state, for the journal, when something went wrong.
