@@ -635,8 +635,19 @@ vuole `D3D_ALWAYS_SOFTWARE=1`. Risultati (`scripts/gui/gpu.steps`,
 «Virtio-GPU Venus» e il triangolo di d3dtest esce giusto con Direct3D 9, 11
 e 12; eglinfo dice «zink Vulkan 1.4 (Virtio-GPU Venus)» con OpenGL 4.6;
 es2gears fa 60 fotogrammi al secondo con la sincronia e circa 600 senza.
-Manca: i driver per le schede vere (Intel, AMD, NVIDIA) fuori da una
-macchina virtuale, e i buffer dma-buf senza copie.
+
+**Grafica Intel integrata (i915).** `linux/i915.rs` mostra una GPU Intel ai
+programmi come `/dev/dri/renderD129`, con gli ioctl del driver i915 di Linux
+che usano iris (OpenGL) e anv (Vulkan) di Mesa: oggetti GEM nella memoria
+del computer, VM con indirizzi scelti dal programma (softpin), EXECBUFFER2,
+sync object binari e a linea temporale, sync file, query della topologia.
+Il lavoro lo fa il driver `intelgpu` (vedi `docs/driver.md`). Per le prove
+senza scheda, `gpu intel-prova` nella shell registra una Tiger Lake finta che
+dà ogni batch per finito senza eseguirlo:
+`scripts/gui/intel1.steps` la prova con vulkaninfo ed eglinfo.
+
+Manca: i driver per AMD e NVIDIA, la prova di `intelgpu` su un computer vero,
+e i buffer dma-buf senza copie.
 
 `make test-win3d` (a mano, non nelle 14 suite: vuole l'immagine con Wine
 e ci mette circa 8 minuti) avvia `scripts/compat/d3dtest.c`, un programma

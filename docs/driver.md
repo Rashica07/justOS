@@ -663,7 +663,7 @@ della scheda non funzionano.
 | `vmsvga` | VMware SVGA II: VMware, VirtualBox VMSVGA | provato in QEMU |
 | `virtiogpu` | virtio GPU (2D), fino a 16 monitor | provato |
 | `cirrus` | Cirrus Logic GD5446 (QEMU `-vga cirrus`), 640x480 e 800x600 | provato in QEMU |
-| `intelgpu` | grafica integrata Intel, da Skylake (Gen9) a Raptor Lake (Xe-LP); Meteor, Arrow e Lunar Lake riconosciute | tiene lo schermo del firmware col nome vero della scheda, legge il chip (GTT globale, memoria rubata, unità dai fusibili, frequenze, cosa mostra il display) e fa eseguire comandi al motore di rendering (ring, contesto logico, execlists). Ogni passo scrive `intelgpu stage N` nel registro. Non provato su hardware |
+| `intelgpu` | grafica integrata Intel, da Skylake (Gen9) a Raptor Lake (Xe-LP); Meteor, Arrow e Lunar Lake riconosciute | tiene lo schermo del firmware col nome vero della scheda, legge il chip (GTT globale, memoria rubata, unità dai fusibili, frequenze, cosa mostra il display) fa eseguire comandi al motore di rendering (ring, contesto logico, execlists) e lo offre ai programmi come `/dev/dri/renderD129` (interfaccia i915, per iris e anv di Mesa): uno spazio di indirizzi con tabelle a 4 livelli e un contesto per ogni VM, i batch dal thread del driver, reset del motore se un batch si blocca. Ogni passo scrive `intelgpu stage N` nel registro. Non provato su hardware |
 | `fbgeneric` | qualunque altra scheda (Intel, AMD, NVIDIA, Hyper-V, ATI di QEMU…): usa il framebuffer del firmware (GOP o VESA) | provato in QEMU (`ati-vga`) |
 
 `fbgeneric` non cambia risoluzione: tiene il modo scelto dal firmware. Il
@@ -684,8 +684,8 @@ hardware.
 
 Mancano ancora i driver per: l'accelerazione e il cambio di risoluzione
 delle schede video vere (AMD e NVIDIA hanno lo schermo tramite `fbgeneric`;
-le Intel integrate hanno `intelgpu`, che per ora fa girare solo i comandi
-di prova), lettori di schede Realtek e Genesys su PCIe.
+le Intel integrate hanno `intelgpu`, che passa i batch di Mesa al motore
+di rendering ma non è ancora provato su hardware), lettori di schede Realtek e Genesys su PCIe.
 
 ### Provare un driver sul computer vero
 
@@ -695,7 +695,9 @@ si avvia justOS dalla chiavetta, si inserisce una seconda chiavetta (FAT32) e
 nel Terminale si scrive `log save`: il registro finisce in
 `justos-log.txt` sulla chiavetta. Le righe che contano iniziano col nome del
 driver (`intelgpu stage 8: the render engine ran the commands` vuol dire che
-la GPU esegue i comandi di justOS).
+la GPU esegue i comandi di justOS, `intelgpu stage 10` che la offre ai
+programmi). Per provare la GPU Intel con Mesa, prima di `log save`:
+`cd sys:/usr/bin` e `./vulkaninfo --summary` (deve dire «Intel(R) ... Graphics»).
 
 ### Il pacchetto
 
