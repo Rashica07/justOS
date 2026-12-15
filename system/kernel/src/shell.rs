@@ -96,6 +96,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("date", "", "data e ora"),
     ("tz", "[list | set <zona> | sync | test]", "il fuso orario e l'ora dalla rete"),
     ("uptime", "", "da quanto tempo il computer è acceso"),
+    ("gpu", "[intel-prova]", "le schede grafiche; intel-prova: una GPU Intel finta che non disegna, per provare i driver di Mesa"),
     ("log", "[righe | save]", "il giornale di sistema; save lo scrive sulle chiavette USB"),
     ("verbose", "[on|off]", "mostra sullo schermo i messaggi di debug"),
     ("strace", "[on|off] [failed] [n,n…] [t<tid>]", "scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread"),
@@ -1208,6 +1209,24 @@ impl Shell {
                 let s = time::uptime_ms() / 1000;
                 println!("up {}h {:02}m {:02}s", s / 3600, s / 60 % 60, s % 60);
             }
+            "gpu" => match rest.first().copied() {
+                Some("intel-prova") => {
+                    if crate::linux::i915::register_test_device() {
+                        println!("/dev/dri/renderD129: Intel Tiger Lake (8086:9a49), finta: non disegna");
+                    } else {
+                        println!("c'è già una GPU Intel");
+                    }
+                }
+                None => {
+                    if let Some(g) = crate::dev::gpu::get() {
+                        println!("/dev/dri/renderD128: virtio-gpu {:04x}:{:04x}", g.info.vendor, g.info.device);
+                    }
+                    if let Some(d) = crate::linux::i915::device() {
+                        println!("/dev/dri/renderD129: Intel {:04x}", d.info.device);
+                    }
+                }
+                _ => println!("usage: gpu [intel-prova]"),
+            },
             "log" | "journal" if rest.first() == Some(&"save") => {
                 let j = crate::console::journal();
                 let mut saved = 0;

@@ -25,6 +25,7 @@
 mod ashmem;
 mod binder;
 mod drm;
+pub mod i915;
 pub mod calls;
 pub mod fd;
 mod inotify;
@@ -107,6 +108,7 @@ pub mod err {
     pub const ECONNRESET: i64 = 104;
     pub const EISCONN: i64 = 106;
     pub const ENOTCONN: i64 = 107;
+    pub const ETIME: i64 = 62;
     pub const ETIMEDOUT: i64 = 110;
     pub const ECONNREFUSED: i64 = 111;
     pub const EALREADY: i64 = 114;

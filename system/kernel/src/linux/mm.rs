@@ -614,6 +614,12 @@ pub fn sys_mmap(addr: u64, len: u64, prot: u32, flags: u32, fd: i32, off: u64) -
                     Err(e) => e,
                 };
             }
+            super::fd::Kind::I915(f) => {
+                return match super::i915::mmap_target(f, off, len) {
+                    Ok((bo, inner)) => map(addr, len, prot, flags, Backing::Device(bo), inner),
+                    Err(e) => e,
+                };
+            }
             super::fd::Kind::DmaBuf(bo) => {
                 return match super::drm::mmap_dmabuf(bo, off, len) {
                     Ok(inner) => map(addr, len, prot, flags, Backing::Device(bo.clone()), inner),

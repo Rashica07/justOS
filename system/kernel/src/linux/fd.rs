@@ -80,6 +80,8 @@ pub enum Kind {
     Wayland(Arc<super::wayland::Bridge>),
     /// /dev/dri/renderD128: a DRM file of the GPU.
     Drm(Arc<super::drm::Drm>),
+    /// /dev/dri/renderD129: a DRM file of an Intel GPU (i915).
+    I915(Arc<super::i915::I915>),
     /// A GPU buffer passed between processes (PRIME).
     DmaBuf(Arc<super::drm::Bo>),
     /// A GPU fence (sync_file): readable once the work is done.
@@ -376,8 +378,7 @@ fn virtual_stat(text: &str, follow: bool) -> Option<Result<StatInfo, i64>> {
         // Without opening it (an open is a binder process).
         return Some(Ok(StatInfo { mode: 0o020666, size: 0, time: now, ino: 2 + BINDER_RDEV + ctx as u64, rdev: BINDER_RDEV + ctx as u64 }));
     }
-    if super::drm::is_node(text) {
-        let rdev = super::drm::RDEV;
+    if let Some(rdev) = super::drm::node_rdev(text) {
         return Some(Ok(StatInfo { mode: 0o020666, size: 0, time: now, ino: 2 + rdev, rdev }));
     }
     if let Some(link) = super::drm::link(text) {
@@ -915,7 +916,7 @@ pub fn read_desc(d: &Desc, buf: &mut [u8]) -> i64 {
         // Binder is read and written through its ioctl.
         Kind::Binder(_) => -err::EINVAL,
         // No DRM events are sent; buffers and fences are not read.
-        Kind::Drm(_) => -err::EAGAIN,
+        Kind::Drm(_) | Kind::I915(_) => -err::EAGAIN,
         Kind::DmaBuf(_) | Kind::Fence(_) => -err::EINVAL,
         Kind::Ashmem(a) => a.read(buf),
         Kind::Timer(t) => t.read(d, buf),
@@ -1213,6 +1214,7 @@ pub fn stat_of_desc(d: &Desc) -> Result<StatInfo, i64> {
         Kind::Ashmem(_) => device(0o020666, super::ashmem::RDEV),
         Kind::Wayland(_) => device(0o020600, 0x0a3f),
         Kind::Drm(_) => device(0o020666, super::drm::RDEV),
+        Kind::I915(_) => device(0o020666, super::i915::RDEV),
         Kind::DmaBuf(b) => Ok(StatInfo { mode: 0o100600, size: b.size(), time: crate::time::unix_now(), ino: Arc::as_ptr(b) as u64 >> 4, rdev: 0 }),
         Kind::Fence(_) => simple(0o100600),
     }
@@ -1616,6 +1618,7 @@ pub fn sys_readlinkat(dirfd: i32, path_ptr: u64, buf: u64, cap: u64) -> i64 {
                 Kind::Memfd { shm, .. } => shm.name.clone(),
                 Kind::Ashmem(_) => String::from("/dev/ashmem"),
                 Kind::Drm(_) => String::from(super::drm::NODE),
+                Kind::I915(_) => String::from(super::i915::NODE),
                 Kind::DmaBuf(_) => String::from("/dmabuf:"),
                 Kind::Fence(_) => String::from("anon_inode:sync_file"),
                 _ => String::from("anon_inode:[justos]"),
@@ -1766,6 +1769,8 @@ pub fn sys_ioctl(fd: i32, req: u64, arg: u64) -> i64 {
             Kind::Ashmem(a) => super::ashmem::ioctl(a, req, arg),
             Kind::Wayland(b) => super::wayland::ioctl(b, req, arg),
             Kind::Drm(f) => super::drm::ioctl(f, req, arg),
+            Kind::I915(f) => super::i915::ioctl(f, req, arg),
+            Kind::DmaBuf(_) => super::drm::dmabuf_ioctl(req, arg),
             _ => -err::ENOTTY,
         },
     }
@@ -1848,7 +1853,7 @@ pub fn kind_name(d: &Desc) -> &'static str {
         Kind::Ashmem(_) => "ashmem",
         Kind::Timer(_) => "timerfd",
         Kind::Signal(_) => "signalfd",
-        Kind::Drm(_) => "drm",
+        Kind::Drm(_) | Kind::I915(_) => "drm",
         Kind::DmaBuf(_) => "dmabuf",
         Kind::Fence(_) => "sync_file",
     }
