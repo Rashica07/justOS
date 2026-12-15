@@ -18,5 +18,12 @@ wait 60
 serial ./sh -c "MESA_LOADER_DRIVER_OVERRIDE=iris EGL_PLATFORM=surfaceless ./eglinfo -B -p surfaceless 2>&1 | head -n 40"
 wait 40
 shot intel-eglinfo
+# Drawing on it: nothing is drawn (the device runs nothing), but the
+# programs must create their buffers, submit and present without errors.
+serial ./sh -c "VK_DRIVER_FILES=/usr/share/vulkan/icd.d/intel_icd.json MESA_VK_WSI_DEBUG=sw ./vkcube --wsi wayland --c 300 2>&1 | tail -n 15"
+wait 40
+shot intel-vkcube
+serial ./sh -c "MESA_LOADER_DRIVER_OVERRIDE=iris timeout 15 ./es2gears_wayland 2>&1 | tail -n 15"
+wait 30
 serial shutdown
 wait 20

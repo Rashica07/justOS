@@ -832,15 +832,9 @@ fn set_ctx_param(st: &mut State, ctx: &mut Ctx, param: u64, value: u64) -> i64 {
 fn context_create(f: &I915, a: &mut Arg) -> i64 {
     const USE_EXTENSIONS: u32 = 1;
     let (flags, mut ext) = (a.u32(4), a.u64(8));
-    let vm = match f.dev.backend.vm_create() {
-        Ok(v) => v,
-        Err(e) => return e,
-    };
     let mut st = f.st.lock();
-    let vm_id = st.next_vm;
-    st.next_vm += 1;
-    st.vms.insert(vm_id, vm);
-    let mut ctx = Ctx { vm: vm_id };
+    // Its own address space, unless an extension names one.
+    let mut ctx = Ctx { vm: 0 };
     if flags & USE_EXTENSIONS != 0 {
         let mut n = 0;
         while ext != 0 {
@@ -850,19 +844,28 @@ fn context_create(f: &I915, a: &mut Arg) -> i64 {
             }
             // {next, name, flags, rsvd[4]}, then the setparam's
             // drm_i915_gem_context_param {ctx_id, size, param, value}.
-            let b = match copy_in(ext, 48) {
+            let b = match copy_in(ext, 56) {
                 Ok(b) => b,
                 Err(e) => return e,
             };
             if read32(&b, 8) != 0 {
                 return -err::EINVAL;
             }
-            let r = set_ctx_param(&mut st, &mut ctx, read64(&b, 32), read64(&b, 40));
+            let r = set_ctx_param(&mut st, &mut ctx, read64(&b, 40), read64(&b, 48));
             if r < 0 {
                 return r;
             }
             ext = read64(&b, 0);
         }
+    }
+    if ctx.vm == 0 {
+        let vm = match f.dev.backend.vm_create() {
+            Ok(v) => v,
+            Err(e) => return e,
+        };
+        ctx.vm = st.next_vm;
+        st.next_vm += 1;
+        st.vms.insert(ctx.vm, vm);
     }
     let id = st.next_ctx;
     st.next_ctx += 1;
