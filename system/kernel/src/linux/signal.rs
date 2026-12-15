@@ -316,6 +316,12 @@ pub fn describe(pid: u32) -> Option<alloc::vec::Vec<alloc::string::String>> {
     })
 }
 
+/// Sends `sig` with its siginfo (the first 32 bytes), from the kernel
+/// itself (a timer). False if there is no such process.
+pub(super) fn send_info(pid: u32, tid: Option<Tid>, sig: u32, info: [u8; 32]) -> bool {
+    send(pid, tid, sig, info)
+}
+
 /// Sends `sig` to process `pid`, or to one of its threads. False if there
 /// is no such process.
 fn send(pid: u32, tid: Option<Tid>, sig: u32, info: [u8; 32]) -> bool {
@@ -1091,7 +1097,7 @@ pub fn sys_tgkill(tgid: i64, ltid: i64, sig: u64) -> i64 {
 }
 
 /// A Linux thread id's process and kernel thread (see `thread::linux_tid`).
-fn thread_of(ltid: u32) -> Option<(u32, Tid)> {
+pub(super) fn thread_of(ltid: u32) -> Option<(u32, Tid)> {
     if ltid > 100_000 {
         let t = ltid - 100_000;
         Some((task::pid_of(t)?, t))

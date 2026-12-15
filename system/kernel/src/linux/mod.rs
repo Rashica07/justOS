@@ -28,6 +28,7 @@ mod drm;
 pub mod calls;
 pub mod fd;
 mod inotify;
+mod itimer;
 pub mod mm;
 mod netlink;
 pub mod ns;
@@ -1182,9 +1183,14 @@ fn dispatch(n: u64, a: [u64; 6]) -> i64 {
         32 => fd::sys_dup(fd0),
         33 => fd::sys_dup3(fd0, a[1] as i32, u32::MAX),
         35 => sys_nanosleep(a[0]),
-        // alarm: no timer signal is delivered; Wine's server only sets one
-        // as a watchdog around wait4, which never blocks on a ptrace stop.
-        37 => 0,
+        36 => itimer::sys_getitimer(a[0], a[1]),
+        37 => itimer::sys_alarm(a[0] as u32 as u64),
+        38 => itimer::sys_setitimer(a[0], a[1], a[2]),
+        222 => itimer::sys_timer_create(a[0], a[1], a[2]),
+        223 => itimer::sys_timer_settime(a[0] as u32 as u64, a[1], a[2], a[3]),
+        224 => itimer::sys_timer_gettime(a[0] as u32 as u64, a[1]),
+        225 => itimer::sys_timer_getoverrun(a[0] as u32 as u64),
+        226 => itimer::sys_timer_delete(a[0] as u32 as u64),
         39 => ns::local(task::current_pid()) as i64,
         41 => sock::sys_socket(a[0], a[1], a[2]),
         42 => sock::sys_connect(fd0, a[1], a[2]),
