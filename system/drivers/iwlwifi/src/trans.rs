@@ -28,6 +28,7 @@ const FH_INT_STATUS: usize = 0x010;
 const RESET: usize = 0x020;
 const GP_CNTRL: usize = 0x024;
 pub const HW_REV: usize = 0x028;
+const FUNC_SCRATCH: usize = 0x02C;
 const GIO_REG: usize = 0x03C;
 const CTXT_INFO_BA: usize = 0x040;
 const UCODE_DRV_GP1_CLR: usize = 0x05C;
@@ -52,6 +53,8 @@ const PRPH_RADDR: usize = 0x448;
 const PRPH_WDAT: usize = 0x44C;
 const PRPH_RDAT: usize = 0x450;
 const TARG_WRPTR: usize = 0x460;
+/// The receive queue's write pointer through TARG_WRPTR (Bz).
+const TARG_WRPTR_RX_Q0: u32 = 512 << 16;
 // The receive queue 0's free-buffer write index.
 const RFH_Q0_FRBDCB_WIDX_TRG: usize = 0x1C80;
 // MSI-X.
@@ -72,6 +75,13 @@ const MAC_CLOCK_READY: u32 = 1 << 0;
 const INIT_DONE: u32 = 1 << 2;
 const MAC_ACCESS_REQ: u32 = 1 << 3;
 const GOING_TO_SLEEP: u32 = 1 << 4;
+// GP_CNTRL on the Bz family.
+const BZ_MAC_INIT: u32 = 1 << 6;
+const BZ_ROM_START: u32 = 1 << 7;
+const BZ_MAC_STATUS: u32 = 1 << 20;
+const BZ_MAC_ACCESS_REQ: u32 = 1 << 21;
+const BZ_SW_RESET: u32 = 1 << 31;
+const FUNC_SCRATCH_INIT: u32 = 0x0101_0101;
 const HW_RF_KILL_SW: u32 = 1 << 27;
 // Others
 const SW_RESET: u32 = 1 << 7;
@@ -102,6 +112,8 @@ pub const HW_ALIVE: u32 = 1 << 0;
 const HW_IML: u32 = 1 << 1;
 pub const HW_TOP_FATAL: u32 = 1 << 3;
 pub const HW_SW_ERR: u32 = 1 << 25;
+/// The firmware's error cause moved on the Bz family.
+pub const HW_SW_ERR_BZ: u32 = 1 << 5;
 pub const HW_HW_ERR: u32 = 1 << 29;
 /// Vector 0, not cleared by the read (the handler writes the causes back).
 const IVAR_VECTOR0: u8 = 0x80;
@@ -138,12 +150,15 @@ pub struct Fail(pub &'static str, pub u32);
 #[derive(Clone, Copy)]
 pub struct Csr {
     r: Mmio,
+    /// AX210 or later: the gen3 context information, UMAC registers moved.
     ax210: bool,
+    /// Bz (BE200): other GP_CNTRL bits, ROM start, receive kick.
+    bz: bool,
 }
 
 impl Csr {
-    pub fn new(r: Mmio, ax210: bool) -> Csr {
-        Csr { r, ax210 }
+    pub fn new(r: Mmio, family: Family) -> Csr {
+        Csr { r, ax210: family != Family::Gen2, bz: family == Family::Bz }
     }
     pub fn r32(&self, off: usize) -> u32 {
         self.r.read32(off)
@@ -183,11 +198,15 @@ impl Csr {
     }
     /// Wakes the card's MAC for an access to its inside.
     pub fn grab(&self) -> bool {
+        if self.bz {
+            self.set(GP_CNTRL, BZ_MAC_ACCESS_REQ);
+            return self.poll(GP_CNTRL, BZ_MAC_STATUS, BZ_MAC_STATUS, 15);
+        }
         self.set(GP_CNTRL, MAC_ACCESS_REQ);
         self.poll(GP_CNTRL, MAC_CLOCK_READY | GOING_TO_SLEEP, MAC_CLOCK_READY, 15)
     }
     pub fn release(&self) {
-        self.clear(GP_CNTRL, MAC_ACCESS_REQ)
+        self.clear(GP_CNTRL, if self.bz { BZ_MAC_ACCESS_REQ } else { MAC_ACCESS_REQ })
     }
     fn prph_read(&self, addr: u32) -> Result<u32, Fail> {
         if !self.grab() {
@@ -251,16 +270,27 @@ impl Csr {
     pub fn finish_nic_init(&self) -> Result<(), Fail> {
         // Lets a reset of the TOP state machine end first (BISR).
         justdrv::sleep_ms(2);
-        self.set(GP_CNTRL, INIT_DONE);
-        if !self.poll(GP_CNTRL, MAC_CLOCK_READY, MAC_CLOCK_READY, 25) {
-            return Err(Fail("MAC_CLOCK_READY (GP_CNTRL)", self.r32(GP_CNTRL)));
+        let ready = if self.bz {
+            self.set(GP_CNTRL, BZ_MAC_ACCESS_REQ | BZ_MAC_INIT);
+            BZ_MAC_STATUS
+        } else {
+            self.set(GP_CNTRL, INIT_DONE);
+            MAC_CLOCK_READY
+        };
+        if !self.poll(GP_CNTRL, ready, ready, 25) {
+            return Err(Fail("MAC clock ready (GP_CNTRL)", self.r32(GP_CNTRL)));
         }
         Ok(())
     }
 
     fn sw_reset(&self) {
-        self.set(RESET, SW_RESET);
-        justdrv::sleep_ms(6);
+        if self.bz {
+            self.set(GP_CNTRL, BZ_SW_RESET);
+            justdrv::sleep_ms(10);
+        } else {
+            self.set(RESET, SW_RESET);
+            justdrv::sleep_ms(6);
+        }
     }
 
     /// The power-management set-up (apm_init of the 22000 and later).
@@ -296,10 +326,23 @@ impl Csr {
         }
         self.prph_write(self.umac(UREG_CHICK), CHICK_MSIX_ENABLE)?;
         self.r.write8(MSIX_RX_IVAR, IVAR_VECTOR0);
-        for &(_, at) in MSIX_FH.iter().chain(MSIX_HW.iter()) {
+        for &(_, at) in MSIX_FH.iter().chain(self.msix_hw().iter()) {
             self.r.write8(MSIX_IVAR + at, IVAR_VECTOR0);
         }
         Ok(())
+    }
+
+    /// The hardware causes handled with MSI-X: the firmware error is bit
+    /// 25 before the Bz family, bit 5 from it on.
+    fn msix_hw(&self) -> [(u32, usize); 12] {
+        let mut l = MSIX_HW;
+        if self.bz {
+            l[7] = (5, 21);
+        }
+        l
+    }
+    fn msix_hw_mask(&self) -> u32 {
+        self.msix_hw().iter().fold(0u32, |m, &(b, _)| m | 1 << b)
     }
 
     /// The MAC address the factory wrote: the OEM's strap if valid, else
@@ -360,7 +403,7 @@ impl Irq {
     pub fn enable_interrupts(&self) {
         if self.msix {
             let fh = MSIX_FH.iter().fold(1u32, |m, &(b, _)| m | 1 << b);
-            let hw = MSIX_HW.iter().fold(0u32, |m, &(b, _)| m | 1 << b);
+            let hw = self.csr.msix_hw_mask();
             self.csr.w32(MSIX_FH_MASK, !fh);
             self.csr.w32(MSIX_HW_MASK, !hw);
         } else {
@@ -397,7 +440,8 @@ impl Irq {
 
     /// Whether the causes `irq_ack` returned say the firmware failed.
     pub fn fatal(&self, causes: u32) -> bool {
-        if self.msix { causes & (HW_SW_ERR | HW_HW_ERR | HW_TOP_FATAL) != 0 } else { causes & (INT_SW_ERR | INT_HW_ERR) != 0 }
+        let sw = if self.csr.bz { HW_SW_ERR_BZ } else { HW_SW_ERR };
+        if self.msix { causes & (sw | HW_HW_ERR | HW_TOP_FATAL) != 0 } else { causes & (INT_SW_ERR | INT_HW_ERR) != 0 }
     }
 
     /// After the worker handled the causes.
@@ -449,9 +493,11 @@ pub struct TxQueue {
 }
 
 impl TxQueue {
-    fn new(size: u32, wrap: u32) -> Option<TxQueue> {
+    /// `bc_len`: the byte-count table's size (the Bz family reads 4096
+    /// entries, the earlier ones 1024).
+    fn new(size: u32, wrap: u32, bc_len: usize) -> Option<TxQueue> {
         let tfds = Dma::new(size as usize * tx::TFD_LEN)?;
-        let bc = Dma::new(4096)?;
+        let bc = Dma::new(bc_len)?;
         let mut bufs = Vec::with_capacity(size as usize);
         for _ in 0..size {
             bufs.push(Dma::new(4096)?);
@@ -504,16 +550,18 @@ fn dma_from(bytes: &[u8]) -> Result<Dma, Fail> {
 
 impl Trans {
     pub fn new(csr: Csr, family: Family, cfg: TransCfg, msix: bool, hw_rev: u32, rf_id: u32) -> Result<Trans, Fail> {
-        let ax = family == Family::Ax210;
+        let ax = family != Family::Gen2;
+        let bz = family == Family::Bz;
+        let bc_len = if bz { 8192 } else { 4096 };
         let nomem = Fail("DMA memory for the rings", 0);
         let free = Dma::new(RX_COUNT * if ax { 16 } else { 8 }).ok_or(Fail("DMA memory for the rings", 1))?;
-        let used = Dma::new(RX_COUNT * if ax { 32 } else { 4 }).ok_or(Fail("DMA memory for the rings", 2))?;
+        let used = Dma::new(RX_COUNT * if ax && !bz { 32 } else { 4 }).ok_or(Fail("DMA memory for the rings", 2))?;
         let status = Dma::new(4096).ok_or(Fail("DMA memory for the rings", 3))?;
         let mut bufs = Vec::with_capacity(RX_COUNT - 1);
         for _ in 0..RX_COUNT - 1 {
             bufs.push(Dma::new(rx::RB_SIZE).ok_or(Fail("DMA memory for the receive buffers", bufs.len() as u32))?);
         }
-        let cmd = if ax { TxQueue::new(128, 65536) } else { TxQueue::new(32, 256) }.ok_or(nomem)?;
+        let cmd = if ax { TxQueue::new(128, 65536, bc_len) } else { TxQueue::new(32, 256, bc_len) }.ok_or(nomem)?;
         Ok(Trans {
             csr,
             family,
@@ -531,8 +579,12 @@ impl Trans {
         })
     }
 
+    /// AX210 or later (the gen3 layouts, which the Bz family keeps).
     pub fn ax210(&self) -> bool {
-        self.family == Family::Ax210
+        self.family != Family::Gen2
+    }
+    pub fn bz(&self) -> bool {
+        self.family == Family::Bz
     }
 
     /// Puts receive buffer `vid` (1-based) into the free ring's next slot.
@@ -550,7 +602,12 @@ impl Trans {
 
     /// Tells the card how far the free ring is filled (in eights).
     fn rx_kick(&self) {
-        self.csr.w32(RFH_Q0_FRBDCB_WIDX_TRG, (self.rx.write & !7) as u32);
+        let w = (self.rx.write & !7) as u32;
+        if self.bz() {
+            self.csr.w32(TARG_WRPTR, w | TARG_WRPTR_RX_Q0);
+        } else {
+            self.csr.w32(RFH_Q0_FRBDCB_WIDX_TRG, w);
+        }
     }
 
     fn rx_reset(&mut self) {
@@ -592,6 +649,10 @@ impl Trans {
     }
 
     fn set_ltr(&self) -> Result<(), Fail> {
+        // The Bz family sets its LTR itself.
+        if self.bz() {
+            return Ok(());
+        }
         if !self.cfg.integrated {
             self.csr.w32(LTR_LONG_VAL_AD, LTR_VAL);
         } else if self.family == Family::Gen2 {
@@ -675,8 +736,13 @@ impl Trans {
             self.keep.push(info);
         }
         self.set_ltr()?;
-        csr.prph_write(csr.umac(UREG_CPU_INIT_RUN), 1)?;
-        if self.ax210() && self.msix {
+        if self.bz() {
+            csr.w32(FUNC_SCRATCH, FUNC_SCRATCH_INIT);
+            csr.set(GP_CNTRL, BZ_ROM_START);
+        } else {
+            csr.prph_write(csr.umac(UREG_CPU_INIT_RUN), 1)?;
+        }
+        if self.ax210() && !self.bz() && self.msix {
             // Keeps the card busy while the image loader runs (the boot
             // ROM does not set the LTR right on these).
             let start = justdrv::time_ms();
@@ -719,13 +785,18 @@ impl Trans {
     /// packets.
     pub fn rx_poll(&mut self) -> usize {
         let ax = self.ax210();
+        let bz = self.bz();
         let closed = self.rx.status.read::<u16>(0) as usize;
         let closed = if ax { closed } else { closed & 0xFFF } & (RX_COUNT - 1);
         let mut n = 0;
         let mut restocked = false;
         while self.rx.read != closed {
             let i = self.rx.read;
-            let vid = if ax { self.rx.used.read::<u16>(i * 32 + 4) as usize } else { (self.rx.used.read::<u32>(i * 4) & 0xFFF) as usize };
+            let vid = if bz {
+                self.rx.used.read::<u16>(i * 4) as usize
+            } else if ax {
+                self.rx.used.read::<u16>(i * 32 + 4) as usize
+            } else { (self.rx.used.read::<u32>(i * 4) & 0xFFF) as usize };
             self.rx.read = (i + 1) & (RX_COUNT - 1);
             if vid == 0 || vid >= RX_COUNT {
                 justdrv::warn!("receive: bad buffer id {vid} at {i}");
@@ -858,7 +929,7 @@ impl Trans {
 
     /// A data queue's memory, before the firmware is asked for it.
     pub fn alloc_queue(&self) -> Option<TxQueue> {
-        TxQueue::new(DATA_QUEUE_SIZE, if self.ax210() { 65536 } else { 256 })
+        TxQueue::new(DATA_QUEUE_SIZE, if self.ax210() { 65536 } else { 256 }, if self.bz() { 8192 } else { 4096 })
     }
 
     /// Puts a queue the firmware accepted (its number and write pointer)

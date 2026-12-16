@@ -1,6 +1,6 @@
-# iwlwifi: Intel Wi-Fi 6 e 6E
+# iwlwifi: Intel Wi-Fi 6, 6E e 7
 
-Il driver delle schede Wi-Fi Intel AX200, AX201, AX210 e AX211 (e delle
+Il driver delle schede Wi-Fi Intel AX200, AX201, AX210, AX211 e BE200 (e delle
 loro varianti integrate nel chipset, CNVi: Killer 1650/1675/1690 comprese).
 **Non è provato su hardware.** Tutti i passi sono scritti; ognuno scrive nel
 registro cosa ha fatto, così un avvio sulla scheda vera dice dove si ferma.
@@ -11,6 +11,15 @@ registro cosa ha fatto, così un avvio sulla scheda vera dice dove si ferma.
 | 22000 | AX201 (Qu, QuZ) | `02f0`, `06f0`, `34f0`, `3df0`, `4df0`, `43f0`, `a0f0` | `iwlwifi-Qu-b0/c0-hr-b0-77.ucode`, `iwlwifi-QuZ-a0-hr-b0-77.ucode` |
 | AX210 | AX210 (ty) | `2725` | `iwlwifi-ty-a0-gf-a0-89.ucode` + `.pnvm` |
 | AX210 | AX211 (so) | `7a70`, `7af0`, `51f0`, `51f1`, `54f0`, `7f70` | `iwlwifi-so-a0-gf-a0-89.ucode` + `.pnvm` |
+| Bz | BE200 (gl, Wi-Fi 7) | `272b` | `iwlwifi-gl-c0-fm-c0-92.ucode` + `.pnvm` |
+
+La famiglia Bz usa le stesse strutture dell'AX210 (contesto gen3, TFD,
+comandi MLD) ma altri bit di `GP_CNTRL` per svegliare e resettare la scheda,
+l'avvio della ROM da `GP_CNTRL` (non da `UREG_CPU_INIT_RUN`), il puntatore
+dell'anello di ricezione in `HBUS_TARG_WRPTR`, descrittori di completamento
+da 4 byte, una tabella dei byte di 4096 voci e l'errore del firmware sul bit
+5 delle cause MSI-X. Sulla BE200 il driver usa i canali a 2,4 e 5 GHz come
+le altre (niente 6 GHz né 320 MHz per ora).
 
 Il firmware non è dentro il driver: sta in `system/firmware/iwlwifi` (il
 kernel lo legge con `firmware`), e il driver sceglie il file dalla
@@ -23,7 +32,7 @@ I passi:
 3. sceglie e scompone il firmware: sezioni LMAC, UMAC e di paging, il
    caricatore IML (AX210), le capacità, le versioni dei comandi. Serve un
    firmware che parli l'API **MLD** (il 77 per la famiglia 22000, l'89 per
-   l'AX210): l'unica scritta;
+   l'AX210, il 92 per la BE200): l'unica scritta;
 4. accende e resetta la scheda (APM, persistenza, power gating delle
    integrate, interruzioni instradate);
 5. scrive le informazioni di contesto (gen2 per la 22000; per l'AX210 lo

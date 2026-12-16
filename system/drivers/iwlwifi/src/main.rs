@@ -100,7 +100,9 @@ fn probe(dev: &DeviceInfo) -> Status {
     pci.enable(false, true, true);
     let msix = pci.find_capability(PCI_CAP_MSIX, 0).is_some();
     let Some(r) = Mmio::map(bar.base, (bar.size as usize).min(0x10000)) else { return E_NOMEM };
-    let probe_csr = Csr::new(r, false);
+    // Until the firmware says the family, only the Bz/earlier split matters
+    // (the wake and reset bits); the device id tells it.
+    let probe_csr = Csr::new(r, if cfg.bz { Family::Bz } else { Family::Gen2 });
     let hw_rev = probe_csr.r32(trans::HW_REV);
     justdrv::info!("stage 1: BAR {n} at {:#x} ({} KiB), {}", bar.base, bar.size >> 10, if msix { "MSI-X" } else { "MSI" });
     if hw_rev == u32::MAX {
@@ -158,7 +160,11 @@ fn probe(dev: &DeviceInfo) -> Status {
     );
 
     // 4. Power and reset.
-    let csr = Csr::new(r, family == Family::Ax210);
+    if (family == Family::Bz) != cfg.bz {
+        justdrv::warn!("stage 3 failed: the chip's family {family:?} does not match device {:04x}", dev.device);
+        return E_NODEV;
+    }
+    let csr = Csr::new(r, family);
     if let Err(f) = trans::start_hw(&csr, family, &cfg, msix) {
         return failed(4, f);
     }

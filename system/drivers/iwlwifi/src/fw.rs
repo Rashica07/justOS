@@ -283,6 +283,8 @@ pub enum Family {
     Gen2,
     /// AX210: AX210 (ty), AX211 (so).
     Ax210,
+    /// Bz: BE200 (gl), Wi-Fi 7.
+    Bz,
 }
 
 /// The firmware a chip needs: (ucode file, pnvm file) under
@@ -301,6 +303,7 @@ pub fn firmware_for(hw_rev: u32, rf_id: u32) -> Option<(Family, &'static str, Op
         (0x340, _) => Some((Family::Gen2, "iwlwifi/iwlwifi-cc-a0-77.ucode", None)),
         (0x370, 0x10D) => Some((Family::Ax210, "iwlwifi/iwlwifi-so-a0-gf-a0-89.ucode", Some("iwlwifi/iwlwifi-so-a0-gf-a0.pnvm"))),
         (0x420, 0x10D) => Some((Family::Ax210, "iwlwifi/iwlwifi-ty-a0-gf-a0-89.ucode", Some("iwlwifi/iwlwifi-ty-a0-gf-a0.pnvm"))),
+        (0x470, 0x112) => Some((Family::Bz, "iwlwifi/iwlwifi-gl-c0-fm-c0-92.ucode", Some("iwlwifi/iwlwifi-gl-c0-fm-c0.pnvm"))),
         _ => None,
     }
 }
@@ -315,18 +318,22 @@ pub struct TransCfg {
     pub xtal_latency: u32,
     /// LTR delay code (SOC_FLAGS_LTR_APPLY_DELAY_*).
     pub ltr_delay: u32,
+    /// The Bz family (BE200 and later): other wake and reset registers.
+    pub bz: bool,
 }
 
 /// The device ids this driver matches, with their transport settings
 /// (pcie/drv.c, cfg/22000.c, cfg/ax210.c).
 pub fn trans_cfg(device: u16) -> Option<TransCfg> {
-    let int = |xtal_latency, ltr_delay, low| TransCfg { integrated: true, low_latency_xtal: low, xtal_latency, ltr_delay };
+    let int = |xtal_latency, ltr_delay, low| TransCfg { integrated: true, low_latency_xtal: low, xtal_latency, ltr_delay, bz: false };
     match device {
         // Qu, QuZ; and so, whose settings Linux also gives the AX210 (ty).
         0x02F0 | 0x06F0 | 0x2725 | 0x7AF0 | 0x7F70 => Some(int(500, 1, false)),
         0x34F0 | 0x3DF0 | 0x4DF0 => Some(int(1820, 3, false)),
         0x43F0 | 0xA0F0 | 0x7A70 | 0x51F0 | 0x51F1 | 0x54F0 => Some(int(12000, 2, true)),
-        0x2723 => Some(TransCfg { integrated: false, low_latency_xtal: false, xtal_latency: 0, ltr_delay: 0 }),
+        0x2723 => Some(TransCfg { integrated: false, low_latency_xtal: false, xtal_latency: 0, ltr_delay: 0, bz: false }),
+        // BE200 (gl), cfg/bz.c: discrete, the long crystal latency.
+        0x272B => Some(TransCfg { integrated: false, low_latency_xtal: true, xtal_latency: 12000, ltr_delay: 0, bz: true }),
         _ => None,
     }
 }
@@ -343,18 +350,18 @@ mod tests {
 
     #[test]
     fn every_firmware_parses() {
-        for (mac, rf) in [(0x332, 0x10A), (0x331, 0x10B), (0x350, 0x10A), (0x340, 0x10A), (0x370, 0x10D), (0x420, 0x10D)] {
+        for (mac, rf) in [(0x332, 0x10A), (0x331, 0x10B), (0x350, 0x10A), (0x340, 0x10A), (0x370, 0x10D), (0x420, 0x10D), (0x472, 0x112)] {
             let (fam, name, pnvm) = firmware_for(mac, rf << 12).unwrap();
             let data = file(name);
             let u = Ucode::parse(&data).unwrap();
             let [lmac, umac, paging] = u.split().unwrap();
             assert!(!lmac.is_empty() && !umac.is_empty(), "{name}");
             assert!(u.has_capa(CAPA_MLD_API), "{name}: no MLD API");
-            assert_eq!(u.iml.is_some(), fam == Family::Ax210, "{name}");
-            assert_eq!(pnvm.is_some(), fam == Family::Ax210);
+            assert_eq!(u.iml.is_some(), fam != Family::Gen2, "{name}");
+            assert_eq!(pnvm.is_some(), fam != Family::Gen2);
             assert!(phy_tx_chains(u.phy_config) != 0, "{name}");
             // The commands the radio sends, in the versions it encodes.
-            assert_eq!(u.cmd_version(0, 0x08, 0), 4, "{name}: PHY_CONTEXT");
+            assert!(matches!(u.cmd_version(0, 0x08, 0), 4 | 5), "{name}: PHY_CONTEXT");
             assert_eq!(u.cmd_version(5, 0x17, 0), 3, "{name}: SCD_QUEUE_CONFIG");
             assert!(matches!(u.cmd_version(3, 0x08, 0), 1 | 2), "{name}: MAC_CONFIG");
             assert!(matches!(u.cmd_version(3, 0x0A, 1), 1 | 2), "{name}: STA_CONFIG");
@@ -404,6 +411,7 @@ mod tests {
         assert!(trans_cfg(0x2723).is_some_and(|c| !c.integrated));
         assert!(trans_cfg(0x2725).is_some_and(|c| c.integrated && c.ltr_delay == 1));
         assert_eq!(trans_cfg(0xA0F0).map(|c| c.xtal_latency), Some(12000));
+        assert!(trans_cfg(0x272B).is_some_and(|c| c.bz && !c.integrated));
         assert!(trans_cfg(0x1234).is_none());
         assert!(firmware_for(0x370, 0x10A << 12).is_none());
     }
