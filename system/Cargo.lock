@@ -432,6 +432,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "rtw88"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "rtw8852be"
 version = "0.1.0"
 dependencies = [

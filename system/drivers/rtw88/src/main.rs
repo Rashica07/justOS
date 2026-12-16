@@ -1,0 +1,154 @@
+//! Realtek 802.11ac PCIe Wi-Fi driver (RTL8821CE), not yet tried on a card.
+//!
+//! What it does, each stage logged so that a run on the real card tells
+//! how far it got:
+//!
+//!   1. maps the card's registers (the memory BAR);
+//!   2. powers the card on (the chip's power sequence) and reads its eFuse:
+//!      MAC address, RF type, calibration, transmit power;
+//!   3. takes the firmware file from `system/firmware/rtw88` apart;
+//!   4. loads the firmware through the reserved pages and the card's DMA,
+//!      waits for it to run;
+//!   5. the MAC: queues, buffer pages, H2C queue, timings, receive filter;
+//!   6. the baseband and radio tables, the firmware told about the chip,
+//!      the I/Q calibration;
+//!   7. channel 1, our address;
+//!   8. the receive worker and the interrupt;
+//!   9. the radio registered with the kernel (`wifi_register`), whose
+//!      station does the rest.
+//!
+//! Left out: 40/80 MHz, rate control (fixed legacy rates), hardware
+//! encryption (CCMP is done in software), Bluetooth coexistence, power
+//! tracking, the regulatory power limit tables, power saving, RTL8822BE and
+//! RTL8822CE (other tables and a second radio path).
+//!
+//! The registers, tables and sequences come from the Linux rtw88 driver,
+//! Copyright(c) 2018-2019 Realtek Corporation, dual GPL-2.0/BSD-3-Clause
+//! licence, used under BSD-3-Clause; the code is written anew. See
+//! README.md.
+
+#![no_std]
+#![no_main]
+
+extern crate alloc;
+
+use hw::{Dev, Fail};
+use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, E_NOMEM, RES_MEMORY};
+use rtw88_hw::{self as lib, Chip};
+
+mod hw;
+mod radio;
+
+justdrv::driver! {
+    name: "rtw88",
+    version: "0.1.0",
+    probe: probe,
+}
+
+pub(crate) fn mac_text(m: &[u8]) -> alloc::string::String {
+    let mut s = alloc::string::String::new();
+    for (i, b) in m.iter().enumerate() {
+        if i > 0 {
+            s.push(':');
+        }
+        s.push_str(&alloc::format!("{b:02x}"));
+    }
+    s
+}
+
+fn failed(stage: u32, f: Fail) -> Status {
+    justdrv::warn!("stage {stage} failed: {} ({:#010x})", f.0, f.1);
+    E_IO
+}
+
+fn probe(dev: &DeviceInfo) -> Status {
+    let Some(chip) = Chip::from_pci(dev.vendor, dev.device) else { return E_NODEV };
+    justdrv::info!(
+        "stage 1: {} {:04x}:{:04x}, subsystem {:04x}:{:04x}, revision {:#x}",
+        chip.name(),
+        dev.vendor,
+        dev.device,
+        dev.subsystem_vendor,
+        dev.subsystem,
+        dev.revision
+    );
+    // The registers are in the second memory BAR (BAR 2), 64 KiB.
+    let Some((n, bar)) = dev.resources.iter().enumerate().find(|(_, r)| r.kind == RES_MEMORY && r.size >= 0x10000) else {
+        for (i, r) in dev.resources.iter().enumerate() {
+            justdrv::warn!("  BAR {i}: kind {} base {:#x} size {:#x}", r.kind, r.base, r.size);
+        }
+        justdrv::warn!("stage 1 failed: no memory BAR of 64 KiB");
+        return E_IO;
+    };
+    let pci = Pci(dev.id);
+    pci.enable(false, true, true);
+    let Some(bar_map) = Mmio::map(bar.base, (bar.size as usize).min(0x10000)) else { return E_NOMEM };
+    justdrv::info!("stage 1: BAR {n} at {:#x} ({} KiB)", bar.base, bar.size >> 10);
+
+    // 2. Power, eFuse.
+    let mut d = match Dev::new(bar_map) {
+        Ok(d) => d,
+        Err(f) => return failed(2, f),
+    };
+    let e = d.efuse;
+    if !lib::mac_valid(&e.mac) {
+        justdrv::warn!("stage 2 failed: no MAC address in the eFuse ({})", mac_text(&e.mac));
+        return E_IO;
+    }
+    justdrv::info!(
+        "stage 2: powered on, cut {}, MAC {}, RFE type {}{}, package {}, crystal {:#x}",
+        d.cut,
+        mac_text(&e.mac),
+        e.rfe,
+        if e.rfe_btg { " (antenna shared with Bluetooth)" } else { "" },
+        e.pkg,
+        e.xtal
+    );
+
+    // 3. The firmware file.
+    let name = chip.firmware();
+    let Some(fw) = justdrv::firmware(name) else {
+        justdrv::warn!("stage 3 failed: {name} is not in system/firmware");
+        return E_NODEV;
+    };
+    let info = match lib::fw_parse(&fw) {
+        Ok(i) => i,
+        Err(e) => return failed(3, Fail(e, fw.len() as u32)),
+    };
+    justdrv::info!("stage 3: {name} ({} KiB), version {}.{}, {} sections", fw.len() >> 10, info.version, info.sub, info.count);
+
+    // 4. The firmware runs.
+    d.hci_setup();
+    if let Err(f) = d.download_firmware(&fw) {
+        return failed(4, f);
+    }
+    drop(fw);
+    justdrv::info!("stage 4: firmware {}.{} running", d.fw_version.0, d.fw_version.1);
+
+    // 5. The MAC.
+    if let Err(f) = d.mac_init() {
+        return failed(5, f);
+    }
+    justdrv::info!("stage 5: MAC set up ({} buffer pages for the queues)", lib::PUB_PAGES);
+
+    // 6. Baseband, radio, the firmware told, calibration.
+    let ops = d.phy_set_param();
+    let mut told = true;
+    for (what, sub, p) in [
+        ("general info", lib::H2C_GENERAL_INFO, &lib::general_info()[..]),
+        ("PHY info", lib::H2C_PHYDM_INFO, &lib::phydm_info(e.rfe, d.cut)[..]),
+    ] {
+        if let Err(f) = d.h2c_packet(sub, p) {
+            justdrv::warn!("{what}: {} ({:#x})", f.0, f.1);
+            told = false;
+        }
+    }
+    d.set_channel(1);
+    let iqk = d.iqk();
+    justdrv::info!(
+        "stage 6: {ops} table steps, firmware told: {told}, I/Q calibration: {}",
+        if iqk { "done" } else { "no answer (going on)" }
+    );
+
+    radio::start(dev, d, e.mac)
+}

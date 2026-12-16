@@ -1,0 +1,9 @@
+Firmware for Realtek 802.11ac PCIe cards (RTL8821CE), loaded by the
+rtw88 driver (system/drivers/rtw88).
+
+Source: linux-firmware, https://gitlab.com/kernel-firmware/linux-firmware
+Branch: main, fetched 2026-12-16. Files not modified.
+Licence: LICENCE.rtlwifi-firmware.txt (LICENSES/ upstream)
+
+File: rtw88/rtw8821c_fw.bin
+  sha256 2ef409bc418549fcf294061dd0cae1fc22fd9da79b60524950b25de18732f3f0

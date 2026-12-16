@@ -1,0 +1,926 @@
+//! The card itself: its registers, the power sequences, the eFuse, the DMA
+//! rings, the firmware download, the MAC and baseband settings, channels
+//! and transmit power, the H2C packets to the firmware.
+//!
+//! The sequences follow the Linux rtw88 driver (mac.c, pci.c, fw.c, phy.c,
+//! efuse.c, rtw8821c.c), Copyright(c) 2018-2019 Realtek Corporation,
+//! dual GPL-2.0/BSD-3-Clause licence; written again in Rust, no code copied.
+
+use alloc::vec::Vec;
+use justdrv::{Dma, Mmio};
+use rtw88_hw::{self as hw, reg, Efuse, Op, Pwr, Rx};
+
+/// What went wrong, and a number that says more.
+#[derive(Debug, Clone, Copy)]
+pub struct Fail(pub &'static str, pub u32);
+
+pub type Res<T> = Result<T, Fail>;
+
+// Rings not in the library's register list.
+const VOQ_DESA: u16 = 0x0318;
+const VIQ_DESA: u16 = 0x0320;
+const BKQ_DESA: u16 = 0x0330;
+const HI0Q_DESA: u16 = 0x0340;
+const VOQ_NUM: u16 = 0x0384;
+const VIQ_NUM: u16 = 0x0386;
+const BKQ_NUM: u16 = 0x038A;
+const HI0Q_NUM: u16 = 0x038C;
+
+const RCR_AAP: u32 = 1 << 0;
+const RCR_ADF: u32 = 1 << 11;
+const RCR_APP_PHYSTS: u32 = 1 << 28;
+/// What mac_init writes to RCR.
+const RCR_INIT: u32 = 0xE400_220E;
+
+const TX_BUF: usize = 2560;
+const RX_BUF: usize = 11478;
+const RX_SLOTS: usize = 64;
+const DATA_SLOTS: usize = 64;
+
+/// A transmit ring: one 16-byte buffer descriptor per slot, each slot with
+/// its own buffer.
+struct Ring {
+    desc: Dma,
+    bufs: Vec<Dma>,
+    len: u16,
+    wp: u16,
+    rp: u16,
+    num: u16,
+    desa: u16,
+    idx: u16,
+}
+
+impl Ring {
+    fn new(len: usize, buf: usize, num: u16, desa: u16, idx: u16) -> Option<Ring> {
+        let desc = Dma::new(len * 16)?;
+        let mut bufs = Vec::with_capacity(len);
+        for _ in 0..len {
+            bufs.push(Dma::new(buf)?);
+        }
+        Some(Ring { desc, bufs, len: len as u16, wp: 0, rp: 0, num, desa, idx })
+    }
+
+    fn free(&self) -> u16 {
+        // One slot stays empty, so that wp == rp means empty.
+        if self.wp >= self.rp {
+            self.len - 1 - (self.wp - self.rp)
+        } else {
+            self.rp - self.wp - 1
+        }
+    }
+}
+
+struct RxRing {
+    desc: Dma,
+    bufs: Vec<Dma>,
+    rp: u16,
+}
+
+pub struct Dev {
+    pub bar: Mmio,
+    pub cut: u8,
+    pub efuse: Efuse,
+    pub fw_version: (u16, u8),
+    bcn: Ring,
+    h2c: Ring,
+    mgmt: Ring,
+    be: Ring,
+    dummy: Vec<Ring>,
+    rx: RxRing,
+    h2c_seq: u16,
+    ch_param: [u32; 3],
+    pub channel: u8,
+    pub tx_done: u32,
+    pub rx_bad: u32,
+}
+
+/// One received frame.
+pub struct Frame {
+    pub data: Vec<u8>,
+    pub rssi: i8,
+}
+
+impl Dev {
+    // -- Registers ----------------------------------------------------------
+
+    pub fn r8(&self, a: u16) -> u8 {
+        self.bar.read8(a as usize)
+    }
+    pub fn r16(&self, a: u16) -> u16 {
+        self.bar.read16(a as usize)
+    }
+    pub fn r32(&self, a: u16) -> u32 {
+        self.bar.read32(a as usize)
+    }
+    pub fn w8(&self, a: u16, v: u8) {
+        self.bar.write8(a as usize, v)
+    }
+    pub fn w16(&self, a: u16, v: u16) {
+        self.bar.write16(a as usize, v)
+    }
+    pub fn w32(&self, a: u16, v: u32) {
+        self.bar.write32(a as usize, v)
+    }
+    fn set8(&self, a: u16, b: u8) {
+        self.w8(a, self.r8(a) | b)
+    }
+    fn clr8(&self, a: u16, b: u8) {
+        self.w8(a, self.r8(a) & !b)
+    }
+    fn set32(&self, a: u16, b: u32) {
+        self.w32(a, self.r32(a) | b)
+    }
+    fn clr32(&self, a: u16, b: u32) {
+        self.w32(a, self.r32(a) & !b)
+    }
+    /// Writes `v` into the bits of `mask`.
+    fn mask32(&self, a: u16, mask: u32, v: u32) {
+        let shift = mask.trailing_zeros();
+        self.w32(a, (self.r32(a) & !mask) | ((v << shift) & mask))
+    }
+
+    /// Waits about `us` microseconds: register reads below a millisecond,
+    /// a sleep above.
+    fn udelay(&self, us: u32) {
+        if us >= 1000 {
+            justdrv::sleep_ms(us.div_ceil(1000) as u64);
+        } else {
+            for _ in 0..us * 2 {
+                let _ = self.r32(reg::SYS_CFG1);
+            }
+        }
+    }
+
+    fn poll8(&self, a: u16, mask: u8, val: u8, tries: u32, step_us: u32) -> bool {
+        for _ in 0..tries {
+            if self.r8(a) & mask == val {
+                return true;
+            }
+            self.udelay(step_us);
+        }
+        false
+    }
+
+    fn poll32(&self, a: u16, mask: u32, val: u32, tries: u32, step_us: u32) -> bool {
+        for _ in 0..tries {
+            if self.r32(a) & mask == val {
+                return true;
+            }
+            self.udelay(step_us);
+        }
+        false
+    }
+
+    // -- Radio registers (path A) ------------------------------------------
+
+    pub fn rf_read(&self, addr: u8) -> u32 {
+        self.r32(reg::RF_READ_BASE + ((addr as u16) << 2)) & 0xfffff
+    }
+
+    pub fn rf_write(&self, addr: u8, data: u32) {
+        self.w32(reg::RF_WRITE, (((addr as u32) << 20) | (data & 0xfffff)) & 0x0fff_ffff);
+        self.udelay(13);
+    }
+
+    fn rf_mask(&self, addr: u8, mask: u32, v: u32) {
+        let shift = mask.trailing_zeros();
+        let old = self.rf_read(addr);
+        self.rf_write(addr, (old & !mask) | ((v << shift) & mask));
+    }
+
+    // -- Power ----------------------------------------------------------------
+
+    fn run_power(&self, seq: &[Pwr]) -> Res<()> {
+        for s in seq {
+            match *s {
+                Pwr::W(a, mask, v) => {
+                    let old = self.r8(a);
+                    self.w8(a, (old & !mask) | (v & mask));
+                }
+                Pwr::Poll(a, mask, v) => {
+                    if !self.poll8(a, mask, v & mask, 20000, 50) {
+                        // Linux toggles SYS_PW_CTRL bit 3 and tries once more.
+                        let p = self.r8(reg::SYS_PW_CTRL);
+                        self.w8(reg::SYS_PW_CTRL, p | 0x08);
+                        self.w8(reg::SYS_PW_CTRL, p & !0x08);
+                        if !self.poll8(a, mask, v & mask, 20000, 50) {
+                            return Err(Fail("power sequence: poll timed out", a as u32));
+                        }
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+
+    fn pre_system_cfg(&self) {
+        self.w8(reg::RSV_CTRL, 0);
+        self.set32(reg::HCI_OPT_CTRL, 1 << 8);
+        self.set32(reg::PAD_CTRL1, (1 << 29) | (1 << 28));
+        self.clr32(reg::LED_CFG, (1 << 25) | (1 << 26));
+        self.set32(reg::GPIO_MUXCFG, 1 << 2);
+        self.clr8(reg::SYS_FUNC_EN, 0x03);
+        self.clr8(reg::RF_CTRL, 0x07);
+        self.clr32(reg::WLRF1, (1 << 24) | (1 << 25) | (1 << 26));
+    }
+
+    fn power_switch(&self, on: bool) -> Res<bool> {
+        if self.r16(reg::MCUFW_CTRL) == 0xC078 {
+            let rpwm = (self.r8(0x3D9) ^ 0x80) & 0x80;
+            self.w8(0x3D9, rpwm);
+        }
+        let is_on = self.r8(reg::CR) != 0xEA;
+        if is_on == on {
+            return Ok(false);
+        }
+        self.run_power(if on { &hw::POWER_ON } else { &hw::POWER_OFF })?;
+        Ok(true)
+    }
+
+    fn init_system_cfg(&self) {
+        self.set32(reg::CPU_DMEM_CON, (1 << 16) | (1 << 8));
+        self.set8(reg::SYS_FUNC_EN + 1, 0xD8);
+        let v = self.r8(reg::CR_EXT + 3);
+        self.w8(reg::CR_EXT + 3, (v & 0xF0) | 0x0C);
+        let f = self.r32(reg::MCUFW_CTRL);
+        if f & (1 << 20) != 0 {
+            self.w32(reg::MCUFW_CTRL, f & !(1 << 20));
+            self.clr32(reg::GPIO_MUXCFG, 1 << 19);
+        }
+    }
+
+    fn power_on(&self) -> Res<()> {
+        self.pre_system_cfg();
+        if !self.power_switch(true)? {
+            // It was on already: off and on again, as Linux does.
+            self.power_switch(false)?;
+            self.pre_system_cfg();
+            self.power_switch(true)?;
+        }
+        self.init_system_cfg();
+        Ok(())
+    }
+
+    // -- eFuse ----------------------------------------------------------------
+
+    fn read_efuse(&self) -> Res<Vec<u8>> {
+        self.mask32(reg::LDO_EFUSE_CTRL, (1 << 8) | (1 << 9), 0);
+        self.clr8(reg::LDO_EFUSE_CTRL + 3, 0x80);
+        let mut ctl = self.r32(reg::EFUSE_CTRL);
+        let mut phy = Vec::with_capacity(hw::EFUSE_PHYS);
+        for addr in 0..hw::EFUSE_PHYS as u32 {
+            ctl &= !(0xff | (0x3ff << 8));
+            ctl |= (addr & 0x3ff) << 8;
+            self.w32(reg::EFUSE_CTRL, ctl & !(1 << 31));
+            let mut n = 0;
+            loop {
+                self.udelay(1);
+                ctl = self.r32(reg::EFUSE_CTRL);
+                if ctl & (1 << 31) != 0 {
+                    break;
+                }
+                n += 1;
+                if n > 100_000 {
+                    return Err(Fail("eFuse read timed out", addr));
+                }
+            }
+            phy.push(ctl as u8);
+        }
+        hw::efuse_logical(&phy).ok_or(Fail("eFuse map is corrupt", 0))
+    }
+
+    // -- Bring-up -------------------------------------------------------------
+
+    /// Stage 2: rings allocated, the card powered, the eFuse read.
+    pub fn new(bar: Mmio) -> Res<Dev> {
+        let nomem = Fail("out of DMA memory", 0);
+        let bcn = Ring::new(1, 8192, 0, reg::BCNQ_DESA, 0).ok_or(nomem)?;
+        let h2c = Ring::new(8, 256, reg::H2CQ_NUM, reg::H2CQ_DESA, reg::H2CQ_IDX).ok_or(nomem)?;
+        let mgmt = Ring::new(DATA_SLOTS, TX_BUF, reg::MGMTQ_NUM, reg::MGMTQ_DESA, reg::MGMTQ_IDX).ok_or(nomem)?;
+        let be = Ring::new(DATA_SLOTS, TX_BUF, reg::BEQ_NUM, reg::BEQ_DESA, reg::BEQ_IDX).ok_or(nomem)?;
+        let mut dummy = Vec::new();
+        for (num, desa) in [(VOQ_NUM, VOQ_DESA), (VIQ_NUM, VIQ_DESA), (BKQ_NUM, BKQ_DESA), (HI0Q_NUM, HI0Q_DESA)] {
+            dummy.push(Ring::new(2, 64, num, desa, 0).ok_or(nomem)?);
+        }
+        let rx_desc = Dma::new(RX_SLOTS * 8).ok_or(nomem)?;
+        let mut rx_bufs = Vec::with_capacity(RX_SLOTS);
+        for _ in 0..RX_SLOTS {
+            rx_bufs.push(Dma::new(RX_BUF).ok_or(nomem)?);
+        }
+        let mut d = Dev {
+            bar,
+            cut: 0,
+            efuse: Efuse {
+                mac: [0; 6],
+                rfe: 0,
+                pkg: 0,
+                rfe_btg: false,
+                xtal: 0,
+                thermal: 0,
+                swing_2g: 0,
+                swing_5g: 0,
+                channel_plan: 0,
+                power: Default::default(),
+            },
+            fw_version: (0, 0),
+            bcn,
+            h2c,
+            mgmt,
+            be,
+            dummy,
+            rx: RxRing { desc: rx_desc, bufs: rx_bufs, rp: 0 },
+            h2c_seq: 0,
+            ch_param: [0; 3],
+            channel: 0,
+            tx_done: 0,
+            rx_bad: 0,
+        };
+        let id = d.r32(reg::SYS_CFG1);
+        if id == u32::MAX {
+            return Err(Fail("the card does not answer", id));
+        }
+        d.cut = ((id >> 12) & 0xf) as u8;
+        d.power_on()?;
+        let log = d.read_efuse()?;
+        d.efuse = hw::efuse_parse(&log).ok_or(Fail("eFuse map too short", log.len() as u32))?;
+        Ok(d)
+    }
+
+    fn rx_refill(&self, i: usize) {
+        let o = i * 8;
+        self.rx.desc.write::<u16>(o, RX_BUF as u16);
+        self.rx.desc.write::<u16>(o + 2, 0);
+        self.rx.desc.write::<u32>(o + 4, self.rx.bufs[i].phys() as u32);
+    }
+
+    /// The rings told to the card (Linux rtw_pci_setup).
+    pub fn hci_setup(&mut self) {
+        let v = self.r8(reg::PCI_CTRL3);
+        self.w8(reg::PCI_CTRL3, v | 0xf7);
+        self.w32(reg::BCNQ_DESA, self.bcn.desc.phys() as u32);
+        for r in [&mut self.h2c, &mut self.mgmt, &mut self.be].into_iter().chain(self.dummy.iter_mut()) {
+            r.wp = 0;
+            r.rp = 0;
+            self.bar.write16(r.num as usize, r.len & 0xfff);
+            self.bar.write32(r.desa as usize, r.desc.phys() as u32);
+        }
+        for i in 0..RX_SLOTS {
+            self.rx_refill(i);
+        }
+        self.rx.rp = 0;
+        self.w16(reg::RXQ_NUM, RX_SLOTS as u16);
+        self.w32(reg::RXQ_DESA, self.rx.desc.phys() as u32);
+        self.w32(reg::RWPTR_CLR, 0xffff_ffff);
+        self.set32(reg::H2CQ_CSR, (1 << 16) | (1 << 8));
+        // DMA and RX tag reset.
+        self.set32(reg::PCI_CTRL, (1 << 20) | (1 << 15));
+    }
+
+    // -- Transmit paths ------------------------------------------------------
+
+    /// Puts descriptor + payload into the next slot of a ring.
+    fn ring_put(r: &mut Ring, desc: &[u8; hw::TX_DESC], payload: &[u8], beacon: bool) -> Result<u16, &'static str> {
+        let total = hw::TX_DESC + payload.len();
+        let slot = if beacon { 0 } else { r.wp as usize };
+        let buf = &r.bufs[slot];
+        if total > buf.len() {
+            return Err("frame too long");
+        }
+        if !beacon && r.free() == 0 {
+            return Err("queue full");
+        }
+        let b = buf.as_mut_slice();
+        b[..hw::TX_DESC].copy_from_slice(desc);
+        b[hw::TX_DESC..total].copy_from_slice(payload);
+        let bd = hw::tx_buf_desc(total, buf.phys() as u32, beacon);
+        r.desc.as_mut_slice()[slot * 16..slot * 16 + 16].copy_from_slice(&bd);
+        core::sync::atomic::fence(core::sync::atomic::Ordering::SeqCst);
+        if !beacon {
+            r.wp = (r.wp + 1) % r.len;
+        }
+        Ok(r.wp)
+    }
+
+    /// A page of the card's buffer memory written from `data` (through the
+    /// beacon queue).
+    fn write_rsvd_page(&mut self, page: u16, data: &[u8], boundary: u16) -> Res<()> {
+        self.w16(reg::FIFOPAGE_CTRL_2, (page & 0xfff) | (1 << 15));
+        let cr1 = self.r8(reg::CR + 1);
+        self.w8(reg::CR + 1, cr1 | 1);
+        let txq = self.r8(reg::FWHW_TXQ_CTRL + 2);
+        self.w8(reg::FWHW_TXQ_CTRL + 2, txq & !(1 << 6));
+        let mut t = hw::TxInfo::frame(data.len() as u16, hw::qsel::BEACON, 1, false, false);
+        t.bmc = data.len() >= 10 && data[4] & 1 != 0;
+        let desc = hw::tx_desc(&t);
+        let r = Self::ring_put(&mut self.bcn, &desc, data, true);
+        let ok = r.is_ok() && {
+            self.set8(reg::BCN_WORK, 1 << 4);
+            self.poll8(reg::FIFOPAGE_CTRL_2 + 1, 0x80, 0x80, 1000, 10)
+        };
+        self.w16(reg::FIFOPAGE_CTRL_2, boundary | (1 << 15));
+        self.w8(reg::FWHW_TXQ_CTRL + 2, txq);
+        self.w8(reg::CR + 1, cr1);
+        if let Err(e) = r {
+            return Err(Fail(e, data.len() as u32));
+        }
+        if ok {
+            Ok(())
+        } else {
+            Err(Fail("reserved page write timed out", page as u32))
+        }
+    }
+
+    /// An H2C packet to the firmware.
+    pub fn h2c_packet(&mut self, sub: u8, payload: &[u8]) -> Res<()> {
+        let p = hw::h2c_packet(sub, payload, self.h2c_seq);
+        self.h2c_seq = self.h2c_seq.wrapping_add(1);
+        // Reclaim what the card has read.
+        self.h2c.rp = ((self.r32(reg::H2CQ_IDX) >> 16) & 0xfff) as u16;
+        let t = hw::TxInfo { size: hw::H2C_PKT as u16, offset: 0, qsel: hw::qsel::H2C, ..Default::default() };
+        let desc = hw::tx_desc(&t);
+        let wp = Self::ring_put(&mut self.h2c, &desc, &p, false).map_err(|e| Fail(e, sub as u32))?;
+        self.w16(reg::H2CQ_IDX, wp);
+        Ok(())
+    }
+
+    // -- Firmware -------------------------------------------------------------
+
+    fn lte_read(&self, addr: u32) -> u32 {
+        self.poll32(reg::LTECOEX_CTRL, 1 << 29, 1 << 29, 100, 10);
+        self.w32(reg::LTECOEX_CTRL, 0x800F_0000 | addr);
+        self.r32(reg::LTECOEX_RDATA)
+    }
+
+    fn lte_write(&self, addr: u32, v: u32) {
+        self.poll32(reg::LTECOEX_CTRL, 1 << 29, 1 << 29, 100, 10);
+        self.w32(reg::LTECOEX_WDATA, v);
+        self.w32(reg::LTECOEX_CTRL, 0xC00F_0000 | addr);
+    }
+
+    fn ddma(&self, src: u32, dst: u32, len: u32, first: bool) -> Res<()> {
+        if !self.poll32(reg::DDMA_CH0CTRL, 1 << 31, 0, 20000, 10) {
+            return Err(Fail("DDMA busy", dst));
+        }
+        self.w32(reg::DDMA_CH0SA, src);
+        self.w32(reg::DDMA_CH0DA, dst);
+        let mut ctrl = (1 << 29) | (1 << 31) | (len & 0x3ffff);
+        if !first {
+            ctrl |= 1 << 24;
+        }
+        self.w32(reg::DDMA_CH0CTRL, ctrl);
+        if !self.poll32(reg::DDMA_CH0CTRL, 1 << 31, 0, 20000, 10) {
+            return Err(Fail("DDMA copy timed out", dst));
+        }
+        Ok(())
+    }
+
+    fn download_section(&mut self, data: &[u8], dst: u32) -> Res<()> {
+        self.set32(reg::DDMA_CH0CTRL, 1 << 25);
+        let mut off = 0usize;
+        while off < data.len() {
+            let n = (data.len() - off).min(0x1000);
+            self.write_rsvd_page(0, &data[off..off + n], 0)?;
+            self.ddma(0x1878_0000 + hw::TX_DESC as u32, dst + off as u32, n as u32, off == 0)?;
+            off += n;
+        }
+        if self.r32(reg::DDMA_CH0CTRL) & (1 << 27) != 0 {
+            return Err(Fail("firmware section checksum", dst));
+        }
+        let bits = if dst < 0x20_0000 { 0x18 } else { 0x60 };
+        self.set8(reg::MCUFW_CTRL, bits);
+        Ok(())
+    }
+
+    /// Stage 4: the firmware loaded and running (Linux __rtw_download_firmware).
+    pub fn download_firmware(&mut self, fw: &[u8]) -> Res<()> {
+        let info = hw::fw_parse(fw).map_err(|e| Fail(e, fw.len() as u32))?;
+        self.fw_version = (info.version, info.sub);
+        let lte = self.lte_read(0x38);
+        // CPU off.
+        self.clr8(reg::SYS_FUNC_EN + 1, 1 << 2);
+        self.clr8(reg::RSV_CTRL + 1, 1 << 0);
+        // Back up what the download changes.
+        let b_10d = self.r8(reg::TXDMA_PQ_MAP + 1);
+        let b_cr = self.r8(reg::CR);
+        let b_h2cq = self.r32(reg::H2CQ_CSR);
+        let b_fifo1 = self.r16(reg::FIFOPAGE_INFO_1);
+        let b_rqpn = self.r32(reg::RQPN_CTRL_2) | (1 << 31);
+        let b_bcn = self.r8(reg::BCN_CTRL);
+        self.w8(reg::TXDMA_PQ_MAP + 1, 3 << 6);
+        self.w8(reg::CR, 0x05);
+        self.w32(reg::H2CQ_CSR, 1 << 31);
+        self.w16(reg::FIFOPAGE_INFO_1, 0x200);
+        self.w32(reg::RQPN_CTRL_2, b_rqpn);
+        self.w8(reg::BCN_CTRL, (b_bcn & !(1 << 3)) | (1 << 4));
+        // Platform reset.
+        self.clr8(reg::CPU_DMEM_CON + 2, 1 << 0);
+        self.clr8(reg::SYS_CLK_CTRL + 1, 1 << 6);
+        self.set8(reg::CPU_DMEM_CON + 2, 1 << 0);
+        self.set8(reg::SYS_CLK_CTRL + 1, 1 << 6);
+        let v = self.r16(reg::MCUFW_CTRL);
+        self.w16(reg::MCUFW_CTRL, (v & 0x3800) | 1);
+
+        let mut res = Ok(());
+        for &(off, len, dst) in &info.sections[..info.count] {
+            res = self.download_section(&fw[off..off + len], dst);
+            if res.is_err() {
+                break;
+            }
+        }
+
+        self.w8(reg::TXDMA_PQ_MAP + 1, b_10d);
+        self.w8(reg::CR, b_cr);
+        self.w32(reg::H2CQ_CSR, b_h2cq);
+        self.w16(reg::FIFOPAGE_INFO_1, b_fifo1);
+        self.w32(reg::RQPN_CTRL_2, b_rqpn);
+        self.w8(reg::BCN_CTRL, b_bcn);
+
+        if let Err(f) = res {
+            self.clr8(reg::MCUFW_CTRL, 1 << 0);
+            self.set8(reg::SYS_FUNC_EN + 1, 1 << 2);
+            return Err(f);
+        }
+        // End of the download.
+        self.w32(reg::TXDMA_STATUS, 1 << 2);
+        let v = self.r16(reg::MCUFW_CTRL);
+        if v & 0x50 == 0x50 {
+            self.w16(reg::MCUFW_CTRL, (v | (1 << 14)) & !1);
+        }
+        // CPU on.
+        self.set8(reg::RSV_CTRL + 1, 1 << 0);
+        self.set8(reg::SYS_FUNC_EN + 1, 1 << 2);
+        self.lte_write(0x38, lte);
+        // The firmware says it is ready: 0xC078 in MCUFW_CTRL (both parts loaded, checksums good, running).
+        let ok = justdrv::wait_until(1000, || self.r16(reg::MCUFW_CTRL) == 0xC078);
+        if !ok {
+            let dbg = self.r32(reg::FW_DBG7);
+            self.clr8(reg::MCUFW_CTRL, 1 << 0);
+            self.set8(reg::SYS_FUNC_EN + 1, 1 << 2);
+            return Err(Fail("firmware did not start (MCUFW_CTRL, FW_DBG7)", ((self.r16(reg::MCUFW_CTRL) as u32) << 16) | (dbg & 0xffff)));
+        }
+        self.hci_setup();
+        self.h2c_seq = 0;
+        Ok(())
+    }
+
+    // -- MAC --------------------------------------------------------------------
+
+    /// Stage 5: queues, buffer pages, H2C queue, the chip's MAC settings, the
+    /// receive driver info (Linux rtw_mac_init).
+    pub fn mac_init(&mut self) -> Res<()> {
+        // TX DMA queue mapping.
+        self.w16(reg::TXDMA_PQ_MAP, hw::PQ_MAP);
+        self.w8(reg::CR, 0);
+        self.w8(reg::CR, 0xff);
+        self.w32(reg::H2CQ_CSR, 1 << 31);
+        // Priority queues.
+        let q = hw::QUEUE_PAGES;
+        self.w16(reg::FIFOPAGE_INFO_1, q[0] as u16);
+        self.w16(reg::FIFOPAGE_INFO_2, q[1] as u16);
+        self.w16(reg::FIFOPAGE_INFO_3, q[2] as u16);
+        self.w16(reg::FIFOPAGE_INFO_4, q[3] as u16);
+        self.w16(reg::FIFOPAGE_INFO_5, hw::PUB_PAGES as u16);
+        self.set32(reg::RQPN_CTRL_2, 1 << 31);
+        let b = hw::BOUNDARY as u16;
+        self.w16(reg::FIFOPAGE_CTRL_2, b);
+        self.set8(reg::FWHW_TXQ_CTRL + 2, 1 << 4);
+        self.w16(reg::BCNQ_BDNY_V1, b);
+        self.w16(reg::FIFOPAGE_CTRL_2 + 2, b);
+        self.w16(reg::BCNQ1_BDNY_V1, b);
+        self.w32(reg::RXFF_BNDY, hw::RXFF_SIZE - 256 - 1);
+        self.set8(reg::AUTO_LLT_V1, 1);
+        if !self.poll8(reg::AUTO_LLT_V1, 1, 0, 1000, 10) {
+            return Err(Fail("LLT init timed out", 0));
+        }
+        self.w8(reg::CR + 3, 0);
+        // H2C queue in the buffer.
+        let addr = hw::H2CQ_PAGE * hw::PAGE;
+        let size = 8 * hw::PAGE;
+        let v = self.r32(reg::H2C_HEAD);
+        self.w32(reg::H2C_HEAD, (v & 0xFFFC_0000) | addr);
+        let v = self.r32(reg::H2C_READ_ADDR);
+        self.w32(reg::H2C_READ_ADDR, (v & 0xFFFC_0000) | addr);
+        let v = self.r32(reg::H2C_TAIL);
+        self.w32(reg::H2C_TAIL, (v & 0xFFFC_0000) | (addr + size));
+        let v = self.r8(reg::H2C_INFO);
+        self.w8(reg::H2C_INFO, (v & 0xFC) | 0x01);
+        let v = self.r8(reg::H2C_INFO);
+        self.w8(reg::H2C_INFO, (v & 0xFB) | 0x04);
+        let v = self.r8(0x020C + 1);
+        self.w8(0x020C + 1, (v & 0x7f) | 0x80);
+        let wp = self.r32(reg::H2C_PKT_WRITEADDR) & 0x3FFFF;
+        let rp = self.r32(reg::H2C_PKT_READADDR) & 0x3FFFF;
+        let free = if wp >= rp { size - (wp - rp) } else { rp - wp };
+        if free != size {
+            return Err(Fail("H2C queue mismatch", free));
+        }
+        self.chip_mac_init();
+        // Driver info (the PHY status) in front of each received frame.
+        self.w8(0x060F, 4);
+        let v = self.r8(0x0114 + 1);
+        self.w8(0x0114 + 1, (v & 0xF0) | 0xF);
+        self.set32(reg::RCR, RCR_APP_PHYSTS);
+        self.clr32(0x07D0 + 4, (1 << 8) | (1 << 9));
+        Ok(())
+    }
+
+    /// The RTL8821C part of the MAC settings (Linux rtw8821c_mac_init).
+    fn chip_mac_init(&self) {
+        self.w8(0x0455, 0x70);
+        self.set8(0x045E, 1 << 2);
+        let pre = (0x1E4u16 | (1 << 11)).to_le_bytes();
+        self.w8(0x04E5, pre[0]);
+        self.w8(0x04E6, pre[1]);
+        self.w32(0x04C8, 0xFF | (8 << 8) | (0x20 << 16) | (0x20 << 24));
+        self.w16(0x04CE, 1 | (8 << 8));
+        for a in [0x1448, 0x144A, 0x144C, 0x144E] {
+            self.w16(a, 6);
+        }
+        self.set8(0x0480, 1 << 5);
+        self.clr8(0x05B4, (1 << 4) | (1 << 5) | (1 << 6));
+        self.w16(reg::TXPAUSE, 0);
+        self.w8(0x051B, 9);
+        self.w8(0x0512, 0x19);
+        self.w32(0x0514, 0x0A | (0x0E << 8) | (0x10 << 16) | (0x10 << 24));
+        self.w16(0x0502, 0x186);
+        self.w16(0x0506, 0x3BC);
+        self.w32(0x0544, 5 | (0x1B << 16));
+        self.w16(0x055E, 0x30 | (0x30 << 8));
+        self.set8(reg::BCN_CTRL, 1 << 3);
+        self.w32(0x0540, 4 | (0x64 << 8));
+        self.w8(0x0558, 4);
+        self.w8(0x0559, 2);
+        self.clr8(0x0521, 1 << 4);
+        self.w32(reg::RXFLTMAP0, 0x0FFF_FFFF);
+        self.w16(reg::RXFLTMAP2, 0xFFFF);
+        self.w32(reg::RCR, RCR_INIT);
+        self.w8(0x060C, 24);
+        self.w8(0x0606, 0x30);
+        self.w8(0x0605, 0x30);
+        self.w8(0x0639, 0x40);
+        self.set8(0x066C, 1 << 1);
+        self.set8(0x0718, 1 << 6);
+        self.w32(0x07D8, 0xb081_0041);
+        self.w8(0x07D4, 0x98);
+    }
+
+    /// Our address, every frame received (the kernel's station filters).
+    pub fn set_addresses(&self, mac: &[u8; 6], bssid: Option<&[u8; 6]>) {
+        for (i, b) in mac.iter().enumerate() {
+            self.w8(reg::MACID + i as u16, *b);
+        }
+        let z = [0u8; 6];
+        for (i, b) in bssid.unwrap_or(&z).iter().enumerate() {
+            self.w8(reg::BSSID + i as u16, *b);
+        }
+        // Network type in CR bits 17:16: 2 linked station, 0 no link.
+        let t = if bssid.is_some() { 2 } else { 0 };
+        let v = self.r8(reg::CR + 2);
+        self.w8(reg::CR + 2, (v & !0x03) | t);
+        let rcr = self.r32(reg::RCR);
+        self.w32(reg::RCR, rcr | RCR_AAP | RCR_ADF | RCR_APP_PHYSTS);
+    }
+
+    // -- Baseband and radio ------------------------------------------------
+
+    fn run_ops(&self, ops: &[Op]) {
+        for op in ops {
+            match *op {
+                Op::Delay(us) => self.udelay(us),
+                Op::W8(a, v) => self.w8(a, v),
+                Op::W32(a, v) => self.w32(a, v),
+                Op::Rf(a, v) => self.rf_write(a, v),
+            }
+        }
+    }
+
+    /// Stage 6: the baseband and radio tables (Linux rtw8821c_phy_set_param).
+    pub fn phy_set_param(&mut self) -> usize {
+        self.set8(reg::SYS_FUNC_EN, 1 << 6);
+        self.set8(reg::SYS_FUNC_EN, 0x03);
+        self.clr8(reg::SYS_FUNC_EN, 0x03);
+        self.set8(reg::SYS_FUNC_EN, 0x03);
+        self.w8(reg::RF_CTRL, 7);
+        self.udelay(10);
+        self.w8(reg::WLRF1 + 3, 7);
+        self.udelay(10);
+        self.clr32(0x0808, (1 << 28) | (1 << 29));
+        let c = hw::Cond::new(self.cut, self.efuse.pkg, self.efuse.rfe);
+        let ops = hw::tables(c);
+        self.run_ops(&ops);
+        let xtal = (self.efuse.xtal & 0x3f) as u32;
+        self.mask32(reg::AFE_CTRL1, 0x7e00_0000, xtal);
+        self.mask32(reg::AFE_CTRL2, 0x7e, xtal);
+        self.clr32(0x0a2c, (1 << 18) | (1 << 22));
+        self.set32(0x0808, (1 << 28) | (1 << 29));
+        self.ch_param = [self.r32(0x0a24), self.r32(0x0a28), self.r32(0x0aac)];
+        ops.len()
+    }
+
+    fn switch_rf(&self, mode: u8) {
+        self.set32(reg::CPU_DMEM_CON, 1 << 16);
+        self.set32(0x0000, 1 << 26);
+        let mut v = self.r32(reg::RFECTL);
+        match mode {
+            // BTG: the antenna shared with Bluetooth.
+            0 => {
+                v |= 1 << 16;
+                v &= !((1 << 18) | (1 << 20) | (1 << 22) | (1 << 21) | (1 << 23));
+                self.w8(0x0a84 + 2, 0x0e);
+                self.w16(0x0a80, 0xfc84);
+            }
+            // WLG.
+            1 => {
+                v |= (1 << 20) | (1 << 22) | (1 << 21);
+                v &= !((1 << 16) | (1 << 18) | (1 << 23));
+                self.w8(0x0a84 + 2, 0x12);
+                self.w16(0x0a80, 0x7532);
+            }
+            // WLA.
+            _ => {
+                v |= (1 << 20) | (1 << 22) | (1 << 23);
+                v &= !((1 << 16) | (1 << 18) | (1 << 21));
+            }
+        }
+        self.w32(reg::RFECTL, v);
+    }
+
+    /// Tunes to `ch`, 20 MHz (Linux rtw8821c_set_channel).
+    pub fn set_channel(&mut self, ch: u8) {
+        let five = ch > 14;
+        // Baseband.
+        if !five {
+            self.set32(0x0808, 1 << 28);
+            self.clr32(0x0454, 1 << 7);
+            self.clr32(0x0a80, 1 << 18);
+            self.mask32(0x0814, 0xFC00, 15);
+            self.mask32(0x0c1c, 0xf00, 0);
+            self.mask32(0x0860, 0x1ffe_0000, 0x96a);
+            if ch == 14 {
+                self.w32(0x0a24, 0xb81c);
+                self.mask32(0x0a28, 0xffff, 0);
+                self.w32(0x0aac, 0x3667);
+            } else {
+                self.w32(0x0a24, self.ch_param[0]);
+                self.mask32(0x0a28, 0xffff, self.ch_param[1] & 0xffff);
+                self.w32(0x0aac, self.ch_param[2]);
+            }
+        } else {
+            self.set32(0x0a80, 1 << 18);
+            self.set32(0x0454, 1 << 7);
+            self.clr32(0x0808, 1 << 28);
+            self.mask32(0x0814, 0xFC00, 15);
+            let sub = if ch <= 64 {
+                1
+            } else if ch <= 144 {
+                2
+            } else {
+                3
+            };
+            self.mask32(0x0c1c, 0xf00, sub);
+            let f = if ch <= 48 {
+                0x494
+            } else if ch <= 64 {
+                0x453
+            } else if ch <= 116 {
+                0x452
+            } else {
+                0x412
+            };
+            self.mask32(0x0860, 0x1ffe_0000, f);
+        }
+        let v = self.r32(0x08ac);
+        self.w32(0x08ac, (v & 0xffcf_fc00) | 0x1001_0000);
+        self.set32(0x08c4, 1 << 30);
+        // Baseband swing.
+        let s = hw::swing(if five { self.efuse.swing_5g } else { self.efuse.swing_2g });
+        self.mask32(0x0c1c, 0xffe0_0000, s);
+        // MAC.
+        self.w8(reg::DATA_SC, 0);
+        self.clr32(0x0668, (1 << 7) | (1 << 8));
+        self.mask32(reg::AFE_CTRL1, 0x0030_0000, 0);
+        self.w8(reg::USTIME_TSF, 80);
+        self.w8(reg::USTIME_EDCA, 80);
+        if five {
+            self.set8(reg::CCK_CHECK, 1 << 7);
+        } else {
+            self.clr8(reg::CCK_CHECK, 1 << 7);
+        }
+        // Radio.
+        let mut rf = self.rf_read(0x18);
+        rf &= !((1 << 16) | (1 << 9) | (1 << 8) | 0xff | (1 << 18) | (1 << 17) | (1 << 11) | (1 << 10));
+        if five {
+            rf |= (1 << 16) | (1 << 8);
+        }
+        rf |= ch as u32;
+        if (100..=140).contains(&ch) {
+            rf |= 1 << 17;
+        } else if ch > 140 {
+            rf |= 1 << 18;
+        }
+        rf |= (1 << 11) | (1 << 10);
+        if !five {
+            self.switch_rf(if self.efuse.rfe_btg { 0 } else { 1 });
+            self.rf_mask(0xdf, 1 << 6, 1);
+            self.rf_mask(0x64, 0xf, 0xf);
+        } else {
+            self.switch_rf(2);
+            self.rf_mask(0xdf, 1 << 6, 0);
+        }
+        self.rf_write(0x18, rf);
+        self.rf_mask(0xb8, 1 << 19, 0);
+        self.rf_mask(0xb8, 1 << 19, 1);
+        // Receive filters, 20 MHz.
+        self.mask32(0x0948, 0x3000_0000, 2);
+        self.mask32(0x094c, 0x3000_0000, 2);
+        self.set32(0x0c20, 1 << 31);
+        self.clr32(0x08f0, 1 << 31);
+        // Transmit power.
+        let idx = hw::power_indexes(&self.efuse.power, ch);
+        for (i, w) in idx.chunks(4).enumerate() {
+            self.w32(reg::TXPWR_BASE + (i as u16) * 4, u32::from_le_bytes([w[0], w[1], w[2], w[3]]));
+        }
+        self.channel = ch;
+    }
+
+    /// The firmware's I/Q calibration; true when it reported done.
+    pub fn iqk(&mut self) -> bool {
+        if self.h2c_packet(hw::H2C_IQK, &[0]).is_err() {
+            return false;
+        }
+        let ok = justdrv::wait_until(6000, || self.rf_read(0x08) == 0xabcde);
+        self.rf_write(0x08, 0);
+        ok
+    }
+
+    // -- Running -------------------------------------------------------------
+
+    /// One 802.11 frame out, on the management or best-effort ring.
+    pub fn tx(&mut self, frame: &[u8], data: bool) -> Result<(), &'static str> {
+        self.reclaim();
+        let group = frame[4] & 1 != 0;
+        let q = if data { hw::qsel::BE } else { hw::qsel::MGMT };
+        let t = hw::TxInfo::frame(frame.len() as u16, q, self.channel, group, data);
+        let desc = hw::tx_desc(&t);
+        let ring = if data { &mut self.be } else { &mut self.mgmt };
+        let wp = Self::ring_put(ring, &desc, frame, false)?;
+        let idx = ring.idx;
+        self.w16(idx, wp);
+        Ok(())
+    }
+
+    /// Takes back the slots the card has sent.
+    pub fn reclaim(&mut self) {
+        for i in 0..2 {
+            let r = if i == 0 { &mut self.mgmt } else { &mut self.be };
+            let hw_rp = ((self.bar.read32(r.idx as usize) >> 16) & 0xfff) as u16;
+            if hw_rp < r.len && hw_rp != r.rp {
+                let n = (hw_rp + r.len - r.rp) % r.len;
+                self.tx_done += n as u32;
+                r.rp = hw_rp;
+            }
+        }
+    }
+
+    /// The frames the card has received since the last call.
+    pub fn poll_rx(&mut self) -> Vec<Frame> {
+        let mut out = Vec::new();
+        let hw_wp = ((self.r32(reg::RXQ_IDX) >> 16) & 0xfff) as usize;
+        if hw_wp >= RX_SLOTS {
+            return out;
+        }
+        let mut rp = self.rx.rp as usize;
+        while rp != hw_wp {
+            let b = self.rx.bufs[rp].as_slice();
+            if let Some(Rx { len, start, crc_err, icv_err, c2h, phy, .. }) = hw::rx_desc(b) {
+                if !c2h && !crc_err && !icv_err && len >= 4 + 10 && start + len <= b.len() {
+                    let rssi = phy.map(|p| hw::rx_rssi(&b[p..(p + 32).min(b.len())], self.efuse.rfe)).unwrap_or(-100);
+                    // The card leaves the FCS on.
+                    out.push(Frame { data: b[start..start + len - 4].to_vec(), rssi });
+                } else if !c2h {
+                    self.rx_bad += 1;
+                }
+            }
+            self.rx_refill(rp);
+            rp = (rp + 1) % RX_SLOTS;
+        }
+        self.rx.rp = rp as u16;
+        self.w16(reg::RXQ_IDX, rp as u16);
+        out
+    }
+
+    pub fn irq_enable(&self) {
+        self.w32(reg::HIMR0, hw::irq::HIMR0);
+        self.w32(reg::HIMR1, hw::irq::HIMR1);
+        self.w32(reg::HIMR3, hw::irq::HIMR3);
+    }
+
+    pub fn irq_ack(&self) {
+        for a in [reg::HISR0, reg::HISR1, reg::HISR3] {
+            let v = self.r32(a);
+            if v != 0 && v != u32::MAX {
+                self.w32(a, v);
+            }
+        }
+    }
+}

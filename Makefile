@@ -460,6 +460,7 @@ check:
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p rtw8852be --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p iwlwifi --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p mt7921e --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p rtw88 --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p intelgpu --lib
 	cd tools && $(CARGO) test --release
 
