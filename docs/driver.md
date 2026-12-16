@@ -652,6 +652,7 @@ della scheda non funzionano.
 | `rtl8169` | Realtek RTL8169 (I/O, linea classica), RTL8111/8168 (MSI, MSI-X), RTL8125 2,5 Gbit (MSI-X) | provato su modello |
 | `rtl8169` | Realtek RTL810x e le altre revisioni | stessa interfaccia, non provato su hardware |
 | `iwlwifi` | Wi-Fi Intel AX200, AX201, AX210, AX211 (e le CNVi Killer) | scritto per intero (accensione, firmware e PNVM da `system/firmware/iwlwifi`, comandi di inizio, contesti, stazioni e code, ricezione, trasmissione, `wifi_register`); ricerca, cifratura e velocità le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
+| `mt7921e` | Wi-Fi MediaTek MT7921, MT7922 e MT7920 (AMD RZ608/RZ616, Wi-Fi 6/6E) | scritto per intero (proprietà della scheda, anelli DMA, patch della ROM e codice RAM da `system/firmware/mediatek`, messaggi MCU, indirizzo MAC, record BSS e stazione, ricezione, trasmissione, `wifi_register`); ricerca, cifratura e velocità le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `rtw8852be` | Wi-Fi Realtek RTL8852BE (`10ec:b852`, `10ec:b85b`) | scritto per intero (firmware, MAC, tabelle di BB e RF, canali, ricezione, trasmissione, `wifi_register`), ma senza calibrazioni della radio né tabelle della potenza; ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `ps2kbd`, `ps2mouse` | tastiera e mouse PS/2 | provati |
 | `i2cdw` | controller I²C DesignWare: Intel LPSS (Skylake e successivi, Apollo/Gemini Lake, per classe PCI) e AMD (`AMDI0010`, `AMD0010`) | provato su un controller simulato (`cargo test -p justi2c`); sull'hardware vero non verificato |
@@ -679,7 +680,7 @@ Il Wi-Fi c'è sopra il driver: la stazione del kernel (`justwifi`: reti
 aperte, WPA2-PSK, WPA3-SAE con PMF, CCMP) è provata con `make test-wifi`,
 dove una scheda virtio porta i frame 802.11 fino a un simulatore di access
 point (`scripts/wifi/apsim.py`). I driver per le schede vere, `iwlwifi`
-(Intel) e `rtw8852be` (Realtek), sono scritti ma non ancora provati su
+(Intel), `rtw8852be` (Realtek) e `mt7921e` (MediaTek), sono scritti ma non ancora provati su
 hardware.
 
 Mancano ancora i driver per: l'accelerazione e il cambio di risoluzione
@@ -689,7 +690,7 @@ di rendering ma non è ancora provato su hardware), lettori di schede Realtek e 
 
 ### Provare un driver sul computer vero
 
-I driver scritti senza la scheda (`iwlwifi`, `rtw8852be`, `intelgpu`)
+I driver scritti senza la scheda (`iwlwifi`, `rtw8852be`, `mt7921e`, `intelgpu`)
 scrivono ogni passo nel registro di sistema. Per mandarlo a chi sviluppa:
 si avvia justOS dalla chiavetta, si inserisce una seconda chiavetta (FAT32) e
 nel Terminale si scrive `log save`: il registro finisce in

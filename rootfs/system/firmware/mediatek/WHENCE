@@ -1,0 +1,19 @@
+Firmware for MediaTek Wi-Fi 6 and 6E cards (MT7921, MT7922, MT7920),
+loaded by the mt7921e driver (system/drivers/mt7921e).
+
+Source: linux-firmware, https://gitlab.com/kernel-firmware/linux-firmware
+Branch: main, fetched 2026-12-16. Files not modified.
+Licence: LICENCE.mediatek
+
+File: mediatek/WIFI_MT7922_patch_mcu_1_1_hdr.bin
+  sha256 88170a049a9447da71597d4130517a696936c70b58f1b3075aadfd0bc9483397
+File: mediatek/WIFI_MT7961_patch_mcu_1_2_hdr.bin
+  sha256 66adf9aef58a44ae8d3b572f81eb8d9c7ca7a67e72d2367ae9c2972a080d7935
+File: mediatek/WIFI_MT7961_patch_mcu_1a_2_hdr.bin
+  sha256 a766c4e39815e554c80ce5b1596095ff283a60db93356679fecd6494f71cee23
+File: mediatek/WIFI_RAM_CODE_MT7922_1.bin
+  sha256 c9ec89b9c819998d1a90542ca8d4ef623edcf73404eb250744f71cea438cef85
+File: mediatek/WIFI_RAM_CODE_MT7961_1.bin
+  sha256 2a4718927c29a557463a42b7cb79172dac985bf4a2d9889c61c8c1defece48b8
+File: mediatek/WIFI_RAM_CODE_MT7961_1a.bin
+  sha256 3edec74ffe341b917e7fa4ddb2b68851411f2416555f10619a5900fa4b141e6c

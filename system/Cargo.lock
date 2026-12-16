@@ -375,6 +375,13 @@ name = "justzip"
 version = "0.18.0"
 
 [[package]]
+name = "mt7921e"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "nvme"
 version = "1.1.0"
 dependencies = [

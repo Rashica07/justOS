@@ -1,0 +1,70 @@
+# mt7921e: MediaTek Wi-Fi 6 e 6E
+
+Il driver delle schede Wi-Fi MediaTek MT7921 (AMD RZ608), MT7922 (AMD
+RZ616) e MT7920, molto diffuse nei portatili AMD e nelle schede madri
+recenti. **Non è provato su hardware.** Tutti i passi sono scritti; ognuno
+scrive nel registro cosa ha fatto, così un avvio sulla scheda vera dice
+dove si ferma.
+
+| Chip | ID PCI | Firmware |
+|---|---|---|
+| MT7921 (RZ608) | `14c3:7961`, `14c3:0608` | `WIFI_MT7961_patch_mcu_1_2_hdr.bin`, `WIFI_RAM_CODE_MT7961_1.bin` |
+| MT7922 (RZ616) | `14c3:7922`, `14c3:0616` | `WIFI_MT7922_patch_mcu_1_1_hdr.bin`, `WIFI_RAM_CODE_MT7922_1.bin` |
+| MT7920 | `14c3:7920` (o `7961` con il bit di strapping) | `WIFI_MT7961_patch_mcu_1a_2_hdr.bin`, `WIFI_RAM_CODE_MT7961_1a.bin` |
+
+I passi:
+
+1. mappa i registri (il primo BAR di memoria, 1 MiB; il resto dello spazio
+   della scheda si raggiunge con la finestra L1);
+2. prende la scheda dal suo firmware (proprietà del driver), legge l'id del
+   chip, resetta il sottosistema Wi-Fi, prepara e avvia gli anelli DMA
+   (dati, comandi, download del firmware; eventi, rapporti, frame ricevuti);
+3. sceglie la patch della ROM e il codice RAM da `system/firmware/mediatek`
+   e li scompone (sezioni e regioni, indirizzi, modi di cifratura);
+4. carica la patch (con il semaforo del firmware) e il codice RAM, lo
+   avvia e aspetta che dica di essere pronto;
+5. legge l'indirizzo MAC (la capacità della scheda, `GET_NIC_CAPAB`);
+6. la calibrazione dall'eFuse e le impostazioni del MAC (frame 802.11 così
+   come arrivano, lunghezza massima, tabella delle stazioni pulita);
+7. accende il MAC e la radio (e il LED), dice i canali, il percorso di
+   ricezione, il nostro dispositivo, il filtro aperto a tutte le reti;
+8. il thread di ricezione (l'interruzione più un giro ogni 10 ms);
+9. la radio registrata con `wifi_register` (canali 1-13 e i canali a 5 GHz
+   senza DFS: 36-48, 149-165).
+
+Dopo, la stazione del kernel (`justwifi`) fa la ricerca delle reti,
+l'autenticazione e WPA2/WPA3: il driver cambia canale (`CHANNEL_SWITCH`),
+manda e riceve frame 802.11 grezzi. Al primo frame di gestione verso un
+access point dà al firmware il suo BSS e la sua stazione; all'associazione
+li segna come collegati con l'AID; quando il collegamento finisce li
+toglie. I frame partono a velocità fisse: CCK 1M (2,4 GHz) o OFDM 6M
+(5 GHz) per la gestione, OFDM 24M per i dati; la cifratura CCMP la fa il
+kernel.
+
+Mancano: la ricerca fatta dal firmware, la cifratura in hardware, il
+controllo della velocità, il risparmio energetico, i canali DFS, i 6 GHz,
+le tabelle regolatorie (CLC), l'MT7925 (parla un altro insieme di comandi).
+
+Il codice è diviso così: `fw.rs` (la mappa dei registri, i file del
+firmware, i messaggi MCU, i descrittori di trasmissione e ricezione) è una
+libreria provata con `make check`, anche sui file del firmware veri;
+`dev.rs` (registri, anelli, comandi, caricamento del firmware), `radio.rs`
+(passi 7-9) e `main.rs` sono il driver.
+
+Ogni passo scrive una riga `mt7921e: stage N: ...` nel registro (`log` nel
+terminale, o la seriale): sono le righe da mandare dopo un avvio sulla
+scheda vera. Se tutto va bene l'ultima è `stage 9: Wi-Fi radio N
+registered`; se un passo non riesce, la riga `stage N failed` dice cosa
+aspettava e il valore del registro. Ogni attesa ha un limite di tempo.
+
+## Licenze
+
+- **Codice.** Registri, strutture e sequenze vengono dal driver mt76 di
+  Linux (`mt7921/pci.c`, `mt7921/pci_mcu.c`, `mt7921/init.c`,
+  `mt7921/mcu.c`, `mt7921/main.c`, `mt792x_*.c`, `mt76_connac_mcu.c`,
+  `mt76_connac_mac.c`, `dma.c`), Copyright (C) 2016-2024 MediaTek Inc. e
+  altri, licenza ISC. Il codice è riscritto in Rust, nessuna riga copiata.
+- **Firmware.** I file di `rootfs/system/firmware/mediatek` vengono da
+  linux-firmware (`mediatek/`, sha256 in `WHENCE`), non modificati.
+  Licenza: `LICENCE.mediatek` (ridistribuibile in forma binaria, senza
+  modifiche, con quell'avviso).

@@ -1,0 +1,13 @@
+# MediaTek Wi-Fi 6 and 6E cards: MT7921 (AMD RZ608), MT7922 (AMD RZ616),
+# MT7920 (firmware from system/firmware/mediatek). Not yet tried on a card.
+# See README.md.
+name        = mt7921e
+version     = 0.1.0
+class       = network
+description = MediaTek Wi-Fi 6/6E card (MT7921, MT7922, MT7920)
+author      = justOS
+match       = pci 14c3:7961
+match       = pci 14c3:7922
+match       = pci 14c3:0608
+match       = pci 14c3:0616
+match       = pci 14c3:7920
