@@ -18,6 +18,7 @@ extern crate alloc;
 use alloc::vec::Vec;
 
 pub mod table8821c;
+pub mod table8822b;
 pub mod table8822c;
 
 /// Register addresses (reg.h, rtw8821c.h, pci.h).
@@ -132,6 +133,7 @@ pub mod irq {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Chip {
     Rtl8821c,
+    Rtl8822b,
     Rtl8822c,
 }
 
@@ -139,6 +141,7 @@ impl Chip {
     pub fn from_pci(vendor: u16, device: u16) -> Option<Chip> {
         match (vendor, device) {
             (0x10ec, 0xb821) | (0x10ec, 0xc821) => Some(Chip::Rtl8821c),
+            (0x10ec, 0xb822) => Some(Chip::Rtl8822b),
             (0x10ec, 0xc822) | (0x10ec, 0xc82f) => Some(Chip::Rtl8822c),
             _ => None,
         }
@@ -146,12 +149,14 @@ impl Chip {
     pub fn name(self) -> &'static str {
         match self {
             Chip::Rtl8821c => "RTL8821CE",
+            Chip::Rtl8822b => "RTL8822BE",
             Chip::Rtl8822c => "RTL8822CE",
         }
     }
     pub fn firmware(self) -> &'static str {
         match self {
             Chip::Rtl8821c => "rtw88/rtw8821c_fw.bin",
+            Chip::Rtl8822b => "rtw88/rtw8822b_fw.bin",
             Chip::Rtl8822c => "rtw88/rtw8822c_fw.bin",
         }
     }
@@ -159,24 +164,28 @@ impl Chip {
     pub fn efuse_sizes(self) -> (usize, usize, usize) {
         match self {
             Chip::Rtl8821c => (512, 512, 96),
+            Chip::Rtl8822b => (1024, 768, 96),
             Chip::Rtl8822c => (512, 768, 124),
         }
     }
     pub fn fifo(self) -> Fifo {
         match self {
             Chip::Rtl8821c => FIFO_8821C,
+            Chip::Rtl8822b => FIFO_8822B,
             Chip::Rtl8822c => FIFO_8822C,
         }
     }
     pub fn power_on(self) -> &'static [Pwr] {
         match self {
             Chip::Rtl8821c => &POWER_ON,
+            Chip::Rtl8822b => &POWER_ON_8822B,
             Chip::Rtl8822c => &POWER_ON_8822C,
         }
     }
     pub fn power_off(self) -> &'static [Pwr] {
         match self {
             Chip::Rtl8821c => &POWER_OFF,
+            Chip::Rtl8822b => &POWER_OFF_8822B,
             Chip::Rtl8822c => &POWER_OFF_8822C,
         }
     }
@@ -184,8 +193,24 @@ impl Chip {
     /// highest index.
     pub fn power_scale(self) -> (i32, i32) {
         match self {
-            Chip::Rtl8821c => (1, 0x3f),
+            Chip::Rtl8821c | Chip::Rtl8822b => (1, 0x3f),
             Chip::Rtl8822c => (2, 0x7f),
+        }
+    }
+    /// What init_system_cfg sets in the high byte of SYS_FUNC_EN.
+    pub fn sys_func_en(self) -> u8 {
+        match self {
+            Chip::Rtl8822b => 0xDC,
+            _ => 0xD8,
+        }
+    }
+    /// The radio's serial write and direct read registers of a path.
+    pub fn rf_regs(self, path: u8) -> (u16, u16) {
+        let b = path as usize & 1;
+        match self {
+            Chip::Rtl8821c => (0x0C90, 0x2800),
+            Chip::Rtl8822b => ([0x0C90, 0x0E90][b], [0x2800, 0x2C00][b]),
+            Chip::Rtl8822c => ([0x1808, 0x4108][b], [0x3C00, 0x4C00][b]),
         }
     }
 }
@@ -286,8 +311,32 @@ pub fn rf_op(path: u8, a: u32, d: u32) -> Op {
 pub fn tables(chip: Chip, c: Cond) -> Vec<Op> {
     match chip {
         Chip::Rtl8821c => tables_8821c(c),
+        Chip::Rtl8822b => tables_8822b(c),
         Chip::Rtl8822c => tables_8822c(c),
     }
+}
+
+/// RTL8822B: MAC, baseband, AGC, radio A; radio B comes from
+/// [`rf_b_8822b`] on two-path cards (Linux loads rf_path_num paths).
+fn tables_8822b(c: Cond) -> Vec<Op> {
+    let mut v = Vec::new();
+    walk(&table8822b::MAC, c, |a, d| v.push(mac_op(a, d)));
+    walk(&table8822b::BB, c, |a, d| v.push(bb_op(a, d)));
+    walk(&table8822b::AGC, c, |a, d| v.push(bb_op(a, d)));
+    walk(&table8822b::RF_A, c, |a, d| {
+        v.push(rf_op(0, a, d));
+        v.push(Op::Delay(1));
+    });
+    v
+}
+
+pub fn rf_b_8822b(c: Cond) -> Vec<Op> {
+    let mut v = Vec::new();
+    walk(&table8822b::RF_B, c, |a, d| {
+        v.push(rf_op(1, a, d));
+        v.push(Op::Delay(1));
+    });
+    v
 }
 
 fn tables_8821c(c: Cond) -> Vec<Op> {
@@ -430,6 +479,26 @@ pub fn efuse_parse(log: &[u8], chip: Chip) -> Option<Efuse> {
                 channel_plan: log[0xb8],
                 power: txpwr(log, two, path(0) + 15),
                 power_b: TxPower::default(),
+            })
+        }
+        Chip::Rtl8822b => {
+            if log.len() < 0xd6 {
+                return None;
+            }
+            let mut mac = [0u8; 6];
+            mac.copy_from_slice(&log[0xd0..0xd6]);
+            Some(Efuse {
+                mac,
+                rfe: log[0xca],
+                pkg: 0,
+                rfe_btg: false,
+                xtal: log[0xb9],
+                thermal: log[0xba],
+                swing_2g: log[0xc6],
+                swing_5g: log[0xc7],
+                channel_plan: log[0xb8],
+                power: txpwr(log, path(0), path(0) + 15),
+                power_b: txpwr(log, path(1), path(1) + 15),
             })
         }
         Chip::Rtl8822c => {
@@ -638,6 +707,7 @@ const fn fifo(txff_size: u32, rxff_size: u32, drv: u32, csi: u32, queues: [u32; 
 }
 
 pub const FIFO_8821C: Fifo = fifo(65536, 16384, 8, 0, [16, 16, 16, 14]);
+pub const FIFO_8822B: Fifo = fifo(262144, 24576, 8, 0, [64, 64, 64, 64]);
 pub const FIFO_8822C: Fifo = fifo(262144, 24576, 16, 50, [64, 64, 64, 64]);
 
 /// TXDMA_PQ_MAP: HI high (3), MG extra (0), BK low (1), BE low (1),
@@ -690,6 +760,51 @@ pub static POWER_ON: [Pwr; 18] = [
 pub static POWER_OFF: [Pwr; 12] = [
     W(0x93, B3, 0),
     W(0x1F, 0xff, 0),
+    W(0x49, B1, 0),
+    W(0x06, B0, B0),
+    W(0x02, B1, 0),
+    W(0x05, B1, B1),
+    Poll(0x05, B1, 0),
+    W(0x20, B3, 0),
+    W(0x67, B5, 0),
+    W(0x05, B2, B2),
+    W(0x81, B7 | B6, 0),
+    W(0x90, B1, 0),
+];
+
+/// RTL8822B, PCIe: card disabled to card emulation to active. The writes
+/// to 0x10A8-0x10AA after 0x20 are for cut C only: [`CUT_C_8822B`],
+/// written once the sequence is done.
+pub static POWER_ON_8822B: [Pwr; 19] = [
+    W(0x05, B3 | B4 | B7, 0),
+    W(0x300, 0xff, 0),
+    W(0x301, 0xff, 0),
+    W(0x12, B1, 0),
+    W(0x12, B0, B0),
+    W(0x05, B4 | B3 | B2, 0),
+    W(0x75, B0, B0),
+    Poll(0x06, B1, B1),
+    W(0x75, B0, 0),
+    W(0x06, B0, B0),
+    W(0x05, B7, 0),
+    W(0x05, B4 | B3, 0),
+    W(0x05, B0, B0),
+    Poll(0x05, B0, 0),
+    W(0x20, B3, B3),
+    W(0x29, 0xff, 0xF9),
+    W(0x24, B2, 0),
+    W(0x74, B5, B5),
+    W(0xAF, B5, B5),
+];
+
+/// Written after POWER_ON_8822B on cut C.
+pub static CUT_C_8822B: [Pwr; 3] = [W(0x10A8, 0xff, 0), W(0x10A9, 0xff, 0xef), W(0x10AA, 0xff, 0x0c)];
+
+/// RTL8822B, PCIe: active to card emulation to card disabled.
+pub static POWER_OFF_8822B: [Pwr; 13] = [
+    W(0x93, B3, 0),
+    W(0x1F, 0xff, 0),
+    W(0xEF, 0xff, 0),
     W(0x49, B1, 0),
     W(0x06, B0, B0),
     W(0x02, B1, 0),
@@ -919,6 +1034,20 @@ pub fn rx_rssi_8822c(phy: &[u8], paths: u8, bnd: (u8, u8)) -> i8 {
         }
         _ => {}
     }
+    best.clamp(-100, 0) as i8
+}
+
+/// The RTL8822B received signal in dBm (query_phy_status_page0/1): CCK
+/// on path A only, OFDM the stronger path.
+pub fn rx_rssi_8822b(phy: &[u8], paths: u8) -> i8 {
+    if phy.len() < 4 {
+        return -100;
+    }
+    let best = match phy[0] & 0xf {
+        0 => phy[1] as i32 - 110,
+        1 => [phy[1], phy[2]].iter().take(paths.clamp(1, 2) as usize).map(|&p| p as i32 - 110).max().unwrap_or(-100),
+        _ => -100,
+    };
     best.clamp(-100, 0) as i8
 }
 
@@ -1316,6 +1445,53 @@ mod tests {
         assert_eq!(Chip::from_pci(0x10ec, 0xc822), Some(Chip::Rtl8822c));
         assert_eq!(Chip::from_pci(0x10ec, 0xc82f), Some(Chip::Rtl8822c));
         assert_eq!(Chip::from_pci(0x10ec, 0x8852), None);
+    }
+
+    #[test]
+    fn chip_8822b() {
+        let c = Chip::Rtl8822b;
+        assert_eq!(Chip::from_pci(0x10ec, 0xb822), Some(c));
+        let f = c.fifo();
+        assert_eq!(f.txff_pages, 2048);
+        assert_eq!(f.boundary, 1996);
+        assert_eq!(f.fw_txbuf, 2044);
+        assert_eq!(f.h2cq, 2036);
+        assert_eq!(f.pub_pages, 1996 - 256 - 1);
+        assert_eq!(c.rf_regs(1), (0x0E90, 0x2C00));
+        assert_eq!(c.sys_func_en(), 0xDC);
+        // rfe 2 tables: radio A only here, B apart.
+        let ops = tables(c, Cond::new(2, 0, 2));
+        assert!(ops.iter().any(|o| matches!(o, Op::W8(..))));
+        assert!(!ops.iter().any(|o| matches!(o, Op::Rf(1, ..))));
+        let n = ops.iter().filter(|o| matches!(o, Op::Rf(0, ..))).count();
+        assert!(n > 300, "{n}");
+        assert!(rf_b_8822b(Cond::new(2, 0, 2)).len() > 300);
+        for &[a, _] in table8822b::RF_A.as_chunks::<2>().0.iter().chain(table8822b::RF_B.as_chunks::<2>().0) {
+            if a & 0xc000_0000 == 0 {
+                assert!(a < 0x100 || a == 0xffe, "{a:#x}");
+            }
+        }
+        // eFuse: one block of the MAC address at 0xd0.
+        let mut log = alloc::vec![0xffu8; 768];
+        log[0xca] = 5;
+        log[0xd0..0xd6].copy_from_slice(&[0, 0xe0, 0x4c, 1, 2, 3]);
+        log[0x10 + 42] = 40;
+        let e = efuse_parse(&log, c).unwrap();
+        assert_eq!((e.rfe, e.mac[1], e.power_b.cck[0]), (5, 0xe0, 40));
+        let mut p = [0u8; 8];
+        p[0] = 1;
+        p[1] = 40;
+        p[2] = 60;
+        assert_eq!(rx_rssi_8822b(&p, 2), -50);
+        assert_eq!(rx_rssi_8822b(&p, 1), -70);
+        p[0] = 0;
+        assert_eq!(rx_rssi_8822b(&p, 2), -70);
+        assert_eq!(POWER_ON_8822B.len() + CUT_C_8822B.len(), 22);
+        let Ok(b) = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../rootfs/system/firmware/rtw88/rtw8822b_fw.bin")) else {
+            return;
+        };
+        let f = fw_parse(&b).unwrap();
+        assert_eq!((f.count, f.version), (2, 30));
     }
 
     #[test]

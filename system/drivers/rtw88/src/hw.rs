@@ -30,7 +30,7 @@ const RCR_AAP: u32 = 1 << 0;
 const RCR_ADF: u32 = 1 << 11;
 const RCR_APP_PHYSTS: u32 = 1 << 28;
 /// What mac_init writes to RCR.
-const RCR_INIT: u32 = 0xE400_220E;
+pub(crate) const RCR_INIT: u32 = 0xE400_220E;
 
 const TX_BUF: usize = 2560;
 const RX_BUF: usize = 11478;
@@ -183,26 +183,20 @@ impl Dev {
 
     /// A radio register of `path` (0 A, 1 B), 20 bits.
     pub fn rf_read(&self, path: u8, addr: u8) -> u32 {
-        let base = match self.chip {
-            Chip::Rtl8821c => reg::RF_READ_BASE,
-            Chip::Rtl8822c => [0x3c00, 0x4c00][path as usize & 1],
-        };
+        let base = self.chip.rf_regs(path).1;
         self.r32(base + ((addr as u16) << 2)) & 0xfffff
     }
 
-    /// RTL8821C through the serial interface; RTL8822C directly, address 0
-    /// through the serial interface (rtw_phy_write_rf_reg_mix).
+    /// RTL8821C and RTL8822B through the serial interface; RTL8822C
+    /// directly, address 0 through the serial interface
+    /// (rtw_phy_write_rf_reg_mix).
     pub fn rf_write(&self, path: u8, addr: u8, data: u32) {
-        let sipi = match self.chip {
-            Chip::Rtl8821c => reg::RF_WRITE,
-            Chip::Rtl8822c if addr != 0 => {
-                let a = [0x3c00u16, 0x4c00][path as usize & 1] + ((addr as u16) << 2);
-                self.mask32(a, 0xfffff, data);
-                self.udelay(1);
-                return;
-            }
-            Chip::Rtl8822c => [0x1808, 0x4108][path as usize & 1],
-        };
+        let (sipi, direct) = self.chip.rf_regs(path);
+        if self.chip == Chip::Rtl8822c && addr != 0 {
+            self.mask32(direct + ((addr as u16) << 2), 0xfffff, data);
+            self.udelay(1);
+            return;
+        }
         self.w32(sipi, (((addr as u32) << 20) | (data & 0xfffff)) & 0x0fff_ffff);
         self.udelay(13);
     }
@@ -259,12 +253,15 @@ impl Dev {
             return Ok(false);
         }
         self.run_power(if on { self.chip.power_on() } else { self.chip.power_off() })?;
+        if on && self.chip == Chip::Rtl8822b && self.cut == 2 {
+            self.run_power(&hw::CUT_C_8822B)?;
+        }
         Ok(true)
     }
 
     fn init_system_cfg(&self) {
         self.set32(reg::CPU_DMEM_CON, (1 << 16) | (1 << 8));
-        self.set8(reg::SYS_FUNC_EN + 1, 0xD8);
+        self.set8(reg::SYS_FUNC_EN + 1, self.chip.sys_func_en());
         let v = self.r8(reg::CR_EXT + 3);
         self.w8(reg::CR_EXT + 3, (v & 0xF0) | 0x0C);
         let f = self.r32(reg::MCUFW_CTRL);
@@ -293,7 +290,7 @@ impl Dev {
         self.mask32(reg::LDO_EFUSE_CTRL, (1 << 8) | (1 << 9), 0);
         // The 2.5 V LDO off.
         match self.chip {
-            Chip::Rtl8821c => self.clr8(reg::LDO_EFUSE_CTRL + 3, 0x80),
+            Chip::Rtl8821c | Chip::Rtl8822b => self.clr8(reg::LDO_EFUSE_CTRL + 3, 0x80),
             Chip::Rtl8822c => self.clr8(0x0029, 1),
         }
         let size = self.chip.efuse_sizes().0;
@@ -365,8 +362,8 @@ impl Dev {
             return Err(Fail("the card does not answer", id));
         }
         d.cut = ((id >> 12) & 0xf) as u8;
-        // RTL8822C: bit 27 says two transmit and receive paths.
-        if chip == Chip::Rtl8822c && id & (1 << 27) != 0 {
+        // RTL8822B/C: bit 27 says two transmit and receive paths.
+        if chip != Chip::Rtl8821c && id & (1 << 27) != 0 {
             d.paths = 2;
         }
         d.power_on()?;
@@ -374,6 +371,9 @@ impl Dev {
         let log = hw::efuse_logical(&phy, chip).ok_or(Fail("eFuse map is corrupt", 0))?;
         d.efuse = hw::efuse_parse(&log, chip).ok_or(Fail("eFuse map too short", log.len() as u32))?;
         d.efuse_phys = phy;
+        if chip == Chip::Rtl8822b && !crate::r8822b::rfe_supported(d.efuse.rfe) {
+            return Err(Fail("RFE type not supported (Linux knows 2, 3, 5)", d.efuse.rfe as u32));
+        }
         if chip == Chip::Rtl8822c {
             d.pci_tweaks_8822c();
         }
@@ -651,6 +651,7 @@ impl Dev {
         }
         match self.chip {
             Chip::Rtl8821c => self.chip_mac_init(),
+            Chip::Rtl8822b => self.mac_init_8822b(),
             Chip::Rtl8822c => self.mac_init_8822c(),
         }
         // Driver info (the PHY status) in front of each received frame.
@@ -735,8 +736,10 @@ impl Dev {
 
     /// Stage 6: the baseband and radio tables (Linux rtw8821c_phy_set_param).
     pub fn phy_set_param(&mut self) -> usize {
-        if self.chip == Chip::Rtl8822c {
-            return self.phy_set_param_8822c();
+        match self.chip {
+            Chip::Rtl8822c => return self.phy_set_param_8822c(),
+            Chip::Rtl8822b => return self.phy_set_param_8822b(),
+            Chip::Rtl8821c => {}
         }
         self.set8(reg::SYS_FUNC_EN, 1 << 6);
         self.set8(reg::SYS_FUNC_EN, 0x03);
@@ -789,10 +792,14 @@ impl Dev {
 
     /// Tunes to `ch`, 20 MHz (Linux rtw8821c_set_channel).
     pub fn set_channel(&mut self, ch: u8) {
-        if self.chip == Chip::Rtl8822c {
-            self.set_channel_8822c(ch);
-            self.channel = ch;
-            return;
+        match self.chip {
+            Chip::Rtl8822c => {
+                self.set_channel_8822c(ch);
+                self.channel = ch;
+                return;
+            }
+            Chip::Rtl8822b => return self.set_channel_8822b(ch),
+            Chip::Rtl8821c => {}
         }
         let five = ch > 14;
         // Baseband.
@@ -842,17 +849,7 @@ impl Dev {
         // Baseband swing.
         let s = hw::swing(if five { self.efuse.swing_5g } else { self.efuse.swing_2g });
         self.mask32(0x0c1c, 0xffe0_0000, s);
-        // MAC.
-        self.w8(reg::DATA_SC, 0);
-        self.clr32(0x0668, (1 << 7) | (1 << 8));
-        self.mask32(reg::AFE_CTRL1, 0x0030_0000, 0);
-        self.w8(reg::USTIME_TSF, 80);
-        self.w8(reg::USTIME_EDCA, 80);
-        if five {
-            self.set8(reg::CCK_CHECK, 1 << 7);
-        } else {
-            self.clr8(reg::CCK_CHECK, 1 << 7);
-        }
+        self.channel_mac(five);
         // Radio.
         let mut rf = self.rf_read(0, 0x18);
         rf &= !((1 << 16) | (1 << 9) | (1 << 8) | 0xff | (1 << 18) | (1 << 17) | (1 << 11) | (1 << 10));
@@ -888,6 +885,20 @@ impl Dev {
             self.w32(reg::TXPWR_BASE + (i as u16) * 4, u32::from_le_bytes([w[0], w[1], w[2], w[3]]));
         }
         self.channel = ch;
+    }
+
+    /// The MAC side of a 20 MHz channel (rtw_set_channel_mac).
+    pub(crate) fn channel_mac(&self, five: bool) {
+        self.w8(reg::DATA_SC, 0);
+        self.clr32(0x0668, (1 << 7) | (1 << 8));
+        self.mask32(reg::AFE_CTRL1, 0x0030_0000, 0);
+        self.w8(reg::USTIME_TSF, 80);
+        self.w8(reg::USTIME_EDCA, 80);
+        if five {
+            self.set8(reg::CCK_CHECK, 1 << 7);
+        } else {
+            self.clr8(reg::CCK_CHECK, 1 << 7);
+        }
     }
 
     /// The firmware's I/Q calibration; true when it reported done.
@@ -955,6 +966,7 @@ impl Dev {
                             let ps = &b[p..(p + 32).min(b.len())];
                             match self.chip {
                                 Chip::Rtl8821c => hw::rx_rssi(ps, self.efuse.rfe),
+                                Chip::Rtl8822b => hw::rx_rssi_8822b(ps, self.paths),
                                 Chip::Rtl8822c => hw::rx_rssi_8822c(ps, self.paths, self.cck_bnd),
                             }
                         })

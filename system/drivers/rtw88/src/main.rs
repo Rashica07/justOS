@@ -1,5 +1,5 @@
-//! Realtek 802.11ac PCIe Wi-Fi driver (RTL8821CE, RTL8822CE), not yet tried
-//! on a card.
+//! Realtek 802.11ac PCIe Wi-Fi driver (RTL8821CE, RTL8822BE,
+//! RTL8822CE), not yet tried on a card.
 //!
 //! What it does, each stage logged so that a run on the real card tells
 //! how far it got:
@@ -22,8 +22,8 @@
 //! Left out: 40/80 MHz, rate control (fixed legacy rates), hardware
 //! encryption (CCMP is done in software), Bluetooth coexistence, power
 //! tracking, the regulatory power limit tables, power saving, the RTL8822C
-//! DPK, the RTL8822BE; the RTL8822CE sends one stream on path A and
-//! receives on both.
+//! DPK; the RTL8822BE and RTL8822CE send one stream on path A and
+//! receive on both.
 //!
 //! The registers, tables and sequences come from the Linux rtw88 driver,
 //! Copyright(c) 2018-2019 Realtek Corporation, dual GPL-2.0/BSD-3-Clause
@@ -40,6 +40,7 @@ use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, E_NOMEM, RES_MEMORY}
 use rtw88_hw::{self as lib, Chip};
 
 mod hw;
+mod r8822b;
 mod r8822c;
 mod radio;
 
