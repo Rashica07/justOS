@@ -27,6 +27,7 @@ use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
 
+mod recover;
 mod volume;
 pub use volume::*;
 
@@ -38,6 +39,12 @@ pub const NODES_PER_BLOCK: usize = BLOCK_SIZE / NODE_SIZE;
 pub const DIRECT_EXTENTS: usize = 11;
 pub const INDIRECT_EXTENTS: usize = BLOCK_SIZE / 8;
 pub const MAX_EXTENTS: usize = DIRECT_EXTENTS + INDIRECT_EXTENTS;
+/// Where the superblock keeps whether the volume was closed cleanly: 0 for
+/// a volume made before the mark existed, [`OPEN`], or [`CLEAN`]. An older
+/// system writes 0 there, so it is never taken for clean.
+const STATE_AT: usize = 104;
+const OPEN: u8 = 2;
+const CLEAN: u8 = 1;
 pub const DIRENT_SIZE: usize = 64;
 /// The longest name, in bytes (as Linux's NAME_MAX; Windows programs, run
 /// through Wine, use long ones).
@@ -382,6 +389,9 @@ pub struct Fs<D: BlockDevice> {
     alloc_hint: u64,
     /// No free node below this one (so a search for one starts here).
     node_hint: NodeId,
+    /// The superblock on the disk says the volume was closed cleanly: the
+    /// bitmap can be trusted, and nothing was changed since.
+    clean: bool,
     clock: &'static dyn Clock,
 }
 
@@ -431,7 +441,7 @@ impl<D: BlockDevice> Fs<D> {
         for b in block_count..(bitmap.len() as u64 * 8) {
             bitmap[(b / 8) as usize] |= 1 << (b % 8);
         }
-        let mut fs = Fs { dev, sb, bitmap, alloc_hint: data_start as u64, node_hint: 2, clock };
+        let mut fs = Fs { dev, sb, bitmap, alloc_hint: data_start as u64, node_hint: 2, clean: true, clock };
         for i in 0..bitmap_blocks as u64 {
             fs.write_bitmap_block(i)?;
         }
@@ -448,6 +458,7 @@ impl<D: BlockDevice> Fs<D> {
         let mut b = [0u8; BLOCK_SIZE];
         dev.read_block(0, &mut b)?;
         let sb = Superblock::decode(&b)?;
+        let state = b[STATE_AT];
         if sb.block_count > dev.block_count() || sb.data_start as u64 >= sb.block_count {
             return Err(Error::Corrupt);
         }
@@ -461,7 +472,13 @@ impl<D: BlockDevice> Fs<D> {
         // The bitmap is the truth; the counter may be stale after a crash.
         let used: u64 = bitmap.iter().map(|b| b.count_ones() as u64).sum();
         sb.free_blocks = (bitmap.len() as u64 * 8).saturating_sub(used);
-        Ok(Fs { dev, sb, bitmap, alloc_hint, node_hint: 2, clock })
+        let clean = state == CLEAN;
+        let mut fs = Fs { dev, sb, bitmap, alloc_hint, node_hint: 2, clean, clock };
+        if !clean {
+            // Not closed cleanly: the bitmap may not agree with the nodes.
+            fs.rebuild_bitmap()?;
+        }
+        Ok(fs)
     }
 
     /// Does the block hold a JustFS superblock?
@@ -498,9 +515,21 @@ impl<D: BlockDevice> Fs<D> {
     }
 
     pub fn sync(&mut self) -> Result<()> {
-        if !self.read_only() {
-            self.write_superblock()?;
+        if self.read_only() {
+            return self.dev.flush();
         }
+        if !self.clean {
+            // The volume is closed cleanly only once everything written is
+            // on the disk: the mark goes after a flush, not with the rest.
+            self.dev.flush()?;
+            self.clean = true;
+            let done = self.write_superblock().and_then(|_| self.dev.flush());
+            if done.is_err() {
+                self.clean = false;
+            }
+            return done;
+        }
+        self.write_superblock()?;
         self.dev.flush()
     }
 
@@ -514,12 +543,11 @@ impl<D: BlockDevice> Fs<D> {
         self.dev.write_back()
     }
 
-    fn check_writable(&self) -> Result<()> {
+    fn check_writable(&mut self) -> Result<()> {
         if self.read_only() {
-            Err(Error::ReadOnly)
-        } else {
-            Ok(())
+            return Err(Error::ReadOnly);
         }
+        self.mark_open()
     }
 
     // ------------------------------------------------------------------
@@ -528,6 +556,7 @@ impl<D: BlockDevice> Fs<D> {
     fn write_superblock(&mut self) -> Result<()> {
         let mut b = [0u8; BLOCK_SIZE];
         self.sb.encode(&mut b);
+        b[STATE_AT] = if self.clean { CLEAN } else { OPEN };
         self.dev.write_block(0, &b)
     }
 
