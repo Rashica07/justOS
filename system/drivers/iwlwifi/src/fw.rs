@@ -322,6 +322,12 @@ pub fn firmware_for(hw_rev: u32, rf_id: u32) -> Option<(Family, &'static str, Op
         (0x330, 0x10A | 0x10B) => Some((Family::Gen2, "iwlwifi/iwlwifi-Qu-b0-hr-b0-77.ucode", None)),
         (0x350, 0x10A | 0x10B) => Some((Family::Gen2, "iwlwifi/iwlwifi-QuZ-a0-hr-b0-77.ucode", None)),
         (0x340, _) => Some((Family::Gen2, "iwlwifi/iwlwifi-cc-a0-77.ucode", None)),
+        // The JF radio (Wi-Fi 5: 9461, 9462, 9560) with the 22000 and AX211
+        // MACs: the same MLD firmware, no PNVM (cfg/22000.c, cfg/ax210.c).
+        (0x330, 0x105 | 0x108) if step >= 2 => Some((Family::Gen2, "iwlwifi/iwlwifi-Qu-c0-jf-b0-77.ucode", None)),
+        (0x330, 0x105 | 0x108) => Some((Family::Gen2, "iwlwifi/iwlwifi-Qu-b0-jf-b0-77.ucode", None)),
+        (0x350, 0x105 | 0x108) => Some((Family::Gen2, "iwlwifi/iwlwifi-QuZ-a0-jf-b0-77.ucode", None)),
+        (0x370, 0x105 | 0x108) => Some((Family::Ax210, "iwlwifi/iwlwifi-so-a0-jf-b0-77.ucode", None)),
         (0x370, 0x10D) => Some((Family::Ax210, "iwlwifi/iwlwifi-so-a0-gf-a0-89.ucode", Some("iwlwifi/iwlwifi-so-a0-gf-a0.pnvm"))),
         (0x420, 0x10D) => Some((Family::Ax210, "iwlwifi/iwlwifi-ty-a0-gf-a0-89.ucode", Some("iwlwifi/iwlwifi-ty-a0-gf-a0.pnvm"))),
         (0x470, 0x112) => Some((Family::Bz, "iwlwifi/iwlwifi-gl-c0-fm-c0-92.ucode", Some("iwlwifi/iwlwifi-gl-c0-fm-c0.pnvm"))),
@@ -375,6 +381,23 @@ mod tests {
     fn file(name: &str) -> Vec<u8> {
         let p = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../rootfs/system/firmware").join(name);
         std::fs::read(&p).unwrap_or_else(|e| panic!("{}: {e}", p.display()))
+    }
+
+    #[test]
+    fn jf_firmware() {
+        for (mac, rf, fam) in [(0x331, 0x105, Family::Gen2), (0x332, 0x108, Family::Gen2), (0x350, 0x105, Family::Gen2), (0x370, 0x105, Family::Ax210)] {
+            let (f, name, pnvm) = firmware_for(mac, rf << 12).unwrap();
+            assert!(f == fam && pnvm.is_none(), "{name}");
+            let data = file(name);
+            let u = Ucode::parse(&data).unwrap();
+            let [lmac, umac, _] = u.split().unwrap();
+            assert!(!lmac.is_empty() && !umac.is_empty(), "{name}");
+            assert!(u.has_capa(CAPA_MLD_API), "{name}: no MLD API");
+            assert_eq!(u.iml.is_some(), fam != Family::Gen2, "{name}");
+            assert!(matches!(u.cmd_version(0, 0x08, 0), 4 | 5), "{name}: PHY_CONTEXT");
+            assert_eq!(u.cmd_version(5, 0x17, 0), 3, "{name}: SCD_QUEUE_CONFIG");
+            assert!(matches!(u.cmd_version(0, 0x1C, 0), 9 | 10), "{name}: TX_CMD");
+        }
     }
 
     #[test]

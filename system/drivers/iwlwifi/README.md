@@ -1,6 +1,6 @@
 # iwlwifi: Intel Wi-Fi 5, 6, 6E e 7
 
-Il driver delle schede Wi-Fi Intel 9260, 9560 (Wi-Fi 5), AX200, AX201, AX210, AX211 e BE200 (e delle
+Il driver delle schede Wi-Fi Intel 9260, 9461, 9462, 9560 (Wi-Fi 5), AX200, AX201, AX210, AX211 e BE200 (e delle
 loro varianti integrate nel chipset, CNVi: Killer 1650/1675/1690 comprese).
 **Non è provato su hardware.** Tutti i passi sono scritti; ognuno scrive nel
 registro cosa ha fatto, così un avvio sulla scheda vera dice dove si ferma.
@@ -11,6 +11,8 @@ registro cosa ha fatto, così un avvio sulla scheda vera dice dove si ferma.
 | 9000 | 9560 (pu, integrata) | `30dc`, `31dc`, `9df0`, `a370` | `iwlwifi-9000-pu-b0-jf-b0-46.ucode` |
 | 22000 | AX200 (cc) | `8086:2723` | `iwlwifi-cc-a0-77.ucode` |
 | 22000 | AX201 (Qu, QuZ) | `02f0`, `06f0`, `34f0`, `3df0`, `4df0`, `43f0`, `a0f0` | `iwlwifi-Qu-b0/c0-hr-b0-77.ucode`, `iwlwifi-QuZ-a0-hr-b0-77.ucode` |
+| 22000 | 9461, 9462, 9560 (Qu, QuZ con radio JF) | gli stessi ID dell'AX201 | `iwlwifi-Qu-b0/c0-jf-b0-77.ucode`, `iwlwifi-QuZ-a0-jf-b0-77.ucode` |
+| AX210 | 9560 (so con radio JF) | gli stessi ID dell'AX211 | `iwlwifi-so-a0-jf-b0-77.ucode` (niente PNVM) |
 | AX210 | AX210 (ty) | `2725` | `iwlwifi-ty-a0-gf-a0-89.ucode` + `.pnvm` |
 | AX210 | AX211 (so) | `7a70`, `7af0`, `51f0`, `51f1`, `54f0`, `7f70` | `iwlwifi-so-a0-gf-a0-89.ucode` + `.pnvm` |
 | Bz | BE200 (gl, Wi-Fi 7) | `272b` | `iwlwifi-gl-c0-fm-c0-92.ucode` + `.pnvm` |

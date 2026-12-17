@@ -1,4 +1,4 @@
-Firmware for Intel Wi-Fi 5, 6, 6E and 7 cards (9260, 9560, AX200, AX201, AX210,
+Firmware for Intel Wi-Fi 5, 6, 6E and 7 cards (9260, 9461, 9462, 9560, AX200, AX201, AX210,
 AX211, BE200),
 loaded by the iwlwifi driver (system/drivers/iwlwifi).
 
@@ -34,6 +34,14 @@ File: intel/iwlwifi/iwlwifi-9260-th-b0-jf-b0-46.ucode
   sha256 05f4c12514fddfd56fea660b3d2eb6b6e6f4a87a324d5d40464050312ddca911
 File: intel/iwlwifi/iwlwifi-9000-pu-b0-jf-b0-46.ucode
   sha256 9a0c5d938646942f9798e6212579c25771e4bb44301cd409b82abe361ca2c3e0
+File: intel/iwlwifi/iwlwifi-Qu-b0-jf-b0-77.ucode
+  sha256 c7fb1927e212139f866caeea7994b6ca201c28f70164b37add9072a0ba1be131
+File: intel/iwlwifi/iwlwifi-Qu-c0-jf-b0-77.ucode
+  sha256 e4a8cd2e56a522187ee151c1ced152a5e705fd9a138423ad202ff75ba4062b43
+File: intel/iwlwifi/iwlwifi-QuZ-a0-jf-b0-77.ucode
+  sha256 6b9013d1c9987042ad6a62e28a8e142c8a1f0348d783176a290be549d8902262
+File: intel/iwlwifi/iwlwifi-so-a0-jf-b0-77.ucode
+  sha256 ae917df64eb5b155cbefff3c147c6f8fa9a30c9ab523fa31782234337be3bad0
 
 Licence: Redistributable. See LICENCE.iwlwifi_firmware for details
 (the same entry of linux-firmware's WHENCE). Unmodified.
