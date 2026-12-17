@@ -107,7 +107,7 @@ The technical documentation, in Italian, is in [`docs/`](docs): start from
 
 Thanks to everyone who has helped make justOS better:
 
-- [Kristian Gjergji](https://github.com/Kristiani0018): JustFS recovers
+- [Kristian Gjergji (@Rashica07)](https://github.com/Rashica07): JustFS recovers
   safely after a power cut.
 
 ## License
