@@ -1,5 +1,8 @@
-//! Stages 8-10 on the 9000 family (9260, 9560): the INIT image's
-//! calibration, the RT image's set-up for a station, and the running radio.
+//! Stages 8-10 on the 9000 family (9260, 9560) and the older 8000 and
+//! 7000 ones: the INIT image's calibration, the RT image's set-up for a
+//! station, and the running radio. The older two read their MAC address
+//! from the NVM in the INIT image and report each frame's channel and
+//! signal in a notification of its own (REPLY_RX_PHY_CMD) before it.
 //!
 //! INIT: antennas, PHY_CONFIGURATION, and the calibration results it sends
 //! back (kept in a [`legacy::PhyDb`]) until INIT_COMPLETE. RT: its paging
@@ -25,7 +28,7 @@ use core::ffi::c_void;
 use core::sync::atomic::{AtomicU32, AtomicU8, Ordering};
 use iwl_fw::cmd::{self, Id};
 use iwl_fw::legacy::{self, Mac, Sta, TxParams};
-use iwl_fw::{rx, tx, Ucode};
+use iwl_fw::{rx, tx, Old, Ucode};
 use justdrv::{Event, Mutex, Status, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, OK};
 
 /// The channels tuned to here: 2.4 GHz 1-13 and the 5 GHz channels
@@ -48,12 +51,35 @@ pub(crate) struct Gen1Fw {
     pub calib: [(u32, u32); 2],
     pub paging_size: u32,
     pub sta_type: bool,
+    pub old: Old,
 }
 
 impl Gen1Fw {
-    pub(crate) fn of(uc: &Ucode<'_>, device: u16) -> Gen1Fw {
+    pub(crate) fn of(uc: &Ucode<'_>, device: u16, old: Old) -> Gen1Fw {
         let shared = if device == 0x31DC { PHY_CFG_SHARED_CLK } else { 0 };
-        Gen1Fw { phy_config: uc.phy_config | shared, calib: uc.calib, paging_size: uc.paging_size, sta_type: uc.has_api(legacy::API_STA_TYPE) }
+        Gen1Fw { phy_config: uc.phy_config | shared, calib: uc.calib, paging_size: uc.paging_size, sta_type: uc.has_api(legacy::API_STA_TYPE), old }
+    }
+}
+
+/// The MAC address in the NVM of the 7000 family (the hardware section)
+/// or the 8000 one (its override section, often absent).
+fn nvm_mac(t: &mut Trans1, old: Old) -> Option<[u8; 6]> {
+    let (section, len) = match old {
+        Old::No => return None,
+        Old::F8000 => (legacy::NVM_MAC_OVERRIDE, 8),
+        Old::F7000 { .. } => (legacy::NVM_HW_7000, 0x30),
+    };
+    let r = match send0(t, legacy::NVM_ACCESS, &legacy::nvm_read(section, 0, len)) {
+        Ok(r) => r,
+        Err(Fail(w, v)) => {
+            justdrv::warn!("NVM section {section}: {w} ({v:#010x})");
+            return None;
+        }
+    };
+    let data = legacy::nvm_data(&r)?;
+    match old {
+        Old::F8000 => legacy::nvm_mac_override(data),
+        _ => legacy::nvm_mac_7000(data),
     }
 }
 
@@ -76,9 +102,14 @@ fn ok(what: &str, r: Result<Vec<u8>, Fail>) -> bool {
 }
 
 /// The INIT image's calibration: the results to give the RT image.
-pub(crate) fn calibrate(t: &mut Trans1, uc: &Ucode<'_>, fw: &Gen1Fw, f: &Features) -> Result<legacy::PhyDb, Fail> {
+pub(crate) fn calibrate(t: &mut Trans1, uc: &Ucode<'_>, fw: &Gen1Fw, f: &Features) -> Result<(legacy::PhyDb, Option<[u8; 6]>), Fail> {
     t.start_fw(&uc.init_sections, fw.phy_config)?;
     justdrv::info!("stage 5: INIT image alive");
+    if let Old::F7000 { .. } = fw.old {
+        // The 7000 family wants Bluetooth coexistence before the NVM.
+        send(t, cmd::BT_CONFIG, &cmd::bt_config())?;
+    }
+    let mac = nvm_mac(t, fw.old);
     send(t, cmd::TX_ANT_CONFIG, &cmd::tx_ant(f.tx_ant))?;
     send0(t, legacy::PHY_CONFIGURATION, &legacy::phy_configuration(fw.phy_config, fw.calib[1]))?;
     let mut db = legacy::PhyDb::default();
@@ -103,7 +134,7 @@ pub(crate) fn calibrate(t: &mut Trans1, uc: &Ucode<'_>, fw: &Gen1Fw, f: &Feature
         }
     }
     justdrv::info!("stage 5: calibration done ({} results)", db.len());
-    Ok(db)
+    Ok((db, mac))
 }
 
 fn fw_code(p: &Pkt) -> u32 {
@@ -134,6 +165,9 @@ pub(crate) struct State {
     /// The running time event's id.
     te: Option<u32>,
     sta_type: bool,
+    /// The older single-queue receive format and the last PHY report.
+    old_rx: bool,
+    last_phy: (u8, i8),
     rx_frames: u32,
     rx_other: u32,
     tx_frames: u32,
@@ -270,6 +304,19 @@ impl Radio {
             st.t.rx_poll();
             while let Some(p) = st.t.next() {
                 match p.id() {
+                    legacy::RX_PHY if st.old_rx => {
+                        if let Some(phy) = legacy::rx_phy(&p.data) {
+                            st.last_phy = phy;
+                        }
+                    }
+                    legacy::RX_MPDU_OLD if st.old_rx => {
+                        if let Some(data) = legacy::rx_mpdu_old(&p.data) {
+                            let (channel, rssi) = st.last_phy;
+                            st.rx_frames += 1;
+                            st.rssi = rssi;
+                            frames.push(rx::Frame { data: data.to_vec(), rssi, channel });
+                        }
+                    }
                     rx::RX_MPDU => {
                         if let Some(f) = rx::mpdu(&p.data, false) {
                             st.rx_frames += 1;
@@ -500,6 +547,8 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, mut t: Trans1, mac: [u8; 6], feat
         assoc: false,
         te: None,
         sta_type: fw.sta_type,
+        old_rx: fw.old != Old::No,
+        last_phy: (0, -100),
         rx_frames: 0,
         rx_other: 0,
         tx_frames: 0,

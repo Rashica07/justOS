@@ -1,12 +1,19 @@
 # iwlwifi: Intel Wi-Fi 5, 6, 6E e 7
 
-Il driver delle schede Wi-Fi Intel 9260, 9461, 9462, 9560 (Wi-Fi 5), AX200, AX201, AX210, AX211 e BE200 (e delle
+Il driver delle schede Wi-Fi Intel 7260, 3160, 7265, 3165, 3168, 8260, 8265, 9260, 9461, 9462, 9560 (Wi-Fi 5), AX200, AX201, AX210, AX211 e BE200 (e delle
 loro varianti integrate nel chipset, CNVi: Killer 1650/1675/1690 comprese).
 **Non è provato su hardware.** Tutti i passi sono scritti; ognuno scrive nel
 registro cosa ha fatto, così un avvio sulla scheda vera dice dove si ferma.
 
 | Famiglia | Chip | ID PCI | Firmware |
 |---|---|---|---|
+| 7000 | 7260 | `08b1`, `08b2` | `iwlwifi-7260-17.ucode` |
+| 7000 | 3160 | `08b3`, `08b4` | `iwlwifi-3160-17.ucode` |
+| 7000 | 7265 (passo B) | `095a`, `095b` | `iwlwifi-7265-17.ucode` |
+| 7000 | 7265D, 3165 | `095a`, `095b`, `3165`, `3166` | `iwlwifi-7265D-29.ucode` |
+| 7000 | 3168 | `24fb` | `iwlwifi-3168-29.ucode` |
+| 8000 | 8260, 4165 | `24f3`, `24f4`, `24f5`, `24f6` | `iwlwifi-8000C-36.ucode` |
+| 8000 | 8265, 8275 | `24fd` | `iwlwifi-8265-36.ucode` |
 | 9000 | 9260 (th) | `2526`, `271b`, `271c` | `iwlwifi-9260-th-b0-jf-b0-46.ucode` |
 | 9000 | 9560 (pu, integrata) | `30dc`, `31dc`, `9df0`, `a370` | `iwlwifi-9000-pu-b0-jf-b0-46.ucode` |
 | 22000 | AX200 (cc) | `8086:2723` | `iwlwifi-cc-a0-77.ucode` |
@@ -24,6 +31,31 @@ dell'anello di ricezione in `HBUS_TARG_WRPTR`, descrittori di completamento
 da 4 byte, una tabella dei byte di 4096 voci e l'errore del firmware sul bit
 5 delle cause MSI-X. Sulla BE200 il driver usa i canali a 2,4 e 5 GHz come
 le altre (niente 6 GHz né 320 MHz per ora).
+
+## Le famiglie 7000 e 8000
+
+Usano lo stesso percorso della 9000 (`trans1.rs`, `radio1.rs`, INIT e poi
+RT) con le differenze di Linux:
+
+- solo MSI (niente MSI-X) e la DMA di ricezione a coda singola
+  (`FH_RSCSR`, `FH_RCSR_CONFIG`, 256 buffer da 4 KiB);
+- l'accensione passa dall'APMG: sulla 7000 il clock della DMA, il bit
+  L1_ACT_DIS (tolto quando parte lo scheduler), l'interrupt del rfkill e,
+  su 7260 e 3160, il forzare l'oscillatore; `RADIO_SI` in `HW_IF_CONFIG`;
+- sulla 7000 il caricamento non scrive lo stato del loader: l'intestazione
+  della CPU2 va in `LMPM_CPU2_HDR` e il reset si toglie con `CSR_RESET`;
+  la 8000 carica come la 9000;
+- la 7000 tiene sveglio il MAC mentre un comando è in volo;
+- la ricezione usa `REPLY_RX_PHY_CMD` (canale ed energia) seguito da
+  `REPLY_RX_MPDU_CMD` (il frame senza FCS);
+- l'indirizzo MAC: sulla 7000 dalla sezione HW della NVM
+  (`NVM_ACCESS_CMD`), sulla 8000 dalla sezione MAC_OVERRIDE o, se è quella
+  riservata, dai registri WFMP;
+- sulla 7000 l'immagine INIT riceve la coesistenza Bluetooth prima della
+  NVM; niente paging né tipo di stazione (li ha solo la 8000).
+
+Manca il workaround del cristallo della 7260 (lp_xtal): Linux lo esegue
+solo quando spegne la scheda, non serve tra INIT e RT.
 
 ## La famiglia 9000 (9260, 9560)
 

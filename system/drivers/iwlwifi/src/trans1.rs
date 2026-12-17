@@ -16,10 +16,27 @@
 use crate::trans::*;
 use alloc::collections::VecDeque;
 use alloc::vec::Vec;
-use iwl_fw::{legacy, rx, tx, Section, TransCfg};
+use iwl_fw::{legacy, rx, tx, Old, Section, TransCfg};
 use justdrv::Dma;
 
 // CSR and FH registers.
+const HOST_INT_OPER_MODE: u32 = 1 << 31;
+const RADIO_SI: u32 = 0x200;
+// The single receive queue of the 7000 and 8000 families.
+const FH_RSCSR_STTS_WPTR: usize = 0x1BC0;
+const FH_RSCSR_RBDCB_BASE: usize = 0x1BC4;
+const FH_RSCSR_WPTR: usize = 0x1BC8;
+const FH_RSCSR_RDPTR: usize = 0x1BCC;
+const FH_RCSR_CONFIG: usize = 0x1C00;
+const FH_RCSR_RBDCB_WPTR: usize = 0x1C08;
+const FH_RCSR_FLUSH: usize = 0x1C10;
+const FH_RSSR_STATUS: usize = 0x1C44;
+const FH_RSSR_IDLE: u32 = 0x0100_0000;
+// The 7000 family's second CPU and the 8000 family's MAC address.
+const LMPM_CPU2_HDR_ADDR: u32 = 0x1E7C;
+const LMPM_CPU2_HDR_MEM: u32 = 0x0042_0400;
+const WFMP_MAC_ADDR_0: u32 = 0xA03080;
+const WFMP_MAC_ADDR_1: u32 = 0xA03084;
 const MAC_SHADOW_REG_CTL2: usize = 0x0AC;
 const RX_WAKE: u32 = 0xFFFF;
 const STOP_MASTER: u32 = 1 << 9;
@@ -153,8 +170,10 @@ impl Trans1 {
         let rx_free = Dma::new(RX_COUNT * 8).ok_or(mem(1))?;
         let rx_used = Dma::new(RX_COUNT * 4).ok_or(mem(2))?;
         let rx_status = Dma::new(4096).ok_or(mem(3))?;
-        let mut rx_bufs = Vec::with_capacity(RX_COUNT - 1);
-        for _ in 0..RX_COUNT - 1 {
+        // One buffer per descriptor (the single queue of the older cards
+        // uses all of them; the multi-queue one one less).
+        let mut rx_bufs = Vec::with_capacity(RX_COUNT);
+        for _ in 0..RX_COUNT {
             rx_bufs.push(Dma::new(rx::RB_SIZE).ok_or(Fail("DMA memory for the receive buffers", rx_bufs.len() as u32))?);
         }
         let cmd = Queue1::new(CMD_QUEUE, 32).ok_or(mem(4))?;
@@ -230,10 +249,65 @@ impl Trans1 {
     }
 
     fn rx_kick(&self) {
-        self.csr.w32(RFH_Q0_FRBDCB_WIDX_TRG, (self.rx_write & !7) as u32);
+        let at = if self.cfg.old != Old::No { FH_RSCSR_WPTR } else { RFH_Q0_FRBDCB_WIDX_TRG };
+        self.csr.w32(at, (self.rx_write & !7) as u32);
+    }
+
+    /// The single receive queue (7000, 8000): descriptor i always holds
+    /// buffer i; the card fills them up to the write pointer.
+    fn rx_init_old(&mut self) -> Result<(), Fail> {
+        self.rx_status.as_mut_slice().fill(0);
+        for (i, b) in self.rx_bufs.iter().enumerate() {
+            b.as_mut_slice()[..8].fill(0);
+            self.rx_free.write::<u32>(i * 4, (b.phys() >> 8) as u32);
+        }
+        self.rx_read = 0;
+        self.rx_write = RX_COUNT - 1;
+        let (bd, status) = (self.rx_free.phys(), self.rx_status.phys());
+        self.grabbed(|c| {
+            c.w32(FH_RCSR_CONFIG, 0);
+            c.w32(FH_RCSR_RBDCB_WPTR, 0);
+            c.w32(FH_RCSR_FLUSH, 0);
+            c.w32(FH_RSCSR_RDPTR, 0);
+            c.w32(FH_RSCSR_WPTR, 0);
+            c.w32(FH_RSCSR_RBDCB_BASE, (bd >> 8) as u32);
+            c.w32(FH_RSCSR_STTS_WPTR, (status >> 4) as u32);
+            // Enabled, an empty FIFO ignored, interrupts to the host, 4 KiB
+            // buffers, the 0x11 timeout, 2^8 descriptors.
+            c.w32(FH_RCSR_CONFIG, 0x8000_0000 | 4 | 0x1000 | 0x11 << 4 | 8 << 20);
+        })?;
+        self.csr.w8(INT_COALESCING, 0x40);
+        if let Old::F7000 { hiom: true } = self.cfg.old {
+            self.csr.set(INT_COALESCING, HOST_INT_OPER_MODE);
+        }
+        self.rx_kick();
+        Ok(())
+    }
+
+    fn rx_poll_old(&mut self) -> usize {
+        let closed = (self.rx_status.read::<u16>(0) as usize & 0xFFF) & (RX_COUNT - 1);
+        if self.rx_read == closed {
+            return 0;
+        }
+        let mut n = 0;
+        while self.rx_read != closed {
+            let i = self.rx_read;
+            for p in rx::packets(self.rx_bufs[i].as_slice(), false) {
+                self.pending.push_back(Pkt { group: p.group, cmd: p.cmd, seq: p.seq, data: p.data.to_vec() });
+                n += 1;
+            }
+            self.rx_bufs[i].as_mut_slice()[..8].fill(0);
+            self.rx_read = (i + 1) & (RX_COUNT - 1);
+        }
+        self.rx_write = (closed + RX_COUNT - 1) & (RX_COUNT - 1);
+        self.rx_kick();
+        n
     }
 
     fn rx_init(&mut self) -> Result<(), Fail> {
+        if self.cfg.old != Old::No {
+            return self.rx_init_old();
+        }
         self.rx_free.as_mut_slice().fill(0);
         self.rx_used.as_mut_slice().fill(0);
         self.rx_status.as_mut_slice().fill(0);
@@ -267,6 +341,9 @@ impl Trans1 {
     }
 
     pub fn rx_poll(&mut self) -> usize {
+        if self.cfg.old != Old::No {
+            return self.rx_poll_old();
+        }
         let closed = (self.rx_status.read::<u16>(0) as usize & 0xFFF) & (RX_COUNT - 1);
         let mut n = 0;
         let mut restocked = false;
@@ -379,9 +456,24 @@ impl Trans1 {
 
     fn load_image(&self, img: &legacy::Image<'_>) -> Result<(), Fail> {
         let csr = &self.csr;
+        let buf = Dma::new(CHUNK).ok_or(Fail("DMA memory", CHUNK as u32))?;
+        if let Old::F7000 { .. } = self.cfg.old {
+            // No load status: the sections, the second CPU's header, then
+            // the CPU released from reset.
+            for s in img.cpu1.iter() {
+                self.load_section(s, &buf)?;
+            }
+            if !img.cpu2.is_empty() {
+                csr.prph_write(LMPM_CPU2_HDR_ADDR, LMPM_CPU2_HDR_MEM)?;
+                for s in img.cpu2.iter() {
+                    self.load_section(s, &buf)?;
+                }
+            }
+            csr.w32(RESET, 0);
+            return Ok(());
+        }
         csr.prph_write(WFPM_GP2, 0x0101_0101)?;
         csr.prph_write(RELEASE_CPU_RESET, 1 << 24)?;
-        let buf = Dma::new(CHUNK).ok_or(Fail("DMA memory", CHUNK as u32))?;
         for (shift, list, all) in [(0, &img.cpu1, 0xFFFFu32), (16, &img.cpu2, 0xFFFF_FFFF)] {
             let mut sec_num = 1u32;
             for s in list.iter() {
@@ -409,10 +501,22 @@ impl Trans1 {
         csr.w32(INT, !0);
 
         // nic_init: power, the radio's configuration, the rings.
-        csr.apm_init()?;
-        csr.conf_interrupts(self.msix)?;
+        let seven = matches!(self.cfg.old, Old::F7000 { .. });
+        if self.cfg.old == Old::No {
+            csr.apm_init()?;
+            csr.conf_interrupts(self.msix)?;
+        } else {
+            csr.apm_init_old(self.cfg.old)?;
+        }
+        if seven {
+            // Powered from the main supply (set_pwr).
+            csr.prph_clear(APMG_PS_CTRL, 0x0300_0000)?;
+        }
         let p = phy_config;
-        let v = (self.hw_rev & 0xF) | (p & 3) << 10 | ((p >> 2) & 3) << 14 | ((p >> 4) & 3) << 12;
+        let mut v = (self.hw_rev & 0xF) | (p & 3) << 10 | ((p >> 2) & 3) << 14 | ((p >> 4) & 3) << 12;
+        if seven {
+            v |= RADIO_SI;
+        }
         let mask = 0xF | 0xC00 | 0xC000 | 0x3000 | 0x100 | 0x200 | 0x80;
         csr.w32(HW_IF_CONFIG, (csr.r32(HW_IF_CONFIG) & !mask) | v);
         self.rx_init()?;
@@ -475,7 +579,12 @@ impl Trans1 {
                 c.w32(FH_TX_CONFIG + 0x20 * ch, FH_TX_ENABLE | FH_TX_CREDIT);
             }
             c.w32(FH_TX_CHICKEN, c.r32(FH_TX_CHICKEN) | 2);
-        })
+        })?;
+        if let Old::F7000 { .. } = self.cfg.old {
+            // L1 allowed again now that the scheduler runs.
+            csr.prph_clear(APMG_PCIDEV_STT, APMG_L1_ACT_DIS)?;
+        }
+        Ok(())
     }
 
     /// Stops the card between the INIT and the RT image: the DMA, the bus
@@ -487,9 +596,17 @@ impl Trans1 {
             for ch in 0..8 {
                 c.w32(FH_TX_CONFIG + 0x20 * ch, 0);
             }
-            c.prph_write_nograb(RFH_DMA_CFG, 0);
+        });
+        let old = self.cfg.old != Old::No;
+        let _ = self.grabbed(|c| {
             let start = justdrv::time_ms();
-            while justdrv::time_ms() - start < 2 && c.prph_read_nograb(RFH_GEN_STATUS) & (1 << 31) == 0 {}
+            if old {
+                c.w32(FH_RCSR_CONFIG, 0);
+                while justdrv::time_ms() - start < 2 && c.r32(FH_RSSR_STATUS) & FH_RSSR_IDLE == 0 {}
+            } else {
+                c.prph_write_nograb(RFH_DMA_CFG, 0);
+                while justdrv::time_ms() - start < 2 && c.prph_read_nograb(RFH_GEN_STATUS) & (1 << 31) == 0 {}
+            }
         });
         self.csr.set(RESET, STOP_MASTER);
         self.csr.poll(RESET, MASTER_DISABLED, MASTER_DISABLED, 2);
@@ -521,6 +638,11 @@ impl Trans1 {
         Ok(legacy::paging_cmd(paging_size, &addrs))
     }
 
+    /// The 8000 family's MAC address, in the WFMP registers.
+    pub fn wfmp_mac(&self) -> Result<[u8; 6], Fail> {
+        Ok(legacy::wfmp_mac(self.csr.prph_read(WFMP_MAC_ADDR_0)?, self.csr.prph_read(WFMP_MAC_ADDR_1)?))
+    }
+
     /// The card's clock (µs), for time events.
     pub fn device_time(&self) -> u32 {
         self.csr.prph_read(DEVICE_SYSTEM_TIME).unwrap_or(0)
@@ -529,6 +651,21 @@ impl Trans1 {
     /// Sends a host command and returns its response's payload. Group 0
     /// takes the short header, the others the wide one.
     pub fn send_cmd(&mut self, group: u8, cmd: u8, version: u8, payload: &[u8]) -> Result<Vec<u8>, Fail> {
+        // The 7000 family's APMG may sleep under a command: the MAC is
+        // kept awake until its answer (apmg_wake_up_wa).
+        let hold = matches!(self.cfg.old, Old::F7000 { .. });
+        if hold && !self.csr.grab() {
+            self.csr.release();
+            return Err(Fail("MAC access for a command (GP_CNTRL)", self.csr.r32(GP_CNTRL)));
+        }
+        let r = self.send_cmd_awake(group, cmd, version, payload);
+        if hold {
+            self.csr.release();
+        }
+        r
+    }
+
+    fn send_cmd_awake(&mut self, group: u8, cmd: u8, version: u8, payload: &[u8]) -> Result<Vec<u8>, Fail> {
         let csr = self.csr;
         let q = &mut self.cmd;
         if q.free() == 0 {

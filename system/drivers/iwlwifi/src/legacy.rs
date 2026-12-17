@@ -507,6 +507,82 @@ pub fn split<'a>(sections: &[crate::Section<'a>]) -> Result<Image<'a>, &'static 
     Ok(img)
 }
 
+// The 7000 and 8000 families: one receive queue, the PHY's report in its
+// own notification before each frame (mvm/rx.c), and the NVM read by
+// command (mvm/nvm.c, iwl-nvm-parse.c).
+
+pub const RX_PHY: (u8, u8) = (0, 0xC0);
+pub const RX_MPDU_OLD: (u8, u8) = (0, 0xC1);
+pub const NVM_ACCESS: u8 = 0x88;
+/// The NVM sections: the 7000 family's hardware one (big-endian words) and
+/// the 8000 family's MAC address override.
+pub const NVM_HW_7000: u16 = 0;
+pub const NVM_MAC_OVERRIDE: u16 = 11;
+
+/// REPLY_RX_PHY_CMD: (channel, signal in dBm) of the frames that follow.
+pub fn rx_phy(data: &[u8]) -> Option<(u8, i8)> {
+    if data.len() < 32 {
+        return None;
+    }
+    let ch = le16(data, 22).min(255) as u8;
+    let e = le32(data, 28);
+    // Energy of antennas A and B, a positive loss; 0: the chain heard nothing.
+    let best = [e & 0xFF, (e >> 8) & 0xFF].into_iter().filter(|&v| v != 0).min().unwrap_or(100);
+    Some((ch, -(best.min(127) as i8)))
+}
+
+/// REPLY_RX_MPDU_CMD: the frame (no padding, no FCS); None if its CRC
+/// failed or the FIFO overflowed.
+pub fn rx_mpdu_old(data: &[u8]) -> Option<&[u8]> {
+    if data.len() < 4 {
+        return None;
+    }
+    let len = le16(data, 0) as usize;
+    if 4 + len + 4 > data.len() {
+        return None;
+    }
+    let status = le32(data, 4 + len);
+    if status & 3 != 3 {
+        return None;
+    }
+    Some(&data[4..4 + len])
+}
+
+/// NVM_ACCESS_CMD (version 2): read `len` bytes of a section.
+pub fn nvm_read(section: u16, offset: u16, len: u16) -> Vec<u8> {
+    B::new(8).u16(2, section).u16(4, offset).u16(6, len).0
+}
+
+/// Its response: the bytes read, None if the status says no.
+pub fn nvm_data(r: &[u8]) -> Option<&[u8]> {
+    if r.len() < 8 || le16(r, 6) != 0 {
+        return None;
+    }
+    let n = (le16(r, 2) as usize).min(r.len() - 8);
+    Some(&r[8..8 + n])
+}
+
+/// The 7000 family's address in its NVM hardware section: word 0x15, the
+/// bytes of each 16-bit word swapped.
+pub fn nvm_mac_7000(hw: &[u8]) -> Option<[u8; 6]> {
+    let a = hw.get(0x2A..0x30)?;
+    Some([a[1], a[0], a[3], a[2], a[5], a[4]])
+}
+
+/// The 8000 family's override section: the address at word 1 as it is,
+/// unless it is the placeholder some cards carry.
+pub fn nvm_mac_override(sec: &[u8]) -> Option<[u8; 6]> {
+    let a: [u8; 6] = sec.get(2..8)?.try_into().ok()?;
+    let ok = a[0] & 1 == 0 && a.iter().any(|&b| b != 0) && a != [0x02, 0xCC, 0xAA, 0xFF, 0xEE, 0x00];
+    ok.then_some(a)
+}
+
+/// The 8000 family's address in the WFMP registers.
+pub fn wfmp_mac(a0: u32, a1: u32) -> [u8; 6] {
+    let (x, y) = (a0.to_le_bytes(), a1.to_le_bytes());
+    [x[3], x[2], x[1], x[0], y[1], y[0]]
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -542,6 +618,35 @@ mod tests {
         assert_eq!(rate_ofdm(0, 2), 13 | 2 << 14);
         assert_eq!(rate_ofdm(7, 1), 3 | 1 << 14);
         assert_eq!(byte_count(100, 2), 27 | 2 << 12);
+    }
+
+    #[test]
+    fn old_receive_and_nvm() {
+        let mut phy = [0u8; 68];
+        phy[22] = 36;
+        phy[28] = 0;
+        phy[29] = 52;
+        assert_eq!(rx_phy(&phy), Some((36, -52)));
+        phy[28] = 47;
+        assert_eq!(rx_phy(&phy), Some((36, -47)));
+        let mut m = vec![30u8, 0, 0, 0];
+        m.extend_from_slice(&[0x80; 30]);
+        m.extend_from_slice(&3u32.to_le_bytes());
+        assert_eq!(rx_mpdu_old(&m).map(|f| f.len()), Some(30));
+        let n = m.len();
+        m[n - 4] = 1;
+        assert!(rx_mpdu_old(&m).is_none());
+        assert!(rx_mpdu_old(&m[..20]).is_none());
+        assert_eq!(nvm_read(11, 0, 0x30), [0, 0, 11, 0, 0, 0, 0x30, 0]);
+        let mut r = vec![0, 0, 0x30, 0, 0, 0, 0, 0];
+        r.extend((0..0x30).map(|i| i as u8));
+        assert_eq!(nvm_data(&r).map(|d| d.len()), Some(0x30));
+        assert_eq!(nvm_mac_7000(nvm_data(&r).unwrap()), Some([0x2B, 0x2A, 0x2D, 0x2C, 0x2F, 0x2E]));
+        r[6] = 1;
+        assert!(nvm_data(&r).is_none());
+        assert_eq!(nvm_mac_override(&[0, 0, 0x00, 0x11, 0x22, 0x33, 0x44, 0x55]), Some([0x00, 0x11, 0x22, 0x33, 0x44, 0x55]));
+        assert!(nvm_mac_override(&[0, 0, 0x02, 0xCC, 0xAA, 0xFF, 0xEE, 0x00]).is_none());
+        assert_eq!(wfmp_mac(0x0011_2233, 0x4455), [0x00, 0x11, 0x22, 0x33, 0x44, 0x55]);
     }
 
     #[test]

@@ -335,9 +335,40 @@ pub fn firmware_for(hw_rev: u32, rf_id: u32) -> Option<(Family, &'static str, Op
     }
 }
 
+/// The cards older than the 9000 family, on the same transport but with
+/// the single receive queue and the firmware chosen by the device id.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub enum Old {
+    #[default]
+    No,
+    /// 8260, 8265, 8275, 4165: the 9000 loader, the MAC address in
+    /// registers (or the NVM's override section).
+    F8000,
+    /// 7260, 3160, 7265, 3165, 3168: CSR_RESET starts the CPU, the APMG
+    /// power block, the MAC address in the NVM; `hiom` is the host interrupt
+    /// operation mode of the 7260 and 3160.
+    F7000 { hiom: bool },
+}
+
+/// The firmware of the 7000 and 8000 families, from the device id (and, for
+/// the 7265D that shares the 7265's ids, the MAC type): pcie/drv.c,
+/// cfg/7000.c, cfg/8000.c. Their newest API each.
+pub fn firmware_old(device: u16, hw_rev: u32) -> Option<&'static str> {
+    Some(match device {
+        0x08B1 | 0x08B2 => "iwlwifi/iwlwifi-7260-17.ucode",
+        0x08B3 | 0x08B4 => "iwlwifi/iwlwifi-3160-17.ucode",
+        0x095A | 0x095B if hw_rev & 0xFFF0 != 0x210 => "iwlwifi/iwlwifi-7265-17.ucode",
+        0x095A | 0x095B | 0x3165 | 0x3166 => "iwlwifi/iwlwifi-7265D-29.ucode",
+        0x24FB => "iwlwifi/iwlwifi-3168-29.ucode",
+        0x24F3..=0x24F6 => "iwlwifi/iwlwifi-8000C-36.ucode",
+        0x24FD => "iwlwifi/iwlwifi-8265-36.ucode",
+        _ => return None,
+    })
+}
+
 /// What the PCI device id says about the card: integrated in the chipset
 /// (CNVi) or a discrete card, and the SoC latency settings.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub struct TransCfg {
     pub integrated: bool,
     pub low_latency_xtal: bool,
@@ -347,16 +378,24 @@ pub struct TransCfg {
     pub ltr_delay: u32,
     /// The Bz family (BE200 and later): other wake and reset registers.
     pub bz: bool,
-    /// The 9000 family: the older transport.
+    /// The 9000 family and older: the older transport.
     pub gen1: bool,
+    pub old: Old,
 }
 
 /// The device ids this driver matches, with their transport settings
 /// (pcie/drv.c, cfg/22000.c, cfg/ax210.c).
 pub fn trans_cfg(device: u16) -> Option<TransCfg> {
-    let int = |xtal_latency, ltr_delay, low| TransCfg { integrated: true, low_latency_xtal: low, xtal_latency, ltr_delay, bz: false, gen1: false };
-    let gen1 = |integrated, xtal_latency| TransCfg { integrated, low_latency_xtal: false, xtal_latency, ltr_delay: 0, bz: false, gen1: true };
+    let int = |xtal_latency, ltr_delay, low| TransCfg { integrated: true, low_latency_xtal: low, xtal_latency, ltr_delay, ..TransCfg::default() };
+    let gen1 = |integrated, xtal_latency| TransCfg { integrated, xtal_latency, gen1: true, ..TransCfg::default() };
+    let old = |old| TransCfg { gen1: true, old, ..TransCfg::default() };
     match device {
+        // 7260 and 3160 (cfg/7000.c: host interrupt operation mode).
+        0x08B1..=0x08B4 => Some(old(Old::F7000 { hiom: true })),
+        // 7265 (and 7265D), 3165, 3168.
+        0x095A | 0x095B | 0x3165 | 0x3166 | 0x24FB => Some(old(Old::F7000 { hiom: false })),
+        // 8260, 4165, 8265, 8275 (cfg/8000.c).
+        0x24F3..=0x24F6 | 0x24FD => Some(old(Old::F8000)),
         // 9260 (discrete) and 9560 (CNVi in the chipset), cfg/9000.c.
         0x2526 | 0x271B | 0x271C => Some(gen1(false, 0)),
         0x30DC => Some(gen1(true, 2820)),
@@ -366,9 +405,9 @@ pub fn trans_cfg(device: u16) -> Option<TransCfg> {
         0x02F0 | 0x06F0 | 0x2725 | 0x7AF0 | 0x7F70 => Some(int(500, 1, false)),
         0x34F0 | 0x3DF0 | 0x4DF0 => Some(int(1820, 3, false)),
         0x43F0 | 0xA0F0 | 0x7A70 | 0x51F0 | 0x51F1 | 0x54F0 => Some(int(12000, 2, true)),
-        0x2723 => Some(TransCfg { integrated: false, low_latency_xtal: false, xtal_latency: 0, ltr_delay: 0, bz: false, gen1: false }),
+        0x2723 => Some(TransCfg::default()),
         // BE200 (gl), cfg/bz.c: discrete, the long crystal latency.
-        0x272B => Some(TransCfg { integrated: false, low_latency_xtal: true, xtal_latency: 12000, ltr_delay: 0, bz: true, gen1: false }),
+        0x272B => Some(TransCfg { low_latency_xtal: true, xtal_latency: 12000, bz: true, ..TransCfg::default() }),
         _ => None,
     }
 }
@@ -483,6 +522,32 @@ mod tests {
         let ty = file("iwlwifi/iwlwifi-ty-a0-gf-a0.pnvm");
         let first = Tlvs::new(&ty).find(|t| t.0 == TLV_PNVM_SKU).unwrap().1;
         assert!(pnvm_chunks(&ty, [le32(first, 0), le32(first, 4), le32(first, 8)], 0x42, 0x10D).is_ok());
+    }
+
+    #[test]
+    fn old_firmware() {
+        for (dev, rev) in [(0x08B1, 0x144), (0x08B3, 0x164), (0x095A, 0x200), (0x095A, 0x210), (0x3165, 0x210), (0x24FB, 0x230), (0x24F3, 0x201), (0x24FD, 0x211)] {
+            let name = firmware_old(dev, rev).unwrap();
+            let c = trans_cfg(dev).unwrap();
+            assert!(c.gen1 && c.old != Old::No, "{name}");
+            let data = file(name);
+            let u = Ucode::parse(&data).unwrap();
+            assert!(!u.init_sections.is_empty(), "{name}: no INIT image");
+            let rt = legacy::split(&u.sections).unwrap();
+            let init = legacy::split(&u.init_sections).unwrap();
+            assert!(!rt.cpu1.is_empty() && !init.cpu1.is_empty(), "{name}");
+            assert!(u.calib[0] != (0, 0) && u.calib[1] != (0, 0), "{name}");
+            assert!(u.has_capa(CAPA_DQA) && !u.has_capa(CAPA_MLD_API), "{name}");
+            assert!(phy_tx_chains(u.phy_config) != 0, "{name}");
+            let is_8000 = c.old == Old::F8000;
+            assert_eq!(u.has_api(legacy::API_STA_TYPE), is_8000, "{name}: station type");
+            assert_eq!(!rt.paging.is_empty(), is_8000 && u.paging_size > 0, "{name}: paging");
+        }
+        assert_eq!(firmware_old(0x095B, 0x200), Some("iwlwifi/iwlwifi-7265-17.ucode"));
+        assert_eq!(firmware_old(0x095B, 0x213), Some("iwlwifi/iwlwifi-7265D-29.ucode"));
+        assert_eq!(trans_cfg(0x08B2).map(|c| c.old), Some(Old::F7000 { hiom: true }));
+        assert_eq!(trans_cfg(0x3166).map(|c| c.old), Some(Old::F7000 { hiom: false }));
+        assert!(firmware_old(0x2526, 0x320).is_none());
     }
 
     #[test]

@@ -45,3 +45,19 @@ File: intel/iwlwifi/iwlwifi-so-a0-jf-b0-77.ucode
 
 Licence: Redistributable. See LICENCE.iwlwifi_firmware for details
 (the same entry of linux-firmware's WHENCE). Unmodified.
+
+Added later, from linux-firmware main (fetched 2026-12-17), 7000 and 8000 families:
+File: intel/iwlwifi/iwlwifi-7260-17.ucode
+  sha256 5d81a6003df0228a497ad27f916ba2c979614b4c439b0f45a5f2873dc0607fe8
+File: intel/iwlwifi/iwlwifi-3160-17.ucode
+  sha256 0e893c1ed74c3186047508e93442b2d71a07dd5fac00d9dbdb68f34407d7be14
+File: intel/iwlwifi/iwlwifi-7265-17.ucode
+  sha256 91f699308f102a9ed90217d813bfdb355464ece958a4f8ac96bba5e9d77fe870
+File: intel/iwlwifi/iwlwifi-7265D-29.ucode
+  sha256 c52bcaa0595f64d5fb32b7db3dd4b832ea7bf78f1037bcafc19d9c0f5c5c617e
+File: intel/iwlwifi/iwlwifi-3168-29.ucode
+  sha256 3afae7bf4bb5fbb83a895ec7ad097b9fd20b7d8794f405c2823cbea5284e65c3
+File: intel/iwlwifi/iwlwifi-8000C-36.ucode
+  sha256 479931721f5e168d69d67c297c11738acd75da390adb94f96030a1055f4cf57a
+File: intel/iwlwifi/iwlwifi-8265-36.ucode
+  sha256 1336afcd028ed094d1fe33893c84c273bb5711be52970040344a75a12f276d56

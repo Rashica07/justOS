@@ -1,5 +1,5 @@
-//! Intel Wi-Fi 5, 6 and 6E (9260, 9560, AX200, AX201, AX210, AX211) PCIe
-//! driver, not yet tried on a card.
+//! Intel Wi-Fi 5, 6 and 6E (7260, 3160, 7265, 3165, 3168, 8260, 8265, 9260,
+//! 9560, AX200, AX201, AX210, AX211) PCIe driver, not yet tried on a card.
 //!
 //! What it does, each stage logged so that a run on the real card tells
 //! how far it got:
@@ -26,7 +26,7 @@
 //!
 //! Only firmware that speaks the MLD API (the 22000 family with firmware
 //! 77 and the AX210 family with 89 do) is driven on those families; the
-//! 9000 family (firmware 46) takes the older path of `trans1` and
+//! 7000, 8000 and 9000 families (firmware 17, 29, 36 and 46) take the older path of `trans1` and
 //! `radio1`, which loads an INIT image for the calibration and then the RT
 //! one. Left out: hardware
 //! scanning (the kernel's station tunes and listens itself), hardware
@@ -45,7 +45,7 @@
 
 extern crate alloc;
 
-use iwl_fw::{self as fw, Family, Ucode};
+use iwl_fw::{self as fw, Family, Old, Ucode};
 use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, E_NOMEM, RES_MEMORY};
 use trans::{Csr, Fail, Trans};
 use trans1::Trans1;
@@ -104,7 +104,8 @@ fn probe(dev: &DeviceInfo) -> Status {
     };
     let pci = Pci(dev.id);
     pci.enable(false, true, true);
-    let msix = pci.find_capability(PCI_CAP_MSIX, 0).is_some();
+    // The 7000 and 8000 families only use MSI, as Linux does.
+    let msix = cfg.old == Old::No && pci.find_capability(PCI_CAP_MSIX, 0).is_some();
     let Some(r) = Mmio::map(bar.base, (bar.size as usize).min(0x10000)) else { return E_NOMEM };
     // Until the firmware says the family, only the Bz/earlier split matters
     // (the wake and reset bits); the device id tells it.
@@ -124,7 +125,12 @@ fn probe(dev: &DeviceInfo) -> Status {
     justdrv::info!("stage 2: HW_REV {hw_rev:#010x}, HW_RF_ID {rf_id:#010x}");
 
     // 3. The firmware.
-    let Some((family, ucode_name, pnvm_name)) = fw::firmware_for(hw_rev, rf_id) else {
+    let chosen = if cfg.old == Old::No {
+        fw::firmware_for(hw_rev, rf_id)
+    } else {
+        fw::firmware_old(dev.device, hw_rev).map(|n| (Family::Gen1, n, None))
+    };
+    let Some((family, ucode_name, pnvm_name)) = chosen else {
         justdrv::warn!("stage 3 failed: no firmware known for MAC type {:#x} and radio {:#x}", (hw_rev >> 4) & 0xFFF, (rf_id >> 12) & 0xFFF);
         return E_NODEV;
     };
@@ -231,13 +237,14 @@ fn probe(dev: &DeviceInfo) -> Status {
     radio::start(dev, t, mac, feats)
 }
 
-/// Stages 4-10 on the 9000 family: the INIT image calibrates, the card is
+/// Stages 4-10 on the 7000, 8000 and 9000 families: the INIT image calibrates, the card is
 /// reset, the RT image runs with the results.
 fn probe_gen1(dev: &DeviceInfo, r: Mmio, cfg: fw::TransCfg, msix: bool, hw_rev: u32, uc: &Ucode<'_>) -> Status {
     let feats = radio::Features::of(uc);
-    let g = radio1::Gen1Fw::of(uc, dev.device);
+    let g = radio1::Gen1Fw::of(uc, dev.device, cfg.old);
     justdrv::info!(
-        "stage 3: 9000 family, antennas TX {:#x} RX {:#x}, PHY config {:#010x}, paging {} KiB, station type API {}",
+        "stage 3: {:?} gen1 card, antennas TX {:#x} RX {:#x}, PHY config {:#010x}, paging {} KiB, station type API {}",
+        cfg.old,
         feats.tx_ant,
         feats.rx_ant,
         g.phy_config,
@@ -253,8 +260,8 @@ fn probe_gen1(dev: &DeviceInfo, r: Mmio, cfg: fw::TransCfg, msix: bool, hw_rev: 
         Ok(t) => t,
         Err(f) => return failed(5, f),
     };
-    let db = match radio1::calibrate(&mut t, uc, &g, &feats) {
-        Ok(db) => db,
+    let (db, nvm_mac) = match radio1::calibrate(&mut t, uc, &g, &feats) {
+        Ok(v) => v,
         Err(f) => return failed(5, f),
     };
     t.stop();
@@ -267,7 +274,19 @@ fn probe_gen1(dev: &DeviceInfo, r: Mmio, cfg: fw::TransCfg, msix: bool, hw_rev: 
     };
     justdrv::info!("stage 5: RT image alive, LMAC {}.{}, UMAC {}", alive.lmac_major, alive.lmac_minor, alive.umac_major);
     justdrv::info!("stage 6: no PNVM for this family");
-    let mac = t.csr.mac_address();
+    // The 7000 family keeps the address in the NVM, the 8000 family in the
+    // NVM's override section or else in WFMP; the 9000 in the CSR strap.
+    let mac = match cfg.old {
+        Old::F7000 { .. } => nvm_mac.unwrap_or([0; 6]),
+        Old::F8000 => match nvm_mac {
+            Some(m) => m,
+            None => match t.wfmp_mac() {
+                Ok(m) => m,
+                Err(f) => return failed(7, f),
+            },
+        },
+        Old::No => t.csr.mac_address(),
+    };
     if !trans::valid_mac(&mac) {
         justdrv::warn!("stage 7 failed: no valid MAC address ({})", mac_text(&mac));
         return E_IO;

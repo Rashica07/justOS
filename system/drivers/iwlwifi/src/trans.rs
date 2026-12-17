@@ -16,11 +16,21 @@
 
 use alloc::collections::VecDeque;
 use alloc::vec::Vec;
-use iwl_fw::{ctxt, rx, tx, Family, TransCfg, Ucode};
+use iwl_fw::{ctxt, rx, tx, Family, Old, TransCfg, Ucode};
 use justdrv::{Dma, Mmio};
 
 // CSR registers.
 pub(crate) const HW_IF_CONFIG: usize = 0x000;
+// The 7000 family's APMG block and oscillator (iwl-prph.h).
+const APMG_CLK_EN: u32 = 0x3004;
+const APMG_CLK_DMA_RQT: u32 = 0x200;
+pub(crate) const APMG_PS_CTRL: u32 = 0x300C;
+pub(crate) const APMG_PCIDEV_STT: u32 = 0x3010;
+pub(crate) const APMG_L1_ACT_DIS: u32 = 0x800;
+const APMG_RTC_INT_STT: u32 = 0x301C;
+const APMG_RTC_RFKILL: u32 = 0x1000_0000;
+const OSC_CLK: u32 = 0xA04068;
+const OSC_CLK_FORCE_CONTROL: u32 = 0x8;
 pub(crate) const INT_COALESCING: usize = 0x004;
 pub(crate) const INT: usize = 0x008;
 pub(crate) const INT_MASK: usize = 0x00C;
@@ -308,6 +318,35 @@ impl Csr {
         self.finish_nic_init()
     }
 
+    /// apm_init of the 7000 and 8000 families: the same, but the L0s exit
+    /// timer only on the 7000 and, there, the APMG block (its DMA clock, L1
+    /// held off until the scheduler runs, the RF-kill interrupt cleared).
+    pub(crate) fn apm_init_old(&self, old: Old) -> Result<(), Fail> {
+        let Old::F7000 { hiom } = old else {
+            self.set(GIO_CHICKEN_BITS, L1A_NO_L0S_RX);
+            self.set(DBG_HPET_MEM, HPET_MEM_VAL);
+            self.set(HW_IF_CONFIG, HAP_WAKE_L1A);
+            self.set(GIO_REG, L0S_DISABLED);
+            return self.finish_nic_init();
+        };
+        self.apm_init()?;
+        if hiom {
+            // The oscillator forced on (the 7260 and 3160 lose interrupts
+            // otherwise); the reads are the workaround's.
+            for _ in 0..2 {
+                self.prph_read(OSC_CLK)?;
+            }
+            self.prph_set(OSC_CLK, OSC_CLK_FORCE_CONTROL)?;
+            for _ in 0..2 {
+                self.prph_read(OSC_CLK)?;
+            }
+        }
+        self.prph_write(APMG_CLK_EN, APMG_CLK_DMA_RQT)?;
+        justdrv::sleep_ms(1);
+        self.prph_set(APMG_PCIDEV_STT, APMG_L1_ACT_DIS)?;
+        self.prph_write(APMG_RTC_INT_STT, APMG_RTC_RFKILL)
+    }
+
     /// The 22000 persistence bit, left by an earlier driver, keeps a
     /// reset from reaching some blocks.
     pub(crate) fn clear_persistence(&self, wprot_reg: u32) -> Result<(), Fail> {
@@ -377,7 +416,7 @@ pub fn start_hw(csr: &Csr, family: Family, cfg: &TransCfg, msix: bool) -> Result
     csr.prepare_card_hw()?;
     match family {
         Family::Gen2 => csr.clear_persistence(PREG_PRPH_WPROT_22000)?,
-        Family::Gen1 => csr.clear_persistence(PREG_PRPH_WPROT_9000)?,
+        Family::Gen1 if cfg.old == Old::No => csr.clear_persistence(PREG_PRPH_WPROT_9000)?,
         _ => {}
     }
     csr.sw_reset();
@@ -391,6 +430,10 @@ pub fn start_hw(csr: &Csr, family: Family, cfg: &TransCfg, msix: bool) -> Result
         justdrv::sleep_ms(1);
         csr.prph_clear(HPM_HIPM_GEN_CFG, HIPM_FORCE_ACTIVE)?;
         csr.sw_reset();
+    }
+    if cfg.old != Old::No {
+        // No UMAC there, and no MSI-X: nothing to route.
+        return csr.apm_init_old(cfg.old);
     }
     csr.apm_init()?;
     csr.conf_interrupts(msix)
