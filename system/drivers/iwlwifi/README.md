@@ -1,12 +1,14 @@
-# iwlwifi: Intel Wi-Fi 6, 6E e 7
+# iwlwifi: Intel Wi-Fi 5, 6, 6E e 7
 
-Il driver delle schede Wi-Fi Intel AX200, AX201, AX210, AX211 e BE200 (e delle
+Il driver delle schede Wi-Fi Intel 9260, 9560 (Wi-Fi 5), AX200, AX201, AX210, AX211 e BE200 (e delle
 loro varianti integrate nel chipset, CNVi: Killer 1650/1675/1690 comprese).
 **Non è provato su hardware.** Tutti i passi sono scritti; ognuno scrive nel
 registro cosa ha fatto, così un avvio sulla scheda vera dice dove si ferma.
 
 | Famiglia | Chip | ID PCI | Firmware |
 |---|---|---|---|
+| 9000 | 9260 (th) | `2526`, `271b`, `271c` | `iwlwifi-9260-th-b0-jf-b0-46.ucode` |
+| 9000 | 9560 (pu, integrata) | `30dc`, `31dc`, `9df0`, `a370` | `iwlwifi-9000-pu-b0-jf-b0-46.ucode` |
 | 22000 | AX200 (cc) | `8086:2723` | `iwlwifi-cc-a0-77.ucode` |
 | 22000 | AX201 (Qu, QuZ) | `02f0`, `06f0`, `34f0`, `3df0`, `4df0`, `43f0`, `a0f0` | `iwlwifi-Qu-b0/c0-hr-b0-77.ucode`, `iwlwifi-QuZ-a0-hr-b0-77.ucode` |
 | AX210 | AX210 (ty) | `2725` | `iwlwifi-ty-a0-gf-a0-89.ucode` + `.pnvm` |
@@ -20,6 +22,26 @@ dell'anello di ricezione in `HBUS_TARG_WRPTR`, descrittori di completamento
 da 4 byte, una tabella dei byte di 4096 voci e l'errore del firmware sul bit
 5 delle cause MSI-X. Sulla BE200 il driver usa i canali a 2,4 e 5 GHz come
 le altre (niente 6 GHz né 320 MHz per ora).
+
+## La famiglia 9000 (9260, 9560)
+
+Le 9260 e 9560 hanno il trasporto più vecchio (`trans1.rs`, `radio1.rs`):
+niente informazioni di contesto, il driver copia lui le sezioni del
+firmware nella scheda con il canale DMA di servizio (blocchi da 128 KiB,
+CPU1 e CPU2), imposta la DMA di ricezione multi-coda e, dopo ALIVE, lo
+scheduler (la sua memoria, le tabelle dei byte in dword, la coda dei
+comandi sulla FIFO 7). Il firmware 46 non parla l'API MLD: si usano i
+comandi classici (`MAC_CONTEXT`, `PHY_CONTEXT`, `BINDING`, `ADD_STA`,
+`SCD_QUEUE_CFG`, `TIME_EVENT`, `TX_CMD` versione 6).
+
+Ogni avvio carica due immagini: **INIT**, che calibra la radio
+(`PHY_CONFIGURATION`) e manda i risultati (`CALIB_RES_NOTIF_PHY_DB`) fino
+a INIT_COMPLETE; poi la scheda si ferma e si riaccende, e l'immagine
+**RT** riceve la memoria di paging (`FW_PAGING_BLOCK_CMD`), i risultati
+della calibrazione (`PHY_DB`), le antenne, la coesistenza Bluetooth e DQA.
+La stazione ausiliaria usa la coda 1; l'access point la 5 (gestione) e la
+10 (dati), con un evento di tempo che tiene la radio sul suo canale fino
+all'associazione.
 
 Il firmware non è dentro il driver: sta in `system/firmware/iwlwifi` (il
 kernel lo legge con `firmware`), e il driver sceglie il file dalla

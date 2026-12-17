@@ -1,5 +1,5 @@
-//! Intel Wi-Fi 6 and 6E (AX200, AX201, AX210, AX211) PCIe driver, not yet
-//! tried on a card.
+//! Intel Wi-Fi 5, 6 and 6E (9260, 9560, AX200, AX201, AX210, AX211) PCIe
+//! driver, not yet tried on a card.
 //!
 //! What it does, each stage logged so that a run on the real card tells
 //! how far it got:
@@ -25,7 +25,10 @@
 //!      kernel (`wifi_register`), whose station does the rest.
 //!
 //! Only firmware that speaks the MLD API (the 22000 family with firmware
-//! 77 and the AX210 family with 89 do) is driven. Left out: hardware
+//! 77 and the AX210 family with 89 do) is driven on those families; the
+//! 9000 family (firmware 46) takes the older path of `trans1` and
+//! `radio1`, which loads an INIT image for the calibration and then the RT
+//! one. Left out: hardware
 //! scanning (the kernel's station tunes and listens itself), hardware
 //! encryption (CCMP is done in software, frames go out with encryption
 //! disabled), rate scaling (fixed legacy rates), power saving, DFS
@@ -45,9 +48,12 @@ extern crate alloc;
 use iwl_fw::{self as fw, Family, Ucode};
 use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, E_NOMEM, RES_MEMORY};
 use trans::{Csr, Fail, Trans};
+use trans1::Trans1;
 
 mod radio;
+mod radio1;
 mod trans;
+mod trans1;
 
 justdrv::driver! {
     name: "iwlwifi",
@@ -141,6 +147,9 @@ fn probe(dev: &DeviceInfo) -> Status {
         uc.sections.len(),
         uc.cmd_versions.len()
     );
+    if family == Family::Gen1 {
+        return probe_gen1(dev, r, cfg, msix, hw_rev, &uc);
+    }
     if !uc.has_capa(fw::CAPA_MLD_API) {
         justdrv::warn!("stage 3 failed: this firmware does not speak the MLD API (only that one is written)");
         return E_NODEV;
@@ -220,4 +229,49 @@ fn probe(dev: &DeviceInfo) -> Status {
 
     // 8-10.
     radio::start(dev, t, mac, feats)
+}
+
+/// Stages 4-10 on the 9000 family: the INIT image calibrates, the card is
+/// reset, the RT image runs with the results.
+fn probe_gen1(dev: &DeviceInfo, r: Mmio, cfg: fw::TransCfg, msix: bool, hw_rev: u32, uc: &Ucode<'_>) -> Status {
+    let feats = radio::Features::of(uc);
+    let g = radio1::Gen1Fw::of(uc, dev.device);
+    justdrv::info!(
+        "stage 3: 9000 family, antennas TX {:#x} RX {:#x}, PHY config {:#010x}, paging {} KiB, station type API {}",
+        feats.tx_ant,
+        feats.rx_ant,
+        g.phy_config,
+        g.paging_size >> 10,
+        g.sta_type
+    );
+    let csr = Csr::new(r, Family::Gen1);
+    if let Err(f) = trans::start_hw(&csr, Family::Gen1, &cfg, msix) {
+        return failed(4, f);
+    }
+    justdrv::info!("stage 4: the card is up");
+    let mut t = match Trans1::new(csr, cfg, msix, hw_rev) {
+        Ok(t) => t,
+        Err(f) => return failed(5, f),
+    };
+    let db = match radio1::calibrate(&mut t, uc, &g, &feats) {
+        Ok(db) => db,
+        Err(f) => return failed(5, f),
+    };
+    t.stop();
+    if let Err(f) = trans::start_hw(&t.csr, Family::Gen1, &cfg, msix) {
+        return failed(5, f);
+    }
+    let alive = match radio1::run(&mut t, uc, &g) {
+        Ok(a) => a,
+        Err(f) => return failed(5, f),
+    };
+    justdrv::info!("stage 5: RT image alive, LMAC {}.{}, UMAC {}", alive.lmac_major, alive.lmac_minor, alive.umac_major);
+    justdrv::info!("stage 6: no PNVM for this family");
+    let mac = t.csr.mac_address();
+    if !trans::valid_mac(&mac) {
+        justdrv::warn!("stage 7 failed: no valid MAC address ({})", mac_text(&mac));
+        return E_IO;
+    }
+    justdrv::info!("stage 7: MAC address {}", mac_text(&mac));
+    radio1::start(dev, t, mac, feats, &g, &db)
 }

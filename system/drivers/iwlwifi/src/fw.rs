@@ -17,6 +17,7 @@ extern crate alloc;
 
 pub mod cmd;
 pub mod ctxt;
+pub mod legacy;
 pub mod rx;
 pub mod tx;
 
@@ -24,6 +25,8 @@ use alloc::vec::Vec;
 
 /// TLV types of the firmware files (fw/file.h).
 pub const TLV_SEC_RT: u32 = 19;
+pub const TLV_SEC_INIT: u32 = 20;
+pub const TLV_DEF_CALIB: u32 = 22;
 pub const TLV_PHY_SKU: u32 = 23;
 pub const TLV_API: u32 = 29;
 pub const TLV_CAPA: u32 = 30;
@@ -43,6 +46,7 @@ pub const SEPARATOR_PAGING: u32 = 0xAAAA_BBBB;
 pub const MAX_DRAM_ENTRY: usize = 64;
 
 /// Capabilities used here (`IWL_UCODE_TLV_CAPA_*`).
+pub const CAPA_DQA: u32 = 12;
 pub const CAPA_LAR_MULTI_MCC: u32 = 29;
 pub const CAPA_FRAGMENTED_PNVM: u32 = 32;
 pub const CAPA_SOC_LATENCY: u32 = 37;
@@ -121,6 +125,10 @@ pub struct Ucode<'a> {
     pub minor: u32,
     /// Every SEC_RT section in order, separators included.
     pub sections: Vec<Section<'a>>,
+    /// The SEC_INIT sections: the calibration image of the 9000 family.
+    pub init_sections: Vec<Section<'a>>,
+    /// DEF_CALIB: (flow, event) triggers, for the RT and the INIT image.
+    pub calib: [(u32, u32); 2],
     /// The image loader that 22000-gen3 (AX210) cards run first.
     pub iml: Option<&'a [u8]>,
     pub phy_config: u32,
@@ -145,6 +153,8 @@ impl<'a> Ucode<'a> {
             major: ver >> 24,
             minor: (ver >> 16) & 0xFF,
             sections: Vec::new(),
+            init_sections: Vec::new(),
+            calib: [(0, 0); 2],
             iml: None,
             phy_config: 0,
             paging_size: 0,
@@ -156,6 +166,12 @@ impl<'a> Ucode<'a> {
         for (t, v) in tlvs.by_ref() {
             match t {
                 TLV_SEC_RT if v.len() >= 4 => u.sections.push(Section { offset: le32(v, 0), data: &v[4..] }),
+                TLV_SEC_INIT if v.len() >= 4 => u.init_sections.push(Section { offset: le32(v, 0), data: &v[4..] }),
+                TLV_DEF_CALIB if v.len() >= 12 => {
+                    if let Some(c) = u.calib.get_mut(le32(v, 0) as usize) {
+                        *c = (le32(v, 4), le32(v, 8));
+                    }
+                }
                 TLV_PHY_SKU if v.len() >= 4 => u.phy_config = le32(v, 0),
                 TLV_API | TLV_CAPA if v.len() >= 8 => {
                     let i = le32(v, 0) as usize;
@@ -279,6 +295,8 @@ pub fn pnvm_chunks(data: &[u8], sku: [u32; 3], mac_type: u16, rf_type: u16) -> R
 /// The generations of the transport this driver knows.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Family {
+    /// 9000: 9260 (th), 9560 (pu): the older transport, INIT and RT images.
+    Gen1,
     /// 22000: AX200 (cc), AX201 (Qu, QuZ).
     Gen2,
     /// AX210: AX210 (ty), AX211 (so).
@@ -297,6 +315,9 @@ pub fn firmware_for(hw_rev: u32, rf_id: u32) -> Option<(Family, &'static str, Op
     // Radios: HR (0x10A, 0x10B) with the 22000 MACs, GF (0x10D) with the
     // AX210 ones; the cc MAC comes with its own.
     match (mac, rf) {
+        // The 9000 MACs, with the JF radio (cfg/9000.c).
+        (0x320, _) => Some((Family::Gen1, "iwlwifi/iwlwifi-9260-th-b0-jf-b0-46.ucode", None)),
+        (0x310, _) => Some((Family::Gen1, "iwlwifi/iwlwifi-9000-pu-b0-jf-b0-46.ucode", None)),
         (0x330, 0x10A | 0x10B) if step >= 2 => Some((Family::Gen2, "iwlwifi/iwlwifi-Qu-c0-hr-b0-77.ucode", None)),
         (0x330, 0x10A | 0x10B) => Some((Family::Gen2, "iwlwifi/iwlwifi-Qu-b0-hr-b0-77.ucode", None)),
         (0x350, 0x10A | 0x10B) => Some((Family::Gen2, "iwlwifi/iwlwifi-QuZ-a0-hr-b0-77.ucode", None)),
@@ -320,20 +341,28 @@ pub struct TransCfg {
     pub ltr_delay: u32,
     /// The Bz family (BE200 and later): other wake and reset registers.
     pub bz: bool,
+    /// The 9000 family: the older transport.
+    pub gen1: bool,
 }
 
 /// The device ids this driver matches, with their transport settings
 /// (pcie/drv.c, cfg/22000.c, cfg/ax210.c).
 pub fn trans_cfg(device: u16) -> Option<TransCfg> {
-    let int = |xtal_latency, ltr_delay, low| TransCfg { integrated: true, low_latency_xtal: low, xtal_latency, ltr_delay, bz: false };
+    let int = |xtal_latency, ltr_delay, low| TransCfg { integrated: true, low_latency_xtal: low, xtal_latency, ltr_delay, bz: false, gen1: false };
+    let gen1 = |integrated, xtal_latency| TransCfg { integrated, low_latency_xtal: false, xtal_latency, ltr_delay: 0, bz: false, gen1: true };
     match device {
+        // 9260 (discrete) and 9560 (CNVi in the chipset), cfg/9000.c.
+        0x2526 | 0x271B | 0x271C => Some(gen1(false, 0)),
+        0x30DC => Some(gen1(true, 2820)),
+        0x31DC => Some(gen1(true, 670)),
+        0x9DF0 | 0xA370 => Some(gen1(true, 650)),
         // Qu, QuZ; and so, whose settings Linux also gives the AX210 (ty).
         0x02F0 | 0x06F0 | 0x2725 | 0x7AF0 | 0x7F70 => Some(int(500, 1, false)),
         0x34F0 | 0x3DF0 | 0x4DF0 => Some(int(1820, 3, false)),
         0x43F0 | 0xA0F0 | 0x7A70 | 0x51F0 | 0x51F1 | 0x54F0 => Some(int(12000, 2, true)),
-        0x2723 => Some(TransCfg { integrated: false, low_latency_xtal: false, xtal_latency: 0, ltr_delay: 0, bz: false }),
+        0x2723 => Some(TransCfg { integrated: false, low_latency_xtal: false, xtal_latency: 0, ltr_delay: 0, bz: false, gen1: false }),
         // BE200 (gl), cfg/bz.c: discrete, the long crystal latency.
-        0x272B => Some(TransCfg { integrated: false, low_latency_xtal: true, xtal_latency: 12000, ltr_delay: 0, bz: true }),
+        0x272B => Some(TransCfg { integrated: false, low_latency_xtal: true, xtal_latency: 12000, ltr_delay: 0, bz: true, gen1: false }),
         _ => None,
     }
 }
@@ -370,6 +399,33 @@ mod tests {
             assert!(matches!(u.cmd_version(2, 0x01, 0), 1 | 2), "{name}: SOC_CONFIG");
             let _ = paging;
         }
+    }
+
+    #[test]
+    fn gen1_firmware() {
+        for (hw, name) in [(0x324, "9260"), (0x312, "9000-pu")] {
+            let (fam, file_name, pnvm) = firmware_for(hw, 0x105 << 12).unwrap();
+            assert!(fam == Family::Gen1 && pnvm.is_none() && file_name.contains(name));
+            let data = file(file_name);
+            let u = Ucode::parse(&data).unwrap();
+            assert!(!u.init_sections.is_empty(), "{name}: no INIT image");
+            let rt = legacy::split(&u.sections).unwrap();
+            let init = legacy::split(&u.init_sections).unwrap();
+            assert!(!rt.cpu1.is_empty() && !rt.cpu2.is_empty() && !init.cpu1.is_empty(), "{name}");
+            // RT pages: the CSS block, then the paging data the size asks for.
+            assert!(u.paging_size > 0 && rt.paging.len() == 2, "{name}");
+            assert_eq!(rt.paging[1].len() as u32, u.paging_size, "{name}");
+            assert!(init.paging.is_empty(), "{name}");
+            assert!(u.calib[0] != (0, 0) && u.calib[1] != (0, 0), "{name}");
+            assert!(u.has_capa(CAPA_DQA) && !u.has_capa(CAPA_MLD_API), "{name}");
+            assert_eq!(u.cmd_version(0, 0x1C, 6), 6, "{name}: TX_CMD");
+            assert_eq!(u.cmd_version(0, 0x08, 1), 2, "{name}: PHY_CONTEXT");
+            assert_eq!(u.cmd_version(0, 0x18, 10), 10, "{name}: ADD_STA");
+            assert!(u.has_api(legacy::API_STA_TYPE), "{name}");
+        }
+        let data = file("iwlwifi/iwlwifi-9260-th-b0-jf-b0-46.ucode");
+        let u = Ucode::parse(&data).unwrap();
+        assert_eq!(u.phy_config, 0x330018);
     }
 
     #[test]
@@ -412,6 +468,9 @@ mod tests {
         assert!(trans_cfg(0x2725).is_some_and(|c| c.integrated && c.ltr_delay == 1));
         assert_eq!(trans_cfg(0xA0F0).map(|c| c.xtal_latency), Some(12000));
         assert!(trans_cfg(0x272B).is_some_and(|c| c.bz && !c.integrated));
+        assert!(trans_cfg(0x2526).is_some_and(|c| c.gen1 && !c.integrated));
+        assert_eq!(trans_cfg(0x31DC).map(|c| (c.gen1, c.integrated, c.xtal_latency)), Some((true, true, 670)));
+        assert!(trans_cfg(0x2723).is_some_and(|c| !c.gen1));
         assert!(trans_cfg(0x1234).is_none());
         assert!(firmware_for(0x370, 0x10A << 12).is_none());
     }
