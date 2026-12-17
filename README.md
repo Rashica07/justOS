@@ -103,6 +103,13 @@ make check  # runs the tests of the libraries
 The technical documentation, in Italian, is in [`docs/`](docs): start from
 [architettura.md](docs/architettura.md).
 
+## Contributors
+
+Thanks to everyone who has helped make justOS better:
+
+- [Kristian Gjergji](https://github.com/Kristiani0018): JustFS recovers
+  safely after a power cut.
+
 ## License
 
 Copyright (C) 2026 Matthias Peterlini <https://matthiaspeterlini.tech>\
