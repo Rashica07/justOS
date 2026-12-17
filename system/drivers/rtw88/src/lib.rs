@@ -1,12 +1,13 @@
 //! Realtek 802.11ac PCIe (rtw88) chip data and encoders, kept apart from
 //! the driver so that they are tested on the build machine: the register
 //! map, the condition-tile walker of the register tables and the RTL8821C
-//! tables, the eFuse map, the firmware header, the power sequences, the
+//! and RTL8822C tables, the eFuse map, the firmware header, the power sequences, the
 //! FIFO layout, the transmit and receive descriptors and the firmware
 //! (H2C) messages.
 //!
 //! The values come from the Linux rtw88 driver (main.h, reg.h, phy.c,
-//! efuse.c, fw.c, mac.c, pci.c, tx.h, rx.h, rtw8821c*.c/h), Copyright(c)
+//! efuse.c, fw.c, mac.c, pci.c, tx.h, rx.h, rtw8821c*.c/h, rtw8822c*.c/h),
+//! Copyright(c)
 //! 2018-2019 Realtek Corporation, dual licensed GPL-2.0 OR BSD-3-Clause;
 //! used under the BSD-3-Clause terms, the code written anew.
 
@@ -17,6 +18,7 @@ extern crate alloc;
 use alloc::vec::Vec;
 
 pub mod table8821c;
+pub mod table8822c;
 
 /// Register addresses (reg.h, rtw8821c.h, pci.h).
 pub mod reg {
@@ -130,23 +132,60 @@ pub mod irq {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Chip {
     Rtl8821c,
+    Rtl8822c,
 }
 
 impl Chip {
     pub fn from_pci(vendor: u16, device: u16) -> Option<Chip> {
         match (vendor, device) {
             (0x10ec, 0xb821) | (0x10ec, 0xc821) => Some(Chip::Rtl8821c),
+            (0x10ec, 0xc822) | (0x10ec, 0xc82f) => Some(Chip::Rtl8822c),
             _ => None,
         }
     }
     pub fn name(self) -> &'static str {
         match self {
             Chip::Rtl8821c => "RTL8821CE",
+            Chip::Rtl8822c => "RTL8822CE",
         }
     }
     pub fn firmware(self) -> &'static str {
         match self {
             Chip::Rtl8821c => "rtw88/rtw8821c_fw.bin",
+            Chip::Rtl8822c => "rtw88/rtw8822c_fw.bin",
+        }
+    }
+    /// Physical, logical and protected eFuse sizes.
+    pub fn efuse_sizes(self) -> (usize, usize, usize) {
+        match self {
+            Chip::Rtl8821c => (512, 512, 96),
+            Chip::Rtl8822c => (512, 768, 124),
+        }
+    }
+    pub fn fifo(self) -> Fifo {
+        match self {
+            Chip::Rtl8821c => FIFO_8821C,
+            Chip::Rtl8822c => FIFO_8822C,
+        }
+    }
+    pub fn power_on(self) -> &'static [Pwr] {
+        match self {
+            Chip::Rtl8821c => &POWER_ON,
+            Chip::Rtl8822c => &POWER_ON_8822C,
+        }
+    }
+    pub fn power_off(self) -> &'static [Pwr] {
+        match self {
+            Chip::Rtl8821c => &POWER_OFF,
+            Chip::Rtl8822c => &POWER_OFF_8822C,
+        }
+    }
+    /// Steps of the eFuse power index per unit of the diffs, and the
+    /// highest index.
+    pub fn power_scale(self) -> (i32, i32) {
+        match self {
+            Chip::Rtl8821c => (1, 0x3f),
+            Chip::Rtl8822c => (2, 0x7f),
         }
     }
 }
@@ -213,8 +252,10 @@ pub enum Op {
     Delay(u32),
     W8(u16, u8),
     W32(u16, u32),
-    /// Radio register of path A, 20 bits.
-    Rf(u8, u32),
+    /// The bits of the mask set to the value (already shifted).
+    Mask(u16, u32, u32),
+    /// Radio register: path (0 A, 1 B), address, 20 bits.
+    Rf(u8, u8, u32),
 }
 
 pub fn mac_op(a: u32, d: u32) -> Op {
@@ -233,16 +274,23 @@ pub fn bb_op(a: u32, d: u32) -> Op {
     }
 }
 
-pub fn rf_op(a: u32, d: u32) -> Op {
+pub fn rf_op(path: u8, a: u32, d: u32) -> Op {
     match a {
         0xffe => Op::Delay(50_000),
         0xfe => Op::Delay(100),
-        _ => Op::Rf(a as u8, d & 0xfffff),
+        _ => Op::Rf(path, a as u8, d & 0xfffff),
     }
 }
 
 /// Every step of the chip's tables, in the order Linux loads them.
-pub fn tables(c: Cond) -> Vec<Op> {
+pub fn tables(chip: Chip, c: Cond) -> Vec<Op> {
+    match chip {
+        Chip::Rtl8821c => tables_8821c(c),
+        Chip::Rtl8822c => tables_8822c(c),
+    }
+}
+
+fn tables_8821c(c: Cond) -> Vec<Op> {
     let mut v = Vec::new();
     walk(&table8821c::MAC, c, |a, d| v.push(mac_op(a, d)));
     walk(&table8821c::BB, c, |a, d| v.push(bb_op(a, d)));
@@ -251,23 +299,38 @@ pub fn tables(c: Cond) -> Vec<Op> {
         walk(&table8821c::AGC_BTG_TYPE2, c, |a, d| v.push(bb_op(a, d)));
     }
     walk(&table8821c::RF_A, c, |a, d| {
-        v.push(rf_op(a, d));
+        v.push(rf_op(0, a, d));
         v.push(Op::Delay(1));
     });
+    v
+}
+
+/// RTL8822C: baseband, AGC, the calibration init (behind its enable bits),
+/// then radio B and radio A (Linux loads rf_tbl[] in that order).
+fn tables_8822c(c: Cond) -> Vec<Op> {
+    let mut v = Vec::new();
+    walk(&table8822c::BB, c, |a, d| v.push(bb_op(a, d)));
+    walk(&table8822c::AGC, c, |a, d| v.push(bb_op(a, d)));
+    v.push(Op::Mask(0x1e24, 1 << 17, 1 << 17));
+    v.push(Op::Mask(0x1cd0, 0xf000_0000, 0x7000_0000));
+    walk(&table8822c::CAL_INIT, c, |a, d| v.push(bb_op(a, d)));
+    for (path, t) in [(1u8, &table8822c::RF_B[..]), (0, &table8822c::RF_A[..])] {
+        walk(t, c, |a, d| {
+            v.push(rf_op(path, a, d));
+            v.push(Op::Delay(1));
+        });
+    }
     v
 }
 
 // ---------------------------------------------------------------------------
 // eFuse.
 
-pub const EFUSE_PHYS: usize = 512;
-pub const EFUSE_LOG: usize = 512;
-pub const EFUSE_PROTECT: usize = 96;
-
 /// The logical map out of the physical eFuse bytes.
-pub fn efuse_logical(phy: &[u8]) -> Option<Vec<u8>> {
-    let mut log = alloc::vec![0xffu8; EFUSE_LOG];
-    let end = phy.len().min(EFUSE_PHYS - EFUSE_PROTECT);
+pub fn efuse_logical(phy: &[u8], chip: Chip) -> Option<Vec<u8>> {
+    let (phys, log_size, protect) = chip.efuse_sizes();
+    let mut log = alloc::vec![0xffu8; log_size];
+    let end = phy.len().min(phys - protect);
     let mut i = 0;
     while i + 1 < end {
         let (h1, h2) = (phy[i], phy[i + 1]);
@@ -286,7 +349,7 @@ pub fn efuse_logical(phy: &[u8]) -> Option<Vec<u8>> {
                 continue;
             }
             let l = (blk << 3) + (w << 1);
-            if i + 1 >= end || l + 1 >= EFUSE_LOG {
+            if i + 1 >= end || l + 1 >= log_size {
                 return None;
             }
             log[l] = phy[i];
@@ -313,8 +376,8 @@ fn nibble(v: u8) -> i8 {
     ((v << 4) as i8) >> 4
 }
 
-/// What the driver uses of the RTL8821CE eFuse.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+/// What the driver uses of the eFuse.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Efuse {
     pub mac: [u8; 6],
     pub rfe: u8,
@@ -325,39 +388,71 @@ pub struct Efuse {
     pub swing_2g: u8,
     pub swing_5g: u8,
     pub channel_plan: u8,
+    /// Path A (RTL8821C: the 2.4 GHz part from path B on rfe 2 and 4).
     pub power: TxPower,
+    /// Path B (RTL8822C).
+    pub power_b: TxPower,
 }
 
-pub fn efuse_parse(log: &[u8]) -> Option<Efuse> {
-    if log.len() < 0xd6 {
-        return None;
-    }
-    let rfe = log[0xca] & 0x1f;
+/// One path's power block (struct rtw_txpwr_idx, 42 bytes).
+fn txpwr(log: &[u8], two: usize, five: usize) -> TxPower {
+    let mut p = TxPower::default();
+    p.cck.copy_from_slice(&log[two..two + 6]);
+    p.bw40_2g.copy_from_slice(&log[two + 6..two + 11]);
+    p.ofdm_diff_2g = nibble(log[two + 11]);
+    p.bw20_diff_2g = nibble(log[two + 11] >> 4);
+    p.bw40_5g.copy_from_slice(&log[five..five + 14]);
+    p.ofdm_diff_5g = nibble(log[five + 14]);
+    p.bw20_diff_5g = nibble(log[five + 14] >> 4);
+    p
+}
+
+pub fn efuse_parse(log: &[u8], chip: Chip) -> Option<Efuse> {
     let path = |p: usize| 0x10 + p * 42;
-    let two = if rfe == 2 || rfe == 4 { path(1) } else { path(0) };
-    let five = path(0) + 15;
-    let mut power = TxPower::default();
-    power.cck.copy_from_slice(&log[two..two + 6]);
-    power.bw40_2g.copy_from_slice(&log[two + 6..two + 11]);
-    power.ofdm_diff_2g = nibble(log[two + 11]);
-    power.bw20_diff_2g = nibble(log[two + 11] >> 4);
-    power.bw40_5g.copy_from_slice(&log[five..five + 14]);
-    power.ofdm_diff_5g = nibble(log[five + 14]);
-    power.bw20_diff_5g = nibble(log[five + 14] >> 4);
-    let mut mac = [0u8; 6];
-    mac.copy_from_slice(&log[0xd0..0xd6]);
-    Some(Efuse {
-        mac,
-        rfe,
-        pkg: (log[0xca] >> 5) & 1,
-        rfe_btg: matches!(rfe, 2 | 4 | 7 | 0xa | 0xc | 0xf),
-        xtal: log[0xb9],
-        thermal: log[0xba],
-        swing_2g: log[0xc6],
-        swing_5g: log[0xc7],
-        channel_plan: log[0xb8],
-        power,
-    })
+    match chip {
+        Chip::Rtl8821c => {
+            if log.len() < 0xd6 {
+                return None;
+            }
+            let rfe = log[0xca] & 0x1f;
+            let two = if rfe == 2 || rfe == 4 { path(1) } else { path(0) };
+            let mut mac = [0u8; 6];
+            mac.copy_from_slice(&log[0xd0..0xd6]);
+            Some(Efuse {
+                mac,
+                rfe,
+                pkg: (log[0xca] >> 5) & 1,
+                rfe_btg: matches!(rfe, 2 | 4 | 7 | 0xa | 0xc | 0xf),
+                xtal: log[0xb9],
+                thermal: log[0xba],
+                swing_2g: log[0xc6],
+                swing_5g: log[0xc7],
+                channel_plan: log[0xb8],
+                power: txpwr(log, two, path(0) + 15),
+                power_b: TxPower::default(),
+            })
+        }
+        Chip::Rtl8822c => {
+            if log.len() < 0x126 {
+                return None;
+            }
+            let mut mac = [0u8; 6];
+            mac.copy_from_slice(&log[0x120..0x126]);
+            Some(Efuse {
+                mac,
+                rfe: log[0xca],
+                pkg: 0,
+                rfe_btg: false,
+                xtal: log[0xb9] & 0x7f,
+                thermal: log[0xd0],
+                swing_2g: log[0xc6],
+                swing_5g: log[0xc7],
+                channel_plan: log[0xb8],
+                power: txpwr(log, path(0), path(0) + 15),
+                power_b: txpwr(log, path(1), path(1) + 15),
+            })
+        }
+    }
 }
 
 /// True if the address can be a card's own (not group, not all ones or zeros).
@@ -398,8 +493,9 @@ pub fn channel_group(ch: u8, cck: bool) -> usize {
 
 /// The power index of every rate 0..20 (CCK 1-11M, OFDM 6-54M, MCS0-7) at
 /// 20 MHz on a channel.
-pub fn power_indexes(p: &TxPower, ch: u8) -> [u8; 20] {
-    let clamp = |v: i32| v.clamp(0, 0x3f) as u8;
+pub fn power_indexes(p: &TxPower, ch: u8, chip: Chip) -> [u8; 20] {
+    let (f, max) = chip.power_scale();
+    let clamp = |v: i32| v.clamp(0, max) as u8;
     let mut out = [0u8; 20];
     if ch <= 14 {
         let cck = p.cck[channel_group(ch, true)] as i32;
@@ -408,21 +504,50 @@ pub fn power_indexes(p: &TxPower, ch: u8) -> [u8; 20] {
             *r = clamp(cck);
         }
         for r in out.iter_mut().take(12).skip(4) {
-            *r = clamp(bw40 + p.ofdm_diff_2g as i32);
+            *r = clamp(bw40 + f * p.ofdm_diff_2g as i32);
         }
         for r in out.iter_mut().skip(12) {
-            *r = clamp(bw40 + p.bw20_diff_2g as i32);
+            *r = clamp(bw40 + f * p.bw20_diff_2g as i32);
         }
     } else {
         let bw40 = p.bw40_5g[channel_group(ch, false)] as i32;
         for r in out.iter_mut().take(12).skip(4) {
-            *r = clamp(bw40 + p.ofdm_diff_5g as i32);
+            *r = clamp(bw40 + f * p.ofdm_diff_5g as i32);
         }
         for r in out.iter_mut().skip(12) {
-            *r = clamp(bw40 + p.bw20_diff_5g as i32);
+            *r = clamp(bw40 + f * p.bw20_diff_5g as i32);
         }
     }
     out
+}
+
+/// RTL8822C transmit power: per path a CCK reference (the 11M index) and
+/// an OFDM one (MCS7), and per rate the smaller of the paths' differences,
+/// four rates to a word at 0x3a00 (rtw8822c_set_tx_power_index).
+pub struct Power8822c {
+    pub cck_ref: [u8; 2],
+    pub ofdm_ref: [u8; 2],
+    pub diffs: [u32; 5],
+}
+
+pub fn power_8822c(paths: &[[u8; 20]]) -> Power8822c {
+    let mut r = Power8822c { cck_ref: [0; 2], ofdm_ref: [0; 2], diffs: [0; 5] };
+    for (i, p) in paths.iter().enumerate().take(2) {
+        r.cck_ref[i] = p[3];
+        r.ofdm_ref[i] = p[19];
+    }
+    for rate in 0..20 {
+        let mut d = i32::MAX;
+        for (i, p) in paths.iter().enumerate().take(2) {
+            let rf = if rate < 4 { r.cck_ref[i] } else { r.ofdm_ref[i] };
+            d = d.min(p[rate] as i32 - rf as i32);
+        }
+        if d == i32::MAX {
+            d = 0;
+        }
+        r.diffs[rate / 4] |= ((d as u32) & 0x7f) << ((rate % 4) * 8);
+    }
+    r
 }
 
 /// The baseband swing (0xc1c bits 31:21) from the eFuse setting.
@@ -483,20 +608,38 @@ pub fn fw_parse(b: &[u8]) -> Result<FwInfo, &'static str> {
 }
 
 // ---------------------------------------------------------------------------
-// The FIFO (mac.c, rtw_set_trx_fifo_info and the 8821C page table).
+// The FIFO (mac.c, rtw_set_trx_fifo_info, and the chips' page tables).
 
 pub const PAGE: u32 = 128;
-pub const TXFF_PAGES: u32 = 65536 / PAGE;
-pub const RXFF_SIZE: u32 = 16384;
-/// Reserved pages: driver 8, H2C extra info 24, H2C station info 8, H2C
-/// queue 8, CSI 0, firmware TX buffer 4.
-pub const RSVD_PAGES: u32 = 8 + 24 + 8 + 8 + 4;
-pub const BOUNDARY: u32 = TXFF_PAGES - RSVD_PAGES;
-pub const H2CQ_PAGE: u32 = BOUNDARY + 8 + 24 + 8;
-pub const FW_TXBUF_PAGE: u32 = H2CQ_PAGE + 8;
-/// High, low, normal, extra queue pages; the rest is public.
-pub const QUEUE_PAGES: [u32; 4] = [16, 16, 16, 14];
-pub const PUB_PAGES: u32 = BOUNDARY - 16 - 16 - 16 - 14 - 1;
+
+/// Where the reserved pages are and how the queues share the rest.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Fifo {
+    pub txff_pages: u32,
+    pub rxff_size: u32,
+    /// The first reserved page (the driver's).
+    pub boundary: u32,
+    pub h2cq: u32,
+    pub fw_txbuf: u32,
+    /// High, low, normal, extra queue pages; the rest is public.
+    pub queues: [u32; 4],
+    pub pub_pages: u32,
+}
+
+/// Reserved pages from the top: CSI buffer, firmware TX buffer 4, CPU
+/// instructions 0, H2C queue 8, H2C static info 8, extra info 24, driver.
+const fn fifo(txff_size: u32, rxff_size: u32, drv: u32, csi: u32, queues: [u32; 4]) -> Fifo {
+    let txff_pages = txff_size / PAGE;
+    let boundary = txff_pages - (drv + 24 + 8 + 8 + 4 + csi);
+    let fw_txbuf = txff_pages - csi - 4;
+    let h2cq = fw_txbuf - 8;
+    let pub_pages = boundary - queues[0] - queues[1] - queues[2] - queues[3] - 1;
+    Fifo { txff_pages, rxff_size, boundary, h2cq, fw_txbuf, queues, pub_pages }
+}
+
+pub const FIFO_8821C: Fifo = fifo(65536, 16384, 8, 0, [16, 16, 16, 14]);
+pub const FIFO_8822C: Fifo = fifo(262144, 24576, 16, 50, [64, 64, 64, 64]);
+
 /// TXDMA_PQ_MAP: HI high (3), MG extra (0), BK low (1), BE low (1),
 /// VI normal (2), VO normal (2).
 pub const PQ_MAP: u16 = (3 << 14) | (1 << 10) | (1 << 8) | (2 << 6) | (2 << 4);
@@ -557,6 +700,52 @@ pub static POWER_OFF: [Pwr; 12] = [
     W(0x05, B2, B2),
     W(0x81, B7 | B6, 0),
     W(0x90, B1, 0),
+];
+
+/// RTL8822C, PCIe: card disabled to card emulation to active.
+pub static POWER_ON_8822C: [Pwr; 23] = [
+    W(0x2E, B2, B2),
+    W(0x2D, B0, 0),
+    W(0x7F, B7, 0),
+    W(0x05, B3 | B4 | B7, 0),
+    W(0x05, B4 | B3 | B2, 0),
+    W(0x75, B0, B0),
+    Poll(0x06, B1, B1),
+    W(0x75, B0, 0),
+    W(0x2E, B3, 0),
+    W(0x06, B0, B0),
+    W(0x05, B4 | B3, 0),
+    W(0x1018, B2, B2),
+    W(0x05, B0, B0),
+    Poll(0x05, B0, 0),
+    W(0x74, B5, B5),
+    W(0x71, B4, 0),
+    W(0x62, B7 | B6 | B5, B7 | B6 | B5),
+    W(0x61, B7 | B6 | B5, 0),
+    W(0x1F, B7 | B6, B7),
+    W(0xEF, B7 | B6, B7),
+    W(0x1045, B4, B4),
+    W(0x10, B2, B2),
+    W(0x1064, B1, B1),
+];
+
+/// RTL8822C, PCIe: active to card emulation to card disabled.
+pub static POWER_OFF_8822C: [Pwr; 15] = [
+    W(0x93, B3, 0),
+    W(0x1F, 0xff, 0),
+    W(0xEF, 0xff, 0),
+    W(0x1045, B4, 0),
+    W(0x49, B1, 0),
+    W(0x06, B0, B0),
+    W(0x02, B1, 0),
+    W(0x05, B1, B1),
+    Poll(0x05, B1, 0),
+    W(0x67, B5, 0),
+    W(0x81, B7 | B6, 0),
+    W(0x90, B1, 0),
+    W(0x92, 0xff, 0x20),
+    W(0x93, 0xff, 0x04),
+    W(0x05, B2, B2),
 ];
 
 // ---------------------------------------------------------------------------
@@ -703,6 +892,36 @@ pub fn rx_rssi(phy: &[u8], rfe: u8) -> i8 {
     }
 }
 
+/// The RTL8822C received signal in dBm (query_phy_status_page0/1): the
+/// stronger path. `bnd` is the CCK gain range (low, high) read at set-up.
+pub fn rx_rssi_8822c(phy: &[u8], paths: u8, bnd: (u8, u8)) -> i8 {
+    if phy.len() < 20 {
+        return -100;
+    }
+    let mut best = -100i32;
+    match phy[0] & 0xf {
+        0 => {
+            let pw = [(phy[1], phy[2] & 0x3f), (phy[16], phy[19] & 0x3f)];
+            for &(pwdb, gain) in pw.iter().take(paths.clamp(1, 2) as usize) {
+                let mut p = pwdb as i32;
+                if gain < bnd.0 {
+                    p += 2 * (bnd.0 - gain) as i32;
+                } else if gain > bnd.1 {
+                    p -= 2 * (gain - bnd.1) as i32;
+                }
+                best = best.max(p - 110);
+            }
+        }
+        1 => {
+            for &pwdb in [phy[1], phy[2]].iter().take(paths.clamp(1, 2) as usize) {
+                best = best.max(pwdb as i32 - 110);
+            }
+        }
+        _ => {}
+    }
+    best.clamp(-100, 0) as i8
+}
+
 // ---------------------------------------------------------------------------
 // H2C.
 
@@ -727,13 +946,120 @@ pub const H2C_IQK: u8 = 0x0E;
 pub const H2C_PHYDM_INFO: u8 = 0x11;
 
 /// General info: the firmware's TX buffer, in pages from the boundary.
-pub fn general_info() -> [u8; 4] {
-    [0, 0, (FW_TXBUF_PAGE - BOUNDARY) as u8, 0]
+pub fn general_info(f: &Fifo) -> [u8; 4] {
+    [0, 0, (f.fw_txbuf - f.boundary) as u8, 0]
 }
 
-/// PHY info: RFE type, platform 4, cut, path A in and out.
-pub fn phydm_info(rfe: u8, cut: u8) -> [u8; 8] {
-    [rfe, 4, cut, 1 | 1 << 4, 0, 0, 0, 0]
+/// PHY info: RFE type, RF type (2 is 2T2R, 4 1T1R), cut, the paths in
+/// and out (bit 0 A, bit 1 B).
+pub fn phydm_info(rfe: u8, cut: u8, paths: u8) -> [u8; 8] {
+    let (rf_type, ant) = if paths >= 2 { (2, 3) } else { (4, 1) };
+    [rfe, rf_type, cut, ant | ant << 4, 0, 0, 0, 0]
+}
+
+/// The arithmetic of the RTL8822C DAC calibration on 10-bit two's
+/// complement samples (rtw8822c.c, dac_iq_sort, dac_iq_offset, ...).
+pub mod dack {
+    /// Samples per measurement (DACK_SN_8822C).
+    pub const SN: usize = 100;
+    /// The size of a 10-bit two's complement value.
+    pub fn mag(v: u32) -> u32 {
+        if v >= 0x200 {
+            0x400 - v
+        } else {
+            v
+        }
+    }
+
+    /// rtw8822c_rf_minmax_cmp over a vector.
+    pub fn minmax(v: &[u32; SN]) -> (u32, u32) {
+        let (mut min, mut max) = (v[0], v[0]);
+        for &x in v.iter() {
+            if x >= 0x200 {
+                if min >= 0x200 {
+                    min = min.min(x);
+                } else {
+                    min = x;
+                }
+                if max >= 0x200 {
+                    max = max.max(x);
+                }
+            } else {
+                if min < 0x200 {
+                    min = min.min(x);
+                }
+                if max >= 0x200 {
+                    max = x;
+                } else {
+                    max = max.max(x);
+                }
+            }
+        }
+        (min, max)
+    }
+
+    pub fn delta(min: u32, max: u32) -> u32 {
+        if (max < 0x200) == (min < 0x200) {
+            max.wrapping_sub(min)
+        } else {
+            max + (0x400 - min)
+        }
+    }
+
+    /// Negative values first, each half ascending (dac_iq_sort).
+    pub fn sort(v: &mut [u32; SN]) {
+        let key = |x: u32| if x >= 0x200 { x - 0x200 } else { x + 0x200 };
+        v.sort_unstable_by_key(|&x| key(x));
+    }
+
+    /// The mean of the middle samples (dac_iq_offset).
+    pub fn offset(v: &[u32; SN]) -> u32 {
+        let (mut p, mut m) = (0u32, 0u32);
+        for &x in &v[10..SN - 10] {
+            if x > 0x200 {
+                m += 0x400 - x;
+            } else {
+                p += x;
+            }
+        }
+        let n = (SN - 20) as u32;
+        if p > m {
+            (p - m) / n
+        } else {
+            let t = (m - p) / n;
+            if t != 0 {
+                0x400 - t
+            } else {
+                0
+            }
+        }
+    }
+
+    #[cfg(test)]
+    mod tests {
+        extern crate std;
+        use super::*;
+
+        #[test]
+        fn dack_math() {
+            assert_eq!(mag(0x3ff), 1);
+            assert_eq!(mag(3), 3);
+            let mut v = [0u32; SN];
+            for (i, x) in v.iter_mut().enumerate() {
+                *x = if i % 2 == 0 { 0x3fe } else { 4 };
+            }
+            sort(&mut v);
+            assert_eq!(v[0], 0x3fe);
+            assert_eq!(v[SN - 1], 4);
+            // Middle 80: 40 of -2, 40 of 4: mean +1.
+            assert_eq!(offset(&v), 1);
+            let (min, max) = minmax(&v);
+            assert_eq!((min, max), (0x3fe, 4));
+            assert_eq!(delta(min, max), 6);
+            let w = [0x3fcu32; SN];
+            assert_eq!(offset(&w), 0x3fc);
+        }
+    }
 }
 
 #[cfg(test)]
@@ -743,19 +1069,27 @@ mod tests {
 
     #[test]
     fn fifo_layout() {
-        assert_eq!(RSVD_PAGES, 52);
-        assert_eq!(BOUNDARY, 460);
-        assert_eq!(H2CQ_PAGE, 500);
-        assert_eq!(FW_TXBUF_PAGE, 508);
-        assert_eq!(PUB_PAGES, 397);
-        assert_eq!(general_info()[2], 48);
+        let f = Chip::Rtl8821c.fifo();
+        assert_eq!(f.txff_pages, 512);
+        assert_eq!(f.boundary, 460);
+        assert_eq!(f.h2cq, 500);
+        assert_eq!(f.fw_txbuf, 508);
+        assert_eq!(f.pub_pages, 397);
+        assert_eq!(general_info(&f)[2], 48);
         assert_eq!(PQ_MAP, 0xc5a0);
+        let f = Chip::Rtl8822c.fifo();
+        assert_eq!(f.txff_pages, 2048);
+        assert_eq!(f.boundary, 1938);
+        assert_eq!(f.fw_txbuf, 1994);
+        assert_eq!(f.h2cq, 1986);
+        assert_eq!(f.pub_pages, 1938 - 256 - 1);
+        assert_eq!(general_info(&f)[2], 56);
     }
 
     #[test]
     fn tables_walk() {
         // rfe 0: no AGC type 2, radio writes all below 0x100.
-        let ops = tables(Cond::new(0, 0, 0));
+        let ops = tables(Chip::Rtl8821c, Cond::new(0, 0, 0));
         assert!(ops.len() > 3000, "{}", ops.len());
         assert!(ops.iter().all(|o| !matches!(o, Op::W32(a, _) if *a < 0x800)));
         let rf = ops.iter().filter(|o| matches!(o, Op::Rf(..))).count();
@@ -767,8 +1101,21 @@ mod tests {
             }
         }
         // rfe 2 brings the BTG AGC table.
-        let ops2 = tables(Cond::new(0, 0, 2));
+        let ops2 = tables(Chip::Rtl8821c, Cond::new(0, 0, 2));
         assert!(ops2.len() > ops.len());
+        // RTL8822C: both radios, B first, then A.
+        let ops = tables(Chip::Rtl8822c, Cond::new(3, 0, 0));
+        let first_a = ops.iter().position(|o| matches!(o, Op::Rf(0, ..))).unwrap();
+        let last_b = ops.iter().rposition(|o| matches!(o, Op::Rf(1, ..))).unwrap();
+        assert!(last_b < first_a);
+        let n = ops.iter().filter(|o| matches!(o, Op::Rf(0, ..))).count();
+        assert!(n > 500, "{n}");
+        assert!(ops.contains(&Op::Mask(0x1e24, 1 << 17, 1 << 17)));
+        for &[a, _] in table8822c::RF_A.as_chunks::<2>().0.iter().chain(table8822c::RF_B.as_chunks::<2>().0) {
+            if a & 0xc000_0000 == 0 {
+                assert!(a < 0x100 || a == 0xffe, "{a:#x}");
+            }
+        }
     }
 
     #[test]
@@ -819,8 +1166,8 @@ mod tests {
         phy[12] = (2 << 4) | 0b1110;
         phy[13] = 0x2d;
         phy[14] = 0x2e;
-        let log = efuse_logical(&phy).unwrap();
-        let e = efuse_parse(&log).unwrap();
+        let log = efuse_logical(&phy, Chip::Rtl8821c).unwrap();
+        let e = efuse_parse(&log, Chip::Rtl8821c).unwrap();
         assert_eq!(e.mac, [0x00, 0xe0, 0x4c, 0x88, 0x21, 0xc0]);
         assert_eq!(e.rfe, 2);
         assert_eq!(e.pkg, 1);
@@ -829,6 +1176,17 @@ mod tests {
         assert_eq!(log[0x10], 0x2d);
         // rfe 2 takes 2.4 GHz from path B, still unwritten.
         assert_eq!(e.power.cck[0], 0xff);
+
+        // RTL8822C: a 768-byte map, the address at 0x120 (block 0x24).
+        let mut phy = std::vec![0xffu8; 512];
+        phy[0] = ((0x24 & 7) << 5) as u8 | 0x0f;
+        phy[1] = (((0x24 >> 3) << 4) as u8) | 0b1000;
+        phy[2..8].copy_from_slice(&[0x00, 0xe0, 0x4c, 0x88, 0x22, 0xc0]);
+        let log = efuse_logical(&phy, Chip::Rtl8822c).unwrap();
+        assert_eq!(log.len(), 768);
+        let e = efuse_parse(&log, Chip::Rtl8822c).unwrap();
+        assert_eq!(e.mac, [0x00, 0xe0, 0x4c, 0x88, 0x22, 0xc0]);
+        assert_eq!(e.xtal, 0x7f);
     }
 
     #[test]
@@ -844,14 +1202,14 @@ mod tests {
             ofdm_diff_5g: -2,
             ..Default::default()
         };
-        let i = power_indexes(&p, 1);
+        let i = power_indexes(&p, 1, Chip::Rtl8821c);
         assert_eq!(&i[..4], &[30; 4]);
         assert_eq!(i[4], 42);
         assert_eq!(i[12], 39);
-        let i = power_indexes(&p, 14);
+        let i = power_indexes(&p, 14, Chip::Rtl8821c);
         assert_eq!(i[0], 35);
         assert_eq!(i[4], 46);
-        let i = power_indexes(&p, 36);
+        let i = power_indexes(&p, 36, Chip::Rtl8821c);
         assert_eq!(i[0], 0);
         assert_eq!(i[4], 48);
         assert_eq!(nibble(0xf), -1);
@@ -859,6 +1217,24 @@ mod tests {
         assert_eq!(swing(0), 0x200);
         assert_eq!(swing(4), 0x16a);
         assert_eq!(swing(12), 0x200);
+        // RTL8822C: diffs count twice, indexes up to 0x7f.
+        let i = power_indexes(&p, 1, Chip::Rtl8822c);
+        assert_eq!(i[4], 44);
+        assert_eq!(i[12], 38);
+        let mut a = [0u8; 20];
+        let mut b = [0u8; 20];
+        for r in 0..20 {
+            a[r] = 40 + r as u8;
+            b[r] = 42 + r as u8;
+        }
+        let pw = power_8822c(&[a, b]);
+        assert_eq!(pw.cck_ref, [43, 45]);
+        assert_eq!(pw.ofdm_ref, [59, 61]);
+        // Rate 0: 40 - 43 = -3 on both paths.
+        assert_eq!(pw.diffs[0] & 0xff, 0x7d);
+        assert_eq!((pw.diffs[0] >> 24) & 0xff, 0);
+        assert_eq!((pw.diffs[4] >> 24) & 0xff, 0);
+        assert_eq!(power_8822c(&[a]).cck_ref, [43, 0]);
     }
 
     #[test]
@@ -873,6 +1249,17 @@ mod tests {
         assert_eq!(f.sections[2].2, 0x0010_0000);
         assert_eq!(f.version, 24);
         assert!(fw_parse(&b[..b.len() - 1]).is_err());
+    }
+
+    #[test]
+    fn firmware_file_8822c() {
+        let Ok(b) = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/../../../rootfs/system/firmware/rtw88/rtw8822c_fw.bin")) else {
+            return;
+        };
+        let f = fw_parse(&b).unwrap();
+        assert_eq!(f.count, 3);
+        assert_eq!(f.version, 9);
+        assert_eq!(f.sections[0].2, 0x0020_0000);
     }
 
     #[test]
@@ -904,17 +1291,30 @@ mod tests {
         phy[12..16].copy_from_slice(&w3.to_le_bytes());
         assert_eq!(rx_rssi(&phy, 0), 8 - 20);
         assert_eq!(rx_rssi(&phy, 1), 6 - 20);
+        let mut p = [0u8; 32];
+        p[0] = 1;
+        p[1] = 50;
+        p[2] = 70;
+        assert_eq!(rx_rssi_8822c(&p, 1, (0, 0)), -60);
+        assert_eq!(rx_rssi_8822c(&p, 2, (0, 0)), -40);
+        p[0] = 0;
+        p[1] = 60;
+        p[2] = 10; // gain below the low bound 14: 8 dB more
+        assert_eq!(rx_rssi_8822c(&p, 1, (14, 40)), 60 + 8 - 110);
     }
 
     #[test]
     fn h2c() {
-        let p = h2c_packet(H2C_PHYDM_INFO, &phydm_info(2, 3), 7);
+        let p = h2c_packet(H2C_PHYDM_INFO, &phydm_info(2, 3, 1), 7);
         assert_eq!(&p[..8], &[1, 0xff, 0x11, 0, 16, 0, 7, 0]);
         assert_eq!(&p[8..12], &[2, 4, 3, 0x11]);
-        let g = h2c_packet(H2C_GENERAL_INFO, &general_info(), 0);
+        assert_eq!(&phydm_info(5, 3, 2)[..4], &[5, 2, 3, 0x33]);
+        let g = h2c_packet(H2C_GENERAL_INFO, &general_info(&FIFO_8821C), 0);
         assert_eq!(&g[4..6], &[12, 0]);
         assert_eq!(g[10], 48);
         assert_eq!(Chip::from_pci(0x10ec, 0xc821), Some(Chip::Rtl8821c));
+        assert_eq!(Chip::from_pci(0x10ec, 0xc822), Some(Chip::Rtl8822c));
+        assert_eq!(Chip::from_pci(0x10ec, 0xc82f), Some(Chip::Rtl8822c));
         assert_eq!(Chip::from_pci(0x10ec, 0x8852), None);
     }
 
@@ -922,5 +1322,7 @@ mod tests {
     fn power_sequences() {
         assert!(POWER_ON.iter().any(|p| matches!(p, Pwr::Poll(0x05, 1, 0))));
         assert_eq!(POWER_OFF.len(), 12);
+        assert!(Chip::Rtl8822c.power_on().iter().any(|p| matches!(p, Pwr::W(0x1064, 2, 2))));
+        assert!(Chip::Rtl8822c.power_off().iter().any(|p| matches!(p, Pwr::Poll(0x05, 2, 0))));
     }
 }

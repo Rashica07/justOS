@@ -1,9 +1,11 @@
-# Realtek 802.11ac PCIe Wi-Fi cards: RTL8821CE (firmware from
+# Realtek 802.11ac PCIe Wi-Fi cards: RTL8821CE, RTL8822CE (firmware from
 # system/firmware/rtw88). Not yet tried on a card. See README.md.
 name        = rtw88
 version     = 0.1.0
 class       = network
-description = Realtek Wi-Fi 5 card (RTL8821CE)
+description = Realtek Wi-Fi 5 card (RTL8821CE, RTL8822CE)
 author      = justOS
 match       = pci 10ec:b821
 match       = pci 10ec:c821
+match       = pci 10ec:c822
+match       = pci 10ec:c82f

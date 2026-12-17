@@ -1,4 +1,5 @@
-//! Realtek 802.11ac PCIe Wi-Fi driver (RTL8821CE), not yet tried on a card.
+//! Realtek 802.11ac PCIe Wi-Fi driver (RTL8821CE, RTL8822CE), not yet tried
+//! on a card.
 //!
 //! What it does, each stage logged so that a run on the real card tells
 //! how far it got:
@@ -11,7 +12,8 @@
 //!      waits for it to run;
 //!   5. the MAC: queues, buffer pages, H2C queue, timings, receive filter;
 //!   6. the baseband and radio tables, the firmware told about the chip,
-//!      the I/Q calibration;
+//!      the I/Q calibration (RTL8822CE: also the DAC calibration and the
+//!      eFuse trims, on both radio paths);
 //!   7. channel 1, our address;
 //!   8. the receive worker and the interrupt;
 //!   9. the radio registered with the kernel (`wifi_register`), whose
@@ -19,8 +21,9 @@
 //!
 //! Left out: 40/80 MHz, rate control (fixed legacy rates), hardware
 //! encryption (CCMP is done in software), Bluetooth coexistence, power
-//! tracking, the regulatory power limit tables, power saving, RTL8822BE and
-//! RTL8822CE (other tables and a second radio path).
+//! tracking, the regulatory power limit tables, power saving, the RTL8822C
+//! DPK, the RTL8822BE; the RTL8822CE sends one stream on path A and
+//! receives on both.
 //!
 //! The registers, tables and sequences come from the Linux rtw88 driver,
 //! Copyright(c) 2018-2019 Realtek Corporation, dual GPL-2.0/BSD-3-Clause
@@ -37,6 +40,7 @@ use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, E_NOMEM, RES_MEMORY}
 use rtw88_hw::{self as lib, Chip};
 
 mod hw;
+mod r8822c;
 mod radio;
 
 justdrv::driver! {
@@ -86,7 +90,7 @@ fn probe(dev: &DeviceInfo) -> Status {
     justdrv::info!("stage 1: BAR {n} at {:#x} ({} KiB)", bar.base, bar.size >> 10);
 
     // 2. Power, eFuse.
-    let mut d = match Dev::new(bar_map) {
+    let mut d = match Dev::new(bar_map, chip) {
         Ok(d) => d,
         Err(f) => return failed(2, f),
     };
@@ -96,8 +100,9 @@ fn probe(dev: &DeviceInfo) -> Status {
         return E_IO;
     }
     justdrv::info!(
-        "stage 2: powered on, cut {}, MAC {}, RFE type {}{}, package {}, crystal {:#x}",
+        "stage 2: powered on, cut {}, {} radio path(s), MAC {}, RFE type {}{}, package {}, crystal {:#x}",
         d.cut,
+        d.paths,
         mac_text(&e.mac),
         e.rfe,
         if e.rfe_btg { " (antenna shared with Bluetooth)" } else { "" },
@@ -129,14 +134,14 @@ fn probe(dev: &DeviceInfo) -> Status {
     if let Err(f) = d.mac_init() {
         return failed(5, f);
     }
-    justdrv::info!("stage 5: MAC set up ({} buffer pages for the queues)", lib::PUB_PAGES);
+    justdrv::info!("stage 5: MAC set up ({} buffer pages for the queues)", d.fifo.pub_pages);
 
     // 6. Baseband, radio, the firmware told, calibration.
     let ops = d.phy_set_param();
     let mut told = true;
     for (what, sub, p) in [
-        ("general info", lib::H2C_GENERAL_INFO, &lib::general_info()[..]),
-        ("PHY info", lib::H2C_PHYDM_INFO, &lib::phydm_info(e.rfe, d.cut)[..]),
+        ("general info", lib::H2C_GENERAL_INFO, &lib::general_info(&d.fifo)[..]),
+        ("PHY info", lib::H2C_PHYDM_INFO, &lib::phydm_info(e.rfe, d.cut, d.paths)[..]),
     ] {
         if let Err(f) = d.h2c_packet(sub, p) {
             justdrv::warn!("{what}: {} ({:#x})", f.0, f.1);

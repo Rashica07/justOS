@@ -2,7 +2,7 @@
 //! the Linux rtw88 driver's rtw8821c_table.c, Copyright(c) 2018-2019 Realtek
 //! Corporation, dual licensed GPL-2.0 OR BSD-3-Clause; used here under the
 //! BSD-3-Clause terms. Pairs of (address, value), with the condition tiles
-//! read by [`crate::table::walk`].
+//! read by [`crate::walk`].
 
 #![allow(clippy::unreadable_literal)]
 
