@@ -7,6 +7,9 @@ use justdk::*;
 use core::ffi::c_void;
 
 unsafe extern "C" fn api_log(level: u32, msg: *const u8, len: usize) {
+    if msg.is_null() {
+        return;
+    }
     // SAFETY: the module passes a valid buffer.
     let bytes = unsafe { core::slice::from_raw_parts(msg, len.min(1024)) };
     let text = core::str::from_utf8(bytes).unwrap_or("<invalid UTF-8>");
@@ -57,7 +60,7 @@ unsafe extern "C" fn api_dma_alloc(size: usize, phys: *mut u64) -> *mut u8 {
 }
 
 unsafe extern "C" fn api_dma_free(ptr: *mut u8, size: usize) {
-    if ptr.is_null() {
+    if ptr.is_null() || (ptr as u64) < mem::HHDM {
         return;
     }
     let pages = mem::align_up(size.max(1) as u64, PAGE_SIZE) / PAGE_SIZE;
@@ -113,8 +116,12 @@ unsafe extern "C" fn api_yield() {
 }
 
 unsafe extern "C" fn api_spawn(name: *const u8, len: usize, entry: ThreadEntry, ctx: *mut c_void) -> Status {
-    // SAFETY: the module passes a valid name.
-    let name = unsafe { core::str::from_utf8(core::slice::from_raw_parts(name, len.min(64))).unwrap_or("driver") };
+    let name = if name.is_null() {
+        "driver"
+    } else {
+        // SAFETY: the module passes a valid name.
+        unsafe { core::str::from_utf8(core::slice::from_raw_parts(name, len.min(64))).unwrap_or("driver") }
+    };
     match crate::task::spawn_raw(name, entry, ctx) {
         Some(tid) => tid as Status,
         None => E_NOMEM,
@@ -203,7 +210,13 @@ unsafe extern "C" fn api_device_add(parent: u32, info: *const DeviceInfo, descri
     }
     // SAFETY: the module passes a valid device and string.
     let (info, name) = unsafe { (*info, description.as_str()) };
-    let name = (!name.is_empty()).then(|| alloc::string::String::from(&name[..name.len().min(64)]));
+    let name = (!name.is_empty()).then(|| {
+        let mut end = name.len().min(64);
+        while !name.is_char_boundary(end) {
+            end -= 1;
+        }
+        alloc::string::String::from(&name[..end])
+    });
     let owned = flags & DEVICE_OWNED != 0;
     match dev::add_child(parent, info, name, owned) {
         Some(id) => {

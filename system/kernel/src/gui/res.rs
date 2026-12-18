@@ -107,6 +107,9 @@ pub fn with_icon_at<T>(name: &str, size: i32, k: i32, f: impl FnOnce(&Canvas) ->
     let id = icons.names.iter().position(|n| n == name)?;
     if !icons.cache.contains_key(&(id, size, k)) {
         let cols = icons.atlas.w / CELL;
+        if cols <= 0 {
+            return None;
+        }
         let cell = Rect::new((id as i32 % cols) * CELL, (id as i32 / cols) * CELL, CELL, CELL);
         let img = icons.atlas.crop(cell);
         let img = if size == CELL && k == 1 { img } else { img.scaled_at(size, size, k) };

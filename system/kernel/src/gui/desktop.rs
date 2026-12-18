@@ -3307,6 +3307,9 @@ impl View for Desktop {
     }
 
     fn animating(&self) -> bool {
+        if self.sh.locked {
+            return self.shell_animating();
+        }
         !self.fx.is_empty()
             || self.popup.as_ref().is_some_and(|p| !p.settled)
             || self.bounce.is_some()

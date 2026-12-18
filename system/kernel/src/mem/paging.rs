@@ -280,7 +280,9 @@ pub fn copy_address_space(src: u64) -> Option<u64> {
             if level == 0 {
                 if *e & SHARED == 0 {
                     frame::share(*e & ADDR_MASK);
-                    *e = (*e & !WRITE) | COPY;
+                    if *e & (WRITE | COPY) != 0 {
+                        *e = (*e & !WRITE) | COPY;
+                    }
                 }
                 table(dst)[i] = *e;
                 continue;
@@ -398,6 +400,7 @@ pub fn free_address_space(pml4: u64) {
         }
         frame::free(t);
     }
+    let _guard = MAP_LOCK.lock();
     for i in 0..256 {
         let e = table(pml4)[i];
         if e & PRESENT != 0 {

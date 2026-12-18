@@ -38,6 +38,8 @@ const MAX_W: i32 = 2560;
 const MAX_H: i32 = 1600;
 /// A client whose socket stays full this long is stuck: it is let go.
 const MAX_OUT: usize = 8 << 20;
+/// Most pending incoming file descriptors kept per client.
+const MAX_INFDS: usize = 64;
 
 /// A lock that a panicking thread does not spoil.
 struct Mutex<T>(std::sync::Mutex<T>);
@@ -588,8 +590,9 @@ impl Client {
                 PollFd { fd: self.inbox.woken.as_raw_fd(), events: sys::POLLIN, revents: 0 },
             ];
             sys::wait(&mut fds, wait as i32);
+            let max_fds = MAX_INFDS.saturating_sub(self.infds.len());
             let mut fds_in = Vec::new();
-            let open = match sys::receive(self.sock.as_raw_fd(), &mut self.inbuf, &mut fds_in) {
+            let open = match sys::receive(self.sock.as_raw_fd(), &mut self.inbuf, &mut fds_in, MAX_OUT, max_fds) {
                 Ok(open) => open,
                 Err(e) => {
                     crate::debug!("client {}: {e}", self.pid);
@@ -597,7 +600,12 @@ impl Client {
                 }
             };
             self.infds.extend(fds_in);
-            self.requests();
+            if self.inbuf.len() > MAX_OUT || self.infds.len() > MAX_INFDS {
+                self.dead = true;
+            }
+            if !self.dead {
+                self.requests();
+            }
             for (id, ev) in self.inbox.take() {
                 self.input(id, ev);
             }
@@ -850,12 +858,12 @@ impl Client {
             (Iface::Positioner, _) => {
                 if let Some(Obj { data: Data::Positioner(p), .. }) = self.objs.get_mut(&obj) {
                     match op {
-                        1 => (p.w, p.h) = (a.int(), a.int()),
+                        1 => (p.w, p.h) = (a.int().clamp(0, MAX_W), a.int().clamp(0, MAX_H)),
                         2 => p.anchor = sane_rect(a.int(), a.int(), a.int(), a.int()),
                         3 => p.edge = a.uint(),
                         4 => p.gravity = a.uint(),
                         5 => p.adjust = a.uint(),
-                        6 => p.off = (a.int(), a.int()),
+                        6 => p.off = (a.int().clamp(-65536, 65536), a.int().clamp(-65536, 65536)),
                         _ => {}
                     }
                 }

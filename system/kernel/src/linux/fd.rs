@@ -8,7 +8,7 @@
 //! flags, as on Linux. A memfd ([`super::shm`]) reads and writes like a
 //! file.
 
-use super::{err, errno, linux_path, show_path, user_bytes, with_state};
+use super::{err, errno, linux_path, show_path, user_bytes, user_bytes_mut, with_state};
 use crate::fs::{self, Path};
 use crate::net::EVENTS;
 use crate::sync::IrqLock;
@@ -267,7 +267,7 @@ pub fn sys_dup3(old: i32, new: i32, flags: u32) -> i64 {
 }
 
 pub fn sys_pipe2(ptr: u64, flags: u32) -> i64 {
-    let out = match user_bytes(ptr, 8) {
+    let out = match user_bytes_mut(ptr, 8) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -1002,7 +1002,7 @@ pub fn write_desc(d: &Desc, data: &[u8]) -> i64 {
 
 pub fn sys_read(fd: i32, ptr: u64, len: u64) -> i64 {
     let Some(d) = get(fd) else { return -err::EBADF };
-    let buf = match user_bytes(ptr, len) {
+    let buf = match user_bytes_mut(ptr, len) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -1020,7 +1020,7 @@ pub fn sys_write(fd: i32, ptr: u64, len: u64) -> i64 {
 
 pub fn sys_pread(fd: i32, ptr: u64, len: u64, off: u64) -> i64 {
     let Some(d) = get(fd) else { return -err::EBADF };
-    let buf = match user_bytes(ptr, len) {
+    let buf = match user_bytes_mut(ptr, len) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -1219,7 +1219,7 @@ pub fn stat_of_desc(d: &Desc) -> Result<StatInfo, i64> {
 }
 
 pub fn write_stat(ptr: u64, s: &StatInfo) -> i64 {
-    let buf = match user_bytes(ptr, 144) {
+    let buf = match user_bytes_mut(ptr, 144) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -1315,7 +1315,7 @@ pub fn sys_statx(dirfd: i32, path_ptr: u64, flags: u64, buf: u64) -> i64 {
         Ok(s) => s,
         Err(e) => return e,
     };
-    let out = match user_bytes(buf, 256) {
+    let out = match user_bytes_mut(buf, 256) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -1412,7 +1412,7 @@ pub fn sys_getdents64(fd: i32, ptr: u64, cap: u64) -> i64 {
         v.extend(list.into_iter().map(|(e, st)| (e.name, st.kind == justfs::Kind::Dir)));
         *names.lock() = Some(v);
     }
-    let buf = match user_bytes(ptr, cap) {
+    let buf = match user_bytes_mut(ptr, cap) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -1640,7 +1640,7 @@ pub fn sys_readlinkat(dirfd: i32, path_ptr: u64, buf: u64, cap: u64) -> i64 {
 
 /// readlink's answer: as much of the link as fits, without a NUL.
 fn copy_link(target: &str, buf: u64, cap: u64) -> i64 {
-    let out = match user_bytes(buf, cap) {
+    let out = match user_bytes_mut(buf, cap) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -1706,7 +1706,7 @@ pub fn sys_fcntl(fd: i32, cmd: u64, arg: u64) -> i64 {
         // a lock is always free, and a test says so, F_UNLCK in l_type
         // (SQLite's WAL reads that before it uses its -shm file).
         F_SETLK | F_SETLKW | F_OFD_SETLK | F_OFD_SETLKW => 0,
-        F_GETLK | F_OFD_GETLK => match user_bytes(arg, 32) {
+        F_GETLK | F_OFD_GETLK => match user_bytes_mut(arg, 32) {
             Ok(b) => {
                 const F_UNLCK: u16 = 2;
                 b[0..2].copy_from_slice(&F_UNLCK.to_le_bytes());
@@ -1752,7 +1752,7 @@ pub fn sys_ioctl(fd: i32, req: u64, arg: u64) -> i64 {
                 Kind::Inotify(i) => i.pending() as u32,
                 _ => 0,
             };
-            match user_bytes(arg, 4) {
+            match user_bytes_mut(arg, 4) {
                 Ok(b) => {
                     b.copy_from_slice(&n.to_le_bytes());
                     0
@@ -1776,6 +1776,11 @@ pub fn sys_ioctl(fd: i32, req: u64, arg: u64) -> i64 {
 
 /// (readable, writable, hang-up or error).
 pub fn readiness(d: &Desc) -> (bool, bool, bool) {
+    readiness_depth(d, 0)
+}
+
+/// Like [`readiness`], with a nesting depth cap for epoll sets.
+pub fn readiness_depth(d: &Desc, depth: u8) -> (bool, bool, bool) {
     match &d.kind {
         Kind::PipeRead(p) => {
             let gone = p.writers.load(Ordering::Relaxed) == 0;
@@ -1791,7 +1796,7 @@ pub fn readiness(d: &Desc) -> (bool, bool, bool) {
         Kind::Netlink(n) => (n.readable(), true, false),
         Kind::Unix(u) => u.readiness(),
         Kind::Console => (super::tty::pending() > 0, true, false),
-        Kind::Epoll(e) => (e.any_ready(), false, false),
+        Kind::Epoll(e) => (depth < 4 && e.any_ready(depth + 1), false, false),
         Kind::Inotify(i) => (i.ready(), false, false),
         Kind::Binder(b) => (super::binder::readable(b), false, false),
         Kind::Timer(t) => (t.ready(), false, false),

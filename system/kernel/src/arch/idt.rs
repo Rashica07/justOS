@@ -101,6 +101,7 @@ trap_return:
     popq %rcx
     popq %rbx
     popq %rax
+    cli
     testb $3, 24(%rsp)
     jz 2f
     swapgs

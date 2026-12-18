@@ -357,9 +357,16 @@ pub fn is_mounted_on(disk: &str) -> bool {
 
 /// Unmounts a volume (flushing it first).
 pub fn unmount(name: &str) -> Result<()> {
-    let v = volume(name).ok_or(Error::NotFound)?;
-    v.fs.lock().sync()?;
-    VOLUMES.lock().retain(|x| !Arc::ptr_eq(x, &v));
+    let v = {
+        let mut vols = VOLUMES.lock();
+        let i = vols.iter().position(|v| v.name.eq_ignore_ascii_case(name)).ok_or(Error::NotFound)?;
+        vols.remove(i)
+    };
+    let res = v.fs.lock().sync();
+    if let Err(e) = res {
+        VOLUMES.lock().push(v);
+        return Err(e);
+    }
     Ok(())
 }
 

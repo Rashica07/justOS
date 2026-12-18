@@ -3,13 +3,14 @@
 use crate::dev::input;
 use crate::dev::keymap::Layout;
 use crate::fs;
-use crate::sync::IrqLock;
+use crate::sync::Mutex;
 use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
 use core::sync::atomic::{AtomicU32, Ordering};
 
 const FILE: &str = "sys:/system/settings";
+const FILE_TMP: &str = "sys:/system/settings.tmp";
 
 #[derive(Clone)]
 pub struct Settings {
@@ -131,7 +132,8 @@ impl Default for Settings {
     }
 }
 
-static CURRENT: IrqLock<Option<Settings>> = IrqLock::new(None);
+static CURRENT: Mutex<Option<Settings>> = Mutex::new(None);
+static UPDATE_LOCK: Mutex<()> = Mutex::new(());
 
 // What the desktop reads on every frame, without a copy of the settings: a
 // count of the changes (it looks again at the rest when it moves).
@@ -197,7 +199,10 @@ pub fn manual_config(s: &Settings) -> Option<crate::net::Config> {
 
 fn load() -> Settings {
     let mut s = Settings::default();
-    let Ok(bytes) = fs::abs(FILE).and_then(|p| fs::read_file(&p)) else { return s };
+    let bytes = fs::abs(FILE)
+        .and_then(|p| fs::read_file(&p))
+        .or_else(|_| fs::abs(FILE_TMP).and_then(|p| fs::read_file(&p)));
+    let Ok(bytes) = bytes else { return s };
     for line in String::from_utf8_lossy(&bytes).lines() {
         let Some((k, v)) = line.split_once('=') else { continue };
         let v = v.trim();
@@ -246,6 +251,11 @@ fn load() -> Settings {
     s
 }
 
+/// Strips line breaks from a setting value so it cannot inject another key.
+fn clean(s: &str) -> String {
+    s.chars().filter(|&c| c != '\r' && c != '\n').collect()
+}
+
 /// The current settings (read from disk the first time).
 pub fn get() -> Settings {
     let mut cur = CURRENT.lock();
@@ -263,22 +273,26 @@ pub fn get() -> Settings {
 
 /// Changes the settings, applies them and writes them to disk.
 pub fn update(f: impl FnOnce(&mut Settings)) {
+    let _guard = UPDATE_LOCK.lock();
     let mut s = get();
     f(&mut s);
     input::set_layout(s.layout);
     crate::dev::audio::set_volume(s.volume);
     let mut text = format!(
         "name={}\nlayout={}\nwallpaper={}\nsetup={}\nvolume={}\nstartup-sound={}\nlock-after={}\n",
-        s.name,
+        clean(&s.name),
         if s.layout == Layout::Us { "us" } else { "it" },
-        s.wallpaper,
+        clean(&s.wallpaper),
         if s.setup_done { "done" } else { "no" },
         s.volume,
         if s.startup_sound { "on" } else { "off" },
         s.lock_after
     );
     if !s.password.is_empty() {
-        text.push_str(&format!("password={}\n", s.password));
+        text.push_str(&format!("password={}\n", clean(&s.password)));
+    }
+    if s.pin != 0 {
+        text.push_str(&format!("pin={}\n", s.pin));
     }
     if let Some((w, h)) = s.resolution {
         text.push_str(&format!("resolution={w}x{h}\n"));
@@ -288,16 +302,16 @@ pub fn update(f: impl FnOnce(&mut Settings)) {
     }
     text.push_str(if s.widgets { "widgets=on\n" } else { "widgets=off\n" });
     if let Some(desk) = &s.desk {
-        text.push_str(&format!("desk={desk}\n"));
+        text.push_str(&format!("desk={}\n", clean(desk)));
     }
     if let Some(dock) = &s.dock {
-        text.push_str(&format!("dock={}\n", dock.join(";")));
+        text.push_str(&format!("dock={}\n", clean(&dock.join(";"))));
     }
     if s.fluidity != 0 {
         text.push_str(&format!("fluidity={}\n", s.fluidity));
     }
     if !s.device_name.is_empty() {
-        text.push_str(&format!("device-name={}\n", s.device_name));
+        text.push_str(&format!("device-name={}\n", clean(&s.device_name)));
     }
     if let Some(order) = &s.monitors {
         let list: alloc::vec::Vec<String> = order.iter().map(|o| format!("{o}")).collect();
@@ -324,18 +338,18 @@ pub fn update(f: impl FnOnce(&mut Settings)) {
         text.push_str("bar=autohide\n");
     }
     if !s.profiles.is_empty() {
-        text.push_str(&format!("profiles={}\n", s.profiles.join(",")));
+        text.push_str(&format!("profiles={}\n", clean(&s.profiles.join(","))));
     }
     if !s.features.is_empty() {
-        text.push_str(&format!("features={}\n", s.features));
+        text.push_str(&format!("features={}\n", clean(&s.features)));
     }
     for (k, v) in &s.open_with {
-        text.push_str(&format!("open-{k}={v}\n"));
+        text.push_str(&format!("open-{}={}\n", clean(k), clean(v)));
     }
     if s.mirror {
         text.push_str("mirror=on\n");
     }
-    text.push_str(&format!("timezone={}\n", s.timezone));
+    text.push_str(&format!("timezone={}\n", clean(&s.timezone)));
     if !s.auto_time {
         text.push_str("auto-time=off\n");
     }
@@ -344,12 +358,23 @@ pub fn update(f: impl FnOnce(&mut Settings)) {
     }
     for (k, v) in [("ip", &s.ip_manual), ("ip-gateway", &s.ip_gateway), ("ip-dns", &s.ip_dns)] {
         if !v.is_empty() {
-            text.push_str(&format!("{k}={v}\n"));
+            text.push_str(&format!("{k}={}\n", clean(v)));
         }
     }
-    if let Ok(p) = fs::abs(FILE) {
-        if let Err(e) = fs::write_file(&p, text.as_bytes()) {
-            crate::warn!("gui", "cannot save the settings: {e}");
+    if let (Ok(p), Ok(tmp)) = (fs::abs(FILE), fs::abs(FILE_TMP)) {
+        let saved = fs::write_file(&tmp, text.as_bytes()).and_then(|()| match fs::rename(&tmp, &p) {
+            Ok(()) => Ok(()),
+            Err(fs::Error::Exists) => {
+                let _ = fs::remove(&p);
+                fs::rename(&tmp, &p)
+            }
+            Err(e) => Err(e),
+        });
+        if let Err(e) = saved {
+            let _ = fs::remove(&tmp);
+            if let Err(e2) = fs::write_file(&p, text.as_bytes()) {
+                crate::warn!("gui", "cannot save the settings: {e} ({e2})");
+            }
         }
     }
     // Kept before the count of changes moves: whoever sees it sees these.

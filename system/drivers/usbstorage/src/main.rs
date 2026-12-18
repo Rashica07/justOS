@@ -200,12 +200,12 @@ impl Lun {
         m.busy.fetch_add(1, Ordering::AcqRel);
         let st = if m.gone.load(Ordering::Acquire) {
             E_GONE
-        } else if count == 0 || lba + count as u64 > self.blocks {
+        } else if count == 0 || lba.checked_add(count as u64).is_none_or(|e| e > self.blocks) {
             E_INVAL
         } else {
             // SAFETY: the kernel passes a buffer of `count` blocks.
             let data = unsafe { core::slice::from_raw_parts_mut(buf, count as usize * self.block_size as usize) };
-            let cb: Vec<u8> = if lba + count as u64 > u32::MAX as u64 {
+            let cb: Vec<u8> = if count > u16::MAX as u32 || lba + count as u64 > u32::MAX as u64 {
                 let mut c = alloc::vec![if write { WRITE_16 } else { READ_16 }, 0];
                 c.extend_from_slice(&lba.to_be_bytes());
                 c.extend_from_slice(&count.to_be_bytes());
@@ -240,14 +240,16 @@ unsafe extern "C" fn flush(ctx: *mut c_void) -> Status {
     // SAFETY: as in read.
     let l = unsafe { &*(ctx as *const Lun) };
     let m = l.msd;
-    if m.gone.load(Ordering::Acquire) {
-        return E_GONE;
-    }
     m.busy.fetch_add(1, Ordering::AcqRel);
-    // Many flash drives do not know the command: that is fine.
-    let _ = m.command(l.lun, &[SYNC_CACHE_10, 0, 0, 0, 0, 0, 0, 0, 0, 0], &mut [], false, IO_TIMEOUT);
+    let st = if m.gone.load(Ordering::Acquire) {
+        E_GONE
+    } else {
+        // Many flash drives do not know the command: that is fine.
+        let _ = m.command(l.lun, &[SYNC_CACHE_10, 0, 0, 0, 0, 0, 0, 0, 0, 0], &mut [], false, IO_TIMEOUT);
+        OK
+    };
     m.busy.fetch_sub(1, Ordering::AcqRel);
-    OK
+    st
 }
 
 fn text(b: &[u8]) -> String {

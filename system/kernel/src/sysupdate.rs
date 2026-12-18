@@ -178,7 +178,7 @@ impl Header {
         }
         let (kernel, pack_at, pack, total) = (get32(h, 0x08), get32(h, 0x18), get32(h, 0x1C), get32(h, 0x28));
         // The kernel, then the boot pack, inside the image.
-        if kernel == 0 || pack == 0 || pack_at < 1 + kernel || pack_at.checked_add(pack)? > total {
+        if kernel == 0 || pack == 0 || kernel.checked_add(1).is_none_or(|k| pack_at < k) || pack_at.checked_add(pack)? > total {
             return None;
         }
         let v = &h[0x50..0x70];
@@ -214,7 +214,14 @@ impl Layout {
             return Err("BOOT.CTL è danneggiato".to_string());
         }
         let c = Control { b };
-        if (0..2).any(|s| c.lba(s) == 0 || c.lba(s) + c.sectors() > self.disk.sectors) || c.sectors() < 2 {
+        let sectors = c.sectors();
+        let (a, b_lba) = (c.lba(0), c.lba(1));
+        let (Some(a_end), Some(b_end)) = (a.checked_add(sectors), b_lba.checked_add(sectors)) else {
+            return Err("BOOT.CTL non corrisponde al disco".to_string());
+        };
+        let overlap = a < b_end && b_lba < a_end;
+        let hits_ctl = (a <= self.ctl_lba && self.ctl_lba < a_end) || (b_lba <= self.ctl_lba && self.ctl_lba < b_end);
+        if sectors < 2 || a == 0 || b_lba == 0 || a_end > self.disk.sectors || b_end > self.disk.sectors || overlap || hits_ctl {
             return Err("BOOT.CTL non corrisponde al disco".to_string());
         }
         Ok(c)
