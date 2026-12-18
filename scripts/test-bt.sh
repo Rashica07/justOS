@@ -11,7 +11,8 @@
 # output (the machine has no sound card), a tone reaches them as SBC frames
 # in RTP packets (header, length and CRC checked by the emulator), the
 # stream is suspended after the silence and the output goes when they
-# disconnect.
+# disconnect. Last, the driver is reloaded (drv reload btusb) and must bind
+# the device again.
 #
 # This proves the stack against an emulation written from the same
 # specifications: the real chip can only be confirmed on real hardware.
@@ -58,6 +59,9 @@ display
 bt disconnect Cuffie Emu
 @sleep 2
 output
+drv reload btusb
+@sleep 8
+bt
 shutdown
 EOT
 QEMU_TIMEOUT=${QEMU_TIMEOUT:-200} "$HERE/test.sh" "$IMAGE" "$WORK/bt.txt" -vga none \
@@ -105,6 +109,11 @@ check "audio0: Cuffie Emu removed"
 check "nessuna uscita audio"
 [ "$(grep -c 'paired and connected' "$WORK/out.txt")" -ge 3 ] || missing="$missing
   [not all three paired]"
+# The driver is unloaded and loaded again: the kernel must let go of its
+# Bluetooth controller first, then bind the device to the new copy.
+check "btusb reloaded, 1 device configured"
+[ "$(grep -c 'btusb 1.0.0 installed' "$WORK/out.txt")" -ge 2 ] || missing="$missing
+  [btusb not installed again after drv reload]"
 grep -q "WRONG\|REJECTED" "$WORK/out.txt" && missing="$missing
   [the emulator saw something wrong]"
 [ $STATUS -ne 0 ] && missing="$missing
