@@ -313,13 +313,7 @@ impl Manager {
         dev::pm::forget(id);
         dev::irq::detach(id, None);
         dev::block::device_gone(id);
-        dev::net::remove_device(id);
-        dev::wifi::remove_device(id);
-        dev::audio::remove_device(id);
-        dev::capture::remove_device(id);
-        dev::camera::remove_device(id);
-        dev::display::remove_device(id);
-        crate::bt::remove_device(id);
+        detach_services(id);
         if let Some(i) = self.loaded.iter().position(|l| l.devices.contains(&id)) {
             let l = &mut self.loaded[i];
             l.devices.retain(|&x| x != id);
@@ -334,6 +328,22 @@ impl Manager {
         }
         released
     }
+}
+
+/// Takes the services a driver registered for device `id` away from the
+/// kernel (network, Wi-Fi, audio, capture, camera, screen, Bluetooth), so
+/// that nothing calls into the module once it is gone. Both ways a driver
+/// lets go of a device, [`Manager::unload`] and [`Manager::remove_device`],
+/// use it, so that a new kind of service cannot be added to one and missed
+/// by the other. Called with the driver manager held: does not block.
+fn detach_services(id: u32) {
+    dev::net::remove_device(id);
+    dev::wifi::remove_device(id);
+    dev::audio::remove_device(id);
+    dev::capture::remove_device(id);
+    dev::camera::remove_device(id);
+    dev::display::remove_device(id);
+    crate::bt::remove_device(id);
 }
 
 /// First pass at boot: drivers from the boot pack.
