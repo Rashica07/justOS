@@ -286,13 +286,7 @@ impl Manager {
             dev::pm::forget(d);
             dev::irq::detach(d, None);
             let _ = dev::block::unregister_device(d);
-            dev::net::remove_device(d);
-            dev::wifi::remove_device(d);
-            dev::audio::remove_device(d);
-            dev::capture::remove_device(d);
-            dev::camera::remove_device(d);
-            dev::display::remove_device(d);
-            crate::bt::remove_device(d);
+            detach_services(d);
             // SAFETY: the module's own remove callback for a device it owns.
             unsafe { remove(d) };
             dev::set_driver(d, None);
