@@ -30,7 +30,7 @@
 use super::gfx::{Canvas, Rect};
 use super::res;
 use super::settings;
-use super::splash::draw_logo;
+use super::splash::draw_mark;
 use super::text::{self, Font};
 use super::ui::{self, Anim, Event, Looper, View};
 use super::Display;
@@ -740,7 +740,7 @@ impl Installer {
     fn draw_welcome(&self, c: &mut Canvas, card: Rect) {
         let cx = card.x + card.w / 2;
         let w = words(self.medium);
-        draw_logo(c, cx, card.y + 96, 35, ui::knob_glyph());
+        draw_mark(c, cx, card.y + 90, 56, ui::knob_glyph());
         text::draw_centered(c, Font::Title, cx, card.y + 140, "Installa justOS sul computer", ui::text());
         let intro = format!(
             "Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.",
@@ -940,7 +940,7 @@ impl Installer {
         let now = now_ms();
         let pulse = breath(now.saturating_sub(self.started), 2400);
         c.glow_round(card, 30, cx, card.y + 66, 120, ui::ACCENT, 16 + 34 * pulse / 1000);
-        draw_logo(c, cx, card.y + 66, 35, ui::knob_glyph());
+        draw_mark(c, cx, card.y + 66, 56, ui::knob_glyph());
         // Under the mark, a wave runs through a row of soft pixels.
         let t = now.saturating_sub(self.started);
         for i in 0..9i32 {

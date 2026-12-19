@@ -173,8 +173,8 @@ const DIM: u32 = 0x3800_0000;
 /// The launchpad's veil over the blurred wallpaper.
 const LP_VEIL: u32 = 0x4D0C_0C10;
 const VOLUME_STEP: u32 = 6;
-/// The justOS wordmark at boot.
-const WORDMARK_H: i32 = 21;
+/// The justOS symbol at boot.
+const MARK_H: i32 = 44;
 /// The volume before muting, to unmute to.
 static UNMUTE: AtomicU32 = AtomicU32::new(50);
 
@@ -3842,11 +3842,11 @@ impl Desktop {
                 icons::spinner(c, o.0 + 21, o.1 + 21, 30, turn, 3, th::white());
             }
             BarState::Boot => {
-                // The wordmark, breathing.
+                // The symbol, breathing.
                 let p = (ms() % 1800) as i32;
                 let tri = if p < 900 { p } else { 1800 - p };
                 let a = (130 + tri * 125 / 900) as u32;
-                crate::gui::splash::draw_logo(c, o.0 + 75, o.1 + 48, WORDMARK_H, fade(th::white(), a));
+                crate::gui::splash::draw_mark(c, o.0 + 75, o.1 + 48, MARK_H, fade(th::white(), a));
             }
             BarState::Off => {}
             BarState::Charge => self.draw_charge(c, o),

@@ -684,6 +684,9 @@ point (`scripts/wifi/apsim.py`). I driver per le schede vere, `iwlwifi`
 (Intel), `rtw88` e `rtw8852be` (Realtek) e `mt7921e` (MediaTek), sono scritti ma non ancora provati su
 hardware.
 
+Per una prova ripetibile su una scheda fisica, vedere [Prova del Wi-Fi su
+hardware reale](wifi-hardware-test.md).
+
 Mancano ancora i driver per: l'accelerazione e il cambio di risoluzione
 delle schede video vere (AMD e NVIDIA hanno lo schermo tramite `fbgeneric`;
 le Intel integrate hanno `intelgpu`, che passa i batch di Mesa al motore
