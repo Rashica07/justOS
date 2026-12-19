@@ -342,6 +342,31 @@ mod tests {
         assert_eq!((last.offset + last.size).next_multiple_of(16), f.len().next_multiple_of(16));
     }
 
+    #[test]
+    fn shipped_firmware_8852c() {
+        let f = file("firmware/rtw8852c_fw-1.bin").expect("firmware/rtw8852c_fw-1.bin");
+        let (list, ver) = entries(&f).unwrap();
+        std::println!("file version {ver:?}, {list:?}");
+        let mut any = false;
+        for cv in 0..4 {
+            let Ok((e, data)) = select(&f, cv) else { continue };
+            assert!(e.cv <= cv);
+            let img = parse(data).unwrap();
+            std::println!("cv {cv}: v{:?}, {} sections", img.version, img.sections.len());
+            for s in &img.sections {
+                assert_eq!(parts(s).map(|(_, n)| n).sum::<usize>(), s.len);
+            }
+            assert!(download_header(&img).len() <= img.header_len);
+            any = true;
+        }
+        assert!(any);
+        let els = elements(&f);
+        std::println!("{} elements: {:?}", els.len(), els.iter().map(|e| e.id).collect::<Vec<_>>());
+        for id in [2, 4, 5, 8] {
+            assert!(els.iter().any(|e| e.id == id), "element {id}");
+        }
+    }
+
     /// The older files of linux-firmware, when they were downloaded into
     /// build/rtw89-fw (not part of the repository).
     #[test]

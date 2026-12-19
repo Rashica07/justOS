@@ -1,6 +1,7 @@
 # rtw8852be: Realtek RTL8852BE (Wi-Fi 6)
 
-Il driver delle schede Wi-Fi Realtek RTL8852BE (PCI `10ec:b852`, `10ec:b85b`).
+Il driver delle schede Wi-Fi Realtek RTL8852BE (PCI `10ec:b852`, `10ec:b85b`)
+e RTL8852CE (Wi-Fi 6E, PCI `10ec:c852`).
 **Non è provato su hardware.** Tutti i passi sono scritti; ognuno scrive nel
 registro cosa ha fatto, così un avvio sulla scheda vera dice dove si ferma.
 
@@ -87,3 +88,23 @@ minuto, una riga `radio:` con i frame ricevuti e mandati.
   Licenza: `firmware/LICENCE.rtlwifi_firmware.txt` (ridistribuibile solo in
   forma binaria e senza modifiche, con quell'avviso; vietato il reverse
   engineering).
+
+## RTL8852CE
+
+La RTL8852CE usa lo stesso percorso, con le differenze del chip prese da
+rtw89 (`rtw8852c.c`, `rtw8852ce.c`, `pci.c`, `mac.c`):
+
+- accensione e spegnimento dell'8852C (niente trim dei regolatori);
+- firmware `rtw8852c_fw-1.bin` di linux-firmware, con le sue tabelle di BB
+  e RF;
+- buffer DLE più grandi (458752 byte), il dodicesimo quota PLE (rapporti di
+  trasmissione), il controllo di flusso ai registri 0x1700 con tutti i 12
+  canali;
+- PCIe: registri DMA "V1", i canali CH10 e CH11, l'equalizzatore del PHY
+  fermato, gli interrupt con l'indicatore 0x30B0;
+- descrittori di trasmissione v1 (corpo di 32 byte, indirizzi a pezzi di
+  2044 byte) e il descrittore corto dei comandi del firmware;
+- canale a 20 MHz sul baseband e sulla radio dell'8852C.
+
+Anche questa parte **non è provata su hardware**: il registro dice a quale
+`stage` si ferma.
