@@ -1,5 +1,5 @@
-//! Realtek RTL8852BE (802.11ax, Wi-Fi 6) PCIe driver, not yet tried on the
-//! card.
+//! Realtek RTL8852BE, RTL8852CE and RTL8852AE (802.11ax, Wi-Fi 6) PCIe
+//! driver, not yet tried on the cards.
 //!
 //! What it does, each stage logged so that a run on the real card tells
 //! how far it got:
@@ -68,14 +68,63 @@ justdrv::driver! {
 static FIRMWARE: &[u8] = include_bytes!("../firmware/rtw8852b_fw-2.bin");
 /// linux-firmware's rtw89/rtw8852c_fw-1.bin, unchanged (same licence).
 static FIRMWARE_C: &[u8] = include_bytes!("../firmware/rtw8852c_fw-1.bin");
+/// linux-firmware's rtw89/rtw8852a_fw.bin, unchanged (same licence). It
+/// carries no tables: those come from rtw89's rtw8852a_table.c, turned into
+/// a blob (see the README).
+static FIRMWARE_A: &[u8] = include_bytes!("../firmware/rtw8852a_fw.bin");
+static TABLES_A: &[u8] = include_bytes!("../firmware/rtw8852a_tables.bin");
 
-fn firmware(c: bool) -> &'static [u8] {
-    if c {
-        FIRMWARE_C
-    } else {
-        FIRMWARE
-    }
+/// One step of the 8852A's power tables (rtw89_pwr_cfg, the PCIe rows):
+/// the cuts it applies to (a mask of 1 << cv), then a byte register and
+/// the bits of `msk` to write as in `val`, or to wait for.
+#[derive(Clone, Copy)]
+enum Pwr {
+    W(u8, usize, u8, u8),
+    Poll(u8, usize, u8, u8),
 }
+
+const CV_ALL: u8 = 0xFF;
+const CV_A: u8 = 1 << 0;
+const CV_B: u8 = 1 << 1;
+
+/// rtw8852a_pwron (PCIe and common rows).
+const PWR_ON_A: [Pwr; 21] = [
+    Pwr::W(CV_B, 0x00C6, 1 << 6, 1 << 6),
+    Pwr::W(CV_ALL, 0x0005, 1 << 4 | 1 << 3, 0),
+    Pwr::W(CV_ALL, 0x0005, 1 << 7, 0),
+    Pwr::W(CV_ALL, 0x0005, 1 << 2, 0),
+    Pwr::Poll(CV_ALL, 0x0006, 1 << 1, 1 << 1),
+    Pwr::W(CV_ALL, 0x0006, 1 << 0, 1 << 0),
+    Pwr::W(CV_ALL, 0x0005, 1 << 0, 1 << 0),
+    Pwr::Poll(CV_ALL, 0x0005, 1 << 0, 0),
+    Pwr::W(CV_ALL, 0x0088, 1 << 0, 1 << 0),
+    Pwr::W(CV_ALL, 0x0088, 1 << 0, 0),
+    Pwr::W(CV_ALL, 0x0088, 1 << 0, 1 << 0),
+    Pwr::W(CV_ALL, 0x0088, 1 << 0, 0),
+    Pwr::W(CV_ALL, 0x0088, 1 << 0, 1 << 0),
+    Pwr::W(CV_ALL, 0x0083, 1 << 6, 0),
+    Pwr::W(CV_ALL, 0x0080, 1 << 5, 1 << 5),
+    Pwr::W(CV_ALL, 0x0024, 0x1F, 0),
+    Pwr::W(CV_ALL, 0x02A0, 1 << 1, 1 << 1),
+    Pwr::W(CV_ALL, 0x02A2, 1 << 7 | 1 << 6 | 1 << 5, 0),
+    Pwr::W(CV_ALL, 0x0071, 1 << 4, 0),
+    Pwr::W(CV_A, 0x0010, 1 << 2, 1 << 2),
+    Pwr::W(CV_A, 0x02A0, 1 << 7 | 1 << 6, 0),
+];
+
+/// rtw8852a_pwroff (PCIe and common rows).
+const PWR_OFF_A: [Pwr; 10] = [
+    Pwr::W(CV_ALL, 0x02F0, 0xFF, 0),
+    Pwr::W(CV_ALL, 0x02F1, 0xFF, 0),
+    Pwr::W(CV_ALL, 0x0006, 1 << 0, 1 << 0),
+    Pwr::W(CV_ALL, 0x0002, 1 << 1 | 1 << 0, 0),
+    Pwr::W(CV_ALL, 0x0082, 1 << 1 | 1 << 0, 0),
+    Pwr::W(CV_ALL, 0x0005, 1 << 1, 1 << 1),
+    Pwr::Poll(CV_ALL, 0x0005, 1 << 1, 0),
+    Pwr::W(CV_ALL, 0x0091, 1 << 0, 0),
+    Pwr::W(CV_ALL, 0x0092, 1 << 4, 1 << 4),
+    Pwr::W(CV_ALL, 0x0005, 1 << 2, 1 << 2),
+];
 
 // Registers (reg.h).
 const SYS_ISO_CTRL: usize = 0x0000;
@@ -208,9 +257,53 @@ struct Chip {
     r: Mmio,
     /// An RTL8852CE (10ec:c852) rather than an RTL8852BE.
     c: bool,
+    /// An RTL8852AE (10ec:8852, 10ec:a85a).
+    a: bool,
+    /// The chip's cut (0 for A, 1 for B...).
+    cv: u8,
 }
 
 impl Chip {
+    /// The firmware file for this chip.
+    fn firmware(&self) -> &'static [u8] {
+        if self.a {
+            FIRMWARE_A
+        } else if self.c {
+            FIRMWARE_C
+        } else {
+            FIRMWARE
+        }
+    }
+
+    /// rtw89_mac_sub_pwr_seq over one of the 8852A's tables: byte writes
+    /// and polls (1 ms steps, 2 s at most) for this cut.
+    fn power_seq(&self, seq: &[Pwr]) -> Result<(), Fail> {
+        let cv = 1u8 << self.cv.min(7);
+        for &step in seq {
+            match step {
+                Pwr::W(m, a, msk, val) if m & cv != 0 => {
+                    let v = self.r.read8(a) & !msk | val & msk;
+                    self.r.write8(a, v);
+                }
+                Pwr::Poll(m, a, msk, val) if m & cv != 0 => {
+                    let start = justdrv::time_ms();
+                    loop {
+                        let v = self.r.read8(a);
+                        if (v ^ val) & msk == 0 {
+                            break;
+                        }
+                        if justdrv::time_ms() - start > 2000 {
+                            return Err(Fail("a power table poll", (a as u32) << 16 | v as u32));
+                        }
+                        justdrv::sleep_ms(1);
+                    }
+                }
+                _ => {}
+            }
+        }
+        Ok(())
+    }
+
     fn r32(&self, a: usize) -> u32 {
         self.r.read32(a)
     }
@@ -271,6 +364,9 @@ impl Chip {
     /// The 8852B power-on sequence (rtw8852b_pwr_on_func); `trim` is none
     /// at probe, before the efuse is read.
     fn power_on(&self, trim: Option<&Trim>) -> Result<(), Fail> {
+        if self.a {
+            return self.power_seq(&PWR_ON_A);
+        }
         if self.c {
             return self.power_on_c();
         }
@@ -390,6 +486,9 @@ impl Chip {
     /// The 8852B power-off sequence (rtw8852b_pwr_off_func), with the
     /// 8852C's differences (rtw8852c_pwr_off_func).
     fn power_off(&self) -> Result<(), Fail> {
+        if self.a {
+            return self.power_seq(&PWR_OFF_A);
+        }
         if !self.c {
             self.r.write16(SPS_ANA_ON_CTRL2, DEFAULT_SPS_ANA);
         }
@@ -430,6 +529,11 @@ impl Chip {
     /// `len` bytes of the efuse's physical contents from `start`
     /// (rtw89_dump_physical_efuse_map_ddv).
     fn efuse_physical(&self, cut_a: bool, start: usize, len: usize) -> Result<Vec<u8>, Fail> {
+        if self.a {
+            // The Wi-Fi bank (rtw89_switch_efuse_bank); no power cut.
+            self.mask32(0x0038, 0x3 << 8, 0);
+            return self.efuse_read(start, len);
+        }
         self.set8(PMC_DBG_CTRL2, SYSON_DIS_PMCR_AX_WRMSK as u8);
         self.set16(SYS_ISO_CTRL, PWC_EV2EF_B14 as u16);
         justdrv::sleep_ms(1);
@@ -439,18 +543,7 @@ impl Chip {
             // OTP burst mode (EFUSE_CTRL_1_V1 0x0038, bit 31)... only on cut A.
             self.set32(0x0038, bit(31));
         }
-        let mut map = vec![0u8; len];
-        let mut res = Ok(());
-        for (addr, b) in (start..).zip(map.iter_mut()) {
-            self.w32(EFUSE_CTRL, ((addr as u32) << 16) & 0x07FF_0000);
-            match self.poll("efuse read", EFUSE_CTRL, 1000, |v| v & EF_RDY != 0) {
-                Ok(v) => *b = v as u8,
-                Err(e) => {
-                    res = Err(e);
-                    break;
-                }
-            }
-        }
+        let res = self.efuse_read(start, len);
         if cut_a {
             self.clr32(0x0038, bit(31));
         }
@@ -459,7 +552,16 @@ impl Chip {
         justdrv::sleep_ms(1);
         self.clr16(SYS_ISO_CTRL, PWC_EV2EF_B14 as u16);
         self.clr8(PMC_DBG_CTRL2, SYSON_DIS_PMCR_AX_WRMSK as u8);
-        res.map(|_| map)
+        res
+    }
+
+    fn efuse_read(&self, start: usize, len: usize) -> Result<Vec<u8>, Fail> {
+        let mut map = vec![0u8; len];
+        for (addr, b) in (start..).zip(map.iter_mut()) {
+            self.w32(EFUSE_CTRL, ((addr as u32) << 16) & 0x07FF_0000);
+            *b = self.poll("efuse read", EFUSE_CTRL, 1000, |v| v & EF_RDY != 0)? as u8;
+        }
+        Ok(map)
     }
 }
 
@@ -509,10 +611,11 @@ fn cut_name(cv: u8) -> char {
 }
 
 fn probe(dev: &DeviceInfo) -> Status {
-    if dev.vendor != 0x10EC || !matches!(dev.device, 0xB852 | 0xB85B | 0xC852) {
+    if dev.vendor != 0x10EC || !matches!(dev.device, 0xB852 | 0xB85B | 0xC852 | 0x8852 | 0xA85A) {
         return E_NODEV;
     }
     let c = dev.device == 0xC852;
+    let a = matches!(dev.device, 0x8852 | 0xA85A);
     justdrv::info!(
         "stage 1: card {:04x}:{:04x}, subsystem {:04x}:{:04x}, revision {:#x}",
         dev.vendor,
@@ -535,8 +638,8 @@ fn probe(dev: &DeviceInfo) -> Status {
     // (0x10000-0x1FFFF) and the indirect table access at 0x40000.
     let map = (bar.size as usize).min(0x80000);
     let Some(r) = Mmio::map(bar.base, map) else { return E_NOMEM };
-    let chip = Chip { r, c };
-    let cfg1 = chip.r32(SYS_CFG1);
+    let cfg1 = r.read32(SYS_CFG1);
+    let chip = Chip { r, c, a, cv: ((cfg1 >> 12) & 0xF) as u8 };
     justdrv::info!("stage 1: BAR {n} at {:#x} ({} KiB), SYS_CFG1 {:#010x}", bar.base, bar.size >> 10, cfg1);
     if cfg1 == u32::MAX {
         justdrv::warn!("stage 1 failed: the card does not answer (registers read all ones)");
@@ -544,10 +647,14 @@ fn probe(dev: &DeviceInfo) -> Status {
     }
 
     // 2. The cut.
-    let cv = ((cfg1 >> 12) & 0xF) as u8;
-    match chip.xtal_read(XTAL_SI_CV) {
+    let cv = chip.cv;
+    if a {
+        justdrv::info!("stage 2: RTL8852AE, chip cut {} (cv {cv})", cut_name(cv));
+    } else {
+        match chip.xtal_read(XTAL_SI_CV) {
         Ok(a) => justdrv::info!("stage 2: chip cut {} (cv {cv}), analog cut {}", cut_name(cv), a & 0xF),
-        Err(Fail(w, v)) => justdrv::warn!("stage 2: chip cut {} (cv {cv}); {w} timed out ({v:#010x})", cut_name(cv)),
+            Err(Fail(w, v)) => justdrv::warn!("stage 2: chip cut {} (cv {cv}); {w} timed out ({v:#010x})", cut_name(cv)),
+        }
     }
 
     // 3. Power.
@@ -568,7 +675,7 @@ fn probe(dev: &DeviceInfo) -> Status {
     let autoload = chip.r.read16(SYS_WL_EFUSE_CTRL) & AUTOLOAD_SUS != 0;
     let mut trim = None;
     let mut mac_addr = [0u8; 6];
-    match chip.efuse_physical(cv == 0, 0, PHYSICAL_EFUSE) {
+    match chip.efuse_physical(cv == 0 && !a, 0, PHYSICAL_EFUSE) {
         Err(Fail(w, v)) => justdrv::warn!("stage 4: {w} timed out ({v:#010x})"),
         Ok(phy) => match efuse_logical(&phy) {
             None => justdrv::warn!("stage 4: the efuse map does not decode (first bytes {:02x?})", &phy[..16]),
@@ -578,8 +685,8 @@ fn probe(dev: &DeviceInfo) -> Status {
                 // The 8852C's calibration area is at 0x590 (0x60 bytes) and
                 // has no power-calibration mark.
                 let (cap_at, cap_len) = if c { (0x590, 0x60) } else { (PHYCAP_ADDR, PHYCAP_SIZE) };
-                let power_k = match chip.efuse_physical(cv == 0, cap_at, cap_len) {
-                    Ok(cap) => !c && cap[PWR_K_CHK_OFFSET - PHYCAP_ADDR] == PWR_K_CHK_VALUE,
+                let power_k = match chip.efuse_physical(cv == 0 && !a, cap_at, cap_len) {
+                    Ok(cap) => !c && !a && cap[PWR_K_CHK_OFFSET - PHYCAP_ADDR] == PWR_K_CHK_VALUE,
                     Err(Fail(w, v)) => {
                         justdrv::warn!("stage 4: calibration area: {w} timed out ({v:#010x})");
                         false
@@ -601,7 +708,8 @@ fn probe(dev: &DeviceInfo) -> Status {
     }
 
     // 5. The firmware.
-    let img = match fw::select(firmware(c), cv).and_then(|(e, data)| Ok((e, fw::parse(data)?))) {
+    // The 8852A's rtw89 entry does not try the "CE" image.
+    let img = match fw::select_kind(chip.firmware(), cv, !a).and_then(|(e, data)| Ok((e, fw::parse(data)?))) {
         Err(e) => {
             justdrv::warn!("stage 5 failed: firmware: {e}");
             stop(&chip, None);
@@ -618,7 +726,7 @@ fn probe(dev: &DeviceInfo) -> Status {
                 v[3],
                 cut_name(e.cv),
                 img.sections.len(),
-                fw::elements(firmware(c)).len()
+                fw::elements(chip.firmware()).len()
             );
             img
         }
@@ -654,7 +762,7 @@ fn probe(dev: &DeviceInfo) -> Status {
     );
 
     // 8. The rings, and the PCIe set-up before the download.
-    let Some(mut rings) = pci::Rings::new(c) else {
+    let Some(mut rings) = pci::Rings::new(c, a) else {
         justdrv::warn!("stage 8 failed: no memory for the DMA rings");
         stop(&chip, None);
         return E_NOMEM;
@@ -726,7 +834,8 @@ fn probe(dev: &DeviceInfo) -> Status {
     }
 
     // 14. The baseband and radio tables.
-    match phy::init(&r.chip, firmware(r.chip.c), rfe, cv) {
+    let tables = if a { phytbl_a() } else { phy::file_tables(r.chip.firmware()) };
+    match phy::init(&r.chip, &tables, rfe, cv) {
         Err(e) => {
             justdrv::warn!("stage 14 failed: PHY tables (RFE {rfe}, cut {}): {e}", cut_name(cv));
             return fail(&r);
@@ -828,6 +937,11 @@ fn probe(dev: &DeviceInfo) -> Status {
         return n;
     }
     justdrv::OK
+}
+
+/// The 8852A's tables, from the embedded blob.
+fn phytbl_a() -> Vec<(u32, fw::phytbl::Table)> {
+    fw::phytbl::blob_tables(TABLES_A)
 }
 
 /// Puts the card back to sleep: once the rings were given, the CPU and

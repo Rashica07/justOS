@@ -13,7 +13,10 @@ use crate::{
     bit, Chip, Fail, AFC_AFEDIG, CMAC_FUNC_EN, DMAC_FUNC_EN, FEN_BBRSTB, FEN_BB_GLB_RSTN, SPS_DIG_ON_CTRL0, SYS_FUNC_EN, WLRF_CTRL,
     XTAL_SI_WL_RFC_S0, XTAL_SI_WL_RFC_S1,
 };
-use rtw8852b_fw::quota::{hfc_ch_reg, hfc_ch_unused, hfc_ctrl_mix, HFC_CH, HFC_CH_C, HFC_PREC, HFC_PUB, HFC_PUB_C, SCC, SCC_C};
+use rtw8852b_fw::quota::{
+    hfc_ch_reg, hfc_ch_unused, hfc_ctrl_mix, Dle, HFC_CH, HFC_CH_A, HFC_CH_C, HFC_PREC, HFC_PUB, HFC_PUB_A, HFC_PUB_C, SCC, SCC_A,
+    SCC_C,
+};
 
 const DMAC_CLK_EN: usize = 0x8404;
 const PHYREG_SET: usize = 0x8040;
@@ -95,8 +98,25 @@ const A_BCN_CHK_EN: u32 = bit(7);
 const DEFAULT_RX_FLTR: u32 = bit(1) | bit(2) | bit(3) | bit(4) | bit(5) | bit(10) | bit(14) | 3 << 24 | A_BCN_CHK_EN;
 
 impl Chip {
-    /// __rtw8852bx_mac_enable_bb_rf.
+    /// The buffer share in normal operation.
+    fn scc(&self) -> &'static Dle {
+        if self.a {
+            &SCC_A
+        } else if self.c {
+            &SCC_C
+        } else {
+            &SCC
+        }
+    }
+
+    /// __rtw8852bx_mac_enable_bb_rf; rtw89_mac_enable_bb_rf on the 8852A.
     fn enable_bb_rf(&self) -> Result<(), Fail> {
+        if self.a {
+            self.set8(SYS_FUNC_EN, FEN_BBRSTB | FEN_BB_GLB_RSTN);
+            self.set32(WLRF_CTRL, bit(15) | bit(9) | bit(7) | bit(1));
+            self.set8(PHYREG_SET, 0x8);
+            return Ok(());
+        }
         if self.c {
             return self.enable_bb_rf_c();
         }
@@ -145,9 +165,15 @@ impl Chip {
         let b = if self.c { 0x1700 } else { 0x8A00 };
         let r = |o: usize| b + o;
         self.clr32(r(HCI_FC_CTRL), HCI_FC_EN | HCI_FC_CH12_EN);
-        let (chs, publ) = if self.c { (&HFC_CH_C, HFC_PUB_C) } else { (&HFC_CH, HFC_PUB) };
+        let (chs, publ) = if self.a {
+            (&HFC_CH_A, HFC_PUB_A)
+        } else if self.c {
+            (&HFC_CH_C, HFC_PUB_C)
+        } else {
+            (&HFC_CH, HFC_PUB)
+        };
         for (ch, c) in chs.iter().enumerate() {
-            if self.c || !hfc_ch_unused(ch) {
+            if self.c || self.a || !hfc_ch_unused(ch) {
                 self.w32(r(ACH0_PAGE_CTRL + 4 * ch), hfc_ch_reg(*c));
             }
         }
@@ -166,7 +192,7 @@ impl Chip {
 
     /// rtw89_mac_dmac_init (dle, hfc, sta_sch, mpdu_proc, sec_eng).
     fn dmac_init(&self) -> Result<(u32, u32), Fail> {
-        self.dle_init(if self.c { &SCC_C } else { &SCC }, None)?;
+        self.dle_init(self.scc(), None)?;
         let pages = self.hfc_init();
         // sta_sch_init.
         self.set8(SS_CTRL, 1);
@@ -197,7 +223,7 @@ impl Chip {
     fn cmac_init(&self) -> Result<(), Fail> {
         // scheduler_init.
         self.mask32(PREBKF_CFG_1, 0x7F, if self.c { 0x41 } else { 0x47 });
-        if !self.c {
+        if !self.c && !self.a {
             self.set32(SCH_EXT_CTRL, bit(1));
         }
         self.clr32(CCA_CFG_0, bit(5));
@@ -245,7 +271,8 @@ impl Chip {
         self.mask32(TXD_FIFO_CTRL, 0xF << 8, 7);
         // trxptcl_init.
         self.mask32(TRXPTCL_RESP_0, 0xFF, 0xA);
-        self.mask32(TRXPTCL_RESP_0, 0xFF << 8, 0x11);
+        // The OFDM SIFS: 0x15 on the 8852A, 0x11 on the 8852B.
+        self.mask32(TRXPTCL_RESP_0, 0xFF << 8, if self.a { 0x15 } else { 0x11 });
         self.set32(RXTRIG_TEST_USER_2, bit(20));
         self.clr32(TRXPTCL_RRSR_CTL_0, bit(9));
         self.mask32(TRXPTCL_RRSR_CTL_0, 0x3 << 10, 2);
@@ -257,7 +284,13 @@ impl Chip {
         self.r.write16(DLK_PROTECT_CTL, d | 15 << 4 | 32 << 8);
         let r = self.r.read8(RCR) & !0xF;
         self.r.write8(RCR, r | 1);
-        let units = if self.c { SCC_C.rx_mpdu_max_units() } else { SCC.rx_mpdu_max_units() };
+        if self.a && self.cv == 2 {
+            // The 8852A's cut C: no deadlock CCA time, RCR bit 12.
+            let d = self.r.read16(DLK_PROTECT_CTL) & !(0xFF << 8);
+            self.r.write16(DLK_PROTECT_CTL, d);
+            self.set16(RCR, 1 << 12);
+        }
+        let units = self.scc().rx_mpdu_max_units();
         self.mask32(RX_FLTR_OPT, 0x3F << 16, units);
         self.clr8(PLCP_HDR_FLTR, 1 << 4);
         // cmac_com_init.
@@ -278,8 +311,10 @@ impl Chip {
         if !self.c {
             self.mask32(AGG_LEN_VHT_0, 0xFFFFF, 0x3FF80);
         }
-        // cmac_dma_init.
-        self.clr8(RXDMA_CTRL_0, 0x3F);
+        // cmac_dma_init, on the 8852B only.
+        if !self.c && !self.a {
+            self.clr8(RXDMA_CTRL_0, 0x3F);
+        }
         Ok(())
     }
 

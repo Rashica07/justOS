@@ -78,8 +78,8 @@ pub const DLFW: Dle = Dle {
     ple: DleSize { page: 128, lnk: 64, unlnk: 960 },
     wde_min: WdeQuota { hif: 0, wcpu: 0, pkt_in: 0, cpu_io: 0 },
     wde_max: WdeQuota { hif: 0, wcpu: 0, pkt_in: 0, cpu_io: 0 },
-    ple_min: PLE_QT13,
-    ple_max: PLE_QT13,
+    ple_min: ple12([0, 0, 16, 48, 0, 0, 0, 0, 0, 0, 0, 0]),
+    ple_max: ple12([0, 0, 16, 48, 0, 0, 0, 0, 0, 0, 0, 0]),
 };
 
 const PLE_QT13: PleQuota = PleQuota {
@@ -250,6 +250,53 @@ pub const HFC_CH_C: [HfcCh; 12] = {
 pub const HFC_PUB_C: (u32, u32, u32, u32) = (1614, 1614, 3228, 0);
 
 // ---------------------------------------------------------------------------
+// RTL8852A (rtw8852a_dle_mem_pcie: wde_size4/ple_size4/wde_qt4/ple_qt13 for
+// the download, wde_size0/ple_size0/wde_qt0/ple_qt4/ple_qt5 for SCC).
+
+pub const DLFW_A: Dle = Dle {
+    wde: DleSize { page: 64, lnk: 0, unlnk: 4096 },
+    ple: DleSize { page: 128, lnk: 64, unlnk: 1472 },
+    wde_min: WDE_ZERO,
+    wde_max: WDE_ZERO,
+    ple_min: PLE_QT13,
+    ple_max: PLE_QT13,
+};
+
+const WDE_QT0_A: WdeQuota = WdeQuota { hif: 3792, wcpu: 196, pkt_in: 0, cpu_io: 107 };
+
+pub const SCC_A: Dle = Dle {
+    wde: DleSize { page: 64, lnk: 4095, unlnk: 1 },
+    ple: DleSize { page: 128, lnk: 1520, unlnk: 16 },
+    wde_min: WDE_QT0_A,
+    wde_max: WDE_QT0_A,
+    ple_min: ple12([264, 0, 16, 20, 26, 13, 356, 0, 32, 40, 8, 0]),
+    ple_max: ple12([264, 0, 32, 20, 64, 13, 1101, 0, 64, 128, 120, 0]),
+};
+
+/// The WDE's WLAN CPU minimum in the download mode, from the SCC set.
+pub const DLFW_A_EXT_WDE_WCPU: u32 = 196;
+/// The 8852A's shared buffer (458752 bytes), all of it for the host.
+pub const FIFO_SIZE_A: u32 = 458752;
+
+/// rtw8852a_hfc_chcfg_pcie: ACH0-3 and band 0 in group 0, ACH4-7 and band 1
+/// in group 1.
+pub const HFC_CH_A: [HfcCh; 12] = {
+    let mut c = [HfcCh { min: 128, max: 1896, grp: 0 }; 12];
+    let mut i = 0;
+    while i < 12 {
+        c[i].grp = if (i >= 4 && i <= 7) || i >= 10 { 1 } else { 0 };
+        if i == 8 || i == 10 {
+            c[i].min = 32;
+        }
+        i += 1;
+    }
+    c
+};
+
+/// rtw8852a_hfc_pubcfg_pcie.
+pub const HFC_PUB_A: (u32, u32, u32, u32) = (1896, 1896, 3792, 0);
+
+// ---------------------------------------------------------------------------
 // Host flow control
 
 /// One PCIe channel's pages: minimum, maximum, group.
@@ -347,6 +394,22 @@ mod tests {
         assert!(max + HFC_PREC.h2c <= HFC_PUB.2 + HFC_PREC.h2c);
         assert_eq!(hfc_ctrl_mix(0xFFFF_FFFF, &HFC_PREC), 0xFFFF_F019);
         assert_eq!(ple[11], 0);
+    }
+
+    #[test]
+    fn rtl8852a() {
+        assert_eq!(DLFW_A.used(), FIFO_SIZE_A);
+        assert_eq!(SCC_A.used(), FIFO_SIZE_A);
+        assert_eq!(DLFW_A.pktbuf(), [(0, 0, 0), (1, 32, 64)]);
+        assert_eq!(SCC_A.pktbuf(), [(0, 0, 4095), (1, 32, 1520)]);
+        let (wde, ple) = SCC_A.quota_regs(None);
+        assert_eq!(wde, [3792 | 3792 << 16, 196 | 196 << 16, 0, 107 | 107 << 16]);
+        assert_eq!(ple[6], 356 | 1101 << 16);
+        assert_eq!(ple[11], 0);
+        let (wde, _) = DLFW_A.quota_regs(Some(DLFW_A_EXT_WDE_WCPU));
+        assert_eq!(wde, [0, 196, 0, 0]);
+        assert_eq!(hfc_ch_reg(HFC_CH_A[8]), 32 | 1896 << 16);
+        assert_eq!(hfc_ch_reg(HFC_CH_A[11]), 128 | 1896 << 16 | 1 << 31);
     }
 
     #[test]
