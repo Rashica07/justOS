@@ -57,6 +57,13 @@ impl Disk {
         }
     }
 
+    /// Whether `self` and `other` share sectors: the same disk, a disk and
+    /// one of its partitions, or partitions that overlap.
+    pub fn overlaps(&self, other: &Disk) -> bool {
+        let ((a, a0), (b, b0)) = (self.whole(), other.whole());
+        core::ptr::eq(a, b) && a0 < b0.saturating_add(other.sectors) && b0 < a0.saturating_add(self.sectors)
+    }
+
     /// Reads `buf.len() / sector_size` sectors at `lba`.
     pub fn read(&self, lba: u64, buf: &mut [u8]) -> Status {
         self.transfer(lba, buf.as_mut_ptr(), buf.len(), false)
