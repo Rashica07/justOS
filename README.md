@@ -80,7 +80,10 @@ qemu-system-x86_64 -m 2G -cdrom justos.iso
 - **Works:** boot (BIOS, UEFI, Secure Boot), the desktop and system apps,
   USB sticks and Windows disks, Firefox and Linux programs, A/B updates with
   automatic rollback, installation.
-- **Partly:** Windows programs, Bluetooth, touch screens, multiple monitors.
+- **Partly:** Windows programs, Bluetooth, touch screens, multiple monitors,
+  Wi-Fi (WPA2/WPA3 and Enterprise work; drivers for Intel, Realtek PCIe cards
+  and USB dongles, MediaTek and Qualcomm Atheros are written but not yet tried
+  on real hardware).
 - **Not yet:** graphics acceleration (everything is drawn by the CPU).
 
 Most drivers are tested in QEMU and not yet on much real hardware. If you try
