@@ -280,9 +280,11 @@ pub fn copy_address_space(src: u64) -> Option<u64> {
             if level == 0 {
                 if *e & SHARED == 0 {
                     frame::share(*e & ADDR_MASK);
-                    if *e & (WRITE | COPY) != 0 {
-                        *e = (*e & !WRITE) | COPY;
-                    }
+                    // Every private page is copy-on-write after fork, read-only
+                    // ones too: an mprotect that later makes it writable must
+                    // not hand the child the parent's frame. fault_in refuses
+                    // the copy while the vma itself is read-only.
+                    *e = (*e & !WRITE) | COPY;
                 }
                 table(dst)[i] = *e;
                 continue;

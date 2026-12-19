@@ -740,9 +740,11 @@ pub fn sys_mprotect(addr: u64, len: u64, prot: u32) -> i64 {
             st.vmas.insert(a, Vma { end: b, prot, backing: v.backing.clone(), off: v.off + (a - s) });
         }
     });
-    if prot == 0 {
-        release_pages(addr, end);
-    } else {
+    // PROT_NONE keeps the pages and their contents, as on Linux: JITs, Wine
+    // and garbage collectors take access away and give it back later and
+    // expect the memory as it was. Its pages lose WRITE here, and the vma
+    // with no rights refuses every fault from then on.
+    {
         let cr3 = cpu::read_cr3();
         let mut changed = false;
         let mut p = addr;
