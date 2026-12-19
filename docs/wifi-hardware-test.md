@@ -1,6 +1,6 @@
 # Prova del Wi-Fi su hardware reale
 
-`make test-wifi` verifica la stazione Wi-Fi del kernel con access point simulati; non inizializza la scheda PCIe vera. I driver `iwlwifi`, `rtw88`, `rtw8852be` e `mt7921e` hanno log per ogni fase, ma non sono ancora stati verificati su schede reali. Questa procedura raccoglie i dati che servono per capire sia un avvio riuscito sia il primo passo che si ferma.
+`make test-wifi` verifica la stazione Wi-Fi del kernel con access point simulati; non inizializza la scheda PCIe vera. I driver `iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e` e `ath10k` hanno log per ogni fase, ma non sono ancora stati verificati su schede reali. Questa procedura raccoglie i dati che servono per capire sia un avvio riuscito sia il primo passo che si ferma.
 
 ## Schede coperte dai driver
 
@@ -8,6 +8,7 @@
 - **Realtek `rtw8852be`**: RTL8852BE, PCI `10ec:b852` e `10ec:b85b`.
 - **Realtek `rtw88`**: RTL8821CE (`10ec:b821`, `10ec:c821`), RTL8822BE (`10ec:b822`), RTL8822CE (`10ec:c822`, `10ec:c82f`) e RTL8723DE (`10ec:d723`).
 - **MediaTek `mt7921e`**: MT7921 (`14c3:7961`, `14c3:0608`), MT7922 (`14c3:7922`, `14c3:0616`), MT7920 (`14c3:7920`) e MT7925 (`14c3:7925`, `14c3:0717`).
+- **Qualcomm Atheros `ath10k`**: QCA6174 e QCA6164 (`168c:003e`, `168c:0041`) e QCA9377 (`168c:0042`).
 
 Le schede Wi-Fi USB e gli altri modelli non sono coperti da questi driver.
 
@@ -33,7 +34,7 @@ Il dettaglio mostra vendor/device PCI, subsystem, revisione e driver associato. 
 log 200
 ```
 
-Cerca i prefissi `iwlwifi:`, `rtw88:`, `rtw8852be:` o `mt7921e:`. Il completamento atteso è `stage 10: Wi-Fi radio ... registered` per Intel e `stage 20: Wi-Fi radio ... registered` per `rtw8852be`, `stage 9: Wi-Fi radio ... registered` per `rtw88` e `mt7921e`. Se il driver si ferma prima, conserva anche le righe `stage N failed` e quelle immediatamente precedenti. `wifi status` indica se è stata registrata una radio fisica; una radio simulata viene descritta come `test radio over net<N>`.
+Cerca i prefissi `iwlwifi:`, `rtw88:`, `rtw8852be:`, `mt7921e:` o `ath10k:`. Il completamento atteso è `stage 10: Wi-Fi radio ... registered` per Intel e `stage 20: Wi-Fi radio ... registered` per `rtw8852be`, `stage 9: Wi-Fi radio ... registered` per `rtw88`, `mt7921e` e `ath10k`. Se il driver si ferma prima, conserva anche le righe `stage N failed` e quelle immediatamente precedenti. `wifi status` indica se è stata registrata una radio fisica; una radio simulata viene descritta come `test radio over net<N>`.
 
 ## 2. Prova di scansione e connessione
 
