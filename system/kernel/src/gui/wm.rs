@@ -707,7 +707,7 @@ impl Window {
         }
         let b = self.body();
         if self.rect.contains(x, y) {
-            Some(Hit::Body((x - b.x).clamp(0, b.w - 1), (y - b.y).clamp(0, b.h - 1)))
+            Some(Hit::Body((x - b.x).clamp(0, (b.w - 1).max(0)), (y - b.y).clamp(0, (b.h - 1).max(0))))
         } else {
             None
         }

@@ -263,7 +263,7 @@ pub fn ioctl(b: &Arc<Bridge>, req: u64, arg: u64) -> i64 {
             let name = crate::user::name_of(w[0] as u32);
             let n = name.len().min(w[2] as usize);
             if n > 0 {
-                match super::user_bytes(w[1], n as u64) {
+                match super::user_bytes_mut(w[1], n as u64) {
                     Ok(out) => out.copy_from_slice(&name.as_bytes()[..n]),
                     Err(e) => return e,
                 }
@@ -297,7 +297,7 @@ pub fn ioctl(b: &Arc<Bridge>, req: u64, arg: u64) -> i64 {
             let text = crate::gui::clipboard();
             let n = text.len().min(w[1] as usize);
             if n > 0 {
-                match super::user_bytes(w[0], n as u64) {
+                match super::user_bytes_mut(w[0], n as u64) {
                     Ok(out) => out.copy_from_slice(&text.as_bytes()[..n]),
                     Err(e) => return e,
                 }
@@ -324,7 +324,7 @@ pub fn ioctl(b: &Arc<Bridge>, req: u64, arg: u64) -> i64 {
         _ => -err::ENOTTY,
     };
     if r >= 0 && matches!(req, wb::INFO | wb::MONITOR | wb::CLIP_GET | wb::CLIP_SET) {
-        if let Ok(bytes) = super::user_bytes(arg, 64) {
+        if let Ok(bytes) = super::user_bytes_mut(arg, 64) {
             for (i, c) in bytes.chunks_exact_mut(8).enumerate() {
                 c.copy_from_slice(&w[i].to_le_bytes());
             }

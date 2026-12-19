@@ -283,8 +283,6 @@ impl Manager {
         let i = self.loaded_index(name).expect("still loaded");
         let l = self.loaded.remove(i);
         for &d in &l.devices {
-            // As in `remove_device`: the kernel lets go of the device first,
-            // so that nothing calls into the module while it tears down.
             dev::pm::forget(d);
             dev::irq::detach(d, None);
             let _ = dev::block::unregister_device(d);

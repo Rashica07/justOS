@@ -138,7 +138,7 @@ fn program_msix(info: &justdk::DeviceInfo, cap: u16, address: u32, vector: u32) 
     let loc = info.location;
     let control = read(loc, cap + 2, 2);
     let table = read(loc, cap + 4, 4);
-    let bar = info.resources[(table & 7) as usize];
+    let Some(&bar) = info.resources.get((table & 7) as usize) else { return false };
     if bar.kind != justdk::RES_MEMORY || bar.base == 0 {
         return false;
     }

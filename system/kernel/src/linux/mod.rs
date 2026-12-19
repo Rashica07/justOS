@@ -277,7 +277,7 @@ fn sys_mmsg(fd: i32, vec: u64, count: u64, flags: u64, send: bool) -> i64 {
         if r < 0 {
             return if done > 0 { done as i64 } else { r };
         }
-        if let Ok(len) = user_bytes(hdr + 56, 4) {
+        if let Ok(len) = user_bytes_mut(hdr + 56, 4) {
             len.copy_from_slice(&(r as u32).to_le_bytes());
         }
         done += 1;
@@ -547,8 +547,12 @@ pub fn show_path(path: &Path) -> String {
     path.inner.clone()
 }
 
-pub fn user_bytes<'a>(ptr: u64, len: u64) -> Result<&'a mut [u8], i64> {
-    user::user_slice(ptr, len).map_err(|e| -errno(e))
+pub fn user_bytes<'a>(ptr: u64, len: u64) -> Result<&'a [u8], i64> {
+    user::user_slice(ptr, len).map(|s| &*s).map_err(|e| -errno(e))
+}
+
+pub fn user_bytes_mut<'a>(ptr: u64, len: u64) -> Result<&'a mut [u8], i64> {
+    user::user_slice_mut(ptr, len).map_err(|e| -errno(e))
 }
 
 // ----------------------------------------------------------------------------
@@ -1388,7 +1392,7 @@ fn sys_prctl(option: u64, a2: u64, a3: u64, a4: u64, a5: u64) -> i64 {
             }
             Err(_) => -err::EFAULT,
         },
-        PR_GET_NAME => match user_bytes(a2, 16) {
+        PR_GET_NAME => match user_bytes_mut(a2, 16) {
             Ok(b) => {
                 let name = task::name_of(task::current_tid()).unwrap_or_default();
                 let n = name.len().min(15);
@@ -1410,7 +1414,7 @@ fn zero_out(ptr: u64, len: u64) -> i64 {
     if ptr == 0 {
         return 0;
     }
-    match user_bytes(ptr, len) {
+    match user_bytes_mut(ptr, len) {
         Ok(b) => {
             b.fill(0);
             0
@@ -1429,7 +1433,8 @@ fn user_strings(ptr: u64) -> Result<Vec<String>, i64> {
         return Ok(out);
     }
     for i in 0..65_536u64 {
-        let b = user_bytes(ptr + i * 8, 8)?;
+        let addr = ptr.checked_add(i * 8).ok_or(-err::EFAULT)?;
+        let b = user_bytes(addr, 8)?;
         let p = u64::from_le_bytes(b[..8].try_into().unwrap());
         if p == 0 {
             return Ok(out);
@@ -1568,7 +1573,7 @@ fn sys_wait4(pid: i64, status: u64, options: u64) -> i64 {
     // A thread the caller attached to with ptrace: stopped by SIGSTOP.
     if let Some(id) = ptrace::take_stop(pid) {
         if status != 0 {
-            if let Ok(b) = user_bytes(status, 4) {
+            if let Ok(b) = user_bytes_mut(status, 4) {
                 b.copy_from_slice(&0x137fu32.to_le_bytes());
             }
         }
@@ -1582,7 +1587,7 @@ fn sys_wait4(pid: i64, status: u64, options: u64) -> i64 {
                 user::Waited::Job(s) => (s, false),
             };
             if status != 0 {
-                if let Ok(b) = user_bytes(status, 4) {
+                if let Ok(b) = user_bytes_mut(status, 4) {
                     b.copy_from_slice(&word.to_le_bytes());
                 }
             }
@@ -1623,7 +1628,7 @@ fn sys_waitid(idtype: u64, id: u64, info: u64, options: u64) -> i64 {
         (seen, w)
     });
     if info != 0 {
-        let Ok(b) = user_bytes(info, 128) else { return -err::EFAULT };
+        let Ok(b) = user_bytes_mut(info, 128) else { return -err::EFAULT };
         b.fill(0);
         if let Some((child, w)) = got {
             // si_code: CLD_EXITED, CLD_KILLED, CLD_STOPPED, CLD_CONTINUED.
@@ -1678,7 +1683,7 @@ fn sys_arch_prctl(code: u64, addr: u64) -> i64 {
         ARCH_SET_GS => justdk::syscall::TLS_GS,
         ARCH_GET_FS => {
             let fs = crate::arch::syscall::user_bases().0;
-            return match user_bytes(addr, 8) {
+            return match user_bytes_mut(addr, 8) {
                 Ok(b) => {
                     b.copy_from_slice(&fs.to_le_bytes());
                     0
@@ -1772,7 +1777,7 @@ fn sys_getcwd(ptr: u64, cap: u64) -> i64 {
     if bytes.len() + 1 > cap as usize {
         return -err::ERANGE;
     }
-    let buf = match user_bytes(ptr, bytes.len() as u64 + 1) {
+    let buf = match user_bytes_mut(ptr, bytes.len() as u64 + 1) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -1975,7 +1980,7 @@ fn clock_now(id: u64) -> (u64, u64) {
 
 fn sys_clock_gettime(id: u64, tp: u64) -> i64 {
     let (s, ns) = clock_now(id);
-    match user_bytes(tp, 16) {
+    match user_bytes_mut(tp, 16) {
         Ok(b) => {
             b[0..8].copy_from_slice(&s.to_le_bytes());
             b[8..16].copy_from_slice(&ns.to_le_bytes());
@@ -1989,7 +1994,7 @@ fn sys_clock_getres(tp: u64) -> i64 {
     if tp == 0 {
         return 0;
     }
-    match user_bytes(tp, 16) {
+    match user_bytes_mut(tp, 16) {
         Ok(b) => {
             // The tick refined by the time stamp counter (see uptime_ns).
             b[0..8].copy_from_slice(&0u64.to_le_bytes());
@@ -2028,7 +2033,7 @@ fn sys_gettimeofday(tv: u64) -> i64 {
         return 0;
     }
     let (s, ns) = clock_now(0);
-    match user_bytes(tv, 16) {
+    match user_bytes_mut(tv, 16) {
         Ok(b) => {
             b[0..8].copy_from_slice(&s.to_le_bytes());
             b[8..16].copy_from_slice(&(ns / 1000).to_le_bytes());
@@ -2041,7 +2046,7 @@ fn sys_gettimeofday(tv: u64) -> i64 {
 fn sys_time(ptr: u64) -> i64 {
     let t = crate::time::unix_now();
     if ptr != 0 {
-        if let Ok(b) = user_bytes(ptr, 8) {
+        if let Ok(b) = user_bytes_mut(ptr, 8) {
             b.copy_from_slice(&t.to_le_bytes());
         }
     }
@@ -2052,7 +2057,7 @@ fn sys_time(ptr: u64) -> i64 {
 // The rest: random, uname, limits, CPU, file systems
 
 fn sys_getrandom(ptr: u64, len: u64) -> i64 {
-    let buf = match user_bytes(ptr, len.min(1 << 20)) {
+    let buf = match user_bytes_mut(ptr, len.min(1 << 20)) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -2062,7 +2067,7 @@ fn sys_getrandom(ptr: u64, len: u64) -> i64 {
 
 fn sys_uname(buf: u64) -> i64 {
     // struct utsname: six fixed 65-byte fields.
-    let out = match user_bytes(buf, 65 * 6) {
+    let out = match user_bytes_mut(buf, 65 * 6) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -2086,7 +2091,7 @@ fn rlimit(resource: u64) -> (u64, u64) {
 
 fn sys_getrlimit(resource: u64, ptr: u64) -> i64 {
     let (cur, max) = rlimit(resource);
-    match user_bytes(ptr, 16) {
+    match user_bytes_mut(ptr, 16) {
         Ok(b) => {
             b[0..8].copy_from_slice(&cur.to_le_bytes());
             b[8..16].copy_from_slice(&max.to_le_bytes());
@@ -2109,7 +2114,7 @@ fn sys_prlimit(resource: u64, old: u64) -> i64 {
 fn sys_getresid(a: u64, b: u64, c: u64, id: u32) -> i64 {
     for p in [a, b, c] {
         if p != 0 {
-            match user_bytes(p, 4) {
+            match user_bytes_mut(p, 4) {
                 Ok(x) => x.copy_from_slice(&id.to_le_bytes()),
                 Err(e) => return e,
             }
@@ -2126,7 +2131,7 @@ fn sys_sched_getaffinity(len: u64, mask: u64) -> i64 {
     // them (llvmpipe and lavapipe draw with as many threads as this says).
     let n = crate::arch::smp::count().clamp(1, 64);
     let bits = if n == 64 { u64::MAX } else { (1u64 << n) - 1 };
-    match user_bytes(mask, 8) {
+    match user_bytes_mut(mask, 8) {
         Ok(b) => {
             b.copy_from_slice(&bits.to_le_bytes());
             8
@@ -2138,7 +2143,7 @@ fn sys_sched_getaffinity(len: u64, mask: u64) -> i64 {
 fn sys_getcpu(cpu: u64, node: u64) -> i64 {
     for p in [cpu, node] {
         if p != 0 {
-            if let Ok(b) = user_bytes(p, 4) {
+            if let Ok(b) = user_bytes_mut(p, 4) {
                 b.copy_from_slice(&0u32.to_le_bytes());
             }
         }
@@ -2147,7 +2152,7 @@ fn sys_getcpu(cpu: u64, node: u64) -> i64 {
 }
 
 fn sys_sysinfo(ptr: u64) -> i64 {
-    let out = match user_bytes(ptr, 112) {
+    let out = match user_bytes_mut(ptr, 112) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -2170,7 +2175,7 @@ fn sys_statfs(volume: Option<String>, ptr: u64) -> i64 {
         .and_then(|v| crate::fs::volume(&v))
         .or_else(|| crate::fs::volume("sys"))
         .map_or((4 << 30, 4 << 30), |v| v.space());
-    let out = match user_bytes(ptr, 120) {
+    let out = match user_bytes_mut(ptr, 120) {
         Ok(b) => b,
         Err(e) => return e,
     };

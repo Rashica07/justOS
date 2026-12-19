@@ -38,6 +38,8 @@ const MAX_W: i32 = 2560;
 const MAX_H: i32 = 1600;
 /// A client whose socket stays full this long is stuck: it is let go.
 const MAX_OUT: usize = 8 << 20;
+/// Most pending incoming file descriptors kept per client.
+const MAX_INFDS: usize = 64;
 
 /// A lock that a panicking thread does not spoil.
 struct Mutex<T>(std::sync::Mutex<T>);
@@ -588,8 +590,9 @@ impl Client {
                 PollFd { fd: self.inbox.woken.as_raw_fd(), events: sys::POLLIN, revents: 0 },
             ];
             sys::wait(&mut fds, wait as i32);
+            let max_fds = MAX_INFDS.saturating_sub(self.infds.len());
             let mut fds_in = Vec::new();
-            let open = match sys::receive(self.sock.as_raw_fd(), &mut self.inbuf, &mut fds_in) {
+            let open = match sys::receive(self.sock.as_raw_fd(), &mut self.inbuf, &mut fds_in, MAX_OUT, max_fds) {
                 Ok(open) => open,
                 Err(e) => {
                     crate::debug!("client {}: {e}", self.pid);
@@ -597,7 +600,12 @@ impl Client {
                 }
             };
             self.infds.extend(fds_in);
-            self.requests();
+            if self.inbuf.len() > MAX_OUT || self.infds.len() > MAX_INFDS {
+                self.dead = true;
+            }
+            if !self.dead {
+                self.requests();
+            }
             for (id, ev) in self.inbox.take() {
                 self.input(id, ev);
             }
@@ -850,12 +858,12 @@ impl Client {
             (Iface::Positioner, _) => {
                 if let Some(Obj { data: Data::Positioner(p), .. }) = self.objs.get_mut(&obj) {
                     match op {
-                        1 => (p.w, p.h) = (a.int(), a.int()),
+                        1 => (p.w, p.h) = (a.int().clamp(0, MAX_W), a.int().clamp(0, MAX_H)),
                         2 => p.anchor = sane_rect(a.int(), a.int(), a.int(), a.int()),
                         3 => p.edge = a.uint(),
                         4 => p.gravity = a.uint(),
                         5 => p.adjust = a.uint(),
-                        6 => p.off = (a.int(), a.int()),
+                        6 => p.off = (a.int().clamp(-65536, 65536), a.int().clamp(-65536, 65536)),
                         _ => {}
                     }
                 }
@@ -2345,7 +2353,16 @@ fn import(s: &mut Surface, b: &Buf, damage: Rect) -> bool {
     if r.is_empty() {
         return full;
     }
-    let mut row = vec![0u8; r.w as usize * 4];
+    // The damaged rows in one read (one syscall, not one per row): from the
+    // first damaged pixel to the last, as far as the pool goes.
+    let stride = b.stride as u64;
+    let width = r.w as usize * 4;
+    let first = b.off + r.y as u64 * stride + r.x as u64 * 4;
+    let span = (r.h as u64 - 1) * stride + width as u64;
+    let mut block = vec![0u8; span.min(size.saturating_sub(first)) as usize];
+    let got = shm.read_at(first, &mut block, size);
+    block.truncate(got);
+    let mut row = vec![0u8; width];
     // Pixels to units, for the opaque region.
     let (sx0, sy0, sw, sh) = s.source_px();
     let (uw, uh) = s.size();
@@ -2360,9 +2377,10 @@ fn import(s: &mut Surface, b: &Buf, damage: Rect) -> bool {
         }
     };
     for y in r.y..r.bottom() {
-        let at = b.off + y as u64 * b.stride as u64 + r.x as u64 * 4;
-        let n = shm.read_at(at, &mut row, size);
-        row[n..].fill(0);
+        let at = ((y - r.y) as u64 * stride) as usize;
+        let have = block.get(at..).map_or(&[][..], |b| &b[..b.len().min(width)]);
+        row[..have.len()].copy_from_slice(have);
+        row[have.len()..].fill(0);
         let dst = &mut s.px[(y * b.w + r.x) as usize..(y * b.w + r.right()) as usize];
         for (i, (d, p)) in dst.iter_mut().zip(row.as_chunks::<4>().0).enumerate() {
             let v = u32::from_le_bytes(*p);

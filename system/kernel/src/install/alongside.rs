@@ -224,6 +224,9 @@ pub fn run(name: &str, code: &str, report: &mut dyn FnMut(&Progress)) -> Result<
     // stops everything before anything is written.
     let mut gpt = Gpt::read(&disk).map_err(early)?;
     let (esp_index, esp_lba, esp_sectors, esp_guid) = gpt.esp().ok_or_else(|| early(String::from("la partizione EFI è sparita")))?;
+    if !esp_lba.checked_add(esp_sectors).is_some_and(|e| e <= u32::MAX as u64) {
+        return Err(early(String::from("la partizione EFI supera il limite LBA a 32 bit")));
+    }
     let slot_bytes = boot.slot_sectors * SECTOR as u64;
     let esp = block::view(&disk, esp_lba, esp_sectors).ok_or_else(|| early(String::from("la partizione EFI esce dal disco")))?;
     let mut fat = Fat32::open(EspIo(esp.clone()), esp_sectors, fat_stamp()).map_err(early)?;
