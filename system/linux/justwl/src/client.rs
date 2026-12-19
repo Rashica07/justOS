@@ -2353,7 +2353,16 @@ fn import(s: &mut Surface, b: &Buf, damage: Rect) -> bool {
     if r.is_empty() {
         return full;
     }
-    let mut row = vec![0u8; r.w as usize * 4];
+    // The damaged rows in one read (one syscall, not one per row): from the
+    // first damaged pixel to the last, as far as the pool goes.
+    let stride = b.stride as u64;
+    let width = r.w as usize * 4;
+    let first = b.off + r.y as u64 * stride + r.x as u64 * 4;
+    let span = (r.h as u64 - 1) * stride + width as u64;
+    let mut block = vec![0u8; span.min(size.saturating_sub(first)) as usize];
+    let got = shm.read_at(first, &mut block, size);
+    block.truncate(got);
+    let mut row = vec![0u8; width];
     // Pixels to units, for the opaque region.
     let (sx0, sy0, sw, sh) = s.source_px();
     let (uw, uh) = s.size();
@@ -2368,9 +2377,10 @@ fn import(s: &mut Surface, b: &Buf, damage: Rect) -> bool {
         }
     };
     for y in r.y..r.bottom() {
-        let at = b.off + y as u64 * b.stride as u64 + r.x as u64 * 4;
-        let n = shm.read_at(at, &mut row, size);
-        row[n..].fill(0);
+        let at = ((y - r.y) as u64 * stride) as usize;
+        let have = block.get(at..).map_or(&[][..], |b| &b[..b.len().min(width)]);
+        row[..have.len()].copy_from_slice(have);
+        row[have.len()..].fill(0);
         let dst = &mut s.px[(y * b.w + r.x) as usize..(y * b.w + r.right()) as usize];
         for (i, (d, p)) in dst.iter_mut().zip(row.as_chunks::<4>().0).enumerate() {
             let v = u32::from_le_bytes(*p);

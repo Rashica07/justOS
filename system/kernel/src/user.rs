@@ -2055,11 +2055,19 @@ fn call(n: u64, a: [u64; 5]) -> Result<u64, Error> {
             if !write {
                 return Err(Error::ReadOnly);
             }
-            let chunk = data.len().min(1 << 20);
-            let data = data[..chunk].to_vec();
-            fs::write_at(&path, pos, &data).map_err(fs_error)?;
-            with_handle(a[0], |h| h.file().map(|(_, pos, _)| *pos += data.len() as u64))??;
-            Ok(data.len() as u64)
+            // All of it, 1 MiB at a time: the kernel's copy stays small, and
+            // a caller never gets a short write it would not retry.
+            let mut done = 0;
+            for chunk in data.chunks(1 << 20) {
+                let chunk = chunk.to_vec();
+                if let Err(e) = fs::write_at(&path, pos + done as u64, &chunk) {
+                    // What was written stays written, as on Linux.
+                    return if done > 0 { Ok(done as u64) } else { Err(fs_error(e)) };
+                }
+                done += chunk.len();
+                with_handle(a[0], |h| h.file().map(|(_, pos, _)| *pos += chunk.len() as u64))??;
+            }
+            Ok(done as u64)
         }
         sys::READ => {
             let (path, pos) = with_handle(a[0], |h| h.file().map(|(path, pos, _)| (path.clone(), *pos)))??;
