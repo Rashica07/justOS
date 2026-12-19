@@ -28,7 +28,7 @@ use core::ffi::c_void;
 use core::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
 
 use super::fd::{self, Desc, Kind};
-use super::{err, user_bytes};
+use super::{err, user_bytes, user_bytes_mut};
 use crate::dev::gpu::{self, Gpu};
 use crate::sync::{IrqLock, Mutex};
 use crate::task::WaitQueue;
@@ -488,7 +488,7 @@ impl Arg {
 fn put_string(ptr: u64, cap: u64, s: &str) -> Result<(), i64> {
     let n = (cap as usize).min(s.len());
     if ptr != 0 && n > 0 {
-        user_bytes(ptr, n as u64)?.copy_from_slice(&s.as_bytes()[..n]);
+        user_bytes_mut(ptr, n as u64)?.copy_from_slice(&s.as_bytes()[..n]);
     }
     Ok(())
 }
@@ -525,7 +525,7 @@ pub fn ioctl(f: &Drm, req: u64, arg: u64) -> i64 {
         _ => -err::EINVAL,
     };
     if r >= 0 && dir & 2 != 0 && size > 0 {
-        match user_bytes(arg, size as u64) {
+        match user_bytes_mut(arg, size as u64) {
             Ok(b) => b.copy_from_slice(&a.buf[..size]),
             Err(e) => return e,
         }
@@ -574,7 +574,7 @@ fn getparam(g: &Gpu, a: &Arg) -> i64 {
         9 => g.desc.blob_alignment.max(4096),
         _ => return -err::EINVAL,
     };
-    match user_bytes(a.u64(8), 4) {
+    match user_bytes_mut(a.u64(8), 4) {
         Ok(b) => {
             b.copy_from_slice(&v.to_le_bytes());
             0
@@ -590,7 +590,7 @@ fn get_caps(g: &Gpu, a: &Arg) -> i64 {
     if n == 0 {
         return 0;
     }
-    match user_bytes(addr, n as u64) {
+    match user_bytes_mut(addr, n as u64) {
         Ok(b) => {
             b.copy_from_slice(&data[..n]);
             0

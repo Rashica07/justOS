@@ -660,15 +660,18 @@ fn map(addr: u64, len: u64, prot: u32, flags: u32, backing: Backing, off: u64) -
     let mut old = Vec::new();
     let r = with_state(|st| {
         let at = if fixed {
-            if addr % PAGE_SIZE != 0 || addr == 0 || addr + len > USER_TOP {
+            let Some(end) = addr.checked_add(len) else {
+                return Err(-err::EINVAL);
+            };
+            if addr % PAGE_SIZE != 0 || addr == 0 || end > USER_TOP {
                 return Err(-err::EINVAL);
             }
-            if flags & MAP_FIXED_NOREPLACE != 0 && !free_range(st, addr, addr + len) {
+            if flags & MAP_FIXED_NOREPLACE != 0 && !free_range(st, addr, end) {
                 return Err(-err::EEXIST);
             }
-            old = cut(st, addr, addr + len);
+            old = cut(st, addr, end);
             addr
-        } else if addr != 0 && addr % PAGE_SIZE == 0 && addr + len <= USER_TOP && free_range(st, addr, addr + len) {
+        } else if addr != 0 && addr % PAGE_SIZE == 0 && addr.checked_add(len).is_some_and(|e| e <= USER_TOP && free_range(st, addr, e)) {
             addr
         } else if flags & MAP_32BIT != 0 {
             find_low_gap(st, LOW_FROM, LOW_TO, len).ok_or(-err::ENOMEM)?
@@ -702,7 +705,7 @@ pub fn map_shared(addr: u64, len: u64, write: bool, shm: Arc<super::shm::Shm>) -
 }
 
 pub fn sys_munmap(addr: u64, len: u64) -> i64 {
-    if addr % PAGE_SIZE != 0 || len == 0 {
+    if addr % PAGE_SIZE != 0 || len == 0 || len > USER_TOP {
         return -err::EINVAL;
     }
     let end = addr.saturating_add(mem::align_up(len, PAGE_SIZE)).min(USER_TOP);
@@ -717,7 +720,15 @@ pub fn sys_mprotect(addr: u64, len: u64, prot: u32) -> i64 {
     if addr % PAGE_SIZE != 0 {
         return -err::EINVAL;
     }
-    let end = addr.saturating_add(mem::align_up(len.max(1), PAGE_SIZE));
+    if len == 0 {
+        return 0;
+    }
+    if len > USER_TOP {
+        return -err::ENOMEM;
+    }
+    let Some(end) = addr.checked_add(mem::align_up(len, PAGE_SIZE)).filter(|&e| e <= USER_TOP) else {
+        return -err::ENOMEM;
+    };
     with_state(|st| {
         let parts: Vec<(u64, Vma)> = st.vmas.range(..end).filter(|(&s, v)| s < end && v.end > addr).map(|(&s, v)| (s, v.clone())).collect();
         for (s, v) in parts {
@@ -729,6 +740,34 @@ pub fn sys_mprotect(addr: u64, len: u64, prot: u32) -> i64 {
             st.vmas.insert(a, Vma { end: b, prot, backing: v.backing.clone(), off: v.off + (a - s) });
         }
     });
+    // PROT_NONE keeps the pages and their contents, as on Linux: JITs, Wine
+    // and garbage collectors take access away and give it back later and
+    // expect the memory as it was. Its pages lose WRITE here, and the vma
+    // with no rights refuses every fault from then on.
+    {
+        let cr3 = cpu::read_cr3();
+        let mut changed = false;
+        let mut p = addr;
+        while let Some(q) = paging::next_user_page(cr3, p, end) {
+            if let Some(e) = paging::entry_in(cr3, q) {
+                let flags = e & !paging::ADDR_MASK & !paging::PRESENT;
+                let new_flags = if prot & PROT_WRITE == 0 {
+                    flags & !paging::WRITE
+                } else if e & (paging::COPY | paging::SHARED) == 0 {
+                    flags | paging::WRITE
+                } else {
+                    flags
+                };
+                if new_flags != flags && paging::replace_in(cr3, q, e, e & paging::ADDR_MASK, new_flags) {
+                    changed = true;
+                }
+            }
+            p = q + PAGE_SIZE;
+        }
+        if changed {
+            crate::arch::smp::shootdown_user(cr3);
+        }
+    }
     0
 }
 
@@ -736,28 +775,36 @@ pub fn sys_mprotect(addr: u64, len: u64, prot: u32) -> i64 {
 /// is, other memory by copying the pages that were touched.
 pub fn sys_mremap(old: u64, old_len: u64, new_len: u64, flags: u32) -> i64 {
     const MREMAP_MAYMOVE: u32 = 1;
-    let old_len = mem::align_up(old_len, PAGE_SIZE);
-    let new_len = mem::align_up(new_len, PAGE_SIZE);
     // Nothing mapped at `old` is EFAULT, as on Linux, not ENOMEM: programs
     // ask with mremap(addr, page, 2 pages, 0) whether a page is mapped (ART
     // looks so for free room below 4 GiB, and took ENOMEM for "taken"
     // everywhere, so dex2oat searched until its watchdog ended it).
-    if old % PAGE_SIZE != 0 {
+    if old % PAGE_SIZE != 0 || new_len == 0 || old_len > USER_TOP || new_len > USER_TOP {
         return -err::EINVAL;
     }
-    if with_state(|st| free_range(st, old, old + PAGE_SIZE)) {
+    let old_len = mem::align_up(old_len, PAGE_SIZE);
+    let new_len = mem::align_up(new_len, PAGE_SIZE);
+    let Some(old_end) = old.checked_add(old_len).filter(|&e| e <= USER_TOP) else {
+        return -err::EINVAL;
+    };
+    let Some(new_end) = old.checked_add(new_len).filter(|&e| e <= USER_TOP) else {
+        return -err::ENOMEM;
+    };
+    if old.checked_add(PAGE_SIZE).is_none_or(|e| e > USER_TOP) || with_state(|st| free_range(st, old, old + PAGE_SIZE)) {
         return -err::EFAULT;
     }
     if new_len <= old_len {
-        sys_munmap(old + new_len, old_len - new_len);
+        if old_len > new_len {
+            sys_munmap(new_end, old_len - new_len);
+        }
         return old as i64;
     }
     // Grow in place when the space after it is free.
     let grown = with_state(|st| {
-        if free_range(st, old + old_len, old + new_len) {
-            if let Some((_, v)) = st.vmas.range_mut(..old + old_len).next_back() {
-                if v.end == old + old_len {
-                    v.end = old + new_len;
+        if free_range(st, old_end, new_end) {
+            if let Some((_, v)) = st.vmas.range_mut(..old_end).next_back() {
+                if v.end == old_end {
+                    v.end = new_end;
                     return true;
                 }
             }
@@ -780,7 +827,7 @@ pub fn sys_mremap(old: u64, old_len: u64, new_len: u64, flags: u32) -> i64 {
     // Copy only the pages that exist; the rest come from the backing.
     let cr3 = cpu::read_cr3();
     let mut at = old;
-    while let Some(q) = (!shared).then(|| paging::next_user_page(cr3, at, old + old_len)).flatten() {
+    while let Some(q) = (!shared).then(|| paging::next_user_page(cr3, at, old_end)).flatten() {
         let p = q - old;
         if fault(new as u64 + p, true) {
             // SAFETY: both pages are mapped user memory of this process.
@@ -801,29 +848,43 @@ pub fn sys_mincore(addr: u64, len: u64, vec: u64) -> i64 {
     if addr % PAGE_SIZE != 0 {
         return -err::EINVAL;
     }
+    if len == 0 {
+        return 0;
+    }
+    if len > USER_TOP {
+        return -err::ENOMEM;
+    }
     let end = match addr.checked_add(mem::align_up(len, PAGE_SIZE)) {
         Some(e) if e <= USER_TOP => e,
         _ => return -err::ENOMEM,
     };
     let pages = ((end - addr) / PAGE_SIZE) as usize;
+    const MAX_PAGES: usize = 1 << 20;
+    if pages > MAX_PAGES {
+        return -err::ENOMEM;
+    }
     let cr3 = cpu::read_cr3();
-    let mut out = Vec::with_capacity(pages);
+    let mut chunk = [0u8; 4096];
     let mut p = addr;
+    let mut off = 0usize;
     while p < end {
-        let present = paging::user_accessible(cr3, p);
-        if !present && with_state(|st| free_range(st, p, p + PAGE_SIZE)) {
-            return -err::ENOMEM;
+        let n = ((end - p) / PAGE_SIZE).min(chunk.len() as u64) as usize;
+        for item in &mut chunk[..n] {
+            let present = paging::user_accessible(cr3, p);
+            if !present && with_state(|st| free_range(st, p, p + PAGE_SIZE)) {
+                return -err::ENOMEM;
+            }
+            *item = present as u8;
+            p += PAGE_SIZE;
         }
-        out.push(present as u8);
-        p += PAGE_SIZE;
-    }
-    match super::user_bytes(vec, pages as u64) {
-        Ok(b) => {
-            b.copy_from_slice(&out);
-            0
+        let Some(dst) = vec.checked_add(off as u64) else { return -err::EFAULT };
+        match super::user_bytes_mut(dst, n as u64) {
+            Ok(b) => b.copy_from_slice(&chunk[..n]),
+            Err(e) => return e,
         }
-        Err(e) => e,
+        off += n;
     }
+    0
 }
 
 /// madvise: MADV_DONTNEED gives pages back; inside reserved areas they
@@ -836,7 +897,7 @@ pub fn sys_madvise(addr: u64, len: u64, advice: u64) -> i64 {
     if advice != MADV_DONTNEED {
         return 0;
     }
-    if addr % PAGE_SIZE != 0 {
+    if addr % PAGE_SIZE != 0 || len > USER_TOP {
         return -err::EINVAL;
     }
     let end = addr.saturating_add(mem::align_up(len, PAGE_SIZE)).min(USER_TOP);
@@ -861,6 +922,13 @@ fn fault_in(pid: u32, cr3: u64, addr: u64, write: bool) -> bool {
     // segments and its break are not areas).
     if let Some(e) = paging::entry_in(cr3, page) {
         if write && e & paging::COPY != 0 {
+            let ro = super::with_state_of(pid, |st| {
+                st.vmas.range(..=page).next_back().is_some_and(|(_, v)| page < v.end && v.prot & PROT_WRITE == 0)
+            })
+            .unwrap_or(false);
+            if ro {
+                return false;
+            }
             return copy_on_write_in(cr3, page);
         }
         // Already allowed: another processor still held the old, read-only
@@ -877,20 +945,20 @@ fn fault_in(pid: u32, cr3: u64, addr: u64, write: bool) -> bool {
     })
     .flatten();
     let Some((start, vma)) = found else { return false };
+    if write && vma.prot & PROT_WRITE == 0 {
+        return false;
+    }
+    let w = if vma.prot & PROT_WRITE != 0 { paging::WRITE } else { 0 };
     if let Backing::Device(bo) = &vma.backing {
         // The device's memory: mapped as it is, never copied.
         if let Some(e) = paging::entry_in(cr3, page) {
             return e & paging::PRESENT != 0 && (!write || e & paging::WRITE != 0) && paging::user_accessible(cr3, page);
         }
-        if write && vma.prot & PROT_WRITE == 0 {
-            return false;
-        }
         let Some((phys, cache)) = bo.page(vma.off + (page - start)) else { return false };
-        let w = if vma.prot & PROT_WRITE != 0 { paging::WRITE } else { 0 };
         return paging::map_vacant_in(cr3, page, phys, paging::USER | paging::SHARED | w | cache).is_some();
     }
     if let Some(e) = paging::entry_in(cr3, page) {
-        if let (Backing::SharedFile(_), true) = (&vma.backing, write && e & paging::WRITE == 0 && vma.prot & PROT_WRITE != 0) {
+        if let (Backing::SharedFile(_) | Backing::Shm(_, true), true) = (&vma.backing, write && e & paging::WRITE == 0 && vma.prot & PROT_WRITE != 0) {
             // Mapped before mprotect let it write: the same frame, writable.
             return paging::replace_in(cr3, page, e, e & paging::ADDR_MASK, paging::USER | paging::SHARED | paging::WRITE) || paging::user_accessible(cr3, page);
         }
@@ -909,12 +977,12 @@ fn fault_in(pid: u32, cr3: u64, addr: u64, write: bool) -> bool {
     let (shared, copy_of) = match &vma.backing {
         Backing::Anon => (None, None),
         Backing::Shm(shm, true) => match shm.frame(at / PAGE_SIZE) {
-            Some(f) => (Some((f, paging::WRITE)), None),
+            Some(f) => (Some((f, w)), None),
             None => return false,
         },
         Backing::Shm(shm, false) => (None, shm.existing(at / PAGE_SIZE)),
         Backing::SharedFile(file) => match file.frame(at / PAGE_SIZE) {
-            Some(f) => (Some((f, if vma.prot & PROT_WRITE != 0 { paging::WRITE } else { 0 })), None),
+            Some(f) => (Some((f, w)), None),
             None => return false,
         },
         Backing::File(file) => match file.frame(at / PAGE_SIZE) {
@@ -933,7 +1001,7 @@ fn fault_in(pid: u32, cr3: u64, addr: u64, write: bool) -> bool {
         // is not mapped anywhere yet.
         unsafe { core::ptr::copy_nonoverlapping(phys_to_virt(from) as *const u8, phys_to_virt(phys) as *mut u8, PAGE_SIZE as usize) };
     }
-    match paging::map_vacant_in(cr3, page, phys, paging::USER | paging::WRITE) {
+    match paging::map_vacant_in(cr3, page, phys, paging::USER | w) {
         Some(true) => true,
         // Another thread made the page meanwhile: the access goes there.
         Some(false) => {

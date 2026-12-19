@@ -385,7 +385,10 @@ fn try_read(file: *mut File, at: u64, dest: *mut u8, len: u64) -> bool {
 /// Room for a kernel of `memsz` bytes: it must sit 1 MiB into a 2 MiB
 /// page, so this allocates 2 MiB more and picks the address inside.
 fn place_kernel(memsz: u64) -> u64 {
-    let pages = (memsz + HUGE).div_ceil(PAGE);
+    let Some(total) = memsz.checked_add(HUGE) else {
+        fail("kernel image is too large", 0);
+    };
+    let pages = total.div_ceil(PAGE);
     let area = allocate_pages(pages, "no memory for the kernel");
     let aligned = area.next_multiple_of(HUGE);
     if aligned >= HUGE && aligned - HUGE + KERNEL_LINK_OFFSET >= area {
@@ -404,7 +407,10 @@ fn load_kernel(vol: &Volume) -> (u64, u64, u64, u64) {
     read_exact(file, header.as_mut_ptr(), 32, "kernel header");
     let word = |i: usize| u64::from_le_bytes(header[i * 8..i * 8 + 8].try_into().unwrap());
     let (entry, memsz, filesz) = (word(1), word(2), word(3));
-    if &header[..8] != KERNEL_FILE_MAGIC || filesz > memsz || filesz + 32 > file_size(file) {
+    if &header[..8] != KERNEL_FILE_MAGIC
+        || filesz > memsz
+        || filesz.checked_add(32).is_none_or(|end| end > file_size(file))
+    {
         fail("KERNEL.BIN is not a justOS kernel", 0);
     }
     // SAFETY: back to the image after the size check.
@@ -769,12 +775,12 @@ extern "efiapi" fn efi_main(image: Handle, st: *mut SystemTable) -> Status {
         SECURE.store(true, Ordering::Relaxed);
     }
     let mut live = None;
-    let ((kernel_phys, kernel_size, entry), (pack_phys, pack_size), slot, disk_id) = match choose_slot(&vol) {
+    let ((kernel_phys, kernel_size, entry), (pack_phys, pack_size), (system_phys, system_size), slot, disk_id) = match choose_slot(&vol) {
         Some((slot, flags, id)) => match load_slot(&vol, slot) {
-            Some(loaded) => (loaded.0, loaded.1, (slot as u32 + 1) | flags, id),
+            Some(loaded) => (loaded.0, loaded.1, (0, 0), (slot as u32 + 1) | flags, id),
             // A damaged slot: the other one, if it was not the other already.
             None if flags & SLOT_FALLBACK == 0 => match load_slot(&vol, slot ^ 1) {
-                Some(loaded) => (loaded.0, loaded.1, ((slot as u32 ^ 1) + 1) | SLOT_FALLBACK, id),
+                Some(loaded) => (loaded.0, loaded.1, (0, 0), ((slot as u32 ^ 1) + 1) | SLOT_FALLBACK, id),
                 None => fail("no system slot can be read", 0),
             },
             None => fail("no system slot can be read", 0),
@@ -782,10 +788,9 @@ extern "efiapi" fn efi_main(image: Handle, st: *mut SystemTable) -> Status {
         None => {
             let kernel = load_kernel(&vol);
             live = Some(kernel);
-            ((kernel.0, kernel.1, kernel.2), load_boot_pack(&vol), 0, 0)
+            ((kernel.0, kernel.1, kernel.2), load_boot_pack(&vol), load_system(&vol), 0, 0)
         }
     };
-    let (system_phys, system_size) = load_system(&vol);
     if let (Some(kernel), true) = (live, SECURE.load(Ordering::Relaxed)) {
         check_live(&vol, kernel, (pack_phys, pack_size), (system_phys, system_size));
     }

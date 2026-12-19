@@ -425,7 +425,7 @@ pub fn calculate(s: &str) -> Option<String> {
     if chars.is_empty() || !chars.iter().any(|c| c.is_ascii_digit()) || !chars.iter().any(|c| "+-*/%^×÷(".contains(*c)) {
         return None;
     }
-    let mut p = Parser { s: &chars, i: 0 };
+    let mut p = Parser { s: &chars, i: 0, depth: 0 };
     let v = p.sum()?;
     if p.i != chars.len() || !v.is_finite() {
         return None;
@@ -446,6 +446,7 @@ fn show(v: f64) -> String {
 struct Parser<'a> {
     s: &'a [char],
     i: usize,
+    depth: usize,
 }
 
 impl Parser<'_> {
@@ -478,36 +479,52 @@ impl Parser<'_> {
     }
 
     fn power(&mut self) -> Option<f64> {
-        let base = self.unary()?;
-        if self.peek() == Some('^') {
-            self.i += 1;
-            let e = self.power()?;
-            return Some(pow(base, e));
+        if self.depth > 64 {
+            return None;
         }
-        Some(base)
+        self.depth += 1;
+        let res = (|| {
+            let base = self.unary()?;
+            if self.peek() == Some('^') {
+                self.i += 1;
+                let e = self.power()?;
+                return Some(pow(base, e));
+            }
+            Some(base)
+        })();
+        self.depth -= 1;
+        res
     }
 
     fn unary(&mut self) -> Option<f64> {
-        match self.peek()? {
-            '-' => {
+        if self.depth > 64 {
+            return None;
+        }
+        self.depth += 1;
+        let res = match self.peek() {
+            Some('-') => {
                 self.i += 1;
-                Some(-self.unary()?)
+                self.unary().map(|v| -v)
             }
-            '+' => {
+            Some('+') => {
                 self.i += 1;
                 self.unary()
             }
-            '(' => {
+            Some('(') => {
                 self.i += 1;
-                let v = self.sum()?;
-                if self.peek() != Some(')') {
-                    return None;
-                }
-                self.i += 1;
-                Some(v)
+                self.sum().and_then(|v| {
+                    if self.peek() != Some(')') {
+                        return None;
+                    }
+                    self.i += 1;
+                    Some(v)
+                })
             }
-            _ => self.number(),
-        }
+            Some(_) => self.number(),
+            None => None,
+        };
+        self.depth -= 1;
+        res
     }
 
     fn number(&mut self) -> Option<f64> {

@@ -61,7 +61,7 @@ pub struct Shared {
 type Handle = Arc<Mutex<Shared>>;
 
 /// Windows by handle (handles are global; each belongs to one process).
-static WINDOWS: IrqLock<Vec<(u64, Handle)>> = IrqLock::new(Vec::new());
+static WINDOWS: Mutex<Vec<(u64, Handle)>> = Mutex::new(Vec::new());
 static NEXT: IrqLock<u64> = IrqLock::new(1);
 /// Windows created since the desktop last looked.
 static NEW: IrqLock<Vec<Handle>> = IrqLock::new(Vec::new());
@@ -509,9 +509,22 @@ impl App for UserWindow {
         };
         EVENTS.notify_all();
         // A program that does not close by itself is stopped.
+        let shared = self.shared.clone();
         crate::task::spawn("close", move || {
             crate::task::sleep_ms(2000);
-            crate::user::kill(pid);
+            let kill = {
+                let wins = WINDOWS.lock();
+                !shared.lock().ended
+                    && !wins.iter().any(|(_, w)| {
+                        !Arc::ptr_eq(w, &shared) && {
+                            let s = w.lock();
+                            s.pid == pid && !s.ended
+                        }
+                    })
+            };
+            if kill {
+                crate::user::kill(pid);
+            }
         });
     }
 
