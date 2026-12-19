@@ -986,7 +986,7 @@ pub fn dmabuf_ioctl(req: u64, arg: u64) -> i64 {
         // SYNC (begin and end of the processor's access): coherent.
         0 => 0,
         2 => {
-            let b = match user_bytes(arg, 8) {
+            let b = match user_bytes_mut(arg, 8) {
                 Ok(b) => b,
                 Err(e) => return e,
             };
