@@ -1,7 +1,7 @@
 Firmware for Qualcomm Atheros Wi-Fi 5 cards (QCA6174, QCA6164, QCA9377),
 loaded by the ath10k driver (system/drivers/ath10k).
 
-Source: linux-firmware, https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+Source: linux-firmware, https://gitlab.com/kernel-firmware/linux-firmware
 Branch: main, fetched 2026-12-19. Files not modified.
 Licence: LICENSE.QualcommAtheros-ath10k
 

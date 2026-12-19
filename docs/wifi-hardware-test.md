@@ -6,7 +6,7 @@
 
 - **Intel `iwlwifi`**: AX200, AX201, AX210 e AX211, incluse le varianti CNVi/Killer elencate in `system/drivers/iwlwifi/README.md`.
 - **Realtek `rtw8852be`**: RTL8852BE, PCI `10ec:b852` e `10ec:b85b`; RTL8852CE, `10ec:c852`; RTL8852AE, `10ec:8852` e `10ec:a85a`.
-- **Realtek `rtw88`**: RTL8821CE (`10ec:b821`, `10ec:c821`), RTL8822BE (`10ec:b822`), RTL8822CE (`10ec:c822`, `10ec:c82f`) e RTL8723DE (`10ec:d723`).
+- **Realtek `rtw88`**: RTL8821CE (`10ec:b821`, `10ec:c821`), RTL8822BE (`10ec:b822`), RTL8822CE (`10ec:c822`, `10ec:c82f`) e RTL8723DE (`10ec:d723`); chiavette USB RTL8821CU/RTL8811CU, RTL8822BU, RTL8822CU e RTL8723DU (gli ID sono in `system/drivers/rtw88/driver.manifest`). Una chiavetta che si presenta come CD-ROM (`0bda:1a2b`) va prima messa in modo Wi-Fi altrove.
 - **MediaTek `mt7921e`**: MT7921 (`14c3:7961`, `14c3:0608`), MT7922 (`14c3:7922`, `14c3:0616`), MT7920 (`14c3:7920`) e MT7925 (`14c3:7925`, `14c3:0717`).
 - **Qualcomm Atheros `ath10k`**: QCA6174 e QCA6164 (`168c:003e`, `168c:0041`) e QCA9377 (`168c:0042`).
 

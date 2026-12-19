@@ -129,7 +129,7 @@ impl Dev {
         self.w16(reg::SYS_FUNC_EN, self.r16(reg::SYS_FUNC_EN) | (1 << 13) | (1 << 1) | (1 << 0));
         self.set8(reg::RF_CTRL, 0x07);
         self.w8(0x0025, 0x80);
-        let c = hw::Cond::new(self.cut, self.efuse.pkg, self.efuse.rfe);
+        let c = hw::Cond::new(self.cut, self.efuse.pkg, self.efuse.rfe).bus(self.usb());
         let ops = hw::tables(self.chip, c);
         self.run_ops(&ops);
         // After the tables.

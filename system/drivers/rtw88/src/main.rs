@@ -1,10 +1,13 @@
-//! Realtek 802.11ac/n PCIe Wi-Fi driver (RTL8821CE, RTL8822BE,
-//! RTL8822CE, RTL8723DE), not yet tried on a card.
+//! Realtek 802.11ac/n Wi-Fi driver, PCIe cards (RTL8821CE, RTL8822BE,
+//! RTL8822CE, RTL8723DE) and USB dongles (RTL8821CU/RTL8811CU,
+//! RTL8822BU, RTL8822CU, RTL8723DU), not yet tried on hardware.
 //!
 //! What it does, each stage logged so that a run on the real card tells
 //! how far it got:
 //!
-//!   1. maps the card's registers (the memory BAR);
+//!   1. maps the card's registers (the memory BAR), or finds the dongle's
+//!      bulk endpoints (its registers are reached with vendor control
+//!      requests, its packets go through the bulk endpoints);
 //!   2. powers the card on (the chip's power sequence) and reads its eFuse:
 //!      MAC address, RF type, calibration, transmit power;
 //!   3. takes the firmware file from `system/firmware/rtw88` apart;
@@ -18,7 +21,8 @@
 //!      calibration, the calibration done by the driver, the antenna given
 //!      to Wi-Fi);
 //!   7. channel 1, our address;
-//!   8. the receive worker and the interrupt;
+//!   8. the receive worker and the interrupt (on USB a thread reading the
+//!      bulk IN endpoint);
 //!   9. the radio registered with the kernel (`wifi_register`), whose
 //!      station does the rest.
 //!
@@ -39,8 +43,10 @@
 
 extern crate alloc;
 
-use hw::{Dev, Fail};
-use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, E_NOMEM, RES_MEMORY};
+use alloc::vec::Vec;
+use hw::{Dev, Fail, Usb};
+use justdrv::usb::{endpoints, speed_name, EndpointDescriptor, UsbInterface, EP_BULK};
+use justdrv::{DeviceInfo, Mmio, Pci, Status, BUS_USB, E_IO, E_NODEV, E_NOMEM, RES_MEMORY};
 use rtw88_hw::{self as lib, Chip};
 
 mod hw;
@@ -72,6 +78,9 @@ fn failed(stage: u32, f: Fail) -> Status {
 }
 
 fn probe(dev: &DeviceInfo) -> Status {
+    if dev.bus == BUS_USB {
+        return probe_usb(dev);
+    }
     let Some(chip) = Chip::from_pci(dev.vendor, dev.device) else { return E_NODEV };
     justdrv::info!(
         "stage 1: {} {:04x}:{:04x}, subsystem {:04x}:{:04x}, revision {:#x}",
@@ -96,10 +105,49 @@ fn probe(dev: &DeviceInfo) -> Status {
     justdrv::info!("stage 1: BAR {n} at {:#x} ({} KiB)", bar.base, bar.size >> 10);
 
     // 2. Power, eFuse.
-    let mut d = match Dev::new(bar_map, chip) {
-        Ok(d) => d,
-        Err(f) => return failed(2, f),
-    };
+    match Dev::new(bar_map, chip) {
+        Ok(d) => bring_up(dev, d),
+        Err(f) => failed(2, f),
+    }
+}
+
+/// A USB dongle: the vendor interface with one bulk IN and one to four
+/// bulk OUT endpoints (usb.c, rtw_usb_parse).
+fn probe_usb(dev: &DeviceInfo) -> Status {
+    let Some(chip) = Chip::from_usb(dev.vendor, dev.device) else { return E_NODEV };
+    if dev.interface == 0 || dev.class != 0xff {
+        return E_NODEV;
+    }
+    // SAFETY: the host controller driver keeps the interface alive while
+    // the device exists.
+    let iface: &'static UsbInterface = unsafe { &*(dev.interface as *const UsbInterface) };
+    // SAFETY: as above.
+    let config = unsafe { iface.config() };
+    let eps: Vec<EndpointDescriptor> = endpoints(config, iface.number, 0).collect();
+    let bulk_in: Vec<&EndpointDescriptor> = eps.iter().filter(|e| e.is_in() && e.kind() == EP_BULK).collect();
+    let outs: Vec<(u8, u16)> = eps.iter().filter(|e| !e.is_in() && e.kind() == EP_BULK).map(|e| (e.address, e.packet_size())).collect();
+    justdrv::info!(
+        "stage 1: {} {:04x}:{:04x}, {}, {} bulk IN, {} bulk OUT endpoint(s)",
+        chip.usb_name(),
+        dev.vendor,
+        dev.device,
+        speed_name(iface.speed),
+        bulk_in.len(),
+        outs.len()
+    );
+    if bulk_in.len() != 1 || outs.is_empty() || outs.len() > 4 {
+        justdrv::warn!("stage 1 failed: one bulk IN and one to four bulk OUT endpoints wanted");
+        return E_NODEV;
+    }
+    match Dev::new_usb(Usb::new(iface, bulk_in[0].address, &outs, chip), chip) {
+        Ok(d) => bring_up(dev, d),
+        Err(f) => failed(2, f),
+    }
+}
+
+/// Stages 2 (the log) to 9, the same on both buses.
+fn bring_up(dev: &DeviceInfo, mut d: Dev) -> Status {
+    let chip = d.chip;
     let e = d.efuse;
     if !lib::mac_valid(&e.mac) {
         justdrv::warn!("stage 2 failed: no MAC address in the eFuse ({})", mac_text(&e.mac));

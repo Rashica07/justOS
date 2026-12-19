@@ -99,7 +99,7 @@ impl Dev {
         self.set8(reg::RF_CTRL, 0x07);
         self.set32(reg::WLRF1, 0x0700_0000);
         self.clr32(0x0808, (1 << 28) | (1 << 29));
-        let c = hw::Cond::new(self.cut, 0, self.efuse.rfe);
+        let c = hw::Cond::new(self.cut, 0, self.efuse.rfe).bus(self.usb());
         let mut ops = hw::tables(self.chip, c);
         if self.paths == 2 {
             ops.extend(hw::rf_b_8822b(c));

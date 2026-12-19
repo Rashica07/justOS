@@ -1,4 +1,4 @@
-# rtw88: Realtek Wi-Fi 5 e Wi-Fi 4 (RTL8821CE, RTL8822BE, RTL8822CE, RTL8723DE)
+# rtw88: Realtek Wi-Fi 5 e Wi-Fi 4 (RTL8821C, RTL8822B, RTL8822C, RTL8723D; PCIe e USB)
 
 Il driver delle schede Wi-Fi Realtek RTL8821CE (802.11ac, una antenna),
 RTL8822BE e RTL8822CE (802.11ac, due antenne, 2T2R) e RTL8723DE (802.11n,
@@ -13,9 +13,53 @@ avvio sulla scheda vera dice dove si ferma.
 | RTL8822CE | `10ec:c822`, `10ec:c82f` | `rtw88/rtw8822c_fw.bin` |
 | RTL8723DE | `10ec:d723` | `rtw88/rtw8723d_fw.bin` |
 
+**Chiavette USB.** Gli stessi chip esistono come chiavette USB, e il
+driver le prende tutte (l'elenco completo degli ID è in `driver.manifest`,
+lo stesso del driver di Linux):
+
+| Chip | ID USB (alcuni) | Firmware |
+|---|---|---|
+| RTL8821CU / RTL8811CU | `0bda:c811`, `0bda:c820`, `0bda:b820`, `0bda:2006`, `0bda:8811`, … | `rtw88/rtw8821c_fw.bin` |
+| RTL8822BU | `0bda:b812`, `0bda:b82c`, `2357:012d`, `2357:0138`, `0b05:184c`, `7392:b822`, … | `rtw88/rtw8822b_fw.bin` |
+| RTL8822CU | `0bda:c82c`, `0bda:c812`, `0bda:c82e`, `0bda:d820`, `0bda:d82b` | `rtw88/rtw8822c_fw.bin` |
+| RTL8723DU | `0bda:d723`, `7392:d611` | `rtw88/rtw8723d_fw.bin` |
+
+Su USB cambia solo il trasporto, il resto dei passi è identico:
+
+- i registri si leggono e si scrivono con richieste di controllo del
+  produttore (richiesta 0x05, `wValue` = indirizzo, 1, 2 o 4 byte);
+  RTL8821CU, RTL8822BU e RTL8822CU ripetono ogni accesso ai registri
+  sempre accesi (0x00-0xFF, 0x1000-0x10FF) nel registro 0x4E0, come fa
+  Linux;
+- le sequenze di accensione e spegnimento sono le righe USB delle stesse
+  tabelle, e la scheda si considera spenta anche quando `SYS_STATUS1` lo
+  dice;
+- la pagina delle code (`page_table`) e la mappa delle code DMA
+  (`TXDMA_PQ_MAP`) dipendono da quanti endpoint bulk OUT ha la chiavetta
+  (da 1 a 4); ogni frame va all'endpoint della sua coda;
+- pagine riservate (il firmware), pacchetti H2C e frame partono sugli
+  endpoint bulk OUT con il descrittore di trasmissione e la sua somma di
+  controllo (XOR delle parole a 16 bit); un trasferimento lungo un
+  multiplo di 512 byte prende un byte in più, uno che finisce su un
+  pacchetto pieno un pacchetto vuoto dopo;
+- il MAC aggiunge le impostazioni USB: descrittori per trasferimento,
+  burst DMA della velocità del bus, aggregazione in ricezione spenta;
+- l'indirizzo MAC sta in un altro punto dell'eFuse (0x107, 0x157
+  sull'RTL8822CU), le tabelle del baseband usano le condizioni USB;
+- al posto dell'interruzione c'è un thread che legge l'endpoint bulk IN
+  (trasferimenti fino a 32 KiB, anche con più pacchetti uno dopo l'altro,
+  ciascuno allineato a 8 byte).
+
+Molte chiavette all'inizio si presentano come un CD-ROM con il driver per
+Windows (per esempio `0bda:1a2b`) e diventano Wi-Fi solo dopo un comando
+di espulsione: questo cambio di modo non c'è ancora, e una chiavetta così
+resta un disco finché non lo si fa altrove. Manca anche il passaggio
+facoltativo a USB 3 delle RTL8822BU/CU.
+
 I passi:
 
-1. mappa i registri (il BAR di memoria da 64 KiB);
+1. mappa i registri (il BAR di memoria da 64 KiB), o su USB trova gli
+   endpoint bulk della chiavetta;
 2. accende la scheda (la sequenza di accensione del chip) e legge l'eFuse:
    indirizzo MAC, tipo di RFE (antenna condivisa col Bluetooth o no),
    cristallo, potenza di trasmissione per canale;
@@ -42,7 +86,8 @@ I passi:
    a tre giri, finché due danno lo stesso risultato) e l'antenna data al
    Wi-Fi (vedi sotto);
 7. il canale 1 e il nostro indirizzo;
-8. il thread di ricezione (l'interruzione più un giro ogni 10 ms);
+8. il thread di ricezione (l'interruzione più un giro ogni 10 ms; su USB
+   la lettura dell'endpoint bulk IN);
 9. la radio registrata con `wifi_register` (canali 1-13 e i canali a 5 GHz
    senza DFS: 36-48, 149-165; sull'RTL8723DE solo 1-13).
 

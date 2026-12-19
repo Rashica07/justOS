@@ -1,14 +1,16 @@
-//! The card itself: its registers, the power sequences, the eFuse, the DMA
-//! rings, the firmware download, the MAC and baseband settings, channels
+//! The card itself: its registers (memory-mapped on PCIe, vendor control
+//! requests on USB), the power sequences, the eFuse, the DMA rings or the
+//! USB bulk endpoints, the firmware download, the MAC and baseband settings, channels
 //! and transmit power, the H2C packets to the firmware.
 //!
-//! The sequences follow the Linux rtw88 driver (mac.c, pci.c, fw.c, phy.c,
+//! The sequences follow the Linux rtw88 driver (mac.c, pci.c, usb.c, fw.c, phy.c,
 //! efuse.c, rtw8821c.c, rtw8822c.c, rtw8723x.c, rtw8723d.c), Copyright(c)
 //! 2018-2019 Realtek Corporation,
 //! dual GPL-2.0/BSD-3-Clause licence; written again in Rust, no code copied.
 
 use alloc::vec::Vec;
-use justdrv::{Dma, Mmio};
+use justdrv::usb::{Setup, UsbInterface, DIR_IN, SPEED_HIGH, SPEED_SUPER, TYPE_VENDOR};
+use justdrv::{Dma, Mmio, Status};
 use rtw88_hw::{self as hw, reg, Chip, Efuse, Fifo, Op, Pwr, Rx};
 
 /// What went wrong, and a number that says more.
@@ -26,6 +28,12 @@ const VOQ_NUM: u16 = 0x0384;
 const VIQ_NUM: u16 = 0x0386;
 const BKQ_NUM: u16 = 0x038A;
 const HI0Q_NUM: u16 = 0x038C;
+
+// Registers of the USB set-up (reg.h).
+const SYS_STATUS1: u16 = 0x00F4;
+const TXDMA_OFFSET_CHK: u16 = 0x020C;
+const RXDMA_AGG_PG_TH: u16 = 0x0280;
+const RXDMA_MODE: u16 = 0x0290;
 
 const RCR_AAP: u32 = 1 << 0;
 const RCR_ADF: u32 = 1 << 11;
@@ -79,8 +87,139 @@ struct RxRing {
     rp: u16,
 }
 
+fn rx_refill(rx: &RxRing, i: usize) {
+    let o = i * 8;
+    rx.desc.write::<u16>(o, RX_BUF as u16);
+    rx.desc.write::<u16>(o + 2, 0);
+    rx.desc.write::<u32>(o + 4, rx.bufs[i].phys() as u32);
+}
+
+/// The DMA rings of a PCIe card.
+struct PciRings {
+    bcn: Ring,
+    h2c: Ring,
+    mgmt: Ring,
+    be: Ring,
+    dummy: Vec<Ring>,
+    rx: RxRing,
+}
+
+/// A USB dongle: its interface and bulk endpoints (usb.c).
+pub struct Usb {
+    iface: &'static UsbInterface,
+    /// The bulk IN endpoint (address), the receive path.
+    pub ep_in: u8,
+    /// The bulk OUT endpoints (addresses), in descriptor order.
+    ep_out: [u8; 4],
+    pub n_out: usize,
+    out_packet: u16,
+    /// The RTL8821C, RTL8822B and RTL8822C mirror every access to an
+    /// always-on register (0x00-0xFF, 0x1000-0x10FF) into 0x4E0
+    /// (rtw_usb_reg_sec).
+    reg_sec: bool,
+}
+
+/// The vendor request of register reads and writes (RTW_USB_CMD_REQ).
+const USB_REG_REQ: u8 = 0x05;
+
+impl Usb {
+    pub fn new(iface: &'static UsbInterface, ep_in: u8, outs: &[(u8, u16)], chip: Chip) -> Usb {
+        let mut ep_out = [0u8; 4];
+        for (i, o) in outs.iter().take(4).enumerate() {
+            ep_out[i] = o.0;
+        }
+        let out_packet = outs.first().map(|o| o.1).unwrap_or(512);
+        Usb { iface, ep_in, ep_out, n_out: outs.len().min(4), out_packet, reg_sec: !chip.wcpu_11n() }
+    }
+
+    pub fn speed(&self) -> u8 {
+        self.iface.speed
+    }
+
+    fn control(&self, read: bool, addr: u16, data: &mut [u8]) -> bool {
+        let rt = if read { DIR_IN | TYPE_VENDOR } else { TYPE_VENDOR };
+        let s = Setup::new(rt, USB_REG_REQ, addr, 0, data.len() as u16);
+        // SAFETY: the host controller keeps the interface while the device
+        // exists (afterwards the call fails); `data` holds `length` bytes.
+        let r = unsafe { (self.iface.control)(self.iface.ctx, &s, data.as_mut_ptr(), 500) };
+        r >= 0 && r as usize == data.len()
+    }
+
+    fn sec(&self, addr: u16, first: u8) {
+        if self.reg_sec && (addr <= 0xff || (0x1000..=0x10ff).contains(&addr)) {
+            self.control(false, 0x04E0, &mut [first]);
+        }
+    }
+
+    fn read(&self, addr: u16, len: usize) -> u32 {
+        let mut b = [0u8; 4];
+        if !self.control(true, addr, &mut b[..len]) {
+            return u32::MAX;
+        }
+        self.sec(addr, b[0]);
+        u32::from_le_bytes(b)
+    }
+
+    fn write(&self, addr: u16, v: u32, len: usize) {
+        let mut b = v.to_le_bytes();
+        self.control(false, addr, &mut b[..len]);
+        self.sec(addr, b[0]);
+    }
+
+    /// One bulk OUT transfer on the `index`th endpoint; a zero-length packet
+    /// after it when it ends on a packet boundary (URB_ZERO_PACKET).
+    fn send(&self, index: usize, buf: &mut [u8]) -> Result<(), &'static str> {
+        let ep = self.ep_out[index.min(self.n_out.max(1) - 1)];
+        // SAFETY: as in `control`; `buf` holds `len` bytes.
+        let r = unsafe { (self.iface.transfer)(self.iface.ctx, ep, buf.as_mut_ptr(), buf.len() as u32, 1000) };
+        if r < 0 || r as usize != buf.len() {
+            return Err("USB transfer failed");
+        }
+        if self.out_packet > 0 && buf.len().is_multiple_of(self.out_packet as usize) {
+            let mut z = [0u8; 1];
+            // SAFETY: as above, no bytes.
+            unsafe { (self.iface.transfer)(self.iface.ctx, ep, z.as_mut_ptr(), 0, 100) };
+        }
+        Ok(())
+    }
+
+    /// The receive endpoint, for the receive thread.
+    pub fn receiver(&self) -> UsbRx {
+        UsbRx { iface: self.iface, ep: self.ep_in }
+    }
+}
+
+/// The bulk IN endpoint of a dongle, read without holding the device.
+#[derive(Clone, Copy)]
+pub struct UsbRx {
+    iface: &'static UsbInterface,
+    ep: u8,
+}
+
+impl UsbRx {
+    /// One bulk IN transfer into `buf`: the bytes received, or an error
+    /// (E_TIMEOUT when nothing came).
+    pub fn receive(&self, buf: &mut [u8], timeout_ms: u32) -> Status {
+        // SAFETY: the interface lives while the device does (afterwards
+        // the call fails with E_GONE); `buf` holds `len` bytes.
+        unsafe { (self.iface.transfer)(self.iface.ctx, self.ep, buf.as_mut_ptr(), buf.len() as u32, timeout_ms) }
+    }
+
+    /// Clears a stalled endpoint.
+    pub fn clear(&self) {
+        // SAFETY: as above.
+        unsafe { (self.iface.clear_halt)(self.iface.ctx, self.ep) };
+    }
+}
+
+/// How the registers and the packets get to the chip.
+pub(crate) enum Io {
+    Pci(Mmio),
+    Usb(Usb),
+}
+
 pub struct Dev {
-    pub bar: Mmio,
+    pub(crate) io: Io,
     pub chip: Chip,
     /// Radio paths: 1, or 2 on a 2T2R RTL8822B/C.
     pub paths: u8,
@@ -88,12 +227,9 @@ pub struct Dev {
     pub cut: u8,
     pub efuse: Efuse,
     pub fw_version: (u16, u8),
-    bcn: Ring,
-    h2c: Ring,
-    mgmt: Ring,
-    be: Ring,
-    dummy: Vec<Ring>,
-    rx: RxRing,
+    pci: Option<PciRings>,
+    /// TXDMA_PQ_MAP: the DMA queue of each traffic queue.
+    pq_map: u16,
     h2c_seq: u16,
     ch_param: [u32; 3],
     /// RTL8822C: the CCK gain range (low, high) for the signal strength.
@@ -115,22 +251,58 @@ impl Dev {
     // -- Registers ----------------------------------------------------------
 
     pub fn r8(&self, a: u16) -> u8 {
-        self.bar.read8(a as usize)
+        match &self.io {
+            Io::Pci(m) => m.read8(a as usize),
+            Io::Usb(u) => u.read(a, 1) as u8,
+        }
     }
     pub fn r16(&self, a: u16) -> u16 {
-        self.bar.read16(a as usize)
+        match &self.io {
+            Io::Pci(m) => m.read16(a as usize),
+            Io::Usb(u) => u.read(a, 2) as u16,
+        }
     }
     pub fn r32(&self, a: u16) -> u32 {
-        self.bar.read32(a as usize)
+        match &self.io {
+            Io::Pci(m) => m.read32(a as usize),
+            Io::Usb(u) => u.read(a, 4),
+        }
     }
     pub fn w8(&self, a: u16, v: u8) {
-        self.bar.write8(a as usize, v)
+        match &self.io {
+            Io::Pci(m) => m.write8(a as usize, v),
+            Io::Usb(u) => u.write(a, v as u32, 1),
+        }
     }
     pub fn w16(&self, a: u16, v: u16) {
-        self.bar.write16(a as usize, v)
+        match &self.io {
+            Io::Pci(m) => m.write16(a as usize, v),
+            Io::Usb(u) => u.write(a, v as u32, 2),
+        }
     }
     pub fn w32(&self, a: u16, v: u32) {
-        self.bar.write32(a as usize, v)
+        match &self.io {
+            Io::Pci(m) => m.write32(a as usize, v),
+            Io::Usb(u) => u.write(a, v, 4),
+        }
+    }
+    /// A USB dongle rather than a PCIe card.
+    pub fn usb(&self) -> bool {
+        matches!(self.io, Io::Usb(_))
+    }
+    /// The register window of a PCIe card.
+    pub fn mmio(&self) -> Option<Mmio> {
+        match self.io {
+            Io::Pci(m) => Some(m),
+            Io::Usb(_) => None,
+        }
+    }
+    /// The USB interface of a dongle.
+    pub fn usb_io(&self) -> Option<&Usb> {
+        match &self.io {
+            Io::Usb(u) => Some(u),
+            Io::Pci(_) => None,
+        }
     }
     pub(crate) fn set8(&self, a: u16, b: u8) {
         self.w8(a, self.r8(a) | b)
@@ -150,11 +322,16 @@ impl Dev {
         self.w32(a, (self.r32(a) & !mask) | ((v << shift) & mask))
     }
 
-    /// Waits about `us` microseconds: register reads below a millisecond,
-    /// a sleep above.
+    /// Waits about `us` microseconds: register reads below a millisecond
+    /// (port 0x80 reads on USB, where a register read takes longer), a
+    /// sleep above.
     pub(crate) fn udelay(&self, us: u32) {
         if us >= 1000 {
             justdrv::sleep_ms(us.div_ceil(1000) as u64);
+        } else if self.usb() {
+            for _ in 0..us {
+                let _ = justdrv::port::inb(0x80);
+            }
         } else {
             for _ in 0..us * 2 {
                 let _ = self.r32(reg::SYS_CFG1);
@@ -238,6 +415,7 @@ impl Dev {
                     let old = self.r8(a);
                     self.w8(a, (old & !mask) | (v & mask));
                 }
+                Pwr::Delay(us) => self.udelay(us as u32),
                 Pwr::Poll(a, mask, v) => {
                     if !self.poll8(a, mask, v & mask, 20000, 50) {
                         // Linux toggles SYS_PW_CTRL bit 3 and tries once
@@ -272,7 +450,10 @@ impl Dev {
             self.w8(0x007C, if ldo { 0xC3 } else { 0x83 });
             return;
         }
-        self.set32(reg::HCI_OPT_CTRL, 1 << 8);
+        // USB_SUS_DIS on PCIe only.
+        if !self.usb() {
+            self.set32(reg::HCI_OPT_CTRL, 1 << 8);
+        }
         self.set32(reg::PAD_CTRL1, (1 << 29) | (1 << 28));
         self.clr32(reg::LED_CFG, (1 << 25) | (1 << 26));
         self.set32(reg::GPIO_MUXCFG, 1 << 2);
@@ -282,17 +463,30 @@ impl Dev {
     }
 
     fn power_switch(&self, on: bool) -> Res<bool> {
+        let usb = self.usb();
         if !self.chip.wcpu_11n() && self.r16(reg::MCUFW_CTRL) == 0xC078 {
-            let rpwm = (self.r8(0x3D9) ^ 0x80) & 0x80;
-            self.w8(0x3D9, rpwm);
+            let a = if usb { 0xFE58 } else { 0x3D9 };
+            let rpwm = (self.r8(a) ^ 0x80) & 0x80;
+            self.w8(a, rpwm);
         }
-        let is_on = self.r8(reg::CR) != 0xEA;
+        // A USB dongle also says off in SYS_STATUS1 bit 8.
+        let is_on = self.r8(reg::CR) != 0xEA && !(usb && self.r8(SYS_STATUS1 + 1) & 1 != 0);
         if is_on == on {
             return Ok(false);
         }
-        self.run_power(if on { self.chip.power_on() } else { self.chip.power_off() })?;
+        let seq = if usb {
+            self.chip.power_usb(on)
+        } else if on {
+            self.chip.power_on()
+        } else {
+            self.chip.power_off()
+        };
+        self.run_power(seq)?;
         if on && self.chip == Chip::Rtl8822b && self.cut == 2 {
             self.run_power(&hw::CUT_C_8822B)?;
+        }
+        if on && usb && !self.chip.wcpu_11n() {
+            self.clr8(SYS_STATUS1 + 1, 1 << 0);
         }
         Ok(true)
     }
@@ -384,6 +578,7 @@ impl Dev {
     // -- Bring-up -------------------------------------------------------------
 
     /// Stage 2: rings allocated, the card powered, the eFuse read.
+    /// A PCIe card behind `bar`.
     pub fn new(bar: Mmio, chip: Chip) -> Res<Dev> {
         let nomem = Fail("out of DMA memory", 0);
         let bcn = Ring::new(1, 8192, 0, reg::BCNQ_DESA, 0).ok_or(nomem)?;
@@ -399,20 +594,31 @@ impl Dev {
         for _ in 0..RX_SLOTS {
             rx_bufs.push(Dma::new(RX_BUF).ok_or(nomem)?);
         }
+        let rings = PciRings { bcn, h2c, mgmt, be, dummy, rx: RxRing { desc: rx_desc, bufs: rx_bufs, rp: 0 } };
+        Dev::start(Io::Pci(bar), chip, Some(rings), chip.fifo(), hw::PQ_MAP)
+    }
+
+    /// A USB dongle: the page table and the queue mapping follow its bulk
+    /// OUT endpoints.
+    pub fn new_usb(usb: Usb, chip: Chip) -> Res<Dev> {
+        let n = usb.n_out;
+        if !(1..=4).contains(&n) {
+            return Err(Fail("bulk OUT endpoints: 1 to 4 wanted", n as u32));
+        }
+        Dev::start(Io::Usb(usb), chip, None, chip.fifo_usb(n), hw::pq_map(n))
+    }
+
+    fn start(io: Io, chip: Chip, pci: Option<PciRings>, fifo: Fifo, pq_map: u16) -> Res<Dev> {
         let mut d = Dev {
-            bar,
+            io,
             chip,
             paths: 1,
-            fifo: chip.fifo(),
+            fifo,
             cut: 0,
             efuse: Efuse::default(),
             fw_version: (0, 0),
-            bcn,
-            h2c,
-            mgmt,
-            be,
-            dummy,
-            rx: RxRing { desc: rx_desc, bufs: rx_bufs, rp: 0 },
+            pci,
+            pq_map,
             h2c_seq: 0,
             ch_param: [0; 3],
             cck_bnd: (0, 0),
@@ -434,50 +640,87 @@ impl Dev {
         let phy = d.read_efuse()?;
         let log = hw::efuse_logical(&phy, chip).ok_or(Fail("eFuse map is corrupt", 0))?;
         d.efuse = hw::efuse_parse(&log, chip).ok_or(Fail("eFuse map too short", log.len() as u32))?;
+        // A USB dongle keeps its address elsewhere.
+        let o = chip.usb_mac_offset();
+        if d.usb() && log.len() >= o + 6 {
+            d.efuse.mac.copy_from_slice(&log[o..o + 6]);
+        }
         d.efuse_phys = phy;
         if chip == Chip::Rtl8822b && !crate::r8822b::rfe_supported(d.efuse.rfe) {
             return Err(Fail("RFE type not supported (Linux knows 2, 3, 5)", d.efuse.rfe as u32));
         }
-        if chip == Chip::Rtl8822c {
+        if chip == Chip::Rtl8822c && !d.usb() {
             d.pci_tweaks_8822c();
         }
         Ok(d)
     }
 
-    fn rx_refill(&self, i: usize) {
-        let o = i * 8;
-        self.rx.desc.write::<u16>(o, RX_BUF as u16);
-        self.rx.desc.write::<u16>(o + 2, 0);
-        self.rx.desc.write::<u32>(o + 4, self.rx.bufs[i].phys() as u32);
-    }
-
-    /// The rings told to the card (Linux rtw_pci_setup).
+    /// The rings told to the card (Linux rtw_pci_setup); nothing on USB.
     pub fn hci_setup(&mut self) {
+        let Some(mut p) = self.pci.take() else { return };
         let v = self.r8(reg::PCI_CTRL3);
         self.w8(reg::PCI_CTRL3, v | 0xf7);
-        self.w32(reg::BCNQ_DESA, self.bcn.desc.phys() as u32);
+        self.w32(reg::BCNQ_DESA, p.bcn.desc.phys() as u32);
         // The RTL8723D has no H2C ring: its commands go through mailbox
         // registers.
         let h2c = !self.chip.wcpu_11n();
-        let h2c_ring = if h2c { Some(&mut self.h2c) } else { None };
-        for r in h2c_ring.into_iter().chain([&mut self.mgmt, &mut self.be]).chain(self.dummy.iter_mut()) {
+        let PciRings { h2c: h2c_ring, mgmt, be, dummy, rx, .. } = &mut p;
+        let h2c_ring = if h2c { Some(h2c_ring) } else { None };
+        for r in h2c_ring.into_iter().chain([mgmt, be]).chain(dummy.iter_mut()) {
             r.wp = 0;
             r.rp = 0;
-            self.bar.write16(r.num as usize, r.len & 0xfff);
-            self.bar.write32(r.desa as usize, r.desc.phys() as u32);
+            self.w16(r.num, r.len & 0xfff);
+            self.w32(r.desa, r.desc.phys() as u32);
         }
         for i in 0..RX_SLOTS {
-            self.rx_refill(i);
+            rx_refill(rx, i);
         }
-        self.rx.rp = 0;
+        rx.rp = 0;
         self.w16(reg::RXQ_NUM, RX_SLOTS as u16);
-        self.w32(reg::RXQ_DESA, self.rx.desc.phys() as u32);
+        self.w32(reg::RXQ_DESA, rx.desc.phys() as u32);
         self.w32(reg::RWPTR_CLR, 0xffff_ffff);
         if h2c {
             self.set32(reg::H2CQ_CSR, (1 << 16) | (1 << 8));
         }
         // DMA and RX tag reset.
         self.set32(reg::PCI_CTRL, (1 << 20) | (1 << 15));
+        self.pci = Some(p);
+    }
+
+    /// One packet out on a USB dongle: the descriptor (its checksum with
+    /// `agg` packets in the transfer) and the payload, to the endpoint of
+    /// the descriptor's queue.
+    fn usb_send(&self, desc: &[u8], payload: &[u8], agg: u8) -> Result<(), &'static str> {
+        let Io::Usb(u) = &self.io else { return Err("not a USB dongle") };
+        let dsz = self.chip.tx_desc_size();
+        let mut buf = Vec::with_capacity(dsz + payload.len());
+        buf.extend_from_slice(&desc[..dsz]);
+        buf.extend_from_slice(payload);
+        hw::usb_checksum(&mut buf, self.chip.checksum_words(), agg);
+        let q = desc[5] & 0x1f;
+        u.send(hw::usb_out_index(u.n_out, q), &mut buf)
+    }
+
+    /// The reserved-page packet through the beacon queue.
+    fn send_beacon(&mut self, data: &[u8]) -> Result<(), &'static str> {
+        let mut t = hw::TxInfo::frame(data.len() as u16, hw::qsel::BEACON, 1, false, false);
+        t.bmc = data.len() >= 10 && data[4] & 1 != 0;
+        if self.usb() {
+            // A transfer of a multiple of 512 bytes gets one byte more
+            // (send_firmware_pkt).
+            let mut padded = data.to_vec();
+            if (padded.len() + hw::TX_DESC).is_multiple_of(512) {
+                padded.push(0);
+            }
+            t.size = padded.len() as u16;
+            t.offset = self.chip.tx_desc_size() as u8;
+            return self.usb_send(&hw::tx_desc(&t), &padded, 0);
+        }
+        let desc = hw::tx_desc(&t);
+        let p = self.pci.as_mut().ok_or("no DMA rings")?;
+        Self::ring_put(&mut p.bcn, &desc[..hw::TX_DESC], data, true)?;
+        self.set8(reg::BCN_WORK, 1 << 4);
+        Ok(())
     }
 
     // -- Transmit paths ------------------------------------------------------
@@ -513,18 +756,18 @@ impl Dev {
         self.w16(reg::FIFOPAGE_CTRL_2, (page & 0xfff) | (1 << 15));
         let cr1 = self.r8(reg::CR + 1);
         self.w8(reg::CR + 1, cr1 | 1);
+        // The beacon queue download toggle is PCIe only.
+        let pci = !self.usb();
         let txq = self.r8(reg::FWHW_TXQ_CTRL + 2);
-        self.w8(reg::FWHW_TXQ_CTRL + 2, txq & !(1 << 6));
-        let mut t = hw::TxInfo::frame(data.len() as u16, hw::qsel::BEACON, 1, false, false);
-        t.bmc = data.len() >= 10 && data[4] & 1 != 0;
-        let desc = hw::tx_desc(&t);
-        let r = Self::ring_put(&mut self.bcn, &desc[..hw::TX_DESC], data, true);
-        let ok = r.is_ok() && {
-            self.set8(reg::BCN_WORK, 1 << 4);
-            self.poll8(reg::FIFOPAGE_CTRL_2 + 1, 0x80, 0x80, 1000, 10)
-        };
+        if pci {
+            self.w8(reg::FWHW_TXQ_CTRL + 2, txq & !(1 << 6));
+        }
+        let r = self.send_beacon(data);
+        let ok = r.is_ok() && self.poll8(reg::FIFOPAGE_CTRL_2 + 1, 0x80, 0x80, 1000, 10);
         self.w16(reg::FIFOPAGE_CTRL_2, boundary | (1 << 15));
-        self.w8(reg::FWHW_TXQ_CTRL + 2, txq);
+        if pci {
+            self.w8(reg::FWHW_TXQ_CTRL + 2, txq);
+        }
         self.w8(reg::CR + 1, cr1);
         if let Err(e) = r {
             return Err(Fail(e, data.len() as u32));
@@ -543,11 +786,16 @@ impl Dev {
         }
         let p = hw::h2c_packet(sub, payload, self.h2c_seq);
         self.h2c_seq = self.h2c_seq.wrapping_add(1);
-        // Reclaim what the card has read.
-        self.h2c.rp = ((self.r32(reg::H2CQ_IDX) >> 16) & 0xfff) as u16;
         let t = hw::TxInfo { size: hw::H2C_PKT as u16, offset: 0, qsel: hw::qsel::H2C, ..Default::default() };
         let desc = hw::tx_desc(&t);
-        let wp = Self::ring_put(&mut self.h2c, &desc[..hw::TX_DESC], &p, false).map_err(|e| Fail(e, sub as u32))?;
+        if self.usb() {
+            return self.usb_send(&desc, &p, 0).map_err(|e| Fail(e, sub as u32));
+        }
+        // Reclaim what the card has read.
+        let rp = ((self.r32(reg::H2CQ_IDX) >> 16) & 0xfff) as u16;
+        let ring = &mut self.pci.as_mut().ok_or(Fail("no DMA rings", 0))?.h2c;
+        ring.rp = rp;
+        let wp = Self::ring_put(ring, &desc[..hw::TX_DESC], &p, false).map_err(|e| Fail(e, sub as u32))?;
         self.w16(reg::H2CQ_IDX, wp);
         Ok(())
     }
@@ -764,13 +1012,49 @@ impl Dev {
     /// receive driver info (Linux rtw_mac_init).
     pub fn mac_init(&mut self) -> Res<()> {
         // TX DMA queue mapping.
-        self.w16(reg::TXDMA_PQ_MAP, hw::PQ_MAP);
+        self.w16(reg::TXDMA_PQ_MAP, self.pq_map);
         self.w8(reg::CR, 0);
         self.w8(reg::CR, 0xff);
-        if self.chip.wcpu_11n() {
-            return self.mac_init_11n();
+        if !self.chip.wcpu_11n() {
+            self.w32(reg::H2CQ_CSR, 1 << 31);
         }
-        self.w32(reg::H2CQ_CSR, 1 << 31);
+        if self.usb() {
+            // RXDMA_ARBBW_EN.
+            self.set8(reg::TXDMA_PQ_MAP, 1 << 0);
+        }
+        if self.chip.wcpu_11n() {
+            self.mac_init_11n()?;
+        } else {
+            self.mac_init_11ac()?;
+        }
+        self.usb_interface_cfg();
+        Ok(())
+    }
+
+    /// The USB transfer settings (rtw_usb_interface_cfg, the receive
+    /// aggregation of rtw_usb_dynamic_rx_agg off): DMA bursts of the
+    /// bus's packet size, data with a bad descriptor dropped.
+    fn usb_interface_cfg(&self) {
+        let Io::Usb(u) = &self.io else { return };
+        let burst = match u.speed() {
+            SPEED_SUPER => 0,
+            SPEED_HIGH => 1,
+            _ => 2,
+        };
+        self.w8(RXDMA_MODE, (3 << 2) | (1 << 1) | (burst << 4));
+        let v = self.r16(TXDMA_OFFSET_CHK);
+        self.w16(TXDMA_OFFSET_CHK, v | (1 << 9));
+        // The RTL8723D does not like aggregation and is left alone.
+        if !self.chip.wcpu_11n() {
+            self.set8(reg::TXDMA_PQ_MAP, 1 << 2);
+            self.clr8(RXDMA_AGG_PG_TH + 3, 1 << 7);
+            // Size 0, timeout 1: off.
+            self.w16(RXDMA_AGG_PG_TH, 1 << 8);
+        }
+    }
+
+    /// The rest of stage 5 on an 802.11ac chip.
+    fn mac_init_11ac(&mut self) -> Res<()> {
         // Priority queues.
         let f = self.fifo;
         let q = f.queues;
@@ -787,6 +1071,14 @@ impl Dev {
         self.w16(reg::FIFOPAGE_CTRL_2 + 2, b);
         self.w16(reg::BCNQ1_BDNY_V1, b);
         self.w32(reg::RXFF_BNDY, f.rxff_size - 256 - 1);
+        if self.usb() {
+            // Descriptors per USB transfer.
+            let n = self.chip.usb_agg_desc();
+            let v = self.r8(reg::AUTO_LLT_V1);
+            self.w8(reg::AUTO_LLT_V1, (v & 0x0f) | (n << 4));
+            self.w8(reg::AUTO_LLT_V1 + 3, n);
+            self.set8(TXDMA_OFFSET_CHK + 1, 1 << 1);
+        }
         self.set8(reg::AUTO_LLT_V1, 1);
         if !self.poll8(reg::AUTO_LLT_V1, 1, 0, 1000, 10) {
             return Err(Fail("LLT init timed out", 0));
@@ -954,7 +1246,7 @@ impl Dev {
         self.w8(reg::WLRF1 + 3, 7);
         self.udelay(10);
         self.clr32(0x0808, (1 << 28) | (1 << 29));
-        let c = hw::Cond::new(self.cut, self.efuse.pkg, self.efuse.rfe);
+        let c = hw::Cond::new(self.cut, self.efuse.pkg, self.efuse.rfe).bus(self.usb());
         let ops = hw::tables(self.chip, c);
         self.run_ops(&ops);
         let xtal = (self.efuse.xtal & 0x3f) as u32;
@@ -1148,7 +1440,19 @@ impl Dev {
         let mut t = hw::TxInfo::frame(frame.len() as u16, q, self.channel, group, data);
         t.offset = dsz as u8;
         let desc = hw::tx_desc(&t);
-        let ring = if data { &mut self.be } else { &mut self.mgmt };
+        if self.usb() {
+            self.usb_send(&desc, frame, 1)?;
+            self.tx_done += 1;
+            return Ok(());
+        }
+        let ring = {
+            let p = self.pci.as_mut().ok_or("no DMA rings")?;
+            if data {
+                &mut p.be
+            } else {
+                &mut p.mgmt
+            }
+        };
         let wp = Self::ring_put(ring, &desc[..dsz], frame, false)?;
         let idx = ring.idx;
         self.w16(idx, wp);
@@ -1157,55 +1461,91 @@ impl Dev {
 
     /// Takes back the slots the card has sent.
     pub fn reclaim(&mut self) {
-        for i in 0..2 {
-            let r = if i == 0 { &mut self.mgmt } else { &mut self.be };
-            let hw_rp = ((self.bar.read32(r.idx as usize) >> 16) & 0xfff) as u16;
+        let Some(mut p) = self.pci.take() else { return };
+        for r in [&mut p.mgmt, &mut p.be] {
+            let hw_rp = ((self.r32(r.idx) >> 16) & 0xfff) as u16;
             if hw_rp < r.len && hw_rp != r.rp {
                 let n = (hw_rp + r.len - r.rp) % r.len;
                 self.tx_done += n as u32;
                 r.rp = hw_rp;
             }
         }
+        self.pci = Some(p);
     }
 
-    /// The frames the card has received since the last call.
+    /// The signal of a frame from its PHY status.
+    fn rssi(&self, ps: &[u8]) -> i8 {
+        match self.chip {
+            Chip::Rtl8821c => hw::rx_rssi(ps, self.efuse.rfe),
+            Chip::Rtl8822b => hw::rx_rssi_8822b(ps, self.paths),
+            Chip::Rtl8822c => hw::rx_rssi_8822c(ps, self.paths, self.cck_bnd),
+            Chip::Rtl8723d => hw::rx_rssi_8723d(ps),
+        }
+    }
+
+    /// The 802.11 frame of a received packet `b` that `rx` describes,
+    /// unless it is a firmware report or damaged.
+    fn frame(&mut self, b: &[u8], rx: &Rx) -> Option<Frame> {
+        if rx.c2h {
+            return None;
+        }
+        if rx.crc_err || rx.icv_err || rx.len < 4 + 10 || rx.start + rx.len > b.len() {
+            self.rx_bad += 1;
+            return None;
+        }
+        let rssi = rx.phy.map(|p| self.rssi(&b[p..(p + 32).min(b.len())])).unwrap_or(-100);
+        // The card leaves the FCS on.
+        Some(Frame { data: b[rx.start..rx.start + rx.len - 4].to_vec(), rssi })
+    }
+
+    /// The frames the card has received since the last call (PCIe).
     pub fn poll_rx(&mut self) -> Vec<Frame> {
         let mut out = Vec::new();
+        let Some(mut p) = self.pci.take() else { return out };
         let hw_wp = ((self.r32(reg::RXQ_IDX) >> 16) & 0xfff) as usize;
-        if hw_wp >= RX_SLOTS {
-            return out;
-        }
-        let mut rp = self.rx.rp as usize;
-        while rp != hw_wp {
-            let b = self.rx.bufs[rp].as_slice();
-            if let Some(Rx { len, start, crc_err, icv_err, c2h, phy, .. }) = hw::rx_desc(b) {
-                if !c2h && !crc_err && !icv_err && len >= 4 + 10 && start + len <= b.len() {
-                    let rssi = phy
-                        .map(|p| {
-                            let ps = &b[p..(p + 32).min(b.len())];
-                            match self.chip {
-                                Chip::Rtl8821c => hw::rx_rssi(ps, self.efuse.rfe),
-                                Chip::Rtl8822b => hw::rx_rssi_8822b(ps, self.paths),
-                                Chip::Rtl8822c => hw::rx_rssi_8822c(ps, self.paths, self.cck_bnd),
-                                Chip::Rtl8723d => hw::rx_rssi_8723d(ps),
-                            }
-                        })
-                        .unwrap_or(-100);
-                    // The card leaves the FCS on.
-                    out.push(Frame { data: b[start..start + len - 4].to_vec(), rssi });
-                } else if !c2h {
-                    self.rx_bad += 1;
+        if hw_wp < RX_SLOTS {
+            let mut rp = p.rx.rp as usize;
+            while rp != hw_wp {
+                let b = p.rx.bufs[rp].as_slice();
+                if let Some(rx) = hw::rx_desc(b) {
+                    if let Some(f) = self.frame(b, &rx) {
+                        out.push(f);
+                    }
                 }
+                rx_refill(&p.rx, rp);
+                rp = (rp + 1) % RX_SLOTS;
             }
-            self.rx_refill(rp);
-            rp = (rp + 1) % RX_SLOTS;
+            p.rx.rp = rp as u16;
+            self.w16(reg::RXQ_IDX, rp as u16);
         }
-        self.rx.rp = rp as u16;
-        self.w16(reg::RXQ_IDX, rp as u16);
+        self.pci = Some(p);
+        out
+    }
+
+    /// The frames in one USB receive transfer: packets one after the
+    /// other, each on an 8-byte boundary (rtw_usb_rx_handler).
+    pub fn parse_usb(&mut self, buf: &[u8]) -> Vec<Frame> {
+        let mut out = Vec::new();
+        let mut at = 0;
+        while at + hw::RX_DESC <= buf.len() {
+            let b = &buf[at..];
+            let Some(rx) = hw::rx_desc(b) else { break };
+            if rx.start + rx.len > b.len() {
+                self.rx_bad += 1;
+                break;
+            }
+            if let Some(f) = self.frame(b, &rx) {
+                out.push(f);
+            }
+            at += hw::usb_rx_next(&rx);
+        }
         out
     }
 
     pub fn irq_enable(&self) {
+        if self.usb() {
+            return;
+        }
         self.w32(reg::HIMR0, hw::irq::HIMR0);
         self.w32(reg::HIMR1, hw::irq::HIMR1);
         // No third interrupt register on an 802.11n chip.
@@ -1215,6 +1555,9 @@ impl Dev {
     }
 
     pub fn irq_ack(&self) {
+        if self.usb() {
+            return;
+        }
         let n = if self.chip.wcpu_11n() { 2 } else { 3 };
         for a in [reg::HISR0, reg::HISR1, reg::HISR3].into_iter().take(n) {
             let v = self.r32(a);
