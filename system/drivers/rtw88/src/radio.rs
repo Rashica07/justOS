@@ -14,7 +14,8 @@ use core::sync::atomic::{AtomicU32, AtomicU8, Ordering};
 use justdrv::{Event, Mmio, Mutex, Status, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, OK};
 use rtw88_hw::reg;
 
-/// 2.4 GHz 1-13 and the 5 GHz channels without radar detection rules.
+/// 2.4 GHz 1-13 and the 5 GHz channels without radar detection rules;
+/// the RTL8723D has only the first 13.
 static CHANNELS: [u8; 22] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 36, 40, 44, 48, 149, 153, 157, 161, 165];
 
 pub(crate) struct State {
@@ -32,6 +33,10 @@ pub(crate) struct Radio {
     mac: [u8; 6],
     radio: AtomicU32,
     channel: AtomicU8,
+    /// The channels of this chip.
+    channels: &'static [u8],
+    /// HIMR3 exists (not on an 802.11n chip).
+    himr3: bool,
 }
 
 impl Radio {
@@ -75,7 +80,7 @@ impl Radio {
     }
 
     fn tune(&self, ch: u8) -> Status {
-        if !CHANNELS.contains(&ch) {
+        if !self.channels.contains(&ch) {
             return E_INVAL;
         }
         if self.channel.load(Ordering::Relaxed) == ch {
@@ -130,7 +135,8 @@ unsafe extern "C" fn c_set_link(ctx: *mut c_void, link: *const WifiLink) -> Stat
 unsafe extern "C" fn c_irq(ctx: *mut c_void) {
     // SAFETY: ctx is the leaked Radio.
     let r = unsafe { &*(ctx as *const Radio) };
-    for a in [reg::HIMR0, reg::HIMR1, reg::HIMR3] {
+    let n = if r.himr3 { 3 } else { 2 };
+    for a in [reg::HIMR0, reg::HIMR1, reg::HIMR3].into_iter().take(n) {
         r.bar.write32(a as usize, 0);
     }
     r.wake.signal();
@@ -168,6 +174,8 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, d: Dev, mac: [u8; 6]) -> Status {
     justdrv::info!("stage 7: channel {}, address {}, every frame received", d.channel, crate::mac_text(&mac));
     let bar = d.bar;
     let channel = d.channel;
+    let eleven_n = d.chip.wcpu_11n();
+    let channels: &'static [u8] = if eleven_n { &CHANNELS[..13] } else { &CHANNELS[..] };
     let st = State { d, rx_frames: 0, tx_frames: 0, rssi: -100 };
     let r: &'static Radio = Box::leak(Box::new(Radio {
         state: Mutex::new(st),
@@ -176,6 +184,8 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, d: Dev, mac: [u8; 6]) -> Status {
         mac,
         radio: AtomicU32::new(u32::MAX),
         channel: AtomicU8::new(channel),
+        channels,
+        himr3: !eleven_n,
     }));
     let ctx = r as *const Radio as *mut c_void;
     let attached = justdrv::irq_attach_any(dev, c_irq, ctx);
@@ -189,8 +199,8 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, d: Dev, mac: [u8; 6]) -> Status {
         ctx,
         mac: r.mac,
         _pad: [0; 2],
-        channels: CHANNELS.as_ptr(),
-        channel_count: CHANNELS.len() as u32,
+        channels: r.channels.as_ptr(),
+        channel_count: r.channels.len() as u32,
         _pad2: 0,
         send: c_send,
         set_channel: c_set_channel,
@@ -202,6 +212,6 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, d: Dev, mac: [u8; 6]) -> Status {
         return n;
     }
     r.radio.store(n as u32, Ordering::Relaxed);
-    justdrv::info!("stage 9: Wi-Fi radio {n} registered, MAC {}, {} channels", crate::mac_text(&mac), CHANNELS.len());
+    justdrv::info!("stage 9: Wi-Fi radio {n} registered, MAC {}, {} channels", crate::mac_text(&mac), r.channels.len());
     n
 }

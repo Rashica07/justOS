@@ -1,5 +1,5 @@
-//! Realtek 802.11ac PCIe Wi-Fi driver (RTL8821CE, RTL8822BE,
-//! RTL8822CE), not yet tried on a card.
+//! Realtek 802.11ac/n PCIe Wi-Fi driver (RTL8821CE, RTL8822BE,
+//! RTL8822CE, RTL8723DE), not yet tried on a card.
 //!
 //! What it does, each stage logged so that a run on the real card tells
 //! how far it got:
@@ -8,22 +8,26 @@
 //!   2. powers the card on (the chip's power sequence) and reads its eFuse:
 //!      MAC address, RF type, calibration, transmit power;
 //!   3. takes the firmware file from `system/firmware/rtw88` apart;
-//!   4. loads the firmware through the reserved pages and the card's DMA,
-//!      waits for it to run;
+//!   4. loads the firmware through the reserved pages and the card's DMA
+//!      (RTL8723DE: page by page through a register window), waits for it
+//!      to run;
 //!   5. the MAC: queues, buffer pages, H2C queue, timings, receive filter;
 //!   6. the baseband and radio tables, the firmware told about the chip,
 //!      the I/Q calibration (RTL8822CE: also the DAC calibration and the
-//!      eFuse trims, on both radio paths);
+//!      eFuse trims, on both radio paths; RTL8723DE: the radio's LC
+//!      calibration, the calibration done by the driver, the antenna given
+//!      to Wi-Fi);
 //!   7. channel 1, our address;
 //!   8. the receive worker and the interrupt;
 //!   9. the radio registered with the kernel (`wifi_register`), whose
 //!      station does the rest.
 //!
 //! Left out: 40/80 MHz, rate control (fixed legacy rates), hardware
-//! encryption (CCMP is done in software), Bluetooth coexistence, power
+//! encryption (CCMP is done in software), Bluetooth coexistence (the
+//! RTL8723DE keeps the shared antenna for Wi-Fi), power
 //! tracking, the regulatory power limit tables, power saving, the RTL8822C
-//! DPK; the RTL8822BE and RTL8822CE send one stream on path A and
-//! receive on both.
+//! DPK, 5 GHz on the RTL8723DE (it has none); the RTL8822BE and RTL8822CE
+//! send one stream on path A and receive on both.
 //!
 //! The registers, tables and sequences come from the Linux rtw88 driver,
 //! Copyright(c) 2018-2019 Realtek Corporation, dual GPL-2.0/BSD-3-Clause
@@ -40,6 +44,7 @@ use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, E_NOMEM, RES_MEMORY}
 use rtw88_hw::{self as lib, Chip};
 
 mod hw;
+mod r8723d;
 mod r8822b;
 mod r8822c;
 mod radio;
@@ -117,7 +122,8 @@ fn probe(dev: &DeviceInfo) -> Status {
         justdrv::warn!("stage 3 failed: {name} is not in system/firmware");
         return E_NODEV;
     };
-    let info = match lib::fw_parse(&fw) {
+    let parsed = if chip.wcpu_11n() { lib::fw_parse_11n(&fw) } else { lib::fw_parse(&fw) };
+    let info = match parsed {
         Ok(i) => i,
         Err(e) => return failed(3, Fail(e, fw.len() as u32)),
     };
@@ -140,13 +146,16 @@ fn probe(dev: &DeviceInfo) -> Status {
     // 6. Baseband, radio, the firmware told, calibration.
     let ops = d.phy_set_param();
     let mut told = true;
-    for (what, sub, p) in [
-        ("general info", lib::H2C_GENERAL_INFO, &lib::general_info(&d.fifo)[..]),
-        ("PHY info", lib::H2C_PHYDM_INFO, &lib::phydm_info(e.rfe, d.cut, d.paths)[..]),
-    ] {
-        if let Err(f) = d.h2c_packet(sub, p) {
-            justdrv::warn!("{what}: {} ({:#x})", f.0, f.1);
-            told = false;
+    // An 802.11n firmware is told nothing here (Linux skips both packets).
+    if !chip.wcpu_11n() {
+        for (what, sub, p) in [
+            ("general info", lib::H2C_GENERAL_INFO, &lib::general_info(&d.fifo)[..]),
+            ("PHY info", lib::H2C_PHYDM_INFO, &lib::phydm_info(e.rfe, d.cut, d.paths)[..]),
+        ] {
+            if let Err(f) = d.h2c_packet(sub, p) {
+                justdrv::warn!("{what}: {} ({:#x})", f.0, f.1);
+                told = false;
+            }
         }
     }
     d.set_channel(1);

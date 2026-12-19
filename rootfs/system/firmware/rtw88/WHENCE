@@ -1,5 +1,5 @@
-Firmware for Realtek 802.11ac PCIe cards (RTL8821CE, RTL8822BE,
-RTL8822CE), loaded by the
+Firmware for Realtek PCIe cards (RTL8821CE, RTL8822BE, RTL8822CE,
+802.11ac; RTL8723DE, 802.11n), loaded by the
 rtw88 driver (system/drivers/rtw88).
 
 Source: linux-firmware, https://gitlab.com/kernel-firmware/linux-firmware
@@ -14,3 +14,6 @@ File: rtw88/rtw8822c_fw.bin
 
 File: rtw88/rtw8822b_fw.bin
   sha256 a72da690597bfa99d8eb6fc2ab090d18d8ad92ac2befd35db1c9e3662d8d8418
+
+File: rtw88/rtw8723d_fw.bin (version 48, added 2026-12-19)
+  sha256 9c64e079815a333a3f7b731be7cc0be65206ebc883891659dc8ff5ed36a5e2f5
