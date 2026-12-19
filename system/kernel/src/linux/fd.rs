@@ -1534,6 +1534,16 @@ pub fn sys_renameat(olddir: i32, old: u64, newdir: i32, new: u64) -> i64 {
         (Ok((a, _)), Ok((b, _))) => (a, b),
         (Err(e), _) | (_, Err(e)) => return e,
     };
+    // The same file under the same name, or a link to it: nothing to do
+    // (POSIX). Under another case of its name ("a.txt" → "A.txt", the
+    // volumes do not tell them apart): renamed in place, never removed
+    // first as a file it replaces.
+    let same = from.volume.eq_ignore_ascii_case(&to.volume)
+        && (from.inner.eq_ignore_ascii_case(&to.inner)
+            || matches!((fs::lstat(&from), fs::lstat(&to)), (Ok(a), Ok(b)) if a.node != 0 && a.node == b.node));
+    if same && (from.inner == to.inner || !from.inner.eq_ignore_ascii_case(&to.inner)) {
+        return if fs::lstat(&from).is_ok() { 0 } else { -err::ENOENT };
+    }
     // Mappings of either (or, for a folder, of the files in it) keep what
     // they map.
     super::mm::forget_file(&from);
@@ -1542,7 +1552,7 @@ pub fn sys_renameat(olddir: i32, old: u64, newdir: i32, new: u64) -> i64 {
     super::mm::file_gone(&to);
     // Open descriptions of it (or of the folder's files) follow it.
     let open = super::open_under(&from);
-    if fs::exists(&to) && !fs::is_dir(&to) {
+    if !same && fs::exists(&to) && !fs::is_dir(&to) {
         // The file replaced stays as it is for those that have it open.
         super::keep_open(&to);
         let _ = fs::remove(&to);
