@@ -520,7 +520,6 @@ pub fn asset_platform(name: &str) -> Option<Platform> {
         ".sbom",
         ".txt",
         ".json",
-        ".tar.xz",
         ".tar.bz2",
         ".7z",
         ".appimage",
@@ -542,6 +541,16 @@ pub fn asset_platform(name: &str) -> Option<Platform> {
         return Some(Platform::Linux);
     }
     None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn accepts_linux_x86_64_tar_xz_assets() {
+        assert_eq!(asset_platform("tool-x86_64-linux.tar.xz"), Some(Platform::Linux));
+    }
 }
 
 /// The latest release of `repo`: its tag and the files justOS could use,
