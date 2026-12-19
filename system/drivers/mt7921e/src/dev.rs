@@ -1,8 +1,10 @@
-//! The card itself: its registers (through the map of `mt76_fw::locate`),
-//! the DMA rings, the messages to its MCU and the firmware download.
+//! The card itself: its registers (through the map of `mt76_fw::locate`,
+//! or `locate_7925`), the DMA rings, the messages to its MCU and the
+//! firmware download.
 //!
 //! The sequences follow the Linux mt76 driver (mt7921/pci.c, pci_mcu.c,
-//! mt792x_dma.c, mt792x_core.c, mt76_connac2 firmware loader, dma.c),
+//! mt7925/pci.c, pci_mac.c, mt792x_dma.c, mt792x_core.c, mt76_connac2
+//! firmware loader, dma.c),
 //! Copyright (C) 2016-2024 MediaTek Inc. and others, ISC licence; written
 //! again in Rust, no code copied.
 
@@ -19,28 +21,45 @@ pub type Res<T> = Result<T, Fail>;
 /// BAR 0 and the L1 window.
 pub struct Regs {
     pub bar: Mmio,
+    /// How much of the BAR is mapped.
+    size: usize,
+    /// The MT7925's map and window.
+    pub c3: bool,
     window: u16,
 }
 
 impl Regs {
-    pub fn new(bar: Mmio) -> Regs {
-        Regs { bar, window: 0xffff }
+    pub fn new(bar: Mmio, size: usize, c3: bool) -> Regs {
+        Regs { bar, size, c3, window: 0xffff }
+    }
+
+    /// Where `addr` is in the mapped BAR, or `None`.
+    pub fn offset(&self, addr: u32) -> Option<usize> {
+        match fw::locate_for(self.c3, addr)? {
+            Where::Bar(o) if (o as usize) + 4 <= self.size => Some(o as usize),
+            _ => None,
+        }
     }
 
     fn at(&mut self, addr: u32) -> Option<usize> {
-        match fw::locate(addr)? {
-            Where::Bar(o) => Some(o as usize),
+        let o = match fw::locate_for(self.c3, addr)? {
+            Where::Bar(o) => o as usize,
             Where::Window(base, off) => {
+                let (remap, win) = if self.c3 { (fw::L1_REMAP_7925, fw::L1_WINDOW_7925) } else { (fw::L1_REMAP, fw::L1_WINDOW) };
                 if self.window != base {
-                    let v = self.bar.read32(fw::L1_REMAP as usize);
-                    self.bar.write32(fw::L1_REMAP as usize, (v & !0xffff) | base as u32);
+                    let v = self.bar.read32(remap as usize);
+                    // The MT7921 takes the base in bits 15:0, the MT7925 in
+                    // bits 31:16.
+                    let nv = if self.c3 { (v & 0xffff) | (base as u32) << 16 } else { (v & !0xffff) | base as u32 };
+                    self.bar.write32(remap as usize, nv);
                     // Read back so that the write lands before the access.
-                    let _ = self.bar.read32(fw::L1_REMAP as usize);
+                    let _ = self.bar.read32(remap as usize);
                     self.window = base;
                 }
-                Some((fw::L1_WINDOW + off as u32) as usize)
+                (win + off as u32) as usize
             }
-        }
+        };
+        (o + 4 <= self.size).then_some(o)
     }
 
     pub fn rr(&mut self, addr: u32) -> u32 {
@@ -203,11 +222,14 @@ pub struct Dev {
     tx_wm: Ring,
     tx_fwdl: Ring,
     rx_event: Ring,
-    rx_wa: Ring,
+    /// The MT7921's ring for the second MCU's events (the MT7925 has none).
+    rx_wa: Option<Ring>,
     rx_data: Ring,
     seq: u8,
     /// Frames (and reports) that came while waiting for a response.
     pub pending: Vec<Vec<u8>>,
+    /// Channel grants (MT7925) that came on their own.
+    pub grants: Vec<Vec<u8>>,
     /// When each data slot was sent and whether the card still holds it.
     busy: [u64; DATA_RING],
     pub unsolicited: u32,
@@ -215,31 +237,22 @@ pub struct Dev {
 
 impl Dev {
     /// Up to the rings running: ownership of the card, its id, a reset of
-    /// the Wi-Fi subsystem, the rings, DMA on.
-    pub fn new(bar: Mmio) -> Res<Dev> {
-        let mut r = Regs::new(bar);
+    /// the Wi-Fi subsystem, the rings, DMA on. `size` is how much of the
+    /// BAR is mapped, `c3` whether the PCI id is an MT7925's.
+    pub fn new(bar: Mmio, size: usize, c3: bool) -> Res<Dev> {
+        let mut r = Regs::new(bar, size, c3);
         // Hand the card to the firmware, then take it back (that wakes it).
-        for _ in 0..10 {
-            r.wr(reg::CONN_ON_LPCTL, 1);
-            if r.poll(reg::CONN_ON_LPCTL, 4, 4, 50) {
-                break;
-            }
-        }
-        let mut own = false;
-        for _ in 0..10 {
-            r.wr(reg::CONN_ON_LPCTL, 2);
-            if r.poll(reg::CONN_ON_LPCTL, 4, 0, 50) {
-                own = true;
-                break;
-            }
-        }
-        if !own {
-            return Err(Fail("driver own (CONN_ON_LPCTL)", r.rr(reg::CONN_ON_LPCTL)));
-        }
+        lpctl_own(&mut r)?;
         let id = r.rr(reg::HW_CHIPID);
         let bound = r.rr(reg::HW_BOUND);
         let chip = fw::Chip::from_id(id, bound).ok_or(Fail("unknown chip id", id))?;
+        if chip.c3() != c3 {
+            return Err(Fail("the chip id does not go with the PCI id", id));
+        }
         let rev = ((id & 0xffff) << 16) | (r.rr(reg::HW_REV) & 0xff);
+        if c3 {
+            r.set(reg::HW_EMI_CTL, 1 << 1);
+        }
 
         // Reset of the Wi-Fi subsystem.
         let rst = chip.wfsys_reset();
@@ -249,33 +262,43 @@ impl Dev {
         if !r.poll(rst, 1 << 4, 1 << 4, 500) {
             return Err(Fail("Wi-Fi subsystem reset", r.rr(rst)));
         }
-        r.wr(reg::HOST_INT_ENA, 0);
+        r.wr(int_ena(c3), 0);
         r.wr(reg::PCIE_MAC_INT_ENABLE, 0xff);
 
+        // The command ring is 17 on the MT7921, 15 on the MT7925.
+        let wm = if c3 { 15 } else { 17 };
         let mut d = Dev {
             chip,
             rev,
             tx_data: Ring::new(reg::TX_RING_BASE, DATA_RING, DATA_SLOT)?,
-            tx_wm: Ring::new(reg::TX_RING_BASE + 17 * 16, 32, 2048)?,
+            tx_wm: Ring::new(reg::TX_RING_BASE + wm * 16, 32, 2048)?,
             tx_fwdl: Ring::new(reg::TX_RING_BASE + 16 * 16, 16, 4096)?,
             rx_event: Ring::new(reg::RX_EVENT_RING, 8, 2048)?,
-            rx_wa: Ring::new(reg::RX_WA_RING, 128, 2048)?,
+            rx_wa: if c3 { None } else { Some(Ring::new(reg::RX_WA_RING, 128, 2048)?) },
             rx_data: Ring::new(reg::RX_DATA_RING, 256, 2048)?,
             r,
             seq: 0,
             pending: Vec::new(),
+            grants: Vec::new(),
             busy: [0; DATA_RING],
             unsolicited: 0,
         };
         d.dma_disable()?;
-        for ring in [&mut d.tx_data, &mut d.tx_wm, &mut d.tx_fwdl, &mut d.rx_event, &mut d.rx_wa, &mut d.rx_data] {
+        for ring in [Some(&mut d.tx_data), Some(&mut d.tx_wm), Some(&mut d.tx_fwdl), Some(&mut d.rx_event), d.rx_wa.as_mut(), Some(&mut d.rx_data)]
+            .into_iter()
+            .flatten()
+        {
             ring.reset(&mut d.r);
         }
-        for ring in [&mut d.rx_event, &mut d.rx_wa, &mut d.rx_data] {
+        for ring in [Some(&mut d.rx_event), d.rx_wa.as_mut(), Some(&mut d.rx_data)].into_iter().flatten() {
             ring.fill(&mut d.r);
         }
         d.dma_enable();
         Ok(d)
+    }
+
+    pub fn c3(&self) -> bool {
+        self.r.c3
     }
 
     fn dma_disable(&mut self) -> Res<()> {
@@ -301,19 +324,34 @@ impl Dev {
     }
 
     fn dma_enable(&mut self) {
+        let c3 = self.r.c3;
         let r = &mut self.r;
         // Where each ring's descriptors are prefetched to (base << 16 | depth).
-        let rx = [0x000u32, 0x040, 0x080, 0x0c0, 0x100];
-        for (i, b) in rx.iter().enumerate() {
-            r.wr(reg::RX_PREFETCH + 4 * i as u32, (b << 16) | 4);
+        if c3 {
+            for (i, b) in [0x000u32, 0x040, 0x080, 0x0c0].iter().enumerate() {
+                r.wr(reg::RX_PREFETCH + 4 * i as u32, (b << 16) | 4);
+            }
+            for (i, b) in [0x100u32, 0x200, 0x300, 0x400].iter().enumerate() {
+                r.wr(reg::TX_PREFETCH + 4 * i as u32, (b << 16) | 0x10);
+            }
+            r.wr(reg::TX_PREFETCH + 0x3c, (0x500 << 16) | 4);
+            r.wr(reg::TX_PREFETCH + 0x40, (0x540 << 16) | 4);
+        } else {
+            let rx = [0x000u32, 0x040, 0x080, 0x0c0, 0x100];
+            for (i, b) in rx.iter().enumerate() {
+                r.wr(reg::RX_PREFETCH + 4 * i as u32, (b << 16) | 4);
+            }
+            let tx = [0x140u32, 0x180, 0x1c0, 0x200, 0x240, 0x280, 0x2c0];
+            for (i, b) in tx.iter().enumerate() {
+                r.wr(reg::TX_PREFETCH + 4 * i as u32, (b << 16) | 4);
+            }
+            r.wr(reg::TX_PREFETCH + 0x40, (0x340 << 16) | 4);
+            r.wr(reg::TX_PREFETCH + 0x44, (0x380 << 16) | 4);
         }
-        let tx = [0x140u32, 0x180, 0x1c0, 0x200, 0x240, 0x280, 0x2c0];
-        for (i, b) in tx.iter().enumerate() {
-            r.wr(reg::TX_PREFETCH + 4 * i as u32, (b << 16) | 4);
-        }
-        r.wr(reg::TX_PREFETCH + 0x40, (0x340 << 16) | 4);
-        r.wr(reg::TX_PREFETCH + 0x44, (0x380 << 16) | 4);
         r.wr(reg::RST_DTX_PTR, !0);
+        if c3 {
+            r.wr(reg::RST_DRX_PTR, !0);
+        }
         r.wr(reg::PRI_DLY_INT_CFG0, 0);
         r.set(
             reg::GLO_CFG,
@@ -328,12 +366,18 @@ impl Dev {
                 | reg::OMIT_RX_INFO_PFET2,
         );
         r.set(reg::GLO_CFG, reg::TX_DMA_EN | reg::RX_DMA_EN);
+        if c3 {
+            r.rmw(reg::UWFDMA0_GLO_CFG_EXT1, 1 << 28, 1 << 28);
+            r.set(reg::INT_RX_PRI, 0x0f00);
+            r.set(reg::INT_TX_PRI, 0x7f00);
+        }
         r.set(reg::WFDMA_DUMMY_CR, 1 << 1);
         r.set(reg::MCU2HOST_SW_INT_ENA, 1);
     }
 
     pub fn irq_enable(&mut self) {
-        self.r.wr(reg::HOST_INT_ENA, reg::INT_ALL);
+        let all = if self.r.c3 { reg::INT_ALL_7925 } else { reg::INT_ALL };
+        self.r.wr(int_ena(self.r.c3), all);
     }
 
     /// Reads and clears the interrupt causes.
@@ -357,11 +401,26 @@ impl Dev {
         self.seq
     }
 
+    /// An event nobody waits for: a channel grant is kept, the rest
+    /// counted.
+    pub fn stray_event(&mut self, e: Vec<u8>) {
+        let c3 = self.r.c3;
+        match fw::event(&e, c3) {
+            Some(h) if c3 && h.eid == fw::c3::EVENT_ROC => {
+                if self.grants.len() >= 8 {
+                    self.grants.remove(0);
+                }
+                self.grants.push(e);
+            }
+            _ => self.unsolicited += 1,
+        }
+    }
+
     /// Everything the receive rings hold, events apart from the rest.
     pub fn poll_rx(&mut self) -> (Vec<Vec<u8>>, Vec<Vec<u8>>) {
         let mut events = Vec::new();
         let mut other = Vec::new();
-        for ring in [&mut self.rx_event, &mut self.rx_wa, &mut self.rx_data] {
+        for ring in [Some(&mut self.rx_event), self.rx_wa.as_mut(), Some(&mut self.rx_data)].into_iter().flatten() {
             let mut n = 0;
             while let Some(p) = ring.take(&mut self.r) {
                 if !p.is_empty() {
@@ -384,7 +443,8 @@ impl Dev {
     /// if `wait`, returns the event that answers it.
     pub fn mcu(&mut self, c: Cmd, payload: &[u8], wait: bool) -> Res<Vec<u8>> {
         let seq = self.next_seq();
-        let msg = fw::mcu_message(c, seq, payload);
+        let c3 = self.r.c3;
+        let msg = fw::mcu_message(c, seq, payload, c3);
         let ring = if c == fw::cmd::FW_SCATTER { &mut self.tx_fwdl } else { &mut self.tx_wm };
         if msg.len() > ring.slot {
             return Err(Fail("command too long", msg.len() as u32));
@@ -406,15 +466,18 @@ impl Dev {
             self.pending.extend(other);
             let mut answer = None;
             for e in events {
-                let Some(h) = fw::event(&e) else { continue };
-                if answer.is_none() && h.seq == seq {
-                    match fw::response_status(c, &e) {
-                        None => {}
+                let Some(h) = fw::event(&e, c3) else { continue };
+                // On the MT7925 an event the firmware sends on its own says
+                // so; its sequence number means nothing.
+                let own = c3 && h.option & (1 << 2) != 0;
+                if answer.is_none() && h.seq == seq && !own {
+                    match fw::response_status(c, &e, c3) {
+                        None => self.stray_event(e),
                         Some(Ok(())) => answer = Some(Ok(e)),
                         Some(Err(s)) => answer = Some(Err(Fail("the firmware refused a command", s))),
                     }
                 } else {
-                    self.unsolicited += 1;
+                    self.stray_event(e);
                 }
             }
             if let Some(a) = answer {
@@ -446,7 +509,8 @@ impl Dev {
     pub fn load_firmware(&mut self, patch: &[u8], ram: &[u8]) -> Res<alloc::string::String> {
         let p = fw::parse_patch(patch).map_err(|e| Fail(e, 0))?;
         let sem = self.mcu(fw::cmd::PATCH_SEM_CONTROL, &fw::SEM_GET.to_le_bytes(), true)?;
-        match fw::sem_status(&sem) {
+        let c3 = self.r.c3;
+        match fw::sem_status(&sem, c3) {
             fw::SEM_ALREADY => justdrv::info!("stage 4: the ROM patch is already in"),
             fw::SEM_TAKEN => {
                 for s in &p.sections {
@@ -458,8 +522,8 @@ impl Dev {
             s => return Err(Fail("patch semaphore", s as u32)),
         }
         let rel = self.mcu(fw::cmd::PATCH_SEM_CONTROL, &fw::SEM_RELEASE.to_le_bytes(), true)?;
-        if fw::sem_status(&rel) != fw::SEM_RELEASED {
-            return Err(Fail("patch semaphore release", fw::sem_status(&rel) as u32));
+        if fw::sem_status(&rel, c3) != fw::SEM_RELEASED {
+            return Err(Fail("patch semaphore release", fw::sem_status(&rel, c3) as u32));
         }
 
         let f = fw::parse_ram(ram).map_err(|e| Fail(e, 0))?;
@@ -481,6 +545,9 @@ impl Dev {
     /// and mt792x_mac_init_band), without receive header translation:
     /// frames come up as 802.11.
     pub fn mac_init(&mut self) {
+        if self.r.c3 {
+            return self.mac_init_7925();
+        }
         let r = &mut self.r;
         r.rmw(reg::MDP_DCR1, 0x1fff << 3, 1536 << 3);
         r.set(reg::MDP_DCR0, 1 << 15);
@@ -496,8 +563,37 @@ impl Dev {
         }
     }
 
-    /// Driver ownership through the host power register, and no L0s.
+    /// The MT7925's (Linux mt7925_mac_init and mt792x_mac_init_band): the
+    /// receive length, the station table counters cleared, the two bands,
+    /// the fixed rate table the transmit descriptors point into.
+    fn mac_init_7925(&mut self) {
+        let r = &mut self.r;
+        r.rmw(reg::MDP_DCR1_7925, 0x1fff << 3, 1536 << 3);
+        r.set(reg::MDP_DCR0_7925, 1 << 15);
+        for i in 0..20u32 {
+            r.rmw(reg::WTBL_UPDATE_7925, 0xfff | (1 << 14), i | (1 << 14));
+            r.poll(reg::WTBL_UPDATE_7925, 1 << 31, 0, 50);
+        }
+        for band in [0u32, 0x10000] {
+            r.rmw(reg::DMA_DCR0 + band, 0x1fff << 3, 1536 << 3);
+            r.clear(reg::DMA_DCR0 + band, 1 << 23);
+            r.rmw(reg::WTBLOFF_RSCR + band, (3 << 30) | (3 << 24), 3 << 24);
+        }
+        for (idx, rate) in fw::c3::fixed_rates() {
+            r.wr(reg::WTBL_ITDR0, rate as u32);
+            r.wr(reg::WTBL_ITDR1, 1 << 6);
+            r.wr(reg::WTBL_ITCR, (1 << 31) | (1 << 16) | idx as u32);
+        }
+    }
+
+    /// Driver ownership through the host power register, and no L0s. The
+    /// MT7925 takes it through CONN_ON_LPCTL again.
     pub fn driver_own(&mut self) -> Res<()> {
+        if self.r.c3 {
+            lpctl_own(&mut self.r)?;
+            self.r.set(reg::PCIE_MAC_PM, 1 << 8);
+            return Ok(());
+        }
         self.r.wr(reg::TOP_LPCR_HOST_BAND0, 1 << 1);
         if !self.r.poll(reg::TOP_LPCR_HOST_BAND0, 1, 0, 500) {
             return Err(Fail("driver own (LPCR)", self.r.rr(reg::TOP_LPCR_HOST_BAND0)));
@@ -520,8 +616,9 @@ impl Dev {
         n
     }
 
-    /// Queues a frame for sending.
-    pub fn tx(&mut self, frame: &[u8], wcid: u16, rate: u16) -> Result<(), &'static str> {
+    /// Queues a frame for sending. `rate`: the MT7921's fixed rate, or the
+    /// MT7925's fixed rate table index (`None`: the firmware's choice).
+    pub fn tx(&mut self, frame: &[u8], wcid: u16, rate: Option<u16>) -> Result<(), &'static str> {
         if frame.len() + fw::TXWI_LEN > DATA_SLOT {
             return Err("frame too long");
         }
@@ -539,9 +636,36 @@ impl Dev {
         let phys = ring.buf_phys(i);
         let b = ring.buf(i);
         b[fw::TXWI_LEN..fw::TXWI_LEN + frame.len()].copy_from_slice(frame);
-        fw::txwi(&mut b[..fw::TXWI_LEN], frame, phys + fw::TXWI_LEN as u32, wcid, rate, i as u16);
+        let fphys = phys + fw::TXWI_LEN as u32;
+        if self.r.c3 {
+            fw::c3::txwi(&mut b[..fw::TXWI_LEN], frame, fphys, wcid, rate.map(|r| r as u8), i as u16);
+        } else {
+            fw::txwi(&mut b[..fw::TXWI_LEN], frame, fphys, wcid, rate.unwrap_or(fw::RATE_OFDM_24M), i as u16);
+        }
         self.busy[i] = now.max(1);
         ring.kick(&mut self.r, fw::TXWI_LEN);
         Ok(())
     }
+}
+
+/// The interrupt enable register.
+pub fn int_ena(c3: bool) -> u32 {
+    if c3 { reg::HOST_INT_ENA_7925 } else { reg::HOST_INT_ENA }
+}
+
+/// Hands the card to its firmware, then takes it back (that wakes it).
+fn lpctl_own(r: &mut Regs) -> Res<()> {
+    for _ in 0..10 {
+        r.wr(reg::CONN_ON_LPCTL, 1);
+        if r.poll(reg::CONN_ON_LPCTL, 4, 4, 50) {
+            break;
+        }
+    }
+    for _ in 0..10 {
+        r.wr(reg::CONN_ON_LPCTL, 2);
+        if r.poll(reg::CONN_ON_LPCTL, 4, 0, 50) {
+            return Ok(());
+        }
+    }
+    Err(Fail("driver own (CONN_ON_LPCTL)", r.rr(reg::CONN_ON_LPCTL)))
 }

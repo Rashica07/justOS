@@ -1,5 +1,5 @@
-//! MediaTek Wi-Fi 6 and 6E (MT7921, MT7922, MT7920) PCIe driver, not yet
-//! tried on a card.
+//! MediaTek Wi-Fi 6, 6E and 7 (MT7921, MT7922, MT7920, MT7925) PCIe
+//! driver, not yet tried on a card.
 //!
 //! What it does, each stage logged so that a run on the real card tells
 //! how far it got:
@@ -19,12 +19,18 @@
 //!
 //! Left out: hardware scanning (the kernel's station tunes and listens
 //! itself), hardware encryption (CCMP is done in software), rate control
-//! (fixed legacy rates), power saving, DFS channels, 6 GHz, the
-//! regulatory CLC tables, MT7925 (it speaks another command set).
+//! (fixed legacy rates on the MT7921 family; the MT7925's firmware picks
+//! the data rate among the legacy ones), HT/VHT/HE/EHT, multi-link, power
+//! saving, DFS channels, 6 GHz, the regulatory CLC tables.
+//!
+//! The MT7925 speaks connac3 (its own register map, unified commands,
+//! other descriptors): see `mt76_fw::c3`; which one is decided from the
+//! PCI id, before the chip id can be read.
 //!
 //! The registers, structures and sequences come from the Linux mt76 driver
-//! (mt7921/, mt792x_*, mt76_connac*), Copyright (C) 2016-2024 MediaTek Inc.
-//! and others, ISC licence; the code is written anew. See README.md.
+//! (mt7921/, mt7925/, mt792x_*, mt76_connac*), Copyright (C) 2016-2024
+//! MediaTek Inc. and others, ISC licence; the code is written anew. See
+//! README.md.
 
 #![no_std]
 #![no_main]
@@ -81,11 +87,14 @@ fn probe(dev: &DeviceInfo) -> Status {
     };
     let pci = Pci(dev.id);
     pci.enable(false, true, true);
-    let Some(bar_map) = Mmio::map(bar.base, (bar.size as usize).min(0x100000)) else { return E_NOMEM };
-    justdrv::info!("stage 1: BAR {n} at {:#x} ({} KiB)", bar.base, bar.size >> 10);
+    // The MT7925's L1 window and its remap register lie past 1 MiB.
+    let c3 = fw::Chip::connac3_device(dev.device);
+    let size = (bar.size as usize).min(if c3 { 0x200000 } else { 0x100000 });
+    let Some(bar_map) = Mmio::map(bar.base, size) else { return E_NOMEM };
+    justdrv::info!("stage 1: BAR {n} at {:#x} ({} KiB, {} KiB mapped)", bar.base, bar.size >> 10, size >> 10);
 
     // 2. Ownership, chip, reset, DMA.
-    let mut d = match Dev::new(bar_map) {
+    let mut d = match Dev::new(bar_map, size, c3) {
         Ok(d) => d,
         Err(f) => return failed(2, f),
     };
@@ -104,7 +113,9 @@ fn probe(dev: &DeviceInfo) -> Status {
     justdrv::info!("stage 3: {patch_name} ({} KiB), {ram_name} ({} KiB)", patch.len() >> 10, ram.len() >> 10);
 
     // 4. The firmware runs.
-    d.r.wr(reg::SWDEF_MODE, 0);
+    if !c3 {
+        d.r.wr(reg::SWDEF_MODE, 0);
+    }
     if let Err(f) = d.driver_own() {
         return failed(4, f);
     }
@@ -117,18 +128,21 @@ fn probe(dev: &DeviceInfo) -> Status {
     justdrv::info!("stage 4: firmware {version} running");
 
     // 5. The MAC address.
-    let caps = match d.mcu(cmd::GET_NIC_CAPAB, &[], true) {
+    let caps = if c3 { d.mcu(fw::c3::CHIP_CONFIG, &fw::c3::nic_capab(), true) } else { d.mcu(cmd::GET_NIC_CAPAB, &[], true) };
+    let caps = match caps {
         Ok(c) => c,
         Err(f) => return failed(5, f),
     };
-    let Some(mac) = fw::nic_mac(&caps) else {
+    let mac = if c3 { fw::c3::nic_mac(&caps) } else { fw::nic_mac(&caps) };
+    let Some(mac) = mac else {
         justdrv::warn!("stage 5 failed: no MAC address in the NIC capability ({} bytes)", caps.len());
         return E_IO;
     };
     justdrv::info!("stage 5: MAC address {}", mac_text(&mac));
 
     // 6. Calibration from the eFuse, the MAC's settings.
-    if let Err(f) = d.mcu(cmd::EFUSE_BUFFER_MODE, &[0, 1, 0, 0], true) {
+    let efuse = if c3 { d.mcu(fw::c3::EFUSE_CTRL, &fw::c3::eeprom(), false) } else { d.mcu(cmd::EFUSE_BUFFER_MODE, &[0, 1, 0, 0], true) };
+    if let Err(f) = efuse {
         return failed(6, f);
     }
     d.mac_init();
