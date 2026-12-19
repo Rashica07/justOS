@@ -138,11 +138,11 @@ jobs:
                     [ -n "$url" ] || gh api "repos/$repo/releases/latest" --jq '"  assets of " + .tag_name + ": " + ([.assets[].name] | join(" "))'
                     [ -n "$url" ] && curl -fsSL --retry 3 -o "build/dl/$name" "$url" ;;
               # winget:<PackageIdentifier>: the installer of the package's
-              # newest version in Microsoft's winget manifests (the first URL).
+              # newest version in Microsoft's winget manifests (the x64 one, else the first).
               winget:*) id=${src#winget:}; first=$(printf %s "${id:0:1}" | tr A-Z a-z)
                     mp="manifests/$first/${id//.//}"
                     ver=$(gh api "repos/microsoft/winget-pkgs/contents/$mp" --jq '.[] | select(.type == "dir") | .name' | sort -V | tail -1)
-                    url=$(curl -fsSL "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/$mp/$ver/$id.installer.yaml" | sed -n 's/^ *InstallerUrl: *//p' | head -1 | tr -d "'\"\r")
+                    url=$(curl -fsSL "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/$mp/$ver/$id.installer.yaml" | tr -d "'\"\r" | awk '/Architecture: *x64/ {x=1} /InstallerUrl:/ {u=$2; if (!f) f=u; if (x && !g) g=u; x=0} END {print (g ? g : f)}')
                     echo "winget $id $ver: $url"
                     [ -n "$url" ] && curl -fsSL --retry 3 -o "build/dl/$name" "$url" ;;
               cc:*) case "$name" in *32.exe) cc=i686-w64-mingw32-gcc ;; *) cc=x86_64-w64-mingw32-gcc ;; esac
