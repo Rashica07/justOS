@@ -152,6 +152,10 @@
 #    property store keeps the values set on it, and a key never set reads
 #    as empty; Electron's shell.readShortcutLink (Discord) gave up on every
 #    shortcut because the AppUserModelID could not be read.
+#  - windows10-22h2.patch (ntdll.dll, kernelbase.dll): Windows 10 is
+#    22H2, build 19045 (Wine 10.0 says 19043, 21H1; Paint.NET 5 wants
+#    21H2 or later); wine.inf's CurrentBuild, DisplayVersion and ReleaseId
+#    are set to the same at the end of this script.
 #  - dwrite-fonts-folder.patch (dwrite.dll, also for 32-bit programs):
 #    DirectWrite's system collection takes the fonts in %windir%\fonts
 #    that the registry's font list does not name, as Windows lists every
@@ -312,5 +316,13 @@ WLDRV=
 if [ -f "$BUILT/winewayland.so" ] && [ -f "$UNIXDIR/winewayland.so" ]; then
     cp "$BUILT/winewayland.so" "$UNIXDIR/winewayland.so"
     WLDRV=", winewayland.so"
+fi
+# Windows 10 22H2 in the registry too (windows10-22h2.patch): ntdll takes
+# the version from wine.inf's CurrentBuild before its own.
+INF=$OUT/usr/share/wine/wine.inf
+if [ -f "$INF" ]; then
+    sed -i -e 's/^\(HKLM,%CurrentVersionNT%,"CurrentBuild\(Number\)\?",2,\)"19043"/\1"19045"/' \
+        -e '/^HKLM,%CurrentVersionNT%,"\(DisplayVersion\|ReleaseId\)",2,/d' \
+        -e 's/^\(HKLM,%CurrentVersionNT%,"CurrentBuildNumber",2,"19045"\)\r\?$/&\nHKLM,%CurrentVersionNT%,"DisplayVersion",2,"22H2"\nHKLM,%CurrentVersionNT%,"ReleaseId",2,"2009"/' "$INF"
 fi
 echo "winentdll: $DLLS${DLLS32:+ (32-bit too: $DLLS32)}, $PROGRAMS$WLDRV and the wineserver of Wine $VERSION with $(ls "$HERE"/wine/*.patch | wc -l) patches"
