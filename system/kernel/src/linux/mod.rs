@@ -45,6 +45,7 @@ pub(crate) mod thread;
 mod timerfd;
 mod tty;
 mod unix;
+mod v4l2;
 pub mod wayland;
 
 use crate::arch::idt::TrapFrame;

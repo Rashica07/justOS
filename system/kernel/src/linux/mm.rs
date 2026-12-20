@@ -626,6 +626,12 @@ pub fn sys_mmap(addr: u64, len: u64, prot: u32, flags: u32, fd: i32, off: u64) -
                     Err(e) => e,
                 };
             }
+            super::fd::Kind::Video(v) => {
+                return match v.mmap_target(off, len) {
+                    Ok(shm) => map(addr, len, prot, flags, Backing::Shm(shm, true), 0),
+                    Err(e) => e,
+                };
+            }
             super::fd::Kind::Ashmem(a) => match a.map(len, prot) {
                 Ok(shm) if shared => Some(shm),
                 // A private mapping of a region is zeroes of its own.

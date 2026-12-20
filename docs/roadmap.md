@@ -81,9 +81,9 @@ tengono il record nella propria cartella.
 Limiti onesti: i programmi Linux e Windows non sono nella sandbox per i
 file (girano come programmi di sistema); per fotocamera e microfono hanno
 un'identità (`linux.firefox-esr`, con nome e icona dal `.desktop`) e
-`sandbox::device_allowed`, ma justOS non dà ancora a Linux un microfono
-(PulseAudio non registra) né una fotocamera (niente V4L); per fotocamera,
-microfono e posizione c'è il permesso ma non ancora i driver; il file
+`sandbox::device_allowed`, che vale per il microfono (PulseAudio) e la
+webcam (`/dev/video0`, V4L2); per la posizione c'è il permesso ma non
+ancora un driver; il file
 scelto nel selettore vale solo finché l'app resta aperta.
 
 ### 3. Grafica accelerata
