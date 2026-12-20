@@ -1,12 +1,15 @@
-//! MediaTek Wi-Fi 6, 6E and 7 (MT7921, MT7922, MT7920, MT7925) PCIe
-//! driver, not yet tried on a card.
+//! MediaTek Wi-Fi 6, 6E and 7 (MT7921, MT7922, MT7920, MT7925) driver for
+//! the PCIe cards and the USB dongles (MT7921U, MT7925U), not yet tried on
+//! hardware.
 //!
 //! What it does, each stage logged so that a run on the real card tells
 //! how far it got:
 //!
-//!   1. maps the card's registers (the first memory BAR);
+//!   1. maps the card's registers (the first memory BAR), or finds the
+//!      dongle's bulk endpoints;
 //!   2. takes the card from its firmware (power ownership), reads the chip
-//!      id, resets the Wi-Fi subsystem, sets up and starts the DMA rings;
+//!      id, resets the Wi-Fi subsystem, sets up and starts the DMA rings
+//!      (on USB: power on through a vendor request, the USB DMA set up);
 //!   3. picks the ROM patch and RAM code out of `system/firmware/mediatek`
 //!      and takes them apart;
 //!   4. loads the patch and the RAM code and waits for the firmware to run;
@@ -37,8 +40,10 @@
 
 extern crate alloc;
 
-use dev::{Dev, Fail};
-use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, E_NOMEM, RES_MEMORY};
+use alloc::vec::Vec;
+use dev::{Dev, Fail, UsbIo};
+use justdrv::usb::{endpoints, speed_name, UsbInterface, EP_BULK};
+use justdrv::{DeviceInfo, Mmio, Pci, Status, BUS_USB, E_IO, E_NODEV, E_NOMEM, RES_MEMORY};
 use mt76_fw::{self as fw, cmd, reg};
 
 mod dev;
@@ -67,6 +72,9 @@ fn failed(stage: u32, f: Fail) -> Status {
 }
 
 fn probe(dev: &DeviceInfo) -> Status {
+    if dev.bus == BUS_USB {
+        return probe_usb(dev);
+    }
     if dev.vendor != 0x14c3 {
         return E_NODEV;
     }
@@ -94,11 +102,56 @@ fn probe(dev: &DeviceInfo) -> Status {
     justdrv::info!("stage 1: BAR {n} at {:#x} ({} KiB, {} KiB mapped)", bar.base, bar.size >> 10, size >> 10);
 
     // 2. Ownership, chip, reset, DMA.
-    let mut d = match Dev::new(bar_map, size, c3) {
-        Ok(d) => d,
-        Err(f) => return failed(2, f),
-    };
-    justdrv::info!("stage 2: {} (id and revision {:#010x}), DMA rings running", d.chip.name(), d.rev);
+    match Dev::new(bar_map, size, c3) {
+        Ok(d) => bring_up(dev, d),
+        Err(f) => failed(2, f),
+    }
+}
+
+/// Stages 1 and 2 on a USB dongle: two bulk IN and (up to) six bulk OUT
+/// endpoints, as Linux wants them.
+fn probe_usb(dev: &DeviceInfo) -> Status {
+    let Some(c3) = fw::usb::from_usb(dev.vendor, dev.device) else { return E_NODEV };
+    if dev.interface == 0 || dev.class != 0xff {
+        return E_NODEV;
+    }
+    // SAFETY: the host controller driver keeps the interface alive while
+    // the device exists.
+    let iface: &'static UsbInterface = unsafe { &*(dev.interface as *const UsbInterface) };
+    // SAFETY: as above.
+    let config = unsafe { iface.config() };
+    let eps: Vec<_> = endpoints(config, iface.number, 0).filter(|e| e.kind() == EP_BULK).collect();
+    let ins: Vec<u8> = eps.iter().filter(|e| e.is_in()).map(|e| e.address).collect();
+    let outs: Vec<u8> = eps.iter().filter(|e| !e.is_in()).map(|e| e.address).collect();
+    justdrv::info!(
+        "stage 1: USB dongle {:04x}:{:04x} ({}), {}, {} bulk IN, {} bulk OUT endpoint(s)",
+        dev.vendor,
+        dev.device,
+        if c3 { "MT7925U" } else { "MT7921U" },
+        speed_name(iface.speed),
+        ins.len(),
+        outs.len()
+    );
+    if ins.is_empty() || outs.len() < 2 {
+        justdrv::warn!("stage 1 failed: one bulk IN and two bulk OUT endpoints at least wanted");
+        return E_NODEV;
+    }
+    match Dev::new_usb(UsbIo::new(iface, &ins, &outs), c3) {
+        Ok(d) => bring_up(dev, d),
+        Err(f) => failed(2, f),
+    }
+}
+
+/// Stages 2 (the log) to 9, the same on both buses.
+fn bring_up(dev: &DeviceInfo, mut d: Dev) -> Status {
+    let c3 = d.c3();
+    let usb = d.is_usb();
+    justdrv::info!(
+        "stage 2: {} (id and revision {:#010x}), {}",
+        d.chip.name(),
+        d.rev,
+        if usb { "powered on, USB DMA running" } else { "DMA rings running" }
+    );
 
     // 3. The firmware files.
     let (patch_name, ram_name) = d.chip.firmware();
@@ -112,17 +165,25 @@ fn probe(dev: &DeviceInfo) -> Status {
     };
     justdrv::info!("stage 3: {patch_name} ({} KiB), {ram_name} ({} KiB)", patch.len() >> 10, ram.len() >> 10);
 
-    // 4. The firmware runs.
-    if !c3 {
-        d.r.wr(reg::SWDEF_MODE, 0);
-    }
-    if let Err(f) = d.driver_own() {
-        return failed(4, f);
+    // 4. The firmware runs. A dongle takes it with the download bit of
+    // its USB DMA set.
+    if usb {
+        d.r.set(fw::usb::UDMA_TX_QSEL, fw::usb::FW_DL_EN);
+    } else {
+        if !c3 {
+            d.r.wr(reg::SWDEF_MODE, 0);
+        }
+        if let Err(f) = d.driver_own() {
+            return failed(4, f);
+        }
     }
     let version = match d.load_firmware(&patch, &ram) {
         Ok(v) => v,
         Err(f) => return failed(4, f),
     };
+    if usb {
+        d.r.clear(fw::usb::UDMA_TX_QSEL, fw::usb::FW_DL_EN);
+    }
     drop(patch);
     drop(ram);
     justdrv::info!("stage 4: firmware {version} running");

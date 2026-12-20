@@ -30,6 +30,7 @@ Per ogni dispositivo senza driver, il gestore:
 
 1. valuta le regole `match` di tutti i manifesti. Una regola più specifica
    vale di più: un id PCI o USB esatto o un nome di piattaforma vale 100,
+   `pci-vendor` (tutti i dispositivi di un produttore in una classe) 80,
    `pci-class` o `usb-class` classe:sottoclasse:interfaccia 60,
    classe:sottoclasse 40, la sola classe 20;
 2. a parità di punteggio sceglie la versione più recente; a parità di
@@ -98,6 +99,7 @@ Le regole `match` possibili:
 | Regola | Esempio | Significato |
 |---|---|---|
 | `pci VVVV:DDDD` | `pci 1af4:1001` | un modello preciso |
+| `pci-vendor VVVV CC[:SS]` | `pci-vendor 10de 03` | ogni dispositivo di un produttore in una classe (qui: le schede video NVIDIA), per chi ha troppi id da elencare |
 | `pci-class CC[:SS[:PP]]` | `pci-class 01:06:01` | una classe PCI (qui: SATA AHCI) |
 | `usb VVVV:PPPP` | `usb 0781:5567` | un modello USB preciso (vendor:product) |
 | `usb-class CC[:SS[:PP]]` | `usb-class 08:06:50` | una classe di interfaccia USB (qui: disco, SCSI, bulk-only) |
@@ -498,6 +500,22 @@ poi un reset, e il controller ha la versione nuova. Per l'**RTL8852BU**
 `rtl8852bu_fw.bin` e `rtl8852bu_config.bin`, da linux-firmware, con la
 loro licenza (`LICENCE.rtlwifi_firmware.txt`: si possono ridistribuire).
 
+I chip **Intel** (8260, 8265, 9260, 9560, AX200, AX201, AX210, AX211,
+BE200 e il CNVi dei processori Intel recenti) partono dal loro bootloader
+e vogliono il firmware a ogni avvio, come fa `btintel` su Linux. `btusb`
+legge la versione (0xFC05: il formato vecchio per i chip fino all'AX201,
+quello a TLV dall'AX210), sceglie il file `intel/ibt-….sfi` (i nomi che
+linux-firmware dà come link sono nel file `LINKS`), lo manda con il
+"secure send" (0xFC09) sull'endpoint bulk: prima gli header firmati (RSA,
+ECDSA o ibridi), poi il buffer dei comandi in pezzi che finiscono su un
+multiplo di 4 byte. Il bootloader conferma con l'evento 0x06 (anche lui
+sull'endpoint bulk); un reset Intel (0xFC01) con l'indirizzo di avvio
+scritto nel file fa partire il firmware, che lo dice con l'evento 0x02.
+Poi le impostazioni del file `.ddc` (0xFC8B). La logica dei file è in
+`system/drivers/btusb/src/intel.rs`, provata sul computer di sviluppo;
+`make test-bt` prova anche un AX210 emulato (`scripts/test-bt-intel.sh`):
+l'emulatore confronta ogni header e il buffer dei comandi con il file.
+
 Lo stack del kernel tiene un controller alla volta e offre:
 
 - la ricerca: BR/EDR (inquiry con i risultati estesi, i nomi) e LE (scansione
@@ -639,7 +657,7 @@ della scheda non funzionano.
 | `usbhid` | tastiere, mouse e tavolette USB | provato |
 | `usbstorage` | chiavette e dischi USB (bulk-only, SCSI) | provato, anche come disco di sistema |
 | `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni, ricomposizione: `cargo test -p justdk`); QEMU non ha webcam USB, sull'hardware vero non verificato |
-| `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU con il firmware | provato su un RTL8852BU emulato (`make test-bt`); sul chip vero non verificato |
+| `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU e Intel 8260–AX211/BE200 con il firmware | provato su un RTL8852BU e un Intel AX210 emulati (`make test-bt`); sui chip veri non verificato |
 | `e1000` | Intel 82540/82545/82574 | provato |
 | `e1000` | Intel 8254x, 8257x, 82583 | stessa interfaccia, non provato su hardware |
 | `e1000` | Intel 82577/82578/82579, I217, I218, I219 | non verificato su hardware |
@@ -652,7 +670,7 @@ della scheda non funzionano.
 | `rtl8169` | Realtek RTL8169 (I/O, linea classica), RTL8111/8168 (MSI, MSI-X), RTL8125 2,5 Gbit (MSI-X) | provato su modello |
 | `rtl8169` | Realtek RTL810x e le altre revisioni | stessa interfaccia, non provato su hardware |
 | `iwlwifi` | Wi-Fi Intel AX200, AX201, AX210, AX211, BE200 (e le CNVi Killer) | scritto per intero (accensione, firmware e PNVM da `system/firmware/iwlwifi`, comandi di inizio, contesti, stazioni e code, ricezione, trasmissione, `wifi_register`); ricerca, cifratura e velocità le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
-| `mt7921e` | Wi-Fi MediaTek MT7921, MT7922, MT7920 e MT7925 (AMD RZ608/RZ616/RZ717, Wi-Fi 6/6E/7) | scritto per intero (proprietà della scheda, anelli DMA, patch della ROM e codice RAM da `system/firmware/mediatek`, messaggi MCU, indirizzo MAC, record BSS e stazione, ricezione, trasmissione, `wifi_register`); per l'MT7925 la mappa dei registri, i comandi unificati, i descrittori connac3 e il canale chiesto con `ROC`; ricerca e cifratura le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
+| `mt7921e` | Wi-Fi MediaTek MT7921, MT7922, MT7920 e MT7925 (AMD RZ608/RZ616/RZ717, Wi-Fi 6/6E/7) e chiavette USB MT7921U/MT7925U (richieste vendor ed endpoint bulk) | scritto per intero (proprietà della scheda, anelli DMA, patch della ROM e codice RAM da `system/firmware/mediatek`, messaggi MCU, indirizzo MAC, record BSS e stazione, ricezione, trasmissione, `wifi_register`); per l'MT7925 la mappa dei registri, i comandi unificati, i descrittori connac3 e il canale chiesto con `ROC`; ricerca e cifratura le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `ath10k` | Wi-Fi Qualcomm Atheros QCA6174 e QCA6164 (`168c:003e`, `168c:0041`) e QCA9377 (`168c:0042`), Wi-Fi 5 | scritto per intero (reset della scheda, copy engine, BMI con OTP, dati della scheda e firmware da `system/firmware/ath10k`, HTC, WMI con la memoria chiesta dal firmware, anello di ricezione HTT, vdev da stazione, ascolto con scansioni passive, peer e collegamento, ricezione da HTT e `MGMT_RX`, trasmissione HTT, `wifi_register`); ricerca e cifratura le fa il kernel, ma senza la modalità raw del firmware i dati cifrati potrebbero non passare (vedi il README). Ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `rtw88` | Wi-Fi Realtek RTL8821CE (`10ec:b821`, `10ec:c821`), RTL8822BE (`10ec:b822`) e RTL8822CE (`10ec:c822`, `10ec:c82f`, due antenne), Wi-Fi 5; RTL8723DE (`10ec:d723`), Wi-Fi 4 a 2,4 GHz; le chiavette USB con gli stessi chip: RTL8821CU/RTL8811CU (`0bda:c811`, …), RTL8822BU (`0bda:b812`, …), RTL8822CU (`0bda:c82c`, …), RTL8723DU (`0bda:d723`, `7392:d611`) | scritto per intero (accensione ed eFuse, firmware da `system/firmware/rtw88` caricato con le pagine riservate e il DDMA, MAC, tabelle di BB e RF, canali e potenza, calibrazione I/Q dal firmware, sull'RTL8822CE calibrazione dei DAC e correzioni dell'eFuse, sull'RTL8822BE soglie CCA e front-end per tipo di RFE, sull'RTL8723DE firmware a pagine, calibrazione LC, calibrazione I/Q fatta dal driver e antenna al Wi-Fi con la coesistenza Bluetooth in modo solo Wi-Fi, ricezione, trasmissione, `wifi_register`; su USB registri con richieste di controllo, pacchetti sugli endpoint bulk con la somma del descrittore, code secondo gli endpoint OUT, thread sull'endpoint bulk IN); ricerca, cifratura e velocità le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `rtw8852be` | Wi-Fi Realtek RTL8852BE (`10ec:b852`, `10ec:b85b`), RTL8852CE (`10ec:c852`) e RTL8852AE (`10ec:8852`, `10ec:a85a`) | scritto per intero (firmware, MAC, tabelle di BB e RF, canali, ricezione, trasmissione, `wifi_register`), ma senza calibrazioni della radio né tabelle della potenza; ogni passo scrive `stage N` nel registro. Non provato su hardware |
@@ -666,7 +684,9 @@ della scheda non funzionano.
 | `vmsvga` | VMware SVGA II: VMware, VirtualBox VMSVGA | provato in QEMU |
 | `virtiogpu` | virtio GPU (2D), fino a 16 monitor | provato |
 | `cirrus` | Cirrus Logic GD5446 (QEMU `-vga cirrus`), 640x480 e 800x600 | provato in QEMU |
-| `intelgpu` | grafica integrata Intel, da Skylake (Gen9) a Raptor Lake (Xe-LP); Meteor, Arrow e Lunar Lake riconosciute | tiene lo schermo del firmware col nome vero della scheda, legge il chip (GTT globale, memoria rubata, unità dai fusibili, frequenze, cosa mostra il display) fa eseguire comandi al motore di rendering (ring, contesto logico, execlists) e lo offre ai programmi come `/dev/dri/renderD129` (interfaccia i915, per iris e anv di Mesa): uno spazio di indirizzi con tabelle a 4 livelli e un contesto per ogni VM, i batch dal thread del driver, reset del motore se un batch si blocca. Ogni passo scrive `intelgpu stage N` nel registro. Non provato su hardware |
+| `intelgpu` | grafica integrata Intel, da Skylake (Gen9) a Raptor Lake (Xe-LP); per le altre Intel (Arc, Haswell e precedenti) solo schermo col nome giusto; Meteor, Arrow e Lunar Lake riconosciute | tiene lo schermo del firmware col nome vero della scheda, legge il chip (GTT globale, memoria rubata, unità dai fusibili, frequenze, cosa mostra il display) fa eseguire comandi al motore di rendering (ring, contesto logico, execlists) e lo offre ai programmi come `/dev/dri/renderD129` (interfaccia i915, per iris e anv di Mesa): uno spazio di indirizzi con tabelle a 4 livelli e un contesto per ogni VM, i batch dal thread del driver, reset del motore se un batch si blocca. Ogni passo scrive `intelgpu stage N` nel registro. Non provato su hardware |
+| `amdgpu` | AMD Radeon RX 6000 (RDNA2: Navi 21, 22, 23, 24; RX 6400–6950 XT); per le altre AMD (Vega, RX 5000, 7000, 9000, Ryzen integrate) solo generazione e schermo | tiene lo schermo del firmware col nome vero della scheda, legge la memoria video e la tabella di discovery (versione e indirizzi di ogni blocco), avvia il processore di sicurezza (PSP) se dorme, apre il suo ring e gli passa la regione protetta (TMR) e i firmware di SMU, SDMA, CP e RLC (che poi avvia il motore grafico), e fa eseguire comandi al motore SDMA 0 da un ring in memoria video. Il disegno (ring GFX, interfaccia per radv e radeonsi di Mesa) non c'è ancora. Ogni passo scrive `amdgpu stage N` nel registro. Non provato su hardware |
+| `nvgpu` | NVIDIA, da Kepler (GTX 600) a Blackwell (RTX 50) | tiene lo schermo del firmware col nome vero della scheda e legge il chip (famiglia e nome in codice dai registri PMC_BOOT), controlla che sia sveglio (motori fuori dal reset, orologio PTIMER che avanza). Per far eseguire comandi servirà il firmware GSP (Turing e successive). Prende ogni scheda video NVIDIA con la regola `pci-vendor 10de 03`. Non provato su hardware |
 | `fbgeneric` | qualunque altra scheda (Intel, AMD, NVIDIA, Hyper-V, ATI di QEMU…): usa il framebuffer del firmware (GOP o VESA) | provato in QEMU (`ati-vga`) |
 
 `fbgeneric` non cambia risoluzione: tiene il modo scelto dal firmware. Il
@@ -689,13 +709,15 @@ Per una prova ripetibile su una scheda fisica, vedere [Prova del Wi-Fi su
 hardware reale](wifi-hardware-test.md).
 
 Mancano ancora i driver per: l'accelerazione e il cambio di risoluzione
-delle schede video vere (AMD e NVIDIA hanno lo schermo tramite `fbgeneric`;
-le Intel integrate hanno `intelgpu`, che passa i batch di Mesa al motore
-di rendering ma non è ancora provato su hardware), lettori di schede Realtek e Genesys su PCIe.
+delle schede video vere (le NVIDIA hanno lo schermo col nome vero tramite
+`nvgpu`, le AMD più vecchie delle RX 6000 tramite `fbgeneric`; le Intel integrate hanno `intelgpu`, che passa i
+batch di Mesa al motore di rendering ma non è ancora provato su hardware; le
+AMD RX 6000 hanno `amdgpu`, che avvia firmware e motore SDMA ma non disegna
+ancora), lettori di schede Realtek e Genesys su PCIe.
 
 ### Provare un driver sul computer vero
 
-I driver scritti senza la scheda (`iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e`, `ath10k`, `intelgpu`)
+I driver scritti senza la scheda (`iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e`, `ath10k`, `intelgpu`, `amdgpu`, `nvgpu`)
 scrivono ogni passo nel registro di sistema. Per mandarlo a chi sviluppa:
 si avvia justOS dalla chiavetta, si inserisce una seconda chiavetta (FAT32) e
 nel Terminale si scrive `log save`: il registro finisce in
@@ -703,7 +725,9 @@ nel Terminale si scrive `log save`: il registro finisce in
 driver (`intelgpu stage 8: the render engine ran the commands` vuol dire che
 la GPU esegue i comandi di justOS, `intelgpu stage 10` che la offre ai
 programmi). Per provare la GPU Intel con Mesa, prima di `log save`:
-`cd sys:/usr/bin` e `./vulkaninfo --summary` (deve dire «Intel(R) ... Graphics»).
+`cd sys:/usr/bin` e `./vulkaninfo --summary` (deve dire «Intel(R) ... Graphics»). Per le AMD RX 6000
+la riga da cercare è `amdgpu stage 8: SDMA0 wrote 0xdeadbeef`: la GPU ha
+eseguito i comandi di justOS con i firmware avviati da justOS.
 
 ### Il pacchetto
 

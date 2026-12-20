@@ -395,6 +395,7 @@ test-acpi: test-image
 
 test-bt: test-image
 	scripts/test-bt.sh $(TEST_IMAGE)
+	scripts/test-bt-intel.sh $(TEST_IMAGE)
 
 test-net: test-image
 	scripts/test-net.sh $(TEST_IMAGE)
@@ -468,6 +469,8 @@ check:
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p ath10k --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p rtw88 --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p intelgpu --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p amdgpu --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p nvgpu --lib
 	cd tools && $(CARGO) test --release
 
 updates: live-root tools $(BUILD)/justos-$(VERSION).slot

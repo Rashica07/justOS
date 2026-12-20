@@ -174,7 +174,7 @@ impl Runner {
         let mut st = self.st.lock();
         st.seqno = st.seqno.wrapping_add(1);
         let seq = st.seqno;
-        let ready = st.vms.get(&job.vm).is_some_and(|v| !v.dead) && (st.vms[&job.vm].ctx.is_some() || self.make_ctx(&mut *st, job.vm).is_some());
+        let ready = st.vms.get(&job.vm).is_some_and(|v| !v.dead) && (st.vms[&job.vm].ctx.is_some() || self.make_ctx(&mut st, job.vm).is_some());
         if !ready {
             drop(st);
             justdrv::warn!("intelgpu: a batch for address space {} cannot run (no context)", job.vm);
@@ -189,7 +189,7 @@ impl Runner {
         cmds.extend_from_slice(&intel_gt::batch_start(job.batch));
         cmds.extend_from_slice(&intel_gt::flush_and_store(&self.plat, self.hwsp.ggtt + SEQNO as u32 * 4, seq));
         cmds.push(intel_gt::MI_USER_INTERRUPT);
-        while cmds.len() % 2 != 0 {
+        while !cmds.len().is_multiple_of(2) {
             cmds.push(intel_gt::MI_NOOP);
         }
         for &c in &cmds {

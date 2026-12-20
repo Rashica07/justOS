@@ -169,6 +169,20 @@ pub const IDS: &[(u16, Platform)] = &{
     ]
 };
 
+/// A name for Intel graphics this driver does not start, by the device id
+/// ranges in Linux's i915_pciids.h and xe_pciids.h.
+pub fn other_name(device: u16) -> &'static str {
+    match device {
+        0x5690..=0x56cf => "Arc A-series (Alchemist)",
+        0xe202..=0xe2ff => "Arc B-series (Battlemage)",
+        0x0402..=0x0d2f => "HD Graphics (Haswell)",
+        0x1602..=0x163f => "HD Graphics (Broadwell)",
+        0x0152..=0x016a => "HD Graphics (Ivy Bridge)",
+        0x0f30..=0x0f33 | 0x22b0..=0x22b3 => "HD Graphics (Bay Trail, Cherry Trail)",
+        _ => "graphics",
+    }
+}
+
 pub fn platform(device: u16) -> Option<Platform> {
     IDS.iter().find(|(id, _)| *id == device).map(|(_, p)| *p)
 }
@@ -630,6 +644,14 @@ impl Ppgtt {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn other_names() {
+        assert_eq!(other_name(0x56a0), "Arc A-series (Alchemist)");
+        assert_eq!(other_name(0xe20b), "Arc B-series (Battlemage)");
+        assert_eq!(other_name(0x0416), "HD Graphics (Haswell)");
+        assert_eq!(other_name(0x1234), "graphics");
+    }
 
     #[test]
     fn known_ids() {
