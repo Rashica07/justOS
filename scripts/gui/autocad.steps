@@ -105,7 +105,11 @@ serial cd sys:/usr/bin
 serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Autodesk /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*.log' ! -name '*LangPack*' 2>/dev/null); do echo == $f; grep -v ChannelWin::Listen $f | tail -n 8 | cut -c1-300; done"
 # Where an MSI package failed (1603): the lines before the custom action
 # that returned 3, and every error line.
-serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*_install.log' 2>/dev/null); do echo == $f; grep -n -B25 'Return value 3' $f | cut -c1-260 | tail -n 60; grep -n -i -e 'error [0-9]' -e 'CustomAction.*returned' -e '1603' $f | head -n 20 | cut -c1-260; done"
+serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*_install.log' 2>/dev/null); do echo == $f; grep -a -n -B25 'Return value 3' $f | cut -c1-260 | tail -n 60; grep -a -n -i -e 'error [0-9]' -e 'CustomAction.*returned' -e '1603' $f | head -n 20 | cut -c1-260; done"
+wait 20
+# Wine's msi logs no 'Return value 3': the private package's last actions
+# before the rollback started, and every line that names a failure.
+serial ./sh -c "f=/home/.wine/drive_c/users/root/AppData/Local/Temp/Autodesk_AutoCAD_Private_2027_install.log; wc -l $f; grep -a -n -m1 -i -B60 rollback $f | cut -c1-240; grep -a -n -i -e fail -e 'error' -e 'returned' $f | head -n 40 | cut -c1-240; grep -a -n '^Action' $f | tail -n 40 | cut -c1-200"
 wait 30
 serial cd sys:/usr/lib/wine
 serial shutdown
