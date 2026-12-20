@@ -1740,7 +1740,7 @@ impl Desktop {
             self.transient(l, BarState::Silent, SILENT_MS);
             return;
         }
-        let app = apps::BUILT_IN.iter().find(|(_, _, i)| *i == icon).map_or("justOS", |(_, n, _)| n);
+        let app = apps::BUILT_IN.iter().find(|(_, _, i)| *i == icon).map_or("justOS", |(_, n, _)| justlang::app_name(n));
         if self.sh.queue.len() >= 5 {
             self.sh.queue.pop_front();
         }
@@ -2780,7 +2780,7 @@ pub(super) fn library(entries: &[apps::Entry], recent: &[String]) -> Vec<(String
         }
         groups.sort_by(|a, b| launchpad::group_rank(&a.0).cmp(&launchpad::group_rank(&b.0)).then(a.0.cmp(&b.0)));
         let mut suggested: Vec<usize> = Vec::new();
-        let names = recent.iter().map(String::as_str).chain(["File", "Note", "Musica", "Foto", "Impostazioni"]);
+        let names = recent.iter().map(String::as_str).chain([justlang::app_name("File"), "Note", "Musica", "Foto", "Impostazioni"]);
         for n in names {
             if let Some(i) = entries.iter().position(|e| e.name == n) {
                 if !suggested.contains(&i) && suggested.len() < 4 {

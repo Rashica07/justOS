@@ -173,7 +173,7 @@ pub fn kind_of(id: &str) -> &str {
 /// The name shown for a window: the app's, for the built-in ones.
 pub fn app_name(kind: &str, title: &str) -> String {
     match BUILT_IN.iter().find(|(id, _, _)| *id == kind) {
-        Some((_, name, _)) => String::from(*name),
+        Some((_, name, _)) => String::from(justlang::app_name(name)),
         None => String::from(title),
     }
 }
@@ -254,7 +254,7 @@ pub fn catalog() -> Vec<Entry> {
     let mut v: Vec<Entry> = BUILT_IN
         .iter()
         .filter(|(id, _, _)| *id != "viewer")
-        .map(|&(id, name, icon)| Entry { name: name.to_string(), icon: icon.to_string(), launch: Launch::App(id), group: built_in_group(id).to_string() })
+        .map(|&(id, name, icon)| Entry { name: justlang::app_name(name).to_string(), icon: icon.to_string(), launch: Launch::App(id), group: built_in_group(id).to_string() })
         .collect();
     for (dir, name, icon) in JUST_APPS {
         v.push(Entry { name: name.to_string(), icon: icon.to_string(), launch: Launch::Spawn(alloc::format!("{JUST_DIR}/{dir}")), group: String::from("Just Apps") });

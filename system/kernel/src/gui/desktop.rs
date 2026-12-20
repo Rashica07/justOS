@@ -120,7 +120,7 @@ fn pin_item(e: &str) -> Option<DockItem> {
         return Some(item("", kind.clone(), s.name, kind, Some(Launch::Spawn(path.into()))));
     }
     let &(id, name, icon) = apps::BUILT_IN.iter().find(|(id, _, _)| *id == e && !matches!(*id, "trash" | "viewer"))?;
-    Some(item(id, icon.into(), name.into(), apps::kind_of(id).into(), Some(Launch::App(id))))
+    Some(item(id, icon.into(), justlang::app_name(name).into(), apps::kind_of(id).into(), Some(Launch::App(id))))
 }
 
 /// The apps kept in the dock: those the user chose, or the usual ones.

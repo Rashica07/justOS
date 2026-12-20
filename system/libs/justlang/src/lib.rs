@@ -317,6 +317,24 @@ pub fn month(i: usize) -> &'static str {
     }
 }
 
+/// Apps whose Italian name is also a word the catalog translates otherwise:
+/// "File" is the app (Files, Dateien) and the File menu (File, Datei).
+const APP_NAMES: [(&str, &str, &str); 1] = [("File", "Files", "Dateien")];
+
+/// The name of a built-in app in the language of the interface, for the
+/// few whose name the catalog would translate as another word; any other
+/// name as it is (drawing translates it).
+pub fn app_name(it: &str) -> &str {
+    match APP_NAMES.iter().find(|a| a.0 == it) {
+        Some(a) => match current() {
+            Lang::It => a.0,
+            Lang::En => a.1,
+            Lang::De => a.2,
+        },
+        None => it,
+    }
+}
+
 /// The first three letters of a name ("dom", "Sun"), as the short forms.
 fn short(s: &str) -> &str {
     s.char_indices().nth(3).map_or(s, |(i, _)| &s[..i])

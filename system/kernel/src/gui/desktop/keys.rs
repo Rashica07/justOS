@@ -54,7 +54,7 @@ fn system_groups() -> Vec<(String, Vec<(String, String)>)> {
                 ("Cerca e apri", "Just+Spazio"),
                 ("Desktop e finestre", "Just+Tab"),
                 ("Finestra successiva", "Alt+Tab"),
-                ("File", "Just+E"),
+                (justlang::app_name("File"), "Just+E"),
                 ("Impostazioni", "Just+,"),
                 ("Queste scorciatoie", "Just+K"),
                 ("Blocca", "Just+L"),

@@ -681,6 +681,285 @@ Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
 Type this code on the phone. If it wasn't you, decline.
 
 
+# Store catalog
+
+Scrivi lettere, tesi e documenti Word.
+Write letters, theses and Word documents.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+LibreOffice's word processor: opens and saves Microsoft Word (.docx, .doc) and OpenDocument files, with styles, tables, pictures and PDF. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Ritocca foto e disegna, come Photoshop.
+Retouch photos and draw, like Photoshop.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 edits photos and pictures: layers, masks, filters, brushes, text; it opens Photoshop files (.psd). From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Vector graphics: logos, icons, illustrations.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape draws vector graphics and saves SVG, PDF and PNG, like Illustrator. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Modellazione, animazione e rendering in 3D.
+3D modelling, animation and rendering.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS models, sculpts, animates and renders in 3D (EEVEE and Cycles), with nodes, simulations and video editing. It is the official build from blender.org, checked against its SHA-256 sum; it draws with the processor (Mesa llvmpipe), so it works without a graphics card too. EEVEE needs at least 4 GB of memory.
+
+Apre le app Android (.apk) con un doppio clic.
+Opens Android apps (.apk) with a double click.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Installs the Android Translation Layer: Android's runtime (ART) with the framework rewritten on top of GTK 4, so every Android app opens in a justOS window like the others. Once installed, a double click on an .apk file opens it. It comes from Alpine Linux's packages, checked with their signatures. Many apps use parts of Android that aren't there yet: those close with a message.
+
+Cerca gli accordi, trasponili e suona.
+Find chords, transpose them and play.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+JustApps' app for musicians, for justOS: it finds a song's chords on Ultimate Guitar and Accordi e Spartiti, shows them over the lyrics, transposes them (key and capo), writes them as C D E or Do Re Mi and keeps the songs in a library. Written in justScript: the Store downloads it from the justos/ folder of its repository.
+
+Le clip migliori di una live, dalla chat.
+The best clips of a stream, from its chat.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Paste the link of a Twitch video: JustClip reads the chat, finds the moments it explodes (laughs, hype, emoji, capitals) and makes horizontal or vertical clips of them with FFmpeg, which the Store installs. Written in justScript: the Store downloads it from the justos/ folder of its repository.
+
+Converti video, audio, immagini e documenti.
+Convert videos, audio, pictures and documents.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Choose a file and the format you want: JustConvert uses FFmpeg for audio and video, ImageMagick for pictures, Pandoc and LibreOffice for documents, and converts JSON and CSV itself. It tells you which programs are missing and the Store installs them. Written in justScript: the Store downloads it from the justos/ folder of its repository.
+
+Un assistente AI che lavora nei tuoi progetti.
+An AI assistant that works in your projects.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Ask JustCode to read, write or fix a project's files: it uses the model you prefer (Gemini, Groq, OpenRouter, OpenAI or a compatible server) with your key, and every change and command goes through you first. Written in justScript: the Store downloads it from the justos/ folder of its repository.
+
+La posta elettronica, con calendario e rubrica.
+Email, with a calendar and contacts.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird reads and writes the mail of any account (Gmail, Outlook, your own), with filters, a calendar and contacts. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Legge PDF e documenti da stampare.
+Reads PDFs and printable documents.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince opens PDF, PostScript, DjVu and comic books (.cbz), with search, bookmarks and annotations. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Light spreadsheets; opens Excel files.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric is a fast spreadsheet: formulas, charts; it opens and saves Excel files (.xlsx, .xls). From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Appunti a mano e firme sui PDF.
+Handwritten notes and signatures on PDFs.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ takes freehand notes and writes or signs on top of PDFs. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Un editor di testo semplice e veloce.
+A simple, fast text editor.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad opens and edits text files, with tabs, search and colours for code. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Un ambiente per scrivere codice, leggero.
+A light environment for writing code.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany writes code in dozens of languages, with colours, completion and building. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Trasferisce file con FTP e SFTP.
+Transfers files over FTP and SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla connects the computer to an FTP, FTPS or SFTP server and copies files both ways. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Controlla da qui un altro computer.
+Control another computer from here.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina opens another computer's desktop over RDP (Windows), VNC or SSH. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Guarda le foto, veloce.
+Look at photos, fast.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto shows the pictures of a folder one after the other, full screen or as thumbnails. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Oltre ottanta solitari con le carte.
+Over eighty card solitaire games.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider and eighty more solitaire games. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Cerca testo in migliaia di file, velocissimo.
+Searches text in thousands of files, very fast.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep searches a regular expression in every file of a folder, respecting .gitignore. Example: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Finds files and folders by name.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+A simple, fast alternative to find. Example: fd .txt
+
+Mostra i file con i colori della sintassi.
+Shows files with syntax colours.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Like cat, but with syntax highlighting and line numbers. Example: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+A hex viewer in colour.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Shows a file's binary content in hexadecimal, coloured by kind of byte.
+
+Trova e sostituisci, facile.
+Find and replace, made easy.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Replaces text in files with a simple syntax. Example: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Interactive fuzzy finder.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Filters lists of text as you type. Example: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+The Swiss army knife for JSON.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Reads, filters and transforms JSON data from the command line.
+
+jq per YAML, JSON e XML.
+jq for YAML, JSON and XML.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Reads and edits YAML, JSON, XML and TOML files.
+
+Richieste web dal terminale.
+Web requests from the terminal.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+A friendly HTTP client: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Read Markdown in the terminal.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Shows Markdown files with headings, lists and colours. Example: glow README.md
+
+Quanto spazio occupano le cartelle.
+How much space folders take.
+
+Un du più chiaro, con barre: dust sys:/home
+A clearer du, with bars: dust sys:/home
+
+Conta le righe di codice.
+Counts lines of code.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+A project's statistics by language: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+A modern file listing.
+
+Come ls, con colori, icone e albero: eza --tree
+Like ls, with colours, icons and a tree: eza --tree
+
+Differenze tra file, leggibili.
+Readable differences between files.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Shows the differences between two files with colours and highlighting.
+
+Esempi pratici dei comandi.
+Practical examples of commands.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+tldr pages: short examples for hundreds of commands. Example: tldr tar
+
+Un editor di testo nel terminale.
+A text editor in the terminal.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+A modern editor with mouse support and familiar shortcuts (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+A file manager in the terminal.
+
+Sfoglia le cartelle con la tastiera.
+Browse folders with the keyboard.
+
+La versione Windows di jq.
+The Windows version of jq.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+The same jq, built for Windows: justOS runs it with winrun.
+
+ripgrep compilato per Windows.
+ripgrep built for Windows.
+
+La versione Windows (MinGW) di ripgrep.
+The Windows (MinGW) version of ripgrep.
+
+Registra e modifica l'audio, traccia per traccia.
+Record and edit audio, track by track.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity records from the microphone or the sound card, cuts, joins and mixes tracks, removes noise, changes speed and pitch and saves WAV, MP3, OGG and FLAC. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Scrivi spartiti e ascoltali.
+Write sheet music and listen to it.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore writes scores for any instrument: notes, chords, lyrics, guitar tablature; it plays them with its own sounds, prints them and exports PDF, MusicXML and MIDI. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Converte e taglia audio e video.
+Converts and cuts audio and video.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg converts almost any audio and video format (MP4, MKV, WebM, MP3, WAV…), cuts, resizes and downloads streamed videos. It has no window: apps (like JustClip and JustConvert) and the Terminal use it. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Converte e ridimensiona le immagini.
+Converts and resizes pictures.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick converts pictures between PNG, JPEG, WebP, GIF, TIFF and other formats, resizes, rotates and compresses them. It has no window: apps (like JustClip and JustConvert) and the Terminal use it. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Converte i documenti tra Markdown, Word e HTML.
+Converts documents between Markdown, Word and HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc turns documents between Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX and many other formats. It has no window: apps (like JustClip and JustConvert) and the Terminal use it. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+
+Scopri tutte le caselle senza far saltare una mina.
+Uncover every square without setting off a mine.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Draw and paint with the mouse: brushes, shapes, colours and a paint bucket.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+The famous number puzzle: merge equal tiles up to 2048.
+
+Mangia le mele e cresci, senza morderti la coda.
+Eat the apples and grow, without biting your tail.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Every row, column and box with the numbers 1 to 9.
+
+Il gioco del tris contro il computer.
+Tic-tac-toe against the computer.
+
+
 # About
 
 Panoramica

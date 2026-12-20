@@ -1278,7 +1278,7 @@ impl Files {
             // the line where the file says what was asked.
             let x = r.x + 12 + ROW_THUMB_W + 12;
             let max = right - side - 16 - x;
-            let ink = if selected { ui::text() } else { 0xFFDD_DDDD };
+            let ink = ui::text();
             draw_marked(c, Font::Body, x, r.y + 18, max, &it.name, &it.marks, ink, ui::text());
             match &it.says {
                 Some((line, mark)) => {
@@ -1594,7 +1594,7 @@ impl App for Files {
                 }
                 _ => {
                     let label = text::fit(Font::Small, &item.name, TILE_W - 12);
-                    let ink = if selected { ui::text() } else { 0xFFDD_DDDD };
+                    let ink = ui::text();
                     text::draw_centered(c, Font::Small, t.x + TILE_W / 2, t.y + 76, &label, ink);
                 }
             }
@@ -1867,7 +1867,7 @@ impl App for Files {
         let r = if self.trash { dnd::to_bin(paths) } else { dnd::transfer(paths, &dir, dnd::copying(paths, &dir)) };
         Some(match r {
             Ok(_) => Action::Redraw,
-            Err(e) => Action::Notify(String::from("File"), e, "files"),
+            Err(e) => Action::Notify(String::from(justlang::app_name("File")), e, "files"),
         })
     }
 
