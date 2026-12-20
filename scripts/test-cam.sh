@@ -10,10 +10,16 @@
 # instead: the stream starts at commit and stops with a clear halt, and the
 # pictures go through the kernel's JPEG decoder.
 #
-# Usage: scripts/test-cam.sh <image> [mjpeg-bulk]
+# With "v4l2" a Linux program (scripts/linux/v4l2-test.c, built here with
+# gcc) takes the pictures from /dev/video0: first refused the camera (denied
+# with `perms`), then, allowed, YUYV through mapped buffers and BGR24 at
+# 320x240 through read() (as Wine's qcap reads it for Windows programs),
+# both with the four stripes.
+#
+# Usage: scripts/test-cam.sh <image> [mjpeg-bulk|v4l2]
 # VERBOSE=1 prints the session and the emulator's log.
 set -u
-IMAGE=${1:?usage: test-cam.sh <image> [mjpeg-bulk]}
+IMAGE=${1:?usage: test-cam.sh <image> [mjpeg-bulk|v4l2]}
 MODE=${2:-}
 EMUARGS=
 [ "$MODE" = mjpeg-bulk ] && EMUARGS="--mjpeg --bulk"
@@ -31,13 +37,33 @@ for _ in 1 2 3 4 5 6 7 8 9 10; do
 done
 [ -S "$SOCK" ] || { echo "the emulator did not start:"; cat "$WORK/emu.log"; exit 2; }
 
-cat > "$WORK/cam.txt" <<'EOT'
+if [ "$MODE" = v4l2 ]; then
+    JUSTTOOL=${JUSTTOOL:-$HERE/../tools/target/release/justtool}
+    gcc -O2 -o "$WORK/vt" "$HERE/linux/v4l2-test.c" || { echo "  skip  webcam (v4l2): gcc failed"; exit 0; }
+    cp --sparse=always "$IMAGE" "$WORK/justos.img" || exit 2
+    "$JUSTTOOL" fs "$WORK/justos.img" mkdir /home/lt >/dev/null 2>&1
+    "$JUSTTOOL" fs "$WORK/justos.img" put "$WORK/vt" /home/lt/vt >/dev/null || exit 2
+    IMAGE=$WORK/justos.img
+    cat > "$WORK/cam.txt" <<'EOT'
+@sleep 15
+perms deny linux.vt camera
+cd sys:/home/lt
+./vt
+@sleep 3
+perms allow linux.vt camera
+./vt
+@sleep 15
+shutdown
+EOT
+else
+    cat > "$WORK/cam.txt" <<'EOT'
 @sleep 15
 camera
 camera grab 1
 @sleep 12
 shutdown
 EOT
+fi
 QEMU_TIMEOUT=${QEMU_TIMEOUT:-150} "$HERE/test.sh" "$IMAGE" "$WORK/cam.txt" -vga none \
     -device qemu-xhci,id=u -chardev socket,id=camc,path="$SOCK" -device usb-redir,chardev=camc,bus=u.0 > "$WORK/out.txt" 2>&1
 STATUS=$?
@@ -49,9 +75,18 @@ check() {
   [no \"$1\"]"
 }
 check "uvcemu: device connected: 1d6b:0102"
-check "1 Webcam Emu"
+[ "$MODE" = v4l2 ] || check "1 Webcam Emu"
 check "uvcemu: commit: format 1, frame 1, interval 400000 (right)"
-if [ "$MODE" = mjpeg-bulk ]; then
+if [ "$MODE" = v4l2 ]; then
+    check "vt: open failed errno=13"
+    check "vt: /dev/video0 char=1 major=81"
+    check "vt: card \"Webcam Emu\" driver justos capture=1 streaming=1"
+    check "vt: 4 formats, 5 sizes, now 160x120 YUYV"
+    check "vt: 5 pictures of 38400 bytes (5 polled)"
+    check "vt: done"
+    check "uvcemu: alternate 0 (no bandwidth)"
+    WHAT="a Linux program on /dev/video0: refused, then mapped buffers and read()"
+elif [ "$MODE" = mjpeg-bulk ]; then
     check "camera 1: UVC 1.10, formats \[Mjpeg\], bulk endpoint 0x82"
     check "streaming 160x120 (Mjpeg) over bulk endpoint 0x82"
     check "uvcemu: bulk stream started"
@@ -66,18 +101,26 @@ else
     WHAT="probe, commit, isochronous stream, picture"
 fi
 # The four stripes: red, green, blue and white, give or take the rounding.
-LINE=$(grep -o "camera 1: 160x120, #[0-9a-f]* #[0-9a-f]* #[0-9a-f]* #[0-9a-f]*" "$WORK/out.txt" | head -1)
-if [ -z "$LINE" ]; then
-    missing="$missing
-  [no picture from camera 1]"
-elif ! python3 -I -c '
+stripes() {
+    LINE=$(grep -o "$1 #[0-9a-f]* #[0-9a-f]* #[0-9a-f]* #[0-9a-f]*" "$WORK/out.txt" | head -1)
+    if [ -z "$LINE" ]; then
+        missing="$missing
+  [no picture: $1]"
+    elif ! python3 -I -c '
 import sys
 want = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)]
-got = [tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in sys.argv[1].split()[3:7]]
+got = [tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in sys.argv[1].split()[-4:]]
 sys.exit(0 if all(abs(a - b) <= 24 for g, w in zip(got, want) for a, b in zip(g, w)) else 1)
 ' "$LINE"; then
-    missing="$missing
+        missing="$missing
   [colours wrong: $LINE]"
+    fi
+}
+if [ "$MODE" = v4l2 ]; then
+    stripes "vt: yuyv 160x120"
+    stripes "vt: bgr24 320x240"
+else
+    stripes "camera 1: 160x120,"
 fi
 grep -q "WRONG" "$WORK/out.txt" && missing="$missing
   [the emulator saw something wrong]"

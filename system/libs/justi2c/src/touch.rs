@@ -240,6 +240,8 @@ pub enum Event {
     Button(u8, bool),
     /// Wheel notches; positive scrolls down.
     Wheel(i32),
+    /// Horizontal wheel notches; positive scrolls right.
+    HWheel(i32),
     /// Three or more fingers moved this far (µm) since the swipe began.
     Swipe(i32, i32),
     /// The swipe's fingers lifted.
@@ -276,6 +278,7 @@ pub struct Gestures {
     rem_x: i32,
     rem_y: i32,
     rem_scroll: i32,
+    rem_hscroll: i32,
     /// Whether the touch scrolled (it is then no tap).
     scrolled: bool,
     /// Three fingers' travel (µm) since they touched, and whether that is
@@ -300,6 +303,7 @@ impl Gestures {
             rem_x: 0,
             rem_y: 0,
             rem_scroll: 0,
+            rem_hscroll: 0,
             scrolled: false,
             swipe: (0, 0),
             swiping: false,
@@ -349,6 +353,7 @@ impl Gestures {
             self.touch_travel = 0;
             self.scrolled = self.clicked.is_some();
             self.rem_scroll = 0;
+            self.rem_hscroll = 0;
             self.swipe = (0, 0);
             self.swiping = false;
             if self.tap_up_at.take().is_some() {
@@ -392,6 +397,14 @@ impl Gestures {
                     self.rem_scroll -= notches * SCROLL_UM;
                     self.scrolled = true;
                     out.push(Event::Wheel(notches));
+                }
+                // Sideways too: fingers moving left show what is right.
+                self.rem_hscroll -= dx;
+                let cols = self.rem_hscroll / SCROLL_UM;
+                if cols != 0 {
+                    self.rem_hscroll -= cols * SCROLL_UM;
+                    self.scrolled = true;
+                    out.push(Event::HWheel(cols));
                 }
             }
         } else if pointer_fingers >= 1 && !moved.is_empty() {

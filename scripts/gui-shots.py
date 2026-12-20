@@ -23,7 +23,11 @@ A script is a list of steps, one per line:
     release <x> <y>             ...and up again, there
     type <text>                 letters, digits, space and simple punctuation
     wheel up|down [n]           turn the mouse wheel n notches (up: away from
-                                the user)
+                                the user); left|right tilts it sideways (only
+                                QEMU's PS/2 mouse has that: see "mouse")
+    mouse <name>                the device the wheel and buttons go to, from
+                                QEMU's "info mice" (e.g. "mouse PS/2", then
+                                "mouse Tablet" to give them back)
     key <name>                  a QEMU key name: ret, esc, spc, tab, ctrl-spc...
     hold <name> / unhold <name> keep a key down (ctrl, shift, alt) and let go
     serial <text>               a command line typed on the serial console
@@ -391,6 +395,12 @@ def main():
                     for down in (True, False):
                         q.cmd("input-send-event", events=[{"type": "btn", "data": {"button": "wheel-" + a[0], "down": down}}])
                     time.sleep(0.05)
+            elif op == "mouse":
+                mice = q.cmd("human-monitor-command", **{"command-line": "info mice"})
+                idx = [l.split("Mouse #")[1].split(":")[0] for l in mice.splitlines() if "Mouse #" in l and rest in l]
+                if not idx:
+                    raise RuntimeError(f"no mouse {rest!r} in: {mice}")
+                q.cmd("human-monitor-command", **{"command-line": "mouse_set " + idx[0]})
             elif op in ("hold", "unhold"):
                 q.key_state(a[0], op == "hold")
                 time.sleep(0.05)

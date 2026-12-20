@@ -162,7 +162,7 @@ dependencies = [
 
 [[package]]
 name = "i2chid"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "justdrv",
  "justi2c",
@@ -433,7 +433,7 @@ dependencies = [
 
 [[package]]
 name = "ps2mouse"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "justdrv",
 ]
@@ -530,7 +530,7 @@ dependencies = [
 
 [[package]]
 name = "usbhid"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "justdrv",
 ]
@@ -574,7 +574,7 @@ dependencies = [
 
 [[package]]
 name = "virtioinput"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "justdrv",
  "justvirtio",

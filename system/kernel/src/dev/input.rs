@@ -67,6 +67,8 @@ pub struct Pointer {
     pub y: i32,
     pub buttons: u8,
     pub wheel: i32,
+    /// The horizontal wheel, counting up to the right.
+    pub hwheel: i32,
     /// The position is absolute (a tablet), not a sum of movements.
     pub absolute: bool,
     /// The last touch came from a finger or a pen on the screen (not a
@@ -130,7 +132,7 @@ static STATE: IrqLock<State> = IrqLock::new(State {
     gui_queue: VecDeque::new(),
     logo_since: 0,
     logo_used: false,
-    pointer: Pointer { x: 0, y: 0, buttons: 0, wheel: 0, absolute: false, touch: false },
+    pointer: Pointer { x: 0, y: 0, buttons: 0, wheel: 0, hwheel: 0, absolute: false, touch: false },
     pointer_seen: false,
     clicks: VecDeque::new(),
     swipe: (0, 0),
@@ -311,6 +313,7 @@ pub fn driver_event(_device: u32, kind: u32, code: u32, value: i32) {
                 justdk::AXIS_X => s.pointer.x = s.pointer.x.saturating_add(value),
                 justdk::AXIS_Y => s.pointer.y = s.pointer.y.saturating_add(value),
                 justdk::AXIS_WHEEL => s.pointer.wheel = s.pointer.wheel.saturating_add(value),
+                justdk::AXIS_HWHEEL => s.pointer.hwheel = s.pointer.hwheel.saturating_add(value),
                 _ => {}
             }
         }

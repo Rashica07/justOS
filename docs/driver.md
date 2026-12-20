@@ -328,7 +328,13 @@ spenta (bit *interrupt disable* del registro di comando PCI): l'evento
 alza l'interruzione di configurazione, e una linea che nessuno conferma
 tiene il processore nelle interruzioni.
 `make test-display` ha il caso `virtio2`: due monitor, prima duplicati, poi
-affiancati con `display mirror off`, ognuno con la sua metà dello schermo.
+affiancati con `display mirror off`, il principale a 1280x720 e l'altro ai
+1024x768 che chiede, ognuno con la sua parte dello schermo; `virtio2-size`
+porta poi il secondo a 1280x720 con `display size 1`. Il kernel chiede ai
+driver teste di misure diverse (`DisplayHead` ha già larghezza e altezza
+per ognuna); se un driver le rifiuta, le rimette tutte alla risoluzione del
+principale. Anche `intelgpu` le accetta: ogni pipe accesa dal firmware ha
+la sua misura.
 
 `intelgpu` non imposta ancora i modi (niente PLL né addestramento del
 collegamento DisplayPort), ma quando il firmware ha acceso più monitor
@@ -504,6 +510,26 @@ l'halt all'endpoint. `make test-cam` prova anche questo caso: la seconda
 passata (`scripts/test-cam.sh IMMAGINE mjpeg-bulk`) usa una webcam che
 manda Motion JPEG su bulk, con immagini JPEG che l'emulatore codifica da
 sé, e i colori passano dal decodificatore JPEG del kernel.
+
+#### La webcam per i programmi Linux e Windows (V4L2)
+
+Ogni camera è anche `/dev/video0`, `/dev/video1`... (carattere 81:N, con
+il nome in `/sys/class/video4linux/videoN/name`), come la mostra il V4L2 di
+Linux (`system/kernel/src/linux/v4l2.rs`). Offre YUYV, YU12, RGB24 e BGR24
+alla misura della camera e a 1280×720, 640×480, 352×288 e 320×240
+(l'immagine viene scalata), a 30 immagini al secondo. Le immagini arrivano
+con i buffer mappati (`REQBUFS`, `QUERYBUF`, `mmap`, `QBUF`, `STREAMON`,
+`poll`, `DQBUF`) o con `read()`: così le usano i programmi Linux
+(Cheese, OBS, Firefox con WebRTC) e i programmi Windows attraverso il filtro
+di cattura DirectShow di Wine (`qcap`, che legge BGR24 con `read()`).
+Aprire la camera chiede il permesso «Fotocamera» al programma
+(`linux.<programma>`); la camera resta accesa finché il programma la legge.
+
+`scripts/test-cam.sh IMMAGINE v4l2` (terza passata di `make test-cam`)
+compila `scripts/linux/v4l2-test.c` e lo esegue due volte: prima senza
+permesso (l'apertura fallisce con `EACCES`), poi con il permesso: cinque
+immagini YUYV dai buffer mappati e una BGR24 320×240 con `read()`, e in
+entrambe le quattro strisce devono tornare giuste.
 
 ### Bluetooth
 
@@ -727,8 +753,15 @@ controller GPIO che justOS non guida ancora: il driver legge il touchpad
 ogni 8 ms mentre lo si tocca e ogni 33 ms a riposo, e scarta i report
 ripetuti grazie al tempo di scansione. QEMU non ha un controller I²C
 DesignWare: le prove (`cargo test -p justi2c`) simulano il controller e un
-touchpad con le sue risposte, byte per byte. Manca ancora lo scorrimento
-orizzontale (l'interfaccia di input ha solo la rotella verticale).
+touchpad con le sue risposte, byte per byte.
+
+Lo scorrimento orizzontale passa per l'asse `AXIS_HWHEEL` (positivo verso
+destra): due dita di lato sul touchpad, l'uso AC Pan dei mouse HID (USB,
+I²C e Bluetooth), `REL_HWHEEL` dei dispositivi virtio e il quarto byte
+del mouse PS/2 IntelliMouse Explorer (`ps2mouse` 1.2.0). Arriva alle app
+come `Event::HScroll`, ai client Wayland come asse orizzontale di
+`wl_pointer` e ai programmi Windows come `WM_MOUSEHWHEEL`.
+`make test-wayland` lo prova con la rotella del mouse PS/2 di QEMU.
 
 ## Driver virtio
 
@@ -780,7 +813,7 @@ della scheda non funzionano.
 | `usbnet` | rete via USB: adattatori Ethernet, docking station, telefoni (CDC-ECM, CDC-NCM, RNDIS) | provato su QEMU `usb-net` (RNDIS) e su un adattatore emulato con usbredir (ECM, NCM: `make test-usbnet`); sull'hardware vero non verificato |
 | `usbaudio` | cuffie, casse, DAC e microfoni USB (classe audio 1 e 2, feedback asincrono) | provato su QEMU `usb-audio` (classe 1) e su una cuffia emulata con usbredir (classe 2, microfono: `make test-usbaudio`); sull'hardware vero non verificato |
 | `usbstorage` | chiavette e dischi USB (bulk-only, SCSI); espelle le chiavette Wi-Fi in modalità CD | provato, anche come disco di sistema; l'espulsione su una chiavetta emulata (`make test-modeswitch`) |
-| `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni o bulk, ricomposizione: `cargo test -p justdk`); provato su una webcam emulata con usbredir (`make test-cam`: probe, commit, flusso isocrono YUY2 e flusso bulk MJPEG, immagine e colori); sull'hardware vero non verificato |
+| `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni o bulk, ricomposizione: `cargo test -p justdk`); provato su una webcam emulata con usbredir (`make test-cam`: probe, commit, flusso isocrono YUY2 e flusso bulk MJPEG, immagine e colori, e un programma Linux su `/dev/video0`); sull'hardware vero non verificato |
 | `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU Intel 8260–AX211/BE200, MediaTek MT7921/MT7922/MT7902/MT7925 e Qualcomm QCA6174/QCA9377/WCN6855/WCN785x con il firmware | provato su un RTL8852BU, un Intel AX210, un MediaTek MT7922 e un Qualcomm QCA6174 emulati (`make test-bt`); sui chip veri non verificato |
 | `e1000` | Intel 82540/82545/82574 | provato |
 | `e1000` | Intel 8254x, 8257x, 82583 | stessa interfaccia, non provato su hardware |
