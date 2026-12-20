@@ -2539,6 +2539,12 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
             // goes round through several libraries shows as the calls with
             // the highest counts.
             let mut counts: Vec<(String, u32)> = Vec::new();
+            // Zero words per MiB (a big buffer left mostly empty shows as
+            // whole megabytes of zeros), and addresses in code no file
+            // backs (a JIT's, which a recursion through it pushes over and
+            // over): value, count, first offset in KiB, start of its area.
+            let mut zeros = [0u32; 8];
+            let mut jit: Vec<(u64, u32, u64, u64)> = Vec::new();
             // 32-bit code (a WoW64 Windows program) pushes 4-byte return
             // addresses: read the stack in words of the code's size.
             let size = if frame.cs == u64::from(crate::arch::gdt::USER_CODE32) { 4 } else { 8 };
@@ -2550,11 +2556,21 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
                     let mut b = [0u8; 8];
                     b[..size].copy_from_slice(w);
                     let v = u64::from_le_bytes(b);
+                    if v == 0 {
+                        zeros[(at / 1024) as usize] += 1;
+                    }
                     if v < 0x10000 || v >= 0x8000_0000_0000 {
                         continue;
                     }
                     let d = crate::linux::mm::describe(pid, v);
                     if d.starts_with('(') || d.starts_with("0x") || !d.contains('+') {
+                        if let Some(area) = crate::linux::mm::anon_code(pid, v) {
+                            if let Some(j) = jit.iter().position(|e| e.0 == v) {
+                                jit[j].1 += 1;
+                            } else if jit.len() < 64 {
+                                jit.push((v, 1, at, area));
+                            }
+                        }
                         continue;
                     }
                     if let Some(i) = counts.iter().position(|(s, _)| *s == d) {
@@ -2606,6 +2622,18 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
                 for (d, n) in counts.iter().take(10).filter(|c| c.1 > 1) {
                     calls.push_str(&alloc::format!(" {d} x{n}"));
                 }
+            }
+            if !jit.is_empty() {
+                jit.sort_by(|a, b| b.1.cmp(&a.1));
+                calls.push_str(" ... run-time code:");
+                for (v, n, at, area) in jit.iter().take(8) {
+                    calls.push_str(&alloc::format!(" {v:#x} (area {area:#x}) x{n} @{at}K"));
+                }
+            }
+            let words_mib = 1024 * 1024 / size as u32;
+            calls.push_str(" ... zero words per MiB:");
+            for (m, z) in zeros.iter().enumerate().take(read_kib.div_ceil(1024) as usize) {
+                calls.push_str(&alloc::format!(" {m}:{}%", z * 100 / words_mib));
             }
             calls.push_str(&alloc::format!(" ({read_kib} KiB read)"));
         }

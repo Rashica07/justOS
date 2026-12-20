@@ -1187,6 +1187,18 @@ pub fn describe(pid: u32, addr: u64) -> String {
     found.unwrap_or_else(|| alloc::format!("{addr:#x} (not mapped)"))
 }
 
+/// Whether `addr` in process `pid` is in executable memory that no file
+/// backs (code a program made at run time, such as a JIT's): the start of
+/// that area, for the journal when a stack overflows.
+pub fn anon_code(pid: u32, addr: u64) -> Option<u64> {
+    super::with_state_of(pid, |st| {
+        let (&start, v) = st.vmas.range(..=addr).next_back()?;
+        let anon = !matches!(v.backing, Backing::File(_) | Backing::SharedFile(_));
+        (addr < v.end && anon && v.prot & 4 != 0).then_some(start) // PROT_EXEC
+    })
+    .flatten()
+}
+
 /// The area around `addr` in process `pid`, for the journal when a page
 /// fault goes to the program: its bounds and protection, or where the
 /// nearest areas end and start when none holds it.
