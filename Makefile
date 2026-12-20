@@ -188,8 +188,9 @@ else
 TEST_IMAGE := $(BUILD)/justos-test.img
 endif
 ISO      := $(BUILD)/justos.iso
-# Size of the live CD's system volume (it lives in memory).
-LIVE_SIZE ?= 128M
+# Size of the live CD's system volume (it lives in memory). 128M ran out
+# once the Bluetooth and Wi-Fi firmware grew.
+LIVE_SIZE ?= 160M
 # App updates: the signing key (kept out of the repository) and where the
 # index is published (kernel/src/appupdate.rs looks there).
 UPDATES_KEY ?= $(HOME)/.justos-keys/updates.key
