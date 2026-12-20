@@ -2522,20 +2522,46 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
             start = (start | 0xfff) + 1;
             slice = user_slice(start, 8 * 1024);
         }
-        if let Ok(words) = slice {
+        if slice.is_ok() {
+            // Up to 256 KiB above it, so deep recursion shows where it began:
+            // a repeat of the call just before is counted, and past the first
+            // frames a call already listed is left out.
             let pid = task::current_pid();
-            for w in words.chunks_exact(8) {
-                let v = u64::from_le_bytes([w[0], w[1], w[2], w[3], w[4], w[5], w[6], w[7]]);
-                if v < 0x10000 || v >= 0x8000_0000_0000 {
-                    continue;
-                }
-                let d = crate::linux::mm::describe(pid, v);
-                if !d.starts_with('(') && !d.starts_with("0x") && d.contains('+') {
-                    calls.push_str(if calls.is_empty() { "; stack: " } else { " < " });
-                    calls.push_str(&d);
-                    if calls.len() > 1500 {
-                        break;
+            let mut seen: Vec<(String, usize)> = Vec::new();
+            'scan: for chunk in 0..32u64 {
+                let Ok(words) = user_slice(start + chunk * 8 * 1024, 8 * 1024) else { break };
+                for w in words.chunks_exact(8) {
+                    let v = u64::from_le_bytes([w[0], w[1], w[2], w[3], w[4], w[5], w[6], w[7]]);
+                    if v < 0x10000 || v >= 0x8000_0000_0000 {
+                        continue;
                     }
+                    let d = crate::linux::mm::describe(pid, v);
+                    if d.starts_with('(') || d.starts_with("0x") || !d.contains('+') {
+                        continue;
+                    }
+                    if let Some(last) = seen.last_mut() {
+                        if last.0 == d {
+                            last.1 += 1;
+                            continue;
+                        }
+                    }
+                    if seen.len() >= 8 && seen.iter().any(|(s, _)| *s == d) {
+                        continue;
+                    }
+                    seen.push((d, 1));
+                    if seen.len() >= 40 {
+                        break 'scan;
+                    }
+                }
+            }
+            for (d, n) in &seen {
+                calls.push_str(if calls.is_empty() { "; stack: " } else { " < " });
+                calls.push_str(d);
+                if *n > 1 {
+                    calls.push_str(&alloc::format!(" x{n}"));
+                }
+                if calls.len() > 1500 {
+                    break;
                 }
             }
         }
