@@ -583,6 +583,7 @@ impl Setup {
                 }
             }
         }
+        welcome_in_language();
         crate::profiles::install(self.oobe.profiles(), &o.profiles);
         self.done = true;
     }
@@ -1280,6 +1281,21 @@ pub fn done() -> bool {
     settings::get().setup_done
 }
 
+/// The welcome text in the home, in the language chosen (the system has it
+/// in Italian): replaced only if the user has not touched it.
+fn welcome_in_language() {
+    let lang = match justlang::current() {
+        justlang::Lang::It => return,
+        justlang::Lang::En => "en",
+        justlang::Lang::De => "de",
+    };
+    let (Ok(home), Ok(src)) = (fs::abs("sys:/home/welcome.txt"), fs::abs(&format!("sys:/system/welcome/{lang}.txt"))) else { return };
+    let Ok(text) = fs::read_file(&src) else { return };
+    if fs::read_file(&home).is_ok_and(|t| t.starts_with("Benvenuto in justOS!".as_bytes())) {
+        let _ = fs::write_file(&home, &text);
+    }
+}
+
 /// Marks the setup as completed without asking anything (for automation: the
 /// shell's `setup skip`); the name stays as it is, or "justOS" if none.
 pub fn skip() {
@@ -1289,6 +1305,7 @@ pub fn skip() {
         }
         s.setup_done = true;
     });
+    welcome_in_language();
 }
 
 /// Changes the computer's name and keeps it with the settings.
