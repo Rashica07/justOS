@@ -1340,7 +1340,7 @@ impl Client {
                 self.set_parent(surf, parent);
             }
             2 => {
-                t.title = a.text();
+                t.title = plain_title(&a.text());
                 if let Some(w) = &t.win {
                     w.lock().title = t.title.clone();
                 }
@@ -2424,7 +2424,15 @@ fn windows_frame(s: &Surface) -> Option<[i32; 4]> {
     };
     // The border is as wide on every side; the title bar's two ends (the
     // icon is a little inside the left one, the buttons inside the right).
-    let b = (0..12).find(|&b| title(b, b + 1) && title(w - 1 - b, b + 1))?;
+    let Some(b) = (0..12).find(|&b| title(b, b + 1) && title(w - 1 - b, b + 1)) else {
+        // No title bar of Wine's: a frame of its alone, round a window
+        // that has no caption (Office's installer, a dialog drawn as a
+        // popup), unless the program draws its own title row there.
+        if matches!(&s.role, Role::Top(t) if own_title(&t.app_id)) {
+            return None;
+        }
+        return bare_frame(s);
+    };
     let r = w - 1 - b;
     let mut bottom = b;
     while bottom < h && title(r, bottom) {
@@ -2436,6 +2444,77 @@ fn windows_frame(s: &Surface) -> Option<[i32; 4]> {
     let (uw, _) = s.size();
     let units = |v: i32| (v as i64 * uw as i64 / w.max(1) as i64) as i32;
     Some([units(b), units(bottom), units(b), units(b)])
+}
+
+/// The frame Wine draws round a window without a caption, in the colours
+/// winelook.py gives Windows's 3D elements (tools/linux/winelook.py): the
+/// desktop frames the window, so it is left out, as a frame with a title
+/// bar is ([`windows_frame`]). Known by its lines, each of one colour all
+/// along its side:
+///  - a thin border (`WS_BORDER`): one line of WindowFrame;
+///  - a dialog frame (`WS_DLGFRAME`, `DS_MODALFRAME`): a raised edge
+///    (ButtonLight then ButtonHilight at the left and top, ButtonDkShadow
+///    then ButtonShadow at the right and bottom) and a line of ButtonFace;
+///  - a sizing frame (`WS_THICKFRAME`): the same with two of ButtonFace.
+/// Returns the frame's width on each side (left, top, right, bottom;
+/// units), as [`windows_frame`].
+fn bare_frame(s: &Surface) -> Option<[i32; 4]> {
+    const FRAME: u32 = 0x0e_0d10;
+    const LIGHT: u32 = 0x3c_3a42;
+    const HILIGHT: u32 = 0x4e_4c54;
+    const FACE: u32 = 0x2c_2b31;
+    const SHADOW: u32 = 0x16_1519;
+    const DARK: u32 = 0x0e_0d10;
+    if let Some(g) = s.xdg().and_then(|x| x.geometry) {
+        if (g.x, g.y) != (0, 0) || (g.w, g.h) != s.size() {
+            return None;
+        }
+    }
+    let (x0, y0, w, h) = s.source_px();
+    if w < 48 || h < 32 {
+        return None;
+    }
+    let px = |x: i32, y: i32| s.px.get(((y0 + y) * s.pw + x0 + x) as usize).map_or(u32::MAX, |&v| v & 0xff_ffff);
+    // Line `k` in from a side (0: the outermost) is all of `colour`,
+    // checked at 16 points along the side, away from its corners.
+    let n = 16;
+    let line = |side: usize, k: i32, colour: u32| {
+        (0..n).all(|i| {
+            let (x, y) = match side {
+                0 => (k, 8 + (h - 16) * i / (n - 1)),
+                1 => (8 + (w - 16) * i / (n - 1), k),
+                2 => (w - 1 - k, 8 + (h - 16) * i / (n - 1)),
+                _ => (8 + (w - 16) * i / (n - 1), h - 1 - k),
+            };
+            px(x, y) == colour
+        })
+    };
+    let all = |k: i32, lt: u32, rb: u32| line(0, k, lt) && line(1, k, lt) && line(2, k, rb) && line(3, k, rb);
+    let width = if all(0, LIGHT, DARK) && all(1, HILIGHT, SHADOW) && all(2, FACE, FACE) {
+        // Two lines of ButtonFace: a sizing frame, unless the window's own
+        // content goes on in that colour (a dialog's), where one line more
+        // or less is not seen.
+        if all(3, FACE, FACE) && !all(4, FACE, FACE) {
+            4
+        } else {
+            3
+        }
+    } else if all(0, FRAME, FRAME) && !all(1, FRAME, FRAME) {
+        1
+    } else {
+        return None;
+    };
+    let (uw, _) = s.size();
+    let u = (width as i64 * uw as i64 / w.max(1) as i64) as i32;
+    Some([u, u, u, u])
+}
+
+/// A title as it is shown: without the invisible marks that set the
+/// direction of text (U+200E, U+200F, U+202A to U+202E, U+2066 to U+2069),
+/// which Office puts round its windows' titles ("\u{202a}Microsoft 365 e
+/// Office\u{202c}") and the desktop's typeface would draw as boxes.
+fn plain_title(t: &str) -> String {
+    t.chars().filter(|c| !matches!(c, '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}')).collect()
 }
 
 /// Windows programs (as Wine names them: the program's file) whose main
@@ -2682,4 +2761,97 @@ fn place(p: &Positioner, b: Rect) -> Rect {
         r.y = y0;
     }
     r
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A window `w` x `h` of `fill`, with lines round it: `lt[k]` and
+    /// `rb[k]` the colours of line `k` from the outside, at the left and
+    /// top and at the right and bottom.
+    fn framed(w: i32, h: i32, fill: u32, lt: &[u32], rb: &[u32]) -> Surface {
+        let mut s = Surface::new(1);
+        (s.pw, s.ph) = (w, h);
+        s.px = vec![0xff00_0000 | fill; (w * h) as usize];
+        for (k, (&a, &b)) in lt.iter().zip(rb).enumerate() {
+            let k = k as i32;
+            for x in k..w - k {
+                s.px[(k * w + x) as usize] = 0xff00_0000 | a;
+                s.px[((h - 1 - k) * w + x) as usize] = 0xff00_0000 | b;
+            }
+            for y in k..h - k {
+                s.px[(y * w + k) as usize] = 0xff00_0000 | a;
+                s.px[(y * w + w - 1 - k) as usize] = 0xff00_0000 | b;
+            }
+        }
+        s
+    }
+
+    const LT: [u32; 4] = [0x3c_3a42, 0x4e_4c54, 0x2c_2b31, 0x2c_2b31];
+    const RB: [u32; 4] = [0x0e_0d10, 0x16_1519, 0x2c_2b31, 0x2c_2b31];
+
+    #[test]
+    fn dialog_frame() {
+        // Office's installer: a dialog frame round white content.
+        let s = framed(659, 403, 0xff_ffff, &LT[..3], &RB[..3]);
+        assert_eq!(bare_frame(&s), Some([3, 3, 3, 3]));
+        assert_eq!(windows_frame(&s), Some([3, 3, 3, 3]));
+    }
+
+    #[test]
+    fn sizing_frame() {
+        let s = framed(400, 300, 0xff_ffff, &LT, &RB);
+        assert_eq!(bare_frame(&s), Some([4, 4, 4, 4]));
+        // A dialog of ButtonFace: three lines, the rest is its content.
+        let s = framed(400, 300, 0x2c_2b31, &LT[..3], &RB[..3]);
+        assert_eq!(bare_frame(&s), Some([3, 3, 3, 3]));
+    }
+
+    #[test]
+    fn thin_border() {
+        let s = framed(300, 200, 0x24_2329, &[0x0e_0d10], &[0x0e_0d10]);
+        assert_eq!(bare_frame(&s), Some([1, 1, 1, 1]));
+    }
+
+    #[test]
+    fn no_frame() {
+        // Content to the edge, or an edge of colours Wine does not use.
+        assert_eq!(bare_frame(&framed(300, 200, 0xff_ffff, &[], &[])), None);
+        assert_eq!(bare_frame(&framed(300, 200, 0xff_ffff, &[0xd0_d0d0], &[0xd0_d0d0])), None);
+        // A raised edge on one side only.
+        let mut s = framed(300, 200, 0xff_ffff, &LT[..3], &RB[..3]);
+        for y in 0..200 {
+            s.px[y * 300 + 299] = 0xffff_ffff;
+        }
+        assert_eq!(bare_frame(&s), None);
+    }
+
+    #[test]
+    fn own_title_keeps_its_edge() {
+        let mut s = framed(659, 403, 0xff_ffff, &LT[..3], &RB[..3]);
+        s.role = Role::Top(Top {
+            xdg: Xdg::default(),
+            id: 2,
+            win: None,
+            title: String::new(),
+            app_id: String::from("WINWORD.EXE"),
+            min: (0, 0),
+            max: (0, 0),
+            popups: Vec::new(),
+            asked: (0, 0),
+            maximized: false,
+            nc: None,
+            key: 1,
+            parent: 0,
+        });
+        assert_eq!(windows_frame(&s), None);
+    }
+
+    #[test]
+    fn titles_without_direction_marks() {
+        assert_eq!(plain_title("\u{202a}Microsoft 365 e Office\u{202c}"), "Microsoft 365 e Office");
+        assert_eq!(plain_title("\u{200f}Documento1 - Word"), "Documento1 - Word");
+        assert_eq!(plain_title("Senza titolo"), "Senza titolo");
+    }
 }
