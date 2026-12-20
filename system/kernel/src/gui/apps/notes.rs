@@ -588,8 +588,8 @@ impl Notes {
         let y = m.bottom() - STATUS_H / 2 - 4;
         let left = format!(
             "{words} {} · {chars} {}",
-            if words == 1 { "parola" } else { "parole" },
-            if chars == 1 { "carattere" } else { "caratteri" }
+            justlang::tr(if words == 1 { "parola" } else { "parole" }),
+            justlang::tr(if chars == 1 { "carattere" } else { "caratteri" })
         );
         k.text_mid(c, Font::Small, m.x + 22, y, &left, ui::text_dim());
         let found = self.area.marks.len();

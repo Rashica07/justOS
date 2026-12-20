@@ -96,6 +96,32 @@ pub const BUILT_IN: [(&str, &str, &str); 26] = [
     ("welcome", "Da Windows a justOS", "info"),
 ];
 
+/// Other words that find a built-in app in the launcher, in the three
+/// languages: what people call it elsewhere, what it does.
+const KEYWORDS: &[(&str, &str)] = &[
+    ("monitor", "activity monitor processes processi task manager taskmgr aufgaben prozesse"),
+    ("files", "finder explorer esplora documents documenti dateien ordner"),
+    ("textedit", "notepad blocco note texteditor"),
+    ("calculator", "rechner calc"),
+    ("store", "app store shop negozio apps"),
+    ("settings", "preferences preferenze control panel pannello di controllo einstellungen systemsteuerung"),
+    ("terminal", "console shell prompt cmd"),
+    ("about", "about info system"),
+    ("photos", "pictures gallery immagini galleria bilder fotos"),
+    ("music", "songs canzoni lieder audio player"),
+    ("clock", "alarm sveglia timer stopwatch cronometro wecker uhr"),
+    ("trash", "bin recycle papierkorb"),
+    ("connect", "phone telefono android telefon handy connect"),
+    ("share", "airdrop send invia senden"),
+    ("viewer", "preview viewer vorschau"),
+    ("disks", "disk partitions partizioni datenträger"),
+];
+
+/// Do the other words of app `id` start with `q` (lower case)?
+pub fn keyword_matches(id: &str, q: &str) -> bool {
+    !q.is_empty() && KEYWORDS.iter().any(|(k, words)| *k == id && words.split(' ').any(|w| w.starts_with(q)))
+}
+
 /// The just apps, written in justScript and installed with the system:
 /// folder in `JUST_DIR` (a justScript project), name, icon. None for now:
 /// JustChords, JustClip, JustConvert and JustCode come from the Negozio,

@@ -971,6 +971,54 @@ Send to phone
 Invio a {}
 Sending to {}
 
+Roma
+Rome
+
+Londra
+London
+
+Lisbona
+Lisbon
+
+Parigi
+Paris
+
+Berlino
+Berlin
+
+Zurigo
+Zurich
+
+Atene
+Athens
+
+Bucarest
+Bucharest
+
+Mosca
+Moscow
+
+Il Cairo
+Cairo
+
+Pechino
+Beijing
+
+San Paolo
+São Paulo
+
+parola
+word
+
+parole
+words
+
+carattere
+character
+
+caratteri
+characters
+
 
 # About
 

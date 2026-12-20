@@ -971,6 +971,57 @@ An das Telefon senden
 Invio a {}
 Wird an {} gesendet
 
+Roma
+Rom
+
+Londra
+London
+
+Lisbona
+Lissabon
+
+Parigi
+Paris
+
+Berlino
+Berlin
+
+Zurigo
+Zürich
+
+Atene
+Athen
+
+Bucarest
+Bukarest
+
+Mosca
+Moskau
+
+Il Cairo
+Kairo
+
+India
+Indien
+
+Pechino
+Peking
+
+San Paolo
+São Paulo
+
+parola
+Wort
+
+parole
+Wörter
+
+carattere
+Zeichen
+
+caratteri
+Zeichen
+
 
 # About
 

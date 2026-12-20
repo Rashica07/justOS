@@ -2588,7 +2588,12 @@ impl Desktop {
         // The app's name as shown (in the system's language) or as it is.
         let name = |i: usize| &self.sh.entries[i].name;
         (0..self.sh.entries.len())
-            .filter(|&i| q.is_empty() || launchpad::matches(name(i), q) || launchpad::matches(&justlang::tr(name(i)), q))
+            .filter(|&i| {
+                q.is_empty()
+                    || launchpad::matches(name(i), q)
+                    || launchpad::matches(&justlang::tr(name(i)), q)
+                    || matches!(self.sh.entries[i].launch, Launch::App(id) if apps::keyword_matches(id, &q.to_lowercase()))
+            })
             .collect()
     }
 
