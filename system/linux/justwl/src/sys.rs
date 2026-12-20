@@ -71,6 +71,7 @@ extern "C" {
     fn read(fd: i32, buf: *mut c_void, n: usize) -> isize;
     fn pread(fd: i32, buf: *mut c_void, n: usize, off: i64) -> isize;
     fn fcntl(fd: i32, cmd: i32, ...) -> i32;
+    fn kill(pid: i32, sig: i32) -> i32;
 }
 
 const SOL_SOCKET: i32 = 1;
@@ -304,6 +305,15 @@ pub fn write_all(fd: RawFd, data: &[u8], ms: u64) -> bool {
         }
     }
     true
+}
+
+/// Whether process `pid` still runs (0: not known, taken as running).
+pub fn alive(pid: u32) -> bool {
+    const ESRCH: i32 = 3;
+    if pid == 0 || unsafe { kill(pid as i32, 0) } == 0 {
+        return true;
+    }
+    io::Error::last_os_error().raw_os_error() != Some(ESRCH)
 }
 
 pub fn poke(fd: RawFd) {

@@ -1184,11 +1184,23 @@ pub fn describe(pid: u32, addr: u64) -> String {
 /// The area around `addr` in process `pid`, for the journal when a page
 /// fault goes to the program: its bounds and protection, or where the
 /// nearest areas end and start when none holds it.
+/// What an area holds, for the journal: the file and where in it.
+fn backing_name(v: &Vma) -> String {
+    let file = |name: &str| String::from(name.rsplit('/').next().unwrap_or(name));
+    match &v.backing {
+        Backing::Anon => String::from("anonymous"),
+        Backing::File(f) => alloc::format!("{} at {:#x} of {:#x}", file(&f.name), v.off, f.size),
+        Backing::Shm(m, shared) => alloc::format!("{} ({})", m.name, if *shared { "shared" } else { "private" }),
+        Backing::SharedFile(f) => alloc::format!("{} at {:#x} (shared)", file(&f.name), v.off),
+        Backing::Device(_) => String::from("device"),
+    }
+}
+
 pub fn area_at(pid: u32, addr: u64) -> String {
     super::with_state_of(pid, |st| {
-        let below = st.vmas.range(..=addr).next_back().map(|(&s, v)| (s, v.end, v.prot));
+        let below = st.vmas.range(..=addr).next_back().map(|(&s, v)| (s, v.end, v.prot, backing_name(v)));
         match below {
-            Some((s, e, prot)) if addr < e => alloc::format!("area {s:#x}-{e:#x} prot {prot}"),
+            Some((s, e, prot, what)) if addr < e => alloc::format!("area {s:#x}-{e:#x} prot {prot}, {what}"),
             _ => {
                 let above = st.vmas.range(addr..).next().map(|(&s, _)| s);
                 alloc::format!("no area: the one below ends at {:#x}, the next starts at {:#x}", below.map_or(0, |b| b.1), above.unwrap_or(0))

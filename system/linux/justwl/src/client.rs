@@ -579,6 +579,7 @@ pub fn serve(sock: UnixStream) {
 impl Client {
     fn run(mut self) {
         crate::debug!("client {} connected", self.pid);
+        let mut checked = crate::sys::uptime_ms();
         loop {
             let wait = match self.timers.iter().map(|t| t.0).min() {
                 Some(t) => t.saturating_sub(crate::sys::uptime_ms()).clamp(1, 1000),
@@ -615,6 +616,17 @@ impl Client {
             self.flush();
             if !open || self.dead {
                 break;
+            }
+            // The process that connected ended, but the socket stayed open:
+            // a descriptor of it still in flight in another socket (Wine's
+            // named pipes pass socket pairs around). Its windows go anyway.
+            let now = crate::sys::uptime_ms();
+            if now >= checked + 2000 {
+                checked = now;
+                if !crate::sys::alive(self.pid) {
+                    crate::debug!("client {}: its process ended", self.pid);
+                    break;
+                }
             }
         }
         // The windows go with the client.
