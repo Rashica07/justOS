@@ -290,7 +290,61 @@ pub mod reg {
     pub const PLANE_STRIDE: usize = 0x7_0188;
     pub const PLANE_SIZE: usize = 0x7_0190;
     pub const PLANE_SURF: usize = 0x7_019C;
+    pub const PLANE_POS: usize = 0x7_018C;
+    pub const PLANE_OFFSET: usize = 0x7_01A4;
     pub const PIPE_STRIDE: usize = 0x1000;
+    pub const PLANE_ENABLE: u32 = 1 << 31;
+    pub const TRANSCONF_ENABLE: u32 = 1 << 31;
+}
+
+/// How a linear plane's surface must be aligned in the global GTT.
+pub const PLANE_SURF_ALIGN: u64 = 256 << 10;
+/// The widest stride a linear plane takes, in bytes.
+pub const PLANE_MAX_STRIDE: u32 = 32 << 10;
+
+/// A pipe the firmware left lit: its number and its size in pixels.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct LitPipe {
+    pub pipe: usize,
+    pub width: u32,
+    pub height: u32,
+}
+
+/// What one plane is set to: its registers' values.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PlaneSetting {
+    pub pipe: usize,
+    /// PLANE_STRIDE, in 64-byte units.
+    pub stride: u32,
+    /// PLANE_OFFSET: y << 16 | x, in pixels.
+    pub offset: u32,
+    /// PLANE_SIZE: (height - 1) << 16 | (width - 1).
+    pub size: u32,
+    pub surf: u32,
+}
+
+/// The planes that show `heads` (output index, x, y, width, height) of a
+/// 32-bit framebuffer `width` pixels wide mapped at global GTT `surf`, on
+/// the lit `pipes` (output n is `pipes[n]`). A head may be smaller than its
+/// pipe (the rest stays black) but not larger: the driver does not change
+/// modes. None when it cannot be shown.
+pub fn plan_planes(pipes: &[LitPipe], width: u32, surf: u64, heads: &[(u32, u32, u32, u32, u32)]) -> Option<Vec<PlaneSetting>> {
+    let pitch = width.checked_mul(4)?;
+    if pitch == 0 || pitch > PLANE_MAX_STRIDE || !pitch.is_multiple_of(64) || !surf.is_multiple_of(PLANE_SURF_ALIGN) || surf > u32::MAX as u64 {
+        return None;
+    }
+    let mut out: Vec<PlaneSetting> = Vec::new();
+    for &(output, x, y, w, h) in heads {
+        let p = pipes.get(output as usize)?;
+        if w == 0 || h == 0 || w > p.width || h > p.height || x.checked_add(w)? > width || x > 0x1FFF || y > 0x1FFF {
+            return None;
+        }
+        if out.iter().any(|s| s.pipe == p.pipe) {
+            return None;
+        }
+        out.push(PlaneSetting { pipe: p.pipe, stride: pitch / 64, offset: y << 16 | x, size: (h - 1) << 16 | (w - 1), surf: surf as u32 });
+    }
+    Some(out)
 }
 
 /// A masked register write: the upper half says which bits change.
@@ -674,6 +728,24 @@ mod tests {
         assert_eq!(stolen_size(ctrl), 160 << 20);
         assert_eq!(stolen_size(0xF000), 4 << 20);
         assert_eq!(gsm_size(0), 0);
+    }
+
+    #[test]
+    fn planes() {
+        let pipes = [LitPipe { pipe: 0, width: 1920, height: 1080 }, LitPipe { pipe: 2, width: 2560, height: 1440 }];
+        // Side by side: 3840 wide, the second monitor from x = 1920.
+        let s = plan_planes(&pipes, 3840, 0x1000_0000, &[(0, 0, 0, 1920, 1080), (1, 1920, 0, 1920, 1080)]).unwrap();
+        assert_eq!(s[0], PlaneSetting { pipe: 0, stride: 240, offset: 0, size: 1079 << 16 | 1919, surf: 0x1000_0000 });
+        assert_eq!(s[1].pipe, 2);
+        assert_eq!(s[1].offset, 1920);
+        // Mirror: both show 0,0.
+        let m = plan_planes(&pipes, 1920, 0x1000_0000, &[(0, 0, 0, 1920, 1080), (1, 0, 0, 1920, 1080)]).unwrap();
+        assert_eq!(m[1].offset, 0);
+        // Larger than the pipe, an unknown output, a misaligned surface, too wide.
+        assert!(plan_planes(&pipes, 2560, 0x1000_0000, &[(0, 0, 0, 2560, 1440)]).is_none());
+        assert!(plan_planes(&pipes, 1920, 0x1000_0000, &[(2, 0, 0, 1920, 1080)]).is_none());
+        assert!(plan_planes(&pipes, 1920, 0x1000_1000, &[(0, 0, 0, 1920, 1080)]).is_none());
+        assert!(plan_planes(&pipes, 3 * 3840, 0x1000_0000, &[(0, 0, 0, 1920, 1080)]).is_none());
     }
 
     #[test]
