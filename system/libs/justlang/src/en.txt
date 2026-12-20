@@ -959,6 +959,9 @@ Every row, column and box with the numbers 1 to 9.
 Il gioco del tris contro il computer.
 Tic-tac-toe against the computer.
 
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} wanted to send you {}, but there is not enough space
+
 
 # About
 

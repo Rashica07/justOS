@@ -23,7 +23,7 @@ use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec;
 use alloc::vec::Vec;
-use core::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicUsize, Ordering};
 use justjson::Value;
 use justtls::sha2::Sha256;
 
@@ -163,6 +163,14 @@ static STAGED: IrqLock<Vec<String>> = IrqLock::new(Vec::new());
 static NEXT_ID: AtomicU32 = AtomicU32::new(1);
 static STARTED: AtomicBool = AtomicBool::new(false);
 /// When the window last looked for devices: it asks around while open.
+/// Connections being received now; more wait for one to end (a peer
+/// that opens hundreds cannot fill the system with tasks).
+static RECEIVING: AtomicUsize = AtomicUsize::new(0);
+const MAX_RECEIVING: usize = 4;
+/// Offers waiting for an answer at once; more are refused (no wall of popups).
+const MAX_ASKING: usize = 3;
+/// Room left in the disk after a transfer.
+const SPARE: u64 = 64 << 20;
 static LOOKING: AtomicU64 = AtomicU64::new(0);
 
 /// Whether the devices nearby see this computer (and may send to it).
@@ -352,11 +360,13 @@ fn serve() {
             }
         }
         while let Some(conn) = tcp::try_accept(listener) {
-            if !on {
+            if !on || RECEIVING.load(Ordering::Relaxed) >= MAX_RECEIVING {
                 tcp::close(conn);
                 continue;
             }
+            RECEIVING.fetch_add(1, Ordering::Relaxed);
             if crate::task::spawn("share-recv", move || incoming(conn)).is_none() {
+                RECEIVING.fetch_sub(1, Ordering::Relaxed);
                 tcp::close(conn);
             }
         }
@@ -571,6 +581,7 @@ fn incoming(conn: tcp::Conn) {
         }
     }
     tcp::close(conn);
+    RECEIVING.fetch_sub(1, Ordering::Relaxed);
 }
 
 fn receive(link: &mut Link) -> Result<(), &'static str> {
@@ -590,13 +601,22 @@ fn receive(link: &mut Link) -> Result<(), &'static str> {
     if files.is_empty() && text.as_deref().is_none_or(str::is_empty) {
         return Err("empty offer");
     }
-    let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
-    let size: u64 = files.iter().map(|f| f.1).sum();
+    if OFFERS.lock().len() >= MAX_ASKING {
+        return link.send(REJECT, &[]);
+    }
+    let size: u64 = files.iter().fold(0u64, |a, f| a.saturating_add(f.1));
     let what = match files.len() {
         0 => String::from("Testo"),
         1 => files[0].0.clone(),
         n => format!("{n} file"),
     };
+    // What does not fit is refused at once, without asking.
+    let free = crate::fs::volume("sys").map_or(u64::MAX, |v| v.space().1);
+    if size.saturating_add(SPARE) > free {
+        crate::gui::notify("JustShare", &format!("{name} voleva inviarti {what}, ma non c'è abbastanza spazio"), "share");
+        return link.send(REJECT, &[]);
+    }
+    let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
     TRANSFERS.lock().push(Transfer { id, peer: name.clone(), what: what.clone(), done: 0, size, out: false, code, state: State::Asking, ended: 0 });
     OFFERS.lock().push((Offer { id, from: name.clone(), files: files.clone(), text: text.clone(), code }, None));
     crate::dev::input::wake_gui_soon();

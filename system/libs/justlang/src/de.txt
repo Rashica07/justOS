@@ -959,6 +959,9 @@ Jede Zeile, Spalte und jedes Feld mit den Zahlen 1 bis 9.
 Il gioco del tris contro il computer.
 Tic-Tac-Toe gegen den Computer.
 
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} wollte dir {} senden, aber es ist nicht genug Platz frei
+
 
 # About
 
