@@ -1116,8 +1116,9 @@ pub fn syscall(frame: &mut TrapFrame) {
         58 => thread::sys_vfork(frame),
         _ => dispatch(n, a),
     };
-    // clone3 is left to fail on purpose: callers fall back to clone.
-    if ret == -err::ENOSYS && n != 435 {
+    // clone3 and copy_file_range are left to fail on purpose: callers fall
+    // back to clone and to read and write.
+    if ret == -err::ENOSYS && n != 435 && n != 326 {
         crate::debug!("linux", "{}: unimplemented syscall {n}", user::current_name());
     }
     if trace && (!failed_only || (-4095..0).contains(&ret)) {
