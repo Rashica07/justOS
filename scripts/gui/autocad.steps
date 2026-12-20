@@ -54,7 +54,26 @@ shot inst4
 wait 600
 serial ./wine64 cmd /c dir c:
 shot inst5
+# It slows down past 80% (4, 35, 59, 67, 74, 80% in the first 50
+# minutes): another hour to finish, then AutoCAD itself.
+wait 600
+shot inst6
+wait 600
+shot inst7
+wait 600
+shot inst8
+wait 600
+shot inst9
+wait 600
+shot inst10
+wait 600
+shot inst11
 serial ./wine64 cmd /c dir "c:\Program Files\Autodesk\AutoCAD 2027\acad.exe"
+serial ./wine64 "c:\Program Files\Autodesk\AutoCAD 2027\acad.exe" &
+wait 300
+shot acad0
+wait 300
+shot acad1
 # Off, so that what the installer wrote is on the disk (its logs, for the
 # workflow's collect input).
 # The installer's own logs (ODIS) in the serial log: artifacts cannot be
