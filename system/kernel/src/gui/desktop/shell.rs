@@ -2585,7 +2585,11 @@ impl Desktop {
     /// The apps the query matches (indices into the entries).
     fn lp_list(&self) -> Vec<usize> {
         let q = self.sh.query.trim();
-        (0..self.sh.entries.len()).filter(|&i| q.is_empty() || launchpad::matches(&self.sh.entries[i].name, q)).collect()
+        // The app's name as shown (in the system's language) or as it is.
+        let name = |i: usize| &self.sh.entries[i].name;
+        (0..self.sh.entries.len())
+            .filter(|&i| q.is_empty() || launchpad::matches(name(i), q) || launchpad::matches(&justlang::tr(name(i)), q))
+            .collect()
     }
 
     fn lp_open(&mut self, l: &mut Looper, i: usize) {

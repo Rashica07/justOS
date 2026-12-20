@@ -167,7 +167,7 @@ pub fn find(query: &str, index: &mut Index) -> Vec<Found> {
         return out;
     }
     for &(words, name, detail, app) in SETTINGS {
-        if words.split(' ').any(|w| w.starts_with(&q)) || name.to_lowercase().contains(&q) {
+        if words.split(' ').any(|w| w.starts_with(&q)) || name.to_lowercase().contains(&q) || justlang::tr(name).to_lowercase().contains(&q) {
             let icon = super::BUILT_IN.iter().find(|(id, _, _)| *id == app).map_or("settings", |(_, _, i)| i);
             out.push(Found {
                 section: "Impostazioni",
