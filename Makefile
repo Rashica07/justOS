@@ -215,7 +215,7 @@ ifeq ($(PROFILE),release)
 CARGO_PROFILE := --release
 endif
 
-.PHONY: photos all uefi system tools justwl live-root root linux-root image wine-image test-image iso run-iso test-iso run run-q35 run-nvme run-uefi test test-uefi test-drivers test-windisks test-compat test-audio test-display test-acpi test-bt test-cam test-net test-firefox-net test-linux test-wayland test-winprep test-wine-audio test-gtk test-update shots assets check updates clean $(PACKAGES) shots-install test-install test-secureboot test-wifi test-win3d
+.PHONY: photos all uefi system tools justwl live-root root linux-root image wine-image test-image iso run-iso test-iso run run-q35 run-nvme run-uefi test test-uefi test-drivers test-windisks test-compat test-audio test-display test-acpi test-bt test-cam test-touch test-net test-firefox-net test-linux test-wayland test-winprep test-wine-audio test-gtk test-update shots assets check updates clean $(PACKAGES) shots-install test-install test-secureboot test-wifi test-win3d
 
 all: image
 
@@ -400,6 +400,9 @@ test-bt: test-image
 
 test-cam: test-image
 	scripts/test-cam.sh $(TEST_IMAGE)
+
+test-touch: test-image
+	scripts/test-touch.sh $(TEST_IMAGE)
 
 test-net: test-image
 	scripts/test-net.sh $(TEST_IMAGE)

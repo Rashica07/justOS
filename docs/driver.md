@@ -590,6 +590,17 @@ suo) e che il tono stia nella sottobanda giusta, poi la sospensione nel
 silenzio e il ritorno senza uscita quando si scollegano. È un'emulazione scritta dalle
 stesse specifiche: il chip vero si conferma solo sul computer vero.
 
+## Schermi touch USB
+
+Gli schermi touch USB sono dispositivi HID con la pagina digitizer: `usbhid`
+li legge con `justdk::hid` (id dei report, più dita, numero di contatti) e
+fa del primo dito il puntatore assoluto con il tasto sinistro premuto. QEMU
+non ne ha uno: `make test-touch` (`scripts/test-touch.sh`) collega con
+usbredir uno schermo multitouch emulato (`scripts/touchemu.py`, descritto
+come li vuole Windows). Il dito resta giù 40 secondi, un secondo dito si
+aggiunge per 10; il comando `pointer` della console seriale deve dare la
+posizione giusta con il tasto premuto, poi il tasto rilasciato.
+
 ## Touchpad dei portatili (I2C)
 
 Quasi tutti i portatili da Skylake in poi hanno il touchpad (e spesso il
@@ -674,7 +685,7 @@ della scheda non funzionano.
 | `ehci` | controller USB 2 (per classe PCI), con i compagni UHCI/OHCI | provato, anche con collegamento a caldo |
 | `uhci` | controller USB 1.1 Intel/VIA (per classe PCI) | provato, anche con hub |
 | `ohci` | controller USB 1.1 degli altri produttori (per classe PCI) | provato, anche con hub |
-| `usbhid` | tastiere, mouse e tavolette USB | provato |
+| `usbhid` | tastiere, mouse, tavolette e schermi touch USB (multitouch HID: il primo dito è il puntatore) | provato; gli schermi touch su uno emulato con usbredir (`make test-touch`) |
 | `usbstorage` | chiavette e dischi USB (bulk-only, SCSI) | provato, anche come disco di sistema |
 | `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni, ricomposizione: `cargo test -p justdk`); provato su una webcam emulata con usbredir (`make test-cam`: probe, commit, flusso isocrono, immagine e colori); sull'hardware vero non verificato |
 | `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU Intel 8260–AX211/BE200 e MediaTek MT7921/MT7922/MT7902/MT7925 con il firmware | provato su un RTL8852BU, un Intel AX210 e un MediaTek MT7922 emulati (`make test-bt`); sui chip veri non verificato |

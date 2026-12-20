@@ -1560,6 +1560,16 @@ impl Shell {
             },
             "display" => self.display(rest.first().copied(), rest.get(1).copied()),
             "fps" => self.fps(rest.first().copied()),
+            // Where the pointer is, to try mice, tablets and touch screens
+            // from the serial console.
+            "pointer" => match crate::dev::input::pointer() {
+                Some(p) => {
+                    let (w, h) = crate::console::pixel_size().unwrap_or((justdk::ABS_MAX as usize + 1, justdk::ABS_MAX as usize + 1));
+                    let how = if p.touch { "touch" } else if p.absolute { "absolute" } else { "relative" };
+                    println!("pointer: {} {} of {w}x{h}, buttons {}, {how}", p.x, p.y, p.buttons);
+                }
+                None => println!("pointer: none yet"),
+            },
             "gesture" => match (rest.first().copied(), rest.get(1).and_then(|v| v.parse::<i32>().ok())) {
                 (Some("end"), None) => crate::dev::input::inject_swipe(crate::dev::input::Swipe::End),
                 (Some(x), Some(y)) if x.parse::<i32>().is_ok() => {
