@@ -52,8 +52,9 @@ Su USB cambia solo il trasporto, il resto dei passi è identico:
 
 Molte chiavette all'inizio si presentano come un CD-ROM con il driver per
 Windows (per esempio `0bda:1a2b`) e diventano Wi-Fi solo dopo un comando
-di espulsione: questo cambio di modo non c'è ancora, e una chiavetta così
-resta un disco finché non lo si fa altrove. Manca anche il passaggio
+di espulsione: lo manda `usbstorage` appena le vede (la tabella
+`MODESWITCH`, con i dati di usb_modeswitch), e la chiavetta torna con l'id
+Wi-Fi. `make test-modeswitch` lo prova con una chiavetta emulata. Manca il passaggio
 facoltativo a USB 3 delle RTL8822BU/CU.
 
 I passi:
