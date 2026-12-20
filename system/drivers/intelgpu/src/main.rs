@@ -105,9 +105,27 @@ struct Gpu {
     fb_phys: Option<u64>,
 }
 
+/// Intel graphics this driver does not start (Arc cards, Haswell and older,
+/// Atom): the screen under the right name.
+fn probe_other(dev: &DeviceInfo) -> Status {
+    let name = format!("Intel {}", intel_gt::other_name(dev.device));
+    let shown = take_screen(dev, &name);
+    justdrv::info!(
+        "intelgpu stage 1: {:04x}:{:04x}, {name}: screen {}; not started (only Skylake to Raptor Lake for now)",
+        dev.vendor,
+        dev.device,
+        if shown { "kept" } else { "not on this card" }
+    );
+    if shown {
+        OK
+    } else {
+        E_NODEV
+    }
+}
+
 fn probe(dev: &DeviceInfo) -> Status {
     let Some(plat) = intel_gt::platform(dev.device) else {
-        return E_NODEV;
+        return probe_other(dev);
     };
     let bar0 = dev.resources[0];
     if bar0.kind != RES_MEMORY || bar0.base == 0 || bar0.size < (4 << 20) {
@@ -420,7 +438,7 @@ impl Hw {
         cmds.extend_from_slice(&intel_gt::store_dword(hwsp.ggtt + 0x100, MAGIC));
         cmds.extend_from_slice(&intel_gt::store_register((reg::RCS_BASE + reg::RING_TIMESTAMP) as u32, hwsp.ggtt + 0x104));
         cmds.extend_from_slice(&intel_gt::store_dword(hwsp.ggtt + 0x108, MAGIC + 1));
-        while cmds.len() % 2 != 0 {
+        while !cmds.len().is_multiple_of(2) {
             cmds.push(intel_gt::MI_NOOP);
         }
         for (i, &c) in cmds.iter().enumerate() {
@@ -470,7 +488,7 @@ impl Hw {
         cmds.extend_from_slice(&intel_gt::store_dword(hwsp.ggtt + 0x10C, MAGIC + 2));
         cmds.extend_from_slice(&intel_gt::batch_start(BATCH));
         cmds.extend_from_slice(&intel_gt::store_dword(hwsp.ggtt + 0x110, MAGIC + 4));
-        while cmds.len() % 2 != 0 {
+        while !cmds.len().is_multiple_of(2) {
             cmds.push(intel_gt::MI_NOOP);
         }
         for (i, &c) in cmds.iter().enumerate().skip(at) {

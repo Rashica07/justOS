@@ -1,6 +1,8 @@
 # Intel integrated graphics, Skylake (Gen9) to Raptor Lake (Xe-LP); Meteor
 # Lake, Arrow Lake and Lunar Lake are recognised. It keeps the firmware's
-# screen, reads the chip and makes the render engine run commands.
+# screen, reads the chip and makes the render engine run commands. Every
+# other Intel display device (Arc cards, Haswell and older) keeps its screen
+# under the right name through the pci-vendor rule.
 name        = intelgpu
 version     = 0.1.0
 class       = display
@@ -202,3 +204,4 @@ match       = pci 8086:7dd1     # ARL
 match       = pci 8086:6420     # LNL
 match       = pci 8086:64a0     # LNL
 match       = pci 8086:64b0     # LNL
+match       = pci-vendor 8086 03
