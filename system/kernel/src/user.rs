@@ -2509,10 +2509,107 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
     };
     // A Linux program may handle it (SIGSEGV and the like); the journal
     // says where it was all the same.
+    // A stack overflow (the fault just by the stack pointer): the return
+    // addresses on the stack say which calls went round, for the journal.
+    let mut calls = String::new();
+    if frame.vector == 14 && cr2.abs_diff(frame.rsp) < 0x10000 {
+        // The faulting push leaves rsp inside the guard area itself: start
+        // the scan at the first readable page above it.
+        let mut start = frame.rsp;
+        let mut slice = user_slice(start, 8 * 1024);
+        for _ in 0..4 {
+            if slice.is_ok() { break; }
+            start = (start | 0xfff) + 1;
+            slice = user_slice(start, 8 * 1024);
+        }
+        if slice.is_ok() {
+            // Up to 256 KiB above it, so deep recursion shows where it began:
+            // a repeat of the call just before is counted, and past the first
+            // frames a call already listed is left out.
+            let pid = task::current_pid();
+            let mut seen: Vec<(String, usize)> = Vec::new();
+            // Past the first 40, the outermost calls (where the thread
+            // began the recursion), and how much of the stack was read.
+            let mut outer: Vec<String> = Vec::new();
+            let mut read_kib = 0u64;
+            // How often each call is on the whole stack: a recursion that
+            // goes round through several libraries shows as the calls with
+            // the highest counts.
+            let mut counts: Vec<(String, u32)> = Vec::new();
+            // 32-bit code (a WoW64 Windows program) pushes 4-byte return
+            // addresses: read the stack in words of the code's size.
+            let size = if frame.cs == u64::from(crate::arch::gdt::USER_CODE32) { 4 } else { 8 };
+            for chunk in 0..128u64 {
+                let Ok(words) = user_slice(start + chunk * 8 * 1024, 8 * 1024) else { break };
+                read_kib += 8;
+                for w in words.chunks_exact(size) {
+                    let mut b = [0u8; 8];
+                    b[..size].copy_from_slice(w);
+                    let v = u64::from_le_bytes(b);
+                    if v < 0x10000 || v >= 0x8000_0000_0000 {
+                        continue;
+                    }
+                    let d = crate::linux::mm::describe(pid, v);
+                    if d.starts_with('(') || d.starts_with("0x") || !d.contains('+') {
+                        continue;
+                    }
+                    if let Some(i) = counts.iter().position(|(s, _)| *s == d) {
+                        counts[i].1 += 1;
+                    } else if counts.len() < 96 {
+                        counts.push((d.clone(), 1));
+                    }
+                    if seen.len() >= 40 {
+                        if !seen.iter().any(|(s, _)| *s == d) && !outer.contains(&d) {
+                            if outer.len() >= 16 {
+                                outer.remove(0);
+                            }
+                            outer.push(d);
+                        }
+                        continue;
+                    }
+                    if let Some(last) = seen.last_mut() {
+                        if last.0 == d {
+                            last.1 += 1;
+                            continue;
+                        }
+                    }
+                    if seen.len() >= 8 && seen.iter().any(|(s, _)| *s == d) {
+                        continue;
+                    }
+                    seen.push((d, 1));
+                }
+            }
+            for (d, n) in &seen {
+                calls.push_str(if calls.is_empty() { "; stack: " } else { " < " });
+                calls.push_str(d);
+                if *n > 1 {
+                    calls.push_str(&alloc::format!(" x{n}"));
+                }
+                if calls.len() > 1500 {
+                    break;
+                }
+            }
+            if !outer.is_empty() {
+                calls.push_str(" ... outer:");
+                for d in &outer {
+                    calls.push(' ');
+                    calls.push_str(d);
+                }
+            }
+            counts.sort_by(|a, b| b.1.cmp(&a.1));
+            if counts.first().is_some_and(|c| c.1 > 4) {
+                calls.push_str(" ... most:");
+                for (d, n) in counts.iter().take(10).filter(|c| c.1 > 1) {
+                    calls.push_str(&alloc::format!(" {d} x{n}"));
+                }
+            }
+            calls.push_str(&alloc::format!(" ({read_kib} KiB read)"));
+        }
+    }
     if crate::linux::signal::fault(frame, cr2) {
         crate::debug!(
             "linux",
-            "{} (process {}, thread {}): {what} at {place}{extra}, to its handler",
+            "{} (process {}, thread {}): {what} at {place}{extra}, to its handler{calls}",
             current_name(),
             task::current_pid(),
             task::current_tid()

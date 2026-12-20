@@ -16,8 +16,15 @@ wait 360
 shot ui0
 wait 120
 shot ui1
-# First page: "This installation includes the following update" -> Next.
-click 1275 671
+# The installer's own logs (ODIS) in the serial log: artifacts cannot be
+# read from everywhere.
+serial cd sys:/usr/bin
+serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Autodesk /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*.log' 2>/dev/null); do echo == $f; grep -v ChannelWin::Listen $f | tail -n 40 | cut -c1-300; done"
+wait 30
+serial cd sys:/usr/lib/wine
+# First page: "This installation includes the following update" -> Next
+# (the window is 720x560 at 442,100: Next sits at its bottom right).
+click 1086 606
 wait 30
 shot ui2
 wait 60
@@ -26,7 +33,7 @@ shot ui3
 # The installer then downloads and installs the product (about 50 minutes
 # on the runner's VM): a shot every 10 minutes, the free space of C: in the
 # serial log, and at the end whether acad.exe is there.
-click 1269 671
+click 1086 606
 wait 60
 shot inst0
 # The installer's own packages (as cer.msi, the CER service) are kept in
@@ -50,5 +57,11 @@ shot inst5
 serial ./wine64 cmd /c dir "c:\Program Files\Autodesk\AutoCAD 2027\acad.exe"
 # Off, so that what the installer wrote is on the disk (its logs, for the
 # workflow's collect input).
+# The installer's own logs (ODIS) in the serial log: artifacts cannot be
+# read from everywhere.
+serial cd sys:/usr/bin
+serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Autodesk /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*.log' 2>/dev/null); do echo == $f; grep -v ChannelWin::Listen $f | tail -n 40 | cut -c1-300; done"
+wait 30
+serial cd sys:/usr/lib/wine
 serial shutdown
 wait 20
