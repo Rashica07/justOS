@@ -1,5 +1,5 @@
-# Diagnosis of acrobat.steps: Reader started with rich edit traces, to see
-# which calls repeat when its main thread runs out of stack.
+# Diagnosis of acrobat.steps: Reader started with exception and debug string
+# traces, to see why Annots.api reads a host table that is still NULL.
 # Adobe Acrobat Reader (64-bit, the newest version in winget's manifests),
 # installed silently with its own installer, then opening a PDF (pdf.js's
 # test paper): its pages, scrolling, zoom and the search box.
@@ -33,65 +33,19 @@ wait 10
 serial ./wine64 cmd /c dir /s /b "C:\Program Files\Adobe\*.exe"
 wait 10
 serial cd sys:/usr/bin
-serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme-all,+loaddll,+seh,trace+richedit ./wine64 '/home/.wine/drive_c/Program Files/Adobe/Acrobat DC/Acrobat/Acrobat.exe' /home/paper.pdf >/home/ac.txt 2>&1; echo acro-exit=$?" &
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme-all,warn+debugstr,+loaddll,+seh ./wine64 '/home/.wine/drive_c/Program Files/Adobe/Acrobat DC/Acrobat/Acrobat.exe' /home/paper.pdf >/home/ac.txt 2>&1; echo acro-exit=$?" &
 wait 300
 shot reader1
-# Where the modules were loaded, and the last exceptions before the end.
-serial ./sh -c "wc -l /home/ac.txt; grep -c richedit /home/ac.txt; grep -a 'Loaded L' /home/ac.txt | grep -v -i -e system32 -e syswow64 | sed 's/.*Loaded //' | cut -c1-160 | head -n 120"
+# The program's own debug strings, which name what failed before the C++ exceptions.
+serial ./sh -c "wc -l /home/ac.txt; grep -a -n 'debugstr' /home/ac.txt | head -n 60 | cut -c1-230"
 wait 20
-serial ./sh -c "grep -a -v -e ':trace:richedit' /home/ac.txt | grep -a -v 'Loaded L' | tail -n 90 | cut -c1-230"
+# What the main thread did right before the first C++ exception.
+serial ./sh -c "grep -a -n -m1 -B60 'code=e06d7363' /home/ac.txt | grep -a -v -e 'call_seh_handlers' | cut -c1-200"
 wait 20
-serial ./sh -c "grep -a ':trace:richedit' /home/ac.txt | cut -d: -f4- | sed -e 's/0x[0-9a-f]*/X/g' -e 's/[0-9][0-9]*/N/g' | sort | uniq -c | sort -rn | head -n 40 | cut -c1-200"
+# Everything but the exception plumbing, from the start of Acrobat's own modules.
+serial ./sh -c "grep -a -v -e ':seh:' -e 'Loaded L' /home/ac.txt | grep -a -v -e udev -e wineusb -e ZwLoadDriver | head -n 80 | cut -c1-200"
 wait 20
-# Every exception with its code, address and the lines right after it.
-serial ./sh -c "grep -a -n -A3 'dispatch_exception code=' /home/ac.txt | grep -a -v -e trace:richedit -e 'Loaded L' | head -n 80 | cut -c1-200"
-wait 20
-# Code bytes: PE headers (for the section table), the faulting spot in Annots.api and the catch funclet in Acrobat.dll.
-serial ./sh -c "cd '/home/.wine/drive_c/Program Files/Adobe/Acrobat DC/Acrobat' && od -A x -t x1 -v -N 1024 plug_ins/Annots.api | cut -c1-60"
-wait 20
-serial ./sh -c "cd '/home/.wine/drive_c/Program Files/Adobe/Acrobat DC/Acrobat' && od -A x -t x1 -v -j 1466624 -N 768 plug_ins/Annots.api | cut -c1-60"
-wait 20
-serial ./sh -c "cd '/home/.wine/drive_c/Program Files/Adobe/Acrobat DC/Acrobat' && od -A x -t x1 -v -N 1024 Acrobat.dll | cut -c1-60"
-wait 20
-serial ./sh -c "cd '/home/.wine/drive_c/Program Files/Adobe/Acrobat DC/Acrobat' && od -A x -t x1 -v -j 29943360 -N 512 Acrobat.dll | cut -c1-60"
-wait 30
-serial cd sys:/usr/lib/wine
-serial ./wine64 wineboot --init
-wait 150
-serial export WAYLAND_DISPLAY=wayland-0
-serial export XDG_RUNTIME_DIR=/home/tmp
-serial export WINEDEBUG=err+all,fixme-all
-# As the desktop does for Wine's programs: a file of the update patch that
-# mspatcha cannot apply stays at the base version instead of failing (1603).
-serial export WINE_MSI_KEEP_UNPATCHED=1
-serial export M=inst
-serial ./wine64 cmd /v:on /c "start /wait Z:\home\reader.exe /sAll /rs /msi EULA_ACCEPT=YES & echo !M!-reader=!errorlevel!"
-until 2400 inst-reader=
-wait 30
-shot installed
-# Reader's sandbox (Protected Mode) and the sign-in and upsell pages off,
-# as an administrator does with FeatureLockDown.
-serial ./wine64 reg add "HKLM\SOFTWARE\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown" /v bProtectedMode /t REG_DWORD /d 0 /f
-serial ./wine64 reg add "HKLM\SOFTWARE\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown" /v bProtectedMode /t REG_DWORD /d 0 /f
-serial ./wine64 reg add "HKLM\SOFTWARE\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown" /v bIsSCReducedModeEnforcedEx /t REG_DWORD /d 1 /f
-serial ./wine64 reg add "HKLM\SOFTWARE\Policies\Adobe\Adobe Acrobat\DC\FeatureLockDown" /v bIsSCReducedModeEnforcedEx /t REG_DWORD /d 1 /f
-serial ./wine64 reg add "HKLM\SOFTWARE\Policies\Adobe\Acrobat Reader\DC\FeatureLockDown" /v bAcroSuppressUpsell /t REG_DWORD /d 1 /f
-wait 10
-serial ./wine64 cmd /c dir /s /b "C:\Program Files\Adobe\*.exe"
-wait 10
-serial cd sys:/usr/bin
-serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme-all,+loaddll,+seh,trace+richedit ./wine64 '/home/.wine/drive_c/Program Files/Adobe/Acrobat DC/Acrobat/Acrobat.exe' /home/paper.pdf >/home/ac.txt 2>&1; echo acro-exit=$?" &
-wait 300
-shot reader1
-# Where the modules were loaded, and the last exceptions before the end.
-serial ./sh -c "wc -l /home/ac.txt; grep -c richedit /home/ac.txt; grep -a 'Loaded L' /home/ac.txt | grep -v -i -e system32 -e syswow64 | sed 's/.*Loaded //' | cut -c1-160 | head -n 120"
-wait 20
-serial ./sh -c "grep -a -v -e ':trace:richedit' /home/ac.txt | grep -a -v 'Loaded L' | tail -n 90 | cut -c1-230"
-wait 20
-serial ./sh -c "grep -a ':trace:richedit' /home/ac.txt | cut -d: -f4- | sed -e 's/0x[0-9a-f]*/X/g' -e 's/[0-9][0-9]*/N/g' | sort | uniq -c | sort -rn | head -n 40 | cut -c1-200"
-wait 20
-# Why the crash debugger did not start (error 126).
-serial ./sh -c "ls -la /usr/lib/wine/x86_64-windows/winedbg.exe /usr/lib/wine/x86_64-windows/dbghelp.dll; cd /usr/lib/wine && WINEDEBUG=err+all ./wine64 winedbg --help 2>&1 | head -n 15"
+serial ./sh -c "grep -a -v -e ':trace:seh:call_seh' -e 'Loaded L' /home/ac.txt | tail -n 60 | cut -c1-200"
 wait 30
 serial cd sys:/usr/lib/wine
 serial ./wine64 taskkill /f /t /im Acrobat.exe
