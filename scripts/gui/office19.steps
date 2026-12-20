@@ -1,10 +1,35 @@
-# Office (Click-to-Run): installed once and kept (KEEP=<disk>), with shared
-# computer activation, for the tests of Office's windows that follow
-# (office20.steps).
+# Office (Click-to-Run) installed from a local copy of its files with the
+# Office Deployment Tool, once, and the disk kept (KEEP=<disk>) for the
+# tests of Office's windows that follow (office20.steps). Through QEMU's
+# emulated network the web installer downloads at a few dozen KiB/s; the
+# files are fetched on the host and put on the disk instead:
 #
-# download office.exe https://c2rsetup.officeapps.live.com/c2r/download.aspx?ProductreleaseID=O365ProPlusRetail&platform=x64&language=it-it&version=O16GA
-serial setup skip
-wait 10
+# download odt.exe http://officecdn.microsoft.com/pr/wsus/setup.exe
+# download Office/Data/... from
+#   http://officecdn.microsoft.com/pr/492350f6-3a01-4f97-b9c0-c7c6ddf67d60/Office/Data/
+#   v64.cab, v64_<build>.cab and, in <build>/: i640.cab, i641040.cab,
+#   s640.cab, s641040.cab, stream.x64.x-none.dat(.cat),
+#   stream.x64.it-it.dat(.cat)   (3.3 GB for 16.0.20326.20468)
+# justtool fs <disk> put ... /home/odt.exe, /home/config.xml and the files
+#   under /home/officesrc/Office/Data/; the image needs SIZE=20G, and the
+#   settings file with setup=done.
+# config.xml:
+#   <Configuration>
+#     <Add OfficeClientEdition="64" SourcePath="Z:\home\officesrc"
+#          Version="16.0.20326.20468" AllowCdnFallback="False">
+#       <Product ID="O365ProPlusRetail"><Language ID="it-it" />
+#         <ExcludeApp ID="Groove" /><ExcludeApp ID="Lync" />
+#         <ExcludeApp ID="OneDrive" /><ExcludeApp ID="Teams" /></Product>
+#     </Add>
+#     <Property Name="SharedComputerLicensing" Value="1" />
+#     <Updates Enabled="FALSE" />
+#     <Display Level="None" AcceptEULA="TRUE" />
+#   </Configuration>
+#
+# The install takes about two hours without KVM. It is over when the
+# Click-to-Run log says so: odt.exe itself may stay running afterwards, and
+# Office stopped before the end (in its integration) does not start Word.
+wait 30
 serial export WAYLAND_DISPLAY=
 serial export XDG_RUNTIME_DIR=
 serial export WINEDEBUG=-all
@@ -13,27 +38,18 @@ serial ./wine64 wineboot --init
 wait 120
 serial export WAYLAND_DISPLAY=wayland-0
 serial export XDG_RUNTIME_DIR=/home/tmp
-serial export WINEDEBUG=-all
-serial ./wine64 Z:\home\office.exe &
+serial ./wine64 Z:\home\odt.exe /configure Z:\home\config.xml &
 wait 300
 shot installing1
-wait 300
-shot installing2
 serial cd sys:/usr/bin
-serial ./sh -c "n=0; while [ ! -f '/home/.wine/drive_c/Program Files/Microsoft Office/root/Office16/WINWORD.EXE' ] && [ $n -lt 220 ]; do sleep 15; n=$((n+1)); done; echo office-files-$(echo ready)"
+serial ./sh -c "n=0; while ! cat /home/.wine/drive_c/users/root/AppData/Local/Temp/*.log 2>/dev/null | tr -d '\000' | grep -q 'StandaloneStartupBehavior::Start - Exit with error code 0' && [ $n -lt 200 ]; do sleep 60; n=$((n+1)); done; echo office-$(echo installed) $n"
 serial cd sys:/usr/lib/wine
-until 3500 office-files-ready
-serial cd sys:/usr/bin
-serial ./sh -c "p=0; k=0; n=0; while [ $k -lt 4 ] && [ $n -lt 90 ]; do sleep 60; c=$(du -s '/home/.wine/drive_c/Program Files/Microsoft Office' | cut -f1); if [ $c = $p ]; then k=$((k+1)); else k=0; fi; p=$c; n=$((n+1)); done; echo office-$(echo settled) $c"
-serial cd sys:/usr/lib/wine
-until 5500 office-settled
+until 12500 office-installed
 wait 60
 shot office-installed
-serial ./wine64 taskkill /f /t /im office.exe
+serial ./wine64 taskkill /f /t /im odt.exe
 wait 20
-serial ./wine64 reg add "HKLM\SOFTWARE\Microsoft\Office\ClickToRun\Configuration" /v SharedComputerLicensing /d 1 /f
-wait 10
 serial ./wine64 wineboot --shutdown
-wait 30
+wait 60
 serial shutdown
 wait 30

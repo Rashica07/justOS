@@ -830,6 +830,10 @@ impl Window {
                 pane(c, main, false, true);
             } else if full {
                 c.fill(body, th(PANE_FILL, 0x73FF_FFFF));
+            } else if own && self.app.title_colour().is_some() {
+                // The frame is of the program's title colour already: a
+                // pane under the content would show at its corners, which
+                // are rounder than the pane's top ones, as a grey arc.
             } else {
                 pane(c, body, true, true);
             }

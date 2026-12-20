@@ -807,6 +807,19 @@ richiesta di accesso (`scripts/gui/office18.steps`). Resta da provare
 l'accesso con un account Microsoft 365 aziendale; i piani personali non
 hanno questa modalità.
 
+Le finestre di Office hanno la cornice di justOS e nessun'altra. Le
+finestre principali di Word, Excel e PowerPoint disegnano la loro barra
+del titolo: la cornice prende il suo colore e sotto il contenuto non c'è il
+pannello del desktop, che negli angoli (più arrotondati di quelli del
+pannello) si vedeva come un arco grigio. L'installatore e le altre
+finestre di Wine senza barra del titolo perdono la cornice 3D di Windows
+(una riga chiara a sinistra e in alto, tre scure a destra e in basso), che
+justwl riconosce dai colori di `winelook.py`; i segni invisibili di
+direzione del testo che Office mette nei titoli (U+202A, U+202C) non
+compaiono più come «?» (`scripts/gui/office20.steps`). Senza KVM
+l'installatore web scarica troppo lentamente: `scripts/gui/office19.steps`
+installa da una copia locale dei file con l'Office Deployment Tool.
+
 **Firefox, Thunderbird, Brave, Krita, Everything, Java, Node.js, OBS Studio.** Gli
 installatori ufficiali (gli MSI di Mozilla con `/qn`, gli altri con `/S`)
 finiscono senza errori; Firefox apre il suo benvenuto, Thunderbird la
