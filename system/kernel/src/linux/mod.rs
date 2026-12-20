@@ -502,6 +502,12 @@ pub fn path_text(ptr: u64) -> Result<String, i64> {
 pub fn path_text_at(dirfd: i32, ptr: u64) -> Result<String, i64> {
     let text = user::user_cstr(ptr, 4096).map_err(|e| -errno(e))?;
     if dirfd != fd::AT_FDCWD && !text.starts_with('/') {
+        // Relative to an open /proc folder (Chromium's sandbox opens /proc
+        // and asks for "self/task/"): a path of the virtual files.
+        if let Some(dir) = fd::proc_dir(dirfd) {
+            let joined = alloc::format!("{dir}/{text}");
+            return Ok(String::from(joined.trim_end_matches('/')));
+        }
         return Ok(text);
     }
     root_alive(&text)?;

@@ -283,6 +283,11 @@ pub fn sys_pipe2(ptr: u64, flags: u32) -> i64 {
 
 pub fn sys_eventfd2(init: u32, flags: u32) -> i64 {
     const EFD_SEMAPHORE: u32 = 1;
+    // Unknown flags are refused, as Linux does (Chromium asks with all of
+    // them set to learn whether eventfd is there).
+    if flags & !(EFD_SEMAPHORE | O_NONBLOCK | O_CLOEXEC) != 0 {
+        return -err::EINVAL;
+    }
     let e = Arc::new(EventFd { count: AtomicU64::new(init as u64), semaphore: flags & EFD_SEMAPHORE != 0, wq: Arc::default() });
     install(Desc::new(Kind::Event(e), O_RDWR | (flags & O_NONBLOCK)), flags & O_CLOEXEC != 0)
 }
@@ -306,6 +311,29 @@ fn proc_of(text: &str) -> Option<(u32, &str)> {
         None => rest,
     };
     Some((pid, rest))
+}
+
+/// The path of descriptor `fd` if it is an open folder of /proc ("/proc",
+/// "/proc/self"...), whose files are virtual.
+pub fn proc_dir(fd: i32) -> Option<String> {
+    let d = get(fd)?;
+    let Kind::Dir { path, .. } = &d.kind else { return None };
+    let shown = show_path(path);
+    let dir = shown.trim_end_matches('/');
+    (dir == "/proc" || dir.starts_with("/proc/")).then(|| String::from(dir))
+}
+
+/// The descriptor number `text` names, if it is /dev/fd/N or the caller's
+/// /proc/self/fd/N: bash hands `<(command)` to programs as /dev/fd/63.
+fn fd_link(text: &str) -> Option<i32> {
+    let n = match text.strip_prefix("/dev/fd/") {
+        Some(n) => n,
+        None => match proc_of(text)? {
+            (pid, name) if pid == task::current_pid() => name.strip_prefix("fd/")?,
+            _ => return None,
+        },
+    };
+    n.parse().ok()
 }
 
 /// /proc/<pid>/exe as a program to run (a program starting itself again:
@@ -347,6 +375,11 @@ fn virtual_dir(text: &str) -> Option<Vec<(String, bool)>> {
         }
         "fd" | "fdinfo" => {}
         "ns" => v.extend(entries(&super::ns::NS_NAMES, false)),
+        // A process's own threads; another's, its first one.
+        "task" if pid == task::current_pid() => {
+            let ids = user::threads().into_iter().map(|t| super::ns::local(super::thread::linux_tid(t)));
+            v.extend(ids.map(|id| (alloc::format!("{id}"), true)));
+        }
         "task" => v.push((alloc::format!("{}", super::ns::local(pid)), true)),
         _ => return None,
     }
@@ -363,31 +396,35 @@ fn ns_link(text: &str) -> Option<String> {
 /// `text` names one.
 fn virtual_stat(text: &str, follow: bool) -> Option<Result<StatInfo, i64>> {
     let now = crate::time::unix_now();
+    if let Some(n) = fd_link(text) {
+        return Some(get(n).map_or(Err(-err::ENOENT), |d| stat_of_desc(&d)));
+    }
     if let Some(link) = ns_link(text) {
         // A namespace link leads to the namespace, whose number is its inode.
         let id = link.split_once('[').and_then(|(_, n)| n.trim_end_matches(']').parse().ok()).unwrap_or(0);
         let mode = if follow { 0o100444 } else { 0o120777 };
-        return Some(Ok(StatInfo { mode, size: 0, time: now, ino: id, rdev: 0 }));
+        return Some(Ok(StatInfo { mode, size: 0, time: now, ino: id, rdev: 0, nlink: 1 }));
     }
-    if virtual_dir(text).is_some() {
-        return Some(Ok(StatInfo { mode: 0o040555, size: 0, time: now, ino: 4, rdev: 0 }));
+    if let Some(names) = virtual_dir(text) {
+        let subdirs = names.iter().filter(|(n, dir)| *dir && n != "." && n != "..").count() as u32;
+        return Some(Ok(StatInfo { mode: 0o040555, size: 0, time: now, ino: 4, rdev: 0, nlink: 2 + subdirs }));
     }
     if let Some(ctx) = super::binder::device(text) {
         // Without opening it (an open is a binder process).
-        return Some(Ok(StatInfo { mode: 0o020666, size: 0, time: now, ino: 2 + BINDER_RDEV + ctx as u64, rdev: BINDER_RDEV + ctx as u64 }));
+        return Some(Ok(StatInfo { mode: 0o020666, size: 0, time: now, ino: 2 + BINDER_RDEV + ctx as u64, rdev: BINDER_RDEV + ctx as u64, nlink: 1 }));
     }
     if super::drm::is_node(text) {
         let rdev = super::drm::RDEV;
-        return Some(Ok(StatInfo { mode: 0o020666, size: 0, time: now, ino: 2 + rdev, rdev }));
+        return Some(Ok(StatInfo { mode: 0o020666, size: 0, time: now, ino: 2 + rdev, rdev, nlink: 1 }));
     }
     if let Some(link) = super::drm::link(text) {
         let mode = if follow { 0o040555 } else { 0o120777 };
-        return Some(Ok(StatInfo { mode, size: link.len() as u64, time: now, ino: 5, rdev: 0 }));
+        return Some(Ok(StatInfo { mode, size: link.len() as u64, time: now, ino: 5, rdev: 0, nlink: 1 }));
     }
     if super::ashmem::device(text) {
         // The same numbers as an open region's (libcutils compares them).
         let rdev = super::ashmem::RDEV;
-        return Some(Ok(StatInfo { mode: 0o020666, size: 0, time: now, ino: 2 + rdev, rdev }));
+        return Some(Ok(StatInfo { mode: 0o020666, size: 0, time: now, ino: 2 + rdev, rdev, nlink: 1 }));
     }
     if let Some(kind) = virtual_file(text) {
         return Some(stat_of_desc(&Desc::new(kind, 0)));
@@ -496,6 +533,25 @@ fn tzif(rule: &str) -> Vec<u8> {
     out
 }
 
+/// The machine's id, 32 hexadecimal digits and a newline: the one in
+/// /etc/machine-id of the Linux tree, written there at random when it
+/// is missing or not one.
+fn machine_id() -> String {
+    let valid = |t: &str| t.trim_end().len() == 32 && t.trim_end().bytes().all(|b| b.is_ascii_hexdigit());
+    let Ok(path) = linux_path("/etc/machine-id") else { return String::from("0\n") };
+    if let Ok(b) = fs::read_file(&path) {
+        let t = String::from_utf8_lossy(&b);
+        if valid(&t) {
+            return alloc::format!("{}\n", t.trim_end());
+        }
+    }
+    let mut raw = [0u8; 16];
+    crate::rand::fill(&mut raw);
+    let id: String = raw.iter().map(|b| alloc::format!("{b:02x}")).collect();
+    let _ = fs::write_file(&path, alloc::format!("{id}\n").as_bytes());
+    alloc::format!("{id}\n")
+}
+
 /// Contents of the virtual files, by Linux path.
 fn virtual_file(text: &str) -> Option<Kind> {
     let data = |s: String| Some(Kind::Virtual { data: s.into_bytes(), pos: IrqLock::new(0), sink: None });
@@ -521,6 +577,13 @@ fn virtual_file(text: &str) -> Option<Kind> {
         }
         "/etc/hosts" => data(alloc::format!("127.0.0.1 localhost\n::1 localhost\n127.0.1.1 {}\n", super::ns::names().0)),
         // The computer's name (as uname gives it in this UTS namespace).
+        // The machine's id (systemd's, which D-Bus and Chrome read): made
+        // at random the first time and kept in /etc/machine-id.
+        "/etc/machine-id" | "/var/lib/dbus/machine-id" => data(machine_id()),
+        // inotify's limits, as Linux's defaults.
+        "/proc/sys/fs/inotify/max_user_watches" => data(String::from("65536\n")),
+        "/proc/sys/fs/inotify/max_user_instances" => data(String::from("128\n")),
+        "/proc/sys/fs/inotify/max_queued_events" => data(String::from("16384\n")),
         "/etc/hostname" | "/proc/sys/kernel/hostname" => data(alloc::format!("{}\n", super::ns::names().0)),
         "/proc/sys/kernel/domainname" => data(alloc::format!("{}\n", super::ns::names().1)),
         // Root, and the user that programs started from the desktop run as
@@ -665,6 +728,17 @@ fn open_path(path: &Path, text: &str, flags: u32, mode: u32) -> i64 {
         };
     }
     let cloexec = flags & O_CLOEXEC != 0;
+    // /dev/fd/N opens what descriptor N is: a file again (with these
+    // flags), anything else (a pipe, a socket) as a copy of it.
+    if let Some(n) = fd_link(text) {
+        let Some(d) = get(n) else { return -err::ENOENT };
+        if let Kind::File { path, .. } = &d.kind {
+            let path = path.clone();
+            drop(d);
+            return open_path(&path, &show_path(&path), flags, mode);
+        }
+        return install(d, cloexec);
+    }
     let keep = flags & (O_NONBLOCK | O_APPEND | 3);
     if let Some(kind) = virtual_file(text) {
         return install(Desc::new(kind, keep), cloexec);
@@ -1133,6 +1207,9 @@ pub struct StatInfo {
     /// The device a device file is (Linux's numbers: /dev/null is 1:3), as
     /// glibc's makedev encodes it.
     pub rdev: u64,
+    /// Links to it: a folder's are its own, its "." and each subfolder's
+    /// ".." (Chromium counts /proc/self/task's to know it has one thread).
+    pub nlink: u32,
 }
 
 pub fn stat_of_path(path: &Path) -> Result<StatInfo, i64> {
@@ -1146,12 +1223,12 @@ pub fn lstat_of_path(path: &Path) -> Result<StatInfo, i64> {
 
 fn stat_info(path: &Path, st: Result<fs::Stat, justfs::Error>) -> Result<StatInfo, i64> {
     if matches!(st, Err(justfs::Error::NotFound)) && super::unix::is_bound(path) {
-        return Ok(StatInfo { mode: 0o140777, size: 0, time: crate::time::unix_now(), ino: 4, rdev: 0 });
+        return Ok(StatInfo { mode: 0o140777, size: 0, time: crate::time::unix_now(), ino: 4, rdev: 0, nlink: 1 });
     }
     // A generated /proc folder (glibc's opendir checks with fstat that it
     // opened a folder).
     if matches!(st, Err(justfs::Error::NotFound)) && virtual_dir(&path.inner).is_some() {
-        return Ok(StatInfo { mode: 0o040500, size: 0, time: crate::time::unix_now(), ino: 6, rdev: 0 });
+        return Ok(StatInfo { mode: 0o040500, size: 0, time: crate::time::unix_now(), ino: 6, rdev: 0, nlink: 1 });
     }
     let st = st.map_err(|e| -errno(user::fs_error(e)))?;
     // The permissions a program gave; without them, names without an
@@ -1176,7 +1253,7 @@ fn stat_info(path: &Path, st: Result<fs::Stat, justfs::Error>) -> Result<StatInf
     // expects when it checks whether a library is already loaded).
     let vol = path.volume.to_ascii_lowercase().bytes().fold(0u64, |h, b| h.wrapping_mul(31).wrapping_add(b as u64));
     let ino = (vol << 32) | st.node as u64;
-    Ok(StatInfo { mode, size: st.size, time: st.modified + super::UNIX_2000, ino, rdev: 0 })
+    Ok(StatInfo { mode, size: st.size, time: st.modified + super::UNIX_2000, ino, rdev: 0, nlink: 1 })
 }
 
 /// The device numbers of the binder devices (a misc device, major 10).
@@ -1186,21 +1263,21 @@ const BINDER_RDEV: u64 = 0xa00 + 60;
 fn shm_stat(text: &str) -> Option<Result<StatInfo, i64>> {
     let name = super::shm::named(text)?;
     Some(match super::shm::named_size(name) {
-        Some(size) => Ok(StatInfo { mode: 0o100600, size, time: crate::time::unix_now(), ino: 5, rdev: 0 }),
+        Some(size) => Ok(StatInfo { mode: 0o100600, size, time: crate::time::unix_now(), ino: 5, rdev: 0, nlink: 1 }),
         None => Err(-err::ENOENT),
     })
 }
 
 pub fn stat_of_desc(d: &Desc) -> Result<StatInfo, i64> {
-    let device = |mode: u32, rdev: u64| Ok(StatInfo { mode, size: 0, time: crate::time::unix_now(), ino: 2 + rdev, rdev });
+    let device = |mode: u32, rdev: u64| Ok(StatInfo { mode, size: 0, time: crate::time::unix_now(), ino: 2 + rdev, rdev, nlink: 1 });
     let simple = |mode: u32| device(mode, 0);
     match &d.kind {
         Kind::File { path, .. } | Kind::Dir { path, .. } => stat_of_path(path),
         Kind::Virtual { data, sink, .. } => {
             let mode = if sink.is_some() { 0o100644 } else { 0o100444 };
-            Ok(StatInfo { mode, size: data.len() as u64, time: crate::time::unix_now(), ino: 3, rdev: 0 })
+            Ok(StatInfo { mode, size: data.len() as u64, time: crate::time::unix_now(), ino: 3, rdev: 0, nlink: 1 })
         }
-        Kind::Memfd { shm, .. } => Ok(StatInfo { mode: 0o100777, size: shm.size(), time: crate::time::unix_now(), ino: Arc::as_ptr(shm) as u64 >> 4, rdev: 0 }),
+        Kind::Memfd { shm, .. } => Ok(StatInfo { mode: 0o100777, size: shm.size(), time: crate::time::unix_now(), ino: Arc::as_ptr(shm) as u64 >> 4, rdev: 0, nlink: 1 }),
         // A terminal (pts/0), and the memory devices with their numbers.
         Kind::Console => device(0o020620, 0x8800),
         Kind::Null => device(0o020666, 0x103),
@@ -1213,7 +1290,7 @@ pub fn stat_of_desc(d: &Desc) -> Result<StatInfo, i64> {
         Kind::Ashmem(_) => device(0o020666, super::ashmem::RDEV),
         Kind::Wayland(_) => device(0o020600, 0x0a3f),
         Kind::Drm(_) => device(0o020666, super::drm::RDEV),
-        Kind::DmaBuf(b) => Ok(StatInfo { mode: 0o100600, size: b.size(), time: crate::time::unix_now(), ino: Arc::as_ptr(b) as u64 >> 4, rdev: 0 }),
+        Kind::DmaBuf(b) => Ok(StatInfo { mode: 0o100600, size: b.size(), time: crate::time::unix_now(), ino: Arc::as_ptr(b) as u64 >> 4, rdev: 0, nlink: 1 }),
         Kind::Fence(_) => simple(0o100600),
     }
 }
@@ -1227,7 +1304,7 @@ pub fn write_stat(ptr: u64, s: &StatInfo) -> i64 {
     let put = |buf: &mut [u8], off: usize, v: u64| buf[off..off + 8].copy_from_slice(&v.to_le_bytes());
     put(buf, 0, 0x803); // st_dev
     put(buf, 8, s.ino);
-    put(buf, 16, 1); // st_nlink
+    put(buf, 16, s.nlink as u64); // st_nlink
     buf[24..28].copy_from_slice(&s.mode.to_le_bytes());
     // Every file is root's: seen from a user namespace, whom root maps to
     // (a program run as a user owns them, as in its home on Linux).
@@ -1322,7 +1399,7 @@ pub fn sys_statx(dirfd: i32, path_ptr: u64, flags: u64, buf: u64) -> i64 {
     out.fill(0);
     out[0..4].copy_from_slice(&0x7ffu32.to_le_bytes()); // stx_mask: the basic fields
     out[4..8].copy_from_slice(&4096u32.to_le_bytes()); // stx_blksize
-    out[16..20].copy_from_slice(&1u32.to_le_bytes()); // stx_nlink
+    out[16..20].copy_from_slice(&s.nlink.to_le_bytes()); // stx_nlink
     out[20..24].copy_from_slice(&super::ns::uid().to_le_bytes()); // stx_uid, as in stat
     out[24..28].copy_from_slice(&super::ns::gid().to_le_bytes());
     out[28..30].copy_from_slice(&(s.mode as u16).to_le_bytes());

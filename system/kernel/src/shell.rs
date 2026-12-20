@@ -1698,8 +1698,9 @@ impl Shell {
                 if list.is_empty() {
                     println!("no packages installed from .deb files");
                 }
+                let width = list.iter().map(|(n, _, _)| n.len()).max().unwrap_or(0) + 2;
                 for (name, version, about) in list {
-                    println!("  {BOLD}{name:<24}{RESET}{DIM}{version} · {about}{RESET}");
+                    println!("  {BOLD}{name:<width$}{RESET}{DIM}{version} · {about}{RESET}");
                 }
             }
             (Some("install"), Some(file)) => {

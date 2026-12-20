@@ -166,6 +166,9 @@
 #    font installed there; with only Wine's own, programs built on
 #    Chromium (Visual Studio Code, Discord, Steam) found no typeface and
 #    recursed on the system font until the stack overflowed.
+#  - bcp47langs-user-languages.patch (bcp47langs.dll): GetUserLanguages,
+#    the user's languages in one string (Autodesk Fusion asks at start and
+#    stopped there, a stub in Wine 10.0).
 #
 # The DLLs in DLLS32 are built for 32-bit programs too (i386-windows, used
 # by 32-bit programs in Wine's WoW64 mode), with a MinGW compiler for i686
@@ -202,7 +205,7 @@ SUM=c5e0b3f5f7efafb30e9cd4d9c624b85c583171d33549d933cd3402f341ac3601
 WIN=$OUT/usr/lib/x86_64-linux-gnu/wine/x86_64-windows
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite"
+DLLS="ntdll gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs"
 DLLS32="ntdll shell32 dwrite"
 PROGRAMS="cmd taskkill winemenubuilder services"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows
@@ -323,6 +326,9 @@ if [ -f "$BUILT/winewayland.so" ] && [ -f "$UNIXDIR/winewayland.so" ]; then
 fi
 # Windows 10 22H2 in the registry too (windows10-22h2.patch): ntdll takes
 # the version from wine.inf's CurrentBuild before its own.
+# A program that brings its own ICU (icuuc.dll and icuin.dll next to it,
+# Autodesk Fusion's, with ICU's C++ functions) gets it, and not Wine's,
+# which has only the C ones Windows has.
 # Wine's own tray (a small untitled window with the programs' tray icons,
 # OBS's, Discord's) is not shown: on the desktop it was an empty frame.
 INF=$OUT/usr/share/wine/wine.inf
@@ -331,6 +337,7 @@ if [ -f "$INF" ]; then
         -e '/^HKLM,%CurrentVersionNT%,"\(DisplayVersion\|ReleaseId\)",2,/d' \
         -e 's/^\(HKLM,%CurrentVersionNT%,"CurrentBuildNumber",2,"19045"\)\r\?$/&\nHKLM,%CurrentVersionNT%,"DisplayVersion",2,"22H2"\nHKLM,%CurrentVersionNT%,"ReleaseId",2,"2009"/' \
         -e '/^HKCU,Software\\Wine\\Explorer,"ShowSystray",/d' \
-        -e 's/^\(HKCU,Software\\Wine\\Debug,"RelayFromExclude",.*\)$/&\nHKCU,Software\\Wine\\Explorer,"ShowSystray",0x10001,0/' "$INF"
+        -e '/^HKCU,Software\\Wine\\DllOverrides,"icu\(uc\|in\)",/d' \
+        -e 's/^\(HKCU,Software\\Wine\\Debug,"RelayFromExclude",.*\)$/&\nHKCU,Software\\Wine\\Explorer,"ShowSystray",0x10001,0\nHKCU,Software\\Wine\\DllOverrides,"icuuc",,"native,builtin"\nHKCU,Software\\Wine\\DllOverrides,"icuin",,"native,builtin"/' "$INF"
 fi
 echo "winentdll: $DLLS${DLLS32:+ (32-bit too: $DLLS32)}, $PROGRAMS$WLDRV and the wineserver of Wine $VERSION with $(ls "$HERE"/wine/*.patch | wc -l) patches"

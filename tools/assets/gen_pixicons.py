@@ -98,6 +98,7 @@ ICONS = [
     ("file-code", ticly("text-x-python")),
     ("file-audio", ticly("audio-x-generic")),
     ("file-exe", ticly("application-x-executable")),
+    ("file-deb", ticly("application-x-deb")),
     ("notes", ticly("justos-notes")),
     ("reminders", ticly("justos-reminders")),
     ("connect", ticly("justos-link")),

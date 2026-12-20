@@ -911,8 +911,9 @@ nella barra) torna sul desktop.
 | Rainmeter | si installa e mostra il benvenuto e le skin |
 | Ditto | si installa |
 | OBS Studio 31 | mostra "Rilevato Wine" (OBS lo dice da sé); "Avvia comunque" va avanti |
+| iTunes 12.13 (64 bit) | `iTunes64Setup.exe /quiet` si ferma (-1): estratto (`cabextract`), `iTunes64.msi` si installa da solo (`AppleMobileDeviceSupport64.msi` no: 1603, sono driver di dispositivo) e iTunes si apre sulla licenza |
 | Epic Games Launcher | si installa; senza rete verso i server di Epic resta sulla finestra iniziale |
-| Autodesk Fusion | l'installatore completo lancia quello di Microsoft Edge (WebView2), che fallisce con 0x80040c01 se WebView2 non c'è: va installato prima, offline |
+| Autodesk Fusion | con WebView2 installato prima (offline: l'installatore completo lancia quello di Edge, che fallisce con 0x80040c01) si installa; parte e mostra «Inizializzazione – Autodesk Fusion» con la barra. Usa la sua ICU (`icuuc.dll` con le funzioni C++: Wine ora preferisce quella del programma) e `bcp47langs.GetUserLanguages` (`bcp47langs-user-languages.patch`); poi la finestra si chiude durante l'inizializzazione |
 | Windows Terminal | esce subito: vuole XAML di WinRT |
 | PowerToys 0.102, UniGetUI | l'installatore si ferma (1603, 1) |
 | Rufus | esce subito |
@@ -1219,9 +1220,54 @@ deb install hello.deb      installa, con gli stessi controlli della finestra; se
                            «Continuare? [s/N]» (con -y o --si non chiede)
 deb get cowsay             installa un pacchetto dell'archivio, per nome
 deb update                 scarica di nuovo l'indice dell'archivio
-deb remove hello           lo toglie (dpkg --purge); quelli del sistema restano
+deb remove hello           lo toglie (dpkg --purge), con i pacchetti arrivati solo
+                           per lui che non servono più a nessuno (come apt
+                           autoremove); quelli del sistema restano
 install hello.deb          come deb install
 ```
+
+Nell'app File un `.deb` ha la sua icona (una scatola con la fascia «DEB»,
+`application-x-deb.png` nel tema ticly-sequoia) e il tipo «Pacchetto
+Debian»; la finestra d'installazione usa la stessa icona. Il giornale
+intero dell'ultimo `dpkg` è in `/home/.cache/debinst/dpkg.log`.
+
+**Come su Debian.** I pacchetti presi dall'archivio solo perché servivano
+a un altro sono segnati in `/var/lib/apt/extended_states`
+(`Auto-Installed: 1`, il file di apt, `justdeb::auto`); quello chiesto no.
+`deb remove` toglie anche quelli segnati che nessun pacchetto rimasto
+richiede (`Depends`, `Pre-Depends`, anche attraverso le alternative e i
+`Provides`). `ca-certificates` resta sempre (anche a mano non si toglie):
+toglierlo cancellerebbe `/etc/ssl/certs/ca-certificates.crt`, che justOS ha
+di suo e che leggono tutti i programmi che usano TLS. Gli script dei pacchetti di terze parti trovano quello che
+danno per scontato su Debian: `apt-config` (`rootfs/usr/bin/apt-config`,
+che risponde a `shell` e `dump` con i valori di apt), le cartelle
+`/etc/apt/sources.list.d`, `/etc/apt/keyrings`, `/var/lib/apt` e
+`/usr/local/*`. Un archivio aggiunto da un pacchetto con la sua chiave
+(`Signed-By:` nel formato deb822 o `[signed-by=…]` in una riga `deb`) si
+controlla solo con quella chiave, come fa apt. `xdg-open` di justOS (che
+passa file e indirizzi al desktop) è protetto da una diversione di dpkg
+(`/var/lib/dpkg/diversions`): se un pacchetto porta `xdg-utils`, il suo
+`xdg-open` va in `/usr/bin/xdg-open.debian`.
+
+**Google Chrome** (`google-chrome-stable_current_amd64.deb`, 159) si
+installa con 16 dipendenze dall'archivio; il suo script aggiunge
+`/etc/apt/sources.list.d/google-chrome.sources` con la chiave di Google, e
+`deb update` legge poi anche l'indice firmato di `dl.google.com`.
+`deb remove google-chrome-stable` lo toglie con le sue dipendenze.
+Lo script che lo avvia passa dei file con `<(…)` di bash: `/dev/fd/N` (e
+`/proc/self/fd/N`) aprono il descrittore N. La sandbox di Chrome usa gli
+spazi dei nomi utente; prima controlla di avere un thread solo contando i
+collegamenti di `/proc/self/task` (`st_nlink` 3): le cartelle virtuali di
+`/proc` hanno ora 2 collegamenti più uno per sottocartella, e
+`/proc/self/task` elenca i thread del processo. `fstatat` relativo a una
+cartella di `/proc` aperta (`self/task/` da `/proc`) trova i file virtuali,
+`eventfd2` rifiuta i flag sconosciuti (Chrome lo prova con tutti i bit per
+sapere se c'è) e `/etc/machine-id` ha un identificativo (fatto a caso la
+prima volta e tenuto). Così la sandbox di Chrome (spazi dei nomi utente) e
+il suo canale tra processi partono. **Non ancora:** ogni processo di Chrome
+si ferma poco dopo su un suo controllo interno (lo stesso indirizzo, anche
+con `--disable-gpu` e `--single-process`), senza messaggio; la finestra non
+si apre.
 
 #### Le dipendenze dall'archivio di Debian
 

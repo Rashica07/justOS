@@ -291,6 +291,13 @@ root: live-root $(LINUX)/usr/PACKAGES
 	# Debian's files, under justOS's: rootfs/ wins where both have one.
 	cp -a $(LINUX)/. $(ROOT)/
 	cp -r rootfs/. $(ROOT)/
+	# justOS's xdg-open (rootfs/) hands files and links to the desktop: a
+	# package that brings xdg-utils (Google Chrome's dependency) puts its
+	# own beside it, as dpkg does with a diversion, not over it.
+	printf '/usr/bin/xdg-open\n/usr/bin/xdg-open.debian\n:\n' >> $(ROOT)/var/lib/dpkg/diversions
+	# Folders every Debian system has, which packages' scripts write in
+	# (Google Chrome adds its repository to sources.list.d).
+	mkdir -p $(ROOT)/var/lib/apt $(ROOT)/etc/apt/sources.list.d $(ROOT)/etc/apt/keyrings $(ROOT)/usr/local/bin $(ROOT)/usr/local/lib $(ROOT)/usr/local/share
 	# Wine Mono and Wine Gecko, for .NET programs and HTML in programs.
 	$(if $(filter 0,$(WINE)),,sh tools/linux/wineaddons.sh $(ROOT) $(BUILD)/wineaddons)
 	# Windows programs (Wine, when there) take justOS's look too.

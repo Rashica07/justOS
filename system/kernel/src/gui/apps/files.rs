@@ -249,6 +249,7 @@ fn kind_of(name: &str, dir: bool) -> &'static str {
         "file-code" => "Codice sorgente",
         "file-audio" => "Audio",
         "file-exe" => "Programma Windows",
+        "file-deb" => "Pacchetto Debian",
         "window" => "Applicazione",
         "file" => "File",
         "trash" => "Cestino",
@@ -307,6 +308,7 @@ pub fn icon_for(name: &str, dir: bool) -> &'static str {
         "as" | "arcs" | "arc" | "py" | "rs" | "c" | "h" | "js" | "sh" | "toml" | "json" | "html" | "css" => "file-code",
         "mp3" | "wav" | "ogg" | "flac" => "file-audio",
         "exe" => "file-exe",
+        "deb" => "file-deb",
         "app" => "window",
         _ => "file",
     }

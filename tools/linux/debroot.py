@@ -640,8 +640,10 @@ def main():
                 base = f"{n}:{f['Architecture']}" if f.get("Multi-Arch") == "same" else n
                 with open(os.path.join(a.out, "var/lib/dpkg/info", base + ".templates"), "wb") as tf:
                     tf.write(tpl)
+    # The base system's packages, which justOS does not remove: what dpkg
+    # counts as installed (`locales` too).
     with open(os.path.join(a.out, "usr", "PACKAGES"), "w") as f:
-        for n in chosen:
+        for n in registered if "dpkg" in chosen else chosen:
             f.write(f"{n} {pkgs[n]['Version']}\n")
     for rel in names.dropped:
         print(f"debroot: left out {rel} (its name differs only in case from another)", file=sys.stderr)
