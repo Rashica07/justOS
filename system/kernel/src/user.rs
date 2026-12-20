@@ -2528,11 +2528,16 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
             // frames a call already listed is left out.
             let pid = task::current_pid();
             let mut seen: Vec<(String, usize)> = Vec::new();
+            // Past the first 40, the outermost calls (where the thread
+            // began the recursion), and how much of the stack was read.
+            let mut outer: Vec<String> = Vec::new();
+            let mut read_kib = 0u64;
             // 32-bit code (a WoW64 Windows program) pushes 4-byte return
             // addresses: read the stack in words of the code's size.
-            let size = if frame.rip < 0x1_0000_0000 { 4 } else { 8 };
-            'scan: for chunk in 0..32u64 {
+            let size = if frame.cs == u64::from(crate::arch::gdt::USER_CODE32) { 4 } else { 8 };
+            for chunk in 0..128u64 {
                 let Ok(words) = user_slice(start + chunk * 8 * 1024, 8 * 1024) else { break };
+                read_kib += 8;
                 for w in words.chunks_exact(size) {
                     let mut b = [0u8; 8];
                     b[..size].copy_from_slice(w);
@@ -2542,6 +2547,15 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
                     }
                     let d = crate::linux::mm::describe(pid, v);
                     if d.starts_with('(') || d.starts_with("0x") || !d.contains('+') {
+                        continue;
+                    }
+                    if seen.len() >= 40 {
+                        if !seen.iter().any(|(s, _)| *s == d) && !outer.contains(&d) {
+                            if outer.len() >= 16 {
+                                outer.remove(0);
+                            }
+                            outer.push(d);
+                        }
                         continue;
                     }
                     if let Some(last) = seen.last_mut() {
@@ -2554,9 +2568,6 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
                         continue;
                     }
                     seen.push((d, 1));
-                    if seen.len() >= 40 {
-                        break 'scan;
-                    }
                 }
             }
             for (d, n) in &seen {
@@ -2569,6 +2580,14 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
                     break;
                 }
             }
+            if !outer.is_empty() {
+                calls.push_str(" ... outer:");
+                for d in &outer {
+                    calls.push(' ');
+                    calls.push_str(d);
+                }
+            }
+            calls.push_str(&alloc::format!(" ({read_kib} KiB read)"));
         }
     }
     if crate::linux::signal::fault(frame, cr2) {

@@ -169,8 +169,8 @@
 # (Debian and Ubuntu: gcc-mingw-w64-i686); without it they stay Debian's
 # for those programs and a warning says so. ntdll is one of them: the
 # installers of Discord (Squirrel's Update.exe) and Steam are 32-bit.
-# riched20 too: Acrobat (x86\Acrobat) is 32-bit and its rich edit
-# controls take the patched one.
+# riched20 too: the 32-bit programs' rich edit controls (installers'
+# licences) take the patched one as the 64-bit ones do.
 #
 # Of Debian's patches of Wine 10.0, the one for binutils 2.44 changes how
 # winebuild lays out delay imports (without it the build's ntdll.dll
