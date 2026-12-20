@@ -25,6 +25,10 @@ pub const SHARED: u64 = 1 << 9;
 /// without [`WRITE`], until one of them writes (see [`unshare_in`]). The
 /// frame's share count says how many others still map it.
 pub const COPY: u64 = 1 << 10;
+/// A third bit of our own: mprotect took writing away from the page, so a
+/// write is refused even where [`COPY`] would copy it (the program's own
+/// segments, which are no areas, in a process made by fork).
+pub const READ_ONLY: u64 = 1 << 11;
 pub const ADDR_MASK: u64 = 0x000F_FFFF_FFFF_F000;
 
 static KERNEL_PML4: AtomicU64 = AtomicU64::new(0);

@@ -1271,8 +1271,12 @@ scrivibile di un memfd aperto in sola lettura risponde `EACCES`, come su
 Linux. Un thread finito non c'è più in `/proc/self/task/<tid>` (la sandbox
 lo aspetta dopo averne fermato uno). Chrome si apre, dal launcher, con la
 sandbox, e mostra i termini di servizio del primo avvio e, accettati, il
-benvenuto. **Non ancora:** i suoi processi figli (le pagine) si fermano su
-un controllo interno, quindi la finestra del browser non arriva.
+benvenuto, poi la sua finestra con le pagine («Accedi a Chrome»). Le pagine
+partono perché una pagina resa di sola lettura da `mprotect` resta tale
+anche dopo `fork` (il bit `READ_ONLY` delle tabelle delle pagine: prima la
+copia alla prima scrittura la rendeva di nuovo scrivibile, e i processi
+delle pagine di Chrome, che controllano che il kernel rifiuti di scriverci
+con `EFAULT`, si fermavano).
 
 #### Le dipendenze dall'archivio di Debian
 

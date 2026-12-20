@@ -758,11 +758,11 @@ pub fn sys_mprotect(addr: u64, len: u64, prot: u32) -> i64 {
             if let Some(e) = paging::entry_in(cr3, q) {
                 let flags = e & !paging::ADDR_MASK & !paging::PRESENT;
                 let new_flags = if prot & PROT_WRITE == 0 {
-                    flags & !paging::WRITE
+                    (flags & !paging::WRITE) | paging::READ_ONLY
                 } else if e & (paging::COPY | paging::SHARED) == 0 {
-                    flags | paging::WRITE
+                    (flags | paging::WRITE) & !paging::READ_ONLY
                 } else {
-                    flags
+                    flags & !paging::READ_ONLY
                 };
                 if new_flags != flags && paging::replace_in(cr3, q, e, e & paging::ADDR_MASK, new_flags) {
                     changed = true;
@@ -927,6 +927,11 @@ fn fault_in(pid: u32, cr3: u64, addr: u64, write: bool) -> bool {
     // A page fork left to both processes, wherever it is (the program's
     // segments and its break are not areas).
     if let Some(e) = paging::entry_in(cr3, page) {
+        // mprotect made it read-only: no copy makes it writable (Chromium
+        // checks that the kernel refuses to write there).
+        if write && e & paging::READ_ONLY != 0 {
+            return false;
+        }
         if write && e & paging::COPY != 0 {
             let ro = super::with_state_of(pid, |st| {
                 st.vmas.range(..=page).next_back().is_some_and(|(_, v)| page < v.end && v.prot & PROT_WRITE == 0)
