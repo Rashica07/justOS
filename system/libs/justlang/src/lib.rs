@@ -308,6 +308,15 @@ pub fn weekday_letter(i: usize) -> &'static str {
     }
 }
 
+/// The word between a date and a time in file names ("alle", "at", "um").
+pub fn at() -> &'static str {
+    match current() {
+        Lang::It => "alle",
+        Lang::En => "at",
+        Lang::De => "um",
+    }
+}
+
 /// The name of a month (0 January) in the language of the interface.
 pub fn month(i: usize) -> &'static str {
     match current() {

@@ -101,8 +101,7 @@ impl App for Connect {
         // Pairing.
         if let Some((code, name)) = crate::connect::pairing_code() {
             let card = Rect::new(x, y, w, 96);
-            c.fill_round(card, 16, 0x14FF_FFFF);
-            c.stroke_round(card, 16, 1, 0x29FF_FFFF);
+            ui::well_pane(c, card, 16);
             text::draw(c, Font::Small, card.x + 18, card.y + 14, &format!("Codice per abbinare {name}"), ui::text_dim());
             let spaced: String = code.chars().flat_map(|ch| [ch, ' ']).collect();
             text::draw(c, Font::Display, card.x + 18, card.y + 36, spaced.trim_end(), ui::ACCENT);

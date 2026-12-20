@@ -962,6 +962,15 @@ Tic-Tac-Toe gegen den Computer.
 {} voleva inviarti {}, ma non c'è abbastanza spazio
 {} wollte dir {} senden, aber es ist nicht genug Platz frei
 
+Registrazione
+Aufnahme
+
+Invia al telefono
+An das Telefon senden
+
+Invio a {}
+Wird an {} gesendet
+
 
 # About
 

@@ -1994,7 +1994,7 @@ impl Desktop {
         self.paint_desktop(&mut shot, screen);
         let d = now();
         let dir = "sys:/home/Immagini";
-        let name = format!("Schermata {}-{:02}-{:02} alle {:02}.{:02}.{:02}.qoi", d.year, d.month, d.day, d.hour, d.min, d.sec);
+        let name = format!("{} {}-{:02}-{:02} {} {:02}.{:02}.{:02}.qoi", justlang::tr("Schermata"), d.year, d.month, d.day, justlang::at(), d.hour, d.min, d.sec);
         let saved = fs::abs(dir).and_then(|p| {
             if !fs::exists(&p) {
                 fs::make_dir(&p)?;

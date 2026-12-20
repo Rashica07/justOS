@@ -132,6 +132,8 @@ enum Do {
     OpenWith(&'static str),
     /// To the devices nearby, with JustShare.
     Share,
+    /// To the phone connected with Link.
+    ToPhone,
 }
 
 /// What a click on a selected item does once the button goes up without a
@@ -610,6 +612,21 @@ impl Files {
                     return Action::Open("share");
                 }
             }
+            Do::ToPhone => {
+                let mut sent = 0;
+                for p in self.selected_paths() {
+                    if crate::fs::abs(&p).is_ok_and(|a| !crate::fs::is_dir(&a)) {
+                        if let Err(e) = crate::connect::send_file(None, &p) {
+                            return Action::Notify(String::from("Link"), String::from(e), "connect");
+                        }
+                        sent += 1;
+                    }
+                }
+                if sent > 0 {
+                    let phone = crate::connect::phones().first().map(|p| p.name.clone()).unwrap_or_default();
+                    return Action::Notify(String::from("Link"), format!("Invio a {phone}"), "connect");
+                }
+            }
             Do::Rename => {
                 if let Some((i, name)) = selected {
                     self.renaming = Some((i, name));
@@ -636,10 +653,12 @@ impl Files {
                 self.reload();
             }
             Do::NewFolder => {
-                let mut name = String::from("Nuova cartella");
+                // Named in the language of the interface: it is the user's name.
+                let base = justlang::tr("Nuova cartella").into_owned();
+                let mut name = base.clone();
                 let mut n = 2;
                 while fs::exists(&self.dir.join(&name)) {
-                    name = format!("Nuova cartella {n}");
+                    name = format!("{base} {n}");
                     n += 1;
                 }
                 if let Err(e) = fs::make_dir(&self.dir.join(&name)) {
@@ -971,6 +990,7 @@ impl Files {
                     Do::Kind(kind) => kind.icon(),
                     Do::OpenWith(_) => "app-window",
                     Do::Share => "share",
+                    Do::ToPhone => "smartphone",
                 };
                 let mid = row.y + row.h / 2;
                 k.icon(c, icon, 16, row.x + 12, mid - 8, if danger { ui::DANGER_TEXT } else { ui::text_dim() });
@@ -1625,7 +1645,12 @@ impl App for Files {
                 if self.trash {
                     alloc::vec![("Elimina definitivamente", Do::Delete)]
                 } else {
-                    alloc::vec![("Condividi", Do::Share), ("Sposta nel Cestino", Do::ToBin)]
+                    let mut v = alloc::vec![("Condividi", Do::Share)];
+                    if !crate::connect::phones().is_empty() {
+                        v.push(("Invia al telefono", Do::ToPhone));
+                    }
+                    v.push(("Sposta nel Cestino", Do::ToBin));
+                    v
                 }
             } else if self.trash {
                 alloc::vec![("Elimina definitivamente", Do::Delete)]
@@ -1652,7 +1677,11 @@ impl App for Files {
                 let path = format!("{}", self.path_of(&self.items[i]));
                 let mut v = alloc::vec![("Apri", Do::Open)];
                 v.extend(super::defaults::open_with(&path).into_iter().map(|(id, label)| (label, Do::OpenWith(id))));
-                v.extend([("Condividi", Do::Share), ("Rinomina", Do::Rename), ("Sposta nel Cestino", Do::ToBin)]);
+                v.push(("Condividi", Do::Share));
+                if !crate::connect::phones().is_empty() {
+                    v.push(("Invia al telefono", Do::ToPhone));
+                }
+                v.extend([("Rinomina", Do::Rename), ("Sposta nel Cestino", Do::ToBin)]);
                 v
             }
         } else if self.results() {

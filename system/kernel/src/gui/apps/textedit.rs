@@ -304,7 +304,7 @@ impl TextEdit {
                 Some((d, n)) => (String::from(d), String::from(n)),
                 None => (String::from("sys:/home/Documenti"), p.clone()),
             },
-            None => (String::from("sys:/home/Documenti"), String::from("Senza titolo.txt")),
+            None => (String::from("sys:/home/Documenti"), justlang::tr("Senza titolo.txt").into_owned()),
         };
         self.picker = Some(Picker::save(&dir, &name));
     }
@@ -1132,7 +1132,7 @@ impl App for TextEdit {
                         let _ = fs::make_dir(&d);
                     }
                 }
-                let path = free_name(dir, "Senza titolo", "txt");
+                let path = free_name(dir, &justlang::tr("Senza titolo"), "txt");
                 self.save_to(&path);
                 super::super::notify(
                     "Editor di testo",

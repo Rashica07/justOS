@@ -183,3 +183,6 @@ deb https://deb.debian.org/debian trixie main\ndeb https://deb.debian.org/debian
 DEB={}
 {}/index.json
 A2DP: streaming
+{} {}
+{} {}-{}-{} {} {}.{}.{}.wav
+{} {}-{}-{} {} {}.{}.{}.qoi

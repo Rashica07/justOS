@@ -962,6 +962,15 @@ Tic-tac-toe against the computer.
 {} voleva inviarti {}, ma non c'è abbastanza spazio
 {} wanted to send you {}, but there is not enough space
 
+Registrazione
+Recording
+
+Invia al telefono
+Send to phone
+
+Invio a {}
+Sending to {}
+
 
 # About
 
