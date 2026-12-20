@@ -657,6 +657,41 @@ adattatore emulato via usbredir (`scripts/netemu.py`) che ha dietro una
 piccola rete sua: dà l'indirizzo con DHCP, risponde ad ARP e ai ping, e
 controlla ogni blocco NCM che riceve.
 
+## Schede audio USB
+
+`usbaudio` fa suonare cuffie, casse, DAC e schede audio USB, e registra dai
+loro microfoni. Parla la classe audio 1 (dispositivi full speed, a 48 o
+44,1 kHz) e la classe 2 (high speed: cuffie con DAC, schede da studio),
+con campioni da 16, 24 e 32 bit. Legge i descrittori della funzione: le
+alternative dell'interfaccia di streaming con il loro formato e le
+frequenze (nel descrittore per la classe 1, con la richiesta RANGE al
+generatore di clock per la classe 2, anche dietro un selettore o un
+moltiplicatore), sceglie la frequenza (48 kHz se c'è), l'alternativa
+(stereo e 16 bit se ci sono), porta il volume a 0 dB e toglie il muto
+dalla feature unit, e registra un'uscita o un ingresso audio del kernel:
+il mixer, la conversione di frequenza e canali e il volume sono quelli del
+sistema. Un dispositivo USB appena collegato diventa l'uscita (o il
+microfono) in uso.
+
+I campioni viaggiano su endpoint isocroni. Per l'uscita l'`xhci` ha ora
+anche gli endpoint isocroni OUT (`iso_out_start` in `justusb`): a ogni TD
+completato chiede al driver i byte del pacchetto successivo, e il driver
+li prende dal suo buffer. Quanti frame per pacchetto lo dice il ritmo: in
+modalità sincrona o adattiva la frequenza nominale (con il resto in
+virgola fissa, 44,1 kHz fa pacchetti da 44 e 45), in modalità asincrona
+il valore dell'endpoint di feedback del dispositivo (10.14 o 16.16, come
+lo manda). Se il buffer è vuoto il pacchetto parte con silenzio.
+
+`make test-usbaudio` (`scripts/test-usbaudio.sh`) prova le due classi
+senza altre schede audio: la classe 1 con l'`usb-audio` di QEMU, che
+registra in un file WAV quello che riceve (un tono di 440 Hz per 2 s deve
+uscire a 440 Hz e durare 2 s), e la classe 2 con una cuffia emulata via
+usbredir (`scripts/uacemu.py`): high speed, uscita asincrona che suona a
+48,1 frame per millisecondo, selettore di clock, volume da portare a 0 dB
+e un microfono che manda un tono di 1000 Hz. Il driver deve seguire il
+feedback (48,10 frame per pacchetto in media), e il comando `mic` della
+shell registra il microfono e ne misura la frequenza.
+
 ## Touchpad dei portatili (I2C)
 
 Quasi tutti i portatili da Skylake in poi hanno il touchpad (e spesso il
@@ -743,6 +778,7 @@ della scheda non funzionano.
 | `ohci` | controller USB 1.1 degli altri produttori (per classe PCI) | provato, anche con hub |
 | `usbhid` | tastiere, mouse, tavolette e schermi touch USB (multitouch HID: il primo dito è il puntatore) | provato; gli schermi touch su uno emulato con usbredir (`make test-touch`) |
 | `usbnet` | rete via USB: adattatori Ethernet, docking station, telefoni (CDC-ECM, CDC-NCM, RNDIS) | provato su QEMU `usb-net` (RNDIS) e su un adattatore emulato con usbredir (ECM, NCM: `make test-usbnet`); sull'hardware vero non verificato |
+| `usbaudio` | cuffie, casse, DAC e microfoni USB (classe audio 1 e 2, feedback asincrono) | provato su QEMU `usb-audio` (classe 1) e su una cuffia emulata con usbredir (classe 2, microfono: `make test-usbaudio`); sull'hardware vero non verificato |
 | `usbstorage` | chiavette e dischi USB (bulk-only, SCSI); espelle le chiavette Wi-Fi in modalità CD | provato, anche come disco di sistema; l'espulsione su una chiavetta emulata (`make test-modeswitch`) |
 | `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni o bulk, ricomposizione: `cargo test -p justdk`); provato su una webcam emulata con usbredir (`make test-cam`: probe, commit, flusso isocrono YUY2 e flusso bulk MJPEG, immagine e colori); sull'hardware vero non verificato |
 | `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU Intel 8260–AX211/BE200, MediaTek MT7921/MT7922/MT7902/MT7925 e Qualcomm QCA6174/QCA9377/WCN6855/WCN785x con il firmware | provato su un RTL8852BU, un Intel AX210, un MediaTek MT7922 e un Qualcomm QCA6174 emulati (`make test-bt`); sui chip veri non verificato |

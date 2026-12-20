@@ -117,6 +117,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("play", "<file.wav> | stop", "riproduce un file audio"),
     ("tone", "[hz] [ms]", "suona una nota (senza valori: 440 Hz per 500 ms)"),
     ("volume", "[0-100]", "mostra o cambia il volume"),
+    ("mic", "[ms]", "gli ingressi audio (microfoni); con una durata registra e dice livello e frequenza"),
     ("output", "[numero]", "le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema"),
     ("connect", "[on | off | code | send <file> | ring | forget <telefono>]", "JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono"),
     ("hostname", "[nome | check]", "il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda"),
@@ -1428,6 +1429,31 @@ impl Shell {
                 let ms = rest.get(1).and_then(|v| v.parse().ok()).unwrap_or(500u32).min(10_000);
                 if let Err(e) = crate::dev::audio::play(crate::dev::audio::tone(hz, ms)) {
                     println!("{ERR}{e}{RESET}");
+                }
+            }
+            "mic" => {
+                let ins = crate::dev::capture::list();
+                if ins.is_empty() {
+                    println!("no sound input");
+                }
+                for i in &ins {
+                    println!("  mic{} {}, {} Hz, {} channels", i.index, i.name, i.rate, i.channels);
+                }
+                if let Some(ms) = rest.first().and_then(|v| v.parse::<u64>().ok()) {
+                    // A recording of the microphone: how loud, and the
+                    // pitch of the loud part (rising zero crossings).
+                    let rate = 48_000u64;
+                    let rec = crate::dev::capture::open_recording(crate::dev::capture::Source::Mic, rate as u32, false);
+                    task::sleep_ms(ms.min(4000));
+                    let frames = rec.take(usize::MAX);
+                    rec.close();
+                    let peak = frames.iter().map(|f| f[0].unsigned_abs()).max().unwrap_or(0);
+                    let first = frames.iter().position(|f| f[0].unsigned_abs() > 300).unwrap_or(frames.len());
+                    let last = frames.iter().rposition(|f| f[0].unsigned_abs() > 300).map_or(first, |i| i + 1);
+                    let loud = &frames[first..last.max(first)];
+                    let crossings = loud.windows(2).filter(|w| w[0][0] < 0 && w[1][0] >= 0).count() as u64;
+                    let hz = crossings * rate / (loud.len() as u64).max(1);
+                    println!("recorded {} frames: peak {peak}, {} ms loud, about {hz} Hz", frames.len(), loud.len() as u64 * 1000 / rate);
                 }
             }
             "output" => match rest.first() {

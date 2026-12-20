@@ -521,6 +521,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "usbaudio"
+version = "1.0.0"
+dependencies = [
+ "justdk",
+ "justdrv",
+]
+
+[[package]]
 name = "usbhid"
 version = "1.0.0"
 dependencies = [
