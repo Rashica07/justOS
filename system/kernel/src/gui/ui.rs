@@ -1020,6 +1020,10 @@ pub enum Event {
     Wheel {
         lines: i32,
     },
+    /// The horizontal wheel turned (positive: scroll right).
+    HWheel {
+        cols: i32,
+    },
     /// Three fingers on a touchpad have gone this far (µm, right and down
     /// positive) since they began to swipe.
     Swipe {
@@ -1382,6 +1386,9 @@ impl Looper {
             }
             if self.cursor.scrolled != 0 {
                 events.push(Event::Wheel { lines: self.cursor.scrolled });
+            }
+            if self.cursor.hscrolled != 0 {
+                events.push(Event::HWheel { cols: self.cursor.hscrolled });
             }
             for s in input::take_swipes() {
                 events.push(match s {

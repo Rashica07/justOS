@@ -22,7 +22,7 @@ use core::sync::atomic::{AtomicBool, Ordering};
 
 justdrv::driver! {
     name: "usbhid",
-    version: "1.0.0",
+    version: "1.1.0",
     probe: probe,
     remove: remove,
 }
@@ -112,6 +112,9 @@ impl Hid {
             if r.wheel != 0 {
                 // HID wheels count up away from the user; screens scroll down.
                 justdrv::input_event(dev, INPUT_REL, AXIS_WHEEL, -r.wheel);
+            }
+            if r.hwheel != 0 {
+                justdrv::input_event(dev, INPUT_REL, justdrv::AXIS_HWHEEL, r.hwheel);
             }
             if let Some(x) = r.abs_x {
                 justdrv::input_event(dev, INPUT_ABS, AXIS_X, x);

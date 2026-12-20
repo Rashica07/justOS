@@ -753,8 +753,15 @@ controller GPIO che justOS non guida ancora: il driver legge il touchpad
 ogni 8 ms mentre lo si tocca e ogni 33 ms a riposo, e scarta i report
 ripetuti grazie al tempo di scansione. QEMU non ha un controller I²C
 DesignWare: le prove (`cargo test -p justi2c`) simulano il controller e un
-touchpad con le sue risposte, byte per byte. Manca ancora lo scorrimento
-orizzontale (l'interfaccia di input ha solo la rotella verticale).
+touchpad con le sue risposte, byte per byte.
+
+Lo scorrimento orizzontale passa per l'asse `AXIS_HWHEEL` (positivo verso
+destra): due dita di lato sul touchpad, l'uso AC Pan dei mouse HID (USB,
+I²C e Bluetooth), `REL_HWHEEL` dei dispositivi virtio e il quarto byte
+del mouse PS/2 IntelliMouse Explorer (`ps2mouse` 1.2.0). Arriva alle app
+come `Event::HScroll`, ai client Wayland come asse orizzontale di
+`wl_pointer` e ai programmi Windows come `WM_MOUSEHWHEEL`.
+`make test-wayland` lo prova con la rotella del mouse PS/2 di QEMU.
 
 ## Driver virtio
 

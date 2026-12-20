@@ -351,6 +351,10 @@ pub trait App {
     fn scroll(&mut self, _lines: i32) -> bool {
         false
     }
+    /// Horizontal wheel over the content (positive: right).
+    fn hscroll(&mut self, _cols: i32) -> bool {
+        false
+    }
     /// Can the window be made bigger than [`size`](Self::size)?
     fn resizable(&self) -> bool {
         false

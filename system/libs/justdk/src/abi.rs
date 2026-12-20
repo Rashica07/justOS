@@ -245,7 +245,8 @@ pub struct BlockDesc {
 /// Key press/release: `code` is a USB HID usage (page 7), `value` one of
 /// [`KEY_RELEASED`], [`KEY_PRESSED`], [`KEY_REPEAT`].
 pub const INPUT_KEY: u32 = 1;
-/// Relative motion: `code` is [`AXIS_X`], [`AXIS_Y`] or [`AXIS_WHEEL`].
+/// Relative motion: `code` is [`AXIS_X`], [`AXIS_Y`], [`AXIS_WHEEL`] or
+/// [`AXIS_HWHEEL`].
 pub const INPUT_REL: u32 = 2;
 /// Pointer button: `code` 0 = left, 1 = right, 2 = middle; `value` 1/0.
 pub const INPUT_BUTTON: u32 = 3;
@@ -277,6 +278,10 @@ pub const AXIS_WHEEL: u32 = 2;
 /// then a finger: a long touch is the right button, touching a text field
 /// brings up the keyboard on the screen.
 pub const AXIS_TOUCH: u32 = 3;
+/// With [`INPUT_REL`]: the horizontal wheel (a tilting wheel, a pan
+/// control, two fingers sideways on a touchpad), in notches; positive
+/// scrolls right.
+pub const AXIS_HWHEEL: u32 = 4;
 
 // ----------------------------------------------------------------------------
 // Network
