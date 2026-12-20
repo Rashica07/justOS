@@ -497,6 +497,14 @@ stampa misura e colore di quattro punti: le quattro strisce (rosso, verde,
 blu, bianco) devono tornare giuste. L'emulatore controlla probe, commit e
 alternativa, e vede la camera spegnersi quando nessuno la guarda più.
 
+Alcune webcam non usano un endpoint isocrono ma uno bulk sull'alternativa
+0: partono appena il formato è confermato (commit), un thread di `uvc`
+legge un payload per trasferimento, e si fermano quando il driver toglie
+l'halt all'endpoint. `make test-cam` prova anche questo caso: la seconda
+passata (`scripts/test-cam.sh IMMAGINE mjpeg-bulk`) usa una webcam che
+manda Motion JPEG su bulk, con immagini JPEG che l'emulatore codifica da
+sé, e i colori passano dal decodificatore JPEG del kernel.
+
 ### Bluetooth
 
 `btusb` è il driver dei controller Bluetooth USB: la classe standard
@@ -698,7 +706,7 @@ della scheda non funzionano.
 | `ohci` | controller USB 1.1 degli altri produttori (per classe PCI) | provato, anche con hub |
 | `usbhid` | tastiere, mouse, tavolette e schermi touch USB (multitouch HID: il primo dito è il puntatore) | provato; gli schermi touch su uno emulato con usbredir (`make test-touch`) |
 | `usbstorage` | chiavette e dischi USB (bulk-only, SCSI); espelle le chiavette Wi-Fi in modalità CD | provato, anche come disco di sistema; l'espulsione su una chiavetta emulata (`make test-modeswitch`) |
-| `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni, ricomposizione: `cargo test -p justdk`); provato su una webcam emulata con usbredir (`make test-cam`: probe, commit, flusso isocrono, immagine e colori); sull'hardware vero non verificato |
+| `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni o bulk, ricomposizione: `cargo test -p justdk`); provato su una webcam emulata con usbredir (`make test-cam`: probe, commit, flusso isocrono YUY2 e flusso bulk MJPEG, immagine e colori); sull'hardware vero non verificato |
 | `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU Intel 8260–AX211/BE200 e MediaTek MT7921/MT7922/MT7902/MT7925 con il firmware | provato su un RTL8852BU, un Intel AX210 e un MediaTek MT7922 emulati (`make test-bt`); sui chip veri non verificato |
 | `e1000` | Intel 82540/82545/82574 | provato |
 | `e1000` | Intel 8254x, 8257x, 82583 | stessa interfaccia, non provato su hardware |

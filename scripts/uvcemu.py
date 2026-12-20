@@ -14,10 +14,16 @@ picture to the next, EOF on a picture's last packet).
 QEMU keeps the isochronous packets in a buffer of about 120 and drops what
 does not fit, so the pictures go two at a time, a few times a second.
 
+With --mjpeg the one format is Motion JPEG instead (the same stripes,
+as baseline JPEG pictures this script encodes itself), and with --bulk the
+camera streams over a bulk endpoint on alternate setting 0 as a few
+cameras do: it starts once the format is committed, sends one payload per
+bulk transfer, and stops when the host clears the endpoint's halt.
+
 Everything it sees and does is printed with a "uvcemu:" prefix; the test
 looks for those lines.
 
-Usage: scripts/uvcemu.py --socket PATH
+Usage: scripts/uvcemu.py --socket PATH [--mjpeg] [--bulk]
 """
 import argparse
 import os
@@ -47,6 +53,11 @@ FRAME_BYTES = W * H * 2
 INTERVAL = 400_000          # 100 ns units: 25 pictures a second
 PACKET = 1023               # bytes an isochronous frame
 EP = 0x81
+BULK_EP = 0x82
+BULK_PAYLOAD = 4096         # bytes a bulk transfer (dwMaxPayloadTransferSize)
+ST_CANCELLED = 1
+MJPEG = False
+BULK_MODE = False
 
 DEVICE_DESC = struct.pack("<BBHBBBBHHHBBBB", 18, 1, 0x0200, 0xEF, 0x02, 0x01, 64, VID, PID, 0x0100, 1, 2, 0, 1)
 STRINGS = {1: "justOS", 2: "Webcam Emu"}
@@ -65,13 +76,22 @@ def config_desc():
     d += struct.pack("<BBBHHIBB", 13, 0x24, 1, 0x0110, vc_len, 48_000_000, 1, 1) + camera + output
     # Interface 1, alternate 0: video streaming, no bandwidth, the format.
     d += struct.pack("<BBBBBBBBB", 9, 4, 1, 0, 0, 0x0E, 0x02, 0x00, 0)
-    fmt = struct.pack("<BBBBB", 27, 0x24, 4, 1, 1) + GUID_YUY2 + struct.pack("<BBBBBB", 16, 1, 0, 0, 0, 0)
-    frame = struct.pack("<BBBBBHHIIIIBI", 30, 0x24, 5, 1, 0, W, H, FRAME_BYTES * 8 * 25, FRAME_BYTES * 8 * 25, FRAME_BYTES, INTERVAL, 1, INTERVAL)
+    if BULK_MODE:
+        d = d[:-9] + struct.pack("<BBBBBBBBB", 9, 4, 1, 0, 1, 0x0E, 0x02, 0x00, 0)
+    if MJPEG:
+        fmt = struct.pack("<BBBBBBBBBBB", 11, 0x24, 6, 1, 1, 0, 1, 0, 0, 0, 0)
+    else:
+        fmt = struct.pack("<BBBBB", 27, 0x24, 4, 1, 1) + GUID_YUY2 + struct.pack("<BBBBBB", 16, 1, 0, 0, 0, 0)
+    frame = struct.pack("<BBBBBHHIIIIBI", 30, 0x24, 7 if MJPEG else 5, 1, 0, W, H, FRAME_BYTES * 8 * 25, FRAME_BYTES * 8 * 25, FRAME_BYTES, INTERVAL, 1, INTERVAL)
     vs_len = 14 + len(fmt) + len(frame)
-    d += struct.pack("<BBBBHBBBBBBBB", 14, 0x24, 1, 1, vs_len, EP, 0, 2, 0, 0, 0, 1, 0) + fmt + frame
-    # Interface 1, alternate 1: the isochronous endpoint.
-    d += struct.pack("<BBBBBBBBB", 9, 4, 1, 1, 1, 0x0E, 0x02, 0x00, 0)
-    d += struct.pack("<BBBBHB", 7, 5, EP, 0x05, PACKET, 1)
+    d += struct.pack("<BBBBHBBBBBBBB", 14, 0x24, 1, 1, vs_len, BULK_EP if BULK_MODE else EP, 0, 2, 0, 0, 0, 1, 0) + fmt + frame
+    if BULK_MODE:
+        # The bulk endpoint, on alternate 0 itself.
+        d += struct.pack("<BBBBHB", 7, 5, BULK_EP, 0x02, 64, 0)
+    else:
+        # Interface 1, alternate 1: the isochronous endpoint.
+        d += struct.pack("<BBBBBBBBB", 9, 4, 1, 1, 1, 0x0E, 0x02, 0x00, 0)
+        d += struct.pack("<BBBBHB", 7, 5, EP, 0x05, PACKET, 1)
     total = 9 + len(d)
     return struct.pack("<BBHBBBBB", 9, 2, total, 2, 1, 0, 0x80, 250) + d
 
@@ -88,11 +108,86 @@ STRIPES = [(81, 90, 240), (145, 54, 34), (41, 240, 110), (235, 128, 128)]
 
 
 def picture():
+    if MJPEG:
+        return jpeg()
     row = b""
     for x in range(0, W, 2):
         y, u, v = STRIPES[x * 4 // W]
         row += bytes([y, u, y, v])
     return row * H
+
+
+# Baseline JPEG of the four stripes. Each stripe is 40 pixels wide, five
+# 8 x 8 blocks: every block is one colour, so only its DC coefficient is
+# not zero and the encoder needs no DCT. 4:4:4, quantisation 1, the
+# standard DC Huffman table, and an AC table with only end-of-block.
+DC_BITS = [0, 1, 5, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]
+DC_VALS = list(range(12))
+AC_BITS = [1] + [0] * 15
+AC_VALS = [0x00]
+
+
+def huff_codes(bits, vals):
+    codes, code, k = {}, 0, 0
+    for length in range(1, 17):
+        for _ in range(bits[length - 1]):
+            codes[vals[k]] = (code, length)
+            code += 1
+            k += 1
+        code <<= 1
+    return codes
+
+
+def jpeg():
+    rgb = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)]
+    ycc = []
+    for r, g, b in rgb:
+        y = 0.299 * r + 0.587 * g + 0.114 * b
+        cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b
+        cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b
+        ycc.append([round(8 * (c - 128)) for c in (y, cb, cr)])
+    dc, ac = huff_codes(DC_BITS, DC_VALS), huff_codes(AC_BITS, AC_VALS)
+    out, acc, nbits = bytearray(), 0, 0
+
+    def put(v, n):
+        nonlocal acc, nbits
+        acc = (acc << n) | (v & ((1 << n) - 1))
+        nbits += n
+        while nbits >= 8:
+            byte = (acc >> (nbits - 8)) & 0xFF
+            out.append(byte)
+            if byte == 0xFF:
+                out.append(0)
+            nbits -= 8
+
+    pred = [0, 0, 0]
+    for _by in range(H // 8):
+        for bx in range(W // 8):
+            colour = ycc[bx * 8 * 4 // W]
+            for c in range(3):
+                diff = colour[c] - pred[c]
+                pred[c] = colour[c]
+                size = abs(diff).bit_length()
+                code, n = dc[size]
+                put(code, n)
+                if size:
+                    put(diff if diff > 0 else diff + (1 << size) - 1, size)
+                code, n = ac[0]
+                put(code, n)
+    if nbits:
+        put(0x7F, 8 - nbits)
+
+    def seg(marker, body):
+        return struct.pack(">BBH", 0xFF, marker, len(body) + 2) + body
+
+    head = b"\xff\xd8"
+    head += seg(0xE0, b"JFIF\0" + bytes([1, 1, 0, 0, 1, 0, 1, 0, 0]))
+    head += seg(0xDB, bytes([0]) + bytes([1] * 64))
+    head += seg(0xC0, struct.pack(">BHHB", 8, H, W, 3) + bytes([1, 0x11, 0, 2, 0x11, 0, 3, 0x11, 0]))
+    head += seg(0xC4, bytes([0x00] + DC_BITS + DC_VALS))
+    head += seg(0xC4, bytes([0x10] + AC_BITS + AC_VALS))
+    head += seg(0xDA, bytes([3, 1, 0x00, 2, 0x00, 3, 0x00, 0, 63, 0]))
+    return head + bytes(out) + b"\xff\xd9"
 
 
 class Cam:
@@ -107,6 +202,9 @@ class Cam:
         self.next_id = 1
         self.fid = 0
         self.pic = picture()
+        # Bulk IN transfers waiting for a payload: (id, length).
+        self.bulk_wait = []
+        self.bulk_cv = threading.Condition()
 
     def send(self, kind, ident, payload):
         with self.out:
@@ -133,7 +231,8 @@ class Cam:
 
     def ep_info(self):
         types, interval, iface, mps = [255] * 32, [0] * 32, [0] * 32, [0] * 32
-        for ep, t, ivl, ifc, size in ((0x00, 0, 0, 0, 64), (0x80, 0, 0, 0, 64), (EP, 1, 1, 1, PACKET)):
+        data_ep = (BULK_EP, 2, 0, 1, 64) if BULK_MODE else (EP, 1, 1, 1, PACKET)
+        for ep, t, ivl, ifc, size in ((0x00, 0, 0, 0, 64), (0x80, 0, 0, 0, 64), data_ep):
             i = ((ep & 0x80) >> 3) | (ep & 0x0F)
             types[i], interval[i], iface[i], mps[i] = t, ivl, ifc, size
         self.send(EP_INFO, 0, bytes(types) + bytes(interval) + bytes(iface) + struct.pack("<32H", *mps))
@@ -143,7 +242,7 @@ class Cam:
         b[2], b[3] = 1, 1
         struct.pack_into("<I", b, 4, INTERVAL)
         struct.pack_into("<I", b, 18, FRAME_BYTES)
-        struct.pack_into("<I", b, 22, PACKET)
+        struct.pack_into("<I", b, 22, BULK_PAYLOAD if BULK_MODE else PACKET)
         struct.pack_into("<I", b, 26, 48_000_000)
         return bytes(b)
 
@@ -177,6 +276,14 @@ class Cam:
             log(f"{what}: format {fmt}, frame {frame}, interval {ivl} ({'right' if ok else 'WRONG'})")
             if value >> 8 == 2:
                 self.committed = ok
+                if BULK_MODE and not self.streaming:
+                    log("bulk stream started")
+                    self.streaming = True
+                    threading.Thread(target=self.stream_bulk, daemon=True).start()
+        elif rtype == 0x02 and req == 0x01 and index == BULK_EP:
+            if self.streaming:
+                log(f"bulk stream stopped (clear halt) after {self.pictures} pictures")
+            self.streaming = False
         elif rtype != 0x00:
             log(f"control {rtype:#04x}/{req:#04x} value {value:#06x} index {index:#06x}")
         self.send(CONTROL, ident, struct.pack("<BBBBHHH", ep, req, rtype, status, value, index, len(data)))
@@ -200,6 +307,30 @@ class Cam:
                 if sent in (1, 10, 50):
                     log(f"{sent} pictures sent")
             time.sleep(0.4)
+
+    def stream_bulk(self):
+        """One payload a bulk transfer, a picture every 0.2 s."""
+        sent = 0
+        n = BULK_PAYLOAD - 2
+        while self.streaming:
+            pic = self.pic
+            for at in range(0, len(pic), n):
+                last = at + n >= len(pic)
+                payload = bytes([2, 0x80 | self.fid | (0x02 if last else 0)]) + pic[at:at + n]
+                with self.bulk_cv:
+                    while self.streaming and not self.bulk_wait:
+                        self.bulk_cv.wait(0.5)
+                    if not self.streaming:
+                        return
+                    ident, length = self.bulk_wait.pop(0)
+                payload = payload[:length]
+                self.send(BULK, ident, struct.pack("<BBHIH", BULK_EP, ST_SUCCESS, len(payload) & 0xFFFF, 0, len(payload) >> 16) + payload)
+            self.fid ^= 1
+            sent += 1
+            self.pictures = sent
+            if sent in (1, 10, 50):
+                log(f"{sent} pictures sent ({len(pic)} bytes each)")
+            time.sleep(0.2)
 
     def run(self):
         version = b"uvcemu 1.0".ljust(64, b"\0")
@@ -246,14 +377,31 @@ class Cam:
             self.send(INT_STATUS, ident, bytes([ST_SUCCESS, d[0]]))
         elif kind == CONTROL:
             self.control(ident, d)
+        elif kind == BULK:
+            ep, _st, length, _stream, high = struct.unpack_from("<BBHIH", d)
+            if ep & 0x80:
+                with self.bulk_cv:
+                    self.bulk_wait.append((ident, length | high << 16))
+                    self.bulk_cv.notify()
+            else:
+                self.send(BULK, ident, struct.pack("<BBHIH", ep, ST_STALL, 0, 0, 0))
         elif kind == CANCEL:
-            pass
+            with self.bulk_cv:
+                for w in self.bulk_wait:
+                    if w[0] == ident:
+                        self.bulk_wait.remove(w)
+                        self.send(BULK, ident, struct.pack("<BBHIH", BULK_EP, ST_CANCELLED, 0, 0, 0))
+                        break
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--socket", required=True)
+    ap.add_argument("--mjpeg", action="store_true", help="Motion JPEG instead of YUY2")
+    ap.add_argument("--bulk", action="store_true", help="stream over a bulk endpoint")
     a = ap.parse_args()
+    global MJPEG, BULK_MODE
+    MJPEG, BULK_MODE = a.mjpeg, a.bulk
     if os.path.exists(a.socket):
         os.remove(a.socket)
     srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)

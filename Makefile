@@ -400,6 +400,7 @@ test-bt: test-image
 
 test-cam: test-image
 	scripts/test-cam.sh $(TEST_IMAGE)
+	scripts/test-cam.sh $(TEST_IMAGE) mjpeg-bulk
 
 test-touch: test-image
 	scripts/test-touch.sh $(TEST_IMAGE)

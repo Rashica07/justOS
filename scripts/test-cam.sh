@@ -6,17 +6,24 @@
 # and is converted right (red, green, blue and white stripes), and that the
 # camera is stopped again once nobody watches it.
 #
-# Usage: scripts/test-cam.sh <image>
+# With "mjpeg-bulk" the camera sends Motion JPEG over a bulk endpoint
+# instead: the stream starts at commit and stops with a clear halt, and the
+# pictures go through the kernel's JPEG decoder.
+#
+# Usage: scripts/test-cam.sh <image> [mjpeg-bulk]
 # VERBOSE=1 prints the session and the emulator's log.
 set -u
-IMAGE=${1:?usage: test-cam.sh <image>}
+IMAGE=${1:?usage: test-cam.sh <image> [mjpeg-bulk]}
+MODE=${2:-}
+EMUARGS=
+[ "$MODE" = mjpeg-bulk ] && EMUARGS="--mjpeg --bulk"
 HERE=$(dirname "$0")
 WORK=$(mktemp -d)
 EMU=
 trap '[ -n "$EMU" ] && kill $EMU 2>/dev/null; rm -rf "$WORK"' EXIT
 SOCK=$WORK/cam.sock
 
-python3 "$HERE/uvcemu.py" --socket "$SOCK" > "$WORK/emu.log" 2>&1 &
+python3 "$HERE/uvcemu.py" --socket "$SOCK" $EMUARGS > "$WORK/emu.log" 2>&1 &
 EMU=$!
 for _ in 1 2 3 4 5 6 7 8 9 10; do
     [ -S "$SOCK" ] && break
@@ -42,13 +49,22 @@ check() {
   [no \"$1\"]"
 }
 check "uvcemu: device connected: 1d6b:0102"
-check "camera 1: UVC 1.10, formats \[Yuy2\]"
 check "1 Webcam Emu"
 check "uvcemu: commit: format 1, frame 1, interval 400000 (right)"
-check "uvcemu: alternate 1 (the isochronous endpoint)"
-check "streaming 160x120 (Yuy2) on alternate 1"
-check "uvcemu: isochronous stream started"
-check "uvcemu: alternate 0 (no bandwidth)"
+if [ "$MODE" = mjpeg-bulk ]; then
+    check "camera 1: UVC 1.10, formats \[Mjpeg\], bulk endpoint 0x82"
+    check "streaming 160x120 (Mjpeg) over bulk endpoint 0x82"
+    check "uvcemu: bulk stream started"
+    check "uvcemu: bulk stream stopped (clear halt)"
+    WHAT="Motion JPEG over bulk: commit, stream, picture, clear halt"
+else
+    check "camera 1: UVC 1.10, formats \[Yuy2\]"
+    check "uvcemu: alternate 1 (the isochronous endpoint)"
+    check "streaming 160x120 (Yuy2) on alternate 1"
+    check "uvcemu: isochronous stream started"
+    check "uvcemu: alternate 0 (no bandwidth)"
+    WHAT="probe, commit, isochronous stream, picture"
+fi
 # The four stripes: red, green, blue and white, give or take the rounding.
 LINE=$(grep -o "camera 1: 160x120, #[0-9a-f]* #[0-9a-f]* #[0-9a-f]* #[0-9a-f]*" "$WORK/out.txt" | head -1)
 if [ -z "$LINE" ]; then
@@ -68,10 +84,10 @@ grep -q "WRONG" "$WORK/out.txt" && missing="$missing
 [ $STATUS -ne 0 ] && missing="$missing
   [kernel stopped]"
 if [ -z "$missing" ]; then
-    echo "  ok    webcam (emulated UVC camera: probe, commit, isochronous stream, picture)"
+    echo "  ok    webcam (emulated UVC camera: $WHAT)"
     [ "${VERBOSE:-0}" = 1 ] && cat "$WORK/out.txt"
     exit 0
 fi
-echo "  FAIL  webcam:$missing"
+echo "  FAIL  webcam${MODE:+ ($MODE)}:$missing"
 [ "${VERBOSE:-0}" = 1 ] && cat "$WORK/out.txt"
 exit 1
