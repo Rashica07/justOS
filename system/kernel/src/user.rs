@@ -2513,7 +2513,16 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
     // addresses on the stack say which calls went round, for the journal.
     let mut calls = String::new();
     if frame.vector == 14 && cr2.abs_diff(frame.rsp) < 0x10000 {
-        if let Ok(words) = user_slice(frame.rsp, 8 * 1024) {
+        // The faulting push leaves rsp inside the guard area itself: start
+        // the scan at the first readable page above it.
+        let mut start = frame.rsp;
+        let mut slice = user_slice(start, 8 * 1024);
+        for _ in 0..4 {
+            if slice.is_ok() { break; }
+            start = (start | 0xfff) + 1;
+            slice = user_slice(start, 8 * 1024);
+        }
+        if let Ok(words) = slice {
             let pid = task::current_pid();
             for w in words.chunks_exact(8) {
                 let v = u64::from_le_bytes([w[0], w[1], w[2], w[3], w[4], w[5], w[6], w[7]]);
@@ -2521,7 +2530,7 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
                     continue;
                 }
                 let d = crate::linux::mm::describe(pid, v);
-                if !d.starts_with('(') && d.contains('+') {
+                if !d.starts_with('(') && !d.starts_with("0x") && d.contains('+') {
                     calls.push_str(if calls.is_empty() { "; stack: " } else { " < " });
                     calls.push_str(&d);
                     if calls.len() > 1500 {
