@@ -17,6 +17,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "amdgpu"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "arc-vm"
 version = "0.6.0"
 dependencies = [
@@ -383,6 +390,13 @@ version = "0.18.0"
 
 [[package]]
 name = "mt7921e"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "nvgpu"
 version = "0.1.0"
 dependencies = [
  "justdrv",
