@@ -46,7 +46,7 @@ on:
 jobs:
   gui:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
 
@@ -188,7 +188,7 @@ jobs:
             export QEMU_OPTS="${QEMU_OPTS:-} -L /usr/share/qemu -L /usr/share/seabios -L /usr/lib/ipxe/qemu -display egl-headless \
               -object memory-backend-memfd,id=mem,size=8G,share=on -machine memory-backend=mem"
           fi
-          UEFI=1 SCREEN="$SCREEN" timeout 6000 python3 scripts/gui-shots.py build/justos-gui.img build/gui.steps build/gui-shots \
+          UEFI=1 SCREEN="$SCREEN" timeout 10200 python3 scripts/gui-shots.py build/justos-gui.img build/gui.steps build/gui-shots \
             -m 8G -smp 4 -enable-kvm -cpu host -vga none -device "$DISPLAY_DEV" | tee build/gui-shots/shots.txt
           grep -a -E 'FATAL|breakpoint at|Check failed' build/gui-shots/serial.log | sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' | cut -c1-300 | head -20 || true
 

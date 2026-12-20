@@ -19,7 +19,7 @@ shot ui1
 # The installer's own logs (ODIS) in the serial log: artifacts cannot be
 # read from everywhere.
 serial cd sys:/usr/bin
-serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Autodesk /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*.log' 2>/dev/null); do echo == $f; grep -v ChannelWin::Listen $f | tail -n 40 | cut -c1-300; done"
+serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Autodesk /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*.log' ! -name '*LangPack*' 2>/dev/null); do echo == $f; grep -v ChannelWin::Listen $f | tail -n 8 | cut -c1-300; done"
 wait 30
 serial cd sys:/usr/lib/wine
 # First page: "This installation includes the following update" -> Next
@@ -54,13 +54,35 @@ shot inst4
 wait 600
 serial ./wine64 cmd /c dir c:
 shot inst5
+# It slows down past 80% (4, 35, 59, 67, 74, 80% in the first 50
+# minutes): another hour to finish, then AutoCAD itself.
+wait 600
+shot inst6
+wait 600
+shot inst7
+wait 600
+shot inst8
 serial ./wine64 cmd /c dir "c:\Program Files\Autodesk\AutoCAD 2027\acad.exe"
+# Done by inst8 (about 90 minutes): it asks for a restart, which Wine does
+# not need. AutoCAD then shows its splash and loads for a long while.
+serial ./wine64 "c:\Program Files\Autodesk\AutoCAD 2027\acad.exe" &
+wait 300
+shot acad0
+wait 300
+shot acad1
+wait 300
+shot acad2
+wait 300
+shot acad3
+wait 300
+shot acad4
+serial ./wine64 tasklist
 # Off, so that what the installer wrote is on the disk (its logs, for the
 # workflow's collect input).
 # The installer's own logs (ODIS) in the serial log: artifacts cannot be
 # read from everywhere.
 serial cd sys:/usr/bin
-serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Autodesk /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*.log' 2>/dev/null); do echo == $f; grep -v ChannelWin::Listen $f | tail -n 40 | cut -c1-300; done"
+serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Autodesk /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*.log' ! -name '*LangPack*' 2>/dev/null); do echo == $f; grep -v ChannelWin::Listen $f | tail -n 8 | cut -c1-300; done"
 wait 30
 serial cd sys:/usr/lib/wine
 serial shutdown

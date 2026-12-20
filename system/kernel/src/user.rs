@@ -2523,7 +2523,8 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
             slice = user_slice(start, 8 * 1024);
         }
         if slice.is_ok() {
-            // Up to 256 KiB above it, so deep recursion shows where it began:
+            // Up to 8 MiB above it (a whole default Windows stack), so deep
+            // recursion, or a frame that takes most of the stack, shows where it began:
             // a repeat of the call just before is counted, and past the first
             // frames a call already listed is left out.
             let pid = task::current_pid();
@@ -2539,7 +2540,7 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
             // 32-bit code (a WoW64 Windows program) pushes 4-byte return
             // addresses: read the stack in words of the code's size.
             let size = if frame.cs == u64::from(crate::arch::gdt::USER_CODE32) { 4 } else { 8 };
-            for chunk in 0..128u64 {
+            for chunk in 0..1024u64 {
                 let Ok(words) = user_slice(start + chunk * 8 * 1024, 8 * 1024) else { break };
                 read_kib += 8;
                 for w in words.chunks_exact(size) {
