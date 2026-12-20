@@ -33,15 +33,19 @@ wait 10
 serial ./wine64 cmd /c dir /s /b "C:\Program Files\Adobe\*.exe"
 wait 10
 serial cd sys:/usr/bin
-serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme-all,trace+richedit ./wine64 '/home/.wine/drive_c/Program Files/Adobe/Acrobat DC/Acrobat/Acrobat.exe' /home/paper.pdf >/home/ac.txt 2>&1; echo acro-exit=$?" &
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme-all,+loaddll,+seh,trace+richedit ./wine64 '/home/.wine/drive_c/Program Files/Adobe/Acrobat DC/Acrobat/Acrobat.exe' /home/paper.pdf >/home/ac.txt 2>&1; echo acro-exit=$?" &
 wait 300
 shot reader1
-serial ./sh -c "wc -l /home/ac.txt; grep -c richedit /home/ac.txt; head -n 120 /home/ac.txt | cut -c1-220"
+# Where the modules were loaded, and the last exceptions before the end.
+serial ./sh -c "wc -l /home/ac.txt; grep -c richedit /home/ac.txt; grep -a 'Loaded L' /home/ac.txt | grep -v -i -e system32 -e syswow64 | sed 's/.*Loaded //' | cut -c1-160 | head -n 120"
 wait 20
-serial ./sh -c "grep -v -e 'err:' /home/ac.txt | cut -d: -f4- | sed -e 's/0x[0-9a-f]*/X/g' -e 's/[0-9][0-9]*/N/g' | sort | uniq -c | sort -rn | head -n 60 | cut -c1-200"
+serial ./sh -c "grep -a -v -e ':trace:richedit' /home/ac.txt | grep -a -v 'Loaded L' | tail -n 90 | cut -c1-230"
 wait 20
-serial ./sh -c "tail -n 150 /home/ac.txt | cut -c1-220"
+serial ./sh -c "grep -a ':trace:richedit' /home/ac.txt | cut -d: -f4- | sed -e 's/0x[0-9a-f]*/X/g' -e 's/[0-9][0-9]*/N/g' | sort | uniq -c | sort -rn | head -n 40 | cut -c1-200"
 wait 20
+# Why the crash debugger did not start (error 126).
+serial ./sh -c "ls -la /usr/lib/wine/x86_64-windows/winedbg.exe /usr/lib/wine/x86_64-windows/dbghelp.dll; cd /usr/lib/wine && WINEDEBUG=err+all ./wine64 winedbg --help 2>&1 | head -n 15"
+wait 30
 serial cd sys:/usr/lib/wine
 serial ./wine64 taskkill /f /t /im Acrobat.exe
 wait 15
