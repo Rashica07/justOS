@@ -594,6 +594,12 @@ pub fn sys_mmap(addr: u64, len: u64, prot: u32, flags: u32, fd: i32, off: u64) -
     } else {
         let Some(d) = super::fd::get(fd) else { return -err::EBADF };
         let memfd = match &d.kind {
+            // Writing through a shared map needs a descriptor open for
+            // reading and writing, as on Linux (Chromium checks that its
+            // read-only copies of shared memory are so).
+            super::fd::Kind::Memfd { .. } if shared && prot & PROT_WRITE != 0 && d.flags.load(Ordering::Relaxed) & 3 != super::fd::O_RDWR => {
+                return -err::EACCES;
+            }
             super::fd::Kind::Memfd { shm, .. } => Some(shm.clone()),
             super::fd::Kind::Binder(b) => {
                 // The area where transactions arrive: the driver writes,

@@ -307,7 +307,19 @@ fn proc_of(text: &str) -> Option<(u32, &str)> {
         n => n.parse().ok().filter(|&p| user::is_running(p))?,
     };
     let rest = match rest.strip_prefix("task/") {
-        Some(r) => r.split_once('/').map_or("", |(_, name)| name),
+        Some(r) => {
+            // A thread of the caller's that has ended is not there any
+            // more (Chromium's sandbox waits for that after stopping one).
+            let (tid, name) = r.split_once('/').unwrap_or((r, ""));
+            if pid == task::current_pid() && !tid.is_empty() {
+                let tid: u32 = tid.parse().ok()?;
+                let live = user::threads().into_iter().any(|t| super::ns::local(super::thread::linux_tid(t)) == tid);
+                if !live {
+                    return None;
+                }
+            }
+            name
+        }
         None => rest,
     };
     Some((pid, rest))
@@ -736,6 +748,11 @@ fn open_path(path: &Path, text: &str, flags: u32, mode: u32) -> i64 {
             let path = path.clone();
             drop(d);
             return open_path(&path, &show_path(&path), flags, mode);
+        }
+        // A memfd again, with the access asked for (Chromium opens its
+        // shared memory read-only this way, and checks that it is).
+        if let Kind::Memfd { shm, .. } = &d.kind {
+            return install(Desc::new(Kind::Memfd { shm: shm.clone(), pos: IrqLock::new(0) }, flags & (O_NONBLOCK | O_APPEND | 3)), cloexec);
         }
         return install(d, cloexec);
     }

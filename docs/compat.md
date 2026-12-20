@@ -1264,10 +1264,13 @@ cartella di `/proc` aperta (`self/task/` da `/proc`) trova i file virtuali,
 `eventfd2` rifiuta i flag sconosciuti (Chrome lo prova con tutti i bit per
 sapere se c'è) e `/etc/machine-id` ha un identificativo (fatto a caso la
 prima volta e tenuto). Così la sandbox di Chrome (spazi dei nomi utente) e
-il suo canale tra processi partono. **Non ancora:** ogni processo di Chrome
-si ferma poco dopo su un suo controllo interno (lo stesso indirizzo, anche
-con `--disable-gpu` e `--single-process`), senza messaggio; la finestra non
-si apre.
+il suo canale tra processi partono. La sua memoria condivisa: un memfd
+riaperto da `/proc/self/fd/N` in sola lettura è un descrittore nuovo in sola
+lettura (non una copia di quello scrivibile), e una mappa condivisa
+scrivibile di un memfd aperto in sola lettura risponde `EACCES`, come su
+Linux. Un thread finito non c'è più in `/proc/self/task/<tid>` (la sandbox
+lo aspetta dopo averne fermato uno). Chrome si apre, dal launcher, con la
+sandbox, e mostra i termini di servizio del primo avvio.
 
 #### Le dipendenze dall'archivio di Debian
 
