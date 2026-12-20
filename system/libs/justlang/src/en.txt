@@ -1019,6 +1019,30 @@ character
 caratteri
 characters
 
+riga
+line
+
+righe
+lines
+
+processore
+processor
+
+processori
+processors
+
+volta
+match
+
+volte
+matches
+
+brano
+song
+
+brani
+songs
+
 
 # About
 

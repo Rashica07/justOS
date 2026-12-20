@@ -594,7 +594,7 @@ impl Notes {
         k.text_mid(c, Font::Small, m.x + 22, y, &left, ui::text_dim());
         let found = self.area.marks.len();
         let right = if found > 0 {
-            format!("{found} {} «{}»", if found == 1 { "volta" } else { "volte" }, self.search.trim())
+            format!("{found} {} «{}»", justlang::tr(if found == 1 { "volta" } else { "volte" }), self.search.trim())
         } else if self.edited.is_some() {
             String::from("Salvataggio…")
         } else {

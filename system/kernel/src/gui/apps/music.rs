@@ -513,7 +513,7 @@ impl Music {
         let all = Self::btn(area, Btn::PlayAll);
         k.text_fit(c, Font::Strong22, m.x + 22, m.y + 30, all.x - 16 - (m.x + 22), LIBRARY[self.lib].0, ui::text());
         let secs: u64 = shown.iter().map(|&i| self.songs[i].secs).sum();
-        let count = format!("{} {} · {}", shown.len(), if shown.len() == 1 { "brano" } else { "brani" }, minutes(secs));
+        let count = format!("{} {} · {}", shown.len(), justlang::tr(if shown.len() == 1 { "brano" } else { "brani" }), minutes(secs));
         k.text_mid(c, Font::Small, m.x + 22, m.y + 52, &count, ui::text_dim());
         let hot = |b: Btn| self.hot == Some(Hot::Btn(b));
         ui::button(c, all, "Riproduci", true, hot(Btn::PlayAll));

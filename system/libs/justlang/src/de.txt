@@ -1022,6 +1022,30 @@ Zeichen
 caratteri
 Zeichen
 
+riga
+Zeile
+
+righe
+Zeilen
+
+processore
+Prozessor
+
+processori
+Prozessoren
+
+volta
+Treffer
+
+volte
+Treffer
+
+brano
+Titel
+
+brani
+Titel
+
 
 # About
 
