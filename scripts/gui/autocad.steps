@@ -19,7 +19,7 @@ shot ui1
 # The installer's own logs (ODIS) in the serial log: artifacts cannot be
 # read from everywhere.
 serial cd sys:/usr/bin
-serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Autodesk /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*.log' 2>/dev/null); do echo == $f; tail -n 40 $f | cut -c1-220; done"
+serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Autodesk /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*.log' 2>/dev/null); do echo == $f; grep -v ChannelWin::Listen $f | tail -n 40 | cut -c1-300; done"
 wait 30
 serial cd sys:/usr/lib/wine
 # First page: "This installation includes the following update" -> Next.
@@ -59,7 +59,7 @@ serial ./wine64 cmd /c dir "c:\Program Files\Autodesk\AutoCAD 2027\acad.exe"
 # The installer's own logs (ODIS) in the serial log: artifacts cannot be
 # read from everywhere.
 serial cd sys:/usr/bin
-serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Autodesk /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*.log' 2>/dev/null); do echo == $f; tail -n 40 $f | cut -c1-220; done"
+serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Autodesk /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*.log' 2>/dev/null); do echo == $f; grep -v ChannelWin::Listen $f | tail -n 40 | cut -c1-300; done"
 wait 30
 serial cd sys:/usr/lib/wine
 serial shutdown
