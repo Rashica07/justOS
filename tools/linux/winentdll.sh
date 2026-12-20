@@ -323,10 +323,14 @@ if [ -f "$BUILT/winewayland.so" ] && [ -f "$UNIXDIR/winewayland.so" ]; then
 fi
 # Windows 10 22H2 in the registry too (windows10-22h2.patch): ntdll takes
 # the version from wine.inf's CurrentBuild before its own.
+# Wine's own tray (a small untitled window with the programs' tray icons,
+# OBS's, Discord's) is not shown: on the desktop it was an empty frame.
 INF=$OUT/usr/share/wine/wine.inf
 if [ -f "$INF" ]; then
     sed -i -e 's/^\(HKLM,%CurrentVersionNT%,"CurrentBuild\(Number\)\?",2,\)"19043"/\1"19045"/' \
         -e '/^HKLM,%CurrentVersionNT%,"\(DisplayVersion\|ReleaseId\)",2,/d' \
-        -e 's/^\(HKLM,%CurrentVersionNT%,"CurrentBuildNumber",2,"19045"\)\r\?$/&\nHKLM,%CurrentVersionNT%,"DisplayVersion",2,"22H2"\nHKLM,%CurrentVersionNT%,"ReleaseId",2,"2009"/' "$INF"
+        -e 's/^\(HKLM,%CurrentVersionNT%,"CurrentBuildNumber",2,"19045"\)\r\?$/&\nHKLM,%CurrentVersionNT%,"DisplayVersion",2,"22H2"\nHKLM,%CurrentVersionNT%,"ReleaseId",2,"2009"/' \
+        -e '/^HKCU,Software\\Wine\\Explorer,"ShowSystray",/d' \
+        -e 's/^\(HKCU,Software\\Wine\\Debug,"RelayFromExclude",.*\)$/&\nHKCU,Software\\Wine\\Explorer,"ShowSystray",0x10001,0/' "$INF"
 fi
 echo "winentdll: $DLLS${DLLS32:+ (32-bit too: $DLLS32)}, $PROGRAMS$WLDRV and the wineserver of Wine $VERSION with $(ls "$HERE"/wine/*.patch | wc -l) patches"
