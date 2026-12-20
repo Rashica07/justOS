@@ -68,6 +68,10 @@ pub const CLIP_MAX: u64 = 16 << 20;
 /// (the arrow stays where it is and movements come as [`EV_RELATIVE`]: games,
 /// 3D programs) or [`POINTER_CONFINED`] (the arrow stays on the content).
 pub const CONSTRAIN: u64 = 0x4a57_000e;
+/// `[handle, on]`: the client asked for the window to be minimised
+/// (`xdg_toplevel.set_minimized`; [`EV_RESTORE`] tells it when it comes
+/// back), or (on 0) restored itself and is to be shown again.
+pub const MINIMIZE: u64 = 0x4a57_000f;
 pub const POINTER_FREE: u64 = 0;
 pub const POINTER_LOCKED: u64 = 1;
 pub const POINTER_CONFINED: u64 = 2;
@@ -120,6 +124,8 @@ pub const EV_DRAWN: u64 = 8;
 pub const EV_CLOSE: u64 = 9;
 /// The pointer, locked, moved by (a, b) units (signed).
 pub const EV_RELATIVE: u64 = 10;
+/// The window, minimised, came back (from the dock or the taskbar).
+pub const EV_RESTORE: u64 = 11;
 
 /// evdev button codes.
 pub const BTN_LEFT: u64 = 0x110;

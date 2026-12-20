@@ -832,6 +832,7 @@ impl Desktop {
                     self.start_fx(l, m, FxKind::Restore);
                     if let Some(w) = self.window_mut(m) {
                         w.minimized = false;
+                        w.app.restored();
                     }
                 }
             }
@@ -3551,6 +3552,42 @@ impl Desktop {
                     // A new title (Firefox names its window after the page).
                     if !w.minimized && w.shown(self.space) && w.app.title() != w.drawn_title {
                         l.damage(w.title_rect());
+                    }
+                }
+                // Programs that minimise their windows (a Windows program's
+                // own button, or one that starts minimised), or that bring
+                // them back themselves.
+                let space = self.space;
+                let asked: Vec<(u32, bool)> =
+                    self.windows.iter_mut().filter_map(|w| w.app.take_minimize().map(|on| (w.id, on))).collect();
+                for (id, on) in asked {
+                    let Some(w) = self.window(id) else { continue };
+                    if on && !w.minimized && w.shown(space) {
+                        self.minimize(l, id);
+                    } else if !on && w.minimized {
+                        self.raise(l, id);
+                    }
+                }
+                // A window that opened minimised takes its program's size
+                // once it is restored.
+                let sizes: Vec<(u32, (i32, i32))> =
+                    self.windows.iter_mut().filter_map(|w| w.app.take_resize().map(|s| (w.id, s))).collect();
+                for (id, (cw, ch)) in sizes {
+                    let Some(r) = self.window(id).map(|w| w.rect) else { continue };
+                    let work = self.work_area_on(self.monitor_of(r));
+                    let (ow, oh) = Window::outer_size(cw, ch);
+                    let (ow, oh) = (ow.min(work.w), oh.min(work.h));
+                    let x = (r.x + r.w / 2 - ow / 2).clamp(work.x, work.right() - ow);
+                    let y = (r.y + r.h / 2 - oh / 2).clamp(work.y, work.bottom() - oh);
+                    // Its restore animation was of the small window.
+                    for f in self.fx.iter().filter(|f| f.id == id) {
+                        l.damage(f.last.union(&f.at));
+                    }
+                    self.fx.retain(|f| f.id != id);
+                    if let Some(w) = self.window_mut(id) {
+                        let before = w.bounds();
+                        w.rect = Rect::new(x, y, ow, oh);
+                        l.damage(before.union(&w.bounds()));
                     }
                 }
                 // Programs that ended take their windows with them.

@@ -37,6 +37,15 @@ pub struct Win {
     pub own_title: bool,
     /// The client asked for a move ([`App::take_move`]).
     pub move_asked: bool,
+    /// The client asked for it to be minimised, or shown again
+    /// ([`App::take_minimize`]).
+    pub minimize_asked: Option<bool>,
+    /// Minimised while its frame was a small iconic caption (a Windows
+    /// program started minimised): the window is that small on the
+    /// desktop, and the first bigger frame, once it is restored, sizes it
+    /// ([`App::take_resize`]).
+    pub refit: bool,
+    pub resize_to: Option<(i32, i32)>,
     /// The see-through margins round the frame (left, top, right, bottom;
     /// units), of a program that draws its own title: [`margins`].
     pub inset: (i32, i32, i32, i32),
@@ -305,6 +314,18 @@ impl App for WlWindow {
 
     fn take_move(&mut self) -> bool {
         core::mem::take(&mut self.win.lock().move_asked)
+    }
+
+    fn take_minimize(&mut self) -> Option<bool> {
+        self.win.lock().minimize_asked.take()
+    }
+
+    fn take_resize(&mut self) -> Option<(i32, i32)> {
+        self.win.lock().resize_to.take()
+    }
+
+    fn restored(&mut self) {
+        self.push(wb::EV_RESTORE, 0, 0);
     }
 
     fn parent(&self) -> u64 {

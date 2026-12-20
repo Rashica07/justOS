@@ -143,6 +143,10 @@
 #    which Wine 10.0's Wayland driver did not have: text copied in a Windows
 #    program goes to justOS's clipboard (through justwl's data device) and
 #    text copied in justOS comes into Windows programs;
+#  - winewayland-minimize.patch (the same winewayland.so): a minimized
+#    window is minimized on the desktop (it stayed there as an empty frame
+#    of 160x24, its iconic caption) and restored when the desktop gives it
+#    back;
 #  - shell32-user-program-files.patch (shell32.dll, also built here for
 #    32-bit programs, see below): FOLDERID_UserProgramFiles and its Common
 #    folder have a path, %LOCALAPPDATA%\Programs, as on Windows; Inno Setup

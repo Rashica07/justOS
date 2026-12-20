@@ -323,6 +323,9 @@ struct Top {
     /// The program asked to be maximised (a Windows program saved so):
     /// it is told it is, filling the desktop's window.
     maximized: bool,
+    /// Minimised: [`Iconic::Asked`] by the program, [`Iconic::Small`] once
+    /// it drew its iconic caption (Wine's minimised window).
+    iconic: Iconic,
     /// The frame a Windows program drew around its content (left, top,
     /// right, bottom, units): left out, as the desktop frames the window.
     nc: Option<[i32; 4]>,
@@ -331,6 +334,21 @@ struct Top {
     /// The toplevel it belongs to (`set_parent`: a dialog's window; its
     /// wl_surface, 0 for none).
     parent: u32,
+}
+
+/// A toplevel's minimised state ([`Top::iconic`]).
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+enum Iconic {
+    #[default]
+    No,
+    Asked,
+    Small,
+}
+
+/// An iconic caption (Wine's minimised window, 160x24 or so) is this small
+/// at most; a window drawn bigger after it was restored by its program.
+fn iconic_size(w: i32, h: i32) -> bool {
+    w <= 320 && h <= 48
 }
 
 /// Keys for toplevels: never the same twice, across clients, so that the
@@ -1271,6 +1289,7 @@ impl Client {
                     popups: Vec::new(),
                     asked: (0, 0),
                     maximized: false,
+                    iconic: Iconic::No,
                     nc: None,
                     key: next_key(),
                     parent: 0,
@@ -1388,7 +1407,19 @@ impl Client {
                     }
                 }
             }
-            // resize, fullscreen, minimize: the desktop's frame does these.
+            // minimise (a Windows program's own button, or one that starts
+            // minimised): the desktop minimises the window, and tells when
+            // it comes back (`Input::Restore`).
+            13 => {
+                crate::debug!("minimise asked ({:?}, window: {})", t.iconic, t.win.is_some());
+                if t.iconic == Iconic::No {
+                    t.iconic = Iconic::Asked;
+                    if let Some(w) = &t.win {
+                        bridge::request_minimize(w.lock().handle, true);
+                    }
+                }
+            }
+            // resize, fullscreen: the desktop's frame does these.
             _ => {}
         }
     }
@@ -1670,6 +1701,23 @@ impl Client {
     }
 
     fn commit_toplevel(&mut self, id: u32, _changed: bool, _dirty: Option<Rect>) {
+        // Minimised, a Windows program draws its iconic caption; drawn
+        // big again, the program restored the window itself (from its
+        // tray icon): the desktop shows it again.
+        if let Some(s) = self.surfs.get_mut(&id) {
+            let ((w, h), mapped) = (s.size(), s.mapped);
+            match &mut s.role {
+                Role::Top(t) if mapped && t.iconic != Iconic::No && iconic_size(w, h) => t.iconic = Iconic::Small,
+                Role::Top(t) if mapped && t.iconic == Iconic::Small => {
+                    crate::debug!("restored by the program: {w}x{h}");
+                    t.iconic = Iconic::No;
+                    if let Some(win) = &t.win {
+                        bridge::request_minimize(win.lock().handle, false);
+                    }
+                }
+                _ => {}
+            }
+        }
         let Some(Surface { role: Role::Top(t), mapped, .. }) = self.surfs.get(&id) else { return };
         if !t.xdg.sent {
             return self.reconfigure(id);
@@ -1718,6 +1766,10 @@ impl Client {
         let win = Win::new(title.clone(), w, h, handle, parent);
         if let Some(Surface { role: Role::Top(t), .. }) = self.surfs.get_mut(&id) {
             t.win = Some(win.clone());
+            // It started minimised.
+            if t.iconic != Iconic::No {
+                bridge::request_minimize(handle, true);
+            }
         }
         self.update_resizable(id);
         self.update_own_title(id);
@@ -1759,7 +1811,8 @@ impl Client {
         // Sizes are the window's; a Windows program's frame comes on top.
         let (ew, eh) = t.nc.map_or((0, 0), |n| (n[0] + n[2], n[1] + n[3]));
         let asked = if asked == (0, 0) { asked } else { (asked.0 + ew, asked.1 + eh) };
-        let focused = t.win.as_ref().is_some_and(|w| w.lock().focused);
+        // Minimised, it is not active: an active one is restored.
+        let focused = t.iconic == Iconic::No && t.win.as_ref().is_some_and(|w| w.lock().focused);
         let v = self.version(tid);
         if v >= 4 {
             self.out.event(tid, 2).int(largest.0 + ew).int(largest.1 + eh);
@@ -2090,6 +2143,19 @@ impl Client {
                 self.pointer_frame(&pointers);
             }
             Input::Drawn => self.drawn(t),
+            // Back from the dock: active, which a Windows program takes
+            // as its restore.
+            Input::Restore => {
+                crate::debug!("restore from the desktop");
+                let Some(Surface { role: Role::Top(top), .. }) = self.surfs.get_mut(&t) else { return };
+                top.iconic = Iconic::No;
+                if let Some(w) = &top.win {
+                    w.lock().focused = true;
+                }
+                if top.xdg.sent {
+                    self.reconfigure(t);
+                }
+            }
             Input::Close => {
                 if let Some(Surface { role: Role::Top(top), .. }) = self.surfs.get(&t) {
                     let id = top.id;
@@ -2565,6 +2631,11 @@ const OWN_TITLE: &[&str] = &[
     "chrome.exe",
     "msedge.exe",
     "brave.exe",
+    // WPF windows with a title row of their own (WindowChrome).
+    "screentogif.exe",
+    "flow.launcher.exe",
+    // WinMerge 2.16 draws its title row and its menu in one.
+    "winmergeu.exe",
 ];
 
 fn own_title(app_id: &str) -> bool {
@@ -2853,6 +2924,7 @@ mod tests {
             popups: Vec::new(),
             asked: (0, 0),
             maximized: false,
+            iconic: Iconic::No,
             nc: None,
             key: 1,
             parent: 0,

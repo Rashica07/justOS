@@ -248,6 +248,18 @@ pub fn ioctl(b: &Arc<Bridge>, req: u64, arg: u64) -> i64 {
             }
             None => -err::ENOENT,
         },
+        wb::MINIMIZE => match b.win(w[0]) {
+            Some(win) => {
+                let mut win = win.lock();
+                win.minimize_asked = Some(w[1] != 0);
+                if w[1] != 0 && iconic(win.size) {
+                    win.refit = true;
+                }
+                crate::dev::input::wake_gui_soon();
+                0
+            }
+            None => -err::ENOENT,
+        },
         wb::CLOSE => {
             let gone = {
                 let mut wins = b.wins.lock();
@@ -333,6 +345,12 @@ pub fn ioctl(b: &Arc<Bridge>, req: u64, arg: u64) -> i64 {
     r
 }
 
+/// Is a window of this size a minimised Windows program's caption (160 x
+/// 24 or so)?
+fn iconic((w, h): (i32, i32)) -> bool {
+    w <= 320 && h <= 48
+}
+
 fn create(b: &Arc<Bridge>, w: &[u64; 8]) -> i64 {
     let pid = w[0] as u32;
     let (cw, ch) = ((w[1] as i32).clamp(1, MAX_W), (w[2] as i32).clamp(1, MAX_H));
@@ -366,6 +384,9 @@ fn create(b: &Arc<Bridge>, w: &[u64; 8]) -> i64 {
         parent: w[3],
         own_title: false,
         move_asked: false,
+        minimize_asked: None,
+        refit: false,
+        resize_to: None,
         inset: (0, 0, 0, 0),
         inset_seen: ((0, 0, 0, 0), 0),
         constraint: wb::POINTER_FREE,
@@ -416,6 +437,11 @@ fn present(b: &Arc<Bridge>, w: &[u64; 8]) -> i64 {
         win.frame = Canvas::new_layer_at(cw, ch, k);
     }
     win.size = (cw, ch);
+    if win.refit && !iconic(win.size) {
+        win.refit = false;
+        win.resize_to = Some(win.size);
+        crate::dev::input::wake_gui_soon();
+    }
     let stride = win.frame.pixel_width();
     for (i, row) in px.chunks_exact(r.w.max(1) as usize).enumerate() {
         let at = ((r.y + i as i32) * stride + r.x) as usize;

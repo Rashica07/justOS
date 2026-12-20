@@ -448,6 +448,18 @@ pub trait App {
     fn take_move(&mut self) -> bool {
         false
     }
+    /// The program asked for its window to be minimised (true) or shown
+    /// again (false). Asked once.
+    fn take_minimize(&mut self) -> Option<bool> {
+        None
+    }
+    /// The window, minimised, was brought back.
+    fn restored(&mut self) {}
+    /// The program wants its content this size now (once). Only a
+    /// program's window that opened minimised, as small as its caption.
+    fn take_resize(&mut self) -> Option<(i32, i32)> {
+        None
+    }
 }
 
 /// A window: its frame on the screen (title row included), its content and

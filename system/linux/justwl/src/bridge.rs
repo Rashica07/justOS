@@ -25,6 +25,8 @@ pub enum Input {
     Close,
     /// The pointer, locked, moved by (dx, dy) units.
     Relative(i32, i32),
+    /// The window, minimised, came back.
+    Restore,
 }
 
 /// Input of all the windows of one client: the dispatcher fills it and
@@ -133,6 +135,7 @@ fn route(e: Event) {
         wb::EV_DRAWN => Input::Drawn,
         wb::EV_CLOSE => Input::Close,
         wb::EV_RELATIVE => Input::Relative(a, b),
+        wb::EV_RESTORE => Input::Restore,
         _ => return,
     };
     inbox.push(surface, ev);
@@ -198,6 +201,12 @@ pub fn constrain(h: u64, mode: u64) {
 pub fn request_move(h: u64) {
     if h != 0 {
         call(wb::MOVE, &mut [h, 0, 0, 0, 0, 0, 0, 0]);
+    }
+}
+
+pub fn request_minimize(h: u64, on: bool) {
+    if h != 0 {
+        call(wb::MINIMIZE, &mut [h, on as u64, 0, 0, 0, 0, 0, 0]);
     }
 }
 
