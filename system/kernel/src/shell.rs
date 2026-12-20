@@ -123,7 +123,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("hostname", "[nome | check]", "il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda"),
     ("setup", "[skip]", "la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)"),
     ("profiles", "[add <profilo> | retry]", "i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti"),
-    ("display", "[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]", "elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor"),
+    ("display", "[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N... | size N LxA|auto]", "elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia, la disposizione dei monitor o la risoluzione di uno di loro"),
     ("fps", "[auto|60|120|144|240]", "quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo"),
 ];
 
@@ -1584,6 +1584,7 @@ impl Shell {
                 }
                 _ => println!("{ERR}usage: profiles [add <profilo> | retry]{RESET}"),
             },
+            "display" if rest.first() == Some(&"size") => self.monitor_size(rest.get(1).copied(), rest.get(2).copied()),
             "display" => self.display(rest.first().copied(), rest.get(1).copied()),
             "fps" => self.fps(rest.first().copied()),
             // Where the pointer is, to try mice, tablets and touch screens
@@ -2130,11 +2131,26 @@ impl Shell {
         }
         let mode = arg.split_once('x').and_then(|(w, h)| Some(justdk::DisplayMode { width: w.parse().ok()?, height: h.parse().ok()? }));
         let Some(mode) = mode else {
-            println!("{ERR}usage: display [WxH | scale auto|100|125|150|175|200 | theme dark|light|auto | accent RRGGBB|none | primary N | mirror on|off | order N,N...]{RESET}");
+            println!("{ERR}usage: display [WxH | scale auto|100|125|150|175|200 | theme dark|light|auto | accent RRGGBB|none | primary N | mirror on|off | order N,N... | size N WxH|auto]{RESET}");
             return;
         };
         match crate::gui::change_resolution(mode) {
             Ok(()) => println!("screen {}x{}", mode.width, mode.height),
+            Err(e) => println!("{ERR}{e}{RESET}"),
+        }
+    }
+
+    /// `display size N WxH|auto`: the resolution of one monitor side by
+    /// side (auto: the one it prefers).
+    fn monitor_size(&self, output: Option<&str>, size: Option<&str>) {
+        let output = output.and_then(|o| o.parse::<u32>().ok());
+        let mode = size.and_then(|s| s.split_once('x')).and_then(|(w, h)| Some(justdk::DisplayMode { width: w.parse().ok()?, height: h.parse().ok()? }));
+        let (Some(output), Some(size)) = (output, size.filter(|s| *s == "auto" || mode.is_some())) else {
+            println!("{ERR}usage: display size N WxH|auto{RESET}");
+            return;
+        };
+        match crate::gui::change_monitor_size(output, mode) {
+            Ok(()) => println!("output {output}: {size}"),
             Err(e) => println!("{ERR}{e}{RESET}"),
         }
     }

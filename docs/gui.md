@@ -797,8 +797,15 @@ nelle impostazioni.
 
 Con più monitor (oggi `virtiogpu`, in QEMU `-device
 virtio-gpu-pci,max_outputs=2`) lo schermo è uno solo, diviso fra i monitor
-messi uno accanto all'altro, tutti alla stessa risoluzione e alla stessa
-scala (la risoluzione scelta è quella di ogni monitor). Uno è il
+messi uno accanto all'altro, allineati in alto, ognuno alla sua
+risoluzione: il principale a quella scelta in *Impostazioni → Schermo*,
+gli altri a quella scelta per loro (`display size N LxA`, `display size N
+auto` per tornare alla loro) o, senza scelta, a quella che il monitor
+chiede (dall'EDID, o la finestra di QEMU). Lo schermo è largo quanto tutti
+e alto quanto il più alto; la parte che nessun monitor mostra (sotto quelli
+più bassi) il puntatore non la raggiunge: resta sul monitor più vicino.
+La scala dell'interfaccia è quella del principale. Duplicati, mostrano
+tutti la risoluzione scelta. Uno è il
 *principale*: lì stanno l'orologio e la barra dinamica, e lì si aprono il
 launchpad, la vista d'insieme, le notifiche, i menu della barra e il centro
 di controllo. Lo sfondo copre ogni monitor, scalato alla sua
@@ -813,12 +820,15 @@ finestra trascinata passa all'altro. Una finestra nuova si apre sul
 monitor del puntatore, un dialogo su quello della sua finestra.
 
 *Impostazioni → Schermo → Monitor* (solo con più monitor collegati) li
-disegna come stanno, con lo sfondo e un numero, l'orologio e il dock sul
-principale: un clic su un monitor lo rende principale, *Scambia* inverte
+disegna come stanno, in proporzione fra loro, con lo sfondo e un numero,
+l'orologio e il dock sul principale: un clic su un monitor lo rende principale, *Scambia* inverte
 destra e sinistra, *Duplica* fa mostrare a tutti la stessa scrivania. Le
-scelte restano nelle impostazioni (`monitors=`, `primary=`, `mirror=`).
+scelte restano nelle impostazioni (`monitors=`, `primary=`, `mirror=`,
+`monitor-sizes=` con `uscita:LxA` per ognuno). Il monitor che diventa
+principale tiene la sua risoluzione.
 Dal Terminale: `display` elenca i monitor, `display primary N`,
-`display order N,N` e `display mirror on|off` (N è il numero
+`display order N,N`, `display mirror on|off` e `display size N LxA|auto`
+(N è il numero
 dell'uscita). Un monitor collegato o staccato mentre justOS gira fa
 ridisporre lo schermo da sé: le finestre restano sul loro monitor, o vanno
 sul più vicino se il loro se n'è andato.

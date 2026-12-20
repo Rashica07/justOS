@@ -8,8 +8,10 @@
 # (800x600 at most in 32-bit colour), ati (no driver of its own: the generic
 # driver keeps the 1024x768 the loader set up).
 # virtio2 is a virtio GPU with two monitors: they show the same until
-# "display mirror off" puts them side by side; each must then have the new
-# size and a picture of its own half. QEMU without a window enables only
+# "display mirror off" puts them side by side; the primary must then have
+# the new size, the second its own (the 1024x768 it asks for), and each a
+# picture of its own part. virtio2-size then sets the second to the
+# primary's size with "display size 1". QEMU without a window enables only
 # its first output, so the second gets a VNC server and a small client that
 # tells QEMU its size, as a window would.
 # std-sleep, vmware-sleep, virtio-sleep and cirrus-sleep put the computer to
@@ -21,7 +23,7 @@ shift
 HERE=$(dirname "$0")
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
-CASES=${*:-std bochs qxl vmware virtio virtio2 cirrus ati std-sleep vmware-sleep virtio-sleep cirrus-sleep}
+CASES=${*:-std bochs qxl vmware virtio virtio2 virtio2-size cirrus ati std-sleep vmware-sleep virtio-sleep cirrus-sleep}
 DEFAULT_MODE=${MODE:-1280x720}
 
 commands() {
@@ -34,6 +36,7 @@ display
 display mirror off
 @sleep 5
 display
+$SIZE_CMDS
 @sleep 2
 shutdown
 EOT
@@ -154,6 +157,8 @@ for c in $CASES; do
     SLEEP=
     HEADS=
     DELAY=16
+    SIZE_CMDS=
+    SECOND=1024x768
     case $c in
         *-sleep)
             # The mode the system started in: the loader's, or the one the
@@ -168,8 +173,14 @@ for c in $CASES; do
         qxl) ARGS="-vga qxl" ;;
         vmware) ARGS="-vga vmware" ;;
         virtio) ARGS="-vga virtio" ;;
-        virtio2)
+        virtio2|virtio2-size)
             HEADS=2 DELAY=24
+            if [ $c = virtio2-size ]; then
+                SIZE_CMDS="display size 1 $MODE
+@sleep 5
+display"
+                DELAY=30 SECOND=$MODE
+            fi
             ARGS="-vga none -device virtio-gpu-pci,max_outputs=2,id=gpu -vnc unix:$WORK/vnc1.sock,id=vnc1,display=gpu,head=1" ;;
         cirrus) ARGS="-vga cirrus"; MODE=800x600 ;;
         ati) ARGS="-vga none -device ati-vga"; MODE=1024x768 ;;
@@ -181,7 +192,7 @@ for c in $CASES; do
     SHOT=$!
     HEAD=
     if [ -n "$HEADS" ]; then
-        python3 "$WORK/head.py" "$WORK/vnc1.sock" 1280 800 40 &
+        python3 "$WORK/head.py" "$WORK/vnc1.sock" 1024 768 45 &
         HEAD=$!
     fi
     "$HERE/test.sh" "$IMAGE" "$WORK/cmds.txt" $ARGS -qmp "unix:$WORK/qmp.sock,server,nowait" > "$WORK/out.txt" 2>&1
@@ -200,12 +211,14 @@ for c in $CASES; do
         SHOTS_OF="$WORK/shot.ppm $WORK/shot.ppm.1"
         grep -q "^monitors: 2 mirrored" "$WORK/out.txt" || problems="$problems [not mirrored at first]"
         grep -q "^monitor 0: output 0 $MODE at 0,0 (primary)" "$WORK/out.txt" || problems="$problems [no monitor 0 at the left]"
-        grep -q "^monitor 1: output 1 $MODE at ${MODE%x*},0" "$WORK/out.txt" || problems="$problems [no monitor 1 at the right]"
+        grep -q "^monitor 1: output 1 $SECOND at ${MODE%x*},0" "$WORK/out.txt" || problems="$problems [no monitor 1 of $SECOND at the right]"
     fi
     for shot in $SHOTS_OF; do
         if [ -f "$shot" ]; then
             set -- $(python3 "$WORK/look.py" "$shot")
-            [ "${1}x${2}" = "$MODE" ] || problems="$problems [${shot##*/} is ${1}x${2}]"
+            want=$MODE
+            [ "$shot" = "$WORK/shot.ppm.1" ] && want=$SECOND
+            [ "${1}x${2}" = "$want" ] || problems="$problems [${shot##*/} is ${1}x${2}, not $want]"
             [ "$3" -gt 50 ] || problems="$problems [${shot##*/} blank: $3 colours]"
         else
             problems="$problems [no ${shot##*/}]"

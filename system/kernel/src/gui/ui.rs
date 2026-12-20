@@ -1309,6 +1309,21 @@ impl Looper {
                 }
             } else {
                 moved |= self.cursor.poll(w, h);
+                // Monitors of several sizes leave parts of the screen that
+                // none shows: the arrow stays on the nearest one.
+                let mons = super::monitors();
+                let (cx, cy) = (self.cursor.x, self.cursor.y);
+                if mons.len() > 1 && !mons.iter().any(|m| m.1.contains(cx, cy)) {
+                    let near = |r: &Rect| (cx.clamp(r.x, r.right() - 1), cy.clamp(r.y, r.bottom() - 1));
+                    let far = |r: &Rect| {
+                        let (x, y) = near(r);
+                        (x - cx).abs() + (y - cy).abs()
+                    };
+                    if let Some(m) = mons.iter().map(|m| m.1).filter(|r| !r.is_empty()).min_by_key(far) {
+                        (self.cursor.x, self.cursor.y) = near(&m);
+                        moved = true;
+                    }
+                }
                 if let Some((m, r)) = hold {
                     if m == justdk::wlbridge::POINTER_CONFINED && r.contains(at.0, at.1) && !r.is_empty() {
                         self.cursor.x = self.cursor.x.clamp(r.x, r.right() - 1);

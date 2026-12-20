@@ -733,21 +733,33 @@ fn mode_grid(inner: i32) -> (i32, i32) {
 }
 
 /// The pictures of the monitors in a control at `r`, left to right as they
-/// stand: each one's output and place. Same-sized monitors, in their shape,
-/// as big as fits.
+/// stand: each one's output and place. In their shapes and to scale with
+/// each other, tops in a line, as big as fits.
 fn monitor_tiles(r: Rect) -> Vec<(u32, Rect)> {
     let order = crate::dev::display::order();
     let (mw, mh) = crate::dev::display::monitor_size().unwrap_or((16, 10));
+    let shown = crate::dev::display::monitors();
+    let size = |o: u32| shown.iter().find(|m| m.output == o).map_or((mw as i32, mh as i32), |m| (m.w, m.h));
+    let sizes: Vec<(i32, i32)> = order.iter().map(|&o| size(o)).collect();
     let n = order.len().max(1) as i32;
     let gap = 16;
-    let (mut tw, mut th) = (MON_H * mw as i32 / (mh as i32).max(1), MON_H);
-    let room = (r.w - (n - 1) * gap) / n;
-    if tw > room {
-        th = th * room / tw.max(1);
-        tw = room;
-    }
-    let x0 = r.x + (r.w - n * tw - (n - 1) * gap) / 2;
-    order.iter().enumerate().map(|(i, &o)| (o, Rect::new(x0 + i as i32 * (tw + gap), r.y, tw, th))).collect()
+    let tall = sizes.iter().map(|s| s.1).max().unwrap_or(1).max(1);
+    let wide: i32 = sizes.iter().map(|s| s.0).sum::<i32>().max(1);
+    // Pixels of the tiles per 1000 of the monitors': the tallest MON_H
+    // high, less if they do not fit across.
+    let k = (MON_H * 1000 / tall).min(((r.w - (n - 1) * gap).max(n) * 1000 / wide).max(1));
+    let tw: Vec<(i32, i32)> = sizes.iter().map(|s| ((s.0 * k / 1000).max(8), (s.1 * k / 1000).max(6))).collect();
+    let total: i32 = tw.iter().map(|t| t.0).sum::<i32>() + (n - 1) * gap;
+    let mut x = r.x + (r.w - total) / 2;
+    order
+        .iter()
+        .zip(tw)
+        .map(|(&o, (w, h))| {
+            let t = (o, Rect::new(x, r.y, w, h));
+            x += w + gap;
+            t
+        })
+        .collect()
 }
 
 /// A text field with its button at the right.
@@ -974,7 +986,13 @@ impl Prefs {
                     let (w, h) = crate::dev::display::monitor_size().unwrap_or((0, 0));
                     row(L_MODES, "Scelta dal firmware: nessun driver video la può cambiare.", Ctl::Info(format!("{w} × {h}")))
                 } else {
-                    row(L_MODES, &crate::dev::display::controller().unwrap_or_default(), Ctl::Modes)
+                    let side = crate::dev::display::monitors().len() > 1;
+                    let what = if side {
+                        String::from("Del monitor principale: gli altri usano la loro")
+                    } else {
+                        crate::dev::display::controller().unwrap_or_default()
+                    };
+                    row(L_MODES, &what, Ctl::Modes)
                 };
                 let scale = if sizes().len() > 2 {
                     row(L_SCALE, "Testo e finestre più grandi", Ctl::Scale)

@@ -328,7 +328,13 @@ spenta (bit *interrupt disable* del registro di comando PCI): l'evento
 alza l'interruzione di configurazione, e una linea che nessuno conferma
 tiene il processore nelle interruzioni.
 `make test-display` ha il caso `virtio2`: due monitor, prima duplicati, poi
-affiancati con `display mirror off`, ognuno con la sua metà dello schermo.
+affiancati con `display mirror off`, il principale a 1280x720 e l'altro ai
+1024x768 che chiede, ognuno con la sua parte dello schermo; `virtio2-size`
+porta poi il secondo a 1280x720 con `display size 1`. Il kernel chiede ai
+driver teste di misure diverse (`DisplayHead` ha già larghezza e altezza
+per ognuna); se un driver le rifiuta, le rimette tutte alla risoluzione del
+principale. Anche `intelgpu` le accetta: ogni pipe accesa dal firmware ha
+la sua misura.
 
 `intelgpu` non imposta ancora i modi (niente PLL né addestramento del
 collegamento DisplayPort), ma quando il firmware ha acceso più monitor

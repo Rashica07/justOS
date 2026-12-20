@@ -56,6 +56,10 @@ pub struct Settings {
     pub primary: Option<u32>,
     /// Every monitor shows the same picture ("Duplica").
     pub mirror: bool,
+    /// The resolution chosen for each monitor side by side: (output,
+    /// width, height). One not named shows its own (the primary
+    /// [`Settings::resolution`]).
+    pub sizes: alloc::vec::Vec<(u32, u32, u32)>,
     /// The time zone, an IANA name of [`crate::tz::ZONES`].
     pub timezone: String,
     /// Take the time from the network (SNTP) when there is one.
@@ -113,6 +117,7 @@ impl Default for Settings {
             monitors: None,
             primary: None,
             mirror: false,
+            sizes: alloc::vec::Vec::new(),
             timezone: String::from(crate::tz::DEFAULT),
             auto_time: true,
             rtc_utc: false,
@@ -228,6 +233,16 @@ fn load() -> Settings {
             "monitors" => s.monitors = Some(v.split(',').filter_map(|o| o.trim().parse().ok()).collect()),
             "primary" => s.primary = v.parse().ok(),
             "mirror" => s.mirror = v == "on",
+            "monitor-sizes" => {
+                s.sizes = v
+                    .split(',')
+                    .filter_map(|e| {
+                        let (o, m) = e.split_once(':')?;
+                        let (w, h) = m.split_once('x')?;
+                        Some((o.trim().parse().ok()?, w.parse().ok()?, h.parse().ok()?))
+                    })
+                    .collect()
+            }
             "timezone" if crate::tz::rule_of(v).is_some() => s.timezone = String::from(v),
             "auto-time" => s.auto_time = v != "off",
             "rtc" => s.rtc_utc = v == "utc",
@@ -319,6 +334,10 @@ pub fn update(f: impl FnOnce(&mut Settings)) {
     }
     if let Some(p) = s.primary {
         text.push_str(&format!("primary={p}\n"));
+    }
+    if !s.sizes.is_empty() {
+        let list: alloc::vec::Vec<String> = s.sizes.iter().map(|(o, w, h)| format!("{o}:{w}x{h}")).collect();
+        text.push_str(&format!("monitor-sizes={}\n", list.join(",")));
     }
     if s.auto_theme {
         text.push_str("theme=auto\n");
