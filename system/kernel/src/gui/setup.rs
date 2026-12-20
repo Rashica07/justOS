@@ -270,6 +270,15 @@ impl Setup {
         let top = card.y + 142;
         let mut v = Vec::new();
         match step {
+            // The languages, side by side under the welcome.
+            WELCOME => {
+                let n = justlang::Lang::ALL.len() as i32;
+                let w = 124;
+                let x0 = cx - (n * w + (n - 1) * 8) / 2;
+                for i in 0..n {
+                    v.push(Rect::new(x0 + i * (w + 8), top + 168, w, 36));
+                }
+            }
             KEYS => {
                 v.push(Rect::new(cx - 236, top + 6, 228, 74));
                 v.push(Rect::new(cx + 8, top + 6, 228, 74));
@@ -488,6 +497,13 @@ impl Setup {
         }
     }
 
+    /// The language of the interface, at once; Italian brings the
+    /// Italian keyboard along, the others the US one (German has none yet).
+    fn set_language(&mut self, lang: justlang::Lang) {
+        justlang::set(lang);
+        self.set_layout(if lang == justlang::Lang::It { Layout::It } else { Layout::Us });
+    }
+
     fn set_layout(&mut self, l: Layout) {
         self.layout = l;
         input::set_layout(l);
@@ -540,6 +556,7 @@ impl Setup {
             s.features = features;
             s.name = name;
             s.layout = layout;
+            s.language = justlang::current();
             s.wallpaper = String::from(wall);
             s.password = hash;
             s.pin = pin;
@@ -581,6 +598,15 @@ impl Setup {
             _ => {}
         }
         match self.step {
+            WELCOME => {
+                let all = justlang::Lang::ALL;
+                let at = all.iter().position(|l| *l == justlang::current()).unwrap_or(0);
+                match k.key {
+                    Key::Left => self.set_language(all[(at + all.len() - 1) % all.len()]),
+                    Key::Right => self.set_language(all[(at + 1) % all.len()]),
+                    _ => {}
+                }
+            }
             KEYS => match k.key {
                 Key::Left if self.test.is_empty() || k.alt => self.set_layout(Layout::It),
                 Key::Right if self.test.is_empty() || k.alt => self.set_layout(Layout::Us),
@@ -665,6 +691,7 @@ impl Setup {
         let hit = self.parts(self.step).iter().position(|r| r.contains(x, y));
         let Some(i) = hit else { return };
         match self.step {
+            WELCOME => self.set_language(justlang::Lang::ALL[i.min(justlang::Lang::ALL.len() - 1)]),
             KEYS if i < 2 => self.set_layout(if i == 0 { Layout::It } else { Layout::Us }),
             NET => {
                 if Self::can_retry(&net_rows()) {
@@ -850,11 +877,18 @@ impl Setup {
                 text::draw_centered(c, Font::Title, cx, y, "Benvenuto in justOS", ui::text());
                 text::draw_centered(c, Font::Body, cx, y + 64, "Prepariamo il computer in pochi passi.", ui::text_dim());
                 text::draw_centered(c, Font::Body, cx, y + 88, "Ci vuole meno di un minuto.", ui::text_dim());
-                // The language: Italian is the only one for now.
-                let pill = Rect::new(cx - 90, y + 134, 180, 34);
-                c.fill_round(pill, 17, ui::well());
-                c.stroke_round(pill, 17, 1, ui::line());
-                text::draw_centered(c, Font::Small, cx, pill.y + 9, "Lingua: Italiano", ui::text_dim());
+                // The language, each by its own name: the whole setup
+                // follows it at once.
+                let now = justlang::current();
+                for (r, lang) in parts.iter().zip(justlang::Lang::ALL) {
+                    let sel = lang == now;
+                    c.fill_round(*r, 18, if sel { ui::accent() } else { ui::well() });
+                    if !sel {
+                        c.stroke_round(*r, 18, 1, ui::line());
+                    }
+                    let _raw = justlang::Raw::begin();
+                    text::draw_centered(c, Font::Small, r.x + r.w / 2, r.y + 10, lang.name(), if sel { justkit::color::on_accent() } else { ui::text_dim() });
+                }
             }
             KEYS => {
                 for i in 0..2 {

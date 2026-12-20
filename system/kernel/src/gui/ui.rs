@@ -486,6 +486,7 @@ pub fn with_shadow(r: Rect) -> Rect {
 
 /// A label in small spaced capitals ("OGGI", "CERCA NEL WEB").
 pub fn caps(c: &mut Canvas, x: i32, y: i32, label: &str, color: u32) -> i32 {
+    let label = &*justlang::tr(label);
     let mut cx = x;
     for ch in label.chars().flat_map(|ch| ch.to_uppercase()) {
         let mut buf = [0u8; 4];
@@ -496,7 +497,7 @@ pub fn caps(c: &mut Canvas, x: i32, y: i32, label: &str, color: u32) -> i32 {
 
 /// Width of [`caps`] text.
 pub fn caps_width(label: &str) -> i32 {
-    label.chars().flat_map(|ch| ch.to_uppercase()).map(|ch| text::advance(Font::Caps, ch) + 2).sum()
+    justlang::tr(label).chars().flat_map(|ch| ch.to_uppercase()).map(|ch| text::advance(Font::Caps, ch) + 2).sum()
 }
 
 /// A button, as just UI draws it: a pill; `primary` is white with black

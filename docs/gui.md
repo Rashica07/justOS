@@ -834,6 +834,32 @@ controllo e dalle Impostazioni, e Musica e Orologio suonano. Dal Terminale:
 nel centro di controllo è spento e grigio e non si sposta, l'altoparlante
 nella barra è sbiadito e *Impostazioni → Suono* dice che manca la scheda.
 
+## Le lingue
+
+L'interfaccia è scritta in italiano nei sorgenti e si mostra in inglese,
+italiano o tedesco: Impostazioni › Generale › Lingua, o il primo passo
+della configurazione iniziale (inglese di partenza), e cambia subito in
+ogni finestra. I testi si traducono dove si disegnano e si misurano: il
+font atlas di `justgfx` (e le maiuscole di `justkit` e di `gui/ui.rs`)
+chiama `justlang::tr`, che cerca il testo nel catalogo della lingua
+(`system/libs/justlang/src/en.txt`, `de.txt`). Così nessuna delle migliaia
+di chiamate ai testi va toccata.
+
+- Un catalogo è a coppie: il testo italiano su una riga, la traduzione
+  sotto, una riga vuota tra le coppie. `{}` è una parte che cambia
+  (`{} risultati` → `{} results`), `{2}` la prende fuori ordine; `\n` e
+  `\t` sono un a capo e un tab. Le parti sono tradotte a loro volta.
+- I nomi di giorni e mesi nelle date ("Domenica 20 dicembre", "Dom 20
+  Dic") si traducono parola per parola; `justlang::weekday`,
+  `weekday_letter` e `month` per chi li vuole già nella lingua.
+- Quello che scrive chi usa il computer non si traduce: i campi di testo
+  disegnano con `justlang::Raw`.
+- Ai programmi Linux arriva `LANG` della lingua scelta (`en_US.UTF-8`,
+  `it_IT.UTF-8`, `de_DE.UTF-8`, compilati nell'immagine).
+- `tools/lang/check.py en` conta i testi dei sorgenti che il catalogo non
+  ha (`--list` li elenca, `--append` li aggiunge da tradurre); quello che
+  sembra interfaccia ma non lo è va in `tools/lang/ignore.txt`.
+
 ## Com'è fatta
 
 L'interfaccia è nel kernel, in `system/kernel/src/gui`; il disegno è una

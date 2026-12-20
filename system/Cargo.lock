@@ -195,6 +195,7 @@ dependencies = [
  "justimage",
  "justjson",
  "justkit",
+ "justlang",
  "justntfs",
  "justsbc",
  "justsetup",
@@ -250,6 +251,7 @@ version = "0.18.0"
 name = "justgfx"
 version = "0.18.0"
 dependencies = [
+ "justlang",
  "justmath",
 ]
 
@@ -277,8 +279,13 @@ name = "justkit"
 version = "0.18.0"
 dependencies = [
  "justgfx",
+ "justlang",
  "justzip",
 ]
+
+[[package]]
+name = "justlang"
+version = "0.18.0"
 
 [[package]]
 name = "justmath"

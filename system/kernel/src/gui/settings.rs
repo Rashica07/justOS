@@ -89,6 +89,8 @@ pub struct Settings {
     /// What the profiles turn on: `justsetup`'s feature keys, comma
     /// separated.
     pub features: String,
+    /// The language of the interface (and of the programs that follow it).
+    pub language: justlang::Lang,
 }
 
 impl Default for Settings {
@@ -128,6 +130,7 @@ impl Default for Settings {
             bar_autohide: false,
             profiles: Vec::new(),
             features: String::new(),
+            language: justlang::Lang::En,
         }
     }
 }
@@ -169,6 +172,7 @@ pub fn turn_theme() -> bool {
 
 /// What takes effect at once outside the settings.
 fn apply(s: &Settings) {
+    justlang::set(s.language);
     justkit::color::set_light(light_now(s));
     justkit::color::set_accent(s.accent);
     super::apps::wine_theme(true);
@@ -203,6 +207,7 @@ fn load() -> Settings {
         .and_then(|p| fs::read_file(&p))
         .or_else(|_| fs::abs(FILE_TMP).and_then(|p| fs::read_file(&p)));
     let Ok(bytes) = bytes else { return s };
+    let mut language = None;
     for line in String::from_utf8_lossy(&bytes).lines() {
         let Some((k, v)) = line.split_once('=') else { continue };
         let v = v.trim();
@@ -239,6 +244,7 @@ fn load() -> Settings {
             "bar" => s.bar_autohide = v == "autohide",
             "profiles" => s.profiles = v.split(',').map(str::trim).filter(|p| !p.is_empty()).map(String::from).collect(),
             "features" => s.features = String::from(v),
+            "language" => language = justlang::Lang::from_code(v),
             k if k.starts_with("open-") => s.open_with.push((String::from(&k[5..]), String::from(v.trim()))),
             "accent" => s.accent = u32::from_str_radix(v.trim_start_matches('#'), 16).unwrap_or(0) & 0x00FF_FFFF,
             "theme" => {
@@ -248,6 +254,8 @@ fn load() -> Settings {
             _ => {}
         }
     }
+    // A computer set up before there was a choice speaks Italian, as it did.
+    s.language = language.unwrap_or(if s.setup_done { justlang::Lang::It } else { justlang::Lang::En });
     s
 }
 
@@ -279,8 +287,9 @@ pub fn update(f: impl FnOnce(&mut Settings)) {
     input::set_layout(s.layout);
     crate::dev::audio::set_volume(s.volume);
     let mut text = format!(
-        "name={}\nlayout={}\nwallpaper={}\nsetup={}\nvolume={}\nstartup-sound={}\nlock-after={}\n",
+        "name={}\nlanguage={}\nlayout={}\nwallpaper={}\nsetup={}\nvolume={}\nstartup-sound={}\nlock-after={}\n",
         clean(&s.name),
+        s.language.code(),
         if s.layout == Layout::Us { "us" } else { "it" },
         clean(&s.wallpaper),
         if s.setup_done { "done" } else { "no" },

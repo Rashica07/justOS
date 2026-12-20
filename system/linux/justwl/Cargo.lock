@@ -10,8 +10,13 @@ version = "0.18.0"
 name = "justgfx"
 version = "0.18.0"
 dependencies = [
+ "justlang",
  "justmath",
 ]
+
+[[package]]
+name = "justlang"
+version = "0.18.0"
 
 [[package]]
 name = "justmath"

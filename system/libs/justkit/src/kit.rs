@@ -255,15 +255,17 @@ impl<'a> Kit<'a> {
     /// Uppercase with letter spacing (captions, section titles).
     #[allow(clippy::too_many_arguments)]
     pub fn caps(&self, c: &mut Canvas, f: Font, x: i32, y: i32, s: &str, spacing: i32, color: u32) -> i32 {
-        text::draw_spaced(self.fonts, c, f, x, y, &text::upper(s), spacing, color)
+        text::draw_spaced(self.fonts, c, f, x, y, &text::upper(&justlang::tr(s)), spacing, color)
     }
 
     pub fn caps_width(&self, f: Font, s: &str, spacing: i32) -> i32 {
-        text::spaced_width(self.fonts, f, &text::upper(s), spacing)
+        text::spaced_width(self.fonts, f, &text::upper(&justlang::tr(s)), spacing)
     }
 
     /// `s` in lines of at most `max` units (its own line breaks kept).
     pub fn wrap(&self, f: Font, s: &str, max: i32) -> Vec<String> {
+        // Translated whole: a catalog's text may have line breaks.
+        let s = &*justlang::tr(s);
         let mut out = Vec::new();
         for para in s.split('\n') {
             if para.is_empty() {

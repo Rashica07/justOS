@@ -3216,7 +3216,7 @@ fn draw_month(c: &mut Canvas, g: Rect, d: &DateTime, fg: u32, dim: u32) {
     let title = format!("{} {}", capitalize(MONTHS[(d.month as usize + 11) % 12]), d.year);
     text::draw(c, Font::Heading, g.x + 20, g.y + 14, &title, fg);
     let cell = (g.w - 30) / 7;
-    for (i, h) in ["L", "M", "M", "G", "V", "S", "D"].iter().enumerate() {
+    for (i, h) in (0..7).map(justlang::weekday_letter).enumerate() {
         let w = ui::caps_width(h);
         ui::caps(c, g.x + 15 + i as i32 * cell + (cell - w) / 2, g.y + 48, h, dim);
     }

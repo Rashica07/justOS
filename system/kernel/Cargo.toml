@@ -28,6 +28,7 @@ justwifi.workspace = true
 justshell.workspace = true
 justsbc.workspace = true
 justkit.workspace = true
+justlang.workspace = true
 justsetup.workspace = true
 
 [lints]

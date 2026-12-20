@@ -94,7 +94,7 @@ STORE    := $(notdir $(wildcard system/store/*))
 # messages, libglib2.0-data: "661 byte"), and Firefox, which comes with the
 # system (it is in the launcher, from its .desktop file), with its Italian
 # language pack and spelling dictionary.
-LINUX_PKGS ?= dash dpkg tar coreutils diffutils grep sed desktop-file-utils libc6 libc-bin libc-l10n libwayland-client0 libxkbcommon0 libgtk-3-0t64 libglib2.0-data librsvg2-common gtk-3-examples firefox-esr firefox-esr-l10n-it hunspell-it
+LINUX_PKGS ?= dash dpkg tar coreutils diffutils grep sed desktop-file-utils libc6 libc-bin libc-l10n libwayland-client0 libxkbcommon0 libgtk-3-0t64 libglib2.0-data librsvg2-common gtk-3-examples firefox-esr firefox-esr-l10n-it firefox-esr-l10n-de hunspell-it hunspell-de-de hunspell-en-us
 # Sound: libpulse, through which programs (Firefox, Wine) play on the
 # kernel's PulseAudio server, and its paplay and pactl.
 LINUX_PKGS += libpulse0 pulseaudio-utils
@@ -121,12 +121,13 @@ LINUX_PKGS += dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-commo
 # installing it (make image EXTRA_PKGS="vlc audacity" LINUX=... ROOT=...).
 LINUX_PKGS += $(EXTRA_PKGS)
 LINUX_DIST ?= trixie
-# Linux programs speak Italian, like the rest of justOS: debroot.py
-# compiles these glibc locales into the tree and keeps the translations
-# into their languages (and no others), and the kernel starts the
-# programs with LANG=it_IT.UTF-8 when the system has that locale
-# (linux::default_env). Empty: programs in English, with C.UTF-8.
-LINUX_LOCALES ?= it_IT.UTF-8
+# Linux programs speak the language of the interface (English, Italian or
+# German, Settings): debroot.py compiles these glibc locales into the tree
+# and keeps the translations into their languages (and no others), and the
+# kernel starts the programs with LANG set to the one chosen when the
+# system has that locale (linux::default_env). Empty: programs in English,
+# with C.UTF-8.
+LINUX_LOCALES ?= en_US.UTF-8,it_IT.UTF-8,de_DE.UTF-8
 # Packages left out although others depend on them (comma-separated):
 # libraries the programs run without, and dictionaries-common, whose Perl
 # scripts register the spelling dictionaries for other programs (Firefox

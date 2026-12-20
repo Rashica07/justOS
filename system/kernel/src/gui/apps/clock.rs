@@ -240,7 +240,6 @@ const VIEWS: [(&str, &str, u32); 4] = [
     ("Cronometro", "timer", 0xFF4A_DE80),
     ("Timer", "hourglass", 0xFFA7_8BFA),
 ];
-const DAY_LETTERS: [&str; 7] = ["L", "M", "M", "G", "V", "S", "D"];
 const DAY_SHORT: [&str; 7] = ["lun", "mar", "mer", "gio", "ven", "sab", "dom"];
 const WEEKDAYS: [&str; 7] = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"];
 const MONTHS: [&str; 12] =
@@ -1419,7 +1418,7 @@ impl Clock {
             } else {
                 c.fill_circle(cx, cy, r.w / 2, if hot { ui::hover() } else { ui::cell() });
             }
-            text::draw_centered(c, Font::Strong, cx, cy - 9, DAY_LETTERS[i], if on { ui::WHITE } else { ui::text() });
+            text::draw_centered(c, Font::Strong, cx, cy - 9, justlang::weekday_letter(i), if on { ui::WHITE } else { ui::text() });
         }
         k.text_mid(c, Font::Small, p.x + 22, days[0].bottom() + 20, &days_label(e.days), ui::text_faint());
         if e.index.is_some() {

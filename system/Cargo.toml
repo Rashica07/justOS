@@ -29,6 +29,7 @@ justwifi = { path = "libs/justwifi" }
 justshell = { path = "libs/justshell" }
 justsbc = { path = "libs/justsbc" }
 justkit = { path = "libs/justkit" }
+justlang = { path = "libs/justlang" }
 justsetup = { path = "libs/justsetup" }
 # justScript (scripts/sync-justscript.sh).
 arcc-core = { path = "libs/arcc-core" }
