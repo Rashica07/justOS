@@ -367,6 +367,7 @@ fn create(b: &Arc<Bridge>, w: &[u64; 8]) -> i64 {
         own_title: false,
         move_asked: false,
         inset: (0, 0, 0, 0),
+        inset_seen: ((0, 0, 0, 0), 0),
         constraint: wb::POINTER_FREE,
     }));
     b.wins.lock().push(win.clone());
@@ -421,7 +422,14 @@ fn present(b: &Arc<Bridge>, w: &[u64; 8]) -> i64 {
         win.frame.px[at..at + row.len()].copy_from_slice(row);
     }
     let inset = if win.own_title { window::margins(&win.frame) } else { (0, 0, 0, 0) };
-    if inset != win.inset {
+    // New margins count once the program has drawn them in a few frames
+    // in a row: a frame drawn halfway (Word's, with its top rows still
+    // empty while it redraws) would change them, the size asked of the
+    // program with them, and the program would redraw at the other size,
+    // back and forth.
+    let seen = if inset == win.inset_seen.0 { win.inset_seen.1.saturating_add(1) } else { 1 };
+    win.inset_seen = (inset, seen);
+    if inset != win.inset && (seen >= window::MARGIN_FRAMES || !win.own_title) {
         crate::debug!("wayland", "window {}: margins {inset:?}", win.handle);
         win.inset = inset;
     }

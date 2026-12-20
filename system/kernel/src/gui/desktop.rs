@@ -3545,6 +3545,9 @@ impl Desktop {
                     if w.fit_title() {
                         l.damage(before.union(&w.bounds()));
                     }
+                    if w.fit_colour() && !w.minimized && w.shown(self.space) {
+                        l.damage(w.bounds());
+                    }
                     // A new title (Firefox names its window after the page).
                     if !w.minimized && w.shown(self.space) && w.app.title() != w.drawn_title {
                         l.damage(w.title_rect());

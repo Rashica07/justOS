@@ -42,7 +42,14 @@ pub struct Win {
     pub inset: (i32, i32, i32, i32),
     /// How it holds the pointer (`wb::POINTER_*`): [`App::pointer_mode`].
     pub constraint: u64,
+    /// The margins of the last frames, and in how many frames in a row
+    /// they were the same: they become [`inset`](Self::inset) at
+    /// [`MARGIN_FRAMES`].
+    pub inset_seen: ((i32, i32, i32, i32), u32),
 }
+
+/// Frames in a row with the same margins before the desktop takes them.
+pub const MARGIN_FRAMES: u32 = 3;
 
 /// The see-through margins of a frame (left, top, right, bottom; units).
 /// A Windows program that draws its own frame (Acrobat) keeps a band round

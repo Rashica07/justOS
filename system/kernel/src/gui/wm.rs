@@ -473,6 +473,10 @@ pub struct Window {
     /// Whether the frame was last fitted to a program that draws its own
     /// title row ([`Window::fit_title`]).
     pub own: bool,
+    /// The colour of the program's title row the frame was last painted
+    /// with ([`App::title_colour`]): when it changes, all the frame is
+    /// painted again, not only the content.
+    pub frame_colour: Option<u32>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -528,6 +532,7 @@ impl Window {
             menu_hot: None,
             menu_open: None,
             own: false,
+            frame_colour: None,
         }
     }
 
@@ -545,6 +550,19 @@ impl Window {
             let d = TITLE_H - GAP;
             self.rect.h += if own { -d } else { d };
         }
+        true
+    }
+
+    /// Whether the colour of the program's own title row changed since the
+    /// frame was painted with it (Word's first frame is all black, the
+    /// next ones light): the frame round the content is of that colour,
+    /// and a repaint of the content alone would leave the old one there.
+    pub fn fit_colour(&mut self) -> bool {
+        let c = if self.app.own_title() { self.app.title_colour() } else { None };
+        if c == self.frame_colour {
+            return false;
+        }
+        self.frame_colour = c;
         true
     }
 
