@@ -2509,10 +2509,32 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
     };
     // A Linux program may handle it (SIGSEGV and the like); the journal
     // says where it was all the same.
+    // A stack overflow (the fault just by the stack pointer): the return
+    // addresses on the stack say which calls went round, for the journal.
+    let mut calls = String::new();
+    if frame.vector == 14 && cr2.abs_diff(frame.rsp) < 0x10000 {
+        if let Ok(words) = user_slice(frame.rsp, 8 * 1024) {
+            let pid = task::current_pid();
+            for w in words.chunks_exact(8) {
+                let v = u64::from_le_bytes([w[0], w[1], w[2], w[3], w[4], w[5], w[6], w[7]]);
+                if v < 0x10000 || v >= 0x8000_0000_0000 {
+                    continue;
+                }
+                let d = crate::linux::mm::describe(pid, v);
+                if !d.starts_with('(') && d.contains('+') {
+                    calls.push_str(if calls.is_empty() { "; stack: " } else { " < " });
+                    calls.push_str(&d);
+                    if calls.len() > 1500 {
+                        break;
+                    }
+                }
+            }
+        }
+    }
     if crate::linux::signal::fault(frame, cr2) {
         crate::debug!(
             "linux",
-            "{} (process {}, thread {}): {what} at {place}{extra}, to its handler",
+            "{} (process {}, thread {}): {what} at {place}{extra}, to its handler{calls}",
             current_name(),
             task::current_pid(),
             task::current_tid()
