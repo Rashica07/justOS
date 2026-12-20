@@ -7,6 +7,7 @@ mod calculator;
 pub(crate) mod calendar;
 pub mod clock;
 mod connect;
+pub mod share;
 pub mod debinst;
 mod filefind;
 mod files;
@@ -66,7 +67,7 @@ pub fn open_with(kind: &str, path: &str) -> Option<Box<dyn App>> {
 }
 
 /// The built-in apps: id, name, icon, window kind.
-pub const BUILT_IN: [(&str, &str, &str); 25] = [
+pub const BUILT_IN: [(&str, &str, &str); 26] = [
     ("files", "File", "files"),
     ("textedit", "Editor di testo", "text-editor"),
     ("notes", "Note", "notes"),
@@ -81,6 +82,7 @@ pub const BUILT_IN: [(&str, &str, &str); 25] = [
     ("monitor", "Gestione attività", "activity"),
     ("about", "Info sistema", "info"),
     ("connect", "Link", "connect"),
+    ("share", "JustShare", "share"),
     ("terminal", "Terminale", "terminal"),
     ("trash", "Cestino", "trash"),
     ("viewer", "Anteprima", "image-viewer"),
@@ -128,6 +130,7 @@ pub fn open(id: &str) -> Option<Box<dyn App>> {
         "music" => Box::new(music::Music::new()),
         "monitor" => Box::new(monitor::Monitor::new()),
         "connect" => Box::new(connect::Connect::new()),
+        "share" => Box::new(share::Share::new()),
         "osk" => Box::new(osk::Osk::new()),
         "paint" => Box::new(paint::Paint::new()),
         "disks" => Box::new(disks::Disks::new()),

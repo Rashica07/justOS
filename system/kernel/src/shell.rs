@@ -117,6 +117,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("tone", "[hz] [ms]", "suona una nota (senza valori: 440 Hz per 500 ms)"),
     ("volume", "[0-100]", "mostra o cambia il volume"),
     ("output", "[numero]", "le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema"),
+    ("share", "[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]", "JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva"),
     ("connect", "[on | off | code | send <file> | ring | forget <telefono>]", "JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono"),
     ("hostname", "[nome | check]", "il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda"),
     ("setup", "[skip]", "la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)"),
@@ -1442,6 +1443,54 @@ impl Shell {
                 }
                 _ => println!("uso: connect [on | off | code | send <file> | ring | forget <telefono>]"),
             },
+            "share" => {
+                // A device by name or id, or an address (ip[:port]).
+                let target = |who: &str| -> Option<(crate::net::Ip, u16, String)> {
+                    if let Some(d) = crate::share::devices().into_iter().find(|d| d.name == who || d.id == who) {
+                        return Some((d.ip, d.port, d.name));
+                    }
+                    let (ip, port) = who.split_once(':').map_or((who, None), |(a, p)| (a, p.parse().ok()));
+                    crate::net::Ip::parse(ip).map(|ip| (ip, port.unwrap_or(crate::share::PORT), String::from(who)))
+                };
+                match rest.first().copied() {
+                    None | Some("status") => {
+                        let ip = crate::net::address().map(|ip| alloc::format!("{ip}")).unwrap_or_else(|| "-".into());
+                        println!("JustShare: {} ({ip}, porta {})", if crate::share::visible() { "visibile" } else { "nascosto" }, crate::share::PORT);
+                        for d in crate::share::devices() {
+                            println!("  vicino: {} ({}, {}:{})", d.name, d.kind, d.ip, d.port);
+                        }
+                        if let Some(o) = crate::share::offer() {
+                            println!("  {} vuole inviare {} file, codice {:06}: share accept | share decline", o.from, o.files.len(), o.code);
+                        }
+                        for t in crate::share::transfers() {
+                            println!("  {} {} {}: {}/{} {:?} codice {:06}", if t.out { "->" } else { "<-" }, t.peer, t.what, t.done, t.size, t.state, t.code);
+                        }
+                    }
+                    Some("on") => crate::share::set_visible(true),
+                    Some("off") => crate::share::set_visible(false),
+                    Some(a @ ("accept" | "decline")) => match crate::share::offer() {
+                        Some(o) => crate::share::answer(o.id, a == "accept"),
+                        None => println!("{ERR}nessuna richiesta{RESET}"),
+                    },
+                    Some(kind @ ("send" | "text")) if rest.len() >= 3 => match target(rest[1]) {
+                        Some((ip, port, name)) => {
+                            let arg = rest[2..].join(" ");
+                            let r = if kind == "send" {
+                                let path = Path::parse(&arg, &self.cwd).map(|p| alloc::format!("{p}")).unwrap_or(arg);
+                                crate::share::send_to(ip, port, &name, alloc::vec![path], None)
+                            } else {
+                                crate::share::send_to(ip, port, &name, Vec::new(), Some(arg))
+                            };
+                            match r {
+                                Ok(()) => println!("invio a {name}: share per vedere come va"),
+                                Err(e) => println!("{ERR}{e}{RESET}"),
+                            }
+                        }
+                        None => println!("{ERR}dispositivo non trovato{RESET}"),
+                    },
+                    _ => println!("uso: share [on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]"),
+                }
+            }
             "hostname" => match rest.first().copied() {
                 None => println!("{} ({})", crate::host::hostname(), crate::host::name()),
                 Some("check") => {

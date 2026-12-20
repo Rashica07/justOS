@@ -5305,3 +5305,117 @@ none
 
 Layout tedesco
 German layout
+
+
+# JustShare
+
+Condividi
+Share
+
+In attesa…
+Waiting…
+
+Da accettare
+To accept
+
+Invio…
+Sending…
+
+Inviato
+Sent
+
+Ricevuto
+Received
+
+Rifiutato
+Declined
+
+Nessuna rete: collegati a una rete per condividere
+No network: connect to a network to share
+
+Visibile come
+Visible as
+
+Nascosto: gli altri non vedono questo computer
+Hidden: others can't see this computer
+
+Scegli un file, poi un dispositivo. O il contrario.
+Choose a file, then a device. Or the other way round.
+
+Scegli file
+Choose file
+
+{} file pronti da inviare
+{} files ready to send
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Looking for devices nearby… Open JustShare on your phone or on another computer with justOS, on the same network.
+
+Computer
+Computer
+
+Testo
+Text
+
+Codice {} {}
+Code {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare for Android and the browser: share.justapps.it
+
+vuole condividere un testo
+wants to share a text
+
+vuole condividere un file
+wants to share a file
+
+vuole condividere {} file
+wants to share {} files
+
+e altri {}
+and {} more
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Accept only if the other device shows the same code. Files go to Downloads.
+
+Rifiuta
+Decline
+
+Accetta
+Accept
+
+VICINI
+NEARBY
+
+TRASFERIMENTI
+TRANSFERS
+
+{} vuole inviarti {}
+{} wants to send you {}
+
+{} da {} è in Scaricati
+{} from {} is in Downloads
+
+{} file da {} sono in Scaricati
+{} files from {} are in Downloads
+
+Testo da {} copiato negli appunti
+Text from {} copied to the clipboard
+
+annullato
+cancelled
+
+interrotto
+interrupted
+
+non raggiungibile
+unreachable
+
+Cambia
+Change
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+To get Firefox back: deb get firefox-esr in the Terminal
+
+Ricevuto {} in Scaricati
+Received {} in Downloads

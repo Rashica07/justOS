@@ -5305,3 +5305,117 @@ keins
 
 Layout tedesco
 QWERTZ-Layout
+
+
+# JustShare
+
+Condividi
+Teilen
+
+In attesa…
+Warten…
+
+Da accettare
+Annehmen?
+
+Invio…
+Senden…
+
+Inviato
+Gesendet
+
+Ricevuto
+Empfangen
+
+Rifiutato
+Abgelehnt
+
+Nessuna rete: collegati a una rete per condividere
+Kein Netzwerk: verbinde dich mit einem Netzwerk, um zu teilen
+
+Visibile come
+Sichtbar als
+
+Nascosto: gli altri non vedono questo computer
+Versteckt: andere sehen diesen Computer nicht
+
+Scegli un file, poi un dispositivo. O il contrario.
+Wähle eine Datei, dann ein Gerät. Oder umgekehrt.
+
+Scegli file
+Datei wählen
+
+{} file pronti da inviare
+{} Dateien bereit zum Senden
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Suche Geräte in der Nähe… Öffne JustShare auf dem Handy oder auf einem anderen Computer mit justOS, im selben Netzwerk.
+
+Computer
+Computer
+
+Testo
+Text
+
+Codice {} {}
+Code {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare für Android und den Browser: share.justapps.it
+
+vuole condividere un testo
+möchte einen Text teilen
+
+vuole condividere un file
+möchte eine Datei teilen
+
+vuole condividere {} file
+möchte {} Dateien teilen
+
+e altri {}
+und {} weitere
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Nimm nur an, wenn das andere Gerät denselben Code zeigt. Dateien landen in Downloads.
+
+Rifiuta
+Ablehnen
+
+Accetta
+Annehmen
+
+VICINI
+IN DER NÄHE
+
+TRASFERIMENTI
+ÜBERTRAGUNGEN
+
+{} vuole inviarti {}
+{} möchte dir {} senden
+
+{} da {} è in Scaricati
+{} von {} ist in Downloads
+
+{} file da {} sono in Scaricati
+{} Dateien von {} sind in Downloads
+
+Testo da {} copiato negli appunti
+Text von {} in die Zwischenablage kopiert
+
+annullato
+abgebrochen
+
+interrotto
+unterbrochen
+
+non raggiungibile
+nicht erreichbar
+
+Cambia
+Ändern
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Um Firefox zurückzubekommen: deb get firefox-esr im Terminal
+
+Ricevuto {} in Scaricati
+{} in Downloads empfangen

@@ -3611,6 +3611,10 @@ impl Desktop {
                 for app in super::apps::btpair::take_new() {
                     self.open(l, app, false);
                 }
+                // What a device nearby wants to send (JustShare).
+                for app in super::apps::share::take_new() {
+                    self.open(l, app, false);
+                }
                 // A program may say later which window a dialog belongs to,
                 // or change it.
                 self.restack(l);

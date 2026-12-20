@@ -17,6 +17,7 @@ mod arch;
 mod boot;
 mod bt;
 mod connect;
+mod share;
 mod console;
 mod dev;
 mod driver;
@@ -184,6 +185,7 @@ extern "C" fn kmain(boot_phys: u64) -> ! {
     net::wifi::start();
     ipc::start_services();
     connect::start();
+    share::start();
     appupdate::start();
     profiles::resume();
     gui::boot_progress(82);

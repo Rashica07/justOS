@@ -130,6 +130,8 @@ enum Do {
     Kind(Kind),
     /// "Apri con": a built-in app other than the file's usual one.
     OpenWith(&'static str),
+    /// To the devices nearby, with JustShare.
+    Share,
 }
 
 /// What a click on a selected item does once the button goes up without a
@@ -597,6 +599,17 @@ impl Files {
                     return Action::OpenWith(id, format!("{}", self.path_of(&self.items[i])));
                 }
             }
+            Do::Share => {
+                let paths: Vec<String> = self
+                    .selected_paths()
+                    .into_iter()
+                    .filter(|p| crate::fs::abs(p).is_ok_and(|a| !crate::fs::is_dir(&a)))
+                    .collect();
+                if !paths.is_empty() {
+                    crate::share::stage(paths);
+                    return Action::Open("share");
+                }
+            }
             Do::Rename => {
                 if let Some((i, name)) = selected {
                     self.renaming = Some((i, name));
@@ -957,6 +970,7 @@ impl Files {
                     Do::Reveal => "folder-search",
                     Do::Kind(kind) => kind.icon(),
                     Do::OpenWith(_) => "app-window",
+                    Do::Share => "share",
                 };
                 let mid = row.y + row.h / 2;
                 k.icon(c, icon, 16, row.x + 12, mid - 8, if danger { ui::DANGER_TEXT } else { ui::text_dim() });
@@ -1611,7 +1625,7 @@ impl App for Files {
                 if self.trash {
                     alloc::vec![("Elimina definitivamente", Do::Delete)]
                 } else {
-                    alloc::vec![("Sposta nel Cestino", Do::ToBin)]
+                    alloc::vec![("Condividi", Do::Share), ("Sposta nel Cestino", Do::ToBin)]
                 }
             } else if self.trash {
                 alloc::vec![("Elimina definitivamente", Do::Delete)]
@@ -1638,7 +1652,7 @@ impl App for Files {
                 let path = format!("{}", self.path_of(&self.items[i]));
                 let mut v = alloc::vec![("Apri", Do::Open)];
                 v.extend(super::defaults::open_with(&path).into_iter().map(|(id, label)| (label, Do::OpenWith(id))));
-                v.extend([("Rinomina", Do::Rename), ("Sposta nel Cestino", Do::ToBin)]);
+                v.extend([("Condividi", Do::Share), ("Rinomina", Do::Rename), ("Sposta nel Cestino", Do::ToBin)]);
                 v
             }
         } else if self.results() {

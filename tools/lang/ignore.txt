@@ -177,3 +177,7 @@ sbagliata!
 Italiano
 Deutsch
 English (US)
+JustShare
+deb https://deb.debian.org/debian trixie main\ndeb https://deb.debian.org/debian trixie-updates main\ndeb https://deb.debian.org/debian-security trixie-security main\n
+{}_{}_{}.deb
+DEB={}

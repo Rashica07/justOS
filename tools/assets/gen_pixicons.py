@@ -102,6 +102,7 @@ ICONS = [
     ("notes", ticly("justos-notes")),
     ("reminders", ticly("justos-reminders")),
     ("connect", ticly("justos-link")),
+    ("share", ticly("justos-share")),
     ("just-chords", ticly("just-chords")),
     ("launcher", ticly("justos-launcher")),
     ("magnifier", ticly("justos-magnifier")),
