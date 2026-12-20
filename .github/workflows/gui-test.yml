@@ -230,7 +230,7 @@ jobs:
         if: always()
         run: |
           echo "::group::serial"
-          sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' build/gui-shots/serial.log 2>/dev/null | tr -d '\r' | grep -a -v -E '^\s*$|:fixme:' | cut -c1-300 | tail -1500 || true
+          sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' build/gui-shots/serial.log 2>/dev/null | tr -d '\r' | grep -a -v -E '^\s*$|:fixme:' | awk '{ print substr($0, 1, /stack:/ ? 3000 : 300) }' | tail -1500 || true
           echo "::endgroup::"
           pip install -q --user --break-system-packages pillow 2>/dev/null || true
           for f in build/gui-shots/*.png; do
