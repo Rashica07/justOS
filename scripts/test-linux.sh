@@ -174,10 +174,10 @@ fi
         'tf: periodic more=1 quiet=1 abs=1 late=1' 'sf: chld epoll=1 size=128 signo=17 status=7 pidok=1' \
         'sf: usr1 signo=10 code=0 pidok=1' 'sf: done usr2=1 left=1 back=1' \
         'et: eventfd first=1 again=0 level=2 more=1 mod=1 pipe=1,0,1' 'ns: short sleeps wait=1 select=1'
-    # The image's Linux tree has the Italian locale (LINUX_LOCALES), so
-    # the program gets it; without it LANG would be C.UTF-8.
-    [ $L = 1 ] && printf '%s\n' 'lc: LANG=it_IT.UTF-8 set=it_IT.UTF-8' 'lc: codeset=UTF-8 number=1.234.567,89' \
-        'lc: date=venerdì 20 novembre 2026' 'lc: error=File o directory non esistente' 'lc: gtk=A_nnulla Recenti'
+    # The image's Linux tree has the default English locale (LINUX_LOCALES),
+    # so the program gets it; without it LANG would be C.UTF-8.
+    [ $L = 1 ] && printf '%s\n' 'lc: LANG=en_US.UTF-8 set=en_US.UTF-8' 'lc: codeset=UTF-8 number=1,234,567.89' \
+        'lc: date=Friday 20 November 2026' 'lc: error=No such file or directory' 'lc: gtk=_Cancel Recent'
     # With AVX (QEMU=... -cpu max, or KVM) it checks more; either way:
     [ $V = 1 ] && echo 'av: done ok'
 } > expect.txt
