@@ -888,6 +888,39 @@ dal browser (`scripts/gui/winapps31.steps`). L'installatore con `--silent`
 ha un errore noto anche su Windows ("InconsistentInstallerState"): Discord si
 avvia comunque con `Discord.exe --squirrel-firstrun`.
 
+**Finestre minimizzate.** Il driver Wayland di Wine 10 non chiedeva mai di
+minimizzare una finestra: una finestra minimizzata dal suo programma (il
+suo pulsante, `ShowWindow(SW_MINIMIZE)`, o `start /min`) restava sullo
+schermo come la sua barra del titolo ridotta, una cornice vuota di 160x24
+(WinMerge, Paint.NET, Epic Games Launcher).
+`winewayland-minimize.patch` la minimizza sul desktop
+(`xdg_toplevel.set_minimized`); dal dock torna com'era, e il programma lo
+sa (`SC_RESTORE`). Una finestra aperta già minimizzata prende la misura del
+programma quando torna; una che il programma ripristina da sé (dall'icona
+nella barra) torna sul desktop.
+
+**Programmi solo per Windows.**
+
+| Programma | Su justOS |
+|---|---|
+| 7-Zip, Notepad++, WinSCP, PuTTY | si installano e si aprono, bordi giusti |
+| ShareX, Flow Launcher, ScreenToGif (WPF, .NET 8) | si aprono; ScreenToGif e Flow Launcher disegnano la propria barra del titolo (`OWN_TITLE`) |
+| PowerShell 7 | la console funziona |
+| Paint.NET 5.2 | chiede Windows 10 21H2: Wine dice ora 22H2 (`windows10-22h2.patch`); poi si ferma in Direct2D (`ID2D1Effect` rilasciato due volte) |
+| WinMerge 2.16 | si apre, con titolo e menu disegnati da sé; il menu è quasi vuoto |
+| Rainmeter | si installa e mostra il benvenuto e le skin |
+| Ditto | si installa |
+| OBS Studio 31 | mostra "Rilevato Wine" (OBS lo dice da sé); "Avvia comunque" va avanti |
+| Epic Games Launcher | si installa; senza rete verso i server di Epic resta sulla finestra iniziale |
+| Autodesk Fusion | l'installatore completo lancia quello di Microsoft Edge (WebView2), che fallisce con 0x80040c01 se WebView2 non c'è: va installato prima, offline |
+| Windows Terminal | esce subito: vuole XAML di WinRT |
+| PowerToys 0.102, UniGetUI | l'installatore si ferma (1603, 1) |
+| Rufus | esce subito |
+| KeePassXC 2.8, qBittorrent 5.3 (Qt 6.11) | KeePassXC chiede 8 GiB dopo la prima finestra e si ferma; il dialogo di qBittorrent resta senza testo. OBS (Qt 6 più vecchio) disegna bene |
+
+Una finestra di un programma che si chiude male (KeePassXC) non resta più
+sul desktop: justwl guarda ogni due secondi se il processo c'è ancora.
+
 ## Programmi Java e app Android
 
 Le app Android e i programmi Java compilati per Android sono bytecode
