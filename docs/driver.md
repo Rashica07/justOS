@@ -30,6 +30,7 @@ Per ogni dispositivo senza driver, il gestore:
 
 1. valuta le regole `match` di tutti i manifesti. Una regola più specifica
    vale di più: un id PCI o USB esatto o un nome di piattaforma vale 100,
+   `pci-vendor` (tutti i dispositivi di un produttore in una classe) 80,
    `pci-class` o `usb-class` classe:sottoclasse:interfaccia 60,
    classe:sottoclasse 40, la sola classe 20;
 2. a parità di punteggio sceglie la versione più recente; a parità di
@@ -98,6 +99,7 @@ Le regole `match` possibili:
 | Regola | Esempio | Significato |
 |---|---|---|
 | `pci VVVV:DDDD` | `pci 1af4:1001` | un modello preciso |
+| `pci-vendor VVVV CC[:SS]` | `pci-vendor 10de 03` | ogni dispositivo di un produttore in una classe (qui: le schede video NVIDIA), per chi ha troppi id da elencare |
 | `pci-class CC[:SS[:PP]]` | `pci-class 01:06:01` | una classe PCI (qui: SATA AHCI) |
 | `usb VVVV:PPPP` | `usb 0781:5567` | un modello USB preciso (vendor:product) |
 | `usb-class CC[:SS[:PP]]` | `usb-class 08:06:50` | una classe di interfaccia USB (qui: disco, SCSI, bulk-only) |
@@ -668,6 +670,7 @@ della scheda non funzionano.
 | `cirrus` | Cirrus Logic GD5446 (QEMU `-vga cirrus`), 640x480 e 800x600 | provato in QEMU |
 | `intelgpu` | grafica integrata Intel, da Skylake (Gen9) a Raptor Lake (Xe-LP); Meteor, Arrow e Lunar Lake riconosciute | tiene lo schermo del firmware col nome vero della scheda, legge il chip (GTT globale, memoria rubata, unità dai fusibili, frequenze, cosa mostra il display) fa eseguire comandi al motore di rendering (ring, contesto logico, execlists) e lo offre ai programmi come `/dev/dri/renderD129` (interfaccia i915, per iris e anv di Mesa): uno spazio di indirizzi con tabelle a 4 livelli e un contesto per ogni VM, i batch dal thread del driver, reset del motore se un batch si blocca. Ogni passo scrive `intelgpu stage N` nel registro. Non provato su hardware |
 | `amdgpu` | AMD Radeon RX 6000 (RDNA2: Navi 21, 22, 23, 24; RX 6400–6950 XT) | tiene lo schermo del firmware col nome vero della scheda, legge la memoria video e la tabella di discovery (versione e indirizzi di ogni blocco), avvia il processore di sicurezza (PSP) se dorme, apre il suo ring e gli passa la regione protetta (TMR) e i firmware di SMU, SDMA, CP e RLC (che poi avvia il motore grafico), e fa eseguire comandi al motore SDMA 0 da un ring in memoria video. Il disegno (ring GFX, interfaccia per radv e radeonsi di Mesa) non c'è ancora. Ogni passo scrive `amdgpu stage N` nel registro. Non provato su hardware |
+| `nvgpu` | NVIDIA, da Kepler (GTX 600) a Blackwell (RTX 50) | tiene lo schermo del firmware col nome vero della scheda e legge il chip (famiglia e nome in codice dai registri PMC_BOOT), controlla che sia sveglio (motori fuori dal reset, orologio PTIMER che avanza). Per far eseguire comandi servirà il firmware GSP (Turing e successive). Prende ogni scheda video NVIDIA con la regola `pci-vendor 10de 03`. Non provato su hardware |
 | `fbgeneric` | qualunque altra scheda (Intel, AMD, NVIDIA, Hyper-V, ATI di QEMU…): usa il framebuffer del firmware (GOP o VESA) | provato in QEMU (`ati-vga`) |
 
 `fbgeneric` non cambia risoluzione: tiene il modo scelto dal firmware. Il
@@ -690,15 +693,15 @@ Per una prova ripetibile su una scheda fisica, vedere [Prova del Wi-Fi su
 hardware reale](wifi-hardware-test.md).
 
 Mancano ancora i driver per: l'accelerazione e il cambio di risoluzione
-delle schede video vere (NVIDIA e le AMD più vecchie delle RX 6000 hanno lo
-schermo tramite `fbgeneric`; le Intel integrate hanno `intelgpu`, che passa i
+delle schede video vere (le NVIDIA hanno lo schermo col nome vero tramite
+`nvgpu`, le AMD più vecchie delle RX 6000 tramite `fbgeneric`; le Intel integrate hanno `intelgpu`, che passa i
 batch di Mesa al motore di rendering ma non è ancora provato su hardware; le
 AMD RX 6000 hanno `amdgpu`, che avvia firmware e motore SDMA ma non disegna
 ancora), lettori di schede Realtek e Genesys su PCIe.
 
 ### Provare un driver sul computer vero
 
-I driver scritti senza la scheda (`iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e`, `ath10k`, `intelgpu`, `amdgpu`)
+I driver scritti senza la scheda (`iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e`, `ath10k`, `intelgpu`, `amdgpu`, `nvgpu`)
 scrivono ogni passo nel registro di sistema. Per mandarlo a chi sviluppa:
 si avvia justOS dalla chiavetta, si inserisce una seconda chiavetta (FAT32) e
 nel Terminale si scrive `log save`: il registro finisce in
