@@ -103,6 +103,9 @@ serial ./wine64 tasklist
 # read from everywhere.
 serial cd sys:/usr/bin
 serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Autodesk /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*.log' ! -name '*LangPack*' 2>/dev/null); do echo == $f; grep -v ChannelWin::Listen $f | tail -n 8 | cut -c1-300; done"
+# Where an MSI package failed (1603): the lines before the custom action
+# that returned 3, and every error line.
+serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*_install.log' 2>/dev/null); do echo == $f; grep -n -B25 'Return value 3' $f | cut -c1-260 | tail -n 60; grep -n -i -e 'error [0-9]' -e 'CustomAction.*returned' -e '1603' $f | head -n 20 | cut -c1-260; done"
 wait 30
 serial cd sys:/usr/lib/wine
 serial shutdown
