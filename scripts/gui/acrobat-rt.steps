@@ -32,20 +32,20 @@ serial ./wine64 reg add "HKLM\SOFTWARE\Policies\Adobe\Acrobat Reader\DC\FeatureL
 wait 10
 serial ./wine64 cmd /c dir /s /b "C:\Program Files\Adobe\*.exe"
 wait 10
+# Relay only the calls Annots.api makes, to see what it asked for before it raised.
+serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayFromInclude /d Annots.api /f
+wait 10
 serial cd sys:/usr/bin
-serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme-all,warn+debugstr,+loaddll,+seh ./wine64 '/home/.wine/drive_c/Program Files/Adobe/Acrobat DC/Acrobat/Acrobat.exe' /home/paper.pdf >/home/ac.txt 2>&1; echo acro-exit=$?" &
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme-all,+relay,+loaddll,+seh ./wine64 '/home/.wine/drive_c/Program Files/Adobe/Acrobat DC/Acrobat/Acrobat.exe' /home/paper.pdf >/home/ac.txt 2>&1; echo acro-exit=$?" &
 wait 300
 shot reader1
-# The program's own debug strings, which name what failed before the C++ exceptions.
-serial ./sh -c "wc -l /home/ac.txt; grep -a -n 'debugstr' /home/ac.txt | head -n 60 | cut -c1-230"
+# Every C++ exception: where it was raised and its throw information.
+serial ./sh -c "wc -l /home/ac.txt; grep -a -n -A4 'code=e06d7363' /home/ac.txt | grep -a -v -e 'rip=' -e 'rax=' | tail -n 60 | cut -c1-200"
 wait 20
-# What the main thread did right before the first C++ exception.
-serial ./sh -c "grep -a -n -m1 -B60 'code=e06d7363' /home/ac.txt | grep -a -v -e 'call_seh_handlers' | cut -c1-200"
-wait 20
-# Everything but the exception plumbing, from the start of Acrobat's own modules.
-serial ./sh -c "grep -a -v -e ':seh:' -e 'Loaded L' /home/ac.txt | grep -a -v -e udev -e wineusb -e ZwLoadDriver | head -n 80 | cut -c1-200"
-wait 20
-serial ./sh -c "grep -a -v -e ':trace:seh:call_seh' -e 'Loaded L' /home/ac.txt | tail -n 60 | cut -c1-200"
+# The calls Annots.api made right before the last C++ exception.
+serial ./sh -c "n=$(grep -a -n 'code=e06d7363' /home/ac.txt | tail -n 1 | cut -d: -f1); head -n $n /home/ac.txt | grep -a -e ':relay:' -e 'loaddll' | tail -n 90 | cut -c1-220"
+wait 30
+serial ./sh -c "grep -a -v -e ':trace:seh:' -e 'Loaded L' -e ':relay:' /home/ac.txt | grep -a -v -e udev -e wineusb -e ZwLoadDriver | tail -n 40 | cut -c1-200"
 wait 30
 serial cd sys:/usr/lib/wine
 serial ./wine64 taskkill /f /t /im Acrobat.exe
