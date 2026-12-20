@@ -395,6 +395,7 @@ test-acpi: test-image
 
 test-bt: test-image
 	scripts/test-bt.sh $(TEST_IMAGE)
+	scripts/test-bt-intel.sh $(TEST_IMAGE)
 
 test-net: test-image
 	scripts/test-net.sh $(TEST_IMAGE)

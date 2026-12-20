@@ -500,6 +500,22 @@ poi un reset, e il controller ha la versione nuova. Per l'**RTL8852BU**
 `rtl8852bu_fw.bin` e `rtl8852bu_config.bin`, da linux-firmware, con la
 loro licenza (`LICENCE.rtlwifi_firmware.txt`: si possono ridistribuire).
 
+I chip **Intel** (8260, 8265, 9260, 9560, AX200, AX201, AX210, AX211,
+BE200 e il CNVi dei processori Intel recenti) partono dal loro bootloader
+e vogliono il firmware a ogni avvio, come fa `btintel` su Linux. `btusb`
+legge la versione (0xFC05: il formato vecchio per i chip fino all'AX201,
+quello a TLV dall'AX210), sceglie il file `intel/ibt-….sfi` (i nomi che
+linux-firmware dà come link sono nel file `LINKS`), lo manda con il
+"secure send" (0xFC09) sull'endpoint bulk: prima gli header firmati (RSA,
+ECDSA o ibridi), poi il buffer dei comandi in pezzi che finiscono su un
+multiplo di 4 byte. Il bootloader conferma con l'evento 0x06 (anche lui
+sull'endpoint bulk); un reset Intel (0xFC01) con l'indirizzo di avvio
+scritto nel file fa partire il firmware, che lo dice con l'evento 0x02.
+Poi le impostazioni del file `.ddc` (0xFC8B). La logica dei file è in
+`system/drivers/btusb/src/intel.rs`, provata sul computer di sviluppo;
+`make test-bt` prova anche un AX210 emulato (`scripts/test-bt-intel.sh`):
+l'emulatore confronta ogni header e il buffer dei comandi con il file.
+
 Lo stack del kernel tiene un controller alla volta e offre:
 
 - la ricerca: BR/EDR (inquiry con i risultati estesi, i nomi) e LE (scansione
@@ -641,7 +657,7 @@ della scheda non funzionano.
 | `usbhid` | tastiere, mouse e tavolette USB | provato |
 | `usbstorage` | chiavette e dischi USB (bulk-only, SCSI) | provato, anche come disco di sistema |
 | `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni, ricomposizione: `cargo test -p justdk`); QEMU non ha webcam USB, sull'hardware vero non verificato |
-| `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU con il firmware | provato su un RTL8852BU emulato (`make test-bt`); sul chip vero non verificato |
+| `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU e Intel 8260–AX211/BE200 con il firmware | provato su un RTL8852BU e un Intel AX210 emulati (`make test-bt`); sui chip veri non verificato |
 | `e1000` | Intel 82540/82545/82574 | provato |
 | `e1000` | Intel 8254x, 8257x, 82583 | stessa interfaccia, non provato su hardware |
 | `e1000` | Intel 82577/82578/82579, I217, I218, I219 | non verificato su hardware |

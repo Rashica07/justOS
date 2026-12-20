@@ -36,10 +36,19 @@ Three devices are near it:
   header, length and CRC it checks with its own code. Once paired it also
   reads the host's SDP record (the A2DP source), a little at a time.
 
+With --intel FILE it is instead an Intel AX210 (8087:0032) that starts in
+its bootloader, as the real one: it answers the TLV version command
+(0xFC05), takes the firmware with secure send (0xFC09) on the bulk
+endpoint, answers on the bulk endpoint too, checks that the headers and
+the command buffer it got are the ones of FILE (RSA headers, then
+everything after the ECDSA header), reports the result with vendor event
+0x06, boots on Intel Reset (0xFC01) with the file's boot address and says
+so with vendor event 0x02. The rest is the same controller.
+
 Everything it sees and does is printed with a "btemu:" prefix; the test
 looks for those lines.
 
-Usage: scripts/btemu.py --socket PATH --firmware DIR [--text TEXT]
+Usage: scripts/btemu.py --socket PATH --firmware DIR [--text TEXT] [--intel FILE]
 """
 import argparse
 import hashlib
@@ -219,7 +228,7 @@ class Redir:
             types[i], interval[i], iface[i], mps[i] = t, ivl, ifc, size
         self.send(EP_INFO, 0, bytes(types) + bytes(interval) + bytes(iface) + struct.pack("<32H", *mps))
         self.send(CONNECT, 0, struct.pack("<BBBBHHH", 1, 0xE0, 0x01, 0x01, VID, PID, 0x0000))
-        log("device connected: 13d3:3571 full speed")
+        log(f"device connected: {VID:04x}:{PID:04x} full speed")
 
     # From the controller --------------------------------------------------
 
@@ -228,6 +237,10 @@ class Redir:
             for i in range(0, len(ev), 16):
                 self.int_queue.append(ev[i:i + 16])
             self.flush()
+
+    def bulk_event(self, ev):
+        """An event on the bulk endpoint, as an Intel bootloader sends it."""
+        self.acl(ev)
 
     def acl(self, data):
         with self.lock:
@@ -301,7 +314,10 @@ class Redir:
             else:
                 payload = d[10:]
                 self.send(BULK, ident, struct.pack("<BBHIH", ep, ST_SUCCESS, len(payload), 0, 0))
-                self.ctrl.host_acl(payload)
+                if self.ctrl.intel is not None and self.ctrl.intel["boot"] and payload[:2] == b"\x09\xfc":
+                    self.ctrl.host_command(payload)
+                else:
+                    self.ctrl.host_acl(payload)
 
     def control(self, ident, d):
         ep, req, rtype, _st, value, index, length = struct.unpack_from("<BBBBHHH", d)
@@ -828,6 +844,7 @@ class Controller:
         self.moved = False
         # Headphones
         self.hs = Headset(self)
+        self.intel = None
 
     # Sending ----------------------------------------------------------------
 
@@ -862,6 +879,8 @@ class Controller:
             self.command(op, data[3:3 + plen])
 
     def command(self, op, p):
+        if self.intel is not None and self.intel_command(op, p):
+            return
         if op == 0x0C03:
             log("HCI_Reset")
             self.inquiry = None
@@ -1005,6 +1024,59 @@ class Controller:
         else:
             log(f"unknown command {op:04x}")
             self.complete(op, b"\x01")
+
+    # Intel ---------------------------------------------------------------------
+
+    def intel_version(self):
+        st = self.intel
+        tlv = b""
+        for t, v in ((0x10, struct.pack("<I", 0x410)), (0x11, struct.pack("<I", 0x410)), (0x12, struct.pack("<I", 0x00173700)),
+                     (0x1C, bytes([1 if st["boot"] else 3])), (0x2F, b"\x00"), (0x2D, bytes(st["running"]))):
+            tlv += bytes([t, len(v)]) + v
+        return b"\x00" + tlv
+
+    def intel_command(self, op, p):
+        st = self.intel
+        if op == 0xFC05:
+            log(f"Intel: version asked ({'bootloader' if st['boot'] else 'operational'})")
+            ev = bytes([0x0E, 0]) + bytes([1]) + struct.pack("<H", op) + self.intel_version()
+            ev = ev[:1] + bytes([len(ev) - 2]) + ev[2:]
+            (self.redir.bulk_event if st["boot"] else self.redir.event)(ev)
+        elif op == 0xFC09 and st["boot"]:
+            st["sends"].append((p[0], bytes(p[1:])))
+            self.redir.bulk_event(bytes([0x0E, 4, 1]) + struct.pack("<H", op) + b"\x00")
+            got = {k: b"".join(d for kk, d in st["sends"] if kk == k) for k in (0, 1, 2, 3)}
+            fw = st["fw"]
+            if len(got[1]) >= len(fw) - 964:
+                want = {0: fw[0:128], 3: fw[128:384], 2: fw[388:644], 1: fw[964:]}
+                if got == want and all(len(d) <= 252 for _, d in st["sends"]):
+                    log(f"Intel: firmware accepted: {len(fw)} bytes in {len(st['sends'])} secure sends")
+                    result = 0
+                else:
+                    log("Intel: firmware WRONG: " + ", ".join(f"type {k} {len(got[k])}/{len(want[k])}" for k in want))
+                    result = 1
+                self.redir.bulk_event(bytes([0xFF, 5, 0x06, result, 0x09, 0xFC, 0]))
+        elif op == 0xFC01:
+            addr = struct.unpack_from("<I", p, 4)[0]
+            log(f"Intel: reset, boot address {addr:#x} ({'right' if addr == st['boot_addr'] else 'WRONG'})")
+            self.complete(op)
+            if st["boot"] and addr == st["boot_addr"]:
+                st["boot"] = False
+                st["running"] = st["file_ver"]
+                self.later(0.2, lambda: (log("Intel: firmware running"), self.event(0xFF, bytes([0x02, 0, 1, 0, 0, 0, 0]))))
+        elif op == 0xFC8B:
+            st["ddc"] += 1
+            if st["ddc"] == 1:
+                log("Intel: DDC settings written")
+            self.complete(op)
+        elif op == 0x1001:
+            self.complete(op, struct.pack("<BBHBHH", 0, 0x0C, 0x0001, 0x0C, 0x0002, 0x0001))
+        elif st["boot"]:
+            log(f"Intel: command {op:#06x} in the bootloader: WRONG")
+            self.complete(op, b"\x01")
+        else:
+            return False
+        return True
 
     def rtl_download(self, op, p):
         index = p[0]
@@ -1381,7 +1453,13 @@ def main():
     ap.add_argument("--socket", required=True)
     ap.add_argument("--firmware", required=True, help="the folder with rtl8852bu_fw.bin and rtl8852bu_config.bin")
     ap.add_argument("--text", default="write sys:/home/bt.txt ciao dal bluetooth")
+    ap.add_argument("--intel", help="an Intel ibt-0041-0041.sfi: be an AX210 in its bootloader")
     a = ap.parse_args()
+    if a.intel:
+        global VID, PID, DEVICE_DESC
+        VID, PID = 0x8087, 0x0032
+        DEVICE_DESC = struct.pack("<BBHBBBBHHHBBBB", 18, 1, 0x0200, 0xE0, 0x01, 0x01, 64, VID, PID, 0x0000, 1, 2, 3, 1)
+        STRINGS[1] = "Intel Corp."
     fw = open(os.path.join(a.firmware, "rtl8852bu_fw.bin"), "rb").read()
     config = open(os.path.join(a.firmware, "rtl8852bu_config.bin"), "rb").read()
     expected = rtl_patch(fw, 1) + config
@@ -1394,6 +1472,19 @@ def main():
     log(f"waiting for QEMU on {a.socket}")
     conn, _ = srv.accept()
     ctrl = Controller(fw, config, a.text)
+    if a.intel:
+        ifw = open(a.intel, "rb").read()
+        ctrl.intel = {"fw": ifw, "boot": True, "sends": [], "ddc": 0, "running": (0, 0, 0)}
+        # Write Boot Params in the command buffer: the boot address and version.
+        q = 964
+        while q + 3 <= len(ifw):
+            op, n = struct.unpack_from("<HB", ifw, q)
+            if op == 0xFC0E:
+                ctrl.intel["boot_addr"] = struct.unpack_from("<I", ifw, q + 3)[0]
+                ctrl.intel["file_ver"] = tuple(ifw[q + 7:q + 10])
+                break
+            q += 3 + n
+        log(f"Intel AX210 in its bootloader, firmware {len(ifw)} bytes, boot address {ctrl.intel['boot_addr']:#x}")
     try:
         Redir(conn, ctrl).run()
     except (EOFError, ConnectionResetError, BrokenPipeError):
