@@ -2528,10 +2528,12 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
             // a repeat of the call just before is counted, and past the first
             // frames a call already listed is left out.
             let pid = task::current_pid();
-            let mut seen: Vec<(String, usize)> = Vec::new();
+            // Each with how far above the stack pointer it was first seen (KiB),
+            // so a frame that takes megabytes shows as a jump in the offsets.
+            let mut seen: Vec<(String, usize, u64)> = Vec::new();
             // Past the first 40, the outermost calls (where the thread
             // began the recursion), and how much of the stack was read.
-            let mut outer: Vec<String> = Vec::new();
+            let mut outer: Vec<(String, u64)> = Vec::new();
             let mut read_kib = 0u64;
             // How often each call is on the whole stack: a recursion that
             // goes round through several libraries shows as the calls with
@@ -2543,7 +2545,8 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
             for chunk in 0..1024u64 {
                 let Ok(words) = user_slice(start + chunk * 8 * 1024, 8 * 1024) else { break };
                 read_kib += 8;
-                for w in words.chunks_exact(size) {
+                for (i, w) in words.chunks_exact(size).enumerate() {
+                    let at = (chunk * 8 * 1024 + (i * size) as u64) / 1024;
                     let mut b = [0u8; 8];
                     b[..size].copy_from_slice(w);
                     let v = u64::from_le_bytes(b);
@@ -2560,11 +2563,11 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
                         counts.push((d.clone(), 1));
                     }
                     if seen.len() >= 40 {
-                        if !seen.iter().any(|(s, _)| *s == d) && !outer.contains(&d) {
+                        if !seen.iter().any(|(s, _, _)| *s == d) && !outer.iter().any(|(s, _)| *s == d) {
                             if outer.len() >= 16 {
                                 outer.remove(0);
                             }
-                            outer.push(d);
+                            outer.push((d, at));
                         }
                         continue;
                     }
@@ -2574,27 +2577,27 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
                             continue;
                         }
                     }
-                    if seen.len() >= 8 && seen.iter().any(|(s, _)| *s == d) {
+                    if seen.len() >= 8 && seen.iter().any(|(s, _, _)| *s == d) {
                         continue;
                     }
-                    seen.push((d, 1));
+                    seen.push((d, 1, at));
                 }
             }
-            for (d, n) in &seen {
+            for (d, n, at) in &seen {
                 calls.push_str(if calls.is_empty() { "; stack: " } else { " < " });
                 calls.push_str(d);
                 if *n > 1 {
                     calls.push_str(&alloc::format!(" x{n}"));
                 }
+                calls.push_str(&alloc::format!(" @{at}K"));
                 if calls.len() > 1500 {
                     break;
                 }
             }
             if !outer.is_empty() {
                 calls.push_str(" ... outer:");
-                for d in &outer {
-                    calls.push(' ');
-                    calls.push_str(d);
+                for (d, at) in &outer {
+                    calls.push_str(&alloc::format!(" {d}@{at}K"));
                 }
             }
             counts.sort_by(|a, b| b.1.cmp(&a.1));
