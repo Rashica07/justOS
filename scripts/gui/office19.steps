@@ -34,6 +34,18 @@ until 900 inst-webview2=
 serial ./wine64 cmd /c dir /b "C:\Program Files (x86)\Microsoft\EdgeWebView\Application"
 wait 10
 serial ./wine64 reg add "HKLM\SOFTWARE\Microsoft\Office\ClickToRun\Configuration" /v SharedComputerLicensing /d 1 /f
+# Word first without the Identity keys, to see whether it starts at all.
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all ./wine64 'C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE' 2>/home/w0.log" &
+serial cd sys:/usr/lib/wine
+wait 180
+shot word0
+serial ./wine64 tasklist
+serial cd sys:/usr/bin
+serial ./sh -c "grep -av 'RtlReleaseSRW\\|msoxmlmf\\|init_peb' /home/w0.log | cut -c1-200 | tail -n 40"
+serial cd sys:/usr/lib/wine
+serial ./wine64 taskkill /f /im WINWORD.EXE
+wait 20
 serial ./wine64 reg add "HKCU\Software\Microsoft\Office\16.0\Common\Identity" /v DisableAADWAM /t REG_DWORD /d 1 /f
 serial ./wine64 reg add "HKCU\Software\Microsoft\Office\16.0\Common\Identity" /v DisableMSAWAM /t REG_DWORD /d 1 /f
 serial ./wine64 reg add "HKCU\Software\Microsoft\Office\16.0\Common\Identity" /v EnableADAL /t REG_DWORD /d 1 /f
@@ -54,7 +66,7 @@ shot signin2
 serial ./wine64 tasklist
 wait 20
 serial cd sys:/usr/bin
-serial ./sh -c "grep -av 'RtlReleaseSRW\\|msoxmlmf' /home/w.log | grep -ai 'adal\\|webview\\|identity\\|login\\|wam' | cut -c1-200 | tail -n 30"
+serial ./sh -c "grep -av 'RtlReleaseSRW\\|msoxmlmf' /home/w.log | grep -av init_peb | cut -c1-200 | tail -n 60"
 wait 30
 serial cd sys:/usr/lib/wine
 serial shutdown

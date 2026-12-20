@@ -16,6 +16,12 @@ wait 360
 shot ui0
 wait 120
 shot ui1
+# The installer's own logs (ODIS) in the serial log: artifacts cannot be
+# read from everywhere.
+serial cd sys:/usr/bin
+serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Autodesk /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*.log' 2>/dev/null); do echo == $f; tail -n 40 $f | cut -c1-220; done"
+wait 30
+serial cd sys:/usr/lib/wine
 # First page: "This installation includes the following update" -> Next.
 click 1275 671
 wait 30
@@ -50,5 +56,11 @@ shot inst5
 serial ./wine64 cmd /c dir "c:\Program Files\Autodesk\AutoCAD 2027\acad.exe"
 # Off, so that what the installer wrote is on the disk (its logs, for the
 # workflow's collect input).
+# The installer's own logs (ODIS) in the serial log: artifacts cannot be
+# read from everywhere.
+serial cd sys:/usr/bin
+serial ./sh -c "for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Autodesk /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*.log' 2>/dev/null); do echo == $f; tail -n 40 $f | cut -c1-220; done"
+wait 30
+serial cd sys:/usr/lib/wine
 serial shutdown
 wait 20

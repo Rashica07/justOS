@@ -12,6 +12,9 @@ wait 150
 serial export WAYLAND_DISPLAY=wayland-0
 serial export XDG_RUNTIME_DIR=/home/tmp
 serial export WINEDEBUG=err+all,fixme-all
+# As the desktop does for Wine's programs: a file of the update patch that
+# mspatcha cannot apply stays at the base version instead of failing (1603).
+serial export WINE_MSI_KEEP_UNPATCHED=1
 serial export M=inst
 serial ./wine64 cmd /v:on /c "start /wait Z:\home\reader.exe /sAll /rs /msi EULA_ACCEPT=YES & echo !M!-reader=!errorlevel!"
 until 2400 inst-reader=
