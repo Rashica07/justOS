@@ -433,7 +433,7 @@ fn session(sid: u32, conn: tcp::Conn) {
     match handshake(&mut link, sid, &addr) {
         Ok((id, name)) => {
             crate::info!("connect", "{name} connected from {addr}");
-            crate::gui::notify("JustOS Connect", &format!("{name} è connesso"), "connect");
+            crate::gui::notify("Link", &format!("{name} è connesso"), "connect");
             s.device = id;
             if let Err(e) = s.run(&mut link) {
                 if e != "closed" {
@@ -523,7 +523,7 @@ fn handshake(link: &mut Link, sid: u32, addr: &str) -> Result<(String, String), 
             }
             let code = format!("{:06}", crate::rand::u64() % 1_000_000);
             *PAIRING.lock() = Some((code.clone(), name.clone(), crate::time::uptime_ms() + 120_000));
-            crate::gui::notify("JustOS Connect", &format!("Codice per {name}: {code}"), "connect");
+            crate::gui::notify("Link", &format!("Codice per {name}: {code}"), "connect");
             crate::info!("connect", "pairing code for {name} ({addr}): {code}");
             // The code, until the phone sends what was typed or the user
             // refuses on the computer.
@@ -792,7 +792,7 @@ impl Session {
                 let ok = v.get("ok").as_bool().unwrap_or(false);
                 let name = v.get("name").str();
                 let text = if ok { format!("{name} inviato") } else { format!("{name} non inviato") };
-                crate::gui::notify("JustOS Connect", &text, "connect");
+                crate::gui::notify("Link", &text, "connect");
                 crate::info!("connect", "{text}");
             }
             SCREEN => {
@@ -896,7 +896,7 @@ impl Session {
         let ok = inc.got == inc.size;
         if ok {
             crate::info!("connect", "received {} ({} bytes)", inc.path, inc.got);
-            crate::gui::notify("JustOS Connect", &format!("Ricevuto {} in Scaricati", inc.name), "connect");
+            crate::gui::notify("Link", &format!("Ricevuto {} in Scaricati", inc.name), "connect");
         } else {
             remove(&inc.path);
         }
@@ -907,7 +907,7 @@ impl Session {
         let size = crate::fs::abs(path).and_then(|p| crate::fs::stat(&p)).map(|s| s.size);
         let name = path.rsplit(['/', ':']).next().unwrap_or("file").to_string();
         let Ok(size) = size else {
-            crate::gui::notify("JustOS Connect", &format!("{name} non trovato"), "connect");
+            crate::gui::notify("Link", &format!("{name} non trovato"), "connect");
             return Ok(());
         };
         link.send_json(FILE_BEGIN, Value::object(vec![("name", Value::string(&name)), ("size", Value::Num(size as f64))]))?;

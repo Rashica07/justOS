@@ -11,7 +11,7 @@ import org.json.JSONObject;
  * Talks to a real justOS (a VM with port 47801 forwarded) as the phone
  * would: pairs (the code comes from a file the test harness writes), sends
  * the clipboard, a link and a file, and waits for the file to be taken.
- * Usage: LiveTest <host> <port> <file with the code> <file to send>
+ * Usage: LiveTest <host> <port> <file with the code> <file to send> [seconds to wait for a file from the computer]
  */
 public final class LiveTest {
     public static void main(String[] a) throws Exception {
@@ -36,10 +36,20 @@ public final class LiveTest {
         });
         System.out.println("connected to " + l.pcName + " " + l.screenW + "x" + l.screenH);
         java.util.concurrent.BlockingQueue<String> done = new java.util.concurrent.LinkedBlockingQueue<>();
+        java.util.concurrent.BlockingQueue<String> fromPc = new java.util.concurrent.LinkedBlockingQueue<>();
+        String[] incoming = {null};
+        long[] got = {0};
         Thread reader = new Thread(() -> {
             try {
                 l.readLoop((type, p) -> {
                     if (type == Protocol.FILE_DONE) done.add(new String(p, StandardCharsets.UTF_8));
+                    // A file from the computer: counted, then acknowledged.
+                    if (type == Protocol.FILE_BEGIN) { incoming[0] = new JSONObject(new String(p, StandardCharsets.UTF_8)).getString("name"); got[0] = 0; }
+                    if (type == Protocol.FILE_DATA) got[0] += p.length;
+                    if (type == Protocol.FILE_END) {
+                        l.sendJson(Protocol.FILE_DONE, new JSONObject().put("name", incoming[0]).put("ok", true));
+                        fromPc.add(incoming[0] + " " + got[0]);
+                    }
                 });
             } catch (Exception e) {
                 System.out.println("reader: " + e.getMessage());
@@ -64,6 +74,12 @@ public final class LiveTest {
         System.out.println("FILE_DONE " + r);
         l.sendJson(Protocol.BATTERY, new JSONObject().put("level", 77).put("charging", true));
         Thread.sleep(3000);
+        if (a.length > 4) {
+            // Waits for a file the computer sends (Files' "Invia al telefono").
+            System.out.println("waiting for a file from the computer");
+            String f = fromPc.poll(Integer.parseInt(a[4]), java.util.concurrent.TimeUnit.SECONDS);
+            System.out.println("FROM_PC " + f);
+        }
         l.close();
         System.out.println(r != null && r.contains("\"ok\":true") ? "LIVE OK" : "LIVE FAILED");
     }
