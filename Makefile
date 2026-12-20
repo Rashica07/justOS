@@ -398,6 +398,7 @@ test-bt: test-image
 	scripts/test-bt.sh $(TEST_IMAGE)
 	scripts/test-bt-intel.sh $(TEST_IMAGE)
 	scripts/test-bt-mtk.sh $(TEST_IMAGE)
+	scripts/test-bt-qca.sh $(TEST_IMAGE)
 
 test-cam: test-image
 	scripts/test-cam.sh $(TEST_IMAGE)

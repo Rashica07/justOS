@@ -555,6 +555,21 @@ file è in `system/drivers/btusb/src/mtk.rs`; `make test-bt` prova anche un
 MT7922 emulato (`scripts/test-bt-mtk.sh`), che confronta ogni sezione con
 il file.
 
+I chip **Qualcomm Atheros** (QCA6174 e QCA9377, detti ROME: la metà
+Bluetooth delle schede Wi-Fi di `ath10k`; WCN6855 e WCN785x) partono con il
+codice della ROM e vogliono una patch e le loro impostazioni. `btusb` li
+riconosce dagli id USB della tabella di Linux, legge la versione della ROM
+con la richiesta vendor 0x09 e lo stato con la 0x05, poi manda
+`qca/rampatch_usb_<rom>.bin` e `qca/nvm_usb_<rom>[…].bin` (il nome della
+seconda dipende anche dalla scheda), come fa `btusb` su Linux: l'intestazione
+con la richiesta vendor 0x01, il resto in pezzi da 4096 byte sull'endpoint
+bulk. Prima della patch controlla che il file sia per la stessa ROM e più
+nuovo di quello che il chip ha. I file sono in
+`rootfs/system/firmware/qca`, con i collegamenti di linux-firmware in
+`LINKS`. La logica è in `system/drivers/btusb/src/qca.rs`; `make test-bt`
+prova anche un QCA6174 emulato (`scripts/test-bt-qca.sh`), che confronta
+entrambi i file.
+
 Lo stack del kernel tiene un controller alla volta e offre:
 
 - la ricerca: BR/EDR (inquiry con i risultati estesi, i nomi) e LE (scansione
@@ -707,7 +722,7 @@ della scheda non funzionano.
 | `usbhid` | tastiere, mouse, tavolette e schermi touch USB (multitouch HID: il primo dito è il puntatore) | provato; gli schermi touch su uno emulato con usbredir (`make test-touch`) |
 | `usbstorage` | chiavette e dischi USB (bulk-only, SCSI); espelle le chiavette Wi-Fi in modalità CD | provato, anche come disco di sistema; l'espulsione su una chiavetta emulata (`make test-modeswitch`) |
 | `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni o bulk, ricomposizione: `cargo test -p justdk`); provato su una webcam emulata con usbredir (`make test-cam`: probe, commit, flusso isocrono YUY2 e flusso bulk MJPEG, immagine e colori); sull'hardware vero non verificato |
-| `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU Intel 8260–AX211/BE200 e MediaTek MT7921/MT7922/MT7902/MT7925 con il firmware | provato su un RTL8852BU, un Intel AX210 e un MediaTek MT7922 emulati (`make test-bt`); sui chip veri non verificato |
+| `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU Intel 8260–AX211/BE200, MediaTek MT7921/MT7922/MT7902/MT7925 e Qualcomm QCA6174/QCA9377/WCN6855/WCN785x con il firmware | provato su un RTL8852BU, un Intel AX210, un MediaTek MT7922 e un Qualcomm QCA6174 emulati (`make test-bt`); sui chip veri non verificato |
 | `e1000` | Intel 82540/82545/82574 | provato |
 | `e1000` | Intel 8254x, 8257x, 82583 | stessa interfaccia, non provato su hardware |
 | `e1000` | Intel 82577/82578/82579, I217, I218, I219 | non verificato su hardware |

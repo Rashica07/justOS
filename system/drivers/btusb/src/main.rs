@@ -24,6 +24,11 @@
 //! `sys:/system/firmware/mediatek` with WMT commands (0xFC6F), whose
 //! answers come on the control endpoint, as Linux's btmtk loads it (see
 //! `mtk.rs`).
+//!
+//! Qualcomm Atheros controllers (QCA6174, QCA9377, WCN6855, WCN785x) get
+//! a rampatch and their settings from `sys:/system/firmware/qca`: a header
+//! as a vendor control request, the rest on the bulk endpoint, as Linux's
+//! btusb loads them (see `qca.rs`).
 
 #![no_std]
 #![no_main]
@@ -43,6 +48,7 @@ use justdrv::{HCI_ACL, HCI_COMMAND, HCI_EVENT};
 
 mod intel_dev;
 mod mtk_dev;
+mod qca_dev;
 
 justdrv::driver! {
     name: "btusb",
@@ -490,6 +496,8 @@ impl Bt {
         if vendor == VENDOR_INTEL {
             // Before any other command: the bootloader knows few.
             name = format!("Intel {}", self.intel_setup());
+        } else if bt_intel::qca::is_qca(vendor, product) {
+            name = self.qca_setup();
         } else if VENDORS_MEDIATEK.contains(&vendor) {
             let chip = self.mtk_setup();
             if !chip.is_empty() {

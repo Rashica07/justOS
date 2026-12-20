@@ -21,6 +21,7 @@ use alloc::vec::Vec;
 use core::ops::Range;
 
 pub mod mtk;
+pub mod qca;
 
 pub const OP_READ_VERSION: u16 = 0xFC05;
 pub const OP_RESET: u16 = 0xFC01;

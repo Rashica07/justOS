@@ -52,10 +52,17 @@ control endpoint, when the host polls it (vendor request 1), as the real
 one. It checks every section's first command and data against FILE, and
 turns Bluetooth on with the WMT function control.
 
+With --qca DIR it is a Qualcomm Atheros QCA6174 (0cf3:e300, ROME 3.2)
+without its patch: it tells its version and status through vendor
+requests 0x09 and 0x05, takes DIR/rampatch_usb_00000302.bin and then
+DIR/nvm_usb_00000302.bin as a header in vendor request 0x01 and the rest
+on bulk endpoint 0x02, checks both against the files, and refuses HCI
+commands until both are in.
+
 Everything it sees and does is printed with a "btemu:" prefix; the test
 looks for those lines.
 
-Usage: scripts/btemu.py --socket PATH --firmware DIR [--text TEXT] [--intel FILE | --mediatek FILE]
+Usage: scripts/btemu.py --socket PATH --firmware DIR [--text TEXT] [--intel FILE | --mediatek FILE | --qca DIR]
 """
 import argparse
 import hashlib
@@ -321,7 +328,9 @@ class Redir:
             else:
                 payload = d[10:]
                 self.send(BULK, ident, struct.pack("<BBHIH", ep, ST_SUCCESS, len(payload), 0, 0))
-                if self.ctrl.intel is not None and self.ctrl.intel["boot"] and payload[:2] == b"\x09\xfc":
+                if self.ctrl.qca is not None and self.ctrl.qca["file"] is not None:
+                    self.ctrl.qca_body(payload)
+                elif self.ctrl.intel is not None and self.ctrl.intel["boot"] and payload[:2] == b"\x09\xfc":
                     self.ctrl.host_command(payload)
                 else:
                     self.ctrl.host_acl(payload)
@@ -343,12 +352,16 @@ class Redir:
                 reply = b"\x00"
             elif rtype == 0xC0 and self.ctrl.mtk is not None:
                 reply = self.ctrl.mtk_control_in(req, value, index)
+            elif rtype == 0xC0 and self.ctrl.qca is not None:
+                reply = self.ctrl.qca_control_in(req)
             if reply is None:
                 status, reply = ST_STALL, b""
             reply = reply[:length]
             self.send(CONTROL, ident, struct.pack("<BBBBHHH", ep, req, rtype, status, value, index, len(reply)) + reply)
             return
         self.send(CONTROL, ident, struct.pack("<BBBBHHH", ep, req, rtype, status, value, index, len(data)))
+        if rtype == 0x40 and req == 1 and self.ctrl.qca is not None:
+            self.ctrl.qca_header(data)
         if rtype == 0x5E and req == 2 and self.ctrl.mtk is not None:
             reg = value << 16 | index
             log(f"MediaTek: USB register {reg:#010x} = {struct.unpack_from('<I', data)[0]:#010x}")
@@ -858,6 +871,7 @@ class Controller:
         self.hs = Headset(self)
         self.intel = None
         self.mtk = None
+        self.qca = None
 
     # Sending ----------------------------------------------------------------
 
@@ -895,6 +909,8 @@ class Controller:
         if self.intel is not None and self.intel_command(op, p):
             return
         if self.mtk is not None and self.mtk_command(op, p):
+            return
+        if self.qca is not None and self.qca_command(op, p):
             return
         if op == 0x0C03:
             log("HCI_Reset")
@@ -1039,6 +1055,53 @@ class Controller:
         else:
             log(f"unknown command {op:04x}")
             self.complete(op, b"\x01")
+
+    # Qualcomm ---------------------------------------------------------------
+
+    def qca_control_in(self, req):
+        st = self.qca
+        if req == 0x09:
+            patch = 0x3E8 if st["done"] >= 1 else 0x100
+            log(f"Qualcomm: version asked (patch {patch:#x})")
+            return struct.pack("<IIIBBH4x", 0x302, patch, 0x00000302, 0, 0, 0)
+        if req == 0x05:
+            return bytes([(0x80 if st["done"] >= 1 else 0) | (0x40 if st["done"] >= 2 else 0)])
+        return None
+
+    def qca_header(self, data):
+        st = self.qca
+        if st["done"] >= 2:
+            log("Qualcomm: a third file: WRONG")
+            return
+        name, want, hdr = st["files"][st["done"]]
+        st["file"], st["got"] = name, bytes(data)
+        log(f"Qualcomm: {name}: header of {len(data)} bytes ({'right' if bytes(data) == want[:hdr] else 'WRONG'})")
+
+    def qca_body(self, data):
+        st = self.qca
+        name, want, _ = st["files"][st["done"]]
+        st["got"] += data
+        st["pieces"] += 1
+        if len(data) > 4096:
+            log(f"Qualcomm: piece of {len(data)} bytes: WRONG")
+        if len(st["got"]) >= len(want):
+            log(f"Qualcomm: {name}: {len(st['got'])} bytes in {st['pieces']} pieces ({'right' if st['got'] == want else 'WRONG'})")
+            st["done"] += 1
+            st["file"], st["got"], st["pieces"] = None, b"", 0
+
+    def qca_command(self, op, p):
+        if self.qca["done"] < 2:
+            log(f"Qualcomm: command {op:#06x} before the patch and the settings: WRONG")
+            self.complete(op, b"\x01")
+        elif op == 0x0C03 and not self.qca["reset"]:
+            self.qca["reset"] = True
+            log("Qualcomm: HCI_Reset after the patch and the settings")
+            return False
+        elif op == 0x1001:
+            self.complete(op, struct.pack("<BBHBHH", 0, 0x08, 0x0302, 0x08, 0x001D, 0x0302))
+        else:
+            return False
+        return True
 
     # MediaTek -------------------------------------------------------------------
 
@@ -1528,6 +1591,7 @@ def main():
     ap.add_argument("--text", default="write sys:/home/bt.txt ciao dal bluetooth")
     ap.add_argument("--intel", help="an Intel ibt-0041-0041.sfi: be an AX210 in its bootloader")
     ap.add_argument("--mediatek", help="a BT_RAM_CODE_MT7922_1_1_hdr.bin: be an MT7922 without firmware")
+    ap.add_argument("--qca", help="the qca firmware folder: be a QCA6174 (ROME 3.2) without its patch")
     a = ap.parse_args()
     if a.intel:
         global VID, PID, DEVICE_DESC
@@ -1538,6 +1602,10 @@ def main():
         VID, PID = 0x0489, 0xE0D8
         DEVICE_DESC = struct.pack("<BBHBBBBHHHBBBB", 18, 1, 0x0200, 0xE0, 0x01, 0x01, 64, VID, PID, 0x0100, 1, 2, 3, 1)
         STRINGS[1] = "MediaTek Inc."
+    if a.qca:
+        VID, PID = 0x0CF3, 0xE300
+        DEVICE_DESC = struct.pack("<BBHBBBBHHHBBBB", 18, 1, 0x0200, 0xE0, 0x01, 0x01, 64, VID, PID, 0x0001, 1, 2, 3, 1)
+        STRINGS[1] = "Qualcomm Atheros"
     fw = open(os.path.join(a.firmware, "rtl8852bu_fw.bin"), "rb").read()
     config = open(os.path.join(a.firmware, "rtl8852bu_config.bin"), "rb").read()
     expected = rtl_patch(fw, 1) + config
@@ -1573,6 +1641,10 @@ def main():
                 secs.append((mfw[m + 12:m + 64], mfw[off:off + size]))
         ctrl.mtk = {"fw": mfw, "sections": secs, "next": 0, "events": [], "on": False, "data": b"", "pieces": 0}
         log(f"MediaTek MT7922 without firmware, file {len(mfw)} bytes, {len(secs)} sections to load")
+    if a.qca:
+        files = [(n, open(os.path.join(a.qca, n), "rb").read(), h) for n, h in (("rampatch_usb_00000302.bin", 28), ("nvm_usb_00000302.bin", 4))]
+        ctrl.qca = {"files": files, "done": 0, "file": None, "got": b"", "pieces": 0, "reset": False}
+        log(f"Qualcomm QCA6174 ROME 3.2 without its patch: {len(files[0][1])} + {len(files[1][1])} bytes to load")
     try:
         Redir(conn, ctrl).run()
     except (EOFError, ConnectionResetError, BrokenPipeError):
