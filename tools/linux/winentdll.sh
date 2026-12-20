@@ -169,6 +169,8 @@
 # (Debian and Ubuntu: gcc-mingw-w64-i686); without it they stay Debian's
 # for those programs and a warning says so. ntdll is one of them: the
 # installers of Discord (Squirrel's Update.exe) and Steam are 32-bit.
+# riched20 too: Acrobat (x86\Acrobat) is 32-bit and its rich edit
+# controls take the patched one.
 #
 # Of Debian's patches of Wine 10.0, the one for binutils 2.44 changes how
 # winebuild lays out delay imports (without it the build's ntdll.dll
@@ -200,7 +202,7 @@ WIN=$OUT/usr/lib/x86_64-linux-gnu/wine/x86_64-windows
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
 DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite"
-DLLS32="ntdll shell32 dwrite"
+DLLS32="ntdll shell32 dwrite riched20"
 PROGRAMS="cmd taskkill winemenubuilder services"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows
 

@@ -2528,10 +2528,15 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
             // frames a call already listed is left out.
             let pid = task::current_pid();
             let mut seen: Vec<(String, usize)> = Vec::new();
+            // 32-bit code (a WoW64 Windows program) pushes 4-byte return
+            // addresses: read the stack in words of the code's size.
+            let size = if frame.rip < 0x1_0000_0000 { 4 } else { 8 };
             'scan: for chunk in 0..32u64 {
                 let Ok(words) = user_slice(start + chunk * 8 * 1024, 8 * 1024) else { break };
-                for w in words.chunks_exact(8) {
-                    let v = u64::from_le_bytes([w[0], w[1], w[2], w[3], w[4], w[5], w[6], w[7]]);
+                for w in words.chunks_exact(size) {
+                    let mut b = [0u8; 8];
+                    b[..size].copy_from_slice(w);
+                    let v = u64::from_le_bytes(b);
                     if v < 0x10000 || v >= 0x8000_0000_0000 {
                         continue;
                     }
