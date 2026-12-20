@@ -3611,6 +3611,10 @@ impl Desktop {
                 for app in super::apps::btpair::take_new() {
                     self.open(l, app, false);
                 }
+                // The code for a phone pairing with Link.
+                for app in super::apps::connect::take_new() {
+                    self.open(l, app, false);
+                }
                 // What a device nearby wants to send (JustShare).
                 for app in super::apps::share::take_new() {
                     self.open(l, app, false);

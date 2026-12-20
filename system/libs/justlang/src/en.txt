@@ -666,6 +666,21 @@ I pacchetti .msix non funzionano su justOS.
 .msix packages don't work on justOS.
 
 
+# Connect
+
+Appunti ricevuti da {}
+Clipboard received from {}
+
+Link aperto da {}
+Link opened from {}
+
+vuole collegarsi a questo computer
+wants to connect to this computer
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Type this code on the phone. If it wasn't you, decline.
+
+
 # About
 
 Panoramica

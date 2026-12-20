@@ -666,6 +666,21 @@ I pacchetti .msix non funzionano su justOS.
 .msix-Pakete laufen nicht auf justOS.
 
 
+# Connect
+
+Appunti ricevuti da {}
+Zwischenablage von {} empfangen
+
+Link aperto da {}
+Link von {} geöffnet
+
+vuole collegarsi a questo computer
+möchte sich mit diesem Computer verbinden
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Gib diesen Code auf dem Handy ein. Wenn du es nicht warst, lehne ab.
+
+
 # About
 
 Panoramica

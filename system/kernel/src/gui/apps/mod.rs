@@ -6,7 +6,7 @@ pub mod btpair;
 mod calculator;
 pub(crate) mod calendar;
 pub mod clock;
-mod connect;
+pub mod connect;
 pub mod share;
 pub mod debinst;
 mod filefind;
