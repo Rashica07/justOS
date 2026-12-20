@@ -67,6 +67,10 @@
 #  - riched20-readable-text.patch: a document's text colour that its
 #    background hides (black RTF licences on the dark theme) takes the
 #    theme's text colour;
+#  - riched20-scrollbar-loop.patch: showing a scroll bar resizes the
+#    control, its WM_SIZE rewraps the text and hides the bar again, without
+#    end: past four levels the bars stay as they are, so Adobe Acrobat's
+#    start window no longer runs its thread out of stack;
 #  - ntdll-trailing-dots.patch: the dots and spaces at the end of the
 #    elements of a \\?\ path go as in DOS paths, so the folder that
 #    Discord's installer (Squirrel, under Mono) makes as "Discord Inc." is

@@ -2532,6 +2532,10 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
             // began the recursion), and how much of the stack was read.
             let mut outer: Vec<String> = Vec::new();
             let mut read_kib = 0u64;
+            // How often each call is on the whole stack: a recursion that
+            // goes round through several libraries shows as the calls with
+            // the highest counts.
+            let mut counts: Vec<(String, u32)> = Vec::new();
             // 32-bit code (a WoW64 Windows program) pushes 4-byte return
             // addresses: read the stack in words of the code's size.
             let size = if frame.cs == u64::from(crate::arch::gdt::USER_CODE32) { 4 } else { 8 };
@@ -2548,6 +2552,11 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
                     let d = crate::linux::mm::describe(pid, v);
                     if d.starts_with('(') || d.starts_with("0x") || !d.contains('+') {
                         continue;
+                    }
+                    match counts.iter_mut().find(|(s, _)| *s == d) {
+                        Some(c) => c.1 += 1,
+                        None if counts.len() < 96 => counts.push((d.clone(), 1)),
+                        None => {}
                     }
                     if seen.len() >= 40 {
                         if !seen.iter().any(|(s, _)| *s == d) && !outer.contains(&d) {
@@ -2585,6 +2594,13 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
                 for d in &outer {
                     calls.push(' ');
                     calls.push_str(d);
+                }
+            }
+            counts.sort_by(|a, b| b.1.cmp(&a.1));
+            if counts.first().is_some_and(|c| c.1 > 4) {
+                calls.push_str(" ... most:");
+                for (d, n) in counts.iter().take(10).filter(|c| c.1 > 1) {
+                    calls.push_str(&alloc::format!(" {d} x{n}"));
                 }
             }
             calls.push_str(&alloc::format!(" ({read_kib} KiB read)"));
