@@ -2553,10 +2553,10 @@ pub fn fault(frame: &mut TrapFrame, what: &str) {
                     if d.starts_with('(') || d.starts_with("0x") || !d.contains('+') {
                         continue;
                     }
-                    match counts.iter_mut().find(|(s, _)| *s == d) {
-                        Some(c) => c.1 += 1,
-                        None if counts.len() < 96 => counts.push((d.clone(), 1)),
-                        None => {}
+                    if let Some(i) = counts.iter().position(|(s, _)| *s == d) {
+                        counts[i].1 += 1;
+                    } else if counts.len() < 96 {
+                        counts.push((d.clone(), 1));
                     }
                     if seen.len() >= 40 {
                         if !seen.iter().any(|(s, _)| *s == d) && !outer.contains(&d) {
