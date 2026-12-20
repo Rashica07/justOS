@@ -1282,6 +1282,8 @@ impl Desktop {
                 text::draw(c, Font::Title, inner.x, inner.y + 26, &text::fit(Font::Title, hello, inner.w), th::white());
                 let name = settings::get().name;
                 if !name.is_empty() {
+                    // The owner's name as written ("Prova" is not a word to translate).
+                    let _raw = justlang::Raw::begin();
                     text::draw(c, Font::Text20, inner.x + 1, inner.bottom() - 26, &text::fit(Font::Text20, &name, inner.w), th::t2());
                 }
             }

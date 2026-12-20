@@ -998,7 +998,7 @@ impl Desktop {
     /// next to the gear.
     fn head_parts(&self, s: BarState, w: i32) -> Vec<(Part, Rect)> {
         let name = self.account_name();
-        let tw = text::width(Font::Strong16, &name).max(text::width(Font::Small, "Account di questo computer"));
+        let tw = justlang::raw(|| text::width(Font::Strong16, &name)).max(text::width(Font::Small, "Account di questo computer"));
         let mut v = alloc::vec![(Part::Account, Rect::new(0, 0, 6 + 44 + 12 + tw + 20, 56)), (Part::Gear, Rect::new(w - 56, 0, 56, 56))];
         if matches!(s, BarState::Control | BarState::Notes) {
             let g = Self::tabs_rect(w);
@@ -3755,7 +3755,7 @@ impl Desktop {
         layer.fill_circle(av.right() - 5, av.bottom() - 5, 8, 0xFF16_161A);
         layer.fill_circle(av.right() - 5, av.bottom() - 5, 6, GREEN);
         let tx = av.right() + 12;
-        text::draw(&mut layer, Font::Strong16, tx, 9, &name, th::white());
+        justlang::raw(|| text::draw(&mut layer, Font::Strong16, tx, 9, &name, th::white()));
         text::draw(&mut layer, Font::Small, tx, 31, "Account di questo computer", th::t2());
         let hot = |p: Part| self.sh.hover == Some(p);
         if hot(Part::Gear) {
@@ -3982,10 +3982,12 @@ impl Desktop {
         let w = jbar::LOCK_W as i32;
         Self::avatar(c, Rect::new(o.0 + 10, o.1 + 10, 44, 44), &name, Font::Strong18);
         icons::draw(c, "lock", 18, o.0 + 68, o.1 + 23, th::white());
-        let hint = if settings::has_password() { "premi un tasto per sbloccare" } else { "premi un tasto per entrare" };
+        let hint = justlang::tr(if settings::has_password() { "premi un tasto per sbloccare" } else { "premi un tasto per entrare" });
         let sep = self.draw_lock_status(c, o, w);
         let (h, _) = text::metrics(Font::Text17);
         let line = format!("{name} · {hint}");
+        // The name as written, the hint already in the language.
+        let _raw = justlang::Raw::begin();
         let shown = text::fit(Font::Text17, &line, sep - 96 - 16);
         text::draw(c, Font::Text17, o.0 + 96, o.1 + (64 - h) / 2, &shown, th::white());
     }
@@ -4027,7 +4029,7 @@ impl Desktop {
         };
         let nx = o.0 + 66;
         let nw = UNLOCK_FIELD_X - 66 - 10;
-        text::draw(c, Font::Strong15, nx, o.1 + 13, &text::fit(Font::Strong15, &name, nw), th::white());
+        justlang::raw(|| text::draw(c, Font::Strong15, nx, o.1 + 13, &text::fit(Font::Strong15, &name, nw), th::white()));
         text::draw(c, Font::Label13, nx, o.1 + 34, &text::fit(Font::Label13, msg, nw), col);
         self.draw_lock_status(c, o, w);
         // The shake of a wrong PIN or password.

@@ -5302,3 +5302,6 @@ connected
 
 assente
 none
+
+Layout tedesco
+German layout

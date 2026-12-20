@@ -65,6 +65,11 @@ const SLIDE_MS: u64 = 200;
 /// 2 works, 3 local network only.
 static CHECK: AtomicU8 = AtomicU8::new(0);
 
+/// The keyboard layouts: each by its own name, and a line in the
+/// interface's language.
+const KEY_LAYOUTS: [(Layout, &str, &str); 3] =
+    [(Layout::It, "Italiano", "Layout italiano"), (Layout::Us, "English (US)", "US layout"), (Layout::De, "Deutsch", "Layout tedesco")];
+
 /// The titles and the line under them.
 const HEADS: [(&str, &str); STEPS] = [
     ("", ""),
@@ -280,8 +285,9 @@ impl Setup {
                 }
             }
             KEYS => {
-                v.push(Rect::new(cx - 236, top + 6, 228, 74));
-                v.push(Rect::new(cx + 8, top + 6, 228, 74));
+                for i in 0..KEY_LAYOUTS.len() as i32 {
+                    v.push(Rect::new(cx - 236 + i * 160, top + 6, 152, 74));
+                }
                 v.push(Rect::new(cx - 190, top + 130, 380, 54));
             }
             NET => {
@@ -501,7 +507,11 @@ impl Setup {
     /// Italian keyboard along, the others the US one (German has none yet).
     fn set_language(&mut self, lang: justlang::Lang) {
         justlang::set(lang);
-        self.set_layout(if lang == justlang::Lang::It { Layout::It } else { Layout::Us });
+        self.set_layout(match lang {
+            justlang::Lang::It => Layout::It,
+            justlang::Lang::En => Layout::Us,
+            justlang::Lang::De => Layout::De,
+        });
     }
 
     fn set_layout(&mut self, l: Layout) {
@@ -608,8 +618,14 @@ impl Setup {
                 }
             }
             KEYS => match k.key {
-                Key::Left if self.test.is_empty() || k.alt => self.set_layout(Layout::It),
-                Key::Right if self.test.is_empty() || k.alt => self.set_layout(Layout::Us),
+                Key::Left if self.test.is_empty() || k.alt => {
+                    let at = KEY_LAYOUTS.iter().position(|l| l.0 == self.layout).unwrap_or(0);
+                    self.set_layout(KEY_LAYOUTS[at.saturating_sub(1)].0);
+                }
+                Key::Right if self.test.is_empty() || k.alt => {
+                    let at = KEY_LAYOUTS.iter().position(|l| l.0 == self.layout).unwrap_or(0);
+                    self.set_layout(KEY_LAYOUTS[(at + 1).min(KEY_LAYOUTS.len() - 1)].0);
+                }
                 _ => {
                     ui::edit_text(&mut self.test, &k, 40);
                 }
@@ -692,7 +708,7 @@ impl Setup {
         let Some(i) = hit else { return };
         match self.step {
             WELCOME => self.set_language(justlang::Lang::ALL[i.min(justlang::Lang::ALL.len() - 1)]),
-            KEYS if i < 2 => self.set_layout(if i == 0 { Layout::It } else { Layout::Us }),
+            KEYS if i < KEY_LAYOUTS.len() => self.set_layout(KEY_LAYOUTS[i].0),
             NET => {
                 if Self::can_retry(&net_rows()) {
                     self.retry();
@@ -891,18 +907,14 @@ impl Setup {
                 }
             }
             KEYS => {
-                for i in 0..2 {
-                    let sel = (i == 0) == (self.layout == Layout::It);
-                    option_tile(
-                        c,
-                        parts[i],
-                        if i == 0 { "Italiano" } else { "English (US)" },
-                        if i == 0 { "Layout italiano" } else { "US layout" },
-                        sel,
-                    );
+                for (i, (layout, name, sub)) in KEY_LAYOUTS.iter().enumerate() {
+                    let sub = justlang::tr(sub);
+                    let _raw = justlang::Raw::begin();
+                    option_tile(c, parts[i], name, &sub, *layout == self.layout);
                 }
-                ui::caps(c, parts[2].x + 4, parts[2].y - 26, "Prova a scrivere qui", ui::text_faint());
-                ui::text_field(c, parts[2], &self.test, "Scrivi qualcosa", true);
+                let field = parts[KEY_LAYOUTS.len()];
+                ui::caps(c, field.x + 4, field.y - 26, "Prova a scrivere qui", ui::text_faint());
+                ui::text_field(c, field, &self.test, "Scrivi qualcosa", true);
             }
             NET => self.draw_net(c, cx, top, card, &parts, ox),
             ACCOUNT => {
@@ -996,7 +1008,7 @@ impl Setup {
                     ("Dispositivo", self.device.clone()),
                     ("Password", String::from(if self.password.is_empty() { "Nessuna" } else { "Impostata" })),
                     ("Sfondo", String::from(res::WALLPAPERS[self.wall].1)),
-                    ("Tastiera", String::from(if self.layout == Layout::It { "Italiano" } else { "English (US)" })),
+                    ("Tastiera", String::from(KEY_LAYOUTS.iter().find(|l| l.0 == self.layout).map_or("", |l| l.1))),
                     ("Rete", String::from(if net::online() { "Connesso" } else { "Nessuna rete" })),
                     ("Telefono", match self.oobe.link() {
                         oobe::Link::Paired { phone } => phone.clone(),

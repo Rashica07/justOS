@@ -854,6 +854,9 @@ di chiamate ai testi va toccata.
   `weekday_letter` e `month` per chi li vuole già nella lingua.
 - Quello che scrive chi usa il computer non si traduce: i campi di testo
   disegnano con `justlang::Raw`.
+- La tastiera tedesca (QWERTZ, con ä ö ü ß e AltGr per @ € µ) si sceglie in
+  Impostazioni › Tastiera e nella configurazione; il font ha le lettere
+  tedesche.
 - Ai programmi Linux arriva `LANG` della lingua scelta (`en_US.UTF-8`,
   `it_IT.UTF-8`, `de_DE.UTF-8`, compilati nell'immagine).
 - `tools/lang/check.py en` conta i testi dei sorgenti che il catalogo non

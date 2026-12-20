@@ -175,3 +175,5 @@ justOS-aperta
 justOS-h2e
 sbagliata!
 Italiano
+Deutsch
+English (US)

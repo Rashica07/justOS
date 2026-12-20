@@ -213,7 +213,7 @@ fn load() -> Settings {
         let v = v.trim();
         match k.trim() {
             "name" => s.name = String::from(v),
-            "layout" => s.layout = if v == "us" { Layout::Us } else { Layout::It },
+            "layout" => s.layout = Layout::from_name(v).unwrap_or(Layout::It),
             "wallpaper" => s.wallpaper = String::from(v),
             "setup" => s.setup_done = v == "done",
             "resolution" => {
@@ -290,7 +290,7 @@ pub fn update(f: impl FnOnce(&mut Settings)) {
         "name={}\nlanguage={}\nlayout={}\nwallpaper={}\nsetup={}\nvolume={}\nstartup-sound={}\nlock-after={}\n",
         clean(&s.name),
         s.language.code(),
-        if s.layout == Layout::Us { "us" } else { "it" },
+        s.layout.name(),
         clean(&s.wallpaper),
         if s.setup_done { "done" } else { "no" },
         s.volume,

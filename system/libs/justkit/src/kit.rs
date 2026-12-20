@@ -785,6 +785,8 @@ impl<'a> Kit<'a> {
         c.set_clip(inner.intersect(&old));
         if f.kind == FieldKind::Code {
             let (s, color) = if shown.is_empty() { (f.placeholder, fg(40)) } else { (shown, ink) };
+            // What was typed is drawn as it is, untranslated.
+            let _raw = (!shown.is_empty()).then(justlang::Raw::begin);
             let w = text::spaced_width(self.fonts, font, s, 7);
             let x = inner.x + (inner.w - w) / 2;
             text::draw_spaced(self.fonts, c, font, x, top, s, 7, color);
@@ -793,10 +795,11 @@ impl<'a> Kit<'a> {
                 c.fill(Rect::new(cx, top + 4, 2, line - 8), text());
             }
         } else if lines > 1 {
-            let wrapped = if shown.is_empty() { Vec::new() } else { self.wrap(font, shown, inner.w) };
+            let wrapped = if shown.is_empty() { Vec::new() } else { justlang::raw(|| self.wrap(font, shown, inner.w)) };
             if wrapped.is_empty() {
                 self.text(c, font, inner.x, top, f.placeholder, fg(40));
             }
+            let _raw = justlang::Raw::begin();
             // The last lines when there are more than fit.
             let skip = wrapped.len().saturating_sub(lines as usize);
             let mut y = top;
@@ -812,13 +815,13 @@ impl<'a> Kit<'a> {
                 c.fill(Rect::new(cx, cy + 2, 1, line - 4), text());
             }
         } else {
-            let w = self.width(font, shown);
+            let w = justlang::raw(|| self.width(font, shown));
             // The end of a long text stays in sight while typing.
             let x = if w > inner.w - 2 { inner.right() - 2 - w } else { inner.x };
             if shown.is_empty() {
                 self.text(c, font, inner.x, top, f.placeholder, fg(40));
             } else {
-                self.text(c, font, x, top, shown, ink);
+                justlang::raw(|| self.text(c, font, x, top, shown, ink));
             }
             if f.focused && f.caret {
                 c.fill(Rect::new(x + w + 1, top + 2, 1, line - 4), text());
