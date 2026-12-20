@@ -20,6 +20,8 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use core::ops::Range;
 
+pub mod mtk;
+
 pub const OP_READ_VERSION: u16 = 0xFC05;
 pub const OP_RESET: u16 = 0xFC01;
 pub const OP_SECURE_SEND: u16 = 0xFC09;

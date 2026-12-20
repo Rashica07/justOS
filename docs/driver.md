@@ -516,6 +516,18 @@ Poi le impostazioni del file `.ddc` (0xFC8B). La logica dei file è in
 `make test-bt` prova anche un AX210 emulato (`scripts/test-bt-intel.sh`):
 l'emulatore confronta ogni header e il buffer dei comandi con il file.
 
+I chip **MediaTek** (MT7921, MT7922, MT7920, MT7902, MT7925: la metà
+Bluetooth delle schede Wi-Fi MediaTek) partono senza firmware. `btusb`
+legge l'id del chip con la richiesta vendor 0x63, sceglie
+`mediatek/BT_RAM_CODE_….bin` e manda ogni sezione del file con i comandi
+WMT (0xFC6F), come fa `btmtk` su Linux: prima i 52 byte della mappa della
+sezione, poi i dati in pezzi da 250 byte. Le risposte WMT (evento 0xE4)
+arrivano solo sull'endpoint di controllo: `btusb` le chiede finché
+arrivano. Poi accende il Bluetooth (WMT function control). La logica del
+file è in `system/drivers/btusb/src/mtk.rs`; `make test-bt` prova anche un
+MT7922 emulato (`scripts/test-bt-mtk.sh`), che confronta ogni sezione con
+il file.
+
 Lo stack del kernel tiene un controller alla volta e offre:
 
 - la ricerca: BR/EDR (inquiry con i risultati estesi, i nomi) e LE (scansione
@@ -657,7 +669,7 @@ della scheda non funzionano.
 | `usbhid` | tastiere, mouse e tavolette USB | provato |
 | `usbstorage` | chiavette e dischi USB (bulk-only, SCSI) | provato, anche come disco di sistema |
 | `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni, ricomposizione: `cargo test -p justdk`); QEMU non ha webcam USB, sull'hardware vero non verificato |
-| `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU e Intel 8260–AX211/BE200 con il firmware | provato su un RTL8852BU e un Intel AX210 emulati (`make test-bt`); sui chip veri non verificato |
+| `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU Intel 8260–AX211/BE200 e MediaTek MT7921/MT7922/MT7902/MT7925 con il firmware | provato su un RTL8852BU, un Intel AX210 e un MediaTek MT7922 emulati (`make test-bt`); sui chip veri non verificato |
 | `e1000` | Intel 82540/82545/82574 | provato |
 | `e1000` | Intel 8254x, 8257x, 82583 | stessa interfaccia, non provato su hardware |
 | `e1000` | Intel 82577/82578/82579, I217, I218, I219 | non verificato su hardware |

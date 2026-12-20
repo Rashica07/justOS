@@ -19,6 +19,11 @@
 //! `sys:/system/firmware/intel`, as Linux's btintel loads it (see
 //! `intel.rs`). While the bootloader runs, it sends events on the bulk
 //! endpoint too, and takes the firmware (secure send) on the bulk endpoint.
+//!
+//! MediaTek controllers (MT7921, MT7922, MT7902, MT7925) get theirs from
+//! `sys:/system/firmware/mediatek` with WMT commands (0xFC6F), whose
+//! answers come on the control endpoint, as Linux's btmtk loads it (see
+//! `mtk.rs`).
 
 #![no_std]
 #![no_main]
@@ -37,6 +42,7 @@ use justdrv::{DeviceInfo, Event, HciDesc, IrqLock, Mutex, Status, E_GONE, E_INVA
 use justdrv::{HCI_ACL, HCI_COMMAND, HCI_EVENT};
 
 mod intel_dev;
+mod mtk_dev;
 
 justdrv::driver! {
     name: "btusb",
@@ -55,6 +61,11 @@ const EV_COMMAND_COMPLETE: u8 = 0x0E;
 const EV_COMMAND_STATUS: u8 = 0x0F;
 const MANUFACTURER_REALTEK: u16 = 0x005D;
 const VENDOR_INTEL: u16 = 0x8087;
+/// MediaTek's own vendor id and those of the module makers that sell its
+/// combo cards (Foxconn, AzureWave, Lite-On, ...). A chip of another make
+/// under these ids does not answer MediaTek's register request: nothing
+/// happens.
+const VENDORS_MEDIATEK: &[u16] = &[0x0E8D, 0x0489, 0x13D3, 0x04CA, 0x35F5];
 /// Bytes of patch per download command.
 const RTL_FRAG_LEN: usize = 252;
 
@@ -479,6 +490,11 @@ impl Bt {
         if vendor == VENDOR_INTEL {
             // Before any other command: the bootloader knows few.
             name = format!("Intel {}", self.intel_setup());
+        } else if VENDORS_MEDIATEK.contains(&vendor) {
+            let chip = self.mtk_setup();
+            if !chip.is_empty() {
+                name = format!("MediaTek {chip}");
+            }
         }
         if self.command(OP_RESET, &[]).is_err() {
             justdrv::warn!("controller does not answer HCI_Reset");

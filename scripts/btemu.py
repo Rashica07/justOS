@@ -45,10 +45,17 @@ everything after the ECDSA header), reports the result with vendor event
 0x06, boots on Intel Reset (0xFC01) with the file's boot address and says
 so with vendor event 0x02. The rest is the same controller.
 
+With --mediatek FILE it is a MediaTek MT7922 (0489:e0d8): it tells its
+chip id through the vendor register request (0x63), takes the firmware
+with WMT commands (0xFC6F) and answers them with event 0xE4 only on the
+control endpoint, when the host polls it (vendor request 1), as the real
+one. It checks every section's first command and data against FILE, and
+turns Bluetooth on with the WMT function control.
+
 Everything it sees and does is printed with a "btemu:" prefix; the test
 looks for those lines.
 
-Usage: scripts/btemu.py --socket PATH --firmware DIR [--text TEXT] [--intel FILE]
+Usage: scripts/btemu.py --socket PATH --firmware DIR [--text TEXT] [--intel FILE | --mediatek FILE]
 """
 import argparse
 import hashlib
@@ -334,12 +341,17 @@ class Redir:
                 reply = b"\x01"
             elif rtype == 0x81 and req == 10:
                 reply = b"\x00"
+            elif rtype == 0xC0 and self.ctrl.mtk is not None:
+                reply = self.ctrl.mtk_control_in(req, value, index)
             if reply is None:
                 status, reply = ST_STALL, b""
             reply = reply[:length]
             self.send(CONTROL, ident, struct.pack("<BBBBHHH", ep, req, rtype, status, value, index, len(reply)) + reply)
             return
         self.send(CONTROL, ident, struct.pack("<BBBBHHH", ep, req, rtype, status, value, index, len(data)))
+        if rtype == 0x5E and req == 2 and self.ctrl.mtk is not None:
+            reg = value << 16 | index
+            log(f"MediaTek: USB register {reg:#010x} = {struct.unpack_from('<I', data)[0]:#010x}")
         if rtype == 0x20 and req == 0 and len(data) >= 3:
             self.ctrl.host_command(data)
 
@@ -845,6 +857,7 @@ class Controller:
         # Headphones
         self.hs = Headset(self)
         self.intel = None
+        self.mtk = None
 
     # Sending ----------------------------------------------------------------
 
@@ -880,6 +893,8 @@ class Controller:
 
     def command(self, op, p):
         if self.intel is not None and self.intel_command(op, p):
+            return
+        if self.mtk is not None and self.mtk_command(op, p):
             return
         if op == 0x0C03:
             log("HCI_Reset")
@@ -1024,6 +1039,64 @@ class Controller:
         else:
             log(f"unknown command {op:04x}")
             self.complete(op, b"\x01")
+
+    # MediaTek -------------------------------------------------------------------
+
+    def mtk_control_in(self, req, value, index):
+        st = self.mtk
+        if req == 0x63:
+            reg = value << 16 | index
+            return struct.pack("<I", {0x70010200: 0x7922, 0x80021004: 0, 0x70010020: 0}.get(reg, 0))
+        if req == 0x01 and value == 48:
+            return st["events"].pop(0) if st["events"] else b""
+        return None
+
+    def mtk_wmt_event(self, op, flag):
+        self.mtk["events"].append(bytes([0xE4, 5, 2, op, 1, 0, flag]))
+
+    def mtk_command(self, op, p):
+        st = self.mtk
+        if op == 0xFC6F:
+            if len(p) < 5 or p[0] != 1 or struct.unpack_from("<H", p, 2)[0] != len(p) - 4:
+                log(f"MediaTek: WMT command WRONG: {p[:8].hex()}")
+                return True
+            wop, flag, data = p[1], p[4], bytes(p[5:])
+            if wop == 0x01 and flag == 0:
+                want = st["sections"][st["next"]] if st["next"] < len(st["sections"]) else None
+                if want is None or data != b"\x00" + want[0]:
+                    log(f"MediaTek: section {st['next']} start WRONG")
+                st["data"] = b""
+                st["pieces"] = 0
+                self.mtk_wmt_event(1, 0)
+            elif wop == 0x01:
+                st["data"] += data
+                st["pieces"] += 1
+                if len(data) > 250 or (flag == 1) != (st["pieces"] == 1):
+                    log(f"MediaTek: piece {st['pieces']} flag {flag} WRONG")
+                if flag == 3:
+                    i = st["next"]
+                    want = st["sections"][i][1] if i < len(st["sections"]) else b""
+                    log(f"MediaTek: section {i}: {len(st['data'])} bytes in {st['pieces']} pieces ({'right' if st['data'] == want else 'WRONG'})")
+                    st["next"] += 1
+                    if st["next"] == len(st["sections"]):
+                        log(f"MediaTek: firmware accepted: {len(st['fw'])} bytes")
+                self.mtk_wmt_event(1, 0)
+            elif wop == 0x06:
+                ok = st["next"] == len(st["sections"])
+                log(f"MediaTek: Bluetooth on ({'after the firmware' if ok else 'WRONG: no firmware'})")
+                st["on"] = True
+                self.mtk_wmt_event(6, 0)
+            else:
+                log(f"MediaTek: WMT operation {wop:#x}")
+                self.mtk_wmt_event(wop, 0)
+        elif not st["on"]:
+            log(f"MediaTek: command {op:#06x} before the firmware: WRONG")
+            self.complete(op, b"\x01")
+        elif op == 0x1001:
+            self.complete(op, struct.pack("<BBHBHH", 0, 0x0C, 0x0001, 0x0C, 0x0046, 0x0001))
+        else:
+            return False
+        return True
 
     # Intel ---------------------------------------------------------------------
 
@@ -1454,12 +1527,17 @@ def main():
     ap.add_argument("--firmware", required=True, help="the folder with rtl8852bu_fw.bin and rtl8852bu_config.bin")
     ap.add_argument("--text", default="write sys:/home/bt.txt ciao dal bluetooth")
     ap.add_argument("--intel", help="an Intel ibt-0041-0041.sfi: be an AX210 in its bootloader")
+    ap.add_argument("--mediatek", help="a BT_RAM_CODE_MT7922_1_1_hdr.bin: be an MT7922 without firmware")
     a = ap.parse_args()
     if a.intel:
         global VID, PID, DEVICE_DESC
         VID, PID = 0x8087, 0x0032
         DEVICE_DESC = struct.pack("<BBHBBBBHHHBBBB", 18, 1, 0x0200, 0xE0, 0x01, 0x01, 64, VID, PID, 0x0000, 1, 2, 3, 1)
         STRINGS[1] = "Intel Corp."
+    if a.mediatek:
+        VID, PID = 0x0489, 0xE0D8
+        DEVICE_DESC = struct.pack("<BBHBBBBHHHBBBB", 18, 1, 0x0200, 0xE0, 0x01, 0x01, 64, VID, PID, 0x0100, 1, 2, 3, 1)
+        STRINGS[1] = "MediaTek Inc."
     fw = open(os.path.join(a.firmware, "rtl8852bu_fw.bin"), "rb").read()
     config = open(os.path.join(a.firmware, "rtl8852bu_config.bin"), "rb").read()
     expected = rtl_patch(fw, 1) + config
@@ -1485,6 +1563,16 @@ def main():
                 break
             q += 3 + n
         log(f"Intel AX210 in its bootloader, firmware {len(ifw)} bytes, boot address {ctrl.intel['boot_addr']:#x}")
+    if a.mediatek:
+        mfw = open(a.mediatek, "rb").read()
+        secs = []
+        for i in range(struct.unpack_from("<I", mfw, 44)[0]):
+            m = 96 + 64 * i
+            off, size = struct.unpack_from("<I", mfw, m + 4)[0], struct.unpack_from("<I", mfw, m + 16)[0]
+            if size:
+                secs.append((mfw[m + 12:m + 64], mfw[off:off + size]))
+        ctrl.mtk = {"fw": mfw, "sections": secs, "next": 0, "events": [], "on": False, "data": b"", "pieces": 0}
+        log(f"MediaTek MT7922 without firmware, file {len(mfw)} bytes, {len(secs)} sections to load")
     try:
         Redir(conn, ctrl).run()
     except (EOFError, ConnectionResetError, BrokenPipeError):
