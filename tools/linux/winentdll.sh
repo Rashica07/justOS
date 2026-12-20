@@ -5,6 +5,11 @@
 #  - ntdll-privatepath.patch: programs find the assemblies their
 #    <exe>.config puts in a folder of their own (AutoCAD's installer,
 #    Setup.exe.config: privatePath="ODIS");
+#  - coremessaging-dispatcherqueue.patch (coremessaging.dll): the
+#    Windows.System.DispatcherQueue classes and a real
+#    CreateDispatcherQueueController (a queue per thread on a message-only
+#    window, with timers); Word and Excel of Office 2019 / 365 stopped on
+#    their first start without them;
 #  - ntdll-chromium-nogpu.patch: programs built on Chromium (Electron,
 #    CEF, and the browsers: Chromium, Chrome, Edge) draw in software
 #    inside the process that owns their window:
@@ -194,7 +199,7 @@ SUM=c5e0b3f5f7efafb30e9cd4d9c624b85c583171d33549d933cd3402f341ac3601
 WIN=$OUT/usr/lib/x86_64-linux-gnu/wine/x86_64-windows
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite"
+DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite"
 DLLS32="ntdll shell32 dwrite"
 PROGRAMS="cmd taskkill winemenubuilder services"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows
