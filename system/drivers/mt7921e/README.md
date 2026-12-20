@@ -87,6 +87,22 @@ scheda vera. Se tutto va bene l'ultima è `stage 9: Wi-Fi radio N
 registered`; se un passo non riesce, la riga `stage N failed` dice cosa
 aspettava e il valore del registro. Ogni attesa ha un limite di tempo.
 
+## Chiavette USB (MT7921U, MT7925U)
+
+Lo stesso driver gestisce le chiavette USB `0e8d:7961`, `3574:6211`,
+`0846:9060`, `0846:9065`, `35bc:0107` (MT7921U) e `0e8d:7925`,
+`0846:9050`, `0846:9072` (MT7925U), con lo stesso firmware delle schede.
+Al posto della BAR i registri si leggono e scrivono con richieste vendor
+(`0x63`/`0x66`, e `0x01`/`0x02` per quelli del blocco USB); al posto degli
+anelli DMA ci sono gli endpoint bulk: due IN (dati ed eventi, risposte) e
+sei OUT (comandi, BE, BK, VI, VO, HCCA). Ogni messaggio ha un'intestazione
+di 4 byte con la lunghezza e 4 byte a zero in coda; i frame partono con un
+descrittore di 64 byte. Non c'è interrupt: il worker legge gli endpoint
+ogni 10 ms. All'avvio il driver accende la chiavetta (richiesta `0x04`),
+reimposta il sottosistema Wi-Fi se il firmware gira già, configura il DMA
+USB e carica il firmware con il bit `FW_DL_EN` acceso. Codice da
+`mt792x_usb.c`, `mt7921/usb.c`, `mt7925/usb.c` e `usb.c` di mt76.
+
 ## Licenze
 
 - **Codice.** Registri, strutture e sequenze vengono dal driver mt76 di

@@ -1396,6 +1396,196 @@ pub fn rx_frame(d: &[u8]) -> Option<Frame<'_>> {
     Some(Frame { data: &d[o..], channel: ((rxd3 >> 8) & 0xff) as u8, rssi })
 }
 
+// ---------------------------------------------------------------------
+// USB dongles (MT7921U, MT7925U)
+
+/// What changes on the USB dongles (Linux mt792x_usb.c, mt7921/usb.c,
+/// mt7925/usb.c, usb.c): registers through vendor requests, the WFDMA
+/// set up for the USB DMA engine, messages and frames as bulk transfers
+/// with a 4-byte header, frames with their transmit descriptor in front.
+pub mod usb {
+    use alloc::vec::Vec;
+
+    /// Vendor requests.
+    pub const VEND_DEV_MODE: u8 = 0x01;
+    pub const VEND_WRITE: u8 = 0x02;
+    pub const VEND_POWER_ON: u8 = 0x04;
+    pub const VEND_READ_EXT: u8 = 0x63;
+    pub const VEND_WRITE_EXT: u8 = 0x66;
+    /// The low bits of the request type: the chip's registers, or the
+    /// USB block's own ("UHW").
+    pub const TYPE_CHIP: u8 = 0x1f;
+    pub const TYPE_UHW: u8 = 0x1e;
+
+    pub const UDMA_TX_QSEL: u32 = 0x74000008;
+    pub const FW_DL_EN: u32 = 1 << 3;
+    pub const UDMA_WLCFG_1: u32 = 0x7400000c;
+    pub const UDMA_WLCFG_0: u32 = 0x74000018;
+    pub const WL_RX_AGG_TO: u32 = 0xff;
+    pub const WL_RX_AGG_LMT: u32 = 0xff << 8;
+    pub const WL_RX_AGG_PKT_LMT: u32 = 0xff;
+    pub const WL_TX_TMOUT_LMT: u32 = 0xfffff << 8;
+    pub const WL_TX_TMOUT_FUNC_EN: u32 = 1 << 16;
+    pub const WL_RX_MPSZ_PAD0: u32 = 1 << 18;
+    pub const WL_RX_FLUSH: u32 = 1 << 19;
+    pub const TICK_1US_EN: u32 = 1 << 20;
+    pub const WL_RX_EN: u32 = 1 << 22;
+    pub const WL_TX_EN: u32 = 1 << 23;
+    pub const WL_RX_BUSY: u32 = 1 << 30;
+    pub const WL_TX_BUSY: u32 = 1 << 31;
+    pub const UDMA_CONN_INFRA_STATUS: u32 = 0x74000a20;
+    pub const CONN_WFSYS_INIT_DONE: u32 = 1 << 22;
+    pub const UDMA_CONN_INFRA_STATUS_SEL: u32 = 0x74000a24;
+    pub const EPCTL_RST_OPT: u32 = 0x74011890;
+    /// Endpoint reset options: bulk OUT 4-9, bulk IN 4-5, interrupt IN 6.
+    pub const EPCTL_RST_BITS: u32 = (0x3f << 4) | (7 << 20);
+    pub const UWFDMA0_GLO_CFG: u32 = 0x7c024208;
+    pub const fn uwfdma0_tx_ring_ext_ctrl(n: u32) -> u32 {
+        0x7c024600 + (n << 2)
+    }
+    pub const DMASHDL_PAGE: u32 = 0x7c02600c;
+    pub const DMASHDL_REFILL: u32 = 0x7c026010;
+    pub const DMASHDL_PKT_MAX_SIZE: u32 = 0x7c02601c;
+    pub const fn dmashdl_group_quota(n: u32) -> u32 {
+        0x7c026020 + (n << 2)
+    }
+    pub const fn dmashdl_q_map(n: u32) -> u32 {
+        0x7c026060 + (n << 2)
+    }
+    pub const fn dmashdl_sched_set(n: u32) -> u32 {
+        0x7c026070 + (n << 2)
+    }
+    pub const WFDMA_HOST_CONFIG: u32 = 0x7c027030;
+    pub const USB_RXEVT_EP4_EN: u32 = 1 << 6;
+    /// Wi-Fi subsystem reset (through the USB block's registers) and how
+    /// its end shows.
+    pub const CBTOP_RGU_WF_SUBSYS_RST: u32 = 0x70002600;
+    pub const CBTOP_RGU_WF_SUBSYS_RST_7925: u32 = 0x70028600;
+    pub const WFSYS_INIT_DONE_7925: u32 = 0x184c1604;
+    pub const WFSYS_INIT_DONE_VALUE_7925: u32 = 0x1d1e;
+    pub const TX_TIMEOUT_LIMIT: u32 = 50000;
+
+    // GLO_CFG bits that differ from the PCIe set up.
+    pub const FW_DWLD_BYPASS_DMASHDL: u32 = 1 << 9;
+
+    /// Bulk OUT endpoints, in descriptor order: commands, then the access
+    /// categories (BE first), then HCCA.
+    pub const EP_OUT_CMD: usize = 0;
+    pub const EP_OUT_BE: usize = 1;
+
+    /// The header and the tail a USB transfer carries.
+    pub const HDR: usize = 4;
+    pub const TAIL: usize = 4;
+    /// The transmit descriptor of a frame sent over USB: 32 bytes, then 32
+    /// bytes the hardware ignores (no TX pointer: the frame follows).
+    pub const TXD: usize = 64;
+    /// The firmware download chunks: 4096 bytes less the room Linux keeps
+    /// for the header and the command descriptor.
+    pub const FW_CHUNK: usize = 4096 - HDR - 64;
+
+    /// The USB dongles: vendor, product, MT7925 or not.
+    pub static IDS: [(u16, u16, bool); 8] = [
+        (0x0e8d, 0x7961, false),
+        (0x3574, 0x6211, false), // Comfast CF-952AX
+        (0x0846, 0x9060, false), // Netgear A8000, AXE3000
+        (0x0846, 0x9065, false), // Netgear A7500
+        (0x35bc, 0x0107, false), // TP-Link TXE50UH
+        (0x0e8d, 0x7925, true),
+        (0x0846, 0x9050, true), // Netgear A8500
+        (0x0846, 0x9072, true), // Netgear A9000
+    ];
+
+    /// Whether a USB id is one of ours, and whether it is an MT7925.
+    pub fn from_usb(vendor: u16, product: u16) -> Option<bool> {
+        IDS.iter().find(|i| i.0 == vendor && i.1 == product).map(|i| i.2)
+    }
+
+    /// A bulk transfer: the header (the length of what follows, type 0),
+    /// the packet, zeros up to a multiple of 4, then the 4-byte tail.
+    pub fn frame(packet: &[u8]) -> Vec<u8> {
+        let len = packet.len();
+        let total = HDR + len;
+        let padded = total.div_ceil(4) * 4 + TAIL;
+        let mut v = Vec::with_capacity(padded);
+        v.extend_from_slice(&((len as u32) & 0xffff).to_le_bytes());
+        v.extend_from_slice(packet);
+        v.resize(padded, 0);
+        v
+    }
+
+    /// A frame's transmit descriptor for USB from the PCIe one (`pcie`,
+    /// TXWI_LEN bytes): the length counts the 64-byte descriptor, the
+    /// format is "store and forward", and the TX pointer goes.
+    pub fn txd_from_pcie(pcie: &[u8], frame_len: usize) -> [u8; TXD] {
+        let mut d = [0u8; TXD];
+        d[..32].copy_from_slice(&pcie[..32]);
+        let w0 = u32::from_le_bytes([d[0], d[1], d[2], d[3]]);
+        let w0 = (w0 & !(0xffff | (3 << 23))) | ((frame_len + TXD) as u32 & 0xffff) | (1 << 23);
+        d[..4].copy_from_slice(&w0.to_le_bytes());
+        d
+    }
+
+    /// The length a received transfer gives in its first word, if it fits
+    /// in what came.
+    pub fn rx_len(d: &[u8]) -> usize {
+        if d.len() < 4 {
+            return 0;
+        }
+        let n = u16::from_le_bytes([d[0], d[1]]) as usize;
+        if n == 0 || n > d.len() { d.len() } else { n }
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        #[test]
+        fn ids() {
+            assert_eq!(from_usb(0x0e8d, 0x7961), Some(false));
+            assert_eq!(from_usb(0x0846, 0x9072), Some(true));
+            assert_eq!(from_usb(0x0e8d, 0x1234), None);
+        }
+
+        #[test]
+        fn frames() {
+            let f = frame(&[1, 2, 3, 4, 5]);
+            // 4 + 5 = 9, up to 12, then the tail.
+            assert_eq!(f.len(), 16);
+            assert_eq!(&f[..4], &[5, 0, 0, 0]);
+            assert_eq!(&f[4..9], &[1, 2, 3, 4, 5]);
+            assert!(f[9..].iter().all(|&b| b == 0));
+            assert_eq!(frame(&[0; 8]).len(), 16);
+        }
+
+        #[test]
+        fn txd() {
+            let mut p = [0u8; 64];
+            let w0: u32 = (100 + 32) | (1 << 25);
+            p[..4].copy_from_slice(&w0.to_le_bytes());
+            p[4] = 7;
+            p[40] = 0xaa;
+            let d = txd_from_pcie(&p, 100);
+            let w = u32::from_le_bytes([d[0], d[1], d[2], d[3]]);
+            assert_eq!(w & 0xffff, 164);
+            assert_eq!((w >> 23) & 3, 1);
+            assert_eq!(w >> 25, 1);
+            assert_eq!(d[4], 7);
+            assert!(d[32..].iter().all(|&b| b == 0));
+        }
+
+        #[test]
+        fn rx_lengths() {
+            let mut b = [0u8; 16];
+            b[0] = 12;
+            assert_eq!(rx_len(&b), 12);
+            b[0] = 0;
+            assert_eq!(rx_len(&b), 16);
+            b[0] = 40;
+            assert_eq!(rx_len(&b), 16);
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

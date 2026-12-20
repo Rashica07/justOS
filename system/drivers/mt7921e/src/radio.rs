@@ -7,7 +7,8 @@
 //! (authentication), marked associated on the link, removed when the link
 //! goes. A worker thread, woken by the interrupt or every 10 ms, hands the
 //! received frames to the kernel ([`justdrv::wifi_receive`]) and takes
-//! back the sent ones.
+//! back the sent ones. On a USB dongle there is no interrupt: the worker
+//! reads the bulk IN endpoints every 10 ms.
 //!
 //! The MT7925 has no command to switch channels: the radio is asked for a
 //! channel for a while (remain on channel, renewed by the worker before it
@@ -438,11 +439,11 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, mut d: Dev, mac: [u8; 6]) -> Stat
         return E_IO;
     }
     let is_c3 = d.c3();
-    let irq = d.r.offset(crate::dev::int_ena(is_c3)).map(|ena| Irq {
-        bar: d.r.bar,
-        ena,
-        dis: if is_c3 { d.r.offset(reg::HOST_INT_DIS_7925) } else { None },
-    });
+    let usb = d.is_usb();
+    let irq = match (d.r.mmio(), d.r.offset(crate::dev::int_ena(is_c3))) {
+        (Some(bar), Some(ena)) => Some(Irq { bar, ena, dis: if is_c3 { d.r.offset(reg::HOST_INT_DIS_7925) } else { None } }),
+        _ => None,
+    };
     let mut st =
         State { d, mac, peer: None, rx_frames: 0, tx_frames: 0, tx_done: 0, rx_other: 0, rssi: -100, roc_token: 0, roc_until: 0, linked: false };
     if is_c3 {
@@ -460,13 +461,20 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, mut d: Dev, mac: [u8; 6]) -> Stat
         channel: AtomicU8::new(1),
     }));
     let ctx = r as *const Radio as *mut c_void;
-    let attached = justdrv::irq_attach_any(dev, c_irq, ctx);
+    let attached = !usb && justdrv::irq_attach_any(dev, c_irq, ctx);
     r.state.lock().d.irq_enable();
     if justdrv::spawn("mt7921e", c_worker, ctx) < 0 {
         justdrv::warn!("stage 8 failed: no worker thread");
         return E_IO;
     }
-    justdrv::info!("stage 8: receive worker running ({})", if attached { "interrupt and 10 ms poll" } else { "10 ms poll, no interrupt" });
+    let how = if usb {
+        "bulk IN endpoints read every 10 ms"
+    } else if attached {
+        "interrupt and 10 ms poll"
+    } else {
+        "10 ms poll, no interrupt"
+    };
+    justdrv::info!("stage 8: receive worker running ({how})");
     let desc: &'static WifiDesc = Box::leak(Box::new(WifiDesc {
         ctx,
         mac: r.mac,
