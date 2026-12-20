@@ -1318,6 +1318,28 @@ impl Shell {
                     println!("a test camera is on");
                 }
                 ["off"] => crate::dev::camera::remove(u32::MAX),
+                // Watches a camera until a picture comes (at most 15 s):
+                // its size and the colour of four points across its middle.
+                ["grab", id] => {
+                    let Ok(id) = id.parse::<u32>() else {
+                        println!("{ERR}usage: camera grab <id>{RESET}");
+                        return;
+                    };
+                    let until = crate::time::uptime_ms() + 15_000;
+                    loop {
+                        if let Some((w, h, px, _)) = crate::dev::camera::latest(id, 0) {
+                            let row = (h / 2 * w) as usize;
+                            let at = |x: u32| px[row + (x * w / 8) as usize] & 0xFF_FFFF;
+                            println!("camera {id}: {w}x{h}, #{:06x} #{:06x} #{:06x} #{:06x}", at(1), at(3), at(5), at(7));
+                            break;
+                        }
+                        if crate::time::uptime_ms() >= until {
+                            println!("{ERR}camera {id}: no picture{RESET}");
+                            break;
+                        }
+                        crate::task::sleep_ms(100);
+                    }
+                }
                 _ => {
                     for c in crate::dev::camera::list() {
                         println!("{} {}", c.id, c.name);

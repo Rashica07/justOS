@@ -478,6 +478,14 @@ larghezza, altezza, dati)` nel formato della webcam (`CAMERA_RGB32`,
 `CAMERA_YUY2`, `CAMERA_NV12`, `CAMERA_MJPEG`); la conversione in pixel la
 fa il kernel solo quando un'app chiede l'ultima immagine.
 
+QEMU non ha webcam USB: `make test-cam` (`scripts/test-cam.sh`) ne collega
+una emulata con usbredir (`scripts/uvcemu.py`, UVC 1.10, YUY2 160×120,
+endpoint isocrono a full speed). Il test la accende con `camera grab 1`
+dalla console seriale, che guarda la camera finché arriva un'immagine e ne
+stampa misura e colore di quattro punti: le quattro strisce (rosso, verde,
+blu, bianco) devono tornare giuste. L'emulatore controlla probe, commit e
+alternativa, e vede la camera spegnersi quando nessuno la guarda più.
+
 ### Bluetooth
 
 `btusb` è il driver dei controller Bluetooth USB: la classe standard
@@ -668,7 +676,7 @@ della scheda non funzionano.
 | `ohci` | controller USB 1.1 degli altri produttori (per classe PCI) | provato, anche con hub |
 | `usbhid` | tastiere, mouse e tavolette USB | provato |
 | `usbstorage` | chiavette e dischi USB (bulk-only, SCSI) | provato, anche come disco di sistema |
-| `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni, ricomposizione: `cargo test -p justdk`); QEMU non ha webcam USB, sull'hardware vero non verificato |
+| `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni, ricomposizione: `cargo test -p justdk`); provato su una webcam emulata con usbredir (`make test-cam`: probe, commit, flusso isocrono, immagine e colori); sull'hardware vero non verificato |
 | `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU Intel 8260–AX211/BE200 e MediaTek MT7921/MT7922/MT7902/MT7925 con il firmware | provato su un RTL8852BU, un Intel AX210 e un MediaTek MT7922 emulati (`make test-bt`); sui chip veri non verificato |
 | `e1000` | Intel 82540/82545/82574 | provato |
 | `e1000` | Intel 8254x, 8257x, 82583 | stessa interfaccia, non provato su hardware |
