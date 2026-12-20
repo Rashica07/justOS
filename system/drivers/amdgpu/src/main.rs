@@ -1,0 +1,636 @@
+//! The driver for AMD Radeon RX 6000 graphics (RDNA2: Navi 21, 22, 23, 24).
+//!
+//! What it does today:
+//!
+//! * keeps the screen the firmware set up (like `fbgeneric`), under the
+//!   card's real name;
+//! * reads the chip: video memory, where the GPU sees it, and the IP
+//!   discovery table that gives every block's version and register base;
+//! * starts the platform security processor (PSP) if the firmware left it
+//!   asleep, opens its command ring and hands it the trusted memory region
+//!   and the firmware of the power manager (SMU), the SDMA engine, the
+//!   command processor and the RLC, which then starts the graphics engine;
+//! * makes SDMA engine 0 run commands from a ring in video memory, and
+//!   checks it wrote what the commands said.
+//!
+//! Drawing with the GPU (the GFX ring and the amdgpu interface Mesa's radv
+//! and radeonsi use) comes next. Every step writes `amdgpu stage N` in the
+//! journal, so a run on a real computer (`log save` writes the journal to a
+//! USB stick) says how far it got. The work runs on its own thread: a GPU
+//! that does not answer never holds up the start.
+
+#![no_std]
+#![no_main]
+
+extern crate alloc;
+
+use alloc::boxed::Box;
+use alloc::format;
+use alloc::string::String;
+use alloc::vec::Vec;
+use amd_gpu::{hwid, reg, Chip};
+use core::ffi::c_void;
+use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Status, E_INVAL, E_NODEV, OK, RES_MEMORY};
+
+justdrv::driver! {
+    name: "amdgpu",
+    version: "0.1.0",
+    probe: probe,
+}
+
+// ----------------------------------------------------------------------------
+// The screen the firmware left
+
+unsafe extern "C" fn modes(ctx: *mut c_void, out: *mut DisplayMode, max: usize) -> usize {
+    // SAFETY: ctx is the leaked framebuffer description.
+    let fb = unsafe { &*(ctx as *const Framebuffer) };
+    if max == 0 {
+        return 0;
+    }
+    // SAFETY: out holds at least one mode.
+    unsafe { out.write(DisplayMode { width: fb.width, height: fb.height }) };
+    1
+}
+
+unsafe extern "C" fn set_mode(ctx: *mut c_void, mode: DisplayMode, out: *mut Framebuffer) -> Status {
+    // SAFETY: ctx is the leaked description; out is valid for the call.
+    let fb = unsafe { &*(ctx as *const Framebuffer) };
+    if (mode.width, mode.height) != (fb.width, fb.height) {
+        return E_INVAL;
+    }
+    // SAFETY: as above.
+    unsafe { *out = *fb };
+    OK
+}
+
+/// Registers the firmware's framebuffer if it is on this card; returns its
+/// offset and size in the video memory window.
+fn take_screen(dev: &DeviceInfo, name: &str) -> Option<(u64, u64)> {
+    let fb = justdrv::boot_framebuffer()?;
+    let size = fb.pitch as u64 * fb.height as u64;
+    let vram = dev.resources[0];
+    if vram.kind != RES_MEMORY || fb.phys < vram.base || fb.phys + size > vram.base + vram.size {
+        justdrv::info!("amdgpu: the screen is on another card (framebuffer at {:#x})", fb.phys);
+        return None;
+    }
+    let at = (fb.phys - vram.base, size);
+    let fb: &'static Framebuffer = Box::leak(Box::new(fb));
+    let desc: &'static DisplayDesc = Box::leak(Box::new(DisplayDesc {
+        ctx: fb as *const Framebuffer as *mut c_void,
+        modes,
+        set_mode,
+        flush: None,
+        name: justdrv::model_name(name),
+    }));
+    (justdrv::display_register(dev.id, desc) >= 0).then_some(at)
+}
+
+// ----------------------------------------------------------------------------
+// The chip
+
+struct Gpu {
+    chip: Chip,
+    vram: (u64, u64),
+    regs: (u64, u64),
+    screen: Option<(u64, u64)>,
+}
+
+fn probe(dev: &DeviceInfo) -> Status {
+    let Some(chip) = amd_gpu::chip(dev.device) else {
+        return E_NODEV;
+    };
+    // BAR 0: video memory; BAR 2: doorbells; BAR 5: registers.
+    let (vram, regs) = (dev.resources[0], dev.resources[5]);
+    if vram.kind != RES_MEMORY || vram.size < (64 << 20) || regs.kind != RES_MEMORY || regs.size < (256 << 10) {
+        justdrv::warn!("amdgpu stage 1 failed: no video memory or register BAR");
+        return E_NODEV;
+    }
+    let pci = Pci(dev.id);
+    pci.enable(false, true, true);
+    let revision = pci.read8(0x08);
+    let name = format!("AMD {} ({})", chip.cards(), chip.navi());
+    justdrv::info!(
+        "amdgpu stage 1: {:04x}:{:04x} rev {:#x}, {} {}, video memory window {} MiB, registers {} KiB",
+        dev.vendor,
+        dev.device,
+        revision,
+        chip.navi(),
+        chip.cards(),
+        vram.size >> 20,
+        regs.size >> 10
+    );
+    let screen = take_screen(dev, &name);
+    let gpu = Box::leak(Box::new(Gpu { chip, vram: (vram.base, vram.size), regs: (regs.base, regs.size), screen }));
+    justdrv::spawn("amdgpu", worker, gpu as *mut Gpu as *mut c_void);
+    OK
+}
+
+unsafe extern "C" fn worker(ctx: *mut c_void) {
+    // SAFETY: ctx is the leaked Gpu.
+    let gpu = unsafe { &*(ctx as *const Gpu) };
+    match gpu.bring_up() {
+        Ok(()) => {}
+        Err(e) => justdrv::warn!("amdgpu {e}"),
+    }
+}
+
+/// The register window, with each IP block's segment bases.
+struct Regs {
+    mmio: Mmio,
+    size: usize,
+    ips: Vec<amd_gpu::Ip>,
+}
+
+impl Regs {
+    fn rd(&self, dw: u32) -> u32 {
+        let off = dw as usize * 4;
+        if off + 4 > self.size {
+            return u32::MAX;
+        }
+        self.mmio.read32(off)
+    }
+
+    fn wr(&self, dw: u32, v: u32) {
+        let off = dw as usize * 4;
+        if off + 4 <= self.size {
+            self.mmio.write32(off, v);
+        }
+    }
+
+    fn base(&self, hw: u16, seg: usize) -> u32 {
+        amd_gpu::find_ip(&self.ips, hw)
+            .and_then(|ip| ip.bases.get(seg).copied())
+            .or_else(|| amd_gpu::default_base(hw, seg))
+            .unwrap_or(0)
+    }
+
+    fn r(&self, hw: u16, seg: usize, off: u32) -> u32 {
+        self.rd(self.base(hw, seg) + off)
+    }
+
+    fn w(&self, hw: u16, seg: usize, off: u32, v: u32) {
+        self.wr(self.base(hw, seg) + off, v)
+    }
+
+    /// Reads video memory through the MM_INDEX / MM_DATA window, which
+    /// reaches all of it, not only what BAR 0 shows.
+    fn vram_read(&self, pos: u64, out: &mut [u8]) {
+        for (i, chunk) in out.chunks_mut(4).enumerate() {
+            let p = pos + i as u64 * 4;
+            self.wr(reg::MM_INDEX, p as u32 | 0x8000_0000);
+            self.wr(reg::MM_INDEX_HI, (p >> 31) as u32);
+            let v = self.rd(reg::MM_DATA).to_le_bytes();
+            chunk.copy_from_slice(&v[..chunk.len()]);
+        }
+    }
+
+    /// Writes what the CPU put in video memory out of the HDP's write cache.
+    fn hdp_flush(&self) {
+        self.w(hwid::NBIF, 2, reg::HDP_MEM_COHERENCY_FLUSH_CNTL, 0);
+        let _ = self.r(hwid::NBIF, 2, reg::HDP_MEM_COHERENCY_FLUSH_CNTL);
+    }
+
+    /// Drops what the HDP read cache holds, so the CPU sees what the GPU wrote.
+    fn hdp_invalidate(&self) {
+        self.w(hwid::HDP, 0, reg::HDP_READ_CACHE_INVALIDATE, 1);
+        let _ = self.r(hwid::HDP, 0, reg::HDP_READ_CACHE_INVALIDATE);
+    }
+
+    fn wait(&self, hw: u16, seg: usize, off: u32, ms: u64, ok: impl Fn(u32) -> bool) -> Result<u32, u32> {
+        let mut last = 0;
+        if justdrv::wait_until(ms, || {
+            last = self.r(hw, seg, off);
+            ok(last)
+        }) {
+            Ok(last)
+        } else {
+            Err(last)
+        }
+    }
+}
+
+/// The driver's part of video memory, seen through BAR 0.
+struct Vram {
+    mmio: Mmio,
+    /// Offset of the area in video memory.
+    off: u64,
+    /// Where the GPU sees video memory offset 0.
+    mc_base: u64,
+    /// The FB offset the hubs add to reach the physical memory.
+    pa_base: u64,
+}
+
+impl Vram {
+    fn mc(&self, at: u64) -> u64 {
+        self.mc_base + self.off + at
+    }
+
+    fn pa(&self, at: u64) -> u64 {
+        self.pa_base + self.off + at
+    }
+
+    fn put(&self, at: u64, data: &[u8]) {
+        for (i, c) in data.chunks(4).enumerate() {
+            let mut w = [0u8; 4];
+            w[..c.len()].copy_from_slice(c);
+            self.mmio.write32(at as usize + i * 4, u32::from_le_bytes(w));
+        }
+    }
+
+    fn put32s(&self, at: u64, data: &[u32]) {
+        for (i, v) in data.iter().enumerate() {
+            self.mmio.write32(at as usize + i * 4, *v);
+        }
+    }
+
+    fn zero(&self, at: u64, len: u64) {
+        for i in (0..len).step_by(4) {
+            self.mmio.write32((at + i) as usize, 0);
+        }
+    }
+
+    fn get32(&self, at: u64) -> u32 {
+        self.mmio.read32(at as usize)
+    }
+}
+
+// The layout of the driver's area.
+const PRI: u64 = 0; // 1 MiB: the PSP bootloader's buffer
+const RING: u64 = 1 << 20; // the PSP's kernel-mode ring
+const FENCE: u64 = RING + 0x1000;
+const CMD: u64 = RING + 0x2000;
+const SDMA_RING: u64 = RING + 0x3000;
+const SDMA_WB: u64 = RING + 0x4000; // read pointer, write pointer, target
+const SCRATCH: u64 = RING + 0x5000; // the hubs' default page
+const TMR: u64 = 2 << 20; // 4 MiB, 1 MiB aligned
+const IMAGES: u64 = TMR + amd_gpu::TMR_SIZE as u64;
+const AREA: u64 = 16 << 20;
+
+struct Firmware {
+    sos: Vec<u8>,
+    smc: Option<Vec<u8>>,
+    sdma: Vec<u8>,
+    ce: Vec<u8>,
+    pfp: Vec<u8>,
+    me: Vec<u8>,
+    mec: Vec<u8>,
+    mec2: Option<Vec<u8>>,
+    rlc: Vec<u8>,
+}
+
+fn load_fw(chip: Chip) -> Result<Firmware, String> {
+    let get = |part: &str| justdrv::firmware(&format!("amdgpu/{}_{}.bin", chip.fw_name(), part));
+    let need = |part: &str| get(part).ok_or_else(|| format!("stage 4 failed: no firmware amdgpu/{}_{part}.bin", chip.fw_name()));
+    Ok(Firmware {
+        sos: need("sos")?,
+        smc: get("smc"),
+        sdma: need("sdma")?,
+        ce: need("ce")?,
+        pfp: need("pfp")?,
+        me: need("me")?,
+        mec: need("mec")?,
+        mec2: get("mec2"),
+        rlc: need("rlc")?,
+    })
+}
+
+impl Gpu {
+    fn bring_up(&self) -> Result<(), String> {
+        // Stage 2: the registers and video memory.
+        let mmio = Mmio::map(self.regs.0, self.regs.1 as usize).ok_or("stage 2 failed: cannot map the registers")?;
+        let mut r = Regs { mmio, size: self.regs.1 as usize, ips: Vec::new() };
+        let mem_mb = r.rd(reg::RCC_CONFIG_MEMSIZE);
+        if mem_mb == u32::MAX || mem_mb == 0 {
+            return Err(format!("stage 2 failed: memory size reads {mem_mb:#x}"));
+        }
+        justdrv::info!("amdgpu stage 2: {} MiB of video memory, {} MiB seen through BAR 0", mem_mb, self.vram.1 >> 20);
+
+        // Stage 3: the IP discovery table.
+        let mut bin = alloc::vec![0u8; amd_gpu::DISCOVERY_SIZE];
+        r.vram_read(((mem_mb as u64) << 20) - amd_gpu::DISCOVERY_OFFSET, &mut bin);
+        match amd_gpu::parse_discovery(&bin) {
+            Ok(ips) => {
+                let v = |hw| amd_gpu::find_ip(&ips, hw).map(|i| i.version).unwrap_or_default();
+                let (gc, mp0, mmhub, sdma) = (v(hwid::GC), v(hwid::MP0), v(hwid::MMHUB), v(hwid::SDMA0));
+                justdrv::info!(
+                    "amdgpu stage 3: {} IP blocks; GC {}.{}.{}, PSP (MP0) {}.{}.{}, MMHUB {}.{}.{}, SDMA {}.{}.{}",
+                    ips.len(),
+                    gc.0,
+                    gc.1,
+                    gc.2,
+                    mp0.0,
+                    mp0.1,
+                    mp0.2,
+                    mmhub.0,
+                    mmhub.1,
+                    mmhub.2,
+                    sdma.0,
+                    sdma.1,
+                    sdma.2
+                );
+                if gc.0 != 0 && (gc.0, gc.1) != (10, 3) {
+                    return Err(format!("stage 3 failed: GC {}.{} is not RDNA2", gc.0, gc.1));
+                }
+                r.ips = ips;
+            }
+            Err(e) => justdrv::warn!("amdgpu stage 3: discovery table unreadable ({e}), using the Navi 2x register bases"),
+        }
+        let (fb_start, fb_end) = amd_gpu::fb_range(
+            r.r(hwid::MMHUB, 0, reg::MMMC_VM_FB_LOCATION_BASE),
+            r.r(hwid::MMHUB, 0, reg::MMMC_VM_FB_LOCATION_TOP),
+        );
+        let fb_offset = ((r.r(hwid::MMHUB, 0, reg::MMMC_VM_FB_OFFSET) & 0xff_ffff) as u64) << 24;
+        justdrv::info!("amdgpu stage 3: the GPU sees video memory at {fb_start:#x}..{fb_end:#x}");
+
+        // Stage 4: firmware.
+        let fw = load_fw(self.chip)?;
+        let sos = amd_gpu::sos_parts(&fw.sos).ok_or("stage 4 failed: bad PSP firmware")?;
+        let files = amd_gpu::Files {
+            smc: fw.smc.as_deref(),
+            sdma: &fw.sdma,
+            ce: &fw.ce,
+            pfp: &fw.pfp,
+            me: &fw.me,
+            mec: &fw.mec,
+            mec2: fw.mec2.as_deref(),
+            rlc: &fw.rlc,
+        };
+        let plan = amd_gpu::load_plan(&files).map_err(|e| format!("stage 4 failed: {e}"))?;
+        let total: usize = plan.iter().map(|l| l.data.len().next_multiple_of(4096)).sum();
+        justdrv::info!(
+            "amdgpu stage 4: firmware for {}: PSP sOS {} KiB, {} images, {} KiB",
+            self.chip.fw_name(),
+            sos.sos.len() >> 10,
+            plan.len(),
+            total >> 10
+        );
+
+        // The driver's area: above the screen, 1 MiB aligned.
+        let start = self.screen.map(|(o, s)| (o + s).max(32 << 20)).unwrap_or(32 << 20).next_multiple_of(1 << 20);
+        if start + AREA > self.vram.1 || IMAGES + total as u64 > AREA {
+            return Err(format!("stage 4 failed: no room in the BAR 0 window ({} MiB)", self.vram.1 >> 20));
+        }
+        let vm = Vram {
+            mmio: Mmio::map(self.vram.0 + start, AREA as usize).ok_or("stage 4 failed: cannot map video memory")?,
+            off: start,
+            mc_base: fb_start,
+            pa_base: fb_offset,
+        };
+        vm.zero(0, IMAGES);
+
+        // Stage 5: the hubs see video memory through the system aperture.
+        self.hubs(&r, &vm, fb_start, fb_end);
+
+        // Stage 6: the PSP's own firmware.
+        self.psp_boot(&r, &vm, &sos)?;
+
+        // Stage 7: the ring, the trusted memory region and the firmware.
+        self.psp_load(&r, &vm, &plan)?;
+
+        // Stage 8: SDMA engine 0.
+        self.sdma_test(&r, &vm)?;
+
+        justdrv::info!(
+            "amdgpu stage 9: {} ready: firmware running, SDMA engine 0 runs commands; drawing (GFX ring, radv/radeonsi) not yet",
+            self.chip.cards()
+        );
+        Ok(())
+    }
+
+    fn hubs(&self, r: &Regs, vm: &Vram, fb_start: u64, fb_end: u64) {
+        let scratch = vm.pa(SCRATCH);
+        let hubs = [
+            (
+                "GC",
+                hwid::GC,
+                [
+                    reg::GCMC_VM_SYSTEM_APERTURE_LOW_ADDR,
+                    reg::GCMC_VM_SYSTEM_APERTURE_HIGH_ADDR,
+                    reg::GCMC_VM_AGP_BASE,
+                    reg::GCMC_VM_AGP_BOT,
+                    reg::GCMC_VM_AGP_TOP,
+                    reg::GCMC_VM_SYSTEM_APERTURE_DEFAULT_ADDR_LSB,
+                    reg::GCMC_VM_SYSTEM_APERTURE_DEFAULT_ADDR_MSB,
+                    reg::GCMC_VM_MX_L1_TLB_CNTL,
+                ],
+            ),
+            (
+                "MM",
+                hwid::MMHUB,
+                [
+                    reg::MMMC_VM_SYSTEM_APERTURE_LOW_ADDR,
+                    reg::MMMC_VM_SYSTEM_APERTURE_HIGH_ADDR,
+                    reg::MMMC_VM_AGP_BASE,
+                    reg::MMMC_VM_AGP_BOT,
+                    reg::MMMC_VM_AGP_TOP,
+                    reg::MMMC_VM_SYSTEM_APERTURE_DEFAULT_ADDR_LSB,
+                    reg::MMMC_VM_SYSTEM_APERTURE_DEFAULT_ADDR_MSB,
+                    reg::MMMC_VM_MX_L1_TLB_CNTL,
+                ],
+            ),
+        ];
+        for (name, hw, [low, high, agp_base, agp_bot, agp_top, def_lo, def_hi, tlb]) in hubs {
+            let (l, h) = (r.r(hw, 0, low), r.r(hw, 0, high));
+            let t = r.r(hw, 0, tlb);
+            if amd_gpu::aperture_covers(l, h, fb_start, fb_end) && t & 1 != 0 {
+                justdrv::info!("amdgpu stage 5: {name} hub already sees video memory (TLB control {t:#x})");
+                continue;
+            }
+            // Linux's order: AGP off, the aperture, the default page, the TLB.
+            r.w(hw, 0, agp_base, 0);
+            r.w(hw, 0, agp_bot, 0xff_ffff);
+            r.w(hw, 0, agp_top, 0);
+            r.w(hw, 0, low, (fb_start >> 18) as u32);
+            r.w(hw, 0, high, (fb_end >> 18) as u32);
+            r.w(hw, 0, def_lo, (scratch >> 12) as u32);
+            r.w(hw, 0, def_hi, (scratch >> 44) as u32);
+            r.w(hw, 0, tlb, amd_gpu::l1_tlb_cntl(t));
+            justdrv::info!("amdgpu stage 5: {name} hub: system aperture set to video memory");
+        }
+        let l2 = r.r(hwid::GC, 0, reg::GCVM_L2_CNTL);
+        r.w(hwid::GC, 0, reg::GCVM_L2_CNTL, l2 | reg::L2_CACHE_ENABLE);
+    }
+
+    fn psp_boot(&self, r: &Regs, vm: &Vram, sos: &amd_gpu::Sos<'_>) -> Result<(), String> {
+        let alive = r.r(hwid::MP0, 0, reg::C2PMSG_81);
+        if alive != 0 {
+            justdrv::info!("amdgpu stage 6: the PSP's secure OS already runs ({alive:#x})");
+            return Ok(());
+        }
+        let mut steps: Vec<(&str, u32, &[u8])> = Vec::new();
+        if let Some(kdb) = sos.kdb {
+            steps.push(("key database", amd_gpu::bl::LOAD_KEY_DATABASE, kdb));
+        }
+        if let Some(spl) = sos.spl {
+            steps.push(("SPL table", amd_gpu::bl::LOAD_TOS_SPL_TABLE, spl));
+        }
+        steps.push(("system driver", amd_gpu::bl::LOAD_SYSDRV, sos.sys));
+        steps.push(("secure OS", amd_gpu::bl::LOAD_SOSDRV, sos.sos));
+        for (name, cmd, data) in steps {
+            if data.len() > 1 << 20 {
+                return Err(format!("stage 6 failed: PSP {name} too big"));
+            }
+            r.wait(hwid::MP0, 0, reg::C2PMSG_35, 1000, amd_gpu::psp_ready)
+                .map_err(|v| format!("stage 6 failed: the PSP bootloader is not ready ({v:#x})"))?;
+            vm.zero(PRI, 1 << 20);
+            vm.put(PRI, data);
+            r.hdp_flush();
+            r.w(hwid::MP0, 0, reg::C2PMSG_36, (vm.mc(PRI) >> 20) as u32);
+            r.w(hwid::MP0, 0, reg::C2PMSG_35, cmd);
+            if cmd == amd_gpu::bl::LOAD_SOSDRV {
+                justdrv::sleep_ms(20);
+                r.wait(hwid::MP0, 0, reg::C2PMSG_81, 2000, |v| v != 0)
+                    .map_err(|_| String::from("stage 6 failed: the PSP's secure OS did not start"))?;
+            } else {
+                r.wait(hwid::MP0, 0, reg::C2PMSG_35, 1000, amd_gpu::psp_ready)
+                    .map_err(|v| format!("stage 6 failed: the PSP refused the {name} ({v:#x})"))?;
+            }
+            justdrv::info!("amdgpu stage 6: PSP took the {name} ({} KiB)", data.len() >> 10);
+        }
+        Ok(())
+    }
+
+    fn psp_load(&self, r: &Regs, vm: &Vram, plan: &[amd_gpu::Load<'_>]) -> Result<(), String> {
+        r.wait(hwid::MP0, 0, reg::C2PMSG_64, 1000, amd_gpu::psp_ready)
+            .map_err(|v| format!("stage 7 failed: the PSP is not ready for a ring ({v:#x})"))?;
+        let ring = vm.mc(RING);
+        r.w(hwid::MP0, 0, reg::C2PMSG_69, ring as u32);
+        r.w(hwid::MP0, 0, reg::C2PMSG_70, (ring >> 32) as u32);
+        r.w(hwid::MP0, 0, reg::C2PMSG_71, amd_gpu::RING_BYTES);
+        r.w(hwid::MP0, 0, reg::C2PMSG_64, amd_gpu::RING_TYPE_KM << 16);
+        justdrv::sleep_ms(20);
+        r.wait(hwid::MP0, 0, reg::C2PMSG_64, 1000, amd_gpu::psp_ready)
+            .map_err(|v| format!("stage 7 failed: the PSP did not take the ring ({v:#x})"))?;
+        justdrv::info!("amdgpu stage 7: PSP ring at {ring:#x}");
+
+        let mut psp = Psp { r, vm, fence: 0 };
+        psp.submit("SETUP_TMR", &amd_gpu::cmd_setup_tmr(vm.mc(TMR), amd_gpu::TMR_SIZE, vm.pa(TMR)))?;
+        let mut at = IMAGES;
+        for l in plan {
+            vm.put(at, l.data);
+            r.hdp_flush();
+            psp.submit(l.name, &amd_gpu::cmd_load_ip_fw(vm.mc(at), l.data.len() as u32, l.fw_type))?;
+            at += (l.data.len() as u64).next_multiple_of(4096);
+            if l.fw_type == amd_gpu::fw::RLC_G {
+                psp.submit("AUTOLOAD_RLC", &amd_gpu::psp_cmd(amd_gpu::CMD_AUTOLOAD_RLC, &[]))?;
+            }
+        }
+        justdrv::info!("amdgpu stage 7: PSP loaded {} firmware images", plan.len());
+        let boot = |r: &Regs| r.r(hwid::GC, 1, 0x4e8d) & 0x8000_0000 != 0 && r.r(hwid::GC, 0, reg::CP_STAT) == 0;
+        if justdrv::wait_until(1000, || boot(r)) {
+            justdrv::info!("amdgpu stage 7: the RLC finished starting the graphics engine");
+        } else {
+            justdrv::warn!(
+                "amdgpu stage 7: RLC boot not confirmed (status {:#x}, CP_STAT {:#x})",
+                r.r(hwid::GC, 1, 0x4e8d),
+                r.r(hwid::GC, 0, reg::CP_STAT)
+            );
+        }
+        Ok(())
+    }
+
+    fn sdma_test(&self, r: &Regs, vm: &Vram) -> Result<(), String> {
+        let g = |off| r.r(hwid::GC, 0, off);
+        let s = |off, v| r.w(hwid::GC, 0, off, v);
+        // Stop and reset the engine, as Linux does before starting it.
+        s(reg::SDMA0_GFX_RB_CNTL, g(reg::SDMA0_GFX_RB_CNTL) & !reg::RB_ENABLE);
+        s(reg::SDMA0_GFX_IB_CNTL, g(reg::SDMA0_GFX_IB_CNTL) & !reg::IB_ENABLE);
+        s(reg::SDMA0_F32_CNTL, g(reg::SDMA0_F32_CNTL) | reg::SDMA_F32_HALT);
+        let rst = g(reg::GRBM_SOFT_RESET);
+        s(reg::GRBM_SOFT_RESET, rst | reg::SOFT_RESET_SDMA0);
+        let _ = g(reg::GRBM_SOFT_RESET);
+        justdrv::sleep_ms(1);
+        s(reg::GRBM_SOFT_RESET, rst & !reg::SOFT_RESET_SDMA0);
+        justdrv::sleep_ms(1);
+
+        let (ring, wb) = (vm.mc(SDMA_RING), vm.mc(SDMA_WB));
+        vm.zero(SDMA_RING, 0x2000);
+        s(reg::SDMA0_SEM_WAIT_FAIL_TIMER_CNTL, 0);
+        let mut rb = amd_gpu::sdma_rb_cntl(g(reg::SDMA0_GFX_RB_CNTL), 0x1000);
+        s(reg::SDMA0_GFX_RB_CNTL, rb);
+        for off in [reg::SDMA0_GFX_RB_RPTR, reg::SDMA0_GFX_RB_RPTR_HI, reg::SDMA0_GFX_RB_WPTR, reg::SDMA0_GFX_RB_WPTR_HI] {
+            s(off, 0);
+        }
+        s(reg::SDMA0_GFX_RB_WPTR_POLL_ADDR_LO, (wb + 8) as u32);
+        s(reg::SDMA0_GFX_RB_WPTR_POLL_ADDR_HI, ((wb + 8) >> 32) as u32);
+        s(reg::SDMA0_GFX_RB_WPTR_POLL_CNTL, g(reg::SDMA0_GFX_RB_WPTR_POLL_CNTL) & !reg::F32_POLL_ENABLE);
+        s(reg::SDMA0_GFX_RB_RPTR_ADDR_HI, (wb >> 32) as u32);
+        s(reg::SDMA0_GFX_RB_RPTR_ADDR_LO, wb as u32 & !3);
+        rb |= reg::RPTR_WRITEBACK_ENABLE;
+        s(reg::SDMA0_GFX_RB_BASE, (ring >> 8) as u32);
+        s(reg::SDMA0_GFX_RB_BASE_HI, (ring >> 40) as u32);
+        s(reg::SDMA0_GFX_MINOR_PTR_UPDATE, 1);
+        s(reg::SDMA0_GFX_RB_WPTR, 0);
+        s(reg::SDMA0_GFX_RB_WPTR_HI, 0);
+        s(reg::SDMA0_GFX_DOORBELL, g(reg::SDMA0_GFX_DOORBELL) & !reg::DOORBELL_ENABLE);
+        s(reg::SDMA0_GFX_MINOR_PTR_UPDATE, 0);
+        s(reg::SDMA0_CNTL, g(reg::SDMA0_CNTL) | reg::SDMA_CNTL_UTC_L1_ENABLE | reg::SDMA_CNTL_MIDCMD_PREEMPT_ENABLE);
+        s(reg::SDMA0_UTCL1_CNTL, amd_gpu::sdma_utcl1_cntl(g(reg::SDMA0_UTCL1_CNTL)));
+        s(reg::SDMA0_F32_CNTL, g(reg::SDMA0_F32_CNTL) & !reg::SDMA_F32_HALT);
+        s(reg::SDMA0_GFX_RB_CNTL, rb | reg::RB_ENABLE);
+        s(reg::SDMA0_GFX_IB_CNTL, g(reg::SDMA0_GFX_IB_CNTL) | reg::IB_ENABLE);
+        justdrv::info!(
+            "amdgpu stage 8: SDMA0 ring at {ring:#x}, F32 {:#x}, status {:#x}",
+            g(reg::SDMA0_F32_CNTL),
+            g(reg::SDMA0_STATUS_REG)
+        );
+
+        // The test: one WRITE_LINEAR of a known value to the target dword.
+        let target = SDMA_WB + 16;
+        vm.put32s(target, &[0xcafe_dead]);
+        vm.put32s(SDMA_RING, &amd_gpu::sdma_write(vm.mc(target), 0xdead_beef));
+        r.hdp_flush();
+        // The write pointer is in bytes.
+        s(reg::SDMA0_GFX_RB_WPTR, 8 * 4);
+        s(reg::SDMA0_GFX_RB_WPTR_HI, 0);
+        let done = justdrv::wait_until(1000, || {
+            r.hdp_invalidate();
+            vm.get32(target) == 0xdead_beef
+        });
+        if !done {
+            return Err(format!(
+                "stage 8 failed: SDMA0 did not write (target {:#x}, read pointer {:#x}, status {:#x})",
+                vm.get32(target),
+                g(reg::SDMA0_GFX_RB_RPTR),
+                g(reg::SDMA0_STATUS_REG)
+            ));
+        }
+        justdrv::info!("amdgpu stage 8: SDMA0 wrote 0xdeadbeef to video memory (read pointer {:#x})", g(reg::SDMA0_GFX_RB_RPTR));
+        Ok(())
+    }
+}
+
+/// Commands on the PSP's kernel-mode ring.
+struct Psp<'a> {
+    r: &'a Regs,
+    vm: &'a Vram,
+    fence: u32,
+}
+
+impl Psp<'_> {
+    fn submit(&mut self, name: &str, cmd: &[u32]) -> Result<(), String> {
+        let (r, vm) = (self.r, self.vm);
+        self.fence += 1;
+        vm.zero(CMD, 0x1000);
+        vm.put32s(CMD, cmd);
+        let (slot, next) = amd_gpu::ring_slot(r.r(hwid::MP0, 0, reg::C2PMSG_67));
+        vm.put32s(RING + slot as u64 * 4, &amd_gpu::rb_frame(vm.mc(CMD), vm.mc(FENCE), self.fence));
+        r.hdp_flush();
+        r.w(hwid::MP0, 0, reg::C2PMSG_67, next);
+        let fence = self.fence;
+        let done = justdrv::wait_until(2000, || {
+            r.hdp_invalidate();
+            vm.get32(FENCE) == fence
+        });
+        let status = vm.get32(CMD + amd_gpu::RESP_STATUS as u64);
+        if !done {
+            return Err(format!("stage 7 failed: PSP did not answer {name} (fence {:#x})", vm.get32(FENCE)));
+        }
+        if status != 0 {
+            // Some PSP firmware leaves a non-zero status on success, so
+            // Linux only warns too.
+            justdrv::warn!("amdgpu stage 7: PSP answered {name} with status {status:#x}");
+        }
+        Ok(())
+    }
+}

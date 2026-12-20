@@ -667,6 +667,7 @@ della scheda non funzionano.
 | `virtiogpu` | virtio GPU (2D), fino a 16 monitor | provato |
 | `cirrus` | Cirrus Logic GD5446 (QEMU `-vga cirrus`), 640x480 e 800x600 | provato in QEMU |
 | `intelgpu` | grafica integrata Intel, da Skylake (Gen9) a Raptor Lake (Xe-LP); Meteor, Arrow e Lunar Lake riconosciute | tiene lo schermo del firmware col nome vero della scheda, legge il chip (GTT globale, memoria rubata, unità dai fusibili, frequenze, cosa mostra il display) fa eseguire comandi al motore di rendering (ring, contesto logico, execlists) e lo offre ai programmi come `/dev/dri/renderD129` (interfaccia i915, per iris e anv di Mesa): uno spazio di indirizzi con tabelle a 4 livelli e un contesto per ogni VM, i batch dal thread del driver, reset del motore se un batch si blocca. Ogni passo scrive `intelgpu stage N` nel registro. Non provato su hardware |
+| `amdgpu` | AMD Radeon RX 6000 (RDNA2: Navi 21, 22, 23, 24; RX 6400–6950 XT) | tiene lo schermo del firmware col nome vero della scheda, legge la memoria video e la tabella di discovery (versione e indirizzi di ogni blocco), avvia il processore di sicurezza (PSP) se dorme, apre il suo ring e gli passa la regione protetta (TMR) e i firmware di SMU, SDMA, CP e RLC (che poi avvia il motore grafico), e fa eseguire comandi al motore SDMA 0 da un ring in memoria video. Il disegno (ring GFX, interfaccia per radv e radeonsi di Mesa) non c'è ancora. Ogni passo scrive `amdgpu stage N` nel registro. Non provato su hardware |
 | `fbgeneric` | qualunque altra scheda (Intel, AMD, NVIDIA, Hyper-V, ATI di QEMU…): usa il framebuffer del firmware (GOP o VESA) | provato in QEMU (`ati-vga`) |
 
 `fbgeneric` non cambia risoluzione: tiene il modo scelto dal firmware. Il
@@ -689,13 +690,15 @@ Per una prova ripetibile su una scheda fisica, vedere [Prova del Wi-Fi su
 hardware reale](wifi-hardware-test.md).
 
 Mancano ancora i driver per: l'accelerazione e il cambio di risoluzione
-delle schede video vere (AMD e NVIDIA hanno lo schermo tramite `fbgeneric`;
-le Intel integrate hanno `intelgpu`, che passa i batch di Mesa al motore
-di rendering ma non è ancora provato su hardware), lettori di schede Realtek e Genesys su PCIe.
+delle schede video vere (NVIDIA e le AMD più vecchie delle RX 6000 hanno lo
+schermo tramite `fbgeneric`; le Intel integrate hanno `intelgpu`, che passa i
+batch di Mesa al motore di rendering ma non è ancora provato su hardware; le
+AMD RX 6000 hanno `amdgpu`, che avvia firmware e motore SDMA ma non disegna
+ancora), lettori di schede Realtek e Genesys su PCIe.
 
 ### Provare un driver sul computer vero
 
-I driver scritti senza la scheda (`iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e`, `ath10k`, `intelgpu`)
+I driver scritti senza la scheda (`iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e`, `ath10k`, `intelgpu`, `amdgpu`)
 scrivono ogni passo nel registro di sistema. Per mandarlo a chi sviluppa:
 si avvia justOS dalla chiavetta, si inserisce una seconda chiavetta (FAT32) e
 nel Terminale si scrive `log save`: il registro finisce in
@@ -703,7 +706,9 @@ nel Terminale si scrive `log save`: il registro finisce in
 driver (`intelgpu stage 8: the render engine ran the commands` vuol dire che
 la GPU esegue i comandi di justOS, `intelgpu stage 10` che la offre ai
 programmi). Per provare la GPU Intel con Mesa, prima di `log save`:
-`cd sys:/usr/bin` e `./vulkaninfo --summary` (deve dire «Intel(R) ... Graphics»).
+`cd sys:/usr/bin` e `./vulkaninfo --summary` (deve dire «Intel(R) ... Graphics»). Per le AMD RX 6000
+la riga da cercare è `amdgpu stage 8: SDMA0 wrote 0xdeadbeef`: la GPU ha
+eseguito i comandi di justOS con i firmware avviati da justOS.
 
 ### Il pacchetto
 

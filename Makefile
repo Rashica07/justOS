@@ -468,6 +468,7 @@ check:
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p ath10k --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p rtw88 --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p intelgpu --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p amdgpu --lib
 	cd tools && $(CARGO) test --release
 
 updates: live-root tools $(BUILD)/justos-$(VERSION).slot
