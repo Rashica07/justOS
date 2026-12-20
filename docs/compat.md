@@ -1270,7 +1270,9 @@ lettura (non una copia di quello scrivibile), e una mappa condivisa
 scrivibile di un memfd aperto in sola lettura risponde `EACCES`, come su
 Linux. Un thread finito non c'è più in `/proc/self/task/<tid>` (la sandbox
 lo aspetta dopo averne fermato uno). Chrome si apre, dal launcher, con la
-sandbox, e mostra i termini di servizio del primo avvio.
+sandbox, e mostra i termini di servizio del primo avvio e, accettati, il
+benvenuto. **Non ancora:** i suoi processi figli (le pagine) si fermano su
+un controllo interno, quindi la finestra del browser non arriva.
 
 #### Le dipendenze dall'archivio di Debian
 
