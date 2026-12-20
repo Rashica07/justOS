@@ -62,10 +62,13 @@ wait 600
 shot inst7
 wait 600
 shot inst8
-serial ./wine64 cmd /c dir "c:\Program Files\Autodesk\AutoCAD 2027\acad.exe"
-# Done by inst8 (about 90 minutes): it asks for a restart, which Wine does
-# not need. AutoCAD then shows its splash and loads for a long while.
-serial ./wine64 "c:\Program Files\Autodesk\AutoCAD 2027\acad.exe" &
+# The install takes 80 to 120 minutes. AutoCAD starts only once the
+# installer has written that it is done (its log says "installer exit"),
+# so that its first run does not race with the end of the install. What
+# acad.exe writes goes to /home/acad.txt.
+serial cd sys:/usr/bin
+serial ./sh -c "n=0; until grep -rqs 'installer exit' /home/.wine/drive_c/users/root/AppData/Local/Temp /home/.wine/drive_c/users/root/AppData/Local/Autodesk; do n=$((n+1)); [ $n -gt 240 ] && break; sleep 30; done; echo acad-start n=$n; sleep 60; cd /usr/lib/wine && WINEDEBUG=err+all,fixme-all ./wine64 '/home/.wine/drive_c/Program Files/Autodesk/AutoCAD 2027/acad.exe' >/home/acad.txt 2>&1; echo acad-exit=$?" &
+serial cd sys:/usr/lib/wine
 wait 300
 shot acad0
 wait 300
@@ -76,6 +79,23 @@ wait 300
 shot acad3
 wait 300
 shot acad4
+wait 300
+shot acad5
+wait 300
+shot acad6
+wait 300
+shot acad7
+wait 300
+shot acad8
+wait 300
+shot acad9
+wait 300
+shot acad10
+wait 300
+shot acad11
+serial cd sys:/usr/bin
+serial ./sh -c "ls -la '/home/.wine/drive_c/Program Files/Autodesk/AutoCAD 2027/acad.exe'; echo == acad.txt; grep -v -e ':fixme:' -e 'trace:' /home/acad.txt | tail -n 60 | cut -c1-300; for f in $(find /home/.wine/drive_c/users/root/AppData/Local/Temp -name '*nhandledException*' 2>/dev/null); do echo == $f; head -c 3000 $f; echo; done"
+serial cd sys:/usr/lib/wine
 serial ./wine64 tasklist
 # Off, so that what the installer wrote is on the disk (its logs, for the
 # workflow's collect input).
