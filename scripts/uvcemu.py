@@ -20,10 +20,14 @@ camera streams over a bulk endpoint on alternate setting 0 as a few
 cameras do: it starts once the format is committed, sends one payload per
 bulk transfer, and stops when the host clears the endpoint's halt.
 
+With --ean13 DIGITS (twelve digits; the check digit is added) the
+pictures are that EAN-13 barcode instead of the stripes, black bars on
+white, a pixel a module: something for a scanner app to read.
+
 Everything it sees and does is printed with a "uvcemu:" prefix; the test
 looks for those lines.
 
-Usage: scripts/uvcemu.py --socket PATH [--mjpeg] [--bulk]
+Usage: scripts/uvcemu.py --socket PATH [--mjpeg] [--bulk] [--ean13 DIGITS]
 """
 import argparse
 import os
@@ -58,6 +62,7 @@ BULK_PAYLOAD = 4096         # bytes a bulk transfer (dwMaxPayloadTransferSize)
 ST_CANCELLED = 1
 MJPEG = False
 BULK_MODE = False
+EAN13 = None
 
 DEVICE_DESC = struct.pack("<BBHBBBBHHHBBBB", 18, 1, 0x0200, 0xEF, 0x02, 0x01, 64, VID, PID, 0x0100, 1, 2, 0, 1)
 STRINGS = {1: "justOS", 2: "Webcam Emu"}
@@ -107,9 +112,42 @@ def string_desc(i):
 STRIPES = [(81, 90, 240), (145, 54, 34), (41, 240, 110), (235, 128, 128)]
 
 
+# EAN-13: the codes of digits in sets L and G (R is L inverted), and which
+# set each of the first six code digits takes, by the leading digit.
+EAN_L = ["0001101", "0011001", "0010011", "0111101", "0100011",
+         "0110001", "0101111", "0111011", "0110111", "0001011"]
+EAN_PARITY = ["LLLLLL", "LLGLGG", "LLGGLG", "LLGGGL", "LGLLGG",
+              "LGGLLG", "LGGGLG", "LGLGLG", "LGLGGL", "LGGLGL"]
+
+
+def ean13_modules(digits):
+    """The 95 modules (\"1\" black) of the EAN-13 code of twelve digits,
+    with the check digit added."""
+    d = [int(c) for c in digits]
+    check = (10 - sum(v * (3 if i % 2 else 1) for i, v in enumerate(d)) % 10) % 10
+    d.append(check)
+    inv = lambda s: "".join("1" if c == "0" else "0" for c in s)
+    out = "101"
+    for i, v in enumerate(d[1:7]):
+        code = EAN_L[v]
+        out += code if EAN_PARITY[d[0]][i] == "L" else inv(code)[::-1]
+    out += "01010"
+    for v in d[7:]:
+        out += inv(EAN_L[v])
+    return out + "101"
+
+
 def picture():
     if MJPEG:
         return jpeg()
+    if EAN13:
+        bars = ean13_modules(EAN13)
+        left = (W - len(bars)) // 2
+        row = bytes(16 if 0 <= x - left < len(bars) and bars[x - left] == "1" else 235 for x in range(W))
+        out = b""
+        for x in range(0, W, 2):
+            out += bytes([row[x], 128, row[x + 1], 128])
+        return out * H
     row = b""
     for x in range(0, W, 2):
         y, u, v = STRIPES[x * 4 // W]
@@ -399,9 +437,12 @@ def main():
     ap.add_argument("--socket", required=True)
     ap.add_argument("--mjpeg", action="store_true", help="Motion JPEG instead of YUY2")
     ap.add_argument("--bulk", action="store_true", help="stream over a bulk endpoint")
+    ap.add_argument("--ean13", metavar="DIGITS", help="an EAN-13 barcode (twelve digits) instead of the stripes")
     a = ap.parse_args()
-    global MJPEG, BULK_MODE
-    MJPEG, BULK_MODE = a.mjpeg, a.bulk
+    global MJPEG, BULK_MODE, EAN13
+    MJPEG, BULK_MODE, EAN13 = a.mjpeg, a.bulk, a.ean13
+    if EAN13 and (MJPEG or len(EAN13) != 12 or not EAN13.isdigit()):
+        ap.error("--ean13 takes twelve digits, and YUY2 pictures")
     if os.path.exists(a.socket):
         os.remove(a.socket)
     srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)

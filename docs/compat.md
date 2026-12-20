@@ -1067,6 +1067,15 @@ sorgenti di ATL prima di compilarli) e in `atl.sh`:
   permessi dall'installazione, tranne fotocamera e microfono: Organic
   Maps restava fermo sulla schermata iniziale. `Environment` risponde
   anche alle domande sulle cartelle esterne.
+- **Fotocamera.** `android.hardware.Camera` (la prima API di Android) usa
+  le webcam del sistema da `/dev/videoN` (V4L2): anteprima disegnata sulla
+  `SurfaceView`, immagini NV21 a `onPreviewFrame` (anche con i buffer
+  dell'app), `takePicture` in JPEG, `YuvImage.compressToJpeg`. Il codice
+  è in `tools/linux/atl/camera.patch` (Java, con un codificatore JPEG) e
+  `tools/linux/atl/atl-camera.c` (`libatl_camera.so`). Il sistema chiede
+  il permesso la prima volta che l'app apre la fotocamera. La nuova API
+  (`camera2`, usata da CameraX) non c'è ancora. `scripts/uvcemu.py
+  --ean13` fa vedere un codice a barre alla webcam emulata.
 - `atl-run --exec programma` esegue un programma qualsiasi nel contenitore
   (per le diagnosi); `busybox --install` ci mette i comandi di base.
 
