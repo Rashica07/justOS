@@ -635,6 +635,28 @@ come li vuole Windows). Il dito resta giù 40 secondi, un secondo dito si
 aggiunge per 10; il comando `pointer` della console seriale deve dare la
 posizione giusta con il tasto premuto, poi il tasto rilasciato.
 
+## Rete via USB
+
+`usbnet` porta in rete gli adattatori Ethernet USB, le docking station e i
+telefoni che condividono la connessione con il cavo. Parla le tre classi
+standard: CDC-ECM (gli adattatori più semplici), CDC-NCM (docking station,
+adattatori da 2,5 e 5 Gbit, iPhone e Android recenti: più frame in un solo
+trasferimento, i blocchi NTB16 con la loro tabella) e RNDIS (i telefoni
+Android e molti router 4G). Trova l'interfaccia dati con il descrittore
+Union, sceglie l'alternativa con i due endpoint bulk, legge il MAC (dalla
+stringa del descrittore Ethernet, o con la query RNDIS) e registra
+l'interfaccia di rete: DHCP, DNS e tutto il resto sono quelli del kernel.
+Gli adattatori con un protocollo proprietario (ASIX AX88179, Realtek
+RTL8152/8153 in modalità vendor) non sono ancora coperti: molti però
+offrono anche una configurazione ECM o NCM.
+
+`make test-usbnet` (`scripts/test-usbnet.sh`) prova le tre classi senza
+altre schede di rete: RNDIS con l'`usb-net` di QEMU sulla rete utente (DHCP
+e un file scaricato da un server HTTP su questo computer), ECM e NCM con un
+adattatore emulato via usbredir (`scripts/netemu.py`) che ha dietro una
+piccola rete sua: dà l'indirizzo con DHCP, risponde ad ARP e ai ping, e
+controlla ogni blocco NCM che riceve.
+
 ## Touchpad dei portatili (I2C)
 
 Quasi tutti i portatili da Skylake in poi hanno il touchpad (e spesso il
@@ -720,6 +742,7 @@ della scheda non funzionano.
 | `uhci` | controller USB 1.1 Intel/VIA (per classe PCI) | provato, anche con hub |
 | `ohci` | controller USB 1.1 degli altri produttori (per classe PCI) | provato, anche con hub |
 | `usbhid` | tastiere, mouse, tavolette e schermi touch USB (multitouch HID: il primo dito è il puntatore) | provato; gli schermi touch su uno emulato con usbredir (`make test-touch`) |
+| `usbnet` | rete via USB: adattatori Ethernet, docking station, telefoni (CDC-ECM, CDC-NCM, RNDIS) | provato su QEMU `usb-net` (RNDIS) e su un adattatore emulato con usbredir (ECM, NCM: `make test-usbnet`); sull'hardware vero non verificato |
 | `usbstorage` | chiavette e dischi USB (bulk-only, SCSI); espelle le chiavette Wi-Fi in modalità CD | provato, anche come disco di sistema; l'espulsione su una chiavetta emulata (`make test-modeswitch`) |
 | `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni o bulk, ricomposizione: `cargo test -p justdk`); provato su una webcam emulata con usbredir (`make test-cam`: probe, commit, flusso isocrono YUY2 e flusso bulk MJPEG, immagine e colori); sull'hardware vero non verificato |
 | `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU Intel 8260–AX211/BE200, MediaTek MT7921/MT7922/MT7902/MT7925 e Qualcomm QCA6174/QCA9377/WCN6855/WCN785x con il firmware | provato su un RTL8852BU, un Intel AX210, un MediaTek MT7922 e un Qualcomm QCA6174 emulati (`make test-bt`); sui chip veri non verificato |
