@@ -95,9 +95,55 @@ struct Gpu {
     screen: Option<(u64, u64)>,
 }
 
+/// Other AMD graphics (older GCN, Vega, RDNA1, RDNA3, RDNA4, Ryzen
+/// integrated): the generation from the discovery table, and the screen.
+fn probe_other(dev: &DeviceInfo) -> Status {
+    let regs = dev.resources[5];
+    let mut family = None;
+    if regs.kind == RES_MEMORY && regs.size >= (256 << 10) {
+        if let Some(mmio) = Mmio::map(regs.base, regs.size as usize) {
+            let r = Regs { mmio, size: regs.size as usize, ips: Vec::new() };
+            let mem_mb = r.rd(reg::RCC_CONFIG_MEMSIZE);
+            if mem_mb != 0 && mem_mb != u32::MAX && (mem_mb as u64) << 20 > amd_gpu::DISCOVERY_OFFSET {
+                let mut bin = alloc::vec![0u8; amd_gpu::DISCOVERY_SIZE];
+                r.vram_read(((mem_mb as u64) << 20) - amd_gpu::DISCOVERY_OFFSET, &mut bin);
+                if let Ok(ips) = amd_gpu::parse_discovery(&bin) {
+                    family = amd_gpu::find_ip(&ips, hwid::GC).map(|i| i.version);
+                }
+            }
+        }
+    }
+    let gen = family.and_then(|v| amd_gpu::gc_family(v.0, v.1));
+    let name = match gen {
+        Some(g) => format!("AMD Radeon {g}"),
+        None => String::from("AMD Radeon graphics"),
+    };
+    let shown = take_screen(dev, &name).is_some();
+    match family {
+        Some((a, b, c)) => justdrv::info!(
+            "amdgpu stage 1: {:04x}:{:04x}, GC {a}.{b}.{c}, {}: screen {}; only RDNA2 cards are started for now",
+            dev.vendor,
+            dev.device,
+            gen.unwrap_or("unknown generation"),
+            if shown { "kept" } else { "not on this card" }
+        ),
+        None => justdrv::info!(
+            "amdgpu stage 1: {:04x}:{:04x}, no discovery table (older than Vega, or integrated): screen {}",
+            dev.vendor,
+            dev.device,
+            if shown { "kept" } else { "not on this card" }
+        ),
+    }
+    if shown {
+        OK
+    } else {
+        E_NODEV
+    }
+}
+
 fn probe(dev: &DeviceInfo) -> Status {
     let Some(chip) = amd_gpu::chip(dev.device) else {
-        return E_NODEV;
+        return probe_other(dev);
     };
     // BAR 0: video memory; BAR 2: doorbells; BAR 5: registers.
     let (vram, regs) = (dev.resources[0], dev.resources[5]);

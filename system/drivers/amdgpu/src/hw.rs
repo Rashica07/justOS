@@ -302,6 +302,18 @@ pub fn parse_discovery(bin: &[u8]) -> Result<Vec<Ip>, &'static str> {
     Ok(ips)
 }
 
+/// The graphics generation of a GC (graphics and compute) block version.
+pub fn gc_family(major: u8, minor: u8) -> Option<&'static str> {
+    Some(match (major, minor) {
+        (9, _) => "Vega (GCN 5)",
+        (10, 1) => "RDNA1 (Radeon RX 5000)",
+        (10, 3) => "RDNA2",
+        (11, _) => "RDNA3 (Radeon RX 7000)",
+        (12, _) => "RDNA4 (Radeon RX 9000)",
+        _ => return None,
+    })
+}
+
 /// The first instance of an IP block.
 pub fn find_ip(ips: &[Ip], hw_id: u16) -> Option<&Ip> {
     ips.iter().find(|i| i.hw_id == hw_id && i.instance == 0)
@@ -642,6 +654,9 @@ mod tests {
         assert_eq!(gc.version, (10, 3, 2));
         assert_eq!(gc.bases, vec![0x1260, 0xa000]);
         assert_eq!(find_ip(&ips, hwid::MP0).unwrap().bases, vec![0x16000]);
+        assert_eq!(gc_family(10, 3), Some("RDNA2"));
+        assert_eq!(gc_family(11, 0), Some("RDNA3 (Radeon RX 7000)"));
+        assert_eq!(gc_family(8, 0), None);
         let mut bad = b.clone();
         bad[0x120] ^= 1;
         assert_eq!(parse_discovery(&bad), Err("discovery checksum mismatch"));

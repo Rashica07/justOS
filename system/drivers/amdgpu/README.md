@@ -38,6 +38,14 @@ copia su una chiavetta).
 - Le altre generazioni AMD (Polaris, Vega, RDNA1, RDNA3): per ora solo lo
   schermo del firmware tramite `fbgeneric`.
 
+## Le altre schede AMD
+
+Tutte le altre schede video AMD (GCN più vecchie, Vega, RDNA1 / RX 5000,
+RDNA3 / RX 7000, RDNA4 / RX 9000 e le grafiche integrate dei Ryzen) sono
+prese dalla regola `pci-vendor 1002 03`: il driver legge la generazione
+dalla tabella di discovery e tiene lo schermo del firmware col nome giusto,
+ma non avvia ancora il firmware.
+
 Non è ancora stato provato su hardware.
 
 ## Struttura
