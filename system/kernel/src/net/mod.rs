@@ -1051,7 +1051,6 @@ pub fn resolve(name: &str) -> Result<Ip, &'static str> {
     if dns == Ip::ANY {
         return Err("no DNS server");
     }
-    let port = 50000 + (time::uptime_ms() % 10000) as u16;
     let id = (time::uptime_ms() as u16).wrapping_mul(31);
     let mut q = Vec::new();
     q.extend_from_slice(&id.to_be_bytes());
@@ -1064,7 +1063,7 @@ pub fn resolve(name: &str) -> Result<Ip, &'static str> {
         q.extend_from_slice(label.as_bytes());
     }
     q.extend_from_slice(&[0, 0, 1, 0, 1]); // type A, class IN
-    STACK.lock().udp.insert(port, Vec::new());
+    let port = udp_bind(0)?; // a free port, never one a program has open
     let result = (|| {
         for _ in 0..3 {
             send_udp(dns, port, 53, &q)?;
