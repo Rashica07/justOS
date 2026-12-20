@@ -51,7 +51,7 @@ lo toglie; per riaverlo serve di nuovo il codice.
 |---|---|
 | File verso il computer | Dal telefono, «Invia file» o *Condividi → JustOS Connect* da qualsiasi app. Finiscono in `sys:/home/Scaricati`; se un nome c'è già diventa `nome (2).ext`. |
 | Link dal telefono | *Condividi → Invia a justOS* su una pagina web (dal browser, da YouTube...): il computer la apre nel browser. Un testo qualsiasi finisce negli appunti del computer. |
-| File verso il telefono | Nella finestra, «Invia file» sotto il telefono, oppure `connect send <file>`. Finiscono nei Download del telefono. |
+| File verso il telefono | In File, tasto destro su uno o più file → «Invia al telefono»; nella finestra, «Invia file» sotto il telefono; oppure `connect send <file>`. Finiscono nei Download del telefono. |
 | Schermo | Dal telefono, «Schermo»: la scrivania in JPEG, una nuova immagine solo dopo che il telefono ha mostrato la precedente (quindi su una rete lenta scende il ritmo, non si accumula ritardo). Un tocco sull'immagine porta lì il puntatore. |
 | Trackpad e tastiera | Un dito muove il puntatore, un tocco è un clic, due dita scorrono; la tastiera del telefono scrive sul computer, con Invio, frecce, Esc, F1–F12, volume e la vista d'insieme. |
 | Notifiche | Solo con la versione completa: con il permesso di accesso alle notifiche, quelle del telefono compaiono sulla scrivania. |

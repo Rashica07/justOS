@@ -23,6 +23,11 @@ testo negli appunti.
 - Da Linux, macOS o Windows con Python: `tools/share/justshare.py`
   (`list`, `send`, `text`, `receive`).
 
+Limiti, contro chi esagera: al massimo quattro trasferimenti in arrivo
+insieme (gli altri sono chiusi subito) e tre domande in attesa; ciò che non
+entra nel disco (con 64 MiB di margine) è rifiutato senza chiedere, con una
+notifica.
+
 Il servizio è `system/kernel/src/share/mod.rs`, la finestra e il popup
 `system/kernel/src/gui/apps/share.rs`.
 
