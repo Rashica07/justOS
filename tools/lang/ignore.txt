@@ -186,3 +186,5 @@ A2DP: streaming
 {} {}
 {} {}-{}-{} {} {}.{}.{}.wav
 {} {}-{}-{} {} {}.{}.{}.qoi
+app store shop negozio apps
+preferences preferenze control panel pannello di controllo einstellungen systemsteuerung
