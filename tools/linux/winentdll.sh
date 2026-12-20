@@ -71,6 +71,9 @@
 #    control, its WM_SIZE rewraps the text and hides the bar again, without
 #    end: past four levels the bars stay as they are, so Adobe Acrobat's
 #    start window no longer runs its thread out of stack;
+#  - ntdll-thread-stack.patch: 64-bit threads get at least 8 MiB of stack,
+#    since nested window callbacks run on it and take more room than on
+#    Windows (Adobe Acrobat's start window ran out of its 1 MiB);
 #  - ntdll-trailing-dots.patch: the dots and spaces at the end of the
 #    elements of a \\?\ path go as in DOS paths, so the folder that
 #    Discord's installer (Squirrel, under Mono) makes as "Discord Inc." is
