@@ -21,6 +21,7 @@ const PAD: i32 = 20;
 enum Hit {
     Toggle,
     Send(u32),
+    Text(u32),
     Ring(u32),
     Forget(String),
 }
@@ -72,7 +73,7 @@ impl App for Connect {
     }
 
     fn size(&self) -> (i32, i32) {
-        (540, 440)
+        (600, 440)
     }
 
     fn resizable(&self) -> bool {
@@ -127,15 +128,21 @@ impl App for Connect {
         for p in &phones {
             let card = Rect::new(x, y, w, if p.transfer.is_some() { 112 } else { 84 });
             ui::well_pane(c, card, 16);
-            text::draw(c, Font::Strong, card.x + 16, card.y + 14, &text::fit(Font::Strong, &p.name, w - 260), ui::text());
+            justlang::raw(|| text::draw(c, Font::Strong, card.x + 16, card.y + 14, &text::fit(Font::Strong, &p.name, w - 390), ui::text()));
             let mut info = p.addr.clone();
             if p.battery >= 0 {
-                info.push_str(&format!(" · batteria {}%{}", p.battery, if p.charging { " in carica" } else { "" }));
+                let b = if p.charging { format!("batteria {}% in carica", p.battery) } else { format!("batteria {}%", p.battery) };
+                info.push_str(" · ");
+                info.push_str(&justlang::tr(&b));
             }
             if p.watching {
-                info.push_str(" · guarda lo schermo");
+                info.push_str(" · ");
+                info.push_str(&justlang::tr("guarda lo schermo"));
             }
-            text::draw(c, Font::Small, card.x + 16, card.y + 38, &text::fit(Font::Small, &info, w - 260), ui::text_dim());
+            text::draw(c, Font::Small, card.x + 16, card.y + 38, &text::fit(Font::Small, &info, w - 390), ui::text_dim());
+            let clip = Rect::new(card.right() - 362, card.y + 18, 122, 32);
+            Self::small_button(c, clip, "Invia appunti", false, self.hover == Some(clip));
+            self.hits.push((clip, Hit::Text(p.sid)));
             let send = Rect::new(card.right() - 232, card.y + 18, 116, 32);
             let ring = Rect::new(card.right() - 108, card.y + 18, 92, 32);
             Self::small_button(c, send, "Invia file", true, self.hover == Some(send));
@@ -201,6 +208,12 @@ impl App for Connect {
             Hit::Send(sid) => {
                 self.send_to = Some(sid);
                 self.picker = Some(Picker::open("sys:/home", &[]));
+            }
+            Hit::Text(sid) => {
+                self.note = match crate::connect::send_text(Some(sid), &crate::gui::clipboard()) {
+                    Ok(()) => String::from("Appunti inviati al telefono"),
+                    Err(e) => String::from(e),
+                };
             }
             Hit::Ring(sid) => {
                 if let Err(e) = crate::connect::ring(Some(sid)) {

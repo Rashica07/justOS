@@ -156,6 +156,8 @@ pub struct Phone {
 enum Out {
     File(String),
     Ring,
+    /// A text for the phone's clipboard; a web address also asks to open it.
+    Text(String),
 }
 
 static PHONES: IrqLock<Vec<Phone>> = IrqLock::new(Vec::new());
@@ -235,6 +237,21 @@ pub fn send_file(sid: Option<u32>, path: &str) -> Result<(), &'static str> {
     }
     let s = target(sid)?;
     OUTBOX.lock().push((s, Out::File(path.into())));
+    Ok(())
+}
+
+/// Sends a text to a connected phone (its clipboard); a link there is
+/// offered to be opened.
+pub fn send_text(sid: Option<u32>, text: &str) -> Result<(), &'static str> {
+    let text = text.trim();
+    if text.is_empty() {
+        return Err("gli appunti sono vuoti");
+    }
+    if text.len() >= 64 * 1024 {
+        return Err("testo troppo lungo");
+    }
+    let s = target(sid)?;
+    OUTBOX.lock().push((s, Out::Text(text.into())));
     Ok(())
 }
 
@@ -710,6 +727,14 @@ impl Session {
             for o in mine {
                 match o {
                     Out::Ring => link.send(RING, &[])?,
+                    Out::Text(t) => {
+                        link.send(CLIP, t.as_bytes())?;
+                        if is_web_address(t.trim()) {
+                            link.send(OPEN, t.trim().as_bytes())?;
+                        }
+                        // Not sent again as a change of the clipboard.
+                        self.clip = t;
+                    }
                     Out::File(path) => self.begin_send(link, &path)?,
                 }
             }

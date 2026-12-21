@@ -1046,6 +1046,33 @@ songs
 Invia a {}
 Send to {}
 
+Invia appunti
+Send clipboard
+
+Appunti inviati al telefono
+Clipboard sent to the phone
+
+gli appunti sono vuoti
+the clipboard is empty
+
+testo troppo lungo
+text too long
+
+CONNESSI
+CONNECTED
+
+ABBINATI
+PAIRED
+
+batteria {}% in carica
+battery {}% charging
+
+batteria {}%
+battery {}%
+
+guarda lo schermo
+watching the screen
+
 
 # About
 

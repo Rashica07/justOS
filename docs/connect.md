@@ -57,6 +57,7 @@ lo toglie; per riaverlo serve di nuovo il codice.
 | Notifiche | Solo con la versione completa: con il permesso di accesso alle notifiche, quelle del telefono compaiono sulla scrivania. |
 | Batteria | Il livello e se è in carica, nella finestra e in `connect`. |
 | Appunti | Quello che si copia su uno si incolla sull'altro (testo). |
+| Link verso il telefono | «Invia appunti» nella finestra: manda il testo copiato; se è un indirizzo web, sul telefono arriva una notifica che lo apre con un tocco. |
 | Squillo | «Squilla» nella finestra, o `connect ring`: il telefono suona anche in silenzioso. |
 
 ## La shell

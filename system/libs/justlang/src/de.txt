@@ -1049,6 +1049,33 @@ Titel
 Invia a {}
 An {} senden
 
+Invia appunti
+Zwischenablage senden
+
+Appunti inviati al telefono
+Zwischenablage an das Telefon gesendet
+
+gli appunti sono vuoti
+die Zwischenablage ist leer
+
+testo troppo lungo
+Text zu lang
+
+CONNESSI
+VERBUNDEN
+
+ABBINATI
+GEKOPPELT
+
+batteria {}% in carica
+Akku {}% wird geladen
+
+batteria {}%
+Akku {}%
+
+guarda lo schermo
+sieht den Bildschirm
+
 
 # About
 

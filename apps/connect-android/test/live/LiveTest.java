@@ -48,6 +48,7 @@ public final class LiveTest {
                     // A file from the computer: counted, then acknowledged.
                     if (type == Protocol.FILE_BEGIN) { incoming[0] = new JSONObject(new String(p, StandardCharsets.UTF_8)).getString("name"); got[0] = 0; }
                     if (type == Protocol.FILE_DATA) got[0] += p.length;
+                    if (type == Protocol.OPEN) System.out.println("OPEN_FROM_PC " + new String(p, StandardCharsets.UTF_8));
                     if (type == Protocol.FILE_END) {
                         l.sendJson(Protocol.FILE_DONE, new JSONObject().put("name", incoming[0]).put("ok", true));
                         fromPc.add(incoming[0] + " " + got[0]);
