@@ -191,7 +191,12 @@ impl Radio {
         let b = buf.as_mut_slice();
         b[pci::TX_FRAME_AT..pci::TX_FRAME_AT + frame.len()].copy_from_slice(frame);
         let phys = buf.phys();
-        let n = desc::wd_page(b, &d, slot as u16, frame.len(), phys + pci::TX_FRAME_AT as u64);
+        let at = phys + pci::TX_FRAME_AT as u64;
+        let n = if chip.c {
+            desc::wd_page_v1(b, &d, slot as u16, frame.len(), at)
+        } else {
+            desc::wd_page(b, &d, slot as u16, frame.len(), at)
+        };
         ring.busy[slot] = true;
         ring.push(chip, n, phys);
         st.tx_frames += 1;

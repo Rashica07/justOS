@@ -643,11 +643,15 @@ fn has_wine() -> bool {
 /// them with `export WINEDEBUG=...` in the terminal), no offer to
 /// download Mono or Gecko when the system lacks one (they come with it:
 /// [`winprep::missing_addons`]), and no winedbg (its console and dialog on
-/// a crash; the desktop says it).
+/// a crash; the desktop says it). Installers go on past a file of a patch
+/// (.msp) that mspatcha cannot apply: the file stays at its earlier version
+/// and the program works, where Windows Installer would stop with 1603
+/// (WINE_MSI_KEEP_UNPATCHED, see tools/linux/winentdll.sh).
 fn wine_env() -> Vec<String> {
     let missing = winprep::missing_addons();
     let sep = if missing.is_empty() { "" } else { ";" };
     let mut env = alloc::vec![alloc::format!("WINEDLLOVERRIDES={missing}{sep}winedbg.exe=d")];
+    env.push(String::from("WINE_MSI_KEEP_UNPATCHED=1"));
     if !crate::linux::extra_env().iter().any(|v| v.starts_with("WINEDEBUG=")) {
         env.push(String::from("WINEDEBUG=-all"));
     }

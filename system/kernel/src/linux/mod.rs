@@ -25,6 +25,7 @@
 mod ashmem;
 mod binder;
 mod drm;
+pub mod i915;
 pub mod calls;
 pub mod fd;
 mod inotify;
@@ -44,6 +45,7 @@ pub(crate) mod thread;
 mod timerfd;
 mod tty;
 mod unix;
+mod v4l2;
 pub mod wayland;
 
 use crate::arch::idt::TrapFrame;
@@ -107,6 +109,7 @@ pub mod err {
     pub const ECONNRESET: i64 = 104;
     pub const EISCONN: i64 = 106;
     pub const ENOTCONN: i64 = 107;
+    pub const ETIME: i64 = 62;
     pub const ETIMEDOUT: i64 = 110;
     pub const ECONNREFUSED: i64 = 111;
     pub const EALREADY: i64 = 114;
@@ -1121,8 +1124,9 @@ pub fn syscall(frame: &mut TrapFrame) {
         58 => thread::sys_vfork(frame),
         _ => dispatch(n, a),
     };
-    // clone3 is left to fail on purpose: callers fall back to clone.
-    if ret == -err::ENOSYS && n != 435 {
+    // clone3 and copy_file_range are left to fail on purpose: callers fall
+    // back to clone and to read and write.
+    if ret == -err::ENOSYS && n != 435 && n != 326 {
         crate::debug!("linux", "{}: unimplemented syscall {n}", user::current_name());
     }
     if trace && (!failed_only || (-4095..0).contains(&ret)) {

@@ -5,6 +5,11 @@
 #  - ntdll-privatepath.patch: programs find the assemblies their
 #    <exe>.config puts in a folder of their own (AutoCAD's installer,
 #    Setup.exe.config: privatePath="ODIS");
+#  - coremessaging-dispatcherqueue.patch (coremessaging.dll): the
+#    Windows.System.DispatcherQueue classes and a real
+#    CreateDispatcherQueueController (a queue per thread on a message-only
+#    window, with timers); Word and Excel of Office 2019 / 365 stopped on
+#    their first start without them;
 #  - ntdll-chromium-nogpu.patch: programs built on Chromium (Electron,
 #    CEF, and the browsers: Chromium, Chrome, Edge) draw in software
 #    inside the process that owns their window:
@@ -62,6 +67,15 @@
 #  - riched20-readable-text.patch: a document's text colour that its
 #    background hides (black RTF licences on the dark theme) takes the
 #    theme's text colour;
+#  - riched20-scrollbar-loop.patch: showing a scroll bar resizes the
+#    control, its WM_SIZE rewraps the text and hides the bar again, without
+#    end: past four levels the bars stay as they are, so Adobe Acrobat's
+#    start window no longer runs its thread out of stack;
+#  - server-stack-size.patch: the wineserver reports at least 8 MiB of
+#    stack reserve for 64-bit images, so the main thread and threads made
+#    without a size get that much: nested window callbacks run on it and
+#    take more room than on Windows (Adobe Acrobat's start window ran out
+#    of its 1 MiB);
 #  - ntdll-trailing-dots.patch: the dots and spaces at the end of the
 #    elements of a \\?\ path go as in DOS paths, so the folder that
 #    Discord's installer (Squirrel, under Mono) makes as "Discord Inc." is
@@ -116,6 +130,9 @@
 #    was created is created again before files go there;
 #  - zz-msi-keep-unpatched.patch: with WINE_MSI_KEEP_UNPATCHED set, a file
 #    whose patch fails stays at its old version and the install goes on;
+#  - bcp47langs-user-languages.patch: GetUserLanguages (a stub in Wine
+#    10.0, AutoCAD 2027 stops at it) gives the languages of the user as
+#    BCP-47 tags in one string, separated by the character it is given;
 #  - services-desktop-display.patch (services.exe, also built here): with a
 #    display, services run on the user's desktop with the variables of its
 #    driver, not in a window station of their own where Wine has only its
@@ -175,6 +192,8 @@
 # (Debian and Ubuntu: gcc-mingw-w64-i686); without it they stay Debian's
 # for those programs and a warning says so. ntdll is one of them: the
 # installers of Discord (Squirrel's Update.exe) and Steam are 32-bit.
+# riched20 too: the 32-bit programs' rich edit controls (installers'
+# licences) take the patched one as the 64-bit ones do.
 #
 # Of Debian's patches of Wine 10.0, the one for binutils 2.44 changes how
 # winebuild lays out delay imports (without it the build's ntdll.dll
@@ -205,8 +224,8 @@ SUM=c5e0b3f5f7efafb30e9cd4d9c624b85c583171d33549d933cd3402f341ac3601
 WIN=$OUT/usr/lib/x86_64-linux-gnu/wine/x86_64-windows
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs"
-DLLS32="ntdll shell32 dwrite"
+DLLS="ntdll gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs coremessaging"
+DLLS32="ntdll shell32 dwrite riched20"
 PROGRAMS="cmd taskkill winemenubuilder services"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows
 

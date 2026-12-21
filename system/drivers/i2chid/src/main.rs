@@ -29,7 +29,7 @@ use justi2c::{Clock, Error};
 
 justdrv::driver! {
     name: "i2chid",
-    version: "1.0.0",
+    version: "1.1.0",
     probe: probe,
     remove: remove,
 }
@@ -149,6 +149,9 @@ impl Device {
                     if r.wheel != 0 {
                         justdrv::input_event(dev, INPUT_REL, AXIS_WHEEL, -r.wheel);
                     }
+                    if r.hwheel != 0 {
+                        justdrv::input_event(dev, INPUT_REL, justdrv::AXIS_HWHEEL, r.hwheel);
+                    }
                     if let Some(x) = r.abs_x {
                         justdrv::input_event(dev, INPUT_ABS, AXIS_X, x);
                     }
@@ -209,6 +212,7 @@ fn send(dev: u32, events: &[Event]) {
             }
             Event::Button(b, down) => justdrv::input_event(dev, INPUT_BUTTON, b as u32, down as i32),
             Event::Wheel(n) => justdrv::input_event(dev, INPUT_REL, AXIS_WHEEL, n),
+            Event::HWheel(n) => justdrv::input_event(dev, INPUT_REL, justdrv::AXIS_HWHEEL, n),
             Event::Swipe(x, y) => {
                 justdrv::input_event(dev, justdrv::INPUT_GESTURE, justdrv::GESTURE_X, x);
                 justdrv::input_event(dev, justdrv::INPUT_GESTURE, justdrv::GESTURE_Y, y);

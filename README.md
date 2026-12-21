@@ -94,8 +94,13 @@ qemu-system-x86_64 -m 2G -cdrom justos.iso
 - **Works:** boot (BIOS, UEFI, Secure Boot), the desktop and system apps,
   USB sticks and Windows disks, Firefox and Linux programs, A/B updates with
   automatic rollback, installation.
-- **Partly:** Windows programs, Bluetooth, touch screens, multiple monitors.
-- **Not yet:** graphics acceleration (everything is drawn by the CPU).
+- **Partly:** Windows programs, Bluetooth, touch screens, multiple monitors,
+  Wi-Fi (WPA2/WPA3 and Enterprise work; drivers for Intel, Realtek PCIe cards
+  and USB dongles, MediaTek and Qualcomm Atheros are written but not yet tried
+  on real hardware).
+- **Not yet:** graphics acceleration (everything is drawn by the CPU; drivers
+  for Intel integrated graphics and AMD Radeon RX 6000 cards start the GPU but
+  are not yet tried on real hardware).
 
 Most drivers are tested in QEMU and not yet on much real hardware. If you try
 justOS on a real PC, please tell us how it went in an

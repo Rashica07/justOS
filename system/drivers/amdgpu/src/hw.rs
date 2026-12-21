@@ -1,0 +1,754 @@
+//! What the amdgpu driver knows about AMD's RDNA2 graphics chips, kept free of
+//! hardware access so that it is tested on the build machine: the device
+//! table, the IP discovery table, the firmware headers, the commands of the
+//! platform security processor (PSP) and the packets of the SDMA engine.
+//!
+//! Every layout here follows Linux's amdgpu driver (`amdgpu_ucode.h`,
+//! `psp_gfx_if.h`, `discovery.h`, `navi10_sdma_pkt_open.h` and the register
+//! headers of GC 10.3, MP0 11.0, NBIO 2.3, MMHUB 2.0 and HDP 5.0).
+
+#![cfg_attr(not(test), no_std)]
+
+extern crate alloc;
+
+use alloc::vec::Vec;
+
+// ----------------------------------------------------------------------------
+// The chips
+
+/// The RDNA2 (Navi 2x) chips with their own GPU block.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Chip {
+    /// Navi 21: RX 6800, 6800 XT, 6900 XT, 6950 XT, PRO W6800.
+    SiennaCichlid,
+    /// Navi 22: RX 6700, 6700 XT, 6750 XT, 6800M.
+    NavyFlounder,
+    /// Navi 23: RX 6600, 6600 XT, 6650 XT, PRO W6600.
+    DimgreyCavefish,
+    /// Navi 24: RX 6400, 6500 XT, PRO W6400.
+    BeigeGoby,
+}
+
+/// The chip behind an AMD PCI device ID, from Linux's `amdgpu_drv.c`.
+pub fn chip(device: u16) -> Option<Chip> {
+    use Chip::*;
+    Some(match device {
+        0x73a0 | 0x73a1 | 0x73a2 | 0x73a3 | 0x73a5 | 0x73a8 | 0x73a9 | 0x73ab | 0x73ac | 0x73ad | 0x73ae | 0x73af | 0x73bf => {
+            SiennaCichlid
+        }
+        0x73c0 | 0x73c1 | 0x73c3 | 0x73da | 0x73db | 0x73dc | 0x73dd | 0x73de | 0x73df => NavyFlounder,
+        0x73e0 | 0x73e1 | 0x73e2 | 0x73e3 | 0x73e8 | 0x73e9 | 0x73ea | 0x73eb | 0x73ec | 0x73ed | 0x73ef | 0x73ff => {
+            DimgreyCavefish
+        }
+        0x7420 | 0x7421 | 0x7422 | 0x7423 | 0x7424 | 0x743f => BeigeGoby,
+        _ => return None,
+    })
+}
+
+impl Chip {
+    /// The code name, which is also the prefix of its firmware files.
+    pub fn fw_name(self) -> &'static str {
+        match self {
+            Chip::SiennaCichlid => "sienna_cichlid",
+            Chip::NavyFlounder => "navy_flounder",
+            Chip::DimgreyCavefish => "dimgrey_cavefish",
+            Chip::BeigeGoby => "beige_goby",
+        }
+    }
+
+    pub fn navi(self) -> &'static str {
+        match self {
+            Chip::SiennaCichlid => "Navi 21",
+            Chip::NavyFlounder => "Navi 22",
+            Chip::DimgreyCavefish => "Navi 23",
+            Chip::BeigeGoby => "Navi 24",
+        }
+    }
+
+    pub fn cards(self) -> &'static str {
+        match self {
+            Chip::SiennaCichlid => "Radeon RX 6800/6900",
+            Chip::NavyFlounder => "Radeon RX 6700",
+            Chip::DimgreyCavefish => "Radeon RX 6600",
+            Chip::BeigeGoby => "Radeon RX 6400/6500",
+        }
+    }
+
+    /// SDMA engines on the chip (only the first is used).
+    pub fn sdma_engines(self) -> u32 {
+        match self {
+            Chip::SiennaCichlid => 4,
+            Chip::NavyFlounder | Chip::DimgreyCavefish => 2,
+            Chip::BeigeGoby => 1,
+        }
+    }
+}
+
+// ----------------------------------------------------------------------------
+// Registers: dword offsets inside an IP block's segment
+
+/// IP hardware IDs in the discovery table (`soc15_hw_ip.h`).
+pub mod hwid {
+    pub const MP1: u16 = 1;
+    pub const GC: u16 = 11;
+    pub const MMHUB: u16 = 34;
+    pub const OSSSYS: u16 = 40;
+    pub const HDP: u16 = 41;
+    pub const SDMA0: u16 = 42;
+    pub const NBIF: u16 = 108;
+    pub const MP0: u16 = 255;
+}
+
+/// The segment bases Navi 2x uses when the discovery table cannot be read
+/// (`sienna_cichlid_ip_offset.h`; the other Navi 2x chips share them).
+pub fn default_base(hw_id: u16, seg: usize) -> Option<u32> {
+    let segs: &[u32] = match hw_id {
+        hwid::GC => &[0x1260, 0xa000, 0x1_c000, 0x0240_2c00],
+        hwid::HDP => &[0x0f20, 0x0240_a400],
+        hwid::MMHUB => &[0x1_a000, 0x0240_8800],
+        hwid::MP0 => &[0x1_6000, 0x00dc_0000, 0x00e0_0000, 0x00e4_0000, 0x0243_fc00],
+        hwid::NBIF => &[0x0, 0x14, 0xd20, 0x1_0400, 0x0241_b000],
+        _ => &[],
+    };
+    segs.get(seg).copied()
+}
+
+pub mod reg {
+    // Direct registers, the same on every SOC15 chip (absolute dwords).
+    pub const MM_INDEX: u32 = 0x0;
+    pub const MM_DATA: u32 = 0x1;
+    pub const MM_INDEX_HI: u32 = 0x6;
+    pub const RCC_CONFIG_MEMSIZE: u32 = 0xde3;
+
+    // NBIO segment 2.
+    pub const HDP_MEM_COHERENCY_FLUSH_CNTL: u32 = 0xf7;
+    // HDP segment 0.
+    pub const HDP_READ_CACHE_INVALIDATE: u32 = 0xd1;
+
+    // MP0 segment 0: the PSP mailbox.
+    pub const C2PMSG_35: u32 = 0x63;
+    pub const C2PMSG_36: u32 = 0x64;
+    pub const C2PMSG_64: u32 = 0x80;
+    pub const C2PMSG_67: u32 = 0x83;
+    pub const C2PMSG_69: u32 = 0x85;
+    pub const C2PMSG_70: u32 = 0x86;
+    pub const C2PMSG_71: u32 = 0x87;
+    pub const C2PMSG_81: u32 = 0x91;
+
+    // MMHUB segment 0.
+    pub const MMMC_VM_FB_OFFSET: u32 = 0x857;
+    pub const MMMC_VM_SYSTEM_APERTURE_DEFAULT_ADDR_LSB: u32 = 0x858;
+    pub const MMMC_VM_SYSTEM_APERTURE_DEFAULT_ADDR_MSB: u32 = 0x859;
+    pub const MMMC_VM_FB_LOCATION_BASE: u32 = 0x86c;
+    pub const MMMC_VM_FB_LOCATION_TOP: u32 = 0x86d;
+    pub const MMMC_VM_AGP_TOP: u32 = 0x86e;
+    pub const MMMC_VM_AGP_BOT: u32 = 0x86f;
+    pub const MMMC_VM_AGP_BASE: u32 = 0x870;
+    pub const MMMC_VM_SYSTEM_APERTURE_LOW_ADDR: u32 = 0x871;
+    pub const MMMC_VM_SYSTEM_APERTURE_HIGH_ADDR: u32 = 0x872;
+    pub const MMMC_VM_MX_L1_TLB_CNTL: u32 = 0x873;
+
+    // GC segment 0: the graphics hub.
+    pub const GCVM_L2_CNTL: u32 = 0x15bc;
+    pub const GCMC_VM_FB_OFFSET: u32 = 0x16e7;
+    pub const GCMC_VM_SYSTEM_APERTURE_DEFAULT_ADDR_LSB: u32 = 0x16e8;
+    pub const GCMC_VM_SYSTEM_APERTURE_DEFAULT_ADDR_MSB: u32 = 0x16e9;
+    pub const GCMC_VM_FB_LOCATION_BASE: u32 = 0x16fc;
+    pub const GCMC_VM_FB_LOCATION_TOP: u32 = 0x16fd;
+    pub const GCMC_VM_AGP_TOP: u32 = 0x16fe;
+    pub const GCMC_VM_AGP_BOT: u32 = 0x16ff;
+    pub const GCMC_VM_AGP_BASE: u32 = 0x1700;
+    pub const GCMC_VM_SYSTEM_APERTURE_LOW_ADDR: u32 = 0x1701;
+    pub const GCMC_VM_SYSTEM_APERTURE_HIGH_ADDR: u32 = 0x1702;
+    pub const GCMC_VM_MX_L1_TLB_CNTL: u32 = 0x1703;
+    pub const GRBM_STATUS: u32 = 0xda4;
+    pub const GRBM_SOFT_RESET: u32 = 0xda8;
+    pub const CP_STAT: u32 = 0xf40;
+
+    // GC segment 0: SDMA engine 0.
+    pub const SDMA0_CNTL: u32 = 0x1c;
+    pub const SDMA0_SEM_WAIT_FAIL_TIMER_CNTL: u32 = 0x21;
+    pub const SDMA0_STATUS_REG: u32 = 0x25;
+    pub const SDMA0_F32_CNTL: u32 = 0x2a;
+    pub const SDMA0_UTCL1_CNTL: u32 = 0x3c;
+    pub const SDMA0_GFX_RB_CNTL: u32 = 0x80;
+    pub const SDMA0_GFX_RB_BASE: u32 = 0x81;
+    pub const SDMA0_GFX_RB_BASE_HI: u32 = 0x82;
+    pub const SDMA0_GFX_RB_RPTR: u32 = 0x83;
+    pub const SDMA0_GFX_RB_RPTR_HI: u32 = 0x84;
+    pub const SDMA0_GFX_RB_WPTR: u32 = 0x85;
+    pub const SDMA0_GFX_RB_WPTR_HI: u32 = 0x86;
+    pub const SDMA0_GFX_RB_WPTR_POLL_CNTL: u32 = 0x87;
+    pub const SDMA0_GFX_RB_RPTR_ADDR_HI: u32 = 0x88;
+    pub const SDMA0_GFX_RB_RPTR_ADDR_LO: u32 = 0x89;
+    pub const SDMA0_GFX_IB_CNTL: u32 = 0x8a;
+    pub const SDMA0_GFX_DOORBELL: u32 = 0x92;
+    pub const SDMA0_GFX_RB_WPTR_POLL_ADDR_HI: u32 = 0xb2;
+    pub const SDMA0_GFX_RB_WPTR_POLL_ADDR_LO: u32 = 0xb3;
+    pub const SDMA0_GFX_MINOR_PTR_UPDATE: u32 = 0xb5;
+
+    // Fields.
+    pub const SOFT_RESET_SDMA0: u32 = 1 << 23;
+    pub const SDMA_CNTL_UTC_L1_ENABLE: u32 = 1 << 1;
+    pub const SDMA_CNTL_MIDCMD_PREEMPT_ENABLE: u32 = 1 << 5;
+    pub const SDMA_F32_HALT: u32 = 1 << 0;
+    pub const RB_ENABLE: u32 = 1 << 0;
+    pub const RPTR_WRITEBACK_ENABLE: u32 = 1 << 12;
+    pub const IB_ENABLE: u32 = 1 << 0;
+    pub const DOORBELL_ENABLE: u32 = 1 << 28;
+    pub const F32_POLL_ENABLE: u32 = 1 << 2;
+    pub const L2_CACHE_ENABLE: u32 = 1 << 0;
+}
+
+/// SDMA0_GFX_RB_CNTL with the ring size and the read pointer write-back
+/// timer set, the other fields of `old` kept.
+pub fn sdma_rb_cntl(old: u32, ring_bytes: u32) -> u32 {
+    let order = (ring_bytes / 4).trailing_zeros();
+    (old & !(0x3e | 0x1f_0000 | reg::RB_ENABLE)) | (order << 1) | (4 << 16)
+}
+
+/// SDMA0_UTCL1_CNTL with RESP_MODE 3 and REDO_DELAY 9, as Linux sets it.
+pub fn sdma_utcl1_cntl(old: u32) -> u32 {
+    (old & !(0x3e | 0xe00)) | (9 << 1) | (3 << 9)
+}
+
+/// xxMC_VM_MX_L1_TLB_CNTL: L1 TLB on, system aperture first, advanced driver
+/// model, unmapped access to the default page, uncached.
+pub fn l1_tlb_cntl(old: u32) -> u32 {
+    (old & !(0x1 | 0x18 | 0x20 | 0x40 | 0x3800)) | 0x1 | (3 << 3) | (1 << 6) | (3 << 11)
+}
+
+/// The frame buffer's range in the GPU's address space from a hub's
+/// FB_LOCATION_BASE and TOP registers (in 16 MiB units).
+pub fn fb_range(base: u32, top: u32) -> (u64, u64) {
+    (((base & 0xff_ffff) as u64) << 24, (((top & 0xff_ffff) as u64) << 24) | 0xff_ffff)
+}
+
+/// Whether a hub's system aperture (in 256 KiB units) covers `[start, end]`.
+pub fn aperture_covers(low: u32, high: u32, start: u64, end: u64) -> bool {
+    low <= high && (low as u64) << 18 <= start && (((high as u64) << 18) | 0x3_ffff) >= end
+}
+
+// ----------------------------------------------------------------------------
+// The IP discovery table
+
+pub const DISCOVERY_OFFSET: u64 = 64 << 10;
+pub const DISCOVERY_SIZE: usize = 10 << 10;
+const BINARY_SIGNATURE: u32 = 0x2821_1407;
+const DISCOVERY_TABLE_SIGNATURE: u32 = 0x5344_5049;
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Ip {
+    pub hw_id: u16,
+    pub instance: u8,
+    pub version: (u8, u8, u8),
+    pub bases: Vec<u32>,
+}
+
+fn u16_at(b: &[u8], off: usize) -> Option<u16> {
+    Some(u16::from_le_bytes(b.get(off..off + 2)?.try_into().ok()?))
+}
+
+fn u32_at(b: &[u8], off: usize) -> Option<u32> {
+    Some(u32::from_le_bytes(b.get(off..off + 4)?.try_into().ok()?))
+}
+
+fn byte_sum(b: &[u8]) -> u16 {
+    b.iter().fold(0u16, |s, &x| s.wrapping_add(x as u16))
+}
+
+/// Parses the discovery binary the firmware leaves 64 KiB below the top of
+/// video memory: every IP block of die 0 with its version and segment bases.
+pub fn parse_discovery(bin: &[u8]) -> Result<Vec<Ip>, &'static str> {
+    if u32_at(bin, 0) != Some(BINARY_SIGNATURE) {
+        return Err("no discovery signature");
+    }
+    let size = u16_at(bin, 10).ok_or("short")? as usize;
+    let sum = u16_at(bin, 8).ok_or("short")?;
+    if size < 12 || size > bin.len() || byte_sum(&bin[10..size]) != sum {
+        return Err("discovery checksum mismatch");
+    }
+    // table_list[IP_DISCOVERY] (major versions 1 and 2 differ after it only).
+    let table = if u16_at(bin, 4) == Some(2) { 16 } else { 12 };
+    let off = u16_at(bin, table).ok_or("short")? as usize;
+    if u32_at(bin, off) != Some(DISCOVERY_TABLE_SIGNATURE) {
+        return Err("no IP discovery table");
+    }
+    let version = u16_at(bin, off + 4).ok_or("short")?;
+    let dies = u16_at(bin, off + 12).ok_or("short")?;
+    if dies == 0 || dies > 16 {
+        return Err("bad die count");
+    }
+    let wide = version >= 4 && bin.get(off + 14 + 16 * 4).is_some_and(|b| b & 1 != 0);
+    let die = u16_at(bin, off + 16).ok_or("short")? as usize;
+    let count = u16_at(bin, die + 2).ok_or("short")?;
+    let mut ips = Vec::new();
+    let mut p = die + 4;
+    for _ in 0..count {
+        let hw_id = u16_at(bin, p).ok_or("truncated IP list")?;
+        let n = *bin.get(p + 3).ok_or("truncated IP list")? as usize;
+        let mut bases = Vec::with_capacity(n);
+        for k in 0..n {
+            let b = if wide {
+                u32_at(bin, p + 8 + k * 8).ok_or("truncated IP list")? & 0x3fff_ffff
+            } else {
+                u32_at(bin, p + 8 + k * 4).ok_or("truncated IP list")?
+            };
+            bases.push(b);
+        }
+        ips.push(Ip { hw_id, instance: bin[p + 2], version: (bin[p + 4], bin[p + 5], bin[p + 6]), bases });
+        p += 8 + n * if wide { 8 } else { 4 };
+    }
+    Ok(ips)
+}
+
+/// The graphics generation of a GC (graphics and compute) block version.
+pub fn gc_family(major: u8, minor: u8) -> Option<&'static str> {
+    Some(match (major, minor) {
+        (9, _) => "Vega (GCN 5)",
+        (10, 1) => "RDNA1 (Radeon RX 5000)",
+        (10, 3) => "RDNA2",
+        (11, _) => "RDNA3 (Radeon RX 7000)",
+        (12, _) => "RDNA4 (Radeon RX 9000)",
+        _ => return None,
+    })
+}
+
+/// The first instance of an IP block.
+pub fn find_ip(ips: &[Ip], hw_id: u16) -> Option<&Ip> {
+    ips.iter().find(|i| i.hw_id == hw_id && i.instance == 0)
+}
+
+// ----------------------------------------------------------------------------
+// Firmware files
+
+/// `common_firmware_header`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FwHeader {
+    pub size: u32,
+    pub version: (u16, u16),
+    pub ucode_version: u32,
+    pub ucode_size: u32,
+    pub array_offset: u32,
+}
+
+pub fn fw_header(f: &[u8]) -> Option<FwHeader> {
+    let h = FwHeader {
+        size: u32_at(f, 0)?,
+        version: (u16_at(f, 8)?, u16_at(f, 10)?),
+        ucode_version: u32_at(f, 20)?,
+        ucode_size: u32_at(f, 24)?,
+        array_offset: u32_at(f, 28)?,
+    };
+    (h.size as usize <= f.len()).then_some(h)
+}
+
+fn slice(f: &[u8], off: u32, size: u32) -> Option<&[u8]> {
+    f.get(off as usize..(off as usize).checked_add(size as usize)?)
+}
+
+/// The microcode most files carry right after their header.
+pub fn payload(f: &[u8]) -> Option<&[u8]> {
+    let h = fw_header(f)?;
+    slice(f, h.array_offset, h.ucode_size)
+}
+
+/// The compute (MEC) microcode without its jump table, which the PSP does
+/// not take when the RLC loads the rest itself.
+pub fn mec_payload(f: &[u8]) -> Option<&[u8]> {
+    let h = fw_header(f)?;
+    let jt = u32_at(f, 40)?;
+    slice(f, h.array_offset, h.ucode_size.checked_sub(jt * 4)?)
+}
+
+/// The parts of the PSP's own firmware (`psp_firmware_header_v1_3`).
+#[derive(Debug)]
+pub struct Sos<'a> {
+    pub sys: &'a [u8],
+    pub sos: &'a [u8],
+    pub kdb: Option<&'a [u8]>,
+    pub spl: Option<&'a [u8]>,
+}
+
+pub fn sos_parts(f: &[u8]) -> Option<Sos<'_>> {
+    let h = fw_header(f)?;
+    if h.version.0 != 1 {
+        return None;
+    }
+    let start = h.array_offset;
+    let sos_off = u32_at(f, 36)?;
+    let part = |desc: usize| -> Option<&[u8]> {
+        let (off, size) = (u32_at(f, desc + 4)?, u32_at(f, desc + 8)?);
+        if size == 0 {
+            return None;
+        }
+        slice(f, start.checked_add(off)?, size)
+    };
+    Some(Sos {
+        sys: slice(f, start, sos_off)?,
+        sos: slice(f, start.checked_add(sos_off)?, u32_at(f, 40)?)?,
+        kdb: if h.version.1 >= 1 { part(56) } else { None },
+        spl: if h.version.1 >= 3 { part(68) } else { None },
+    })
+}
+
+/// PSP firmware types (`enum psp_gfx_fw_type`).
+pub mod fw {
+    pub const CP_ME: u32 = 1;
+    pub const CP_PFP: u32 = 2;
+    pub const CP_CE: u32 = 3;
+    pub const CP_MEC: u32 = 4;
+    pub const RLC_V: u32 = 7;
+    pub const RLC_G: u32 = 8;
+    pub const SDMA0: u32 = 9;
+    pub const SMU: u32 = 18;
+    pub const RLC_RESTORE_LIST_GPM_MEM: u32 = 20;
+    pub const RLC_RESTORE_LIST_SRM_MEM: u32 = 21;
+    pub const RLC_RESTORE_LIST_SRM_CNTL: u32 = 22;
+    pub const RLC_P: u32 = 25;
+    pub const RLC_IRAM: u32 = 26;
+    pub const GLOBAL_TAP_DELAYS: u32 = 27;
+    pub const SE0_TAP_DELAYS: u32 = 28;
+    pub const SE1_TAP_DELAYS: u32 = 29;
+    pub const RLC_DRAM_BOOT: u32 = 48;
+    pub const SE2_TAP_DELAYS: u32 = 65;
+    pub const SE3_TAP_DELAYS: u32 = 66;
+}
+
+/// One image to hand to the PSP.
+#[derive(Debug, PartialEq, Eq)]
+pub struct Load<'a> {
+    pub fw_type: u32,
+    pub name: &'static str,
+    pub data: &'a [u8],
+}
+
+/// The firmware files of one chip.
+pub struct Files<'a> {
+    pub smc: Option<&'a [u8]>,
+    pub sdma: &'a [u8],
+    pub ce: &'a [u8],
+    pub pfp: &'a [u8],
+    pub me: &'a [u8],
+    pub mec: &'a [u8],
+    pub mec2: Option<&'a [u8]>,
+    pub rlc: &'a [u8],
+}
+
+/// The images in the order Linux loads them when the RLC autoloads the
+/// graphics engines: after RLC_G the driver sends AUTOLOAD_RLC.
+pub fn load_plan<'a>(f: &Files<'a>) -> Result<Vec<Load<'a>>, &'static str> {
+    let mut out = Vec::new();
+    if let Some(smc) = f.smc {
+        out.push(Load { fw_type: fw::SMU, name: "SMC", data: payload(smc).ok_or("bad SMC firmware")? });
+    }
+    out.push(Load { fw_type: fw::SDMA0, name: "SDMA0", data: payload(f.sdma).ok_or("bad SDMA firmware")? });
+    out.push(Load { fw_type: fw::CP_CE, name: "CE", data: payload(f.ce).ok_or("bad CE firmware")? });
+    out.push(Load { fw_type: fw::CP_PFP, name: "PFP", data: payload(f.pfp).ok_or("bad PFP firmware")? });
+    out.push(Load { fw_type: fw::CP_ME, name: "ME", data: payload(f.me).ok_or("bad ME firmware")? });
+    out.push(Load { fw_type: fw::CP_MEC, name: "MEC1", data: mec_payload(f.mec).ok_or("bad MEC firmware")? });
+    if let Some(mec2) = f.mec2 {
+        out.push(Load { fw_type: fw::CP_MEC, name: "MEC2", data: mec_payload(mec2).ok_or("bad MEC2 firmware")? });
+    }
+    let rlc = f.rlc;
+    let h = fw_header(rlc).ok_or("bad RLC firmware")?;
+    if h.version.0 != 2 {
+        return Err("RLC firmware is not version 2");
+    }
+    let minor = h.version.1;
+    let mut part = |min: u16, size_at: usize, fw_type: u32, name: &'static str| -> Result<(), &'static str> {
+        if minor < min {
+            return Ok(());
+        }
+        let size = u32_at(rlc, size_at).ok_or("short RLC header")?;
+        if size == 0 {
+            return Ok(());
+        }
+        let off = u32_at(rlc, size_at + 4).ok_or("short RLC header")?;
+        out.push(Load { fw_type, name, data: slice(rlc, off, size).ok_or("RLC part out of the file")? });
+        Ok(())
+    };
+    part(4, 204, fw::GLOBAL_TAP_DELAYS, "GLOBAL_TAP_DELAYS")?;
+    part(4, 212, fw::SE0_TAP_DELAYS, "SE0_TAP_DELAYS")?;
+    part(4, 220, fw::SE1_TAP_DELAYS, "SE1_TAP_DELAYS")?;
+    part(4, 228, fw::SE2_TAP_DELAYS, "SE2_TAP_DELAYS")?;
+    part(4, 236, fw::SE3_TAP_DELAYS, "SE3_TAP_DELAYS")?;
+    part(1, 116, fw::RLC_RESTORE_LIST_SRM_CNTL, "RLC_RESTORE_LIST_CNTL")?;
+    part(1, 132, fw::RLC_RESTORE_LIST_GPM_MEM, "RLC_RESTORE_LIST_GPM")?;
+    part(1, 148, fw::RLC_RESTORE_LIST_SRM_MEM, "RLC_RESTORE_LIST_SRM")?;
+    part(2, 156, fw::RLC_IRAM, "RLC_IRAM")?;
+    part(2, 164, fw::RLC_DRAM_BOOT, "RLC_DRAM")?;
+    part(3, 180, fw::RLC_P, "RLC_P")?;
+    part(3, 196, fw::RLC_V, "RLC_V")?;
+    out.push(Load { fw_type: fw::RLC_G, name: "RLC_G", data: payload(rlc).ok_or("bad RLC firmware")? });
+    Ok(out)
+}
+
+// ----------------------------------------------------------------------------
+// The PSP
+
+/// Bootloader commands written to C2PMSG_35.
+pub mod bl {
+    pub const LOAD_SYSDRV: u32 = 0x1_0000;
+    pub const LOAD_SOSDRV: u32 = 0x2_0000;
+    pub const LOAD_KEY_DATABASE: u32 = 0x8_0000;
+    pub const LOAD_TOS_SPL_TABLE: u32 = 0x1000_0000;
+}
+
+/// The bootloader or the ring is ready: bit 31 set, status 0.
+pub fn psp_ready(v: u32) -> bool {
+    v & 0x8000_ffff == 0x8000_0000
+}
+
+pub const RING_TYPE_KM: u32 = 2;
+pub const RING_BYTES: u32 = 0x1000;
+pub const FRAME_DWORDS: u32 = 16;
+pub const TMR_SIZE: u32 = 0x40_0000;
+
+pub const CMD_SETUP_TMR: u32 = 5;
+pub const CMD_LOAD_IP_FW: u32 = 6;
+pub const CMD_AUTOLOAD_RLC: u32 = 0x21;
+/// The response status inside the command buffer.
+pub const RESP_STATUS: usize = 864;
+pub const CMD_BYTES: usize = 1024;
+
+fn lo(v: u64) -> u32 {
+    v as u32
+}
+
+fn hi(v: u64) -> u32 {
+    (v >> 32) as u32
+}
+
+/// A `psp_gfx_cmd_resp` (its first 1024 bytes, as dwords).
+pub fn psp_cmd(id: u32, args: &[u32]) -> [u32; CMD_BYTES / 4] {
+    let mut c = [0u32; CMD_BYTES / 4];
+    c[2] = id;
+    c[7..7 + args.len()].copy_from_slice(args);
+    c
+}
+
+/// SETUP_TMR: the trusted memory region, by GPU address and by its place in
+/// video memory.
+pub fn cmd_setup_tmr(mc: u64, size: u32, vram_pa: u64) -> [u32; CMD_BYTES / 4] {
+    psp_cmd(CMD_SETUP_TMR, &[lo(mc), hi(mc), size, 1 << 1, lo(vram_pa), hi(vram_pa)])
+}
+
+pub fn cmd_load_ip_fw(mc: u64, size: u32, fw_type: u32) -> [u32; CMD_BYTES / 4] {
+    psp_cmd(CMD_LOAD_IP_FW, &[lo(mc), hi(mc), size, fw_type])
+}
+
+/// A `psp_gfx_rb_frame` on the kernel-mode ring.
+pub fn rb_frame(cmd_mc: u64, fence_mc: u64, fence: u32) -> [u32; FRAME_DWORDS as usize] {
+    let mut f = [0u32; FRAME_DWORDS as usize];
+    f[0] = lo(cmd_mc);
+    f[1] = hi(cmd_mc);
+    f[3] = lo(fence_mc);
+    f[4] = hi(fence_mc);
+    f[5] = fence;
+    f
+}
+
+/// The frame slot (in dwords) for the write pointer read from C2PMSG_67, and
+/// the write pointer to write back after filling it.
+pub fn ring_slot(wptr: u32) -> (u32, u32) {
+    let dw = RING_BYTES / 4;
+    let slot = wptr % dw;
+    (slot, (slot + FRAME_DWORDS) % dw)
+}
+
+// ----------------------------------------------------------------------------
+// SDMA packets
+
+pub const SDMA_OP_NOP: u32 = 0;
+pub const SDMA_OP_WRITE: u32 = 2;
+pub const SDMA_SUBOP_WRITE_LINEAR: u32 = 0;
+
+/// WRITE_LINEAR of one dword, padded with NOPs to 8 dwords.
+pub fn sdma_write(addr: u64, value: u32) -> [u32; 8] {
+    [SDMA_OP_WRITE | SDMA_SUBOP_WRITE_LINEAR << 8, lo(addr), hi(addr), 0, value, SDMA_OP_NOP, SDMA_OP_NOP, SDMA_OP_NOP]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn put32(b: &mut [u8], off: usize, v: u32) {
+        b[off..off + 4].copy_from_slice(&v.to_le_bytes());
+    }
+
+    fn put16(b: &mut [u8], off: usize, v: u16) {
+        b[off..off + 2].copy_from_slice(&v.to_le_bytes());
+    }
+
+    #[test]
+    fn chips() {
+        assert_eq!(chip(0x73ff), Some(Chip::DimgreyCavefish));
+        assert_eq!(chip(0x73bf), Some(Chip::SiennaCichlid));
+        assert_eq!(chip(0x73df), Some(Chip::NavyFlounder));
+        assert_eq!(chip(0x743f), Some(Chip::BeigeGoby));
+        assert_eq!(chip(0x7340), None);
+        assert_eq!(Chip::DimgreyCavefish.fw_name(), "dimgrey_cavefish");
+        assert_eq!(Chip::BeigeGoby.sdma_engines(), 1);
+    }
+
+    #[test]
+    fn bases_match_linux_constants() {
+        // RCC_CONFIG_MEMSIZE (0xde3) is NBIO segment 2 + 0xc3, C2PMSG_33
+        // (0x16061) is MP0 segment 0 + 0x61.
+        assert_eq!(default_base(hwid::NBIF, 2).unwrap() + 0xc3, reg::RCC_CONFIG_MEMSIZE);
+        assert_eq!(default_base(hwid::MP0, 0).unwrap() + 0x61, 0x16061);
+        assert_eq!(default_base(hwid::GC, 1), Some(0xa000));
+        assert_eq!(default_base(hwid::OSSSYS, 0), None);
+    }
+
+    #[test]
+    fn fields() {
+        // 4 KiB ring = 1024 dwords: RB_SIZE 10.
+        assert_eq!(sdma_rb_cntl(0x1, 4096), (10 << 1) | (4 << 16));
+        assert_eq!(sdma_utcl1_cntl(0xffff_ffff) & 0xe3e, (9 << 1) | (3 << 9));
+        assert_eq!(l1_tlb_cntl(0), 0x1859);
+        let (s, e) = fb_range(0x8000, 0x83ff);
+        assert_eq!((s, e), (0x80_0000_0000, 0x83_ffff_ffff));
+        assert!(aperture_covers((s >> 18) as u32, (e >> 18) as u32, s, e));
+        assert!(!aperture_covers(0x3f_ffff, 0, s, e));
+    }
+
+    fn discovery() -> Vec<u8> {
+        let mut b = vec![0u8; 512];
+        put32(&mut b, 0, BINARY_SIGNATURE);
+        put16(&mut b, 4, 1);
+        let t = 0x60;
+        put16(&mut b, 12, t as u16);
+        put32(&mut b, t, DISCOVERY_TABLE_SIGNATURE);
+        put16(&mut b, t + 4, 3);
+        put16(&mut b, t + 12, 1);
+        let die = 0x100;
+        put16(&mut b, t + 16, die as u16);
+        put16(&mut b, die + 2, 2);
+        // GC 10.3.2 with two bases, then MP0 11.0.11 with one.
+        let p = die + 4;
+        put16(&mut b, p, hwid::GC);
+        b[p + 3] = 2;
+        b[p + 4..p + 7].copy_from_slice(&[10, 3, 2]);
+        put32(&mut b, p + 8, 0x1260);
+        put32(&mut b, p + 12, 0xa000);
+        let p = p + 16;
+        put16(&mut b, p, hwid::MP0);
+        b[p + 3] = 1;
+        b[p + 4..p + 7].copy_from_slice(&[11, 0, 11]);
+        put32(&mut b, p + 8, 0x16000);
+        let size = 0x140u16;
+        put16(&mut b, 10, size);
+        let sum = byte_sum(&b[10..size as usize]);
+        put16(&mut b, 8, sum);
+        b
+    }
+
+    #[test]
+    fn discovery_table() {
+        let b = discovery();
+        let ips = parse_discovery(&b).unwrap();
+        assert_eq!(ips.len(), 2);
+        let gc = find_ip(&ips, hwid::GC).unwrap();
+        assert_eq!(gc.version, (10, 3, 2));
+        assert_eq!(gc.bases, vec![0x1260, 0xa000]);
+        assert_eq!(find_ip(&ips, hwid::MP0).unwrap().bases, vec![0x16000]);
+        assert_eq!(gc_family(10, 3), Some("RDNA2"));
+        assert_eq!(gc_family(11, 0), Some("RDNA3 (Radeon RX 7000)"));
+        assert_eq!(gc_family(8, 0), None);
+        let mut bad = b.clone();
+        bad[0x120] ^= 1;
+        assert_eq!(parse_discovery(&bad), Err("discovery checksum mismatch"));
+        assert!(parse_discovery(&[0; 16]).is_err());
+    }
+
+    fn header(total: usize, major: u16, minor: u16, ucode: u32, array: u32) -> Vec<u8> {
+        let mut f = vec![0u8; total];
+        put32(&mut f, 0, total as u32);
+        put16(&mut f, 8, major);
+        put16(&mut f, 10, minor);
+        put32(&mut f, 24, ucode);
+        put32(&mut f, 28, array);
+        f
+    }
+
+    #[test]
+    fn firmware_parts() {
+        let mut mec = header(0x200, 1, 0, 0x100, 0x100);
+        put32(&mut mec, 40, 0x10); // 16 dwords of jump table
+        assert_eq!(payload(&mec).unwrap().len(), 0x100);
+        assert_eq!(mec_payload(&mec).unwrap().len(), 0xc0);
+        assert!(payload(&header(0x100, 1, 0, 0x100, 0x100)).is_none());
+
+        let mut sos = header(0x400, 1, 3, 0, 0x100);
+        put32(&mut sos, 36, 0x80); // sos at +0x80
+        put32(&mut sos, 40, 0x40);
+        put32(&mut sos, 60, 0x100); // kdb at +0x100, 0x20 bytes
+        put32(&mut sos, 64, 0x20);
+        put32(&mut sos, 72, 0x200); // spl at +0x200, 0x10 bytes
+        put32(&mut sos, 76, 0x10);
+        sos[0x100] = 0xaa;
+        sos[0x180] = 0xbb;
+        sos[0x200] = 0xcc;
+        sos[0x300] = 0xdd;
+        let p = sos_parts(&sos).unwrap();
+        assert_eq!((p.sys.len(), p.sys[0]), (0x80, 0xaa));
+        assert_eq!((p.sos.len(), p.sos[0]), (0x40, 0xbb));
+        assert_eq!(p.kdb.unwrap()[0], 0xcc);
+        assert_eq!(p.spl.unwrap()[0], 0xdd);
+    }
+
+    #[test]
+    fn plan_order() {
+        let small = header(0x200, 1, 0, 0x40, 0x100);
+        let mut rlc = header(0x1000, 2, 4, 0x100, 0x100);
+        put32(&mut rlc, 116, 0x20); // restore list cntl
+        put32(&mut rlc, 120, 0x800);
+        put32(&mut rlc, 180, 0x30); // RLC_P
+        put32(&mut rlc, 184, 0x900);
+        put32(&mut rlc, 204, 0x10); // global tap delays
+        put32(&mut rlc, 208, 0xa00);
+        let files = Files {
+            smc: Some(&small),
+            sdma: &small,
+            ce: &small,
+            pfp: &small,
+            me: &small,
+            mec: &small,
+            mec2: None,
+            rlc: &rlc,
+        };
+        let plan = load_plan(&files).unwrap();
+        let names: Vec<_> = plan.iter().map(|l| l.name).collect();
+        assert_eq!(
+            names,
+            ["SMC", "SDMA0", "CE", "PFP", "ME", "MEC1", "GLOBAL_TAP_DELAYS", "RLC_RESTORE_LIST_CNTL", "RLC_P", "RLC_G"]
+        );
+        assert_eq!(plan[8].data.len(), 0x30);
+        assert_eq!(plan.last().unwrap().fw_type, fw::RLC_G);
+    }
+
+    #[test]
+    fn psp_encoding() {
+        let c = cmd_setup_tmr(0x80_0020_0000, TMR_SIZE, 0x20_0000);
+        assert_eq!(&c[2..3], &[CMD_SETUP_TMR]);
+        assert_eq!(&c[7..13], &[0x0020_0000, 0x80, TMR_SIZE, 2, 0x20_0000, 0]);
+        let c = cmd_load_ip_fw(0x1_0000_1000, 0x500, fw::RLC_G);
+        assert_eq!(&c[7..11], &[0x1000, 1, 0x500, 8]);
+        let f = rb_frame(0x80_0000_2000, 0x80_0000_1000, 7);
+        assert_eq!(&f[..6], &[0x2000, 0x80, 0, 0x1000, 0x80, 7]);
+        assert_eq!(ring_slot(0), (0, 16));
+        assert_eq!(ring_slot(1008), (1008, 0));
+        assert!(psp_ready(0x8000_0000));
+        assert!(!psp_ready(0x8000_0001));
+        assert!(!psp_ready(0));
+        assert_eq!(RESP_STATUS / 4, 216);
+    }
+
+    #[test]
+    fn sdma_packet() {
+        let p = sdma_write(0x80_1234_5678, 0xdead_beef);
+        assert_eq!(&p[..5], &[2, 0x1234_5678, 0x80, 0, 0xdead_beef]);
+    }
+}

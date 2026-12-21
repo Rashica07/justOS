@@ -112,7 +112,8 @@ pub const EV_LEAVE: u64 = 3;
 /// A key: a is its code as `WIN_EV_KEY` has it (a character or a
 /// `KEY_*`, with `MOD_*` bits), b the modifiers held now (`MOD_*`).
 pub const EV_KEY: u64 = 4;
-/// The wheel turned a lines (signed; down is positive).
+/// The wheel turned a lines (signed; down is positive), the horizontal
+/// one b columns (right is positive).
 pub const EV_SCROLL: u64 = 5;
 /// The window shows its content at a x b units now.
 pub const EV_RESIZE: u64 = 6;

@@ -107,7 +107,8 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("date", "", "data e ora"),
     ("tz", "[list | set <zona> | sync | test]", "il fuso orario e l'ora dalla rete"),
     ("uptime", "", "da quanto tempo il computer è acceso"),
-    ("log", "[righe]", "il giornale di sistema"),
+    ("gpu", "[intel-prova]", "le schede grafiche; intel-prova: una GPU Intel finta che non disegna, per provare i driver di Mesa"),
+    ("log", "[righe | save]", "il giornale di sistema; save lo scrive sulle chiavette USB"),
     ("verbose", "[on|off]", "mostra sullo schermo i messaggi di debug"),
     ("strace", "[on|off] [failed] [n,n…] [t<tid>]", "scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread"),
     ("export", "[NOME=valore | NOME=]", "l'ambiente dei programmi Linux avviati da adesso in poi"),
@@ -127,6 +128,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("play", "<file.wav> | stop", "riproduce un file audio"),
     ("tone", "[hz] [ms]", "suona una nota (senza valori: 440 Hz per 500 ms)"),
     ("volume", "[0-100]", "mostra o cambia il volume"),
+    ("mic", "[ms]", "gli ingressi audio (microfoni); con una durata registra e dice livello e frequenza"),
     ("output", "[numero]", "le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema"),
     ("share", "[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]", "JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva"),
     ("connect", "[on | off | code | send <file> | ring | forget <telefono>]", "JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono"),
@@ -134,7 +136,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("lang", "[misses | clear]", "i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)"),
     ("setup", "[skip]", "la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)"),
     ("profiles", "[add <profilo> | retry]", "i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti"),
-    ("display", "[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]", "elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor"),
+    ("display", "[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N... | size N LxA|auto]", "elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia, la disposizione dei monitor o la risoluzione di uno di loro"),
     ("fps", "[auto|60|120|144|240]", "quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo"),
 ];
 
@@ -1250,6 +1252,45 @@ impl Shell {
                 let s = time::uptime_ms() / 1000;
                 println!("up {}h {:02}m {:02}s", s / 3600, s / 60 % 60, s % 60);
             }
+            "gpu" => match rest.first().copied() {
+                Some("intel-prova") => {
+                    if crate::linux::i915::register_test_device() {
+                        println!("/dev/dri/renderD129: Intel Tiger Lake (8086:9a49), finta: non disegna");
+                    } else {
+                        println!("c'è già una GPU Intel");
+                    }
+                }
+                None => {
+                    if let Some(g) = crate::dev::gpu::get() {
+                        println!("/dev/dri/renderD128: virtio-gpu {:04x}:{:04x}", g.info.vendor, g.info.device);
+                    }
+                    if let Some(d) = crate::linux::i915::device() {
+                        println!("/dev/dri/renderD129: Intel {:04x}", d.info.device);
+                    }
+                }
+                _ => println!("usage: gpu [intel-prova]"),
+            },
+            "log" | "journal" if rest.first() == Some(&"save") => {
+                let j = crate::console::journal();
+                let mut saved = 0;
+                for v in fs::volumes() {
+                    if !v.removable() || v.read_only() {
+                        continue;
+                    }
+                    let path = fs::Path::root(&v.name).join("justos-log.txt");
+                    match fs::write_file(&path, &j) {
+                        Ok(()) => {
+                            fs::sync_all();
+                            println!("saved {path} ({} KiB)", j.len() / 1024);
+                            saved += 1;
+                        }
+                        Err(e) => println!("{path}: {e}"),
+                    }
+                }
+                if saved == 0 {
+                    println!("no USB stick to write to");
+                }
+            }
             "log" | "journal" => {
                 let n: usize = rest.first().and_then(|s| s.parse().ok()).unwrap_or(40);
                 let j = crate::console::journal();
@@ -1313,6 +1354,28 @@ impl Shell {
                     println!("a test camera is on");
                 }
                 ["off"] => crate::dev::camera::remove(u32::MAX),
+                // Watches a camera until a picture comes (at most 15 s):
+                // its size and the colour of four points across its middle.
+                ["grab", id] => {
+                    let Ok(id) = id.parse::<u32>() else {
+                        println!("{ERR}usage: camera grab <id>{RESET}");
+                        return;
+                    };
+                    let until = crate::time::uptime_ms() + 15_000;
+                    loop {
+                        if let Some((w, h, px, _)) = crate::dev::camera::latest(id, 0) {
+                            let row = (h / 2 * w) as usize;
+                            let at = |x: u32| px[row + (x * w / 8) as usize] & 0xFF_FFFF;
+                            println!("camera {id}: {w}x{h}, #{:06x} #{:06x} #{:06x} #{:06x}", at(1), at(3), at(5), at(7));
+                            break;
+                        }
+                        if crate::time::uptime_ms() >= until {
+                            println!("{ERR}camera {id}: no picture{RESET}");
+                            break;
+                        }
+                        crate::task::sleep_ms(100);
+                    }
+                }
                 _ => {
                     for c in crate::dev::camera::list() {
                         println!("{} {}", c.id, c.name);
@@ -1401,6 +1464,31 @@ impl Shell {
                 let ms = rest.get(1).and_then(|v| v.parse().ok()).unwrap_or(500u32).min(10_000);
                 if let Err(e) = crate::dev::audio::play(crate::dev::audio::tone(hz, ms)) {
                     println!("{ERR}{e}{RESET}");
+                }
+            }
+            "mic" => {
+                let ins = crate::dev::capture::list();
+                if ins.is_empty() {
+                    println!("no sound input");
+                }
+                for i in &ins {
+                    println!("  mic{} {}, {} Hz, {} channels", i.index, i.name, i.rate, i.channels);
+                }
+                if let Some(ms) = rest.first().and_then(|v| v.parse::<u64>().ok()) {
+                    // A recording of the microphone: how loud, and the
+                    // pitch of the loud part (rising zero crossings).
+                    let rate = 48_000u64;
+                    let rec = crate::dev::capture::open_recording(crate::dev::capture::Source::Mic, rate as u32, false);
+                    task::sleep_ms(ms.min(4000));
+                    let frames = rec.take(usize::MAX);
+                    rec.close();
+                    let peak = frames.iter().map(|f| f[0].unsigned_abs()).max().unwrap_or(0);
+                    let first = frames.iter().position(|f| f[0].unsigned_abs() > 300).unwrap_or(frames.len());
+                    let last = frames.iter().rposition(|f| f[0].unsigned_abs() > 300).map_or(first, |i| i + 1);
+                    let loud = &frames[first..last.max(first)];
+                    let crossings = loud.windows(2).filter(|w| w[0][0] < 0 && w[1][0] >= 0).count() as u64;
+                    let hz = crossings * rate / (loud.len() as u64).max(1);
+                    println!("recorded {} frames: peak {peak}, {} ms loud, about {hz} Hz", frames.len(), loud.len() as u64 * 1000 / rate);
                 }
             }
             "output" => match rest.first() {
@@ -1589,8 +1677,19 @@ impl Shell {
                 }
                 _ => println!("{ERR}usage: profiles [add <profilo> | retry]{RESET}"),
             },
+            "display" if rest.first() == Some(&"size") => self.monitor_size(rest.get(1).copied(), rest.get(2).copied()),
             "display" => self.display(rest.first().copied(), rest.get(1).copied()),
             "fps" => self.fps(rest.first().copied()),
+            // Where the pointer is, to try mice, tablets and touch screens
+            // from the serial console.
+            "pointer" => match crate::dev::input::pointer() {
+                Some(p) => {
+                    let (w, h) = crate::console::pixel_size().unwrap_or((justdk::ABS_MAX as usize + 1, justdk::ABS_MAX as usize + 1));
+                    let how = if p.touch { "touch" } else if p.absolute { "absolute" } else { "relative" };
+                    println!("pointer: {} {} of {w}x{h}, buttons {}, {how}", p.x, p.y, p.buttons);
+                }
+                None => println!("pointer: none yet"),
+            },
             "gesture" => match (rest.first().copied(), rest.get(1).and_then(|v| v.parse::<i32>().ok())) {
                 (Some("end"), None) => crate::dev::input::inject_swipe(crate::dev::input::Swipe::End),
                 (Some(x), Some(y)) if x.parse::<i32>().is_ok() => {
@@ -2139,11 +2238,26 @@ impl Shell {
         }
         let mode = arg.split_once('x').and_then(|(w, h)| Some(justdk::DisplayMode { width: w.parse().ok()?, height: h.parse().ok()? }));
         let Some(mode) = mode else {
-            println!("{ERR}usage: display [WxH | scale auto|100|125|150|175|200 | theme dark|light|auto | accent RRGGBB|none | primary N | mirror on|off | order N,N...]{RESET}");
+            println!("{ERR}usage: display [WxH | scale auto|100|125|150|175|200 | theme dark|light|auto | accent RRGGBB|none | primary N | mirror on|off | order N,N... | size N WxH|auto]{RESET}");
             return;
         };
         match crate::gui::change_resolution(mode) {
             Ok(()) => println!("screen {}x{}", mode.width, mode.height),
+            Err(e) => println!("{ERR}{e}{RESET}"),
+        }
+    }
+
+    /// `display size N WxH|auto`: the resolution of one monitor side by
+    /// side (auto: the one it prefers).
+    fn monitor_size(&self, output: Option<&str>, size: Option<&str>) {
+        let output = output.and_then(|o| o.parse::<u32>().ok());
+        let mode = size.and_then(|s| s.split_once('x')).and_then(|(w, h)| Some(justdk::DisplayMode { width: w.parse().ok()?, height: h.parse().ok()? }));
+        let (Some(output), Some(size)) = (output, size.filter(|s| *s == "auto" || mode.is_some())) else {
+            println!("{ERR}usage: display size N WxH|auto{RESET}");
+            return;
+        };
+        match crate::gui::change_monitor_size(output, mode) {
+            Ok(()) => println!("output {output}: {size}"),
             Err(e) => println!("{ERR}{e}{RESET}"),
         }
     }

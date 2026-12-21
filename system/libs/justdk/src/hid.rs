@@ -14,6 +14,8 @@ pub const PAGE_KEYBOARD: u16 = 0x07;
 pub const PAGE_BUTTON: u16 = 0x09;
 pub const PAGE_CONSUMER: u16 = 0x0C;
 pub const PAGE_DIGITIZER: u16 = 0x0D;
+/// The consumer page's horizontal wheel ("AC Pan").
+pub const USAGE_AC_PAN: u16 = 0x238;
 
 /// Digitizer usages (page 0x0D).
 pub const USAGE_TOUCH_SCREEN: u16 = 0x04;
@@ -332,6 +334,8 @@ pub struct Report {
     pub dx: i32,
     pub dy: i32,
     pub wheel: i32,
+    /// The horizontal wheel (AC Pan): positive is right.
+    pub hwheel: i32,
     /// Absolute position scaled to 0..=`scale`, if the device reports one.
     pub abs_x: Option<i32>,
     pub abs_y: Option<i32>,
@@ -397,6 +401,10 @@ pub fn decode(fields: &[Field], report: &[u8], scale: i32) -> Report {
                     (PAGE_DIGITIZER, USAGE_CONTACT_COUNT) if v == 0 && out.touch.is_some() => return Report::default(),
                     (PAGE_DESKTOP, USAGE_X | USAGE_Y) if !f.relative && out.touch.is_some() && (if usage == USAGE_X { out.abs_x.is_some() } else { out.abs_y.is_some() }) => {
                         // Another finger's position: the first one's stays.
+                    }
+                    (PAGE_CONSUMER, USAGE_AC_PAN) => {
+                        out.has_pointer = true;
+                        out.hwheel += v;
                     }
                     (PAGE_DESKTOP, USAGE_X | USAGE_Y | USAGE_WHEEL) => {
                         out.has_pointer = true;
@@ -479,6 +487,26 @@ mod tests {
         let r = decode(&f, &[0x05, 0xFE, 0x03, 0x01], 0x7FFF);
         assert!(r.has_pointer && !r.has_keys);
         assert_eq!((r.buttons, r.dx, r.dy, r.wheel), (0x05, -2, 3, 1));
+    }
+
+    #[test]
+    fn horizontal_wheel() {
+        // A mouse with a tilting wheel: AC Pan on the consumer page after
+        // X, Y and the wheel (as QEMU's USB mouse and tablet have it).
+        let d = [
+            0x05, 0x01, 0x09, 0x02, 0xA1, 0x01, 0x09, 0x01, 0xA1, 0x00, // mouse, pointer
+            0x05, 0x09, 0x19, 0x01, 0x29, 0x03, 0x15, 0x00, 0x25, 0x01, 0x95, 0x03, 0x75, 0x01, 0x81, 0x02, // buttons
+            0x95, 0x01, 0x75, 0x05, 0x81, 0x01, // padding
+            0x05, 0x01, 0x09, 0x30, 0x09, 0x31, 0x09, 0x38, 0x15, 0x81, 0x25, 0x7F, 0x75, 0x08, 0x95, 0x03, 0x81, 0x06, // x, y, wheel
+            0x05, 0x0C, 0x0A, 0x38, 0x02, 0x15, 0x81, 0x25, 0x7F, 0x75, 0x08, 0x95, 0x01, 0x81, 0x06, // AC Pan
+            0xC0, 0xC0,
+        ];
+        let f = parse(&d);
+        let r = decode(&f, &[0x00, 0x00, 0x00, 0x00, 0xFF], 0x7FFF);
+        assert!(r.has_pointer);
+        assert_eq!((r.wheel, r.hwheel), (0, -1));
+        let r = decode(&f, &[0x00, 0x01, 0x00, 0xFF, 0x02], 0x7FFF);
+        assert_eq!((r.dx, r.wheel, r.hwheel), (1, -1, 2));
     }
 
     /// A touch screen reporting two fingers at a time, and a count.

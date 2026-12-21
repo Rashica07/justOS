@@ -849,6 +849,12 @@ pub fn gpu_register(device: u32, desc: &'static GpuDesc) -> Status {
     unsafe { (api().gpu_register)(device, desc) }
 }
 
+/// Registers an Intel GPU for the i915 interface; returns OK or an error.
+pub fn i915_register(device: u32, desc: &'static I915Desc) -> Status {
+    // SAFETY: kernel call with a valid descriptor.
+    unsafe { (api().i915_register)(device, desc) }
+}
+
 /// Registers a camera; returns its number or an error.
 pub fn camera_register(device: u32, desc: &'static CameraDesc) -> Status {
     // SAFETY: kernel call with a valid descriptor.
