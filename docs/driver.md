@@ -587,8 +587,10 @@ controller GPIO che justOS non guida ancora: il driver legge il touchpad
 ogni 8 ms mentre lo si tocca e ogni 33 ms a riposo, e scarta i report
 ripetuti grazie al tempo di scansione. QEMU non ha un controller I²C
 DesignWare: le prove (`cargo test -p justi2c`) simulano il controller e un
-touchpad con le sue risposte, byte per byte. Manca ancora lo scorrimento
-orizzontale (l'interfaccia di input ha solo la rotella verticale).
+touchpad con le sue risposte, byte per byte. Lo scorrimento orizzontale a due dita
+arriva fino all'evento `Event::HWheel` dell'interfaccia (asse `AXIS_HWHEEL`),
+ma nessuna app lo usa ancora. Il GpioInt (Intel pinctrl, AMD GPIO) richiede
+l'IOAPIC, che il kernel non ha: il polling resta.
 
 ## Driver virtio
 
