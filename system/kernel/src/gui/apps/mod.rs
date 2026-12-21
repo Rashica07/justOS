@@ -60,7 +60,7 @@ pub fn open_with(kind: &str, path: &str) -> Option<Box<dyn App>> {
         "files" => Box::new(Files::new(&alloc::format!("{}", p.parent()))),
         "textedit" if !dir => Box::new(textedit::TextEdit::new(Some(path))),
         "photos" | "viewer" if matches!(ext.as_str(), "qoi" | "png" | "jpg" | "jpeg" | "gif") => Box::new(Viewer::new(path)),
-        "music" if ext == "wav" => Box::new(music::Music::with_file(path)),
+        "music" if crate::player::playable(path) => Box::new(music::Music::with_file(path)),
         "paint" if !dir => Box::new(paint::Paint::open(path)),
         _ => return None,
     })
@@ -1179,7 +1179,7 @@ pub fn for_file(path: &str) -> Opener {
     }
     match ext {
         "qoi" | "png" | "jpg" | "jpeg" | "gif" => Opener::App(Box::new(Viewer::new(path))),
-        "wav" => Opener::App(Box::new(music::Music::with_file(path))),
+        "mp3" | "flac" | "wav" => Opener::App(Box::new(music::Music::with_file(path))),
         "txt" | "md" | "toml" | "json" | "rs" | "c" | "h" | "sh" | "py" | "ini" | "cfg" | "log" | "csv" | "html" | "htm" | "xhtml" | "css" | "js" => {
             Opener::App(Box::new(textedit::TextEdit::new(Some(path))))
         }

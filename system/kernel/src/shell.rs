@@ -124,7 +124,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("install", "[nome]", "installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg"),
     ("deb", "[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]", "i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra"),
     ("uninstall", "<nome>", "rimuove un programma installato dal Negozio"),
-    ("play", "<file.wav> | stop", "riproduce un file audio"),
+    ("play", "<file> | stop", "riproduce un file audio"),
     ("tone", "[hz] [ms]", "suona una nota (senza valori: 440 Hz per 500 ms)"),
     ("volume", "[0-100]", "mostra o cambia il volume"),
     ("output", "[numero]", "le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema"),
@@ -1371,28 +1371,12 @@ impl Shell {
             "uninstall" => self.uninstall(rest.first().copied()),
             "kpanic" => panic!("stopped on purpose (kpanic)"),
             "play" => {
-                if need(1, "<file.wav> | stop") {
+                if need(1, "<file> | stop") {
                     if rest[0] == "stop" {
                         crate::dev::audio::stop();
-                        return;
-                    }
-                    let Some(p) = self.path(rest[0]) else { return };
-                    let sound = fs::read_file(&p).map_err(|e| alloc::format!("{e}"));
-                    match sound.and_then(|b| crate::dev::audio::parse_wav(&b).map_err(String::from)) {
-                        Ok(s) => {
-                            let (rate, ch, len) = (s.rate, s.channels, s.seconds_x10());
-                            match crate::dev::audio::play(s) {
-                                Ok(()) => println!(
-                                    "playing {}: {rate} Hz, {ch} channel{}, {}.{} s",
-                                    rest[0],
-                                    if ch == 1 { "" } else { "s" },
-                                    len / 10,
-                                    len % 10
-                                ),
-                                Err(e) => println!("{ERR}{e}{RESET}"),
-                            }
-                        }
-                        Err(e) => println!("{ERR}{}: {e}{RESET}", rest[0]),
+                        crate::player::console(None);
+                    } else if let Some(p) = self.path(rest[0]) {
+                        crate::player::console(Some(&alloc::format!("{p}")));
                     }
                 }
             }

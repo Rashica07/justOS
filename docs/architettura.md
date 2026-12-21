@@ -244,7 +244,8 @@ La metà bassa appartiene al programma in esecuzione.
 | dispositivi | `dev/` | registro dei dispositivi, PCI, piattaforma (8042), IRQ condivisi, dischi e partizioni (`libs/justpart`: MBR con le partizioni logiche, GPT con i controlli e la copia di riserva), tastiera, interfacce di rete, uscite audio (conversione, volume, WAV), controller video (risoluzioni) |
 | driver | `driver/` | gestore dei driver, caricatore ELF dei moduli, tabella `KernelApi` |
 | file | `fs/` | volumi, percorsi `volume:/cartella/file`, montaggio automatico |
-| rete | `net.rs` | ARP, IPv4, ICMP, UDP, DHCP, DNS |
+| rete | `net/` | ARP, IPv4, ICMP, UDP, DHCP, DNS (il secondo server risponde quando il primo tace) |
+| musica | `player.rs`, `libs/justaudio` | MP3, FLAC e WAV decodificati in virgola fissa mentre suonano, con un paio di secondi di anticipo |
 | programmi | `user.rs` | processi, spazi di indirizzi, caricatore, chiamate di sistema (anche le finestre, `WIN_*`) |
 | negozio | `store.rs` | i pacchetti di `sys:/store`: elenco, installazione, rimozione |
 | ACPI | `acpi/` | tabelle, spegnimento (`_PTS`, S5), riavvio, pulsante di accensione; l'AML del firmware: GPE, embedded controller, batteria, alimentatore, coperchio, temperature |

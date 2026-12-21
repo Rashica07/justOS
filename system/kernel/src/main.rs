@@ -33,6 +33,7 @@ mod ipc;
 mod linux;
 mod mem;
 mod net;
+mod player;
 mod profiles;
 mod rand;
 mod sandbox;

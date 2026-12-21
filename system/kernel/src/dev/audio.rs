@@ -237,13 +237,6 @@ pub struct Sound {
     pub samples: Vec<i16>,
 }
 
-impl Sound {
-    pub fn seconds_x10(&self) -> u64 {
-        let frames = self.samples.len() as u64 / self.channels.max(1) as u64;
-        frames * 10 / self.rate.max(1) as u64
-    }
-}
-
 fn le16(b: &[u8], at: usize) -> u16 {
     u16::from_le_bytes([b[at], b[at + 1]])
 }
