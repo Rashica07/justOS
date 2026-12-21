@@ -399,7 +399,37 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
          FIXME("Only image brushes with bitmaps are supported.\n");
 --- a/dlls/d2d1/d2d1_private.h
 +++ b/dlls/d2d1/d2d1_private.h
-@@ -206,6 +206,7 @@
+@@ -36,6 +36,29 @@
+ #endif
+ #include "dwrite_2.h"
+ 
++/* Effects of Windows 10 that the headers lack. */
++DEFINE_GUID(CLSID_D2D1Contrast, 0xb648a78a, 0x0ed5, 0x4f80, 0xa9, 0x4a, 0x8e, 0x82, 0x5a, 0xca, 0x6b, 0x77);
++DEFINE_GUID(CLSID_D2D1RgbToHue, 0x23f3e5ec, 0x91e8, 0x4d3d, 0xad, 0x0a, 0xaf, 0xad, 0xc1, 0x00, 0x4a, 0xa1);
++DEFINE_GUID(CLSID_D2D1HueToRgb, 0x7b78a6bd, 0x0141, 0x4def, 0x8a, 0x52, 0x63, 0x56, 0xee, 0x0c, 0xbd, 0xd5);
++DEFINE_GUID(CLSID_D2D1ChromaKey, 0x74c01f5b, 0x2a0d, 0x408c, 0x88, 0xe2, 0xc7, 0xa3, 0xc7, 0x19, 0x77, 0x42);
++DEFINE_GUID(CLSID_D2D1Emboss, 0xb1c5eb2b, 0x0348, 0x43f0, 0x81, 0x07, 0x49, 0x57, 0xca, 0xcb, 0xa2, 0xae);
++DEFINE_GUID(CLSID_D2D1Exposure, 0xb56c8cfa, 0xf634, 0x41ee, 0xbe, 0xe0, 0xff, 0xa6, 0x17, 0x10, 0x60, 0x04);
++DEFINE_GUID(CLSID_D2D1Invert, 0xe0c3784d, 0xcb39, 0x4e84, 0xb6, 0xfd, 0x6b, 0x72, 0xf0, 0x81, 0x02, 0x63);
++DEFINE_GUID(CLSID_D2D1Posterize, 0x2188945e, 0x33a3, 0x4366, 0xb7, 0xbc, 0x08, 0x6b, 0xd0, 0x2d, 0x08, 0x84);
++DEFINE_GUID(CLSID_D2D1Sepia, 0x3a1af410, 0x5f1d, 0x4dbe, 0x84, 0xdf, 0x91, 0x5d, 0xa7, 0x9b, 0x71, 0x53);
++DEFINE_GUID(CLSID_D2D1Sharpen, 0xc9b887cb, 0xc5ff, 0x4dc5, 0x97, 0x79, 0x27, 0x3d, 0xcf, 0x41, 0x7c, 0x7d);
++DEFINE_GUID(CLSID_D2D1Straighten, 0x4da47b12, 0x79a3, 0x4fb0, 0x82, 0x37, 0xbb, 0xc3, 0xb2, 0xa4, 0xde, 0x08);
++DEFINE_GUID(CLSID_D2D1TemperatureTint, 0x89176087, 0x8af9, 0x4a08, 0xae, 0xb1, 0x89, 0x5f, 0x38, 0xdb, 0x17, 0x66);
++DEFINE_GUID(CLSID_D2D1Vignette, 0xc00c40be, 0x5e67, 0x4ca3, 0x95, 0xb4, 0xf4, 0xb0, 0x2c, 0x11, 0x51, 0x35);
++DEFINE_GUID(CLSID_D2D1EdgeDetection, 0xeff583ca, 0xcb07, 0x4aa9, 0xac, 0x5d, 0x2c, 0xc4, 0x4c, 0x76, 0x46, 0x0f);
++DEFINE_GUID(CLSID_D2D1Opacity, 0x811d79a4, 0xde28, 0x4454, 0x80, 0x94, 0xc6, 0x46, 0x85, 0xf8, 0xbd, 0x4c);
++DEFINE_GUID(CLSID_D2D1AlphaMask, 0xc80ecff0, 0x3fd5, 0x4f05, 0x83, 0x28, 0xc5, 0xd1, 0x72, 0x4b, 0x4f, 0x0a);
++DEFINE_GUID(CLSID_D2D1CrossFade, 0x12f575e8, 0x4db1, 0x485f, 0x9a, 0x84, 0x03, 0xa0, 0x7d, 0xd3, 0x82, 0x9f);
++DEFINE_GUID(CLSID_D2D1Tint, 0x36312b17, 0xf7dd, 0x4014, 0x91, 0x5d, 0xff, 0xca, 0x76, 0x8c, 0xf2, 0x11);
++DEFINE_GUID(CLSID_D2D1WhiteLevelAdjustment, 0x44a1cadb, 0x6cdd, 0x4818, 0x8f, 0xf4, 0x26, 0xc1, 0xcf, 0xe9, 0x5b, 0xdb);
++DEFINE_GUID(CLSID_D2D1HdrToneMap, 0x7b0b748d, 0x4610, 0x4486, 0xa9, 0x0c, 0x99, 0x9d, 0x9a, 0x2e, 0x2b, 0x11);
++DEFINE_GUID(CLSID_D2D1LookupTable3D, 0x349e0eda, 0x0088, 0x4a79, 0x9c, 0xa3, 0xc7, 0xe3, 0x00, 0x20, 0x20, 0x20);
++
+ enum d2d_brush_type
+ {
+     D2D_BRUSH_TYPE_SOLID,
+@@ -206,6 +229,7 @@
      ID3D11Buffer *vb;
      ID3D11RasterizerState *rs;
      ID3D11BlendState *bs;
@@ -407,7 +437,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
      ID3D11SamplerState *sampler_states
              [D2D_SAMPLER_INTERPOLATION_MODE_COUNT]
              [D2D_SAMPLER_EXTEND_MODE_COUNT]
-@@ -221,6 +222,20 @@
+@@ -221,6 +245,20 @@
      struct d2d_clip_stack clip_stack;
  
      struct d2d_indexed_objects vertex_buffers;
@@ -428,7 +458,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  };
  
  HRESULT d2d_d3d_create_render_target(struct d2d_device *device, IDXGISurface *surface, IUnknown *outer_unknown,
-@@ -312,11 +327,20 @@
+@@ -312,11 +350,20 @@
      ID3D11ShaderResourceView *view;
      D2D1_GRADIENT_STOP *stops;
      UINT32 stop_count;
@@ -449,7 +479,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  
  struct d2d_brush
  {
-@@ -361,6 +385,7 @@
+@@ -361,6 +408,7 @@
              D2D1_EXTEND_MODE extend_mode_y;
              D2D1_INTERPOLATION_MODE interpolation_mode;
              D2D1_RECT_F source_rect;
@@ -457,7 +487,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
          } image;
      } u;
  };
-@@ -381,7 +406,8 @@
+@@ -381,7 +429,8 @@
          struct d2d_brush **brush);
  void d2d_brush_bind_resources(struct d2d_brush *brush, struct d2d_device_context *context,
          unsigned int brush_idx);
@@ -467,7 +497,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  struct d2d_brush *unsafe_impl_from_ID2D1Brush(ID2D1Brush *iface);
  
  struct d2d_stroke_style
-@@ -432,6 +458,7 @@
+@@ -432,6 +481,7 @@
  };
  
  HRESULT d2d_mesh_create(ID2D1Factory *factory, struct d2d_mesh **mesh);
@@ -475,7 +505,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  
  struct d2d_bitmap
  {
-@@ -458,6 +485,7 @@
+@@ -458,6 +508,7 @@
  HRESULT d2d_bitmap_create_from_wic_bitmap(struct d2d_device_context *context, IWICBitmapSource *bitmap_source,
          const D2D1_BITMAP_PROPERTIES1 *desc, struct d2d_bitmap **bitmap);
  unsigned int d2d_get_bitmap_options_for_surface(IDXGISurface *surface);
@@ -483,7 +513,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  struct d2d_bitmap *unsafe_impl_from_ID2D1Bitmap(ID2D1Bitmap *iface);
  
  struct d2d_sprite
-@@ -655,6 +683,23 @@
+@@ -655,6 +706,23 @@
          D2D1_FILL_MODE fill_mode, ID2D1Geometry **src_geometries, unsigned int geometry_count);
  struct d2d_geometry *unsafe_impl_from_ID2D1Geometry(ID2D1Geometry *iface);
  
@@ -507,7 +537,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  struct d2d_geometry_realization
  {
      ID2D1GeometryRealization ID2D1GeometryRealization_iface;
-@@ -684,6 +729,8 @@
+@@ -684,6 +752,8 @@
      ID3D10Blob *precompiled_shape_ps;
  
      struct d2d_indexed_objects shaders;
@@ -516,7 +546,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  };
  
  struct d2d_device *unsafe_impl_from_ID2D1Device(ID2D1Device1 *iface);
-@@ -816,24 +863,55 @@
+@@ -816,24 +886,55 @@
      ID2D1DrawInfo ID2D1DrawInfo_iface;
      LONG refcount;
  
@@ -531,8 +561,8 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +    D2D1_INPUT_DESCRIPTION inputs[16];
 +    D2D1_BUFFER_PRECISION precision;
 +    struct d2d_resource_texture *textures[16];
-+};
-+
+ };
+ 
 +struct d2d_resource_texture
 +{
 +    ID2D1ResourceTexture ID2D1ResourceTexture_iface;
@@ -543,8 +573,8 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +    ID3D11SamplerState *sampler;
 +    UINT32 dimensions;
 +    UINT32 extents[3];
- };
- 
++};
++
 +HRESULT d2d_resource_texture_create(ID3D11Device1 *device, const D2D1_RESOURCE_TEXTURE_PROPERTIES *desc,
 +        const BYTE *data, const UINT32 *strides, UINT32 data_size, ID2D1ResourceTexture **texture);
 +struct d2d_resource_texture *unsafe_impl_from_ID2D1ResourceTexture(ID2D1ResourceTexture *iface);
@@ -580,7 +610,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  };
  
  struct d2d_transform_graph
-@@ -841,7 +919,6 @@
+@@ -841,7 +942,6 @@
      ID2D1TransformGraph ID2D1TransformGraph_iface;
      LONG refcount;
  
@@ -588,7 +618,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
      unsigned int input_count;
  
      struct d2d_transform_node *output;
-@@ -865,7 +942,37 @@
+@@ -865,7 +965,42 @@
      ID2D1Image **inputs;
      size_t inputs_size;
      size_t input_count;
@@ -621,13 +651,18 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +        ID2D1ColorContext1 **context);
 +bool d2d_color_context_is_linear(ID2D1ColorContext *context);
 +
++HRESULT d2d_lookup_table_create(ID2D1Factory *factory, ID3D11Device1 *device, D2D1_BUFFER_PRECISION precision,
++        const UINT32 *extents, const BYTE *data, UINT32 data_size, const UINT32 *strides, ID2D1LookupTable3D **table);
++/* Its texture, and how large it is. */
++ID3D11ShaderResourceView *d2d_lookup_table_view(IUnknown *table, UINT32 extents[3]);
++
 +HRESULT d2d_command_list_get_bounds(ID2D1CommandList *list, struct d2d_device_context *context, D2D1_RECT_F *bounds);
 +HRESULT d2d_command_list_draw(ID2D1CommandList *list, struct d2d_device_context *context, IDXGISurface *surface,
 +        float dpi_x, float dpi_y, LONG left, LONG top);
  
  HRESULT d2d_effect_create(struct d2d_device_context *context, const CLSID *effect_id,
          ID2D1Effect **effect);
-@@ -1044,6 +1151,14 @@
+@@ -1044,6 +1179,14 @@
      d2d_point_transform(&segment->point3, matrix, segment->point3.x, segment->point3.y);
  }
  
@@ -1126,8 +1161,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +    const D2D1_RECT_F *clip;
 +
 +    if (context->clip_stack.count)
-     {
--        D2D1_LAYER_PARAMETERS1 parameters;
++    {
 +        clip = &context->clip_stack.stack[context->clip_stack.count - 1];
 +        area.left = max(area.left, (LONG)ceilf(max(clip->left, 0.0f) - 0.5f));
 +        area.top = max(area.top, (LONG)ceilf(max(clip->top, 0.0f) - 0.5f));
@@ -1144,10 +1178,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +    ID3D11DeviceContext *d3d_context;
 +    D2D1_BITMAP_PROPERTIES1 desc;
 +    HRESULT hr;
- 
--        memcpy(&parameters, layer_parameters, sizeof(*layer_parameters));
--        parameters.layerOptions = D2D1_LAYER_OPTIONS1_NONE;
--        d2d_command_list_push_layer(context->target.command_list, context, &parameters);
++
 +    memset(&desc, 0, sizeof(desc));
 +    desc.pixelFormat.format = context->target.bitmap->format.format;
 +    if (desc.pixelFormat.format == DXGI_FORMAT_B8G8R8X8_UNORM)
@@ -1163,9 +1194,10 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +    {
 +        ID2D1Bitmap1_Release(&bitmap->ID2D1Bitmap1_iface);
 +        bitmap = NULL;
-     }
++    }
 +    if (!bitmap && FAILED(hr = d2d_bitmap_create(context, context->pixel_size, NULL, 0, &desc, &bitmap)))
-+    {
+     {
+-        D2D1_LAYER_PARAMETERS1 parameters;
 +        WARN("Failed to create a layer, hr %#lx.\n", hr);
 +        return NULL;
 +    }
@@ -1297,7 +1329,10 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +
 +    if (!context->layer_count) return;
 +    entry = context->layers[--context->layer_count];
-+
+ 
+-        memcpy(&parameters, layer_parameters, sizeof(*layer_parameters));
+-        parameters.layerOptions = D2D1_LAYER_OPTIONS1_NONE;
+-        d2d_command_list_push_layer(context->target.command_list, context, &parameters);
 +    if (entry.target)
 +    {
 +        bitmap = context->target.bitmap;
@@ -1306,7 +1341,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +        if (draw) d2d_device_context_draw_layer(context, &entry, bitmap);
 +        if (context->spare_layer) ID2D1Bitmap1_Release(&context->spare_layer->ID2D1Bitmap1_iface);
 +        context->spare_layer = bitmap;
-+    }
+     }
 +    d2d_clip_stack_pop(&context->clip_stack);
 +    if (entry.params.geometricMask) ID2D1Geometry_Release(entry.params.geometricMask);
 +    if (entry.params.opacityBrush) ID2D1Brush_Release(entry.params.opacityBrush);
@@ -1397,7 +1432,8 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  
      if (antialias_mode != D2D1_ANTIALIAS_MODE_ALIASED)
 -        FIXME("Ignoring antialias_mode %#x.\n", antialias_mode);
--
++        TRACE("Ignoring antialias_mode %#x.\n", antialias_mode);
+ 
 -    x_scale = context->desc.dpiX / 96.0f;
 -    y_scale = context->desc.dpiY / 96.0f;
 -    d2d_point_transform(&point, &context->drawing_state.transform,
@@ -1412,8 +1448,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 -    d2d_point_transform(&point, &context->drawing_state.transform,
 -            clip_rect->right * x_scale, clip_rect->bottom * y_scale);
 -    d2d_rect_expand(&transformed_rect, &point);
-+        TRACE("Ignoring antialias_mode %#x.\n", antialias_mode);
- 
+-
 -    if (!d2d_clip_stack_push(&context->clip_stack, &transformed_rect))
 -        WARN("Failed to push clip rect.\n");
 +    d2d_device_context_push_clip(context, clip_rect);
@@ -1450,8 +1485,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  {
 -    FIXME("iface %p, desc %p stub!\n", iface, desc);
 +    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
- 
--    return FALSE;
++
 +    TRACE("iface %p, desc %p.\n", iface, desc);
 +
 +    if (desc->pixelFormat.format != DXGI_FORMAT_UNKNOWN
@@ -1460,7 +1494,8 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +    if (desc->pixelFormat.alphaMode != D2D1_ALPHA_MODE_UNKNOWN
 +            && desc->pixelFormat.alphaMode != context->desc.pixelFormat.alphaMode)
 +        return FALSE;
-+
+ 
+-    return FALSE;
 +    return TRUE;
  }
  
@@ -1847,7 +1882,23 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_device_context_CreateFilledGeometryRealization(ID2D1DeviceContext6 *iface,
-@@ -3099,19 +3690,30 @@
+@@ -2981,10 +3572,13 @@
+         D2D1_BUFFER_PRECISION precision, const UINT32 *extents, const BYTE *data,
+         UINT32 data_count, const UINT32 *strides, ID2D1LookupTable3D **lookup_table)
+ {
+-    FIXME("iface %p, precision %u, extents %p, data %p, data_count %u, strides %p, lookup_table %p stub!\n",
++    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
++
++    TRACE("iface %p, precision %u, extents %p, data %p, data_count %u, strides %p, lookup_table %p.\n",
+             iface, precision, extents, data, data_count, strides, lookup_table);
+ 
+-    return E_NOTIMPL;
++    return d2d_lookup_table_create(context->factory, context->d3d_device, precision, extents, data, data_count,
++            strides, lookup_table);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_CreateImageSourceFromDxgi(ID2D1DeviceContext6 *iface,
+@@ -3099,19 +3693,30 @@
          ID2D1Brush *default_fill_brush, ID2D1SvgGlyphStyle *svg_glyph_style, UINT32 color_palette_index,
          D2D1_DRAW_TEXT_OPTIONS options, DWRITE_MEASURING_MODE measuring_mode)
  {
@@ -1882,7 +1933,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static void STDMETHODCALLTYPE d2d_device_context_DrawColorBitmapGlyphRun(ID2D1DeviceContext6 *iface,
-@@ -3177,26 +3779,102 @@
+@@ -3177,26 +3782,102 @@
  static HRESULT STDMETHODCALLTYPE d2d_device_context_CreateColorContextFromDxgiColorSpace(
          ID2D1DeviceContext6 *iface, DXGI_COLOR_SPACE_TYPE color_space, ID2D1ColorContext1 **color_context)
  {
@@ -1990,7 +2041,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static const struct ID2D1DeviceContext6Vtbl d2d_device_context_vtbl =
-@@ -3395,7 +4073,7 @@
+@@ -3395,7 +4076,7 @@
  
      TRACE("iface %p, ctx %p, ppd %p.\n", iface, ctx, ppd);
  
@@ -1999,7 +2050,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  
      return S_OK;
  }
-@@ -3527,7 +4205,7 @@
+@@ -3527,7 +4208,7 @@
              iface, ctx, baseline_origin_x, baseline_origin_y, underline, effect);
  
      /* minimal thickness in DIPs that will result in at least 1 pixel thick line */
@@ -2008,7 +2059,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
              underline->thickness);
  
      brush = d2d_draw_get_text_brush(context, effect);
-@@ -3560,7 +4238,7 @@
+@@ -3560,7 +4241,7 @@
              iface, ctx, baseline_origin_x, baseline_origin_y, strikethrough, effect);
  
      /* minimal thickness in DIPs that will result in at least 1 pixel thick line */
@@ -2017,7 +2068,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
              strikethrough->thickness);
  
      brush = d2d_draw_get_text_brush(context, effect);
-@@ -4030,7 +4708,19 @@
+@@ -4030,7 +4711,19 @@
      "    nointerpolation float2x2 stroke_transform : STROKE_TRANSFORM;\n"
      "};\n"
      "\n"
@@ -2038,7 +2089,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
      "{\n"
      "    float4 c_low, c_high;\n"
      "    float p_low, p_high;\n"
-@@ -4049,7 +4739,7 @@
+@@ -4049,7 +4742,7 @@
      "        p_high = gradient.Load(i * 2).x;\n"
      "        c_high = gradient.Load(i * 2 + 1);\n"
      "\n"
@@ -2047,7 +2098,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
      "            return lerp(c_low, c_high, (position - p_low) / (p_high - p_low));\n"
      "\n"
      "        p_low = p_high;\n"
-@@ -4059,6 +4749,27 @@
+@@ -4059,6 +4752,27 @@
      "    return c_high;\n"
      "}\n"
      "\n"
@@ -2075,7 +2126,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
      "float4 brush_linear(struct brush brush, Buffer<float4> gradient, float2 position)\n"
      "{\n"
      "    float2 start, end, v_p, v_q;\n"
-@@ -4106,7 +4817,7 @@
+@@ -4106,7 +4820,7 @@
      "    c = dot(v_q, v_q) - 1.0;\n"
      "    t = -b + sqrt(b * b - c);\n"
      "\n"
@@ -2084,7 +2135,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
      "}\n"
      "\n"
      "float4 brush_bitmap(struct brush brush, Texture2D t, SamplerState s, float2 position)\n"
-@@ -4414,6 +5125,9 @@
+@@ -4414,6 +5128,9 @@
          goto err;
      }
  
@@ -2094,7 +2145,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
      render_target->desc.dpiX = 96.0f;
      render_target->desc.dpiY = 96.0f;
  
-@@ -4573,6 +5287,8 @@
+@@ -4573,6 +5290,8 @@
          IDXGIDevice_Release(device->dxgi_device);
          ID2D1Factory1_Release(device->factory);
          d2d_device_indexed_objects_clear(&device->shaders);
@@ -2394,7 +2445,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
      object->input_count = input_count;
  
      *graph = object;
-@@ -1966,6 +2044,339 @@
+@@ -1966,6 +2044,632 @@
      return d2d_effect_create_impl(effect, &properties, sizeof(properties));
  }
  
@@ -2404,6 +2455,299 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +{
 +    return d2d_effect_create_impl(effect, NULL, 0);
 +}
++
++static const WCHAR histogram_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Histogram'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Histogram'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='NumBins' type='uint32' value='256'/>"
++L"  <Property name='ChannelSelect' type='enum' value='0'/>"
++L"  <Property name='HistogramOutput' type='blob'/>"
++L"</Effect>";
++
++static const WCHAR lookup_table_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='3D Lookup Table'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='3D Lookup Table'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Lut' type='iunknown'/>"
++L"  <Property name='AlphaMode' type='enum' value='1'/>"
++L"</Effect>";
++
++static const WCHAR ycbcr_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='YCbCr'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='YCbCr'/>"
++L"  <Inputs><Input name='Y'/><Input name='CbCr'/></Inputs>"
++L"  <Property name='ChromaSubsampling' type='enum' value='0'/>"
++L"  <Property name='TransformMatrix' type='matrix3x2' value='(1.0,0.0,0.0,1.0,0.0,0.0)'/>"
++L"  <Property name='InterpolationMode' type='enum' value='1'/>"
++L"</Effect>";
++
++static const WCHAR contrast_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Contrast'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Contrast'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Contrast' type='float' value='0.0'/>"
++L"  <Property name='ClampInput' type='bool' value='false'/>"
++L"</Effect>";
++
++static const WCHAR rgb_to_hue_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='RGB to Hue'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='RGB to Hue'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='OutputColorSpace' type='enum' value='0'/>"
++L"</Effect>";
++
++static const WCHAR hue_to_rgb_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Hue to RGB'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Hue to RGB'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='InputColorSpace' type='enum' value='0'/>"
++L"</Effect>";
++
++static const WCHAR chroma_key_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Chroma-key'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Chroma-key'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Color' type='vector3' value='(0.0,0.0,0.0)'/>"
++L"  <Property name='Tolerance' type='float' value='0.1'/>"
++L"  <Property name='InvertAlpha' type='bool' value='false'/>"
++L"  <Property name='Feather' type='bool' value='false'/>"
++L"</Effect>";
++
++static const WCHAR emboss_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Emboss'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Emboss'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Height' type='float' value='1.0'/>"
++L"  <Property name='Direction' type='float' value='0.0'/>"
++L"</Effect>";
++
++static const WCHAR exposure_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Exposure'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Exposure'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='ExposureValue' type='float' value='0.0'/>"
++L"</Effect>";
++
++static const WCHAR invert_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Invert'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Invert'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"</Effect>";
++
++static const WCHAR posterize_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Posterize'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Posterize'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='RedValueCount' type='uint32' value='4'/>"
++L"  <Property name='GreenValueCount' type='uint32' value='4'/>"
++L"  <Property name='BlueValueCount' type='uint32' value='4'/>"
++L"</Effect>";
++
++static const WCHAR sepia_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Sepia'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Sepia'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Intensity' type='float' value='0.5'/>"
++L"  <Property name='AlphaMode' type='enum' value='1'/>"
++L"</Effect>";
++
++static const WCHAR sharpen_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Sharpen'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Sharpen'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Sharpness' type='float' value='0.0'/>"
++L"  <Property name='Threshold' type='float' value='0.0'/>"
++L"</Effect>";
++
++static const WCHAR straighten_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Straighten'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Straighten'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Angle' type='float' value='0.0'/>"
++L"  <Property name='MaintainSize' type='bool' value='false'/>"
++L"  <Property name='ScaleMode' type='enum' value='1'/>"
++L"</Effect>";
++
++static const WCHAR temperature_tint_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Temperature and Tint'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Temperature and Tint'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Temperature' type='float' value='0.0'/>"
++L"  <Property name='Tint' type='float' value='0.0'/>"
++L"</Effect>";
++
++static const WCHAR vignette_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Vignette'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Vignette'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Color' type='vector4' value='(0.0,0.0,0.0,1.0)'/>"
++L"  <Property name='TransitionSize' type='float' value='0.1'/>"
++L"  <Property name='Strength' type='float' value='0.5'/>"
++L"</Effect>";
++
++static const WCHAR edge_detection_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Edge Detection'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Edge Detection'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Strength' type='float' value='0.5'/>"
++L"  <Property name='BlurRadius' type='float' value='0.0'/>"
++L"  <Property name='Mode' type='enum' value='0'/>"
++L"  <Property name='OverlayEdges' type='bool' value='false'/>"
++L"  <Property name='AlphaMode' type='enum' value='1'/>"
++L"</Effect>";
++
++static const WCHAR highlights_shadows_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Highlights and Shadows'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Highlights and Shadows'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Highlights' type='float' value='0.0'/>"
++L"  <Property name='Shadows' type='float' value='0.0'/>"
++L"  <Property name='Clarity' type='float' value='0.0'/>"
++L"  <Property name='InputGamma' type='enum' value='1'/>"
++L"  <Property name='MaskBlurRadius' type='float' value='1.25'/>"
++L"</Effect>";
++
++static const WCHAR opacity_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Opacity'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Opacity'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Opacity' type='float' value='1.0'/>"
++L"</Effect>";
++
++static const WCHAR alpha_mask_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Alpha Mask'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Alpha Mask'/>"
++L"  <Inputs><Input name='Source'/><Input name='Mask'/></Inputs>"
++L"</Effect>";
++
++static const WCHAR cross_fade_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Cross-Fade'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Cross-Fade'/>"
++L"  <Inputs><Input name='Destination'/><Input name='Source'/></Inputs>"
++L"  <Property name='Weight' type='float' value='0.5'/>"
++L"</Effect>";
++
++static const WCHAR tint_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Tint'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Tint'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Color' type='vector4' value='(1.0,1.0,1.0,1.0)'/>"
++L"  <Property name='ClampOutput' type='bool' value='false'/>"
++L"</Effect>";
++
++static const WCHAR white_level_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='White Level Adjustment'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='White Level Adjustment'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='InputWhiteLevel' type='float' value='80.0'/>"
++L"  <Property name='OutputWhiteLevel' type='float' value='80.0'/>"
++L"</Effect>";
++
++static const WCHAR hdr_tone_map_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='HDR Tone Map'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='HDR Tone Map'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='InputMaxLuminance' type='float' value='4000.0'/>"
++L"  <Property name='OutputMaxLuminance' type='float' value='300.0'/>"
++L"  <Property name='DisplayMode' type='enum' value='0'/>"
++L"</Effect>";
 +
 +static const WCHAR bitmap_source_description[] =
 +L"<?xml version='1.0'?>"
@@ -2734,7 +3078,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  void d2d_effects_init_builtins(struct d2d_factory *factory)
  {
      static const struct builtin_description
-@@ -2000,6 +2411,28 @@
+@@ -2000,6 +2704,52 @@
          { &CLSID_D2D1Premultiply, X(premultiply) },
          { &CLSID_D2D13DTransform, X2(_3d_transform) },
          { &CLSID_D2D1ColorManagement, X2(color_management) },
@@ -2759,11 +3103,46 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +        { &CLSID_D2D1Tile, X3(tile) },
 +        { &CLSID_D2D1Turbulence, X3(turbulence) },
 +        { &CLSID_D2D1UnPremultiply, X3(unpremultiply) },
++        { &CLSID_D2D1Histogram, X3(histogram) },
++        { &CLSID_D2D1LookupTable3D, X3(lookup_table) },
++        { &CLSID_D2D1YCbCr, X3(ycbcr) },
++        { &CLSID_D2D1Contrast, X3(contrast) },
++        { &CLSID_D2D1RgbToHue, X3(rgb_to_hue) },
++        { &CLSID_D2D1HueToRgb, X3(hue_to_rgb) },
++        { &CLSID_D2D1ChromaKey, X3(chroma_key) },
++        { &CLSID_D2D1Emboss, X3(emboss) },
++        { &CLSID_D2D1Exposure, X3(exposure) },
++        { &CLSID_D2D1Invert, X3(invert) },
++        { &CLSID_D2D1Posterize, X3(posterize) },
++        { &CLSID_D2D1Sepia, X3(sepia) },
++        { &CLSID_D2D1Sharpen, X3(sharpen) },
++        { &CLSID_D2D1Straighten, X3(straighten) },
++        { &CLSID_D2D1TemperatureTint, X3(temperature_tint) },
++        { &CLSID_D2D1Vignette, X3(vignette) },
++        { &CLSID_D2D1EdgeDetection, X3(edge_detection) },
++        { &CLSID_D2D1HighlightsShadows, X3(highlights_shadows) },
++        { &CLSID_D2D1Opacity, X3(opacity) },
++        { &CLSID_D2D1AlphaMask, X3(alpha_mask) },
++        { &CLSID_D2D1CrossFade, X3(cross_fade) },
++        { &CLSID_D2D1Tint, X3(tint) },
++        { &CLSID_D2D1WhiteLevelAdjustment, X3(white_level) },
++        { &CLSID_D2D1HdrToneMap, X3(hdr_tone_map) },
 +#undef X3
  #undef X2
  #undef X
      };
-@@ -2307,6 +2740,14 @@
+@@ -2192,8 +2942,9 @@
+                     FIXME("Initial value for property type %u is not handled.\n", p->type);
+             }
+ 
+-            if (src && p->size) memcpy(props->data.ptr + p->data.offset, src, p->size);
+         }
++        if (src && p->size)
++            memcpy(props->data.ptr + p->data.offset, src, p->size);
+         else if (p->size)
+             memset(props->data.ptr + p->data.offset, 0, p->size);
+     }
+@@ -2307,6 +3058,14 @@
      return S_OK;
  }
  
@@ -2778,7 +3157,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  static HRESULT d2d_effect_property_get_value(const struct d2d_effect_properties *properties,
          const struct d2d_effect_property *prop, D2D1_PROPERTY_TYPE type, BYTE *value, UINT32 size)
  {
-@@ -2316,7 +2757,7 @@
+@@ -2316,7 +3075,7 @@
  
      memset(value, 0, size);
  
@@ -2787,7 +3166,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
      /* Do not check sizes for variable-length properties. */
      if (prop->type != D2D1_PROPERTY_TYPE_STRING
              && prop->type != D2D1_PROPERTY_TYPE_BLOB
-@@ -2331,6 +2772,13 @@
+@@ -2331,6 +3090,13 @@
      switch (prop->type)
      {
          case D2D1_PROPERTY_TYPE_BLOB:
@@ -2801,7 +3180,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
              break;
          case D2D1_PROPERTY_TYPE_STRING:
              return d2d_effect_return_string(prop->data.ptr, (WCHAR *)value, size / sizeof(WCHAR));
-@@ -2354,20 +2802,50 @@
+@@ -2354,20 +3120,50 @@
  {
      struct d2d_effect *effect = properties->effect;
      if (prop->readonly || !effect) return E_INVALIDARG;
@@ -2854,7 +3233,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
              memcpy(properties->data.ptr + prop->data.offset, value, size);
              break;
          default:
-@@ -2386,8 +2864,12 @@
+@@ -2386,8 +3182,12 @@
      {
          p = &props->properties[i];
          free(p->name);
@@ -2868,7 +3247,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
          if (p->subproperties)
          {
              d2d_effect_properties_cleanup(p->subproperties);
-@@ -2470,17 +2952,35 @@
+@@ -2470,17 +3270,35 @@
  static HRESULT STDMETHODCALLTYPE d2d_effect_context_GetMaximumSupportedFeatureLevel(ID2D1EffectContext *iface,
          const D3D_FEATURE_LEVEL *levels, UINT32 level_count, D3D_FEATURE_LEVEL *max_level)
  {
@@ -2909,7 +3288,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_effect_context_CreateBlendTransform(ID2D1EffectContext *iface,
-@@ -2610,18 +3110,39 @@
+@@ -2610,18 +3428,39 @@
          const GUID *id,  const D2D1_RESOURCE_TEXTURE_PROPERTIES *texture_properties,
          const BYTE *data, const UINT32 *strides, UINT32 data_size, ID2D1ResourceTexture **texture)
  {
@@ -2953,7 +3332,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_effect_context_CreateVertexBuffer(ID2D1EffectContext *iface,
-@@ -2771,11 +3292,6 @@
+@@ -2771,11 +3610,6 @@
      ID2D1DeviceContext6_AddRef(&device_context->ID2D1DeviceContext6_iface);
  }
  
@@ -2965,7 +3344,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  static void d2d_effect_cleanup(struct d2d_effect *effect)
  {
      unsigned int i;
-@@ -2792,6 +3308,10 @@
+@@ -2792,6 +3626,10 @@
      d2d_effect_properties_cleanup(&effect->properties);
      if (effect->impl)
          ID2D1EffectImpl_Release(effect->impl);
@@ -2976,7 +3355,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_effect_QueryInterface(ID2D1Effect *iface, REFIID iid, void **out)
-@@ -3010,6 +3530,7 @@
+@@ -3010,6 +3848,7 @@
          memset(&effect->inputs[effect->input_count], 0, sizeof(*effect->inputs) * (count - effect->input_count));
      }
      effect->input_count = count;
@@ -2984,7 +3363,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  
      if (initialized)
      {
-@@ -3146,6 +3667,12 @@
+@@ -3146,6 +3985,12 @@
      d2d_effect_image_GetFactory,
  };
  
@@ -2997,7 +3376,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  static inline struct d2d_effect_properties *impl_from_ID2D1Properties(ID2D1Properties *iface)
  {
      return CONTAINING_RECORD(iface, struct d2d_effect_properties, ID2D1Properties_iface);
-@@ -3375,6 +3902,49 @@
+@@ -3375,6 +4220,49 @@
      return CONTAINING_RECORD(iface, struct d2d_render_info, ID2D1DrawInfo_iface);
  }
  
@@ -3047,7 +3426,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  static HRESULT STDMETHODCALLTYPE d2d_draw_info_QueryInterface(ID2D1DrawInfo *iface, REFIID iid,
          void **obj)
  {
-@@ -3410,11 +3980,17 @@
+@@ -3410,11 +4298,17 @@
  {
      struct d2d_render_info *render_info = impl_from_ID2D1DrawInfo(iface);
      ULONG refcount = InterlockedDecrement(&render_info->refcount);
@@ -3065,7 +3444,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  
      return refcount;
  }
-@@ -3422,44 +3998,44 @@
+@@ -3422,44 +4316,44 @@
  static HRESULT STDMETHODCALLTYPE d2d_draw_info_SetInputDescription(ID2D1DrawInfo *iface,
          UINT32 index, D2D1_INPUT_DESCRIPTION description)
  {
@@ -3120,7 +3499,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_draw_info_SetVertexShaderConstantBuffer(ID2D1DrawInfo *iface,
-@@ -3478,7 +4054,7 @@
+@@ -3478,7 +4372,7 @@
      TRACE("iface %p, id %s, options %u.\n", iface, debugstr_guid(id), options);
  
      render_info->mask |= D2D_RENDER_INFO_PIXEL_SHADER;
@@ -3129,7 +3508,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
      return S_OK;
  }
  
-@@ -3487,6 +4063,9 @@
+@@ -3487,6 +4381,9 @@
          const D2D1_BLEND_DESCRIPTION *description, const D2D1_VERTEX_RANGE *range,
          const GUID *shader)
  {
@@ -3139,7 +3518,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
      FIXME("iface %p, buffer %p, options %#x, description %p, range %p, shader %s stub.\n",
              iface, buffer, options, description, range, debugstr_guid(shader));
  
-@@ -3509,15 +4088,106 @@
+@@ -3509,15 +4406,106 @@
      d2d_draw_info_SetVertexProcessing,
  };
  
@@ -3246,7 +3625,15 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  
      *obj = object;
  
-@@ -3554,6 +4224,7 @@
+@@ -3530,6 +4518,7 @@
+     struct d2d_effect_context *effect_context;
+     const struct d2d_effect_registration *reg;
+     struct d2d_effect *object;
++    IUnknown *impl = NULL;
+     UINT32 input_count;
+     WCHAR clsidW[39];
+     HRESULT hr;
+@@ -3554,6 +4543,7 @@
      object->ID2D1Image_iface.lpVtbl = &d2d_effect_image_vtbl;
      object->refcount = 1;
      object->effect_context = effect_context;
@@ -3254,6 +3641,36 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  
      /* Create properties */
      d2d_effect_duplicate_properties(object, &object->properties, reg->properties);
+@@ -3573,12 +4563,17 @@
+         return hr;
+     }
+ 
+-    if (FAILED(hr = reg->factory((IUnknown **)&object->impl)))
++    if (FAILED(hr = reg->factory(&impl)))
+     {
+         WARN("Failed to create implementation object, hr %#lx.\n", hr);
+         ID2D1Effect_Release(&object->ID2D1Effect_iface);
+         return hr;
+     }
++    /* What the program gives is only an IUnknown. */
++    if (SUCCEEDED(IUnknown_QueryInterface(impl, &IID_ID2D1EffectImpl, (void **)&object->impl)) && object->impl)
++        IUnknown_Release(impl);
++    else
++        object->impl = (ID2D1EffectImpl *)impl;
+ 
+     if (FAILED(hr = ID2D1EffectImpl_Initialize(object->impl, &effect_context->ID2D1EffectContext_iface,
+             &object->graph->ID2D1TransformGraph_iface)))
+--- a/dlls/d2d1/factory.c
++++ b/dlls/d2d1/factory.c
+@@ -846,6 +846,8 @@
+     max_inputs = d2d_effect_properties_get_property_by_name(effect->properties, L"MaxInputs");
+     inputs = d2d_effect_properties_get_property_by_name(effect->properties, L"Inputs");
+ 
++    /* Reading the attributes left the reader on one of them, and an attribute is never an empty element. */
++    IXmlReader_MoveToElement(reader);
+     if (!IXmlReader_IsEmptyElement(reader))
+     {
+         while (parse_effect_get_next_xml_node(reader, XmlNodeType_None, L"Input", &depth) == S_OK)
 --- a/dlls/d2d1/geometry.c
 +++ b/dlls/d2d1/geometry.c
 @@ -4035,10 +4035,11 @@

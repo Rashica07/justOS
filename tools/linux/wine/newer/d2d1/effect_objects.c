@@ -158,6 +158,93 @@ static const ID2D1ColorContext1Vtbl d2d_color_context_vtbl =
     d2d_color_context_GetSimpleColorProfile,
 };
 
+/* An ICC profile (version 2.1) for a screen's colours: programs read its bytes. */
+
+static BYTE *icc_u32(BYTE *p, UINT32 v)
+{
+    p[0] = v >> 24;
+    p[1] = v >> 16;
+    p[2] = v >> 8;
+    p[3] = v;
+    return p + 4;
+}
+
+static BYTE *icc_xyz(BYTE *p, const float *v)
+{
+    unsigned int i;
+
+    p = icc_u32(icc_u32(p, 0x58595a20 /* XYZ */), 0);
+    for (i = 0; i < 3; ++i) p = icc_u32(p, (INT32)(v[i] * 65536.0f + 0.5f));
+    return p;
+}
+
+static const struct icc_colours
+{
+    const char *name;
+    /* The primaries, adapted to D50. */
+    float xyz[3][3];
+    /* 0 for sRGB's curve. */
+    float gamma;
+}
+icc_srgb = {"sRGB", {{0.43607f, 0.22249f, 0.01392f}, {0.38515f, 0.71687f, 0.09708f}, {0.14307f, 0.06061f, 0.71410f}}, 0.0f},
+icc_scrgb = {"scRGB", {{0.43607f, 0.22249f, 0.01392f}, {0.38515f, 0.71687f, 0.09708f}, {0.14307f, 0.06061f, 0.71410f}}, 1.0f},
+icc_adobe = {"RGB with a wide gamut", {{0.60974f, 0.31111f, 0.01947f}, {0.20528f, 0.62567f, 0.06087f}, {0.14919f, 0.06322f, 0.74457f}}, 2.19921875f};
+
+#define ICC_CURVE 1024
+
+static BYTE *icc_profile_create(const struct icc_colours *colours, UINT32 *size)
+{
+    static const UINT32 tags[] = {0x64657363 /* desc */, 0x63707274 /* cprt */, 0x77747074 /* wtpt */,
+            0x7258595a /* rXYZ */, 0x6758595a /* gXYZ */, 0x6258595a /* bXYZ */,
+            0x72545243 /* rTRC */, 0x67545243 /* gTRC */, 0x62545243 /* bTRC */};
+    static const float d50[3] = {0.96420f, 1.0f, 0.82491f};
+    UINT32 name = strlen(colours->name) + 1, points = colours->gamma == 0.0f ? ICC_CURVE : colours->gamma != 1.0f;
+    UINT32 sizes[ARRAY_SIZE(tags)] = {90 + name, 12, 20, 20, 20, 20, 12 + points * 2, 12 + points * 2, 12 + points * 2};
+    UINT32 offset = 128 + 4 + 12 * ARRAY_SIZE(tags), offsets[ARRAY_SIZE(tags)], i, j, v;
+    BYTE *data, *p;
+    float x;
+
+    for (i = 0; i < ARRAY_SIZE(tags); ++i)
+    {
+        /* The three curves are the same one. */
+        offsets[i] = i > 6 ? offsets[6] : offset;
+        if (i <= 6) offset = (offset + sizes[i] + 3) & ~3u;
+    }
+    if (!(data = calloc(1, offset))) return NULL;
+    *size = offset;
+
+    icc_u32(data, offset);
+    icc_u32(data + 8, 0x02100000);
+    icc_u32(data + 12, 0x6d6e7472 /* mntr */);
+    icc_u32(data + 16, 0x52474220 /* RGB */);
+    icc_u32(data + 20, 0x58595a20 /* XYZ */);
+    icc_u32(icc_u32(data + 24, (2000u << 16) | 1), 1u << 16); /* 1 January 2000 */
+    icc_u32(data + 36, 0x61637370 /* acsp */);
+    for (i = 0; i < 3; ++i) icc_u32(data + 68 + 4 * i, (UINT32)(d50[i] * 65536.0f + 0.5f));
+
+    p = icc_u32(data + 128, ARRAY_SIZE(tags));
+    for (i = 0; i < ARRAY_SIZE(tags); ++i) p = icc_u32(icc_u32(icc_u32(p, tags[i]), offsets[i]), sizes[i]);
+
+    p = icc_u32(data + offsets[0], tags[0]);
+    memcpy(icc_u32(p + 4, name), colours->name, name);
+    p = icc_u32(data + offsets[1], 0x74657874 /* text */);
+    memcpy(p + 4, "CC0", 4);
+    icc_xyz(data + offsets[2], d50);
+    for (i = 0; i < 3; ++i) icc_xyz(data + offsets[3 + i], colours->xyz[i]);
+
+    p = icc_u32(data + offsets[6], 0x63757276 /* curv */);
+    p = icc_u32(p + 4, points);
+    for (j = 0; j < points; ++j, p += 2)
+    {
+        x = j / (ICC_CURVE - 1.0f);
+        if (colours->gamma != 0.0f) v = colours->gamma * 256.0f + 0.5f;
+        else v = (x <= 0.04045f ? x / 12.92f : powf((x + 0.055f) / 1.055f, 2.4f)) * 65535.0f + 0.5f;
+        p[0] = v >> 8;
+        p[1] = v;
+    }
+    return data;
+}
+
 static struct d2d_color_context *color_context_alloc(ID2D1Factory *factory, D2D1_COLOR_CONTEXT_TYPE type,
         D2D1_COLOR_SPACE space)
 {
@@ -171,6 +258,12 @@ static struct d2d_color_context *color_context_alloc(ID2D1Factory *factory, D2D1
     object->space = space;
     object->dxgi_space = space == D2D1_COLOR_SPACE_SRGB ? DXGI_COLOR_SPACE_RGB_FULL_G22_NONE_P709
             : space == D2D1_COLOR_SPACE_SCRGB ? DXGI_COLOR_SPACE_RGB_FULL_G10_NONE_P709 : DXGI_COLOR_SPACE_CUSTOM;
+    if (space != D2D1_COLOR_SPACE_CUSTOM && !(object->profile = icc_profile_create(
+            space == D2D1_COLOR_SPACE_SRGB ? &icc_srgb : &icc_scrgb, &object->profile_size)))
+    {
+        ID2D1ColorContext1_Release(&object->ID2D1ColorContext1_iface);
+        return NULL;
+    }
     return object;
 }
 
@@ -241,7 +334,11 @@ HRESULT d2d_color_context_create_from_wic(ID2D1Factory *factory, IWICColorContex
     {
         case WICColorContextExifColorSpace:
             if (FAILED(hr = IWICColorContext_GetExifColorSpace(wic, &exif))) return hr;
-            return d2d_color_context_create(factory, D2D1_COLOR_SPACE_SRGB, NULL, 0, context);
+            if (exif != 2) return d2d_color_context_create(factory, D2D1_COLOR_SPACE_SRGB, NULL, 0, context);
+            if (!(data = icc_profile_create(&icc_adobe, &size))) return E_OUTOFMEMORY;
+            hr = d2d_color_context_create(factory, D2D1_COLOR_SPACE_CUSTOM, data, size, context);
+            free(data);
+            return hr;
         case WICColorContextProfile:
             if (FAILED(hr = IWICColorContext_GetProfileBytes(wic, 0, NULL, &size))) return hr;
             if (!(data = malloc(max(size, 1)))) return E_OUTOFMEMORY;
@@ -291,6 +388,143 @@ bool d2d_color_context_is_linear(ID2D1ColorContext *iface)
     context = impl_from_ID2D1ColorContext1((ID2D1ColorContext1 *)iface);
     if (context->type == D2D1_COLOR_CONTEXT_TYPE_SIMPLE) return context->simple.gamma == D2D1_GAMMA1_G10;
     return context->dxgi_space == DXGI_COLOR_SPACE_RGB_FULL_G10_NONE_P709;
+}
+
+/* Tables of colours. */
+
+struct d2d_lookup_table
+{
+    ID2D1LookupTable3D ID2D1LookupTable3D_iface;
+    LONG refcount;
+
+    ID2D1Factory *factory;
+    ID3D11ShaderResourceView *view;
+    UINT32 extents[3];
+};
+
+static inline struct d2d_lookup_table *impl_from_ID2D1LookupTable3D(ID2D1LookupTable3D *iface)
+{
+    return CONTAINING_RECORD(iface, struct d2d_lookup_table, ID2D1LookupTable3D_iface);
+}
+
+static HRESULT STDMETHODCALLTYPE d2d_lookup_table_QueryInterface(ID2D1LookupTable3D *iface, REFIID iid, void **out)
+{
+    TRACE("iface %p, iid %s, out %p.\n", iface, debugstr_guid(iid), out);
+
+    if (IsEqualGUID(iid, &IID_ID2D1LookupTable3D)
+            || IsEqualGUID(iid, &IID_ID2D1Resource)
+            || IsEqualGUID(iid, &IID_IUnknown))
+    {
+        ID2D1LookupTable3D_AddRef(iface);
+        *out = iface;
+        return S_OK;
+    }
+
+    WARN("%s not implemented, returning E_NOINTERFACE.\n", debugstr_guid(iid));
+    *out = NULL;
+    return E_NOINTERFACE;
+}
+
+static ULONG STDMETHODCALLTYPE d2d_lookup_table_AddRef(ID2D1LookupTable3D *iface)
+{
+    struct d2d_lookup_table *table = impl_from_ID2D1LookupTable3D(iface);
+    ULONG refcount = InterlockedIncrement(&table->refcount);
+
+    TRACE("%p increasing refcount to %lu.\n", iface, refcount);
+    return refcount;
+}
+
+static ULONG STDMETHODCALLTYPE d2d_lookup_table_Release(ID2D1LookupTable3D *iface)
+{
+    struct d2d_lookup_table *table = impl_from_ID2D1LookupTable3D(iface);
+    ULONG refcount = InterlockedDecrement(&table->refcount);
+
+    TRACE("%p decreasing refcount to %lu.\n", iface, refcount);
+    if (!refcount)
+    {
+        ID3D11ShaderResourceView_Release(table->view);
+        ID2D1Factory_Release(table->factory);
+        free(table);
+    }
+    return refcount;
+}
+
+static void STDMETHODCALLTYPE d2d_lookup_table_GetFactory(ID2D1LookupTable3D *iface, ID2D1Factory **factory)
+{
+    TRACE("iface %p, factory %p.\n", iface, factory);
+    ID2D1Factory_AddRef(*factory = impl_from_ID2D1LookupTable3D(iface)->factory);
+}
+
+static const ID2D1LookupTable3DVtbl d2d_lookup_table_vtbl =
+{
+    d2d_lookup_table_QueryInterface,
+    d2d_lookup_table_AddRef,
+    d2d_lookup_table_Release,
+    d2d_lookup_table_GetFactory,
+};
+
+HRESULT d2d_lookup_table_create(ID2D1Factory *factory, ID3D11Device1 *device, D2D1_BUFFER_PRECISION precision,
+        const UINT32 *extents, const BYTE *data, UINT32 data_size, const UINT32 *strides, ID2D1LookupTable3D **table)
+{
+    struct d2d_lookup_table *object;
+    D3D11_SUBRESOURCE_DATA init;
+    ID3D11Texture3D *texture;
+    D3D11_TEXTURE3D_DESC desc;
+    unsigned int pixel_size;
+    HRESULT hr;
+
+    *table = NULL;
+    memset(&desc, 0, sizeof(desc));
+    switch (precision)
+    {
+        case D2D1_BUFFER_PRECISION_8BPC_UNORM: desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM; pixel_size = 4; break;
+        case D2D1_BUFFER_PRECISION_8BPC_UNORM_SRGB: desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB; pixel_size = 4; break;
+        case D2D1_BUFFER_PRECISION_16BPC_UNORM: desc.Format = DXGI_FORMAT_R16G16B16A16_UNORM; pixel_size = 8; break;
+        case D2D1_BUFFER_PRECISION_16BPC_FLOAT: desc.Format = DXGI_FORMAT_R16G16B16A16_FLOAT; pixel_size = 8; break;
+        case D2D1_BUFFER_PRECISION_32BPC_FLOAT: desc.Format = DXGI_FORMAT_R32G32B32A32_FLOAT; pixel_size = 16; break;
+        default: return E_INVALIDARG;
+    }
+    if (!extents[0] || !extents[1] || !extents[2] || extents[0] > 256 || extents[1] > 256 || extents[2] > 256
+            || strides[0] < extents[0] * pixel_size
+            || (UINT64)strides[1] * (extents[2] - 1) + (UINT64)strides[0] * (extents[1] - 1) + extents[0] * pixel_size > data_size)
+        return E_INVALIDARG;
+
+    if (!(object = calloc(1, sizeof(*object)))) return E_OUTOFMEMORY;
+    desc.Width = extents[0];
+    desc.Height = extents[1];
+    desc.Depth = extents[2];
+    desc.MipLevels = 1;
+    desc.Usage = D3D11_USAGE_IMMUTABLE;
+    desc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+    init.pSysMem = data;
+    init.SysMemPitch = strides[0];
+    init.SysMemSlicePitch = strides[1];
+    if (SUCCEEDED(hr = ID3D11Device1_CreateTexture3D(device, &desc, &init, &texture)))
+    {
+        hr = ID3D11Device1_CreateShaderResourceView(device, (ID3D11Resource *)texture, NULL, &object->view);
+        ID3D11Texture3D_Release(texture);
+    }
+    if (FAILED(hr))
+    {
+        free(object);
+        return hr;
+    }
+    object->ID2D1LookupTable3D_iface.lpVtbl = &d2d_lookup_table_vtbl;
+    object->refcount = 1;
+    memcpy(object->extents, extents, sizeof(object->extents));
+    ID2D1Factory_AddRef(object->factory = factory);
+    *table = &object->ID2D1LookupTable3D_iface;
+    return S_OK;
+}
+
+ID3D11ShaderResourceView *d2d_lookup_table_view(IUnknown *iface, UINT32 extents[3])
+{
+    struct d2d_lookup_table *table;
+
+    if (!iface || iface->lpVtbl != (const IUnknownVtbl *)&d2d_lookup_table_vtbl) return NULL;
+    table = impl_from_ID2D1LookupTable3D((ID2D1LookupTable3D *)iface);
+    memcpy(extents, table->extents, sizeof(table->extents));
+    return table->view;
 }
 
 /* Resource textures. */

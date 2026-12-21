@@ -141,7 +141,7 @@ jobs:
               # newest version in Microsoft's winget manifests (the x64 one, else the first).
               winget:*) id=${src#winget:}; first=$(printf %s "${id:0:1}" | tr A-Z a-z)
                     mp="manifests/$first/${id//.//}"
-                    ver=$(gh api "repos/microsoft/winget-pkgs/contents/$mp" --jq '.[] | select(.type == "dir") | .name' | sort -V | tail -1)
+                    ver=$(gh api "repos/microsoft/winget-pkgs/contents/$mp" --jq '.[] | select(.type == "dir") | .name | select(test("^v?[0-9]"))' | sort -V | tail -1)
                     url=$(curl -fsSL "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/$mp/$ver/$id.installer.yaml" | tr -d "'\"\r" | awk '/Architecture: *x64/ {x=1} /InstallerUrl:/ {u=$2; if (!f) f=u; if (x && !g) g=u; x=0} END {print (g ? g : f)}')
                     echo "winget $id $ver: $url"
                     [ -n "$url" ] && curl -fsSL --retry 3 -o "build/dl/$name" "$url" ;;

@@ -127,6 +127,23 @@ enum shader_id
     SHADER_TO_SRGB,
     SHADER_LIGHT,
     SHADER_TURBULENCE,
+    SHADER_CONTRAST,
+    SHADER_RGB_TO_HUE,
+    SHADER_HUE_TO_RGB,
+    SHADER_CHROMA_KEY,
+    SHADER_EMBOSS,
+    SHADER_SCALE_COLOUR,
+    SHADER_INVERT,
+    SHADER_POSTERIZE,
+    SHADER_SHARPEN,
+    SHADER_VIGNETTE,
+    SHADER_EDGES,
+    SHADER_HIGHLIGHTS,
+    SHADER_MASK,
+    SHADER_CROSS_FADE,
+    SHADER_TONE_MAP,
+    SHADER_YCBCR,
+    SHADER_LUT_3D,
     SHADER_BLEND,
     SHADER_COUNT = SHADER_BLEND + D2D1_BLEND_MODE_DIVISION + 1,
 };
@@ -361,6 +378,173 @@ shaders[SHADER_BLEND] =
         "    }\n"
         "    if (p[1].z == 0.0) v = (v + 1.0) * 0.5;\n"
         "    return premultiplied(saturate(v));\n"
+        "}\n"},
+    /* p[0].xyz: the table's size, p[0].w: straight colours. */
+    [SHADER_LUT_3D] = {
+        "Texture3D lut : register(t2);\nSamplerState s2 : register(s2);\n", ps_main1,
+        "{\n"
+        "    float4 v = t0.Sample(s0, uv0.xy);\n"
+        "    if (p[0].w == 0.0) v = straight(v);\n"
+        "    v.rgb = lut.SampleLevel(s2, (saturate(v.rgb) * (p[0].xyz - 1.0) + 0.5) / p[0].xyz, 0.0).rgb;\n"
+        "    if (p[0].w == 0.0) v = premultiplied(v);\n"
+        "    return v;\n"
+        "}\n"},
+    /* p[0].x: the slope, p[0].y: clamp the input. */
+    [SHADER_CONTRAST] = {
+        "", ps_main1,
+        "{\n"
+        "    float4 v = straight(t0.Sample(s0, uv0.xy));\n"
+        "    if (p[0].y != 0.0) v = saturate(v);\n"
+        "    v.rgb = lerp(float3(0.5, 0.5, 0.5), v.rgb, p[0].x);\n"
+        "    return premultiplied(saturate(v));\n"
+        "}\n"},
+    /* p[0].x: 0 for HSV, 1 for HSL. The result is not premultiplied. */
+    [SHADER_RGB_TO_HUE] = {
+        "", ps_main1,
+        "{\n"
+        "    float4 v = straight(t0.Sample(s0, uv0.xy));\n"
+        "    float x = max(v.r, max(v.g, v.b)), n = min(v.r, min(v.g, v.b)), c = x - n, h = 0.0, s = 0.0, l = (x + n) * 0.5;\n"
+        "    if (c > 0.0)\n"
+        "    {\n"
+        "        if (x == v.r) h = (v.g - v.b) / c + (v.g < v.b ? 6.0 : 0.0);\n"
+        "        else if (x == v.g) h = (v.b - v.r) / c + 2.0;\n"
+        "        else h = (v.r - v.g) / c + 4.0;\n"
+        "        if (p[0].x == 0.0) s = c / x;\n"
+        "        else s = c / max(1.0 - abs(2.0 * l - 1.0), 0.00001);\n"
+        "    }\n"
+        "    return float4(h / 6.0, s, p[0].x == 0.0 ? x : l, v.a);\n"
+        "}\n"},
+    /* p[0].x: 0 for HSV, 1 for HSL. */
+    [SHADER_HUE_TO_RGB] = {
+        "", ps_main1,
+        "{\n"
+        "    float4 v = t0.Sample(s0, uv0.xy);\n"
+        "    float h = frac(v.x) * 6.0;\n"
+        "    float3 q = saturate(float3(abs(h - 3.0) - 1.0, 2.0 - abs(h - 2.0), 2.0 - abs(h - 4.0)));\n"
+        "    if (p[0].x == 0.0) q = v.z * lerp(float3(1.0, 1.0, 1.0), q, v.y);\n"
+        "    else q = v.z + (q - 0.5) * (1.0 - abs(2.0 * v.z - 1.0)) * v.y;\n"
+        "    return premultiplied(float4(q, v.a));\n"
+        "}\n"},
+    /* p[0]: the colour and the tolerance, p[1].x: invert, p[1].y: feather. */
+    [SHADER_CHROMA_KEY] = {
+        "", ps_main1,
+        "{\n"
+        "    float4 v = straight(t0.Sample(s0, uv0.xy));\n"
+        "    float3 e = v.rgb - p[0].rgb;\n"
+        "    float q = sqrt(dot(e, e) / 3.0), k;\n"
+        "    if (p[1].y != 0.0) k = p[0].w > 0.0 ? smoothstep(p[0].w * 0.5, p[0].w * 1.5, q) : (q > 0.0 ? 1.0 : 0.0);\n"
+        "    else k = q > p[0].w ? 1.0 : 0.0;\n"
+        "    if (p[1].x != 0.0) k = 1.0 - k;\n"
+        "    v.a *= k;\n"
+        "    return premultiplied(v);\n"
+        "}\n"},
+    /* p[0].xy: the direction, p[0].z: the height. */
+    [SHADER_EMBOSS] = {
+        "float grey(float2 uv) { return dot(t0.SampleLevel(s0, uv, 0.0).rgb, float3(0.299, 0.587, 0.114)); }\n", ps_main1,
+        "{\n"
+        "    float a = t0.SampleLevel(s0, uv0.xy, 0.0).a;\n"
+        "    float2 d = p[0].xy * uv0.zw;\n"
+        "    float q = saturate(0.5 * a + p[0].z * (grey(uv0.xy + d) - grey(uv0.xy - d)));\n"
+        "    return float4(min(q, a).xxx, a);\n"
+        "}\n"},
+    /* p[0]: the factors, p[1].x: clamp. */
+    [SHADER_SCALE_COLOUR] = {
+        "", ps_main1,
+        "{\n"
+        "    float4 v = t0.Sample(s0, uv0.xy) * p[0];\n"
+        "    if (p[1].x != 0.0) v = saturate(v);\n"
+        "    return v;\n"
+        "}\n"},
+    [SHADER_INVERT] = {
+        "", ps_main1,
+        "{\n"
+        "    float4 v = t0.Sample(s0, uv0.xy);\n"
+        "    return float4(v.a - v.rgb, v.a);\n"
+        "}\n"},
+    /* p[0]: how many values. */
+    [SHADER_POSTERIZE] = {
+        "", ps_main1,
+        "{\n"
+        "    float4 v = saturate(straight(t0.Sample(s0, uv0.xy)));\n"
+        "    v.rgb = min(floor(v.rgb * p[0].rgb), p[0].rgb - 1.0) / (p[0].rgb - 1.0);\n"
+        "    return premultiplied(v);\n"
+        "}\n"},
+    /* p[0].x: how much, p[0].y: from which difference. */
+    [SHADER_SHARPEN] = {
+        "", ps_main1,
+        "{\n"
+        "    float4 v = t0.SampleLevel(s0, uv0.xy, 0.0);\n"
+        "    float2 e = uv0.zw;\n"
+        "    float3 m = (t0.SampleLevel(s0, uv0.xy + float2(e.x, 0.0), 0.0).rgb + t0.SampleLevel(s0, uv0.xy - float2(e.x, 0.0), 0.0).rgb\n"
+        "            + t0.SampleLevel(s0, uv0.xy + float2(0.0, e.y), 0.0).rgb + t0.SampleLevel(s0, uv0.xy - float2(0.0, e.y), 0.0).rgb) * 0.25;\n"
+        "    float3 d = v.rgb - m;\n"
+        "    if (max(abs(d.r), max(abs(d.g), abs(d.b))) < p[0].y) return v;\n"
+        "    return float4(clamp(v.rgb + d * p[0].x, 0.0, v.a), v.a);\n"
+        "}\n"},
+    /* p[0]: the colour, p[1]: the middle and 1 / half the size, p[2]: where it begins and ends. */
+    [SHADER_VIGNETTE] = {
+        "", ps_main1,
+        "{\n"
+        "    float4 v = t0.Sample(s0, uv0.xy);\n"
+        "    float2 q = abs((scene.xy - p[1].xy) * p[1].zw);\n"
+        "    float k = smoothstep(p[2].x, max(p[2].y, p[2].x + 0.0001), length(q)) * p[0].w;\n"
+        "    v.rgb = lerp(v.rgb, p[0].rgb * v.a, k);\n"
+        "    return v;\n"
+        "}\n"},
+    /* p[0].x: the strength, p[0].y: 2 for Sobel, 1 for Prewitt, p[0].z: over the input. */
+    [SHADER_EDGES] = {
+        "float3 at(float2 uv, float x, float y) { return t0.SampleLevel(s0, uv + float2(x, y), 0.0).rgb; }\n", ps_main1,
+        "{\n"
+        "    float2 e = uv0.zw, u = uv0.xy;\n"
+        "    float4 v = t0.SampleLevel(s0, u, 0.0);\n"
+        "    float w = p[0].y;\n"
+        "    float3 a = at(u, -e.x, -e.y), b = at(u, 0.0, -e.y), c = at(u, e.x, -e.y), d = at(u, -e.x, 0.0), f = at(u, e.x, 0.0);\n"
+        "    float3 g = at(u, -e.x, e.y), h = at(u, 0.0, e.y), i = at(u, e.x, e.y);\n"
+        "    float3 x = c + w * f + i - a - w * d - g, y = g + w * h + i - a - w * b - c;\n"
+        "    float3 q = saturate(sqrt(x * x + y * y) * p[0].x / (w + 2.0) * 2.0);\n"
+        "    if (p[0].z != 0.0) return float4(min(v.rgb + q * v.a, v.a), v.a);\n"
+        "    return float4(min(q, v.a), v.a);\n"
+        "}\n"},
+    /* t1: the blurred input. p[0]: highlights, shadows, clarity, 1 if the input is sRGB. */
+    [SHADER_HIGHLIGHTS] = {
+        "float curve(float v) { return v <= 0.0031308 ? v * 12.92 : 1.055 * pow(abs(v), 1.0 / 2.4) - 0.055; }\n", ps_main2,
+        "{\n"
+        "    float4 v = straight(t0.Sample(s0, uv0.xy)), m = straight(t1.Sample(s1, uv1.xy));\n"
+        "    float l = saturate(dot(v.rgb, float3(0.299, 0.587, 0.114))), b = saturate(dot(m.rgb, float3(0.299, 0.587, 0.114)));\n"
+        "    if (p[0].w == 0.0) b = curve(b);\n"
+        "    float n = l + p[0].y * 0.5 * (1.0 - smoothstep(0.0, 0.6, b)) * (1.0 - l) * (p[0].y < 0.0 ? 2.0 * l : 1.0);\n"
+        "    n += p[0].x * 0.5 * smoothstep(0.4, 1.0, b) * (p[0].x < 0.0 ? l : 1.0 - l);\n"
+        "    n = max(n + p[0].z * 0.5 * (l - b), 0.0);\n"
+        "    v.rgb = l > 0.0 ? v.rgb * (n / l) : float3(n, n, n);\n"
+        "    return premultiplied(saturate(v));\n"
+        "}\n"},
+    [SHADER_MASK] = {
+        "", ps_main2,
+        "{\n"
+        "    return t0.Sample(s0, uv0.xy) * t1.Sample(s1, uv1.xy).a;\n"
+        "}\n"},
+    [SHADER_CROSS_FADE] = {
+        "", ps_main2,
+        "{\n"
+        "    return lerp(t1.Sample(s1, uv1.xy), t0.Sample(s0, uv0.xy), p[0].x);\n"
+        "}\n"},
+    /* p[0].x: the brightest white of the input, in units of the output's. */
+    [SHADER_TONE_MAP] = {
+        "", ps_main1,
+        "{\n"
+        "    float4 v = straight(t0.Sample(s0, uv0.xy));\n"
+        "    float l = dot(v.rgb, float3(0.2126, 0.7152, 0.0722));\n"
+        "    if (l > 0.0) v.rgb *= (1.0 + l / (p[0].x * p[0].x)) / (1.0 + l);\n"
+        "    return premultiplied(v);\n"
+        "}\n"},
+    /* p[0], p[1].xy: from the output to the chroma plane, p[2]: its place and size. */
+    [SHADER_YCBCR] = {
+        "", ps_main2,
+        "{\n"
+        "    float y = t0.Sample(s0, uv0.xy).r;\n"
+        "    float2 q = scene.x * p[0].xy + scene.y * p[0].zw + p[1].xy;\n"
+        "    float2 c = t1.SampleLevel(s0, (q - p[2].xy) * p[2].zw, 0.0).rg - 128.0 / 255.0;\n"
+        "    return float4(saturate(float3(y + 1.402 * c.y, y - 0.344136 * c.x - 0.714136 * c.y, y + 1.772 * c.x)), 1.0);\n"
         "}\n"},
 };
 
@@ -892,8 +1076,10 @@ static HRESULT shade(struct renderer *r, unsigned int id, const void *constants,
     pass.samplers[0] = sampler;
     if (table)
     {
-        pass.resources[1] = table;
-        pass.resource_samplers[1] = get_sampler(r, id == SHADER_CONVOLVE ? D3D11_FILTER_MIN_MAG_MIP_POINT
+        unsigned int slot = id == SHADER_LUT_3D ? 2 : 1;
+
+        pass.resources[slot] = table;
+        pass.resource_samplers[slot] = get_sampler(r, id == SHADER_CONVOLVE ? D3D11_FILTER_MIN_MAG_MIP_POINT
                 : D3D11_FILTER_MIN_MAG_MIP_LINEAR, D3D11_TEXTURE_ADDRESS_CLAMP, D3D11_TEXTURE_ADDRESS_CLAMP);
     }
     if (FAILED(hr = image_create(r, rect, format, false, out))) return hr;
@@ -2292,8 +2478,453 @@ static HRESULT bitmap_source_render(struct renderer *r, const struct frame *f, c
             !prop_uint(f, D2D1_BITMAPSOURCE_PROP_INTERPOLATION_MODE), true, wanted, out);
 }
 
+/* The effects Windows 10 added, and the histogram. */
+
+static HRESULT contrast_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float v = min(max(prop_float(f, 0), -1.0f), 1.0f), c[4] = {v < 0.0f ? 1.0f + v : 1.0f / max(1.0f - v, 0.001f)};
+
+    c[1] = !!prop_uint(f, 1);
+    return pixel_effect(r, f, SHADER_CONTRAST, c, sizeof(c), DXGI_FORMAT_UNKNOWN, wanted, out);
+}
+
+static HRESULT rgb_to_hue_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float c[4] = {prop_uint(f, 0)};
+    return pixel_effect(r, f, SHADER_RGB_TO_HUE, c, sizeof(c), DXGI_FORMAT_R16G16B16A16_FLOAT, wanted, out);
+}
+
+static HRESULT hue_to_rgb_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float c[4] = {prop_uint(f, 0)};
+    return pixel_effect(r, f, SHADER_HUE_TO_RGB, c, sizeof(c), DXGI_FORMAT_UNKNOWN, wanted, out);
+}
+
+static HRESULT chroma_key_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float c[2][4] = {{0.0f}};
+
+    prop_floats(f, 0, c[0], 3);
+    c[0][3] = prop_float(f, 1);
+    c[1][0] = !!prop_uint(f, 2);
+    c[1][1] = !!prop_uint(f, 3);
+    return pixel_effect(r, f, SHADER_CHROMA_KEY, c, sizeof(c), DXGI_FORMAT_UNKNOWN, wanted, out);
+}
+
+/* A shader that looks at the pixels around each one. */
+static HRESULT around_effect(struct renderer *r, const struct frame *f, unsigned int id, const float *constants,
+        size_t size, double around, const D2D1_RECT_L *wanted, struct render_image **out)
+{
+    struct render_image *input;
+    D2D1_RECT_L rect, bounds;
+    HRESULT hr;
+
+    if (FAILED(hr = input_bounds(r, f, 0, &bounds))) return hr;
+    rect = rect_grow(wanted, around, around);
+    rect = rect_and(&rect, &bounds);
+    if (FAILED(hr = input_render(r, f, 0, &rect, &input))) return hr;
+    hr = shade(r, id, constants, size, &input, 1, get_sampler(r, D3D11_FILTER_MIN_MAG_MIP_LINEAR,
+            D3D11_TEXTURE_ADDRESS_CLAMP, D3D11_TEXTURE_ADDRESS_CLAMP), NULL, wanted, format_for(&input, 1), out);
+    image_release(input);
+    return hr;
+}
+
+static HRESULT emboss_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float a = prop_float(f, 1) * M_PI / 180.0f, c[4] = {cosf(a), sinf(a), prop_float(f, 0)};
+    return around_effect(r, f, SHADER_EMBOSS, c, sizeof(c), 2.0, wanted, out);
+}
+
+static HRESULT sharpen_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float c[4] = {prop_float(f, 0), prop_float(f, 1)};
+    return around_effect(r, f, SHADER_SHARPEN, c, sizeof(c), 2.0, wanted, out);
+}
+
+static HRESULT scale_colour(struct renderer *r, const struct frame *f, float red, float green, float blue, float alpha,
+        bool clamp, DXGI_FORMAT format, const D2D1_RECT_L *wanted, struct render_image **out)
+{
+    float c[2][4] = {{red, green, blue, alpha}, {clamp}};
+    return pixel_effect(r, f, SHADER_SCALE_COLOUR, c, sizeof(c), format, wanted, out);
+}
+
+static HRESULT exposure_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float k = exp2f(prop_float(f, 0));
+    return scale_colour(r, f, k, k, k, 1.0f, false, DXGI_FORMAT_UNKNOWN, wanted, out);
+}
+
+static HRESULT temperature_tint_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float t = prop_float(f, 0), g = prop_float(f, 1);
+    return scale_colour(r, f, 1.0f + 0.25f * t + 0.125f * g, 1.0f - 0.25f * g, 1.0f - 0.25f * t + 0.125f * g, 1.0f,
+            false, DXGI_FORMAT_UNKNOWN, wanted, out);
+}
+
+static HRESULT opacity_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float k = prop_float(f, 0);
+    return scale_colour(r, f, k, k, k, k, false, DXGI_FORMAT_UNKNOWN, wanted, out);
+}
+
+static HRESULT tint_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float v[4];
+
+    prop_floats(f, 0, v, 4);
+    return scale_colour(r, f, v[0] * v[3], v[1] * v[3], v[2] * v[3], v[3], !!prop_uint(f, 1),
+            DXGI_FORMAT_UNKNOWN, wanted, out);
+}
+
+static HRESULT white_level_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float to = prop_float(f, 1), k = to > 0.0f ? prop_float(f, 0) / to : 1.0f;
+    return scale_colour(r, f, k, k, k, 1.0f, false, DXGI_FORMAT_R16G16B16A16_FLOAT, wanted, out);
+}
+
+static HRESULT invert_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    return pixel_effect(r, f, SHADER_INVERT, NULL, 0, DXGI_FORMAT_UNKNOWN, wanted, out);
+}
+
+static HRESULT posterize_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float c[4] = {0.0f};
+    unsigned int i;
+
+    for (i = 0; i < 3; ++i) c[i] = max(prop_uint(f, i), 2);
+    return pixel_effect(r, f, SHADER_POSTERIZE, c, sizeof(c), DXGI_FORMAT_UNKNOWN, wanted, out);
+}
+
+static HRESULT sepia_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    static const float sepia[3][3] = {{0.393f, 0.769f, 0.189f}, {0.349f, 0.686f, 0.168f}, {0.272f, 0.534f, 0.131f}};
+    float k = min(max(prop_float(f, 0), 0.0f), 1.0f), v[3][3];
+    unsigned int i, j;
+
+    for (i = 0; i < 3; ++i)
+        for (j = 0; j < 3; ++j) v[i][j] = sepia[i][j] * k + (i == j ? 1.0f - k : 0.0f);
+    return rgb_matrix_render(r, f, v, wanted, out);
+}
+
+static HRESULT vignette_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float c[3][4] = {{0.0f}}, strength = min(max(prop_float(f, 2), 0.0f), 1.0f);
+    D2D1_RECT_L rect;
+    HRESULT hr;
+
+    if (FAILED(hr = input_bounds(r, f, 0, &rect))) return hr;
+    if (rect_is_infinite(&rect)) rect = *wanted;
+    prop_floats(f, 0, c[0], 4);
+    c[1][0] = (rect.left + (double)rect.right) * 0.5;
+    c[1][1] = (rect.top + (double)rect.bottom) * 0.5;
+    c[1][2] = 2.0 / ((double)rect.right - rect.left);
+    c[1][3] = 2.0 / ((double)rect.bottom - rect.top);
+    /* The corners are at the square root of two. */
+    c[2][0] = (1.0f - strength) * M_SQRT2;
+    c[2][1] = c[2][0] + min(max(prop_float(f, 1), 0.0f), 1.0f) * M_SQRT2;
+    if (strength == 0.0f) c[0][3] = 0.0f;
+    return pixel_effect(r, f, SHADER_VIGNETTE, c, sizeof(c), DXGI_FORMAT_UNKNOWN, wanted, out);
+}
+
+/* The input, blurred with the input's edges repeated; "grow" more pixels than wanted. */
+static HRESULT blurred_input(struct renderer *r, const struct frame *f, float radius, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    if (radius <= 0.0f) return input_render(r, f, 0, wanted, out);
+    return blur(r, f, radius, radius, true, wanted, out);
+}
+
+static HRESULT edge_detection_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float c[4] = {prop_float(f, 0), prop_uint(f, 2) ? 1.0f : 2.0f, !!prop_uint(f, 3)};
+    struct render_image *input;
+    D2D1_RECT_L rect, bounds;
+    HRESULT hr;
+
+    if (FAILED(hr = input_bounds(r, f, 0, &bounds))) return hr;
+    rect = rect_grow(wanted, 1.0, 1.0);
+    rect = rect_and(&rect, &bounds);
+    if (FAILED(hr = blurred_input(r, f, prop_float(f, 1), &rect, &input))) return hr;
+    hr = shade(r, SHADER_EDGES, c, sizeof(c), &input, 1, get_sampler(r, D3D11_FILTER_MIN_MAG_MIP_LINEAR,
+            D3D11_TEXTURE_ADDRESS_CLAMP, D3D11_TEXTURE_ADDRESS_CLAMP), NULL, wanted, format_for(&input, 1), out);
+    image_release(input);
+    return hr;
+}
+
+static HRESULT highlights_shadows_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float c[4] = {prop_float(f, 0), prop_float(f, 1), prop_float(f, 2), prop_uint(f, 3)};
+    struct render_image *inputs[2] = {NULL, NULL};
+    HRESULT hr;
+
+    if (SUCCEEDED(hr = input_render(r, f, 0, wanted, &inputs[0]))
+            && SUCCEEDED(hr = blurred_input(r, f, prop_float(f, 4), wanted, &inputs[1])))
+        hr = shade(r, SHADER_HIGHLIGHTS, c, sizeof(c), inputs, 2, NULL, NULL, wanted, format_for(inputs, 1), out);
+    image_release(inputs[0]);
+    image_release(inputs[1]);
+    return hr;
+}
+
+static HRESULT intersection_bounds(struct renderer *r, const struct frame *f, D2D1_RECT_L *rect)
+{
+    D2D1_RECT_L a, b;
+    HRESULT hr;
+
+    if (FAILED(hr = input_bounds(r, f, 0, &a)) || FAILED(hr = input_bounds(r, f, 1, &b))) return hr;
+    *rect = rect_and(&a, &b);
+    return S_OK;
+}
+
+static HRESULT alpha_mask_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    return two_inputs(r, f, SHADER_MASK, NULL, 0, wanted, out);
+}
+
+static HRESULT cross_fade_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float c[4] = {prop_float(f, 0)};
+    return two_inputs(r, f, SHADER_CROSS_FADE, c, sizeof(c), wanted, out);
+}
+
+static HRESULT hdr_tone_map_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    float to = prop_float(f, 1), from = prop_float(f, 0), c[4] = {to > 0.0f ? from / to : 1.0f};
+
+    if (c[0] <= 1.0f) return pass_render(r, f, wanted, out);
+    return pixel_effect(r, f, SHADER_TONE_MAP, c, sizeof(c), DXGI_FORMAT_R16G16B16A16_FLOAT, wanted, out);
+}
+
+/* What is turned stays inside the input's size, or shows all of the largest rectangle without empty corners. */
+static struct homography straighten_transform(struct renderer *r, const struct frame *f, D2D1_RECT_L *bounds, HRESULT *hr)
+{
+    double a = prop_float(f, 0) * M_PI / 180.0, c = cos(a), s = sin(a), w, h, k, cx, cy, zoom = 1.0;
+    struct homography t;
+
+    memset(&t, 0, sizeof(t));
+    t.m[0][0] = t.m[1][1] = t.m[2][2] = 1.0;
+    if (FAILED(*hr = input_bounds(r, f, 0, bounds)) || rect_empty(bounds) || rect_is_infinite(bounds)) return t;
+    w = (double)bounds->right - bounds->left;
+    h = (double)bounds->bottom - bounds->top;
+    cx = bounds->left + w * 0.5;
+    cy = bounds->top + h * 0.5;
+    /* The largest part with the input's shape that the turned input covers. */
+    k = 1.0 / max(fabs(c) + fabs(s) * h / w, fabs(c) + fabs(s) * w / h);
+    if (prop_uint(f, 1)) zoom = 1.0 / k;
+    else *bounds = rect_from_floats(cx - w * k * 0.5, cy - h * k * 0.5, cx + w * k * 0.5, cy + h * k * 0.5);
+    t.m[0][0] = zoom * c;
+    t.m[0][1] = zoom * s;
+    t.m[1][0] = -zoom * s;
+    t.m[1][1] = zoom * c;
+    t.m[2][0] = cx - (cx * t.m[0][0] + cy * t.m[1][0]);
+    t.m[2][1] = cy - (cx * t.m[0][1] + cy * t.m[1][1]);
+    return t;
+}
+
+static HRESULT straighten_bounds(struct renderer *r, const struct frame *f, D2D1_RECT_L *rect)
+{
+    HRESULT hr;
+
+    straighten_transform(r, f, rect, &hr);
+    return hr;
+}
+
+static HRESULT straighten_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    struct homography t, inverse;
+    struct render_image *input;
+    D2D1_RECT_L bounds, rect;
+    HRESULT hr;
+
+    t = straighten_transform(r, f, &bounds, &hr);
+    if (FAILED(hr)) return hr;
+    if (!homography_invert(&t, &inverse)) return pass_render(r, f, wanted, out);
+    if (FAILED(hr = input_bounds(r, f, 0, &bounds))) return hr;
+    rect = homography_map(&inverse, wanted);
+    rect = rect_grow(&rect, 2.0, 2.0);
+    rect = rect_and(&rect, &bounds);
+    if (FAILED(hr = input_render(r, f, 0, &rect, &input))) return hr;
+    hr = transform_image(r, input, &inverse, !prop_uint(f, 2), true, wanted, out);
+    image_release(input);
+    return hr;
+}
+
+static HRESULT ycbcr_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    struct render_image *inputs[2] = {NULL, NULL};
+    D2D1_RECT_L luma, chroma;
+    float c[3][4] = {{0.0f}}, m[6];
+    double sx = 1.0, sy = 1.0, det;
+    ID3D11SamplerState *sampler;
+    HRESULT hr;
+
+    if (FAILED(hr = input_bounds(r, f, 0, &luma)) || FAILED(hr = input_bounds(r, f, 1, &chroma))) return hr;
+    /* How many pixels each sample of the chroma plane is for. */
+    switch (prop_uint(f, 0))
+    {
+        case 1: sx = sy = 2.0; break;
+        case 2: sx = 2.0; break;
+        case 3: break;
+        case 4: sy = 2.0; break;
+        default:
+            if (((double)chroma.right - chroma.left) * 1.5 < (double)luma.right - luma.left) sx = 2.0;
+            if (((double)chroma.bottom - chroma.top) * 1.5 < (double)luma.bottom - luma.top) sy = 2.0;
+    }
+    prop_floats(f, 1, m, 6);
+    det = (double)m[0] * m[3] - (double)m[1] * m[2];
+    if (det == 0.0) return D2DERR_WRONG_STATE;
+    c[0][0] = m[3] / det / sx;
+    c[0][1] = -m[1] / det / sy;
+    c[0][2] = -m[2] / det / sx;
+    c[0][3] = m[0] / det / sy;
+    c[1][0] = (m[2] * m[5] - m[3] * m[4]) / det / sx;
+    c[1][1] = (m[1] * m[4] - m[0] * m[5]) / det / sy;
+    sampler = get_sampler(r, D3D11_FILTER_MIN_MAG_MIP_LINEAR, D3D11_TEXTURE_ADDRESS_CLAMP, D3D11_TEXTURE_ADDRESS_CLAMP);
+    if (SUCCEEDED(hr = input_render(r, f, 0, wanted, &inputs[0]))
+            && SUCCEEDED(hr = input_render(r, f, 1, &chroma, &inputs[1])))
+    {
+        input_place(inputs[1], c[2]);
+        hr = shade(r, SHADER_YCBCR, c, sizeof(c), inputs, 2, sampler, NULL, wanted, format_for(inputs, 1), out);
+    }
+    image_release(inputs[0]);
+    image_release(inputs[1]);
+    return hr;
+}
+
+static HRESULT lookup_table_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    ID3D11ShaderResourceView *view;
+    struct render_image *input;
+    IUnknown *table = NULL;
+    UINT32 extents[3];
+    float c[4];
+    HRESULT hr;
+
+    ID2D1Effect_GetValue(&f->effect->ID2D1Effect_iface, 0, D2D1_PROPERTY_TYPE_UNKNOWN, (BYTE *)&table, sizeof(table));
+    if (!(view = d2d_lookup_table_view(table, extents)))
+    {
+        if (table) IUnknown_Release(table);
+        return pass_render(r, f, wanted, out);
+    }
+    c[0] = extents[0];
+    c[1] = extents[1];
+    c[2] = extents[2];
+    c[3] = prop_uint(f, 1) == D2D1_ALPHA_MODE_STRAIGHT;
+    if (SUCCEEDED(hr = input_render(r, f, 0, wanted, &input)))
+    {
+        hr = shade(r, SHADER_LUT_3D, c, sizeof(c), &input, 1, NULL, view, wanted, format_for(&input, 1), out);
+        image_release(input);
+    }
+    IUnknown_Release(table);
+    return hr;
+}
+
+/* The picture goes through as it is; what was counted is the effect's HistogramOutput. */
+static HRESULT histogram_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    unsigned int bins = min(max(prop_uint(f, 0), 2), 1024), channel = min(prop_uint(f, 1), 3), x, y, bin;
+    struct render_image *input = NULL, *copy = NULL;
+    D3D11_MAPPED_SUBRESOURCE map;
+    ID3D11Texture2D *staging;
+    D3D11_TEXTURE2D_DESC desc;
+    float *counts, v, total;
+    D2D1_RECT_L bounds;
+    const float *row;
+    HRESULT hr;
+
+    if (FAILED(hr = input_bounds(r, f, 0, &bounds))) return hr;
+    if (rect_is_infinite(&bounds)) bounds = *wanted;
+    if (!(counts = calloc(bins, sizeof(*counts)))) return E_OUTOFMEMORY;
+    if (SUCCEEDED(hr = input_render(r, f, 0, &bounds, &input))
+            && SUCCEEDED(hr = shade(r, SHADER_COPY, NULL, 0, &input, 1, NULL, NULL, &bounds,
+                    DXGI_FORMAT_R32G32B32A32_FLOAT, &copy)))
+    {
+        ID3D11Texture2D_GetDesc(copy->texture, &desc);
+        desc.Usage = D3D11_USAGE_STAGING;
+        desc.BindFlags = 0;
+        desc.MiscFlags = 0;
+        desc.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+        if (SUCCEEDED(hr = ID3D11Device1_CreateTexture2D(r->device, &desc, NULL, &staging)))
+        {
+            ID3D11DeviceContext1_CopyResource(r->d3d, (ID3D11Resource *)staging, (ID3D11Resource *)copy->texture);
+            if (SUCCEEDED(hr = ID3D11DeviceContext1_Map(r->d3d, (ID3D11Resource *)staging, 0, D3D11_MAP_READ, 0, &map)))
+            {
+                total = (float)desc.Width * desc.Height;
+                for (y = 0; y < desc.Height; ++y)
+                {
+                    row = (const float *)((const BYTE *)map.pData + (size_t)y * map.RowPitch);
+                    for (x = 0; x < desc.Width; ++x)
+                    {
+                        v = row[x * 4 + channel];
+                        bin = v > 0.0f ? min((unsigned int)(min(v, 1.0f) * bins), bins - 1) : 0;
+                        counts[bin] += 1.0f;
+                    }
+                }
+                ID3D11DeviceContext1_Unmap(r->d3d, (ID3D11Resource *)staging, 0);
+                for (x = 0; x < bins; ++x) counts[x] /= total;
+                hr = ID2D1Effect_SetValue(&f->effect->ID2D1Effect_iface, 2, D2D1_PROPERTY_TYPE_BLOB,
+                        (const BYTE *)counts, bins * sizeof(*counts));
+            }
+            ID3D11Texture2D_Release(staging);
+        }
+    }
+    image_release(copy);
+    image_release(input);
+    free(counts);
+    if (FAILED(hr)) return hr;
+    return pass_render(r, f, wanted, out);
+}
+
 static const struct builtin builtins[] =
 {
+    {&CLSID_D2D1Histogram, first_bounds, histogram_render},
+    {&CLSID_D2D1LookupTable3D, first_bounds, lookup_table_render},
+    {&CLSID_D2D1YCbCr, first_bounds, ycbcr_render},
+    {&CLSID_D2D1Contrast, first_bounds, contrast_render},
+    {&CLSID_D2D1RgbToHue, first_bounds, rgb_to_hue_render},
+    {&CLSID_D2D1HueToRgb, first_bounds, hue_to_rgb_render},
+    {&CLSID_D2D1ChromaKey, first_bounds, chroma_key_render},
+    {&CLSID_D2D1Emboss, first_bounds, emboss_render},
+    {&CLSID_D2D1Exposure, first_bounds, exposure_render},
+    {&CLSID_D2D1Invert, first_bounds, invert_render},
+    {&CLSID_D2D1Posterize, first_bounds, posterize_render},
+    {&CLSID_D2D1Sepia, first_bounds, sepia_render},
+    {&CLSID_D2D1Sharpen, first_bounds, sharpen_render},
+    {&CLSID_D2D1Straighten, straighten_bounds, straighten_render},
+    {&CLSID_D2D1TemperatureTint, first_bounds, temperature_tint_render},
+    {&CLSID_D2D1Vignette, first_bounds, vignette_render},
+    {&CLSID_D2D1EdgeDetection, first_bounds, edge_detection_render},
+    {&CLSID_D2D1HighlightsShadows, first_bounds, highlights_shadows_render},
+    {&CLSID_D2D1Opacity, first_bounds, opacity_render},
+    {&CLSID_D2D1AlphaMask, intersection_bounds, alpha_mask_render},
+    {&CLSID_D2D1CrossFade, union_bounds, cross_fade_render},
+    {&CLSID_D2D1Tint, first_bounds, tint_render},
+    {&CLSID_D2D1WhiteLevelAdjustment, first_bounds, white_level_render},
+    {&CLSID_D2D1HdrToneMap, first_bounds, hdr_tone_map_render},
     {&CLSID_D2D1BitmapSource, bitmap_source_bounds, bitmap_source_render},
     {&CLSID_D2D12DAffineTransform, affine_bounds, affine_render},
     {&CLSID_D2D13DPerspectiveTransform, perspective_bounds, perspective_render},

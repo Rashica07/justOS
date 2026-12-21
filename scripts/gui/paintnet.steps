@@ -9,12 +9,14 @@ serial ./wine64 wineboot --init
 wait 150
 serial export WAYLAND_DISPLAY=wayland-0
 serial export XDG_RUNTIME_DIR=/home/tmp
-serial export WINEDEBUG=err+all,fixme+all,warn+d2d,+eventlog
+serial export WINEDEBUG=err+all,fixme+all,+d2d,+eventlog
 serial cd sys:/usr/bin
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\pdn\paintdotnet.exe' 2>/home/pdn.log; echo pdn-ended=$?" &
 wait 150
 shot paintnet
-serial ./sh -c "echo effects; grep -a 'd2d' /home/pdn.log | sed 's/^[0-9a-f]*://; s/fixme/fxm/; s/0x[0-9A-Fa-f]*/P/g; s/00000[0-9A-Fa-f]*/P/g' | sort | uniq -c | sort -rn | head -n 120"
+serial ./sh -c "echo before-the-end; grep -a -n -m1 -E 'AccessViolation|Unhandled exception|ReportEventW' /home/pdn.log; grep -a -m1 -B70 -E 'AccessViolation|Unhandled exception|ReportEventW' /home/pdn.log | sed 's/fixme/fxm/' | cut -c1-220"
+wait 10
+serial ./sh -c "echo effects; grep -a -E '(warn|fixme|err):d2d' /home/pdn.log | sed 's/^[0-9a-f]*://; s/fixme/fxm/; s/0x[0-9A-Fa-f]*/P/g; s/00000[0-9A-Fa-f]*/P/g' | sort | uniq -c | sort -rn | head -n 120"
 wait 10
 serial ./sh -c "echo others; grep -a -v -E 'd2d|winediag|init_peb' /home/pdn.log | sed 's/fixme/fxm/' | cut -c1-280 | tail -n 150"
 wait 20

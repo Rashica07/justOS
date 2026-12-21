@@ -87,6 +87,8 @@ static ID2D1Effect *effect(REFGUID id)
     HRESULT hr = dc->CreateEffect(id, &e);
 
     if (FAILED(hr)) { printf("BAD CreateEffect {%08lx} %#lx\n", id.Data1, hr); ++bad; }
+    /* The checks after it are bad, but the other effects still get theirs. */
+    if (FAILED(hr)) dc->CreateEffect(CLSID_D2D1Flood, &e);
     return e;
 }
 
@@ -280,6 +282,175 @@ static void builtins(void)
     e = effect(CLSID_D2D1ColorManagement); input(e, 0, rg);
     begin(0, 0, 0, 0); draw(e, 0, 0); end();
     check("colour management", 2, 2, 0xffff0000, 2);
+}
+
+/* The effects of Windows 10, which mingw's headers do not have. */
+
+DEFINE_GUID(CLSID_D2D1Contrast, 0xb648a78a, 0x0ed5, 0x4f80, 0xa9, 0x4a, 0x8e, 0x82, 0x5a, 0xca, 0x6b, 0x77);
+DEFINE_GUID(CLSID_D2D1RgbToHue, 0x23f3e5ec, 0x91e8, 0x4d3d, 0xad, 0x0a, 0xaf, 0xad, 0xc1, 0x00, 0x4a, 0xa1);
+DEFINE_GUID(CLSID_D2D1HueToRgb, 0x7b78a6bd, 0x0141, 0x4def, 0x8a, 0x52, 0x63, 0x56, 0xee, 0x0c, 0xbd, 0xd5);
+DEFINE_GUID(CLSID_D2D1ChromaKey, 0x74c01f5b, 0x2a0d, 0x408c, 0x88, 0xe2, 0xc7, 0xa3, 0xc7, 0x19, 0x77, 0x42);
+DEFINE_GUID(CLSID_D2D1Emboss, 0xb1c5eb2b, 0x0348, 0x43f0, 0x81, 0x07, 0x49, 0x57, 0xca, 0xcb, 0xa2, 0xae);
+DEFINE_GUID(CLSID_D2D1Exposure, 0xb56c8cfa, 0xf634, 0x41ee, 0xbe, 0xe0, 0xff, 0xa6, 0x17, 0x10, 0x60, 0x04);
+DEFINE_GUID(CLSID_D2D1Invert, 0xe0c3784d, 0xcb39, 0x4e84, 0xb6, 0xfd, 0x6b, 0x72, 0xf0, 0x81, 0x02, 0x63);
+DEFINE_GUID(CLSID_D2D1Posterize, 0x2188945e, 0x33a3, 0x4366, 0xb7, 0xbc, 0x08, 0x6b, 0xd0, 0x2d, 0x08, 0x84);
+DEFINE_GUID(CLSID_D2D1Sepia, 0x3a1af410, 0x5f1d, 0x4dbe, 0x84, 0xdf, 0x91, 0x5d, 0xa7, 0x9b, 0x71, 0x53);
+DEFINE_GUID(CLSID_D2D1Sharpen, 0xc9b887cb, 0xc5ff, 0x4dc5, 0x97, 0x79, 0x27, 0x3d, 0xcf, 0x41, 0x7c, 0x7d);
+DEFINE_GUID(CLSID_D2D1Straighten, 0x4da47b12, 0x79a3, 0x4fb0, 0x82, 0x37, 0xbb, 0xc3, 0xb2, 0xa4, 0xde, 0x08);
+DEFINE_GUID(CLSID_D2D1TemperatureTint, 0x89176087, 0x8af9, 0x4a08, 0xae, 0xb1, 0x89, 0x5f, 0x38, 0xdb, 0x17, 0x66);
+DEFINE_GUID(CLSID_D2D1Vignette, 0xc00c40be, 0x5e67, 0x4ca3, 0x95, 0xb4, 0xf4, 0xb0, 0x2c, 0x11, 0x51, 0x35);
+DEFINE_GUID(CLSID_D2D1EdgeDetection, 0xeff583ca, 0xcb07, 0x4aa9, 0xac, 0x5d, 0x2c, 0xc4, 0x4c, 0x76, 0x46, 0x0f);
+DEFINE_GUID(CLSID_D2D1Opacity, 0x811d79a4, 0xde28, 0x4454, 0x80, 0x94, 0xc6, 0x46, 0x85, 0xf8, 0xbd, 0x4c);
+DEFINE_GUID(CLSID_D2D1AlphaMask, 0xc80ecff0, 0x3fd5, 0x4f05, 0x83, 0x28, 0xc5, 0xd1, 0x72, 0x4b, 0x4f, 0x0a);
+DEFINE_GUID(CLSID_D2D1CrossFade, 0x12f575e8, 0x4db1, 0x485f, 0x9a, 0x84, 0x03, 0xa0, 0x7d, 0xd3, 0x82, 0x9f);
+DEFINE_GUID(CLSID_D2D1Tint, 0x36312b17, 0xf7dd, 0x4014, 0x91, 0x5d, 0xff, 0xca, 0x76, 0x8c, 0xf2, 0x11);
+DEFINE_GUID(CLSID_D2D1WhiteLevelAdjustment, 0x44a1cadb, 0x6cdd, 0x4818, 0x8f, 0xf4, 0x26, 0xc1, 0xcf, 0xe9, 0x5b, 0xdb);
+DEFINE_GUID(CLSID_D2D1HdrToneMap, 0x7b0b748d, 0x4610, 0x4486, 0xa9, 0x0c, 0x99, 0x9d, 0x9a, 0x2e, 0x2b, 0x11);
+DEFINE_GUID(CLSID_LookupTable3D, 0x349e0eda, 0x0088, 0x4a79, 0x9c, 0xa3, 0xc7, 0xe3, 0x00, 0x20, 0x20, 0x20);
+DEFINE_GUID(CLSID_YCbCr, 0x99503cc1, 0x66c7, 0x45c9, 0xa8, 0x75, 0x8a, 0xd8, 0xa7, 0x91, 0x44, 0x01);
+DEFINE_GUID(CLSID_HighlightsShadows, 0xcadc8384, 0x323f, 0x4c7e, 0xa3, 0x61, 0x2e, 0x2b, 0x24, 0xdf, 0x6e, 0xe4);
+DEFINE_GUID(IID_DeviceContext2, 0x394ea6a3, 0x0c34, 0x4321, 0x95, 0x0b, 0x6c, 0xa2, 0x0f, 0x0b, 0xe6, 0xc7);
+
+static void one(ID2D1Effect *e, void *image)
+{
+    input(e, 0, image);
+    begin(0, 0, 0, 0); draw(e, 0, 0); end();
+}
+
+static void newer_effects(void)
+{
+    ID2D1Bitmap1 *red = halves(0xffff0000, 0xffff0000, 24), *grey = halves(0xff404040, 0xffc0c0c0, 24);
+    ID2D1Bitmap1 *rg = halves(0xffff0000, 0xff00ff00, 16);
+    ID2D1Effect *e, *g;
+    float v[256], total;
+    int i;
+
+    e = effect(CLSID_D2D1Contrast); setf(e, 0, .5f); one(e, grey);
+    check("contrast", 5, 5, 0xff010101, 3); check("contrast", 18, 5, 0xfffefefe, 3);
+    e = effect(CLSID_D2D1RgbToHue); input(e, 0, rg);
+    g = effect(CLSID_D2D1HueToRgb); input_effect(g, 0, e);
+    begin(0, 0, 0, 0); draw(g, 0, 0); end();
+    check("hue and back", 2, 2, 0xffff0000, 2); check("hue and back", 12, 2, 0xff00ff00, 2);
+    e = effect(CLSID_D2D1ChromaKey); v[0] = 0; v[1] = 1; v[2] = 0; set(e, 0, v, 12); one(e, rg);
+    check("chroma key", 2, 2, 0xffff0000, 1); check("chroma key", 12, 2, 0, 1);
+    e = effect(CLSID_D2D1Emboss); one(e, grey);
+    check("emboss", 3, 5, 0xff808080, 2); check("emboss", 12, 5, 0xffffffff, 60);
+    e = effect(CLSID_D2D1Exposure); setf(e, 0, 1); one(e, grey);
+    check("exposure", 5, 5, 0xff808080, 2);
+    e = effect(CLSID_D2D1Invert); one(e, red);
+    check("invert", 5, 5, 0xff00ffff, 1); check("invert", 40, 5, 0, 1);
+    e = effect(CLSID_D2D1Posterize); setu(e, 0, 2); setu(e, 1, 2); setu(e, 2, 2); one(e, grey);
+    check("posterize", 5, 5, 0xff000000, 1); check("posterize", 18, 5, 0xffffffff, 1);
+    e = effect(CLSID_D2D1Sepia); setf(e, 0, 1); one(e, red);
+    check("sepia", 5, 5, 0xff645945, 2);
+    e = effect(CLSID_D2D1Sharpen); setf(e, 0, 1); one(e, grey);
+    check("sharpen", 5, 5, 0xff404040, 1); check("sharpen", 11, 5, 0xff202020, 3); check("sharpen", 12, 5, 0xffe0e0e0, 3);
+    e = effect(CLSID_D2D1Straighten); one(e, rg);
+    check("straighten 0", 2, 2, 0xffff0000, 1); check("straighten 0", 14, 14, 0xff00ff00, 1);
+    setf(e, 0, 90); one(e, rg);
+    check_true("straighten 90", px[2 * N + 8] != px[14 * N + 8] && px[2 * N + 2] == px[2 * N + 13]);
+    e = effect(CLSID_D2D1TemperatureTint); setf(e, 0, 1); one(e, grey);
+    check("temperature", 5, 5, 0xff504030, 2);
+    e = effect(CLSID_D2D1Vignette); setf(e, 1, .1f); setf(e, 2, .5f); one(e, red);
+    check("vignette", 12, 12, 0xffff0000, 1); check("vignette", 0, 0, 0xff000000, 3);
+    e = effect(CLSID_D2D1EdgeDetection); setf(e, 0, 1); one(e, grey);
+    check("edges", 3, 5, 0xff000000, 1); check("edges", 12, 5, 0xffffffff, 3);
+    e = effect(CLSID_HighlightsShadows); one(e, grey);
+    check("highlights and shadows", 3, 5, 0xff404040, 2);
+    setf(e, 1, 1); one(e, grey);
+    check_true("shadows", (px[5 * N + 3] & 255) > 0x48 && abs((int)(px[5 * N + 20] & 255) - 0xc0) < 6);
+    e = effect(CLSID_D2D1Opacity); setf(e, 0, .5f); one(e, red);
+    check("opacity", 5, 5, 0x80800000, 1);
+    e = effect(CLSID_D2D1AlphaMask); input_effect(e, 1, flood(0, 0, 0, .25f)); one(e, red);
+    check("alpha mask", 5, 5, 0x40400000, 1);
+    e = effect(CLSID_D2D1CrossFade); setf(e, 0, .25f); input_effect(e, 1, flood(0, 0, 1, 1)); one(e, red);
+    check("cross-fade", 5, 5, 0xff4000bf, 2);
+    e = effect(CLSID_D2D1Tint); v[0] = .5f; v[1] = 1; v[2] = 1; v[3] = 1; set(e, 0, v, 16); one(e, red);
+    check("tint", 5, 5, 0xff800000, 1);
+    e = effect(CLSID_D2D1WhiteLevelAdjustment); setf(e, 1, 160); one(e, red);
+    check("white level", 5, 5, 0xff800000, 1);
+    e = effect(CLSID_D2D1HdrToneMap); one(e, red);
+    check_true("tone map", (px[0] >> 16 & 255) > 100 && (px[0] >> 16 & 255) < 255 && !(px[0] & 0xffff));
+    e = effect(CLSID_YCbCr); input_effect(e, 1, flood(128 / 255.f, 128 / 255.f, 0, 1)); one(e, grey);
+    check("YCbCr", 5, 5, 0xff404040, 2); check("YCbCr", 18, 5, 0xffc0c0c0, 2);
+
+    e = effect(CLSID_D2D1Histogram); setu(e, 0, 256); one(e, grey);
+    check("histogram", 5, 5, 0xff404040, 1);
+    memset(v, 0, sizeof(v));
+    check_true("histogram size", e->GetValueSize(2) == sizeof(v));
+    e->GetValue(2, D2D1_PROPERTY_TYPE_BLOB, (BYTE *)v, sizeof(v));
+    for (i = 0, total = 0; i < 256; ++i) total += v[i];
+    check_true("histogram", fabs(total - 1) < .001 && fabs(v[0x40] + v[0x41] - .5) < .001 && fabs(v[0xc0] + v[0xc1] - .5) < .001);
+
+    /* A table that swaps red and blue. */
+    IUnknown *dc2 = NULL, *table = NULL;
+    if (SUCCEEDED(dc->QueryInterface(IID_DeviceContext2, (void **)&dc2)))
+    {
+        BYTE data[2 * 2 * 2 * 4];
+        UINT32 extents[3] = {2, 2, 2}, strides[2] = {8, 16};
+        HRESULT hr;
+
+        for (i = 0; i < 8; ++i)
+        {
+            data[i * 4] = i & 4 ? 255 : 0; data[i * 4 + 1] = i & 2 ? 255 : 0;
+            data[i * 4 + 2] = i & 1 ? 255 : 0; data[i * 4 + 3] = 255;
+        }
+        /* ID2D1DeviceContext2::CreateLookupTable3D. */
+        hr = ((HRESULT (WINAPI *)(void *, UINT32, const UINT32 *, const BYTE *, UINT32, const UINT32 *, IUnknown **))
+                (*(void ***)dc2)[99])(dc2, 1, extents, data, sizeof(data), strides, &table);
+        check_true("lookup table", SUCCEEDED(hr) && table);
+        if (table)
+        {
+            e = effect(CLSID_LookupTable3D); set(e, 0, &table, sizeof(table)); one(e, red);
+            check("lookup table", 5, 5, 0xff0000ff, 1);
+        }
+        dc2->Release();
+    }
+}
+
+/* Every effect there is can be made, asked for its values, and goes away. */
+static void lifetimes(void)
+{
+    CLSID ids[128];
+    UINT32 count = 0, i, j, n, left;
+    BYTE value[256];
+    WCHAR name[64];
+
+    factory->GetRegisteredEffects(ids, 128, &count, NULL);
+    check_true("all effects are there", count >= 64);
+    for (i = 0; i < count && i < 128; ++i)
+    {
+        ID2D1Effect *e = NULL;
+        ID2D1Properties *p = NULL;
+        HRESULT hr = dc->CreateEffect(ids[i], &e), hr2 = factory->GetEffectProperties(ids[i], &p);
+
+        ++done;
+        if (FAILED(hr) || FAILED(hr2)) { printf("BAD effect {%08lx} %#lx %#lx\n", ids[i].Data1, hr, hr2); ++bad; continue; }
+        n = e->GetPropertyCount();
+        for (j = 0; j < n; ++j)
+        {
+            UINT32 size = e->GetValueSize(j);
+            e->GetPropertyName(j, name, 64);
+            memset(value, 0, sizeof(value));
+            if (size <= sizeof(value)) e->GetValue(j, D2D1_PROPERTY_TYPE_UNKNOWN, value, size);
+        }
+        p->Release();
+        if ((left = e->Release())) { printf("BAD effect {%08lx} stays, %u left\n", ids[i].Data1, left); ++bad; }
+    }
+    printf("ok %u effects come and go\n", count);
+
+    for (i = 1; i <= 2; ++i)
+    {
+        ID2D1ColorContext *context = NULL;
+        static BYTE profile[8192];
+
+        dc->CreateColorContext((D2D1_COLOR_SPACE)i, NULL, 0, &context);
+        n = context ? context->GetProfileSize() : 0;
+        check_true("a colour profile's bytes", n >= 128 && n <= sizeof(profile)
+                && SUCCEEDED(context->GetProfile(profile, sizeof(profile))) && !memcmp(profile + 36, "acsp", 4)
+                && (UINT32)(profile[2] << 8 | profile[3]) == n);
+        if (context) context->Release();
+    }
 }
 
 /* An effect of the program: v * colour, and another node below it. */
@@ -712,6 +883,8 @@ int main(void)
     }
 
     builtins();
+    newer_effects();
+    lifetimes();
     custom();
     lists_and_layers();
     gradients_and_masks();
