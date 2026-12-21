@@ -25,6 +25,8 @@ use alloc::vec::Vec;
 use justtls::sha2::Sha256;
 use core::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
+/// The unit slots and BOOT.CTL are placed in: 512 bytes on every disk,
+/// also where the disk's own sectors are bigger (see `Disk::read_units`).
 const SECTOR: usize = 512;
 // The boot magics keep their arcOS names: the loaders installed on disks
 // read them, and an update replaces only a slot, never the loader.
@@ -194,13 +196,10 @@ fn layout() -> Result<Layout, String> {
         Some((d, _)) => d,
         None => part,
     };
-    if disk.sector_size as usize != SECTOR {
-        return Err("il disco di sistema non ha settori da 512 byte".to_string());
-    }
     let mut mbr = vec![0u8; SECTOR];
-    check(disk.read(0, &mut mbr), "MBR")?;
+    check(disk.read_units(0, &mut mbr), "MBR")?;
     let ctl_lba = get32(&mbr, MBR_CTL) as u64;
-    if &mbr[MBR_MAGIC..MBR_MAGIC + 4] != b"ARCB" || ctl_lba == 0 || ctl_lba >= disk.sectors {
+    if &mbr[MBR_MAGIC..MBR_MAGIC + 4] != b"ARCB" || ctl_lba == 0 || ctl_lba >= disk.units() {
         return Err("il disco di sistema non ha gli slot di justOS".to_string());
     }
     Ok(Layout { disk, ctl_lba })
@@ -209,7 +208,7 @@ fn layout() -> Result<Layout, String> {
 impl Layout {
     fn control(&self) -> Result<Control, String> {
         let mut b = vec![0u8; SECTOR];
-        check(self.disk.read(self.ctl_lba, &mut b), "BOOT.CTL")?;
+        check(self.disk.read_units(self.ctl_lba, &mut b), "BOOT.CTL")?;
         if &b[..8] != CTL_MAGIC || sum(&b) != 0 {
             return Err("BOOT.CTL è danneggiato".to_string());
         }
@@ -221,7 +220,7 @@ impl Layout {
         };
         let overlap = a < b_end && b_lba < a_end;
         let hits_ctl = (a <= self.ctl_lba && self.ctl_lba < a_end) || (b_lba <= self.ctl_lba && self.ctl_lba < b_end);
-        if sectors < 2 || a == 0 || b_lba == 0 || a_end > self.disk.sectors || b_end > self.disk.sectors || overlap || hits_ctl {
+        if sectors < 2 || a == 0 || b_lba == 0 || a_end > self.disk.units() || b_end > self.disk.units() || overlap || hits_ctl {
             return Err("BOOT.CTL non corrisponde al disco".to_string());
         }
         Ok(c)
@@ -231,13 +230,13 @@ impl Layout {
         let seq = get32(&c.b, 0x18).wrapping_add(1);
         put32(&mut c.b, 0x18, seq);
         seal(&mut c.b);
-        check(self.disk.write(self.ctl_lba, &c.b), "BOOT.CTL")?;
+        check(self.disk.write_units(self.ctl_lba, &c.b), "BOOT.CTL")?;
         check(self.disk.flush(), "BOOT.CTL")
     }
 
     fn header(&self, c: &Control, slot: usize) -> Option<Header> {
         let mut b = vec![0u8; SECTOR];
-        (self.disk.read(c.lba(slot), &mut b) == justdk::OK).then_some(())?;
+        (self.disk.read_units(c.lba(slot), &mut b) == justdk::OK).then_some(())?;
         Header::parse(&b)
     }
 }
@@ -298,13 +297,13 @@ pub fn running_image() -> Result<(Arc<Disk>, Vec<u8>, u64), String> {
     let l = layout()?;
     let c = l.control()?;
     let mut head = vec![0u8; SECTOR];
-    check(l.disk.read(c.lba(me), &mut head), "slot")?;
+    check(l.disk.read_units(c.lba(me), &mut head), "slot")?;
     let h = Header::parse(&head).ok_or("lo slot in uso non ha un'intestazione valida")?;
     if h.total > c.sectors() {
         return Err("lo slot in uso è più grande del suo spazio".to_string());
     }
     let mut image = vec![0u8; h.total as usize * SECTOR];
-    check(l.disk.read(c.lba(me), &mut image), "slot")?;
+    check(l.disk.read_units(c.lba(me), &mut image), "slot")?;
     if Sha256::digest(&image[SECTOR..]) != h.sha256 {
         return Err("lo slot in uso è danneggiato sul disco".to_string());
     }
@@ -353,13 +352,13 @@ pub fn install(image: &[u8], progress: &mut dyn FnMut(u64, u64)) -> Result<Strin
     refresh();
     let base = c.lba(target);
     // The header goes last: a slot cut short has none.
-    check(l.disk.write(base, &[0u8; SECTOR]), "slot")?;
+    check(l.disk.write_units(base, &[0u8; SECTOR]), "slot")?;
     let body = h.total - 1;
     let mut done = 0;
     while done < body {
         let n = (body - done).min(CHUNK as u64);
         let at = SECTOR * (1 + done as usize);
-        check(l.disk.write(base + 1 + done, &image[at..at + n as usize * SECTOR]), "slot")?;
+        check(l.disk.write_units(base + 1 + done, &image[at..at + n as usize * SECTOR]), "slot")?;
         done += n;
         progress(done, 2 * body);
     }
@@ -370,7 +369,7 @@ pub fn install(image: &[u8], progress: &mut dyn FnMut(u64, u64)) -> Result<Strin
     done = 0;
     while done < body {
         let n = (body - done).min(CHUNK as u64) as usize;
-        check(l.disk.read(base + 1 + done, &mut buf[..n * SECTOR]), "slot")?;
+        check(l.disk.read_units(base + 1 + done, &mut buf[..n * SECTOR]), "slot")?;
         sha.update(&buf[..n * SECTOR]);
         done += n as u64;
         progress(body + done, 2 * body);
@@ -378,7 +377,7 @@ pub fn install(image: &[u8], progress: &mut dyn FnMut(u64, u64)) -> Result<Strin
     if sha.finish() != h.sha256 {
         return Err("lo slot riletto dal disco non corrisponde: il disco ha problemi".to_string());
     }
-    check(l.disk.write(base, &image[..SECTOR]), "slot")?;
+    check(l.disk.write_units(base, &image[..SECTOR]), "slot")?;
     check(l.disk.flush(), "slot")?;
     if l.header(&c, target).is_none_or(|r| r.sha256 != h.sha256) {
         return Err("l'intestazione dello slot non si rilegge".to_string());
