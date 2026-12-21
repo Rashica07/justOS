@@ -6,8 +6,12 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use bt_intel as ibt;
 use core::ffi::c_void;
-use core::sync::atomic::Ordering;
-use justdrv::{Status, E_GONE, E_IO, E_TIMEOUT, HCI_EVENT};
+use core::sync::atomic::{AtomicU32, Ordering};
+use justdrv::{Status, E_GONE, E_IO, E_TIMEOUT, HCI_COMMAND, HCI_EVENT};
+
+/// Resets after a failed download, and how many there may be.
+static RESETS: AtomicU32 = AtomicU32::new(0);
+const MAX_RESETS: u32 = 3;
 
 /// Reads the bulk endpoint while the bootloader runs: it sends events there
 /// too.
@@ -78,10 +82,31 @@ impl Bt {
         Ok(())
     }
 
+    /// Intel Reset. In the bootloader it never completes as a command:
+    /// what follows it (the bootup event, or the device coming back) counts.
+    fn intel_reset(&self, params: &[u8; 8]) {
+        let mut cmd = ibt::OP_RESET.to_le_bytes().to_vec();
+        cmd.push(params.len() as u8);
+        cmd.extend_from_slice(params);
+        let _ = self.send(HCI_COMMAND, &cmd);
+    }
+
     /// Sends a firmware file and boots it. `version` is what the chip
     /// reports wanting or having: an equal file is not sent again.
     fn intel_download(&self, name: &str, variant: u8, sbe: u8, version: (u8, u8, u8)) -> Result<(), String> {
-        let (path, fw) = load(name).ok_or_else(|| alloc::format!("firmware {name} missing in sys:/system/firmware"))?;
+        let file = load(name).ok_or_else(|| alloc::format!("firmware {name} missing in sys:/system/firmware"))?;
+        let r = self.intel_boot(file, variant, sbe, version);
+        // As Linux does, a reset takes the chip back to its bootloader: it
+        // comes back as a new device, and is set up again. Not for ever.
+        if r.is_err() && !self.dead.load(Ordering::Acquire) && RESETS.fetch_add(1, Ordering::AcqRel) < MAX_RESETS {
+            justdrv::warn!("Intel Bluetooth: resetting the chip to load the firmware again");
+            self.intel_reset(&[1, 1, 1, 0, 0, 0, 0, 0]);
+            justdrv::sleep_ms(150);
+        }
+        r
+    }
+
+    fn intel_boot(&self, (path, fw): (String, Vec<u8>), variant: u8, sbe: u8, version: (u8, u8, u8)) -> Result<(), String> {
         let (boot_addr, file_ver) = ibt::file_version(&fw).unwrap_or((0, (0, 0, 0)));
         self.vendor_events.lock().clear();
         if file_ver == version && version != (0, 0, 0) {
@@ -99,9 +124,7 @@ impl Bt {
                 None => return Err(String::from("no answer after the download")),
             }
         }
-        // The reset may not complete as a command: the firmware's bootup
-        // event is what counts.
-        let _ = self.command(ibt::OP_RESET, &ibt::reset_params(boot_addr));
+        self.intel_reset(&ibt::reset_params(boot_addr));
         if self.wait_vendor(ibt::EV_BOOTUP, 5000).is_none() {
             return Err(String::from("the firmware did not start"));
         }

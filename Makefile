@@ -410,7 +410,7 @@ test-acpi: test-image
 
 test-bt: test-image
 	scripts/test-bt.sh $(TEST_IMAGE)
-	scripts/test-bt-intel.sh $(TEST_IMAGE)
+	for c in ax210 ax201 ax200 refuse; do scripts/test-bt-intel.sh $(TEST_IMAGE) $$c || exit 1; done
 	scripts/test-bt-mtk.sh $(TEST_IMAGE)
 	scripts/test-bt-qca.sh $(TEST_IMAGE)
 
