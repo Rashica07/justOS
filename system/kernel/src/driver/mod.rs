@@ -239,8 +239,10 @@ impl Manager {
                     }
                 };
                 // SAFETY: probe of a loaded module, with a valid device.
+                // Above zero is a success too: network drivers return the
+                // number of what they registered.
                 let status = unsafe { (self.loaded[idx].info.probe)(&d.info) };
-                if status == OK {
+                if status >= OK {
                     let l = &mut self.loaded[idx];
                     l.devices.push(d.info.id);
                     l.used = true;
@@ -250,6 +252,7 @@ impl Manager {
                     last_error = None;
                     break;
                 } else if status != E_NODEV {
+                    quiet(&d.info);
                     let e = alloc::format!("{} could not start the device: {}", self.loaded[idx].name, justdk::status_name(status));
                     crate::warn!("drivers", "{e} ({})", d.location());
                     last_error = Some(e);
@@ -338,6 +341,23 @@ fn detach_services(id: u32) {
     dev::camera::remove_device(id);
     dev::display::remove_device(id);
     crate::bt::remove_device(id);
+}
+
+/// After a probe that failed half-way: nothing the driver left behind may
+/// call into its module, which is unloaded, and a network card stops writing
+/// into memory that was freed. (Not other cards: a screen may still be
+/// shown from memory.)
+fn quiet(info: &justdk::DeviceInfo) {
+    const NETWORK: u8 = 0x02;
+    const COMMAND: u16 = 0x04;
+    const BUS_MASTER: u32 = 1 << 2;
+    dev::pm::forget(info.id);
+    dev::irq::detach(info.id, None);
+    detach_services(info.id);
+    if info.bus == justdk::BUS_PCI && info.class == NETWORK {
+        let c = dev::pci::read(info.location, COMMAND, 2);
+        dev::pci::write(info.location, COMMAND, 2, c & !BUS_MASTER);
+    }
 }
 
 /// First pass at boot: drivers from the boot pack.

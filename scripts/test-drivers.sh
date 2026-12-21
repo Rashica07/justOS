@@ -3,11 +3,11 @@
 # and checks that the matching driver installs and works: disks (a file is
 # written and the file system checked), network cards (DHCP and ping) and
 # USB controllers (a keyboard and a USB stick behind each one) and SD card
-# readers (a file is written on the card). A ping
+# readers (a file is written on the card), UFS storage. A ping
 # slower than 20 ms fails too: replies then come from the drivers' polling
 # thread, so the card's interrupts are broken.
 #
-# The rtl8169, rtl8168 and rtl8125 cases need a QEMU with the models from
+# The rtl8169, rtl8168, rtl8111h and rtl8125 cases need a QEMU with the models from
 # tools/qemu (scripts/build-qemu.sh builds one; QEMU_MODELS names another)
 # and are skipped without it. Those models report what the real chip would
 # not accept; any such report fails the case.
@@ -27,8 +27,8 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
 ALL="ide ahci nvme virtio virtio-modern virtio-legacy
-e1000 e1000e igb rtl8139 pcnet virtio-net virtio-net-modern multi-nic rtl8169 rtl8168 rtl8125
-xhci ehci uhci ohci sdhci sdhci-sdma sdhci-pio"
+e1000 e1000e igb rtl8139 pcnet virtio-net virtio-net-modern multi-nic rtl8169 rtl8168 rtl8111h rtl8125
+xhci ehci uhci ohci sdhci sdhci-sdma sdhci-pio ufs ufs-two"
 CASES=${*:-$ALL}
 
 # A USB stick: one JustFS partition labelled "Stick".
@@ -37,6 +37,10 @@ CASES=${*:-$ALL}
 # SD cards: 64 MiB (byte addressing) and 4 GiB (SDHC, sector addressing).
 "$JUSTTOOL" mkfs "$WORK/sd.img" --size 64M --label Card >/dev/null || exit 2
 "$JUSTTOOL" mkfs "$WORK/sdhc.img" --size 4G --label Card >/dev/null || exit 2
+
+# UFS: blank units with sectors of 4 KiB, which justOS formats.
+truncate -s 64M "$WORK/ufs0.img"
+truncate -s 32M "$WORK/ufs1.img"
 
 # Commands for each kind of case, and what the session has to show.
 cat > "$WORK/disk.txt" <<'EOT'
@@ -60,6 +64,20 @@ cat card:/t.txt
 check card
 shutdown
 EOT
+cat > "$WORK/ufs.txt" <<'EOT'
+@sleep 3
+format disk1 Flash
+write flash:/t.txt written on the flash
+cat flash:/t.txt
+cp sys:/system/fonts@2x.bin flash:/big
+sha256 sys:/system/fonts@2x.bin
+sha256 flash:/big
+check flash
+format disk2 Second
+write second:/t.txt written on the second unit
+cat second:/t.txt
+shutdown
+EOT
 cat > "$WORK/usb.txt" <<'EOT'
 @sleep 3
 dev
@@ -69,7 +87,7 @@ check stick
 shutdown
 EOT
 if [ "${SLEEP:-0}" = 1 ]; then
-    for f in disk net sd usb; do
+    for f in disk net sd usb ufs; do
         { head -n 1 "$WORK/$f.txt"; printf 'suspend 3\n@sleep 9\n'; tail -n +2 "$WORK/$f.txt"; } > "$WORK/$f.new"
         mv "$WORK/$f.new" "$WORK/$f.txt"
     done
@@ -95,7 +113,7 @@ for c in $CASES; do
         virtio-net) ARGS="-nic user,model=virtio-net-pci"; CMDS=net ;;
         virtio-net-modern) ARGS="-netdev user,id=n -device virtio-net-pci,netdev=n,disable-legacy=on"; CMDS=net ;;
         multi-nic) ARGS="-nic user,model=e1000 -nic user,model=rtl8139,mac=52:54:00:00:00:02 -nic user,model=pcnet,mac=52:54:00:00:00:03"; CMDS=net ;;
-        rtl8169|rtl8168|rtl8125)
+        rtl8169|rtl8168|rtl8111h|rtl8125)
             if [ ! -x "$QEMU_MODELS" ]; then
                 printf '  skip  %s: no QEMU with the model (scripts/build-qemu.sh)\n' "$c"
                 continue
@@ -121,13 +139,18 @@ for c in $CASES; do
                 *) EXPECT_SD="no DMA|SD card" ;;
             esac
             ARGS="-device sdhci-pci$caps -drive if=none,id=card,format=raw,file=$WORK/$img.img -device sd-card,drive=card"; CMDS=sd ;;
+        ufs|ufs-two)
+            ARGS="-device ufs,serial=just0001 -drive if=none,id=lu0,format=raw,file=$WORK/ufs0.img -device ufs-lu,drive=lu0,lun=0"; CMDS=ufs
+            [ $c = ufs-two ] && ARGS="$ARGS -drive if=none,id=lu1,format=raw,file=$WORK/ufs1.img -device ufs-lu,drive=lu1,lun=3" ;;
         *) echo "unknown case: $c" >&2; exit 2 ;;
     esac
     case $CMDS in
         net) EXPECT="3 of 3 replies" ;;
         sd) EXPECT="sdhci 1.1.1 installed|$EXPECT_SD|written on the card|card: no problems found" ;;
+        ufs) EXPECT="ufs 1.0.0 installed|written on the flash|flash: no problems found" ;;
         usb) EXPECT="usbhid 1.0.0 installed|usbstorage 1.0.0 installed|Benvenuto in justOS|stick: no problems found" ;;
     esac
+    [ "$c" = ufs-two ] && EXPECT="$EXPECT|written on the second unit"
     [ "$c" = multi-nic ] && EXPECT="$EXPECT|^net2 "
     [ "${SLEEP:-0}" = 1 ] && EXPECT="$EXPECT|awake again after"
     QEMU=$RUN_QEMU DISK=$DISK "$HERE/test.sh" "$IMAGE" "$WORK/$CMDS.txt" $ARGS > "$WORK/out.txt" 2>&1
@@ -138,6 +161,10 @@ for c in $CASES; do
         grep -q -- "$e" "$WORK/out.txt" || missing="$missing [no \"$e\"]"
     done
     unset IFS
+    # The big file, copied to the flash and read back, is the same.
+    if [ $CMDS = ufs ] && [ "$(grep -oE '\b[0-9a-f]{64}\b' "$WORK/out.txt" | sort | uniq -c | awk '{print $1}')" != 2 ]; then
+        missing="$missing [the copy on the flash differs]"
+    fi
     [ $STATUS -ne 0 ] && missing="$missing [kernel stopped]"
     if [ $CMDS = net ] && grep -Eq 'time ([2-9][0-9]|[0-9]{3,}) ms' "$WORK/out.txt"; then
         missing="$missing [interrupts: slow replies]"

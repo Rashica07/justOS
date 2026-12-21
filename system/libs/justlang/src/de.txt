@@ -1229,8 +1229,8 @@ die Zeitzone und die Uhrzeit aus dem Netz
 da quanto tempo il computer è acceso
 wie lange der Computer schon läuft
 
-il giornale di sistema, anche dell'ultima sessione o di un blocco
-das Systemprotokoll, auch der letzten Sitzung oder eines Absturzes
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+das Systemprotokoll, auch das der letzten Sitzung oder eines Absturzes; save schreibt es auf die USB-Sticks
 
 mostra sullo schermo i messaggi di debug
 zeigt die Debug-Meldungen auf dem Bildschirm
@@ -1496,8 +1496,8 @@ Debian-Pakete mit neuer Version: {}. Im Terminal: deb upgrade.
 Cavo scollegato
 Kabel nicht verbunden
 
-[previous | crash] [righe]
-[previous | crash] [Zeilen]
+[previous | crash] [righe] | save
+[previous | crash] [Zeilen] | save
 
 justOS si era bloccato
 justOS war abgestürzt
@@ -1525,6 +1525,9 @@ die Linux-Programme sind nicht geöffnet
 
 programmi Linux: {}: {}
 Linux-Programme: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Des Hauptmonitors: die anderen verwenden ihre eigene
 
 
 # About

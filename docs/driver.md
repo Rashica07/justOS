@@ -30,6 +30,7 @@ Per ogni dispositivo senza driver, il gestore:
 
 1. valuta le regole `match` di tutti i manifesti. Una regola più specifica
    vale di più: un id PCI o USB esatto o un nome di piattaforma vale 100,
+   `pci-vendor` (tutti i dispositivi di un produttore in una classe) 80,
    `pci-class` o `usb-class` classe:sottoclasse:interfaccia 60,
    classe:sottoclasse 40, la sola classe 20;
 2. a parità di punteggio sceglie la versione più recente; a parità di
@@ -98,6 +99,7 @@ Le regole `match` possibili:
 | Regola | Esempio | Significato |
 |---|---|---|
 | `pci VVVV:DDDD` | `pci 1af4:1001` | un modello preciso |
+| `pci-vendor VVVV CC[:SS]` | `pci-vendor 10de 03` | ogni dispositivo di un produttore in una classe (qui: le schede video NVIDIA), per chi ha troppi id da elencare |
 | `pci-class CC[:SS[:PP]]` | `pci-class 01:06:01` | una classe PCI (qui: SATA AHCI) |
 | `usb VVVV:PPPP` | `usb 0781:5567` | un modello USB preciso (vendor:product) |
 | `usb-class CC[:SS[:PP]]` | `usb-class 08:06:50` | una classe di interfaccia USB (qui: disco, SCSI, bulk-only) |
@@ -326,7 +328,24 @@ spenta (bit *interrupt disable* del registro di comando PCI): l'evento
 alza l'interruzione di configurazione, e una linea che nessuno conferma
 tiene il processore nelle interruzioni.
 `make test-display` ha il caso `virtio2`: due monitor, prima duplicati, poi
-affiancati con `display mirror off`, ognuno con la sua metà dello schermo.
+affiancati con `display mirror off`, il principale a 1280x720 e l'altro ai
+1024x768 che chiede, ognuno con la sua parte dello schermo; `virtio2-size`
+porta poi il secondo a 1280x720 con `display size 1`. Il kernel chiede ai
+driver teste di misure diverse (`DisplayHead` ha già larghezza e altezza
+per ognuna); se un driver le rifiuta, le rimette tutte alla risoluzione del
+principale. Anche `intelgpu` le accetta: ogni pipe accesa dal firmware ha
+la sua misura.
+
+`intelgpu` non imposta ancora i modi (niente PLL né addestramento del
+collegamento DisplayPort), ma quando il firmware ha acceso più monitor
+(spesso lo schermo del portatile e uno esterno, con la stessa immagine)
+offre come uscite le pipe accese: ognuna tiene il suo modo, e `set_heads`
+sposta solo i piani. Un framebuffer in memoria, mappato in una finestra di
+64 MiB della GTT globale sotto gli indirizzi del motore di rendering, e ogni
+piano ne mostra il suo rettangolo (`PLANE_OFFSET`); le pipe lasciate fuori
+si spengono, e un modo con un solo monitor rimette i piani come li aveva il
+firmware. Un rettangolo più grande della pipe è rifiutato: in quel caso
+resta un monitor solo. Non provato su hardware.
 
 ### Più dispositivi, interruzioni e polling
 
@@ -476,6 +495,50 @@ larghezza, altezza, dati)` nel formato della webcam (`CAMERA_RGB32`,
 `CAMERA_YUY2`, `CAMERA_NV12`, `CAMERA_MJPEG`); la conversione in pixel la
 fa il kernel solo quando un'app chiede l'ultima immagine.
 
+QEMU non ha webcam USB: `make test-cam` (`scripts/test-cam.sh`) ne collega
+una emulata con usbredir (`scripts/uvcemu.py`, UVC 1.10, YUY2 160×120,
+endpoint isocrono a full speed). Il test la accende con `camera grab 1`
+dalla console seriale, che guarda la camera finché arriva un'immagine e ne
+stampa misura e colore di quattro punti: le quattro strisce (rosso, verde,
+blu, bianco) devono tornare giuste. L'emulatore controlla probe, commit e
+alternativa, e vede la camera spegnersi quando nessuno la guarda più.
+
+Alcune webcam non usano un endpoint isocrono ma uno bulk sull'alternativa
+0: partono appena il formato è confermato (commit), un thread di `uvc`
+legge un payload per trasferimento, e si fermano quando il driver toglie
+l'halt all'endpoint. `make test-cam` prova anche questo caso: la seconda
+passata (`scripts/test-cam.sh IMMAGINE mjpeg-bulk`) usa una webcam che
+manda Motion JPEG su bulk, con immagini JPEG che l'emulatore codifica da
+sé, e i colori passano dal decodificatore JPEG del kernel.
+
+#### La webcam per i programmi Linux e Windows (V4L2)
+
+Ogni camera è anche `/dev/video0`, `/dev/video1`... (carattere 81:N, con
+il nome in `/sys/class/video4linux/videoN/name`), come la mostra il V4L2 di
+Linux (`system/kernel/src/linux/v4l2.rs`). Offre YUYV, YU12, RGB24 e BGR24
+alla misura della camera e a 1280×720, 640×480, 352×288 e 320×240
+(l'immagine viene scalata), a 30 immagini al secondo. Le immagini arrivano
+con i buffer mappati (`REQBUFS`, `QUERYBUF`, `mmap`, `QBUF`, `STREAMON`,
+`poll`, `DQBUF`) o con `read()`: così le usano i programmi Linux
+(Cheese, OBS, Firefox con WebRTC) e i programmi Windows attraverso il filtro
+di cattura DirectShow di Wine (`qcap`, che legge BGR24 con `read()`).
+Aprire la camera chiede il permesso «Fotocamera» al programma
+(`linux.<programma>`); la camera resta accesa finché il programma la legge.
+
+`scripts/test-cam.sh IMMAGINE v4l2` (terza passata di `make test-cam`)
+compila `scripts/linux/v4l2-test.c` e lo esegue due volte: prima senza
+permesso (l'apertura fallisce con `EACCES`), poi con il permesso: cinque
+immagini YUYV dai buffer mappati e una BGR24 320×240 con `read()`, e in
+entrambe le quattro strisce devono tornare giuste. Alla fine la webcam
+viene staccata mentre un programma la legge: `DQBUF` deve dare `ENODEV` e
+`poll` un errore, invece di aspettare per sempre.
+
+I programmi trovano le webcam elencando `/dev` e leggendo
+`/sys/class/video4linux` e `/sys/dev/char/81:N`. Con la stessa webcam
+emulata sono stati provati a mano, fuori da `make test-cam`, anche
+`v4l2-ctl` (elenco, formati, `--stream-mmap`) e `ffmpeg -f v4l2` (cinque
+immagini, e una registrazione MPEG-4) di Ubuntu 24.04. Un browser no.
+
 ### Bluetooth
 
 `btusb` è il driver dei controller Bluetooth USB: la classe standard
@@ -497,6 +560,52 @@ poi un reset, e il controller ha la versione nuova. Per l'**RTL8852BU**
 (13d3:3571, la metà Bluetooth dell'RTL8852BE) i file sono
 `rtl8852bu_fw.bin` e `rtl8852bu_config.bin`, da linux-firmware, con la
 loro licenza (`LICENCE.rtlwifi_firmware.txt`: si possono ridistribuire).
+
+I chip **Intel** (8260, 8265, 9260, 9560, AX200, AX201, AX210, AX211,
+BE200 e il CNVi dei processori Intel recenti) partono dal loro bootloader
+e vogliono il firmware a ogni avvio, come fa `btintel` su Linux. `btusb`
+legge la versione (0xFC05: il formato vecchio per i chip fino ad AX200 e AX201,
+quello a TLV dall'AX210), sceglie il file `intel/ibt-….sfi` (i nomi che
+linux-firmware dà come link sono nel file `LINKS`), lo manda con il
+"secure send" (0xFC09) sull'endpoint bulk: prima gli header firmati (RSA,
+ECDSA o ibridi), poi il buffer dei comandi in pezzi che finiscono su un
+multiplo di 4 byte. Il bootloader conferma con l'evento 0x06 (anche lui
+sull'endpoint bulk); un reset Intel (0xFC01) con l'indirizzo di avvio
+scritto nel file fa partire il firmware, che lo dice con l'evento 0x02.
+Poi le impostazioni del file `.ddc` (0xFC8B). La logica dei file è in
+`system/drivers/btusb/src/intel.rs`, provata sul computer di sviluppo;
+`make test-bt` prova anche un AX210, un AX201 e un AX200 emulati
+(`scripts/test-bt-intel.sh`): l'emulatore confronta ogni header e il
+buffer dei comandi con il file. Se un caricamento fallisce, `btusb` riporta
+il chip al bootloader con un reset (al più tre volte): il chip torna come
+dispositivo nuovo e si ricomincia. Anche questo è provato (`refuse`).
+
+I chip **MediaTek** (MT7921, MT7922, MT7920, MT7902, MT7925: la metà
+Bluetooth delle schede Wi-Fi MediaTek) partono senza firmware. `btusb`
+legge l'id del chip con la richiesta vendor 0x63, sceglie
+`mediatek/BT_RAM_CODE_….bin` e manda ogni sezione del file con i comandi
+WMT (0xFC6F), come fa `btmtk` su Linux: prima i 52 byte della mappa della
+sezione, poi i dati in pezzi da 250 byte. Le risposte WMT (evento 0xE4)
+arrivano solo sull'endpoint di controllo: `btusb` le chiede finché
+arrivano. Poi accende il Bluetooth (WMT function control). La logica del
+file è in `system/drivers/btusb/src/mtk.rs`; `make test-bt` prova anche un
+MT7922 emulato (`scripts/test-bt-mtk.sh`), che confronta ogni sezione con
+il file.
+
+I chip **Qualcomm Atheros** (QCA6174 e QCA9377, detti ROME: la metà
+Bluetooth delle schede Wi-Fi di `ath10k`; WCN6855 e WCN785x) partono con il
+codice della ROM e vogliono una patch e le loro impostazioni. `btusb` li
+riconosce dagli id USB della tabella di Linux, legge la versione della ROM
+con la richiesta vendor 0x09 e lo stato con la 0x05, poi manda
+`qca/rampatch_usb_<rom>.bin` e `qca/nvm_usb_<rom>[…].bin` (il nome della
+seconda dipende anche dalla scheda), come fa `btusb` su Linux: l'intestazione
+con la richiesta vendor 0x01, il resto in pezzi da 4096 byte sull'endpoint
+bulk. Prima della patch controlla che il file sia per la stessa ROM e più
+nuovo di quello che il chip ha. I file sono in
+`rootfs/system/firmware/qca`, con i collegamenti di linux-firmware in
+`LINKS`. La logica è in `system/drivers/btusb/src/qca.rs`; `make test-bt`
+prova anche un QCA6174 emulato (`scripts/test-bt-qca.sh`), che confronta
+entrambi i file.
 
 Lo stack del kernel tiene un controller alla volta e offre:
 
@@ -523,6 +632,17 @@ Lo stack del kernel tiene un controller alla volta e offre:
   (`audio::register_kernel`) e prendono il suono appena collegate; quando
   si scollegano torna alle casse. L'uscita si sceglie anche a mano in
   *Impostazioni → Suono* o con `output` nella shell;
+- i tasti e il volume delle cuffie (AVRCP 1.4, AVCTP sul PSM 23): play,
+  pausa, avanti e indietro arrivano come i tasti multimediali; se le cuffie
+  hanno il volume assoluto il volume di sistema va a loro
+  (SET_ABSOLUTE_VOLUME) invece di scalare i campioni, e quando lo cambiano
+  dai loro tasti (la notifica VOLUME_CHANGED) il volume di sistema le segue;
+- il microfono delle cuffie (HFP 1.8, noi siamo l'audio gateway): il record
+  SDP sul canale RFCOMM 1, RFCOMM sul PSM 3, i comandi AT della service
+  level connection (BRSF, CIND, CMER, CHLD; gli altri ricevono OK), poi un link SCO
+  (CVSD a 8 kHz, pacchetti HV1-HV3 ed EV3) quando un programma registra:
+  `btusb` lo passa sull'interfaccia isocrona del controller (`voice.rs`) e
+  le cuffie diventano l'ingresso "Bluetooth headset";
 - il controllo di flusso ACL: i pacchetti aspettano in una coda e partono
   quando il controller ha buffer liberi (Number of Completed Packets);
 - il ricollegamento: le tastiere BR/EDR associate si ricollegano da sole,
@@ -532,9 +652,8 @@ Il servizio `just.bluetooth` lo apre alle app (con il permesso
 *Bluetooth*), il comando `bt` alla shell, *Impostazioni → Bluetooth* e il
 riquadro del centro di controllo all'utente.
 
-Manca: AVRCP (il volume e i tasti delle cuffie), il microfono delle
-cuffie (HFP), altri codec (AAC, aptX), più controller insieme, più cuffie
-insieme.
+Manca: altri codec (AAC, aptX, mSBC per la voce a 16 kHz), più controller
+insieme, più cuffie insieme.
 
 `make test-bt` lo prova senza Bluetooth: `scripts/btemu.py` è un
 RTL8852BU finto che QEMU collega al suo xHCI con `usb-redir` (il
@@ -551,6 +670,74 @@ pacchetto RTP e ogni frame SBC (intestazione, lunghezza, CRC, con codice
 suo) e che il tono stia nella sottobanda giusta, poi la sospensione nel
 silenzio e il ritorno senza uscita quando si scollegano. È un'emulazione scritta dalle
 stesse specifiche: il chip vero si conferma solo sul computer vero.
+
+## Schermi touch USB
+
+Gli schermi touch USB sono dispositivi HID con la pagina digitizer: `usbhid`
+li legge con `justdk::hid` (id dei report, più dita, numero di contatti) e
+fa del primo dito il puntatore assoluto con il tasto sinistro premuto. QEMU
+non ne ha uno: `make test-touch` (`scripts/test-touch.sh`) collega con
+usbredir uno schermo multitouch emulato (`scripts/touchemu.py`, descritto
+come li vuole Windows). Il dito resta giù 40 secondi, un secondo dito si
+aggiunge per 10; il comando `pointer` della console seriale deve dare la
+posizione giusta con il tasto premuto, poi il tasto rilasciato.
+
+## Rete via USB
+
+`usbnet` porta in rete gli adattatori Ethernet USB, le docking station e i
+telefoni che condividono la connessione con il cavo. Parla le tre classi
+standard: CDC-ECM (gli adattatori più semplici), CDC-NCM (docking station,
+adattatori da 2,5 e 5 Gbit, iPhone e Android recenti: più frame in un solo
+trasferimento, i blocchi NTB16 con la loro tabella) e RNDIS (i telefoni
+Android e molti router 4G). Trova l'interfaccia dati con il descrittore
+Union, sceglie l'alternativa con i due endpoint bulk, legge il MAC (dalla
+stringa del descrittore Ethernet, o con la query RNDIS) e registra
+l'interfaccia di rete: DHCP, DNS e tutto il resto sono quelli del kernel.
+Gli adattatori con un protocollo proprietario (ASIX AX88179, Realtek
+RTL8152/8153 in modalità vendor) non sono ancora coperti: molti però
+offrono anche una configurazione ECM o NCM.
+
+`make test-usbnet` (`scripts/test-usbnet.sh`) prova le tre classi senza
+altre schede di rete: RNDIS con l'`usb-net` di QEMU sulla rete utente (DHCP
+e un file scaricato da un server HTTP su questo computer), ECM e NCM con un
+adattatore emulato via usbredir (`scripts/netemu.py`) che ha dietro una
+piccola rete sua: dà l'indirizzo con DHCP, risponde ad ARP e ai ping, e
+controlla ogni blocco NCM che riceve.
+
+## Schede audio USB
+
+`usbaudio` fa suonare cuffie, casse, DAC e schede audio USB, e registra dai
+loro microfoni. Parla la classe audio 1 (dispositivi full speed, a 48 o
+44,1 kHz) e la classe 2 (high speed: cuffie con DAC, schede da studio),
+con campioni da 16, 24 e 32 bit. Legge i descrittori della funzione: le
+alternative dell'interfaccia di streaming con il loro formato e le
+frequenze (nel descrittore per la classe 1, con la richiesta RANGE al
+generatore di clock per la classe 2, anche dietro un selettore o un
+moltiplicatore), sceglie la frequenza (48 kHz se c'è), l'alternativa
+(stereo e 16 bit se ci sono), porta il volume a 0 dB e toglie il muto
+dalla feature unit, e registra un'uscita o un ingresso audio del kernel:
+il mixer, la conversione di frequenza e canali e il volume sono quelli del
+sistema. Un dispositivo USB appena collegato diventa l'uscita (o il
+microfono) in uso.
+
+I campioni viaggiano su endpoint isocroni. Per l'uscita l'`xhci` ha ora
+anche gli endpoint isocroni OUT (`iso_out_start` in `justusb`): a ogni TD
+completato chiede al driver i byte del pacchetto successivo, e il driver
+li prende dal suo buffer. Quanti frame per pacchetto lo dice il ritmo: in
+modalità sincrona o adattiva la frequenza nominale (con il resto in
+virgola fissa, 44,1 kHz fa pacchetti da 44 e 45), in modalità asincrona
+il valore dell'endpoint di feedback del dispositivo (10.14 o 16.16, come
+lo manda). Se il buffer è vuoto il pacchetto parte con silenzio.
+
+`make test-usbaudio` (`scripts/test-usbaudio.sh`) prova le due classi
+senza altre schede audio: la classe 1 con l'`usb-audio` di QEMU, che
+registra in un file WAV quello che riceve (un tono di 440 Hz per 2 s deve
+uscire a 440 Hz e durare 2 s), e la classe 2 con una cuffia emulata via
+usbredir (`scripts/uacemu.py`): high speed, uscita asincrona che suona a
+48,1 frame per millisecondo, selettore di clock, volume da portare a 0 dB
+e un microfono che manda un tono di 1000 Hz. Il driver deve seguire il
+feedback (48,10 frame per pacchetto in media), e il comando `mic` della
+shell registra il microfono e ne misura la frequenza.
 
 ## Touchpad dei portatili (I2C)
 
@@ -587,8 +774,30 @@ controller GPIO che justOS non guida ancora: il driver legge il touchpad
 ogni 8 ms mentre lo si tocca e ogni 33 ms a riposo, e scarta i report
 ripetuti grazie al tempo di scansione. QEMU non ha un controller I²C
 DesignWare: le prove (`cargo test -p justi2c`) simulano il controller e un
-touchpad con le sue risposte, byte per byte. Manca ancora lo scorrimento
-orizzontale (l'interfaccia di input ha solo la rotella verticale).
+touchpad con le sue risposte, byte per byte.
+
+`make test-touchpad` (`scripts/test-touchpad.sh`) prova invece il driver
+`i2chid` intero dentro il kernel: il driver di prova `i2csim`, che prende
+solo il dispositivo `edu` di QEMU (`1234:11e8`, assente dai PC veri),
+aggiunge un bus I²C con un touchpad di precisione simulato e gli fa fare
+quattro gesti (puntatore, scorrimento verticale e orizzontale, tocco). Non
+prova `i2cdw`, l'ACPI né un touchpad vero.
+
+Lo scorrimento con due dita resta sul suo asse se il movimento lungo quello
+è almeno il doppio dell'altro. Un tocco seguito da uno scorrimento non
+diventa un trascinamento, e l'ultimo dito che si alza dopo uno scorrimento
+non muove il puntatore (per 100 ms).
+
+Lo scorrimento orizzontale passa per l'asse `AXIS_HWHEEL` (positivo verso
+destra): due dita di lato sul touchpad, l'uso AC Pan dei mouse HID (USB,
+I²C e Bluetooth), `REL_HWHEEL` dei dispositivi virtio e il quarto byte
+del mouse PS/2 IntelliMouse Explorer (`ps2mouse` 1.2.0). Arriva alle app
+come `App::hscroll`, ai client Wayland come asse orizzontale di
+`wl_pointer` e ai programmi Windows come `WM_MOUSEHWHEEL`. Delle app di
+justOS lo usano il visore di immagini (sposta l'immagine ingrandita, o
+passa alla vicina), Foto (foto vicina) e Calendario (mese o settimana
+vicini): uno scorrimento vale un passo, per quanto lungo.
+`make test-wayland` lo prova con la rotella del mouse PS/2 di QEMU.
 
 ## Driver virtio
 
@@ -606,6 +815,9 @@ lock che non si può tenere durante il reset, gli stessi passi ci sono
 separati: `negotiate`, `requeue` per ogni coda, `reroute`.
 
 ## Hardware supportato
+
+Cosa provare su un PC vero, passo per passo: [hardware-test.md](hardware-test.md)
+e, per il Wi-Fi, [wifi-hardware-test.md](wifi-hardware-test.md).
 
 "Provato" vuol dire verificato in QEMU da `make test-drivers` (dischi,
 rete, USB, lettori SD), `make test-audio` (il suono registrato da QEMU
@@ -631,15 +843,18 @@ della scheda non funzionano.
 | `ata` | controller IDE/PATA | provato |
 | `ahci` | controller SATA AHCI (qualunque marca, per classe PCI) | provato |
 | `nvme` | dischi NVMe (per classe PCI) | provato |
+| `ufs` | memorie UFS saldate di portatili e tablet economici (per classe PCI) | provato solo in QEMU: due unità con settori da 4 KiB, lettura, scrittura e sospensione, sempre alla velocità lenta del collegamento (QEMU non emula quella alta); mai su un chip vero. JustOS ci legge e scrive, ma non vi si installa ancora: l'installatore vuole settori da 512 byte |
 | `virtioblk` | dischi virtio (interfaccia legacy e moderna) | provato |
 | `xhci` | controller USB 3 (per classe PCI) | provato, anche con hub e collegamento a caldo |
 | `ehci` | controller USB 2 (per classe PCI), con i compagni UHCI/OHCI | provato, anche con collegamento a caldo |
 | `uhci` | controller USB 1.1 Intel/VIA (per classe PCI) | provato, anche con hub |
 | `ohci` | controller USB 1.1 degli altri produttori (per classe PCI) | provato, anche con hub |
-| `usbhid` | tastiere, mouse e tavolette USB | provato |
-| `usbstorage` | chiavette e dischi USB (bulk-only, SCSI) | provato, anche come disco di sistema |
-| `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni, ricomposizione: `cargo test -p justdk`); QEMU non ha webcam USB, sull'hardware vero non verificato |
-| `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU con il firmware | provato su un RTL8852BU emulato (`make test-bt`); sul chip vero non verificato |
+| `usbhid` | tastiere, mouse, tavolette e schermi touch USB (multitouch HID: il primo dito è il puntatore) | provato; gli schermi touch su uno emulato con usbredir (`make test-touch`) |
+| `usbnet` | rete via USB: adattatori Ethernet, docking station, telefoni (CDC-ECM, CDC-NCM, RNDIS) | provato su QEMU `usb-net` (RNDIS) e su un adattatore emulato con usbredir (ECM, NCM: `make test-usbnet`); sull'hardware vero non verificato |
+| `usbaudio` | cuffie, casse, DAC e microfoni USB (classe audio 1 e 2, feedback asincrono) | provato su QEMU `usb-audio` (classe 1) e su una cuffia emulata con usbredir (classe 2, microfono: `make test-usbaudio`); sull'hardware vero non verificato |
+| `usbstorage` | chiavette e dischi USB (bulk-only, SCSI); espelle le chiavette Wi-Fi in modalità CD | provato, anche come disco di sistema; l'espulsione su una chiavetta emulata (`make test-modeswitch`) |
+| `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni o bulk, ricomposizione: `cargo test -p justdk`); provato su una webcam emulata con usbredir (`make test-cam`: probe, commit, flusso isocrono YUY2 e flusso bulk MJPEG, immagine e colori, e un programma Linux su `/dev/video0`); sull'hardware vero non verificato |
+| `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU Intel 8260–AX211/BE200, MediaTek MT7921/MT7922/MT7902/MT7925 e Qualcomm QCA6174/QCA9377/WCN6855/WCN785x con il firmware | provato su un RTL8852BU, un Intel AX210, AX201 e AX200, un MediaTek MT7922 e un Qualcomm QCA6174 emulati (`make test-bt`); sui chip veri non verificato |
 | `e1000` | Intel 82540/82545/82574 | provato |
 | `e1000` | Intel 8254x, 8257x, 82583 | stessa interfaccia, non provato su hardware |
 | `e1000` | Intel 82577/82578/82579, I217, I218, I219 | non verificato su hardware |
@@ -651,18 +866,26 @@ della scheda non funzionano.
 | `virtioinput` | mouse, tavoletta e schermo touch virtio (`virtio-mouse`, `virtio-tablet`, `virtio-multitouch`): eventi Linux in coda 0, il primo dito è il puntatore, il tocco lungo il tasto destro | provato in QEMU (`-device virtio-multitouch-pci`) |
 | `rtl8169` | Realtek RTL8169 (I/O, linea classica), RTL8111/8168 (MSI, MSI-X), RTL8125 2,5 Gbit (MSI-X) | provato su modello |
 | `rtl8169` | Realtek RTL810x e le altre revisioni | stessa interfaccia, non provato su hardware |
-| `iwlwifi` | Wi-Fi Intel AX200, AX201, AX210, AX211 (e le CNVi Killer) | scritto per intero (accensione, firmware e PNVM da `system/firmware/iwlwifi`, comandi di inizio, contesti, stazioni e code, ricezione, trasmissione, `wifi_register`); ricerca, cifratura e velocità le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
-| `rtw8852be` | Wi-Fi Realtek RTL8852BE (`10ec:b852`, `10ec:b85b`) | scritto per intero (firmware, MAC, tabelle di BB e RF, canali, ricezione, trasmissione, `wifi_register`), ma senza calibrazioni della radio né tabelle della potenza; ogni passo scrive `stage N` nel registro. Non provato su hardware |
+| `iwlwifi` | Wi-Fi Intel AX200, AX201, AX210, AX211, BE200 (e le CNVi Killer) | scritto per intero (accensione, firmware e PNVM da `system/firmware/iwlwifi`, comandi di inizio, contesti, stazioni e code, ricezione, trasmissione, `wifi_register`); ricerca, cifratura e velocità le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
+| `mt7921e` | Wi-Fi MediaTek MT7921, MT7922, MT7920 e MT7925 (AMD RZ608/RZ616/RZ717, Wi-Fi 6/6E/7) e chiavette USB MT7921U/MT7925U (richieste vendor ed endpoint bulk) | scritto per intero (proprietà della scheda, anelli DMA, patch della ROM e codice RAM da `system/firmware/mediatek`, messaggi MCU, indirizzo MAC, record BSS e stazione, ricezione, trasmissione, `wifi_register`); per l'MT7925 la mappa dei registri, i comandi unificati, i descrittori connac3 e il canale chiesto con `ROC`; ricerca e cifratura le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
+| `ath10k` | Wi-Fi Qualcomm Atheros QCA6174 e QCA6164 (`168c:003e`, `168c:0041`) e QCA9377 (`168c:0042`), Wi-Fi 5 | scritto per intero (reset della scheda, copy engine, BMI con OTP, dati della scheda e firmware da `system/firmware/ath10k`, HTC, WMI con la memoria chiesta dal firmware, anello di ricezione HTT, vdev da stazione, ascolto con scansioni passive, peer e collegamento, ricezione da HTT e `MGMT_RX`, trasmissione HTT, `wifi_register`); ricerca e cifratura le fa il kernel, ma senza la modalità raw del firmware i dati cifrati potrebbero non passare (vedi il README). Ogni passo scrive `stage N` nel registro. Non provato su hardware |
+| `ath11k` | Wi-Fi Qualcomm Wi-Fi 6 QCA6390 (`17cb:1101`), QCN9074 (`17cb:1104`) e WCN6855 (`17cb:1103`) | solo i primi stadi: probe, accesso a finestre ai registri, reset della scheda e di MHI, lettura di stato MHI ed exec env; parser di `board-2.bin`, QRTR, QMI e anelli MHI provati coi test. Mancano caricamento del firmware via BHI/BHIE, QMI WLFW, CE/HTC/WMI e dati: il driver si ferma e non registra la radio. Non provato su hardware |
+| `rtw88` | Wi-Fi Realtek RTL8821CE (`10ec:b821`, `10ec:c821`), RTL8822BE (`10ec:b822`) e RTL8822CE (`10ec:c822`, `10ec:c82f`, due antenne), Wi-Fi 5; RTL8723DE (`10ec:d723`), Wi-Fi 4 a 2,4 GHz; le chiavette USB con gli stessi chip: RTL8821CU/RTL8811CU (`0bda:c811`, …), RTL8822BU (`0bda:b812`, …), RTL8822CU (`0bda:c82c`, …), RTL8723DU (`0bda:d723`, `7392:d611`) | scritto per intero (accensione ed eFuse, firmware da `system/firmware/rtw88` caricato con le pagine riservate e il DDMA, MAC, tabelle di BB e RF, canali e potenza, calibrazione I/Q dal firmware, sull'RTL8822CE calibrazione dei DAC e correzioni dell'eFuse, sull'RTL8822BE soglie CCA e front-end per tipo di RFE, sull'RTL8723DE firmware a pagine, calibrazione LC, calibrazione I/Q fatta dal driver e antenna al Wi-Fi con la coesistenza Bluetooth in modo solo Wi-Fi, ricezione, trasmissione, `wifi_register`; su USB registri con richieste di controllo, pacchetti sugli endpoint bulk con la somma del descrittore, code secondo gli endpoint OUT, thread sull'endpoint bulk IN); ricerca, cifratura e velocità le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
+| `rtw8852be` | Wi-Fi Realtek RTL8852BE (`10ec:b852`, `10ec:b85b`), RTL8852CE (`10ec:c852`) e RTL8852AE (`10ec:8852`, `10ec:a85a`) | scritto per intero (firmware, MAC, tabelle di BB e RF, canali, ricezione, trasmissione, `wifi_register`), ma senza calibrazioni della radio né tabelle della potenza; ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `ps2kbd`, `ps2mouse` | tastiera e mouse PS/2 | provati |
 | `i2cdw` | controller I²C DesignWare: Intel LPSS (Skylake e successivi, Apollo/Gemini Lake, per classe PCI) e AMD (`AMDI0010`, `AMD0010`) | provato su un controller simulato (`cargo test -p justi2c`); sull'hardware vero non verificato |
 | `i2chid` | touchpad, touchscreen, tastiere e mouse HID su I²C (`PNP0C50`): touchpad di precisione di Windows con i gesti | provato su un touchpad simulato; sull'hardware vero non verificato |
-| `sdhci` | lettori di schede SD/MMC standard (per classe PCI): Intel, O2 Micro, Ricoh, AMD | provato con ADMA2, SDMA e senza DMA, schede SD e SDHC |
+| `sdhci` | lettori di schede SD/MMC standard (per classe PCI): Intel, O2 Micro, Ricoh, AMD, Genesys GL9750/GL9755/GL9763E/GL9767 | provato con ADMA2, SDMA e senza DMA, schede SD e SDHC; i Genesys usano la stessa interfaccia (25 MHz, l'ultimo descrittore ADMA chiude), non provati su hardware |
+| `rtsx` | lettori di schede Realtek su PCIe: RTS5209, RTS5227, RTS522A, RTS5229, RTS5249, RTS524A, RTS525A, RTS5260, RTS5261, RTS5228, RTS5264, RTL8411, RTL8411B, RTL8402 (SD, SDHC/SDXC, MMC) | scritto per intero (buffer dei comandi del chip, PLL a spettro espanso, alimentazione della scheda per ogni famiglia, DMA con tabella scatter-gather, bus a 4 bit a 25 MHz, sospensione); niente interruzioni, il driver interroga lo stato. Non provato su hardware |
 | `hda` | audio HD Intel (per classe PCI), codec Realtek, Conexant, IDT, VIA, Cirrus | provato con uscita di linea e altoparlante, e la registrazione da microfono e ingresso di linea (`hda-duplex`); sui codec veri non verificato |
 | `ac97` | audio AC'97 Intel ICH, SiS, nVidia, AMD | provato (82801AA) |
 | `bochsvga` | schermo di QEMU (VGA standard, bochs-display), Bochs, VirtualBox VBoxVGA, QXL | provato in QEMU |
 | `vmsvga` | VMware SVGA II: VMware, VirtualBox VMSVGA | provato in QEMU |
 | `virtiogpu` | virtio GPU (2D), fino a 16 monitor | provato |
 | `cirrus` | Cirrus Logic GD5446 (QEMU `-vga cirrus`), 640x480 e 800x600 | provato in QEMU |
+| `intelgpu` | grafica integrata Intel, da Skylake (Gen9) a Raptor Lake (Xe-LP); per le altre Intel (Arc, Haswell e precedenti) solo schermo col nome giusto; Meteor, Arrow e Lunar Lake riconosciute | tiene lo schermo del firmware col nome vero della scheda, legge il chip (GTT globale, memoria rubata, unità dai fusibili, frequenze, cosa mostra il display) fa eseguire comandi al motore di rendering (ring, contesto logico, execlists) e lo offre ai programmi come `/dev/dri/renderD129` (interfaccia i915, per iris e anv di Mesa): uno spazio di indirizzi con tabelle a 4 livelli e un contesto per ogni VM, i batch dal thread del driver, reset del motore se un batch si blocca. Con più monitor accesi dal firmware mostra un solo schermo su tutti (affiancati o duplicati) spostando solo i piani. Ogni passo scrive `intelgpu stage N` nel registro. Non provato su hardware |
+| `amdgpu` | AMD Radeon RX 6000 (RDNA2: Navi 21, 22, 23, 24; RX 6400–6950 XT); per le altre AMD (Vega, RX 5000, 7000, 9000, Ryzen integrate) solo generazione e schermo | tiene lo schermo del firmware col nome vero della scheda, legge la memoria video e la tabella di discovery (versione e indirizzi di ogni blocco), avvia il processore di sicurezza (PSP) se dorme, apre il suo ring e gli passa la regione protetta (TMR) e i firmware di SMU, SDMA, CP e RLC (che poi avvia il motore grafico), e fa eseguire comandi al motore SDMA 0 da un ring in memoria video. Il disegno (ring GFX, interfaccia per radv e radeonsi di Mesa) non c'è ancora. Ogni passo scrive `amdgpu stage N` nel registro. Non provato su hardware |
+| `nvgpu` | NVIDIA, da Kepler (GTX 600) a Blackwell (RTX 50) | tiene lo schermo del firmware col nome vero della scheda e legge il chip (famiglia e nome in codice dai registri PMC_BOOT), controlla che sia sveglio (motori fuori dal reset, orologio PTIMER che avanza). Per far eseguire comandi servirà il firmware GSP (Turing e successive). Prende ogni scheda video NVIDIA con la regola `pci-vendor 10de 03`. Non provato su hardware |
 | `fbgeneric` | qualunque altra scheda (Intel, AMD, NVIDIA, Hyper-V, ATI di QEMU…): usa il framebuffer del firmware (GOP o VESA) | provato in QEMU (`ati-vga`) |
 
 `fbgeneric` non cambia risoluzione: tiene il modo scelto dal firmware. Il
@@ -678,15 +901,32 @@ Il Wi-Fi c'è sopra il driver: la stazione del kernel (`justwifi`: reti
 aperte, WPA2-PSK, WPA3-SAE con PMF, CCMP) è provata con `make test-wifi`,
 dove una scheda virtio porta i frame 802.11 fino a un simulatore di access
 point (`scripts/wifi/apsim.py`). I driver per le schede vere, `iwlwifi`
-(Intel) e `rtw8852be` (Realtek), sono scritti ma non ancora provati su
+(Intel), `rtw88` e `rtw8852be` (Realtek), `mt7921e` (MediaTek), `ath10k` e `ath11k` (Qualcomm), sono scritti ma non ancora provati su
 hardware.
 
 Per una prova ripetibile su una scheda fisica, vedere [Prova del Wi-Fi su
 hardware reale](wifi-hardware-test.md).
 
-Restano da realizzare l'accelerazione e il cambio di risoluzione delle
-schede video vere (Intel, AMD, NVIDIA: hanno lo schermo tramite `fbgeneric`)
-e i lettori di schede Realtek e Genesys su PCIe.
+Mancano ancora i driver per: l'accelerazione e il cambio di risoluzione
+delle schede video vere (le NVIDIA hanno lo schermo col nome vero tramite
+`nvgpu`, le AMD più vecchie delle RX 6000 tramite `fbgeneric`; le Intel integrate hanno `intelgpu`, che passa i
+batch di Mesa al motore di rendering ma non è ancora provato su hardware; le
+AMD RX 6000 hanno `amdgpu`, che avvia firmware e motore SDMA ma non disegna
+ancora).
+
+### Provare un driver sul computer vero
+
+I driver scritti senza la scheda (`iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e`, `ath10k`, `ath11k`, `intelgpu`, `amdgpu`, `nvgpu`, `rtsx`)
+scrivono ogni passo nel registro di sistema. Per mandarlo a chi sviluppa:
+si avvia justOS dalla chiavetta, si inserisce una seconda chiavetta (FAT32) e
+nel Terminale si scrive `log save`: il registro finisce in
+`justos-log.txt` sulla chiavetta. Le righe che contano iniziano col nome del
+driver (`intelgpu stage 8: the render engine ran the commands` vuol dire che
+la GPU esegue i comandi di justOS, `intelgpu stage 10` che la offre ai
+programmi). Per provare la GPU Intel con Mesa, prima di `log save`:
+`cd sys:/usr/bin` e `./vulkaninfo --summary` (deve dire «Intel(R) ... Graphics»). Per le AMD RX 6000
+la riga da cercare è `amdgpu stage 8: SDMA0 wrote 0xdeadbeef`: la GPU ha
+eseguito i comandi di justOS con i firmware avviati da justOS.
 
 ### Il pacchetto
 

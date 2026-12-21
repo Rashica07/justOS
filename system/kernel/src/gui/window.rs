@@ -464,6 +464,11 @@ impl App for UserWindow {
         false
     }
 
+    fn hscroll(&mut self, cols: i32) -> bool {
+        self.push([sys::WIN_EV_SCROLL, 0, cols as i64 as u64, 0]);
+        false
+    }
+
     /// Files dropped on a program that takes them: it may now read them
     /// (folders are left out), and hears of them with `WIN_EV_DROP`.
     fn drop_files(&mut self, paths: &[String], x: i32, y: i32, _area: Rect) -> Option<Action> {

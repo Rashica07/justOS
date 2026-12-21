@@ -291,6 +291,33 @@ pub enum Media {
     Repeat,
 }
 
+/// Turns sideways scrolling into steps (the next photo, the next month):
+/// one for a stroke of the fingers however long it is, and more while it
+/// goes on for over [`Flick::AGAIN`].
+#[derive(Default)]
+pub struct Flick {
+    /// The last wheel event and the last step (uptime, ms).
+    event: u64,
+    step: u64,
+}
+
+impl Flick {
+    /// Events further apart than this are two strokes (ms).
+    const PAUSE: u64 = 200;
+    const AGAIN: u64 = 600;
+
+    /// The step to take for `cols` columns at `now`: -1, 0 or 1.
+    pub fn step(&mut self, cols: i32, now: u64) -> i64 {
+        let new = self.event == 0 || now.saturating_sub(self.event) > Self::PAUSE || now.saturating_sub(self.step) > Self::AGAIN;
+        self.event = now;
+        if cols == 0 || !new {
+            return 0;
+        }
+        self.step = now;
+        cols.signum() as i64
+    }
+}
+
 pub trait App {
     fn title(&self) -> String;
     fn icon(&self) -> &str;
@@ -349,6 +376,10 @@ pub trait App {
     fn kind(&self) -> &'static str;
     /// Mouse wheel over the content.
     fn scroll(&mut self, _lines: i32) -> bool {
+        false
+    }
+    /// Horizontal wheel over the content (positive: right).
+    fn hscroll(&mut self, _cols: i32) -> bool {
         false
     }
     /// Can the window be made bigger than [`size`](Self::size)?

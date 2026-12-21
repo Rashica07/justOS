@@ -17,7 +17,8 @@ pub enum Input {
     Leave,
     /// A key (`key_code` with `MOD_*` bits), and the modifiers held now.
     Key(u64, u64),
-    Scroll(i32),
+    /// Wheel lines (down positive), horizontal columns (right positive).
+    Scroll(i32, i32),
     Resize(i32, i32),
     /// The focus came or went; the modifiers held.
     Focus(bool, u64),
@@ -129,7 +130,7 @@ fn route(e: Event) {
         wb::EV_BUTTON => Input::Button(e.a as u32, e.b != 0),
         wb::EV_LEAVE => Input::Leave,
         wb::EV_KEY => Input::Key(e.a, e.b),
-        wb::EV_SCROLL => Input::Scroll(a),
+        wb::EV_SCROLL => Input::Scroll(a, b),
         wb::EV_RESIZE => Input::Resize(a, b),
         wb::EV_FOCUS => Input::Focus(e.a != 0, e.b),
         wb::EV_DRAWN => Input::Drawn,

@@ -282,6 +282,11 @@ impl App for WlWindow {
         false
     }
 
+    fn hscroll(&mut self, cols: i32) -> bool {
+        self.push(wb::EV_SCROLL, 0, cols as i64 as u64);
+        false
+    }
+
     fn animating(&self) -> bool {
         self.win.lock().generation != self.seen
     }

@@ -346,7 +346,7 @@ impl Terminal {
 // ----------------------------------------------------------------------------
 // Journal
 
-const JOURNAL_SIZE: usize = 64 * 1024;
+const JOURNAL_SIZE: usize = 256 * 1024;
 
 struct Journal {
     buf: [u8; JOURNAL_SIZE],

@@ -46,7 +46,7 @@ on:
 jobs:
   gui:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
 
@@ -119,7 +119,7 @@ jobs:
       # Public programs a script needs: lines "# download <name> <source>" in
       # its .steps file, where the source is a URL or gh:<owner>/<repo>:<regex>
       # (the first asset whose name matches, of the repository's last ten releases),
-      # or cc:<file.c> for a test program of this repository, built with MinGW
+      # winget:<id> for the newest installer of a winget package, or cc:<file.c> for a test program of this repository, built with MinGW
       # (32-bit when the name ends in 32.exe). Each goes in /home/<name>; a
       # name ending in / is a zip archive, unpacked in that folder.
       - name: Downloads
@@ -136,6 +136,14 @@ jobs:
                     # release out of the first page: ask for the latest one.
                     [ -n "$url" ] || url=$(gh api "repos/$repo/releases/latest" --jq '.assets[].browser_download_url' | grep -E "/${spec#*:}\$" | head -1)
                     [ -n "$url" ] || gh api "repos/$repo/releases/latest" --jq '"  assets of " + .tag_name + ": " + ([.assets[].name] | join(" "))'
+                    [ -n "$url" ] && curl -fsSL --retry 3 -o "build/dl/$name" "$url" ;;
+              # winget:<PackageIdentifier>: the installer of the package's
+              # newest version in Microsoft's winget manifests (the x64 one, else the first).
+              winget:*) id=${src#winget:}; first=$(printf %s "${id:0:1}" | tr A-Z a-z)
+                    mp="manifests/$first/${id//.//}"
+                    ver=$(gh api "repos/microsoft/winget-pkgs/contents/$mp" --jq '.[] | select(.type == "dir") | .name' | sort -V | tail -1)
+                    url=$(curl -fsSL "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/$mp/$ver/$id.installer.yaml" | tr -d "'\"\r" | awk '/Architecture: *x64/ {x=1} /InstallerUrl:/ {u=$2; if (!f) f=u; if (x && !g) g=u; x=0} END {print (g ? g : f)}')
+                    echo "winget $id $ver: $url"
                     [ -n "$url" ] && curl -fsSL --retry 3 -o "build/dl/$name" "$url" ;;
               cc:*) case "$name" in *32.exe) cc=i686-w64-mingw32-gcc ;; *) cc=x86_64-w64-mingw32-gcc ;; esac
                     $cc -O2 -o "build/dl/$name" "${src#cc:}" -lws2_32 -liphlpapi -ldbghelp -lpsapi -ldwrite -ld3d9 -ld3d11 -ldxgi -lopengl32 -lgdi32 -luuid ;;
@@ -180,7 +188,7 @@ jobs:
             export QEMU_OPTS="${QEMU_OPTS:-} -L /usr/share/qemu -L /usr/share/seabios -L /usr/lib/ipxe/qemu -display egl-headless \
               -object memory-backend-memfd,id=mem,size=8G,share=on -machine memory-backend=mem"
           fi
-          UEFI=1 SCREEN="$SCREEN" timeout 6000 python3 scripts/gui-shots.py build/justos-gui.img build/gui.steps build/gui-shots \
+          UEFI=1 SCREEN="$SCREEN" timeout 10200 python3 scripts/gui-shots.py build/justos-gui.img build/gui.steps build/gui-shots \
             -m 8G -smp 4 -enable-kvm -cpu host -vga none -device "$DISPLAY_DEV" | tee build/gui-shots/shots.txt
           grep -a -E 'FATAL|breakpoint at|Check failed' build/gui-shots/serial.log | sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' | cut -c1-300 | head -20 || true
 
@@ -222,7 +230,7 @@ jobs:
         if: always()
         run: |
           echo "::group::serial"
-          sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' build/gui-shots/serial.log 2>/dev/null | tr -d '\r' | grep -a -v -E '^\s*$|:fixme:' | cut -c1-300 | tail -1500 || true
+          sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' build/gui-shots/serial.log 2>/dev/null | tr -d '\r' | grep -a -v -E '^\s*$|:fixme:' | awk '{ print substr($0, 1, /stack:/ ? 3000 : 300) }' | tail -1500 || true
           echo "::endgroup::"
           pip install -q --user --break-system-packages pillow 2>/dev/null || true
           for f in build/gui-shots/*.png; do

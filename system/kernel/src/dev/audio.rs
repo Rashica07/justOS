@@ -95,6 +95,9 @@ static OUTPUTS: IrqLock<Vec<Option<Output>>> = IrqLock::new(Vec::new());
 /// The output chosen with [`choose`] ([`AUTO`]: none).
 static CHOSEN: AtomicUsize = AtomicUsize::new(AUTO);
 static VOLUME: AtomicU32 = AtomicU32::new(80);
+/// The output sets the volume itself (Bluetooth headphones with absolute
+/// volume): the samples go out at full level.
+static HW_VOLUME: AtomicBool = AtomicBool::new(false);
 /// The sound [`play_track`] started: a number given to each new one, the
 /// frame being played, how many it has, and whether it is still going.
 static TRACK: AtomicU64 = AtomicU64::new(0);
@@ -110,10 +113,18 @@ pub fn register(device: u32, desc: *const AudioDesc) -> Status {
     }
     let len = d.name.iter().position(|&b| b == 0).unwrap_or(d.name.len());
     let name = String::from(core::str::from_utf8(&d.name[..len]).unwrap_or("sound output"));
+    // Plugged in over USB (a headset, a USB sound card): it plays from now
+    // on, as Bluetooth headphones do.
+    let usb = super::info(device).is_some_and(|i| i.bus == justdk::BUS_USB);
     let mut outs = OUTPUTS.lock();
     let n = outs.len();
     crate::info!("audio", "audio{n}: {name}, {} Hz, {} channels", d.rate, d.channels);
     outs.push(Some(Output { device, name, rate: d.rate, channels: d.channels, via: Via::Driver { desc, queued: None } }));
+    drop(outs);
+    if usb {
+        CHOSEN.store(n, Ordering::Release);
+        WORK.notify_all();
+    }
     n as Status
 }
 
@@ -228,6 +239,15 @@ pub fn volume() -> u32 {
 
 pub fn set_volume(v: u32) {
     VOLUME.store(v.min(100), Ordering::Relaxed);
+}
+
+/// Whether the output in use applies the volume itself.
+pub fn hardware_volume() -> bool {
+    HW_VOLUME.load(Ordering::Relaxed)
+}
+
+pub fn set_hardware_volume(on: bool) {
+    HW_VOLUME.store(on, Ordering::Relaxed);
 }
 
 /// A sound in memory: interleaved signed 16-bit samples.
@@ -886,7 +906,7 @@ impl Playing {
 /// The mix as the output's samples, with the system volume applied.
 fn render(mix: &[[i32; 2]], channels: u32) -> Vec<i16> {
     // Volume on a curve that sounds even: (v/100)^2, in 1/65536 units.
-    let v = volume() as i64;
+    let v = if hardware_volume() { 100 } else { volume() as i64 };
     let gain = v * v * 65536 / 10_000;
     let level = |x: i64| (x * gain / 65536).clamp(-32768, 32767) as i16;
     let ch = channels as usize;

@@ -700,7 +700,7 @@ puntatore quasi niente.
 | Strumento di cattura | Just+Maiusc+S ferma lo schermo e lo scurisce: si trascina un'area, o si sceglie una finestra o tutto lo schermo, anche dopo 3, 5 o 10 secondi; il ritaglio va in `Immagini/Ritagli` e si apre per scriverci sopra o evidenziare |
 | Registratore di suoni | registra dal microfono in WAV (mono, 48 kHz) in `Musica/Registrazioni`, con il livello mentre registra; a sinistra le registrazioni da riascoltare o eliminare. Chiede il permesso del microfono la prima volta; Spazio o R avvia e ferma |
 | Gestione disco | i dischi a sinistra, a destra le partizioni disegnate in scala con quanto sono piene, il file system, lo spazio libero; *Apri* le mostra in File, *Espelli* stacca un disco rimovibile |
-| Fotocamera | l'immagine dal vivo e *Scatta*, che salva in `Immagini/Rullino`; chiede il permesso. Le webcam USB (UVC) arrivano dal driver `uvc` (vedi [docs/driver.md](driver.md)): accese solo mentre la Fotocamera guarda, spente 2 secondi dopo; c'è anche la fotocamera di prova (`camera test` dalla console seriale) |
+| Fotocamera | l'immagine dal vivo e *Scatta*, che salva in `Immagini/Rullino`; chiede il permesso. Le webcam USB (UVC) arrivano dal driver `uvc` (vedi [docs/driver.md](driver.md)): accese solo mentre la Fotocamera guarda, spente 2 secondi dopo; c'è anche la fotocamera di prova (`camera test` dalla console seriale); `camera grab <id>` accende una camera e stampa la misura e quattro colori della prima immagine |
 | Da Windows a justOS | la guida per chi arriva da Windows: Start, barra delle applicazioni, Esplora file, Pannello di controllo, Task Manager, Win+D/L/Tab/V/., Strumento di cattura, programmi .exe, dischi NTFS, accessibilità, ognuno con il posto e i tasti giusti in justOS |
 | Info sistema | barra laterale con Panoramica (versione, nome del dispositivo, processore, memoria, schermo, grafica, audio, energia, avvio sicuro, da quanto è acceso), Memoria (in uso, cache dei dischi, libera), Archiviazione (i volumi con lo spazio), Dispositivi (con il driver o senza; filtro «Senza driver»; un clic mostra bus, ID, classe e revisione) e Aggiornamenti (stato, cerca e installa, le due copie di justOS e il ritorno a quella prima); «Copia le informazioni» mette tutto negli appunti; Ctrl+1..5, Su e Giù, Ctrl+C |
 | Terminale | la shell di justOS: l'unico posto dove si vedono le righe di comando; nella barra laterale i comandi divisi per tipo (File, Sistema, Rete, App, Altro) con cosa fanno e un campo per cercarli: un clic scrive il comando, un doppio clic lo esegue; «Pulisci» e «Copia tutto»; il mouse seleziona il testo (doppio clic: una parola), Ctrl+Maiusc+C copia, Ctrl+Maiusc+V incolla, Ctrl+Maiusc+F cerca un comando; `help` elenca i comandi e `help <comando>` ne spiega uno, in italiano; i nomi dei comandi e le loro parole chiave (`drv list`, `sysupdate check`) restano in inglese |
@@ -797,8 +797,15 @@ nelle impostazioni.
 
 Con più monitor (oggi `virtiogpu`, in QEMU `-device
 virtio-gpu-pci,max_outputs=2`) lo schermo è uno solo, diviso fra i monitor
-messi uno accanto all'altro, tutti alla stessa risoluzione e alla stessa
-scala (la risoluzione scelta è quella di ogni monitor). Uno è il
+messi uno accanto all'altro, allineati in alto, ognuno alla sua
+risoluzione: il principale a quella scelta in *Impostazioni → Schermo*,
+gli altri a quella scelta per loro (`display size N LxA`, `display size N
+auto` per tornare alla loro) o, senza scelta, a quella che il monitor
+chiede (dall'EDID, o la finestra di QEMU). Lo schermo è largo quanto tutti
+e alto quanto il più alto; la parte che nessun monitor mostra (sotto quelli
+più bassi) il puntatore non la raggiunge: resta sul monitor più vicino.
+La scala dell'interfaccia è quella del principale. Duplicati, mostrano
+tutti la risoluzione scelta. Uno è il
 *principale*: lì stanno l'orologio e la barra dinamica, e lì si aprono il
 launchpad, la vista d'insieme, le notifiche, i menu della barra e il centro
 di controllo. Lo sfondo copre ogni monitor, scalato alla sua
@@ -813,12 +820,15 @@ finestra trascinata passa all'altro. Una finestra nuova si apre sul
 monitor del puntatore, un dialogo su quello della sua finestra.
 
 *Impostazioni → Schermo → Monitor* (solo con più monitor collegati) li
-disegna come stanno, con lo sfondo e un numero, l'orologio e il dock sul
-principale: un clic su un monitor lo rende principale, *Scambia* inverte
+disegna come stanno, in proporzione fra loro, con lo sfondo e un numero,
+l'orologio e il dock sul principale: un clic su un monitor lo rende principale, *Scambia* inverte
 destra e sinistra, *Duplica* fa mostrare a tutti la stessa scrivania. Le
-scelte restano nelle impostazioni (`monitors=`, `primary=`, `mirror=`).
+scelte restano nelle impostazioni (`monitors=`, `primary=`, `mirror=`,
+`monitor-sizes=` con `uscita:LxA` per ognuno). Il monitor che diventa
+principale tiene la sua risoluzione.
 Dal Terminale: `display` elenca i monitor, `display primary N`,
-`display order N,N` e `display mirror on|off` (N è il numero
+`display order N,N`, `display mirror on|off` e `display size N LxA|auto`
+(N è il numero
 dell'uscita). Un monitor collegato o staccato mentre justOS gira fa
 ridisporre lo schermo da sé: le finestre restano sul loro monitor, o vanno
 sul più vicino se il loro se n'è andato.

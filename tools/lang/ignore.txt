@@ -221,3 +221,8 @@ Ethernet
 EFI system
 system slot {}{}
 about info system
+volume up
+volume down
+r\n{}r\n
+HFP: the SCO link did not come
+Bluetooth headset

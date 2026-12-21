@@ -2077,7 +2077,7 @@ impl Client {
                 }
                 self.pointer_frame(&pointers);
             }
-            Input::Scroll(lines) => {
+            Input::Scroll(lines, cols) => {
                 if self.pointer.is_none() {
                     return;
                 }
@@ -2085,9 +2085,17 @@ impl Client {
                 for &(p, v) in &pointers {
                     if v >= 5 {
                         self.out.event(p, 6).uint(0); // a wheel
-                        self.out.event(p, 8).uint(0).int(lines);
                     }
-                    self.out.event(p, 4).uint(time).uint(0).fixed(lines * 10);
+                    // Axis 0 is vertical, 1 horizontal; ten units a notch.
+                    for (axis, n) in [(0, lines), (1, cols)] {
+                        if n == 0 {
+                            continue;
+                        }
+                        if v >= 5 {
+                            self.out.event(p, 8).uint(axis).int(n);
+                        }
+                        self.out.event(p, 4).uint(time).uint(axis).fixed(n * 10);
+                    }
                 }
                 self.pointer_frame(&pointers);
             }

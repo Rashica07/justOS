@@ -189,6 +189,8 @@ const DWELL_ACTIVE: u64 = 60;
 const DWELL_PASSIVE: u64 = 120;
 /// No beacon for this long: the network is gone.
 const BEACON_LOSS_MS: u64 = 8000;
+/// The most access points remembered.
+pub(crate) const MAX_BSS: usize = 512;
 /// Networks heard longer ago than this are forgotten.
 const BSS_AGE_MS: u64 = 60_000;
 
@@ -781,6 +783,13 @@ impl Station {
                     if let Some(c) = &mut self.conn {
                         if c.bss.bssid == b.bssid {
                             c.last_beacon = now;
+                        }
+                    }
+                    if self.bss.len() >= MAX_BSS && !self.bss.contains_key(&b.bssid) {
+                        // Someone makes networks up: the longest unheard goes.
+                        let ours = self.conn.as_ref().map(|c| c.bss.bssid);
+                        if let Some(old) = self.bss.values().filter(|b| Some(b.bssid) != ours).min_by_key(|b| b.seen).map(|b| b.bssid) {
+                            self.bss.remove(&old);
                         }
                     }
                     self.bss.insert(b.bssid, b);

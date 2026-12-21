@@ -1226,8 +1226,8 @@ the time zone and the time from the network
 da quanto tempo il computer è acceso
 how long the computer has been on
 
-il giornale di sistema, anche dell'ultima sessione o di un blocco
-the system log, also of the last session or of a crash
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+the system log, also of the last session or of a crash; save writes it to the USB sticks
 
 mostra sullo schermo i messaggi di debug
 shows the debug messages on the screen
@@ -1493,8 +1493,8 @@ Debian packages with a new version: {}. In the terminal: deb upgrade.
 Cavo scollegato
 Cable unplugged
 
-[previous | crash] [righe]
-[previous | crash] [lines]
+[previous | crash] [righe] | save
+[previous | crash] [lines] | save
 
 justOS si era bloccato
 justOS had crashed
@@ -1522,6 +1522,9 @@ the Linux programs are not open
 
 programmi Linux: {}: {}
 Linux programs: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Of the main monitor: the others use their own
 
 
 # About

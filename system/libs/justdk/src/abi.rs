@@ -245,7 +245,8 @@ pub struct BlockDesc {
 /// Key press/release: `code` is a USB HID usage (page 7), `value` one of
 /// [`KEY_RELEASED`], [`KEY_PRESSED`], [`KEY_REPEAT`].
 pub const INPUT_KEY: u32 = 1;
-/// Relative motion: `code` is [`AXIS_X`], [`AXIS_Y`] or [`AXIS_WHEEL`].
+/// Relative motion: `code` is [`AXIS_X`], [`AXIS_Y`], [`AXIS_WHEEL`] or
+/// [`AXIS_HWHEEL`].
 pub const INPUT_REL: u32 = 2;
 /// Pointer button: `code` 0 = left, 1 = right, 2 = middle; `value` 1/0.
 pub const INPUT_BUTTON: u32 = 3;
@@ -277,6 +278,10 @@ pub const AXIS_WHEEL: u32 = 2;
 /// then a finger: a long touch is the right button, touching a text field
 /// brings up the keyboard on the screen.
 pub const AXIS_TOUCH: u32 = 3;
+/// With [`INPUT_REL`]: the horizontal wheel (a tilting wheel, a pan
+/// control, two fingers sideways on a touchpad), in notches; positive
+/// scrolls right.
+pub const AXIS_HWHEEL: u32 = 4;
 
 // ----------------------------------------------------------------------------
 // Network
@@ -660,6 +665,11 @@ pub struct KernelApi {
     /// [`GpuDesc`]); returns its number. Programs reach it as a Linux
     /// render node (/dev/dri/renderD128 and on).
     pub gpu_register: unsafe extern "C" fn(device: u32, desc: *const GpuDesc) -> Status,
+    // Intel graphics
+    /// Registers an Intel GPU that runs programs' batch buffers (see
+    /// [`I915Desc`]); programs reach it through the Linux i915 interface
+    /// (/dev/dri/renderD129), the one Mesa's iris and anv drivers speak.
+    pub i915_register: unsafe extern "C" fn(device: u32, desc: *const I915Desc) -> Status,
 }
 
 // ----------------------------------------------------------------------------
@@ -708,6 +718,71 @@ pub struct GpuDesc {
 // SAFETY: the context belongs to the driver, whose submit is thread-safe.
 unsafe impl Send for GpuDesc {}
 unsafe impl Sync for GpuDesc {}
+
+// ----------------------------------------------------------------------------
+// Intel graphics
+
+/// A buffer a batch uses: `pages` physical pages (4 KiB each), to be seen at
+/// `addr` in the address space (canonical form cut to 48 bits). `key` names
+/// the buffer: the same key at the same address with the same size is
+/// already mapped from an earlier batch.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct I915Object {
+    pub addr: u64,
+    pub pages: *const u64,
+    pub count: usize,
+    pub key: u64,
+    /// Bit 0: the batch writes it.
+    pub flags: u32,
+    pub _pad: u32,
+}
+
+/// A new address space: its number (1 and on) or an error.
+pub type I915VmCreate = unsafe extern "C" fn(ctx: *mut c_void) -> Status;
+pub type I915VmDestroy = unsafe extern "C" fn(ctx: *mut c_void, vm: u32);
+/// Runs a batch on `engine` (0: render) in address space `vm`: maps the
+/// objects, then runs `len` bytes from `batch` (an address in `vm`). Returns
+/// once the batch is queued; `done(cookie, 0)` is called once the GPU
+/// finished it (`done(cookie, 1)` if it hung and the engine was reset), from
+/// the driver's thread. The pages stay the caller's until then.
+pub type I915Submit = unsafe extern "C" fn(
+    ctx: *mut c_void,
+    vm: u32,
+    engine: u32,
+    objects: *const I915Object,
+    count: usize,
+    batch: u64,
+    len: u64,
+    done: GpuDone,
+    cookie: *mut c_void,
+) -> Status;
+/// Reads a register programs may read (the render engine's timestamp,
+/// 0x2358): OK and the value, or an error.
+pub type I915RegRead = unsafe extern "C" fn(ctx: *mut c_void, offset: u64, out: *mut u64) -> Status;
+
+/// An Intel GPU's description and calls (see [`KernelApi::i915_register`]).
+#[repr(C)]
+pub struct I915Desc {
+    pub ctx: *mut c_void,
+    /// The command streamer's timestamp frequency, in Hz.
+    pub timestamp_hz: u64,
+    /// Bit masks of the enabled slices and of the subslices of each slice
+    /// (for Gen12 the dual subslices), and the EUs of a subslice.
+    pub slice_mask: u32,
+    pub subslice_mask: u32,
+    pub eu_per_subslice: u32,
+    /// 1 if the GPU shares the processor's last-level cache.
+    pub llc: u32,
+    pub vm_create: I915VmCreate,
+    pub vm_destroy: I915VmDestroy,
+    pub submit: I915Submit,
+    pub reg_read: I915RegRead,
+}
+
+// SAFETY: the context belongs to the driver, whose calls are thread-safe.
+unsafe impl Send for I915Desc {}
+unsafe impl Sync for I915Desc {}
 
 // ----------------------------------------------------------------------------
 // Cameras
