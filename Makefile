@@ -191,6 +191,8 @@ endif
 ISO      := $(BUILD)/justos.iso
 # Size of the live CD's system volume (it lives in memory).
 LIVE_SIZE ?= 96M
+# The live CD needs Debian's trust keys for `deb get`, not the full Linux tree.
+LIVE_KEYRING := $(BUILD)/live-keyring-$(LINUX_DIST)/usr/share/keyrings/debian-archive-keyring.pgp
 # App updates: the signing key (kept out of the repository) and where the
 # index is published (kernel/src/appupdate.rs looks there).
 UPDATES_KEY ?= $(HOME)/.justos-keys/updates.key
@@ -270,10 +272,12 @@ linux-root:
 # are the whole system volume of the live CD ($(LIVE_ROOT)), without the
 # Linux libraries: it is read into memory at boot, and Debian's tree (GTK,
 # Firefox, Wine) is many times the rest.
-live-root: system tools justwl
+live-root: system tools justwl $(LIVE_KEYRING)
 	rm -rf $(LIVE_ROOT)
 	mkdir -p $(LIVE_ROOT)/apps
 	cp -r rootfs/. $(LIVE_ROOT)/
+	mkdir -p $(LIVE_ROOT)/usr/share/keyrings
+	cp $(LIVE_KEYRING) $(LIVE_ROOT)/usr/share/keyrings/
 	for app in $(APPS); do cp $(TARGET)/$$app $(LIVE_ROOT)/apps/$$app.app; done
 	for p in $(STORE); do mkdir -p $(LIVE_ROOT)/store/$$p && cp $(TARGET)/$$p $(LIVE_ROOT)/store/$$p/app \
 		&& cp system/store/$$p/info system/store/$$p/icon.qoi $(LIVE_ROOT)/store/$$p/; done
@@ -283,6 +287,10 @@ live-root: system tools justwl
 	gzip -dc system/kernel/assets/fonts@2x.bin.gz > $(LIVE_ROOT)/system/fonts@2x.bin
 	mkdir -p $(LIVE_ROOT)/usr/libexec/justos
 	cp $(JUSTWL) $(LIVE_ROOT)/usr/libexec/justos/justwl
+
+$(LIVE_KEYRING): tools/linux/debroot.py Makefile
+	tools/linux/debroot.py --out $(BUILD)/live-keyring-$(LINUX_DIST) --cache $(BUILD)/debcache --dist $(LINUX_DIST) debian-archive-keyring
+	test -s $@
 
 # The disk image's system volume: justOS's files and the Linux libraries.
 GTK_LIB := $(ROOT)/usr/lib/x86_64-linux-gnu
