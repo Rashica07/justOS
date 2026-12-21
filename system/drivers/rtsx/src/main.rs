@@ -1,5 +1,6 @@
 //! Realtek PCIe card readers (RTS5209, RTS5227/522A, RTS5229, RTS5249,
-//! RTS524A, RTS525A, RTS5260, RTS5261, RTS5228, RTS5264): SD, SDHC/SDXC and
+//! RTS524A, RTS525A, RTS5260, RTS5261, RTS5228, RTS5264, RTL8411, RTL8411B,
+//! RTL8402): SD, SDHC/SDXC and
 //! MMC cards.
 //!
 //! These readers do not follow the SD Host Controller standard. The driver
@@ -34,7 +35,7 @@ use justdrv::{
 
 justdrv::driver! {
     name: "rtsx",
-    version: "1.0.0",
+    version: "1.1.0",
     probe: probe,
 }
 
@@ -66,11 +67,13 @@ const SSC_CTL1: u16 = 0xFC11;
 const SSC_CTL2: u16 = 0xFC12;
 const RCCTL: u16 = 0xFC14;
 const OLT_LED_CTL: u16 = 0xFC1E;
+const LDO_CTL: u16 = 0xFC1E; // the same register on the RTL8411 family
 const GPIO_CTL: u16 = 0xFC1F;
 const CARD_CLK_SOURCE: u16 = 0xFC2E;
 const CARD_PWR_CTL: u16 = 0xFD50;
 const CARD_SHARE_MODE: u16 = 0xFD52;
 const CARD_DRIVE_SEL: u16 = 0xFD53;
+const RTL8411B_PACKAGE_MODE: u16 = 0xFD51;
 const CARD_STOP: u16 = 0xFD54;
 const CARD_OE: u16 = 0xFD55;
 const CARD_GPIO: u16 = 0xFD58;
@@ -81,6 +84,7 @@ const CARD_PULL_CTL1: u16 = 0xFD60;
 const CARD_CLK_EN: u16 = 0xFD69;
 const REG_PRE_RW_MODE: u16 = 0xFD70;
 const REG_CRC_DUMMY_0: u16 = 0xFD71;
+const CD_PAD_CTL: u16 = 0xFD73;
 const SD_CFG1: u16 = 0xFDA0;
 const SD_CFG2: u16 = 0xFDA1;
 const SD_CFG3: u16 = 0xFDA2;
@@ -101,6 +105,7 @@ const DMACTL: u16 = 0xFE2C;
 const RBCTL: u16 = 0xFE34;
 const ASPM_FORCE_CTL: u16 = 0xFE57;
 const PM_CLK_FORCE_CTL: u16 = 0xFE58;
+const FUNC_FORCE_CTL: u16 = 0xFE59;
 const CHANGE_LINK_STATE: u16 = 0xFE5B;
 const PERST_GLITCH_WIDTH: u16 = 0xFE5C;
 const HOST_SLEEP_STATE: u16 = 0xFE60;
@@ -149,6 +154,11 @@ enum Chip {
     R5261,
     R5228,
     R5264,
+    /// RTL8411 (and RTL8411B, RTL8402): readers of SD and Memory Stick,
+    /// powered by a stepped switch and an LDO.
+    R8411,
+    R8411B,
+    R8402,
 }
 
 impl Chip {
@@ -165,6 +175,9 @@ impl Chip {
             0x5261 => Chip::R5261,
             0x5228 => Chip::R5228,
             0x5264 => Chip::R5264,
+            0x5289 => Chip::R8411,
+            0x5287 => Chip::R8411B,
+            0x5286 => Chip::R8402,
             _ => return None,
         })
     }
@@ -172,6 +185,10 @@ impl Chip {
     /// The newer readers: another PLL formula and the card powered by LDOs.
     fn newer(self) -> bool {
         matches!(self, Chip::R5261 | Chip::R5228 | Chip::R5264)
+    }
+
+    fn family_8411(self) -> bool {
+        matches!(self, Chip::R8411 | Chip::R8411B | Chip::R8402)
     }
 
     fn family_5249(self) -> bool {
@@ -224,6 +241,8 @@ struct Host {
     chip: Chip,
     /// RTS5229 revision C has other pull-up tables.
     rev_c: AtomicBool,
+    /// The RTL8411B in its 48-pin package has fewer pull registers.
+    qfn48: AtomicBool,
     io: Mutex<Io>,
     /// "00:1c.0"
     name: String,
@@ -447,7 +466,11 @@ impl Host {
             _ => {}
         }
 
-        let drive = if chip == Chip::R5209 { 0x55 } else { 0x41 };
+        let drive = match chip {
+            Chip::R5209 => 0x55,
+            c if c.family_8411() => 0x54,
+            _ => 0x41,
+        };
         let ssc2 = if chip.newer() { 0x03 } else { 0x12 };
         io.write(CLK_DIV, 0x07, 0x07);
         io.write(HOST_SLEEP_STATE, 0x03, 0);
@@ -490,6 +513,16 @@ impl Host {
                 (OLT_LED_CTL, 0x0F, 0x02),
                 (PETXCFG, 0x80, 0x80),
             ]),
+            c if c.family_8411() => {
+                if self.qfn48.load(Ordering::Relaxed) {
+                    let _ = self.write_reg(CARD_PULL_CTL1 + 2, 0xFF, 0xF5);
+                }
+                // Driver type D at 3.3 V, card detection on.
+                self.writes(&[(SD30_DRIVE_SEL, 0xFF, 0x01), (CD_PAD_CTL, 0x47, 0x00), (PETXCFG, 0x80, 0x80)]);
+                if c == Chip::R8411B {
+                    let _ = self.write_reg(FUNC_FORCE_CTL, 0x06, 0);
+                }
+            }
             _ => self.writes(&[(PETXCFG, 0x80, 0x80)]),
         }
         if chip.moved_pm() || matches!(chip, Chip::R5260 | Chip::R5261 | Chip::R5228 | Chip::R5264) {
@@ -505,6 +538,12 @@ impl Host {
             (Chip::R5209, false) => &[(0, 0x55, 0), (1, 0x55, 0), (2, 0xD5, 0)],
             (Chip::R5229, true) => &[(1, 0xAA, 0), (2, if self.rev_c.load(Ordering::Relaxed) { 0xD9 } else { 0xE9 }, 0)],
             (Chip::R5229, false) => &[(1, 0x55, 0), (2, if self.rev_c.load(Ordering::Relaxed) { 0xE5 } else { 0xD5 }, 0)],
+            (Chip::R8411B, true) if self.qfn48.load(Ordering::Relaxed) => &[(1, 0xAA, 0), (2, 0xF9, 0), (5, 0x19, 0)],
+            (Chip::R8411B, false) if self.qfn48.load(Ordering::Relaxed) => &[(1, 0x55, 0), (2, 0xF5, 0), (5, 0x15, 0)],
+            (Chip::R8411B, true) => &[(0, 0xAA, 0), (1, 0xAA, 0), (2, 0xD9, 0), (3, 0x59, 0), (4, 0x55, 0), (5, 0x15, 0)],
+            (Chip::R8411B, false) => &[(0, 0x65, 0), (1, 0x55, 0), (2, 0xD5, 0), (3, 0x59, 0), (4, 0x55, 0), (5, 0x15, 0)],
+            (c, true) if c.family_8411() => &[(0, 0xAA, 0), (1, 0xAA, 0), (2, 0xA9, 0), (3, 0x09, 0), (4, 0x09, 0), (5, 0x04, 0)],
+            (c, false) if c.family_8411() => &[(0, 0x65, 0), (1, 0x55, 0), (2, 0x95, 0), (3, 0x09, 0), (4, 0x05, 0), (5, 0x04, 0)],
             (c, true) if c.family_5249() || c == Chip::R5260 => &[(0, 0x66, 0), (1, 0xAA, 0), (2, 0xE9, 0), (3, 0xAA, 0)],
             (c, false) if c.family_5249() || c == Chip::R5260 => &[(0, 0x66, 0), (1, 0x55, 0), (2, 0xD5, 0), (3, 0x55, 0)],
             (_, true) => &[(1, 0xAA, 0), (2, 0xE9, 0)],
@@ -542,6 +581,18 @@ impl Host {
                 self.write_reg(CARD_OE, 0x04, 0x04)?;
                 self.writes(&sd_reset);
             }
+            c if c.family_8411() => {
+                // The switch opens in steps (5, 10, 15 %, all) against the
+                // in-rush current, then the LDO comes out of suspend.
+                io.write(CARD_PWR_CTL, 0x0F, 0x0E);
+                io.write(LDO_CTL, 0x03, 0x02);
+                self.send(io, 100)?;
+                for step in [0x0C, 0x08, 0x00] {
+                    justdrv::sleep_ms(1);
+                    self.write_reg(CARD_PWR_CTL, 0x0F, step)?;
+                }
+                self.write_reg(LDO_CTL, 0x03, 0x00)?;
+            }
             Chip::R5260 => {
                 self.write_reg(LDO_CONFIG2, 0x04, 0x04)?;
                 self.write_reg(LDO_VCC_CFG0, 0x70, 0x70)?;
@@ -573,6 +624,12 @@ impl Host {
         match self.chip {
             Chip::R525A => self.writes(&[(LDO_CONFIG2, 0x07, 0x07), (SD_PAD_CTL, 0x80, 0)]),
             Chip::R5260 => self.writes(&[(LDO_CONFIG2, 0x70, 0x70), (SD_PAD_CTL, 0x80, 0)]),
+            c if c.family_8411() => {
+                // LDO tuned to 3.3 V and the pads at 3.3 V; the tuning
+                // field sits one bit higher on the RTL8402.
+                let shift = if c == Chip::R8402 { 5 } else { 4 };
+                self.writes(&[(SD30_DRIVE_SEL, 0x07, 0x01), (LDO_CTL, 0x07 << shift | 0x04, 0x07 << shift | 0x04)]);
+            }
             _ => {}
         }
         Ok(())
@@ -585,6 +642,7 @@ impl Host {
         match self.chip {
             Chip::R5261 | Chip::R5264 | Chip::R5228 => self.writes(&[(LDO_POW_CTL, 0x0F, 0), (REG_CRC_DUMMY_0, 1, 0)]),
             Chip::R5260 => self.writes(&[(LDO_VCC_CFG1, 0x08, 0), (LDO_CONFIG2, 0x08, 0)]),
+            c if c.family_8411() => self.writes(&[(CARD_PWR_CTL, 0x0F, 0x0F), (LDO_CTL, 0x03, 0x02)]),
             Chip::R5209 => self.writes(&[(CARD_PWR_CTL, 0x13, 0x03), (PWR_GATE_CTRL, 0x06, 0x06)]),
             c if c.family_5249() => self.writes(&[(CARD_PWR_CTL, 0x03, 0x03), (PWR_GATE_CTRL, 0x06, 0)]),
             _ => self.writes(&[(CARD_PWR_CTL, 0x13, 0x03), (PWR_GATE_CTRL, 0x06, 0)]),
@@ -1091,6 +1149,7 @@ fn probe(dev: &DeviceInfo) -> Status {
         regs,
         chip,
         rev_c: AtomicBool::new(false),
+        qfn48: AtomicBool::new(false),
         io: Mutex::new(Io { cmd, data, list: Vec::with_capacity(CMD_MAX), clock: 0, rca: 0 }),
         name: format!("{:02x}:{:02x}.{}", loc >> 8, (loc >> 3) & 0x1F, loc & 7),
         parent: dev.id,
@@ -1099,6 +1158,8 @@ fn probe(dev: &DeviceInfo) -> Status {
     }));
     let rev_c = chip == Chip::R5229 && matches!(host.read_reg(DUMMY_REG_RESET_0), Ok(v) if v & 0x0F == 2);
     host.rev_c.store(rev_c, Ordering::Relaxed);
+    let qfn48 = chip == Chip::R8411B && matches!(host.read_reg(RTL8411B_PACKAGE_MODE), Ok(v) if v & 0x02 != 0);
+    host.qfn48.store(qfn48, Ordering::Relaxed);
     {
         let mut io = host.io.lock();
         if let Err(e) = host.init_hw(&mut io) {
