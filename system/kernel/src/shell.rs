@@ -613,7 +613,7 @@ impl Shell {
                     let names: Vec<&str> = dev::keymap::Layout::ALL.iter().map(|l| l.name()).collect();
                     println!("layout: {} (available: {})", input::layout().name(), names.join(", "));
                     if let Some(p) = input::pointer() {
-                        println!("mouse:  moved {}, {}  wheel {}  buttons {:03b}", p.x, p.y, p.wheel, p.buttons);
+                        println!("mouse:  moved {}, {}  wheel {}  buttons {:03b}  sideways {}", p.x, p.y, p.wheel, p.buttons, p.hwheel);
                     }
                 }
                 Some(name) => match dev::keymap::Layout::from_name(name) {

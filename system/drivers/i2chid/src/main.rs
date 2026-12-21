@@ -21,7 +21,7 @@ use core::ffi::c_void;
 use core::sync::atomic::{AtomicBool, Ordering};
 use justdrv::hid::{self, Field};
 use justdrv::i2c::{I2cInterface, NO_HID_DESCRIPTOR};
-use justdrv::{DeviceInfo, IrqLock, Status, ABS_MAX, AXIS_TOUCH, AXIS_WHEEL, AXIS_X, AXIS_Y, BUS_I2C, E_IO, E_NODEV, E_TIMEOUT, INPUT_ABS, INPUT_BUTTON};
+use justdrv::{DeviceInfo, IrqLock, Mutex, Status, ABS_MAX, AXIS_TOUCH, AXIS_WHEEL, AXIS_X, AXIS_Y, BUS_I2C, E_IO, E_NODEV, E_TIMEOUT, INPUT_ABS, INPUT_BUTTON};
 use justdrv::{INPUT_KEY, INPUT_REL, KEY_PRESSED, KEY_RELEASED, KEY_REPEAT, OK};
 use justi2c::hid::{Bus, HidI2c, TYPE_FEATURE};
 use justi2c::touch::{Assembler, Event, Gestures, Layout};
@@ -29,7 +29,7 @@ use justi2c::{Clock, Error};
 
 justdrv::driver! {
     name: "i2chid",
-    version: "1.1.0",
+    version: "1.1.1",
     probe: probe,
     remove: remove,
 }
@@ -93,7 +93,8 @@ struct Running {
     id: u32,
     dead: AtomicBool,
     stopped: AtomicBool,
-    device: IrqLock<Option<Device>>,
+    /// Held during transfers, which take milliseconds: interrupts stay on.
+    device: Mutex<Option<Device>>,
 }
 
 static DEVICES: IrqLock<Vec<(u32, usize)>> = IrqLock::new(Vec::new());
@@ -314,10 +315,11 @@ fn probe(dev: &DeviceInfo) -> Status {
         id: dev.id,
         dead: AtomicBool::new(false),
         stopped: AtomicBool::new(false),
-        device: IrqLock::new(Some(device)),
+        device: Mutex::new(Some(device)),
     }));
     let ctx = running as *const Running as *mut c_void;
-    if justdrv::spawn("i2chid", poll, ctx) != OK {
+    // The thread's number, or an error below zero.
+    if justdrv::spawn("i2chid", poll, ctx) < 0 {
         // SAFETY: never shared: no thread started.
         drop(unsafe { Box::from_raw(ctx as *mut Running) });
         return E_NODEV;

@@ -39,8 +39,6 @@ const WFMP_MAC_ADDR_0: u32 = 0xA03080;
 const WFMP_MAC_ADDR_1: u32 = 0xA03084;
 const MAC_SHADOW_REG_CTL2: usize = 0x0AC;
 const RX_WAKE: u32 = 0xFFFF;
-const STOP_MASTER: u32 = 1 << 9;
-const MASTER_DISABLED: u32 = 1 << 8;
 const HBUS_TARG_MEM_WADDR: usize = 0x410;
 const HBUS_TARG_MEM_WDAT: usize = 0x418;
 const FH_TFDIB_CTRL0: usize = 0x1948;
@@ -162,6 +160,16 @@ pub struct Trans1 {
     keep: Vec<Dma>,
     pub pending: VecDeque<Pkt>,
     pub fw_errors: u32,
+    /// The firmware or the card failed: commands are not even tried.
+    pub dead: bool,
+
+}
+
+impl Drop for Trans1 {
+    /// Before its memory goes back: the card would go on writing there.
+    fn drop(&mut self) {
+        self.stop();
+    }
 }
 
 impl Trans1 {
@@ -202,6 +210,7 @@ impl Trans1 {
             keep: Vec::new(),
             pending: VecDeque::new(),
             fw_errors: 0,
+            dead: false,
         })
     }
 
@@ -608,8 +617,7 @@ impl Trans1 {
                 while justdrv::time_ms() - start < 2 && c.prph_read_nograb(RFH_GEN_STATUS) & (1 << 31) == 0 {}
             }
         });
-        self.csr.set(RESET, STOP_MASTER);
-        self.csr.poll(RESET, MASTER_DISABLED, MASTER_DISABLED, 2);
+        self.csr.stop_master();
         self.csr.sw_reset();
         self.pending.clear();
         self.keep.clear();
@@ -651,6 +659,9 @@ impl Trans1 {
     /// Sends a host command and returns its response's payload. Group 0
     /// takes the short header, the others the wide one.
     pub fn send_cmd(&mut self, group: u8, cmd: u8, version: u8, payload: &[u8]) -> Result<Vec<u8>, Fail> {
+        if self.dead {
+            return Err(Fail("the firmware stopped working (restart the computer)", 0));
+        }
         // The 7000 family's APMG may sleep under a command: the MAC is
         // kept awake until its answer (apmg_wake_up_wa).
         let hold = matches!(self.cfg.old, Old::F7000 { .. });
@@ -709,6 +720,7 @@ impl Trans1 {
             }
             if justdrv::time_ms() - start >= CMD_TIMEOUT_MS {
                 self.cmd.rd = self.cmd.wp;
+                self.dead = true;
                 return Err(Fail("no response (GP_CNTRL)", csr.r32(GP_CNTRL)));
             }
             if self.rx_poll() == 0 {

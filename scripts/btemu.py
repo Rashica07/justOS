@@ -43,7 +43,11 @@ endpoint, answers on the bulk endpoint too, checks that the headers and
 the command buffer it got are the ones of FILE (RSA headers, then
 everything after the ECDSA header), reports the result with vendor event
 0x06, boots on Intel Reset (0xFC01) with the file's boot address and says
-so with vendor event 0x02. The rest is the same controller.
+so with vendor event 0x02. With ibt-19-0-4.sfi it is an AX201 (8087:0026)
+and with ibt-20-1-3.sfi an AX200 (8087:0029): the old version answer, Read
+Boot Params (0xFC0D), and no ECDSA header in the file. --intel-refuse makes
+the first download fail; a hard reset then plugs the device in again. The
+rest is the same controller.
 
 With --mediatek FILE it is a MediaTek MT7922 (0489:e0d8): it tells its
 chip id through the vendor register request (0x63), takes the firmware
@@ -245,6 +249,15 @@ class Redir:
         self.ep_info()
         self.send(CONNECT, 0, struct.pack("<BBBBHHH", 1, 0xE0, 0x01, 0x01, VID, PID, 0x0000))
         log(f"device connected: {VID:04x}:{PID:04x} full speed")
+
+    def replug(self):
+        self.send(DISCONNECT, 0, b"")
+        self.int_on, self.int_queue, self.bulk_in, self.acl_in = False, [], [], []
+
+        def back():
+            with self.lock:
+                self.announce()
+        threading.Timer(1.0, back).start()
 
     def ep_info(self):
         iso = dict(ISO_ALTS)[self.iso_alt]
@@ -1471,6 +1484,11 @@ class Controller:
 
     def intel_version(self):
         st = self.intel
+        if st["legacy"]:
+            # Status, platform, variant, revision, firmware variant (6:
+            # bootloader, 0x23: running) and revision, build, week, year, patch.
+            var, hw, fwrev = st["legacy"]
+            return bytes([0, 0x37, var, hw, 0x06 if st["boot"] else 0x23, fwrev, *st["running"], 0])
         tlv = b""
         for t, v in ((0x10, struct.pack("<I", 0x410)), (0x11, struct.pack("<I", 0x410)), (0x12, struct.pack("<I", 0x00173700)),
                      (0x1C, bytes([1 if st["boot"] else 3])), (0x2F, b"\x00"), (0x2D, bytes(st["running"]))):
@@ -1489,19 +1507,31 @@ class Controller:
             self.redir.bulk_event(bytes([0x0E, 4, 1]) + struct.pack("<H", op) + b"\x00")
             got = {k: b"".join(d for kk, d in st["sends"] if kk == k) for k in (0, 1, 2, 3)}
             fw = st["fw"]
-            if len(got[1]) >= len(fw) - 964:
-                want = {0: fw[0:128], 3: fw[128:384], 2: fw[388:644], 1: fw[964:]}
-                if got == want and all(len(d) <= 252 for _, d in st["sends"]):
+            at = 644 if st["legacy"] else 964
+            if len(got[1]) >= len(fw) - at:
+                want = {0: fw[0:128], 3: fw[128:384], 2: fw[388:644], 1: fw[at:]}
+                if st["refuse"]:
+                    log("Intel: firmware refused, as asked")
+                    st["refuse"], result = False, 1
+                elif got == want and all(len(d) <= 252 for _, d in st["sends"]):
                     log(f"Intel: firmware accepted: {len(fw)} bytes in {len(st['sends'])} secure sends")
                     result = 0
                 else:
                     log("Intel: firmware WRONG: " + ", ".join(f"type {k} {len(got[k])}/{len(want[k])}" for k in want))
                     result = 1
                 self.redir.bulk_event(bytes([0xFF, 5, 0x06, result, 0x09, 0xFC, 0]))
+        elif op == 0xFC0D and st["boot"]:
+            # Status, OTP format, content, patch, device revision, then
+            # flags, the address and the least build; no limited CCE.
+            self.redir.bulk_event(bytes([0x0E, 25, 1]) + struct.pack("<HBBBBH", op, 0, 0, 0, 0, 0) + bytes(16))
+        elif op == 0xFC01 and p[:4] == bytes([1, 1, 1, 0]):
+            log("Intel: hard reset, back as a new device")
+            st["sends"] = []
+            self.redir.replug()
         elif op == 0xFC01:
             addr = struct.unpack_from("<I", p, 4)[0]
             log(f"Intel: reset, boot address {addr:#x} ({'right' if addr == st['boot_addr'] else 'WRONG'})")
-            self.complete(op)
+            # No command complete: the bootloader is gone by then.
             if st["boot"] and addr == st["boot_addr"]:
                 st["boot"] = False
                 st["running"] = st["file_ver"]
@@ -1895,13 +1925,17 @@ def main():
     ap.add_argument("--socket", required=True)
     ap.add_argument("--firmware", required=True, help="the folder with rtl8852bu_fw.bin and rtl8852bu_config.bin")
     ap.add_argument("--text", default="write sys:/home/bt.txt ciao dal bluetooth")
-    ap.add_argument("--intel", help="an Intel ibt-0041-0041.sfi: be an AX210 in its bootloader")
+    ap.add_argument("--intel", help="an Intel ibt-0041-0041.sfi: be an AX210 in its bootloader; ibt-19-0-4.sfi: an AX201, ibt-20-1-3.sfi: an AX200")
+    ap.add_argument("--intel-refuse", action="store_true", help="refuse the first download, to see the driver reset the chip")
     ap.add_argument("--mediatek", help="a BT_RAM_CODE_MT7922_1_1_hdr.bin: be an MT7922 without firmware")
     ap.add_argument("--qca", help="the qca firmware folder: be a QCA6174 (ROME 3.2) without its patch")
     a = ap.parse_args()
     if a.intel:
         global VID, PID, DEVICE_DESC
-        VID, PID = 0x8087, 0x0032
+        name = os.path.basename(a.intel).split(".")[0].split("-")[1:]
+        legacy = tuple(int(n) for n in name) if len(name) == 3 else None
+        chip, pid = {None: ("AX210", 0x0032), 19: ("AX201", 0x0026), 20: ("AX200", 0x0029)}[legacy and legacy[0]]
+        VID, PID = 0x8087, pid
         DEVICE_DESC = struct.pack("<BBHBBBBHHHBBBB", 18, 1, 0x0200, 0xE0, 0x01, 0x01, 64, VID, PID, 0x0000, 1, 2, 3, 1)
         STRINGS[1] = "Intel Corp."
     if a.mediatek:
@@ -1926,9 +1960,9 @@ def main():
     ctrl = Controller(fw, config, a.text)
     if a.intel:
         ifw = open(a.intel, "rb").read()
-        ctrl.intel = {"fw": ifw, "boot": True, "sends": [], "ddc": 0, "running": (0, 0, 0)}
+        ctrl.intel = {"fw": ifw, "boot": True, "sends": [], "ddc": 0, "running": (0, 0, 0), "legacy": legacy, "refuse": a.intel_refuse}
         # Write Boot Params in the command buffer: the boot address and version.
-        q = 964
+        q = 644 if legacy else 964
         while q + 3 <= len(ifw):
             op, n = struct.unpack_from("<HB", ifw, q)
             if op == 0xFC0E:
@@ -1936,7 +1970,7 @@ def main():
                 ctrl.intel["file_ver"] = tuple(ifw[q + 7:q + 10])
                 break
             q += 3 + n
-        log(f"Intel AX210 in its bootloader, firmware {len(ifw)} bytes, boot address {ctrl.intel['boot_addr']:#x}")
+        log(f"Intel {chip} in its bootloader, firmware {len(ifw)} bytes, boot address {ctrl.intel['boot_addr']:#x}")
     if a.mediatek:
         mfw = open(a.mediatek, "rb").read()
         secs = []

@@ -27,7 +27,7 @@ use core::ffi::c_void;
 use core::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use justdrv::usb::*;
 use justdrv::uvc::{self, Assembler, Kind, ProbeResult, Stream};
-use justdrv::{CameraDesc, DeviceInfo, IrqLock, Mutex, Status, CAMERA_MJPEG, CAMERA_NV12, CAMERA_YUY2, E_GONE, E_IO, E_NODEV, E_STALL, OK};
+use justdrv::{CameraDesc, DeviceInfo, IrqLock, Mutex, Status, CAMERA_MJPEG, CAMERA_NV12, CAMERA_YUY2, E_GONE, E_IO, E_NODEV, E_STALL, E_TIMEOUT, OK};
 
 justdrv::driver! {
     name: "uvc",
@@ -232,7 +232,9 @@ unsafe extern "C" fn bulk_reader(ctx: *mut c_void) {
                 // SAFETY: as above.
                 unsafe { (u.iface.clear_halt)(u.iface.ctx, r.endpoint) };
             }
-            _ => {}
+            0 | E_TIMEOUT => {}
+            // An error that comes back at once must not keep a processor busy.
+            _ => justdrv::sleep_ms(20),
         }
     }
     u.reader.store(false, Ordering::Release);

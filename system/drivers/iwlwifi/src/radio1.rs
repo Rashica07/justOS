@@ -364,6 +364,9 @@ impl Radio {
         let group = addr1[0] & 1 != 0;
         let ant = tx::first_antenna(self.feats.tx_ant);
         let mut st = self.state.lock();
+        if st.t.dead {
+            return E_IO;
+        }
         let (q, sta) = if ftype == 2 {
             if st.peer.is_none() {
                 return E_BUSY;
@@ -454,6 +457,7 @@ impl Radio {
             st.remove_peer(&self.mac, ch);
             if let Err(Fail(w, v)) = st.add_peer(&self.mac, l.bssid, ch) {
                 justdrv::warn!("link: {w} ({v:#010x})");
+                st.remove_peer(&self.mac, ch);
                 return E_IO;
             }
         }
@@ -510,7 +514,11 @@ unsafe extern "C" fn c_worker(ctx: *mut c_void) {
         r.wake.wait(10);
         let causes = r.irq.irq_ack();
         if causes != 0 && r.irq.fatal(causes) {
-            justdrv::warn!("interrupt causes {causes:#010x}: the firmware or the card failed");
+            let mut st = r.state.lock();
+            if !st.t.dead {
+                st.t.dead = true;
+                justdrv::warn!("interrupt causes {causes:#010x}: the firmware or the card failed; the radio is off until the computer restarts");
+            }
         }
         r.service();
         r.irq.irq_unmask();

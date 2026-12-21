@@ -63,6 +63,7 @@ ST_CANCELLED = 1
 MJPEG = False
 BULK_MODE = False
 EAN13 = None
+UNPLUG = 0
 
 DEVICE_DESC = struct.pack("<BBHBBBBHHHBBBB", 18, 1, 0x0200, 0xEF, 0x02, 0x01, 64, VID, PID, 0x0100, 1, 2, 0, 1)
 STRINGS = {1: "justOS", 2: "Webcam Emu"}
@@ -236,6 +237,7 @@ class Cam:
         self.alt = 0
         self.streaming = False
         self.committed = None
+        self.streams = 0
         self.pictures = 0
         self.next_id = 1
         self.fid = 0
@@ -406,6 +408,9 @@ class Cam:
             log(f"isochronous stream started ({d[1]} packets a transfer, {d[2]} transfers)" + ("" if self.alt == 1 else ": WRONG, alternate 0"))
             if not self.streaming:
                 self.streaming = True
+                self.streams += 1
+                if self.streams == UNPLUG:
+                    threading.Timer(3, unplug).start()
                 threading.Thread(target=self.stream, daemon=True).start()
         elif kind == STOP_ISO:
             if self.streaming:
@@ -432,14 +437,22 @@ class Cam:
                         break
 
 
+def unplug():
+    log("unplugged")
+    sys.stdout.flush()
+    os._exit(0)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--socket", required=True)
     ap.add_argument("--mjpeg", action="store_true", help="Motion JPEG instead of YUY2")
     ap.add_argument("--bulk", action="store_true", help="stream over a bulk endpoint")
     ap.add_argument("--ean13", metavar="DIGITS", help="an EAN-13 barcode (twelve digits) instead of the stripes")
+    ap.add_argument("--unplug", type=int, default=0, metavar="N", help="pull the camera out 3 s into its Nth isochronous stream")
     a = ap.parse_args()
-    global MJPEG, BULK_MODE, EAN13
+    global MJPEG, BULK_MODE, EAN13, UNPLUG
+    UNPLUG = a.unplug
     MJPEG, BULK_MODE, EAN13 = a.mjpeg, a.bulk, a.ean13
     if EAN13 and (MJPEG or len(EAN13) != 12 or not EAN13.isdigit()):
         ap.error("--ean13 takes twelve digits, and YUY2 pictures")

@@ -101,7 +101,8 @@ pub struct Format {
 impl Format {
     pub fn line(&self) -> u32 {
         match self.pixel {
-            YUYV => self.width * 2,
+            // Two pixels share their colour: an odd width is filled up.
+            YUYV => self.width.div_ceil(2) * 4,
             YU12 => self.width,
             _ => self.width * 3,
         }
@@ -151,21 +152,34 @@ pub fn device(text: &str) -> Option<u32> {
     ((n as usize) < camera::list().len()).then_some(n)
 }
 
+/// The names of the cameras in /dev.
+pub fn nodes() -> impl Iterator<Item = String> {
+    (0..camera::list().len()).map(|n| format!("video{n}"))
+}
+
 /// The rdev of `/dev/videoN`.
 pub fn rdev(index: u32) -> u64 {
     MAJOR << 8 | index as u64
 }
 
+/// The camera whose sysfs folder `text` is or is in, and the rest of the
+/// path: by class, or by device number (v4l2-ctl tells what a node is from
+/// `/sys/dev/char/81:N/uevent`).
+fn sys_split(text: &str) -> Option<(usize, &str)> {
+    let rest = text.strip_prefix("/sys/class/video4linux/video").or_else(|| text.strip_prefix("/sys/dev/char/81:"))?;
+    let (n, file) = rest.split_once('/').unwrap_or((rest, ""));
+    Some((n.parse().ok()?, file))
+}
+
 /// The sysfs files that name the cameras (`/sys/class/video4linux/videoN/name`).
 pub fn sys_file(text: &str) -> Option<String> {
-    let rest = text.strip_prefix("/sys/class/video4linux/video")?;
-    let (n, file) = rest.split_once('/')?;
-    let n: usize = n.parse().ok()?;
+    let (n, file) = sys_split(text)?;
     let cam = camera::list().into_iter().nth(n)?;
     match file {
         "name" => Some(format!("{}\n", cam.name)),
         "index" => Some(String::from("0\n")),
         "dev" => Some(format!("{MAJOR}:{n}\n")),
+        "uevent" => Some(format!("MAJOR={MAJOR}\nMINOR={n}\nDEVNAME=video{n}\n")),
         _ => None,
     }
 }
@@ -178,11 +192,11 @@ pub fn sys_dir(text: &str) -> Option<Vec<(String, bool)>> {
         v.extend((0..camera::list().len()).map(|n| (format!("video{n}"), true)));
         return Some(v);
     }
-    let n: usize = text.strip_prefix("/sys/class/video4linux/video")?.parse().ok()?;
+    let (n, "") = sys_split(text)? else { return None };
     if n >= camera::list().len() {
         return None;
     }
-    v.extend(["name", "index", "dev"].iter().map(|f| (String::from(*f), false)));
+    v.extend(["name", "index", "dev", "uevent"].iter().map(|f| (String::from(*f), false)));
     Some(v)
 }
 
@@ -322,6 +336,11 @@ fn write_pix(b: &mut [u8], f: Format) {
 }
 
 impl Video {
+    /// Whether the camera was unplugged: nothing more comes from it.
+    pub fn gone(&self) -> bool {
+        !camera::list().iter().any(|c| c.id == self.camera)
+    }
+
     /// Takes the camera's new picture, if any, into the first queued
     /// buffer. Keeps the camera running.
     fn pump(&self, st: &mut State) {
@@ -378,6 +397,9 @@ impl Video {
                     }
                     return n as i64;
                 }
+            }
+            if self.gone() {
+                return -err::ENODEV;
             }
             if nonblocking {
                 return -err::EAGAIN;
@@ -464,6 +486,9 @@ impl Video {
                 st.last = n;
             }
         }
+        if on != st.streaming {
+            st.sequence = 0;
+        }
         if !on {
             // Every buffer comes back to the program.
             st.queued.clear();
@@ -493,9 +518,11 @@ impl Video {
                     put32(b, 12, get32(b, 12) | BUF_FLAG_DONE);
                     return 0;
                 }
-                if st.queued.is_empty() {
-                    return -err::EINVAL;
-                }
+            }
+            // With no buffer queued this waits too: another thread may
+            // queue one, as Linux allows.
+            if self.gone() {
+                return -err::ENODEV;
             }
             if nonblocking {
                 return -err::EAGAIN;
@@ -671,6 +698,11 @@ mod tests {
     fn formats() {
         let f = Format { width: 160, height: 120, pixel: YUYV };
         assert_eq!((f.line(), f.size()), (320, 38400));
+        // Odd sizes: a line is as long as what convert() writes.
+        for pixel in [YUYV, YU12, RGB3, BGR3] {
+            let f = Format { width: 3, height: 3, pixel };
+            assert_eq!(convert(&[0; 9], 3, 3, f).len(), f.size() as usize);
+        }
         let f = Format { width: 160, height: 120, pixel: YU12 };
         assert_eq!(f.size(), 160 * 120 * 3 / 2);
         assert_eq!(nearest((160, 120), Format { width: 640, height: 480, pixel: RGB3 }), Format { width: 640, height: 480, pixel: RGB3 });

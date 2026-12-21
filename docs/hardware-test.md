@@ -1,0 +1,92 @@
+# Prove sull'hardware vero: Bluetooth, webcam, touchpad, grafica
+
+I driver di questa pagina sono provati solo su dispositivi emulati o
+simulati (vedi le tabelle di [driver.md](driver.md)): finché qualcuno non
+completa questi passi su un PC vero, nessuno di loro si può dire
+funzionante sull'hardware. Per il Wi-Fi c'è
+[wifi-hardware-test.md](wifi-hardware-test.md).
+
+Avvia justOS da una chiavetta, apri il Terminale e prendi nota di:
+
+```text
+sysinfo
+dev
+drv
+log 200
+```
+
+Riporta in un issue modello del computer, id del dispositivo (`dev <id>`),
+versione di justOS, le righe del registro del driver e il primo passo che
+non riesce. Un passo non provato va detto «non provato». Oscura indirizzi
+MAC e nomi dei dispositivi di altri.
+
+## Bluetooth (`btusb`)
+
+1. `log 200` mostra `btusb:` con il chip giusto e il firmware: su Intel
+   `loading intel/ibt-….sfi`, poi `firmware running`; su Realtek
+   `firmware running, version …`. Su Intel nota se compare `resetting the
+   chip` (il primo caricamento è fallito) e se dopo riparte.
+2. Spegni del tutto e riaccendi (non solo riavvia): il firmware si deve
+   caricare di nuovo. Poi riavvia senza spegnere: deve dire che gira già, o
+   caricarlo.
+3. `bt scan` trova una tastiera, un mouse o un telefono vicini.
+4. `bt pair <indirizzo>`: associa una tastiera (con il codice), un mouse
+   LE, delle cuffie. Si ricollegano dopo un riavvio?
+5. Cuffie: musica per 5 minuti senza buchi, volume e pausa dai tasti, il
+   microfono in una registrazione.
+6. Sospendi e risveglia il computer: i dispositivi tornano?
+
+Chip da provare per primi: Intel AX200 (`8087:0029`), AX201 (`8087:0026`),
+AX210 (`8087:0032`), Realtek RTL8852BE (`13d3:3571`).
+
+## Webcam (`uvc`, `/dev/video0`)
+
+1. `camera` elenca la webcam con formati e tipo di endpoint.
+2. `camera grab 1` stampa misura e colori; l'app Fotocamera mostra
+   un'immagine fluida, con i colori giusti, e la luce della webcam si spegne
+   dopo la chiusura.
+3. Un programma Linux: `ffmpeg -f v4l2 -i /dev/video0 -frames:v 30
+   prova.mkv`, poi una videochiamata di prova in un browser. Il programma
+   deve chiedere il permesso «Fotocamera».
+4. Una webcam USB esterna: staccala mentre un programma la usa. Il
+   programma deve ricevere un errore, il sistema restare vivo.
+5. Sulle porte USB 2 e USB 3, e dietro un hub.
+
+## Touchpad e touchscreen I²C (`i2cdw`, `i2chid`)
+
+1. `acpi` mostra le righe `i2c` del touchpad; `log 200` le righe `i2cdw:`
+   e `i2chid: … touchpad of … mm`.
+2. Puntatore: lento e veloce, senza scatti; nessun movimento quando si alza
+   il dito.
+3. Tocco = clic, due dita = destro, tre = centrale; doppio tocco; tocco e
+   trascina; clic fisico, anche nell'angolo in basso a destra.
+4. Due dita in verticale e in orizzontale: resta sull'asse; un tocco subito
+   seguito da uno scorrimento non trascina nulla. `kbd` stampa i conteggi
+   (`wheel`, `sideways`).
+5. Il palmo appoggiato mentre si scrive non muove il puntatore.
+6. Dopo sospensione e risveglio funziona ancora?
+
+Il driver interroga il touchpad ogni 8 ms (33 a riposo) invece di usare la
+sua interruzione: segnala ritardi e consumo di batteria.
+
+## Grafica (`intelgpu`, `amdgpu`, `nvgpu`)
+
+1. Lo schermo resta quello del firmware, leggibile: copia le righe
+   `intelgpu stage`, `amdgpu stage` o `nvgpu` del registro.
+2. Intel da Gen9 a Raptor Lake: c'è `/dev/dri/renderD129`? Un programma
+   OpenGL o Vulkan lo usa, o cade sul rendering del processore?
+3. AMD: solo RX 6000 arriva a far eseguire comandi (SDMA); il disegno 3D
+   non c'è. NVIDIA: solo riconoscimento e schermo.
+4. Se lo schermo si blocca o diventa nero, riavvia con un'altra scheda o
+   senza il driver e riporta l'ultima riga `stage` vista.
+
+## Memoria UFS (`ufs`)
+
+Mai provato su un chip vero, solo in QEMU. Su un portatile o tablet con
+memoria UFS, avviando da chiavetta e **senza formattare** il disco:
+
+- [ ] `drivers` mostra `ufs` attivo e `disks` elenca l'unità con la capienza giusta
+- [ ] il registro (`log`) dice a che velocità va il collegamento: "high speed" è quella attesa, "low speed" vuol dire che il cambio non è riuscito
+- [ ] un file letto dal disco è identico all'originale
+- [ ] solo su un disco sacrificabile: `format`, scrittura di un file grande, `check`
+- [ ] dopo la sospensione il disco risponde ancora
