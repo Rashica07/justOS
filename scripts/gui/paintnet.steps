@@ -1,0 +1,22 @@
+# Paint.NET 5 (portable: .NET with it), which draws everything with
+# Direct2D's effects. What Direct2D and .NET say is kept in /home/pdn.log.
+# download pdn/ gh:paintdotnet/release:paint\.net\.[0-9.]+\.portable\.x64\.zip
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 150
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme+all,warn+d2d,+eventlog
+serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\pdn\paintdotnet.exe' 2>/home/pdn.log; echo pdn-ended=$?" &
+wait 150
+shot paintnet
+serial ./sh -c "echo effects; grep -a 'd2d' /home/pdn.log | sed 's/^[0-9a-f]*://; s/fixme/fxm/; s/0x[0-9A-Fa-f]*/P/g; s/00000[0-9A-Fa-f]*/P/g' | sort | uniq -c | sort -rn | head -n 120"
+wait 10
+serial ./sh -c "echo others; grep -a -v -E 'd2d|winediag|init_peb' /home/pdn.log | sed 's/fixme/fxm/' | cut -c1-280 | tail -n 150"
+wait 20
+shot paintnet2
+serial shutdown
+wait 30

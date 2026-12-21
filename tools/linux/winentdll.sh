@@ -183,6 +183,11 @@
 #  - bcp47langs-user-languages.patch (bcp47langs.dll): GetUserLanguages,
 #    the user's languages in one string (Autodesk Fusion and AutoCAD 2027
 #    ask at start and stopped there, a stub in Wine 10.0).
+#  - d2d1 (Direct2D) is the one of a newer Wine (NEWER below: its folder of
+#    sources and its interfaces, put in Wine 10.0's sources and built with
+#    them), with the patches in tools/linux/wine/d2d1 on top: Wine 10.0
+#    knows six of Direct2D's built-in effects and crashes when an effect's
+#    input is taken away (Paint.NET).
 #
 # The DLLs in DLLS32 are built for 32-bit programs too (i386-windows, used
 # by 32-bit programs in Wine's WoW64 mode), with a MinGW compiler for i686
@@ -219,9 +224,11 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 VERSION=10.0
 SUM=c5e0b3f5f7efafb30e9cd4d9c624b85c583171d33549d933cd3402f341ac3601
 WIN=$OUT/usr/lib/x86_64-linux-gnu/wine/x86_64-windows
+NEWER=11.23
+NEWER_SUM=b3eeee8837383b3eefb65e5b95851a2568d1dc54702cb100207dd0082b1a227f
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs"
+DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1"
 DLLS32="ntdll shell32 dwrite riched20"
 PROGRAMS="cmd taskkill winemenubuilder services"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows
@@ -269,7 +276,7 @@ fi
 mkdir -p "$CACHE"
 CACHE=$(cd "$CACHE" && pwd)
 # The build is kept for these patches: any change to them builds again.
-STAMP=$( (cat "$HERE"/wine/*.patch; echo "$DLLS / $DLLS32 / $PROGRAMS") | sha256sum | cut -c1-16)
+STAMP=$( (cat "$HERE"/wine/*.patch; cat "$HERE"/wine/d2d1/*.patch 2>/dev/null; echo "$NEWER $DLLS / $DLLS32 / $PROGRAMS") | sha256sum | cut -c1-16)
 [ $WAYLAND = no ] || STAMP=$STAMP-wl
 [ $VK = --without-vulkan ] || STAMP=$STAMP-vk
 BUILT=$CACHE/dlls-$STAMP
@@ -287,6 +294,24 @@ if [ ! -d "$BUILT" ]; then
     for p in "$HERE"/wine/*.patch; do
         patch -d "$CACHE/src/wine-$VERSION" -p1 -s < "$p"
     done
+    # Direct2D of the newer Wine.
+    NEW=$CACHE/wine-$NEWER.tar.xz
+    if [ ! -f "$NEW" ] || ! echo "$NEWER_SUM  $NEW" | sha256sum -c --status; then
+        echo "winentdll: downloading wine-$NEWER.tar.xz"
+        curl -sSfL -o "$NEW.part" "https://dl.winehq.org/wine/source/${NEWER%%.*}.x/wine-$NEWER.tar.xz"
+        echo "$NEWER_SUM  $NEW.part" | sha256sum -c --status || { echo "winentdll: wine-$NEWER.tar.xz: wrong SHA-256" >&2; rm -f "$NEW.part"; exit 1; }
+        mv "$NEW.part" "$NEW"
+    fi
+    mkdir -p "$CACHE/src/newer"
+    tar -xJf "$NEW" -C "$CACHE/src/newer" --strip-components=1 "wine-$NEWER/dlls/d2d1" "wine-$NEWER/include"
+    W=$CACHE/src/wine-$VERSION
+    cp "$CACHE"/src/newer/dlls/d2d1/*.[ch] "$W/dlls/d2d1/"
+    for i in d2d1_1 d2d1_2 d2d1_3 d2d1effects; do cp "$CACHE/src/newer/include/$i.idl" "$W/include/"; done
+    sed -i 's/^\tmesh\.c \\$/&\n\tsprite_batch.c \\/' "$W/dlls/d2d1/Makefile.in"
+    for p in "$HERE"/wine/d2d1/*.patch; do
+        [ ! -f "$p" ] || patch -d "$W" -p1 -s < "$p"
+    done
+    rm -rf "$CACHE/src/newer"
     GL=--without-opengl; WL=--without-wayland; UNIX=
     if [ $WAYLAND = yes ]; then
         DEB=$CACHE/$KHRONOS

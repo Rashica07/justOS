@@ -296,10 +296,19 @@ impl App for WlWindow {
     }
 
     fn close(&mut self) {
+        // The desktop also lets go this way of a window its program closed
+        // by itself: that program goes on (an installer after its
+        // "verifying" window, silent ones above all), and is not stopped.
+        let (pid, ended) = {
+            let w = self.win.lock();
+            (w.pid, w.ended)
+        };
+        if ended {
+            return;
+        }
         self.push(wb::EV_CLOSE, 0, 0);
-        // A program that stays on once its window is closed (in the tray,
-        // or stuck) is stopped when it has no other window left.
-        let pid = self.win.lock().pid;
+        // A program that stays on once the user closes its window (in the
+        // tray, or stuck) is stopped when it has no other window left.
         if pid == 0 {
             return;
         }
