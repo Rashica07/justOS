@@ -784,7 +784,7 @@ impl Store {
         let row = Self::auto_row(area);
         let auto = justkit::Row {
             title: "Aggiorna le app automaticamente",
-            description: Some("Una volta al giorno; un'app aperta si aggiorna quando la chiudi"),
+            description: Some("Ogni sei ore; un'app aperta si aggiorna quando la chiudi"),
             icon: ui::symbol("refresh-cw"),
             hover: self.hover == Some(row),
             ..Default::default()
