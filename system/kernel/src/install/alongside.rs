@@ -395,6 +395,7 @@ pub fn run(name: &str, code: &str, report: &mut dyn FnMut(&Progress)) -> Result<
             format!("justOS è installato, ma il firmware non ha accettato la voce di avvio ({e}): avvialo dal menu di avvio del computer scegliendo il file {LOADER_PATH}")
         })
     })();
+    super::extra::close();
     match result {
         Ok(n) => {
             // The next start (the restart the installer offers) opens
