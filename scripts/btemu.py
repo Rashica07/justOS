@@ -213,6 +213,7 @@ class Redir:
         self.int_queue = []
         self.bulk_in = []      # pending IN requests: (id, length)
         self.acl_in = []       # pieces of ACL data for them
+        self.last_in = (None, b"")  # the last piece sent, and for which read
         self.lock = threading.RLock()
         self.next_id = 1
         self.ids64 = False
@@ -332,6 +333,7 @@ class Redir:
             if len(piece) > length:
                 self.acl_in.insert(0, piece[length:])
                 piece = piece[:length]
+            self.last_in = (ident, piece)
             self.send(BULK, ident, struct.pack("<BBHIH", 0x82, 0, len(piece), 0, 0) + piece)
 
     # From QEMU ------------------------------------------------------------
@@ -394,6 +396,14 @@ class Redir:
                     del self.bulk_in[i]
                     self.send(BULK, ident, struct.pack("<BBHIH", 0x82, ST_CANCELLED, 0, 0, 0))
                     break
+            else:
+                # Cancelled while our answer was on its way: QEMU drops it.
+                # On a real bus the host would not have acknowledged the
+                # packet, and the device would send it again.
+                if self.last_in[0] == ident:
+                    self.acl_in.insert(0, self.last_in[1])
+                    self.last_in = (None, b"")
+                    self.flush()
         elif kind == CONTROL:
             self.control(ident, d)
         elif kind == BULK:

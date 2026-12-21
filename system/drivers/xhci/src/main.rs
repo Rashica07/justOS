@@ -641,19 +641,29 @@ impl Xhci {
                 }
             }
             if justdrv::time_ms() - start >= timeout_ms as u64 {
-                self.cancel(slot, ep);
-                return Err(E_TIMEOUT);
+                // The last packet may have come while the endpoint was
+                // being stopped: that transfer is done, its data is not
+                // sent again.
+                return self.cancel(slot, ep, trbs).ok_or(E_TIMEOUT);
             }
             ep.done.wait(if self.has_irq.load(Ordering::Relaxed) { 20 } else { 1 });
         }
     }
 
-    /// Stops an endpoint and skips whatever is queued on it.
-    fn cancel(&self, slot: &Slot, ep: &Endpoint) {
+    /// Stops an endpoint and skips whatever is queued on it. Returns the
+    /// final event of the TD made of `trbs`, if it ended before the stop
+    /// (its event comes before the command's).
+    fn cancel(&self, slot: &Slot, ep: &Endpoint, trbs: &[u64]) -> Option<(u8, usize, u32)> {
         let s = slot.id as u32;
         let _ = self.command([0, 0, 0, TRB_STOP_EP << 10 | (ep.dci as u32) << 16 | s << 24]);
+        let ended = ep.completions.lock().drain(..).find_map(|(p, code, residual)| {
+            let i = trbs.iter().position(|&t| t == p)?;
+            let stopped = (CC_STOPPED..=CC_STOPPED_SHORT).contains(&code);
+            (!stopped && (i == trbs.len() - 1 || code != CC_SUCCESS)).then_some((code, i, residual))
+        });
         self.set_dequeue(slot, ep);
         ep.completions.lock().clear();
+        ended
     }
 
     fn set_dequeue(&self, slot: &Slot, ep: &Endpoint) {
@@ -1055,7 +1065,7 @@ impl Host for Xhci {
             justdrv::sleep_ms(1);
         }
         if stopped {
-            self.cancel(&slot, &ep);
+            self.cancel(&slot, &ep, &[]);
         }
     }
 
@@ -1130,7 +1140,7 @@ impl Host for Xhci {
                         justdrv::sleep_ms(1);
                     }
                     if running {
-                        self.cancel(&slot, &ep);
+                        self.cancel(&slot, &ep, &[]);
                     }
                 }
             }
