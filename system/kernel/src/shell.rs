@@ -39,6 +39,15 @@ pub fn banner(boot: &crate::boot::BootInfo) {
     println!();
 }
 
+/// Said once the system is up in the debug console (Esc or D at power-on).
+pub fn debug_console_banner() {
+    println!();
+    println!("  {WARN}Console di debug{RESET}: l'interfaccia grafica non parte, il registro resta a schermo.");
+    println!("  {DIM}log [righe] · ps · mem · sysinfo · acpi · verbose off · reboot{RESET}");
+    println!("  {DIM}Per il desktop riavvia senza premere Esc o D.{RESET}");
+    println!();
+}
+
 struct Shell {
     cwd: Path,
     history: Vec<String>,

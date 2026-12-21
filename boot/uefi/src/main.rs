@@ -101,7 +101,8 @@ struct BootInfo {
     system_size: u64,
     /// The disk's MBR signature, as BOOT.CTL repeats it (0: not known).
     disk_id: u32,
-    _pad2: u32,
+    /// [`FLAG_DEBUG_CONSOLE`]: the user asked for the debug console.
+    flags: u32,
     /// The firmware's system table, for the kernel's calls to the runtime
     /// services (the boot entries). Version 2.
     efi_system_table: u64,
@@ -122,6 +123,36 @@ const _: () = {
 
 const FB_RGB: u32 = 1;
 const LOADER_UEFI: u32 = 2;
+/// BootInfo flags: the kernel shows its log and the shell on the screen
+/// instead of the graphical interface (Esc or D pressed while it starts).
+const FLAG_DEBUG_CONSOLE: u32 = 1;
+
+/// Whether Esc or D was pressed during the firmware's start or in the
+/// moment the loader waits for it (a third of a second).
+fn debug_console_asked() -> bool {
+    let input = system().con_in as *mut TextInput;
+    if input.is_null() {
+        return false;
+    }
+    let mut asked = false;
+    for _ in 0..8 {
+        loop {
+            let mut key = InputKey::default();
+            // SAFETY: firmware call on the console's input protocol.
+            if unsafe { ((*input).read_key_stroke)(input, &mut key) } != SUCCESS {
+                break;
+            }
+            // Esc is scan code 0x17.
+            asked |= key.scan_code == 0x17 || matches!(key.unicode_char, 0x64 | 0x44);
+        }
+        if asked {
+            return true;
+        }
+        // SAFETY: plain firmware call, 40 ms.
+        unsafe { (boot_services().stall)(40_000) };
+    }
+    false
+}
 
 /// One entry of the memory map handed to the kernel (E820 layout).
 #[repr(C)]
@@ -813,6 +844,9 @@ extern "efiapi" fn efi_main(image: Handle, st: *mut SystemTable) -> Status {
     info.system_phys = system_phys;
     info.system_size = system_size;
     info.disk_id = disk_id;
+    if debug_console_asked() {
+        info.flags |= FLAG_DEBUG_CONSOLE;
+    }
 
     // The screen is set last: after the mode change the firmware console
     // may not show text any more.

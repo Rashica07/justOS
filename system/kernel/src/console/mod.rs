@@ -427,6 +427,19 @@ pub const LEVEL_DEBUG: u32 = 4;
 
 static VERBOSE: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 
+/// The debug console: the terminal keeps the screen (no splash, no
+/// desktop) and shows every line of the log as the system starts.
+static DEBUG_BOOT: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+pub fn set_debug_boot() {
+    DEBUG_BOOT.store(true, core::sync::atomic::Ordering::Relaxed);
+    set_verbose(true);
+}
+
+pub fn debug_boot() -> bool {
+    DEBUG_BOOT.load(core::sync::atomic::Ordering::Relaxed)
+}
+
 pub fn set_verbose(on: bool) {
     VERBOSE.store(on, core::sync::atomic::Ordering::Relaxed);
 }
@@ -520,7 +533,7 @@ pub fn init_screen(boot: &BootInfo) {
     };
     let Some(mut screen) = screen else { return };
     let (cols, rows) = (screen.get().cols(), screen.get().rows());
-    let graphical = matches!(screen, Screen::Fb(_)) && boot.fb_width >= 800 && boot.fb_height >= 600;
+    let graphical = matches!(screen, Screen::Fb(_)) && boot.fb_width >= 800 && boot.fb_height >= 600 && !debug_boot();
     let mut t = TERM.lock();
     if graphical {
         // The GUI draws the screen; the terminal lives in its window. Room

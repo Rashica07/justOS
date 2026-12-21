@@ -118,6 +118,13 @@ extern "C" fn kmain(boot_phys: u64) -> ! {
         efi::init(boot.efi_system_table);
     }
 
+    // Esc or D at power-on (the loader saw it): the debug console.
+    let debug_console = boot.flags & boot::FLAG_DEBUG_CONSOLE != 0;
+    if debug_console {
+        console::set_debug_boot();
+        console::early("debug console: the log and the shell, no desktop\n");
+    }
+
     cpu::enable_sse();
     cpu::detect_emulation();
     gdt::init();
@@ -128,7 +135,9 @@ extern "C" fn kmain(boot_phys: u64) -> ! {
     pit::init();
     mem::init(&boot);
     console::init_screen(&boot);
-    gui::boot_start();
+    if !debug_console {
+        gui::boot_start();
+    }
     time::init();
     task::init();
     gui::boot_progress(8);
@@ -191,7 +200,11 @@ extern "C" fn kmain(boot_phys: u64) -> ! {
     profiles::resume();
     gui::boot_progress(82);
 
-    gui::start();
+    if debug_console {
+        shell::debug_console_banner();
+    } else {
+        gui::start();
+    }
     linux::pulse::start();
     sysupdate::start();
     if gui::active() {
