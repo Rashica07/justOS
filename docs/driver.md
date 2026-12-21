@@ -814,6 +814,11 @@ riempie di nuovo le code e chiama `ready`. Quando le code stanno dietro un
 lock che non si può tenere durante il reset, gli stessi passi ci sono
 separati: `negotiate`, `requeue` per ogni coda, `reroute`.
 
+`justscsi` è la parte comune ai driver di controller SCSI (`virtioscsi`,
+`pvscsi`): trova i dischi e trasforma letture e scritture in comandi. Il
+driver implementa solo `Transport`, cioè come si manda un comando al suo
+controller, come lo si ferma e come lo si riavvia.
+
 ## Hardware supportato
 
 Cosa provare su un PC vero, passo per passo: [hardware-test.md](hardware-test.md)
@@ -846,6 +851,7 @@ della scheda non funzionano.
 | `ufs` | memorie UFS saldate di portatili e tablet economici (per classe PCI) | provato solo in QEMU: due unità con settori da 4 KiB, lettura, scrittura e sospensione, sempre alla velocità lenta del collegamento (QEMU non emula quella alta); mai su un chip vero. JustOS ci legge e scrive, ma non vi si installa ancora: l'installatore vuole settori da 512 byte |
 | `virtioblk` | dischi virtio (interfaccia legacy e moderna) | provato |
 | `virtioscsi` | dischi di macchine virtuali dietro un controller virtio SCSI (il predefinito di Proxmox), interfaccia vecchia e moderna | provato: avvio da BIOS e UEFI, più dischi, settori da 4 KiB, un disco da 3 TB, sospensione; non usa i lettori CD né i dischi collegati a macchina accesa |
+| `pvscsi` | dischi di macchine virtuali VMware dietro il controller SCSI paravirtuale (`15ad:07c0`) | provato solo in QEMU, mai in VMware: avvio da BIOS, più dischi, settori da 4 KiB, un disco da 3 TB, sospensione. Avvio UEFI non provato (il firmware OVMF usato qui non vede il controller); non usa i lettori CD né i dischi collegati a macchina accesa |
 | `xhci` | controller USB 3 (per classe PCI) | provato, anche con hub e collegamento a caldo |
 | `ehci` | controller USB 2 (per classe PCI), con i compagni UHCI/OHCI | provato, anche con collegamento a caldo |
 | `uhci` | controller USB 1.1 Intel/VIA (per classe PCI) | provato, anche con hub |
@@ -859,6 +865,7 @@ della scheda non funzionano.
 | `e1000` | Intel 82540/82545/82574 | provato |
 | `e1000` | Intel 8254x, 8257x, 82583 | stessa interfaccia, non provato su hardware |
 | `e1000` | Intel 82577/82578/82579, I217, I218, I219 | non verificato su hardware |
+| `vmxnet3` | rete delle macchine virtuali VMware (`15ad:07b0`) | provato solo in QEMU, mai in VMware: DHCP, ping, interrupt, sospensione; una coda, niente calcoli affidati alla scheda, il cavo staccato non si nota |
 | `igb` | Intel 82576 | provato (MSI-X) |
 | `igb` | Intel 82575, 82580, I350, I354, I210, I211, I225, I226 (2,5 Gbit) | stessa interfaccia, non provato su hardware |
 | `rtl8139` | Realtek RTL8139 e schede derivate | provato |
@@ -880,6 +887,7 @@ della scheda non funzionano.
 | `rtsx` | lettori di schede Realtek su PCIe: RTS5209, RTS5227, RTS522A, RTS5229, RTS5249, RTS524A, RTS525A, RTS5260, RTS5261, RTS5228, RTS5264, RTL8411, RTL8411B, RTL8402 (SD, SDHC/SDXC, MMC) | scritto per intero (buffer dei comandi del chip, PLL a spettro espanso, alimentazione della scheda per ogni famiglia, DMA con tabella scatter-gather, bus a 4 bit a 25 MHz, sospensione); niente interruzioni, il driver interroga lo stato. Non provato su hardware |
 | `hda` | audio HD Intel (per classe PCI), codec Realtek, Conexant, IDT, VIA, Cirrus | provato con uscita di linea e altoparlante, e la registrazione da microfono e ingresso di linea (`hda-duplex`); sui codec veri non verificato |
 | `ac97` | audio AC'97 Intel ICH, SiS, nVidia, AMD | provato (82801AA) |
+| `virtiosound` | audio virtio delle macchine virtuali (`1af4:1059`) | provato in QEMU: riproduzione, microfono, sospensione; usa la prima uscita e il primo ingresso a 16 bit |
 | `bochsvga` | schermo di QEMU (VGA standard, bochs-display), Bochs, VirtualBox VBoxVGA, QXL | provato in QEMU |
 | `vmsvga` | VMware SVGA II: VMware, VirtualBox VMSVGA | provato in QEMU |
 | `virtiogpu` | virtio GPU (2D), fino a 16 monitor | provato |

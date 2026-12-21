@@ -26,8 +26,8 @@ QEMU_MODELS=${QEMU_MODELS:-$HERE/../build/qemu/build/qemu-system-x86_64}
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
-ALL="ide ahci nvme virtio virtio-modern virtio-legacy virtio-scsi virtio-scsi-modern virtio-scsi-many
-e1000 e1000e igb rtl8139 pcnet virtio-net virtio-net-modern multi-nic rtl8169 rtl8168 rtl8111h rtl8125
+ALL="ide ahci nvme virtio virtio-modern virtio-legacy virtio-scsi virtio-scsi-modern virtio-scsi-many pvscsi pvscsi-many
+e1000 e1000e igb rtl8139 pcnet virtio-net virtio-net-modern vmxnet3 multi-nic rtl8169 rtl8168 rtl8111h rtl8125
 xhci ehci uhci ohci sdhci sdhci-sdma sdhci-pio ufs ufs-two"
 CASES=${*:-$ALL}
 
@@ -121,16 +121,18 @@ for c in $CASES; do
     CMDS=disk
     RUN_QEMU=${QEMU:-qemu-system-x86_64}
     case $c in
-        ide|ahci|nvme|virtio|virtio-modern|virtio-legacy|virtio-scsi|virtio-scsi-modern) DISK=$c; EXPECT="written on this disk|sys: no problems found" ;;
+        ide|ahci|nvme|virtio|virtio-modern|virtio-legacy|virtio-scsi|virtio-scsi-modern|pvscsi) DISK=$c; EXPECT="written on this disk|sys: no problems found" ;;
         # An empty CD drive, a blank disk of 4 KiB sectors on another unit
         # and one of 3 TB, with the stick's partition 2.5 TB from its start:
         # beyond the reach of 32-bit sector numbers.
-        virtio-scsi-many)
+        virtio-scsi-many|pvscsi-many)
             python3 "$HERE/hugedisk.py" "$WORK/stick.img" "$WORK/huge.img" || exit 2
-            DISK=virtio-scsi
-            ARGS="-device scsi-cd,bus=scsi.0,scsi-id=1 -drive if=none,id=lu0,format=raw,file=$WORK/ufs0.img -device scsi-hd,drive=lu0,bus=scsi.0,scsi-id=5,lun=2,logical_block_size=4096,physical_block_size=4096 -drive if=none,id=huge,format=raw,file=$WORK/huge.img -device scsi-hd,drive=huge,bus=scsi.0,scsi-id=200"
+            DISK=${c%-many}
+            # QEMU's pvscsi has no units beyond 0.
+            lun=2; [ $DISK = pvscsi ] && lun=0
+            ARGS="-device scsi-cd,bus=scsi.0,scsi-id=1 -drive if=none,id=lu0,format=raw,file=$WORK/ufs0.img -device scsi-hd,drive=lu0,bus=scsi.0,scsi-id=5,lun=$lun,logical_block_size=4096,physical_block_size=4096 -drive if=none,id=huge,format=raw,file=$WORK/huge.img -device scsi-hd,drive=huge,bus=scsi.0,scsi-id=60"
             CMDS=scsi ;;
-        e1000|rtl8139|pcnet) ARGS="-nic user,model=$c"; CMDS=net ;;
+        e1000|rtl8139|pcnet|vmxnet3) ARGS="-nic user,model=$c"; CMDS=net ;;
         e1000e) DISK=ahci; ARGS="-nic user,model=e1000e"; CMDS=net ;;
         igb) DISK=ahci; ARGS="-nic user,model=igb"; CMDS=net ;;
         virtio-net) ARGS="-nic user,model=virtio-net-pci"; CMDS=net ;;
@@ -171,7 +173,7 @@ for c in $CASES; do
         net) EXPECT="3 of 3 replies" ;;
         sd) EXPECT="sdhci 1.1.1 installed|$EXPECT_SD|written on the card|card: no problems found" ;;
         ufs) EXPECT="ufs 1.0.0 installed|written on the flash|flash: no problems found" ;;
-        scsi) EXPECT="virtioscsi 1.0.0 installed|3 disks|written on the flash|flash: no problems found|written on the huge disk|stick: no problems found" ;;
+        scsi) EXPECT="3 disks|written on the flash|flash: no problems found|written on the huge disk|stick: no problems found" ;;
         usb) EXPECT="usbhid 1.0.0 installed|usbstorage 1.0.0 installed|Benvenuto in justOS|stick: no problems found" ;;
     esac
     [ "$c" = ufs-two ] && EXPECT="$EXPECT|written on the second unit"

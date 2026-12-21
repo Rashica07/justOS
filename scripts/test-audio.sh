@@ -18,7 +18,8 @@
 # recording. The monitor source must have what the shell's tone plays.
 #
 # Usage: scripts/test-audio.sh <image> [case...]
-# Cases: hda (ICH9 + line out), hda-duplex (ICH6), hda-speaker, ac97,
+# Cases: hda (ICH9 + line out), hda-duplex (ICH6), hda-speaker, ac97, virtio,
+# virtio-mic (the shell records that 1000 Hz tone with mic),
 # linux, linux-nocard, linux-rec, linux-rec-nocard.
 # SLEEP=1 puts the machine to sleep (S3) for a few seconds first: the
 # drivers must set the card up again on waking.
@@ -29,7 +30,7 @@ HERE=$(dirname "$0")
 JUSTTOOL=${JUSTTOOL:-$HERE/../tools/target/release/justtool}
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
-CASES=${*:-hda hda-duplex hda-speaker ac97 linux linux-nocard linux-rec linux-rec-nocard}
+CASES=${*:-hda hda-duplex hda-speaker ac97 virtio virtio-mic linux linux-nocard linux-rec linux-rec-nocard}
 
 SLEEP_CMDS=
 [ "${SLEEP:-0}" = 1 ] && SLEEP_CMDS='suspend 3
@@ -41,6 +42,16 @@ display
 tone 440 2000
 @sleep 3
 play sys:/system/sounds/avvio.wav
+@sleep 3
+shutdown
+EOT
+
+# The shell's own recording.
+cat > "$WORK/mic.txt" <<EOT
+@sleep 3
+display
+$SLEEP_CMDS
+mic 2000
 @sleep 3
 shutdown
 EOT
@@ -242,6 +253,7 @@ for c in $CASES; do
         hda-duplex) ARGS="-device intel-hda -device hda-duplex,audiodev=snd" ;;
         hda-speaker) ARGS="-device ich9-intel-hda -device hda-micro,audiodev=snd" ;;
         ac97) ARGS="-device AC97,audiodev=snd" ;;
+        virtio|virtio-mic) ARGS="-device virtio-sound-pci,audiodev=snd" ;;
         linux) ARGS="-device ich9-intel-hda -device hda-output,audiodev=snd" ;;
         linux-nocard) ARGS= ;;
         linux-rec) ARGS="-device intel-hda -device hda-duplex,audiodev=snd" ;;
@@ -256,10 +268,11 @@ for c in $CASES; do
     esac
     rm -f "$WORK/out.wav" "$WORK/after.img"
     case $c in
-        linux-rec*)
+        linux-rec*|virtio-mic)
             # The input hears the tone from the file; what the card plays
             # goes to another file, not looked at.
             CMDS=$WORK/rec.txt
+            [ "$c" = virtio-mic ] && CMDS=$WORK/mic.txt
             [ -f "$WORK/mic.raw" ] || python3 "$WORK/mic.py" "$WORK/mic.raw"
             SDL_AUDIODRIVER=disk SDL_DISKAUDIOFILEIN=$WORK/mic.raw SDL_DISKAUDIOFILE=$WORK/out.raw KEEP_DISK=$WORK/after.img \
                 "$HERE/test.sh" "$IMG" "$CMDS" -audiodev sdl,id=snd $ARGS > "$WORK/out.txt" 2>&1 ;;
@@ -273,6 +286,8 @@ for c in $CASES; do
     case $c in
         linux-rec*)
             check_rec ;;
+        virtio-mic)
+            grep -qE "^recorded [0-9]+ frames: peak [56][0-9]{3}, (19|20|21)[0-9]{2} ms loud, about (99[0-9]|100[0-9]) Hz" "$WORK/out.txt" || problems="$problems [the microphone did not record the tone]" ;;
         linux*)
             grep -q "Default Sink: justos" "$WORK/out.txt" || problems="$problems [pactl found no server]"
             # The stream lives as long as its sound: 3 s, and a little more
@@ -289,10 +304,10 @@ for c in $CASES; do
         *) grep -q "^sound: audio0" "$WORK/out.txt" || problems="$problems [no sound output]" ;;
     esac
     [ "$c" = linux-rec ] && { grep -q "^sound input: mic0 HD Audio" "$WORK/out.txt" || problems="$problems [no sound input]"; }
-    if [ "${SLEEP:-0}" = 1 ] && [ "$CMDS" = "$WORK/cmds.txt" ]; then
+    if [ "${SLEEP:-0}" = 1 ] && [ "${c#linux}" = "$c" ]; then
         grep -q "awake again after" "$WORK/out.txt" || problems="$problems [did not wake]"
     fi
-    if [ "$c" = linux-nocard ] || [ "$c" = linux-rec ] || [ "$c" = linux-rec-nocard ]; then
+    if [ "$c" = linux-nocard ] || [ "$c" = linux-rec ] || [ "$c" = linux-rec-nocard ] || [ "$c" = virtio-mic ]; then
         :
     elif [ ! -f "$WORK/out.wav" ]; then
         problems="$problems [nothing recorded]"
