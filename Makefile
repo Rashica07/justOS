@@ -37,6 +37,8 @@
 #                   CDC-NCM (scripts/netemu.py): DHCP, HTTP, ping
 #   make test-usbaudio USB sound cards: class 1 (QEMU usb-audio, recorded)
 #                   and class 2 (scripts/uacemu.py): feedback, tone, microphone
+#   make test-touchpad a laptop's I2C touchpad, simulated: pointer, two-finger
+#                   scroll both ways, tap
 #   make test-firefox-net  Firefox loads a local HTTPS page and resource via DNS
 #                         (the sslip.io DNS mapping needs Internet access)
 #   make test-bt       Bluetooth on an emulated Realtek RTL8852BU (scripts/btemu.py):
@@ -221,7 +223,7 @@ ifeq ($(PROFILE),release)
 CARGO_PROFILE := --release
 endif
 
-.PHONY: photos all uefi system tools justwl live-root root linux-root image wine-image test-image iso run-iso test-iso run run-q35 run-nvme run-uefi test test-uefi test-drivers test-windisks test-compat test-audio test-display test-acpi test-bt test-cam test-touch test-modeswitch test-usbnet test-usbaudio test-net test-firefox-net test-linux test-wayland test-winprep test-wine-audio test-gtk test-update shots assets check updates clean $(PACKAGES) shots-install test-install test-secureboot test-wifi test-win3d
+.PHONY: photos all uefi system tools justwl live-root root linux-root image wine-image test-image iso run-iso test-iso run run-q35 run-nvme run-uefi test test-uefi test-drivers test-windisks test-compat test-audio test-display test-acpi test-bt test-cam test-touch test-touchpad test-modeswitch test-usbnet test-usbaudio test-net test-firefox-net test-linux test-wayland test-winprep test-wine-audio test-gtk test-update shots assets check updates clean $(PACKAGES) shots-install test-install test-secureboot test-wifi test-win3d
 
 all: image
 
@@ -419,6 +421,9 @@ test-cam: test-image
 
 test-touch: test-image
 	scripts/test-touch.sh $(TEST_IMAGE)
+
+test-touchpad: test-image
+	scripts/test-touchpad.sh $(TEST_IMAGE)
 
 test-modeswitch: test-image
 	scripts/test-modeswitch.sh $(TEST_IMAGE)

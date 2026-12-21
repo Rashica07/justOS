@@ -765,6 +765,18 @@ ripetuti grazie al tempo di scansione. QEMU non ha un controller I²C
 DesignWare: le prove (`cargo test -p justi2c`) simulano il controller e un
 touchpad con le sue risposte, byte per byte.
 
+`make test-touchpad` (`scripts/test-touchpad.sh`) prova invece il driver
+`i2chid` intero dentro il kernel: il driver di prova `i2csim`, che prende
+solo il dispositivo `edu` di QEMU (`1234:11e8`, assente dai PC veri),
+aggiunge un bus I²C con un touchpad di precisione simulato e gli fa fare
+quattro gesti (puntatore, scorrimento verticale e orizzontale, tocco). Non
+prova `i2cdw`, l'ACPI né un touchpad vero.
+
+Lo scorrimento con due dita resta sul suo asse se il movimento lungo quello
+è almeno il doppio dell'altro. Un tocco seguito da uno scorrimento non
+diventa un trascinamento, e l'ultimo dito che si alza dopo uno scorrimento
+non muove il puntatore (per 100 ms).
+
 Lo scorrimento orizzontale passa per l'asse `AXIS_HWHEEL` (positivo verso
 destra): due dita di lato sul touchpad, l'uso AC Pan dei mouse HID (USB,
 I²C e Bluetooth), `REL_HWHEEL` dei dispositivi virtio e il quarto byte
