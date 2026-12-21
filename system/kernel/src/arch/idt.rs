@@ -266,7 +266,9 @@ fn exception(frame: &mut TrapFrame) {
     if vector == 14 && frame.error & 3 == 3 && cr2 < crate::user::USER_TOP && crate::linux::mm::copy_on_write(cr2) {
         return;
     }
-    crate::console::panic_screen(format_args!(
+    // (A double fault has a stack of its own, not a thread's.)
+    let irq = vector != 8 && frame.rflags & 1 << 9 != 0;
+    crate::console::panic_screen(irq, format_args!(
         "{} (vector {}, error {:#x})\n  rip {:#018x}  rsp {:#018x}  rflags {:#x}\n  rax {:#018x}  rbx {:#018x}  rcx {:#018x}\n  rdx {:#018x}  rsi {:#018x}  rdi {:#018x}\n  rbp {:#018x}  cr2 {:#018x}  thread {}",
         EXCEPTIONS[vector],
         vector,

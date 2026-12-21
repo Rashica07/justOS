@@ -42,6 +42,7 @@ mod shell;
 mod sleep;
 mod store;
 mod sync;
+mod syslog;
 mod sysupdate;
 mod task;
 mod time;
@@ -192,6 +193,7 @@ extern "C" fn kmain(boot_phys: u64) -> ! {
     driver::process_inbox();
     driver::start_monitor();
     host::load();
+    syslog::start();
     net::start();
     net::wifi::start();
     ipc::start_services();
@@ -216,5 +218,6 @@ extern "C" fn kmain(boot_phys: u64) -> ! {
 
 #[panic_handler]
 fn panic(info: &core::panic::PanicInfo<'_>) -> ! {
-    console::panic_screen(format_args!("kernel panic: {info}"));
+    let irq = arch::cpu::irq_save();
+    console::panic_screen(irq, format_args!("kernel panic: {info}"));
 }

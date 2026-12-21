@@ -163,6 +163,11 @@ impl Volume {
         self.fs.lock().space()
     }
 
+    /// It is on a disk, not in memory.
+    pub fn on_disk(&self) -> bool {
+        self.disk.is_some()
+    }
+
     /// It is on a disk that can be taken out (a USB stick, a card).
     pub fn removable(&self) -> bool {
         self.disk.as_ref().is_some_and(|d| d.removable || d.parent.as_ref().is_some_and(|(p, _)| p.removable))

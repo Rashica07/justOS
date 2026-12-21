@@ -107,7 +107,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("date", "", "data e ora"),
     ("tz", "[list | set <zona> | sync | test]", "il fuso orario e l'ora dalla rete"),
     ("uptime", "", "da quanto tempo il computer è acceso"),
-    ("log", "[righe]", "il giornale di sistema"),
+    ("log", "[previous | crash] [righe]", "il giornale di sistema, anche dell'ultima sessione o di un blocco"),
     ("verbose", "[on|off]", "mostra sullo schermo i messaggi di debug"),
     ("strace", "[on|off] [failed] [n,n…] [t<tid>]", "scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread"),
     ("export", "[NOME=valore | NOME=]", "l'ambiente dei programmi Linux avviati da adesso in poi"),
@@ -1251,9 +1251,18 @@ impl Shell {
                 println!("up {}h {:02}m {:02}s", s / 3600, s / 60 % 60, s % 60);
             }
             "log" | "journal" => {
-                let n: usize = rest.first().and_then(|s| s.parse().ok()).unwrap_or(40);
-                let j = crate::console::journal();
-                let text = String::from_utf8_lossy(&j);
+                let old = rest.first().copied().filter(|s| matches!(*s, "previous" | "crash"));
+                let n: usize = rest.get(old.is_some() as usize).and_then(|s| s.parse().ok()).unwrap_or(40);
+                let text = match old {
+                    Some(which) => match crate::syslog::old(which) {
+                        Some(t) => t,
+                        None => {
+                            println!("log: there is no {which} log");
+                            return;
+                        }
+                    },
+                    None => String::from_utf8_lossy(&crate::console::journal()).into_owned(),
+                };
                 let lines: Vec<&str> = text.lines().collect();
                 for l in &lines[lines.len().saturating_sub(n)..] {
                     println!("{l}");

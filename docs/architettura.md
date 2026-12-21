@@ -239,6 +239,7 @@ La metà bassa appartiene al programma in esecuzione.
 | scheduler | `task.rs` | thread del kernel su tutti i processori, round-robin preemptivo (10 ms), code di attesa, sleep |
 | sincronizzazione | `sync.rs` | `IrqLock` (spinlock con interruzioni spente), `Mutex` (cede il processore mentre aspetta) |
 | console | `console/` | terminale con sequenze ANSI su framebuffer, VGA testo e porta seriale; giornale di sistema; con la grafica attiva è una griglia mostrata dalla finestra Terminale |
+| giornale su disco | `syslog.rs` | copia il giornale in `sys:/system/log` e tiene quello dell'ultima sessione (vedi sotto) |
 | grafica | `gui/` | splash d'avvio, configurazione guidata, scrivania con animazioni, app di sistema, finestre dei programmi, schermata di errore ([gui.md](gui.md)); il disegno è nella libreria `justgfx` |
 | Linux | `linux/` | caricatore ELF (statico o con `ld.so`) e chiamate di sistema Linux ([compat.md](compat.md)) |
 | dispositivi | `dev/` | registro dei dispositivi, PCI, piattaforma (8042), IRQ condivisi, dischi e partizioni (`libs/justpart`: MBR con le partizioni logiche, GPT con i controlli e la copia di riserva), tastiera, interfacce di rete, uscite audio (conversione, volume, WAV), controller video (risoluzioni) |
@@ -251,6 +252,24 @@ La metà bassa appartiene al programma in esecuzione.
 | ACPI | `acpi/` | tabelle, spegnimento (`_PTS`, S5), riavvio, pulsante di accensione; l'AML del firmware: GPE, embedded controller, batteria, alimentatore, coperchio, temperature |
 | sospensione | `sleep.rs`, `acpi/sleep.rs`, `dev/pm.rs` | sospensione in RAM (S3) e a corrente accesa (s2idle): dispositivi, processori, firmware e risveglio |
 | shell | `shell.rs` | l'interfaccia a riga di comando |
+
+### Il giornale dopo un blocco
+
+Il giornale vive in memoria (64 KiB). Quando il sistema è su un disco, un
+thread aggiunge ogni due secondi le righe nuove a `sys:/system/log/current.log`
+(1 MiB al massimo). All'avvio quello della sessione prima diventa
+`previous.log`. Il file `running` c'è solo mentre il sistema è acceso: se
+all'avvio c'è ancora, la sessione prima non è finita spegnendo (è mancata la
+corrente, il sistema si è bloccato), il suo giornale resta anche in
+`crash.log` e una notifica lo dice.
+
+Un panico del kernel non scrive sul disco: potrebbe avere in mano strutture
+rovinate. Mette il suo messaggio nel giornale e lascia al resto del sistema
+fino a tre secondi per salvarlo. Se succede a interruzioni spente (in un
+gestore di interruzione, con in mano lo scheduler) ci riescono solo gli altri
+processori, e non se si è fermato il primo, che tiene l'orologio e le
+interruzioni dei dischi: allora restano le righe fino a due secondi prima.
+Dal Terminale: `log previous` e `log crash`.
 
 ### ACPI e AML
 
