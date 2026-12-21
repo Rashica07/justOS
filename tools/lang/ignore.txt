@@ -189,3 +189,26 @@ A2DP: streaming
 app store shop negozio apps
 preferences preferenze control panel pannello di controllo einstellungen systemsteuerung
 Benvenuto in justOS!
+Avvio
+{}/source
+{}/app
+{}/info
+{}/icon.qoi
+justos-apt-index 1
+PKG={}
+{}/
+{}/.update-timestamp
+cd {}\n{} {}
+{}/icons.qoi
+{}/emoji.idx
+no emoji in {}
+{}/logo.qoi
+scale={}\n
+primary={}\n
+justOS-JustFS-10
+JustFS
+{} {} HTTP/1.1r\nHost: {}r\n
+Accept: */*r\n
+no DNS server
+justOS wifi test
+windows guida benvenuto start

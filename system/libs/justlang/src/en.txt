@@ -1073,6 +1073,354 @@ battery {}%
 guarda lo schermo
 watching the screen
 
+elenca i comandi, o ne spiega uno
+lists the commands, or explains one
+
+elenca i file di una cartella (anche: dir)
+lists the files of a folder (also: dir)
+
+cambia la cartella corrente
+changes the current folder
+
+mostra un file di testo (anche: type)
+shows a text file (also: type)
+
+mostra i byte di un file in esadecimale
+shows the bytes of a file in hexadecimal
+
+riscrive un file con un testo
+rewrites a file with a text
+
+aggiunge una riga di testo a un file
+adds a line of text to a file
+
+crea una cartella (anche quelle intermedie)
+creates a folder (and the ones in between)
+
+elimina un file o una cartella (anche: del)
+deletes a file or a folder (also: del)
+
+rinomina o sposta dentro lo stesso volume
+renames or moves within the same volume
+
+copia un file
+copies a file
+
+elenca i volumi montati
+lists the mounted volumes
+
+elenca dischi e partizioni
+lists disks and partitions
+
+crea un volume JustFS su un disco
+creates a JustFS volume on a disk
+
+cerca errori in un volume
+looks for errors in a volume
+
+smonta un volume (prima di togliere il disco)
+unmounts a volume (before taking the disk out)
+
+elenca i dispositivi e i loro driver
+lists the devices and their drivers
+
+gestisce i driver
+manages the drivers
+
+mostra o cambia il layout della tastiera
+shows or changes the keyboard layout
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: the adapter, the devices, pairing
+
+quanta memoria è in uso
+how much memory is in use
+
+programmi e thread in esecuzione
+running programs and threads
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+pending signals and thread masks of a Linux program (without pid: the programs with pending signals)
+
+termina un programma
+ends a program
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+the programs suspended with Ctrl+Z or sent on with bg
+
+riprende in primo piano un programma sospeso
+resumes a suspended program in the foreground
+
+fa ripartire un programma sospeso senza aspettarlo
+restarts a suspended program without waiting for it
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+what each processor runs, and the TLB flushes the programs cause
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+where the kernel waited for locks, and where it held its mutexes longest
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+where a thread of a Linux program is (library+offset), sampled; busy: the four busiest
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+in a few seconds (2): how idle each processor was, the busiest threads, the system calls of Linux programs
+
+le porte di messaggi con un nome, e di chi sono
+the named message ports, and whose they are
+
+cosa possono usare le app fuori dalla loro sandbox
+what apps may use outside their sandbox
+
+gli aggiornamenti delle app installate
+the updates of the installed apps
+
+gli aggiornamenti di justOS: i due slot di sistema
+the updates of justOS: the two system slots
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+the boot entries of the UEFI firmware; next: the one for the next start, once
+
+installa justOS su un disco di questo computer, cancellandolo
+installs justOS on a disk of this computer, erasing it
+
+prova a spostare e copiare file come quando li trascini
+tries moving and copying files as when you drag them
+
+avvia un programma (basta anche: <programma>)
+starts a program (just <program> works too)
+
+le linee di interrupt e gli interrupt a messaggio
+the interrupt lines and the message-signalled interrupts
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+network interfaces and addresses; the address by hand or from DHCP
+
+manda richieste ICMP echo
+sends ICMP echo requests
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fi networks: scan, connect, forget
+
+cerca l'indirizzo di un nome di host
+looks up the address of a host name
+
+scarica dal web (http e https)
+downloads from the web (http and https)
+
+la somma SHA-256 di un file
+the SHA-256 sum of a file
+
+informazioni su questo computer
+information about this computer
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+battery, temperatures and firmware (ACPI); sim: a fake battery to try the interface
+
+data e ora
+date and time
+
+il fuso orario e l'ora dalla rete
+the time zone and the time from the network
+
+da quanto tempo il computer è acceso
+how long the computer has been on
+
+il giornale di sistema
+the system log
+
+mostra sullo schermo i messaggi di debug
+shows the debug messages on the screen
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+writes the system calls of Linux programs to the log: only the failed ones, only some, only those of a thread
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+the environment of the Linux programs started from now on
+
+scrive un testo
+writes a text
+
+mostra una notifica sulla scrivania
+shows a notification on the desktop
+
+rallenta le animazioni della barra (per filmarle)
+slows down the bar's animations (to film them)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+a fake USB stick on the desktop (for screenshots)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+like three fingers on a touchpad, moved by dx and dy µm (right and down positive); end lifts them
+
+mostra il testo degli appunti, o ci mette quello dato
+shows the clipboard's text, or puts the one given there
+
+pulisce lo schermo (anche: cls)
+clears the screen (also: cls)
+
+riavvia il computer (anche: reboot)
+restarts the computer (also: reboot)
+
+spegne il computer (anche: off)
+shuts the computer down (also: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+suspends with the memory on (also: sleep): to RAM (S3) or with power on (s2idle); wakes with a key, the button or after the seconds given
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+installs a program from the Store (also: pkg); a .deb goes to dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debian packages: installs a .deb with what it needs from Debian's archive (like apt), or a package by name; double-clicking a .deb does the same, with a window
+
+rimuove un programma installato dal Negozio
+removes a program installed from the Store
+
+riproduce un file audio
+plays an audio file
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+plays a note (without values: 440 Hz for 500 ms)
+
+mostra o cambia il volume
+shows or changes the volume
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+the audio outputs (speakers, Bluetooth headphones): lists them or picks where the system plays
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: the devices nearby, files and texts to them, accepts or declines what arrives
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: the connected and paired phones, the code to pair one, files and rings to the phone
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+the computer's name: shows it, changes it or checks the DHCP packet that sends it
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+the texts drawn that the catalog of the interface's language lacks (for the translation test)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+the first-start setup: how far it is, or marks it done without asking (for automated tests)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+the profiles (Base, Studio, Dev Kit): which there are and which are chosen, how far the install of their programs is; adds one or retries the programs that failed
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+lists the screen resolutions, switches to one, changes the size of the interface or the arrangement of the monitors
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+how many frames the interface drew in the last second; or sets the most per second
+
+<disco> <etichetta>
+<disk> <label>
+
+<file> <testo>
+<file> <text>
+
+<host> [numero]
+<host> [count]
+
+<nome>
+<name>
+
+<percorso>
+<path>
+
+<programma> [argomenti]
+<program> [arguments]
+
+<testo>
+<text>
+
+<tid>|busy [campioni]
+<tid>|busy [samples]
+
+<titolo> <testo> [icona]
+<title> <text> [icon]
+
+[-r] <percorso>
+[-r] <path>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[NAME=value | NAME=]
+
+[add <profilo> | retry]
+[add <profile> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[command]
+
+[idle | ram] [secondi] | check
+[idle | ram] [seconds] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <disk> [--yes-erase <code>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <zone> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <entry>]
+
+[nome | check]
+[name | check]
+
+[nome]
+[name]
+
+[numero]
+[number]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[path]
+
+[righe]
+[lines]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[seconds]
+
+[testo]
+[text]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <times> | normal
+
+usb <nome> | usb off
+usb <name> | usb off
+
+Menu Start
+Start menu
+
 
 # About
 

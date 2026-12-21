@@ -120,6 +120,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("share", "[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]", "JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva"),
     ("connect", "[on | off | code | send <file> | ring | forget <telefono>]", "JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono"),
     ("hostname", "[nome | check]", "il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda"),
+    ("lang", "[misses | clear]", "i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)"),
     ("setup", "[skip]", "la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)"),
     ("profiles", "[add <profilo> | retry]", "i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti"),
     ("display", "[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]", "elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor"),
@@ -1511,6 +1512,16 @@ impl Shell {
                         println!("{} ({})", crate::host::hostname(), crate::host::name());
                     }
                 },
+            },
+            "lang" => match rest.first().copied() {
+                Some("misses") => {
+                    for t in justlang::misses() {
+                        println!("MISS {}", t.replace('\n', "\\n"));
+                    }
+                    println!("MISS-END");
+                }
+                Some("clear") => justlang::clear_misses(),
+                _ => println!("{ERR}usage: lang misses|clear{RESET}"),
             },
             "setup" => match rest.first().copied() {
                 None => println!("first-start setup: {}", if crate::gui::setup_done() { "done" } else { "not done yet" }),

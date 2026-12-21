@@ -1076,6 +1076,354 @@ Akku {}%
 guarda lo schermo
 sieht den Bildschirm
 
+elenca i comandi, o ne spiega uno
+listet die Befehle auf oder erklärt einen
+
+elenca i file di una cartella (anche: dir)
+listet die Dateien eines Ordners auf (auch: dir)
+
+cambia la cartella corrente
+wechselt den aktuellen Ordner
+
+mostra un file di testo (anche: type)
+zeigt eine Textdatei (auch: type)
+
+mostra i byte di un file in esadecimale
+zeigt die Bytes einer Datei hexadezimal
+
+riscrive un file con un testo
+überschreibt eine Datei mit einem Text
+
+aggiunge una riga di testo a un file
+hängt eine Textzeile an eine Datei an
+
+crea una cartella (anche quelle intermedie)
+erstellt einen Ordner (auch die dazwischen)
+
+elimina un file o una cartella (anche: del)
+löscht eine Datei oder einen Ordner (auch: del)
+
+rinomina o sposta dentro lo stesso volume
+benennt um oder verschiebt im selben Volume
+
+copia un file
+kopiert eine Datei
+
+elenca i volumi montati
+listet die eingehängten Volumes auf
+
+elenca dischi e partizioni
+listet Datenträger und Partitionen auf
+
+crea un volume JustFS su un disco
+erstellt ein JustFS-Volume auf einem Datenträger
+
+cerca errori in un volume
+sucht Fehler in einem Volume
+
+smonta un volume (prima di togliere il disco)
+hängt ein Volume aus (bevor der Datenträger entfernt wird)
+
+elenca i dispositivi e i loro driver
+listet die Geräte und ihre Treiber auf
+
+gestisce i driver
+verwaltet die Treiber
+
+mostra o cambia il layout della tastiera
+zeigt oder ändert das Tastaturlayout
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: der Adapter, die Geräte, das Koppeln
+
+quanta memoria è in uso
+wie viel Speicher belegt ist
+
+programmi e thread in esecuzione
+laufende Programme und Threads
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+wartende Signale und Thread-Masken eines Linux-Programms (ohne pid: die Programme mit wartenden Signalen)
+
+termina un programma
+beendet ein Programm
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+die mit Strg+Z angehaltenen oder mit bg fortgesetzten Programme
+
+riprende in primo piano un programma sospeso
+setzt ein angehaltenes Programm im Vordergrund fort
+
+fa ripartire un programma sospeso senza aspettarlo
+setzt ein angehaltenes Programm fort, ohne darauf zu warten
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+was jeder Prozessor ausführt und die TLB-Leerungen durch Programme
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+wo der Kernel auf Locks gewartet und seine Mutexe am längsten gehalten hat
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+wo ein Thread eines Linux-Programms steht (Bibliothek+Offset), als Stichprobe; busy: die vier beschäftigtsten
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+in wenigen Sekunden (2): wie untätig jeder Prozessor war, die beschäftigtsten Threads, die Systemaufrufe der Linux-Programme
+
+le porte di messaggi con un nome, e di chi sono
+die benannten Nachrichtenports und wem sie gehören
+
+cosa possono usare le app fuori dalla loro sandbox
+was Apps außerhalb ihrer Sandbox nutzen dürfen
+
+gli aggiornamenti delle app installate
+die Updates der installierten Apps
+
+gli aggiornamenti di justOS: i due slot di sistema
+die Updates von justOS: die zwei Systemslots
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+die Starteinträge der UEFI-Firmware; next: der für den nächsten Start, einmal
+
+installa justOS su un disco di questo computer, cancellandolo
+installiert justOS auf einem Datenträger dieses Computers und löscht ihn dabei
+
+prova a spostare e copiare file come quando li trascini
+probiert das Verschieben und Kopieren von Dateien wie beim Ziehen
+
+avvia un programma (basta anche: <programma>)
+startet ein Programm (auch einfach: <Programm>)
+
+le linee di interrupt e gli interrupt a messaggio
+die Interrupt-Leitungen und die nachrichtenbasierten Interrupts
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+Netzwerkschnittstellen und Adressen; die Adresse von Hand oder per DHCP
+
+manda richieste ICMP echo
+sendet ICMP-Echo-Anfragen
+
+reti Wi-Fi: cerca, connetti, dimentica
+WLAN-Netze: suchen, verbinden, vergessen
+
+cerca l'indirizzo di un nome di host
+sucht die Adresse eines Hostnamens
+
+scarica dal web (http e https)
+lädt aus dem Web herunter (http und https)
+
+la somma SHA-256 di un file
+die SHA-256-Summe einer Datei
+
+informazioni su questo computer
+Informationen über diesen Computer
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+Akku, Temperaturen und Firmware (ACPI); sim: ein simulierter Akku zum Testen der Oberfläche
+
+data e ora
+Datum und Uhrzeit
+
+il fuso orario e l'ora dalla rete
+die Zeitzone und die Uhrzeit aus dem Netz
+
+da quanto tempo il computer è acceso
+wie lange der Computer schon läuft
+
+il giornale di sistema
+das Systemprotokoll
+
+mostra sullo schermo i messaggi di debug
+zeigt die Debug-Meldungen auf dem Bildschirm
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+schreibt die Systemaufrufe der Linux-Programme ins Protokoll: nur fehlgeschlagene, nur einige, nur die eines Threads
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+die Umgebung der ab jetzt gestarteten Linux-Programme
+
+scrive un testo
+gibt einen Text aus
+
+mostra una notifica sulla scrivania
+zeigt eine Mitteilung auf dem Schreibtisch
+
+rallenta le animazioni della barra (per filmarle)
+verlangsamt die Animationen der Leiste (zum Filmen)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+ein simulierter USB-Stick auf dem Schreibtisch (für Bildschirmfotos)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+wie drei Finger auf einem Touchpad, um dx und dy µm bewegt (rechts und unten positiv); end hebt sie an
+
+mostra il testo degli appunti, o ci mette quello dato
+zeigt den Text der Zwischenablage oder legt den angegebenen hinein
+
+pulisce lo schermo (anche: cls)
+leert den Bildschirm (auch: cls)
+
+riavvia il computer (anche: reboot)
+startet den Computer neu (auch: reboot)
+
+spegne il computer (anche: off)
+schaltet den Computer aus (auch: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+geht in den Standby mit eingeschaltetem Speicher (auch: sleep): in den RAM (S3) oder mit Strom (s2idle); wacht mit einer Taste, dem Schalter oder nach den angegebenen Sekunden auf
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+installiert ein Programm aus dem Store (auch: pkg); eine .deb geht an dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debian-Pakete: installiert eine .deb mit allem Nötigen aus dem Debian-Archiv (wie apt) oder ein Paket nach Namen; ein Doppelklick auf eine .deb macht dasselbe, mit einem Fenster
+
+rimuove un programma installato dal Negozio
+entfernt ein aus dem Store installiertes Programm
+
+riproduce un file audio
+spielt eine Audiodatei ab
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+spielt einen Ton (ohne Werte: 440 Hz für 500 ms)
+
+mostra o cambia il volume
+zeigt oder ändert die Lautstärke
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+die Audioausgänge (Lautsprecher, Bluetooth-Kopfhörer): listet sie auf oder wählt, wo das System spielt
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: die Geräte in der Nähe, Dateien und Texte an sie, nimmt an oder lehnt ab, was ankommt
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: die verbundenen und gekoppelten Telefone, der Code zum Koppeln, Dateien und Klingeln zum Telefon
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+der Name des Computers: zeigt ihn, ändert ihn oder prüft das DHCP-Paket, das ihn sendet
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+die gezeichneten Texte, die im Katalog der Oberflächensprache fehlen (für den Übersetzungstest)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+die Einrichtung beim ersten Start: wie weit sie ist, oder markiert sie ohne Nachfrage als erledigt (für automatische Tests)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+die Profile (Base, Studio, Dev Kit): welche es gibt und welche gewählt sind, wie weit die Installation ihrer Programme ist; fügt eines hinzu oder wiederholt fehlgeschlagene Programme
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+listet die Bildschirmauflösungen auf, wechselt zu einer, ändert die Größe der Oberfläche oder die Anordnung der Monitore
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+wie viele Bilder die Oberfläche in der letzten Sekunde gezeichnet hat; oder setzt das Maximum pro Sekunde
+
+<disco> <etichetta>
+<Datenträger> <Bezeichnung>
+
+<file> <testo>
+<Datei> <Text>
+
+<host> [numero]
+<Host> [Anzahl]
+
+<nome>
+<Name>
+
+<percorso>
+<Pfad>
+
+<programma> [argomenti]
+<Programm> [Argumente]
+
+<testo>
+<Text>
+
+<tid>|busy [campioni]
+<tid>|busy [Stichproben]
+
+<titolo> <testo> [icona]
+<Titel> <Text> [Symbol]
+
+[-r] <percorso>
+[-r] <Pfad>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[BxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[NAME=Wert | NAME=]
+
+[add <profilo> | retry]
+[add <Profil> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <App> <Berechtigung> | who <Programm> | prompt <Name> <Berechtigung>]
+
+[comando]
+[Befehl]
+
+[idle | ram] [secondi] | check
+[idle | ram] [Sekunden] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <Datenträger> [--yes-erase <Code>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <datei.deb> | get [-y] <Name> | update | remove <Name>]
+
+[list | set <zona> | sync | test]
+[list | set <Zone> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <Adresse>/<Präfix> <Router> [dns] | auto | test]
+
+[next <voce>]
+[next <Eintrag>]
+
+[nome | check]
+[Name | check]
+
+[nome]
+[Name]
+
+[numero]
+[Nummer]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <Datei> | ring | forget <Telefon>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <Gerät> <Datei> | text <Gerät> <Text> | accept | decline]
+
+[percorso]
+[Pfad]
+
+[righe]
+[Zeilen]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <Netz> [Passwort] | disconnect | forget <Netz> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <Gerät>|on|off]
+
+[secondi]
+[Sekunden]
+
+[testo]
+[Text]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [Pfad] | eval <Pfad> [n...] | sim <Prozent> [charging] | off]
+
+slow <volte> | normal
+slow <Faktor> | normal
+
+usb <nome> | usb off
+usb <Name> | usb off
+
+Menu Start
+Startmenü
+
 
 # About
 

@@ -441,6 +441,13 @@ pub fn tr(s: &str) -> Cow<'_, str> {
         };
     }
     let found = lookup(lang, s);
+    if found.is_none() {
+        MISSES.with(lang, |m| {
+            if m.len() < MISSES_MAX {
+                m.insert(String::from(s), None);
+            }
+        });
+    }
     CACHE.with(lang, |c| {
         if c.len() >= CACHE_SIZE {
             c.clear();
@@ -454,6 +461,23 @@ pub fn tr(s: &str) -> Cow<'_, str> {
 }
 
 const CACHE_SIZE: usize = 4096;
+
+/// The texts drawn in this language that the catalog does not have, for
+/// the test that looks for Italian left in the interface
+/// (`tools/lang/screens.py`): at most this many.
+const MISSES_MAX: usize = 4000;
+static MISSES: Cache = Cache { busy: AtomicBool::new(false), map: core::cell::UnsafeCell::new(None) };
+
+/// The texts drawn since the start (or [`clear_misses`]) that the catalog
+/// of the language of the interface does not have.
+pub fn misses() -> Vec<String> {
+    MISSES.with(current(), |m| m.keys().cloned().collect()).unwrap_or_default()
+}
+
+/// Forgets the texts [`misses`] gives.
+pub fn clear_misses() {
+    MISSES.with(current(), |m| m.clear());
+}
 
 /// What texts became in a language, behind a spin lock (the font atlas is
 /// used from any CPU).

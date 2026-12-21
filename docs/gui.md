@@ -862,6 +862,12 @@ di chiamate ai testi va toccata.
 - `tools/lang/check.py en` conta i testi dei sorgenti che il catalogo non
   ha (`--list` li elenca, `--append` li aggiunge da tradurre); quello che
   sembra interfaccia ma non lo è va in `tools/lang/ignore.txt`.
+- `tools/lang/screens.py <immagine> en|de <cartella>` lo prova dal vivo:
+  avvia una copia dell'immagine in QEMU nella lingua, apre tutte le app
+  dal launcher (uno screenshot ciascuna), il centro di controllo, le
+  scorciatoie e la vista d'insieme, poi chiede alla shell i testi disegnati
+  che il catalogo non ha (`lang misses`) e segnala quelli che sembrano
+  italiani. Esce con 1 se ne trova.
 
 ## Com'è fatta
 
