@@ -63,11 +63,14 @@ shot inst7
 wait 600
 shot inst8
 # The install takes 80 to 120 minutes. AutoCAD starts only once the
-# installer has written that it is done (its log says "installer exit"),
-# so that its first run does not race with the end of the install. What
-# acad.exe writes goes to /home/acad.txt.
+# Visual C++ runtime it imports (mfc140u.dll) is in system32: an
+# "installer exit" line can be written by a helper long before the
+# install is done (it was there at 88% once). Until then, every 10
+# minutes, the processes that are still running. What acad.exe writes
+# goes to /home/acad.txt.
+serial ./wine64 tasklist
 serial cd sys:/usr/bin
-serial ./sh -c "n=0; until grep -rqs 'installer exit' /home/.wine/drive_c/users/root/AppData/Local/Temp /home/.wine/drive_c/users/root/AppData/Local/Autodesk; do n=$((n+1)); [ $n -gt 240 ] && break; sleep 30; done; echo acad-start n=$n; sleep 60; cd /usr/lib/wine && WINEDEBUG=err+all,fixme-all ./wine64 '/home/.wine/drive_c/Program Files/Autodesk/AutoCAD 2027/acad.exe' >/home/acad.txt 2>&1; echo acad-exit=$?" &
+serial ./sh -c "n=0; until [ -f /home/.wine/drive_c/windows/system32/mfc140u.dll ]; do n=$((n+1)); [ $n -gt 240 ] && break; [ $((n % 20)) -eq 0 ] && (cd /usr/lib/wine && ./wine64 tasklist); sleep 30; done; echo mfc n=$n; n=0; until grep -rqs 'installer exit' /home/.wine/drive_c/users/root/AppData/Local/Temp /home/.wine/drive_c/users/root/AppData/Local/Autodesk; do n=$((n+1)); [ $n -gt 240 ] && break; sleep 30; done; echo acad-start n=$n; sleep 60; cd /usr/lib/wine && WINEDEBUG=err+all,fixme-all ./wine64 '/home/.wine/drive_c/Program Files/Autodesk/AutoCAD 2027/acad.exe' >/home/acad.txt 2>&1; echo acad-exit=$?" &
 serial cd sys:/usr/lib/wine
 wait 300
 shot acad0
