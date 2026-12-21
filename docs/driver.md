@@ -846,9 +846,9 @@ della scheda non funzionano.
 | Driver | Hardware | Stato |
 |---|---|---|
 | `ata` | controller IDE/PATA | provato |
-| `ahci` | controller SATA AHCI (qualunque marca, per classe PCI) | provato |
+| `ahci` | controller SATA AHCI (qualunque marca, per classe PCI) | provato; trova anche i dischi che il firmware non ha avviato (provato in QEMU) |
 | `nvme` | dischi NVMe (per classe PCI) | provato |
-| `ufs` | memorie UFS saldate di portatili e tablet economici (per classe PCI) | provato solo in QEMU: due unità con settori da 4 KiB, lettura, scrittura e sospensione, sempre alla velocità lenta del collegamento (QEMU non emula quella alta); mai su un chip vero. JustOS ci legge e scrive, ma non vi si installa ancora: l'installatore vuole settori da 512 byte |
+| `ufs` | memorie UFS saldate di portatili e tablet economici (per classe PCI) | provato solo in QEMU: due unità con settori da 4 KiB, lettura, scrittura e sospensione, sempre alla velocità lenta del collegamento (QEMU non emula quella alta); mai su un chip vero. L'installazione riesce, ma l'avvio da UFS non è provato: il firmware UEFI di QEMU non lo sa fare |
 | `virtioblk` | dischi virtio (interfaccia legacy e moderna) | provato |
 | `virtioscsi` | dischi di macchine virtuali dietro un controller virtio SCSI (il predefinito di Proxmox), interfaccia vecchia e moderna | provato: avvio da BIOS e UEFI, più dischi, settori da 4 KiB, un disco da 3 TB, sospensione; non usa i lettori CD né i dischi collegati a macchina accesa |
 | `pvscsi` | dischi di macchine virtuali VMware dietro il controller SCSI paravirtuale (`15ad:07c0`) | provato solo in QEMU, mai in VMware: avvio da BIOS, più dischi, settori da 4 KiB, un disco da 3 TB, sospensione. Avvio UEFI non provato (il firmware OVMF usato qui non vede il controller); non usa i lettori CD né i dischi collegati a macchina accesa |
