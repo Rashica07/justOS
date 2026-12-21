@@ -351,6 +351,10 @@ pub trait App {
     fn scroll(&mut self, _lines: i32) -> bool {
         false
     }
+    /// Horizontal wheel over the content (positive: right).
+    fn hscroll(&mut self, _cols: i32) -> bool {
+        false
+    }
     /// Can the window be made bigger than [`size`](Self::size)?
     fn resizable(&self) -> bool {
         false
@@ -707,7 +711,7 @@ impl Window {
         }
         let b = self.body();
         if self.rect.contains(x, y) {
-            Some(Hit::Body((x - b.x).clamp(0, b.w - 1), (y - b.y).clamp(0, b.h - 1)))
+            Some(Hit::Body((x - b.x).clamp(0, (b.w - 1).max(0)), (y - b.y).clamp(0, (b.h - 1).max(0))))
         } else {
             None
         }

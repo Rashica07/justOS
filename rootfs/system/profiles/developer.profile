@@ -2,7 +2,7 @@
 id=developer
 name=JustOS Dev Kit
 icon=code
-summary=Terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+summary=Git, SSH, Geany e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
 order=2
 feature=drop-terminal
 feature=inspector

@@ -58,7 +58,7 @@ impl H2cSeq {
     /// The header of the next command; returns it and whether a receive
     /// acknowledgement was requested.
     pub fn next(&mut self, cat: u32, class: u32, func: u32, len: usize, rack: bool, dack: bool) -> [u8; H2C_HDR_LEN] {
-        let rack = rack || self.0 % 4 == 0;
+        let rack = rack || self.0.is_multiple_of(4);
         let h = h2c_hdr(cat, class, func, self.0, len, rack, dack);
         self.0 = self.0.wrapping_add(1);
         h

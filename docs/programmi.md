@@ -328,9 +328,9 @@ I programmi Linux e Windows non sono (ancora) nella sandbox per i file, ma
 fotocamera e microfono valgono anche per loro: hanno l'identità
 `linux.<programma>` o `windows.<programma>`, con il nome e l'icona del loro
 file `.desktop` (Firefox è «Firefox»), e `sandbox::device_allowed(pid,
-permesso)` chiede per loro. Oggi però justOS non dà ancora a Linux né un
-microfono (PulseAudio non registra) né una fotocamera (non c'è V4L): `perms
-who <pid|programma>` mostra con che nome chiederebbe.
+permesso)` chiede per loro: il server PulseAudio prima di registrare dal
+microfono, `/dev/video0` (V4L2) quando un programma apre la webcam. `perms
+who <pid|programma>` mostra con che nome chiede.
 
 ## Programmi con una finestra
 

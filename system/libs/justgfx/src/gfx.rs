@@ -271,7 +271,11 @@ impl Canvas {
     pub fn new_at(w: i32, h: i32, fill: u32, scale: i32) -> Canvas {
         let s = scale.clamp(1, MAX_SCALE);
         let (w, h) = (w.max(0), h.max(0));
-        Canvas::from_pixels_at(w, h, s, vec![fill; (w * s * h * s) as usize])
+        let len = (w as usize)
+            .checked_mul(s as usize)
+            .and_then(|pw| (h as usize).checked_mul(s as usize).and_then(|ph| pw.checked_mul(ph)))
+            .expect("canvas size overflow");
+        Canvas::from_pixels_at(w, h, s, vec![fill; len])
     }
 
     /// A canvas around `px`, `w` x `h` pixels (one per unit).
@@ -994,6 +998,9 @@ impl Canvas {
 
     /// A soft shadow around `r` (outside it only), `size` units wide.
     pub fn shadow(&mut self, r: Rect, rad: i32, size: i32, strength: u32) {
+        if size <= 0 {
+            return;
+        }
         let s = self.scale;
         let r = self.up(r);
         let size = size * s;
@@ -1026,6 +1033,9 @@ impl Canvas {
     /// Blurs the whole canvas (three box passes ≈ a Gaussian of `radius`
     /// units).
     pub fn blur(&mut self, radius: i32) {
+        if self.pw <= 0 || self.ph <= 0 || radius <= 0 {
+            return;
+        }
         let radius = radius * self.scale;
         for _ in 0..3 {
             box_blur_h(self, radius);
@@ -1367,6 +1377,9 @@ impl Canvas {
 /// weighted by alpha, and alpha too, so that what is transparent stays so
 /// (a view of the bar blurred as it fades kept a black box round it).
 fn box_line(px: &mut [u32], start: usize, n: usize, step: usize, rad: i32, line: &mut Vec<u32>, layer: bool) {
+    if n == 0 || rad <= 0 {
+        return;
+    }
     line.clear();
     line.extend((0..n).map(|i| px[start + i * step]));
     let at = |i: i32| line[i.clamp(0, n as i32 - 1) as usize];
@@ -1574,5 +1587,18 @@ mod tests {
         assert_eq!(v(2, 3), v(3, 2));
         assert!(v(2, 2) > v(1, 2) && v(1, 2) > v(0, 2));
         assert_eq!(v(0, 0), 0);
+    }
+
+    #[test]
+    fn empty_canvas_blur_and_zero_shadow_do_not_panic() {
+        let mut empty = Canvas::new(0, 0, 0);
+        empty.blur(4);
+        empty.shadow(Rect::new(0, 0, 10, 10), 4, 0, 128);
+        let mut c = Canvas::new(10, 10, 0xFF11_2233);
+        c.blur(0);
+        c.blur(-2);
+        c.shadow(Rect::new(2, 2, 4, 4), 2, 0, 128);
+        c.shadow(Rect::new(2, 2, 4, 4), 2, -5, 128);
+        assert_eq!(c.get(5, 5), 0xFF11_2233);
     }
 }

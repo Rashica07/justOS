@@ -36,10 +36,33 @@ Three devices are near it:
   header, length and CRC it checks with its own code. Once paired it also
   reads the host's SDP record (the A2DP source), a little at a time.
 
+With --intel FILE it is instead an Intel AX210 (8087:0032) that starts in
+its bootloader, as the real one: it answers the TLV version command
+(0xFC05), takes the firmware with secure send (0xFC09) on the bulk
+endpoint, answers on the bulk endpoint too, checks that the headers and
+the command buffer it got are the ones of FILE (RSA headers, then
+everything after the ECDSA header), reports the result with vendor event
+0x06, boots on Intel Reset (0xFC01) with the file's boot address and says
+so with vendor event 0x02. The rest is the same controller.
+
+With --mediatek FILE it is a MediaTek MT7922 (0489:e0d8): it tells its
+chip id through the vendor register request (0x63), takes the firmware
+with WMT commands (0xFC6F) and answers them with event 0xE4 only on the
+control endpoint, when the host polls it (vendor request 1), as the real
+one. It checks every section's first command and data against FILE, and
+turns Bluetooth on with the WMT function control.
+
+With --qca DIR it is a Qualcomm Atheros QCA6174 (0cf3:e300, ROME 3.2)
+without its patch: it tells its version and status through vendor
+requests 0x09 and 0x05, takes DIR/rampatch_usb_00000302.bin and then
+DIR/nvm_usb_00000302.bin as a header in vendor request 0x01 and the rest
+on bulk endpoint 0x02, checks both against the files, and refuses HCI
+commands until both are in.
+
 Everything it sees and does is printed with a "btemu:" prefix; the test
 looks for those lines.
 
-Usage: scripts/btemu.py --socket PATH --firmware DIR [--text TEXT]
+Usage: scripts/btemu.py --socket PATH --firmware DIR [--text TEXT] [--intel FILE | --mediatek FILE | --qca DIR]
 """
 import argparse
 import hashlib
@@ -219,7 +242,7 @@ class Redir:
             types[i], interval[i], iface[i], mps[i] = t, ivl, ifc, size
         self.send(EP_INFO, 0, bytes(types) + bytes(interval) + bytes(iface) + struct.pack("<32H", *mps))
         self.send(CONNECT, 0, struct.pack("<BBBBHHH", 1, 0xE0, 0x01, 0x01, VID, PID, 0x0000))
-        log("device connected: 13d3:3571 full speed")
+        log(f"device connected: {VID:04x}:{PID:04x} full speed")
 
     # From the controller --------------------------------------------------
 
@@ -228,6 +251,10 @@ class Redir:
             for i in range(0, len(ev), 16):
                 self.int_queue.append(ev[i:i + 16])
             self.flush()
+
+    def bulk_event(self, ev):
+        """An event on the bulk endpoint, as an Intel bootloader sends it."""
+        self.acl(ev)
 
     def acl(self, data):
         with self.lock:
@@ -301,7 +328,12 @@ class Redir:
             else:
                 payload = d[10:]
                 self.send(BULK, ident, struct.pack("<BBHIH", ep, ST_SUCCESS, len(payload), 0, 0))
-                self.ctrl.host_acl(payload)
+                if self.ctrl.qca is not None and self.ctrl.qca["file"] is not None:
+                    self.ctrl.qca_body(payload)
+                elif self.ctrl.intel is not None and self.ctrl.intel["boot"] and payload[:2] == b"\x09\xfc":
+                    self.ctrl.host_command(payload)
+                else:
+                    self.ctrl.host_acl(payload)
 
     def control(self, ident, d):
         ep, req, rtype, _st, value, index, length = struct.unpack_from("<BBBBHHH", d)
@@ -318,12 +350,21 @@ class Redir:
                 reply = b"\x01"
             elif rtype == 0x81 and req == 10:
                 reply = b"\x00"
+            elif rtype == 0xC0 and self.ctrl.mtk is not None:
+                reply = self.ctrl.mtk_control_in(req, value, index)
+            elif rtype == 0xC0 and self.ctrl.qca is not None:
+                reply = self.ctrl.qca_control_in(req)
             if reply is None:
                 status, reply = ST_STALL, b""
             reply = reply[:length]
             self.send(CONTROL, ident, struct.pack("<BBBBHHH", ep, req, rtype, status, value, index, len(reply)) + reply)
             return
         self.send(CONTROL, ident, struct.pack("<BBBBHHH", ep, req, rtype, status, value, index, len(data)))
+        if rtype == 0x40 and req == 1 and self.ctrl.qca is not None:
+            self.ctrl.qca_header(data)
+        if rtype == 0x5E and req == 2 and self.ctrl.mtk is not None:
+            reg = value << 16 | index
+            log(f"MediaTek: USB register {reg:#010x} = {struct.unpack_from('<I', data)[0]:#010x}")
         if rtype == 0x20 and req == 0 and len(data) >= 3:
             self.ctrl.host_command(data)
 
@@ -828,6 +869,9 @@ class Controller:
         self.moved = False
         # Headphones
         self.hs = Headset(self)
+        self.intel = None
+        self.mtk = None
+        self.qca = None
 
     # Sending ----------------------------------------------------------------
 
@@ -862,6 +906,12 @@ class Controller:
             self.command(op, data[3:3 + plen])
 
     def command(self, op, p):
+        if self.intel is not None and self.intel_command(op, p):
+            return
+        if self.mtk is not None and self.mtk_command(op, p):
+            return
+        if self.qca is not None and self.qca_command(op, p):
+            return
         if op == 0x0C03:
             log("HCI_Reset")
             self.inquiry = None
@@ -1005,6 +1055,164 @@ class Controller:
         else:
             log(f"unknown command {op:04x}")
             self.complete(op, b"\x01")
+
+    # Qualcomm ---------------------------------------------------------------
+
+    def qca_control_in(self, req):
+        st = self.qca
+        if req == 0x09:
+            patch = 0x3E8 if st["done"] >= 1 else 0x100
+            log(f"Qualcomm: version asked (patch {patch:#x})")
+            return struct.pack("<IIIBBH4x", 0x302, patch, 0x00000302, 0, 0, 0)
+        if req == 0x05:
+            return bytes([(0x80 if st["done"] >= 1 else 0) | (0x40 if st["done"] >= 2 else 0)])
+        return None
+
+    def qca_header(self, data):
+        st = self.qca
+        if st["done"] >= 2:
+            log("Qualcomm: a third file: WRONG")
+            return
+        name, want, hdr = st["files"][st["done"]]
+        st["file"], st["got"] = name, bytes(data)
+        log(f"Qualcomm: {name}: header of {len(data)} bytes ({'right' if bytes(data) == want[:hdr] else 'WRONG'})")
+
+    def qca_body(self, data):
+        st = self.qca
+        name, want, _ = st["files"][st["done"]]
+        st["got"] += data
+        st["pieces"] += 1
+        if len(data) > 4096:
+            log(f"Qualcomm: piece of {len(data)} bytes: WRONG")
+        if len(st["got"]) >= len(want):
+            log(f"Qualcomm: {name}: {len(st['got'])} bytes in {st['pieces']} pieces ({'right' if st['got'] == want else 'WRONG'})")
+            st["done"] += 1
+            st["file"], st["got"], st["pieces"] = None, b"", 0
+
+    def qca_command(self, op, p):
+        if self.qca["done"] < 2:
+            log(f"Qualcomm: command {op:#06x} before the patch and the settings: WRONG")
+            self.complete(op, b"\x01")
+        elif op == 0x0C03 and not self.qca["reset"]:
+            self.qca["reset"] = True
+            log("Qualcomm: HCI_Reset after the patch and the settings")
+            return False
+        elif op == 0x1001:
+            self.complete(op, struct.pack("<BBHBHH", 0, 0x08, 0x0302, 0x08, 0x001D, 0x0302))
+        else:
+            return False
+        return True
+
+    # MediaTek -------------------------------------------------------------------
+
+    def mtk_control_in(self, req, value, index):
+        st = self.mtk
+        if req == 0x63:
+            reg = value << 16 | index
+            return struct.pack("<I", {0x70010200: 0x7922, 0x80021004: 0, 0x70010020: 0}.get(reg, 0))
+        if req == 0x01 and value == 48:
+            return st["events"].pop(0) if st["events"] else b""
+        return None
+
+    def mtk_wmt_event(self, op, flag):
+        self.mtk["events"].append(bytes([0xE4, 5, 2, op, 1, 0, flag]))
+
+    def mtk_command(self, op, p):
+        st = self.mtk
+        if op == 0xFC6F:
+            if len(p) < 5 or p[0] != 1 or struct.unpack_from("<H", p, 2)[0] != len(p) - 4:
+                log(f"MediaTek: WMT command WRONG: {p[:8].hex()}")
+                return True
+            wop, flag, data = p[1], p[4], bytes(p[5:])
+            if wop == 0x01 and flag == 0:
+                want = st["sections"][st["next"]] if st["next"] < len(st["sections"]) else None
+                if want is None or data != b"\x00" + want[0]:
+                    log(f"MediaTek: section {st['next']} start WRONG")
+                st["data"] = b""
+                st["pieces"] = 0
+                self.mtk_wmt_event(1, 0)
+            elif wop == 0x01:
+                st["data"] += data
+                st["pieces"] += 1
+                if len(data) > 250 or (flag == 1) != (st["pieces"] == 1):
+                    log(f"MediaTek: piece {st['pieces']} flag {flag} WRONG")
+                if flag == 3:
+                    i = st["next"]
+                    want = st["sections"][i][1] if i < len(st["sections"]) else b""
+                    log(f"MediaTek: section {i}: {len(st['data'])} bytes in {st['pieces']} pieces ({'right' if st['data'] == want else 'WRONG'})")
+                    st["next"] += 1
+                    if st["next"] == len(st["sections"]):
+                        log(f"MediaTek: firmware accepted: {len(st['fw'])} bytes")
+                self.mtk_wmt_event(1, 0)
+            elif wop == 0x06:
+                ok = st["next"] == len(st["sections"])
+                log(f"MediaTek: Bluetooth on ({'after the firmware' if ok else 'WRONG: no firmware'})")
+                st["on"] = True
+                self.mtk_wmt_event(6, 0)
+            else:
+                log(f"MediaTek: WMT operation {wop:#x}")
+                self.mtk_wmt_event(wop, 0)
+        elif not st["on"]:
+            log(f"MediaTek: command {op:#06x} before the firmware: WRONG")
+            self.complete(op, b"\x01")
+        elif op == 0x1001:
+            self.complete(op, struct.pack("<BBHBHH", 0, 0x0C, 0x0001, 0x0C, 0x0046, 0x0001))
+        else:
+            return False
+        return True
+
+    # Intel ---------------------------------------------------------------------
+
+    def intel_version(self):
+        st = self.intel
+        tlv = b""
+        for t, v in ((0x10, struct.pack("<I", 0x410)), (0x11, struct.pack("<I", 0x410)), (0x12, struct.pack("<I", 0x00173700)),
+                     (0x1C, bytes([1 if st["boot"] else 3])), (0x2F, b"\x00"), (0x2D, bytes(st["running"]))):
+            tlv += bytes([t, len(v)]) + v
+        return b"\x00" + tlv
+
+    def intel_command(self, op, p):
+        st = self.intel
+        if op == 0xFC05:
+            log(f"Intel: version asked ({'bootloader' if st['boot'] else 'operational'})")
+            ev = bytes([0x0E, 0]) + bytes([1]) + struct.pack("<H", op) + self.intel_version()
+            ev = ev[:1] + bytes([len(ev) - 2]) + ev[2:]
+            (self.redir.bulk_event if st["boot"] else self.redir.event)(ev)
+        elif op == 0xFC09 and st["boot"]:
+            st["sends"].append((p[0], bytes(p[1:])))
+            self.redir.bulk_event(bytes([0x0E, 4, 1]) + struct.pack("<H", op) + b"\x00")
+            got = {k: b"".join(d for kk, d in st["sends"] if kk == k) for k in (0, 1, 2, 3)}
+            fw = st["fw"]
+            if len(got[1]) >= len(fw) - 964:
+                want = {0: fw[0:128], 3: fw[128:384], 2: fw[388:644], 1: fw[964:]}
+                if got == want and all(len(d) <= 252 for _, d in st["sends"]):
+                    log(f"Intel: firmware accepted: {len(fw)} bytes in {len(st['sends'])} secure sends")
+                    result = 0
+                else:
+                    log("Intel: firmware WRONG: " + ", ".join(f"type {k} {len(got[k])}/{len(want[k])}" for k in want))
+                    result = 1
+                self.redir.bulk_event(bytes([0xFF, 5, 0x06, result, 0x09, 0xFC, 0]))
+        elif op == 0xFC01:
+            addr = struct.unpack_from("<I", p, 4)[0]
+            log(f"Intel: reset, boot address {addr:#x} ({'right' if addr == st['boot_addr'] else 'WRONG'})")
+            self.complete(op)
+            if st["boot"] and addr == st["boot_addr"]:
+                st["boot"] = False
+                st["running"] = st["file_ver"]
+                self.later(0.2, lambda: (log("Intel: firmware running"), self.event(0xFF, bytes([0x02, 0, 1, 0, 0, 0, 0]))))
+        elif op == 0xFC8B:
+            st["ddc"] += 1
+            if st["ddc"] == 1:
+                log("Intel: DDC settings written")
+            self.complete(op)
+        elif op == 0x1001:
+            self.complete(op, struct.pack("<BBHBHH", 0, 0x0C, 0x0001, 0x0C, 0x0002, 0x0001))
+        elif st["boot"]:
+            log(f"Intel: command {op:#06x} in the bootloader: WRONG")
+            self.complete(op, b"\x01")
+        else:
+            return False
+        return True
 
     def rtl_download(self, op, p):
         index = p[0]
@@ -1381,7 +1589,23 @@ def main():
     ap.add_argument("--socket", required=True)
     ap.add_argument("--firmware", required=True, help="the folder with rtl8852bu_fw.bin and rtl8852bu_config.bin")
     ap.add_argument("--text", default="write sys:/home/bt.txt ciao dal bluetooth")
+    ap.add_argument("--intel", help="an Intel ibt-0041-0041.sfi: be an AX210 in its bootloader")
+    ap.add_argument("--mediatek", help="a BT_RAM_CODE_MT7922_1_1_hdr.bin: be an MT7922 without firmware")
+    ap.add_argument("--qca", help="the qca firmware folder: be a QCA6174 (ROME 3.2) without its patch")
     a = ap.parse_args()
+    if a.intel:
+        global VID, PID, DEVICE_DESC
+        VID, PID = 0x8087, 0x0032
+        DEVICE_DESC = struct.pack("<BBHBBBBHHHBBBB", 18, 1, 0x0200, 0xE0, 0x01, 0x01, 64, VID, PID, 0x0000, 1, 2, 3, 1)
+        STRINGS[1] = "Intel Corp."
+    if a.mediatek:
+        VID, PID = 0x0489, 0xE0D8
+        DEVICE_DESC = struct.pack("<BBHBBBBHHHBBBB", 18, 1, 0x0200, 0xE0, 0x01, 0x01, 64, VID, PID, 0x0100, 1, 2, 3, 1)
+        STRINGS[1] = "MediaTek Inc."
+    if a.qca:
+        VID, PID = 0x0CF3, 0xE300
+        DEVICE_DESC = struct.pack("<BBHBBBBHHHBBBB", 18, 1, 0x0200, 0xE0, 0x01, 0x01, 64, VID, PID, 0x0001, 1, 2, 3, 1)
+        STRINGS[1] = "Qualcomm Atheros"
     fw = open(os.path.join(a.firmware, "rtl8852bu_fw.bin"), "rb").read()
     config = open(os.path.join(a.firmware, "rtl8852bu_config.bin"), "rb").read()
     expected = rtl_patch(fw, 1) + config
@@ -1394,6 +1618,33 @@ def main():
     log(f"waiting for QEMU on {a.socket}")
     conn, _ = srv.accept()
     ctrl = Controller(fw, config, a.text)
+    if a.intel:
+        ifw = open(a.intel, "rb").read()
+        ctrl.intel = {"fw": ifw, "boot": True, "sends": [], "ddc": 0, "running": (0, 0, 0)}
+        # Write Boot Params in the command buffer: the boot address and version.
+        q = 964
+        while q + 3 <= len(ifw):
+            op, n = struct.unpack_from("<HB", ifw, q)
+            if op == 0xFC0E:
+                ctrl.intel["boot_addr"] = struct.unpack_from("<I", ifw, q + 3)[0]
+                ctrl.intel["file_ver"] = tuple(ifw[q + 7:q + 10])
+                break
+            q += 3 + n
+        log(f"Intel AX210 in its bootloader, firmware {len(ifw)} bytes, boot address {ctrl.intel['boot_addr']:#x}")
+    if a.mediatek:
+        mfw = open(a.mediatek, "rb").read()
+        secs = []
+        for i in range(struct.unpack_from("<I", mfw, 44)[0]):
+            m = 96 + 64 * i
+            off, size = struct.unpack_from("<I", mfw, m + 4)[0], struct.unpack_from("<I", mfw, m + 16)[0]
+            if size:
+                secs.append((mfw[m + 12:m + 64], mfw[off:off + size]))
+        ctrl.mtk = {"fw": mfw, "sections": secs, "next": 0, "events": [], "on": False, "data": b"", "pieces": 0}
+        log(f"MediaTek MT7922 without firmware, file {len(mfw)} bytes, {len(secs)} sections to load")
+    if a.qca:
+        files = [(n, open(os.path.join(a.qca, n), "rb").read(), h) for n, h in (("rampatch_usb_00000302.bin", 28), ("nvm_usb_00000302.bin", 4))]
+        ctrl.qca = {"files": files, "done": 0, "file": None, "got": b"", "pieces": 0, "reset": False}
+        log(f"Qualcomm QCA6174 ROME 3.2 without its patch: {len(files[0][1])} + {len(files[1][1])} bytes to load")
     try:
         Redir(conn, ctrl).run()
     except (EOFError, ConnectionResetError, BrokenPipeError):

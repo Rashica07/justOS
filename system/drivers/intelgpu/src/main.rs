@@ -13,7 +13,9 @@
 //!   execlists, then checks the engine wrote what the commands said;
 //! * offers the render engine to programs through the kernel's i915
 //!   interface, so that Mesa's iris (OpenGL) and anv (Vulkan) run on it
-//!   (see `run`).
+//!   (see `run`);
+//! * shows one screen on several monitors when the firmware lit more than
+//!   one (see `heads`).
 //!
 //! Every step writes `intelgpu stage N` in the journal, so a run on a real
 //! computer (`log save` writes the journal to a USB stick) says how far it
@@ -25,6 +27,7 @@
 
 extern crate alloc;
 
+mod heads;
 mod run;
 
 use alloc::boxed::Box;
@@ -62,19 +65,19 @@ unsafe extern "C" fn set_mode(ctx: *mut c_void, mode: DisplayMode, out: *mut Fra
     }
     // SAFETY: as above.
     unsafe { *out = *fb };
+    heads::back_to_firmware();
     OK
 }
 
-/// Registers the firmware's framebuffer if it is on this card.
-fn take_screen(dev: &DeviceInfo, name: &str) -> bool {
-    let Some(fb) = justdrv::boot_framebuffer() else {
-        return false;
-    };
+/// Registers the firmware's framebuffer if it is on this card; returns the
+/// display's number.
+fn take_screen(dev: &DeviceInfo, name: &str) -> Option<u32> {
+    let fb = justdrv::boot_framebuffer()?;
     let size = fb.pitch as u64 * fb.height as u64;
     let holds = dev.resources.iter().any(|r| r.kind == RES_MEMORY && fb.phys >= r.base && fb.phys + size <= r.base + r.size);
     if !holds {
         justdrv::info!("intelgpu: the screen is on another card (framebuffer at {:#x})", fb.phys);
-        return false;
+        return None;
     }
     let fb: &'static Framebuffer = Box::leak(Box::new(fb));
     let desc: &'static DisplayDesc = Box::leak(Box::new(DisplayDesc {
@@ -84,7 +87,8 @@ fn take_screen(dev: &DeviceInfo, name: &str) -> bool {
         flush: None,
         name: justdrv::model_name(name),
     }));
-    justdrv::display_register(dev.id, desc) >= 0
+    let n = justdrv::display_register(dev.id, desc);
+    (n >= 0).then_some(n as u32)
 }
 
 // ----------------------------------------------------------------------------
@@ -103,11 +107,31 @@ struct Gpu {
     aperture: u64,
     aperture_size: u64,
     fb_phys: Option<u64>,
+    /// The kernel's number for the firmware's screen, when it is ours.
+    display: Option<u32>,
+}
+
+/// Intel graphics this driver does not start (Arc cards, Haswell and older,
+/// Atom): the screen under the right name.
+fn probe_other(dev: &DeviceInfo) -> Status {
+    let name = format!("Intel {}", intel_gt::other_name(dev.device));
+    let shown = take_screen(dev, &name).is_some();
+    justdrv::info!(
+        "intelgpu stage 1: {:04x}:{:04x}, {name}: screen {}; not started (only Skylake to Raptor Lake for now)",
+        dev.vendor,
+        dev.device,
+        if shown { "kept" } else { "not on this card" }
+    );
+    if shown {
+        OK
+    } else {
+        E_NODEV
+    }
 }
 
 fn probe(dev: &DeviceInfo) -> Status {
     let Some(plat) = intel_gt::platform(dev.device) else {
-        return E_NODEV;
+        return probe_other(dev);
     };
     let bar0 = dev.resources[0];
     if bar0.kind != RES_MEMORY || bar0.base == 0 || bar0.size < (4 << 20) {
@@ -140,7 +164,8 @@ fn probe(dev: &DeviceInfo) -> Status {
         bar0_size: bar0.size,
         aperture: if aperture.kind == RES_MEMORY { aperture.base } else { 0 },
         aperture_size: if aperture.kind == RES_MEMORY { aperture.size } else { 0 },
-        fb_phys: if screen { justdrv::boot_framebuffer().map(|f| f.phys) } else { None },
+        fb_phys: if screen.is_some() { justdrv::boot_framebuffer().map(|f| f.phys) } else { None },
+        display: screen,
     }));
     justdrv::spawn("intelgpu", worker, gpu as *mut Gpu as *mut c_void);
     OK
@@ -220,6 +245,7 @@ impl Gpu {
 
         // Stage 4: what the display engine shows.
         let mut shown: alloc::vec::Vec<(u64, u64)> = alloc::vec::Vec::new();
+        let mut lit: alloc::vec::Vec<intel_gt::LitPipe> = alloc::vec::Vec::new();
         for pipe in 0..4usize {
             let o = pipe * reg::PIPE_STRIDE;
             let conf = mmio.read32(reg::TRANSCONF + o);
@@ -231,6 +257,9 @@ impl Gpu {
             let surf = mmio.read32(reg::PLANE_SURF + o) & !0xFFF;
             let stride = mmio.read32(reg::PLANE_STRIDE + o) & 0x7FF;
             let page = intel_gt::pte_page(hw.pte((surf >> 12) as u64));
+            if ctl & reg::PLANE_ENABLE != 0 && src != 0 {
+                lit.push(intel_gt::LitPipe { pipe, width: (src >> 16) + 1, height: (src & 0xFFFF) + 1 });
+            }
             if ctl & (1 << 31) != 0 {
                 shown.push((surf as u64, surf as u64 + (stride as u64 * 64).max(4096) * ((src & 0xFFFF) as u64 + 1)));
             }
@@ -245,6 +274,19 @@ impl Gpu {
                 self.aperture + surf as u64,
                 if self.fb_phys == Some(self.aperture + surf as u64) { " (the screen)" } else { "" }
             );
+        }
+
+        // More than one monitor lit: one screen across them, in a window
+        // below the GTT addresses the render engine's work uses.
+        if let (true, Some(display)) = (lit.len() > 1, self.display) {
+            let top = hw.entries * 4096;
+            let below = top.saturating_sub(OWN_GGTT + run::GGTT_SLOTS + heads::WINDOW) & !(intel_gt::PLANE_SURF_ALIGN - 1);
+            let clash = shown.iter().any(|&(a, b)| b > below && a < below + heads::WINDOW);
+            if below < (256 << 20) || clash {
+                justdrv::info!("intelgpu stage 4: {} pipes lit, but no room in the GTT for one screen across them", lit.len());
+            } else {
+                heads::offer(display, mmio, hw.gtt, hw.entries, lit, below);
+            }
         }
 
         // Stage 5 on: make the render engine work.
@@ -420,7 +462,7 @@ impl Hw {
         cmds.extend_from_slice(&intel_gt::store_dword(hwsp.ggtt + 0x100, MAGIC));
         cmds.extend_from_slice(&intel_gt::store_register((reg::RCS_BASE + reg::RING_TIMESTAMP) as u32, hwsp.ggtt + 0x104));
         cmds.extend_from_slice(&intel_gt::store_dword(hwsp.ggtt + 0x108, MAGIC + 1));
-        while cmds.len() % 2 != 0 {
+        while !cmds.len().is_multiple_of(2) {
             cmds.push(intel_gt::MI_NOOP);
         }
         for (i, &c) in cmds.iter().enumerate() {
@@ -470,7 +512,7 @@ impl Hw {
         cmds.extend_from_slice(&intel_gt::store_dword(hwsp.ggtt + 0x10C, MAGIC + 2));
         cmds.extend_from_slice(&intel_gt::batch_start(BATCH));
         cmds.extend_from_slice(&intel_gt::store_dword(hwsp.ggtt + 0x110, MAGIC + 4));
-        while cmds.len() % 2 != 0 {
+        while !cmds.len().is_multiple_of(2) {
             cmds.push(intel_gt::MI_NOOP);
         }
         for (i, &c) in cmds.iter().enumerate().skip(at) {

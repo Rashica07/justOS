@@ -1,6 +1,6 @@
 [package]
 name = "rtw88"
-description = "justOS driver: Realtek 802.11ac PCIe Wi-Fi cards (RTL8821CE)"
+description = "justOS driver: Realtek 802.11ac/n PCIe Wi-Fi cards and USB dongles (RTL8821C, RTL8822B, RTL8822C, RTL8723D)"
 version = "0.1.0"
 edition.workspace = true
 publish.workspace = true

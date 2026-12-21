@@ -1,0 +1,80 @@
+Firmware for AMD Radeon RX 6000 graphics (RDNA2: Navi 21 sienna_cichlid,
+Navi 22 navy_flounder, Navi 23 dimgrey_cavefish, Navi 24 beige_goby),
+loaded by the amdgpu driver (system/drivers/amdgpu).
+
+Source: linux-firmware, https://gitlab.com/kernel-firmware/linux-firmware
+Branch: main, fetched 2026-12-20. Files not modified.
+Licence: LICENSE.amdgpu
+
+File: amdgpu/beige_goby_ce.bin
+  sha256 13aecf0a22dbc3071ade01355b27a4f90a0f46fc699064ab63e08392e65bbeab
+File: amdgpu/beige_goby_me.bin
+  sha256 a133027a81b728409ffcd38ca1d37b87c40f24d1d336697ff80b04ff36b6287c
+File: amdgpu/beige_goby_mec.bin
+  sha256 387f8d2926c8b81cc87a6a200879ba334a373aa04f757d233c2af8b4a3b005fa
+File: amdgpu/beige_goby_mec2.bin
+  sha256 387f8d2926c8b81cc87a6a200879ba334a373aa04f757d233c2af8b4a3b005fa
+File: amdgpu/beige_goby_pfp.bin
+  sha256 3b655d0dea35ccbd1352414e64bc933f7ff4f84eda40b382681863fa35c20a85
+File: amdgpu/beige_goby_rlc.bin
+  sha256 9208c221ef15175cd52c66c0473f603544e5cff2c2d00914dadd6913ef5f2c03
+File: amdgpu/beige_goby_sdma.bin
+  sha256 61c4352b22f28f493ced87d1725fc2c3f985fb3889ae8da13da91bc507683f60
+File: amdgpu/beige_goby_smc.bin
+  sha256 f3489486b8cbd2e4cb5298cd5fbc8a90f1d885e07f8bd356addafad0be5303d5
+File: amdgpu/beige_goby_sos.bin
+  sha256 cdee142c0f33d9a3f956edf04019a11a4dd3a1c48eea6da91913fafa045857f0
+File: amdgpu/dimgrey_cavefish_ce.bin
+  sha256 5ca83eb729c449d14a474c1bd5d29cdd3ba331f678a2013c4abf3b56a7b2bccb
+File: amdgpu/dimgrey_cavefish_me.bin
+  sha256 2a7987abc4e5b358588e3db667096fd8021a0b6e75d79a4b953695561e6361b3
+File: amdgpu/dimgrey_cavefish_mec.bin
+  sha256 68bda4aa94d7408943080952c881560f853bdb13192857d7363e2d85d135e84c
+File: amdgpu/dimgrey_cavefish_mec2.bin
+  sha256 68bda4aa94d7408943080952c881560f853bdb13192857d7363e2d85d135e84c
+File: amdgpu/dimgrey_cavefish_pfp.bin
+  sha256 94a9a434c100209aa0b9d4ff5b023e91943d14a3d73e652b7ae0309d8a6ea8b9
+File: amdgpu/dimgrey_cavefish_rlc.bin
+  sha256 4ad937c4c2e165acf9ab47dec33a801bc75901b85615921eb23835594ba4eeca
+File: amdgpu/dimgrey_cavefish_sdma.bin
+  sha256 7f645b4aaed29dab5db54f5dd6ced67e16bffa0e877769f88b4040a8dbe93f9c
+File: amdgpu/dimgrey_cavefish_smc.bin
+  sha256 cc822ff5d95b8f8fbc0856138c08e462027dcd90c0ac6cf33d5ce34888731d00
+File: amdgpu/dimgrey_cavefish_sos.bin
+  sha256 ec4ac3c065b814ad164eb6d19f2009c225baed0eb52a7bcbaae324c4b0be11b2
+File: amdgpu/navy_flounder_ce.bin
+  sha256 6d62d58b9996135852e33610108906ba3c4f69026f20cfa4f455f0d50af23fca
+File: amdgpu/navy_flounder_me.bin
+  sha256 73c895203323ae1630b2b59688c6df2829499fd18543c3d2f3bfd94c861d4dd3
+File: amdgpu/navy_flounder_mec.bin
+  sha256 f615b304e42a1ffe30a3f78a4c4dbb1cc28ceaeaa2ca11b1ab3c425a9b03d9e6
+File: amdgpu/navy_flounder_mec2.bin
+  sha256 f615b304e42a1ffe30a3f78a4c4dbb1cc28ceaeaa2ca11b1ab3c425a9b03d9e6
+File: amdgpu/navy_flounder_pfp.bin
+  sha256 549cb69a1e270bdb0355271f47b4e3f466fca6c64dd300ba3d4ae4dbb9036108
+File: amdgpu/navy_flounder_rlc.bin
+  sha256 5a016db2f7c7a00b2e6d09d824dd6d2422d8df74a40a5fe0ee523804008e5284
+File: amdgpu/navy_flounder_sdma.bin
+  sha256 232a6016e81e62559411de2fcd8532587da3474dd7b480fd8fc09e0db93f6b5d
+File: amdgpu/navy_flounder_smc.bin
+  sha256 8c9642ce854447f6ec453b1679e34b6c961cd481eaf01f9295d25710b88bdc78
+File: amdgpu/navy_flounder_sos.bin
+  sha256 bdb7342c92b218dc56ffcfb8cbc06d6f3e1e8eedfe7f4ae27393c42247f34751
+File: amdgpu/sienna_cichlid_ce.bin
+  sha256 156769265ed26c8cb14902a13e14871732245daeffb793bdf394c1bd3de76f00
+File: amdgpu/sienna_cichlid_me.bin
+  sha256 fbdf0e27e1c232e5b0a69f52efd5692a1803ec2a0d77201ea678dc8bc6407116
+File: amdgpu/sienna_cichlid_mec.bin
+  sha256 ce7442ce45828e5726bb7b05d1fba7f228dd184f5c0a9daf6647a025540d7d39
+File: amdgpu/sienna_cichlid_mec2.bin
+  sha256 ce7442ce45828e5726bb7b05d1fba7f228dd184f5c0a9daf6647a025540d7d39
+File: amdgpu/sienna_cichlid_pfp.bin
+  sha256 fa904ab1609ab090d90edc0d11132fc9821a05800466b04a193c62d5a5c2d5ae
+File: amdgpu/sienna_cichlid_rlc.bin
+  sha256 19d19bce396b6dc725acb87cdf419e6151a1b2961ff43d6e026e17ecf20c83d0
+File: amdgpu/sienna_cichlid_sdma.bin
+  sha256 1aad9d95e1205d4a0c8da01670aa9fc6f77010ac04a321d8c644f581ada6c7ce
+File: amdgpu/sienna_cichlid_smc.bin
+  sha256 0eb99764288f764fd853d6973693ffa52419cc7ba62074aee85df4a3e8d0286d
+File: amdgpu/sienna_cichlid_sos.bin
+  sha256 67706b9e1545bf68850bf9cea97660af5972574ecb0ca30041174efbb59fac37

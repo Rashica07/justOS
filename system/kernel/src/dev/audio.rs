@@ -110,10 +110,18 @@ pub fn register(device: u32, desc: *const AudioDesc) -> Status {
     }
     let len = d.name.iter().position(|&b| b == 0).unwrap_or(d.name.len());
     let name = String::from(core::str::from_utf8(&d.name[..len]).unwrap_or("sound output"));
+    // Plugged in over USB (a headset, a USB sound card): it plays from now
+    // on, as Bluetooth headphones do.
+    let usb = super::info(device).is_some_and(|i| i.bus == justdk::BUS_USB);
     let mut outs = OUTPUTS.lock();
     let n = outs.len();
     crate::info!("audio", "audio{n}: {name}, {} Hz, {} channels", d.rate, d.channels);
     outs.push(Some(Output { device, name, rate: d.rate, channels: d.channels, via: Via::Driver { desc, queued: None } }));
+    drop(outs);
+    if usb {
+        CHOSEN.store(n, Ordering::Release);
+        WORK.notify_all();
+    }
     n as Status
 }
 

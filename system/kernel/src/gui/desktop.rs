@@ -3307,6 +3307,9 @@ impl View for Desktop {
     }
 
     fn animating(&self) -> bool {
+        if self.sh.locked {
+            return self.shell_animating();
+        }
         !self.fx.is_empty()
             || self.popup.as_ref().is_some_and(|p| !p.settled)
             || self.bounce.is_some()
@@ -3398,7 +3401,7 @@ impl Desktop {
     }
 
     fn handle(&mut self, l: &mut Looper, ev: Event) -> bool {
-        if matches!(ev, Event::Press { .. } | Event::Key(_) | Event::Shortcut(_) | Event::Move { .. } | Event::Wheel { .. }) {
+        if matches!(ev, Event::Press { .. } | Event::Key(_) | Event::Shortcut(_) | Event::Move { .. } | Event::Wheel { .. } | Event::HWheel { .. }) {
             self.last_input = time::uptime_ms();
         }
         if matches!(ev, Event::Tick) && !self.sh.locked {
@@ -3490,6 +3493,18 @@ impl Desktop {
                 let space = self.space;
                 if let Some(win) = self.windows.iter_mut().rev().find(|w| w.shown(space) && w.rect.contains(x, y)) {
                     if win.body().contains(x, y) && win.app.scroll(lines) {
+                        l.damage(win.bounds());
+                    }
+                }
+            }
+            Event::HWheel { cols } => {
+                let (x, y) = self.mouse;
+                if self.overview.is_some() {
+                    return false;
+                }
+                let space = self.space;
+                if let Some(win) = self.windows.iter_mut().rev().find(|w| w.shown(space) && w.rect.contains(x, y)) {
+                    if win.body().contains(x, y) && win.app.hscroll(cols) {
                         l.damage(win.bounds());
                     }
                 }

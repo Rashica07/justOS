@@ -27,7 +27,7 @@ use core::sync::atomic::{AtomicU32, Ordering};
 
 use super::drm::{Bo, Fence};
 use super::fd::{self, Desc, Kind};
-use super::{err, user_bytes};
+use super::{err, user_bytes, user_bytes_mut};
 use crate::sync::{IrqLock, Mutex};
 use crate::task::WaitQueue;
 
@@ -458,7 +458,7 @@ fn copy_out(ptr: u64, data: &[u8]) -> Result<(), i64> {
     if data.is_empty() {
         return Ok(());
     }
-    user_bytes(ptr, data.len() as u64)?.copy_from_slice(data);
+    user_bytes_mut(ptr, data.len() as u64)?.copy_from_slice(data);
     Ok(())
 }
 
@@ -529,7 +529,7 @@ pub fn ioctl(f: &I915, req: u64, arg: u64) -> i64 {
         crate::debug!("i915", "{}: ioctl 0x{nr:02x} (size {size}) failed: {r}", crate::user::current_name());
     }
     if r >= 0 && dir & 2 != 0 && size > 0 {
-        match user_bytes(arg, size as u64) {
+        match user_bytes_mut(arg, size as u64) {
             Ok(b) => b.copy_from_slice(&a.buf[..size]),
             Err(e) => return e,
         }

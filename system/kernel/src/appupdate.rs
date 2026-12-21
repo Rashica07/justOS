@@ -336,7 +336,13 @@ fn check_index(src: &Source, github: bool) -> (Vec<Update>, Option<SystemOffer>,
 /// the app updates it has wait for the daily check).
 pub fn system_offer() -> Result<Option<SystemOffer>, String> {
     let src = Source::system();
-    read_index(&src, load_settings(&src).serial).map(|i| i.system)
+    let mut s = load_settings(&src);
+    let index = read_index(&src, s.serial)?;
+    if index.serial > s.serial {
+        s.serial = index.serial;
+        save_settings(&src, &s);
+    }
+    Ok(index.system)
 }
 
 /// Downloads an offered system image, checked against the signed index.

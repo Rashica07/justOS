@@ -11,7 +11,9 @@
 
 use crate::pci::Rings;
 use crate::{bit, Chip, Fail};
-use rtw8852b_fw::quota::{Dle, DLFW, DLFW_C, DLFW_C_EXT_WDE_WCPU, DLFW_EXT_WDE_WCPU, HFC_PREC};
+use rtw8852b_fw::quota::{
+    Dle, DLFW, DLFW_A, DLFW_A_EXT_WDE_WCPU, DLFW_C, DLFW_C_EXT_WDE_WCPU, DLFW_EXT_WDE_WCPU, HFC_PREC,
+};
 use rtw8852b_fw::{self as fw, desc};
 
 // Registers (reg.h).
@@ -173,7 +175,9 @@ impl Chip {
         let crprt = if self.c { bit(14) } else { 0 };
         self.w32(DMAC_FUNC_EN, MAC_FUNC_EN | DMAC_FUNC_EN_BIT | DISPATCHER_EN | PKT_BUF_EN | crprt);
         self.w32(DMAC_CLK_EN, DISPATCHER_EN);
-        if self.c {
+        if self.a {
+            self.dle_init(&DLFW_A, Some(DLFW_A_EXT_WDE_WCPU))?;
+        } else if self.c {
             self.dle_init(&DLFW_C, Some(DLFW_C_EXT_WDE_WCPU))?;
         } else {
             self.dle_init(&DLFW, Some(DLFW_EXT_WDE_WCPU))?;
@@ -195,7 +199,7 @@ impl Chip {
         self.clr32(PLATFORM_ENABLE, WCPU_EN);
         self.clr32(WCPU_FW_CTRL, FWDL_EN | (H2C_PATH_RDY | FWDL_PATH_RDY) as u32);
         self.clr32(SYS_CLK_CTRL, CPU_CLK_EN);
-        if self.c {
+        if self.c || self.a {
             // rtw89_disable_fw_watchdog: the watchdog off, its status
             // cleared, through the indirect window.
             self.w32(FILTER_MODEL_ADDR, WDT_CTRL);
@@ -225,7 +229,7 @@ impl Chip {
         let v = self.r32(WCPU_FW_CTRL) & !(FWDL_EN | (H2C_PATH_RDY | FWDL_PATH_RDY) as u32 | FWDL_STS);
         self.w32(WCPU_FW_CTRL, v | FWDL_EN);
         // The 8852B's instruction and data memories (SEC_IDMEM_SIZE_CONFIG).
-        if !self.c {
+        if !self.c && !self.a {
             self.mask32(SEC_CTRL, 0x3 << 16, 0x2);
         }
         let b = self.r.read16(BOOT_REASON) & !0x7;

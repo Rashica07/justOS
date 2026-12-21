@@ -18,6 +18,7 @@ impl<D: BlockDevice> Fs<D> {
     /// superblock as open and waits until it is on the disk, so that no
     /// block of the change can be there without it.
     pub(crate) fn mark_open(&mut self) -> Result<()> {
+        self.flush_bitmap()?;
         if !self.clean {
             return Ok(());
         }
@@ -27,6 +28,18 @@ impl<D: BlockDevice> Fs<D> {
             self.clean = true;
         }
         done
+    }
+
+    /// Writes the rebuilt allocation bitmap back to the disk if it has not
+    /// been persisted yet.
+    pub(crate) fn flush_bitmap(&mut self) -> Result<()> {
+        if self.bitmap_dirty && !self.read_only() {
+            for i in 0..self.sb.bitmap_blocks as u64 {
+                self.write_bitmap_block(i)?;
+            }
+            self.bitmap_dirty = false;
+        }
+        Ok(())
     }
 
     /// Makes the bitmap, and the counters of free blocks and nodes, agree
@@ -73,6 +86,7 @@ impl<D: BlockDevice> Fs<D> {
         self.sb.free_blocks = (used.len() as u64 * 8).saturating_sub(ones);
         self.sb.free_nodes = free_nodes;
         self.bitmap = used;
+        self.bitmap_dirty = true;
         self.alloc_hint = data;
         self.node_hint = 2;
         Ok(())
@@ -177,5 +191,27 @@ mod tests {
         let mut fs = Fs::mount(disk, &NoClock).unwrap();
         assert_eq!(fs.check().unwrap(), 0);
         assert_eq!(fs.into_device().data, before);
+    }
+
+    #[test]
+    fn rebuilt_bitmap_is_persisted_on_sync() {
+        let fs = with_file();
+        let first = fs.sb.bitmap_start as u64;
+        let blocks = fs.sb.bitmap_blocks as u64;
+        let mut disk = fs.into_device();
+        for b in first..first + blocks {
+            disk.write_block(b, &[0u8; BLOCK_SIZE]).unwrap();
+        }
+        let mut fs = Fs::mount(disk, &NoClock).unwrap();
+        fs.sync().unwrap();
+        let disk = fs.into_device();
+        let mut fs = Fs::mount(disk, &NoClock).unwrap();
+        assert_eq!(state(&mut fs), CLEAN);
+        assert_eq!(fs.check().unwrap(), 0);
+        for i in 0..20 {
+            fs.write_file(&format!("new{i}"), &[9u8; 4096]).unwrap();
+        }
+        assert_eq!(fs.read_file("a").unwrap(), vec![7u8; 20_000]);
+        assert_eq!(fs.check().unwrap(), 0);
     }
 }

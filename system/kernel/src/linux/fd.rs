@@ -8,7 +8,7 @@
 //! flags, as on Linux. A memfd ([`super::shm`]) reads and writes like a
 //! file.
 
-use super::{err, errno, linux_path, show_path, user_bytes, with_state};
+use super::{err, errno, linux_path, show_path, user_bytes, user_bytes_mut, with_state};
 use crate::fs::{self, Path};
 use crate::net::EVENTS;
 use crate::sync::IrqLock;
@@ -86,6 +86,8 @@ pub enum Kind {
     DmaBuf(Arc<super::drm::Bo>),
     /// A GPU fence (sync_file): readable once the work is done.
     Fence(Arc<super::drm::Fence>),
+    /// /dev/videoN: a camera (V4L2).
+    Video(Arc<super::v4l2::Video>),
 }
 
 pub struct Desc {
@@ -269,7 +271,7 @@ pub fn sys_dup3(old: i32, new: i32, flags: u32) -> i64 {
 }
 
 pub fn sys_pipe2(ptr: u64, flags: u32) -> i64 {
-    let out = match user_bytes(ptr, 8) {
+    let out = match user_bytes_mut(ptr, 8) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -323,6 +325,9 @@ pub(super) fn proc_exe(text: &str) -> Option<Result<String, i64>> {
 fn virtual_dir(text: &str) -> Option<Vec<(String, bool)>> {
     let entries = |names: &[&str], dir: bool| names.iter().map(|n| (String::from(*n), dir)).collect::<Vec<_>>();
     if let Some(v) = super::drm::dir(text) {
+        return Some(v);
+    }
+    if let Some(v) = super::v4l2::sys_dir(text) {
         return Some(v);
     }
     let mut v = entries(&[".", ".."], true);
@@ -384,6 +389,11 @@ fn virtual_stat(text: &str, follow: bool) -> Option<Result<StatInfo, i64>> {
     if let Some(link) = super::drm::link(text) {
         let mode = if follow { 0o040555 } else { 0o120777 };
         return Some(Ok(StatInfo { mode, size: link.len() as u64, time: now, ino: 5, rdev: 0 }));
+    }
+    if let Some(n) = super::v4l2::device(text) {
+        // Without opening it (an open starts the camera).
+        let rdev = super::v4l2::rdev(n);
+        return Some(Ok(StatInfo { mode: 0o020660, size: 0, time: now, ino: 2 + rdev, rdev }));
     }
     if super::ashmem::device(text) {
         // The same numbers as an open region's (libcutils compares them).
@@ -516,6 +526,7 @@ fn virtual_file(text: &str) -> Option<Kind> {
         _ if super::ashmem::device(text) => Some(Kind::Ashmem(super::ashmem::open())),
         justdk::wlbridge::DEVICE => super::wayland::open_device().map(Kind::Wayland),
         t if t.starts_with("/dev/dri/") || t.starts_with("/sys/dev/char/226:") => super::drm::file(t),
+        t if t.starts_with("/sys/class/video4linux/") => super::v4l2::sys_file(t).and_then(data),
         "/etc/resolv.conf" => {
             let dns = crate::net::dns_server().map(|ip| alloc::format!("{ip}")).unwrap_or_else(|| String::from("10.0.2.3"));
             data(alloc::format!("nameserver {dns}\n"))
@@ -667,6 +678,12 @@ fn open_path(path: &Path, text: &str, flags: u32, mode: u32) -> i64 {
     }
     let cloexec = flags & O_CLOEXEC != 0;
     let keep = flags & (O_NONBLOCK | O_APPEND | 3);
+    if let Some(n) = super::v4l2::device(text) {
+        return match super::v4l2::open(n) {
+            Ok(v) => install(Desc::new(Kind::Video(v), keep), cloexec),
+            Err(e) => e,
+        };
+    }
     if let Some(kind) = virtual_file(text) {
         return install(Desc::new(kind, keep), cloexec);
     }
@@ -780,7 +797,7 @@ impl Waits {
             Kind::Unix(u) => u.waits(self),
             Kind::Epoll(e) if depth < 4 => e.waits(self, depth + 1),
             Kind::Epoll(_) | Kind::Socket(_) => self.events = true,
-            Kind::Console => self.tick = true,
+            Kind::Console | Kind::Video(_) => self.tick = true,
             _ => {}
         }
     }
@@ -918,6 +935,7 @@ pub fn read_desc(d: &Desc, buf: &mut [u8]) -> i64 {
         // No DRM events are sent; buffers and fences are not read.
         Kind::Drm(_) | Kind::I915(_) => -err::EAGAIN,
         Kind::DmaBuf(_) | Kind::Fence(_) => -err::EINVAL,
+        Kind::Video(v) => v.read(buf, d.nonblocking()),
         Kind::Ashmem(a) => a.read(buf),
         Kind::Timer(t) => t.read(d, buf),
         Kind::Signal(s) => s.read(d, buf),
@@ -1003,7 +1021,7 @@ pub fn write_desc(d: &Desc, data: &[u8]) -> i64 {
 
 pub fn sys_read(fd: i32, ptr: u64, len: u64) -> i64 {
     let Some(d) = get(fd) else { return -err::EBADF };
-    let buf = match user_bytes(ptr, len) {
+    let buf = match user_bytes_mut(ptr, len) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -1021,7 +1039,7 @@ pub fn sys_write(fd: i32, ptr: u64, len: u64) -> i64 {
 
 pub fn sys_pread(fd: i32, ptr: u64, len: u64, off: u64) -> i64 {
     let Some(d) = get(fd) else { return -err::EBADF };
-    let buf = match user_bytes(ptr, len) {
+    let buf = match user_bytes_mut(ptr, len) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -1217,11 +1235,12 @@ pub fn stat_of_desc(d: &Desc) -> Result<StatInfo, i64> {
         Kind::I915(_) => device(0o020666, super::i915::RDEV),
         Kind::DmaBuf(b) => Ok(StatInfo { mode: 0o100600, size: b.size(), time: crate::time::unix_now(), ino: Arc::as_ptr(b) as u64 >> 4, rdev: 0 }),
         Kind::Fence(_) => simple(0o100600),
+        Kind::Video(v) => device(0o020660, super::v4l2::rdev(v.index)),
     }
 }
 
 pub fn write_stat(ptr: u64, s: &StatInfo) -> i64 {
-    let buf = match user_bytes(ptr, 144) {
+    let buf = match user_bytes_mut(ptr, 144) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -1317,7 +1336,7 @@ pub fn sys_statx(dirfd: i32, path_ptr: u64, flags: u64, buf: u64) -> i64 {
         Ok(s) => s,
         Err(e) => return e,
     };
-    let out = match user_bytes(buf, 256) {
+    let out = match user_bytes_mut(buf, 256) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -1414,7 +1433,7 @@ pub fn sys_getdents64(fd: i32, ptr: u64, cap: u64) -> i64 {
         v.extend(list.into_iter().map(|(e, st)| (e.name, st.kind == justfs::Kind::Dir)));
         *names.lock() = Some(v);
     }
-    let buf = match user_bytes(ptr, cap) {
+    let buf = match user_bytes_mut(ptr, cap) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -1536,6 +1555,16 @@ pub fn sys_renameat(olddir: i32, old: u64, newdir: i32, new: u64) -> i64 {
         (Ok((a, _)), Ok((b, _))) => (a, b),
         (Err(e), _) | (_, Err(e)) => return e,
     };
+    // The same file under the same name, or a link to it: nothing to do
+    // (POSIX). Under another case of its name ("a.txt" → "A.txt", the
+    // volumes do not tell them apart): renamed in place, never removed
+    // first as a file it replaces.
+    let same = from.volume.eq_ignore_ascii_case(&to.volume)
+        && (from.inner.eq_ignore_ascii_case(&to.inner)
+            || matches!((fs::lstat(&from), fs::lstat(&to)), (Ok(a), Ok(b)) if a.node != 0 && a.node == b.node));
+    if same && (from.inner == to.inner || !from.inner.eq_ignore_ascii_case(&to.inner)) {
+        return if fs::lstat(&from).is_ok() { 0 } else { -err::ENOENT };
+    }
     // Mappings of either (or, for a folder, of the files in it) keep what
     // they map.
     super::mm::forget_file(&from);
@@ -1544,7 +1573,7 @@ pub fn sys_renameat(olddir: i32, old: u64, newdir: i32, new: u64) -> i64 {
     super::mm::file_gone(&to);
     // Open descriptions of it (or of the folder's files) follow it.
     let open = super::open_under(&from);
-    if fs::exists(&to) && !fs::is_dir(&to) {
+    if !same && fs::exists(&to) && !fs::is_dir(&to) {
         // The file replaced stays as it is for those that have it open.
         super::keep_open(&to);
         let _ = fs::remove(&to);
@@ -1621,6 +1650,7 @@ pub fn sys_readlinkat(dirfd: i32, path_ptr: u64, buf: u64, cap: u64) -> i64 {
                 Kind::I915(_) => String::from(super::i915::NODE),
                 Kind::DmaBuf(_) => String::from("/dmabuf:"),
                 Kind::Fence(_) => String::from("anon_inode:sync_file"),
+                Kind::Video(v) => alloc::format!("/dev/video{}", v.index),
                 _ => String::from("anon_inode:[justos]"),
             }) {
                 Some(s) => s,
@@ -1643,7 +1673,7 @@ pub fn sys_readlinkat(dirfd: i32, path_ptr: u64, buf: u64, cap: u64) -> i64 {
 
 /// readlink's answer: as much of the link as fits, without a NUL.
 fn copy_link(target: &str, buf: u64, cap: u64) -> i64 {
-    let out = match user_bytes(buf, cap) {
+    let out = match user_bytes_mut(buf, cap) {
         Ok(b) => b,
         Err(e) => return e,
     };
@@ -1709,7 +1739,7 @@ pub fn sys_fcntl(fd: i32, cmd: u64, arg: u64) -> i64 {
         // a lock is always free, and a test says so, F_UNLCK in l_type
         // (SQLite's WAL reads that before it uses its -shm file).
         F_SETLK | F_SETLKW | F_OFD_SETLK | F_OFD_SETLKW => 0,
-        F_GETLK | F_OFD_GETLK => match user_bytes(arg, 32) {
+        F_GETLK | F_OFD_GETLK => match user_bytes_mut(arg, 32) {
             Ok(b) => {
                 const F_UNLCK: u16 = 2;
                 b[0..2].copy_from_slice(&F_UNLCK.to_le_bytes());
@@ -1755,7 +1785,7 @@ pub fn sys_ioctl(fd: i32, req: u64, arg: u64) -> i64 {
                 Kind::Inotify(i) => i.pending() as u32,
                 _ => 0,
             };
-            match user_bytes(arg, 4) {
+            match user_bytes_mut(arg, 4) {
                 Ok(b) => {
                     b.copy_from_slice(&n.to_le_bytes());
                     0
@@ -1771,6 +1801,7 @@ pub fn sys_ioctl(fd: i32, req: u64, arg: u64) -> i64 {
             Kind::Drm(f) => super::drm::ioctl(f, req, arg),
             Kind::I915(f) => super::i915::ioctl(f, req, arg),
             Kind::DmaBuf(_) => super::drm::dmabuf_ioctl(req, arg),
+            Kind::Video(v) => super::v4l2::ioctl(v, req, arg, d.nonblocking()),
             _ => -err::ENOTTY,
         },
     }
@@ -1781,6 +1812,11 @@ pub fn sys_ioctl(fd: i32, req: u64, arg: u64) -> i64 {
 
 /// (readable, writable, hang-up or error).
 pub fn readiness(d: &Desc) -> (bool, bool, bool) {
+    readiness_depth(d, 0)
+}
+
+/// Like [`readiness`], with a nesting depth cap for epoll sets.
+pub fn readiness_depth(d: &Desc, depth: u8) -> (bool, bool, bool) {
     match &d.kind {
         Kind::PipeRead(p) => {
             let gone = p.writers.load(Ordering::Relaxed) == 0;
@@ -1796,12 +1832,13 @@ pub fn readiness(d: &Desc) -> (bool, bool, bool) {
         Kind::Netlink(n) => (n.readable(), true, false),
         Kind::Unix(u) => u.readiness(),
         Kind::Console => (super::tty::pending() > 0, true, false),
-        Kind::Epoll(e) => (e.any_ready(), false, false),
+        Kind::Epoll(e) => (depth < 4 && e.any_ready(depth + 1), false, false),
         Kind::Inotify(i) => (i.ready(), false, false),
         Kind::Binder(b) => (super::binder::readable(b), false, false),
         Kind::Timer(t) => (t.ready(), false, false),
         Kind::Signal(s) => (s.ready(), false, false),
         Kind::Fence(f) => (f.ready(), false, false),
+        Kind::Video(v) => (v.ready(), false, false),
         _ => (true, true, false),
     }
 }
@@ -1824,7 +1861,7 @@ pub fn edges(d: &Desc, want: u32) -> Option<u64> {
         Kind::Signal(_) => Some(super::signal::SIGNALS.notified()),
         Kind::Unix(u) => Some(u.edges(want)),
         Kind::Socket(_) => Some(EVENTS.notified()),
-        Kind::Console | Kind::Epoll(_) => None,
+        Kind::Console | Kind::Epoll(_) | Kind::Video(_) => None,
         // Always ready (files, generated files, devices that never block,
         // shared memory): the one edge is when the watch is set.
         _ => Some(0),
@@ -1856,5 +1893,6 @@ pub fn kind_name(d: &Desc) -> &'static str {
         Kind::Drm(_) | Kind::I915(_) => "drm",
         Kind::DmaBuf(_) => "dmabuf",
         Kind::Fence(_) => "sync_file",
+        Kind::Video(_) => "video",
     }
 }

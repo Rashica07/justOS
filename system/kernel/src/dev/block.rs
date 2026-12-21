@@ -57,6 +57,13 @@ impl Disk {
         }
     }
 
+    /// Whether `self` and `other` share sectors: the same disk, a disk and
+    /// one of its partitions, or partitions that overlap.
+    pub fn overlaps(&self, other: &Disk) -> bool {
+        let ((a, a0), (b, b0)) = (self.whole(), other.whole());
+        core::ptr::eq(a, b) && a0 < b0.saturating_add(other.sectors) && b0 < a0.saturating_add(self.sectors)
+    }
+
     /// Reads `buf.len() / sector_size` sectors at `lba`.
     pub fn read(&self, lba: u64, buf: &mut [u8]) -> Status {
         self.transfer(lba, buf.as_mut_ptr(), buf.len(), false)
@@ -75,14 +82,17 @@ impl Disk {
             return E_INVAL;
         }
         let count = (len / ss) as u64;
-        if lba + count > self.sectors {
+        if lba.checked_add(count).is_none_or(|end| end > self.sectors) {
             return E_INVAL;
         }
         let (disk, offset) = self.whole();
+        let Some(base) = offset.checked_add(lba) else {
+            return E_INVAL;
+        };
+        let _io = disk.lock_io();
         if *disk.gone.lock() {
             return E_IO;
         }
-        let _io = disk.lock_io();
         // SAFETY: the descriptor stays valid while the disk is registered;
         // `buf` holds `count` sectors.
         unsafe {
@@ -92,7 +102,10 @@ impl Disk {
             while done < count {
                 let n = (count - done).min(128) as u32;
                 let p = buf.add(done as usize * ss);
-                let st = if write { (d.write)(d.ctx, offset + lba + done, n, p) } else { (d.read)(d.ctx, offset + lba + done, n, p) };
+                let Some(at) = base.checked_add(done) else {
+                    return E_INVAL;
+                };
+                let st = if write { (d.write)(d.ctx, at, n, p) } else { (d.read)(d.ctx, at, n, p) };
                 if st != OK {
                     return st;
                 }
@@ -124,6 +137,9 @@ impl Disk {
     pub fn flush(&self) -> Status {
         let (disk, _) = self.whole();
         let _io = disk.lock_io();
+        if *disk.gone.lock() {
+            return E_IO;
+        }
         // SAFETY: as in transfer.
         unsafe {
             let d = &*disk.desc;
@@ -212,6 +228,9 @@ pub fn unregister_device(device: u32) -> Result<(), &'static str> {
     for d in &disks {
         *d.gone.lock() = true;
     }
+    for d in &disks {
+        d.wait_idle();
+    }
     DISKS.lock().retain(|d| d.whole().0.device != device);
     Ok(())
 }
@@ -225,6 +244,7 @@ pub fn device_gone(device: u32) {
     }
     for d in &disks {
         *d.gone.lock() = true;
+        d.wait_idle();
         crate::fs::disk_gone(&d.name);
     }
     DISKS.lock().retain(|d| d.whole().0.device != device);
@@ -234,7 +254,8 @@ pub fn device_gone(device: u32) {
 }
 
 fn add_partition(disk: &Arc<Disk>, index: usize, start: u64, sectors: u64, kind: String) -> Option<Arc<Disk>> {
-    if start == 0 || sectors == 0 || start + sectors > disk.sectors {
+    let end = start.checked_add(sectors)?;
+    if start == 0 || sectors == 0 || end > disk.sectors {
         return None;
     }
     let p = Arc::new(Disk {
@@ -253,8 +274,18 @@ fn add_partition(disk: &Arc<Disk>, index: usize, start: u64, sectors: u64, kind:
         read_bytes: AtomicU64::new(0),
         written_bytes: AtomicU64::new(0),
     });
+    {
+        let mut disks = DISKS.lock();
+        if disks.iter().any(|d| {
+            d.parent.as_ref().is_some_and(|(parent, pstart)| {
+                Arc::ptr_eq(parent, disk) && pstart.checked_add(d.sectors).is_some_and(|pend| start < pend && *pstart < end)
+            })
+        }) {
+            return None;
+        }
+        disks.push(p.clone());
+    }
     crate::debug!("disk", "{}: partition {} at sector {}, {}", p.name, p.kind, start, crate::util::Size(p.size_bytes()));
-    DISKS.lock().push(p.clone());
     Some(p)
 }
 
@@ -340,10 +371,13 @@ fn guid_kind(g: &[u8]) -> String {
 }
 
 fn scan_partitions(disk: &Arc<Disk>) -> Vec<Arc<Disk>> {
-    let ss = disk.sector_size as usize;
     let mut out = Vec::new();
-    let mut mbr = vec![0u8; ss.max(512)];
-    if disk.read(0, &mut mbr[..ss]) != OK || mbr[510] != 0x55 || mbr[511] != 0xAA {
+    if disk.sector_size < 512 {
+        return out;
+    }
+    let ss = disk.sector_size as usize;
+    let mut mbr = vec![0u8; ss];
+    if disk.read(0, &mut mbr) != OK || mbr[510] != 0x55 || mbr[511] != 0xAA {
         return out;
     }
     let entries: Vec<(u8, u64, u64)> = (0..4)
@@ -366,8 +400,11 @@ fn scan_partitions(disk: &Arc<Disk>) -> Vec<Arc<Disk>> {
 }
 
 fn scan_gpt(disk: &Arc<Disk>) -> Vec<Arc<Disk>> {
-    let ss = disk.sector_size as usize;
     let mut out = Vec::new();
+    if disk.sector_size < 512 {
+        return out;
+    }
+    let ss = disk.sector_size as usize;
     let mut hdr = vec![0u8; ss];
     if disk.read(1, &mut hdr) != OK || &hdr[..8] != b"EFI PART" {
         return out;
@@ -392,10 +429,10 @@ fn scan_gpt(disk: &Arc<Disk>) -> Vec<Arc<Disk>> {
         }
         let first = le64(e, 32);
         let last = le64(e, 40);
-        if last < first {
+        let Some(len) = last.checked_sub(first).and_then(|d| d.checked_add(1)) else {
             continue;
-        }
-        if let Some(p) = add_partition(disk, i + 1, first, last - first + 1, guid_kind(&e[..16])) {
+        };
+        if let Some(p) = add_partition(disk, i + 1, first, len, guid_kind(&e[..16])) {
             out.push(p);
         }
     }
@@ -405,6 +442,9 @@ fn scan_gpt(disk: &Arc<Disk>) -> Vec<Arc<Disk>> {
 /// The largest free run of a GPT disk, 1 MiB aligned: (first sector,
 /// sectors). None: not GPT, or no free run of at least 1 MiB.
 pub fn gpt_free(disk: &Arc<Disk>) -> Option<(u64, u64)> {
+    if disk.sector_size < 512 {
+        return None;
+    }
     let ss = disk.sector_size as usize;
     let mut hdr = vec![0u8; ss];
     if disk.read(1, &mut hdr) != OK || &hdr[..8] != b"EFI PART" {
@@ -419,6 +459,7 @@ pub fn gpt_free(disk: &Arc<Disk>) -> Option<(u64, u64)> {
     if !(128..=1024).contains(&esize) || last_usable <= first_usable || last_usable >= disk.sectors {
         return None;
     }
+    let end_usable = last_usable.checked_add(1)?;
     let mut table = vec![0u8; (count * esize).div_ceil(ss) * ss];
     if disk.read(entries_lba, &mut table) != OK {
         return None;
@@ -433,15 +474,20 @@ pub fn gpt_free(disk: &Arc<Disk>) -> Option<(u64, u64)> {
     let align = (1u64 << 20) / ss as u64;
     let mut best: Option<(u64, u64)> = None;
     let mut at = first_usable;
-    for (a, b) in used.iter().copied().chain([(last_usable + 1, last_usable + 1)]) {
-        let start = at.div_ceil(align) * align;
+    for (a, b) in used.iter().copied().chain([(end_usable, end_usable)]) {
+        let Some(start) = at.div_ceil(align).checked_mul(align) else {
+            break;
+        };
         if a > start {
             let len = (a - start) / align * align;
             if len >= align && best.is_none_or(|(_, l)| len > l) {
                 best = Some((start, len));
             }
         }
-        at = at.max(b + 1);
+        let Some(next) = b.checked_add(1) else {
+            break;
+        };
+        at = at.max(next);
     }
     best
 }
@@ -475,14 +521,14 @@ fn read_clipped(disk: &Disk, lba: u64, buf: &mut [u8]) -> bool {
     let room = disk.sectors.saturating_sub(lba) * disk.sector_size as u64;
     let n = (buf.len() as u64).min(room) as usize;
     buf[n..].fill(0);
-    n == 0 || disk.read(lba, &mut buf[..n]) == OK
+    n != 0 && disk.read(lba, &mut buf[..n]) == OK
 }
 
 /// Writes at `lba` as much of `buf` as the disk holds.
 fn write_clipped(disk: &Disk, lba: u64, buf: &[u8]) -> bool {
     let room = disk.sectors.saturating_sub(lba) * disk.sector_size as u64;
     let n = (buf.len() as u64).min(room) as usize;
-    n == 0 || disk.write(lba, &buf[..n]) == OK
+    n != 0 && disk.write(lba, &buf[..n]) == OK
 }
 
 /// Blocks read or written last, so that walking a path or reading a file
@@ -693,6 +739,9 @@ impl DiskBlocks {
 
 impl justfs::BlockDevice for DiskBlocks {
     fn read_block(&mut self, block: u64, buf: &mut justfs::Block) -> justfs::Result<()> {
+        if block >= self.block_count() {
+            return Err(justfs::Error::Io);
+        }
         if self.cache.get(block, buf) {
             return Ok(());
         }
@@ -725,7 +774,7 @@ impl justfs::BlockDevice for DiskBlocks {
     }
 
     fn write_block(&mut self, block: u64, buf: &justfs::Block) -> justfs::Result<()> {
-        if self.disk.readonly {
+        if self.disk.readonly || block >= self.block_count() {
             return Err(justfs::Error::Io);
         }
         self.make_room(block)?;

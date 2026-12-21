@@ -4,17 +4,19 @@
 //! the management queue at the lowest rate, data at 24 Mbit/s) and hands
 //! every received frame to the kernel ([`justdrv::wifi_receive`]). A worker
 //! thread, woken by the interrupt or every 10 ms, empties the receive ring
-//! and takes back the sent slots. On the link the access point's address
+//! and takes back the sent slots; on a USB dongle it reads the bulk IN
+//! endpoint instead. On the link the access point's address
 //! goes into BSSID and the card becomes a linked station.
 
-use crate::hw::Dev;
+use crate::hw::{Dev, Frame};
 use alloc::boxed::Box;
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicU32, AtomicU8, Ordering};
-use justdrv::{Event, Mmio, Mutex, Status, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, OK};
+use justdrv::{Event, Mmio, Mutex, Status, WifiDesc, WifiLink, E_BUSY, E_GONE, E_INVAL, E_IO, E_TIMEOUT, OK};
 use rtw88_hw::reg;
 
-/// 2.4 GHz 1-13 and the 5 GHz channels without radar detection rules.
+/// 2.4 GHz 1-13 and the 5 GHz channels without radar detection rules;
+/// the RTL8723D has only the first 13.
 static CHANNELS: [u8; 22] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 36, 40, 44, 48, 149, 153, 157, 161, 165];
 
 pub(crate) struct State {
@@ -24,35 +26,62 @@ pub(crate) struct State {
     rssi: i8,
 }
 
+impl State {
+    fn count(&mut self, f: &[Frame]) {
+        self.rx_frames += f.len() as u32;
+        if let Some(l) = f.last() {
+            self.rssi = l.rssi;
+        }
+    }
+}
+
 pub(crate) struct Radio {
     state: Mutex<State>,
-    /// The interrupt mask registers, reached without the lock.
-    bar: Mmio,
+    /// The interrupt mask registers, reached without the lock (PCIe).
+    bar: Option<Mmio>,
     wake: Event,
     mac: [u8; 6],
     radio: AtomicU32,
     channel: AtomicU8,
+    /// The channels of this chip.
+    channels: &'static [u8],
+    /// HIMR3 exists (not on an 802.11n chip).
+    himr3: bool,
 }
 
 impl Radio {
     fn service(&self) {
-        let radio = self.radio.load(Ordering::Relaxed);
-        let ch = self.channel.load(Ordering::Relaxed);
         let frames = {
             let mut st = self.state.lock();
             st.d.reclaim();
             let f = st.d.poll_rx();
-            st.rx_frames += f.len() as u32;
-            if let Some(l) = f.last() {
-                st.rssi = l.rssi;
-            }
+            st.count(&f);
             f
         };
+        self.deliver(frames);
+    }
+
+    fn deliver(&self, frames: alloc::vec::Vec<Frame>) {
+        let radio = self.radio.load(Ordering::Relaxed);
+        let ch = self.channel.load(Ordering::Relaxed);
         if radio != u32::MAX {
             for f in frames {
                 justdrv::wifi_receive(radio, &f.data, ch, f.rssi);
             }
         }
+    }
+
+    fn log(&self) {
+        let st = self.state.lock();
+        justdrv::info!(
+            "radio: {} frames received ({} bad), {} sent ({} done), last signal {} dBm, channel {}",
+            st.rx_frames,
+            st.d.rx_bad,
+            st.tx_frames,
+            st.d.tx_done,
+            st.rssi,
+            self.channel.load(Ordering::Relaxed)
+        );
     }
 
     fn send(&self, frame: &[u8]) -> Status {
@@ -75,7 +104,7 @@ impl Radio {
     }
 
     fn tune(&self, ch: u8) -> Status {
-        if !CHANNELS.contains(&ch) {
+        if !self.channels.contains(&ch) {
             return E_INVAL;
         }
         if self.channel.load(Ordering::Relaxed) == ch {
@@ -130,8 +159,11 @@ unsafe extern "C" fn c_set_link(ctx: *mut c_void, link: *const WifiLink) -> Stat
 unsafe extern "C" fn c_irq(ctx: *mut c_void) {
     // SAFETY: ctx is the leaked Radio.
     let r = unsafe { &*(ctx as *const Radio) };
-    for a in [reg::HIMR0, reg::HIMR1, reg::HIMR3] {
-        r.bar.write32(a as usize, 0);
+    let n = if r.himr3 { 3 } else { 2 };
+    if let Some(bar) = r.bar {
+        for a in [reg::HIMR0, reg::HIMR1, reg::HIMR3].into_iter().take(n) {
+            bar.write32(a as usize, 0);
+        }
     }
     r.wake.signal();
 }
@@ -148,16 +180,41 @@ unsafe extern "C" fn c_worker(ctx: *mut c_void) {
         let now = justdrv::time_ms();
         if now - last_log >= 60_000 {
             last_log = now;
-            let st = r.state.lock();
-            justdrv::info!(
-                "radio: {} frames received ({} bad), {} sent ({} done), last signal {} dBm, channel {}",
-                st.rx_frames,
-                st.d.rx_bad,
-                st.tx_frames,
-                st.d.tx_done,
-                st.rssi,
-                r.channel.load(Ordering::Relaxed)
-            );
+            r.log();
+        }
+    }
+}
+
+/// The receive thread of a USB dongle: the bulk IN endpoint read outside
+/// the lock (so that sending goes on meanwhile), each transfer taken
+/// apart under it.
+unsafe extern "C" fn c_usb_worker(ctx: *mut c_void) {
+    // SAFETY: ctx is the leaked Radio.
+    let r = unsafe { &*(ctx as *const Radio) };
+    let Some(rx) = r.state.lock().d.usb_io().map(|u| u.receiver()) else { return };
+    let mut buf = alloc::vec![0u8; 32768];
+    let mut last_log = justdrv::time_ms();
+    loop {
+        let n = rx.receive(&mut buf, 100);
+        if n > 0 {
+            let frames = {
+                let mut st = r.state.lock();
+                let f = st.d.parse_usb(&buf[..n as usize]);
+                st.count(&f);
+                f
+            };
+            r.deliver(frames);
+        } else if n == E_GONE {
+            justdrv::warn!("radio: the dongle is gone");
+            return;
+        } else if n != 0 && n != E_TIMEOUT {
+            rx.clear();
+            justdrv::sleep_ms(50);
+        }
+        let now = justdrv::time_ms();
+        if now - last_log >= 60_000 {
+            last_log = now;
+            r.log();
         }
     }
 }
@@ -166,8 +223,11 @@ unsafe extern "C" fn c_worker(ctx: *mut c_void) {
 pub(crate) fn start(dev: &justdrv::DeviceInfo, d: Dev, mac: [u8; 6]) -> Status {
     d.set_addresses(&mac, None);
     justdrv::info!("stage 7: channel {}, address {}, every frame received", d.channel, crate::mac_text(&mac));
-    let bar = d.bar;
+    let bar = d.mmio();
+    let usb = d.usb();
     let channel = d.channel;
+    let eleven_n = d.chip.wcpu_11n();
+    let channels: &'static [u8] = if eleven_n { &CHANNELS[..13] } else { &CHANNELS[..] };
     let st = State { d, rx_frames: 0, tx_frames: 0, rssi: -100 };
     let r: &'static Radio = Box::leak(Box::new(Radio {
         state: Mutex::new(st),
@@ -176,21 +236,31 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, d: Dev, mac: [u8; 6]) -> Status {
         mac,
         radio: AtomicU32::new(u32::MAX),
         channel: AtomicU8::new(channel),
+        channels,
+        himr3: !eleven_n,
     }));
     let ctx = r as *const Radio as *mut c_void;
-    let attached = justdrv::irq_attach_any(dev, c_irq, ctx);
-    r.state.lock().d.irq_enable();
-    if justdrv::spawn("rtw88", c_worker, ctx) < 0 {
-        justdrv::warn!("stage 8 failed: no worker thread");
-        return E_IO;
+    if usb {
+        if justdrv::spawn("rtw88-usb", c_usb_worker, ctx) < 0 {
+            justdrv::warn!("stage 8 failed: no worker thread");
+            return E_IO;
+        }
+        justdrv::info!("stage 8: receive worker running (bulk IN endpoint)");
+    } else {
+        let attached = justdrv::irq_attach_any(dev, c_irq, ctx);
+        r.state.lock().d.irq_enable();
+        if justdrv::spawn("rtw88", c_worker, ctx) < 0 {
+            justdrv::warn!("stage 8 failed: no worker thread");
+            return E_IO;
+        }
+        justdrv::info!("stage 8: receive worker running ({})", if attached { "interrupt and 10 ms poll" } else { "10 ms poll, no interrupt" });
     }
-    justdrv::info!("stage 8: receive worker running ({})", if attached { "interrupt and 10 ms poll" } else { "10 ms poll, no interrupt" });
     let desc: &'static WifiDesc = Box::leak(Box::new(WifiDesc {
         ctx,
         mac: r.mac,
         _pad: [0; 2],
-        channels: CHANNELS.as_ptr(),
-        channel_count: CHANNELS.len() as u32,
+        channels: r.channels.as_ptr(),
+        channel_count: r.channels.len() as u32,
         _pad2: 0,
         send: c_send,
         set_channel: c_set_channel,
@@ -202,6 +272,6 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, d: Dev, mac: [u8; 6]) -> Status {
         return n;
     }
     r.radio.store(n as u32, Ordering::Relaxed);
-    justdrv::info!("stage 9: Wi-Fi radio {n} registered, MAC {}, {} channels", crate::mac_text(&mac), CHANNELS.len());
+    justdrv::info!("stage 9: Wi-Fi radio {n} registered, MAC {}, {} channels", crate::mac_text(&mac), r.channels.len());
     n
 }

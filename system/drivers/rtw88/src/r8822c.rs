@@ -217,7 +217,7 @@ impl Dev {
         // Low rate DPD off.
         self.mask32(0x0a70, 0x3ff, 0x3ff);
         self.header_init(true);
-        let c = hw::Cond::new(self.cut, self.efuse.pkg, self.efuse.rfe);
+        let c = hw::Cond::new(self.cut, self.efuse.pkg, self.efuse.rfe).bus(self.usb());
         let ops = hw::tables(Chip::Rtl8822c, c);
         self.run_ops(&ops);
         let x = (self.efuse.xtal & 0x7f) as u32;
