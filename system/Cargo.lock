@@ -197,6 +197,7 @@ dependencies = [
  "justkit",
  "justlang",
  "justntfs",
+ "justpart",
  "justsbc",
  "justsetup",
  "justshell",
@@ -296,6 +297,13 @@ name = "justntfs"
 version = "0.18.0"
 dependencies = [
  "justfs",
+ "justzip",
+]
+
+[[package]]
+name = "justpart"
+version = "0.18.0"
+dependencies = [
  "justzip",
 ]
 

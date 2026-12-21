@@ -19,6 +19,7 @@ justfat.workspace = true
 justntfs.workspace = true
 justgfx.workspace = true
 justtls.workspace = true
+justpart.workspace = true
 justzip.workspace = true
 justjson.workspace = true
 justimage.workspace = true
