@@ -3403,7 +3403,7 @@ impl Desktop {
     }
 
     fn handle(&mut self, l: &mut Looper, ev: Event) -> bool {
-        if matches!(ev, Event::Press { .. } | Event::Key(_) | Event::Shortcut(_) | Event::Move { .. } | Event::Wheel { .. } | Event::HWheel { .. }) {
+        if matches!(ev, Event::Press { .. } | Event::Key(_) | Event::Shortcut(_) | Event::Move { .. } | Event::Wheel { .. }) {
             self.last_input = time::uptime_ms();
         }
         if matches!(ev, Event::Tick) && !self.sh.locked {
@@ -3484,7 +3484,6 @@ impl Desktop {
             Event::Move { x, y, held } => self.moved(l, x, y, held),
             Event::Swipe { dx, dy } => self.swipe_move(l, dx, dy),
             Event::SwipeEnd => self.swipe_end(l),
-            Event::HWheel { .. } => {}
             Event::Wheel { lines } => {
                 let (x, y) = self.mouse;
                 if self.shell_wheel(l, lines) {

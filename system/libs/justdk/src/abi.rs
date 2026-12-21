@@ -272,8 +272,6 @@ pub const KEY_REPEAT: i32 = 2;
 pub const AXIS_X: u32 = 0;
 pub const AXIS_Y: u32 = 1;
 pub const AXIS_WHEEL: u32 = 2;
-/// Horizontal scroll: positive scrolls right (the content moves left).
-pub const AXIS_HWHEEL: u32 = 3;
 /// With [`INPUT_ABS`]: a finger or a pen touches the screen (`value` 1) or
 /// was lifted (0), sent before the left button's event. The pointer is
 /// then a finger: a long touch is the right button, touching a text field

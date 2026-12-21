@@ -80,8 +80,6 @@ pub enum Kind {
     Wayland(Arc<super::wayland::Bridge>),
     /// /dev/dri/renderD128: a DRM file of the GPU.
     Drm(Arc<super::drm::Drm>),
-    /// /dev/videoN: a camera (Video4Linux2, read() only).
-    Video(Arc<super::video::Video>),
     /// A GPU buffer passed between processes (PRIME).
     DmaBuf(Arc<super::drm::Bo>),
     /// A GPU fence (sync_file): readable once the work is done.
@@ -584,7 +582,6 @@ fn virtual_file(text: &str) -> Option<Kind> {
         _ if super::binder::device(text).is_some() => super::binder::device(text).map(|ctx| Kind::Binder(super::binder::open(ctx))),
         _ if super::ashmem::device(text) => Some(Kind::Ashmem(super::ashmem::open())),
         justdk::wlbridge::DEVICE => super::wayland::open_device().map(Kind::Wayland),
-        t if t.starts_with("/dev/video") => super::video::file(t),
         t if t.starts_with("/dev/dri/") || t.starts_with("/sys/dev/char/226:") => super::drm::file(t),
         "/etc/resolv.conf" => {
             let dns = crate::net::dns_server().map(|ip| alloc::format!("{ip}")).unwrap_or_else(|| String::from("10.0.2.3"));
@@ -1010,7 +1007,6 @@ pub fn read_desc(d: &Desc, buf: &mut [u8]) -> i64 {
         Kind::Binder(_) => -err::EINVAL,
         // No DRM events are sent; buffers and fences are not read.
         Kind::Drm(_) => -err::EAGAIN,
-        Kind::Video(v) => v.read(d.nonblocking(), buf),
         Kind::DmaBuf(_) | Kind::Fence(_) => -err::EINVAL,
         Kind::Ashmem(a) => a.read(buf),
         Kind::Timer(t) => t.read(d, buf),
@@ -1311,7 +1307,6 @@ pub fn stat_of_desc(d: &Desc) -> Result<StatInfo, i64> {
         Kind::Ashmem(_) => device(0o020666, super::ashmem::RDEV),
         Kind::Wayland(_) => device(0o020600, 0x0a3f),
         Kind::Drm(_) => device(0o020666, super::drm::RDEV),
-        Kind::Video(_) => device(0o020660, super::video::RDEV),
         Kind::DmaBuf(b) => Ok(StatInfo { mode: 0o100600, size: b.size(), time: crate::time::unix_now(), ino: Arc::as_ptr(b) as u64 >> 4, rdev: 0, nlink: 1 }),
         Kind::Fence(_) => simple(0o100600),
     }
@@ -1875,7 +1870,6 @@ pub fn sys_ioctl(fd: i32, req: u64, arg: u64) -> i64 {
             Kind::Ashmem(a) => super::ashmem::ioctl(a, req, arg),
             Kind::Wayland(b) => super::wayland::ioctl(b, req, arg),
             Kind::Drm(f) => super::drm::ioctl(f, req, arg),
-            Kind::Video(v) => super::video::ioctl(v, req, arg),
             _ => -err::ENOTTY,
         },
     }
@@ -1964,7 +1958,6 @@ pub fn kind_name(d: &Desc) -> &'static str {
         Kind::Timer(_) => "timerfd",
         Kind::Signal(_) => "signalfd",
         Kind::Drm(_) => "drm",
-        Kind::Video(_) => "video",
         Kind::DmaBuf(_) => "dmabuf",
         Kind::Fence(_) => "sync_file",
     }
