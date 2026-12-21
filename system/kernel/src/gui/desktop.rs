@@ -34,6 +34,7 @@ mod snip;
 mod shell;
 use keys::{draw_cheat, Cheat};
 pub(super) mod widgets;
+mod appwidget;
 use justshell::anim::{EASE, SPRING};
 use justshell::bar::BarState;
 use justshell::round;

@@ -1469,6 +1469,15 @@ die Tastaturbeleuchtung, wenn die Firmware sie einstellen lässt
 [livello | on | off | up | down]
 [Stufe | on | off | up | down]
 
+Widget di {}
+Widget von {}
+
+Il widget di un'app
+Das Widget einer App
+
+L'app non lo mostra più
+Die App zeigt es nicht mehr
+
 
 # About
 

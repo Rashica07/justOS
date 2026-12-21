@@ -1466,6 +1466,15 @@ the keyboard backlight, if the firmware lets it be set
 [livello | on | off | up | down]
 [level | on | off | up | down]
 
+Widget di {}
+{} widget
+
+Il widget di un'app
+An app's widget
+
+L'app non lo mostra più
+The app no longer shows it
+
 
 # About
 
