@@ -91,6 +91,10 @@ pub(crate) const BZ_ROM_START: u32 = 1 << 7;
 pub(crate) const BZ_MAC_STATUS: u32 = 1 << 20;
 pub(crate) const BZ_MAC_ACCESS_REQ: u32 = 1 << 21;
 pub(crate) const BZ_SW_RESET: u32 = 1 << 31;
+const BZ_STOP_MASTER: u32 = 1 << 29;
+const BZ_MASTER_DISABLED: u32 = 1 << 28;
+const STOP_MASTER: u32 = 1 << 9;
+const MASTER_DISABLED: u32 = 1 << 8;
 pub(crate) const FUNC_SCRATCH_INIT: u32 = 0x0101_0101;
 pub(crate) const HW_RF_KILL_SW: u32 = 1 << 27;
 // Others
@@ -304,6 +308,18 @@ impl Csr {
         } else {
             self.set(RESET, SW_RESET);
             justdrv::sleep_ms(6);
+        }
+    }
+
+    /// No more DMA from the card (apm_stop_master).
+    pub(crate) fn stop_master(&self) {
+        if self.bz {
+            self.set(GP_CNTRL, BZ_STOP_MASTER);
+            self.poll(GP_CNTRL, BZ_MASTER_DISABLED, BZ_MASTER_DISABLED, 2);
+            justdrv::sleep_ms(10);
+        } else {
+            self.set(RESET, STOP_MASTER);
+            self.poll(RESET, MASTER_DISABLED, MASTER_DISABLED, 2);
         }
     }
 
@@ -593,6 +609,18 @@ pub struct Trans {
     prph_scratch: Option<Dma>,
     pub pending: VecDeque<Pkt>,
     pub fw_errors: u32,
+    /// The firmware or the card failed: commands are not even tried (each
+    /// would wait for its time to run out).
+    pub dead: bool,
+}
+
+impl Drop for Trans {
+    /// Before its memory goes back: the card would go on writing there.
+    fn drop(&mut self) {
+        self.disable_interrupts();
+        self.csr.stop_master();
+        self.csr.sw_reset();
+    }
 }
 
 pub(crate) fn dma_from(bytes: &[u8]) -> Result<Dma, Fail> {
@@ -629,6 +657,7 @@ impl Trans {
             prph_scratch: None,
             pending: VecDeque::new(),
             fw_errors: 0,
+            dead: false,
         })
     }
 
@@ -895,6 +924,9 @@ impl Trans {
 
     /// Sends a host command and returns its response's payload.
     pub fn send_cmd(&mut self, group: u8, cmd: u8, version: u8, payload: &[u8]) -> Result<Vec<u8>, Fail> {
+        if self.dead {
+            return Err(Fail("the firmware stopped working (restart the computer)", 0));
+        }
         let csr = self.csr;
         let q = &mut self.cmd;
         let idx = q.wp;
@@ -936,6 +968,7 @@ impl Trans {
             }
             if justdrv::time_ms() - start >= CMD_TIMEOUT_MS {
                 self.cmd.rd = self.cmd.wp;
+                self.dead = true;
                 return Err(Fail("no response (GP_CNTRL)", csr.r32(GP_CNTRL)));
             }
             if self.rx_poll() == 0 {
