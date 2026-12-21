@@ -491,6 +491,7 @@ check:
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p iwlwifi --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p mt7921e --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p ath10k --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p ath11k --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p rtw88 --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p intelgpu --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p amdgpu --lib
