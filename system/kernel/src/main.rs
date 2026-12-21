@@ -24,6 +24,7 @@ mod driver;
 mod efi;
 mod dropzone;
 mod freeze;
+mod fetch;
 mod fs;
 mod gui;
 mod host;

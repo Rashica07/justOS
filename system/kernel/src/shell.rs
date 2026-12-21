@@ -92,6 +92,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("fetch", "<url> [file]", "scarica dal web (http e https)"),
     ("sha256", "<file>", "la somma SHA-256 di un file"),
     ("sysinfo", "", "informazioni su questo computer"),
+    ("fastfetch", "", "il logo di justOS e le informazioni del sistema (anche: neofetch)"),
     ("acpi", "[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]", "batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia"),
     ("date", "", "data e ora"),
     ("tz", "[list | set <zona> | sync | test]", "il fuso orario e l'ora dalla rete"),
@@ -933,6 +934,7 @@ impl Shell {
                 }
             }
             "sysinfo" => self.sysinfo(),
+            "fastfetch" | "neofetch" => crate::fetch::print(),
             "acpi" => self.acpi(&rest),
             "date" => {
                 let t = time::from_epoch(time::now());
