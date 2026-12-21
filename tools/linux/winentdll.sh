@@ -230,7 +230,7 @@ NEWER_SUM=b3eeee8837383b3eefb65e5b95851a2568d1dc54702cb100207dd0082b1a227f
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
 DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1"
-DLLS32="ntdll shell32 dwrite riched20"
+DLLS32="ntdll shell32 dwrite riched20 d2d1"
 PROGRAMS="cmd taskkill winemenubuilder services"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows
 
