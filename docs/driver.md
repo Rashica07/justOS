@@ -529,7 +529,9 @@ Aprire la camera chiede il permesso «Fotocamera» al programma
 compila `scripts/linux/v4l2-test.c` e lo esegue due volte: prima senza
 permesso (l'apertura fallisce con `EACCES`), poi con il permesso: cinque
 immagini YUYV dai buffer mappati e una BGR24 320×240 con `read()`, e in
-entrambe le quattro strisce devono tornare giuste.
+entrambe le quattro strisce devono tornare giuste. Alla fine la webcam
+viene staccata mentre un programma la legge: `DQBUF` deve dare `ENODEV` e
+`poll` un errore, invece di aspettare per sempre.
 
 ### Bluetooth
 
@@ -556,7 +558,7 @@ loro licenza (`LICENCE.rtlwifi_firmware.txt`: si possono ridistribuire).
 I chip **Intel** (8260, 8265, 9260, 9560, AX200, AX201, AX210, AX211,
 BE200 e il CNVi dei processori Intel recenti) partono dal loro bootloader
 e vogliono il firmware a ogni avvio, come fa `btintel` su Linux. `btusb`
-legge la versione (0xFC05: il formato vecchio per i chip fino all'AX201,
+legge la versione (0xFC05: il formato vecchio per i chip fino ad AX200 e AX201,
 quello a TLV dall'AX210), sceglie il file `intel/ibt-….sfi` (i nomi che
 linux-firmware dà come link sono nel file `LINKS`), lo manda con il
 "secure send" (0xFC09) sull'endpoint bulk: prima gli header firmati (RSA,
@@ -566,8 +568,11 @@ sull'endpoint bulk); un reset Intel (0xFC01) con l'indirizzo di avvio
 scritto nel file fa partire il firmware, che lo dice con l'evento 0x02.
 Poi le impostazioni del file `.ddc` (0xFC8B). La logica dei file è in
 `system/drivers/btusb/src/intel.rs`, provata sul computer di sviluppo;
-`make test-bt` prova anche un AX210 emulato (`scripts/test-bt-intel.sh`):
-l'emulatore confronta ogni header e il buffer dei comandi con il file.
+`make test-bt` prova anche un AX210, un AX201 e un AX200 emulati
+(`scripts/test-bt-intel.sh`): l'emulatore confronta ogni header e il
+buffer dei comandi con il file. Se un caricamento fallisce, `btusb` riporta
+il chip al bootloader con un reset (al più tre volte): il chip torna come
+dispositivo nuovo e si ricomincia. Anche questo è provato (`refuse`).
 
 I chip **MediaTek** (MT7921, MT7922, MT7920, MT7902, MT7925: la metà
 Bluetooth delle schede Wi-Fi MediaTek) partono senza firmware. `btusb`
@@ -781,8 +786,11 @@ Lo scorrimento orizzontale passa per l'asse `AXIS_HWHEEL` (positivo verso
 destra): due dita di lato sul touchpad, l'uso AC Pan dei mouse HID (USB,
 I²C e Bluetooth), `REL_HWHEEL` dei dispositivi virtio e il quarto byte
 del mouse PS/2 IntelliMouse Explorer (`ps2mouse` 1.2.0). Arriva alle app
-come `Event::HScroll`, ai client Wayland come asse orizzontale di
-`wl_pointer` e ai programmi Windows come `WM_MOUSEHWHEEL`.
+come `App::hscroll`, ai client Wayland come asse orizzontale di
+`wl_pointer` e ai programmi Windows come `WM_MOUSEHWHEEL`. Delle app di
+justOS lo usano il visore di immagini (sposta l'immagine ingrandita, o
+passa alla vicina), Foto (foto vicina) e Calendario (mese o settimana
+vicini): uno scorrimento vale un passo, per quanto lungo.
 `make test-wayland` lo prova con la rotella del mouse PS/2 di QEMU.
 
 ## Driver virtio
@@ -801,6 +809,9 @@ lock che non si può tenere durante il reset, gli stessi passi ci sono
 separati: `negotiate`, `requeue` per ogni coda, `reroute`.
 
 ## Hardware supportato
+
+Cosa provare su un PC vero, passo per passo: [hardware-test.md](hardware-test.md)
+e, per il Wi-Fi, [wifi-hardware-test.md](wifi-hardware-test.md).
 
 "Provato" vuol dire verificato in QEMU da `make test-drivers` (dischi,
 rete, USB, lettori SD), `make test-audio` (il suono registrato da QEMU
@@ -836,7 +847,7 @@ della scheda non funzionano.
 | `usbaudio` | cuffie, casse, DAC e microfoni USB (classe audio 1 e 2, feedback asincrono) | provato su QEMU `usb-audio` (classe 1) e su una cuffia emulata con usbredir (classe 2, microfono: `make test-usbaudio`); sull'hardware vero non verificato |
 | `usbstorage` | chiavette e dischi USB (bulk-only, SCSI); espelle le chiavette Wi-Fi in modalità CD | provato, anche come disco di sistema; l'espulsione su una chiavetta emulata (`make test-modeswitch`) |
 | `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni o bulk, ricomposizione: `cargo test -p justdk`); provato su una webcam emulata con usbredir (`make test-cam`: probe, commit, flusso isocrono YUY2 e flusso bulk MJPEG, immagine e colori, e un programma Linux su `/dev/video0`); sull'hardware vero non verificato |
-| `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU Intel 8260–AX211/BE200, MediaTek MT7921/MT7922/MT7902/MT7925 e Qualcomm QCA6174/QCA9377/WCN6855/WCN785x con il firmware | provato su un RTL8852BU, un Intel AX210, un MediaTek MT7922 e un Qualcomm QCA6174 emulati (`make test-bt`); sui chip veri non verificato |
+| `btusb` | Bluetooth USB (classe E0/01/01), Realtek RTL8852BU/8852AU/8852CU/8761BU/8822CU Intel 8260–AX211/BE200, MediaTek MT7921/MT7922/MT7902/MT7925 e Qualcomm QCA6174/QCA9377/WCN6855/WCN785x con il firmware | provato su un RTL8852BU, un Intel AX210, AX201 e AX200, un MediaTek MT7922 e un Qualcomm QCA6174 emulati (`make test-bt`); sui chip veri non verificato |
 | `e1000` | Intel 82540/82545/82574 | provato |
 | `e1000` | Intel 8254x, 8257x, 82583 | stessa interfaccia, non provato su hardware |
 | `e1000` | Intel 82577/82578/82579, I217, I218, I219 | non verificato su hardware |

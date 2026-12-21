@@ -4,13 +4,15 @@
 
 ## Schede coperte dai driver
 
-- **Intel `iwlwifi`**: AX200, AX201, AX210 e AX211, incluse le varianti CNVi/Killer elencate in `system/drivers/iwlwifi/README.md`.
+- **Intel `iwlwifi`**: AX200, AX201, AX210, AX211 e BE200, incluse le varianti CNVi/Killer elencate in `system/drivers/iwlwifi/README.md`; e, con il firmware vecchio (`radio1.rs`), 7260, 3160, 7265, 3165, 3168, 8260, 8265, 9260 e 9560. Gli ID sono in `system/drivers/iwlwifi/driver.manifest`.
 - **Realtek `rtw8852be`**: RTL8852BE, PCI `10ec:b852` e `10ec:b85b`; RTL8852CE, `10ec:c852`; RTL8852AE, `10ec:8852` e `10ec:a85a`.
-- **Realtek `rtw88`**: RTL8821CE (`10ec:b821`, `10ec:c821`), RTL8822BE (`10ec:b822`), RTL8822CE (`10ec:c822`, `10ec:c82f`) e RTL8723DE (`10ec:d723`); chiavette USB RTL8821CU/RTL8811CU, RTL8822BU, RTL8822CU e RTL8723DU (gli ID sono in `system/drivers/rtw88/driver.manifest`). Una chiavetta che si presenta come CD-ROM (`0bda:1a2b`) va prima messa in modo Wi-Fi altrove.
+- **Realtek `rtw88`**: RTL8821CE (`10ec:b821`, `10ec:c821`), RTL8822BE (`10ec:b822`), RTL8822CE (`10ec:c822`, `10ec:c82f`) e RTL8723DE (`10ec:d723`); chiavette USB RTL8821CU/RTL8811CU, RTL8822BU, RTL8822CU e RTL8723DU (gli ID sono in `system/drivers/rtw88/driver.manifest`). Una chiavetta che si presenta come CD-ROM (`0bda:1a2b`) viene espulsa da `usbstorage` e dovrebbe tornare come scheda Wi-Fi (provato solo su una chiavetta emulata, `make test-modeswitch`): riporta se non succede.
 - **MediaTek `mt7921e`**: MT7921 (`14c3:7961`, `14c3:0608`), MT7922 (`14c3:7922`, `14c3:0616`), MT7920 (`14c3:7920`) e MT7925 (`14c3:7925`, `14c3:0717`); chiavette USB MT7921U (`0e8d:7961`, `3574:6211`, `0846:9060`, `0846:9065`, `35bc:0107`) e MT7925U (`0e8d:7925`, `0846:9050`, `0846:9072`).
 - **Qualcomm Atheros `ath10k`**: QCA6174 e QCA6164 (`168c:003e`, `168c:0041`) e QCA9377 (`168c:0042`).
 
-Le schede Wi-Fi USB e gli altri modelli non sono coperti da questi driver.
+Gli altri modelli non sono coperti. Per le schede Wi-Fi 6 Qualcomm (QCA6390, WCN6855, QCN9074) c'è solo l'inizio di un driver, `ath11k`: riconosce la scheda e si ferma, senza registrare una radio.
+
+Limiti noti, da non segnalare come guasti: i driver trasmettono solo alle velocità 802.11a/b/g, al più 54 Mb/s nominali (niente velocità Wi-Fi 4/5/6), niente canali DFS né 6 GHz; `rtw8852be` non fa le calibrazioni della radio e non carica le tabelle della potenza, quindi portata e segnale possono essere scarsi; `ath10k` può non far passare i dati cifrati se il firmware non ha la modalità raw. Nessun driver Wi-Fi segue la sospensione: `suspend check` lo dice e il computer non si sospende.
 
 ## 1. Avvio e identificazione
 
@@ -35,6 +37,14 @@ log 200
 ```
 
 Cerca i prefissi `iwlwifi:`, `rtw88:`, `rtw8852be:`, `mt7921e:` o `ath10k:`. Il completamento atteso è `stage 10: Wi-Fi radio ... registered` per Intel e `stage 20: Wi-Fi radio ... registered` per `rtw8852be`, `stage 9: Wi-Fi radio ... registered` per `rtw88`, `mt7921e` e `ath10k`. Se il driver si ferma prima, conserva anche le righe `stage N failed` e quelle immediatamente precedenti. `wifi status` indica se è stata registrata una radio fisica; una radio simulata viene descritta come `test radio over net<N>`.
+
+Altre righe utili da riportare:
+
+- `the firmware or the card failed; the radio is off until the computer restarts` (Intel): il firmware si è fermato. Il driver non lo riavvia: riporta le righe precedenti e riavvia.
+- `could not start the device`: il driver ha rinunciato; la scheda viene fermata e non scrive più in memoria.
+- La riga `radio: … frames received, … sent (… reported failed)` esce ogni minuto: copiane due o tre durante la prova.
+
+Se il computer ha due radio (per esempio la scheda interna e una chiavetta), prova anche con entrambe: nel registro ognuna deve avere la sua riga `Wi-Fi radio … registered`. `wifi status` ne mostra una sola, quella in uso.
 
 ## 2. Prova di scansione e connessione
 
@@ -61,6 +71,8 @@ fetch https://example.com/
 ```
 
 Annota se ogni comando riesce, fallisce o non è stato provato. Se il test iniziale riesce, un secondo tentativo su 5 GHz può usare un canale non-DFS supportato (36–48 o 149–165). I canali DFS e i 6 GHz sono fuori dal supporto descritto dai driver.
+
+Per la stabilità, lascia la connessione attiva almeno 15 minuti e scarica un file di qualche decina di MB. Poi prova `wifi disconnect` e una nuova connessione, una password sbagliata seguita da quella giusta, e l'access point spento e riacceso.
 
 ## 3. Dati da riportare
 
