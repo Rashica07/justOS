@@ -33,6 +33,8 @@ pub struct Win {
     /// Its handle (also its [`App::ident`]), and its parent's (0: none).
     pub handle: u64,
     pub parent: u64,
+    /// The process that made it (0: not known).
+    pub pid: u32,
     /// It draws a title row of its own ([`App::own_title`]).
     pub own_title: bool,
     /// The client asked for a move ([`App::take_move`]).
@@ -127,6 +129,9 @@ fn held() -> u64 {
     let (ctrl, alt, shift) = crate::dev::input::mods();
     (if ctrl { MOD_CTRL } else { 0 }) | (if alt { MOD_ALT } else { 0 }) | (if shift { MOD_SHIFT } else { 0 })
 }
+
+/// How long a program has to end by itself once its last window is closed.
+const CLOSE_GRACE_MS: u64 = 8000;
 
 struct WlWindow {
     kind: &'static str,
@@ -287,6 +292,26 @@ impl App for WlWindow {
 
     fn close(&mut self) {
         self.push(wb::EV_CLOSE, 0, 0);
+        // A program that stays on once its window is closed (in the tray,
+        // or stuck) is stopped when it has no other window left.
+        let pid = self.win.lock().pid;
+        if pid == 0 {
+            return;
+        }
+        let (me, bridge) = (self.win.clone(), self.bridge.clone());
+        crate::task::spawn("wl-close", move || {
+            crate::task::sleep_ms(CLOSE_GRACE_MS);
+            let others = bridge.upgrade().is_some_and(|b| {
+                b.wins.lock().iter().any(|w| !Arc::ptr_eq(w, &me) && {
+                    let s = w.lock();
+                    s.pid == pid && !s.ended
+                })
+            });
+            if !others && crate::user::alive(pid) {
+                crate::info!("wayland", "process {pid} still running with no window: stopped");
+                crate::user::kill(pid);
+            }
+        });
     }
 
     fn alive(&self) -> bool {

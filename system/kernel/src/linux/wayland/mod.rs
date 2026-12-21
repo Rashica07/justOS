@@ -382,6 +382,7 @@ fn create(b: &Arc<Bridge>, w: &[u64; 8]) -> i64 {
         ended: false,
         handle,
         parent: w[3],
+        pid,
         own_title: false,
         move_asked: false,
         minimize_asked: None,
