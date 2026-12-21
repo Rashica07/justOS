@@ -14,7 +14,8 @@
 # gcc) takes the pictures from /dev/video0: first refused the camera (denied
 # with `perms`), then, allowed, YUYV through mapped buffers and BGR24 at
 # 320x240 through read() (as Wine's qcap reads it for Windows programs),
-# both with the four stripes.
+# both with the four stripes; last, the camera is pulled out while a program
+# streams (DQBUF ends with ENODEV).
 #
 # Usage: scripts/test-cam.sh <image> [mjpeg-bulk|v4l2]
 # VERBOSE=1 prints the session and the emulator's log.
@@ -23,6 +24,7 @@ IMAGE=${1:?usage: test-cam.sh <image> [mjpeg-bulk|v4l2]}
 MODE=${2:-}
 EMUARGS=
 [ "$MODE" = mjpeg-bulk ] && EMUARGS="--mjpeg --bulk"
+[ "$MODE" = v4l2 ] && EMUARGS="--unplug 2"
 HERE=$(dirname "$0")
 WORK=$(mktemp -d)
 EMU=
@@ -52,6 +54,8 @@ cd sys:/home/lt
 @sleep 3
 perms allow linux.vt camera
 ./vt
+@sleep 15
+./vt unplug
 @sleep 15
 shutdown
 EOT
@@ -84,8 +88,10 @@ if [ "$MODE" = v4l2 ]; then
     check "vt: 4 formats, 5 sizes, now 160x120 YUYV"
     check "vt: 5 pictures of 38400 bytes (5 polled)"
     check "vt: done"
+    check "vt: nothing queued: DQBUF -1 errno=11"
+    check "vt: unplugged after some=1 pictures: DQBUF errno=19, poll 1 error=1"
     check "uvcemu: alternate 0 (no bandwidth)"
-    WHAT="a Linux program on /dev/video0: refused, then mapped buffers and read()"
+    WHAT="a Linux program on /dev/video0: refused, mapped buffers, read(), unplugged"
 elif [ "$MODE" = mjpeg-bulk ]; then
     check "camera 1: UVC 1.10, formats \[Mjpeg\], bulk endpoint 0x82"
     check "streaming 160x120 (Mjpeg) over bulk endpoint 0x82"

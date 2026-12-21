@@ -1932,7 +1932,11 @@ pub fn readiness_depth(d: &Desc, depth: u8) -> (bool, bool, bool) {
         Kind::Timer(t) => (t.ready(), false, false),
         Kind::Signal(s) => (s.ready(), false, false),
         Kind::Fence(f) => (f.ready(), false, false),
-        Kind::Video(v) => (v.ready(), false, false),
+        Kind::Video(v) => {
+            let ready = v.ready();
+            let gone = !ready && v.gone();
+            (ready || gone, false, gone)
+        }
         _ => (true, true, false),
     }
 }

@@ -101,7 +101,8 @@ pub struct Format {
 impl Format {
     pub fn line(&self) -> u32 {
         match self.pixel {
-            YUYV => self.width * 2,
+            // Two pixels share their colour: an odd width is filled up.
+            YUYV => self.width.div_ceil(2) * 4,
             YU12 => self.width,
             _ => self.width * 3,
         }
@@ -322,6 +323,11 @@ fn write_pix(b: &mut [u8], f: Format) {
 }
 
 impl Video {
+    /// Whether the camera was unplugged: nothing more comes from it.
+    pub fn gone(&self) -> bool {
+        !camera::list().iter().any(|c| c.id == self.camera)
+    }
+
     /// Takes the camera's new picture, if any, into the first queued
     /// buffer. Keeps the camera running.
     fn pump(&self, st: &mut State) {
@@ -378,6 +384,9 @@ impl Video {
                     }
                     return n as i64;
                 }
+            }
+            if self.gone() {
+                return -err::ENODEV;
             }
             if nonblocking {
                 return -err::EAGAIN;
@@ -464,6 +473,9 @@ impl Video {
                 st.last = n;
             }
         }
+        if on != st.streaming {
+            st.sequence = 0;
+        }
         if !on {
             // Every buffer comes back to the program.
             st.queued.clear();
@@ -493,9 +505,11 @@ impl Video {
                     put32(b, 12, get32(b, 12) | BUF_FLAG_DONE);
                     return 0;
                 }
-                if st.queued.is_empty() {
-                    return -err::EINVAL;
-                }
+            }
+            // With no buffer queued this waits too: another thread may
+            // queue one, as Linux allows.
+            if self.gone() {
+                return -err::ENODEV;
             }
             if nonblocking {
                 return -err::EAGAIN;
@@ -671,6 +685,11 @@ mod tests {
     fn formats() {
         let f = Format { width: 160, height: 120, pixel: YUYV };
         assert_eq!((f.line(), f.size()), (320, 38400));
+        // Odd sizes: a line is as long as what convert() writes.
+        for pixel in [YUYV, YU12, RGB3, BGR3] {
+            let f = Format { width: 3, height: 3, pixel };
+            assert_eq!(convert(&[0; 9], 3, 3, f).len(), f.size() as usize);
+        }
         let f = Format { width: 160, height: 120, pixel: YU12 };
         assert_eq!(f.size(), 160 * 120 * 3 / 2);
         assert_eq!(nearest((160, 120), Format { width: 640, height: 480, pixel: RGB3 }), Format { width: 640, height: 480, pixel: RGB3 });

@@ -40,7 +40,32 @@ static void stripes(const char *what, const unsigned char *p, int w, int h, int 
     printf("\n");
 }
 
-int main(void) {
+/* `vt unplug`: streams until the camera is pulled out: DQBUF must end with
+ * ENODEV and poll with an error, not wait for ever. */
+static int unplug(int fd) {
+    int type = V4L2_BUF_TYPE_VIDEO_CAPTURE, n = 0;
+    struct v4l2_requestbuffers rb = {.count = 3, .type = type, .memory = V4L2_MEMORY_MMAP};
+    struct v4l2_buffer b = {.type = type, .memory = V4L2_MEMORY_MMAP};
+    ioctl(fd, VIDIOC_REQBUFS, &rb);
+    ioctl(fd, VIDIOC_STREAMON, &type);
+    /* Nothing queued yet: "try again", as on Linux. */
+    fcntl(fd, F_SETFL, O_RDWR | O_NONBLOCK);
+    int r = ioctl(fd, VIDIOC_DQBUF, &b);
+    printf("vt: nothing queued: DQBUF %d errno=%d\n", r, r ? errno : 0);
+    fcntl(fd, F_SETFL, O_RDWR);
+    for (b.index = 0; b.index < rb.count; b.index++) ioctl(fd, VIDIOC_QBUF, &b);
+    while (ioctl(fd, VIDIOC_DQBUF, &b) == 0) {
+        n++;
+        ioctl(fd, VIDIOC_QBUF, &b);
+    }
+    int e = errno;
+    struct pollfd p = {.fd = fd, .events = POLLIN};
+    r = poll(&p, 1, 5000);
+    printf("vt: unplugged after some=%d pictures: DQBUF errno=%d, poll %d error=%d\n", n > 0, e, r, !!(p.revents & (POLLERR | POLLHUP)));
+    return 0;
+}
+
+int main(int argc, char **argv) {
     struct stat st;
     if (stat("/dev/video0", &st) != 0) {
         printf("vt: no /dev/video0 errno=%d\n", errno);
@@ -52,6 +77,7 @@ int main(void) {
         printf("vt: open failed errno=%d\n", errno);
         return 1;
     }
+    if (argc > 1 && strcmp(argv[1], "unplug") == 0) return unplug(fd);
     struct v4l2_capability cap = {0};
     if (ioctl(fd, VIDIOC_QUERYCAP, &cap) != 0) {
         printf("vt: QUERYCAP failed errno=%d\n", errno);
