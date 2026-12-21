@@ -1454,6 +1454,9 @@ out of space
 Scaricati pieno
 Downloads is full
 
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, the compilers (C, C++, Rust, Go, Java, Python, JavaScript and more: compila <file> builds and runs it) and terminal tools (ripgrep, fd, delta, jq). Coming: drop-down terminal, interface inspector, Git status in Files folders and SSH keys in Settings.
+
 
 # About
 

@@ -1457,6 +1457,9 @@ kein Speicherplatz
 Scaricati pieno
 Downloads ist voll
 
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, die Compiler (C, C++, Rust, Go, Java, Python, JavaScript und mehr: compila <Datei> übersetzt und startet es) und Terminal-Werkzeuge (ripgrep, fd, delta, jq). Demnächst: ausklappbares Terminal, Oberflächen-Inspektor, Git-Status in Dateien-Ordnern und SSH-Schlüssel in den Einstellungen.
+
 
 # About
 

@@ -526,14 +526,16 @@ pub fn button_color(c: &mut Canvas, r: Rect, label: &str, bg: u32, fg: u32) {
 
 /// A round button with a Lucide symbol (a name of lucide.dev, or of the
 /// old glyphs): just UI's toolbar button.
-/// The badge of a sidebar row: a tinted circle with a white icon, 22 units in
-/// from the row's left edge. Every app's sidebar uses it, so the rows of
-/// Impostazioni, Orologio, Musica and the rest look alike; the label starts
-/// at `r.x + NAV_TEXT`.
-pub fn nav_badge(c: &mut Canvas, r: Rect, icon: &str, tint: u32) {
-    let (cx, cy) = (r.x + 22, r.y + r.h / 2);
-    c.fill_circle(cx, cy, 12, tint);
-    kit().icon_mid(c, icon, 14, cx, cy, WHITE);
+/// The icon of a sidebar row, plain in the text's colour (no coloured
+/// badge), 22 units in from the row's left edge. Every app's sidebar uses
+/// it, so the rows of Impostazioni, Orologio, Musica and the rest look
+/// alike; the label starts at `r.x + NAV_TEXT`. `tint` is no longer drawn.
+pub fn nav_badge(c: &mut Canvas, r: Rect, icon: &str, _tint: u32) {
+    nav_icon(c, r, icon, text_dim());
+}
+
+fn nav_icon(c: &mut Canvas, r: Rect, icon: &str, ink: u32) {
+    kit().icon_mid(c, icon, 16, r.x + 22, r.y + r.h / 2, ink);
 }
 
 /// Where the label of a sidebar row starts, after its [`nav_badge`].
@@ -545,8 +547,9 @@ pub const NAV_TEXT: i32 = 44;
 pub fn nav_row(c: &mut Canvas, r: Rect, radii: [i32; 4], icon: &str, tint: u32, label: &str, on: bool, hover: bool, room: i32) {
     let k = kit();
     k.segment(c, r, radii, "", None, on, hover, false, false);
-    nav_badge(c, r, icon, tint);
+    let _ = tint;
     let ink = if on { text() } else { text_dim() };
+    nav_icon(c, r, icon, ink);
     let f = if on { Font::Strong } else { Font::Body };
     k.text_fit(c, f, r.x + NAV_TEXT, r.y + r.h / 2, r.w - NAV_TEXT - 12 - room, label, ink);
 }
