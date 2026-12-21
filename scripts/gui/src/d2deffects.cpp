@@ -505,6 +505,183 @@ static void lists_and_layers(void)
     (void)p;
 }
 
+static ID2D1GradientStopCollection *stops(float r, float g, float b, float a, float r2, float g2, float b2, float a2,
+        D2D1_GAMMA gamma, D2D1_EXTEND_MODE extend)
+{
+    D2D1_GRADIENT_STOP s[2] = {{0, col(r, g, b, a)}, {1, col(r2, g2, b2, a2)}};
+    ID2D1GradientStopCollection *c = NULL;
+
+    ((ID2D1RenderTarget *)dc)->CreateGradientStopCollection(s, 2, gamma, extend, &c);
+    return c;
+}
+
+/* From x = 0 to "end", over the whole target. */
+static void gradient(ID2D1GradientStopCollection *c, float end_x)
+{
+    D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES desc = {{0, 0}, {end_x, 0}};
+    ID2D1LinearGradientBrush *brush = NULL;
+
+    begin(0, 0, 0, 1);
+    if (c && SUCCEEDED(dc->CreateLinearGradientBrush(desc, c, &brush)))
+    {
+        dc->FillRectangle(rc(0, 0, N, N), brush);
+        brush->Release();
+    }
+    end();
+}
+
+static void gradients_and_masks(void)
+{
+    D2D1_GRADIENT_STOP s[2] = {{0, col(1, 0, 0, 1)}, {1, col(0, 0, 1, 0)}};
+    D2D1_TRIANGLE triangle = {{0, 0}, {40, 0}, {0, 40}};
+    ID2D1GradientStopCollection1 *c1 = NULL;
+    ID2D1TessellationSink *sink;
+    ID2D1Mesh *mesh = NULL;
+    HRESULT hr;
+
+    gradient(stops(0, 0, 0, 1, 1, 1, 1, 1, D2D1_GAMMA_2_2, D2D1_EXTEND_MODE_CLAMP), 32);
+    check("gradient", 15, 5, 0xff7c7c7c, 2); check("gradient clamp", 40, 5, 0xffffffff, 1);
+    gradient(stops(0, 0, 0, 1, 1, 1, 1, 1, D2D1_GAMMA_2_2, D2D1_EXTEND_MODE_WRAP), 32);
+    check("gradient wrap", 39, 5, 0xff3c3c3c, 2);
+    gradient(stops(0, 0, 0, 1, 1, 1, 1, 1, D2D1_GAMMA_2_2, D2D1_EXTEND_MODE_MIRROR), 32);
+    check("gradient mirror", 39, 5, 0xffc3c3c3, 2);
+    gradient(stops(0, 0, 0, 1, 1, 1, 1, 1, D2D1_GAMMA_1_0, D2D1_EXTEND_MODE_CLAMP), 32);
+    check("gradient linear light", 15, 5, 0xffb8b8b8, 3);
+    /* White that fades away over black. */
+    gradient(stops(1, 1, 1, 1, 1, 1, 1, 0, D2D1_GAMMA_2_2, D2D1_EXTEND_MODE_CLAMP), 32);
+    check("gradient fading", 23, 5, 0xff444444, 3); check("gradient fading", 40, 5, 0xff000000, 1);
+
+    hr = dc->CreateGradientStopCollection(s, 2, D2D1_COLOR_SPACE_SRGB, D2D1_COLOR_SPACE_SRGB,
+            D2D1_BUFFER_PRECISION_8BPC_UNORM, D2D1_EXTEND_MODE_CLAMP, D2D1_COLOR_INTERPOLATION_MODE_PREMULTIPLIED, &c1);
+    check_true("gradient collection 1", hr == S_OK && c1 && c1->GetColorInterpolationMode() == D2D1_COLOR_INTERPOLATION_MODE_PREMULTIPLIED);
+    /* Premultiplied, the blue of a transparent stop never shows. */
+    gradient(c1, 32);
+    check("gradient premultiplied", 15, 5, 0xff830000, 3);
+
+    dc->SetAntialiasMode(D2D1_ANTIALIAS_MODE_ALIASED);
+    begin(0, 0, 0, 1);
+    hr = ((ID2D1RenderTarget *)dc)->CreateMesh(&mesh);
+    if (SUCCEEDED(hr) && SUCCEEDED(mesh->Open(&sink)))
+    {
+        sink->AddTriangles(&triangle, 1); sink->Close(); sink->Release();
+        dc->FillMesh(mesh, solid(0, 1, 0, 1));
+    }
+    end();
+    check("mesh", 5, 5, 0xff00ff00, 1); check("mesh", 35, 35, 0xff000000, 1);
+
+    /* The left half of the mask lets everything through, the right one nothing. */
+    begin(0, 0, 0, 1);
+    {
+        D2D1_RECT_F dst = rc(0, 0, 40, 40);
+        dc->FillOpacityMask(halves(0xffffffff, 0, 20), solid(1, 0, 1, 1), &dst, NULL);
+    }
+    end();
+    check("opacity mask", 5, 5, 0xffff00ff, 1); check("opacity mask", 35, 5, 0xff000000, 1); check("opacity mask", 50, 5, 0xff000000, 1);
+    dc->SetAntialiasMode(D2D1_ANTIALIAS_MODE_PER_PRIMITIVE);
+}
+
+static ID2D1PathGeometry *path_of(HRESULT (*what)(ID2D1GeometrySink *, void *, void *), void *a, void *b)
+{
+    ID2D1PathGeometry *path = NULL;
+    ID2D1GeometrySink *sink = NULL;
+    HRESULT hr;
+
+    ((ID2D1Factory *)factory)->CreatePathGeometry(&path);
+    path->Open(&sink);
+    hr = what(sink, a, b);
+    if (SUCCEEDED(hr)) hr = sink->Close();
+    sink->Release();
+    if (FAILED(hr)) { printf("BAD path %#lx\n", hr); ++bad; }
+    return path;
+}
+
+static void near_to(const char *name, float got, float want, float tolerance)
+{
+    ++done;
+    if (!(fabsf(got - want) <= tolerance)) ++bad;
+    printf("%s %s %.3f, wanted %.3f\n", fabsf(got - want) <= tolerance ? "ok" : "BAD", name, got, want);
+}
+
+static void geometries(void)
+{
+    static const struct { const char *name; D2D1_COMBINE_MODE mode; float area; int a, both, b; } modes[] =
+    {
+        {"union", D2D1_COMBINE_MODE_UNION, 1400, 1, 1, 1}, {"intersect", D2D1_COMBINE_MODE_INTERSECT, 200, 0, 1, 0},
+        {"xor", D2D1_COMBINE_MODE_XOR, 1200, 1, 0, 1}, {"exclude", D2D1_COMBINE_MODE_EXCLUDE, 600, 1, 0, 0},
+    };
+    ID2D1Factory *f = (ID2D1Factory *)factory;
+    ID2D1RectangleGeometry *r1, *r2, *r3;
+    D2D1_GEOMETRY_RELATION relation;
+    ID2D1EllipseGeometry *circle;
+    ID2D1RoundedRectangleGeometry *rounded;
+    D2D1_ELLIPSE e = {{32, 32}, 20, 20};
+    D2D1_ROUNDED_RECT rr = {{10, 10, 50, 50}, 10, 10};
+    D2D1_POINT_2F p, t, q;
+    ID2D1StrokeStyle *dashed = NULL, *round = NULL;
+    D2D1_STROKE_STYLE_PROPERTIES style = {D2D1_CAP_STYLE_FLAT, D2D1_CAP_STYLE_FLAT, D2D1_CAP_STYLE_FLAT,
+            D2D1_LINE_JOIN_MITER, 10, D2D1_DASH_STYLE_DASH, 0};
+    ID2D1PathGeometry *path;
+    D2D1_RECT_F bounds;
+    void *pair[2];
+    float v;
+    BOOL in;
+    int i;
+
+    f->CreateRectangleGeometry(rc(0, 0, 20, 40), &r1);
+    f->CreateRectangleGeometry(rc(10, 20, 50, 40), &r2);
+    f->CreateRectangleGeometry(rc(2, 2, 10, 10), &r3);
+    f->CreateEllipseGeometry(e, &circle);
+    f->CreateRoundedRectangleGeometry(rr, &rounded);
+    pair[0] = r1; pair[1] = r2;
+
+    for (i = 0; i < 4; ++i)
+    {
+        path = path_of([](ID2D1GeometrySink *sink, void *x, void *y) {
+            ID2D1Geometry **g = (ID2D1Geometry **)x;
+            return g[0]->CombineWithGeometry(g[1], (D2D1_COMBINE_MODE)*(int *)y, NULL, .25f, sink);
+        }, pair, (void *)&modes[i].mode);
+        path->ComputeArea(NULL, .25f, &v);
+        near_to(modes[i].name, v, modes[i].area, .5f);
+        begin(0, 0, 0, 1); dc->FillGeometry(path, solid(1, 1, 1, 1)); end();
+        check(modes[i].name, 5, 5, modes[i].a ? 0xffffffff : 0xff000000, 1);
+        check(modes[i].name, 15, 30, modes[i].both ? 0xffffffff : 0xff000000, 1);
+        check(modes[i].name, 40, 30, modes[i].b ? 0xffffffff : 0xff000000, 1);
+        path->Release();
+    }
+
+    r1->CompareWithGeometry(r2, NULL, .25f, &relation); check_true("compare overlap", relation == D2D1_GEOMETRY_RELATION_OVERLAP);
+    r1->CompareWithGeometry(r3, NULL, .25f, &relation); check_true("compare contains", relation == D2D1_GEOMETRY_RELATION_CONTAINS);
+    r3->CompareWithGeometry(r1, NULL, .25f, &relation); check_true("compare contained", relation == D2D1_GEOMETRY_RELATION_IS_CONTAINED);
+    r3->CompareWithGeometry(r2, NULL, .25f, &relation); check_true("compare disjoint", relation == D2D1_GEOMETRY_RELATION_DISJOINT);
+
+    r1->ComputeLength(NULL, .25f, &v); near_to("length", v, 120, .01f);
+    circle->ComputeLength(NULL, .01f, &v); near_to("length of a circle", v, 125.664f, .3f);
+    r1->ComputePointAtLength(30, NULL, .25f, &p, &t);
+    near_to("point at length x", p.x, 20, .01f); near_to("point at length y", p.y, 10, .01f); near_to("tangent", t.y, 1, .01f);
+
+    r1->GetWidenedBounds(4, NULL, NULL, .25f, &bounds);
+    near_to("widened left", bounds.left, -2, .01f); near_to("widened bottom", bounds.bottom, 42, .01f);
+    circle->GetBounds(NULL, &bounds); near_to("circle left", bounds.left, 12, .01f); near_to("circle bottom", bounds.bottom, 52, .01f);
+    rounded->GetBounds(NULL, &bounds); near_to("rounded top", bounds.top, 10, .01f); near_to("rounded right", bounds.right, 50, .01f);
+    q.x = 11; q.y = 11; rounded->FillContainsPoint(q, NULL, .25f, &in); check_true("corner is out", !in);
+    q.x = 30; q.y = 11; rounded->FillContainsPoint(q, NULL, .25f, &in); check_true("side is in", in);
+    q.x = 32; q.y = 13; circle->StrokeContainsPoint(q, 4, NULL, NULL, .25f, &in); check_true("on the stroke", in);
+    q.x = 32; q.y = 32; circle->StrokeContainsPoint(q, 4, NULL, NULL, .25f, &in); check_true("not on the stroke", !in);
+
+    /* Dashes of 8, starting at the left. */
+    f->CreateStrokeStyle(style, NULL, 0, &dashed);
+    p.x = 4; p.y = 20; q.x = 60; q.y = 20;
+    begin(0, 0, 0, 1); dc->DrawLine(p, q, solid(1, 0, 0, 1), 4, dashed); end();
+    check("dash", 8, 20, 0xffff0000, 1); check("dash", 16, 20, 0xff000000, 1); check("dash", 24, 20, 0xffff0000, 1); check("dash", 8, 24, 0xff000000, 1);
+    style.dashStyle = D2D1_DASH_STYLE_SOLID; style.startCap = style.endCap = D2D1_CAP_STYLE_ROUND; style.lineJoin = D2D1_LINE_JOIN_ROUND;
+    f->CreateStrokeStyle(style, NULL, 0, &round);
+    p.x = 20; q.x = 40;
+    begin(0, 0, 0, 1); dc->DrawLine(p, q, solid(1, 0, 0, 1), 20, round); end();
+    check("round cap", 13, 20, 0xffff0000, 1); check("round cap", 12, 12, 0xff000000, 1); check("round cap", 47, 20, 0xffff0000, 1);
+    begin(0, 0, 0, 1); dc->DrawRectangle(rc(20, 20, 44, 44), solid(0, 1, 0, 1), 16, round); end();
+    check("round join", 32, 14, 0xff00ff00, 1); check("round join", 13, 13, 0xff000000, 1); check("round join", 32, 32, 0xff000000, 1);
+}
+
 int main(void)
 {
     HRESULT (WINAPI *create)(D2D1_FACTORY_TYPE, REFIID, const D2D1_FACTORY_OPTIONS *, void **);
@@ -537,6 +714,8 @@ int main(void)
     builtins();
     custom();
     lists_and_layers();
+    gradients_and_masks();
+    geometries();
     printf("d2deffects: %d checks, %d bad\n", done, bad);
     return bad;
 }

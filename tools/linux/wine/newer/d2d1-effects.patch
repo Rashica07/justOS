@@ -1,9 +1,10 @@
 Direct2D's effects, layers, composite and blend modes, colour contexts,
-command lists as images. The new files effect_render.c and effect_objects.c
-are next to this patch. For Wine 11.23's d2d1.
+command lists as images, gradients, meshes, opacity masks, stroke styles and
+the operations on geometries. The new files effect_render.c, effect_objects.c
+and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 
---- a/dlls/d2d1/bitmap.c	2026-12-21 21:34:08.383299539 +0000
-+++ b/dlls/d2d1/bitmap.c	2026-12-21 21:38:54.476923601 +0000
+--- a/dlls/d2d1/bitmap.c
++++ b/dlls/d2d1/bitmap.c
 @@ -392,6 +392,20 @@
      return FALSE;
  }
@@ -25,9 +26,262 @@ are next to this patch. For Wine 11.23's d2d1.
  static void d2d_bitmap_init(struct d2d_bitmap *bitmap, struct d2d_device_context *context,
          ID3D11Resource *resource, D2D1_SIZE_U size, const D2D1_BITMAP_PROPERTIES1 *desc)
  {
---- a/dlls/d2d1/brush.c	2026-12-21 21:34:08.383351737 +0000
-+++ b/dlls/d2d1/brush.c	2026-12-21 21:43:08.609493423 +0000
-@@ -1149,6 +1149,8 @@
+--- a/dlls/d2d1/brush.c
++++ b/dlls/d2d1/brush.c
+@@ -31,6 +31,7 @@
+     TRACE("iface %p, iid %s, out %p.\n", iface, debugstr_guid(iid), out);
+ 
+     if (IsEqualGUID(iid, &IID_ID2D1GradientStopCollection)
++            || IsEqualGUID(iid, &IID_ID2D1GradientStopCollection1)
+             || IsEqualGUID(iid, &IID_ID2D1Resource)
+             || IsEqualGUID(iid, &IID_IUnknown))
+     {
+@@ -91,44 +92,123 @@
+     return gradient->stop_count;
+ }
+ 
++static float d2d_srgb_to_linear(float c)
++{
++    if (c <= 0.0f)
++        return 0.0f;
++    return c <= 0.04045f ? c / 12.92f : powf((c + 0.055f) / 1.055f, 2.4f);
++}
++
++static float d2d_linear_to_srgb(float c)
++{
++    if (c <= 0.0f)
++        return 0.0f;
++    return c <= 0.0031308f ? c * 12.92f : 1.055f * powf(c, 1.0f / 2.4f) - 0.055f;
++}
++
++/* The stops as a program of Direct2D 1.0 sees them, in sRGB. */
+ static void STDMETHODCALLTYPE d2d_gradient_GetGradientStops(ID2D1GradientStopCollection *iface,
+         D2D1_GRADIENT_STOP *stops, UINT32 stop_count)
+ {
+     struct d2d_gradient *gradient = impl_from_ID2D1GradientStopCollection(iface);
++    unsigned int i;
+ 
+     TRACE("iface %p, stops %p, stop_count %u.\n", iface, stops, stop_count);
+ 
+-    memcpy(stops, gradient->stops, min(gradient->stop_count, stop_count) * sizeof(*stops));
++    stop_count = min(gradient->stop_count, stop_count);
++    memcpy(stops, gradient->stops, stop_count * sizeof(*stops));
++    if (gradient->pre_space != D2D1_COLOR_SPACE_SCRGB)
++        return;
++    for (i = 0; i < stop_count; ++i)
++    {
++        stops[i].color.r = d2d_linear_to_srgb(stops[i].color.r);
++        stops[i].color.g = d2d_linear_to_srgb(stops[i].color.g);
++        stops[i].color.b = d2d_linear_to_srgb(stops[i].color.b);
++    }
+ }
+ 
+ static D2D1_GAMMA STDMETHODCALLTYPE d2d_gradient_GetColorInterpolationGamma(ID2D1GradientStopCollection *iface)
+ {
+-    FIXME("iface %p stub!\n", iface);
++    struct d2d_gradient *gradient = impl_from_ID2D1GradientStopCollection(iface);
+ 
+-    return D2D1_GAMMA_1_0;
++    TRACE("iface %p.\n", iface);
++
++    return gradient->pre_space == D2D1_COLOR_SPACE_SCRGB ? D2D1_GAMMA_1_0 : D2D1_GAMMA_2_2;
+ }
+ 
+ static D2D1_EXTEND_MODE STDMETHODCALLTYPE d2d_gradient_GetExtendMode(ID2D1GradientStopCollection *iface)
+ {
+-    FIXME("iface %p stub!\n", iface);
++    struct d2d_gradient *gradient = impl_from_ID2D1GradientStopCollection(iface);
++
++    TRACE("iface %p.\n", iface);
++
++    return gradient->extend_mode;
++}
++
++static struct d2d_gradient *impl_from_ID2D1GradientStopCollection1(ID2D1GradientStopCollection1 *iface)
++{
++    return impl_from_ID2D1GradientStopCollection((ID2D1GradientStopCollection *)iface);
++}
++
++static void STDMETHODCALLTYPE d2d_gradient_GetGradientStops1(ID2D1GradientStopCollection1 *iface,
++        D2D1_GRADIENT_STOP *stops, UINT32 stop_count)
++{
++    struct d2d_gradient *gradient = impl_from_ID2D1GradientStopCollection1(iface);
++
++    TRACE("iface %p, stops %p, stop_count %u.\n", iface, stops, stop_count);
++
++    memcpy(stops, gradient->stops, min(gradient->stop_count, stop_count) * sizeof(*stops));
++}
++
++static D2D1_COLOR_SPACE STDMETHODCALLTYPE d2d_gradient_GetPreInterpolationSpace(ID2D1GradientStopCollection1 *iface)
++{
++    TRACE("iface %p.\n", iface);
++
++    return impl_from_ID2D1GradientStopCollection1(iface)->pre_space;
++}
++
++static D2D1_COLOR_SPACE STDMETHODCALLTYPE d2d_gradient_GetPostInterpolationSpace(ID2D1GradientStopCollection1 *iface)
++{
++    TRACE("iface %p.\n", iface);
++
++    return impl_from_ID2D1GradientStopCollection1(iface)->post_space;
++}
++
++static D2D1_BUFFER_PRECISION STDMETHODCALLTYPE d2d_gradient_GetBufferPrecision(ID2D1GradientStopCollection1 *iface)
++{
++    TRACE("iface %p.\n", iface);
++
++    return impl_from_ID2D1GradientStopCollection1(iface)->precision;
++}
++
++static D2D1_COLOR_INTERPOLATION_MODE STDMETHODCALLTYPE d2d_gradient_GetColorInterpolationMode(
++        ID2D1GradientStopCollection1 *iface)
++{
++    TRACE("iface %p.\n", iface);
+ 
+-    return D2D1_EXTEND_MODE_CLAMP;
++    return impl_from_ID2D1GradientStopCollection1(iface)->interpolation_mode;
+ }
+ 
+-static const struct ID2D1GradientStopCollectionVtbl d2d_gradient_vtbl =
++static const struct ID2D1GradientStopCollection1Vtbl d2d_gradient_vtbl =
+ {
+-    d2d_gradient_QueryInterface,
+-    d2d_gradient_AddRef,
+-    d2d_gradient_Release,
+-    d2d_gradient_GetFactory,
+-    d2d_gradient_GetGradientStopCount,
+-    d2d_gradient_GetGradientStops,
+-    d2d_gradient_GetColorInterpolationGamma,
+-    d2d_gradient_GetExtendMode,
++    (void *)d2d_gradient_QueryInterface,
++    (void *)d2d_gradient_AddRef,
++    (void *)d2d_gradient_Release,
++    (void *)d2d_gradient_GetFactory,
++    (void *)d2d_gradient_GetGradientStopCount,
++    (void *)d2d_gradient_GetGradientStops,
++    (void *)d2d_gradient_GetColorInterpolationGamma,
++    (void *)d2d_gradient_GetExtendMode,
++    d2d_gradient_GetGradientStops1,
++    d2d_gradient_GetPreInterpolationSpace,
++    d2d_gradient_GetPostInterpolationSpace,
++    d2d_gradient_GetBufferPrecision,
++    d2d_gradient_GetColorInterpolationMode,
+ };
+ 
+-HRESULT d2d_gradient_create(ID2D1Factory *factory, ID3D11Device1 *device, const D2D1_GRADIENT_STOP *stops,
+-        UINT32 stop_count, D2D1_GAMMA gamma, D2D1_EXTEND_MODE extend_mode, struct d2d_gradient **out)
++HRESULT d2d_gradient_create1(ID2D1Factory *factory, ID3D11Device1 *device, const D2D1_GRADIENT_STOP *stops,
++        UINT32 stop_count, D2D1_COLOR_SPACE pre_space, D2D1_COLOR_SPACE post_space, D2D1_BUFFER_PRECISION precision,
++        D2D1_EXTEND_MODE extend_mode, D2D1_COLOR_INTERPOLATION_MODE interpolation_mode, struct d2d_gradient **out)
+ {
+     D3D11_SHADER_RESOURCE_VIEW_DESC srv_desc;
+     D3D11_SUBRESOURCE_DATA buffer_data;
+@@ -139,8 +219,11 @@
+     ID3D11Buffer *buffer;
+     unsigned int i;
+     HRESULT hr;
++    float a;
+ 
+     *out = NULL;
++    if (!stop_count || stop_count > 0xffff)
++        return E_INVALIDARG;
+     if (!(data = calloc(stop_count, 2 * sizeof(*data))))
+     {
+         ERR("Failed to allocate data.\n");
+@@ -149,10 +232,11 @@
+ 
+     for (i = 0; i < stop_count; ++i)
+     {
++        a = interpolation_mode == D2D1_COLOR_INTERPOLATION_MODE_PREMULTIPLIED ? stops[i].color.a : 1.0f;
+         data[i * 2].x = stops[i].position;
+-        data[i * 2 + 1].x = stops[i].color.r;
+-        data[i * 2 + 1].y = stops[i].color.g;
+-        data[i * 2 + 1].z = stops[i].color.b;
++        data[i * 2 + 1].x = stops[i].color.r * a;
++        data[i * 2 + 1].y = stops[i].color.g * a;
++        data[i * 2 + 1].z = stops[i].color.b * a;
+         data[i * 2 + 1].w = stops[i].color.a;
+     }
+ 
+@@ -193,15 +277,27 @@
+         return E_OUTOFMEMORY;
+     }
+ 
+-    if (gamma != D2D1_GAMMA_2_2)
+-        FIXME("Ignoring gamma %#x.\n", gamma);
+-    if (extend_mode != D2D1_EXTEND_MODE_CLAMP)
+-        FIXME("Ignoring extend mode %#x.\n", extend_mode);
+-
+-    gradient->ID2D1GradientStopCollection_iface.lpVtbl = &d2d_gradient_vtbl;
++    gradient->ID2D1GradientStopCollection_iface.lpVtbl = (const ID2D1GradientStopCollectionVtbl *)&d2d_gradient_vtbl;
+     gradient->refcount = 1;
+     ID2D1Factory_AddRef(gradient->factory = factory);
+     gradient->view = view;
++    gradient->pre_space = pre_space;
++    gradient->post_space = post_space;
++    gradient->precision = precision;
++    gradient->extend_mode = extend_mode;
++    gradient->interpolation_mode = interpolation_mode;
++
++    /* What sample_gradient() of the pixel shader does with the position and with the colour. */
++    if (extend_mode == D2D1_EXTEND_MODE_WRAP)
++        gradient->flags |= 0x10000;
++    else if (extend_mode == D2D1_EXTEND_MODE_MIRROR)
++        gradient->flags |= 0x20000;
++    if (interpolation_mode == D2D1_COLOR_INTERPOLATION_MODE_PREMULTIPLIED)
++        gradient->flags |= 0x40000;
++    if (pre_space == D2D1_COLOR_SPACE_SCRGB && post_space == D2D1_COLOR_SPACE_SRGB)
++        gradient->flags |= 0x80000;
++    else if (pre_space == D2D1_COLOR_SPACE_SRGB && post_space == D2D1_COLOR_SPACE_SCRGB)
++        gradient->flags |= 0x100000;
+ 
+     gradient->stop_count = stop_count;
+     if (!(gradient->stops = calloc(stop_count, sizeof(*stops))))
+@@ -218,11 +314,42 @@
+     return S_OK;
+ }
+ 
++HRESULT d2d_gradient_create(ID2D1Factory *factory, ID3D11Device1 *device, const D2D1_GRADIENT_STOP *stops,
++        UINT32 stop_count, D2D1_GAMMA gamma, D2D1_EXTEND_MODE extend_mode, struct d2d_gradient **out)
++{
++    D2D1_COLOR_SPACE pre_space = D2D1_COLOR_SPACE_SRGB;
++    D2D1_GRADIENT_STOP *linear = NULL;
++    unsigned int i;
++    HRESULT hr;
++
++    *out = NULL;
++    /* The stops are always given in sRGB here; only the interpolation is in linear light. */
++    if (gamma == D2D1_GAMMA_1_0)
++    {
++        if (!(linear = calloc(stop_count, sizeof(*linear))))
++            return E_OUTOFMEMORY;
++        for (i = 0; i < stop_count; ++i)
++        {
++            linear[i] = stops[i];
++            linear[i].color.r = d2d_srgb_to_linear(stops[i].color.r);
++            linear[i].color.g = d2d_srgb_to_linear(stops[i].color.g);
++            linear[i].color.b = d2d_srgb_to_linear(stops[i].color.b);
++        }
++        pre_space = D2D1_COLOR_SPACE_SCRGB;
++    }
++
++    hr = d2d_gradient_create1(factory, device, linear ? linear : stops, stop_count, pre_space,
++            D2D1_COLOR_SPACE_SRGB, D2D1_BUFFER_PRECISION_8BPC_UNORM, extend_mode,
++            D2D1_COLOR_INTERPOLATION_MODE_STRAIGHT, out);
++    free(linear);
++    return hr;
++}
++
+ static struct d2d_gradient *unsafe_impl_from_ID2D1GradientStopCollection(ID2D1GradientStopCollection *iface)
+ {
+     if (!iface)
+         return NULL;
+-    assert(iface->lpVtbl == &d2d_gradient_vtbl);
++    assert(iface->lpVtbl == (const ID2D1GradientStopCollectionVtbl *)&d2d_gradient_vtbl);
+     return CONTAINING_RECORD(iface, struct d2d_gradient, ID2D1GradientStopCollection_iface);
+ }
+ 
+@@ -1149,6 +1276,8 @@
      {
          if (brush->u.image.image)
              ID2D1Image_Release(brush->u.image.image);
@@ -36,7 +290,7 @@ are next to this patch. For Wine 11.23's d2d1.
          d2d_brush_destroy(brush);
      }
  
-@@ -1370,7 +1372,45 @@
+@@ -1370,7 +1499,45 @@
      }
  }
  
@@ -83,7 +337,25 @@ are next to this patch. For Wine 11.23's d2d1.
  {
      float theta, sin_theta, cos_theta;
      float dpi_scale, d, s1, s2, t, u;
-@@ -1457,6 +1497,13 @@
+@@ -1404,7 +1571,7 @@
+             b = brush->transform;
+             d2d_point_transform(&cb->u.linear.start, &b, brush->u.linear.start.x, brush->u.linear.start.y);
+             d2d_point_transform(&cb->u.linear.end, &b, brush->u.linear.end.x, brush->u.linear.end.y);
+-            cb->u.linear.stop_count = brush->u.linear.gradient->stop_count;
++            cb->u.linear.stop_count = brush->u.linear.gradient->stop_count | brush->u.linear.gradient->flags;
+ 
+             return TRUE;
+ 
+@@ -1446,7 +1613,7 @@
+             t = sqrtf(s1 - s2);
+             d2d_point_set(&cb->u.radial.rb, t * -sin_theta, t * cos_theta);
+ 
+-            cb->u.radial.stop_count = brush->u.radial.gradient->stop_count;
++            cb->u.radial.stop_count = brush->u.radial.gradient->stop_count | brush->u.radial.gradient->flags;
+ 
+             return TRUE;
+ 
+@@ -1457,6 +1624,13 @@
  
              if (brush->type == D2D_BRUSH_TYPE_BITMAP)
                  bitmap = brush->u.bitmap.bitmap;
@@ -97,7 +369,7 @@ are next to this patch. For Wine 11.23's d2d1.
              else
              {
                  if (FAILED(ID2D1Image_QueryInterface(brush->u.image.image, &IID_ID2D1Bitmap, (void **)&image_bitmap)))
-@@ -1471,10 +1518,10 @@
+@@ -1471,10 +1645,10 @@
  
              /* Scale for bitmap size and dpi. */
              b = brush->transform;
@@ -110,7 +382,7 @@ are next to this patch. For Wine 11.23's d2d1.
              b._12 *= dpi_scale;
              b._22 *= dpi_scale;
  
-@@ -1557,6 +1604,14 @@
+@@ -1557,6 +1731,14 @@
      ID2D1Bitmap *image_bitmap;
      struct d2d_bitmap *bitmap;
  
@@ -125,8 +397,8 @@ are next to this patch. For Wine 11.23's d2d1.
      if (FAILED(ID2D1Image_QueryInterface(brush->u.image.image, &IID_ID2D1Bitmap, (void **)&image_bitmap)))
      {
          FIXME("Only image brushes with bitmaps are supported.\n");
---- a/dlls/d2d1/d2d1_private.h	2026-12-21 21:34:08.383422475 +0000
-+++ b/dlls/d2d1/d2d1_private.h	2026-12-21 21:43:08.608941274 +0000
+--- a/dlls/d2d1/d2d1_private.h
++++ b/dlls/d2d1/d2d1_private.h
 @@ -206,6 +206,7 @@
      ID3D11Buffer *vb;
      ID3D11RasterizerState *rs;
@@ -156,7 +428,28 @@ are next to this patch. For Wine 11.23's d2d1.
  };
  
  HRESULT d2d_d3d_create_render_target(struct d2d_device *device, IDXGISurface *surface, IUnknown *outer_unknown,
-@@ -361,6 +376,7 @@
+@@ -312,11 +327,20 @@
+     ID3D11ShaderResourceView *view;
+     D2D1_GRADIENT_STOP *stops;
+     UINT32 stop_count;
++    UINT32 flags;
++    D2D1_COLOR_SPACE pre_space, post_space;
++    D2D1_BUFFER_PRECISION precision;
++    D2D1_EXTEND_MODE extend_mode;
++    D2D1_COLOR_INTERPOLATION_MODE interpolation_mode;
+ };
+ 
+ HRESULT d2d_gradient_create(ID2D1Factory *factory, ID3D11Device1 *device, const D2D1_GRADIENT_STOP *stops,
+         UINT32 stop_count, D2D1_GAMMA gamma, D2D1_EXTEND_MODE extend_mode,
+         struct d2d_gradient **gradient);
++HRESULT d2d_gradient_create1(ID2D1Factory *factory, ID3D11Device1 *device, const D2D1_GRADIENT_STOP *stops,
++        UINT32 stop_count, D2D1_COLOR_SPACE pre_space, D2D1_COLOR_SPACE post_space, D2D1_BUFFER_PRECISION precision,
++        D2D1_EXTEND_MODE extend_mode, D2D1_COLOR_INTERPOLATION_MODE interpolation_mode,
++        struct d2d_gradient **gradient);
+ 
+ struct d2d_brush
+ {
+@@ -361,6 +385,7 @@
              D2D1_EXTEND_MODE extend_mode_y;
              D2D1_INTERPOLATION_MODE interpolation_mode;
              D2D1_RECT_F source_rect;
@@ -164,7 +457,7 @@ are next to this patch. For Wine 11.23's d2d1.
          } image;
      } u;
  };
-@@ -381,7 +397,8 @@
+@@ -381,7 +406,8 @@
          struct d2d_brush **brush);
  void d2d_brush_bind_resources(struct d2d_brush *brush, struct d2d_device_context *context,
          unsigned int brush_idx);
@@ -174,7 +467,15 @@ are next to this patch. For Wine 11.23's d2d1.
  struct d2d_brush *unsafe_impl_from_ID2D1Brush(ID2D1Brush *iface);
  
  struct d2d_stroke_style
-@@ -458,6 +475,7 @@
+@@ -432,6 +458,7 @@
+ };
+ 
+ HRESULT d2d_mesh_create(ID2D1Factory *factory, struct d2d_mesh **mesh);
++struct d2d_mesh *unsafe_impl_from_ID2D1Mesh(ID2D1Mesh *iface);
+ 
+ struct d2d_bitmap
+ {
+@@ -458,6 +485,7 @@
  HRESULT d2d_bitmap_create_from_wic_bitmap(struct d2d_device_context *context, IWICBitmapSource *bitmap_source,
          const D2D1_BITMAP_PROPERTIES1 *desc, struct d2d_bitmap **bitmap);
  unsigned int d2d_get_bitmap_options_for_surface(IDXGISurface *surface);
@@ -182,7 +483,31 @@ are next to this patch. For Wine 11.23's d2d1.
  struct d2d_bitmap *unsafe_impl_from_ID2D1Bitmap(ID2D1Bitmap *iface);
  
  struct d2d_sprite
-@@ -684,6 +702,8 @@
+@@ -655,6 +683,23 @@
+         D2D1_FILL_MODE fill_mode, ID2D1Geometry **src_geometries, unsigned int geometry_count);
+ struct d2d_geometry *unsafe_impl_from_ID2D1Geometry(ID2D1Geometry *iface);
+ 
++HRESULT d2d_geometry_combine(ID2D1Geometry *geometry, ID2D1Geometry *other, D2D1_COMBINE_MODE mode,
++        const D2D1_MATRIX_3X2_F *transform, float tolerance, ID2D1SimplifiedGeometrySink *sink);
++HRESULT d2d_geometry_compare(ID2D1Geometry *geometry, ID2D1Geometry *other, const D2D1_MATRIX_3X2_F *transform,
++        float tolerance, D2D1_GEOMETRY_RELATION *relation);
++HRESULT d2d_geometry_length(ID2D1Geometry *geometry, const D2D1_MATRIX_3X2_F *transform,
++        float tolerance, float *length);
++HRESULT d2d_geometry_outline(ID2D1Geometry *geometry, const D2D1_MATRIX_3X2_F *transform,
++        float tolerance, ID2D1SimplifiedGeometrySink *sink);
++HRESULT d2d_geometry_point_at_length(ID2D1Geometry *geometry, float length, const D2D1_MATRIX_3X2_F *transform,
++        float tolerance, D2D1_POINT_2F *point, D2D1_POINT_2F *tangent);
++HRESULT d2d_geometry_stroke_contains(ID2D1Geometry *geometry, D2D1_POINT_2F point, float width,
++        ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform, float tolerance, BOOL *contains);
++HRESULT d2d_geometry_widen(ID2D1Geometry *geometry, float width, ID2D1StrokeStyle *stroke_style,
++        const D2D1_MATRIX_3X2_F *transform, float tolerance, ID2D1SimplifiedGeometrySink *sink);
++HRESULT d2d_geometry_widened_bounds(ID2D1Geometry *geometry, float width, ID2D1StrokeStyle *stroke_style,
++        const D2D1_MATRIX_3X2_F *transform, float tolerance, D2D1_RECT_F *bounds);
++
+ struct d2d_geometry_realization
+ {
+     ID2D1GeometryRealization ID2D1GeometryRealization_iface;
+@@ -684,6 +729,8 @@
      ID3D10Blob *precompiled_shape_ps;
  
      struct d2d_indexed_objects shaders;
@@ -191,7 +516,7 @@ are next to this patch. For Wine 11.23's d2d1.
  };
  
  struct d2d_device *unsafe_impl_from_ID2D1Device(ID2D1Device1 *iface);
-@@ -816,24 +836,55 @@
+@@ -816,24 +863,55 @@
      ID2D1DrawInfo ID2D1DrawInfo_iface;
      LONG refcount;
  
@@ -206,8 +531,8 @@ are next to this patch. For Wine 11.23's d2d1.
 +    D2D1_INPUT_DESCRIPTION inputs[16];
 +    D2D1_BUFFER_PRECISION precision;
 +    struct d2d_resource_texture *textures[16];
- };
- 
++};
++
 +struct d2d_resource_texture
 +{
 +    ID2D1ResourceTexture ID2D1ResourceTexture_iface;
@@ -218,8 +543,8 @@ are next to this patch. For Wine 11.23's d2d1.
 +    ID3D11SamplerState *sampler;
 +    UINT32 dimensions;
 +    UINT32 extents[3];
-+};
-+
+ };
+ 
 +HRESULT d2d_resource_texture_create(ID3D11Device1 *device, const D2D1_RESOURCE_TEXTURE_PROPERTIES *desc,
 +        const BYTE *data, const UINT32 *strides, UINT32 data_size, ID2D1ResourceTexture **texture);
 +struct d2d_resource_texture *unsafe_impl_from_ID2D1ResourceTexture(ID2D1ResourceTexture *iface);
@@ -255,7 +580,7 @@ are next to this patch. For Wine 11.23's d2d1.
  };
  
  struct d2d_transform_graph
-@@ -841,7 +892,6 @@
+@@ -841,7 +919,6 @@
      ID2D1TransformGraph ID2D1TransformGraph_iface;
      LONG refcount;
  
@@ -263,7 +588,7 @@ are next to this patch. For Wine 11.23's d2d1.
      unsigned int input_count;
  
      struct d2d_transform_node *output;
-@@ -865,7 +915,37 @@
+@@ -865,7 +942,37 @@
      ID2D1Image **inputs;
      size_t inputs_size;
      size_t input_count;
@@ -302,9 +627,39 @@ are next to this patch. For Wine 11.23's d2d1.
  
  HRESULT d2d_effect_create(struct d2d_device_context *context, const CLSID *effect_id,
          ID2D1Effect **effect);
---- a/dlls/d2d1/device.c	2026-12-21 21:34:08.383470655 +0000
-+++ b/dlls/d2d1/device.c	2026-12-21 21:43:08.618287852 +0000
-@@ -116,6 +116,17 @@
+@@ -1044,6 +1151,14 @@
+     d2d_point_transform(&segment->point3, matrix, segment->point3.x, segment->point3.y);
+ }
+ 
++static inline void d2d_rect_set(D2D1_RECT_F *dst, float left, float top, float right, float bottom)
++{
++    dst->left = left;
++    dst->top = top;
++    dst->right = right;
++    dst->bottom = bottom;
++}
++
+ static inline void d2d_rect_expand(D2D1_RECT_F *dst, const D2D1_POINT_2F *point)
+ {
+     if (point->x < dst->left)
+--- a/dlls/d2d1/device.c
++++ b/dlls/d2d1/device.c
+@@ -64,14 +64,6 @@
+         dst->bottom = src->bottom;
+ }
+ 
+-static void d2d_rect_set(D2D1_RECT_F *dst, float left, float top, float right, float bottom)
+-{
+-    dst->left = left;
+-    dst->top = top;
+-    dst->right = right;
+-    dst->bottom = bottom;
+-}
+-
+ static void d2d_size_set(D2D1_SIZE_U *dst, float width, float height)
+ {
+     dst->width = width;
+@@ -116,6 +108,17 @@
      --stack->count;
  }
  
@@ -322,7 +677,7 @@ are next to this patch. For Wine 11.23's d2d1.
  static void d2d_device_context_draw(struct d2d_device_context *render_target, enum d2d_shape_type shape_type,
          ID3D11Buffer *ib, unsigned int index_count, ID3D11Buffer *vb, unsigned int vb_stride,
          struct d2d_brush *brush, struct d2d_brush *opacity_brush)
-@@ -174,7 +185,13 @@
+@@ -174,7 +177,13 @@
      ID3D11DeviceContext1_OMSetRenderTargets(context, 1, &render_target->target.bitmap->rtv, NULL);
      if (brush)
      {
@@ -337,7 +692,7 @@ are next to this patch. For Wine 11.23's d2d1.
          d2d_brush_bind_resources(brush, render_target, 0);
      }
      else
-@@ -270,6 +287,18 @@
+@@ -270,6 +279,18 @@
      {
          unsigned int i, j, k;
  
@@ -356,7 +711,7 @@ are next to this patch. For Wine 11.23's d2d1.
          d2d_clip_stack_cleanup(&context->clip_stack);
          IDWriteRenderingParams_Release(context->default_text_rendering_params);
          if (context->text_rendering_params)
-@@ -773,8 +802,12 @@
+@@ -773,8 +794,12 @@
      D3D11_MAPPED_SUBRESOURCE map_desc;
      ID3D11DeviceContext *d3d_context;
      struct d2d_ps_cb *cb_data;
@@ -369,7 +724,7 @@ are next to this patch. For Wine 11.23's d2d1.
      ID3D11Device1_GetImmediateContext(context->d3d_device, &d3d_context);
  
      if (FAILED(hr = ID3D11DeviceContext_Map(d3d_context, (ID3D11Resource *)context->ps_cb,
-@@ -790,9 +823,9 @@
+@@ -790,9 +815,9 @@
      cb_data->is_arc = is_arc;
      cb_data->pad[0] = 0;
      cb_data->pad[1] = 0;
@@ -381,7 +736,7 @@ are next to this patch. For Wine 11.23's d2d1.
          WARN("Failed to initialize opacity brush buffer.\n");
  
      ID3D11DeviceContext_Unmap(d3d_context, (ID3D11Resource *)context->ps_cb, 0);
-@@ -833,13 +866,13 @@
+@@ -833,13 +858,13 @@
  
      w = &context->drawing_state.transform;
  
@@ -397,7 +752,241 @@ are next to this patch. For Wine 11.23's d2d1.
      cb_data->transform_rty.x = w->_12 * tmp_y;
      cb_data->transform_rty.y = w->_22 * tmp_y;
      cb_data->transform_rty.z = w->_32 * tmp_y;
-@@ -1192,6 +1225,13 @@
+@@ -972,6 +997,52 @@
+     }
+ }
+ 
++static void d2d_device_context_fill_geometry(struct d2d_device_context *render_target,
++        const struct d2d_geometry *geometry, struct d2d_brush *brush, struct d2d_brush *opacity_brush);
++
++/* Whether a stroke is not just a solid line with flat ends and pointed corners, which is what
++ * the outline shaders draw. */
++static bool d2d_stroke_style_needs_widen(const D2D1_STROKE_STYLE_PROPERTIES1 *desc)
++{
++    return desc->dashStyle != D2D1_DASH_STYLE_SOLID || desc->startCap != D2D1_CAP_STYLE_FLAT
++            || desc->endCap != D2D1_CAP_STYLE_FLAT || desc->lineJoin == D2D1_LINE_JOIN_BEVEL
++            || desc->lineJoin == D2D1_LINE_JOIN_ROUND;
++}
++
++/* Fill what the stroke covers. "stroke_width" is already in the units of the geometry. */
++static bool d2d_device_context_draw_styled_geometry(struct d2d_device_context *context, ID2D1Geometry *geometry,
++        struct d2d_brush *brush, float stroke_width, const struct d2d_stroke_style *style)
++{
++    const D2D1_MATRIX_3X2_F *m = &context->drawing_state.transform;
++    struct d2d_stroke_style plain = *style;
++    ID2D1PathGeometry *path;
++    ID2D1GeometrySink *sink;
++    float tolerance;
++    HRESULT hr;
++
++    /* How the transform changes the pen was worked out before. */
++    plain.desc.transformType = D2D1_STROKE_TRANSFORM_TYPE_NORMAL;
++    tolerance = D2D1_DEFAULT_FLATTENING_TOLERANCE
++            / max(1e-3f, max(hypotf(m->_11, m->_12), hypotf(m->_21, m->_22)));
++
++    if (FAILED(hr = ID2D1Factory_CreatePathGeometry(context->factory, &path)))
++        return false;
++    if (SUCCEEDED(hr = ID2D1PathGeometry_Open(path, &sink)))
++    {
++        hr = d2d_geometry_widen(geometry, stroke_width, (ID2D1StrokeStyle *)&plain.ID2D1StrokeStyle1_iface,
++                NULL, tolerance, (ID2D1SimplifiedGeometrySink *)sink);
++        if (SUCCEEDED(hr))
++            hr = ID2D1GeometrySink_Close(sink);
++        ID2D1GeometrySink_Release(sink);
++    }
++    if (SUCCEEDED(hr))
++        d2d_device_context_fill_geometry(context, unsafe_impl_from_ID2D1Geometry((ID2D1Geometry *)path), brush, NULL);
++    else
++        WARN("Failed to widen geometry %p, hr %#lx.\n", geometry, hr);
++    ID2D1PathGeometry_Release(path);
++    return SUCCEEDED(hr);
++}
++
+ static void STDMETHODCALLTYPE d2d_device_context_DrawGeometry(ID2D1DeviceContext6 *iface,
+         ID2D1Geometry *geometry, ID2D1Brush *brush, float stroke_width, ID2D1StrokeStyle *stroke_style)
+ {
+@@ -999,13 +1070,21 @@
+         return;
+     }
+ 
+-    if (stroke_style)
+-        FIXME("Ignoring stroke style %p.\n", stroke_style);
+-
+     if (stroke_style_impl)
+     {
+-        if (stroke_style_impl->desc.transformType == D2D1_STROKE_TRANSFORM_TYPE_FIXED)
+-            stroke_width /= context->drawing_state.transform.m11;
++        const D2D1_MATRIX_3X2_F *m = &context->drawing_state.transform;
++        float scale = sqrtf(fabsf(m->_11 * m->_22 - m->_12 * m->_21));
++
++        if (stroke_style_impl->desc.transformType == D2D1_STROKE_TRANSFORM_TYPE_HAIRLINE)
++            stroke_width = context->drawing_state.unitMode == D2D1_UNIT_MODE_PIXELS ? 1.0f
++                    : 96.0f / d2d_device_context_dpi_x(context);
++        if (stroke_style_impl->desc.transformType != D2D1_STROKE_TRANSFORM_TYPE_NORMAL && scale > 0.0f)
++            stroke_width /= scale;
++
++        if (d2d_stroke_style_needs_widen(&stroke_style_impl->desc)
++                && d2d_device_context_draw_styled_geometry(context, geometry, brush_impl, stroke_width,
++                stroke_style_impl))
++            return;
+     }
+ 
+     d2d_device_context_draw_geometry(context, geometry_impl, brush_impl, stroke_width);
+@@ -1137,15 +1216,129 @@
+         d2d_device_context_fill_geometry(context, geometry_impl, brush_impl, opacity_brush_impl);
+ }
+ 
++static void d2d_device_context_fill_mesh(struct d2d_device_context *context,
++        const struct d2d_mesh *mesh, struct d2d_brush *brush)
++{
++    D3D11_SUBRESOURCE_DATA buffer_data = {0};
++    D3D11_BUFFER_DESC buffer_desc = {0};
++    ID3D11Buffer *vb;
++    HRESULT hr;
++
++    if (mesh->state != D2D_MESH_STATE_CLOSED)
++    {
++        d2d_device_context_set_error(context, D2DERR_WRONG_STATE);
++        return;
++    }
++    if (!mesh->count)
++        return;
++
++    if (FAILED(hr = d2d_device_context_update_vs_cb(context, &identity, 0.0f))
++            || FAILED(hr = d2d_device_context_update_ps_cb(context, brush, NULL, FALSE, FALSE)))
++    {
++        WARN("Failed to update constant buffers, hr %#lx.\n", hr);
++        return;
++    }
++
++    buffer_desc.ByteWidth = mesh->count * sizeof(*mesh->triangles);
++    buffer_desc.Usage = D3D11_USAGE_DEFAULT;
++    buffer_desc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
++    buffer_data.pSysMem = mesh->triangles;
++
++    if (FAILED(hr = ID3D11Device1_CreateBuffer(context->d3d_device, &buffer_desc, &buffer_data, &vb)))
++    {
++        ERR("Failed to create mesh vertex buffer, hr %#lx.\n", hr);
++        return;
++    }
++
++    d2d_device_context_draw(context, D2D_SHAPE_TYPE_TRIANGLE, NULL, 3 * mesh->count, vb,
++            sizeof(D2D1_POINT_2F), brush, NULL);
++    ID3D11Buffer_Release(vb);
++}
++
+ static void STDMETHODCALLTYPE d2d_device_context_FillMesh(ID2D1DeviceContext6 *iface,
+         ID2D1Mesh *mesh, ID2D1Brush *brush)
+ {
+     struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
+ 
+-    FIXME("iface %p, mesh %p, brush %p stub!\n", iface, mesh, brush);
++    TRACE("iface %p, mesh %p, brush %p.\n", iface, mesh, brush);
++
++    if (FAILED(context->error.code))
++        return;
++
++    if (context->target.type == D2D_TARGET_UNKNOWN
++            || context->drawing_state.antialiasMode != D2D1_ANTIALIAS_MODE_ALIASED)
++    {
++        d2d_device_context_set_error(context, D2DERR_WRONG_STATE);
++        return;
++    }
+ 
+     if (context->target.type == D2D_TARGET_COMMAND_LIST)
+         d2d_command_list_fill_mesh(context->target.command_list, context, mesh, brush);
++    else
++        d2d_device_context_fill_mesh(context, unsafe_impl_from_ID2D1Mesh(mesh), unsafe_impl_from_ID2D1Brush(brush));
++}
++
++/* The brush is drawn through the alpha of the mask, stretched from "src_rect" to "dst_rect". */
++static void d2d_device_context_fill_opacity_mask(struct d2d_device_context *context, ID2D1Bitmap *mask,
++        ID2D1Brush *brush, const D2D1_RECT_F *dst_rect, const D2D1_RECT_F *src_rect)
++{
++    ID2D1RectangleGeometry *geometry;
++    D2D1_BITMAP_BRUSH_PROPERTIES1 bitmap_brush_desc;
++    D2D1_BRUSH_PROPERTIES brush_desc;
++    struct d2d_brush *mask_brush;
++    D2D1_RECT_F s, d;
++    HRESULT hr;
++
++    if (src_rect)
++    {
++        s = *src_rect;
++    }
++    else
++    {
++        D2D1_SIZE_F size = ID2D1Bitmap_GetSize(mask);
++
++        if (context->drawing_state.unitMode == D2D1_UNIT_MODE_PIXELS)
++        {
++            D2D1_SIZE_U pixel_size = ID2D1Bitmap_GetPixelSize(mask);
++
++            size.width = pixel_size.width;
++            size.height = pixel_size.height;
++        }
++        d2d_rect_set(&s, 0.0f, 0.0f, size.width, size.height);
++    }
++
++    if (s.left == s.right || s.top == s.bottom)
++        return;
++
++    if (dst_rect)
++        d = *dst_rect;
++    else
++        d2d_rect_set(&d, 0.0f, 0.0f, s.right - s.left, s.bottom - s.top);
++
++    bitmap_brush_desc.extendModeX = D2D1_EXTEND_MODE_CLAMP;
++    bitmap_brush_desc.extendModeY = D2D1_EXTEND_MODE_CLAMP;
++    bitmap_brush_desc.interpolationMode = D2D1_INTERPOLATION_MODE_LINEAR;
++
++    brush_desc.opacity = 1.0f;
++    brush_desc.transform = identity;
++    brush_desc.transform._11 = (d.right - d.left) / (s.right - s.left);
++    brush_desc.transform._31 = d.left - s.left * brush_desc.transform._11;
++    brush_desc.transform._22 = (d.bottom - d.top) / (s.bottom - s.top);
++    brush_desc.transform._32 = d.top - s.top * brush_desc.transform._22;
++
++    if (FAILED(hr = d2d_bitmap_brush_create(context->factory, mask, &bitmap_brush_desc, &brush_desc, &mask_brush)))
++    {
++        ERR("Failed to create mask brush, hr %#lx.\n", hr);
++        return;
++    }
++
++    if (SUCCEEDED(hr = ID2D1Factory_CreateRectangleGeometry(context->factory, &d, &geometry)))
++    {
++        d2d_device_context_fill_geometry(context, unsafe_impl_from_ID2D1Geometry((ID2D1Geometry *)geometry),
++                unsafe_impl_from_ID2D1Brush(brush), mask_brush);
++        ID2D1RectangleGeometry_Release(geometry);
++    }
++    ID2D1Brush_Release(&mask_brush->ID2D1Brush_iface);
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_device_context_FillOpacityMask(ID2D1DeviceContext6 *iface,
+@@ -1154,7 +1347,7 @@
+ {
+     struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
+ 
+-    FIXME("iface %p, mask %p, brush %p, content %#x, dst_rect %s, src_rect %s stub!\n",
++    TRACE("iface %p, mask %p, brush %p, content %#x, dst_rect %s, src_rect %s.\n",
+             iface, mask, brush, content, debug_d2d_rect_f(dst_rect), debug_d2d_rect_f(src_rect));
+ 
+     if (FAILED(context->error.code))
+@@ -1172,8 +1365,12 @@
+         return;
+     }
+ 
+-    if (context->target.type == D2D_TARGET_COMMAND_LIST)
++    if (context->target.type == D2D_TARGET_UNKNOWN)
++        d2d_device_context_set_error(context, D2DERR_WRONG_STATE);
++    else if (context->target.type == D2D_TARGET_COMMAND_LIST)
+         d2d_command_list_fill_opacity_mask(context->target.command_list, context, mask, brush, dst_rect, src_rect);
++    else
++        d2d_device_context_fill_opacity_mask(context, mask, brush, dst_rect, src_rect);
+ }
+ 
+ static void d2d_device_context_draw_bitmap(struct d2d_device_context *context, ID2D1Bitmap *bitmap,
+@@ -1192,6 +1389,13 @@
          FIXME("Perspective transform is ignored.\n");
  
      size = ID2D1Bitmap_GetSize(bitmap);
@@ -411,7 +1000,7 @@ are next to this patch. For Wine 11.23's d2d1.
      d2d_rect_set(&s, 0.0f, 0.0f, size.width, size.height);
      if (src_rect && src_rect->left <= src_rect->right
              && src_rect->top <= src_rect->bottom)
-@@ -1311,7 +1351,7 @@
+@@ -1311,7 +1515,7 @@
                  width, height, &text_layout);
      else
          hr = IDWriteFactory_CreateGdiCompatibleTextLayout(dwrite_factory, string, string_len, text_format,
@@ -420,7 +1009,7 @@ are next to this patch. For Wine 11.23's d2d1.
                  measuring_mode == DWRITE_MEASURING_MODE_GDI_NATURAL, &text_layout);
      IDWriteFactory_Release(dwrite_factory);
      if (FAILED(hr))
-@@ -1442,12 +1482,12 @@
+@@ -1442,12 +1646,12 @@
  
      transform = &context->drawing_state.transform;
  
@@ -435,7 +1024,7 @@ are next to this patch. For Wine 11.23's d2d1.
      m.m12 = transform->_12 * scale_y;
      m.m22 = transform->_22 * scale_y;
      m.dy  = transform->_32 * scale_y;
-@@ -1532,10 +1572,10 @@
+@@ -1532,10 +1736,10 @@
  
      bitmap_desc.pixelFormat.format = DXGI_FORMAT_A8_UNORM;
      bitmap_desc.pixelFormat.alphaMode = D2D1_ALPHA_MODE_PREMULTIPLIED;
@@ -448,7 +1037,7 @@ are next to this patch. For Wine 11.23's d2d1.
      if (FAILED(hr = d2d_device_context_CreateBitmap(&context->ID2D1DeviceContext6_iface,
              bitmap_size, opacity_values, bitmap_size.width, &bitmap_desc, &opacity_bitmap)))
      {
-@@ -1543,8 +1583,8 @@
+@@ -1543,8 +1747,8 @@
          goto done;
      }
  
@@ -459,7 +1048,7 @@ are next to this patch. For Wine 11.23's d2d1.
      d2d_rect_set(&run_rect, bounds.left / scale_x, bounds.top / scale_y,
              bounds.right / scale_x, bounds.bottom / scale_y);
  
-@@ -1553,6 +1593,9 @@
+@@ -1553,6 +1757,9 @@
      brush_desc.transform._12 = 0.0f;
      brush_desc.transform._21 = 0.0f;
      brush_desc.transform._22 = 1.0f;
@@ -469,7 +1058,7 @@ are next to this patch. For Wine 11.23's d2d1.
      brush_desc.transform._31 = run_rect.left;
      brush_desc.transform._32 = run_rect.top;
      if (FAILED(hr = d2d_device_context_CreateBitmapBrush(&context->ID2D1DeviceContext6_iface,
-@@ -1651,7 +1694,7 @@
+@@ -1651,7 +1858,7 @@
      if (*rendering_mode == DWRITE_RENDERING_MODE_DEFAULT)
      {
          if (FAILED(hr = IDWriteFontFace_GetRecommendedRenderingMode(glyph_run->fontFace, glyph_run->fontEmSize,
@@ -478,7 +1067,7 @@ are next to this patch. For Wine 11.23's d2d1.
                  measuring_mode, rendering_params, rendering_mode)))
          {
              ERR("Failed to get recommended rendering mode, hr %#lx.\n", hr);
-@@ -1830,31 +1873,279 @@
+@@ -1830,43 +2037,302 @@
      *tag2 = render_target->drawing_state.tag2;
  }
  
@@ -547,10 +1136,7 @@ are next to this patch. For Wine 11.23's d2d1.
 +    }
 +    return area;
 +}
- 
--        memcpy(&parameters, layer_parameters, sizeof(*layer_parameters));
--        parameters.layerOptions = D2D1_LAYER_OPTIONS1_NONE;
--        d2d_command_list_push_layer(context->target.command_list, context, &parameters);
++
 +static struct d2d_bitmap *d2d_device_context_get_layer_bitmap(struct d2d_device_context *context)
 +{
 +    static const float transparent[4];
@@ -558,7 +1144,10 @@ are next to this patch. For Wine 11.23's d2d1.
 +    ID3D11DeviceContext *d3d_context;
 +    D2D1_BITMAP_PROPERTIES1 desc;
 +    HRESULT hr;
-+
+ 
+-        memcpy(&parameters, layer_parameters, sizeof(*layer_parameters));
+-        parameters.layerOptions = D2D1_LAYER_OPTIONS1_NONE;
+-        d2d_command_list_push_layer(context->target.command_list, context, &parameters);
 +    memset(&desc, 0, sizeof(desc));
 +    desc.pixelFormat.format = context->target.bitmap->format.format;
 +    if (desc.pixelFormat.format == DXGI_FORMAT_B8G8R8X8_UNORM)
@@ -768,7 +1357,32 @@ are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_device_context_Flush(ID2D1DeviceContext6 *iface, D2D1_TAG *tag1, D2D1_TAG *tag2)
-@@ -1921,9 +2212,6 @@
+ {
+     struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
++    ID3D11DeviceContext *d3d_context;
++
++    TRACE("iface %p, tag1 %p, tag2 %p.\n", iface, tag1, tag2);
++
++    if (tag1)
++        *tag1 = context->error.tag1;
++    if (tag2)
++        *tag2 = context->error.tag2;
+ 
+-    FIXME("iface %p, tag1 %p, tag2 %p stub!\n", iface, tag1, tag2);
++    /* What was drawn has to reach the target, which other devices and GDI may read next. */
++    ID3D11Device1_GetImmediateContext(context->d3d_device, &d3d_context);
++    ID3D11DeviceContext_Flush(d3d_context);
++    ID3D11DeviceContext_Release(d3d_context);
+ 
+     if (context->ops && context->ops->device_context_present)
+         context->ops->device_context_present(context->outer_unknown);
+ 
+-    return S_OK;
++    return context->error.code;
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_device_context_SaveDrawingState(ID2D1DeviceContext6 *iface,
+@@ -1921,9 +2387,6 @@
          const D2D1_RECT_F *clip_rect, D2D1_ANTIALIAS_MODE antialias_mode)
  {
      struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
@@ -778,13 +1392,12 @@ are next to this patch. For Wine 11.23's d2d1.
  
      TRACE("iface %p, clip_rect %s, antialias_mode %#x.\n", iface, debug_d2d_rect_f(clip_rect), antialias_mode);
  
-@@ -1931,25 +2219,9 @@
+@@ -1931,25 +2394,9 @@
          d2d_command_list_push_clip(context->target.command_list, clip_rect, antialias_mode);
  
      if (antialias_mode != D2D1_ANTIALIAS_MODE_ALIASED)
 -        FIXME("Ignoring antialias_mode %#x.\n", antialias_mode);
-+        TRACE("Ignoring antialias_mode %#x.\n", antialias_mode);
- 
+-
 -    x_scale = context->desc.dpiX / 96.0f;
 -    y_scale = context->desc.dpiY / 96.0f;
 -    d2d_point_transform(&point, &context->drawing_state.transform,
@@ -799,14 +1412,15 @@ are next to this patch. For Wine 11.23's d2d1.
 -    d2d_point_transform(&point, &context->drawing_state.transform,
 -            clip_rect->right * x_scale, clip_rect->bottom * y_scale);
 -    d2d_rect_expand(&transformed_rect, &point);
--
++        TRACE("Ignoring antialias_mode %#x.\n", antialias_mode);
+ 
 -    if (!d2d_clip_stack_push(&context->clip_stack, &transformed_rect))
 -        WARN("Failed to push clip rect.\n");
 +    d2d_device_context_push_clip(context, clip_rect);
  }
  
  static void STDMETHODCALLTYPE d2d_device_context_PopAxisAlignedClip(ID2D1DeviceContext6 *iface)
-@@ -2070,10 +2342,11 @@
+@@ -2070,10 +2517,11 @@
  
      TRACE("iface %p, tag1 %p, tag2 %p.\n", iface, tag1, tag2);
  
@@ -821,7 +1435,7 @@ are next to this patch. For Wine 11.23's d2d1.
      }
  
      if (tag1)
-@@ -2081,7 +2354,7 @@
+@@ -2081,7 +2529,7 @@
      if (tag2)
          *tag2 = context->error.tag2;
  
@@ -830,7 +1444,28 @@ are next to this patch. For Wine 11.23's d2d1.
      {
          if (FAILED(hr = context->ops->device_context_present(context->outer_unknown)))
              context->error.code = hr;
-@@ -2202,26 +2475,32 @@
+@@ -2161,9 +2609,18 @@
+ static BOOL STDMETHODCALLTYPE d2d_device_context_IsSupported(ID2D1DeviceContext6 *iface,
+         const D2D1_RENDER_TARGET_PROPERTIES *desc)
+ {
+-    FIXME("iface %p, desc %p stub!\n", iface, desc);
++    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
+ 
+-    return FALSE;
++    TRACE("iface %p, desc %p.\n", iface, desc);
++
++    if (desc->pixelFormat.format != DXGI_FORMAT_UNKNOWN
++            && desc->pixelFormat.format != context->desc.pixelFormat.format)
++        return FALSE;
++    if (desc->pixelFormat.alphaMode != D2D1_ALPHA_MODE_UNKNOWN
++            && desc->pixelFormat.alphaMode != context->desc.pixelFormat.alphaMode)
++        return FALSE;
++
++    return TRUE;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_ID2D1DeviceContext_CreateBitmap(ID2D1DeviceContext6 *iface,
+@@ -2202,26 +2659,32 @@
  static HRESULT STDMETHODCALLTYPE d2d_device_context_CreateColorContext(ID2D1DeviceContext6 *iface,
          D2D1_COLOR_SPACE space, const BYTE *profile, UINT32 profile_size, ID2D1ColorContext **color_context)
  {
@@ -869,7 +1504,32 @@ are next to this patch. For Wine 11.23's d2d1.
  }
  
  static BOOL d2d_bitmap_check_options_with_surface(unsigned int options, unsigned int surface_options)
-@@ -2385,9 +2664,9 @@
+@@ -2325,12 +2788,21 @@
+         D2D1_BUFFER_PRECISION buffer_precision, D2D1_EXTEND_MODE extend_mode,
+         D2D1_COLOR_INTERPOLATION_MODE color_interpolation_mode, ID2D1GradientStopCollection1 **gradient)
+ {
+-    FIXME("iface %p, stops %p, stop_count %u, preinterpolation_space %#x, postinterpolation_space %#x, "
+-            "buffer_precision %#x, extend_mode %#x, color_interpolation_mode %#x, gradient %p stub!\n",
++    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
++    struct d2d_gradient *object;
++    HRESULT hr;
++
++    TRACE("iface %p, stops %p, stop_count %u, preinterpolation_space %#x, postinterpolation_space %#x, "
++            "buffer_precision %#x, extend_mode %#x, color_interpolation_mode %#x, gradient %p.\n",
+             iface, stops, stop_count, preinterpolation_space, postinterpolation_space,
+             buffer_precision, extend_mode, color_interpolation_mode, gradient);
+ 
+-    return E_NOTIMPL;
++    if (SUCCEEDED(hr = d2d_gradient_create1(context->factory, context->d3d_device, stops, stop_count,
++            preinterpolation_space, postinterpolation_space, buffer_precision, extend_mode,
++            color_interpolation_mode, &object)))
++        *gradient = (ID2D1GradientStopCollection1 *)&object->ID2D1GradientStopCollection_iface;
++
++    return hr;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_CreateImageBrush(ID2D1DeviceContext6 *iface,
+@@ -2385,9 +2857,9 @@
  
  static BOOL STDMETHODCALLTYPE d2d_device_context_IsDxgiFormatSupported(ID2D1DeviceContext6 *iface, DXGI_FORMAT format)
  {
@@ -881,7 +1541,7 @@ are next to this patch. For Wine 11.23's d2d1.
  }
  
  static BOOL STDMETHODCALLTYPE d2d_device_context_IsBufferPrecisionSupported(ID2D1DeviceContext6 *iface,
-@@ -2417,7 +2696,7 @@
+@@ -2417,7 +2889,7 @@
          WARN("Format support check failed, hr %#lx.\n", hr);
      }
  
@@ -890,7 +1550,7 @@ are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_device_context_GetImageLocalBounds(ID2D1DeviceContext6 *iface,
-@@ -2458,18 +2737,24 @@
+@@ -2458,18 +2930,24 @@
      }
      else
      {
@@ -920,7 +1580,7 @@ are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_device_context_GetGlyphRunWorldBounds(ID2D1DeviceContext6 *iface,
-@@ -2517,8 +2802,8 @@
+@@ -2517,8 +2995,8 @@
  
          if (SUCCEEDED(hr = IDWriteGlyphRunAnalysis_GetAlphaTextureBounds(analysis, texture_type, &rect)))
          {
@@ -931,7 +1591,7 @@ are next to this patch. For Wine 11.23's d2d1.
              d2d_rect_set(bounds, rect.left / scale_x, rect.top / scale_y,
                      rect.right / scale_x, rect.bottom / scale_y);
          }
-@@ -2541,6 +2826,9 @@
+@@ -2541,6 +3019,9 @@
  
  static void d2d_device_context_reset_target(struct d2d_device_context *context)
  {
@@ -941,7 +1601,7 @@ are next to this patch. For Wine 11.23's d2d1.
      if (!context->target.object)
          return;
  
-@@ -2637,13 +2925,21 @@
+@@ -2637,13 +3118,21 @@
  static void STDMETHODCALLTYPE d2d_device_context_SetRenderingControls(ID2D1DeviceContext6 *iface,
          const D2D1_RENDERING_CONTROLS *rendering_controls)
  {
@@ -965,7 +1625,7 @@ are next to this patch. For Wine 11.23's d2d1.
  }
  
  static void STDMETHODCALLTYPE d2d_device_context_SetPrimitiveBlend(ID2D1DeviceContext6 *iface,
-@@ -2713,6 +3009,94 @@
+@@ -2713,6 +3202,94 @@
      d2d_device_context_draw_glyph_run(context, baseline_origin, glyph_run, glyph_run_desc, brush, measuring_mode);
  }
  
@@ -1060,7 +1720,7 @@ are next to this patch. For Wine 11.23's d2d1.
  static void STDMETHODCALLTYPE d2d_device_context_DrawImage(ID2D1DeviceContext6 *iface, ID2D1Image *image,
          const D2D1_POINT_2F *target_offset, const D2D1_RECT_F *image_rect, D2D1_INTERPOLATION_MODE interpolation_mode,
          D2D1_COMPOSITE_MODE composite_mode)
-@@ -2740,10 +3124,7 @@
+@@ -2740,10 +3317,7 @@
          return;
      }
  
@@ -1072,7 +1732,7 @@ are next to this patch. For Wine 11.23's d2d1.
      {
          d2d_device_context_draw_bitmap(context, bitmap, NULL, 1.0f, interpolation_mode, image_rect, target_offset, NULL);
  
-@@ -2751,7 +3132,7 @@
+@@ -2751,7 +3325,7 @@
          return;
      }
  
@@ -1081,7 +1741,7 @@ are next to this patch. For Wine 11.23's d2d1.
  }
  
  static void STDMETHODCALLTYPE d2d_device_context_DrawGdiMetafile(ID2D1DeviceContext6 *iface,
-@@ -2793,17 +3174,6 @@
+@@ -2793,50 +3367,63 @@
      }
  }
  
@@ -1096,10 +1756,133 @@ are next to this patch. For Wine 11.23's d2d1.
 -        d2d_command_list_push_layer(context->target.command_list, context, layer_parameters);
 -}
 -
++/* The output of an effect is worked out again each time that it is drawn, so there is nothing
++ * to invalidate, and all of it is always to be drawn. */
  static HRESULT STDMETHODCALLTYPE d2d_device_context_InvalidateEffectInputRectangle(ID2D1DeviceContext6 *iface,
          ID2D1Effect *effect, UINT32 input, const D2D1_RECT_F *input_rect)
  {
-@@ -3177,26 +3547,102 @@
+-    FIXME("iface %p, effect %p, input %u, input_rect %s stub!\n",
++    TRACE("iface %p, effect %p, input %u, input_rect %s.\n",
+             iface, effect, input, debug_d2d_rect_f(input_rect));
+ 
+-    return E_NOTIMPL;
++    return S_OK;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_GetEffectInvalidRectangleCount(ID2D1DeviceContext6 *iface,
+         ID2D1Effect *effect, UINT32 *rect_count)
+ {
+-    FIXME("iface %p, effect %p, rect_count %p stub!\n", iface, effect, rect_count);
++    TRACE("iface %p, effect %p, rect_count %p.\n", iface, effect, rect_count);
+ 
+-    return E_NOTIMPL;
++    *rect_count = 1;
++    return S_OK;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_GetEffectInvalidRectangles(ID2D1DeviceContext6 *iface,
+         ID2D1Effect *effect, D2D1_RECT_F *rectangles, UINT32 rect_count)
+ {
+-    FIXME("iface %p, effect %p, rectangles %p, rect_count %u stub!\n", iface, effect, rectangles, rect_count);
++    D2D1_RECT_F bounds;
++    ID2D1Image *output;
++    HRESULT hr;
+ 
+-    return E_NOTIMPL;
++    TRACE("iface %p, effect %p, rectangles %p, rect_count %u.\n", iface, effect, rectangles, rect_count);
++
++    if (!rect_count)
++        return S_OK;
++
++    ID2D1Effect_GetOutput(effect, &output);
++    hr = ID2D1DeviceContext6_GetImageLocalBounds(iface, output, &bounds);
++    ID2D1Image_Release(output);
++    if (FAILED(hr))
++        return hr;
++
++    memset(rectangles, 0, rect_count * sizeof(*rectangles));
++    rectangles[0] = bounds;
++    return S_OK;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_GetEffectRequiredInputRectangles(ID2D1DeviceContext6 *iface,
+         ID2D1Effect *effect, const D2D1_RECT_F *image_rect, const D2D1_EFFECT_INPUT_DESCRIPTION *desc,
+         D2D1_RECT_F *input_rect, UINT32 input_count)
+ {
+-    FIXME("iface %p, effect %p, image_rect %s, desc %p, input_rect %p, input_count %u stub!\n",
++    UINT32 i;
++
++    TRACE("iface %p, effect %p, image_rect %s, desc %p, input_rect %p, input_count %u.\n",
+             iface, effect, debug_d2d_rect_f(image_rect), desc, input_rect, input_count);
+ 
+-    return E_NOTIMPL;
++    /* More than what is needed is allowed. */
++    for (i = 0; i < input_count; ++i)
++        input_rect[i] = desc[i].inputRectangle;
++
++    return S_OK;
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_device_context_ID2D1DeviceContext_FillOpacityMask(ID2D1DeviceContext6 *iface,
+@@ -2844,7 +3431,7 @@
+ {
+     struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
+ 
+-    FIXME("iface %p, mask %p, brush %p, dst_rect %s, src_rect %s stub!\n",
++    TRACE("iface %p, mask %p, brush %p, dst_rect %s, src_rect %s.\n",
+             iface, mask, brush, debug_d2d_rect_f(dst_rect), debug_d2d_rect_f(src_rect));
+ 
+     if (FAILED(context->error.code))
+@@ -2856,8 +3443,12 @@
+         return;
+     }
+ 
+-    if (context->target.type == D2D_TARGET_COMMAND_LIST)
++    if (context->target.type == D2D_TARGET_UNKNOWN)
++        d2d_device_context_set_error(context, D2DERR_WRONG_STATE);
++    else if (context->target.type == D2D_TARGET_COMMAND_LIST)
+         d2d_command_list_fill_opacity_mask(context->target.command_list, context, mask, brush, dst_rect, src_rect);
++    else
++        d2d_device_context_fill_opacity_mask(context, mask, brush, dst_rect, src_rect);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_CreateFilledGeometryRealization(ID2D1DeviceContext6 *iface,
+@@ -3099,19 +3690,30 @@
+         ID2D1Brush *default_fill_brush, ID2D1SvgGlyphStyle *svg_glyph_style, UINT32 color_palette_index,
+         D2D1_DRAW_TEXT_OPTIONS options, DWRITE_MEASURING_MODE measuring_mode)
+ {
+-    FIXME("iface %p, string %s, string_length %u, text_format %p, layout_rect %s, default_fill_brush %p,"
+-            "svg_glyph_style %p, color_palette_index %u, options %#x, measuring_mode %u stub!\n",
++    TRACE("iface %p, string %s, string_length %u, text_format %p, layout_rect %s, default_fill_brush %p, "
++            "svg_glyph_style %p, color_palette_index %u, options %#x, measuring_mode %u.\n",
+             iface, debugstr_wn(string, string_length), string_length, text_format, debug_d2d_rect_f(layout_rect),
+             default_fill_brush, svg_glyph_style, color_palette_index, options, measuring_mode);
++
++    if (svg_glyph_style || color_palette_index)
++        FIXME("Ignoring SVG glyph style %p, palette %u.\n", svg_glyph_style, color_palette_index);
++
++    d2d_device_context_DrawText(iface, string, string_length, text_format, layout_rect,
++            default_fill_brush, options, measuring_mode);
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_device_context_ID2D1DeviceContext4_DrawTextLayout(ID2D1DeviceContext6 *iface,
+         D2D1_POINT_2F origin, IDWriteTextLayout *text_layout, ID2D1Brush *default_fill_brush,
+         ID2D1SvgGlyphStyle *svg_glyph_style, UINT32 color_palette_index, D2D1_DRAW_TEXT_OPTIONS options)
+ {
+-    FIXME("iface %p, origin %s, text_layout %p, default_fill_brush %p, svg_glyph_style %p, color_palette_index %u,"
+-            "options %#x stub!\n", iface, debug_d2d_point_2f(&origin), text_layout, default_fill_brush,
++    TRACE("iface %p, origin %s, text_layout %p, default_fill_brush %p, svg_glyph_style %p, color_palette_index %u, "
++            "options %#x.\n", iface, debug_d2d_point_2f(&origin), text_layout, default_fill_brush,
+             svg_glyph_style, color_palette_index, options);
++
++    if (svg_glyph_style || color_palette_index)
++        FIXME("Ignoring SVG glyph style %p, palette %u.\n", svg_glyph_style, color_palette_index);
++
++    d2d_device_context_DrawTextLayout(iface, origin, text_layout, default_fill_brush, options);
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_device_context_DrawColorBitmapGlyphRun(ID2D1DeviceContext6 *iface,
+@@ -3177,26 +3779,102 @@
  static HRESULT STDMETHODCALLTYPE d2d_device_context_CreateColorContextFromDxgiColorSpace(
          ID2D1DeviceContext6 *iface, DXGI_COLOR_SPACE_TYPE color_space, ID2D1ColorContext1 **color_context)
  {
@@ -1207,7 +1990,7 @@ are next to this patch. For Wine 11.23's d2d1.
  }
  
  static const struct ID2D1DeviceContext6Vtbl d2d_device_context_vtbl =
-@@ -3395,7 +3841,7 @@
+@@ -3395,7 +4073,7 @@
  
      TRACE("iface %p, ctx %p, ppd %p.\n", iface, ctx, ppd);
  
@@ -1216,7 +1999,7 @@ are next to this patch. For Wine 11.23's d2d1.
  
      return S_OK;
  }
-@@ -3527,7 +3973,7 @@
+@@ -3527,7 +4205,7 @@
              iface, ctx, baseline_origin_x, baseline_origin_y, underline, effect);
  
      /* minimal thickness in DIPs that will result in at least 1 pixel thick line */
@@ -1225,7 +2008,7 @@ are next to this patch. For Wine 11.23's d2d1.
              underline->thickness);
  
      brush = d2d_draw_get_text_brush(context, effect);
-@@ -3560,7 +4006,7 @@
+@@ -3560,7 +4238,7 @@
              iface, ctx, baseline_origin_x, baseline_origin_y, strikethrough, effect);
  
      /* minimal thickness in DIPs that will result in at least 1 pixel thick line */
@@ -1234,7 +2017,74 @@ are next to this patch. For Wine 11.23's d2d1.
              strikethrough->thickness);
  
      brush = d2d_draw_get_text_brush(context, effect);
-@@ -4414,6 +4860,9 @@
+@@ -4030,7 +4708,19 @@
+     "    nointerpolation float2x2 stroke_transform : STROKE_TRANSFORM;\n"
+     "};\n"
+     "\n"
+-    "float4 sample_gradient(Buffer<float4> gradient, uint stop_count, float position)\n"
++    "float3 to_srgb(float3 c)\n"
++    "{\n"
++    "    c = max(c, 0.0);\n"
++    "    return c <= 0.0031308 ? c * 12.92 : 1.055 * pow(c, 1.0 / 2.4) - 0.055;\n"
++    "}\n"
++    "\n"
++    "float3 to_linear(float3 c)\n"
++    "{\n"
++    "    c = max(c, 0.0);\n"
++    "    return c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4);\n"
++    "}\n"
++    "\n"
++    "float4 gradient_colour(Buffer<float4> gradient, uint stop_count, float position)\n"
+     "{\n"
+     "    float4 c_low, c_high;\n"
+     "    float p_low, p_high;\n"
+@@ -4049,7 +4739,7 @@
+     "        p_high = gradient.Load(i * 2).x;\n"
+     "        c_high = gradient.Load(i * 2 + 1);\n"
+     "\n"
+-    "        if (position >= p_low && position <= p_high)\n"
++    "        if (position >= p_low && position < p_high)\n"
+     "            return lerp(c_low, c_high, (position - p_low) / (p_high - p_low));\n"
+     "\n"
+     "        p_low = p_high;\n"
+@@ -4059,6 +4749,27 @@
+     "    return c_high;\n"
+     "}\n"
+     "\n"
++    "float4 sample_gradient(Buffer<float4> gradient, uint flags, float position)\n"
++    "{\n"
++    "    float4 colour;\n"
++    "\n"
++    "    if (flags & 0x10000)\n"
++    "        position = frac(position);\n"
++    "    else if (flags & 0x20000)\n"
++    "        position = abs(position - 2.0 * floor(position * 0.5 + 0.5));\n"
++    "\n"
++    "    colour = gradient_colour(gradient, flags & 0xffff, position);\n"
++    "\n"
++    "    if (flags & 0x40000)\n"
++    "        colour.rgb = colour.a > 0.0 ? colour.rgb / colour.a : colour.rgb;\n"
++    "    if (flags & 0x80000)\n"
++    "        colour.rgb = to_srgb(colour.rgb);\n"
++    "    if (flags & 0x100000)\n"
++    "        colour.rgb = to_linear(colour.rgb);\n"
++    "    colour.rgb *= colour.a;\n"
++    "    return colour;\n"
++    "}\n"
++    "\n"
+     "float4 brush_linear(struct brush brush, Buffer<float4> gradient, float2 position)\n"
+     "{\n"
+     "    float2 start, end, v_p, v_q;\n"
+@@ -4106,7 +4817,7 @@
+     "    c = dot(v_q, v_q) - 1.0;\n"
+     "    t = -b + sqrt(b * b - c);\n"
+     "\n"
+-    "    return sample_gradient(gradient, stop_count, l / t);\n"
++    "    return sample_gradient(gradient, stop_count, l > 0.0 ? l / t : 0.0);\n"
+     "}\n"
+     "\n"
+     "float4 brush_bitmap(struct brush brush, Texture2D t, SamplerState s, float2 position)\n"
+@@ -4414,6 +5125,9 @@
          goto err;
      }
  
@@ -1244,7 +2094,7 @@ are next to this patch. For Wine 11.23's d2d1.
      render_target->desc.dpiX = 96.0f;
      render_target->desc.dpiY = 96.0f;
  
-@@ -4573,6 +5022,8 @@
+@@ -4573,6 +5287,8 @@
          IDXGIDevice_Release(device->dxgi_device);
          ID2D1Factory1_Release(device->factory);
          d2d_device_indexed_objects_clear(&device->shaders);
@@ -1253,8 +2103,8 @@ are next to this patch. For Wine 11.23's d2d1.
          for (unsigned int i = 0; i < D2D_SHAPE_TYPE_COUNT; ++i)
          {
              if (device->precompiled_shape_vs[i])
---- a/dlls/d2d1/effect.c	2026-12-21 21:34:08.383535095 +0000
-+++ b/dlls/d2d1/effect.c	2026-12-21 21:38:54.482415457 +0000
+--- a/dlls/d2d1/effect.c
++++ b/dlls/d2d1/effect.c
 @@ -276,9 +276,9 @@
  static HRESULT STDMETHODCALLTYPE d2d_blend_transform_SetOutputBuffer(ID2D1BlendTransform *iface,
          D2D1_BUFFER_PRECISION precision, D2D1_CHANNEL_DEPTH depth)
@@ -2404,3 +3254,685 @@ are next to this patch. For Wine 11.23's d2d1.
  
      /* Create properties */
      d2d_effect_duplicate_properties(object, &object->properties, reg->properties);
+--- a/dlls/d2d1/geometry.c
++++ b/dlls/d2d1/geometry.c
+@@ -4035,10 +4035,11 @@
+ static HRESULT STDMETHODCALLTYPE d2d_path_geometry_GetWidenedBounds(ID2D1PathGeometry1 *iface, float stroke_width,
+         ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform, float tolerance, D2D1_RECT_F *bounds)
+ {
+-    FIXME("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, bounds %p stub!\n",
++    TRACE("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, bounds %p.\n",
+             iface, stroke_width, stroke_style, transform, tolerance, bounds);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_widened_bounds((ID2D1Geometry *)iface, stroke_width, stroke_style,
++            transform, tolerance, bounds);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_path_geometry_StrokeContainsPoint(ID2D1PathGeometry1 *iface,
+@@ -4055,7 +4056,8 @@
+             iface, debug_d2d_point_2f(&point), stroke_width, stroke_style, transform, tolerance, contains);
+ 
+     if (stroke_style)
+-        FIXME("Ignoring stroke style %p.\n", stroke_style);
++        return d2d_geometry_stroke_contains((ID2D1Geometry *)iface, point, stroke_width, stroke_style,
++            transform, tolerance, contains);
+ 
+     if (!transform)
+         transform = &identity;
+@@ -4152,10 +4154,10 @@
+ static HRESULT STDMETHODCALLTYPE d2d_path_geometry_CompareWithGeometry(ID2D1PathGeometry1 *iface,
+         ID2D1Geometry *geometry, const D2D1_MATRIX_3X2_F *transform, float tolerance, D2D1_GEOMETRY_RELATION *relation)
+ {
+-    FIXME("iface %p, geometry %p, transform %p, tolerance %.8e, relation %p stub!\n",
++    TRACE("iface %p, geometry %p, transform %p, tolerance %.8e, relation %p.\n",
+             iface, geometry, transform, tolerance, relation);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_compare((ID2D1Geometry *)iface, geometry, transform, tolerance, relation);
+ }
+ 
+ static void d2d_geometry_flatten_cubic(ID2D1SimplifiedGeometrySink *sink, const D2D1_POINT_2F *p0,
+@@ -4422,18 +4424,18 @@
+         ID2D1Geometry *geometry, D2D1_COMBINE_MODE combine_mode, const D2D1_MATRIX_3X2_F *transform,
+         float tolerance, ID2D1SimplifiedGeometrySink *sink)
+ {
+-    FIXME("iface %p, geometry %p, combine_mode %#x, transform %p, tolerance %.8e, sink %p stub!\n",
++    TRACE("iface %p, geometry %p, combine_mode %#x, transform %p, tolerance %.8e, sink %p.\n",
+             iface, geometry, combine_mode, transform, tolerance, sink);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_combine((ID2D1Geometry *)iface, geometry, combine_mode, transform, tolerance, sink);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_path_geometry_Outline(ID2D1PathGeometry1 *iface,
+         const D2D1_MATRIX_3X2_F *transform, float tolerance, ID2D1SimplifiedGeometrySink *sink)
+ {
+-    FIXME("iface %p, transform %p, tolerance %.8e, sink %p stub!\n", iface, transform, tolerance, sink);
++    TRACE("iface %p, transform %p, tolerance %.8e, sink %p.\n", iface, transform, tolerance, sink);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_outline((ID2D1Geometry *)iface, transform, tolerance, sink);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_path_geometry_ComputeArea(ID2D1PathGeometry1 *iface,
+@@ -4449,28 +4451,28 @@
+ static HRESULT STDMETHODCALLTYPE d2d_path_geometry_ComputeLength(ID2D1PathGeometry1 *iface,
+         const D2D1_MATRIX_3X2_F *transform, float tolerance, float *length)
+ {
+-    FIXME("iface %p, transform %p, tolerance %.8e, length %p stub!\n", iface, transform, tolerance, length);
++    TRACE("iface %p, transform %p, tolerance %.8e, length %p.\n", iface, transform, tolerance, length);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_length((ID2D1Geometry *)iface, transform, tolerance, length);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_path_geometry_ComputePointAtLength(ID2D1PathGeometry1 *iface, float length,
+         const D2D1_MATRIX_3X2_F *transform, float tolerance, D2D1_POINT_2F *point, D2D1_POINT_2F *tangent)
+ {
+-    FIXME("iface %p, length %.8e, transform %p, tolerance %.8e, point %p, tangent %p stub!\n",
++    TRACE("iface %p, length %.8e, transform %p, tolerance %.8e, point %p, tangent %p.\n",
+             iface, length, transform, tolerance, point, tangent);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_point_at_length((ID2D1Geometry *)iface, length, transform, tolerance, point, tangent);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_path_geometry_Widen(ID2D1PathGeometry1 *iface, float stroke_width,
+         ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform, float tolerance,
+         ID2D1SimplifiedGeometrySink *sink)
+ {
+-    FIXME("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, sink %p stub!\n",
++    TRACE("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, sink %p.\n",
+             iface, stroke_width, stroke_style, transform, tolerance, sink);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_widen((ID2D1Geometry *)iface, stroke_width, stroke_style, transform, tolerance, sink);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_path_geometry_Open(ID2D1PathGeometry1 *iface, ID2D1GeometrySink **sink)
+@@ -4803,50 +4805,92 @@
+     ID2D1Factory_AddRef(*factory = geometry->factory);
+ }
+ 
++static HRESULT d2d_ellipse_bounds(const D2D1_POINT_2F *points, unsigned int count, float radius_x, float radius_y,
++        const D2D1_MATRIX_3X2_F *transform, D2D1_RECT_F *bounds)
++{
++    D2D1_POINT_2F p;
++    unsigned int i;
++    float x, y;
++
++    if (!transform)
++        transform = &identity;
++
++    /* How far an ellipse goes from its centre once it is transformed. */
++    x = hypotf(radius_x * transform->_11, radius_y * transform->_21);
++    y = hypotf(radius_x * transform->_12, radius_y * transform->_22);
++
++    d2d_rect_set(bounds, FLT_MAX, FLT_MAX, -FLT_MAX, -FLT_MAX);
++    for (i = 0; i < count; ++i)
++    {
++        d2d_point_transform(&p, transform, points[i].x, points[i].y);
++        d2d_rect_expand(bounds, &p);
++    }
++    d2d_rect_set(bounds, bounds->left - x, bounds->top - y, bounds->right + x, bounds->bottom + y);
++    return S_OK;
++}
++
+ static HRESULT STDMETHODCALLTYPE d2d_ellipse_geometry_GetBounds(ID2D1EllipseGeometry *iface,
+         const D2D1_MATRIX_3X2_F *transform, D2D1_RECT_F *bounds)
+ {
+-    FIXME("iface %p, transform %p, bounds %p stub!\n", iface, transform, bounds);
++    const D2D1_ELLIPSE *e = &impl_from_ID2D1EllipseGeometry(iface)->u.ellipse.ellipse;
+ 
+-    return E_NOTIMPL;
++    TRACE("iface %p, transform %p, bounds %p.\n", iface, transform, bounds);
++
++    return d2d_ellipse_bounds(&e->point, 1, e->radiusX, e->radiusY, transform, bounds);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_ellipse_geometry_GetWidenedBounds(ID2D1EllipseGeometry *iface,
+         float stroke_width, ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform,
+         float tolerance, D2D1_RECT_F *bounds)
+ {
+-    FIXME("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, bounds %p stub!\n",
++    TRACE("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, bounds %p.\n",
+             iface, stroke_width, stroke_style, transform, tolerance, bounds);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_widened_bounds((ID2D1Geometry *)iface, stroke_width, stroke_style,
++            transform, tolerance, bounds);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_ellipse_geometry_StrokeContainsPoint(ID2D1EllipseGeometry *iface,
+         D2D1_POINT_2F point, float stroke_width, ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform,
+         float tolerance, BOOL *contains)
+ {
+-    FIXME("iface %p, point %s, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, contains %p stub!\n",
++    TRACE("iface %p, point %s, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, contains %p.\n",
+             iface, debug_d2d_point_2f(&point), stroke_width, stroke_style, transform, tolerance, contains);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_stroke_contains((ID2D1Geometry *)iface, point, stroke_width, stroke_style,
++            transform, tolerance, contains);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_ellipse_geometry_FillContainsPoint(ID2D1EllipseGeometry *iface,
+         D2D1_POINT_2F point, const D2D1_MATRIX_3X2_F *transform, float tolerance, BOOL *contains)
+ {
+-    FIXME("iface %p, point %s, transform %p, tolerance %.8e, contains %p stub!\n",
++    const D2D1_ELLIPSE *e = &impl_from_ID2D1EllipseGeometry(iface)->u.ellipse.ellipse;
++    D2D1_MATRIX_3X2_F g_i;
++    float x, y;
++
++    TRACE("iface %p, point %s, transform %p, tolerance %.8e, contains %p.\n",
+             iface, debug_d2d_point_2f(&point), transform, tolerance, contains);
+ 
+-    return E_NOTIMPL;
++    if (transform)
++    {
++        if (!d2d_matrix_invert(&g_i, transform))
++            return D2DERR_UNSUPPORTED_OPERATION;
++        d2d_point_transform(&point, &g_i, point.x, point.y);
++    }
++
++    x = (point.x - e->point.x) / e->radiusX;
++    y = (point.y - e->point.y) / e->radiusY;
++    *contains = x * x + y * y <= 1.0f;
++    return S_OK;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_ellipse_geometry_CompareWithGeometry(ID2D1EllipseGeometry *iface,
+         ID2D1Geometry *geometry, const D2D1_MATRIX_3X2_F *transform, float tolerance, D2D1_GEOMETRY_RELATION *relation)
+ {
+-    FIXME("iface %p, geometry %p, transform %p, tolerance %.8e, relation %p stub!\n",
++    TRACE("iface %p, geometry %p, transform %p, tolerance %.8e, relation %p.\n",
+             iface, geometry, transform, tolerance, relation);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_compare((ID2D1Geometry *)iface, geometry, transform, tolerance, relation);
+ }
+ 
+ static void d2d_ellipse_to_segments(const D2D1_ELLIPSE *ellipse, D2D1_POINT_2F *start_point,
+@@ -4937,18 +4981,18 @@
+         ID2D1Geometry *geometry, D2D1_COMBINE_MODE combine_mode, const D2D1_MATRIX_3X2_F *transform,
+         float tolerance, ID2D1SimplifiedGeometrySink *sink)
+ {
+-    FIXME("iface %p, geometry %p, combine_mode %#x, transform %p, tolerance %.8e, sink %p stub!\n",
++    TRACE("iface %p, geometry %p, combine_mode %#x, transform %p, tolerance %.8e, sink %p.\n",
+             iface, geometry, combine_mode, transform, tolerance, sink);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_combine((ID2D1Geometry *)iface, geometry, combine_mode, transform, tolerance, sink);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_ellipse_geometry_Outline(ID2D1EllipseGeometry *iface,
+         const D2D1_MATRIX_3X2_F *transform, float tolerance, ID2D1SimplifiedGeometrySink *sink)
+ {
+-    FIXME("iface %p, transform %p, tolerance %.8e, sink %p stub!\n", iface, transform, tolerance, sink);
++    TRACE("iface %p, transform %p, tolerance %.8e, sink %p.\n", iface, transform, tolerance, sink);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_outline((ID2D1Geometry *)iface, transform, tolerance, sink);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_ellipse_geometry_ComputeArea(ID2D1EllipseGeometry *iface,
+@@ -4964,29 +5008,29 @@
+ static HRESULT STDMETHODCALLTYPE d2d_ellipse_geometry_ComputeLength(ID2D1EllipseGeometry *iface,
+         const D2D1_MATRIX_3X2_F *transform, float tolerance, float *length)
+ {
+-    FIXME("iface %p, transform %p, tolerance %.8e, length %p stub!\n", iface, transform, tolerance, length);
++    TRACE("iface %p, transform %p, tolerance %.8e, length %p.\n", iface, transform, tolerance, length);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_length((ID2D1Geometry *)iface, transform, tolerance, length);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_ellipse_geometry_ComputePointAtLength(ID2D1EllipseGeometry *iface,
+         float length, const D2D1_MATRIX_3X2_F *transform, float tolerance, D2D1_POINT_2F *point,
+         D2D1_POINT_2F *tangent)
+ {
+-    FIXME("iface %p, length %.8e, transform %p, tolerance %.8e, point %p, tangent %p stub!\n",
++    TRACE("iface %p, length %.8e, transform %p, tolerance %.8e, point %p, tangent %p.\n",
+             iface, length, transform, tolerance, point, tangent);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_point_at_length((ID2D1Geometry *)iface, length, transform, tolerance, point, tangent);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_ellipse_geometry_Widen(ID2D1EllipseGeometry *iface, float stroke_width,
+         ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform, float tolerance,
+         ID2D1SimplifiedGeometrySink *sink)
+ {
+-    FIXME("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, sink %p stub!\n",
++    TRACE("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, sink %p.\n",
+             iface, stroke_width, stroke_style, transform, tolerance, sink);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_widen((ID2D1Geometry *)iface, stroke_width, stroke_style, transform, tolerance, sink);
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_ellipse_geometry_GetEllipse(ID2D1EllipseGeometry *iface, D2D1_ELLIPSE *ellipse)
+@@ -5206,10 +5250,11 @@
+         float stroke_width, ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform,
+         float tolerance, D2D1_RECT_F *bounds)
+ {
+-    FIXME("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, bounds %p stub!\n",
++    TRACE("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, bounds %p.\n",
+             iface, stroke_width, stroke_style, transform, tolerance, bounds);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_widened_bounds((ID2D1Geometry *)iface, stroke_width, stroke_style,
++            transform, tolerance, bounds);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_rectangle_geometry_StrokeContainsPoint(ID2D1RectangleGeometry *iface,
+@@ -5229,7 +5274,8 @@
+             iface, debug_d2d_point_2f(&point), stroke_width, stroke_style, transform, tolerance, contains);
+ 
+     if (stroke_style)
+-        FIXME("Ignoring stroke style %p.\n", stroke_style);
++        return d2d_geometry_stroke_contains((ID2D1Geometry *)iface, point, stroke_width, stroke_style,
++            transform, tolerance, contains);
+ 
+     tolerance = fabsf(tolerance);
+ 
+@@ -5320,10 +5366,10 @@
+ static HRESULT STDMETHODCALLTYPE d2d_rectangle_geometry_CompareWithGeometry(ID2D1RectangleGeometry *iface,
+         ID2D1Geometry *geometry, const D2D1_MATRIX_3X2_F *transform, float tolerance, D2D1_GEOMETRY_RELATION *relation)
+ {
+-    FIXME("iface %p, geometry %p, transform %p, tolerance %.8e, relation %p stub!\n",
++    TRACE("iface %p, geometry %p, transform %p, tolerance %.8e, relation %p.\n",
+             iface, geometry, transform, tolerance, relation);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_compare((ID2D1Geometry *)iface, geometry, transform, tolerance, relation);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_rectangle_geometry_Simplify(ID2D1RectangleGeometry *iface,
+@@ -5373,18 +5419,18 @@
+         ID2D1Geometry *geometry, D2D1_COMBINE_MODE combine_mode, const D2D1_MATRIX_3X2_F *transform,
+         float tolerance, ID2D1SimplifiedGeometrySink *sink)
+ {
+-    FIXME("iface %p, geometry %p, combine_mode %#x, transform %p, tolerance %.8e, sink %p stub!\n",
++    TRACE("iface %p, geometry %p, combine_mode %#x, transform %p, tolerance %.8e, sink %p.\n",
+             iface, geometry, combine_mode, transform, tolerance, sink);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_combine((ID2D1Geometry *)iface, geometry, combine_mode, transform, tolerance, sink);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_rectangle_geometry_Outline(ID2D1RectangleGeometry *iface,
+         const D2D1_MATRIX_3X2_F *transform, float tolerance, ID2D1SimplifiedGeometrySink *sink)
+ {
+-    FIXME("iface %p, transform %p, tolerance %.8e, sink %p stub!\n", iface, transform, tolerance, sink);
++    TRACE("iface %p, transform %p, tolerance %.8e, sink %p.\n", iface, transform, tolerance, sink);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_outline((ID2D1Geometry *)iface, transform, tolerance, sink);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_rectangle_geometry_ComputeArea(ID2D1RectangleGeometry *iface,
+@@ -5419,29 +5465,29 @@
+ static HRESULT STDMETHODCALLTYPE d2d_rectangle_geometry_ComputeLength(ID2D1RectangleGeometry *iface,
+         const D2D1_MATRIX_3X2_F *transform, float tolerance, float *length)
+ {
+-    FIXME("iface %p, transform %p, tolerance %.8e, length %p stub!\n", iface, transform, tolerance, length);
++    TRACE("iface %p, transform %p, tolerance %.8e, length %p.\n", iface, transform, tolerance, length);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_length((ID2D1Geometry *)iface, transform, tolerance, length);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_rectangle_geometry_ComputePointAtLength(ID2D1RectangleGeometry *iface,
+         float length, const D2D1_MATRIX_3X2_F *transform, float tolerance, D2D1_POINT_2F *point,
+         D2D1_POINT_2F *tangent)
+ {
+-    FIXME("iface %p, length %.8e, transform %p, tolerance %.8e, point %p, tangent %p stub!\n",
++    TRACE("iface %p, length %.8e, transform %p, tolerance %.8e, point %p, tangent %p.\n",
+             iface, length, transform, tolerance, point, tangent);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_point_at_length((ID2D1Geometry *)iface, length, transform, tolerance, point, tangent);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_rectangle_geometry_Widen(ID2D1RectangleGeometry *iface, float stroke_width,
+         ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform, float tolerance,
+         ID2D1SimplifiedGeometrySink *sink)
+ {
+-    FIXME("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, sink %p stub!\n",
++    TRACE("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, sink %p.\n",
+             iface, stroke_width, stroke_style, transform, tolerance, sink);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_widen((ID2D1Geometry *)iface, stroke_width, stroke_style, transform, tolerance, sink);
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_rectangle_geometry_GetRect(ID2D1RectangleGeometry *iface, D2D1_RECT_F *rect)
+@@ -5648,48 +5694,81 @@
+ static HRESULT STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_GetBounds(ID2D1RoundedRectangleGeometry *iface,
+         const D2D1_MATRIX_3X2_F *transform, D2D1_RECT_F *bounds)
+ {
+-    FIXME("iface %p, transform %p, bounds %p stub!\n", iface, transform, bounds);
++    const D2D1_ROUNDED_RECT *r = &impl_from_ID2D1RoundedRectangleGeometry(iface)->u.rounded_rectangle.rounded_rect;
++    float x = min(r->radiusX, (r->rect.right - r->rect.left) / 2.0f);
++    float y = min(r->radiusY, (r->rect.bottom - r->rect.top) / 2.0f);
++    /* The centres of the corners. */
++    const D2D1_POINT_2F points[] =
++    {
++        {r->rect.left + x, r->rect.top + y},
++        {r->rect.right - x, r->rect.top + y},
++        {r->rect.right - x, r->rect.bottom - y},
++        {r->rect.left + x, r->rect.bottom - y},
++    };
+ 
+-    return E_NOTIMPL;
++    TRACE("iface %p, transform %p, bounds %p.\n", iface, transform, bounds);
++
++    return d2d_ellipse_bounds(points, ARRAY_SIZE(points), x, y, transform, bounds);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_GetWidenedBounds(ID2D1RoundedRectangleGeometry *iface,
+         float stroke_width, ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform,
+         float tolerance, D2D1_RECT_F *bounds)
+ {
+-    FIXME("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, bounds %p stub!\n",
++    TRACE("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, bounds %p.\n",
+             iface, stroke_width, stroke_style, transform, tolerance, bounds);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_widened_bounds((ID2D1Geometry *)iface, stroke_width, stroke_style,
++            transform, tolerance, bounds);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_StrokeContainsPoint(
+         ID2D1RoundedRectangleGeometry *iface, D2D1_POINT_2F point, float stroke_width,
+         ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform, float tolerance, BOOL *contains)
+ {
+-    FIXME("iface %p, point %s, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, contains %p stub!\n",
++    TRACE("iface %p, point %s, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, contains %p.\n",
+             iface, debug_d2d_point_2f(&point), stroke_width, stroke_style, transform, tolerance, contains);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_stroke_contains((ID2D1Geometry *)iface, point, stroke_width, stroke_style,
++            transform, tolerance, contains);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_FillContainsPoint(ID2D1RoundedRectangleGeometry *iface,
+         D2D1_POINT_2F point, const D2D1_MATRIX_3X2_F *transform, float tolerance, BOOL *contains)
+ {
+-    FIXME("iface %p, point %s, transform %p, tolerance %.8e, contains %p stub!\n",
++    const D2D1_ROUNDED_RECT *r = &impl_from_ID2D1RoundedRectangleGeometry(iface)->u.rounded_rectangle.rounded_rect;
++    float x = min(r->radiusX, (r->rect.right - r->rect.left) / 2.0f);
++    float y = min(r->radiusY, (r->rect.bottom - r->rect.top) / 2.0f);
++    D2D1_MATRIX_3X2_F g_i;
++
++    TRACE("iface %p, point %s, transform %p, tolerance %.8e, contains %p.\n",
+             iface, debug_d2d_point_2f(&point), transform, tolerance, contains);
+ 
+-    return E_NOTIMPL;
++    if (transform)
++    {
++        if (!d2d_matrix_invert(&g_i, transform))
++            return D2DERR_UNSUPPORTED_OPERATION;
++        d2d_point_transform(&point, &g_i, point.x, point.y);
++    }
++
++    *contains = FALSE;
++    if (point.x < r->rect.left || point.x > r->rect.right || point.y < r->rect.top || point.y > r->rect.bottom)
++        return S_OK;
++    /* How far the point is into a corner, in radiuses. */
++    x = x > 0.0f ? max(0.0f, max(r->rect.left + x - point.x, point.x - r->rect.right + x)) / x : 0.0f;
++    y = y > 0.0f ? max(0.0f, max(r->rect.top + y - point.y, point.y - r->rect.bottom + y)) / y : 0.0f;
++    *contains = x * x + y * y <= 1.0f;
++    return S_OK;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_CompareWithGeometry(
+         ID2D1RoundedRectangleGeometry *iface, ID2D1Geometry *geometry,
+         const D2D1_MATRIX_3X2_F *transform, float tolerance, D2D1_GEOMETRY_RELATION *relation)
+ {
+-    FIXME("iface %p, geometry %p, transform %p, tolerance %.8e, relation %p stub!\n",
++    TRACE("iface %p, geometry %p, transform %p, tolerance %.8e, relation %p.\n",
+             iface, geometry, transform, tolerance, relation);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_compare((ID2D1Geometry *)iface, geometry, transform, tolerance, relation);
+ }
+ 
+ static inline void d2d_point_translate(D2D1_POINT_2F *point, float x, float y)
+@@ -5708,28 +5787,30 @@
+ static void d2d_rounded_rectangle_get_segments(const D2D1_ROUNDED_RECT *r,
+         D2D1_BEZIER_SEGMENT segments[4], D2D1_POINT_2F points[4])
+ {
++    float x = min(r->radiusX, (r->rect.right - r->rect.left) / 2.0f);
++    float y = min(r->radiusY, (r->rect.bottom - r->rect.top) / 2.0f);
+     D2D1_ELLIPSE ellipse;
+     D2D1_POINT_2F p;
+ 
+     d2d_point_set(&ellipse.point, 0.0f, 0.0f);
+-    ellipse.radiusX = r->radiusX;
+-    ellipse.radiusY = r->radiusY;
++    ellipse.radiusX = x;
++    ellipse.radiusY = y;
+ 
+     d2d_ellipse_to_segments(&ellipse, &points[0], segments);
+ 
+-    d2d_point_set(&p, r->rect.left + r->radiusX, r->rect.top + r->radiusY);
++    d2d_point_set(&p, r->rect.left + x, r->rect.top + y);
+     d2d_point_translate(&points[0], p.x, p.y);
+     d2d_bezier_segment_translate(&segments[0], p.x, p.y);
+-    d2d_point_set(&p, r->rect.right - r->radiusX, r->rect.top + r->radiusY);
++    d2d_point_set(&p, r->rect.right - x, r->rect.top + y);
+     d2d_bezier_segment_translate(&segments[1], p.x, p.y);
+-    d2d_point_set(&p, r->rect.right - r->radiusX, r->rect.bottom - r->radiusY);
++    d2d_point_set(&p, r->rect.right - x, r->rect.bottom - y);
+     d2d_bezier_segment_translate(&segments[2], p.x, p.y);
+-    d2d_point_set(&p, r->rect.left + r->radiusX, r->rect.bottom - r->radiusY);
++    d2d_point_set(&p, r->rect.left + x, r->rect.bottom - y);
+     d2d_bezier_segment_translate(&segments[3], p.x, p.y);
+ 
+-    d2d_point_set(&points[1], r->rect.right - r->radiusX, r->rect.top);
+-    d2d_point_set(&points[2], r->rect.right, r->rect.bottom - r->radiusY);
+-    d2d_point_set(&points[3], r->rect.left + r->radiusX, r->rect.bottom);
++    d2d_point_set(&points[1], r->rect.right - x, r->rect.top);
++    d2d_point_set(&points[2], r->rect.right, r->rect.bottom - y);
++    d2d_point_set(&points[3], r->rect.left + x, r->rect.bottom);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_Simplify(ID2D1RoundedRectangleGeometry *iface,
+@@ -5784,18 +5865,18 @@
+         ID2D1RoundedRectangleGeometry *iface, ID2D1Geometry *geometry, D2D1_COMBINE_MODE combine_mode,
+         const D2D1_MATRIX_3X2_F *transform, float tolerance, ID2D1SimplifiedGeometrySink *sink)
+ {
+-    FIXME("iface %p, geometry %p, combine_mode %#x, transform %p, tolerance %.8e, sink %p stub!\n",
++    TRACE("iface %p, geometry %p, combine_mode %#x, transform %p, tolerance %.8e, sink %p.\n",
+             iface, geometry, combine_mode, transform, tolerance, sink);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_combine((ID2D1Geometry *)iface, geometry, combine_mode, transform, tolerance, sink);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_Outline(ID2D1RoundedRectangleGeometry *iface,
+         const D2D1_MATRIX_3X2_F *transform, float tolerance, ID2D1SimplifiedGeometrySink *sink)
+ {
+-    FIXME("iface %p, transform %p, tolerance %.8e, sink %p stub!\n", iface, transform, tolerance, sink);
++    TRACE("iface %p, transform %p, tolerance %.8e, sink %p.\n", iface, transform, tolerance, sink);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_outline((ID2D1Geometry *)iface, transform, tolerance, sink);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_ComputeArea(ID2D1RoundedRectangleGeometry *iface,
+@@ -5811,29 +5892,29 @@
+ static HRESULT STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_ComputeLength(ID2D1RoundedRectangleGeometry *iface,
+         const D2D1_MATRIX_3X2_F *transform, float tolerance, float *length)
+ {
+-    FIXME("iface %p, transform %p, tolerance %.8e, length %p stub!\n", iface, transform, tolerance, length);
++    TRACE("iface %p, transform %p, tolerance %.8e, length %p.\n", iface, transform, tolerance, length);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_length((ID2D1Geometry *)iface, transform, tolerance, length);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_ComputePointAtLength(
+         ID2D1RoundedRectangleGeometry *iface, float length, const D2D1_MATRIX_3X2_F *transform,
+         float tolerance, D2D1_POINT_2F *point, D2D1_POINT_2F *tangent)
+ {
+-    FIXME("iface %p, length %.8e, transform %p, tolerance %.8e, point %p, tangent %p stub!\n",
++    TRACE("iface %p, length %.8e, transform %p, tolerance %.8e, point %p, tangent %p.\n",
+             iface, length, transform, tolerance, point, tangent);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_point_at_length((ID2D1Geometry *)iface, length, transform, tolerance, point, tangent);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_Widen(ID2D1RoundedRectangleGeometry *iface,
+         float stroke_width, ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform,
+         float tolerance, ID2D1SimplifiedGeometrySink *sink)
+ {
+-    FIXME("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, sink %p stub!\n",
++    TRACE("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, sink %p.\n",
+             iface, stroke_width, stroke_style, transform, tolerance, sink);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_widen((ID2D1Geometry *)iface, stroke_width, stroke_style, transform, tolerance, sink);
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_GetRoundedRect(ID2D1RoundedRectangleGeometry *iface,
+@@ -6083,32 +6164,22 @@
+         float stroke_width, ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform,
+         float tolerance, D2D1_RECT_F *bounds)
+ {
+-    FIXME("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, bounds %p stub!\n",
++    TRACE("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, bounds %p.\n",
+             iface, stroke_width, stroke_style, transform, tolerance, bounds);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_widened_bounds((ID2D1Geometry *)iface, stroke_width, stroke_style,
++            transform, tolerance, bounds);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_transformed_geometry_StrokeContainsPoint(ID2D1TransformedGeometry *iface,
+         D2D1_POINT_2F point, float stroke_width, ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform,
+         float tolerance, BOOL *contains)
+ {
+-    struct d2d_geometry *geometry = impl_from_ID2D1TransformedGeometry(iface);
+-    D2D1_MATRIX_3X2_F g;
+-
+     TRACE("iface %p, point %s, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, contains %p.\n",
+             iface, debug_d2d_point_2f(&point), stroke_width, stroke_style, transform, tolerance, contains);
+ 
+-    g = geometry->u.transformed.transform;
+-    stroke_width /= g.m11;
+-    if (transform)
+-        d2d_matrix_multiply(&g, transform);
+-
+-    if (tolerance <= 0.0f)
+-        tolerance = D2D1_DEFAULT_FLATTENING_TOLERANCE;
+-
+-    return ID2D1Geometry_StrokeContainsPoint(geometry->u.transformed.src_geometry, point, stroke_width, stroke_style,
+-            &g, tolerance, contains);
++    return d2d_geometry_stroke_contains((ID2D1Geometry *)iface, point, stroke_width, stroke_style,
++            transform, tolerance, contains);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_transformed_geometry_FillContainsPoint(ID2D1TransformedGeometry *iface,
+@@ -6130,10 +6201,10 @@
+ static HRESULT STDMETHODCALLTYPE d2d_transformed_geometry_CompareWithGeometry(ID2D1TransformedGeometry *iface,
+         ID2D1Geometry *geometry, const D2D1_MATRIX_3X2_F *transform, float tolerance, D2D1_GEOMETRY_RELATION *relation)
+ {
+-    FIXME("iface %p, geometry %p, transform %p, tolerance %.8e, relation %p stub!\n",
++    TRACE("iface %p, geometry %p, transform %p, tolerance %.8e, relation %p.\n",
+             iface, geometry, transform, tolerance, relation);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_compare((ID2D1Geometry *)iface, geometry, transform, tolerance, relation);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_transformed_geometry_Simplify(ID2D1TransformedGeometry *iface,
+@@ -6172,18 +6243,18 @@
+         ID2D1Geometry *geometry, D2D1_COMBINE_MODE combine_mode, const D2D1_MATRIX_3X2_F *transform,
+         float tolerance, ID2D1SimplifiedGeometrySink *sink)
+ {
+-    FIXME("iface %p, geometry %p, combine_mode %#x, transform %p, tolerance %.8e, sink %p stub!\n",
++    TRACE("iface %p, geometry %p, combine_mode %#x, transform %p, tolerance %.8e, sink %p.\n",
+             iface, geometry, combine_mode, transform, tolerance, sink);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_combine((ID2D1Geometry *)iface, geometry, combine_mode, transform, tolerance, sink);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_transformed_geometry_Outline(ID2D1TransformedGeometry *iface,
+         const D2D1_MATRIX_3X2_F *transform, float tolerance, ID2D1SimplifiedGeometrySink *sink)
+ {
+-    FIXME("iface %p, transform %p, tolerance %.8e, sink %p stub!\n", iface, transform, tolerance, sink);
++    TRACE("iface %p, transform %p, tolerance %.8e, sink %p.\n", iface, transform, tolerance, sink);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_outline((ID2D1Geometry *)iface, transform, tolerance, sink);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_transformed_geometry_ComputeArea(ID2D1TransformedGeometry *iface,
+@@ -6204,29 +6275,29 @@
+ static HRESULT STDMETHODCALLTYPE d2d_transformed_geometry_ComputeLength(ID2D1TransformedGeometry *iface,
+         const D2D1_MATRIX_3X2_F *transform, float tolerance, float *length)
+ {
+-    FIXME("iface %p, transform %p, tolerance %.8e, length %p stub!\n", iface, transform, tolerance, length);
++    TRACE("iface %p, transform %p, tolerance %.8e, length %p.\n", iface, transform, tolerance, length);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_length((ID2D1Geometry *)iface, transform, tolerance, length);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_transformed_geometry_ComputePointAtLength(ID2D1TransformedGeometry *iface,
+         float length, const D2D1_MATRIX_3X2_F *transform, float tolerance, D2D1_POINT_2F *point,
+         D2D1_POINT_2F *tangent)
+ {
+-    FIXME("iface %p, length %.8e, transform %p, tolerance %.8e, point %p, tangent %p stub!\n",
++    TRACE("iface %p, length %.8e, transform %p, tolerance %.8e, point %p, tangent %p.\n",
+             iface, length, transform, tolerance, point, tangent);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_point_at_length((ID2D1Geometry *)iface, length, transform, tolerance, point, tangent);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_transformed_geometry_Widen(ID2D1TransformedGeometry *iface, float stroke_width,
+         ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform, float tolerance,
+         ID2D1SimplifiedGeometrySink *sink)
+ {
+-    FIXME("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, sink %p stub!\n",
++    TRACE("iface %p, stroke_width %.8e, stroke_style %p, transform %p, tolerance %.8e, sink %p.\n",
+             iface, stroke_width, stroke_style, transform, tolerance, sink);
+ 
+-    return E_NOTIMPL;
++    return d2d_geometry_widen((ID2D1Geometry *)iface, stroke_width, stroke_style, transform, tolerance, sink);
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_transformed_geometry_GetSourceGeometry(ID2D1TransformedGeometry *iface,
+--- a/dlls/d2d1/mesh.c
++++ b/dlls/d2d1/mesh.c
+@@ -204,3 +204,11 @@
+     TRACE("Created mesh %p.\n", *mesh);
+     return S_OK;
+ }
++
++struct d2d_mesh *unsafe_impl_from_ID2D1Mesh(ID2D1Mesh *iface)
++{
++    if (!iface)
++        return NULL;
++    assert(iface->lpVtbl == &d2d_mesh_vtbl);
++    return impl_from_ID2D1Mesh(iface);
++}
+--- a/dlls/d2d1/stroke.c
++++ b/dlls/d2d1/stroke.c
+@@ -220,9 +220,6 @@
+     if (desc->dashStyle > D2D1_DASH_STYLE_CUSTOM)
+         return E_INVALIDARG;
+ 
+-    if (desc->transformType != D2D1_STROKE_TRANSFORM_TYPE_NORMAL)
+-        FIXME("transformType %d is not supported\n", desc->transformType);
+-
+     style->ID2D1StrokeStyle1_iface.lpVtbl = &d2d_stroke_style_vtbl;
+     style->refcount = 1;
+ 

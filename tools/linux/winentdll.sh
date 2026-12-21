@@ -187,8 +187,9 @@
 #    sources and its interfaces, put in Wine 10.0's sources and built with
 #    them), with the patches in tools/linux/wine/newer on top: Wine 10.0
 #    knows six of Direct2D's built-in effects and crashes when an effect's
-#    input is taken away (Paint.NET). No Wine draws effects, layers or
-#    blend modes: newer/d2d1/effect_render.c and effect_objects.c do.
+#    input is taken away (Paint.NET). No Wine draws effects, layers,
+#    blend modes or dashed lines, nor combines geometries:
+#    newer/d2d1/effect_render.c, effect_objects.c and geometry_ops.c do.
 #
 # The DLLs in DLLS32 are built for 32-bit programs too (i386-windows, used
 # by 32-bit programs in Wine's WoW64 mode), with a MinGW compiler for i686
@@ -311,7 +312,7 @@ if [ ! -d "$BUILT" ]; then
     rm "$CACHE/src/newer/dlls/dwrite/freetype.c"
     cp "$CACHE"/src/newer/dlls/dwrite/*.[ch] "$W/dlls/dwrite/"
     for i in d2d1_1 d2d1_2 d2d1_3 d2d1effects; do cp "$CACHE/src/newer/include/$i.idl" "$W/include/"; done
-    sed -i 's/^\tmesh\.c \\$/&\n\tsprite_batch.c \\/; s/^\teffect\.c \\$/&\n\teffect_objects.c \\\n\teffect_render.c \\/' "$W/dlls/d2d1/Makefile.in"
+    sed -i 's/^\tmesh\.c \\$/&\n\tsprite_batch.c \\/; s/^\teffect\.c \\$/&\n\teffect_objects.c \\\n\teffect_render.c \\/; s/^\tgeometry\.c \\$/&\n\tgeometry_ops.c \\/' "$W/dlls/d2d1/Makefile.in"
     for p in "$HERE"/wine/newer/*.patch; do patch -d "$W" -p1 -s < "$p"; done
     cp "$HERE"/wine/newer/d2d1/*.c "$W/dlls/d2d1/"
     rm -rf "$CACHE/src/newer"
