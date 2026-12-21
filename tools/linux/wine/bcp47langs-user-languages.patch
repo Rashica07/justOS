@@ -1,0 +1,106 @@
+bcp47langs: implement GetUserLanguages.
+
+Wine 10.0 stubs every export of bcp47langs.dll, so AutoCAD 2027 aborts
+with "Call to unimplemented function bcp47langs.dll.GetUserLanguages".
+GetUserLanguages(delimiter, &string) returns the preferred languages of
+the user (GetUserPreferredUILanguages, else the default locale name) as
+BCP-47 tags in one HSTRING, separated by the delimiter.
+
+diff -ruN a/dlls/bcp47langs/Makefile.in b/dlls/bcp47langs/Makefile.in
+--- a/dlls/bcp47langs/Makefile.in	2026-12-21 14:26:34.965050256 +0000
++++ b/dlls/bcp47langs/Makefile.in	2026-12-21 14:26:34.970443031 +0000
+@@ -1,2 +1,6 @@
+ MODULE    = bcp47langs.dll
+ IMPORTLIB = bcp47langs
++IMPORTS   = combase
++
++SOURCES = \
++	main.c
+diff -ruN a/dlls/bcp47langs/bcp47langs.spec b/dlls/bcp47langs/bcp47langs.spec
+--- a/dlls/bcp47langs/bcp47langs.spec	2026-12-21 14:26:34.965088983 +0000
++++ b/dlls/bcp47langs/bcp47langs.spec	2026-12-21 14:26:34.970443031 +0000
+@@ -48,7 +48,7 @@
+ @ stub GetUserDisplayLanguageOverride
+ @ stub GetUserLanguageInputMethods
+ @ stub GetUserLanguageInputMethodsForUser
+-@ stub GetUserLanguages
++@ stdcall GetUserLanguages(long ptr)
+ @ stub GetUserLanguagesForAllUsers
+ @ stub GetUserLanguagesForUser
+ @ stub GetUserLocaleFromLanguageProfileOptOut
+diff -ruN a/dlls/bcp47langs/main.c b/dlls/bcp47langs/main.c
+--- a/dlls/bcp47langs/main.c	1970-01-01 00:00:00.000000000 +0000
++++ b/dlls/bcp47langs/main.c	2026-12-21 14:26:34.971558512 +0000
+@@ -0,0 +1,72 @@
++/*
++ * bcp47langs.dll
++ *
++ * Copyright 2026 justOS contributors
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Lesser General Public
++ * License as published by the Free Software Foundation; either
++ * version 2.1 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Lesser General Public License for more details.
++ *
++ * You should have received a copy of the GNU Lesser General Public
++ * License along with this library; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
++ */
++
++#include <stdarg.h>
++
++#include "windef.h"
++#include "winbase.h"
++#include "winnls.h"
++#include "winerror.h"
++#include "winstring.h"
++
++#include "wine/debug.h"
++
++WINE_DEFAULT_DEBUG_CHANNEL(bcp47langs);
++
++/***********************************************************************
++ *      GetUserLanguages (bcp47langs.@)
++ *
++ * Return the languages of the user as BCP-47 tags in one string,
++ * separated by the delimiter.
++ */
++HRESULT WINAPI GetUserLanguages( WCHAR delimiter, HSTRING *user_languages )
++{
++    WCHAR buffer[1024], *p;
++    ULONG count = 0, size = ARRAY_SIZE(buffer);
++    ULONG len;
++
++    TRACE( "delimiter %s, user_languages %p\n", debugstr_wn( &delimiter, 1 ), user_languages );
++
++    if (!user_languages) return E_INVALIDARG;
++    *user_languages = NULL;
++
++    if (!GetUserPreferredUILanguages( MUI_LANGUAGE_NAME, &count, buffer, &size ) || !size || !buffer[0])
++    {
++        /* Fall back to the locale of the user: a single tag. */
++        if (!GetUserDefaultLocaleName( buffer, ARRAY_SIZE(buffer) )) return HRESULT_FROM_WIN32( GetLastError() );
++        len = lstrlenW( buffer );
++    }
++    else
++    {
++        /* The list is one tag after another, each ended by a NUL, and a
++         * last NUL ends the list: drop that one, make the others delimiters. */
++        len = size;
++        while (len && !buffer[len - 1]) len--;
++        len++;
++        if (len > ARRAY_SIZE(buffer)) len = ARRAY_SIZE(buffer);
++        buffer[len - 1] = 0;
++        len--;
++        for (p = buffer; p < buffer + len; p++)
++            if (!*p) *p = delimiter;
++    }
++
++    TRACE( "-> %s\n", debugstr_wn( buffer, len ) );
++    return WindowsCreateString( buffer, len, user_languages );
++}

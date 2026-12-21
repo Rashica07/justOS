@@ -130,6 +130,9 @@
 #    was created is created again before files go there;
 #  - zz-msi-keep-unpatched.patch: with WINE_MSI_KEEP_UNPATCHED set, a file
 #    whose patch fails stays at its old version and the install goes on;
+#  - bcp47langs-user-languages.patch: GetUserLanguages (a stub in Wine
+#    10.0, AutoCAD 2027 stops at it) gives the languages of the user as
+#    BCP-47 tags in one string, separated by the character it is given;
 #  - services-desktop-display.patch (services.exe, also built here): with a
 #    display, services run on the user's desktop with the variables of its
 #    driver, not in a window station of their own where Wine has only its
@@ -210,7 +213,7 @@ SUM=c5e0b3f5f7efafb30e9cd4d9c624b85c583171d33549d933cd3402f341ac3601
 WIN=$OUT/usr/lib/x86_64-linux-gnu/wine/x86_64-windows
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite"
+DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs"
 DLLS32="ntdll shell32 dwrite riched20"
 PROGRAMS="cmd taskkill winemenubuilder services"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows
