@@ -871,7 +871,7 @@ Il Wi-Fi c'è sopra il driver: la stazione del kernel (`justwifi`: reti
 aperte, WPA2-PSK, WPA3-SAE con PMF, CCMP) è provata con `make test-wifi`,
 dove una scheda virtio porta i frame 802.11 fino a un simulatore di access
 point (`scripts/wifi/apsim.py`). I driver per le schede vere, `iwlwifi`
-(Intel), `rtw88` e `rtw8852be` (Realtek), `mt7921e` (MediaTek) `ath10k` e `ath11k` (Qualcomm), sono scritti ma non ancora provati su
+(Intel), `rtw88` e `rtw8852be` (Realtek), `mt7921e` (MediaTek), `ath10k` e `ath11k` (Qualcomm), sono scritti ma non ancora provati su
 hardware.
 
 Per una prova ripetibile su una scheda fisica, vedere [Prova del Wi-Fi su
