@@ -1,0 +1,542 @@
+/* Checks what Direct2D draws, by its pixels: the built-in effects, a
+ * program's own effects (what Paint.NET is made of), command lists as
+ * images, layers, composite and blend modes. Prints "ok" or "BAD" for each
+ * and the number of the bad ones. */
+#define INITGUID
+#include <windows.h>
+#include <initguid.h>
+#include <d3d11.h>
+#include <dxgi.h>
+#include <d2d1.h>
+#include <d2d1_1.h>
+#include <d2d1effects.h>
+#include <d2d1effectauthor.h>
+#include <float.h>
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+
+#define N 64
+
+static ID3D11Device *d3d;
+static ID3D11DeviceContext *imm;
+static ID2D1Factory1 *factory;
+static ID2D1Device *device;
+static ID2D1DeviceContext *dc;
+static ID3D11Texture2D *tex, *staging;
+static ID2D1Bitmap1 *target;
+static DWORD px[N * N];
+static int bad, done;
+
+static const D2D1_MATRIX_3X2_F unit = {{{1, 0, 0, 1, 0, 0}}};
+
+static D2D1_COLOR_F col(float r, float g, float b, float a) { D2D1_COLOR_F c = {r, g, b, a}; return c; }
+static D2D1_RECT_F rc(float l, float t, float r, float b) { D2D1_RECT_F v = {l, t, r, b}; return v; }
+
+static void begin(float r, float g, float b, float a)
+{
+    D2D1_COLOR_F c = col(r, g, b, a);
+    dc->SetTarget((ID2D1Image *)target);
+    dc->BeginDraw();
+    dc->SetTransform(unit);
+    dc->Clear(c);
+}
+
+static HRESULT end(void)
+{
+    D3D11_MAPPED_SUBRESOURCE map;
+    HRESULT hr = dc->EndDraw(NULL, NULL);
+    int y;
+
+    imm->CopyResource((ID3D11Resource *)staging, (ID3D11Resource *)tex);
+    if (SUCCEEDED(imm->Map((ID3D11Resource *)staging, 0, D3D11_MAP_READ, 0, &map)))
+    {
+        for (y = 0; y < N; ++y) memcpy(px + y * N, (char *)map.pData + y * map.RowPitch, N * 4);
+        imm->Unmap((ID3D11Resource *)staging, 0);
+    }
+    if (FAILED(hr)) { printf("BAD EndDraw %#lx\n", hr); ++bad; }
+    return hr;
+}
+
+/* One pixel, as ARGB premultiplied. */
+static void check(const char *name, int x, int y, DWORD want, int tolerance)
+{
+    DWORD got = px[y * N + x];
+    int i, d, worst = 0;
+
+    for (i = 0; i < 32; i += 8)
+    {
+        d = abs((int)((got >> i) & 255) - (int)((want >> i) & 255));
+        if (d > worst) worst = d;
+    }
+    ++done;
+    if (worst > tolerance) ++bad;
+    printf("%s %s (%d,%d) %08lx, wanted %08lx\n", worst > tolerance ? "BAD" : "ok", name, x, y, got, want);
+}
+
+static void check_true(const char *name, int ok)
+{
+    ++done;
+    if (!ok) ++bad;
+    printf("%s %s\n", ok ? "ok" : "BAD", name);
+}
+
+static ID2D1Effect *effect(REFGUID id)
+{
+    ID2D1Effect *e = NULL;
+    HRESULT hr = dc->CreateEffect(id, &e);
+
+    if (FAILED(hr)) { printf("BAD CreateEffect {%08lx} %#lx\n", id.Data1, hr); ++bad; }
+    return e;
+}
+
+static void set(ID2D1Effect *e, UINT32 i, const void *v, UINT32 size)
+{
+    HRESULT hr = e->SetValue(i, D2D1_PROPERTY_TYPE_UNKNOWN, (const BYTE *)v, size);
+    if (FAILED(hr)) { printf("BAD SetValue %u %#lx\n", i, hr); ++bad; }
+}
+static void setf(ID2D1Effect *e, UINT32 i, float v) { set(e, i, &v, 4); }
+static void setu(ID2D1Effect *e, UINT32 i, UINT32 v) { set(e, i, &v, 4); }
+
+static void input(ID2D1Effect *e, UINT32 i, void *image) { e->SetInput(i, image, TRUE); }
+static void input_effect(ID2D1Effect *e, UINT32 i, ID2D1Effect *from)
+{
+    ID2D1Image *image;
+    from->GetOutput(&image);
+    input(e, i, image);
+    ((IUnknown *)image)->Release();
+}
+
+static void draw_mode(void *image, float x, float y, D2D1_COMPOSITE_MODE mode)
+{
+    D2D1_POINT_2F p = {x, y};
+    dc->DrawImage((ID2D1Image *)image, &p, NULL, D2D1_INTERPOLATION_MODE_LINEAR, mode);
+}
+
+static void draw(ID2D1Effect *e, float x, float y)
+{
+    ID2D1Image *image;
+    e->GetOutput(&image);
+    draw_mode(image, x, y, D2D1_COMPOSITE_MODE_SOURCE_OVER);
+    ((IUnknown *)image)->Release();
+}
+
+static ID2D1Effect *flood(float r, float g, float b, float a)
+{
+    ID2D1Effect *e = effect(CLSID_D2D1Flood);
+    float v[4] = {r, g, b, a};
+    set(e, D2D1_FLOOD_PROP_COLOR, v, sizeof(v));
+    return e;
+}
+
+/* A bitmap whose left half is one colour and the right one another. */
+static ID2D1Bitmap1 *halves(DWORD left, DWORD right, int size)
+{
+    D2D1_BITMAP_PROPERTIES1 desc = {{DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED}, 96, 96};
+    D2D1_SIZE_U s = {size, size};
+    ID2D1Bitmap1 *bitmap = NULL;
+    DWORD data[N * N];
+    int i;
+
+    for (i = 0; i < size * size; ++i) data[i] = i % size < size / 2 ? left : right;
+    if (FAILED(dc->CreateBitmap(s, data, size * 4, &desc, &bitmap))) { printf("BAD CreateBitmap\n"); ++bad; }
+    return bitmap;
+}
+
+static ID2D1Brush *solid(float r, float g, float b, float a)
+{
+    D2D1_COLOR_F c = col(r, g, b, a);
+    ID2D1SolidColorBrush *brush = NULL;
+    dc->CreateSolidColorBrush(c, &brush);
+    return (ID2D1Brush *)brush;
+}
+
+static void fill(ID2D1Brush *brush, float l, float t, float r, float b)
+{
+    D2D1_RECT_F v = rc(l, t, r, b);
+    dc->FillRectangle(v, brush);
+}
+
+static void builtins(void)
+{
+    ID2D1Bitmap1 *red = halves(0xffff0000, 0xffff0000, 24), *rg = halves(0xffff0000, 0xff00ff00, 16);
+    ID2D1Effect *e, *f, *g;
+    float v[20];
+    int i, n;
+
+    f = flood(0, 1, 0, 1);
+    begin(0, 0, 0, 0); draw(f, 0, 0); end();
+    check("flood", 5, 5, 0xff00ff00, 1); check("flood", 63, 63, 0xff00ff00, 1);
+
+    e = effect(CLSID_D2D1Crop);
+    v[0] = 10; v[1] = 10; v[2] = 20; v[3] = 20;
+    set(e, D2D1_CROP_PROP_RECT, v, 16); input_effect(e, 0, f);
+    begin(0, 0, 1, 1); draw(e, 4, 0); end();
+    check("crop", 19, 15, 0xff00ff00, 1); check("crop", 12, 15, 0xff0000ff, 1); check("crop", 24, 15, 0xff0000ff, 1);
+
+    g = effect(CLSID_D2D1Tile);
+    v[0] = 10; v[1] = 10; v[2] = 30; v[3] = 20;
+    set(g, 0, v, 16); input_effect(g, 0, e);
+    begin(0, 0, 0, 1); draw(g, 0, 0); end();
+    check("tile", 35, 45, 0xff00ff00, 1); check("tile", 45, 45, 0xff000000, 1);
+
+    e = effect(CLSID_D2D1Border);
+    setu(e, 0, 0); setu(e, 1, 2); input(e, 0, rg);
+    begin(0, 0, 0, 0); draw(e, 20, 20); end();
+    check("border", 2, 2, 0xffff0000, 1); check("border", 60, 60, 0xff00ff00, 1);
+
+    e = effect(CLSID_D2D1GaussianBlur);
+    setf(e, D2D1_GAUSSIANBLUR_PROP_STANDARD_DEVIATION, 3); input(e, 0, red);
+    begin(0, 0, 0, 1); draw(e, 20, 20); end();
+    check("blur centre", 32, 32, 0xffff0000, 3); check("blur edge", 19, 32, 0xff700000, 16);
+    check("blur edge", 20, 32, 0xff900000, 16); check("blur outside", 5, 32, 0xff000000, 2);
+
+    e = effect(CLSID_D2D1Shadow);
+    setf(e, D2D1_SHADOW_PROP_BLUR_STANDARD_DEVIATION, 2); input(e, 0, red);
+    begin(1, 1, 1, 1); draw(e, 20, 20); end();
+    check("shadow", 32, 32, 0xff000000, 3); check("shadow", 2, 2, 0xffffffff, 2);
+
+    e = effect(CLSID_D2D1ColorMatrix);
+    memset(v, 0, sizeof(v)); v[2] = 1; v[5] = 1; v[8] = 1; v[15] = 1;
+    set(e, D2D1_COLORMATRIX_PROP_COLOR_MATRIX, v, sizeof(v)); input(e, 0, red);
+    begin(0, 0, 0, 0); draw(e, 0, 0); end();
+    check("colour matrix", 5, 5, 0xff0000ff, 1); check("colour matrix", 30, 5, 0, 1);
+
+    e = effect(CLSID_D2D12DAffineTransform);
+    v[0] = 2; v[1] = 0; v[2] = 0; v[3] = 2; v[4] = 8; v[5] = 4;
+    set(e, D2D1_2DAFFINETRANSFORM_PROP_TRANSFORM_MATRIX, v, 24); input(e, 0, rg);
+    begin(0, 0, 0, 1); draw(e, 0, 0); end();
+    check("affine", 12, 10, 0xffff0000, 1); check("affine", 34, 30, 0xff00ff00, 1);
+    check("affine", 4, 10, 0xff000000, 1); check("affine", 45, 10, 0xff000000, 1);
+
+    e = effect(CLSID_D2D1Scale);
+    v[0] = 3; v[1] = 1; set(e, 0, v, 8); input(e, 0, rg);
+    begin(0, 0, 0, 1); draw(e, 0, 0); end();
+    check("scale", 20, 10, 0xffff0000, 1); check("scale", 30, 10, 0xff00ff00, 1); check("scale", 30, 20, 0xff000000, 1);
+
+    e = effect(CLSID_D2D1Blend);
+    setu(e, D2D1_BLEND_PROP_MODE, D2D1_BLEND_MODE_MULTIPLY); input(e, 0, red); input_effect(e, 1, flood(.5f, .5f, .5f, 1));
+    begin(0, 0, 0, 0); draw(e, 0, 0); end();
+    check("blend multiply", 5, 5, 0xff800000, 2); check("blend multiply", 40, 5, 0xff808080, 2);
+    setu(e, D2D1_BLEND_PROP_MODE, D2D1_BLEND_MODE_SCREEN);
+    begin(0, 0, 0, 0); draw(e, 0, 0); end();
+    check("blend screen", 5, 5, 0xffff8080, 2);
+    setu(e, D2D1_BLEND_PROP_MODE, D2D1_BLEND_MODE_DIFFERENCE);
+    begin(0, 0, 0, 0); draw(e, 0, 0); end();
+    check("blend difference", 5, 5, 0xff808080, 2);
+
+    e = effect(CLSID_D2D1Composite);
+    input(e, 0, rg); input_effect(e, 1, flood(0, 0, .5f, .5f));
+    begin(0, 0, 0, 0); draw(e, 0, 0); end();
+    check("composite over", 2, 2, 0xff800040, 66);
+    setu(e, D2D1_COMPOSITE_PROP_MODE, D2D1_COMPOSITE_MODE_DESTINATION_IN);
+    begin(0, 0, 0, 0); draw(e, 0, 0); end();
+    check("composite destination in", 2, 2, 0x80800000, 2); check("composite destination in", 20, 2, 0, 1);
+
+    e = effect(CLSID_D2D1ArithmeticComposite);
+    v[0] = 0; v[1] = .5f; v[2] = .5f; v[3] = 0;
+    set(e, D2D1_ARITHMETICCOMPOSITE_PROP_COEFFICIENTS, v, 16); input(e, 0, red); input_effect(e, 1, f);
+    begin(0, 0, 0, 0); draw(e, 0, 0); end();
+    check("arithmetic", 5, 5, 0xff808000, 2);
+
+    e = effect(CLSID_D2D1Saturation);
+    setf(e, 0, 0); input(e, 0, rg);
+    begin(0, 0, 0, 0); draw(e, 0, 0); end();
+    check_true("saturation", (px[0] & 255) == ((px[0] >> 8) & 255) && (px[0] & 255) > 30 && (px[0] & 255) < 90);
+
+    e = effect(CLSID_D2D1HueRotation);
+    setf(e, 0, 0); input(e, 0, rg);
+    begin(0, 0, 0, 0); draw(e, 0, 0); end();
+    check("hue 0", 2, 2, 0xffff0000, 3);
+
+    e = effect(CLSID_D2D1TableTransfer);
+    v[0] = 1; v[1] = 0;
+    set(e, D2D1_TABLETRANSFER_PROP_RED_TABLE, v, 8); set(e, D2D1_TABLETRANSFER_PROP_BLUE_TABLE, v, 8); input(e, 0, rg);
+    begin(0, 0, 0, 0); draw(e, 0, 0); end();
+    check("table transfer", 2, 2, 0xff0000ff, 3); check("table transfer", 12, 2, 0xffffffff, 3);
+
+    e = effect(CLSID_D2D1LinearTransfer);
+    setf(e, D2D1_LINEARTRANSFER_PROP_RED_SLOPE, .5f); setf(e, D2D1_LINEARTRANSFER_PROP_BLUE_Y_INTERCEPT, .25f); input(e, 0, rg);
+    begin(0, 0, 0, 0); draw(e, 0, 0); end();
+    check("linear transfer", 2, 2, 0xff800040, 3);
+
+    e = effect(CLSID_D2D1Morphology);
+    setu(e, 0, 1); setu(e, 1, 5); setu(e, 2, 1); input(e, 0, red);
+    begin(0, 0, 0, 1); draw(e, 20, 20); end();
+    check("dilate", 18, 30, 0xffff0000, 1); check("dilate", 16, 30, 0xff000000, 1); check("dilate", 30, 18, 0xff000000, 1);
+
+    e = effect(CLSID_D2D1Turbulence);
+    v[0] = v[1] = 64; set(e, 1, v, 8); v[0] = v[1] = .1f; set(e, 2, v, 8);
+    begin(0, 0, 0, 0); draw(e, 0, 0); end();
+    for (i = n = 0; i < N * N; ++i) n += px[i] != px[0];
+    check_true("turbulence", n > N * N / 2);
+
+    e = effect(CLSID_D2D1ConvolveMatrix);
+    for (i = 0; i < 9; ++i) v[i] = 1;
+    set(e, D2D1_CONVOLVEMATRIX_PROP_KERNEL_MATRIX, v, 36); setf(e, D2D1_CONVOLVEMATRIX_PROP_DIVISOR, 9); input(e, 0, rg);
+    begin(0, 0, 0, 1); draw(e, 20, 20); end();
+    check("convolve", 24, 28, 0xffff0000, 2); check("convolve", 27, 28, 0xffaa5500, 3);
+
+    e = effect(CLSID_D2D1ColorManagement); input(e, 0, rg);
+    begin(0, 0, 0, 0); draw(e, 0, 0); end();
+    check("colour management", 2, 2, 0xffff0000, 2);
+}
+
+/* An effect of the program: v * colour, and another node below it. */
+
+#define COM(obj, index, args) ((HRESULT (WINAPI *) args)(*(void ***)(obj))[index])
+
+static const GUID CLSID_Mine = {0x5c3f3a10, 0x1f36, 0x4d6b, {0x9a, 0x11, 0x31, 0x2d, 0x59, 0x61, 0x7e, 0x01}};
+static const GUID shader_id = {0x5c3f3a11, 0x1f36, 0x4d6b, {0x9a, 0x11, 0x31, 0x2d, 0x59, 0x61, 0x7e, 0x02}};
+static const char shader_code[] =
+    "Texture2D t : register(t0); SamplerState s : register(s0); cbuffer c : register(b0) { float4 tint; };\n"
+    "float4 main(float4 pos : SV_POSITION, float4 scene : SCENE_POSITION, float4 uv : TEXCOORD0) : SV_TARGET\n"
+    "{ float4 v = t.Sample(s, uv.xy) * tint; return scene.x < 4.0 ? float4(1, 1, 1, 1) : v; }\n";
+
+struct mine
+{
+    void **impl, **transform;
+    LONG refcount;
+    void *info;
+    float tint[4];
+};
+static int alive, prepared;
+static struct mine *from_transform(void *p) { return (struct mine *)((char *)p - offsetof(struct mine, transform)); }
+
+static HRESULT WINAPI impl_QueryInterface(struct mine *m, REFIID iid, void **out)
+{
+    if (IsEqualGUID(iid, IID_IUnknown) || IsEqualGUID(iid, IID_ID2D1EffectImpl)) { ++m->refcount; *out = m; return S_OK; }
+    *out = NULL;
+    return E_NOINTERFACE;
+}
+static ULONG WINAPI impl_AddRef(struct mine *m) { return InterlockedIncrement(&m->refcount); }
+static ULONG WINAPI impl_Release(struct mine *m)
+{
+    ULONG r = InterlockedDecrement(&m->refcount);
+    if (!r)
+    {
+        --alive;
+        if (m->info) ((IUnknown *)m->info)->Release();
+        free(m);
+    }
+    return r;
+}
+static HRESULT WINAPI impl_Initialize(struct mine *m, void *context, void *graph)
+{
+    HRESULT (WINAPI *compile)(const void *, SIZE_T, const char *, const void *, void *, const char *, const char *, UINT, UINT, ID3D10Blob **, ID3D10Blob **);
+    ID3D10Blob *code = NULL;
+    HRESULT hr;
+
+    compile = (decltype(compile))GetProcAddress(LoadLibraryA("d3dcompiler_47.dll"), "D3DCompile");
+    if (!compile || FAILED(hr = compile(shader_code, sizeof(shader_code) - 1, NULL, NULL, NULL, "main", "ps_4_0", 0, 0, &code, NULL)))
+    {
+        printf("BAD D3DCompile\n");
+        return E_FAIL;
+    }
+    hr = COM(context, 11, (void *, REFGUID, const BYTE *, UINT32))(context, shader_id, code->GetBufferPointer(), code->GetBufferSize());
+    code->Release();
+    if (FAILED(hr)) return hr;
+    return COM(graph, 4, (void *, void *))(graph, &m->transform);
+}
+static HRESULT WINAPI impl_PrepareForRender(struct mine *m, UINT type)
+{
+    ++prepared;
+    return COM(m->info, 7, (void *, const BYTE *, UINT32))(m->info, (BYTE *)m->tint, sizeof(m->tint));
+}
+static HRESULT WINAPI impl_SetGraph(struct mine *m, void *graph) { return E_NOTIMPL; }
+static void *impl_vtbl[] = {impl_QueryInterface, impl_AddRef, impl_Release, impl_Initialize, impl_PrepareForRender, impl_SetGraph};
+
+static HRESULT WINAPI tr_QueryInterface(void *p, REFIID iid, void **out)
+{
+    if (IsEqualGUID(iid, IID_IUnknown) || IsEqualGUID(iid, IID_ID2D1TransformNode) || IsEqualGUID(iid, IID_ID2D1Transform)
+            || IsEqualGUID(iid, IID_ID2D1DrawTransform)) { impl_AddRef(from_transform(p)); *out = p; return S_OK; }
+    *out = NULL;
+    return E_NOINTERFACE;
+}
+static ULONG WINAPI tr_AddRef(void *p) { return impl_AddRef(from_transform(p)); }
+static ULONG WINAPI tr_Release(void *p) { return impl_Release(from_transform(p)); }
+static UINT32 WINAPI tr_GetInputCount(void *p) { return 1; }
+static HRESULT WINAPI tr_out(void *p, const D2D1_RECT_L *out, D2D1_RECT_L *in, UINT32 n) { in[0] = *out; return S_OK; }
+static HRESULT WINAPI tr_in(void *p, const D2D1_RECT_L *in, const D2D1_RECT_L *opaque, UINT32 n, D2D1_RECT_L *out, D2D1_RECT_L *out_opaque)
+{ *out = in[0]; memset(out_opaque, 0, sizeof(*out_opaque)); return S_OK; }
+static HRESULT WINAPI tr_invalid(void *p, UINT32 i, D2D1_RECT_L in, D2D1_RECT_L *out) { *out = in; return S_OK; }
+static HRESULT WINAPI tr_SetDrawInfo(void *p, void *info)
+{
+    struct mine *m = from_transform(p);
+    m->info = info;
+    ((IUnknown *)info)->AddRef();
+    return COM(info, 10, (void *, REFGUID, UINT))(info, shader_id, 0);
+}
+static void *tr_vtbl[] = {tr_QueryInterface, tr_AddRef, tr_Release, tr_GetInputCount, tr_out, tr_in, tr_invalid, tr_SetDrawInfo};
+
+static HRESULT WINAPI mine_create(IUnknown **out)
+{
+    struct mine *m = calloc(1, sizeof(*m));
+    m->impl = impl_vtbl; m->transform = tr_vtbl; m->refcount = 1;
+    m->tint[0] = m->tint[1] = m->tint[2] = m->tint[3] = 1;
+    ++alive;
+    *out = (IUnknown *)m;
+    return S_OK;
+}
+static HRESULT WINAPI set_tint(IUnknown *e, const BYTE *data, UINT32 size)
+{ if (size != 16) return E_INVALIDARG; memcpy(((struct mine *)e)->tint, data, 16); return S_OK; }
+static HRESULT WINAPI get_tint(const IUnknown *e, BYTE *data, UINT32 size, UINT32 *actual)
+{ if (actual) *actual = 16; if (data) memcpy(data, ((struct mine *)e)->tint, 16); return S_OK; }
+
+static void custom(void)
+{
+    static const WCHAR xml[] = L"<?xml version='1.0'?><Effect>"
+        L"<Property name='DisplayName' type='string' value='Mine'/><Property name='Author' type='string' value='justOS'/>"
+        L"<Property name='Category' type='string' value='Test'/><Property name='Description' type='string' value='Mine'/>"
+        L"<Inputs><Input name='Source'/></Inputs>"
+        L"<Property name='Tint' type='vector4'><Property name='DisplayName' type='string' value='Tint'/>"
+        L"<Property name='Default' type='vector4' value='(1.0,1.0,1.0,1.0)'/></Property></Effect>";
+    D2D1_PROPERTY_BINDING binding = {L"Tint", set_tint, get_tint};
+    ID2D1Bitmap1 *rg = halves(0xffff0000, 0xff00ff00, 16);
+    ID2D1Effect *e, *f;
+    float v[4] = {.5f, 1, 1, 1};
+    HRESULT hr;
+
+    hr = factory->RegisterEffectFromString(CLSID_Mine, xml, &binding, 1, (PD2D1_EFFECT_FACTORY)mine_create);
+    check_true("register", SUCCEEDED(hr));
+    if (!(e = effect(CLSID_Mine))) return;
+    set(e, 0, v, 16);
+    input(e, 0, rg);
+    begin(0, 0, 0, 0); draw(e, 10, 10); end();
+    check("own effect", 11, 12, 0xffffffff, 1); check("own effect", 15, 12, 0xff800000, 2);
+    check("own effect", 23, 12, 0xff00ff00, 1); check("own effect", 30, 12, 0, 1);
+
+    v[1] = .5f; set(e, 0, v, 16);
+    begin(0, 0, 0, 0); draw(e, 10, 10); end();
+    check("own effect changed", 23, 12, 0xff008000, 2);
+
+    /* Between two of Direct2D's. */
+    f = effect(CLSID_D2D12DAffineTransform);
+    { float m[6] = {1, 0, 0, 1, 20, 0}; set(f, D2D1_2DAFFINETRANSFORM_PROP_TRANSFORM_MATRIX, m, 24); }
+    input_effect(f, 0, e);
+    begin(0, 0, 0, 0); draw(f, 0, 0); end();
+    check("own effect moved", 21, 5, 0xffffffff, 1); check("own effect moved", 33, 5, 0xff008000, 2);
+    printf("prepared %d times\n", prepared);
+    ((IUnknown *)f)->Release();
+    ((IUnknown *)e)->Release();
+    check_true("own effect freed", alive == 0);
+}
+
+static ID2D1CommandList *list(void)
+{
+    ID2D1CommandList *l = NULL;
+    ID2D1Brush *b = solid(0, 0, 1, 1);
+
+    dc->CreateCommandList(&l);
+    dc->SetTarget((ID2D1Image *)l);
+    dc->BeginDraw();
+    dc->SetTransform(unit);
+    fill(b, 4, 4, 12, 12);
+    check_true("command list EndDraw", SUCCEEDED(dc->EndDraw(NULL, NULL)));
+    l->Close();
+    dc->SetTarget((ID2D1Image *)target);
+    return l;
+}
+
+static void lists_and_layers(void)
+{
+    D2D1_IMAGE_BRUSH_PROPERTIES image_desc = {{0, 0, 16, 16}, D2D1_EXTEND_MODE_WRAP, D2D1_EXTEND_MODE_WRAP, D2D1_INTERPOLATION_MODE_LINEAR};
+    ID2D1Bitmap1 *red = halves(0xffff0000, 0xffff0000, 24), *half = halves(0x80800000, 0, 24);
+    ID2D1Brush *green = solid(0, 1, 0, 1), *white = solid(1, 1, 1, 1);
+    D2D1_ELLIPSE circle = {{32, 32}, 16, 16};
+    ID2D1EllipseGeometry *geometry;
+    D2D1_LAYER_PARAMETERS1 layer;
+    ID2D1CommandList *l = list();
+    ID2D1ImageBrush *brush = NULL;
+    D2D1_MATRIX_3X2_F m = unit;
+    D2D1_POINT_2F p = {0, 0};
+    D2D1_RECT_F r;
+    ID2D1Effect *e;
+
+    begin(0, 0, 0, 0); draw_mode(l, 10, 0, D2D1_COMPOSITE_MODE_SOURCE_OVER); end();
+    check("command list", 16, 8, 0xff0000ff, 1); check("command list", 8, 8, 0, 1);
+
+    check_true("bounds", SUCCEEDED(dc->GetImageLocalBounds((ID2D1Image *)l, &r))
+            && fabsf(r.left - 4) <= 1 && fabsf(r.right - 12) <= 1);
+
+    e = effect(CLSID_D2D1ColorMatrix);
+    { float v[20] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1}; set(e, D2D1_COLORMATRIX_PROP_COLOR_MATRIX, v, 80); }
+    input(e, 0, l);
+    begin(0, 0, 0, 0); draw(e, 0, 0); end();
+    check("command list in an effect", 8, 8, 0xffff0000, 1);
+
+    dc->CreateImageBrush((ID2D1Image *)l, &image_desc, NULL, &brush);
+    begin(0, 0, 0, 1); fill((ID2D1Brush *)brush, 0, 0, 64, 64); end();
+    check("image brush", 8, 8, 0xff0000ff, 1); check("image brush", 40, 40, 0xff0000ff, 1); check("image brush", 34, 34, 0xff000000, 1);
+
+    memset(&layer, 0, sizeof(layer));
+    layer.contentBounds = rc(-FLT_MAX, -FLT_MAX, FLT_MAX, FLT_MAX);
+    layer.maskTransform = unit; layer.opacity = .5f;
+    begin(1, 1, 1, 1); dc->PushLayer(layer, NULL); fill(green, 0, 0, 32, 64); fill(green, 0, 0, 16, 64);
+    dc->PopLayer(); fill(green, 60, 60, 64, 64); end();
+    check("layer opacity", 8, 8, 0xff80ff80, 2); check("layer opacity", 40, 8, 0xffffffff, 1); check("after a layer", 62, 62, 0xff00ff00, 1);
+
+    factory->CreateEllipseGeometry(&circle, &geometry);
+    layer.geometricMask = (ID2D1Geometry *)geometry; layer.opacity = 1;
+    layer.contentBounds = rc(0, 0, 64, 40);
+    begin(0, 0, 0, 1); dc->PushLayer(layer, NULL); fill(white, 0, 0, 64, 64);
+    dc->PopLayer(); end();
+    check("layer mask", 32, 32, 0xffffffff, 1); check("layer mask", 18, 18, 0xff000000, 1); check("layer bounds", 32, 44, 0xff000000, 1);
+
+    begin(0, 1, 0, 1); draw_mode(half, 0, 0, D2D1_COMPOSITE_MODE_SOURCE_COPY); end();
+    check("source copy", 5, 5, 0x80800000, 1); check("source copy", 50, 50, 0, 1);
+    begin(0, 1, 0, 1); draw_mode(half, 0, 0, D2D1_COMPOSITE_MODE_BOUNDED_SOURCE_COPY); end();
+    check("bounded copy", 5, 5, 0x80800000, 1); check("bounded copy", 50, 50, 0xff00ff00, 1);
+    begin(0, 1, 0, 1); draw_mode(half, 0, 0, D2D1_COMPOSITE_MODE_DESTINATION_OUT); end();
+    check("destination out", 5, 5, 0x7f007f00, 2); check("destination out", 50, 50, 0xff00ff00, 1);
+
+    dc->SetPrimitiveBlend(D2D1_PRIMITIVE_BLEND_COPY);
+    begin(0, 1, 0, 1); fill(solid(1, 0, 0, .5f), 0, 0, 20, 20); end();
+    dc->SetPrimitiveBlend(D2D1_PRIMITIVE_BLEND_SOURCE_OVER);
+    check("primitive copy", 5, 5, 0x80800000, 1);
+
+    /* Drawn twice as big, and clipped. */
+    m._11 = m._22 = 2;
+    begin(0, 0, 0, 1); dc->SetTransform(m);
+    r = rc(0, 0, 10, 32); dc->PushAxisAlignedClip(r, D2D1_ANTIALIAS_MODE_ALIASED);
+    e = effect(CLSID_D2D1ColorMatrix); input(e, 0, red); draw(e, 2, 2);
+    dc->PopAxisAlignedClip(); end();
+    check("scaled", 10, 40, 0xffff0000, 1); check("scaled clip", 24, 20, 0xff000000, 1); check("scaled", 2, 2, 0xff000000, 1);
+    (void)p;
+}
+
+int main(void)
+{
+    HRESULT (WINAPI *create)(D2D1_FACTORY_TYPE, REFIID, const D2D1_FACTORY_OPTIONS *, void **);
+    D2D1_BITMAP_PROPERTIES1 desc = {{DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED}, 96, 96, D2D1_BITMAP_OPTIONS_TARGET};
+    D3D11_TEXTURE2D_DESC td = {N, N, 1, 1, DXGI_FORMAT_B8G8R8A8_UNORM, {1, 0}, D3D11_USAGE_DEFAULT,
+            D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE};
+    IDXGIDevice *dxgi;
+    IDXGISurface *surface;
+    HRESULT hr;
+
+    setvbuf(stdout, NULL, _IONBF, 0);
+    hr = D3D11CreateDevice(NULL, D3D_DRIVER_TYPE_HARDWARE, NULL, D3D11_CREATE_DEVICE_BGRA_SUPPORT, NULL, 0, D3D11_SDK_VERSION, &d3d, NULL, &imm);
+    if (FAILED(hr)) { printf("BAD D3D11CreateDevice %#lx\nd2deffects: no device\n", hr); return 1; }
+    d3d->CreateTexture2D(&td, NULL, &tex);
+    td.Usage = D3D11_USAGE_STAGING; td.BindFlags = 0; td.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+    d3d->CreateTexture2D(&td, NULL, &staging);
+    d3d->QueryInterface(IID_IDXGIDevice, (void **)&dxgi);
+    tex->QueryInterface(IID_IDXGISurface, (void **)&surface);
+
+    create = (decltype(create))GetProcAddress(LoadLibraryA("d2d1.dll"), "D2D1CreateFactory");
+    if (!create || FAILED(hr = create(D2D1_FACTORY_TYPE_SINGLE_THREADED, IID_ID2D1Factory1, NULL, (void **)&factory))
+            || FAILED(hr = factory->CreateDevice(dxgi, &device))
+            || FAILED(hr = device->CreateDeviceContext(D2D1_DEVICE_CONTEXT_OPTIONS_NONE, &dc))
+            || FAILED(hr = dc->CreateBitmapFromDxgiSurface(surface, &desc, &target)))
+    {
+        printf("BAD Direct2D %#lx\n", hr);
+        return 1;
+    }
+
+    builtins();
+    custom();
+    lists_and_layers();
+    printf("d2deffects: %d checks, %d bad\n", done, bad);
+    return bad;
+}

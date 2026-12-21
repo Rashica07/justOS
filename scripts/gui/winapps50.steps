@@ -24,11 +24,14 @@ shot joplin
 serial ./wine64 taskkill /f /t /im Joplin.exe
 wait 10
 serial export WINEDEBUG=err+all,fixme+all
+serial cd sys:/usr/bin
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\rufus.exe' 2>/home/rufus.log; echo rufus-ended=$?; grep -a -v -E 'winediag|init_peb' /home/rufus.log | sed 's/fixme/fxm/' | tail -n 60" &
 wait 90
 shot rufus
+serial cd sys:/usr/lib/wine
 serial ./wine64 taskkill /f /im rufus.exe
 wait 15
+serial cd sys:/usr/bin
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\unigetui.exe' /VERYSILENT /SUPPRESSMSGBOXES /NORESTART '/LOG=Z:\home\unigetui.txt' 2>/home/unigetui.log; echo inst-unigetui=$?; tail -n 60 /home/unigetui.txt; grep -a -v -E 'winediag|init_peb' /home/unigetui.log | sed 's/fixme/fxm/' | tail -n 60"
 until 900 inst-unigetui=
 wait 10

@@ -146,6 +146,8 @@ jobs:
                     echo "winget $id $ver: $url"
                     [ -n "$url" ] && curl -fsSL --retry 3 -o "build/dl/$name" "$url" ;;
               cc:*) case "$name" in *32.exe) cc=i686-w64-mingw32-gcc ;; *) cc=x86_64-w64-mingw32-gcc ;; esac
+                    # C++ for the interfaces MinGW has no C declarations of (Direct2D's effects).
+                    case "$src" in *.cpp) sudo apt-get install -y g++-mingw-w64-x86-64 > /dev/null; cc="x86_64-w64-mingw32-g++ -static -fpermissive -w" ;; esac
                     $cc -O2 -o "build/dl/$name" "${src#cc:}" -lws2_32 -liphlpapi -ldbghelp -lpsapi -ldwrite -ld3d9 -ld3d11 -ldxgi -lopengl32 -lgdi32 -luuid ;;
               *) curl -fsSL --retry 3 -o "build/dl/$name" "$src" ;;
             esac || { echo "::warning::not downloaded: $name ($src)"; continue; }

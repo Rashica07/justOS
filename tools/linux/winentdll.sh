@@ -187,7 +187,8 @@
 #    sources and its interfaces, put in Wine 10.0's sources and built with
 #    them), with the patches in tools/linux/wine/d2d1 on top: Wine 10.0
 #    knows six of Direct2D's built-in effects and crashes when an effect's
-#    input is taken away (Paint.NET).
+#    input is taken away (Paint.NET). No Wine draws effects, layers or
+#    blend modes: effect_render.c and effect_objects.c, there, do.
 #
 # The DLLs in DLLS32 are built for 32-bit programs too (i386-windows, used
 # by 32-bit programs in Wine's WoW64 mode), with a MinGW compiler for i686
@@ -276,7 +277,7 @@ fi
 mkdir -p "$CACHE"
 CACHE=$(cd "$CACHE" && pwd)
 # The build is kept for these patches: any change to them builds again.
-STAMP=$( (cat "$HERE"/wine/*.patch; cat "$HERE"/wine/d2d1/*.patch 2>/dev/null; echo "$NEWER $DLLS / $DLLS32 / $PROGRAMS") | sha256sum | cut -c1-16)
+STAMP=$( (cat "$HERE"/wine/*.patch; cat "$HERE"/wine/d2d1/*; echo "$NEWER $DLLS / $DLLS32 / $PROGRAMS") | sha256sum | cut -c1-16)
 [ $WAYLAND = no ] || STAMP=$STAMP-wl
 [ $VK = --without-vulkan ] || STAMP=$STAMP-vk
 BUILT=$CACHE/dlls-$STAMP
@@ -307,10 +308,9 @@ if [ ! -d "$BUILT" ]; then
     W=$CACHE/src/wine-$VERSION
     cp "$CACHE"/src/newer/dlls/d2d1/*.[ch] "$W/dlls/d2d1/"
     for i in d2d1_1 d2d1_2 d2d1_3 d2d1effects; do cp "$CACHE/src/newer/include/$i.idl" "$W/include/"; done
-    sed -i 's/^\tmesh\.c \\$/&\n\tsprite_batch.c \\/' "$W/dlls/d2d1/Makefile.in"
-    for p in "$HERE"/wine/d2d1/*.patch; do
-        [ ! -f "$p" ] || patch -d "$W" -p1 -s < "$p"
-    done
+    sed -i 's/^\tmesh\.c \\$/&\n\tsprite_batch.c \\/; s/^\teffect\.c \\$/&\n\teffect_objects.c \\\n\teffect_render.c \\/' "$W/dlls/d2d1/Makefile.in"
+    for p in "$HERE"/wine/d2d1/*.patch; do patch -d "$W" -p1 -s < "$p"; done
+    cp "$HERE"/wine/d2d1/*.c "$W/dlls/d2d1/"
     rm -rf "$CACHE/src/newer"
     GL=--without-opengl; WL=--without-wayland; UNIX=
     if [ $WAYLAND = yes ]; then

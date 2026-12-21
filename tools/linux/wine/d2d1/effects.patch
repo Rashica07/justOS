@@ -1,0 +1,2418 @@
+Direct2D's effects, layers, composite and blend modes, colour contexts,
+command lists as images. The new files effect_render.c and effect_objects.c
+are next to this patch. For Wine 11.23's d2d1.
+
+--- a/dlls/d2d1/bitmap.c	2026-12-21 21:34:08.383299539 +0000
++++ b/dlls/d2d1/bitmap.c	2026-12-21 21:38:54.476923601 +0000
+@@ -392,6 +392,20 @@
+     return FALSE;
+ }
+ 
++bool d2d_bitmap_is_format_supported(DXGI_FORMAT format)
++{
++    static const D2D1_ALPHA_MODE modes[] = {D2D1_ALPHA_MODE_PREMULTIPLIED, D2D1_ALPHA_MODE_IGNORE};
++    unsigned int i;
++
++    for (i = 0; i < ARRAY_SIZE(modes); ++i)
++    {
++        const D2D1_PIXEL_FORMAT pixel_format = {format, modes[i]};
++
++        if (format_supported(&pixel_format)) return true;
++    }
++    return false;
++}
++
+ static void d2d_bitmap_init(struct d2d_bitmap *bitmap, struct d2d_device_context *context,
+         ID3D11Resource *resource, D2D1_SIZE_U size, const D2D1_BITMAP_PROPERTIES1 *desc)
+ {
+--- a/dlls/d2d1/brush.c	2026-12-21 21:34:08.383351737 +0000
++++ b/dlls/d2d1/brush.c	2026-12-21 21:43:08.609493423 +0000
+@@ -1149,6 +1149,8 @@
+     {
+         if (brush->u.image.image)
+             ID2D1Image_Release(brush->u.image.image);
++        if (brush->u.image.rendered)
++            ID2D1Bitmap1_Release(&brush->u.image.rendered->ID2D1Bitmap1_iface);
+         d2d_brush_destroy(brush);
+     }
+ 
+@@ -1370,7 +1372,45 @@
+     }
+ }
+ 
+-BOOL d2d_brush_fill_cb(const struct d2d_brush *brush, struct d2d_brush_cb *cb)
++/* An image brush paints a part of its image, which is drawn first unless it
++ * is a whole bitmap. */
++void d2d_brush_prepare(struct d2d_brush *brush, struct d2d_device_context *context)
++{
++    D2D1_RECT_F rect, bounds;
++    D2D1_POINT_2F origin;
++    ID2D1Bitmap *bitmap;
++    D2D1_SIZE_F size;
++    HRESULT hr;
++
++    if (!brush || brush->type != D2D_BRUSH_TYPE_IMAGE) return;
++    if (brush->u.image.rendered) ID2D1Bitmap1_Release(&brush->u.image.rendered->ID2D1Bitmap1_iface);
++    brush->u.image.rendered = NULL;
++    if (!brush->u.image.image) return;
++
++    rect = brush->u.image.source_rect;
++    if (SUCCEEDED(ID2D1Image_QueryInterface(brush->u.image.image, &IID_ID2D1Bitmap, (void **)&bitmap)))
++    {
++        size = ID2D1Bitmap_GetSize(bitmap);
++        ID2D1Bitmap_Release(bitmap);
++        if (!(rect.left < rect.right) || !(rect.top < rect.bottom)) return;
++        if (rect.left == 0.0f && rect.top == 0.0f && fabsf(rect.right - size.width) < 0.01f
++                && fabsf(rect.bottom - size.height) < 0.01f)
++            return;
++    }
++
++    if (rect.right - rect.left > 8192.0f || rect.bottom - rect.top > 8192.0f)
++    {
++        if (FAILED(d2d_image_get_bounds(context, brush->u.image.image, &bounds))) return;
++        rect.left = max(rect.left, bounds.left);
++        rect.top = max(rect.top, bounds.top);
++        rect.right = min(rect.right, bounds.right);
++        rect.bottom = min(rect.bottom, bounds.bottom);
++    }
++    if (FAILED(hr = d2d_image_render(context, brush->u.image.image, &rect, &rect, &brush->u.image.rendered, &origin)))
++        WARN("Failed to draw the image of a brush, hr %#lx.\n", hr);
++}
++
++BOOL d2d_brush_fill_cb(const struct d2d_brush *brush, bool pixels, struct d2d_brush_cb *cb)
+ {
+     float theta, sin_theta, cos_theta;
+     float dpi_scale, d, s1, s2, t, u;
+@@ -1457,6 +1497,13 @@
+ 
+             if (brush->type == D2D_BRUSH_TYPE_BITMAP)
+                 bitmap = brush->u.bitmap.bitmap;
++            else if (brush->u.image.rendered)
++            {
++                bitmap = brush->u.image.rendered;
++                cb->type = D2D_BRUSH_TYPE_BITMAP;
++            }
++            else if (!brush->u.image.image)
++                return FALSE;
+             else
+             {
+                 if (FAILED(ID2D1Image_QueryInterface(brush->u.image.image, &IID_ID2D1Bitmap, (void **)&image_bitmap)))
+@@ -1471,10 +1518,10 @@
+ 
+             /* Scale for bitmap size and dpi. */
+             b = brush->transform;
+-            dpi_scale = bitmap->pixel_size.width * (96.0f / bitmap->dpi_x);
++            dpi_scale = bitmap->pixel_size.width * (pixels ? 1.0f : 96.0f / bitmap->dpi_x);
+             b._11 *= dpi_scale;
+             b._21 *= dpi_scale;
+-            dpi_scale = bitmap->pixel_size.height * (96.0f / bitmap->dpi_y);
++            dpi_scale = bitmap->pixel_size.height * (pixels ? 1.0f : 96.0f / bitmap->dpi_y);
+             b._12 *= dpi_scale;
+             b._22 *= dpi_scale;
+ 
+@@ -1557,6 +1604,14 @@
+     ID2D1Bitmap *image_bitmap;
+     struct d2d_bitmap *bitmap;
+ 
++    if (brush->u.image.rendered)
++    {
++        d2d_brush_bind_bitmap(brush->u.image.rendered, context, brush->u.image.extend_mode_x,
++                brush->u.image.extend_mode_y, brush->u.image.interpolation_mode, brush_idx);
++        return;
++    }
++    if (!brush->u.image.image) return;
++
+     if (FAILED(ID2D1Image_QueryInterface(brush->u.image.image, &IID_ID2D1Bitmap, (void **)&image_bitmap)))
+     {
+         FIXME("Only image brushes with bitmaps are supported.\n");
+--- a/dlls/d2d1/d2d1.spec	2026-12-21 21:34:08.383411053 +0000
++++ b/dlls/d2d1/d2d1.spec	2026-12-21 21:17:35.538275223 +0000
+@@ -5,8 +5,7 @@
+ @ stdcall D2D1InvertMatrix(ptr)
+ @ stdcall D2D1ConvertColorSpace(long long ptr)
+ @ stdcall D2D1CreateDevice(ptr ptr ptr)
+-@ stdcall D2D1CreateDeviceContext(ptr ptr ptr)
++@ stub D2D1CreateDeviceContext
+ @ stdcall D2D1SinCos(float ptr ptr)
+ @ stdcall D2D1Tan(float)
+ @ stdcall D2D1Vec3Length(float float float)
+-@ stdcall D2D1ComputeMaximumScaleFactor(ptr)
+--- a/dlls/d2d1/d2d1_private.h	2026-12-21 21:34:08.383422475 +0000
++++ b/dlls/d2d1/d2d1_private.h	2026-12-21 21:43:08.608941274 +0000
+@@ -206,6 +206,7 @@
+     ID3D11Buffer *vb;
+     ID3D11RasterizerState *rs;
+     ID3D11BlendState *bs;
++    ID3D11BlendState *bs_override;
+     ID3D11SamplerState *sampler_states
+             [D2D_SAMPLER_INTERPOLATION_MODE_COUNT]
+             [D2D_SAMPLER_EXTEND_MODE_COUNT]
+@@ -221,6 +222,20 @@
+     struct d2d_clip_stack clip_stack;
+ 
+     struct d2d_indexed_objects vertex_buffers;
++    D2D1_RENDERING_CONTROLS rendering_controls;
++
++    struct d2d_layer_entry *layers;
++    size_t layers_size, layer_count;
++    struct d2d_bitmap *spare_layer;
++};
++
++/* A layer being drawn. */
++struct d2d_layer_entry
++{
++    struct d2d_bitmap *target;      /* What is below; NULL when the layer is only a clip. */
++    bool clip;
++    D2D1_LAYER_PARAMETERS1 params;
++    D2D1_MATRIX_3X2_F transform;
+ };
+ 
+ HRESULT d2d_d3d_create_render_target(struct d2d_device *device, IDXGISurface *surface, IUnknown *outer_unknown,
+@@ -361,6 +376,7 @@
+             D2D1_EXTEND_MODE extend_mode_y;
+             D2D1_INTERPOLATION_MODE interpolation_mode;
+             D2D1_RECT_F source_rect;
++            struct d2d_bitmap *rendered;
+         } image;
+     } u;
+ };
+@@ -381,7 +397,8 @@
+         struct d2d_brush **brush);
+ void d2d_brush_bind_resources(struct d2d_brush *brush, struct d2d_device_context *context,
+         unsigned int brush_idx);
+-BOOL d2d_brush_fill_cb(const struct d2d_brush *brush, struct d2d_brush_cb *cb);
++void d2d_brush_prepare(struct d2d_brush *brush, struct d2d_device_context *context);
++BOOL d2d_brush_fill_cb(const struct d2d_brush *brush, bool pixels, struct d2d_brush_cb *cb);
+ struct d2d_brush *unsafe_impl_from_ID2D1Brush(ID2D1Brush *iface);
+ 
+ struct d2d_stroke_style
+@@ -458,6 +475,7 @@
+ HRESULT d2d_bitmap_create_from_wic_bitmap(struct d2d_device_context *context, IWICBitmapSource *bitmap_source,
+         const D2D1_BITMAP_PROPERTIES1 *desc, struct d2d_bitmap **bitmap);
+ unsigned int d2d_get_bitmap_options_for_surface(IDXGISurface *surface);
++bool d2d_bitmap_is_format_supported(DXGI_FORMAT format);
+ struct d2d_bitmap *unsafe_impl_from_ID2D1Bitmap(ID2D1Bitmap *iface);
+ 
+ struct d2d_sprite
+@@ -684,6 +702,8 @@
+     ID3D10Blob *precompiled_shape_ps;
+ 
+     struct d2d_indexed_objects shaders;
++    struct d2d_indexed_objects textures;
++    struct d2d_effect_resources *effect_resources;
+ };
+ 
+ struct d2d_device *unsafe_impl_from_ID2D1Device(ID2D1Device1 *iface);
+@@ -816,24 +836,55 @@
+     ID2D1DrawInfo ID2D1DrawInfo_iface;
+     LONG refcount;
+ 
++    ID2D1ComputeInfo ID2D1ComputeInfo_iface;
++    bool compute;
++
+     unsigned int mask;
+-    GUID pixel_shader;
++    GUID shader;
++    BYTE *ps_cb;
++    size_t ps_cb_size;
++    D2D1_INPUT_DESCRIPTION inputs[16];
++    D2D1_BUFFER_PRECISION precision;
++    struct d2d_resource_texture *textures[16];
+ };
+ 
++struct d2d_resource_texture
++{
++    ID2D1ResourceTexture ID2D1ResourceTexture_iface;
++    LONG refcount;
++
++    ID3D11Resource *resource;
++    ID3D11ShaderResourceView *srv;
++    ID3D11SamplerState *sampler;
++    UINT32 dimensions;
++    UINT32 extents[3];
++};
++
++HRESULT d2d_resource_texture_create(ID3D11Device1 *device, const D2D1_RESOURCE_TEXTURE_PROPERTIES *desc,
++        const BYTE *data, const UINT32 *strides, UINT32 data_size, ID2D1ResourceTexture **texture);
++struct d2d_resource_texture *unsafe_impl_from_ID2D1ResourceTexture(ID2D1ResourceTexture *iface);
++
++enum d2d_transform_type
++{
++    D2D_TRANSFORM_CUSTOM,
++    D2D_TRANSFORM_OFFSET,
++    D2D_TRANSFORM_BLEND,
++    D2D_TRANSFORM_BORDER,
++    D2D_TRANSFORM_BOUNDS_ADJUSTMENT,
++};
++
++enum d2d_transform_type d2d_transform_node_type(const ID2D1TransformNode *node);
++D2D1_POINT_2L d2d_transform_offset(const ID2D1TransformNode *node);
++
+ struct d2d_transform_node
+ {
+     struct list entry;
+     ID2D1TransformNode *object;
+     struct d2d_render_info *render_info;
++    struct d2d_effect *effect;              /* When the node is a whole effect. */
+     struct d2d_transform_node **inputs;
++    int *effect_inputs;                     /* The effect's input that goes there, or -1. */
+     unsigned int input_count;
+-    struct d2d_transform_node *output;
+-};
+-
+-struct d2d_transform_node_connection
+-{
+-    struct d2d_transform_node *node;
+-    unsigned int index;
+ };
+ 
+ struct d2d_transform_graph
+@@ -841,7 +892,6 @@
+     ID2D1TransformGraph ID2D1TransformGraph_iface;
+     LONG refcount;
+ 
+-    struct d2d_transform_node_connection *inputs;
+     unsigned int input_count;
+ 
+     struct d2d_transform_node *output;
+@@ -865,7 +915,37 @@
+     ID2D1Image **inputs;
+     size_t inputs_size;
+     size_t input_count;
+-};
++    bool builtin;
++    bool prepared;
++    IUnknown *wic_source;                   /* For the bitmap source effect. */
++    struct d2d_bitmap *wic_bitmap;
++};
++
++struct d2d_effect *unsafe_effect_from_ID2D1Image(ID2D1Image *iface);
++
++void d2d_effect_resources_destroy(struct d2d_effect_resources *res);
++HRESULT d2d_image_get_bounds(struct d2d_device_context *context, ID2D1Image *image, D2D1_RECT_F *bounds);
++HRESULT d2d_image_render(struct d2d_device_context *context, ID2D1Image *image, const D2D1_RECT_F *wanted,
++        const D2D1_RECT_F *cover, struct d2d_bitmap **bitmap, D2D1_POINT_2F *origin);
++HRESULT d2d_image_blend(struct d2d_device_context *context, ID2D1Image *image, D2D1_BLEND_MODE mode,
++        const D2D1_RECT_F *wanted, const D2D1_MATRIX_3X2_F *transform, const D2D1_RECT_L *area,
++        bool nearest, struct d2d_bitmap **bitmap);
++ID3D11BlendState *d2d_get_composite_blend_state(struct d2d_device_context *context, D2D1_COMPOSITE_MODE mode);
++ID3D11BlendState *d2d_get_primitive_blend_state(struct d2d_device_context *context, D2D1_PRIMITIVE_BLEND mode);
++
++HRESULT d2d_color_context_create(ID2D1Factory *factory, D2D1_COLOR_SPACE space, const BYTE *profile,
++        UINT32 profile_size, ID2D1ColorContext **context);
++HRESULT d2d_color_context_create_from_file(ID2D1Factory *factory, const WCHAR *filename, ID2D1ColorContext **context);
++HRESULT d2d_color_context_create_from_wic(ID2D1Factory *factory, IWICColorContext *wic, ID2D1ColorContext **context);
++HRESULT d2d_color_context_create_from_dxgi(ID2D1Factory *factory, DXGI_COLOR_SPACE_TYPE space,
++        ID2D1ColorContext1 **context);
++HRESULT d2d_color_context_create_simple(ID2D1Factory *factory, const D2D1_SIMPLE_COLOR_PROFILE *profile,
++        ID2D1ColorContext1 **context);
++bool d2d_color_context_is_linear(ID2D1ColorContext *context);
++
++HRESULT d2d_command_list_get_bounds(ID2D1CommandList *list, struct d2d_device_context *context, D2D1_RECT_F *bounds);
++HRESULT d2d_command_list_draw(ID2D1CommandList *list, struct d2d_device_context *context, IDXGISurface *surface,
++        float dpi_x, float dpi_y, LONG left, LONG top);
+ 
+ HRESULT d2d_effect_create(struct d2d_device_context *context, const CLSID *effect_id,
+         ID2D1Effect **effect);
+--- a/dlls/d2d1/device.c	2026-12-21 21:34:08.383470655 +0000
++++ b/dlls/d2d1/device.c	2026-12-21 21:43:08.618287852 +0000
+@@ -116,6 +116,17 @@
+     --stack->count;
+ }
+ 
++/* Units to pixels: in the pixels unit mode the DPI does not count. */
++static float d2d_device_context_dpi_x(const struct d2d_device_context *context)
++{
++    return context->drawing_state.unitMode == D2D1_UNIT_MODE_PIXELS ? 96.0f : context->desc.dpiX;
++}
++
++static float d2d_device_context_dpi_y(const struct d2d_device_context *context)
++{
++    return context->drawing_state.unitMode == D2D1_UNIT_MODE_PIXELS ? 96.0f : context->desc.dpiY;
++}
++
+ static void d2d_device_context_draw(struct d2d_device_context *render_target, enum d2d_shape_type shape_type,
+         ID3D11Buffer *ib, unsigned int index_count, ID3D11Buffer *vb, unsigned int vb_stride,
+         struct d2d_brush *brush, struct d2d_brush *opacity_brush)
+@@ -174,7 +185,13 @@
+     ID3D11DeviceContext1_OMSetRenderTargets(context, 1, &render_target->target.bitmap->rtv, NULL);
+     if (brush)
+     {
+-        ID3D11DeviceContext1_OMSetBlendState(context, render_target->bs, NULL, D3D11_DEFAULT_SAMPLE_MASK);
++        ID3D11BlendState *bs = render_target->bs;
++
++        if (render_target->bs_override)
++            bs = render_target->bs_override;
++        else if (render_target->drawing_state.primitiveBlend != D2D1_PRIMITIVE_BLEND_SOURCE_OVER)
++            bs = d2d_get_primitive_blend_state(render_target, render_target->drawing_state.primitiveBlend);
++        ID3D11DeviceContext1_OMSetBlendState(context, bs, NULL, D3D11_DEFAULT_SAMPLE_MASK);
+         d2d_brush_bind_resources(brush, render_target, 0);
+     }
+     else
+@@ -270,6 +287,18 @@
+     {
+         unsigned int i, j, k;
+ 
++        while (context->layer_count)
++        {
++            struct d2d_layer_entry *entry = &context->layers[--context->layer_count];
++
++            if (entry->target) ID2D1Bitmap1_Release(&context->target.bitmap->ID2D1Bitmap1_iface);
++            if (entry->target) context->target.bitmap = entry->target;
++            if (entry->params.geometricMask) ID2D1Geometry_Release(entry->params.geometricMask);
++            if (entry->params.opacityBrush) ID2D1Brush_Release(entry->params.opacityBrush);
++        }
++        free(context->layers);
++        if (context->spare_layer)
++            ID2D1Bitmap1_Release(&context->spare_layer->ID2D1Bitmap1_iface);
+         d2d_clip_stack_cleanup(&context->clip_stack);
+         IDWriteRenderingParams_Release(context->default_text_rendering_params);
+         if (context->text_rendering_params)
+@@ -773,8 +802,12 @@
+     D3D11_MAPPED_SUBRESOURCE map_desc;
+     ID3D11DeviceContext *d3d_context;
+     struct d2d_ps_cb *cb_data;
++    bool pixels = context->drawing_state.unitMode == D2D1_UNIT_MODE_PIXELS;
+     HRESULT hr;
+ 
++    d2d_brush_prepare(brush, context);
++    d2d_brush_prepare(opacity_brush, context);
++
+     ID3D11Device1_GetImmediateContext(context->d3d_device, &d3d_context);
+ 
+     if (FAILED(hr = ID3D11DeviceContext_Map(d3d_context, (ID3D11Resource *)context->ps_cb,
+@@ -790,9 +823,9 @@
+     cb_data->is_arc = is_arc;
+     cb_data->pad[0] = 0;
+     cb_data->pad[1] = 0;
+-    if (!d2d_brush_fill_cb(brush, &cb_data->colour_brush))
++    if (!d2d_brush_fill_cb(brush, pixels, &cb_data->colour_brush))
+         WARN("Failed to initialize colour brush buffer.\n");
+-    if (!d2d_brush_fill_cb(opacity_brush, &cb_data->opacity_brush))
++    if (!d2d_brush_fill_cb(opacity_brush, pixels, &cb_data->opacity_brush))
+         WARN("Failed to initialize opacity brush buffer.\n");
+ 
+     ID3D11DeviceContext_Unmap(d3d_context, (ID3D11Resource *)context->ps_cb, 0);
+@@ -833,13 +866,13 @@
+ 
+     w = &context->drawing_state.transform;
+ 
+-    tmp_x = context->desc.dpiX / 96.0f;
++    tmp_x = d2d_device_context_dpi_x(context) / 96.0f;
+     cb_data->transform_rtx.x = w->_11 * tmp_x;
+     cb_data->transform_rtx.y = w->_21 * tmp_x;
+     cb_data->transform_rtx.z = w->_31 * tmp_x;
+     cb_data->transform_rtx.w = 2.0f / context->pixel_size.width;
+ 
+-    tmp_y = context->desc.dpiY / 96.0f;
++    tmp_y = d2d_device_context_dpi_y(context) / 96.0f;
+     cb_data->transform_rty.x = w->_12 * tmp_y;
+     cb_data->transform_rty.y = w->_22 * tmp_y;
+     cb_data->transform_rty.z = w->_32 * tmp_y;
+@@ -1192,6 +1225,13 @@
+         FIXME("Perspective transform is ignored.\n");
+ 
+     size = ID2D1Bitmap_GetSize(bitmap);
++    if (context->drawing_state.unitMode == D2D1_UNIT_MODE_PIXELS)
++    {
++        D2D1_SIZE_U pixel_size = ID2D1Bitmap_GetPixelSize(bitmap);
++
++        size.width = pixel_size.width;
++        size.height = pixel_size.height;
++    }
+     d2d_rect_set(&s, 0.0f, 0.0f, size.width, size.height);
+     if (src_rect && src_rect->left <= src_rect->right
+             && src_rect->top <= src_rect->bottom)
+@@ -1311,7 +1351,7 @@
+                 width, height, &text_layout);
+     else
+         hr = IDWriteFactory_CreateGdiCompatibleTextLayout(dwrite_factory, string, string_len, text_format,
+-                width, height, render_target->desc.dpiX / 96.0f, (DWRITE_MATRIX *)&render_target->drawing_state.transform,
++                width, height, d2d_device_context_dpi_x(render_target) / 96.0f, (DWRITE_MATRIX *)&render_target->drawing_state.transform,
+                 measuring_mode == DWRITE_MEASURING_MODE_GDI_NATURAL, &text_layout);
+     IDWriteFactory_Release(dwrite_factory);
+     if (FAILED(hr))
+@@ -1442,12 +1482,12 @@
+ 
+     transform = &context->drawing_state.transform;
+ 
+-    scale_x = context->desc.dpiX / 96.0f;
++    scale_x = d2d_device_context_dpi_x(context) / 96.0f;
+     m.m11 = transform->_11 * scale_x;
+     m.m21 = transform->_21 * scale_x;
+     m.dx  = transform->_31 * scale_x;
+ 
+-    scale_y = context->desc.dpiY / 96.0f;
++    scale_y = d2d_device_context_dpi_y(context) / 96.0f;
+     m.m12 = transform->_12 * scale_y;
+     m.m22 = transform->_22 * scale_y;
+     m.dy  = transform->_32 * scale_y;
+@@ -1532,10 +1572,10 @@
+ 
+     bitmap_desc.pixelFormat.format = DXGI_FORMAT_A8_UNORM;
+     bitmap_desc.pixelFormat.alphaMode = D2D1_ALPHA_MODE_PREMULTIPLIED;
+-    bitmap_desc.dpiX = context->desc.dpiX;
++    bitmap_desc.dpiX = d2d_device_context_dpi_x(context);
+     if (texture_type == DWRITE_TEXTURE_CLEARTYPE_3x1)
+         bitmap_desc.dpiX *= 3.0f;
+-    bitmap_desc.dpiY = context->desc.dpiY;
++    bitmap_desc.dpiY = d2d_device_context_dpi_y(context);
+     if (FAILED(hr = d2d_device_context_CreateBitmap(&context->ID2D1DeviceContext6_iface,
+             bitmap_size, opacity_values, bitmap_size.width, &bitmap_desc, &opacity_bitmap)))
+     {
+@@ -1543,8 +1583,8 @@
+         goto done;
+     }
+ 
+-    scale_x = context->desc.dpiX / 96.0f;
+-    scale_y = context->desc.dpiY / 96.0f;
++    scale_x = d2d_device_context_dpi_x(context) / 96.0f;
++    scale_y = d2d_device_context_dpi_y(context) / 96.0f;
+     d2d_rect_set(&run_rect, bounds.left / scale_x, bounds.top / scale_y,
+             bounds.right / scale_x, bounds.bottom / scale_y);
+ 
+@@ -1553,6 +1593,9 @@
+     brush_desc.transform._12 = 0.0f;
+     brush_desc.transform._21 = 0.0f;
+     brush_desc.transform._22 = 1.0f;
++    /* Three texels a pixel, which the bitmap's DPI does not say in pixels. */
++    if (context->drawing_state.unitMode == D2D1_UNIT_MODE_PIXELS && texture_type == DWRITE_TEXTURE_CLEARTYPE_3x1)
++        brush_desc.transform._11 = 1.0f / 3.0f;
+     brush_desc.transform._31 = run_rect.left;
+     brush_desc.transform._32 = run_rect.top;
+     if (FAILED(hr = d2d_device_context_CreateBitmapBrush(&context->ID2D1DeviceContext6_iface,
+@@ -1651,7 +1694,7 @@
+     if (*rendering_mode == DWRITE_RENDERING_MODE_DEFAULT)
+     {
+         if (FAILED(hr = IDWriteFontFace_GetRecommendedRenderingMode(glyph_run->fontFace, glyph_run->fontEmSize,
+-                max(context->desc.dpiX, context->desc.dpiY) / 96.0f,
++                max(d2d_device_context_dpi_x(context), d2d_device_context_dpi_y(context)) / 96.0f,
+                 measuring_mode, rendering_params, rendering_mode)))
+         {
+             ERR("Failed to get recommended rendering mode, hr %#lx.\n", hr);
+@@ -1830,31 +1873,279 @@
+     *tag2 = render_target->drawing_state.tag2;
+ }
+ 
+-static void STDMETHODCALLTYPE d2d_device_context_PushLayer(ID2D1DeviceContext6 *iface,
+-        const D2D1_LAYER_PARAMETERS *layer_parameters, ID2D1Layer *layer)
++/* The world transform, to pixels. */
++static D2D1_MATRIX_3X2_F d2d_device_context_pixel_transform(const struct d2d_device_context *context)
+ {
+-    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
++    float x_scale = d2d_device_context_dpi_x(context) / 96.0f, y_scale = d2d_device_context_dpi_y(context) / 96.0f;
++    D2D1_MATRIX_3X2_F m = context->drawing_state.transform;
+ 
+-    FIXME("iface %p, layer_parameters %p, layer %p stub!\n", iface, layer_parameters, layer);
++    m._11 *= x_scale;
++    m._21 *= x_scale;
++    m._31 *= x_scale;
++    m._12 *= y_scale;
++    m._22 *= y_scale;
++    m._32 *= y_scale;
++    return m;
++}
++
++/* The box around a transformed rectangle, which may be infinite. */
++static void d2d_rect_transform_bounds(D2D1_RECT_F *dst, const D2D1_RECT_F *src, const D2D1_MATRIX_3X2_F *m)
++{
++    static const float far = 1.0e7f;
++    float left = max(src->left, -far), top = max(src->top, -far);
++    float right = min(src->right, far), bottom = min(src->bottom, far);
++    D2D1_POINT_2F point;
+ 
+-    if (context->target.type == D2D_TARGET_COMMAND_LIST)
++    d2d_point_transform(&point, m, left, top);
++    d2d_rect_set(dst, point.x, point.y, point.x, point.y);
++    d2d_point_transform(&point, m, left, bottom);
++    d2d_rect_expand(dst, &point);
++    d2d_point_transform(&point, m, right, top);
++    d2d_rect_expand(dst, &point);
++    d2d_point_transform(&point, m, right, bottom);
++    d2d_rect_expand(dst, &point);
++}
++
++static void d2d_device_context_push_clip(struct d2d_device_context *context, const D2D1_RECT_F *rect)
++{
++    D2D1_MATRIX_3X2_F m = d2d_device_context_pixel_transform(context);
++    D2D1_RECT_F transformed_rect;
++
++    d2d_rect_transform_bounds(&transformed_rect, rect, &m);
++    if (!d2d_clip_stack_push(&context->clip_stack, &transformed_rect))
++        WARN("Failed to push clip rect.\n");
++}
++
++/* The pixels that may be drawn on. */
++static D2D1_RECT_L d2d_device_context_visible_area(const struct d2d_device_context *context)
++{
++    D2D1_RECT_L area = {0, 0, context->pixel_size.width, context->pixel_size.height};
++    const D2D1_RECT_F *clip;
++
++    if (context->clip_stack.count)
+     {
+-        D2D1_LAYER_PARAMETERS1 parameters;
++        clip = &context->clip_stack.stack[context->clip_stack.count - 1];
++        area.left = max(area.left, (LONG)ceilf(max(clip->left, 0.0f) - 0.5f));
++        area.top = max(area.top, (LONG)ceilf(max(clip->top, 0.0f) - 0.5f));
++        area.right = min((float)area.right, ceilf(max(clip->right, 0.0f) - 0.5f));
++        area.bottom = min((float)area.bottom, ceilf(max(clip->bottom, 0.0f) - 0.5f));
++    }
++    return area;
++}
+ 
+-        memcpy(&parameters, layer_parameters, sizeof(*layer_parameters));
+-        parameters.layerOptions = D2D1_LAYER_OPTIONS1_NONE;
+-        d2d_command_list_push_layer(context->target.command_list, context, &parameters);
++static struct d2d_bitmap *d2d_device_context_get_layer_bitmap(struct d2d_device_context *context)
++{
++    static const float transparent[4];
++    struct d2d_bitmap *bitmap = context->spare_layer;
++    ID3D11DeviceContext *d3d_context;
++    D2D1_BITMAP_PROPERTIES1 desc;
++    HRESULT hr;
++
++    memset(&desc, 0, sizeof(desc));
++    desc.pixelFormat.format = context->target.bitmap->format.format;
++    if (desc.pixelFormat.format == DXGI_FORMAT_B8G8R8X8_UNORM)
++        desc.pixelFormat.format = DXGI_FORMAT_B8G8R8A8_UNORM;
++    desc.pixelFormat.alphaMode = D2D1_ALPHA_MODE_PREMULTIPLIED;
++    desc.dpiX = desc.dpiY = 96.0f;
++    desc.bitmapOptions = D2D1_BITMAP_OPTIONS_TARGET;
++
++    context->spare_layer = NULL;
++    if (bitmap && (bitmap->pixel_size.width != context->pixel_size.width
++            || bitmap->pixel_size.height != context->pixel_size.height
++            || bitmap->format.format != desc.pixelFormat.format))
++    {
++        ID2D1Bitmap1_Release(&bitmap->ID2D1Bitmap1_iface);
++        bitmap = NULL;
+     }
++    if (!bitmap && FAILED(hr = d2d_bitmap_create(context, context->pixel_size, NULL, 0, &desc, &bitmap)))
++    {
++        WARN("Failed to create a layer, hr %#lx.\n", hr);
++        return NULL;
++    }
++
++    if (context->cs)
++        EnterCriticalSection(context->cs);
++    ID3D11Device1_GetImmediateContext(context->d3d_device, &d3d_context);
++    ID3D11DeviceContext_ClearRenderTargetView(d3d_context, bitmap->rtv, transparent);
++    ID3D11DeviceContext_Release(d3d_context);
++    if (context->cs)
++        LeaveCriticalSection(context->cs);
++    return bitmap;
++}
++
++static void d2d_device_context_push_layer(struct d2d_device_context *context, const D2D1_LAYER_PARAMETERS1 *params)
++{
++    struct d2d_layer_entry *entry;
++    struct d2d_bitmap *bitmap;
++
++    if (!d2d_array_reserve((void **)&context->layers, &context->layers_size, context->layer_count + 1,
++            sizeof(*context->layers)))
++        return;
++
++    d2d_device_context_push_clip(context, &params->contentBounds);
++
++    entry = &context->layers[context->layer_count++];
++    memset(entry, 0, sizeof(*entry));
++    entry->params = *params;
++    entry->params.geometricMask = NULL;
++    entry->params.opacityBrush = NULL;
++    entry->transform = context->drawing_state.transform;
++
++    if (params->layerOptions & D2D1_LAYER_OPTIONS1_INITIALIZE_FROM_BACKGROUND)
++        FIXME("The layer is not initialized from the background.\n");
++
++    if (!params->geometricMask && !params->opacityBrush && params->opacity == 1.0f) return;
++
++    if (!(bitmap = d2d_device_context_get_layer_bitmap(context))) return;
++    if ((entry->params.geometricMask = params->geometricMask))
++        ID2D1Geometry_AddRef(params->geometricMask);
++    if ((entry->params.opacityBrush = params->opacityBrush))
++        ID2D1Brush_AddRef(params->opacityBrush);
++    entry->target = context->target.bitmap;
++    context->target.bitmap = bitmap;
++    context->desc.pixelFormat = bitmap->format;
++}
++
++/* What was drawn in a layer goes on what is below. */
++static void d2d_device_context_draw_layer(struct d2d_device_context *context, const struct d2d_layer_entry *entry,
++        struct d2d_bitmap *bitmap)
++{
++    ID2D1DeviceContext6 *iface = &context->ID2D1DeviceContext6_iface;
++    D2D1_MATRIX_3X2_F transform = context->drawing_state.transform, m, brush_transform;
++    D2D1_ANTIALIAS_MODE antialias_mode = context->drawing_state.antialiasMode;
++    D2D1_PRIMITIVE_BLEND blend = context->drawing_state.primitiveBlend;
++    float x_scale = d2d_device_context_dpi_x(context) / 96.0f, y_scale = d2d_device_context_dpi_y(context) / 96.0f;
++    ID2D1TransformedGeometry *transformed = NULL;
++    ID2D1RectangleGeometry *rectangle = NULL;
++    D2D1_BITMAP_BRUSH_PROPERTIES1 bitmap_desc;
++    struct d2d_brush *brush, *opacity_brush;
++    D2D1_BRUSH_PROPERTIES brush_desc;
++    const D2D1_RECT_L area = d2d_device_context_visible_area(context);
++    D2D1_RECT_F rect;
++    HRESULT hr;
++
++    if (area.left >= area.right || area.top >= area.bottom) return;
++
++    bitmap_desc.extendModeX = bitmap_desc.extendModeY = D2D1_EXTEND_MODE_CLAMP;
++    bitmap_desc.interpolationMode = D2D1_INTERPOLATION_MODE_NEAREST_NEIGHBOR;
++    brush_desc.opacity = entry->params.opacity;
++    brush_desc.transform = identity;
++    /* The layer is at 96 DPI: one of its units is a pixel. */
++    brush_desc.transform._11 = 1.0f / x_scale;
++    brush_desc.transform._22 = 1.0f / y_scale;
++    if (FAILED(hr = d2d_bitmap_brush_create(context->factory, (ID2D1Bitmap *)&bitmap->ID2D1Bitmap1_iface,
++            &bitmap_desc, &brush_desc, &brush)))
++    {
++        WARN("Failed to create a brush, hr %#lx.\n", hr);
++        return;
++    }
++
++    context->drawing_state.transform = identity;
++    context->drawing_state.primitiveBlend = D2D1_PRIMITIVE_BLEND_SOURCE_OVER;
++    context->drawing_state.antialiasMode = D2D1_ANTIALIAS_MODE_ALIASED;
++
++    if ((opacity_brush = unsafe_impl_from_ID2D1Brush(entry->params.opacityBrush)))
++    {
++        brush_transform = opacity_brush->transform;
++        d2d_matrix_multiply(&opacity_brush->transform, &entry->transform);
++    }
++
++    if (entry->params.geometricMask)
++    {
++        m = entry->params.maskTransform;
++        d2d_matrix_multiply(&m, &entry->transform);
++        if (SUCCEEDED(hr = ID2D1Factory_CreateTransformedGeometry(context->factory, entry->params.geometricMask,
++                &m, &transformed)))
++        {
++            context->drawing_state.antialiasMode = entry->params.maskAntialiasMode;
++            d2d_device_context_fill_geometry(context, unsafe_impl_from_ID2D1Geometry((ID2D1Geometry *)transformed),
++                    brush, opacity_brush);
++            ID2D1TransformedGeometry_Release(transformed);
++        }
++    }
++    else
++    {
++        d2d_rect_set(&rect, area.left / x_scale, area.top / y_scale, area.right / x_scale, area.bottom / y_scale);
++        if (SUCCEEDED(hr = ID2D1Factory_CreateRectangleGeometry(context->factory, &rect, &rectangle)))
++        {
++            d2d_device_context_fill_geometry(context, unsafe_impl_from_ID2D1Geometry((ID2D1Geometry *)rectangle),
++                    brush, opacity_brush);
++            ID2D1RectangleGeometry_Release(rectangle);
++        }
++    }
++    if (FAILED(hr)) WARN("Failed to create a geometry, hr %#lx.\n", hr);
++
++    if (opacity_brush) opacity_brush->transform = brush_transform;
++    ID2D1Brush_Release(&brush->ID2D1Brush_iface);
++    context->drawing_state.transform = transform;
++    context->drawing_state.antialiasMode = antialias_mode;
++    context->drawing_state.primitiveBlend = blend;
++    TRACE("Drew a layer to %p.\n", iface);
++}
++
++static void d2d_device_context_pop_layer(struct d2d_device_context *context, bool draw)
++{
++    struct d2d_layer_entry entry;
++    struct d2d_bitmap *bitmap;
++
++    if (!context->layer_count) return;
++    entry = context->layers[--context->layer_count];
++
++    if (entry.target)
++    {
++        bitmap = context->target.bitmap;
++        context->target.bitmap = entry.target;
++        context->desc.pixelFormat = entry.target->format;
++        if (draw) d2d_device_context_draw_layer(context, &entry, bitmap);
++        if (context->spare_layer) ID2D1Bitmap1_Release(&context->spare_layer->ID2D1Bitmap1_iface);
++        context->spare_layer = bitmap;
++    }
++    d2d_clip_stack_pop(&context->clip_stack);
++    if (entry.params.geometricMask) ID2D1Geometry_Release(entry.params.geometricMask);
++    if (entry.params.opacityBrush) ID2D1Brush_Release(entry.params.opacityBrush);
++}
++
++static void STDMETHODCALLTYPE d2d_device_context_ID2D1DeviceContext_PushLayer(ID2D1DeviceContext6 *iface,
++        const D2D1_LAYER_PARAMETERS1 *layer_parameters, ID2D1Layer *layer)
++{
++    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
++
++    TRACE("iface %p, layer_parameters %p, layer %p.\n", iface, layer_parameters, layer);
++
++    if (FAILED(context->error.code))
++        return;
++
++    if (context->target.type == D2D_TARGET_COMMAND_LIST)
++        d2d_command_list_push_layer(context->target.command_list, context, layer_parameters);
++    else if (context->target.type == D2D_TARGET_BITMAP)
++        d2d_device_context_push_layer(context, layer_parameters);
++}
++
++static void STDMETHODCALLTYPE d2d_device_context_PushLayer(ID2D1DeviceContext6 *iface,
++        const D2D1_LAYER_PARAMETERS *layer_parameters, ID2D1Layer *layer)
++{
++    D2D1_LAYER_PARAMETERS1 parameters;
++
++    memcpy(&parameters, layer_parameters, sizeof(*layer_parameters));
++    parameters.layerOptions = D2D1_LAYER_OPTIONS1_NONE;
++    d2d_device_context_ID2D1DeviceContext_PushLayer(iface, &parameters, layer);
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_device_context_PopLayer(ID2D1DeviceContext6 *iface)
+ {
+     struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
+ 
+-    FIXME("iface %p stub!\n", iface);
++    TRACE("iface %p.\n", iface);
++
++    if (FAILED(context->error.code))
++        return;
+ 
+     if (context->target.type == D2D_TARGET_COMMAND_LIST)
+         d2d_command_list_pop_layer(context->target.command_list);
++    else if (context->layer_count)
++        d2d_device_context_pop_layer(context, true);
++    else
++        d2d_device_context_set_error(context, D2DERR_POP_CALL_DID_NOT_MATCH_PUSH);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_Flush(ID2D1DeviceContext6 *iface, D2D1_TAG *tag1, D2D1_TAG *tag2)
+@@ -1921,9 +2212,6 @@
+         const D2D1_RECT_F *clip_rect, D2D1_ANTIALIAS_MODE antialias_mode)
+ {
+     struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
+-    D2D1_RECT_F transformed_rect;
+-    float x_scale, y_scale;
+-    D2D1_POINT_2F point;
+ 
+     TRACE("iface %p, clip_rect %s, antialias_mode %#x.\n", iface, debug_d2d_rect_f(clip_rect), antialias_mode);
+ 
+@@ -1931,25 +2219,9 @@
+         d2d_command_list_push_clip(context->target.command_list, clip_rect, antialias_mode);
+ 
+     if (antialias_mode != D2D1_ANTIALIAS_MODE_ALIASED)
+-        FIXME("Ignoring antialias_mode %#x.\n", antialias_mode);
++        TRACE("Ignoring antialias_mode %#x.\n", antialias_mode);
+ 
+-    x_scale = context->desc.dpiX / 96.0f;
+-    y_scale = context->desc.dpiY / 96.0f;
+-    d2d_point_transform(&point, &context->drawing_state.transform,
+-            clip_rect->left * x_scale, clip_rect->top * y_scale);
+-    d2d_rect_set(&transformed_rect, point.x, point.y, point.x, point.y);
+-    d2d_point_transform(&point, &context->drawing_state.transform,
+-            clip_rect->left * x_scale, clip_rect->bottom * y_scale);
+-    d2d_rect_expand(&transformed_rect, &point);
+-    d2d_point_transform(&point, &context->drawing_state.transform,
+-            clip_rect->right * x_scale, clip_rect->top * y_scale);
+-    d2d_rect_expand(&transformed_rect, &point);
+-    d2d_point_transform(&point, &context->drawing_state.transform,
+-            clip_rect->right * x_scale, clip_rect->bottom * y_scale);
+-    d2d_rect_expand(&transformed_rect, &point);
+-
+-    if (!d2d_clip_stack_push(&context->clip_stack, &transformed_rect))
+-        WARN("Failed to push clip rect.\n");
++    d2d_device_context_push_clip(context, clip_rect);
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_device_context_PopAxisAlignedClip(ID2D1DeviceContext6 *iface)
+@@ -2070,10 +2342,11 @@
+ 
+     TRACE("iface %p, tag1 %p, tag2 %p.\n", iface, tag1, tag2);
+ 
+-    if (context->target.type == D2D_TARGET_COMMAND_LIST)
++    if (context->layer_count)
+     {
+-        FIXME("Unimplemented for command list target.\n");
+-        return E_NOTIMPL;
++        while (context->layer_count)
++            d2d_device_context_pop_layer(context, false);
++        d2d_device_context_set_error(context, D2DERR_PUSH_POP_UNBALANCED);
+     }
+ 
+     if (tag1)
+@@ -2081,7 +2354,7 @@
+     if (tag2)
+         *tag2 = context->error.tag2;
+ 
+-    if (context->ops && context->ops->device_context_present)
++    if (context->target.type != D2D_TARGET_COMMAND_LIST && context->ops && context->ops->device_context_present)
+     {
+         if (FAILED(hr = context->ops->device_context_present(context->outer_unknown)))
+             context->error.code = hr;
+@@ -2202,26 +2475,32 @@
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_CreateColorContext(ID2D1DeviceContext6 *iface,
+         D2D1_COLOR_SPACE space, const BYTE *profile, UINT32 profile_size, ID2D1ColorContext **color_context)
+ {
+-    FIXME("iface %p, space %#x, profile %p, profile_size %u, color_context %p stub!\n",
++    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
++
++    TRACE("iface %p, space %#x, profile %p, profile_size %u, color_context %p.\n",
+             iface, space, profile, profile_size, color_context);
+ 
+-    return E_NOTIMPL;
++    return d2d_color_context_create(context->factory, space, profile, profile_size, color_context);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_CreateColorContextFromFilename(ID2D1DeviceContext6 *iface,
+         const WCHAR *filename, ID2D1ColorContext **color_context)
+ {
+-    FIXME("iface %p, filename %s, color_context %p stub!\n", iface, debugstr_w(filename), color_context);
++    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
+ 
+-    return E_NOTIMPL;
++    TRACE("iface %p, filename %s, color_context %p.\n", iface, debugstr_w(filename), color_context);
++
++    return d2d_color_context_create_from_file(context->factory, filename, color_context);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_CreateColorContextFromWicColorContext(ID2D1DeviceContext6 *iface,
+         IWICColorContext *wic_color_context, ID2D1ColorContext **color_context)
+ {
+-    FIXME("iface %p, wic_color_context %p, color_context %p stub!\n", iface, wic_color_context, color_context);
++    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
+ 
+-    return E_NOTIMPL;
++    TRACE("iface %p, wic_color_context %p, color_context %p.\n", iface, wic_color_context, color_context);
++
++    return d2d_color_context_create_from_wic(context->factory, wic_color_context, color_context);
+ }
+ 
+ static BOOL d2d_bitmap_check_options_with_surface(unsigned int options, unsigned int surface_options)
+@@ -2385,9 +2664,9 @@
+ 
+ static BOOL STDMETHODCALLTYPE d2d_device_context_IsDxgiFormatSupported(ID2D1DeviceContext6 *iface, DXGI_FORMAT format)
+ {
+-    FIXME("iface %p, format %#x stub!\n", iface, format);
++    TRACE("iface %p, format %#x.\n", iface, format);
+ 
+-    return FALSE;
++    return d2d_bitmap_is_format_supported(format);
+ }
+ 
+ static BOOL STDMETHODCALLTYPE d2d_device_context_IsBufferPrecisionSupported(ID2D1DeviceContext6 *iface,
+@@ -2417,7 +2696,7 @@
+         WARN("Format support check failed, hr %#lx.\n", hr);
+     }
+ 
+-    return !!(support & D3D11_FORMAT_SUPPORT_BUFFER);
++    return !!(support & D3D11_FORMAT_SUPPORT_RENDER_TARGET);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_GetImageLocalBounds(ID2D1DeviceContext6 *iface,
+@@ -2458,18 +2737,24 @@
+     }
+     else
+     {
+-        FIXME("Unable to get local bounds of image %p.\n", image);
+-
+-        return E_NOTIMPL;
++        return d2d_image_get_bounds(context, image, local_bounds);
+     }
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_GetImageWorldBounds(ID2D1DeviceContext6 *iface,
+         ID2D1Image *image, D2D1_RECT_F *world_bounds)
+ {
+-    FIXME("iface %p, image %p, world_bounds %p stub!\n", iface, image, world_bounds);
++    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
+ 
+-    return E_NOTIMPL;
++    D2D1_RECT_F bounds;
++    HRESULT hr;
++
++    TRACE("iface %p, image %p, world_bounds %p.\n", iface, image, world_bounds);
++
++    if (FAILED(hr = d2d_device_context_GetImageLocalBounds(iface, image, &bounds)))
++        return hr;
++    d2d_rect_transform_bounds(world_bounds, &bounds, &context->drawing_state.transform);
++    return S_OK;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_GetGlyphRunWorldBounds(ID2D1DeviceContext6 *iface,
+@@ -2517,8 +2802,8 @@
+ 
+         if (SUCCEEDED(hr = IDWriteGlyphRunAnalysis_GetAlphaTextureBounds(analysis, texture_type, &rect)))
+         {
+-            scale_x = context->desc.dpiX / 96.0f;
+-            scale_y = context->desc.dpiY / 96.0f;
++            scale_x = d2d_device_context_dpi_x(context) / 96.0f;
++            scale_y = d2d_device_context_dpi_y(context) / 96.0f;
+             d2d_rect_set(bounds, rect.left / scale_x, rect.top / scale_y,
+                     rect.right / scale_x, rect.bottom / scale_y);
+         }
+@@ -2541,6 +2826,9 @@
+ 
+ static void d2d_device_context_reset_target(struct d2d_device_context *context)
+ {
++    while (context->layer_count)
++        d2d_device_context_pop_layer(context, false);
++
+     if (!context->target.object)
+         return;
+ 
+@@ -2637,13 +2925,21 @@
+ static void STDMETHODCALLTYPE d2d_device_context_SetRenderingControls(ID2D1DeviceContext6 *iface,
+         const D2D1_RENDERING_CONTROLS *rendering_controls)
+ {
+-    FIXME("iface %p, rendering_controls %p stub!\n", iface, rendering_controls);
++    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
++
++    TRACE("iface %p, rendering_controls %p.\n", iface, rendering_controls);
++
++    context->rendering_controls = *rendering_controls;
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_device_context_GetRenderingControls(ID2D1DeviceContext6 *iface,
+         D2D1_RENDERING_CONTROLS *rendering_controls)
+ {
+-    FIXME("iface %p, rendering_controls %p stub!\n", iface, rendering_controls);
++    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
++
++    TRACE("iface %p, rendering_controls %p.\n", iface, rendering_controls);
++
++    *rendering_controls = context->rendering_controls;
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_device_context_SetPrimitiveBlend(ID2D1DeviceContext6 *iface,
+@@ -2713,6 +3009,94 @@
+     d2d_device_context_draw_glyph_run(context, baseline_origin, glyph_run, glyph_run_desc, brush, measuring_mode);
+ }
+ 
++/* The part of an image that can be seen when it is drawn at an offset. */
++static bool d2d_device_context_visible_image(struct d2d_device_context *context, const D2D1_RECT_L *area,
++        const D2D1_POINT_2F *offset, D2D1_RECT_F *visible)
++{
++    D2D1_MATRIX_3X2_F m = d2d_device_context_pixel_transform(context), inverse;
++    D2D1_RECT_F rect;
++
++    if (area->left >= area->right || area->top >= area->bottom) return false;
++    if (!d2d_matrix_invert(&inverse, &m)) return false;
++    d2d_rect_set(&rect, area->left, area->top, area->right, area->bottom);
++    d2d_rect_transform_bounds(visible, &rect, &inverse);
++    visible->left -= offset->x;
++    visible->top -= offset->y;
++    visible->right -= offset->x;
++    visible->bottom -= offset->y;
++    return true;
++}
++
++static void d2d_device_context_draw_image(struct d2d_device_context *context, ID2D1Image *image,
++        const D2D1_POINT_2F *target_offset, const D2D1_RECT_F *image_rect, D2D1_INTERPOLATION_MODE interpolation_mode,
++        D2D1_COMPOSITE_MODE composite_mode)
++{
++    const D2D1_RECT_L area = d2d_device_context_visible_area(context);
++    float margin_x = 96.0f / d2d_device_context_dpi_x(context), margin_y = 96.0f / d2d_device_context_dpi_y(context);
++    D2D1_ANTIALIAS_MODE antialias_mode = context->drawing_state.antialiasMode;
++    D2D1_POINT_2F offset = {0.0f, 0.0f}, origin, place;
++    D2D1_RECT_F visible, wanted, source;
++    struct d2d_bitmap *bitmap;
++    D2D1_SIZE_F size;
++    bool everywhere;
++    HRESULT hr;
++
++    /* These modes change what is below also where there is no image. */
++    everywhere = composite_mode == D2D1_COMPOSITE_MODE_SOURCE_IN
++            || composite_mode == D2D1_COMPOSITE_MODE_SOURCE_OUT
++            || composite_mode == D2D1_COMPOSITE_MODE_DESTINATION_IN
++            || composite_mode == D2D1_COMPOSITE_MODE_DESTINATION_ATOP
++            || composite_mode == D2D1_COMPOSITE_MODE_SOURCE_COPY;
++
++    if (target_offset) offset = *target_offset;
++    if (image_rect)
++    {
++        offset.x -= image_rect->left;
++        offset.y -= image_rect->top;
++    }
++
++    if (!d2d_device_context_visible_image(context, &area, &offset, &visible)) return;
++    visible.left -= margin_x;
++    visible.top -= margin_y;
++    visible.right += margin_x;
++    visible.bottom += margin_y;
++    wanted = visible;
++    if (image_rect) d2d_rect_intersect(&wanted, image_rect);
++
++    if (FAILED(hr = d2d_image_render(context, image, &wanted, everywhere ? &visible : NULL, &bitmap, &origin)))
++    {
++        WARN("Failed to draw the image, hr %#lx.\n", hr);
++        return;
++    }
++    if (!bitmap) return;
++
++    size = ID2D1Bitmap_GetSize((ID2D1Bitmap *)&bitmap->ID2D1Bitmap1_iface);
++    d2d_rect_set(&source, 0.0f, 0.0f, size.width, size.height);
++    if (!everywhere)
++    {
++        wanted.left -= origin.x;
++        wanted.top -= origin.y;
++        wanted.right -= origin.x;
++        wanted.bottom -= origin.y;
++        d2d_rect_intersect(&source, &wanted);
++    }
++    if (source.left < source.right && source.top < source.bottom)
++    {
++        place.x = origin.x + source.left + offset.x;
++        place.y = origin.y + source.top + offset.y;
++        if (composite_mode != D2D1_COMPOSITE_MODE_SOURCE_OVER)
++        {
++            context->bs_override = d2d_get_composite_blend_state(context, composite_mode);
++            context->drawing_state.antialiasMode = D2D1_ANTIALIAS_MODE_ALIASED;
++        }
++        d2d_device_context_draw_bitmap(context, (ID2D1Bitmap *)&bitmap->ID2D1Bitmap1_iface, NULL, 1.0f,
++                interpolation_mode, &source, &place, NULL);
++        context->drawing_state.antialiasMode = antialias_mode;
++        context->bs_override = NULL;
++    }
++    ID2D1Bitmap1_Release(&bitmap->ID2D1Bitmap1_iface);
++}
++
+ static void STDMETHODCALLTYPE d2d_device_context_DrawImage(ID2D1DeviceContext6 *iface, ID2D1Image *image,
+         const D2D1_POINT_2F *target_offset, const D2D1_RECT_F *image_rect, D2D1_INTERPOLATION_MODE interpolation_mode,
+         D2D1_COMPOSITE_MODE composite_mode)
+@@ -2740,10 +3124,7 @@
+         return;
+     }
+ 
+-    if (composite_mode != D2D1_COMPOSITE_MODE_SOURCE_OVER)
+-        FIXME("Unhandled composite mode %#x.\n", composite_mode);
+-
+-    if (SUCCEEDED(ID2D1Image_QueryInterface(image, &IID_ID2D1Bitmap, (void **)&bitmap)))
++    if (composite_mode == D2D1_COMPOSITE_MODE_SOURCE_OVER && SUCCEEDED(ID2D1Image_QueryInterface(image, &IID_ID2D1Bitmap, (void **)&bitmap)))
+     {
+         d2d_device_context_draw_bitmap(context, bitmap, NULL, 1.0f, interpolation_mode, image_rect, target_offset, NULL);
+ 
+@@ -2751,7 +3132,7 @@
+         return;
+     }
+ 
+-    FIXME("Unhandled image %p.\n", image);
++    d2d_device_context_draw_image(context, image, target_offset, image_rect, interpolation_mode, composite_mode);
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_device_context_DrawGdiMetafile(ID2D1DeviceContext6 *iface,
+@@ -2793,17 +3174,6 @@
+     }
+ }
+ 
+-static void STDMETHODCALLTYPE d2d_device_context_ID2D1DeviceContext_PushLayer(ID2D1DeviceContext6 *iface,
+-        const D2D1_LAYER_PARAMETERS1 *layer_parameters, ID2D1Layer *layer)
+-{
+-    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
+-
+-    FIXME("iface %p, layer_parameters %p, layer %p stub!\n", iface, layer_parameters, layer);
+-
+-    if (context->target.type == D2D_TARGET_COMMAND_LIST)
+-        d2d_command_list_push_layer(context->target.command_list, context, layer_parameters);
+-}
+-
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_InvalidateEffectInputRectangle(ID2D1DeviceContext6 *iface,
+         ID2D1Effect *effect, UINT32 input, const D2D1_RECT_F *input_rect)
+ {
+@@ -3177,26 +3547,102 @@
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_CreateColorContextFromDxgiColorSpace(
+         ID2D1DeviceContext6 *iface, DXGI_COLOR_SPACE_TYPE color_space, ID2D1ColorContext1 **color_context)
+ {
+-    FIXME("iface %p, color_space %u, color_context %p stub!\n", iface, color_space, color_context);
++    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
+ 
+-    return E_NOTIMPL;
++    TRACE("iface %p, color_space %u, color_context %p.\n", iface, color_space, color_context);
++
++    return d2d_color_context_create_from_dxgi(context->factory, color_space, color_context);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_device_context_CreateColorContextFromSimpleColorProfile(
+         ID2D1DeviceContext6 *iface, const D2D1_SIMPLE_COLOR_PROFILE *simple_profile, ID2D1ColorContext1 **color_context)
+ {
+-    FIXME("iface %p, simple_profile %p, color_context %p stub!\n", iface, simple_profile, color_context);
++    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
+ 
+-    return E_NOTIMPL;
++    TRACE("iface %p, simple_profile %p, color_context %p.\n", iface, simple_profile, color_context);
++
++    return d2d_color_context_create_simple(context->factory, simple_profile, color_context);
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_device_context_BlendImage(ID2D1DeviceContext6 *iface, ID2D1Image *image,
+         D2D1_BLEND_MODE blend_mode, const D2D1_POINT_2F *target_offset, const D2D1_RECT_F *image_rect,
+         D2D1_INTERPOLATION_MODE interpolation_mode)
+ {
+-    FIXME("iface %p, image %p, blend_mode %u, target_offset %s, image_rect %s, interpolation_mode %u stub!\n",
++    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
++    D2D1_DRAWING_STATE_DESCRIPTION1 state;
++    D2D1_POINT_2F offset = {0.0f, 0.0f}, place;
++    D2D1_RECT_F wanted, bounds, drawn;
++    D2D1_MATRIX_3X2_F m, move;
++    struct d2d_bitmap *bitmap;
++    D2D1_RECT_L area;
++    HRESULT hr;
++
++    TRACE("iface %p, image %p, blend_mode %u, target_offset %s, image_rect %s, interpolation_mode %u.\n",
+             iface, image, blend_mode, debug_d2d_point_2f(target_offset), debug_d2d_rect_f(image_rect),
+             interpolation_mode);
++
++    if (FAILED(context->error.code))
++        return;
++
++    if (context->target.type != D2D_TARGET_BITMAP)
++    {
++        FIXME("Unhandled target type %u.\n", context->target.type);
++        return;
++    }
++
++    if (target_offset) offset = *target_offset;
++    if (image_rect)
++    {
++        offset.x -= image_rect->left;
++        offset.y -= image_rect->top;
++    }
++    area = d2d_device_context_visible_area(context);
++    if (!d2d_device_context_visible_image(context, &area, &offset, &wanted)) return;
++    wanted.left -= 1.0f;
++    wanted.top -= 1.0f;
++    wanted.right += 1.0f;
++    wanted.bottom += 1.0f;
++    if (image_rect) d2d_rect_intersect(&wanted, image_rect);
++    if (FAILED(hr = d2d_device_context_GetImageLocalBounds(iface, image, &bounds)))
++    {
++        WARN("Failed to get the image's bounds, hr %#lx.\n", hr);
++        return;
++    }
++    d2d_rect_intersect(&wanted, &bounds);
++    if (!(wanted.left < wanted.right) || !(wanted.top < wanted.bottom)) return;
++
++    /* From the image to the target's pixels. */
++    m = d2d_device_context_pixel_transform(context);
++    move = identity;
++    move._31 = offset.x;
++    move._32 = offset.y;
++    d2d_matrix_multiply(&move, &m);
++    d2d_rect_transform_bounds(&drawn, &wanted, &move);
++    area.left = max(area.left, (LONG)floorf(drawn.left));
++    area.top = max(area.top, (LONG)floorf(drawn.top));
++    area.right = min(area.right, (LONG)ceilf(drawn.right));
++    area.bottom = min(area.bottom, (LONG)ceilf(drawn.bottom));
++
++    if (FAILED(hr = d2d_image_blend(context, image, blend_mode, &wanted, &move, &area,
++            interpolation_mode == D2D1_INTERPOLATION_MODE_NEAREST_NEIGHBOR, &bitmap)))
++    {
++        WARN("Failed to blend the image, hr %#lx.\n", hr);
++        return;
++    }
++    if (!bitmap) return;
++
++    state = context->drawing_state;
++    context->drawing_state.transform = identity;
++    context->drawing_state.antialiasMode = D2D1_ANTIALIAS_MODE_ALIASED;
++    context->drawing_state.unitMode = D2D1_UNIT_MODE_PIXELS;
++    context->bs_override = d2d_get_composite_blend_state(context, D2D1_COMPOSITE_MODE_SOURCE_COPY);
++    place.x = area.left;
++    place.y = area.top;
++    d2d_device_context_draw_bitmap(context, (ID2D1Bitmap *)&bitmap->ID2D1Bitmap1_iface, NULL, 1.0f,
++            D2D1_INTERPOLATION_MODE_NEAREST_NEIGHBOR, NULL, &place, NULL);
++    context->bs_override = NULL;
++    context->drawing_state = state;
++    ID2D1Bitmap1_Release(&bitmap->ID2D1Bitmap1_iface);
+ }
+ 
+ static const struct ID2D1DeviceContext6Vtbl d2d_device_context_vtbl =
+@@ -3395,7 +3841,7 @@
+ 
+     TRACE("iface %p, ctx %p, ppd %p.\n", iface, ctx, ppd);
+ 
+-    *ppd = render_target->desc.dpiY / 96.0f;
++    *ppd = d2d_device_context_dpi_y(render_target) / 96.0f;
+ 
+     return S_OK;
+ }
+@@ -3527,7 +3973,7 @@
+             iface, ctx, baseline_origin_x, baseline_origin_y, underline, effect);
+ 
+     /* minimal thickness in DIPs that will result in at least 1 pixel thick line */
+-    thickness = max(96.0f / (render_target->desc.dpiY * sqrtf(m->_21 * m->_21 + m->_22 * m->_22)),
++    thickness = max(96.0f / (d2d_device_context_dpi_y(render_target) * sqrtf(m->_21 * m->_21 + m->_22 * m->_22)),
+             underline->thickness);
+ 
+     brush = d2d_draw_get_text_brush(context, effect);
+@@ -3560,7 +4006,7 @@
+             iface, ctx, baseline_origin_x, baseline_origin_y, strikethrough, effect);
+ 
+     /* minimal thickness in DIPs that will result in at least 1 pixel thick line */
+-    thickness = max(96.0f / (render_target->desc.dpiY * sqrtf(m->_21 * m->_21 + m->_22 * m->_22)),
++    thickness = max(96.0f / (d2d_device_context_dpi_y(render_target) * sqrtf(m->_21 * m->_21 + m->_22 * m->_22)),
+             strikethrough->thickness);
+ 
+     brush = d2d_draw_get_text_brush(context, effect);
+@@ -4414,6 +4860,9 @@
+         goto err;
+     }
+ 
++    render_target->rendering_controls.bufferPrecision = D2D1_BUFFER_PRECISION_UNKNOWN;
++    render_target->rendering_controls.tileSize.width = 512;
++    render_target->rendering_controls.tileSize.height = 512;
+     render_target->desc.dpiX = 96.0f;
+     render_target->desc.dpiY = 96.0f;
+ 
+@@ -4573,6 +5022,8 @@
+         IDXGIDevice_Release(device->dxgi_device);
+         ID2D1Factory1_Release(device->factory);
+         d2d_device_indexed_objects_clear(&device->shaders);
++        d2d_device_indexed_objects_clear(&device->textures);
++        d2d_effect_resources_destroy(device->effect_resources);
+         for (unsigned int i = 0; i < D2D_SHAPE_TYPE_COUNT; ++i)
+         {
+             if (device->precompiled_shape_vs[i])
+--- a/dlls/d2d1/effect.c	2026-12-21 21:34:08.383535095 +0000
++++ b/dlls/d2d1/effect.c	2026-12-21 21:38:54.482415457 +0000
+@@ -276,9 +276,9 @@
+ static HRESULT STDMETHODCALLTYPE d2d_blend_transform_SetOutputBuffer(ID2D1BlendTransform *iface,
+         D2D1_BUFFER_PRECISION precision, D2D1_CHANNEL_DEPTH depth)
+ {
+-    FIXME("iface %p, precision %u, depth %u stub.\n", iface, precision, depth);
++    TRACE("iface %p, precision %u, depth %u.\n", iface, precision, depth);
+ 
+-    return E_NOTIMPL;
++    return S_OK;
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_blend_transform_SetCached(ID2D1BlendTransform *iface,
+@@ -395,9 +395,9 @@
+ static HRESULT STDMETHODCALLTYPE d2d_border_transform_SetOutputBuffer(
+         ID2D1BorderTransform *iface, D2D1_BUFFER_PRECISION precision, D2D1_CHANNEL_DEPTH depth)
+ {
+-    FIXME("iface %p, precision %u, depth %u stub.\n", iface, precision, depth);
++    TRACE("iface %p, precision %u, depth %u.\n", iface, precision, depth);
+ 
+-    return E_NOTIMPL;
++    return S_OK;
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_border_transform_SetCached(
+@@ -599,6 +599,87 @@
+     return S_OK;
+ }
+ 
++enum d2d_transform_type d2d_transform_node_type(const ID2D1TransformNode *node)
++{
++    const void *vtbl = node->lpVtbl;
++
++    if (vtbl == &d2d_offset_transform_vtbl) return D2D_TRANSFORM_OFFSET;
++    if (vtbl == &d2d_blend_transform_vtbl) return D2D_TRANSFORM_BLEND;
++    if (vtbl == &d2d_border_transform_vtbl) return D2D_TRANSFORM_BORDER;
++    if (vtbl == &d2d_bounds_adjustment_transform_vtbl) return D2D_TRANSFORM_BOUNDS_ADJUSTMENT;
++    return D2D_TRANSFORM_CUSTOM;
++}
++
++D2D1_POINT_2L d2d_transform_offset(const ID2D1TransformNode *node)
++{
++    return impl_from_ID2D1OffsetTransform((ID2D1OffsetTransform *)node)->offset;
++}
++
++/* An effect used as a node of another effect's graph. */
++struct d2d_effect_node
++{
++    ID2D1TransformNode ID2D1TransformNode_iface;
++    LONG refcount;
++    ID2D1Effect *effect;
++};
++
++static inline struct d2d_effect_node *effect_node_from_ID2D1TransformNode(ID2D1TransformNode *iface)
++{
++    return CONTAINING_RECORD(iface, struct d2d_effect_node, ID2D1TransformNode_iface);
++}
++
++static HRESULT STDMETHODCALLTYPE d2d_effect_node_QueryInterface(ID2D1TransformNode *iface, REFIID iid, void **out)
++{
++    TRACE("iface %p, iid %s, out %p.\n", iface, debugstr_guid(iid), out);
++
++    if (IsEqualGUID(iid, &IID_ID2D1TransformNode)
++            || IsEqualGUID(iid, &IID_IUnknown))
++    {
++        *out = iface;
++        ID2D1TransformNode_AddRef(iface);
++        return S_OK;
++    }
++
++    *out = NULL;
++    return E_NOINTERFACE;
++}
++
++static ULONG STDMETHODCALLTYPE d2d_effect_node_AddRef(ID2D1TransformNode *iface)
++{
++    return InterlockedIncrement(&effect_node_from_ID2D1TransformNode(iface)->refcount);
++}
++
++static ULONG STDMETHODCALLTYPE d2d_effect_node_Release(ID2D1TransformNode *iface)
++{
++    struct d2d_effect_node *node = effect_node_from_ID2D1TransformNode(iface);
++    ULONG refcount = InterlockedDecrement(&node->refcount);
++
++    if (!refcount)
++    {
++        ID2D1Effect_Release(node->effect);
++        free(node);
++    }
++    return refcount;
++}
++
++static UINT32 STDMETHODCALLTYPE d2d_effect_node_GetInputCount(ID2D1TransformNode *iface)
++{
++    return ID2D1Effect_GetInputCount(effect_node_from_ID2D1TransformNode(iface)->effect);
++}
++
++static const ID2D1TransformNodeVtbl d2d_effect_node_vtbl =
++{
++    d2d_effect_node_QueryInterface,
++    d2d_effect_node_AddRef,
++    d2d_effect_node_Release,
++    d2d_effect_node_GetInputCount,
++};
++
++static inline struct d2d_effect *impl_from_ID2D1Effect(ID2D1Effect *iface)
++{
++    return CONTAINING_RECORD(iface, struct d2d_effect, ID2D1Effect_iface);
++}
++
+ static struct d2d_transform_node * d2d_transform_graph_get_node(const struct d2d_transform_graph *graph,
+         ID2D1TransformNode *object)
+ {
+@@ -618,6 +699,7 @@
+ static HRESULT d2d_effect_transform_graph_node_set_render_info(struct d2d_transform_node *node)
+ {
+     ID2D1DrawTransform *draw_transform;
++    ID2D1ComputeTransform *compute_transform;
+     IUnknown *object = NULL;
+     HRESULT hr = S_OK;
+ 
+@@ -632,17 +714,29 @@
+         }
+         ID2D1DrawTransform_Release(draw_transform);
+     }
++    else if (SUCCEEDED(ID2D1TransformNode_QueryInterface(node->object, &IID_ID2D1ComputeTransform,
++            (void **)&compute_transform)))
++    {
++        if (SUCCEEDED(hr = d2d_effect_render_info_create(&node->render_info)))
++        {
++            node->render_info->compute = true;
++            hr = ID2D1ComputeTransform_SetComputeInfo(compute_transform, &node->render_info->ID2D1ComputeInfo_iface);
++            if (FAILED(hr))
++                WARN("Failed to set compute info, hr %#lx.\n", hr);
++        }
++        ID2D1ComputeTransform_Release(compute_transform);
++    }
+     else if (SUCCEEDED(ID2D1TransformNode_QueryInterface(node->object, &IID_ID2D1SourceTransform,
+             (void **)&object)))
+     {
+         FIXME("Source transform nodes are not supported.\n");
+         hr = E_NOTIMPL;
+     }
+-    else if (SUCCEEDED(ID2D1TransformNode_QueryInterface(node->object, &IID_ID2D1ComputeTransform,
+-            (void **)&object)))
++
++    if (FAILED(hr) && node->render_info)
+     {
+-        FIXME("Compute transform nodes are not supported.\n");
+-        hr = E_NOTIMPL;
++        ID2D1DrawInfo_Release(&node->render_info->ID2D1DrawInfo_iface);
++        node->render_info = NULL;
+     }
+ 
+     if (object)
+@@ -660,11 +754,18 @@
+     if (!(node = calloc(1, sizeof(*node))))
+         return E_OUTOFMEMORY;
+     node->input_count = ID2D1TransformNode_GetInputCount(object);
+-    if (!(node->inputs = calloc(node->input_count, sizeof(*node->inputs))))
++    node->inputs = calloc(max(node->input_count, 1), sizeof(*node->inputs));
++    node->effect_inputs = malloc(max(node->input_count, 1) * sizeof(*node->effect_inputs));
++    if (!node->inputs || !node->effect_inputs)
+     {
++        free(node->effect_inputs);
++        free(node->inputs);
+         free(node);
+         return E_OUTOFMEMORY;
+     }
++    memset(node->effect_inputs, 0xff, max(node->input_count, 1) * sizeof(*node->effect_inputs));
++    if (object->lpVtbl == &d2d_effect_node_vtbl)
++        node->effect = impl_from_ID2D1Effect(effect_node_from_ID2D1TransformNode(object)->effect);
+ 
+     node->object = object;
+     ID2D1TransformNode_AddRef(node->object);
+@@ -675,6 +776,7 @@
+     else
+     {
+         ID2D1TransformNode_Release(node->object);
++        free(node->effect_inputs);
+         free(node->inputs);
+         free(node);
+     }
+@@ -682,36 +784,20 @@
+     return hr;
+ }
+ 
+-static void d2d_transform_node_disconnect(struct d2d_transform_node *node)
+-{
+-    struct d2d_transform_node *output = node->output;
+-    unsigned int i;
+-
+-    if (!output)
+-        return;
+-
+-    for (i = 0; i < output->input_count; ++i)
+-    {
+-        if (output->inputs[i] == node)
+-        {
+-            output->inputs[i] = NULL;
+-            break;
+-        }
+-    }
+-}
+-
+ static void d2d_transform_graph_delete_node(struct d2d_transform_graph *graph,
+         struct d2d_transform_node *node)
+ {
++    struct d2d_transform_node *other;
+     unsigned int i;
+ 
+     list_remove(&node->entry);
+-    ID2D1TransformNode_Release(node->object);
+ 
+-    for (i = 0; i < graph->input_count; ++i)
++    LIST_FOR_EACH_ENTRY(other, &graph->nodes, struct d2d_transform_node, entry)
+     {
+-        if (graph->inputs[i].node == node)
+-            memset(&graph->inputs[i].node, 0, sizeof(graph->inputs[i].node));
++        for (i = 0; i < other->input_count; ++i)
++        {
++            if (other->inputs[i] == node) other->inputs[i] = NULL;
++        }
+     }
+ 
+     if (graph->output == node)
+@@ -719,9 +805,9 @@
+ 
+     if (node->render_info)
+         ID2D1DrawInfo_Release(&node->render_info->ID2D1DrawInfo_iface);
++    ID2D1TransformNode_Release(node->object);
+ 
+-    d2d_transform_node_disconnect(node);
+-
++    free(node->effect_inputs);
+     free(node->inputs);
+     free(node);
+ }
+@@ -778,7 +864,6 @@
+     if (!refcount)
+     {
+         d2d_transform_graph_clear(graph);
+-        free(graph->inputs);
+         free(graph);
+     }
+ 
+@@ -817,8 +902,7 @@
+ 
+     for (i = 0; i < graph->input_count; ++i)
+     {
+-        graph->inputs[i].node = node;
+-        graph->inputs[i].index = i;
++        node->effect_inputs[i] = i;
+     }
+ 
+     return S_OK;
+@@ -886,9 +970,8 @@
+     if (index >= to->input_count)
+         return E_INVALIDARG;
+ 
+-    d2d_transform_node_disconnect(from);
+     to->inputs[index] = from;
+-    from->output = to;
++    to->effect_inputs[index] = -1;
+ 
+     return S_OK;
+ }
+@@ -912,8 +995,8 @@
+     if (node_index >= count)
+         return E_INVALIDARG;
+ 
+-    graph->inputs[input_index].node = node;
+-    graph->inputs[input_index].index = node_index;
++    node->inputs[node_index] = NULL;
++    node->effect_inputs[node_index] = input_index;
+     graph->passthrough = false;
+ 
+     return S_OK;
+@@ -972,11 +1055,6 @@
+     object->refcount = 1;
+     list_init(&object->nodes);
+ 
+-    if (!(object->inputs = calloc(input_count, sizeof(*object->inputs))))
+-    {
+-        free(object);
+-        return E_OUTOFMEMORY;
+-    }
+     object->input_count = input_count;
+ 
+     *graph = object;
+@@ -1966,6 +2044,339 @@
+     return d2d_effect_create_impl(effect, &properties, sizeof(properties));
+ }
+ 
++/* The values of these are kept with the effect: they have no functions to get and set them. */
++
++static HRESULT __stdcall plain_factory(IUnknown **effect)
++{
++    return d2d_effect_create_impl(effect, NULL, 0);
++}
++
++static const WCHAR bitmap_source_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Bitmap Source'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Bitmap Source'/>"
++L"  <Inputs minimum='0' maximum='0'/>"
++L"  <Property name='WicBitmapSource' type='iunknown'/>"
++L"  <Property name='Scale' type='vector2' value='(1.0,1.0)'/>"
++L"  <Property name='InterpolationMode' type='enum' value='1'/>"
++L"  <Property name='EnableDPICorrection' type='bool' value='false'/>"
++L"  <Property name='AlphaMode' type='enum' value='1'/>"
++L"  <Property name='Orientation' type='enum' value='1'/>"
++L"</Effect>";
++
++static const WCHAR border_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Border'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Border'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='EdgeModeX' type='enum' value='0'/>"
++L"  <Property name='EdgeModeY' type='enum' value='0'/>"
++L"</Effect>";
++
++static const WCHAR convolve_matrix_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Convolve Matrix'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Convolve Matrix'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='KernelUnitLength' type='float' value='1.0'/>"
++L"  <Property name='ScaleMode' type='enum' value='1'/>"
++L"  <Property name='KernelSizeX' type='uint32' value='3'/>"
++L"  <Property name='KernelSizeY' type='uint32' value='3'/>"
++L"  <Property name='KernelMatrix' type='blob'/>"
++L"  <Property name='Divisor' type='float' value='1.0'/>"
++L"  <Property name='Bias' type='float' value='0.0'/>"
++L"  <Property name='KernelOffset' type='vector2' value='(0.0,0.0)'/>"
++L"  <Property name='PreserveAlpha' type='bool' value='false'/>"
++L"  <Property name='BorderMode' type='enum' value='0'/>"
++L"  <Property name='ClampOutput' type='bool' value='false'/>"
++L"</Effect>";
++
++static const WCHAR discrete_transfer_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Discrete Transfer'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Discrete Transfer'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='RedTable' type='blob'/>"
++L"  <Property name='RedDisable' type='bool' value='false'/>"
++L"  <Property name='GreenTable' type='blob'/>"
++L"  <Property name='GreenDisable' type='bool' value='false'/>"
++L"  <Property name='BlueTable' type='blob'/>"
++L"  <Property name='BlueDisable' type='bool' value='false'/>"
++L"  <Property name='AlphaTable' type='blob'/>"
++L"  <Property name='AlphaDisable' type='bool' value='false'/>"
++L"  <Property name='ClampOutput' type='bool' value='false'/>"
++L"</Effect>";
++
++static const WCHAR displacement_map_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Displacement Map'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Displacement Map'/>"
++L"  <Inputs><Input name='Source'/><Input name='Displacement'/></Inputs>"
++L"  <Property name='Scale' type='float' value='0.0'/>"
++L"  <Property name='XChannelSelect' type='enum' value='3'/>"
++L"  <Property name='YChannelSelect' type='enum' value='3'/>"
++L"</Effect>";
++
++static const WCHAR distant_diffuse_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Distant-Diffuse Lighting'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Distant-Diffuse Lighting'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Azimuth' type='float' value='0.0'/>"
++L"  <Property name='Elevation' type='float' value='0.0'/>"
++L"  <Property name='DiffuseConstant' type='float' value='1.0'/>"
++L"  <Property name='SurfaceScale' type='float' value='1.0'/>"
++L"  <Property name='Color' type='vector3' value='(1.0,1.0,1.0)'/>"
++L"  <Property name='KernelUnitLength' type='vector2' value='(1.0,1.0)'/>"
++L"  <Property name='ScaleMode' type='enum' value='1'/>"
++L"</Effect>";
++
++static const WCHAR distant_specular_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Distant-Specular Lighting'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Distant-Specular Lighting'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Azimuth' type='float' value='0.0'/>"
++L"  <Property name='Elevation' type='float' value='0.0'/>"
++L"  <Property name='SpecularExponent' type='float' value='1.0'/>"
++L"  <Property name='SpecularConstant' type='float' value='1.0'/>"
++L"  <Property name='SurfaceScale' type='float' value='1.0'/>"
++L"  <Property name='Color' type='vector3' value='(1.0,1.0,1.0)'/>"
++L"  <Property name='KernelUnitLength' type='vector2' value='(1.0,1.0)'/>"
++L"  <Property name='ScaleMode' type='enum' value='1'/>"
++L"</Effect>";
++
++static const WCHAR dpi_compensation_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='DPI Compensation'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='DPI Compensation'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='InterpolationMode' type='enum' value='1'/>"
++L"  <Property name='BorderMode' type='enum' value='0'/>"
++L"  <Property name='InputDpi' type='float' value='96.0'/>"
++L"</Effect>";
++
++static const WCHAR gamma_transfer_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Gamma Transfer'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Gamma Transfer'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='RedAmplitude' type='float' value='1.0'/>"
++L"  <Property name='RedExponent' type='float' value='1.0'/>"
++L"  <Property name='RedOffset' type='float' value='0.0'/>"
++L"  <Property name='RedDisable' type='bool' value='false'/>"
++L"  <Property name='GreenAmplitude' type='float' value='1.0'/>"
++L"  <Property name='GreenExponent' type='float' value='1.0'/>"
++L"  <Property name='GreenOffset' type='float' value='0.0'/>"
++L"  <Property name='GreenDisable' type='bool' value='false'/>"
++L"  <Property name='BlueAmplitude' type='float' value='1.0'/>"
++L"  <Property name='BlueExponent' type='float' value='1.0'/>"
++L"  <Property name='BlueOffset' type='float' value='0.0'/>"
++L"  <Property name='BlueDisable' type='bool' value='false'/>"
++L"  <Property name='AlphaAmplitude' type='float' value='1.0'/>"
++L"  <Property name='AlphaExponent' type='float' value='1.0'/>"
++L"  <Property name='AlphaOffset' type='float' value='0.0'/>"
++L"  <Property name='AlphaDisable' type='bool' value='false'/>"
++L"  <Property name='ClampOutput' type='bool' value='false'/>"
++L"</Effect>";
++
++static const WCHAR linear_transfer_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Linear Transfer'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Linear Transfer'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='RedYIntercept' type='float' value='0.0'/>"
++L"  <Property name='RedSlope' type='float' value='1.0'/>"
++L"  <Property name='RedDisable' type='bool' value='false'/>"
++L"  <Property name='GreenYIntercept' type='float' value='0.0'/>"
++L"  <Property name='GreenSlope' type='float' value='1.0'/>"
++L"  <Property name='GreenDisable' type='bool' value='false'/>"
++L"  <Property name='BlueYIntercept' type='float' value='0.0'/>"
++L"  <Property name='BlueSlope' type='float' value='1.0'/>"
++L"  <Property name='BlueDisable' type='bool' value='false'/>"
++L"  <Property name='AlphaYIntercept' type='float' value='0.0'/>"
++L"  <Property name='AlphaSlope' type='float' value='1.0'/>"
++L"  <Property name='AlphaDisable' type='bool' value='false'/>"
++L"  <Property name='ClampOutput' type='bool' value='false'/>"
++L"</Effect>";
++
++static const WCHAR luminance_to_alpha_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Luminance To Alpha'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Luminance To Alpha'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"</Effect>";
++
++static const WCHAR morphology_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Morphology'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Morphology'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Mode' type='enum' value='0'/>"
++L"  <Property name='Width' type='uint32' value='1'/>"
++L"  <Property name='Height' type='uint32' value='1'/>"
++L"</Effect>";
++
++static const WCHAR opacity_metadata_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Opacity Metadata'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Opacity Metadata'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='InputOpaqueRect' type='vector4' value='(-3.0e38,-3.0e38,3.0e38,3.0e38)'/>"
++L"</Effect>";
++
++static const WCHAR point_diffuse_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Point-Diffuse Lighting'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Point-Diffuse Lighting'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='LightPosition' type='vector3' value='(0.0,0.0,0.0)'/>"
++L"  <Property name='DiffuseConstant' type='float' value='1.0'/>"
++L"  <Property name='SurfaceScale' type='float' value='1.0'/>"
++L"  <Property name='Color' type='vector3' value='(1.0,1.0,1.0)'/>"
++L"  <Property name='KernelUnitLength' type='vector2' value='(1.0,1.0)'/>"
++L"  <Property name='ScaleMode' type='enum' value='1'/>"
++L"</Effect>";
++
++static const WCHAR spot_diffuse_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Spot-Diffuse Lighting'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Spot-Diffuse Lighting'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='LightPosition' type='vector3' value='(0.0,0.0,0.0)'/>"
++L"  <Property name='PointsAt' type='vector3' value='(0.0,0.0,0.0)'/>"
++L"  <Property name='Focus' type='float' value='1.0'/>"
++L"  <Property name='LimitingConeAngle' type='float' value='90.0'/>"
++L"  <Property name='DiffuseConstant' type='float' value='1.0'/>"
++L"  <Property name='SurfaceScale' type='float' value='1.0'/>"
++L"  <Property name='Color' type='vector3' value='(1.0,1.0,1.0)'/>"
++L"  <Property name='KernelUnitLength' type='vector2' value='(1.0,1.0)'/>"
++L"  <Property name='ScaleMode' type='enum' value='1'/>"
++L"</Effect>";
++
++static const WCHAR spot_specular_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Spot-Specular Lighting'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Spot-Specular Lighting'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='LightPosition' type='vector3' value='(0.0,0.0,0.0)'/>"
++L"  <Property name='PointsAt' type='vector3' value='(0.0,0.0,0.0)'/>"
++L"  <Property name='Focus' type='float' value='1.0'/>"
++L"  <Property name='LimitingConeAngle' type='float' value='90.0'/>"
++L"  <Property name='SpecularExponent' type='float' value='1.0'/>"
++L"  <Property name='SpecularConstant' type='float' value='1.0'/>"
++L"  <Property name='SurfaceScale' type='float' value='1.0'/>"
++L"  <Property name='Color' type='vector3' value='(1.0,1.0,1.0)'/>"
++L"  <Property name='KernelUnitLength' type='vector2' value='(1.0,1.0)'/>"
++L"  <Property name='ScaleMode' type='enum' value='1'/>"
++L"</Effect>";
++
++static const WCHAR table_transfer_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Table Transfer'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Table Transfer'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='RedTable' type='blob'/>"
++L"  <Property name='RedDisable' type='bool' value='false'/>"
++L"  <Property name='GreenTable' type='blob'/>"
++L"  <Property name='GreenDisable' type='bool' value='false'/>"
++L"  <Property name='BlueTable' type='blob'/>"
++L"  <Property name='BlueDisable' type='bool' value='false'/>"
++L"  <Property name='AlphaTable' type='blob'/>"
++L"  <Property name='AlphaDisable' type='bool' value='false'/>"
++L"  <Property name='ClampOutput' type='bool' value='false'/>"
++L"</Effect>";
++
++static const WCHAR tile_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Tile'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Tile'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"  <Property name='Rect' type='vector4' value='(0.0,0.0,100.0,100.0)'/>"
++L"</Effect>";
++
++static const WCHAR turbulence_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='Turbulence'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='Turbulence'/>"
++L"  <Inputs minimum='0' maximum='0'/>"
++L"  <Property name='Offset' type='vector2' value='(0.0,0.0)'/>"
++L"  <Property name='Size' type='vector2' value='(0.0,0.0)'/>"
++L"  <Property name='BaseFrequency' type='vector2' value='(0.01,0.01)'/>"
++L"  <Property name='NumOctaves' type='uint32' value='1'/>"
++L"  <Property name='Seed' type='int32' value='0'/>"
++L"  <Property name='Noise' type='enum' value='0'/>"
++L"  <Property name='Stitchable' type='bool' value='false'/>"
++L"</Effect>";
++
++static const WCHAR unpremultiply_description[] =
++L"<?xml version='1.0'?>"
++L"<Effect>"
++L"  <Property name='DisplayName' type='string' value='UnPremultiply'/>"
++L"  <Property name='Author' type='string' value='The Wine Project'/>"
++L"  <Property name='Category' type='string' value='Stub'/>"
++L"  <Property name='Description' type='string' value='UnPremultiply'/>"
++L"  <Inputs><Input name='Source'/></Inputs>"
++L"</Effect>";
++
++
+ void d2d_effects_init_builtins(struct d2d_factory *factory)
+ {
+     static const struct builtin_description
+@@ -2000,6 +2411,28 @@
+         { &CLSID_D2D1Premultiply, X(premultiply) },
+         { &CLSID_D2D13DTransform, X2(_3d_transform) },
+         { &CLSID_D2D1ColorManagement, X2(color_management) },
++#define X3(name) name##_description, plain_factory
++        { &CLSID_D2D1BitmapSource, X3(bitmap_source) },
++        { &CLSID_D2D1Border, X3(border) },
++        { &CLSID_D2D1ConvolveMatrix, X3(convolve_matrix) },
++        { &CLSID_D2D1DiscreteTransfer, X3(discrete_transfer) },
++        { &CLSID_D2D1DisplacementMap, X3(displacement_map) },
++        { &CLSID_D2D1DistantDiffuse, X3(distant_diffuse) },
++        { &CLSID_D2D1DistantSpecular, X3(distant_specular) },
++        { &CLSID_D2D1DpiCompensation, X3(dpi_compensation) },
++        { &CLSID_D2D1GammaTransfer, X3(gamma_transfer) },
++        { &CLSID_D2D1LinearTransfer, X3(linear_transfer) },
++        { &CLSID_D2D1LuminanceToAlpha, X3(luminance_to_alpha) },
++        { &CLSID_D2D1Morphology, X3(morphology) },
++        { &CLSID_D2D1OpacityMetadata, X3(opacity_metadata) },
++        { &CLSID_D2D1PointDiffuse, X3(point_diffuse) },
++        { &CLSID_D2D1SpotDiffuse, X3(spot_diffuse) },
++        { &CLSID_D2D1SpotSpecular, X3(spot_specular) },
++        { &CLSID_D2D1TableTransfer, X3(table_transfer) },
++        { &CLSID_D2D1Tile, X3(tile) },
++        { &CLSID_D2D1Turbulence, X3(turbulence) },
++        { &CLSID_D2D1UnPremultiply, X3(unpremultiply) },
++#undef X3
+ #undef X2
+ #undef X
+     };
+@@ -2307,6 +2740,14 @@
+     return S_OK;
+ }
+ 
++static bool property_type_matches(const struct d2d_effect_property *prop, D2D1_PROPERTY_TYPE type)
++{
++    if (type == D2D1_PROPERTY_TYPE_UNKNOWN || type == prop->type) return true;
++    /* Colour contexts are asked for in both ways. */
++    return (type == D2D1_PROPERTY_TYPE_IUNKNOWN || type == D2D1_PROPERTY_TYPE_COLOR_CONTEXT)
++            && (prop->type == D2D1_PROPERTY_TYPE_IUNKNOWN || prop->type == D2D1_PROPERTY_TYPE_COLOR_CONTEXT);
++}
++
+ static HRESULT d2d_effect_property_get_value(const struct d2d_effect_properties *properties,
+         const struct d2d_effect_property *prop, D2D1_PROPERTY_TYPE type, BYTE *value, UINT32 size)
+ {
+@@ -2316,7 +2757,7 @@
+ 
+     memset(value, 0, size);
+ 
+-    if (type != D2D1_PROPERTY_TYPE_UNKNOWN && prop->type != type) return E_INVALIDARG;
++    if (!property_type_matches(prop, type)) return E_INVALIDARG;
+     /* Do not check sizes for variable-length properties. */
+     if (prop->type != D2D1_PROPERTY_TYPE_STRING
+             && prop->type != D2D1_PROPERTY_TYPE_BLOB
+@@ -2331,6 +2772,13 @@
+     switch (prop->type)
+     {
+         case D2D1_PROPERTY_TYPE_BLOB:
++            if (size < prop->size) return D2DERR_INSUFFICIENT_BUFFER;
++            if (prop->size) memcpy(value, prop->data.ptr, prop->size);
++            break;
++        case D2D1_PROPERTY_TYPE_IUNKNOWN:
++        case D2D1_PROPERTY_TYPE_COLOR_CONTEXT:
++            memcpy(value, properties->data.ptr + prop->data.offset, size);
++            if (effect && *(IUnknown **)value) IUnknown_AddRef(*(IUnknown **)value);
+             break;
+         case D2D1_PROPERTY_TYPE_STRING:
+             return d2d_effect_return_string(prop->data.ptr, (WCHAR *)value, size / sizeof(WCHAR));
+@@ -2354,20 +2802,50 @@
+ {
+     struct d2d_effect *effect = properties->effect;
+     if (prop->readonly || !effect) return E_INVALIDARG;
+-    if (type != D2D1_PROPERTY_TYPE_UNKNOWN && prop->type != type) return E_INVALIDARG;
++    if (!property_type_matches(prop, type)) return E_INVALIDARG;
+     if (prop->get_function && !prop->set_function) return E_INVALIDARG;
+-    if (prop->index < 0x80000000 && !prop->set_function) return E_INVALIDARG;
++    if (prop->index < 0x80000000 && !prop->set_function && !effect->builtin) return E_INVALIDARG;
+ 
+     if (prop->set_function)
+         return prop->set_function((IUnknown *)effect->impl, value, size);
+ 
++    if (prop->type == D2D1_PROPERTY_TYPE_BLOB)
++    {
++        void *data = NULL;
++
++        if (size && !(data = malloc(size))) return E_OUTOFMEMORY;
++        if (size) memcpy(data, value, size);
++        free(prop->data.ptr);
++        prop->data.ptr = data;
++        prop->size = size;
++        return S_OK;
++    }
++
+     if (prop->size != size) return E_INVALIDARG;
+ 
+     switch (prop->type)
+     {
++        case D2D1_PROPERTY_TYPE_IUNKNOWN:
++        case D2D1_PROPERTY_TYPE_COLOR_CONTEXT:
++        {
++            IUnknown **object = (IUnknown **)(properties->data.ptr + prop->data.offset), *prev = *object;
++
++            if ((*object = *(IUnknown * const *)value)) IUnknown_AddRef(*object);
++            if (prev) IUnknown_Release(prev);
++            break;
++        }
+         case D2D1_PROPERTY_TYPE_BOOL:
+         case D2D1_PROPERTY_TYPE_UINT32:
++        case D2D1_PROPERTY_TYPE_INT32:
+         case D2D1_PROPERTY_TYPE_ENUM:
++        case D2D1_PROPERTY_TYPE_FLOAT:
++        case D2D1_PROPERTY_TYPE_VECTOR2:
++        case D2D1_PROPERTY_TYPE_VECTOR3:
++        case D2D1_PROPERTY_TYPE_VECTOR4:
++        case D2D1_PROPERTY_TYPE_MATRIX_3X2:
++        case D2D1_PROPERTY_TYPE_MATRIX_4X3:
++        case D2D1_PROPERTY_TYPE_MATRIX_4X4:
++        case D2D1_PROPERTY_TYPE_MATRIX_5X4:
+             memcpy(properties->data.ptr + prop->data.offset, value, size);
+             break;
+         default:
+@@ -2386,8 +2864,12 @@
+     {
+         p = &props->properties[i];
+         free(p->name);
+-        if (p->type == D2D1_PROPERTY_TYPE_STRING)
++        if (p->type == D2D1_PROPERTY_TYPE_STRING || p->type == D2D1_PROPERTY_TYPE_BLOB)
+             free(p->data.ptr);
++        else if (props->effect && props->data.ptr
++                && (p->type == D2D1_PROPERTY_TYPE_IUNKNOWN || p->type == D2D1_PROPERTY_TYPE_COLOR_CONTEXT)
++                && *(IUnknown **)(props->data.ptr + p->data.offset))
++            IUnknown_Release(*(IUnknown **)(props->data.ptr + p->data.offset));
+         if (p->subproperties)
+         {
+             d2d_effect_properties_cleanup(p->subproperties);
+@@ -2470,17 +2952,35 @@
+ static HRESULT STDMETHODCALLTYPE d2d_effect_context_GetMaximumSupportedFeatureLevel(ID2D1EffectContext *iface,
+         const D3D_FEATURE_LEVEL *levels, UINT32 level_count, D3D_FEATURE_LEVEL *max_level)
+ {
+-    FIXME("iface %p, levels %p, level_count %u, max_level %p stub!\n", iface, levels, level_count, max_level);
+-
+-    return E_NOTIMPL;
++    struct d2d_effect_context *effect_context = impl_from_ID2D1EffectContext(iface);
++    D3D_FEATURE_LEVEL level = ID3D11Device1_GetFeatureLevel(effect_context->device_context->d3d_device);
++    D3D_FEATURE_LEVEL best = 0;
++    UINT32 i;
++
++    TRACE("iface %p, levels %p, level_count %u, max_level %p.\n", iface, levels, level_count, max_level);
++
++    for (i = 0; i < level_count; ++i)
++        if (levels[i] <= level) best = max(best, levels[i]);
++    if (!best) return D2DERR_INSUFFICIENT_DEVICE_CAPABILITIES;
++    *max_level = best;
++    return S_OK;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_effect_context_CreateTransformNodeFromEffect(ID2D1EffectContext *iface,
+         ID2D1Effect *effect, ID2D1TransformNode **node)
+ {
+-    FIXME("iface %p, effect %p, node %p stub!\n", iface, effect, node);
++    struct d2d_effect_node *object;
+ 
+-    return E_NOTIMPL;
++    TRACE("iface %p, effect %p, node %p.\n", iface, effect, node);
++
++    if (!(object = calloc(1, sizeof(*object))))
++        return E_OUTOFMEMORY;
++    object->ID2D1TransformNode_iface.lpVtbl = &d2d_effect_node_vtbl;
++    object->refcount = 1;
++    ID2D1Effect_AddRef(object->effect = effect);
++
++    *node = &object->ID2D1TransformNode_iface;
++    return S_OK;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_effect_context_CreateBlendTransform(ID2D1EffectContext *iface,
+@@ -2610,18 +3110,39 @@
+         const GUID *id,  const D2D1_RESOURCE_TEXTURE_PROPERTIES *texture_properties,
+         const BYTE *data, const UINT32 *strides, UINT32 data_size, ID2D1ResourceTexture **texture)
+ {
+-    FIXME("iface %p, id %s, texture_properties %p, data %p, strides %p, data_size %u, texture %p stub!\n",
++    struct d2d_effect_context *effect_context = impl_from_ID2D1EffectContext(iface);
++    struct d2d_device *device = effect_context->device_context->device;
++    HRESULT hr;
++
++    TRACE("iface %p, id %s, texture_properties %p, data %p, strides %p, data_size %u, texture %p.\n",
+             iface, debugstr_guid(id), texture_properties, data, strides, data_size, texture);
+ 
+-    return E_NOTIMPL;
++    if (id && d2d_device_get_indexed_object(&device->textures, id, (IUnknown **)texture))
++        return S_OK;
++
++    if (FAILED(hr = d2d_resource_texture_create(effect_context->device_context->d3d_device,
++            texture_properties, data, strides, data_size, texture)))
++        return hr;
++
++    if (id && FAILED(hr = d2d_device_add_indexed_object(&device->textures, id, (IUnknown *)*texture)))
++    {
++        ID2D1ResourceTexture_Release(*texture);
++        *texture = NULL;
++    }
++    return hr;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_effect_context_FindResourceTexture(ID2D1EffectContext *iface,
+         const GUID *id, ID2D1ResourceTexture **texture)
+ {
+-    FIXME("iface %p, id %s, texture %p stub!\n", iface, debugstr_guid(id), texture);
++    struct d2d_effect_context *effect_context = impl_from_ID2D1EffectContext(iface);
++    struct d2d_device *device = effect_context->device_context->device;
+ 
+-    return E_NOTIMPL;
++    TRACE("iface %p, id %s, texture %p.\n", iface, debugstr_guid(id), texture);
++
++    if (!d2d_device_get_indexed_object(&device->textures, id, (IUnknown **)texture))
++        return HRESULT_FROM_WIN32(ERROR_NOT_FOUND);
++    return S_OK;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_effect_context_CreateVertexBuffer(ID2D1EffectContext *iface,
+@@ -2771,11 +3292,6 @@
+     ID2D1DeviceContext6_AddRef(&device_context->ID2D1DeviceContext6_iface);
+ }
+ 
+-static inline struct d2d_effect *impl_from_ID2D1Effect(ID2D1Effect *iface)
+-{
+-    return CONTAINING_RECORD(iface, struct d2d_effect, ID2D1Effect_iface);
+-}
+-
+ static void d2d_effect_cleanup(struct d2d_effect *effect)
+ {
+     unsigned int i;
+@@ -2792,6 +3308,10 @@
+     d2d_effect_properties_cleanup(&effect->properties);
+     if (effect->impl)
+         ID2D1EffectImpl_Release(effect->impl);
++    if (effect->wic_bitmap)
++        ID2D1Bitmap1_Release(&effect->wic_bitmap->ID2D1Bitmap1_iface);
++    if (effect->wic_source)
++        IUnknown_Release(effect->wic_source);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_effect_QueryInterface(ID2D1Effect *iface, REFIID iid, void **out)
+@@ -3010,6 +3530,7 @@
+         memset(&effect->inputs[effect->input_count], 0, sizeof(*effect->inputs) * (count - effect->input_count));
+     }
+     effect->input_count = count;
++    effect->prepared = false;
+ 
+     if (initialized)
+     {
+@@ -3146,6 +3667,12 @@
+     d2d_effect_image_GetFactory,
+ };
+ 
++struct d2d_effect *unsafe_effect_from_ID2D1Image(ID2D1Image *iface)
++{
++    if (!iface || iface->lpVtbl != &d2d_effect_image_vtbl) return NULL;
++    return impl_from_ID2D1Image(iface);
++}
++
+ static inline struct d2d_effect_properties *impl_from_ID2D1Properties(ID2D1Properties *iface)
+ {
+     return CONTAINING_RECORD(iface, struct d2d_effect_properties, ID2D1Properties_iface);
+@@ -3375,6 +3902,49 @@
+     return CONTAINING_RECORD(iface, struct d2d_render_info, ID2D1DrawInfo_iface);
+ }
+ 
++static struct d2d_render_info *impl_from_ID2D1ComputeInfo(ID2D1ComputeInfo *iface)
++{
++    return CONTAINING_RECORD(iface, struct d2d_render_info, ID2D1ComputeInfo_iface);
++}
++
++static HRESULT d2d_render_info_set_input_description(struct d2d_render_info *info, UINT32 index,
++        const D2D1_INPUT_DESCRIPTION *description)
++{
++    if (index >= ARRAY_SIZE(info->inputs)) return E_INVALIDARG;
++    info->inputs[index] = *description;
++    return S_OK;
++}
++
++static HRESULT d2d_render_info_set_output_buffer(struct d2d_render_info *info, D2D1_BUFFER_PRECISION precision)
++{
++    if (precision > D2D1_BUFFER_PRECISION_32BPC_FLOAT) return E_INVALIDARG;
++    info->precision = precision;
++    return S_OK;
++}
++
++static HRESULT d2d_render_info_set_constants(struct d2d_render_info *info, const BYTE *buffer, UINT32 size)
++{
++    BYTE *data = NULL;
++
++    if (size && !(data = malloc(size))) return E_OUTOFMEMORY;
++    if (size) memcpy(data, buffer, size);
++    free(info->ps_cb);
++    info->ps_cb = data;
++    info->ps_cb_size = size;
++    return S_OK;
++}
++
++static HRESULT d2d_render_info_set_texture(struct d2d_render_info *info, UINT32 index, ID2D1ResourceTexture *texture)
++{
++    struct d2d_resource_texture *object = unsafe_impl_from_ID2D1ResourceTexture(texture);
++
++    if (index >= ARRAY_SIZE(info->textures) || (texture && !object)) return E_INVALIDARG;
++    if (object) ID2D1ResourceTexture_AddRef(&object->ID2D1ResourceTexture_iface);
++    if (info->textures[index]) ID2D1ResourceTexture_Release(&info->textures[index]->ID2D1ResourceTexture_iface);
++    info->textures[index] = object;
++    return S_OK;
++}
++
+ static HRESULT STDMETHODCALLTYPE d2d_draw_info_QueryInterface(ID2D1DrawInfo *iface, REFIID iid,
+         void **obj)
+ {
+@@ -3410,11 +3980,17 @@
+ {
+     struct d2d_render_info *render_info = impl_from_ID2D1DrawInfo(iface);
+     ULONG refcount = InterlockedDecrement(&render_info->refcount);
++    unsigned int i;
+ 
+     TRACE("iface %p refcount %lu.\n", iface, refcount);
+ 
+     if (!refcount)
++    {
++        for (i = 0; i < ARRAY_SIZE(render_info->textures); ++i)
++            d2d_render_info_set_texture(render_info, i, NULL);
++        free(render_info->ps_cb);
+         free(render_info);
++    }
+ 
+     return refcount;
+ }
+@@ -3422,44 +3998,44 @@
+ static HRESULT STDMETHODCALLTYPE d2d_draw_info_SetInputDescription(ID2D1DrawInfo *iface,
+         UINT32 index, D2D1_INPUT_DESCRIPTION description)
+ {
+-    FIXME("iface %p, index %u stub.\n", iface, index);
++    TRACE("iface %p, index %u, filter %#x.\n", iface, index, description.filter);
+ 
+-    return E_NOTIMPL;
++    return d2d_render_info_set_input_description(impl_from_ID2D1DrawInfo(iface), index, &description);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_draw_info_SetOutputBuffer(ID2D1DrawInfo *iface,
+         D2D1_BUFFER_PRECISION precision, D2D1_CHANNEL_DEPTH depth)
+ {
+-    FIXME("iface %p, precision %u, depth %u stub.\n", iface, precision, depth);
++    TRACE("iface %p, precision %u, depth %u.\n", iface, precision, depth);
+ 
+-    return E_NOTIMPL;
++    return d2d_render_info_set_output_buffer(impl_from_ID2D1DrawInfo(iface), precision);
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_draw_info_SetCached(ID2D1DrawInfo *iface, BOOL is_cached)
+ {
+-    FIXME("iface %p, is_cached %d stub.\n", iface, is_cached);
++    TRACE("iface %p, is_cached %d.\n", iface, is_cached);
+ }
+ 
+ static void STDMETHODCALLTYPE d2d_draw_info_SetInstructionCountHint(ID2D1DrawInfo *iface,
+         UINT32 count)
+ {
+-    FIXME("iface %p, count %u stub.\n", iface, count);
++    TRACE("iface %p, count %u.\n", iface, count);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_draw_info_SetPixelShaderConstantBuffer(ID2D1DrawInfo *iface,
+         const BYTE *buffer, UINT32 size)
+ {
+-    FIXME("iface %p, buffer %p, size %u stub.\n", iface, buffer, size);
++    TRACE("iface %p, buffer %p, size %u.\n", iface, buffer, size);
+ 
+-    return E_NOTIMPL;
++    return d2d_render_info_set_constants(impl_from_ID2D1DrawInfo(iface), buffer, size);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_draw_info_SetResourceTexture(ID2D1DrawInfo *iface,
+         UINT32 index, ID2D1ResourceTexture *texture)
+ {
+-    FIXME("iface %p, index %u, texture %p stub.\n", iface, index, texture);
++    TRACE("iface %p, index %u, texture %p.\n", iface, index, texture);
+ 
+-    return E_NOTIMPL;
++    return d2d_render_info_set_texture(impl_from_ID2D1DrawInfo(iface), index, texture);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_draw_info_SetVertexShaderConstantBuffer(ID2D1DrawInfo *iface,
+@@ -3478,7 +4054,7 @@
+     TRACE("iface %p, id %s, options %u.\n", iface, debugstr_guid(id), options);
+ 
+     render_info->mask |= D2D_RENDER_INFO_PIXEL_SHADER;
+-    render_info->pixel_shader = *id;
++    render_info->shader = *id;
+     return S_OK;
+ }
+ 
+@@ -3487,6 +4063,9 @@
+         const D2D1_BLEND_DESCRIPTION *description, const D2D1_VERTEX_RANGE *range,
+         const GUID *shader)
+ {
++    /* The default: one rectangle. */
++    if (!buffer && !shader && !description && !range) return S_OK;
++
+     FIXME("iface %p, buffer %p, options %#x, description %p, range %p, shader %s stub.\n",
+             iface, buffer, options, description, range, debugstr_guid(shader));
+ 
+@@ -3509,15 +4088,106 @@
+     d2d_draw_info_SetVertexProcessing,
+ };
+ 
++static HRESULT STDMETHODCALLTYPE d2d_compute_info_QueryInterface(ID2D1ComputeInfo *iface, REFIID iid, void **obj)
++{
++    TRACE("iface %p, iid %s, obj %p.\n", iface, debugstr_guid(iid), obj);
++
++    if (IsEqualGUID(iid, &IID_ID2D1ComputeInfo)
++            || IsEqualGUID(iid, &IID_ID2D1RenderInfo)
++            || IsEqualGUID(iid, &IID_IUnknown))
++    {
++        *obj = iface;
++        ID2D1ComputeInfo_AddRef(iface);
++        return S_OK;
++    }
++
++    WARN("Unsupported interface %s.\n", debugstr_guid(iid));
++    *obj = NULL;
++    return E_NOINTERFACE;
++}
++
++static ULONG STDMETHODCALLTYPE d2d_compute_info_AddRef(ID2D1ComputeInfo *iface)
++{
++    return d2d_draw_info_AddRef(&impl_from_ID2D1ComputeInfo(iface)->ID2D1DrawInfo_iface);
++}
++
++static ULONG STDMETHODCALLTYPE d2d_compute_info_Release(ID2D1ComputeInfo *iface)
++{
++    return d2d_draw_info_Release(&impl_from_ID2D1ComputeInfo(iface)->ID2D1DrawInfo_iface);
++}
++
++static HRESULT STDMETHODCALLTYPE d2d_compute_info_SetInputDescription(ID2D1ComputeInfo *iface,
++        UINT32 index, D2D1_INPUT_DESCRIPTION description)
++{
++    TRACE("iface %p, index %u, filter %#x.\n", iface, index, description.filter);
++    return d2d_render_info_set_input_description(impl_from_ID2D1ComputeInfo(iface), index, &description);
++}
++
++static HRESULT STDMETHODCALLTYPE d2d_compute_info_SetOutputBuffer(ID2D1ComputeInfo *iface,
++        D2D1_BUFFER_PRECISION precision, D2D1_CHANNEL_DEPTH depth)
++{
++    TRACE("iface %p, precision %u, depth %u.\n", iface, precision, depth);
++    return d2d_render_info_set_output_buffer(impl_from_ID2D1ComputeInfo(iface), precision);
++}
++
++static void STDMETHODCALLTYPE d2d_compute_info_SetCached(ID2D1ComputeInfo *iface, BOOL is_cached)
++{
++    TRACE("iface %p, is_cached %d.\n", iface, is_cached);
++}
++
++static void STDMETHODCALLTYPE d2d_compute_info_SetInstructionCountHint(ID2D1ComputeInfo *iface, UINT32 count)
++{
++    TRACE("iface %p, count %u.\n", iface, count);
++}
++
++static HRESULT STDMETHODCALLTYPE d2d_compute_info_SetComputeShaderconstantBuffer(ID2D1ComputeInfo *iface,
++        const BYTE *buffer, UINT32 size)
++{
++    TRACE("iface %p, buffer %p, size %u.\n", iface, buffer, size);
++    return d2d_render_info_set_constants(impl_from_ID2D1ComputeInfo(iface), buffer, size);
++}
++
++static HRESULT STDMETHODCALLTYPE d2d_compute_info_SetComputeShader(ID2D1ComputeInfo *iface, REFGUID id)
++{
++    TRACE("iface %p, id %s.\n", iface, debugstr_guid(id));
++    impl_from_ID2D1ComputeInfo(iface)->shader = *id;
++    return S_OK;
++}
++
++static HRESULT STDMETHODCALLTYPE d2d_compute_info_SetResourceTexture(ID2D1ComputeInfo *iface,
++        UINT32 index, ID2D1ResourceTexture *texture)
++{
++    TRACE("iface %p, index %u, texture %p.\n", iface, index, texture);
++    return d2d_render_info_set_texture(impl_from_ID2D1ComputeInfo(iface), index, texture);
++}
++
++static const ID2D1ComputeInfoVtbl d2d_compute_info_vtbl =
++{
++    d2d_compute_info_QueryInterface,
++    d2d_compute_info_AddRef,
++    d2d_compute_info_Release,
++    d2d_compute_info_SetInputDescription,
++    d2d_compute_info_SetOutputBuffer,
++    d2d_compute_info_SetCached,
++    d2d_compute_info_SetInstructionCountHint,
++    d2d_compute_info_SetComputeShaderconstantBuffer,
++    d2d_compute_info_SetComputeShader,
++    d2d_compute_info_SetResourceTexture,
++};
++
+ static HRESULT d2d_effect_render_info_create(struct d2d_render_info **obj)
+ {
+     struct d2d_render_info *object;
++    unsigned int i;
+ 
+     if (!(object = calloc(1, sizeof(*object))))
+         return E_OUTOFMEMORY;
+ 
+     object->ID2D1DrawInfo_iface.lpVtbl = &d2d_draw_info_vtbl;
++    object->ID2D1ComputeInfo_iface.lpVtbl = &d2d_compute_info_vtbl;
+     object->refcount = 1;
++    for (i = 0; i < ARRAY_SIZE(object->inputs); ++i)
++        object->inputs[i].filter = D2D1_FILTER_MIN_MAG_MIP_LINEAR;
+ 
+     *obj = object;
+ 
+@@ -3554,6 +4224,7 @@
+     object->ID2D1Image_iface.lpVtbl = &d2d_effect_image_vtbl;
+     object->refcount = 1;
+     object->effect_context = effect_context;
++    object->builtin = reg->builtin;
+ 
+     /* Create properties */
+     d2d_effect_duplicate_properties(object, &object->properties, reg->properties);
