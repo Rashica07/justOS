@@ -1421,6 +1421,39 @@ usb <name> | usb off
 Menu Start
 Start menu
 
+troppi file
+too many files
+
+troppi processi
+too many transfers
+
+{} ({} file)
+{} ({} files)
+
+{} file
+{} files
+
+nessuna risposta
+no answer
+
+file cambiato
+file changed
+
+niente da inviare
+nothing to send
+
+non ricevuto
+not received
+
+risposta strana
+unexpected answer
+
+spazio esaurito
+out of space
+
+Scaricati pieno
+Downloads is full
+
 
 # About
 

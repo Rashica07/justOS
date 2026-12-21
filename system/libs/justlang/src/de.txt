@@ -1424,6 +1424,39 @@ usb <Name> | usb off
 Menu Start
 Startmenü
 
+troppi file
+zu viele Dateien
+
+troppi processi
+zu viele Übertragungen
+
+{} ({} file)
+{} ({} Dateien)
+
+{} file
+{} Dateien
+
+nessuna risposta
+keine Antwort
+
+file cambiato
+Datei geändert
+
+niente da inviare
+nichts zu senden
+
+non ricevuto
+nicht empfangen
+
+risposta strana
+unerwartete Antwort
+
+spazio esaurito
+kein Speicherplatz
+
+Scaricati pieno
+Downloads ist voll
+
 
 # About
 

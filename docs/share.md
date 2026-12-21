@@ -17,6 +17,15 @@ testo negli appunti.
 - Quando arriva qualcosa: una finestra con chi manda, i file, il codice e
   **Accetta** / **Rifiuta**. Il codice è lo stesso sull'altro dispositivo
   se nessuno sta in mezzo.
+- **Cartelle**: si condividono come i file; arrivano in Scaricati con la
+  stessa struttura (al più 1000 file, 16 livelli). Se c'è già una cartella
+  con quel nome, la nuova diventa "Nome (2)".
+- Un trasferimento in corso (in uscita o in arrivo) si ferma con la **x**
+  accanto alla sua riga.
+- Se la connessione cade a metà, il pezzo arrivato resta in
+  `/system/share-parts`: quando lo stesso dispositivo rimanda lo stesso
+  file (stesso nome e dimensione), si riparte da lì. Un trasferimento
+  annullato invece non lascia niente.
 - Nel terminale: `share` (stato e vicini), `share send <dispositivo|ip> <file>`,
   `share text <dispositivo|ip> <testo>`, `share accept`, `share decline`,
   `share on|off`.
@@ -58,12 +67,18 @@ secondi sparisce.
    il tag in coda): chiave `c2s` da chi si connette, `s2c` dall'altro;
    nonce = 4 byte a zero ‖ contatore a 64 bit big-endian, da 0, uno per
    direzione.
-4. `O` (OFFER): `{"files":[{"name":..,"size":..}], "text":"..."}` (`text`
-   facoltativo, al più 64 KiB).
-5. `A` (ACCEPT) o `R` (REJECT), entro due minuti.
+4. `O` (OFFER): `{"files":[{"name":..,"size":..}], "text":"...", "resume":true}`
+   (`text` facoltativo, al più 64 KiB). Un nome con `/` è un file dentro una
+   cartella (`Vacanze/mare/1.jpg`); `..` e nomi assoluti sono scartati.
+   `resume` dice che chi manda sa ripartire da metà.
+5. `A` (ACCEPT) o `R` (REJECT), entro due minuti. Se l'offerta aveva
+   `resume`, ACCEPT porta `{"from":[n, ...]}`: per ogni file, da quale byte
+   mandarlo (0 = tutto). Chi riceve ritrova i pezzi dall'id di chi manda,
+   dal nome e dalla dimensione.
 6. `F` (DATA): i byte dei file, uno dopo l'altro nell'ordine dell'offerta,
-   a pezzi di al più 64 KiB; le dimensioni dicono dove finisce ognuno.
+   ognuno dal suo `from`, a pezzi di al più 64 KiB; le dimensioni dicono
+   dove finisce ognuno.
 7. `E` (END), a cui risponde `D` (DONE, `{"ok":true}`).
 
-`C` (CANCEL), in qualsiasi momento, interrompe: chi riceve cancella i file
-a metà.
+`C` (CANCEL), in qualsiasi momento e da tutte e due le parti, interrompe:
+chi riceve cancella i file a metà (anche quelli che si potevano riprendere).

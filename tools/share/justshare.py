@@ -142,7 +142,20 @@ def send(who, paths=(), text=None):
     link = Link(sock)
     peer, code = link.handshake(True)
     print(f"{peer.get('name')}: code {code:06d}, waiting for an answer...")
-    files = [{"name": os.path.basename(p), "size": os.path.getsize(p)} for p in paths]
+    # a folder goes as its files, named "Folder/sub/file"
+    items = []
+    for p in paths:
+        p = p.rstrip("/") or p
+        if os.path.isdir(p):
+            base = os.path.dirname(os.path.abspath(p))
+            for root, _, names in os.walk(p):
+                for n in sorted(names):
+                    full = os.path.join(root, n)
+                    items.append((full, os.path.relpath(full, base).replace(os.sep, "/")))
+        else:
+            items.append((p, os.path.basename(p)))
+    paths = [full for full, _ in items]
+    files = [{"name": rel, "size": os.path.getsize(full)} for full, rel in items]
     offer = {"files": files}
     if text is not None:
         offer["text"] = text
@@ -205,15 +218,28 @@ def take(link, folder, ask):
     if ask and input("accept? [y/N] ").strip().lower() not in ("y", "s", "yes", "si"):
         link.send(ord("R"))
         return
-    link.send(ord("A"))
+    # This peer keeps no partial files, so every file starts at 0.
+    link.send(ord("A"), json.dumps({"from": [0] * len(files)}).encode() if offer.get("resume") else b"")
+    tops = {}
     for f in files:
-        name = os.path.basename(f["name"]) or "file"
-        path = os.path.join(folder, name)
-        n = 2
-        while os.path.exists(path):
-            stem, ext = os.path.splitext(name)
-            path = os.path.join(folder, f"{stem} ({n}){ext}")
-            n += 1
+        parts = [c for c in f["name"].replace("\\", "/").split("/") if c not in ("", ".", "..")] or ["file"]
+        if len(parts) > 1:
+            # a folder: the first part gets a free name once, the rest follows
+            if parts[0] not in tops:
+                top, n = parts[0], 2
+                while os.path.exists(os.path.join(folder, top)):
+                    top, n = f"{parts[0]} ({n})", n + 1
+                tops[parts[0]] = top
+            path = os.path.join(folder, tops[parts[0]], *parts[1:])
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+        else:
+            name = parts[0]
+            path = os.path.join(folder, name)
+            n = 2
+            while os.path.exists(path):
+                stem, ext = os.path.splitext(name)
+                path = os.path.join(folder, f"{stem} ({n}){ext}")
+                n += 1
         got = 0
         with open(path, "wb") as out:
             while got < f["size"]:

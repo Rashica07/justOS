@@ -38,6 +38,8 @@ enum Hit {
     Choose,
     Clear,
     Device(String),
+    /// Stops a transfer.
+    Stop(u32),
 }
 
 pub struct Share {
@@ -245,7 +247,9 @@ impl App for Share {
                     break;
                 }
                 let arrow = if t.out { "→" } else { "←" };
-                let generic = t.what == "Testo" || t.what.strip_suffix(" file").is_some_and(|n| n.parse::<u32>().is_ok());
+                let generic = t.what == "Testo"
+                    || t.what.strip_suffix(" file").is_some_and(|n| n.parse::<u32>().is_ok())
+                    || t.what.ends_with(" file)");
                 let what = if generic { String::from(justlang::tr(&t.what)) } else { t.what.clone() };
                 let line = format!("{arrow} {what} · {}", t.peer);
                 justlang::raw(|| text::draw(c, Font::Body, x, y, &text::fit(Font::Body, &line, w - 170), ui::text()));
@@ -253,8 +257,19 @@ impl App for Share {
                 if t.state == State::Asking && t.code > 0 {
                     st = format!("Codice {:03} {:03}", t.code / 1000, t.code % 1000);
                 }
+                // A transfer still going can be stopped, either way (one
+                // coming in and waiting is answered in its popup).
+                let stoppable = t.state == State::Going || (t.state == State::Asking && t.out);
+                let right = if stoppable {
+                    let stop = Rect::new(x + w - 26, y - 3, 26, 26);
+                    ui::icon_button(c, stop, "x", self.hover == Some(stop));
+                    self.hits.push((stop, Hit::Stop(t.id)));
+                    x + w - 34
+                } else {
+                    x + w
+                };
                 let sw = text::width(Font::Small, &st);
-                text::draw(c, Font::Small, x + w - sw, y + 2, &st, ui::text_dim());
+                text::draw(c, Font::Small, right - sw, y + 2, &st, ui::text_dim());
                 if t.state == State::Going {
                     let bar = Rect::new(x, y + 24, w, 6);
                     c.fill_round(bar, 3, ui::line());
@@ -296,6 +311,7 @@ impl App for Share {
             }
             Hit::Clear => share::unstage(),
             Hit::Device(id) => self.send(&id),
+            Hit::Stop(id) => share::cancel(id),
         }
         Action::Redraw
     }

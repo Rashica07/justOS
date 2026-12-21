@@ -162,7 +162,6 @@ static OFFERS: IrqLock<Vec<(Offer, Option<bool>)>> = IrqLock::new(Vec::new());
 static STAGED: IrqLock<Vec<String>> = IrqLock::new(Vec::new());
 static NEXT_ID: AtomicU32 = AtomicU32::new(1);
 static STARTED: AtomicBool = AtomicBool::new(false);
-/// When the window last looked for devices: it asks around while open.
 /// Connections being received now; more wait for one to end (a peer
 /// that opens hundreds cannot fill the system with tasks).
 static RECEIVING: AtomicUsize = AtomicUsize::new(0);
@@ -171,6 +170,14 @@ const MAX_RECEIVING: usize = 4;
 const MAX_ASKING: usize = 3;
 /// Room left in the disk after a transfer.
 const SPARE: u64 = 64 << 20;
+/// Transfers the user stopped (either way); each loop looks here.
+static CANCELLED: IrqLock<Vec<u32>> = IrqLock::new(Vec::new());
+/// Where the files of a transfer cut short wait for the rest
+/// (`<key>.part`, the key from the sender, the name and the size).
+const PARTS: &str = "sys:/system/share-parts";
+/// At most this many files a folder sends.
+const MAX_FILES: usize = 1000;
+/// When the window last looked for devices: it asks around while open.
 static LOOKING: AtomicU64 = AtomicU64::new(0);
 
 /// Whether the devices nearby see this computer (and may send to it).
@@ -224,6 +231,19 @@ pub fn offer() -> Option<Offer> {
     OFFERS.lock().iter().find(|(_, a)| a.is_none()).map(|(o, _)| o.clone())
 }
 
+/// Stops a transfer that is going (or waiting), either way: the other
+/// side is told.
+pub fn cancel(id: u32) {
+    let mut c = CANCELLED.lock();
+    if !c.contains(&id) {
+        c.push(id);
+    }
+}
+
+fn cancelled(id: u32) -> bool {
+    CANCELLED.lock().contains(&id)
+}
+
 pub fn answer(id: u32, yes: bool) {
     if let Some(o) = OFFERS.lock().iter_mut().find(|(o, a)| o.id == id && a.is_none()) {
         o.1 = Some(yes);
@@ -241,23 +261,26 @@ pub fn send_to(ip: Ip, port: u16, name: &str, paths: Vec<String>, text: Option<S
     let mut files = Vec::new();
     for p in &paths {
         let abs = crate::fs::abs(p).map_err(|_| "percorso non valido")?;
+        let fname = p.trim_end_matches('/').rsplit(['/', ':']).next().unwrap_or("file").to_string();
         if crate::fs::is_dir(&abs) {
-            return Err("le cartelle non si possono inviare");
+            // A folder goes with what is in it, each file named by its
+            // place in it ("Foto/Mare/1.jpg").
+            add_folder(&abs, &fname, &mut files, 0);
+            continue;
         }
         let size = crate::fs::stat(&abs).map_err(|_| "file non trovato")?.size;
-        let fname = p.rsplit(['/', ':']).next().unwrap_or("file").to_string();
         files.push((p.clone(), fname, size));
+    }
+    if files.len() > MAX_FILES {
+        return Err("troppi file");
     }
     if files.is_empty() && text.as_deref().is_none_or(str::is_empty) {
         return Err("niente da inviare");
     }
     let id = NEXT_ID.fetch_add(1, Ordering::Relaxed);
     let size = files.iter().map(|f| f.2).sum();
-    let what = match (files.len(), &text) {
-        (0, _) => String::from("Testo"),
-        (1, _) => files[0].1.clone(),
-        (n, _) => format!("{n} file"),
-    };
+    let names: Vec<&str> = files.iter().map(|f| f.1.as_str()).collect();
+    let what = what_of(&names);
     TRANSFERS.lock().push(Transfer { id, peer: name.into(), what, done: 0, size, out: true, code: 0, state: State::Asking, ended: 0 });
     let peer = String::from(name);
     if crate::task::spawn("share-send", move || outgoing(id, ip, port, peer, files, text)).is_none() {
@@ -267,6 +290,34 @@ pub fn send_to(ip: Ip, port: u16, name: &str, paths: Vec<String>, text: Option<S
     Ok(())
 }
 
+/// The files of a folder, deeper ones too, named from `rel` (its name).
+fn add_folder(dir: &crate::fs::Path, rel: &str, out: &mut Vec<(String, String, u64)>, depth: usize) {
+    if depth > 16 || out.len() > MAX_FILES {
+        return;
+    }
+    let Ok(entries) = crate::fs::list_dir(dir) else { return };
+    for (e, st) in entries {
+        let path = dir.join(&e.name);
+        let name = format!("{rel}/{}", e.name);
+        if crate::fs::is_dir(&path) {
+            add_folder(&path, &name, out, depth + 1);
+        } else {
+            out.push((format!("{path}"), name, st.size));
+        }
+    }
+}
+
+/// What goes, in a word: "foto.jpg", "Vacanze (12 file)", "3 file", "Testo".
+fn what_of(names: &[&str]) -> String {
+    let top = |n: &str| String::from(n.split('/').next().unwrap_or(n));
+    match names {
+        [] => String::from("Testo"),
+        [one] if !one.contains('/') => String::from(*one),
+        _ if names.iter().all(|n| n.contains('/') && top(n) == top(names[0])) => format!("{} ({} file)", top(names[0]), names.len()),
+        _ => format!("{} file", names.len()),
+    }
+}
+
 fn update(id: u32, f: impl FnOnce(&mut Transfer)) {
     if let Some(t) = TRANSFERS.lock().iter_mut().find(|t| t.id == id) {
         f(t);
@@ -274,6 +325,7 @@ fn update(id: u32, f: impl FnOnce(&mut Transfer)) {
 }
 
 fn end(id: u32, state: State) {
+    CANCELLED.lock().retain(|c| *c != id);
     let now = crate::time::uptime_ms();
     update(id, |t| {
         t.state = state;
@@ -585,15 +637,15 @@ fn incoming(conn: tcp::Conn) {
 }
 
 fn receive(link: &mut Link) -> Result<(), &'static str> {
-    let (_, name, _, code) = handshake(link, false)?;
+    let (peer_id, name, _, code) = handshake(link, false)?;
     let (ty, p) = link.wait(30_000)?;
     if ty != OFFER {
         return Err("no offer");
     }
     let v = justjson::parse_bytes(&p).ok_or("bad offer")?;
     let mut files = Vec::new();
-    for f in v.get("files").as_array().iter().take(1000) {
-        let fname = clean_name(f.get("name").str());
+    for f in v.get("files").as_array().iter().take(MAX_FILES) {
+        let fname = clean_rel(f.get("name").str());
         let size = f.get("size").as_f64().unwrap_or(0.0).max(0.0) as u64;
         files.push((fname, size));
     }
@@ -605,14 +657,25 @@ fn receive(link: &mut Link) -> Result<(), &'static str> {
         return link.send(REJECT, &[]);
     }
     let size: u64 = files.iter().fold(0u64, |a, f| a.saturating_add(f.1));
-    let what = match files.len() {
-        0 => String::from("Testo"),
-        1 => files[0].0.clone(),
-        n => format!("{n} file"),
-    };
+    let names: Vec<&str> = files.iter().map(|f| f.0.as_str()).collect();
+    let what = what_of(&names);
+    // A sender that can go on from where it stopped: what came last time.
+    let resumable = v.get("resume").as_bool().unwrap_or(false);
+    let parts: Vec<(Option<crate::fs::Path>, u64)> = files
+        .iter()
+        .map(|(n, s)| {
+            if !resumable {
+                return (None, 0);
+            }
+            let Ok(p) = crate::fs::abs(&format!("{PARTS}/{}.part", part_key(&peer_id, n, *s))) else { return (None, 0) };
+            let have = crate::fs::stat(&p).map(|st| st.size.min(*s)).unwrap_or(0);
+            (Some(p), have)
+        })
+        .collect();
+    let have: u64 = parts.iter().map(|p| p.1).sum();
     // What does not fit is refused at once, without asking.
     let free = crate::fs::volume("sys").map_or(u64::MAX, |v| v.space().1);
-    if size.saturating_add(SPARE) > free {
+    if size.saturating_sub(have).saturating_add(SPARE) > free {
         crate::gui::notify("JustShare", &format!("{name} voleva inviarti {what}, ma non c'è abbastanza spazio"), "share");
         return link.send(REJECT, &[]);
     }
@@ -645,27 +708,47 @@ fn receive(link: &mut Link) -> Result<(), &'static str> {
         end(id, State::Declined);
         return link.send(REJECT, &[]);
     }
-    link.send(ACCEPT, &[])?;
-    update(id, |t| t.state = State::Going);
+    if resumable {
+        // Where each file goes on from.
+        let from = parts.iter().map(|p| Value::Num(p.1 as f64)).collect();
+        link.send_json(ACCEPT, Value::object(vec![("from", Value::Arr(from))]))?;
+    } else {
+        link.send(ACCEPT, &[])?;
+    }
+    update(id, |t| {
+        t.state = State::Going;
+        t.done = have;
+    });
 
-    // The files, one after the other.
+    // The files, one after the other: each into its part, then in place.
     let mut saved: Vec<String> = Vec::new();
+    let mut tops: Vec<(String, String)> = Vec::new();
     let result = (|| -> Result<(), &'static str> {
-        let mut got_all = 0u64;
-        for (fname, fsize) in &files {
-            let path = free_path(fname).ok_or("Scaricati pieno")?;
-            let abs = crate::fs::abs(&path).map_err(|_| "percorso non valido")?;
-            crate::fs::write_file(&abs, &[]).map_err(|_| "non si può scrivere in Scaricati")?;
-            saved.push(path);
-            let mut got = 0u64;
+        let mut got_all = have;
+        let dir = crate::fs::abs(PARTS).map_err(|_| "percorso non valido")?;
+        free_path("x").ok_or("Scaricati pieno")?; // makes Scaricati
+        if !crate::fs::exists(&dir) {
+            crate::fs::make_dir(&dir).map_err(|_| "spazio esaurito")?;
+        }
+        for (i, (fname, fsize)) in files.iter().enumerate() {
+            let (part, mut got) = match &parts[i] {
+                (Some(p), have) => (p.clone(), *have),
+                (None, _) => (dir.join(&format!("{}.part", part_key(&peer_id, fname, *fsize))), 0),
+            };
+            if got == 0 {
+                crate::fs::write_file(&part, &[]).map_err(|_| "non si può scrivere in Scaricati")?;
+            }
             while got < *fsize {
+                if cancelled(id) {
+                    return Err("annullato");
+                }
                 let (ty, p) = link.wait(30_000)?;
                 match ty {
                     DATA => {
                         if got + p.len() as u64 > *fsize {
                             return Err("too much data");
                         }
-                        crate::fs::write_at(&abs, got, &p).map_err(|_| "disco pieno")?;
+                        crate::fs::write_at(&part, got, &p).map_err(|_| "disco pieno")?;
                         got += p.len() as u64;
                         got_all += p.len() as u64;
                         update(id, |t| t.done = got_all);
@@ -674,6 +757,10 @@ fn receive(link: &mut Link) -> Result<(), &'static str> {
                     _ => return Err("unexpected frame"),
                 }
             }
+            let path = place(fname, &mut tops).ok_or("Scaricati pieno")?;
+            let abs = crate::fs::abs(&path).map_err(|_| "percorso non valido")?;
+            crate::fs::rename(&part, &abs).map_err(|_| "non si può scrivere in Scaricati")?;
+            saved.push(path);
         }
         let (ty, _) = link.wait(30_000)?;
         if ty != END {
@@ -690,8 +777,9 @@ fn receive(link: &mut Link) -> Result<(), &'static str> {
                     crate::gui::set_clipboard(t);
                 }
             }
-            let body = match (saved.len(), &text) {
+            let body = match (saved.len(), tops.first()) {
                 (0, _) => format!("Testo da {name} copiato negli appunti"),
+                (_, Some((_, top))) if tops.len() == 1 => format!("{} da {name} è in Scaricati", top.rsplit('/').next().unwrap_or("")),
                 (1, _) => format!("{} da {name} è in Scaricati", saved[0].rsplit('/').next().unwrap_or("")),
                 (n, _) => format!("{n} file da {name} sono in Scaricati"),
             };
@@ -700,9 +788,13 @@ fn receive(link: &mut Link) -> Result<(), &'static str> {
             Ok(())
         }
         Err(e) => {
-            for p in &saved {
-                if let Ok(a) = crate::fs::abs(p) {
-                    let _ = crate::fs::remove(&a);
+            // What came whole stays; a file cut short stays as its part only
+            // if the sender can go on from there, and the user did not stop it.
+            if !resumable || e == "annullato" {
+                if let Ok(dir) = crate::fs::abs(PARTS) {
+                    for (fname, fsize) in &files {
+                        let _ = crate::fs::remove(&dir.join(&format!("{}.part", part_key(&peer_id, fname, *fsize))));
+                    }
                 }
             }
             end(id, State::Failed(if e == "closed" { "interrotto" } else { e }));
@@ -750,23 +842,44 @@ fn deliver(id: u32, link: &mut Link, files: &[(String, String, u64)], text: Opti
         .iter()
         .map(|(_, n, s)| Value::object(vec![("name", Value::string(n)), ("size", Value::Num(*s as f64))]))
         .collect();
-    let mut offer = vec![("files", Value::Arr(list))];
+    let mut offer = vec![("files", Value::Arr(list)), ("resume", Value::Bool(true))];
     if let Some(t) = &text {
         offer.push(("text", Value::string(t)));
     }
     link.send_json(OFFER, Value::object(offer))?;
-    match link.wait(ANSWER_MS + 10_000)? {
-        (ACCEPT, _) => {}
-        (REJECT, _) => return Ok(false),
-        _ => return Err("risposta strana"),
-    }
-    update(id, |t| t.state = State::Going);
-    let mut sent_all = 0u64;
+    // The answer; the user here may give up meanwhile.
+    let deadline = crate::time::uptime_ms() + ANSWER_MS + 10_000;
+    let from: Vec<u64> = loop {
+        if cancelled(id) {
+            return Err("annullato");
+        }
+        if crate::time::uptime_ms() > deadline {
+            return Err("nessuna risposta");
+        }
+        match link.poll(200)? {
+            Some((ACCEPT, p)) => {
+                // A receiver that has part of the files already says from where.
+                let v = justjson::parse_bytes(&p).unwrap_or(Value::Null);
+                break v.get("from").as_array().iter().map(|n| n.as_f64().unwrap_or(0.0).max(0.0) as u64).collect();
+            }
+            Some((REJECT, _)) => return Ok(false),
+            Some(_) => return Err("risposta strana"),
+            None => {}
+        }
+    };
+    let mut sent_all: u64 = files.iter().enumerate().map(|(i, f)| from.get(i).copied().unwrap_or(0).min(f.2)).sum();
+    update(id, |t| {
+        t.state = State::Going;
+        t.done = sent_all;
+    });
     let mut buf = vec![0u8; CHUNK];
-    for (path, _, size) in files {
+    for (i, (path, _, size)) in files.iter().enumerate() {
         let abs = crate::fs::abs(path).map_err(|_| "percorso non valido")?;
-        let mut sent = 0u64;
+        let mut sent = from.get(i).copied().unwrap_or(0).min(*size);
         while sent < *size {
+            if cancelled(id) {
+                return Err("annullato");
+            }
             let n = ((size - sent) as usize).min(CHUNK);
             let r = crate::fs::read_at(&abs, sent, &mut buf[..n]).map_err(|_| "lettura non riuscita")?;
             if r == 0 {
@@ -800,6 +913,65 @@ fn clean_name(name: &str) -> String {
     } else {
         String::from(n)
     }
+}
+
+/// A name that may have folders in it ("Foto/Mare/1.jpg"), each part made
+/// safe: never above Scaricati, at most 16 deep.
+fn clean_rel(name: &str) -> String {
+    let parts: Vec<String> = name
+        .split(['/', '\\'])
+        .filter(|p| !p.trim().is_empty() && *p != "." && *p != "..")
+        .take(16)
+        .map(clean_name)
+        .collect();
+    if parts.is_empty() {
+        String::from("file")
+    } else {
+        parts.join("/")
+    }
+}
+
+/// The name of a file's part: from the sender, the name and the size.
+fn part_key(peer: &str, name: &str, size: u64) -> String {
+    let mut h = Sha256::new();
+    h.update(peer.as_bytes());
+    h.update(&[0]);
+    h.update(name.as_bytes());
+    h.update(&size.to_le_bytes());
+    hex(&h.finish()[..12])
+}
+
+/// Where a file received goes: a plain name free in Scaricati; one in a
+/// folder under that folder, the folder itself free in Scaricati the first
+/// time (`tops`: the folders' names and where they went).
+fn place(name: &str, tops: &mut Vec<(String, String)>) -> Option<String> {
+    let Some((top, rest)) = name.split_once('/') else { return free_path(name) };
+    let base = match tops.iter().find(|(t, _)| t == top) {
+        Some((_, b)) => b.clone(),
+        None => {
+            let b = free_path(top)?;
+            tops.push((String::from(top), b.clone()));
+            b
+        }
+    };
+    // The folders in between, then a name free there.
+    let mut dir = base;
+    let mut parts: Vec<&str> = rest.split('/').collect();
+    let file = parts.pop()?;
+    for p in core::iter::once("").chain(parts) {
+        if !p.is_empty() {
+            dir = format!("{dir}/{p}");
+        }
+        let d = crate::fs::abs(&dir).ok()?;
+        if !crate::fs::exists(&d) {
+            crate::fs::make_dir(&d).ok()?;
+        }
+    }
+    let (stem, ext) = match file.rfind('.') {
+        Some(i) if i > 0 => (&file[..i], &file[i..]),
+        _ => (file, ""),
+    };
+    (1..1000).map(|n| if n == 1 { format!("{dir}/{file}") } else { format!("{dir}/{stem} ({n}){ext}") }).find(|c| !crate::fs::abs(c).map(|p| crate::fs::exists(&p)).unwrap_or(true))
 }
 
 /// A path in Scaricati for `name` not taken yet: `name`, `name (2)`, ...

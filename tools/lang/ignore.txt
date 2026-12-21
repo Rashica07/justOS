@@ -212,3 +212,4 @@ Accept: */*r\n
 no DNS server
 justOS wifi test
 windows guida benvenuto start
+ file)
