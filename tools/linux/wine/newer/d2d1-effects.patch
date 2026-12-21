@@ -5,7 +5,29 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 
 --- a/dlls/d2d1/bitmap.c
 +++ b/dlls/d2d1/bitmap.c
-@@ -392,6 +392,20 @@
+@@ -91,6 +91,8 @@
+             ID3D11RenderTargetView_Release(bitmap->rtv);
+         if (bitmap->surface)
+             IDXGISurface_Release(bitmap->surface);
++        if (bitmap->color_context)
++            ID2D1ColorContext_Release(bitmap->color_context);
+         ID3D11Resource_Release(bitmap->resource);
+         ID2D1Factory_Release(bitmap->factory);
+         free(bitmap);
+@@ -249,7 +251,11 @@
+ 
+ static void STDMETHODCALLTYPE d2d_bitmap_GetColorContext(ID2D1Bitmap1 *iface, ID2D1ColorContext **context)
+ {
+-    FIXME("iface %p, context %p stub!\n", iface, context);
++    struct d2d_bitmap *bitmap = impl_from_ID2D1Bitmap1(iface);
++
++    TRACE("iface %p, context %p.\n", iface, context);
++
++    if ((*context = bitmap->color_context)) ID2D1ColorContext_AddRef(*context);
+ }
+ 
+ static D2D1_BITMAP_OPTIONS STDMETHODCALLTYPE d2d_bitmap_GetOptions(ID2D1Bitmap1 *iface)
+@@ -392,6 +398,20 @@
      return FALSE;
  }
  
@@ -26,6 +48,14 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  static void d2d_bitmap_init(struct d2d_bitmap *bitmap, struct d2d_device_context *context,
          ID3D11Resource *resource, D2D1_SIZE_U size, const D2D1_BITMAP_PROPERTIES1 *desc)
  {
+@@ -407,6 +427,7 @@
+     bitmap->dpi_x = desc->dpiX;
+     bitmap->dpi_y = desc->dpiY;
+     bitmap->options = desc->bitmapOptions;
++    if ((bitmap->color_context = desc->colorContext)) ID2D1ColorContext_AddRef(bitmap->color_context);
+ 
+     if (d2d_device_context_is_dxgi_target(context))
+         ID3D11Resource_QueryInterface(resource, &IID_IDXGISurface, (void **)&bitmap->surface);
 --- a/dlls/d2d1/brush.c
 +++ b/dlls/d2d1/brush.c
 @@ -31,6 +31,7 @@
@@ -505,7 +535,15 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  
  struct d2d_bitmap
  {
-@@ -458,6 +508,7 @@
+@@ -449,6 +499,7 @@
+     float dpi_x;
+     float dpi_y;
+     D2D1_BITMAP_OPTIONS options;
++    ID2D1ColorContext *color_context;
+ };
+ 
+ HRESULT d2d_bitmap_create(struct d2d_device_context *context, D2D1_SIZE_U size, const void *src_data,
+@@ -458,6 +509,7 @@
  HRESULT d2d_bitmap_create_from_wic_bitmap(struct d2d_device_context *context, IWICBitmapSource *bitmap_source,
          const D2D1_BITMAP_PROPERTIES1 *desc, struct d2d_bitmap **bitmap);
  unsigned int d2d_get_bitmap_options_for_surface(IDXGISurface *surface);
@@ -513,7 +551,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  struct d2d_bitmap *unsafe_impl_from_ID2D1Bitmap(ID2D1Bitmap *iface);
  
  struct d2d_sprite
-@@ -655,6 +706,23 @@
+@@ -655,6 +707,23 @@
          D2D1_FILL_MODE fill_mode, ID2D1Geometry **src_geometries, unsigned int geometry_count);
  struct d2d_geometry *unsafe_impl_from_ID2D1Geometry(ID2D1Geometry *iface);
  
@@ -537,7 +575,15 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  struct d2d_geometry_realization
  {
      ID2D1GeometryRealization ID2D1GeometryRealization_iface;
-@@ -684,6 +752,8 @@
+@@ -679,11 +748,16 @@
+     ID2D1Factory1 *factory;
+     IDXGIDevice *dxgi_device;
+     bool allow_get_dxgi_device;
++    /* Kept for the program, there is no cache to limit. */
++    UINT64 texture_memory, glyph_memory;
++    D2D1_RENDERING_PRIORITY priority;
+ 
+     ID3D10Blob *precompiled_shape_vs[D2D_SHAPE_TYPE_COUNT];
      ID3D10Blob *precompiled_shape_ps;
  
      struct d2d_indexed_objects shaders;
@@ -546,7 +592,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  };
  
  struct d2d_device *unsafe_impl_from_ID2D1Device(ID2D1Device1 *iface);
-@@ -816,24 +886,55 @@
+@@ -816,24 +890,55 @@
      ID2D1DrawInfo ID2D1DrawInfo_iface;
      LONG refcount;
  
@@ -610,7 +656,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  };
  
  struct d2d_transform_graph
-@@ -841,7 +942,6 @@
+@@ -841,7 +946,6 @@
      ID2D1TransformGraph ID2D1TransformGraph_iface;
      LONG refcount;
  
@@ -618,7 +664,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
      unsigned int input_count;
  
      struct d2d_transform_node *output;
-@@ -865,7 +965,50 @@
+@@ -865,7 +969,50 @@
      ID2D1Image **inputs;
      size_t inputs_size;
      size_t input_count;
@@ -670,7 +716,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  
  HRESULT d2d_effect_create(struct d2d_device_context *context, const CLSID *effect_id,
          ID2D1Effect **effect);
-@@ -1044,6 +1187,14 @@
+@@ -1044,6 +1191,14 @@
      d2d_point_transform(&segment->point3, matrix, segment->point3.x, segment->point3.y);
  }
  
@@ -1169,8 +1215,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +    const D2D1_RECT_F *clip;
 +
 +    if (context->clip_stack.count)
-     {
--        D2D1_LAYER_PARAMETERS1 parameters;
++    {
 +        clip = &context->clip_stack.stack[context->clip_stack.count - 1];
 +        area.left = max(area.left, (LONG)ceilf(max(clip->left, 0.0f) - 0.5f));
 +        area.top = max(area.top, (LONG)ceilf(max(clip->top, 0.0f) - 0.5f));
@@ -1179,10 +1224,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +    }
 +    return area;
 +}
- 
--        memcpy(&parameters, layer_parameters, sizeof(*layer_parameters));
--        parameters.layerOptions = D2D1_LAYER_OPTIONS1_NONE;
--        d2d_command_list_push_layer(context->target.command_list, context, &parameters);
++
 +static struct d2d_bitmap *d2d_device_context_get_layer_bitmap(struct d2d_device_context *context)
 +{
 +    static const float transparent[4];
@@ -1206,7 +1248,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +    {
 +        ID2D1Bitmap1_Release(&bitmap->ID2D1Bitmap1_iface);
 +        bitmap = NULL;
-     }
++    }
 +    if (!bitmap && FAILED(hr = d2d_bitmap_create(context, context->pixel_size, NULL, 0, &desc, &bitmap)))
 +    {
 +        WARN("Failed to create a layer, hr %#lx.\n", hr);
@@ -1295,11 +1337,15 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +    context->drawing_state.antialiasMode = D2D1_ANTIALIAS_MODE_ALIASED;
 +
 +    if ((opacity_brush = unsafe_impl_from_ID2D1Brush(entry->params.opacityBrush)))
-+    {
+     {
+-        D2D1_LAYER_PARAMETERS1 parameters;
 +        brush_transform = opacity_brush->transform;
 +        d2d_matrix_multiply(&opacity_brush->transform, &entry->transform);
 +    }
-+
+ 
+-        memcpy(&parameters, layer_parameters, sizeof(*layer_parameters));
+-        parameters.layerOptions = D2D1_LAYER_OPTIONS1_NONE;
+-        d2d_command_list_push_layer(context->target.command_list, context, &parameters);
 +    if (entry->params.geometricMask)
 +    {
 +        m = entry->params.maskTransform;
@@ -1322,7 +1368,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +                    brush, opacity_brush);
 +            ID2D1RectangleGeometry_Release(rectangle);
 +        }
-+    }
+     }
 +    if (FAILED(hr)) WARN("Failed to create a geometry, hr %#lx.\n", hr);
 +
 +    if (opacity_brush) opacity_brush->transform = brush_transform;
@@ -1403,15 +1449,15 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  {
      struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
 +    ID3D11DeviceContext *d3d_context;
-+
+ 
+-    FIXME("iface %p, tag1 %p, tag2 %p stub!\n", iface, tag1, tag2);
 +    TRACE("iface %p, tag1 %p, tag2 %p.\n", iface, tag1, tag2);
 +
 +    if (tag1)
 +        *tag1 = context->error.tag1;
 +    if (tag2)
 +        *tag2 = context->error.tag2;
- 
--    FIXME("iface %p, tag1 %p, tag2 %p stub!\n", iface, tag1, tag2);
++
 +    /* What was drawn has to reach the target, which other devices and GDI may read next. */
 +    ID3D11Device1_GetImmediateContext(context->d3d_device, &d3d_context);
 +    ID3D11DeviceContext_Flush(d3d_context);
@@ -1495,15 +1541,15 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
 +    struct d2d_device_context *context = impl_from_ID2D1DeviceContext(iface);
 +
 +    TRACE("iface %p, desc %p.\n", iface, desc);
- 
--    return FALSE;
++
 +    if (desc->pixelFormat.format != DXGI_FORMAT_UNKNOWN
 +            && desc->pixelFormat.format != context->desc.pixelFormat.format)
 +        return FALSE;
 +    if (desc->pixelFormat.alphaMode != D2D1_ALPHA_MODE_UNKNOWN
 +            && desc->pixelFormat.alphaMode != context->desc.pixelFormat.alphaMode)
 +        return FALSE;
-+
+ 
+-    return FALSE;
 +    return TRUE;
  }
  
@@ -2200,6 +2246,77 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
          for (unsigned int i = 0; i < D2D_SHAPE_TYPE_COUNT; ++i)
          {
              if (device->precompiled_shape_vs[i])
+@@ -4645,31 +5366,35 @@
+ 
+ static void WINAPI d2d_device_SetMaximumTextureMemory(ID2D1Device6 *iface, UINT64 max_texture_memory)
+ {
+-    FIXME("iface %p, max_texture_memory %s stub!\n", iface, wine_dbgstr_longlong(max_texture_memory));
++    TRACE("iface %p, max_texture_memory %s.\n", iface, wine_dbgstr_longlong(max_texture_memory));
++
++    impl_from_ID2D1Device(iface)->texture_memory = max_texture_memory;
+ }
+ 
+ static UINT64 WINAPI d2d_device_GetMaximumTextureMemory(ID2D1Device6 *iface)
+ {
+-    FIXME("iface %p stub!\n", iface);
++    TRACE("iface %p.\n", iface);
+ 
+-    return 0;
++    return impl_from_ID2D1Device(iface)->texture_memory;
+ }
+ 
+ static void WINAPI d2d_device_ClearResources(ID2D1Device6 *iface, UINT32 msec_since_use)
+ {
+-    FIXME("iface %p, msec_since_use %u stub!\n", iface, msec_since_use);
++    TRACE("iface %p, msec_since_use %u.\n", iface, msec_since_use);
+ }
+ 
+ static D2D1_RENDERING_PRIORITY WINAPI d2d_device_GetRenderingPriority(ID2D1Device6 *iface)
+ {
+-    FIXME("iface %p stub!\n", iface);
++    TRACE("iface %p.\n", iface);
+ 
+-    return D2D1_RENDERING_PRIORITY_NORMAL;
++    return impl_from_ID2D1Device(iface)->priority;
+ }
+ 
+ static void WINAPI d2d_device_SetRenderingPriority(ID2D1Device6 *iface, D2D1_RENDERING_PRIORITY priority)
+ {
+-    FIXME("iface %p, priority %#x stub!\n", iface, priority);
++    TRACE("iface %p, priority %#x.\n", iface, priority);
++
++    impl_from_ID2D1Device(iface)->priority = priority;
+ }
+ 
+ static HRESULT WINAPI d2d_device_CreateDeviceContext1(ID2D1Device6 *iface, D2D1_DEVICE_CONTEXT_OPTIONS options,
+@@ -4739,14 +5464,16 @@
+ static void STDMETHODCALLTYPE d2d_device_SetMaximumColorGlyphCacheMemory(ID2D1Device6 *iface,
+         UINT64 size)
+ {
+-    FIXME("iface %p, size %s stub!\n", iface, wine_dbgstr_longlong(size));
++    TRACE("iface %p, size %s.\n", iface, wine_dbgstr_longlong(size));
++
++    impl_from_ID2D1Device(iface)->glyph_memory = size;
+ }
+ 
+ static UINT64 STDMETHODCALLTYPE d2d_device_GetMaximumColorGlyphCacheMemory(ID2D1Device6 *iface)
+ {
+-    FIXME("iface %p stub!\n", iface);
++    TRACE("iface %p.\n", iface);
+ 
+-    return 0;
++    return impl_from_ID2D1Device(iface)->glyph_memory;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_device_ID2D1Device5_CreateDeviceContext(ID2D1Device6 *iface,
+@@ -4815,6 +5542,7 @@
+     device->dxgi_device = dxgi_device;
+     IDXGIDevice_AddRef(device->dxgi_device);
+     device->allow_get_dxgi_device = allow_get_dxgi_device;
++    device->priority = D2D1_RENDERING_PRIORITY_NORMAL;
+ 
+     for (unsigned int i = 0; i < ARRAY_SIZE(shape_info); ++i)
+     {
 --- a/dlls/d2d1/effect.c
 +++ b/dlls/d2d1/effect.c
 @@ -276,9 +276,9 @@

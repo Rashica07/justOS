@@ -930,8 +930,8 @@ nella barra) torna sul desktop.
 | 7-Zip, Notepad++, WinSCP, PuTTY | si installano e si aprono, bordi giusti |
 | ShareX, Flow Launcher, ScreenToGif (WPF, .NET 8) | si aprono; ScreenToGif e Flow Launcher disegnano la propria barra del titolo (`OWN_TITLE`) |
 | PowerShell 7 | la console funziona |
-| Paint.NET 5.2 | chiede Windows 10 21H2: Wine dice ora 22H2 (`windows10-22h2.patch`); poi si ferma in Direct2D (`ID2D1Effect` rilasciato due volte) |
-| WinMerge 2.16 | si apre, con titolo e menu disegnati da sé; il menu è quasi vuoto |
+| Paint.NET 5.2 | chiede Windows 10 21H2: Wine dice ora 22H2 (`windows10-22h2.patch`); disegna la sua interfaccia con gli effetti di Direct2D e le animazioni di Windows (`uianimation-animate.patch`): in prova (`scripts/gui/paintnet.steps`) |
+| WinMerge 2.16 | si apre, con titolo e menu disegnati da sé |
 | Rainmeter | si installa e mostra il benvenuto e le skin |
 | Ditto | si installa |
 | OBS Studio 31 | mostra "Rilevato Wine" (OBS lo dice da sé); "Avvia comunque" va avanti |
@@ -941,7 +941,7 @@ nella barra) torna sul desktop.
 | Windows Terminal | esce subito: vuole XAML di WinRT |
 | PowerToys 0.102, UniGetUI | l'installatore si ferma (1603, 1) |
 | Rufus | esce subito |
-| KeePassXC 2.8, qBittorrent 5.3 (Qt 6.11) | KeePassXC chiede 8 GiB dopo la prima finestra e si ferma; il dialogo di qBittorrent resta senza testo. OBS (Qt 6 più vecchio) disegna bene |
+| KeePassXC 2.8, qBittorrent 5.3 (Qt 6.11) | si aprono e scrivono il loro testo (`scripts/gui/winapps51.steps`) |
 
 Una finestra di un programma che si chiude male (KeePassXC) non resta più
 sul desktop: justwl guarda ogni due secondi se il processo c'è ancora.

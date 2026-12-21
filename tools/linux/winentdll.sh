@@ -122,6 +122,8 @@
 #    sequential swap chain holds the frame presented, which Office draws on;
 #  - dxgi-warp-adapter.patch: EnumWarpAdapter gives the first adapter; Paint.NET
 #    stopped without one;
+#  - uianimation-animate.patch: Windows's animations (UIAnimation), which
+#    Paint.NET's controls fade with; Wine's returned E_NOTIMPL;
 #  - windows-storage-datawriter.patch: Windows.Storage.Streams.DataWriter,
 #    which Telegram Desktop creates when it starts (it closed at once
 #    without it); what is written is kept in memory;
@@ -237,8 +239,8 @@ NEWER=11.23
 NEWER_SUM=b3eeee8837383b3eefb65e5b95851a2568d1dc54702cb100207dd0082b1a227f
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32"
-DLLS32="ntdll shell32 dwrite riched20 d2d1 comctl32"
+DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32 uianimation"
+DLLS32="ntdll shell32 dwrite riched20 d2d1 comctl32 uianimation"
 PROGRAMS="cmd taskkill winemenubuilder services bcdboot"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows
 

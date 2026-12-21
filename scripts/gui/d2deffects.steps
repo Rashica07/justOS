@@ -1,6 +1,8 @@
 # What Direct2D draws, checked by its pixels (scripts/gui/src/d2deffects.cpp):
 # the built-in effects, a program's own, command lists, layers and blends.
+# Then Windows's animations, by the values they give (scripts/gui/src/uianimation.cpp).
 # download d2deffects.exe cc:scripts/gui/src/d2deffects.cpp
+# download uianimation.exe cc:scripts/gui/src/uianimation.cpp
 serial export WAYLAND_DISPLAY=
 serial export XDG_RUNTIME_DIR=
 serial export WINEDEBUG=-all
@@ -13,6 +15,8 @@ serial export WINEDEBUG=err+all,fixme+all,warn+d2d
 serial cd sys:/usr/bin
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\d2deffects.exe' 2>/home/d2d.log >/home/d2d.txt; cat /home/d2d.txt; grep -a -E 'd2d|d3dcompiler|hlsl|err:' /home/d2d.log | sed 's/fixme/fxm/' | cut -c1-240 | sort | uniq -c | sort -rn | head -n 60; echo d2d-finished"
 until 200 d2d-finished
+serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\uianimation.exe' 2>/home/uia.log >/home/uia.txt; cat /home/uia.txt; grep -a -E 'uianim|err:' /home/uia.log | sed 's/fixme/fxm/' | cut -c1-240 | sort | uniq -c | head -n 40; echo uia-finished"
+until 100 uia-finished
 wait 5
 shot d2deffects
 serial shutdown
