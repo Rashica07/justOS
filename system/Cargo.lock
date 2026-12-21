@@ -360,6 +360,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "justscsi"
+version = "0.18.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "justsetup"
 version = "0.18.0"
 
@@ -457,6 +464,14 @@ name = "ps2mouse"
 version = "1.2.0"
 dependencies = [
  "justdrv",
+]
+
+[[package]]
+name = "pvscsi"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justscsi",
 ]
 
 [[package]]
@@ -624,8 +639,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "virtioscsi"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justscsi",
+ "justvirtio",
+]
+
+[[package]]
+name = "virtiosound"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justvirtio",
+]
+
+[[package]]
 name = "vmsvga"
 version = "1.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "vmxnet3"
+version = "1.0.0"
 dependencies = [
  "justdrv",
 ]
