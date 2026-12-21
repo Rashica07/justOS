@@ -198,7 +198,7 @@ pub fn manual_config(s: &Settings) -> Option<crate::net::Config> {
         return None;
     }
     let dns = if s.ip_dns.trim().is_empty() { gateway } else { Ip::parse(s.ip_dns.trim())? };
-    Some(crate::net::Config { ip, mask, gateway, dns, lease_s: 0 })
+    Some(crate::net::Config { ip, mask, gateway, dns, dns2: Ip::ANY, lease_s: 0 })
 }
 
 fn load() -> Settings {
