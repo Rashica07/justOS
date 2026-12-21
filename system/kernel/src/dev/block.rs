@@ -8,10 +8,14 @@
 use crate::sync::{IrqLock, Mutex};
 use alloc::string::String;
 use alloc::sync::Arc;
+use alloc::vec;
 use alloc::vec::Vec;
 use core::sync::atomic::{AtomicU64, Ordering};
 use justdk::{BlockDesc, Status, BLOCK_READONLY, BLOCK_REMOVABLE, E_INVAL, E_IO, OK};
 use justpart::{Copy, Kind, Table};
+
+/// See [`Disk::units_per_sector`].
+const UNIT: usize = 512;
 
 pub struct Disk {
     pub name: String,
@@ -74,6 +78,56 @@ impl Disk {
             return justdk::E_UNSUPPORTED;
         }
         self.transfer(lba, buf.as_ptr() as *mut u8, buf.len(), true)
+    }
+
+    /// Disk sectors are this many units of 512 bytes. justOS's own boot
+    /// structures (the boot table, BOOT.CTL, the slots) are placed and
+    /// counted in those units whatever the disk's sectors are.
+    pub fn units_per_sector(&self) -> u64 {
+        (self.sector_size as u64 / UNIT as u64).max(1)
+    }
+
+    /// The disk's size in units of 512 bytes.
+    pub fn units(&self) -> u64 {
+        self.sectors.saturating_mul(self.units_per_sector())
+    }
+
+    /// Reads `buf` (whole units) at unit `at`, whatever the sector size.
+    pub fn read_units(&self, at: u64, buf: &mut [u8]) -> Status {
+        let ss = self.sector_size as usize;
+        let per = self.units_per_sector();
+        if at.is_multiple_of(per) && buf.len().is_multiple_of(ss) {
+            return self.read(at / per, buf);
+        }
+        let skip = (at % per) as usize * UNIT;
+        let mut whole = vec![0u8; (skip + buf.len()).next_multiple_of(ss)];
+        let st = self.read(at / per, &mut whole);
+        if st == OK {
+            buf.copy_from_slice(&whole[skip..skip + buf.len()]);
+        }
+        st
+    }
+
+    /// Writes `buf` (whole units) at unit `at`; sectors it covers in part
+    /// are read first and keep the rest. Nothing else may be writing those.
+    pub fn write_units(&self, at: u64, buf: &[u8]) -> Status {
+        let ss = self.sector_size as usize;
+        let per = self.units_per_sector();
+        if at.is_multiple_of(per) && buf.len().is_multiple_of(ss) {
+            return self.write(at / per, buf);
+        }
+        let first = at / per;
+        let skip = (at % per) as usize * UNIT;
+        let mut whole = vec![0u8; (skip + buf.len()).next_multiple_of(ss)];
+        let last = whole.len() / ss - 1;
+        for s in [0, last] {
+            let st = self.read(first + s as u64, &mut whole[s * ss..(s + 1) * ss]);
+            if st != OK {
+                return st;
+            }
+        }
+        whole[skip..skip + buf.len()].copy_from_slice(buf);
+        self.write(first, &whole)
     }
 
     fn transfer(&self, lba: u64, buf: *mut u8, len: usize, write: bool) -> Status {
@@ -289,13 +343,13 @@ fn add_partition(disk: &Arc<Disk>, index: usize, start: u64, sectors: u64, kind:
     Some(p)
 }
 
-/// The MBR disk signature of a whole disk with 512-byte sectors and an MBR
+/// The MBR disk signature of a whole disk with an MBR
 /// (justOS's loaders pass the one they started from).
 pub fn signature(disk: &Disk) -> Option<u32> {
-    if disk.parent.is_some() || disk.sector_size != 512 {
+    if disk.parent.is_some() || disk.sector_size < 512 {
         return None;
     }
-    let mut mbr = [0u8; 512];
+    let mut mbr = vec![0u8; disk.sector_size as usize];
     if disk.read(0, &mut mbr) != OK || mbr[510] != 0x55 || mbr[511] != 0xAA {
         return None;
     }

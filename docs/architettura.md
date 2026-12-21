@@ -164,7 +164,8 @@ bus (SATA, NVMe, USB, virtio…) e cosa contiene, letto dalla tabella delle
 partizioni (MBR o GPT, i tipi e i GUID) e dai primi settori di ogni
 partizione: "contiene Windows (NTFS)", "contiene Windows (cifrato con
 BitLocker)", "contiene justOS", "contiene Linux", "è vuoto"… I dischi troppo piccoli, protetti da scrittura o con
-settori diversi da 512 byte compaiono ma non si possono scegliere.
+settori diversi da 512 e 4096 byte compaiono ma non si possono scegliere;
+quelli da 4096 si possono scegliere solo se justOS è partito da UEFI.
 
 **La conferma.** Ogni disco ha un codice di 6 cifre esadecimali, dallo
 SHA-256 di nome, modello, dimensione e primi due settori. L'interfaccia mostra
@@ -177,8 +178,8 @@ stesso nome, partizioni nuove) non si scrive niente.
 
 **Cosa viene scritto**, con la stessa disposizione di `justtool image`:
 
-1. si smontano i volumi del disco, si azzerano il primo MiB e gli ultimi 34
-   settori (la GPT di riserva: un firmware UEFI non deve più vederla);
+1. si smontano i volumi del disco, si azzerano il primo MiB e gli ultimi
+   20 KiB (la GPT di riserva: un firmware UEFI non deve più vederla);
 2. si formatta il volume JustFS "System" fino alla fine del disco (al più
    2 TiB, il limite dell'MBR);
 3. si copiano i file del sistema in esecuzione, uno per uno (non i blocchi:
@@ -202,15 +203,25 @@ firmato da Microsoft, e accanto `GRUBX64.EFI` (il loader firmato da justOS)
 e `MMX64.EFI`; il certificato da registrare è in `\JUSTOS\JUSTOS.CER`.
 L'installatore copia questi file come li trova.
 
-**Limiti.** Settori da 512 byte (i dischi da 4K nativi non si possono
-scegliere); su dischi oltre i 2 TiB se ne usano 2; con Secure Boot attivo
-serve la chiave di justOS registrata con MokManager; non si installa
-accanto a un altro sistema: il disco scelto è cancellato tutto.
+**Dischi con settori da 4096 byte** (4K nativi, UFS). La disposizione in byte
+è la stessa. La tabella delle partizioni e la FAT contano nei settori del
+disco, perché le legge il firmware (cluster da un settore); le strutture di
+justOS (tabella di avvio nell'MBR, `BOOT.CTL`, slot) contano sempre in unità
+da 512 byte (`Disk::read_units` e `write_units`: un settore scritto in parte
+si rilegge prima). Il BIOS non sa avviare questi dischi: ci si installa, e si
+parte, solo da UEFI; lo stadio 2 c'è lo stesso, per installare da lì su un
+altro disco. Provato solo in QEMU (NVMe e SCSI; su UFS solo l'installazione,
+non l'avvio), mai su un disco vero.
+
+**Limiti.** Su dischi con settori da 512 byte oltre i 2 TiB se ne usano 2 (16
+con settori da 4096); con Secure Boot attivo serve la chiave di justOS registrata con MokManager.
 
 `make test-install` installa da un disco IDE, da una chiavetta USB e dal CD
 su file che fanno da dischi (con un finto Windows su MBR e su GPT; SATA,
 NVMe, virtio), con BIOS e con UEFI, e poi avvia da solo ogni disco
-installato.
+installato. Un disco NVMe da 4096 byte per settore è installato, avviato,
+aggiornato e usato per installare su un altro disco; anche accanto a un
+finto Windows. `STAGES="8"` esegue solo una parte.
 
 ## Memoria
 

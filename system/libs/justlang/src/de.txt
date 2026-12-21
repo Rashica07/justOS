@@ -1529,6 +1529,15 @@ Linux-Programme: {}: {}
 Del monitor principale: gli altri usano la loro
 Des Hauptmonitors: die anderen verwenden ihre eigene
 
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+Sektoren mit {} Byte: justOS läuft auf Datenträgern mit Sektoren von 512 oder 4096 Byte
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+Sektoren mit 4096 Byte: Der Computer kann davon nur im UEFI-Modus starten, und justOS ist jetzt über das BIOS gestartet
+
+justOS userà i primi {} dei {} del disco
+justOS verwendet die ersten {} von {} des Datenträgers
+
 
 # About
 

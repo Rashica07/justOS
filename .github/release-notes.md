@@ -30,7 +30,8 @@ Questi driver sono provati in QEMU o con dispositivi simulati, non ancora (o qua
 - **Grafica**: Intel integrata, AMD Radeon e NVIDIA.
 - **Bluetooth**: i firmware di Intel, MediaTek e Qualcomm, i tasti e il microfono delle cuffie.
 - **USB**: schede audio, adattatori di rete, webcam (anche per i programmi Linux, Windows e Android) e schermi touch.
-- **Archiviazione**: lettori di schede Realtek, memorie UFS e dischi virtio SCSI delle macchine virtuali.
+- **Archiviazione**: lettori di schede Realtek, memorie UFS e dischi con settori da 4096 byte (solo con UEFI).
+- **Macchine virtuali**: i dischi PVSCSI e la rete VMXNET3 di VMware, i dischi virtio SCSI e l'audio virtio.
 
 ### Correzioni
 

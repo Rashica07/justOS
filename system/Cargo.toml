@@ -22,6 +22,7 @@ justdrv = { path = "libs/justdrv" }
 justrt = { path = "libs/justrt" }
 justusb = { path = "libs/justusb" }
 justvirtio = { path = "libs/justvirtio" }
+justscsi = { path = "libs/justscsi" }
 justdex = { path = "libs/justdex" }
 justaudio = { path = "libs/justaudio" }
 justaml = { path = "libs/justaml" }
