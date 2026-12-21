@@ -1460,6 +1460,12 @@ Git, SSH, Geany, the compilers (C, C++, Rust, Go, Java, Python, JavaScript and m
 il logo di justOS e le informazioni del sistema (anche: neofetch)
 the justOS logo and the system's information (also: neofetch)
 
+la retroilluminazione della tastiera, se il firmware la fa regolare
+the keyboard backlight, if the firmware lets it be set
+
+[livello | on | off | up | down]
+[level | on | off | up | down]
+
 
 # About
 

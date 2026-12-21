@@ -1463,6 +1463,12 @@ Git, SSH, Geany, die Compiler (C, C++, Rust, Go, Java, Python, JavaScript und me
 il logo di justOS e le informazioni del sistema (anche: neofetch)
 das justOS-Logo und die Systeminformationen (auch: neofetch)
 
+la retroilluminazione della tastiera, se il firmware la fa regolare
+die Tastaturbeleuchtung, wenn die Firmware sie einstellen lässt
+
+[livello | on | off | up | down]
+[Stufe | on | off | up | down]
+
 
 # About
 

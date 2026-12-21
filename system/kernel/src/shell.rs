@@ -93,6 +93,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("sha256", "<file>", "la somma SHA-256 di un file"),
     ("sysinfo", "", "informazioni su questo computer"),
     ("fastfetch", "", "il logo di justOS e le informazioni del sistema (anche: neofetch)"),
+    ("kbdlight", "[livello | on | off | up | down]", "la retroilluminazione della tastiera, se il firmware la fa regolare"),
     ("acpi", "[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]", "batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia"),
     ("date", "", "data e ora"),
     ("tz", "[list | set <zona> | sync | test]", "il fuso orario e l'ora dalla rete"),
@@ -935,6 +936,27 @@ impl Shell {
             }
             "sysinfo" => self.sysinfo(),
             "fastfetch" | "neofetch" => crate::fetch::print(),
+            "kbdlight" => {
+                use crate::acpi::kbdlight as kb;
+                match kb::max() {
+                    None => println!("{ERR}nessuna retroilluminazione regolabile (o la regola il firmware da solo con Fn){RESET}"),
+                    Some(max) => {
+                        let now = kb::level();
+                        let want = match rest.first().copied() {
+                            None => None,
+                            Some("on") => Some(max),
+                            Some("off") => Some(0),
+                            Some("up") => Some((now + 1).min(max)),
+                            Some("down") => Some(now.saturating_sub(1)),
+                            Some(n) => n.parse::<u8>().ok().map(|n| n.min(max)),
+                        };
+                        match want {
+                            Some(l) if !kb::set(l) => println!("{ERR}il firmware non ha accettato il livello {l}{RESET}"),
+                            _ => println!("livello {} di {max}", kb::level()),
+                        }
+                    }
+                }
+            }
             "acpi" => self.acpi(&rest),
             "date" => {
                 let t = time::from_epoch(time::now());

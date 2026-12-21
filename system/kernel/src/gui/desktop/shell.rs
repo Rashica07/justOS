@@ -332,6 +332,8 @@ fn wifi_icon() -> (&'static str, bool) {
 pub(super) enum Level {
     Volume,
     Brightness,
+    /// The keyboard's backlight (shown when a key changes it).
+    Keyboard,
 }
 
 /// What can be pressed on the bar (in its view's units) and round it.
@@ -1934,6 +1936,7 @@ impl Desktop {
                 crate::gui::set_brightness(v.clamp(20, 100));
                 l.damage(self.screen());
             }
+            Level::Keyboard => crate::acpi::kbdlight::set_percent(v),
         }
         self.sh.levels = (crate::dev::audio::volume(), crate::gui::brightness());
         self.sh.level = lv;
@@ -2956,6 +2959,9 @@ impl Desktop {
 
     pub(super) fn shell_tick(&mut self, l: &mut Looper) {
         self.drop_watch(l);
+        if crate::acpi::kbdlight::take_changed() {
+            self.show_hud(l, Level::Keyboard);
+        }
         let now = ms();
         if self.sh.merge_at != 0 && self.merge_drop().is_none() {
             self.sh.merge_at = 0;
@@ -4544,6 +4550,7 @@ impl Desktop {
         let (value, icon) = match self.sh.level {
             Level::Volume => (v, vol_icon(v)),
             Level::Brightness => (b, "sun"),
+            Level::Keyboard => (crate::acpi::kbdlight::percent(), "keyboard"),
         };
         icons::draw(c, icon, 20, o.0 + 24, o.1 + 24, th::white());
         // just UI's slider: white on a track of white at 10%.
