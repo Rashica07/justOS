@@ -845,6 +845,7 @@ della scheda non funzionano.
 | `nvme` | dischi NVMe (per classe PCI) | provato |
 | `ufs` | memorie UFS saldate di portatili e tablet economici (per classe PCI) | provato solo in QEMU: due unità con settori da 4 KiB, lettura, scrittura e sospensione, sempre alla velocità lenta del collegamento (QEMU non emula quella alta); mai su un chip vero. JustOS ci legge e scrive, ma non vi si installa ancora: l'installatore vuole settori da 512 byte |
 | `virtioblk` | dischi virtio (interfaccia legacy e moderna) | provato |
+| `virtioscsi` | dischi di macchine virtuali dietro un controller virtio SCSI (il predefinito di Proxmox), interfaccia vecchia e moderna | provato: avvio da BIOS e UEFI, più dischi, settori da 4 KiB, un disco da 3 TB, sospensione; non usa i lettori CD né i dischi collegati a macchina accesa |
 | `xhci` | controller USB 3 (per classe PCI) | provato, anche con hub e collegamento a caldo |
 | `ehci` | controller USB 2 (per classe PCI), con i compagni UHCI/OHCI | provato, anche con collegamento a caldo |
 | `uhci` | controller USB 1.1 Intel/VIA (per classe PCI) | provato, anche con hub |

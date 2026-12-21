@@ -6,7 +6,8 @@
 # format without a trailing Enter (\\023 is Ctrl+S).
 #
 # DISK selects how the image is attached: ide (default), ahci, nvme, virtio
-# (virtio-modern and virtio-legacy force one of its two interfaces), or
+# (virtio-modern and virtio-legacy force one of its two interfaces),
+# virtio-scsi (virtio-scsi-modern without the legacy interface), or
 # cdrom for a live CD (an .iso).
 # UEFI=1 starts it with UEFI firmware (OVMF_CODE, OVMF_VARS) instead of a BIOS.
 #
@@ -36,6 +37,8 @@ case "${DISK:-ide}" in
     virtio) DRIVE="-drive file=$IMAGE,format=raw,if=none,id=sys -device virtio-blk-pci,drive=sys,bootindex=0" ;;
     virtio-modern) DRIVE="-drive file=$IMAGE,format=raw,if=none,id=sys -device virtio-blk-pci,drive=sys,bootindex=0,disable-legacy=on" ;;
     virtio-legacy) DRIVE="-drive file=$IMAGE,format=raw,if=none,id=sys -device virtio-blk-pci,drive=sys,bootindex=0,disable-modern=on" ;;
+    virtio-scsi) DRIVE="-drive file=$IMAGE,format=raw,if=none,id=sys -device virtio-scsi-pci,id=scsi -device scsi-hd,drive=sys,bus=scsi.0,scsi-id=3,bootindex=0" ;;
+    virtio-scsi-modern) DRIVE="-machine q35 -drive file=$IMAGE,format=raw,if=none,id=sys -device virtio-scsi-pci,id=scsi,disable-legacy=on -device scsi-hd,drive=sys,bus=scsi.0,bootindex=0" ;;
     cdrom)  DRIVE="-cdrom $IMAGE" ;;
     *) echo "unknown DISK=$DISK" >&2; exit 2 ;;
 esac
