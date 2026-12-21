@@ -1475,6 +1475,21 @@ An app's widget
 L'app non lo mostra più
 The app no longer shows it
 
+Pacchetti Debian: {}.
+Debian packages: {}.
+
+Pacchetti Debian: {} e altri {}.
+Debian packages: {} and {} more.
+
+Pacchetti aggiornati
+Packages updated
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Debian packages with a new version: {}. In the terminal: deb upgrade.
+
 
 # About
 

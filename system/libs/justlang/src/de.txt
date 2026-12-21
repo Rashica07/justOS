@@ -1478,6 +1478,21 @@ Das Widget einer App
 L'app non lo mostra più
 Die App zeigt es nicht mehr
 
+Pacchetti Debian: {}.
+Debian-Pakete: {}.
+
+Pacchetti Debian: {} e altri {}.
+Debian-Pakete: {} und {} weitere.
+
+Pacchetti aggiornati
+Pakete aktualisiert
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <Name> | update | upgrade [-y] | remove <Name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Debian-Pakete mit neuer Version: {}. Im Terminal: deb upgrade.
+
 
 # About
 

@@ -214,3 +214,4 @@ justOS wifi test
 windows guida benvenuto start
  file)
 app={}
+debian: {}

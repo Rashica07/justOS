@@ -113,7 +113,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("shutdown", "", "spegne il computer (anche: off)"),
     ("suspend", "[idle | ram] [secondi] | check", "sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati"),
     ("install", "[nome]", "installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg"),
-    ("deb", "[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]", "i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra"),
+    ("deb", "[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]", "i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra"),
     ("uninstall", "<nome>", "rimuove un programma installato dal Negozio"),
     ("play", "<file.wav> | stop", "riproduce un file audio"),
     ("tone", "[hz] [ms]", "suona una nota (senza valori: 440 Hz per 500 ms)"),
@@ -1805,11 +1805,24 @@ impl Shell {
                     Err(e) => println!("{ERR}{e}{RESET}"),
                 }
             }
+            (Some("upgrade"), _) => {
+                let mut shown = String::new();
+                match debinst::prepare_upgrade(&mut |s| Self::index_step(&mut shown, &s)) {
+                    Ok(None) => println!("{OK}tutti i pacchetti sono aggiornati{RESET}"),
+                    Ok(Some((p, list))) => {
+                        for (name, old, new) in &list {
+                            println!("  {BOLD}{name}{RESET} {DIM}{old} → {new}{RESET}");
+                        }
+                        self.deb_install("upgrade", Ok(p), yes);
+                    }
+                    Err(e) => println!("{ERR}{e}{RESET}"),
+                }
+            }
             (Some("remove"), Some(name)) => match debinst::remove(name) {
                 Ok(log) => println!("{log}"),
                 Err(e) => println!("{ERR}{name}: {e}{RESET}"),
             },
-            _ => println!("usage: deb [list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]"),
+            _ => println!("usage: deb [list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]"),
         }
     }
 

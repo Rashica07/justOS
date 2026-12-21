@@ -447,6 +447,34 @@ pub fn prepare_name(name: &str, step: &mut dyn FnMut(apt::Step<'_>)) -> Result<P
     prepare(Info::of(pkg), String::new(), planned)
 }
 
+/// The packages installed after the system's image (from the store, the
+/// profiles, `deb get`, and what they needed) that the archive now has in
+/// a newer version: (name, installed, new). The image's own packages move
+/// with justOS's updates, not here.
+pub fn upgradable(index: &justdeb::index::Index) -> Vec<(Pkg, String)> {
+    let base = base_names();
+    apt::installed()
+        .into_iter()
+        .filter(|p| !base.contains(&p.name))
+        .filter_map(|p| {
+            let new = apt::find(index, &p.name).ok()?;
+            (version_cmp(&p.version, &new.version) == Ordering::Less).then_some((new, p.version))
+        })
+        .collect()
+}
+
+/// Prepares bringing those packages up to date (`deb upgrade`, and the
+/// daily check): None if all are up to date; else the installation, and
+/// (name, installed version, new version) for each.
+pub fn prepare_upgrade(step: &mut dyn FnMut(apt::Step<'_>)) -> Result<Option<(Prepared, Vec<(String, String, String)>)>, String> {
+    let (index, sources) = apt::load(true, step)?;
+    let found = upgradable(&index);
+    let Some((first, _)) = found.first().cloned() else { return Ok(None) };
+    let list = found.iter().map(|(p, old)| (p.name.clone(), old.clone(), p.version.clone())).collect();
+    let planned = apt::plan_in(found.into_iter().map(|(p, _)| p).collect(), &index, sources)?;
+    Ok(Some((prepare(Info::of(first), String::new(), planned)?, list)))
+}
+
 // ----------------------------------------------------------------------------
 // Installing what is prepared
 
