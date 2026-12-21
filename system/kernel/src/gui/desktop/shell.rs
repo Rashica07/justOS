@@ -2587,14 +2587,13 @@ impl Desktop {
         let q = self.sh.query.trim();
         // The app's name as shown (in the system's language) or as it is.
         let name = |i: usize| &self.sh.entries[i].name;
-        (0..self.sh.entries.len())
-            .filter(|&i| {
-                q.is_empty()
-                    || launchpad::matches(name(i), q)
-                    || launchpad::matches(&justlang::tr(name(i)), q)
-                    || matches!(self.sh.entries[i].launch, Launch::App(id) if apps::keyword_matches(id, &q.to_lowercase()))
-            })
-            .collect()
+        let by_name = |i: usize| q.is_empty() || launchpad::matches(name(i), q) || launchpad::matches(&justlang::tr(name(i)), q);
+        let by_word =
+            |i: usize| matches!(self.sh.entries[i].launch, Launch::App(id) if apps::keyword_matches(id, &q.to_lowercase()));
+        // Those found by their name first: Enter opens the first.
+        let mut out: Vec<usize> = (0..self.sh.entries.len()).filter(|&i| by_name(i)).collect();
+        out.extend((0..self.sh.entries.len()).filter(|&i| !by_name(i) && by_word(i)));
+        out
     }
 
     fn lp_open(&mut self, l: &mut Looper, i: usize) {
@@ -3189,6 +3188,9 @@ impl Desktop {
         let (sh, _) = text::metrics(Font::Small);
         for (i, r) in self.lp_found_rows().into_iter().enumerate() {
             let f = &self.sh.found[i];
+            let section = justlang::tr(f.section).into_owned();
+            // Files: the user's names and words, drawn as they are.
+            let _raw = matches!(f.section, "File" | "Contenuto").then(justlang::Raw::begin);
             let bg = if hover == Some(Part::Found(i)) { 0x40FF_FFFF } else { 0x26FF_FFFF };
             c.fill_round(r, 14, fade(bg, a8));
             res::draw_icon_faded(c, f.icon, 26, r.x + 12, r.y + 9, a8);
@@ -3203,9 +3205,9 @@ impl Desktop {
                     text::draw(c, Font::Strong, x, ny, &name, fade(th::white(), a8));
                 }
             }
-            let detail = text::fit(Font::Small, &f.detail, r.right() - 14 - (x + nw + 12) - text::width(Font::Small, f.section) - 12);
+            let detail = text::fit(Font::Small, &f.detail, r.right() - 14 - (x + nw + 12) - text::width(Font::Small, &section) - 12);
             text::draw(c, Font::Small, x + nw + 12, r.y + (r.h - sh) / 2, &detail, fade(th::t2(), a8));
-            text::draw_right(c, Font::Small, r.right() - 14, r.y + (r.h - sh) / 2, f.section, fade(th::t3(), a8));
+            text::draw_right(c, Font::Small, r.right() - 14, r.y + (r.h - sh) / 2, &section, fade(th::t3(), a8));
         }
         let page = self.sh.page;
         for (i, d) in self.lp_dots().into_iter().enumerate() {
@@ -3975,8 +3977,8 @@ impl Desktop {
             text::draw(c, Font::Text17, x + 3, y, "Cerca app", th::t3());
             0
         } else {
-            let shown = text::fit(Font::Text17, q, max);
-            text::draw(c, Font::Text17, x, y, &shown, th::white())
+            // What was typed, as it is.
+            justlang::raw(|| text::draw(c, Font::Text17, x, y, &text::fit(Font::Text17, q, max), th::white()))
         };
         c.fill(Rect::new(x + w + 1, o.1 + 20, 2, 20), th::white());
         let kr = Rect::new(o.0 + 540 - 18 - kw, o.1 + 18, kw, 24);

@@ -199,10 +199,11 @@ pub fn find(query: &str, index: &mut Index) -> Vec<Found> {
         let items = index.items.get_or_insert_with(home_files);
         let mut named = Vec::new();
         for it in items.iter().filter(|it| it.key.contains(&q)).take(MAX_FILES) {
-            let name = String::from(it.path.rsplit('/').next().unwrap_or(&it.path));
+            let (parent, name) = it.path.rsplit_once('/').unwrap_or(("", &it.path));
+            let name = super::files::shown_name(parent, name, it.dir);
             out.push(Found {
                 section: "File",
-                detail: String::from(folder_of(&it.path)),
+                detail: folder_of(&it.path),
                 mark: None,
                 icon: super::files::icon_for(&name, it.dir),
                 name,
@@ -219,10 +220,22 @@ pub fn find(query: &str, index: &mut Index) -> Vec<Found> {
 }
 
 /// The folder a file of the home is in, as shown: "Documenti/Lavoro", or
-/// "Inizio" for the home itself.
-fn folder_of(path: &str) -> &str {
+/// "Inizio" for the home itself; the home's own folders in the language of
+/// the interface (it is drawn as it is: the rest are the user's names).
+fn folder_of(path: &str) -> String {
     let shown = path.strip_prefix("sys:/home/").unwrap_or(path);
-    shown.rsplit_once('/').map_or("Inizio", |(d, _)| d)
+    match shown.rsplit_once('/') {
+        None => justlang::tr("Inizio").into_owned(),
+        Some((d, _)) => {
+            let (first, rest) = d.split_once('/').map_or((d, ""), |(a, b)| (a, b));
+            let first = super::files::shown_name("sys:/home", first, true);
+            if rest.is_empty() {
+                first
+            } else {
+                alloc::format!("{first}/{rest}")
+            }
+        }
+    }
 }
 
 /// Is the search inside files still going on? (The launcher then calls

@@ -901,7 +901,7 @@ impl Files {
         let mid = card.y + QUICK_HEAD / 2;
         res::draw_icon(c, icon_for(&q.name, q.dir), 24, card.x + 18, mid - 12);
         q.close = Rect::new(card.right() - 46, mid - 15, 30, 30);
-        k.text_fit(c, Font::Strong, card.x + 52, mid, q.close.x - card.x - 64, &q.name, ui::text());
+        justlang::raw(|| k.text_fit(c, Font::Strong, card.x + 52, mid, q.close.x - card.x - 64, &q.name, ui::text()));
         ui::icon_button(c, q.close, "x", false);
         c.fill(Rect::new(card.x + 1, card.y + QUICK_HEAD, card.w - 2, 1), ui::line());
         // What it holds.
@@ -941,7 +941,7 @@ impl Files {
             Look::Info => {
                 let cy = body.y + body.h / 2;
                 res::draw_icon(c, icon_for(&q.name, q.dir), 128, body.x + body.w / 2 - 64, cy - 92);
-                text::draw_centered(c, Font::Strong18, body.x + body.w / 2, cy + 48, &text::fit(Font::Strong18, &q.name, body.w - 40), ui::text());
+                justlang::raw(|| text::draw_centered(c, Font::Strong18, body.x + body.w / 2, cy + 48, &text::fit(Font::Strong18, &q.name, body.w - 40), ui::text()));
                 text::draw_centered(c, Font::Body, body.x + body.w / 2, cy + 78, kind_of(&q.name, q.dir), ui::text_dim());
             }
         }
@@ -1299,7 +1299,10 @@ impl Files {
             let x = r.x + 12 + ROW_THUMB_W + 12;
             let max = right - side - 16 - x;
             let ink = ui::text();
-            draw_marked(c, Font::Body, x, r.y + 18, max, &it.name, &it.marks, ink, ui::text());
+            let parent = it.at.clone().unwrap_or_else(|| format!("{}", self.dir));
+            let shown = shown_name(&parent, &it.name, it.dir);
+            let marks: &[(usize, usize)] = if shown == it.name { &it.marks } else { &[] };
+            justlang::raw(|| draw_marked(c, Font::Body, x, r.y + 18, max, &shown, marks, ink, ui::text()));
             match &it.says {
                 Some((line, mark)) => {
                     draw_marked(c, Font::Small, x, r.y + 37, max, line, &[*mark], ui::text_dim(), ui::text());
@@ -1317,7 +1320,7 @@ impl Files {
     /// A folder's name as shown: the place's name for the places.
     fn name_of(dir: &Path) -> String {
         match PLACES.iter().find(|(_, p)| fs::abs(p).is_ok_and(|q| q == *dir)) {
-            Some((n, _)) => String::from(*n),
+            Some((n, _)) => justlang::tr(n).into_owned(),
             None => {
                 let n = dir.name();
                 if n.is_empty() {
@@ -1328,6 +1331,17 @@ impl Files {
             }
         }
     }
+}
+
+/// The name of an item as shown: the folders of the home the system makes
+/// (Scaricati, Musica...) in the language of the interface, anything else
+/// as it is. `parent` is the folder it is in.
+pub fn shown_name(parent: &str, name: &str, dir: bool) -> String {
+    let parent = parent.trim_end_matches('/');
+    if dir && parent == "sys:/home" && PLACES.iter().any(|(n, p)| *n == name && p.ends_with(&format!("/{name}"))) {
+        return justlang::tr(name).into_owned();
+    }
+    String::from(name)
 }
 
 /// Lucide's symbol for a place in the sidebar, by its name.
@@ -1558,7 +1572,8 @@ impl App for Files {
         let tag_x = if self.trash { content.right() - 16 - tw } else { self.find_btn(area).x - 10 - tw };
         let title_x = back.right() + 14;
         let mid = back.y + back.h / 2;
-        k.text_fit(c, Font::Strong20, title_x, mid, tag_x - title_x - 12, &self.title_of(), ui::text());
+        let title = self.title_of();
+        justlang::raw(|| k.text_fit(c, Font::Strong20, title_x, mid, tag_x - title_x - 12, &title, ui::text()));
         k.tag(c, tag_x, mid - th / 2, &count, None, "");
         if !self.trash {
             ui::icon_button(c, nt, "plus", self.hot == Some(Hot::NewTab) && self.tabs.len() <= 1);
@@ -1609,13 +1624,17 @@ impl App for Files {
                     let f = Rect::new(t.x + TILE_W / 2 - w / 2, t.y + 74, w, 24);
                     c.fill_round(f, 8, ui::field());
                     c.stroke_round(f, 8, 1, ui::fg(0x66));
-                    let tw = text::draw(c, Font::Small, f.x + 8, f.y + 3, &text::fit(Font::Small, name, f.w - 14), ui::text());
+                    let tw = justlang::raw(|| text::draw(c, Font::Small, f.x + 8, f.y + 3, &text::fit(Font::Small, name, f.w - 14), ui::text()));
                     c.fill(Rect::new(f.x + 9 + tw, f.y + 5, 1, 14), ui::accent());
                 }
                 _ => {
-                    let label = text::fit(Font::Small, &item.name, TILE_W - 12);
+                    let parent = item.at.clone().unwrap_or_else(|| format!("{}", self.dir));
+                    let shown = shown_name(&parent, &item.name, item.dir);
                     let ink = ui::text();
-                    text::draw_centered(c, Font::Small, t.x + TILE_W / 2, t.y + 76, &label, ink);
+                    justlang::raw(|| {
+                        let label = text::fit(Font::Small, &shown, TILE_W - 12);
+                        text::draw_centered(c, Font::Small, t.x + TILE_W / 2, t.y + 76, &label, ink);
+                    });
                 }
             }
         }

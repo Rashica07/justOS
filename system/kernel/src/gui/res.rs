@@ -139,17 +139,26 @@ fn draw_today(img: &mut Canvas, d: &crate::time::DateTime) {
     use justgfx::Font;
     // The white sheet between the two lines and the number.
     img.fill(Rect::new(30, 33, 68, 55), 0xFFFF_FFFF);
-    let day: String = justlang::weekday(d.weekday as usize).chars().take(3).flat_map(char::to_uppercase).collect();
+    // Three letters (LUN, MON), two in German as calendars there write them (SO).
+    let letters = if justlang::current() == justlang::Lang::De { 2 } else { 3 };
+    let day: String = justlang::weekday(d.weekday as usize).chars().take(letters).flat_map(char::to_uppercase).collect();
     let num = alloc::format!("{}", d.day);
     // Each text with the top of its capitals where the picture has them
     // (y 36 and 60), centred on x 64.
-    let put = |img: &mut Canvas, font: Font, s: &str, size: i32, top: i32, color: u32| {
+    // `bold`: drawn twice a pixel apart, as heavy as the picture's number.
+    let put = |img: &mut Canvas, font: Font, s: &str, size: i32, top: i32, color: u32, bold: bool| {
         let (_, ascent) = text::metrics(font);
-        let w = text::width(font, s);
-        justlang::raw(|| text::draw(img, font, 64 - w / 2, top - (ascent - size * 72 / 100), s, color));
+        let w = text::width(font, s) + bold as i32;
+        let (x, y) = (64 - w / 2, top - (ascent - size * 72 / 100));
+        justlang::raw(|| {
+            text::draw(img, font, x, y, s, color);
+            if bold {
+                text::draw(img, font, x + 1, y, s, color);
+            }
+        });
     };
-    put(img, Font::Caps, &day, 11, 36, 0xFFFF_685F);
-    put(img, Font::Title, &num, 32, 60, 0xFF56_575B);
+    put(img, Font::Caps, &day, 11, 36, 0xFFFF_685F, false);
+    put(img, Font::Title, &num, 32, 60, 0xFF56_575B, true);
 }
 
 /// The justOS logo (`logo.qoi`: the symbol and the wordmark, from the
