@@ -1187,6 +1187,9 @@ static HRESULT get_frame(struct renderer *r, struct d2d_effect *effect, const st
         if (FAILED(hr = ID2D1EffectImpl_PrepareForRender(effect->impl, change)))
         {
             WARN("The effect %p is not ready, hr %#lx.\n", effect, hr);
+            list_remove(&frame->entry);
+            free(frame->inputs);
+            free(frame);
             return hr;
         }
         effect->prepared = true;
@@ -2403,12 +2406,7 @@ static HRESULT turbulence_render(struct renderer *r, const struct frame *f, cons
 static struct d2d_bitmap *wic_bitmap(struct renderer *r, const struct frame *f)
 {
     struct d2d_effect *effect = f->effect;
-    IWICImagingFactory *factory = NULL;
-    IWICFormatConverter *converter = NULL;
-    IWICBitmapSource *bitmap = NULL;
-    D2D1_BITMAP_PROPERTIES1 desc;
     IUnknown *source = NULL;
-    HRESULT hr;
 
     if (FAILED(ID2D1Effect_GetValue(&effect->ID2D1Effect_iface, D2D1_BITMAPSOURCE_PROP_WIC_BITMAP_SOURCE,
             D2D1_PROPERTY_TYPE_UNKNOWN, (BYTE *)&source, sizeof(source))) || !source)
@@ -2421,24 +2419,7 @@ static struct d2d_bitmap *wic_bitmap(struct renderer *r, const struct frame *f)
     if (effect->wic_source) IUnknown_Release(effect->wic_source);
     if (effect->wic_bitmap) ID2D1Bitmap1_Release(&effect->wic_bitmap->ID2D1Bitmap1_iface);
     effect->wic_source = source;
-    effect->wic_bitmap = NULL;
-
-    memset(&desc, 0, sizeof(desc));
-    desc.pixelFormat.format = DXGI_FORMAT_B8G8R8A8_UNORM;
-    desc.pixelFormat.alphaMode = D2D1_ALPHA_MODE_PREMULTIPLIED;
-    desc.dpiX = desc.dpiY = 96.0f;
-    if (FAILED(hr = IUnknown_QueryInterface(source, &IID_IWICBitmapSource, (void **)&bitmap))
-            || FAILED(hr = CoCreateInstance(&CLSID_WICImagingFactory, NULL, CLSCTX_INPROC_SERVER,
-            &IID_IWICImagingFactory, (void **)&factory))
-            || FAILED(hr = IWICImagingFactory_CreateFormatConverter(factory, &converter))
-            || FAILED(hr = IWICFormatConverter_Initialize(converter, bitmap, &GUID_WICPixelFormat32bppPBGRA,
-            WICBitmapDitherTypeNone, NULL, 0.0, WICBitmapPaletteTypeCustom))
-            || FAILED(hr = d2d_bitmap_create_from_wic_bitmap(r->context, (IWICBitmapSource *)converter, &desc,
-            &effect->wic_bitmap)))
-        WARN("Failed to load the picture %p, hr %#lx.\n", source, hr);
-    if (converter) IWICFormatConverter_Release(converter);
-    if (factory) IWICImagingFactory_Release(factory);
-    if (bitmap) IWICBitmapSource_Release(bitmap);
+    d2d_bitmap_load_wic(r->context, source, false, &effect->wic_bitmap);
     return effect->wic_bitmap;
 }
 
@@ -2770,11 +2751,32 @@ static HRESULT straighten_render(struct renderer *r, const struct frame *f, cons
     return hr;
 }
 
+/* The samples of the chroma plane that an area takes its colours from. */
+static D2D1_RECT_L chroma_area(const D2D1_RECT_L *wanted, float c[][4])
+{
+    double x[2] = {wanted->left, wanted->right}, y[2] = {wanted->top, wanted->bottom}, u, v;
+    double left = INFINITY, top = INFINITY, right = -INFINITY, bottom = -INFINITY;
+    D2D1_RECT_L rect;
+    unsigned int i;
+
+    for (i = 0; i < 4; ++i)
+    {
+        u = x[i & 1] * c[0][0] + y[i >> 1] * c[0][2] + c[1][0];
+        v = x[i & 1] * c[0][1] + y[i >> 1] * c[0][3] + c[1][1];
+        left = min(left, u);
+        right = max(right, u);
+        top = min(top, v);
+        bottom = max(bottom, v);
+    }
+    rect = rect_from_floats(left, top, right, bottom);
+    return rect_grow(&rect, 1.0, 1.0);
+}
+
 static HRESULT ycbcr_render(struct renderer *r, const struct frame *f, const D2D1_RECT_L *wanted,
         struct render_image **out)
 {
     struct render_image *inputs[2] = {NULL, NULL};
-    D2D1_RECT_L luma, chroma;
+    D2D1_RECT_L luma, chroma, area;
     float c[3][4] = {{0.0f}}, m[6];
     double sx = 1.0, sy = 1.0, det;
     ID3D11SamplerState *sampler;
@@ -2802,8 +2804,10 @@ static HRESULT ycbcr_render(struct renderer *r, const struct frame *f, const D2D
     c[1][0] = (m[2] * m[5] - m[3] * m[4]) / det / sx;
     c[1][1] = (m[1] * m[4] - m[0] * m[5]) / det / sy;
     sampler = get_sampler(r, D3D11_FILTER_MIN_MAG_MIP_LINEAR, D3D11_TEXTURE_ADDRESS_CLAMP, D3D11_TEXTURE_ADDRESS_CLAMP);
+    area = chroma_area(wanted, c);
+    area = rect_and(&area, &chroma);
     if (SUCCEEDED(hr = input_render(r, f, 0, wanted, &inputs[0]))
-            && SUCCEEDED(hr = input_render(r, f, 1, &chroma, &inputs[1])))
+            && SUCCEEDED(hr = input_render(r, f, 1, &area, &inputs[1])))
     {
         input_place(inputs[1], c[2]);
         hr = shade(r, SHADER_YCBCR, c, sizeof(c), inputs, 2, sampler, NULL, wanted, format_for(inputs, 1), out);
@@ -3390,10 +3394,9 @@ static D2D1_SIZE_F bitmap_scale(struct renderer *r, const struct d2d_bitmap *bit
     return ret;
 }
 
-static HRESULT bitmap_render(struct renderer *r, struct d2d_bitmap *bitmap, const D2D1_RECT_L *wanted,
-        struct render_image **out)
+static HRESULT bitmap_pixels(struct renderer *r, struct d2d_bitmap *bitmap, const struct homography *inverse,
+        bool nearest, const D2D1_RECT_L *wanted, struct render_image **out)
 {
-    D2D1_SIZE_F scale = bitmap_scale(r, bitmap);
     struct render_image *image, *converted;
     HRESULT hr = S_OK;
 
@@ -3410,11 +3413,9 @@ static HRESULT bitmap_render(struct renderer *r, struct d2d_bitmap *bitmap, cons
     image->rect.bottom = bitmap->pixel_size.height;
     image->format = bitmap->format.format;
 
-    if (scale.width != 1.0f || scale.height != 1.0f)
+    if (inverse)
     {
-        const struct homography inverse = {{{1.0 / scale.width, 0, 0}, {0, 1.0 / scale.height, 0}, {0, 0, 1}}};
-
-        hr = transform_image(r, image, &inverse, false, true, wanted, &converted);
+        hr = transform_image(r, image, inverse, nearest, true, wanted, &converted);
         image_release(image);
         if (FAILED(hr)) return hr;
         image = converted;
@@ -3429,6 +3430,55 @@ static HRESULT bitmap_render(struct renderer *r, struct d2d_bitmap *bitmap, cons
     }
     *out = image;
     return S_OK;
+}
+
+static HRESULT bitmap_render(struct renderer *r, struct d2d_bitmap *bitmap, const D2D1_RECT_L *wanted,
+        struct render_image **out)
+{
+    D2D1_SIZE_F scale = bitmap_scale(r, bitmap);
+    const struct homography inverse = {{{1.0 / scale.width, 0, 0}, {0, 1.0 / scale.height, 0}, {0, 0, 1}}};
+
+    return bitmap_pixels(r, bitmap, scale.width != 1.0f || scale.height != 1.0f ? &inverse : NULL, false, wanted, out);
+}
+
+/* Where the pixels of an image source go. */
+static D2D1_RECT_L image_source_place(struct renderer *r, const struct d2d_bitmap *bitmap,
+        const D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES *properties, struct homography *inverse)
+{
+    /* For each orientation, whether x and y are exchanged, and then which of the picture's axes go backwards. */
+    static const struct {bool swap, back_x, back_y;} orientations[] =
+    {
+        {0, 0, 0}, {0, 1, 0}, {0, 1, 1}, {0, 0, 1}, {1, 0, 0}, {1, 0, 1}, {1, 1, 1}, {1, 1, 0},
+    };
+    unsigned int i = properties->orientation - D2D1_ORIENTATION_DEFAULT;
+    double w = bitmap->pixel_size.width, h = bitmap->pixel_size.height, sx = properties->scaleX, sy = properties->scaleY;
+    bool swap = orientations[i].swap;
+
+    if (!(properties->options & D2D1_TRANSFORMED_IMAGE_SOURCE_OPTIONS_DISABLE_DPI_SCALE)
+            && r->context->drawing_state.unitMode != D2D1_UNIT_MODE_PIXELS)
+    {
+        sx *= r->sx;
+        sy *= r->sy;
+    }
+    memset(inverse, 0, sizeof(*inverse));
+    inverse->m[swap ? 1 : 0][0] = (orientations[i].back_x ? -1.0 : 1.0) / (swap ? sy : sx);
+    inverse->m[swap ? 0 : 1][1] = (orientations[i].back_y ? -1.0 : 1.0) / (swap ? sx : sy);
+    inverse->m[2][0] = orientations[i].back_x ? w : 0.0;
+    inverse->m[2][1] = orientations[i].back_y ? h : 0.0;
+    inverse->m[2][2] = 1.0;
+    return rect_from_floats(0, 0, (swap ? h : w) * sx, (swap ? w : h) * sy);
+}
+
+static HRESULT image_source_render(struct renderer *r, struct d2d_bitmap *bitmap,
+        const D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES *properties, const D2D1_RECT_L *wanted, struct render_image **out)
+{
+    struct homography inverse;
+    bool same;
+
+    image_source_place(r, bitmap, properties, &inverse);
+    same = inverse.m[0][0] == 1.0 && inverse.m[1][1] == 1.0;
+    return bitmap_pixels(r, bitmap, same ? NULL : &inverse,
+            properties->interpolationMode == D2D1_INTERPOLATION_MODE_NEAREST_NEIGHBOR, wanted, out);
 }
 
 static HRESULT command_list_render(struct renderer *r, ID2D1CommandList *list, const D2D1_RECT_L *wanted,
@@ -3456,7 +3506,10 @@ static HRESULT command_list_render(struct renderer *r, ID2D1CommandList *list, c
 
 static HRESULT source_bounds(struct renderer *r, const struct source *source, D2D1_RECT_L *rect)
 {
+    D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES placed;
     struct cached_bounds *cached;
+    struct homography inverse;
+    struct d2d_bitmap *bitmap;
     struct d2d_effect *effect;
     struct source output;
     struct frame *frame;
@@ -3499,8 +3552,7 @@ static HRESULT source_bounds(struct renderer *r, const struct source *source, D2
     }
     else if (SUCCEEDED(ID2D1Image_QueryInterface(source->image, &IID_ID2D1Bitmap, (void **)&object)))
     {
-        struct d2d_bitmap *bitmap = unsafe_impl_from_ID2D1Bitmap((ID2D1Bitmap *)object);
-        D2D1_SIZE_F scale = bitmap_scale(r, bitmap);
+        D2D1_SIZE_F scale = bitmap_scale(r, bitmap = unsafe_impl_from_ID2D1Bitmap((ID2D1Bitmap *)object));
 
         *rect = rect_from_floats(0, 0, bitmap->pixel_size.width * scale.width, bitmap->pixel_size.height * scale.height);
         IUnknown_Release(object);
@@ -3514,6 +3566,11 @@ static HRESULT source_bounds(struct renderer *r, const struct source *source, D2
             *rect = rect_from_floats(bounds.left * (double)r->sx, bounds.top * (double)r->sy,
                     bounds.right * (double)r->sx, bounds.bottom * (double)r->sy);
         IUnknown_Release(object);
+    }
+    else if ((bitmap = d2d_image_source_get_bitmap(source->image, &placed)))
+    {
+        *rect = image_source_place(r, bitmap, &placed, &inverse);
+        hr = S_OK;
     }
     else
     {
@@ -3538,7 +3595,9 @@ static HRESULT source_bounds(struct renderer *r, const struct source *source, D2
 static HRESULT source_render(struct renderer *r, const struct source *source, const D2D1_RECT_L *wanted,
         struct render_image **out)
 {
+    D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES placed;
     struct cached_image *cached;
+    struct d2d_bitmap *bitmap;
     struct d2d_effect *effect;
     D2D1_RECT_L bounds, area;
     struct source output;
@@ -3592,6 +3651,10 @@ static HRESULT source_render(struct renderer *r, const struct source *source, co
     {
         hr = command_list_render(r, (ID2D1CommandList *)object, &area, out);
         IUnknown_Release(object);
+    }
+    else if ((bitmap = d2d_image_source_get_bitmap(source->image, &placed)))
+    {
+        hr = image_source_render(r, bitmap, &placed, &area, out);
     }
     else
     {

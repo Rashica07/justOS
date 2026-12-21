@@ -899,6 +899,19 @@ dal browser (`scripts/gui/winapps31.steps`). L'installatore con `--silent`
 ha un errore noto anche su Windows ("InconsistentInstallerState"): Discord si
 avvia comunque con `Discord.exe --squirrel-firstrun`.
 
+**Direct2D e DirectWrite.** Sono quelli di Wine 11.23, costruiti dentro Wine
+10.0, con quello che nessun Wine fa (`tools/linux/wine/newer/`): i 64 effetti
+di Windows 10 (sfocature, ombre, luci, matrici di colore, trasformazioni,
+fusioni, istogramma, tabelle di colore 3D) e quelli del programma, con i suoi
+shader di pixel e di calcolo; i livelli con maschera; i modi di fusione e di
+composizione; i gradienti in spazio lineare, i pennelli su maschere e reti di
+triangoli; le linee tratteggiate con punte e giunzioni; unione, intersezione,
+differenza, contorno e allargamento delle forme; i profili ICC dei contesti
+di colore. Mancano ancora l'inchiostro, le reti di sfumatura, l'SVG, i
+metafile e la stampa. `scripts/gui/src/d2deffects.cpp` li prova uno per uno,
+guardando i pixel. Con questo DirectWrite i programmi con Qt 6.11 (KeePassXC
+2.8) mostrano il testo.
+
 **Finestre minimizzate.** Il driver Wayland di Wine 10 non chiedeva mai di
 minimizzare una finestra: una finestra minimizzata dal suo programma (il
 suo pulsante, `ShowWindow(SW_MINIMIZE)`, o `start /min`) restava sullo

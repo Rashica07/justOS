@@ -1283,3 +1283,362 @@ HRESULT d2d_command_list_draw(ID2D1CommandList *list, struct d2d_device_context 
     ID2D1DeviceContext_Release(target);
     return hr;
 }
+
+/* A picture as Direct2D's own copy, whatever its format is. */
+HRESULT d2d_bitmap_load_wic(struct d2d_device_context *context, IUnknown *source, bool opaque, struct d2d_bitmap **bitmap)
+{
+    IWICImagingFactory *factory = NULL;
+    IWICFormatConverter *converter = NULL;
+    IWICBitmapSource *picture = NULL;
+    D2D1_BITMAP_PROPERTIES1 desc;
+    HRESULT hr;
+
+    *bitmap = NULL;
+    memset(&desc, 0, sizeof(desc));
+    desc.pixelFormat.format = DXGI_FORMAT_B8G8R8A8_UNORM;
+    desc.pixelFormat.alphaMode = opaque ? D2D1_ALPHA_MODE_IGNORE : D2D1_ALPHA_MODE_PREMULTIPLIED;
+    desc.dpiX = desc.dpiY = 96.0f;
+    if (FAILED(hr = IUnknown_QueryInterface(source, &IID_IWICBitmapSource, (void **)&picture))
+            || FAILED(hr = CoCreateInstance(&CLSID_WICImagingFactory, NULL, CLSCTX_INPROC_SERVER,
+            &IID_IWICImagingFactory, (void **)&factory))
+            || FAILED(hr = IWICImagingFactory_CreateFormatConverter(factory, &converter))
+            || FAILED(hr = IWICFormatConverter_Initialize(converter, picture,
+            opaque ? &GUID_WICPixelFormat32bppBGR : &GUID_WICPixelFormat32bppPBGRA,
+            WICBitmapDitherTypeNone, NULL, 0.0, WICBitmapPaletteTypeCustom))
+            || FAILED(hr = d2d_bitmap_create_from_wic_bitmap(context, (IWICBitmapSource *)converter, &desc, bitmap)))
+        WARN("Failed to load the picture %p, hr %#lx.\n", source, hr);
+    if (converter) IWICFormatConverter_Release(converter);
+    if (factory) IWICImagingFactory_Release(factory);
+    if (picture) IWICBitmapSource_Release(picture);
+    return hr;
+}
+
+/* Images taken from a WIC picture or a DXGI surface. */
+
+struct d2d_image_source
+{
+    ID2D1ImageSourceFromWic ID2D1ImageSourceFromWic_iface;
+    LONG refcount;
+
+    ID2D1Factory *factory;
+    IWICBitmapSource *source;
+    bool from_wic;
+    struct d2d_bitmap *bitmap;
+};
+
+static inline struct d2d_image_source *impl_from_ID2D1ImageSourceFromWic(ID2D1ImageSourceFromWic *iface)
+{
+    return CONTAINING_RECORD(iface, struct d2d_image_source, ID2D1ImageSourceFromWic_iface);
+}
+
+static HRESULT STDMETHODCALLTYPE d2d_image_source_QueryInterface(ID2D1ImageSourceFromWic *iface, REFIID iid, void **out)
+{
+    TRACE("iface %p, iid %s, out %p.\n", iface, debugstr_guid(iid), out);
+
+    if ((IsEqualGUID(iid, &IID_ID2D1ImageSourceFromWic) && impl_from_ID2D1ImageSourceFromWic(iface)->from_wic)
+            || IsEqualGUID(iid, &IID_ID2D1ImageSource)
+            || IsEqualGUID(iid, &IID_ID2D1Image)
+            || IsEqualGUID(iid, &IID_ID2D1Resource)
+            || IsEqualGUID(iid, &IID_IUnknown))
+    {
+        ID2D1ImageSourceFromWic_AddRef(iface);
+        *out = iface;
+        return S_OK;
+    }
+
+    WARN("%s not implemented, returning E_NOINTERFACE.\n", debugstr_guid(iid));
+    *out = NULL;
+    return E_NOINTERFACE;
+}
+
+static ULONG STDMETHODCALLTYPE d2d_image_source_AddRef(ID2D1ImageSourceFromWic *iface)
+{
+    struct d2d_image_source *source = impl_from_ID2D1ImageSourceFromWic(iface);
+    ULONG refcount = InterlockedIncrement(&source->refcount);
+
+    TRACE("%p increasing refcount to %lu.\n", iface, refcount);
+    return refcount;
+}
+
+static ULONG STDMETHODCALLTYPE d2d_image_source_Release(ID2D1ImageSourceFromWic *iface)
+{
+    struct d2d_image_source *source = impl_from_ID2D1ImageSourceFromWic(iface);
+    ULONG refcount = InterlockedDecrement(&source->refcount);
+
+    TRACE("%p decreasing refcount to %lu.\n", iface, refcount);
+    if (!refcount)
+    {
+        ID2D1Bitmap1_Release(&source->bitmap->ID2D1Bitmap1_iface);
+        if (source->source) IWICBitmapSource_Release(source->source);
+        ID2D1Factory_Release(source->factory);
+        free(source);
+    }
+    return refcount;
+}
+
+static void STDMETHODCALLTYPE d2d_image_source_GetFactory(ID2D1ImageSourceFromWic *iface, ID2D1Factory **factory)
+{
+    TRACE("iface %p, factory %p.\n", iface, factory);
+    ID2D1Factory_AddRef(*factory = impl_from_ID2D1ImageSourceFromWic(iface)->factory);
+}
+
+static HRESULT STDMETHODCALLTYPE d2d_image_source_OfferResources(ID2D1ImageSourceFromWic *iface)
+{
+    TRACE("iface %p.\n", iface);
+    return S_OK;
+}
+
+static HRESULT STDMETHODCALLTYPE d2d_image_source_TryReclaimResources(ID2D1ImageSourceFromWic *iface, BOOL *discarded)
+{
+    TRACE("iface %p, discarded %p.\n", iface, discarded);
+    if (discarded) *discarded = FALSE;
+    return S_OK;
+}
+
+/* The whole picture is always there. */
+static HRESULT STDMETHODCALLTYPE d2d_image_source_EnsureCached(ID2D1ImageSourceFromWic *iface, const D2D1_RECT_U *rect)
+{
+    TRACE("iface %p, rect %p.\n", iface, rect);
+    return S_OK;
+}
+
+static HRESULT STDMETHODCALLTYPE d2d_image_source_TrimCache(ID2D1ImageSourceFromWic *iface, const D2D1_RECT_U *rect)
+{
+    TRACE("iface %p, rect %p.\n", iface, rect);
+    return S_OK;
+}
+
+static void STDMETHODCALLTYPE d2d_image_source_GetSource(ID2D1ImageSourceFromWic *iface, IWICBitmapSource **source)
+{
+    TRACE("iface %p, source %p.\n", iface, source);
+    if ((*source = impl_from_ID2D1ImageSourceFromWic(iface)->source)) IWICBitmapSource_AddRef(*source);
+}
+
+static const ID2D1ImageSourceFromWicVtbl d2d_image_source_vtbl =
+{
+    d2d_image_source_QueryInterface,
+    d2d_image_source_AddRef,
+    d2d_image_source_Release,
+    d2d_image_source_GetFactory,
+    d2d_image_source_OfferResources,
+    d2d_image_source_TryReclaimResources,
+    d2d_image_source_EnsureCached,
+    d2d_image_source_TrimCache,
+    d2d_image_source_GetSource,
+};
+
+static HRESULT image_source_create(struct d2d_device_context *context, struct d2d_image_source **out)
+{
+    if (!(*out = calloc(1, sizeof(**out)))) return E_OUTOFMEMORY;
+    (*out)->ID2D1ImageSourceFromWic_iface.lpVtbl = &d2d_image_source_vtbl;
+    (*out)->refcount = 1;
+    ID2D1Factory_AddRef((*out)->factory = context->factory);
+    return S_OK;
+}
+
+HRESULT d2d_image_source_create_from_wic(struct d2d_device_context *context, IWICBitmapSource *source,
+        D2D1_IMAGE_SOURCE_LOADING_OPTIONS options, D2D1_ALPHA_MODE alpha_mode, ID2D1ImageSourceFromWic **out)
+{
+    struct d2d_image_source *object;
+    struct d2d_bitmap *bitmap;
+    HRESULT hr;
+
+    *out = NULL;
+    if (!source) return E_INVALIDARG;
+    if (FAILED(hr = d2d_bitmap_load_wic(context, (IUnknown *)source, alpha_mode == D2D1_ALPHA_MODE_IGNORE, &bitmap)))
+        return hr;
+    if (FAILED(hr = image_source_create(context, &object)))
+    {
+        ID2D1Bitmap1_Release(&bitmap->ID2D1Bitmap1_iface);
+        return hr;
+    }
+    object->bitmap = bitmap;
+    object->from_wic = true;
+    if (!(options & D2D1_IMAGE_SOURCE_LOADING_OPTIONS_RELEASE_SOURCE))
+        IWICBitmapSource_AddRef(object->source = source);
+    TRACE("Created image source %p.\n", object);
+    *out = &object->ID2D1ImageSourceFromWic_iface;
+    return S_OK;
+}
+
+HRESULT d2d_image_source_create_from_dxgi(struct d2d_device_context *context, IDXGISurface **surfaces, UINT32 count,
+        DXGI_COLOR_SPACE_TYPE space, ID2D1ImageSource **out)
+{
+    struct d2d_image_source *object;
+    D2D1_BITMAP_PROPERTIES1 desc;
+    struct d2d_bitmap *bitmap;
+    DXGI_SURFACE_DESC surface;
+    HRESULT hr;
+
+    *out = NULL;
+    if (!surfaces || !count) return E_INVALIDARG;
+    if (FAILED(hr = IDXGISurface_GetDesc(surfaces[0], &surface))) return hr;
+    memset(&desc, 0, sizeof(desc));
+    desc.dpiX = desc.dpiY = 96.0f;
+    desc.pixelFormat.format = surface.Format;
+    desc.pixelFormat.alphaMode = D2D1_ALPHA_MODE_PREMULTIPLIED;
+    switch (surface.Format)
+    {
+        case DXGI_FORMAT_B8G8R8X8_UNORM:
+        case DXGI_FORMAT_B8G8R8X8_UNORM_SRGB:
+            desc.pixelFormat.alphaMode = D2D1_ALPHA_MODE_IGNORE;
+            break;
+        case DXGI_FORMAT_B8G8R8A8_UNORM:
+        case DXGI_FORMAT_B8G8R8A8_UNORM_SRGB:
+        case DXGI_FORMAT_R8G8B8A8_UNORM:
+        case DXGI_FORMAT_R8G8B8A8_UNORM_SRGB:
+        case DXGI_FORMAT_R10G10B10A2_UNORM:
+        case DXGI_FORMAT_R16G16B16A16_UNORM:
+        case DXGI_FORMAT_R16G16B16A16_FLOAT:
+        case DXGI_FORMAT_R32G32B32A32_FLOAT:
+            break;
+        default:
+            FIXME("Unhandled format %#x, colour space %u.\n", surface.Format, space);
+            return D2DERR_UNSUPPORTED_PIXEL_FORMAT;
+    }
+    if (count > 1)
+    {
+        FIXME("Unhandled count of surfaces %u.\n", count);
+        return E_NOTIMPL;
+    }
+    if (FAILED(hr = d2d_bitmap_create_shared(context, &IID_IDXGISurface, surfaces[0], &desc, &bitmap))) return hr;
+    if (FAILED(hr = image_source_create(context, &object)))
+    {
+        ID2D1Bitmap1_Release(&bitmap->ID2D1Bitmap1_iface);
+        return hr;
+    }
+    object->bitmap = bitmap;
+    TRACE("Created image source %p.\n", object);
+    *out = (ID2D1ImageSource *)&object->ID2D1ImageSourceFromWic_iface;
+    return S_OK;
+}
+
+struct d2d_transformed_image_source
+{
+    ID2D1TransformedImageSource ID2D1TransformedImageSource_iface;
+    LONG refcount;
+
+    ID2D1Factory *factory;
+    ID2D1ImageSource *source;
+    D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES properties;
+};
+
+static inline struct d2d_transformed_image_source *impl_from_ID2D1TransformedImageSource(ID2D1TransformedImageSource *iface)
+{
+    return CONTAINING_RECORD(iface, struct d2d_transformed_image_source, ID2D1TransformedImageSource_iface);
+}
+
+static HRESULT STDMETHODCALLTYPE d2d_transformed_image_source_QueryInterface(ID2D1TransformedImageSource *iface,
+        REFIID iid, void **out)
+{
+    TRACE("iface %p, iid %s, out %p.\n", iface, debugstr_guid(iid), out);
+
+    if (IsEqualGUID(iid, &IID_ID2D1TransformedImageSource)
+            || IsEqualGUID(iid, &IID_ID2D1Image)
+            || IsEqualGUID(iid, &IID_ID2D1Resource)
+            || IsEqualGUID(iid, &IID_IUnknown))
+    {
+        ID2D1TransformedImageSource_AddRef(iface);
+        *out = iface;
+        return S_OK;
+    }
+
+    WARN("%s not implemented, returning E_NOINTERFACE.\n", debugstr_guid(iid));
+    *out = NULL;
+    return E_NOINTERFACE;
+}
+
+static ULONG STDMETHODCALLTYPE d2d_transformed_image_source_AddRef(ID2D1TransformedImageSource *iface)
+{
+    struct d2d_transformed_image_source *source = impl_from_ID2D1TransformedImageSource(iface);
+    ULONG refcount = InterlockedIncrement(&source->refcount);
+
+    TRACE("%p increasing refcount to %lu.\n", iface, refcount);
+    return refcount;
+}
+
+static ULONG STDMETHODCALLTYPE d2d_transformed_image_source_Release(ID2D1TransformedImageSource *iface)
+{
+    struct d2d_transformed_image_source *source = impl_from_ID2D1TransformedImageSource(iface);
+    ULONG refcount = InterlockedDecrement(&source->refcount);
+
+    TRACE("%p decreasing refcount to %lu.\n", iface, refcount);
+    if (!refcount)
+    {
+        ID2D1ImageSource_Release(source->source);
+        ID2D1Factory_Release(source->factory);
+        free(source);
+    }
+    return refcount;
+}
+
+static void STDMETHODCALLTYPE d2d_transformed_image_source_GetFactory(ID2D1TransformedImageSource *iface,
+        ID2D1Factory **factory)
+{
+    TRACE("iface %p, factory %p.\n", iface, factory);
+    ID2D1Factory_AddRef(*factory = impl_from_ID2D1TransformedImageSource(iface)->factory);
+}
+
+static void STDMETHODCALLTYPE d2d_transformed_image_source_GetSource(ID2D1TransformedImageSource *iface,
+        ID2D1ImageSource **source)
+{
+    TRACE("iface %p, source %p.\n", iface, source);
+    ID2D1ImageSource_AddRef(*source = impl_from_ID2D1TransformedImageSource(iface)->source);
+}
+
+static void STDMETHODCALLTYPE d2d_transformed_image_source_GetProperties(ID2D1TransformedImageSource *iface,
+        D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES *properties)
+{
+    TRACE("iface %p, properties %p.\n", iface, properties);
+    *properties = impl_from_ID2D1TransformedImageSource(iface)->properties;
+}
+
+static const ID2D1TransformedImageSourceVtbl d2d_transformed_image_source_vtbl =
+{
+    d2d_transformed_image_source_QueryInterface,
+    d2d_transformed_image_source_AddRef,
+    d2d_transformed_image_source_Release,
+    d2d_transformed_image_source_GetFactory,
+    d2d_transformed_image_source_GetSource,
+    d2d_transformed_image_source_GetProperties,
+};
+
+HRESULT d2d_transformed_image_source_create(ID2D1Factory *factory, ID2D1ImageSource *source,
+        const D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES *properties, ID2D1TransformedImageSource **out)
+{
+    struct d2d_transformed_image_source *object;
+
+    *out = NULL;
+    if (!source || !properties || !(properties->scaleX > 0.0f) || !(properties->scaleY > 0.0f)
+            || properties->orientation < D2D1_ORIENTATION_DEFAULT
+            || properties->orientation > D2D1_ORIENTATION_ROTATE_CLOCKWISE90)
+        return E_INVALIDARG;
+    if (!(object = calloc(1, sizeof(*object)))) return E_OUTOFMEMORY;
+    object->ID2D1TransformedImageSource_iface.lpVtbl = &d2d_transformed_image_source_vtbl;
+    object->refcount = 1;
+    ID2D1Factory_AddRef(object->factory = factory);
+    ID2D1ImageSource_AddRef(object->source = source);
+    object->properties = *properties;
+    TRACE("Created transformed image source %p.\n", object);
+    *out = &object->ID2D1TransformedImageSource_iface;
+    return S_OK;
+}
+
+/* The pixels of an image source and how they are placed; NULL for any other image. */
+struct d2d_bitmap *d2d_image_source_get_bitmap(ID2D1Image *image, D2D1_TRANSFORMED_IMAGE_SOURCE_PROPERTIES *properties)
+{
+    memset(properties, 0, sizeof(*properties));
+    properties->orientation = D2D1_ORIENTATION_DEFAULT;
+    properties->scaleX = properties->scaleY = 1.0f;
+    properties->interpolationMode = D2D1_INTERPOLATION_MODE_LINEAR;
+    if (image->lpVtbl == (const ID2D1ImageVtbl *)&d2d_transformed_image_source_vtbl)
+    {
+        struct d2d_transformed_image_source *object
+                = impl_from_ID2D1TransformedImageSource((ID2D1TransformedImageSource *)image);
+
+        *properties = object->properties;
+        image = (ID2D1Image *)object->source;
+    }
+    if (image->lpVtbl != (const ID2D1ImageVtbl *)&d2d_image_source_vtbl) return NULL;
+    return impl_from_ID2D1ImageSourceFromWic((ID2D1ImageSourceFromWic *)image)->bitmap;
+}

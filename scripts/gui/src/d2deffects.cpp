@@ -8,6 +8,7 @@
 #include <d3d11.h>
 #include <dxgi.h>
 #include <d2d1.h>
+#include <wincodec.h>
 #include <d2d1_1.h>
 #include <d2d1effects.h>
 #include <d2d1effectauthor.h>
@@ -317,6 +318,52 @@ static void one(ID2D1Effect *e, void *image)
     begin(0, 0, 0, 0); draw(e, 0, 0); end();
 }
 
+/* Pictures drawn as image sources, as they are and turned: ID2D1DeviceContext2's
+ * CreateImageSourceFromWic and CreateTransformedImageSource. */
+static void image_sources(IUnknown *dc2)
+{
+    /* Left to right red, green; the row below blue, white; each square of 8. */
+    static DWORD pixels[16 * 16];
+    struct { UINT32 orientation; float sx, sy; UINT32 mode, options; } placed = {1, 1, 1, 0, 0};
+    IWICImagingFactory *wic = NULL;
+    IWICBitmap *picture = NULL;
+    IUnknown *source = NULL, *turned;
+    void **vtbl = *(void ***)dc2;
+    HRESULT hr;
+    /* What is at the top left and the top right for each orientation. */
+    static const DWORD corners[8][2] = {{0xffff0000, 0xff00ff00}, {0xff00ff00, 0xffff0000}, {0xffffffff, 0xff0000ff},
+            {0xff0000ff, 0xffffffff}, {0xffff0000, 0xff0000ff}, {0xff0000ff, 0xffff0000}, {0xffffffff, 0xff00ff00},
+            {0xff00ff00, 0xffffffff}};
+    int i;
+
+    for (i = 0; i < 256; ++i) pixels[i] = i & 8 ? (i >= 128 ? 0xffffffff : 0xff00ff00) : (i >= 128 ? 0xff0000ff : 0xffff0000);
+    CoInitialize(NULL);
+    CoCreateInstance(CLSID_WICImagingFactory, NULL, CLSCTX_INPROC_SERVER, IID_IWICImagingFactory, (void **)&wic);
+    if (wic) wic->CreateBitmapFromMemory(16, 16, GUID_WICPixelFormat32bppBGRA, 64, sizeof(pixels), (BYTE *)pixels, &picture);
+    hr = ((HRESULT (WINAPI *)(void *, IWICBitmapSource *, UINT32, UINT32, IUnknown **))vtbl[98])(dc2, picture, 0, 0, &source);
+    check_true("image source", SUCCEEDED(hr) && source);
+    if (!source) return;
+    begin(0, 0, 0, 0); dc->DrawImage((ID2D1Image *)source); end();
+    check("image source", 4, 4, 0xffff0000, 1); check("image source", 12, 4, 0xff00ff00, 1);
+    check("image source", 4, 12, 0xff0000ff, 1); check("image source", 20, 4, 0, 0);
+    for (i = 0; i < 8; ++i)
+    {
+        turned = NULL;
+        placed.orientation = i + 1;
+        placed.sx = i & 1 ? 1.0f : .5f;
+        hr = ((HRESULT (WINAPI *)(void *, IUnknown *, const void *, IUnknown **))vtbl[105])(dc2, source, &placed, &turned);
+        check_true("turned image source", SUCCEEDED(hr) && turned);
+        if (!turned) continue;
+        begin(0, 0, 0, 0); dc->DrawImage((ID2D1Image *)turned); end();
+        check("turned image source, left", 2, 4, corners[i][0], 1);
+        check("turned image source, right", (int)(12 * placed.sx), 4, corners[i][1], 1);
+        turned->Release();
+    }
+    check_true("image source goes", !source->Release());
+    picture->Release();
+    wic->Release();
+}
+
 static void newer_effects(void)
 {
     ID2D1Bitmap1 *red = halves(0xffff0000, 0xffff0000, 24), *grey = halves(0xff404040, 0xffc0c0c0, 24);
@@ -404,6 +451,7 @@ static void newer_effects(void)
             e = effect(CLSID_LookupTable3D); set(e, 0, &table, sizeof(table)); one(e, red);
             check("lookup table", 5, 5, 0xff0000ff, 1);
         }
+        image_sources(dc2);
         dc2->Release();
     }
 }

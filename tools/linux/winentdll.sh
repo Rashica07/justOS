@@ -120,6 +120,8 @@
 #    Direct3D devices of a program (Office draws on one, composes on another);
 #  - dxgi-sequential-keep-contents.patch: after a present the back buffer of a
 #    sequential swap chain holds the frame presented, which Office draws on;
+#  - dxgi-warp-adapter.patch: EnumWarpAdapter gives the first adapter; Paint.NET
+#    stopped without one;
 #  - windows-storage-datawriter.patch: Windows.Storage.Streams.DataWriter,
 #    which Telegram Desktop creates when it starts (it closed at once
 #    without it); what is written is kept in memory;

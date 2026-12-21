@@ -19,6 +19,11 @@ wait 10
 serial ./sh -c "echo effects; grep -a -E '(warn|fixme|err):d2d' /home/pdn.log | sed 's/^[0-9a-f]*://; s/fixme/fxm/; s/0x[0-9A-Fa-f]*/P/g; s/00000[0-9A-Fa-f]*/P/g' | sort | uniq -c | sort -rn | head -n 120"
 wait 10
 serial ./sh -c "echo others; grep -a -v -E 'd2d|winediag|init_peb' /home/pdn.log | sed 's/fixme/fxm/' | cut -c1-280 | tail -n 150"
+wait 10
+# What of DirectComposition and Direct2D its libraries name, and its own report.
+serial ./sh -c "echo names; cat /home/pdn/PaintDotNet.*.dll | grep -a -o -E 'DComposition[A-Za-z0-9]*|ID2D1[A-Za-z0-9]*|IDXGI[A-Za-z0-9]*|DwmExtend[A-Za-z]*|CreateSwapChainFor[A-Za-z]*' | sort | uniq -c | sort -rn | head -n 150"
+wait 20
+serial ./sh -c "echo reports; find /home -path '*paint.net*' -name '*.txt' -o -path '*paint.net*' -name '*.log' | head; find /home -name 'pdncrash*' -exec head -c 6000 {} \;"
 wait 20
 shot paintnet2
 serial shutdown
