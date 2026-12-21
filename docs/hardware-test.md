@@ -79,3 +79,14 @@ sua interruzione: segnala ritardi e consumo di batteria.
    non c'è. NVIDIA: solo riconoscimento e schermo.
 4. Se lo schermo si blocca o diventa nero, riavvia con un'altra scheda o
    senza il driver e riporta l'ultima riga `stage` vista.
+
+## Memoria UFS (`ufs`)
+
+Mai provato su un chip vero, solo in QEMU. Su un portatile o tablet con
+memoria UFS, avviando da chiavetta e **senza formattare** il disco:
+
+- [ ] `drivers` mostra `ufs` attivo e `disks` elenca l'unità con la capienza giusta
+- [ ] il registro (`log`) dice a che velocità va il collegamento: "high speed" è quella attesa, "low speed" vuol dire che il cambio non è riuscito
+- [ ] un file letto dal disco è identico all'originale
+- [ ] solo su un disco sacrificabile: `format`, scrittura di un file grande, `check`
+- [ ] dopo la sospensione il disco risponde ancora
