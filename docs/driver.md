@@ -533,6 +533,12 @@ entrambe le quattro strisce devono tornare giuste. Alla fine la webcam
 viene staccata mentre un programma la legge: `DQBUF` deve dare `ENODEV` e
 `poll` un errore, invece di aspettare per sempre.
 
+I programmi trovano le webcam elencando `/dev` e leggendo
+`/sys/class/video4linux` e `/sys/dev/char/81:N`. Con la stessa webcam
+emulata sono stati provati a mano, fuori da `make test-cam`, anche
+`v4l2-ctl` (elenco, formati, `--stream-mmap`) e `ffmpeg -f v4l2` (cinque
+immagini, e una registrazione MPEG-4) di Ubuntu 24.04. Un browser no.
+
 ### Bluetooth
 
 `btusb` è il driver dei controller Bluetooth USB: la classe standard

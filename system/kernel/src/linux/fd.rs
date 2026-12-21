@@ -382,6 +382,22 @@ fn virtual_dir(text: &str) -> Option<Vec<(String, bool)>> {
         }
         return Some(v);
     }
+    if text.trim_end_matches('/') == "/dev" {
+        // What the disk has there, and the nodes made here: browsers and
+        // v4l2-ctl look for the cameras by listing the folder.
+        if let Ok(real) = linux_path("/dev").and_then(|p| fs::list_dir(&p).map_err(|e| -errno(user::fs_error(e)))) {
+            v.extend(real.into_iter().map(|(e, st)| (e.name, st.kind == justfs::Kind::Dir)));
+        }
+        let mut made = entries(&["full", "null", "random", "tty", "urandom", "zero"], false);
+        made.retain(|(n, _)| virtual_file(&alloc::format!("/dev/{n}")).is_some());
+        made.extend(super::v4l2::nodes().map(|n| (n, false)));
+        if super::drm::dir("/dev/dri").is_some() {
+            made.push((String::from("dri"), true));
+        }
+        made.retain(|(n, _)| !v.iter().any(|(m, _)| m == n));
+        v.extend(made);
+        return Some(v);
+    }
     let (pid, name) = proc_of(text.trim_end_matches('/'))?;
     match name {
         "" => {
@@ -594,7 +610,7 @@ fn virtual_file(text: &str) -> Option<Kind> {
         _ if super::ashmem::device(text) => Some(Kind::Ashmem(super::ashmem::open())),
         justdk::wlbridge::DEVICE => super::wayland::open_device().map(Kind::Wayland),
         t if t.starts_with("/dev/dri/") || t.starts_with("/sys/dev/char/226:") => super::drm::file(t),
-        t if t.starts_with("/sys/class/video4linux/") => super::v4l2::sys_file(t).and_then(data),
+        t if t.starts_with("/sys/class/video4linux/") || t.starts_with("/sys/dev/char/81:") => super::v4l2::sys_file(t).and_then(data),
         "/etc/resolv.conf" => {
             let dns = crate::net::dns_server().map(|ip| alloc::format!("{ip}")).unwrap_or_else(|| String::from("10.0.2.3"));
             data(alloc::format!("nameserver {dns}\n"))

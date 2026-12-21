@@ -152,21 +152,34 @@ pub fn device(text: &str) -> Option<u32> {
     ((n as usize) < camera::list().len()).then_some(n)
 }
 
+/// The names of the cameras in /dev.
+pub fn nodes() -> impl Iterator<Item = String> {
+    (0..camera::list().len()).map(|n| format!("video{n}"))
+}
+
 /// The rdev of `/dev/videoN`.
 pub fn rdev(index: u32) -> u64 {
     MAJOR << 8 | index as u64
 }
 
+/// The camera whose sysfs folder `text` is or is in, and the rest of the
+/// path: by class, or by device number (v4l2-ctl tells what a node is from
+/// `/sys/dev/char/81:N/uevent`).
+fn sys_split(text: &str) -> Option<(usize, &str)> {
+    let rest = text.strip_prefix("/sys/class/video4linux/video").or_else(|| text.strip_prefix("/sys/dev/char/81:"))?;
+    let (n, file) = rest.split_once('/').unwrap_or((rest, ""));
+    Some((n.parse().ok()?, file))
+}
+
 /// The sysfs files that name the cameras (`/sys/class/video4linux/videoN/name`).
 pub fn sys_file(text: &str) -> Option<String> {
-    let rest = text.strip_prefix("/sys/class/video4linux/video")?;
-    let (n, file) = rest.split_once('/')?;
-    let n: usize = n.parse().ok()?;
+    let (n, file) = sys_split(text)?;
     let cam = camera::list().into_iter().nth(n)?;
     match file {
         "name" => Some(format!("{}\n", cam.name)),
         "index" => Some(String::from("0\n")),
         "dev" => Some(format!("{MAJOR}:{n}\n")),
+        "uevent" => Some(format!("MAJOR={MAJOR}\nMINOR={n}\nDEVNAME=video{n}\n")),
         _ => None,
     }
 }
@@ -179,11 +192,11 @@ pub fn sys_dir(text: &str) -> Option<Vec<(String, bool)>> {
         v.extend((0..camera::list().len()).map(|n| (format!("video{n}"), true)));
         return Some(v);
     }
-    let n: usize = text.strip_prefix("/sys/class/video4linux/video")?.parse().ok()?;
+    let (n, "") = sys_split(text)? else { return None };
     if n >= camera::list().len() {
         return None;
     }
-    v.extend(["name", "index", "dev"].iter().map(|f| (String::from(*f), false)));
+    v.extend(["name", "index", "dev", "uevent"].iter().map(|f| (String::from(*f), false)));
     Some(v)
 }
 
