@@ -47,6 +47,10 @@ const OP_RTL_ROM_VERSION: u16 = 0xFC6D;
 const EV_COMMAND_COMPLETE: u8 = 0x0E;
 const EV_COMMAND_STATUS: u8 = 0x0F;
 const MANUFACTURER_REALTEK: u16 = 0x005D;
+const MANUFACTURER_INTEL: u16 = 0x0002;
+const OP_INTEL_READ_VERSION: u16 = 0xFC05;
+const OP_INTEL_SECURE_SEND: u16 = 0xFC09;
+const OP_INTEL_RESET: u16 = 0xFC01;
 /// Bytes of patch per download command.
 const RTL_FRAG_LEN: usize = 252;
 
@@ -447,6 +451,126 @@ impl Bt {
         Ok(())
     }
 
+    // ------------------------------------------------------------------
+    // Intel (AX200, AX201, AX210, AX211): the TLV generation of btintel.
+    // Written from memory of Linux's btintel without its source or a
+    // controller at hand: UNVERIFIED, never run against a real chip.
+
+    /// The TLV version: (CNVi, CNVR, image type, signature type).
+    fn intel_version(&self) -> Option<(u32, u32, u8, u8)> {
+        let r = self.command(OP_INTEL_READ_VERSION, &[0xFF]).ok()?;
+        if r.first() != Some(&0) {
+            return None;
+        }
+        let (mut cnvi, mut cnvr, mut image, mut sbe) = (0, 0, 0, 0);
+        let mut at = 1;
+        while at + 2 <= r.len() {
+            let (t, l) = (r[at], r[at + 1] as usize);
+            let v = r.get(at + 2..at + 2 + l)?;
+            match (t, l) {
+                (0x10, 4) => cnvi = le32(v, 0)?,
+                (0x11, 4) => cnvr = le32(v, 0)?,
+                (0x1C, 1) => image = v[0],
+                (0x2F, 1) => sbe = v[0],
+                _ => {}
+            }
+            at += 2 + l;
+        }
+        Some((cnvi, cnvr, image, sbe))
+    }
+
+    /// Vendor command 0xFC09: a type byte (0 CSS header, 1 payload, 2
+    /// signature, 3 public key) and up to 252 bytes.
+    fn intel_secure_send(&self, kind: u8, data: &[u8]) -> Result<(), Status> {
+        for piece in data.chunks(252) {
+            let mut cmd = Vec::with_capacity(1 + piece.len());
+            cmd.push(kind);
+            cmd.extend_from_slice(piece);
+            if self.command(OP_INTEL_SECURE_SEND, &cmd)?.first() != Some(&0) {
+                return Err(E_IO);
+            }
+        }
+        Ok(())
+    }
+
+    /// Loads the firmware of a controller still in its bootloader and
+    /// boots it. Returns the name for the log.
+    fn intel_setup(&self) -> Option<&'static str> {
+        let Some((cnvi, cnvr, image, sbe)) = self.intel_version() else {
+            justdrv::warn!("Intel: no TLV version (an older generation, not supported); the controller is used as it is");
+            return None;
+        };
+        if image != 0x01 {
+            return Some("Intel (firmware already running)");
+        }
+        let id = |top: u32| (((top & 0xFFF) << 4) | ((top >> 24) & 0xF)) as u16;
+        let path = format!("intel/ibt-{:04x}-{:04x}.sfi", id(cnvi).swap_bytes(), id(cnvr).swap_bytes());
+        let Some(fw) = justdrv::firmware(&path) else {
+            justdrv::warn!("Intel: firmware {path} missing in sys:/system/firmware; the controller stays in its bootloader");
+            return None;
+        };
+        // RSA: CSS 128 + key 256 + signature 256, then 4 bytes, then the
+        // payload; ECDSA: 128 + 96 + 96.
+        let (key, sig, payload) = if sbe == 1 { (96, 96, 320) } else { (256, 256, 644) };
+        if fw.len() <= payload {
+            return None;
+        }
+        let sent = self
+            .intel_secure_send(0, &fw[..128])
+            .and_then(|_| self.intel_secure_send(3, &fw[128..128 + key]))
+            .and_then(|_| self.intel_secure_send(2, &fw[128 + key..128 + key + sig]))
+            .and_then(|_| self.intel_payload(&fw[payload..]));
+        if let Err(e) = sent {
+            justdrv::warn!("Intel: firmware download failed ({})", justdrv::status_name(e));
+            return None;
+        }
+        // The boot address is the parameter of the payload's command 0xFC0E.
+        let boot = intel_boot_param(&fw[payload..]);
+        self.setup_events.lock().clear();
+        let mut reset = [0u8, 1, 0, 1, 0, 0, 0, 0];
+        reset[4..].copy_from_slice(&boot.to_le_bytes());
+        let mut cmd = Vec::new();
+        cmd.extend_from_slice(&OP_INTEL_RESET.to_le_bytes());
+        cmd.push(reset.len() as u8);
+        cmd.extend_from_slice(&reset);
+        if self.send(HCI_COMMAND, &cmd) != OK {
+            return None;
+        }
+        // Vendor event 0xFF, subevent 0x02: the firmware has started.
+        let until = justdrv::time_ms() + 3000;
+        loop {
+            while let Some(ev) = self.setup_events.lock().pop_front() {
+                if ev.len() >= 3 && ev[0] == 0xFF && ev[2] == 0x02 {
+                    justdrv::info!("Intel: firmware {path} running");
+                    return Some("Intel");
+                }
+            }
+            let now = justdrv::time_ms();
+            if now >= until || self.dead.load(Ordering::Acquire) {
+                justdrv::warn!("Intel: the firmware did not report boot complete");
+                return None;
+            }
+            self.setup_wake.wait(until - now);
+        }
+    }
+
+    /// The payload: Intel commands, each followed by its expected event,
+    /// sent in pieces that end on a command and are a multiple of 4 bytes.
+    fn intel_payload(&self, data: &[u8]) -> Result<(), Status> {
+        let (mut start, mut at) = (0, 0);
+        while at + 3 <= data.len() {
+            at += 3 + data[at + 2] as usize;
+            if (at - start) % 4 == 0 {
+                self.intel_secure_send(1, data.get(start..at).ok_or(E_IO)?)?;
+                start = at;
+            }
+        }
+        if start < data.len() {
+            return Err(E_IO);
+        }
+        Ok(())
+    }
+
     /// Gets the controller ready and hands it to the kernel.
     fn setup(&'static self, vendor: u16, product: u16) -> bool {
         if self.command(OP_RESET, &[]).is_err() {
@@ -461,6 +585,13 @@ impl Bt {
         let mut name = String::new();
         if manufacturer == MANUFACTURER_REALTEK || vendor == 0x0BDA {
             name = format!("Realtek {}", self.realtek_setup(hci_ver, hci_rev, lmp_subver).unwrap_or("Bluetooth"));
+        }
+        if manufacturer == MANUFACTURER_INTEL || vendor == 0x8087 {
+            name = self.intel_setup().map(String::from).unwrap_or_default();
+            // Boot complete: the controller restarts as the firmware.
+            if name == "Intel" && self.command(OP_RESET, &[]).is_err() {
+                return false;
+            }
         }
         if name.is_empty() {
             name = format!("Bluetooth {vendor:04x}:{product:04x}");
@@ -478,6 +609,20 @@ impl Bt {
         justdrv::info!("hci{adapter}: {name} (Bluetooth {})", version_name(hci_ver));
         true
     }
+}
+
+/// The boot address in an Intel payload: the first four parameter bytes
+/// of its command 0xFC0E (0 if there is none). UNVERIFIED, see above.
+fn intel_boot_param(data: &[u8]) -> u32 {
+    let mut at = 0;
+    while at + 3 <= data.len() {
+        let len = data[at + 2] as usize;
+        if u16::from_le_bytes([data[at], data[at + 1]]) == 0xFC0E && len >= 4 && at + 7 <= data.len() {
+            return le32(data, at + 3).unwrap_or(0);
+        }
+        at += 3 + len;
+    }
+    0
 }
 
 fn version_name(hci_ver: u8) -> &'static str {

@@ -18,3 +18,11 @@ match       = usb 0bda:887b
 match       = usb 0bda:b85b
 match       = usb 0cb5:c547
 match       = usb 0489:e123
+# Intel AX200, AX201, AX210, AX211 and the 9260/9560 family: the firmware
+# is loaded from sys:/system/firmware/intel/ibt-*.sfi (unverified on chips)
+match       = usb 8087:0029
+match       = usb 8087:0026
+match       = usb 8087:0032
+match       = usb 8087:0033
+match       = usb 8087:0025
+match       = usb 8087:0aaa
