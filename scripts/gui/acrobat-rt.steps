@@ -42,10 +42,15 @@ shot reader1
 # Every C++ exception: where it was raised and its throw information.
 serial ./sh -c "wc -l /home/ac.txt; grep -a -n -A4 'code=e06d7363' /home/ac.txt | grep -a -v -e 'rip=' -e 'rax=' | tail -n 60 | cut -c1-200"
 wait 20
-# The calls Annots.api made right before the last C++ exception.
-serial ./sh -c "n=$(grep -a -n 'code=e06d7363' /home/ac.txt | tail -n 1 | cut -d: -f1); head -n $n /home/ac.txt | grep -a -e ':relay:' -e 'loaddll' | tail -n 90 | cut -c1-220"
+# The calls Annots.api made right before the last C++ exception. Wine's relay
+# lines read "0034:Call DLL.func(...) ret=ADDR": keep the ones that return into
+# Annots.api (loaded at 0x76fd0000-0x77b00000), filtered to a file first so the
+# serial output is not interleaved with Wine's own.
+serial ./sh -c "n=$(grep -a -n 'code=e06d7363' /home/ac.txt | tail -n 1 | cut -d: -f1); head -n $n /home/ac.txt | grep -a -E '(Call|Ret ) .*ret=0*(76f[d-f]|77[0-9a]|77b0)[0-9a-f]{4}' | tail -n 120 | cut -c1-200 >/home/rel.txt; wc -l /home/rel.txt"
+wait 20
+serial ./sh -c "cat /home/rel.txt"
 wait 30
-serial ./sh -c "grep -a -v -e ':trace:seh:' -e 'Loaded L' -e ':relay:' /home/ac.txt | grep -a -v -e udev -e wineusb -e ZwLoadDriver | tail -n 40 | cut -c1-200"
+serial ./sh -c "grep -a -v -e ':trace:seh:' -e 'Loaded L' -e ':Call ' -e ':Ret ' /home/ac.txt | grep -a -v -e udev -e wineusb -e ZwLoadDriver | tail -n 40 | cut -c1-200"
 wait 30
 serial cd sys:/usr/lib/wine
 serial ./wine64 taskkill /f /t /im Acrobat.exe
