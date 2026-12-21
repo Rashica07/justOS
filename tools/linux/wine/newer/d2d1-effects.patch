@@ -125,18 +125,6 @@ are next to this patch. For Wine 11.23's d2d1.
      if (FAILED(ID2D1Image_QueryInterface(brush->u.image.image, &IID_ID2D1Bitmap, (void **)&image_bitmap)))
      {
          FIXME("Only image brushes with bitmaps are supported.\n");
---- a/dlls/d2d1/d2d1.spec	2026-12-21 21:34:08.383411053 +0000
-+++ b/dlls/d2d1/d2d1.spec	2026-12-21 21:17:35.538275223 +0000
-@@ -5,8 +5,7 @@
- @ stdcall D2D1InvertMatrix(ptr)
- @ stdcall D2D1ConvertColorSpace(long long ptr)
- @ stdcall D2D1CreateDevice(ptr ptr ptr)
--@ stdcall D2D1CreateDeviceContext(ptr ptr ptr)
-+@ stub D2D1CreateDeviceContext
- @ stdcall D2D1SinCos(float ptr ptr)
- @ stdcall D2D1Tan(float)
- @ stdcall D2D1Vec3Length(float float float)
--@ stdcall D2D1ComputeMaximumScaleFactor(ptr)
 --- a/dlls/d2d1/d2d1_private.h	2026-12-21 21:34:08.383422475 +0000
 +++ b/dlls/d2d1/d2d1_private.h	2026-12-21 21:43:08.608941274 +0000
 @@ -206,6 +206,7 @@

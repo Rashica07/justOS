@@ -174,8 +174,8 @@
 #    22H2, build 19045 (Wine 10.0 says 19043, 21H1; Paint.NET 5 wants
 #    21H2 or later); wine.inf's CurrentBuild, DisplayVersion and ReleaseId
 #    are set to the same at the end of this script.
-#  - dwrite-fonts-folder.patch (dwrite.dll, also for 32-bit programs):
-#    DirectWrite's system collection takes the fonts in %windir%\fonts
+#  - dwrite (also for 32-bit programs) is the one of the newer Wine, as
+#    d2d1 below, with newer/dwrite.patch: DirectWrite's system collection takes the fonts in %windir%\fonts
 #    that the registry's font list does not name, as Windows lists every
 #    font installed there; with only Wine's own, programs built on
 #    Chromium (Visual Studio Code, Discord, Steam) found no typeface and
@@ -185,10 +185,10 @@
 #    ask at start and stopped there, a stub in Wine 10.0).
 #  - d2d1 (Direct2D) is the one of a newer Wine (NEWER below: its folder of
 #    sources and its interfaces, put in Wine 10.0's sources and built with
-#    them), with the patches in tools/linux/wine/d2d1 on top: Wine 10.0
+#    them), with the patches in tools/linux/wine/newer on top: Wine 10.0
 #    knows six of Direct2D's built-in effects and crashes when an effect's
 #    input is taken away (Paint.NET). No Wine draws effects, layers or
-#    blend modes: effect_render.c and effect_objects.c, there, do.
+#    blend modes: newer/d2d1/effect_render.c and effect_objects.c do.
 #
 # The DLLs in DLLS32 are built for 32-bit programs too (i386-windows, used
 # by 32-bit programs in Wine's WoW64 mode), with a MinGW compiler for i686
@@ -277,7 +277,7 @@ fi
 mkdir -p "$CACHE"
 CACHE=$(cd "$CACHE" && pwd)
 # The build is kept for these patches: any change to them builds again.
-STAMP=$( (cat "$HERE"/wine/*.patch; cat "$HERE"/wine/d2d1/*; echo "$NEWER $DLLS / $DLLS32 / $PROGRAMS") | sha256sum | cut -c1-16)
+STAMP=$( (cat "$HERE"/wine/*.patch; cat "$HERE"/wine/newer/*.patch "$HERE"/wine/newer/d2d1/*; echo "$NEWER $DLLS / $DLLS32 / $PROGRAMS") | sha256sum | cut -c1-16)
 [ $WAYLAND = no ] || STAMP=$STAMP-wl
 [ $VK = --without-vulkan ] || STAMP=$STAMP-vk
 BUILT=$CACHE/dlls-$STAMP
@@ -304,13 +304,16 @@ if [ ! -d "$BUILT" ]; then
         mv "$NEW.part" "$NEW"
     fi
     mkdir -p "$CACHE/src/newer"
-    tar -xJf "$NEW" -C "$CACHE/src/newer" --strip-components=1 "wine-$NEWER/dlls/d2d1" "wine-$NEWER/include"
+    tar -xJf "$NEW" -C "$CACHE/src/newer" --strip-components=1 "wine-$NEWER/dlls/d2d1" "wine-$NEWER/dlls/dwrite" "wine-$NEWER/include"
     W=$CACHE/src/wine-$VERSION
     cp "$CACHE"/src/newer/dlls/d2d1/*.[ch] "$W/dlls/d2d1/"
+    # Not freetype.c: dwrite.so is Debian's, of Wine 10.0.
+    rm "$CACHE/src/newer/dlls/dwrite/freetype.c"
+    cp "$CACHE"/src/newer/dlls/dwrite/*.[ch] "$W/dlls/dwrite/"
     for i in d2d1_1 d2d1_2 d2d1_3 d2d1effects; do cp "$CACHE/src/newer/include/$i.idl" "$W/include/"; done
     sed -i 's/^\tmesh\.c \\$/&\n\tsprite_batch.c \\/; s/^\teffect\.c \\$/&\n\teffect_objects.c \\\n\teffect_render.c \\/' "$W/dlls/d2d1/Makefile.in"
-    for p in "$HERE"/wine/d2d1/*.patch; do patch -d "$W" -p1 -s < "$p"; done
-    cp "$HERE"/wine/d2d1/*.c "$W/dlls/d2d1/"
+    for p in "$HERE"/wine/newer/*.patch; do patch -d "$W" -p1 -s < "$p"; done
+    cp "$HERE"/wine/newer/d2d1/*.c "$W/dlls/d2d1/"
     rm -rf "$CACHE/src/newer"
     GL=--without-opengl; WL=--without-wayland; UNIX=
     if [ $WAYLAND = yes ]; then

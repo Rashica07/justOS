@@ -760,7 +760,7 @@ raccolta solo dall'elenco dei caratteri del registro, che nomina i soli
 caratteri di Wine, e Chromium, non trovando né quello né un ripiego,
 richiedeva il carattere di sistema all'infinito finché lo stack finiva
 (0xC00000FD all'apertura della prima finestra). Con
-`tools/linux/wine/dwrite-fonts-folder.patch` la raccolta prende anche i
+`tools/linux/wine/newer/dwrite.patch` la raccolta prende anche i
 caratteri copiati in `C:\windows\Fonts` (DejaVu, Liberation, Carlito,
 Caladea, Allo): Electron com'è pubblicato apre la sua finestra, e Visual
 Studio Code (l'installatore per utente, `/VERYSILENT`) si installa e apre
