@@ -620,9 +620,21 @@ pub fn sys_mmap(addr: u64, len: u64, prot: u32, flags: u32, fd: i32, off: u64) -
                     Err(e) => e,
                 };
             }
+            super::fd::Kind::I915(f) => {
+                return match super::i915::mmap_target(f, off, len) {
+                    Ok((bo, inner)) => map(addr, len, prot, flags, Backing::Device(bo), inner),
+                    Err(e) => e,
+                };
+            }
             super::fd::Kind::DmaBuf(bo) => {
                 return match super::drm::mmap_dmabuf(bo, off, len) {
                     Ok(inner) => map(addr, len, prot, flags, Backing::Device(bo.clone()), inner),
+                    Err(e) => e,
+                };
+            }
+            super::fd::Kind::Video(v) => {
+                return match v.mmap_target(off, len) {
+                    Ok(shm) => map(addr, len, prot, flags, Backing::Shm(shm, true), 0),
                     Err(e) => e,
                 };
             }
@@ -1190,6 +1202,18 @@ pub fn describe(pid: u32, addr: u64) -> String {
     })
     .flatten();
     found.unwrap_or_else(|| alloc::format!("{addr:#x} (not mapped)"))
+}
+
+/// Whether `addr` in process `pid` is in executable memory that no file
+/// backs (code a program made at run time, such as a JIT's): the start of
+/// that area, for the journal when a stack overflows.
+pub fn anon_code(pid: u32, addr: u64) -> Option<u64> {
+    super::with_state_of(pid, |st| {
+        let (&start, v) = st.vmas.range(..=addr).next_back()?;
+        let anon = !matches!(v.backing, Backing::File(_) | Backing::SharedFile(_));
+        (addr < v.end && anon && v.prot & 4 != 0).then_some(start) // PROT_EXEC
+    })
+    .flatten()
 }
 
 /// The area around `addr` in process `pid`, for the journal when a page

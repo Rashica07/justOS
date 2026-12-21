@@ -80,10 +80,14 @@ pub enum Kind {
     Wayland(Arc<super::wayland::Bridge>),
     /// /dev/dri/renderD128: a DRM file of the GPU.
     Drm(Arc<super::drm::Drm>),
+    /// /dev/dri/renderD129: a DRM file of an Intel GPU (i915).
+    I915(Arc<super::i915::I915>),
     /// A GPU buffer passed between processes (PRIME).
     DmaBuf(Arc<super::drm::Bo>),
     /// A GPU fence (sync_file): readable once the work is done.
     Fence(Arc<super::drm::Fence>),
+    /// /dev/videoN: a camera (V4L2).
+    Video(Arc<super::v4l2::Video>),
 }
 
 pub struct Desc {
@@ -363,6 +367,9 @@ fn virtual_dir(text: &str) -> Option<Vec<(String, bool)>> {
     if let Some(v) = super::drm::dir(text) {
         return Some(v);
     }
+    if let Some(v) = super::v4l2::sys_dir(text) {
+        return Some(v);
+    }
     let mut v = entries(&[".", ".."], true);
     if text.trim_end_matches('/') == "/proc" {
         // The processes the caller can see, and the links to itself.
@@ -425,13 +432,17 @@ fn virtual_stat(text: &str, follow: bool) -> Option<Result<StatInfo, i64>> {
         // Without opening it (an open is a binder process).
         return Some(Ok(StatInfo { mode: 0o020666, size: 0, time: now, ino: 2 + BINDER_RDEV + ctx as u64, rdev: BINDER_RDEV + ctx as u64, nlink: 1 }));
     }
-    if super::drm::is_node(text) {
-        let rdev = super::drm::RDEV;
+    if let Some(rdev) = super::drm::node_rdev(text) {
         return Some(Ok(StatInfo { mode: 0o020666, size: 0, time: now, ino: 2 + rdev, rdev, nlink: 1 }));
     }
     if let Some(link) = super::drm::link(text) {
         let mode = if follow { 0o040555 } else { 0o120777 };
         return Some(Ok(StatInfo { mode, size: link.len() as u64, time: now, ino: 5, rdev: 0, nlink: 1 }));
+    }
+    if let Some(n) = super::v4l2::device(text) {
+        // Without opening it (an open starts the camera).
+        let rdev = super::v4l2::rdev(n);
+        return Some(Ok(StatInfo { mode: 0o020660, size: 0, time: now, ino: 2 + rdev, rdev, nlink: 1 }));
     }
     if super::ashmem::device(text) {
         // The same numbers as an open region's (libcutils compares them).
@@ -583,6 +594,7 @@ fn virtual_file(text: &str) -> Option<Kind> {
         _ if super::ashmem::device(text) => Some(Kind::Ashmem(super::ashmem::open())),
         justdk::wlbridge::DEVICE => super::wayland::open_device().map(Kind::Wayland),
         t if t.starts_with("/dev/dri/") || t.starts_with("/sys/dev/char/226:") => super::drm::file(t),
+        t if t.starts_with("/sys/class/video4linux/") => super::v4l2::sys_file(t).and_then(data),
         "/etc/resolv.conf" => {
             let dns = crate::net::dns_server().map(|ip| alloc::format!("{ip}")).unwrap_or_else(|| String::from("10.0.2.3"));
             data(alloc::format!("nameserver {dns}\n"))
@@ -757,6 +769,12 @@ fn open_path(path: &Path, text: &str, flags: u32, mode: u32) -> i64 {
         return install(d, cloexec);
     }
     let keep = flags & (O_NONBLOCK | O_APPEND | 3);
+    if let Some(n) = super::v4l2::device(text) {
+        return match super::v4l2::open(n) {
+            Ok(v) => install(Desc::new(Kind::Video(v), keep), cloexec),
+            Err(e) => e,
+        };
+    }
     if let Some(kind) = virtual_file(text) {
         return install(Desc::new(kind, keep), cloexec);
     }
@@ -870,7 +888,7 @@ impl Waits {
             Kind::Unix(u) => u.waits(self),
             Kind::Epoll(e) if depth < 4 => e.waits(self, depth + 1),
             Kind::Epoll(_) | Kind::Socket(_) => self.events = true,
-            Kind::Console => self.tick = true,
+            Kind::Console | Kind::Video(_) => self.tick = true,
             _ => {}
         }
     }
@@ -1006,8 +1024,9 @@ pub fn read_desc(d: &Desc, buf: &mut [u8]) -> i64 {
         // Binder is read and written through its ioctl.
         Kind::Binder(_) => -err::EINVAL,
         // No DRM events are sent; buffers and fences are not read.
-        Kind::Drm(_) => -err::EAGAIN,
+        Kind::Drm(_) | Kind::I915(_) => -err::EAGAIN,
         Kind::DmaBuf(_) | Kind::Fence(_) => -err::EINVAL,
+        Kind::Video(v) => v.read(buf, d.nonblocking()),
         Kind::Ashmem(a) => a.read(buf),
         Kind::Timer(t) => t.read(d, buf),
         Kind::Signal(s) => s.read(d, buf),
@@ -1307,8 +1326,10 @@ pub fn stat_of_desc(d: &Desc) -> Result<StatInfo, i64> {
         Kind::Ashmem(_) => device(0o020666, super::ashmem::RDEV),
         Kind::Wayland(_) => device(0o020600, 0x0a3f),
         Kind::Drm(_) => device(0o020666, super::drm::RDEV),
+        Kind::I915(_) => device(0o020666, super::i915::RDEV),
         Kind::DmaBuf(b) => Ok(StatInfo { mode: 0o100600, size: b.size(), time: crate::time::unix_now(), ino: Arc::as_ptr(b) as u64 >> 4, rdev: 0, nlink: 1 }),
         Kind::Fence(_) => simple(0o100600),
+        Kind::Video(v) => device(0o020660, super::v4l2::rdev(v.index)),
     }
 }
 
@@ -1720,8 +1741,10 @@ pub fn sys_readlinkat(dirfd: i32, path_ptr: u64, buf: u64, cap: u64) -> i64 {
                 Kind::Memfd { shm, .. } => shm.name.clone(),
                 Kind::Ashmem(_) => String::from("/dev/ashmem"),
                 Kind::Drm(_) => String::from(super::drm::NODE),
+                Kind::I915(_) => String::from(super::i915::NODE),
                 Kind::DmaBuf(_) => String::from("/dmabuf:"),
                 Kind::Fence(_) => String::from("anon_inode:sync_file"),
+                Kind::Video(v) => alloc::format!("/dev/video{}", v.index),
                 _ => String::from("anon_inode:[justos]"),
             }) {
                 Some(s) => s,
@@ -1870,6 +1893,9 @@ pub fn sys_ioctl(fd: i32, req: u64, arg: u64) -> i64 {
             Kind::Ashmem(a) => super::ashmem::ioctl(a, req, arg),
             Kind::Wayland(b) => super::wayland::ioctl(b, req, arg),
             Kind::Drm(f) => super::drm::ioctl(f, req, arg),
+            Kind::I915(f) => super::i915::ioctl(f, req, arg),
+            Kind::DmaBuf(_) => super::drm::dmabuf_ioctl(req, arg),
+            Kind::Video(v) => super::v4l2::ioctl(v, req, arg, d.nonblocking()),
             _ => -err::ENOTTY,
         },
     }
@@ -1906,6 +1932,7 @@ pub fn readiness_depth(d: &Desc, depth: u8) -> (bool, bool, bool) {
         Kind::Timer(t) => (t.ready(), false, false),
         Kind::Signal(s) => (s.ready(), false, false),
         Kind::Fence(f) => (f.ready(), false, false),
+        Kind::Video(v) => (v.ready(), false, false),
         _ => (true, true, false),
     }
 }
@@ -1928,7 +1955,7 @@ pub fn edges(d: &Desc, want: u32) -> Option<u64> {
         Kind::Signal(_) => Some(super::signal::SIGNALS.notified()),
         Kind::Unix(u) => Some(u.edges(want)),
         Kind::Socket(_) => Some(EVENTS.notified()),
-        Kind::Console | Kind::Epoll(_) => None,
+        Kind::Console | Kind::Epoll(_) | Kind::Video(_) => None,
         // Always ready (files, generated files, devices that never block,
         // shared memory): the one edge is when the watch is set.
         _ => Some(0),
@@ -1957,8 +1984,9 @@ pub fn kind_name(d: &Desc) -> &'static str {
         Kind::Ashmem(_) => "ashmem",
         Kind::Timer(_) => "timerfd",
         Kind::Signal(_) => "signalfd",
-        Kind::Drm(_) => "drm",
+        Kind::Drm(_) | Kind::I915(_) => "drm",
         Kind::DmaBuf(_) => "dmabuf",
         Kind::Fence(_) => "sync_file",
+        Kind::Video(_) => "video",
     }
 }

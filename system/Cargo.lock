@@ -17,6 +17,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "amdgpu"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "arc-vm"
 version = "0.6.0"
 dependencies = [
@@ -30,6 +37,20 @@ version = "0.6.0"
 [[package]]
 name = "ata"
 version = "1.2.1"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "ath10k"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "ath11k"
+version = "0.1.0"
 dependencies = [
  "justdrv",
 ]
@@ -148,7 +169,7 @@ dependencies = [
 
 [[package]]
 name = "i2chid"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "justdrv",
  "justi2c",
@@ -166,6 +187,13 @@ name = "info"
 version = "1.0.0"
 dependencies = [
  "justrt",
+]
+
+[[package]]
+name = "intelgpu"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
 ]
 
 [[package]]
@@ -375,6 +403,20 @@ name = "justzip"
 version = "0.18.0"
 
 [[package]]
+name = "mt7921e"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "nvgpu"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "nvme"
 version = "1.1.0"
 dependencies = [
@@ -405,7 +447,7 @@ dependencies = [
 
 [[package]]
 name = "ps2mouse"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "justdrv",
 ]
@@ -419,7 +461,21 @@ dependencies = [
 
 [[package]]
 name = "rtl8169"
+version = "1.2.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "rtsx"
 version = "1.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "rtw88"
+version = "0.1.0"
 dependencies = [
  "justdrv",
 ]
@@ -486,7 +542,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "usbaudio"
+version = "1.0.0"
+dependencies = [
+ "justdk",
+ "justdrv",
+]
+
+[[package]]
 name = "usbhid"
+version = "1.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "usbnet"
 version = "1.0.0"
 dependencies = [
  "justdrv",
@@ -524,7 +595,7 @@ dependencies = [
 
 [[package]]
 name = "virtioinput"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "justdrv",
  "justvirtio",

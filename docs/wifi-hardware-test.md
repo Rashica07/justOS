@@ -1,13 +1,16 @@
 # Prova del Wi-Fi su hardware reale
 
-`make test-wifi` verifica la stazione Wi-Fi del kernel con access point simulati; non inizializza la scheda PCIe vera. I driver `iwlwifi` e `rtw8852be` hanno log per ogni fase, ma non sono ancora stati verificati su schede reali. Questa procedura raccoglie i dati che servono per capire sia un avvio riuscito sia il primo passo che si ferma.
+`make test-wifi` verifica la stazione Wi-Fi del kernel con access point simulati; non inizializza la scheda PCIe vera. I driver `iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e` e `ath10k` hanno log per ogni fase, ma non sono ancora stati verificati su schede reali. Questa procedura raccoglie i dati che servono per capire sia un avvio riuscito sia il primo passo che si ferma.
 
 ## Schede coperte dai driver
 
 - **Intel `iwlwifi`**: AX200, AX201, AX210 e AX211, incluse le varianti CNVi/Killer elencate in `system/drivers/iwlwifi/README.md`.
-- **Realtek `rtw8852be`**: RTL8852BE, PCI `10ec:b852` e `10ec:b85b`.
+- **Realtek `rtw8852be`**: RTL8852BE, PCI `10ec:b852` e `10ec:b85b`; RTL8852CE, `10ec:c852`; RTL8852AE, `10ec:8852` e `10ec:a85a`.
+- **Realtek `rtw88`**: RTL8821CE (`10ec:b821`, `10ec:c821`), RTL8822BE (`10ec:b822`), RTL8822CE (`10ec:c822`, `10ec:c82f`) e RTL8723DE (`10ec:d723`); chiavette USB RTL8821CU/RTL8811CU, RTL8822BU, RTL8822CU e RTL8723DU (gli ID sono in `system/drivers/rtw88/driver.manifest`). Una chiavetta che si presenta come CD-ROM (`0bda:1a2b`) va prima messa in modo Wi-Fi altrove.
+- **MediaTek `mt7921e`**: MT7921 (`14c3:7961`, `14c3:0608`), MT7922 (`14c3:7922`, `14c3:0616`), MT7920 (`14c3:7920`) e MT7925 (`14c3:7925`, `14c3:0717`); chiavette USB MT7921U (`0e8d:7961`, `3574:6211`, `0846:9060`, `0846:9065`, `35bc:0107`) e MT7925U (`0e8d:7925`, `0846:9050`, `0846:9072`).
+- **Qualcomm Atheros `ath10k`**: QCA6174 e QCA6164 (`168c:003e`, `168c:0041`) e QCA9377 (`168c:0042`).
 
-Le schede Wi-Fi USB e gli altri modelli non sono coperti da questi due driver.
+Le schede Wi-Fi USB e gli altri modelli non sono coperti da questi driver.
 
 ## 1. Avvio e identificazione
 
@@ -31,7 +34,7 @@ Il dettaglio mostra vendor/device PCI, subsystem, revisione e driver associato. 
 log 200
 ```
 
-Cerca i prefissi `iwlwifi:` o `rtw8852be:`. Il completamento atteso è `stage 10: Wi-Fi radio ... registered` per Intel e `stage 20: Wi-Fi radio ... registered` per Realtek. Se il driver si ferma prima, conserva anche le righe `stage N failed` e quelle immediatamente precedenti. `wifi status` indica se è stata registrata una radio fisica; una radio simulata viene descritta come `test radio over net<N>`.
+Cerca i prefissi `iwlwifi:`, `rtw88:`, `rtw8852be:`, `mt7921e:` o `ath10k:`. Il completamento atteso è `stage 10: Wi-Fi radio ... registered` per Intel e `stage 20: Wi-Fi radio ... registered` per `rtw8852be`, `stage 9: Wi-Fi radio ... registered` per `rtw88`, `mt7921e` e `ath10k`. Se il driver si ferma prima, conserva anche le righe `stage N failed` e quelle immediatamente precedenti. `wifi status` indica se è stata registrata una radio fisica; una radio simulata viene descritta come `test radio over net<N>`.
 
 ## 2. Prova di scansione e connessione
 

@@ -447,6 +447,22 @@ fn two_fingers_scroll() {
 }
 
 #[test]
+fn two_fingers_scroll_sideways() {
+    let mut g = Gestures::new((100_000, 60_000));
+    let mut frames = Vec::new();
+    for k in 0..=10 {
+        let x = 50_000 - k * 1000;
+        frames.push((k as u64 * 10, touch(&[(0, x, 20_000), (1, x, 35_000)])));
+    }
+    frames.push((200, touch(&[])));
+    let ev = run(&mut g, &frames);
+    // Fingers 10 mm to the left: the page follows them, four notches right.
+    let cols: i32 = ev.iter().map(|e| if let Event::HWheel(w) = e { *w } else { 0 }).sum();
+    assert_eq!(cols, 4);
+    assert!(ev.iter().all(|e| matches!(e, Event::HWheel(_))), "no vertical scroll, no clicks: {ev:?}");
+}
+
+#[test]
 fn three_fingers_swipe() {
     let mut g = Gestures::new((100_000, 60_000));
     let mut frames = Vec::new();

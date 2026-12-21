@@ -33,6 +33,10 @@
 #   make test-acpi     power button, a laptop's battery and sensors (AML),
 #                   sleep and wake-up
 #   make test-net      TCP, HTTP and HTTPS against servers on this machine
+#   make test-usbnet   USB network adapters: RNDIS (QEMU usb-net), CDC-ECM and
+#                   CDC-NCM (scripts/netemu.py): DHCP, HTTP, ping
+#   make test-usbaudio USB sound cards: class 1 (QEMU usb-audio, recorded)
+#                   and class 2 (scripts/uacemu.py): feedback, tone, microphone
 #   make test-firefox-net  Firefox loads a local HTTPS page and resource via DNS
 #                         (the sslip.io DNS mapping needs Internet access)
 #   make test-bt       Bluetooth on an emulated Realtek RTL8852BU (scripts/btemu.py):
@@ -189,8 +193,9 @@ else
 TEST_IMAGE := $(BUILD)/justos-test.img
 endif
 ISO      := $(BUILD)/justos.iso
-# Size of the live CD's system volume (it lives in memory).
-LIVE_SIZE ?= 96M
+# Size of the live CD's system volume (it lives in memory). 128M ran out
+# once the Bluetooth and Wi-Fi firmware grew.
+LIVE_SIZE ?= 160M
 # App updates: the signing key (kept out of the repository) and where the
 # index is published (kernel/src/appupdate.rs looks there).
 UPDATES_KEY ?= $(HOME)/.justos-keys/updates.key
@@ -216,7 +221,7 @@ ifeq ($(PROFILE),release)
 CARGO_PROFILE := --release
 endif
 
-.PHONY: photos all uefi system tools justwl live-root root linux-root image wine-image test-image iso run-iso test-iso run run-q35 run-nvme run-uefi test test-uefi test-drivers test-windisks test-compat test-audio test-display test-acpi test-bt test-net test-firefox-net test-linux test-wayland test-winprep test-wine-audio test-gtk test-update shots assets check updates clean $(PACKAGES) shots-install test-install test-secureboot test-wifi test-win3d
+.PHONY: photos all uefi system tools justwl live-root root linux-root image wine-image test-image iso run-iso test-iso run run-q35 run-nvme run-uefi test test-uefi test-drivers test-windisks test-compat test-audio test-display test-acpi test-bt test-cam test-touch test-modeswitch test-usbnet test-usbaudio test-net test-firefox-net test-linux test-wayland test-winprep test-wine-audio test-gtk test-update shots assets check updates clean $(PACKAGES) shots-install test-install test-secureboot test-wifi test-win3d
 
 all: image
 
@@ -403,6 +408,26 @@ test-acpi: test-image
 
 test-bt: test-image
 	scripts/test-bt.sh $(TEST_IMAGE)
+	scripts/test-bt-intel.sh $(TEST_IMAGE)
+	scripts/test-bt-mtk.sh $(TEST_IMAGE)
+	scripts/test-bt-qca.sh $(TEST_IMAGE)
+
+test-cam: test-image
+	scripts/test-cam.sh $(TEST_IMAGE)
+	scripts/test-cam.sh $(TEST_IMAGE) mjpeg-bulk
+	scripts/test-cam.sh $(TEST_IMAGE) v4l2
+
+test-touch: test-image
+	scripts/test-touch.sh $(TEST_IMAGE)
+
+test-modeswitch: test-image
+	scripts/test-modeswitch.sh $(TEST_IMAGE)
+
+test-usbnet: test-image
+	scripts/test-usbnet.sh $(TEST_IMAGE)
+
+test-usbaudio: test-image
+	scripts/test-usbaudio.sh $(TEST_IMAGE)
 
 test-net: test-image
 	scripts/test-net.sh $(TEST_IMAGE)
@@ -472,6 +497,13 @@ check:
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p justdk -p justfs -p justfat -p justntfs -p justi2c -p justgfx -p justimage -p justmath -p justtls -p justzip -p justjson -p justdex -p justaml -p justdeb -p justsbc -p justwifi -p justshell -p justsetup
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p rtw8852be --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p iwlwifi --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p mt7921e --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p ath10k --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p ath11k --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p rtw88 --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p intelgpu --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p amdgpu --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p nvgpu --lib
 	cd tools && $(CARGO) test --release
 
 updates: live-root tools $(BUILD)/justos-$(VERSION).slot
