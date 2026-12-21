@@ -188,3 +188,4 @@ A2DP: streaming
 {} {}-{}-{} {} {}.{}.{}.qoi
 app store shop negozio apps
 preferences preferenze control panel pannello di controllo einstellungen systemsteuerung
+Benvenuto in justOS!

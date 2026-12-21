@@ -22,7 +22,9 @@ public final class LiveTest {
             public void forgetToken(String id) { tokens.remove(id); }
         };
         Path codeFile = Path.of(a[2]);
-        Link l = Link.connect(a[0], Integer.parseInt(a[1]), "live-test", "LiveTest", store, name -> {
+        String id = System.getenv().getOrDefault("LIVE_ID", "live-test");
+        String me = System.getenv().getOrDefault("LIVE_NAME", "LiveTest");
+        Link l = Link.connect(a[0], Integer.parseInt(a[1]), id, me, store, name -> {
             System.out.println("pairing with " + name + ", waiting for the code");
             for (int i = 0; i < 600; i++) {
                 if (Files.exists(codeFile)) {

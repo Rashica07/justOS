@@ -132,8 +132,8 @@ enum Do {
     OpenWith(&'static str),
     /// To the devices nearby, with JustShare.
     Share,
-    /// To the phone connected with Link.
-    ToPhone,
+    /// To a phone connected with Link (by its session; None: the only one).
+    ToPhone(Option<u32>),
 }
 
 /// What a click on a selected item does once the button goes up without a
@@ -612,18 +612,19 @@ impl Files {
                     return Action::Open("share");
                 }
             }
-            Do::ToPhone => {
+            Do::ToPhone(sid) => {
                 let mut sent = 0;
                 for p in self.selected_paths() {
                     if crate::fs::abs(&p).is_ok_and(|a| !crate::fs::is_dir(&a)) {
-                        if let Err(e) = crate::connect::send_file(None, &p) {
+                        if let Err(e) = crate::connect::send_file(sid, &p) {
                             return Action::Notify(String::from("Link"), String::from(e), "connect");
                         }
                         sent += 1;
                     }
                 }
                 if sent > 0 {
-                    let phone = crate::connect::phones().first().map(|p| p.name.clone()).unwrap_or_default();
+                    let phones = crate::connect::phones();
+                    let phone = phones.iter().find(|p| sid.is_none_or(|s| s == p.sid)).map(|p| p.name.clone()).unwrap_or_default();
                     return Action::Notify(String::from("Link"), format!("Invio a {phone}"), "connect");
                 }
             }
@@ -990,11 +991,19 @@ impl Files {
                     Do::Kind(kind) => kind.icon(),
                     Do::OpenWith(_) => "app-window",
                     Do::Share => "share",
-                    Do::ToPhone => "smartphone",
+                    Do::ToPhone(_) => "smartphone",
                 };
                 let mid = row.y + row.h / 2;
                 k.icon(c, icon, 16, row.x + 12, mid - 8, if danger { ui::DANGER_TEXT } else { ui::text_dim() });
-                k.text_mid(c, Font::Body, row.x + 38, mid, label, ink);
+                // One row a phone when there are more: its name.
+                let label = match act {
+                    Do::ToPhone(Some(sid)) => match crate::connect::phones().into_iter().find(|p| p.sid == *sid) {
+                        Some(p) => format!("Invia a {}", p.name),
+                        None => String::from(*label),
+                    },
+                    _ => String::from(*label),
+                };
+                k.text_mid(c, Font::Body, row.x + 38, mid, &label, ink);
                 // The kind searched now.
                 if matches!(act, Do::Kind(kind) if self.search.as_ref().is_some_and(|s| s.kind == *kind)) {
                     k.icon(c, "check", 16, row.right() - 28, mid - 8, ui::text());
@@ -1333,6 +1342,17 @@ impl Files {
     }
 }
 
+/// The menu's rows for sending to the phones connected with Link: one if
+/// there is one, one a phone (named when drawn) if there are more.
+fn to_phones() -> Vec<(&'static str, Do)> {
+    let phones = crate::connect::phones();
+    match phones.len() {
+        0 => Vec::new(),
+        1 => alloc::vec![("Invia al telefono", Do::ToPhone(None))],
+        _ => phones.iter().map(|p| ("Invia al telefono", Do::ToPhone(Some(p.sid)))).collect(),
+    }
+}
+
 /// The name of an item as shown: the folders of the home the system makes
 /// (Scaricati, Musica...) in the language of the interface, anything else
 /// as it is. `parent` is the folder it is in.
@@ -1665,9 +1685,7 @@ impl App for Files {
                     alloc::vec![("Elimina definitivamente", Do::Delete)]
                 } else {
                     let mut v = alloc::vec![("Condividi", Do::Share)];
-                    if !crate::connect::phones().is_empty() {
-                        v.push(("Invia al telefono", Do::ToPhone));
-                    }
+                    v.extend(to_phones());
                     v.push(("Sposta nel Cestino", Do::ToBin));
                     v
                 }
@@ -1697,9 +1715,7 @@ impl App for Files {
                 let mut v = alloc::vec![("Apri", Do::Open)];
                 v.extend(super::defaults::open_with(&path).into_iter().map(|(id, label)| (label, Do::OpenWith(id))));
                 v.push(("Condividi", Do::Share));
-                if !crate::connect::phones().is_empty() {
-                    v.push(("Invia al telefono", Do::ToPhone));
-                }
+                v.extend(to_phones());
                 v.extend([("Rinomina", Do::Rename), ("Sposta nel Cestino", Do::ToBin)]);
                 v
             }
