@@ -621,6 +621,17 @@ Lo stack del kernel tiene un controller alla volta e offre:
   (`audio::register_kernel`) e prendono il suono appena collegate; quando
   si scollegano torna alle casse. L'uscita si sceglie anche a mano in
   *Impostazioni → Suono* o con `output` nella shell;
+- i tasti e il volume delle cuffie (AVRCP 1.4, AVCTP sul PSM 23): play,
+  pausa, avanti e indietro arrivano come i tasti multimediali; se le cuffie
+  hanno il volume assoluto il volume di sistema va a loro
+  (SET_ABSOLUTE_VOLUME) invece di scalare i campioni, e quando lo cambiano
+  dai loro tasti (la notifica VOLUME_CHANGED) il volume di sistema le segue;
+- il microfono delle cuffie (HFP 1.8, noi siamo l'audio gateway): il record
+  SDP sul canale RFCOMM 1, RFCOMM sul PSM 3, i comandi AT della service
+  level connection (BRSF, CIND, CMER, CHLD; gli altri ricevono OK), poi un link SCO
+  (CVSD a 8 kHz, pacchetti HV1-HV3 ed EV3) quando un programma registra:
+  `btusb` lo passa sull'interfaccia isocrona del controller (`voice.rs`) e
+  le cuffie diventano l'ingresso "Bluetooth headset";
 - il controllo di flusso ACL: i pacchetti aspettano in una coda e partono
   quando il controller ha buffer liberi (Number of Completed Packets);
 - il ricollegamento: le tastiere BR/EDR associate si ricollegano da sole,
@@ -630,9 +641,8 @@ Il servizio `just.bluetooth` lo apre alle app (con il permesso
 *Bluetooth*), il comando `bt` alla shell, *Impostazioni → Bluetooth* e il
 riquadro del centro di controllo all'utente.
 
-Manca: AVRCP (il volume e i tasti delle cuffie), il microfono delle
-cuffie (HFP), altri codec (AAC, aptX), più controller insieme, più cuffie
-insieme.
+Manca: altri codec (AAC, aptX, mSBC per la voce a 16 kHz), più controller
+insieme, più cuffie insieme.
 
 `make test-bt` lo prova senza Bluetooth: `scripts/btemu.py` è un
 RTL8852BU finto che QEMU collega al suo xHCI con `usb-redir` (il

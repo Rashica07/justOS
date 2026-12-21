@@ -1859,6 +1859,9 @@ pub(crate) fn key_code(ev: crate::dev::input::KeyEvent) -> u64 {
         | Key::VolumeUp
         | Key::VolumeDown
         | Key::Mute
+        | Key::PlayPause
+        | Key::NextTrack
+        | Key::PrevTrack
         | Key::Super => 0,
     };
     let mut v = code as u64;

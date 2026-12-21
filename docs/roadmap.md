@@ -213,7 +213,7 @@ avida porta a un vicolo cieco.
 | Audio dei programmi Linux e Windows (PulseAudio) | ✅ riproduzione e registrazione (Firefox, Wine, `paplay`, `parec`), microfono con il suo permesso; mancano la memoria condivisa e gli eventi |
 | Collegamento a caldo dell'audio (cuffie) | 🟡 le cuffie Bluetooth prendono il suono quando si collegano e lo ridanno alle casse quando vanno; il jack delle cuffie no |
 | Wi-Fi | 🟡 stazione, WPA2/WPA3 (anche miste WPA/WPA2), WPA2/WPA3-Enterprise (PEAP, TTLS), servizio e interfaccia provati con un simulatore; i driver di Intel AX200/AX201/AX210/AX211 e della Realtek RTL8852BE sono scritti, da provare sulle schede |
-| Bluetooth | 🟡 driver `btusb` (Realtek RTL8852BU con il firmware), tastiere e mouse BR/EDR e LE, cuffie e casse (A2DP con SBC); provato su un controller emulato, mancano AVRCP e il microfono delle cuffie |
+| Bluetooth | 🟡 driver `btusb` (Realtek RTL8852BU con il firmware), tastiere e mouse BR/EDR e LE, cuffie e casse (A2DP con SBC); tasti e volume (AVRCP), microfono (HFP con SCO); provato su un controller emulato |
 | Sospensione in RAM | ✅ S3, con tutti i driver inclusi; s2idle per i portatili senza S3 (Modern Standby) |
 | Batteria e temperatura | ✅ interprete AML `justaml`, embedded controller, GPE |
 
@@ -253,12 +253,12 @@ password dell'utente non c'è ancora.
 standard e i Realtek, con la patch del firmware caricata come fa `btrtl`),
 nel kernel HCI, L2CAP, l'associazione (SSP, SMP Secure Connections), SDP,
 GATT, HID classico e HID su GATT, l'audio A2DP (AVDTP, il codec SBC in
-`justsbc`, le cuffie come uscita del mixer); il servizio `just.bluetooth`, il comando
+`justsbc`, le cuffie come uscita del mixer), AVRCP (tasti e volume
+assoluto) e HFP (il microfono delle cuffie su RFCOMM e SCO); il servizio `just.bluetooth`, il comando
 `bt`, *Impostazioni → Bluetooth* e il riquadro del centro di controllo.
 Provato con `make test-bt` su un RTL8852BU emulato (vedi
 [driver](driver.md#bluetooth)); sul chip vero e con cuffie vere va
-ancora provato. Mancano AVRCP (volume e tasti delle cuffie) e HFP (il
-loro microfono).
+ancora provato. Mancano altri codec (AAC, aptX, mSBC).
 
 **Batteria e temperatura.** Fatto: justOS esegue l'AML del firmware con il
 suo interprete, `justaml` (scritto da zero, provato con le tabelle di sette

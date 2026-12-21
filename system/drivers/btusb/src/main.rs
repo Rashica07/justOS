@@ -25,6 +25,9 @@
 //! answers come on the control endpoint, as Linux's btmtk loads it (see
 //! `mtk.rs`).
 //!
+//! SCO voice (a headset's microphone and earpiece) goes over the
+//! isochronous interface 1 (see `voice.rs`).
+//!
 //! Qualcomm Atheros controllers (QCA6174, QCA9377, WCN6855, WCN785x) get
 //! a rampatch and their settings from `sys:/system/firmware/qca`: a header
 //! as a vendor control request, the rest on the bulk endpoint, as Linux's
@@ -44,11 +47,12 @@ use core::ffi::c_void;
 use core::sync::atomic::{AtomicBool, AtomicI32, Ordering};
 use justdrv::usb::*;
 use justdrv::{DeviceInfo, Event, HciDesc, IrqLock, Mutex, Status, E_GONE, E_INVAL, E_IO, E_NODEV, E_TIMEOUT, OK};
-use justdrv::{HCI_ACL, HCI_COMMAND, HCI_EVENT};
+use justdrv::{HCI_ACL, HCI_COMMAND, HCI_EVENT, HCI_SCO};
 
 mod intel_dev;
 mod mtk_dev;
 mod qca_dev;
+mod voice;
 
 justdrv::driver! {
     name: "btusb",
@@ -163,6 +167,9 @@ impl Bt {
     fn deliver(&self, kind: u32, packet: Vec<u8>) {
         let adapter = self.adapter.load(Ordering::Acquire);
         if adapter >= 0 {
+            if kind == HCI_EVENT {
+                voice::event(self.iface.config as usize, adapter, &packet);
+            }
             justdrv::hci_receive(adapter as u32, kind, &packet);
         } else if kind == HCI_EVENT {
             if packet.first() == Some(&0xFF) {
@@ -199,6 +206,10 @@ impl Bt {
             }
             // SAFETY: as above.
             HCI_ACL => unsafe { (self.iface.transfer)(self.iface.ctx, self.ep_out, buf.as_mut_ptr(), buf.len() as u32, 2000) },
+            HCI_SCO => {
+                drop(_one);
+                return voice::send(self.iface.config as usize, &buf);
+            }
             _ => return E_INVAL,
         };
         if r < 0 {
@@ -588,6 +599,9 @@ fn probe(dev: &DeviceInfo) -> Status {
     let iface: &'static UsbInterface = unsafe { &*(dev.interface as *const UsbInterface) };
     // SAFETY: as above.
     let config = unsafe { iface.config() };
+    if voice::is_voice(iface) {
+        return voice::attach(dev.id, iface);
+    }
     let eps: Vec<EndpointDescriptor> = endpoints(config, iface.number, 0).collect();
     let event = eps.iter().find(|e| e.is_in() && e.kind() == EP_INTERRUPT);
     let bulk_in = eps.iter().find(|e| e.is_in() && e.kind() == EP_BULK);
@@ -631,6 +645,9 @@ fn probe(dev: &DeviceInfo) -> Status {
 }
 
 fn remove(device: u32) {
+    if voice::remove(device) {
+        return;
+    }
     let ptr = {
         let mut d = DEVICES.lock();
         let Some(i) = d.iter().position(|(id, _)| *id == device) else { return };

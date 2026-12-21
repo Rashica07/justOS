@@ -38,6 +38,11 @@ pub enum Key {
     VolumeUp,
     VolumeDown,
     Mute,
+    /// The media keys (and the buttons of Bluetooth headphones): play or
+    /// pause, the next song, the one before.
+    PlayPause,
+    NextTrack,
+    PrevTrack,
     /// The logo key pressed and released alone (no other key or click in
     /// between): the bar comes up over a full-screen window.
     Super,

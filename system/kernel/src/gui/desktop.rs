@@ -2427,6 +2427,9 @@ impl Desktop {
                 return self.screenshot(l);
             }
             Key::VolumeUp | Key::VolumeDown | Key::Mute => return self.volume_key(l, k.key),
+            Key::PlayPause => return self.media(l, wm::Media::Toggle),
+            Key::NextTrack => return self.media(l, wm::Media::Next),
+            Key::PrevTrack => return self.media(l, wm::Media::Prev),
             _ => {}
         }
         if self.popup.is_some() && self.popup_key(l, k) {

@@ -66,6 +66,7 @@ Usage: scripts/btemu.py --socket PATH --firmware DIR [--text TEXT] [--intel FILE
 """
 import argparse
 import hashlib
+import math
 import os
 import socket
 import struct
@@ -154,8 +155,9 @@ def rtl_patch(fw, rom, key_id=0):
 
 HELLO, CONNECT, DISCONNECT, RESET, IFACE_INFO, EP_INFO = 0, 1, 2, 3, 4, 5
 SET_CONFIG, GET_CONFIG, CONFIG_STATUS, SET_ALT, GET_ALT, ALT_STATUS = 6, 7, 8, 9, 10, 11
+START_ISO, STOP_ISO, ISO_STATUS = 12, 13, 14
 START_INT, STOP_INT, INT_STATUS, CANCEL = 15, 16, 17, 21
-CONTROL, BULK, INTERRUPT = 100, 101, 103
+CONTROL, BULK, ISO, INTERRUPT = 100, 101, 102, 103
 CAP_CONNECT_DEVICE_VERSION, CAP_EP_INFO_MAX_PACKET_SIZE = 1, 4
 # QEMU's xHCI wants these two as well: 64-bit packet ids (the header grows
 # to 16 bytes once both sides said so) and 32-bit bulk lengths.
@@ -166,6 +168,9 @@ VID, PID = 0x13D3, 0x3571
 DEVICE_DESC = struct.pack("<BBHBBBBHHHBBBB", 18, 1, 0x0200, 0xE0, 0x01, 0x01, 64, VID, PID, 0x0000, 1, 2, 3, 1)
 
 
+ISO_ALTS = ((0, 0), (1, 9), (2, 17))
+
+
 def config_desc():
     ifaces = b""
     # Interface 0: HCI commands, events, ACL.
@@ -173,8 +178,9 @@ def config_desc():
     ifaces += struct.pack("<BBBBHB", 7, 5, 0x81, 3, 16, 1)
     ifaces += struct.pack("<BBBBHB", 7, 5, 0x02, 2, 64, 0)
     ifaces += struct.pack("<BBBBHB", 7, 5, 0x82, 2, 64, 0)
-    # Interface 1: SCO audio, isochronous (alternate 0 and 1).
-    for alt, size in ((0, 0), (1, 9)):
+    # Interface 1: SCO audio, isochronous (alternates 0 to 2: one 8 kHz
+    # 16-bit link wants 2, 17 bytes a millisecond).
+    for alt, size in ISO_ALTS:
         ifaces += struct.pack("<BBBBBBBBB", 9, 4, 1, alt, 2, 0xE0, 0x01, 0x01, 0)
         ifaces += struct.pack("<BBBBHB", 7, 5, 0x03, 1, size, 1)
         ifaces += struct.pack("<BBBBHB", 7, 5, 0x83, 1, size, 1)
@@ -206,6 +212,9 @@ class Redir:
         self.lock = threading.RLock()
         self.next_id = 1
         self.ids64 = False
+        self.iso_alt = 0
+        self.iso_in = False
+        self.iso_out = b""
         ctrl.redir = self
 
     def send(self, kind, ident, payload):
@@ -232,17 +241,53 @@ class Redir:
         info += bytes([0, 1] + [0] * 30) + bytes([0xE0, 0xE0] + [0] * 30)
         info += bytes([1, 1] + [0] * 30) + bytes([1, 1] + [0] * 30)
         self.send(IFACE_INFO, 0, info)
+        self.ep_info()
+        self.send(CONNECT, 0, struct.pack("<BBBBHHH", 1, 0xE0, 0x01, 0x01, VID, PID, 0x0000))
+        log(f"device connected: {VID:04x}:{PID:04x} full speed")
+
+    def ep_info(self):
+        iso = dict(ISO_ALTS)[self.iso_alt]
         types = [255] * 32
         interval = [0] * 32
         iface = [0] * 32
         mps = [0] * 32
         for ep, t, ivl, ifc, size in ((0x00, 0, 0, 0, 64), (0x80, 0, 0, 0, 64), (0x81, 3, 1, 0, 16), (0x02, 2, 0, 0, 64),
-                                      (0x82, 2, 0, 0, 64), (0x03, 1, 1, 1, 0), (0x83, 1, 1, 1, 0)):
+                                      (0x82, 2, 0, 0, 64), (0x03, 1, 1, 1, iso), (0x83, 1, 1, 1, iso)):
             i = ((ep & 0x80) >> 3) | (ep & 0x0F)
             types[i], interval[i], iface[i], mps[i] = t, ivl, ifc, size
         self.send(EP_INFO, 0, bytes(types) + bytes(interval) + bytes(iface) + struct.pack("<32H", *mps))
-        self.send(CONNECT, 0, struct.pack("<BBBBHHH", 1, 0xE0, 0x01, 0x01, VID, PID, 0x0000))
-        log(f"device connected: {VID:04x}:{PID:04x} full speed")
+
+    def iso_stream(self):
+        """The headset's microphone, a 1000 Hz tone: one 48-byte SCO packet
+        (24 samples, 3 ms) as three 17-byte packets, one a millisecond."""
+        i = 0
+        t = time.monotonic()
+        sent = 0
+        while self.iso_in:
+            pcm = b"".join(struct.pack("<h", round(8000 * math.sin(2 * math.pi * 1000 * (i + k) / 8000))) for k in range(24))
+            i += 24
+            pkt = struct.pack("<HB", SCO_HANDLE, len(pcm)) + pcm
+            for k in range(3):
+                with self.out:
+                    self.next_id += 1
+                    ident = self.next_id
+                self.send(ISO, ident, struct.pack("<BBH", 0x83, ST_SUCCESS, 17) + pkt[17 * k:17 * k + 17])
+            sent += 1
+            t += 0.003
+            time.sleep(max(0.0, t - time.monotonic()))
+        log(f"headset: microphone stream stopped after {sent} SCO packets")
+
+    def iso_received(self, data):
+        self.iso_out += data
+        while len(self.iso_out) >= 3 and len(self.iso_out) >= 3 + self.iso_out[2]:
+            n = 3 + self.iso_out[2]
+            pkt, self.iso_out = self.iso_out[:n], self.iso_out[n:]
+            handle = struct.unpack_from("<H", pkt)[0] & 0x0FFF
+            if handle != SCO_HANDLE:
+                log(f"headset: SCO data for handle {handle:#x}: WRONG")
+                self.iso_out = b""
+                return
+            self.ctrl.hs.sco_packets += 1
 
     # From the controller --------------------------------------------------
 
@@ -301,9 +346,28 @@ class Redir:
         elif kind == GET_CONFIG:
             self.send(CONFIG_STATUS, ident, bytes([ST_SUCCESS, 1]))
         elif kind == SET_ALT:
+            if d[0] == 1 and d[1] != self.iso_alt:
+                log(f"voice alternate {d[1]}")
+                self.iso_alt = d[1]
+                self.iso_out = b""
             self.send(ALT_STATUS, ident, bytes([ST_SUCCESS, d[0], d[1]]))
+            self.ep_info()
         elif kind == GET_ALT:
-            self.send(ALT_STATUS, ident, bytes([ST_SUCCESS, d[0], 0]))
+            self.send(ALT_STATUS, ident, bytes([ST_SUCCESS, d[0], self.iso_alt if d[0] == 1 else 0]))
+        elif kind == START_ISO:
+            self.send(ISO_STATUS, ident, bytes([ST_SUCCESS, d[0]]))
+            if d[0] == 0x83 and not self.iso_in:
+                log("headset: microphone stream started" + ("" if self.iso_alt == 2 else f": WRONG, alternate {self.iso_alt}"))
+                self.iso_in = True
+                threading.Thread(target=self.iso_stream, daemon=True).start()
+        elif kind == STOP_ISO:
+            self.send(ISO_STATUS, ident, bytes([ST_SUCCESS, d[0]]))
+            if d[0] == 0x83:
+                self.iso_in = False
+        elif kind == ISO:
+            ep, _st, n = struct.unpack_from("<BBH", d)
+            if ep == 0x03:
+                self.iso_received(d[4:4 + n])
         elif kind == START_INT:
             self.int_on = True
             self.send(INT_STATUS, ident, bytes([ST_SUCCESS, d[0]]))
@@ -383,6 +447,7 @@ MOUSE = addr("C0:FF:EE:00:00:02")
 KBD_HANDLE, MOUSE_HANDLE = 0x0001, 0x0040
 HS = addr("0A:1B:2C:3D:4E:02")
 HS_HANDLE = 0x0002
+SCO_HANDLE = 0x0006
 # The MTU the headphones take on their channels: media packets must fit.
 HS_MTU = 895
 LE_ACL = 27
@@ -479,6 +544,17 @@ class Headset:
         self.sdp_cont = b"\x00"
         self.sdp_got = b""
         self.sdp_parts = 0
+        self.avctp_cid = None    # AVRCP, our cid
+        self.avrcp_label = 0
+        self.vol_label = None    # the host's VOLUME_CHANGED registration
+        self.volume = 0x30
+        self.rfc_cid = None      # RFCOMM (HFP), our cid
+        self.rfc_credits = 0     # frames we may still send
+        self.rfc_dlci = 0
+        self.at_in = b""
+        self.at_queue = []
+        self.sco = False
+        self.sco_packets = 0
 
     # HCI ------------------------------------------------------------------
 
@@ -549,6 +625,10 @@ class Headset:
             self.avdtp(p)
         elif cid == self.media_cid:
             self.media(p)
+        elif cid == self.avctp_cid:
+            self.avrcp(p)
+        elif cid == self.rfc_cid:
+            self.rfcomm(p)
 
     def signal(self, code, ident, d):
         if code == 0x02:
@@ -569,6 +649,13 @@ class Headset:
                     log("headset: AVDTP media channel opened by the host")
                 else:
                     log("headset: a third AVDTP channel: WRONG")
+            elif psm == 0x03:
+                self.rfc_cid = local
+                log("headset: RFCOMM opened by the host")
+            elif psm == 0x17:
+                self.avctp_cid = local
+                log("headset: AVRCP opened by the host")
+                self.c.later(1.0, self.avrcp_start)
             self.sig(0x03, ident, struct.pack("<HHHH", local, scid, 0, 0))
             self.conf(scid)
         elif code == 0x03:
@@ -601,6 +688,12 @@ class Headset:
             if dcid == self.sig_cid:
                 log("headset: AVDTP signalling closed by the host")
                 self.sig_cid = None
+            if dcid == self.avctp_cid:
+                log("headset: AVRCP closed by the host")
+                self.avctp_cid = None
+            if dcid == self.rfc_cid:
+                log("headset: RFCOMM closed by the host")
+                self.rfc_cid = None
             self.sig(0x07, ident, struct.pack("<HH", dcid, scid))
         elif code == 0x07:
             dcid, scid = struct.unpack_from("<HH", d)
@@ -625,9 +718,19 @@ class Headset:
         if p[0] != 0x06:
             log(f"headset: SDP request {p[0]:#x} not emulated")
             return
+        tid = p[1:3]
+        if b"\x19\x11\x1e" in p:
+            # Hands-free unit: L2CAP, RFCOMM channel 1; HFP 1.8.
+            pdl = bytes.fromhex("350c" "3503" "190100" "3505" "190003" "0801")
+            rec = bytes([0x09, 0x00, 0x04]) + pdl + bytes.fromhex("090009" "3508" "3506" "19111e" "090108")
+            record = bytes([0x35, len(rec)]) + rec
+            lists = bytes([0x35, len(record)]) + record
+            body = struct.pack(">H", len(lists)) + lists + b"\x00"
+            log("headset: SDP answer (hands-free unit)")
+            self.send(ch["remote"], b"\x07" + tid + struct.pack(">H", len(body)) + body)
+            return
         if b"\x19\x11\x0b" not in p:
             log(f"headset: SDP search not for the audio sink: WRONG ({p.hex()})")
-        tid = p[1:3]
         # Protocol descriptor list: L2CAP on PSM 25, AVDTP 1.3.
         pdl = bytes.fromhex("3510" "3506" "190100" "090019" "3506" "190019" "090103")
         rec = bytes([0x09, 0x00, 0x04]) + pdl
@@ -684,6 +787,194 @@ class Headset:
         ch = self.chans[local]
         self.sig_id += 1
         self.sig(0x06, self.sig_id, struct.pack("<HH", ch["remote"], local))
+
+    # HFP: the hands-free unit over RFCOMM (the host opens the session) ----
+
+    @staticmethod
+    def fcs(b):
+        crc = 0xFF
+        for x in b:
+            crc ^= x
+            for _ in range(8):
+                crc = (crc >> 1) ^ 0xE0 if crc & 1 else crc >> 1
+        return 0xFF - crc
+
+    def rfc_frame(self, dlci, control, data=b"", cr=0, credits=None):
+        if credits is not None:
+            control |= 0x10
+        head = bytes([dlci << 2 | cr << 1 | 1, control])
+        ln = bytes([len(data) << 1 | 1]) if len(data) < 128 else struct.pack("<H", len(data) << 1)
+        check = head if control & 0xEF == 0xEF else head + ln
+        body = head + ln + (bytes([credits]) if credits is not None else b"") + data
+        self.send(self.chans[self.rfc_cid]["remote"], body + bytes([self.fcs(check)]))
+
+    def mcc(self, kind, command, values):
+        # On DLCI 0 the responder's frames carry C/R 0.
+        self.rfc_frame(0, 0xEF, bytes([kind | (2 if command else 0) | 1, len(values) << 1 | 1]) + values)
+
+    def at(self, text):
+        if self.rfc_credits <= 0:
+            log("headset: no RFCOMM credits left to send: WRONG")
+            return
+        self.rfc_credits -= 1
+        self.rfc_frame(self.rfc_dlci, 0xEF, text.encode() + b"\r")
+
+    def rfcomm(self, p):
+        if len(p) < 4:
+            return
+        dlci, control, pf = p[0] >> 2, p[1] & 0xEF, p[1] & 0x10
+        ln, at = (p[2] >> 1, 3) if p[2] & 1 else ((p[2] >> 1) | (p[3] << 7), 4)
+        check = p[:2] if control == 0xEF else p[:at]
+        if self.fcs(check) != p[at + ln + (1 if control == 0xEF and pf and dlci else 0)]:
+            log("headset: RFCOMM frame with a bad FCS: WRONG")
+            return
+        if control == 0x2F:      # SABM
+            self.rfc_frame(dlci, 0x73, cr=1)
+            if dlci:
+                log(f"headset: RFCOMM channel {dlci >> 1} open")
+        elif control == 0x43:    # DISC
+            self.rfc_frame(dlci, 0x73, cr=1)
+        elif control == 0xEF and dlci == 0:
+            kind, values = p[at] & 0xFC, p[at + 2:at + 2 + (p[at + 1] >> 1)]
+            command = p[at] & 2
+            if kind == 0x80 and command:
+                v = bytearray(values)
+                if v[1] >> 4 != 0x0F:
+                    log("headset: the host did not offer credit flow control: WRONG")
+                self.rfc_dlci = v[0] & 0x3F
+                self.rfc_credits = v[7] & 7
+                v[1], v[7] = 0xE0, 7
+                self.mcc(0x80, False, bytes(v))
+            elif kind == 0xE0 and command:
+                self.mcc(0xE0, False, values)
+                self.mcc(0xE0, True, values)
+                self.at_queue = ["AT+BRSF=0", "AT+CIND=?", "AT+CIND?", "AT+CMER=3,0,0,1", "AT+VGS=12", "AT+VGM=10", "AT+XYZZY"]
+                self.at(self.at_queue.pop(0))
+            elif command:
+                log(f"headset: multiplexer command {kind:#x}")
+        elif control == 0xEF and dlci == self.rfc_dlci:
+            if pf:
+                self.rfc_credits += p[at]
+                at += 1
+            data = p[at:at + ln]
+            if not data:
+                return
+            # A credit back for each frame of the host.
+            self.rfc_frame(self.rfc_dlci, 0xEF, credits=1)
+            self.at_in += data
+            while b"\r\n" in self.at_in[2:]:
+                end = self.at_in.index(b"\r\n", 2) + 2
+                line, self.at_in = self.at_in[2:end - 2].decode(), self.at_in[end:]
+                self.at_reply(line)
+
+    def at_reply(self, line):
+        if line.startswith("+CIND: ("):
+            log(f"headset: HFP indicators {line.count('(') // 2}")
+        elif line == "+CIND: 1,0,0,0,5,0,5":
+            log("headset: HFP service on, battery 5")
+        elif line.startswith("+BRSF:"):
+            log(f"headset: HFP audio gateway features {line[7:]}")
+        elif line == "OK":
+            if not self.at_queue:
+                log("headset: HFP: an OK too many: WRONG")
+            elif self.at_queue[0] == "AT+VGS=12":
+                log("headset: HFP service level connection")
+            if self.at_queue:
+                self.at(self.at_queue.pop(0))
+        elif line == "ERROR":
+            log("headset: HFP: unknown command refused" if not self.at_queue else f"headset: HFP: ERROR before {self.at_queue[0]}: WRONG")
+        else:
+            log(f"headset: HFP: {line}")
+
+    def sco_open(self, p):
+        if self.at_queue or self.rfc_cid is None:
+            log("headset: SCO asked before the service level connection: WRONG")
+        voice = struct.unpack_from("<H", p, 12)[0]
+        log(f"headset: SCO asked, voice setting {voice:#06x}" + ("" if voice == 0x0060 else ": WRONG"))
+        self.sco = True
+        self.sco_packets = 0
+        # eSCO link, CVSD (air mode 2), 48-byte packets.
+        self.c.event(0x2C, bytes([0]) + struct.pack("<H", SCO_HANDLE) + HS + bytes([2, 6, 4]) + struct.pack("<HH", 48, 48) + bytes([2]))
+
+    def sco_closed(self):
+        if self.sco:
+            log(f"headset: SCO closed, {self.sco_packets} packets from the host")
+        self.sco = False
+
+    # AVRCP: the headphones' buttons and their own volume ---------------------
+
+    def avctp(self, label, response, frame):
+        if self.avctp_cid is None:
+            return
+        self.send(self.chans[self.avctp_cid]["remote"], bytes([label << 4 | (2 if response else 0), 0x11, 0x0E]) + frame)
+
+    @staticmethod
+    def vendor(ctype, pdu, params):
+        return bytes([ctype, 0x48, 0x00, 0x00, 0x19, 0x58, pdu, 0]) + struct.pack(">H", len(params)) + params
+
+    def avrcp_cmd(self, frame):
+        self.avrcp_label = (self.avrcp_label + 1) & 0x0F
+        self.avctp(self.avrcp_label, False, frame)
+
+    def avrcp_start(self):
+        # Our buttons: play pressed and released, then the host's events.
+        log("headset: AVRCP button play")
+        self.avrcp_cmd(bytes([0x00, 0x48, 0x7C, 0x44, 0x00]))
+        self.avrcp_cmd(bytes([0x00, 0x48, 0x7C, 0xC4, 0x00]))
+        self.avrcp_cmd(self.vendor(0x01, 0x10, b"\x03"))
+        self.c.later(1.0, self.avrcp_next)
+
+    def avrcp_next(self):
+        log("headset: AVRCP button next")
+        self.avrcp_cmd(bytes([0x00, 0x48, 0x7C, 0x4B, 0x00]))
+        self.avrcp_cmd(bytes([0x00, 0x48, 0x7C, 0xCB, 0x00]))
+        self.c.later(1.0, self.avrcp_volume)
+
+    def avrcp_volume(self):
+        if self.vol_label is None:
+            log("headset: the host did not register for our volume: WRONG")
+            return
+        # Our own volume buttons: 64 of 127.
+        self.volume = 0x40
+        log("headset: AVRCP our volume changed to 64")
+        label, self.vol_label = self.vol_label, None
+        self.avctp(label, True, self.vendor(0x0D, 0x31, bytes([0x0D, self.volume])))
+
+    def avrcp(self, p):
+        if len(p) < 6 or p[1:3] != b"\x11\x0e":
+            log(f"headset: AVCTP packet WRONG: {p.hex()}")
+            return
+        label, response, f = p[0] >> 4, p[0] & 2, p[3:]
+        ctype, op = f[0] & 0x0F, f[2]
+        if response:
+            if op == 0x7C:
+                ok = ctype == 0x09
+                log(f"headset: AVRCP button {f[3] & 0x7F:#x} {'released' if f[3] & 0x80 else 'pressed'}: {'accepted' if ok else 'WRONG'}")
+            elif op == 0x00 and f[6] == 0x10:
+                ok = ctype == 0x0C and f[10:13] == bytes([3, 1, 1])
+                log(f"headset: the host's events: {'playback status' if ok else 'WRONG ' + f.hex()}")
+            else:
+                log(f"headset: AVRCP answer {f.hex()}")
+            return
+        if op != 0x00 or f[3:6] != bytes([0, 0x19, 0x58]):
+            log(f"headset: AVRCP command {f.hex()} not emulated")
+            self.avctp(label, True, bytes([0x08]) + f[1:])
+            return
+        pdu, params = f[6], f[10:]
+        if pdu == 0x10 and ctype == 0x01 and params[:1] == b"\x03":
+            log("headset: AVRCP GET_CAPABILITIES (events)")
+            self.avctp(label, True, self.vendor(0x0C, 0x10, bytes([3, 2, 0x01, 0x0D])))
+        elif pdu == 0x31 and ctype == 0x03 and params[:1] == b"\x0d":
+            log("headset: AVRCP the host registers for our volume")
+            self.vol_label = label
+            self.avctp(label, True, self.vendor(0x0F, 0x31, bytes([0x0D, self.volume])))
+        elif pdu == 0x50 and ctype == 0x00 and params:
+            self.volume = params[0] & 0x7F
+            log(f"headset: AVRCP absolute volume {self.volume}")
+            self.avctp(label, True, self.vendor(0x09, 0x50, bytes([self.volume])))
+        else:
+            log(f"headset: AVRCP PDU {pdu:#x} not emulated")
+            self.avctp(label, True, self.vendor(0x0A, pdu, b"\x00"))
 
     # AVDTP: a sink -----------------------------------------------------------
 
@@ -936,7 +1227,10 @@ class Controller:
             self.complete(op, struct.pack("<BHBHH", 0, 1021, 255, 8, 8))
         elif op == 0x2002:
             self.complete(op, struct.pack("<BHB", 0, LE_ACL, 8))
-        elif op in (0x0C01, 0x2001, 0x0C56, 0x0C45, 0x0C6D, 0x0C7A, 0x0C24, 0x0C13, 0x0C1A, 0x200B):
+        elif op == 0x0428 and struct.unpack_from("<H", p)[0] == HS_HANDLE:
+            self.status(op)
+            self.later(0.2, self.hs.sco_open, p)
+        elif op in (0x0C26, 0x0C01, 0x2001, 0x0C56, 0x0C45, 0x0C6D, 0x0C7A, 0x0C24, 0x0C13, 0x0C1A, 0x200B):
             self.complete(op)
         elif op == 0x0C12:
             self.complete(op, b"\x00\x00\x00")
@@ -1035,6 +1329,8 @@ class Controller:
                 self.le_conn = self.le_enc = False
             if handle == HS_HANDLE:
                 self.hs.gone()
+            if handle == SCO_HANDLE:
+                self.hs.sco_closed()
             self.event(0x05, bytes([0]) + struct.pack("<HB", handle, 0x16))
         elif op == 0x200D:
             self.status(op)

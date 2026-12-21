@@ -157,7 +157,7 @@ impl Desktop {
         match k.key {
             // The logo key's own keys, made by the keyboard's driver.
             Key::Overview | Key::PrevDesktop | Key::NextDesktop | Key::PrintScreen | Key::Lock => return self.key(l, k),
-            Key::VolumeUp | Key::VolumeDown | Key::Mute => return self.key(l, k),
+            Key::VolumeUp | Key::VolumeDown | Key::Mute | Key::PlayPause | Key::NextTrack | Key::PrevTrack => return self.key(l, k),
             _ => {}
         }
         if self.overview.is_some() {
