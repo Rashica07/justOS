@@ -183,6 +183,11 @@
 #  - bcp47langs-user-languages.patch (bcp47langs.dll): GetUserLanguages,
 #    the user's languages in one string (Autodesk Fusion and AutoCAD 2027
 #    ask at start and stopped there, a stub in Wine 10.0).
+#  - comctl32-toolbar-deleted-text.patch (comctl32.dll, also for 32-bit
+#    programs): a toolbar button got, deleted and inserted again, as MFC
+#    does to change one, keeps its text (WinMerge's menu bar was blank).
+#  - bcdboot-program.patch (bcdboot.exe, new): a version and nothing to do;
+#    Rufus reads its version at start and crashed without it.
 #  - d2d1 (Direct2D) is the one of a newer Wine (NEWER below: its folder of
 #    sources and its interfaces, put in Wine 10.0's sources and built with
 #    them), with the patches in tools/linux/wine/newer on top: Wine 10.0
@@ -230,9 +235,9 @@ NEWER=11.23
 NEWER_SUM=b3eeee8837383b3eefb65e5b95851a2568d1dc54702cb100207dd0082b1a227f
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1"
-DLLS32="ntdll shell32 dwrite riched20 d2d1"
-PROGRAMS="cmd taskkill winemenubuilder services"
+DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32"
+DLLS32="ntdll shell32 dwrite riched20 d2d1 comctl32"
+PROGRAMS="cmd taskkill winemenubuilder services bcdboot"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows
 
 [ -f "$WIN/ntdll.dll" ] || exit 0
