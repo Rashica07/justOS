@@ -39,7 +39,7 @@ done
 
 if [ "$MODE" = v4l2 ]; then
     JUSTTOOL=${JUSTTOOL:-$HERE/../tools/target/release/justtool}
-    gcc -O2 -o "$WORK/vt" "$HERE/linux/v4l2-test.c" || { echo "  skip  webcam (v4l2): gcc failed"; exit 0; }
+    gcc -static -O2 -o "$WORK/vt" "$HERE/linux/v4l2-test.c" || { echo "  skip  webcam (v4l2): gcc failed"; exit 0; }
     cp --sparse=always "$IMAGE" "$WORK/justos.img" || exit 2
     "$JUSTTOOL" fs "$WORK/justos.img" mkdir /home/lt >/dev/null 2>&1
     "$JUSTTOOL" fs "$WORK/justos.img" put "$WORK/vt" /home/lt/vt >/dev/null || exit 2

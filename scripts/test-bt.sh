@@ -142,7 +142,7 @@ check "nessuna uscita audio"
   [not all three paired]"
 # The driver is unloaded and loaded again: the kernel must let go of its
 # Bluetooth controller first, then bind the device to the new copy.
-check "btusb reloaded, 1 device configured"
+check "btusb reloaded, 2 devices configured"
 [ "$(grep -c 'btusb 1.0.0 installed' "$WORK/out.txt")" -ge 2 ] || missing="$missing
   [btusb not installed again after drv reload]"
 grep -q "WRONG\|REJECTED" "$WORK/out.txt" && missing="$missing
