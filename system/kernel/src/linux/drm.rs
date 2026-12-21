@@ -19,7 +19,7 @@
 //! (/sys/dev/char/226:128): its PCI address and ids, made up here from the
 //! device's.
 
-use alloc::collections::BTreeMap;
+use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::string::String;
 use alloc::sync::Arc;
 use alloc::vec;
@@ -44,6 +44,8 @@ const GET_CAPSET: u32 = 0x0109;
 const RESOURCE_CREATE_BLOB: u32 = 0x010c;
 const CTX_CREATE: u32 = 0x0200;
 const CTX_DESTROY: u32 = 0x0201;
+const CTX_ATTACH_RESOURCE: u32 = 0x0202;
+const CTX_DETACH_RESOURCE: u32 = 0x0203;
 const SUBMIT_3D: u32 = 0x0207;
 const RESOURCE_MAP_BLOB: u32 = 0x0208;
 const RESOURCE_UNMAP_BLOB: u32 = 0x0209;
@@ -550,6 +552,9 @@ struct State {
     ctx: u32,
     handles: BTreeMap<u32, Arc<Bo>>,
     next: u32,
+    /// The handles of buffers another file made: the host lets this file's
+    /// context use them only once they are attached to it.
+    foreign: BTreeSet<u32>,
 }
 
 impl State {
@@ -560,6 +565,22 @@ impl State {
         self.next += 1;
         self.handles.insert(self.next, bo);
         self.next
+    }
+
+    /// Tells the host that this file's context uses (or no longer uses)
+    /// the buffer of a foreign handle.
+    fn attach(&self, g: &Gpu, handle: u32, kind: u32) {
+        if let (Some(bo), true) = (self.handles.get(&handle), self.ctx != 0 && self.foreign.contains(&handle)) {
+            let mut c = Cmd::new(kind, 0, 0, self.ctx, 0);
+            c.u32(bo.res).u32(0);
+            send(g, &c, nothing, core::ptr::null_mut());
+        }
+    }
+
+    /// The file has its context: what was imported before it is attached.
+    fn set_context(&mut self, g: &Gpu, ctx: u32) {
+        self.ctx = ctx;
+        self.foreign.iter().for_each(|&h| self.attach(g, h, CTX_ATTACH_RESOURCE));
     }
 
     fn bo(&self, handle: u32) -> Result<Arc<Bo>, i64> {
@@ -627,11 +648,11 @@ pub fn ioctl(f: &Drm, req: u64, arg: u64) -> i64 {
     }
     let r = match nr {
         0x00 => version(&mut a),
-        0x09 => f.st.lock().handles.remove(&a.u32(0)).map_or(-err::EINVAL, |_| 0),
+        0x09 => close(f, &g, a.u32(0)),
         0x0c => get_cap(&mut a),
         0x0d => -err::EINVAL,
         0x2d => prime_export(f, &mut a),
-        0x2e => prime_import(f, &mut a),
+        0x2e => prime_import(f, &g, &mut a),
         0x41 => map(f, &g, &mut a),
         0x42 => execbuffer(f, &g, &mut a),
         0x43 => getparam(&g, &a),
@@ -772,7 +793,7 @@ fn context_init(f: &Drm, g: &Gpu, a: &Arg) -> i64 {
     }
     match make_context(g, capset, &name) {
         Ok(ctx) => {
-            st.ctx = ctx;
+            st.set_context(g, ctx);
             0
         }
         Err(e) => e,
@@ -783,7 +804,8 @@ fn context_init(f: &Drm, g: &Gpu, a: &Arg) -> i64 {
 fn context(f: &Drm, g: &Gpu) -> Result<u32, i64> {
     let mut st = f.st.lock();
     if st.ctx == 0 {
-        st.ctx = make_context(g, 0, b"")?;
+        let ctx = make_context(g, 0, b"")?;
+        st.set_context(g, ctx);
     }
     Ok(st.ctx)
 }
@@ -833,6 +855,22 @@ fn execbuffer(f: &Drm, g: &Gpu, a: &mut Arg) -> i64 {
     if ring.is_some_and(|r| r >= 64) {
         return -err::EINVAL;
     }
+    // A fence to wait for first: the host keeps order on a ring, so only
+    // one from elsewhere needs waiting here.
+    if flags & FENCE_FD_IN != 0 {
+        let Some(d) = fd::get(a.u32(36) as i32) else { return -err::EINVAL };
+        let Kind::Fence(fence) = &d.kind else { return -err::EINVAL };
+        let mut fence = Some(fence.clone());
+        drop(d);
+        while let Some(f) = &fence {
+            if f.wq.wait_for_timeout(50, || f.ready().then_some(())).is_some() {
+                break;
+            }
+            if let Some(e) = super::signal::interrupted_then(|| fence = None) {
+                return e;
+            }
+        }
+    }
     let data = if size > 0 {
         match user_bytes(cmd, size as u64) {
             Ok(b) => b.to_vec(),
@@ -841,16 +879,6 @@ fn execbuffer(f: &Drm, g: &Gpu, a: &mut Arg) -> i64 {
     } else {
         Vec::new()
     };
-    // A fence to wait for first: the host keeps order on a ring, so only
-    // one from elsewhere needs waiting here.
-    if flags & FENCE_FD_IN != 0 {
-        if let Some(d) = fd::get(a.u32(36) as i32) {
-            if let Kind::Fence(fence) = &d.kind {
-                let fence = fence.clone();
-                fence.wq.wait_for(|| fence.ready().then_some(()));
-            }
-        }
-    }
     let ctx = match context(f, g) {
         Ok(c) => c,
         Err(e) => return e,
@@ -944,10 +972,31 @@ fn prime_export(f: &Drm, a: &mut Arg) -> i64 {
     0
 }
 
-fn prime_import(f: &Drm, a: &mut Arg) -> i64 {
+/// GEM_CLOSE: a handle goes, and the buffer with its last user.
+fn close(f: &Drm, g: &Gpu, handle: u32) -> i64 {
+    let mut st = f.st.lock();
+    st.attach(g, handle, CTX_DETACH_RESOURCE);
+    st.foreign.remove(&handle);
+    let bo = st.handles.remove(&handle);
+    drop(st);
+    bo.map_or(-err::EINVAL, |_| 0)
+}
+
+fn prime_import(f: &Drm, g: &Gpu, a: &mut Arg) -> i64 {
     let Some(d) = fd::get(a.u32(8) as i32) else { return -err::EBADF };
     let Kind::DmaBuf(bo) = &d.kind else { return -err::EINVAL };
-    let handle = f.st.lock().add(bo.clone());
+    // Memory of the system's or of another device's driver is no resource
+    // of this host.
+    if bo.is_system() {
+        return -err::EINVAL;
+    }
+    let mut st = f.st.lock();
+    let known = st.next;
+    let handle = st.add(bo.clone());
+    if handle > known {
+        st.foreign.insert(handle);
+        st.attach(g, handle, CTX_ATTACH_RESOURCE);
+    }
     a.set32(0, handle);
     0
 }
