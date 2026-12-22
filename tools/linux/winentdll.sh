@@ -237,6 +237,9 @@
 #    newer/d2d1-newer-context.patch: the later revisions of the context that a
 #    program's own effects are given (ID2D1EffectContext1 and 2); each of
 #    Paint.NET's asks for the second, and none was made without;
+#    newer/d2d1-own-device.patch: the device Direct2D makes for itself is the
+#    best the card can do, as on Windows, not one of Direct3D 10.0, which
+#    refuses shaders of model 5 (Paint.NET's);
 #    newer/d2d1-shared-locks.patch: bitmaps of the locked pixels of a WIC
 #    bitmap (CreateSharedBitmap), with which Paint.NET draws its background;
 #

@@ -523,6 +523,7 @@ struct mine
     float tint[4];
 };
 static int alive, prepared;
+static const char *profile = "ps_4_0";
 static struct mine *from_transform(void *p) { return (struct mine *)((char *)p - offsetof(struct mine, transform)); }
 
 static HRESULT WINAPI impl_QueryInterface(struct mine *m, REFIID iid, void **out)
@@ -589,7 +590,7 @@ static HRESULT WINAPI impl_Initialize(struct mine *m, void *context, void *graph
     HRESULT hr;
 
     compile = (decltype(compile))GetProcAddress(LoadLibraryA("d3dcompiler_47.dll"), "D3DCompile");
-    if (!compile || FAILED(hr = compile(shader_code, sizeof(shader_code) - 1, NULL, NULL, NULL, "main", "ps_4_0", 0, 0, &code, NULL)))
+    if (!compile || FAILED(hr = compile(shader_code, sizeof(shader_code) - 1, NULL, NULL, NULL, "main", profile, 0, 0, &code, NULL)))
     {
         printf("BAD D3DCompile\n");
         return E_FAIL;
@@ -682,6 +683,51 @@ static void custom(void)
     ((IUnknown *)f)->Release();
     ((IUnknown *)e)->Release();
     check_true("own effect freed", alive == 0);
+
+    /* On a device of Direct2D's own, with a shader of model 5: how Paint.NET
+     * paints its windows. */
+    {
+        D2D1_RENDER_TARGET_PROPERTIES props = {D2D1_RENDER_TARGET_TYPE_DEFAULT, {DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED}, 96, 96};
+        BITMAPINFO info = {{sizeof(BITMAPINFOHEADER), 32, -32, 1, 32, BI_RGB}};
+        D2D1_BITMAP_PROPERTIES bp = {{DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED}, 96, 96};
+        ID2D1DCRenderTarget *painter = NULL;
+        ID2D1DeviceContext *own = NULL;
+        ID2D1Bitmap *picture = NULL;
+        RECT all = {0, 0, 32, 32};
+        HDC hdc = CreateCompatibleDC(NULL);
+        D2D1_COLOR_F black = {0, 0, 0, 1};
+        D2D1_SIZE_U size = {16, 16};
+        DWORD *bits = NULL, green[256];
+        HBITMAP dib = CreateDIBSection(hdc, &info, DIB_RGB_COLORS, (void **)&bits, NULL, 0);
+        int i;
+
+        for (i = 0; i < 256; ++i) green[i] = 0xff00ff00;
+        SelectObject(hdc, dib);
+        profile = "ps_5_0";
+        hr = factory->CreateDCRenderTarget(&props, &painter);
+        if (painter) painter->BindDC(hdc, &all);
+        if (painter) painter->QueryInterface(IID_ID2D1DeviceContext, (void **)&own);
+        e = NULL;
+        if (own) hr = own->CreateEffect(CLSID_Mine, &e);
+        check_true("own effect of model 5", SUCCEEDED(hr) && e);
+        if (e && SUCCEEDED(own->CreateBitmap(size, green, 64, &bp, &picture)))
+        {
+            e->SetInput(0, picture);
+            own->BeginDraw();
+            own->Clear(&black);
+            own->DrawImage(e);
+            check_true("its drawing", SUCCEEDED(own->EndDraw()));
+            GdiFlush();
+            check_true("its pixels", (bits[8 * 32 + 1] & 0xffffff) == 0xffffff && (bits[8 * 32 + 10] & 0xffffff) == 0x00ff00
+                    && !(bits[8 * 32 + 20] & 0xffffff));
+        }
+        if (picture) picture->Release();
+        if (e) ((IUnknown *)e)->Release();
+        if (own) own->Release();
+        if (painter) painter->Release();
+        DeleteDC(hdc); DeleteObject(dib);
+        profile = "ps_4_0";
+    }
 }
 
 static ID2D1CommandList *list(void)
