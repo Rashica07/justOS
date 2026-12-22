@@ -10,6 +10,8 @@
 use alloc::vec;
 use alloc::vec::Vec;
 
+#[cfg(test)]
+mod covers;
 mod goo;
 #[cfg(test)]
 mod same_pixels;
@@ -312,6 +314,17 @@ impl Canvas {
             .and_then(|pw| (h as usize).checked_mul(s as usize).and_then(|ph| pw.checked_mul(ph)))
             .expect("canvas size overflow");
         Canvas::from_pixels_at(w, h, s, vec![fill; len])
+    }
+
+    /// [`new_at`](Self::new_at) for a picture that can be done without: None
+    /// when there is no memory for it.
+    pub fn try_new_at(w: i32, h: i32, fill: u32, scale: i32) -> Option<Canvas> {
+        let s = scale.clamp(1, MAX_SCALE) as usize;
+        let len = (w.max(0) as usize).checked_mul(s)?.checked_mul((h.max(0) as usize).checked_mul(s)?)?;
+        let mut px = Vec::new();
+        px.try_reserve_exact(len).ok()?;
+        px.resize(len, fill);
+        Some(Canvas::from_pixels_at(w.max(0), h.max(0), scale, px))
     }
 
     /// A canvas around `px`, `w` x `h` pixels (one per unit).
@@ -927,6 +940,34 @@ impl Canvas {
                 self.put(x, y, s, (px >> 24) * cov / 16);
             }
         }
+    }
+
+    /// [`blit`](Self::blit) of a part of a finished picture into a layer:
+    /// all of it opaque there, whatever `src` has for alpha.
+    pub fn blit_opaque(&mut self, src: &Canvas, sx: i32, sy: i32, dst: Rect) {
+        self.blit(src, sx, sy, dst);
+        let d = self.up(dst).intersect(&self.clip);
+        for y in d.y..d.bottom() {
+            let row = (y * self.pw) as usize;
+            self.px[row + d.x as usize..row + d.right() as usize].iter_mut().for_each(|p| *p |= 0xFF00_0000);
+        }
+    }
+
+    /// Whether a shape at `r` with a radius of its own at each corner (as
+    /// [`blit_round_corners`](Self::blit_round_corners) and
+    /// [`fill_round_corners`](Self::fill_round_corners) draw it, with an
+    /// opaque colour) covers every pixel of `area` whole: what was under it
+    /// there does not show.
+    pub fn covers_round_corners(&self, r: Rect, rads: [i32; 4], area: Rect) -> bool {
+        let (r, a) = (self.up(r), self.up(area));
+        if a.is_empty() || a.intersect(&r) != a {
+            return false;
+        }
+        let rads = rads.map(|v| (v * self.scale).min(r.w / 2).min(r.h / 2).max(0));
+        // The shape has no hollows: with the four corners of `area` in it,
+        // all of `area` is.
+        let (x1, y1) = (a.right() - 1, a.bottom() - 1);
+        [(a.x, a.y), (x1, a.y), (x1, y1), (a.x, y1)].iter().all(|&(x, y)| corners_cover(&r, rads, x, y) == 16)
     }
 
     /// [`sheen_round`](Self::sheen_round) with its own radius at each corner.

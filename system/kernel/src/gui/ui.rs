@@ -1051,6 +1051,10 @@ pub trait View {
     fn event(&mut self, l: &mut Looper, ev: Event) -> bool;
     /// Draws everything inside `r` (the canvas is clipped to it).
     fn draw(&mut self, c: &mut Canvas, r: Rect);
+    /// Before [`draw`](Self::draw): what changed inside `r` (the rest of what
+    /// is drawn again only has something else over it now, see
+    /// [`Looper::damage_over`]).
+    fn changed(&mut self, _r: Rect) {}
     /// The screen changed size.
     fn resized(&mut self, _w: i32, _h: i32) {}
     /// Is something moving? The loop then sends [`Event::Frame`] for every
@@ -1214,6 +1218,8 @@ pub fn paste() -> alloc::string::String {
 pub struct Looper {
     pub cursor: Cursor,
     dirty: Rect,
+    /// The part of `dirty` marked by [`damage`](Self::damage).
+    changed: Rect,
     last_click: (u64, i32, i32),
     last_tick: u64,
     /// Where the magnifier's lens was last drawn.
@@ -1238,12 +1244,25 @@ impl Looper {
         let (w, h) = (d.width(), d.height());
         input::set_capture(true);
         input::take_clicks();
-        Looper { cursor: Cursor::new(w, h, d.scale()), dirty: Rect::EMPTY, last_click: (0, -100, -100), last_tick: 0, lens: Rect::EMPTY, hold: None, long_touch: false, pressed_at: 0 }
+        Looper { cursor: Cursor::new(w, h, d.scale()), dirty: Rect::EMPTY, changed: Rect::EMPTY, last_click: (0, -100, -100), last_tick: 0, lens: Rect::EMPTY, hold: None, long_touch: false, pressed_at: 0 }
     }
 
     /// Marks part of the screen to be drawn again.
     pub fn damage(&mut self, r: Rect) {
         self.dirty = self.dirty.union(&r);
+        self.changed = self.changed.union(&r);
+    }
+
+    /// Marks part of the screen to be drawn again where only what is over
+    /// the windows moves (the dock, the launchpad, a menu, a window on its
+    /// way): what is under it is as it was.
+    pub fn damage_over(&mut self, r: Rect) {
+        self.dirty = self.dirty.union(&r);
+    }
+
+    /// What [`damage`](Self::damage) marked since the last frame.
+    pub fn changed(&self) -> Rect {
+        self.changed
     }
 
     pub fn damage_all(&mut self, d: &Display) {
@@ -1424,9 +1443,9 @@ impl Looper {
             // where it goes are drawn again.
             let lens_changed = super::magnifier::take_changed();
             if lens_changed || (moved && super::magnifier::on()) {
-                self.damage(self.lens);
+                self.damage_over(self.lens);
                 if super::magnifier::on() {
-                    self.damage(super::magnifier::lens_at(self.cursor.x, self.cursor.y, w, h));
+                    self.damage_over(super::magnifier::lens_at(self.cursor.x, self.cursor.y, w, h));
                 }
             }
             // The pointer took another shape (over a window's edge): drawn
@@ -1464,9 +1483,11 @@ impl Looper {
     fn flush(&mut self, d: &mut Display, view: &mut dyn View) -> bool {
         let mut r = self.dirty.intersect(&d.scene.bounds());
         self.dirty = Rect::EMPTY;
+        let changed = core::mem::take(&mut self.changed);
         if r.is_empty() {
             return false;
         }
+        view.changed(changed);
         // Under the lens, all of it is drawn: it shows what is under it.
         let lens = if super::magnifier::on() {
             let lens = super::magnifier::lens_at(self.cursor.x, self.cursor.y, d.width(), d.height());
