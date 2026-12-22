@@ -2258,6 +2258,9 @@ Also needs 1 package, {} to download
 Servono anche {} pacchetti, {} da scaricare
 Also needs {} packages, {} to download
 
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+The live CD does not have enough space (about {} free is needed): install justOS on a disk to add programs.
+
 Non c'è abbastanza spazio: servono circa {} liberi.
 Not enough space: about {} free is needed.
 

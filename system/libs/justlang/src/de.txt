@@ -2261,6 +2261,9 @@ Braucht noch 1 Paket, {} zum Herunterladen
 Servono anche {} pacchetti, {} da scaricare
 Braucht noch {} Pakete, {} zum Herunterladen
 
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+Die Live-CD hat nicht genug Platz (etwa {} frei werden benötigt): Installiere justOS auf einem Laufwerk, um Programme hinzuzufügen.
+
 Non c'è abbastanza spazio: servono circa {} liberi.
 Nicht genug Platz: etwa {} frei werden benötigt.
 
