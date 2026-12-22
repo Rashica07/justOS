@@ -26,6 +26,10 @@ pub struct Plug {
 
 /// Where the model keeps that the Type-C block was woken.
 const AWAKE: usize = usize::MAX;
+/// That the power controller agreed to a new core clock, and the voltage it
+/// was given last.
+const AGREED: usize = usize::MAX - 1;
+const LEVEL: usize = usize::MAX - 2;
 
 pub struct Fake {
     gen: Gen,
@@ -67,7 +71,7 @@ impl Fake {
             errors: Default::default(),
             ref_khz,
         };
-        f.put(0x4_6000, 1294); // 648 MHz
+        f.put(0x4_6000, 3 << 26 | 1348); // 675 MHz
         f.put(0x4_6010, 3 << 30);
         if gen == Gen::Bdw {
             f.put(0x4_6000, 0);
@@ -86,7 +90,13 @@ impl Fake {
             }
         } else if gen != Gen::Skl {
             f.put(0x4_6010, 0);
-            f.put(0x4_6070, 3 << 30);
+            let ratio = match ref_khz {
+                24_000 => 54,
+                19_200 => 68,
+                _ => 34,
+            };
+            f.put(0x4_6070, 3 << 30 | if gen == Gen::Rkl { ratio * 2 } else { ratio });
+            f.put(0x4_6000, if gen == Gen::Rkl { 2 << 22 } else { 0 } | 7 << 19 | if ref_khz == 24_000 { 1294 } else { 1304 });
             f.put(0x5_1004, match ref_khz { 24_000 => 0, 19_200 => 1, _ => 2 } << 29);
             for phy in 0..5 {
                 f.put(combo_base(phy) + 0x100, 1 << 31);
@@ -295,6 +305,42 @@ impl Fake {
     }
 
     /// The picture on a pipe: (DDI, active size, source size).
+    /// The core clock in kHz, by what makes it, not by the number the
+    /// driver writes for the hardware's timers.
+    fn core_clock(&self) -> u32 {
+        let v = self.get(0x4_6000);
+        let khz = match self.gen {
+            Gen::Bdw => return [450_000, 540_000, 337_500, 675_000][(self.get(0x13_0040) >> 26 & 3) as usize],
+            Gen::Skl if v & 1 << 19 == 0 => {
+                let high = matches!(self.get(0x6_C058) >> 1 & 7, 4 | 5);
+                [[450_000, 540_000, 337_500, 675_000], [432_000, 540_000, 308_571, 617_143]][high as usize][(v >> 26 & 3) as usize]
+            }
+            Gen::Skl => 0,
+            _ => {
+                let pll = self.get(0x4_6070);
+                if pll >> 30 != 3 || v >> 19 & 7 != 7 {
+                    self.bad(format!("the core clock's PLL {pll:#x}, select {v:#x}"));
+                }
+                (pll & 0xFF) * self.ref_khz / [2, 3, 4, 8][(v >> 22 & 3) as usize]
+            }
+        };
+        let said = (v & 0x7FF) * 500 + 1000;
+        if khz.abs_diff(said) > 250 {
+            self.bad(format!("the core clock is {khz} kHz, said to be {said}"));
+        }
+        khz
+    }
+
+    /// A write that changes the core clock.
+    fn clock_change(&self, r: usize) {
+        if self.get(AGREED) == 0 {
+            self.bad(format!("core clock ({r:#x}) changed without asking"));
+        }
+        if self.gen != Gen::Adlp && [0, 0x1000, 0x2000, 0x3000, 0xF000].iter().any(|o| self.get(0x7_0008 + o) >> 30 != 0) {
+            self.bad(format!("core clock ({r:#x}) changed under a pipe"));
+        }
+    }
+
     pub fn picture(&self, pipe: usize) -> Option<(u8, (u32, u32), (u32, u32))> {
         let o = pipe * 0x1000;
         if self.get(0x7_0008 + o) >> 31 == 0 {
@@ -314,6 +360,7 @@ impl Fake {
         if self.get(0x6_4000 + ddi as usize * 0x100) >> 31 == 0 {
             self.bad(format!("pipe {pipe}: DDI {ddi} is off"));
         }
+        let core = self.core_clock();
         let Some(clock) = self.ddi_clock(ddi) else {
             self.bad(format!("DDI {ddi} has no clock"));
             return None;
@@ -338,6 +385,9 @@ impl Fake {
         } else {
             clock
         };
+        if pixel > core * if self.gen.ver() >= 11 { 2 } else { 1 } {
+            self.bad(format!("pipe {pipe}: {pixel} kHz with the core at {core}"));
+        }
         let hz = pixel as u64 * 1000 / (total as u64 * lines as u64);
         if !(29..=61).contains(&hz) {
             self.bad(format!("pipe {pipe}: {hz} Hz"));
@@ -558,6 +608,22 @@ impl Io for Rc<Fake> {
             }
         }
         match r {
+            0x4_6000 => self.clock_change(r),
+            0x13_0040 if self.gen == Gen::Bdw => {
+                self.clock_change(r);
+                if (v ^ old) & 3 << 26 != 0 && old >> 19 & 1 == 0 {
+                    self.bad(String::from("core clock changed off its stand-in"));
+                }
+                v = v & !(1 << 19) | (v >> 21 & 1) << 19;
+            }
+            0x4_6070 if self.gen.ver() >= 11 => {
+                self.clock_change(r);
+                let slides = self.gen == Gen::Adlp && v >> 23 & 1 != 0;
+                if old >> 31 != 0 && v >> 31 != 0 && (v ^ old) & 0xFF != 0 && self.gen != Gen::Adlp {
+                    self.bad(String::from("the core clock's PLL changed while running"));
+                }
+                v = v & !(1 << 30 | 1 << 22) | (v >> 31) << 30 | (slides as u32) << 22;
+            }
             0x16_3880..=0x16_38C0 | 0x16_E880..=0x16_E8C0 | 0x16_F880..=0x16_F8C0 if self.cold() => self.bad(format!("{r:#x} written while it sleeps")),
             // Power wells: the state follows the request.
             0x4_5404 | 0x4_5444 | 0x4_5454 => v = v & 0xAAAA_AAAA | (v & 0xAAAA_AAAA) >> 1,
@@ -632,15 +698,26 @@ impl Io for Rc<Fake> {
                     self.put(AWAKE, 1);
                     self.put(0x13_8128, 0);
                 }
+                let data = self.get(0x13_8128);
+                match (v & 0xFF, data) {
+                    // The first memory latency, 5 us.
+                    (0x6, _) => self.put(0x13_8128, 5),
+                    (0x18, 0) if self.gen == Gen::Bdw => self.put(AGREED, 1),
+                    (0x7, 3) if self.gen != Gen::Bdw => {
+                        self.put(AGREED, 1);
+                        self.put(0x13_8128, 1);
+                    }
+                    (0x7, _) | (0x17, _) => {
+                        self.put(AGREED, 0);
+                        self.put(LEVEL, data);
+                    }
+                    _ => {}
+                }
                 v &= 0x7F << 8;
             }
             _ => {}
         }
         self.put(r, v);
-        // The first memory latency, 5 us.
-        if r == 0x13_8128 && self.gen != Gen::Bdw {
-            self.put(r, 5);
-        }
     }
 
     fn us(&self, n: u32) {
@@ -945,6 +1022,83 @@ fn hdmi_4k_at_60() {
     // Scrambled, at the high character rate.
     assert_eq!(f.get(0x6_0400) & 0x11, 0x11);
     clean(&f, &d.notes);
+}
+
+/// The firmware left the core clock too slow for 4K at 60 Hz (or, where a
+/// clock carries two pixels, at its slowest): (generation, device,
+/// reference, the registers as left, the clock before and after, the
+/// voltage).
+const SLOW: &[(Gen, u16, u32, &[(usize, u32)], u32, u32, u32)] = &[
+    (Gen::Bdw, 0x1612, 24_000, &[(0x13_0040, 1 << 30 | 2 << 26)], 337_500, 540_000, 1),
+    (Gen::Skl, 0x1912, 24_000, &[(0x4_6000, 2 << 26 | 673), (0x6_C058, 0)], 337_500, 540_000, 2),
+    (Gen::Skl, 0x3E92, 24_000, &[(0x4_6000, 862), (0x6_C058, 4 << 1)], 432_000, 540_000, 2),
+    (Gen::Icl, 0x8A52, 38_400, &[(0x4_6000, 7 << 19 | 344), (0x4_6070, 3 << 30 | 9)], 172_800, 307_200, 0),
+    (Gen::Ehl, 0x4E61, 24_000, &[(0x4_6000, 7 << 19 | 358), (0x4_6070, 3 << 30 | 15)], 180_000, 312_000, 1),
+    (Gen::Tgl, 0x9A49, 19_200, &[(0x4_6000, 7 << 19 | 382), (0x4_6070, 3 << 30 | 20)], 192_000, 307_200, 0),
+    (Gen::Rkl, 0x4C8A, 24_000, &[(0x4_6000, 2 << 22 | 7 << 19 | 358), (0x4_6070, 3 << 30 | 30)], 180_000, 312_000, 0),
+    (Gen::Adls, 0x4680, 38_400, &[(0x4_6000, 7 << 19 | 344), (0x4_6070, 3 << 30 | 9)], 172_800, 307_200, 0),
+    (Gen::Adlp, 0x46A6, 38_400, &[(0x4_6000, 1 << 22 | 7 << 19 | 356), (0x4_6070, 3 << 30 | 14)], 179_200, 307_200, 0),
+];
+
+#[test]
+fn a_faster_core_clock() {
+    for &(gen, device, reference, left, before, after, level) in SLOW {
+        let make = |limit: u32| {
+            let f = Rc::new(Fake::new(gen, reference));
+            for &(r, v) in left {
+                f.put(r, v);
+            }
+            f.put(0x5_1000, limit << 23);
+            let (a, pin, hpd, b) = match gen {
+                Gen::Bdw | Gen::Skl => (1, 5, 1 << 21, (2, 1 << 22)),
+                Gen::Adls => (3, 9, 1 << 24, (4, 1 << 25)),
+                Gen::Ehl => (1, 2, 1 << 17, (2, 1 << 24)),
+                Gen::Rkl => (1, 2, 1 << 17, (3, 1 << 24)),
+                _ => (1, 2, 1 << 17, (0, 1 << 16)),
+            };
+            let mut big = dp(&f, b.0, b.1, 540_000);
+            big.edid = edid(533_250, [3840, 3888, 3920, 4000], [2160, 2163, 2168, 2222], None);
+            *f.plugs.borrow_mut() = vec![hdmi(a, pin, hpd), big];
+            let mut c = chip(gen, device);
+            if matches!(gen, Gen::Icl | Gen::Tgl | Gen::Adlp) {
+                let kid = Child { letter: 0, dp: true, hdmi: false, internal: false, ddc_pin: 0, aux: Some(0), lane_reversal: false };
+                c.children = vec![kid, Child { letter: 1, dp: false, hdmi: true, aux: None, ..kid }];
+            }
+            let d = Display::new(f.clone(), c);
+            (f, d)
+        };
+        let (f, mut d) = make(0);
+        assert_eq!(f.core_clock(), before);
+        let find = |d: &Display<Rc<Fake>>, s| d.outputs().iter().position(|o| *o == Some(s)).unwrap_or_else(|| panic!("{gen:?}: {:?} {:#?}", d.outputs(), d.notes)) as u32;
+        let (small, big) = (find(&d, (1920, 1080)), find(&d, (3840, 2160)));
+        // What the clock carries does not touch it.
+        assert!(show(&mut d, 1920, &[(small, 0, 0, 1920, 1080)]), "{gen:?} {:#?}", d.notes);
+        assert_eq!(f.core_clock(), before);
+        // The first monitor is lit again after the change.
+        assert!(show(&mut d, 5760, &[(small, 0, 0, 1920, 1080), (big, 1920, 0, 3840, 2160)]), "{gen:?} {:#?}", d.notes);
+        let shown: Vec<_> = (0..3).filter_map(|p| f.picture(p)).map(|p| p.1).collect();
+        assert!(shown.len() == 2 && shown.contains(&(1920, 1080)) && shown.contains(&(3840, 2160)), "{gen:?} {shown:?}");
+        assert_eq!((f.core_clock(), f.get(LEVEL)), (after, level), "{gen:?} {:#?}", d.notes);
+        clean(&f, &d.notes);
+        let said = format!("core clock: from {} to {} MHz", before / 1000, after / 1000);
+        assert!(gen != Gen::Skl || d.notes.contains(&said), "{gen:?} {:#?}", d.notes);
+        // Rocket Lake's PLL runs twice as fast.
+        assert!(gen != Gen::Rkl || f.get(0x4_6070) & 0xFF == 52);
+        // A chip whose clock stops at 450 MHz.
+        if gen == Gen::Skl {
+            assert!(!make(2).1.outputs().contains(&Some((3840, 2160))));
+        }
+    }
+    // Low-power Broadwells stop at 540 MHz, the smallest at 450.
+    for (device, fuse, ok) in [(0x1616, 0, true), (0x161E, 0, false), (0x1612, 1 << 24, false)] {
+        let f = Rc::new(Fake::new(Gen::Bdw, 24_000));
+        f.put(0x13_0040, 1 << 30);
+        f.put(0x4_2014, fuse);
+        let mut big = dp(&f, 2, 1 << 22, 540_000);
+        big.edid = edid(533_250, [3840, 3888, 3920, 4000], [2160, 2163, 2168, 2222], None);
+        f.plugs.borrow_mut().push(big);
+        assert_eq!(Display::new(f.clone(), chip(Gen::Bdw, device)).outputs().contains(&Some((3840, 2160))), ok, "{device:#x}");
+    }
 }
 
 #[test]

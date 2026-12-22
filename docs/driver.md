@@ -352,9 +352,15 @@ firmware. Su Apollo/Gemini Lake usa solo le pipe accese dal firmware
 Broadwell (`src/bdw.rs`) ha le porte e i transcoder di Skylake, ma piani,
 scalatore, soglie della memoria, PLL e canali AUX di prima. Il driver usa le
 porte B, C e D che la scheda dice di avere, fino a tre monitor; restano fuori
-la VGA e il cambio della frequenza interna (il limite è quella scelta dal
-firmware). È scritto dalle fonti di Linux e provato solo su un modello dentro
+la VGA. È scritto dalle fonti di Linux e provato solo su un modello dentro
 i test del driver: QEMU non ha uno schermo Broadwell, nemmeno il nostro.
+
+La frequenza interna del motore video (`src/cdclk.rs`) limita i pixel al
+secondo di ogni monitor, e il firmware la lascia bassa: per un 4K a 60 Hz il
+driver la alza, fino al massimo del chip. Per farlo spegne e riaccende i
+monitor; non lo fa se è acceso il pannello del portatile, che non sa
+riaccendere (tranne su Alder Lake-P, dove cambia a schermi accesi): lì il
+limite resta la frequenza del firmware. Provato solo sul modello dei test.
 
 Le porte Type-C dei portatili Ice Lake (PHY MG), Tiger Lake e Alder/Raptor
 Lake-P (PHY Dekel) sono in `typec.rs`: monitor USB-C (DisplayPort sulle 2 o 4

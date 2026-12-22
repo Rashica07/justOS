@@ -24,6 +24,8 @@ use alloc::{format, vec};
 
 #[path = "bdw.rs"]
 mod bdw;
+#[path = "cdclk.rs"]
+mod cdclk;
 #[path = "typec.rs"]
 mod typec;
 #[cfg(test)]
@@ -282,6 +284,8 @@ pub struct Display<I: Io> {
     chip: Chip,
     ref_khz: u32,
     cdclk_khz: u32,
+    /// It did not change when asked.
+    clock_stuck: bool,
     ports: Vec<Port>,
     lit: Vec<Lit>,
     outs: Vec<Out>,
@@ -304,6 +308,7 @@ impl<I: Io> Display<I> {
             chip,
             ref_khz: 24_000,
             cdclk_khz: 0,
+            clock_stuck: false,
             ports: Vec::new(),
             lit: Vec::new(),
             outs: Vec::new(),
@@ -314,7 +319,6 @@ impl<I: Io> Display<I> {
             latency_us: 0,
             notes: Vec::new(),
         };
-        d.cdclk_khz = (d.io.rd(CDCLK_CTL) & 0x7FF) * 500 + 1000;
         if d.chip.ver >= 11 {
             d.ref_khz = [24_000, 19_200, 38_400][(d.io.rd(DSSM) >> 29).min(2) as usize];
         }
@@ -326,19 +330,14 @@ impl<I: Io> Display<I> {
                 Gen::Skl => 0x4_6010,
                 _ => 0x4_6070,
             };
-            let runs = if gen == Gen::Bdw {
-                let clock = d.bdw_cdclk();
-                d.cdclk_khz = clock.unwrap_or(0);
-                clock.is_some()
-            } else {
-                d.io.rd(pll) & (ON | 1 << 30) == ON | 1 << 30
-            };
+            let runs = if gen == Gen::Bdw { d.bdw_cdclk().is_some() } else { d.io.rd(pll) & (ON | 1 << 30) == ON | 1 << 30 };
             if !runs {
                 d.notes.push(format!("the firmware did not start the display engine (clock PLL {:#010x}): no modes set", d.io.rd(pll)));
                 d.chip.gen = None;
             }
         }
         if let Some(gen) = d.chip.gen {
+            d.cdclk_khz = d.clock_now();
             d.ports = d.find_ports(gen);
         }
         d.find_lit();
@@ -630,6 +629,14 @@ impl<I: Io> Display<I> {
     /// Lights what the heads need. Then, output by output, the pipe that
     /// shows it (empty size: none), for `plan_planes`.
     pub fn prepare(&mut self, heads: &[Head]) -> Option<Vec<LitPipe>> {
+        // The core clock first: changing it takes every picture down.
+        let fastest = heads.iter().filter_map(|h| match *self.outs.get(h.0 as usize)? {
+            Out::Port(p) if !self.lit_of(h.0).is_some_and(|l| l.width >= h.3 && l.height >= h.4) => self.candidates(p, h.3, h.4).first().map(|t| t.clock_khz),
+            _ => None,
+        });
+        if let Some(khz) = fastest.max() {
+            self.raise_clock(khz);
+        }
         for (i, h) in heads.iter().enumerate() {
             if h.3 == 0 || h.4 == 0 || heads[..i].iter().any(|o| o.0 == h.0) {
                 return None;
@@ -1439,7 +1446,7 @@ impl<I: Io> Display<I> {
     fn can(&self, gen: Gen, p: &Port, sink: Sink, m: &Monitor, t: &Timing) -> bool {
         let new = gen.ver() >= 11;
         // One pixel a clock, two from Ice Lake on.
-        if t.clock_khz > self.cdclk_khz * if new { 2 } else { 1 } || t.width() > if new { 5120 } else { 4096 } || t.height() > 4096 {
+        if t.clock_khz > self.max_pixels() || t.width() > if new { 5120 } else { 4096 } || t.height() > 4096 {
             return false;
         }
         match sink {

@@ -145,6 +145,8 @@ sua interruzione: segnala ritardi e consumo di batteria.
          intera e senza righe che tremano (se trema: è il buffer)
    - [ ] staccando il cavo il desktop torna su un monitor solo, riattaccandolo
          si riaccende
+   - [ ] un monitor 4K arriva a 60 Hz; se il registro dice `core clock: from
+         ... to ... MHz`, tutti i monitor si riaccendono subito dopo
    - [ ] un monitor 4K: a che frequenza va?
    - [ ] un computer senza immagine del firmware (monitor acceso dopo
          l'avvio) mostra il desktop
