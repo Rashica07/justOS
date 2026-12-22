@@ -146,7 +146,8 @@ jobs:
                     echo "winget $id $ver: $url"
                     [ -n "$url" ] && curl -fsSL --retry 3 -o "build/dl/$name" "$url" ;;
               # A library for .NET, compiled with the SDK's C# compiler.
-              cc:*.cs) sdk=$(ls -d "$(dirname "$(readlink -f "$(which dotnet)")")"/sdk/* | sort -V | tail -1)
+              cc:*.cs) command -v dotnet > /dev/null || sudo apt-get install -y dotnet-sdk-8.0 > /dev/null
+                    sdk=$(ls -d "$(dirname "$(readlink -f "$(which dotnet)")")"/sdk/* | sort -V | tail -1)
                     refs=$(ls -d "$(dirname "$(dirname "$sdk")")"/packs/Microsoft.NETCore.App.Ref/8*/ref/net8.0 | tail -1)
                     dotnet "$sdk/Roslyn/bincore/csc.dll" -nologo -target:library -optimize -nostdlib $(ls "$refs"/*.dll | sed 's/^/-r:/') -out:"build/dl/$name" "${src#cc:}" ;;
               cc:*) case "$name" in *32.exe) cc=i686-w64-mingw32-gcc ;; *) cc=x86_64-w64-mingw32-gcc ;; esac
