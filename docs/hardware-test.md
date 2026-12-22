@@ -165,6 +165,14 @@ sua interruzione: segnala ritardi e consumo di batteria.
          il monitor si riaccende quando torna
    - [ ] un dock o adattatore USB-C con HDMI e USB insieme: funzionano entrambi?
    - [ ] la presa HDMI di quei portatili
+   - [ ] un hub o un dock DisplayPort (MST) con due monitor, o due monitor
+         in fila: il registro dice `a hub with 2 monitors`, poi una riga per
+         monitor (`DDI C.1: monitor, ...`) e una `lit` per ognuno; le
+         immagini sono diverse e ferme, e ognuna è sul monitor giusto
+   - [ ] sull'hub, staccare un monitor lascia acceso o riaccende l'altro;
+         riattaccarlo lo riporta; staccare tutto l'hub e riattaccarlo pure
+   - [ ] un hub con un monitor solo si comporta come un cavo
+   - [ ] il suono di due monitor con altoparlanti dietro lo stesso hub
    - [ ] un dock Thunderbolt: il monitor non si accende (non è fatto), ma il
          registro lo dice e il resto continua a funzionare
 5. Monitor su AMD: HD 7700–7900, R7 240, 250, 260 e 360, R9 270, 280, 285, 290, 380, 390 e Fury, processori Kaveri, Kabini, Mullins, Carrizo e Stoney, RX 400 e 500, RX Vega, RX 5000, 6000 e 7000, Ryzen da 2000 a 7000 con grafica

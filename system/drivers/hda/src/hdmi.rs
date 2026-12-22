@@ -42,6 +42,7 @@ const SET_DIP_DATA: u32 = 0x731;
 const SET_DIP_XMIT: u32 = 0x732;
 const SET_CHANNEL_SLOT: u32 = 0x734;
 const SET_DIGITAL_3: u32 = 0x73E;
+const SET_DEVICE: u32 = 0x735;
 
 // Intel's vendor widget.
 const INTEL_GET: u32 = 0xF81;
@@ -63,6 +64,11 @@ const P_VENDOR: u32 = 0x00;
 const P_REVISION: u32 = 0x02;
 const P_WIDGET_CAPS: u32 = 0x09;
 const P_PIN_CAPS: u32 = 0x0C;
+const P_DEVICES: u32 = 0x15;
+
+/// The most monitors looked for behind a pin: Intel has as many as it has
+/// pipes, and says how many only once a hub is there.
+const DEVICES: u32 = 4;
 
 /// Looks this often (polls) for a monitor's description before it is taken
 /// for a plain HDMI one, on Intel.
@@ -106,6 +112,9 @@ pub fn info_frame(dp: bool, nvidia: bool) -> [u8; 10] {
 
 struct Pin {
     node: u32,
+    /// Which of the monitors behind the pin: a DisplayPort hub has several
+    /// on one plug, and the pin a "device entry" for each.
+    device: u32,
     /// The converters it can listen to.
     sources: Vec<u32>,
     /// It has no HDMI: whatever is on it is DisplayPort.
@@ -153,7 +162,9 @@ impl Hdmi {
             if sources.is_empty() {
                 sources = converters.clone();
             }
-            pins.push(Pin { node, sources, only_dp: !hdmi, playing: None, waited: 0 });
+            for device in 0..if h.amd() { 1 } else { DEVICES } {
+                pins.push(Pin { node, device, sources: sources.clone(), only_dp: !hdmi, playing: None, waited: 0 });
+            }
         }
         if pins.is_empty() || converters.is_empty() {
             return None;
@@ -175,7 +186,23 @@ impl Hdmi {
         bus.command(self.addr, node, verb << 8 | payload);
     }
 
-    /// Intel shows a pin and a converter only, until asked for all.
+    /// Turns the pin's verbs to this monitor; whether the pin has it.
+    fn choose(&self, bus: &impl Bus, p: &Pin) -> bool {
+        // AMD has a pin for each monitor, hub or not.
+        if self.amd() {
+            return true;
+        }
+        let v = bus.command(self.addr, p.node, GET_PARAMETER << 8 | P_DEVICES);
+        // One less than there are; 0 for a pin that knows of one only.
+        let last = if v == u32::MAX { 0 } else { v & 0x3F };
+        if last > 0 && p.device <= last {
+            self.verb(bus, p.node, SET_DEVICE, p.device);
+        }
+        p.device <= last
+    }
+
+    /// Intel shows a pin and a converter only, and one monitor on each,
+    /// until asked for all.
     fn enable_all(&self, bus: &impl Bus) {
         let node = match self.vendor {
             0x8086_2807..=0x8086_280B => 8,
@@ -184,8 +211,8 @@ impl Hdmi {
             _ => return,
         };
         let v = bus.command(self.addr, node, INTEL_GET << 8);
-        if v != u32::MAX && v & 1 == 0 {
-            self.verb(bus, node, INTEL_SET, v & 0xFE | 1);
+        if v != u32::MAX && v & 3 != 3 {
+            self.verb(bus, node, INTEL_SET, v & 0xFF | 3);
         }
     }
 
@@ -258,7 +285,7 @@ impl Hdmi {
         let mut changed = false;
         for i in 0..self.pins.len() {
             let node = self.pins[i].node;
-            let there = bus.command(self.addr, node, GET_PIN_SENSE << 8) & 1 << 31 != 0;
+            let there = self.choose(bus, &self.pins[i]) && bus.command(self.addr, node, GET_PIN_SENSE << 8 | self.pins[i].device) & 1 << 31 != 0;
             if !there {
                 self.pins[i].waited = 0;
                 if self.pins[i].playing.is_some() {
@@ -290,7 +317,9 @@ impl Hdmi {
     fn stop(&mut self, bus: &impl Bus, i: usize) {
         if let Some((source, _)) = self.pins[i].playing.take() {
             self.verb(bus, source, SET_STREAM, 0);
-            self.verb(bus, self.pins[i].node, SET_PIN_CONTROL, 0);
+            if self.choose(bus, &self.pins[i]) {
+                self.verb(bus, self.pins[i].node, SET_PIN_CONTROL, 0);
+            }
         }
     }
 
@@ -311,9 +340,12 @@ impl Hdmi {
             // A silent pin on the same converter would play too.
             for p in self.pins.iter().filter(|p| p.playing.is_none() && p.sources.len() > 1) {
                 if let Some(free) = p.sources.iter().position(|&s| !self.taken(s)) {
-                    self.verb(bus, p.node, SET_SELECT, free as u32);
+                    if self.choose(bus, p) {
+                        self.verb(bus, p.node, SET_SELECT, free as u32);
+                    }
                 }
             }
+            self.choose(bus, &self.pins[i]);
         }
         // The amplifier: some forget it each time.
         if bus.command(self.addr, node, GET_PARAMETER << 8 | P_WIDGET_CAPS) & 1 << 2 != 0 {
@@ -378,11 +410,14 @@ mod tests {
         set: RefCell<HashMap<(u32, u32), u32>>,
         dip: RefCell<HashMap<u32, Vec<u8>>>,
         all: RefCell<bool>,
+        /// Pins with a hub: how many monitors, which is spoken to. From then
+        /// on the pin is `device << 8 | node` above.
+        hubs: RefCell<HashMap<u32, (u32, u32)>>,
     }
 
     impl Fake {
         fn new(vendor: u32) -> Fake {
-            Fake { vendor, plugged: Default::default(), set: Default::default(), dip: Default::default(), all: RefCell::new(vendor >> 16 != 0x8086) }
+            Fake { vendor, plugged: Default::default(), set: Default::default(), dip: Default::default(), all: RefCell::new(vendor >> 16 != 0x8086), hubs: Default::default() }
         }
         fn get(&self, node: u32, verb: u32) -> Option<u32> {
             self.set.borrow().get(&(node, verb)).copied()
@@ -392,13 +427,23 @@ mod tests {
     impl Bus for Fake {
         fn command(&self, codec: u32, node: u32, v: u32) -> u32 {
             assert_eq!(codec, 2);
+            let pin = (5..8).contains(&node);
+            let hub = self.hubs.borrow().get(&node).copied();
+            let real = node;
+            let node = node | hub.map_or(0, |h| h.1 << 8);
             if v >> 16 < 7 {
                 self.set.borrow_mut().insert((node, v >> 16), v & 0xFFFF);
                 return 0;
             }
             let (verb, p) = (v >> 8, v & 0xFF);
-            let pin = (5..8).contains(&node);
             match (verb, p) {
+                (GET_PARAMETER, P_DEVICES) => hub.map_or(0, |h| h.0 - 1),
+                (SET_DEVICE, p) => {
+                    let h = hub.expect("a pin with one monitor");
+                    assert!(p < h.0);
+                    self.hubs.borrow_mut().insert(real, (h.0, p));
+                    0
+                }
                 (GET_PARAMETER, P_VENDOR) => self.vendor,
                 (GET_PARAMETER, P_REVISION) => 0x10_0300,
                 (GET_PARAMETER, P_WIDGET_CAPS) if !*self.all.borrow() && node > 2 && node != 5 => 0xF << 20,
@@ -407,6 +452,7 @@ mod tests {
                 (GET_PARAMETER, P_WIDGET_CAPS) => 0xF << 20,
                 (GET_PARAMETER, P_PIN_CAPS) => 1 << 4 | 1 << 7 | 1 << 24,
                 (GET_CONFIG_DEFAULT, _) => 0x1856_0010,
+                (GET_PIN_SENSE, p) if p != hub.map_or(0, |h| h.1) => panic!("another monitor's sense"),
                 (GET_PIN_SENSE, _) => (self.plugged.borrow().contains_key(&node) as u32) << 31,
                 (GET_DIP_SIZE, 8) => 24,
                 (GET_ELD, i) => match self.plugged.borrow().get(&node) {
@@ -425,7 +471,7 @@ mod tests {
                 },
                 (INTEL_GET, _) => 0x14,
                 (INTEL_SET, p) => {
-                    assert_eq!((node, p), (8, 0x15));
+                    assert_eq!((node, p), (8, 0x17));
                     *self.all.borrow_mut() = true;
                     0
                 }
@@ -472,7 +518,7 @@ mod tests {
     fn monitors_come_and_go() {
         let f = Fake::new(0x8086_2809);
         let mut h = find(&f);
-        assert_eq!(h.pins.len(), 3);
+        assert_eq!(h.pins.len(), 12);
         assert!(!h.poll(&f) && h.playing().next().is_none());
 
         f.plugged.borrow_mut().insert(6, Some(eld("TV", false)));
@@ -502,6 +548,33 @@ mod tests {
         // After sleep everything is told again.
         h.start(&f);
         assert!(h.playing().next().is_none() && h.poll(&f));
+    }
+
+    #[test]
+    fn several_behind_a_hub() {
+        for vendor in [0x8086_2809, 0x10DE_0099] {
+            let f = Fake::new(vendor);
+            let mut h = find(&f);
+            // The first and the third pipe's monitors.
+            f.hubs.borrow_mut().insert(6, (3, 0));
+            f.plugged.borrow_mut().insert(6, Some(eld("One", true)));
+            f.plugged.borrow_mut().insert(0x206, Some(eld("Two", true)));
+            assert!(h.poll(&f) && !h.poll(&f));
+            assert_eq!(h.playing().map(|e| e.name.as_str()).collect::<Vec<_>>(), ["One", "Two"]);
+            assert_eq!((f.get(6, SET_SELECT), f.get(0x206, SET_SELECT)), (Some(0), Some(1)));
+            assert_eq!((f.get(2, SET_STREAM), f.get(3, SET_STREAM)), (Some(0x30), Some(0x30)));
+            for n in [6, 0x206] {
+                assert_eq!((f.get(n, SET_PIN_CONTROL), f.get(n, SET_DIP_XMIT), f.dip.borrow()[&n].len()), (Some(0x40), Some(0xC0), 10));
+            }
+            assert_eq!(f.get(0x106, SET_PIN_CONTROL), None);
+            // One goes, then the hub with the other.
+            f.plugged.borrow_mut().remove(&6);
+            assert!(h.poll(&f));
+            assert_eq!((f.get(6, SET_PIN_CONTROL), f.get(0x206, SET_PIN_CONTROL)), (Some(0), Some(0x40)));
+            f.hubs.borrow_mut().clear();
+            assert!(h.poll(&f) && h.playing().next().is_none());
+            assert_eq!(f.get(3, SET_STREAM), Some(0));
+        }
     }
 
     #[test]

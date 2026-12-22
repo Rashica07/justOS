@@ -94,6 +94,7 @@ impl<I: Io> Display<I> {
             return 0;
         }
         let (rate, lanes) = match *sink {
+            Sink::Dp { rate, lanes, .. } if self.ports[port].behind.is_some() => (rate, lanes),
             Sink::Dp { rate, lanes, .. } => clocks::link_choices(t.clock_khz, rate, lanes).first().copied().unwrap_or((0, 4)),
             Sink::Tmds => (0, 4),
         };
@@ -111,9 +112,10 @@ impl<I: Io> Display<I> {
         }
         let func = io.rd(tr(l.trans, TRANS_FUNC));
         let name = self.ports[port].name(gen);
-        // Mode 1 is DVI, which has no room for sound.
+        // Mode 1 is DVI, which has no room for sound; 3 a hub's link, where
+        // the codec tells the monitors apart by their pipe.
         let mode = func >> 24 & 7;
-        if func & ON == 0 || !matches!(mode, 0 | 2) {
+        if func & ON == 0 || !matches!(mode, 0 | 2 | 3) {
             return self.note(format!("{name}: no sound, the monitor is driven as DVI"));
         }
         let mut khz = l.clock_khz;

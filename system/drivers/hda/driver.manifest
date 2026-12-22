@@ -2,7 +2,7 @@
 # (Realtek, Conexant, IDT, VIA, Cirrus codecs behind Intel, AMD and NVIDIA
 # controllers), and of QEMU and VirtualBox.
 name        = hda
-version     = 1.3.0
+version     = 1.4.0
 class       = audio
 description = HD Audio sound, through monitors too
 author      = justOS

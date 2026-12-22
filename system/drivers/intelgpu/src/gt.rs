@@ -18,6 +18,9 @@ pub mod display;
 #[cfg(test)]
 mod fake;
 pub mod monitor;
+pub mod mst;
+#[cfg(test)]
+mod mst_fake;
 pub mod setup;
 
 use alloc::vec::Vec;

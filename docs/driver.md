@@ -377,7 +377,7 @@ firmware. Su Apollo/Gemini Lake usa solo le pipe accese dal firmware
 
 Broadwell (`src/bdw.rs`) ha le porte e i transcoder di Skylake, ma piani,
 scalatore, soglie della memoria, PLL e canali AUX di prima. Il driver usa le
-porte B, C e D che la scheda dice di avere, fino a tre monitor; restano fuori
+porte B, C e D che la scheda dice di avere, fino a tre monitor; resta fuori
 la VGA. È scritto dalle fonti di Linux e provato solo su un modello dentro
 i test del driver: QEMU non ha uno schermo Broadwell, nemmeno il nostro.
 
@@ -406,8 +406,19 @@ l'immagine del firmware. Resta muto un monitor HDMI che non sa dire se
 accetta tutti i livelli di colore, perché il driver lo pilota come DVI (lo
 scrive nel registro). Provato solo sul modello dei test.
 
-Non fa: i monitor dietro Thunderbolt o USB4, più monitor su una presa (MST),
-i pannelli interni che il firmware ha lasciato spenti, la sospensione con monitor accesi da lui.
+Più monitor su una presa DisplayPort (MST, `src/hub.rs`): un hub, un dock o
+una fila di monitor collegati uno all'altro. Il driver chiede all'hub chi c'è
+(anche dietro altri hub), dà a ogni monitor una pipe e una parte del
+collegamento, e la divide in modo che tutti si accendano: se due 4K non ci
+stanno, scendono di misura. Segue i monitor che arrivano e se ne vanno
+dall'hub; col suono, `hda` (dalla 1.4.0) distingue i monitor dello stesso
+pin. Con un monitor solo l'hub resta un collegamento normale. Prima di Tiger
+Lake le porte A ed E non lo sanno fare, e i monitor sono al massimo tre o
+quattro in tutto, quante sono le pipe. I messaggi sono in `src/mst.rs`,
+provati contro un hub finto (`src/mst_fake.rs`) che ne controlla ogni byte:
+mai contro uno vero, e QEMU non ne ha.
+
+Non fa: i monitor dietro Thunderbolt o USB4, la VGA di Broadwell, i pannelli interni che il firmware ha lasciato spenti, la sospensione con monitor accesi da lui.
 
 Il modello in `tools/qemu/inteldisp.c` (lo stesso QEMU di
 `scripts/test-drivers.sh`) fa vedere un'immagine solo se orologi, porta,
