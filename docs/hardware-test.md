@@ -64,7 +64,7 @@ AX210 (`8087:0032`), Realtek RTL8852BE (`13d3:3571`).
 5. Stacca l'adattatore durante un trasferimento, riattaccalo: il sistema
    resta vivo e la rete torna. Sospendi e risveglia.
 
-## Schede di rete cablate (`alc`)
+## Schede di rete cablate (`alc`, `msk`)
 
 1. `log 200` mostra il chip giusto e il MAC stampato sulla scheda o
    sull'etichetta del computer, poi la velocità del collegamento.

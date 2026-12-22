@@ -445,6 +445,14 @@ name = "justzip"
 version = "0.18.1"
 
 [[package]]
+name = "msk"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justnic",
+]
+
+[[package]]
 name = "mt7921e"
 version = "0.1.0"
 dependencies = [

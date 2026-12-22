@@ -17,6 +17,11 @@ pub trait Chip: Send + Sync + 'static {
 
     fn name(&self) -> &str;
 
+    /// Whether message interrupts work; if not, the legacy line is used.
+    fn msi(&self) -> bool {
+        true
+    }
+
     /// Resets the chip and sets it up, its interrupts still masked. Also
     /// called after sleep, and when it hung.
     fn start(&self, rings: &mut Self::Rings, mac: &[u8; 6]) -> Status;
@@ -268,7 +273,12 @@ pub fn register<C: Chip>(dev: &DeviceInfo, chip: C, rings: C::Rings, mac: [u8; 6
         }
         nic.net.store(net, Ordering::Release);
         justdrv::net_link(net as u32, false);
-        nic.has_irq.store(justdrv::irq_attach_any(dev, irq::<C>, ctx), Ordering::Relaxed);
+        let has_irq = if nic.chip.msi() {
+            justdrv::irq_attach_any(dev, irq::<C>, ctx)
+        } else {
+            dev.irq != justdrv::IRQ_NONE && justdrv::irq_attach(dev.id, dev.irq, irq::<C>, ctx) == OK
+        };
+        nic.has_irq.store(has_irq, Ordering::Relaxed);
         let st = nic.start(&mut c);
         if st != OK {
             // The watcher tries again each second.
