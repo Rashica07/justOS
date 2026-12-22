@@ -2,8 +2,8 @@
 //! Wi-Fi station's, [`crate::net::wifi`]). Frames are counted and kept in a
 //! small receive queue; protocols live in [`crate::net`].
 //!
-//! An interface has a link: a cable's is always up (the drivers do not say),
-//! a Wi-Fi station's is up while it is joined to a network. The IP stack
+//! An interface has a link: a cable's is up until its driver says
+//! otherwise (`net_link`; few do), a Wi-Fi station's is up while it is joined to a network. The IP stack
 //! asks DHCP only on a link that is up, and starts over when it comes back.
 //! An interface can also be *claimed* by Wi-Fi (the test radio runs over an
 //! Ethernet card): its frames are then not IP's.

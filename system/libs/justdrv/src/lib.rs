@@ -794,6 +794,12 @@ pub fn net_receive(iface: u32, frame: &[u8]) {
     unsafe { (api().net_receive)(iface, frame.as_ptr(), frame.len()) }
 }
 
+/// Tells the kernel that an interface's cable was plugged in or taken out.
+pub fn net_link(iface: u32, up: bool) {
+    // SAFETY: kernel call.
+    unsafe { (api().net_link)(iface, up) }
+}
+
 /// Adds a device this driver found (a USB device) as a child of `parent`.
 /// Returns its id or an error.
 pub fn device_add(parent: u32, info: &DeviceInfo, description: &str, flags: u32) -> Status {

@@ -52,6 +52,18 @@ AX210 (`8087:0032`), Realtek RTL8852BE (`13d3:3571`).
    programma deve ricevere un errore, il sistema restare vivo.
 5. Sulle porte USB 2 e USB 3, e dietro un hub.
 
+## Adattatori USB-Ethernet Realtek e ASIX (`usblan`)
+
+1. `log 200` mostra il chip giusto e il MAC stampato sull'adattatore
+   (`net0: RTL8153, MAC …`), poi `net0: link 1000 Mbit/s, full duplex`.
+2. Indirizzo da DHCP, `ping`, una pagina web; poi un file da almeno 1 GB
+   in entrambe le direzioni, controllando l'impronta (`sha256sum`).
+3. Stacca e riattacca il cavo di rete: `net0: no link`, poi di nuovo il
+   collegamento e l'indirizzo. Avvia anche con il cavo staccato.
+4. Su uno switch da 100 Mbit, e a 2,5 Gbit per l'RTL8156.
+5. Stacca l'adattatore durante un trasferimento, riattaccalo: il sistema
+   resta vivo e la rete torna. Sospendi e risveglia.
+
 ## Touchpad e touchscreen I²C (`i2cdw`, `i2chid`)
 
 1. `acpi` mostra le righe `i2c` del touchpad; `log 200` le righe `i2cdw:`

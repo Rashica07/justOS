@@ -599,6 +599,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "usblan"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "usbnet"
 version = "1.0.0"
 dependencies = [

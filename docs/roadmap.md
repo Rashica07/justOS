@@ -214,6 +214,7 @@ avida porta a un vicolo cieco.
 | Audio (AC'97, HD Audio) | ✅ riproduzione, con un mixer per suoni di sistema e programmi; registrazione dall'ingresso HD Audio |
 | Audio dei programmi Linux e Windows (PulseAudio) | ✅ riproduzione e registrazione (Firefox, Wine, `paplay`, `parec`), microfono con il suo permesso; mancano la memoria condivisa e gli eventi |
 | Collegamento a caldo dell'audio (cuffie) | 🟡 le cuffie Bluetooth prendono il suono quando si collegano e lo ridanno alle casse quando vanno; il jack delle cuffie no |
+| Adattatori USB-Ethernet | 🟡 CDC-ECM/NCM e RNDIS (`usbnet`), Realtek RTL8152/8153/8156 e ASIX AX88179 (`usblan`): provati su dispositivi emulati, da provare sui veri |
 | Wi-Fi | 🟡 stazione, WPA2/WPA3 (anche miste WPA/WPA2), WPA2/WPA3-Enterprise (PEAP, TTLS), servizio e interfaccia provati con un simulatore; i driver di Intel AX200/AX201/AX210/AX211 e della Realtek RTL8852BE sono scritti, da provare sulle schede |
 | Bluetooth | 🟡 driver `btusb` (Realtek RTL8852BU con il firmware), tastiere e mouse BR/EDR e LE, cuffie e casse (A2DP con SBC); tasti e volume (AVRCP), microfono (HFP con SCO); provato su un controller emulato |
 | Sospensione in RAM | ✅ S3, con tutti i driver inclusi; s2idle per i portatili senza S3 (Modern Standby) |

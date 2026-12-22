@@ -675,6 +675,12 @@ pub struct KernelApi {
     /// [`AmdgpuDesc`]); programs reach it through the Linux amdgpu interface
     /// (/dev/dri/renderD130), the one Mesa's radeonsi and radv drivers speak.
     pub amdgpu_register: unsafe extern "C" fn(device: u32, desc: *const AmdgpuDesc) -> Status,
+    // Network links
+    /// The link of network interface `iface` (the number `net_register`
+    /// returned) came up or went down. Until a driver says otherwise it is
+    /// up. The kernel asks for an address when it comes back. Safe from any
+    /// thread and in interrupt handlers.
+    pub net_link: unsafe extern "C" fn(iface: u32, up: bool),
 }
 
 // ----------------------------------------------------------------------------

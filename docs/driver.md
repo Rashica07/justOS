@@ -693,16 +693,27 @@ Android e molti router 4G). Trova l'interfaccia dati con il descrittore
 Union, sceglie l'alternativa con i due endpoint bulk, legge il MAC (dalla
 stringa del descrittore Ethernet, o con la query RNDIS) e registra
 l'interfaccia di rete: DHCP, DNS e tutto il resto sono quelli del kernel.
-Gli adattatori con un protocollo proprietario (ASIX AX88179, Realtek
-RTL8152/8153 in modalità vendor) non sono ancora coperti: molti però
-offrono anche una configurazione ECM o NCM.
+
+Gli adattatori con un protocollo proprietario sono di `usblan`: Realtek
+RTL8152 (100 Mbit), RTL8153/8153B/8153D (1 Gbit), RTL8156/8156B (2,5 Gbit)
+e ASIX AX88179/179A/178A/772D. Sono i chip della maggior parte degli
+adattatori USB-Ethernet e delle docking station, anche con i marchi di
+Lenovo, Dell, HP, Samsung e TP-Link. Il driver accende il chip, legge il
+MAC, segue il cavo (staccandolo e riattaccandolo il DHCP riparte) e
+impacchetta i frame come vuole ciascuna famiglia. Restano fuori RTL8157 e
+RTL8159 (5 e 10 Gbit), il cui PHY vuole un firmware: il driver lo scrive
+nel registro e li lascia. Se il dispositivo si presenta con una
+configurazione CDC, `usblan` lo cede a `usbnet`.
 
 `make test-usbnet` (`scripts/test-usbnet.sh`) prova le tre classi senza
 altre schede di rete: RNDIS con l'`usb-net` di QEMU sulla rete utente (DHCP
 e un file scaricato da un server HTTP su questo computer), ECM e NCM con un
 adattatore emulato via usbredir (`scripts/netemu.py`) che ha dietro una
 piccola rete sua: dà l'indirizzo con DHCP, risponde ad ARP e ai ping, e
-controlla ogni blocco NCM che riceve.
+controlla ogni blocco NCM che riceve. Gli stessi controlli girano su un
+RTL8152, un RTL8153, un RTL8156 e un AX88179 emulati
+(`scripts/usblanemu.py`): l'emulatore è scritto dalle stesse fonti del
+driver, quindi prova la coerenza del protocollo, non il chip.
 
 ## Schede audio USB
 
@@ -858,6 +869,7 @@ della scheda non funzionano.
 | `ohci` | controller USB 1.1 degli altri produttori (per classe PCI) | provato, anche con hub |
 | `usbhid` | tastiere, mouse, tavolette e schermi touch USB (multitouch HID: il primo dito è il puntatore) | provato; gli schermi touch su uno emulato con usbredir (`make test-touch`) |
 | `usbnet` | rete via USB: adattatori Ethernet, docking station, telefoni (CDC-ECM, CDC-NCM, RNDIS) | provato su QEMU `usb-net` (RNDIS) e su un adattatore emulato con usbredir (ECM, NCM: `make test-usbnet`); sull'hardware vero non verificato |
+| `usblan` | adattatori USB-Ethernet Realtek RTL8152/8153/8156 e ASIX AX88179/178A | provato su quattro chip emulati (`make test-usbnet`); mai provato su hardware |
 | `usbaudio` | cuffie, casse, DAC e microfoni USB (classe audio 1 e 2, feedback asincrono) | provato su QEMU `usb-audio` (classe 1) e su una cuffia emulata con usbredir (classe 2, microfono: `make test-usbaudio`); sull'hardware vero non verificato |
 | `usbstorage` | chiavette e dischi USB (bulk-only, SCSI); espelle le chiavette Wi-Fi in modalità CD | provato, anche come disco di sistema; l'espulsione su una chiavetta emulata (`make test-modeswitch`) |
 | `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni o bulk, ricomposizione: `cargo test -p justdk`); provato su una webcam emulata con usbredir (`make test-cam`: probe, commit, flusso isocrono YUY2 e flusso bulk MJPEG, immagine e colori, e un programma Linux su `/dev/video0`); sull'hardware vero non verificato |
