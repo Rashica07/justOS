@@ -82,6 +82,27 @@ AX210 (`8087:0032`), Realtek RTL8852BE (`13d3:3571`).
    (`aq: AQC …, firmware …`)? La velocità è quella dello switch anche a
    2,5, 5 e 10 Gbit? Un trasferimento lungo a piena velocità regge?
 
+## Macchine virtuali Hyper-V (`hyperv`)
+
+Mai provato su un Hyper-V vero, solo su un modello scritto da noi. Con Secure
+Boot spento, una macchina di generazione 1 e una di generazione 2:
+
+- [ ] `log 200` mostra la versione di VMBus e una riga per ogni dispositivo, senza `error`
+- [ ] generazione 2: parte dal disco SCSI (VHDX) e dal DVD, `check sys` non trova problemi
+- [ ] indirizzo da DHCP con il "Default Switch", `ping`, un file da 1 GB in entrambe le direzioni con la stessa impronta
+- [ ] tastiera (anche frecce, tasti multimediali e AltGr) e mouse nella finestra di connessione base
+- [ ] un disco e una scheda di rete aggiunti e tolti a macchina accesa
+- [ ] con 1, 2 e 4 processori; dopo un salvataggio e un ripristino della macchina
+- [ ] l'ora scorre giusta: `date` confrontata con l'host dopo dieci minuti
+
+## Orologio dei PC senza PIT
+
+Sui PC recenti il vecchio timer può essere spento: il kernel usa allora
+quello del processore. Provato solo in QEMU (`pit=off,hpet=off`).
+
+- [ ] `log 200` dice da dove viene la frequenza del timer
+- [ ] `date` e `uptime` non si scostano da un orologio vero dopo dieci minuti, e neppure dopo una sospensione
+
 ## Touchpad e touchscreen I²C (`i2cdw`, `i2chid`)
 
 1. `acpi` mostra le righe `i2c` del touchpad; `log 200` le righe `i2cdw:`

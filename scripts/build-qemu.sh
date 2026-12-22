@@ -1,6 +1,7 @@
 #!/bin/sh
 # Builds a QEMU with the extra device models in tools/qemu (the
-# Ethernet chips stock QEMU lacks), so that their drivers can be tested:
+# Ethernet chips stock QEMU lacks, and Hyper-V's devices), so that their
+# drivers can be tested:
 # scripts/test-drivers.sh runs those cases with it.
 #
 # Usage: scripts/build-qemu.sh [directory]
@@ -33,6 +34,16 @@ for f in "$HERE"/../tools/qemu/*.c; do
     f=$(basename "$f")
     grep -q "'$f'" hw/net/meson.build || echo "system_ss.add(files('$f'))" >> hw/net/meson.build
 done
+
+# Hyper-V's devices, and what QEMU's VMBus needs to run without KVM.
+HV="$HERE"/../tools/qemu/hyperv
+cp "$HV"/*.[ch] hw/hyperv/
+for f in "$HV"/*.c; do
+    f=$(basename "$f")
+    grep -q "'$f'" hw/hyperv/meson.build ||
+        echo "specific_ss.add(when: 'CONFIG_VMBUS', if_true: files('$f'))" >> hw/hyperv/meson.build
+done
+grep -q hv-tcg.h hw/hyperv/vmbus.c || patch -p1 < "$HV"/tcg.patch
 
 mkdir -p build
 cd build

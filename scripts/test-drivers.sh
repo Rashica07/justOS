@@ -30,7 +30,8 @@ ALL="ide ahci nvme virtio virtio-modern virtio-legacy virtio-scsi virtio-scsi-mo
 e1000 e1000e igb rtl8139 pcnet virtio-net virtio-net-modern vmxnet3 multi-nic rtl8169 rtl8168 rtl8111h rtl8125
 ar8131 ar8152 ar8161 e2200
 yukon-ec yukon-ecu yukon-fep yukon-opt bcm5751 bcm5755 bcm5906 bcm5720 bcm57766 aqc107 aqc108 aqc113
-xhci ehci uhci ohci sdhci sdhci-sdma sdhci-pio ufs ufs-two"
+xhci ehci uhci ohci sdhci sdhci-sdma sdhci-pio ufs ufs-two
+hyperv hyperv-old hyperv-boot"
 CASES=${*:-$ALL}
 
 # A USB stick: one JustFS partition labelled "Stick".
@@ -103,8 +104,17 @@ cat stick:/w.txt
 check stick
 shutdown
 EOT
+cat > "$WORK/hyperv.txt" <<'EOT'
+@sleep 3
+ping 10.0.2.2 3
+write flash:/t.txt written on the flash
+cat flash:/t.txt
+check flash
+log 200
+shutdown
+EOT
 if [ "${SLEEP:-0}" = 1 ]; then
-    for f in disk net sd usb ufs scsi; do
+    for f in disk net sd usb ufs scsi hyperv; do
         { head -n 1 "$WORK/$f.txt"; printf 'suspend 3\n@sleep 9\n'; tail -n +2 "$WORK/$f.txt"; } > "$WORK/$f.new"
         mv "$WORK/$f.new" "$WORK/$f.txt"
     done
@@ -122,6 +132,9 @@ for c in $CASES; do
     ARGS=
     CMDS=disk
     RUN_QEMU=${QEMU:-qemu-system-x86_64}
+    RUN_IMAGE=$IMAGE
+    UEFI_CASE=${UEFI:-0}
+    MACHINE=${QEMU_OPTS:-}
     case $c in
         ide|ahci|nvme|virtio|virtio-modern|virtio-legacy|virtio-scsi|virtio-scsi-modern|pvscsi) DISK=$c; EXPECT="written on this disk|sys: no problems found" ;;
         # An empty CD drive, a blank disk of 4 KiB sectors on another unit
@@ -169,9 +182,37 @@ for c in $CASES; do
         ufs|ufs-two)
             ARGS="-device ufs,serial=just0001 -drive if=none,id=lu0,format=raw,file=$WORK/ufs0.img -device ufs-lu,drive=lu0,lun=0"; CMDS=ufs
             [ $c = ufs-two ] && ARGS="$ARGS -drive if=none,id=lu1,format=raw,file=$WORK/ufs1.img -device ufs-lu,drive=lu1,lun=3" ;;
+        # A machine with no old timers and Hyper-V's devices; with the versions
+        # of the protocols older hosts speak; with the system on such a disk
+        # (the firmware cannot read it: the loader is on another one).
+        hyperv|hyperv-old|hyperv-boot)
+            if [ ! -x "$QEMU_MODELS" ]; then
+                printf '  skip  %s: no QEMU with the model (scripts/build-qemu.sh)\n' "$c"
+                continue
+            fi
+            RUN_QEMU=$QEMU_MODELS UEFI_CASE=1 MACHINE="-M q35,pit=off,hpet=off,i8042=off"
+            scsi= nvs=
+            [ $c = hyperv-old ] && scsi=,newest=0x501 nvs=,nvs=0x30002
+            ARGS="-device vmbus-bridge -device hv-scsi,id=h,instanceid=11111111-1111-1111-1111-111111111111$scsi"
+            if [ $c = hyperv-boot ]; then
+                # The loader's partition comes first, the system's is entry 1.
+                dd if="$IMAGE" of="$WORK/loader.img" bs=1M count=57 2>/dev/null
+                dd if=/dev/zero of="$WORK/loader.img" bs=1 seek=446 count=16 conv=notrunc 2>/dev/null
+                cp --sparse=always "$IMAGE" "$WORK/system.img"
+                RUN_IMAGE=$WORK/loader.img
+                ARGS="$ARGS -drive if=none,id=sys,format=raw,file=$WORK/system.img -device scsi-hd,bus=h.0,lun=0,drive=sys"
+                CMDS=disk EXPECT="disk0p2.*EFI|written on this disk|sys: no problems found"
+            else
+                "$JUSTTOOL" mkfs "$WORK/flash.img" --size 64M --label Flash >/dev/null || exit 2
+                ARGS="$ARGS -drive if=none,id=lu0,format=raw,file=$WORK/flash.img -device scsi-hd,bus=h.0,lun=2,drive=lu0
+ -netdev user,id=n -device hv-net,instanceid=22222222-2222-2222-2222-222222222222,netdev=n$nvs
+ -device hv-kbd,instanceid=33333333-3333-3333-3333-333333333333 -device hv-mouse,instanceid=44444444-4444-4444-4444-444444444444"
+                CMDS=hyperv
+            fi ;;
         *) echo "unknown case: $c" >&2; exit 2 ;;
     esac
     case $CMDS in
+        hyperv) EXPECT="3 of 3 replies|written on the flash|flash: no problems found|Hyper-V keyboard ready|Hyper-V mouse ready" ;;
         net) EXPECT="3 of 3 replies" ;;
         sd) EXPECT="sdhci 1.1.1 installed|$EXPECT_SD|written on the card|card: no problems found" ;;
         ufs) EXPECT="ufs 1.0.0 installed|written on the flash|flash: no problems found" ;;
@@ -181,7 +222,7 @@ for c in $CASES; do
     [ "$c" = ufs-two ] && EXPECT="$EXPECT|written on the second unit"
     [ "$c" = multi-nic ] && EXPECT="$EXPECT|^net2 "
     [ "${SLEEP:-0}" = 1 ] && EXPECT="$EXPECT|awake again after"
-    QEMU=$RUN_QEMU DISK=$DISK "$HERE/test.sh" "$IMAGE" "$WORK/$CMDS.txt" $ARGS > "$WORK/out.txt" 2>&1
+    UEFI=$UEFI_CASE QEMU_OPTS=$MACHINE QEMU=$RUN_QEMU DISK=$DISK "$HERE/test.sh" "$RUN_IMAGE" "$WORK/$CMDS.txt" $ARGS > "$WORK/out.txt" 2>&1
     STATUS=$?
     missing=
     IFS='|'
@@ -197,7 +238,7 @@ for c in $CASES; do
     if [ $CMDS = net ] && grep -Eq 'time ([2-9][0-9]|[0-9]{3,}) ms' "$WORK/out.txt"; then
         missing="$missing [interrupts: slow replies]"
     fi
-    grep -Eq '^(rtl8169|alx|yukon2|tg3|aqtion): ' "$WORK/out.txt" && missing="$missing [the model reported errors]"
+    grep -Eq '^(rtl8169|alx|yukon2|tg3|aqtion): |^(qemu[^ ]*: )?hyperv: ' "$WORK/out.txt" && missing="$missing [the model reported errors]"
     if [ -z "$missing" ]; then
         printf '  ok    %s\n' "$c"
     else

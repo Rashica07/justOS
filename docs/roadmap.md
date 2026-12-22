@@ -216,6 +216,7 @@ avida porta a un vicolo cieco.
 | Collegamento a caldo dell'audio (cuffie) | 🟡 le cuffie Bluetooth prendono il suono quando si collegano e lo ridanno alle casse quando vanno; il jack delle cuffie no |
 | Adattatori USB-Ethernet | 🟡 CDC-ECM/NCM e RNDIS (`usbnet`), Realtek RTL8152/8153/8156 e ASIX AX88179 (`usblan`): provati su dispositivi emulati, da provare sui veri |
 | Ethernet Atheros/Killer (`alc`), Marvell Yukon 2 (`msk`), Broadcom NetXtreme (`bge`), Aquantia AQtion (`aq`) | 🟡 provato su modelli emulati dei chip, da provare sulle schede vere |
+| Macchine virtuali Hyper-V (`hyperv`): dischi, rete, tastiera e mouse | 🟡 provato su un modello in QEMU, da provare su Hyper-V |
 | Wi-Fi | 🟡 stazione, WPA2/WPA3 (anche miste WPA/WPA2), WPA2/WPA3-Enterprise (PEAP, TTLS), servizio e interfaccia provati con un simulatore; i driver di Intel AX200/AX201/AX210/AX211 e della Realtek RTL8852BE sono scritti, da provare sulle schede |
 | Bluetooth | 🟡 driver `btusb` (Realtek RTL8852BU con il firmware), tastiere e mouse BR/EDR e LE, cuffie e casse (A2DP con SBC); tasti e volume (AVRCP), microfono (HFP con SCO); provato su un controller emulato |
 | Sospensione in RAM | ✅ S3, con tutti i driver inclusi; s2idle per i portatili senza S3 (Modern Standby) |

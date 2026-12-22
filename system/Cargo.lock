@@ -184,6 +184,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "hyperv"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justscsi",
+]
+
+[[package]]
 name = "i2cdw"
 version = "1.0.0"
 dependencies = [
