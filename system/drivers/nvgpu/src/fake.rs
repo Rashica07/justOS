@@ -9,6 +9,7 @@ use alloc::vec::Vec;
 use core::cell::{Cell, RefCell};
 
 use crate::card::{Display, Head, Surface};
+use crate::mst_fake::{Hub, Thing};
 use crate::regs::{read_vbios, Chip, Regs};
 
 const MIB: u64 = 1 << 20;
@@ -149,10 +150,10 @@ fn bios_image(chip: Chip) -> Vec<u8> {
     // What DisplayPort needs.
     let v42 = chip.ampere();
     let dps: Vec<_> = outs.iter().filter(|o| o.0 == 6).collect();
-    put(&mut b, 0x700, &[if v42 { 0x42 } else { 0x40 }, 8, 2, dps.len() as u8, 0x11, 10, 4, 4]);
+    put(&mut b, 0x700, &[if v42 { 0x42 } else { 0x40 }, 10, 2, dps.len() as u8, 0x11, 10, 4, 4, 4, 0]);
     for i in 0..40u8 {
         // Drive levels that say which row they are.
-        put(&mut b, 0x700 + 8 + dps.len() * 2 + i as usize * 4, &if v42 { [i, i + 64, 1, 0] } else { [0, i, i + 64, 1] });
+        put(&mut b, 0x700 + 10 + dps.len() * 2 + i as usize * 4, &if v42 { [i, i + 64, 1, 0] } else { [0, i, i + 64, 1] });
     }
     for (i, &(kind, or, link)) in outs.iter().enumerate() {
         let o = 0x900 + i * 0x40;
@@ -179,7 +180,7 @@ fn bios_image(chip: Chip) -> Vec<u8> {
     }
     for (i, &&(kind, or, link)) in dps.iter().enumerate() {
         let o = 0xb00 + i * 0x80;
-        p16(&mut b, 0x708 + i * 2, o);
+        p16(&mut b, 0x70a + i * 2, o);
         p16(&mut b, o, kind as usize);
         p16(&mut b, o + 2, (0xf00 | link << 6 | or) as usize);
         let rates = |b: &mut Vec<u8>, at: usize, mark: u8, script: &mut dyn FnMut(&mut Vec<u8>, u8) -> usize| {
@@ -247,6 +248,8 @@ struct Mon {
     /// The last register number sent.
     at: u8,
     aux_at: u8,
+    /// It is a hub that takes several pictures.
+    hub: Option<Rc<Hub>>,
 }
 
 #[derive(Default)]
@@ -387,10 +390,15 @@ impl Fake {
         for (a, v) in [(0, 0x12), (1, 0x1e), (2, 0xc4), (3, 1), (0x200, 1)] {
             dpcd.insert(a, v);
         }
-        let mon = Mon { pads, edid, dp, good: 0x1e, drive: 1 | 1 << 3, dpcd, scdc: BTreeMap::new(), at: 0, aux_at: 0 };
+        let mon = Mon { pads, edid, dp, good: 0x1e, drive: 1 | 1 << 3, dpcd, scdc: BTreeMap::new(), at: 0, aux_at: 0, hub: None };
         let mut m = self.mons.borrow_mut();
         m.retain(|m| m.pads != pads);
         m.push(mon);
+    }
+    /// Puts a hub on the DisplayPort connector.
+    fn plug_hub(&self, hub: &Rc<Hub>) {
+        self.plug(1, Vec::new(), true);
+        self.mons.borrow_mut().last_mut().unwrap().hub = Some(hub.clone());
     }
     fn unplug(&self, pads: u8) {
         self.mons.borrow_mut().retain(|m| m.pads != pads);
@@ -617,7 +625,7 @@ impl Fake {
             0x61_0010 | 0x61_0090 | 0x61_00a0 | 0x61_00b0 | 0x61_4140..=0x61_5953 | 0x69_0000..=0x69_0fff => {}
             0x61_01b4..=0x61_1a3f if matches!(reg & 0x7ff, 0x1b4..=0x1c0 | 0x1d4 | 0x9b4..=0x9c0) => {}
             0x61_2200..=0x61_3bff if self.chip.maxwell2() || !matches!(reg & 0x7f, 8) => {}
-            0x61_6308..=0x61_7fff if matches!(reg & 0x7ff, 0x308 | 0x548 | 0x610 | 0x618 | 0x620 | 0x624 | 0x798) => {}
+            0x61_6308..=0x61_7fff if matches!(reg & 0x7ff, 0x308 | 0x548 | 0x588 | 0x58c | 0x610 | 0x618 | 0x620 | 0x624 | 0x798) => {}
             0x63_01c4..=0x63_1fff if reg & 0x7ff == 0x1c4 => {}
             0x61_c004 | 0x61_c034 => return false,
             0x61_c5bc..=0x61_ddbc if reg & 0x7ff == 0x5bc => assert!(self.chip.maxwell2()),
@@ -738,6 +746,24 @@ impl Fake {
         let sent: Vec<u8> = (0..size).map(|i| (self.get(base + (i as u32 & !3)) >> (8 * (i & 3))) as u8).collect();
         let mut reply = Vec::new();
         match kind {
+            _ if m.hub.as_ref().is_some_and(|h| {
+                if kind == 9 {
+                    h.wr(0x202, &self.link_state(m));
+                }
+                match kind {
+                    8 => !h.wr(address, &sent),
+                    9 => {
+                        reply.resize(size, 0);
+                        // Nothing says that there are repeaters on the way.
+                        address < 0xf_0000 && !h.rd(address, &mut reply)
+                    }
+                    _ => false,
+                }
+            }) =>
+            {
+                self.set(status, 0x100);
+                return;
+            }
             // I2C over AUX, with and without "more to come".
             0 | 4 => {
                 assert_eq!(address, 0x50);
@@ -746,6 +772,10 @@ impl Fake {
                 }
             }
             1 | 5 => {
+                if let Some(h) = &m.hub {
+                    assert!(!h.streams(), "a hub with several pictures asked for one description");
+                    m.edid = h.first();
+                }
                 for _ in 0..size {
                     reply.push(m.edid.get(m.aux_at as usize).copied().unwrap_or(0));
                     m.aux_at = m.aux_at.wrapping_add(1);
@@ -756,7 +786,7 @@ impl Fake {
                     m.dpcd.insert(address + i as u32, *b);
                 }
             }
-            9 => {
+            9 if m.hub.is_none() => {
                 let state = self.link_state(m);
                 for i in 0..size as u32 {
                     reply.push(match address + i {
@@ -765,6 +795,7 @@ impl Fake {
                     });
                 }
             }
+            9 => {}
             k => panic!("AUX command {k}"),
         }
         for (i, w) in reply.chunks(4).enumerate() {
@@ -808,6 +839,7 @@ impl Fake {
             && sent == bw
             && bw <= m.good
             && control >> 16 & 0xf == (1 << lanes) - 1
+            && (control & 0x4000_0000 != 0) == m.hub.as_ref().is_some_and(|h| h.streams())
             && (control & 0x4000 != 0) == (cfg(0x101) & 0x80 != 0)
             && self.get(0x61_c130 + link_at) & 0xf == (0..lanes).fold(0, |m, i| m | 1 << self.lane(i))
             && cfg(0x600) & 3 != 2;
@@ -962,7 +994,10 @@ impl Fake {
         (0..5).any(|s| {
             // The older ones have an analog output, too.
             let m = if !self.evo() { 0x300 + s * 0x20 } else if s == 4 { 0x180 } else { 0x200 + s * 0x20 };
-            self.asked(0, m) != self.armed(0, m) && (self.asked(0, m) | self.armed(0, m)) >> h & 1 != 0
+            let (a, b) = (self.asked(0, m), self.armed(0, m));
+            // Whether a head that stays on an output others come to or
+            // leave counts is not known: each on half of the chips.
+            a != b && (a | b) >> h & 1 != 0 && (self.chip.0 & 4 != 0 || a >> 8 != b >> 8 || (a ^ b) >> h & 1 != 0)
         })
     }
     /// What a supervisor is about, and which one it is.
@@ -1017,6 +1052,10 @@ impl Fake {
         }
         for h in 0..4 {
             self.shown(h);
+        }
+        for m in self.mons.borrow().iter() {
+            let (Some(hub), Some((sor, _))) = (m.hub.as_ref().filter(|h| h.streams()), self.sor_at(m.pads)) else { continue };
+            hub.change_over(&self.rows(sor).iter().map(|r| r.2).collect::<Vec<_>>());
         }
         let ids: Vec<u32> = self.chans.borrow().keys().copied().collect();
         for id in ids {
@@ -1083,6 +1122,27 @@ impl Fake {
         27_000.0 * (n as f64 + (frac as i16 as f64 + 4096.0) / 8192.0) / (m * p) as f64
     }
 
+    /// A head's slots on its link: start, count, data, and as whole slots.
+    fn slots(&self, h: u32) -> [u32; 4] {
+        let (slots, data) = if self.chip.turing() { (0x61_6578, 0x61_657c) } else { (0x61_6588, 0x61_658c) };
+        let (s, d) = (self.get(slots + h * 0x800), self.get(data + h * 0x800));
+        [s & 0x3f, s >> 8 & 0x3f, d & 0xffff, d >> 16]
+    }
+
+    /// The heads an output resource sends on a link, by their slots: head,
+    /// start, count, data.
+    fn rows(&self, sor: u32) -> Vec<(u32, u32, u32, u32)> {
+        let control = self.armed(0, if self.evo() { 0x200 } else { 0x300 } + sor * 0x20);
+        let mut rows: Vec<_> = (0..4).filter(|h| control >> h & 1 != 0).map(|h| (h, self.slots(h))).map(|(h, s)| (h, s[0], s[1], s[2])).collect();
+        rows.sort_by_key(|r| r.1);
+        let mut at = 1;
+        for r in &rows {
+            assert_eq!(r.1, at, "slots with a hole: {rows:?}");
+            at += r.2;
+        }
+        rows
+    }
+
     /// What a head shows, with every setting on the way checked.
     fn shown(&self, h: u32) -> Option<Shown> {
         let evo = self.evo();
@@ -1125,8 +1185,21 @@ impl Fake {
             if m.dp {
                 let s = self.link_state(m);
                 let lanes = m.dpcd[&0x101] & 0x1f;
-                assert!((0..lanes).all(|i| s[i as usize / 2] >> (4 * (i & 1)) & 7 == 7), "head {h}: untrained link");
+                // A cable that went bad under several pictures breaks them
+                // until the last is off.
+                let broken = m.hub.is_some() && (m.good as u32) < m.dpcd[&0x100] as u32;
+                assert!(broken || (0..lanes).all(|i| s[i as usize / 2] >> (4 * (i & 1)) & 7 == 7), "head {h}: untrained link");
                 assert!(!hdmi);
+                let [start, count, data, whole] = self.slots(h);
+                if m.hub.as_ref().is_some_and(|h| h.streams()) {
+                    let each = m.dpcd[&0x100] as u32 * lanes as u32 / 2;
+                    let need = (khz as u64 * 24).div_ceil(54 * 125) as u32;
+                    assert!(start != 0 && whole == count * each && data >= need && data <= need + need / 50 + 1);
+                    assert!(data <= whole && data > whole - each, "head {h}: {data} in {count} slots of {each}");
+                } else {
+                    assert_eq!((start, count, data, whole), (0, 0, 0, 0));
+                    assert_eq!(self.armed(0, sors + sor * 0x20) & 0xf, 1 << h, "one picture a link");
+                }
                 assert!(self.get(symbols + h * 0x800) & 0xffff != 0);
                 assert_eq!(self.get(mark + h * 0x800) & 0x0800_0000, 0x0800_0000);
             } else {
@@ -1354,20 +1427,24 @@ impl Fake {
     }
 }
 
+/// The newer chips say which two output resources carry sound, the ones in
+/// between at a second place too.
+fn two_with_sound(f: &Fake) {
+    let place = match f.chip.0 {
+        0x124 => 0x10_1034,
+        0x134 => 0x10_ebb0,
+        0x140 => 0x11_8fb0,
+        _ => 0x8_a15c,
+    };
+    f.set(0x8_a15c, 0);
+    f.set(place, if matches!(f.chip.0, 0x134 | 0x140) { 0x300 } else { 3 });
+}
+
 #[test]
 fn monitors_with_sound() {
     for chip in CHIPS {
         let f = Fake::new(chip);
-        // The newer chips say which two output resources carry sound, the
-        // ones in between at a second place too.
-        let place = match chip {
-            0x124 => 0x10_1034,
-            0x134 => 0x10_ebb0,
-            0x140 => 0x11_8fb0,
-            _ => 0x8_a15c,
-        };
-        f.set(0x8_a15c, 0);
-        f.set(place, if matches!(chip, 0x134 | 0x140) { 0x300 } else { 3 });
+        two_with_sound(&f);
         f.plug(0, loud(edid(FHD, Some((60, false)), false)), false);
         f.plug(1, loud(edid(QHD, None, false)), true);
         f.plug(3, edid(FHD, None, false), false);
@@ -1683,4 +1760,268 @@ fn uneven_memory() {
     f.set(0x2_2554, 1);
     f.set(0x11_120c, 512);
     assert_eq!(vram_size(&f, f.chip), 1536 * MIB);
+}
+
+fn with_hub(modes: &[Mode]) -> Rc<Hub> {
+    let hub = Rc::new(Hub::new());
+    for (i, m) in modes.iter().enumerate() {
+        hub.plug(&[i as u8 + 1], Thing::Monitor(edid(*m, None, false)));
+    }
+    hub
+}
+
+/// The modes of the monitors on the hub that get the picture meant for them,
+/// in the order of the link's slots.
+fn on_hub(f: &Fake, hub: &Hub) -> Vec<Mode> {
+    let Some((sor, _)) = f.sor_at(1) else { return Vec::new() };
+    let modes: Vec<Mode> = f.rows(sor).iter().map(|r| f.shown(r.0).unwrap().mode).collect();
+    for (e, m) in hub.shown(&modes.iter().map(|m| m.0).collect::<Vec<_>>()).iter().zip(&modes) {
+        assert_eq!(e.as_ref().unwrap()[54..66], edid(*m, None, false)[54..66]);
+    }
+    modes
+}
+
+/// A card that lights the HDMI monitor, and then gets `hub`.
+fn hub_arrives(chip: u16, hub: &Rc<Hub>) -> (Rc<Fake>, Display<Rc<Fake>>) {
+    let f = Fake::new(chip);
+    two_with_sound(&f);
+    hdmi_monitor(&f);
+    let mut d = open(&f);
+    d.show(&[(0, 0, 0, 1920, 1080)], &PICTURE).unwrap();
+    f.plug_hub(hub);
+    assert!(d.poll(), "{chip:#x}: {:?}", d.notes());
+    assert!(!d.poll() && !d.poll());
+    d.notes();
+    (f, d)
+}
+
+/// The sizes the driver offers from the connector `from` on.
+fn sizes(d: &Display<Rc<Fake>>, from: usize) -> Vec<Option<(u32, u32)>> {
+    d.outputs()[from..].to_vec()
+}
+
+const S_FHD: Option<(u32, u32)> = Some((1920, 1080));
+const S_QHD: Option<(u32, u32)> = Some((2560, 1440));
+
+#[test]
+fn a_hub_and_its_monitors() {
+    for chip in CHIPS.into_iter().filter(|c| *c != 0x140) {
+        let hub = with_hub(&[QHD, FHD]);
+        let (f, mut d) = hub_arrives(chip, &hub);
+        assert_eq!(sizes(&d, 0), [S_FHD, None, None, None, S_QHD, S_FHD], "{chip:#x}");
+        let mut heads: Vec<Head> = vec![(4, 0, 0, 2560, 1440), (5, 2560, 0, 1920, 1080), (0, 640, 0, 1920, 1080)];
+        d.show(&heads[..1], &PICTURE).unwrap();
+        // The link comes up once.
+        f.marks.take();
+        d.show(&heads, &PICTURE).unwrap();
+        assert!(f.marks.take().iter().all(|m| m.1 < 0x31), "the link was brought up anew");
+        quiet(&mut d);
+        assert_eq!(on_hub(&f, &hub), [QHD, FHD]);
+        assert_eq!(f.screen().len(), 3);
+        assert!(!d.poll());
+
+        // A third, found while the others are on.
+        hub.plug(&[4], Thing::Monitor(edid(FHD, None, false)));
+        assert!(d.poll() && !d.poll());
+        assert_eq!(sizes(&d, 4), [S_QHD, S_FHD, S_FHD]);
+        assert_eq!(on_hub(&f, &hub), [QHD, FHD]);
+        heads[2] = (6, 0, 0, 1920, 1080);
+        d.show(&heads, &PICTURE).unwrap();
+        assert_eq!(on_hub(&f, &hub), [QHD, FHD, FHD]);
+        d.notes();
+        // The first goes: the others' slots move, their pictures stay.
+        hub.unplug(&[1]);
+        f.marks.take();
+        assert!(d.poll() && !d.poll());
+        assert_eq!(on_hub(&f, &hub), [FHD, FHD]);
+        assert_eq!(sizes(&d, 4), [None, S_FHD, S_FHD]);
+        assert!(f.marks.take().iter().all(|m| m.1 < 0x31), "the link was brought up anew");
+        // Another takes its place, and its output.
+        hub.plug(&[5], Thing::Monitor(edid(QHD, None, false)));
+        assert!(d.poll());
+        assert_eq!(sizes(&d, 4), [S_QHD, S_FHD, S_FHD]);
+        d.show(&heads, &PICTURE).unwrap();
+        assert_eq!(on_hub(&f, &hub), [FHD, FHD, QHD]);
+        // The HDMI monitor with the first of the hub.
+        d.show(&[(0, 0, 0, 1920, 1080), heads[0]], &PICTURE).unwrap();
+        assert_eq!((on_hub(&f, &hub), f.screen().len()), (vec![QHD], 2));
+        assert!(!hub.awake(&[2]) && hub.awake(&[5]));
+        // Dark on the hub: its link goes too, but the hub stays awake.
+        d.show(&[(0, 0, 0, 1920, 1080)], &PICTURE).unwrap();
+        assert_eq!(f.screen(), [expect(0, FHD, (0, 0, 1920, 1080))]);
+        assert!(!hub.awake(&[5]));
+        assert_eq!(f.mons.borrow()[1].dpcd[&0x600], 1);
+        d.show(&heads, &PICTURE).unwrap();
+        assert_eq!(on_hub(&f, &hub).len(), 3);
+        hub.clean();
+        // The whole hub is pulled out.
+        hub.gone(true);
+        f.unplug(1);
+        assert!(d.poll() && !d.poll());
+        assert_eq!(sizes(&d, 0), [S_FHD, None, None, None, None, None, None]);
+        assert!(f.screen().is_empty());
+        assert!((0..4).all(|h| f.slots(h) == [0; 4]));
+        hub.clean();
+        // A monitor in its place.
+        dp_monitor(&f);
+        assert!(d.poll());
+        d.show(&[(1, 0, 0, 2560, 1440)], &PICTURE).unwrap();
+        assert_eq!(f.screen(), [expect(1, QHD, (0, 0, 2560, 1440))]);
+    }
+}
+
+/// How the slots work on Volta is not known, and some cards say that they
+/// send one picture a link: the hub is an ordinary monitor.
+#[test]
+fn a_hub_on_a_card_without_streams() {
+    for chip in [0x140, 0x164] {
+        let hub = with_hub(&[FHD, FHD]);
+        let f = Fake::new(chip);
+        if chip != 0x140 {
+            // Inside the DisplayPort table of the BIOS.
+            let at = VRAM - 2 * MIB + 0x708;
+            let w = f.vram.borrow()[&at];
+            assert_eq!(w as u8, 4);
+            f.vram.borrow_mut().insert(at, w & !0xff);
+        }
+        f.plug_hub(&hub);
+        let mut d = open(&f);
+        assert_eq!(sizes(&d, 0), [None, S_FHD, None, None]);
+        d.show(&[(1, 0, 0, 1920, 1080)], &PICTURE).unwrap();
+        assert_eq!(f.screen().len(), 1);
+        assert!(!hub.streams());
+        hub.clean();
+    }
+}
+
+#[test]
+fn a_hub_loses_its_link_and_trains_slower() {
+    for chip in [0xe4, 0x124, 0x134, 0x164, 0x174] {
+        let hub = with_hub(&[FHD, FHD]);
+        let (f, mut d) = hub_arrives(chip, &hub);
+        f.mons.borrow_mut()[1].good = 0xa;
+        let heads = [(4, 0, 0, 1920, 1080), (5, 1920, 0, 1920, 1080)];
+        d.show(&heads, &PICTURE).unwrap();
+        assert_eq!((on_hub(&f, &hub).len(), f.mons.borrow()[1].dpcd[&0x100]), (2, 0xa));
+        assert!(!d.poll());
+        // Something about the cable.
+        f.mons.borrow_mut()[1].good = 6;
+        assert!(d.poll() && !d.poll());
+        assert!(f.screen().is_empty() && !hub.awake(&[1]) && !hub.awake(&[2]));
+        f.mons.borrow_mut()[1].good = 0xa;
+        d.show(&heads, &PICTURE).unwrap();
+        assert_eq!(on_hub(&f, &hub).len(), 2);
+        // Nothing trains: an error, and nothing left behind.
+        d.show(&[(0, 0, 0, 1920, 1080)], &PICTURE).unwrap();
+        f.mons.borrow_mut()[1].good = 0;
+        d.show(&[(0, 0, 0, 1920, 1080), heads[0]], &PICTURE).unwrap();
+        assert_eq!(f.screen(), [expect(0, FHD, (0, 0, 1920, 1080))]);
+        f.mons.borrow_mut()[1].good = 0x1e;
+        d.show(&heads, &PICTURE).unwrap();
+        assert_eq!(on_hub(&f, &hub).len(), 2);
+        hub.clean();
+    }
+}
+
+/// Monitors get what the link has room for, and a hub with one is an
+/// ordinary monitor until there is another.
+#[test]
+fn a_hub_shares_its_link() {
+    let hub = with_hub(&[QHD, FHD, FHD, FHD]);
+    let (f, mut d) = hub_arrives(0x172, &hub);
+    let small = Some((1024, 768));
+    assert_eq!(sizes(&d, 4), [small, S_FHD, S_FHD, S_FHD]);
+    // The link comes up at half its speed: two fit.
+    f.mons.borrow_mut()[1].good = 0xa;
+    d.show(&[(5, 0, 0, 1920, 1080), (6, 0, 0, 1920, 1080), (7, 0, 0, 1920, 1080)], &PICTURE).unwrap();
+    assert_eq!(on_hub(&f, &hub), [FHD, FHD]);
+    let notes = d.notes();
+    assert!(notes.iter().any(|n| n.contains("no room")), "{notes:?}");
+    hub.clean();
+
+    // USB-C with USB data on it: two lanes.
+    let hub = with_hub(&[FHD, FHD]);
+    assert!(hub.wr(2, &[0xc2]));
+    let (f, mut d) = hub_arrives(0x172, &hub);
+    d.show(&[(4, 0, 0, 1920, 1080), (5, 0, 0, 1920, 1080)], &PICTURE).unwrap();
+    assert_eq!((on_hub(&f, &hub).len(), f.mons.borrow()[1].dpcd[&0x101] & 7), (2, 2));
+    hub.clean();
+
+    // A narrow way to the monitor.
+    let hub = with_hub(&[QHD, FHD]);
+    hub.narrow(600);
+    let (_, d) = hub_arrives(0x172, &hub);
+    assert_eq!(sizes(&d, 4), [small, S_FHD]);
+
+    let hub = with_hub(&[FHD]);
+    let (f, mut d) = hub_arrives(0x172, &hub);
+    assert!(!hub.streams());
+    assert_eq!(sizes(&d, 0), [S_FHD, S_FHD, None, None]);
+    d.show(&[(1, 0, 0, 1920, 1080)], &PICTURE).unwrap();
+    hub.plug(&[2], Thing::Monitor(edid(QHD, None, false)));
+    assert!(!d.poll() && d.poll() && !d.poll());
+    assert_eq!(sizes(&d, 0), [S_FHD, None, None, None, S_FHD, S_QHD]);
+    d.show(&[(4, 0, 0, 1920, 1080), (5, 0, 0, 2560, 1440)], &PICTURE).unwrap();
+    assert_eq!(on_hub(&f, &hub), [FHD, QHD]);
+    hub.clean();
+}
+
+/// Sound for each monitor on a hub, on the output resource they share, which
+/// must be one that carries it.
+#[test]
+fn sound_on_a_hub() {
+    for chip in [0xe4, 0x124, 0x134, 0x164, 0x174] {
+        let hub = Rc::new(Hub::new());
+        hub.plug(&[1], Thing::Monitor(edid(FHD, None, false)));
+        for (way, m) in [(2, QHD), (3, FHD)] {
+            hub.plug(&[way], Thing::Monitor(loud(edid(m, None, false))));
+        }
+        let (f, mut d) = hub_arrives(chip, &hub);
+        d.show(&[(4, 0, 0, 1920, 1080), (5, 0, 0, 2560, 1440), (6, 0, 0, 1920, 1080)], &PICTURE).unwrap();
+        quiet(&mut d);
+        let eld = |m: Mode| {
+            let mut e = crate::monitor::parse_edid(&loud(edid(m, None, false))).unwrap().eld;
+            e.resize(0x60, 0);
+            (1, true, e)
+        };
+        let mut want = [eld(QHD), eld(FHD)];
+        want.sort();
+        assert_eq!(f.heard(), want, "{chip:#x}");
+        d.show(&[(4, 0, 0, 1920, 1080), (6, 0, 0, 1920, 1080)], &PICTURE).unwrap();
+        assert_eq!(f.heard(), [eld(FHD)]);
+        hub.clean();
+    }
+}
+
+/// The firmware's picture on a hub stays until the driver is up, then the
+/// hub is asked for what it really has; one with one monitor is let be.
+#[test]
+fn the_firmware_on_a_hub() {
+    for chip in [0xf0, 0x124, 0x164, 0x172] {
+        for n in [1, 2] {
+            let hub = with_hub(&[FHD, QHD][..n]);
+            let f = Fake::new(chip);
+            f.plug_hub(&hub);
+            // Head 1 on the DisplayPort connector.
+            let (core, sor) = if f.evo() { (0x64_0200, 1) } else { (0x68_8300, 1) };
+            f.set(core + sor * 0x20, 1 << 1 | 8 << 8);
+            f.set(0x61_2408, sor + 1);
+            let mut d = open(&f);
+            assert_eq!((d.firmware_heads(), sizes(&d, 0)), (Some(&[1usize][..]), vec![None, S_FHD, None, None]), "{chip:#x}");
+            assert!(!hub.streams());
+            // The link is not looked at: nothing here trained it.
+            let news = (0..4).filter(|_| d.poll()).count();
+            if n == 1 {
+                assert!(news == 0 && d.firmware_heads().is_some());
+                d.show(&[(1, 0, 0, 1920, 1080)], &PICTURE).unwrap();
+                assert!(!hub.streams() && f.screen().len() == 1);
+                continue;
+            }
+            assert_eq!((news, hub.streams(), d.firmware_heads()), (1, true, None));
+            assert_eq!(sizes(&d, 0), [None, None, None, None, S_FHD, S_QHD]);
+            d.show(&[(4, 0, 0, 1920, 1080), (5, 0, 0, 2560, 1440)], &PICTURE).unwrap();
+            assert_eq!(on_hub(&f, &hub), [FHD, QHD]);
+            hub.clean();
+        }
+    }
 }

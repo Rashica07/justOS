@@ -12,9 +12,15 @@ pub mod dp;
 pub mod evo;
 #[cfg(test)]
 mod fake;
+mod hub;
 pub mod init;
 #[path = "../../intelgpu/src/monitor.rs"]
 pub mod monitor;
+#[path = "../../intelgpu/src/mst.rs"]
+pub mod mst;
+#[cfg(test)]
+#[path = "../../intelgpu/src/mst_fake.rs"]
+mod mst_fake;
 pub mod nvd;
 pub mod pll;
 pub mod regs;

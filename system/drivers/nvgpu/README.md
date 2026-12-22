@@ -37,6 +37,7 @@ scrivono `nvgpu display`.
 | `dp.rs`, `sor.rs`, `pll.rs` | link DisplayPort, uscite digitali e suono verso il monitor, clock dei pixel |
 | `nvd.rs`, `evo.rs` | i due motori video |
 | `card.rs` | quali monitor ci sono e come accenderli |
+| `hub.rs` | più monitor su una presa DisplayPort |
 | `heads.rs` | il collegamento col kernel |
 
 Le fonti sono i file di nouveau con licenza MIT.
@@ -45,13 +46,22 @@ NVIDIA ha centinaia di id PCI: il manifest usa la regola
 `pci-vendor 10de 03`, che prende ogni scheda video NVIDIA (e non l'audio
 HDMI della stessa scheda).
 
+## Più monitor su una presa
+
+Un hub, un dock o una fila di monitor DisplayPort (MST, `src/hub.rs`): si
+accendono tutti, uno per testa (al massimo quattro in tutto), ognuno col suo
+suono. I messaggi per l'hub sono quelli di `intelgpu` (`mst.rs`). Un hub con un
+monitor solo resta un collegamento normale. Provato solo con un hub e una
+scheda finti.
+
 ## Cosa manca
 
+- Più monitor su una presa con le schede Volta (Titan V): i registri non sono
+  in nessuna fonte pubblica. L'hub lì vale come un monitor solo.
 - L'accelerazione (Mesa nvk) su tutte le generazioni. Da Turing in poi vuole
   il firmware GSP di NVIDIA, prima i firmware dei motori grafici.
 - I monitor da Ada in poi, che passano dallo stesso firmware GSP.
-- VGA, LVDS, più monitor su un solo DisplayPort (MST), audio sui
-  monitor accesi dal firmware,
+- VGA, LVDS, audio sui monitor accesi dal firmware,
   luminosità dei pannelli, puntatore disegnato dalla scheda.
 - HDMI oltre 297 MHz (4K a 60 Hz) prima della seconda Maxwell (GTX 900): la
   scheda non ci arriva.

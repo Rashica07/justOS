@@ -229,9 +229,10 @@ impl Evo {
         }
     }
 
-    /// Turns a head and its output off.
-    pub fn off<R: Regs>(&mut self, c: &Card<R>, head: u8, sor: u8) -> Result<(), String> {
-        self.put(0x200 + sor as u32 * 0x20, &[0]);
+    /// Turns a head and its output off, but for the heads in `rest`.
+    pub fn off<R: Regs>(&mut self, c: &Card<R>, s: &Setup, rest: u8) -> Result<(), String> {
+        let head = s.head;
+        self.put(0x200 + s.sor as u32 * 0x20, &[s.control(rest)]);
         self.blank(head);
         self.update(c)?;
         self.links[head as usize & 3] = None;
@@ -246,7 +247,7 @@ impl Evo {
         let (h, v) = (axis(&t.h), axis(&t.v));
         let both = |i: usize| v[i] << 16 | h[i];
         let hz = t.clock_khz * 1000;
-        self.put(0x200 + s.sor as u32 * 0x20, &[1 << s.head | (s.proto as u32) << 8]);
+        self.put(0x200 + s.sor as u32 * 0x20, &[s.control(s.beside | 1 << s.head)]);
         let polarity = (!t.hsync_positive as u32) << 3 | (!t.vsync_positive as u32) << 4;
         let depth = if s.six_bits { 2 } else { 5 };
         self.put(at(0x404), &[1 | polarity | depth << 6, 0x31ec_6000 | (s.head as u32) << 25]);

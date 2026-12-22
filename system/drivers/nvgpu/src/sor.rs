@@ -64,12 +64,16 @@ impl<R: Regs> Sor<'_, R> {
         r.mask(0x61_2300 + self.at(), 0x707, ((dual || high_speed) as u32) << 8 | dual as u32);
     }
 
-    /// The link rate (in 270 MB/s units) and lanes.
-    pub fn dp_links(&self, bw: u8, lanes: u8, enhanced: bool) -> bool {
+    /// The link rate (in 270 MB/s units) and lanes; `streams`: for several
+    /// pictures.
+    pub fn dp_links(&self, bw: u8, lanes: u8, enhanced: bool, streams: bool) -> bool {
         let r = self.r;
         let mut control = ((1u32 << lanes) - 1) << 16;
         if enhanced {
             control |= 0x4000;
+        }
+        if streams {
+            control |= 0x4000_0000;
         }
         if self.chip.turing() {
             let clock = if self.chip.0 >= 0x172 {
@@ -145,6 +149,20 @@ impl<R: Regs> Sor<'_, R> {
             return;
         }
         self.r.mask(0x61_c5bc + self.at(), 3, (high_speed as u32) << 1 | scramble as u32);
+    }
+}
+
+/// The time slots of a head's picture on a link with several, from `start`,
+/// and its data in units of the hub's: as they are, and as whole slots.
+pub fn dp_slots<R: Regs>(r: &R, chip: Chip, head: u8, start: u32, count: u32, pbn: u32, whole: u32) {
+    let at = head as u32 * 0x800;
+    let (slots, data) = if chip.turing() { (0x61_6578, 0x61_657c) } else { (0x61_6588, 0x61_658c) };
+    if chip.turing() {
+        r.wr(data + at, whole << 16 | pbn);
+    }
+    r.mask(slots + at, 0x3f3f, count << 8 | start);
+    if !chip.turing() {
+        r.wr(data + at, whole << 16 | pbn);
     }
 }
 

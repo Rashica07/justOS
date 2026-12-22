@@ -457,6 +457,12 @@ impl Bios {
         None
     }
 
+    /// The card may send several streams on one DisplayPort link.
+    pub fn dp_streams(&self) -> bool {
+        let Some((1, _, at)) = self.entry(b'd') else { return false };
+        self.ptr(at).is_some_and(|t| self.u8(t) >= 0x40 && self.u8(t + 8) & 4 != 0)
+    }
+
     pub fn dp(&self, out: &Output) -> Option<DpTable> {
         let (version, _, at) = self.entry(b'd')?;
         if version != 1 {

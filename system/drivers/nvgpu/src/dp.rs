@@ -34,10 +34,6 @@ impl Sink {
                 caps = more;
             }
         }
-        // A dock without a monitor counts no sinks.
-        if !panel && caps[0] >= 0x11 && aux.byte(0x200).is_some_and(|n| n & 0x3f == 0) {
-            return None;
-        }
         let mut rates = Vec::new();
         if panel && caps[0] >= 0x13 {
             let mut table = [0u8; 16];
@@ -67,6 +63,22 @@ impl Sink {
         (!rates.is_empty()).then_some(Sink { caps, rates, lanes })
     }
 
+    /// A dock without a monitor counts no sinks.
+    pub fn absent<R: Regs>(&self, aux: &Aux<'_, R>) -> bool {
+        self.caps[0] >= 0x11 && aux.byte(0x200).is_some_and(|n| n & 0x3f == 0)
+    }
+    pub(crate) fn version(&self) -> u8 {
+        self.caps[0]
+    }
+    /// It passes the picture on to others: a hub or an adapter.
+    pub(crate) fn branch(&self) -> bool {
+        self.caps[5] & 1 != 0
+    }
+    /// The fastest rate in KB/s a lane, and the lanes.
+    pub(crate) fn fastest(&self) -> (u32, u32) {
+        (self.rates[0].0, self.lanes as u32)
+    }
+
     /// The fastest pixel clock at 24 bits a pixel.
     pub fn max_khz(&self) -> u32 {
         self.rates[0].0 * self.lanes as u32 / 3
@@ -91,12 +103,21 @@ pub struct Link {
     pub enhanced: bool,
 }
 
+impl Link {
+    /// The monitor's lane status (from 0x202) says that all is well.
+    pub(crate) fn holds(&self, st: &[u8]) -> bool {
+        st[2] & 1 != 0 && (0..self.lanes as usize).all(|i| st[i / 2] >> (4 * (i & 1)) & 7 == 7)
+    }
+}
+
 pub struct Training<'a, R: Regs> {
     pub bios: &'a Bios,
     pub table: DpTable,
     pub aux: &'a Aux<'a, R>,
     pub sor: &'a Sor<'a, R>,
     pub sink: &'a Sink,
+    /// For the several pictures of a hub.
+    pub streams: bool,
     /// Runs one of the video BIOS's scripts.
     pub script: &'a dyn Fn(usize),
 }
@@ -165,7 +186,7 @@ impl<R: Regs> Training<'_, R> {
         if let Some(s) = self.bios.dp_rate_script(&self.table, bw) {
             (self.script)(s);
         }
-        if !self.sor.dp_links(bw, lanes, enhanced) || !self.sor.dp_power(lanes) {
+        if !self.sor.dp_links(bw, lanes, enhanced, self.streams) || !self.sor.dp_power(lanes) {
             return None;
         }
         let set = [if index.is_some() { 0 } else { bw }, lanes | if enhanced { 0x80 } else { 0 }];

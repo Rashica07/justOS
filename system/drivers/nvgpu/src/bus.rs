@@ -133,7 +133,7 @@ impl<'a, R: Regs> I2c<'a, R> {
 
 /// The AUX channel of a DisplayPort connector.
 pub struct Aux<'a, R: Regs> {
-    r: &'a R,
+    pub(crate) r: &'a R,
     /// The first data register.
     base: u32,
     /// The bits that say who owns the channel.

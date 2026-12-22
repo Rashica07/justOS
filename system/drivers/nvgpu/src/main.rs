@@ -29,7 +29,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Stat
 
 justdrv::driver! {
     name: "nvgpu",
-    version: "0.4.0",
+    version: "0.5.0",
     probe: probe,
 }
 

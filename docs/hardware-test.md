@@ -218,6 +218,9 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] su un portatile il pannello si riaccende dopo il cambio di misura
    - [ ] il suono del monitor, come al punto 5; se `hda` non trova la scheda
          audio NVIDIA, dillo
+   - [ ] un hub o un dock DisplayPort (MST), o due monitor in fila: le prove
+         sull'hub del punto 4, anche col suono e con un monitor HDMI acceso
+         insieme; su una Titan V l'hub vale come un monitor solo
    - [ ] RTX 40 e 50: resta lo schermo del firmware, senza errori
 7. Se lo schermo si blocca o diventa nero, riavvia con un'altra scheda o
    senza il driver e riporta l'ultima riga `stage` vista.

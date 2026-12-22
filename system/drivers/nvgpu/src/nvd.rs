@@ -425,7 +425,8 @@ impl Nvd {
     }
 
     /// Turns a head and its output off.
-    pub fn off<R: Regs>(&mut self, c: &Card<R>, head: u8, sor: u8) -> Result<(), String> {
+    pub fn off<R: Regs>(&mut self, c: &Card<R>, s: &Setup, rest: u8) -> Result<(), String> {
+        let head = s.head;
         let bit = 1u32 << (2 * head);
         let (window, _) = &mut self.planes[head as usize];
         window.put(0x240, &[0]);
@@ -438,7 +439,7 @@ impl Nvd {
         if c.chip.turing() {
             self.core.put(0x2288 + head as u32 * 0x400, &[0]);
         }
-        self.core.put(0x300 + sor as u32 * 0x20, &[0]);
+        self.core.put(0x300 + s.sor as u32 * 0x20, &[s.control(rest)]);
         self.update(c, bit)?;
         self.links[head as usize] = None;
         Ok(())
@@ -453,7 +454,7 @@ impl Nvd {
         let (h, v) = (axis(&t.h), axis(&t.v));
         let both = |i: usize| v[i] << 16 | h[i];
         let core = &mut self.core;
-        core.put(0x300 + s.sor as u32 * 0x20, &[1 << s.head | (s.proto as u32) << 8]);
+        core.put(0x300 + s.sor as u32 * 0x20, &[s.control(s.beside | 1 << s.head)]);
         core.put(at(0x2064), &[both(0), both(1), both(2), both(3), 1]);
         core.put(at(0x2008), &[0]);
         core.put(at(0x200c), &[t.clock_khz * 1000]);

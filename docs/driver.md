@@ -420,7 +420,10 @@ mai contro uno vero, e QEMU non ne ha.
 
 `amdgpu` (dalla 0.11.0, `src/hub.rs`) fa lo stesso su tutte le schede di cui
 accende i monitor, con gli stessi messaggi: fino a quattro monitor per presa,
-ognuno col suo suono. Anche questo è provato solo contro l'hub finto.
+ognuno col suo suono. `nvgpu` (dalla 0.5.0, `src/hub.rs`) pure, da Kepler ad
+Ampere: non su Volta (i registri non sono in nessuna fonte pubblica) e non
+sulle schede il cui BIOS dice di non saperlo fare. Anche questi sono provati
+solo contro l'hub finto.
 
 Non fa: i monitor dietro Thunderbolt o USB4, la VGA di Broadwell, i pannelli interni che il firmware ha lasciato spenti, la sospensione con monitor accesi da lui.
 
