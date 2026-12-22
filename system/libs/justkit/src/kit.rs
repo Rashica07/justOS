@@ -784,7 +784,7 @@ impl<'a> Kit<'a> {
         let old = c.clip();
         c.set_clip(inner.intersect(&old));
         if f.kind == FieldKind::Code {
-            let (s, color) = if shown.is_empty() { (f.placeholder, fg(40)) } else { (shown, ink) };
+            let (s, color) = if shown.is_empty() { (f.placeholder, faint()) } else { (shown, ink) };
             // What was typed is drawn as it is, untranslated.
             let _raw = (!shown.is_empty()).then(justlang::Raw::begin);
             let w = text::spaced_width(self.fonts, font, s, 7);
@@ -797,7 +797,7 @@ impl<'a> Kit<'a> {
         } else if lines > 1 {
             let wrapped = if shown.is_empty() { Vec::new() } else { justlang::raw(|| self.wrap(font, shown, inner.w)) };
             if wrapped.is_empty() {
-                self.text(c, font, inner.x, top, f.placeholder, fg(40));
+                self.text(c, font, inner.x, top, f.placeholder, faint());
             }
             let _raw = justlang::Raw::begin();
             // The last lines when there are more than fit.
@@ -819,7 +819,7 @@ impl<'a> Kit<'a> {
             // The end of a long text stays in sight while typing.
             let x = if w > inner.w - 2 { inner.right() - 2 - w } else { inner.x };
             if shown.is_empty() {
-                self.text(c, font, inner.x, top, f.placeholder, fg(40));
+                self.text(c, font, inner.x, top, f.placeholder, faint());
             } else {
                 justlang::raw(|| self.text(c, font, x, top, shown, ink));
             }
@@ -978,7 +978,7 @@ impl<'a> Kit<'a> {
         let cx = x + w / 2;
         self.hline(c, x, mid, (cx - half - x).max(0), color);
         self.hline(c, cx + half, mid, (x + w - cx - half).max(0), color);
-        self.caps(c, f, cx - lw / 2, mid - self.line(f) / 2, label, 1, fg(40));
+        self.caps(c, f, cx - lw / 2, mid - self.line(f) / 2, label, 1, faint());
         h
     }
 
@@ -1103,7 +1103,7 @@ impl<'a> Kit<'a> {
         let top = mid - block / 2;
         self.text_fit(c, nf, x, top + self.line(nf) / 2, right - x, name, text());
         if let Some(m) = mail {
-            self.text_fit(c, mf, x, top + self.line(nf) + self.line(mf) / 2, right - x, m, fg(55));
+            self.text_fit(c, mf, x, top + self.line(nf) + self.line(mf) / 2, right - x, m, faint());
         }
     }
 
@@ -1164,7 +1164,7 @@ impl<'a> Kit<'a> {
         let y = mid - block / 2;
         let y = y + self.paragraph(c, Font::Title15, x, y, wrap, title, text(), Align::Start);
         if let Some(b) = body {
-            self.paragraph(c, Font::Small, x, y, wrap, b, fg(50), Align::Start);
+            self.paragraph(c, Font::Small, x, y, wrap, b, faint(), Align::Start);
         }
     }
 

@@ -101,7 +101,13 @@ jobs:
           rm -rf build/qemu-venus/src/*/build
 
       - name: Build
-        run: make image IMAGE=build/justos-gui.img SIZE=${{ inputs.size }}
+        run: |
+          # "# live cd" in the steps: the live CD instead, without the setup.
+          if grep -q '^# live cd' "scripts/gui/${{ inputs.steps }}.steps"; then
+            make iso ISO=build/justos-gui.img SECURE_BOOT=0
+          else
+            make image IMAGE=build/justos-gui.img SIZE=${{ inputs.size }}
+          fi
 
       - name: Test data
         if: inputs.testdata != ''
@@ -177,6 +183,10 @@ jobs:
       - name: Run
         run: |
           cat "scripts/gui/${{ inputs.setup }}.steps" "scripts/gui/${{ inputs.steps }}.steps" > build/gui.steps
+          if grep -q '^# live cd' build/gui.steps; then
+            cp "scripts/gui/${{ inputs.steps }}.steps" build/gui.steps
+            export CDROM=1
+          fi
           mkdir -p build/gui-shots
           SCREEN="${{ inputs.screen }}"
           # The session's disk, kept for collect (gui-shots works on a copy).

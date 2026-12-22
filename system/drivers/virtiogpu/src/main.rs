@@ -61,7 +61,7 @@ const SHM_HOST_VISIBLE: u8 = 1;
 const FORMAT_B8G8R8X8: u32 = 2;
 const HEADER: usize = 24;
 /// The largest monitor, and the largest screen of several side by side.
-const MAX_SIZE: (u32, u32) = (3840, 2160);
+const MAX_SIZE: (u32, u32) = (5120, 2880);
 const MAX_SCREEN: (u32, u32) = (7680, 4320);
 /// Outputs in a display info answer.
 const MAX_OUTPUTS: usize = 16;
@@ -104,6 +104,8 @@ const MODES: &[(u32, u32)] = &[
     (1920, 1200),
     (2560, 1440),
     (2560, 1600),
+    (3840, 2160),
+    (5120, 2880),
 ];
 
 struct Screen {
