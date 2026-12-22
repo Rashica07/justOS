@@ -964,6 +964,40 @@ int main(int argc, char **argv) {
     sem_post(sem);
     printf("dt: pshared semaphore exit=%d\n", reap(c13));
 
+    /* A named one (glibc links it into place in /dev/shm), and wait() for
+       any child: its -1 is an int, so 32 bits in the register. */
+    sem_t *named = sem_open("/dt-sem", O_CREAT | O_EXCL, 0600, 0);
+    fflush(stdout);
+    if (named != SEM_FAILED && fork() == 0) {
+        sem_post(named);
+        _exit(9);
+    }
+    int any = 0;
+    if (named != SEM_FAILED)
+        sem_wait(named);
+    pid_t anyone = wait(&any);
+    printf("dt: named semaphore %d wait any %d exit=%d\n", named != SEM_FAILED, anyone > 0, WEXITSTATUS(any));
+    sem_unlink("/dt-sem");
+
+    /* A descriptor for a process: readable once it ended, for signals and
+       for waitid. */
+    fflush(stdout);
+    pid_t sleeper = fork();
+    if (sleeper == 0) {
+        pause();
+        _exit(1);
+    }
+    int pfd = syscall(SYS_pidfd_open, sleeper, 0);
+    struct pollfd pp = {pfd, POLLIN, 0};
+    int early = poll(&pp, 1, 50), told = syscall(SYS_pidfd_send_signal, pfd, SIGTERM, NULL, 0);
+    int ended = poll(&pp, 1, 5000);
+    siginfo_t pi = {0};
+    /* Looked at first, and still there to be waited for. */
+    waitid(P_PID, sleeper, &pi, WEXITED | WNOWAIT);
+    int done = waitid(3 /* P_PIDFD */, pfd, &pi, WEXITED);
+    printf("dt: pidfd %d %d %d %d sig=%d pid=%d\n", early, told, ended, done, pi.si_status, pi.si_pid == sleeper);
+    close(pfd);
+
     /* inotify: a watched folder reports a file created, written, closed,
        renamed (both halves with one cookie) and deleted, in that order; then
        nothing; the watch goes with IN_IGNORED. A watch on the file itself

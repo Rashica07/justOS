@@ -52,6 +52,57 @@ AX210 (`8087:0032`), Realtek RTL8852BE (`13d3:3571`).
    programma deve ricevere un errore, il sistema restare vivo.
 5. Sulle porte USB 2 e USB 3, e dietro un hub.
 
+## Adattatori USB-Ethernet Realtek e ASIX (`usblan`)
+
+1. `log 200` mostra il chip giusto e il MAC stampato sull'adattatore
+   (`net0: RTL8153, MAC …`), poi `net0: link 1000 Mbit/s, full duplex`.
+2. Indirizzo da DHCP, `ping`, una pagina web; poi un file da almeno 1 GB
+   in entrambe le direzioni, controllando l'impronta (`sha256sum`).
+3. Stacca e riattacca il cavo di rete: `net0: no link`, poi di nuovo il
+   collegamento e l'indirizzo. Avvia anche con il cavo staccato.
+4. Su uno switch da 100 Mbit, e a 2,5 Gbit per l'RTL8156.
+5. Stacca l'adattatore durante un trasferimento, riattaccalo: il sistema
+   resta vivo e la rete torna. Sospendi e risveglia.
+
+## Schede di rete cablate (`alc`, `msk`, `bge`, `aq`)
+
+1. `log 200` mostra il chip giusto e il MAC stampato sulla scheda o
+   sull'etichetta del computer, poi la velocità del collegamento.
+2. Indirizzo da DHCP, `ping` (meno di 20 ms sulla rete locale: di più vuol
+   dire che le interruzioni non arrivano), poi un file da almeno 1 GB in
+   entrambe le direzioni, controllando l'impronta (`sha256sum`).
+3. Stacca e riattacca il cavo; avvia anche con il cavo staccato.
+4. Su uno switch da 100 Mbit e su uno da 1 Gbit.
+5. Sospendi e risveglia: la rete torna? Riavvia in Windows o Linux senza
+   spegnere: la scheda funziona anche lì?
+6. Broadcom dei server (BCM5717–5720, 5761, 5762): con la gestione remota
+   (iDRAC, iLO condivisi con la porta) accesa, resta raggiungibile mentre
+   justOS gira e dopo un riavvio?
+7. Aquantia/Marvell AQtion (`aq`): il registro dà la versione del firmware
+   (`aq: AQC …, firmware …`)? La velocità è quella dello switch anche a
+   2,5, 5 e 10 Gbit? Un trasferimento lungo a piena velocità regge?
+
+## Macchine virtuali Hyper-V (`hyperv`)
+
+Mai provato su un Hyper-V vero, solo su un modello scritto da noi. Con Secure
+Boot spento, una macchina di generazione 1 e una di generazione 2:
+
+- [ ] `log 200` mostra la versione di VMBus e una riga per ogni dispositivo, senza `error`
+- [ ] generazione 2: parte dal disco SCSI (VHDX) e dal DVD, `check sys` non trova problemi
+- [ ] indirizzo da DHCP con il "Default Switch", `ping`, un file da 1 GB in entrambe le direzioni con la stessa impronta
+- [ ] tastiera (anche frecce, tasti multimediali e AltGr) e mouse nella finestra di connessione base
+- [ ] un disco e una scheda di rete aggiunti e tolti a macchina accesa
+- [ ] con 1, 2 e 4 processori; dopo un salvataggio e un ripristino della macchina
+- [ ] l'ora scorre giusta: `date` confrontata con l'host dopo dieci minuti
+
+## Orologio dei PC senza PIT
+
+Sui PC recenti il vecchio timer può essere spento: il kernel usa allora
+quello del processore. Provato solo in QEMU (`pit=off,hpet=off`).
+
+- [ ] `log 200` dice da dove viene la frequenza del timer
+- [ ] `date` e `uptime` non si scostano da un orologio vero dopo dieci minuti, e neppure dopo una sospensione
+
 ## Touchpad e touchscreen I²C (`i2cdw`, `i2chid`)
 
 1. `acpi` mostra le righe `i2c` del touchpad; `log 200` le righe `i2cdw:`
@@ -71,9 +122,9 @@ sua interruzione: segnala ritardi e consumo di batteria.
 
 ## Grafica (`intelgpu`, `amdgpu`, `nvgpu`)
 
-1. Lo schermo resta quello del firmware, leggibile: copia le righe
+1. Lo schermo dell'avvio resta leggibile: copia le righe
    `intelgpu stage`, `amdgpu stage` o `nvgpu` del registro.
-2. Intel da Gen9 a Raptor Lake: c'è `/dev/dri/renderD129`? Un programma
+2. Intel da Broadwell (Gen8) a Raptor Lake, Atom compresi: c'è `/dev/dri/renderD129`? Un programma
    OpenGL o Vulkan lo usa, o cade sul rendering del processore?
 3. AMD, solo RX 6000. NVIDIA: solo riconoscimento e schermo.
    - [ ] il registro arriva a `amdgpu stage 11`; se no, qual è l'ultima riga?
@@ -81,7 +132,22 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] `vulkaninfo --summary` dà il nome giusto della scheda (RADV)
    - [ ] un programma Vulkan e uno OpenGL disegnano le immagini giuste
    - [ ] dopo mezz'ora d'uso non c'è `the GPU did not finish its work`
-4. Se lo schermo si blocca o diventa nero, riavvia con un'altra scheda o
+4. Monitor su Intel, da Skylake a Raptor Lake (mai provato su un computer
+   vero). Prima con lo schermo dell'avvio soltanto, poi con un monitor in
+   più su HDMI o DisplayPort (non Type-C):
+   - [ ] il registro dice `DDI ...: HDMI monitor` o `DisplayPort monitor` con
+         la misura giusta, e poi `lit`; se dice altro, copia la riga
+   - [ ] `display` elenca due monitor, e con `display mirror off` ognuno
+         mostra la sua parte
+   - [ ] a `display 1920x1080` e `display 1280x720` l'immagine è ferma,
+         intera e senza righe che tremano (se trema: è il buffer)
+   - [ ] staccando il cavo il desktop torna su un monitor solo, riattaccandolo
+         si riaccende
+   - [ ] un monitor 4K: a che frequenza va?
+   - [ ] un computer senza immagine del firmware (monitor acceso dopo
+         l'avvio) mostra il desktop
+   - [ ] lo schermo del portatile non cambia mai luminosità, colori o misura
+5. Se lo schermo si blocca o diventa nero, riavvia con un'altra scheda o
    senza il driver e riporta l'ultima riga `stage` vista.
 
 ## Memoria UFS (`ufs`)

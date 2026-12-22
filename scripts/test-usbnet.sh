@@ -1,11 +1,13 @@
 #!/bin/sh
-# USB network adapters (the usbnet driver), with no other network card:
+# USB network adapters (the usbnet and usblan drivers), with no other network card:
 #
 #   - RNDIS: QEMU's usb-net (its first configuration is RNDIS, as phones
 #     that share their connection over USB) on QEMU's user network: DHCP,
 #     then a file fetched from an HTTP server on this machine;
 #   - CDC-ECM and CDC-NCM: scripts/netemu.py over usbredir, an adapter with
-#     a tiny network behind it: DHCP from it, then three pings answered.
+#     a tiny network behind it: DHCP from it, then three pings answered;
+#   - the usblan driver's chips (RTL8152, RTL8153, RTL8156, AX88179):
+#     scripts/usblanemu.py, the same network behind their registers.
 #
 # Usage: scripts/test-usbnet.sh <image>    (VERBOSE=1 prints the sessions)
 set -u
@@ -94,4 +96,51 @@ EOT
     [ $mode = ncm ] && check "$WORK/$mode.out" "netemu: NTB parameters read"
     report "$WORK/$mode.out" "USB network: CDC-$NAME (emulated): DHCP, ping"
 done
+
+# The chips with their own protocol, two at a time ----------------------------
+chip() {
+    mode=$1
+    SOCK=$WORK/$mode.sock
+    python3 "$HERE/usblanemu.py" --socket "$SOCK" --$mode > "$WORK/$mode.emu" 2>&1 &
+    EMU=$!
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+        [ -S "$SOCK" ] && break
+        sleep 0.5
+    done
+    cat > "$WORK/$mode.txt" <<'EOT'
+@sleep 15
+net
+ping 10.9.0.1 3
+@sleep 4
+shutdown
+EOT
+    QEMU_TIMEOUT=${QEMU_TIMEOUT:-120} "$HERE/test.sh" "$IMAGE" "$WORK/$mode.txt" -vga none -nic none \
+        -device qemu-xhci,id=u -chardev socket,id=nc,path="$SOCK" -device usb-redir,chardev=nc,bus=u.0 > "$WORK/$mode.out" 2>&1
+    echo $? > "$WORK/$mode.status"
+    kill $EMU 2>/dev/null
+    cat "$WORK/$mode.emu" >> "$WORK/$mode.out"
+}
+chip_report() {
+    mode=$1
+    STATUS=$(cat "$WORK/$mode.status")
+    NAME=$(echo $mode | tr a-z A-Z)
+    missing=
+    check "$WORK/$mode.out" "usblan: net0: $NAME, MAC 02:aa:bb:cc:dd:01"
+    check "$WORK/$mode.out" "usblan: net0: link $2 Mbit/s, full duplex"
+    check "$WORK/$mode.out" "netemu: DHCP request: acknowledged 10.9.0.2"
+    check "$WORK/$mode.out" "address 10.9.0.2 mask 255.255.255.0 gateway 10.9.0.1"
+    check "$WORK/$mode.out" "netemu: sent 2 frames in one transfer"
+    check "$WORK/$mode.out" "3 of 3 replies"
+    report "$WORK/$mode.out" "USB network: $NAME (emulated): link, DHCP, ping"
+}
+chip rtl8152 & A=$!
+chip rtl8153
+wait $A
+chip rtl8156 & A=$!
+chip ax88179
+wait $A
+chip_report rtl8152 100
+chip_report rtl8153 1000
+chip_report rtl8156 2500
+chip_report ax88179 1000
 exit $FAILED

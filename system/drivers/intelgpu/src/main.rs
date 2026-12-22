@@ -1,10 +1,13 @@
-//! The driver for Intel integrated graphics, Skylake (Gen9) to Raptor Lake
+//! The driver for Intel integrated graphics, Broadwell (Gen8) to Raptor Lake
 //! (Xe-LP), with Meteor Lake and Lunar Lake recognised.
 //!
 //! What it does today:
 //!
 //! * keeps the screen the firmware set up (like `fbgeneric`), under the
-//!   card's real name;
+//!   card's real name, until another resolution or monitor is wanted;
+//! * lights monitors itself on HDMI, DVI and DisplayPort, from Skylake to
+//!   Raptor Lake, sets their modes, scales, and notices them plugged in and
+//!   out (see `heads` and the library's `display`);
 //! * reads the chip: its family, the global GTT and stolen memory, the
 //!   execution units from the fuses, the frequencies, and what the display
 //!   engine is showing;
@@ -13,9 +16,7 @@
 //!   execlists, then checks the engine wrote what the commands said;
 //! * offers the render engine to programs through the kernel's i915
 //!   interface, so that Mesa's iris (OpenGL) and anv (Vulkan) run on it
-//!   (see `run`);
-//! * shows one screen on several monitors when the firmware lit more than
-//!   one (see `heads`).
+//!   (see `run`).
 //!
 //! Every step writes `intelgpu stage N` in the journal, so a run on a real
 //! computer (`log save` writes the journal to a USB stick) says how far it
@@ -33,13 +34,14 @@ mod run;
 use alloc::boxed::Box;
 use alloc::format;
 use alloc::string::String;
+use core::cell::Cell;
 use core::ffi::c_void;
 use intel_gt::{reg, Platform};
 use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Dma, Framebuffer, Mmio, Pci, Status, E_INVAL, E_NODEV, OK, RES_MEMORY};
 
 justdrv::driver! {
     name: "intelgpu",
-    version: "0.1.0",
+    version: "0.2.0",
     probe: probe,
 }
 
@@ -49,24 +51,38 @@ justdrv::driver! {
 unsafe extern "C" fn modes(ctx: *mut c_void, out: *mut DisplayMode, max: usize) -> usize {
     // SAFETY: ctx is the leaked framebuffer description.
     let fb = unsafe { &*(ctx as *const Framebuffer) };
-    if max == 0 {
-        return 0;
+    let list = heads::modes().unwrap_or_else(|| alloc::vec![(fb.width, fb.height)]);
+    for (i, &(width, height)) in list.iter().take(max).enumerate() {
+        // SAFETY: out holds max modes.
+        unsafe { out.add(i).write(DisplayMode { width, height }) };
     }
-    // SAFETY: out holds at least one mode.
-    unsafe { out.write(DisplayMode { width: fb.width, height: fb.height }) };
-    1
+    list.len().min(max)
 }
 
+/// Without `set_heads` (or when it refuses): the firmware's screen.
 unsafe extern "C" fn set_mode(ctx: *mut c_void, mode: DisplayMode, out: *mut Framebuffer) -> Status {
     // SAFETY: ctx is the leaked description; out is valid for the call.
     let fb = unsafe { &*(ctx as *const Framebuffer) };
-    if (mode.width, mode.height) != (fb.width, fb.height) {
+    if (mode.width, mode.height) != (fb.width, fb.height) || !heads::back_to_firmware() {
         return E_INVAL;
     }
     // SAFETY: as above.
     unsafe { *out = *fb };
-    heads::back_to_firmware();
     OK
+}
+
+/// Registers a display whose firmware framebuffer is `fb` (empty: none).
+fn register(id: u32, fb: Framebuffer, name: &str) -> Option<u32> {
+    let fb: &'static Framebuffer = Box::leak(Box::new(fb));
+    let desc: &'static DisplayDesc = Box::leak(Box::new(DisplayDesc {
+        ctx: fb as *const Framebuffer as *mut c_void,
+        modes,
+        set_mode,
+        flush: None,
+        name: justdrv::model_name(name),
+    }));
+    let n = justdrv::display_register(id, desc);
+    (n >= 0).then_some(n as u32)
 }
 
 /// Registers the firmware's framebuffer if it is on this card; returns the
@@ -79,16 +95,7 @@ fn take_screen(dev: &DeviceInfo, name: &str) -> Option<u32> {
         justdrv::info!("intelgpu: the screen is on another card (framebuffer at {:#x})", fb.phys);
         return None;
     }
-    let fb: &'static Framebuffer = Box::leak(Box::new(fb));
-    let desc: &'static DisplayDesc = Box::leak(Box::new(DisplayDesc {
-        ctx: fb as *const Framebuffer as *mut c_void,
-        modes,
-        set_mode,
-        flush: None,
-        name: justdrv::model_name(name),
-    }));
-    let n = justdrv::display_register(dev.id, desc);
-    (n >= 0).then_some(n as u32)
+    register(dev.id, fb, name)
 }
 
 // ----------------------------------------------------------------------------
@@ -117,7 +124,7 @@ fn probe_other(dev: &DeviceInfo) -> Status {
     let name = format!("Intel {}", intel_gt::other_name(dev.device));
     let shown = take_screen(dev, &name).is_some();
     justdrv::info!(
-        "intelgpu stage 1: {:04x}:{:04x}, {name}: screen {}; not started (only Skylake to Raptor Lake for now)",
+        "intelgpu stage 1: {:04x}:{:04x}, {name}: screen {}; not started (only Broadwell to Raptor Lake for now)",
         dev.vendor,
         dev.device,
         if shown { "kept" } else { "not on this card" }
@@ -167,6 +174,13 @@ fn probe(dev: &DeviceInfo) -> Status {
         fb_phys: if screen.is_some() { justdrv::boot_framebuffer().map(|f| f.phys) } else { None },
         display: screen,
     }));
+    // No screen at all yet: the interface waits for this one.
+    if justdrv::boot_framebuffer().is_none() {
+        match gpu.map() {
+            Ok((mmio, gtt, entries)) => gpu.monitors(mmio, gtt, entries),
+            Err(e) => justdrv::warn!("intelgpu {e}"),
+        }
+    }
     justdrv::spawn("intelgpu", worker, gpu as *mut Gpu as *mut c_void);
     OK
 }
@@ -186,7 +200,8 @@ const BATCH: u64 = 0x1_0000;
 const TARGET: u64 = 0x2_0000;
 
 impl Gpu {
-    fn bring_up(&self) -> Result<(), String> {
+    /// The registers, the global GTT and how many entries it has.
+    fn map(&self) -> Result<(Mmio, Mmio, u64), String> {
         // Stage 2: the register window and the global GTT.
         let gmch = self.pci.read16(intel_gt::GMCH_CTRL);
         let gsm = intel_gt::gsm_size(gmch);
@@ -214,9 +229,77 @@ impl Gpu {
         if probe == u32::MAX {
             return Err(String::from("stage 2 failed: the registers read all ones"));
         }
+        Ok((mmio, gtt, gsm / 8))
+    }
 
-        // Stage 3: wake the GT and read what it is made of.
-        let hw = Hw { mmio, gtt, plat: self.plat, entries: gsm / 8 };
+    /// Stage 3: what the display engine shows, as GTT ranges.
+    fn shown(&self, mmio: Mmio, gtt: Mmio, entries: u64, say: bool) -> alloc::vec::Vec<(u64, u64)> {
+        let pte = |i: u64| if i < entries { gtt_entry(&gtt, i) } else { 0 };
+        let mut shown: alloc::vec::Vec<(u64, u64)> = alloc::vec::Vec::new();
+        for pipe in 0..4usize {
+            let o = pipe * reg::PIPE_STRIDE;
+            let conf = mmio.read32(reg::TRANSCONF + o);
+            let ctl = mmio.read32(reg::PLANE_CTL + o);
+            if conf & (1 << 31) == 0 && ctl & (1 << 31) == 0 {
+                continue;
+            }
+            let src = mmio.read32(reg::PIPESRC + o);
+            let surf = mmio.read32(reg::PLANE_SURF + o) & !0xFFF;
+            // In 64-byte units; in bytes on Broadwell.
+            let stride = mmio.read32(reg::PLANE_STRIDE + o);
+            let stride = if self.plat.graphics < 9 { stride / 64 } else { stride & 0x7FF };
+            let page = intel_gt::pte_page(pte((surf >> 12) as u64));
+            if ctl & (1 << 31) != 0 {
+                shown.push((surf as u64, surf as u64 + (stride as u64 * 64).max(4096) * ((src & 0xFFFF) as u64 + 1)));
+            }
+            if !say {
+                continue;
+            }
+            justdrv::info!(
+                "intelgpu stage 3: pipe {} {}x{}, plane {} at GTT {surf:#x} (memory {}), stride {} bytes, aperture {:#x}{}",
+                (b'A' + pipe as u8) as char,
+                (src >> 16) + 1,
+                (src & 0xFFFF) + 1,
+                if ctl & (1 << 31) != 0 { "on" } else { "off" },
+                page.map(|p| format!("{p:#x}")).unwrap_or_else(|| String::from("not mapped")),
+                stride * 64,
+                self.aperture + surf as u64,
+                if self.fb_phys == Some(self.aperture + surf as u64) { " (the screen)" } else { "" }
+            );
+        }
+        shown
+    }
+
+    /// Stage 3: the monitors, on a card that has the screen (or when there
+    /// is none anywhere).
+    fn monitors(&self, mmio: Mmio, gtt: Mmio, entries: u64) {
+        let boot = justdrv::boot_framebuffer();
+        // Broadwell's planes have other registers: the firmware's screen.
+        if self.plat.graphics < 9 || boot.is_some() && self.display.is_none() {
+            return;
+        }
+        // In a window below the GTT addresses the render engine's work uses.
+        let shown = self.shown(mmio, gtt, entries, false);
+        let below = (entries * 4096).saturating_sub(OWN_GGTT + run::GGTT_SLOTS + heads::WINDOW) & !(intel_gt::PLANE_SURF_ALIGN - 1);
+        if below < (256 << 20) || shown.iter().any(|&(a, b)| b > below && a < below + heads::WINDOW) {
+            justdrv::info!("intelgpu stage 3: no room in the GTT for a screen of the driver's own");
+            return;
+        }
+        let place = heads::Place { mmio, gtt, entries, window: below };
+        heads::start(self, place, boot, || self.display.or_else(|| register(self.id, Framebuffer::default(), &format!("Intel {} graphics", self.plat.name()))));
+    }
+
+    fn bring_up(&self) -> Result<(), String> {
+        let (mmio, gtt, entries) = self.map()?;
+        self.shown(mmio, gtt, entries, true);
+        if justdrv::boot_framebuffer().is_some() {
+            self.monitors(mmio, gtt, entries);
+        }
+        let mut shown = self.shown(mmio, gtt, entries, false);
+        shown.extend(heads::window());
+
+        // Stage 4: wake the GT and read what it is made of.
+        let hw = Hw { mmio, gtt, plat: self.plat, entries, first: Cell::new((0, 0)) };
         hw.forcewake(true)?;
         let cap = mmio.read32(reg::RP_STATE_CAP);
         let (rp0, rp1, rpn) = (cap & 0xFF, (cap >> 8) & 0xFF, (cap >> 16) & 0xFF);
@@ -232,62 +315,24 @@ impl Gpu {
                 let per = t.eus / t.subslices.max(1);
                 (format!("{t:?}"), run::Units { slice_mask: 1, subslice_mask: !ss & 0xFF, eu_per_subslice: per })
             }
-            // Gen9: a GT2's 3 subslices of 8 EUs (the fuses are not read yet).
-            _ => (format!("fuse2 {:#010x}", mmio.read32(reg::GEN8_FUSE2)), run::Units { slice_mask: 1, subslice_mask: 0x7, eu_per_subslice: 8 }),
+            _ => {
+                let e = [0, 4, 8].map(|o| mmio.read32(reg::GEN11_EU_DISABLE + o));
+                let fuse2 = mmio.read32(reg::GEN8_FUSE2);
+                let (slices, subslices, eus) = intel_gt::units_gen8(&self.plat, fuse2, e);
+                let text = format!("slices {slices:#x}, subslices {subslices:#x} of {eus} EUs (fuse2 {fuse2:#010x}, EUs off {e:08x?})");
+                (text, run::Units { slice_mask: slices, subslice_mask: subslices, eu_per_subslice: eus })
+            }
         };
         justdrv::info!(
-            "intelgpu stage 3: awake; {topo}; frequencies {}-{} MHz (efficient {} MHz); engines fuse {:#010x}",
+            "intelgpu stage 4: awake; {topo}; frequencies {}-{} MHz (efficient {} MHz); engines fuse {:#010x}",
             rpn * 50,
             rp0 * 50,
             rp1 * 50,
             mmio.read32(reg::GEN11_GT_VEBOX_VDBOX_DISABLE)
         );
 
-        // Stage 4: what the display engine shows.
-        let mut shown: alloc::vec::Vec<(u64, u64)> = alloc::vec::Vec::new();
-        let mut lit: alloc::vec::Vec<intel_gt::LitPipe> = alloc::vec::Vec::new();
-        for pipe in 0..4usize {
-            let o = pipe * reg::PIPE_STRIDE;
-            let conf = mmio.read32(reg::TRANSCONF + o);
-            let ctl = mmio.read32(reg::PLANE_CTL + o);
-            if conf & (1 << 31) == 0 && ctl & (1 << 31) == 0 {
-                continue;
-            }
-            let src = mmio.read32(reg::PIPESRC + o);
-            let surf = mmio.read32(reg::PLANE_SURF + o) & !0xFFF;
-            let stride = mmio.read32(reg::PLANE_STRIDE + o) & 0x7FF;
-            let page = intel_gt::pte_page(hw.pte((surf >> 12) as u64));
-            if ctl & reg::PLANE_ENABLE != 0 && src != 0 {
-                lit.push(intel_gt::LitPipe { pipe, width: (src >> 16) + 1, height: (src & 0xFFFF) + 1 });
-            }
-            if ctl & (1 << 31) != 0 {
-                shown.push((surf as u64, surf as u64 + (stride as u64 * 64).max(4096) * ((src & 0xFFFF) as u64 + 1)));
-            }
-            justdrv::info!(
-                "intelgpu stage 4: pipe {} {}x{}, plane {} at GTT {surf:#x} (memory {}), stride {} bytes, aperture {:#x}{}",
-                (b'A' + pipe as u8) as char,
-                (src >> 16) + 1,
-                (src & 0xFFFF) + 1,
-                if ctl & (1 << 31) != 0 { "on" } else { "off" },
-                page.map(|p| format!("{p:#x}")).unwrap_or_else(|| String::from("not mapped")),
-                stride * 64,
-                self.aperture + surf as u64,
-                if self.fb_phys == Some(self.aperture + surf as u64) { " (the screen)" } else { "" }
-            );
-        }
-
-        // More than one monitor lit: one screen across them, in a window
-        // below the GTT addresses the render engine's work uses.
-        if let (true, Some(display)) = (lit.len() > 1, self.display) {
-            let top = hw.entries * 4096;
-            let below = top.saturating_sub(OWN_GGTT + run::GGTT_SLOTS + heads::WINDOW) & !(intel_gt::PLANE_SURF_ALIGN - 1);
-            let clash = shown.iter().any(|&(a, b)| b > below && a < below + heads::WINDOW);
-            if below < (256 << 20) || clash {
-                justdrv::info!("intelgpu stage 4: {} pipes lit, but no room in the GTT for one screen across them", lit.len());
-            } else {
-                heads::offer(display, mmio, hw.gtt, hw.entries, lit, below);
-            }
-        }
+        // Reads of the per-slice registers go to units that exist.
+        hw.first.set((units.slice_mask.trailing_zeros() & 31, units.subslice_mask.trailing_zeros() & 31));
 
         // Stage 5 on: make the render engine work.
         if !self.plat.execlists() {
@@ -303,7 +348,7 @@ impl Gpu {
                 return Err(e);
             }
         };
-        let _ = (self.device, self.revision);
+        let _ = self.revision;
 
         // Stage 10: programs' batches. The GT stays awake from now on.
         let top = hw.entries * 4096 - OWN_GGTT;
@@ -312,13 +357,24 @@ impl Gpu {
     }
 }
 
+/// An entry of the global GTT.
+fn gtt_entry(gtt: &Mmio, index: u64) -> u64 {
+    // SAFETY: the callers check the index against the mapped table.
+    unsafe { core::ptr::read_volatile((gtt.base() as *const u64).add(index as usize)) }
+}
+
 struct Hw {
     mmio: Mmio,
     gtt: Mmio,
     plat: Platform,
     /// Entries in the global GTT.
     entries: u64,
+    /// The first slice and subslice that exist.
+    first: Cell<(u32, u32)>,
 }
+
+// SAFETY: `first` is written once, before the other thread starts.
+unsafe impl Sync for Hw {}
 
 /// Writes the CPU's cached copy of `len` bytes at `p` back to memory, which
 /// the GPU reads without snooping.
@@ -373,14 +429,17 @@ impl Hw {
     }
 
     fn forcewake(&self, on: bool) -> Result<(), String> {
-        for (req, ack, what) in [
+        let domains = [
             (reg::FORCEWAKE_GT, reg::FORCEWAKE_ACK_GT, "GT"),
             (reg::FORCEWAKE_RENDER, reg::FORCEWAKE_ACK_RENDER, "render"),
-        ] {
+        ];
+        // Broadwell wakes as a whole.
+        let domains = if self.plat.graphics < 9 { &domains[..1] } else { &domains[..] };
+        for &(req, ack, what) in domains {
             let v = if on { intel_gt::masked_enable(reg::FORCEWAKE_KERNEL) } else { intel_gt::masked_disable(reg::FORCEWAKE_KERNEL) };
             self.mmio.write32(req, v);
             if on && !justdrv::wait_until(50, || self.mmio.read32(ack) & reg::FORCEWAKE_KERNEL != 0) {
-                return Err(format!("stage 3 failed: the {what} domain does not wake (ack {:#010x})", self.mmio.read32(ack)));
+                return Err(format!("stage 4 failed: the {what} domain does not wake (ack {:#010x})", self.mmio.read32(ack)));
             }
         }
         Ok(())
@@ -469,7 +528,7 @@ impl Hw {
             ring.write32(i, c);
         }
         let tail = cmds.len() as u32 * 4;
-        let state = intel_gt::lrc_state(&self.plat, ring.ggtt, 4 * 4096, tail, pml4.phys());
+        let state = intel_gt::lrc_state(&self.plat, ring.ggtt, 4 * 4096, tail, pml4.phys(), Default::default());
         for (i, &v) in state.iter().enumerate() {
             ctx.write32(intel_gt::LRC_STATE_PAGE * 1024 + i, v);
         }
@@ -558,12 +617,27 @@ impl Hw {
         Ok(hwsp)
     }
 
+    /// A register's value after `c`.
+    fn changed(&self, c: &intel_gt::setup::Change) -> u32 {
+        c.apply(if c.needs_read() { self.mmio.read32(c.reg as usize) } else { 0 })
+    }
+
     /// The engine in execlist mode, with its status page at `hwsp` and the
-    /// page attributes programs' buffers are mapped with.
+    /// page attributes programs' buffers are mapped with, the cache settings
+    /// by index, the errata's settings and the registers programs may write.
     fn engine_init(&self, hwsp: u32) {
         let m = &self.mmio;
         for (r, v) in intel_gt::pat_setup(&self.plat) {
             m.write32(r, v);
+        }
+        for c in intel_gt::setup::engine_changes(&self.plat, self.first.get()) {
+            m.write32(c.reg as usize, self.changed(&c));
+        }
+        for (r, v) in intel_gt::setup::mocs_setup(&self.plat) {
+            m.write32(r, v);
+        }
+        for (i, r) in intel_gt::setup::program_registers(&self.plat).into_iter().enumerate() {
+            m.write32(self.rcs(intel_gt::setup::FORCE_TO_NONPRIV) + i * 4, r);
         }
         m.write32(self.rcs(reg::RING_HWSTAM), !0);
         m.write32(self.rcs(reg::RING_HWS_PGA), hwsp);

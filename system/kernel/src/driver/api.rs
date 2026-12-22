@@ -154,6 +154,10 @@ unsafe extern "C" fn api_net_receive(iface: u32, frame: *const u8, len: usize) {
     dev::net::receive(iface, unsafe { core::slice::from_raw_parts(frame, len) });
 }
 
+unsafe extern "C" fn api_net_link(iface: u32, up: bool) {
+    dev::net::set_link(iface, up);
+}
+
 unsafe extern "C" fn api_wifi_register(device: u32, desc: *const WifiDesc) -> Status {
     if desc.is_null() {
         return E_INVAL;
@@ -456,4 +460,5 @@ pub static KERNEL_API: KernelApi = KernelApi {
     gpu_register: api_gpu_register,
     i915_register: api_i915_register,
     amdgpu_register: api_amdgpu_register,
+    net_link: api_net_link,
 };

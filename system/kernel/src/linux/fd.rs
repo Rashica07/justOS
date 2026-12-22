@@ -76,6 +76,8 @@ pub enum Kind {
     Timer(Arc<super::timerfd::TimerFd>),
     /// signalfd.
     Signal(Arc<super::signal::SignalFd>),
+    /// pidfd_open: a process (its id), readable once it ended.
+    Pid(u32),
     /// /dev/justos/wayland: the compositor's end of the bridge to the desktop.
     Wayland(Arc<super::wayland::Bridge>),
     /// /dev/dri/renderD128: a DRM file of the GPU.
@@ -922,7 +924,7 @@ impl Waits {
                     self.deadline = Some(self.deadline.map_or(at, |d| d.min(at)));
                 }
             }
-            Kind::Signal(_) => self.signals = true,
+            Kind::Signal(_) | Kind::Pid(_) => self.signals = true,
             Kind::Unix(u) => u.waits(self),
             Kind::Epoll(e) if depth < 4 => e.waits(self, depth + 1),
             Kind::Epoll(_) | Kind::Socket(_) => self.events = true,
@@ -1063,7 +1065,7 @@ pub fn read_desc(d: &Desc, buf: &mut [u8]) -> i64 {
         Kind::Binder(_) => -err::EINVAL,
         // No DRM events are sent; buffers and fences are not read.
         Kind::Drm(_) | Kind::I915(_) | Kind::Amdgpu(_) => -err::EAGAIN,
-        Kind::DmaBuf(_) | Kind::Fence(_) => -err::EINVAL,
+        Kind::DmaBuf(_) | Kind::Fence(_) | Kind::Pid(_) => -err::EINVAL,
         Kind::Video(v) => v.read(buf, d.nonblocking()),
         Kind::Ashmem(a) => a.read(buf),
         Kind::Timer(t) => t.read(d, buf),
@@ -1359,7 +1361,7 @@ pub fn stat_of_desc(d: &Desc) -> Result<StatInfo, i64> {
         Kind::Random => device(0o020666, 0x109),
         Kind::PipeRead(_) | Kind::PipeWrite(_) => simple(0o010600),
         Kind::Socket(_) | Kind::Unix(_) | Kind::Netlink(_) => simple(0o140777),
-        Kind::Event(_) | Kind::Epoll(_) | Kind::Inotify(_) | Kind::Timer(_) | Kind::Signal(_) => simple(0o100600),
+        Kind::Event(_) | Kind::Epoll(_) | Kind::Inotify(_) | Kind::Timer(_) | Kind::Signal(_) | Kind::Pid(_) => simple(0o100600),
         Kind::Binder(_) => device(0o020666, BINDER_RDEV),
         Kind::Ashmem(_) => device(0o020666, super::ashmem::RDEV),
         Kind::Wayland(_) => device(0o020600, 0x0a3f),
@@ -1724,6 +1726,11 @@ pub fn sys_renameat(olddir: i32, old: u64, newdir: i32, new: u64) -> i64 {
 /// copy of it (what dpkg does with its backup of the database, and what
 /// packages with hard-linked files need). A folder cannot be linked.
 pub fn sys_linkat(olddir: i32, old: u64, newdir: i32, new: u64) -> i64 {
+    if let (Ok(a), Ok(b)) = (super::path_text_at(olddir, old), super::path_text_at(newdir, new)) {
+        if let (Some(a), Some(b)) = (super::shm::named(&a), super::shm::named(&b)) {
+            return super::shm::link_named(a, b);
+        }
+    }
     let (from, to) = match (path_arg(olddir, old), path_arg(newdir, new)) {
         (Ok((a, _)), Ok((b, _))) => (a, b),
         (Err(e), _) | (_, Err(e)) => return e,
@@ -1784,6 +1791,7 @@ pub fn sys_readlinkat(dirfd: i32, path_ptr: u64, buf: u64, cap: u64) -> i64 {
                 Kind::Amdgpu(_) => String::from(super::amdgpu::NODE),
                 Kind::DmaBuf(_) => String::from("/dmabuf:"),
                 Kind::Fence(_) => String::from("anon_inode:sync_file"),
+                Kind::Pid(_) => String::from("anon_inode:[pidfd]"),
                 Kind::Video(v) => alloc::format!("/dev/video{}", v.index),
                 _ => String::from("anon_inode:[justos]"),
             }) {
@@ -1972,6 +1980,7 @@ pub fn readiness_depth(d: &Desc, depth: u8) -> (bool, bool, bool) {
         Kind::Binder(b) => (super::binder::readable(b), false, false),
         Kind::Timer(t) => (t.ready(), false, false),
         Kind::Signal(s) => (s.ready(), false, false),
+        Kind::Pid(p) => (!crate::user::is_running(*p), false, false),
         Kind::Fence(f) => (f.ready(), false, false),
         Kind::Video(v) => {
             let ready = v.ready();
@@ -1997,7 +2006,7 @@ pub fn edges(d: &Desc, want: u32) -> Option<u64> {
         Kind::Binder(b) => Some(b.wq.notified()),
         Kind::Timer(t) => Some(t.edges()),
         Kind::Fence(f) => Some(f.wq.notified()),
-        Kind::Signal(_) => Some(super::signal::SIGNALS.notified()),
+        Kind::Signal(_) | Kind::Pid(_) => Some(super::signal::SIGNALS.notified()),
         Kind::Unix(u) => Some(u.edges(want)),
         Kind::Socket(_) => Some(EVENTS.notified()),
         Kind::Console | Kind::Epoll(_) | Kind::Video(_) => None,
@@ -2029,6 +2038,7 @@ pub fn kind_name(d: &Desc) -> &'static str {
         Kind::Ashmem(_) => "ashmem",
         Kind::Timer(_) => "timerfd",
         Kind::Signal(_) => "signalfd",
+        Kind::Pid(_) => "pidfd",
         Kind::Drm(_) | Kind::I915(_) | Kind::Amdgpu(_) => "drm",
         Kind::DmaBuf(_) => "dmabuf",
         Kind::Fence(_) => "sync_file",

@@ -34,7 +34,8 @@
 #                   sleep and wake-up
 #   make test-net      TCP, HTTP and HTTPS against servers on this machine
 #   make test-usbnet   USB network adapters: RNDIS (QEMU usb-net), CDC-ECM and
-#                   CDC-NCM (scripts/netemu.py): DHCP, HTTP, ping
+#                   CDC-NCM (scripts/netemu.py), Realtek RTL8152/8153/8156 and
+#                   ASIX AX88179 (scripts/usblanemu.py): DHCP, HTTP, ping
 #   make test-usbaudio USB sound cards: class 1 (QEMU usb-audio, recorded)
 #                   and class 2 (scripts/uacemu.py): feedback, tone, microphone
 #   make test-touchpad a laptop's I2C touchpad, simulated: pointer, two-finger
@@ -511,11 +512,14 @@ check:
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p mt7921e --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p ath10k --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p ath11k --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p brcmfmac --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p rtw88 --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p intelgpu --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p amdgpu --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p nvgpu --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p btusb --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p usblan --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p justnic --lib
 	cd tools && $(CARGO) test --release
 
 updates: live-root tools $(BUILD)/justos-$(VERSION).slot

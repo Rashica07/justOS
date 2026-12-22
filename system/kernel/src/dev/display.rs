@@ -280,6 +280,14 @@ pub fn modes() -> Vec<DisplayMode> {
     out
 }
 
+/// `mode` if the controller offers it, else the largest that fits in it,
+/// else the smallest.
+pub fn nearest(mode: DisplayMode) -> Option<DisplayMode> {
+    let all = modes();
+    let fits = |m: &&DisplayMode| m.width <= mode.width && m.height <= mode.height;
+    all.iter().find(|m| **m == mode).or_else(|| all.iter().find(fits)).or(all.last()).copied()
+}
+
 /// Switches every monitor to `mode`, arranged as [`arrange`] said. Returns
 /// the new framebuffer, already installed for the console.
 pub fn set_mode(mode: DisplayMode) -> Result<FbInfo, &'static str> {

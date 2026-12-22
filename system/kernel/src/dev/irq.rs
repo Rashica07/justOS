@@ -58,14 +58,17 @@ const CAP_MSI: u8 = 0x05;
 const CAP_MSIX: u8 = 0x11;
 
 /// Points a device's MSI-X (preferred) or MSI at a free vector that runs
-/// `handler`. Returns the vector.
+/// `handler`. Returns the vector, always on the first processor.
 pub fn attach_msi(device: u32, handler: IrqHandler, ctx: *mut c_void) -> Result<u8, justdk::Status> {
     let info = super::info(device).ok_or(justdk::E_INVAL)?;
-    if info.bus != justdk::BUS_PCI {
-        return Err(justdk::E_UNSUPPORTED);
-    }
+    let pci = match info.bus {
+        justdk::BUS_PCI => true,
+        // Hyper-V's bus: the driver itself tells the hypervisor the vector.
+        justdk::BUS_PLATFORM if info.name() == super::platform::VMBUS => false,
+        _ => return Err(justdk::E_UNSUPPORTED),
+    };
     let loc = info.location;
-    if super::pci::find_capability(loc, CAP_MSIX).is_none() && super::pci::find_capability(loc, CAP_MSI).is_none() {
+    if pci && super::pci::find_capability(loc, CAP_MSIX).is_none() && super::pci::find_capability(loc, CAP_MSI).is_none() {
         return Err(justdk::E_UNSUPPORTED);
     }
     apic::enable().ok_or(justdk::E_UNSUPPORTED)?;
@@ -76,7 +79,7 @@ pub fn attach_msi(device: u32, handler: IrqHandler, ctx: *mut c_void) -> Result<
         MSI_COUNTS.lock()[free] = 0;
         MSI_FIRST + free as u8
     };
-    if !program(&info, vector) {
+    if pci && !program(&info, vector) {
         MSI.lock()[(vector - MSI_FIRST) as usize] = None;
         return Err(justdk::E_IO);
     }
@@ -112,7 +115,7 @@ pub fn restore_msi() {
         MSI.lock().iter().enumerate().filter_map(|(i, e)| e.map(|e| (e.owner, MSI_FIRST + i as u8))).collect();
     for (device, vector) in owners {
         match super::info(device) {
-            Some(info) if program(&info, vector) => {}
+            Some(info) if info.bus != justdk::BUS_PCI || program(&info, vector) => {}
             _ => crate::warn!("sleep", "device {device}: its message interrupt is lost"),
         }
     }

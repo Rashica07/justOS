@@ -17,10 +17,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "alc"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justnic",
+]
+
+[[package]]
 name = "amdgpu"
 version = "0.1.0"
 dependencies = [
  "justdrv",
+]
+
+[[package]]
+name = "aq"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justnic",
 ]
 
 [[package]]
@@ -50,14 +66,29 @@ dependencies = [
 
 [[package]]
 name = "ath11k"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
+name = "bge"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justnic",
+]
+
+[[package]]
 name = "bochsvga"
 version = "1.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "brcmfmac"
+version = "0.2.0"
 dependencies = [
  "justdrv",
 ]
@@ -160,6 +191,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "hyperv"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justscsi",
+]
+
+[[package]]
 name = "i2cdw"
 version = "1.0.0"
 dependencies = [
@@ -198,7 +237,7 @@ dependencies = [
 
 [[package]]
 name = "intelgpu"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "justdrv",
 ]
@@ -333,6 +372,13 @@ name = "justmath"
 version = "0.18.1"
 
 [[package]]
+name = "justnic"
+version = "0.18.1"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "justntfs"
 version = "0.18.1"
 dependencies = [
@@ -428,6 +474,14 @@ dependencies = [
 [[package]]
 name = "justzip"
 version = "0.18.1"
+
+[[package]]
+name = "msk"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justnic",
+]
 
 [[package]]
 name = "mt7921e"
@@ -594,6 +648,13 @@ dependencies = [
 [[package]]
 name = "usbhid"
 version = "1.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "usblan"
+version = "1.0.0"
 dependencies = [
  "justdrv",
 ]

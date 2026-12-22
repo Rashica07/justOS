@@ -107,7 +107,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("date", "", "data e ora"),
     ("tz", "[list | set <zona> | sync | test]", "il fuso orario e l'ora dalla rete"),
     ("uptime", "", "da quanto tempo il computer è acceso"),
-    ("gpu", "[intel-prova]", "le schede grafiche; intel-prova: una GPU Intel finta che non disegna, per provare i driver di Mesa"),
+    ("gpu", "[intel-prova [ID]|amd-prova]", "le schede grafiche; le prove sono GPU finte che non disegnano, per provare i driver di Mesa"),
     ("log", "[previous | crash] [righe] | save", "il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB"),
     ("verbose", "[on|off]", "mostra sullo schermo i messaggi di debug"),
     ("strace", "[on|off] [failed] [n,n…] [t<tid>]", "scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread"),
@@ -1254,8 +1254,14 @@ impl Shell {
             }
             "gpu" => match rest.first().copied() {
                 Some("intel-prova") => {
-                    if crate::linux::i915::register_test_device() {
-                        println!("/dev/dri/renderD129: Intel Tiger Lake (8086:9a49), finta: non disegna");
+                    let list = &crate::linux::i915::TEST_DEVICES;
+                    let id = rest.get(1).and_then(|s| u16::from_str_radix(s, 16).ok()).unwrap_or(list[0].0);
+                    let Some(which) = list.iter().position(|d| d.0 == id) else {
+                        println!("GPU finte: {}", list.iter().map(|d| alloc::format!("{:04x} {}", d.0, d.1)).collect::<Vec<_>>().join(", "));
+                        return;
+                    };
+                    if crate::linux::i915::register_test_device(which) {
+                        println!("/dev/dri/renderD129: Intel {} (8086:{id:04x}), finta: non disegna", list[which].1);
                     } else {
                         println!("c'è già una GPU Intel");
                     }
@@ -2038,7 +2044,7 @@ impl Shell {
         if name.to_ascii_lowercase().ends_with(".deb") {
             return self.deb(&["install", name]);
         }
-        // A package file (.tar.gz, .zip, .pkg...).
+        // A package file (.tar.gz, .zip...).
         if crate::store::is_package(name) {
             let Some(p) = self.path(name) else { return };
             match crate::store::install_file(&alloc::format!("{p}")) {

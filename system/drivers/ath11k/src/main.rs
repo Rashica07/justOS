@@ -1,100 +1,134 @@
-//! justOS driver for Qualcomm Wi-Fi 6 cards (QCA6390, WCN6855, QCN9074).
+//! justOS driver for Qualcomm Wi-Fi 6 cards on PCI Express (QCA6390,
+//! WCN6855).
 //!
-//! Only the first stages are written: map the card, reset it the way the
-//! Linux ath11k driver does, reset MHI and report what the boot ROM says.
-//! Firmware download, QMI and WMI are still missing, so no radio is
-//! registered. The sequences follow the Linux ath11k driver (The Linux
-//! Foundation, Qualcomm Innovation Center), ISC licence; written again in
-//! Rust, no code copied.
+//! The card is a computer of its own: MHI loads its firmware (mhi.rs), QMI
+//! gives that memory, board data and the word to start (qmi.rs), rings and
+//! copy engines carry what follows (hif.rs, dp.rs), and WMI makes a
+//! station of it (radio.rs). Each stage says in the log how it went, so
+//! that a report from a real computer tells where it stopped.
+//!
+//! The sequences follow the Linux ath11k driver (The Linux Foundation,
+//! Qualcomm Innovation Center, BSD-3-Clause-Clear licence); written again
+//! in Rust, no code copied.
 #![no_std]
 #![no_main]
-use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, RES_MEMORY};
 
-justdrv::driver! { name: "ath11k", version: "0.1.0", probe: probe, }
+extern crate alloc;
 
-const WINDOW: usize = 0x310c;
-const MHI_CTRL: usize = 0x38;
-const MHI_STATUS: usize = 0x48;
-const BHI_OFF: usize = 0x28;
-const BHI_EXECENV: usize = 0x28;
+mod dev;
+mod dp;
+mod hif;
+mod mhi;
+mod qmi;
+mod radio;
 
-struct Dev(Mmio);
-impl Dev {
-    fn at(&self, off: usize) -> usize {
-        if off < 0x80000 {
-            return off;
-        }
-        self.0.write32(WINDOW, 0x4000_0000 | ((off >> 19) & 0x3f) as u32);
-        0x80000 + (off & 0x7ffff)
-    }
-    fn r(&self, off: usize) -> u32 {
-        let a = self.at(off);
-        self.0.read32(a)
-    }
-    fn w(&self, off: usize, v: u32) {
-        let a = self.at(off);
-        self.0.write32(a, v)
-    }
+use alloc::boxed::Box;
+use alloc::string::String;
+use ath11k_fw::hal::Chip;
+use core::ffi::c_void;
+use core::sync::atomic::{AtomicBool, Ordering};
+use dev::{Dev, Fail};
+use justdrv::{DeviceInfo, Event, Mmio, Pci, Status, E_IO, E_NODEV, RES_MEMORY};
 
-    fn sw_reset(&self) {
-        justdrv::sleep_ms(100);
-        for _ in 0..5 {
-            if self.r(0x1e0_81b0) == 0x111 {
-                break;
-            }
-            let v = self.r(0x1e4_02bc);
-            self.w(0x1e4_02bc, v | 0x10);
-            justdrv::sleep_ms(5);
-        }
-        self.w(0x1e0_8228, 2);
-        let v = self.r(0x1f8_031c);
-        self.w(0x1f8_031c, v & !0x4);
-        let _ = self.r(0x1f8_0500);
-        self.w(0x1f8_0504, 0);
-        let _ = self.r(0x1f8_060c);
-        let v = self.r(0x3008);
-        self.w(0x3008, v | 2);
-        justdrv::sleep_ms(10);
-        self.w(0x3008, v & !2);
-        justdrv::sleep_ms(10);
-    }
+justdrv::driver! { name: "ath11k", version: "0.2.0", probe: probe, }
 
-    fn mhi_reset(&self) -> bool {
-        let v = self.r(MHI_CTRL);
-        self.w(MHI_CTRL, v | 2);
-        justdrv::wait_until(500, || self.r(MHI_CTRL) & 2 == 0)
+/// What the interrupt handler touches: nothing of the card.
+pub(crate) struct Irq {
+    pub(crate) wake: Event,
+    pub(crate) attached: AtomicBool,
+}
+
+unsafe extern "C" fn c_irq(ctx: *mut c_void) {
+    // SAFETY: ctx is the leaked Irq.
+    unsafe { &*(ctx as *const Irq) }.wake.signal();
+}
+
+pub(crate) fn mac_text(m: &[u8; 6]) -> String {
+    alloc::format!("{:02x}:{:02x}:{:02x}:{:02x}:{:02x}:{:02x}", m[0], m[1], m[2], m[3], m[4], m[5])
+}
+
+/// The address and data of the card's message interrupt, as the kernel set
+/// them: the rings are given the same.
+fn msi(pci: &Pci) -> Option<(u64, u32)> {
+    let c = pci.find_capability(5, 0)?;
+    let wide = pci.read16(c + 2) & 0x80 != 0;
+    let hi = if wide { pci.read32(c + 8) } else { 0 };
+    let data = pci.read16(c + if wide { 12 } else { 8 });
+    Some((u64::from(pci.read32(c + 4)) | u64::from(hi) << 32, u32::from(data)))
+}
+
+/// The link's low power states off: the card's loader does not stand them.
+fn no_aspm(pci: &Pci) {
+    if let Some(c) = pci.find_capability(0x10, 0) {
+        let v = pci.read16(c + 0x10);
+        pci.write16(c + 0x10, v & !3);
     }
 }
 
 fn probe(dev: &DeviceInfo) -> Status {
-    if dev.vendor != 0x17cb || !matches!(dev.device, 0x1101 | 0x1103 | 0x1104) {
-        return E_NODEV;
+    let (chip, name) = match (dev.vendor, dev.device) {
+        (0x17cb, 0x1101) => (Chip::Qca6390, "QCA6390"),
+        (0x17cb, 0x1103) => (Chip::Wcn6855, "WCN6855"),
+        (0x17cb, 0x1104) => {
+            justdrv::warn!("QCN9074: its rings and pipes are others, not written");
+            return E_NODEV;
+        }
+        _ => return E_NODEV,
+    };
+    match start(dev, chip, name) {
+        Ok(s) => s,
+        Err(Fail(w, v)) => {
+            justdrv::warn!("{name}: {w} ({v:#010x})");
+            E_IO
+        }
     }
-    let name = match dev.device {
-        0x1101 => "QCA6390",
-        0x1103 => "WCN6855",
-        _ => "QCN9074",
+}
+
+fn start(dev: &DeviceInfo, chip: Chip, name: &str) -> Result<Status, Fail> {
+    let file = |f: &str| justdrv::firmware(&alloc::format!("ath11k/{name}/hw2.0/{f}"));
+    let bar = dev.resources.iter().find(|r| r.kind == RES_MEMORY && r.size >= 0x10_0000).ok_or(Fail("no memory BAR", 0))?;
+    let pci = Pci(dev.id);
+    pci.enable(false, true, true);
+    let m = Mmio::map(bar.base, bar.size as usize).ok_or(Fail("cannot map BAR 0", bar.size as u32))?;
+    let mut d = Dev { m, pci, chip, msi: None };
+    let (major, minor) = d.hw_version();
+    justdrv::info!("stage 1: {name}, hardware {major}.{minor:#x}");
+    if chip == Chip::Wcn6855 && (major != 2 || !matches!(minor, 0 | 1 | 0x10 | 0x11)) {
+        return Err(Fail("this revision has other firmware", major << 8 | minor));
+    }
+    let image = file("amss.bin").ok_or(Fail("no firmware file amss.bin", 0))?;
+    let files = qmi::Files {
+        board: file("board-2.bin").ok_or(Fail("no firmware file board-2.bin", 0))?,
+        m3: file("m3.bin").ok_or(Fail("no firmware file m3.bin", 0))?,
+        regdb: if chip == Chip::Wcn6855 { file("regdb.bin") } else { None },
     };
-    justdrv::info!("stage 1: card {:04x}:{:04x} ({name})", dev.vendor, dev.device);
-    let Some(bar) = dev.resources.iter().find(|r| r.kind == RES_MEMORY && r.size >= 0x10_0000) else {
-        justdrv::warn!("no memory BAR");
-        return E_IO;
-    };
-    Pci(dev.id).enable(false, true, true);
-    let Some(m) = Mmio::map(bar.base, bar.size as usize) else {
-        justdrv::warn!("cannot map BAR 0");
-        return E_IO;
-    };
-    let d = Dev(m);
+
     d.sw_reset();
-    if !d.mhi_reset() {
-        justdrv::warn!("stage 2: MHI reset did not finish");
-        return E_IO;
+    no_aspm(&pci);
+    let irq: &'static Irq = Box::leak(Box::new(Irq { wake: Event::new(), attached: AtomicBool::new(false) }));
+    if justdrv::irq_attach_msi(dev.id, c_irq, irq as *const Irq as *mut c_void) >= 0 {
+        irq.attached.store(true, Ordering::Relaxed);
+        d.msi = msi(&pci);
     }
-    let st = d.r(MHI_STATUS);
-    let bhi = d.r(BHI_OFF) as usize;
-    let ee = if bhi != 0 && bhi < 0x80000 { d.r(bhi + BHI_EXECENV) } else { 0xff };
-    justdrv::info!("stage 2: MHI state {}, exec env {ee}", st >> 8 & 0xff);
-    justdrv::warn!("firmware download, QMI and WMI are not written yet: no radio registered");
-    E_IO
+
+    // A step that fails stops the card before its memory is freed.
+    let stop = |f: Fail| {
+        d.stop();
+        f
+    };
+    let mut boot = mhi::Mhi::new(d)?;
+    boot.boot(&image).map_err(stop)?;
+    drop(image);
+    let mut fw = qmi::Wlfw::new(boot);
+    let ids = [dev.vendor, dev.device, pci.read16(0x2c), pci.read16(0x2e)];
+    fw.bring_up(chip, ids, &files).map_err(stop)?;
+    drop(files);
+    fw.wlan_on().map_err(stop)?;
+    justdrv::info!("stage 4: Wi-Fi firmware started");
+    let mut hif = hif::Hal::new(d).and_then(hif::Hif::new).map_err(stop)?;
+    let dp = dp::Dp::new(&hif.h).map_err(stop)?;
+    dp.tid_map(&hif.h);
+    hif.connect_all().map_err(stop)?;
+    justdrv::info!("stage 5: message pipes up, WMI on endpoint {}, HTT on {}", hif.wmi_eid, hif.htt_eid);
+    Ok(radio::start(dev, irq, hif, dp, fw))
 }

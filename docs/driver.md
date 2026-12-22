@@ -336,16 +336,30 @@ per ognuna); se un driver le rifiuta, le rimette tutte alla risoluzione del
 principale. Anche `intelgpu` le accetta: ogni pipe accesa dal firmware ha
 la sua misura.
 
-`intelgpu` non imposta ancora i modi (niente PLL né addestramento del
-collegamento DisplayPort), ma quando il firmware ha acceso più monitor
-(spesso lo schermo del portatile e uno esterno, con la stessa immagine)
-offre come uscite le pipe accese: ognuna tiene il suo modo, e `set_heads`
-sposta solo i piani. Un framebuffer in memoria, mappato in una finestra di
-64 MiB della GTT globale sotto gli indirizzi del motore di rendering, e ogni
-piano ne mostra il suo rettangolo (`PLANE_OFFSET`); le pipe lasciate fuori
-si spengono, e un modo con un solo monitor rimette i piani come li aveva il
-firmware. Un rettangolo più grande della pipe è rifiutato: in quel caso
-resta un monitor solo. Non provato su hardware.
+`intelgpu` accende i monitor da solo, da Skylake a Raptor Lake: legge gli
+EDID (GMBUS per HDMI, canale AUX per DisplayPort), avvia i PLL, addestra il
+collegamento DisplayPort, divide il buffer fra le pipe, scala l'immagine
+quando il desktop non ha la misura del monitor e guarda una volta al secondo
+che cosa è attaccato. I monitor accesi dal firmware tengono il loro modo
+finché basta. Il desktop è un framebuffer in memoria, mappato in una finestra
+di 96 MiB della GTT globale sotto gli indirizzi del motore di rendering, e
+ogni piano ne mostra il suo rettangolo (`PLANE_OFFSET`); tornando alla
+disposizione dell'avvio, i registri tornano come li aveva lasciati il
+firmware. Su Apollo/Gemini Lake usa solo le pipe accese dal firmware
+(scalate); su Broadwell tiene lo schermo del firmware. Non fa: le porte
+Type-C dei portatili (PHY Dekel e MG), più monitor su una presa (MST),
+l'audio dei monitor, i pannelli interni che il firmware ha lasciato spenti,
+la frequenza del display (CDCLK, tiene quella del firmware: i modi che non
+ci stanno non sono offerti), la sospensione con monitor accesi da lui.
+
+Il modello in `tools/qemu/inteldisp.c` (lo stesso QEMU di
+`scripts/test-drivers.sh`) fa vedere un'immagine solo se orologi, porta,
+transcodificatore, piano e buffer tornano, e segnala gli ordini sbagliati:
+i casi `intel-skl` e `intel-rkl` di `scripts/test-display.sh` accendono
+senza firmware un monitor HDMI e uno DisplayPort, li affiancano, staccano e
+riattaccano il secondo. I test del driver fanno lo stesso con registri finti
+per tutte le generazioni. Modello, test e driver vengono dalle stesse fonti
+(i915 di Linux, MIT): **non è mai stato provato su un computer vero**.
 
 ### Più dispositivi, interruzioni e polling
 
@@ -693,16 +707,35 @@ Android e molti router 4G). Trova l'interfaccia dati con il descrittore
 Union, sceglie l'alternativa con i due endpoint bulk, legge il MAC (dalla
 stringa del descrittore Ethernet, o con la query RNDIS) e registra
 l'interfaccia di rete: DHCP, DNS e tutto il resto sono quelli del kernel.
-Gli adattatori con un protocollo proprietario (ASIX AX88179, Realtek
-RTL8152/8153 in modalità vendor) non sono ancora coperti: molti però
-offrono anche una configurazione ECM o NCM.
+
+Gli adattatori con un protocollo proprietario sono di `usblan`: Realtek
+RTL8152 (100 Mbit), RTL8153/8153B/8153D (1 Gbit), RTL8156/8156B (2,5 Gbit)
+e ASIX AX88179/179A/178A/772D. Sono i chip della maggior parte degli
+adattatori USB-Ethernet e delle docking station, anche con i marchi di
+Lenovo, Dell, HP, Samsung e TP-Link. Il driver accende il chip, legge il
+MAC, segue il cavo (staccandolo e riattaccandolo il DHCP riparte) e
+impacchetta i frame come vuole ciascuna famiglia. Restano fuori RTL8157 e
+RTL8159 (5 e 10 Gbit), il cui PHY vuole un firmware: il driver lo scrive
+nel registro e li lascia. Se il dispositivo si presenta con una
+configurazione CDC, `usblan` lo cede a `usbnet`.
 
 `make test-usbnet` (`scripts/test-usbnet.sh`) prova le tre classi senza
 altre schede di rete: RNDIS con l'`usb-net` di QEMU sulla rete utente (DHCP
 e un file scaricato da un server HTTP su questo computer), ECM e NCM con un
 adattatore emulato via usbredir (`scripts/netemu.py`) che ha dietro una
 piccola rete sua: dà l'indirizzo con DHCP, risponde ad ARP e ai ping, e
-controlla ogni blocco NCM che riceve.
+controlla ogni blocco NCM che riceve. Gli stessi controlli girano su un
+RTL8152, un RTL8153, un RTL8156 e un AX88179 emulati
+(`scripts/usblanemu.py`): l'emulatore è scritto dalle stesse fonti del
+driver, quindi prova la coerenza del protocollo, non il chip.
+
+## Schede di rete cablate
+
+I driver delle schede PCI più recenti usano `libs/justnic`: il driver scrive
+solo ciò che è proprio del chip (avvio, arresto, code, interruzioni) con il
+tratto `Chip`, e la libreria fa il resto: i buffer, la negoziazione con il PHY
+(`mii`), il cavo staccato e riattaccato, il riavvio di una scheda che smette
+di trasmettere, la sospensione e il risveglio.
 
 ## Schede audio USB
 
@@ -858,6 +891,7 @@ della scheda non funzionano.
 | `ohci` | controller USB 1.1 degli altri produttori (per classe PCI) | provato, anche con hub |
 | `usbhid` | tastiere, mouse, tavolette e schermi touch USB (multitouch HID: il primo dito è il puntatore) | provato; gli schermi touch su uno emulato con usbredir (`make test-touch`) |
 | `usbnet` | rete via USB: adattatori Ethernet, docking station, telefoni (CDC-ECM, CDC-NCM, RNDIS) | provato su QEMU `usb-net` (RNDIS) e su un adattatore emulato con usbredir (ECM, NCM: `make test-usbnet`); sull'hardware vero non verificato |
+| `usblan` | adattatori USB-Ethernet Realtek RTL8152/8153/8156 e ASIX AX88179/178A | provato su quattro chip emulati (`make test-usbnet`); mai provato su hardware |
 | `usbaudio` | cuffie, casse, DAC e microfoni USB (classe audio 1 e 2, feedback asincrono) | provato su QEMU `usb-audio` (classe 1) e su una cuffia emulata con usbredir (classe 2, microfono: `make test-usbaudio`); sull'hardware vero non verificato |
 | `usbstorage` | chiavette e dischi USB (bulk-only, SCSI); espelle le chiavette Wi-Fi in modalità CD | provato, anche come disco di sistema; l'espulsione su una chiavetta emulata (`make test-modeswitch`) |
 | `uvc` | webcam USB (classe video, UVC 1.0–1.5): YUY2, NV12, MJPEG, su xHCI | scritto per intero (descrittori, negoziazione, isocroni o bulk, ricomposizione: `cargo test -p justdk`); provato su una webcam emulata con usbredir (`make test-cam`: probe, commit, flusso isocrono YUY2 e flusso bulk MJPEG, immagine e colori, e un programma Linux su `/dev/video0`); sull'hardware vero non verificato |
@@ -874,10 +908,16 @@ della scheda non funzionano.
 | `virtioinput` | mouse, tavoletta e schermo touch virtio (`virtio-mouse`, `virtio-tablet`, `virtio-multitouch`): eventi Linux in coda 0, il primo dito è il puntatore, il tocco lungo il tasto destro | provato in QEMU (`-device virtio-multitouch-pci`) |
 | `rtl8169` | Realtek RTL8169 (I/O, linea classica), RTL8111/8168 (MSI, MSI-X), RTL8125 2,5 Gbit (MSI-X) | provato su modello |
 | `rtl8169` | Realtek RTL810x e le altre revisioni | stessa interfaccia, non provato su hardware |
+| `alc` | Atheros/Qualcomm AR8131, AR8132, AR8151, AR8152, AR8161, AR8162, AR8171, AR8172, Killer E2200, E2400, E2500 | provato su modello: AR8131, AR8152, AR8161, E2200 (DHCP, ping, interrupt; sospensione su AR8131 e AR8161); mai provato su hardware |
+| `msk` | Marvell Yukon 2: 88E8021–88E8075 (anche con marchio SysKonnect e D-Link), solo rame e solo la prima porta | provato su modello: 88E8053, 88E8056, 88E8040, 88E8059 (DHCP, ping, interrupt, sospensione); mai provato su hardware |
+| `bge` | Broadcom NetXtreme e NetLink su PCI Express: BCM5721–5762, 5906, 57760–57795, solo rame (non i 5700–5705, 5714 e 5780 su PCI/PCI-X) | provato su modello: BCM5751, 5755, 5906, 5720, 57766 (DHCP, ping, interrupt, sospensione); mai provato su hardware |
+| `aq` | Aquantia/Marvell AQtion da 5 e 10 Gbit: AQC100, 107–109, 111, 112 e la seconda generazione AQC113–116, solo rame e fino a 1514 byte per trama | provato su modello: AQC107, AQC108, AQC113 (DHCP, ping, interrupt, sospensione); mai provato su hardware |
+| `hyperv` | macchine virtuali Hyper-V (generazione 1 e 2): bus VMBus, dischi SCSI, scheda di rete, tastiera e mouse sintetici; i dischi IDE della generazione 1 restano ad `ata`, lo schermo al framebuffer del firmware. Mancano i servizi di spegnimento, ora e battito, più code per dispositivo e il cambio di risoluzione | provato su modello (dischi anche di sistema, DHCP, ping, tastiera, mouse, due processori, sospensione, versioni vecchie dei protocolli); mai provato su un Hyper-V vero |
 | `iwlwifi` | Wi-Fi Intel AX200, AX201, AX210, AX211, BE200 (e le CNVi Killer) | scritto per intero (accensione, firmware e PNVM da `system/firmware/iwlwifi`, comandi di inizio, contesti, stazioni e code, ricezione, trasmissione, `wifi_register`); ricerca, cifratura e velocità le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `mt7921e` | Wi-Fi MediaTek MT7921, MT7922, MT7920 e MT7925 (AMD RZ608/RZ616/RZ717, Wi-Fi 6/6E/7) e chiavette USB MT7921U/MT7925U (richieste vendor ed endpoint bulk) | scritto per intero (proprietà della scheda, anelli DMA, patch della ROM e codice RAM da `system/firmware/mediatek`, messaggi MCU, indirizzo MAC, record BSS e stazione, ricezione, trasmissione, `wifi_register`); per l'MT7925 la mappa dei registri, i comandi unificati, i descrittori connac3 e il canale chiesto con `ROC`; ricerca e cifratura le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `ath10k` | Wi-Fi Qualcomm Atheros QCA6174 e QCA6164 (`168c:003e`, `168c:0041`) e QCA9377 (`168c:0042`), Wi-Fi 5 | scritto per intero (reset della scheda, copy engine, BMI con OTP, dati della scheda e firmware da `system/firmware/ath10k`, HTC, WMI con la memoria chiesta dal firmware, anello di ricezione HTT, vdev da stazione, ascolto con scansioni passive, peer e collegamento, ricezione da HTT e `MGMT_RX`, trasmissione HTT, `wifi_register`); ricerca e cifratura le fa il kernel, ma senza la modalità raw del firmware i dati cifrati potrebbero non passare (vedi il README). Ogni passo scrive `stage N` nel registro. Non provato su hardware |
-| `ath11k` | Wi-Fi Qualcomm Wi-Fi 6 QCA6390 (`17cb:1101`), QCN9074 (`17cb:1104`) e WCN6855 (`17cb:1103`) | solo i primi stadi: probe, accesso a finestre ai registri, reset della scheda e di MHI, lettura di stato MHI ed exec env; parser di `board-2.bin`, QRTR, QMI e anelli MHI provati coi test. Mancano caricamento del firmware via BHI/BHIE, QMI WLFW, CE/HTC/WMI e dati: il driver si ferma e non registra la radio. Non provato su hardware |
+| `brcmfmac` | Wi-Fi Broadcom con la stazione nel firmware: BCM43602, 4350, 4356, 4358, 43570, 4366, 4371 | scritto per intero; prova con una scheda simulata (`tools/qemu/brcm.c`): rete aperta, WPA2, nascosta, riconnessione. **Mai provato su hardware**. Niente WPA3, niente sospensione. Limiti in [`system/drivers/brcmfmac`](../system/drivers/brcmfmac/README.md) |
+| `ath11k` | Wi-Fi Qualcomm QCA6390 (`17cb:1101`) e WCN6855 (`17cb:1103`), Wi-Fi 6 | scritto per intero (reset, firmware via MHI da `system/firmware/ath11k`, QMI con memoria, dati della scheda e M3, copy engine, HTC, WMI, anelli dei dati, `wifi_register`); ricerca e cifratura le fa il kernel. Provati sul PC di build solo i messaggi: **mai provato su una scheda né su un modello**. QCN9074 (`17cb:1104`) è riconosciuta e rifiutata; niente sospensione |
 | `rtw88` | Wi-Fi Realtek RTL8821CE (`10ec:b821`, `10ec:c821`), RTL8822BE (`10ec:b822`) e RTL8822CE (`10ec:c822`, `10ec:c82f`, due antenne), Wi-Fi 5; RTL8723DE (`10ec:d723`), Wi-Fi 4 a 2,4 GHz; le chiavette USB con gli stessi chip: RTL8821CU/RTL8811CU (`0bda:c811`, …), RTL8822BU (`0bda:b812`, …), RTL8822CU (`0bda:c82c`, …), RTL8723DU (`0bda:d723`, `7392:d611`) | scritto per intero (accensione ed eFuse, firmware da `system/firmware/rtw88` caricato con le pagine riservate e il DDMA, MAC, tabelle di BB e RF, canali e potenza, calibrazione I/Q dal firmware, sull'RTL8822CE calibrazione dei DAC e correzioni dell'eFuse, sull'RTL8822BE soglie CCA e front-end per tipo di RFE, sull'RTL8723DE firmware a pagine, calibrazione LC, calibrazione I/Q fatta dal driver e antenna al Wi-Fi con la coesistenza Bluetooth in modo solo Wi-Fi, ricezione, trasmissione, `wifi_register`; su USB registri con richieste di controllo, pacchetti sugli endpoint bulk con la somma del descrittore, code secondo gli endpoint OUT, thread sull'endpoint bulk IN); ricerca, cifratura e velocità le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `rtw8852be` | Wi-Fi Realtek RTL8852BE (`10ec:b852`, `10ec:b85b`), RTL8852CE (`10ec:c852`) e RTL8852AE (`10ec:8852`, `10ec:a85a`) | scritto per intero (firmware, MAC, tabelle di BB e RF, canali, ricezione, trasmissione, `wifi_register`), ma senza calibrazioni della radio né tabelle della potenza; ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `ps2kbd`, `ps2mouse` | tastiera e mouse PS/2 | provati |
@@ -892,7 +932,7 @@ della scheda non funzionano.
 | `vmsvga` | VMware SVGA II: VMware, VirtualBox VMSVGA | provato in QEMU |
 | `virtiogpu` | virtio GPU (2D), fino a 16 monitor | provato |
 | `cirrus` | Cirrus Logic GD5446 (QEMU `-vga cirrus`), 640x480 e 800x600 | provato in QEMU |
-| `intelgpu` | grafica integrata Intel, da Skylake (Gen9) a Raptor Lake (Xe-LP); per le altre Intel (Arc, Haswell e precedenti) solo schermo col nome giusto; Meteor, Arrow e Lunar Lake riconosciute | tiene lo schermo del firmware col nome vero della scheda, legge il chip (GTT globale, memoria rubata, unità dai fusibili, frequenze, cosa mostra il display) fa eseguire comandi al motore di rendering (ring, contesto logico, execlists) e lo offre ai programmi come `/dev/dri/renderD129` (interfaccia i915, per iris e anv di Mesa): uno spazio di indirizzi con tabelle a 4 livelli e un contesto per ogni VM, i batch dal thread del driver, reset del motore se un batch si blocca. Con più monitor accesi dal firmware mostra un solo schermo su tutti (affiancati o duplicati) spostando solo i piani. Ogni passo scrive `intelgpu stage N` nel registro. Non provato su hardware |
+| `intelgpu` | grafica integrata Intel, da Broadwell (Gen8) a Raptor Lake (Xe-LP), Atom compresi (Apollo, Gemini, Jasper, Elkhart Lake); per le altre Intel (Arc, Haswell e precedenti) solo schermo col nome giusto; Meteor, Arrow e Lunar Lake riconosciute | tiene lo schermo del firmware col nome vero della scheda, legge il chip (GTT globale, memoria rubata, unità dai fusibili, frequenze, cosa mostra il display) fa eseguire comandi al motore di rendering (ring, contesto logico, execlists) e lo offre ai programmi come `/dev/dri/renderD129` (interfaccia i915, per iris e anv di Mesa, hasvk su Broadwell): uno spazio di indirizzi con tabelle a 4 livelli e un contesto per ogni VM, i batch dal thread del driver, reset del motore se un batch si blocca. Imposta le tabelle di cache (MOCS), le correzioni per gli errori noti dei chip e i registri che i programmi possono scrivere, come Linux. Da Skylake a Raptor Lake accende i monitor HDMI, DVI e DisplayPort, cambia risoluzione e li affianca o duplica (niente Type-C, MST, audio dei monitor). Ogni passo scrive `intelgpu stage N` nel registro. Lo schermo è provato su un nostro modello, il motore su GPU finte: niente provato su hardware |
 | `amdgpu` | AMD Radeon RX 6000 (RDNA2: Navi 21, 22, 23, 24; RX 6400–6950 XT); per le altre AMD (Vega, RX 5000, 7000, 9000, Ryzen integrate) solo generazione e schermo | tiene lo schermo del firmware col nome vero della scheda, legge la memoria video e la tabella di discovery (versione e indirizzi di ogni blocco), avvia il processore di sicurezza (PSP) se dorme, apre il suo ring e gli passa la regione protetta (TMR) e i firmware di SMU, SDMA, CP e RLC (che poi avvia il motore grafico), fa eseguire comandi al motore SDMA 0 da un ring in memoria video, poi avvia il motore grafico (RLC, CP, ring GFX 0, tabelle delle pagine a 4 livelli, uno spazio di indirizzi per programma) e lo offre a radv e radeonsi di Mesa come `/dev/dri/renderD130` (`linux/amdgpu.rs` nel kernel). Se un lavoro non finisce in 10 secondi la GPU non si usa più fino al riavvio: non c'è il reset. Mancano cambio di risoluzione, code compute e SDMA per i programmi, video, gestione dei consumi. Dalla fase 9 in poi il codice del driver non è mai stato eseguito, nemmeno in emulazione (QEMU non ha una Radeon). Ogni passo scrive `amdgpu stage N` nel registro. Mai provato su hardware |
 | `nvgpu` | NVIDIA, da Kepler (GTX 600) a Blackwell (RTX 50) | tiene lo schermo del firmware col nome vero della scheda e legge il chip (famiglia e nome in codice dai registri PMC_BOOT), controlla che sia sveglio (motori fuori dal reset, orologio PTIMER che avanza). Per far eseguire comandi servirà il firmware GSP (Turing e successive). Prende ogni scheda video NVIDIA con la regola `pci-vendor 10de 03`. Non provato su hardware |
 | `fbgeneric` | qualunque altra scheda (Intel, AMD, NVIDIA, Hyper-V, ATI di QEMU…): usa il framebuffer del firmware (GOP o VESA) | provato in QEMU (`ati-vga`) |
@@ -910,22 +950,22 @@ Il Wi-Fi c'è sopra il driver: la stazione del kernel (`justwifi`: reti
 aperte, WPA2-PSK, WPA3-SAE con PMF, CCMP) è provata con `make test-wifi`,
 dove una scheda virtio porta i frame 802.11 fino a un simulatore di access
 point (`scripts/wifi/apsim.py`). I driver per le schede vere, `iwlwifi`
-(Intel), `rtw88` e `rtw8852be` (Realtek), `mt7921e` (MediaTek), `ath10k` e `ath11k` (Qualcomm), sono scritti ma non ancora provati su
+(Intel), `rtw88` e `rtw8852be` (Realtek), `mt7921e` (MediaTek), `ath10k` e `ath11k` (Qualcomm), `brcmfmac` (Broadcom), sono scritti ma non ancora provati su
 hardware.
 
 Per una prova ripetibile su una scheda fisica, vedere [Prova del Wi-Fi su
 hardware reale](wifi-hardware-test.md).
 
 Mancano ancora i driver per: l'accelerazione e il cambio di risoluzione
-delle schede video vere (le NVIDIA hanno lo schermo col nome vero tramite
-`nvgpu`, le AMD più vecchie delle RX 6000 tramite `fbgeneric`; le Intel integrate hanno `intelgpu`, che passa i
+di molte schede video vere (le NVIDIA hanno lo schermo col nome vero tramite
+`nvgpu`, le AMD più vecchie delle RX 6000 tramite `fbgeneric`; le Intel integrate hanno `intelgpu`, che accende i monitor e passa i
 batch di Mesa al motore di rendering ma non è ancora provato su hardware; le
 AMD RX 6000 hanno `amdgpu`, che fa lo stesso per radv e radeonsi, anche lui
 mai provato su una scheda vera).
 
 ### Provare un driver sul computer vero
 
-I driver scritti senza la scheda (`iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e`, `ath10k`, `ath11k`, `intelgpu`, `amdgpu`, `nvgpu`, `rtsx`)
+I driver scritti senza la scheda (`iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e`, `ath10k`, `ath11k`, `brcmfmac`, `intelgpu`, `amdgpu`, `nvgpu`, `rtsx`)
 scrivono ogni passo nel registro di sistema. Per mandarlo a chi sviluppa:
 si avvia justOS dalla chiavetta, si inserisce una seconda chiavetta (FAT32) e
 nel Terminale si scrive `log save`: il registro finisce in

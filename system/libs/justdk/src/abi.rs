@@ -312,6 +312,31 @@ pub type WifiChannel = unsafe extern "C" fn(ctx: *mut c_void, channel: u32) -> S
 /// cards that filter by BSSID or keep power save state need to know.
 pub type WifiSetLink = unsafe extern "C" fn(ctx: *mut c_void, link: *const WifiLink) -> Status;
 
+/// Gives a card that encrypts by itself ([`WIFI_FULLMAC`]) a key.
+pub type WifiSetKey = unsafe extern "C" fn(ctx: *mut c_void, key: *const WifiKey) -> Status;
+
+/// [`WifiDesc::flags`]: the card's firmware associates and encrypts by
+/// itself. The kernel sends data frames in clear and takes them in clear,
+/// hands the keys to [`WifiDesc::set_key`] and leaves the beacons to the
+/// card (the driver passes a deauthentication when the network is lost).
+pub const WIFI_FULLMAC: u32 = 1;
+
+/// A key for [`WifiSetKey`].
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct WifiKey {
+    /// 1: for frames to and from the access point; 0: the group's.
+    pub pairwise: u8,
+    pub index: u8,
+    /// 1: TKIP (32 bytes), 0: CCMP (16 bytes).
+    pub tkip: u8,
+    pub len: u8,
+    pub key: [u8; 32],
+    pub _pad: [u8; 4],
+    /// The packet number of the last frame sent with it.
+    pub rsc: u64,
+}
+
 /// The network a Wi-Fi station joined.
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -336,10 +361,13 @@ pub struct WifiDesc {
     /// The channels the card may use; null for every channel justOS knows.
     pub channels: *const u8,
     pub channel_count: u32,
-    pub _pad2: u32,
+    /// [`WIFI_FULLMAC`], or 0.
+    pub flags: u32,
     pub send: WifiSend,
     pub set_channel: WifiChannel,
     pub set_link: WifiSetLink,
+    /// Read only with [`WIFI_FULLMAC`].
+    pub set_key: Option<WifiSetKey>,
 }
 
 // ----------------------------------------------------------------------------
@@ -675,6 +703,12 @@ pub struct KernelApi {
     /// [`AmdgpuDesc`]); programs reach it through the Linux amdgpu interface
     /// (/dev/dri/renderD130), the one Mesa's radeonsi and radv drivers speak.
     pub amdgpu_register: unsafe extern "C" fn(device: u32, desc: *const AmdgpuDesc) -> Status,
+    // Network links
+    /// The link of network interface `iface` (the number `net_register`
+    /// returned) came up or went down. Until a driver says otherwise it is
+    /// up. The kernel asks for an address when it comes back. Safe from any
+    /// thread and in interrupt handlers.
+    pub net_link: unsafe extern "C" fn(iface: u32, up: bool),
 }
 
 // ----------------------------------------------------------------------------
