@@ -190,6 +190,17 @@ fn skipped(start: i32, end: i32) -> (i32, i32) {
     if start < end { (start, end) } else { (i32::MAX, i32::MAX) }
 }
 
+/// The columns of `area` from `x0` to `x1` (an empty range at its right end
+/// if there are none), for a loop over the columns before and after them.
+fn between(area: &Rect, x0: i32, x1: i32) -> (i32, i32) {
+    let (a, b) = (x0.max(area.x), x1.min(area.right()));
+    if a < b {
+        (a, b)
+    } else {
+        (area.right(), area.right())
+    }
+}
+
 /// How much of pixel (`px`, `py`) a rectangle with a radius of its own at
 /// each corner (top left, top right, bottom right, bottom left, in pixels)
 /// covers, in sixteenths.
@@ -425,6 +436,47 @@ impl Canvas {
         self.px[i] = if self.layer { over(self.px[i], c, a) } else { blend(self.px[i], c, a) };
     }
 
+    /// [`put`](Self::put) for the pixels `x0..x1` of row `y`, which are on
+    /// the canvas: most of what a panel is, without a look at each corner.
+    #[inline]
+    fn span(&mut self, y: i32, x0: i32, x1: i32, c: u32, a: u32) {
+        if x1 <= x0 || a == 0 {
+            return;
+        }
+        let row = (y * self.pw) as usize;
+        let line = &mut self.px[row + x0 as usize..row + x1 as usize];
+        if a >= 255 {
+            line.fill(c | 0xFF00_0000);
+        } else if self.layer {
+            line.iter_mut().for_each(|p| *p = over(*p, c, a));
+        } else {
+            line.iter_mut().for_each(|p| *p = blend(*p, c, a));
+        }
+    }
+
+    /// Glass on the pixels `x.0..x.1` of row `y`: `src` from (`at`), tinted,
+    /// at `opacity`.
+    fn glass_span(&mut self, src: &Canvas, y: i32, x: (i32, i32), at: (i32, i32), tint: u32, opacity: u32) {
+        if x.1 <= x.0 {
+            return;
+        }
+        let (row, from) = ((y * self.pw + x.0) as usize, (at.1 * src.pw + at.0) as usize);
+        let n = (x.1 - x.0) as usize;
+        let ta = tint >> 24;
+        let layer = self.layer;
+        for (p, &px) in self.px[row..row + n].iter_mut().zip(&src.px[from..from + n]) {
+            let s = blend(px, tint, ta);
+            let a = (px >> 24) * opacity / 255;
+            *p = if a >= 255 {
+                s | 0xFF00_0000
+            } else if layer {
+                over(*p, s, a)
+            } else {
+                blend(*p, s, a)
+            };
+        }
+    }
+
     /// Fills a rectangle (blended by the colour's alpha).
     pub fn fill(&mut self, r: Rect, c: u32) {
         let a = c >> 24;
@@ -467,13 +519,19 @@ impl Canvas {
             let c = if top == bottom { top } else { mix(top, bottom, t) };
             let a = c >> 24;
             let corner_row = y < r.y + rad || y >= r.bottom() - rad;
-            for x in area.x..area.right() {
-                let cov = if corner_row { round_cover(&r, rad, x, y) } else { 16 };
-                if cov == 0 {
-                    continue;
-                }
-                self.put(x, y, c, a * cov / 16);
+            if !corner_row {
+                self.span(y, area.x, area.right(), c, a);
+                continue;
             }
+            // The columns between the two corners are covered whole.
+            let (left, right) = between(&area, r.x + rad, r.right() - rad);
+            for x in (area.x..left).chain(right..area.right()) {
+                let cov = round_cover(&r, rad, x, y);
+                if cov > 0 {
+                    self.put(x, y, c, a * cov / 16);
+                }
+            }
+            self.span(y, left, right, c, a);
         }
     }
 
@@ -482,33 +540,27 @@ impl Canvas {
     /// translucent colour is even all over.
     pub fn fill_round_corners(&mut self, r: Rect, rads: [i32; 4], c: u32) {
         let r = self.up(r);
-        let lim = |v: i32| (v * self.scale).min(r.w / 2).min(r.h / 2).max(0);
-        let [tl, tr, br, bl] = rads.map(lim);
+        let rads = rads.map(|v| (v * self.scale).min(r.w / 2).min(r.h / 2).max(0));
+        let [tl, tr, br, bl] = rads;
         let area = r.intersect(&self.clip);
         let a = c >> 24;
         if area.is_empty() || a == 0 {
             return;
         }
         for y in area.y..area.bottom() {
-            for x in area.x..area.right() {
-                let top = y < r.y + tl.max(tr);
-                let bottom = y >= r.bottom() - bl.max(br);
-                let cov = if !top && !bottom {
-                    16
-                } else {
-                    let left = x < r.x + r.w / 2;
-                    let rad = match (y < r.y + r.h / 2, left) {
-                        (true, true) => tl,
-                        (true, false) => tr,
-                        (false, false) => br,
-                        (false, true) => bl,
-                    };
-                    round_cover(&r, rad, x, y)
-                };
+            let (l, t) = match (y < r.y + tl.max(tr), y >= r.bottom() - bl.max(br)) {
+                (false, false) => (0, 0),
+                (true, _) => (tl, tr),
+                (_, true) => (bl, br),
+            };
+            let (left, right) = between(&area, r.x + l, r.right() - t);
+            for x in (area.x..left).chain(right..area.right()) {
+                let cov = corners_cover(&r, rads, x, y);
                 if cov > 0 {
                     self.put(x, y, c, a * cov / 16);
                 }
             }
+            self.span(y, left, right, c, a);
         }
     }
 
@@ -593,24 +645,7 @@ impl Canvas {
 
     /// The outline of a rounded rectangle, `width` units wide.
     pub fn stroke_round(&mut self, r: Rect, rad: i32, width: i32, c: u32) {
-        let s = self.scale;
-        let r = self.up(r);
-        let width = width * s;
-        let inner = r.grow(-width);
-        let rad = (rad * s).min(r.w / 2).min(r.h / 2);
-        let irad = (rad - width).max(0);
-        let area = r.intersect(&self.clip);
-        let a = c >> 24;
-        for y in area.y..area.bottom() {
-            for x in area.x..area.right() {
-                let outer = round_cover(&r, rad, x, y);
-                let inn = if inner.contains(x, y) { round_cover(&inner, irad, x, y) } else { 0 };
-                let cov = outer.saturating_sub(inn);
-                if cov > 0 {
-                    self.put(x, y, c, a * cov / 16);
-                }
-            }
-        }
+        self.stroke_round_corners(r, [rad; 4], width, c);
     }
 
     /// The outline of a rectangle with its own radius at each corner (top
@@ -870,7 +905,15 @@ impl Canvas {
             }
             let corner_row = y < r.y + big || y >= r.bottom() - big;
             let shift = sx * src.scale - r.x;
-            for x in area.x..area.right() {
+            // The columns covered whole, when the two canvases go together
+            // pixel by pixel.
+            let mut whole = (area.right(), area.right());
+            if same {
+                let side = if corner_row { big } else { 0 };
+                whole = between(&area, (r.x + side).max(-shift), (r.right() - side).min(src.pw - shift));
+                self.glass_span(src, y, whole, (whole.0 + shift, syy), tint, 255);
+            }
+            for x in (area.x..whole.0).chain(whole.1..area.right()) {
                 let sxx = if same { x + shift } else { self.source(src, sx, r.x, x) };
                 if sxx < 0 || sxx >= src.pw {
                     continue;
@@ -929,14 +972,24 @@ impl Canvas {
         let rad = (rad * self.scale).min(r.w / 2).min(r.h / 2);
         let area = r.intersect(&self.clip);
         let ta = tint >> 24;
+        let same = src.scale == self.scale;
+        let shift = sx * src.scale - r.x;
         for y in area.y..area.bottom() {
             let syy = self.source(src, sy, r.y, y);
             if syy < 0 || syy >= src.ph {
                 continue;
             }
             let corner_row = y < r.y + rad || y >= r.bottom() - rad;
-            for x in area.x..area.right() {
-                let sxx = self.source(src, sx, r.x, x);
+            // The columns covered whole, when the two canvases go together
+            // pixel by pixel.
+            let mut whole = (area.right(), area.right());
+            if same {
+                let (x0, x1) = if corner_row { (r.x + rad, r.right() - rad) } else { (r.x, r.right()) };
+                whole = between(&area, x0.max(-shift), x1.min(src.pw - shift));
+                self.glass_span(src, y, whole, (whole.0 + shift, syy), tint, opacity);
+            }
+            for x in (area.x..whole.0).chain(whole.1..area.right()) {
+                let sxx = if same { x + shift } else { self.source(src, sx, r.x, x) };
                 if sxx < 0 || sxx >= src.pw {
                     continue;
                 }

@@ -270,3 +270,164 @@ fn blend_gives_the_same_colour() {
         assert_eq!(blend(dst, src, a), blend_before(dst, src, a));
     }
 }
+
+/// [`Canvas::fill_round_grad`] as it was, every pixel on its own.
+fn fill_grad_before(c: &mut Canvas, r: Rect, rad: i32, top: u32, bottom: u32) {
+    let r = c.up(r);
+    let rad = (rad * c.scale).min(r.w / 2).min(r.h / 2);
+    let area = r.intersect(&c.clip);
+    if area.is_empty() {
+        return;
+    }
+    for y in area.y..area.bottom() {
+        let t = if r.h > 1 { ((y - r.y) * 255 / (r.h - 1)) as u32 } else { 0 };
+        let col = if top == bottom { top } else { mix(top, bottom, t) };
+        let a = col >> 24;
+        let corner_row = y < r.y + rad || y >= r.bottom() - rad;
+        for x in area.x..area.right() {
+            let cov = if corner_row { round_cover(&r, rad, x, y) } else { 16 };
+            if cov == 0 {
+                continue;
+            }
+            c.put(x, y, col, a * cov / 16);
+        }
+    }
+}
+
+/// [`Canvas::fill_round_corners`] as it was.
+fn fill_corners_before(c: &mut Canvas, r: Rect, rads: [i32; 4], col: u32) {
+    let r = c.up(r);
+    let lim = |v: i32| (v * c.scale).min(r.w / 2).min(r.h / 2).max(0);
+    let [tl, tr, br, bl] = rads.map(lim);
+    let area = r.intersect(&c.clip);
+    let a = col >> 24;
+    if area.is_empty() || a == 0 {
+        return;
+    }
+    for y in area.y..area.bottom() {
+        for x in area.x..area.right() {
+            let top = y < r.y + tl.max(tr);
+            let bottom = y >= r.bottom() - bl.max(br);
+            let cov = if !top && !bottom {
+                16
+            } else {
+                let left = x < r.x + r.w / 2;
+                let rad = match (y < r.y + r.h / 2, left) {
+                    (true, true) => tl,
+                    (true, false) => tr,
+                    (false, false) => br,
+                    (false, true) => bl,
+                };
+                round_cover(&r, rad, x, y)
+            };
+            if cov > 0 {
+                c.put(x, y, col, a * cov / 16);
+            }
+        }
+    }
+}
+
+/// [`Canvas::stroke_round`] as it was.
+fn stroke_round_before(c: &mut Canvas, r: Rect, rad: i32, width: i32, col: u32) {
+    let s = c.scale;
+    let r = c.up(r);
+    let width = width * s;
+    let inner = r.grow(-width);
+    let rad = (rad * s).min(r.w / 2).min(r.h / 2);
+    let irad = (rad - width).max(0);
+    let area = r.intersect(&c.clip);
+    let a = col >> 24;
+    for y in area.y..area.bottom() {
+        for x in area.x..area.right() {
+            let outer = round_cover(&r, rad, x, y);
+            let inn = if inner.contains(x, y) { round_cover(&inner, irad, x, y) } else { 0 };
+            let cov = outer.saturating_sub(inn);
+            if cov > 0 {
+                c.put(x, y, col, a * cov / 16);
+            }
+        }
+    }
+}
+
+/// [`Canvas::blit_round_faded`] (and `blit_round_from`) as it was.
+#[allow(clippy::too_many_arguments)]
+fn blit_faded_before(c: &mut Canvas, src: &Canvas, sx: i32, sy: i32, r: Rect, rad: i32, tint: u32, opacity: u32) {
+    let opacity = opacity.min(255);
+    if opacity == 0 {
+        return;
+    }
+    let r = c.up(r);
+    let rad = (rad * c.scale).min(r.w / 2).min(r.h / 2);
+    let area = r.intersect(&c.clip);
+    let ta = tint >> 24;
+    for y in area.y..area.bottom() {
+        let syy = c.source(src, sy, r.y, y);
+        if syy < 0 || syy >= src.ph {
+            continue;
+        }
+        let corner_row = y < r.y + rad || y >= r.bottom() - rad;
+        for x in area.x..area.right() {
+            let sxx = c.source(src, sx, r.x, x);
+            if sxx < 0 || sxx >= src.pw {
+                continue;
+            }
+            let cov = if corner_row { round_cover(&r, rad, x, y) } else { 16 };
+            if cov == 0 {
+                continue;
+            }
+            let px = src.pixel(sxx, syy);
+            let s = blend(px, tint, ta);
+            c.put(x, y, s, (px >> 24) * cov * opacity / (16 * 255));
+        }
+    }
+}
+
+#[test]
+fn fills_draw_the_same_pixels() {
+    let mut seq = Seq(5);
+    for round in 0..1500 {
+        let r = random_rect(&mut seq);
+        let rads = [seq.next(30), seq.next(30), seq.next(30), seq.next(30)];
+        let mut colour = || ((seq.next(6) as u32 * 51) << 24) | seq.next(0xFF_FFFF) as u32;
+        let (top, other) = (colour(), colour());
+        let bottom = if round % 2 == 0 { top } else { other };
+        for (mut a, mut b) in pairs(&mut seq) {
+            fill_grad_before(&mut a, r, rads[0], top, bottom);
+            b.fill_round_grad(r, rads[0], top, bottom);
+            assert!(a.px == b.px, "round {round}: {r:?} rad {} {top:08x} {bottom:08x}", rads[0]);
+            fill_corners_before(&mut a, r, rads, other);
+            b.fill_round_corners(r, rads, other);
+            assert!(a.px == b.px, "round {round}: {r:?} rads {rads:?} {other:08x}");
+            stroke_round_before(&mut a, r, rads[1], 1 + round % 4, top);
+            b.stroke_round(r, rads[1], 1 + round % 4, top);
+            assert!(a.px == b.px, "round {round}: outline {r:?} rad {}", rads[1]);
+        }
+    }
+}
+
+#[test]
+fn faded_glass_draws_the_same_pixels() {
+    let mut seq = Seq(6);
+    let sources: Vec<Canvas> = [1, 2]
+        .into_iter()
+        .map(|scale| {
+            let mut s = Canvas::new_layer_at(80, 60, scale);
+            for (i, p) in s.px.iter_mut().enumerate() {
+                *p = (i as u32).wrapping_mul(2654435761) | if i % 3 == 0 { 0xFF00_0000 } else { 0 };
+            }
+            s
+        })
+        .collect();
+    for round in 0..1500 {
+        let (r, rad) = (random_rect(&mut seq), seq.next(30));
+        let (sx, sy) = (seq.next(60) - 20, seq.next(60) - 20);
+        let tint = ((seq.next(256) as u32) << 24) | seq.next(0xFF_FFFF) as u32;
+        let opacity = [255, 255, seq.next(256) as u32][seq.next(3) as usize];
+        let src = &sources[seq.next(2) as usize];
+        for (mut a, mut b) in pairs(&mut seq) {
+            blit_faded_before(&mut a, src, sx, sy, r, rad, tint, opacity);
+            b.blit_round_faded_from(src, sx, sy, r, rad, tint, opacity);
+            assert!(a.px == b.px, "round {round}: {r:?} from {sx},{sy} rad {rad} opacity {opacity}");
+        }
+    }
+}
