@@ -43,7 +43,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Stat
 
 justdrv::driver! {
     name: "amdgpu",
-    version: "0.2.0",
+    version: "0.3.0",
     probe: probe,
 }
 
@@ -185,9 +185,13 @@ fn probe_other(dev: &DeviceInfo) -> Status {
             let r = Regs { mmio, size: regs.size as usize, ips: Vec::new() };
             let mem_mb = r.rd(reg::RCC_CONFIG_MEMSIZE);
             if mem_mb != 0 && mem_mb != u32::MAX && (mem_mb as u64) << 20 > amd_gpu::DISCOVERY_OFFSET {
-                let mut bin = alloc::vec![0u8; amd_gpu::DISCOVERY_SIZE];
-                r.vram_read(((mem_mb as u64) << 20) - amd_gpu::DISCOVERY_OFFSET, &mut bin);
-                if let Ok(ips) = amd_gpu::parse_discovery(&bin) {
+                let mut ips = amd_gpu::raven(dev.device, r.rd(amd_gpu::RAVEN_STRAP));
+                if ips.is_none() {
+                    let mut bin = alloc::vec![0u8; amd_gpu::DISCOVERY_SIZE];
+                    r.vram_read(((mem_mb as u64) << 20) - amd_gpu::DISCOVERY_OFFSET, &mut bin);
+                    ips = amd_gpu::parse_discovery(&bin).ok();
+                }
+                if let Some(ips) = ips {
                     family = amd_gpu::find_ip(&ips, hwid::GC).map(|i| i.version);
                     found = Some((ips, (mem_mb as u64) << 20));
                 }
@@ -210,7 +214,7 @@ fn probe_other(dev: &DeviceInfo) -> Status {
             if shown { "kept" } else { "not on this card" }
         ),
         None => justdrv::info!(
-            "amdgpu stage 1: {:04x}:{:04x}, no discovery table (older than Vega, or integrated): screen {}",
+            "amdgpu stage 1: {:04x}:{:04x}, no discovery table (older than RDNA): screen {}",
             dev.vendor,
             dev.device,
             if shown { "kept" } else { "not on this card" }

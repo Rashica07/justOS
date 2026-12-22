@@ -6,7 +6,7 @@
 # (older GCN, Vega, RDNA1, RDNA3, RDNA4, Ryzen integrated) gets its screen
 # under the right name through the pci-vendor rule.
 name        = amdgpu
-version     = 0.2.0
+version     = 0.3.0
 class       = display
 description = AMD Radeon graphics (RX 6000)
 author      = justOS

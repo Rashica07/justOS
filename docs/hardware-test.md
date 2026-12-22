@@ -149,8 +149,8 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] un computer senza immagine del firmware (monitor acceso dopo
          l'avvio) mostra il desktop
    - [ ] lo schermo del portatile non cambia mai luminosità, colori o misura
-5. Monitor su AMD: RX 5000, RX 6000, Ryzen 4000/5000 con grafica integrata
-   (Renoir, Cezanne) e Van Gogh. Mai provato su un computer vero: il codice
+5. Monitor su AMD: RX 5000, RX 6000, Ryzen 2000/3000 (Raven, Picasso) e
+   4000/5000 (Renoir, Cezanne) con grafica integrata, e Van Gogh. Mai provato su un computer vero: il codice
    ha visto solo una scheda finta. Le stesse prove del punto 4, e in più:
    - [ ] il registro dice `amdgpu display: DCN (...), video BIOS of ... KiB
          from ...`; se dice altro, copia la riga

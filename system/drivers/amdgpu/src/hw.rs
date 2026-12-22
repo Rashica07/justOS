@@ -341,6 +341,25 @@ pub fn find_ip(ips: &[Ip], hw_id: u16) -> Option<&Ip> {
     ips.iter().find(|i| i.hw_id == hw_id && i.instance == 0)
 }
 
+/// What Raven and Picasso (Ryzen 2000 and 3000 with graphics) hold: they carry
+/// no discovery table, and their registers are where `vega10_ip_offset.h` says.
+/// `strap` is register `RAVEN_STRAP`, which tells the small Raven2.
+pub fn raven(device: u16, strap: u32) -> Option<Vec<Ip>> {
+    if !matches!(device, 0x15dd | 0x15d8) {
+        return None;
+    }
+    let small = strap >> 24 & 0xf >= 8;
+    let ip = |hw_id, version, bases: &[u32]| Ip { hw_id, instance: 0, version, bases: bases.to_vec() };
+    Some(alloc::vec![
+        ip(hwid::GC, if small { (9, 2, 2) } else { (9, 1, 0) }, &[0x2000, 0xa000]),
+        ip(hwid::MMHUB, (9, 1, 0), &[0x1_a000]),
+        ip(hwid::DMU, (1, 0, small as u8), &[0x12, 0xc0, 0x34c0]),
+    ])
+}
+
+/// RCC_DEV0_EPF0_STRAP0, with the chip's revision.
+pub const RAVEN_STRAP: u32 = 0xd2f;
+
 // ----------------------------------------------------------------------------
 // The display engine and the video BIOS
 
@@ -349,6 +368,8 @@ pub fn find_ip(ips: &[Ip], hw_id: u16) -> Option<&Ip> {
 /// which this driver does not speak to.
 pub fn display_engine(version: (u8, u8, u8)) -> Option<(&'static dcn_regs::Version, usize)> {
     Some(match version {
+        (1, 0, 0) => (&dcn_regs::DCN_1_0, 4),
+        (1, 0, 1) => (&dcn_regs::DCN_1_0, 3),
         (2, 0, 0) => (&dcn_regs::DCN_2_0_0, 6),
         (2, 0, 2) => (&dcn_regs::DCN_2_0_0, 5),
         (2, 1, 0) => (&dcn_regs::DCN_2_1_0, 4),
@@ -671,6 +692,15 @@ mod tests {
 
     fn put32(b: &mut [u8], off: usize, v: u32) {
         b[off..off + 4].copy_from_slice(&v.to_le_bytes());
+    }
+
+    #[test]
+    fn raven_without_a_table() {
+        let of = |device, strap| raven(device, strap).map(|l| (find_ip(&l, hwid::DMU).unwrap().version, find_ip(&l, hwid::GC).unwrap().version));
+        assert_eq!(of(0x15dd, 0), Some(((1, 0, 0), (9, 1, 0))));
+        assert_eq!(of(0x15d8, 0x0800_0000), Some(((1, 0, 1), (9, 2, 2))));
+        assert_eq!(of(0x1636, 0), None);
+        assert_eq!(display_engine((1, 0, 1)).map(|e| e.1), Some(3));
     }
 
     #[test]

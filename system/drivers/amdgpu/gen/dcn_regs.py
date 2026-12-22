@@ -9,7 +9,7 @@ MIT licensed). What a version does not have is listed on standard error.
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSIONS = ["2_0_0", "2_1_0", "3_0_0", "3_0_1", "3_0_2", "3_0_3"]
+VERSIONS = ["1_0", "2_0_0", "2_1_0", "3_0_0", "3_0_1", "3_0_2", "3_0_3"]
 SOURCES = ["dcn.rs", "dcn_out.rs"]
 
 

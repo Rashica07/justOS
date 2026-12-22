@@ -677,6 +677,12 @@ impl<C: Card> Dcn<C> {
     }
 
     pub(crate) fn pixel_clock(&mut self, o: usize, p: usize, t: &Timing, dp: bool) -> Result<(), String> {
+        if dp && self.first() {
+            // Here the DTO is the video BIOS's too: "PLL" 11, mode 0.
+            let mut a = [t.clock_khz * 10, 11 | (self.outs[o].encoder as u32) << 8, p as u32, 0];
+            self.atom.run(&mut self.c, SET_PIXEL_CLOCK, &mut a).map_err(|e| format!("the video BIOS's clock table: {e:?}"))?;
+            return Ok(());
+        }
         if dp {
             put!(self, DP_DTO0_PHASE[p], DP_DTO0_PHASE: t.clock_khz * 1000);
             put!(self, DP_DTO0_MODULO[p], DP_DTO0_MODULO: self.dp_ref_khz * 1000);
@@ -764,7 +770,7 @@ impl<C: Card> Dcn<C> {
             wr!(self, DIG0_AFMT_GENERIC_7[f], 0);
             set!(self, DIG0_AFMT_VBI_PACKET_CONTROL1[f], AFMT_GENERIC0_IMMEDIATE_UPDATE: 1);
         }
-        set!(self, DIG0_HDMI_GENERIC_PACKET_CONTROL0[f], HDMI_GENERIC0_CONT: 1, HDMI_GENERIC0_SEND: 1);
+        set!(self, DIG0_HDMI_GENERIC_PACKET_CONTROL0[f], HDMI_GENERIC0_CONT: 1, HDMI_GENERIC0_SEND: 1, HDMI_GENERIC0_LINE: 2);
         set!(self, DIG0_HDMI_GENERIC_PACKET_CONTROL1[f], HDMI_GENERIC0_LINE: 2);
         set!(self, DIG0_HDMI_DB_CONTROL[f], HDMI_DB_DISABLE: 1);
     }

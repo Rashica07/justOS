@@ -124,6 +124,8 @@ pub struct Dcn<C: Card> {
     pub(crate) pipes: Vec<usize>,
     pub(crate) outs: Vec<Output>,
     pub(crate) lit: Vec<Lit>,
+    /// DCN 1.0: the DPPs run at half of DISPCLK.
+    half: bool,
     /// The picture the firmware left, until the first layout of our own:
     /// which outputs it lights.
     firmware: Option<Vec<usize>>,
@@ -330,17 +332,18 @@ impl<C: Card> Dcn<C> {
             base,
             atom,
             memory,
-            ref_khz: 100_000,
+            ref_khz: if v.name == "1.0" { 48_000 } else { 100_000 },
             hub_khz: 50_000,
             disp_khz: 0,
             dp_ref_khz: match v.name {
                 "2.0.0" => 700_000,
-                "2.1.0" | "3.0.1" => 600_000,
+                "1.0" | "2.1.0" | "3.0.1" => 600_000,
                 _ => 730_000,
             },
             pipes: Vec::new(),
             outs: Vec::new(),
             lit: Vec::new(),
+            half: false,
             firmware: None,
             notes: Vec::new(),
         };
@@ -359,7 +362,7 @@ impl<C: Card> Dcn<C> {
     fn clocks(&mut self) -> Result<(), String> {
         let mut vco = match self.v.name {
             "2.0.0" => 3_850_000,
-            "2.1.0" | "3.0.1" => 3_600_000,
+            "1.0" | "2.1.0" | "3.0.1" => 3_600_000,
             _ => 3_650_000,
         };
         if let Some((at, 4, minor)) = self.atom.table(27) {
@@ -372,10 +375,23 @@ impl<C: Card> Dcn<C> {
                 self.dp_ref_khz = big(self.atom.u32(at + 52)).unwrap_or(self.dp_ref_khz);
             }
         }
-        let half = get!(self, DCHUBBUB_GLOBAL_TIMER_CNTL[0], DCHUBBUB_GLOBAL_TIMER_REFDIV) == 2;
-        self.hub_khz = if half { self.ref_khz / 2 } else { self.ref_khz };
+        let halved = !self.first() && get!(self, DCHUBBUB_GLOBAL_TIMER_CNTL[0], DCHUBBUB_GLOBAL_TIMER_REFDIV) == 2;
+        self.hub_khz = if halved { self.ref_khz / 2 } else { self.ref_khz };
         let disp = divider(get!(self, DENTIST_DISPCLK_CNTL[0], DENTIST_DISPCLK_WDIVIDER));
-        let dpp = divider(get!(self, DENTIST_DISPCLK_CNTL[0], DENTIST_DPPCLK_WDIVIDER));
+        let dpp = if self.first() {
+            // The DPPs get DISPCLK or half of it. At the lowest voltage they
+            // take 400 MHz; more only if the firmware runs one like that.
+            let full = 4 * vco / disp <= 400_000
+                || (0..4).any(|p| {
+                    get!(self, OTG0_OTG_CONTROL[p], OTG_MASTER_EN) == 1
+                        && get!(self, DPP_TOP0_DPP_CONTROL[p], DPP_CLOCK_ENABLE) == 1
+                        && get!(self, DPP_TOP0_DPP_CONTROL[p], DPPCLK_RATE_CONTROL) == 0
+                });
+            self.half = !full;
+            if full { disp } else { 2 * disp }
+        } else {
+            divider(get!(self, DENTIST_DISPCLK_CNTL[0], DENTIST_DPPCLK_WDIVIDER))
+        };
         self.disp_khz = 4 * vco / disp.max(dpp);
         self.note(format!(
             "DCN {}: reference {} kHz, hub {} kHz, DISPCLK {} kHz, DPPCLK {} kHz, DisplayPort reference {} kHz",
@@ -396,6 +412,11 @@ impl<C: Card> Dcn<C> {
     /// set them: raising them needs more voltage, which the SMU gives.
     pub fn max_pixel_khz(&self) -> u32 {
         self.disp_khz
+    }
+
+    /// DCN 1.0 (Raven, Picasso) lacks what the later ones share.
+    pub(crate) fn first(&self) -> bool {
+        self.v.name == "1.0"
     }
 
     pub(crate) fn us(&mut self, n: u32) {
@@ -431,6 +452,9 @@ impl<C: Card> Dcn<C> {
         set!(self, DCHUBBUB_ARB_DRAM_STATE_CNTL[0], DCHUBBUB_ARB_ALLOW_SELF_REFRESH_FORCE_VALUE: 0, DCHUBBUB_ARB_ALLOW_SELF_REFRESH_FORCE_ENABLE: 1);
         set!(self, HUBP0_HUBP_CLK_CNTL[p], HUBP_CLOCK_ENABLE: 1);
         set!(self, DPP_TOP0_DPP_CONTROL[p], DPP_CLOCK_ENABLE: 1);
+        if self.first() {
+            set!(self, DPP_TOP0_DPP_CONTROL[p], DPPCLK_RATE_CONTROL: self.half);
+        }
         // The DPP runs at its full clock, not at a part of it.
         nth!(self, DPPCLK_DTO_CTRL[0], DPPCLK0_DTO_ENABLE << 4 * p, 0);
     }
@@ -456,12 +480,23 @@ impl<C: Card> Dcn<C> {
         // Memory: the GPU's own addresses, no page tables.
         put!(self, HUBPREQ0_DCN_VM_SYSTEM_APERTURE_LOW_ADDR[p], MC_VM_SYSTEM_APERTURE_LOW_ADDR: self.memory.start >> 18);
         put!(self, HUBPREQ0_DCN_VM_SYSTEM_APERTURE_HIGH_ADDR[p], MC_VM_SYSTEM_APERTURE_HIGH_ADDR: self.memory.end >> 18);
+        put!(self, HUBPREQ0_DCN_VM_SYSTEM_APERTURE_DEFAULT_ADDR_MSB[p], MC_VM_SYSTEM_APERTURE_DEFAULT_SYSTEM: 1);
+        put!(self, HUBPREQ0_DCN_VM_SYSTEM_APERTURE_DEFAULT_ADDR_LSB[p], MC_VM_SYSTEM_APERTURE_DEFAULT_ADDR_LSB: 0);
+        put!(self, HUBPREQ0_DCN_VM_SYSTEM_APERTURE_LOW_ADDR_MSB[p], MC_VM_SYSTEM_APERTURE_LOW_ADDR_MSB: self.memory.start >> 44);
+        put!(self, HUBPREQ0_DCN_VM_SYSTEM_APERTURE_LOW_ADDR_LSB[p], MC_VM_SYSTEM_APERTURE_LOW_ADDR_LSB: self.memory.start >> 12);
+        put!(self, HUBPREQ0_DCN_VM_SYSTEM_APERTURE_HIGH_ADDR_MSB[p], MC_VM_SYSTEM_APERTURE_HIGH_ADDR_MSB: self.memory.end >> 44);
+        put!(self, HUBPREQ0_DCN_VM_SYSTEM_APERTURE_HIGH_ADDR_LSB[p], MC_VM_SYSTEM_APERTURE_HIGH_ADDR_LSB: self.memory.end >> 12);
         put!(self, HUBPREQ0_DCN_VM_MX_L1_TLB_CNTL[p], ENABLE_L1_TLB: 1, SYSTEM_ACCESS_MODE: 3);
 
         // Requests.
-        wr!(self, HUBP0_HUBPREQ_DEBUG_DB[p], 1 << 8);
-        wr!(self, HUBP0_HUBPREQ_DEBUG[p], 1 << 26);
         let early = c.startup.saturating_sub((c.ready_offset + c.update_width + c.update_offset) / t.h[3]) <= c.v_blank.1;
+        if self.first() {
+            let old = get!(self, HUBP0_HUBPREQ_DEBUG_DB[p], HUBPREQ_DEBUG) & !(1 << 12);
+            wr!(self, HUBP0_HUBPREQ_DEBUG_DB[p], old | 1 << 8 | (early as u32) << 12);
+        } else {
+            wr!(self, HUBP0_HUBPREQ_DEBUG_DB[p], 1 << 8);
+            wr!(self, HUBP0_HUBPREQ_DEBUG[p], 1 << 26);
+        }
         set!(self, HUBP0_DCHUBP_CNTL[p], HUBP_VREADY_AT_OR_AFTER_VSYNC: early, HUBP_VTG_SEL: p);
         put!(self, HUBPRET0_HUBPRET_CONTROL[p], DET_BUF_PLANE1_BASE_ADDRESS: 0, CROSSBAR_SRC_CB_B: 2, CROSSBAR_SRC_CR_R: 3);
         put!(self, HUBPREQ0_DCN_EXPANSION_MODE[p], DRQ_EXPANSION_MODE: 2, PRQ_EXPANSION_MODE: 1, MRQ_EXPANSION_MODE: 1, CRQ_EXPANSION_MODE: 1);
@@ -496,6 +531,8 @@ impl<C: Card> Dcn<C> {
         put!(self, HUBPREQ0_PER_LINE_DELIVERY[p], REFCYC_PER_LINE_DELIVERY_L: d.per_line);
         put!(self, HUBPREQ0_PER_LINE_DELIVERY_PRE[p], REFCYC_PER_LINE_DELIVERY_PRE_L: d.per_line);
         put!(self, HUBPREQ0_PREFETCH_SETTINGS[p], DST_Y_PREFETCH: d.prefetch, VRATIO_PREFETCH: 1 << 19);
+        // The name is the header's.
+        put!(self, HUBPREQ0_PREFETCH_SETTINS[p], DST_Y_PREFETCH: d.prefetch, VRATIO_PREFETCH: 1 << 19);
         put!(self, HUBPREQ0_VBLANK_PARAMETERS_0[p], DST_Y_PER_VM_VBLANK: 4, DST_Y_PER_ROW_VBLANK: 4);
         put!(self, HUBPREQ0_DST_Y_DELTA_DRQ_LIMIT[p], DST_Y_DELTA_DRQ_LIMIT: 0x7fff);
         put!(self, HUBPREQ0_DCN_TTU_QOS_WM[p], QoS_LEVEL_LOW_WM: 0, QoS_LEVEL_HIGH_WM: d.high_mark);
@@ -513,6 +550,7 @@ impl<C: Card> Dcn<C> {
         put!(self, HUBP0_DCSURF_SEC_VIEWPORT_DIMENSION[p], SEC_VIEWPORT_WIDTH: w, SEC_VIEWPORT_HEIGHT: h);
         set!(self, HUBPREQ0_DCSURF_SURFACE_CONTROL[p], PRIMARY_SURFACE_DCC_EN: 0, SECONDARY_SURFACE_DCC_EN: 0, PRIMARY_SURFACE_TMZ: 0);
         put!(self, CURSOR0_0_CURSOR_CONTROL[p], CURSOR_ENABLE: 0);
+        put!(self, CURSOR0_CURSOR_CONTROL[p], CURSOR_ENABLE: 0);
         set!(self, HUBPREQ0_DCSURF_FLIP_CONTROL[p], SURFACE_FLIP_TYPE: 0, SURFACE_UPDATE_LOCK: 0);
         put!(self, HUBPREQ0_VMID_SETTINGS_0[p], VMID: 0);
 
@@ -534,7 +572,10 @@ impl<C: Card> Dcn<C> {
         put!(self, CNVC_CFG0_PRE_CSC_MODE[p], PRE_CSC_MODE: 0);
         put!(self, CNVC_CFG0_PRE_DEGAM[p], PRE_DEGAM_MODE: 0);
         set!(self, CNVC_CUR0_CURSOR0_CONTROL[p], CUR0_ENABLE: 0);
-        set!(self, CM0_CM_CONTROL[p], CM_BYPASS: 0);
+        set!(self, CM0_CM_CONTROL[p], CM_BYPASS: 0, CM_BYPASS_EN: 0);
+        set!(self, CM0_CM_IGAM_CONTROL[p], CM_IGAM_LUT_MODE: 0);
+        set!(self, CM0_CM_RGAM_CONTROL[p], CM_RGAM_LUT_MODE: 0);
+        set!(self, CM0_CM_OCSC_CONTROL[p], CM_OCSC_MODE: 0);
         set!(self, CM0_CM_ICSC_CONTROL[p], CM_ICSC_MODE: 0);
         set!(self, CM0_CM_DGAM_CONTROL[p], CM_DGAM_LUT_MODE: 0);
         set!(self, CM0_CM_POST_CSC_CONTROL[p], CM_POST_CSC_MODE: 0);
@@ -627,6 +668,7 @@ impl<C: Card> Dcn<C> {
         put!(
             self,
             ODM0_OPTC_DATA_SOURCE_SELECT[p],
+            OPTC_SRC_SEL: p,
             OPTC_NUM_OF_INPUT_SEGMENT: 0,
             OPTC_SEG0_SRC_SEL: p,
             OPTC_SEG1_SRC_SEL: 0xf,
@@ -661,7 +703,21 @@ impl<C: Card> Dcn<C> {
         put!(self, DPG0_DPG_COLOUR_R_CR[p], DPG_COLOUR0_R_CR: 0, DPG_COLOUR1_R_CR: 0);
         put!(self, DPG0_DPG_COLOUR_G_Y[p], DPG_COLOUR0_G_Y: 0, DPG_COLOUR1_G_Y: 0);
         put!(self, DPG0_DPG_COLOUR_B_CB[p], DPG_COLOUR0_B_CB: 0, DPG_COLOUR1_B_CB: 0);
-        put!(self, DPG0_DPG_CONTROL[p], DPG_EN: 1, DPG_MODE: SOLID);
+        put!(self, OTG0_OTG_BLACK_COLOR[p], OTG_BLACK_COLOR_B_CB: 0, OTG_BLACK_COLOR_G_Y: 0, OTG_BLACK_COLOR_R_CR: 0);
+        self.black(p, true);
+    }
+
+    /// Black instead of the picture: from the output processor, or on DCN 1.0
+    /// from the timing generator.
+    fn black(&mut self, p: usize, on: bool) {
+        if self.first() {
+            set!(self, OTG0_OTG_BLANK_CONTROL[p], OTG_BLANK_DATA_EN: on, OTG_BLANK_DE_MODE: 0);
+            set!(self, OTG0_OTG_DOUBLE_BUFFER_CONTROL[p], OTG_BLANK_DATA_DOUBLE_BUFFER_EN: 0);
+        } else if on {
+            put!(self, DPG0_DPG_CONTROL[p], DPG_EN: 1, DPG_MODE: SOLID);
+        } else {
+            put!(self, DPG0_DPG_CONTROL[p], DPG_EN: 0);
+        }
     }
 
     fn start_timing(&mut self, p: usize) {
@@ -782,7 +838,7 @@ impl<C: Card> Dcn<C> {
             self.plane(l.pipe, &l.timing, fb, (h.1, h.2, h.3, h.4));
             self.lock(l.pipe, false);
             self.frames(l.pipe, 2);
-            put!(self, DPG0_DPG_CONTROL[l.pipe], DPG_EN: 0);
+            self.black(l.pipe, false);
             if get!(self, ODM0_OPTC_INPUT_GLOBAL_CONTROL[l.pipe], OPTC_UNDERFLOW_OCCURRED_STATUS) == 1 {
                 self.note(format!("pipe {} ran out of pixels while starting", l.pipe));
                 set!(self, ODM0_OPTC_INPUT_GLOBAL_CONTROL[l.pipe], OPTC_UNDERFLOW_CLEAR: 1);
@@ -830,7 +886,7 @@ impl<C: Card> Dcn<C> {
         if matches!(self.outs[output].sink, Some(Sink::Dp(_))) || get!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE) == 0 {
             self.dp_blank(phy);
         }
-        put!(self, DPG0_DPG_CONTROL[l.pipe], DPG_EN: 1, DPG_MODE: SOLID);
+        self.black(l.pipe, true);
         self.stop_pipe(l.pipe);
         self.stop_timing(l.pipe);
         self.port_off(phy);

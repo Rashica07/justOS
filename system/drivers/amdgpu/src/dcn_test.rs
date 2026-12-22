@@ -425,7 +425,7 @@ fn card(v: &'static Version, trains: u32) -> (Fake, Result<Dcn<Fake>, String>) {
     (fake, d)
 }
 
-const ALL: [&Version; 6] = [&regs::DCN_2_0_0, &regs::DCN_2_1_0, &regs::DCN_3_0_0, &regs::DCN_3_0_1, &regs::DCN_3_0_2, &regs::DCN_3_0_3];
+const ALL: [&Version; 7] = [&regs::DCN_1_0, &regs::DCN_2_0_0, &regs::DCN_2_1_0, &regs::DCN_3_0_0, &regs::DCN_3_0_1, &regs::DCN_3_0_2, &regs::DCN_3_0_3];
 
 #[test]
 fn finds_monitors_and_leaves_the_firmware_alone() {
@@ -435,7 +435,8 @@ fn finds_monitors_and_leaves_the_firmware_alone() {
         assert_eq!(d.outputs(), [Some((1920, 1080)); 2], "{}: {:?}", v.name, d.notes);
         assert_eq!((d.outs[0].kind, d.outs[1].kind), (Kind::Dp, Kind::Hdmi));
         assert_eq!(d.outs[1].phy, 1);
-        assert_eq!(d.max_pixel_khz(), 4 * 3_650_000 / 24);
+        // DCN 1.0's pipes run at half of a clock this high.
+        assert_eq!(d.max_pixel_khz(), 4 * 3_650_000 / if v.name == "1.0" { 48 } else { 24 });
         assert!(d.is_firmware(&[(0, 0, 0, 1920, 1080)]));
         assert!(!d.is_firmware(&[(1, 0, 0, 1920, 1080)]));
         assert!(d.modes().contains(&(1280, 720)));
@@ -460,7 +461,14 @@ fn lights_two_monitors() {
                 assert_eq!(s.f(OTG0_OTG_CONTROL::REG, n, OTG0_OTG_CONTROL::OTG_MASTER_EN), 1);
                 assert_eq!(s.f(OTG0_OTG_H_TOTAL::REG, n, OTG0_OTG_H_TOTAL::OTG_H_TOTAL), 2199);
                 assert_eq!(s.f(OTG0_OTG_MASTER_UPDATE_LOCK::REG, n, OTG0_OTG_MASTER_UPDATE_LOCK::OTG_MASTER_UPDATE_LOCK), 0);
-                assert_eq!(s.f(DPG0_DPG_CONTROL::REG, n, DPG0_DPG_CONTROL::DPG_EN), 0);
+                if v.name == "1.0" {
+                    assert_eq!(s.f(OTG0_OTG_BLANK_CONTROL::REG, n, OTG0_OTG_BLANK_CONTROL::OTG_BLANK_DATA_EN), 0);
+                    assert_eq!(s.f(ODM0_OPTC_DATA_SOURCE_SELECT::REG, n, ODM0_OPTC_DATA_SOURCE_SELECT::OPTC_SRC_SEL), n as u32);
+                    use HUBPREQ0_DCN_VM_SYSTEM_APERTURE_HIGH_ADDR_LSB as R;
+                    assert_eq!(s.f(R::REG, n, R::MC_VM_SYSTEM_APERTURE_HIGH_ADDR_LSB), 0x83f_ffff);
+                } else {
+                    assert_eq!(s.f(DPG0_DPG_CONTROL::REG, n, DPG0_DPG_CONTROL::DPG_EN), 0);
+                }
                 assert_eq!(s.f(HUBP0_DCHUBP_CNTL::REG, n, HUBP0_DCHUBP_CNTL::HUBP_BLANK_EN), 0);
                 assert_eq!(s.f(HUBP0_DCSURF_PRI_VIEWPORT_START::REG, n, HUBP0_DCSURF_PRI_VIEWPORT_START::PRI_VIEWPORT_X_START), n as u32 * 1920);
                 assert_eq!(s.f(HUBPREQ0_DCSURF_PRIMARY_SURFACE_ADDRESS::REG, n, HUBPREQ0_DCSURF_PRIMARY_SURFACE_ADDRESS::PRIMARY_SURFACE_ADDRESS), 0x0400_0000);
@@ -473,14 +481,19 @@ fn lights_two_monitors() {
                 assert_eq!(s.f(DIG0_DIG_BE_EN_CNTL::REG, n, DIG0_DIG_BE_EN_CNTL::DIG_ENABLE), 1);
             }
             assert_eq!(s.f(DP0_DP_VID_STREAM_CNTL::REG, 0, DP0_DP_VID_STREAM_CNTL::DP_VID_STREAM_ENABLE), 1);
-            assert_eq!(s.mem[&s.at(DP_DTO0_PHASE::REG, 0)], 148_500_000);
-            assert_eq!(s.mem[&s.at(DP_DTO0_MODULO::REG, 0)], 730_000_000);
+            // On DCN 1.0 the video BIOS sets DisplayPort's clock too.
+            let dp = [1_485_000, 11 | 0x1e << 8, 0];
+            if v.name != "1.0" {
+                assert_eq!(s.mem[&s.at(DP_DTO0_PHASE::REG, 0)], 148_500_000);
+                assert_eq!(s.mem[&s.at(DP_DTO0_MODULO::REG, 0)], 730_000_000);
+            }
             // Off first; then 4 lanes at 1.62 Gbit/s are enough.
             assert_eq!(s.calls[0], (0, 0, 0, 0, 0));
             assert!(s.calls.contains(&(0, 1, 0, 4, 16_200)), "{:?}", s.calls);
             assert!(s.calls.contains(&(1, 1, 3, 4, 14_850)), "{:?}", s.calls);
             // 100 Hz units; PLL 21, encoder 0x1e, HDMI; timing generator 1.
-            assert_eq!(s.clocks, [[1_485_000, 21 | 0x1e << 8 | 3 << 16, 1]]);
+            let hdmi = [1_485_000, 21 | 0x1e << 8 | 3 << 16, 1];
+            assert_eq!(s.clocks, if v.name == "1.0" { vec![dp, hdmi] } else { vec![hdmi] });
             assert_eq!((s.dpcd[0x100], s.dpcd[0x101], s.dpcd[0x102], s.dpcd[0x600]), (6, 0x84, 0, 1));
         }
         // The same monitors on another framebuffer: nothing is switched.
@@ -495,6 +508,20 @@ fn lights_two_monitors() {
         assert_eq!(d.lit.len(), 1);
         assert!(!fake.0.borrow().on.contains(&1));
     }
+}
+
+#[test]
+fn raven_keeps_the_firmwares_full_clock() {
+    use regs::DPP_TOP0_DPP_CONTROL as R;
+    let (fake, _) = card(&regs::DCN_1_0, 540_000);
+    let rom = {
+        let mut s = fake.0.borrow_mut();
+        s.set(R::REG, 0, R::DPP_CLOCK_ENABLE, 1);
+        bios([s.at(regs::DC_GPIO_DDC1_A::REG, 0), s.at(regs::DC_GPIO_DDC1_A::REG, 1)], 0x5db5)
+    };
+    let memory = Memory { start: 0xf4_0000_0000, end: 0xf4_1fff_ffff, offset: 0 };
+    let d = Dcn::new(fake, &regs::DCN_1_0, BASE, 4, rom, memory).unwrap();
+    assert_eq!(d.max_pixel_khz(), 4 * 3_650_000 / 24);
 }
 
 #[test]

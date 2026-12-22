@@ -36,6 +36,7 @@ monitor; `src/dcn.rs` e `src/dcn_out.rs` guidano il motore video.
 
 | Motore | Schede |
 | --- | --- |
+| DCN 1.0 | Ryzen 2000 e 3000 con grafica Vega (Raven, Picasso) |
 | DCN 2.0 | RX 5000 (Navi 10, 12, 14) |
 | DCN 2.1 | Ryzen 4000 e 5000 con grafica Vega (Renoir, Cezanne) |
 | DCN 3.0.0, 3.0.2, 3.0.3 | RX 6000 |
@@ -48,6 +49,10 @@ monitor; `src/dcn.rs` e `src/dcn_out.rs` guidano il motore video.
   addestramento del collegamento, schermi eDP; EDID via I2C e AUX.
 - Finché la disposizione chiesta è quella del firmware non si tocca niente;
   poi il desktop sta in un framebuffer del driver (64 o 96 MiB).
+- Raven e Picasso non hanno la tabella di discovery: si riconoscono dal
+  numero PCI. I loro DPP restano a metà di DISPCLK sopra i 400 MHz, se il
+  firmware non ne usa già uno a clock pieno: un monitor 4K a 60 Hz può
+  ricevere una misura più bassa.
 - I registri di `src/dcn_regs.rs` sono generati da `gen/dcn_regs.py` a
   partire dalle intestazioni di Linux (licenza MIT).
 
@@ -62,7 +67,7 @@ copia su una chiavetta).
 - Le code compute e SDMA per i programmi, gli interrupt (IH), il reset, la
   gestione dei consumi, il video.
 - Il motore grafico delle altre generazioni AMD.
-- I monitor delle schede con DCE (Polaris, Vega), DCN 1.0 (Raven) e DCN 3.1 e
+- I monitor delle schede con DCE (Polaris, Vega) e DCN 3.1 e
   successivi (Ryzen 6000 in poi, RX 7000 e 9000), che passano da un
   microcontrollore (DMUB): lì resta lo schermo del firmware.
 - DisplayPort MST, DSC, HDR, frequenze sopra quelle che i clock del firmware
