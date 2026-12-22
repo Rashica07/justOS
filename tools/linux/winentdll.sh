@@ -245,6 +245,9 @@
 #    newer/d2d1-own-device.patch: the device Direct2D makes for itself is the
 #    best the card can do, as on Windows, not one of Direct3D 10.0, which
 #    refuses shaders of model 5 (Paint.NET's);
+#    newer/d2d1-target-lists.patch: a command list may become the target while
+#    drawing, takes commands until it is closed, and then is no target any more
+#    (Paint.NET's buttons ended the program);
 #    newer/d2d1-shared-locks.patch: bitmaps of the locked pixels of a WIC
 #    bitmap (CreateSharedBitmap), with which Paint.NET draws its background;
 #

@@ -746,6 +746,44 @@ static ID2D1CommandList *list(void)
     return l;
 }
 
+/* A list made the target in the middle of drawing, as Paint.NET's buttons do. */
+static void list_while_drawing(void)
+{
+    ID2D1Brush *blue = solid(0, 0, 1, 1), *green = solid(0, 1, 0, 1), *red = solid(1, 0, 0, 1);
+    ID2D1CommandList *l = NULL, *empty = NULL;
+    ID2D1Image *image = NULL;
+
+    dc->CreateCommandList(&l);
+    dc->CreateCommandList(&empty);
+    begin(0, 0, 0, 0);
+    fill(green, 0, 0, 64, 4);
+    dc->SetTarget((ID2D1Image *)l);
+    fill(blue, 4, 8, 12, 16);
+    dc->SetTarget((ID2D1Image *)target);
+    fill(green, 0, 60, 64, 64);
+    dc->SetTarget((ID2D1Image *)l);
+    fill(red, 20, 8, 28, 16);
+    check_true("a list's Close", l->Close() == S_OK);
+    dc->GetTarget(&image);
+    check_true("closed, no target", !image);
+    if (image) image->Release();
+    dc->SetTarget((ID2D1Image *)target);
+    draw_mode(l, 0, 0, D2D1_COMPOSITE_MODE_SOURCE_OVER);
+    end();
+    check("before the list", 40, 2, 0xff00ff00, 1); check("between", 40, 62, 0xff00ff00, 1);
+    check("in the list", 8, 12, 0xff0000ff, 1); check("in the list again", 24, 12, 0xffff0000, 1); check("not in the list", 40, 12, 0, 1);
+    check_true("closed twice", l->Close() == D2DERR_WRONG_STATE);
+    check_true("an empty list's Close", empty->Close() == S_OK);
+
+    dc->BeginDraw();
+    dc->SetTarget((ID2D1Image *)l);
+    check_true("a closed list as the target", dc->EndDraw(NULL, NULL) == D2DERR_WRONG_STATE);
+    dc->SetTarget((ID2D1Image *)target);
+    begin(0, 0, 0, 0); draw_mode(l, 0, 0, D2D1_COMPOSITE_MODE_SOURCE_OVER); end();
+    check("the list still", 8, 12, 0xff0000ff, 1);
+    l->Release(); empty->Release(); blue->Release(); green->Release(); red->Release();
+}
+
 static void lists_and_layers(void)
 {
     D2D1_IMAGE_BRUSH_PROPERTIES image_desc = {{0, 0, 16, 16}, D2D1_EXTEND_MODE_WRAP, D2D1_EXTEND_MODE_WRAP, D2D1_INTERPOLATION_MODE_LINEAR};
@@ -1236,6 +1274,7 @@ int main(void)
     newer_effects();
     lifetimes();
     custom();
+    list_while_drawing();
     lists_and_layers();
     gradients_and_masks();
     geometries();
