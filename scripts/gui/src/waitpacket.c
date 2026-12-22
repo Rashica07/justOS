@@ -34,6 +34,145 @@ static int next(ULONG_PTR key, DWORD ms)
 
 #define ASSOC(packet, target, key) assoc(packet, port, target, (void *)(ULONG_PTR)(key), (void *)(ULONG_PTR)((key) + 1000), 0, (key) + 2000, &was)
 
+/* What ports carry within a process: WinUI programs connect to their own. */
+struct pm { USHORT len, total, type, info; HANDLE process, thread; ULONG id; SIZE_T view; char data[64]; };
+struct pa { ULONG allocated, valid; BYTE parts[256]; };
+struct ctx { void *port, *message; ULONG sequence, id, callback; };
+struct han { ULONG flags; HANDLE handle; ULONG type; ACCESS_MASK access; };
+
+static NTSTATUS (WINAPI *p_join)(HANDLE *, UNICODE_STRING *, void *, void *, ULONG, void *, void *, SIZE_T *, void *, void *, LARGE_INTEGER *);
+static NTSTATUS (WINAPI *p_accept)(HANDLE *, HANDLE, ULONG, void *, void *, void *, void *, void *, BOOLEAN);
+static NTSTATUS (WINAPI *p_sendrecv)(HANDLE, ULONG, void *, void *, void *, SIZE_T *, void *, LARGE_INTEGER *);
+static NTSTATUS (WINAPI *p_leave)(HANDLE, ULONG);
+static NTSTATUS (WINAPI *p_ask)(HANDLE, ULONG, void *, ULONG, ULONG *);
+static void *(WINAPI *p_part)(void *, ULONG);
+static WCHAR port_name[] = L"\\RPC Control\\justos-port";
+static UNICODE_STRING port_str = {sizeof(port_name) - 2, sizeof(port_name), port_name};
+
+static struct pm *say(struct pm *m, const char *text)
+{
+    memset(m, 0, sizeof(*m));
+    strcpy(m->data, text);
+    m->len = strlen(text) + 1;
+    m->total = m->len + 40;
+    return m;
+}
+
+static NTSTATUS hear(HANDLE from, struct pm *m, struct pa *a, DWORD ms)
+{
+    LARGE_INTEGER t = {.QuadPart = -10000ll * ms};
+    SIZE_T size = sizeof(*m);
+
+    memset(m, 0, sizeof(*m));
+    if (a) { a->allocated = 0x30000000; a->valid = 0; }
+    return p_sendrecv(from, 0, NULL, NULL, m, &size, a, &t);
+}
+
+/* a client which waits: to be let in, and for an answer */
+static struct { NTSTATUS join, ask, refused; int greeted, answered; } client;
+static DWORD WINAPI client_thread(void *arg)
+{
+    LARGE_INTEGER t = {.QuadPart = -100000000};
+    SIZE_T size = sizeof(struct pm);
+    struct pm m, r;
+    HANDLE h = NULL;
+
+    client.join = p_join(&h, &port_str, NULL, NULL, 0x20000, NULL, say(&m, "let me in"), &size, NULL, NULL, &t);
+    client.greeted = !strcmp(m.data, "welcome") && size == 48;
+    size = sizeof(r);
+    client.ask = p_sendrecv(h, 0x20000, say(&m, "how much?"), NULL, &r, &size, NULL, &t);
+    client.answered = !strcmp(r.data, "42") && (r.type & 0xff) == 2 && r.id == m.id;
+    CloseHandle(h);
+    client.refused = p_join(&h, &port_str, NULL, NULL, 0x20000, NULL, say(&m, "me again"), NULL, NULL, NULL, &t);
+    return 0;
+}
+
+static void messages(HANDLE server, HANDLE packet, assoc_t assoc)
+{
+    HMODULE nt = GetModuleHandleA("ntdll.dll");
+    HANDLE thread, mine = NULL, theirs = NULL, event;
+    ULONG basic[8] = {0}, n;
+    struct pm m, r;
+    struct pa a = {0};
+    struct ctx *c;
+    struct han *h;
+    BOOLEAN was = 7;
+    SIZE_T size;
+
+    p_join = (void *)GetProcAddress(nt, "NtAlpcConnectPort");
+    p_accept = (void *)GetProcAddress(nt, "NtAlpcAcceptConnectPort");
+    p_sendrecv = (void *)GetProcAddress(nt, "NtAlpcSendWaitReceivePort");
+    p_leave = (void *)GetProcAddress(nt, "NtAlpcDisconnectPort");
+    p_ask = (void *)GetProcAddress(nt, "NtAlpcQueryInformation");
+    p_part = (void *)GetProcAddress(nt, "AlpcGetMessageAttribute");
+
+    /* On one thread, which does not wait, with a packet. */
+    ok(ASSOC(packet, server, 21) == 0 && !was, "the port is waited for");
+    ok(p_join(&mine, &port_str, NULL, NULL, 0, NULL, say(&m, "hello"), NULL, NULL, NULL, NULL) == 0 && mine, "connect");
+    ok(next(21, 2000), "and the wait is over");
+    ok(hear(server, &r, &a, 100) == 0 && (r.type & 0xff) == 10 && !strcmp(r.data, "hello"), "asked to be let in");
+    ok(r.process == (HANDLE)(ULONG_PTR)GetCurrentProcessId() && r.id && r.id == m.id, "by whom");
+    ok(p_sendrecv(mine, 0x10000, say(&m, "early"), NULL, NULL, NULL, NULL, NULL) != 0, "not let in yet");
+    say(&m, "yes"); m.id = r.id;
+    ok(p_accept(&theirs, server, 0, NULL, NULL, (void *)0x1234, &m, NULL, TRUE) == 0 && theirs, "let in");
+    ok(hear(mine, &r, NULL, 100) == 0 && (r.type & 0xff) == 11 && !strcmp(r.data, "yes"), "and told so");
+    ok(hear(mine, &r, NULL, 10) == STATUS_TIMEOUT, "nothing else");
+
+    ok(p_sendrecv(mine, 0x10000, say(&m, "one"), NULL, NULL, NULL, NULL, NULL) == 0, "say one");
+    ok(p_sendrecv(mine, 0x10000, say(&m, "two, longer"), NULL, NULL, NULL, NULL, NULL) == 0, "say two");
+    ok(hear(server, &r, &a, 100) == 0 && (r.type & 0xff) == 3 && !strcmp(r.data, "one"), "hear one");
+    c = p_part(&a, 0x20000000);
+    ok(a.valid == 0x20000000 && c->port == (void *)0x1234 && c->id == r.id, "from whom");
+    size = 41;
+    ok(p_sendrecv(server, 0, NULL, NULL, &r, &size, NULL, NULL) == (NTSTATUS)0xC0000023 && size == 52, "no room for two");
+    ok(WaitForSingleObject(server, 0) == 0, "it stays");
+    ok(hear(server, &r, NULL, 100) == 0 && !strcmp(r.data, "two, longer"), "hear two");
+    ok(WaitForSingleObject(server, 0) == WAIT_TIMEOUT, "nothing waits");
+
+    event = CreateEventA(NULL, TRUE, FALSE, NULL);
+    a.allocated = a.valid = 0x10000000;
+    h = p_part(&a, 0x10000000);
+    memset(h, 0, sizeof(*h)); h->flags = 0x10000; h->handle = event;
+    ok(p_sendrecv(theirs, 0x10000, say(&m, "take it"), &a, NULL, NULL, NULL, NULL) == 0, "pass a handle");
+    ok(hear(mine, &r, &a, 100) == 0 && !strcmp(r.data, "take it") && a.valid == 0x30000000, "with a message");
+    h = p_part(&a, 0x10000000);
+    ok(h->handle != event && SetEvent(h->handle) && WaitForSingleObject(event, 0) == 0, "of the same event");
+    CloseHandle(h->handle); CloseHandle(event);
+
+    /* A question without waiting for the answer. */
+    ok(p_sendrecv(mine, 0, say(&m, "well?"), NULL, NULL, NULL, NULL, NULL) == 0, "ask");
+    n = m.id;
+    ok(hear(server, &r, NULL, 100) == 0 && (r.type & 0xff) == 1 && r.id == n, "asked");
+    say(&m, "well."); m.id = r.id;
+    ok(p_sendrecv(theirs, 0x10000, &m, NULL, NULL, NULL, NULL, NULL) == 0, "answer");
+    ok(hear(mine, &r, NULL, 100) == 0 && (r.type & 0xff) == 2 && r.id == n && !strcmp(r.data, "well."), "answered");
+    ok(p_ask(theirs, 0, basic, sizeof(basic), &n) == 0 && *(void **)(basic + 2) == (void *)0x1234, "the port's context");
+
+    ok(p_leave(mine, 0) == 0, "leave");
+    CloseHandle(mine);
+    ok(hear(server, &r, &a, 100) == 0 && (r.type & 0xff) == 5 && ((struct ctx *)p_part(&a, 0x20000000))->port == (void *)0x1234, "who left");
+    ok(p_sendrecv(theirs, 0x10000, say(&m, "?"), NULL, NULL, NULL, NULL, NULL) == (NTSTATUS)0xC0000037, "nobody there");
+    CloseHandle(theirs);
+
+    /* Two threads. */
+    thread = CreateThread(NULL, 0, client_thread, NULL, 0, NULL);
+    ok(hear(server, &r, NULL, 5000) == 0 && !strcmp(r.data, "let me in"), "a thread connects");
+    say(&m, "welcome"); m.id = r.id;
+    ok(p_accept(&theirs, server, 0, NULL, NULL, NULL, &m, NULL, TRUE) == 0, "is let in");
+    ok(hear(server, &r, NULL, 5000) == 0 && !strcmp(r.data, "how much?"), "asks");
+    say(&m, "42"); m.id = r.id;
+    ok(p_sendrecv(server, 0x10000, &m, NULL, NULL, NULL, NULL, NULL) == 0, "is answered");
+    ok(hear(server, &r, NULL, 5000) == 0 && (r.type & 0xff) == 5, "closes its handle");
+    ok(hear(server, &r, NULL, 5000) == 0 && !strcmp(r.data, "me again"), "comes back");
+    say(&m, ""); m.id = r.id;
+    ok(p_accept(&mine, server, 0, NULL, NULL, NULL, &m, NULL, FALSE) == 0, "is refused");
+    ok(WaitForSingleObject(thread, 5000) == 0, "and ends");
+    ok(client.join == 0 && client.greeted, "it was let in");
+    ok(client.ask == 0 && client.answered, "got its answer");
+    ok(client.refused == (NTSTATUS)0xC0000041, "and was refused");
+    CloseHandle(theirs);
+}
+
 /* The port every WinUI program makes, and waits for with a packet. */
 static void ports(HANDLE packet, assoc_t assoc, cancel_t cancel)
 {
@@ -64,6 +203,9 @@ static void ports(HANDLE packet, assoc_t assoc, cancel_t cancel)
     ok(begin(0xe0000000, message, sizeof(message), &size) == 0 && size == 96, "attributes of a message");
     ok(part(message, 0x40000000) == message + 32 && !part(message, 0x10000000), "and where they are");
     CloseHandle(alpc);
+    messages(named, packet, assoc);
+    CloseHandle(named);
+    ok(make(&named, &attr, NULL) == 0 && named, "the name is free again");
     CloseHandle(named);
 }
 

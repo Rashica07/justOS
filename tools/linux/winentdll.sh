@@ -147,10 +147,10 @@
 #  - winui3-small-classes.patch: two classes PowerToys ended without: the
 #    virtual desktops (IVirtualDesktopManager: there is one, with every window
 #    on it) in shell32.dll, Windows.UI.ColorHelper and Colors in windows.ui.dll;
-#  - winui3-wait-ports.patch: ntdll.dll makes ALPC ports that can be named and
-#    waited for (every WinUI 3 program makes one and ends without), with the
-#    attributes of messages of Wine 11; messages are not carried. The
-#    wineserver has the directory of their names, \RPC Control;
+#  - winui3-wait-ports.patch: ntdll.dll has ALPC ports, which carry messages within
+#    a process: every WinUI 3 program makes one, connects to it, and ends
+#    without. The attributes of messages are of Wine 11. The wineserver has
+#    the directory of their names, \RPC Control;
 #  - winui3-wait-packets.patch: what the libraries of WinUI 3 (the Windows
 #    App SDK: PowerToys' windows) call and Wine lacks, where the program
 #    ended: wait completion packets, in ntdll.dll on its thread pool (the
