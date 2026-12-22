@@ -542,6 +542,45 @@ static ULONG WINAPI impl_Release(struct mine *m)
     }
     return r;
 }
+
+/* The later revisions of the context an effect is given: Paint.NET's effects
+ * all ask for the second. */
+static void context_revisions(IUnknown *context)
+{
+    static const GUID iid_1 = {0x84ab595a, 0xfc81, 0x4546, {0xba, 0xcd, 0xe8, 0xef, 0x4d, 0x8a, 0xbe, 0x7a}};
+    static const GUID iid_2 = {0x577ad2a0, 0x9fc7, 0x4dda, {0x8b, 0x18, 0xda, 0xb8, 0x10, 0x14, 0x00, 0x52}};
+    static const UINT32 extents[3] = {2, 2, 2}, strides[2] = {8, 16};
+    static const struct { float xy[8]; UINT32 gamma; } srgb = {{.64f, .33f, .30f, .60f, .15f, .06f, .9505f, 1.089f}, 0};
+    static bool looked;
+    BYTE data[32] = {0};
+    IUnknown *c1 = NULL, *c2 = NULL, *made;
+
+    if (looked) return;
+    looked = true;
+    context->QueryInterface(iid_1, (void **)&c1);
+    context->QueryInterface(iid_2, (void **)&c2);
+    check_true("effect context 1", c1 != NULL);
+    check_true("effect context 2", c2 != NULL);
+    if (c1)
+    {
+        made = NULL;
+        check_true("its lookup table", SUCCEEDED(COM(c1, 24, (void *, UINT32, const UINT32 *, const BYTE *, UINT32, const UINT32 *, IUnknown **))
+                (c1, D2D1_BUFFER_PRECISION_8BPC_UNORM, extents, data, sizeof(data), strides, &made)) && made);
+        if (made) made->Release();
+        c1->Release();
+    }
+    if (c2)
+    {
+        made = NULL;
+        check_true("its scRGB colours", SUCCEEDED(COM(c2, 25, (void *, UINT32, IUnknown **))(c2, 1, &made)) && made);
+        if (made) made->Release();
+        made = NULL;
+        check_true("its simple profile", SUCCEEDED(COM(c2, 26, (void *, const void *, IUnknown **))(c2, &srgb, &made)) && made);
+        if (made) made->Release();
+        c2->Release();
+    }
+}
+
 static HRESULT WINAPI impl_Initialize(struct mine *m, void *context, void *graph)
 {
     HRESULT (WINAPI *compile)(const void *, SIZE_T, const char *, const void *, void *, const char *, const char *, UINT, UINT, ID3D10Blob **, ID3D10Blob **);
@@ -557,6 +596,7 @@ static HRESULT WINAPI impl_Initialize(struct mine *m, void *context, void *graph
     hr = COM(context, 11, (void *, REFGUID, const BYTE *, UINT32))(context, shader_id, code->GetBufferPointer(), code->GetBufferSize());
     code->Release();
     if (FAILED(hr)) return hr;
+    context_revisions((IUnknown *)context);
     return COM(graph, 4, (void *, void *))(graph, &m->transform);
 }
 static HRESULT WINAPI impl_PrepareForRender(struct mine *m, UINT type)

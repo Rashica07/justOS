@@ -218,6 +218,9 @@
 #    input is taken away (Paint.NET). No Wine draws effects, layers,
 #    blend modes or dashed lines, nor combines geometries:
 #    newer/d2d1/effect_render.c, effect_objects.c and geometry_ops.c do.
+#    newer/d2d1-newer-context.patch: the later revisions of the context that a
+#    program's own effects are given (ID2D1EffectContext1 and 2); each of
+#    Paint.NET's asks for the second, and none was made without;
 #
 # The DLLs in DLLS32 are built for 32-bit programs too (i386-windows, used
 # by 32-bit programs in Wine's WoW64 mode), with a MinGW compiler for i686
