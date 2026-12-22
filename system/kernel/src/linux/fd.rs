@@ -121,6 +121,7 @@ impl Desc {
 
 impl Drop for Desc {
     fn drop(&mut self) {
+        super::locks::dropped(self);
         match &self.kind {
             Kind::PipeRead(p) => {
                 p.readers.fetch_sub(1, Ordering::Relaxed);
@@ -233,7 +234,8 @@ pub fn sys_close(fd: i32) -> i64 {
     // Dropped outside the state lock: closing a socket talks to the network.
     let d = with_state(|st| st.fds.remove(&fd));
     match d {
-        Some(d) => {
+        Some((d, _)) => {
+            super::locks::closed(&d);
             drop(d);
             0
         }
@@ -262,6 +264,9 @@ pub fn sys_close_range(first: u32, last: u32, flags: u32) -> i64 {
         fds.iter().filter_map(|fd| st.fds.remove(fd)).collect()
     });
     // Dropped outside the state lock, as in close.
+    for (d, _) in &closed {
+        super::locks::closed(d);
+    }
     drop(closed);
     0
 }
@@ -290,6 +295,9 @@ pub fn sys_dup3(old: i32, new: i32, flags: u32) -> i64 {
     // dup2 descriptors into place right before starting another program.
     let cloexec = flags != u32::MAX && flags & O_CLOEXEC != 0;
     let prev = with_state(|st| st.fds.insert(new, (d, cloexec)));
+    if let Some((d, _)) = &prev {
+        super::locks::closed(d);
+    }
     drop(prev);
     new as i64
 }
@@ -1877,18 +1885,9 @@ pub fn sys_fcntl(fd: i32, cmd: u64, arg: u64) -> i64 {
             d.flags.store(keep | (arg as u32 & (O_NONBLOCK | O_APPEND)), Ordering::Relaxed);
             0
         }
-        // No locks to fight over (each program's own are kept by no one):
-        // a lock is always free, and a test says so, F_UNLCK in l_type
-        // (SQLite's WAL reads that before it uses its -shm file).
-        F_SETLK | F_SETLKW | F_OFD_SETLK | F_OFD_SETLKW => 0,
-        F_GETLK | F_OFD_GETLK => match user_bytes_mut(arg, 32) {
-            Ok(b) => {
-                const F_UNLCK: u16 = 2;
-                b[0..2].copy_from_slice(&F_UNLCK.to_le_bytes());
-                0
-            }
-            Err(e) => e,
-        },
+        F_GETLK | F_OFD_GETLK => super::locks::sys_record(&d, arg, cmd == F_OFD_GETLK, true, false),
+        F_SETLK | F_OFD_SETLK => super::locks::sys_record(&d, arg, cmd == F_OFD_SETLK, false, false),
+        F_SETLKW | F_OFD_SETLKW => super::locks::sys_record(&d, arg, cmd == F_OFD_SETLKW, false, true),
         F_ADD_SEALS => match &d.kind {
             Kind::Memfd { shm, .. } => shm.add_seals(arg as u32),
             _ => -err::EINVAL,

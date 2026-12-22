@@ -156,6 +156,7 @@ fi
         'dt: capset drop=0 chroot=1 back=0 none=0 up=1 now=0' \
         'dt: ns more=0 pid=1 ppid=0 child=2 nspid=1 host=0,dt-sandbox net=101 abstract=111' \
         'dt: ns waited=1 gone=1 ended=12' \
+        'dt: locks flock 0 11 0 record 0 11 0 0 child=0 ofd 0 11 0' \
         'dt: prompt wake pipe=1 unix=1 futex=1'
     [ $B = 1 ] && printf '%s\n' 'bt: version 8 nowrite=1' 'bt: ping ping pid=1 euid=1 e=0 busy=1' \
         'bt: register handle=1 type=1 increfs=1 acquire=1 e=0' 'bt: nested reply=via-nested-ok/0 e=0' \
