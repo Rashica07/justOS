@@ -2,10 +2,15 @@
 //! QRTR headers, QMI TLV messages and MHI ring elements.
 //!
 //! The formats follow the Linux ath11k and MHI drivers (The Linux Foundation,
-//! Qualcomm Innovation Center), licensed ISC; written again in Rust, no code copied.
+//! Qualcomm Innovation Center, BSD-3-Clause-Clear licence) and the MHI and
+//! QRTR protocols as Linux speaks them; written again in Rust, no code
+//! copied.
 #![cfg_attr(not(test), no_std)]
 extern crate alloc;
 use alloc::vec::Vec;
+
+pub mod hal;
+pub mod wmi;
 
 pub fn le32(d: &[u8], o: usize) -> Option<u32> {
     Some(u32::from_le_bytes(d.get(o..o + 4)?.try_into().ok()?))
@@ -47,8 +52,25 @@ pub fn boards(d: &[u8]) -> Vec<(&str, &[u8])> {
     out
 }
 
-pub fn board_name(chip_id: u32, board_id: u32) -> alloc::string::String {
-    alloc::format!("bus=pci,qmi-chip-id={chip_id},qmi-board-id={board_id}")
+/// How a card is looked up in board-2.bin: `ids` are its PCI vendor, device
+/// and subsystem ids, for the chips whose boards are named after them.
+pub fn board_name(ids: Option<[u16; 4]>, chip_id: u32, board_id: u32) -> alloc::string::String {
+    match ids {
+        Some([v, d, sv, sd]) => alloc::format!(
+            "bus=pci,vendor={v:04x},device={d:04x},subsystem-vendor={sv:04x},subsystem-device={sd:04x},qmi-chip-id={chip_id},qmi-board-id={board_id}"
+        ),
+        None => alloc::format!("bus=pci,qmi-chip-id={chip_id},qmi-board-id={board_id}"),
+    }
+}
+
+/// The board data of a card: its own name, the same with a variant, or the
+/// entry for any board of the bus.
+pub fn find_board<'a>(list: &[(&str, &'a [u8])], name: &str) -> Option<&'a [u8]> {
+    list.iter()
+        .find(|(n, _)| *n == name)
+        .or_else(|| list.iter().find(|(n, _)| n.strip_prefix(name).is_some_and(|r| r.starts_with(",variant="))))
+        .or_else(|| list.iter().find(|(n, _)| *n == "bus=pci"))
+        .map(|&(_, d)| d)
 }
 
 // ---- QRTR ----
@@ -56,6 +78,7 @@ pub mod qrtr {
     pub const DATA: u32 = 1;
     pub const HELLO: u32 = 2;
     pub const NEW_SERVER: u32 = 4;
+    pub const RESUME_TX: u32 = 7;
     pub const NEW_LOOKUP: u32 = 10;
     pub const NODE_BCAST: u32 = 0xffff_ffff;
     pub const PORT_CTRL: u32 = 0xffff_fffe;
@@ -66,7 +89,18 @@ pub mod qrtr {
         pub src: (u32, u32),
         pub dst: (u32, u32),
         pub size: u32,
+        /// The sender waits for a RESUME_TX before it sends more.
+        pub confirm: bool,
     }
+}
+
+/// A control packet: the command and its (at most four) words.
+pub fn qrtr_ctrl(cmd: u32, args: &[u32]) -> Vec<u8> {
+    let mut v = cmd.to_le_bytes().to_vec();
+    for i in 0..4 {
+        v.extend_from_slice(&args.get(i).copied().unwrap_or(0).to_le_bytes());
+    }
+    v
 }
 
 pub fn qrtr_encode(h: &qrtr::Hdr, payload: &[u8]) -> Vec<u8> {
@@ -77,14 +111,32 @@ pub fn qrtr_encode(h: &qrtr::Hdr, payload: &[u8]) -> Vec<u8> {
     v
 }
 
+/// A packet with either header: version 1 (32 bytes, words) or version 3
+/// (16 bytes, packed, plus options).
 pub fn qrtr_decode(d: &[u8]) -> Option<(qrtr::Hdr, &[u8])> {
     let w = |i: usize| le32(d, i * 4);
-    if w(0)? != 1 {
-        return None;
+    let h = |o: usize| Some(u32::from(u16::from_le_bytes([*d.get(o)?, *d.get(o + 1)?])));
+    // The short form of the two reserved numbers.
+    let wide = |x: u32| if x >= 0xfffe { x | 0xffff_0000 } else { x };
+    match *d.first()? {
+        1 => {
+            let size = w(5)?;
+            let hdr = qrtr::Hdr { kind: w(1)?, src: (w(2)?, w(3)?), dst: (w(6)?, w(7)?), size, confirm: w(4)? != 0 };
+            Some((hdr, d.get(32..)?.get(..size as usize)?))
+        }
+        3 => {
+            let (kind, flags, opt, size) = (u32::from(d[1]), *d.get(2)?, *d.get(3)? as usize, w(1)?);
+            let hdr = qrtr::Hdr {
+                kind,
+                src: (wide(h(8)?), wide(h(10)?)),
+                dst: (wide(h(12)?), wide(h(14)?)),
+                size,
+                confirm: flags & 1 != 0,
+            };
+            Some((hdr, d.get(16 + opt..)?.get(..size as usize)?))
+        }
+        _ => None,
     }
-    let size = w(5)?;
-    let h = qrtr::Hdr { kind: w(1)?, src: (w(2)?, w(3)?), dst: (w(6)?, w(7)?), size };
-    Some((h, d.get(32..32 + size as usize)?))
 }
 
 // ---- QMI ----
@@ -102,6 +154,9 @@ pub mod qmi {
     pub const HOST_CAP: u16 = 0x34;
     pub const REQUEST_MEM_IND: u16 = 0x35;
     pub const RESPOND_MEM: u16 = 0x36;
+    pub const WLAN_INI: u16 = 0x2f;
+    pub const FW_MEM_READY_IND: u16 = 0x37;
+    pub const FW_INIT_DONE_IND: u16 = 0x38;
     pub const M3_INFO: u16 = 0x3c;
     pub const CLIENT_ID: u32 = 0x4b4e_454c;
     pub const BDF_SEGMENT: usize = 6144;
@@ -176,6 +231,66 @@ impl<'a> Qmi<'a> {
     }
 }
 
+/// REQUEST_MEM_IND: the (size, type) segments the firmware asks for.
+pub fn mem_request(q: &Qmi<'_>) -> Vec<(u32, u32)> {
+    let mut out = Vec::new();
+    let Some(v) = q.tlv(1) else { return out };
+    let mut o = 1;
+    for _ in 0..v.first().copied().unwrap_or(0) {
+        let (Some(size), Some(kind), Some(&cfgs)) = (le32(v, o), le32(v, o + 4), v.get(o + 8)) else { break };
+        out.push((size, kind));
+        o += 9 + cfgs as usize * 13;
+    }
+    out
+}
+
+/// The answer: {address, size, type} of each segment (none: "ask again for
+/// smaller ones").
+pub fn respond_mem(txn: u16, segs: &[(u64, u32, u32)]) -> Vec<u8> {
+    let mut v = alloc::vec![segs.len() as u8];
+    for &(addr, size, kind) in segs {
+        v.extend_from_slice(&addr.to_le_bytes());
+        v.extend_from_slice(&size.to_le_bytes());
+        v.extend_from_slice(&kind.to_le_bytes());
+        v.push(0);
+    }
+    QmiMsg::new(qmi::REQUEST, txn, qmi::RESPOND_MEM).tlv(1, &v).finish()
+}
+
+/// One piece of a board data (or regulatory) file; `left` counts the bytes
+/// from this piece on.
+pub fn bdf_segment(txn: u16, board: u32, kind: u8, seg: u32, left: u32, data: &[u8]) -> Vec<u8> {
+    let mut v = (data.len() as u16).to_le_bytes().to_vec();
+    v.extend_from_slice(data);
+    QmiMsg::new(qmi::REQUEST, txn, qmi::BDF_DOWNLOAD)
+        .u8(1, 1)
+        .u32(0x10, board)
+        .u32(0x11, left)
+        .u32(0x12, seg)
+        .tlv(0x13, &v)
+        .u8(0x14, (data.len() as u32 == left) as u8)
+        .u8(0x15, kind)
+        .finish()
+}
+
+/// WLAN_CFG: the copy engine pipes and the service map, as the host set
+/// them up.
+pub fn wlan_cfg(txn: u16) -> Vec<u8> {
+    let mut ce = alloc::vec![hal::TARGET_CE.len() as u8];
+    for (i, c) in hal::TARGET_CE.iter().enumerate() {
+        for x in [i as u32, c.0, c.1, c.2, c.3] {
+            ce.extend_from_slice(&x.to_le_bytes());
+        }
+    }
+    let mut svc = alloc::vec![hal::SERVICES.len() as u8];
+    for s in &hal::SERVICES {
+        for x in [s.0, s.1, s.2] {
+            svc.extend_from_slice(&x.to_le_bytes());
+        }
+    }
+    QmiMsg::new(qmi::REQUEST, txn, qmi::WLAN_CFG).tlv(0x10, b"WIN").tlv(0x11, &ce).tlv(0x12, &svc).finish()
+}
+
 // ---- MHI ring elements ----
 pub mod mhi {
     pub const TRANSFER: u32 = 2;
@@ -229,18 +344,40 @@ mod tests {
         f.extend_from_slice(&ie);
         let b = boards(&f);
         assert_eq!(b.len(), 1);
-        assert_eq!(b[0].0, board_name(2, 255));
+        assert_eq!(b[0].0, board_name(None, 2, 255));
+        assert!(find_board(&b, "bus=pci,qmi-chip-id=2,qmi-board-id=255").is_some());
+        assert!(find_board(&b, "bus=pci,qmi-chip-id=3,qmi-board-id=255").is_none());
         assert_eq!(b[0].1, &[7, 8, 9]);
     }
 
     #[test]
     fn qrtr_round_trip() {
-        let h = qrtr::Hdr { kind: qrtr::DATA, src: (1, 0x4000), dst: (0, 5), size: 0 };
+        let h = qrtr::Hdr { kind: qrtr::DATA, src: (1, 0x4000), dst: (0, 5), size: 0, confirm: false };
         let v = qrtr_encode(&h, &[1, 2, 3]);
         assert_eq!(v.len(), 36);
         let (d, p) = qrtr_decode(&v).unwrap();
         assert_eq!((d.kind, d.src, d.dst, d.size), (1, (1, 0x4000), (0, 5), 3));
         assert_eq!(p, &[1, 2, 3]);
+        let v3 = [3, 4, 1, 0, 2, 0, 0, 0, 7, 0, 0xfe, 0xff, 0xff, 0xff, 0xfe, 0xff, 9, 8];
+        let (d, p) = qrtr_decode(&v3).unwrap();
+        assert_eq!((d.kind, d.src, d.dst, d.confirm), (4, (7, qrtr::PORT_CTRL), (qrtr::NODE_BCAST, qrtr::PORT_CTRL), true));
+        assert_eq!(p, &[9, 8]);
+    }
+
+    #[test]
+    fn firmware_memory() {
+        let mut v = std::vec![2u8];
+        for (size, cfgs) in [(0x1000u32, 1u8), (0x2000, 0)] {
+            v.extend_from_slice(&size.to_le_bytes());
+            v.extend_from_slice(&1u32.to_le_bytes());
+            v.push(cfgs);
+            v.resize(v.len() + cfgs as usize * 13, 0xaa);
+        }
+        let m = QmiMsg::new(qmi::INDICATION, 1, qmi::REQUEST_MEM_IND).tlv(1, &v).finish();
+        assert_eq!(mem_request(&Qmi::parse(&m).unwrap()), [(0x1000, 1), (0x2000, 1)]);
+        assert_eq!(respond_mem(2, &[(0x1_0000, 0x1000, 1)]).len(), 7 + 3 + 1 + 17);
+        assert_eq!(bdf_segment(1, 255, 0, 0, 5, &[1; 5]).len(), 7 + 4 + 7 * 3 + 10 + 4 * 2);
+        assert_eq!(wlan_cfg(1).len(), 7 + 6 + 4 + 9 * 20 + 4 + 14 * 12);
     }
 
     #[test]

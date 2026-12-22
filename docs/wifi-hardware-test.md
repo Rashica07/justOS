@@ -1,6 +1,6 @@
 # Prova del Wi-Fi su hardware reale
 
-`make test-wifi` verifica la stazione Wi-Fi del kernel con access point simulati; non inizializza la scheda PCIe vera. I driver `iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e` e `ath10k` hanno log per ogni fase, ma non sono ancora stati verificati su schede reali. Questa procedura raccoglie i dati che servono per capire sia un avvio riuscito sia il primo passo che si ferma.
+`make test-wifi` verifica la stazione Wi-Fi del kernel con access point simulati; non inizializza la scheda PCIe vera. I driver `iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e`, `ath10k` e `ath11k` hanno log per ogni fase, ma non sono ancora stati verificati su schede reali. Questa procedura raccoglie i dati che servono per capire sia un avvio riuscito sia il primo passo che si ferma.
 
 ## Schede coperte dai driver
 
@@ -9,8 +9,9 @@
 - **Realtek `rtw88`**: RTL8821CE (`10ec:b821`, `10ec:c821`), RTL8822BE (`10ec:b822`), RTL8822CE (`10ec:c822`, `10ec:c82f`) e RTL8723DE (`10ec:d723`); chiavette USB RTL8821CU/RTL8811CU, RTL8822BU, RTL8822CU e RTL8723DU (gli ID sono in `system/drivers/rtw88/driver.manifest`). Una chiavetta che si presenta come CD-ROM (`0bda:1a2b`) viene espulsa da `usbstorage` e dovrebbe tornare come scheda Wi-Fi (provato solo su una chiavetta emulata, `make test-modeswitch`): riporta se non succede.
 - **MediaTek `mt7921e`**: MT7921 (`14c3:7961`, `14c3:0608`), MT7922 (`14c3:7922`, `14c3:0616`), MT7920 (`14c3:7920`) e MT7925 (`14c3:7925`, `14c3:0717`); chiavette USB MT7921U (`0e8d:7961`, `3574:6211`, `0846:9060`, `0846:9065`, `35bc:0107`) e MT7925U (`0e8d:7925`, `0846:9050`, `0846:9072`).
 - **Qualcomm Atheros `ath10k`**: QCA6174 e QCA6164 (`168c:003e`, `168c:0041`) e QCA9377 (`168c:0042`).
+- **Qualcomm `ath11k`**: QCA6390 (`17cb:1101`) e WCN6855 (`17cb:1103`). A differenza degli altri non ha girato nemmeno su un modello: è probabile che si fermi a una delle prime fasi, e la riga con il motivo è il dato che serve.
 
-Gli altri modelli non sono coperti. Per le schede Wi-Fi 6 Qualcomm (QCA6390, WCN6855, QCN9074) c'è solo l'inizio di un driver, `ath11k`: riconosce la scheda e si ferma, senza registrare una radio.
+Gli altri modelli non sono coperti. QCN9074 (`17cb:1104`) è riconosciuta e rifiutata.
 
 Limiti noti, da non segnalare come guasti: i driver trasmettono solo alle velocità 802.11a/b/g, al più 54 Mb/s nominali (niente velocità Wi-Fi 4/5/6), niente canali DFS né 6 GHz; `rtw8852be` non fa le calibrazioni della radio e non carica le tabelle della potenza, quindi portata e segnale possono essere scarsi; `ath10k` può non far passare i dati cifrati se il firmware non ha la modalità raw. Nessun driver Wi-Fi segue la sospensione: `suspend check` lo dice e il computer non si sospende.
 
@@ -36,7 +37,7 @@ Il dettaglio mostra vendor/device PCI, subsystem, revisione e driver associato. 
 log 200
 ```
 
-Cerca i prefissi `iwlwifi:`, `rtw88:`, `rtw8852be:`, `mt7921e:` o `ath10k:`. Il completamento atteso è `stage 10: Wi-Fi radio ... registered` per Intel e `stage 20: Wi-Fi radio ... registered` per `rtw8852be`, `stage 9: Wi-Fi radio ... registered` per `rtw88`, `mt7921e` e `ath10k`. Se il driver si ferma prima, conserva anche le righe `stage N failed` e quelle immediatamente precedenti. `wifi status` indica se è stata registrata una radio fisica; una radio simulata viene descritta come `test radio over net<N>`.
+Cerca i prefissi `iwlwifi:`, `rtw88:`, `rtw8852be:`, `mt7921e:`, `ath10k:` o `ath11k:`. Il completamento atteso è `stage 10: Wi-Fi radio ... registered` per Intel e `stage 20: Wi-Fi radio ... registered` per `rtw8852be`, `stage 9: Wi-Fi radio ... registered` per `rtw88`, `mt7921e` e `ath10k`, `stage 8: Wi-Fi radio ... registered` per `ath11k`. Se il driver si ferma prima, conserva anche le righe `stage N failed` e quelle immediatamente precedenti. `wifi status` indica se è stata registrata una radio fisica; una radio simulata viene descritta come `test radio over net<N>`.
 
 Altre righe utili da riportare:
 

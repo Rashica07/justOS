@@ -1,9 +1,10 @@
-# Qualcomm Wi-Fi 6 cards on PCIe (QCA6390, WCN6855, QCN9074).
-# Not yet tried on a card. Only the first stages are written: see README.md.
+# Qualcomm Wi-Fi 6 cards on PCIe: QCA6390 and WCN6855 (firmware from
+# system/firmware/ath11k). QCN9074 is recognised and refused. Not yet tried
+# on a card. See README.md.
 name        = ath11k
-version     = 0.1.0
+version     = 0.2.0
 class       = network
-description = Qualcomm Wi-Fi 6 (ath11k): reset e firmware, primi stadi
+description = Qualcomm Wi-Fi 6 card (QCA6390, WCN6855)
 author      = justOS
 match       = pci 17cb:1101
 match       = pci 17cb:1103
