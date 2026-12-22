@@ -1,6 +1,6 @@
-//! AMD's display engine, DCN 2.0 to 3.0.3 (Radeon RX 5000 and 6000, Ryzen
-//! 4000/5000 graphics, Van Gogh): from a framebuffer in video memory to the
-//! monitors. Here are the clocks, the pipes and the timing; `dcn_out.rs` has
+//! AMD's display engine, DCN 1.0 to 3.2.1 (Radeon RX 5000 to 7000, the
+//! graphics of Ryzen 2000 to 7000, Van Gogh): from a framebuffer in video
+//! memory to the monitors. Here are the clocks, the pipes and the timing; `dcn_out.rs` has
 //! the connectors and what goes down the cable.
 //!
 //! One pipe reads the framebuffer (HUBP), converts it (DPP), hands it to the
@@ -8,12 +8,13 @@
 //! sends it on. They come in equal numbers: pipe `n` here is always HUBP,
 //! DPP, MPCC, OPP and OTG `n`.
 //!
-//! The sequences follow Linux's amdgpu display code (`dc/dcn20`, `dc/dcn30`,
-//! MIT licensed). They have never run on a real card.
+//! The sequences follow Linux's amdgpu display code (`dc/dcn10` to
+//! `dc/dcn32`, MIT licensed). They have never run on a real card.
 
 use crate::atom::{Atom, Card};
 use crate::dcn_out::{Output, Sink};
 use crate::dcn_regs::{self as regs, Version};
+use crate::dmub::Dmub;
 use crate::monitor::Timing;
 use alloc::format;
 use alloc::string::String;
@@ -126,6 +127,8 @@ pub struct Dcn<C: Card> {
     pub(crate) lit: Vec<Lit>,
     /// DCN 1.0: the DPPs run at half of DISPCLK.
     half: bool,
+    /// The display microcontroller, on the engines that have one to talk to.
+    pub(crate) dmub: Option<Dmub>,
     /// The picture the firmware left, until the first layout of our own:
     /// which outputs it lights.
     firmware: Option<Vec<usize>>,
@@ -324,7 +327,8 @@ impl<C: Card> Dcn<C> {
 impl<C: Card> Dcn<C> {
     /// Looks at the display engine without changing its picture. `base` are
     /// the segments of its registers, `pipes` how many the chip was made with.
-    pub fn new(c: C, v: &'static Version, base: [u32; 5], pipes: usize, bios: Vec<u8>, memory: Memory) -> Result<Dcn<C>, String> {
+    /// DCN 3.1 and later need `dmub`, the others have no use for it.
+    pub fn new(c: C, v: &'static Version, base: [u32; 5], pipes: usize, bios: Vec<u8>, memory: Memory, dmub: Option<Dmub>) -> Result<Dcn<C>, String> {
         let atom = Atom::new(bios).map_err(|e| format!("the video BIOS: {e:?}"))?;
         let mut d = Dcn {
             c,
@@ -337,9 +341,11 @@ impl<C: Card> Dcn<C> {
             disp_khz: 0,
             dp_ref_khz: match v.name {
                 "2.0.0" => 700_000,
-                "1.0" | "2.1.0" | "3.0.1" => 600_000,
+                "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" | "3.1.6" => 600_000,
+                "3.2.0" | "3.2.1" => 716_666,
                 _ => 730_000,
             },
+            dmub,
             pipes: Vec::new(),
             outs: Vec::new(),
             lit: Vec::new(),
@@ -347,10 +353,14 @@ impl<C: Card> Dcn<C> {
             firmware: None,
             notes: Vec::new(),
         };
+        if d.recent() != d.dmub.is_some() {
+            return Err(String::from("the display microcontroller has no firmware"));
+        }
         d.clocks()?;
         let broken = get!(d, CC_DC_PIPE_DIS[0], DC_PIPE_DIS);
         d.pipes = (0..pipes).filter(|&n| broken >> n & 1 == 0 && has!(d, OTG0_OTG_CONTROL[n]) && has!(d, HUBP0_DCHUBP_CNTL[n])).collect();
         d.find_outputs()?;
+        d.start_dmub()?;
         let shown = d.firmware_outputs();
         if !shown.is_empty() {
             d.firmware = Some(shown);
@@ -362,7 +372,9 @@ impl<C: Card> Dcn<C> {
     fn clocks(&mut self) -> Result<(), String> {
         let mut vco = match self.v.name {
             "2.0.0" => 3_850_000,
-            "1.0" | "2.1.0" | "3.0.1" => 3_600_000,
+            "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" => 3_600_000,
+            "3.1.6" => 2_500_000,
+            "3.2.0" | "3.2.1" => 4_300_000,
             _ => 3_650_000,
         };
         if let Some((at, 4, minor)) = self.atom.table(27) {
@@ -419,6 +431,12 @@ impl<C: Card> Dcn<C> {
         self.v.name == "1.0"
     }
 
+    /// DCN 3.1 and later: transmitters and clocks through the DMUB, and the
+    /// hub's buffer shared out by the driver.
+    pub(crate) fn recent(&self) -> bool {
+        self.v.name >= "3.1"
+    }
+
     pub(crate) fn us(&mut self, n: u32) {
         self.c.delay_us(n)
     }
@@ -435,13 +453,18 @@ impl<C: Card> Dcn<C> {
     // Pipes
 
     fn power_pipe(&mut self, p: usize) {
-        let old = get!(self, DC_IP_REQUEST_CNTL[0], IP_REQUEST_EN);
+        // DCN 3.2 has no such request for its pipes.
+        let old = if self.v.name >= "3.2" { 1 } else { get!(self, DC_IP_REQUEST_CNTL[0], IP_REQUEST_EN) };
         if old == 0 {
             set!(self, DC_IP_REQUEST_CNTL[0], IP_REQUEST_EN: 1);
         }
-        for domain in [2 * p + 1, 2 * p] {
-            set!(self, DOMAIN0_PG_CONFIG[domain], DOMAIN0_POWER_GATE: 0);
-            if !wait!(self, DOMAIN0_PG_STATUS[domain], DOMAIN0_PGFSM_PWR_STATUS == 0, 10_000) {
+        // DPP and HUBP apart, or since DCN 3.1 the pipe whole.
+        let domains = if self.recent() { p..p + 1 } else { 2 * p..2 * p + 2 };
+        for domain in domains.rev() {
+            set!(self, DOMAIN0_PG_CONFIG[domain], DOMAIN0_POWER_GATE: 0, DOMAIN_POWER_GATE: 0);
+            if !wait!(self, DOMAIN0_PG_STATUS[domain], DOMAIN0_PGFSM_PWR_STATUS == 0, 10_000)
+                || !wait!(self, DOMAIN0_PG_STATUS[domain], DOMAIN_PGFSM_PWR_STATUS == 0, 10_000)
+            {
                 self.note(format!("power domain {domain} does not come up"));
             }
         }
@@ -457,6 +480,38 @@ impl<C: Card> Dcn<C> {
         }
         // The DPP runs at its full clock, not at a part of it.
         nth!(self, DPPCLK_DTO_CTRL[0], DPPCLK0_DTO_ENABLE << 4 * p, 0);
+    }
+
+    /// Shares the hub's buffer out (DCN 3.1 on): 192 KiB for each pipe, and
+    /// the rest for the compressed data this driver never has.
+    fn share_buffer(&mut self) {
+        // In segments of 64 KiB.
+        let total = match self.v.name {
+            _ if !self.recent() => return,
+            "3.1.2" | "3.1.4" => 28,
+            "3.1.5" | "3.1.6" => 16,
+            _ => 20,
+        };
+        let want = |d: &Self, p: usize| if d.pipes.contains(&p) { 3 } else { 0 };
+        let rest = total - 3 * self.pipes.len() as u32;
+        if get!(self, DCHUBBUB_COMPBUF_CTRL[0], COMPBUF_SIZE) > rest {
+            set!(self, DCHUBBUB_COMPBUF_CTRL[0], COMPBUF_SIZE: rest);
+            wait!(self, DCHUBBUB_COMPBUF_CTRL[0], COMPBUF_SIZE_CURRENT == rest, 1000);
+        }
+        // Whoever has too much gives first.
+        for gives in [true, false] {
+            for p in 0..4 {
+                let size = want(self, p);
+                if (get!(self, DCHUBBUB_DET0_CTRL[p], DET0_SIZE) > size) == gives {
+                    set!(self, DCHUBBUB_DET0_CTRL[p], DET0_SIZE: size);
+                    if !wait!(self, DCHUBBUB_DET0_CTRL[p], DET0_SIZE_CURRENT == size, 1000) {
+                        self.note(format!("pipe {p} does not get its buffer"));
+                    }
+                }
+            }
+        }
+        set!(self, DCHUBBUB_COMPBUF_CTRL[0], COMPBUF_SIZE: rest);
+        set!(self, COMPBUF_RESERVED_SPACE[0], COMPBUF_RESERVED_SPACE_64B: 256, COMPBUF_RESERVED_SPACE_ZS: 64);
     }
 
     /// The pipe reads nothing and the blender forgets it.
@@ -497,7 +552,8 @@ impl<C: Card> Dcn<C> {
             wr!(self, HUBP0_HUBPREQ_DEBUG_DB[p], 1 << 8);
             wr!(self, HUBP0_HUBPREQ_DEBUG[p], 1 << 26);
         }
-        set!(self, HUBP0_DCHUBP_CNTL[p], HUBP_VREADY_AT_OR_AFTER_VSYNC: early, HUBP_VTG_SEL: p);
+        set!(self, HUBP0_DCHUBP_CNTL[p], HUBP_VREADY_AT_OR_AFTER_VSYNC: early, HUBP_VTG_SEL: p, HUBP_UNBOUNDED_REQ_MODE: 0);
+        set!(self, HUBP0_DCHUBP_MALL_CONFIG[p], USE_MALL_SEL: 0, USE_MALL_FOR_CURSOR: 0);
         put!(self, HUBPRET0_HUBPRET_CONTROL[p], DET_BUF_PLANE1_BASE_ADDRESS: 0, CROSSBAR_SRC_CB_B: 2, CROSSBAR_SRC_CR_R: 3);
         put!(self, HUBPREQ0_DCN_EXPANSION_MODE[p], DRQ_EXPANSION_MODE: 2, PRQ_EXPANSION_MODE: 1, MRQ_EXPANSION_MODE: 1, CRQ_EXPANSION_MODE: 1);
         put!(
@@ -616,6 +672,9 @@ impl<C: Card> Dcn<C> {
         put!(self, MPCC0_MPCC_BOT_GAIN_OUTSIDE[p], MPCC_BOT_GAIN_OUTSIDE: 0x1f000);
         set!(self, MPCC_OGAM0_MPCC_OGAM_CONTROL[p], MPCC_OGAM_MODE: 0);
         set!(self, MPCC_OGAM0_MPCC_OGAM_MODE[p], MPCC_OGAM_MODE: 0);
+        set!(self, MPCC_MCM0_MPCC_MCM_SHAPER_CONTROL[p], MPCC_MCM_SHAPER_LUT_MODE: 0);
+        set!(self, MPCC_MCM0_MPCC_MCM_3DLUT_MODE[p], MPCC_MCM_3DLUT_MODE: 0);
+        set!(self, MPCC_MCM0_MPCC_MCM_1DLUT_CONTROL[p], MPCC_MCM_1DLUT_MODE: 0);
         put!(self, MPCC0_MPCC_TOP_SEL[p], MPCC_TOP_SEL: p);
         put!(self, MPCC0_MPCC_OPP_ID[p], MPCC_OPP_ID: p);
         set!(self, MPCC0_MPCC_UPDATE_LOCK_SEL[p], MPCC_UPDATE_LOCK_SEL: p);
@@ -657,7 +716,7 @@ impl<C: Card> Dcn<C> {
         set!(self, OTG0_OTG_V_SYNC_A_CNTL[p], OTG_V_SYNC_A_POL: !t.vsync_positive);
         set!(self, OTG0_OTG_INTERLACE_CONTROL[p], OTG_INTERLACE_ENABLE: 0);
         set!(self, OTG0_OTG_CONTROL[p], OTG_START_POINT_CNTL: dp, OTG_FIELD_NUMBER_CNTL: 0, OTG_OUT_MUX: 0);
-        set!(self, OTG0_OTG_H_TIMING_CNTL[p], OTG_H_TIMING_DIV_MODE: 0, OTG_H_TIMING_DIV_BY2: 0);
+        set!(self, OTG0_OTG_H_TIMING_CNTL[p], OTG_H_TIMING_DIV_MODE: 0, OTG_H_TIMING_DIV_MODE_MANUAL: 0, OTG_H_TIMING_DIV_BY2: 0);
         set!(self, VTG0_CONTROL[p], VTG0_ENABLE: 0);
         put!(self, OTG0_OTG_VSTARTUP_PARAM[p], VSTARTUP_START: c.startup);
         put!(self, OTG0_OTG_VUPDATE_PARAM[p], VUPDATE_OFFSET: c.update_offset, VUPDATE_WIDTH: c.update_width);
@@ -723,11 +782,17 @@ impl<C: Card> Dcn<C> {
     fn start_timing(&mut self, p: usize) {
         set!(self, VTG0_CONTROL[p], VTG0_ENABLE: 1);
         set!(self, ODM0_OPTC_INPUT_GLOBAL_CONTROL[p], OPTC_UNDERFLOW_CLEAR: 1);
-        set!(self, OTG0_OTG_CONTROL[p], OTG_DISABLE_POINT_CNTL: 3, OTG_MASTER_EN: 1);
+        let point = if self.recent() { 2 } else { 3 };
+        set!(self, OTG0_OTG_CONTROL[p], OTG_DISABLE_POINT_CNTL: point, OTG_MASTER_EN: 1);
     }
 
     fn stop_timing(&mut self, p: usize) {
-        set!(self, OTG0_OTG_CONTROL[p], OTG_DISABLE_POINT_CNTL: 3, OTG_MASTER_EN: 0);
+        if self.v.name >= "3.2" {
+            set!(self, ODM0_OPTC_DATA_SOURCE_SELECT[p], OPTC_SEG0_SRC_SEL: 0xf, OPTC_SEG1_SRC_SEL: 0xf, OPTC_SEG2_SRC_SEL: 0xf, OPTC_SEG3_SRC_SEL: 0xf, OPTC_NUM_OF_INPUT_SEGMENT: 0);
+            set!(self, ODM0_OPTC_MEMORY_CONFIG[p], OPTC_MEM_SEL: 0);
+        }
+        let point = if self.recent() { 2 } else { 3 };
+        set!(self, OTG0_OTG_CONTROL[p], OTG_DISABLE_POINT_CNTL: point, OTG_MASTER_EN: 0);
         set!(self, VTG0_CONTROL[p], VTG0_ENABLE: 0);
         if !wait!(self, OTG0_OTG_CLOCK_CONTROL[p], OTG_BUSY == 0, 100_000) {
             self.note(format!("timing generator {p} does not stop"));
@@ -782,6 +847,7 @@ impl<C: Card> Dcn<C> {
             self.power_pipe(p);
             self.stop_pipe(p);
         }
+        self.share_buffer();
         // What the hub thinks video memory is (the firmware's, normally).
         put!(self, DCN_VM_FB_LOCATION_BASE[0], FB_BASE: self.memory.start >> 24);
         put!(self, DCN_VM_FB_LOCATION_TOP[0], FB_TOP: self.memory.end >> 24);

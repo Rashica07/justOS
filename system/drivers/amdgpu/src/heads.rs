@@ -14,6 +14,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use amd_gpu::atom::{Atom, Card};
 use amd_gpu::dcn::{Dcn, Head, Memory, Surface};
+use amd_gpu::dmub::Dmub;
 use amd_gpu::hwid;
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicPtr, Ordering};
@@ -240,6 +241,8 @@ pub struct Place {
     pub area: (u64, u64),
     /// The kernel's number for the firmware's screen, and that screen.
     pub screen: Option<(u32, Framebuffer)>,
+    /// The display microcontroller, for the engines that need it.
+    pub dmub: Option<Dmub>,
 }
 
 /// Looks at the display engine and offers its monitors to the kernel.
@@ -252,7 +255,7 @@ pub fn start(r: &Regs, p: Place, register: impl FnOnce() -> Option<u32>) -> Resu
     let mmio = Mmio::map(p.registers.0, p.registers.1 as usize).ok_or("cannot map the registers")?;
     let io = Io { mmio, size: p.registers.1 as usize };
     let base = core::array::from_fn(|i| r.base(hwid::DMU, i));
-    let mut dcn = Dcn::new(io, regs, base, pipes, bios, p.memory)?;
+    let mut dcn = Dcn::new(io, regs, base, pipes, bios, p.memory, p.dmub)?;
     tell(&mut dcn);
     let connected = dcn.outputs().iter().flatten().count();
     let virt = justdrv::map_framebuffer(p.window + p.area.0, p.area.1 as usize).ok_or("cannot map the framebuffer")?;

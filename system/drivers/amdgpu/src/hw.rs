@@ -15,6 +15,7 @@ pub mod atom;
 pub mod dcn;
 pub mod dcn_out;
 pub mod dcn_regs;
+pub mod dmub;
 #[cfg(test)]
 mod dcn_test;
 #[allow(dead_code)]
@@ -146,6 +147,9 @@ pub mod reg {
     pub const HDP_MEM_COHERENCY_FLUSH_CNTL: u32 = 0xf7;
     // HDP segment 0.
     pub const HDP_READ_CACHE_INVALIDATE: u32 = 0xd1;
+    /// NBIF segment 2, after RDNA2: the byte address where the register that
+    /// flushes the HDP appears.
+    pub const REMAP_HDP_MEM_FLUSH_CNTL: u32 = 0x12d;
 
     // MP0 segment 0: the PSP mailbox.
     pub const C2PMSG_35: u32 = 0x63;
@@ -364,8 +368,8 @@ pub const RAVEN_STRAP: u32 = 0xd2f;
 // The display engine and the video BIOS
 
 /// The registers of display engine `version` and how many pipes it was made
-/// with. Newer ones (3.1 on) leave their transmitters to a microcontroller,
-/// which this driver does not speak to.
+/// with. Those from 3.1 on leave their transmitters to a microcontroller: see
+/// [`display_firmware`].
 pub fn display_engine(version: (u8, u8, u8)) -> Option<(&'static dcn_regs::Version, usize)> {
     Some(match version {
         (1, 0, 0) => (&dcn_regs::DCN_1_0, 4),
@@ -377,6 +381,44 @@ pub fn display_engine(version: (u8, u8, u8)) -> Option<(&'static dcn_regs::Versi
         (3, 0, 1) => (&dcn_regs::DCN_3_0_1, 4),
         (3, 0, 2) => (&dcn_regs::DCN_3_0_2, 5),
         (3, 0, 3) => (&dcn_regs::DCN_3_0_3, 2),
+        (3, 1, 2 | 3) => (&dcn_regs::DCN_3_1_2, 4),
+        (3, 1, 4) => (&dcn_regs::DCN_3_1_4, 4),
+        (3, 1, 5) => (&dcn_regs::DCN_3_1_5, 4),
+        (3, 1, 6) => (&dcn_regs::DCN_3_1_6, 4),
+        (3, 2, 0) => (&dcn_regs::DCN_3_2_0, 4),
+        (3, 2, 1) => (&dcn_regs::DCN_3_2_1, 4),
+        _ => return None,
+    })
+}
+
+/// The firmware of display engine `version`'s microcontroller, a file of
+/// linux-firmware's `amdgpu` folder.
+pub fn display_firmware(version: (u8, u8, u8)) -> Option<&'static str> {
+    Some(match version {
+        (3, 1, 2 | 3) => "yellow_carp_dmcub",
+        (3, 1, 4) => "dcn_3_1_4_dmcub",
+        (3, 1, 5) => "dcn_3_1_5_dmcub",
+        (3, 1, 6) => "dcn_3_1_6_dmcub",
+        (3, 2, 0) => "dcn_3_2_0_dmcub",
+        (3, 2, 1) => "dcn_3_2_1_dmcub",
+        _ => return None,
+    })
+}
+
+/// What security processor (MP0) `version` needs before it loads firmware:
+/// the segment of its mailbox, the file, and whether the file is the
+/// processor's whole firmware (cards) or only its table of contents (inside
+/// a processor, where the computer's firmware started it).
+pub fn security_firmware(version: (u8, u8, u8)) -> Option<(usize, &'static str, bool)> {
+    Some(match version {
+        (13, 0, 0) => (0, "psp_13_0_0_sos", true),
+        (13, 0, 7) => (0, "psp_13_0_7_sos", true),
+        (13, 0, 10) => (0, "psp_13_0_10_sos", true),
+        (13, 0, 1 | 3) => (0, "yellow_carp_toc", false),
+        (13, 0, 4) => (1, "psp_13_0_4_toc", false),
+        (13, 0, 5) => (0, "psp_13_0_5_toc", false),
+        (13, 0, 8) => (0, "psp_13_0_8_toc", false),
+        (13, 0, 11) => (0, "psp_13_0_11_toc", false),
         _ => return None,
     })
 }
@@ -401,6 +443,10 @@ pub fn memory_place(version: (u8, u8, u8)) -> Option<(usize, u32, u32, u32)> {
         (9, ..) => (0, 0x82c, 0x82d, 0x817),
         (2, 0 | 1, _) => (0, 0x86c, 0x86d, 0x857),
         (2, 3 | 4, _) => (1, 0x8ec, 0x8ed, 0x8d7),
+        (3, 0, 0) => (0, 0x8ec, 0x8ed, 0x8d7),
+        (3, 0, 1) => (1, 0x8ec, 0x8ed, 0x8d7),
+        (3, 0, 2) => (0, 0x86c, 0x86d, 0x857),
+        (3, 3, 0) => (1, 0x9ec, 0x9ed, 0x9d7),
         _ => return None,
     })
 }
@@ -409,7 +455,8 @@ pub fn memory_place(version: (u8, u8, u8)) -> Option<(usize, u32, u32, u32)> {
 pub fn rom_place(version: (u8, u8, u8)) -> Option<(u32, u32)> {
     match version {
         (11, 0, 0 | 2 | 3 | 4 | 7 | 8) => Some((0xe4, 0xe5)),
-        (11, 0, 6 | 10 | 11) => Some((0xe5, 0xe6)),
+        (11, 0, 6 | 10 | 11) | (11, 5, 0) | (13, 0, 1 | 2 | 9 | 10) => Some((0xe5, 0xe6)),
+        (13, 0, 6 | 8) | (14, 0, 0) => Some((0xe4, 0xe5)),
         _ => None,
     }
 }
@@ -478,19 +525,27 @@ pub fn mec_payload(f: &[u8]) -> Option<&[u8]> {
     slice(f, h.array_offset, h.ucode_size.checked_sub(jt * 4)?)
 }
 
-/// The parts of the PSP's own firmware (`psp_firmware_header_v1_3`).
+/// The parts of the PSP's own firmware (`psp_firmware_header_v1_3` and
+/// `v2_0`).
 #[derive(Debug)]
 pub struct Sos<'a> {
     pub sys: &'a [u8],
     pub sos: &'a [u8],
     pub kdb: Option<&'a [u8]>,
     pub spl: Option<&'a [u8]>,
+    pub toc: Option<&'a [u8]>,
+    pub soc: Option<&'a [u8]>,
+    pub intf: Option<&'a [u8]>,
+    pub dbg: Option<&'a [u8]>,
+    pub ras: Option<&'a [u8]>,
 }
 
 pub fn sos_parts(f: &[u8]) -> Option<Sos<'_>> {
     let h = fw_header(f)?;
-    if h.version.0 != 1 {
-        return None;
+    match h.version.0 {
+        1 => {}
+        2 => return sos_parts_v2(f, h.array_offset),
+        _ => return None,
     }
     let start = h.array_offset;
     let sos_off = u32_at(f, 36)?;
@@ -506,6 +561,54 @@ pub fn sos_parts(f: &[u8]) -> Option<Sos<'_>> {
         sos: slice(f, start.checked_add(sos_off)?, u32_at(f, 40)?)?,
         kdb: if h.version.1 >= 1 { part(56) } else { None },
         spl: if h.version.1 >= 3 { part(68) } else { None },
+        toc: None,
+        soc: None,
+        intf: None,
+        dbg: None,
+        ras: None,
+    })
+}
+
+impl<'a> Sos<'a> {
+    /// What the PSP's bootloader is given, in order: name, command, image.
+    pub fn steps(&self) -> Vec<(&'static str, u32, &'a [u8])> {
+        let part = |name, cmd, data: Option<&'a [u8]>| data.map(|d| (name, cmd, d));
+        [
+            part("key database", bl::LOAD_KEY_DATABASE, self.kdb),
+            part("SPL table", bl::LOAD_TOS_SPL_TABLE, self.spl),
+            part("system driver", bl::LOAD_SYSDRV, Some(self.sys)),
+            part("SoC driver", bl::LOAD_SOCDRV, self.soc),
+            part("interface driver", bl::LOAD_INTFDRV, self.intf),
+            part("debug driver", bl::LOAD_DBGDRV, self.dbg),
+            part("RAS driver", bl::LOAD_RASDRV, self.ras),
+            part("secure OS", bl::LOAD_SOSDRV, Some(self.sos)),
+        ]
+        .into_iter()
+        .flatten()
+        .collect()
+    }
+}
+
+/// `psp_firmware_header_v2_0`: a list of parts, each with its type.
+fn sos_parts_v2(f: &[u8], start: u32) -> Option<Sos<'_>> {
+    let count = u32_at(f, 32)?;
+    if count > 64 {
+        return None;
+    }
+    let part = |kind: u32| -> Option<&[u8]> {
+        let at = (0..count as usize).map(|i| 36 + i * 16).find(|&at| u32_at(f, at) == Some(kind))?;
+        slice(f, start.checked_add(u32_at(f, at + 8)?)?, u32_at(f, at + 12)?).filter(|p| !p.is_empty())
+    };
+    Some(Sos {
+        sos: part(1)?,
+        sys: part(2)?,
+        kdb: part(3),
+        toc: part(4),
+        spl: part(5),
+        soc: part(7),
+        intf: part(8),
+        dbg: part(9),
+        ras: part(10),
     })
 }
 
@@ -528,6 +631,7 @@ pub mod fw {
     pub const SE0_TAP_DELAYS: u32 = 28;
     pub const SE1_TAP_DELAYS: u32 = 29;
     pub const RLC_DRAM_BOOT: u32 = 48;
+    pub const DMUB: u32 = 51;
     pub const SE2_TAP_DELAYS: u32 = 65;
     pub const SE3_TAP_DELAYS: u32 = 66;
 }
@@ -609,6 +713,10 @@ pub mod bl {
     pub const LOAD_SYSDRV: u32 = 0x1_0000;
     pub const LOAD_SOSDRV: u32 = 0x2_0000;
     pub const LOAD_KEY_DATABASE: u32 = 0x8_0000;
+    pub const LOAD_SOCDRV: u32 = 0xb_0000;
+    pub const LOAD_DBGDRV: u32 = 0xc_0000;
+    pub const LOAD_INTFDRV: u32 = 0xd_0000;
+    pub const LOAD_RASDRV: u32 = 0xe_0000;
     pub const LOAD_TOS_SPL_TABLE: u32 = 0x1000_0000;
 }
 
@@ -624,9 +732,12 @@ pub const TMR_SIZE: u32 = 0x40_0000;
 
 pub const CMD_SETUP_TMR: u32 = 5;
 pub const CMD_LOAD_IP_FW: u32 = 6;
+pub const CMD_LOAD_TOC: u32 = 0x20;
 pub const CMD_AUTOLOAD_RLC: u32 = 0x21;
 /// The response status inside the command buffer.
 pub const RESP_STATUS: usize = 864;
+/// How big a trusted memory region the table of contents asks for.
+pub const RESP_TMR_SIZE: usize = 880;
 pub const CMD_BYTES: usize = 1024;
 
 fn lo(v: u64) -> u32 {
@@ -844,6 +955,37 @@ mod tests {
         assert_eq!(p.spl.unwrap()[0], 0xdd);
     }
 
+    #[test]
+    fn parses_a_list_of_psp_parts() {
+        let mut f = vec![0u8; 0x400];
+        put32(&mut f, 0, 0x400);
+        put16(&mut f, 8, 2);
+        put32(&mut f, 24, 0x100);
+        put32(&mut f, 32, 5);
+        for (i, kind) in [2u32, 1, 4, 7, 9].into_iter().enumerate() {
+            put32(&mut f, 36 + i * 16, kind);
+            put32(&mut f, 36 + i * 16 + 8, i as u32 * 0x40);
+            put32(&mut f, 36 + i * 16 + 12, if kind == 9 { 0 } else { 0x40 });
+            f[0x100 + i * 0x40] = kind as u8;
+        }
+        let p = sos_parts(&f).unwrap();
+        assert_eq!(p.toc.unwrap()[0], 4);
+        let order: Vec<_> = p.steps().iter().map(|s| (s.1, s.2[0])).collect();
+        assert_eq!(order, [(bl::LOAD_SYSDRV, 2), (bl::LOAD_SOCDRV, 7), (bl::LOAD_SOSDRV, 1)]);
+        put32(&mut f, 36 + 12, 0x1000);
+        assert!(sos_parts(&f).is_none());
+    }
+
+    /// Every engine with a microcontroller has its firmware's name.
+    #[test]
+    fn microcontroller_files() {
+        for (a, b, c) in (1..5).flat_map(|a| (0..8).flat_map(move |b| (0..8).map(move |c| (a, b, c)))) {
+            let recent = display_engine((a, b, c)).is_some() && (a, b) >= (3, 1);
+            assert_eq!(display_firmware((a, b, c)).is_some(), recent, "{a}.{b}.{c}");
+        }
+        assert!(security_firmware((11, 0, 7)).is_none());
+    }
+
     /// The first words of the real sienna_cichlid_me.bin.
     #[test]
     fn real_header() {
@@ -881,6 +1023,27 @@ mod tests {
             println!("{chip}: {:?}", plan.iter().map(|l| (l.name, l.data.len())).collect::<Vec<_>>());
             println!("  sys {} sos {} kdb {:?} spl {:?}", p.sys.len(), p.sos.len(), p.kdb.map(|v| v.len()), p.spl.map(|v| v.len()));
             assert!(plan.len() >= 15 && p.kdb.is_some() && p.spl.is_some());
+        }
+    }
+
+    /// The same for the display microcontrollers and what the PSP needs first.
+    #[test]
+    fn real_display_files() {
+        let Ok(dir) = std::env::var("AMDGPU_FIRMWARE") else { return };
+        let get = |n: &str| std::fs::read(format!("{dir}/{n}.bin")).unwrap_or_else(|e| panic!("{n}: {e}"));
+        for v in [(3, 1, 2), (3, 1, 4), (3, 1, 5), (3, 1, 6), (3, 2, 0), (3, 2, 1)] {
+            let name = display_firmware(v).unwrap();
+            let f = dmub::Firmware::parse(&get(name)).unwrap();
+            println!("{name}: image {}, state {:#x}, trace {:#x}", f.image.len(), f.state, f.trace);
+            assert!((1 << 16..1 << 20).contains(&f.image.len()));
+        }
+        for c in [0, 1, 3, 4, 5, 7, 8, 10, 11] {
+            let (_, name, whole) = security_firmware((13, 0, c)).unwrap();
+            let f = get(name);
+            let sos = whole.then(|| sos_parts(&f).unwrap());
+            let toc = sos.as_ref().map_or_else(|| payload(&f), |s| s.toc).unwrap();
+            println!("{name}: contents {}, {:?}", toc.len(), sos.map(|s| s.steps().iter().map(|p| (p.0, p.2.len())).collect::<Vec<_>>()));
+            assert!(!toc.is_empty() && toc.len() < 1 << 20);
         }
     }
 

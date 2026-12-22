@@ -13,7 +13,8 @@ Driver per le schede AMD Radeon RX 6000 (RDNA2): Navi 21 (RX 6800, 6800 XT,
 3. Legge la tabella di discovery (64 KiB sotto la cima della memoria video,
    tramite `MM_INDEX`/`MM_DATA`): versione e indirizzi di ogni blocco IP. Se
    non si legge usa gli indirizzi noti dei Navi 2x.
-   Poi accende i monitor (vedi sotto), senza bisogno di firmware.
+   Poi accende i monitor (vedi sotto), sulle RX 6000 senza bisogno di
+   firmware.
 4. Carica i firmware da `sys:/system/firmware/amdgpu/`
    (`<chip>_{sos,smc,sdma,ce,pfp,me,mec,mec2,rlc}.bin`).
 5. Fa vedere la memoria video ai due hub (GC e MM) tramite l'apertura di
@@ -41,6 +42,8 @@ monitor; `src/dcn.rs` e `src/dcn_out.rs` guidano il motore video.
 | DCN 2.1 | Ryzen 4000 e 5000 con grafica Vega (Renoir, Cezanne) |
 | DCN 3.0.0, 3.0.2, 3.0.3 | RX 6000 |
 | DCN 3.0.1 | Van Gogh |
+| DCN 3.1.2 – 3.1.6 | Ryzen 6000 e 7000 con grafica integrata (Rembrandt, Phoenix, Raphael, Mendocino) |
+| DCN 3.2.0, 3.2.1 | RX 7000 (Navi 31, 32, 33) |
 
 - Le uscite e i programmi che accendono i trasmettitori vengono dal BIOS
   video (byte-code ATOM, `src/atom.rs`), cercato nella tabella ACPI `VFCT`,
@@ -53,11 +56,22 @@ monitor; `src/dcn.rs` e `src/dcn_out.rs` guidano il motore video.
   numero PCI. I loro DPP restano a metà di DISPCLK sopra i 400 MHz, se il
   firmware non ne usa già uno a clock pieno: un monitor 4K a 60 Hz può
   ricevere una misura più bassa.
+- Da DCN 3.1 in poi i trasmettitori li guida un microcontrollore (DMUB,
+  `src/dmub.rs`). Il suo firmware lo può caricare solo il PSP, quindi anche su
+  queste schede il driver apre il ring del PSP (sulle RX 7000 avviando prima
+  il sOS, se dorme) e gli passa l'indice (TOC), la regione protetta e il
+  firmware `*_dmcub.bin`. Succede all'avvio, anche se la disposizione resta
+  quella del firmware. Se manca un file non si tocca niente e il registro
+  dice quale.
+- Le porte USB-C di queste schede vanno come DisplayPort se l'adattatore è
+  in quella modalità. Niente USB4 né Thunderbolt. Con i firmware DMUB
+  4.0.0 – 4.0.10 su DCN 3.1.2 e 3.1.4 non si sa quante linee ha la porta.
 - I registri di `src/dcn_regs.rs` sono generati da `gen/dcn_regs.py` a
   partire dalle intestazioni di Linux (licenza MIT).
 
 I test usano una scheda finta che rifiuta i registri sconosciuti e un BIOS
 finto: dicono che la sequenza è quella voluta, non che un monitor si accenda.
+Con `AMDGPU_FIRMWARE=<cartella>` leggono anche i file di firmware veri.
 
 Ogni passo scrive `amdgpu stage N` nel registro di sistema (`log save` lo
 copia su una chiavetta).
@@ -67,9 +81,8 @@ copia su una chiavetta).
 - Le code compute e SDMA per i programmi, gli interrupt (IH), il reset, la
   gestione dei consumi, il video.
 - Il motore grafico delle altre generazioni AMD.
-- I monitor delle schede con DCE (Polaris, Vega) e DCN 3.1 e
-  successivi (Ryzen 6000 in poi, RX 7000 e 9000), che passano da un
-  microcontrollore (DMUB): lì resta lo schermo del firmware.
+- I monitor delle schede con DCE (RX 400 e 500, Vega e precedenti) e con DCN
+  3.5 e successivi (Ryzen AI 300, RX 9000): lì resta lo schermo del firmware.
 - DisplayPort MST, DSC, HDR, frequenze sopra quelle che i clock del firmware
   reggono; un secondo adattatore AMD tiene lo schermo del firmware.
 
@@ -88,6 +101,6 @@ Non è ancora stato provato su hardware.
 - `src/hw.rs` (libreria `amd_gpu`, testata sul computer di sviluppo): tabella
   dei chip, registri, parsing della discovery e dei firmware, comandi PSP,
   pacchetti SDMA.
-- `src/atom.rs`, `src/dcn*.rs` (stessa libreria): BIOS video e monitor.
+- `src/atom.rs`, `src/dcn*.rs`, `src/dmub.rs` (stessa libreria): BIOS video e monitor.
 - `src/main.rs`: il driver, con le fasi sopra; `src/heads.rs`: i monitor per
   il kernel; `src/engine.rs`: il motore grafico.

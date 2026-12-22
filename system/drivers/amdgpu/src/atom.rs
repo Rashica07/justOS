@@ -78,6 +78,10 @@ struct Run {
 }
 
 impl Atom {
+    pub(crate) fn bios(&self) -> &[u8] {
+        &self.bios
+    }
+
     pub fn new(bios: Vec<u8>) -> Result<Atom, Error> {
         let mut a = Atom {
             bios,

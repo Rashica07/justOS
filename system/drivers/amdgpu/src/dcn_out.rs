@@ -2,13 +2,15 @@
 //! behind them (DisplayPort's AUX channel, I2C) and the two ends of the cable
 //! engine (the stream encoder, "front end", and the link encoder, "back
 //! end"). The PHYs themselves are driven by the video BIOS's own tables, as
-//! Linux does up to DCN 3.0.
+//! Linux does up to DCN 3.0; from 3.1 on by the display microcontroller, which
+//! gets the same orders (`dmub.rs`).
 //!
 //! No sound goes down the cable, and one DisplayPort connector carries one
 //! monitor (no MST).
 
 use crate::atom::Card;
 use crate::dcn::{addr, get, has, nth, put, set, wait, wr, Dcn};
+use crate::dmub;
 use crate::monitor::{self, Monitor, Timing};
 use alloc::format;
 use alloc::string::String;
@@ -32,6 +34,8 @@ const POWER_ON: u8 = 12;
 const MODE_DP: u32 = 0;
 const MODE_DVI: u32 = 2;
 const MODE_HDMI: u32 = 3;
+/// The connector's number for the video BIOS.
+const USB_C: u16 = 24;
 /// Above this an HDMI link is scrambled, its clock divided by 4 (HDMI 2.0).
 const SCRAMBLED_KHZ: u32 = 340_000;
 
@@ -150,11 +154,14 @@ impl<C: Card> Dcn<C> {
 
     pub(crate) fn find_outputs(&mut self) -> Result<(), String> {
         let (at, major, minor) = self.atom.table(DATA_DISPLAY_OBJECTS).ok_or("the video BIOS lists no connectors")?;
-        if (major, minor) != (1, 4) {
+        // 1.5 is the same without the encoders' records.
+        if !matches!((major, minor), (1, 4 | 5)) {
             return Err(format!("the video BIOS lists its connectors in an unknown way ({major}.{minor})"));
         }
         match (self.atom.command(TRANSMITTER), self.atom.command(SET_PIXEL_CLOCK)) {
             (Some((_, 6)), Some((_, 7))) => {}
+            // The microcontroller runs them, and takes one form.
+            _ if self.recent() => {}
             other => return Err(format!("the video BIOS's tables are of unknown versions: {other:?}")),
         }
         let start = at;
@@ -168,7 +175,8 @@ impl<C: Card> Dcn<C> {
             let kind = match object & 0xff {
                 1..=4 => Kind::Dvi,
                 12 => Kind::Hdmi,
-                19 => Kind::Dp,
+                // USB-C carries DisplayPort.
+                19 | USB_C => Kind::Dp,
                 20 => Kind::Edp,
                 other => {
                     self.note(format!("connector of kind {other} left alone"));
@@ -192,7 +200,10 @@ impl<C: Card> Dcn<C> {
             }
             let i2c = self.record(start + records as usize, records, 1).and_then(|r| self.atom.u8(r + 2));
             let pin = self.record(start + records as usize, records, 2).and_then(|r| self.atom.u8(r + 2));
-            let caps = self.record(start + enc_records as usize, enc_records, 20).and_then(|r| self.atom.u32(r + 2)).unwrap_or(0);
+            let caps = match minor {
+                4 => self.record(start + enc_records as usize, enc_records, 20).and_then(|r| self.atom.u32(r + 2)).unwrap_or(0),
+                _ => 8 | 4,
+            };
             let line = i2c.and_then(|id| self.gpio(id)).and_then(|(reg, _)| (0..6).find(|&n| addr!(self, DC_GPIO_DDC1_A[n]) == Some(reg)));
             let hpd = pin.and_then(|id| self.gpio(id)).and_then(|(_, bit)| [0, 8, 16, 24, 26, 28].iter().position(|&b| b == bit));
             self.outs.push(Output {
@@ -673,10 +684,31 @@ impl<C: Card> Dcn<C> {
         p[0] = out.phy as u32 | (action as u32) << 8 | (mode as u32) << 16 | lanes << 24;
         p[1] = symbol_khz / 10;
         p[2] = hpd | (out.object as u32) << 16;
+        if self.dmub.is_some() {
+            if matches!(action, BACKLIGHT_OFF | BACKLIGHT_ON | POWER_ON) {
+                // The first panel's power sequencer.
+                self.dmub_send(dmub::PANEL, 8, &[action as u32, 0])?;
+            }
+            return self.dmub_send(dmub::DIG1_TRANSMITTER, 60, &p).map(drop);
+        }
         self.atom.run(&mut self.c, TRANSMITTER, &mut p).map_err(|e| format!("the video BIOS's transmitter table: {e:?}"))
     }
 
     pub(crate) fn pixel_clock(&mut self, o: usize, p: usize, t: &Timing, dp: bool) -> Result<(), String> {
+        if has!(self, OTG_PIXEL_RATE_DIV[0]) {
+            // One pixel a cycle: the dividers 1 and 4, 3 bits a pipe.
+            nth!(self, OTG_PIXEL_RATE_DIV[0], OTG0_PIXEL_RATE_DIVK1 << 3 * p, 0);
+            nth!(self, OTG_PIXEL_RATE_DIV[0], OTG0_PIXEL_RATE_DIVK2 << 3 * p, 3);
+            nth!(self, DTBCLK_P_CNTL[0], DTBCLK_P0_SRC_SEL << 3 * p, 0);
+            nth!(self, DTBCLK_P_CNTL[0], DTBCLK_P0_EN << 3 * p, 1);
+            // The FIFOs behind them start over when DISPCLK's divider is
+            // written, be it with the value it has.
+            let now = get!(self, DENTIST_DISPCLK_CNTL[0], DENTIST_DISPCLK_RDIVIDER);
+            if now != 0 {
+                set!(self, DENTIST_DISPCLK_CNTL[0], DENTIST_DISPCLK_WDIVIDER: now);
+            }
+        }
+        set!(self, OTG0_PIXEL_RATE_CNTL[p], PIPE0_DTO_SRC_SEL: dp);
         if dp && self.first() {
             // Here the DTO is the video BIOS's too: "PLL" 11, mode 0.
             let mut a = [t.clock_khz * 10, 11 | (self.outs[o].encoder as u32) << 8, p as u32, 0];
@@ -694,8 +726,16 @@ impl<C: Card> Dcn<C> {
         let mode = if out.monitor().is_some_and(|m| m.hdmi) { MODE_HDMI } else { MODE_DVI };
         // The PHYs' PLLs are numbers 20 and up.
         let mut a = [t.clock_khz * 10, (20 + phy as u32) | (out.encoder as u32) << 8 | mode << 16, p as u32, 0];
-        self.atom.run(&mut self.c, SET_PIXEL_CLOCK, &mut a).map_err(|e| format!("the video BIOS's clock table: {e:?}"))?;
-        set!(self, PHYPLLA_PIXCLK_RESYNC_CNTL[phy], PHYPLLA_DCCG_DEEP_COLOR_CNTL: 0, PHYPLLA_PIXCLK_DOUBLE_RATE_ENABLE: 0);
+        let mut resync = phy;
+        if let Some(d) = &self.dmub {
+            if d.muxed && matches!(phy, 2 | 3) {
+                resync += 3;
+            }
+            self.dmub_send(dmub::SET_PIXEL_CLOCK, 16, &a)?;
+        } else {
+            self.atom.run(&mut self.c, SET_PIXEL_CLOCK, &mut a).map_err(|e| format!("the video BIOS's clock table: {e:?}"))?;
+        }
+        set!(self, PHYPLLA_PIXCLK_RESYNC_CNTL[resync], PHYPLLA_DCCG_DEEP_COLOR_CNTL: 0, PHYPLLA_PIXCLK_DOUBLE_RATE_ENABLE: 0);
         Ok(())
     }
 
@@ -713,7 +753,7 @@ impl<C: Card> Dcn<C> {
     }
 
     fn dp_attributes(&mut self, f: usize, t: &Timing) {
-        set!(self, DP0_DP_PIXEL_FORMAT[f], DP_PIXEL_ENCODING: 0, DP_COMPONENT_DEPTH: 1, DP_PIXEL_COMBINE: 0);
+        set!(self, DP0_DP_PIXEL_FORMAT[f], DP_PIXEL_ENCODING: 0, DP_COMPONENT_DEPTH: 1, DP_PIXEL_COMBINE: 0, DP_PIXEL_PER_CYCLE_PROCESSING_MODE: 0);
         set!(self, DP0_DP_MSA_COLORIMETRY[f], DP_MSA_MISC0: 1 << 5);
         wr!(self, DP0_DP_MSA_MISC[f], 0);
         put!(self, DP0_DP_MSA_TIMING_PARAM1[f], DP_MSA_HTOTAL: t.h[3], DP_MSA_VTOTAL: t.v[3]);
@@ -777,6 +817,17 @@ impl<C: Card> Dcn<C> {
 
     /// Resets the front end's FIFO.
     fn dig_start(&mut self, f: usize) {
+        if has!(self, DIG0_DIG_FIFO_CTRL0[f]) {
+            // The FIFO answers in the link's clock, or not at all without one.
+            let us = if get!(self, DIG0_DIG_FE_CNTL[f], DIG_SYMCLK_FE_ON) == 1 { 50_000 } else { 10 };
+            set!(self, DIG0_DIG_FIFO_CTRL0[f], DIG_FIFO_OUTPUT_PIXEL_MODE: 0, DIG_FIFO_READ_START_LEVEL: 7);
+            for reset in [1, 0] {
+                set!(self, DIG0_DIG_FIFO_CTRL0[f], DIG_FIFO_RESET: reset);
+                wait!(self, DIG0_DIG_FIFO_CTRL0[f], DIG_FIFO_RESET_DONE == reset, us);
+            }
+            set!(self, DIG0_DIG_FIFO_CTRL0[f], DIG_FIFO_ENABLE: 1);
+            return;
+        }
         set!(self, DIG0_DIG_FE_CNTL[f], DIG_START: 1);
         self.us(1);
         set!(self, DIG0_DIG_FE_CNTL[f], DIG_START: 0);
@@ -791,6 +842,7 @@ impl<C: Card> Dcn<C> {
         set!(self, DP0_DP_VID_STREAM_CNTL[f], DP_VID_STREAM_ENABLE: 0);
         wait!(self, DP0_DP_VID_STREAM_CNTL[f], DP_VID_STREAM_STATUS == 0, 100_000);
         set!(self, DP0_DP_STEER_FIFO[f], DP_STEER_FIFO_RESET: 1);
+        set!(self, DIG0_DIG_FIFO_CTRL0[f], DIG_FIFO_ENABLE: 0);
     }
 
     fn dp_unblank(&mut self, f: usize, pixel_khz: u32, rate_khz: u32) {
@@ -800,12 +852,18 @@ impl<C: Card> Dcn<C> {
         set!(self, DP0_DP_VID_TIMING[f], DP_VID_M_N_GEN_EN: 1, DP_VID_N_MUL: 0);
         set!(self, DP0_DP_VID_STREAM_CNTL[f], DP_VID_STREAM_ENABLE: 0);
         wait!(self, DP0_DP_VID_STREAM_CNTL[f], DP_VID_STREAM_STATUS == 0, 50_000);
-        self.dig_start(f);
+        let fifo = has!(self, DIG0_DIG_FIFO_CTRL0[f]);
+        if !fifo {
+            self.dig_start(f);
+        }
         set!(self, DP0_DP_STEER_FIFO[f], DP_STEER_FIFO_RESET: 1);
         self.us(10);
         set!(self, DP0_DP_STEER_FIFO[f], DP_STEER_FIFO_RESET: 0);
         self.us(100);
         set!(self, DP0_DP_VID_STREAM_CNTL[f], DP_VID_STREAM_ENABLE: 1);
+        if fifo {
+            self.dig_start(f);
+        }
     }
 
     // ------------------------------------------------------------------------
@@ -875,7 +933,15 @@ impl<C: Card> Dcn<C> {
         self.dpcd_write(line, 0x600, &[1]);
         self.us(1000);
         let mut why = String::from("no link is fast enough");
-        for (rate, index, lanes) in links(t.clock_khz, d.lanes, &d.rates) {
+        let mut most = d.lanes;
+        if self.dmub.is_some() && self.outs[o].object as u16 == USB_C {
+            // The other two pairs of the cable may be USB's.
+            let [_, usb, _, four] = self.dmub_send(dmub::QUERY_DP_ALT, 4, &[phy as u32])?.to_le_bytes();
+            if usb != 0 && four == 0 {
+                most = most.min(2);
+            }
+        }
+        for (rate, index, lanes) in links(t.clock_khz, most, &d.rates) {
             set!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE: MODE_DP, DIG_FE_SOURCE_SELECT: 1 << phy);
             set!(self, DP0_DP_CONFIG[phy], DP_UDI_LANES: lanes - 1);
             self.transmitter(o, ENABLE, MODE_DP as u8, lanes, rate)?;

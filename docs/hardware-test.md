@@ -149,15 +149,22 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] un computer senza immagine del firmware (monitor acceso dopo
          l'avvio) mostra il desktop
    - [ ] lo schermo del portatile non cambia mai luminosità, colori o misura
-5. Monitor su AMD: RX 5000, RX 6000, Ryzen 2000/3000 (Raven, Picasso) e
-   4000/5000 (Renoir, Cezanne) con grafica integrata, e Van Gogh. Mai provato su un computer vero: il codice
-   ha visto solo una scheda finta. Le stesse prove del punto 4, e in più:
+5. Monitor su AMD: RX 5000, 6000 e 7000, Ryzen da 2000 a 7000 con grafica
+   integrata, e Van Gogh. Mai provato su un computer vero: il codice ha visto solo una scheda finta. Le stesse prove del punto 4, e in più:
    - [ ] il registro dice `amdgpu display: DCN (...), video BIOS of ... KiB
          from ...`; se dice altro, copia la riga
    - [ ] il numero di monitor nella riga `amdgpu display: ... monitors` è giusto
    - [ ] con un monitor solo l'immagine dell'avvio non cambia e non lampeggia
          finché non si cambia misura
    - [ ] se una misura non riesce, torna l'immagine di prima
+
+   Ryzen 6000 e 7000 con grafica integrata e RX 7000 usano anche il
+   processore di sicurezza e un microcontrollore, già all'avvio:
+   - [ ] il registro dice `PSP loaded the display microcontroller's firmware`;
+         se no, copia tutte le righe `amdgpu`
+   - [ ] l'immagine dell'avvio resta accesa dopo quella riga
+   - [ ] un monitor su USB-C (adattatore o cavo DisplayPort) si accende, dritto
+         e con la spina girata
 6. Monitor su NVIDIA, da GTX 600 a RTX 30. Mai provato su un computer vero:
    il codice ha visto solo una scheda finta. Serve almeno una scheda per
    gruppo: Kepler (GTX 600/700), prima Maxwell (GTX 750), seconda Maxwell

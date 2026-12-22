@@ -1,9 +1,13 @@
 Firmware for AMD Radeon RX 6000 graphics (RDNA2: Navi 21 sienna_cichlid,
 Navi 22 navy_flounder, Navi 23 dimgrey_cavefish, Navi 24 beige_goby),
 loaded by the amdgpu driver (system/drivers/amdgpu).
+And what the monitors of the RX 7000 and of the Ryzen 6000 and newer need: the
+display microcontroller's firmware (*_dmcub) and what the security processor
+takes first (*_sos, *_toc).
 
 Source: linux-firmware, https://gitlab.com/kernel-firmware/linux-firmware
-Branch: main, fetched 2026-12-20. Files not modified.
+Branch: main, fetched 2026-12-20 (the *_dmcub, *_toc and psp_13_0_* files
+2026-12-22). Files not modified.
 Licence: LICENSE.amdgpu
 
 File: amdgpu/beige_goby_ce.bin
@@ -24,6 +28,16 @@ File: amdgpu/beige_goby_smc.bin
   sha256 f3489486b8cbd2e4cb5298cd5fbc8a90f1d885e07f8bd356addafad0be5303d5
 File: amdgpu/beige_goby_sos.bin
   sha256 cdee142c0f33d9a3f956edf04019a11a4dd3a1c48eea6da91913fafa045857f0
+File: amdgpu/dcn_3_1_4_dmcub.bin
+  sha256 454d3eb73045d0a46f9014c42c76df9e65ae9e5da45b8c331584443fe49a8516
+File: amdgpu/dcn_3_1_5_dmcub.bin
+  sha256 035015964e5a33514201b50f43cc0643550cbee811be20da9f5e31ef6f405d76
+File: amdgpu/dcn_3_1_6_dmcub.bin
+  sha256 4bb41cc282d4817b33a62d4bc5ed6787a097a171fd5558498c6f0bc39db7552a
+File: amdgpu/dcn_3_2_0_dmcub.bin
+  sha256 82713e08816638b8135a3e1b8ce670762a7174c623e10cdcd18ea036604e85bb
+File: amdgpu/dcn_3_2_1_dmcub.bin
+  sha256 3648f36b7d0ffbb0fa29ddb61b5637d8fc837669093b5bb9098bdc69fed5e010
 File: amdgpu/dimgrey_cavefish_ce.bin
   sha256 5ca83eb729c449d14a474c1bd5d29cdd3ba331f678a2013c4abf3b56a7b2bccb
 File: amdgpu/dimgrey_cavefish_me.bin
@@ -60,6 +74,20 @@ File: amdgpu/navy_flounder_smc.bin
   sha256 8c9642ce854447f6ec453b1679e34b6c961cd481eaf01f9295d25710b88bdc78
 File: amdgpu/navy_flounder_sos.bin
   sha256 bdb7342c92b218dc56ffcfb8cbc06d6f3e1e8eedfe7f4ae27393c42247f34751
+File: amdgpu/psp_13_0_0_sos.bin
+  sha256 4a51299f6d0a15bbba9694419f7891e6accc01dbd2dd67c06add7bfd75a45ac6
+File: amdgpu/psp_13_0_10_sos.bin
+  sha256 0bcaaad9cd8578d3841ae69155a6bd4fc3ceae8f4fb5a6ba4f576e7ace94d1d9
+File: amdgpu/psp_13_0_11_toc.bin
+  sha256 11e3529d748e2b6b204681183360a6ead80665b8deda996dfcf35973f789fc3d
+File: amdgpu/psp_13_0_4_toc.bin
+  sha256 11e3529d748e2b6b204681183360a6ead80665b8deda996dfcf35973f789fc3d
+File: amdgpu/psp_13_0_5_toc.bin
+  sha256 2dfcc2b4d6b7f072a471da3852164560ae709bb563626997c41ef1ef17588bbe
+File: amdgpu/psp_13_0_7_sos.bin
+  sha256 94db505fa6482f258c33a0a8d412050f6d843ab4ada368252e988f82f8a26fa8
+File: amdgpu/psp_13_0_8_toc.bin
+  sha256 d1cde732906d11bca2b8d7df3c3d4bcb5696501f7e570ceab8504a79dc94962f
 File: amdgpu/sienna_cichlid_ce.bin
   sha256 156769265ed26c8cb14902a13e14871732245daeffb793bdf394c1bd3de76f00
 File: amdgpu/sienna_cichlid_me.bin
@@ -78,3 +106,7 @@ File: amdgpu/sienna_cichlid_smc.bin
   sha256 0eb99764288f764fd853d6973693ffa52419cc7ba62074aee85df4a3e8d0286d
 File: amdgpu/sienna_cichlid_sos.bin
   sha256 67706b9e1545bf68850bf9cea97660af5972574ecb0ca30041174efbb59fac37
+File: amdgpu/yellow_carp_dmcub.bin
+  sha256 8d546bbbdcec355625dfb4bb4baef78841793c9c0209be42df5305855094f4eb
+File: amdgpu/yellow_carp_toc.bin
+  sha256 9fc8da2f6106bf657222ca4bcca687e66e657e5710278c694d9d0e862221758d

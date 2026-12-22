@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes src/dcn_regs.rs: the display engine's registers that src/dcn*.rs use.
+"""Writes src/dcn_regs.rs: the display engine's registers that src/dcn*.rs and dmub.rs use.
 
     gen/dcn_regs.py DIR > src/dcn_regs.rs
 
@@ -9,8 +9,11 @@ MIT licensed). What a version does not have is listed on standard error.
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSIONS = ["1_0", "2_0_0", "2_1_0", "3_0_0", "3_0_1", "3_0_2", "3_0_3"]
-SOURCES = ["dcn.rs", "dcn_out.rs"]
+VERSIONS = ["1_0", "2_0_0", "2_1_0", "3_0_0", "3_0_1", "3_0_2", "3_0_3",
+            "3_1_2", "3_1_4", "3_1_5", "3_1_6", "3_2_0", "3_2_1"]
+# Left out of the headers; from Linux's dcn31_resource.h (segment, offset).
+EXTRA = {"3_1_2": {"PHYPLLF_PIXCLK_RESYNC_CNTL": (1, 0x7e), "PHYPLLG_PIXCLK_RESYNC_CNTL": (1, 0x5f)}}
+SOURCES = ["dcn.rs", "dcn_out.rs", "dmub.rs"]
 
 
 def used():
@@ -38,6 +41,8 @@ def headers(d, v):
         if m:
             f = fields.setdefault(m[1], {}).setdefault(m[2], [0, 0])
             f[m[3] == "_MASK"] = int(m[4].rstrip("L"), 16)
+    for r, (s, o) in EXTRA.get(v, {}).items():
+        seg[r], off[r] = s, o
     return off, seg, fields
 
 
@@ -65,8 +70,8 @@ def main():
             body.append(f"    pub const {f}: usize = {len(slots)};")
             slots.append((r, f))
         out.append(f"pub mod {r} {{\n" + "\n".join(body) + "\n}")
-    print("//! The registers of AMD's display engine (DCN) that `dcn.rs` and `dcn_out.rs`\n"
-          "//! use, in each version. Written by gen/dcn_regs.py from Linux's register\n"
+    print("//! The registers of AMD's display engine (DCN) that `dcn.rs`, `dcn_out.rs`\n"
+          "//! and `dmub.rs` use, in each version. Written by gen/dcn_regs.py from Linux's register\n"
           "//! headers (MIT licensed): do not edit.\n\n"
           "#![allow(non_snake_case, non_upper_case_globals)]\n\n"
           "/// One version of the display engine.\npub struct Version {\n"

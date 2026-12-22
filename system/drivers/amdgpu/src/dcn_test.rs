@@ -7,10 +7,12 @@ use crate::atom::Card;
 use crate::dcn::{counts, delivery, divider, Dcn, Memory, Surface};
 use crate::dcn_out::{avi_frame, links, Kind};
 use crate::dcn_regs::{self as regs, Version};
+use crate::dmub::{self, Dmub, Firmware, Ram};
 use crate::monitor::Timing;
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
+use std::sync::{Arc, Mutex};
 
 const BASE: [u32; 5] = [0x12, 0xC0, 0x34C0, 0x9000, 0x0240_3C00];
 /// Where the BIOS's programs leave their parameters.
@@ -40,7 +42,29 @@ struct State {
     /// The fastest rate at which the monitor trains.
     trains: u32,
     scdc: Option<u8>,
+    /// The display microcontroller's memory, and the commands it ran.
+    ram: Shared,
+    dmub: Vec<u32>,
 }
+
+#[derive(Clone)]
+struct Shared(Arc<Mutex<Vec<u8>>>);
+
+impl Ram for Shared {
+    fn put(&mut self, at: u64, bytes: &[u8]) {
+        self.0.lock().unwrap()[at as usize..][..bytes.len()].copy_from_slice(bytes);
+    }
+    fn zero(&mut self, at: u64, len: u64) {
+        self.0.lock().unwrap()[at as usize..][..len as usize].fill(0);
+    }
+    fn get32(&mut self, at: u64) -> u32 {
+        u32::from_le_bytes(self.0.lock().unwrap()[at as usize..][..4].try_into().unwrap())
+    }
+    fn flush(&mut self) {}
+}
+
+/// Where the GPU sees that memory.
+const DMUB: u64 = 0x80_0100_0000;
 
 #[derive(Clone)]
 struct Fake(Rc<RefCell<State>>);
@@ -92,6 +116,51 @@ impl State {
         let m = (((1u64 << w) - 1) << s) as u32;
         let old = self.mem.get(&a).copied().unwrap_or(0);
         self.mem.insert(a, old & !m | v << s & m);
+    }
+
+    fn dmub_runs(&self) -> bool {
+        self.f(regs::DMCUB_CNTL::REG, 0, regs::DMCUB_CNTL::DMCUB_ENABLE) == 1 && self.f(regs::DMCUB_CNTL2::REG, 0, regs::DMCUB_CNTL2::DMCUB_SOFT_RESET) == 0
+    }
+
+    /// The microcontroller carries out what is new in its ring.
+    fn dmub_go(&mut self) {
+        // The ring through the window it lies in.
+        let word = |s: &State, r: usize, n: usize| s.mem[&s.at(r, n)];
+        let ring = word(self, regs::DMCUB_INBOX1_BASE_ADDRESS::REG, 0);
+        let (base, top) = (word(self, regs::DMCUB_REGION3_CW0_BASE_ADDRESS::REG, 4), word(self, regs::DMCUB_REGION3_CW0_TOP_ADDRESS::REG, 4));
+        let size = word(self, regs::DMCUB_INBOX1_SIZE::REG, 0);
+        assert!(top >> 31 == 1 && ring >= base && ring + size <= top & !(1 << 31));
+        let at = word(self, regs::DMCUB_REGION3_CW0_OFFSET::REG, 4) as u64 | (word(self, regs::DMCUB_REGION3_CW0_OFFSET_HIGH::REG, 4) as u64) << 32;
+        let at = at - DMUB + (ring - base) as u64;
+        let end = word(self, regs::DMCUB_INBOX1_WPTR::REG, 0);
+        let mut tail = word(self, regs::DMCUB_INBOX1_RPTR::REG, 0);
+        while tail != end {
+            let mut ram = self.ram.clone();
+            let w: Vec<u32> = (0..16).map(|i| ram.get32(at + tail as u64 + i * 4)).collect();
+            let (sub, bytes) = (w[0] >> 8 & 0xff, w[0] >> 24);
+            assert_eq!(w[0] & 0xff, 128);
+            self.dmub.push(sub);
+            match (sub, bytes) {
+                (1, 60) => self.transmitter(w[1], w[2]),
+                (2, 16) => self.clocks.push([w[1], w[2], w[3]]),
+                (15, 8) => {}
+                // USB data on half of the cable.
+                (26, 4) => ram.put(at + tail as u64 + 4, &[w[1] as u8, 1, 0, 0]),
+                _ => panic!("command {sub} of {bytes} bytes"),
+            }
+            tail = (tail + 64) % size;
+        }
+        self.set(regs::DMCUB_INBOX1_RPTR::REG, 0, regs::DMCUB_INBOX1_RPTR::DMCUB_INBOX1_RPTR, end);
+    }
+
+    fn transmitter(&mut self, p: u32, clock: u32) {
+        let (phy, action) = (p & 0xff, p >> 8 & 0xff);
+        match action {
+            0 => drop(self.on.remove(&phy)),
+            1 => drop(self.on.insert(phy)),
+            _ => {}
+        }
+        self.calls.push((phy, action, p >> 16 & 0xff, p >> 24, clock));
     }
 
     /// The DPCD as the monitor has it.
@@ -190,8 +259,29 @@ impl Card for Fake {
                 s.set(r, n, R::UPDATE_LOCK_STATUS, on);
             }
             regs::DOMAIN0_PG_STATUS::REG => {
-                let off = s.f(regs::DOMAIN0_PG_CONFIG::REG, n, regs::DOMAIN0_PG_CONFIG::DOMAIN0_POWER_GATE);
-                s.set(r, n, regs::DOMAIN0_PG_STATUS::DOMAIN0_PGFSM_PWR_STATUS, off * 2);
+                use regs::{DOMAIN0_PG_CONFIG as C, DOMAIN0_PG_STATUS as R};
+                let (gate, status) = if s.v.name >= "3.1" { (C::DOMAIN_POWER_GATE, R::DOMAIN_PGFSM_PWR_STATUS) } else { (C::DOMAIN0_POWER_GATE, R::DOMAIN0_PGFSM_PWR_STATUS) };
+                let off = s.f(C::REG, n, gate);
+                s.set(r, n, status, off * 2);
+            }
+            regs::DMCUB_SCRATCH0::REG if n == 0 => {
+                let ready = if s.dmub_runs() { 3 } else { 0 };
+                s.set(r, 0, regs::DMCUB_SCRATCH0::DMCUB_SCRATCH0, ready);
+            }
+            regs::DCHUBBUB_DET0_CTRL::REG => {
+                use regs::DCHUBBUB_DET0_CTRL as R;
+                let size = s.f(r, n, R::DET0_SIZE);
+                s.set(r, n, R::DET0_SIZE_CURRENT, size);
+            }
+            regs::DCHUBBUB_COMPBUF_CTRL::REG => {
+                use regs::DCHUBBUB_COMPBUF_CTRL as R;
+                let size = s.f(r, n, R::COMPBUF_SIZE);
+                s.set(r, n, R::COMPBUF_SIZE_CURRENT, size);
+            }
+            regs::DIG0_DIG_FIFO_CTRL0::REG => {
+                use regs::DIG0_DIG_FIFO_CTRL0 as R;
+                let reset = s.f(r, n, R::DIG_FIFO_RESET);
+                s.set(r, n, R::DIG_FIFO_RESET_DONE, reset);
             }
             regs::HUBP0_DCHUBP_CNTL::REG => {
                 use regs::HUBP0_DCHUBP_CNTL as R;
@@ -241,13 +331,7 @@ impl Card for Fake {
         if (TRANSMITTER..TRANSMITTER + 3).contains(&a) {
             if a == TRANSMITTER + 2 {
                 let (p, clock) = (s.mem[&TRANSMITTER], s.mem[&(TRANSMITTER + 1)]);
-                let (phy, action) = (p & 0xff, p >> 8 & 0xff);
-                match action {
-                    0 => drop(s.on.remove(&phy)),
-                    1 => drop(s.on.insert(phy)),
-                    _ => {}
-                }
-                s.calls.push((phy, action, p >> 16 & 0xff, p >> 24, clock));
+                s.transmitter(p, clock);
             }
             return;
         }
@@ -308,6 +392,13 @@ impl Card for Fake {
                     s.set(r, n, R::DC_I2C_GO, 0);
                     s.i2c_go();
                 }
+            }
+            regs::DMCUB_INBOX1_WPTR::REG if s.dmub_runs() => s.dmub_go(),
+            regs::DMCUB_GPINT_DATAIN1::REG if v >> 28 == 1 && s.dmub_runs() => {
+                assert_eq!(v, 0x1002_0000);
+                s.mem.insert(a, v & 0x0fff_ffff);
+                s.set(regs::DMCUB_SCRATCH0::REG, 7, regs::DMCUB_SCRATCH0::DMCUB_SCRATCH0, 0xdead_dead);
+                s.set(regs::DMCUB_CNTL::REG, 0, regs::DMCUB_CNTL::DMCUB_PWAIT_MODE_STATUS, 1);
             }
             regs::DP0_DP_VID_STREAM_CNTL::REG => {
                 use regs::DP0_DP_VID_STREAM_CNTL as R;
@@ -380,6 +471,11 @@ fn bios(ddc: [u32; 2], hpd: u32) -> Vec<u8> {
 }
 
 fn card(v: &'static Version, trains: u32) -> (Fake, Result<Dcn<Fake>, String>) {
+    card_with(v, trains, false, |_| {})
+}
+
+/// `muxed`, and `edit` for the video BIOS: only since DCN 3.1.
+fn card_with(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8])) -> (Fake, Result<Dcn<Fake>, String>) {
     let mut names = HashMap::new();
     for (r, l) in v.regs.iter().enumerate() {
         for (n, &x) in l.iter().enumerate().filter(|x| *x.1 != 0) {
@@ -407,6 +503,8 @@ fn card(v: &'static Version, trains: u32) -> (Fake, Result<Dcn<Fake>, String>) {
         on: HashSet::from([0]),
         trains,
         scdc: None,
+        ram: Shared(Arc::new(Mutex::new(vec![0xaa; dmub::MEMORY as usize]))),
+        dmub: Vec::new(),
     };
     // The firmware lit the DisplayPort monitor with timing generator 0.
     use regs::*;
@@ -418,14 +516,44 @@ fn card(v: &'static Version, trains: u32) -> (Fake, Result<Dcn<Fake>, String>) {
     s.set(DIG0_DIG_BE_CNTL::REG, 0, DIG0_DIG_BE_CNTL::DIG_FE_SOURCE_SELECT, 1);
     s.set(DP0_DP_LINK_CNTL::REG, 0, DP0_DP_LINK_CNTL::DP_LINK_TRAINING_COMPLETE, 1);
     s.set(DP0_DP_VID_STREAM_CNTL::REG, 0, DP0_DP_VID_STREAM_CNTL::DP_VID_STREAM_ENABLE, 1);
-    let rom = bios([s.at(DC_GPIO_DDC1_A::REG, 0), s.at(DC_GPIO_DDC1_A::REG, 1)], 0x5db5);
+    let mut rom = bios([s.at(DC_GPIO_DDC1_A::REG, 0), s.at(DC_GPIO_DDC1_A::REG, 1)], 0x5db5);
+    let mut dmub = None;
+    if v.name >= "3.1" {
+        // Paths without an encoder's records, and programs nobody may run.
+        rom[0x703] = 5;
+        for i in 0..2 {
+            rom[0x708 + i * 16 + 8..][..2].fill(0);
+        }
+        (rom[0x403], rom[0x443]) = (9, 9);
+        s.set(CC_DC_PIPE_DIS::REG, 0, CC_DC_PIPE_DIS::DC_DMCUB_ENABLE, 1);
+        // The firmware's own copy runs already.
+        s.set(DMCUB_CNTL::REG, 0, DMCUB_CNTL::DMCUB_ENABLE, 1);
+        s.set(DENTIST_DISPCLK_CNTL::REG, 0, DENTIST_DISPCLK_CNTL::DENTIST_DISPCLK_RDIVIDER, 24);
+        edit(&mut rom);
+        let f = Firmware { image: Vec::new(), state: 0x1_0000, trace: 0x1_0000 };
+        dmub = Some(Dmub::new(Box::new(s.ram.clone()), DMUB, &f, muxed));
+    }
     let fake = Fake(Rc::new(RefCell::new(s)));
     let memory = Memory { start: 0x80_0000_0000, end: 0x83_ffff_ffff, offset: 0 };
-    let d = Dcn::new(fake.clone(), v, BASE, 6, rom, memory);
+    let d = Dcn::new(fake.clone(), v, BASE, if v.name >= "3.1" { 4 } else { 6 }, rom, memory, dmub);
     (fake, d)
 }
 
-const ALL: [&Version; 7] = [&regs::DCN_1_0, &regs::DCN_2_0_0, &regs::DCN_2_1_0, &regs::DCN_3_0_0, &regs::DCN_3_0_1, &regs::DCN_3_0_2, &regs::DCN_3_0_3];
+const ALL: [&Version; 13] = [
+    &regs::DCN_1_0,
+    &regs::DCN_2_0_0,
+    &regs::DCN_2_1_0,
+    &regs::DCN_3_0_0,
+    &regs::DCN_3_0_1,
+    &regs::DCN_3_0_2,
+    &regs::DCN_3_0_3,
+    &regs::DCN_3_1_2,
+    &regs::DCN_3_1_4,
+    &regs::DCN_3_1_5,
+    &regs::DCN_3_1_6,
+    &regs::DCN_3_2_0,
+    &regs::DCN_3_2_1,
+];
 
 #[test]
 fn finds_monitors_and_leaves_the_firmware_alone() {
@@ -479,6 +607,15 @@ fn lights_two_monitors() {
                 assert_eq!(s.f(DIG0_DIG_BE_CNTL::REG, n, DIG0_DIG_BE_CNTL::DIG_FE_SOURCE_SELECT), 1 << n);
                 assert_eq!(s.f(DIG0_DIG_BE_CNTL::REG, n, DIG0_DIG_BE_CNTL::DIG_MODE), [0, 3][n]);
                 assert_eq!(s.f(DIG0_DIG_BE_EN_CNTL::REG, n, DIG0_DIG_BE_EN_CNTL::DIG_ENABLE), 1);
+                if v.name >= "3.1" {
+                    assert_eq!(s.f(DCHUBBUB_DET0_CTRL::REG, n, DCHUBBUB_DET0_CTRL::DET0_SIZE), 3);
+                    assert_eq!(s.f(OTG0_PIXEL_RATE_CNTL::REG, n, OTG0_PIXEL_RATE_CNTL::PIPE0_DTO_SRC_SEL), 1 - n as u32);
+                }
+                if v.name == "3.1.4" || v.name >= "3.2" {
+                    assert_eq!(s.f(DIG0_DIG_FIFO_CTRL0::REG, n, DIG0_DIG_FIFO_CTRL0::DIG_FIFO_ENABLE), 1);
+                    let div = s.mem[&s.at(OTG_PIXEL_RATE_DIV::REG, 0)] >> (3 * n);
+                    assert_eq!(div & 7, 3 << 1);
+                }
             }
             assert_eq!(s.f(DP0_DP_VID_STREAM_CNTL::REG, 0, DP0_DP_VID_STREAM_CNTL::DP_VID_STREAM_ENABLE), 1);
             // On DCN 1.0 the video BIOS sets DisplayPort's clock too.
@@ -510,6 +647,50 @@ fn lights_two_monitors() {
     }
 }
 
+/// The commands go around the ring, and PHY C's clock is behind F's name.
+#[test]
+fn microcontroller() {
+    let (fake, d) = card_with(&regs::DCN_3_1_2, 540_000, true, |_| {});
+    let mut d = d.unwrap();
+    {
+        let s = fake.0.borrow();
+        // It has the video BIOS in its first window.
+        assert_eq!(s.ram.0.lock().unwrap()[..3], [0x55, 0xaa, 8]);
+        assert_eq!(s.mem[&s.at(regs::DMCUB_SCRATCH0::REG, 0)] & 3, 3);
+        assert_eq!(s.mem[&s.at(regs::DMCUB_SCRATCH14::REG, 0)], 1 << 6 | 1 << 10);
+    }
+    for _ in 0..300 {
+        d.dmub_send(dmub::PANEL, 8, &[2, 0]).unwrap();
+    }
+    assert_eq!(fake.0.borrow().dmub.len(), 300);
+    d.outs[1].phy = 2;
+    d.pixel_clock(1, 1, &HD, false).unwrap();
+    {
+        let s = fake.0.borrow();
+        use regs::PHYPLLA_PIXCLK_RESYNC_CNTL as R;
+        let written = |n| s.mem.contains_key(&s.at(R::REG, n));
+        assert_eq!((written(2), written(5)), (false, true));
+    }
+    // One that hangs is an error, not a wait forever.
+    {
+        let mut s = fake.0.borrow_mut();
+        let at = s.at(regs::DMCUB_INBOX1_WPTR::REG, 0);
+        s.names.insert(at, (usize::MAX, 0));
+    }
+    assert!(d.dmub_send(dmub::PANEL, 8, &[2, 0]).is_err());
+}
+
+/// USB-C with USB data on it: two lanes, at a higher rate.
+#[test]
+fn usb_c() {
+    let (fake, d) = card_with(&regs::DCN_3_1_4, 540_000, false, |rom| rom[0x708] = 0x18);
+    let mut d = d.unwrap();
+    let fb = Surface { address: 0x80_0400_0000, pitch: 1920, height: 1080 };
+    d.show(&[(0, 0, 0, 1920, 1080)], &fb).unwrap();
+    let s = fake.0.borrow();
+    assert!(s.dmub.contains(&26) && s.calls.contains(&(0, 1, 0, 2, 27_000)), "{:?}", s.calls);
+}
+
 #[test]
 fn raven_keeps_the_firmwares_full_clock() {
     use regs::DPP_TOP0_DPP_CONTROL as R;
@@ -520,7 +701,7 @@ fn raven_keeps_the_firmwares_full_clock() {
         bios([s.at(regs::DC_GPIO_DDC1_A::REG, 0), s.at(regs::DC_GPIO_DDC1_A::REG, 1)], 0x5db5)
     };
     let memory = Memory { start: 0xf4_0000_0000, end: 0xf4_1fff_ffff, offset: 0 };
-    let d = Dcn::new(fake, &regs::DCN_1_0, BASE, 4, rom, memory).unwrap();
+    let d = Dcn::new(fake, &regs::DCN_1_0, BASE, 4, rom, memory, None).unwrap();
     assert_eq!(d.max_pixel_khz(), 4 * 3_650_000 / 24);
 }
 
@@ -549,10 +730,10 @@ fn a_link_that_does_not_train() {
 fn refuses_other_video_bioses() {
     let memory = Memory { start: 0, end: 0, offset: 0 };
     let (fake, _) = card(&regs::DCN_3_0_0, 0);
-    assert!(Dcn::new(fake.clone(), &regs::DCN_3_0_0, BASE, 6, vec![0; 4096], memory).is_err());
+    assert!(Dcn::new(fake.clone(), &regs::DCN_3_0_0, BASE, 6, vec![0; 4096], memory, None).is_err());
     let mut rom = bios([0; 2], 0);
     rom[0x403] = 7;
-    let e = Dcn::new(fake, &regs::DCN_3_0_0, BASE, 6, rom, memory).err().unwrap();
+    let e = Dcn::new(fake, &regs::DCN_3_0_0, BASE, 6, rom, memory, None).err().unwrap();
     assert!(e.contains("unknown versions"), "{e}");
 }
 
