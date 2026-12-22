@@ -1039,6 +1039,69 @@ static void newer_interfaces(void)
     dev->Release();
 }
 
+/* The pixels of a WIC bitmap that a program holds locked, and the colours a WIC
+ * format is in: Paint.NET draws its background and makes its profiles so. */
+static void wic_pixels(void)
+{
+    static const D2D1_BITMAP_PROPERTIES any = {{DXGI_FORMAT_UNKNOWN, D2D1_ALPHA_MODE_UNKNOWN}, 96, 96};
+    static DWORD colours[8 * 8];
+    IWICImagingFactory *wic = NULL;
+    IWICBitmap *picture = NULL;
+    IWICBitmapLock *lock = NULL;
+    ID2D1Bitmap *shared = NULL;
+    WICRect all = {0, 0, 8, 8};
+    HRESULT hr;
+    int i;
+
+    CoInitializeEx(NULL, COINIT_MULTITHREADED);
+    CoCreateInstance(CLSID_WICImagingFactory, NULL, CLSCTX_INPROC_SERVER, IID_IWICImagingFactory, (void **)&wic);
+    check_true("WIC", wic != NULL);
+    if (!wic) return;
+    for (i = 0; i < 64; ++i) colours[i] = i % 8 < 4 ? 0xffff0000 : 0x80008000;
+    wic->CreateBitmapFromMemory(8, 8, GUID_WICPixelFormat32bppPBGRA, 32, sizeof(colours), (BYTE *)colours, &picture);
+    if (picture) picture->Lock(&all, WICBitmapLockRead, &lock);
+    check_true("a lock", lock != NULL);
+    if (lock)
+    {
+        hr = dc->CreateSharedBitmap(IID_IWICBitmapLock, lock, &any, &shared);
+        check_true("a bitmap of a lock", SUCCEEDED(hr) && shared);
+        lock->Release();
+        if (shared)
+        {
+            D2D1_RECT_F to = rc(10, 10, 18, 18);
+            begin(0, 0, 0, 0); dc->DrawBitmap(shared, &to, 1, D2D1_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR, NULL); end();
+            check("locked pixels", 11, 12, 0xffff0000, 1); check("locked pixels", 16, 17, 0x80008000, 1);
+            check("locked pixels", 19, 12, 0, 0);
+            shared->Release();
+        }
+    }
+    if (picture) picture->Release();
+
+    for (i = 0; i < 2; ++i)
+    {
+        IWICComponentInfo *component = NULL;
+        IWICPixelFormatInfo *format = NULL;
+        IWICColorContext *context = NULL;
+        WICColorContextType type = WICColorContextUninitialized;
+        BYTE profile[8192] = {0};
+        UINT size = 0;
+
+        wic->CreateComponentInfo(i ? GUID_WICPixelFormat128bppRGBAFloat : GUID_WICPixelFormat32bppPBGRA, &component);
+        if (component) component->QueryInterface(IID_IWICPixelFormatInfo, (void **)&format);
+        hr = format ? format->GetColorContext(&context) : E_FAIL;
+        check_true(i ? "a linear format's colours" : "a format's colours", SUCCEEDED(hr) && context
+                && SUCCEEDED(context->GetType(&type)) && type == WICColorContextProfile
+                && SUCCEEDED(context->GetProfileBytes(sizeof(profile), profile, &size)) && size > 128
+                && !memcmp(profile + 36, "acsp", 4) && (UINT)(profile[2] << 8 | profile[3]) == size
+                /* the curve of a linear one has no points */
+                && (i ? size < 1000 : size > 1000));
+        if (context) context->Release();
+        if (format) format->Release();
+        if (component) component->Release();
+    }
+    wic->Release();
+}
+
 int main(void)
 {
     HRESULT (WINAPI *create)(D2D1_FACTORY_TYPE, REFIID, const D2D1_FACTORY_OPTIONS *, void **);
@@ -1076,6 +1139,7 @@ int main(void)
     gradients_and_masks();
     geometries();
     newer_interfaces();
+    wic_pixels();
     printf("d2deffects: %d checks, %d bad\n", done, bad);
     return bad;
 }

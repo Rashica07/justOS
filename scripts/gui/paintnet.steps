@@ -13,7 +13,7 @@ serial export XDG_RUNTIME_DIR=/home/tmp
 serial export WINEDEBUG=err+all,fixme+all,warn+d2d,warn+dxgi,warn+d3d11,warn+d3d
 # What it throws, and what the control that draws calls (scripts/gui/src/nethook.cs).
 serial cd sys:/usr/bin
-serial ./sh -c "cd /usr/lib/wine && export DOTNET_STARTUP_HOOKS='Z:\home\nethook.dll' NETHOOK_OUT='Z:\home\nethook.txt' NETHOOK_TYPES=PaintDotNet.Controls.Direct2DControlImpl; ./wine64 'Z:\home\pdn\paintdotnet.exe' 2>/home/pdn.log; echo pdn-ended=$?" &
+serial ./sh -c "cd /usr/lib/wine && export DOTNET_STARTUP_HOOKS='Z:\home\nethook.dll' NETHOOK_OUT='Z:\home\nethook.txt'; ./wine64 'Z:\home\pdn\paintdotnet.exe' 2>/home/pdn.log; echo pdn-ended=$?" &
 wait 150
 shot paintnet
 serial ./sh -c "echo hooked; grep -v -E '^(method|type|  try|  [0-9a-f]+) ' /home/nethook.txt | cut -c1-600 | tail -n 700"

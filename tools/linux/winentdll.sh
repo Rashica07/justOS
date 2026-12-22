@@ -132,6 +132,9 @@
 #  - windows.web-json.patch: Windows's JSON classes (Windows.Data.Json), with
 #    which the steps of PowerToys' setup write settings; objects and arrays
 #    returned E_NOTIMPL;
+#  - windowscodecs-format-colors.patch: the colours (an ICC profile) a pixel
+#    format is in, sRGB or scRGB; without, those of Paint.NET's effects that
+#    convert colours were not made;
 #  - winui3-small-classes.patch: two classes PowerToys ended without: the
 #    virtual desktops (IVirtualDesktopManager: there is one, with every window
 #    on it) in shell32.dll, Windows.UI.ColorHelper and Colors in windows.ui.dll;
@@ -225,6 +228,8 @@
 #    newer/d2d1-newer-context.patch: the later revisions of the context that a
 #    program's own effects are given (ID2D1EffectContext1 and 2); each of
 #    Paint.NET's asks for the second, and none was made without;
+#    newer/d2d1-shared-locks.patch: bitmaps of the locked pixels of a WIC
+#    bitmap (CreateSharedBitmap), with which Paint.NET draws its background;
 #
 # The DLLs in DLLS32 are built for 32-bit programs too (i386-windows, used
 # by 32-bit programs in Wine's WoW64 mode), with a MinGW compiler for i686
@@ -265,7 +270,7 @@ NEWER=11.23
 NEWER_SUM=b3eeee8837383b3eefb65e5b95851a2568d1dc54702cb100207dd0082b1a227f
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32 uianimation windows.web uxtheme shcore powrprof windows.ui"
+DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32 uianimation windows.web uxtheme shcore powrprof windows.ui windowscodecs"
 DLLS32="ntdll shell32 dwrite riched20 d2d1 comctl32 uianimation"
 PROGRAMS="cmd taskkill winemenubuilder services bcdboot"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows
