@@ -42,16 +42,31 @@ what an attacker can do, and how you found it.
 
 You need [`rustup`](https://rustup.rs) (the toolchain in
 `rust-toolchain.toml` installs itself), `nasm` and `qemu-system-x86_64`.
+A full build and the test suite need more: the musl toolchain, MinGW
+compilers, flex/bison, Ninja, Python venv support and native development
+headers (Wayland, Vulkan, EGL, DRM, zstd, zlib). The exact list CI
+installs is in `.github/workflows/build.yml` — treat that as the source
+of truth for your platform.
 
 ```sh
 make          # build/justos.img
 make run      # boot it in QEMU
 make iso      # build/justos.iso
-make check    # the libraries' unit tests
+make check    # unit tests: libraries, driver crates, tools/
 ```
 
-- The `make test-*` targets boot justOS in QEMU and need Linux on x86. The
-  CI runs them on every push and pull request (`.github/workflows/`).
+- The `make test-*` targets boot justOS in QEMU and need Linux on x86. CI
+  (`.github/workflows/build.yml`) runs `make check`, builds the image and
+  ISO, then runs `make test`, `make test-compat` and a subset:
+  `test-uefi`, `test-iso`, `test-secureboot`, `test-drivers`,
+  `test-display`, `test-acpi`, `test-update`, `test-install`,
+  `test-linux`, `test-wayland`, `test-gtk`, `test-bt`. The rest —
+  `test-audio`, `test-cam`, `test-firefox-net`, `test-image`,
+  `test-modeswitch`, `test-net`, `test-touch`, `test-touchpad`,
+  `test-usbaudio`, `test-usbnet`, `test-wifi` and the Wine targets
+  (`test-win3d`, `test-windisks`, `test-wine-audio`, `test-winprep`) —
+  are not in CI; run the ones your change touches by hand and say so in
+  the pull request.
 - **On macOS:** `make check` targets Linux. Run a library's tests natively
   instead, from `system/`: `cargo test --target aarch64-apple-darwin -p justgfx`
   (Apple Silicon). For `make iso`, the Mac's linker cannot link the Linux
