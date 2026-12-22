@@ -7,15 +7,19 @@
 //! * reads the chip (its family and code name from the PMC_BOOT registers)
 //!   and checks it is awake (the engines out of reset, the PTIMER clock
 //!   running).
+//! * from Volta to Ampere drives the display engine: finds the monitors and
+//!   sets their modes (`heads.rs`).
 //!
 //! Running commands on the GPU needs NVIDIA's GSP firmware on Turing and
-//! newer, which comes next. The work runs on its own thread: a GPU that does
-//! not answer never holds up the start.
+//! newer, and so do the monitors from Ada on. The work runs on its own
+//! thread: a GPU that does not answer never holds up the start.
 
 #![no_std]
 #![no_main]
 
 extern crate alloc;
+
+mod heads;
 
 use alloc::boxed::Box;
 use alloc::format;
@@ -25,25 +29,26 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Stat
 
 justdrv::driver! {
     name: "nvgpu",
-    version: "0.1.0",
+    version: "0.2.0",
     probe: probe,
 }
 
 unsafe extern "C" fn modes(ctx: *mut c_void, out: *mut DisplayMode, max: usize) -> usize {
     // SAFETY: ctx is the leaked framebuffer description.
     let fb = unsafe { &*(ctx as *const Framebuffer) };
-    if max == 0 {
-        return 0;
+    let list = heads::modes().unwrap_or_else(|| alloc::vec![(fb.width, fb.height)]);
+    for (i, &(width, height)) in list.iter().take(max).enumerate() {
+        // SAFETY: out holds max modes.
+        unsafe { out.add(i).write(DisplayMode { width, height }) };
     }
-    // SAFETY: out holds at least one mode.
-    unsafe { out.write(DisplayMode { width: fb.width, height: fb.height }) };
-    1
+    list.len().min(max)
 }
 
+/// Without `set_heads` (or when it refuses): the firmware's screen.
 unsafe extern "C" fn set_mode(ctx: *mut c_void, mode: DisplayMode, out: *mut Framebuffer) -> Status {
     // SAFETY: ctx is the leaked description; out is valid for the call.
     let fb = unsafe { &*(ctx as *const Framebuffer) };
-    if (mode.width, mode.height) != (fb.width, fb.height) {
+    if (mode.width, mode.height) != (fb.width, fb.height) || !heads::firmware_stands() {
         return E_INVAL;
     }
     // SAFETY: as above.
@@ -51,17 +56,8 @@ unsafe extern "C" fn set_mode(ctx: *mut c_void, mode: DisplayMode, out: *mut Fra
     OK
 }
 
-/// Registers the firmware's framebuffer if it is on this card.
-fn take_screen(dev: &DeviceInfo, name: &str) -> bool {
-    let Some(fb) = justdrv::boot_framebuffer() else {
-        return false;
-    };
-    let size = fb.pitch as u64 * fb.height as u64;
-    let holds = dev.resources.iter().any(|r| r.kind == RES_MEMORY && fb.phys >= r.base && fb.phys + size <= r.base + r.size);
-    if !holds {
-        justdrv::info!("nvgpu: the screen is on another card (framebuffer at {:#x})", fb.phys);
-        return false;
-    }
+/// Registers a display whose firmware framebuffer is `fb` (empty: none).
+fn register(id: u32, fb: Framebuffer, name: &str) -> Option<u32> {
     let fb: &'static Framebuffer = Box::leak(Box::new(fb));
     let desc: &'static DisplayDesc = Box::leak(Box::new(DisplayDesc {
         ctx: fb as *const Framebuffer as *mut c_void,
@@ -70,12 +66,31 @@ fn take_screen(dev: &DeviceInfo, name: &str) -> bool {
         flush: None,
         name: justdrv::model_name(name),
     }));
-    justdrv::display_register(dev.id, desc) >= 0
+    let n = justdrv::display_register(id, desc);
+    (n >= 0).then_some(n as u32)
+}
+
+/// Registers the firmware's framebuffer if it is on this card; returns the
+/// display's number with it.
+fn take_screen(dev: &DeviceInfo, name: &str) -> Option<(u32, Framebuffer)> {
+    let fb = justdrv::boot_framebuffer()?;
+    let size = fb.pitch as u64 * fb.height as u64;
+    let holds = dev.resources.iter().any(|r| r.kind == RES_MEMORY && fb.phys >= r.base && fb.phys + size <= r.base + r.size);
+    if !holds {
+        justdrv::info!("nvgpu: the screen is on another card (framebuffer at {:#x})", fb.phys);
+        return None;
+    }
+    Some((register(dev.id, fb, name)?, fb))
 }
 
 struct Gpu {
+    device: u32,
+    name: String,
+    chip: nv_gpu::regs::Chip,
     regs: (u64, u64),
-    vram_window: u64,
+    /// The processor's window on video memory.
+    window: (u64, u64),
+    screen: Option<(u32, Framebuffer)>,
 }
 
 fn probe(dev: &DeviceInfo) -> Status {
@@ -107,13 +122,14 @@ fn probe(dev: &DeviceInfo) -> Status {
         chip.map(|c| c.1).unwrap_or(0)
     );
     let screen = take_screen(dev, &name);
-    justdrv::info!("nvgpu stage 2: screen {}", if screen { "kept under the card's name" } else { "not on this card" });
+    justdrv::info!("nvgpu stage 2: screen {}", if screen.is_some() { "kept under the card's name" } else { "not on this card" });
     if fam.is_none() {
         // Older than Kepler, or newer than this driver: the screen is enough.
-        return if screen { OK } else { E_NODEV };
+        return if screen.is_some() { OK } else { E_NODEV };
     }
-    let vram_window = dev.resources.get(1).filter(|r| r.kind == RES_MEMORY).map(|r| r.size).unwrap_or(0);
-    let gpu = Box::leak(Box::new(Gpu { regs: (regs.base, regs.size), vram_window }));
+    let window = dev.resources.get(1).filter(|r| r.kind == RES_MEMORY).map_or((0, 0), |r| (r.base, r.size));
+    let chip = nv_gpu::regs::Chip(chip.map_or(0, |c| c.0 as u16));
+    let gpu = Box::leak(Box::new(Gpu { device: dev.id, name, chip, regs: (regs.base, regs.size), window, screen }));
     justdrv::spawn("nvgpu", worker, gpu as *mut Gpu as *mut c_void);
     OK
 }
@@ -140,9 +156,12 @@ impl Gpu {
         justdrv::info!(
             "nvgpu stage 3: awake: engines {enable:#010x}, PTIMER advanced {} us in 10 ms, video memory window {} MiB",
             (t1 - t0) / 1000,
-            self.vram_window >> 20
+            self.window.1 >> 20
         );
-        justdrv::info!("nvgpu stage 4: ready to show the screen; running commands needs the GSP firmware (not yet)");
-        Ok(())
+        if !self.chip.display() {
+            justdrv::info!("nvgpu stage 4: this chip keeps the firmware's screen; its monitors cannot be driven yet");
+            return Ok(());
+        }
+        heads::start(self).map_err(|e| format!("stage 4 failed: {e}; the firmware's screen stays"))
     }
 }

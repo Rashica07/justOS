@@ -4,6 +4,22 @@
 
 #![cfg_attr(not(test), no_std)]
 
+extern crate alloc;
+
+pub mod bus;
+pub mod card;
+pub mod dp;
+#[cfg(test)]
+mod fake;
+pub mod init;
+#[path = "../../intelgpu/src/monitor.rs"]
+pub mod monitor;
+pub mod nvd;
+pub mod pll;
+pub mod regs;
+pub mod sor;
+pub mod vbios;
+
 /// PMC_BOOT_0: the chip's id since the first GeForce.
 pub const PMC_BOOT_0: usize = 0x0;
 /// PMC_BOOT_42: the same on newer chips, where BOOT_0 may read differently.
