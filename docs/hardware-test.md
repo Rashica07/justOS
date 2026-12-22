@@ -148,6 +148,10 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] un monitor 4K arriva a 60 Hz; se il registro dice `core clock: from
          ... to ... MHz`, tutti i monitor si riaccendono subito dopo
    - [ ] un monitor 4K: a che frequenza va?
+   - [ ] con un monitor che ha altoparlanti il registro dice `DDI ...: with
+         sound` e poi `hda: sound through` col nome del monitor; scegliendo
+         l'uscita `Monitor` nelle Impostazioni il suono esce da lì, per
+         almeno dieci minuti senza salti; staccando il monitor torna alle casse
    - [ ] un computer senza immagine del firmware (monitor acceso dopo
          l'avvio) mostra il desktop
    - [ ] lo schermo del portatile non cambia mai luminosità, colori o misura

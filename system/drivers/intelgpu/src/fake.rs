@@ -30,6 +30,8 @@ const AWAKE: usize = usize::MAX;
 /// was given last.
 const AGREED: usize = usize::MAX - 1;
 const LEVEL: usize = usize::MAX - 2;
+/// The codec's buffers, 32 words for each transcoder.
+const ELD: usize = 1 << 32;
 
 pub struct Fake {
     gen: Gen,
@@ -669,6 +671,9 @@ impl Io for Rc<Fake> {
                         self.bad(format!("transcoder {pipe} on before it is set up"));
                     }
                 }
+                if v >> 31 == 0 && self.get(0x6_50C0) >> (pipe * 4) & 5 != 0 {
+                    self.bad(format!("transcoder {pipe} off with its sound on"));
+                }
                 if v >> 31 == 0 && self.get(0x7_0180 + pipe * 0x1000) >> 31 != 0 {
                     self.bad(format!("transcoder {pipe} off with its plane on"));
                 }
@@ -677,6 +682,27 @@ impl Io for Rc<Fake> {
             // Timings hold still while the transcoder runs.
             0x6_0000..=0x6_3014 if r & 0xFFF <= 0x14 && self.get(0x7_0008 + (r & 0xF000)) >> 31 != 0 => {
                 self.bad(format!("{r:#x} changed while its transcoder runs"));
+            }
+            // Sound: the codec's buffer, word by word from its address.
+            0x6_5050 | 0x6_5150 | 0x6_5250 | 0x6_5350 => {
+                let ctl = r + 0x64;
+                let i = self.get(ctl) >> 5 & 31;
+                self.put(ELD + (r >> 8 & 3) * 32 + i as usize, v);
+                self.put(ctl, self.get(ctl) & !(31 << 5) | (i + 1 & 31) << 5);
+                if self.get(0x6_50C0) >> ((r >> 8 & 3) * 4) & 1 != 0 {
+                    self.bad(String::from("the codec's buffer changed while valid"));
+                }
+            }
+            0x6_50C0 => {
+                for t in 0..4 {
+                    let (new, was) = (v >> (t * 4) & 5, old >> (t * 4) & 5);
+                    if new & !was != 0 && self.get(0x7_0008 + t * 0x1000) >> 31 == 0 {
+                        self.bad(format!("sound on transcoder {t}, which does not run"));
+                    }
+                    if new == 1 {
+                        self.bad(format!("transcoder {t}: a description without sound"));
+                    }
+                }
             }
             0xC_5100 => self.put(0xC_5108, 0),
             0xC_5104 => {
@@ -774,6 +800,25 @@ pub fn edid(khz: u32, h: [u32; 4], v: [u32; 4], hdmi: Option<(u8, bool)>) -> Vec
     b
 }
 
+/// An EDID with a name, whose monitor plays plain samples in stereo.
+fn with_sound(mut e: Vec<u8>) -> Vec<u8> {
+    e[8..12].copy_from_slice(&[0x10, 0xAC, 0x34, 0x12]);
+    e[72..90].copy_from_slice(b"\0\0\0\xFC\0Loud 27\n     ");
+    if e.len() == 128 {
+        e[126] = 1;
+        e.extend([0; 128]);
+        e[128..131].copy_from_slice(&[2, 3, 4]);
+    }
+    e[131] = 0x40;
+    let at = 128 + e[130] as usize;
+    e[at..at + 8].copy_from_slice(&[0x23, 9, 7, 7, 0x83, 1, 0, 0]);
+    e[130] += 8;
+    for b in e.chunks_exact_mut(128) {
+        b[127] = b[..127].iter().fold(0u8, |a, x| a.wrapping_sub(*x));
+    }
+    e
+}
+
 const FHD: (u32, [u32; 4], [u32; 4]) = (148_500, [1920, 2008, 2052, 2200], [1080, 1084, 1089, 1125]);
 const QHD: (u32, [u32; 4], [u32; 4]) = (241_500, [2560, 2608, 2640, 2720], [1440, 1443, 1448, 1481]);
 
@@ -834,6 +879,105 @@ fn hdmi_and_displayport_together() {
         clean(&f, &d.notes);
         // Too large for the first.
         assert!(!show(&mut d, 2560, &[(a, 0, 0, 2560, 1440)]));
+    }
+}
+
+#[test]
+fn sound_in_the_picture() {
+    for &(gen, device, reference, h, pin, hpin, p, ppin) in BOARDS {
+        let f = Rc::new(Fake::new(gen, reference));
+        let mut plugs = vec![hdmi(h, pin, hpin), dp(&f, p, ppin, 540_000)];
+        for p in &mut plugs {
+            p.edid = with_sound(p.edid.clone());
+        }
+        *f.plugs.borrow_mut() = plugs;
+        let mut d = Display::new(f.clone(), chip(gen, device));
+        if gen.ver() >= 9 {
+            assert_eq!(f.get(0x6_5F10), 1 << 15);
+        }
+        // The buffer's address, left somewhere.
+        f.put(0x6_50B4, 5 << 5);
+        let outs = d.outputs();
+        let find = |s| outs.iter().position(|o| *o == Some(s)).unwrap() as u32;
+        let (a, b) = (find((1920, 1080)), find((2560, 1440)));
+        assert_eq!(f.get(0x6_50C0), 0);
+        assert!(show(&mut d, 4480, &[(a, 0, 0, 1920, 1080), (b, 1920, 0, 2560, 1440)]), "{gen:?} {:#?}", d.notes);
+        clean(&f, &d.notes);
+        assert_eq!(f.get(0x6_50C0), 0x55, "{gen:?} {:#?}", d.notes);
+        let eld = |t: usize| (0..21).flat_map(|i| f.get(ELD + t * 32 + i).to_le_bytes()).collect::<Vec<u8>>();
+        let mut want = vec![0x10, 0, 7, 0, 0x67, 0x10, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0x10, 0xAC, 0x34, 0x12];
+        want.extend(b"Loud 27\x09\x07\x07\0\0");
+        want.resize(84, 0);
+        assert_eq!(eld(0), want, "{gen:?}");
+        want[5] |= 4;
+        assert_eq!(eld(1), want, "{gen:?}");
+        // 148.5 MHz; the link's own counting.
+        assert_eq!((f.get(0x6_5000), f.get(0x6_5100)), (9 << 16, 1 << 29), "{gen:?}");
+        // Unplugged: its sound goes first, the other stays.
+        f.plugs.borrow_mut().remove(0);
+        assert!(!d.poll() && d.poll());
+        assert_eq!(f.get(0x6_50C0), 0x50, "{gen:?}");
+        clean(&f, &d.notes);
+    }
+}
+
+/// The slowest core clocks are too slow for sound: raised when the driver
+/// lights the picture.
+#[test]
+fn sound_wants_a_core_clock() {
+    for &(gen, device, reference, left, before, _, _) in SLOW {
+        if matches!(gen, Gen::Icl | Gen::Tgl | Gen::Adlp) {
+            continue;
+        }
+        let f = Rc::new(Fake::new(gen, reference));
+        for &(r, v) in left {
+            f.put(r, v);
+        }
+        let (h, pin, hpd) = if gen == Gen::Adls { (3, 9, 1 << 24) } else { BOARDS.iter().find(|b| b.0 == gen).map(|b| (b.3, b.4, b.5)).unwrap() };
+        let mut p = hdmi(h, pin, hpd);
+        p.edid = with_sound(p.edid);
+        f.plugs.borrow_mut().push(p);
+        let mut d = Display::new(f.clone(), chip(gen, device));
+        let a = d.outputs().iter().position(|o| *o == Some((1920, 1080))).unwrap() as u32;
+        assert!(show(&mut d, 1920, &[(a, 0, 0, 1920, 1080)]), "{:#?}", d.notes);
+        assert_eq!(f.core_clock(), before.max(if gen.ver() >= 11 { 192_000 } else { 0 }), "{gen:?}");
+        assert_eq!(f.get(0x6_50C0), 5, "{gen:?} {:#?}", d.notes);
+        clean(&f, &d.notes);
+    }
+}
+
+/// The firmware's own picture gets sound too, but is not taken down for it.
+#[test]
+fn sound_in_the_firmware_s_picture() {
+    // DisplayPort at 540 and 270 MHz; HDMI; HDMI's signal as DVI. The clock
+    // is Skylake's slowest, too slow for the first.
+    for (mode, link, want) in [(2, 540_000, 0), (2, 270_000, 5), (0, 0, 5), (1, 0, 0)] {
+        let f = Rc::new(Fake::new(Gen::Skl, 24_000));
+        for &(r, v) in SLOW[1].3 {
+            f.put(r, v);
+        }
+        let ddi = if mode == 2 { 2 } else { 1 };
+        for (r, v) in [
+            (0x6_0000, 2199 << 16 | 1919),
+            (0x6_000C, 1124 << 16 | 1079),
+            (0x6_0040, 148_500),
+            (0x6_0044, link),
+            (0x6_0400, 1 << 31 | ddi << 28 | mode << 24 | 3 << 1),
+            (0x7_0008, 3 << 30),
+            (0x6_001C, 1919 << 16 | 1079),
+            (0x7_0180, 1 << 31 | 4 << 24),
+        ] {
+            f.put(r, v);
+        }
+        let mut p = if mode == 2 { dp(&f, 2, 1 << 22, 540_000) } else { hdmi(1, 5, 1 << 21) };
+        p.edid = with_sound(edid(FHD.0, FHD.1, FHD.2, Some((60, false))));
+        f.plugs.borrow_mut().push(p);
+        let d = Display::new(f.clone(), chip(Gen::Skl, 0x1912));
+        assert_eq!(f.get(0x6_50C0), want, "{mode} {link} {:#?}", d.notes);
+        let cfg = if want == 0 { 0 } else if mode == 0 { 9 << 16 } else { 1 << 29 };
+        assert_eq!(f.get(0x6_5000), cfg);
+        assert_eq!(f.core_clock(), 337_500);
+        clean(&f, &d.notes);
     }
 }
 

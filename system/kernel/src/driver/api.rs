@@ -248,6 +248,10 @@ unsafe extern "C" fn api_audio_queued(output: u32, queued: AudioQueued) -> Statu
     dev::audio::set_queued(output, queued)
 }
 
+unsafe extern "C" fn api_audio_state(output: u32, state: u32) -> Status {
+    dev::audio::set_state(output, state)
+}
+
 unsafe extern "C" fn api_capture_register(device: u32, desc: *const CaptureDesc) -> Status {
     if desc.is_null() {
         return E_INVAL;
@@ -473,4 +477,5 @@ pub static KERNEL_API: KernelApi = KernelApi {
     amdgpu_register: api_amdgpu_register,
     net_link: api_net_link,
     acpi_table: api_acpi_table,
+    audio_state: api_audio_state,
 };

@@ -236,7 +236,7 @@ funzioni sicure:
 | Bluetooth | `hci_register` con un `HciDesc` (la funzione che manda comandi e dati ACL al controller), `hci_receive` per gli eventi e i dati in arrivo (vedi [Bluetooth](#bluetooth)) |
 | firmware | `firmware(nome)`: un file di `sys:/system/firmware/` (per i chip che lo vogliono caricato all'avvio) |
 | Wi-Fi | `wifi_register` con un `WifiDesc` (indirizzo MAC, canali, invio di un frame 802.11, cambio di canale, `set_link` per la rete a cui la stazione si è associata), `wifi_receive` per i frame in arrivo con canale e potenza del segnale. La scheda manda e riceve frame 802.11 grezzi: ricerca delle reti, autenticazione, WPA2/WPA3 e cifratura li fa il kernel (`justwifi`), non il driver |
-| suono | `audio_register` con un `AudioDesc` (scrittura di campioni a 16 bit, svuotamento); `audio_queued` dice al kernel quanti campioni la scheda ha ancora da suonare; `pcm::PcmRing` gestisce il buffer circolare che quasi ogni scheda audio legge in loop |
+| suono | `audio_register` con un `AudioDesc` (scrittura di campioni a 16 bit, svuotamento); `audio_queued` dice al kernel quanti campioni la scheda ha ancora da suonare; `audio_state` dice che un'uscita è secondaria (un monitor: suona da sola solo se non c'è altro) o scollegata (non viene proposta); `pcm::PcmRing` gestisce il buffer circolare che quasi ogni scheda audio legge in loop |
 | registrazione | `capture_register` con un `CaptureDesc` (accensione e spegnimento dell'ingresso, lettura di campioni a 16 bit); `pcm::CaptureRing` gestisce il buffer circolare in cui la scheda scrive (vedi sotto) |
 | schermo | `display_register` con un `DisplayDesc` (modi, cambio di modo, aggiornamento di un rettangolo); `map_framebuffer` mappa la memoria video in write-combining; `display_heads` e `display_changed` per più monitor (vedi sotto) |
 | tabelle ACPI | `acpi_table(firma)`: la prima tabella ACPI con quella firma, già controllata, intestazione compresa (`amdgpu` ci cerca il BIOS video, tabella `VFCT`) |
@@ -255,7 +255,11 @@ PulseAudio riporta; un driver che non lo chiama funziona lo stesso, e il
 kernel stima la coda dal tempo), e `capture_register`, in fondo alla
 tabella: i driver di prima, che non lo conoscono, funzionano come prima;
 un driver che lo usa chiede un kernel che lo ha (`justdrv` controlla la
-lunghezza della tabella).
+lunghezza della tabella). Con `audio_state(uscita, stato)` un driver dice
+che un'uscita è di riserva (`AUDIO_SECONDARY`: il suono ci va da solo
+soltanto se non c'è altro, o se l'utente la sceglie) o che ora non c'è
+niente attaccato (`AUDIO_UNPLUGGED`: non è elencata e il suono passa a
+un'altra); vale per le uscite sui monitor.
 
 ### Registrazione
 
@@ -279,7 +283,7 @@ salta a mezzo buffer dalla scheda (perde il suono vecchio invece di
 leggere dati sovrascritti). Anche lui ha `pause` e `unpause` per la
 sospensione.
 
-Il driver `hda` (1.2.0) cerca nel codec un convertitore d'ingresso (ADC)
+Il driver `hda` cerca nel codec un convertitore d'ingresso (ADC)
 con un percorso, attraverso mixer e selettori, fino a un pin d'ingresso:
 prima un microfono, poi un ingresso di linea, poi qualunque pin che sa
 ricevere. Accende il pin (con la polarizzazione per i microfoni, quando
@@ -287,6 +291,20 @@ c'è), toglie il muto e mette il guadagno a 0 dB lungo il percorso, e usa
 il primo stream d'ingresso del controller a 48 kHz, 16 bit, stereo. In
 QEMU lo provano `hda-duplex` e `hda-micro`, che hanno un ingresso;
 `hda-output` no, e la scheda resta solo d'uscita.
+
+Dalla 1.3.0 `hda` suona anche dai monitor HDMI e DisplayPort
+(`src/hdmi.rs`). Il codec della scheda grafica ha un pin per presa e dice,
+quando il driver video gliel'ha scritto, che monitor c'è e se ha
+altoparlanti (l'ELD). Il driver guarda i pin ogni secondo: al primo monitor
+che suona aggiunge un'uscita di riserva con uno stream suo, e più monitor
+suonano insieme. Gestisce i codec di Intel (che compaiono solo quando
+`intelgpu` ha acceso il blocco audio), il controller separato di Broadwell,
+quelli di AMD (che non guardano la cache del processore: il driver la
+svuota) e di NVIDIA. Il codec HDMI finto è `tools/qemu/hda-hdmi.c`, provato
+da `scripts/test-audio.sh` con `hda-monitor` e `hda-both`: ha un solo
+monitor e risponde come il codec di Skylake; le parti di AMD, NVIDIA e
+Broadwell le provano soltanto i test del driver o niente. Mai provato su
+una scheda vera.
 
 Il kernel converte ogni suono al formato dell'uscita (frequenza, canali) e
 applica il volume da sé: un driver audio dichiara un solo formato e lascia
@@ -372,10 +390,16 @@ Type-C, che consuma un po' di più. Scritto dal driver i915 di Linux e provato
 solo sul modello dentro i test del driver: QEMU non ha queste porte, e
 nessun chip vero l'ha eseguito.
 
+Il suono sui monitor (`src/audio.rs`): quando accende un monitor che ha
+altoparlanti, o ne trova uno acceso dal firmware, il driver dà al codec la
+sua descrizione, imposta gli orologi del suono e apre il canale; `hda` fa il
+resto. Se serve alza la frequenza interna, ma non spegne per questo
+l'immagine del firmware. Resta muto un monitor HDMI che non sa dire se
+accetta tutti i livelli di colore, perché il driver lo pilota come DVI (lo
+scrive nel registro). Provato solo sul modello dei test.
+
 Non fa: i monitor dietro Thunderbolt o USB4, più monitor su una presa (MST),
-l'audio dei monitor, i pannelli interni che il firmware ha lasciato spenti,
-la frequenza del display (CDCLK, tiene quella del firmware: i modi che non
-ci stanno non sono offerti), la sospensione con monitor accesi da lui.
+i pannelli interni che il firmware ha lasciato spenti, la sospensione con monitor accesi da lui.
 
 Il modello in `tools/qemu/inteldisp.c` (lo stesso QEMU di
 `scripts/test-drivers.sh`) fa vedere un'immagine solo se orologi, porta,
@@ -953,7 +977,7 @@ della scheda non funzionano.
 | `i2chid` | touchpad, touchscreen, tastiere e mouse HID su I²C (`PNP0C50`): touchpad di precisione di Windows con i gesti | provato su un touchpad simulato; sull'hardware vero non verificato |
 | `sdhci` | lettori di schede SD/MMC standard (per classe PCI): Intel, O2 Micro, Ricoh, AMD, Genesys GL9750/GL9755/GL9763E/GL9767 | provato con ADMA2, SDMA e senza DMA, schede SD e SDHC; i Genesys usano la stessa interfaccia (25 MHz, l'ultimo descrittore ADMA chiude), non provati su hardware |
 | `rtsx` | lettori di schede Realtek su PCIe: RTS5209, RTS5227, RTS522A, RTS5229, RTS5249, RTS524A, RTS525A, RTS5260, RTS5261, RTS5228, RTS5264, RTL8411, RTL8411B, RTL8402 (SD, SDHC/SDXC, MMC) | scritto per intero (buffer dei comandi del chip, PLL a spettro espanso, alimentazione della scheda per ogni famiglia, DMA con tabella scatter-gather, bus a 4 bit a 25 MHz, sospensione); niente interruzioni, il driver interroga lo stato. Non provato su hardware |
-| `hda` | audio HD Intel (per classe PCI), codec Realtek, Conexant, IDT, VIA, Cirrus | provato con uscita di linea e altoparlante, e la registrazione da microfono e ingresso di linea (`hda-duplex`); sui codec veri non verificato |
+| `hda` | audio HD Intel (per classe PCI), codec Realtek, Conexant, IDT, VIA, Cirrus | provato con uscita di linea e altoparlante, e la registrazione da microfono e ingresso di linea (`hda-duplex`); sui codec veri non verificato. Suono dai monitor HDMI e DisplayPort: provato con un codec finto, mai su una scheda vera |
 | `ac97` | audio AC'97 Intel ICH, SiS, nVidia, AMD | provato (82801AA) |
 | `virtiosound` | audio virtio delle macchine virtuali (`1af4:1059`) | provato in QEMU: riproduzione, microfono, sospensione; usa la prima uscita e il primo ingresso a 16 bit |
 | `bochsvga` | schermo di QEMU (VGA standard, bochs-display), Bochs, VirtualBox VBoxVGA, QXL | provato in QEMU |

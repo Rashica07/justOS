@@ -129,6 +129,7 @@ impl<I: Io> Display<I> {
             }
         }
         let was = self.cdclk_khz;
+        self.sound_clock(gen, false);
         let done = match gen {
             Gen::Bdw => self.bdw_core(rate),
             Gen::Skl => self.skl_core(rate),
@@ -136,6 +137,7 @@ impl<I: Io> Display<I> {
         };
         self.cdclk_khz = self.clock_now();
         self.clock_stuck = done.is_err();
+        self.sound_clock(gen, true);
         let now = self.cdclk_khz;
         self.note(match done {
             Ok(()) => format!("core clock: from {} to {} MHz", was / 1000, now / 1000),

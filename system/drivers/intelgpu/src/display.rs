@@ -22,6 +22,8 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use alloc::{format, vec};
 
+#[path = "audio.rs"]
+mod audio;
 #[path = "bdw.rs"]
 mod bdw;
 #[path = "cdclk.rs"]
@@ -265,6 +267,9 @@ struct Lit {
     htotal: u32,
     dp: bool,
     lanes: u32,
+    /// The link's rate, when the driver set it.
+    rate: u32,
+    sound: bool,
     ours: bool,
     lost: u8,
 }
@@ -362,6 +367,7 @@ impl<I: Io> Display<I> {
                 (p.live, p.seen) = (live, live);
                 if (live || lit) && !p.internal {
                     d.probe(i);
+                    d.sound_on(i);
                 }
             }
         }
@@ -499,6 +505,8 @@ impl<I: Io> Display<I> {
                 htotal: src.0 + 160,
                 dp: false,
                 lanes: 4,
+                rate: 0,
+                sound: false,
                 ours: false,
                 lost: 0,
             };
@@ -631,7 +639,7 @@ impl<I: Io> Display<I> {
     pub fn prepare(&mut self, heads: &[Head]) -> Option<Vec<LitPipe>> {
         // The core clock first: changing it takes every picture down.
         let fastest = heads.iter().filter_map(|h| match *self.outs.get(h.0 as usize)? {
-            Out::Port(p) if !self.lit_of(h.0).is_some_and(|l| l.width >= h.3 && l.height >= h.4) => self.candidates(p, h.3, h.4).first().map(|t| t.clock_khz),
+            Out::Port(p) if !self.lit_of(h.0).is_some_and(|l| l.width >= h.3 && l.height >= h.4) => self.candidates(p, h.3, h.4).first().map(|t| t.clock_khz.max(self.sound_pixels(p, t))),
             _ => None,
         });
         if let Some(khz) = fastest.max() {
@@ -1221,6 +1229,7 @@ impl<I: Io> Display<I> {
             }
         }
         self.io.us(100);
+        self.sound_init(gen);
         self.tc_wake(gen);
     }
 
@@ -1521,6 +1530,8 @@ impl<I: Io> Display<I> {
                     htotal: t.h[3],
                     dp: rate != 0,
                     lanes,
+                    rate,
+                    sound: false,
                     ours: true,
                     lost: 0,
                 };
@@ -1530,6 +1541,7 @@ impl<I: Io> Display<I> {
                 match r {
                     Ok(()) => {
                         self.note(format!("{what}: lit"));
+                        self.sound_on(port);
                         return true;
                     }
                     Err(e) => {
@@ -1968,6 +1980,7 @@ impl<I: Io> Display<I> {
         let Some(gen) = self.chip.gen else { return };
         let Some(k) = self.lit.iter().position(|l| l.port == Some(port)) else { return };
         let l = self.lit.remove(k);
+        self.sound_off(&l);
         let p = &self.ports[port];
         let io = &self.io;
         self.plane_off(l.pipe);
