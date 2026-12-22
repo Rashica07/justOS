@@ -135,6 +135,8 @@
 #  - d3dcompiler-min-feature-level.patch: the least card a compiled shader
 #    needs and the features it asks for (ID3D11ShaderReflection), which
 #    Paint.NET's effects ask of each of their shaders;
+#  - dxgi-removal-support.patch: a program can say that it copes with a card
+#    which goes away, and ask whether an output puts pictures together;
 #  - ntdll-active-context-information.patch: a function of ntdll.dll without
 #    which WinUI 3 programs end, as Wine 11 has it;
 #  - winui3-ui-settings.patch: windows.ui.dll as in Wine 11: programs can ask

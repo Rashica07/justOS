@@ -1054,6 +1054,9 @@ static void shader_needs(void)
     HMODULE compiler = LoadLibraryA("d3dcompiler_47.dll");
     unsigned int i;
 
+    HRESULT (WINAPI *declare)(void) = (decltype(declare))GetProcAddress(GetModuleHandleA("dxgi.dll"), "DXGIDeclareAdapterRemovalSupport");
+    check_true("removal of a card", declare && declare() == S_OK && declare() != S_OK);
+
     compile = (decltype(compile))GetProcAddress(compiler, "D3DCompile");
     reflect = (decltype(reflect))GetProcAddress(compiler, "D3DReflect");
     for (i = 0; i < sizeof(profiles) / sizeof(*profiles); ++i)
