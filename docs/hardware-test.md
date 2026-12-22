@@ -122,7 +122,7 @@ sua interruzione: segnala ritardi e consumo di batteria.
 
 ## Grafica (`intelgpu`, `amdgpu`, `nvgpu`)
 
-1. Lo schermo resta quello del firmware, leggibile: copia le righe
+1. Lo schermo dell'avvio resta leggibile: copia le righe
    `intelgpu stage`, `amdgpu stage` o `nvgpu` del registro.
 2. Intel da Broadwell (Gen8) a Raptor Lake, Atom compresi: c'è `/dev/dri/renderD129`? Un programma
    OpenGL o Vulkan lo usa, o cade sul rendering del processore?
@@ -132,7 +132,22 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] `vulkaninfo --summary` dà il nome giusto della scheda (RADV)
    - [ ] un programma Vulkan e uno OpenGL disegnano le immagini giuste
    - [ ] dopo mezz'ora d'uso non c'è `the GPU did not finish its work`
-4. Se lo schermo si blocca o diventa nero, riavvia con un'altra scheda o
+4. Monitor su Intel, da Skylake a Raptor Lake (mai provato su un computer
+   vero). Prima con lo schermo dell'avvio soltanto, poi con un monitor in
+   più su HDMI o DisplayPort (non Type-C):
+   - [ ] il registro dice `DDI ...: HDMI monitor` o `DisplayPort monitor` con
+         la misura giusta, e poi `lit`; se dice altro, copia la riga
+   - [ ] `display` elenca due monitor, e con `display mirror off` ognuno
+         mostra la sua parte
+   - [ ] a `display 1920x1080` e `display 1280x720` l'immagine è ferma,
+         intera e senza righe che tremano (se trema: è il buffer)
+   - [ ] staccando il cavo il desktop torna su un monitor solo, riattaccandolo
+         si riaccende
+   - [ ] un monitor 4K: a che frequenza va?
+   - [ ] un computer senza immagine del firmware (monitor acceso dopo
+         l'avvio) mostra il desktop
+   - [ ] lo schermo del portatile non cambia mai luminosità, colori o misura
+5. Se lo schermo si blocca o diventa nero, riavvia con un'altra scheda o
    senza il driver e riporta l'ultima riga `stage` vista.
 
 ## Memoria UFS (`ufs`)

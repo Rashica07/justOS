@@ -13,6 +13,11 @@
 
 extern crate alloc;
 
+pub mod clocks;
+pub mod display;
+#[cfg(test)]
+mod fake;
+pub mod monitor;
 pub mod setup;
 
 use alloc::vec::Vec;

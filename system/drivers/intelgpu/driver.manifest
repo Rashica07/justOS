@@ -4,7 +4,7 @@
 # other Intel display device (Arc cards, Haswell and older) keeps its screen
 # under the right name through the pci-vendor rule.
 name        = intelgpu
-version     = 0.1.0
+version     = 0.2.0
 class       = display
 description = Intel integrated graphics
 author      = justOS
