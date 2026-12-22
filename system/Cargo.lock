@@ -64,6 +64,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "bge"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justnic",
+]
+
+[[package]]
 name = "bochsvga"
 version = "1.1.0"
 dependencies = [
