@@ -1231,9 +1231,9 @@ fn dispatch(n: u64, a: [u64; 6]) -> i64 {
         54 => sock::sys_setsockopt(fd0, a[1], a[2], a[3], a[4]),
         55 => sock::sys_getsockopt(fd0, a[1], a[2], a[3], a[4]),
         59 => sys_execve(a[0], a[1], a[2]),
-        60 => thread::sys_exit(a[0] as i64),
-        61 => sys_wait4(a[0] as i64, a[1], a[2]),
-        62 => signal::sys_kill(a[0] as i64, a[1]),
+        60 => thread::sys_exit((a[0] & 0xFF) as i64),
+        61 => sys_wait4(a[0] as i32 as i64, a[1], a[2]),
+        62 => signal::sys_kill(a[0] as i32 as i64, a[1]),
         63 => sys_uname(a[0]),
         72 => fd::sys_fcntl(fd0, a[1], a[2]),
         73 => 0, // flock
@@ -1314,7 +1314,7 @@ fn dispatch(n: u64, a: [u64; 6]) -> i64 {
         171 => ns::set_name(true, a[0], a[1]),
         186 => thread::sys_gettid(),
         187 => 0, // readahead: the cache reads what is asked
-        200 => signal::sys_tgkill(0, a[0] as i64, a[1]),
+        200 => signal::sys_tgkill(0, a[0] as i32 as i64, a[1]),
         201 => sys_time(a[0]),
         202 => thread::sys_futex(a[0], a[1], a[2], a[3], a[4], a[5]),
         203 => 0, // sched_setaffinity
@@ -1325,11 +1325,11 @@ fn dispatch(n: u64, a: [u64; 6]) -> i64 {
         228 => sys_clock_gettime(a[0], a[1]),
         229 => sys_clock_getres(a[1]),
         230 => sys_clock_nanosleep(a[0], a[1], a[2]),
-        231 => user::terminate(a[0] as i64),
+        231 => user::terminate((a[0] & 0xFF) as i64),
         247 => sys_waitid(a[0], a[1], a[2], a[3]),
         232 => poll::sys_epoll_wait(fd0, a[1], a[2] as i32, a[3] as i32 as i64),
         233 => poll::sys_epoll_ctl(fd0, a[1] as u32, a[2] as i32, a[3]),
-        234 => signal::sys_tgkill(a[0] as i64, a[1] as i64, a[2]),
+        234 => signal::sys_tgkill(a[0] as i32 as i64, a[1] as i32 as i64, a[2]),
         257 => fd::sys_openat(fd0, a[1], a[2] as u32, a[3] as u32),
         258 => fd::sys_mkdirat(fd0, a[1], a[2] as u32),
         262 => fd::sys_newfstatat(fd0, a[1], a[2], a[3]),
@@ -1373,6 +1373,8 @@ fn dispatch(n: u64, a: [u64; 6]) -> i64 {
         325 => 0, // mlock2: as mlock
         332 => fd::sys_statx(fd0, a[1], a[2], a[4]),
         435 => -err::ENOSYS, // clone3: callers fall back to clone
+        424 => sys_pidfd_send_signal(fd0, a[1], a[3]),
+        434 => sys_pidfd_open(a[0] as i32, a[1] as u32),
         436 => fd::sys_close_range(a[0] as u32, a[1] as u32, a[2] as u32),
         441 => poll::sys_epoll_pwait2(fd0, a[1], a[2] as i32, a[3]),
         _ => -err::ENOSYS,
@@ -1616,26 +1618,58 @@ fn sys_wait4(pid: i64, status: u64, options: u64) -> i64 {
     }
 }
 
-/// waitid with P_ALL or P_PID and WEXITED, filling a siginfo_t.
+/// pidfd_open: a descriptor for a process, readable once it ended.
+fn sys_pidfd_open(pid: i32, flags: u32) -> i64 {
+    if pid <= 0 || flags & !fd::O_NONBLOCK != 0 {
+        return -err::EINVAL;
+    }
+    match ns::global(pid as u32) {
+        Some(p) if user::known(p) => fd::install(fd::Desc::new(fd::Kind::Pid(p), flags), true),
+        _ => -err::ESRCH,
+    }
+}
+
+/// The process a pidfd is for.
+fn pid_of_fd(n: i32) -> Option<u32> {
+    match fd::get(n)?.kind {
+        fd::Kind::Pid(p) => Some(p),
+        _ => None,
+    }
+}
+
+fn sys_pidfd_send_signal(n: i32, sig: u64, flags: u64) -> i64 {
+    match pid_of_fd(n) {
+        _ if flags != 0 => -err::EINVAL,
+        Some(p) => signal::sys_kill(ns::local(p) as i64, sig),
+        None => -err::EBADF,
+    }
+}
+
+/// waitid with P_ALL, P_PID or P_PIDFD and WEXITED, filling a siginfo_t.
 fn sys_waitid(idtype: u64, id: u64, info: u64, options: u64) -> i64 {
     const WNOHANG: u64 = 1;
     const P_PID: u64 = 1;
+    const P_PIDFD: u64 = 3;
     let want = match idtype {
         P_PID => match ns::global(id as u32) {
             Some(g) => Some(g),
             None => return -err::ECHILD,
         },
+        P_PIDFD => match pid_of_fd(id as i32) {
+            Some(g) => Some(g),
+            None => return -err::EBADF,
+        },
         _ => None,
     };
     // WSTOPPED (2) and WCONTINUED (8).
-    let got = match user::wait_child(want, options & WNOHANG != 0, options as u32 & 10, signal::pending_here) {
+    let got = match user::wait_child(want, options & WNOHANG != 0, options as u32 & (10 | user::WNOWAIT), signal::pending_here) {
         Ok(g) => g,
         Err(JustError::Cancelled) => return signal::interrupted().unwrap_or(-err::EINTR),
         Err(_) => return -err::ECHILD,
     };
     let got = got.map(|(child, w)| {
         let seen = ns::local(child);
-        if matches!(w, user::Waited::Exited(_)) {
+        if matches!(w, user::Waited::Exited(_)) && options as u32 & user::WNOWAIT == 0 {
             ns::released(child);
         }
         (seen, w)
@@ -1822,7 +1856,8 @@ fn mount_point(ptr: u64) -> Result<String, i64> {
     let binds = user::binds();
     let path = resolve_under(user::root().as_deref().unwrap_or(""), &binds, &text);
     let p = linux_path(&path)?;
-    if !crate::fs::exists(&p) {
+    // The kernel's own folders (/dev, /proc) need not be on the disk.
+    if !crate::fs::exists(&p) && !fd::is_dir(&show_path(&p)) {
         return Err(-err::ENOENT);
     }
     Ok(String::from(show_path(&p).trim_end_matches('/')))
@@ -1854,7 +1889,7 @@ fn sys_mount(src: u64, target: u64, fstype: u64, flags: u64) -> i64 {
     };
     let what = if flags & MS_BIND != 0 {
         match path_text(src).and_then(|t| linux_path(&t)) {
-            Ok(p) if crate::fs::exists(&p) => String::from(show_path(&p).trim_end_matches('/')),
+            Ok(p) if crate::fs::exists(&p) || fd::is_dir(&show_path(&p)) => String::from(show_path(&p).trim_end_matches('/')),
             Ok(_) => return -err::ENOENT,
             Err(e) => return e,
         }

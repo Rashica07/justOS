@@ -217,6 +217,18 @@ pub fn unlink_named(name: &str) -> i64 {
     }
 }
 
+/// link inside /dev/shm: a second name for the same memory (glibc's
+/// sem_open makes the semaphore under a passing name, then links it).
+pub fn link_named(from: &str, to: &str) -> i64 {
+    let mut all = NAMED.lock();
+    let Some(s) = all.get(from).cloned() else { return -err::ENOENT };
+    if all.contains_key(to) {
+        return -err::EEXIST;
+    }
+    all.insert(String::from(to), s);
+    0
+}
+
 /// Whether /dev/shm/name exists (for stat and access).
 pub fn named_size(name: &str) -> Option<u64> {
     NAMED.lock().get(name).map(|s| s.size())

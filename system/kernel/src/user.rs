@@ -764,6 +764,9 @@ pub(crate) fn job_event(pid: u32, status: u32) -> Option<u32> {
     parent
 }
 
+/// waitid's option to look at a child without taking it.
+pub(crate) const WNOWAIT: u32 = 0x0100_0000;
+
 /// Waits for a child of the calling process to end, or (with `jobs`: 2
 /// for stops, 8 for continues, as wait4's WUNTRACED and WCONTINUED) to
 /// stop or go on.
@@ -794,11 +797,13 @@ pub(crate) fn wait_child(want: Option<u32>, nohang: bool, jobs: u32, stop: impl 
         }
         match ended {
             Some((id, Waited::Exited(code))) => {
-                procs.remove(&id);
+                if jobs & WNOWAIT == 0 {
+                    procs.remove(&id);
+                }
                 Some(Ok(Some((id, Waited::Exited(code)))))
             }
             Some((id, Waited::Job(s))) => {
-                if let Some(p) = procs.get_mut(&id) {
+                if let Some(p) = procs.get_mut(&id).filter(|_| jobs & WNOWAIT == 0) {
                     p.wait_event = None;
                 }
                 Some(Ok(Some((id, Waited::Job(s)))))
@@ -1084,7 +1089,14 @@ fn teardown(pid: u32, cr3: u64) -> ! {
     drop_capture(pid);
     settle(pid, reap);
     EXITED.notify_all();
+    // Those who wait on a pidfd.
+    crate::linux::signal::SIGNALS.notify_all();
     task::exit();
+}
+
+/// Whether there is a process `pid`, running or ended and not waited for.
+pub(crate) fn known(pid: u32) -> bool {
+    PROCS.lock().contains_key(&pid)
 }
 
 /// The first thread of the calling process.

@@ -1211,7 +1211,6 @@ sottofondo, con una notifica alla fine (`system/kernel/src/store.rs`,
 |---|---|
 | `.deb` (Debian, Ubuntu) | lo installa `dpkg`, in una finestra di justOS: vedi "Pacchetti Debian" qui sotto |
 | `.tar.gz`, `.tgz`, `.tar.xz`, `.txz`, `.tar`, `.zip`, `.gz` | il primo programma Linux statico o Windows x64 dentro si installa |
-| `.pkg` (macOS) | si apre l'archivio `xar`, poi il `Payload` (cpio, compresso gzip o, nei pacchetti recenti, `pbzx`: blocchi xz/LZMA2); i file vanno in `sys:/home/Applicazioni macOS/<nome>` |
 
 Il decompressore xz è di justOS (`justzip::unxz`, `system/libs/justzip/src/xz.rs`):
 legge il formato `.xz` con il filtro LZMA2 (quello che `xz` usa di serie) e
@@ -1398,8 +1397,7 @@ parte, la sua icona salta nel dock finché non arriva la finestra.
 | AppImage | si estrae e parte da lì (`--appimage-extract-and-run`: FUSE non c'è); ci vuole un po' | verificato con una AppImage |
 | `.deb` | la finestra «Installazione» lo legge, controlla dipendenze e spazio, prende dall'archivio di Debian i pacchetti che mancano e con «Installa» lo installa `dpkg` (vedi "Pacchetti Debian") | verificato con screenshot: `hello` di Debian 13 (barra, poi il comando da digitare), `xarchiver` (GTK 3: «Apri» apre la sua finestra, ed è nel launcher), `sl` (mancano `libncurses6` e `libtinfo6`: la finestra dice «Servono anche 2 pacchetti, 443 kB da scaricare», li scarica da `deb.debian.org` e li installa, e `sl` parte), `cowsay` (9 pacchetti, 9,7 MB, Perl compreso: il programma parte); `deb get -y figlet` dal Terminale; dal Terminale anche un `.deb` con membri zstd; non verificati il tema chiaro, «Aggiorna», un pacchetto con script che falliscono, lo spazio che manca |
 | `.html`, `.htm` e link | si aprono in Firefox, se c'è; sennò i file nell'editor, e per i link una notifica dice che serve Firefox | verificato con un file .html; se Firefox è già aperto una seconda pagina non gli si può passare (manca D-Bus): una notifica dice di aprirla da Firefox (Ctrl+O) (verificato) |
-| `.dmg`, programmi Mach-O, cartelle `.app` di macOS | "Le app per macOS non funzionano su justOS." | non funziona |
-| `.pkg` | l'installatore lo scompatta, come prima | come prima |
+| `.dmg`, `.pkg`, programmi Mach-O, cartelle `.app` di macOS | "Le app per macOS non funzionano su justOS." | non funziona |
 | `.apk`, `.dex`, `.jar` | invariato (vedi sopra) | come prima |
 
 Wine e Firefox vedono solo i file del volume di sistema (`sys:`).
@@ -1407,9 +1405,9 @@ Wine e Firefox vedono solo i file del volume di sistema (`sys:`).
 ### Cosa non può girare
 
 - **macOS**: i programmi sono in formato Mach-O e usano le librerie di
-  sistema di Apple (Cocoa, Metal…), che non si possono ridistribuire: un
-  `.pkg` si scompatta, ma il programma non parte. Lo stesso vale per i `.dmg`
-  e per le cartelle `.app`: un doppio clic lo dice con un messaggio.
+  sistema di Apple (Cocoa, Metal…), che non si possono ridistribuire. Un
+  doppio clic su un `.dmg`, un `.pkg` o una cartella `.app` lo dice con un
+  messaggio.
 - **Gran parte delle app Android del Play Store**: con ATL girano le app
   che usano le parti del framework che ATL ha già (vedi sopra); con
   `dalvik`, quelle che costruiscono l'interfaccia nel codice o con i layout

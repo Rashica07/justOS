@@ -1155,11 +1155,9 @@ pub fn for_file(path: &str) -> Opener {
     if fs::abs(path).is_ok_and(|p| fs::is_dir(&p)) {
         return if mac_bundle(path) { tell(path, MAC, "file") } else { Opener::None };
     }
-    // A macOS installer .pkg goes to the store's installer below, which
-    // unpacks it and says what it found.
     match ext {
         "deb" => return deb(path),
-        "dmg" => return tell(path, MAC, "file"),
+        "dmg" | "pkg" | "mpkg" => return tell(path, MAC, "file"),
         _ => {}
     }
     if crate::store::is_package(&name) {

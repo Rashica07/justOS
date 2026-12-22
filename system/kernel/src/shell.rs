@@ -2044,7 +2044,7 @@ impl Shell {
         if name.to_ascii_lowercase().ends_with(".deb") {
             return self.deb(&["install", name]);
         }
-        // A package file (.tar.gz, .zip, .pkg...).
+        // A package file (.tar.gz, .zip...).
         if crate::store::is_package(name) {
             let Some(p) = self.path(name) else { return };
             match crate::store::install_file(&alloc::format!("{p}")) {
