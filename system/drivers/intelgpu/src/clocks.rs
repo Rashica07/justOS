@@ -11,6 +11,8 @@ use alloc::vec::Vec;
 /// The display engines whose modes the driver can set.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Gen {
+    /// Broadwell (display 8).
+    Bdw,
     /// Skylake, Kaby Lake, Coffee Lake, Comet Lake (display 9).
     Skl,
     /// Ice Lake (display 11).
@@ -30,6 +32,7 @@ pub enum Gen {
 impl Gen {
     pub fn ver(self) -> u32 {
         match self {
+            Gen::Bdw => 8,
             Gen::Skl => 9,
             Gen::Icl | Gen::Ehl => 11,
             Gen::Tgl | Gen::Rkl | Gen::Adls => 12,
@@ -39,6 +42,7 @@ impl Gen {
     pub fn of(f: crate::Family) -> Option<Gen> {
         use crate::Family::*;
         Some(match f {
+            Broadwell => Gen::Bdw,
             Skylake | KabyLake | CoffeeLake | CometLake => Gen::Skl,
             IceLake => Gen::Icl,
             ElkhartLake => Gen::Ehl,
@@ -478,7 +482,7 @@ pub fn level_index(swing: u8, pre: u8) -> usize {
 /// pipes (a mask) are on.
 pub fn buffer_slices(gen: Gen, active: u8, pipe: u8) -> u8 {
     match gen {
-        Gen::Skl => 1,
+        Gen::Bdw | Gen::Skl => 1,
         Gen::Icl | Gen::Ehl => match (active & 7, pipe) {
             (1 | 2, _) => 1,
             (4, _) => 2,

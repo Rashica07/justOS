@@ -41,7 +41,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Dma, Framebuffer, Mmio, Pci,
 
 justdrv::driver! {
     name: "intelgpu",
-    version: "0.3.0",
+    version: "0.4.0",
     probe: probe,
 }
 
@@ -274,8 +274,7 @@ impl Gpu {
     /// is none anywhere).
     fn monitors(&self, mmio: Mmio, gtt: Mmio, entries: u64) {
         let boot = justdrv::boot_framebuffer();
-        // Broadwell's planes have other registers: the firmware's screen.
-        if self.plat.graphics < 9 || boot.is_some() && self.display.is_none() {
+        if boot.is_some() && self.display.is_none() {
             return;
         }
         // In a window below the GTT addresses the render engine's work uses.

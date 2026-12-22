@@ -69,7 +69,22 @@ impl Fake {
         };
         f.put(0x4_6000, 1294); // 648 MHz
         f.put(0x4_6010, 3 << 30);
-        if gen != Gen::Skl {
+        if gen == Gen::Bdw {
+            f.put(0x4_6000, 0);
+            f.put(0x4_6010, 0);
+            // The core clock's PLL locked, at 540 MHz; B, C and D wired.
+            f.put(0x13_0040, 1 << 30 | 1 << 26);
+            f.put(0xC_2014, 7);
+            f.put(0xC_6204, 24);
+            // 1.8 us, in the new place; the old one would be too short.
+            f.put(0x14_5D10, 1);
+            f.put(0x14_5D14, 18 << 24);
+            f.put(0x4_3408, 1 << 31);
+            f.put(0x4_5108, 1 << 31 | 0x1234);
+            for d in 0..5 {
+                f.put(0x4_6100 + d * 4, 7 << 29);
+            }
+        } else if gen != Gen::Skl {
             f.put(0x4_6010, 0);
             f.put(0x4_6070, 3 << 30);
             f.put(0x5_1004, match ref_khz { 24_000 => 0, 19_200 => 1, _ => 2 } << 29);
@@ -113,6 +128,19 @@ impl Fake {
             return self.tc_clock(ddi, tc);
         }
         let phy = self.phy(ddi);
+        if self.gen == Gen::Bdw {
+            let sel = self.get(0x4_6100 + ddi as usize * 4) >> 29;
+            return match sel {
+                0..=2 => Some([540_000, 270_000, 162_000][sel as usize]),
+                4 | 5 => {
+                    let v = self.get(if sel == 4 { 0x4_6040 } else { 0x4_6060 });
+                    let (n, p, r) = (v >> 16 & 0x1FF, v >> 8 & 0x3F, v & 0xFF);
+                    // 2 x 2700 MHz x N/2 / (R/2 x P) / 10.
+                    (v >> 28 == 0xB && p * r != 0).then(|| (540_000 * n as u64 / (p * r) as u64) as u32)
+                }
+                _ => None,
+            };
+        }
         if self.gen == Gen::Skl {
             let c = self.get(0x6_C05C);
             if c & 1 << (15 + ddi) != 0 || c & 1 << (ddi * 3) == 0 {
@@ -240,6 +268,9 @@ impl Fake {
     }
 
     fn io_power(&self, ddi: u8) -> bool {
+        if self.gen == Gen::Bdw {
+            return self.get(0x4_5404) >> 30 & 1 != 0;
+        }
         let (r, i) = if self.gen == Gen::Skl { (0x4_5404, ddi as u32 + 1) } else { (0x4_5454, ddi as u32) };
         self.get(r) >> (i * 2) & 1 != 0
     }
@@ -311,11 +342,22 @@ impl Fake {
         if !(29..=61).contains(&hz) {
             self.bad(format!("pipe {pipe}: {hz} Hz"));
         }
-        let scaler = self.get(0x6_8180 + pipe * 0x800) >> 31 != 0;
-        if scaler != (src != active) || scaler && self.get(0x6_8174 + pipe * 0x800) != active.0 << 16 | active.1 {
+        let bdw = self.gen == Gen::Bdw;
+        let (ctl, window) = if bdw { (0x6_8080, 0x6_8074) } else { (0x6_8180, 0x6_8174) };
+        let scaler = self.get(ctl + pipe * 0x800) >> 31 != 0;
+        if scaler != (src != active) || scaler && self.get(window + pipe * 0x800) != active.0 << 16 | active.1 {
             self.bad(format!("pipe {pipe}: {src:?} on {active:?}, scaler {scaler}"));
         }
-        if self.get(0x7_0180 + o) >> 31 != 0 {
+        if bdw && self.get(0x7_0180 + o) >> 31 != 0 {
+            let wm = self.get([0x4_5100, 0x4_5104, 0x4_5200][pipe]) >> 16;
+            // Bytes the pipe eats in 1.8 us, in lines of 64.
+            if (wm as u64) * 64 < pixel as u64 * 4 * 18 / 10_000 || wm > 255 {
+                self.bad(format!("pipe {pipe}: watermark {wm}"));
+            }
+            if self.get(0x7_0180 + o) >> 26 & 15 != 6 || self.get(0x7_0188 + o) < src.0 * 4 || self.get(0x7_0188 + o) % 64 != 0 {
+                self.bad(format!("pipe {pipe}: plane {:#x}, {} bytes a line", self.get(0x7_0180 + o), self.get(0x7_0188 + o)));
+            }
+        } else if self.get(0x7_0180 + o) >> 31 != 0 {
             let size = self.get(0x7_0190 + o);
             if ((size & 0xFFFF) + 1, (size >> 16) + 1) != src {
                 self.bad(format!("pipe {pipe}: the plane does not cover it"));
@@ -374,7 +416,7 @@ impl Fake {
     }
 
     fn aux(&self, ch: u8, ctl: u32) {
-        let base = 0x6_4010 + ch as usize * 0x100;
+        let base = if self.gen == Gen::Bdw && ch > 0 { 0xE_4010 } else { 0x6_4010 } + ch as usize * 0x100;
         let done = |ok: bool, reply: &[u8]| {
             for (i, c) in reply.chunks(4).enumerate() {
                 let mut w = [0; 4];
@@ -383,7 +425,19 @@ impl Fake {
             }
             self.put(base, if ok { 1 << 30 | (reply.len() as u32) << 20 } else { 1 << 28 | 1 << 30 });
         };
-        if self.gen != Gen::Skl && self.get(0x4_5444) >> (ch * 2) & 1 == 0 {
+        if self.gen == Gen::Bdw {
+            // 600 us, 2 MHz from the south bridge's 24 or the core's 540;
+            // a desktop's south bridge, at 125, may want 72.
+            let desktop = ch > 0 && self.get(0xC_6204) == 125;
+            if desktop && ctl & 0x7FF == 63 {
+                return done(false, &[]);
+            }
+            let div = if desktop { 72 } else if ch > 0 { 12 } else { 270 };
+            if ctl >> 26 & 3 != 1 || ctl & 0xF_FFFF != 3 << 16 | div {
+                self.bad(format!("AUX {ch}: {ctl:#x}"));
+            }
+        }
+        if self.gen.ver() >= 11 && self.get(0x4_5444) >> (ch * 2) & 1 == 0 {
             self.bad(format!("AUX {ch} without power"));
         }
         let n = (ctl >> 20 & 31) as usize;
@@ -480,12 +534,35 @@ impl Io for Rc<Fake> {
         let r = if self.gen.ver() >= 12 && (0x16_8000..=0x16_DFFF).contains(&r) { self.window(r) } else { r };
         let old = self.get(r);
         let mut v = v;
+        if self.gen == Gen::Bdw {
+            match r {
+                0x6_C000..=0x6_CFFF | 0x4_5444 | 0x4_5454 | 0x4_5504 | 0x4_5008 | 0x4_4300..=0x4_43FF => self.bad(format!("{r:#x} is not Broadwell's")),
+                0x6_8100..=0x6_8FFF if r & 0x7FF >= 0x100 => self.bad(format!("{r:#x} is not Broadwell's")),
+                0x7_0190..=0x7_2FFF if matches!(r & 0xFFF, 0x190 | 0x18C | 0x240..=0x27C) => self.bad(format!("{r:#x} is not Broadwell's")),
+                0x4_5100 | 0x4_5104 | 0x4_5200 if self.get(0x4_5108) >> 31 != 0 => self.bad(String::from("watermarks changed under the deep ones")),
+                0x7_0180 if v >> 31 == 0 && old >> 31 != 0 && self.get(0x4_3408) >> 31 != 0 => self.bad(String::from("plane A off with IPS on")),
+                0x4_6040 | 0x4_6060 => {
+                    let sel = if r == 0x4_6040 { 4 } else { 5 };
+                    if (0..5).any(|d| self.get(0x4_6100 + d * 4) >> 29 == sel && self.get(0x6_4000 + d * 0x100) >> 31 != 0) {
+                        self.bad(format!("PLL {r:#x} changed under a port"));
+                    }
+                }
+                0xE_4110 | 0xE_4210 | 0xE_4310 => {
+                    if v >> 31 != 0 {
+                        return self.aux((r - 0xE_4000 >> 8) as u8, v);
+                    }
+                    v = old & !(7 << 28);
+                }
+                0x13_8124 if v & 0xFF == 0x19 && self.get(0x13_8128) == 0 => self.put(0x4_3408, 0),
+                _ => {}
+            }
+        }
         match r {
             0x16_3880..=0x16_38C0 | 0x16_E880..=0x16_E8C0 | 0x16_F880..=0x16_F8C0 if self.cold() => self.bad(format!("{r:#x} written while it sleeps")),
             // Power wells: the state follows the request.
             0x4_5404 | 0x4_5444 | 0x4_5454 => v = v & 0xAAAA_AAAA | (v & 0xAAAA_AAAA) >> 1,
             // PLLs.
-            0x4_6010 | 0x4_6014 | 0x4_6018 | 0x4_6030..=0x4_6054 if self.gen != Gen::Skl => {
+            0x4_6010 | 0x4_6014 | 0x4_6018 | 0x4_6030..=0x4_6054 if self.gen.ver() >= 11 => {
                 if v >> 31 != 0 && old >> 26 & 1 == 0 {
                     self.bad(format!("PLL {r:#x} started without power"));
                 }
@@ -494,7 +571,7 @@ impl Io for Rc<Fake> {
                 }
                 v = v & !(1 << 30 | 1 << 26) | (v >> 31) << 30 | (v >> 27 & 1) << 26;
             }
-            0x4_6014 | 0x4_6040 | 0x4_6060 => {
+            0x4_6014 | 0x4_6040 | 0x4_6060 if self.gen == Gen::Skl => {
                 let id = [0x4_6014, 0x4_6040, 0x4_6060].iter().position(|x| *x == r).unwrap() + 1;
                 let s = self.get(0x6_C060) & !(1 << (id * 8));
                 self.put(0x6_C060, s | (v >> 31) << (id * 8));
@@ -561,7 +638,7 @@ impl Io for Rc<Fake> {
         }
         self.put(r, v);
         // The first memory latency, 5 us.
-        if r == 0x13_8128 {
+        if r == 0x13_8128 && self.gen != Gen::Bdw {
             self.put(r, 5);
         }
     }
@@ -651,6 +728,7 @@ fn clean(f: &Fake, notes: &[String]) {
 /// Two external connectors per generation: (generation, device, reference,
 /// HDMI's DDI, pin and hot-plug bit, DisplayPort's DDI and hot-plug bit).
 const BOARDS: &[(Gen, u16, u32, u8, u8, u32, u8, u32)] = &[
+    (Gen::Bdw, 0x1616, 24_000, 1, 5, 1 << 21, 2, 1 << 22),
     (Gen::Skl, 0x1912, 24_000, 1, 5, 1 << 21, 2, 1 << 22),
     (Gen::Ehl, 0x4E61, 38_400, 1, 2, 1 << 17, 2, 1 << 24),
     (Gen::Rkl, 0x4C8A, 24_000, 1, 2, 1 << 17, 3, 1 << 24),
@@ -725,8 +803,8 @@ fn a_poor_cable_gets_a_slower_link() {
 /// A laptop: the firmware lit the panel; an HDMI monitor joins and leaves.
 #[test]
 fn the_firmware_s_panel_stays() {
-    for (gen, device, pin, hpd) in [(Gen::Icl, 0x8A52, 2, 1 << 17), (Gen::Tgl, 0x9A49, 2, 1 << 17), (Gen::Adlp, 0x46A6, 2, 1 << 17), (Gen::Skl, 0x5916, 5, 1 << 21)] {
-        let f = Rc::new(Fake::new(gen, if gen == Gen::Skl { 24_000 } else { 38_400 }));
+    for (gen, device, pin, hpd) in [(Gen::Icl, 0x8A52, 2, 1 << 17), (Gen::Tgl, 0x9A49, 2, 1 << 17), (Gen::Adlp, 0x46A6, 2, 1 << 17), (Gen::Skl, 0x5916, 5, 1 << 21), (Gen::Bdw, 0x1616, 5, 1 << 21)] {
+        let f = Rc::new(Fake::new(gen, if gen.ver() < 11 { 24_000 } else { 38_400 }));
         let t = if gen.ver() < 12 { 0xF000 } else { 0 };
         for (r, v) in [
             (0x6_0000 + t, 2079 << 16 | 1919),
@@ -742,6 +820,11 @@ fn the_firmware_s_panel_stays() {
             (0x7_0240, 1 << 31 | 1 << 14 | 40),
         ] {
             f.put(r, v);
+        }
+        if gen == Gen::Bdw {
+            f.put(0x7_0180, 1 << 31 | 6 << 26);
+            f.put(0x7_0188, 7680);
+            f.put(0x4_5100, 20 << 16);
         }
         f.plugs.borrow_mut().push(hdmi(1, pin, hpd));
         let mut c = chip(gen, device);
@@ -764,8 +847,8 @@ fn the_firmware_s_panel_stays() {
         assert!(!d.poll() && d.poll());
         assert_eq!(f.picture(1), None);
         assert!(d.is_firmware((1920, 1080), &[(0, 0, 0, 1920, 1080)]) && d.restore());
-        for r in [0x6_001C, 0x7_0180, 0x7_0188, 0x7_0190, 0x7_019C, 0x7_027C, 0x7_0240] {
-            assert_eq!(f.get(r), before[&r], "{r:#x}");
+        for r in [0x6_001C, 0x7_0180, 0x7_0188, 0x7_0190, 0x7_019C, 0x7_027C, 0x7_0240, 0x4_5100, 0x6_8080] {
+            assert_eq!(f.get(r), *before.get(&r).unwrap_or(&0), "{gen:?} {r:#x}");
         }
         clean(&f, &d.notes);
     }
@@ -865,10 +948,49 @@ fn hdmi_4k_at_60() {
 }
 
 #[test]
+fn broadwell_s_boards() {
+    let board = |set: &[(usize, u32)], pch| {
+        let f = Rc::new(Fake::new(Gen::Bdw, 24_000));
+        for &(r, v) in set {
+            f.put(r, v);
+        }
+        let plugs = vec![hdmi(1, 5, 1 << 21), dp(&f, 2, 1 << 22, 540_000)];
+        *f.plugs.borrow_mut() = plugs;
+        let d = Display::new(f.clone(), Chip { pch: Some(pch), ..chip(Gen::Bdw, 0x1612) });
+        (f, d)
+    };
+    // By its straps only B is wired, then only C.
+    let (_, d) = board(&[(0xC_2014, 1 << 2)], Pch::LptLp);
+    assert_eq!(d.outputs(), [Some((1920, 1080))]);
+    let (_, d) = board(&[(0xC_2014, 1 << 1)], Pch::LptLp);
+    assert_eq!(d.outputs(), [Some((2560, 1440))]);
+    // A desktop, with the other divider for AUX and pipe C fused off.
+    let (f, mut d) = board(&[(0xC_6204, 125), (0x4_2014, 1 << 28)], Pch::Lpt);
+    assert!(show(&mut d, 4480, &[(0, 0, 0, 1920, 1080), (1, 1920, 0, 2560, 1440)]), "{:#?}", d.notes);
+    assert!(f.picture(0).is_some() && f.picture(1).is_some());
+    clean(&f, &d.notes);
+    // The core clock's PLL off, or not locked: nothing is touched.
+    for pll in [1 << 31 | 1 << 30, 0, 1 << 30 | 1 << 21] {
+        let (f, d) = board(&[(0x13_0040, pll)], Pch::LptLp);
+        assert!(d.outputs().is_empty() && d.notes.iter().any(|n| n.contains("did not start")), "{:#?}", d.notes);
+        clean(&f, &d.notes);
+    }
+}
+
+#[test]
 fn pll_clocks() {
     use crate::clocks::{combo_hdmi_pll, skl_hdmi_pll};
+    use crate::display::wrpll;
     // Every pixel clock a monitor may ask for comes out within 0.1 %.
     for khz in [25_175, 27_000, 65_000, 74_250, 108_000, 138_500, 148_500, 154_000, 241_500, 297_000] {
+        let f = Fake::new(Gen::Bdw, 24_000);
+        let v = wrpll(khz).cfgcr0;
+        f.put(0x4_6040, v);
+        f.put(0x4_6104, 4 << 29);
+        assert!(f.ddi_clock(1).unwrap().abs_diff(khz) * 1000 <= khz, "{khz} {:?}", f.ddi_clock(1));
+        // The reference and the oscillator inside their ranges, in MHz.
+        let (n2, r2) = (v >> 16 & 0x1FF, v & 0xFF);
+        assert!((48..=400).contains(&(5400 / r2)) && (2400..=4800).contains(&(2700 * n2 / r2)), "{khz} {v:#x}");
         let f = Fake::new(Gen::Skl, 24_000);
         let p = skl_hdmi_pll(khz).unwrap();
         f.put(0x6_C05C, 1 << 3 | 1 << 4);

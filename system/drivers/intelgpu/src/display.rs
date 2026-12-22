@@ -8,7 +8,8 @@
 //! (MIT licensed), written again in Rust for justOS. The hardware is behind
 //! the [`Io`] trait, so the logic runs in tests.
 //!
-//! USB-C sockets and the other Type-C ports are in `typec.rs`.
+//! USB-C sockets and the other Type-C ports are in `typec.rs`, what only
+//! Broadwell does in `bdw.rs`.
 //!
 //! Left out on purpose: monitors behind Thunderbolt or USB4, laptop panels
 //! the firmware did not light (their power sequence and backlight), MST hubs,
@@ -21,8 +22,12 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use alloc::{format, vec};
 
+#[path = "bdw.rs"]
+mod bdw;
 #[path = "typec.rs"]
 mod typec;
+#[cfg(test)]
+pub(crate) use bdw::wrpll;
 #[cfg(test)]
 pub(crate) use typec::dividers;
 pub(crate) use typec::tc_of;
@@ -148,6 +153,10 @@ fn ps(p: u8, r: usize) -> usize {
 /// The south bridge's display half (hot-plug pins, DDC pins).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Pch {
+    /// Lynx and Wildcat Point, on desktops.
+    Lpt,
+    /// The same inside a laptop processor.
+    LptLp,
     Spt,
     Cnp,
     Icp,
@@ -160,6 +169,8 @@ impl Pch {
     /// From the PCI id of the ISA bridge.
     pub fn of(device: u16) -> Option<Pch> {
         Some(match device & 0xFF80 {
+            0x8C00 | 0x8C80 => Pch::Lpt,
+            0x9C00 | 0x9C80 => Pch::LptLp,
             0xA100 | 0x9D00 | 0xA280 | 0xA380 => Pch::Spt,
             0xA300 | 0x9D80 | 0x0280 | 0x0680 => Pch::Cnp,
             0x3480 | 0x3880 | 0x4B00 => Pch::Icp,
@@ -172,6 +183,7 @@ impl Pch {
     /// The one that comes with the chip, when the bridge is unknown.
     pub fn usual(gen: Gen) -> Pch {
         match gen {
+            Gen::Bdw => Pch::LptLp,
             Gen::Skl => Pch::Spt,
             Gen::Icl | Gen::Ehl => Pch::Icp,
             Gen::Tgl | Gen::Rkl => Pch::Tgp,
@@ -309,8 +321,19 @@ impl<I: Io> Display<I> {
         if let Some(gen) = d.chip.gen {
             // The firmware must have started the display engine: its core
             // clock's PLL runs.
-            let pll = if gen == Gen::Skl { 0x4_6010 } else { 0x4_6070 };
-            if d.io.rd(pll) & (ON | 1 << 30) != ON | 1 << 30 {
+            let pll = match gen {
+                Gen::Bdw => 0x13_0040,
+                Gen::Skl => 0x4_6010,
+                _ => 0x4_6070,
+            };
+            let runs = if gen == Gen::Bdw {
+                let clock = d.bdw_cdclk();
+                d.cdclk_khz = clock.unwrap_or(0);
+                clock.is_some()
+            } else {
+                d.io.rd(pll) & (ON | 1 << 30) == ON | 1 << 30
+            };
+            if !runs {
                 d.notes.push(format!("the firmware did not start the display engine (clock PLL {:#010x}): no modes set", d.io.rd(pll)));
                 d.chip.gen = None;
             }
@@ -357,7 +380,7 @@ impl<I: Io> Display<I> {
         let pch = self.chip.pch.unwrap_or(Pch::usual(gen));
         // (DDI, PHY)
         let table: &[(u8, u8)] = match gen {
-            Gen::Skl => &[(1, 1), (2, 2), (3, 3)],
+            Gen::Bdw | Gen::Skl => &[(1, 1), (2, 2), (3, 3)],
             Gen::Icl | Gen::Tgl | Gen::Adlp => &[(0, 0), (1, 1)],
             Gen::Ehl => &[(0, 0), (1, 1), (2, 2), (3, 0)],
             Gen::Rkl => &[(0, 0), (1, 1), (3, 2), (4, 3)],
@@ -380,15 +403,18 @@ impl<I: Io> Display<I> {
             if kid.is_none() && (!kids.is_empty() || tc.is_some() || (gen == Gen::Ehl && ddi == 3)) {
                 continue;
             }
+            if gen == Gen::Bdw && !self.bdw_strapped(ddi) {
+                continue;
+            }
             if gen == Gen::Ehl && ddi == 3 {
                 // DDI D takes PHY A's place; both cannot be.
                 out.retain(|p: &Port| p.ddi != 0);
             }
             let usual_ddc = match (pch, gen, ddi) {
                 _ if tc.is_some() => ddi - if gen == Gen::Icl { 2 } else { 3 } + 9,
-                (Pch::Spt, _, 1) => 5,
-                (Pch::Spt, _, 2) => 4,
-                (Pch::Spt, _, _) => 6,
+                (Pch::Lpt | Pch::LptLp | Pch::Spt, _, 1) => 5,
+                (Pch::Lpt | Pch::LptLp | Pch::Spt, _, 2) => 4,
+                (Pch::Lpt | Pch::LptLp | Pch::Spt, _, _) => 6,
                 (Pch::Cnp, Gen::Rkl, _) => phy + 1,
                 (Pch::Cnp, _, 3) => 4,
                 (Pch::Cnp, ..) => ddi,
@@ -402,7 +428,7 @@ impl<I: Io> Display<I> {
             let said = kid.map_or(0, |c| c.ddc_pin);
             let ddc = match (pch, gen, said) {
                 (_, _, 0) => usual_ddc,
-                (Pch::Spt, ..) => said,
+                (Pch::Lpt | Pch::LptLp | Pch::Spt, ..) => said,
                 (Pch::Cnp, _, 3) => 4,
                 (Pch::Cnp, _, 4) => 3,
                 (Pch::Cnp, ..) => said,
@@ -422,7 +448,7 @@ impl<I: Io> Display<I> {
                 (Pch::Spt | Pch::Cnp, Gen::Rkl, 3) => 1 << 22,
                 (Pch::Spt | Pch::Cnp, Gen::Rkl, 4) => 1 << 23,
                 (Pch::Spt | Pch::Cnp, _, 0) => 1 << 24,
-                (Pch::Spt | Pch::Cnp, ..) => 1 << (20 + ddi),
+                (Pch::Lpt | Pch::LptLp | Pch::Spt | Pch::Cnp, ..) => 1 << (20 + ddi),
                 (_, Gen::Ehl, 2) => 1 << 24 | 1 << 18,
                 (_, Gen::Ehl, 3) => 1 << 16,
                 (_, Gen::Icl, 3..) => 1 << (24 + ddi - 2),
@@ -430,7 +456,7 @@ impl<I: Io> Display<I> {
                 (_, _, 0..=2) => 1 << (16 + ddi),
                 _ => 1 << (24 + ddi - 3),
             };
-            let mut wiring = self.io.rd(ddi_reg(ddi, DDI_BUF_CTL)) & if gen == Gen::Skl { 1 << 16 | 1 << 4 } else { 1 << 16 };
+            let mut wiring = self.io.rd(ddi_reg(ddi, DDI_BUF_CTL)) & if gen.ver() <= 9 { 1 << 16 | 1 << 4 } else { 1 << 16 };
             if kid.is_some_and(|c| c.lane_reversal) {
                 wiring |= 1 << 16;
             }
@@ -521,6 +547,9 @@ impl<I: Io> Display<I> {
     }
 
     fn save(&self, pipe: u8) -> Vec<(usize, u32)> {
+        if self.is_bdw() {
+            return Self::bdw_registers(pipe).into_iter().map(|r| (r, self.io.rd(r))).collect();
+        }
         let mut regs = vec![pi(pipe, reg::PIPESRC)];
         regs.extend([PS_PWR_GATE, PS_CTRL, PS_VPHASE, PS_HPHASE, PS_WIN_POS, PS_WIN_SZ].map(|r| ps(pipe, r)));
         regs.extend((0..8).flat_map(|i| [pi(pipe, PLANE_WM + i * 4), pi(pipe, CUR_WM + i * 4)]));
@@ -607,7 +636,7 @@ impl<I: Io> Display<I> {
             }
             // The scaler's limit.
             let max = if self.chip.ver >= 11 { 5120 } else { 4096 };
-            if h.3 > max || h.4 > 4096 {
+            if h.3 > max || h.4 > 4096 || self.is_bdw() && h.2 > 4095 {
                 return None;
             }
             match *self.outs.get(h.0 as usize)? {
@@ -649,7 +678,10 @@ impl<I: Io> Display<I> {
             for l in &self.lit {
                 self.fit(l);
             }
-            if let Some(gen) = self.chip.gen {
+            if self.is_bdw() {
+                self.bdw_watermarks();
+                self.touched = true;
+            } else if let Some(gen) = self.chip.gen {
                 self.share(gen);
                 self.touched = true;
             }
@@ -668,8 +700,13 @@ impl<I: Io> Display<I> {
                     io.wr(pi(l.pipe, PLANE_COLOR_CTL), 1 << 13);
                     4 << 24
                 }
+                _ if self.is_bdw() => 6 << 26,
                 _ => 4 << 24 | 1 << 13,
             };
+            if self.is_bdw() {
+                self.bdw_plane(l.pipe, ctl, q);
+                continue;
+            }
             for (r, v) in Self::plane_regs(l.pipe).into_iter().zip([ctl | reg::PLANE_ENABLE, q.stride, 0, q.offset, q.size]) {
                 io.wr(r, v);
             }
@@ -705,7 +742,19 @@ impl<I: Io> Display<I> {
         true
     }
 
+    fn scaler_off(&self, pipe: u8) {
+        if self.is_bdw() {
+            return self.bdw_fit(pipe, None);
+        }
+        for r in [PS_CTRL, PS_WIN_POS, PS_WIN_SZ] {
+            self.io.wr(ps(pipe, r), 0);
+        }
+    }
+
     fn plane_off(&self, pipe: u8) {
+        if self.is_bdw() {
+            self.bdw_calm(pipe);
+        }
         self.io.rmw(pi(pipe, reg::PLANE_CTL), reg::PLANE_ENABLE, 0);
         self.io.wr(pi(pipe, reg::PLANE_SURF), self.io.rd(pi(pipe, reg::PLANE_SURF)));
     }
@@ -715,10 +764,10 @@ impl<I: Io> Display<I> {
         let io = &self.io;
         io.wr(pi(l.pipe, reg::PIPESRC), (l.src.0 - 1) << 16 | (l.src.1 - 1));
         if l.src == (l.width, l.height) {
-            for r in [PS_CTRL, PS_WIN_POS, PS_WIN_SZ] {
-                io.wr(ps(l.pipe, r), 0);
-            }
-            return;
+            return self.scaler_off(l.pipe);
+        }
+        if self.is_bdw() {
+            return self.bdw_fit(l.pipe, Some((l.width, l.height)));
         }
         // Two scalers in one on Skylake's pipes A and B.
         let mode = if self.chip.ver == 9 && l.pipe < 2 { 1 << 28 } else { 0 };
@@ -735,14 +784,14 @@ impl<I: Io> Display<I> {
             let level0 = self.pcode(6, 0).map_or(0, |v| v & 0xFF);
             // Long enough for the memory controller to change frequency.
             self.latency_us = 30 + if level0 == 0 { 3 } else { level0 };
-            if gen == Gen::Skl {
+            if gen.ver() <= 9 {
                 // On this display the change also waits for the planes: off.
                 self.pcode(0x21, 0);
             }
         }
         let io = &self.io;
         let widths: Vec<(u8, u32)> = self.lit.iter().map(|l| (l.pipe, l.src.0)).collect();
-        if gen != Gen::Skl {
+        if gen.ver() >= 11 {
             let mask = widths.iter().fold(0, |m, w| m | 1 << w.0);
             let need = widths.iter().fold(0, |m, w| m | clocks::buffer_slices(gen, mask, w.0));
             for (i, r) in [0x4_5008, 0x4_4FE8, 0x4_4300, 0x4_4304].into_iter().enumerate() {
@@ -762,7 +811,7 @@ impl<I: Io> Display<I> {
             io.wr(pi(pipe, PLANE_WM_TRANS), 0);
             io.wr(pi(pipe, PLANE_BUF_CFG), (end - 1) << 16 | start);
             io.wr(pi(pipe, CUR_BUF_CFG), 0);
-            if gen == Gen::Skl {
+            if gen.ver() <= 9 {
                 io.wr(pi(pipe, PLANE_NV12_BUF_CFG), 0);
             }
             // The cursor's registers wait for its base.
@@ -787,7 +836,7 @@ impl<I: Io> Display<I> {
 
     fn start_hotplug(&self) {
         let (mut ddi, mut tc) = (0, 0);
-        let old = matches!(self.chip.pch, Some(Pch::Spt | Pch::Cnp)) || self.chip.pch.is_none() && self.chip.ver == 9;
+        let old = matches!(self.chip.pch, Some(Pch::Lpt | Pch::LptLp | Pch::Spt | Pch::Cnp)) || self.chip.pch.is_none() && self.chip.ver <= 9;
         for p in &self.ports {
             if old {
                 // Pins B, C, D, A.
@@ -962,14 +1011,16 @@ impl<I: Io> Display<I> {
     /// One message on a DisplayPort AUX channel: the reply code and data.
     fn aux(&self, ch: u8, cmd: u8, addr: u32, out: &[u8], want: usize) -> Option<(u8, Vec<u8>)> {
         let io = &self.io;
-        let (ctl, data) = (AUX_CTL + ch as usize * 0x100, AUX_CTL + 4 + ch as usize * 0x100);
         let len = if out.is_empty() { want } else { out.len() };
         let mut msg = vec![cmd << 4 | (addr >> 16) as u8 & 15, (addr >> 8) as u8, addr as u8];
         if len > 0 {
             msg.push(len as u8 - 1);
         }
         msg.extend_from_slice(out);
-        for _ in 0..5 {
+        for attempt in 0..5 {
+            // The longest timeout; 18 fast and 32 plain sync pulses.
+            let (ctl, how) = if self.is_bdw() { self.bdw_aux(ch, attempt) } else { (AUX_CTL + ch as usize * 0x100, 3 << 26 | 17 << 5 | 31) };
+            let data = ctl + 4;
             if !io.wait(ctl, ON, 0, 3000) {
                 return None;
             }
@@ -978,10 +1029,9 @@ impl<I: Io> Display<I> {
                 w[..c.len()].copy_from_slice(c);
                 io.wr(data + i * 4, u32::from_be_bytes(w));
             }
-            // Busy, done, interrupt, both errors; the longest timeout; 18
-            // fast and 32 plain sync pulses.
+            // Busy, done, interrupt, both errors.
             const FLAGS: u32 = 1 << 30 | 1 << 28 | 1 << 25;
-            io.wr(ctl, ON | 1 << 29 | FLAGS | 3 << 26 | (msg.len() as u32) << 20 | 17 << 5 | 31);
+            io.wr(ctl, ON | 1 << 29 | FLAGS | how | (msg.len() as u32) << 20);
             if !io.wait(ctl, ON, 0, 10_000) {
                 return None;
             }
@@ -1135,8 +1185,16 @@ impl<I: Io> Display<I> {
             return;
         }
         self.powered = true;
+        if gen == Gen::Bdw {
+            // One well for everything but pipe A and the panel.
+            if !self.well(PW_CTL2, 15) {
+                self.note(String::from("the display's power well did not come up"));
+            }
+            return;
+        }
         self.io.wr(DC_STATE_EN, 0);
         let wells: &[u32] = match gen {
+            Gen::Bdw => &[],
             Gen::Skl => &[14, 0, 15],
             Gen::Icl | Gen::Ehl => &[0, 1, 2, 3],
             // It has no second well.
@@ -1146,7 +1204,7 @@ impl<I: Io> Display<I> {
         };
         for &w in wells {
             let ok = self.well(PW_CTL2, w);
-            if gen != Gen::Skl {
+            if gen.ver() >= 11 {
                 self.io.wait(FUSE_STATUS, 1 << (26 - w), 1 << (26 - w), 100);
             } else if w >= 14 {
                 self.io.wait(FUSE_STATUS, 1 << (40 - w), 1 << (40 - w), 100);
@@ -1161,7 +1219,7 @@ impl<I: Io> Display<I> {
 
     fn aux_power(&mut self, gen: Gen, port: usize) {
         // On Skylake it comes with the second well.
-        if gen == Gen::Skl {
+        if gen.ver() <= 9 {
             return;
         }
         let (aux, phy) = (self.ports[port].aux as u32, self.ports[port].phy);
@@ -1183,7 +1241,10 @@ impl<I: Io> Display<I> {
     }
 
     fn io_power(&self, gen: Gen, ddi: u8, on: bool) {
-        let (ctl, i) = if gen == Gen::Skl { (PW_CTL2, ddi as u32 + 1) } else { (PW_DDI2, ddi as u32) };
+        if gen == Gen::Bdw {
+            return;
+        }
+        let (ctl, i) = if gen.ver() <= 9 { (PW_CTL2, ddi as u32 + 1) } else { (PW_DDI2, ddi as u32) };
         if on {
             self.well(ctl, i);
         } else {
@@ -1207,6 +1268,9 @@ impl<I: Io> Display<I> {
 
     /// The PLL a DDI runs from, if its clock is on.
     fn pll_of(&self, gen: Gen, ddi: u8, phy: u8) -> Option<u8> {
+        if gen == Gen::Bdw {
+            return self.bdw_clock_of(ddi);
+        }
         let (r, off, shift) = Self::clock_map(gen, ddi, phy);
         let v = self.io.rd(r);
         (v & off == 0).then_some((v >> shift & 3) as u8)
@@ -1214,6 +1278,7 @@ impl<I: Io> Display<I> {
 
     fn pll_enable_reg(gen: Gen, id: u8) -> usize {
         match (gen, id) {
+            (Gen::Bdw, _) => [0x4_6040, 0x4_6060][id as usize & 1],
             (Gen::Skl, _) => [0x4_6010, 0x4_6014, 0x4_6040, 0x4_6060][id as usize & 3],
             (Gen::Ehl, 2) => 0x4_6030,
             _ => [0x4_6010, 0x4_6014, 0x4_6018, 0x4_6030][id as usize & 3],
@@ -1232,8 +1297,11 @@ impl<I: Io> Display<I> {
     }
 
     fn pll_read(&self, gen: Gen, id: u8) -> Pll {
+        if gen == Gen::Bdw {
+            return Pll { ctrl: 0, cfgcr0: self.io.rd(Self::pll_enable_reg(gen, id)), cfgcr1: 0 };
+        }
         let (a, b) = Self::pll_config_regs(gen, id);
-        if gen == Gen::Skl {
+        if gen.ver() <= 9 {
             let ctrl = self.io.rd(0x6_C058) >> (id * 6) & 0x3F;
             let hdmi = ctrl & 1 << 5 != 0;
             return Pll { ctrl, cfgcr0: if hdmi { self.io.rd(a) } else { 0 }, cfgcr1: if hdmi { self.io.rd(b) } else { 0 } };
@@ -1244,7 +1312,7 @@ impl<I: Io> Display<I> {
     /// DDIs whose clock choice lives in these registers.
     fn all_ddis(gen: Gen) -> &'static [(u8, u8)] {
         match gen {
-            Gen::Skl => &[(0, 0), (1, 1), (2, 2), (3, 3), (4, 4)],
+            Gen::Bdw | Gen::Skl => &[(0, 0), (1, 1), (2, 2), (3, 3), (4, 4)],
             Gen::Icl | Gen::Tgl | Gen::Adlp => &[(0, 0), (1, 1)],
             Gen::Ehl => &[(0, 0), (1, 1), (2, 2)],
             Gen::Rkl => &[(0, 0), (1, 1), (3, 2), (4, 3)],
@@ -1253,12 +1321,15 @@ impl<I: Io> Display<I> {
     }
 
     fn pll_users(&self, gen: Gen, id: u8) -> usize {
-        Self::all_ddis(gen).iter().filter(|p| self.pll_of(gen, p.0, p.1) == Some(id)).count()
+        // Broadwell has no gate: a port that is off may still name a PLL.
+        let on = |ddi: u8| gen != Gen::Bdw || self.io.rd(ddi_reg(ddi, DDI_BUF_CTL)) & ON != 0;
+        Self::all_ddis(gen).iter().filter(|p| self.pll_of(gen, p.0, p.1) == Some(id) && on(p.0)).count()
     }
 
     /// Finds a PLL for these settings and starts it.
     fn pll_start(&self, gen: Gen, want: Pll) -> Result<u8, &'static str> {
         let ids = match gen {
+            Gen::Bdw => bdw::WRPLLS,
             // The first runs the display's core clock.
             Gen::Skl => 1..4,
             Gen::Icl | Gen::Tgl | Gen::Adlp => 0..2,
@@ -1275,7 +1346,14 @@ impl<I: Io> Display<I> {
         if io.rd(r) & ON != 0 {
             self.pll_stop(gen, id);
         }
-        if gen == Gen::Skl {
+        if gen == Gen::Bdw {
+            io.wr(r, want.cfgcr0);
+            io.rd(r);
+            // It does not say when it has locked.
+            io.us(20);
+            return Ok(id);
+        }
+        if gen.ver() <= 9 {
             io.rmw(0x6_C058, 0x3F << (id * 6), want.ctrl << (id * 6));
             io.rd(0x6_C058);
             if want.ctrl & 1 << 5 != 0 {
@@ -1305,7 +1383,7 @@ impl<I: Io> Display<I> {
     fn pll_stop(&self, gen: Gen, id: u8) {
         let r = Self::pll_enable_reg(gen, id);
         self.io.rmw(r, ON, 0);
-        if gen != Gen::Skl {
+        if gen.ver() >= 11 {
             self.io.wait(r, 1 << 30, 0, 1000);
             self.io.rmw(r, 1 << 27, 0);
             self.io.wait(r, 1 << 26, 0, 1000);
@@ -1313,8 +1391,11 @@ impl<I: Io> Display<I> {
     }
 
     fn clock_on(&self, gen: Gen, p: &Port, id: u8) {
+        if gen == Gen::Bdw {
+            return self.bdw_clock(p.ddi, Some(id));
+        }
         let (r, off, shift) = Self::clock_map(gen, p.ddi, p.phy);
-        if gen == Gen::Skl {
+        if gen.ver() <= 9 {
             self.io.rmw(r, off | 3 << shift, (id as u32) << shift | 1 << (shift - 1));
         } else {
             // The choice, then the gate, in two writes.
@@ -1328,9 +1409,19 @@ impl<I: Io> Display<I> {
             return self.tc_clock_off(gen, p.ddi, tc);
         }
         let id = self.pll_of(gen, p.ddi, p.phy);
-        let (r, off, _) = Self::clock_map(gen, p.ddi, p.phy);
-        self.io.rmw(r, 0, off);
-        if let Some(id) = id.filter(|&id| self.pll_users(gen, id) == 0 && (gen != Gen::Skl || id != 0)) {
+        if gen == Gen::Bdw {
+            self.bdw_clock(p.ddi, None);
+        } else {
+            let (r, off, _) = Self::clock_map(gen, p.ddi, p.phy);
+            self.io.rmw(r, 0, off);
+        }
+        // Not the PLL of the core clock.
+        let own = |id: u8| match gen {
+            Gen::Bdw => bdw::WRPLLS.contains(&id),
+            Gen::Skl => id != 0,
+            _ => true,
+        };
+        if let Some(id) = id.filter(|&id| self.pll_users(gen, id) == 0 && own(id)) {
             self.pll_stop(gen, id);
         }
     }
@@ -1364,13 +1455,15 @@ impl<I: Io> Display<I> {
                 if !m.scrambling {
                     max = max.min(340_000);
                 }
-                t.clock_khz <= max && if p.tc.is_some() { typec::dividers(gen.ver() >= 12, false, t.clock_khz).is_some() } else { self.tmds_pll(gen, t.clock_khz).is_some() }
+                t.clock_khz <= max && if p.tc.is_some() { typec::dividers(gen.ver() >= 12, false, t.clock_khz).is_some() } else if gen == Gen::Bdw { t.clock_khz >= 25_000 } else { self.tmds_pll(gen, t.clock_khz).is_some() }
             }
         }
     }
 
     fn tmds_pll(&self, gen: Gen, clock: u32) -> Option<Pll> {
-        if gen == Gen::Skl {
+        if gen == Gen::Bdw {
+            Some(bdw::wrpll(clock))
+        } else if gen == Gen::Skl {
             clocks::skl_hdmi_pll(clock)
         } else {
             clocks::combo_hdmi_pll(gen, self.ref_khz, clock)
@@ -1385,7 +1478,7 @@ impl<I: Io> Display<I> {
         self.power_up(gen);
         // Two connectors can share a PHY's place in the table; a PHY the
         // firmware never started needs its calibration: not done here.
-        if gen != Gen::Skl && self.ports[port].tc.is_none() && !self.phy_ready(gen, self.ports[port].phy) {
+        if gen.ver() >= 11 && self.ports[port].tc.is_none() && !self.phy_ready(gen, self.ports[port].phy) {
             let s = format!("{}: the firmware left its PHY off", self.ports[port].name(gen));
             self.note(s);
             return false;
@@ -1453,7 +1546,7 @@ impl<I: Io> Display<I> {
 
     fn free_pipe(&self, gen: Gen) -> Option<u8> {
         let pipes = if matches!(gen, Gen::Tgl | Gen::Adls | Gen::Adlp) { 4 } else { 3 };
-        let fused = self.io.rd(DFSM);
+        let fused = if gen == Gen::Bdw { (self.bdw_no_pipe_c() as u32) << 28 } else { self.io.rd(DFSM) };
         let off = [30, 21, 28, 22];
         (0..pipes).find(|&p| {
             fused & 1 << off[p as usize] == 0 && !self.lit.iter().any(|l| l.pipe == p) && self.io.rd(tr(p, reg::TRANSCONF)) & (ON | 1 << 30) == 0
@@ -1501,12 +1594,12 @@ impl<I: Io> Display<I> {
         io.wr(pi(pipe, reg::PIPESRC), (t.width() - 1) << 16 | (t.height() - 1));
         // 8 bits a colour, no dithering.
         io.rmw(pi(pipe, PIPE_MISC), 7 << 5 | 1 << 4 | 3 << 2, if ver >= 12 { 1 << 8 } else { 0 });
-        for r in [PS_CTRL, PS_WIN_POS, PS_WIN_SZ] {
-            io.wr(ps(pipe, r), 0);
-        }
+        self.scaler_off(pipe);
         io.wr(GAMMA_MODE + pipe as usize * 0x800, 0);
-        for r in [PLANE_KEYVAL, PLANE_KEYMSK, PLANE_KEYMAX, PLANE_AUX_DIST] {
-            io.wr(pi(pipe, r), 0);
+        if ver >= 9 {
+            for r in [PLANE_KEYVAL, PLANE_KEYMSK, PLANE_KEYMAX, PLANE_AUX_DIST] {
+                io.wr(pi(pipe, r), 0);
+            }
         }
         io.wr(WM_LINETIME + pipe as usize * 4, linetime(t.h[3], t.clock_khz));
         if ver >= 11 {
@@ -1570,11 +1663,11 @@ impl<I: Io> Display<I> {
         }
         io.wr(tr(pipe, TRANS_FUNC), ON | self.func(gen, p.ddi, !hdmi as u32, 1, t) | scramble);
         self.trans_on(pipe)?;
-        if gen == Gen::Skl {
+        if gen == Gen::Bdw {
+            self.buffer_level(p.ddi, 9, bdw::HDMI_LEVEL);
+        } else if gen == Gen::Skl {
             let (lo, hi, boost) = clocks::skl_hdmi_level(clocks::skl_kind(self.chip.device));
-            let table = 0x6_4E00 + p.ddi as usize * 0x60;
-            io.wr(table + 9 * 8, lo);
-            io.wr(table + 9 * 8 + 4, hi);
+            self.buffer_level(p.ddi, 9, (lo, hi));
             self.boost(p.ddi, boost);
             // Workaround 1143: the lanes start from a known level.
             let r = [0x4_20CC, 0x4_20C0, 0x4_20C4, 0x4_20C8, 0x4_20C0][p.ddi as usize % 5];
@@ -1597,7 +1690,7 @@ impl<I: Io> Display<I> {
     }
 
     fn buffer_active(&self, gen: Gen, ddi: u8) -> Result<(), &'static str> {
-        if gen == Gen::Skl {
+        if gen.ver() <= 9 {
             self.io.us(600);
             return Ok(());
         }
@@ -1606,6 +1699,13 @@ impl<I: Io> Display<I> {
         } else {
             Err("the port did not start")
         }
+    }
+
+    /// An entry of a port's table of voltages.
+    fn buffer_level(&self, ddi: u8, entry: usize, (lo, hi): (u32, u32)) {
+        let r = 0x6_4E00 + ddi as usize * 0x60 + entry * 8;
+        self.io.wr(r, lo);
+        self.io.wr(r + 4, hi);
     }
 
     fn boost(&self, ddi: u8, boost: u8) {
@@ -1675,8 +1775,12 @@ impl<I: Io> Display<I> {
         if let Some(tc) = p.tc {
             self.tc_start(gen, p, tc, rate, 0, lanes)?;
         } else {
-            let pll = if gen == Gen::Skl { clocks::skl_dp_pll(rate) } else { clocks::combo_dp_pll(gen, self.ref_khz, rate) };
-            let id = self.pll_start(gen, pll.ok_or("no PLL setting")?)?;
+            let id = if gen == Gen::Bdw {
+                bdw::link_clock(rate)
+            } else {
+                let pll = if gen == Gen::Skl { clocks::skl_dp_pll(rate) } else { clocks::combo_dp_pll(gen, self.ref_khz, rate) };
+                self.pll_start(gen, pll.ok_or("no PLL setting")?)?
+            };
             self.clock_on(gen, p, id);
             self.io_power(gen, p.ddi, true);
         }
@@ -1685,11 +1789,13 @@ impl<I: Io> Display<I> {
             self.trans_clock(gen, pipe, Some(p.ddi));
             io.wr(tr(pipe, TRANS_FUNC), func);
         }
-        if gen == Gen::Skl {
-            let table = 0x6_4E00 + p.ddi as usize * 0x60;
+        if gen == Gen::Bdw {
+            for (i, l) in bdw::DP_LEVELS.into_iter().enumerate() {
+                self.buffer_level(p.ddi, i, l);
+            }
+        } else if gen == Gen::Skl {
             for (i, &(lo, hi, _)) in clocks::skl_dp_levels(clocks::skl_kind(self.chip.device)).iter().enumerate() {
-                io.wr(table + i * 8, lo);
-                io.wr(table + i * 8 + 4, hi);
+                self.buffer_level(p.ddi, i, (lo, hi));
             }
         }
         let mut link = Link { lanes, rate, buf: p.wiring | (lanes - 1) << 1, set: [0; 4] };
@@ -1702,7 +1808,7 @@ impl<I: Io> Display<I> {
             } << 20;
         }
         self.levels(gen, p, &mut link);
-        if gen != Gen::Skl && p.tc.is_none() {
+        if gen.ver() >= 11 && p.tc.is_none() {
             self.lanes_up(p, lanes);
         }
         // Wakes the monitor.
@@ -1738,10 +1844,12 @@ impl<I: Io> Display<I> {
     /// Applies the link's levels to the hardware.
     fn levels(&self, gen: Gen, p: &Port, link: &mut Link) {
         let index = |s: u8| clocks::level_index(s & 3, s >> 3 & 3);
-        if gen == Gen::Skl {
+        if gen.ver() <= 9 {
             // One level for every lane: the highest asked for.
             let i = link.set[..link.lanes as usize].iter().map(|&s| index(s)).max().unwrap_or(0).min(8);
-            self.boost(p.ddi, clocks::skl_dp_levels(clocks::skl_kind(self.chip.device))[i].2);
+            if gen == Gen::Skl {
+                self.boost(p.ddi, clocks::skl_dp_levels(clocks::skl_kind(self.chip.device))[i].2);
+            }
             link.buf = link.buf & !(15 << 24) | (i as u32) << 24;
             self.io.wr(ddi_reg(p.ddi, DDI_BUF_CTL), link.buf);
         } else if let Some(tc) = p.tc {
@@ -1864,9 +1972,7 @@ impl<I: Io> Display<I> {
             io.wr(tr(l.trans, TRANS_FUNC2), 0);
         }
         io.rmw(tr(l.trans, TRANS_FUNC), ON | 15 << 27 | 7 << 24 | 1 | 1 << 4, 0);
-        for r in [PS_CTRL, PS_WIN_POS, PS_WIN_SZ] {
-            io.wr(ps(l.pipe, r), 0);
-        }
+        self.scaler_off(l.pipe);
         if l.dp {
             // It may be gone already.
             self.dpcd_write(p.aux, 0x600, &[2]);
@@ -1888,7 +1994,9 @@ impl<I: Io> Display<I> {
         self.io_power(gen, p.ddi, false);
         self.clock_off(gen, p);
         // Its share of the buffer goes back at the next change.
-        io.wr(pi(l.pipe, PLANE_BUF_CFG), 0);
+        if !self.is_bdw() {
+            io.wr(pi(l.pipe, PLANE_BUF_CFG), 0);
+        }
         io.wr(pi(l.pipe, reg::PLANE_SURF), 0);
     }
 }
@@ -1905,7 +2013,7 @@ struct Link {
 impl Link {
     /// Takes the drive the monitor asks for.
     fn adjust(&mut self, gen: Gen, st: &[u8; 6]) {
-        let most = if gen == Gen::Skl { 2 } else { 3 };
+        let most = if gen.ver() <= 9 { 2 } else { 3 };
         let ask = |ln: usize| {
             let b = st[4 + ln / 2] >> (ln % 2 * 4);
             ((b & 3).min(most), b >> 2 & 3)
@@ -1914,7 +2022,7 @@ impl Link {
         // Skylake drives every lane alike.
         let all = (0..n).map(ask).fold((0, 0), |a, b| (a.0.max(b.0), a.1.max(b.1)));
         for ln in 0..n {
-            let (v, pre) = if gen == Gen::Skl { all } else { ask(ln) };
+            let (v, pre) = if gen.ver() <= 9 { all } else { ask(ln) };
             let top = 3 - v;
             let pre = pre.min(top);
             self.set[ln] = v | (v == most) as u8 * 4 | pre << 3 | (pre == top) as u8 * 0x20;

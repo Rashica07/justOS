@@ -134,7 +134,7 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] `vulkaninfo --summary` dà il nome giusto della scheda (RADV)
    - [ ] un programma Vulkan e uno OpenGL disegnano le immagini giuste
    - [ ] dopo mezz'ora d'uso non c'è `the GPU did not finish its work`
-4. Monitor su Intel, da Skylake a Raptor Lake (mai provato su un computer
+4. Monitor su Intel, da Broadwell a Raptor Lake (mai provato su un computer
    vero). Prima con lo schermo dell'avvio soltanto, poi con un monitor in
    più su HDMI o DisplayPort:
    - [ ] il registro dice `DDI ...: HDMI monitor` o `DisplayPort monitor` con
@@ -149,6 +149,9 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] un computer senza immagine del firmware (monitor acceso dopo
          l'avvio) mostra il desktop
    - [ ] lo schermo del portatile non cambia mai luminosità, colori o misura
+   - [ ] Broadwell (Core di quinta generazione): le stesse prove, sia HDMI sia
+         DisplayPort, e su un fisso se il DisplayPort viene riconosciuto; la
+         VGA non è fatta
    - [ ] portatili Ice Lake, Tiger Lake, Alder/Raptor Lake-P: un monitor su
          USB-C (cavo o adattatore DisplayPort) si accende, con la spina nei
          due versi; il registro dice `DDI TC...`
