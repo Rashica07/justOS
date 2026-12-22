@@ -52,6 +52,8 @@ pub struct Config {
     pub mask: Ip,
     pub gateway: Ip,
     pub dns: Ip,
+    /// A second DNS server, asked when the first does not answer.
+    pub dns2: Ip,
     pub lease_s: u32,
 }
 
@@ -370,6 +372,7 @@ fn dhcp_receive(iface: u32, d: &[u8]) {
     let yiaddr = ip_at(d, 16);
     let (mut kind, mut mask, mut router, mut dns, mut server, mut lease, mut t1, mut t2) =
         (0, Ip::ANY, Ip::ANY, Ip::ANY, Ip::ANY, 0, None, None);
+    let mut dns2 = Ip::ANY;
     let mut i = 240;
     while i + 1 < d.len() && d[i] != 255 {
         if d[i] == 0 {
@@ -382,7 +385,10 @@ fn dhcp_receive(iface: u32, d: &[u8]) {
             (53, 1..) => kind = v[0],
             (1, 4..) => mask = ip_at(v, 0),
             (3, 4..) => router = ip_at(v, 0),
-            (6, 4..) => dns = ip_at(v, 0),
+            (6, 4..) => {
+                dns = ip_at(v, 0);
+                dns2 = if v.len() >= 8 { ip_at(v, 4) } else { Ip::ANY };
+            }
             (54, 4..) => server = ip_at(v, 0),
             (51, 4..) => lease = u32::from_be_bytes(v[..4].try_into().unwrap()),
             (58, 4..) => t1 = Some(u32::from_be_bytes(v[..4].try_into().unwrap())),
@@ -400,7 +406,7 @@ fn dhcp_receive(iface: u32, d: &[u8]) {
             dhcp_send(iface, 3, xid, Some((yiaddr, server)));
         }
         (Dhcp::Requesting { xid: x, server: from, .. }, 5) if x == xid => {
-            i.config = Config { ip: yiaddr, mask, gateway: router, dns, lease_s: lease };
+            i.config = Config { ip: yiaddr, mask, gateway: router, dns, dns2, lease_s: lease };
             i.dhcp = Dhcp::Bound;
             i.server = if server != Ip::ANY { server } else { from };
             i.attempts = 0;
@@ -429,7 +435,7 @@ fn dhcp_receive(iface: u32, d: &[u8]) {
                 i.config.gateway = router;
             }
             if dns != Ip::ANY {
-                i.config.dns = dns;
+                (i.config.dns, i.config.dns2) = (dns, dns2);
             }
             if lease != 0 {
                 i.config.lease_s = lease;
@@ -1042,13 +1048,17 @@ pub fn ping(dst: Ip, seq: u16, timeout_ms: u64) -> Result<u64, &'static str> {
     result
 }
 
-/// Resolves a host name with the DNS server from DHCP.
+/// Resolves a host name with the DNS servers from DHCP: the second one is
+/// asked in turn with the first when that does not answer.
 pub fn resolve(name: &str) -> Result<Ip, &'static str> {
     if let Some(ip) = Ip::parse(name) {
         return Ok(ip);
     }
-    let dns = STACK.lock().ifaces.values().find(|i| i.dhcp == Dhcp::Bound).map(|i| i.config.dns).ok_or("the network is not configured")?;
-    if dns == Ip::ANY {
+    if !online() {
+        return Err("the network is not configured");
+    }
+    let servers = dns_servers();
+    if servers.is_empty() {
         return Err("no DNS server");
     }
     let id = (time::uptime_ms() as u16).wrapping_mul(31);
@@ -1065,8 +1075,16 @@ pub fn resolve(name: &str) -> Result<Ip, &'static str> {
     q.extend_from_slice(&[0, 0, 1, 0, 1]); // type A, class IN
     let port = udp_bind(0)?; // a free port, never one a program has open
     let result = (|| {
-        for _ in 0..3 {
-            send_udp(dns, port, 53, &q)?;
+        // One server: three times. Two: twice each, in turn.
+        let tries = if servers.len() > 1 { 4 } else { 3 };
+        for n in 0..tries {
+            let dns = servers[n % servers.len()];
+            if let Err(e) = send_udp(dns, port, 53, &q) {
+                if n + 1 == tries {
+                    return Err(e);
+                }
+                continue;
+            }
             let reply = EVENTS.wait_for_timeout(1500, || {
                 let mut s = STACK.lock();
                 let queue = s.udp.get_mut(&port)?;
@@ -1126,9 +1144,38 @@ pub fn online() -> bool {
     STACK.lock().ifaces.values().any(|i| i.dhcp == Dhcp::Bound)
 }
 
-/// The DNS server from DHCP.
+/// The first DNS server, from DHCP or by hand.
 pub fn dns_server() -> Option<Ip> {
-    STACK.lock().ifaces.values().find(|i| i.dhcp == Dhcp::Bound).map(|i| i.config.dns).filter(|d| *d != Ip::ANY)
+    dns_servers().first().copied()
+}
+
+/// The DNS servers of the connection, in the order to ask them.
+pub fn dns_servers() -> Vec<Ip> {
+    let Some(c) = STACK.lock().ifaces.values().find(|i| i.dhcp == Dhcp::Bound).map(|i| i.config) else { return Vec::new() };
+    let mut out: Vec<Ip> = [c.dns, c.dns2].into_iter().filter(|d| *d != Ip::ANY).collect();
+    out.dedup();
+    out
+}
+
+/// A network card with a cable (not a Wi-Fi station).
+pub struct Wired {
+    /// The cable is in.
+    pub link: bool,
+    pub address: Option<Ip>,
+}
+
+/// The wired card in use: the one with an address, else one with a cable,
+/// else any.
+pub fn wired() -> Option<Wired> {
+    let cards: Vec<_> = crate::dev::net::list().into_iter().filter(|i| !i.wifi && !i.claimed).collect();
+    let s = STACK.lock();
+    cards
+        .iter()
+        .map(|i| {
+            let address = s.ifaces.get(&i.index).filter(|f| f.dhcp == Dhcp::Bound).map(|f| f.config.ip);
+            Wired { link: i.link, address }
+        })
+        .max_by_key(|w| (w.address.is_some(), w.link))
 }
 
 // ----------------------------------------------------------------------------

@@ -621,7 +621,13 @@ pub fn sys_mmap(addr: u64, len: u64, prot: u32, flags: u32, fd: i32, off: u64) -
                 };
             }
             super::fd::Kind::I915(f) => {
-                return match super::i915::mmap_target(f, off, len) {
+                return match super::drm_core::mmap_target(&f.objs, off, len) {
+                    Ok((bo, inner)) => map(addr, len, prot, flags, Backing::Device(bo), inner),
+                    Err(e) => e,
+                };
+            }
+            super::fd::Kind::Amdgpu(f) => {
+                return match super::drm_core::mmap_target(&f.objs, off, len) {
                     Ok((bo, inner)) => map(addr, len, prot, flags, Backing::Device(bo), inner),
                     Err(e) => e,
                 };

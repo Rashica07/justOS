@@ -3352,6 +3352,11 @@ impl View for Desktop {
 
     fn draw(&mut self, c: &mut Canvas, r: Rect) {
         self.paint(c, r);
+        // The system stopped in another thread: its message stays on the
+        // screen, nothing goes over it.
+        while crate::console::panicked() {
+            crate::task::sleep_ms(60_000);
+        }
     }
 }
 

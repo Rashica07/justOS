@@ -11,6 +11,9 @@
 
 extern crate alloc;
 
+pub mod gc103;
+pub mod gfx;
+
 use alloc::vec::Vec;
 
 // ----------------------------------------------------------------------------
@@ -90,6 +93,7 @@ impl Chip {
 /// IP hardware IDs in the discovery table (`soc15_hw_ip.h`).
 pub mod hwid {
     pub const MP1: u16 = 1;
+    pub const SMUIO: u16 = 4;
     pub const GC: u16 = 11;
     pub const MMHUB: u16 = 34;
     pub const OSSSYS: u16 = 40;
@@ -107,6 +111,7 @@ pub fn default_base(hw_id: u16, seg: usize) -> Option<u32> {
         hwid::HDP => &[0x0f20, 0x0240_a400],
         hwid::MMHUB => &[0x1_a000, 0x0240_8800],
         hwid::MP0 => &[0x1_6000, 0x00dc_0000, 0x00e0_0000, 0x00e4_0000, 0x0243_fc00],
+        hwid::SMUIO => &[0x1_6800, 0x1_6a00, 0x44_0000, 0x0240_1000],
         hwid::NBIF => &[0x0, 0x14, 0xd20, 0x1_0400, 0x0241_b000],
         _ => &[],
     };
@@ -120,7 +125,12 @@ pub mod reg {
     pub const MM_INDEX_HI: u32 = 0x6;
     pub const RCC_CONFIG_MEMSIZE: u32 = 0xde3;
 
+    // SMUIO segment 1: the 100 MHz clock every timestamp counts.
+    pub const GOLDEN_TSC_COUNT_UPPER: u32 = 0x102;
+    pub const GOLDEN_TSC_COUNT_LOWER: u32 = 0x103;
+
     // NBIO segment 2.
+    pub const RCC_DEV0_EPF0_STRAP0: u32 = 0x11;
     pub const HDP_MEM_COHERENCY_FLUSH_CNTL: u32 = 0xf7;
     // HDP segment 0.
     pub const HDP_READ_CACHE_INVALIDATE: u32 = 0xd1;
@@ -249,7 +259,7 @@ fn u16_at(b: &[u8], off: usize) -> Option<u16> {
     Some(u16::from_le_bytes(b.get(off..off + 2)?.try_into().ok()?))
 }
 
-fn u32_at(b: &[u8], off: usize) -> Option<u32> {
+pub fn u32_at(b: &[u8], off: usize) -> Option<u32> {
     Some(u32::from_le_bytes(b.get(off..off + 4)?.try_into().ok()?))
 }
 
@@ -336,9 +346,9 @@ pub fn fw_header(f: &[u8]) -> Option<FwHeader> {
     let h = FwHeader {
         size: u32_at(f, 0)?,
         version: (u16_at(f, 8)?, u16_at(f, 10)?),
-        ucode_version: u32_at(f, 20)?,
-        ucode_size: u32_at(f, 24)?,
-        array_offset: u32_at(f, 28)?,
+        ucode_version: u32_at(f, 16)?,
+        ucode_size: u32_at(f, 20)?,
+        array_offset: u32_at(f, 24)?,
     };
     (h.size as usize <= f.len()).then_some(h)
 }
@@ -668,8 +678,8 @@ mod tests {
         put32(&mut f, 0, total as u32);
         put16(&mut f, 8, major);
         put16(&mut f, 10, minor);
-        put32(&mut f, 24, ucode);
-        put32(&mut f, 28, array);
+        put32(&mut f, 20, ucode);
+        put32(&mut f, 24, array);
         f
     }
 
@@ -697,6 +707,46 @@ mod tests {
         assert_eq!((p.sos.len(), p.sos[0]), (0x40, 0xbb));
         assert_eq!(p.kdb.unwrap()[0], 0xcc);
         assert_eq!(p.spl.unwrap()[0], 0xdd);
+    }
+
+    /// The first words of the real sienna_cichlid_me.bin.
+    #[test]
+    fn real_header() {
+        let mut f = vec![0u8; 0x4_0500];
+        let words = [0x4_0500, 0x2c, 1, 0x3_000a, 0x40, 0x4_0400, 0x100, 0x427b_d5dc];
+        for (i, w) in words.iter().enumerate() {
+            put32(&mut f, i * 4, *w);
+        }
+        let h = fw_header(&f).unwrap();
+        assert_eq!((h.version, h.ucode_version, h.ucode_size, h.array_offset), ((1, 0), 0x40, 0x4_0400, 0x100));
+        assert_eq!(payload(&f).unwrap().len(), 0x4_0400);
+    }
+
+    /// Every file of linux-firmware for these chips, when `AMDGPU_FIRMWARE`
+    /// names a folder that has them.
+    #[test]
+    fn real_files() {
+        let Ok(dir) = std::env::var("AMDGPU_FIRMWARE") else { return };
+        for chip in ["sienna_cichlid", "navy_flounder", "dimgrey_cavefish", "beige_goby"] {
+            let get = |p: &str| std::fs::read(format!("{dir}/{chip}_{p}.bin")).unwrap_or_else(|e| panic!("{chip} {p}: {e}"));
+            let (smc, sdma, ce, pfp, me, mec, mec2, rlc, sos) =
+                (get("smc"), get("sdma"), get("ce"), get("pfp"), get("me"), get("mec"), get("mec2"), get("rlc"), get("sos"));
+            let files = Files {
+                smc: Some(&smc),
+                sdma: &sdma,
+                ce: &ce,
+                pfp: &pfp,
+                me: &me,
+                mec: &mec,
+                mec2: Some(&mec2),
+                rlc: &rlc,
+            };
+            let plan = load_plan(&files).unwrap();
+            let p = sos_parts(&sos).unwrap();
+            println!("{chip}: {:?}", plan.iter().map(|l| (l.name, l.data.len())).collect::<Vec<_>>());
+            println!("  sys {} sos {} kdb {:?} spl {:?}", p.sys.len(), p.sos.len(), p.kdb.map(|v| v.len()), p.spl.map(|v| v.len()));
+            assert!(plan.len() >= 15 && p.kdb.is_some() && p.spl.is_some());
+        }
     }
 
     #[test]

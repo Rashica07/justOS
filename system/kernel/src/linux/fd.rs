@@ -82,6 +82,8 @@ pub enum Kind {
     Drm(Arc<super::drm::Drm>),
     /// /dev/dri/renderD129: a DRM file of an Intel GPU (i915).
     I915(Arc<super::i915::I915>),
+    /// /dev/dri/renderD130: a DRM file of an AMD GPU (amdgpu).
+    Amdgpu(Arc<super::amdgpu::Amdgpu>),
     /// A GPU buffer passed between processes (PRIME).
     DmaBuf(Arc<super::drm::Bo>),
     /// A GPU fence (sync_file): readable once the work is done.
@@ -143,6 +145,26 @@ impl Drop for Desc {
 /// The descriptor `fd` of the calling process.
 pub fn get(fd: i32) -> Option<Arc<Desc>> {
     with_state(|st| st.fds.get(&fd).map(|(d, _)| d.clone()))
+}
+
+/// kcmp(KCMP_FILE), for the calling process: whether two descriptors are the
+/// same open file (Mesa asks it of its DRM descriptors). 0 if they are, else
+/// 1 or 2 by an order.
+pub fn sys_kcmp(pid1: u64, pid2: u64, what: u32, a: i32, b: i32) -> i64 {
+    const KCMP_FILE: u32 = 0;
+    let own = super::ns::local(task::current_pid()) as u64;
+    if pid1 != own || pid2 != own {
+        return -err::EPERM;
+    }
+    if what != KCMP_FILE {
+        return -err::EOPNOTSUPP;
+    }
+    let (Some(a), Some(b)) = (get(a), get(b)) else { return -err::EBADF };
+    match Arc::as_ptr(&a).cmp(&Arc::as_ptr(&b)) {
+        core::cmp::Ordering::Equal => 0,
+        core::cmp::Ordering::Less => 1,
+        core::cmp::Ordering::Greater => 2,
+    }
 }
 
 /// Installs a descriptor at the lowest free number (at least `min`).
@@ -1040,7 +1062,7 @@ pub fn read_desc(d: &Desc, buf: &mut [u8]) -> i64 {
         // Binder is read and written through its ioctl.
         Kind::Binder(_) => -err::EINVAL,
         // No DRM events are sent; buffers and fences are not read.
-        Kind::Drm(_) | Kind::I915(_) => -err::EAGAIN,
+        Kind::Drm(_) | Kind::I915(_) | Kind::Amdgpu(_) => -err::EAGAIN,
         Kind::DmaBuf(_) | Kind::Fence(_) => -err::EINVAL,
         Kind::Video(v) => v.read(buf, d.nonblocking()),
         Kind::Ashmem(a) => a.read(buf),
@@ -1343,6 +1365,7 @@ pub fn stat_of_desc(d: &Desc) -> Result<StatInfo, i64> {
         Kind::Wayland(_) => device(0o020600, 0x0a3f),
         Kind::Drm(_) => device(0o020666, super::drm::RDEV),
         Kind::I915(_) => device(0o020666, super::i915::RDEV),
+        Kind::Amdgpu(_) => device(0o020666, super::amdgpu::RDEV),
         Kind::DmaBuf(b) => Ok(StatInfo { mode: 0o100600, size: b.size(), time: crate::time::unix_now(), ino: Arc::as_ptr(b) as u64 >> 4, rdev: 0, nlink: 1 }),
         Kind::Fence(_) => simple(0o100600),
         Kind::Video(v) => device(0o020660, super::v4l2::rdev(v.index)),
@@ -1758,6 +1781,7 @@ pub fn sys_readlinkat(dirfd: i32, path_ptr: u64, buf: u64, cap: u64) -> i64 {
                 Kind::Ashmem(_) => String::from("/dev/ashmem"),
                 Kind::Drm(_) => String::from(super::drm::NODE),
                 Kind::I915(_) => String::from(super::i915::NODE),
+                Kind::Amdgpu(_) => String::from(super::amdgpu::NODE),
                 Kind::DmaBuf(_) => String::from("/dmabuf:"),
                 Kind::Fence(_) => String::from("anon_inode:sync_file"),
                 Kind::Video(v) => alloc::format!("/dev/video{}", v.index),
@@ -1910,6 +1934,7 @@ pub fn sys_ioctl(fd: i32, req: u64, arg: u64) -> i64 {
             Kind::Wayland(b) => super::wayland::ioctl(b, req, arg),
             Kind::Drm(f) => super::drm::ioctl(f, req, arg),
             Kind::I915(f) => super::i915::ioctl(f, req, arg),
+            Kind::Amdgpu(f) => super::amdgpu::ioctl(f, req, arg),
             Kind::DmaBuf(_) => super::drm::dmabuf_ioctl(req, arg),
             Kind::Video(v) => super::v4l2::ioctl(v, req, arg, d.nonblocking()),
             _ => -err::ENOTTY,
@@ -2004,7 +2029,7 @@ pub fn kind_name(d: &Desc) -> &'static str {
         Kind::Ashmem(_) => "ashmem",
         Kind::Timer(_) => "timerfd",
         Kind::Signal(_) => "signalfd",
-        Kind::Drm(_) | Kind::I915(_) => "drm",
+        Kind::Drm(_) | Kind::I915(_) | Kind::Amdgpu(_) => "drm",
         Kind::DmaBuf(_) => "dmabuf",
         Kind::Fence(_) => "sync_file",
         Kind::Video(_) => "video",

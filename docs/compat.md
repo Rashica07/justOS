@@ -646,7 +646,19 @@ senza scheda, `gpu intel-prova` nella shell registra una Tiger Lake finta che
 dà ogni batch per finito senza eseguirlo:
 `scripts/gui/intel1.steps` la prova con vulkaninfo ed eglinfo.
 
-Manca: i driver per AMD e NVIDIA, la prova di `intelgpu` su un computer vero,
+**Grafica AMD (amdgpu).** `linux/amdgpu.rs` fa lo stesso per le AMD RX 6000,
+come `/dev/dri/renderD130`, con gli ioctl del driver amdgpu di Linux (DRM
+3.46) che usano radeonsi (OpenGL) e radv (Vulkan): buffer nella memoria video
+o del computer, GEM_VA, contesti, CS sul ring grafico, fence. Il lavoro lo fa
+il driver `amdgpu`. Le parti comuni a i915 (sync object, dma-buf) sono in
+`linux/drm_core.rs`. `gpu amd-prova` registra una Navi 21 finta che non
+esegue nulla. Su di essa Mesa 25.2 (pacchetti di Ubuntu 24.04) apre il
+dispositivo, compila gli shader, invia il lavoro e ne aspetta la fine con
+radv e con radeonsi; che i disegni escano giusti può dirlo solo una scheda
+vera. `scripts/linux/amdgpu-test.c` (in `scripts/test-linux.sh`) controlla
+gli ioctl di entrambe le interfacce.
+
+Manca: il driver per NVIDIA, la prova di `intelgpu` e `amdgpu` su computer veri,
 e i buffer dma-buf senza copie.
 
 `make test-win3d` (a mano, non nelle 14 suite: vuole l'immagine con Wine

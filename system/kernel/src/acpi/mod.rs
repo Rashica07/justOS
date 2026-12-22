@@ -380,6 +380,7 @@ fn write_sleep_type(f: &Fadt, (a, b): (u16, u16), go: bool) {
 
 /// Turns the machine off. Returns only if every method failed.
 pub fn power_off() {
+    crate::syslog::stop();
     crate::fs::sync_all();
     // The firmware prepares (_PTS: lights, fans, the embedded controller)
     // and says which sleep type S5 is.
@@ -411,6 +412,7 @@ pub fn power_off() {
 
 /// Restarts the machine.
 pub fn reboot() -> ! {
+    crate::syslog::stop();
     crate::fs::sync_all();
     cpu::disable_irq();
     restart(true)

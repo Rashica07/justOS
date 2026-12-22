@@ -12,6 +12,7 @@ use alloc::vec;
 use alloc::vec::Vec;
 use core::sync::atomic::{AtomicU64, Ordering};
 use justdk::{BlockDesc, Status, BLOCK_READONLY, BLOCK_REMOVABLE, E_INVAL, E_IO, OK};
+use justpart::{Copy, Kind, Table};
 
 /// See [`Disk::units_per_sector`].
 const UNIT: usize = 512;
@@ -423,126 +424,34 @@ fn guid_kind(g: &[u8]) -> String {
     }
 }
 
-fn scan_partitions(disk: &Arc<Disk>) -> Vec<Arc<Disk>> {
-    let mut out = Vec::new();
-    if disk.sector_size < 512 {
-        return out;
-    }
-    let ss = disk.sector_size as usize;
-    let mut mbr = vec![0u8; ss];
-    if disk.read(0, &mut mbr) != OK || mbr[510] != 0x55 || mbr[511] != 0xAA {
-        return out;
-    }
-    let entries: Vec<(u8, u64, u64)> = (0..4)
-        .map(|i| {
-            let e = &mbr[0x1BE + i * 16..0x1CE + i * 16];
-            (e[4], u32::from_le_bytes(e[8..12].try_into().unwrap()) as u64, u32::from_le_bytes(e[12..16].try_into().unwrap()) as u64)
-        })
-        .collect();
-    if entries.iter().any(|e| e.0 == 0xEE) {
-        return scan_gpt(disk);
-    }
-    for (i, &(t, start, len)) in entries.iter().enumerate() {
-        if t != 0 && t != 0x05 && t != 0x0F {
-            if let Some(p) = add_partition(disk, i + 1, start, len, String::from(mbr_type_name(t))) {
-                out.push(p);
-            }
-        }
-    }
-    out
+fn read_table(disk: &Arc<Disk>) -> Option<Table> {
+    justpart::read(disk.sector_size as usize, disk.sectors, |lba, buf| disk.read(lba, buf) == OK)
 }
 
-fn scan_gpt(disk: &Arc<Disk>) -> Vec<Arc<Disk>> {
-    let mut out = Vec::new();
-    if disk.sector_size < 512 {
-        return out;
+fn scan_partitions(disk: &Arc<Disk>) -> Vec<Arc<Disk>> {
+    let Some(table) = read_table(disk) else { return Vec::new() };
+    match &table {
+        Table::BadGpt => crate::warn!("disk", "{}: the GPT is damaged and so is its backup: no partition is used", disk.name),
+        Table::Gpt { copy: Copy::Backup, .. } => crate::warn!("disk", "{}: the GPT is damaged, its backup is used", disk.name),
+        _ => {}
     }
-    let ss = disk.sector_size as usize;
-    let mut hdr = vec![0u8; ss];
-    if disk.read(1, &mut hdr) != OK || &hdr[..8] != b"EFI PART" {
-        return out;
-    }
-    let le64 = |b: &[u8], o: usize| u64::from_le_bytes(b[o..o + 8].try_into().unwrap());
-    let le32 = |b: &[u8], o: usize| u32::from_le_bytes(b[o..o + 4].try_into().unwrap());
-    let entries_lba = le64(&hdr, 72);
-    let count = le32(&hdr, 80).min(256) as usize;
-    let esize = le32(&hdr, 84) as usize;
-    if !(128..=1024).contains(&esize) {
-        return out;
-    }
-    let bytes = (count * esize).div_ceil(ss) * ss;
-    let mut table = vec![0u8; bytes];
-    if disk.read(entries_lba, &mut table) != OK {
-        return out;
-    }
-    for i in 0..count {
-        let e = &table[i * esize..(i + 1) * esize];
-        if e[..16].iter().all(|&b| b == 0) {
-            continue;
-        }
-        let first = le64(e, 32);
-        let last = le64(e, 40);
-        let Some(len) = last.checked_sub(first).and_then(|d| d.checked_add(1)) else {
-            continue;
-        };
-        if let Some(p) = add_partition(disk, i + 1, first, len, guid_kind(&e[..16])) {
-            out.push(p);
-        }
-    }
-    out
+    let kind = |k: &Kind| match k {
+        Kind::Mbr(t) => String::from(mbr_type_name(*t)),
+        Kind::Gpt(g) => guid_kind(g),
+    };
+    table.parts().iter().filter_map(|p| add_partition(disk, p.index, p.start, p.sectors, kind(&p.kind))).collect()
 }
 
 /// The largest free run of a GPT disk, 1 MiB aligned: (first sector,
-/// sectors). None: not GPT, or no free run of at least 1 MiB.
+/// sectors). None: not GPT (or its first copy is damaged), or no free run
+/// of at least 1 MiB.
 pub fn gpt_free(disk: &Arc<Disk>) -> Option<(u64, u64)> {
-    if disk.sector_size < 512 {
-        return None;
-    }
-    let ss = disk.sector_size as usize;
-    let mut hdr = vec![0u8; ss];
-    if disk.read(1, &mut hdr) != OK || &hdr[..8] != b"EFI PART" {
-        return None;
-    }
-    let le64 = |b: &[u8], o: usize| u64::from_le_bytes(b[o..o + 8].try_into().unwrap());
-    let le32 = |b: &[u8], o: usize| u32::from_le_bytes(b[o..o + 4].try_into().unwrap());
-    let (first_usable, last_usable) = (le64(&hdr, 40), le64(&hdr, 48));
-    let entries_lba = le64(&hdr, 72);
-    let count = le32(&hdr, 80).min(256) as usize;
-    let esize = le32(&hdr, 84) as usize;
-    if !(128..=1024).contains(&esize) || last_usable <= first_usable || last_usable >= disk.sectors {
-        return None;
-    }
-    let end_usable = last_usable.checked_add(1)?;
-    let mut table = vec![0u8; (count * esize).div_ceil(ss) * ss];
-    if disk.read(entries_lba, &mut table) != OK {
-        return None;
-    }
-    let mut used: Vec<(u64, u64)> = (0..count)
-        .map(|i| &table[i * esize..(i + 1) * esize])
-        .filter(|e| e[..16].iter().any(|&b| b != 0))
-        .map(|e| (le64(e, 32), le64(e, 40)))
-        .filter(|(a, b)| b >= a)
-        .collect();
-    used.sort();
-    let align = (1u64 << 20) / ss as u64;
-    let mut best: Option<(u64, u64)> = None;
-    let mut at = first_usable;
-    for (a, b) in used.iter().copied().chain([(end_usable, end_usable)]) {
-        let Some(start) = at.div_ceil(align).checked_mul(align) else {
-            break;
-        };
-        if a > start {
-            let len = (a - start) / align * align;
-            if len >= align && best.is_none_or(|(_, l)| len > l) {
-                best = Some((start, len));
-            }
-        }
-        let Some(next) = b.checked_add(1) else {
-            break;
-        };
-        at = at.max(next);
-    }
-    best
+    read_table(disk)?.free(disk.sector_size as usize)
+}
+
+/// The disk's partition table is a GPT.
+pub fn is_gpt(disk: &Arc<Disk>) -> bool {
+    read_table(disk).is_some_and(|t| t.is_gpt())
 }
 
 /// JustFS on top of a disk or partition: 4 KiB blocks over its sectors,

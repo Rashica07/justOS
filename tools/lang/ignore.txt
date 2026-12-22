@@ -177,6 +177,7 @@ sbagliata!
 Italiano
 Deutsch
 English (US)
+English
 JustShare
 deb https://deb.debian.org/debian trixie main\ndeb https://deb.debian.org/debian trixie-updates main\ndeb https://deb.debian.org/debian-security trixie-security main\n
 {}_{}_{}.deb
@@ -215,3 +216,13 @@ windows guida benvenuto start
  file)
 app={}
 debian: {}
+{}/system.reg
+Ethernet
+EFI system
+system slot {}{}
+about info system
+volume up
+volume down
+r\n{}r\n
+HFP: the SCO link did not come
+Bluetooth headset

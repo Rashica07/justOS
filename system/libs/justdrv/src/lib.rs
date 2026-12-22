@@ -855,6 +855,13 @@ pub fn i915_register(device: u32, desc: &'static I915Desc) -> Status {
     unsafe { (api().i915_register)(device, desc) }
 }
 
+/// Registers an AMD GPU that runs programs' command buffers (see
+/// `AmdgpuDesc`); programs see it as a Linux amdgpu render node.
+pub fn amdgpu_register(device: u32, desc: &'static AmdgpuDesc) -> Status {
+    // SAFETY: kernel call with a valid descriptor.
+    unsafe { (api().amdgpu_register)(device, desc) }
+}
+
 /// Registers a camera; returns its number or an error.
 pub fn camera_register(device: u32, desc: &'static CameraDesc) -> Status {
     // SAFETY: kernel call with a valid descriptor.

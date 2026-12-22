@@ -45,6 +45,7 @@
 //! is never a target.
 
 mod alongside;
+mod extra;
 mod fat;
 mod fat32;
 
@@ -443,7 +444,7 @@ fn used() -> u64 {
 /// with a tenth more, [`ROOM`] and JustFS's node table.
 pub fn needed() -> u64 {
     let esp = 2 * SLOT_SIZE + (8 << 20);
-    let volume = (used() * 11 / 10 + ROOM) * 129 / 128;
+    let volume = ((used() + extra::size()) * 11 / 10 + ROOM) * 129 / 128;
     ESP_LBA * SECTOR as u64 + esp + volume
 }
 
@@ -666,6 +667,8 @@ struct Item {
     apps: bool,
     /// SHA-256 of what was copied (files).
     sha: [u8; 32],
+    /// From the live CD's second volume ([`extra`]), not from `sys:`.
+    extra: bool,
 }
 
 fn sys(inner: &str) -> Path {
@@ -690,7 +693,35 @@ fn walk() -> Result<Vec<Item>, String> {
                 dirs.push(path.clone());
             }
             let apps = APPS.iter().any(|a| under(&path, a));
-            out.push(Item { path, kind: n.kind, size: n.size, flags: n.flags, mode: n.mode, link, apps, sha: [0; 32] });
+            out.push(Item { path, kind: n.kind, size: n.size, flags: n.flags, mode: n.mode, link, apps, sha: [0; 32], extra: false });
+        }
+    }
+    // A live CD's Linux programs: they go where the running system has
+    // nothing, and over what it has outside the user's folders (the disk
+    // image's tree is the CD's files, Debian's and what `make root` adds).
+    if extra::open()? {
+        let enter = |p: &str| !listed(SKIP, p) && !listed(EMPTY, p);
+        let mut at = alloc::collections::BTreeMap::new();
+        for (i, item) in out.iter().enumerate() {
+            at.insert(item.path.clone(), i);
+        }
+        for e in extra::walk(&enter)? {
+            if listed(SKIP, &e.path) {
+                continue;
+            }
+            let apps = APPS.iter().any(|a| under(&e.path, a));
+            let item = Item { path: e.path, kind: e.kind, size: e.size, flags: e.flags, mode: e.mode, link: e.link, apps, sha: [0; 32], extra: true };
+            match at.get(&item.path) {
+                None => out.push(item),
+                Some(&i) => {
+                    let mine = &out[i];
+                    let user = under(&item.path, "/home") || under(&item.path, "/inbox");
+                    // A folder stays a folder: what is in it is already listed.
+                    if !user && (mine.kind == Kind::Dir) == (item.kind == Kind::Dir) && item.kind != Kind::Dir {
+                        out[i] = item;
+                    }
+                }
+            }
         }
     }
     // Stable: folders stay before what is in them.
@@ -904,6 +935,7 @@ fn run(name: &str, code: &str, report: &mut dyn FnMut(&Progress)) -> Result<Stri
     let items = walk().map_err(early)?;
     let mut m = Meter { report, p: Progress::default(), totals: [0; 5], last: 0 };
     let result = write(&t.disk, &boot, items, &mut m);
+    extra::close();
     let touched = m.p.touched;
     match result {
         Ok(()) => {
@@ -1161,7 +1193,7 @@ fn fill_volume(disk: &Arc<Disk>, part: &Arc<Disk>, items: &mut [Item], boot: &Bo
                 let mut sha = Sha256::new();
                 let mut off = 0u64;
                 loop {
-                    let n = fs::read_at(&src, off, &mut buf).map_err(&err)?;
+                    let n = if item.extra { extra::read_at(&item.path, off, &mut buf)? } else { fs::read_at(&src, off, &mut buf).map_err(&err)? };
                     if n == 0 {
                         break;
                     }

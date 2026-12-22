@@ -1226,8 +1226,8 @@ the time zone and the time from the network
 da quanto tempo il computer è acceso
 how long the computer has been on
 
-il giornale di sistema
-the system log
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+the system log, also of the last session or of a crash; save writes it to the USB sticks
 
 mostra sullo schermo i messaggi di debug
 shows the debug messages on the screen
@@ -1489,6 +1489,51 @@ Packages updated
 
 Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
 Debian packages with a new version: {}. In the terminal: deb upgrade.
+
+Cavo scollegato
+Cable unplugged
+
+[previous | crash] [righe] | save
+[previous | crash] [lines] | save
+
+justOS si era bloccato
+justOS had crashed
+
+justOS non è stato spento
+justOS was not shut down
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+The log of last time is in sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+Not a sound file that can be played
+
+Questo tipo di file audio non è supportato
+This kind of sound file is not supported
+
+Il file audio è rovinato
+The sound file is damaged
+
+programmi Linux sul disco di installazione: {}
+Linux programs on the installation disc: {}
+
+i programmi Linux non sono aperti
+the Linux programs are not open
+
+programmi Linux: {}: {}
+Linux programs: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Of the main monitor: the others use their own
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+sectors of {} bytes: justOS goes on disks with sectors of 512 or 4096 bytes
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+sectors of 4096 bytes: the computer can only start it in UEFI mode, and justOS has now started from the BIOS
+
+justOS userà i primi {} dei {} del disco
+justOS will use the first {} of the disk's {}
 
 
 # About
@@ -2813,8 +2858,8 @@ No favorites
 Premi il cuore accanto a un brano (o L).
 Press the heart next to a song (or L).
 
-Metti i file WAV nella cartella Musica.
-Put WAV files in the Music folder.
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Put your MP3, FLAC or WAV files in the Music folder.
 
 Scegli un brano
 Pick a song
@@ -3776,8 +3821,8 @@ Update All
 Aggiorna le app automaticamente
 Update apps automatically
 
-Una volta al giorno; un'app aperta si aggiorna quando la chiudi
-Once a day; an open app updates when you close it
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+Every six hours; an open app updates when you close it
 
 Le tue app sono aggiornate
 Your apps are up to date

@@ -11,10 +11,13 @@
 //!   and the firmware of the power manager (SMU), the SDMA engine, the
 //!   command processor and the RLC, which then starts the graphics engine;
 //! * makes SDMA engine 0 run commands from a ring in video memory, and
-//!   checks it wrote what the commands said.
+//!   checks it wrote what the commands said;
+//! * starts the graphics engine and its ring, checks a command buffer runs
+//!   in an address space of its own, and offers the engine to programs
+//!   through the kernel's amdgpu interface (Mesa's radv and radeonsi). See
+//!   `engine.rs`.
 //!
-//! Drawing with the GPU (the GFX ring and the amdgpu interface Mesa's radv
-//! and radeonsi use) comes next. Every step writes `amdgpu stage N` in the
+//! None of this has run on a real card yet. Every step writes `amdgpu stage N` in the
 //! journal, so a run on a real computer (`log save` writes the journal to a
 //! USB stick) says how far it got. The work runs on its own thread: a GPU
 //! that does not answer never holds up the start.
@@ -23,6 +26,8 @@
 #![no_main]
 
 extern crate alloc;
+
+mod engine;
 
 use alloc::boxed::Box;
 use alloc::format;
@@ -89,6 +94,9 @@ fn take_screen(dev: &DeviceInfo, name: &str) -> Option<(u64, u64)> {
 // The chip
 
 struct Gpu {
+    device: u32,
+    /// PCI device and revision.
+    ids: (u32, u32),
     chip: Chip,
     vram: (u64, u64),
     regs: (u64, u64),
@@ -166,7 +174,14 @@ fn probe(dev: &DeviceInfo) -> Status {
         regs.size >> 10
     );
     let screen = take_screen(dev, &name);
-    let gpu = Box::leak(Box::new(Gpu { chip, vram: (vram.base, vram.size), regs: (regs.base, regs.size), screen }));
+    let gpu = Box::leak(Box::new(Gpu {
+        device: dev.id,
+        ids: (dev.device as u32, revision as u32),
+        chip,
+        vram: (vram.base, vram.size),
+        regs: (regs.base, regs.size),
+        screen,
+    }));
     justdrv::spawn("amdgpu", worker, gpu as *mut Gpu as *mut c_void);
     OK
 }
@@ -436,11 +451,23 @@ impl Gpu {
         // Stage 8: SDMA engine 0.
         self.sdma_test(&r, &vm)?;
 
-        justdrv::info!(
-            "amdgpu stage 9: {} ready: firmware running, SDMA engine 0 runs commands; drawing (GFX ring, radv/radeonsi) not yet",
-            self.chip.cards()
-        );
-        Ok(())
+        // Stages 9 to 11: the graphics engine, offered to programs.
+        let version = |b: &[u8]| amd_gpu::u32_at(b, 16).unwrap_or(0);
+        engine::start(
+            engine::Card {
+                device: self.device,
+                pci_device: self.ids.0,
+                pci_revision: self.ids.1,
+                chip: self.chip,
+                window: self.vram,
+                vram: (mem_mb as u64) << 20,
+                used: start + AREA,
+                discovery: &bin,
+                firmware: [version(&fw.me), version(&fw.pfp), version(&fw.ce), version(&fw.mec), version(&fw.rlc), version(&fw.sdma)],
+            },
+            r,
+            vm,
+        )
     }
 
     fn hubs(&self, r: &Regs, vm: &Vram, fb_start: u64, fb_end: u64) {

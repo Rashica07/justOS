@@ -670,6 +670,11 @@ pub struct KernelApi {
     /// [`I915Desc`]); programs reach it through the Linux i915 interface
     /// (/dev/dri/renderD129), the one Mesa's iris and anv drivers speak.
     pub i915_register: unsafe extern "C" fn(device: u32, desc: *const I915Desc) -> Status,
+    // AMD graphics
+    /// Registers an AMD GPU that runs programs' command buffers (see
+    /// [`AmdgpuDesc`]); programs reach it through the Linux amdgpu interface
+    /// (/dev/dri/renderD130), the one Mesa's radeonsi and radv drivers speak.
+    pub amdgpu_register: unsafe extern "C" fn(device: u32, desc: *const AmdgpuDesc) -> Status,
 }
 
 // ----------------------------------------------------------------------------
@@ -783,6 +788,129 @@ pub struct I915Desc {
 // SAFETY: the context belongs to the driver, whose calls are thread-safe.
 unsafe impl Send for I915Desc {}
 unsafe impl Sync for I915Desc {}
+
+// ----------------------------------------------------------------------------
+// AMD graphics
+
+/// [`AmdgpuMap::kind`]: pages of the computer's memory (`pages`).
+pub const AMDGPU_MAP_SYSTEM: u32 = 0;
+/// Video memory, from the offset `video`.
+pub const AMDGPU_MAP_VIDEO: u32 = 1;
+/// No memory: reads give zeros, writes are lost.
+pub const AMDGPU_MAP_SPARSE: u32 = 2;
+/// Takes the mapping away.
+pub const AMDGPU_MAP_NONE: u32 = 3;
+
+/// A change of an address space: `count` pages (4 KiB) from `addr`. A range
+/// that is already mapped is to be taken away first.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct AmdgpuMap {
+    pub vm: u32,
+    /// `AMDGPU_MAP_*`.
+    pub kind: u32,
+    pub addr: u64,
+    pub count: u64,
+    /// The physical pages; read during the call only.
+    pub pages: *const u64,
+    pub video: u64,
+    /// The `AMDGPU_VM_PAGE_*` and `AMDGPU_VM_MTYPE_*` bits of the DRM
+    /// interface.
+    pub flags: u32,
+    pub _pad: u32,
+}
+
+/// A command buffer: `dwords` at `addr` in the job's address space.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct AmdgpuIb {
+    pub addr: u64,
+    pub dwords: u32,
+    /// The `AMDGPU_IB_FLAG_*` bits of the DRM interface.
+    pub flags: u32,
+}
+
+/// A new address space: its number (1 and on) or an error.
+pub type AmdgpuVmCreate = unsafe extern "C" fn(ctx: *mut c_void) -> Status;
+/// Its jobs and changes still queued are done first.
+pub type AmdgpuVmDestroy = unsafe extern "C" fn(ctx: *mut c_void, vm: u32);
+/// Takes `bytes` of video memory, zeroed, at a multiple of `align` (both
+/// multiples of 4 KiB); `visible`: where the processor can reach it.
+pub type AmdgpuAlloc = unsafe extern "C" fn(ctx: *mut c_void, bytes: u64, align: u64, visible: bool, offset: *mut u64) -> Status;
+pub type AmdgpuFree = unsafe extern "C" fn(ctx: *mut c_void, offset: u64, bytes: u64);
+/// Changes and jobs are done in the order they are given. These return once
+/// the work is queued; `done(cookie, 0)` is called from the driver's thread
+/// when it is over (another answer: it failed), and the memory it uses stays
+/// the caller's until then. If they return an error `done` is not called.
+pub type AmdgpuVmMap = unsafe extern "C" fn(ctx: *mut c_void, map: *const AmdgpuMap, done: GpuDone, cookie: *mut c_void) -> Status;
+/// Runs command buffers on the graphics ring. `client` names the DRM
+/// context: the GPU's state is loaded anew when it changes.
+pub type AmdgpuSubmit = unsafe extern "C" fn(
+    ctx: *mut c_void,
+    vm: u32,
+    client: u64,
+    ibs: *const AmdgpuIb,
+    count: usize,
+    done: GpuDone,
+    cookie: *mut c_void,
+) -> Status;
+/// The GPU's clock, the one its timestamps count.
+pub type AmdgpuClock = unsafe extern "C" fn(ctx: *mut c_void) -> u64;
+
+/// An AMD GPU's description and calls (see [`KernelApi::amdgpu_register`]).
+#[repr(C)]
+pub struct AmdgpuDesc {
+    pub ctx: *mut c_void,
+    pub pci_device: u32,
+    pub pci_revision: u32,
+    /// `AMDGPU_FAMILY_*` and the revisions, as Linux numbers them.
+    pub family: u32,
+    pub chip_revision: u32,
+    pub external_revision: u32,
+    /// The graphics block's version (major, minor).
+    pub gc_major: u32,
+    pub gc_minor: u32,
+    pub clock_khz: u32,
+    pub shader_engines: u32,
+    pub arrays_per_engine: u32,
+    /// Compute units of a shader array, disabled ones included.
+    pub units_per_array: u32,
+    /// The working units of each array: engine * 4 + array.
+    pub units: [u32; 16],
+    pub backends_per_engine: u32,
+    pub backends_mask: u32,
+    pub gb_addr_config: u32,
+    pub tcc_blocks: u32,
+    pub tcc_disabled: u32,
+    pub wave_size: u32,
+    pub gprs: u32,
+    pub gs_threads: u32,
+    pub gs_table_depth: u32,
+    pub gs_prim_depth: u32,
+    pub double_offchip_lds: u32,
+    pub vram_bits: u32,
+    /// Firmware versions: ME, PFP, CE, MEC, RLC, SDMA.
+    pub firmware: [u32; 6],
+    /// Highest shader and memory clocks, in kHz.
+    pub shader_khz: u64,
+    pub memory_khz: u64,
+    /// Video memory programs may use, and the part the processor reaches,
+    /// at physical address `visible_phys` + offset.
+    pub vram_size: u64,
+    pub visible_size: u64,
+    pub visible_phys: u64,
+    pub vm_create: AmdgpuVmCreate,
+    pub vm_destroy: AmdgpuVmDestroy,
+    pub mem_alloc: AmdgpuAlloc,
+    pub mem_free: AmdgpuFree,
+    pub vm_map: AmdgpuVmMap,
+    pub submit: AmdgpuSubmit,
+    pub clock: AmdgpuClock,
+}
+
+// SAFETY: the context belongs to the driver, whose calls are thread-safe.
+unsafe impl Send for AmdgpuDesc {}
+unsafe impl Sync for AmdgpuDesc {}
 
 // ----------------------------------------------------------------------------
 // Cameras

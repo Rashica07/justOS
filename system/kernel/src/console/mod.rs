@@ -352,12 +352,15 @@ struct Journal {
     buf: [u8; JOURNAL_SIZE],
     len: usize,
     start: usize,
+    /// Bytes ever written.
+    total: u64,
 }
 
-static JOURNAL: IrqLock<Journal> = IrqLock::new(Journal { buf: [0; JOURNAL_SIZE], len: 0, start: 0 });
+static JOURNAL: IrqLock<Journal> = IrqLock::new(Journal { buf: [0; JOURNAL_SIZE], len: 0, start: 0, total: 0 });
 
 impl Journal {
     fn push(&mut self, bytes: &[u8]) {
+        self.total += bytes.len() as u64;
         for &b in bytes {
             let at = (self.start + self.len) % JOURNAL_SIZE;
             self.buf[at] = b;
@@ -372,12 +375,51 @@ impl Journal {
 
 /// Everything logged since boot (oldest lines may have been dropped).
 pub fn journal() -> Vec<u8> {
+    journal_since(0).0
+}
+
+/// What was logged after the first `from` bytes (less what was dropped),
+/// and how many bytes were logged up to now.
+pub fn journal_since(from: u64) -> (Vec<u8>, u64) {
+    let mut out = Vec::with_capacity(JOURNAL_SIZE);
     let j = JOURNAL.lock();
-    let mut out = vec![0u8; j.len];
-    for (i, b) in out.iter_mut().enumerate() {
-        *b = j.buf[(j.start + i) % JOURNAL_SIZE];
+    let skip = j.len - (j.total.saturating_sub(from)).min(j.len as u64) as usize;
+    out.extend((skip..j.len).map(|i| j.buf[(j.start + i) % JOURNAL_SIZE]));
+    (out, j.total)
+}
+
+/// Bytes logged up to now.
+pub fn journal_end() -> u64 {
+    JOURNAL.try_lock().map_or(0, |j| j.total)
+}
+
+static PANICKED: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+/// The kernel panicked: one processor is stopped for good.
+pub fn panicked() -> bool {
+    PANICKED.load(core::sync::atomic::Ordering::Acquire)
+}
+
+/// A panic's message to the journal, for the log on the disk. If the
+/// journal is taken it may be by this very processor: then nothing.
+fn journal_panic(args: fmt::Arguments<'_>) {
+    struct To<'a>(&'a mut Journal);
+    impl Write for To<'_> {
+        fn write_str(&mut self, s: &str) -> fmt::Result {
+            self.0.push(s.as_bytes());
+            Ok(())
+        }
     }
-    out
+    let free = (0..1000).find_map(|_| {
+        JOURNAL.try_lock().or_else(|| {
+            core::hint::spin_loop();
+            None
+        })
+    });
+    if let Some(mut j) = free {
+        let _ = writeln!(To(&mut j), "\n{}{args}", crate::syslog::PANIC_MARK);
+    }
+    PANICKED.store(true, core::sync::atomic::Ordering::Release);
 }
 
 // ----------------------------------------------------------------------------
@@ -696,9 +738,11 @@ impl Write for PanicOut {
 }
 
 /// Prints a fatal error and stops the machine. Allocates nothing, so it
-/// works even when the heap is the problem.
-pub fn panic_screen(args: fmt::Arguments<'_>) -> ! {
+/// works even when the heap is the problem. `irq`: interrupts were on where
+/// it happened.
+pub fn panic_screen(irq: bool, args: fmt::Arguments<'_>) -> ! {
     crate::arch::cpu::disable_irq();
+    journal_panic(args);
     // With the graphical interface, the details go to the serial port only
     // and the screen shows a plain message.
     if crate::gui::active() {
@@ -716,6 +760,9 @@ pub fn panic_screen(args: fmt::Arguments<'_>) -> ! {
             let _ = Serial.write_str("This new version does not work: restarting into the previous one.\n");
         }
         if crate::gui::panic_screen() {
+            crate::syslog::last_words(irq);
+            // Someone else may have finished drawing a window meanwhile.
+            crate::gui::panic_screen();
             crate::sysupdate::restart_after_panic();
             crate::arch::cpu::halt_forever();
         }
@@ -740,6 +787,7 @@ pub fn panic_screen(args: fmt::Arguments<'_>) -> ! {
     }
     let _ = PanicOut.write_str("\n\x1b[41;97m justOS stopped \x1b[0m\n\x1b[91m");
     let _ = PanicOut.write_fmt(args);
+    crate::syslog::last_words(irq);
     if crate::sysupdate::on_trial() {
         let _ = PanicOut.write_str("\x1b[0m\n\nThis new version of justOS does not work: restarting into the previous one.\n");
         crate::sysupdate::restart_after_panic();

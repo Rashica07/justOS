@@ -310,7 +310,8 @@ fn vol_icon(v: u32) -> &'static str {
     }
 }
 
-/// The Wi-Fi symbol for the connection, and whether there is one.
+/// The network's symbol (the Wi-Fi's strength, or a cable), and whether
+/// there is a connection.
 fn wifi_icon() -> (&'static str, bool) {
     match crate::net::wifi::status() {
         Some(s) if s.state == WifiState::Connected => {
@@ -323,7 +324,11 @@ fn wifi_icon() -> (&'static str, bool) {
             };
             (icon, true)
         }
-        _ => ("wifi", false),
+        s => match crate::net::wired() {
+            Some(w) if w.address.is_some() => ("ethernet", true),
+            Some(_) if s.is_none() => ("ethernet", false),
+            _ => ("wifi", false),
+        },
     }
 }
 
@@ -2215,6 +2220,12 @@ impl Desktop {
                 }
             }
             Part::Field => {}
+            // The cable has nothing to choose here: its page in Settings.
+            Part::Wifi | Part::WifiMore if crate::net::wifi::status().is_none() && crate::net::wired().is_some() => {
+                self.go(l, BarState::Idle);
+                apps::settings_at_wifi();
+                self.open_id(l, "settings");
+            }
             Part::Wifi => {
                 if Self::wifi_connected() {
                     crate::net::wifi::disconnect();
@@ -4017,7 +4028,7 @@ impl Desktop {
         let pw = pct.as_ref().map_or(0, |p| 6 + text::width(Font::Label13, p));
         let right = w - 22;
         let x = right - 18 - pw;
-        icons::draw(c, if on { wifi } else { "wifi-off" }, 18, o.0 + x, o.1 + 23, if on { th::white() } else { th::t2() });
+        icons::draw(c, if on || wifi != "wifi" { wifi } else { "wifi-off" }, 18, o.0 + x, o.1 + 23, if on { th::white() } else { th::t2() });
         if let Some(p) = &pct {
             let (h, _) = text::metrics(Font::Label13);
             text::draw(c, Font::Label13, o.0 + x + 24, o.1 + (64 - h) / 2, p, th::t2());
@@ -4123,13 +4134,25 @@ impl Desktop {
         let [r0, r1, r2] = CC_ROWS;
         // The three switches: a round badge, white with a dark symbol when on.
         let wifi = crate::net::wifi::status();
-        let wifi_on = wifi.as_ref().is_some_and(|s| s.state == WifiState::Connected);
+        // Without a Wi-Fi adapter the tile is the cable's, if there is one.
+        let wired = if wifi.is_none() { crate::net::wired() } else { None };
+        let wifi_on = match &wired {
+            Some(w) => w.address.is_some(),
+            None => wifi.as_ref().is_some_and(|s| s.state == WifiState::Connected),
+        };
+        let wired_sub = wired.as_ref().map(|w| match w.address {
+            Some(a) => format!("{a}"),
+            None if w.link => String::from("Connessione…"),
+            None => String::from("Cavo scollegato"),
+        });
+        let (net_icon, net_name) = if wired.is_some() { ("ethernet", "Ethernet") } else { ("wifi", "Wi-Fi") };
         let wifi_sub = match &wifi {
             Some(s) if s.state == WifiState::Connected => s.ssid.clone(),
             Some(s) if s.state != WifiState::Idle => s.text(),
             Some(_) => String::from("Non connesso"),
             None => String::from("Nessun adattatore"),
         };
+        let wifi_sub = wired_sub.unwrap_or(wifi_sub);
         let bt = crate::bt::adapter();
         let bt_on = bt.as_ref().is_some_and(|b| b.2);
         let bt_sub = match &bt {
@@ -4139,7 +4162,7 @@ impl Desktop {
         };
         let quiet_sub = String::from(if self.quiet { "Attivo" } else { "Spento" });
         let tiles = [
-            (Part::Wifi, Rect::new(c0.0, r0.0, c0.1, r0.1), [o_, i_, i_, i_], "wifi", "Wi-Fi", wifi_sub, wifi_on, Some(Part::WifiMore)),
+            (Part::Wifi, Rect::new(c0.0, r0.0, c0.1, r0.1), [o_, i_, i_, i_], net_icon, net_name, wifi_sub, wifi_on, Some(Part::WifiMore)),
             (Part::Bt, Rect::new(c0.0, r1.0, c0.1, r1.1), [i_; 4], "bt", "Bluetooth", bt_sub, bt_on, Some(Part::BtMore)),
             (Part::Quiet, Rect::new(c0.0, r2.0, c0.1, r2.1), [i_, i_, i_, o_], "moon", "Non disturbare", quiet_sub, self.quiet, None),
         ];
