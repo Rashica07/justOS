@@ -956,6 +956,16 @@ pub fn display_changed(display: u32) {
     unsafe { (api().display_changed)(display) }
 }
 
+/// The first ACPI table with this signature, header included.
+pub fn acpi_table(signature: &[u8; 4]) -> Option<&'static [u8]> {
+    let mut len = 0;
+    // SAFETY: kernel call; the tables stay mapped for good.
+    unsafe {
+        let p = (api().acpi_table)(signature.as_ptr(), &mut len);
+        (!p.is_null()).then(|| core::slice::from_raw_parts(p, len))
+    }
+}
+
 /// Copies an ASCII model name into the fixed field of [`BlockDesc`].
 pub fn model_name(name: &str) -> [u8; 40] {
     let mut out = [0u8; 40];

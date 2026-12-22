@@ -147,7 +147,16 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] un computer senza immagine del firmware (monitor acceso dopo
          l'avvio) mostra il desktop
    - [ ] lo schermo del portatile non cambia mai luminosità, colori o misura
-5. Se lo schermo si blocca o diventa nero, riavvia con un'altra scheda o
+5. Monitor su AMD: RX 5000, RX 6000, Ryzen 4000/5000 con grafica integrata
+   (Renoir, Cezanne) e Van Gogh. Mai provato su un computer vero: il codice
+   ha visto solo una scheda finta. Le stesse prove del punto 4, e in più:
+   - [ ] il registro dice `amdgpu display: DCN (...), video BIOS of ... KiB
+         from ...`; se dice altro, copia la riga
+   - [ ] il numero di monitor nella riga `amdgpu display: ... monitors` è giusto
+   - [ ] con un monitor solo l'immagine dell'avvio non cambia e non lampeggia
+         finché non si cambia misura
+   - [ ] se una misura non riesce, torna l'immagine di prima
+6. Se lo schermo si blocca o diventa nero, riavvia con un'altra scheda o
    senza il driver e riporta l'ultima riga `stage` vista.
 
 ## Memoria UFS (`ufs`)

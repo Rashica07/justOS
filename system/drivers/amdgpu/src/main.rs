@@ -6,6 +6,9 @@
 //!   card's real name;
 //! * reads the chip: video memory, where the GPU sees it, and the IP
 //!   discovery table that gives every block's version and register base;
+//! * shows the desktop on the monitors in the size and layout asked for
+//!   (display engines DCN 2.0 to 3.0, so also RDNA1 cards and some Ryzen
+//!   graphics). See `heads.rs`;
 //! * starts the platform security processor (PSP) if the firmware left it
 //!   asleep, opens its command ring and hands it the trusted memory region
 //!   and the firmware of the power manager (SMU), the SDMA engine, the
@@ -28,6 +31,7 @@
 extern crate alloc;
 
 mod engine;
+mod heads;
 
 use alloc::boxed::Box;
 use alloc::format;
@@ -39,7 +43,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Stat
 
 justdrv::driver! {
     name: "amdgpu",
-    version: "0.1.0",
+    version: "0.2.0",
     probe: probe,
 }
 
@@ -49,18 +53,19 @@ justdrv::driver! {
 unsafe extern "C" fn modes(ctx: *mut c_void, out: *mut DisplayMode, max: usize) -> usize {
     // SAFETY: ctx is the leaked framebuffer description.
     let fb = unsafe { &*(ctx as *const Framebuffer) };
-    if max == 0 {
-        return 0;
+    let list = heads::modes().unwrap_or_else(|| alloc::vec![(fb.width, fb.height)]);
+    for (i, &(width, height)) in list.iter().take(max).enumerate() {
+        // SAFETY: out holds max modes.
+        unsafe { out.add(i).write(DisplayMode { width, height }) };
     }
-    // SAFETY: out holds at least one mode.
-    unsafe { out.write(DisplayMode { width: fb.width, height: fb.height }) };
-    1
+    list.len().min(max)
 }
 
+/// Without `set_heads` (or when it refuses): the firmware's screen.
 unsafe extern "C" fn set_mode(ctx: *mut c_void, mode: DisplayMode, out: *mut Framebuffer) -> Status {
     // SAFETY: ctx is the leaked description; out is valid for the call.
     let fb = unsafe { &*(ctx as *const Framebuffer) };
-    if (mode.width, mode.height) != (fb.width, fb.height) {
+    if (mode.width, mode.height) != (fb.width, fb.height) || !heads::firmware_stands() {
         return E_INVAL;
     }
     // SAFETY: as above.
@@ -68,17 +73,8 @@ unsafe extern "C" fn set_mode(ctx: *mut c_void, mode: DisplayMode, out: *mut Fra
     OK
 }
 
-/// Registers the firmware's framebuffer if it is on this card; returns its
-/// offset and size in the video memory window.
-fn take_screen(dev: &DeviceInfo, name: &str) -> Option<(u64, u64)> {
-    let fb = justdrv::boot_framebuffer()?;
-    let size = fb.pitch as u64 * fb.height as u64;
-    let vram = dev.resources[0];
-    if vram.kind != RES_MEMORY || fb.phys < vram.base || fb.phys + size > vram.base + vram.size {
-        justdrv::info!("amdgpu: the screen is on another card (framebuffer at {:#x})", fb.phys);
-        return None;
-    }
-    let at = (fb.phys - vram.base, size);
+/// Registers a display whose firmware framebuffer is `fb` (empty: none).
+fn register(id: u32, fb: Framebuffer, name: &str) -> Option<u32> {
     let fb: &'static Framebuffer = Box::leak(Box::new(fb));
     let desc: &'static DisplayDesc = Box::leak(Box::new(DisplayDesc {
         ctx: fb as *const Framebuffer as *mut c_void,
@@ -87,20 +83,95 @@ fn take_screen(dev: &DeviceInfo, name: &str) -> Option<(u64, u64)> {
         flush: None,
         name: justdrv::model_name(name),
     }));
-    (justdrv::display_register(dev.id, desc) >= 0).then_some(at)
+    let n = justdrv::display_register(id, desc);
+    (n >= 0).then_some(n as u32)
+}
+
+/// Registers the firmware's framebuffer if it is on this card; returns the
+/// display's number with it.
+fn take_screen(dev: &DeviceInfo, name: &str) -> Option<(u32, Framebuffer)> {
+    let fb = justdrv::boot_framebuffer()?;
+    let size = fb.pitch as u64 * fb.height as u64;
+    let vram = dev.resources[0];
+    if vram.kind != RES_MEMORY || fb.phys < vram.base || fb.phys + size > vram.base + vram.size {
+        justdrv::info!("amdgpu: the screen is on another card (framebuffer at {:#x})", fb.phys);
+        return None;
+    }
+    Some((register(dev.id, fb, name)?, fb))
+}
+
+/// What the display engine needs to know of a card.
+struct Card {
+    device: u32,
+    /// Bus, slot and function, as in [`DeviceInfo`].
+    location: u32,
+    name: String,
+    vram: (u64, u64),
+    regs: (u64, u64),
+    screen: Option<(u32, Framebuffer)>,
+}
+
+impl Card {
+    /// The first MiB of video memory the firmware's screen does not use.
+    fn free(&self) -> u64 {
+        let end = |(_, f): &(u32, Framebuffer)| f.phys - self.vram.0 + f.pitch as u64 * f.height as u64;
+        self.screen.as_ref().map_or(0, end).max(32 << 20).next_multiple_of(1 << 20)
+    }
+
+    /// Starts the display engine, whose `version` and whose memory hub's are
+    /// given; returns where the memory it leaves free starts.
+    fn monitors(&self, r: &Regs, mem: u64, version: (u8, u8, u8), hub: (u8, u8, u8)) -> Result<u64, String> {
+        let (seg, base, top, offset) = amd_gpu::memory_place(hub).ok_or_else(|| format!("memory hub {hub:?} is not one this driver knows"))?;
+        let get = |reg| r.r(hwid::MMHUB, seg, reg);
+        let (start, end) = amd_gpu::fb_range(get(base), get(top));
+        let memory = amd_gpu::dcn::Memory { start, end, offset: amd_gpu::fb_range(get(offset), 0).0 };
+        let at = self.free();
+        let size: u64 = if self.vram.1 > 256 << 20 { 96 << 20 } else { 64 << 20 };
+        // The end of video memory is the firmware's.
+        if end <= start || at + size > self.vram.1.min(mem.saturating_sub(16 << 20)) {
+            return Err(format!("no room for a picture ({} MiB of memory, {} MiB seen)", mem >> 20, self.vram.1 >> 20));
+        }
+        let place = heads::Place {
+            device: self.device,
+            location: self.location,
+            version,
+            registers: self.regs,
+            window: self.vram.0,
+            memory,
+            area: (at, size),
+            screen: self.screen,
+        };
+        heads::start(r, place, || register(self.device, Framebuffer::default(), &self.name))?;
+        Ok(at + size)
+    }
 }
 
 // ----------------------------------------------------------------------------
 // The chip
 
 struct Gpu {
-    device: u32,
+    card: Card,
     /// PCI device and revision.
     ids: (u32, u32),
     chip: Chip,
-    vram: (u64, u64),
-    regs: (u64, u64),
-    screen: Option<(u64, u64)>,
+}
+
+/// Another generation, of which only the display engine is driven.
+struct Other {
+    card: Card,
+    ips: Vec<amd_gpu::Ip>,
+    mem: u64,
+}
+
+unsafe extern "C" fn other_worker(ctx: *mut c_void) {
+    // SAFETY: ctx is the leaked Other.
+    let o = unsafe { &*(ctx as *const Other) };
+    let Some(mmio) = Mmio::map(o.card.regs.0, o.card.regs.1 as usize) else { return };
+    let r = Regs { mmio, size: o.card.regs.1 as usize, ips: o.ips.clone() };
+    let version = |hw| amd_gpu::find_ip(&r.ips, hw).map(|i| i.version).unwrap_or_default();
+    if let Err(e) = o.card.monitors(&r, o.mem, version(hwid::DMU), version(hwid::MMHUB)) {
+        justdrv::warn!("amdgpu display: {e}");
+    }
 }
 
 /// Other AMD graphics (older GCN, Vega, RDNA1, RDNA3, RDNA4, Ryzen
@@ -108,6 +179,7 @@ struct Gpu {
 fn probe_other(dev: &DeviceInfo) -> Status {
     let regs = dev.resources[5];
     let mut family = None;
+    let mut found = None;
     if regs.kind == RES_MEMORY && regs.size >= (256 << 10) {
         if let Some(mmio) = Mmio::map(regs.base, regs.size as usize) {
             let r = Regs { mmio, size: regs.size as usize, ips: Vec::new() };
@@ -117,6 +189,7 @@ fn probe_other(dev: &DeviceInfo) -> Status {
                 r.vram_read(((mem_mb as u64) << 20) - amd_gpu::DISCOVERY_OFFSET, &mut bin);
                 if let Ok(ips) = amd_gpu::parse_discovery(&bin) {
                     family = amd_gpu::find_ip(&ips, hwid::GC).map(|i| i.version);
+                    found = Some((ips, (mem_mb as u64) << 20));
                 }
             }
         }
@@ -126,10 +199,11 @@ fn probe_other(dev: &DeviceInfo) -> Status {
         Some(g) => format!("AMD Radeon {g}"),
         None => String::from("AMD Radeon graphics"),
     };
-    let shown = take_screen(dev, &name).is_some();
+    let screen = take_screen(dev, &name);
+    let shown = screen.is_some();
     match family {
         Some((a, b, c)) => justdrv::info!(
-            "amdgpu stage 1: {:04x}:{:04x}, GC {a}.{b}.{c}, {}: screen {}; only RDNA2 cards are started for now",
+            "amdgpu stage 1: {:04x}:{:04x}, GC {a}.{b}.{c}, {}: screen {}; only RDNA2 cards draw for now",
             dev.vendor,
             dev.device,
             gen.unwrap_or("unknown generation"),
@@ -141,6 +215,15 @@ fn probe_other(dev: &DeviceInfo) -> Status {
             dev.device,
             if shown { "kept" } else { "not on this card" }
         ),
+    }
+    let vram = dev.resources[0];
+    let engine = found.filter(|(ips, _)| amd_gpu::find_ip(ips, hwid::DMU).is_some_and(|i| amd_gpu::display_engine(i.version).is_some()));
+    if let (Some((ips, mem)), RES_MEMORY) = (engine, vram.kind) {
+        Pci(dev.id).enable(false, true, true);
+        let card = Card { device: dev.id, location: dev.location, name, vram: (vram.base, vram.size), regs: (regs.base, regs.size), screen };
+        let other = Box::leak(Box::new(Other { card, ips, mem }));
+        justdrv::spawn("amdgpu", other_worker, other as *mut Other as *mut c_void);
+        return OK;
     }
     if shown {
         OK
@@ -175,12 +258,9 @@ fn probe(dev: &DeviceInfo) -> Status {
     );
     let screen = take_screen(dev, &name);
     let gpu = Box::leak(Box::new(Gpu {
-        device: dev.id,
+        card: Card { device: dev.id, location: dev.location, name, vram: (vram.base, vram.size), regs: (regs.base, regs.size), screen },
         ids: (dev.device as u32, revision as u32),
         chip,
-        vram: (vram.base, vram.size),
-        regs: (regs.base, regs.size),
-        screen,
     }));
     justdrv::spawn("amdgpu", worker, gpu as *mut Gpu as *mut c_void);
     OK
@@ -358,13 +438,13 @@ fn load_fw(chip: Chip) -> Result<Firmware, String> {
 impl Gpu {
     fn bring_up(&self) -> Result<(), String> {
         // Stage 2: the registers and video memory.
-        let mmio = Mmio::map(self.regs.0, self.regs.1 as usize).ok_or("stage 2 failed: cannot map the registers")?;
-        let mut r = Regs { mmio, size: self.regs.1 as usize, ips: Vec::new() };
+        let mmio = Mmio::map(self.card.regs.0, self.card.regs.1 as usize).ok_or("stage 2 failed: cannot map the registers")?;
+        let mut r = Regs { mmio, size: self.card.regs.1 as usize, ips: Vec::new() };
         let mem_mb = r.rd(reg::RCC_CONFIG_MEMSIZE);
         if mem_mb == u32::MAX || mem_mb == 0 {
             return Err(format!("stage 2 failed: memory size reads {mem_mb:#x}"));
         }
-        justdrv::info!("amdgpu stage 2: {} MiB of video memory, {} MiB seen through BAR 0", mem_mb, self.vram.1 >> 20);
+        justdrv::info!("amdgpu stage 2: {} MiB of video memory, {} MiB seen through BAR 0", mem_mb, self.card.vram.1 >> 20);
 
         // Stage 3: the IP discovery table.
         let mut bin = alloc::vec![0u8; amd_gpu::DISCOVERY_SIZE];
@@ -403,6 +483,18 @@ impl Gpu {
         let fb_offset = ((r.r(hwid::MMHUB, 0, reg::MMMC_VM_FB_OFFSET) & 0xff_ffff) as u64) << 24;
         justdrv::info!("amdgpu stage 3: the GPU sees video memory at {fb_start:#x}..{fb_end:#x}");
 
+        // The monitors, which need no firmware files.
+        let (mut engine, mut hub) = self.chip.display_versions();
+        for (v, hw) in [(&mut engine, hwid::DMU), (&mut hub, hwid::MMHUB)] {
+            if let Some(ip) = amd_gpu::find_ip(&r.ips, hw) {
+                *v = ip.version;
+            }
+        }
+        let start = self.card.monitors(&r, (mem_mb as u64) << 20, engine, hub).unwrap_or_else(|e| {
+            justdrv::warn!("amdgpu display: {e}");
+            self.card.free()
+        });
+
         // Stage 4: firmware.
         let fw = load_fw(self.chip)?;
         let sos = amd_gpu::sos_parts(&fw.sos).ok_or("stage 4 failed: bad PSP firmware")?;
@@ -426,13 +518,12 @@ impl Gpu {
             total >> 10
         );
 
-        // The driver's area: above the screen, 1 MiB aligned.
-        let start = self.screen.map(|(o, s)| (o + s).max(32 << 20)).unwrap_or(32 << 20).next_multiple_of(1 << 20);
-        if start + AREA > self.vram.1 || IMAGES + total as u64 > AREA {
-            return Err(format!("stage 4 failed: no room in the BAR 0 window ({} MiB)", self.vram.1 >> 20));
+        // The driver's area: above the screen.
+        if start + AREA > self.card.vram.1 || IMAGES + total as u64 > AREA {
+            return Err(format!("stage 4 failed: no room in the BAR 0 window ({} MiB)", self.card.vram.1 >> 20));
         }
         let vm = Vram {
-            mmio: Mmio::map(self.vram.0 + start, AREA as usize).ok_or("stage 4 failed: cannot map video memory")?,
+            mmio: Mmio::map(self.card.vram.0 + start, AREA as usize).ok_or("stage 4 failed: cannot map video memory")?,
             off: start,
             mc_base: fb_start,
             pa_base: fb_offset,
@@ -455,11 +546,11 @@ impl Gpu {
         let version = |b: &[u8]| amd_gpu::u32_at(b, 16).unwrap_or(0);
         engine::start(
             engine::Card {
-                device: self.device,
+                device: self.card.device,
                 pci_device: self.ids.0,
                 pci_revision: self.ids.1,
                 chip: self.chip,
-                window: self.vram,
+                window: self.card.vram,
                 vram: (mem_mb as u64) << 20,
                 used: start + AREA,
                 discovery: &bin,

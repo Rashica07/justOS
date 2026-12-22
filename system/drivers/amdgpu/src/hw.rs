@@ -11,6 +11,15 @@
 
 extern crate alloc;
 
+pub mod atom;
+pub mod dcn;
+pub mod dcn_out;
+pub mod dcn_regs;
+#[cfg(test)]
+mod dcn_test;
+#[allow(dead_code)]
+#[path = "../../intelgpu/src/monitor.rs"]
+pub mod monitor;
 pub mod gc103;
 pub mod gfx;
 
@@ -101,6 +110,8 @@ pub mod hwid {
     pub const SDMA0: u16 = 42;
     pub const NBIF: u16 = 108;
     pub const MP0: u16 = 255;
+    /// The display engine.
+    pub const DMU: u16 = 271;
 }
 
 /// The segment bases Navi 2x uses when the discovery table cannot be read
@@ -113,6 +124,7 @@ pub fn default_base(hw_id: u16, seg: usize) -> Option<u32> {
         hwid::MP0 => &[0x1_6000, 0x00dc_0000, 0x00e0_0000, 0x00e4_0000, 0x0243_fc00],
         hwid::SMUIO => &[0x1_6800, 0x1_6a00, 0x44_0000, 0x0240_1000],
         hwid::NBIF => &[0x0, 0x14, 0xd20, 0x1_0400, 0x0241_b000],
+        hwid::DMU => &[0x12, 0xc0, 0x34c0, 0x9000, 0x0240_3c00],
         _ => &[],
     };
     segs.get(seg).copied()
@@ -327,6 +339,80 @@ pub fn gc_family(major: u8, minor: u8) -> Option<&'static str> {
 /// The first instance of an IP block.
 pub fn find_ip(ips: &[Ip], hw_id: u16) -> Option<&Ip> {
     ips.iter().find(|i| i.hw_id == hw_id && i.instance == 0)
+}
+
+// ----------------------------------------------------------------------------
+// The display engine and the video BIOS
+
+/// The registers of display engine `version` and how many pipes it was made
+/// with. Newer ones (3.1 on) leave their transmitters to a microcontroller,
+/// which this driver does not speak to.
+pub fn display_engine(version: (u8, u8, u8)) -> Option<(&'static dcn_regs::Version, usize)> {
+    Some(match version {
+        (2, 0, 0) => (&dcn_regs::DCN_2_0_0, 6),
+        (2, 0, 2) => (&dcn_regs::DCN_2_0_0, 5),
+        (2, 1, 0) => (&dcn_regs::DCN_2_1_0, 4),
+        (3, 0, 0) => (&dcn_regs::DCN_3_0_0, 6),
+        (3, 0, 1) => (&dcn_regs::DCN_3_0_1, 4),
+        (3, 0, 2) => (&dcn_regs::DCN_3_0_2, 5),
+        (3, 0, 3) => (&dcn_regs::DCN_3_0_3, 2),
+        _ => return None,
+    })
+}
+
+impl Chip {
+    /// The versions of its display engine and memory hub, for a card whose
+    /// discovery table cannot be read.
+    pub fn display_versions(self) -> ((u8, u8, u8), (u8, u8, u8)) {
+        let engine = match self {
+            Chip::SiennaCichlid | Chip::NavyFlounder => (3, 0, 0),
+            Chip::DimgreyCavefish => (3, 0, 2),
+            Chip::BeigeGoby => (3, 0, 3),
+        };
+        (engine, (2, 1, 0))
+    }
+}
+
+/// Where memory hub `version` says how the GPU sees video memory: segment,
+/// and the registers of its base, top and offset.
+pub fn memory_place(version: (u8, u8, u8)) -> Option<(usize, u32, u32, u32)> {
+    Some(match version {
+        (9, ..) => (0, 0x82c, 0x82d, 0x817),
+        (2, 0 | 1, _) => (0, 0x86c, 0x86d, 0x857),
+        (2, 3 | 4, _) => (1, 0x8ec, 0x8ed, 0x8d7),
+        _ => return None,
+    })
+}
+
+/// The index and data registers of the video BIOS's flash (SMUIO segment 0).
+pub fn rom_place(version: (u8, u8, u8)) -> Option<(u32, u32)> {
+    match version {
+        (11, 0, 0 | 2 | 3 | 4 | 7 | 8) => Some((0xe4, 0xe5)),
+        (11, 0, 6 | 10 | 11) => Some((0xe5, 0xe6)),
+        _ => None,
+    }
+}
+
+/// How long the video BIOS that starts like this is.
+pub fn bios_len(start: &[u8]) -> Option<usize> {
+    (start.get(..2)? == [0x55, 0xaa] && *start.get(2)? != 0).then(|| start[2] as usize * 512)
+}
+
+/// The video BIOS of a card, from the ACPI table "VFCT" the firmware leaves
+/// it in (the only place, for graphics inside a processor).
+pub fn vfct_image(t: &[u8], place: (u32, u32, u32), ids: (u16, u16)) -> Option<Vec<u8>> {
+    let mut at = u32_at(t, 52)? as usize;
+    loop {
+        let word = |n: usize| u32_at(t, at.checked_add(n * 4)?);
+        let len = word(6)? as usize;
+        let image = at.checked_add(28)?;
+        let next = image.checked_add(len)?;
+        if (word(0)?, word(1)?, word(2)?) == place && word(3)? == ids.0 as u32 | (ids.1 as u32) << 16 {
+            let i = t.get(image..next)?;
+            return bios_len(i).filter(|&n| n <= len).map(|_| i.to_vec());
+        }
+        at = next;
+    }
 }
 
 // ----------------------------------------------------------------------------
@@ -585,6 +671,25 @@ mod tests {
 
     fn put32(b: &mut [u8], off: usize, v: u32) {
         b[off..off + 4].copy_from_slice(&v.to_le_bytes());
+    }
+
+    #[test]
+    fn finds_the_video_bios() {
+        let mut t = vec![0u8; 76];
+        put32(&mut t, 52, 76);
+        for (bus, id, fill) in [(3u32, 0x73bf_1002u32, 1u8), (8, 0x1638_1002, 2)] {
+            for w in [bus, 0, 0, id, 0, 0, 512] {
+                t.extend_from_slice(&w.to_le_bytes());
+            }
+            t.extend_from_slice(&[0x55, 0xaa, 1, fill]);
+            t.resize(t.len() + 508, 0);
+        }
+        assert_eq!(vfct_image(&t, (8, 0, 0), (0x1002, 0x1638)).unwrap()[3], 2);
+        assert_eq!(vfct_image(&t, (3, 0, 0), (0x1002, 0x73bf)).unwrap().len(), 512);
+        assert!(vfct_image(&t, (9, 0, 0), (0x1002, 0x1638)).is_none());
+        put32(&mut t, 76 + 24, u32::MAX);
+        assert!(vfct_image(&t, (8, 0, 0), (0x1002, 0x1638)).is_none());
+        assert_eq!((bios_len(&[0x55, 0xaa, 128]), bios_len(&[0x55, 0xaa]), bios_len(&[0; 8])), (Some(65536), None, None));
     }
 
     fn put16(b: &mut [u8], off: usize, v: u16) {

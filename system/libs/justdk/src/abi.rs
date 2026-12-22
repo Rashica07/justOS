@@ -709,6 +709,11 @@ pub struct KernelApi {
     /// up. The kernel asks for an address when it comes back. Safe from any
     /// thread and in interrupt handlers.
     pub net_link: unsafe extern "C" fn(iface: u32, up: bool),
+
+    // ACPI
+    /// The first ACPI table with this signature, checked, header included;
+    /// null if the firmware has none. It stays where it is, read-only.
+    pub acpi_table: unsafe extern "C" fn(signature: *const u8, len: *mut usize) -> *const u8,
 }
 
 // ----------------------------------------------------------------------------

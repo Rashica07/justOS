@@ -122,6 +122,12 @@ fn table(phys: u64) -> Option<&'static [u8]> {
     checksum_ok(t).then_some(t)
 }
 
+/// The first table with this signature.
+pub fn named(signature: &[u8; 4]) -> Option<&'static [u8]> {
+    let phys = ACPI.lock().tables.iter().find(|(s, _)| s == signature).map(|&(_, p)| p);
+    phys.and_then(table)
+}
+
 pub fn init(rsdp_hint: u64, memory: &'static [MemoryRegion]) {
     ACPI.lock().memory = memory;
     let Some(rsdp) = (if rsdp_hint != 0 { Some(rsdp_hint) } else { find_rsdp() }) else {

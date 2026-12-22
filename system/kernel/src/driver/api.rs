@@ -354,6 +354,17 @@ unsafe extern "C" fn api_display_heads(display: u32, heads: *const DisplayHeads)
     dev::display::register_heads(display, unsafe { *heads })
 }
 
+unsafe extern "C" fn api_acpi_table(signature: *const u8, len: *mut usize) -> *const u8 {
+    if signature.is_null() || len.is_null() {
+        return core::ptr::null();
+    }
+    // SAFETY: the module passes four bytes and a place for the length.
+    let Some(t) = crate::acpi::named(unsafe { &*(signature as *const [u8; 4]) }) else { return core::ptr::null() };
+    // SAFETY: as above.
+    unsafe { *len = t.len() };
+    t.as_ptr()
+}
+
 unsafe extern "C" fn api_display_changed(display: u32) {
     dev::display::outputs_changed(display);
 }
@@ -461,4 +472,5 @@ pub static KERNEL_API: KernelApi = KernelApi {
     i915_register: api_i915_register,
     amdgpu_register: api_amdgpu_register,
     net_link: api_net_link,
+    acpi_table: api_acpi_table,
 };

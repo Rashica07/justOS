@@ -13,6 +13,7 @@ Driver per le schede AMD Radeon RX 6000 (RDNA2): Navi 21 (RX 6800, 6800 XT,
 3. Legge la tabella di discovery (64 KiB sotto la cima della memoria video,
    tramite `MM_INDEX`/`MM_DATA`): versione e indirizzi di ogni blocco IP. Se
    non si legge usa gli indirizzi noti dei Navi 2x.
+   Poi accende i monitor (vedi sotto), senza bisogno di firmware.
 4. Carica i firmware da `sys:/system/firmware/amdgpu/`
    (`<chip>_{sos,smc,sdma,ce,pfp,me,mec,mec2,rlc}.bin`).
 5. Fa vedere la memoria video ai due hub (GC e MM) tramite l'apertura di
@@ -24,27 +25,56 @@ Driver per le schede AMD Radeon RX 6000 (RDNA2): Navi 21 (RX 6800, 6800 XT,
    dell'RLC, RLC_G), poi `AUTOLOAD_RLC`: l'RLC avvia il motore grafico.
 8. Avvia il motore SDMA 0 con un ring in memoria video e gli fa scrivere
    `0xdeadbeef`: se il valore arriva la GPU esegue i comandi di justOS.
-9. Scrive il riepilogo.
+9. Avvia il motore grafico e il suo ring, prova un lavoro in uno spazio di
+   indirizzi suo e offre la scheda ai programmi come `/dev/dri/renderD130`
+   (radv e radeonsi di Mesa), fasi 9-11 in `src/engine.rs`.
+
+## I monitor
+
+`src/heads.rs` dà al kernel le uscite, le misure e la disposizione dei
+monitor; `src/dcn.rs` e `src/dcn_out.rs` guidano il motore video.
+
+| Motore | Schede |
+| --- | --- |
+| DCN 2.0 | RX 5000 (Navi 10, 12, 14) |
+| DCN 2.1 | Ryzen 4000 e 5000 con grafica Vega (Renoir, Cezanne) |
+| DCN 3.0.0, 3.0.2, 3.0.3 | RX 6000 |
+| DCN 3.0.1 | Van Gogh |
+
+- Le uscite e i programmi che accendono i trasmettitori vengono dal BIOS
+  video (byte-code ATOM, `src/atom.rs`), cercato nella tabella ACPI `VFCT`,
+  all'inizio della memoria video e nella memoria flash della scheda.
+- HDMI e DVI (anche HDMI 2.0 a 600 MHz con SCDC), DisplayPort con
+  addestramento del collegamento, schermi eDP; EDID via I2C e AUX.
+- Finché la disposizione chiesta è quella del firmware non si tocca niente;
+  poi il desktop sta in un framebuffer del driver (64 o 96 MiB).
+- I registri di `src/dcn_regs.rs` sono generati da `gen/dcn_regs.py` a
+  partire dalle intestazioni di Linux (licenza MIT).
+
+I test usano una scheda finta che rifiuta i registri sconosciuti e un BIOS
+finto: dicono che la sequenza è quella voluta, non che un monitor si accenda.
 
 Ogni passo scrive `amdgpu stage N` nel registro di sistema (`log save` lo
 copia su una chiavetta).
 
 ## Cosa manca
 
-- Il ring GFX e i compute ring (MES/KIQ), gli interrupt (IH).
-- L'interfaccia amdgpu nel kernel (`/dev/dri/renderD*`) per radv e radeonsi
-  di Mesa.
-- Il cambio di risoluzione (DCN): resta quella del firmware.
-- Le altre generazioni AMD (Polaris, Vega, RDNA1, RDNA3): per ora solo lo
-  schermo del firmware tramite `fbgeneric`.
+- Le code compute e SDMA per i programmi, gli interrupt (IH), il reset, la
+  gestione dei consumi, il video.
+- Il motore grafico delle altre generazioni AMD.
+- I monitor delle schede con DCE (Polaris, Vega), DCN 1.0 (Raven) e DCN 3.1 e
+  successivi (Ryzen 6000 in poi, RX 7000 e 9000), che passano da un
+  microcontrollore (DMUB): lì resta lo schermo del firmware.
+- DisplayPort MST, DSC, HDR, frequenze sopra quelle che i clock del firmware
+  reggono; un secondo adattatore AMD tiene lo schermo del firmware.
 
 ## Le altre schede AMD
 
 Tutte le altre schede video AMD (GCN più vecchie, Vega, RDNA1 / RX 5000,
 RDNA3 / RX 7000, RDNA4 / RX 9000 e le grafiche integrate dei Ryzen) sono
 prese dalla regola `pci-vendor 1002 03`: il driver legge la generazione
-dalla tabella di discovery e tiene lo schermo del firmware col nome giusto,
-ma non avvia ancora il firmware.
+dalla tabella di discovery, tiene lo schermo del firmware col nome giusto e
+accende i monitor se conosce il motore video, ma non avvia il motore grafico.
 
 Non è ancora stato provato su hardware.
 
@@ -53,4 +83,6 @@ Non è ancora stato provato su hardware.
 - `src/hw.rs` (libreria `amd_gpu`, testata sul computer di sviluppo): tabella
   dei chip, registri, parsing della discovery e dei firmware, comandi PSP,
   pacchetti SDMA.
-- `src/main.rs`: il driver, con le fasi sopra.
+- `src/atom.rs`, `src/dcn*.rs` (stessa libreria): BIOS video e monitor.
+- `src/main.rs`: il driver, con le fasi sopra; `src/heads.rs`: i monitor per
+  il kernel; `src/engine.rs`: il motore grafico.

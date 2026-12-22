@@ -1,0 +1,554 @@
+//! The display engine against a card made of rules: registers that answer as
+//! the headers say they do, a video BIOS with two small programs, one
+//! DisplayPort and one HDMI monitor. It proves the order and the numbers, not
+//! that a real card likes them.
+
+use crate::atom::Card;
+use crate::dcn::{counts, delivery, divider, Dcn, Memory, Surface};
+use crate::dcn_out::{avi_frame, links, Kind};
+use crate::dcn_regs::{self as regs, Version};
+use crate::monitor::Timing;
+use std::cell::RefCell;
+use std::collections::{HashMap, HashSet};
+use std::rc::Rc;
+
+const BASE: [u32; 5] = [0x12, 0xC0, 0x34C0, 0x9000, 0x0240_3C00];
+/// Where the BIOS's programs leave their parameters.
+const TRANSMITTER: u32 = 0x4000;
+const CLOCK: u32 = 0x4010;
+
+const HD: Timing = Timing { clock_khz: 148_500, h: [1920, 2008, 2052, 2200], v: [1080, 1084, 1089, 1125], hsync_positive: true, vsync_positive: true };
+
+struct State {
+    v: &'static Version,
+    mem: HashMap<u32, u32>,
+    names: HashMap<u32, (usize, usize)>,
+    us: u64,
+    dpcd: Vec<u8>,
+    /// What the AUX and the I2C engines hold.
+    aux: Vec<u8>,
+    aux_at: usize,
+    edid_at: usize,
+    i2c: Vec<u8>,
+    i2c_at: usize,
+    /// Which hot plug pins are high.
+    hpd: [bool; 6],
+    /// The transmitter's and the clock's calls: PHY, action, mode, lanes, 10 kHz.
+    calls: Vec<(u32, u32, u32, u32, u32)>,
+    clocks: Vec<[u32; 3]>,
+    on: HashSet<u32>,
+    /// The fastest rate at which the monitor trains.
+    trains: u32,
+    scdc: Option<u8>,
+}
+
+#[derive(Clone)]
+struct Fake(Rc<RefCell<State>>);
+
+fn edid(hdmi: bool) -> Vec<u8> {
+    let mut e = vec![0u8; 256];
+    e[..8].copy_from_slice(&[0, 255, 255, 255, 255, 255, 255, 0]);
+    e[18] = 1;
+    e[19] = 4;
+    e[20] = 0xa5;
+    let (hb, vb) = (280u32, 45u32);
+    let d = &mut e[54..72];
+    d[..2].copy_from_slice(&14850u16.to_le_bytes());
+    d[2] = 1920u32 as u8;
+    d[3] = hb as u8;
+    d[4] = (1920 >> 8 << 4 | hb >> 8) as u8;
+    d[5] = 1080u32 as u8;
+    d[6] = vb as u8;
+    d[7] = (1080 >> 8 << 4 | vb >> 8) as u8;
+    d[8] = 88;
+    d[9] = 44;
+    d[10] = 4 << 4 | 5;
+    d[17] = 0x1e;
+    if hdmi {
+        e[126] = 1;
+        // CTA extension with HDMI's identifier.
+        e[128..132].copy_from_slice(&[2, 3, 4 + 6, 0]);
+        e[132..138].copy_from_slice(&[0x65, 3, 12, 0, 0x10, 0]);
+    }
+    for b in 0..2 {
+        let sum = e[b * 128..b * 128 + 127].iter().fold(0u8, |a, x| a.wrapping_add(*x));
+        e[b * 128 + 127] = sum.wrapping_neg();
+    }
+    e
+}
+
+impl State {
+    fn at(&self, r: usize, n: usize) -> u32 {
+        let v = self.v.regs[r][n];
+        BASE[(v >> 24) as usize] + (v & 0xff_ffff)
+    }
+    fn f(&self, r: usize, n: usize, f: usize) -> u32 {
+        let (s, w) = (self.v.fields[f] & 0xff, self.v.fields[f] >> 8);
+        (self.mem.get(&self.at(r, n)).copied().unwrap_or(0) as u64 >> s & ((1u64 << w) - 1)) as u32
+    }
+    fn set(&mut self, r: usize, n: usize, f: usize, v: u32) {
+        let (s, w) = (self.v.fields[f] & 0xff, self.v.fields[f] >> 8);
+        let a = self.at(r, n);
+        let m = (((1u64 << w) - 1) << s) as u32;
+        let old = self.mem.get(&a).copied().unwrap_or(0);
+        self.mem.insert(a, old & !m | v << s & m);
+    }
+
+    /// The DPCD as the monitor has it.
+    fn dpcd_read(&self, a: usize) -> u8 {
+        let lanes = (self.dpcd[0x101] & 7) as usize;
+        let rate = self.dpcd[0x100] as u32 * 27_000;
+        let phy = 0;
+        let wire = self.f(regs::DP0_DP_DPHY_TRAINING_PATTERN_SEL::REG, phy, regs::DP0_DP_DPHY_TRAINING_PATTERN_SEL::DPHY_TRAINING_PATTERN_SEL);
+        let sent = self.dpcd[0x102] & 7;
+        // The lanes lock from the level 1 on, if the link is lit as told.
+        let powered = self.on.contains(&0);
+        let locked = |l: usize| l < lanes && powered && self.dpcd[0x103 + l] & 3 >= 1 && rate <= self.trains;
+        let same = sent as u32 == wire + 1 || sent == 7 && wire == 3 || sent == 0;
+        let symbols = same && (sent == 0 || sent >= 2);
+        match a {
+            0x202 | 0x203 => (0..2).fold(0, |v, i| {
+                let l = (a - 0x202) * 2 + i;
+                v | if locked(l) { if symbols { 7 } else { 1 } } else { 0 } << (4 * i)
+            }),
+            0x204 => symbols as u8,
+            0x206 | 0x207 => 0x11,
+            _ => self.dpcd[a],
+        }
+    }
+
+    fn aux_go(&mut self) {
+        let m = core::mem::take(&mut self.aux);
+        self.aux_at = 0;
+        let cmd = m[0] >> 4;
+        let a = (m[0] as usize & 0xf) << 16 | (m[1] as usize) << 8 | m[2] as usize;
+        let size = m.get(3).map_or(0, |n| *n as usize + 1);
+        let mut reply = vec![0u8];
+        match cmd {
+            9 => reply.extend((a..a + size).map(|x| self.dpcd_read(x))),
+            8 => {
+                assert_eq!(m.len(), 4 + size);
+                self.dpcd[a..a + size].copy_from_slice(&m[4..]);
+            }
+            4 => self.edid_at = m[4] as usize,
+            5 => {
+                let e = edid(false);
+                reply.extend_from_slice(&e[self.edid_at..self.edid_at + size]);
+                self.edid_at += size;
+            }
+            1 => {}
+            _ => panic!("AUX command {cmd}"),
+        }
+        self.aux = reply;
+    }
+
+    fn i2c_go(&mut self) {
+        let m = core::mem::take(&mut self.i2c);
+        let count = |s: &State, n| s.f(regs::DC_I2C_TRANSACTION0::REG, n, regs::DC_I2C_TRANSACTION0::DC_I2C_COUNT0) as usize;
+        let two = self.f(regs::DC_I2C_CONTROL::REG, 0, regs::DC_I2C_CONTROL::DC_I2C_TRANSACTION_COUNT) == 1;
+        let line = self.f(regs::DC_I2C_CONTROL::REG, 0, regs::DC_I2C_CONTROL::DC_I2C_DDC_SELECT);
+        assert_eq!(line, 1, "the HDMI connector's line");
+        let mut out = m.clone();
+        if m[0] == 0xa0 {
+            assert_eq!((count(self, 0), two, m.len(), m[2]), (1, true, 3, 0xa1));
+            let from = m[1] as usize;
+            out.extend_from_slice(&edid(true)[from..from + count(self, 1)]);
+        } else {
+            assert_eq!((m[0], m[1], two, count(self, 0)), (0xa8, 0x20, false, 2));
+            self.scdc = Some(m[2]);
+        }
+        self.i2c = out;
+        self.set(regs::DC_I2C_SW_STATUS::REG, 0, regs::DC_I2C_SW_STATUS::DC_I2C_SW_DONE, 1);
+    }
+}
+
+impl Card for Fake {
+    fn read(&mut self, a: u32) -> u32 {
+        let mut s = self.0.borrow_mut();
+        let s = &mut *s;
+        let &(r, n) = s.names.get(&a).unwrap_or_else(|| panic!("read of an unknown register {a:#x}"));
+        match r {
+            regs::OTG0_OTG_STATUS::REG => {
+                let v = s.f(r, n, regs::OTG0_OTG_STATUS::OTG_V_BLANK);
+                s.set(r, n, regs::OTG0_OTG_STATUS::OTG_V_BLANK, v ^ 1);
+            }
+            regs::OTG0_OTG_CLOCK_CONTROL::REG => {
+                use regs::OTG0_OTG_CLOCK_CONTROL as R;
+                let on = s.f(r, n, R::OTG_CLOCK_EN);
+                s.set(r, n, R::OTG_CLOCK_ON, on);
+                let busy = s.f(regs::OTG0_OTG_CONTROL::REG, n, regs::OTG0_OTG_CONTROL::OTG_MASTER_EN);
+                s.set(r, n, R::OTG_BUSY, busy);
+            }
+            regs::ODM0_OPTC_INPUT_CLOCK_CONTROL::REG => {
+                use regs::ODM0_OPTC_INPUT_CLOCK_CONTROL as R;
+                let on = s.f(r, n, R::OPTC_INPUT_CLK_EN);
+                s.set(r, n, R::OPTC_INPUT_CLK_ON, on);
+            }
+            regs::OTG0_OTG_MASTER_UPDATE_LOCK::REG => {
+                use regs::OTG0_OTG_MASTER_UPDATE_LOCK as R;
+                let on = s.f(r, n, R::OTG_MASTER_UPDATE_LOCK);
+                s.set(r, n, R::UPDATE_LOCK_STATUS, on);
+            }
+            regs::DOMAIN0_PG_STATUS::REG => {
+                let off = s.f(regs::DOMAIN0_PG_CONFIG::REG, n, regs::DOMAIN0_PG_CONFIG::DOMAIN0_POWER_GATE);
+                s.set(r, n, regs::DOMAIN0_PG_STATUS::DOMAIN0_PGFSM_PWR_STATUS, off * 2);
+            }
+            regs::HUBP0_DCHUBP_CNTL::REG => {
+                use regs::HUBP0_DCHUBP_CNTL as R;
+                let blank = s.f(r, n, R::HUBP_BLANK_EN);
+                s.set(r, n, R::HUBP_NO_OUTSTANDING_REQ, blank);
+            }
+            regs::DP0_DP_VID_STREAM_CNTL::REG => {
+                use regs::DP0_DP_VID_STREAM_CNTL as R;
+                let on = s.f(r, n, R::DP_VID_STREAM_ENABLE);
+                s.set(r, n, R::DP_VID_STREAM_STATUS, on);
+            }
+            regs::HPD0_DC_HPD_INT_STATUS::REG => {
+                let on = s.hpd[n] as u32;
+                s.set(r, n, regs::HPD0_DC_HPD_INT_STATUS::DC_HPD_SENSE, on);
+            }
+            regs::DP_AUX0_AUX_CONTROL::REG => {
+                use regs::DP_AUX0_AUX_CONTROL as R;
+                let v = s.f(r, n, R::AUX_RESET);
+                s.set(r, n, R::AUX_RESET_DONE, v);
+            }
+            regs::DP_AUX0_AUX_ARB_CONTROL::REG => {
+                use regs::DP_AUX0_AUX_ARB_CONTROL as R;
+                let v = s.f(r, n, R::AUX_SW_USE_AUX_REG_REQ);
+                s.set(r, n, R::AUX_REG_RW_CNTL_STATUS, v);
+            }
+            regs::DP_AUX0_AUX_SW_DATA::REG => {
+                assert_eq!(n, 0, "the DisplayPort connector's line");
+                let v = s.aux.get(s.aux_at).copied().unwrap_or(0);
+                // The first byte is the reply's code, in its high half.
+                s.aux_at += 1;
+                s.set(r, n, regs::DP_AUX0_AUX_SW_DATA::AUX_SW_DATA, v as u32);
+            }
+            regs::DC_I2C_DATA::REG => {
+                let v = s.i2c.get(s.i2c_at).copied().unwrap_or(0);
+                s.i2c_at += 1;
+                s.set(r, n, regs::DC_I2C_DATA::DC_I2C_DATA, v as u32);
+            }
+            _ => {}
+        }
+        s.mem.get(&a).copied().unwrap_or(0)
+    }
+
+    fn write(&mut self, a: u32, v: u32) {
+        let mut s = self.0.borrow_mut();
+        let s = &mut *s;
+        s.mem.insert(a, v);
+        if (TRANSMITTER..TRANSMITTER + 3).contains(&a) {
+            if a == TRANSMITTER + 2 {
+                let (p, clock) = (s.mem[&TRANSMITTER], s.mem[&(TRANSMITTER + 1)]);
+                let (phy, action) = (p & 0xff, p >> 8 & 0xff);
+                match action {
+                    0 => drop(s.on.remove(&phy)),
+                    1 => drop(s.on.insert(phy)),
+                    _ => {}
+                }
+                s.calls.push((phy, action, p >> 16 & 0xff, p >> 24, clock));
+            }
+            return;
+        }
+        if (CLOCK..CLOCK + 3).contains(&a) {
+            if a == CLOCK + 2 {
+                s.clocks.push([s.mem[&CLOCK], s.mem[&(CLOCK + 1)], v]);
+            }
+            return;
+        }
+        let &(r, n) = s.names.get(&a).unwrap_or_else(|| panic!("write to an unknown register {a:#x}"));
+        match r {
+            regs::DP_AUX0_AUX_SW_DATA::REG => {
+                use regs::DP_AUX0_AUX_SW_DATA as R;
+                if s.f(r, n, R::AUX_SW_DATA_RW) == 0 {
+                    if s.f(r, n, R::AUX_SW_AUTOINCREMENT_DISABLE) == 1 {
+                        s.aux.clear();
+                    }
+                    let b = s.f(r, n, R::AUX_SW_DATA) as u8;
+                    s.aux.push(b);
+                } else {
+                    s.aux_at = 0;
+                }
+            }
+            regs::DP_AUX0_AUX_SW_CONTROL::REG => {
+                use regs::DP_AUX0_AUX_SW_CONTROL as R;
+                if s.f(r, n, R::AUX_SW_GO) == 1 {
+                    assert_eq!(s.f(r, n, R::AUX_SW_WR_BYTES) as usize, s.aux.len());
+                    s.set(r, n, R::AUX_SW_GO, 0);
+                    s.aux_go();
+                    use regs::DP_AUX0_AUX_SW_STATUS as T;
+                    s.set(T::REG, n, T::AUX_SW_DONE, 1);
+                    let len = s.aux.len() as u32;
+                    s.set(T::REG, n, T::AUX_SW_REPLY_BYTE_COUNT, len);
+                }
+            }
+            regs::DP_AUX0_AUX_INTERRUPT_CONTROL::REG => {
+                use regs::DP_AUX0_AUX_SW_STATUS as T;
+                s.set(T::REG, n, T::AUX_SW_DONE, 0);
+            }
+            regs::DC_I2C_DATA::REG => {
+                use regs::DC_I2C_DATA as R;
+                if s.f(r, n, R::DC_I2C_DATA_RW) == 1 {
+                    s.i2c_at = s.f(r, n, R::DC_I2C_INDEX) as usize;
+                } else {
+                    if s.f(r, n, R::DC_I2C_INDEX_WRITE) == 1 {
+                        s.i2c.clear();
+                    }
+                    let b = s.f(r, n, R::DC_I2C_DATA) as u8;
+                    s.i2c.push(b);
+                }
+            }
+            regs::DC_I2C_CONTROL::REG => {
+                use regs::DC_I2C_CONTROL as R;
+                if s.f(r, n, R::DC_I2C_SW_STATUS_RESET) == 1 {
+                    s.set(regs::DC_I2C_SW_STATUS::REG, 0, regs::DC_I2C_SW_STATUS::DC_I2C_SW_DONE, 0);
+                }
+                if s.f(r, n, R::DC_I2C_GO) == 1 {
+                    s.set(r, n, R::DC_I2C_GO, 0);
+                    s.i2c_go();
+                }
+            }
+            regs::DP0_DP_VID_STREAM_CNTL::REG => {
+                use regs::DP0_DP_VID_STREAM_CNTL as R;
+                if s.f(r, n, R::DP_VID_STREAM_ENABLE) == 1 {
+                    let l = regs::DP0_DP_LINK_CNTL::REG;
+                    assert_eq!(s.f(l, n, regs::DP0_DP_LINK_CNTL::DP_LINK_TRAINING_COMPLETE), 1, "picture before the link");
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn delay_us(&mut self, us: u32) {
+        self.0.borrow_mut().us += us as u64;
+    }
+    fn now_ms(&mut self) -> u64 {
+        self.0.borrow().us / 1000
+    }
+}
+
+fn bios(ddc: [u32; 2], hpd: u32) -> Vec<u8> {
+    let mut b = vec![0u8; 4096];
+    fn put(b: &mut [u8], at: usize, v: &[u8]) {
+        b[at..at + v.len()].copy_from_slice(v)
+    }
+    let half = |v: usize| (v as u16).to_le_bytes();
+    put(&mut b, 0, &[0x55, 0xaa, 8]);
+    put(&mut b, 0x48, &half(0x100));
+    put(&mut b, 0x104, b"ATOM");
+    put(&mut b, 0x11e, &half(0x200));
+    put(&mut b, 0x120, &half(0x300));
+    // Two programs: parameters to registers, end.
+    for (index, at, rev, to) in [(76usize, 0x400usize, 6u8, TRANSMITTER), (12, 0x440, 7, CLOCK)] {
+        put(&mut b, 0x204 + index * 2, &half(at));
+        put(&mut b, at, &[32, 0, 1, rev, 0, 16]);
+        for i in 0..3u8 {
+            let [lo, hi] = ((to + i as u32) as u16).to_le_bytes();
+            put(&mut b, at + 6 + i as usize * 5, &[1, 1, lo, hi, i]);
+        }
+        b[at + 21] = 91;
+    }
+    // Clocks.
+    put(&mut b, 0x304 + 27 * 2, &half(0x500));
+    put(&mut b, 0x500, &[64, 0, 4, 4]);
+    put(&mut b, 0x500 + 12, &10_000u16.to_le_bytes());
+    put(&mut b, 0x500 + 48, &365_000u32.to_le_bytes());
+    put(&mut b, 0x500 + 52, &73_000u32.to_le_bytes());
+    // Pins: two lines, two hot plugs.
+    put(&mut b, 0x304 + 12 * 2, &half(0x600));
+    put(&mut b, 0x600, &[4 + 32, 0, 2, 1]);
+    for (i, (reg, shift, id)) in [(ddc[0], 0u8, 0x90u8), (ddc[1], 0, 0x91), (hpd, 0, 1), (hpd, 8, 2)].into_iter().enumerate() {
+        put(&mut b, 0x604 + i * 8, &reg.to_le_bytes());
+        put(&mut b, 0x608 + i * 8, &[shift, 0, id, 0]);
+    }
+    // DisplayPort on PHY A, HDMI on PHY B.
+    put(&mut b, 0x304 + 22 * 2, &half(0x700));
+    put(&mut b, 0x700, &[200, 0, 1, 4, 0, 0, 2]);
+    for (i, (connector, encoder)) in [(0x3113u16, 0x211eu16), (0x310c, 0x221e)].into_iter().enumerate() {
+        let at = 0x708 + i * 16;
+        let recs = 0x40 + i * 0x20;
+        put(&mut b, at, &connector.to_le_bytes());
+        put(&mut b, at + 2, &half(recs));
+        put(&mut b, at + 4, &encoder.to_le_bytes());
+        put(&mut b, at + 8, &half(recs + 0x10));
+        put(&mut b, at + 12, &[8, 0]);
+        put(&mut b, 0x700 + recs, &[1, 4, 0x90 + i as u8, 0, 2, 4, 1 + i as u8, 0, 0xff, 0]);
+        put(&mut b, 0x700 + recs + 0x10, &[20, 6, 15, 0, 0, 0, 0xff, 0]);
+    }
+    b
+}
+
+fn card(v: &'static Version, trains: u32) -> (Fake, Result<Dcn<Fake>, String>) {
+    let mut names = HashMap::new();
+    for (r, l) in v.regs.iter().enumerate() {
+        for (n, &x) in l.iter().enumerate().filter(|x| *x.1 != 0) {
+            let a = BASE[(x >> 24) as usize] + (x & 0xff_ffff);
+            assert!(names.insert(a, (r, n)).is_none(), "{} has two names for {a:#x}", v.name);
+        }
+    }
+    let mut dpcd = vec![0u8; 0x1000];
+    // Revision 1.2, 5.4 Gbit/s, 4 lanes with enhanced framing and pattern 3.
+    dpcd[..3].copy_from_slice(&[0x12, 0x14, 0xc4]);
+    let mut s = State {
+        v,
+        mem: HashMap::new(),
+        names,
+        us: 0,
+        dpcd,
+        aux: Vec::new(),
+        aux_at: 0,
+        edid_at: 0,
+        i2c: Vec::new(),
+        i2c_at: 0,
+        hpd: [true, true, false, false, false, false],
+        calls: Vec::new(),
+        clocks: Vec::new(),
+        on: HashSet::from([0]),
+        trains,
+        scdc: None,
+    };
+    // The firmware lit the DisplayPort monitor with timing generator 0.
+    use regs::*;
+    s.set(DENTIST_DISPCLK_CNTL::REG, 0, DENTIST_DISPCLK_CNTL::DENTIST_DISPCLK_WDIVIDER, 24);
+    s.set(DENTIST_DISPCLK_CNTL::REG, 0, DENTIST_DISPCLK_CNTL::DENTIST_DPPCLK_WDIVIDER, 24);
+    s.set(DCHUBBUB_GLOBAL_TIMER_CNTL::REG, 0, DCHUBBUB_GLOBAL_TIMER_CNTL::DCHUBBUB_GLOBAL_TIMER_REFDIV, 2);
+    s.set(OTG0_OTG_CONTROL::REG, 0, OTG0_OTG_CONTROL::OTG_MASTER_EN, 1);
+    s.set(DIG0_DIG_BE_EN_CNTL::REG, 0, DIG0_DIG_BE_EN_CNTL::DIG_ENABLE, 1);
+    s.set(DIG0_DIG_BE_CNTL::REG, 0, DIG0_DIG_BE_CNTL::DIG_FE_SOURCE_SELECT, 1);
+    s.set(DP0_DP_LINK_CNTL::REG, 0, DP0_DP_LINK_CNTL::DP_LINK_TRAINING_COMPLETE, 1);
+    s.set(DP0_DP_VID_STREAM_CNTL::REG, 0, DP0_DP_VID_STREAM_CNTL::DP_VID_STREAM_ENABLE, 1);
+    let rom = bios([s.at(DC_GPIO_DDC1_A::REG, 0), s.at(DC_GPIO_DDC1_A::REG, 1)], 0x5db5);
+    let fake = Fake(Rc::new(RefCell::new(s)));
+    let memory = Memory { start: 0x80_0000_0000, end: 0x83_ffff_ffff, offset: 0 };
+    let d = Dcn::new(fake.clone(), v, BASE, 6, rom, memory);
+    (fake, d)
+}
+
+const ALL: [&Version; 6] = [&regs::DCN_2_0_0, &regs::DCN_2_1_0, &regs::DCN_3_0_0, &regs::DCN_3_0_1, &regs::DCN_3_0_2, &regs::DCN_3_0_3];
+
+#[test]
+fn finds_monitors_and_leaves_the_firmware_alone() {
+    for v in ALL {
+        let (fake, d) = card(v, 540_000);
+        let d = d.unwrap();
+        assert_eq!(d.outputs(), [Some((1920, 1080)); 2], "{}: {:?}", v.name, d.notes);
+        assert_eq!((d.outs[0].kind, d.outs[1].kind), (Kind::Dp, Kind::Hdmi));
+        assert_eq!(d.outs[1].phy, 1);
+        assert_eq!(d.max_pixel_khz(), 4 * 3_650_000 / 24);
+        assert!(d.is_firmware(&[(0, 0, 0, 1920, 1080)]));
+        assert!(!d.is_firmware(&[(1, 0, 0, 1920, 1080)]));
+        assert!(d.modes().contains(&(1280, 720)));
+        // Nothing was switched.
+        assert!(fake.0.borrow().calls.is_empty() && fake.0.borrow().clocks.is_empty());
+    }
+}
+
+#[test]
+fn lights_two_monitors() {
+    for v in ALL {
+        let (fake, d) = card(v, 540_000);
+        let mut d = d.unwrap();
+        let fb = Surface { address: 0x80_0400_0000, pitch: 3840, height: 1080 };
+        d.show(&[(0, 0, 0, 1920, 1080), (1, 1920, 0, 1920, 1080)], &fb).unwrap_or_else(|e| panic!("{}: {e} {:?}", v.name, d.notes));
+        assert_eq!(d.lit.len(), 2, "{}: {:?}", v.name, d.notes);
+        assert!(!d.is_firmware(&[(0, 0, 0, 1920, 1080)]));
+        {
+            use regs::*;
+            let s = fake.0.borrow();
+            for n in 0..2 {
+                assert_eq!(s.f(OTG0_OTG_CONTROL::REG, n, OTG0_OTG_CONTROL::OTG_MASTER_EN), 1);
+                assert_eq!(s.f(OTG0_OTG_H_TOTAL::REG, n, OTG0_OTG_H_TOTAL::OTG_H_TOTAL), 2199);
+                assert_eq!(s.f(OTG0_OTG_MASTER_UPDATE_LOCK::REG, n, OTG0_OTG_MASTER_UPDATE_LOCK::OTG_MASTER_UPDATE_LOCK), 0);
+                assert_eq!(s.f(DPG0_DPG_CONTROL::REG, n, DPG0_DPG_CONTROL::DPG_EN), 0);
+                assert_eq!(s.f(HUBP0_DCHUBP_CNTL::REG, n, HUBP0_DCHUBP_CNTL::HUBP_BLANK_EN), 0);
+                assert_eq!(s.f(HUBP0_DCSURF_PRI_VIEWPORT_START::REG, n, HUBP0_DCSURF_PRI_VIEWPORT_START::PRI_VIEWPORT_X_START), n as u32 * 1920);
+                assert_eq!(s.f(HUBPREQ0_DCSURF_PRIMARY_SURFACE_ADDRESS::REG, n, HUBPREQ0_DCSURF_PRIMARY_SURFACE_ADDRESS::PRIMARY_SURFACE_ADDRESS), 0x0400_0000);
+                assert_eq!(s.f(HUBPREQ0_DCSURF_PRIMARY_SURFACE_ADDRESS_HIGH::REG, n, HUBPREQ0_DCSURF_PRIMARY_SURFACE_ADDRESS_HIGH::PRIMARY_SURFACE_ADDRESS_HIGH), 0x80);
+                assert_eq!(s.f(MPCC0_MPCC_TOP_SEL::REG, n, MPCC0_MPCC_TOP_SEL::MPCC_TOP_SEL), n as u32);
+                assert_eq!(s.f(MPC_OUT0_MUX::REG, n, MPC_OUT0_MUX::MPC_OUT_MUX), n as u32);
+                assert_eq!(s.f(DIG0_DIG_FE_CNTL::REG, n, DIG0_DIG_FE_CNTL::DIG_SOURCE_SELECT), n as u32);
+                assert_eq!(s.f(DIG0_DIG_BE_CNTL::REG, n, DIG0_DIG_BE_CNTL::DIG_FE_SOURCE_SELECT), 1 << n);
+                assert_eq!(s.f(DIG0_DIG_BE_CNTL::REG, n, DIG0_DIG_BE_CNTL::DIG_MODE), [0, 3][n]);
+                assert_eq!(s.f(DIG0_DIG_BE_EN_CNTL::REG, n, DIG0_DIG_BE_EN_CNTL::DIG_ENABLE), 1);
+            }
+            assert_eq!(s.f(DP0_DP_VID_STREAM_CNTL::REG, 0, DP0_DP_VID_STREAM_CNTL::DP_VID_STREAM_ENABLE), 1);
+            assert_eq!(s.mem[&s.at(DP_DTO0_PHASE::REG, 0)], 148_500_000);
+            assert_eq!(s.mem[&s.at(DP_DTO0_MODULO::REG, 0)], 730_000_000);
+            // Off first; then 4 lanes at 1.62 Gbit/s are enough.
+            assert_eq!(s.calls[0], (0, 0, 0, 0, 0));
+            assert!(s.calls.contains(&(0, 1, 0, 4, 16_200)), "{:?}", s.calls);
+            assert!(s.calls.contains(&(1, 1, 3, 4, 14_850)), "{:?}", s.calls);
+            // 100 Hz units; PLL 21, encoder 0x1e, HDMI; timing generator 1.
+            assert_eq!(s.clocks, [[1_485_000, 21 | 0x1e << 8 | 3 << 16, 1]]);
+            assert_eq!((s.dpcd[0x100], s.dpcd[0x101], s.dpcd[0x102], s.dpcd[0x600]), (6, 0x84, 0, 1));
+        }
+        // The same monitors on another framebuffer: nothing is switched.
+        let before = fake.0.borrow().calls.len();
+        d.show(&[(0, 0, 0, 1920, 1080), (1, 0, 0, 1920, 1080)], &Surface { address: 0x80_0800_0000, pitch: 1920, height: 1080 }).unwrap();
+        assert_eq!(fake.0.borrow().calls.len(), before);
+        assert!(!d.poll());
+        // One goes away.
+        fake.0.borrow_mut().hpd[1] = false;
+        assert!(d.poll() && !d.poll());
+        assert_eq!(d.outputs(), [Some((1920, 1080)), None]);
+        assert_eq!(d.lit.len(), 1);
+        assert!(!fake.0.borrow().on.contains(&1));
+    }
+}
+
+#[test]
+fn a_picture_smaller_than_the_monitor() {
+    let (fake, d) = card(&regs::DCN_3_0_0, 540_000);
+    let mut d = d.unwrap();
+    d.show(&[(1, 0, 0, 1280, 720)], &Surface { address: 0x80_0400_0000, pitch: 1280, height: 720 }).unwrap();
+    let s = fake.0.borrow();
+    use regs::DSCL0_RECOUT_START as R;
+    assert_eq!((s.f(R::REG, 0, R::RECOUT_START_X), s.f(R::REG, 0, R::RECOUT_START_Y)), (320, 180));
+    // The firmware's output is dark, the other is lit.
+    assert_eq!(s.on, HashSet::from([1]));
+}
+
+#[test]
+fn a_link_that_does_not_train() {
+    let (fake, d) = card(&regs::DCN_3_0_0, 0);
+    let mut d = d.unwrap();
+    let e = d.show(&[(0, 0, 0, 1920, 1080)], &Surface { address: 0x80_0400_0000, pitch: 1920, height: 1080 }).unwrap_err();
+    assert!(e.contains("does not lock"), "{e}");
+    assert!(d.lit.is_empty() && fake.0.borrow().on.is_empty());
+}
+
+#[test]
+fn refuses_other_video_bioses() {
+    let memory = Memory { start: 0, end: 0, offset: 0 };
+    let (fake, _) = card(&regs::DCN_3_0_0, 0);
+    assert!(Dcn::new(fake.clone(), &regs::DCN_3_0_0, BASE, 6, vec![0; 4096], memory).is_err());
+    let mut rom = bios([0; 2], 0);
+    rom[0x403] = 7;
+    let e = Dcn::new(fake, &regs::DCN_3_0_0, BASE, 6, rom, memory).err().unwrap();
+    assert!(e.contains("unknown versions"), "{e}");
+}
+
+#[test]
+fn figures() {
+    assert_eq!([divider(24), divider(0x40), divider(0x42), divider(0x60), divider(0x61), divider(0x7e)], [24, 64, 68, 128, 132, 248]);
+    let c = counts(&HD, 600_000);
+    assert_eq!((c.h_blank, c.v_blank, c.startup), ((2112, 192), (1121, 41), 44));
+    assert_eq!((c.update_offset, c.fp2), (550, 2));
+    let d = delivery(&HD, &c, 1920, 1920, 50_000, 600_000);
+    assert_eq!((d.ref_to_pix, d.per_line), ((50_000u64 * (1 << 19) / 148_500) as u32, 646));
+    assert_eq!((d.next_start, d.prefetch, d.row), (4484, 80, 128));
+    // 5K at the top of the pixel clock still fits every field.
+    let big = Timing { clock_khz: 938_000, h: [5120, 5168, 5200, 5280], v: [2880, 2883, 2888, 2962], hsync_positive: true, vsync_positive: false };
+    let c = counts(&big, 1_200_000);
+    assert!(c.update_width < 1024 && c.startup < 1024 && c.update_offset + c.update_width < 5280 && c.ready_offset < 1 << 16);
+    assert_eq!(delivery(&big, &c, 5120, 5120, 50_000, 1_200_000).row, 64);
+
+    let rates = [(162_000, None), (270_000, None), (540_000, None)];
+    assert_eq!(links(148_500, 4, &rates)[0], (162_000, None, 4));
+    assert_eq!(links(533_250, 4, &rates), [(540_000, None, 4)]);
+    assert_eq!(links(148_500, 1, &rates), [(540_000, None, 1)]);
+    let f = avi_frame(&HD);
+    let sum = f.iter().flat_map(|w| w.to_le_bytes()).fold(0u8, |a, x| a.wrapping_add(x));
+    assert_eq!((f[0], sum), (0x000d_0282, 0));
+}
