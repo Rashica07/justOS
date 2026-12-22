@@ -1,10 +1,12 @@
 /* Small classes programs count on: Windows's virtual desktops (there is one,
- * and every window is on it) and the colours of Windows.UI.
+ * and every window is on it) the colours of Windows.UI, tables,
+ * errors, and the functions the Windows App SDK imports.
  *
  * x86_64-w64-mingw32-gcc -O2 -o winuismall.exe winuismall.c -lole32 -luser32 */
 #define COBJMACROS
 #include <windows.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 static int checks, bad;
@@ -94,6 +96,122 @@ static void active_context(void)
     ok(query && query(1, &info, 1, &size) != 0, "no room for it");
 }
 
+/* A generic table: sorted, as WinUI keeps its windows and its animations. */
+struct links { struct links *parent, *left, *right; };
+struct table
+{
+    struct links *root; LIST_ENTRY order; LIST_ENTRY *at; ULONG which, count;
+    void *compare, *allocate, *release, *context;
+};
+static int freed;
+static int WINAPI compare_int(struct table *t, const int *a, const int *b) { return *a < *b ? 0 : *a > *b ? 1 : 2; }
+static void *WINAPI table_alloc(struct table *t, LONG size) { return calloc(1, size); }
+static void WINAPI table_free(struct table *t, void *p) { freed++; free(p); }
+
+static void tables(void)
+{
+    HMODULE nt = GetModuleHandleA("ntdll.dll");
+    void (WINAPI *init)(struct table *, void *, void *, void *, void *) = (void *)GetProcAddress(nt, "RtlInitializeGenericTable");
+    int *(WINAPI *insert)(struct table *, int *, ULONG, BOOLEAN *) = (void *)GetProcAddress(nt, "RtlInsertElementGenericTable");
+    int *(WINAPI *lookup)(struct table *, int *) = (void *)GetProcAddress(nt, "RtlLookupElementGenericTable");
+    int *(WINAPI *next)(struct table *, void **) = (void *)GetProcAddress(nt, "RtlEnumerateGenericTableWithoutSplaying");
+    BOOLEAN (WINAPI *erase)(struct table *, int *) = (void *)GetProcAddress(nt, "RtlDeleteElementGenericTable");
+    ULONG (WINAPI *number)(struct table *) = (void *)GetProcAddress(nt, "RtlNumberGenericTableElements");
+    struct table t;
+    BOOLEAN added;
+    void *at = NULL;
+    int i, v, *p, sorted = 1, seen = 0, last = -1, fine = 1;
+
+    init(&t, compare_int, table_alloc, table_free, NULL);
+    for (i = 0; i < 97; i++)
+    {
+        v = i * 31 % 97;
+        p = insert(&t, &v, sizeof(v), &added);
+        if (!p || *p != v || !added) fine = 0;
+    }
+    ok(fine && number(&t) == 97, "a table's elements");
+    v = 40;
+    p = insert(&t, &v, sizeof(v), &added);
+    ok(p && *p == 40 && !added && number(&t) == 97, "an element that is there");
+    while ((p = next(&t, &at))) { if (*p <= last) sorted = 0; last = *p; seen++; }
+    ok(sorted && seen == 97, "a table in order");
+    ok((p = lookup(&t, &v)) && *p == 40, "an element found");
+    ok(erase(&t, &v) && !erase(&t, &v) && !lookup(&t, &v) && freed == 1, "an element taken out");
+    for (v = 0; v < 97; v++) erase(&t, &v);
+    ok(!number(&t) && !t.root && freed == 97, "an empty table");
+}
+
+/* An error with a message, for whoever asks up the stack. */
+static void errors(void)
+{
+    static const GUID iid_restricted = {0x82ba7092,0x4c88,0x427d,{0xa7,0xbc,0x16,0xdd,0x93,0xfe,0xb6,0x7e}};
+    HMODULE rt = GetModuleHandleA("combase.dll");
+    BOOL (WINAPI *originate)(HRESULT, hstring) = (void *)GetProcAddress(rt, "RoOriginateError");
+    HRESULT (WINAPI *get)(IUnknown **) = (void *)GetProcAddress(rt, "GetRestrictedErrorInfo");
+    HRESULT (WINAPI *set)(IUnknown *) = (void *)GetProcAddress(rt, "SetRestrictedErrorInfo");
+    HRESULT (WINAPI *matching)(HRESULT, IUnknown **) = (void *)GetProcAddress(rt, "RoGetMatchingRestrictedErrorInfo");
+    void (WINAPI *clear)(void) = (void *)GetProcAddress(rt, "RoClearError");
+    BSTR desc = NULL, text = NULL, sid = NULL;
+    IUnknown *info = NULL, *same = NULL;
+    HRESULT error = 0;
+    hstring s;
+
+    clear();
+    ok(get(&info) == S_FALSE && !info, "no error");
+    create_string(L"broken", 6, &s);
+    ok(!originate(S_OK, s) && originate(E_ACCESSDENIED, s), "an error told");
+    ok(get(&info) == S_OK && info, "the error");
+    if (!info) return;
+    ok(((HRESULT (WINAPI *)(IUnknown *, BSTR *, HRESULT *, BSTR *, BSTR *))VTBL(info)[3])(info, &desc, &error, &text, &sid) == S_OK
+       && error == E_ACCESSDENIED && text && !lstrcmpW(text, L"broken"), "its message");
+    ok(get(&same) == S_FALSE && !same, "told once");
+    ok(set(info) == S_OK && matching(E_ACCESSDENIED, &same) == S_OK && same == info, "put back");
+    if (same) IUnknown_Release(same);
+    set(info);
+    same = NULL;
+    ok(matching(E_FAIL, &same) == S_OK && same && same != info, "another one's error");
+    if (same) IUnknown_Release(same);
+    ok(IUnknown_QueryInterface(info, &iid_restricted, (void **)&same) == S_OK && same == info, "its interface");
+    IUnknown_Release(same);
+    ok(!IUnknown_Release(info), "the error is gone");
+}
+
+/* What the Windows App SDK's libraries import by name or by number. */
+static void imports(void)
+{
+    static const struct { const char *dll, *name; int number; } all[] =
+    {
+        {"ntdll", "RtlActivateActivationContextUnsafeFast"}, {"ntdll", "RtlDeactivateActivationContextUnsafeFast"},
+        {"ntdll", "NtQueryWnfStateData"}, {"ntdll", "RtlSubscribeWnfStateChangeNotification"}, {"ntdll", "RtlUnsubscribeWnfStateChangeNotification"},
+        {"user32", "GetPointerDeviceRects"}, {"user32", "GetPointerFrameInfoHistory"}, {"user32", "IsImmersiveProcess"},
+        {"user32", NULL, 2503}, {"user32", NULL, 2505}, {"user32", NULL, 2557}, {"user32", NULL, 2574},
+        {"ninput", "ProcessPointerFramesInteractionContext"}, {"ninput", "StopInteractionContext"}, {"ninput", NULL, 2500}, {"ninput", NULL, 2505},
+        {"d2d1", "D2D1CreateDeviceContext"}, {"bcp47langs", "GetFontFallbackLanguageList"}, {"dcomp", NULL, 1038}, {"dcomp", NULL, 1040},
+        {"dwmapi", "DwmShowContact"}, {"profapi", NULL, 114}, {"elscore", "MappingGetServices"}, {"kernelbase", "TerminateProcessOnMemoryExhaustion"},
+        {"wintypes", "RoGetMetaDataFile"}, {"d3dcompiler_47", "D3DCreateFunctionLinkingGraph"},
+        {"api-ms-win-appmodel-unlock-l1-1-0", "IsDeveloperModeEnabled"},
+    };
+    LONG (WINAPI *model_id)(const WCHAR *, const WCHAR *, UINT32 *, WCHAR *) = (void *)GetProcAddress(GetModuleHandleA("kernel32.dll"), "FormatApplicationUserModelId");
+    BOOL (WINAPI *well_formed)(const WCHAR *) = (void *)GetProcAddress(LoadLibraryA("bcp47mrm.dll"), "IsWellFormedTag");
+    static const WCHAR *const good[] = {L"en", L"it-IT", L"zh-Hant-TW", L"es-419", L"de-CH-1901", L"zh-cmn-Hans-CN", L"en-a-bbb-x-a", L"x-private", L"qps-ploc"};
+    static const WCHAR *const wrong[] = {L"", L"e", L"en-", L"en--US", L"en_US", L"it-IT-x", L"en-a-b", L"123", L"abcdefghi"};
+    UINT32 len = 20, i;
+    WCHAR id[20];
+    char what[128];
+
+    for (i = 0; i < ARRAYSIZE(all); i++)
+    {
+        HMODULE dll = LoadLibraryA(all[i].dll);
+        const char *name = all[i].name ? all[i].name : (const char *)(ULONG_PTR)all[i].number;
+        sprintf(what, "%s %s %d", all[i].dll, all[i].name ? all[i].name : "number", all[i].number);
+        ok(dll && GetProcAddress(dll, name), what);
+    }
+    ok(model_id && !model_id(L"Fam_abc", L"App", &len, id) && len == 12 && !lstrcmpW(id, L"Fam_abc!App"), "a program's id");
+    for (i = 0; well_formed && i < ARRAYSIZE(good); i++) { sprintf(what, "tag %ls", good[i]); ok(well_formed(good[i]), what); }
+    for (i = 0; well_formed && i < ARRAYSIZE(wrong); i++) { sprintf(what, "no tag %ls", wrong[i]); ok(!well_formed(wrong[i]), what); }
+    ok(well_formed != NULL, "IsWellFormedTag");
+}
+
 int main(void)
 {
     HMODULE rt = LoadLibraryA("combase.dll");
@@ -149,6 +267,9 @@ int main(void)
     }
     ui_settings();
     active_context();
+    tables();
+    errors();
+    imports();
     printf("ws: %d checks, %d bad\n", checks, bad);
     return bad != 0;
 }

@@ -147,6 +147,11 @@
 #  - winui3-small-classes.patch: two classes PowerToys ended without: the
 #    virtual desktops (IVirtualDesktopManager: there is one, with every window
 #    on it) in shell32.dll, Windows.UI.ColorHelper and Colors in windows.ui.dll;
+#  - winui3-windows-app-sdk.patch (with bcp47mrm, elscore, ninput, dcomp,
+#    profapi, wintypes, dwmapi and apisetschema, also built here): what else
+#    those libraries import and Wine 10.0 has only as a stub that ends the
+#    program, or not at all. ntdll's generic tables and fast activation of
+#    contexts are of Wine 11; combase keeps errors with their message;
 #  - winui3-wait-ports.patch: ntdll.dll has ALPC ports, which carry messages within
 #    a process: every WinUI 3 program makes one, connects to it, and ends
 #    without. The attributes of messages are of Wine 11. The wineserver has
@@ -282,7 +287,7 @@ NEWER=11.23
 NEWER_SUM=b3eeee8837383b3eefb65e5b95851a2568d1dc54702cb100207dd0082b1a227f
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32 uianimation windows.web uxtheme shcore powrprof windows.ui windowscodecs d3dcompiler_47"
+DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32 uianimation windows.web uxtheme shcore powrprof windows.ui windowscodecs d3dcompiler_47 ninput dcomp profapi bcp47mrm elscore wintypes dwmapi apisetschema"
 DLLS32="ntdll shell32 dwrite riched20 d2d1 comctl32 uianimation"
 PROGRAMS="cmd taskkill winemenubuilder services bcdboot"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows
