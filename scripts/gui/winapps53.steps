@@ -25,7 +25,7 @@ wait 15
 serial cd sys:/usr/bin
 serial ./sh -c "ls -d /home/.wine/drive_c/Program*Files/PowerToys/PowerToys.*exe /home/.wine/drive_c/Program*Files/PowerToys/*FindMyMouse*"
 wait 3
-serial export WINEDEBUG=err+all,fixme+all,warn+module,trace+alpc
+serial export WINEDEBUG=err+all,fixme+all,warn+module,trace+alpc,warn+alpc,warn+dcomp
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'C:\Program Files\PowerToys\PowerToys.exe' --open-settings 2>/home/ptrun.log; echo ptrun-ended=$?" &
 wait 90
 shot powertoys

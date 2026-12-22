@@ -152,6 +152,14 @@
 #    those libraries import and Wine 10.0 has only as a stub that ends the
 #    program, or not at all. ntdll's generic tables and fast activation of
 #    contexts are of Wine 11; combase keeps errors with their message;
+#  - winui3-windows-ui-composition.patch: DirectComposition (dcomp.dll), which
+#    Wine has only as a stub: windows drawn as trees of visuals, by Direct2D,
+#    with swap chains for composition (dxgi), surfaces and clips; and on it
+#    the classes of Windows.UI.Composition that show a swap chain or a colour
+#    in a window, which Paint.NET's canvas is. Animations are at their end at
+#    once, and the methods are in the order of Microsoft's headers;
+#  - winui3-windows-waits.patch: a wait completion packet lets its object go
+#    when the wait is over, and a refused ALPC message is logged;
 #  - winui3-wait-ports.patch: ntdll.dll has ALPC ports, which carry messages within
 #    a process: every WinUI 3 program makes one, connects to it, and ends
 #    without. The attributes of messages are of Wine 11. The wineserver has
