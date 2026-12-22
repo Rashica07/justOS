@@ -31,7 +31,10 @@ wait 90
 shot powertoys
 serial ./sh -c "echo missing; grep -a -E 'import_dll|not found|Failed to find library|unimplemented|could not load|entry point' /home/ptrun.log | sed 's/^[0-9a-f]*://; s/fixme/fxm/' | cut -c1-260 | sort | uniq -c | sort -rn | head -n 120"
 wait 10
-serial ./sh -c "echo rest; grep -a -v -E 'winediag|init_peb|warn:module' /home/ptrun.log | sed 's/fixme/fxm/' | cut -c1-240 | tail -n 150"
+# A library that is there and does not load: what came just before.
+serial ./sh -c "echo unloaded; grep -a -E 'initialization failed|init_failed|Attempt to load library|failed to load|err:' /home/ptrun.log | sed 's/^[0-9a-f]*://; s/fixme/fxm/' | cut -c1-240 | sort | uniq -c | sort -rn | head -n 60"
+wait 5
+serial ./sh -c "echo rest; grep -a -v -E 'winediag|init_peb|warn:module|GetCurrentProcessorNumberEx|ThreadIsIoPending|PROCESSOR_PERFORMANCE' /home/ptrun.log | sed 's/fixme/fxm/' | cut -c1-240 | tail -n 150"
 wait 10
 serial ./sh -c "echo logs; find /usr/lib/wine /home /root -path '*PowerToys*' -name 'runner-log*' -exec tail -n 40 {} \; 2>/dev/null | cut -c1-240"
 wait 5

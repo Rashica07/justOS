@@ -7,6 +7,7 @@
 # download uianimation.exe cc:scripts/gui/src/uianimation.cpp
 # download winjson.exe cc:scripts/gui/src/winjson.c
 # download waitpacket.exe cc:scripts/gui/src/waitpacket.c
+# download winuismall.exe cc:scripts/gui/src/winuismall.c
 serial export WAYLAND_DISPLAY=
 serial export XDG_RUNTIME_DIR=
 serial export WINEDEBUG=-all
@@ -23,8 +24,10 @@ serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\uianimation.exe' 2>/home/u
 until 100 uia-finished
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\winjson.exe' 2>/home/json.log; grep -a -E 'web|combase|err:' /home/json.log | sed 's/fixme/fxm/' | cut -c1-240 | sort | uniq -c | head -n 40; echo json-finished"
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\waitpacket.exe' 2>/home/wp.log; tail -n 20 /home/wp.log | cut -c1-240; echo packets-finished"
+serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\winuismall.exe' 2>/home/ws.log; tail -n 20 /home/ws.log | cut -c1-240; echo small-finished"
 until 100 json-finished
 until 100 packets-finished
+until 100 small-finished
 wait 25
 shot d2deffects
 serial shutdown
