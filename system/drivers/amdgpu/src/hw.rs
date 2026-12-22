@@ -333,6 +333,7 @@ pub fn parse_discovery(bin: &[u8]) -> Result<Vec<Ip>, &'static str> {
 /// The graphics generation of a GC (graphics and compute) block version.
 pub fn gc_family(major: u8, minor: u8) -> Option<&'static str> {
     Some(match (major, minor) {
+        (6, _) => "GCN 1 (Radeon HD 7700 to 7900, R7 240, R9 270 and 280)",
         (7, _) => "GCN 2 (Radeon R7 260, R9 290 and 390)",
         (8, _) => "GCN 3 and 4 (Radeon R9 285 to RX 500)",
         (9, _) => "Vega (GCN 5)",
@@ -383,10 +384,16 @@ pub fn vega(device: u16) -> Option<Vec<Ip>> {
     ])
 }
 
-/// The same for what came before (R7 260 to RX 500, and the APUs of then),
+/// The same for what came before (HD 7700 to RX 500, and the APUs of then),
 /// whose registers all count from 0.
 pub fn older(device: u16) -> Option<Vec<Ip>> {
     let (gc, display) = match device {
+        // Tahiti, Pitcairn and Cape Verde (HD 7700 to 7900, R9 270 and 280),
+        // then Oland (R7 240 and 250) with two pipes.
+        0x6780 | 0x6784 | 0x6788 | 0x678a | 0x6790..=0x6792 | 0x6798..=0x679b | 0x679e | 0x679f => ((6, 0, 0), (6, 0, 0)),
+        0x6800..=0x6802 | 0x6806 | 0x6808..=0x6811 | 0x6816..=0x6819 => ((6, 0, 1), (6, 0, 0)),
+        0x6820..=0x6831 | 0x6835 | 0x6837..=0x6839 | 0x683b | 0x683d | 0x683f => ((6, 0, 1), (6, 0, 0)),
+        0x6600..=0x6608 | 0x6610 | 0x6611 | 0x6613 | 0x6617 | 0x6620 | 0x6621 | 0x6623 | 0x6631 => ((6, 0, 2), (6, 4, 0)),
         // Bonaire (R7 260 and 360) and Hawaii (R9 290 and 390).
         0x6640 | 0x6641 | 0x6646 | 0x6647 | 0x6649 | 0x6650 | 0x6651 | 0x6658 | 0x665c | 0x665d | 0x665f => ((7, 2, 0), (8, 0, 0)),
         0x67a0..=0x67a2 | 0x67a8..=0x67aa | 0x67b0 | 0x67b1 | 0x67b8..=0x67ba | 0x67be => ((7, 3, 0), (8, 0, 0)),
@@ -412,6 +419,7 @@ pub fn older(device: u16) -> Option<Vec<Ip>> {
     // The APUs have no flash of their own.
     match display {
         (8, 0, 1 | 3) | (11, 0, _) => {}
+        (6, ..) => ips.push(ip(hwid::SMUIO, (6, 0, 0))),
         (8, ..) => ips.push(ip(hwid::SMUIO, (7, 0, 0))),
         _ => ips.push(ip(hwid::SMUIO, (7, 1, 3))),
     }
@@ -439,6 +447,8 @@ pub const RAVEN_STRAP: u32 = 0xd2f;
 /// [`display_firmware`].
 pub fn display_engine(version: (u8, u8, u8)) -> Option<(&'static dcn_regs::Version, usize)> {
     Some(match version {
+        (6, 0, 0) => (&dcn_regs::DCE_6_0, 6),
+        (6, 4, 0) => (&dcn_regs::DCE_6_0, 2),
         (8, 0, 0) => (&dcn_regs::DCE_8_0, 6),
         (8, 0, 1) => (&dcn_regs::DCE_8_0, 4),
         (8, 0, 3) => (&dcn_regs::DCE_8_0, 2),
@@ -530,6 +540,7 @@ pub fn memory_place(version: (u8, u8, u8)) -> Option<(usize, u32, u32, u32)> {
 /// The index and data registers of the video BIOS's flash (SMUIO segment 0).
 pub fn rom_place(version: (u8, u8, u8)) -> Option<(u32, u32)> {
     match version {
+        (6, 0, 0) => Some((0x2a, 0x2b)),
         (7, 0, 0) => Some((0x80, 0x81)),
         (7, 1, 3) => Some((0x1ac, 0x1ad)),
         (9, 0, 0 | 1) => Some((0x28, 0x29)),
@@ -903,7 +914,7 @@ mod tests {
             assert_eq!(display_engine(find_ip(&l, hwid::DMU).unwrap().version).map(|e| (e.0.name, e.1)), Some(("DCE 11.2", pipes)));
             assert!(rom_place(find_ip(&l, hwid::SMUIO).unwrap().version).is_some());
         }
-        for (device, name, pipes) in [(0x6658, "DCE 8.0", 6), (0x67b1, "DCE 8.0", 6), (0x130f, "DCE 8.0", 4), (0x9830, "DCE 8.0", 2), (0x9851, "DCE 8.0", 2), (0x6939, "DCE 10.0", 6), (0x7300, "DCE 10.0", 6), (0x9874, "DCE 11.0", 3), (0x98e4, "DCE 11.0", 2)] {
+        for (device, name, pipes) in [(0x6798, "DCE 6.0", 6), (0x6818, "DCE 6.0", 6), (0x683d, "DCE 6.0", 6), (0x6613, "DCE 6.0", 2), (0x6658, "DCE 8.0", 6), (0x67b1, "DCE 8.0", 6), (0x130f, "DCE 8.0", 4), (0x9830, "DCE 8.0", 2), (0x9851, "DCE 8.0", 2), (0x6939, "DCE 10.0", 6), (0x7300, "DCE 10.0", 6), (0x9874, "DCE 11.0", 3), (0x98e4, "DCE 11.0", 2)] {
             let l = older(device).unwrap();
             assert_eq!(display_engine(find_ip(&l, hwid::DMU).unwrap().version).map(|e| (e.0.name, e.1)), Some((name, pipes)));
         }
@@ -1008,7 +1019,7 @@ mod tests {
         assert_eq!(find_ip(&ips, hwid::MP0).unwrap().bases, vec![0x16000]);
         assert_eq!(gc_family(10, 3), Some("RDNA2"));
         assert_eq!(gc_family(11, 0), Some("RDNA3 (Radeon RX 7000)"));
-        assert_eq!(gc_family(6, 0), None);
+        assert_eq!(gc_family(5, 0), None);
         let mut bad = b.clone();
         bad[0x120] ^= 1;
         assert_eq!(parse_discovery(&bad), Err("discovery checksum mismatch"));

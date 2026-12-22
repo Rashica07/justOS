@@ -184,6 +184,7 @@ impl<C: Card> Dcn<C> {
         }
         match (self.atom.command(TRANSMITTER), self.atom.command(SET_PIXEL_CLOCK)) {
             (Some((_, 5)), Some((_, 6))) if self.shared_plls() => {}
+            (Some((_, 4 | 5)), Some((_, 5 | 6))) if self.oldest() => {}
             (Some((_, 6)), Some((_, 7))) if !self.shared_plls() => {}
             // The microcontroller runs them, and takes one form.
             _ if self.recent() => {}
@@ -750,10 +751,26 @@ impl<C: Card> Dcn<C> {
             // The older form. A lane's levels have a place of their own.
             let levels = action == LEVELS;
             let dp = levels || mode as u32 == MODE_DP;
-            let config = (self.phy_clock(o, dp) as u32) << 2 | hpd << 4;
+            let clock = self.phy_clock(o, dp) as u32;
+            let phy = out.phy as u32;
+            if matches!(self.atom.command(TRANSMITTER), Some((_, 4))) {
+                // The oldest: two links a PHY, each fed by its own source.
+                p[0] = match action {
+                    LEVELS => (mode as u32) << 8,
+                    INIT => out.object as u32,
+                    _ => symbol_khz / 10,
+                };
+                let config = 1 << 1 | (phy & 1) << 2 | (phy & 1) << 3 | clock << 4 | (phy >> 1) << 6;
+                p[0] |= config << 16 | (action as u32) << 24;
+                p[1] = lanes;
+                return self.atom.run(&mut self.c, TRANSMITTER, &mut p).map_err(|e| format!("the video BIOS's transmitter table: {e:?}"));
+            }
+            let config = clock << 2 | hpd << 4;
+            // Up to DCE 8 the table connects the source, later the driver.
+            let source = if matches!(self.v.name, "DCE 6.0" | "DCE 8.0") { 1 << phy } else { 0 };
             p[0] = symbol_khz / 10 | (out.phy as u32) << 16 | (action as u32) << 24;
             p[1] = lanes | (out.object as u32) << 8 | if levels { MODE_DP } else { mode as u32 } << 16 | config << 24;
-            p[2] = if levels { (mode as u32) << 8 } else { 0 };
+            p[2] = source | if levels { (mode as u32) << 8 } else { 0 };
             return self.atom.run(&mut self.c, TRANSMITTER, &mut p).map_err(|e| format!("the video BIOS's transmitter table: {e:?}"));
         }
         p[0] = out.phy as u32 | (action as u32) << 8 | (mode as u32) << 16 | lanes << 24;

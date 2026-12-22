@@ -51,6 +51,11 @@ impl<C: Card> Dcn<C> {
         self.old() && self.v.name != "DCE 12.0"
     }
 
+    /// Whether this is DCE 6, which has no blender.
+    pub(crate) fn oldest(&self) -> bool {
+        self.v.name == "DCE 6.0"
+    }
+
     /// Tells the video BIOS what to do with pipe `p`'s power: 0 on, 7 get
     /// ready.
     pub(crate) fn dce_gate(&mut self, p: usize, what: u32) {
@@ -114,6 +119,12 @@ impl<C: Card> Dcn<C> {
                 STUTTER_ENTER_SELF_REFRESH_WATERMARK_MASK: set,
                 NB_PSTATE_CHANGE_WATERMARK_MASK: set,
             );
+            if self.oldest() {
+                // Each register has its own choice of the set.
+                set!(self, DMIF_PG0_DPG_PIPE_ARBITRATION_CONTROL3[p], URGENCY_WATERMARK_MASK: set);
+                set!(self, DMIF_PG0_DPG_PIPE_STUTTER_CONTROL[p], STUTTER_EXIT_SELF_REFRESH_WATERMARK_MASK: set);
+                set!(self, DMIF_PG0_DPG_PIPE_NB_PSTATE_CHANGE_CONTROL[p], NB_PSTATE_CHANGE_WATERMARK_MASK: set);
+            }
             put!(self, DMIF_PG0_DPG_PIPE_URGENCY_CONTROL[p], URGENCY_LOW_WATERMARK: 0xffff, URGENCY_HIGH_WATERMARK: 0xffff);
             put!(self, DMIF_PG0_DPG_PIPE_URGENT_LEVEL_CONTROL[p], URGENT_LEVEL_LOW_WATERMARK: 0xffff, URGENT_LEVEL_HIGH_WATERMARK: 0xffff);
             // No self refresh and no change of the memory's clock.
@@ -171,6 +182,15 @@ impl<C: Card> Dcn<C> {
         let (left, top) = ((t.h[0] - w) / 2, (t.v[0] - h) / 2);
         let entries = if self.shared_plls() { SMALL_LINE_BUFFER } else { LINE_BUFFER };
         set!(self, LB0_LB_MEMORY_CTRL[p], LB_MEMORY_CONFIG: 0, LB_MEMORY_SIZE: entries);
+        if self.oldest() {
+            put!(self, LB0_DC_LB_MEMORY_SPLIT[p], DC_LB_MEMORY_CONFIG: 0);
+            put!(self, LB0_DC_LB_MEM_SIZE[p], DC_LB_MEM_SIZE: entries);
+            // Held until the viewport is in.
+            wr!(self, SCL0_SCL_UPDATE[p], 1 << 16);
+            wr!(self, SCL0_SCL_SCALER_ENABLE[p], 0);
+            wr!(self, SCL0_SCL_TAP_CONTROL[p], 0);
+            wr!(self, SCL0_SCL_AUTOMATIC_MODE_CONTROL[p], 0);
+        }
         wr!(self, SCL0_SCL_F_SHARP_CONTROL[p], 0);
         put!(self, SCL0_EXT_OVERSCAN_LEFT_RIGHT[p], EXT_OVERSCAN_LEFT: left, EXT_OVERSCAN_RIGHT: t.h[0] - w - left);
         put!(self, SCL0_EXT_OVERSCAN_TOP_BOTTOM[p], EXT_OVERSCAN_TOP: top, EXT_OVERSCAN_BOTTOM: t.v[0] - h - top);
@@ -178,6 +198,9 @@ impl<C: Card> Dcn<C> {
         set!(self, SCL0_SCL_MODE[p], SCL_MODE: 0, SCL_PSCL_EN: 0);
         put!(self, SCL0_VIEWPORT_START[p], VIEWPORT_X_START: x, VIEWPORT_Y_START: y);
         put!(self, SCL0_VIEWPORT_SIZE[p], VIEWPORT_WIDTH: w, VIEWPORT_HEIGHT: h);
+        if self.oldest() {
+            wr!(self, SCL0_SCL_UPDATE[p], 0);
+        }
 
         // Ten bits a colour until the output cuts them to eight.
         set!(self, LB0_LB_DATA_FORMAT[p], ALPHA_EN: 0, PIXEL_DEPTH: 0, PIXEL_EXPAN_MODE: 1);
@@ -228,6 +251,9 @@ impl<C: Card> Dcn<C> {
             CRTC_ADVANCED_START_LINE_POSITION: if ahead { 4 } else { 3 },
             CRTC_PREFETCH_EN: ahead,
         );
+        if self.oldest() {
+            set!(self, CRTC0_CRTC_CONTROL[p], CRTC_PREFETCH_EN: ahead);
+        }
         self.dce_urgent(p);
         self.dce_buffers(p, 2);
         // In picoseconds.

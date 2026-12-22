@@ -45,7 +45,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Stat
 
 justdrv::driver! {
     name: "amdgpu",
-    version: "0.8.0",
+    version: "0.9.0",
     probe: probe,
 }
 
@@ -285,13 +285,15 @@ unsafe extern "C" fn other_worker(ctx: *mut c_void) {
 /// Other AMD graphics (older GCN, Vega, RDNA1, RDNA3, RDNA4, Ryzen
 /// integrated): the generation from the discovery table, and the screen.
 fn probe_other(dev: &DeviceInfo) -> Status {
-    let regs = dev.resources[5];
+    let older = amd_gpu::older(dev.device);
+    // The first GCN cards have their registers in BAR 2.
+    let first = older.as_ref().and_then(|l| amd_gpu::find_ip(l, hwid::GC)).is_some_and(|i| i.version.0 == 6);
+    let regs = dev.resources[if first { 2 } else { 5 }];
     let mut family = None;
     let mut found = None;
     if regs.kind == RES_MEMORY && regs.size >= (256 << 10) {
         if let Some(mmio) = Mmio::map(regs.base, regs.size as usize) {
             let r = Regs { mmio, size: regs.size as usize, ips: Vec::new(), flush: None };
-            let older = amd_gpu::older(dev.device);
             let mem_mb = r.rd(if older.is_some() { amd_gpu::OLDER_MEMSIZE } else { reg::RCC_CONFIG_MEMSIZE });
             if mem_mb != 0 && mem_mb != u32::MAX && (mem_mb as u64) << 20 > amd_gpu::DISCOVERY_OFFSET {
                 let mut ips = older.or_else(|| amd_gpu::raven(dev.device, r.rd(amd_gpu::RAVEN_STRAP))).or_else(|| amd_gpu::vega(dev.device));
@@ -323,7 +325,7 @@ fn probe_other(dev: &DeviceInfo) -> Status {
             if shown { "kept" } else { "not on this card" }
         ),
         None => justdrv::info!(
-            "amdgpu stage 1: {:04x}:{:04x}, no discovery table (older than the R7 260): screen {}",
+            "amdgpu stage 1: {:04x}:{:04x}, no discovery table (older than the HD 7700): screen {}",
             dev.vendor,
             dev.device,
             if shown { "kept" } else { "not on this card" }

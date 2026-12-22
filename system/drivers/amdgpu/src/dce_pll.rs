@@ -1,4 +1,4 @@
-//! The pixel clocks before Polaris (DCE 8, 10 and 11.0): the PHYs have no PLLs
+//! The pixel clocks before Polaris (DCE 6, 8, 10 and 11.0): the PHYs have no PLLs
 //! of their own there. Three (two on the smaller APUs) are shared among the outputs, and
 //! the driver works out their dividers, which the video BIOS programs. As in
 //! Linux's `dce_clock_source.c` (MIT licensed). Never run on a real card.
@@ -64,7 +64,7 @@ pub(crate) fn dividers(khz: u32, ref_khz: u32, input: (u32, u32), vco: (u32, u32
 
 impl<C: Card> Dcn<C> {
     pub(crate) fn shared_plls(&self) -> bool {
-        matches!(self.v.name, "DCE 8.0" | "DCE 10.0" | "DCE 11.0")
+        matches!(self.v.name, "DCE 6.0" | "DCE 8.0" | "DCE 10.0" | "DCE 11.0")
     }
 
     /// Whether DisplayPort's clock comes from outside, so it needs no PLL.
@@ -101,6 +101,9 @@ impl<C: Card> Dcn<C> {
         if !(dp && self.dp_external()) {
             let all: &[u8] = match (self.v.name, dp) {
                 ("DCE 11.0", _) => &[PLL0, PLL1],
+                // PLL0 is DisplayPort's, or else the display clock's.
+                ("DCE 6.0", true) => &[PLL0],
+                ("DCE 6.0", _) => &[PLL1, PLL2],
                 // Kabini and Mullins.
                 ("DCE 8.0", _) if self.pipes.iter().all(|&p| p < 2) => &[PLL1, PLL2],
                 (_, true) => &[PLL0, PLL1, PLL2],
@@ -140,6 +143,10 @@ impl<C: Card> Dcn<C> {
             a[2] = id as u32 | encoder << 8 | mode << 16;
             a[3] = d.fraction;
             self.plls.push(Pll { output: o, id, khz, dp });
+        }
+        if matches!(self.atom.command(SET_PIXEL_CLOCK), Some((_, 5))) {
+            // The same, but for where the clock and the pipe are.
+            a[0] = p as u32 | (t.clock_khz / 10) << 16;
         }
         self.atom.run(&mut self.c, SET_PIXEL_CLOCK, &mut a).map_err(|e| format!("the video BIOS's clock table: {e:?}"))
     }

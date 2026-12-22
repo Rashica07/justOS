@@ -345,7 +345,7 @@ impl<C: Card> Dcn<C> {
             disp_khz: 0,
             dp_ref_khz: match v.name {
                 "2.0.0" => 700_000,
-                "DCE 8.0" | "DCE 10.0" | "DCE 11.0" | "DCE 11.2" | "DCE 12.0" | "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" | "3.1.6" => 600_000,
+                "DCE 6.0" | "DCE 8.0" | "DCE 10.0" | "DCE 11.0" | "DCE 11.2" | "DCE 12.0" | "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" | "3.1.6" => 600_000,
                 "3.2.0" | "3.2.1" => 716_666,
                 _ => 730_000,
             },
@@ -377,7 +377,7 @@ impl<C: Card> Dcn<C> {
     fn clocks(&mut self) -> Result<(), String> {
         let mut vco = match self.v.name {
             "2.0.0" => 3_850_000,
-            "DCE 8.0" | "DCE 10.0" | "DCE 11.0" | "DCE 11.2" | "DCE 12.0" | "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" => 3_600_000,
+            "DCE 6.0" | "DCE 8.0" | "DCE 10.0" | "DCE 11.0" | "DCE 11.2" | "DCE 12.0" | "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" => 3_600_000,
             "3.1.6" => 2_500_000,
             "3.2.0" | "3.2.1" => 4_300_000,
             _ => 3_650_000,
@@ -418,6 +418,16 @@ impl<C: Card> Dcn<C> {
             divider(get!(self, DENTIST_DISPCLK_CNTL[0], DENTIST_DPPCLK_WDIVIDER))
         };
         self.disp_khz = 4 * vco / disp.max(dpp);
+        if self.oldest() {
+            // It has a PLL of its own, which the video BIOS starts at this.
+            self.disp_khz = match self.atom.table(4) {
+                Some((at, 2, 2)) => self.atom.u32(at + 40).filter(|v| (10_000..100_000).contains(v)).map_or(400_000, |v| v * 10),
+                _ => 400_000,
+            };
+            self.note(format!("DCE 6.0: reference {} kHz, DISPCLK {} kHz", self.ref_khz, self.disp_khz));
+            self.disp_khz = (self.disp_khz as u64 * 100 / 115) as u32;
+            return Ok(());
+        }
         if self.old() {
             // Linux leaves this much for what a pipe loses.
             self.disp_khz = (self.disp_khz as u64 * 100 / 115) as u32;

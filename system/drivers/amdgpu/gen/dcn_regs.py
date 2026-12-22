@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VERSIONS = ["1_0", "2_0_0", "2_1_0", "3_0_0", "3_0_1", "3_0_2", "3_0_3",
             "3_1_2", "3_1_4", "3_1_5", "3_1_6", "3_2_0", "3_2_1"]
 # The engines before DCN.
-OLD = ["DCE_12_0", "DCE_11_2", "DCE_11_0", "DCE_10_0", "DCE_8_0"]
+OLD = ["DCE_12_0", "DCE_11_2", "DCE_11_0", "DCE_10_0", "DCE_8_0", "DCE_6_0"]
 # What they call otherwise.
 ALIAS = {"OTG0_PIXEL_RATE_CNTL": "CRTC0_PIXEL_RATE_CNTL",
          "CRTC0_CRTC_MASTER_UPDATE_MODE": "CRTC0_MASTER_UPDATE_MODE",
@@ -49,7 +49,7 @@ def headers(d, v):
         if m:
             (seg if m[2] else off)[m[1]] = int(m[3], 0)
     for l in open(name + "_sh_mask.h"):
-        m = re.match(r"#define (\w+?)__(\w+?)(__SHIFT|_MASK)\s+(\w+)", l)
+        m = re.match(r"#define\s+(\w+?)__(\w+?)(__SHIFT|_MASK)\s+(\w+)", l)
         if m:
             f = fields.setdefault(m[1], {}).setdefault(m[2], [0, 0])
             f[m[3] == "_MASK"] = int(m[4].rstrip("L"), 16)
