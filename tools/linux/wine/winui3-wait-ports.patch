@@ -1,0 +1,527 @@
+--- a/dlls/ntdll/Makefile.in
++++ b/dlls/ntdll/Makefile.in
+@@ -11,6 +11,7 @@
+ x86_64_EXTRADLLFLAGS = -Wl,--image-base,0x170000000
+ 
+ SOURCES = \
++	alpc.c \
+ 	actctx.c \
+ 	atom.c \
+ 	crypt.c \
+--- a/dlls/ntdll/ntdll.spec
++++ b/dlls/ntdll/ntdll.spec
+@@ -163,6 +163,7 @@
+ # @ stub NtCloseObjectAuditAlarm
+ @ stdcall -syscall NtCommitTransaction(long long)
+ # @ stub NtCompactKeys
++@ stdcall AlpcGetHeaderSize(long)
+ @ stdcall AlpcGetMessageAttribute(ptr long)
+ @ stdcall AlpcInitializeMessageAttribute(long ptr long ptr)
+ @ stdcall NtAlpcAcceptConnectPort(ptr ptr long ptr ptr ptr ptr ptr long)
+--- a/dlls/ntdll/waitpacket.c
++++ b/dlls/ntdll/waitpacket.c
+@@ -1,5 +1,5 @@
+ /*
+- * Wait completion packets and the ALPC entry points
++ * Wait completion packets
+  *
+  * This library is free software; you can redistribute it and/or
+  * modify it under the terms of the GNU Lesser General Public
+@@ -325,89 +325,3 @@
+     free_assoc( assoc );
+     return status;
+ }
+-
+-/***********************************************************************
+- *           AlpcInitializeMessageAttribute   (NTDLL.@)
+- */
+-NTSTATUS WINAPI AlpcInitializeMessageAttribute( ULONG flags, ULONG *buffer, SIZE_T size, SIZE_T *required )
+-{
+-    FIXME( "%#lx %p %Iu %p: no ALPC\n", flags, buffer, size, required );
+-    return STATUS_NOT_IMPLEMENTED;
+-}
+-
+-/***********************************************************************
+- *           AlpcGetMessageAttribute   (NTDLL.@)
+- */
+-void * WINAPI AlpcGetMessageAttribute( ULONG *buffer, ULONG flag )
+-{
+-    FIXME( "%p %#lx: no ALPC\n", buffer, flag );
+-    return NULL;
+-}
+-
+-/***********************************************************************
+- *           NtAlpcCreatePort   (NTDLL.@)
+- */
+-NTSTATUS WINAPI NtAlpcCreatePort( HANDLE *handle, OBJECT_ATTRIBUTES *attr, void *port_attr )
+-{
+-    FIXME( "%p %p %p: no ALPC\n", handle, attr, port_attr );
+-    return STATUS_NOT_IMPLEMENTED;
+-}
+-
+-/***********************************************************************
+- *           NtAlpcConnectPort   (NTDLL.@)
+- */
+-NTSTATUS WINAPI NtAlpcConnectPort( HANDLE *handle, UNICODE_STRING *name, OBJECT_ATTRIBUTES *attr, void *port_attr,
+-                                   ULONG flags, PSID server_sid, void *message, SIZE_T *size, void *out_attr,
+-                                   void *in_attr, LARGE_INTEGER *timeout )
+-{
+-    FIXME( "%p %s: no ALPC\n", handle, debugstr_us( name ) );
+-    return STATUS_NOT_IMPLEMENTED;
+-}
+-
+-/***********************************************************************
+- *           NtAlpcAcceptConnectPort   (NTDLL.@)
+- */
+-NTSTATUS WINAPI NtAlpcAcceptConnectPort( HANDLE *handle, HANDLE port, ULONG flags, OBJECT_ATTRIBUTES *attr,
+-                                         void *port_attr, void *context, void *message, void *message_attr,
+-                                         BOOLEAN accept )
+-{
+-    FIXME( "%p %p %d: no ALPC\n", handle, port, accept );
+-    return STATUS_NOT_IMPLEMENTED;
+-}
+-
+-/***********************************************************************
+- *           NtAlpcDisconnectPort   (NTDLL.@)
+- */
+-NTSTATUS WINAPI NtAlpcDisconnectPort( HANDLE port, ULONG flags )
+-{
+-    FIXME( "%p %#lx: no ALPC\n", port, flags );
+-    return STATUS_NOT_IMPLEMENTED;
+-}
+-
+-/***********************************************************************
+- *           NtAlpcImpersonateClientOfPort   (NTDLL.@)
+- */
+-NTSTATUS WINAPI NtAlpcImpersonateClientOfPort( HANDLE port, void *message, void *flags )
+-{
+-    FIXME( "%p %p %p: no ALPC\n", port, message, flags );
+-    return STATUS_NOT_IMPLEMENTED;
+-}
+-
+-/***********************************************************************
+- *           NtAlpcQueryInformation   (NTDLL.@)
+- */
+-NTSTATUS WINAPI NtAlpcQueryInformation( HANDLE port, ULONG class, void *info, ULONG size, ULONG *returned )
+-{
+-    FIXME( "%p %lu %p %lu %p: no ALPC\n", port, class, info, size, returned );
+-    return STATUS_NOT_IMPLEMENTED;
+-}
+-
+-/***********************************************************************
+- *           NtAlpcSendWaitReceivePort   (NTDLL.@)
+- */
+-NTSTATUS WINAPI NtAlpcSendWaitReceivePort( HANDLE port, ULONG flags, void *send, void *send_attr, void *receive,
+-                                           SIZE_T *size, void *receive_attr, LARGE_INTEGER *timeout )
+-{
+-    FIXME( "%p %#lx: no ALPC\n", port, flags );
+-    return STATUS_NOT_IMPLEMENTED;
+-}
+--- a/include/winternl.h
++++ b/include/winternl.h
+@@ -4423,6 +4423,154 @@
+  * Function declarations
+  */
+ 
++#define ALPC_SYNC_CONNECTION                    0x00020000 /* Synchronous connection request message, note that this doesn't affect normal messages */
++#define ALPC_PORTFLG_ALLOWIMPERSONATION         0x00010000 /* Allow server to impersonate the client */
++#define ALPC_PORTFLG_NON_BLOCKING_RECEIVE       0x00040000 /* Return immediately when there is no data to receive */
++#define ALPC_PORTFLG_ALLOW_DUP_OBJECT           0x00080000 /* Allow duplicating objects */
++#define ALPC_MSGFLG_NONE                        0x00000000
++#define ALPC_MSGFLG_REPLY_MESSAGE               0x00010000 /* Message is a reply */
++#define ALPC_MSGFLG_SYNC_REQUEST                0x00020000 /* Synchronously send and receive message */
++#define ALPC_MESSAGE_SECURITY_ATTRIBUTE         0x80000000
++#define ALPC_MESSAGE_VIEW_ATTRIBUTE             0x40000000
++#define ALPC_MESSAGE_CONTEXT_ATTRIBUTE          0x20000000
++#define ALPC_MESSAGE_HANDLE_ATTRIBUTE           0x10000000
++#define ALPC_MESSAGE_TOKEN_ATTRIBUTE            0x08000000
++#define ALPC_MESSAGE_DIRECT_ATTRIBUTE           0x04000000
++#define ALPC_MESSAGE_WORK_ON_BEHALF_ATTRIBUTE   0x02000000
++#define ALPC_MESSAGE_ATTRIBUTE_ALL              0xfe000000
++
++typedef enum _ALPC_MESSAGE_TYPE
++{
++    ALPC_MESSAGE_TYPE_REQUEST = 1,
++    ALPC_MESSAGE_TYPE_REPLY,
++    ALPC_MESSAGE_TYPE_DATAGRAM,
++    ALPC_MESSAGE_TYPE_LOST_REPLY,
++    ALPC_MESSAGE_TYPE_PORT_CLOSED,
++    ALPC_MESSAGE_TYPE_CLIENT_DIED,
++    ALPC_MESSAGE_TYPE_EXCEPTION,
++    ALPC_MESSAGE_TYPE_DEBUG_EVENT,
++    ALPC_MESSAGE_TYPE_ERROR_EVENT,
++    ALPC_MESSAGE_TYPE_CONNECTION_REQUEST,
++    ALPC_MESSAGE_TYPE_CONNECTION_REPLY,
++    ALPC_MESSAGE_TYPE_CANCELED,
++    ALPC_MESSAGE_TYPE_UNREGISTER_PROCESS
++} ALPC_MESSAGE_TYPE;
++
++typedef struct _ALPC_PORT_MESSAGE
++{
++    union
++    {
++        struct
++        {
++            USHORT DataLength;
++            USHORT TotalLength;
++        } DUMMYSTRUCTNAME1;
++        ULONG Length;
++    } DUMMYUNIONNAME1;
++    union
++    {
++        struct
++        {
++            USHORT Type;
++            USHORT DataInfoOffset;
++        } DUMMYSTRUCTNAME2;
++        ULONG ZeroInit;
++    } DUMMYUNIONNAME2;
++    union
++    {
++        CLIENT_ID ClientId;
++        double DoNotUseThisField;
++    } DUMMYUNIONNAME3;
++    ULONG MessageId;
++    union
++    {
++        SIZE_T ClientViewSize;
++        ULONG CallbackId;
++    } DUMMYUNIONNAME4;
++} ALPC_PORT_MESSAGE, *PALPC_PORT_MESSAGE, ALPC_PORT_MESSAGE_HEADER, *PALPC_PORT_MESSAGE_HEADER;
++
++typedef struct _ALPC_MESSAGE_ATTRIBUTES
++{
++    ULONG AllocatedAttributes;
++    ULONG ValidAttributes;
++} ALPC_MESSAGE_ATTRIBUTES, *PALPC_MESSAGE_ATTRIBUTES;
++
++typedef struct _ALPC_SECURITY_ATTR
++{
++    ULONG Flags;
++    SECURITY_QUALITY_OF_SERVICE *QoS;
++    HANDLE ContextHandle;
++} ALPC_SECURITY_ATTR, *PALPC_SECURITY_ATTR;
++
++typedef struct _ALPC_VIEW_ATTR
++{
++    ULONG Flags;
++    HANDLE SectionHandle;
++    void *ViewBase;
++    SIZE_T ViewSize;
++} ALPC_VIEW_ATTR, *PALPC_VIEW_ATTR;
++
++typedef struct _ALPC_CONTEXT_ATTR
++{
++    void *PortContext;
++    void *MessageContext;
++    ULONG Sequence;
++    ULONG MessageId;
++    ULONG CallbackId;
++} ALPC_CONTEXT_ATTR, * PALPC_CONTEXT_ATTR;
++
++typedef struct _ALPC_HANDLE_ATTR
++{
++    ULONG Flags;
++    HANDLE Handle;
++    ULONG ObjectType;
++    ACCESS_MASK DesiredAccess;
++} ALPC_HANDLE_ATTR, *PALPC_HANDLE_ATTR;
++
++typedef struct _ALPC_TOKEN_ATTR
++{
++    ULONGLONG TokenId;
++    ULONGLONG AuthenticationId;
++    ULONGLONG ModifiedId;
++} ALPC_TOKEN_ATTR, *PALPC_TOKEN_ATTR;
++
++typedef struct _ALPC_DIRECT_ATTR
++{
++    HANDLE Event;
++} ALPC_DIRECT_ATTR, *PALPC_DIRECT_ATTR;
++
++typedef struct _ALPC_WORK_ON_BEHALF_ATTR
++{
++    ULONGLONG Ticket;
++} ALPC_WORK_ON_BEHALF_ATTR, *PALPC_WORK_ON_BEHALF_ATTR;
++
++typedef struct _ALPC_BASIC_INFORMATION
++{
++    ULONG Flags;
++    ULONG SequenceNo;
++    PVOID PortContext;
++} ALPC_BASIC_INFORMATION, *PALPC_BASIC_INFORMATION;
++
++typedef struct _ALPC_PORT_ATTRIBUTES
++{
++    ULONG Flags;
++    SECURITY_QUALITY_OF_SERVICE SecurityQos;
++    SIZE_T MaxMessageLength;
++    SIZE_T MemoryBandwidth;
++    SIZE_T MaxPoolUsage;
++    SIZE_T MaxSectionSize;
++    SIZE_T MaxViewSize;
++    SIZE_T MaxTotalSectionSize;
++    ULONG DupObjectTypes;
++#ifdef _WIN64
++    ULONG Reserved;
++#endif
++} ALPC_PORT_ATTRIBUTES, *PALPC_PORT_ATTRIBUTES;
++
++NTSYSAPI SIZE_T    WINAPI AlpcGetHeaderSize(ULONG);
++NTSYSAPI void *    WINAPI AlpcGetMessageAttribute(ALPC_MESSAGE_ATTRIBUTES *,ULONG);
++NTSYSAPI NTSTATUS  WINAPI AlpcInitializeMessageAttribute(ULONG,ALPC_MESSAGE_ATTRIBUTES *,SIZE_T,SIZE_T *);
++
+ NTSYSAPI NTSTATUS  WINAPI ApiSetQueryApiSetPresence(const UNICODE_STRING*,BOOLEAN*);
+ NTSYSAPI NTSTATUS  WINAPI ApiSetQueryApiSetPresenceEx(const UNICODE_STRING*,BOOLEAN*,BOOLEAN*);
+ NTSYSAPI void      WINAPI DbgBreakPoint(void);
+@@ -4480,6 +4628,18 @@
+ NTSYSAPI NTSTATUS  WINAPI NtAllocateUuids(PULARGE_INTEGER,PULONG,PULONG,PUCHAR);
+ NTSYSAPI NTSTATUS  WINAPI NtAllocateVirtualMemory(HANDLE,PVOID*,ULONG_PTR,SIZE_T*,ULONG,ULONG);
+ NTSYSAPI NTSTATUS  WINAPI NtAllocateVirtualMemoryEx(HANDLE,PVOID*,SIZE_T*,ULONG,ULONG,MEM_EXTENDED_PARAMETER*,ULONG);
++NTSYSAPI NTSTATUS  WINAPI NtAlpcAcceptConnectPort(HANDLE*,HANDLE,DWORD,OBJECT_ATTRIBUTES*,ALPC_PORT_ATTRIBUTES*,void*,ALPC_PORT_MESSAGE*,ALPC_MESSAGE_ATTRIBUTES*,BOOLEAN);
++NTSYSAPI NTSTATUS  WINAPI NtAlpcConnectPort(HANDLE*,UNICODE_STRING*,OBJECT_ATTRIBUTES*,ALPC_PORT_ATTRIBUTES*,DWORD,PSID,ALPC_PORT_MESSAGE*,SIZE_T*, ALPC_MESSAGE_ATTRIBUTES*,ALPC_MESSAGE_ATTRIBUTES*,LARGE_INTEGER*);
++NTSYSAPI NTSTATUS  WINAPI NtAlpcCreatePort(HANDLE*,OBJECT_ATTRIBUTES*,ALPC_PORT_ATTRIBUTES*);
++NTSYSAPI NTSTATUS  WINAPI NtAlpcCreatePortSection(HANDLE,ULONG,HANDLE,SIZE_T,HANDLE*,SIZE_T*);
++NTSYSAPI NTSTATUS  WINAPI NtAlpcCreateSectionView(HANDLE,ULONG,ALPC_VIEW_ATTR *);
++NTSYSAPI NTSTATUS  WINAPI NtAlpcCreateSecurityContext(HANDLE,ULONG,ALPC_SECURITY_ATTR *);
++NTSYSAPI NTSTATUS  WINAPI NtAlpcDeletePortSection(HANDLE, ULONG, HANDLE);
++NTSYSAPI NTSTATUS  WINAPI NtAlpcDeleteSectionView(HANDLE,ULONG,PVOID);
++NTSYSAPI NTSTATUS  WINAPI NtAlpcDeleteSecurityContext(HANDLE,ULONG,HANDLE);
++NTSYSAPI NTSTATUS  WINAPI NtAlpcDisconnectPort(HANDLE,ULONG);
++NTSYSAPI NTSTATUS  WINAPI NtAlpcImpersonateClientOfPort(HANDLE,ALPC_PORT_MESSAGE*,void*);
++NTSYSAPI NTSTATUS  WINAPI NtAlpcSendWaitReceivePort(HANDLE,DWORD,ALPC_PORT_MESSAGE*,ALPC_MESSAGE_ATTRIBUTES*,ALPC_PORT_MESSAGE*, SIZE_T*,ALPC_MESSAGE_ATTRIBUTES*,LARGE_INTEGER*);
+ NTSYSAPI NTSTATUS  WINAPI NtAreMappedFilesTheSame(PVOID,PVOID);
+ NTSYSAPI NTSTATUS  WINAPI NtAssignProcessToJobObject(HANDLE,HANDLE);
+ NTSYSAPI NTSTATUS  WINAPI NtCallbackReturn(PVOID,ULONG,NTSTATUS);
+--- a/server/directory.c
++++ b/server/directory.c
+@@ -371,11 +371,13 @@
+     static const WCHAR dir_objtypeW[] = {'O','b','j','e','c','t','T','y','p','e','s'};
+     static const WCHAR dir_kernelW[] = {'K','e','r','n','e','l','O','b','j','e','c','t','s'};
+     static const WCHAR dir_nlsW[] = {'N','L','S'};
++    static const WCHAR dir_rpcW[] = {'R','P','C',' ','C','o','n','t','r','o','l'};
+     static const struct unicode_str dir_global_str = {dir_globalW, sizeof(dir_globalW)};
+     static const struct unicode_str dir_driver_str = {dir_driverW, sizeof(dir_driverW)};
+     static const struct unicode_str dir_device_str = {dir_deviceW, sizeof(dir_deviceW)};
+     static const struct unicode_str dir_objtype_str = {dir_objtypeW, sizeof(dir_objtypeW)};
+     static const struct unicode_str dir_kernel_str = {dir_kernelW, sizeof(dir_kernelW)};
++    static const struct unicode_str dir_rpc_str = {dir_rpcW, sizeof(dir_rpcW)};
+     static const struct unicode_str dir_nls_str = {dir_nlsW, sizeof(dir_nlsW)};
+ 
+     /* symlinks */
+@@ -457,6 +459,7 @@
+     dir_objtype    = create_directory( &root_directory->obj, &dir_objtype_str, OBJ_PERMANENT, HASH_SIZE, NULL );
+     dir_kernel     = create_directory( &root_directory->obj, &dir_kernel_str, OBJ_PERMANENT, HASH_SIZE, NULL );
+     dir_global     = create_directory( &root_directory->obj, &dir_global_str, OBJ_PERMANENT, HASH_SIZE, NULL );
++    release_object( create_directory( &root_directory->obj, &dir_rpc_str, OBJ_PERMANENT, HASH_SIZE, NULL ));
+     dir_nls        = create_directory( &root_directory->obj, &dir_nls_str, OBJ_PERMANENT, HASH_SIZE, NULL );
+ 
+     /* devices */
+--- /dev/null
++++ b/dlls/ntdll/alpc.c
+@@ -0,0 +1,205 @@
++/*
++ * Advanced Local Procedure Call
++ *
++ * Copyright 2026 Zhiyi Zhang for CodeWeavers
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Lesser General Public
++ * License as published by the Free Software Foundation; either
++ * version 2.1 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Lesser General Public License for more details.
++ *
++ * You should have received a copy of the GNU Lesser General Public
++ * License along with this library; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
++ */
++
++/* The attributes of messages are of Wine 11. A port is an event that nobody
++ * sets, with the port's name: it can be made, named and waited for, as WinUI
++ * does with one in each process, but messages are not carried. */
++
++#include <stdarg.h>
++
++#include "ntstatus.h"
++#define WIN32_NO_STATUS
++#include "windef.h"
++#include "winternl.h"
++#include "wine/debug.h"
++#include "ntdll_misc.h"
++
++WINE_DEFAULT_DEBUG_CHANNEL(alpc);
++
++SIZE_T WINAPI AlpcGetHeaderSize(ULONG attribute_flags)
++{
++    static const struct
++    {
++        ULONG attribute;
++        SIZE_T size;
++    } attribute_sizes[] =
++    {
++        /* Attribute with a higher bit is stored before that with a lower bit */
++        {ALPC_MESSAGE_SECURITY_ATTRIBUTE, sizeof(ALPC_SECURITY_ATTR)},
++        {ALPC_MESSAGE_VIEW_ATTRIBUTE, sizeof(ALPC_VIEW_ATTR)},
++        {ALPC_MESSAGE_CONTEXT_ATTRIBUTE, sizeof(ALPC_CONTEXT_ATTR)},
++        {ALPC_MESSAGE_HANDLE_ATTRIBUTE, sizeof(ALPC_HANDLE_ATTR)},
++        {ALPC_MESSAGE_TOKEN_ATTRIBUTE, sizeof(ALPC_TOKEN_ATTR)},
++        {ALPC_MESSAGE_DIRECT_ATTRIBUTE, sizeof(ALPC_DIRECT_ATTR)},
++        {ALPC_MESSAGE_WORK_ON_BEHALF_ATTRIBUTE, sizeof(ALPC_WORK_ON_BEHALF_ATTR)},
++    };
++    unsigned int i;
++    SIZE_T size;
++
++    TRACE("%#lx.\n", attribute_flags);
++
++    size = sizeof(ALPC_MESSAGE_ATTRIBUTES);
++    for (i = 0; i < ARRAY_SIZE(attribute_sizes); i++)
++    {
++        if (attribute_flags & attribute_sizes[i].attribute)
++            size += attribute_sizes[i].size;
++    }
++
++    return size;
++}
++
++void * WINAPI AlpcGetMessageAttribute(ALPC_MESSAGE_ATTRIBUTES *attributes, ULONG attribute_flag)
++{
++    TRACE("%p, %lx.\n", attributes, attribute_flag);
++
++    /* If no flag is specified */
++    if (!attribute_flag)
++        return NULL;
++
++    /* If more than one flag is specified */
++    if (attribute_flag & (attribute_flag - 1))
++        return NULL;
++
++    /* If the specified flag is not in allocated attributes */
++    if ((attribute_flag & attributes->AllocatedAttributes & ALPC_MESSAGE_ATTRIBUTE_ALL) != attribute_flag)
++        return NULL;
++
++    return (unsigned char *)attributes + AlpcGetHeaderSize(attributes->AllocatedAttributes & ~(attribute_flag | (attribute_flag - 1)));
++}
++
++NTSTATUS WINAPI AlpcInitializeMessageAttribute(ULONG attribute_flags, ALPC_MESSAGE_ATTRIBUTES *buffer,
++                                               SIZE_T buffer_size, SIZE_T *required_buffer_size)
++{
++    TRACE("%#lx, %p, %Ix, %p.\n", attribute_flags, buffer, buffer_size, required_buffer_size);
++
++    *required_buffer_size = AlpcGetHeaderSize(attribute_flags);
++
++    if (buffer_size < *required_buffer_size)
++        return STATUS_BUFFER_TOO_SMALL;
++
++    if (buffer)
++    {
++        buffer->AllocatedAttributes = attribute_flags;
++        buffer->ValidAttributes = 0;
++    }
++
++    return STATUS_SUCCESS;
++
++}
++
++static NTSTATUS check_port( HANDLE port )
++{
++    OBJECT_BASIC_INFORMATION info;
++
++    return NtQueryObject( port, ObjectBasicInformation, &info, sizeof(info), NULL );
++}
++
++NTSTATUS WINAPI NtAlpcCreatePort( HANDLE *port_handle, OBJECT_ATTRIBUTES *attr, ALPC_PORT_ATTRIBUTES *port_attr )
++{
++    NTSTATUS status;
++
++    TRACE( "%p, %s, flags %#lx.\n", port_handle, attr ? debugstr_us( attr->ObjectName ) : "(null)",
++           port_attr ? port_attr->Flags : 0 );
++
++    if (!port_handle) return STATUS_ACCESS_VIOLATION;
++    *port_handle = NULL;
++    if (port_attr && port_attr->Flags & 0x100000) return STATUS_INVALID_PARAMETER;
++
++    status = NtCreateEvent( port_handle, EVENT_ALL_ACCESS, attr, NotificationEvent, FALSE );
++    if (status == STATUS_OBJECT_NAME_EXISTS)
++    {
++        NtClose( *port_handle );
++        *port_handle = NULL;
++        status = STATUS_OBJECT_NAME_COLLISION;
++    }
++    if (status) WARN( "%s: status %#lx.\n", attr ? debugstr_us( attr->ObjectName ) : "(null)", status );
++    return status;
++}
++
++NTSTATUS WINAPI NtAlpcConnectPort( HANDLE *port_handle, UNICODE_STRING *port_name, OBJECT_ATTRIBUTES *obj_attr,
++                                   ALPC_PORT_ATTRIBUTES *port_attr, DWORD flags, PSID required_server_sid,
++                                   ALPC_PORT_MESSAGE *connect_msg, SIZE_T *connect_msg_size,
++                                   ALPC_MESSAGE_ATTRIBUTES *send_msg_attr, ALPC_MESSAGE_ATTRIBUTES *recv_msg_attr,
++                                   LARGE_INTEGER *timeout )
++{
++    OBJECT_ATTRIBUTES attr;
++    NTSTATUS status;
++    HANDLE port;
++
++    if (!port_handle || !port_name) return STATUS_ACCESS_VIOLATION;
++    *port_handle = NULL;
++
++    InitializeObjectAttributes( &attr, port_name, OBJ_CASE_INSENSITIVE, NULL, NULL );
++    if ((status = NtOpenEvent( &port, SYNCHRONIZE, &attr )))
++    {
++        WARN( "%s: status %#lx.\n", debugstr_us( port_name ), status );
++        return status;
++    }
++    NtClose( port );
++    FIXME( "%s: messages are not carried\n", debugstr_us( port_name ) );
++    return STATUS_PORT_CONNECTION_REFUSED;
++}
++
++NTSTATUS WINAPI NtAlpcAcceptConnectPort( HANDLE *communication_port, HANDLE connection_port, DWORD flags,
++                                         OBJECT_ATTRIBUTES *obj_attr, ALPC_PORT_ATTRIBUTES *port_attr,
++                                         void *port_context, ALPC_PORT_MESSAGE *send_msg,
++                                         ALPC_MESSAGE_ATTRIBUTES *send_msg_attr, BOOLEAN accept )
++{
++    FIXME( "%p %p %d: messages are not carried\n", communication_port, connection_port, accept );
++    return STATUS_NOT_IMPLEMENTED;
++}
++
++NTSTATUS WINAPI NtAlpcDisconnectPort( HANDLE port_handle, ULONG flags )
++{
++    TRACE( "%p, %#lx.\n", port_handle, flags );
++    return check_port( port_handle );
++}
++
++NTSTATUS WINAPI NtAlpcImpersonateClientOfPort( HANDLE port_handle, ALPC_PORT_MESSAGE *msg, void *reserved )
++{
++    FIXME( "%p, %p, %p: messages are not carried\n", port_handle, msg, reserved );
++    return STATUS_NOT_IMPLEMENTED;
++}
++
++NTSTATUS WINAPI NtAlpcQueryInformation( HANDLE port_handle, ULONG class, void *info, ULONG size, ULONG *returned )
++{
++    FIXME( "%p, %lu, %p, %lu, %p stub!\n", port_handle, class, info, size, returned );
++    return STATUS_NOT_IMPLEMENTED;
++}
++
++NTSTATUS WINAPI NtAlpcSendWaitReceivePort( HANDLE port_handle, ULONG flags, ALPC_PORT_MESSAGE *send_msg,
++                                           ALPC_MESSAGE_ATTRIBUTES *send_msg_attr, ALPC_PORT_MESSAGE *recv_msg,
++                                           SIZE_T *recv_buffer_size, ALPC_MESSAGE_ATTRIBUTES *recv_msg_attr,
++                                           LARGE_INTEGER *timeout )
++{
++    NTSTATUS status;
++
++    TRACE( "%p, %#lx, %p, %p, %p.\n", port_handle, flags, send_msg, recv_msg, timeout );
++
++    if ((status = check_port( port_handle ))) return status;
++    if (send_msg)
++    {
++        FIXME( "%p, %#lx: messages are not carried\n", port_handle, flags );
++        return STATUS_PORT_DISCONNECTED;
++    }
++    if (!recv_msg) return STATUS_SUCCESS;
++    /* none will come */
++    return NtWaitForSingleObject( port_handle, FALSE, timeout );
++}

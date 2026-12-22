@@ -32,6 +32,41 @@ static int next(ULONG_PTR key, DWORD ms)
            e.dwNumberOfBytesTransferred == key + 2000;
 }
 
+#define ASSOC(packet, target, key) assoc(packet, port, target, (void *)(ULONG_PTR)(key), (void *)(ULONG_PTR)((key) + 1000), 0, (key) + 2000, &was)
+
+/* The port every WinUI program makes, and waits for with a packet. */
+static void ports(HANDLE packet, assoc_t assoc, cancel_t cancel)
+{
+    HMODULE nt = GetModuleHandleA("ntdll.dll");
+    NTSTATUS (WINAPI *make)(HANDLE *, OBJECT_ATTRIBUTES *, void *) = (void *)GetProcAddress(nt, "NtAlpcCreatePort");
+    NTSTATUS (WINAPI *join)(HANDLE *, UNICODE_STRING *, void *, void *, ULONG, void *, void *, void *, void *, void *, LARGE_INTEGER *) =
+        (void *)GetProcAddress(nt, "NtAlpcConnectPort");
+    NTSTATUS (WINAPI *receive)(HANDLE, ULONG, void *, void *, void *, SIZE_T *, void *, LARGE_INTEGER *) =
+        (void *)GetProcAddress(nt, "NtAlpcSendWaitReceivePort");
+    NTSTATUS (WINAPI *begin)(ULONG, void *, SIZE_T, SIZE_T *) = (void *)GetProcAddress(nt, "AlpcInitializeMessageAttribute");
+    void *(WINAPI *part)(void *, ULONG) = (void *)GetProcAddress(nt, "AlpcGetMessageAttribute");
+    static WCHAR name[] = L"\\RPC Control\\justos-port", none[] = L"\\RPC Control\\justos-none";
+    UNICODE_STRING str = {sizeof(name) - 2, sizeof(name), name}, no = {sizeof(none) - 2, sizeof(none), none};
+    OBJECT_ATTRIBUTES attr = {.Length = sizeof(attr), .ObjectName = &str, .Attributes = OBJ_CASE_INSENSITIVE};
+    LARGE_INTEGER soon = {.QuadPart = -100000};
+    HANDLE alpc = NULL, named = NULL, other = NULL;
+    BYTE message[256];
+    SIZE_T size = sizeof(message);
+    BOOLEAN was = 7;
+
+    ok(make(&alpc, NULL, NULL) == 0 && alpc, "a port");
+    ok(ASSOC(packet, alpc, 20) == 0 && !was && next(0, 50), "it is waited for");
+    ok(cancel(packet, TRUE) == 0, "and no more");
+    ok(receive(alpc, 0, NULL, NULL, message, &size, NULL, &soon) == STATUS_TIMEOUT, "no message");
+    ok(make(&named, &attr, NULL) == 0 && named, "a port with a name");
+    ok(make(&other, &attr, NULL) == (NTSTATUS)0xC0000035 && !other, "the name is taken");
+    ok(join(&other, &no, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, &soon) == (NTSTATUS)0xC0000034, "no such port");
+    ok(begin(0xe0000000, message, sizeof(message), &size) == 0 && size == 96, "attributes of a message");
+    ok(part(message, 0x40000000) == message + 32 && !part(message, 0x10000000), "and where they are");
+    CloseHandle(alpc);
+    CloseHandle(named);
+}
+
 int main(void)
 {
     HMODULE nt = GetModuleHandleA("ntdll");
@@ -46,7 +81,6 @@ int main(void)
 
     setvbuf(stdout, NULL, _IONBF, 0);
     if (!create || !assoc || !cancel) { printf("wp: missing\n"); return 1; }
-#define ASSOC(packet, target, key) assoc(packet, port, target, (void *)(ULONG_PTR)(key), (void *)(ULONG_PTR)((key) + 1000), 0, (key) + 2000, &was)
     port = CreateIoCompletionPort(INVALID_HANDLE_VALUE, NULL, 0, 1);
     automatic = CreateEventA(NULL, FALSE, FALSE, NULL);
     manual = CreateEventA(NULL, TRUE, TRUE, NULL);
@@ -113,6 +147,7 @@ int main(void)
     for (i = 0; i < 300; i++) if (create(&b, MAXIMUM_ALLOWED, NULL) || !CloseHandle(b)) break;
     ok(i == 300, "three hundred made and closed");
     ok(ASSOC(a, manual, 13) == 0 && next(13, 0), "the first one still works");
+    ports(a, assoc, cancel);
     printf("wp: %d checks, %d bad\n", checks, bad);
     return bad != 0;
 }
