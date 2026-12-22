@@ -90,3 +90,17 @@ memoria UFS, avviando da chiavetta e **senza formattare** il disco:
 - [ ] un file letto dal disco è identico all'originale
 - [ ] solo su un disco sacrificabile: `format`, scrittura di un file grande, `check`
 - [ ] dopo la sospensione il disco risponde ancora
+
+## Dischi SATA (`ahci`) e dischi con settori da 4096 byte
+
+Installare cancella il disco: usane uno senza dati da tenere.
+
+1. Con l'avvio rapido (Fast Boot) acceso nel firmware e justOS su chiavetta
+   o NVMe, `log 200` mostra ogni disco SATA collegato? E dopo sospensione e
+   risveglio?
+2. Disco da 4096 byte (NVMe formattato 4Kn, SATA o SAS 4Kn, UFS): `log 200`
+   dice `sectors of 4096 bytes`. Avvia la chiavetta in modalità UEFI,
+   installa, toglila e riavvia: parte da solo?
+3. `check sys` non trova problemi; un aggiornamento di sistema si installa,
+   parte e dopo il riavvio risulta confermato (`sysupdate`).
+4. Accanto a Windows su un disco così: Windows parte ancora?
