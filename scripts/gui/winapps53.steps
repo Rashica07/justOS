@@ -15,10 +15,25 @@ serial export WINEDEBUG=err+all,fixme+msi,fixme+wintrust,fixme+appxdeploymentcli
 serial cd sys:/usr/bin
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\powertoys.exe' /quiet /norestart /log 'Z:\home\powertoys.txt' 2>/home/powertoys.log; echo inst-powertoys=$?; for f in /home/powertoys*.txt; do echo log $f; tr -d '\000' < $f | cut -c1-300 | tail -n 25; done; echo wine-says; grep -a -v -E 'winediag|init_peb' /home/powertoys.log | sed 's/fixme/fxm/' | cut -c1-240 | tail -n 60; echo $M-powertoys"
 until 1500 done-powertoys
-serial ./sh -c "cd /usr/lib/wine && ./wine64 'C:\Program Files\PowerToys\PowerToys.exe' --open-settings 2>/home/ptrun.log; echo ptrun-ended=$?" &
-wait 180
+wait 40
+shot installed
+# It installs for the user and starts at the end of the setup: again, saying
+# which libraries and classes its modules do not find.
+serial cd sys:/usr/lib/wine
+serial ./wine64 taskkill /f /im PowerToys.exe
+wait 15
+serial cd sys:/usr/bin
+serial ./sh -c "find / -xdev -iname 'PowerToys*.exe' -o -xdev -iname 'PowerToys.FindMyMouse.dll' 2>/dev/null | grep -v 'Package Cache' | head -n 30"
+wait 20
+serial export WINEDEBUG=err+all,fixme+all,warn+module
+serial ./sh -c "cd /usr/lib/wine && ./wine64 'C:\users\root\AppData\Local\PowerToys\PowerToys.exe' --open-settings 2>/home/ptrun.log; echo ptrun-ended=$?" &
+wait 90
 shot powertoys
-serial ./sh -c "grep -a -v -E 'winediag|init_peb' /home/ptrun.log | sed 's/fixme/fxm/' | cut -c1-260 | tail -n 80"
+serial ./sh -c "echo missing; grep -a -E 'import_dll|not found|Failed to find library|unimplemented|could not load|entry point' /home/ptrun.log | sed 's/^[0-9a-f]*://; s/fixme/fxm/' | cut -c1-260 | sort | uniq -c | sort -rn | head -n 120"
+wait 10
+serial ./sh -c "echo rest; grep -a -v -E 'winediag|init_peb|warn:module' /home/ptrun.log | sed 's/fixme/fxm/' | cut -c1-240 | tail -n 150"
+wait 10
+serial ./sh -c "echo logs; find /usr/lib/wine /home /root -path '*PowerToys*' -name '*.log' 2>/dev/null | head -n 20"
 wait 5
 serial shutdown
 wait 30
