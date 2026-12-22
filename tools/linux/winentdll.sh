@@ -125,6 +125,12 @@
 #  - windows.web-json.patch: Windows's JSON classes (Windows.Data.Json), with
 #    which the steps of PowerToys' setup write settings; objects and arrays
 #    returned E_NOTIMPL;
+#  - winui3-wait-packets.patch: what the libraries of WinUI 3 (the Windows
+#    App SDK: PowerToys' windows) call and Wine lacks, where the program
+#    ended: wait completion packets, in ntdll.dll on its thread pool (the
+#    system calls' numbers stay those of Debian's ntdll.so), and small
+#    answers of kernelbase, user32, uxtheme, shcore and powrprof (no
+#    packages, no animations in the themes); ALPC only says it is not there;
 #  - uianimation-animate.patch: Windows's animations (UIAnimation), which
 #    Paint.NET's controls fade with; Wine's returned E_NOTIMPL;
 #  - windows-storage-datawriter.patch: Windows.Storage.Streams.DataWriter,
@@ -242,7 +248,7 @@ NEWER=11.23
 NEWER_SUM=b3eeee8837383b3eefb65e5b95851a2568d1dc54702cb100207dd0082b1a227f
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32 uianimation windows.web"
+DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32 uianimation windows.web uxtheme shcore powrprof"
 DLLS32="ntdll shell32 dwrite riched20 d2d1 comctl32 uianimation"
 PROGRAMS="cmd taskkill winemenubuilder services bcdboot"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows

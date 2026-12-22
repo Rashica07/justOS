@@ -1,10 +1,12 @@
 # What Direct2D draws, checked by its pixels (scripts/gui/src/d2deffects.cpp):
 # the built-in effects, a program's own, command lists, layers and blends.
 # Then Windows's animations, by the values they give (scripts/gui/src/uianimation.cpp),
-# and its JSON classes (scripts/gui/src/winjson.c).
+# its JSON classes (scripts/gui/src/winjson.c) and its wait completion
+# packets (scripts/gui/src/waitpacket.c).
 # download d2deffects.exe cc:scripts/gui/src/d2deffects.cpp
 # download uianimation.exe cc:scripts/gui/src/uianimation.cpp
 # download winjson.exe cc:scripts/gui/src/winjson.c
+# download waitpacket.exe cc:scripts/gui/src/waitpacket.c
 serial export WAYLAND_DISPLAY=
 serial export XDG_RUNTIME_DIR=
 serial export WINEDEBUG=-all
@@ -20,8 +22,10 @@ until 200 d2d-finished
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\uianimation.exe' 2>/home/uia.log >/home/uia.txt; cat /home/uia.txt; grep -a -E 'uianim|err:' /home/uia.log | sed 's/fixme/fxm/' | cut -c1-240 | sort | uniq -c | head -n 40; echo uia-finished"
 until 100 uia-finished
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\winjson.exe' 2>/home/json.log; grep -a -E 'web|combase|err:' /home/json.log | sed 's/fixme/fxm/' | cut -c1-240 | sort | uniq -c | head -n 40; echo json-finished"
+serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\waitpacket.exe' 2>/home/wp.log; tail -n 20 /home/wp.log | cut -c1-240; echo packets-finished"
 until 100 json-finished
-wait 5
+until 100 packets-finished
+wait 25
 shot d2deffects
 serial shutdown
 wait 30
