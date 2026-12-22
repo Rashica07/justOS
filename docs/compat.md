@@ -945,7 +945,7 @@ nella barra) torna sul desktop.
 | 7-Zip, Notepad++, WinSCP, PuTTY | si installano e si aprono, bordi giusti |
 | ShareX, Flow Launcher, ScreenToGif (WPF, .NET 8) | si aprono; ScreenToGif e Flow Launcher disegnano la propria barra del titolo (`OWN_TITLE`) |
 | PowerShell 7 | la console funziona |
-| Paint.NET 5.2 | chiede Windows 10 21H2: Wine dice ora 22H2 (`windows10-22h2.patch`); disegna la sua interfaccia con gli effetti di Direct2D e le animazioni di Windows (`uianimation-animate.patch`), e la tela con Windows.UI.Composition (`winui3-windows-ui-composition.patch`): si apre, con la tela e le finestre degli strumenti (`scripts/gui/paintnet.steps`); le scritte della barra hanno ancora lo sfondo nero |
+| Paint.NET 5.2 | chiede Windows 10 21H2: Wine dice ora 22H2 (`windows10-22h2.patch`); disegna la sua interfaccia con gli effetti di Direct2D e le animazioni di Windows (`uianimation-animate.patch`), e la tela con Windows.UI.Composition (`winui3-windows-ui-composition.patch`): si apre, con la tela e le finestre degli strumenti (`scripts/gui/paintnet.steps`) |
 | WinMerge 2.16 | si apre, con titolo e menu disegnati da sé |
 | Rainmeter | si installa e mostra il benvenuto e le skin |
 | Ditto | si installa |

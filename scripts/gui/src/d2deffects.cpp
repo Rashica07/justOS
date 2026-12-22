@@ -1241,6 +1241,50 @@ static void wic_pixels(void)
     wic->Release();
 }
 
+/* Drawing on a GDI device context goes over what it has, whichever interface
+ * of the target begins it. */
+static void device_contexts(void)
+{
+    D2D1_RENDER_TARGET_PROPERTIES desc = {D2D1_RENDER_TARGET_TYPE_DEFAULT, {DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED}};
+    BITMAPINFO info = {{sizeof(BITMAPINFOHEADER), N, -N, 1, 32, BI_RGB}};
+    RECT whole = {0, 0, N, N}, part = {16, 16, 48, 48};
+    HDC hdc = CreateCompatibleDC(NULL);
+    D2D1_COLOR_F blue = col(0, 0, 1, 1);
+    ID2D1DCRenderTarget *rt;
+    ID2D1DeviceContext *context;
+    HBITMAP bitmap;
+    HBRUSH red = CreateSolidBrush(RGB(255, 0, 0));
+    DWORD *bits;
+    int i;
+
+    bitmap = CreateDIBSection(NULL, &info, DIB_RGB_COLORS, (void **)&bits, NULL, 0);
+    SelectObject(hdc, bitmap);
+    if (FAILED(factory->CreateDCRenderTarget(&desc, &rt))) { check_true("a target for a device context", 0); return; }
+    check_true("its ID2D1DeviceContext", SUCCEEDED(rt->QueryInterface(IID_ID2D1DeviceContext, (void **)&context)));
+    for (i = 0; i < 2; ++i)
+    {
+        ID2D1RenderTarget *drawn = i ? (ID2D1RenderTarget *)context : (ID2D1RenderTarget *)rt;
+        ID2D1SolidColorBrush *brush;
+
+        FillRect(hdc, &whole, red);
+        check_true("BindDC", SUCCEEDED(rt->BindDC(hdc, &part)));
+        drawn->BeginDraw();
+        drawn->CreateSolidColorBrush(&blue, NULL, &brush);
+        drawn->FillRectangle(rc(4, 4, 12, 12), brush);
+        check_true("EndDraw", SUCCEEDED(drawn->EndDraw(NULL, NULL)));
+        brush->Release();
+        GdiFlush();
+        check_true(i ? "begun by the context: what is drawn" : "what is drawn", (bits[24 * N + 24] & 0xffffff) == 0x0000ff);
+        check_true(i ? "begun by the context: what was there" : "what was there", (bits[40 * N + 40] & 0xffffff) == 0xff0000);
+        check_true("outside", (bits[4 * N + 4] & 0xffffff) == 0xff0000);
+    }
+    context->Release();
+    rt->Release();
+    DeleteDC(hdc);
+    DeleteObject(bitmap);
+    DeleteObject(red);
+}
+
 int main(void)
 {
     HRESULT (WINAPI *create)(D2D1_FACTORY_TYPE, REFIID, const D2D1_FACTORY_OPTIONS *, void **);
@@ -1280,6 +1324,7 @@ int main(void)
     geometries();
     newer_interfaces();
     wic_pixels();
+    device_contexts();
     shader_needs();
     printf("d2deffects: %d checks, %d bad\n", done, bad);
     return bad;

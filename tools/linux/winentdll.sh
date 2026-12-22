@@ -158,9 +158,11 @@
 #    the classes of Windows.UI.Composition that show a swap chain or a colour
 #    in a window, which Paint.NET's canvas is. Animations are at their end at
 #    once, and the methods are in the order of Microsoft's headers;
+#  - winui3-windows-zz-feedback.patch: user32 has the settings of the marks
+#    under a finger (there are none), which Paint.NET calls for each window;
 #  - winui3-windows-waits.patch: a wait completion packet lets its object go
-#    when the wait is over; ALPC answers without a number are for the last
-#    request, and a refused message is logged;
+#    when the wait is over; what is sent at an ALPC port that clients connect to
+#    comes back to it, and a refused message is logged;
 #  - winui3-wait-ports.patch: ntdll.dll has ALPC ports, which carry messages within
 #    a process: every WinUI 3 program makes one, connects to it, and ends
 #    without. The attributes of messages are of Wine 11. The wineserver has
@@ -257,6 +259,9 @@
 #    newer/d2d1-target-lists.patch: a command list may become the target while
 #    drawing, takes commands until it is closed, and then is no target any more
 #    (Paint.NET's buttons ended the program);
+#    newer/d2d1-text-on-dc.patch: drawing on a GDI device context goes over
+#    what it has, also when begun through ID2D1DeviceContext (the black boxes
+#    behind the texts of Paint.NET's menus);
 #    newer/d2d1-shared-locks.patch: bitmaps of the locked pixels of a WIC
 #    bitmap (CreateSharedBitmap), with which Paint.NET draws its background;
 #
