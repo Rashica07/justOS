@@ -17,6 +17,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "alc"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justnic",
+]
+
+[[package]]
 name = "amdgpu"
 version = "0.1.0"
 dependencies = [
@@ -331,6 +339,13 @@ version = "0.18.1"
 [[package]]
 name = "justmath"
 version = "0.18.1"
+
+[[package]]
+name = "justnic"
+version = "0.18.1"
+dependencies = [
+ "justdrv",
+]
 
 [[package]]
 name = "justntfs"

@@ -1,8 +1,7 @@
 #!/bin/sh
-# Builds a QEMU with the extra device models in tools/qemu (the Realtek
-# RTL8169, RTL8168 and RTL8125, which stock QEMU lacks), so that their
-# drivers can be tested: scripts/test-drivers.sh runs the rtl8169, rtl8168
-# and rtl8125 cases with it.
+# Builds a QEMU with the extra device models in tools/qemu (the
+# Ethernet chips stock QEMU lacks), so that their drivers can be tested:
+# scripts/test-drivers.sh runs those cases with it.
 #
 # Usage: scripts/build-qemu.sh [directory]
 # The default directory is build/qemu; the binary ends up in
@@ -29,9 +28,11 @@ for p in keycodemapdb berkeley-softfloat-3 berkeley-testfloat-3; do
     [ -d subprojects/packagefiles/$p ] && cp -r subprojects/packagefiles/$p/. subprojects/$p/
 done
 
-cp "$HERE/../tools/qemu/rtl8169.c" hw/net/
-grep -q rtl8169.c hw/net/meson.build ||
-    sed -i "s/files('rtl8139.c')/files('rtl8139.c', 'rtl8169.c')/" hw/net/meson.build
+cp "$HERE"/../tools/qemu/*.[ch] hw/net/
+for f in "$HERE"/../tools/qemu/*.c; do
+    f=$(basename "$f")
+    grep -q "'$f'" hw/net/meson.build || echo "system_ss.add(files('$f'))" >> hw/net/meson.build
+done
 
 mkdir -p build
 cd build

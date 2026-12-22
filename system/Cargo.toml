@@ -39,6 +39,7 @@ arc-vm = { path = "libs/arc-vm" }
 justfat = { path = "libs/justfat" }
 justntfs = { path = "libs/justntfs" }
 justi2c = { path = "libs/justi2c" }
+justnic = { path = "libs/justnic" }
 justpart = { path = "libs/justpart" }
 
 [workspace.lints.rust]

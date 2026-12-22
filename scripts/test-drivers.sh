@@ -7,7 +7,7 @@
 # slower than 20 ms fails too: replies then come from the drivers' polling
 # thread, so the card's interrupts are broken.
 #
-# The rtl8169, rtl8168, rtl8111h and rtl8125 cases need a QEMU with the models from
+# The rtl8*, ar8*, e2200 cases need a QEMU with the models from
 # tools/qemu (scripts/build-qemu.sh builds one; QEMU_MODELS names another)
 # and are skipped without it. Those models report what the real chip would
 # not accept; any such report fails the case.
@@ -28,6 +28,7 @@ trap 'rm -rf "$WORK"' EXIT
 
 ALL="ide ahci nvme virtio virtio-modern virtio-legacy virtio-scsi virtio-scsi-modern virtio-scsi-many pvscsi pvscsi-many
 e1000 e1000e igb rtl8139 pcnet virtio-net virtio-net-modern vmxnet3 multi-nic rtl8169 rtl8168 rtl8111h rtl8125
+ar8131 ar8152 ar8161 e2200
 xhci ehci uhci ohci sdhci sdhci-sdma sdhci-pio ufs ufs-two"
 CASES=${*:-$ALL}
 
@@ -138,7 +139,7 @@ for c in $CASES; do
         virtio-net) ARGS="-nic user,model=virtio-net-pci"; CMDS=net ;;
         virtio-net-modern) ARGS="-netdev user,id=n -device virtio-net-pci,netdev=n,disable-legacy=on"; CMDS=net ;;
         multi-nic) ARGS="-nic user,model=e1000 -nic user,model=rtl8139,mac=52:54:00:00:00:02 -nic user,model=pcnet,mac=52:54:00:00:00:03"; CMDS=net ;;
-        rtl8169|rtl8168|rtl8111h|rtl8125)
+        rtl8169|rtl8168|rtl8111h|rtl8125|ar8131|ar8152|ar8161|e2200)
             if [ ! -x "$QEMU_MODELS" ]; then
                 printf '  skip  %s: no QEMU with the model (scripts/build-qemu.sh)\n' "$c"
                 continue
@@ -195,7 +196,7 @@ for c in $CASES; do
     if [ $CMDS = net ] && grep -Eq 'time ([2-9][0-9]|[0-9]{3,}) ms' "$WORK/out.txt"; then
         missing="$missing [interrupts: slow replies]"
     fi
-    grep -q '^rtl8169: ' "$WORK/out.txt" && missing="$missing [the model reported errors]"
+    grep -Eq '^(rtl8169|alx): ' "$WORK/out.txt" && missing="$missing [the model reported errors]"
     if [ -z "$missing" ]; then
         printf '  ok    %s\n' "$c"
     else

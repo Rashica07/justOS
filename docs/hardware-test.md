@@ -64,6 +64,18 @@ AX210 (`8087:0032`), Realtek RTL8852BE (`13d3:3571`).
 5. Stacca l'adattatore durante un trasferimento, riattaccalo: il sistema
    resta vivo e la rete torna. Sospendi e risveglia.
 
+## Schede di rete cablate (`alc`)
+
+1. `log 200` mostra il chip giusto e il MAC stampato sulla scheda o
+   sull'etichetta del computer, poi la velocità del collegamento.
+2. Indirizzo da DHCP, `ping` (meno di 20 ms sulla rete locale: di più vuol
+   dire che le interruzioni non arrivano), poi un file da almeno 1 GB in
+   entrambe le direzioni, controllando l'impronta (`sha256sum`).
+3. Stacca e riattacca il cavo; avvia anche con il cavo staccato.
+4. Su uno switch da 100 Mbit e su uno da 1 Gbit.
+5. Sospendi e risveglia: la rete torna? Riavvia in Windows o Linux senza
+   spegnere: la scheda funziona anche lì?
+
 ## Touchpad e touchscreen I²C (`i2cdw`, `i2chid`)
 
 1. `acpi` mostra le righe `i2c` del touchpad; `log 200` le righe `i2cdw:`

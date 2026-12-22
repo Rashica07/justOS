@@ -518,6 +518,7 @@ check:
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p nvgpu --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p btusb --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p usblan --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p justnic --lib
 	cd tools && $(CARGO) test --release
 
 updates: live-root tools $(BUILD)/justos-$(VERSION).slot
