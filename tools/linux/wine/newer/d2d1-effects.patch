@@ -3836,7 +3836,153 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
          while (parse_effect_get_next_xml_node(reader, XmlNodeType_None, L"Input", &depth) == S_OK)
 --- a/dlls/d2d1/geometry.c
 +++ b/dlls/d2d1/geometry.c
-@@ -4035,10 +4035,11 @@
+@@ -114,6 +114,10 @@
+     enum d2d_vertex_type *vertex_types;
+     size_t vertex_types_size;
+     size_t vertex_count;
++    /* For the outline only: whether the segment that begins at a vertex has none. */
++    uint8_t *unstroked;
++    size_t unstroked_size;
++    size_t unstroked_count;
+ 
+     D2D1_POINT_2F *bezier_controls;
+     size_t bezier_controls_size;
+@@ -968,6 +972,16 @@
+         return FALSE;
+     }
+ 
++    if (idx && idx < figure->unstroked_count)
++    {
++        if (!d2d_array_reserve((void **)&figure->unstroked, &figure->unstroked_size,
++                figure->unstroked_count + 1, sizeof(*figure->unstroked)))
++            return FALSE;
++        memmove(&figure->unstroked[idx + 1], &figure->unstroked[idx], figure->unstroked_count - idx);
++        figure->unstroked[idx] = figure->unstroked[idx - 1];
++        ++figure->unstroked_count;
++    }
++
+     memmove(&figure->vertices[idx + 1], &figure->vertices[idx],
+             (figure->vertex_count - idx) * sizeof(*figure->vertices));
+     memmove(&figure->vertex_types[idx + 1], &figure->vertex_types[idx],
+@@ -1377,6 +1391,24 @@
+     return true;
+ }
+ 
++/* The segments added up to now which are not marked yet. */
++static bool d2d_figure_mark_segments(struct d2d_figure *figure, size_t end, unsigned int flags)
++{
++    if (end <= figure->unstroked_count)
++        return true;
++    if (!d2d_array_reserve((void **)&figure->unstroked, &figure->unstroked_size, end, sizeof(*figure->unstroked)))
++        return false;
++    memset(&figure->unstroked[figure->unstroked_count], !!(flags & D2D1_PATH_SEGMENT_FORCE_UNSTROKED),
++            end - figure->unstroked_count);
++    figure->unstroked_count = end;
++    return true;
++}
++
++static bool d2d_figure_segment_unstroked(const struct d2d_figure *figure, size_t idx)
++{
++    return idx < figure->unstroked_count && figure->unstroked[idx];
++}
++
+ static bool d2d_figure_produce_vertices(struct d2d_figure *figure)
+ {
+     union
+@@ -1425,6 +1457,8 @@
+                 ;
+         }
+ 
++        if (!d2d_figure_mark_segments(figure, figure->vertex_count - 1, s.segment->flags))
++            return false;
+         s.segment = (struct d2d_segment *)((uint8_t *)s.segment + size);
+     }
+ 
+@@ -1440,9 +1474,10 @@
+     return d2d_figure_add_vertex(figure, start_point);
+ }
+ 
+-static void d2d_figure_end(struct d2d_figure *figure, D2D1_FIGURE_END figure_end)
++static void d2d_figure_end(struct d2d_figure *figure, D2D1_FIGURE_END figure_end, unsigned int segment_flags)
+ {
+     d2d_figure_produce_vertices(figure);
++    d2d_figure_mark_segments(figure, figure->vertex_count, segment_flags);
+ 
+     if (memcmp(&figure->vertices[0], &figure->vertices[figure->vertex_count - 1], sizeof(*figure->vertices)))
+         figure->vertex_types[figure->vertex_count - 1] = D2D_VERTEX_TYPE_LINE;
+@@ -1458,6 +1493,7 @@
+     free(figure->bezier_controls);
+     free(figure->vertices);
+     free(figure->vertex_types);
++    free(figure->unstroked);
+     free(figure->segments.data);
+     memset(figure, 0, sizeof(*figure));
+ }
+@@ -3153,6 +3189,7 @@
+     const D2D1_POINT_2F *prev, *p0, *p1, *next, *next_prev;
+     size_t bezier_idx, i, vertex_count;
+     enum d2d_vertex_type type;
++    bool skip, skipped;
+ 
+     if (!(vertex_count = figure->vertex_count))
+         return TRUE;
+@@ -3177,8 +3214,10 @@
+         prev = p0;
+     }
+ 
+-    for (i = 0, bezier_idx = 0; i < vertex_count; ++i)
++    skipped = d2d_figure_segment_unstroked(figure, vertex_count - 1);
++    for (i = 0, bezier_idx = 0; i < vertex_count; ++i, skipped = skip)
+     {
++        skip = d2d_figure_segment_unstroked(figure, i);
+         if ((type = figure->vertex_types[i]) == D2D_VERTEX_TYPE_NONE)
+         {
+             prev = next_prev = &figure->vertices[i];
+@@ -3193,7 +3232,7 @@
+             /* type BEZIER implies i + 1 < figure->vertex_count. */
+             p1 = &figure->vertices[i + 1];
+ 
+-            if (!d2d_geometry_outline_add_bezier_segment(geometry, p0, next, p1))
++            if (!skip && !d2d_geometry_outline_add_bezier_segment(geometry, p0, next, p1))
+             {
+                 ERR("Failed to add bezier segment.\n");
+                 return FALSE;
+@@ -3207,14 +3246,14 @@
+                 next = p1 = &figure->vertices[i + 1];
+             next_prev = p0;
+ 
+-            if (!d2d_geometry_outline_add_line_segment(geometry, p0, p1))
++            if (!skip && !d2d_geometry_outline_add_line_segment(geometry, p0, p1))
+             {
+                 ERR("Failed to add line segment.\n");
+                 return FALSE;
+             }
+         }
+ 
+-        if (i || figure_end == D2D1_FIGURE_END_CLOSED)
++        if (!skip && !skipped && (i || figure_end == D2D1_FIGURE_END_CLOSED))
+         {
+             D2D1_POINT_2F q_next, q_prev;
+ 
+@@ -3356,7 +3395,7 @@
+         return;
+     }
+ 
+-    if (flags != D2D1_PATH_SEGMENT_NONE)
++    if (flags & D2D1_PATH_SEGMENT_FORCE_ROUND_LINE_JOIN)
+         FIXME("Ignoring flags %#x.\n", flags);
+ 
+     geometry->u.path.segment_flags = flags;
+@@ -3452,7 +3491,7 @@
+     }
+ 
+     figure = &geometry->u.path.figures[geometry->u.path.figure_count - 1];
+-    d2d_figure_end(figure, figure_end);
++    d2d_figure_end(figure, figure_end, geometry->u.path.segment_flags);
+ 
+     if (figure_end == D2D1_FIGURE_END_CLOSED)
+         ++geometry->u.path.segment_count;
+@@ -4035,10 +4074,11 @@
  static HRESULT STDMETHODCALLTYPE d2d_path_geometry_GetWidenedBounds(ID2D1PathGeometry1 *iface, float stroke_width,
          ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform, float tolerance, D2D1_RECT_F *bounds)
  {
@@ -3850,7 +3996,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_path_geometry_StrokeContainsPoint(ID2D1PathGeometry1 *iface,
-@@ -4055,7 +4056,8 @@
+@@ -4055,7 +4095,8 @@
              iface, debug_d2d_point_2f(&point), stroke_width, stroke_style, transform, tolerance, contains);
  
      if (stroke_style)
@@ -3860,7 +4006,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  
      if (!transform)
          transform = &identity;
-@@ -4152,10 +4154,10 @@
+@@ -4152,10 +4193,10 @@
  static HRESULT STDMETHODCALLTYPE d2d_path_geometry_CompareWithGeometry(ID2D1PathGeometry1 *iface,
          ID2D1Geometry *geometry, const D2D1_MATRIX_3X2_F *transform, float tolerance, D2D1_GEOMETRY_RELATION *relation)
  {
@@ -3873,7 +4019,45 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static void d2d_geometry_flatten_cubic(ID2D1SimplifiedGeometrySink *sink, const D2D1_POINT_2F *p0,
-@@ -4422,18 +4424,18 @@
+@@ -4213,6 +4254,7 @@
+     size_t i, bezier_idx;
+     D2D1_FIGURE_END end;
+     D2D1_POINT_2F p;
++    bool skip = false;
+ 
+     for (i = 0; i < figure->vertex_count; ++i)
+     {
+@@ -4236,6 +4278,13 @@
+                 || d2d_vertex_type_is_split_bezier(next_type))
+             continue;
+ 
++        if (d2d_figure_segment_unstroked(figure, i - 1) != skip)
++        {
++            skip = !skip;
++            ID2D1SimplifiedGeometrySink_SetSegmentFlags(sink, skip
++                    ? D2D1_PATH_SEGMENT_FORCE_UNSTROKED : D2D1_PATH_SEGMENT_NONE);
++        }
++
+         switch (type)
+         {
+             case D2D_VERTEX_TYPE_LINE:
+@@ -4276,7 +4325,15 @@
+     }
+ 
+     end = figure->flags & D2D_FIGURE_FLAG_CLOSED ? D2D1_FIGURE_END_CLOSED : D2D1_FIGURE_END_OPEN;
++    if (figure->vertex_count && d2d_figure_segment_unstroked(figure, figure->vertex_count - 1) != skip)
++    {
++        skip = !skip;
++        ID2D1SimplifiedGeometrySink_SetSegmentFlags(sink, skip
++                ? D2D1_PATH_SEGMENT_FORCE_UNSTROKED : D2D1_PATH_SEGMENT_NONE);
++    }
+     ID2D1SimplifiedGeometrySink_EndFigure(sink, end);
++    if (skip)
++        ID2D1SimplifiedGeometrySink_SetSegmentFlags(sink, D2D1_PATH_SEGMENT_NONE);
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d2d_path_geometry_Simplify(ID2D1PathGeometry1 *iface,
+@@ -4422,18 +4479,18 @@
          ID2D1Geometry *geometry, D2D1_COMBINE_MODE combine_mode, const D2D1_MATRIX_3X2_F *transform,
          float tolerance, ID2D1SimplifiedGeometrySink *sink)
  {
@@ -3896,7 +4080,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_path_geometry_ComputeArea(ID2D1PathGeometry1 *iface,
-@@ -4449,28 +4451,28 @@
+@@ -4449,28 +4506,28 @@
  static HRESULT STDMETHODCALLTYPE d2d_path_geometry_ComputeLength(ID2D1PathGeometry1 *iface,
          const D2D1_MATRIX_3X2_F *transform, float tolerance, float *length)
  {
@@ -3931,7 +4115,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_path_geometry_Open(ID2D1PathGeometry1 *iface, ID2D1GeometrySink **sink)
-@@ -4803,50 +4805,92 @@
+@@ -4803,50 +4860,92 @@
      ID2D1Factory_AddRef(*factory = geometry->factory);
  }
  
@@ -4034,7 +4218,16 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static void d2d_ellipse_to_segments(const D2D1_ELLIPSE *ellipse, D2D1_POINT_2F *start_point,
-@@ -4937,18 +4981,18 @@
+@@ -4915,7 +5014,7 @@
+         d2d_figure_cleanup(&figure);
+         return E_OUTOFMEMORY;
+     }
+-    d2d_figure_end(&figure, D2D1_FIGURE_END_CLOSED);
++    d2d_figure_end(&figure, D2D1_FIGURE_END_CLOSED, 0);
+ 
+     d2d_figure_simplify(&figure, option, transform, tolerance, sink);
+     d2d_figure_cleanup(&figure);
+@@ -4937,18 +5036,18 @@
          ID2D1Geometry *geometry, D2D1_COMBINE_MODE combine_mode, const D2D1_MATRIX_3X2_F *transform,
          float tolerance, ID2D1SimplifiedGeometrySink *sink)
  {
@@ -4057,7 +4250,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_ellipse_geometry_ComputeArea(ID2D1EllipseGeometry *iface,
-@@ -4964,29 +5008,29 @@
+@@ -4964,29 +5063,29 @@
  static HRESULT STDMETHODCALLTYPE d2d_ellipse_geometry_ComputeLength(ID2D1EllipseGeometry *iface,
          const D2D1_MATRIX_3X2_F *transform, float tolerance, float *length)
  {
@@ -4093,7 +4286,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static void STDMETHODCALLTYPE d2d_ellipse_geometry_GetEllipse(ID2D1EllipseGeometry *iface, D2D1_ELLIPSE *ellipse)
-@@ -5206,10 +5250,11 @@
+@@ -5206,10 +5305,11 @@
          float stroke_width, ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform,
          float tolerance, D2D1_RECT_F *bounds)
  {
@@ -4107,7 +4300,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_rectangle_geometry_StrokeContainsPoint(ID2D1RectangleGeometry *iface,
-@@ -5229,7 +5274,8 @@
+@@ -5229,7 +5329,8 @@
              iface, debug_d2d_point_2f(&point), stroke_width, stroke_style, transform, tolerance, contains);
  
      if (stroke_style)
@@ -4117,7 +4310,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  
      tolerance = fabsf(tolerance);
  
-@@ -5320,10 +5366,10 @@
+@@ -5320,10 +5421,10 @@
  static HRESULT STDMETHODCALLTYPE d2d_rectangle_geometry_CompareWithGeometry(ID2D1RectangleGeometry *iface,
          ID2D1Geometry *geometry, const D2D1_MATRIX_3X2_F *transform, float tolerance, D2D1_GEOMETRY_RELATION *relation)
  {
@@ -4130,7 +4323,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_rectangle_geometry_Simplify(ID2D1RectangleGeometry *iface,
-@@ -5373,18 +5419,18 @@
+@@ -5373,18 +5474,18 @@
          ID2D1Geometry *geometry, D2D1_COMBINE_MODE combine_mode, const D2D1_MATRIX_3X2_F *transform,
          float tolerance, ID2D1SimplifiedGeometrySink *sink)
  {
@@ -4153,7 +4346,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_rectangle_geometry_ComputeArea(ID2D1RectangleGeometry *iface,
-@@ -5419,29 +5465,29 @@
+@@ -5419,29 +5520,29 @@
  static HRESULT STDMETHODCALLTYPE d2d_rectangle_geometry_ComputeLength(ID2D1RectangleGeometry *iface,
          const D2D1_MATRIX_3X2_F *transform, float tolerance, float *length)
  {
@@ -4189,7 +4382,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static void STDMETHODCALLTYPE d2d_rectangle_geometry_GetRect(ID2D1RectangleGeometry *iface, D2D1_RECT_F *rect)
-@@ -5648,48 +5694,81 @@
+@@ -5648,48 +5749,81 @@
  static HRESULT STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_GetBounds(ID2D1RoundedRectangleGeometry *iface,
          const D2D1_MATRIX_3X2_F *transform, D2D1_RECT_F *bounds)
  {
@@ -4281,7 +4474,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static inline void d2d_point_translate(D2D1_POINT_2F *point, float x, float y)
-@@ -5708,28 +5787,30 @@
+@@ -5708,28 +5842,30 @@
  static void d2d_rounded_rectangle_get_segments(const D2D1_ROUNDED_RECT *r,
          D2D1_BEZIER_SEGMENT segments[4], D2D1_POINT_2F points[4])
  {
@@ -4321,7 +4514,16 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_Simplify(ID2D1RoundedRectangleGeometry *iface,
-@@ -5784,18 +5865,18 @@
+@@ -5762,7 +5898,7 @@
+         return E_OUTOFMEMORY;
+     }
+ 
+-    d2d_figure_end(&figure, D2D1_FIGURE_END_CLOSED);
++    d2d_figure_end(&figure, D2D1_FIGURE_END_CLOSED, 0);
+ 
+     d2d_figure_simplify(&figure, option, transform, tolerance, sink);
+     d2d_figure_cleanup(&figure);
+@@ -5784,18 +5920,18 @@
          ID2D1RoundedRectangleGeometry *iface, ID2D1Geometry *geometry, D2D1_COMBINE_MODE combine_mode,
          const D2D1_MATRIX_3X2_F *transform, float tolerance, ID2D1SimplifiedGeometrySink *sink)
  {
@@ -4344,7 +4546,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_ComputeArea(ID2D1RoundedRectangleGeometry *iface,
-@@ -5811,29 +5892,29 @@
+@@ -5811,29 +5947,29 @@
  static HRESULT STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_ComputeLength(ID2D1RoundedRectangleGeometry *iface,
          const D2D1_MATRIX_3X2_F *transform, float tolerance, float *length)
  {
@@ -4380,7 +4582,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static void STDMETHODCALLTYPE d2d_rounded_rectangle_geometry_GetRoundedRect(ID2D1RoundedRectangleGeometry *iface,
-@@ -6083,32 +6164,22 @@
+@@ -6083,32 +6219,22 @@
          float stroke_width, ID2D1StrokeStyle *stroke_style, const D2D1_MATRIX_3X2_F *transform,
          float tolerance, D2D1_RECT_F *bounds)
  {
@@ -4418,7 +4620,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_transformed_geometry_FillContainsPoint(ID2D1TransformedGeometry *iface,
-@@ -6130,10 +6201,10 @@
+@@ -6130,10 +6256,10 @@
  static HRESULT STDMETHODCALLTYPE d2d_transformed_geometry_CompareWithGeometry(ID2D1TransformedGeometry *iface,
          ID2D1Geometry *geometry, const D2D1_MATRIX_3X2_F *transform, float tolerance, D2D1_GEOMETRY_RELATION *relation)
  {
@@ -4431,7 +4633,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_transformed_geometry_Simplify(ID2D1TransformedGeometry *iface,
-@@ -6172,18 +6243,18 @@
+@@ -6172,18 +6298,18 @@
          ID2D1Geometry *geometry, D2D1_COMBINE_MODE combine_mode, const D2D1_MATRIX_3X2_F *transform,
          float tolerance, ID2D1SimplifiedGeometrySink *sink)
  {
@@ -4454,7 +4656,7 @@ and geometry_ops.c are next to this patch. For Wine 11.23's d2d1.
  }
  
  static HRESULT STDMETHODCALLTYPE d2d_transformed_geometry_ComputeArea(ID2D1TransformedGeometry *iface,
-@@ -6204,29 +6275,29 @@
+@@ -6204,29 +6330,29 @@
  static HRESULT STDMETHODCALLTYPE d2d_transformed_geometry_ComputeLength(ID2D1TransformedGeometry *iface,
          const D2D1_MATRIX_3X2_F *transform, float tolerance, float *length)
  {

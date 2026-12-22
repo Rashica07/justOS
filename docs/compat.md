@@ -874,7 +874,8 @@ funziona.
 con `/VERYSILENT` e apre la pagina iniziale con Documento, Foglio di
 calcolo, Presentazione e PDF (`scripts/gui/winapps45.steps`). HandBrake
 (WPF) chiede il runtime desktop di .NET 10: con quello installato
-(`/install /quiet`) apre la sua finestra principale. Joplin (Electron)
+(`/install /quiet`) apre la sua finestra principale, nel suo aspetto scuro
+(il prefisso dice a Windows che il tema è scuro, `winelook.py`). Joplin (Electron)
 rifiuta gli switch che non conosce ("Unknown flag:
 --disable-gpu-compositing"), tranne `--disable-gpu`, e smette di leggerli
 alla prima parola senza trattino: `ntdll-chromium-nogpu.patch` gli passa

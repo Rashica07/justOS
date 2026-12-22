@@ -1,0 +1,17 @@
+# What stops PowerToys' setup: its logs, which are in UTF-16.
+# download powertoys.exe gh:microsoft/PowerToys:PowerToysSetup-[0-9.]+-x64\.exe
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 150
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial export WINEDEBUG=err+all,fixme+msi,fixme+wintrust,fixme+appxdeploymentclient
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\powertoys.exe' /quiet /norestart /log 'Z:\home\powertoys.txt' 2>/home/powertoys.log; echo inst-powertoys=$?; for f in /home/powertoys*.txt; do echo log $f; tr -d '\000' < $f | cut -c1-300 | tail -n 130; done; echo wine-says; grep -a -v -E 'winediag|init_peb' /home/powertoys.log | sed 's/fixme/fxm/' | cut -c1-240 | tail -n 60; echo powertoys-listed"
+until 1200 powertoys-listed
+shot powertoys
+serial shutdown
+wait 30

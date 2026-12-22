@@ -9,14 +9,18 @@ serial ./wine64 wineboot --init
 wait 150
 serial export WAYLAND_DISPLAY=wayland-0
 serial export XDG_RUNTIME_DIR=/home/tmp
-serial export WINEDEBUG=err+all,fixme+all,+d2d,+eventlog
+serial export WINEDEBUG=err+all,fixme+all,+d2d,+dxgi,warn+d3d11,+seh
+serial export DOTNET_LegacyExceptionHandling=1
 serial cd sys:/usr/bin
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\pdn\paintdotnet.exe' 2>/home/pdn.log; echo pdn-ended=$?" &
 wait 150
 shot paintnet
-serial ./sh -c "echo before-the-end; grep -a -n -m1 -E 'AccessViolation|Unhandled exception|ReportEventW' /home/pdn.log; grep -a -m1 -B70 -E 'AccessViolation|Unhandled exception|ReportEventW' /home/pdn.log | sed 's/fixme/fxm/' | cut -c1-220"
-wait 10
-serial ./sh -c "echo effects; grep -a -E '(warn|fixme|err):d2d' /home/pdn.log | sed 's/^[0-9a-f]*://; s/fixme/fxm/; s/0x[0-9A-Fa-f]*/P/g; s/00000[0-9A-Fa-f]*/P/g' | sort | uniq -c | sort -rn | head -n 120"
+# The window's thread, until it wrote its report: the calls and what was thrown.
+serial ./sh -c "echo before-the-end; T=$(grep -a -m1 -o -E '^[0-9a-f]+:trace:d2d:D2D1CreateFactory' /home/pdn.log | cut -d: -f1); echo thread $T; grep -a -E '^'$T':' /home/pdn.log | grep -a -v -E 'AddRef|_Release|QueryInterface|geometry_sink|SetSegment|RtlLookup|RtlVirtual|solid_color|state_block|trace:seh:.*(  r|xmm| rax| rbx| rsi| r8|dump)' | sed 's/fixme/fxm/' | cut -c1-200 | tail -n 260"
+wait 15
+serial ./sh -c "echo thrown; grep -a -n -E 'code=(e0434352|c0000005)|info\[0\]=' /home/pdn.log | cut -c1-160 | tail -n 60; echo warned; grep -a -E '(warn|err):(dxgi|d3d11|d3d)' /home/pdn.log | cut -c6-200 | sort | uniq -c | sort -rn | head -n 40"
+wait 15
+serial ./sh -c "echo effects; grep -a -E '(warn|fixme|err):d2d' /home/pdn.log | sed 's/^[0-9a-f]*://; s/fixme/fxm/; s/hr 0x/hr :/g; s/0x[0-9A-Fa-f]*/P/g; s/00000[0-9A-Fa-f]*/P/g' | sort | uniq -c | sort -rn | head -n 120"
 wait 10
 serial ./sh -c "echo others; grep -a -v -E 'd2d|winediag|init_peb' /home/pdn.log | sed 's/fixme/fxm/' | cut -c1-280 | tail -n 150"
 wait 10

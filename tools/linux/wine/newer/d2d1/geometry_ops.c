@@ -926,6 +926,9 @@ struct d2d_polyline_sink
     ID2D1SimplifiedGeometrySink ID2D1SimplifiedGeometrySink_iface;
     struct d2d_polylines *out;
     struct d2d_polyline *line;
+    /* For a stroke, the segments without one are left out: the line is cut there. */
+    bool stroke, skip, cut;
+    D2D1_POINT_2F start;
 };
 
 static struct d2d_polyline_sink *impl_from_sink(ID2D1SimplifiedGeometrySink *iface)
@@ -963,6 +966,9 @@ static void STDMETHODCALLTYPE polyline_sink_SetFillMode(ID2D1SimplifiedGeometryS
 
 static void STDMETHODCALLTYPE polyline_sink_SetSegmentFlags(ID2D1SimplifiedGeometrySink *iface, D2D1_PATH_SEGMENT flags)
 {
+    struct d2d_polyline_sink *sink = impl_from_sink(iface);
+
+    sink->skip = sink->stroke && (flags & D2D1_PATH_SEGMENT_FORCE_UNSTROKED);
 }
 
 static void STDMETHODCALLTYPE polyline_sink_BeginFigure(ID2D1SimplifiedGeometrySink *iface,
@@ -972,6 +978,8 @@ static void STDMETHODCALLTYPE polyline_sink_BeginFigure(ID2D1SimplifiedGeometryS
 
     sink->line = polylines_add(sink->out, begin == D2D1_FIGURE_BEGIN_FILLED, false);
     polyline_add(sink->out, sink->line, start.x, start.y);
+    sink->start = start;
+    sink->cut = false;
 }
 
 static void STDMETHODCALLTYPE polyline_sink_AddLines(ID2D1SimplifiedGeometrySink *iface,
@@ -981,7 +989,17 @@ static void STDMETHODCALLTYPE polyline_sink_AddLines(ID2D1SimplifiedGeometrySink
     UINT32 i;
 
     for (i = 0; i < count; ++i)
+    {
+        if (sink->skip)
+        {
+            sink->cut = true;
+            if (sink->line && sink->line->count > 1)
+                sink->line = polylines_add(sink->out, sink->line->filled, false);
+            else if (sink->line)
+                sink->line->count = 0;
+        }
         polyline_add(sink->out, sink->line, points[i].x, points[i].y);
+    }
 }
 
 static void STDMETHODCALLTYPE polyline_sink_AddBeziers(ID2D1SimplifiedGeometrySink *iface,
@@ -997,7 +1015,14 @@ static void STDMETHODCALLTYPE polyline_sink_EndFigure(ID2D1SimplifiedGeometrySin
 {
     struct d2d_polyline_sink *sink = impl_from_sink(iface);
 
-    if (sink->line)
+    if (sink->line && (sink->cut || sink->skip))
+    {
+        if (end == D2D1_FIGURE_END_CLOSED && !sink->skip)
+            polyline_add(sink->out, sink->line, sink->start.x, sink->start.y);
+        if (sink->line->count < 2)
+            sink->line->count = 0;
+    }
+    else if (sink->line)
         sink->line->closed = end == D2D1_FIGURE_END_CLOSED;
     sink->line = NULL;
 }
@@ -1038,9 +1063,9 @@ static float geometry_scale(const D2D1_MATRIX_3X2_F *m)
 }
 
 static HRESULT geometry_flatten(ID2D1Geometry *geometry, const D2D1_MATRIX_3X2_F *transform,
-        float tolerance, struct d2d_polylines *out)
+        float tolerance, bool stroke, struct d2d_polylines *out)
 {
-    struct d2d_polyline_sink sink = {.out = out};
+    struct d2d_polyline_sink sink = {.out = out, .stroke = stroke};
     HRESULT hr;
 
     memset(out, 0, sizeof(*out));
@@ -1080,9 +1105,9 @@ HRESULT d2d_geometry_combine(ID2D1Geometry *geometry, ID2D1Geometry *other, D2D1
     HRESULT hr;
 
     tolerance = geometry_tolerance(tolerance);
-    if (FAILED(hr = geometry_flatten(geometry, NULL, tolerance, &a)))
+    if (FAILED(hr = geometry_flatten(geometry, NULL, tolerance, false, &a)))
         return hr;
-    if (SUCCEEDED(hr = geometry_flatten(other, transform, tolerance, &b)))
+    if (SUCCEEDED(hr = geometry_flatten(other, transform, tolerance, false, &b)))
     {
         if (SUCCEEDED(hr = polylines_combine(&a, &b, mode, &out)))
         {
@@ -1101,7 +1126,7 @@ HRESULT d2d_geometry_outline(ID2D1Geometry *geometry, const D2D1_MATRIX_3X2_F *t
     struct d2d_polylines a, out;
     HRESULT hr;
 
-    if (FAILED(hr = geometry_flatten(geometry, transform, geometry_tolerance(tolerance), &a)))
+    if (FAILED(hr = geometry_flatten(geometry, transform, geometry_tolerance(tolerance), false, &a)))
         return hr;
     if (SUCCEEDED(hr = polylines_combine(&a, NULL, D2D1_COMBINE_MODE_UNION, &out)))
     {
@@ -1124,9 +1149,9 @@ HRESULT d2d_geometry_compare(ID2D1Geometry *geometry, ID2D1Geometry *other, cons
 
     *relation = D2D1_GEOMETRY_RELATION_UNKNOWN;
     tolerance = geometry_tolerance(tolerance);
-    if (FAILED(hr = geometry_flatten(geometry, NULL, tolerance, &a)))
+    if (FAILED(hr = geometry_flatten(geometry, NULL, tolerance, false, &a)))
         return hr;
-    if (FAILED(hr = geometry_flatten(other, transform, tolerance, &b)))
+    if (FAILED(hr = geometry_flatten(other, transform, tolerance, false, &b)))
     {
         polylines_cleanup(&a);
         return hr;
@@ -1167,7 +1192,7 @@ HRESULT d2d_geometry_length(ID2D1Geometry *geometry, const D2D1_MATRIX_3X2_F *tr
     struct d2d_polylines a;
     HRESULT hr;
 
-    if (FAILED(hr = geometry_flatten(geometry, transform, geometry_tolerance(tolerance), &a)))
+    if (FAILED(hr = geometry_flatten(geometry, transform, geometry_tolerance(tolerance), false, &a)))
         return hr;
     *length = polylines_length(&a);
     polylines_cleanup(&a);
@@ -1183,7 +1208,7 @@ HRESULT d2d_geometry_point_at_length(ID2D1Geometry *geometry, float length, cons
     size_t i, j;
     HRESULT hr;
 
-    if (FAILED(hr = geometry_flatten(geometry, transform, geometry_tolerance(tolerance), &a)))
+    if (FAILED(hr = geometry_flatten(geometry, transform, geometry_tolerance(tolerance), false, &a)))
         return hr;
 
     length = max(length, 0.0f);
@@ -1236,7 +1261,7 @@ static HRESULT geometry_stroke(ID2D1Geometry *geometry, float width, ID2D1Stroke
     }
     tolerance /= geometry_scale(transform);
 
-    if (FAILED(hr = geometry_flatten(geometry, before, tolerance, &a)))
+    if (FAILED(hr = geometry_flatten(geometry, before, tolerance, true, &a)))
         return hr;
     hr = polylines_widen(&a, width, style, tolerance, out);
     polylines_cleanup(&a);

@@ -899,6 +899,26 @@ static void geometries(void)
     check("round cap", 13, 20, 0xffff0000, 1); check("round cap", 12, 12, 0xff000000, 1); check("round cap", 47, 20, 0xffff0000, 1);
     begin(0, 0, 0, 1); dc->DrawRectangle(rc(20, 20, 44, 44), solid(0, 1, 0, 1), 16, round); end();
     check("round join", 32, 14, 0xff00ff00, 1); check("round join", 13, 13, 0xff000000, 1); check("round join", 32, 32, 0xff000000, 1);
+
+    /* A square of which the left and the bottom sides are not stroked. */
+    path = path_of([](ID2D1GeometrySink *sink, void *, void *) {
+        D2D1_POINT_2F start = {16, 16}, to[] = {{48, 16}, {48, 48}, {16, 48}, {16, 16}};
+        sink->BeginFigure(start, D2D1_FIGURE_BEGIN_FILLED);
+        sink->AddLines(to, 2);
+        sink->SetSegmentFlags(D2D1_PATH_SEGMENT_FORCE_UNSTROKED);
+        sink->AddLines(to + 2, 2);
+        sink->EndFigure(D2D1_FIGURE_END_CLOSED);
+        return S_OK;
+    }, NULL, NULL);
+    for (i = 0; i < 2; ++i)
+    {
+        begin(0, 0, 0, 1); dc->DrawGeometry(path, solid(0, 1, 0, 1), 4, i ? round : NULL); end();
+        check("stroked side", 32, 16, 0xff00ff00, 1); check("stroked side", 48, 32, 0xff00ff00, 1);
+        check("unstroked side", 32, 48, 0xff000000, 1); check("unstroked side", 16, 32, 0xff000000, 1);
+    }
+    begin(0, 0, 0, 1); dc->FillGeometry(path, solid(0, 0, 1, 1)); end();
+    check("unstroked, filled", 20, 40, 0xff0000ff, 1);
+    path->Release();
 }
 
 int main(void)
