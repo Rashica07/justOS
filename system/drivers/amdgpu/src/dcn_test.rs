@@ -42,6 +42,9 @@ struct State {
     /// The transmitter's and the clock's calls: PHY, action, mode, lanes, 10 kHz.
     calls: Vec<(u32, u32, u32, u32, u32)>,
     clocks: Vec<[u32; 3]>,
+    /// The clock's source and the hot plug pin of the transmitters lit in the
+    /// older form.
+    configs: HashMap<u32, u32>,
     /// The front ends' set-ups, and the timings, by timing generator.
     streams: Vec<[u32; 3]>,
     timings: HashMap<u32, [u32; 5]>,
@@ -114,6 +117,9 @@ impl State {
         BASE[(v >> 24) as usize] + (v & 0xff_ffff)
     }
     fn f(&self, r: usize, n: usize, f: usize) -> u32 {
+        if self.v.regs[r].get(n).is_none_or(|x| *x == 0) {
+            return 0;
+        }
         let (s, w) = (self.v.fields[f] & 0xff, self.v.fields[f] >> 8);
         (self.mem.get(&self.at(r, n)).copied().unwrap_or(0) as u64 >> s & ((1u64 << w) - 1)) as u32
     }
@@ -345,19 +351,27 @@ impl Card for Fake {
         let s = &mut *s;
         s.mem.insert(a, v);
         if (TRANSMITTER..TRANSMITTER + 3).contains(&a) {
-            if a == TRANSMITTER + 2 {
+            if a == TRANSMITTER + 2 && shared_plls(s.v) {
+                let (p, q) = (s.mem[&TRANSMITTER], s.mem[&(TRANSMITTER + 1)]);
+                let (phy, action) = (p >> 16 & 0xff, p >> 24);
+                if action == 1 {
+                    s.configs.insert(phy, q >> 24);
+                }
+                let mode = if v >> 8 != 0 { v >> 8 } else { q >> 16 & 0xff };
+                s.transmitter(phy | action << 8 | mode << 16 | (q & 0xff) << 24, p & 0xffff);
+            } else if a == TRANSMITTER + 2 {
                 let (p, clock) = (s.mem[&TRANSMITTER], s.mem[&(TRANSMITTER + 1)]);
                 s.transmitter(p, clock);
             }
             return;
         }
-        if (CLOCK..CLOCK + 3).contains(&a) {
-            if a == CLOCK + 2 {
-                s.clocks.push([s.mem[&CLOCK], s.mem[&(CLOCK + 1)], v]);
+        if (CLOCK..CLOCK + 4).contains(&a) {
+            if a == CLOCK + 2 + shared_plls(s.v) as u32 {
+                s.clocks.push([s.mem[&CLOCK], s.mem[&(CLOCK + 1)], s.mem[&(CLOCK + 2)]]);
             }
             return;
         }
-        if (STREAM..=GATE).contains(&a) {
+        if (STREAM..=GATE + 1).contains(&a) {
             let word = |s: &State, a: u32| s.mem[&a];
             use regs::{CRTC0_CRTC_BLANK_CONTROL as B, CRTC0_CRTC_CONTROL as R};
             if a == STREAM + 2 {
@@ -509,7 +523,7 @@ fn bios(ddc: [u32; 2], hpd: u32) -> Vec<u8> {
 }
 
 /// The same video BIOS as cards before Vega have it.
-fn older(b: &mut [u8], ddc: [u32; 2], hpd: u32) {
+fn older(v: &Version, b: &mut [u8], ddc: [u32; 2], hpd: u32) {
     fn put(b: &mut [u8], at: usize, v: &[u16]) {
         for (i, v) in v.iter().enumerate() {
             b[at + i * 2..][..2].copy_from_slice(&v.to_le_bytes());
@@ -520,11 +534,24 @@ fn older(b: &mut [u8], ddc: [u32; 2], hpd: u32) {
     // Power gating.
     put(b, 0x204 + 13 * 2, &[0x4f0]);
     b[0x4f0..][..12].copy_from_slice(&[12, 0, 2, 1, 0, 4, 1, 1, GATE as u8, (GATE >> 8) as u8, 0, 91]);
+    if shared_plls(v) {
+        (b[0x403], b[0x483]) = (5, if v.name == "DCE 10.0" { 4 } else { 5 });
+        b[0x440..][..27].copy_from_slice(&[27, 0, 1, 6, 0, 16, 1, 1, 0x10, 0xf0, 0, 1, 1, 0x11, 0xf0, 1, 1, 1, 0x12, 0xf0, 2, 1, 1, 0x13, 0xf0, 3, 91]);
+        // The PLL gives what it is asked for: the clock without the rest.
+        put(b, 0x204 + 17 * 2, &[0x800]);
+        b[0x800..][..14].copy_from_slice(&[14, 0, 1, 3, 0, 8, 8, 5, 0, 0xff, 0xff, 0, 0, 91]);
+        put(b, 0x204 + 65 * 2, &[0x820]);
+        b[0x820..][..12].copy_from_slice(&[12, 0, 1, 3, 0, 8, 1, 1, (GATE + 1) as u8, (GATE >> 8) as u8, 0, 91]);
+    }
     // Clocks, in units of 10 kHz.
     put(b, 0x304 + 4 * 2, &[0x500]);
     put(b, 0x500, &[100, 0x202]);
     put(b, 0x500 + 20, &[(365_000u32 & 0xffff) as u16, (365_000u32 >> 16) as u16]);
-    put(b, 0x500 + 82, &[2_700]);
+    put(b, 0x500 + 32, &[(300_000u32 & 0xffff) as u16, (300_000u32 >> 16) as u16]);
+    put(b, 0x500 + 56, &[(150_000u32 & 0xffff) as u16, (150_000u32 >> 16) as u16]);
+    put(b, 0x500 + 74, &[1_350, 2_700]);
+    // DisplayPort's own clock: the oldest card here has none.
+    put(b, 0x500 + 82, &[2_700, 0, if v.name == "DCE 10.0" { 0 } else { 10_000 }]);
     // I2C lines 1 and 2, hot plug pins.
     put(b, 0x304 + 10 * 2, &[0x580]);
     put(b, 0x580, &[4 + 27 * 3, 0x101]);
@@ -544,6 +571,14 @@ fn older(b: &mut [u8], ddc: [u32; 2], hpd: u32) {
         b[0x700 + records as usize..][..10].copy_from_slice(&[1, 4, 0x91 + n, 0, 2, 4, 1 + n, 0, 0xff, 0]);
         b[0x710 + records as usize..][..6].copy_from_slice(&[20, 4, 6, 0, 0xff, 0]);
     }
+}
+
+fn shared_plls(v: &Version) -> bool {
+    matches!(v.name, "DCE 10.0" | "DCE 11.0")
+}
+
+fn before_vega(v: &Version) -> bool {
+    old(v) && v.name != "DCE 12.0"
 }
 
 fn old(v: &Version) -> bool {
@@ -585,6 +620,7 @@ fn card_with(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]))
         hpd: [true, true, false, false, false, false],
         calls: Vec::new(),
         clocks: Vec::new(),
+        configs: HashMap::new(),
         streams: Vec::new(),
         timings: HashMap::new(),
         on: HashSet::from([0]),
@@ -609,8 +645,8 @@ fn card_with(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]))
     s.set(DP0_DP_VID_STREAM_CNTL::REG, 0, DP0_DP_VID_STREAM_CNTL::DP_VID_STREAM_ENABLE, 1);
     let ddc = [s.at(DC_GPIO_DDC1_A::REG, 0), s.at(DC_GPIO_DDC1_A::REG, 1)];
     let mut rom = bios(ddc, 0x5db5);
-    if v.name == "DCE 11.2" {
-        older(&mut rom, ddc, 0x5db5);
+    if before_vega(v) {
+        older(v, &mut rom, ddc, 0x5db5);
     }
     let mut dmub = None;
     if recent(v) {
@@ -634,7 +670,9 @@ fn card_with(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]))
     (fake, d)
 }
 
-const ALL: [&Version; 15] = [
+const ALL: [&Version; 17] = [
+    &regs::DCE_10_0,
+    &regs::DCE_11_0,
     &regs::DCE_11_2,
     &regs::DCE_12_0,
     &regs::DCN_1_0,
@@ -806,8 +844,8 @@ fn raven_keeps_the_firmwares_full_clock() {
 }
 
 #[test]
-fn vega_and_polaris_light_two_monitors() {
-    for v in [&regs::DCE_12_0, &regs::DCE_11_2] {
+fn engines_before_dcn_light_two_monitors() {
+    for v in [&regs::DCE_10_0, &regs::DCE_11_0, &regs::DCE_12_0, &regs::DCE_11_2] {
         dce_lights_two_monitors(v);
     }
 }
@@ -816,17 +854,17 @@ fn dce_lights_two_monitors(v: &'static Version) {
     use regs::*;
     let (fake, d) = card(v, 540_000);
     let mut d = d.unwrap();
-    assert_eq!(d.ref_khz, if v.name == "DCE 11.2" { 27_000 } else { 100_000 });
-    assert!(d.outs.iter().all(|o| o.max_rate == if v.name == "DCE 11.2" { 540_000 } else { 810_000 }));
+    assert_eq!(d.ref_khz, if before_vega(v) { 27_000 } else { 100_000 });
+    assert!(d.outs.iter().all(|o| o.max_rate == if before_vega(v) { 540_000 } else { 810_000 }));
     let fb = Surface { address: 0x80_0400_0000, pitch: 3840, height: 1080 };
     d.show(&[(0, 0, 0, 1920, 1080), (1, 1920, 0, 1280, 720)], &fb).unwrap_or_else(|e| panic!("{e} {:?}", d.notes));
     assert_eq!(d.lit.len(), 2, "{:?}", d.notes);
     {
         let s = fake.0.borrow();
-        if v.name == "DCE 11.2" {
+        if before_vega(v) {
             // Linear, and the second pipe's power was the last switched on.
             assert_eq!(s.f(DCP0_GRPH_CONTROL::REG, 0, DCP0_GRPH_CONTROL::GRPH_ARRAY_MODE), 1);
-            assert_eq!(s.f(DVMM_PTE_REQ::REG, 0, DVMM_PTE_REQ::MAX_PTEREQ_TO_ISSUE), 255);
+            assert_eq!(s.f(DVMM_PTE_REQ::REG, 0, DVMM_PTE_REQ::MAX_PTEREQ_TO_ISSUE), if v.name == "DCE 10.0" { 0 } else { 255 });
             assert_eq!(s.mem[&GATE] & 0xffff, 1);
         }
         for n in 0..2 {
@@ -840,18 +878,39 @@ fn dce_lights_two_monitors(v: &'static Version) {
             assert_eq!(s.mem[&s.at(DCP0_GRPH_PITCH::REG, n)], 3840);
             assert_eq!(s.f(SCL0_VIEWPORT_START::REG, n, SCL0_VIEWPORT_START::VIEWPORT_X_START), n as u32 * 1920);
             // DisplayPort's divider for the first, the PLL of PHY B for the other.
-            assert_eq!(s.f(OTG0_PIXEL_RATE_CNTL::REG, n, OTG0_PIXEL_RATE_CNTL::DP_DTO0_ENABLE), 1 - n as u32);
+            if !shared_plls(v) {
+                assert_eq!(s.f(OTG0_PIXEL_RATE_CNTL::REG, n, OTG0_PIXEL_RATE_CNTL::DP_DTO0_ENABLE), 1 - n as u32);
+            }
             assert_eq!(s.f(DIG0_DIG_FE_CNTL::REG, n, DIG0_DIG_FE_CNTL::DIG_SOURCE_SELECT), n as u32);
             assert_eq!(s.f(DIG0_DIG_BE_CNTL::REG, n, DIG0_DIG_BE_CNTL::DIG_MODE), [0, 3][n]);
         }
         use CRTC0_PHYPLL_PIXEL_RATE_CNTL as P;
-        assert_eq!(s.f(P::REG, 1, P::CRTC0_PHYPLL_PIXEL_RATE_SOURCE), 1);
+        if !shared_plls(v) {
+            assert_eq!(s.f(P::REG, 1, P::CRTC0_PHYPLL_PIXEL_RATE_SOURCE), 1);
+        }
         // The width divides by four lanes.
         assert_eq!(s.f(CRTC0_CRTC_CONTROL::REG, 0, CRTC0_CRTC_CONTROL::CRTC_HBLANK_EARLY_CONTROL), 4);
         let whole = [1920 | 280 << 16, 1080 | 45 << 16, 88 | 44 << 16, 4 | 5 << 16, 0];
         assert_eq!(s.timings[&0], whole);
-        assert_eq!(s.clocks, [[1_485_000, 11 | 0x1e << 8, 0], [1_485_000, 21 | 0x1e << 8 | 3 << 16, 1]]);
-        assert_eq!(s.streams, [[1 | 0x0f << 8 | 3 << 16 | 4 << 24, 14_850, 2]]);
+        // The older form has a PLL (names 2, 0, 1; 255 for none), and its
+        // dividers: 162 MHz is 27 * 108 / 18, 148.5 is 27 * 110 / 20.
+        let hdmi = |pll: u32| [14_850 | 1 << 24, 110 | 20 << 16 | 1 << 24, pll | 0x1e << 8 | 3 << 16];
+        match v.name {
+            "DCE 10.0" => {
+                assert_eq!(s.clocks, [[14_850, 108 | 18 << 16 | 1 << 24, 2 | 0x1e << 8], hdmi(0)]);
+                assert_eq!(s.configs, HashMap::from([(0, 2 << 2 | 1 << 4), (1, 2 << 4)]));
+            }
+            "DCE 11.0" => {
+                assert_eq!(s.clocks, [[14_850, 0, 255 | 0x1e << 8], hdmi(2)]);
+                assert_eq!(s.configs, HashMap::from([(0, 3 << 2 | 1 << 4), (1, 2 << 2 | 2 << 4)]));
+            }
+            _ => assert_eq!(s.clocks, [[1_485_000, 11 | 0x1e << 8, 0], [1_485_000, 21 | 0x1e << 8 | 3 << 16, 1]]),
+        }
+        if v.name == "DCE 10.0" {
+            assert_eq!(s.streams, [[14_850 | 1 << 20 | 0x0f << 24, 3 | 4 << 8 | 2 << 16, 0]]);
+        } else {
+            assert_eq!(s.streams, [[1 | 0x0f << 8 | 3 << 16 | 4 << 24, 14_850, 2]]);
+        }
         assert!(s.calls.contains(&(0, 1, 0, 4, 16_200)) && s.calls.contains(&(1, 1, 3, 4, 14_850)), "{:?}", s.calls);
         assert_eq!(s.f(DP0_DP_VID_STREAM_CNTL::REG, 0, DP0_DP_VID_STREAM_CNTL::DP_VID_STREAM_ENABLE), 1);
     }

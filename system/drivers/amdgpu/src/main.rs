@@ -45,7 +45,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Stat
 
 justdrv::driver! {
     name: "amdgpu",
-    version: "0.6.0",
+    version: "0.7.0",
     probe: probe,
 }
 
@@ -124,9 +124,9 @@ impl Card {
     /// given; returns where the memory it leaves free starts.
     fn monitors(&self, r: &Regs, mem: u64, version: (u8, u8, u8), hub: (u8, u8, u8)) -> Result<u64, String> {
         let memory = if hub.0 == 8 {
-            let v = r.rd(amd_gpu::POLARIS_FB_LOCATION);
+            let v = r.rd(amd_gpu::OLDER_FB_LOCATION);
             let (start, end) = amd_gpu::fb_range(v & 0xffff, v >> 16);
-            amd_gpu::dcn::Memory { start, end, offset: 0 }
+            amd_gpu::dcn::Memory { start, end, offset: (r.rd(amd_gpu::OLDER_FB_OFFSET) as u64) << 22 }
         } else {
             let (seg, base, top, offset) = amd_gpu::memory_place(hub).ok_or_else(|| format!("memory hub {hub:?} is not one this driver knows"))?;
             let get = |reg| r.r(hwid::MMHUB, seg, reg);
@@ -291,10 +291,10 @@ fn probe_other(dev: &DeviceInfo) -> Status {
     if regs.kind == RES_MEMORY && regs.size >= (256 << 10) {
         if let Some(mmio) = Mmio::map(regs.base, regs.size as usize) {
             let r = Regs { mmio, size: regs.size as usize, ips: Vec::new(), flush: None };
-            let polaris = amd_gpu::polaris(dev.device);
-            let mem_mb = r.rd(if polaris.is_some() { amd_gpu::POLARIS_MEMSIZE } else { reg::RCC_CONFIG_MEMSIZE });
+            let older = amd_gpu::older(dev.device);
+            let mem_mb = r.rd(if older.is_some() { amd_gpu::OLDER_MEMSIZE } else { reg::RCC_CONFIG_MEMSIZE });
             if mem_mb != 0 && mem_mb != u32::MAX && (mem_mb as u64) << 20 > amd_gpu::DISCOVERY_OFFSET {
-                let mut ips = polaris.or_else(|| amd_gpu::raven(dev.device, r.rd(amd_gpu::RAVEN_STRAP))).or_else(|| amd_gpu::vega(dev.device));
+                let mut ips = older.or_else(|| amd_gpu::raven(dev.device, r.rd(amd_gpu::RAVEN_STRAP))).or_else(|| amd_gpu::vega(dev.device));
                 if ips.is_none() {
                     let mut bin = alloc::vec![0u8; amd_gpu::DISCOVERY_SIZE];
                     r.vram_read(((mem_mb as u64) << 20) - amd_gpu::DISCOVERY_OFFSET, &mut bin);
@@ -323,7 +323,7 @@ fn probe_other(dev: &DeviceInfo) -> Status {
             if shown { "kept" } else { "not on this card" }
         ),
         None => justdrv::info!(
-            "amdgpu stage 1: {:04x}:{:04x}, no discovery table (older than Polaris): screen {}",
+            "amdgpu stage 1: {:04x}:{:04x}, no discovery table (older than the R9 285): screen {}",
             dev.vendor,
             dev.device,
             if shown { "kept" } else { "not on this card" }

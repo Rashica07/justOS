@@ -55,7 +55,7 @@ pub struct Output {
     pub kind: Kind,
     /// The connector's and the encoder's numbers for the video BIOS.
     object: u8,
-    encoder: u8,
+    pub(crate) encoder: u8,
     /// Transmitter, and with it the front end and the PHY's PLL.
     pub phy: usize,
     /// The DDC and AUX line, and the hot plug pin.
@@ -110,6 +110,15 @@ impl Output {
             Kind::Edp => "panel",
         }
     }
+    /// How the video BIOS calls its link.
+    pub(crate) fn mode(&self) -> u32 {
+        match &self.sink {
+            Some(Sink::Tmds(m)) if m.hdmi => MODE_HDMI,
+            Some(Sink::Tmds(_)) => MODE_DVI,
+            _ => MODE_DP,
+        }
+    }
+
     fn monitor(&self) -> Option<&Monitor> {
         match self.sink.as_ref()? {
             Sink::Dp(d) => Some(&d.monitor),
@@ -174,7 +183,8 @@ impl<C: Card> Dcn<C> {
             return Err(format!("the video BIOS lists its connectors in an unknown way ({major}.{minor})"));
         }
         match (self.atom.command(TRANSMITTER), self.atom.command(SET_PIXEL_CLOCK)) {
-            (Some((_, 6)), Some((_, 7))) => {}
+            (Some((_, 5)), Some((_, 6))) if self.shared_plls() => {}
+            (Some((_, 6)), Some((_, 7))) if !self.shared_plls() => {}
             // The microcontroller runs them, and takes one form.
             _ if self.recent() => {}
             other => return Err(format!("the video BIOS's tables are of unknown versions: {other:?}")),
@@ -736,6 +746,16 @@ impl<C: Card> Dcn<C> {
         let out = &self.outs[o];
         let hpd = out.hpd.map_or(0, |p| p as u32 + 1);
         let mut p = [0u32; 4];
+        if self.shared_plls() {
+            // The older form. A lane's levels have a place of their own.
+            let levels = action == LEVELS;
+            let dp = levels || mode as u32 == MODE_DP;
+            let config = (self.phy_clock(o, dp) as u32) << 2 | hpd << 4;
+            p[0] = symbol_khz / 10 | (out.phy as u32) << 16 | (action as u32) << 24;
+            p[1] = lanes | (out.object as u32) << 8 | if levels { MODE_DP } else { mode as u32 } << 16 | config << 24;
+            p[2] = if levels { (mode as u32) << 8 } else { 0 };
+            return self.atom.run(&mut self.c, TRANSMITTER, &mut p).map_err(|e| format!("the video BIOS's transmitter table: {e:?}"));
+        }
         p[0] = out.phy as u32 | (action as u32) << 8 | (mode as u32) << 16 | lanes << 24;
         p[1] = symbol_khz / 10;
         p[2] = hpd | (out.object as u32) << 16;
@@ -750,6 +770,13 @@ impl<C: Card> Dcn<C> {
     }
 
     pub(crate) fn pixel_clock(&mut self, o: usize, p: usize, t: &Timing, dp: bool) -> Result<(), String> {
+        if self.shared_plls() {
+            let link = match &self.outs[o].sink {
+                Some(Sink::Dp(d)) if dp => Some(links(t.clock_khz, d.lanes, &d.rates).first().map_or(162_000, |l| l.0)),
+                _ => None,
+            };
+            return self.pll_clock(o, p, t, link);
+        }
         if has!(self, OTG_PIXEL_RATE_DIV[0]) {
             // One pixel a cycle: the dividers 1 and 4, 3 bits a pipe.
             nth!(self, OTG_PIXEL_RATE_DIV[0], OTG0_PIXEL_RATE_DIVK1 << 3 * p, 0);
@@ -815,6 +842,12 @@ impl<C: Card> Dcn<C> {
             let (mode, depth) = if self.outs[o].monitor().is_some_and(|m| m.hdmi) { (MODE_HDMI, 2) } else { (MODE_DVI, 0) };
             let mut a = [f as u32 | 0x0f << 8 | mode << 16 | 4 << 24, t.clock_khz / 10, depth];
             match self.atom.command(STREAM_SETUP) {
+                Some((_, 4)) if self.shared_plls() => {
+                    let mut a = [t.clock_khz / 10 | (f as u32) << 20 | 0x0f << 24, mode | 4 << 8 | depth << 16, 0];
+                    if let Err(e) = self.atom.run(&mut self.c, STREAM_SETUP, &mut a) {
+                        self.note(format!("the video BIOS's stream table: {e:?}"));
+                    }
+                }
                 Some((1, 5)) => {
                     if let Err(e) = self.atom.run(&mut self.c, STREAM_SETUP, &mut a) {
                         self.note(format!("the video BIOS's stream table: {e:?}"));
@@ -1024,6 +1057,11 @@ impl<C: Card> Dcn<C> {
         for (rate, index, lanes) in links(t.clock_khz, most, &d.rates) {
             set!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE: MODE_DP, DIG_FE_SOURCE_SELECT: 1 << phy);
             set!(self, DP0_DP_CONFIG[phy], DP_UDI_LANES: lanes - 1);
+            if self.shared_plls() {
+                if let Some(p) = self.lit.iter().find(|l| l.output == o).map(|l| l.pipe) {
+                    self.link_clock(o, p, t, rate)?;
+                }
+            }
             self.transmitter(o, ENABLE, MODE_DP as u8, lanes, rate)?;
             set!(self, DIG0_DIG_BE_EN_CNTL[phy], DIG_ENABLE: 1);
             match self.train(o, phy, line, d, (rate, index, lanes)) {

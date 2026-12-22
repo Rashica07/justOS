@@ -217,10 +217,10 @@ fn video_bios(r: &Regs, device: u32, at: u32) -> Option<(Vec<u8>, &'static str)>
     }
     let (index, data) = amd_gpu::rom_place(amd_gpu::find_ip(&r.ips, hwid::SMUIO)?.version)?;
     if index == 0x1ac {
-        // Through the SMU's registers on Polaris.
-        r.wr(index, amd_gpu::POLARIS_ROM_INDEX);
+        // Through the SMU's registers before Vega.
+        r.wr(index, amd_gpu::OLDER_ROM_INDEX);
         r.wr(data, 0);
-        r.wr(index, amd_gpu::POLARIS_ROM_DATA);
+        r.wr(index, amd_gpu::OLDER_ROM_DATA);
     } else {
         r.w(hwid::SMUIO, 0, index, 0);
     }

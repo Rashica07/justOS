@@ -38,6 +38,8 @@ la parte che le schede con DCE hanno diversa.
 
 | Motore | Schede |
 | --- | --- |
+| DCE 10.0 | R9 285, 380, 380X (Tonga), R9 Fury, Nano (Fiji) |
+| DCE 11.0 | Grafica dei processori Carrizo, Bristol Ridge e Stoney |
 | DCE 11.2 | RX 400 e 500 (Polaris 10, 11, 12), grafica Vega M dei Core Kaby Lake-G |
 | DCE 12.0, 12.1 | RX Vega 56 e 64, Radeon VII (Vega 10, 12, 20) |
 | DCN 1.0 | Ryzen 2000 e 3000 con grafica Vega (Raven, Picasso) |
@@ -55,13 +57,17 @@ la parte che le schede con DCE hanno diversa.
   addestramento del collegamento, schermi eDP; EDID via I2C e AUX.
 - Finché la disposizione chiesta è quella del firmware non si tocca niente;
   poi il desktop sta in un framebuffer del driver (64 o 96 MiB).
-- Polaris, le Vega, Raven e Picasso non hanno la tabella di discovery: si
-  riconoscono dal numero PCI. Il BIOS video di Polaris ha le tabelle dei
+- Le schede fino alle Vega, Raven e Picasso non hanno la tabella di discovery: si
+  riconoscono dal numero PCI. Prima delle Vega il BIOS video ha le tabelle dei
   connettori, dei pin e dei clock nel formato vecchio, che il driver legge a
   parte. Con DCE anche i tempi del monitor li imposta un programma
   del BIOS video, come in Linux. I DPP di Raven e Picasso restano a metà di DISPCLK sopra i 400 MHz, se il
   firmware non ne usa già uno a clock pieno: un monitor 4K a 60 Hz può
   ricevere una misura più bassa.
+- Con DCE 10.0 e 11.0 i trasmettitori non hanno un PLL loro: ce ne sono tre
+  (due con 11.0) per tutte le uscite, e i divisori li calcola il driver
+  (`src/dce_pll.rs`). Due monitor con lo stesso clock ne dividono uno; se i
+  PLL finiscono, il monitor in più resta spento e il registro lo dice.
 - Da DCN 3.1 in poi i trasmettitori li guida un microcontrollore (DMUB,
   `src/dmub.rs`). Il suo firmware lo può caricare solo il PSP, quindi anche su
   queste schede il driver apre il ring del PSP (sulle RX 7000 avviando prima
@@ -87,7 +93,7 @@ copia su una chiavetta).
 - Le code compute e SDMA per i programmi, gli interrupt (IH), il reset, la
   gestione dei consumi, il video.
 - Il motore grafico delle altre generazioni AMD.
-- I monitor delle schede con DCE più vecchi (prima delle RX 400) e con DCN 3.5
+- I monitor delle schede con DCE più vecchi (prima della R9 285) e con DCN 3.5
   e successivi (Ryzen AI 300, RX 9000): lì resta lo schermo del firmware.
 - DisplayPort MST, DSC, HDR, frequenze sopra quelle che i clock del firmware
   reggono; un secondo adattatore AMD tiene lo schermo del firmware.

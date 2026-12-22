@@ -1,13 +1,14 @@
-//! AMD's display engine before DCN, called DCE: Vega's 12.0 and Polaris'
-//! 11.2.
+//! AMD's display engine before DCN, called DCE: Vega's 12.0, Polaris' 11.2,
+//! and 11.0 and 10.0 before them, whose clocks are in `dce_pll.rs`.
 //!
 //! A pipe is whole here: its controller (CRTC) makes the timing and reads the
 //! picture through its own memory interface (DMIF), plane (DCP), scaler,
 //! line buffer and blender. This file has those; the outputs are DCN's, in
 //! `dcn_out.rs`, and `dcn.rs` calls one or the other. The timing and the
 //! controllers' start and stop are programs of the video BIOS, as in Linux's
-//! `dce120_timing_generator.c` and `dce112_hwseq.c`, which this follows with `dce_mem_input.c`,
-//! `dce_transform.c`, `dce_opp.c` and `dce110_hwseq.c` (all MIT licensed).
+//! `dce120_timing_generator.c` and `dce112_hwseq.c`, which this follows with
+//! `dce_mem_input.c`, `dce_transform.c`, `dce_opp.c` and `dce110_hwseq.c` (all
+//! MIT licensed).
 //! Never run on a real card.
 
 use crate::atom::Card;
@@ -44,9 +45,9 @@ impl<C: Card> Dcn<C> {
         self.v.name.starts_with("DCE")
     }
 
-    /// Polaris (RX 400 and 500), whose video BIOS is of the older kind.
-    pub(crate) fn polaris(&self) -> bool {
-        self.v.name == "DCE 11.2"
+    /// Before Vega: the video BIOS is of the older kind.
+    pub(crate) fn older(&self) -> bool {
+        self.old() && self.v.name != "DCE 12.0"
     }
 
     /// Tells the video BIOS what to do with pipe `p`'s power: 0 on, 7 get
@@ -65,7 +66,7 @@ impl<C: Card> Dcn<C> {
     }
 
     pub(crate) fn dce_power(&mut self, p: usize) {
-        if self.polaris() {
+        if self.older() {
             self.dce_gate(p, 0);
         }
         // The firmware's text mode must not come back.

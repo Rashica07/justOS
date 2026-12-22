@@ -16,6 +16,7 @@ pub mod dcn;
 pub mod dcn_out;
 pub mod dcn_regs;
 mod dce;
+mod dce_pll;
 pub mod dmub;
 #[cfg(test)]
 mod dcn_test;
@@ -332,7 +333,7 @@ pub fn parse_discovery(bin: &[u8]) -> Result<Vec<Ip>, &'static str> {
 /// The graphics generation of a GC (graphics and compute) block version.
 pub fn gc_family(major: u8, minor: u8) -> Option<&'static str> {
     Some(match (major, minor) {
-        (8, _) => "Polaris (Radeon RX 400 and 500)",
+        (8, _) => "GCN 3 and 4 (Radeon R9 285 to RX 500)",
         (9, _) => "Vega (GCN 5)",
         (10, 1) => "RDNA1 (Radeon RX 5000)",
         (10, 3) => "RDNA2",
@@ -381,9 +382,16 @@ pub fn vega(device: u16) -> Option<Vec<Ip>> {
     ])
 }
 
-/// The same for Polaris (RX 400 and 500), whose registers all count from 0.
-pub fn polaris(device: u16) -> Option<Vec<Ip>> {
+/// The same for what came before (R9 285 to RX 500, and the APUs of then),
+/// whose registers all count from 0.
+pub fn older(device: u16) -> Option<Vec<Ip>> {
     let (gc, display) = match device {
+        // Tonga (R9 285 and 380) and Fiji (R9 Fury).
+        0x6920 | 0x6921 | 0x6928 | 0x6929 | 0x692b | 0x692f | 0x6930 | 0x6938 | 0x6939 => ((8, 0, 2), (10, 0, 0)),
+        0x7300 | 0x730f => ((8, 0, 3), (10, 0, 0)),
+        // Carrizo and Bristol Ridge, and Stoney with a pipe less.
+        0x9870 | 0x9874..=0x9877 => ((8, 0, 1), (11, 0, 0)),
+        0x98e4 => ((8, 1, 0), (11, 0, 1)),
         // Polaris 10 and 20, and the one inside Intel's Kaby Lake-G.
         0x67c0..=0x67c2 | 0x67c4 | 0x67c7..=0x67ca | 0x67cc | 0x67cf | 0x67d0 | 0x67df | 0x6fdf => ((8, 0, 3), (11, 2, 0)),
         0x694c | 0x694e | 0x694f => ((8, 0, 3), (11, 2, 0)),
@@ -393,16 +401,23 @@ pub fn polaris(device: u16) -> Option<Vec<Ip>> {
         _ => return None,
     };
     let ip = |hw_id, version| Ip { hw_id, instance: 0, version, bases: alloc::vec![0; 5] };
-    Some(alloc::vec![ip(hwid::GC, gc), ip(hwid::MMHUB, (8, 1, 0)), ip(hwid::DMU, display), ip(hwid::SMUIO, (7, 1, 3))])
+    let mut ips = alloc::vec![ip(hwid::GC, gc), ip(hwid::MMHUB, (8, 1, 0)), ip(hwid::DMU, display)];
+    // The APUs have no flash of their own.
+    if display.0 != 11 || display.1 != 0 {
+        ips.push(ip(hwid::SMUIO, (7, 1, 3)));
+    }
+    Some(ips)
 }
 
-/// Polaris' CONFIG_MEMSIZE, in MiB, and MC_VM_FB_LOCATION, where its video
-/// memory is: first and last 16 MiB.
-pub const POLARIS_MEMSIZE: u32 = 0x150a;
-pub const POLARIS_FB_LOCATION: u32 = 0x809;
-/// The index of its flash's own index and data registers.
-pub const POLARIS_ROM_INDEX: u32 = 0xc060_0010;
-pub const POLARIS_ROM_DATA: u32 = 0xc060_0014;
+/// Their CONFIG_MEMSIZE, in MiB, MC_VM_FB_LOCATION, where the video memory is
+/// (first and last 16 MiB), and MC_VM_FB_OFFSET, where the APUs have it in the
+/// computer's (4 MiB).
+pub const OLDER_MEMSIZE: u32 = 0x150a;
+pub const OLDER_FB_LOCATION: u32 = 0x809;
+pub const OLDER_FB_OFFSET: u32 = 0x81a;
+/// The index of the flash's own index and data registers.
+pub const OLDER_ROM_INDEX: u32 = 0xc060_0010;
+pub const OLDER_ROM_DATA: u32 = 0xc060_0014;
 
 /// RCC_DEV0_EPF0_STRAP0, with the chip's revision.
 pub const RAVEN_STRAP: u32 = 0xd2f;
@@ -411,10 +426,13 @@ pub const RAVEN_STRAP: u32 = 0xd2f;
 // The display engine and the video BIOS
 
 /// The registers of display engine `version` and how many pipes it was made
-/// with; 11 and 12 are DCE, before DCN. Those from 3.1 on leave their transmitters to a microcontroller: see
+/// with; 10 to 12 are DCE, before DCN. Those from 3.1 on leave their transmitters to a microcontroller: see
 /// [`display_firmware`].
 pub fn display_engine(version: (u8, u8, u8)) -> Option<(&'static dcn_regs::Version, usize)> {
     Some(match version {
+        (10, 0, 0) => (&dcn_regs::DCE_10_0, 6),
+        (11, 0, 0) => (&dcn_regs::DCE_11_0, 3),
+        (11, 0, 1) => (&dcn_regs::DCE_11_0, 2),
         (11, 2, 0) => (&dcn_regs::DCE_11_2, 6),
         (11, 2, 1) => (&dcn_regs::DCE_11_2, 5),
         (1, 0, 0) => (&dcn_regs::DCN_1_0, 4),
@@ -868,11 +886,15 @@ mod tests {
         }
         assert_eq!(vega(0x67df), None);
         for (device, pipes) in [(0x67df, 6), (0x67ff, 5), (0x699f, 5)] {
-            let l = polaris(device).unwrap();
+            let l = older(device).unwrap();
             assert_eq!(display_engine(find_ip(&l, hwid::DMU).unwrap().version).map(|e| (e.0.name, e.1)), Some(("DCE 11.2", pipes)));
             assert!(rom_place(find_ip(&l, hwid::SMUIO).unwrap().version).is_some());
         }
-        assert_eq!(polaris(0x687f), None);
+        for (device, name, pipes) in [(0x6939, "DCE 10.0", 6), (0x7300, "DCE 10.0", 6), (0x9874, "DCE 11.0", 3), (0x98e4, "DCE 11.0", 2)] {
+            let l = older(device).unwrap();
+            assert_eq!(display_engine(find_ip(&l, hwid::DMU).unwrap().version).map(|e| (e.0.name, e.1)), Some((name, pipes)));
+        }
+        assert_eq!(older(0x687f), None);
     }
 
     #[test]

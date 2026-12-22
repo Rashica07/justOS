@@ -12,9 +12,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VERSIONS = ["1_0", "2_0_0", "2_1_0", "3_0_0", "3_0_1", "3_0_2", "3_0_3",
             "3_1_2", "3_1_4", "3_1_5", "3_1_6", "3_2_0", "3_2_1"]
 # The engines before DCN.
-OLD = ["DCE_12_0", "DCE_11_2"]
+OLD = ["DCE_12_0", "DCE_11_2", "DCE_11_0", "DCE_10_0"]
 # What they call otherwise.
-ALIAS = {"OTG0_PIXEL_RATE_CNTL": "CRTC0_PIXEL_RATE_CNTL"}
+ALIAS = {"OTG0_PIXEL_RATE_CNTL": "CRTC0_PIXEL_RATE_CNTL", "CRTC0_CRTC_MASTER_UPDATE_MODE": "CRTC0_MASTER_UPDATE_MODE"}
 # Left out of the headers; from Linux's dcn31_resource.h (segment, offset).
 EXTRA = {"3_1_2": {"PHYPLLF_PIXCLK_RESYNC_CNTL": (1, 0x7e), "PHYPLLG_PIXCLK_RESYNC_CNTL": (1, 0x5f)}}
 SOURCES = ["dcn.rs", "dcn_out.rs", "dmub.rs", "dce.rs"]
@@ -53,10 +53,12 @@ def headers(d, v):
         seg = dict.fromkeys(off, 0)
     if v in OLD:
         for r, o in ALIAS.items():
+            if o not in off:
+                continue
             for new, old in zip(instances(r), instances(o)):
                 if old in off:
                     off[new], seg[new] = off[old], seg[old]
-            fields[r] = fields[o]
+            fields[r] = fields.get(o) or fields[o.split("0_", 1)[1]]
     return off, seg, fields
 
 

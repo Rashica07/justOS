@@ -120,6 +120,8 @@ pub struct Dcn<C: Card> {
     /// The clocks, in kHz: the reference, the hub's (from it), the one pixels
     /// go through, and the one DisplayPort pixel clocks are made of.
     pub(crate) ref_khz: u32,
+    /// Shared PLLs in use, on the engines that have them.
+    pub(crate) plls: Vec<crate::dce_pll::Pll>,
     hub_khz: u32,
     pub(crate) disp_khz: u32,
     pub(crate) dp_ref_khz: u32,
@@ -343,7 +345,7 @@ impl<C: Card> Dcn<C> {
             disp_khz: 0,
             dp_ref_khz: match v.name {
                 "2.0.0" => 700_000,
-                "DCE 11.2" | "DCE 12.0" | "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" | "3.1.6" => 600_000,
+                "DCE 10.0" | "DCE 11.0" | "DCE 11.2" | "DCE 12.0" | "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" | "3.1.6" => 600_000,
                 "3.2.0" | "3.2.1" => 716_666,
                 _ => 730_000,
             },
@@ -352,6 +354,7 @@ impl<C: Card> Dcn<C> {
             outs: Vec::new(),
             lit: Vec::new(),
             half: false,
+            plls: Vec::new(),
             firmware: None,
             notes: Vec::new(),
         };
@@ -374,12 +377,12 @@ impl<C: Card> Dcn<C> {
     fn clocks(&mut self) -> Result<(), String> {
         let mut vco = match self.v.name {
             "2.0.0" => 3_850_000,
-            "DCE 11.2" | "DCE 12.0" | "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" => 3_600_000,
+            "DCE 10.0" | "DCE 11.0" | "DCE 11.2" | "DCE 12.0" | "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" => 3_600_000,
             "3.1.6" => 2_500_000,
             "3.2.0" | "3.2.1" => 4_300_000,
             _ => 3_650_000,
         };
-        if self.polaris() {
+        if self.older() {
             // The older firmware table, in units of 10 kHz.
             if let Some((at, 2, 2)) = self.atom.table(4) {
                 vco = self.atom.u32(at + 20).filter(|v| (50_000..1_000_000).contains(v)).map_or(vco, |v| v * 10);
@@ -882,7 +885,7 @@ impl<C: Card> Dcn<C> {
         for &n in &on {
             self.port_off(n);
         }
-        if self.polaris() {
+        if self.older() {
             self.dce_gate(0, 7);
         }
         for p in self.pipes.clone() {
