@@ -16,6 +16,9 @@ serial export 'DOTNET_STARTUP_HOOKS=Z:\home\nethook.dll'
 serial export 'NETHOOK_OUT=Z:\home\nethook.txt'
 serial export 'NETHOOK_TYPES=PaintDotNet.Controls.Direct2DControlImpl'
 serial cd sys:/usr/bin
+# Its settings may turn such hooks off.
+serial ./sh -c "sed -i '/StartupHookProvider/s/false/true/' /home/pdn/paintdotnet.runtimeconfig.json; cat /home/pdn/paintdotnet.runtimeconfig.json; env | grep HOOK"
+wait 3
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\pdn\paintdotnet.exe' 2>/home/pdn.log; echo pdn-ended=$?" &
 wait 150
 shot paintnet

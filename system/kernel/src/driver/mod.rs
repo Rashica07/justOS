@@ -228,6 +228,9 @@ impl Manager {
                 dev::set_problem(d.info.id, Some(String::from("no driver available")));
                 continue;
             }
+            if d.info.bus == justdk::BUS_PCI && dev::pci::power_up(d.info.location) {
+                crate::info!("drivers", "{} ({}) was asleep: woken", d.description(), d.location());
+            }
             let mut last_error = None;
             for (_, pkg) in candidates {
                 let idx = match self.load(&pkg) {
