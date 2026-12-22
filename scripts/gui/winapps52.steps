@@ -9,6 +9,8 @@ serial ./wine64 wineboot --init
 wait 150
 serial export WAYLAND_DISPLAY=wayland-0
 serial export XDG_RUNTIME_DIR=/home/tmp
+# The console repeats the command: what is waited for is not written in it.
+serial export M=done
 serial export WINEDEBUG=err+all,fixme+all
 serial cd sys:/usr/bin
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\rufus.exe' 2>/home/rufus.log; echo rufus-ended=$?" &
@@ -19,8 +21,8 @@ serial cd sys:/usr/lib/wine
 serial ./wine64 taskkill /f /im rufus.exe
 wait 15
 serial cd sys:/usr/bin
-serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\unigetui.exe' /VERYSILENT /SUPPRESSMSGBOXES /NORESTART '/LOG=Z:\home\unigetui.txt' 2>/home/unigetui.log; echo inst-unigetui=$?; tr -d '\000' < /home/unigetui.txt | grep -a -v 'bytes done' | cut -c1-240 | tail -n 150; echo unigetui-listed"
-until 900 unigetui-listed
+serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\unigetui.exe' /VERYSILENT /SUPPRESSMSGBOXES /NORESTART '/LOG=Z:\home\unigetui.txt' 2>/home/unigetui.log; echo inst-unigetui=$?; tr -d '\000' < /home/unigetui.txt | grep -a -v 'bytes done' | cut -c1-240 | tail -n 150; echo $M-unigetui"
+until 900 done-unigetui
 shot unigetui
 serial shutdown
 wait 30

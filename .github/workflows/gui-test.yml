@@ -120,7 +120,7 @@ jobs:
       # its .steps file, where the source is a URL or gh:<owner>/<repo>:<regex>
       # (the first asset whose name matches, of the repository's last ten releases),
       # winget:<id> for the newest installer of a winget package, or cc:<file.c> for a test program of this repository, built with MinGW
-      # (32-bit when the name ends in 32.exe). Each goes in /home/<name>; a
+      # (32-bit when the name ends in 32.exe; a .cs is a .NET library). Each goes in /home/<name>; a
       # name ending in / is a zip archive, unpacked in that folder.
       - name: Downloads
         env:
@@ -145,6 +145,10 @@ jobs:
                     url=$(curl -fsSL "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/$mp/$ver/$id.installer.yaml" | tr -d "'\"\r" | awk '/Architecture: *x64/ {x=1} /InstallerUrl:/ {u=$2; if (!f) f=u; if (x && !g) g=u; x=0} END {print (g ? g : f)}')
                     echo "winget $id $ver: $url"
                     [ -n "$url" ] && curl -fsSL --retry 3 -o "build/dl/$name" "$url" ;;
+              # A library for .NET, compiled with the SDK's C# compiler.
+              cc:*.cs) sdk=$(ls -d "$(dirname "$(readlink -f "$(which dotnet)")")"/sdk/* | sort -V | tail -1)
+                    refs=$(ls -d "$(dirname "$(dirname "$sdk")")"/packs/Microsoft.NETCore.App.Ref/8*/ref/net8.0 | tail -1)
+                    dotnet "$sdk/Roslyn/bincore/csc.dll" -nologo -target:library -optimize -nostdlib $(ls "$refs"/*.dll | sed 's/^/-r:/') -out:"build/dl/$name" "${src#cc:}" ;;
               cc:*) case "$name" in *32.exe) cc=i686-w64-mingw32-gcc ;; *) cc=x86_64-w64-mingw32-gcc ;; esac
                     # C++ for the interfaces MinGW has no C declarations of (Direct2D's effects).
                     case "$src" in *.cpp) sudo apt-get install -y g++-mingw-w64-x86-64 > /dev/null; cc="x86_64-w64-mingw32-g++ -static -fpermissive -w" ;; esac
