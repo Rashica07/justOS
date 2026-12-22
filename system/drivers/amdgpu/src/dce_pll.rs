@@ -1,5 +1,5 @@
-//! The pixel clocks before Polaris (DCE 10 and 11.0): the PHYs have no PLLs
-//! of their own there. Three (two on 11.0) are shared among the outputs, and
+//! The pixel clocks before Polaris (DCE 8, 10 and 11.0): the PHYs have no PLLs
+//! of their own there. Three (two on the smaller APUs) are shared among the outputs, and
 //! the driver works out their dividers, which the video BIOS programs. As in
 //! Linux's `dce_clock_source.c` (MIT licensed). Never run on a real card.
 
@@ -64,7 +64,7 @@ pub(crate) fn dividers(khz: u32, ref_khz: u32, input: (u32, u32), vco: (u32, u32
 
 impl<C: Card> Dcn<C> {
     pub(crate) fn shared_plls(&self) -> bool {
-        matches!(self.v.name, "DCE 10.0" | "DCE 11.0")
+        matches!(self.v.name, "DCE 8.0" | "DCE 10.0" | "DCE 11.0")
     }
 
     /// Whether DisplayPort's clock comes from outside, so it needs no PLL.
@@ -101,6 +101,8 @@ impl<C: Card> Dcn<C> {
         if !(dp && self.dp_external()) {
             let all: &[u8] = match (self.v.name, dp) {
                 ("DCE 11.0", _) => &[PLL0, PLL1],
+                // Kabini and Mullins.
+                ("DCE 8.0", _) if self.pipes.iter().all(|&p| p < 2) => &[PLL1, PLL2],
                 (_, true) => &[PLL0, PLL1, PLL2],
                 _ => &[PLL1, PLL2, PLL0],
             };

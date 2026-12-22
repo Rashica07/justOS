@@ -38,6 +38,7 @@ la parte che le schede con DCE hanno diversa.
 
 | Motore | Schede |
 | --- | --- |
+| DCE 8 | R7 260, 260X, 360 (Bonaire), R9 290, 390 (Hawaii), grafica dei processori Kaveri, Kabini e Mullins |
 | DCE 10.0 | R9 285, 380, 380X (Tonga), R9 Fury, Nano (Fiji) |
 | DCE 11.0 | Grafica dei processori Carrizo, Bristol Ridge e Stoney |
 | DCE 11.2 | RX 400 e 500 (Polaris 10, 11, 12), grafica Vega M dei Core Kaby Lake-G |
@@ -64,10 +65,11 @@ la parte che le schede con DCE hanno diversa.
   del BIOS video, come in Linux. I DPP di Raven e Picasso restano a metà di DISPCLK sopra i 400 MHz, se il
   firmware non ne usa già uno a clock pieno: un monitor 4K a 60 Hz può
   ricevere una misura più bassa.
-- Con DCE 10.0 e 11.0 i trasmettitori non hanno un PLL loro: ce ne sono tre
-  (due con 11.0) per tutte le uscite, e i divisori li calcola il driver
+- Con DCE 8, 10.0 e 11.0 i trasmettitori non hanno un PLL loro: ce ne sono tre
+  (due con 11.0, Kabini e Mullins) per tutte le uscite, e i divisori li calcola il driver
   (`src/dce_pll.rs`). Due monitor con lo stesso clock ne dividono uno; se i
-  PLL finiscono, il monitor in più resta spento e il registro lo dice.
+  PLL finiscono, il monitor in più resta spento e il registro lo dice. L'HDMI
+  arriva a 300 MHz (4K a 30 Hz).
 - Da DCN 3.1 in poi i trasmettitori li guida un microcontrollore (DMUB,
   `src/dmub.rs`). Il suo firmware lo può caricare solo il PSP, quindi anche su
   queste schede il driver apre il ring del PSP (sulle RX 7000 avviando prima
@@ -93,7 +95,7 @@ copia su una chiavetta).
 - Le code compute e SDMA per i programmi, gli interrupt (IH), il reset, la
   gestione dei consumi, il video.
 - Il motore grafico delle altre generazioni AMD.
-- I monitor delle schede con DCE più vecchi (prima della R9 285) e con DCN 3.5
+- I monitor delle schede con DCE più vecchi (DCE 6: HD 7000 e R9 280) e con DCN 3.5
   e successivi (Ryzen AI 300, RX 9000): lì resta lo schermo del firmware.
 - DisplayPort MST, DSC, HDR, frequenze sopra quelle che i clock del firmware
   reggono; un secondo adattatore AMD tiene lo schermo del firmware.

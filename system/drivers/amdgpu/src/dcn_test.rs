@@ -535,7 +535,7 @@ fn older(v: &Version, b: &mut [u8], ddc: [u32; 2], hpd: u32) {
     put(b, 0x204 + 13 * 2, &[0x4f0]);
     b[0x4f0..][..12].copy_from_slice(&[12, 0, 2, 1, 0, 4, 1, 1, GATE as u8, (GATE >> 8) as u8, 0, 91]);
     if shared_plls(v) {
-        (b[0x403], b[0x483]) = (5, if v.name == "DCE 10.0" { 4 } else { 5 });
+        (b[0x403], b[0x483]) = (5, if matches!(v.name, "DCE 8.0" | "DCE 10.0") { 4 } else { 5 });
         b[0x440..][..27].copy_from_slice(&[27, 0, 1, 6, 0, 16, 1, 1, 0x10, 0xf0, 0, 1, 1, 0x11, 0xf0, 1, 1, 1, 0x12, 0xf0, 2, 1, 1, 0x13, 0xf0, 3, 91]);
         // The PLL gives what it is asked for: the clock without the rest.
         put(b, 0x204 + 17 * 2, &[0x800]);
@@ -551,7 +551,7 @@ fn older(v: &Version, b: &mut [u8], ddc: [u32; 2], hpd: u32) {
     put(b, 0x500 + 56, &[(150_000u32 & 0xffff) as u16, (150_000u32 >> 16) as u16]);
     put(b, 0x500 + 74, &[1_350, 2_700]);
     // DisplayPort's own clock: the oldest card here has none.
-    put(b, 0x500 + 82, &[2_700, 0, if v.name == "DCE 10.0" { 0 } else { 10_000 }]);
+    put(b, 0x500 + 82, &[2_700, 0, if matches!(v.name, "DCE 8.0" | "DCE 10.0") { 0 } else { 10_000 }]);
     // I2C lines 1 and 2, hot plug pins.
     put(b, 0x304 + 10 * 2, &[0x580]);
     put(b, 0x580, &[4 + 27 * 3, 0x101]);
@@ -574,7 +574,7 @@ fn older(v: &Version, b: &mut [u8], ddc: [u32; 2], hpd: u32) {
 }
 
 fn shared_plls(v: &Version) -> bool {
-    matches!(v.name, "DCE 10.0" | "DCE 11.0")
+    matches!(v.name, "DCE 8.0" | "DCE 10.0" | "DCE 11.0")
 }
 
 fn before_vega(v: &Version) -> bool {
@@ -670,7 +670,8 @@ fn card_with(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]))
     (fake, d)
 }
 
-const ALL: [&Version; 17] = [
+const ALL: [&Version; 18] = [
+    &regs::DCE_8_0,
     &regs::DCE_10_0,
     &regs::DCE_11_0,
     &regs::DCE_11_2,
@@ -845,7 +846,7 @@ fn raven_keeps_the_firmwares_full_clock() {
 
 #[test]
 fn engines_before_dcn_light_two_monitors() {
-    for v in [&regs::DCE_10_0, &regs::DCE_11_0, &regs::DCE_12_0, &regs::DCE_11_2] {
+    for v in [&regs::DCE_8_0, &regs::DCE_10_0, &regs::DCE_11_0, &regs::DCE_12_0, &regs::DCE_11_2] {
         dce_lights_two_monitors(v);
     }
 }
@@ -856,6 +857,10 @@ fn dce_lights_two_monitors(v: &'static Version) {
     let mut d = d.unwrap();
     assert_eq!(d.ref_khz, if before_vega(v) { 27_000 } else { 100_000 });
     assert!(d.outs.iter().all(|o| o.max_rate == if before_vega(v) { 540_000 } else { 810_000 }));
+    if shared_plls(v) {
+        // Whatever the video BIOS says.
+        assert!(d.outs.iter().all(|o| !o.hdmi_6g));
+    }
     let fb = Surface { address: 0x80_0400_0000, pitch: 3840, height: 1080 };
     d.show(&[(0, 0, 0, 1920, 1080), (1, 1920, 0, 1280, 720)], &fb).unwrap_or_else(|e| panic!("{e} {:?}", d.notes));
     assert_eq!(d.lit.len(), 2, "{:?}", d.notes);
@@ -864,7 +869,9 @@ fn dce_lights_two_monitors(v: &'static Version) {
         if before_vega(v) {
             // Linear, and the second pipe's power was the last switched on.
             assert_eq!(s.f(DCP0_GRPH_CONTROL::REG, 0, DCP0_GRPH_CONTROL::GRPH_ARRAY_MODE), 1);
-            assert_eq!(s.f(DVMM_PTE_REQ::REG, 0, DVMM_PTE_REQ::MAX_PTEREQ_TO_ISSUE), if v.name == "DCE 10.0" { 0 } else { 255 });
+            assert_eq!(s.f(LB0_LB_MEMORY_CTRL::REG, 0, LB0_LB_MEMORY_CTRL::LB_MEMORY_SIZE), if shared_plls(v) { 1712 } else { 5124 });
+            assert_eq!(s.f(DCFE0_DCFE_CLOCK_CONTROL::REG, 0, DCFE0_DCFE_CLOCK_CONTROL::DCFE_CLOCK_ENABLE), 1);
+            assert_eq!(s.f(DVMM_PTE_REQ::REG, 0, DVMM_PTE_REQ::MAX_PTEREQ_TO_ISSUE), if matches!(v.name, "DCE 8.0" | "DCE 10.0") { 0 } else { 255 });
             assert_eq!(s.mem[&GATE] & 0xffff, 1);
         }
         for n in 0..2 {
@@ -896,7 +903,7 @@ fn dce_lights_two_monitors(v: &'static Version) {
         // dividers: 162 MHz is 27 * 108 / 18, 148.5 is 27 * 110 / 20.
         let hdmi = |pll: u32| [14_850 | 1 << 24, 110 | 20 << 16 | 1 << 24, pll | 0x1e << 8 | 3 << 16];
         match v.name {
-            "DCE 10.0" => {
+            "DCE 8.0" | "DCE 10.0" => {
                 assert_eq!(s.clocks, [[14_850, 108 | 18 << 16 | 1 << 24, 2 | 0x1e << 8], hdmi(0)]);
                 assert_eq!(s.configs, HashMap::from([(0, 2 << 2 | 1 << 4), (1, 2 << 4)]));
             }
@@ -906,7 +913,7 @@ fn dce_lights_two_monitors(v: &'static Version) {
             }
             _ => assert_eq!(s.clocks, [[1_485_000, 11 | 0x1e << 8, 0], [1_485_000, 21 | 0x1e << 8 | 3 << 16, 1]]),
         }
-        if v.name == "DCE 10.0" {
+        if matches!(v.name, "DCE 8.0" | "DCE 10.0") {
             assert_eq!(s.streams, [[14_850 | 1 << 20 | 0x0f << 24, 3 | 4 << 8 | 2 << 16, 0]]);
         } else {
             assert_eq!(s.streams, [[1 | 0x0f << 8 | 3 << 16 | 4 << 24, 14_850, 2]]);

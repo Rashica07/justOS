@@ -64,7 +64,7 @@ pub struct Output {
     /// The fastest DisplayPort rate (kHz of a symbol), and whether the
     /// connector takes HDMI at 6 Gbit/s.
     pub(crate) max_rate: u32,
-    hdmi_6g: bool,
+    pub(crate) hdmi_6g: bool,
     /// Transmitter initialised by this driver.
     ready: bool,
     pub sink: Option<Sink>,
@@ -233,7 +233,7 @@ impl<C: Card> Dcn<C> {
                 } else {
                     270_000
                 },
-                hdmi_6g: caps & 4 != 0,
+                hdmi_6g: caps & 4 != 0 && !self.shared_plls(),
                 ready: false,
                 sink: None,
             });

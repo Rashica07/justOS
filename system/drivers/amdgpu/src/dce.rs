@@ -1,5 +1,5 @@
 //! AMD's display engine before DCN, called DCE: Vega's 12.0, Polaris' 11.2,
-//! and 11.0 and 10.0 before them, whose clocks are in `dce_pll.rs`.
+//! and 11.0, 10.0 and 8 before them, whose clocks are in `dce_pll.rs`.
 //!
 //! A pipe is whole here: its controller (CRTC) makes the timing and reads the
 //! picture through its own memory interface (DMIF), plane (DCP), scaler,
@@ -22,8 +22,9 @@ const POWER_GATING: u8 = 13;
 const ENABLE_CRTC: u8 = 35;
 const SET_TIMING: u8 = 49;
 
-/// The line buffer's entries.
+/// The line buffer's entries, and those before Polaris.
 const LINE_BUFFER: u32 = 0x1404;
+const SMALL_LINE_BUFFER: u32 = 0x6b0;
 
 /// The parameters of the video BIOS's timing program.
 pub(crate) fn timing_words(p: usize, t: &Timing) -> [u32; 6] {
@@ -168,7 +169,8 @@ impl<C: Card> Dcn<C> {
 
         // Not scaled, in the middle of the monitor's picture.
         let (left, top) = ((t.h[0] - w) / 2, (t.v[0] - h) / 2);
-        set!(self, LB0_LB_MEMORY_CTRL[p], LB_MEMORY_CONFIG: 0, LB_MEMORY_SIZE: LINE_BUFFER);
+        let entries = if self.shared_plls() { SMALL_LINE_BUFFER } else { LINE_BUFFER };
+        set!(self, LB0_LB_MEMORY_CTRL[p], LB_MEMORY_CONFIG: 0, LB_MEMORY_SIZE: entries);
         wr!(self, SCL0_SCL_F_SHARP_CONTROL[p], 0);
         put!(self, SCL0_EXT_OVERSCAN_LEFT_RIGHT[p], EXT_OVERSCAN_LEFT: left, EXT_OVERSCAN_RIGHT: t.h[0] - w - left);
         put!(self, SCL0_EXT_OVERSCAN_TOP_BOTTOM[p], EXT_OVERSCAN_TOP: top, EXT_OVERSCAN_BOTTOM: t.v[0] - h - top);

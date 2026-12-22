@@ -12,9 +12,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VERSIONS = ["1_0", "2_0_0", "2_1_0", "3_0_0", "3_0_1", "3_0_2", "3_0_3",
             "3_1_2", "3_1_4", "3_1_5", "3_1_6", "3_2_0", "3_2_1"]
 # The engines before DCN.
-OLD = ["DCE_12_0", "DCE_11_2", "DCE_11_0", "DCE_10_0"]
+OLD = ["DCE_12_0", "DCE_11_2", "DCE_11_0", "DCE_10_0", "DCE_8_0"]
 # What they call otherwise.
-ALIAS = {"OTG0_PIXEL_RATE_CNTL": "CRTC0_PIXEL_RATE_CNTL", "CRTC0_CRTC_MASTER_UPDATE_MODE": "CRTC0_MASTER_UPDATE_MODE"}
+ALIAS = {"OTG0_PIXEL_RATE_CNTL": "CRTC0_PIXEL_RATE_CNTL",
+         "CRTC0_CRTC_MASTER_UPDATE_MODE": "CRTC0_MASTER_UPDATE_MODE",
+         "CRTC0_CRTC_MASTER_UPDATE_LOCK": "CRTC0_MASTER_UPDATE_LOCK",
+         "DCFE0_DCFE_CLOCK_CONTROL": "CRTC0_CRTC_DCFE_CLOCK_CONTROL",
+         "HPD0_DC_HPD_CONTROL": "DC_HPD1_CONTROL",
+         "HPD0_DC_HPD_INT_STATUS": "DC_HPD1_INT_STATUS"}
+FIELD_ALIAS = {"DCFE_CLOCK_ENABLE": "CRTC_DCFE_CLOCK_ENABLE", "DC_HPD_EN": "DC_HPD1_EN", "DC_HPD_SENSE": "DC_HPD1_SENSE"}
 # Left out of the headers; from Linux's dcn31_resource.h (segment, offset).
 EXTRA = {"3_1_2": {"PHYPLLF_PIXCLK_RESYNC_CNTL": (1, 0x7e), "PHYPLLG_PIXCLK_RESYNC_CNTL": (1, 0x5f)}}
 SOURCES = ["dcn.rs", "dcn_out.rs", "dmub.rs", "dce.rs"]
@@ -58,7 +64,10 @@ def headers(d, v):
             for new, old in zip(instances(r), instances(o)):
                 if old in off:
                     off[new], seg[new] = off[old], seg[old]
-            fields[r] = fields.get(o) or fields[o.split("0_", 1)[1]]
+            f = fields[r] = dict(fields.get(o) or fields[o.split("0_", 1)[1]])
+            for new, old in FIELD_ALIAS.items():
+                if old in f:
+                    f[new] = f[old]
     return off, seg, fields
 
 
@@ -67,6 +76,8 @@ def instances(r):
         return [f"D{i}{r[2:]}" for i in range(1, 7)]
     if "DDC1_" in r:
         return [r.replace("DDC1_", f"DDC{i}_", 1) for i in range(1, 7)]
+    if r.startswith("DC_HPD1_"):
+        return [f"DC_HPD{i}_{r[8:]}" for i in range(1, 7)]
     if r.startswith("PHYPLLA_"):
         return ["PHYPLL" + c + r[7:] for c in "ABCDEFG"]
     if r.startswith("CURSOR0_0_"):

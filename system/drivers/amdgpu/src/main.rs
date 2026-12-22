@@ -45,7 +45,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Stat
 
 justdrv::driver! {
     name: "amdgpu",
-    version: "0.7.0",
+    version: "0.8.0",
     probe: probe,
 }
 
@@ -323,7 +323,7 @@ fn probe_other(dev: &DeviceInfo) -> Status {
             if shown { "kept" } else { "not on this card" }
         ),
         None => justdrv::info!(
-            "amdgpu stage 1: {:04x}:{:04x}, no discovery table (older than the R9 285): screen {}",
+            "amdgpu stage 1: {:04x}:{:04x}, no discovery table (older than the R7 260): screen {}",
             dev.vendor,
             dev.device,
             if shown { "kept" } else { "not on this card" }

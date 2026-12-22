@@ -216,7 +216,7 @@ fn video_bios(r: &Regs, device: u32, at: u32) -> Option<(Vec<u8>, &'static str)>
         }
     }
     let (index, data) = amd_gpu::rom_place(amd_gpu::find_ip(&r.ips, hwid::SMUIO)?.version)?;
-    if index == 0x1ac {
+    if index == 0x1ac || index == 0x80 {
         // Through the SMU's registers before Vega.
         r.wr(index, amd_gpu::OLDER_ROM_INDEX);
         r.wr(data, 0);
