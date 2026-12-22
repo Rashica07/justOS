@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
 """Writes src/dcn_regs.rs: the display engine's registers that src/dcn*.rs and dmub.rs use.
 
-    gen/dcn_regs.py DIR > src/dcn_regs.rs
+    gen/dcn_regs.py DCN DCE > src/dcn_regs.rs
 
-DIR holds Linux's register headers (drivers/gpu/drm/amd/include/asic_reg/dcn,
-MIT licensed). What a version does not have is listed on standard error.
+DCN and DCE hold Linux's register headers (drivers/gpu/drm/amd/include/asic_reg,
+folders dcn and dce, MIT licensed). What a version does not have is listed on standard error.
 """
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VERSIONS = ["1_0", "2_0_0", "2_1_0", "3_0_0", "3_0_1", "3_0_2", "3_0_3",
             "3_1_2", "3_1_4", "3_1_5", "3_1_6", "3_2_0", "3_2_1"]
+# The engines before DCN.
+OLD = ["DCE_12_0"]
+# What they call otherwise.
+ALIAS = {"OTG0_PIXEL_RATE_CNTL": "CRTC0_PIXEL_RATE_CNTL"}
 # Left out of the headers; from Linux's dcn31_resource.h (segment, offset).
 EXTRA = {"3_1_2": {"PHYPLLF_PIXCLK_RESYNC_CNTL": (1, 0x7e), "PHYPLLG_PIXCLK_RESYNC_CNTL": (1, 0x5f)}}
-SOURCES = ["dcn.rs", "dcn_out.rs", "dmub.rs"]
+SOURCES = ["dcn.rs", "dcn_out.rs", "dmub.rs", "dce.rs"]
 
 
 def used():
@@ -32,21 +36,33 @@ def used():
 
 def headers(d, v):
     off, seg, fields = {}, {}, {}
-    for l in open(f"{d}/dcn_{v}_offset.h"):
+    name = f"{d}/{v.lower() if v in OLD else 'dcn_' + v}"
+    flat = os.path.exists(name + "_d.h")
+    for l in open(name + ("_d.h" if flat else "_offset.h")):
         m = re.match(r"#define (?:mm|reg)(\w+?)(_BASE_IDX)?\s+(\w+)", l)
         if m:
             (seg if m[2] else off)[m[1]] = int(m[3], 0)
-    for l in open(f"{d}/dcn_{v}_sh_mask.h"):
+    for l in open(name + "_sh_mask.h"):
         m = re.match(r"#define (\w+?)__(\w+?)(__SHIFT|_MASK)\s+(\w+)", l)
         if m:
             f = fields.setdefault(m[1], {}).setdefault(m[2], [0, 0])
             f[m[3] == "_MASK"] = int(m[4].rstrip("L"), 16)
     for r, (s, o) in EXTRA.get(v, {}).items():
         seg[r], off[r] = s, o
+    if flat:
+        seg = dict.fromkeys(off, 0)
+    if v in OLD:
+        for r, o in ALIAS.items():
+            for new, old in zip(instances(r), instances(o)):
+                if old in off:
+                    off[new], seg[new] = off[old], seg[old]
+            fields[r] = fields[o]
     return off, seg, fields
 
 
 def instances(r):
+    if r.startswith("D1VGA_"):
+        return [f"D{i}{r[2:]}" for i in range(1, 7)]
     if "DDC1_" in r:
         return [r.replace("DDC1_", f"DDC{i}_", 1) for i in range(1, 7)]
     if r.startswith("PHYPLLA_"):
@@ -59,19 +75,27 @@ def instances(r):
     return [r]
 
 
+def field(h, r, f):
+    """Shift and mask; the old headers often leave the instance out."""
+    for name in (r, re.sub(r"^[A-Z_]+0_", "", r)):
+        if f in h[2].get(name, {}):
+            return h[2][name][f]
+    return 0, 0
+
+
 def main():
-    d, regs = sys.argv[1], used()
-    heads = {v: headers(d, v) for v in VERSIONS}
+    regs, all_ = used(), VERSIONS + OLD
+    heads = {v: headers(sys.argv[1 + (v in OLD)], v) for v in all_}
     out, slots = [], []
     for i, (r, words) in enumerate(regs.items()):
-        known = [f for f in sorted(words) if any(f in h[2].get(r, {}) for h in heads.values())]
+        known = [f for f in sorted(words) if any(field(h, r, f)[1] for h in heads.values())]
         body = [f"    pub const REG: usize = {i};"]
         for f in known:
             body.append(f"    pub const {f}: usize = {len(slots)};")
             slots.append((r, f))
         out.append(f"pub mod {r} {{\n" + "\n".join(body) + "\n}")
-    print("//! The registers of AMD's display engine (DCN) that `dcn.rs`, `dcn_out.rs`\n"
-          "//! and `dmub.rs` use, in each version. Written by gen/dcn_regs.py from Linux's register\n"
+    print("//! The registers of AMD's display engine (DCN, and DCE before it) that `dcn.rs`,\n"
+          "//! `dcn_out.rs`, `dmub.rs` and `dce.rs` use, in each version. Written by gen/dcn_regs.py from Linux's register\n"
           "//! headers (MIT licensed): do not edit.\n\n"
           "#![allow(non_snake_case, non_upper_case_globals)]\n\n"
           "/// One version of the display engine.\npub struct Version {\n"
@@ -81,7 +105,7 @@ def main():
           "    /// Each field: shift | width << 8, 0 for none.\n    pub fields: [u16; FIELDS],\n}\n")
     print(f"pub const REGS: usize = {len(regs)};\npub const FIELDS: usize = {len(slots)};\n")
     print("\n".join(out))
-    for v in VERSIONS:
+    for v in all_:
         off, seg, fields = heads[v]
         rows, none = [], []
         for r in regs:
@@ -93,13 +117,14 @@ def main():
             rows.append("&[" + ", ".join(f"{x:#x}" for x in l) + "]")
         vals = []
         for r, f in slots:
-            s, m = fields.get(r, {}).get(f, (0, 0))
+            s, m = field(heads[v], r, f)
             if m and bin(m >> s).count("1") != (m >> s).bit_length():
                 sys.exit(f"{v} {r}.{f}: odd mask {m:#x}")
             if not m and r not in none:
                 none.append(f"{r}.{f}")
             vals.append(s | bin(m).count("1") << 8)
-        print(f"\npub static DCN_{v}: Version = Version {{\n    name: \"{v.replace('_', '.')}\",\n    regs: [")
+        static, name = (v, v.replace("_", " ", 1).replace("_", ".")) if v in OLD else ("DCN_" + v, v.replace("_", "."))
+        print(f"\npub static {static}: Version = Version {{\n    name: \"{name}\",\n    regs: [")
         print("\n".join(f"        {x}," for x in rows))
         print("    ],\n    fields: [")
         for i in range(0, len(vals), 16):

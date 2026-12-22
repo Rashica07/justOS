@@ -149,9 +149,9 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] un computer senza immagine del firmware (monitor acceso dopo
          l'avvio) mostra il desktop
    - [ ] lo schermo del portatile non cambia mai luminosità, colori o misura
-5. Monitor su AMD: RX 5000, 6000 e 7000, Ryzen da 2000 a 7000 con grafica
+5. Monitor su AMD: RX Vega, RX 5000, 6000 e 7000, Ryzen da 2000 a 7000 con grafica
    integrata, e Van Gogh. Mai provato su un computer vero: il codice ha visto solo una scheda finta. Le stesse prove del punto 4, e in più:
-   - [ ] il registro dice `amdgpu display: DCN (...), video BIOS of ... KiB
+   - [ ] il registro dice `amdgpu display: engine (...), video BIOS of ... KiB
          from ...`; se dice altro, copia la riga
    - [ ] il numero di monitor nella riga `amdgpu display: ... monitors` è giusto
    - [ ] con un monitor solo l'immagine dell'avvio non cambia e non lampeggia

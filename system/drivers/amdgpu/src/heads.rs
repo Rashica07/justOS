@@ -251,7 +251,7 @@ pub fn start(r: &Regs, p: Place, register: impl FnOnce() -> Option<u32>) -> Resu
     let version = p.version;
     let (regs, pipes) = amd_gpu::display_engine(version).ok_or_else(|| format!("display engine {version:?} is not one this driver knows"))?;
     let (bios, from) = video_bios(r, p.device, p.location).ok_or("the video BIOS is nowhere to be found")?;
-    justdrv::info!("amdgpu display: DCN {version:?}, video BIOS of {} KiB from {from}", bios.len() >> 10);
+    justdrv::info!("amdgpu display: engine {version:?}, video BIOS of {} KiB from {from}", bios.len() >> 10);
     let mmio = Mmio::map(p.registers.0, p.registers.1 as usize).ok_or("cannot map the registers")?;
     let io = Io { mmio, size: p.registers.1 as usize };
     let base = core::array::from_fn(|i| r.base(hwid::DMU, i));

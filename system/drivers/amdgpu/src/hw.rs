@@ -15,6 +15,7 @@ pub mod atom;
 pub mod dcn;
 pub mod dcn_out;
 pub mod dcn_regs;
+mod dce;
 pub mod dmub;
 #[cfg(test)]
 mod dcn_test;
@@ -361,6 +362,24 @@ pub fn raven(device: u16, strap: u32) -> Option<Vec<Ip>> {
     ])
 }
 
+/// The same for Vega's cards: Vega 10 (RX Vega 56 and 64), 12 and 20
+/// (Radeon VII).
+pub fn vega(device: u16) -> Option<Vec<Ip>> {
+    let (gc, mmhub, display, smu) = match device {
+        0x6860..=0x6864 | 0x6867..=0x686f | 0x687f => ((9, 0, 1), (9, 0, 0), (12, 0, 0), (9, 0, 0)),
+        0x69a0..=0x69a3 | 0x69af => ((9, 2, 1), (9, 3, 0), (12, 0, 1), (9, 0, 1)),
+        0x66a0..=0x66a4 | 0x66a7 | 0x66af => ((9, 4, 0), (9, 4, 0), (12, 1, 0), (11, 0, 2)),
+        _ => return None,
+    };
+    let ip = |hw_id, version, bases: &[u32]| Ip { hw_id, instance: 0, version, bases: bases.to_vec() };
+    Some(alloc::vec![
+        ip(hwid::GC, gc, &[0x2000, 0xa000]),
+        ip(hwid::MMHUB, mmhub, &[0x1_a000]),
+        ip(hwid::DMU, display, &[0x12, 0xc0, 0x34c0]),
+        ip(hwid::SMUIO, smu, &[0x1_6800]),
+    ])
+}
+
 /// RCC_DEV0_EPF0_STRAP0, with the chip's revision.
 pub const RAVEN_STRAP: u32 = 0xd2f;
 
@@ -368,7 +387,7 @@ pub const RAVEN_STRAP: u32 = 0xd2f;
 // The display engine and the video BIOS
 
 /// The registers of display engine `version` and how many pipes it was made
-/// with. Those from 3.1 on leave their transmitters to a microcontroller: see
+/// with; 12 is DCE, before DCN. Those from 3.1 on leave their transmitters to a microcontroller: see
 /// [`display_firmware`].
 pub fn display_engine(version: (u8, u8, u8)) -> Option<(&'static dcn_regs::Version, usize)> {
     Some(match version {
@@ -387,6 +406,7 @@ pub fn display_engine(version: (u8, u8, u8)) -> Option<(&'static dcn_regs::Versi
         (3, 1, 6) => (&dcn_regs::DCN_3_1_6, 4),
         (3, 2, 0) => (&dcn_regs::DCN_3_2_0, 4),
         (3, 2, 1) => (&dcn_regs::DCN_3_2_1, 4),
+        (12, 0, 0 | 1) | (12, 1, 0) => (&dcn_regs::DCE_12_0, 6),
         _ => return None,
     })
 }
@@ -454,6 +474,7 @@ pub fn memory_place(version: (u8, u8, u8)) -> Option<(usize, u32, u32, u32)> {
 /// The index and data registers of the video BIOS's flash (SMUIO segment 0).
 pub fn rom_place(version: (u8, u8, u8)) -> Option<(u32, u32)> {
     match version {
+        (9, 0, 0 | 1) => Some((0x28, 0x29)),
         (11, 0, 0 | 2 | 3 | 4 | 7 | 8) => Some((0xe4, 0xe5)),
         (11, 0, 6 | 10 | 11) | (11, 5, 0) | (13, 0, 1 | 2 | 9 | 10) => Some((0xe5, 0xe6)),
         (13, 0, 6 | 8) | (14, 0, 0) => Some((0xe4, 0xe5)),
@@ -812,6 +833,13 @@ mod tests {
         assert_eq!(of(0x15d8, 0x0800_0000), Some(((1, 0, 1), (9, 2, 2))));
         assert_eq!(of(0x1636, 0), None);
         assert_eq!(display_engine((1, 0, 1)).map(|e| e.1), Some(3));
+        for (device, gc) in [(0x687f, (9, 0, 1)), (0x69af, (9, 2, 1)), (0x66af, (9, 4, 0))] {
+            let l = vega(device).unwrap();
+            assert_eq!(find_ip(&l, hwid::GC).unwrap().version, gc);
+            assert_eq!(display_engine(find_ip(&l, hwid::DMU).unwrap().version).map(|e| e.0.name), Some("DCE 12.0"));
+            assert!(rom_place(find_ip(&l, hwid::SMUIO).unwrap().version).is_some());
+        }
+        assert_eq!(vega(0x67df), None);
     }
 
     #[test]

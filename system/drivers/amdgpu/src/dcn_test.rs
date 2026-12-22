@@ -18,6 +18,9 @@ const BASE: [u32; 5] = [0x12, 0xC0, 0x34C0, 0x9000, 0x0240_3C00];
 /// Where the BIOS's programs leave their parameters.
 const TRANSMITTER: u32 = 0x4000;
 const CLOCK: u32 = 0x4010;
+const STREAM: u32 = 0x4020;
+const CRTC: u32 = 0x4030;
+const TIMING: u32 = 0x4040;
 
 const HD: Timing = Timing { clock_khz: 148_500, h: [1920, 2008, 2052, 2200], v: [1080, 1084, 1089, 1125], hsync_positive: true, vsync_positive: true };
 
@@ -38,6 +41,9 @@ struct State {
     /// The transmitter's and the clock's calls: PHY, action, mode, lanes, 10 kHz.
     calls: Vec<(u32, u32, u32, u32, u32)>,
     clocks: Vec<[u32; 3]>,
+    /// The front ends' set-ups, and the timings, by timing generator.
+    streams: Vec<[u32; 3]>,
+    timings: HashMap<u32, [u32; 5]>,
     on: HashSet<u32>,
     /// The fastest rate at which the monitor trains.
     trains: u32,
@@ -111,6 +117,10 @@ impl State {
         (self.mem.get(&self.at(r, n)).copied().unwrap_or(0) as u64 >> s & ((1u64 << w) - 1)) as u32
     }
     fn set(&mut self, r: usize, n: usize, f: usize, v: u32) {
+        // A register this engine lacks.
+        if self.v.regs[r].get(n).is_none_or(|x| *x == 0) {
+            return;
+        }
         let (s, w) = (self.v.fields[f] & 0xff, self.v.fields[f] >> 8);
         let a = self.at(r, n);
         let m = (((1u64 << w) - 1) << s) as u32;
@@ -241,6 +251,11 @@ impl Card for Fake {
                 let v = s.f(r, n, regs::OTG0_OTG_STATUS::OTG_V_BLANK);
                 s.set(r, n, regs::OTG0_OTG_STATUS::OTG_V_BLANK, v ^ 1);
             }
+            regs::CRTC0_CRTC_STATUS::REG => {
+                let v = s.f(r, n, regs::CRTC0_CRTC_STATUS::CRTC_V_BLANK);
+                s.set(r, n, regs::CRTC0_CRTC_STATUS::CRTC_V_BLANK, v ^ 1);
+            }
+            regs::PIPE0_DMIF_BUFFER_CONTROL::REG => s.set(r, n, regs::PIPE0_DMIF_BUFFER_CONTROL::DMIF_BUFFERS_ALLOCATION_COMPLETED, 1),
             regs::OTG0_OTG_CLOCK_CONTROL::REG => {
                 use regs::OTG0_OTG_CLOCK_CONTROL as R;
                 let on = s.f(r, n, R::OTG_CLOCK_EN);
@@ -341,6 +356,27 @@ impl Card for Fake {
             }
             return;
         }
+        if (STREAM..TIMING + 6).contains(&a) {
+            let word = |s: &State, a: u32| s.mem[&a];
+            use regs::{CRTC0_CRTC_BLANK_CONTROL as B, CRTC0_CRTC_CONTROL as R};
+            if a == STREAM + 2 {
+                s.streams.push([word(s, STREAM), word(s, STREAM + 1), v]);
+            } else if a == CRTC {
+                let (n, on) = ((v & 0xff) as usize, v >> 8);
+                if on == 1 {
+                    assert!(s.timings.contains_key(&(n as u32)));
+                    assert_eq!(s.f(B::REG, n, B::CRTC_BLANK_DATA_EN), 1, "a controller starts black");
+                }
+                s.set(R::REG, n, R::CRTC_MASTER_EN, on);
+                s.set(R::REG, n, R::CRTC_CURRENT_MASTER_EN_STATE, on);
+            } else if a == TIMING + 5 {
+                assert_eq!(s.f(R::REG, v as usize, R::CRTC_MASTER_EN), 0);
+                assert_eq!(s.f(B::REG, v as usize, B::CRTC_BLANK_DATA_EN), 1);
+                let t = core::array::from_fn(|i| word(s, TIMING + i as u32));
+                s.timings.insert(v, t);
+            }
+            return;
+        }
         let &(r, n) = s.names.get(&a).unwrap_or_else(|| panic!("write to an unknown register {a:#x}"));
         match r {
             regs::DP_AUX0_AUX_SW_DATA::REG => {
@@ -431,14 +467,15 @@ fn bios(ddc: [u32; 2], hpd: u32) -> Vec<u8> {
     put(&mut b, 0x11e, &half(0x200));
     put(&mut b, 0x120, &half(0x300));
     // Two programs: parameters to registers, end.
-    for (index, at, rev, to) in [(76usize, 0x400usize, 6u8, TRANSMITTER), (12, 0x440, 7, CLOCK)] {
+    let programs = [(76usize, 0x400usize, 6u8, TRANSMITTER, 3u8), (12, 0x440, 7, CLOCK, 3), (4, 0x480, 5, STREAM, 3), (35, 0x4a0, 1, CRTC, 1), (49, 0x4c0, 3, TIMING, 6)];
+    for (index, at, rev, to, n) in programs {
         put(&mut b, 0x204 + index * 2, &half(at));
-        put(&mut b, at, &[32, 0, 1, rev, 0, 16]);
-        for i in 0..3u8 {
+        put(&mut b, at, &[7 + n * 5, 0, 1, rev, 0, 24]);
+        for i in 0..n {
             let [lo, hi] = ((to + i as u32) as u16).to_le_bytes();
             put(&mut b, at + 6 + i as usize * 5, &[1, 1, lo, hi, i]);
         }
-        b[at + 21] = 91;
+        b[at + 6 + n as usize * 5] = 91;
     }
     // Clocks.
     put(&mut b, 0x304 + 27 * 2, &half(0x500));
@@ -468,6 +505,15 @@ fn bios(ddc: [u32; 2], hpd: u32) -> Vec<u8> {
         put(&mut b, 0x700 + recs + 0x10, &[20, 6, 15, 0, 0, 0, 0xff, 0]);
     }
     b
+}
+
+fn old(v: &Version) -> bool {
+    v.name.starts_with("DCE")
+}
+
+/// With a microcontroller.
+fn recent(v: &Version) -> bool {
+    !old(v) && v.name >= "3.1"
 }
 
 fn card(v: &'static Version, trains: u32) -> (Fake, Result<Dcn<Fake>, String>) {
@@ -500,6 +546,8 @@ fn card_with(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]))
         hpd: [true, true, false, false, false, false],
         calls: Vec::new(),
         clocks: Vec::new(),
+        streams: Vec::new(),
+        timings: HashMap::new(),
         on: HashSet::from([0]),
         trains,
         scdc: None,
@@ -511,14 +559,18 @@ fn card_with(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]))
     s.set(DENTIST_DISPCLK_CNTL::REG, 0, DENTIST_DISPCLK_CNTL::DENTIST_DISPCLK_WDIVIDER, 24);
     s.set(DENTIST_DISPCLK_CNTL::REG, 0, DENTIST_DISPCLK_CNTL::DENTIST_DPPCLK_WDIVIDER, 24);
     s.set(DCHUBBUB_GLOBAL_TIMER_CNTL::REG, 0, DCHUBBUB_GLOBAL_TIMER_CNTL::DCHUBBUB_GLOBAL_TIMER_REFDIV, 2);
-    s.set(OTG0_OTG_CONTROL::REG, 0, OTG0_OTG_CONTROL::OTG_MASTER_EN, 1);
+    if old(v) {
+        s.set(CRTC0_CRTC_CONTROL::REG, 0, CRTC0_CRTC_CONTROL::CRTC_MASTER_EN, 1);
+    } else {
+        s.set(OTG0_OTG_CONTROL::REG, 0, OTG0_OTG_CONTROL::OTG_MASTER_EN, 1);
+    }
     s.set(DIG0_DIG_BE_EN_CNTL::REG, 0, DIG0_DIG_BE_EN_CNTL::DIG_ENABLE, 1);
     s.set(DIG0_DIG_BE_CNTL::REG, 0, DIG0_DIG_BE_CNTL::DIG_FE_SOURCE_SELECT, 1);
     s.set(DP0_DP_LINK_CNTL::REG, 0, DP0_DP_LINK_CNTL::DP_LINK_TRAINING_COMPLETE, 1);
     s.set(DP0_DP_VID_STREAM_CNTL::REG, 0, DP0_DP_VID_STREAM_CNTL::DP_VID_STREAM_ENABLE, 1);
     let mut rom = bios([s.at(DC_GPIO_DDC1_A::REG, 0), s.at(DC_GPIO_DDC1_A::REG, 1)], 0x5db5);
     let mut dmub = None;
-    if v.name >= "3.1" {
+    if recent(v) {
         // Paths without an encoder's records, and programs nobody may run.
         rom[0x703] = 5;
         for i in 0..2 {
@@ -535,11 +587,12 @@ fn card_with(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]))
     }
     let fake = Fake(Rc::new(RefCell::new(s)));
     let memory = Memory { start: 0x80_0000_0000, end: 0x83_ffff_ffff, offset: 0 };
-    let d = Dcn::new(fake.clone(), v, BASE, if v.name >= "3.1" { 4 } else { 6 }, rom, memory, dmub);
+    let d = Dcn::new(fake.clone(), v, BASE, if recent(v) { 4 } else { 6 }, rom, memory, dmub);
     (fake, d)
 }
 
-const ALL: [&Version; 13] = [
+const ALL: [&Version; 14] = [
+    &regs::DCE_12_0,
     &regs::DCN_1_0,
     &regs::DCN_2_0_0,
     &regs::DCN_2_1_0,
@@ -564,7 +617,7 @@ fn finds_monitors_and_leaves_the_firmware_alone() {
         assert_eq!((d.outs[0].kind, d.outs[1].kind), (Kind::Dp, Kind::Hdmi));
         assert_eq!(d.outs[1].phy, 1);
         // DCN 1.0's pipes run at half of a clock this high.
-        assert_eq!(d.max_pixel_khz(), 4 * 3_650_000 / if v.name == "1.0" { 48 } else { 24 });
+        assert_eq!(d.max_pixel_khz(), 4 * 3_650_000 / if v.name == "1.0" { 48 } else { 24 } * if old(v) { 100 } else { 115 } / 115);
         assert!(d.is_firmware(&[(0, 0, 0, 1920, 1080)]));
         assert!(!d.is_firmware(&[(1, 0, 0, 1920, 1080)]));
         assert!(d.modes().contains(&(1280, 720)));
@@ -576,6 +629,9 @@ fn finds_monitors_and_leaves_the_firmware_alone() {
 #[test]
 fn lights_two_monitors() {
     for v in ALL {
+        if old(v) {
+            continue;
+        }
         let (fake, d) = card(v, 540_000);
         let mut d = d.unwrap();
         let fb = Surface { address: 0x80_0400_0000, pitch: 3840, height: 1080 };
@@ -607,7 +663,7 @@ fn lights_two_monitors() {
                 assert_eq!(s.f(DIG0_DIG_BE_CNTL::REG, n, DIG0_DIG_BE_CNTL::DIG_FE_SOURCE_SELECT), 1 << n);
                 assert_eq!(s.f(DIG0_DIG_BE_CNTL::REG, n, DIG0_DIG_BE_CNTL::DIG_MODE), [0, 3][n]);
                 assert_eq!(s.f(DIG0_DIG_BE_EN_CNTL::REG, n, DIG0_DIG_BE_EN_CNTL::DIG_ENABLE), 1);
-                if v.name >= "3.1" {
+                if recent(v) {
                     assert_eq!(s.f(DCHUBBUB_DET0_CTRL::REG, n, DCHUBBUB_DET0_CTRL::DET0_SIZE), 3);
                     assert_eq!(s.f(OTG0_PIXEL_RATE_CNTL::REG, n, OTG0_PIXEL_RATE_CNTL::PIPE0_DTO_SRC_SEL), 1 - n as u32);
                 }
@@ -703,6 +759,52 @@ fn raven_keeps_the_firmwares_full_clock() {
     let memory = Memory { start: 0xf4_0000_0000, end: 0xf4_1fff_ffff, offset: 0 };
     let d = Dcn::new(fake, &regs::DCN_1_0, BASE, 4, rom, memory, None).unwrap();
     assert_eq!(d.max_pixel_khz(), 4 * 3_650_000 / 24);
+}
+
+#[test]
+fn vega_lights_two_monitors() {
+    use regs::*;
+    let (fake, d) = card(&DCE_12_0, 540_000);
+    let mut d = d.unwrap();
+    let fb = Surface { address: 0x80_0400_0000, pitch: 3840, height: 1080 };
+    d.show(&[(0, 0, 0, 1920, 1080), (1, 1920, 0, 1280, 720)], &fb).unwrap_or_else(|e| panic!("{e} {:?}", d.notes));
+    assert_eq!(d.lit.len(), 2, "{:?}", d.notes);
+    {
+        let s = fake.0.borrow();
+        for n in 0..2 {
+            assert_eq!(s.f(CRTC0_CRTC_CONTROL::REG, n, CRTC0_CRTC_CONTROL::CRTC_MASTER_EN), 1);
+            assert_eq!(s.f(CRTC0_CRTC_BLANK_CONTROL::REG, n, CRTC0_CRTC_BLANK_CONTROL::CRTC_BLANK_DATA_EN), 0);
+            assert_eq!(s.mem[&s.at(BLND0_BLND_V_UPDATE_LOCK::REG, n)], 0);
+            assert_eq!(s.f(PIPE0_DMIF_BUFFER_CONTROL::REG, n, PIPE0_DMIF_BUFFER_CONTROL::DMIF_BUFFERS_ALLOCATED), 2);
+            assert_eq!(s.f(DCP0_GRPH_ENABLE::REG, n, DCP0_GRPH_ENABLE::GRPH_ENABLE), 1);
+            assert_eq!(s.mem[&s.at(DCP0_GRPH_PRIMARY_SURFACE_ADDRESS_HIGH::REG, n)], 0x80);
+            assert_eq!(s.mem[&s.at(DCP0_GRPH_PRIMARY_SURFACE_ADDRESS::REG, n)], 0x0400_0000);
+            assert_eq!(s.mem[&s.at(DCP0_GRPH_PITCH::REG, n)], 3840);
+            assert_eq!(s.f(SCL0_VIEWPORT_START::REG, n, SCL0_VIEWPORT_START::VIEWPORT_X_START), n as u32 * 1920);
+            // DisplayPort's divider for the first, the PLL of PHY B for the other.
+            assert_eq!(s.f(OTG0_PIXEL_RATE_CNTL::REG, n, OTG0_PIXEL_RATE_CNTL::DP_DTO0_ENABLE), 1 - n as u32);
+            assert_eq!(s.f(DIG0_DIG_FE_CNTL::REG, n, DIG0_DIG_FE_CNTL::DIG_SOURCE_SELECT), n as u32);
+            assert_eq!(s.f(DIG0_DIG_BE_CNTL::REG, n, DIG0_DIG_BE_CNTL::DIG_MODE), [0, 3][n]);
+        }
+        use CRTC0_PHYPLL_PIXEL_RATE_CNTL as P;
+        assert_eq!(s.f(P::REG, 1, P::CRTC0_PHYPLL_PIXEL_RATE_SOURCE), 1);
+        // The width divides by four lanes.
+        assert_eq!(s.f(CRTC0_CRTC_CONTROL::REG, 0, CRTC0_CRTC_CONTROL::CRTC_HBLANK_EARLY_CONTROL), 4);
+        let whole = [1920 | 280 << 16, 1080 | 45 << 16, 88 | 44 << 16, 4 | 5 << 16, 0];
+        assert_eq!(s.timings[&0], whole);
+        assert_eq!(s.clocks, [[1_485_000, 11 | 0x1e << 8, 0], [1_485_000, 21 | 0x1e << 8 | 3 << 16, 1]]);
+        assert_eq!(s.streams, [[1 | 0x0f << 8 | 3 << 16 | 4 << 24, 14_850, 2]]);
+        assert!(s.calls.contains(&(0, 1, 0, 4, 16_200)) && s.calls.contains(&(1, 1, 3, 4, 14_850)), "{:?}", s.calls);
+        assert_eq!(s.f(DP0_DP_VID_STREAM_CNTL::REG, 0, DP0_DP_VID_STREAM_CNTL::DP_VID_STREAM_ENABLE), 1);
+    }
+    // One goes away: its controller stops and gives the buffer back.
+    fake.0.borrow_mut().hpd[1] = false;
+    assert!(d.poll() && !d.poll());
+    let s = fake.0.borrow();
+    assert_eq!(s.f(CRTC0_CRTC_CONTROL::REG, 1, CRTC0_CRTC_CONTROL::CRTC_MASTER_EN), 0);
+    assert_eq!(s.f(PIPE0_DMIF_BUFFER_CONTROL::REG, 1, PIPE0_DMIF_BUFFER_CONTROL::DMIF_BUFFERS_ALLOCATED), 0);
+    assert_eq!(s.f(DCP0_GRPH_ENABLE::REG, 1, DCP0_GRPH_ENABLE::GRPH_ENABLE), 0);
+    assert_eq!(s.on, HashSet::from([0]));
 }
 
 #[test]

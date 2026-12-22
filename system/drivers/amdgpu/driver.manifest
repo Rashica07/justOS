@@ -1,12 +1,13 @@
 # AMD Radeon RX 6000 graphics (RDNA2). It keeps the firmware's screen, reads
 # the chip, starts the PSP and the firmware, and makes SDMA engine 0 run
 # commands, then the graphics engine, which programs use through Mesa
-# (/dev/dri/renderD130). It drives the monitors of RX 5000, RX 6000, RX 7000
-# and the Ryzen graphics from 2000 to 7000. IDs from Linux's amdgpu_drv.c. Every other AMD graphics device
-# (older GCN, Vega, RDNA1, RDNA3, RDNA4, Ryzen integrated) gets its screen
-# under the right name through the pci-vendor rule.
+# (/dev/dri/renderD130). It drives the monitors of RX Vega, RX 5000, RX 6000,
+# RX 7000 and the Ryzen graphics from 2000 to 7000. IDs from Linux's
+# amdgpu_drv.c. Every other AMD graphics device (GCN, Vega, RDNA1, RDNA3,
+# RDNA4, Ryzen integrated) gets its screen under the right name through the
+# pci-vendor rule.
 name        = amdgpu
-version     = 0.4.0
+version     = 0.5.0
 class       = display
 description = AMD Radeon graphics (RX 6000)
 author      = justOS

@@ -77,6 +77,8 @@ pub(crate) use {addr, get, has, nth, put, set, wait, wr};
 
 /// The test pattern generator's "bars", all of one colour.
 const SOLID: u32 = 4;
+/// The most timing generators an engine has.
+const TIMERS: usize = 6;
 
 /// One monitor of the layout: output, and what it shows of the framebuffer
 /// (left, top, width, height).
@@ -341,7 +343,7 @@ impl<C: Card> Dcn<C> {
             disp_khz: 0,
             dp_ref_khz: match v.name {
                 "2.0.0" => 700_000,
-                "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" | "3.1.6" => 600_000,
+                "DCE 12.0" | "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" | "3.1.6" => 600_000,
                 "3.2.0" | "3.2.1" => 716_666,
                 _ => 730_000,
             },
@@ -358,7 +360,7 @@ impl<C: Card> Dcn<C> {
         }
         d.clocks()?;
         let broken = get!(d, CC_DC_PIPE_DIS[0], DC_PIPE_DIS);
-        d.pipes = (0..pipes).filter(|&n| broken >> n & 1 == 0 && has!(d, OTG0_OTG_CONTROL[n]) && has!(d, HUBP0_DCHUBP_CNTL[n])).collect();
+        d.pipes = (0..pipes).filter(|&n| broken >> n & 1 == 0 && (d.old() && has!(d, CRTC0_CRTC_CONTROL[n]) || has!(d, OTG0_OTG_CONTROL[n]) && has!(d, HUBP0_DCHUBP_CNTL[n]))).collect();
         d.find_outputs()?;
         d.start_dmub()?;
         let shown = d.firmware_outputs();
@@ -372,7 +374,7 @@ impl<C: Card> Dcn<C> {
     fn clocks(&mut self) -> Result<(), String> {
         let mut vco = match self.v.name {
             "2.0.0" => 3_850_000,
-            "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" => 3_600_000,
+            "DCE 12.0" | "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" => 3_600_000,
             "3.1.6" => 2_500_000,
             "3.2.0" | "3.2.1" => 4_300_000,
             _ => 3_650_000,
@@ -390,7 +392,9 @@ impl<C: Card> Dcn<C> {
         let halved = !self.first() && get!(self, DCHUBBUB_GLOBAL_TIMER_CNTL[0], DCHUBBUB_GLOBAL_TIMER_REFDIV) == 2;
         self.hub_khz = if halved { self.ref_khz / 2 } else { self.ref_khz };
         let disp = divider(get!(self, DENTIST_DISPCLK_CNTL[0], DENTIST_DISPCLK_WDIVIDER));
-        let dpp = if self.first() {
+        let dpp = if self.old() {
+            disp
+        } else if self.first() {
             // The DPPs get DISPCLK or half of it. At the lowest voltage they
             // take 400 MHz; more only if the firmware runs one like that.
             let full = 4 * vco / disp <= 400_000
@@ -405,8 +409,13 @@ impl<C: Card> Dcn<C> {
             divider(get!(self, DENTIST_DISPCLK_CNTL[0], DENTIST_DPPCLK_WDIVIDER))
         };
         self.disp_khz = 4 * vco / disp.max(dpp);
+        if self.old() {
+            // Linux leaves this much for what a pipe loses.
+            self.disp_khz = (self.disp_khz as u64 * 100 / 115) as u32;
+        }
         self.note(format!(
-            "DCN {}: reference {} kHz, hub {} kHz, DISPCLK {} kHz, DPPCLK {} kHz, DisplayPort reference {} kHz",
+            "{}{}: reference {} kHz, hub {} kHz, DISPCLK {} kHz, DPPCLK {} kHz, DisplayPort reference {} kHz",
+            if self.old() { "" } else { "DCN " },
             self.v.name,
             self.ref_khz,
             self.hub_khz,
@@ -434,7 +443,7 @@ impl<C: Card> Dcn<C> {
     /// DCN 3.1 and later: transmitters and clocks through the DMUB, and the
     /// hub's buffer shared out by the driver.
     pub(crate) fn recent(&self) -> bool {
-        self.v.name >= "3.1"
+        !self.old() && self.v.name >= "3.1"
     }
 
     pub(crate) fn us(&mut self, n: u32) {
@@ -445,7 +454,9 @@ impl<C: Card> Dcn<C> {
     fn frames(&mut self, p: usize, n: u32) {
         for _ in 0..n {
             wait!(self, OTG0_OTG_STATUS[p], OTG_V_BLANK == 0, 50_000);
+            wait!(self, CRTC0_CRTC_STATUS[p], CRTC_V_BLANK == 0, 50_000);
             wait!(self, OTG0_OTG_STATUS[p], OTG_V_BLANK == 1, 50_000);
+            wait!(self, CRTC0_CRTC_STATUS[p], CRTC_V_BLANK == 1, 50_000);
         }
     }
 
@@ -453,6 +464,9 @@ impl<C: Card> Dcn<C> {
     // Pipes
 
     fn power_pipe(&mut self, p: usize) {
+        if self.old() {
+            return self.dce_power(p);
+        }
         // DCN 3.2 has no such request for its pipes.
         let old = if self.v.name >= "3.2" { 1 } else { get!(self, DC_IP_REQUEST_CNTL[0], IP_REQUEST_EN) };
         if old == 0 {
@@ -516,6 +530,9 @@ impl<C: Card> Dcn<C> {
 
     /// The pipe reads nothing and the blender forgets it.
     fn stop_pipe(&mut self, p: usize) {
+        if self.old() {
+            return self.dce_stop_pipe(p);
+        }
         set!(self, HUBP0_DCHUBP_CNTL[p], HUBP_BLANK_EN: 1, HUBP_TTU_DISABLE: 1);
         if get!(self, HUBP0_HUBP_CLK_CNTL[p], HUBP_CLOCK_ENABLE) == 1 {
             wait!(self, HUBP0_DCHUBP_CNTL[p], HUBP_NO_OUTSTANDING_REQ == 1, 200);
@@ -529,6 +546,9 @@ impl<C: Card> Dcn<C> {
 
     /// The pipe's part of the picture, between a lock and an unlock.
     fn plane(&mut self, p: usize, t: &Timing, fb: &Surface, (x, y, w, h): (u32, u32, u32, u32)) {
+        if self.old() {
+            return self.dce_plane(p, t, fb, (x, y, w, h));
+        }
         let c = counts(t, self.disp_khz);
         let d = delivery(t, &c, w, fb.pitch, self.hub_khz, self.disp_khz);
 
@@ -688,6 +708,9 @@ impl<C: Card> Dcn<C> {
     }
 
     fn lock(&mut self, p: usize, on: bool) {
+        if self.old() {
+            return self.dce_lock(p, on);
+        }
         if on {
             set!(self, OTG0_OTG_GLOBAL_CONTROL0[p], OTG_MASTER_UPDATE_LOCK_SEL: p);
             set!(self, OTG0_OTG_GLOBAL_CONTROL2[p], OTG_MASTER_UPDATE_LOCK_SEL: p);
@@ -769,6 +792,9 @@ impl<C: Card> Dcn<C> {
     /// Black instead of the picture: from the output processor, or on DCN 1.0
     /// from the timing generator.
     fn black(&mut self, p: usize, on: bool) {
+        if self.old() {
+            return self.dce_black(p, on);
+        }
         if self.first() {
             set!(self, OTG0_OTG_BLANK_CONTROL[p], OTG_BLANK_DATA_EN: on, OTG_BLANK_DE_MODE: 0);
             set!(self, OTG0_OTG_DOUBLE_BUFFER_CONTROL[p], OTG_BLANK_DATA_DOUBLE_BUFFER_EN: 0);
@@ -787,6 +813,9 @@ impl<C: Card> Dcn<C> {
     }
 
     fn stop_timing(&mut self, p: usize) {
+        if self.old() {
+            return self.dce_stop(p);
+        }
         if self.v.name >= "3.2" {
             set!(self, ODM0_OPTC_DATA_SOURCE_SELECT[p], OPTC_SEG0_SRC_SEL: 0xf, OPTC_SEG1_SRC_SEL: 0xf, OPTC_SEG2_SRC_SEL: 0xf, OPTC_SEG3_SRC_SEL: 0xf, OPTC_NUM_OF_INPUT_SEGMENT: 0);
             set!(self, ODM0_OPTC_MEMORY_CONFIG[p], OPTC_MEM_SEL: 0);
@@ -809,14 +838,18 @@ impl<C: Card> Dcn<C> {
             .filter(|&o| {
                 let phy = self.outs[o].phy;
                 get!(self, DIG0_DIG_BE_EN_CNTL[phy], DIG_ENABLE) == 1
-                    && (0..self.v.regs[regs::OTG0_OTG_CONTROL::REG].len()).any(|p| self.feeds(p, phy))
+                    && (0..TIMERS).any(|p| self.feeds(p, phy))
             })
             .collect()
     }
 
+    fn runs(&mut self, p: usize) -> bool {
+        get!(self, OTG0_OTG_CONTROL[p], OTG_MASTER_EN) == 1 || get!(self, CRTC0_CRTC_CONTROL[p], CRTC_MASTER_EN) == 1
+    }
+
     /// Whether timing generator `p` runs and transmitter `phy` sends it.
     fn feeds(&mut self, p: usize, phy: usize) -> bool {
-        if get!(self, OTG0_OTG_CONTROL[p], OTG_MASTER_EN) == 0 {
+        if !self.runs(p) {
             return false;
         }
         let fronts = get!(self, DIG0_DIG_BE_CNTL[phy], DIG_FE_SOURCE_SELECT);
@@ -835,8 +868,8 @@ impl<C: Card> Dcn<C> {
                 }
             }
         }
-        for p in 0..self.v.regs[regs::OTG0_OTG_CONTROL::REG].len() {
-            if get!(self, OTG0_OTG_CONTROL[p], OTG_MASTER_EN) == 1 {
+        for p in 0..TIMERS {
+            if self.runs(p) {
                 self.stop_timing(p);
             }
         }
@@ -849,6 +882,12 @@ impl<C: Card> Dcn<C> {
         }
         self.share_buffer();
         // What the hub thinks video memory is (the firmware's, normally).
+        if self.old() {
+            // No other window into the memory.
+            set!(self, DCHUB_AGP_BASE[0], AGP_BASE: 0);
+            set!(self, DCHUB_AGP_BOT[0], AGP_BOT: 0x3_ffff);
+            set!(self, DCHUB_AGP_TOP[0], AGP_TOP: 0);
+        }
         put!(self, DCN_VM_FB_LOCATION_BASE[0], FB_BASE: self.memory.start >> 24);
         put!(self, DCN_VM_FB_LOCATION_TOP[0], FB_TOP: self.memory.end >> 24);
         put!(self, DCN_VM_FB_OFFSET[0], FB_OFFSET: self.memory.offset >> 24);
@@ -923,9 +962,17 @@ impl<C: Card> Dcn<C> {
         self.power_pipe(p);
         self.timing_clock(p, true);
         self.pixel_clock(output, p, &t, dp)?;
-        self.program_timing(p, &t, dp);
+        if self.old() {
+            self.dce_timing(p, &t)?;
+        } else {
+            self.program_timing(p, &t, dp);
+        }
         self.output_processor(p, &t);
-        self.start_timing(p);
+        if self.old() {
+            self.dce_start(p)?;
+        } else {
+            self.start_timing(p);
+        }
         self.front_end(output, p, &t);
         self.lit.push(Lit { output, pipe: p, timing: t });
         if let Err(e) = self.link_up(output, &t) {

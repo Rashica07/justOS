@@ -7,7 +7,7 @@
 //! * reads the chip: video memory, where the GPU sees it, and the IP
 //!   discovery table that gives every block's version and register base;
 //! * shows the desktop on the monitors in the size and layout asked for
-//!   (display engines DCN 1.0 to 3.2, so also RDNA1 and RDNA3 cards and Ryzen
+//!   (display engines DCE 12 and DCN 1.0 to 3.2, so also Vega, RDNA1 and RDNA3 cards and Ryzen
 //!   graphics; from 3.1 on the PSP first loads the firmware of the display
 //!   microcontroller). See `heads.rs`;
 //! * starts the platform security processor (PSP) if the firmware left it
@@ -45,7 +45,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Stat
 
 justdrv::driver! {
     name: "amdgpu",
-    version: "0.4.0",
+    version: "0.5.0",
     probe: probe,
 }
 
@@ -286,7 +286,7 @@ fn probe_other(dev: &DeviceInfo) -> Status {
             let r = Regs { mmio, size: regs.size as usize, ips: Vec::new(), flush: None };
             let mem_mb = r.rd(reg::RCC_CONFIG_MEMSIZE);
             if mem_mb != 0 && mem_mb != u32::MAX && (mem_mb as u64) << 20 > amd_gpu::DISCOVERY_OFFSET {
-                let mut ips = amd_gpu::raven(dev.device, r.rd(amd_gpu::RAVEN_STRAP));
+                let mut ips = amd_gpu::raven(dev.device, r.rd(amd_gpu::RAVEN_STRAP)).or_else(|| amd_gpu::vega(dev.device));
                 if ips.is_none() {
                     let mut bin = alloc::vec![0u8; amd_gpu::DISCOVERY_SIZE];
                     r.vram_read(((mem_mb as u64) << 20) - amd_gpu::DISCOVERY_OFFSET, &mut bin);
@@ -315,7 +315,7 @@ fn probe_other(dev: &DeviceInfo) -> Status {
             if shown { "kept" } else { "not on this card" }
         ),
         None => justdrv::info!(
-            "amdgpu stage 1: {:04x}:{:04x}, no discovery table (older than RDNA): screen {}",
+            "amdgpu stage 1: {:04x}:{:04x}, no discovery table (older than Vega): screen {}",
             dev.vendor,
             dev.device,
             if shown { "kept" } else { "not on this card" }

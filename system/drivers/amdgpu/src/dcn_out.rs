@@ -22,6 +22,8 @@ const DATA_GPIO: usize = 12;
 const DATA_DISPLAY_OBJECTS: usize = 22;
 const SET_PIXEL_CLOCK: u8 = 12;
 const TRANSMITTER: u8 = 76;
+/// The front end's, for what is not DisplayPort.
+const STREAM_SETUP: u8 = 4;
 // What the transmitter table is asked to do.
 const DISABLE: u8 = 0;
 const ENABLE: u8 = 1;
@@ -709,10 +711,13 @@ impl<C: Card> Dcn<C> {
             }
         }
         set!(self, OTG0_PIXEL_RATE_CNTL[p], PIPE0_DTO_SRC_SEL: dp);
-        if dp && self.first() {
+        if dp && (self.first() || self.old()) {
             // Here the DTO is the video BIOS's too: "PLL" 11, mode 0.
             let mut a = [t.clock_khz * 10, 11 | (self.outs[o].encoder as u32) << 8, p as u32, 0];
             self.atom.run(&mut self.c, SET_PIXEL_CLOCK, &mut a).map_err(|e| format!("the video BIOS's clock table: {e:?}"))?;
+            if self.old() {
+                self.dce_clock_source(p, None);
+            }
             return Ok(());
         }
         if dp {
@@ -735,6 +740,9 @@ impl<C: Card> Dcn<C> {
         } else {
             self.atom.run(&mut self.c, SET_PIXEL_CLOCK, &mut a).map_err(|e| format!("the video BIOS's clock table: {e:?}"))?;
         }
+        if self.old() {
+            self.dce_clock_source(p, Some(phy));
+        }
         set!(self, PHYPLLA_PIXCLK_RESYNC_CNTL[resync], PHYPLLA_DCCG_DEEP_COLOR_CNTL: 0, PHYPLLA_PIXCLK_DOUBLE_RATE_ENABLE: 0);
         Ok(())
     }
@@ -747,7 +755,22 @@ impl<C: Card> Dcn<C> {
         set!(self, DIG0_DIG_FE_CNTL[f], DIG_SOURCE_SELECT: p, DIG_STEREOSYNC_SELECT: p, TMDS_PIXEL_ENCODING: 0, TMDS_COLOR_FORMAT: 0);
         if matches!(self.outs[o].sink, Some(Sink::Dp(_))) {
             self.dp_attributes(f, t);
-        } else if self.outs[o].monitor().is_some_and(|m| m.hdmi) {
+            return;
+        }
+        if self.old() || self.first() {
+            // Later ones need no more than what is below.
+            let (mode, depth) = if self.outs[o].monitor().is_some_and(|m| m.hdmi) { (MODE_HDMI, 2) } else { (MODE_DVI, 0) };
+            let mut a = [f as u32 | 0x0f << 8 | mode << 16 | 4 << 24, t.clock_khz / 10, depth];
+            match self.atom.command(STREAM_SETUP) {
+                Some((1, 5)) => {
+                    if let Err(e) = self.atom.run(&mut self.c, STREAM_SETUP, &mut a) {
+                        self.note(format!("the video BIOS's stream table: {e:?}"));
+                    }
+                }
+                other => self.note(format!("the video BIOS's stream table is of an unknown version: {other:?}")),
+            }
+        }
+        if self.outs[o].monitor().is_some_and(|m| m.hdmi) {
             self.hdmi_attributes(f, t);
         }
     }
@@ -755,7 +778,10 @@ impl<C: Card> Dcn<C> {
     fn dp_attributes(&mut self, f: usize, t: &Timing) {
         set!(self, DP0_DP_PIXEL_FORMAT[f], DP_PIXEL_ENCODING: 0, DP_COMPONENT_DEPTH: 1, DP_PIXEL_COMBINE: 0, DP_PIXEL_PER_CYCLE_PROCESSING_MODE: 0);
         set!(self, DP0_DP_MSA_COLORIMETRY[f], DP_MSA_MISC0: 1 << 5);
-        wr!(self, DP0_DP_MSA_MISC[f], 0);
+        if !self.old() {
+            // There the hardware sees to it.
+            wr!(self, DP0_DP_MSA_MISC[f], 0);
+        }
         put!(self, DP0_DP_MSA_TIMING_PARAM1[f], DP_MSA_HTOTAL: t.h[3], DP_MSA_VTOTAL: t.v[3]);
         put!(self, DP0_DP_MSA_TIMING_PARAM2[f], DP_MSA_HSTART: t.h[3] - t.h[1], DP_MSA_VSTART: t.v[3] - t.v[1]);
         put!(
@@ -809,6 +835,7 @@ impl<C: Card> Dcn<C> {
             wr!(self, DIG0_AFMT_GENERIC_6[f], 0);
             wr!(self, DIG0_AFMT_GENERIC_7[f], 0);
             set!(self, DIG0_AFMT_VBI_PACKET_CONTROL1[f], AFMT_GENERIC0_IMMEDIATE_UPDATE: 1);
+            set!(self, DIG0_AFMT_VBI_PACKET_CONTROL[f], AFMT_GENERIC0_UPDATE: 1);
         }
         set!(self, DIG0_HDMI_GENERIC_PACKET_CONTROL0[f], HDMI_GENERIC0_CONT: 1, HDMI_GENERIC0_SEND: 1, HDMI_GENERIC0_LINE: 2);
         set!(self, DIG0_HDMI_GENERIC_PACKET_CONTROL1[f], HDMI_GENERIC0_LINE: 2);
@@ -952,6 +979,9 @@ impl<C: Card> Dcn<C> {
                     set!(self, DP0_DP_LINK_FRAMING_CNTL[phy], DP_IDLE_BS_INTERVAL: 0x2000, DP_VBID_DISABLE: 0, DP_VID_ENHANCED_FRAME_MODE: 1);
                     set!(self, DP0_DP_DPHY_SCRAM_CNTL[phy], DPHY_SCRAMBLER_BS_COUNT: 0x1ff);
                     set!(self, DP0_DP_LINK_CNTL[phy], DP_LINK_TRAINING_COMPLETE: 1);
+                    if let Some(p) = self.lit.iter().find(|l| l.output == o).map(|l| l.pipe).filter(|_| self.old()) {
+                        self.dce_early(p, t, lanes);
+                    }
                     self.dp_unblank(phy, t.clock_khz, rate);
                     if self.outs[o].kind == Kind::Edp {
                         let _ = self.transmitter(o, BACKLIGHT_ON, 0, 0, 0);

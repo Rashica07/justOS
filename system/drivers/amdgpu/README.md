@@ -33,10 +33,12 @@ Driver per le schede AMD Radeon RX 6000 (RDNA2): Navi 21 (RX 6800, 6800 XT,
 ## I monitor
 
 `src/heads.rs` dà al kernel le uscite, le misure e la disposizione dei
-monitor; `src/dcn.rs` e `src/dcn_out.rs` guidano il motore video.
+monitor; `src/dcn.rs` e `src/dcn_out.rs` guidano il motore video, `src/dce.rs`
+la parte che le schede con DCE hanno diversa.
 
 | Motore | Schede |
 | --- | --- |
+| DCE 12.0, 12.1 | RX Vega 56 e 64, Radeon VII (Vega 10, 12, 20) |
 | DCN 1.0 | Ryzen 2000 e 3000 con grafica Vega (Raven, Picasso) |
 | DCN 2.0 | RX 5000 (Navi 10, 12, 14) |
 | DCN 2.1 | Ryzen 4000 e 5000 con grafica Vega (Renoir, Cezanne) |
@@ -52,8 +54,9 @@ monitor; `src/dcn.rs` e `src/dcn_out.rs` guidano il motore video.
   addestramento del collegamento, schermi eDP; EDID via I2C e AUX.
 - Finché la disposizione chiesta è quella del firmware non si tocca niente;
   poi il desktop sta in un framebuffer del driver (64 o 96 MiB).
-- Raven e Picasso non hanno la tabella di discovery: si riconoscono dal
-  numero PCI. I loro DPP restano a metà di DISPCLK sopra i 400 MHz, se il
+- Le Vega, Raven e Picasso non hanno la tabella di discovery: si riconoscono
+  dal numero PCI. Con DCE anche i tempi del monitor li imposta un programma
+  del BIOS video, come in Linux. I DPP di Raven e Picasso restano a metà di DISPCLK sopra i 400 MHz, se il
   firmware non ne usa già uno a clock pieno: un monitor 4K a 60 Hz può
   ricevere una misura più bassa.
 - Da DCN 3.1 in poi i trasmettitori li guida un microcontrollore (DMUB,
@@ -81,7 +84,7 @@ copia su una chiavetta).
 - Le code compute e SDMA per i programmi, gli interrupt (IH), il reset, la
   gestione dei consumi, il video.
 - Il motore grafico delle altre generazioni AMD.
-- I monitor delle schede con DCE (RX 400 e 500, Vega e precedenti) e con DCN
+- I monitor delle schede con DCE più vecchi (RX 400 e 500 e precedenti) e con DCN
   3.5 e successivi (Ryzen AI 300, RX 9000): lì resta lo schermo del firmware.
 - DisplayPort MST, DSC, HDR, frequenze sopra quelle che i clock del firmware
   reggono; un secondo adattatore AMD tiene lo schermo del firmware.
