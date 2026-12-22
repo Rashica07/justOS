@@ -134,7 +134,7 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] `vulkaninfo --summary` dà il nome giusto della scheda (RADV)
    - [ ] un programma Vulkan e uno OpenGL disegnano le immagini giuste
    - [ ] dopo mezz'ora d'uso non c'è `the GPU did not finish its work`
-4. Monitor su Intel, da Broadwell a Raptor Lake (mai provato su un computer
+4. Monitor su Intel, da Broadwell ad Arrow Lake (mai provato su un computer
    vero). Prima con lo schermo dell'avvio soltanto, poi con un monitor in
    più su HDMI o DisplayPort:
    - [ ] il registro dice `DDI ...: HDMI monitor` o `DisplayPort monitor` con
@@ -161,6 +161,10 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] portatili Ice Lake, Tiger Lake, Alder/Raptor Lake-P: un monitor su
          USB-C (cavo o adattatore DisplayPort) si accende, con la spina nei
          due versi; il registro dice `DDI TC...`
+   - [ ] Meteor Lake e Arrow Lake (Core Ultra serie 1 e 2, non i 200V): le
+         stesse prove su HDMI e su USB-C nei due versi, poi due monitor
+         insieme, uno 4K a 60 Hz. Se un monitor resta nero, copia tutte le
+         righe `intelgpu` del registro
    - [ ] staccato il monitor, una chiavetta USB nella stessa presa funziona, e
          il monitor si riaccende quando torna
    - [ ] un dock o adattatore USB-C con HDMI e USB insieme: funzionano entrambi?

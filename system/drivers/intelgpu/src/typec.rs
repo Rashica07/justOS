@@ -8,16 +8,20 @@
 //!
 //! After the Linux i915 driver (MIT licensed): intel_tc.c, intel_ddi.c and
 //! intel_dpll_mgr.c. Left out: DisplayPort tunnelled through Thunderbolt or
-//! USB4, which needs a driver for the tunnels too.
+//! USB4, which needs a driver for the tunnels too. Meteor Lake's PHY is in
+//! cx0.rs; how it is taken from the USB side is here.
 
 use super::*;
 
 const DDI_CLK_SEL: usize = 0x4_6100;
 const CLOCK_GATES: usize = 0x16_4280;
 const HPD_ISR: usize = 0x4_4470;
+/// Meteor Lake's of the same meaning, and its switches, a port 0x200 apart.
+const PICA_ISR: usize = 0x16_FE50;
+const PICA_HOTPLUG: usize = 0x16_F270;
 const TC_HOTPLUG: usize = 0x4_4038;
 const TBT_HOTPLUG: usize = 0x4_4030;
-/// Alder Lake-P, per port, 4 apart: bit 2 the PHY is ready.
+/// From Alder Lake-P, per port, 4 apart: bit 2 the PHY is ready.
 const TCSS_STATUS: usize = 0x16_1500;
 /// Alder Lake-P, DDI_BUF_CTL: the PHY is the display's.
 const OWNED: u32 = 1 << 6;
@@ -37,7 +41,7 @@ const DKL_BANK: usize = 0x10_10A0;
 pub(crate) fn tc_of(gen: Gen, ddi: u8) -> Option<u8> {
     match (gen, ddi) {
         (Gen::Icl, 2..=5) => Some(ddi - 2),
-        (Gen::Tgl, 3..=8) | (Gen::Adlp, 3..=6) => Some(ddi - 3),
+        (Gen::Tgl, 3..=8) | (Gen::Adlp | Gen::Mtl, 3..=6) => Some(ddi - 3),
         _ => None,
     }
 }
@@ -113,17 +117,17 @@ impl<I: Io> Display<I> {
     /// sleeps ("TC-cold").
     fn fia(&self, gen: Gen, tc: u8) -> Option<(usize, u32)> {
         const FIA: [usize; 3] = [0x16_3000, 0x16_E000, 0x16_F000];
-        let first = self.io.rd(FIA[0] + FIA_STATE);
+        let first = self.io.rd(FIA[0] + if gen == Gen::Mtl { FIA_PINS } else { FIA_STATE });
         if first == !0 {
             return None;
         }
-        let split = gen == Gen::Adlp || gen == Gen::Tgl && first & 1 << 4 != 0;
+        let split = gen.ver() >= 13 || gen == Gen::Tgl && first & 1 << 4 != 0;
         Some(if split { (FIA[tc as usize / 2 % 3], tc as u32 % 2) } else { (FIA[0], tc as u32) })
     }
 
     pub(super) fn tc_live(&self, gen: Gen, tc: u8) -> Live {
-        if gen == Gen::Adlp {
-            let v = self.io.rd(HPD_ISR) >> tc;
+        if gen.ver() >= 13 {
+            let v = self.io.rd(if gen == Gen::Mtl { PICA_ISR } else { HPD_ISR }) >> tc;
             return Live { alt: v & 1 << 16 != 0, tunnel: v & 1 != 0 };
         }
         let Some((fia, i)) = self.fia(gen, tc) else { return Live::default() };
@@ -152,6 +156,13 @@ impl<I: Io> Display<I> {
             if !awake {
                 self.note(String::from("the Type-C block does not wake"));
             }
+        }
+        if gen == Gen::Mtl {
+            for tc in (0..4).filter(|t| ports & 8 << (t * 4) != 0) {
+                // The status bits clear when written as ones.
+                self.io.rmw(PICA_HOTPLUG + tc * 0x200, 3 << 4 | 3, 1 << 6 | 1 << 2);
+            }
+            return;
         }
         let status = ports >> 2 | ports >> 3;
         self.io.rmw(TC_HOTPLUG, status, ports);
@@ -184,8 +195,10 @@ impl<I: Io> Display<I> {
     }
 
     fn tc_ready(&self, gen: Gen, tc: u8) -> bool {
-        if gen == Gen::Adlp {
-            return self.io.wait(TCSS_STATUS + tc as usize * 4, 1 << 2, 1 << 2, 500_000);
+        if gen.ver() >= 13 {
+            let r = TCSS_STATUS + tc as usize * 4;
+            // All ones: the block sleeps.
+            return self.io.wait(r, 1 << 2, 1 << 2, 500_000) && self.io.rd(r) != !0;
         }
         let Some((fia, i)) = self.fia(gen, tc) else { return false };
         self.io.wait(fia + FIA_READY, 1 << i, 1 << i, 500_000) && self.io.rd(fia + FIA_READY) != !0
@@ -199,7 +212,9 @@ impl<I: Io> Display<I> {
         if gen == Gen::Icl && !alt {
             self.aux_power(gen, port);
         }
-        let ok = if gen == Gen::Adlp {
+        let ok = if gen == Gen::Mtl {
+            self.cx0_take(ddi, || self.tc_ready(gen, tc))
+        } else if gen == Gen::Adlp {
             let had = self.io.rd(PW_DDI2) & 1 << (ddi * 2) != 0;
             self.io_power(gen, ddi, true);
             self.tc_own(gen, ddi, tc, true);
@@ -219,7 +234,10 @@ impl<I: Io> Display<I> {
         let fia = self.fia(gen, tc);
         if let Some((fia, i)) = fia {
             plug.pins = (self.io.rd(fia + FIA_PINS) >> (i * 4) & 15) as u8;
-            if alt {
+            if alt && gen == Gen::Mtl {
+                // Assignments C and E have no USB beside.
+                plug.lanes = if matches!(plug.pins, 3 | 5) { 4 } else { 2 };
+            } else if alt {
                 plug.lanes = match self.io.rd(fia + FIA_STATE) >> (i * 8) & 15 {
                     15 => 4,
                     3 | 12 => 2,
@@ -236,7 +254,7 @@ impl<I: Io> Display<I> {
         if gen == Gen::Adlp {
             // Every write of DDI_BUF_CTL has to keep it.
             p.wiring |= OWNED;
-        } else {
+        } else if gen != Gen::Mtl {
             // The lanes hang from this well too, not only the AUX channel.
             self.aux_power(gen, port);
         }
@@ -246,6 +264,12 @@ impl<I: Io> Display<I> {
     /// Hands a Type-C port's PHY back.
     pub(super) fn tc_release(&mut self, gen: Gen, port: usize) {
         let (ddi, aux, Some(tc)) = (self.ports[port].ddi, self.ports[port].aux, self.ports[port].tc) else { return };
+        if gen == Gen::Mtl {
+            self.io.rmw(cx0::aux_ctl(aux), cx0::AUX_POWER, 0);
+            self.cx0_give(ddi);
+            self.ports[port].plug = Plugged::default();
+            return;
+        }
         self.io.rmw(PW_AUX2, 2 << (aux * 2), 0);
         if gen == Gen::Adlp {
             self.io_power(gen, ddi, true);

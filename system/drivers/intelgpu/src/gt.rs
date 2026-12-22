@@ -232,9 +232,11 @@ pub fn stolen_size(gmch_ctrl: u16) -> u64 {
     }
 }
 
-/// A global GTT entry mapping a page of system memory.
-pub fn ggtt_pte(phys: u64) -> u64 {
-    (phys & 0x7F_FFFF_F000) | 1
+/// A global GTT entry mapping a page of system memory. From Meteor Lake on
+/// the entry also says how the page is cached, and 0 is "in the GPU's own
+/// cache": what the processor writes is shown only uncached (2).
+pub fn ggtt_pte(graphics: u32, phys: u64) -> u64 {
+    (phys & 0x7F_FFFF_F000) | 1 | if graphics > 12 { 2 << 52 } else { 0 }
 }
 
 /// The physical page a global GTT entry maps, if it is present.
@@ -923,7 +925,9 @@ mod tests {
 
     #[test]
     fn ptes() {
-        assert_eq!(ggtt_pte(0x1234_5000), 0x1234_5001);
+        assert_eq!(ggtt_pte(12, 0x1234_5000), 0x1234_5001);
+        assert_eq!(ggtt_pte(127, 0x1234_5000), 0x20_0000_1234_5001);
+        assert_eq!(pte_page(ggtt_pte(127, 0x1234_5000)), Some(0x1234_5000));
         assert_eq!(pte_page(0x1234_5003), Some(0x1234_5000));
         assert_eq!(pte_page(0x1234_5000), None);
     }

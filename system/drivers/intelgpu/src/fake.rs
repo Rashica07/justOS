@@ -12,6 +12,10 @@ use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 
+#[path = "cx0_fake.rs"]
+mod cx0_fake;
+use cx0_fake::aux_base;
+
 pub struct Plug {
     pub ddi: u8,
     pub pin: u8,
@@ -48,6 +52,8 @@ pub struct Fake {
     slots: RefCell<Vec<(u8, usize)>>,
     pub errors: RefCell<BTreeSet<String>>,
     ref_khz: u32,
+    /// Messages a Meteor Lake PHY will not answer.
+    deaf: Cell<u32>,
 }
 
 fn combo_base(phy: u8) -> usize {
@@ -77,6 +83,7 @@ impl Fake {
             slots: Default::default(),
             errors: Default::default(),
             ref_khz,
+            deaf: Cell::new(0),
         };
         f.put(0x4_6000, 3 << 26 | 1348); // 675 MHz
         f.put(0x4_6010, 3 << 30);
@@ -128,6 +135,9 @@ impl Fake {
         for d in 0..9 {
             f.put(0x6_4000 + d * 0x100, 1 << 7);
         }
+        if gen == Gen::Mtl {
+            f.cx0_new();
+        }
         f
     }
 
@@ -141,6 +151,9 @@ impl Fake {
 
     /// The clock a DDI gets, in kHz: the TMDS clock or the link rate.
     fn ddi_clock(&self, ddi: u8) -> Option<u32> {
+        if self.gen == Gen::Mtl {
+            return self.cx0_clock(ddi);
+        }
         if let Some(tc) = tc_of(self.gen, ddi) {
             return self.tc_clock(ddi, tc);
         }
@@ -259,6 +272,9 @@ impl Fake {
 
     /// The display has the PHY.
     fn owned(&self, ddi: u8, tc: u8) -> bool {
+        if self.gen == Gen::Mtl {
+            return self.cx0_owned(ddi);
+        }
         if self.gen == Gen::Adlp {
             return self.get(0x6_4000 + ddi as usize * 0x100) & 1 << 6 != 0;
         }
@@ -287,6 +303,10 @@ impl Fake {
     fn io_power(&self, ddi: u8) -> bool {
         if self.gen == Gen::Bdw {
             return self.get(0x4_5404) >> 30 & 1 != 0;
+        }
+        if self.gen == Gen::Mtl {
+            // The PHY has its own.
+            return true;
         }
         let (r, i) = if self.gen == Gen::Skl { (0x4_5404, ddi as u32 + 1) } else { (0x4_5454, ddi as u32) };
         self.get(r) >> (i * 2) & 1 != 0
@@ -388,7 +408,7 @@ impl Fake {
                 if pll >> 30 != 3 || v >> 19 & 7 != 7 {
                     self.bad(format!("the core clock's PLL {pll:#x}, select {v:#x}"));
                 }
-                (pll & 0xFF) * self.ref_khz / [2, 3, 4, 8][(v >> 22 & 3) as usize]
+                if self.gen == Gen::Mtl { self.squashed() } else { (pll & 0xFF) * self.ref_khz / [2, 3, 4, 8][(v >> 22 & 3) as usize] }
             }
         };
         let said = (v & 0x7FF) * 500 + 1000;
@@ -400,6 +420,9 @@ impl Fake {
 
     /// A write that changes the core clock.
     fn clock_change(&self, r: usize) {
+        if self.gen == Gen::Mtl {
+            return;
+        }
         if self.get(AGREED) == 0 {
             self.bad(format!("core clock ({r:#x}) changed without asking"));
         }
@@ -433,7 +456,10 @@ impl Fake {
             return None;
         };
         let lanes = (func >> 1 & 7) + 1;
-        if let Some(tc) = tc_of(self.gen, ddi) {
+        if self.gen == Gen::Mtl {
+            self.cx0_picture(ddi, func >> 24 & 7 >= 2, lanes);
+            self.granted(core, clock);
+        } else if let Some(tc) = tc_of(self.gen, ddi) {
             let dp = func >> 24 & 7 >= 2;
             self.tc_picture(ddi, tc, dp, if dp { lanes } else { 4 });
         }
@@ -505,7 +531,7 @@ impl Fake {
                 // Alder Lake-P: A and D, B and C have a half each, and both
                 // halves count from zero.
                 let half = |p: usize| p == 1 || p == 2;
-                if self.gen == Gen::Adlp && half(other) != half(pipe) {
+                if self.gen.ver() >= 13 && half(other) != half(pipe) {
                     continue;
                 }
                 if buf & 0xFFF <= b >> 16 && b & 0xFFF <= buf >> 16 {
@@ -549,7 +575,11 @@ impl Fake {
     }
 
     fn aux(&self, ch: u8, ctl: u32) {
-        let base = if self.gen == Gen::Bdw && ch > 0 { 0xE_4010 } else { 0x6_4010 } + ch as usize * 0x100;
+        let base = match self.gen {
+            Gen::Mtl => aux_base(ch),
+            Gen::Bdw if ch > 0 => 0xE_4010 + ch as usize * 0x100,
+            _ => 0x6_4010 + ch as usize * 0x100,
+        };
         let done = |ok: bool, reply: &[u8]| {
             for (i, c) in reply.chunks(4).enumerate() {
                 let mut w = [0; 4];
@@ -570,7 +600,7 @@ impl Fake {
                 self.bad(format!("AUX {ch}: {ctl:#x}"));
             }
         }
-        if self.gen.ver() >= 11 && self.get(0x4_5444) >> (ch * 2) & 1 == 0 {
+        if self.gen.ver() >= 11 && self.gen != Gen::Mtl && self.get(0x4_5444) >> (ch * 2) & 1 == 0 {
             self.bad(format!("AUX {ch} without power"));
         }
         let n = (ctl >> 20 & 31) as usize;
@@ -663,9 +693,10 @@ impl Io for Rc<Fake> {
                 };
                 sum(&here) | if r == 0x16_38A0 && self.gen != Gen::Icl { 1 << 4 } else { 0 }
             }
+            0x16_FE50 => self.pica(),
             0x4_4470 => sum(&|p, tc| if self.get(0x4_4038) >> (tc * 4) & 8 == 0 { 0 } else { ((p.alt != 0) as u32) << (16 + tc) | (p.tunnel as u32) << tc }),
             0x16_1500..=0x16_150C => sum(&|p, tc| if r == 0x16_1500 + tc as usize * 4 && !p.tunnel { 4 } else { 0 }),
-            0x16_8000..=0x16_DFFF if self.gen.ver() >= 12 => {
+            0x16_8000..=0x16_DFFF if self.gen.ver() >= 12 && self.gen != Gen::Mtl => {
                 let r = self.window(r);
                 if r & 0xFFFF == 0x236C { 1 << 15 } else { self.get(r) }
             }
@@ -682,6 +713,9 @@ impl Io for Rc<Fake> {
     }
 
     fn wr(&self, r: usize, v: u32) {
+        if self.cx0_wr(r, v) {
+            return;
+        }
         let r = if self.gen.ver() >= 12 && (0x16_8000..=0x16_DFFF).contains(&r) { self.window(r) } else { r };
         let old = self.get(r);
         let mut v = v;
@@ -756,6 +790,9 @@ impl Io for Rc<Fake> {
                 }
                 if v >> 31 != 0 && old >> 31 == 0 && (self.ddi_clock(ddi).is_none() || !self.io_power(ddi)) {
                     self.bad(format!("DDI {ddi} on without clock or power"));
+                }
+                if self.gen == Gen::Mtl && (v ^ old) >> 31 != 0 {
+                    self.cx0_buffer(ddi, v >> 31 != 0);
                 }
                 v = v & !(1 << 7) | ((v >> 31 == 0) as u32) << 7;
             }
@@ -968,7 +1005,10 @@ fn monitor(m: &(u32, [u32; 4], [u32; 4])) -> Thing {
 }
 
 fn chip(gen: Gen, device: u16) -> Chip {
-    Chip { gen: Some(gen), ver: gen.ver(), device, pch: Some(Pch::usual(gen)), children: Vec::new() }
+    // Port A is a panel's unless the firmware's table says otherwise.
+    let kid = Child { letter: 0, dp: true, hdmi: false, internal: false, ddc_pin: 0, aux: Some(0), lane_reversal: false };
+    let children = if gen == Gen::Mtl { vec![kid, Child { letter: 1, dp: false, hdmi: true, aux: None, ..kid }] } else { Vec::new() };
+    Chip { gen: Some(gen), ver: gen.ver(), device, pch: Some(Pch::usual(gen)), children }
 }
 
 fn show(d: &mut Display<Rc<Fake>>, width: u32, heads: &[crate::display::Head]) -> bool {
@@ -989,6 +1029,7 @@ const BOARDS: &[(Gen, u16, u32, u8, u8, u32, u8, u32)] = &[
     (Gen::Ehl, 0x4E61, 38_400, 1, 2, 1 << 17, 2, 1 << 24),
     (Gen::Rkl, 0x4C8A, 24_000, 1, 2, 1 << 17, 3, 1 << 24),
     (Gen::Adls, 0x4680, 38_400, 3, 9, 1 << 24, 4, 1 << 25),
+    (Gen::Mtl, 0x7D55, 38_400, 1, 2, 1 << 17, 0, 1 << 16),
 ];
 
 #[test]
@@ -1434,7 +1475,7 @@ fn a_hub_shares_its_link() {
 /// A laptop: the firmware lit the panel; an HDMI monitor joins and leaves.
 #[test]
 fn the_firmware_s_panel_stays() {
-    for (gen, device, pin, hpd) in [(Gen::Icl, 0x8A52, 2, 1 << 17), (Gen::Tgl, 0x9A49, 2, 1 << 17), (Gen::Adlp, 0x46A6, 2, 1 << 17), (Gen::Skl, 0x5916, 5, 1 << 21), (Gen::Bdw, 0x1616, 5, 1 << 21)] {
+    for (gen, device, pin, hpd) in [(Gen::Icl, 0x8A52, 2, 1 << 17), (Gen::Tgl, 0x9A49, 2, 1 << 17), (Gen::Adlp, 0x46A6, 2, 1 << 17), (Gen::Mtl, 0x7D55, 2, 1 << 17), (Gen::Skl, 0x5916, 5, 1 << 21), (Gen::Bdw, 0x1616, 5, 1 << 21)] {
         let f = Rc::new(Fake::new(gen, if gen.ver() < 11 { 24_000 } else { 38_400 }));
         let t = if gen.ver() < 12 { 0xF000 } else { 0 };
         for (r, v) in [
@@ -1493,6 +1534,7 @@ const LAPTOPS: &[(Gen, u16, u32, u8, u8)] = &[
     (Gen::Tgl, 0x9A49, 38_400, 3, 3),
     (Gen::Tgl, 0x9A49, 19_200, 3, 3),
     (Gen::Adlp, 0x46A6, 38_400, 5, 3),
+    (Gen::Mtl, 0x7D55, 38_400, 5, 3),
 ];
 
 fn laptop(gen: Gen, device: u16, letter: u8) -> Chip {
@@ -1592,6 +1634,7 @@ const SLOW: &[(Gen, u16, u32, &[(usize, u32)], u32, u32, u32)] = &[
     (Gen::Rkl, 0x4C8A, 24_000, &[(0x4_6000, 2 << 22 | 7 << 19 | 358), (0x4_6070, 3 << 30 | 30)], 180_000, 312_000, 0),
     (Gen::Adls, 0x4680, 38_400, &[(0x4_6000, 7 << 19 | 344), (0x4_6070, 3 << 30 | 9)], 172_800, 307_200, 0),
     (Gen::Adlp, 0x46A6, 38_400, &[(0x4_6000, 1 << 22 | 7 << 19 | 356), (0x4_6070, 3 << 30 | 14)], 179_200, 307_200, 0),
+    (Gen::Mtl, 0x7D55, 38_400, &[(0x4_6000, 7 << 19 | 344), (0x4_6070, 3 << 30 | 16), (0x4_6008, 1 << 31 | 0xF << 24 | 0xAD5A)], 172_800, 307_200, 0),
 ];
 
 #[test]
@@ -1614,7 +1657,7 @@ fn a_faster_core_clock() {
             big.edid = edid(533_250, [3840, 3888, 3920, 4000], [2160, 2163, 2168, 2222], None);
             *f.plugs.borrow_mut() = vec![hdmi(a, pin, hpd), big];
             let mut c = chip(gen, device);
-            if matches!(gen, Gen::Icl | Gen::Tgl | Gen::Adlp) {
+            if matches!(gen, Gen::Icl | Gen::Tgl | Gen::Adlp | Gen::Mtl) {
                 let kid = Child { letter: 0, dp: true, hdmi: false, internal: false, ddc_pin: 0, aux: Some(0), lane_reversal: false };
                 c.children = vec![kid, Child { letter: 1, dp: false, hdmi: true, aux: None, ..kid }];
             }

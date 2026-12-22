@@ -1,7 +1,8 @@
 //! The display engine's core clock. The firmware leaves it as slow as its
 //! own picture needs, and a clock carries one pixel (two from Ice Lake on):
 //! a 4K monitor at 60 Hz may ask for more. It only changes with every pipe
-//! dark, except on Alder Lake-P, whose PLL slides to the new rate.
+//! dark, except on Alder Lake-P and Meteor Lake, whose PLL slides to the new
+//! rate.
 //!
 //! After Linux 6.8's intel_cdclk.c (MIT).
 
@@ -9,6 +10,8 @@ use super::*;
 
 const LCPLL_CTL: usize = 0x13_0040;
 const PLL: usize = 0x4_6070;
+/// Meteor Lake drops some of the PLL's pulses, 16 at a time.
+const SQUASH: usize = 0x4_6008;
 const DPLL_CTRL1: usize = 0x6_C058;
 const DFSM: usize = 0x5_1000;
 const SELECT: u32 = 3 << 26;
@@ -36,6 +39,8 @@ const ADLP: [&[Rate]; 3] = [
     &[r(172_800, 3, 27), r(192_000, 2, 20), r(307_200, 2, 32), r(556_800, 2, 58), r(652_800, 2, 68)],
     &[r(179_200, 3, 14), r(192_000, 2, 10), r(307_200, 2, 16), r(556_800, 2, 29), r(652_800, 2, 34)],
 ];
+/// Meteor Lake's, with one crystal; some go through `squash` too.
+const MTL: &[Rate] = &[r(172_800, 2, 16), r(192_000, 2, 16), r(307_200, 2, 16), r(480_000, 2, 25), r(556_800, 2, 29), r(652_800, 2, 34)];
 /// Broadwell's, and Skylake's by its PLL (8.1 or 8.64 GHz), with the value
 /// that selects each in place of the divider.
 const BDW: &[Rate] = &[r(337_500, 2, 0), r(450_000, 0, 0), r(540_000, 1, 0), r(675_000, 3, 0)];
@@ -69,6 +74,7 @@ impl<I: Io> Display<I> {
             }
             Gen::Rkl => RKL[by_ref],
             Gen::Adlp => ADLP[by_ref],
+            Gen::Mtl => MTL,
             Gen::Ehl => &ICL[by_ref][..5],
             _ => ICL[by_ref],
         }
@@ -93,7 +99,7 @@ impl<I: Io> Display<I> {
     /// light again.
     fn clock_moves(&self) -> bool {
         let again = |l: &Lit| l.port.is_some_and(|p| !self.ports[p].internal && self.ports[p].plugged.is_some());
-        !self.clock_stuck && (self.chip.gen == Some(Gen::Adlp) || self.lit.iter().all(again))
+        !self.clock_stuck && (matches!(self.chip.gen, Some(Gen::Adlp | Gen::Mtl)) || self.lit.iter().all(again))
     }
 
     /// The fastest pixel clock a pipe can have, in kHz.
@@ -112,7 +118,7 @@ impl<I: Io> Display<I> {
             return;
         }
         let Some(&rate) = self.rates().iter().find(|r| r.0 >= need) else { return };
-        if gen != Gen::Adlp {
+        if !matches!(gen, Gen::Adlp | Gen::Mtl) {
             while let Some(p) = self.lit.iter().find_map(|l| l.port) {
                 self.dark(p);
             }
@@ -133,6 +139,7 @@ impl<I: Io> Display<I> {
         let done = match gen {
             Gen::Bdw => self.bdw_core(rate),
             Gen::Skl => self.skl_core(rate),
+            Gen::Mtl => self.mtl_core(rate),
             _ => self.icl_core(gen, rate),
         };
         self.cdclk_khz = self.clock_now();
@@ -196,18 +203,41 @@ impl<I: Io> Display<I> {
         self.level([337_500, 450_000, 540_000].iter().filter(|m| khz > **m).count())
     }
 
+    /// Moves the running PLL to another ratio.
+    fn slide(&self, ratio: u32) -> Result<(), &'static str> {
+        let io = &self.io;
+        io.wr(PLL, ON | ratio);
+        io.wr(PLL, ON | 1 << 23 | ratio);
+        let ok = io.wait(PLL, 1 << 30 | 1 << 22, 1 << 30 | 1 << 22, 1000);
+        io.wr(PLL, ON | ratio);
+        ok.then_some(()).ok_or("its PLL did not slide")
+    }
+
+    /// Only ever faster: first every pulse the new rate wants, then the PLL.
+    fn mtl_core(&self, (khz, _, ratio): Rate) -> Result<(), &'static str> {
+        let io = &self.io;
+        self.demand(khz, None);
+        let write = |ratio: u32, pulses: u32| {
+            let n = if pulses == 0 { 16 } else { pulses.count_ones() };
+            io.wr(SQUASH, if pulses == 0 { 0 } else { ON | 15 << 24 | pulses });
+            io.wr(CDCLK_CTL, 7 << 19 | decimal(self.ref_khz * ratio / 2 * n / 16));
+        };
+        let had = io.rd(PLL) & 0xFF;
+        let pulses = squash(khz);
+        write(had, pulses);
+        if had != ratio {
+            self.slide(ratio)?;
+            write(ratio, pulses);
+        }
+        Ok(())
+    }
+
     fn icl_core(&self, gen: Gen, (khz, div, ratio): Rate) -> Result<(), &'static str> {
         let io = &self.io;
         self.clock_ready()?;
         if io.rd(PLL) & 0xFF != ratio {
             if gen == Gen::Adlp {
-                io.wr(PLL, ON | ratio);
-                io.wr(PLL, ON | 1 << 23 | ratio);
-                let ok = io.wait(PLL, 1 << 30 | 1 << 22, 1 << 30 | 1 << 22, 1000);
-                io.wr(PLL, ON | ratio);
-                if !ok {
-                    return Err("its PLL did not slide");
-                }
+                self.slide(ratio)?;
             } else {
                 io.rmw(PLL, ON, 0);
                 io.wait(PLL, 1 << 30, 0, 1000);
@@ -231,6 +261,15 @@ impl<I: Io> Display<I> {
             _ => &[312_000, 326_400, 556_800],
         };
         self.level(steps.iter().filter(|m| khz > **m).count())
+    }
+}
+
+/// Which pulses of 16 a rate keeps; 0: all.
+fn squash(khz: u32) -> u32 {
+    match khz {
+        172_800 => 0xAD5A,
+        192_000 => 0xB6B6,
+        _ => 0,
     }
 }
 

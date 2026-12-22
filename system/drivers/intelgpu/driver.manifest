@@ -1,10 +1,11 @@
-# Intel integrated graphics, Broadwell (Gen8) to Raptor Lake (Xe-LP); Meteor
-# Lake, Arrow Lake and Lunar Lake are recognised. It keeps the firmware's
+# Intel integrated graphics, Broadwell (Gen8) to Raptor Lake (Xe-LP); on
+# Meteor Lake and Arrow Lake only their monitors, not the render engine;
+# Lunar Lake is recognised. It keeps the firmware's
 # screen, reads the chip and makes the render engine run commands. Every
 # other Intel display device (Arc cards, Haswell and older) keeps its screen
 # under the right name through the pci-vendor rule.
 name        = intelgpu
-version     = 0.7.0
+version     = 0.8.0
 class       = display
 description = Intel integrated graphics
 author      = justOS

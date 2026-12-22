@@ -27,6 +27,8 @@ pub enum Gen {
     Adls,
     /// Alder Lake-P/N and Raptor Lake-P (display 13).
     Adlp,
+    /// Meteor Lake and Arrow Lake, display 14.
+    Mtl,
 }
 
 impl Gen {
@@ -37,6 +39,7 @@ impl Gen {
             Gen::Icl | Gen::Ehl => 11,
             Gen::Tgl | Gen::Rkl | Gen::Adls => 12,
             Gen::Adlp => 13,
+            Gen::Mtl => 14,
         }
     }
     pub fn of(f: crate::Family) -> Option<Gen> {
@@ -50,6 +53,8 @@ impl Gen {
             RocketLake => Gen::Rkl,
             AlderLakeS | RaptorLakeS => Gen::Adls,
             AlderLakeP | AlderLakeN | RaptorLakeP => Gen::Adlp,
+            // Two names, one display engine.
+            MeteorLake | ArrowLake => Gen::Mtl,
             _ => return None,
         })
     }
@@ -503,7 +508,7 @@ pub fn buffer_slices(gen: Gen, active: u8, pipe: u8) -> u8 {
                 _ => 2,
             }
         }
-        Gen::Adlp => [3, 12, 12, 3][pipe as usize & 3],
+        Gen::Adlp | Gen::Mtl => [3, 12, 12, 3][pipe as usize & 3],
     }
 }
 

@@ -51,6 +51,8 @@ pub struct Heads {
     mmio: Mmio,
     gtt: Mmio,
     entries: u64,
+    /// The graphics engine's generation, for the GTT's entries.
+    graphics: u32,
     window: u64,
     firmware: Option<Framebuffer>,
     screen: Mutex<Screen>,
@@ -107,7 +109,7 @@ impl Heads {
         mem.as_mut_slice().fill(0);
         crate::flush(mem.as_ptr(), mem.len());
         for i in 0..bytes / 4096 {
-            self.set_pte(self.window / 4096 + i, intel_gt::ggtt_pte(mem.phys() + i * 4096));
+            self.set_pte(self.window / 4096 + i, intel_gt::ggtt_pte(self.graphics, mem.phys() + i * 4096));
         }
         // The GPU sees the new entries only after a flush.
         // SAFETY: inside the mapped GTT.
@@ -240,7 +242,7 @@ pub fn start(gpu: &crate::Gpu, place: Place, firmware: Option<Framebuffer>, regi
     }
     let Some(number) = register() else { return E_NODEV };
     let Place { mmio, gtt, entries, window } = place;
-    let hs = Box::leak(Box::new(Heads { number, mmio, gtt, entries, window, firmware, screen: Mutex::new(Screen { display, memory: None }) }));
+    let hs = Box::leak(Box::new(Heads { number, mmio, gtt, entries, graphics: gpu.plat.graphics, window, firmware, screen: Mutex::new(Screen { display, memory: None }) }));
     let ctx = hs as *mut Heads;
     HEADS.store(ctx, Ordering::Release);
     let status = justdrv::display_heads(number, ctx as *mut c_void, outputs, set_heads);
