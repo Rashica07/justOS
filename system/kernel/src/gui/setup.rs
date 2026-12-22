@@ -839,7 +839,7 @@ impl View for Setup {
         // Two panels, as an app with a sidebar: big corners outside, small
         // ones where they face each other across the gap.
         let side = self.side_panel();
-        for (p, rads, tint) in [(side, SIDE_RADS, 0xC01A_1422), (card, MAIN_RADS, 0xB023_1A2E)] {
+        for (p, rads, tint) in [(side, SIDE_RADS, 0xDA1A_1422), (card, MAIN_RADS, 0xDC23_1A2E)] {
             ui::drop_shadow(c, p, FRAME_RAD, 30, 110);
             c.blit_round_corners(&self.blur, p, rads, tint);
             c.stroke_round_corners(p, rads, 1, ui::GLASS_EDGE);

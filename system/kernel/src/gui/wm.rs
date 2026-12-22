@@ -54,17 +54,17 @@ const CTL_PILL_EDGE: u32 = 0x1FFF_FFFF;
 const CTL_FILL: u32 = 0xEB25_222C;
 const CTL_FILL_HOT: u32 = 0xF540_3C4A;
 const CTL_EDGE: u32 = 0x1AFF_FFFF;
-/// The frame's glass: rgba(16,18,26,.72) over the blurred wallpaper, a
-/// little more opaque behind other windows.
-const FRAME_TINT: u32 = 0xB810_121A;
-const FRAME_TINT_IDLE: u32 = 0xD410_121A;
+/// The frame's glass over the blurred wallpaper (dark, light), a little
+/// more opaque behind other windows.
+const FRAME_TINT: (u32, u32) = justkit::color::FRAME_GLASS;
+const FRAME_TINT_IDLE: (u32, u32) = (0xE410_121A, 0xF0F4_F4F7);
 const FRAME_EDGE: u32 = 0x1FFF_FFFF;
 const FRAME_SHEEN: u32 = 0x2EFF_FFFF;
 /// The close button: justOS's orange, always (darker under the pointer).
 const CTL_CLOSE: u32 = 0xFFFF_5A1F;
 const CTL_CLOSE_HOT: u32 = 0xFFE8_4A12;
 const TITLE_INK: u32 = 0xFFFF_FFFF;
-const TITLE_INK_DIM: u32 = 0xFF88_8888;
+const TITLE_INK_DIM: (u32, u32) = (justkit::color::FAINT, justkit::color::FAINT_LIGHT);
 /// The panes: black 30 %, the sidebar's white 2.5 %, with no line of their
 /// own (the frame has one).
 const PANE_FILL: u32 = 0x4D00_0000;
@@ -75,12 +75,12 @@ const SIDE_FILL: u32 = 0x06FF_FFFF;
 const SPLIT_JOIN: i32 = 10;
 const SIDE_RADS: [i32; 4] = [FRAME_RAD, SPLIT_JOIN, SPLIT_JOIN, FRAME_RAD];
 const MAIN_RADS: [i32; 4] = [SPLIT_JOIN, FRAME_RAD, FRAME_RAD, SPLIT_JOIN];
-/// Their glass: rgba(16,18,26,.68) and the content's darker rgba(12,14,20),
-/// a little more opaque behind other windows.
-const SIDE_TINT: u32 = 0xB010_121A;
-const SIDE_TINT_IDLE: u32 = 0xD010_121A;
-const MAIN_TINT: u32 = 0xC80C_0E14;
-const MAIN_TINT_IDLE: u32 = 0xDE0C_0E14;
+/// Their glass, the content's a darker one, a little more opaque behind
+/// other windows.
+const SIDE_TINT: (u32, u32) = justkit::color::SIDE_GLASS;
+const SIDE_TINT_IDLE: (u32, u32) = (0xE410_121A, 0xF0EA_EAEE);
+const MAIN_TINT: (u32, u32) = justkit::color::MAIN_GLASS;
+const MAIN_TINT_IDLE: (u32, u32) = (0xE80C_0E14, 0xF0F7_F7F9);
 
 /// What an app asks the desktop to do after an event.
 pub enum Action {
@@ -812,9 +812,9 @@ impl Window {
                     c.shadow(r, FRAME_RAD, 8, if focused { 70 } else { 45 });
                 }
                 let tints = if focused {
-                    (glass(SIDE_TINT, 0xBCEA_EAEE), glass(MAIN_TINT, 0xD0F7_F7F9))
+                    (glass(SIDE_TINT), glass(MAIN_TINT))
                 } else {
-                    (glass(SIDE_TINT_IDLE, 0xD4EA_EAEE), glass(MAIN_TINT_IDLE, 0xE4F7_F7F9))
+                    (glass(SIDE_TINT_IDLE), glass(MAIN_TINT_IDLE))
                 };
                 for (r, rads, tint) in [(sp, SIDE_RADS, tints.0), (mp, MAIN_RADS, tints.1)] {
                     c.blit_round_corners(blur, r, rads, tint);
@@ -831,7 +831,7 @@ impl Window {
                 let tone = self.tone();
                 match self.app.title_colour().filter(|_| own) {
                     Some(col) => c.fill_round(frame, rad, col),
-                    None => c.blit_round(blur, frame, rad, if focused { glass(FRAME_TINT, 0xC4F4_F4F7) } else { glass(FRAME_TINT_IDLE, 0xDCF4_F4F7) }),
+                    None => c.blit_round(blur, frame, rad, glass(if focused { FRAME_TINT } else { FRAME_TINT_IDLE })),
                 }
                 if !full {
                     c.stroke_round(frame, rad, 1, pick(tone, FRAME_EDGE, 0x2400_0000));
@@ -859,7 +859,7 @@ impl Window {
                 room = room.min(t.w / 3);
             }
             let name = text::fit(Font::Strong15, &title, room);
-            let fg = if focused { th(TITLE_INK, 0xFF1D_1D1F) } else { th(TITLE_INK_DIM, 0xFF8E_8E93) };
+            let fg = if focused { th(TITLE_INK, 0xFF1D_1D1F) } else { th(TITLE_INK_DIM.0, TITLE_INK_DIM.1) };
             text::draw(c, Font::Strong15, t.x + 22, t.y + (TITLE_H - lh) / 2, &name, fg);
             // The menus: plain words, a soft pill under the pointer, a
             // lighter one while open.
@@ -873,7 +873,7 @@ impl Window {
                 }
                 let (mh, _) = text::metrics(MENU_FONT);
                 let ink =
-                    if open || self.menu_hot == Some(i) || focused { th(TITLE_INK, 0xFF1D_1D1F) } else { th(TITLE_INK_DIM, 0xFF8E_8E93) };
+                    if open || self.menu_hot == Some(i) || focused { th(TITLE_INK, 0xFF1D_1D1F) } else { th(TITLE_INK_DIM.0, TITLE_INK_DIM.1) };
                 let ink = if open || self.menu_hot == Some(i) { ink } else { gfx_fade(ink, 80) };
                 text::draw_centered(c, MENU_FONT, r.x + r.w / 2, r.y + (r.h - mh) / 2, titles[i], ink);
             }
@@ -1038,11 +1038,11 @@ fn th(dark: u32, light: u32) -> u32 {
     }
 }
 
-/// A window's glass, [`th`]: opaque with high contrast, so nothing of
+/// A window's glass (dark, light) in the theme in use: opaque with high contrast, so nothing of
 /// the wallpaper shows through behind the text.
 #[inline]
-fn glass(dark: u32, light: u32) -> u32 {
-    let t = th(dark, light);
+fn glass(tint: (u32, u32)) -> u32 {
+    let t = th(tint.0, tint.1);
     if super::ui::contrast() {
         t | 0xFF00_0000
     } else {
