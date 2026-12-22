@@ -159,7 +159,8 @@
 #    in a window, which Paint.NET's canvas is. Animations are at their end at
 #    once, and the methods are in the order of Microsoft's headers;
 #  - winui3-windows-waits.patch: a wait completion packet lets its object go
-#    when the wait is over, and a refused ALPC message is logged;
+#    when the wait is over; ALPC answers without a number are for the last
+#    request, and a refused message is logged;
 #  - winui3-wait-ports.patch: ntdll.dll has ALPC ports, which carry messages within
 #    a process: every WinUI 3 program makes one, connects to it, and ends
 #    without. The attributes of messages are of Wine 11. The wineserver has

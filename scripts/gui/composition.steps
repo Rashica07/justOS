@@ -15,7 +15,7 @@ serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\composition.exe' 2>/home/d
 until 100 checks,
 wait 15
 shot composition
-until 100 dc: turned
+until 100 turned,
 wait 8
 shot turned
 serial ./sh -c "grep -a -v -E 'winediag|init_peb|:ver:' /home/dc.log | sed 's/fixme/fxm/' | cut -c1-240 | sort | uniq -c | sort -rn | head -n 80; echo composition-finished"

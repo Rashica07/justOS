@@ -1,11 +1,66 @@
 A wait completion packet closes its handle of the object when the wait is over,
 so that the object's name is free again, and an ALPC message that is refused is
-logged with all that it says.
+logged with all that it says. Requests have the number of a callback, and what is
+sent without a message number at the port that clients connect to answers the
+last request, as CoreMessaging's does.
 
 diff --git a/dlls/ntdll/alpc.c b/dlls/ntdll/alpc.c
 --- a/dlls/ntdll/alpc.c
 +++ b/dlls/ntdll/alpc.c
-@@ -865,6 +865,21 @@
+@@ -395,7 +395,7 @@
+         context->MessageContext = NULL;
+         context->Sequence = msg->sequence;
+         context->MessageId = msg->header.MessageId;
+-        context->CallbackId = 0;
++        context->CallbackId = msg->header.CallbackId;
+         attr->ValidAttributes |= ALPC_MESSAGE_CONTEXT_ATTRIBUTE;
+     }
+     if ((token = AlpcGetMessageAttribute( attr, ALPC_MESSAGE_TOKEN_ATTRIBUTE )))
+@@ -771,6 +771,18 @@
+ }
+ 
+ /* with the lock held */
++/* the request last received at a port that clients connect to */
++static struct message *last_request( struct port *port )
++{
++    struct message *msg;
++
++    LIST_FOR_EACH_ENTRY_REV( msg, &pending, struct message, entry )
++        if (msg->sender->type == CLIENT_PORT && msg->sender->server == port
++                && (msg->header.Type & 0xff) == ALPC_MESSAGE_TYPE_REQUEST)
++            return msg;
++    return NULL;
++}
++
+ static NTSTATUS send_message( struct port *port, ULONG flags, ALPC_PORT_MESSAGE *from,
+                               ALPC_MESSAGE_ATTRIBUTES *attr, struct waiter *waiter )
+ {
+@@ -779,7 +791,15 @@
+     NTSTATUS status;
+     USHORT type;
+ 
+-    if ((request = find_pending( port, from->MessageId )))
++    request = find_pending( port, from->MessageId );
++    if (!request && !from->MessageId && !(flags & ALPC_FLAG_REPLY) && port->type == CONNECTION_PORT)
++    {
++        /* Nobody is at the other end of this port, so without a number too it
++         * can only be an answer: CoreMessaging's sends these. */
++        if ((request = last_request( port )))
++            WARN( "%p: no message number, taken as the answer to %#lx\n", port, request->header.MessageId );
++    }
++    if (request)
+     {
+         /* the answer to a message, unless that one asked for a connection */
+         if ((request->header.Type & 0xff) == ALPC_MESSAGE_TYPE_CONNECTION_REQUEST)
+@@ -823,6 +843,7 @@
+     else target = port->peer;
+     msg->sender = grab_port( port );
+     msg->wants_reply = !!(type & ALPC_CONTINUATION_REQUIRED);
++    if (msg->wants_reply) msg->header.CallbackId = msg->header.MessageId;
+     msg->waiter = waiter;
+     from->MessageId = msg->header.MessageId;
+     queue_message( target, msg );
+@@ -865,6 +886,21 @@
      }
  }
  
@@ -27,7 +82,7 @@ diff --git a/dlls/ntdll/alpc.c b/dlls/ntdll/alpc.c
  NTSTATUS WINAPI NtAlpcSendWaitReceivePort( HANDLE port_handle, ULONG flags, ALPC_PORT_MESSAGE *send_msg,
                                             ALPC_MESSAGE_ATTRIBUTES *send_msg_attr, ALPC_PORT_MESSAGE *recv_msg,
                                             SIZE_T *recv_buffer_size, ALPC_MESSAGE_ATTRIBUTES *recv_msg_attr,
-@@ -885,7 +900,11 @@
+@@ -885,7 +921,11 @@
      else if (send_msg) status = send_message( port, flags, send_msg, send_msg_attr, sync ? &waiter : NULL );
      else status = STATUS_SUCCESS;
      RtlLeaveCriticalSection( &alpc_section );

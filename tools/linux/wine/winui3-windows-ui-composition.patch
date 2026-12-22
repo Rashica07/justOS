@@ -3486,7 +3486,7 @@ diff --git a/dlls/dcomp/surface.c b/dlls/dcomp/surface.c
 diff --git a/dlls/dcomp/visual.c b/dlls/dcomp/visual.c
 --- /dev/null
 +++ b/dlls/dcomp/visual.c
-@@ -0,0 +1,1083 @@
+@@ -0,0 +1,1122 @@
 +/*
 + * Visuals and targets of DirectComposition
 + *
@@ -3559,6 +3559,7 @@ diff --git a/dlls/dcomp/visual.c b/dlls/dcomp/visual.c
 +};
 +
 +static struct list windows = LIST_INIT(windows);
++static BOOL watching;
 +
 +static CRITICAL_SECTION_DEBUG dcomp_cs_debug =
 +{
@@ -4528,6 +4529,43 @@ diff --git a/dlls/dcomp/visual.c b/dlls/dcomp/visual.c
 +    target_SetRoot,
 +};
 +
++/* On Windows the desktop goes on drawing a window that is shown or resized
++ * after the commit. Here a thread looks for such windows, while there are any. */
++static DWORD CALLBACK watch_windows(void *module)
++{
++    struct window *window;
++    BOOL any = TRUE;
++    RECT rect;
++
++    while (any)
++    {
++        Sleep(50);
++        EnterCriticalSection(&dcomp_cs);
++        LIST_FOR_EACH_ENTRY(window, &windows, struct window, entry)
++        {
++            if (!IsWindowVisible(window->hwnd) || !GetClientRect(window->hwnd, &rect) || IsRectEmpty(&rect)) continue;
++            if (window->width != rect.right || window->height != rect.bottom) compose_window(window);
++        }
++        if (!(any = !list_empty(&windows))) watching = FALSE;
++        LeaveCriticalSection(&dcomp_cs);
++    }
++    FreeLibraryAndExitThread(module, 0);
++}
++
++static void start_watching(void)
++{
++    HMODULE module;
++    HANDLE thread;
++
++    if (watching || !GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, (const WCHAR *)watch_windows, &module)) return;
++    if ((thread = CreateThread(NULL, 0, watch_windows, module, 0, NULL)))
++    {
++        watching = TRUE;
++        CloseHandle(thread);
++    }
++    else FreeLibrary(module);
++}
++
 +HRESULT target_create(IUnknown *device, HWND hwnd, BOOL topmost, IDCompositionTarget **out)
 +{
 +    struct window *window = NULL, *w;
@@ -4553,6 +4591,7 @@ diff --git a/dlls/dcomp/visual.c b/dlls/dcomp/visual.c
 +        {
 +            window->hwnd = hwnd;
 +            list_add_tail(&windows, &window->entry);
++            start_watching();
 +        }
 +        else hr = E_OUTOFMEMORY;
 +    }
