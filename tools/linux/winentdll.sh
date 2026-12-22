@@ -132,6 +132,13 @@
 #  - windows.web-json.patch: Windows's JSON classes (Windows.Data.Json), with
 #    which the steps of PowerToys' setup write settings; objects and arrays
 #    returned E_NOTIMPL;
+#  - d3dcompiler-min-feature-level.patch: the least card a compiled shader
+#    needs and the features it asks for (ID3D11ShaderReflection), which
+#    Paint.NET's effects ask of each of their shaders;
+#  - ntdll-active-context-information.patch: a function of ntdll.dll without
+#    which WinUI 3 programs end, as Wine 11 has it;
+#  - winui3-ui-settings.patch: windows.ui.dll as in Wine 11: programs can ask
+#    to be told of new colours, and whether the contrast is high;
 #  - windowscodecs-format-colors.patch: the colours (an ICC profile) a pixel
 #    format is in, sRGB or scRGB; without, those of Paint.NET's effects that
 #    convert colours were not made;
@@ -270,7 +277,7 @@ NEWER=11.23
 NEWER_SUM=b3eeee8837383b3eefb65e5b95851a2568d1dc54702cb100207dd0082b1a227f
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32 uianimation windows.web uxtheme shcore powrprof windows.ui windowscodecs"
+DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32 uianimation windows.web uxtheme shcore powrprof windows.ui windowscodecs d3dcompiler_47"
 DLLS32="ntdll shell32 dwrite riched20 d2d1 comctl32 uianimation"
 PROGRAMS="cmd taskkill winemenubuilder services bcdboot"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows

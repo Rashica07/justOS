@@ -52,6 +52,48 @@ static int is(color_t c, int a, int r, int g, int b)
     return c.a == a && c.r == r && c.g == g && c.b == b;
 }
 
+/* The settings a WinUI window asks for as it opens, and to be told of. */
+static void ui_settings(void)
+{
+    static const GUID iid_3 = {0x03021be4,0x5254,0x4781,{0x81,0x94,0x51,0x68,0xf7,0xd0,0x6d,0x7b}};
+    static const GUID iid_access = {0xfe0e8147,0xc4c0,0x4562,{0xb9,0x62,0x13,0x27,0xb5,0x2a,0xd5,0xb9}};
+    HRESULT (WINAPI *activate)(hstring, IUnknown **) = (void *)GetProcAddress(GetModuleHandleA("combase.dll"), "RoActivateInstance");
+    IUnknown *settings = NULL;
+    void *three = NULL, *access = NULL;
+    BYTE high = 7;
+    INT64 token = 0;
+    color_t c;
+    hstring s;
+
+    create_string(L"Windows.UI.ViewManagement.UISettings", 36, &s);
+    ok(SUCCEEDED(activate(s, &settings)) && settings, "UISettings");
+    if (settings) IUnknown_QueryInterface(settings, &iid_3, &three);
+    ok(three != NULL, "its colours");
+    if (three)
+    {
+        c = (color_t){0};
+        ok(((HRESULT (WINAPI *)(void *, int, color_t *))VTBL(three)[6])(three, 0, &c) == S_OK && c.a == 255, "the background's");
+        ok(((HRESULT (WINAPI *)(void *, void *, INT64 *))VTBL(three)[7])(three, settings, &token) == S_OK, "told of new colours");
+        ok(((HRESULT (WINAPI *)(void *, INT64))VTBL(three)[8])(three, token) == S_OK, "and no more");
+    }
+    settings = NULL;
+    create_string(L"Windows.UI.ViewManagement.AccessibilitySettings", 47, &s);
+    ok(SUCCEEDED(activate(s, &settings)) && settings, "AccessibilitySettings");
+    if (settings) IUnknown_QueryInterface(settings, &iid_access, &access);
+    ok(access && ((HRESULT (WINAPI *)(void *, BYTE *))VTBL(access)[6])(access, &high) == S_OK && high <= 1, "high contrast");
+}
+
+static void active_context(void)
+{
+    LONG (WINAPI *query)(ULONG, void *, SIZE_T, SIZE_T *) =
+        (void *)GetProcAddress(GetModuleHandleA("ntdll.dll"), "RtlQueryInformationActiveActivationContext");
+    struct { HANDLE context; DWORD flags; } info = {(HANDLE)1, 7};
+    SIZE_T size = 0;
+
+    ok(query && query(1 /* basic */, &info, sizeof(info), &size) == 0 && size == sizeof(info), "the active context");
+    ok(query && query(1, &info, 1, &size) != 0, "no room for it");
+}
+
 int main(void)
 {
     HMODULE rt = LoadLibraryA("combase.dll");
@@ -105,6 +147,8 @@ int main(void)
         ok(is(color(c, 9), 255, 0, 0, 255), "Blue");
         ok(is(color(c, 140), 255, 154, 205, 50), "YellowGreen, the last");
     }
+    ui_settings();
+    active_context();
     printf("ws: %d checks, %d bad\n", checks, bad);
     return bad != 0;
 }

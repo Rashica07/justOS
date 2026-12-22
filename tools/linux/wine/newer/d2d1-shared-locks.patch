@@ -1,6 +1,6 @@
 --- a/dlls/d2d1/bitmap.c
 +++ b/dlls/d2d1/bitmap.c
-@@ -569,6 +569,66 @@
+@@ -569,6 +569,73 @@
      return options;
  }
  
@@ -18,6 +18,13 @@
 +        {&GUID_WICPixelFormat32bppPRGBA, {DXGI_FORMAT_R8G8B8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED}},
 +        {&GUID_WICPixelFormat32bppBGR,   {DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_IGNORE}},
 +        {&GUID_WICPixelFormat32bppRGB,   {DXGI_FORMAT_R8G8B8A8_UNORM, D2D1_ALPHA_MODE_IGNORE}},
++        {&GUID_WICPixelFormat8bppAlpha,  {DXGI_FORMAT_A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED}},
++        {&GUID_WICPixelFormat64bppPRGBA, {DXGI_FORMAT_R16G16B16A16_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED}},
++        {&GUID_WICPixelFormat64bppRGB,   {DXGI_FORMAT_R16G16B16A16_UNORM, D2D1_ALPHA_MODE_IGNORE}},
++        {&GUID_WICPixelFormat64bppPRGBAHalf,  {DXGI_FORMAT_R16G16B16A16_FLOAT, D2D1_ALPHA_MODE_PREMULTIPLIED}},
++        {&GUID_WICPixelFormat64bppRGBHalf,    {DXGI_FORMAT_R16G16B16A16_FLOAT, D2D1_ALPHA_MODE_IGNORE}},
++        {&GUID_WICPixelFormat128bppPRGBAFloat, {DXGI_FORMAT_R32G32B32A32_FLOAT, D2D1_ALPHA_MODE_PREMULTIPLIED}},
++        {&GUID_WICPixelFormat128bppRGBFloat,  {DXGI_FORMAT_R32G32B32A32_FLOAT, D2D1_ALPHA_MODE_IGNORE}},
 +    };
 +    unsigned int i;
 +
@@ -67,7 +74,7 @@
  HRESULT d2d_bitmap_create_shared(struct d2d_device_context *context, REFIID iid, void *data,
          const D2D1_BITMAP_PROPERTIES1 *desc, struct d2d_bitmap **bitmap)
  {
-@@ -700,6 +760,9 @@
+@@ -700,6 +767,9 @@
          return S_OK;
      }
  
@@ -77,7 +84,7 @@
      WARN("Unhandled interface %s.\n", debugstr_guid(iid));
  
      return E_INVALIDARG;
-@@ -713,25 +776,11 @@
+@@ -713,25 +783,11 @@
      WICPixelFormatGUID wic_format;
      unsigned int bpp, data_size;
      D2D1_SIZE_U size;
@@ -103,7 +110,7 @@
      if (FAILED(hr = IWICBitmapSource_GetSize(bitmap_source, &size.width, &size.height)))
      {
          WARN("Failed to get bitmap size, hr %#lx.\n", hr);
-@@ -758,15 +807,7 @@
+@@ -758,15 +814,7 @@
          return hr;
      }
  
@@ -120,3 +127,23 @@
      if (!d2d_format)
      {
          WARN("Unsupported WIC bitmap format %s.\n", debugstr_guid(&wic_format));
+@@ -785,6 +833,19 @@
+             bpp = 4;
+             break;
+ 
++        case DXGI_FORMAT_A8_UNORM:
++            bpp = 1;
++            break;
++
++        case DXGI_FORMAT_R16G16B16A16_UNORM:
++        case DXGI_FORMAT_R16G16B16A16_FLOAT:
++            bpp = 8;
++            break;
++
++        case DXGI_FORMAT_R32G32B32A32_FLOAT:
++            bpp = 16;
++            break;
++
+         default:
+             FIXME("Unhandled format %#x.\n", bitmap_desc.pixelFormat.format);
+             return D2DERR_UNSUPPORTED_PIXEL_FORMAT;

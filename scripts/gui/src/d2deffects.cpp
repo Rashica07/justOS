@@ -7,6 +7,7 @@
 #include <initguid.h>
 #include <d3d11.h>
 #include <d3d11_4.h>
+#include <d3d11shader.h>
 #include <dxgi.h>
 #include <dxgi1_5.h>
 #include <d2d1.h>
@@ -1039,6 +1040,37 @@ static void newer_interfaces(void)
     dev->Release();
 }
 
+/* What a compiled shader says it needs, which Paint.NET asks of each of its own. */
+static void shader_needs(void)
+{
+    static const struct { const char *profile; D3D_FEATURE_LEVEL level; } profiles[] =
+    {
+        {"ps_4_0", D3D_FEATURE_LEVEL_10_0}, {"ps_4_1", D3D_FEATURE_LEVEL_10_1}, {"ps_5_0", D3D_FEATURE_LEVEL_11_0},
+    };
+    static const GUID iid = {0x8d536ca1, 0x0cca, 0x4956, {0xa8, 0x37, 0x78, 0x69, 0x63, 0x75, 0x55, 0x84}};
+    static const char code[] = "float4 main(float4 p : SV_POSITION) : SV_TARGET { return p; }";
+    HRESULT (WINAPI *compile)(const void *, SIZE_T, const char *, const void *, void *, const char *, const char *, UINT, UINT, ID3D10Blob **, ID3D10Blob **);
+    HRESULT (WINAPI *reflect)(const void *, SIZE_T, REFIID, void **);
+    HMODULE compiler = LoadLibraryA("d3dcompiler_47.dll");
+    unsigned int i;
+
+    compile = (decltype(compile))GetProcAddress(compiler, "D3DCompile");
+    reflect = (decltype(reflect))GetProcAddress(compiler, "D3DReflect");
+    for (i = 0; i < sizeof(profiles) / sizeof(*profiles); ++i)
+    {
+        ID3D11ShaderReflection *reflection = NULL;
+        D3D_FEATURE_LEVEL level = (D3D_FEATURE_LEVEL)0;
+        ID3D10Blob *blob = NULL;
+
+        compile(code, sizeof(code) - 1, NULL, NULL, NULL, "main", profiles[i].profile, 0, 0, &blob, NULL);
+        if (blob) reflect(blob->GetBufferPointer(), blob->GetBufferSize(), iid, (void **)&reflection);
+        check_true(profiles[i].profile, reflection && SUCCEEDED(reflection->GetMinFeatureLevel(&level))
+                && level == profiles[i].level && !reflection->GetRequiresFlags());
+        if (reflection) reflection->Release();
+        if (blob) blob->Release();
+    }
+}
+
 /* The pixels of a WIC bitmap that a program holds locked, and the colours a WIC
  * format is in: Paint.NET draws its background and makes its profiles so. */
 static void wic_pixels(void)
@@ -1076,6 +1108,26 @@ static void wic_pixels(void)
         }
     }
     if (picture) picture->Release();
+
+    /* The colour wheel's have more bits. */
+    {
+        static float deep[4 * 4 * 4];
+        for (i = 0; i < 16; ++i) { deep[i * 4 + 2] = 1; deep[i * 4 + 3] = 1; }
+        picture = NULL; lock = NULL; shared = NULL; all.Width = all.Height = 4;
+        wic->CreateBitmapFromMemory(4, 4, GUID_WICPixelFormat128bppPRGBAFloat, 64, sizeof(deep), (BYTE *)deep, &picture);
+        if (picture) picture->Lock(&all, WICBitmapLockRead, &lock);
+        hr = lock ? dc->CreateSharedBitmap(IID_IWICBitmapLock, lock, &any, &shared) : E_FAIL;
+        check_true("a bitmap of floats", SUCCEEDED(hr) && shared);
+        if (shared)
+        {
+            D2D1_RECT_F to = rc(10, 10, 14, 14);
+            begin(0, 0, 0, 0); dc->DrawBitmap(shared, &to, 1, D2D1_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR, NULL); end();
+            check("floats", 12, 12, 0xff0000ff, 1);
+            shared->Release();
+        }
+        if (lock) lock->Release();
+        if (picture) picture->Release();
+    }
 
     for (i = 0; i < 2; ++i)
     {
@@ -1140,6 +1192,7 @@ int main(void)
     geometries();
     newer_interfaces();
     wic_pixels();
+    shader_needs();
     printf("d2deffects: %d checks, %d bad\n", done, bad);
     return bad;
 }
