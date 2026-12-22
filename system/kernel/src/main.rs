@@ -147,8 +147,7 @@ extern "C" fn kmain(boot_phys: u64) -> ! {
 
     dev::irq::attach_kernel(4, console::serial::irq_handler);
     console::serial::enable_rx_irq();
-    pic::unmask(0);
-    cpu::enable_irq();
+    arch::tick::start();
 
     let (free, usable) = mem::frame::stats();
     info!("kernel", "{} of memory, {} free", util::Size(usable), util::Size(free));

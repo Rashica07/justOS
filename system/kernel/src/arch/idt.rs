@@ -241,7 +241,11 @@ extern "C" fn trap_dispatch(frame: &mut TrapFrame) {
         }
         super::smp::VEC_TIMER => {
             super::apic::eoi();
-            crate::task::ap_tick(frame.is_user());
+            if super::smp::this_cpu() == 0 {
+                crate::task::timer_tick(frame.is_user());
+            } else {
+                crate::task::ap_tick(frame.is_user());
+            }
             crate::user::check_kill(frame);
         }
         super::smp::VEC_TLB => {

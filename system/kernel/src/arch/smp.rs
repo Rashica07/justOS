@@ -396,7 +396,7 @@ pub fn start() {
     }
     let Some(bsp) = apic::enable() else { return };
     CPUS[0].apic_id.store(bsp, Ordering::Relaxed);
-    let per_ms = apic::timer_calibrate();
+    let per_ms = super::tick::apic_per_ms().unwrap_or_else(apic::timer_calibrate);
     TIMER_PER_MS.store(per_ms, Ordering::Relaxed);
     let mut next = 1;
     for id in ids.into_iter().filter(|&id| id != bsp) {

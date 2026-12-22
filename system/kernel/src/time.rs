@@ -184,9 +184,8 @@ fn cmos(reg: u8) -> u8 {
 }
 
 fn read_rtc_raw() -> [u8; 7] {
-    while cmos(0x0A) & 0x80 != 0 {
-        core::hint::spin_loop();
-    }
+    // An update takes 2 ms at most; without a clock the bit never clears.
+    let _ = (0..100_000).any(|_| cmos(0x0A) & 0x80 == 0);
     [cmos(0x00), cmos(0x02), cmos(0x04), cmos(0x07), cmos(0x08), cmos(0x09), cmos(0x32)]
 }
 
