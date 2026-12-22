@@ -73,7 +73,7 @@ sua interruzione: segnala ritardi e consumo di batteria.
 
 1. Lo schermo resta quello del firmware, leggibile: copia le righe
    `intelgpu stage`, `amdgpu stage` o `nvgpu` del registro.
-2. Intel da Gen9 a Raptor Lake: c'è `/dev/dri/renderD129`? Un programma
+2. Intel da Broadwell (Gen8) a Raptor Lake, Atom compresi: c'è `/dev/dri/renderD129`? Un programma
    OpenGL o Vulkan lo usa, o cade sul rendering del processore?
 3. AMD, solo RX 6000. NVIDIA: solo riconoscimento e schermo.
    - [ ] il registro arriva a `amdgpu stage 11`; se no, qual è l'ultima riga?

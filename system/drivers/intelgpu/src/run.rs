@@ -38,6 +38,9 @@ pub const GGTT_SLOTS: u64 = SLOTS as u64 * SLOT_PAGES * 4096;
 /// Status page dwords: the last sequence number done, and a scratch qword.
 const SEQNO: usize = 0x80;
 const SCRATCH: usize = 0x88;
+/// A register saved during a context switch, and the switch's commands.
+const SAVE: usize = 0x8A;
+const ON_SWITCH: usize = 0x100;
 
 struct PageTables(BTreeMap<u64, Dma>);
 
@@ -102,6 +105,8 @@ pub struct Runner {
     hw: &'static Hw,
     plat: Platform,
     hwsp: Buf,
+    /// What every context asks for.
+    setup: intel_gt::ContextSetup,
     /// The global GTT address of the first context slot.
     slots_base: u64,
     st: Mutex<State>,
@@ -112,7 +117,7 @@ pub struct Runner {
 
 impl Runner {
     fn lrc(&self, image: &Buf, ring: &Buf, ppgtt: &Ppgtt) {
-        let state = intel_gt::lrc_state(&self.plat, ring.ggtt, RING_BYTES, 0, ppgtt.root);
+        let state = intel_gt::lrc_state(&self.plat, ring.ggtt, RING_BYTES, 0, ppgtt.root, self.setup);
         let base = intel_gt::LRC_STATE_PAGE * 1024;
         for (i, &v) in state.iter().enumerate() {
             image.write32(base + i, v);
@@ -183,14 +188,24 @@ impl Runner {
             return;
         }
         let ctx = st.vms.get_mut(&job.vm).and_then(|v| v.ctx.as_mut()).expect("context");
-        let mut cmds: Vec<u32> = Vec::with_capacity(24);
-        cmds.extend_from_slice(&intel_gt::invalidate(self.hwsp.ggtt + SCRATCH as u32 * 4));
+        let mut cmds: Vec<u32> = Vec::with_capacity(96);
+        if !ctx.started {
+            // The settings the context keeps a copy of.
+            let list: Vec<(u32, u32)> = intel_gt::setup::context_changes(&self.plat).iter().map(|c| (c.reg, self.hw.changed(c))).collect();
+            cmds.extend_from_slice(&intel_gt::load_registers(&list));
+        }
+        cmds.extend_from_slice(&intel_gt::invalidate(&self.plat, self.hwsp.ggtt + SCRATCH as u32 * 4));
         cmds.push(intel_gt::MI_ARB_ENABLE);
         cmds.extend_from_slice(&intel_gt::batch_start(job.batch));
         cmds.extend_from_slice(&intel_gt::flush_and_store(&self.plat, self.hwsp.ggtt + SEQNO as u32 * 4, seq));
         cmds.push(intel_gt::MI_USER_INTERRUPT);
         while !cmds.len().is_multiple_of(2) {
             cmds.push(intel_gt::MI_NOOP);
+        }
+        // No command may lie across the ring's end.
+        if ctx.tail as usize + cmds.len() * 4 > RING_BYTES as usize {
+            let pad = (RING_BYTES - ctx.tail) as usize / 4;
+            cmds.splice(0..0, core::iter::repeat_n(intel_gt::MI_NOOP, pad));
         }
         for &c in &cmds {
             ctx.ring.write32((ctx.tail / 4) as usize, c);
@@ -268,12 +283,7 @@ impl Runner {
             if let Some(c) = v.ctx.as_mut() {
                 c.tail = 0;
                 c.started = false;
-                let state = intel_gt::lrc_state(&self.plat, c.ring.ggtt, RING_BYTES, 0, v.ppgtt.root);
-                let base = intel_gt::LRC_STATE_PAGE * 1024;
-                for (i, &x) in state.iter().enumerate() {
-                    c.image.write32(base + i, x);
-                }
-                c.image.flush();
+                self.lrc(&c.image, &c.ring, &v.ppgtt);
             }
         }
     }
@@ -396,15 +406,22 @@ pub struct Units {
 /// already set up; `top` the end of the global GTT the driver may use for
 /// its contexts (they go just below it).
 pub fn start(device: u32, hw: &'static Hw, plat: Platform, hwsp: Buf, top: u64, units: Units) -> Result<(), &'static str> {
-    if !plat.llc() {
-        return Err("programs' batches need the LLC (not on Atom chips yet)");
-    }
     let slots_base = top.checked_sub(GGTT_SLOTS).ok_or("the global GTT is too small")?;
+    let subslices = units.subslice_mask.count_ones();
+    let switch = intel_gt::on_switch(&plat, hwsp.ggtt + SCRATCH as u32 * 4, hwsp.ggtt + SAVE as u32 * 4, subslices == 3 && !plat.llc());
+    for (i, &x) in switch.iter().enumerate() {
+        hwsp.write32(ON_SWITCH + i, x);
+    }
+    let setup = intel_gt::ContextSetup {
+        units: intel_gt::units_request(&plat, units.slice_mask.count_ones(), subslices),
+        on_switch: (hwsp.ggtt + ON_SWITCH as u32 * 4, switch.len() as u32 * 4),
+    };
     let timestamp_hz = intel_gt::timestamp_hz(&plat, hw.mmio.read32(0xD00));
     let r: &'static Runner = Box::leak(Box::new(Runner {
         hw,
         plat,
         hwsp,
+        setup,
         slots_base,
         st: Mutex::new(State { vms: BTreeMap::new(), next_vm: 1, queue: VecDeque::new(), free_slots: (0..SLOTS).rev().collect(), seqno: 0 }),
         wake: Event::new(),
@@ -419,7 +436,7 @@ pub fn start(device: u32, hw: &'static Hw, plat: Platform, hwsp: Buf, top: u64, 
         slice_mask: units.slice_mask,
         subslice_mask: units.subslice_mask,
         eu_per_subslice: units.eu_per_subslice,
-        llc: 1,
+        llc: plat.llc() as u32,
         vm_create,
         vm_destroy,
         submit,

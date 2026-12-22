@@ -1,4 +1,4 @@
-//! The driver for Intel integrated graphics, Skylake (Gen9) to Raptor Lake
+//! The driver for Intel integrated graphics, Broadwell (Gen8) to Raptor Lake
 //! (Xe-LP), with Meteor Lake and Lunar Lake recognised.
 //!
 //! What it does today:
@@ -33,6 +33,7 @@ mod run;
 use alloc::boxed::Box;
 use alloc::format;
 use alloc::string::String;
+use core::cell::Cell;
 use core::ffi::c_void;
 use intel_gt::{reg, Platform};
 use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Dma, Framebuffer, Mmio, Pci, Status, E_INVAL, E_NODEV, OK, RES_MEMORY};
@@ -117,7 +118,7 @@ fn probe_other(dev: &DeviceInfo) -> Status {
     let name = format!("Intel {}", intel_gt::other_name(dev.device));
     let shown = take_screen(dev, &name).is_some();
     justdrv::info!(
-        "intelgpu stage 1: {:04x}:{:04x}, {name}: screen {}; not started (only Skylake to Raptor Lake for now)",
+        "intelgpu stage 1: {:04x}:{:04x}, {name}: screen {}; not started (only Broadwell to Raptor Lake for now)",
         dev.vendor,
         dev.device,
         if shown { "kept" } else { "not on this card" }
@@ -216,7 +217,7 @@ impl Gpu {
         }
 
         // Stage 3: wake the GT and read what it is made of.
-        let hw = Hw { mmio, gtt, plat: self.plat, entries: gsm / 8 };
+        let hw = Hw { mmio, gtt, plat: self.plat, entries: gsm / 8, first: Cell::new((0, 0)) };
         hw.forcewake(true)?;
         let cap = mmio.read32(reg::RP_STATE_CAP);
         let (rp0, rp1, rpn) = (cap & 0xFF, (cap >> 8) & 0xFF, (cap >> 16) & 0xFF);
@@ -232,8 +233,13 @@ impl Gpu {
                 let per = t.eus / t.subslices.max(1);
                 (format!("{t:?}"), run::Units { slice_mask: 1, subslice_mask: !ss & 0xFF, eu_per_subslice: per })
             }
-            // Gen9: a GT2's 3 subslices of 8 EUs (the fuses are not read yet).
-            _ => (format!("fuse2 {:#010x}", mmio.read32(reg::GEN8_FUSE2)), run::Units { slice_mask: 1, subslice_mask: 0x7, eu_per_subslice: 8 }),
+            _ => {
+                let e = [0, 4, 8].map(|o| mmio.read32(reg::GEN11_EU_DISABLE + o));
+                let fuse2 = mmio.read32(reg::GEN8_FUSE2);
+                let (slices, subslices, eus) = intel_gt::units_gen8(&self.plat, fuse2, e);
+                let text = format!("slices {slices:#x}, subslices {subslices:#x} of {eus} EUs (fuse2 {fuse2:#010x}, EUs off {e:08x?})");
+                (text, run::Units { slice_mask: slices, subslice_mask: subslices, eu_per_subslice: eus })
+            }
         };
         justdrv::info!(
             "intelgpu stage 3: awake; {topo}; frequencies {}-{} MHz (efficient {} MHz); engines fuse {:#010x}",
@@ -242,6 +248,9 @@ impl Gpu {
             rp1 * 50,
             mmio.read32(reg::GEN11_GT_VEBOX_VDBOX_DISABLE)
         );
+
+        // Reads of the per-slice registers go to units that exist.
+        hw.first.set((units.slice_mask.trailing_zeros() & 31, units.subslice_mask.trailing_zeros() & 31));
 
         // Stage 4: what the display engine shows.
         let mut shown: alloc::vec::Vec<(u64, u64)> = alloc::vec::Vec::new();
@@ -255,9 +264,12 @@ impl Gpu {
             }
             let src = mmio.read32(reg::PIPESRC + o);
             let surf = mmio.read32(reg::PLANE_SURF + o) & !0xFFF;
-            let stride = mmio.read32(reg::PLANE_STRIDE + o) & 0x7FF;
+            // In 64-byte units; in bytes on Broadwell.
+            let stride = mmio.read32(reg::PLANE_STRIDE + o);
+            let stride = if self.plat.graphics < 9 { stride / 64 } else { stride & 0x7FF };
             let page = intel_gt::pte_page(hw.pte((surf >> 12) as u64));
-            if ctl & reg::PLANE_ENABLE != 0 && src != 0 {
+            // Broadwell's planes have other registers: one monitor's screen.
+            if ctl & reg::PLANE_ENABLE != 0 && src != 0 && self.plat.graphics >= 9 {
                 lit.push(intel_gt::LitPipe { pipe, width: (src >> 16) + 1, height: (src & 0xFFFF) + 1 });
             }
             if ctl & (1 << 31) != 0 {
@@ -318,7 +330,12 @@ struct Hw {
     plat: Platform,
     /// Entries in the global GTT.
     entries: u64,
+    /// The first slice and subslice that exist.
+    first: Cell<(u32, u32)>,
 }
+
+// SAFETY: `first` is written once, before the other thread starts.
+unsafe impl Sync for Hw {}
 
 /// Writes the CPU's cached copy of `len` bytes at `p` back to memory, which
 /// the GPU reads without snooping.
@@ -373,10 +390,13 @@ impl Hw {
     }
 
     fn forcewake(&self, on: bool) -> Result<(), String> {
-        for (req, ack, what) in [
+        let domains = [
             (reg::FORCEWAKE_GT, reg::FORCEWAKE_ACK_GT, "GT"),
             (reg::FORCEWAKE_RENDER, reg::FORCEWAKE_ACK_RENDER, "render"),
-        ] {
+        ];
+        // Broadwell wakes as a whole.
+        let domains = if self.plat.graphics < 9 { &domains[..1] } else { &domains[..] };
+        for &(req, ack, what) in domains {
             let v = if on { intel_gt::masked_enable(reg::FORCEWAKE_KERNEL) } else { intel_gt::masked_disable(reg::FORCEWAKE_KERNEL) };
             self.mmio.write32(req, v);
             if on && !justdrv::wait_until(50, || self.mmio.read32(ack) & reg::FORCEWAKE_KERNEL != 0) {
@@ -469,7 +489,7 @@ impl Hw {
             ring.write32(i, c);
         }
         let tail = cmds.len() as u32 * 4;
-        let state = intel_gt::lrc_state(&self.plat, ring.ggtt, 4 * 4096, tail, pml4.phys());
+        let state = intel_gt::lrc_state(&self.plat, ring.ggtt, 4 * 4096, tail, pml4.phys(), Default::default());
         for (i, &v) in state.iter().enumerate() {
             ctx.write32(intel_gt::LRC_STATE_PAGE * 1024 + i, v);
         }
@@ -558,12 +578,27 @@ impl Hw {
         Ok(hwsp)
     }
 
+    /// A register's value after `c`.
+    fn changed(&self, c: &intel_gt::setup::Change) -> u32 {
+        c.apply(if c.needs_read() { self.mmio.read32(c.reg as usize) } else { 0 })
+    }
+
     /// The engine in execlist mode, with its status page at `hwsp` and the
-    /// page attributes programs' buffers are mapped with.
+    /// page attributes programs' buffers are mapped with, the cache settings
+    /// by index, the errata's settings and the registers programs may write.
     fn engine_init(&self, hwsp: u32) {
         let m = &self.mmio;
         for (r, v) in intel_gt::pat_setup(&self.plat) {
             m.write32(r, v);
+        }
+        for c in intel_gt::setup::engine_changes(&self.plat, self.first.get()) {
+            m.write32(c.reg as usize, self.changed(&c));
+        }
+        for (r, v) in intel_gt::setup::mocs_setup(&self.plat) {
+            m.write32(r, v);
+        }
+        for (i, r) in intel_gt::setup::program_registers(&self.plat).into_iter().enumerate() {
+            m.write32(self.rcs(intel_gt::setup::FORCE_TO_NONPRIV) + i * 4, r);
         }
         m.write32(self.rcs(reg::RING_HWSTAM), !0);
         m.write32(self.rcs(reg::RING_HWS_PGA), hwsp);

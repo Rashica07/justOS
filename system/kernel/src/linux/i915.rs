@@ -268,24 +268,33 @@ impl Backend for NoHardware {
     }
 }
 
-/// Registers the test device: a Tiger Lake GPU (8086:9a49) that runs
-/// nothing. For trying Mesa's Intel drivers without the hardware.
-pub fn register_test_device() -> bool {
+/// The test devices: PCI id, name, timestamp frequency, subslices, EUs of
+/// one, whether it shares the processor's cache.
+pub const TEST_DEVICES: [(u16, &str, u64, u32, u32, bool); 3] = [
+    (0x9a49, "Tiger Lake", 19_200_000, 0x3f, 16, true),
+    (0x1616, "Broadwell", 12_500_000, 7, 8, true),
+    (0x5a84, "Apollo Lake", 19_200_000, 7, 6, false),
+];
+
+/// Registers one of the test devices: a GPU that runs nothing. For trying
+/// Mesa's Intel drivers without the hardware.
+pub fn register_test_device(which: usize) -> bool {
+    let (device, _, timestamp_hz, subslice_mask, eus, llc) = TEST_DEVICES[which];
     let info = Info {
-        device: 0x9a49,
+        device,
         revision: 1,
         subsystem_vendor: 0x8086,
         subsystem: 0x2212,
         // Bus 0xfe, so as not to look like any real device.
         location: 0xfe00,
-        timestamp_hz: 19_200_000,
-        topology: topology(1, 0x3f, 16),
-        eu_total: 96,
-        subslice_total: 6,
+        timestamp_hz,
+        topology: topology(1, subslice_mask, eus),
+        eu_total: subslice_mask.count_ones() * eus,
+        subslice_total: subslice_mask.count_ones(),
         slice_mask: 1,
-        subslice_mask: 0x3f,
+        subslice_mask,
         memory: memory(),
-        llc: true,
+        llc,
     };
     register(Device { info, backend: Box::new(NoHardware { next_vm: AtomicU32::new(1) }) })
 }

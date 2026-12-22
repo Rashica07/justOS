@@ -1,6 +1,6 @@
 [package]
 name = "intelgpu"
-description = "justOS driver: Intel integrated graphics (Skylake to Raptor Lake, Meteor Lake)"
+description = "justOS driver: Intel integrated graphics (Broadwell to Raptor Lake, Meteor Lake)"
 version = "0.1.0"
 edition.workspace = true
 publish.workspace = true

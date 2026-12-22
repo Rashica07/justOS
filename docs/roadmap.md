@@ -144,7 +144,7 @@ chiamate `WIN_CREATE`/`WIN_PRESENT`/`WIN_EVENT`.
    Su hardware vero l'unica strada realistica è portare i driver DRM di
    Linux (i915/amdgpu: milioni di righe) dietro uno strato di compatibilità,
    oppure Mesa con un backend per justOS. È il lavoro più grande della lista.
-   Scritti, da provare su schede vere: `intelgpu` (Skylake–Raptor Lake) e
+   Scritti, da provare su schede vere: `intelgpu` (Broadwell–Raptor Lake) e
    `amdgpu` (RX 6000), con le interfacce i915 e amdgpu per Mesa.
 5. **Gesti**: ~~driver I²C-HID multi-touch~~ fatto (`i2cdw`, `i2chid`,
    `libs/justi2c`), con tocchi, due dita per scorrere e clickpad. Restano

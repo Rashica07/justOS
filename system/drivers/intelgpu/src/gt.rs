@@ -13,11 +13,14 @@
 
 extern crate alloc;
 
+pub mod setup;
+
 use alloc::vec::Vec;
 
 /// A chip family.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Family {
+    Broadwell,
     Skylake,
     Broxton,
     KabyLake,
@@ -42,7 +45,7 @@ pub enum Family {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Platform {
     pub family: Family,
-    /// The graphics IP version: 9, 11, 12, or 12.7 for Meteor Lake (as 127)
+    /// The graphics IP version: 8, 9, 11, 12, or 12.7 for Meteor Lake (as 127)
     /// and 20 for Lunar Lake.
     pub graphics: u32,
 }
@@ -50,6 +53,7 @@ pub struct Platform {
 impl Platform {
     pub fn name(&self) -> &'static str {
         match self.family {
+            Family::Broadwell => "Broadwell",
             Family::Skylake => "Skylake",
             Family::Broxton => "Apollo Lake",
             Family::KabyLake => "Kaby Lake",
@@ -74,6 +78,7 @@ impl Platform {
     /// The marketing name of the graphics.
     pub fn graphics_name(&self) -> &'static str {
         match self.graphics {
+            8 => "Intel HD/Iris Graphics (Gen8)",
             9 => "Intel HD/UHD Graphics (Gen9)",
             11 => "Intel UHD/Iris Plus Graphics (Gen11)",
             12 => "Intel UHD/Iris Xe Graphics (Xe-LP)",
@@ -84,7 +89,7 @@ impl Platform {
 
     /// The Mesa drivers for this chip: OpenGL, Vulkan.
     pub fn mesa(&self) -> (&'static str, &'static str) {
-        ("iris", "anv")
+        ("iris", if self.graphics < 9 { "hasvk" } else { "anv" })
     }
 
     /// Whether the driver may submit work itself through the execlists;
@@ -97,7 +102,7 @@ impl Platform {
     /// image, which differ by generation.
     fn rcs_ring_regs(&self) -> &'static [u16] {
         match self.graphics {
-            9 => &[0x244, 0x034, 0x030, 0x038, 0x03c, 0x168, 0x140, 0x110, 0x11c, 0x114, 0x118, 0x1c0, 0x1c4, 0x1c8],
+            8 | 9 => &[0x244, 0x034, 0x030, 0x038, 0x03c, 0x168, 0x140, 0x110, 0x11c, 0x114, 0x118, 0x1c0, 0x1c4, 0x1c8],
             11 => &[0x244, 0x034, 0x030, 0x038, 0x03c, 0x168, 0x140, 0x110, 0x11c, 0x114, 0x118, 0x1c0, 0x1c4, 0x1c8, 0x180],
             _ => &[0x244, 0x034, 0x030, 0x038, 0x03c, 0x168, 0x140, 0x110, 0x1c0, 0x1c4, 0x1c8, 0x180, 0x2b4],
         }
@@ -111,6 +116,7 @@ const fn p(family: Family, graphics: u32) -> Platform {
 /// The chips, by PCI device id (vendor 8086).
 pub const IDS: &[(u16, Platform)] = &{
     use Family::*;
+    const BDW: Platform = p(Broadwell, 8);
     const SKL: Platform = p(Skylake, 9);
     const BXT: Platform = p(Broxton, 9);
     const KBL: Platform = p(KabyLake, 9);
@@ -130,6 +136,10 @@ pub const IDS: &[(u16, Platform)] = &{
     const ARL: Platform = p(ArrowLake, 127);
     const LNL: Platform = p(LunarLake, 20);
     [
+        (0x1602, BDW), (0x1606, BDW), (0x160A, BDW), (0x160B, BDW), (0x160D, BDW), (0x160E, BDW), (0x1612, BDW),
+        (0x1616, BDW), (0x161A, BDW), (0x161B, BDW), (0x161D, BDW), (0x161E, BDW), (0x1622, BDW), (0x1626, BDW),
+        (0x162A, BDW), (0x162B, BDW), (0x162D, BDW), (0x162E, BDW), (0x1632, BDW), (0x1636, BDW), (0x163A, BDW),
+        (0x163B, BDW), (0x163D, BDW), (0x163E, BDW),
         (0x1902, SKL), (0x1906, SKL), (0x190A, SKL), (0x190B, SKL), (0x190E, SKL), (0x1912, SKL), (0x1913, SKL),
         (0x1915, SKL), (0x1916, SKL), (0x1917, SKL), (0x191A, SKL), (0x191B, SKL), (0x191D, SKL), (0x191E, SKL),
         (0x1921, SKL), (0x1923, SKL), (0x1926, SKL), (0x1927, SKL), (0x192A, SKL), (0x192B, SKL), (0x192D, SKL),
@@ -176,7 +186,6 @@ pub fn other_name(device: u16) -> &'static str {
         0x5690..=0x56cf => "Arc A-series (Alchemist)",
         0xe202..=0xe2ff => "Arc B-series (Battlemage)",
         0x0402..=0x0d2f => "HD Graphics (Haswell)",
-        0x1602..=0x163f => "HD Graphics (Broadwell)",
         0x0152..=0x016a => "HD Graphics (Ivy Bridge)",
         0x0f30..=0x0f33 | 0x22b0..=0x22b3 => "HD Graphics (Bay Trail, Cherry Trail)",
         _ => "graphics",
@@ -414,6 +423,8 @@ pub mod ctx {
     pub const RING_START: usize = 0x09;
     pub const RING_CTL: usize = 0x0B;
     pub const BB_STATE: usize = 0x11;
+    pub const INDIRECT_CTX: usize = 0x1B;
+    pub const INDIRECT_CTX_OFFSET: usize = 0x1D;
     pub const TIMESTAMP: usize = 0x23;
     pub const PDP0_UDW: usize = 0x31;
     pub const PDP0_LDW: usize = 0x33;
@@ -433,11 +444,21 @@ const CTX_CTRL_INHIBIT_SYN_CTX_SWITCH: u32 = 1 << 3;
 const RING_BB_PPGTT: u32 = 1 << 5;
 const RING_VALID: u32 = 1;
 
+/// What a context asks for besides its ring.
+#[derive(Clone, Copy, Default)]
+pub struct ContextSetup {
+    /// The units to keep on (`units_request`).
+    pub units: u32,
+    /// The commands the engine runs while it switches to the context: their
+    /// global GTT address and bytes (none on Gen11 and later).
+    pub on_switch: (u32, u32),
+}
+
 /// The register state of a fresh render context: the ring context and the
 /// page table pointers, laid out the way the engine saves them, with
 /// everything else left to the engine (its restore is inhibited, so the
 /// engine starts from its reset state).
-pub fn lrc_state(plat: &Platform, ring: u32, ring_size: u32, tail: u32, pml4: u64) -> Vec<u32> {
+pub fn lrc_state(plat: &Platform, ring: u32, ring_size: u32, tail: u32, pml4: u64, set: ContextSetup) -> Vec<u32> {
     let mut s = Vec::new();
     let lri = |n: usize, posted: bool| {
         let mut h = MI_LOAD_REGISTER_IMM | (2 * n as u32 - 1);
@@ -466,6 +487,11 @@ pub fn lrc_state(plat: &Platform, ring: u32, ring_size: u32, tail: u32, pml4: u6
         s.push(base + r);
         s.push(0);
     }
+    // The units' power, in a block that always starts at dword 0x41.
+    while s.len() < 0x41 {
+        s.push(MI_NOOP);
+    }
+    s.extend_from_slice(&[lri(1, false), base + 0xC8, set.units]);
     s.push(if plat.graphics >= 11 { MI_BATCH_BUFFER_END | 1 } else { MI_BATCH_BUFFER_END });
 
     let mut ctl = masked_enable(CTX_CTRL_INHIBIT_SYN_CTX_SWITCH | CTX_CTRL_ENGINE_CTX_RESTORE_INHIBIT);
@@ -480,7 +506,64 @@ pub fn lrc_state(plat: &Platform, ring: u32, ring_size: u32, tail: u32, pml4: u6
     s[ctx::BB_STATE] = RING_BB_PPGTT;
     s[ctx::PDP0_UDW] = (pml4 >> 32) as u32;
     s[ctx::PDP0_LDW] = pml4 as u32;
+    if plat.graphics < 11 && set.on_switch.1 != 0 {
+        s[ctx::INDIRECT_CTX] = set.on_switch.0 | (set.on_switch.1 / 64);
+        s[ctx::INDIRECT_CTX_OFFSET] = if plat.graphics == 8 { 0x17 << 6 } else { 0x26 << 6 };
+    }
     s
+}
+
+/// R_PWR_CLK_STATE: Gen9 and later may leave units off unless a context asks
+/// for all of them. `slices` and `subslices` are how many there are.
+pub fn units_request(plat: &Platform, slices: u32, subslices: u32) -> u32 {
+    const ENABLE: u32 = 1 << 31;
+    const EIGHT_EUS: u32 = ENABLE | 8 << 4 | 8;
+    let slice = |n: u32, shift: u32| ENABLE | 1 << 18 | n << shift;
+    let subslice = ENABLE | 1 << 11 | subslices << 8;
+    match plat.graphics {
+        8 => 0,
+        9 if matches!(plat.family, Family::Broxton | Family::GeminiLake) => EIGHT_EUS | if subslices > 1 { subslice } else { 0 },
+        9 => EIGHT_EUS | if slices > 1 { slice(slices, 15) } else { 0 },
+        // The subslices' field is too small: all of them are "two slices".
+        11 if subslices > (subslices / 2).min(4) => EIGHT_EUS | slice(slices * 2, 12),
+        11 => EIGHT_EUS | slice(slices, 12) | subslice,
+        _ => slice(slices, 12),
+    }
+}
+
+/// The commands Broadwell and Gen9 need at every context switch, a whole
+/// number of cache lines: the coherent lines of the L3 written back, the
+/// shared local memory cleared. `scratch` is a qword and `save` a dword in the
+/// global GTT; `pool` for Broxton's with all three subslices.
+pub fn on_switch(plat: &Platform, scratch: u32, save: u32, pool: bool) -> Vec<u32> {
+    const L3SQCREG4: u32 = 0xB118;
+    const GLOBAL: u32 = 1 << 22;
+    let mut v = Vec::new();
+    if plat.graphics >= 11 {
+        return v;
+    }
+    v.push(MI_ARB_ON_OFF);
+    v.extend_from_slice(&[0x24 << 23 | 2 | GLOBAL, L3SQCREG4, save, 0]);
+    v.extend_from_slice(&[MI_LOAD_REGISTER_IMM | 1, L3SQCREG4, 0x4040_0000 | 1 << 21]);
+    v.extend_from_slice(&[GFX_OP_PIPE_CONTROL, PC_CS_STALL | PC_DC_FLUSH, 0, 0, 0, 0]);
+    v.extend_from_slice(&[0x29 << 23 | 2 | GLOBAL, L3SQCREG4, save, 0]);
+    v.extend_from_slice(&[GFX_OP_PIPE_CONTROL, PC_FLUSH_L3 | PC_GLOBAL_GTT | PC_CS_STALL | PC_QW_WRITE, scratch, 0, 0, 0]);
+    if plat.graphics == 9 {
+        v.extend(load_registers(&[
+            (0x7014, masked_disable(1 << 12)),
+            (0x2088, masked_enable(1 << 1)),
+            (0x2090, masked_enable(1 << 12)),
+        ]));
+        v.push(MI_NOOP);
+        if pool {
+            v.extend_from_slice(&[0x7005_0004, 1 << 31, 0x0077_7000, 0, 0, 0]);
+        }
+    }
+    v.push(MI_ARB_ON_OFF | 1);
+    while v.len() % 16 != 0 {
+        v.push(MI_NOOP);
+    }
+    v
 }
 
 /// CONTEXT_CONTROL for the next submissions of a context the engine has
@@ -541,12 +624,37 @@ pub fn topology_gen11(subslice_disable: u32, eu_disable: u32) -> Topology {
     Topology { slices: 1, subslices: ss, eus: ss * eus }
 }
 
+/// Broadwell and Gen9: the enabled slices, the subslices each has, and the
+/// disabled EUs, from FUSE2 (0x9120) and the three words from 0x9134 on.
+/// Gives the slices' and the subslices' masks and the EUs of a subslice.
+pub fn units_gen8(plat: &Platform, fuse2: u32, eu_disable: [u32; 3]) -> (u32, u32, u32) {
+    let atom = matches!(plat.family, Family::Broxton | Family::GeminiLake);
+    let slices = (fuse2 >> 25) & 7;
+    let e = eu_disable;
+    let (subslices, disabled) = if plat.graphics == 8 {
+        // 24 bits a slice, one after the other.
+        (!(fuse2 >> 21) & 7, [e[0] & 0xFF_FFFF, e[0] >> 24 | (e[1] & 0xFFFF) << 8, e[1] >> 16 | (e[2] & 0xFF) << 16])
+    } else {
+        (!(fuse2 >> 20) & if atom { 7 } else { 0xF }, e)
+    };
+    let (mut eus, mut count) = (0, 0);
+    for s in (0..3).filter(|s| slices & (1 << s) != 0) {
+        for ss in (0..4).filter(|ss| subslices & (1 << ss) != 0) {
+            eus += 8 - ((disabled[s] >> (ss * 8)) & 0xFF).count_ones();
+            count += 1;
+        }
+    }
+    // One EU may be missing in some subslices: round up.
+    (slices, subslices, eus.div_ceil(count.max(1)))
+}
+
 // ----------------------------------------------------------------------------
 // Running programs' batches
 
 impl Platform {
     /// Whether the GPU shares the processor's last-level cache (the Atom
-    /// chips do not: their buffers would need flushing by hand).
+    /// chips do not: they look into the processor's caches when the page
+    /// attributes say so, except for the page tables).
     pub fn llc(&self) -> bool {
         !matches!(self.family, Family::Broxton | Family::GeminiLake | Family::ElkhartLake)
     }
@@ -563,14 +671,17 @@ pub fn pat_setup(plat: &Platform) -> Vec<(usize, u32)> {
     const LLC: u32 = 1 << 2;
     const LLCELLC: u32 = 2 << 2;
     let age = |a: u32| a << 4;
+    const SNOOP: u32 = 1 << 6;
+    let screen = if plat.graphics == 8 { WT | LLCELLC } else { WB };
     match plat.graphics {
-        9 => {
-            let v: [u32; 8] = [WB | LLC, WC | LLCELLC, WT | LLCELLC, UC, WB | LLCELLC, WB | LLCELLC | age(1), WB | LLCELLC | age(2), WB | LLCELLC | age(3)];
+        9 if !plat.llc() => alloc::vec![(0x40E0, SNOOP), (0x40E4, SNOOP * 0x0101_0101)],
+        8 | 9 => {
+            let v: [u32; 8] = [WB | LLC, WC | LLCELLC, screen, UC, WB | LLCELLC, WB | LLCELLC | age(1), WB | LLCELLC | age(2), WB | LLCELLC | age(3)];
             let pack = |a: &[u32]| a.iter().enumerate().fold(0u32, |acc, (i, &x)| acc | x << (i * 8));
             alloc::vec![(0x40E0, pack(&v[..4])), (0x40E4, pack(&v[4..]))]
         }
         11 => {
-            let v = [WB | LLC, WC | LLCELLC, WT | LLCELLC, UC, WB | LLCELLC, WB | LLCELLC | age(1), WB | LLCELLC | age(2), WB | LLCELLC | age(3)];
+            let v = [WB | LLC, WC | LLCELLC, screen, UC, WB | LLCELLC, WB | LLCELLC | age(1), WB | LLCELLC | age(2), WB | LLCELLC | age(3)];
             v.iter().enumerate().map(|(i, &x)| (0x40E0 + i * 4, x)).collect()
         }
         _ => [WB, WC, WT, UC, WB, WB, WB, WB].iter().enumerate().map(|(i, &x)| (0x4800 + i * 4, x)).collect(),
@@ -578,10 +689,15 @@ pub fn pat_setup(plat: &Platform) -> Vec<(usize, u32)> {
 }
 
 /// The command streamer's timestamp frequency in Hz, from RPM_CONFIG0
-/// (0xD00) on Gen11 and later; Gen9 counts at 12 MHz.
+/// (0xD00) on Gen11 and later; Broadwell counts at 12.5 MHz, Gen9 at 12
+/// (its Atoms at 19.2).
 pub fn timestamp_hz(plat: &Platform, rpm_config0: u32) -> u64 {
     if plat.graphics < 11 {
-        return 12_000_000;
+        return match plat.graphics {
+            8 => 12_500_000,
+            _ if !plat.llc() => 19_200_000,
+            _ => 12_000_000,
+        };
     }
     let crystal = match (rpm_config0 >> 3) & 7 {
         0 => 24_000_000,
@@ -598,22 +714,45 @@ const PC_STATE_CACHE_INVALIDATE: u32 = 1 << 2;
 const PC_CONST_CACHE_INVALIDATE: u32 = 1 << 3;
 const PC_VF_CACHE_INVALIDATE: u32 = 1 << 4;
 const PC_DC_FLUSH: u32 = 1 << 5;
+const PC_FLUSH_ENABLE: u32 = 1 << 7;
 const PC_TEXTURE_CACHE_INVALIDATE: u32 = 1 << 10;
 const PC_INSTRUCTION_CACHE_INVALIDATE: u32 = 1 << 11;
 const PC_RENDER_TARGET_CACHE_FLUSH: u32 = 1 << 12;
+const PC_DEPTH_STALL: u32 = 1 << 13;
 const PC_QW_WRITE: u32 = 1 << 14;
 const PC_TLB_INVALIDATE: u32 = 1 << 18;
 const PC_CS_STALL: u32 = 1 << 20;
 const PC_GLOBAL_GTT: u32 = 1 << 24;
+const PC_FLUSH_L3: u32 = 1 << 27;
 const PC_TILE_CACHE_FLUSH: u32 = 1 << 28;
+const PC_COMMAND_CACHE_INVALIDATE: u32 = 1 << 29;
+/// In the command's first dword, Gen12.
+const PC0_HDC_PIPELINE_FLUSH: u32 = 1 << 9;
+const MI_ARB_ON_OFF: u32 = 0x08 << 23;
+const MI_ARB_CHECK: u32 = 0x05 << 23;
+const MI_LRI_MMIO_REMAP: u32 = 1 << 17;
+/// MI_SEMAPHORE_WAIT, with a token, polling a register until it is equal.
+const MI_SEMAPHORE_WAIT_REGISTER_EQUAL: u32 = 0x1C << 23 | 3 | 1 << 16 | 1 << 15 | 4 << 12;
+/// The render engine's invalidation of the compression table's TLB.
+const GEN12_AUX_INV: u32 = 0x4208;
 /// MI_ARB_ON_OFF, on: the engine may switch contexts between commands.
 pub const MI_ARB_ENABLE: u32 = (0x08 << 23) | 1;
+
+/// Sets registers from the ring (at most 128 at once).
+pub fn load_registers(list: &[(u32, u32)]) -> Vec<u32> {
+    if list.is_empty() {
+        return Vec::new();
+    }
+    let mut v = alloc::vec![MI_LOAD_REGISTER_IMM | (2 * list.len() as u32 - 1)];
+    v.extend(list.iter().flat_map(|&(r, x)| [r, x]));
+    v
+}
 
 /// Before a batch: invalidate the TLBs and the read caches (the TLB
 /// invalidation needs a write after it: a qword at `scratch`, a global GTT
 /// address).
-pub fn invalidate(scratch: u32) -> [u32; 6] {
-    let flags = PC_CS_STALL
+pub fn invalidate(plat: &Platform, scratch: u32) -> Vec<u32> {
+    let mut flags = PC_CS_STALL
         | PC_TLB_INVALIDATE
         | PC_INSTRUCTION_CACHE_INVALIDATE
         | PC_TEXTURE_CACHE_INVALIDATE
@@ -622,17 +761,43 @@ pub fn invalidate(scratch: u32) -> [u32; 6] {
         | PC_STATE_CACHE_INVALIDATE
         | PC_QW_WRITE
         | PC_GLOBAL_GTT;
-    [GFX_OP_PIPE_CONTROL, flags, scratch, 0, 0, 0]
+    let mut v = Vec::new();
+    if plat.graphics == 9 {
+        // Gen9 wants an empty one before the vertex cache's invalidation.
+        v.extend_from_slice(&[GFX_OP_PIPE_CONTROL, 0, 0, 0, 0, 0]);
+    }
+    if plat.graphics >= 11 {
+        flags |= PC_COMMAND_CACHE_INVALIDATE;
+    }
+    if plat.graphics >= 12 {
+        // Without the parser reading ahead: it would see the old entries.
+        v.push(MI_ARB_CHECK | 1 << 8 | 1);
+    }
+    v.extend_from_slice(&[GFX_OP_PIPE_CONTROL, flags, scratch, 0, 0, 0]);
+    if plat.graphics >= 12 {
+        // The table of compressed surfaces has a TLB of its own.
+        v.extend_from_slice(&[MI_LOAD_REGISTER_IMM | MI_LRI_MMIO_REMAP | 1, GEN12_AUX_INV, 1]);
+        v.extend_from_slice(&[MI_SEMAPHORE_WAIT_REGISTER_EQUAL, 0, GEN12_AUX_INV, 0, 0]);
+        v.push(MI_ARB_CHECK | 1 << 8);
+    }
+    v
 }
 
 /// After a batch: write back the render caches, then store `seqno` at
-/// global GTT address `addr` once everything before is done.
-pub fn flush_and_store(plat: &Platform, addr: u32, seqno: u32) -> [u32; 6] {
-    let mut flags = PC_CS_STALL | PC_RENDER_TARGET_CACHE_FLUSH | PC_DEPTH_CACHE_FLUSH | PC_DC_FLUSH | PC_QW_WRITE | PC_GLOBAL_GTT;
-    if plat.graphics >= 12 {
+/// global GTT address `addr` once everything before is done. Two commands:
+/// all in one is not reliable on Kaby Lake.
+pub fn flush_and_store(plat: &Platform, addr: u32, seqno: u32) -> Vec<u32> {
+    let mut flags = PC_CS_STALL | PC_TLB_INVALIDATE | PC_RENDER_TARGET_CACHE_FLUSH | PC_DEPTH_CACHE_FLUSH | PC_DC_FLUSH;
+    let mut first = GFX_OP_PIPE_CONTROL;
+    if plat.graphics >= 11 {
         flags |= PC_TILE_CACHE_FLUSH;
     }
-    [GFX_OP_PIPE_CONTROL, flags, addr, 0, seqno, 0]
+    if plat.graphics >= 12 {
+        first |= PC0_HDC_PIPELINE_FLUSH;
+        flags |= PC_FLUSH_L3 | PC_DEPTH_STALL | PC_FLUSH_ENABLE;
+    }
+    let store = PC_FLUSH_ENABLE | PC_CS_STALL | PC_QW_WRITE | PC_GLOBAL_GTT;
+    alloc::vec![first, flags, 0, 0, 0, 0, GFX_OP_PIPE_CONTROL, store, addr, 0, seqno, 0]
 }
 
 /// Where per-process page tables live: what a [`Ppgtt`] needs of memory.
@@ -764,9 +929,14 @@ mod tests {
 
     #[test]
     fn context_image_layout() {
-        for dev in [0x1912u16, 0x8A52, 0x9A49] {
+        for dev in [0x1616u16, 0x1912, 0x8A52, 0x9A49] {
             let plat = platform(dev).unwrap();
-            let s = lrc_state(&plat, 0x10_0000, 4 * 4096, 0x40, 0xABCD_E000);
+            let s = lrc_state(&plat, 0x10_0000, 4 * 4096, 0x40, 0xABCD_E000, ContextSetup { units: 7, on_switch: (0x4400, 128) });
+            assert_eq!(s[0x41..0x44], [s[0x41], 0x20C8, 7]);
+            if plat.graphics < 11 {
+                assert_eq!((s[0x1A], s[0x1B], s[0x1C]), (0x21C4, 0x4402, 0x21C8));
+                assert_eq!(s[0x1D], if plat.graphics == 8 { 0x5C0 } else { 0x980 });
+            }
             // The ring registers sit where the engine expects them.
             assert_eq!(s[ctx::CONTEXT_CONTROL - 1], 0x2244);
             assert_eq!(s[ctx::RING_HEAD - 1], 0x2034);
@@ -808,11 +978,39 @@ mod tests {
     }
 
     #[test]
+    fn units_and_switches() {
+        let [bdw, skl, bxt, icl, tgl] = [0x1616, 0x1912, 0x5A84, 0x8A52, 0x9A49].map(|d| platform(d).unwrap());
+        assert_eq!(units_request(&bdw, 2, 3), 0);
+        assert_eq!(units_request(&skl, 1, 3), 0x8000_0088);
+        assert_eq!(units_request(&skl, 2, 3), 0x8005_0088);
+        assert_eq!(units_request(&bxt, 1, 3), 0x8000_0B88);
+        assert_eq!(units_request(&icl, 1, 8), 0x8004_2088);
+        assert_eq!(units_request(&tgl, 1, 6), 0x8004_1000);
+        for p in [&bdw, &skl, &bxt] {
+            let v = on_switch(p, 0x220, 0x228, true);
+            assert!(v.len() % 16 == 0 && v.len() <= 64);
+            assert_eq!(v[..5], [0x0400_0000, 0x1240_0002, 0xB118, 0x228, 0]);
+            assert!(v.contains(&0x0400_0001));
+        }
+        assert!(on_switch(&tgl, 0, 0, false).is_empty());
+    }
+
+    #[test]
     fn topologies() {
         // Tiger Lake GT2: 6 dual subslices, 16 EUs each.
         assert_eq!(topology_gen12(0x3F, 0), Topology { slices: 1, subslices: 6, eus: 96 });
         assert_eq!(topology_gen11(0xF0, 0), Topology { slices: 1, subslices: 4, eus: 32 });
+        // Skylake GT2: the fourth subslice off. GT3: two slices, one EU off.
+        let skl = platform(0x1916).unwrap();
+        assert_eq!(units_gen8(&skl, 1 << 25 | 1 << 23, [0xFF00_0000, 0, 0]), (1, 7, 8));
+        assert_eq!(units_gen8(&skl, 3 << 25 | 1 << 23, [0, 1, 0]), (3, 7, 8));
+        // Broadwell GT1: two subslices of 6 EUs; GT3: the second slice's EUs
+        // across two words.
+        let bdw = platform(0x1606).unwrap();
+        assert_eq!(units_gen8(&bdw, 1 << 25 | 1 << 23, [0x00FF_C0C0, 0, 0]), (1, 3, 6));
+        assert_eq!(units_gen8(&bdw, 3 << 25, [0xC000_0000 | 0xC0_C0C0, 0xC0C0, 0]), (3, 7, 6));
     }
+
     struct Mem(alloc::collections::BTreeMap<u64, [u64; 512]>);
 
     impl Tables for Mem {
@@ -852,17 +1050,31 @@ mod tests {
     fn batch_commands() {
         let tgl = platform(0x9A49).unwrap();
         let skl = platform(0x1916).unwrap();
-        assert_eq!(invalidate(0x80)[0], 0x7A00_0004);
-        assert_ne!(invalidate(0x80)[1] & (1 << 18), 0);
-        assert_ne!(flush_and_store(&tgl, 0x200, 5)[1] & (1 << 28), 0);
-        assert_eq!(flush_and_store(&skl, 0x200, 5)[1] & (1 << 28), 0);
-        assert_eq!(flush_and_store(&skl, 0x200, 5)[4], 5);
+        let bdw = platform(0x1616).unwrap();
+        assert_eq!(invalidate(&bdw, 0x80).len(), 6);
+        assert_eq!(invalidate(&bdw, 0x80)[..3], [0x7A00_0004, 0x0114_4C1C, 0x80]);
+        assert_eq!(invalidate(&skl, 0x80)[1], 0);
+        assert_eq!(invalidate(&skl, 0x80)[7], 0x0114_4C1C);
+        let t = invalidate(&tgl, 0x80);
+        assert_eq!((t[0], t[2], t[7], t[8]), (0x0280_0101, 0x2114_4C1C, 0x1102_0001, 0x4208));
+        assert_eq!((t[10], *t.last().unwrap()), (0x0E01_C003, 0x0280_0100));
+        let f = flush_and_store(&tgl, 0x200, 5);
+        assert_eq!(f[..2], [0x7A00_0204, 0x1814_30A1]);
+        assert_eq!(f[6..], [0x7A00_0004, 0x0110_4080, 0x200, 0, 5, 0]);
+        assert_eq!(flush_and_store(&skl, 0x200, 5)[1], 0x0014_1021);
+        assert_eq!(load_registers(&[(0x7034, 1), (0x7020, 2)]), [0x1100_0003, 0x7034, 1, 0x7020, 2]);
+        assert!(load_registers(&[]).is_empty());
+        assert_eq!(timestamp_hz(&bdw, 0), 12_500_000);
+        assert_eq!(timestamp_hz(&platform(0x5A84).unwrap(), 0), 19_200_000);
+        assert_eq!(bdw.mesa(), ("iris", "hasvk"));
         // Tiger Lake: 19.2 MHz crystal, no divider shift (3).
         assert_eq!(timestamp_hz(&tgl, (1 << 3) | (3 << 1)), 19_200_000);
         assert_eq!(timestamp_hz(&tgl, (2 << 3) | (2 << 1)), 19_200_000);
         assert_eq!(timestamp_hz(&skl, 0), 12_000_000);
         assert_eq!(pat_setup(&tgl)[0], (0x4800, 3));
-        assert_eq!(pat_setup(&skl)[0], (0x40E0, 0x000A_0907));
+        assert_eq!(pat_setup(&skl)[0], (0x40E0, 0x0003_0907));
+        assert_eq!(pat_setup(&bdw)[0], (0x40E0, 0x000A_0907));
+        assert_eq!(pat_setup(&platform(0x5A84).unwrap()), [(0x40E0, 0x40), (0x40E4, 0x4040_4040)]);
         assert_eq!(pat_setup(&platform(0x8A52).unwrap()).len(), 8);
         assert!(tgl.llc() && !platform(0x4E61).unwrap().llc());
     }

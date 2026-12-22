@@ -642,7 +642,8 @@ che usano iris (OpenGL) e anv (Vulkan) di Mesa: oggetti GEM nella memoria
 del computer, VM con indirizzi scelti dal programma (softpin), EXECBUFFER2,
 sync object binari e a linea temporale, sync file, query della topologia.
 Il lavoro lo fa il driver `intelgpu` (vedi `docs/driver.md`). Per le prove
-senza scheda, `gpu intel-prova` nella shell registra una Tiger Lake finta che
+senza scheda, `gpu intel-prova` nella shell registra una Tiger Lake finta (con
+`1616` una Broadwell, con `5a84` una Apollo Lake) che
 dà ogni batch per finito senza eseguirlo:
 `scripts/gui/intel1.steps` la prova con vulkaninfo ed eglinfo.
 
