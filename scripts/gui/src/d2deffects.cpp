@@ -8,6 +8,7 @@
 #include <d3d11.h>
 #include <d3d11_4.h>
 #include <dxgi.h>
+#include <dxgi1_5.h>
 #include <d2d1.h>
 #include <wincodec.h>
 #include <d2d1_1.h>
@@ -936,10 +937,22 @@ static void newer_interfaces(void)
     ID3D11Texture2D *t = NULL, *read = NULL;
     ID3D11RenderTargetView *rtv = NULL;
     ID3D11Device5 *dev = NULL;
+    IDXGIDevice4 *dxgi4 = NULL;
     HANDLE event;
 
     check_true("ID3D11Device5", SUCCEEDED(d3d->QueryInterface(IID_ID3D11Device5, (void **)&dev)) && dev);
     if (!dev) return;
+    check_true("IDXGIDevice4", SUCCEEDED(dev->QueryInterface(IID_IDXGIDevice4, (void **)&dxgi4)) && dxgi4);
+    if (dxgi4)
+    {
+        IDXGIResource *res = NULL;
+        DXGI_RECLAIM_RESOURCE_RESULTS result = (DXGI_RECLAIM_RESOURCE_RESULTS)9;
+        tex->QueryInterface(IID_IDXGIResource, (void **)&res);
+        check_true("offer and reclaim", res && SUCCEEDED(dxgi4->OfferResources1(1, &res, DXGI_OFFER_RESOURCE_PRIORITY_NORMAL, 0))
+                && SUCCEEDED(dxgi4->ReclaimResources1(1, &res, &result)) && result == DXGI_RECLAIM_RESOURCE_RESULT_OK);
+        if (res) res->Release();
+        dxgi4->Release();
+    }
     dev->GetImmediateContext3(&imm3);
     check_true("GetImmediateContext3", imm3 && (void *)imm3 == (void *)imm);
     check_true("ID3D11DeviceContext4", SUCCEEDED(imm->QueryInterface(IID_ID3D11DeviceContext4, (void **)&ctx)) && ctx);

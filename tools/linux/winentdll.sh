@@ -125,6 +125,8 @@
 #    without them;
 #  - dxgi-sequential-keep-contents.patch: after a present the back buffer of a
 #    sequential swap chain holds the frame presented, which Office draws on;
+#  - dxgi-version5.patch: the DXGI device up to IDXGIDevice4; memory offered
+#    is never taken, so what is reclaimed is as it was;
 #  - dxgi-warp-adapter.patch: EnumWarpAdapter gives the first adapter; Paint.NET
 #    stopped without one;
 #  - windows.web-json.patch: Windows's JSON classes (Windows.Data.Json), with
