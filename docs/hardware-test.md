@@ -190,6 +190,13 @@ sua interruzione: segnala ritardi e consumo di batteria.
          suono esce da lì, alla velocità giusta, per almeno dieci minuti;
          sia HDMI sia DisplayPort
 
+   Un hub o un dock DisplayPort (MST), o due monitor in fila: le prove
+   sull'hub del punto 4, e in più:
+   - [ ] un monitor HDMI acceso insieme ai due dell'hub (serve una scheda che
+         ne regge tre)
+   - [ ] prima di cambiare misura, l'immagine del firmware sull'hub resta o
+         torna da sola entro pochi secondi dall'avvio
+
    Ryzen 6000 e 7000 con grafica integrata e RX 7000 usano anche il
    processore di sicurezza e un microcontrollore, già all'avvio:
    - [ ] il registro dice `PSP loaded the display microcontroller's firmware`;

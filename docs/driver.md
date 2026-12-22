@@ -418,6 +418,10 @@ quattro in tutto, quante sono le pipe. I messaggi sono in `src/mst.rs`,
 provati contro un hub finto (`src/mst_fake.rs`) che ne controlla ogni byte:
 mai contro uno vero, e QEMU non ne ha.
 
+`amdgpu` (dalla 0.11.0, `src/hub.rs`) fa lo stesso su tutte le schede di cui
+accende i monitor, con gli stessi messaggi: fino a quattro monitor per presa,
+ognuno col suo suono. Anche questo è provato solo contro l'hub finto.
+
 Non fa: i monitor dietro Thunderbolt o USB4, la VGA di Broadwell, i pannelli interni che il firmware ha lasciato spenti, la sospensione con monitor accesi da lui.
 
 Il modello in `tools/qemu/inteldisp.c` (lo stesso QEMU di

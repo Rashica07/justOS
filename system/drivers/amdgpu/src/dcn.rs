@@ -892,7 +892,7 @@ impl<C: Card> Dcn<C> {
     }
 
     /// Everything off, whoever lit it: the engine is ours from here on.
-    fn take_over(&mut self) {
+    pub(crate) fn take_over(&mut self) {
         let phys = self.v.regs[regs::DIG0_DIG_BE_CNTL::REG].len();
         let on: Vec<usize> = (0..phys).filter(|&n| has!(self, DIG0_DIG_BE_EN_CNTL[n]) && get!(self, DIG0_DIG_BE_EN_CNTL[n], DIG_ENABLE) == 1).collect();
         for &n in &on {
@@ -909,7 +909,11 @@ impl<C: Card> Dcn<C> {
             }
         }
         for &n in &on {
-            self.port_off(n);
+            match self.outs.iter().position(|o| o.phy == n && o.behind.is_none()) {
+                Some(o) => self.port_off(o),
+                None => set!(self, DIG0_DIG_BE_EN_CNTL[n], DIG_ENABLE: 0),
+            }
+            set!(self, DIG0_DIG_BE_CNTL[n], DIG_FE_SOURCE_SELECT: 0);
         }
         if self.older() {
             self.dce_gate(0, 7);
@@ -997,6 +1001,7 @@ impl<C: Card> Dcn<C> {
         let sink = self.outs[output].sink.clone().ok_or("no monitor")?;
         let phy = self.outs[output].phy;
         let dp = matches!(sink, Sink::Dp(_));
+        self.outs[output].front = self.free_front(output).ok_or("no front end is free")?;
         self.power_pipe(p);
         self.timing_clock(p, true);
         self.pixel_clock(output, p, &t, dp)?;
@@ -1036,14 +1041,17 @@ impl<C: Card> Dcn<C> {
         let Some(k) = self.lit.iter().position(|l| l.output == output) else { return };
         let l = self.lit.remove(k);
         self.sound_off(output);
-        let phy = self.outs[output].phy;
+        let (phy, front) = (self.outs[output].phy, self.outs[output].front);
         if matches!(self.outs[output].sink, Some(Sink::Dp(_))) || get!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE) == 0 {
-            self.dp_blank(phy);
+            self.dp_blank(front);
         }
+        let last = self.hub_leave(output);
         self.black(l.pipe, true);
         self.stop_pipe(l.pipe);
         self.stop_timing(l.pipe);
-        self.port_off(phy);
+        if last {
+            self.port_off(output);
+        }
         set!(self, OTG0_PIXEL_RATE_CNTL[l.pipe], DP_DTO0_ENABLE: 0);
         set!(self, OPP_PIPE0_OPP_PIPE_CONTROL[l.pipe], OPP_PIPE_CLOCK_EN: 0);
     }

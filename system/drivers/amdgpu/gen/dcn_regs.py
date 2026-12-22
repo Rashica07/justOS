@@ -23,7 +23,7 @@ ALIAS = {"OTG0_PIXEL_RATE_CNTL": "CRTC0_PIXEL_RATE_CNTL",
 FIELD_ALIAS = {"DCFE_CLOCK_ENABLE": "CRTC_DCFE_CLOCK_ENABLE", "DC_HPD_EN": "DC_HPD1_EN", "DC_HPD_SENSE": "DC_HPD1_SENSE"}
 # Left out of the headers; from Linux's dcn31_resource.h (segment, offset).
 EXTRA = {"3_1_2": {"PHYPLLF_PIXCLK_RESYNC_CNTL": (1, 0x7e), "PHYPLLG_PIXCLK_RESYNC_CNTL": (1, 0x5f)}}
-SOURCES = ["dcn.rs", "dcn_out.rs", "dmub.rs", "dce.rs", "audio.rs"]
+SOURCES = ["dcn.rs", "dcn_out.rs", "hub.rs", "dmub.rs", "dce.rs", "audio.rs"]
 
 
 def used():
@@ -117,7 +117,7 @@ def main():
             slots.append((r, f))
         out.append(f"pub mod {r} {{\n" + "\n".join(body) + "\n}")
     print("//! The registers of AMD's display engine (DCN, and DCE before it) that `dcn.rs`,\n"
-          "//! `dcn_out.rs`, `dmub.rs`, `dce.rs` and `audio.rs` use, in each version. Written by gen/dcn_regs.py from Linux's register\n"
+          "//! `dcn_out.rs`, `hub.rs`, `dmub.rs`, `dce.rs` and `audio.rs` use, in each version. Written by gen/dcn_regs.py from Linux's register\n"
           "//! headers (MIT licensed): do not edit.\n\n"
           "#![allow(non_snake_case, non_upper_case_globals)]\n\n"
           "/// One version of the display engine.\npub struct Version {\n"

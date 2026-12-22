@@ -18,6 +18,12 @@ pub mod dcn_out;
 pub mod dcn_regs;
 mod dce;
 mod dce_pll;
+mod hub;
+#[path = "../../intelgpu/src/mst.rs"]
+pub mod mst;
+#[cfg(test)]
+#[path = "../../intelgpu/src/mst_fake.rs"]
+mod mst_fake;
 pub mod dmub;
 #[cfg(test)]
 mod dcn_test;

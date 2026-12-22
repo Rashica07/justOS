@@ -57,6 +57,11 @@ la parte che le schede con DCE hanno diversa.
   all'inizio della memoria video e nella memoria flash della scheda.
 - HDMI e DVI (anche HDMI 2.0 a 600 MHz con SCDC), DisplayPort con
   addestramento del collegamento, schermi eDP; EDID via I2C e AUX.
+- Più monitor su una presa DisplayPort (MST, `src/hub.rs`): un hub, un dock o
+  una fila di monitor, fino a quattro per presa e quante sono le pipe in
+  tutto, ognuno col suo suono. I messaggi per l'hub sono quelli di
+  `intelgpu` (`mst.rs`). Un hub con un monitor solo resta un collegamento
+  normale. Provato solo con un hub finto.
 - Finché la disposizione chiesta è quella del firmware non si tocca niente;
   poi il desktop sta in un framebuffer del driver (64 o 96 MiB).
 - Le schede fino alle Vega, Raven e Picasso non hanno la tabella di discovery: si
@@ -100,7 +105,7 @@ copia su una chiavetta).
   e successivi (Ryzen AI 300, RX 9000): lì resta lo schermo del firmware.
 - Il suono sui monitor accesi dal firmware e, su alcune grafiche integrate,
   il risveglio della funzione audio quando dorme.
-- DisplayPort MST, DSC, HDR, frequenze sopra quelle che i clock del firmware
+- DisplayPort DSC, HDR, frequenze sopra quelle che i clock del firmware
   reggono; un secondo adattatore AMD tiene lo schermo del firmware.
 
 ## Le altre schede AMD

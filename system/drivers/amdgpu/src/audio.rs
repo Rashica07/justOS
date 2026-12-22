@@ -107,7 +107,7 @@ impl<C: Card> Dcn<C> {
 
     /// Everything about output `o`'s sound that comes before its link.
     pub(crate) fn sound_ready(&mut self, o: usize, t: &Timing) {
-        let f = self.outs[o].phy;
+        let f = self.outs[o].front;
         let dp = matches!(self.outs[o].sink, Some(Sink::Dp(_)));
         let Some(m) = self.outs[o].monitor().filter(|m| m.eld.len() >= 20 && (dp || m.hdmi)) else { return };
         let eld = m.eld.clone();
@@ -208,7 +208,7 @@ impl<C: Card> Dcn<C> {
     /// Output `o`'s picture is up: the samples may go.
     pub(crate) fn sound_on(&mut self, o: usize) {
         let Some(&(_, e)) = self.sound.iter().find(|s| s.0 == o) else { return };
-        let f = self.outs[o].phy;
+        let f = self.outs[o].front;
         self.codec_clock();
         self.plug(e, true);
         if matches!(self.outs[o].sink, Some(Sink::Dp(_))) {
@@ -226,7 +226,7 @@ impl<C: Card> Dcn<C> {
     pub(crate) fn sound_off(&mut self, o: usize) {
         let Some(k) = self.sound.iter().position(|s| s.0 == o) else { return };
         let (_, e) = self.sound.remove(k);
-        let f = self.outs[o].phy;
+        let f = self.outs[o].front;
         set!(self, DIG0_AFMT_AUDIO_PACKET_CONTROL[f], AFMT_AUDIO_SAMPLE_SEND: 0);
         // Nothing else of ours goes in DisplayPort's secondary packets.
         wr!(self, DP0_DP_SEC_CNTL[f], 0);

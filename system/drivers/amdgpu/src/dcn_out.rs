@@ -11,6 +11,7 @@
 use crate::atom::Card;
 use crate::dcn::{addr, get, has, nth, put, set, wait, wr, Dcn};
 use crate::dmub;
+use crate::hub::{Behind, Trunk, MODE_MST};
 use crate::monitor::{self, Monitor, Timing};
 use alloc::format;
 use alloc::string::String;
@@ -56,10 +57,12 @@ pub struct Output {
     /// The connector's and the encoder's numbers for the video BIOS.
     object: u8,
     pub(crate) encoder: u8,
-    /// Transmitter, and with it the front end and the PHY's PLL.
+    /// Transmitter, and with it the link encoder and the PHY's PLL.
     pub phy: usize,
+    /// The front end, chosen when the output is lit.
+    pub(crate) front: usize,
     /// The DDC and AUX line, and the hot plug pin.
-    line: Option<usize>,
+    pub(crate) line: Option<usize>,
     hpd: Option<usize>,
     /// The fastest DisplayPort rate (kHz of a symbol), and whether the
     /// connector takes HDMI at 6 Gbit/s.
@@ -68,6 +71,13 @@ pub struct Output {
     /// Transmitter initialised by this driver.
     ready: bool,
     pub sink: Option<Sink>,
+    /// The hub plugged into it, or the one it is behind of.
+    pub(crate) trunk: Option<Trunk>,
+    pub(crate) behind: Option<Behind>,
+    /// The device passes the picture on; the monitors it had, and has.
+    pub(crate) branch: bool,
+    pub(crate) sinks: Option<u8>,
+    pub(crate) sinks_seen: Option<u8>,
 }
 
 /// A connector as the video BIOS lists it: its kind and its encoder's, the
@@ -94,11 +104,11 @@ pub struct DpSink {
     /// The rates it takes, slowest first; for a panel with a table of its
     /// own, each with its place in it.
     pub rates: Vec<(u32, Option<u8>)>,
-    rev: u8,
-    interval: u8,
-    enhanced: bool,
-    tps3: bool,
-    tps4: bool,
+    pub(crate) rev: u8,
+    pub(crate) interval: u8,
+    pub(crate) enhanced: bool,
+    pub(crate) tps3: bool,
+    pub(crate) tps4: bool,
 }
 
 impl Output {
@@ -152,7 +162,7 @@ pub fn avi_frame(t: &Timing) -> [u32; 5] {
 }
 
 /// DPCD 0x202: every lane has the clock; with `symbols`, the symbols too.
-fn link_ok(st: &[u8; 6], lanes: u32, symbols: bool) -> bool {
+pub(crate) fn link_ok(st: &[u8; 6], lanes: u32, symbols: bool) -> bool {
     let want = if symbols { 7 } else { 1 };
     (0..lanes as usize).all(|l| st[l / 2] >> (l % 2 * 4) & want == want) && (!symbols || st[2] & 1 != 0)
 }
@@ -235,8 +245,14 @@ impl<C: Card> Dcn<C> {
                     270_000
                 },
                 hdmi_6g: caps & 4 != 0 && !self.shared_plls(),
+                front: phy,
                 ready: false,
                 sink: None,
+                trunk: None,
+                behind: None,
+                branch: false,
+                sinks: None,
+                sinks_seen: None,
             });
         }
         if self.outs.is_empty() {
@@ -352,7 +368,7 @@ impl<C: Card> Dcn<C> {
         }
     }
 
-    fn detect(&mut self, o: usize) -> Option<Sink> {
+    pub(crate) fn detect(&mut self, o: usize) -> Option<Sink> {
         let line = self.outs[o].line?;
         let kind = self.outs[o].kind;
         if matches!(kind, Kind::Dp | Kind::Edp) {
@@ -364,7 +380,8 @@ impl<C: Card> Dcn<C> {
                 self.us(250_000);
                 sink = self.detect_dp(o, line);
             }
-            if sink.is_some() || kind == Kind::Edp {
+            // Behind a hub each monitor has an output of its own.
+            if sink.is_some() || kind == Kind::Edp || self.outs[o].trunk.is_some() {
                 return sink.map(Sink::Dp);
             }
         }
@@ -396,7 +413,7 @@ impl<C: Card> Dcn<C> {
         nth!(self, DC_GPIO_AUX_CTRL_5[0], DDC_PAD1_I2CMODE << line, !aux);
     }
 
-    fn edid(&mut self, mut block: impl FnMut(&mut Self, usize, &mut [u8]) -> bool) -> Option<Monitor> {
+    pub(crate) fn edid(&mut self, mut block: impl FnMut(&mut Self, usize, &mut [u8]) -> bool) -> Option<Monitor> {
         let mut e = vec![0u8; 128];
         for _ in 0..3 {
             if block(self, 0, &mut e) && monitor::block_ok(&e) {
@@ -417,6 +434,7 @@ impl<C: Card> Dcn<C> {
     fn detect_dp(&mut self, o: usize, line: usize) -> Option<DpSink> {
         // A sleeping monitor needs a moment to answer.
         let mut caps = [0u8; 16];
+        self.outs[o].branch = false;
         if !self.dpcd_read(line, 0, &mut caps) {
             return None;
         }
@@ -449,12 +467,12 @@ impl<C: Card> Dcn<C> {
         self.us(1000);
         // A DisplayPort dongle with nothing plugged into it.
         let mut count = [0u8];
+        self.outs[o].branch = caps[5] & 1 != 0;
         if caps[5] & 1 != 0 && self.outs[o].kind == Kind::Dp && self.dpcd_read(line, 0x200, &mut count) && count[0] & 0x3f == 0 {
             return None;
         }
-        let monitor = self.edid(|d, block, out| d.edid_aux(line, block, out).is_some()).unwrap_or_else(Monitor::unknown);
-        Some(DpSink {
-            monitor,
+        let mut sink = DpSink {
+            monitor: Monitor::unknown(),
             lanes,
             rates,
             rev: caps[0],
@@ -462,7 +480,14 @@ impl<C: Card> Dcn<C> {
             enhanced: caps[2] & 0x80 != 0,
             tps3: caps[2] & 0x40 != 0,
             tps4: caps[3] & 0x80 != 0,
-        })
+        };
+        if self.hub_start(o, caps[0], &sink) {
+            return None;
+        }
+        if let Some(m) = self.edid(|d, block, out| d.edid_aux(line, block, out).is_some()) {
+            sink.monitor = m;
+        }
+        Some(sink)
     }
 
     /// The timings the monitor on `o` can show that hold `w` x `h`, the best
@@ -495,6 +520,7 @@ impl<C: Card> Dcn<C> {
                 && t.v[3] < 1 << 14
                 && t.clock_khz <= max.min(self.max_pixel_khz())
                 && match sink {
+                    _ if out.behind.is_some_and(|b| !self.hub_can(&b, t.clock_khz)) => false,
                     Sink::Dp(d) => !links(t.clock_khz, d.lanes, &d.rates).is_empty(),
                     _ => true,
                 }
@@ -540,21 +566,26 @@ impl<C: Card> Dcn<C> {
     pub fn poll(&mut self) -> bool {
         let mut changed = false;
         for o in 0..self.outs.len() {
-            if self.outs[o].kind == Kind::Edp || self.outs[o].hpd.is_none() {
+            if self.outs[o].kind == Kind::Edp || self.outs[o].hpd.is_none() || self.outs[o].behind.is_some() {
                 continue;
             }
             let there = self.plugged(o);
-            if there != self.outs[o].sink.is_some() {
+            if there != (self.outs[o].sink.is_some() || self.outs[o].trunk.is_some()) {
                 let sink = if there { self.detect(o) } else { None };
-                if sink.is_some() == self.outs[o].sink.is_some() {
+                if there && sink.is_none() && self.outs[o].trunk.is_none() {
                     continue;
+                }
+                if !there {
+                    self.hub_stop(o);
                 }
                 self.dark(o);
                 let name = self.outs[o].name();
                 self.note(format!("{name}: monitor {}", if there { "plugged in" } else { "gone" }));
                 self.outs[o].sink = sink;
                 changed = true;
-            } else if let (Some(Sink::Dp(_)), Some(line), true) = (&self.outs[o].sink, self.outs[o].line, self.lit.iter().any(|l| l.output == o)) {
+                continue;
+            }
+            if let (Some(Sink::Dp(_)), Some(line), true) = (&self.outs[o].sink, self.outs[o].line, self.lit.iter().any(|l| l.output == o)) {
                 // A link that was lost is trained again by the next layout.
                 let (mut st, mut lanes) = ([0u8; 6], [0u8]);
                 if self.dpcd_read(line, 0x202, &mut st) && self.dpcd_read(line, 0x101, &mut lanes) && !link_ok(&st, lanes[0] as u32 & 7, true) {
@@ -563,6 +594,7 @@ impl<C: Card> Dcn<C> {
                     changed = true;
                 }
             }
+            changed |= self.hub_news(o);
         }
         changed
     }
@@ -750,9 +782,9 @@ impl<C: Card> Dcn<C> {
         if self.shared_plls() {
             // The older form. A lane's levels have a place of their own.
             let levels = action == LEVELS;
-            let dp = levels || mode as u32 == MODE_DP;
+            let dp = levels || matches!(mode as u32, MODE_DP | MODE_MST);
             let clock = self.phy_clock(o, dp) as u32;
-            let phy = out.phy as u32;
+            let (phy, front) = (out.phy as u32, out.front as u32);
             if matches!(self.atom.command(TRANSMITTER), Some((_, 4))) {
                 // The oldest: two links a PHY, each fed by its own source.
                 p[0] = match action {
@@ -760,14 +792,14 @@ impl<C: Card> Dcn<C> {
                     INIT => out.object as u32,
                     _ => symbol_khz / 10,
                 };
-                let config = 1 << 1 | (phy & 1) << 2 | (phy & 1) << 3 | clock << 4 | (phy >> 1) << 6;
+                let config = 1 << 1 | (phy & 1) << 2 | (front & 1) << 3 | clock << 4 | (phy >> 1) << 6;
                 p[0] |= config << 16 | (action as u32) << 24;
                 p[1] = lanes;
                 return self.atom.run(&mut self.c, TRANSMITTER, &mut p).map_err(|e| format!("the video BIOS's transmitter table: {e:?}"));
             }
             let config = clock << 2 | hpd << 4;
             // Up to DCE 8 the table connects the source, later the driver.
-            let source = if matches!(self.v.name, "DCE 6.0" | "DCE 8.0") { 1 << phy } else { 0 };
+            let source = if matches!(self.v.name, "DCE 6.0" | "DCE 8.0") { 1 << front } else { 0 };
             p[0] = symbol_khz / 10 | (out.phy as u32) << 16 | (action as u32) << 24;
             p[1] = lanes | (out.object as u32) << 8 | if levels { MODE_DP } else { mode as u32 } << 16 | config << 24;
             p[2] = source | if levels { (mode as u32) << 8 } else { 0 };
@@ -788,7 +820,9 @@ impl<C: Card> Dcn<C> {
 
     pub(crate) fn pixel_clock(&mut self, o: usize, p: usize, t: &Timing, dp: bool) -> Result<(), String> {
         if self.shared_plls() {
+            let hub = self.hub_links(o).and_then(|l| l.first().map(|l| l.0));
             let link = match &self.outs[o].sink {
+                Some(Sink::Dp(_)) if hub.is_some() => hub,
                 Some(Sink::Dp(d)) if dp => Some(links(t.clock_khz, d.lanes, &d.rates).first().map_or(162_000, |l| l.0)),
                 _ => None,
             };
@@ -848,7 +882,7 @@ impl<C: Card> Dcn<C> {
     // The front end
 
     pub(crate) fn front_end(&mut self, o: usize, p: usize, t: &Timing) {
-        let f = self.outs[o].phy;
+        let f = self.outs[o].front;
         set!(self, DIG0_DIG_FE_CNTL[f], DIG_SOURCE_SELECT: p, DIG_STEREOSYNC_SELECT: p, TMDS_PIXEL_ENCODING: 0, TMDS_COLOR_FORMAT: 0);
         if matches!(self.outs[o].sink, Some(Sink::Dp(_))) {
             self.dp_attributes(f, t);
@@ -999,21 +1033,26 @@ impl<C: Card> Dcn<C> {
     // ------------------------------------------------------------------------
     // The link
 
-    /// The transmitter of PHY `phy` off, and its link encoder free.
-    pub(crate) fn port_off(&mut self, phy: usize) {
-        if let Some(o) = self.outs.iter().position(|o| o.phy == phy) {
-            if self.outs[o].kind == Kind::Edp {
-                let _ = self.transmitter(o, BACKLIGHT_OFF, 0, 0, 0);
-            }
-            let mode = get!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE);
-            if let (true, Some(line)) = (mode == MODE_DP, self.outs[o].line) {
-                if self.plugged(o) {
-                    self.dpcd_write(line, 0x600, &[2]);
+    /// The transmitter of output `o` off, and its link encoder free.
+    pub(crate) fn port_off(&mut self, o: usize) {
+        let phy = self.outs[o].phy;
+        if self.outs[o].kind == Kind::Edp {
+            let _ = self.transmitter(o, BACKLIGHT_OFF, 0, 0, 0);
+        }
+        let mode = get!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE);
+        // A hub of ours stays awake, to tell what comes and goes.
+        let ours = self.outs[o].trunk.is_some() || self.outs[o].behind.is_some();
+        if let (true, false, Some(line)) = (matches!(mode, MODE_DP | MODE_MST), ours, self.outs[o].line) {
+            if self.plugged(o) {
+                if mode == MODE_MST {
+                    // The firmware's streams.
+                    self.dpcd_write(line, 0x111, &[0]);
                 }
+                self.dpcd_write(line, 0x600, &[2]);
             }
-            if let Err(e) = self.transmitter(o, DISABLE, mode as u8, 0, 0) {
-                self.note(e);
-            }
+        }
+        if let Err(e) = self.transmitter(o, DISABLE, mode as u8, 0, 0) {
+            self.note(e);
         }
         set!(self, DIG0_DIG_BE_EN_CNTL[phy], DIG_ENABLE: 0);
         set!(self, DIG0_DIG_BE_CNTL[phy], DIG_FE_SOURCE_SELECT: 0);
@@ -1022,14 +1061,16 @@ impl<C: Card> Dcn<C> {
     /// The link of output `o` up, and the picture on it.
     pub(crate) fn link_up(&mut self, o: usize, t: &Timing) -> Result<(), String> {
         let phy = self.outs[o].phy;
-        if !self.outs[o].ready {
+        // Monitors behind a hub share the transmitter.
+        let main = self.outs[o].behind.map_or(o, |b| b.root);
+        if !self.outs[main].ready {
             self.transmitter(o, INIT, 0, 4, 0)?;
             if let Some(line) = self.outs[o].line {
                 let pin = self.outs[o].hpd.unwrap_or(0);
                 set!(self, DP_AUX0_AUX_CONTROL[line], AUX_HPD_SEL: pin, AUX_LS_READ_EN: 0);
                 set!(self, DP_AUX0_AUX_DPHY_RX_CONTROL0[line], AUX_RX_RECEIVE_WINDOW: 0);
             }
-            self.outs[o].ready = true;
+            self.outs[main].ready = true;
         }
         if let Some(pin) = self.outs[o].hpd {
             set!(self, DIG0_DIG_BE_CNTL[phy], DIG_HPD_SELECT: pin);
@@ -1050,9 +1091,14 @@ impl<C: Card> Dcn<C> {
                 let _ = self.i2c(line, 0x54, &[0x20, v], &mut []);
             }
         }
-        set!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE: mode, DIG_FE_SOURCE_SELECT: 1 << phy);
-        set!(self, DIG0_DIG_CLOCK_PATTERN[phy], DIG_CLOCK_PATTERN: 0x1f);
-        self.dig_start(phy);
+        let front = self.outs[o].front;
+        set!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE: mode, DIG_FE_SOURCE_SELECT: 1 << front);
+        // Linux writes it by the link encoder's number or by the front end's,
+        // which there are the same.
+        for n in [phy, front] {
+            set!(self, DIG0_DIG_CLOCK_PATTERN[n], DIG_CLOCK_PATTERN: 0x1f);
+        }
+        self.dig_start(front);
         self.transmitter(o, ENABLE, mode as u8, 4, t.clock_khz)?;
         set!(self, DIG0_DIG_BE_EN_CNTL[phy], DIG_ENABLE: 1);
         Ok(())
@@ -1062,24 +1108,25 @@ impl<C: Card> Dcn<C> {
         let line = self.outs[o].line.ok_or("no AUX channel")?;
         self.dpcd_write(line, 0x600, &[1]);
         self.us(1000);
-        let mut why = String::from("no link is fast enough");
-        let mut most = d.lanes;
-        if self.dmub.is_some() && self.outs[o].object as u16 == USB_C {
-            // The other two pairs of the cable may be USB's.
-            let [_, usb, _, four] = self.dmub_send(dmub::QUERY_DP_ALT, 4, &[phy as u32])?.to_le_bytes();
-            if usb != 0 && four == 0 {
-                most = most.min(2);
-            }
+        self.hub_wake(o);
+        if let Some((rate, lanes)) = self.hub_runs(o) {
+            return self.dp_show(o, t, rate, lanes);
         }
-        for (rate, index, lanes) in links(t.clock_khz, most, &d.rates) {
-            set!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE: MODE_DP, DIG_FE_SOURCE_SELECT: 1 << phy);
+        let (front, mode) = (self.outs[o].front, if self.outs[o].behind.is_some() { MODE_MST } else { MODE_DP });
+        let mut why = String::from("no link is fast enough");
+        let list = match self.hub_links(o) {
+            Some(l) => l,
+            None => links(t.clock_khz, self.cable_lanes(o, d.lanes), &d.rates),
+        };
+        for (rate, index, lanes) in list {
+            set!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE: mode, DIG_FE_SOURCE_SELECT: 1 << front);
             set!(self, DP0_DP_CONFIG[phy], DP_UDI_LANES: lanes - 1);
             if self.shared_plls() {
                 if let Some(p) = self.lit.iter().find(|l| l.output == o).map(|l| l.pipe) {
                     self.link_clock(o, p, t, rate)?;
                 }
             }
-            self.transmitter(o, ENABLE, MODE_DP as u8, lanes, rate)?;
+            self.transmitter(o, ENABLE, mode as u8, lanes, rate)?;
             set!(self, DIG0_DIG_BE_EN_CNTL[phy], DIG_ENABLE: 1);
             match self.train(o, phy, line, d, (rate, index, lanes)) {
                 Ok(()) => {
@@ -1087,10 +1134,7 @@ impl<C: Card> Dcn<C> {
                     set!(self, DP0_DP_LINK_FRAMING_CNTL[phy], DP_IDLE_BS_INTERVAL: 0x2000, DP_VBID_DISABLE: 0, DP_VID_ENHANCED_FRAME_MODE: 1);
                     set!(self, DP0_DP_DPHY_SCRAM_CNTL[phy], DPHY_SCRAMBLER_BS_COUNT: 0x1ff);
                     set!(self, DP0_DP_LINK_CNTL[phy], DP_LINK_TRAINING_COMPLETE: 1);
-                    if let Some(p) = self.lit.iter().find(|l| l.output == o).map(|l| l.pipe).filter(|_| self.old()) {
-                        self.dce_early(p, t, lanes);
-                    }
-                    self.dp_unblank(phy, t.clock_khz, rate);
+                    self.dp_show(o, t, rate, lanes)?;
                     if self.outs[o].kind == Kind::Edp {
                         let _ = self.transmitter(o, BACKLIGHT_ON, 0, 0, 0);
                     }
@@ -1100,12 +1144,38 @@ impl<C: Card> Dcn<C> {
                 Err(e) => {
                     why = format!("{lanes} lanes at {} Mbit/s: {e}", rate / 100);
                     self.note(why.clone());
-                    self.transmitter(o, DISABLE, MODE_DP as u8, 0, 0)?;
+                    self.transmitter(o, DISABLE, mode as u8, 0, 0)?;
                     set!(self, DIG0_DIG_BE_EN_CNTL[phy], DIG_ENABLE: 0);
                 }
             }
         }
         Err(why)
+    }
+
+    /// The picture of output `o` on a link that is up.
+    fn dp_show(&mut self, o: usize, t: &Timing, rate: u32, lanes: u32) -> Result<(), String> {
+        if let Some(p) = self.lit.iter().find(|l| l.output == o).map(|l| l.pipe).filter(|_| self.old()) {
+            self.dce_early(p, t, lanes);
+        }
+        self.hub_join(o, t.clock_khz, rate, lanes)?;
+        self.dp_unblank(self.outs[o].front, t.clock_khz, rate);
+        Ok(())
+    }
+
+    /// The lanes of the cable in output `o`, if the monitor has `most`.
+    pub(crate) fn cable_lanes(&mut self, o: usize, most: u32) -> u32 {
+        if self.dmub.is_none() || self.outs[o].object as u16 != USB_C {
+            return most;
+        }
+        // The other two pairs may be USB's.
+        match self.dmub_send(dmub::QUERY_DP_ALT, 4, &[self.outs[o].phy as u32]).map(u32::to_le_bytes) {
+            Ok([_, usb, _, four]) if usb == 0 || four != 0 => most,
+            Ok(_) => most.min(2),
+            Err(e) => {
+                self.note(e);
+                most
+            }
+        }
     }
 
     fn drive(&mut self, o: usize, levels: &[u8; 4], lanes: u32, rate: u32) -> Result<(), String> {

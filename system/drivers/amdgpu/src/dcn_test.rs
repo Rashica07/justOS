@@ -9,6 +9,7 @@ use crate::dcn_out::{avi_frame, links, Kind};
 use crate::dcn_regs::{self as regs, Version};
 use crate::dmub::{self, Dmub, Firmware, Ram};
 use crate::monitor::Timing;
+use crate::mst_fake::{Hub, Thing};
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
@@ -57,6 +58,8 @@ struct State {
     dmub: Vec<u32>,
     /// The endpoints' registers, by endpoint and index.
     endpoints: HashMap<(usize, u32), u32>,
+    /// What is in the DisplayPort connector, if not a monitor.
+    hub: Option<Rc<Hub>>,
 }
 
 #[derive(Clone)]
@@ -179,11 +182,43 @@ impl State {
     fn transmitter(&mut self, p: u32, clock: u32) {
         let (phy, action) = (p & 0xff, p >> 8 & 0xff);
         match action {
-            0 => drop(self.on.remove(&phy)),
+            0 => {
+                assert!(phy != 0 || !self.hpd[0] || !self.hub.as_ref().is_some_and(|h| h.streams()) || self.rows().is_empty(), "transmitter off with a hub's pictures on");
+                self.on.remove(&phy);
+            }
             1 => drop(self.on.insert(phy)),
             _ => {}
         }
         self.calls.push((phy, action, p >> 16 & 0xff, p >> 24, clock));
+    }
+
+    /// The first link's table of slots: front end, how many.
+    fn rows(&self) -> Vec<(u32, u32)> {
+        use regs::{DP0_DP_MSE_SAT0 as A, DP0_DP_MSE_SAT1 as B};
+        let all = [
+            (A::REG, A::DP_MSE_SAT_SRC0, A::DP_MSE_SAT_SLOT_COUNT0),
+            (A::REG, A::DP_MSE_SAT_SRC1, A::DP_MSE_SAT_SLOT_COUNT1),
+            (B::REG, B::DP_MSE_SAT_SRC2, B::DP_MSE_SAT_SLOT_COUNT2),
+            (B::REG, B::DP_MSE_SAT_SRC3, B::DP_MSE_SAT_SLOT_COUNT3),
+        ];
+        let mut rows: Vec<_> = all.iter().map(|x| (self.f(x.0, 0, x.1), self.f(x.0, 0, x.2))).collect();
+        while rows.last() == Some(&(0, 0)) {
+            rows.pop();
+        }
+        assert!(rows.iter().all(|r| r.1 != 0), "a hole in the table: {rows:?}");
+        rows
+    }
+
+    /// The front ends that feed a link encoder.
+    fn fronts(&self, back: usize) -> u32 {
+        self.f(regs::DIG0_DIG_BE_CNTL::REG, back, regs::DIG0_DIG_BE_CNTL::DIG_FE_SOURCE_SELECT)
+    }
+
+    /// The link encoder a front end feeds.
+    fn back(&self, front: usize) -> usize {
+        let all: Vec<usize> = (0..6).filter(|&n| self.fronts(n) >> front & 1 == 1).collect();
+        assert_eq!(all.len(), 1, "front end {front} feeds {all:?}");
+        all[0]
     }
 
     /// The DPCD as the monitor has it.
@@ -216,6 +251,35 @@ impl State {
         let a = (m[0] as usize & 0xf) << 16 | (m[1] as usize) << 8 | m[2] as usize;
         let size = m.get(3).map_or(0, |n| *n as usize + 1);
         let mut reply = vec![0u8];
+        if let Some(h) = self.hub.clone() {
+            let st: Vec<u8> = (0x202..0x205).map(|a| self.dpcd_read(a)).collect();
+            match cmd {
+                9 if (0x202..0x208).contains(&a) => reply.extend((a..a + size).map(|x| self.dpcd_read(x))),
+                9 => {
+                    h.wr(0x202, &st);
+                    let mut b = vec![0; size];
+                    // Silence is a refusal here.
+                    if h.rd(a as u32, &mut b) { reply.extend(b) } else { reply[0] = 0x10 }
+                }
+                8 => {
+                    if a + size <= 0x1000 {
+                        self.dpcd[a..a + size].copy_from_slice(&m[4..]);
+                    }
+                    if !h.wr(a as u32, &m[4..]) {
+                        reply[0] = 0x10;
+                    }
+                }
+                4 => self.edid_at = m[4] as usize,
+                5 => {
+                    assert!(!h.streams(), "a hub with several pictures asked for one description");
+                    reply.extend_from_slice(&h.first()[self.edid_at..self.edid_at + size]);
+                    self.edid_at += size;
+                }
+                _ => {}
+            }
+            self.aux = reply;
+            return;
+        }
         match cmd {
             9 => reply.extend((a..a + size).map(|x| self.dpcd_read(x))),
             8 => {
@@ -373,8 +437,8 @@ impl Card for Fake {
                 let (p, q) = (s.mem[&TRANSMITTER], s.mem[&(TRANSMITTER + 1)]);
                 let (config, action) = (p >> 16 & 0xff, p >> 24);
                 let phy = config >> 6 << 1 | config >> 2 & 1;
-                assert_eq!(config >> 3 & 1, phy & 1);
                 if action == 1 {
+                    assert_eq!(config >> 3 & 1, s.fronts(phy as usize).trailing_zeros() & 1, "the wrong source");
                     s.configs.insert(phy, config);
                 }
                 let mode = if action == 11 { p >> 8 & 0xff } else { 0 };
@@ -383,6 +447,8 @@ impl Card for Fake {
                 let (p, q) = (s.mem[&TRANSMITTER], s.mem[&(TRANSMITTER + 1)]);
                 let (phy, action) = (p >> 16 & 0xff, p >> 24);
                 if action == 1 {
+                    let source = if s.v.name == "DCE 8.0" { s.fronts(phy as usize) } else { 0 };
+                    assert_eq!(v & 0xff, source, "the wrong source");
                     s.configs.insert(phy, q >> 24 | (v & 0xff) << 8);
                 }
                 let mode = if v >> 8 != 0 { v >> 8 } else { q >> 16 & 0xff };
@@ -483,7 +549,21 @@ impl Card for Fake {
                 use regs::DP0_DP_VID_STREAM_CNTL as R;
                 if s.f(r, n, R::DP_VID_STREAM_ENABLE) == 1 {
                     let l = regs::DP0_DP_LINK_CNTL::REG;
-                    assert_eq!(s.f(l, n, regs::DP0_DP_LINK_CNTL::DP_LINK_TRAINING_COMPLETE), 1, "picture before the link");
+                    let phy = s.back(n);
+                    if s.f(regs::DIG0_DIG_BE_CNTL::REG, phy, regs::DIG0_DIG_BE_CNTL::DIG_MODE) == 5 {
+                        assert!(s.rows().iter().any(|r| r.0 == n as u32), "a picture without slots");
+                    }
+                    assert_eq!(s.f(l, phy, regs::DP0_DP_LINK_CNTL::DP_LINK_TRAINING_COMPLETE), 1, "picture before the link");
+                }
+            }
+            regs::DP0_DP_MSE_SAT_UPDATE::REG => {
+                use regs::DP0_DP_MSE_SAT_UPDATE as R;
+                assert_eq!((n, s.f(r, n, R::DP_MSE_SAT_UPDATE)), (0, 1));
+                s.set(r, n, R::DP_MSE_SAT_UPDATE, 0);
+                let rows = s.rows();
+                assert!(rows.iter().all(|r| s.back(r.0 as usize) == 0));
+                if let (Some(h), true) = (&s.hub, s.hpd[0]) {
+                    h.change_over(&rows.iter().map(|r| r.1).collect::<Vec<_>>());
                 }
             }
             _ => {}
@@ -628,6 +708,11 @@ fn card(v: &'static Version, trains: u32) -> (Fake, Result<Dcn<Fake>, String>) {
 
 /// `muxed`, and `edit` for the video BIOS: only since DCN 3.1.
 fn card_with(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8])) -> (Fake, Result<Dcn<Fake>, String>) {
+    card_on(v, trains, muxed, edit, None)
+}
+
+/// With `hub` in the DisplayPort connector.
+fn card_on(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]), hub: Option<Rc<Hub>>) -> (Fake, Result<Dcn<Fake>, String>) {
     let mut names = HashMap::new();
     for (r, l) in v.regs.iter().enumerate() {
         for (n, &x) in l.iter().enumerate().filter(|x| *x.1 != 0) {
@@ -662,6 +747,7 @@ fn card_with(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]))
         dmub: Vec::new(),
         // The first endpoint goes nowhere.
         endpoints: HashMap::from([((0, 0x56), 1 << 30)]),
+        hub,
     };
     // The firmware lit the DisplayPort monitor with timing generator 0.
     use regs::*;
@@ -1102,4 +1188,313 @@ fn figures() {
     let f = avi_frame(&HD);
     let sum = f.iter().flat_map(|w| w.to_le_bytes()).fold(0u8, |a, x| a.wrapping_add(x));
     assert_eq!((f[0], sum), (0x000d_0282, 0));
+}
+
+const FHD: (u32, u32) = (1920, 1080);
+const QHD: (u32, u32) = (2560, 1440);
+
+fn monitor(size: (u32, u32)) -> Thing {
+    let mut e = edid(false);
+    if size == QHD {
+        // 241.5 MHz, 160 and 41 of blanking.
+        e[54..65].copy_from_slice(&[0x56, 0x5e, 0, 160, 0xa0, 0xa0, 41, 0x50, 48, 32, 0x35]);
+        e[127] = 0;
+        e[127] = e[..127].iter().fold(0u8, |a, x| a.wrapping_add(*x)).wrapping_neg();
+    }
+    Thing::Monitor(e)
+}
+
+fn with_hub(sizes: &[(u32, u32)]) -> Rc<Hub> {
+    let hub = Rc::new(Hub::new());
+    for (i, s) in sizes.iter().enumerate() {
+        hub.plug(&[i as u8 + 1], monitor(*s));
+    }
+    hub
+}
+
+/// The sizes of the monitors on the hub that get the picture meant for them,
+/// in the order of the link's slots.
+fn on_hub(fake: &Fake, d: &Dcn<Fake>) -> Vec<(u32, u32)> {
+    use regs::{DIG0_DIG_BE_CNTL as B, DIG0_DIG_FE_CNTL as F, DP0_DP_MSE_RATE_CNTL as R, DP0_DP_VID_STREAM_CNTL as V};
+    let s = fake.0.borrow();
+    let rows = s.rows();
+    let fronts = rows.iter().fold(0, |a, r| a | 1 << r.0);
+    if !rows.is_empty() {
+        assert_eq!((s.f(B::REG, 0, B::DIG_MODE), s.f(B::REG, 0, B::DIG_FE_SOURCE_SELECT)), (5, fronts));
+        assert!(s.on.contains(&0));
+    }
+    for f in (0..6).filter(|&f| d.lit.iter().all(|l| d.outs[l.output].front != f)) {
+        assert_eq!((s.f(R::REG, f, R::DP_MSE_RATE_X), s.f(R::REG, f, R::DP_MSE_RATE_Y)), (0, 0), "{f} still sends");
+    }
+    let slot = s.dpcd[0x100] as u64 * 27 / 54 * (s.dpcd[0x101] & 7) as u64;
+    let lit: Vec<_> = rows.iter().map(|r| *d.lit.iter().find(|l| d.outs[l.output].front == r.0 as usize && d.outs[l.output].phy == 0).unwrap()).collect();
+    for (r, l) in rows.iter().zip(&lit) {
+        let f = r.0 as usize;
+        assert_eq!((s.f(F::REG, f, F::DIG_SOURCE_SELECT), s.f(V::REG, f, V::DP_VID_STREAM_ENABLE)), (l.pipe as u32, 1));
+        // Its data, in 1/2^26 of a slot of 27/32 MB/s, fit and are not wasted.
+        let fill = (s.f(R::REG, f, R::DP_MSE_RATE_X) as u64) << 26 | s.f(R::REG, f, R::DP_MSE_RATE_Y) as u64;
+        let need = ((l.timing.clock_khz as u64 * 3 * 64) << 26) / (54_000 * slot);
+        assert!(fill >= need && fill <= need * 102 / 100 && fill <= (r.1 as u64) << 26 && fill > (r.1 as u64 - 1) << 26, "{fill} for {need}, {} slots", r.1);
+    }
+    let shown = s.hub.as_ref().unwrap().shown(&lit.iter().map(|l| l.timing.clock_khz).collect::<Vec<_>>());
+    shown
+        .iter()
+        .zip(&lit)
+        .map(|(e, l)| {
+            let e = e.as_ref().unwrap();
+            let size = (e[56] as u32 | (e[58] as u32 >> 4) << 8, e[59] as u32 | (e[61] as u32 >> 4) << 8);
+            assert_eq!(size, (l.timing.h[0], l.timing.v[0]));
+            size
+        })
+        .collect()
+}
+
+const FB: Surface = Surface { address: 0x80_0400_0000, pitch: 7680, height: 2160 };
+
+/// A card of ours that lights the HDMI monitor, and then gets `hub`.
+fn hub_arrives(v: &'static Version, trains: u32, hub: &Rc<Hub>) -> (Fake, Dcn<Fake>) {
+    let (fake, d) = card(v, trains);
+    let mut d = d.unwrap();
+    fake.0.borrow_mut().hpd[0] = false;
+    assert!(d.poll());
+    d.show(&[(1, 0, 0, 1920, 1080)], &FB).unwrap();
+    {
+        let mut s = fake.0.borrow_mut();
+        s.hub = Some(hub.clone());
+        s.hpd[0] = true;
+    }
+    assert!(d.poll(), "{}: {:?}", v.name, d.notes);
+    assert!(!d.poll() && !d.poll());
+    (fake, d)
+}
+
+#[test]
+fn a_hub_and_its_monitors() {
+    for v in ALL {
+        let hub = with_hub(&[QHD, FHD]);
+        let (fake, mut d) = hub_arrives(v, 540_000, &hub);
+        assert_eq!(d.outputs(), [None, Some(FHD), Some(QHD), Some(FHD)], "{}: {:?}", v.name, d.notes);
+        let few = d.pipes.len() < 3;
+        let mut heads = vec![(2, 0, 0, 2560, 1440), (3, 2560, 0, 1920, 1080)];
+        if !few {
+            heads.push((1, 4480, 0, 1920, 1080));
+        }
+        d.show(&heads, &FB).unwrap_or_else(|e| panic!("{}: {e} {:?}", v.name, d.notes));
+        assert_eq!(d.lit.len(), heads.len(), "{}: {:?}", v.name, d.notes);
+        assert_eq!(on_hub(&fake, &d), [QHD, FHD]);
+        // Sound for each, on an endpoint of its own.
+        assert_eq!(d.sound.len(), heads.len());
+        {
+            use regs::{DIG0_AFMT_AUDIO_PACKET_CONTROL as A, DP0_DP_SEC_CNTL as E};
+            let s = fake.0.borrow();
+            for l in &d.lit {
+                let f = d.outs[l.output].front;
+                assert_eq!(s.f(A::REG, f, A::AFMT_AUDIO_SAMPLE_SEND), 1);
+                assert_eq!(s.f(E::REG, f, E::DP_SEC_STREAM_ENABLE), (l.output != 1) as u32);
+            }
+            // The hub's transmitter was set up and lit once, for streams.
+            assert_eq!(s.calls.iter().filter(|c| c.0 == 0 && c.1 == 7).count(), 1);
+            let on: Vec<_> = s.calls.iter().filter(|c| c.0 == 0 && c.1 == 1).collect();
+            // The oldest form does not say the link's mode.
+            if !few {
+                // Every connector has its own front end.
+                assert_eq!((d.outs[1].front, d.outs[2].front, d.outs[3].front), (1, 0, 2));
+            }
+            assert_eq!(on, [&(0, 1, if v.name == "DCE 6.0" { 0 } else { 5 }, 4, 54_000)], "{}", v.name);
+        }
+        assert!(!d.poll());
+        if few {
+            continue;
+        }
+
+        // A third, found while the others are on.
+        hub.plug(&[4], monitor(FHD));
+        assert!(d.poll() && !d.poll());
+        assert_eq!(d.outputs(), [None, Some(FHD), Some(QHD), Some(FHD), Some(FHD)]);
+        assert_eq!(on_hub(&fake, &d), [QHD, FHD]);
+        heads[2] = (4, 4480, 0, 1920, 1080);
+        d.show(&heads, &FB).unwrap();
+        assert_eq!(on_hub(&fake, &d), [QHD, FHD, FHD]);
+        // The first goes: the others' slots move, their pictures stay.
+        let calls = fake.0.borrow().calls.len();
+        hub.unplug(&[1]);
+        assert!(d.poll() && !d.poll());
+        assert_eq!(on_hub(&fake, &d), [FHD, FHD]);
+        assert_eq!(d.outputs(), [None, Some(FHD), None, Some(FHD), Some(FHD)]);
+        // Another takes its place, and its output.
+        hub.plug(&[5], monitor(QHD));
+        assert!(d.poll());
+        assert_eq!(d.outputs(), [None, Some(FHD), Some(QHD), Some(FHD), Some(FHD)]);
+        d.show(&heads, &FB).unwrap();
+        assert_eq!(on_hub(&fake, &d), [FHD, FHD, QHD]);
+        // On a front end that is not its own.
+        {
+            use regs::{DIG0_DIG_BE_CNTL as B, DIG0_DIG_FE_CNTL as F};
+            fake.0.borrow_mut().hpd[1] = false;
+            assert!(d.poll());
+            d.show(&heads[..1], &FB).unwrap();
+            d.show(&heads[..2], &FB).unwrap();
+            assert_eq!(d.outs[3].front, 1);
+            fake.0.borrow_mut().hpd[1] = true;
+            assert!(d.poll());
+            d.show(&[heads[0], heads[1], (1, 4480, 0, 1920, 1080)], &FB).unwrap();
+            let s = fake.0.borrow();
+            assert_eq!((d.lit.len(), d.outs[1].front, s.fronts(1), s.f(B::REG, 1, B::DIG_MODE)), (3, 2, 4, 3));
+            assert_eq!(s.f(F::REG, 2, F::DIG_SOURCE_SELECT), d.lit[2].pipe as u32);
+        }
+        // The HDMI monitor alone with the first.
+        d.show(&[(1, 0, 0, 1920, 1080), heads[0]], &FB).unwrap();
+        assert_eq!(on_hub(&fake, &d), [QHD]);
+        assert!(d.lit.len() == 2 && fake.0.borrow().on.contains(&1));
+        assert!(!hub.awake(&[2]) && hub.awake(&[5]));
+        assert!(fake.0.borrow().calls[calls..].iter().all(|c| c.0 != 0));
+        // Dark on the hub: its link goes too, but the hub stays awake.
+        d.show(&[(1, 0, 0, 1920, 1080)], &FB).unwrap();
+        assert!(on_hub(&fake, &d).is_empty() && !fake.0.borrow().on.contains(&0));
+        assert_eq!(fake.0.borrow().dpcd[0x600], 1);
+        d.show(&heads, &FB).unwrap();
+        assert_eq!(on_hub(&fake, &d).len(), 3);
+        hub.clean();
+        // The whole hub is pulled out.
+        hub.gone(true);
+        fake.0.borrow_mut().hpd[0] = false;
+        assert!(d.poll() && !d.poll());
+        assert_eq!(d.outputs(), [None, Some(FHD), None, None, None]);
+        assert!(d.lit.is_empty() && !fake.0.borrow().on.contains(&0));
+        hub.clean();
+    }
+}
+
+#[test]
+fn a_hub_loses_its_link_and_trains_slower() {
+    for v in [&regs::DCE_6_0, &regs::DCE_8_0, &regs::DCE_11_2, &regs::DCN_1_0, &regs::DCN_2_0_0, &regs::DCN_3_1_4, &regs::DCN_3_2_0] {
+        let hub = with_hub(&[FHD, FHD]);
+        let (fake, mut d) = hub_arrives(v, 270_000, &hub);
+        let heads = [(2, 0, 0, 1920, 1080), (3, 1920, 0, 1920, 1080)];
+        d.show(&heads, &FB).unwrap_or_else(|e| panic!("{}: {e} {:?}", v.name, d.notes));
+        assert_eq!((on_hub(&fake, &d).len(), fake.0.borrow().dpcd[0x100]), (2, 10));
+        if shared_plls(v) {
+            // One PLL for the link, at the speed it came up at.
+            let plls: Vec<_> = d.plls.iter().map(|l| (l.khz, l.dp, l.id)).collect();
+            let config = fake.0.borrow().configs[&0];
+            if d.dp_external() {
+                assert_eq!((plls, config >> 4 & 3), (vec![], 3));
+            } else {
+                assert_eq!((plls, config >> 2 & 3), (vec![(270_000, true, 2); 2], 2));
+            }
+        }
+        assert!(!d.poll());
+        // The hub forgets the training.
+        fake.0.borrow_mut().dpcd[0x103..0x107].fill(0);
+        assert!(d.poll() && !d.poll());
+        assert!(d.lit.is_empty() && !hub.awake(&[1]) && !hub.awake(&[2]));
+        d.show(&heads, &FB).unwrap();
+        assert_eq!(on_hub(&fake, &d).len(), 2);
+        // Nothing trains: an error, and nothing left behind.
+        d.show(&[(1, 0, 0, 1920, 1080)], &FB).unwrap();
+        fake.0.borrow_mut().trains = 0;
+        d.show(&[(1, 0, 0, 1920, 1080), heads[0]], &FB).unwrap();
+        assert!(d.lit.len() == 1 && !fake.0.borrow().on.contains(&0));
+        assert_eq!(fake.0.borrow().rows(), []);
+        fake.0.borrow_mut().trains = 540_000;
+        d.show(&heads, &FB).unwrap();
+        assert_eq!(on_hub(&fake, &d).len(), 2);
+        // One monitor in its place: an ordinary link again.
+        hub.gone(true);
+        fake.0.borrow_mut().hpd[0] = false;
+        assert!(d.poll());
+        fake.0.borrow_mut().hub = None;
+        fake.0.borrow_mut().hpd[0] = true;
+        assert!(d.poll());
+        assert_eq!(d.outputs(), [Some(FHD), Some(FHD), None, None]);
+        d.show(&[(0, 0, 0, 1920, 1080)], &FB).unwrap();
+        assert_eq!(fake.0.borrow().f(regs::DIG0_DIG_BE_CNTL::REG, 0, regs::DIG0_DIG_BE_CNTL::DIG_MODE), 0);
+        hub.clean();
+    }
+}
+
+/// Four monitors get what the link has room for, and a hub with one is an
+/// ordinary monitor until there is another.
+#[test]
+fn a_hub_shares_its_link() {
+    let hub = with_hub(&[QHD, FHD, FHD, FHD]);
+    let (fake, mut d) = hub_arrives(&regs::DCN_3_0_0, 270_000, &hub);
+    // At 5.4 Gbit/s three take 14 slots of 63: not enough is left for the
+    // fourth's best size.
+    assert_eq!(d.outputs(), [None, Some(FHD), Some((1024, 768)), Some(FHD), Some(FHD), Some(FHD)]);
+    let heads = [(3, 0, 0, 1920, 1080), (4, 0, 0, 1920, 1080), (5, 0, 0, 1920, 1080)];
+    // The link comes up at half of that: two fit.
+    d.show(&heads, &FB).unwrap();
+    assert_eq!(on_hub(&fake, &d), [FHD, FHD]);
+    assert!(d.notes.iter().any(|n| n.contains("no room")), "{:?}", d.notes);
+    hub.clean();
+
+    // Three equal ones get the same, though two would fit at their best.
+    let hub = with_hub(&[QHD, QHD, QHD]);
+    let (_, d) = hub_arrives(&regs::DCN_3_0_0, 540_000, &hub);
+    assert_eq!(d.outputs(), [None, Some(FHD), Some((1024, 768)), Some((1024, 768)), Some((1024, 768))]);
+    // A narrow way to the monitor.
+    let hub = with_hub(&[QHD, FHD]);
+    hub.narrow(600);
+    let (_, d) = hub_arrives(&regs::DCN_3_0_0, 540_000, &hub);
+    assert_eq!(d.outputs(), [None, Some(FHD), Some((1024, 768)), Some(FHD)]);
+    // USB-C with USB data on it: two lanes.
+    let hub = with_hub(&[FHD, FHD]);
+    let (fake, d) = card_on(&regs::DCN_3_1_4, 540_000, false, |rom| rom[0x708] = 0x18, Some(hub.clone()));
+    let mut d = d.unwrap();
+    assert!((0..4).any(|_| d.poll()));
+    d.show(&[(2, 0, 0, 1920, 1080), (3, 0, 0, 1920, 1080)], &FB).unwrap();
+    assert_eq!((on_hub(&fake, &d).len(), fake.0.borrow().dpcd[0x101] & 7), (2, 2));
+    hub.clean();
+
+    let hub = with_hub(&[FHD]);
+    let (fake, mut d) = hub_arrives(&regs::DCN_3_0_0, 540_000, &hub);
+    assert!(!hub.streams() && d.outputs() == [Some(FHD); 2]);
+    d.show(&[(0, 0, 0, 1920, 1080)], &FB).unwrap();
+    hub.plug(&[2], monitor(QHD));
+    assert!(!d.poll() && d.poll() && !d.poll());
+    assert_eq!(d.outputs(), [None, Some(FHD), Some(FHD), Some(QHD)]);
+    d.show(&[(2, 0, 0, 1920, 1080), (3, 0, 0, 2560, 1440)], &FB).unwrap();
+    assert_eq!(on_hub(&fake, &d), [FHD, QHD]);
+    hub.clean();
+}
+
+/// The firmware's picture on a hub stays until the driver is up, then the
+/// hub is asked for what it really has; one with one monitor is let be.
+#[test]
+fn the_firmware_on_a_hub() {
+    for v in ALL {
+        for n in [1, 2] {
+            let hub = with_hub(&[FHD, QHD][..n]);
+            let (fake, d) = card_on(v, 540_000, false, |_| {}, Some(hub.clone()));
+            let mut d = d.unwrap();
+            // As the firmware trained it.
+            {
+                let mut s = fake.0.borrow_mut();
+                s.dpcd[0x100..0x104].copy_from_slice(&[10, 0x84, 0, 1]);
+                s.dpcd[0x104..0x107].fill(1);
+                s.on.insert(0);
+            }
+            assert_eq!(d.outputs(), [Some(FHD); 2]);
+            assert!(d.firmware_heads().is_some() && !hub.streams());
+            let news = (0..4).filter(|_| d.poll()).count();
+            if n == 1 {
+                // It may have sent its picture as one of several.
+                fake.0.borrow_mut().set(regs::DIG0_DIG_BE_CNTL::REG, 0, regs::DIG0_DIG_BE_CNTL::DIG_MODE, 5);
+                fake.0.borrow_mut().set(regs::DP0_DP_MSE_SAT0::REG, 0, regs::DP0_DP_MSE_SAT0::DP_MSE_SAT_SLOT_COUNT0, 14);
+                assert!(hub.wr(0x111, &[1]));
+                d.show(&[(0, 0, 0, 1920, 1080)], &FB).unwrap();
+                assert!(!hub.streams() && d.lit.len() == 1, "{}", v.name);
+                assert_eq!(fake.0.borrow().f(regs::DIG0_DIG_BE_CNTL::REG, 0, regs::DIG0_DIG_BE_CNTL::DIG_MODE), 0);
+                continue;
+            }
+            assert_eq!((news, hub.streams(), d.firmware_heads().is_some()), (1, true, false), "{}", v.name);
+            {
+                assert_eq!(d.outputs(), [None, Some(FHD), Some(FHD), Some(QHD)]);
+                d.show(&[(2, 0, 0, 1920, 1080), (3, 0, 0, 2560, 1440)], &FB).unwrap();
+                assert_eq!(on_hub(&fake, &d), [FHD, QHD]);
+            }
+            hub.clean();
+        }
+    }
 }

@@ -24,10 +24,10 @@ const NO_PLL: u32 = 0xff;
 
 /// A PLL in use, with what comes out of it.
 pub(crate) struct Pll {
-    output: usize,
-    id: u8,
-    khz: u32,
-    dp: bool,
+    pub(crate) output: usize,
+    pub(crate) id: u8,
+    pub(crate) khz: u32,
+    pub(crate) dp: bool,
 }
 
 #[derive(Debug, PartialEq)]
@@ -68,7 +68,7 @@ impl<C: Card> Dcn<C> {
     }
 
     /// Whether DisplayPort's clock comes from outside, so it needs no PLL.
-    fn dp_external(&self) -> bool {
+    pub(crate) fn dp_external(&self) -> bool {
         // The APUs have it always.
         self.v.name == "DCE 11.0" || matches!(self.atom.table(4), Some((at, 2, 2)) if self.atom.u16(at + 86).unwrap_or(0) != 0)
     }
