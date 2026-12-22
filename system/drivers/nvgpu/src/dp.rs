@@ -239,7 +239,7 @@ impl<R: Regs> Training<'_, R> {
 
     fn equalise(&self, l: &mut Lanes) -> bool {
         let c = &self.sink.caps;
-        self.pattern(if c[0] >= 0x14 && c[3] & 0x80 != 0 {
+        self.pattern(if c[0] >= 0x14 && self.sor.chip.0 >= 0x110 && c[3] & 0x80 != 0 {
             4
         } else if c[0] >= 0x12 && c[2] & 0x40 != 0 {
             3

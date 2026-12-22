@@ -128,7 +128,7 @@ sua interruzione: segnala ritardi e consumo di batteria.
    `intelgpu stage`, `amdgpu stage` o `nvgpu` del registro.
 2. Intel da Broadwell (Gen8) a Raptor Lake, Atom compresi: c'è `/dev/dri/renderD129`? Un programma
    OpenGL o Vulkan lo usa, o cade sul rendering del processore?
-3. AMD, solo RX 6000. NVIDIA: solo riconoscimento e schermo.
+3. AMD, solo RX 6000. NVIDIA: vedi in fondo.
    - [ ] il registro arriva a `amdgpu stage 11`; se no, qual è l'ultima riga?
    - [ ] `gpu` elenca `/dev/dri/renderD130`
    - [ ] `vulkaninfo --summary` dà il nome giusto della scheda (RADV)
@@ -158,7 +158,20 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] con un monitor solo l'immagine dell'avvio non cambia e non lampeggia
          finché non si cambia misura
    - [ ] se una misura non riesce, torna l'immagine di prima
-6. Se lo schermo si blocca o diventa nero, riavvia con un'altra scheda o
+6. Monitor su NVIDIA, da GTX 600 a RTX 30. Mai provato su un computer vero:
+   il codice ha visto solo una scheda finta. Serve almeno una scheda per
+   gruppo: Kepler (GTX 600/700), prima Maxwell (GTX 750), seconda Maxwell
+   (GTX 900), Pascal (GTX 10), Turing (GTX 16, RTX 20), Ampere (RTX 30). Le
+   stesse prove del punto 4, e in più:
+   - [ ] il registro dice `nvgpu display: video BIOS of ... KiB`, e i MiB di
+         memoria sono quelli della scheda (3584 su una GTX 970)
+   - [ ] nessuna riga con `refused`, `does not finish` o `no clock setting`
+   - [ ] l'immagine dell'avvio non cambia finché non si cambia misura; se una
+         misura non riesce, torna l'immagine di prima
+   - [ ] un monitor HDMI, uno DVI e uno DisplayPort, ognuno da solo e insieme
+   - [ ] su un portatile il pannello si riaccende dopo il cambio di misura
+   - [ ] RTX 40 e 50: resta lo schermo del firmware, senza errori
+7. Se lo schermo si blocca o diventa nero, riavvia con un'altra scheda o
    senza il driver e riporta l'ultima riga `stage` vista.
 
 ## Memoria UFS (`ufs`)

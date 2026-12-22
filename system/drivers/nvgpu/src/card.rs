@@ -1,6 +1,6 @@
 //! The monitors of a card: which connectors there are, what hangs on them,
-//! and the way from the kernel's layout to lit outputs. `nvd` drives the
-//! display engine itself.
+//! and the way from the kernel's layout to lit outputs. `nvd`
+//! and `evo` drive the display engines themselves.
 
 use alloc::format;
 use alloc::string::String;
@@ -11,6 +11,7 @@ use core::cell::{Cell, RefCell};
 use crate::bus::{Aux, Gpios, I2c, PANEL_POWER};
 use crate::dp::{Link, Sink, Training};
 use crate::init::{self, Target};
+use crate::evo::Evo;
 use crate::monitor::{self, Monitor, Timing};
 use crate::nvd::Nvd;
 use crate::regs::{vram_size, Chip, Regs};
@@ -108,6 +109,56 @@ impl Port {
     }
 }
 
+/// The two kinds of display engine.
+enum Engine {
+    Nvd(Nvd),
+    Evo(Evo),
+}
+
+macro_rules! either {
+    ($e:expr, $x:ident => $what:expr) => {
+        match $e {
+            Engine::Nvd($x) => $what,
+            Engine::Evo($x) => $what,
+        }
+    };
+}
+
+type Area = (u32, u32, u32, u32);
+
+impl Engine {
+    fn new<R: Regs>(c: &Card<R>, mem: u64, vram: u64) -> Result<Engine, String> {
+        if c.chip.volta() { Nvd::new(c, mem, vram).map(Engine::Nvd) } else { Evo::new(c, mem, vram).map(Engine::Evo) }
+    }
+    fn heads(&self) -> u8 {
+        either!(self, x => x.heads)
+    }
+    fn sors(&self) -> u8 {
+        either!(self, x => x.sors)
+    }
+    fn lit<R: Regs>(&self, r: &R) -> Vec<(u8, u8, u8)> {
+        either!(self, x => x.lit(r))
+    }
+    fn take_over<R: Regs>(&mut self, c: &Card<R>) -> Result<(), String> {
+        either!(self, x => x.take_over(c))
+    }
+    fn stop<R: Regs>(&self, r: &R) {
+        either!(self, x => x.stop(r))
+    }
+    fn off<R: Regs>(&mut self, c: &Card<R>, head: u8, sor: u8) -> Result<(), String> {
+        either!(self, x => x.off(c, head, sor))
+    }
+    fn on<R: Regs>(&mut self, c: &Card<R>, s: &Setup, area: Area, fb: &Surface) -> Result<(), String> {
+        either!(self, x => x.on(c, s, area, fb))
+    }
+    fn plane<R: Regs>(&mut self, c: &Card<R>, s: &Setup, area: Area, fb: &Surface) -> Result<(), String> {
+        either!(self, x => x.plane(c, s, area, fb))
+    }
+    fn service<R: Regs>(&mut self, c: &Card<R>) {
+        either!(self, x => x.service(c))
+    }
+}
+
 #[derive(Clone)]
 struct Lit {
     port: usize,
@@ -116,7 +167,7 @@ struct Lit {
 
 pub struct Display<R: Regs> {
     pub c: Card<R>,
-    nvd: Nvd,
+    engine: Engine,
     ports: Vec<Port>,
     lit: Vec<Lit>,
     /// The connectors the firmware lit, until the driver takes over.
@@ -139,7 +190,7 @@ impl<R: Regs> Display<R> {
         // Only digital outputs of this card; older chips had others.
         let outs: Vec<Output> = bios.outputs();
         let c = Card { r, chip, bios, gpios, outs, using: Default::default(), notes: RefCell::new(Vec::new()) };
-        let nvd = Nvd::new(&c, mem, vram)?;
+        let engine = Engine::new(&c, mem, vram)?;
         let mut ports: Vec<Port> = Vec::new();
         for (i, o) in c.outs.iter().enumerate() {
             if !matches!(o.kind, OutKind::Tmds | OutKind::Dp) || o.location != 0 || o.or == 0 || o.link == 0 || i >= 32 {
@@ -164,17 +215,17 @@ impl<R: Regs> Display<R> {
             return Err(String::from("the video BIOS names no digital output"));
         }
         let mut on = Vec::new();
-        for (_, sor, proto) in nvd.lit(&c.r) {
+        for (_, sor, proto) in engine.lit(&c.r) {
             let at = c.outs.iter().position(|o| {
                 let dp = proto >= sor::DP_A;
-                o.kind == if dp { OutKind::Dp } else { OutKind::Tmds } && routed(&c.r, o).is_some_and(|(s, l)| s == sor && l & link_of(proto) != 0)
+                o.kind == if dp { OutKind::Dp } else { OutKind::Tmds } && routed(&c.r, c.chip, o).is_some_and(|(s, l)| s == sor && l & link_of(proto) != 0)
             });
             if let Some(o) = at {
                 c.using[sor as usize].set(Some(o as u8));
                 on.extend(ports.iter().position(|p| p.outputs.contains(&(o as u8))));
             }
         }
-        let mut d = Display { c, nvd, ports, lit: Vec::new(), firmware: Some(on) };
+        let mut d = Display { c, engine, ports, lit: Vec::new(), firmware: Some(on) };
         for p in 0..d.ports.len() {
             d.ports[p].found = d.detect(p);
             let port = &d.ports[p];
@@ -238,6 +289,7 @@ impl<R: Regs> Display<R> {
             Some(s) => s.max_khz(),
             None => {
                 let max = match self.c.outs[f.output as usize].link {
+                    _ if m.hdmi && !self.c.chip.maxwell2() => 297_000,
                     _ if m.hdmi && m.scrambling => 600_000,
                     _ if m.hdmi => 340_000,
                     3 => 330_000,
@@ -287,7 +339,7 @@ impl<R: Regs> Display<R> {
     /// Looks for monitors that came or went; true if the layout must change.
     pub fn poll(&mut self) -> bool {
         if self.firmware.is_none() {
-            self.nvd.service(&self.c);
+            self.engine.service(&self.c);
         }
         let mut changed = false;
         for p in 0..self.ports.len() {
@@ -348,7 +400,7 @@ impl<R: Regs> Display<R> {
             };
             want.push((*h, t));
         }
-        if want.len() > self.nvd.heads.count_ones() as usize {
+        if want.len() > self.engine.heads().count_ones() as usize {
             return Err(String::from("more monitors than heads"));
         }
         if self.firmware.is_some() {
@@ -363,7 +415,7 @@ impl<R: Regs> Display<R> {
         for (h, t) in &want {
             let (p, area) = (h.0 as usize, (h.1, h.2, h.3, h.4));
             let done = match self.lit.iter().find(|l| l.port == p) {
-                Some(l) => self.nvd.plane(&self.c, &l.setup, area, fb),
+                Some(l) => self.engine.plane(&self.c, &l.setup, area, fb),
                 None => self.light(p, *t, area, fb),
             };
             if let Err(e) = done {
@@ -377,23 +429,23 @@ impl<R: Regs> Display<R> {
 
     fn take_over(&mut self) -> Result<(), String> {
         let c = &self.c;
-        let before = self.nvd.lit(&c.r);
+        let before = self.engine.lit(&c.r);
         self.firmware = None;
-        if let Err(e) = self.nvd.take_over(c) {
-            self.nvd.stop(&c.r);
+        if let Err(e) = self.engine.take_over(c) {
+            self.engine.stop(&c.r);
             return Err(e);
         }
         for (head, id, proto) in before {
             self.release(head, id, proto);
         }
-        for id in (0..8).filter(|s| self.nvd.sors & 1 << s != 0) {
+        for id in (0..8).filter(|s| self.engine.sors() & 1 << s != 0) {
             if !(Sor { r: &self.c.r, chip: self.c.chip, id, link: 1 }).power() {
                 self.c.note(format!("output resource {id} does not wake up"));
             }
         }
         for o in &self.c.outs {
             if matches!(o.kind, OutKind::Tmds | OutKind::Dp) && o.location == 0 && o.or != 0 {
-                route(&self.c.r, o, None);
+                route(&self.c.r, self.c.chip, o, None);
             }
         }
         Ok(())
@@ -402,7 +454,7 @@ impl<R: Regs> Display<R> {
     /// Puts an output to sleep after its head went off.
     fn release(&self, head: u8, id: u8, proto: u8) {
         let c = &self.c;
-        sor::hdmi_off(&c.r, head);
+        sor::hdmi_off(&c.r, c.chip, head);
         let Some(out) = c.driven(id) else { return };
         if proto >= sor::DP_A {
             let s = c.bios.dp(&out).map_or(0, |d| d.script[4]);
@@ -413,7 +465,7 @@ impl<R: Regs> Display<R> {
                 a.write(0x600, &[2]);
             }
         }
-        route(&c.r, &out, None);
+        route(&c.r, c.chip, &out, None);
         c.using[id as usize & 7].set(None);
     }
 
@@ -421,7 +473,7 @@ impl<R: Regs> Display<R> {
     fn dark(&mut self, p: usize) {
         let Some(i) = self.lit.iter().position(|l| l.port == p) else { return };
         let s = self.lit.remove(i).setup;
-        if let Err(e) = self.nvd.off(&self.c, s.head, s.sor) {
+        if let Err(e) = self.engine.off(&self.c, s.head, s.sor) {
             self.c.note(e);
         }
         self.release(s.head, s.sor, s.proto);
@@ -432,12 +484,21 @@ impl<R: Regs> Display<R> {
         let f = self.ports[p].found.as_ref().ok_or("no monitor")?;
         let out = c.outs[f.output as usize];
         let free = |mask: u8, used: &dyn Fn(&Lit) -> u8| (0..8u8).find(|i| mask & 1 << i != 0 && !self.lit.iter().any(|l| used(l) == *i));
-        let heads = self.nvd.heads & out.heads;
+        let heads = self.engine.heads() & out.heads;
         let head = free(heads, &|l| l.setup.head).ok_or("no free head reaches it")?;
-        let id = free(self.nvd.sors, &|l| l.setup.sor).ok_or("no free output resource")?;
+        // A panel's backlight belongs to one output resource, which the
+        // others leave alone; older chips have all of them wired like that.
+        let own = |o: &Output| 1u8.checked_shl(o.or.trailing_zeros()).unwrap_or(0);
+        let sors = if self.ports[p].panel || !c.chip.maxwell2() {
+            own(&out)
+        } else {
+            let panels = self.ports.iter().filter(|p| p.panel).flat_map(|p| &p.outputs);
+            !panels.fold(0, |m, &o| m | own(&c.outs[o as usize]))
+        };
+        let id = free(self.engine.sors() & sors, &|l| l.setup.sor).ok_or("no free output resource")?;
         c.using[id as usize].set(Some(f.output));
         let link = if out.link & 1 != 0 { 1 } else { 2 };
-        route(&c.r, &out, Some((id, link)));
+        route(&c.r, c.chip, &out, Some((id, link)));
         let mut setup = Setup { head, sor: id, proto: 0, output: f.output, timing, dp: None, six_bits: f.six_bits };
         if let Some(sink) = &f.sink {
             setup.proto = if link == 1 { sor::DP_A } else { sor::DP_B };
@@ -464,13 +525,13 @@ impl<R: Regs> Display<R> {
             }
             Sor { r: &c.r, chip: c.chip, id, link }.scdc(fast, fast);
             if f.monitor.hdmi {
-                sor::hdmi_on(&c.r, head, &timing, f.monitor.selectable_range);
+                sor::hdmi_on(&c.r, c.chip, head, &timing, f.monitor.selectable_range);
             } else {
-                sor::hdmi_off(&c.r, head);
+                sor::hdmi_off(&c.r, c.chip, head);
             }
         }
         self.lit.push(Lit { port: p, setup });
-        self.nvd.on(&self.c, &setup, area, fb)
+        self.engine.on(&self.c, &setup, area, fb)
     }
 
     fn train(&self, out: &Output, id: u8, link: u8, head: u8, sink: &Sink, khz: u32) -> Option<Link> {

@@ -1,8 +1,8 @@
 # NVIDIA graphics, Kepler to Blackwell: it keeps the firmware's screen under
-# the card's real name and reads the chip. NVIDIA has too many device ids to
+# the card's real name and, up to Ampere, sets the monitors' modes. NVIDIA has too many device ids to
 # list, so the rule takes every NVIDIA display device (not its HDMI audio).
 name        = nvgpu
-version     = 0.2.0
+version     = 0.3.0
 class       = display
 description = NVIDIA graphics
 author      = justOS

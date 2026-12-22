@@ -9,6 +9,7 @@ extern crate alloc;
 pub mod bus;
 pub mod card;
 pub mod dp;
+pub mod evo;
 #[cfg(test)]
 mod fake;
 pub mod init;

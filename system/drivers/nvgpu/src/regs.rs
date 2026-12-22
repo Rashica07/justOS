@@ -54,9 +54,9 @@ impl Chip {
 
     /// Whether this driver can program the chip's display: from Kepler to
     /// Ampere. Later ones only take orders through NVIDIA's own firmware,
-    /// and GA100 (0x170) has no display.
+    /// and GK20A (0xea, in Tegra) and GA100 (0x170) have no display here.
     pub fn display(self) -> bool {
-        self.volta() && self.0 < 0x180 && self.0 != 0x170
+        matches!(self.0, 0xe0..0x180) && !matches!(self.0, 0xea | 0x170)
     }
 }
 
@@ -65,9 +65,44 @@ pub fn vram_size<R: Regs>(r: &R, chip: Chip) -> u64 {
     if chip.ampere() {
         return (r.rd(0x11_83a4) as u64) << 20;
     }
+    if !chip.volta() {
+        return parts_size(r, chip);
+    }
     let v = r.rd(0x10_0ce0);
     let size = ((v >> 4 & 0x3f) as u64) << ((v & 0xf) + 20);
     if v & 0x4000_0000 != 0 { size / 16 * 15 } else { size }
+}
+
+/// Kepler to Pascal: the memory hangs on partitions, some of which may be
+/// missing or larger than others. Only the part spread evenly over all of
+/// them is one plain range from 0, so only that counts.
+fn parts_size<R: Regs>(r: &R, chip: Chip) -> u64 {
+    let maxwell2 = chip.maxwell2();
+    let groups = r.rd(0x2_2438).min(16);
+    let per_group = if maxwell2 { r.rd(0x2_2458) } else { r.rd(0x2_243c) / groups.max(1) }.min(8);
+    let missing = r.rd(if chip.0 >= 0x110 { 0x2_1c14 } else { 0x2_2554 });
+    let size_of = |part: u32| {
+        let reg = if chip.pascal() { 0x90_020c + part * 0x4000 } else { 0x11_020c + part * 0x1000 };
+        if part >= 32 || missing & 1 << part != 0 { 0 } else { r.rd(reg) as u64 }
+    };
+    let (mut slices, mut least) = (0, u64::MAX);
+    for group in 0..groups {
+        let size: u64 = (0..per_group).map(|i| size_of(group * per_group + i)).sum();
+        // The cache slices the group's memory is spread over.
+        let own = if !maxwell2 {
+            1
+        } else if r.rd(0x2_1d38) & 1 << group != 0 {
+            0
+        } else {
+            let all = (1u32 << r.rd(0x2_2450).min(31)) - 1;
+            (!r.rd(0x2_1d70 + group * 4) & all).count_ones() as u64
+        };
+        if size != 0 && own != 0 {
+            slices += own;
+            least = least.min(size / own);
+        }
+    }
+    if slices == 0 { 0 } else { (least * slices) << 20 }
 }
 
 /// Video memory through the small window in the register space; addresses
@@ -166,8 +201,9 @@ pub const WINDOW_VIRTUAL: u32 = 1 << 31;
 
 /// The start of the display engine's own memory (its size is 1 MiB at
 /// most), as the firmware left it.
-pub fn engine_memory<R: Regs>(r: &R) -> (u64, u64) {
-    ((r.rd(0x61_0014) as u64) << 16, 1 << 20)
+pub fn engine_memory<R: Regs>(r: &R, chip: Chip) -> (u64, u64) {
+    let at = if chip.volta() { (r.rd(0x61_0014) as u64) << 16 } else { ((r.rd(0x61_0010) & !0xff) as u64) << 8 };
+    (at, 1 << 20)
 }
 
 /// Picks video memory for the display engine and the picture: the largest

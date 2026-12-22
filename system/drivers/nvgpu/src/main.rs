@@ -7,7 +7,7 @@
 //! * reads the chip (its family and code name from the PMC_BOOT registers)
 //!   and checks it is awake (the engines out of reset, the PTIMER clock
 //!   running).
-//! * from Volta to Ampere drives the display engine: finds the monitors and
+//! * from Kepler to Ampere drives the display engine: finds the monitors and
 //!   sets their modes (`heads.rs`).
 //!
 //! Running commands on the GPU needs NVIDIA's GSP firmware on Turing and
@@ -29,7 +29,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Stat
 
 justdrv::driver! {
     name: "nvgpu",
-    version: "0.2.0",
+    version: "0.3.0",
     probe: probe,
 }
 

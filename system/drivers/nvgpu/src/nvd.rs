@@ -13,6 +13,7 @@ use alloc::vec::Vec;
 use crate::card::{Card, Setup, Surface};
 use crate::dp::Link;
 use crate::init::Target;
+use crate::monitor::Timing;
 use crate::pll;
 use crate::regs::{Regs, Vram};
 use crate::sor::{link_of, Sor, DP_A};
@@ -25,11 +26,11 @@ const OUTPUT_LUT: u64 = 0x2_2000;
 const INPUT_LUT: u64 = 0x2_5000;
 
 /// The handles of the memory descriptions.
-const H_SYNC: u32 = 0xf000_0000;
-const H_VRAM: u32 = 0xf000_0001;
+pub(crate) const H_SYNC: u32 = 0xf000_0000;
+pub(crate) const H_VRAM: u32 = 0xf000_0001;
 const H_PICTURE: u32 = 0xf000_0002;
 
-const WAIT_MS: u64 = 2000;
+pub(crate) const WAIT_MS: u64 = 2000;
 const RING_WORDS: u32 = 0x1000 / 4 - 1;
 
 /// A ring of commands.
@@ -80,33 +81,92 @@ impl Channel {
         self.queue.push((data.len() as u32) << 18 | method);
         self.queue.extend_from_slice(data);
     }
-    fn caught_up<R: Regs>(&self, r: &R) -> bool {
-        r.wait(self.put_reg() + 4, 0xffc, self.at * 4, WAIT_MS)
-    }
-    /// Hands the queue to the engine. The ring is empty by then, because
-    /// every change is waited for.
+    /// Hands the queue to the engine.
     fn kick<R: Regs>(&mut self, r: &R) -> Result<(), String> {
         let queue = core::mem::take(&mut self.queue);
-        let vram = Vram(r);
-        if !self.caught_up(r) {
-            return Err(format!("channel {} does not move", self.id));
-        }
-        if self.at + queue.len() as u32 >= RING_WORDS {
-            vram.write(self.ring + self.at as u64 * 4, 0x2000_0000);
-            vram.flush();
-            self.at = 0;
-            r.wr(self.put_reg(), 0);
-            if !self.caught_up(r) {
-                return Err(format!("channel {} does not start again", self.id));
-            }
-        }
-        for w in &queue {
-            vram.write(self.ring + self.at as u64 * 4, *w);
-            self.at += 1;
-        }
+        kick(r, self.ring, self.put_reg(), &mut self.at, &queue).map_err(|e| format!("channel {} {e}", self.id))
+    }
+}
+
+/// Writes commands to a ring and tells the engine. The ring is empty by
+/// then, because every change is waited for. `put` is the register for the
+/// ring's end, the next one says how far the engine came.
+pub(crate) fn kick<R: Regs>(r: &R, ring: u64, put: u32, at: &mut u32, queue: &[u32]) -> Result<(), &'static str> {
+    let vram = Vram(r);
+    let caught_up = |at: u32| r.wait(put + 4, 0xffc, at * 4, WAIT_MS);
+    if !caught_up(*at) {
+        return Err("does not move");
+    }
+    if *at + queue.len() as u32 >= RING_WORDS {
+        vram.write(ring + *at as u64 * 4, 0x2000_0000);
         vram.flush();
-        r.wr(self.put_reg(), self.at * 4);
-        Ok(())
+        *at = 0;
+        r.wr(put, 0);
+        if !caught_up(0) {
+            return Err("does not start again");
+        }
+    }
+    for w in queue {
+        vram.write(ring + *at as u64 * 4, *w);
+        *at += 1;
+    }
+    vram.flush();
+    r.wr(put, *at * 4);
+    Ok(())
+}
+
+/// One direction of a timing as the engine wants it: the total, the end of
+/// sync, of blanking, and the start of blanking, from the start of sync.
+pub(crate) fn axis(v: &[u32; 4]) -> [u32; 4] {
+    let end = v[3] - v[1] - 1;
+    [v[3], v[2] - v[1] - 1, end, end + v[0]]
+}
+
+/// The largest size on a monitor with the shape of a `w` by `h` picture.
+pub(crate) fn scaled(t: &Timing, w: u32, h: u32) -> (u32, u32) {
+    let (aw, ah) = (t.h[0], t.v[0]);
+    if w * ah <= h * aw { ((w * ah / h) & !1, ah) } else { (aw, (h * aw / w) & !1) }
+}
+
+/// How pixels are packed on a DisplayPort link.
+pub(crate) struct Packing {
+    pub h: u32,
+    pub v: u32,
+    pub mark: u32,
+}
+
+impl Packing {
+    /// `raster` is the total, the end and the start of blanking, each with
+    /// the lines in the upper half.
+    pub fn new(link: &Link, khz: u32, depth: i64, raster: [u32; 3]) -> Option<Packing> {
+        let [(total, _), (blank_end, vblank_end), (blank_start, vblank_start)] = raster.map(|v| ((v & 0xffff) as i64, (v >> 16) as i64));
+        let (khz, lanes, rate) = (khz as i64, link.lanes as i64, link.bw as i64 * 27_000);
+        if khz == 0 || lanes == 0 || rate == 0 {
+            return None;
+        }
+        let h = (blank_end + total - blank_start - 7) * rate / khz - 3 * link.enhanced as i64 - 12 / lanes;
+        let v = (vblank_start - vblank_end - 25) * rate / khz - (36 / lanes + 3) - 1;
+        let ratio = khz * depth / 8 / lanes * 100_000 / rate;
+        let mark = (100_000 - ratio).max(0) * 64 * ratio / 100_000 / 100_000 + 6;
+        Some(Packing { h: h.clamp(0, 0xffff) as u32, v: v.clamp(0, 0xff_ffff) as u32, mark: mark as u32 & 0x3f })
+    }
+}
+
+/// The video BIOS's script for turning off what `sor` (resource and
+/// protocol) drives.
+pub(crate) fn off_script<R: Regs>(c: &Card<R>, sor: Option<(u8, u8)>, head: u8, n: usize) {
+    let Some((or, proto)) = sor else { return };
+    let Some(out) = c.driven(or) else { return };
+    if let Some(s) = c.bios.ied_off(&out, head, n) {
+        c.script(Target { out, or, link: link_of(proto), head }, s);
+    }
+}
+
+pub(crate) fn on_script<R: Regs>(c: &Card<R>, head: u8, or: u8, proto: u8, n: usize, khz: u32) {
+    let Some(out) = c.driven(or) else { return };
+    let link = link_of(proto);
+    if let Some(s) = c.bios.ied_on(&out, head, proto, (link == 3) as u8, khz, n) {
+        c.script(Target { out, or, link, head }, s);
     }
 }
 
@@ -390,12 +450,6 @@ impl Nvd {
         let turing = c.chip.turing();
         self.links[s.head as usize] = s.dp;
         let at = |method: u32| method + s.head as u32 * 0x400;
-        let axis = |v: &[u32; 4]| {
-            // Total, end of sync, of blanking, and start of blanking,
-            // counted from the start of sync.
-            let end = v[3] - v[1] - 1;
-            [v[3], v[2] - v[1] - 1, end, end + v[0]]
-        };
         let (h, v) = (axis(&t.h), axis(&t.v));
         let both = |i: usize| v[i] << 16 | h[i];
         let core = &mut self.core;
@@ -428,9 +482,7 @@ impl Nvd {
         let bit = 1u32 << (2 * s.head);
         let turing = c.chip.turing();
         let size = |w: u32, h: u32| h << 16 | w;
-        // The largest size with the picture's shape.
-        let (aw, ah) = (s.timing.h[0], s.timing.v[0]);
-        let (ow, oh) = if w * ah <= h * aw { ((w * ah / h) & !1, ah) } else { (aw, (h * aw / w) & !1) };
+        let (ow, oh) = scaled(&s.timing, w, h);
         let at = |method: u32| method + s.head as u32 * 0x400;
         self.core.put(at(0x204c), &[size(w, h)]);
         self.core.put(at(0x2058), &[size(ow, oh)]);
@@ -526,11 +578,11 @@ impl Nvd {
         let khz = |h: u8| r.rd(0x68_200c + h as u32 * 0x400) / 1000;
         if pending & 1 != 0 {
             for h in with(0x1000) {
-                self.off_script(c, h, 1);
+                off_script(c, self.sor_of(r, h, true), h, 1);
             }
         } else if pending & 2 != 0 {
             for h in with(0x1000) {
-                self.off_script(c, h, 2);
+                off_script(c, self.sor_of(r, h, true), h, 2);
             }
             for h in with(0x1_0000).filter(|&h| khz(h) != 0) {
                 if !c.bios.pll(h).is_some_and(|l| pll::set(r, c.chip, &l, h, khz(h))) {
@@ -539,7 +591,7 @@ impl Nvd {
             }
             for h in with(0x1000) {
                 let Some((id, proto)) = self.sor_of(r, h, false) else { continue };
-                self.on_script(c, h, id, proto, 0, khz(h));
+                on_script(c, h, id, proto, 0, khz(h));
                 r.mask(0x61_2200 + h as u32 * 0x800, 0xf, 1);
                 let sor = Sor { r, chip: c.chip, id, link: link_of(proto) };
                 if proto >= DP_A {
@@ -552,7 +604,7 @@ impl Nvd {
         } else {
             for h in with(0x1000) {
                 if let Some((id, proto)) = self.sor_of(r, h, false) {
-                    self.on_script(c, h, id, proto, 1, khz(h));
+                    on_script(c, h, id, proto, 1, khz(h));
                 }
             }
         }
@@ -562,47 +614,17 @@ impl Nvd {
         r.wr(0x61_07a8, 0x8000_0000);
     }
 
-    fn off_script<R: Regs>(&self, c: &Card<R>, head: u8, n: usize) {
-        let Some((or, proto)) = self.sor_of(&c.r, head, true) else { return };
-        let Some(out) = c.driven(or) else { return };
-        if let Some(s) = c.bios.ied_off(&out, head, n) {
-            c.script(Target { out, or, link: link_of(proto), head }, s);
-        }
-    }
-
-    fn on_script<R: Regs>(&self, c: &Card<R>, head: u8, or: u8, proto: u8, n: usize, khz: u32) {
-        let Some(out) = c.driven(or) else { return };
-        let link = link_of(proto);
-        if let Some(s) = c.bios.ied_on(&out, head, proto, (link == 3) as u8, khz, n) {
-            c.script(Target { out, or, link, head }, s);
-        }
-    }
-
     /// How a head's pixels are packed on its DisplayPort link.
     fn dp_head<R: Regs>(&self, r: &R, head: u8) {
         let Some(link) = self.links[head as usize] else { return };
-        let at = head as u32 * 0x400;
-        let pair = |reg: u32| {
-            let v = r.rd(reg + at);
-            ((v & 0xffff) as i64, (v >> 16) as i64)
-        };
-        let (total, _) = pair(0x68_2064);
-        let (blank_end, vblank_end) = pair(0x68_206c);
-        let (blank_start, vblank_start) = pair(0x68_2070);
-        let khz = (r.rd(0x68_200c + at) / 1000) as i64;
-        let depth = if r.rd(0x68_2004 + at) >> 4 & 0xf == 1 { 18 } else { 24 };
-        let (lanes, rate) = (link.lanes as i64, link.bw as i64 * 27_000);
-        if khz == 0 || lanes == 0 {
-            return;
-        }
-        let h = (blank_end + total - blank_start - 7) * rate / khz - 3 * link.enhanced as i64 - 12 / lanes;
-        let v = (vblank_start - vblank_end - 25) * rate / khz - (36 / lanes + 3) - 1;
+        let get = |reg: u32| r.rd(reg + head as u32 * 0x400);
+        let depth = if get(0x68_2004) >> 4 & 0xf == 1 { 18 } else { 24 };
+        let raster = [get(0x68_2064), get(0x68_206c), get(0x68_2070)];
+        let Some(p) = Packing::new(&link, get(0x68_200c) / 1000, depth, raster) else { return };
         let to = head as u32 * 0x800;
-        r.mask(0x61_6568 + to, 0xffff, h.clamp(0, 0xffff) as u32);
-        r.mask(0x61_656c + to, 0xff_ffff, v.clamp(0, 0xff_ffff) as u32);
-        let ratio = khz * depth / 8 / lanes * 100_000 / rate;
-        let mark = (100_000 - ratio).max(0) * 64 * ratio / 100_000 / 100_000 + 6;
-        r.mask(0x61_6550 + to, 0x0c00_003f, 0x0800_0000 | (mark as u32 & 0x3f));
+        r.mask(0x61_6568 + to, 0xffff, p.h);
+        r.mask(0x61_656c + to, 0xff_ffff, p.v);
+        r.mask(0x61_6550 + to, 0x0c00_003f, 0x0800_0000 | p.mark);
     }
 }
 

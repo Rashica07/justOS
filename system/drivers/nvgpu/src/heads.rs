@@ -214,7 +214,7 @@ pub fn start(gpu: &Gpu) -> Result<(), String> {
     );
     // What the firmware still uses while its picture stands.
     let (base, size) = gpu.window;
-    let mut busy = alloc::vec![engine_memory(&io), ((io.rd(0x1700) as u64) << 16, 1 << 20)];
+    let mut busy = alloc::vec![engine_memory(&io, gpu.chip), ((io.rd(0x1700) as u64) << 16, 1 << 20)];
     let firmware = gpu.screen.map(|s| s.1).filter(|f| straight && f.phys >= base);
     if let Some(f) = &firmware {
         busy.push((f.phys - base, f.pitch as u64 * f.height as u64));

@@ -1,6 +1,7 @@
 //! A serial output resource ("SOR"): the block that turns a head's pixels
-//! into HDMI, DVI or DisplayPort. Volta and later, from nouveau's
-//! `nvkm/engine/disp/{gm200,gv100,tu102,ga102}.c` (MIT licensed).
+//! into HDMI, DVI or DisplayPort. From nouveau's
+//! `nvkm/engine/disp/{gf119,gk104,gm107,gm200,gv100,tu102,ga102}.c` (MIT
+//! licensed).
 
 use crate::regs::{Chip, Regs};
 use crate::vbios::{Drive, Output};
@@ -97,10 +98,15 @@ impl<R: Regs> Sor<'_, R> {
         true
     }
 
+    /// Where a lane sits in the registers; Kepler has them in disorder.
+    fn lane(&self, lane: u8) -> u32 {
+        if self.chip.0 < 0x110 { [2, 1, 0, 3][lane as usize & 3] } else { lane as u32 }
+    }
+
     /// Powers `lanes` lanes, or none.
     pub fn dp_power(&self, lanes: u8) -> bool {
         let r = self.r;
-        r.mask(0x61_c130 + self.link_at(), 0xf, (1 << lanes) - 1);
+        r.mask(0x61_c130 + self.link_at(), 0xf, (0..lanes).fold(0, |m, i| m | 1 << self.lane(i)));
         r.mask(0x61_c034 + self.at(), 0x8000_0000, 0x8000_0000);
         r.wait(0x61_c034 + self.at(), 0x8000_0000, 0, 2000)
     }
@@ -113,32 +119,41 @@ impl<R: Regs> Sor<'_, R> {
             3 => 0x0303_0303,
             _ => 0x1b1b_1b1b,
         };
-        let reg = if self.link & 1 != 0 { 0x61_c110 } else { 0x61_c12c };
+        // Kepler has one register for both links.
+        let reg = if self.link & 1 != 0 || self.chip.0 < 0x110 { 0x61_c110 } else { 0x61_c12c };
         self.r.mask(reg + self.at(), 0x1f1f_1f1f, v);
     }
 
     pub fn dp_drive(&self, lane: u8, d: &Drive) {
-        let (r, at, by) = (self.r, self.link_at(), lane as u32 * 8);
+        let (r, at, by) = (self.r, self.link_at(), self.lane(lane) * 8);
         let byte = |reg: u32, v: u8| {
             r.mask(reg + at, 0xff << by, (v as u32) << by);
         };
         byte(0x61_c118, d.dc);
         byte(0x61_c120, d.pe);
-        let pull = (d.tx as u32 & 0xf) << 8;
-        if lane == 0 || r.rd(0x61_c130 + at) & 0xf00 < pull {
-            r.mask(0x61_c130 + at, 0xf00, pull);
+        let field = if self.chip.maxwell2() { 0xf00 } else { 0xff00 };
+        let pull = (d.tx as u32) << 8 & field;
+        if lane == 0 || r.rd(0x61_c130 + at) & field < pull {
+            r.mask(0x61_c130 + at, field, pull);
         }
         byte(0x61_c13c, d.pc);
     }
 
     /// HDMI 2.0: scrambling and the four times slower clock.
     pub fn scdc(&self, high_speed: bool, scramble: bool) {
+        if !self.chip.maxwell2() {
+            return;
+        }
         self.r.mask(0x61_c5bc + self.at(), 3, (high_speed as u32) << 1 | scramble as u32);
     }
 }
 
-/// Connects an output's pads to a SOR, or to none.
-pub fn route<R: Regs>(r: &R, out: &Output, sor: Option<(u8, u8)>) {
+/// Connects an output's pads to a SOR, or to none. Before the second
+/// Maxwell they are wired to one for good.
+pub fn route<R: Regs>(r: &R, chip: Chip, out: &Output, sor: Option<(u8, u8)>) {
+    if !chip.maxwell2() {
+        return;
+    }
     let pads = out.or.trailing_zeros() * 0x100;
     let mut v = sor.map_or(0, |(id, link)| ((link == 2) as u32) << 4 | (id as u32 + 1));
     for half in 0..2 {
@@ -152,18 +167,28 @@ pub fn route<R: Regs>(r: &R, out: &Output, sor: Option<(u8, u8)>) {
 }
 
 /// The SOR an output's pads are connected to, and its link.
-pub fn routed<R: Regs>(r: &R, out: &Output) -> Option<(u8, u8)> {
+pub fn routed<R: Regs>(r: &R, chip: Chip, out: &Output) -> Option<(u8, u8)> {
     let half = out.link.trailing_zeros().min(1);
+    if !chip.maxwell2() {
+        return Some((out.or.trailing_zeros() as u8, half as u8 + 1));
+    }
     let v = r.rd(0x61_2308 + out.or.trailing_zeros() * 0x100 + half * 0x80);
     let id = (v & 0xf) as u8;
     (id != 0).then(|| (id - 1, if v & 0x10 != 0 { 2 } else { 1 }))
 }
 
+/// A head's HDMI packets and its HDMI control.
+fn hdmi_regs(chip: Chip, head: u8) -> (u32, u32) {
+    let (frames, control) = if chip.volta() { (0x6f_0000, 0x61_65c0) } else { (0x69_0000, 0x61_6798) };
+    (frames + head as u32 * 0x400, control + head as u32 * 0x800)
+}
+
 /// Stops the HDMI extras of a head.
-pub fn hdmi_off<R: Regs>(r: &R, head: u8) {
-    r.mask(0x61_65c0 + head as u32 * 0x800, 0x4000_0000, 0);
-    for reg in [0x6f_0100, 0x6f_00c0, 0x6f_0000] {
-        r.mask(reg + head as u32 * 0x400, 1, 0);
+pub fn hdmi_off<R: Regs>(r: &R, chip: Chip, head: u8) {
+    let (frames, control) = hdmi_regs(chip, head);
+    r.mask(control, 0x4000_0000, 0);
+    for reg in [0x100, 0xc0, 0] {
+        r.mask(frames + reg, 1, 0);
     }
 }
 
@@ -180,23 +205,23 @@ fn picture_frame(selectable_range: bool) -> [u8; 14] {
 }
 
 /// Makes a head's output HDMI and not only DVI.
-pub fn hdmi_on<R: Regs>(r: &R, head: u8, t: &crate::monitor::Timing, selectable_range: bool) {
-    let (frames, at) = (head as u32 * 0x400, head as u32 * 0x800);
+pub fn hdmi_on<R: Regs>(r: &R, chip: Chip, head: u8, t: &crate::monitor::Timing, selectable_range: bool) {
+    let (frames, control) = hdmi_regs(chip, head);
     let f = picture_frame(selectable_range);
     let word = |i: usize| u32::from_le_bytes([0, 1, 2, 3].map(|n| f.get(i + n).copied().unwrap_or(0)));
-    r.mask(0x6f_0000 + frames, 1, 0);
-    r.wr(0x6f_0008 + frames, 0x82 | 2 << 8 | 13 << 16);
-    r.wr(0x6f_000c + frames, word(0));
-    r.wr(0x6f_0010 + frames, word(4) & 0xff_ffff);
-    r.wr(0x6f_0014 + frames, word(7));
-    r.wr(0x6f_0018 + frames, word(11) & 0xff_ffff);
-    r.mask(0x6f_0000 + frames, 1, 1);
-    r.mask(0x6f_0100 + frames, 0x1_0001, 0);
+    r.mask(frames, 1, 0);
+    r.wr(frames + 0x8, 0x82 | 2 << 8 | 13 << 16);
+    r.wr(frames + 0xc, word(0));
+    r.wr(frames + 0x10, word(4) & 0xff_ffff);
+    r.wr(frames + 0x14, word(7));
+    r.wr(frames + 0x18, word(11) & 0xff_ffff);
+    r.mask(frames, 1, 1);
+    r.mask(frames + 0x100, 0x1_0001, 0);
     // The "general control" packet, and audio's clock made by the hardware.
-    r.mask(0x6f_00c0 + frames, 1, 0);
-    r.wr(0x6f_00cc + frames, 0x10);
-    r.mask(0x6f_00c0 + frames, 1, 1);
-    r.wr(0x6f_0080 + frames, 0x8200_0000);
+    r.mask(frames + 0xc0, 1, 0);
+    r.wr(frames + 0xcc, 0x10);
+    r.mask(frames + 0xc0, 1, 1);
+    r.wr(frames + 0x80, 0x8200_0000);
     let packets = (t.h[3] - t.h[0]).saturating_sub(56 + 18) / 32;
-    r.mask(0x61_65c0 + at, 0x401f_007f, 0x4000_0000 | packets.min(31) << 16 | 56);
+    r.mask(control, 0x401f_007f, 0x4000_0000 | packets.min(31) << 16 | 56);
 }

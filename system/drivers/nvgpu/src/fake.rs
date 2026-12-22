@@ -16,6 +16,8 @@ const VRAM: u64 = 4096 * MIB;
 const MEM: u64 = 64 * MIB;
 /// Where the BIOS scripts leave their marks (made relative to the output).
 const MARK: u32 = 0x00e2_0000;
+/// Where the BIOS says head 0's clock generator of the older chips is.
+const PLL: u32 = 0x61_4140;
 
 type Mode = (u32, [u32; 4], [u32; 4]);
 const FHD: Mode = (148_500, [1920, 2008, 2052, 2200], [1080, 1084, 1089, 1125]);
@@ -184,6 +186,21 @@ fn bios_image(chip: Chip) -> Vec<u8> {
         }
     }
     // Clock limits.
+    if !chip.volta() {
+        put(&mut b, 0x800, &[0x40, 4, 0x0b, 4]);
+        for (i, v) in [1600usize, 3200, 25, 54].into_iter().enumerate() {
+            p16(&mut b, 0x880 + i * 2, v);
+        }
+        put(&mut b, 0x888, &[1, 2, 8, 255, 1, 63]);
+        for h in 0..4usize {
+            let e = 0x804 + h * 0x0b;
+            b[e] = 0x80 + h as u8;
+            p16(&mut b, e + 1, 0x880);
+            put(&mut b, e + 3, &(PLL + h as u32 * 0x800).to_le_bytes());
+            p16(&mut b, e + 9, 27);
+        }
+        return b;
+    }
     put(&mut b, 0x800, &[0x50, 4, 0x13, 4]);
     for h in 0..4usize {
         let e = 0x804 + h * 0x13;
@@ -262,6 +279,8 @@ pub struct Fake {
     marks: RefCell<Vec<(u8, u8)>>,
     /// Breaks: the engine never gets past a supervisor.
     stuck: Cell<bool>,
+    /// The older core's wish to be told, as it was at the update.
+    notify: Cell<u32>,
 }
 
 impl Regs for Rc<Fake> {
@@ -298,14 +317,38 @@ impl Fake {
             step: Cell::new(0),
             marks: Default::default(),
             stuck: Cell::new(false),
+            notify: Cell::new(0),
         };
         // The firmware's copy of the BIOS near the end of video memory.
         let at = VRAM - 2 * MIB;
         for (i, w) in bios_image(chip).chunks(4).enumerate() {
             f.vram.borrow_mut().insert(at + i as u64 * 4, u32::from_le_bytes([w[0], w[1], w[2], w[3]]));
         }
+        if !chip.volta() {
+            let mut regs = f.regs.borrow_mut();
+            // Four partitions of 1 GiB.
+            let maxwell2 = chip.maxwell2();
+            let parts = if maxwell2 { 8 } else { 4 };
+            for i in 0..parts {
+                regs.insert(if chip.pascal() { 0x90_020c + i * 0x4000 } else { 0x11_020c + i * 0x1000 }, 4096 / parts);
+            }
+            regs.extend([
+                (0x2_2438, 4),
+                (0x2_243c, 4),
+                (0x61_9f04, (at >> 8) as u32 | 9),
+                // Four heads and SORs, an analog output.
+                (0x61_2004, 0xf1f),
+                (0x61_00ac, 0x100),
+                (0x61_94e8, 3),
+                // The firmware swaps pictures on head 1.
+                (0x61_04b0, 0x4_0013),
+            ]);
+            if maxwell2 {
+                regs.extend([(0x2_2450, 2), (0x2_2458, 2)]);
+            }
+        }
         for (reg, v) in [
-            (0x62_5f04, (at >> 8) as u32 | 9),
+            (0x62_5f04, if chip.volta() { (at >> 8) as u32 | 9 } else { 0 }),
             (0x61_0060, 0xf0f),
             (0x61_0064, 0xff),
             (0x61_0074, 0x404),
@@ -355,6 +398,13 @@ impl Fake {
             }
             0xd610..=0xd68c if !self.chip.ampere() => self.gpio((reg - 0xd610) / 4, reg),
             0x2_1200..=0x2_127c if self.chip.ampere() => self.gpio((reg - 0x2_1200) / 4, reg),
+            0x64_0004 if self.evo() => self.chans.borrow().get(&0).map_or(0, |c| c.get),
+            0x64_0080..=0x65_ffff if self.evo() => match self.chans.borrow().get(&0) {
+                Some(c) => c.armed.get(&(reg - 0x64_0000)).copied().unwrap_or(0),
+                None => self.get(reg),
+            },
+            0x66_0080..=0x67_ffff if self.evo() => self.asked(0, reg - 0x66_0000),
+            0x61_0088 if self.evo() => ((self.get(0x61_00ac) & 7 != 0) as u32) << 20,
             0x61_0630 | 0x61_0664..=0x61_0760 => {
                 let id = if reg == 0x61_0630 { 0 } else { (reg - 0x61_0664) / 4 + 1 };
                 match (id, self.chans.borrow().get(&id).is_some_and(|c| c.started)) {
@@ -375,6 +425,18 @@ impl Fake {
             },
             _ => self.get(reg),
         }
+    }
+
+    fn evo(&self) -> bool {
+        !self.chip.volta()
+    }
+    /// The first AUX channel and the first shared pad.
+    fn aux_at(&self) -> (u32, u32) {
+        if self.chip.maxwell2() { (0xd930, 0xd970) } else { (0xe4c0, 0xe500) }
+    }
+    /// The register byte a DisplayPort lane is in.
+    fn lane(&self, i: u32) -> u32 {
+        if self.chip.0 < 0x110 { [2, 1, 0, 3][i as usize] } else { i }
     }
 
     fn asked(&self, chan: u32, method: u32) -> u32 {
@@ -412,9 +474,10 @@ impl Fake {
                 self.set(reg, v & 7);
                 self.i2c((reg - 0xd014) / 0x20, v & 3);
             }
-            0xd930..=0xdacf => {
+            _ if (self.aux_at().0..self.aux_at().0 + 0x1a0).contains(&reg) => {
                 self.set(reg, v);
-                let (ch, at) = ((reg - 0xd930) / 0x50, (reg - 0xd930) % 0x50);
+                let from = reg - self.aux_at().0;
+                let (ch, at) = (from / 0x50, from % 0x50);
                 if at == 0x24 {
                     // Claim, then maybe start.
                     let base = reg - 0x24;
@@ -428,7 +491,8 @@ impl Fake {
                 }
                 self.aux_presence(ch as u8);
             }
-            0x61_04e0..=0x61_05e4 => {
+            _ if self.evo() && self.wr_evo(reg, v) => {}
+            0x61_04e0..=0x61_05e4 if !self.evo() => {
                 let id = (reg - 0x61_04e0) / 4;
                 self.set(reg, v);
                 if v & 0x13 == 0x13 {
@@ -480,12 +544,57 @@ impl Fake {
         }
     }
 
+    /// The registers only the older engine has; false for the others.
+    fn wr_evo(&self, reg: u32, v: u32) -> bool {
+        match reg {
+            0x61_0490 => {
+                self.set(reg, v & !0x8000_0000);
+                if v & 0x13 == 0x13 {
+                    assert_eq!(v, 0x0100_0013);
+                    self.start(0);
+                } else if v & 3 == 0 {
+                    if let Some(c) = self.chans.borrow_mut().get_mut(&0) {
+                        c.started = false;
+                    }
+                }
+            }
+            0x61_04a0..=0x61_04dc if reg & 0xf == 0 => self.set(reg, if v & 3 == 0 { v & !0x1e_0000 } else { v }),
+            0x64_0000 => self.kick(0, v),
+            0x61_00ac => self.set(reg, self.get(reg) & !v),
+            0x61_94e8 => {
+                assert_eq!(self.get(0x61_00ac) & 0x100, 0);
+                self.set(reg, if v & 1 == 0 { v & !2 } else { v });
+            }
+            0x61_01d0 => {
+                assert_eq!(v, 0x8000_0000);
+                self.stepped();
+            }
+            0x61_0494..=0x61_049c => assert!(self.chip.0 < 0x132),
+            0x61_1494..=0x61_149c => assert!(self.chip.0 >= 0x132),
+            0x61_0010 | 0x61_0090 | 0x61_00a0 | 0x61_00b0 | 0x61_4140..=0x61_5953 | 0x69_0000..=0x69_0fff => {}
+            0x61_01b4..=0x61_1a3f if matches!(reg & 0x7ff, 0x1b4..=0x1c0 | 0x1d4 | 0x9b4..=0x9c0) => {}
+            0x61_2200..=0x61_3bff if self.chip.maxwell2() || !matches!(reg & 0x7f, 8) => {}
+            0x61_6308..=0x61_7fff if matches!(reg & 0x7ff, 0x308 | 0x610 | 0x620 | 0x624 | 0x798) => {}
+            0x63_01c4..=0x63_1fff if reg & 0x7ff == 0x1c4 => {}
+            0x61_c004 | 0x61_c034 => return false,
+            0x61_c5bc..=0x61_ddbc if reg & 0x7ff == 0x5bc => assert!(self.chip.maxwell2()),
+            0x61_c104..=0x61_ddff => return false,
+            0x1700 | 0xd610..=0xd68c | 0xd604 => return false,
+            _ if reg & !0x3800 == MARK => return false,
+            _ => panic!("write to register {reg:#x}"),
+        }
+        if !matches!(reg, 0x61_0490..=0x61_04dc if reg & 0xf == 0) && !matches!(reg, 0x64_0000 | 0x61_00ac | 0x61_94e8 | 0x61_01d0) {
+            self.set(reg, v);
+        }
+        true
+    }
+
     // ------------------------------------------------------------------------
     // I2C, bit by bit
 
     fn wired(&self, pads: u8, aux: bool) -> bool {
         // Pads 1 and 2 carry I2C or AUX, as told.
-        !matches!(pads, 1 | 2) || self.get(0xd970 + pads as u32 * 0x50) & 0xc003 == if aux { 2 } else { 0xc001 }
+        !matches!(pads, 1 | 2) || self.get(self.aux_at().1 + pads as u32 * 0x50) & 0xc003 == if aux { 2 } else { 0xc001 }
     }
 
     fn i2c(&self, bus: u32, lines: u32) {
@@ -570,7 +679,7 @@ impl Fake {
 
     fn aux_presence(&self, ch: u8) {
         let there = self.wired(ch, true) && self.mons.borrow().iter().any(|m| m.pads == ch && m.dp);
-        let reg = 0xd930 + ch as u32 * 0x50 + 0x28;
+        let reg = self.aux_at().0 + ch as u32 * 0x50 + 0x28;
         self.set(reg, self.get(reg) & !0x1000_0000 | (there as u32) << 28);
     }
 
@@ -625,6 +734,9 @@ impl Fake {
     /// The output resource connected to some pads, and its link.
     fn sor_at(&self, pads: u8) -> Option<(u32, u32)> {
         let half = (pads == 2) as u32;
+        if !self.chip.maxwell2() {
+            return Some((pads as u32, half));
+        }
         let v = self.get(0x61_2308 + pads as u32 * 0x100 + half * 0x80);
         (v & 0xf != 0).then(|| ((v & 0xf) - 1, v >> 4 & 1))
     }
@@ -654,9 +766,9 @@ impl Fake {
             && bw <= m.good
             && control >> 16 & 0xf == (1 << lanes) - 1
             && (control & 0x4000 != 0) == (cfg(0x101) & 0x80 != 0)
-            && self.get(0x61_c130 + link_at) & 0xf == (1 << lanes) - 1
+            && self.get(0x61_c130 + link_at) & 0xf == (0..lanes).fold(0, |m, i| m | 1 << self.lane(i))
             && cfg(0x600) & 3 != 2;
-        let pattern = self.get(if link == 0 { 0x61_c110 } else { 0x61_c12c } + at);
+        let pattern = self.get(if link == 0 || self.chip.0 < 0x110 { 0x61_c110 } else { 0x61_c12c } + at);
         let want = match cfg(0x102) & 0xf {
             0 => 0x1010_1010,
             n @ 1..=3 => n as u32 * 0x0101_0101,
@@ -670,7 +782,7 @@ impl Fake {
             let set = cfg(0x103 + i);
             // The drive registers must hold the table's row for it.
             let row = [0u32, 4, 7][(set & 3) as usize] + (set >> 3 & 3) as u32;
-            let has = |reg: u32| self.get(reg + link_at) >> (8 * i) & 0xff;
+            let has = |reg: u32| self.get(reg + link_at) >> (8 * self.lane(i)) & 0xff;
             assert_eq!((has(0x61_c118), has(0x61_c120)), (row, row + 64), "lane {i} driven otherwise than told");
             if set & 0x1b == m.drive {
                 out[i as usize / 2] |= if cfg(0x102) & 0xf == 1 { 1 } else { 7 } << (4 * (i & 1));
@@ -684,13 +796,21 @@ impl Fake {
     // The display engine
 
     fn start(&self, id: u32) {
-        assert_eq!(self.get(0x61_0010), 9);
         assert!(!self.unflushed.get(), "channel {id} started before its memory was flushed");
-        assert!(self.get(0x62_54e8) & 2 == 0, "the firmware still holds the engine");
+        let armed_at = if self.evo() {
+            assert_eq!(self.get(0x61_0010), (MEM >> 8) as u32 | 9);
+            assert!(self.get(0x61_94e8) & 2 == 0, "the firmware still holds the engine");
+            assert!((0..4).all(|h| self.get(0x61_04a0 + h * 0x10) & 0x1e_0003 == 0), "the firmware still swaps pictures");
+            0x64_0000
+        } else {
+            assert_eq!(self.get(0x61_0010), 9);
+            assert!(self.get(0x62_54e8) & 2 == 0, "the firmware still holds the engine");
+            0x68_8000
+        };
         let mut chans = self.chans.borrow_mut();
         // What the firmware armed carries over.
         let armed = if id == 0 {
-            self.regs.borrow().range(0x68_8000..0x69_0000).map(|(r, v)| (r - 0x68_8000, *v)).collect()
+            self.regs.borrow().range(armed_at + 0x80..armed_at + 0x8000).map(|(r, v)| (r - armed_at, *v)).collect()
         } else {
             BTreeMap::new()
         };
@@ -699,6 +819,11 @@ impl Fake {
     }
 
     fn ring(&self, id: u32) -> u64 {
+        if self.evo() {
+            let at = self.get(if self.chip.0 >= 0x132 { 0x61_1494 } else { 0x61_0494 });
+            assert_eq!(at & 3, 1, "the ring is not in video memory");
+            return ((at & !3) as u64) << 8;
+        }
         let (low, high) = (self.get(0x61_0b24 + id * 0x10), self.get(0x61_0b20 + id * 0x10));
         assert_eq!(low & 3, 1, "ring {id} not in video memory");
         (((high as u64) << 32 | low as u64) & !3) << 8
@@ -740,12 +865,16 @@ impl Fake {
             for i in 0..count {
                 let (m, v) = (method + i * 4, self.mem(ring + (get + 4 + i * 4) as u64));
                 assert!(method_known(self.chip, id, m), "channel {id}: method {m:#x} = {v:#x}");
+                if self.evo() && m == 0x80 {
+                    assert_eq!(v, 0, "waits for a channel that is not there");
+                    self.notify.set(self.asked(0, 0x84));
+                }
                 self.chans.borrow_mut().get_mut(&id).unwrap().regs.insert(m, v);
             }
             let mut chans = self.chans.borrow_mut();
             let c = chans.get_mut(&id).unwrap();
             c.get = get + 4 + count * 4;
-            if method == 0x200 {
+            if method == if self.evo() { 0x80 } else { 0x200 } {
                 c.held = true;
             }
         }
@@ -757,7 +886,7 @@ impl Fake {
         if !held(0) || self.step.get() != 0 {
             return;
         }
-        let named = self.asked(0, 0x21c);
+        let named = if self.evo() { 0 } else { self.asked(0, 0x21c) };
         for w in (0..32).filter(|w| named >> w & 1 != 0) {
             if !held(1 + w) {
                 return;
@@ -770,41 +899,50 @@ impl Fake {
         // Does an output or a clock change?
         let mut any = false;
         for h in 0..4u32 {
-            let differs = |m: u32| self.asked(0, m) != self.armed(0, m);
-            let or = (0..4).any(|s| {
-                let m = 0x300 + s * 0x20;
-                differs(m) && (self.asked(0, m) | self.armed(0, m)) >> h & 1 != 0
-            });
-            let raster = [0x2064, 0x2068, 0x206c, 0x2070, 0x200c].iter().any(|m| differs(m + h * 0x400));
+            let or = self.moves(h);
+            let (raster, stride) = if self.evo() { ([0x414, 0x418, 0x41c, 0x420, 0x450], 0x300) } else { ([0x2064, 0x2068, 0x206c, 0x2070, 0x200c], 0x400) };
+            let raster = raster.iter().any(|m| self.asked(0, m + h * stride) != self.armed(0, m + h * stride));
             let mask = (or as u32) << 12 | ((or || raster) as u32) << 16;
-            self.set(0x61_07ac + h * 4, mask);
+            self.set(self.about(h), mask);
             any |= mask != 0;
         }
         if any {
             self.step.set(1);
-            self.set(0x61_1c30, 1);
+            self.set(self.pending(), 1);
         } else {
             self.arm();
         }
     }
 
+    /// Whether a head gets or loses an output.
+    fn moves(&self, h: u32) -> bool {
+        (0..5).any(|s| {
+            // The older ones have an analog output, too.
+            let m = if !self.evo() { 0x300 + s * 0x20 } else if s == 4 { 0x180 } else { 0x200 + s * 0x20 };
+            self.asked(0, m) != self.armed(0, m) && (self.asked(0, m) | self.armed(0, m)) >> h & 1 != 0
+        })
+    }
+    /// What a supervisor is about, and which one it is.
+    fn about(&self, h: u32) -> u32 {
+        if self.evo() { 0x61_01d4 + h * 0x800 } else { 0x61_07ac + h * 4 }
+    }
+    fn pending(&self) -> u32 {
+        if self.evo() { 0x61_00ac } else { 0x61_1c30 }
+    }
+
     fn stepped(&self) {
         let step = self.step.get();
         assert!(step != 0, "a supervisor answered that nobody raised");
-        assert_eq!(self.get(0x61_1c30) & 7, 0, "answered before it was acknowledged");
+        assert_eq!(self.get(self.pending()) & 7, 0, "answered before it was acknowledged");
         if self.stuck.get() {
             return;
         }
         if step < 4 {
             self.step.set(step * 2);
-            self.set(0x61_1c30, step * 2);
+            self.set(self.pending(), step * 2);
             // The masks are still wanted.
             for h in 0..4u32 {
-                let was = (0..4).any(|s| {
-                    let m = 0x300 + s * 0x20;
-                    self.asked(0, m) != self.armed(0, m) && (self.asked(0, m) | self.armed(0, m)) >> h & 1 != 0
-                });
-                self.set(0x61_07ac + h * 4, if was { 0x1_1000 } else { 0 });
+                self.set(self.about(h), if self.moves(h) { 0x1_1000 } else { 0 });
             }
         } else {
             self.step.set(0);
@@ -813,7 +951,7 @@ impl Fake {
     }
 
     fn arm(&self) {
-        let named = self.asked(0, 0x21c);
+        let named = if self.evo() { 0 } else { self.asked(0, 0x21c) };
         {
             let mut chans = self.chans.borrow_mut();
             for (id, c) in chans.iter_mut() {
@@ -824,7 +962,12 @@ impl Fake {
                 }
             }
         }
-        if self.asked(0, 0x20c) & 1 << 12 != 0 {
+        if self.evo() {
+            assert_eq!(self.notify.get(), 1 << 31);
+            let (flags, start, _) = self.object(0, self.asked(0, 0x88));
+            assert_eq!(flags, 0x49);
+            self.vram.borrow_mut().insert(start, 1);
+        } else if self.asked(0, 0x20c) & 1 << 12 != 0 {
             let (flags, start, _) = self.object(0, self.asked(0, 0x208));
             assert_eq!(flags & 0xf, 5);
             self.vram.borrow_mut().insert(start, 2 << 30);
@@ -840,6 +983,21 @@ impl Fake {
 
     /// Finds a memory description by its handle, as the engine does.
     fn object(&self, chan: u32, handle: u32) -> (u32, u64, u64) {
+        if self.evo() {
+            let mut slot = (handle & 0x1ff) ^ (handle >> 9 & 0x1ff) ^ (handle >> 18 & 0x1ff) ^ handle >> 27 ^ chan << 5;
+            for _ in 0..0x200 {
+                let (h, c) = (self.mem(MEM + slot as u64 * 8), self.mem(MEM + slot as u64 * 8 + 4));
+                assert!(c != 0, "no object {handle:#x}");
+                if h == handle && c >> 27 == chan {
+                    assert_eq!(c & 0x1ff, 1);
+                    let at = MEM + (c >> 9 & 0x3_ffff) as u64;
+                    let w = |i: u64| self.mem(at + i * 4) as u64;
+                    return (w(0) as u32, w(1) << 8, (w(2) << 8) + 0x100);
+                }
+                slot = (slot + 1) & 0x1ff;
+            }
+            panic!("no object {handle:#x}");
+        }
         let base = (self.get(0x61_0014) as u64) << 16;
         assert_eq!(base, MEM);
         let mut slot = (handle & 0x3ff) ^ (handle >> 10 & 0x3ff) ^ (handle >> 20 & 0x3ff) ^ handle >> 30 ^ chan << 6;
@@ -873,35 +1031,40 @@ impl Fake {
             let (a, b) = (self.get(0xef18 + at), self.get(0xef04 + at));
             (n, frac, p, m) = (a >> 16, a as u16, b >> 16, b & 0xff);
         } else {
-            let a = self.get(0xef04 + at);
+            let at = if self.evo() { PLL + h * 0x800 } else { 0xef00 + at };
+            assert!(!self.evo() || self.get(at + 0xc) & 0x100 != 0);
+            let a = self.get(at + 4);
             (p, n, m) = (a >> 16, a >> 8 & 0xff, a & 0xff);
-            frac = (self.get(0xef10 + at) >> 16) as u16;
+            frac = (self.get(at + 0x10) >> 16) as u16;
         }
         27_000.0 * (n as f64 + (frac as i16 as f64 + 4096.0) / 8192.0) / (m * p) as f64
     }
 
     /// What a head shows, with every setting on the way checked.
     fn shown(&self, h: u32) -> Option<Shown> {
-        let mut on = (0..4u32).filter(|s| self.armed(0, 0x300 + s * 0x20) >> h & 1 != 0);
+        let evo = self.evo();
+        let sors = if evo { 0x200 } else { 0x300 };
+        let mut on = (0..4u32).filter(|s| self.armed(0, sors + s * 0x20) >> h & 1 != 0);
         let sor = on.next()?;
         assert!(on.next().is_none(), "two outputs on head {h}");
-        let control = self.armed(0, 0x300 + sor * 0x20);
+        let control = self.armed(0, sors + sor * 0x20);
         let proto = control >> 8 & 0xf;
-        let a = |m: u32| self.armed(0, m + h * 0x400);
+        let a = |m: u32| self.armed(0, m + h * if evo { 0x300 } else { 0x400 });
+        let [total, sync, end, start, hz, hz_too] = if evo { [0x414, 0x418, 0x41c, 0x420, 0x450, 0x458] } else { [0x2064, 0x2068, 0x206c, 0x2070, 0x200c, 0x2028] };
         let turing = self.chip.turing();
 
         // The raster, turned back into what an EDID says.
         let axis = |by: u32| {
             let g = |m: u32| a(m) >> by & 0x7fff;
-            let (total, sync, end, start) = (g(0x2064), g(0x2068), g(0x206c), g(0x2070));
+            let (total, sync, end, start) = (g(total), g(sync), g(end), g(start));
             let shown = start - end;
             let front = total - 1 - start;
             [shown, shown + front, shown + front + sync + 1, total]
         };
-        let khz = a(0x200c) / 1000;
+        let khz = a(hz) / 1000;
         let mode = (khz, axis(0), axis(16));
         assert!((self.pixel_khz(h) - khz as f64).abs() < khz as f64 / 2000.0, "head {h}: clock {} for {khz}", self.pixel_khz(h));
-        assert_eq!(a(0x2028), a(0x200c));
+        assert_eq!(a(hz_too), a(hz));
 
         let pads = (0..4u8).find(|p| self.sor_at(*p).is_some_and(|(s, _)| s == sor)).expect("pixels go nowhere");
         let mons = self.mons.borrow();
@@ -910,7 +1073,9 @@ impl Fake {
         assert!(self.get(0x61_c004 + sor * 0x800) & 1 != 0, "output resource asleep");
         let clock = self.get(0x61_2300 + sor * 0x800);
         assert_eq!(self.get(0x61_2200 + h * 0x800) & 0xf, 1);
-        let hdmi = self.get(0x61_65c0 + h * 0x800) & 0x4000_0000 != 0;
+        let (frames, hdmi_at) = if evo { (0x69_0000, 0x61_6798) } else { (0x6f_0000, 0x61_65c0) };
+        let (symbols, mark) = if evo { (0x61_6620, 0x61_6610) } else { (0x61_6568, 0x61_6550) };
+        let hdmi = self.get(hdmi_at + h * 0x800) & 0x4000_0000 != 0;
         // With the monitor pulled out in the meantime nobody complains.
         if let Some(m) = mons.iter().find(|m| m.pads == pads) {
             assert_eq!(m.dp, proto >= 8, "wrong kind of signal");
@@ -919,8 +1084,8 @@ impl Fake {
                 let lanes = m.dpcd[&0x101] & 0x1f;
                 assert!((0..lanes).all(|i| s[i as usize / 2] >> (4 * (i & 1)) & 7 == 7), "head {h}: untrained link");
                 assert!(!hdmi);
-                assert!(self.get(0x61_6568 + h * 0x800) & 0xffff != 0);
-                assert_eq!(self.get(0x61_6550 + h * 0x800) & 0x0800_0000, 0x0800_0000);
+                assert!(self.get(symbols + h * 0x800) & 0xffff != 0);
+                assert_eq!(self.get(mark + h * 0x800) & 0x0800_0000, 0x0800_0000);
             } else {
                 assert_eq!(hdmi, m.edid.len() > 128, "HDMI only for who asks");
                 let fast = khz > 340_000;
@@ -935,16 +1100,19 @@ impl Fake {
                 assert_eq!(dual, khz > 165_000 && !hdmi);
             }
             if hdmi {
-                let f = h * 0x400;
+                let f = frames + h * 0x400;
                 let (r, w) = (|r: u32| self.get(r + f), |r: u32, i: u32| self.get(r + f) >> (8 * i) & 0xff);
-                assert_eq!((r(0x6f_0000) & 1, r(0x6f_00c0) & 1, r(0x6f_0008)), (1, 1, 0x0d_0282));
+                assert_eq!((r(0) & 1, r(0x0c0) & 1, r(0x008)), (1, 1, 0x0d_0282));
                 let sum: u32 = [0x82, 2, 13].iter().sum::<u32>()
-                    + (0..4).map(|i| w(0x6f_000c, i) + w(0x6f_0014, i)).sum::<u32>()
-                    + (0..3).map(|i| w(0x6f_0010, i) + w(0x6f_0018, i)).sum::<u32>();
+                    + (0..4).map(|i| w(0x00c, i) + w(0x014, i)).sum::<u32>()
+                    + (0..3).map(|i| w(0x010, i) + w(0x018, i)).sum::<u32>();
                 assert_eq!(sum & 0xff, 0, "the picture's description");
             }
         }
 
+        if evo {
+            return Some(self.shown_evo(h, pads, mode));
+        }
         let output = [0, if proto >= 8 { 1 } else { 2 }, 3, 4][pads as usize];
         assert_eq!(a(0x2020), 1 << output);
         let depth = a(0x2004) >> 4 & 0xf;
@@ -977,6 +1145,35 @@ impl Fake {
         Some(Shown { pads, mode, picture: (address, pitch), area: (x, y, cw, ch), scaled_to })
     }
 
+    /// The rest of what the older engine must be told.
+    fn shown_evo(&self, h: u32, pads: u8, mode: Mode) -> Shown {
+        let a = |m: u32| self.armed(0, m + h * 0x300);
+        let pair = |v: u32| (v & 0xffff, v >> 16);
+        let depth = a(0x404) >> 6 & 0xf;
+        assert_eq!((a(0x404) & 1, depth, a(0x4a0) & 1), (1, if pads == 2 { 2 } else { 5 }, (pads == 2) as u32));
+        assert_eq!(a(0x408), 0x31ec_6000 | h << 25);
+        // The colour table.
+        assert_eq!(a(0x448), 0x8400_0000);
+        let (_, start, _) = self.object(0, a(0x45c));
+        let step = |i: u64| self.mem(start + ((a(0x44c) as u64) << 8) + i * 8) & 0xffff;
+        assert_eq!((step(0), step(1023), step(1024)), (0x6000, 0x9fff, 0x9fff));
+        assert!((1..1024).all(|i| step(i) > step(i - 1)));
+        // The picture.
+        let (flags, start, end) = self.object(0, a(0x474));
+        assert_eq!((flags, end), (0x49, VRAM));
+        assert_eq!((a(0x46c) >> 20, a(0x470)), (0x10, 0xcf00));
+        let (address, pitch) = (start + ((a(0x460) as u64) << 8), a(0x46c) & 0xf_ffff);
+        let (across, down) = pair(a(0x468));
+        assert_eq!(across * 4, pitch);
+        let ((x, y), (w, hh)) = (pair(a(0x4b0)), pair(a(0x4b8)));
+        assert!(x + w <= across && y + hh <= down);
+        assert!(address + (pitch * down) as u64 <= end);
+        let scaled_to = pair(a(0x4c0));
+        assert!(scaled_to.0 <= mode.1[0] && scaled_to.1 <= mode.2[0]);
+        assert_eq!((a(0x4c4), a(0x4c8)), (a(0x4c0), a(0x4c0)));
+        Shown { pads, mode, picture: (address, pitch), area: (x, y, w, hh), scaled_to }
+    }
+
     fn screen(&self) -> Vec<Shown> {
         (0..4).filter_map(|h| self.shown(h)).collect()
     }
@@ -985,6 +1182,17 @@ impl Fake {
 /// The methods the driver has a reason to use, by channel and family.
 fn method_known(chip: Chip, id: u32, m: u32) -> bool {
     let turing = chip.turing();
+    if !chip.volta() {
+        return match m {
+            0x80 | 0x84 | 0x88 | 0x180 | 0x200 | 0x220 | 0x240 | 0x260 => true,
+            0x400..=0xfff => matches!(
+                (m - 0x400) % 0x300 + 0x400,
+                0x404 | 0x408 | 0x410..=0x424 | 0x42c | 0x448 | 0x44c | 0x450..=0x458 | 0x45c | 0x460 | 0x468..=0x474
+                    | 0x480 | 0x48c | 0x494 | 0x498 | 0x4a0 | 0x4b0 | 0x4b8 | 0x4c0..=0x4c8 | 0x4d0 | 0x4d4
+            ),
+            _ => false,
+        };
+    }
     match id {
         0 => match m {
             0x200 | 0x208 | 0x20c | 0x218 | 0x21c => true,
@@ -1012,7 +1220,7 @@ fn method_known(chip: Chip, id: u32, m: u32) -> bool {
 // ----------------------------------------------------------------------------
 // Tests
 
-const CHIPS: [u16; 6] = [0x140, 0x162, 0x164, 0x168, 0x172, 0x174];
+const CHIPS: [u16; 11] = [0xe4, 0xf0, 0x117, 0x124, 0x134, 0x140, 0x162, 0x164, 0x168, 0x172, 0x174];
 const PICTURE: Surface = Surface { address: 128 * MIB, pitch: 4480, height: 1440 };
 
 fn open(f: &Rc<Fake>) -> Display<Rc<Fake>> {
@@ -1085,8 +1293,12 @@ fn hdmi_and_displayport() {
 
 #[test]
 fn many_changes() {
+    many(0x172);
+    many(0xe4);
+}
+fn many(chip: u16) {
     // Enough for every ring to start again a few times.
-    let f = Fake::new(0x172);
+    let f = Fake::new(chip);
     hdmi_monitor(&f);
     dp_monitor(&f);
     let mut d = open(&f);
@@ -1131,8 +1343,8 @@ fn laptop_panel() {
 
 #[test]
 fn dvi() {
-    for (mode, dual) in [(FHD, false), (QHD, true)] {
-        let f = Fake::new(0x140);
+    for (chip, mode, dual) in [0xe4, 0x117, 0x134, 0x140].into_iter().flat_map(|c| [(c, FHD, false), (c, QHD, true)]) {
+        let f = Fake::new(chip);
         f.plug(3, edid(mode, None, false), false);
         // The other DVI, on the connector that could do DisplayPort.
         f.plug(1, edid(FHD, None, false), false);
@@ -1141,8 +1353,9 @@ fn dvi() {
         d.show(&[(3, 0, 0, w, h), (1, 0, 0, 1920, 1080)], &PICTURE).unwrap();
         d.notes();
         assert_eq!(f.screen(), [expect(3, mode, (0, 0, w, h)), expect(1, FHD, (0, 0, 1920, 1080))]);
-        assert_eq!(f.get(0x61_c10c), 0);
-        assert_eq!(f.get(0x61_2300) & 1 != 0, dual);
+        let sor = f.sor_at(3).unwrap().0 * 0x800;
+        assert_eq!(f.get(0x61_c10c + sor), 0);
+        assert_eq!(f.get(0x61_2300 + sor) & 1 != 0, dual);
     }
 }
 
@@ -1152,6 +1365,11 @@ fn hdmi_two() {
         let f = Fake::new(chip);
         f.plug(0, edid(UHD, Some((68, true)), false), false);
         let mut d = open(&f);
+        if !f.chip.maxwell2() {
+            // Too fast for these.
+            assert_ne!(d.outputs()[0], Some((3840, 2160)));
+            continue;
+        }
         let fb = Surface { address: 128 * MIB, pitch: 3840, height: 2160 };
         d.show(&[(0, 0, 0, 3840, 2160)], &fb).unwrap();
         d.notes();
@@ -1162,7 +1380,7 @@ fn hdmi_two() {
 
 #[test]
 fn bad_cable() {
-    for chip in [0x140, 0x164, 0x174] {
+    for chip in [0xe4, 0x117, 0x134, 0x140, 0x164, 0x174] {
         let f = Fake::new(chip);
         dp_monitor(&f);
         f.mons.borrow_mut()[0].good = 0x0a;
@@ -1178,13 +1396,13 @@ fn bad_cable() {
         let e = d.show(&[(1, 0, 0, 2560, 1440)], &PICTURE).unwrap_err();
         assert!(e.contains("does not come up"), "{e}");
         assert!(f.screen().is_empty());
-        assert_eq!(f.get(0x61_2408) & 0x1f, 0);
+        assert!(!f.chip.maxwell2() || f.get(0x61_2408) & 0x1f == 0);
     }
 }
 
 #[test]
 fn plugging() {
-    for chip in [0x140, 0x164, 0x172] {
+    for chip in [0xf0, 0x124, 0x140, 0x164, 0x172] {
         let f = Fake::new(chip);
         hdmi_monitor(&f);
         let mut d = open(&f);
@@ -1210,7 +1428,15 @@ fn plugging() {
 }
 
 /// Puts a firmware's picture on the HDMI monitor: head 1, resource 2.
+/// Before the second Maxwell the monitor has resource 0 for good. The old
+/// ones also have something on the analog output.
 fn firmware(f: &Fake) {
+    if f.evo() {
+        f.set(if f.chip.maxwell2() { 0x64_0240 } else { 0x64_0200 }, 1 << 1 | 1 << 8);
+        f.set(0x64_0180, 1);
+        f.set(0x61_2308, 3);
+        return;
+    }
     f.set(0x68_8340, 1 << 1 | 1 << 8);
     f.set(0x61_2308, 3);
 }
@@ -1225,7 +1451,8 @@ fn from_the_firmware() {
         assert_eq!(d.firmware_heads(), Some(&[0usize][..]));
         assert!(d.is_firmware(&[(0, 0, 0, 1024, 768)]));
         assert!(!d.poll());
-        assert_eq!(f.get(0x62_54e8), 3, "left alone until asked");
+        let hold = if f.evo() { 0x61_94e8 } else { 0x62_54e8 };
+        assert_eq!(f.get(hold), 3, "left alone until asked");
         d.notes();
         d.show(&[(0, 0, 0, 1920, 1080)], &PICTURE).unwrap();
         quiet(&mut d);
@@ -1317,3 +1544,20 @@ fn damaged_bios() {
     }
 }
 
+
+#[test]
+fn uneven_memory() {
+    use crate::regs::vram_size;
+    for chip in CHIPS {
+        assert_eq!(vram_size(&Fake::new(chip), Chip(chip)), VRAM, "{chip:#x}");
+    }
+    // One cache slice less, as on the GTX 970: 3.5 GiB in a row.
+    let f = Fake::new(0x124);
+    f.set(0x2_1d70 + 12, 1);
+    assert_eq!(vram_size(&f, f.chip), 3584 * MIB);
+    // A partition missing, another one with half as much.
+    let f = Fake::new(0xe4);
+    f.set(0x2_2554, 1);
+    f.set(0x11_120c, 512);
+    assert_eq!(vram_size(&f, f.chip), 1536 * MIB);
+}
