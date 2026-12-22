@@ -793,6 +793,9 @@ piattaforma con la sua memoria. `acpi` nel Terminale ne stampa le righe
   kernel gli schiavi del suo bus (`i2c_bus`, che risponde «occupato» finché
   l'AML non ha finito) e aggiunge ognuno come figlio su `BUS_I2C`, con
   un'interfaccia per i trasferimenti.
+  Se il firmware ha lasciato il controller addormentato (D3hot, come su
+  alcuni portatili), il kernel lo sveglia prima di chiamare il driver
+  (`dev::pci::power_up`, per ogni funzione PCI).
 - **`i2chid`** parla il protocollo HID over I²C (`justi2c::hid`): accende,
   resetta, legge il descrittore dei report. Se è un touchpad di precisione
   (contatti con dito, confidenza, X, Y, numero di contatti, tempo di

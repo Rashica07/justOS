@@ -58,6 +58,7 @@ busybox ls -la             un programma installato (vedi "Installare programmi")
 | file e cartelle | i volumi montati: il "/" di Linux è la radice del volume corrente, così `/home/x` è `<volume>:/home/x` |
 | memoria | `brk` e `mmap` anonimo (il programma alloca e libera normalmente) |
 | memoria condivisa | `memfd_create` (con i sigilli di `F_ADD_SEALS`), `shm_open` in `/dev/shm`, `MAP_SHARED` anonimo: chi la mappa vede le stesse pagine, anche tra processi diversi dopo `fork` o passandosi il descrittore su un socket; anche un `MAP_SHARED` di un file: le stesse pagine per tutti i processi, che `read` e `write` vedono e che tornano nel file (con `msync`, `fsync` e quando l'ultima mappatura se ne va) |
+| lock dei file | `flock` (anche in attesa) e quelli di `fcntl` a intervalli di byte, del processo (con `F_GETLK` che dice di chi sono, e `EDEADLK` se due si aspettano a vicenda) o del file aperto (`F_OFD_SETLK`): due programmi con lo stesso database SQLite non si pestano i piedi |
 | orologio | `clock_gettime`, `gettimeofday`, `nanosleep`; `timerfd` (una volta o periodico, anche a un'ora assoluta), che `poll` ed `epoll` aspettano |
 | TLS | `arch_prctl(ARCH_SET_FS)` imposta la base del segmento FS del thread |
 | casualità | `getrandom` |
@@ -773,7 +774,7 @@ raccolta solo dall'elenco dei caratteri del registro, che nomina i soli
 caratteri di Wine, e Chromium, non trovando né quello né un ripiego,
 richiedeva il carattere di sistema all'infinito finché lo stack finiva
 (0xC00000FD all'apertura della prima finestra). Con
-`tools/linux/wine/dwrite-fonts-folder.patch` la raccolta prende anche i
+`tools/linux/wine/newer/dwrite.patch` la raccolta prende anche i
 caratteri copiati in `C:\windows\Fonts` (DejaVu, Liberation, Carlito,
 Caladea, Allo): Electron com'è pubblicato apre la sua finestra, e Visual
 Studio Code (l'installatore per utente, `/VERYSILENT`) si installa e apre
@@ -887,7 +888,8 @@ funziona.
 con `/VERYSILENT` e apre la pagina iniziale con Documento, Foglio di
 calcolo, Presentazione e PDF (`scripts/gui/winapps45.steps`). HandBrake
 (WPF) chiede il runtime desktop di .NET 10: con quello installato
-(`/install /quiet`) apre la sua finestra principale. Joplin (Electron)
+(`/install /quiet`) apre la sua finestra principale, nel suo aspetto scuro
+(il prefisso dice a Windows che il tema è scuro, `winelook.py`). Joplin (Electron)
 rifiuta gli switch che non conosce ("Unknown flag:
 --disable-gpu-compositing"), tranne `--disable-gpu`, e smette di leggerli
 alla prima parola senza trattino: `ntdll-chromium-nogpu.patch` gli passa
@@ -912,6 +914,19 @@ dal browser (`scripts/gui/winapps31.steps`). L'installatore con `--silent`
 ha un errore noto anche su Windows ("InconsistentInstallerState"): Discord si
 avvia comunque con `Discord.exe --squirrel-firstrun`.
 
+**Direct2D e DirectWrite.** Sono quelli di Wine 11.23, costruiti dentro Wine
+10.0, con quello che nessun Wine fa (`tools/linux/wine/newer/`): i 64 effetti
+di Windows 10 (sfocature, ombre, luci, matrici di colore, trasformazioni,
+fusioni, istogramma, tabelle di colore 3D) e quelli del programma, con i suoi
+shader di pixel e di calcolo; i livelli con maschera; i modi di fusione e di
+composizione; i gradienti in spazio lineare, i pennelli su maschere e reti di
+triangoli; le linee tratteggiate con punte e giunzioni; unione, intersezione,
+differenza, contorno e allargamento delle forme; i profili ICC dei contesti
+di colore. Mancano ancora l'inchiostro, le reti di sfumatura, l'SVG, i
+metafile e la stampa. `scripts/gui/src/d2deffects.cpp` li prova uno per uno,
+guardando i pixel. Con questo DirectWrite i programmi con Qt 6.11 (KeePassXC
+2.8) mostrano il testo.
+
 **Finestre minimizzate.** Il driver Wayland di Wine 10 non chiedeva mai di
 minimizzare una finestra: una finestra minimizzata dal suo programma (il
 suo pulsante, `ShowWindow(SW_MINIMIZE)`, o `start /min`) restava sullo
@@ -930,8 +945,8 @@ nella barra) torna sul desktop.
 | 7-Zip, Notepad++, WinSCP, PuTTY | si installano e si aprono, bordi giusti |
 | ShareX, Flow Launcher, ScreenToGif (WPF, .NET 8) | si aprono; ScreenToGif e Flow Launcher disegnano la propria barra del titolo (`OWN_TITLE`) |
 | PowerShell 7 | la console funziona |
-| Paint.NET 5.2 | chiede Windows 10 21H2: Wine dice ora 22H2 (`windows10-22h2.patch`); poi si ferma in Direct2D (`ID2D1Effect` rilasciato due volte) |
-| WinMerge 2.16 | si apre, con titolo e menu disegnati da sé; il menu è quasi vuoto |
+| Paint.NET 5.2 | chiede Windows 10 21H2: Wine dice ora 22H2 (`windows10-22h2.patch`); disegna la sua interfaccia con gli effetti di Direct2D e le animazioni di Windows (`uianimation-animate.patch`): in prova (`scripts/gui/paintnet.steps`) |
+| WinMerge 2.16 | si apre, con titolo e menu disegnati da sé |
 | Rainmeter | si installa e mostra il benvenuto e le skin |
 | Ditto | si installa |
 | OBS Studio 31 | mostra "Rilevato Wine" (OBS lo dice da sé); "Avvia comunque" va avanti |
@@ -939,9 +954,10 @@ nella barra) torna sul desktop.
 | Epic Games Launcher | si installa; senza rete verso i server di Epic resta sulla finestra iniziale |
 | Autodesk Fusion | con WebView2 installato prima (offline: l'installatore completo lancia quello di Edge, che fallisce con 0x80040c01) si installa; parte e mostra «Inizializzazione – Autodesk Fusion» con la barra. Usa la sua ICU (`icuuc.dll` con le funzioni C++: Wine ora preferisce quella del programma) e `bcp47langs.GetUserLanguages` (`bcp47langs-user-languages.patch`); poi la finestra si chiude durante l'inizializzazione |
 | Windows Terminal | esce subito: vuole XAML di WinRT |
-| PowerToys 0.102, UniGetUI | l'installatore si ferma (1603, 1) |
-| Rufus | esce subito |
-| KeePassXC 2.8, qBittorrent 5.3 (Qt 6.11) | KeePassXC chiede 8 GiB dopo la prima finestra e si ferma; il dialogo di qBittorrent resta senza testo. OBS (Qt 6 più vecchio) disegna bene |
+| PowerToys 0.103 | si installa e parte, poi dice di non riuscire a caricare un suo modulo (`PowerToys.FindMyMouse.dll`): in prova (`scripts/gui/winapps53.steps`) |
+| UniGetUI | si installa e apre la sua finestra; non trova sorgenti di pacchetti (niente winget), quindi l'elenco resta vuoto (`scripts/gui/winapps52.steps`) |
+| Rufus 4.16 | si apre; non vede chiavette (0 dispositivi), scriverne una non è provato |
+| KeePassXC 2.8, qBittorrent 5.3 (Qt 6.11) | si aprono e scrivono il loro testo (`scripts/gui/winapps51.steps`) |
 
 Una finestra di un programma che si chiude male (KeePassXC) non resta più
 sul desktop: justwl guarda ogni due secondi se il processo c'è ancora.

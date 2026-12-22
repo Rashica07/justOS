@@ -107,6 +107,8 @@ quello del processore. Provato solo in QEMU (`pit=off,hpet=off`).
 
 1. `acpi` mostra le righe `i2c` del touchpad; `log 200` le righe `i2cdw:`
    e `i2chid: … touchpad of … mm`.
+   Se il touchpad non va, servono queste due cose (e `dev`): dicono se
+   il firmware lo descrive, su quale controller, e chi non ha risposto.
 2. Puntatore: lento e veloce, senza scatti; nessun movimento quando si alza
    il dito.
 3. Tocco = clic, due dita = destro, tre = centrale; doppio tocco; tocco e

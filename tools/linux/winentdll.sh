@@ -120,6 +120,13 @@
 #    Direct3D devices of a program (Office draws on one, composes on another);
 #  - dxgi-sequential-keep-contents.patch: after a present the back buffer of a
 #    sequential swap chain holds the frame presented, which Office draws on;
+#  - dxgi-warp-adapter.patch: EnumWarpAdapter gives the first adapter; Paint.NET
+#    stopped without one;
+#  - windows.web-json.patch: Windows's JSON classes (Windows.Data.Json), with
+#    which the steps of PowerToys' setup write settings; objects and arrays
+#    returned E_NOTIMPL;
+#  - uianimation-animate.patch: Windows's animations (UIAnimation), which
+#    Paint.NET's controls fade with; Wine's returned E_NOTIMPL;
 #  - windows-storage-datawriter.patch: Windows.Storage.Streams.DataWriter,
 #    which Telegram Desktop creates when it starts (it closed at once
 #    without it); what is written is kept in memory;
@@ -174,8 +181,8 @@
 #    22H2, build 19045 (Wine 10.0 says 19043, 21H1; Paint.NET 5 wants
 #    21H2 or later); wine.inf's CurrentBuild, DisplayVersion and ReleaseId
 #    are set to the same at the end of this script.
-#  - dwrite-fonts-folder.patch (dwrite.dll, also for 32-bit programs):
-#    DirectWrite's system collection takes the fonts in %windir%\fonts
+#  - dwrite (also for 32-bit programs) is the one of the newer Wine, as
+#    d2d1 below, with newer/dwrite.patch: DirectWrite's system collection takes the fonts in %windir%\fonts
 #    that the registry's font list does not name, as Windows lists every
 #    font installed there; with only Wine's own, programs built on
 #    Chromium (Visual Studio Code, Discord, Steam) found no typeface and
@@ -183,6 +190,18 @@
 #  - bcp47langs-user-languages.patch (bcp47langs.dll): GetUserLanguages,
 #    the user's languages in one string (Autodesk Fusion and AutoCAD 2027
 #    ask at start and stopped there, a stub in Wine 10.0).
+#  - comctl32-toolbar-deleted-text.patch (comctl32.dll, also for 32-bit
+#    programs): a toolbar button got, deleted and inserted again, as MFC
+#    does to change one, keeps its text (WinMerge's menu bar was blank).
+#  - bcdboot-program.patch (bcdboot.exe, new): a version and nothing to do;
+#    Rufus reads its version at start and crashed without it.
+#  - d2d1 (Direct2D) is the one of a newer Wine (NEWER below: its folder of
+#    sources and its interfaces, put in Wine 10.0's sources and built with
+#    them), with the patches in tools/linux/wine/newer on top: Wine 10.0
+#    knows six of Direct2D's built-in effects and crashes when an effect's
+#    input is taken away (Paint.NET). No Wine draws effects, layers,
+#    blend modes or dashed lines, nor combines geometries:
+#    newer/d2d1/effect_render.c, effect_objects.c and geometry_ops.c do.
 #
 # The DLLs in DLLS32 are built for 32-bit programs too (i386-windows, used
 # by 32-bit programs in Wine's WoW64 mode), with a MinGW compiler for i686
@@ -219,11 +238,13 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 VERSION=10.0
 SUM=c5e0b3f5f7efafb30e9cd4d9c624b85c583171d33549d933cd3402f341ac3601
 WIN=$OUT/usr/lib/x86_64-linux-gnu/wine/x86_64-windows
+NEWER=11.23
+NEWER_SUM=b3eeee8837383b3eefb65e5b95851a2568d1dc54702cb100207dd0082b1a227f
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs"
-DLLS32="ntdll shell32 dwrite riched20"
-PROGRAMS="cmd taskkill winemenubuilder services"
+DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32 uianimation windows.web"
+DLLS32="ntdll shell32 dwrite riched20 d2d1 comctl32 uianimation"
+PROGRAMS="cmd taskkill winemenubuilder services bcdboot"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows
 
 [ -f "$WIN/ntdll.dll" ] || exit 0
@@ -269,7 +290,7 @@ fi
 mkdir -p "$CACHE"
 CACHE=$(cd "$CACHE" && pwd)
 # The build is kept for these patches: any change to them builds again.
-STAMP=$( (cat "$HERE"/wine/*.patch; echo "$DLLS / $DLLS32 / $PROGRAMS") | sha256sum | cut -c1-16)
+STAMP=$( (cat "$HERE"/wine/*.patch; cat "$HERE"/wine/newer/*.patch "$HERE"/wine/newer/d2d1/*; echo "$NEWER $DLLS / $DLLS32 / $PROGRAMS") | sha256sum | cut -c1-16)
 [ $WAYLAND = no ] || STAMP=$STAMP-wl
 [ $VK = --without-vulkan ] || STAMP=$STAMP-vk
 BUILT=$CACHE/dlls-$STAMP
@@ -287,6 +308,26 @@ if [ ! -d "$BUILT" ]; then
     for p in "$HERE"/wine/*.patch; do
         patch -d "$CACHE/src/wine-$VERSION" -p1 -s < "$p"
     done
+    # Direct2D of the newer Wine.
+    NEW=$CACHE/wine-$NEWER.tar.xz
+    if [ ! -f "$NEW" ] || ! echo "$NEWER_SUM  $NEW" | sha256sum -c --status; then
+        echo "winentdll: downloading wine-$NEWER.tar.xz"
+        curl -sSfL -o "$NEW.part" "https://dl.winehq.org/wine/source/${NEWER%%.*}.x/wine-$NEWER.tar.xz"
+        echo "$NEWER_SUM  $NEW.part" | sha256sum -c --status || { echo "winentdll: wine-$NEWER.tar.xz: wrong SHA-256" >&2; rm -f "$NEW.part"; exit 1; }
+        mv "$NEW.part" "$NEW"
+    fi
+    mkdir -p "$CACHE/src/newer"
+    tar -xJf "$NEW" -C "$CACHE/src/newer" --strip-components=1 "wine-$NEWER/dlls/d2d1" "wine-$NEWER/dlls/dwrite" "wine-$NEWER/include"
+    W=$CACHE/src/wine-$VERSION
+    cp "$CACHE"/src/newer/dlls/d2d1/*.[ch] "$W/dlls/d2d1/"
+    # Not freetype.c: dwrite.so is Debian's, of Wine 10.0.
+    rm "$CACHE/src/newer/dlls/dwrite/freetype.c"
+    cp "$CACHE"/src/newer/dlls/dwrite/*.[ch] "$W/dlls/dwrite/"
+    for i in d2d1_1 d2d1_2 d2d1_3 d2d1effects; do cp "$CACHE/src/newer/include/$i.idl" "$W/include/"; done
+    sed -i 's/^\tmesh\.c \\$/&\n\tsprite_batch.c \\/; s/^\teffect\.c \\$/&\n\teffect_objects.c \\\n\teffect_render.c \\/; s/^\tgeometry\.c \\$/&\n\tgeometry_ops.c \\/' "$W/dlls/d2d1/Makefile.in"
+    for p in "$HERE"/wine/newer/*.patch; do patch -d "$W" -p1 -s < "$p"; done
+    cp "$HERE"/wine/newer/d2d1/*.c "$W/dlls/d2d1/"
+    rm -rf "$CACHE/src/newer"
     GL=--without-opengl; WL=--without-wayland; UNIX=
     if [ $WAYLAND = yes ]; then
         DEB=$CACHE/$KHRONOS

@@ -32,6 +32,7 @@ pub mod calls;
 pub mod fd;
 mod inotify;
 mod itimer;
+mod locks;
 pub mod mm;
 mod netlink;
 pub mod ns;
@@ -83,6 +84,7 @@ pub mod err {
     pub const EBADF: i64 = 9;
     pub const ECHILD: i64 = 10;
     pub const EAGAIN: i64 = 11;
+    pub const EOVERFLOW: i64 = 75;
     pub const ENOMEM: i64 = 12;
     pub const EACCES: i64 = 13;
     pub const EFAULT: i64 = 14;
@@ -208,6 +210,7 @@ pub fn forget(pid: u32) {
         signal::forgotten(s);
     }
     drop(st);
+    locks::forget(pid);
     mm::sweep_shared();
     seccomp::forget(pid);
     // The end of a PID namespace's init ends the namespace.
@@ -1236,7 +1239,7 @@ fn dispatch(n: u64, a: [u64; 6]) -> i64 {
         62 => signal::sys_kill(a[0] as i32 as i64, a[1]),
         63 => sys_uname(a[0]),
         72 => fd::sys_fcntl(fd0, a[1], a[2]),
-        73 => 0, // flock
+        73 => locks::sys_flock(fd0, a[1] as u32),
         74 | 75 | 306 => fd::sys_fsync(fd0), // fsync, fdatasync, syncfs
         162 => {
             crate::fs::sync_all();
@@ -1561,6 +1564,9 @@ fn reset_for_exec() {
         closed
     });
     // Closed outside the state lock: closing a socket talks to the network.
+    for (d, _) in &closed {
+        locks::closed(d);
+    }
     drop(closed);
     // The old program's shared mappings of files go back to them.
     mm::sweep_shared();

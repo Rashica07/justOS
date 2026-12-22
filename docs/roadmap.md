@@ -104,9 +104,9 @@ llvmpipe lavora a 128 bit.
 | Cosa | Stato |
 |---|---|
 | Compositore con rettangoli sporchi, sfocatura, ombre, animazioni a tempo | ✅ (via processore) |
-| 60 fps nelle animazioni | 🟡 sì a risoluzioni normali; non garantito in 4K |
+| 60 fps nelle animazioni | 🟡 sì a risoluzioni normali; non garantito in 4K e 5K (in QEMU senza KVM, a 5120×2880: 20-24 ms in media per fotogramma, fino a 66) |
 | 120 Hz, VRR | ⬜ |
-| HiDPI (scala 2×) | ✅ automatica da 2560×1440, o scelta nelle Impostazioni |
+| HiDPI (scala 2×) | ✅ automatica da 2560×1440, o scelta nelle Impostazioni; provata fino a 5120×2880 in QEMU (VGA con `vgamem_mb=128`, `virtio-vga`), non su un monitor 5K vero |
 | Più monitor | ✅ con `virtiogpu`: principale, disposizione, *Duplica*, collegamento a caldo |
 | Barra dinamica (dock, launchpad, centro di controllo con Wi-Fi e Bluetooth, blocco con PIN, volume, notifiche, musica, spegnimento) | ✅ vetro sfocato solo sopra lo sfondo; sopra le finestre è scuro opaco |
 | Finestre: cornice chiara, 8 maniglie, genio nella barra, doppio clic per ingrandire, schermo intero con la barra nascosta | ✅ |

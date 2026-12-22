@@ -409,7 +409,12 @@ fn prepare(info: Info, deb: String, planned: (Plan, Vec<Source>)) -> Result<Prep
     let (plan, sources) = planned;
     let need = plan.installed_kib() * 1024 + plan.download_size() + SLACK;
     if free() < need {
-        return Err(format!("Non c'è abbastanza spazio: servono circa {} liberi.", size_text(need / 1024)));
+        let need = size_text(need / 1024);
+        // The live CD's disk is a little memory: another one is what helps.
+        if crate::install::medium() == crate::install::Medium::Cd {
+            return Err(format!("Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.", need));
+        }
+        return Err(format!("Non c'è abbastanza spazio: servono circa {} liberi.", need));
     }
     let existing = installed_version(&info.name);
     if plan.packages.len() > 1 {

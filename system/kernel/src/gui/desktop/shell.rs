@@ -27,16 +27,27 @@ use justshell::wm::Fullscreen;
 use justwifi::frame::Security;
 use justwifi::sta::State as WifiState;
 
-// just UI's colours: text at full, .62 and .42 white; fills of .07 and
+// just UI's colours: text at full, .71 and .63 white; fills of .07 and
 // .11 white; lines of .12 white; the brand violet, its green and red;
-// glass of rgba(16,18,26,.68) over the blurred wallpaper.
+// glass of rgba(16,18,26,.82) over the blurred wallpaper (as clear as
+// the text on it allows: `justkit::color`).
 
 /// The bar's colours: just UI's dark ones, turned over where the light
 /// theme reaches (the dock and the bar, when it is chosen: see
 /// `justkit::color::themed`). The lock screen and the launchpad, over the
 /// wallpaper, stay dark.
 pub(super) mod th {
-    use justkit::color::light;
+    use justkit::color::{self, light};
+
+    /// One of a (dark, light) pair.
+    #[inline]
+    fn pick(c: (u32, u32)) -> u32 {
+        if light() {
+            c.1
+        } else {
+            c.0
+        }
+    }
 
     /// A white at alpha `a` in the dark theme; black (a little weaker) in
     /// the light.
@@ -77,12 +88,12 @@ pub(super) mod th {
     /// Secondary text.
     #[inline]
     pub fn t2() -> u32 {
-        fg(0x9EFF_FFFF)
+        pick(color::BAR_TEXT_2)
     }
     /// Faint text.
     #[inline]
     pub fn t3() -> u32 {
-        fg(0x6BFF_FFFF)
+        pick(color::BAR_TEXT_3)
     }
     /// A surface on the glass.
     #[inline]
@@ -121,11 +132,7 @@ pub(super) mod th {
     /// The bar's glass over the blurred wallpaper.
     #[inline]
     pub fn glass() -> u32 {
-        if light() {
-            0xB8F4_F4F7
-        } else {
-            0xAD10_121A
-        }
+        pick(color::BAR_GLASS)
     }
     /// The bar's glass over a window (no blur there).
     #[inline]

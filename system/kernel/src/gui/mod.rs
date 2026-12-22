@@ -217,15 +217,20 @@ impl Display {
         let level = if DARK.load(core::sync::atomic::Ordering::Acquire) { 0 } else { brightness() };
         let dst = (self.fb.virt + y as u64 * self.fb.pitch as u64 + x as u64 * 4) as *mut u32;
         if level < 100 {
-            // Software brightness: every channel scaled down.
+            // Software brightness: every channel scaled down, a chunk at a
+            // time into a buffer that is then copied whole (the framebuffer
+            // takes long writes best).
             let k = level * 256 / 100;
-            for (i, &p) in src.iter().enumerate() {
-                let (r, g, b) = ((p >> 16) & 0xFF, (p >> 8) & 0xFF, p & 0xFF);
-                let p = ((r * k) >> 8) << 16 | ((g * k) >> 8) << 8 | (b * k) >> 8;
-                let v = self.convert(p);
+            let plain = self.fb.shift == (16, 8, 0);
+            let mut chunk = [0u32; 256];
+            for (n, part) in src.chunks(chunk.len()).enumerate() {
+                for (out, &p) in chunk.iter_mut().zip(part) {
+                    let p = justgfx::gfx::dim(p, k);
+                    *out = if plain { p } else { self.convert(p) };
+                }
                 // SAFETY: the caller keeps row y, columns x..x + len, on
-                // the mapped framebuffer.
-                unsafe { dst.add(i).write_volatile(v) };
+                // the mapped framebuffer; `part` is within that row.
+                unsafe { core::ptr::copy_nonoverlapping(chunk.as_ptr(), dst.add(n * chunk.len()), part.len()) };
             }
         } else if self.fb.shift == (16, 8, 0) {
             // SAFETY: as above.
