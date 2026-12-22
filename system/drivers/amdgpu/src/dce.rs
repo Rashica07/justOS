@@ -1,11 +1,12 @@
-//! AMD's display engine before DCN, called DCE: Vega's 12.0.
+//! AMD's display engine before DCN, called DCE: Vega's 12.0 and Polaris'
+//! 11.2.
 //!
 //! A pipe is whole here: its controller (CRTC) makes the timing and reads the
 //! picture through its own memory interface (DMIF), plane (DCP), scaler,
 //! line buffer and blender. This file has those; the outputs are DCN's, in
 //! `dcn_out.rs`, and `dcn.rs` calls one or the other. The timing and the
 //! controllers' start and stop are programs of the video BIOS, as in Linux's
-//! `dce120_timing_generator.c`, which this follows with `dce_mem_input.c`,
+//! `dce120_timing_generator.c` and `dce112_hwseq.c`, which this follows with `dce_mem_input.c`,
 //! `dce_transform.c`, `dce_opp.c` and `dce110_hwseq.c` (all MIT licensed).
 //! Never run on a real card.
 
@@ -16,6 +17,7 @@ use alloc::format;
 use alloc::string::String;
 
 /// The video BIOS's programs.
+const POWER_GATING: u8 = 13;
 const ENABLE_CRTC: u8 = 35;
 const SET_TIMING: u8 = 49;
 
@@ -42,11 +44,30 @@ impl<C: Card> Dcn<C> {
         self.v.name.starts_with("DCE")
     }
 
+    /// Polaris (RX 400 and 500), whose video BIOS is of the older kind.
+    pub(crate) fn polaris(&self) -> bool {
+        self.v.name == "DCE 11.2"
+    }
+
+    /// Tells the video BIOS what to do with pipe `p`'s power: 0 on, 7 get
+    /// ready.
+    pub(crate) fn dce_gate(&mut self, p: usize, what: u32) {
+        if let Err(e) = self.crtc_program(POWER_GATING, &mut [p as u32 | what << 8, 0, 0, 0, 0]) {
+            self.note(e);
+        }
+        if get!(self, DVMM_PTE_REQ[0], HFLIP_PTEREQ_PER_CHUNK_INT) != 4 || get!(self, DVMM_PTE_REQ[0], HFLIP_PTEREQ_PER_CHUNK_MULTIPLIER) != 4 {
+            set!(self, DVMM_PTE_REQ[0], MAX_PTEREQ_TO_ISSUE: 255, HFLIP_PTEREQ_PER_CHUNK_INT: 4, HFLIP_PTEREQ_PER_CHUNK_MULTIPLIER: 4);
+        }
+    }
+
     fn crtc_program(&mut self, index: u8, args: &mut [u32]) -> Result<(), String> {
         self.atom.run(&mut self.c, index, args).map_err(|e| format!("the video BIOS's program {index}: {e:?}"))
     }
 
     pub(crate) fn dce_power(&mut self, p: usize) {
+        if self.polaris() {
+            self.dce_gate(p, 0);
+        }
         // The firmware's text mode must not come back.
         wr!(self, D1VGA_CONTROL[p], 0);
         set!(self, DCFE0_DCFE_CLOCK_CONTROL[p], DCFE_CLOCK_ENABLE: 1);
@@ -89,13 +110,15 @@ impl<C: Card> Dcn<C> {
                 PSTATE_CHANGE_WATERMARK_MASK: set,
                 STUTTER_EXIT_SELF_REFRESH_WATERMARK_MASK: set,
                 STUTTER_ENTER_SELF_REFRESH_WATERMARK_MASK: set,
+                NB_PSTATE_CHANGE_WATERMARK_MASK: set,
             );
             put!(self, DMIF_PG0_DPG_PIPE_URGENCY_CONTROL[p], URGENCY_LOW_WATERMARK: 0xffff, URGENCY_HIGH_WATERMARK: 0xffff);
             put!(self, DMIF_PG0_DPG_PIPE_URGENT_LEVEL_CONTROL[p], URGENT_LEVEL_LOW_WATERMARK: 0xffff, URGENT_LEVEL_HIGH_WATERMARK: 0xffff);
             // No self refresh and no change of the memory's clock.
-            set!(self, DMIF_PG0_DPG_PIPE_STUTTER_CONTROL[p], STUTTER_ENABLE: 0);
+            set!(self, DMIF_PG0_DPG_PIPE_STUTTER_CONTROL[p], STUTTER_ENABLE: 0, STUTTER_EXIT_SELF_REFRESH_WATERMARK: 0xffff);
             set!(self, DMIF_PG0_DPG_PIPE_STUTTER_CONTROL2[p], STUTTER_EXIT_SELF_REFRESH_WATERMARK: 0xffff, STUTTER_ENTER_SELF_REFRESH_WATERMARK: 0xffff);
             set!(self, DMIF_PG0_DPG_PIPE_LOW_POWER_CONTROL[p], PSTATE_CHANGE_ENABLE: 0);
+            set!(self, DMIF_PG0_DPG_PIPE_NB_PSTATE_CHANGE_CONTROL[p], NB_PSTATE_CHANGE_ENABLE: 0);
         }
     }
 
@@ -108,6 +131,7 @@ impl<C: Card> Dcn<C> {
             GRPH_DEPTH: 2,
             GRPH_FORMAT: 0,
             GRPH_SW_MODE: 0,
+            GRPH_ARRAY_MODE: 1,
             GRPH_SE_ENABLE: 0,
             GRPH_COLOR_EXPANSION_MODE: 1,
             GRPH_ADDRESS_TRANSLATION_ENABLE: 0,

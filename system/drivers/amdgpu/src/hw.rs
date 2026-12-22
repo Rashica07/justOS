@@ -332,6 +332,7 @@ pub fn parse_discovery(bin: &[u8]) -> Result<Vec<Ip>, &'static str> {
 /// The graphics generation of a GC (graphics and compute) block version.
 pub fn gc_family(major: u8, minor: u8) -> Option<&'static str> {
     Some(match (major, minor) {
+        (8, _) => "Polaris (Radeon RX 400 and 500)",
         (9, _) => "Vega (GCN 5)",
         (10, 1) => "RDNA1 (Radeon RX 5000)",
         (10, 3) => "RDNA2",
@@ -380,6 +381,29 @@ pub fn vega(device: u16) -> Option<Vec<Ip>> {
     ])
 }
 
+/// The same for Polaris (RX 400 and 500), whose registers all count from 0.
+pub fn polaris(device: u16) -> Option<Vec<Ip>> {
+    let (gc, display) = match device {
+        // Polaris 10 and 20, and the one inside Intel's Kaby Lake-G.
+        0x67c0..=0x67c2 | 0x67c4 | 0x67c7..=0x67ca | 0x67cc | 0x67cf | 0x67d0 | 0x67df | 0x6fdf => ((8, 0, 3), (11, 2, 0)),
+        0x694c | 0x694e | 0x694f => ((8, 0, 3), (11, 2, 0)),
+        // Polaris 11 and 12: a pipe less.
+        0x67e0 | 0x67e1 | 0x67e3 | 0x67e7..=0x67e9 | 0x67eb | 0x67ef | 0x67ff => ((8, 0, 4), (11, 2, 1)),
+        0x6980 | 0x6981 | 0x6985..=0x6987 | 0x6995 | 0x6997 | 0x699f => ((8, 0, 4), (11, 2, 1)),
+        _ => return None,
+    };
+    let ip = |hw_id, version| Ip { hw_id, instance: 0, version, bases: alloc::vec![0; 5] };
+    Some(alloc::vec![ip(hwid::GC, gc), ip(hwid::MMHUB, (8, 1, 0)), ip(hwid::DMU, display), ip(hwid::SMUIO, (7, 1, 3))])
+}
+
+/// Polaris' CONFIG_MEMSIZE, in MiB, and MC_VM_FB_LOCATION, where its video
+/// memory is: first and last 16 MiB.
+pub const POLARIS_MEMSIZE: u32 = 0x150a;
+pub const POLARIS_FB_LOCATION: u32 = 0x809;
+/// The index of its flash's own index and data registers.
+pub const POLARIS_ROM_INDEX: u32 = 0xc060_0010;
+pub const POLARIS_ROM_DATA: u32 = 0xc060_0014;
+
 /// RCC_DEV0_EPF0_STRAP0, with the chip's revision.
 pub const RAVEN_STRAP: u32 = 0xd2f;
 
@@ -387,10 +411,12 @@ pub const RAVEN_STRAP: u32 = 0xd2f;
 // The display engine and the video BIOS
 
 /// The registers of display engine `version` and how many pipes it was made
-/// with; 12 is DCE, before DCN. Those from 3.1 on leave their transmitters to a microcontroller: see
+/// with; 11 and 12 are DCE, before DCN. Those from 3.1 on leave their transmitters to a microcontroller: see
 /// [`display_firmware`].
 pub fn display_engine(version: (u8, u8, u8)) -> Option<(&'static dcn_regs::Version, usize)> {
     Some(match version {
+        (11, 2, 0) => (&dcn_regs::DCE_11_2, 6),
+        (11, 2, 1) => (&dcn_regs::DCE_11_2, 5),
         (1, 0, 0) => (&dcn_regs::DCN_1_0, 4),
         (1, 0, 1) => (&dcn_regs::DCN_1_0, 3),
         (2, 0, 0) => (&dcn_regs::DCN_2_0_0, 6),
@@ -474,6 +500,7 @@ pub fn memory_place(version: (u8, u8, u8)) -> Option<(usize, u32, u32, u32)> {
 /// The index and data registers of the video BIOS's flash (SMUIO segment 0).
 pub fn rom_place(version: (u8, u8, u8)) -> Option<(u32, u32)> {
     match version {
+        (7, 1, 3) => Some((0x1ac, 0x1ad)),
         (9, 0, 0 | 1) => Some((0x28, 0x29)),
         (11, 0, 0 | 2 | 3 | 4 | 7 | 8) => Some((0xe4, 0xe5)),
         (11, 0, 6 | 10 | 11) | (11, 5, 0) | (13, 0, 1 | 2 | 9 | 10) => Some((0xe5, 0xe6)),
@@ -840,6 +867,12 @@ mod tests {
             assert!(rom_place(find_ip(&l, hwid::SMUIO).unwrap().version).is_some());
         }
         assert_eq!(vega(0x67df), None);
+        for (device, pipes) in [(0x67df, 6), (0x67ff, 5), (0x699f, 5)] {
+            let l = polaris(device).unwrap();
+            assert_eq!(display_engine(find_ip(&l, hwid::DMU).unwrap().version).map(|e| (e.0.name, e.1)), Some(("DCE 11.2", pipes)));
+            assert!(rom_place(find_ip(&l, hwid::SMUIO).unwrap().version).is_some());
+        }
+        assert_eq!(polaris(0x687f), None);
     }
 
     #[test]
@@ -940,7 +973,7 @@ mod tests {
         assert_eq!(find_ip(&ips, hwid::MP0).unwrap().bases, vec![0x16000]);
         assert_eq!(gc_family(10, 3), Some("RDNA2"));
         assert_eq!(gc_family(11, 0), Some("RDNA3 (Radeon RX 7000)"));
-        assert_eq!(gc_family(8, 0), None);
+        assert_eq!(gc_family(7, 0), None);
         let mut bad = b.clone();
         bad[0x120] ^= 1;
         assert_eq!(parse_discovery(&bad), Err("discovery checksum mismatch"));

@@ -216,7 +216,14 @@ fn video_bios(r: &Regs, device: u32, at: u32) -> Option<(Vec<u8>, &'static str)>
         }
     }
     let (index, data) = amd_gpu::rom_place(amd_gpu::find_ip(&r.ips, hwid::SMUIO)?.version)?;
-    r.w(hwid::SMUIO, 0, index, 0);
+    if index == 0x1ac {
+        // Through the SMU's registers on Polaris.
+        r.wr(index, amd_gpu::POLARIS_ROM_INDEX);
+        r.wr(data, 0);
+        r.wr(index, amd_gpu::POLARIS_ROM_DATA);
+    } else {
+        r.w(hwid::SMUIO, 0, index, 0);
+    }
     let mut b = Vec::new();
     b.extend_from_slice(&r.r(hwid::SMUIO, 0, data).to_le_bytes());
     let n = amd_gpu::bios_len(&b)?;

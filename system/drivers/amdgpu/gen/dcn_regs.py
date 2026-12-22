@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VERSIONS = ["1_0", "2_0_0", "2_1_0", "3_0_0", "3_0_1", "3_0_2", "3_0_3",
             "3_1_2", "3_1_4", "3_1_5", "3_1_6", "3_2_0", "3_2_1"]
 # The engines before DCN.
-OLD = ["DCE_12_0"]
+OLD = ["DCE_12_0", "DCE_11_2"]
 # What they call otherwise.
 ALIAS = {"OTG0_PIXEL_RATE_CNTL": "CRTC0_PIXEL_RATE_CNTL"}
 # Left out of the headers; from Linux's dcn31_resource.h (segment, offset).

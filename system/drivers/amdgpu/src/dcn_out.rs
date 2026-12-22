@@ -18,6 +18,7 @@ use alloc::vec;
 use alloc::vec::Vec;
 
 // ATOM tables.
+const DATA_I2C: usize = 10;
 const DATA_GPIO: usize = 12;
 const DATA_DISPLAY_OBJECTS: usize = 22;
 const SET_PIXEL_CLOCK: u8 = 12;
@@ -62,11 +63,21 @@ pub struct Output {
     hpd: Option<usize>,
     /// The fastest DisplayPort rate (kHz of a symbol), and whether the
     /// connector takes HDMI at 6 Gbit/s.
-    max_rate: u32,
+    pub(crate) max_rate: u32,
     hdmi_6g: bool,
     /// Transmitter initialised by this driver.
     ready: bool,
     pub sink: Option<Sink>,
+}
+
+/// A connector as the video BIOS lists it: its kind and its encoder's, the
+/// register of its DDC line, the bit of its hot plug pin, what the encoder can.
+struct Connector {
+    object: u16,
+    encoder: u16,
+    line: Option<u32>,
+    hpd: Option<u8>,
+    caps: u32,
 }
 
 #[derive(Clone, Debug)]
@@ -156,8 +167,10 @@ impl<C: Card> Dcn<C> {
 
     pub(crate) fn find_outputs(&mut self) -> Result<(), String> {
         let (at, major, minor) = self.atom.table(DATA_DISPLAY_OBJECTS).ok_or("the video BIOS lists no connectors")?;
-        // 1.5 is the same without the encoders' records.
-        if !matches!((major, minor), (1, 4 | 5)) {
+        // 1.5 is the same without the encoders' records, 1.1 and 1.3 are of
+        // before Vega.
+        let older = matches!((major, minor), (1, 1 | 3));
+        if !older && !matches!((major, minor), (1, 4 | 5)) {
             return Err(format!("the video BIOS lists its connectors in an unknown way ({major}.{minor})"));
         }
         match (self.atom.command(TRANSMITTER), self.atom.command(SET_PIXEL_CLOCK)) {
@@ -166,14 +179,8 @@ impl<C: Card> Dcn<C> {
             _ if self.recent() => {}
             other => return Err(format!("the video BIOS's tables are of unknown versions: {other:?}")),
         }
-        let start = at;
-        for i in 0..self.atom.u8(start + 6).unwrap_or(0) as usize {
-            let p = start + 8 + i * 16;
-            let word = |n: usize| self.atom.u16(p + n * 2).unwrap_or(0);
-            let (object, records, encoder, enc_records, tag) = (word(0), word(1), word(2), word(4), word(6));
-            if tag == 0 || object == 0 {
-                continue;
-            }
+        let list = if older { self.older_connectors(at) } else { self.connectors(at, minor) };
+        for Connector { object, encoder, line, hpd, caps } in list {
             let kind = match object & 0xff {
                 1..=4 => Kind::Dvi,
                 12 => Kind::Hdmi,
@@ -200,14 +207,8 @@ impl<C: Card> Dcn<C> {
             if !has!(self, DIG0_DIG_BE_CNTL[phy]) {
                 continue;
             }
-            let i2c = self.record(start + records as usize, records, 1).and_then(|r| self.atom.u8(r + 2));
-            let pin = self.record(start + records as usize, records, 2).and_then(|r| self.atom.u8(r + 2));
-            let caps = match minor {
-                4 => self.record(start + enc_records as usize, enc_records, 20).and_then(|r| self.atom.u32(r + 2)).unwrap_or(0),
-                _ => 8 | 4,
-            };
-            let line = i2c.and_then(|id| self.gpio(id)).and_then(|(reg, _)| (0..6).find(|&n| addr!(self, DC_GPIO_DDC1_A[n]) == Some(reg)));
-            let hpd = pin.and_then(|id| self.gpio(id)).and_then(|(_, bit)| [0, 8, 16, 24, 26, 28].iter().position(|&b| b == bit));
+            let line = line.and_then(|reg| (0..6).find(|&n| addr!(self, DC_GPIO_DDC1_A[n]) == Some(reg)));
+            let hpd = hpd.and_then(|bit| [0, 8, 16, 24, 26, 28].iter().position(|&b| b == bit));
             self.outs.push(Output {
                 kind,
                 object: object as u8,
@@ -217,7 +218,7 @@ impl<C: Card> Dcn<C> {
                 hpd,
                 max_rate: if caps & 8 != 0 {
                     810_000
-                } else if caps & 1 != 0 {
+                } else if caps & 2 != 0 {
                     540_000
                 } else {
                     270_000
@@ -236,6 +237,58 @@ impl<C: Card> Dcn<C> {
             self.note(s);
         }
         Ok(())
+    }
+
+    fn connectors(&self, start: usize, minor: u8) -> Vec<Connector> {
+        let mut list = Vec::new();
+        for i in 0..self.atom.u8(start + 6).unwrap_or(0) as usize {
+            let p = start + 8 + i * 16;
+            let word = |n: usize| self.atom.u16(p + n * 2).unwrap_or(0);
+            let (object, records, encoder, enc_records, tag) = (word(0), word(1), word(2), word(4), word(6));
+            if tag == 0 || object == 0 {
+                continue;
+            }
+            let pin = |kind| self.record(start + records as usize, records, kind).and_then(|r| self.atom.u8(r + 2)).and_then(|id| self.gpio(id));
+            let caps = match minor {
+                4 => self.record(start + enc_records as usize, enc_records, 20).and_then(|r| self.atom.u32(r + 2)).unwrap_or(0),
+                _ => 8 | 4,
+            };
+            list.push(Connector { object, encoder, line: pin(1).map(|p| p.0), hpd: pin(2).map(|p| p.1), caps });
+        }
+        list
+    }
+
+    /// The same from the lists before Vega's: connectors and encoders apart,
+    /// each connector with the encoders that may feed it.
+    fn older_connectors(&self, start: usize) -> Vec<Connector> {
+        let word = |at: usize| self.atom.u16(at).unwrap_or(0);
+        let objects = |n: usize| {
+            let table = start + word(start + n) as usize;
+            let count = if word(start + n) == 0 { 0 } else { self.atom.u8(table).unwrap_or(0) as usize };
+            (0..count).map(move |i| table + 4 + i * 8)
+        };
+        let mut list = Vec::new();
+        for p in objects(6) {
+            let (object, sources, records) = (word(p), word(p + 2), word(p + 4));
+            if object == 0 || sources == 0 || self.atom.u8(start + sources as usize).unwrap_or(0) == 0 {
+                continue;
+            }
+            let encoder = word(start + sources as usize + 1);
+            let find = |kind| self.record(start + records as usize, records, kind).and_then(|r| self.atom.u8(r + 2));
+            // The line's number in the table of I2C lines.
+            let line = find(1).and_then(|id| {
+                let (at, 1, _) = self.atom.table(DATA_I2C)? else { return None };
+                let entry = 4 + (id & 0xf) as usize * 27;
+                (entry + 27 <= word(at) as usize).then(|| word(at + entry + 6) as u32)
+            });
+            let hpd = find(2).and_then(|id| {
+                let (at, 1, _) = self.atom.table(DATA_GPIO)? else { return None };
+                (4..word(at) as usize).step_by(4).map(|n| at + n).find(|&p| self.atom.u8(p + 3) == Some(id)).and_then(|p| self.atom.u8(p + 2))
+            });
+            let caps = objects(10).find(|&e| word(e) == encoder).and_then(|e| self.record(start + word(e + 4) as usize, word(e + 4), 20)).map_or(0, |r| word(r + 2));
+            list.push(Connector { object, encoder, line, hpd, caps: caps as u32 });
+        }
+        list
     }
 
     /// A record of kind `kind` in the list at `at`.

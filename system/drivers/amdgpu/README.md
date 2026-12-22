@@ -38,6 +38,7 @@ la parte che le schede con DCE hanno diversa.
 
 | Motore | Schede |
 | --- | --- |
+| DCE 11.2 | RX 400 e 500 (Polaris 10, 11, 12), grafica Vega M dei Core Kaby Lake-G |
 | DCE 12.0, 12.1 | RX Vega 56 e 64, Radeon VII (Vega 10, 12, 20) |
 | DCN 1.0 | Ryzen 2000 e 3000 con grafica Vega (Raven, Picasso) |
 | DCN 2.0 | RX 5000 (Navi 10, 12, 14) |
@@ -54,8 +55,10 @@ la parte che le schede con DCE hanno diversa.
   addestramento del collegamento, schermi eDP; EDID via I2C e AUX.
 - Finché la disposizione chiesta è quella del firmware non si tocca niente;
   poi il desktop sta in un framebuffer del driver (64 o 96 MiB).
-- Le Vega, Raven e Picasso non hanno la tabella di discovery: si riconoscono
-  dal numero PCI. Con DCE anche i tempi del monitor li imposta un programma
+- Polaris, le Vega, Raven e Picasso non hanno la tabella di discovery: si
+  riconoscono dal numero PCI. Il BIOS video di Polaris ha le tabelle dei
+  connettori, dei pin e dei clock nel formato vecchio, che il driver legge a
+  parte. Con DCE anche i tempi del monitor li imposta un programma
   del BIOS video, come in Linux. I DPP di Raven e Picasso restano a metà di DISPCLK sopra i 400 MHz, se il
   firmware non ne usa già uno a clock pieno: un monitor 4K a 60 Hz può
   ricevere una misura più bassa.
@@ -84,8 +87,8 @@ copia su una chiavetta).
 - Le code compute e SDMA per i programmi, gli interrupt (IH), il reset, la
   gestione dei consumi, il video.
 - Il motore grafico delle altre generazioni AMD.
-- I monitor delle schede con DCE più vecchi (RX 400 e 500 e precedenti) e con DCN
-  3.5 e successivi (Ryzen AI 300, RX 9000): lì resta lo schermo del firmware.
+- I monitor delle schede con DCE più vecchi (prima delle RX 400) e con DCN 3.5
+  e successivi (Ryzen AI 300, RX 9000): lì resta lo schermo del firmware.
 - DisplayPort MST, DSC, HDR, frequenze sopra quelle che i clock del firmware
   reggono; un secondo adattatore AMD tiene lo schermo del firmware.
 

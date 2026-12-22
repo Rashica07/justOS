@@ -16,11 +16,12 @@ use std::sync::{Arc, Mutex};
 
 const BASE: [u32; 5] = [0x12, 0xC0, 0x34C0, 0x9000, 0x0240_3C00];
 /// Where the BIOS's programs leave their parameters.
-const TRANSMITTER: u32 = 0x4000;
-const CLOCK: u32 = 0x4010;
-const STREAM: u32 = 0x4020;
-const CRTC: u32 = 0x4030;
-const TIMING: u32 = 0x4040;
+const TRANSMITTER: u32 = 0xf000;
+const CLOCK: u32 = 0xf010;
+const STREAM: u32 = 0xf020;
+const CRTC: u32 = 0xf030;
+const TIMING: u32 = 0xf040;
+const GATE: u32 = 0xf050;
 
 const HD: Timing = Timing { clock_khz: 148_500, h: [1920, 2008, 2052, 2200], v: [1080, 1084, 1089, 1125], hsync_positive: true, vsync_positive: true };
 
@@ -356,7 +357,7 @@ impl Card for Fake {
             }
             return;
         }
-        if (STREAM..TIMING + 6).contains(&a) {
+        if (STREAM..=GATE).contains(&a) {
             let word = |s: &State, a: u32| s.mem[&a];
             use regs::{CRTC0_CRTC_BLANK_CONTROL as B, CRTC0_CRTC_CONTROL as R};
             if a == STREAM + 2 {
@@ -507,6 +508,44 @@ fn bios(ddc: [u32; 2], hpd: u32) -> Vec<u8> {
     b
 }
 
+/// The same video BIOS as cards before Vega have it.
+fn older(b: &mut [u8], ddc: [u32; 2], hpd: u32) {
+    fn put(b: &mut [u8], at: usize, v: &[u16]) {
+        for (i, v) in v.iter().enumerate() {
+            b[at + i * 2..][..2].copy_from_slice(&v.to_le_bytes());
+        }
+    }
+    b[0x304 + 27 * 2..][..2].fill(0);
+    b[0x500..0x800].fill(0);
+    // Power gating.
+    put(b, 0x204 + 13 * 2, &[0x4f0]);
+    b[0x4f0..][..12].copy_from_slice(&[12, 0, 2, 1, 0, 4, 1, 1, GATE as u8, (GATE >> 8) as u8, 0, 91]);
+    // Clocks, in units of 10 kHz.
+    put(b, 0x304 + 4 * 2, &[0x500]);
+    put(b, 0x500, &[100, 0x202]);
+    put(b, 0x500 + 20, &[(365_000u32 & 0xffff) as u16, (365_000u32 >> 16) as u16]);
+    put(b, 0x500 + 82, &[2_700]);
+    // I2C lines 1 and 2, hot plug pins.
+    put(b, 0x304 + 10 * 2, &[0x580]);
+    put(b, 0x580, &[4 + 27 * 3, 0x101]);
+    put(b, 0x584 + 27 + 6, &[ddc[0] as u16]);
+    put(b, 0x584 + 54 + 6, &[ddc[1] as u16]);
+    put(b, 0x304 + 12 * 2, &[0x600]);
+    put(b, 0x600, &[12, 0x101, hpd as u16, 1 << 8, hpd as u16, 8 | 2 << 8]);
+    // Connectors at 0x20, encoders at 0x40, their sources and records after.
+    put(b, 0x700, &[0x100, 0x301, 0, 0x20, 0, 0x40, 0, 0]);
+    (b[0x720], b[0x740]) = (2, 2);
+    for (i, (connector, encoder)) in [(0x3113u16, 0x211eu16), (0x310c, 0x221e)].into_iter().enumerate() {
+        let (n, sources, records) = (i as u8, 0x60 + i as u16 * 4, 0x70 + i as u16 * 0x20);
+        put(b, 0x724 + i * 8, &[connector, sources, records, 0]);
+        put(b, 0x744 + i * 8, &[encoder, 0, records + 0x10, 0]);
+        b[0x700 + sources as usize] = 1;
+        b[0x700 + sources as usize + 1..][..2].copy_from_slice(&encoder.to_le_bytes());
+        b[0x700 + records as usize..][..10].copy_from_slice(&[1, 4, 0x91 + n, 0, 2, 4, 1 + n, 0, 0xff, 0]);
+        b[0x710 + records as usize..][..6].copy_from_slice(&[20, 4, 6, 0, 0xff, 0]);
+    }
+}
+
 fn old(v: &Version) -> bool {
     v.name.starts_with("DCE")
 }
@@ -568,7 +607,11 @@ fn card_with(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]))
     s.set(DIG0_DIG_BE_CNTL::REG, 0, DIG0_DIG_BE_CNTL::DIG_FE_SOURCE_SELECT, 1);
     s.set(DP0_DP_LINK_CNTL::REG, 0, DP0_DP_LINK_CNTL::DP_LINK_TRAINING_COMPLETE, 1);
     s.set(DP0_DP_VID_STREAM_CNTL::REG, 0, DP0_DP_VID_STREAM_CNTL::DP_VID_STREAM_ENABLE, 1);
-    let mut rom = bios([s.at(DC_GPIO_DDC1_A::REG, 0), s.at(DC_GPIO_DDC1_A::REG, 1)], 0x5db5);
+    let ddc = [s.at(DC_GPIO_DDC1_A::REG, 0), s.at(DC_GPIO_DDC1_A::REG, 1)];
+    let mut rom = bios(ddc, 0x5db5);
+    if v.name == "DCE 11.2" {
+        older(&mut rom, ddc, 0x5db5);
+    }
     let mut dmub = None;
     if recent(v) {
         // Paths without an encoder's records, and programs nobody may run.
@@ -591,7 +634,8 @@ fn card_with(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]))
     (fake, d)
 }
 
-const ALL: [&Version; 14] = [
+const ALL: [&Version; 15] = [
+    &regs::DCE_11_2,
     &regs::DCE_12_0,
     &regs::DCN_1_0,
     &regs::DCN_2_0_0,
@@ -762,15 +806,29 @@ fn raven_keeps_the_firmwares_full_clock() {
 }
 
 #[test]
-fn vega_lights_two_monitors() {
+fn vega_and_polaris_light_two_monitors() {
+    for v in [&regs::DCE_12_0, &regs::DCE_11_2] {
+        dce_lights_two_monitors(v);
+    }
+}
+
+fn dce_lights_two_monitors(v: &'static Version) {
     use regs::*;
-    let (fake, d) = card(&DCE_12_0, 540_000);
+    let (fake, d) = card(v, 540_000);
     let mut d = d.unwrap();
+    assert_eq!(d.ref_khz, if v.name == "DCE 11.2" { 27_000 } else { 100_000 });
+    assert!(d.outs.iter().all(|o| o.max_rate == if v.name == "DCE 11.2" { 540_000 } else { 810_000 }));
     let fb = Surface { address: 0x80_0400_0000, pitch: 3840, height: 1080 };
     d.show(&[(0, 0, 0, 1920, 1080), (1, 1920, 0, 1280, 720)], &fb).unwrap_or_else(|e| panic!("{e} {:?}", d.notes));
     assert_eq!(d.lit.len(), 2, "{:?}", d.notes);
     {
         let s = fake.0.borrow();
+        if v.name == "DCE 11.2" {
+            // Linear, and the second pipe's power was the last switched on.
+            assert_eq!(s.f(DCP0_GRPH_CONTROL::REG, 0, DCP0_GRPH_CONTROL::GRPH_ARRAY_MODE), 1);
+            assert_eq!(s.f(DVMM_PTE_REQ::REG, 0, DVMM_PTE_REQ::MAX_PTEREQ_TO_ISSUE), 255);
+            assert_eq!(s.mem[&GATE] & 0xffff, 1);
+        }
         for n in 0..2 {
             assert_eq!(s.f(CRTC0_CRTC_CONTROL::REG, n, CRTC0_CRTC_CONTROL::CRTC_MASTER_EN), 1);
             assert_eq!(s.f(CRTC0_CRTC_BLANK_CONTROL::REG, n, CRTC0_CRTC_BLANK_CONTROL::CRTC_BLANK_DATA_EN), 0);
