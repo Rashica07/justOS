@@ -64,7 +64,7 @@ AX210 (`8087:0032`), Realtek RTL8852BE (`13d3:3571`).
 5. Stacca l'adattatore durante un trasferimento, riattaccalo: il sistema
    resta vivo e la rete torna. Sospendi e risveglia.
 
-## Schede di rete cablate (`alc`, `msk`, `bge`)
+## Schede di rete cablate (`alc`, `msk`, `bge`, `aq`)
 
 1. `log 200` mostra il chip giusto e il MAC stampato sulla scheda o
    sull'etichetta del computer, poi la velocità del collegamento.
@@ -78,6 +78,9 @@ AX210 (`8087:0032`), Realtek RTL8852BE (`13d3:3571`).
 6. Broadcom dei server (BCM5717–5720, 5761, 5762): con la gestione remota
    (iDRAC, iLO condivisi con la porta) accesa, resta raggiungibile mentre
    justOS gira e dopo un riavvio?
+7. Aquantia/Marvell AQtion (`aq`): il registro dà la versione del firmware
+   (`aq: AQC …, firmware …`)? La velocità è quella dello switch anche a
+   2,5, 5 e 10 Gbit? Un trasferimento lungo a piena velocità regge?
 
 ## Touchpad e touchscreen I²C (`i2cdw`, `i2chid`)
 
