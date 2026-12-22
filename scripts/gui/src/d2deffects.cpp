@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <initguid.h>
 #include <d3d11.h>
+#include <d3d11_4.h>
 #include <dxgi.h>
 #include <d2d1.h>
 #include <wincodec.h>
@@ -921,6 +922,70 @@ static void geometries(void)
     path->Release();
 }
 
+/* Direct3D's newer interfaces, which Paint.NET asks its device for. */
+static void newer_interfaces(void)
+{
+    D3D11_RASTERIZER_DESC2 rd = {}, got;
+    D3D11_TEXTURE2D_DESC td = {4, 4, 1, 1, DXGI_FORMAT_B8G8R8A8_UNORM, {1, 0}, D3D11_USAGE_DEFAULT, D3D11_BIND_RENDER_TARGET};
+    const FLOAT red[4] = {1, 0, 0, 1};
+    ID3D11RasterizerState2 *rs = NULL, *again = NULL;
+    ID3D11DeviceContext4 *ctx = NULL;
+    ID3D11DeviceContext3 *imm3 = NULL, *deferred = NULL;
+    ID3D11CommandList *list = NULL;
+    D3D11_MAPPED_SUBRESOURCE map;
+    ID3D11Texture2D *t = NULL, *read = NULL;
+    ID3D11RenderTargetView *rtv = NULL;
+    ID3D11Device5 *dev = NULL;
+    HANDLE event;
+
+    check_true("ID3D11Device5", SUCCEEDED(d3d->QueryInterface(IID_ID3D11Device5, (void **)&dev)) && dev);
+    if (!dev) return;
+    dev->GetImmediateContext3(&imm3);
+    check_true("GetImmediateContext3", imm3 && (void *)imm3 == (void *)imm);
+    check_true("ID3D11DeviceContext4", SUCCEEDED(imm->QueryInterface(IID_ID3D11DeviceContext4, (void **)&ctx)) && ctx);
+    rd.FillMode = D3D11_FILL_SOLID; rd.CullMode = D3D11_CULL_BACK; rd.DepthClipEnable = TRUE; rd.DepthBias = 7;
+    check_true("CreateRasterizerState2", SUCCEEDED(dev->CreateRasterizerState2(&rd, &rs)) && rs);
+    if (rs)
+    {
+        rs->GetDesc2(&got);
+        check_true("GetDesc2", got.DepthBias == 7 && got.CullMode == D3D11_CULL_BACK && !got.ConservativeRaster);
+        dev->CreateRasterizerState2(&rd, &again);
+        check_true("the same state twice", again == rs);
+    }
+    dev->CreateTexture2D(&td, NULL, &t);
+    td.Usage = D3D11_USAGE_STAGING; td.BindFlags = 0; td.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+    dev->CreateTexture2D(&td, NULL, &read);
+    dev->CreateRenderTargetView((ID3D11Resource *)t, NULL, &rtv);
+    check_true("CreateDeferredContext3", SUCCEEDED(dev->CreateDeferredContext3(0, &deferred)) && deferred);
+    if (deferred && ctx && rtv && read)
+    {
+        deferred->ClearRenderTargetView(rtv, red);
+        deferred->CopyResource((ID3D11Resource *)read, (ID3D11Resource *)t);
+        check_true("FinishCommandList", SUCCEEDED(deferred->FinishCommandList(FALSE, &list)) && list);
+        if (list) ctx->ExecuteCommandList(list, FALSE);
+        event = CreateEventA(NULL, TRUE, FALSE, NULL);
+        ctx->Flush1(D3D11_CONTEXT_TYPE_ALL, event);
+        check_true("Flush1's event", WaitForSingleObject(event, 5000) == WAIT_OBJECT_0);
+        CloseHandle(event);
+        if (SUCCEEDED(ctx->Map((ID3D11Resource *)read, 0, D3D11_MAP_READ, 0, &map)))
+        {
+            check_true("what the deferred context drew", *(DWORD *)map.pData == 0xffff0000);
+            ctx->Unmap((ID3D11Resource *)read, 0);
+        }
+        else check_true("Map", 0);
+    }
+    if (list) list->Release();
+    if (deferred) deferred->Release();
+    if (rtv) rtv->Release();
+    if (read) read->Release();
+    if (t) t->Release();
+    if (again) again->Release();
+    if (rs) rs->Release();
+    if (ctx) ctx->Release();
+    if (imm3) imm3->Release();
+    dev->Release();
+}
+
 int main(void)
 {
     HRESULT (WINAPI *create)(D2D1_FACTORY_TYPE, REFIID, const D2D1_FACTORY_OPTIONS *, void **);
@@ -957,6 +1022,7 @@ int main(void)
     lists_and_layers();
     gradients_and_masks();
     geometries();
+    newer_interfaces();
     printf("d2deffects: %d checks, %d bad\n", done, bad);
     return bad;
 }

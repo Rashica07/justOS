@@ -118,6 +118,11 @@
 #    it at start) from the Windows zones, with IANA names mapped as CLDR does;
 #  - d3d11-shared-resources.patch: textures shared by handle between the
 #    Direct3D devices of a program (Office draws on one, composes on another);
+#  - d3d11-version5.patch: the device and its context up to ID3D11Device5 and
+#    ID3D11DeviceContext4, as in the newer Wine (its d3d11 as a whole needs its
+#    wined3d too), with the contexts, Flush1 and rasterizer states working and
+#    fences, tiles and the views' newer descriptions refused; Paint.NET closed
+#    without them;
 #  - dxgi-sequential-keep-contents.patch: after a present the back buffer of a
 #    sequential swap chain holds the frame presented, which Office draws on;
 #  - dxgi-warp-adapter.patch: EnumWarpAdapter gives the first adapter; Paint.NET
