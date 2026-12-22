@@ -306,6 +306,14 @@ monitor e risponde come il codec di Skylake; le parti di AMD, NVIDIA e
 Broadwell le provano soltanto i test del driver o niente. Mai provato su
 una scheda vera.
 
+La metà che sta nella scheda grafica la scrivono `intelgpu` (dalla 0.6.0),
+`amdgpu` (dalla 0.10.0, `src/audio.rs`) e `nvgpu` (dalla 0.4.0, in
+`src/sor.rs`), solo per i monitor che accendono loro: con l'immagine
+lasciata dal firmware il suono del monitor non c'è finché non si cambia
+misura o disposizione. `nvgpu` fa anche comparire la funzione audio delle
+schede che il firmware lascia nascosta, e quando non tutte le uscite della
+scheda portano il suono le tiene per i monitor con gli altoparlanti.
+
 Il kernel converte ogni suono al formato dell'uscita (frequenza, canali) e
 applica il volume da sé: un driver audio dichiara un solo formato e lascia
 il guadagno dell'hardware fisso. Un driver video descrive il framebuffer

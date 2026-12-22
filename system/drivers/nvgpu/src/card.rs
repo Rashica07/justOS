@@ -172,6 +172,8 @@ pub struct Display<R: Regs> {
     lit: Vec<Lit>,
     /// The connectors the firmware lit, until the driver takes over.
     firmware: Option<Vec<usize>>,
+    /// The output resources that carry sound.
+    sound: u8,
 }
 
 const HOTPLUG: [u8; 7] = [0x07, 0x08, 0x51, 0x52, 0x5e, 0x5f, 0x60];
@@ -225,7 +227,9 @@ impl<R: Regs> Display<R> {
                 on.extend(ports.iter().position(|p| p.outputs.contains(&(o as u8))));
             }
         }
-        let mut d = Display { c, engine, ports, lit: Vec::new(), firmware: Some(on) };
+        sor::show_sound_card(&c.r);
+        let sound = sor::with_sound(&c.r, chip);
+        let mut d = Display { c, engine, ports, lit: Vec::new(), firmware: Some(on), sound };
         for p in 0..d.ports.len() {
             d.ports[p].found = d.detect(p);
             let port = &d.ports[p];
@@ -473,6 +477,9 @@ impl<R: Regs> Display<R> {
     fn dark(&mut self, p: usize) {
         let Some(i) = self.lit.iter().position(|l| l.port == p) else { return };
         let s = self.lit.remove(i).setup;
+        if self.sound & 1 << s.sor != 0 {
+            sor::sound_off(&self.c.r, self.c.chip, s.head, s.sor, s.dp.is_some());
+        }
         if let Err(e) = self.engine.off(&self.c, s.head, s.sor) {
             self.c.note(e);
         }
@@ -495,7 +502,11 @@ impl<R: Regs> Display<R> {
             let panels = self.ports.iter().filter(|p| p.panel).flat_map(|p| &p.outputs);
             !panels.fold(0, |m, &o| m | own(&c.outs[o as usize]))
         };
-        let id = free(self.engine.sors() & sors, &|l| l.setup.sor).ok_or("no free output resource")?;
+        // Those that carry sound are for the monitors that play it.
+        let eld = &f.monitor.eld;
+        let (sors, loud) = (self.engine.sors() & sors, if eld.is_empty() { !self.sound } else { self.sound });
+        let id = free(sors & loud, &|l| l.setup.sor).or_else(|| free(sors, &|l| l.setup.sor)).ok_or("no free output resource")?;
+        let eld = if self.sound & 1 << id != 0 { eld.clone() } else { Vec::new() };
         c.using[id as usize].set(Some(f.output));
         let link = if out.link & 1 != 0 { 1 } else { 2 };
         route(&c.r, c.chip, &out, Some((id, link)));
@@ -531,7 +542,11 @@ impl<R: Regs> Display<R> {
             }
         }
         self.lit.push(Lit { port: p, setup });
-        self.engine.on(&self.c, &setup, area, fb)
+        self.engine.on(&self.c, &setup, area, fb)?;
+        if !eld.is_empty() {
+            sor::sound_on(&self.c.r, self.c.chip, head, id, setup.dp.is_some(), &eld);
+        }
+        Ok(())
     }
 
     fn train(&self, out: &Output, id: u8, link: u8, head: u8, sink: &Sink, khz: u32) -> Option<Link> {

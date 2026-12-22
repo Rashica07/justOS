@@ -55,6 +55,11 @@ macro_rules! wr {
         $d.raw_write($crate::dcn_regs::$r::REG, ($n) as usize, v)
     }};
 }
+macro_rules! rd {
+    ($d:expr, $r:ident[$n:expr]) => {
+        $d.raw_read($crate::dcn_regs::$r::REG, ($n) as usize)
+    };
+}
 /// Waits for a field to read a value, at most so many microseconds.
 macro_rules! wait {
     ($d:expr, $r:ident[$n:expr], $f:ident == $v:expr, $us:expr) => {
@@ -73,7 +78,7 @@ macro_rules! addr {
         $d.at($crate::dcn_regs::$r::REG, ($n) as usize)
     };
 }
-pub(crate) use {addr, get, has, nth, put, set, wait, wr};
+pub(crate) use {addr, get, has, nth, put, rd, set, wait, wr};
 
 /// The test pattern generator's "bars", all of one colour.
 const SOLID: u32 = 4;
@@ -129,6 +134,8 @@ pub struct Dcn<C: Card> {
     pub(crate) pipes: Vec<usize>,
     pub(crate) outs: Vec<Output>,
     pub(crate) lit: Vec<Lit>,
+    /// Whose sound goes through which of the codec's endpoints.
+    pub(crate) sound: Vec<(usize, usize)>,
     /// DCN 1.0: the DPPs run at half of DISPCLK.
     half: bool,
     /// The display microcontroller, on the engines that have one to talk to.
@@ -353,6 +360,7 @@ impl<C: Card> Dcn<C> {
             pipes: Vec::new(),
             outs: Vec::new(),
             lit: Vec::new(),
+            sound: Vec::new(),
             half: false,
             plls: Vec::new(),
             firmware: None,
@@ -418,12 +426,20 @@ impl<C: Card> Dcn<C> {
             divider(get!(self, DENTIST_DISPCLK_CNTL[0], DENTIST_DPPCLK_WDIVIDER))
         };
         self.disp_khz = 4 * vco / disp.max(dpp);
+        if self.older() {
+            // Only the sound asks for it: the video BIOS sees to the pixels.
+            let did = get!(self, DENTIST_DISPCLK_CNTL[0], DENTIST_DPREFCLK_WDIVIDER);
+            if did != 0 {
+                self.dp_ref_khz = 4 * vco / divider(did);
+            }
+        }
         if self.oldest() {
             // It has a PLL of its own, which the video BIOS starts at this.
             self.disp_khz = match self.atom.table(4) {
                 Some((at, 2, 2)) => self.atom.u32(at + 40).filter(|v| (10_000..100_000).contains(v)).map_or(400_000, |v| v * 10),
                 _ => 400_000,
             };
+            self.dp_ref_khz = self.disp_khz;
             self.note(format!("DCE 6.0: reference {} kHz, DISPCLK {} kHz", self.ref_khz, self.disp_khz));
             self.disp_khz = (self.disp_khz as u64 * 100 / 115) as u32;
             return Ok(());
@@ -996,11 +1012,13 @@ impl<C: Card> Dcn<C> {
             self.start_timing(p);
         }
         self.front_end(output, p, &t);
+        self.sound_ready(output, &t);
         self.lit.push(Lit { output, pipe: p, timing: t });
         if let Err(e) = self.link_up(output, &t) {
             self.dark(output);
             return Err(e);
         }
+        self.sound_on(output);
         self.note(format!(
             "{}: {}x{} at {} Hz, {} kHz, pipe {p}, transmitter {}",
             self.outs[output].name(),
@@ -1017,6 +1035,7 @@ impl<C: Card> Dcn<C> {
     pub(crate) fn dark(&mut self, output: usize) {
         let Some(k) = self.lit.iter().position(|l| l.output == output) else { return };
         let l = self.lit.remove(k);
+        self.sound_off(output);
         let phy = self.outs[output].phy;
         if matches!(self.outs[output].sink, Some(Sink::Dp(_))) || get!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE) == 0 {
             self.dp_blank(phy);

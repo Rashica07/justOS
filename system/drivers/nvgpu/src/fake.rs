@@ -56,6 +56,24 @@ fn edid(m: Mode, hdmi: Option<(u8, bool)>, six_bits: bool) -> Vec<u8> {
     b
 }
 
+/// The same monitor with speakers.
+fn loud(mut e: Vec<u8>) -> Vec<u8> {
+    if e.len() == 128 {
+        e[126] = 1;
+        e[127] = e[127].wrapping_sub(1);
+        e.resize(256, 0);
+        e[128..131].copy_from_slice(&[2, 3, 4]);
+    }
+    let at = 128 + e[130] as usize;
+    let blocks = [0x26, 0x09, 0x07, 0x07, 0x0f, 0x7f, 0x07, 0x83, 0x4f, 0, 0];
+    e[at..at + blocks.len()].copy_from_slice(&blocks);
+    e[130] += blocks.len() as u8;
+    e[131] |= 0x40;
+    e[255] = 0;
+    e[255] = e[128..].iter().fold(0u8, |a, x| a.wrapping_sub(*x));
+    e
+}
+
 // ----------------------------------------------------------------------------
 // The video BIOS
 
@@ -277,6 +295,8 @@ pub struct Fake {
     /// The supervisor step the engine waits in, and the heads it is about.
     step: Cell<u32>,
     marks: RefCell<Vec<(u8, u8)>>,
+    /// What the sound function read, by output resource and head.
+    elds: RefCell<BTreeMap<(u32, u32), Vec<u8>>>,
     /// Breaks: the engine never gets past a supervisor.
     stuck: Cell<bool>,
     /// The older core's wish to be told, as it was at the update.
@@ -316,6 +336,7 @@ impl Fake {
             chans: Default::default(),
             step: Cell::new(0),
             marks: Default::default(),
+            elds: Default::default(),
             stuck: Cell::new(false),
             notify: Cell::new(0),
         };
@@ -503,6 +524,26 @@ impl Fake {
                     }
                 }
             }
+            0x10_ec00..=0x10_ed7f => {
+                let at = reg - 0x10_ec00;
+                let key = (at / 0x30, at % 0x30 / 4 % 4);
+                match at % 0x30 {
+                    0..=0xf => {
+                        let mut elds = self.elds.borrow_mut();
+                        let e = elds.entry(key).or_default();
+                        assert_eq!(v >> 8, e.len() as u32 % 0x60);
+                        if e.len() == 0x60 {
+                            e.clear();
+                        }
+                        e.push(v as u8);
+                    }
+                    0x10..=0x1f => {
+                        assert!(v & 0x8000_0000 != 0, "the sound function is not told");
+                        self.set(reg, v & 3);
+                    }
+                    _ => panic!("write to register {reg:#x}"),
+                }
+            }
             0x68_0000 => self.kick(0, v),
             0x69_0000..=0x6d_1fff if reg & 0xfff == 0 => self.kick((reg - 0x69_0000) / 0x1000 + 1, v),
             0x68_0100..=0x68_ffff | 0x69_0001..=0x6d_1fff => panic!("the engine's own state written: {reg:#x}"),
@@ -520,6 +561,7 @@ impl Fake {
                 let known = matches!(
                     reg,
                     0x1700
+                        | 0x8_8488
                         | 0xd604
                         | 0xd610..=0xd68c
                         | 0x2_1200..=0x2_127c
@@ -532,8 +574,9 @@ impl Fake {
                         | 0x61_0b20..=0x61_0f3c
                         | 0x61_1cc0..=0x61_1cf4
                         | 0x61_1d80..=0x61_1db4
-                        | 0x61_2200..=0x61_3aff
-                        | 0x61_6550..=0x61_7dff
+                        | 0x61_2200..=0x61_3bff
+                        | 0x61_6528
+                        | 0x61_6548..=0x61_7dff
                         | 0x61_c10c..=0x61_ddff
                         | 0x64_0000..=0x64_0fff
                         | 0x6f_0000..=0x6f_0fff
@@ -574,12 +617,12 @@ impl Fake {
             0x61_0010 | 0x61_0090 | 0x61_00a0 | 0x61_00b0 | 0x61_4140..=0x61_5953 | 0x69_0000..=0x69_0fff => {}
             0x61_01b4..=0x61_1a3f if matches!(reg & 0x7ff, 0x1b4..=0x1c0 | 0x1d4 | 0x9b4..=0x9c0) => {}
             0x61_2200..=0x61_3bff if self.chip.maxwell2() || !matches!(reg & 0x7f, 8) => {}
-            0x61_6308..=0x61_7fff if matches!(reg & 0x7ff, 0x308 | 0x610 | 0x620 | 0x624 | 0x798) => {}
+            0x61_6308..=0x61_7fff if matches!(reg & 0x7ff, 0x308 | 0x548 | 0x610 | 0x618 | 0x620 | 0x624 | 0x798) => {}
             0x63_01c4..=0x63_1fff if reg & 0x7ff == 0x1c4 => {}
             0x61_c004 | 0x61_c034 => return false,
             0x61_c5bc..=0x61_ddbc if reg & 0x7ff == 0x5bc => assert!(self.chip.maxwell2()),
             0x61_c104..=0x61_ddff => return false,
-            0x1700 | 0xd610..=0xd68c | 0xd604 => return false,
+            0x1700 | 0xd610..=0xd68c | 0xd604 | 0x8_8488 | 0x10_ec00..=0x10_ed7f => return false,
             _ if reg & !0x3800 == MARK => return false,
             _ => panic!("write to register {reg:#x}"),
         }
@@ -1289,6 +1332,86 @@ fn hdmi_and_displayport() {
         assert_eq!(marks(&f), [0x11, 0x12, 0x34]);
         quiet(&mut d);
     }
+}
+
+impl Fake {
+    /// The outputs the sound function knows of: which connector's, over
+    /// DisplayPort or not, with what description.
+    fn heard(&self) -> Vec<(u8, bool, Vec<u8>)> {
+        let mut out = Vec::new();
+        for (s, h) in (0..8).flat_map(|s| (0..4).map(move |h| (s, h))) {
+            if self.get(0x10_ec10 + s * 0x30 + h * 4) & 1 == 0 {
+                continue;
+            }
+            assert_eq!(self.get(0x10_ec10 + s * 0x30 + h * 4), 3, "a description not said valid");
+            let (device, dp) = if self.evo() { (0x61_6548, 0x61_6618) } else { (0x61_6528, 0x61_6560) };
+            assert_eq!(self.get(device + h * 0x800) & 0x70, h << 4);
+            let pads = (0..4).find(|p| self.sor_at(*p).is_some_and(|(at, _)| at == s)).expect("sound goes nowhere");
+            out.push((pads, self.get(dp + h * 0x800) & 0xd == 1, self.elds.borrow()[&(s, h)].clone()));
+        }
+        out.sort();
+        out
+    }
+}
+
+#[test]
+fn monitors_with_sound() {
+    for chip in CHIPS {
+        let f = Fake::new(chip);
+        // The newer chips say which two output resources carry sound, the
+        // ones in between at a second place too.
+        let place = match chip {
+            0x124 => 0x10_1034,
+            0x134 => 0x10_ebb0,
+            0x140 => 0x11_8fb0,
+            _ => 0x8_a15c,
+        };
+        f.set(0x8_a15c, 0);
+        f.set(place, if matches!(chip, 0x134 | 0x140) { 0x300 } else { 3 });
+        f.plug(0, loud(edid(FHD, Some((60, false)), false)), false);
+        f.plug(1, loud(edid(QHD, None, false)), true);
+        f.plug(3, edid(FHD, None, false), false);
+        let mut d = open(&f);
+        d.notes();
+        assert_eq!(f.get(0x8_8488), 1 << 25);
+        let heads: [Head; 3] = [(3, 0, 0, 1920, 1080), (0, 0, 0, 1920, 1080), (1, 0, 0, 2560, 1440)];
+        d.show(&heads, &PICTURE).unwrap();
+        quiet(&mut d);
+        assert_eq!(f.screen().len(), 3);
+        let eld = |m: Vec<u8>| {
+            let mut e = crate::monitor::parse_edid(&m).expect("the EDID").eld;
+            assert!(!e.is_empty());
+            e.resize(0x60, 0);
+            e
+        };
+        let hdmi = (0, false, eld(loud(edid(FHD, Some((60, false)), false))));
+        let dp = (1, true, eld(loud(edid(QHD, None, false))));
+        assert_eq!(f.heard(), [hdmi.clone(), dp.clone()], "{chip:#x}");
+        // Moving the picture leaves the sound alone; off means off.
+        d.show(&[heads[0], (0, 640, 0, 1920, 1080), heads[2]], &PICTURE).unwrap();
+        assert_eq!(f.heard(), [hdmi.clone(), dp]);
+        d.show(&heads[..2], &PICTURE).unwrap();
+        assert_eq!(f.heard(), [hdmi]);
+        let dp = if f.evo() { 0x61_6618 } else { 0x61_6560 };
+        assert!((0..4).all(|h| f.get(dp + h * 0x800) & 1 == 0));
+        d.show(&heads[..1], &PICTURE).unwrap();
+        assert!(f.heard().is_empty());
+        quiet(&mut d);
+    }
+}
+
+/// With one output resource that carries sound, the second monitor with
+/// speakers still lights, silent.
+#[test]
+fn sound_for_one() {
+    let f = Fake::new(0x164);
+    f.set(0x8_a15c, 1);
+    f.plug(0, loud(edid(FHD, Some((60, false)), false)), false);
+    f.plug(1, loud(edid(QHD, None, false)), true);
+    let mut d = open(&f);
+    d.show(&[(0, 0, 0, 1920, 1080), (1, 0, 0, 2560, 1440)], &PICTURE).unwrap();
+    assert_eq!(f.screen().len(), 2);
+    assert_eq!(f.heard().iter().map(|h| h.0).collect::<Vec<_>>(), [0]);
 }
 
 #[test]

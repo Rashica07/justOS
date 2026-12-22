@@ -98,6 +98,8 @@ copia su una chiavetta).
 - Il motore grafico delle altre generazioni AMD.
 - I monitor delle schede prima di GCN (HD 6000 e precedenti) e con DCN 3.5
   e successivi (Ryzen AI 300, RX 9000): lì resta lo schermo del firmware.
+- Il suono sui monitor accesi dal firmware e, su alcune grafiche integrate,
+  il risveglio della funzione audio quando dorme.
 - DisplayPort MST, DSC, HDR, frequenze sopra quelle che i clock del firmware
   reggono; un secondo adattatore AMD tiene lo schermo del firmware.
 

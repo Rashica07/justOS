@@ -12,6 +12,7 @@
 extern crate alloc;
 
 pub mod atom;
+mod audio;
 pub mod dcn;
 pub mod dcn_out;
 pub mod dcn_regs;

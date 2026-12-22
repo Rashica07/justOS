@@ -225,3 +225,66 @@ pub fn hdmi_on<R: Regs>(r: &R, chip: Chip, head: u8, t: &crate::monitor::Timing,
     let packets = (t.h[3] - t.h[0]).saturating_sub(56 + 18) / 32;
     r.mask(control, 0x401f_007f, 0x4000_0000 | packets.min(31) << 16 | 56);
 }
+
+// ----------------------------------------------------------------------------
+// Sound through the monitor
+
+/// Lets the card's sound function appear on the PCI bus, where some
+/// firmware leaves it hidden; the kernel finds it at its next scan.
+pub fn show_sound_card<R: Regs>(r: &R) {
+    if r.rd(0x8_8488) & 1 << 25 == 0 {
+        r.mask(0x8_8488, 0, 1 << 25);
+    }
+}
+
+/// The output resources that carry sound: all of them on the older chips.
+pub fn with_sound<R: Regs>(r: &R, chip: Chip) -> u8 {
+    if !chip.maxwell2() {
+        return 0xff;
+    }
+    let mut fuses = r.rd(0x8_a15c);
+    if !chip.turing() && fuses & 0x4000_0000 == 0 {
+        fuses = match chip {
+            c if c.volta() => r.rd(0x11_8fb0) >> 8,
+            c if c.pascal() => r.rd(0x10_ebb0) >> 8,
+            _ => r.rd(0x10_1034),
+        };
+    }
+    fuses as u8
+}
+
+/// The sound function's view of one output resource fed by one head.
+fn sound_regs(head: u8, sor: u8) -> u32 {
+    0x10_ec00 + sor as u32 * 0x30 + head as u32 * 4
+}
+
+/// Sound in a head's DisplayPort stream.
+fn dp_sound<R: Regs>(r: &R, chip: Chip, head: u8, on: bool) {
+    let reg = if chip.volta() { 0x61_6560 } else { 0x61_6618 } + head as u32 * 0x800;
+    r.mask(reg, 0x8000_000d, 0x8000_0000 | on as u32);
+    r.wait(reg, 0x8000_0000, 0, 2000);
+}
+
+/// Tells the sound function that a monitor with this description ("ELD")
+/// is there.
+pub fn sound_on<R: Regs>(r: &R, chip: Chip, head: u8, sor: u8, dp: bool, eld: &[u8]) {
+    if dp {
+        dp_sound(r, chip, head, true);
+    }
+    let at = sound_regs(head, sor);
+    let device = if chip.volta() { 0x61_6528 } else { 0x61_6548 } + head as u32 * 0x800;
+    r.mask(device, 0x70, (head as u32) << 4);
+    r.mask(at + 0x10, 0x8000_0001, 0x8000_0001);
+    for i in 0..0x60 {
+        r.wr(at, (i as u32) << 8 | eld.get(i).copied().unwrap_or(0) as u32);
+    }
+    r.mask(at + 0x10, 0x8000_0002, 0x8000_0002);
+}
+
+/// The monitor is gone, for the sound function.
+pub fn sound_off<R: Regs>(r: &R, chip: Chip, head: u8, sor: u8, dp: bool) {
+    r.mask(sound_regs(head, sor) + 0x10, 0x8000_0003, 0x8000_0000);
+    if dp {
+        dp_sound(r, chip, head, false);
+    }
+}

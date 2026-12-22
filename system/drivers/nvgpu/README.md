@@ -34,7 +34,7 @@ scrivono `nvgpu display`.
 | `regs.rs` | registri, memoria video, lettura del BIOS video |
 | `vbios.rs`, `init.rs` | tabelle del BIOS video e interprete dei suoi script |
 | `bus.rs`, `monitor.rs` | I2C, AUX, GPIO; lettura dell'EDID |
-| `dp.rs`, `sor.rs`, `pll.rs` | link DisplayPort, uscite digitali, clock dei pixel |
+| `dp.rs`, `sor.rs`, `pll.rs` | link DisplayPort, uscite digitali e suono verso il monitor, clock dei pixel |
 | `nvd.rs`, `evo.rs` | i due motori video |
 | `card.rs` | quali monitor ci sono e come accenderli |
 | `heads.rs` | il collegamento col kernel |
@@ -50,7 +50,8 @@ HDMI della stessa scheda).
 - L'accelerazione (Mesa nvk) su tutte le generazioni. Da Turing in poi vuole
   il firmware GSP di NVIDIA, prima i firmware dei motori grafici.
 - I monitor da Ada in poi, che passano dallo stesso firmware GSP.
-- VGA, LVDS, più monitor su un solo DisplayPort (MST), audio HDMI,
+- VGA, LVDS, più monitor su un solo DisplayPort (MST), audio sui
+  monitor accesi dal firmware,
   luminosità dei pannelli, puntatore disegnato dalla scheda.
 - HDMI oltre 297 MHz (4K a 60 Hz) prima della seconda Maxwell (GTX 900): la
   scheda non ci arriva.

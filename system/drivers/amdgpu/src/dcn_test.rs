@@ -55,6 +55,8 @@ struct State {
     /// The display microcontroller's memory, and the commands it ran.
     ram: Shared,
     dmub: Vec<u32>,
+    /// The endpoints' registers, by endpoint and index.
+    endpoints: HashMap<(usize, u32), u32>,
 }
 
 #[derive(Clone)]
@@ -98,12 +100,16 @@ fn edid(hdmi: bool) -> Vec<u8> {
     d[9] = 44;
     d[10] = 4 << 4 | 5;
     d[17] = 0x1e;
-    if hdmi {
-        e[126] = 1;
-        // CTA extension with HDMI's identifier.
-        e[128..132].copy_from_slice(&[2, 3, 4 + 6, 0]);
-        e[132..138].copy_from_slice(&[0x65, 3, 12, 0, 0x10, 0]);
-    }
+    e[8..12].copy_from_slice(&[0x10, 0xac, 0x34, 0x12]);
+    e[72..77].copy_from_slice(&[0, 0, 0, 0xfc, 0]);
+    e[77..90].copy_from_slice(b"Loud one\n    ");
+    // CTA extension: 2 and 6 channels of LPCM up to 48 kHz and AC-3, 5.1 speakers;
+    // HDMI's identifier.
+    e[126] = 1;
+    let blocks = [0x29, 0x09, 7, 1, 0x0d, 7, 7, 0x15, 7, 80, 0x83, 0x0f, 0, 0, 0x65, 3, 12, 0, 0x10, 0];
+    let n = if hdmi { 20 } else { 14 };
+    e[128..132].copy_from_slice(&[2, 3, 4 + n as u8, 1 << 6]);
+    e[132..132 + n].copy_from_slice(&blocks[..n]);
     for b in 0..2 {
         let sum = e[b * 128..b * 128 + 127].iter().fold(0u8, |a, x| a.wrapping_add(*x));
         e[b * 128 + 127] = sum.wrapping_neg();
@@ -254,6 +260,10 @@ impl Card for Fake {
         let s = &mut *s;
         let &(r, n) = s.names.get(&a).unwrap_or_else(|| panic!("read of an unknown register {a:#x}"));
         match r {
+            regs::AZF0ENDPOINT0_AZALIA_F0_CODEC_ENDPOINT_DATA::REG => {
+                let index = s.mem[&s.at(regs::AZF0ENDPOINT0_AZALIA_F0_CODEC_ENDPOINT_INDEX::REG, n)];
+                return s.endpoints.get(&(n, index)).copied().unwrap_or(0);
+            }
             regs::OTG0_OTG_STATUS::REG => {
                 let v = s.f(r, n, regs::OTG0_OTG_STATUS::OTG_V_BLANK);
                 s.set(r, n, regs::OTG0_OTG_STATUS::OTG_V_BLANK, v ^ 1);
@@ -350,6 +360,13 @@ impl Card for Fake {
         let mut s = self.0.borrow_mut();
         let s = &mut *s;
         s.mem.insert(a, v);
+        if let Some(&(regs::AZF0ENDPOINT0_AZALIA_F0_CODEC_ENDPOINT_DATA::REG, n)) = s.names.get(&a) {
+            let index = s.mem[&s.at(regs::AZF0ENDPOINT0_AZALIA_F0_CODEC_ENDPOINT_INDEX::REG, n)];
+            assert_eq!(index >> 8, (s.v.name == "DCE 6.0") as u32);
+            let (index, open) = (index & 0xff, |s: &State| s.endpoints.get(&(n, 0x54)).is_some_and(|v| v & 1 == 1));
+            assert!(index == 0x54 || open(s), "endpoint {n} is asleep");
+            s.endpoints.insert((n, index), v);
+        }
         if (TRANSMITTER..TRANSMITTER + 3).contains(&a) {
             if a == TRANSMITTER + 2 && s.v.name == "DCE 6.0" {
                 // The form before those, which does not name the mode.
@@ -643,11 +660,14 @@ fn card_with(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]))
         scdc: None,
         ram: Shared(Arc::new(Mutex::new(vec![0xaa; dmub::MEMORY as usize]))),
         dmub: Vec::new(),
+        // The first endpoint goes nowhere.
+        endpoints: HashMap::from([((0, 0x56), 1 << 30)]),
     };
     // The firmware lit the DisplayPort monitor with timing generator 0.
     use regs::*;
     s.set(DENTIST_DISPCLK_CNTL::REG, 0, DENTIST_DISPCLK_CNTL::DENTIST_DISPCLK_WDIVIDER, 24);
     s.set(DENTIST_DISPCLK_CNTL::REG, 0, DENTIST_DISPCLK_CNTL::DENTIST_DPPCLK_WDIVIDER, 24);
+    s.set(DENTIST_DISPCLK_CNTL::REG, 0, DENTIST_DISPCLK_CNTL::DENTIST_DPREFCLK_WDIVIDER, 24);
     s.set(DCHUBBUB_GLOBAL_TIMER_CNTL::REG, 0, DCHUBBUB_GLOBAL_TIMER_CNTL::DCHUBBUB_GLOBAL_TIMER_REFDIV, 2);
     if old(v) {
         s.set(CRTC0_CRTC_CONTROL::REG, 0, CRTC0_CRTC_CONTROL::CRTC_MASTER_EN, 1);
@@ -961,6 +981,71 @@ fn dce_lights_two_monitors(v: &'static Version) {
     assert_eq!(s.f(PIPE0_DMIF_BUFFER_CONTROL::REG, 1, PIPE0_DMIF_BUFFER_CONTROL::DMIF_BUFFERS_ALLOCATED), 0);
     assert_eq!(s.f(DCP0_GRPH_ENABLE::REG, 1, DCP0_GRPH_ENABLE::GRPH_ENABLE), 0);
     assert_eq!(s.on, HashSet::from([0]));
+}
+
+#[test]
+fn monitors_with_sound() {
+    use crate::audio::{channels, regeneration};
+    use regs::*;
+    for v in ALL {
+        let (fake, d) = card(v, 540_000);
+        let mut d = d.unwrap();
+        let fb = Surface { address: 0x80_0400_0000, pitch: 3840, height: 1080 };
+        let both = [(0, 0, 0, 1920, 1080), (1, 1920, 0, 1920, 1080)];
+        d.show(&both, &fb).unwrap();
+        let reference = d.dp_ref_khz;
+        match v.name {
+            "DCE 6.0" => assert_eq!(reference, 600_000),
+            _ if before_vega(v) => assert_eq!(reference, 4 * 3_650_000 / 24),
+            _ => {}
+        }
+        // The first endpoint is not wired, so the first output has the next
+        // and the second has to look further.
+        assert_eq!(d.sound, [(0, 1), (1, 2)], "{}: {:?}", v.name, d.notes);
+        {
+            let s = fake.0.borrow();
+            for (f, dp, e) in [(0, true, 1), (1, false, 2)] {
+                let at = |i: u32| s.endpoints[&(e, i)];
+                assert_eq!(at(0x54), 1 << 31, "{}", v.name);
+                assert_eq!(at(0x25), 0x0f | if dp { 1 << 17 } else { 1 << 16 });
+                assert_eq!((at(0x28), at(0x29), at(0x2a)), (5 | 7 << 8 | 7 << 16 | 7 << 24, 5 | 7 << 8 | 80 << 16, 0));
+                assert_eq!((at(0x3a), at(0x3b)), (0x1234_ac10, 9));
+                assert_eq!((at(0x3e), at(0x3f), at(0x40)), (u32::from_le_bytes(*b"Loud"), u32::from_le_bytes(*b" one"), 0));
+                assert_eq!(s.f(DIG0_AFMT_AUDIO_SRC_CONTROL::REG, f, DIG0_AFMT_AUDIO_SRC_CONTROL::AFMT_AUDIO_SRC_SELECT), e as u32);
+                assert_eq!(s.f(DIG0_AFMT_AUDIO_PACKET_CONTROL2::REG, f, DIG0_AFMT_AUDIO_PACKET_CONTROL2::AFMT_AUDIO_CHANNEL_ENABLE), 0x3f);
+                use DIG0_AFMT_AUDIO_PACKET_CONTROL as P;
+                assert_eq!(s.f(P::REG, f, P::AFMT_AUDIO_SAMPLE_SEND), 1);
+            }
+            use DP0_DP_SEC_CNTL as D;
+            assert_eq!([D::DP_SEC_STREAM_ENABLE, D::DP_SEC_ASP_ENABLE, D::DP_SEC_ATP_ENABLE, D::DP_SEC_AIP_ENABLE].map(|x| s.f(D::REG, 0, x)), [1; 4]);
+            assert_eq!(s.f(DIG0_HDMI_ACR_48_0::REG, 1, DIG0_HDMI_ACR_48_0::HDMI_ACR_CTS_48), 148_500);
+            assert_eq!(s.f(DIG0_HDMI_ACR_44_1::REG, 1, DIG0_HDMI_ACR_44_1::HDMI_ACR_N_44), 6272);
+            // HDMI's pixels make the clock: 1485000 to 240000.
+            assert_eq!(s.f(DCCG_AUDIO_DTO_SOURCE::REG, 0, DCCG_AUDIO_DTO_SOURCE::DCCG_AUDIO_DTO_SEL), 0);
+            assert_eq!(s.f(DCCG_AUDIO_DTO_SOURCE::REG, 0, DCCG_AUDIO_DTO_SOURCE::DCCG_AUDIO_DTO0_SOURCE_SEL), d.lit[1].pipe as u32);
+            assert_eq!([s.mem[&s.at(DCCG_AUDIO_DTO0_MODULE::REG, 0)], s.mem[&s.at(DCCG_AUDIO_DTO0_PHASE::REG, 0)]], [1_485_000, 240_000]);
+        }
+        // Without it DisplayPort's reference does.
+        fake.0.borrow_mut().hpd[1] = false;
+        assert!(d.poll());
+        let s = fake.0.borrow();
+        assert_eq!((d.sound.len(), s.endpoints[&(2, 0x54)]), (1, 0));
+        assert_eq!(s.f(DIG0_AFMT_AUDIO_PACKET_CONTROL::REG, 1, DIG0_AFMT_AUDIO_PACKET_CONTROL::AFMT_AUDIO_SAMPLE_SEND), 0);
+        assert_eq!(s.f(DCCG_AUDIO_DTO_SOURCE::REG, 0, DCCG_AUDIO_DTO_SOURCE::DCCG_AUDIO_DTO_SEL), 1);
+        assert_eq!([s.mem[&s.at(DCCG_AUDIO_DTO0_MODULE::REG, 1)], s.mem[&s.at(DCCG_AUDIO_DTO0_PHASE::REG, 1)]], [reference * 10, 240_000]);
+    }
+    // Stereo; 5.1; 7.1; one behind.
+    assert_eq!([1, 0x0f, 0x4f, 0x11].map(channels), [3, 0x3f, 0xff, 0x13]);
+    assert_eq!(regeneration(25_200), [(4096, 25_200), (6272, 28_000), (6144, 25_200)]);
+    assert_eq!(regeneration(74_250), [(4096, 74_250), (6272, 82_500), (6144, 74_250)]);
+    assert_eq!(regeneration(148_352)[1], (8918, 234_375));
+    // Every pair makes its rate: clock * N / (128 * CTS).
+    for khz in [25_175, 27_027, 54_054, 74_176, 148_352, 296_703, 297_000, 593_407, 594_000, 241_500] {
+        for ((n, cts), rate) in regeneration(khz).into_iter().zip([32_000f64, 44_100., 48_000.]) {
+            let made = khz as f64 * 1000. * n as f64 / 128. / cts as f64;
+            assert!((made / rate - 1.).abs() < 2e-4, "{khz}: {made} for {rate}");
+        }
+    }
 }
 
 #[test]

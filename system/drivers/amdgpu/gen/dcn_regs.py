@@ -23,7 +23,7 @@ ALIAS = {"OTG0_PIXEL_RATE_CNTL": "CRTC0_PIXEL_RATE_CNTL",
 FIELD_ALIAS = {"DCFE_CLOCK_ENABLE": "CRTC_DCFE_CLOCK_ENABLE", "DC_HPD_EN": "DC_HPD1_EN", "DC_HPD_SENSE": "DC_HPD1_SENSE"}
 # Left out of the headers; from Linux's dcn31_resource.h (segment, offset).
 EXTRA = {"3_1_2": {"PHYPLLF_PIXCLK_RESYNC_CNTL": (1, 0x7e), "PHYPLLG_PIXCLK_RESYNC_CNTL": (1, 0x5f)}}
-SOURCES = ["dcn.rs", "dcn_out.rs", "dmub.rs", "dce.rs"]
+SOURCES = ["dcn.rs", "dcn_out.rs", "dmub.rs", "dce.rs", "audio.rs"]
 
 
 def used():
@@ -68,10 +68,19 @@ def headers(d, v):
             for new, old in FIELD_ALIAS.items():
                 if old in f:
                     f[new] = f[old]
+    # From DCN 3.0 the audio formatter is a block of its own, one to a front end.
+    for r in used():
+        if re.match(r"DIG0_AFMT_(AUDIO|60958|MEM|INFOFRAME)", r) and r not in off and "AFMT0" + r[4:] in off:
+            for new, old in zip(instances(r), instances("AFMT0" + r[4:])):
+                if old in off:
+                    off[new], seg[new] = off[old], seg[old]
+            fields[r] = fields["AFMT0" + r[4:]]
     return off, seg, fields
 
 
 def instances(r):
+    if r.startswith("AZF0ENDPOINT0_"):
+        return [f"AZF0ENDPOINT{i}{r[13:]}" for i in range(8)]
     if r.startswith("D1VGA_"):
         return [f"D{i}{r[2:]}" for i in range(1, 7)]
     if "DDC1_" in r:
@@ -108,7 +117,7 @@ def main():
             slots.append((r, f))
         out.append(f"pub mod {r} {{\n" + "\n".join(body) + "\n}")
     print("//! The registers of AMD's display engine (DCN, and DCE before it) that `dcn.rs`,\n"
-          "//! `dcn_out.rs`, `dmub.rs` and `dce.rs` use, in each version. Written by gen/dcn_regs.py from Linux's register\n"
+          "//! `dcn_out.rs`, `dmub.rs`, `dce.rs` and `audio.rs` use, in each version. Written by gen/dcn_regs.py from Linux's register\n"
           "//! headers (MIT licensed): do not edit.\n\n"
           "#![allow(non_snake_case, non_upper_case_globals)]\n\n"
           "/// One version of the display engine.\npub struct Version {\n"

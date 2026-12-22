@@ -119,7 +119,7 @@ impl Output {
         }
     }
 
-    fn monitor(&self) -> Option<&Monitor> {
+    pub(crate) fn monitor(&self) -> Option<&Monitor> {
         match self.sink.as_ref()? {
             Sink::Dp(d) => Some(&d.monitor),
             Sink::Tmds(m) => Some(m),

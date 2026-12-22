@@ -176,6 +176,12 @@ sua interruzione: segnala ritardi e consumo di batteria.
          finché non si cambia misura
    - [ ] se una misura non riesce, torna l'immagine di prima
 
+   Il suono (solo su un monitor acceso da justOS: prima cambia misura):
+   - [ ] con un monitor che ha altoparlanti il registro dice `hda: sound
+         through` col nome del monitor, e scegliendo l'uscita `Monitor` il
+         suono esce da lì, alla velocità giusta, per almeno dieci minuti;
+         sia HDMI sia DisplayPort
+
    Ryzen 6000 e 7000 con grafica integrata e RX 7000 usano anche il
    processore di sicurezza e un microcontrollore, già all'avvio:
    - [ ] il registro dice `PSP loaded the display microcontroller's firmware`;
@@ -195,6 +201,8 @@ sua interruzione: segnala ritardi e consumo di batteria.
          misura non riesce, torna l'immagine di prima
    - [ ] un monitor HDMI, uno DVI e uno DisplayPort, ognuno da solo e insieme
    - [ ] su un portatile il pannello si riaccende dopo il cambio di misura
+   - [ ] il suono del monitor, come al punto 5; se `hda` non trova la scheda
+         audio NVIDIA, dillo
    - [ ] RTX 40 e 50: resta lo schermo del firmware, senza errori
 7. Se lo schermo si blocca o diventa nero, riavvia con un'altra scheda o
    senza il driver e riporta l'ultima riga `stage` vista.
