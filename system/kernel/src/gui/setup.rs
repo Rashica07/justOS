@@ -68,7 +68,7 @@ static CHECK: AtomicU8 = AtomicU8::new(0);
 /// The keyboard layouts: each by its own name, and a line in the
 /// interface's language.
 const KEY_LAYOUTS: [(Layout, &str, &str); 3] =
-    [(Layout::It, "Italiano", "Layout italiano"), (Layout::Us, "English (US)", "US layout"), (Layout::De, "Deutsch", "Layout tedesco")];
+    [(Layout::It, "Italiano", "Layout italiano"), (Layout::Us, "English", "US layout"), (Layout::De, "Deutsch", "Layout tedesco")];
 
 /// The titles and the line under them.
 const HEADS: [(&str, &str); STEPS] = [
@@ -1263,8 +1263,11 @@ impl Setup {
 fn option_tile(c: &mut Canvas, r: Rect, title: &str, sub: &str, selected: bool) {
     c.fill_round(r, 18, if selected { ui::sel() } else { ui::pane() });
     c.stroke_round(r, 18, if selected { 2 } else { 1 }, if selected { ui::ACCENT } else { ui::line() });
-    text::draw(c, Font::Heading, r.x + 20, r.y + 14, title, ui::text());
-    text::draw(c, Font::Small, r.x + 20, r.y + 42, sub, ui::text_dim());
+    // Up to the dot (26 from the right, 11 its radius) with 8 of air, chosen
+    // or not: the text must not change when the choice does.
+    let w = r.w - 20 - 26 - 11 - 8;
+    text::draw(c, Font::Heading, r.x + 20, r.y + 14, &text::fit(Font::Heading, title, w), ui::text());
+    text::draw(c, Font::Small, r.x + 20, r.y + 42, &text::fit(Font::Small, sub, w), ui::text_dim());
     if selected {
         c.fill_circle(r.right() - 26, r.y + r.h / 2, 11, ui::ACCENT);
         c.fill_circle(r.right() - 26, r.y + r.h / 2, 5, ui::INK);

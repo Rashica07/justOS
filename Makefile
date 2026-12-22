@@ -355,10 +355,16 @@ $(BUILD)/justos-$(VERSION).slot: system tools $(PACKAGES)
 	$(JUSTTOOL) slot $@ --kernel $(TARGET)/just-kernel --drivers $(BUILD)/drivers --version $(VERSION) \
 		$(if $(filter 1,$(SECURE_BOOT)),--kernel-key $(SB_KEYS)/kernel.key)
 
+# The live CD carries, for the installer only, the Linux programs without
+# Wine (Firefox, GTK, dpkg: $(BUILD)/root of WINE=0) as a second volume at
+# its end: the live system runs without them. ISO_LINUX=0 leaves them out.
+ISO_LINUX ?= 1
 iso: $(BUILD)/stage1.bin $(BUILD)/stage2.bin uefi system tools $(PACKAGES) live-root
+	$(if $(filter 1,$(ISO_LINUX)),$(MAKE) root WINE=0)
 	$(JUSTTOOL) iso $(ISO) --size $(LIVE_SIZE) --version $(VERSION) \
 		--stage1 $(BUILD)/stage1.bin --stage2 $(BUILD)/stage2.bin --efi $(EFI_APP) $(SB_ARGS) \
-		--kernel $(TARGET)/just-kernel --drivers $(BUILD)/drivers --files $(LIVE_ROOT)
+		--kernel $(TARGET)/just-kernel --drivers $(BUILD)/drivers --files $(LIVE_ROOT) \
+		$(if $(filter 1,$(ISO_LINUX)),--extra $(BUILD)/root)
 
 QEMU_COMMON := -m $(MEMORY) -smp $(CPUS) -serial stdio -no-reboot -rtc base=localtime
 
@@ -499,7 +505,7 @@ photos:
 	tools/assets/gen_thumbs.py rootfs/system/gui/wallpapers
 
 check:
-	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p justdk -p justfs -p justfat -p justntfs -p justi2c -p justgfx -p justimage -p justmath -p justtls -p justzip -p justjson -p justdex -p justaml -p justdeb -p justsbc -p justwifi -p justshell -p justsetup
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p justdk -p justfs -p justfat -p justntfs -p justi2c -p justpart -p justaudio -p justgfx -p justimage -p justmath -p justtls -p justzip -p justjson -p justdex -p justaml -p justdeb -p justsbc -p justwifi -p justshell -p justsetup
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p rtw8852be --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p iwlwifi --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p mt7921e --lib

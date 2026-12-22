@@ -108,7 +108,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("tz", "[list | set <zona> | sync | test]", "il fuso orario e l'ora dalla rete"),
     ("uptime", "", "da quanto tempo il computer è acceso"),
     ("gpu", "[intel-prova]", "le schede grafiche; intel-prova: una GPU Intel finta che non disegna, per provare i driver di Mesa"),
-    ("log", "[righe | save]", "il giornale di sistema; save lo scrive sulle chiavette USB"),
+    ("log", "[previous | crash] [righe] | save", "il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB"),
     ("verbose", "[on|off]", "mostra sullo schermo i messaggi di debug"),
     ("strace", "[on|off] [failed] [n,n…] [t<tid>]", "scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread"),
     ("export", "[NOME=valore | NOME=]", "l'ambiente dei programmi Linux avviati da adesso in poi"),
@@ -125,7 +125,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("install", "[nome]", "installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg"),
     ("deb", "[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]", "i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra"),
     ("uninstall", "<nome>", "rimuove un programma installato dal Negozio"),
-    ("play", "<file.wav> | stop", "riproduce un file audio"),
+    ("play", "<file> | stop", "riproduce un file audio"),
     ("tone", "[hz] [ms]", "suona una nota (senza valori: 440 Hz per 500 ms)"),
     ("volume", "[0-100]", "mostra o cambia il volume"),
     ("mic", "[ms]", "gli ingressi audio (microfoni); con una durata registra e dice livello e frequenza"),
@@ -1302,9 +1302,18 @@ impl Shell {
                 }
             }
             "log" | "journal" => {
-                let n: usize = rest.first().and_then(|s| s.parse().ok()).unwrap_or(40);
-                let j = crate::console::journal();
-                let text = String::from_utf8_lossy(&j);
+                let old = rest.first().copied().filter(|s| matches!(*s, "previous" | "crash"));
+                let n: usize = rest.get(old.is_some() as usize).and_then(|s| s.parse().ok()).unwrap_or(40);
+                let text = match old {
+                    Some(which) => match crate::syslog::old(which) {
+                        Some(t) => t,
+                        None => {
+                            println!("log: there is no {which} log");
+                            return;
+                        }
+                    },
+                    None => String::from_utf8_lossy(&crate::console::journal()).into_owned(),
+                };
                 let lines: Vec<&str> = text.lines().collect();
                 for l in &lines[lines.len().saturating_sub(n)..] {
                     println!("{l}");
@@ -1444,28 +1453,12 @@ impl Shell {
             "uninstall" => self.uninstall(rest.first().copied()),
             "kpanic" => panic!("stopped on purpose (kpanic)"),
             "play" => {
-                if need(1, "<file.wav> | stop") {
+                if need(1, "<file> | stop") {
                     if rest[0] == "stop" {
                         crate::dev::audio::stop();
-                        return;
-                    }
-                    let Some(p) = self.path(rest[0]) else { return };
-                    let sound = fs::read_file(&p).map_err(|e| alloc::format!("{e}"));
-                    match sound.and_then(|b| crate::dev::audio::parse_wav(&b).map_err(String::from)) {
-                        Ok(s) => {
-                            let (rate, ch, len) = (s.rate, s.channels, s.seconds_x10());
-                            match crate::dev::audio::play(s) {
-                                Ok(()) => println!(
-                                    "playing {}: {rate} Hz, {ch} channel{}, {}.{} s",
-                                    rest[0],
-                                    if ch == 1 { "" } else { "s" },
-                                    len / 10,
-                                    len % 10
-                                ),
-                                Err(e) => println!("{ERR}{e}{RESET}"),
-                            }
-                        }
-                        Err(e) => println!("{ERR}{}: {e}{RESET}", rest[0]),
+                        crate::player::console(None);
+                    } else if let Some(p) = self.path(rest[0]) {
+                        crate::player::console(Some(&alloc::format!("{p}")));
                     }
                 }
             }
