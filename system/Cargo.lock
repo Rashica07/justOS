@@ -87,6 +87,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "brcmfmac"
+version = "0.2.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "btusb"
 version = "1.0.0"
 dependencies = [

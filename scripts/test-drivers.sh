@@ -7,7 +7,7 @@
 # slower than 20 ms fails too: replies then come from the drivers' polling
 # thread, so the card's interrupts are broken.
 #
-# The rtl8*, ar8*, e2200 cases need a QEMU with the models from
+# The rtl8*, ar8*, e2200, yukon*, bcm*, aqc* cases need a QEMU with the models from
 # tools/qemu (scripts/build-qemu.sh builds one; QEMU_MODELS names another)
 # and are skipped without it. Those models report what the real chip would
 # not accept; any such report fails the case.
@@ -30,6 +30,7 @@ ALL="ide ahci nvme virtio virtio-modern virtio-legacy virtio-scsi virtio-scsi-mo
 e1000 e1000e igb rtl8139 pcnet virtio-net virtio-net-modern vmxnet3 multi-nic rtl8169 rtl8168 rtl8111h rtl8125
 ar8131 ar8152 ar8161 e2200
 yukon-ec yukon-ecu yukon-fep yukon-opt bcm5751 bcm5755 bcm5906 bcm5720 bcm57766 aqc107 aqc108 aqc113
+bcm43602 bcm43602-v7
 xhci ehci uhci ohci sdhci sdhci-sdma sdhci-pio ufs ufs-two
 hyperv hyperv-old hyperv-boot"
 CASES=${*:-$ALL}
@@ -113,6 +114,22 @@ check flash
 log 200
 shutdown
 EOT
+# Three networks: open, WPA2, and a hidden one.
+cat > "$WORK/wifi.txt" <<'EOT'
+@sleep 4
+wifi scan
+wifi connect OpenNet
+ping 10.0.2.2 3
+wifi connect SecureNet password123
+ping 10.0.2.2 3
+@sleep 6
+ping 10.0.2.2 3
+wifi connect Ghost password123
+ping 10.0.2.2 3
+wifi status
+log 200
+shutdown
+EOT
 if [ "${SLEEP:-0}" = 1 ]; then
     for f in disk net sd usb ufs scsi hyperv; do
         { head -n 1 "$WORK/$f.txt"; printf 'suspend 3\n@sleep 9\n'; tail -n +2 "$WORK/$f.txt"; } > "$WORK/$f.new"
@@ -160,6 +177,15 @@ for c in $CASES; do
             fi
             RUN_QEMU=$QEMU_MODELS
             ARGS="-d guest_errors -netdev user,id=n -device $c,netdev=n"; CMDS=net ;;
+        # The second one also throws the station out after a while.
+        bcm43602|bcm43602-v7)
+            if [ ! -x "$QEMU_MODELS" ]; then
+                printf '  skip  %s: no QEMU with the model (scripts/build-qemu.sh)\n' "$c"
+                continue
+            fi
+            RUN_QEMU=$QEMU_MODELS
+            ARGS="-d guest_errors -netdev user,id=n -device $c,netdev=n"; CMDS=wifi
+            [ $c = bcm43602-v7 ] && ARGS="$ARGS,kick=4000" ;;
         xhci) ARGS="-device qemu-xhci,id=u $STICK -device usb-hub,bus=u.0,port=1 -device usb-kbd,bus=u.0,port=1.1 -device usb-storage,bus=u.0,port=2,drive=stick"; CMDS=usb ;;
         ehci) ARGS="$EHCI $STICK -device usb-kbd,bus=u.0,port=1 -device usb-storage,bus=u.0,port=2,drive=stick"; CMDS=usb ;;
         uhci) ARGS="-device piix3-usb-uhci,id=u $STICK -device usb-hub,bus=u.0,port=1 -device usb-kbd,bus=u.0,port=1.1 -device usb-storage,bus=u.0,port=2,drive=stick"; CMDS=usb ;;
@@ -214,6 +240,7 @@ for c in $CASES; do
     case $CMDS in
         hyperv) EXPECT="3 of 3 replies|written on the flash|flash: no problems found|Hyper-V keyboard ready|Hyper-V mouse ready" ;;
         net) EXPECT="3 of 3 replies" ;;
+        wifi) EXPECT="brcmfmac 0.2.0 installed|OpenNet .* aperta|SecureNet .* WPA2|connected to .OpenNet., address 10.0.2|connected to .SecureNet., address 10.0.2|connected to .Ghost., address 10.0.2" ;;
         sd) EXPECT="sdhci 1.1.1 installed|$EXPECT_SD|written on the card|card: no problems found" ;;
         ufs) EXPECT="ufs 1.0.0 installed|written on the flash|flash: no problems found" ;;
         scsi) EXPECT="3 disks|written on the flash|flash: no problems found|written on the huge disk|stick: no problems found" ;;
@@ -234,11 +261,12 @@ for c in $CASES; do
     if { [ $CMDS = ufs ] || [ $CMDS = scsi ]; } && [ "$(grep -oE '\b[0-9a-f]{64}\b' "$WORK/out.txt" | sort | uniq -c | awk '{print $1}')" != 2 ]; then
         missing="$missing [the copy on the flash differs]"
     fi
+    [ $CMDS = wifi ] && [ "$(grep -c '3 of 3 replies' "$WORK/out.txt")" != 4 ] && missing="$missing [pings lost]"
     [ $STATUS -ne 0 ] && missing="$missing [kernel stopped]"
     if [ $CMDS = net ] && grep -Eq 'time ([2-9][0-9]|[0-9]{3,}) ms' "$WORK/out.txt"; then
         missing="$missing [interrupts: slow replies]"
     fi
-    grep -Eq '^(rtl8169|alx|yukon2|tg3|aqtion): |^(qemu[^ ]*: )?hyperv: ' "$WORK/out.txt" && missing="$missing [the model reported errors]"
+    grep -Eq '^(rtl8169|alx|yukon2|tg3|aqtion|brcm): |^(qemu[^ ]*: )?hyperv: ' "$WORK/out.txt" && missing="$missing [the model reported errors]"
     if [ -z "$missing" ]; then
         printf '  ok    %s\n' "$c"
     else
