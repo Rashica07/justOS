@@ -954,8 +954,9 @@ nella barra) torna sul desktop.
 | Epic Games Launcher | si installa; senza rete verso i server di Epic resta sulla finestra iniziale |
 | Autodesk Fusion | con WebView2 installato prima (offline: l'installatore completo lancia quello di Edge, che fallisce con 0x80040c01) si installa; parte e mostra «Inizializzazione – Autodesk Fusion» con la barra. Usa la sua ICU (`icuuc.dll` con le funzioni C++: Wine ora preferisce quella del programma) e `bcp47langs.GetUserLanguages` (`bcp47langs-user-languages.patch`); poi la finestra si chiude durante l'inizializzazione |
 | Windows Terminal | esce subito: vuole XAML di WinRT |
-| PowerToys 0.102, UniGetUI | l'installatore si ferma (1603, 1) |
-| Rufus | esce subito |
+| PowerToys 0.103 | si installa e parte, poi dice di non riuscire a caricare un suo modulo (`PowerToys.FindMyMouse.dll`): in prova (`scripts/gui/winapps53.steps`) |
+| UniGetUI | si installa e apre la sua finestra; non trova sorgenti di pacchetti (niente winget), quindi l'elenco resta vuoto (`scripts/gui/winapps52.steps`) |
+| Rufus 4.16 | si apre; non vede chiavette (0 dispositivi), scriverne una non è provato |
 | KeePassXC 2.8, qBittorrent 5.3 (Qt 6.11) | si aprono e scrivono il loro testo (`scripts/gui/winapps51.steps`) |
 
 Una finestra di un programma che si chiude male (KeePassXC) non resta più
