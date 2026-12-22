@@ -8,9 +8,11 @@
 //! (MIT licensed), written again in Rust for justOS. The hardware is behind
 //! the [`Io`] trait, so the logic runs in tests.
 //!
-//! Left out on purpose: Type-C connectors, laptop panels the firmware did
-//! not light (their power sequence and backlight), MST hubs, sound on the
-//! monitor, and changes of the display's core clock.
+//! USB-C sockets and the other Type-C ports are in `typec.rs`.
+//!
+//! Left out on purpose: monitors behind Thunderbolt or USB4, laptop panels
+//! the firmware did not light (their power sequence and backlight), MST hubs,
+//! sound on the monitor, and changes of the display's core clock.
 
 use crate::clocks::{self, Drive, Gen, Pll};
 use crate::monitor::{self, Child, Monitor, Timing};
@@ -18,6 +20,12 @@ use crate::{reg, LitPipe, PlaneSetting};
 use alloc::string::String;
 use alloc::vec::Vec;
 use alloc::{format, vec};
+
+#[path = "typec.rs"]
+mod typec;
+#[cfg(test)]
+pub(crate) use typec::dividers;
+pub(crate) use typec::tc_of;
 
 /// The registers and a clock.
 pub trait Io {
@@ -194,7 +202,13 @@ enum Sink {
 #[derive(Debug)]
 struct Port {
     ddi: u8,
+    /// The combo PHY; it means nothing on a Type-C port.
     phy: u8,
+    /// The Type-C port, from 0, and what the display has of its plug.
+    tc: Option<u8>,
+    plug: typec::Plugged,
+    /// The plug speaks Thunderbolt or USB4: said once.
+    tunnel: bool,
     aux: u8,
     ddc: u8,
     hpd: u32,
@@ -212,6 +226,9 @@ struct Port {
 
 impl Port {
     fn name(&self, gen: Gen) -> String {
+        if let Some(tc) = self.tc {
+            return format!("DDI TC{}", tc + 1);
+        }
         match (gen, self.ddi) {
             (Gen::Rkl | Gen::Adls, d @ 3..) => format!("DDI TC{}", d - 2),
             (_, d) => format!("DDI {}", (b'A' + d) as char),
@@ -317,7 +334,7 @@ impl<I: Io> Display<I> {
             d.start_hotplug();
             for i in 0..d.ports.len() {
                 let lit = d.lit.iter().any(|l| l.port == Some(i));
-                let live = d.io.rd(SDEISR) & d.ports[i].hpd != 0;
+                let live = d.live(gen, i, d.io.rd(SDEISR));
                 let p = &mut d.ports[i];
                 p.hpd_works = live || !lit;
                 (p.live, p.seen) = (live, live);
@@ -346,16 +363,21 @@ impl<I: Io> Display<I> {
             Gen::Rkl => &[(0, 0), (1, 1), (3, 2), (4, 3)],
             Gen::Adls => &[(0, 0), (3, 1), (4, 2), (5, 3), (6, 4)],
         };
+        // Only the firmware's table tells which Type-C ports are wired.
+        let type_c = (2..=8).filter(|&d| tc_of(gen, d).is_some()).map(|d| (d, d));
         let kids = &self.chip.children;
         let ddi_of = |letter: u8| match (gen, letter) {
             (Gen::Rkl, 2..) | (Gen::Adls, 1..) => letter + if gen == Gen::Rkl { 1 } else { 2 },
             (Gen::Adlp, 5..) => letter - 2,
+            // Combo ports no laptop chip has.
+            (Gen::Adlp, 3 | 4) => 0xFF,
             _ => letter,
         };
         let mut out = Vec::new();
-        for &(ddi, phy) in table {
+        for (ddi, phy) in table.iter().copied().chain(type_c) {
+            let tc = tc_of(gen, ddi);
             let kid = kids.iter().find(|c| ddi_of(c.letter) == ddi);
-            if kid.is_none() && (!kids.is_empty() || (gen == Gen::Ehl && ddi == 3)) {
+            if kid.is_none() && (!kids.is_empty() || tc.is_some() || (gen == Gen::Ehl && ddi == 3)) {
                 continue;
             }
             if gen == Gen::Ehl && ddi == 3 {
@@ -363,6 +385,7 @@ impl<I: Io> Display<I> {
                 out.retain(|p: &Port| p.ddi != 0);
             }
             let usual_ddc = match (pch, gen, ddi) {
+                _ if tc.is_some() => ddi - if gen == Gen::Icl { 2 } else { 3 } + 9,
                 (Pch::Spt, _, 1) => 5,
                 (Pch::Spt, _, 2) => 4,
                 (Pch::Spt, _, _) => 6,
@@ -392,6 +415,7 @@ impl<I: Io> Display<I> {
             let aux = kid.and_then(|c| c.aux).map_or(ddi, |a| match (gen, a) {
                 (Gen::Adls, 1..) => a + 2,
                 (Gen::Rkl, 2..) => a + 1,
+                (Gen::Adlp, 5..) => a - 2,
                 _ => a,
             });
             let hpd = match (pch, gen, ddi) {
@@ -401,6 +425,8 @@ impl<I: Io> Display<I> {
                 (Pch::Spt | Pch::Cnp, ..) => 1 << (20 + ddi),
                 (_, Gen::Ehl, 2) => 1 << 24 | 1 << 18,
                 (_, Gen::Ehl, 3) => 1 << 16,
+                (_, Gen::Icl, 3..) => 1 << (24 + ddi - 2),
+                (_, Gen::Icl, 2) => 1 << 24,
                 (_, _, 0..=2) => 1 << (16 + ddi),
                 _ => 1 << (24 + ddi - 3),
             };
@@ -411,6 +437,9 @@ impl<I: Io> Display<I> {
             out.push(Port {
                 ddi,
                 phy,
+                tc,
+                plug: Default::default(),
+                tunnel: false,
                 aux,
                 ddc,
                 hpd,
@@ -770,7 +799,7 @@ impl<I: Io> Display<I> {
                 };
             } else {
                 ddi |= (0..3).filter(|i| p.hpd & 1 << (16 + i) != 0).fold(0, |m, i| m | 8 << (i * 4));
-                tc |= (0..4).filter(|i| p.hpd & 1 << (24 + i) != 0).fold(0, |m, i| m | 8 << (i * 4));
+                tc |= (0..6).filter(|i| p.hpd & 1 << (24 + i) != 0).fold(0, |m, i| m | 8 << (i * 4));
             }
         }
         // The status bits clear when written as ones: left at zero.
@@ -783,17 +812,32 @@ impl<I: Io> Display<I> {
         }
     }
 
+    /// Something is plugged into a connector.
+    fn live(&mut self, gen: Gen, port: usize, isr: u32) -> bool {
+        let p = &self.ports[port];
+        let Some(tc) = p.tc else { return isr & p.hpd != 0 };
+        let wired = isr & p.hpd != 0;
+        let live = self.tc_live(gen, tc);
+        if live.tunnel && !p.tunnel {
+            let s = format!("{}: Thunderbolt or USB4: a monitor behind it is not reached", p.name(gen));
+            self.note(s);
+        }
+        self.ports[port].tunnel = live.tunnel;
+        wired || live.alt
+    }
+
     /// Looks for monitors that came or went. Call it about once a second;
     /// true when the outputs changed.
     pub fn poll(&mut self) -> bool {
+        let Some(gen) = self.chip.gen else { return false };
         let isr = if self.ports.is_empty() { return false } else { self.io.rd(SDEISR) };
         let mut changed = false;
         for i in 0..self.ports.len() {
             if self.ports[i].internal || !self.ports[i].hpd_works {
                 continue;
             }
+            let live = self.live(gen, i, isr);
             let p = &mut self.ports[i];
-            let live = isr & p.hpd != 0;
             // Two readings in a row.
             let steady = live == p.seen;
             p.seen = live;
@@ -803,6 +847,8 @@ impl<I: Io> Display<I> {
                 self.ports[i].plugged = None;
                 if live {
                     self.probe(i);
+                } else {
+                    self.tc_release(gen, i);
                 }
                 changed = true;
             } else if live && p.live && !self.link_up(i) {
@@ -826,9 +872,14 @@ impl<I: Io> Display<I> {
     /// Asks the monitor on `port` what it is.
     fn probe(&mut self, port: usize) {
         let Some(gen) = self.chip.gen else { return };
-        let (aux, ddc, dp, hdmi, live) = {
+        if !self.tc_connect(gen, port) {
+            self.ports[port].plugged = None;
+            let s = format!("{}: the USB side does not hand the plug over", self.ports[port].name(gen));
+            return self.note(s);
+        }
+        let (aux, ddc, dp, hdmi, live, plug) = {
             let p = &self.ports[port];
-            (p.aux, p.ddc, p.dp, p.hdmi, p.live)
+            (p.aux, p.ddc, p.dp || p.plug.alt, p.hdmi, p.live, p.plug)
         };
         let mut found = None;
         if dp {
@@ -857,7 +908,8 @@ impl<I: Io> Display<I> {
                         4.. => 4,
                         2 | 3 => 2,
                         _ => 1,
-                    },
+                    }
+                    .min(plug.lanes),
                     rev: caps[0],
                     interval: caps[14] & 0x7F,
                     enhanced: caps[2] & 0x80 != 0,
@@ -869,7 +921,7 @@ impl<I: Io> Display<I> {
             }
         }
         // HDMI, or an HDMI monitor on a passive DisplayPort adapter.
-        if found.is_none() {
+        if found.is_none() && !plug.alt {
             if let Some(m) = self.edid(|d, b| d.edid_gmbus(ddc, b)) {
                 found = Some((Sink::Tmds, m));
             } else if hdmi && !dp && live {
@@ -1104,6 +1156,7 @@ impl<I: Io> Display<I> {
             }
         }
         self.io.us(100);
+        self.tc_wake(gen);
     }
 
     fn aux_power(&mut self, gen: Gen, port: usize) {
@@ -1113,10 +1166,17 @@ impl<I: Io> Display<I> {
         }
         let (aux, phy) = (self.ports[port].aux as u32, self.ports[port].phy);
         self.io.rmw(PW_AUX2, 0, 2 << (aux * 2));
-        if gen.ver() == 11 {
+        let tc = self.ports[port].tc;
+        if gen.ver() == 11 && tc.is_none() {
             self.io.rmw(combo(phy, 0, 12), 0, 1);
         }
+        if gen == Gen::Icl && tc.is_some() && !self.ports[port].plug.alt {
+            self.tc_cold_exit();
+        }
         self.io.wait(PW_AUX2, 1 << (aux * 2), 1 << (aux * 2), 2000);
+        if let Some(tc) = tc.filter(|_| gen.ver() >= 12) {
+            self.tc_healthy(tc);
+        }
         if gen == Gen::Icl && aux < 2 {
             self.io.rmw([0x16_2398, 0x6_C398][aux as usize], 0, 1 | 1 << 7);
         }
@@ -1264,6 +1324,9 @@ impl<I: Io> Display<I> {
     }
 
     fn clock_off(&self, gen: Gen, p: &Port) {
+        if let Some(tc) = p.tc {
+            return self.tc_clock_off(gen, p.ddi, tc);
+        }
         let id = self.pll_of(gen, p.ddi, p.phy);
         let (r, off, _) = Self::clock_map(gen, p.ddi, p.phy);
         self.io.rmw(r, 0, off);
@@ -1301,7 +1364,7 @@ impl<I: Io> Display<I> {
                 if !m.scrambling {
                     max = max.min(340_000);
                 }
-                t.clock_khz <= max && self.tmds_pll(gen, t.clock_khz).is_some()
+                t.clock_khz <= max && if p.tc.is_some() { typec::dividers(gen.ver() >= 12, false, t.clock_khz).is_some() } else { self.tmds_pll(gen, t.clock_khz).is_some() }
             }
         }
     }
@@ -1322,8 +1385,13 @@ impl<I: Io> Display<I> {
         self.power_up(gen);
         // Two connectors can share a PHY's place in the table; a PHY the
         // firmware never started needs its calibration: not done here.
-        if gen != Gen::Skl && !self.phy_ready(gen, self.ports[port].phy) {
+        if gen != Gen::Skl && self.ports[port].tc.is_none() && !self.phy_ready(gen, self.ports[port].phy) {
             let s = format!("{}: the firmware left its PHY off", self.ports[port].name(gen));
+            self.note(s);
+            return false;
+        }
+        if !self.tc_connect(gen, port) {
+            let s = format!("{}: the USB side does not hand the plug over", self.ports[port].name(gen));
             self.note(s);
             return false;
         }
@@ -1334,7 +1402,7 @@ impl<I: Io> Display<I> {
                 return false;
             };
             let links = match sink {
-                Sink::Dp { rate, lanes, .. } => clocks::link_choices(t.clock_khz, rate, lanes),
+                Sink::Dp { rate, lanes, .. } => clocks::link_choices(t.clock_khz, rate, lanes.min(self.ports[port].plug.lanes)),
                 Sink::Tmds => vec![(0, 4)],
             };
             for (rate, lanes) in links {
@@ -1474,9 +1542,13 @@ impl<I: Io> Display<I> {
         if gen == Gen::Adlp && io.rd(MBUS_CTL) & ON != 0 {
             return Err("the memory bus is joined for one pipe");
         }
-        let id = self.pll_start(gen, self.tmds_pll(gen, t.clock_khz).ok_or("no PLL setting")?)?;
-        self.clock_on(gen, p, id);
-        self.io_power(gen, p.ddi, true);
+        if let Some(tc) = p.tc {
+            self.tc_start(gen, p, tc, 0, t.clock_khz, 4)?;
+        } else {
+            let id = self.pll_start(gen, self.tmds_pll(gen, t.clock_khz).ok_or("no PLL setting")?)?;
+            self.clock_on(gen, p, id);
+            self.io_power(gen, p.ddi, true);
+        }
         self.trans_clock(gen, pipe, Some(p.ddi));
         io.wr(tr(pipe, DIP_CTL), 0);
         if hdmi {
@@ -1510,6 +1582,8 @@ impl<I: Io> Display<I> {
             io.rd(r);
             io.us(1);
             io.rmw(r, 3 << 18, 0);
+        } else if let Some(tc) = p.tc {
+            self.tc_drive(gen, tc, 0, t.clock_khz, [0; 4]);
         } else {
             self.drive(p.phy, 4, 0, &[clocks::COMBO_HDMI; 4]);
             self.lanes_up(p, 4);
@@ -1598,10 +1672,14 @@ impl<I: Io> Display<I> {
         if gen == Gen::Adlp && io.rd(MBUS_CTL) & ON != 0 {
             return Err("the memory bus is joined for one pipe");
         }
-        let pll = if gen == Gen::Skl { clocks::skl_dp_pll(rate) } else { clocks::combo_dp_pll(gen, self.ref_khz, rate) };
-        let id = self.pll_start(gen, pll.ok_or("no PLL setting")?)?;
-        self.clock_on(gen, p, id);
-        self.io_power(gen, p.ddi, true);
+        if let Some(tc) = p.tc {
+            self.tc_start(gen, p, tc, rate, 0, lanes)?;
+        } else {
+            let pll = if gen == Gen::Skl { clocks::skl_dp_pll(rate) } else { clocks::combo_dp_pll(gen, self.ref_khz, rate) };
+            let id = self.pll_start(gen, pll.ok_or("no PLL setting")?)?;
+            self.clock_on(gen, p, id);
+            self.io_power(gen, p.ddi, true);
+        }
         let func = self.func(gen, p.ddi, 2, lanes, t);
         if gen.ver() >= 12 {
             self.trans_clock(gen, pipe, Some(p.ddi));
@@ -1615,8 +1693,16 @@ impl<I: Io> Display<I> {
             }
         }
         let mut link = Link { lanes, rate, buf: p.wiring | (lanes - 1) << 1, set: [0; 4] };
+        if gen == Gen::Adlp && p.tc.is_some() {
+            // This PHY is told the rate here too.
+            link.buf |= match rate {
+                162_000 => 0,
+                270_000 => 1,
+                _ => 2,
+            } << 20;
+        }
         self.levels(gen, p, &mut link);
-        if gen != Gen::Skl {
+        if gen != Gen::Skl && p.tc.is_none() {
             self.lanes_up(p, lanes);
         }
         // Wakes the monitor.
@@ -1658,6 +1744,8 @@ impl<I: Io> Display<I> {
             self.boost(p.ddi, clocks::skl_dp_levels(clocks::skl_kind(self.chip.device))[i].2);
             link.buf = link.buf & !(15 << 24) | (i as u32) << 24;
             self.io.wr(ddi_reg(p.ddi, DDI_BUF_CTL), link.buf);
+        } else if let Some(tc) = p.tc {
+            self.tc_drive(gen, tc, link.rate, 0, link.set.map(index));
         } else {
             let low = gen == Gen::Tgl && !matches!(self.chip.device, 0x9A60 | 0x9A68 | 0x9A70);
             let table = clocks::combo_dp_levels(gen, link.rate, low);
@@ -1681,6 +1769,9 @@ impl<I: Io> Display<I> {
         let base = ON | (enhanced as u32) << 18;
         io.wr(tp, base);
         io.rd(tp);
+        if let Some(tc) = p.tc.filter(|_| gen == Gen::Adlp) {
+            self.tc_unreset(tc);
+        }
         link.buf |= ON;
         io.wr(buf, link.buf);
         self.buffer_active(gen, p.ddi)?;

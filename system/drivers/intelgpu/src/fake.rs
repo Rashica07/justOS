@@ -4,7 +4,7 @@
 //! the manuals is wrong in both.
 
 use crate::clocks::Gen;
-use crate::display::{Chip, Display, Io, Pch};
+use crate::display::{dividers, tc_of, Chip, Display, Io, Pch};
 use crate::monitor::Child;
 use crate::plan_planes;
 use std::cell::{Cell, RefCell};
@@ -19,7 +19,13 @@ pub struct Plug {
     pub dp: bool,
     /// The fastest link the cable takes (it fails to train above).
     pub cable_khz: u32,
+    /// The lanes a USB-C plug gives to DisplayPort; 0: another connector.
+    pub alt: u32,
+    pub tunnel: bool,
 }
+
+/// Where the model keeps that the Type-C block was woken.
+const AWAKE: usize = usize::MAX;
 
 pub struct Fake {
     gen: Gen,
@@ -76,7 +82,18 @@ impl Fake {
         } else {
             f.put(0x6_C05C, 0x1F << 15);
         }
-        for d in 0..8 {
+        if matches!(gen, Gen::Icl | Gen::Tgl | Gen::Adlp) {
+            f.put(0x16_4280, 0xFC00 | 7 << 24 | 0x30 | 7 << 12 | 7 << 21);
+        }
+        if gen == Gen::Adlp {
+            // Every Type-C PHY held in reset by an earlier plug.
+            for tc in 0..4 {
+                for ln in 0..2 {
+                    f.put(dkl(tc, ln, 0x14), 1 << 11);
+                }
+            }
+        }
+        for d in 0..9 {
             f.put(0x6_4000 + d * 0x100, 1 << 7);
         }
         f
@@ -92,6 +109,9 @@ impl Fake {
 
     /// The clock a DDI gets, in kHz: the TMDS clock or the link rate.
     fn ddi_clock(&self, ddi: u8) -> Option<u32> {
+        if let Some(tc) = tc_of(self.gen, ddi) {
+            return self.tc_clock(ddi, tc);
+        }
         let phy = self.phy(ddi);
         if self.gen == Gen::Skl {
             let c = self.get(0x6_C05C);
@@ -151,6 +171,74 @@ impl Fake {
         Some((dco / (p * q * k * 5)) as u32)
     }
 
+    /// A Type-C DDI's clock, from its own PLL.
+    fn tc_clock(&self, ddi: u8, tc: u8) -> Option<u32> {
+        let gate = if tc < 3 { 12 + tc } else { 18 + tc };
+        let pll = self.get(if self.gen == Gen::Adlp { 0x4_6038 + tc as usize * 8 } else { 0x4_6030 + tc as usize * 4 });
+        if self.get(0x4_6100 + ddi as usize * 4) != 8 << 28 || self.get(0x16_4280) >> gate & 1 != 0 || pll >> 30 != 3 {
+            return None;
+        }
+        let mg = |a: usize| self.get(0x16_8000 + tc as usize * 0x1000 + a) as u64;
+        let (high, m1, m2, frac) = if self.gen == Gen::Icl {
+            let v = mg(0xA00);
+            (mg(0x8D4), mg(0xA04) & 15, v & 0xFF, if v >> 30 & 1 != 0 { v >> 8 & 0x3F_FFFF } else { 0 })
+        } else {
+            let (v, b) = (self.get(dkl(tc, 2, 0x200)) as u64, self.get(dkl(tc, 2, 0x214)) as u64);
+            (self.get(dkl(tc, 2, 0xD4)) as u64, v >> 8 & 15, v & 0xFF, if b >> 30 & 1 != 0 { b >> 8 & 0x3F_FFFF } else { 0 })
+        };
+        let div = [2, 3, 5, 7][(high >> 12 & 3) as usize] * (high >> 8 & 15) * 5;
+        let dco = (self.ref_khz as u64 * m1 * ((m2 << 22) + frac) + (1 << 21)) >> 22;
+        if !(7_990_000..=10_000_000).contains(&dco) {
+            self.bad(format!("DDI {ddi}: its PLL at {dco} kHz"));
+        }
+        Some(((dco + div / 2) / div) as u32)
+    }
+
+    /// Whether the Type-C block sleeps: its registers read as ones.
+    fn cold(&self) -> bool {
+        match self.gen {
+            Gen::Tgl => self.get(AWAKE) == 0,
+            Gen::Icl => self.get(AWAKE) == 0 && !self.plugs.borrow().iter().any(|p| p.alt != 0),
+            _ => false,
+        }
+    }
+
+    /// A Type-C port's FIA and place there.
+    fn fia(&self, tc: u8) -> (usize, u32) {
+        if self.gen == Gen::Icl {
+            (0x16_3000, tc as u32)
+        } else {
+            ([0x16_3000, 0x16_E000, 0x16_F000][tc as usize / 2], tc as u32 % 2)
+        }
+    }
+
+    /// The display has the PHY.
+    fn owned(&self, ddi: u8, tc: u8) -> bool {
+        if self.gen == Gen::Adlp {
+            return self.get(0x6_4000 + ddi as usize * 0x100) & 1 << 6 != 0;
+        }
+        let (fia, i) = self.fia(tc);
+        self.get(fia + 0x894) >> i & 1 != 0
+    }
+
+    /// A Type-C port's part in a picture.
+    fn tc_picture(&self, ddi: u8, tc: u8, dp: bool, lanes: u32) {
+        let alt = self.plugs.borrow().iter().find(|p| p.ddi == ddi).map_or(0, |p| p.alt);
+        let (fia, i) = self.fia(tc);
+        let mode = |ln: usize| if self.gen == Gen::Icl { self.get(0x16_83A0 + tc as usize * 0x1000 + ln * 0x400) } else { self.get(dkl(tc, ln, 0xA0)) } >> 6 & 3;
+        let high = if self.gen == Gen::Icl { self.get(0x16_88D4 + tc as usize * 0x1000) } else { self.get(dkl(tc, 2, 0xD4)) };
+        let split = if lanes == 1 { 1 } else { 2 };
+        if !self.owned(ddi, tc) {
+            self.bad(format!("DDI {ddi}: a PHY that is not the display's"));
+        }
+        if self.get(fia + 0x8C0) >> (i * 4) & 15 != (1 << lanes) - 1 || alt != 0 && lanes > alt {
+            self.bad(format!("DDI {ddi}: {lanes} lanes of {alt}"));
+        }
+        if (mode(0), mode(1)) != (split, split) || (high >> 16 & 1 == 0) != dp || !dp && alt != 0 {
+            self.bad(format!("DDI {ddi}: lane modes {} {}, DisplayPort {dp}", mode(0), mode(1)));
+        }
+    }
+
     fn io_power(&self, ddi: u8) -> bool {
         let (r, i) = if self.gen == Gen::Skl { (0x4_5404, ddi as u32 + 1) } else { (0x4_5454, ddi as u32) };
         self.get(r) >> (i * 2) & 1 != 0
@@ -200,6 +288,10 @@ impl Fake {
             return None;
         };
         let lanes = (func >> 1 & 7) + 1;
+        if let Some(tc) = tc_of(self.gen, ddi) {
+            let dp = func >> 24 & 7 == 2;
+            self.tc_picture(ddi, tc, dp, if dp { lanes } else { 4 });
+        }
         let pixel = if func >> 24 & 7 == 2 {
             if self.tp(ddi) >> 8 & 7 != 3 {
                 self.bad(format!("DDI {ddi}: the link does not carry the picture"));
@@ -258,6 +350,8 @@ impl Fake {
         let lanes = (d(0x101) & 31) as u32;
         let pattern = self.tp(ddi) >> 8 & 7;
         let wire = self.ddi_clock(ddi) == Some(rate) && buf >> 31 != 0 && (buf >> 1 & 7) + 1 == lanes && self.tp(ddi) >> 31 != 0;
+        let code = [162_000, 270_000, 540_000].iter().position(|r| *r == rate);
+        let wire = wire && (self.gen != Gen::Adlp || ddi < 3 || code == Some((buf >> 20 & 15) as usize));
         // It wants swing 1, then pre-emphasis 1 for the symbols.
         let strong = (0..lanes).all(|l| d(0x103 + l) & 3 >= 1);
         let shaped = (0..lanes).all(|l| d(0x103 + l) >> 3 & 3 >= 1);
@@ -326,9 +420,50 @@ impl Fake {
     }
 }
 
+/// Where the model keeps a Dekel PHY's register: bank and offset.
+fn dkl(tc: u8, bank: usize, at: usize) -> usize {
+    0x1000_0000 + ((tc as usize) << 16) + (bank << 12) + at
+}
+
+impl Fake {
+    /// The Dekel register behind the 4 KB window.
+    fn window(&self, r: usize) -> usize {
+        let tc = (r - 0x16_8000 >> 12) as u8;
+        if self.get(0x4_5444) >> ((tc + 3) * 2) & 1 == 0 {
+            self.bad(format!("Type-C PHY {tc} used without power"));
+        }
+        let bank = self.get(0x10_10A0 + tc as usize / 4 * 4) >> (tc % 4 * 8) & 15;
+        dkl(tc, bank as usize, r & 0xFFF)
+    }
+}
+
 impl Io for Rc<Fake> {
     fn rd(&self, r: usize) -> u32 {
+        let sum = |f: &dyn Fn(&Plug, u8) -> u32| self.plugs.borrow().iter().filter_map(|p| Some((p, tc_of(self.gen, p.ddi)?))).fold(0, |m, (p, tc)| m | f(p, tc));
         match r {
+            0x16_3880..=0x16_38C0 | 0x16_E880..=0x16_E8C0 | 0x16_F880..=0x16_F8C0 if self.cold() => !0,
+            0x16_3880 | 0x16_E880 | 0x16_F880 | 0x16_3890 | 0x16_E890 | 0x16_F890 | 0x16_38A0 | 0x16_E8A0 | 0x16_F8A0 => {
+                let here = |p: &Plug, tc: u8| {
+                    let (fia, i) = self.fia(tc);
+                    let lanes = if p.alt == 0 { 0 } else { (1 << p.alt) - 1 };
+                    if fia != r & !0xFFF {
+                        return 0;
+                    }
+                    match r & 0xFFF {
+                        // Assignments C and D.
+                        0x880 => [0, 4, 4, 0, 3][p.alt as usize] << (i * 4),
+                        0x890 => ((!p.tunnel) as u32) << i,
+                        _ => (lanes | ((p.alt != 0) as u32) << 5 | (p.tunnel as u32) << 6) << (i * 8),
+                    }
+                };
+                sum(&here) | if r == 0x16_38A0 && self.gen != Gen::Icl { 1 << 4 } else { 0 }
+            }
+            0x4_4470 => sum(&|p, tc| if self.get(0x4_4038) >> (tc * 4) & 8 == 0 { 0 } else { ((p.alt != 0) as u32) << (16 + tc) | (p.tunnel as u32) << tc }),
+            0x16_1500..=0x16_150C => sum(&|p, tc| if r == 0x16_1500 + tc as usize * 4 && !p.tunnel { 4 } else { 0 }),
+            0x16_8000..=0x16_DFFF if self.gen.ver() >= 12 => {
+                let r = self.window(r);
+                if r & 0xFFFF == 0x236C { 1 << 15 } else { self.get(r) }
+            }
             0xC_4000 => self.plugs.borrow().iter().fold(0, |m, p| m | p.hpd),
             0xC_510C => {
                 let (plug, at) = self.gmbus.get();
@@ -342,13 +477,15 @@ impl Io for Rc<Fake> {
     }
 
     fn wr(&self, r: usize, v: u32) {
+        let r = if self.gen.ver() >= 12 && (0x16_8000..=0x16_DFFF).contains(&r) { self.window(r) } else { r };
         let old = self.get(r);
         let mut v = v;
         match r {
+            0x16_3880..=0x16_38C0 | 0x16_E880..=0x16_E8C0 | 0x16_F880..=0x16_F8C0 if self.cold() => self.bad(format!("{r:#x} written while it sleeps")),
             // Power wells: the state follows the request.
             0x4_5404 | 0x4_5444 | 0x4_5454 => v = v & 0xAAAA_AAAA | (v & 0xAAAA_AAAA) >> 1,
             // PLLs.
-            0x4_6010 | 0x4_6014 | 0x4_6018 | 0x4_6030 if self.gen != Gen::Skl => {
+            0x4_6010 | 0x4_6014 | 0x4_6018 | 0x4_6030..=0x4_6054 if self.gen != Gen::Skl => {
                 if v >> 31 != 0 && old >> 26 & 1 == 0 {
                     self.bad(format!("PLL {r:#x} started without power"));
                 }
@@ -362,19 +499,25 @@ impl Io for Rc<Fake> {
                 let s = self.get(0x6_C060) & !(1 << (id * 8));
                 self.put(0x6_C060, s | (v >> 31) << (id * 8));
             }
-            0x6_4000..=0x6_4600 if r & 0xFF == 0 => {
+            0x6_4000..=0x6_4800 if r & 0xFF == 0 => {
                 let ddi = (r - 0x6_4000 >> 8) as u8;
+                if let Some(tc) = tc_of(self.gen, ddi).filter(|_| v >> 31 != 0 && old >> 31 == 0) {
+                    let held = self.gen == Gen::Adlp && self.tp(ddi) >> 31 != 0 && (0..2).any(|ln| self.get(dkl(tc, ln, 0x14)) != 0);
+                    if held || !self.owned(ddi, tc) && v & 1 << 6 == 0 {
+                        self.bad(format!("DDI {ddi} on with its PHY in reset or not the display's"));
+                    }
+                }
                 if v >> 31 != 0 && old >> 31 == 0 && (self.ddi_clock(ddi).is_none() || !self.io_power(ddi)) {
                     self.bad(format!("DDI {ddi} on without clock or power"));
                 }
                 v = v & !(1 << 7) | ((v >> 31 == 0) as u32) << 7;
             }
-            0x6_4010..=0x6_4610 if r & 0xFF == 0x10 && v >> 31 != 0 => {
+            0x6_4010..=0x6_4810 if r & 0xFF == 0x10 && v >> 31 != 0 => {
                 if self.get(r) >> 31 == 0 {
                     return self.aux((r - 0x6_4000 >> 8) as u8, v);
                 }
             }
-            0x6_4010..=0x6_4610 if r & 0xFF == 0x10 => v = old & !(7 << 28),
+            0x6_4010..=0x6_4810 if r & 0xFF == 0x10 => v = old & !(7 << 28),
             0x7_0008 | 0x7_1008 | 0x7_2008 | 0x7_3008 => {
                 let pipe = (r - 0x7_0008) / 0x1000;
                 if v >> 31 != 0 && old >> 31 == 0 {
@@ -407,7 +550,13 @@ impl Io for Rc<Fake> {
                     self.put(0xC_5108, 1 << 10);
                 }
             }
-            0x13_8124 => v &= 0x7F << 8,
+            0x13_8124 => {
+                if matches!((self.gen, v & 0xFF), (Gen::Tgl, 0x26) | (Gen::Icl, 0x12)) {
+                    self.put(AWAKE, 1);
+                    self.put(0x13_8128, 0);
+                }
+                v &= 0x7F << 8;
+            }
             _ => {}
         }
         self.put(r, v);
@@ -475,14 +624,14 @@ const FHD: (u32, [u32; 4], [u32; 4]) = (148_500, [1920, 2008, 2052, 2200], [1080
 const QHD: (u32, [u32; 4], [u32; 4]) = (241_500, [2560, 2608, 2640, 2720], [1440, 1443, 1448, 1481]);
 
 fn hdmi(ddi: u8, pin: u8, hpd: u32) -> Plug {
-    Plug { ddi, pin, hpd, edid: edid(FHD.0, FHD.1, FHD.2, Some((60, false))), dp: false, cable_khz: 0 }
+    Plug { ddi, pin, hpd, edid: edid(FHD.0, FHD.1, FHD.2, Some((60, false))), dp: false, cable_khz: 0, alt: 0, tunnel: false }
 }
 
 fn dp(f: &Fake, ddi: u8, hpd: u32, cable_khz: u32) -> Plug {
     for (a, v) in [(0, 0x12), (1, 0x14), (2, 0xC4)] {
         f.dpcd.borrow_mut().insert((ddi, a), v);
     }
-    Plug { ddi, pin: 0, hpd, edid: edid(QHD.0, QHD.1, QHD.2, None), dp: true, cable_khz }
+    Plug { ddi, pin: 0, hpd, edid: edid(QHD.0, QHD.1, QHD.2, None), dp: true, cable_khz, alt: 0, tunnel: false }
 }
 
 fn chip(gen: Gen, device: u16) -> Chip {
@@ -619,6 +768,84 @@ fn the_firmware_s_panel_stays() {
             assert_eq!(f.get(r), before[&r], "{r:#x}");
         }
         clean(&f, &d.notes);
+    }
+}
+
+/// The laptops' Type-C ports: (generation, device, reference, the first
+/// one's letter in the firmware's table and its DDI).
+const LAPTOPS: &[(Gen, u16, u32, u8, u8)] = &[
+    (Gen::Icl, 0x8A52, 38_400, 2, 2),
+    (Gen::Icl, 0x8A52, 24_000, 2, 2),
+    (Gen::Tgl, 0x9A49, 38_400, 3, 3),
+    (Gen::Tgl, 0x9A49, 19_200, 3, 3),
+    (Gen::Adlp, 0x46A6, 38_400, 5, 3),
+];
+
+fn laptop(gen: Gen, device: u16, letter: u8) -> Chip {
+    let kid = Child { letter, dp: false, hdmi: true, internal: false, ddc_pin: 0, aux: None, lane_reversal: false };
+    let mut c = chip(gen, device);
+    c.children = vec![kid, Child { letter: letter + 1, dp: true, hdmi: false, aux: Some(letter + 1), ..kid }];
+    c
+}
+
+/// HDMI wired to the first Type-C port, a USB-C monitor on the second.
+#[test]
+fn type_c_ports() {
+    for &(gen, device, reference, letter, ddi) in LAPTOPS {
+        let f = Rc::new(Fake::new(gen, reference));
+        let mut d = Display::new(f.clone(), laptop(gen, device, letter));
+        assert!(d.outputs() == [None; 2] && !d.poll(), "{gen:?} {:#?}", d.notes);
+        let usb_c = |alt, cable| Plug { alt, ..dp(&f, ddi + 1, 0, cable) };
+        let plug = usb_c(4, 540_000);
+        f.plugs.borrow_mut().extend([hdmi(ddi, 9, 1 << 24), plug]);
+        assert!(!d.poll() && d.poll());
+        assert_eq!(d.outputs(), [Some((1920, 1080)), Some((2560, 1440))], "{gen:?} {:#?}", d.notes);
+        assert!(show(&mut d, 4480, &[(0, 0, 0, 1920, 1080), (1, 1920, 0, 2560, 1440)]), "{gen:?} {:#?}", d.notes);
+        assert_eq!(f.picture(0), Some((ddi, (1920, 1080), (1920, 1080))), "{gen:?}");
+        assert_eq!(f.picture(1), Some((ddi + 1, (2560, 1440), (2560, 1440))), "{gen:?}");
+        assert!(f.ddi_clock(ddi).unwrap().abs_diff(148_500) < 20);
+        clean(&f, &d.notes);
+        // The USB-C monitor goes: its PHY is the USB side's again.
+        let tc = tc_of(gen, ddi + 1).unwrap();
+        assert!(f.owned(ddi + 1, tc));
+        f.plugs.borrow_mut().pop();
+        assert!(!d.poll() && d.poll());
+        assert!(f.picture(1).is_none() && !f.owned(ddi + 1, tc) && f.ddi_clock(ddi + 1).is_none());
+        // A dock that keeps two lanes for USB, with a poor cable.
+        let plug = usb_c(2, 540_000);
+        f.plugs.borrow_mut().push(plug);
+        assert!(!d.poll() && d.poll());
+        assert!(show(&mut d, 2560, &[(1, 0, 0, 2560, 1440)]), "{gen:?} {:#?}", d.notes);
+        assert_eq!((0..4).filter_map(|p| f.picture(p)).last(), Some((ddi + 1, (2560, 1440), (2560, 1440))));
+        assert!(!d.poll() && d.poll() == false);
+        clean(&f, &d.notes);
+    }
+}
+
+#[test]
+fn thunderbolt_is_said_and_left_alone() {
+    for &(gen, device, reference, letter, ddi) in LAPTOPS {
+        let f = Rc::new(Fake::new(gen, reference));
+        let plug = Plug { tunnel: true, ..dp(&f, ddi + 1, 0, 540_000) };
+        f.plugs.borrow_mut().push(plug);
+        if gen == Gen::Icl {
+            f.put(AWAKE, 1);
+        }
+        let mut d = Display::new(f.clone(), laptop(gen, device, letter));
+        assert!(!d.poll() && !d.poll());
+        assert_eq!(d.outputs(), [None; 2]);
+        assert_eq!(d.notes.iter().filter(|n| n.contains("Thunderbolt")).count(), 1, "{gen:?} {:#?}", d.notes);
+        clean(&f, &d.notes);
+    }
+}
+
+#[test]
+fn type_c_clocks() {
+    for khz in [25_175, 27_000, 65_000, 74_250, 108_000, 138_500, 148_500, 154_000, 241_500, 297_000, 594_000] {
+        assert!(dividers(true, false, khz).is_some() && dividers(false, false, khz).is_some(), "{khz}");
+    }
+    for rate in [162_000, 270_000, 540_000] {
+        assert!(dividers(true, true, rate).is_some());
     }
 }
 

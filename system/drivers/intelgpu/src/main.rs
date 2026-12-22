@@ -41,7 +41,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Dma, Framebuffer, Mmio, Pci,
 
 justdrv::driver! {
     name: "intelgpu",
-    version: "0.2.0",
+    version: "0.3.0",
     probe: probe,
 }
 

@@ -136,7 +136,7 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] dopo mezz'ora d'uso non c'è `the GPU did not finish its work`
 4. Monitor su Intel, da Skylake a Raptor Lake (mai provato su un computer
    vero). Prima con lo schermo dell'avvio soltanto, poi con un monitor in
-   più su HDMI o DisplayPort (non Type-C):
+   più su HDMI o DisplayPort:
    - [ ] il registro dice `DDI ...: HDMI monitor` o `DisplayPort monitor` con
          la misura giusta, e poi `lit`; se dice altro, copia la riga
    - [ ] `display` elenca due monitor, e con `display mirror off` ognuno
@@ -149,6 +149,15 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] un computer senza immagine del firmware (monitor acceso dopo
          l'avvio) mostra il desktop
    - [ ] lo schermo del portatile non cambia mai luminosità, colori o misura
+   - [ ] portatili Ice Lake, Tiger Lake, Alder/Raptor Lake-P: un monitor su
+         USB-C (cavo o adattatore DisplayPort) si accende, con la spina nei
+         due versi; il registro dice `DDI TC...`
+   - [ ] staccato il monitor, una chiavetta USB nella stessa presa funziona, e
+         il monitor si riaccende quando torna
+   - [ ] un dock o adattatore USB-C con HDMI e USB insieme: funzionano entrambi?
+   - [ ] la presa HDMI di quei portatili
+   - [ ] un dock Thunderbolt: il monitor non si accende (non è fatto), ma il
+         registro lo dice e il resto continua a funzionare
 5. Monitor su AMD: HD 7700–7900, R7 240, 250, 260 e 360, R9 270, 280, 285, 290, 380, 390 e Fury, processori Kaveri, Kabini, Mullins, Carrizo e Stoney, RX 400 e 500, RX Vega, RX 5000, 6000 e 7000, Ryzen da 2000 a 7000 con grafica
    integrata, e Van Gogh. Mai provato su un computer vero: il codice ha visto solo una scheda finta. Le stesse prove del punto 4, e in più:
    - [ ] il registro dice `amdgpu display: engine (...), video BIOS of ... KiB
