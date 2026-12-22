@@ -22,9 +22,11 @@
 //! namespaces ([`ns`]), capabilities and chroot give sandboxes a view of
 //! their own.
 
+pub mod amdgpu;
 mod ashmem;
 mod binder;
 mod drm;
+mod drm_core;
 pub mod i915;
 pub mod calls;
 pub mod fd;
@@ -72,6 +74,7 @@ pub mod err {
     pub const ENOENT: i64 = 2;
     pub const ESRCH: i64 = 3;
     pub const EIO: i64 = 5;
+    pub const ECANCELED: i64 = 125;
     pub const ENODEV: i64 = 19;
     pub const EDEADLK: i64 = 35;
     pub const EINTR: i64 = 4;
@@ -1362,6 +1365,7 @@ fn dispatch(n: u64, a: [u64; 6]) -> i64 {
         302 => sys_prlimit(a[1], a[3]),
         309 => sys_getcpu(a[0], a[1]),
         310 | 311 => ptrace::sys_process_vm(a[0], a[1], a[2], a[3], a[4], a[5], n == 311),
+        312 => fd::sys_kcmp(a[0], a[1], a[2] as u32, a[3] as i32, a[4] as i32),
         317 => seccomp::sys_seccomp(a[0], a[1], a[2]),
         318 => sys_getrandom(a[0], a[1]),
         322 if a[0] as i32 == fd::AT_FDCWD || a[4] == 0 => sys_execve(a[1], a[2], a[3]), // execveat

@@ -81,7 +81,8 @@ pub fn present() -> bool {
     gpu::get().is_some()
 }
 
-/// The render nodes there are: 128 (virtio-gpu) and 129 (Intel, i915).
+/// The render nodes there are: 128 (virtio-gpu), 129 (Intel, i915)
+/// and 130 (AMD, amdgpu).
 fn minors() -> Vec<u32> {
     let mut v = Vec::new();
     if present() {
@@ -89,6 +90,9 @@ fn minors() -> Vec<u32> {
     }
     if super::i915::device().is_some() {
         v.push(super::i915::MINOR);
+    }
+    if super::amdgpu::device().is_some() {
+        v.push(super::amdgpu::MINOR);
     }
     v
 }
@@ -177,6 +181,9 @@ pub fn file(text: &str) -> Option<Kind> {
     if text == super::i915::NODE {
         return super::i915::open();
     }
+    if text == super::amdgpu::NODE {
+        return super::amdgpu::open();
+    }
     if text == NODE {
         gpu::get()?;
         return Some(Kind::Drm(Arc::new(Drm { st: Mutex::new(State::default()) })));
@@ -188,7 +195,9 @@ pub fn file(text: &str) -> Option<Kind> {
     } else if rest == "/uevent" || rest.strip_prefix(node.as_str()) == Some("/uevent") {
         alloc::format!("MAJOR=226\nMINOR={minor}\nDEVNAME=dri/renderD{minor}\nDEVTYPE=drm_minor\n")
     } else if minor == super::i915::MINOR {
-        super::i915::sys_file(rest.strip_prefix("/device/")?)?
+        super::i915::device()?.info.ids().sys_file(rest.strip_prefix("/device/")?)?
+    } else if minor == super::amdgpu::MINOR {
+        super::amdgpu::device()?.ids.sys_file(rest.strip_prefix("/device/")?)?
     } else {
         let g = gpu::get()?;
         let i = g.info;
@@ -224,6 +233,8 @@ pub fn node_rdev(text: &str) -> Option<u64> {
         Some(RDEV)
     } else if text == super::i915::NODE && super::i915::device().is_some() {
         Some(super::i915::RDEV)
+    } else if text == super::amdgpu::NODE && super::amdgpu::device().is_some() {
+        Some(super::amdgpu::RDEV)
     } else {
         None
     }
@@ -395,9 +406,31 @@ pub struct Bo {
     /// The frames of a buffer in the computer's memory (empty for a
     /// host's).
     pages: Vec<u64>,
+    /// Its place in an AMD GPU's video memory.
+    video: Option<super::amdgpu::Video>,
+    /// What amdgpu.rs keeps of it.
+    pub extra: Mutex<super::amdgpu::Extra>,
 }
 
 impl Bo {
+    /// A buffer in an AMD GPU's video memory.
+    pub fn video(id: u32, size: u64, video: super::amdgpu::Video) -> Bo {
+        Bo { res: id, size, blob_mem: 0, flags: 0, map: Mutex::new(None), pages: Vec::new(), video: Some(video), extra: Mutex::default() }
+    }
+
+    pub fn is_video(&self) -> bool {
+        self.video.is_some()
+    }
+
+    pub fn video_memory(&self) -> Option<&super::amdgpu::Video> {
+        self.video.as_ref()
+    }
+
+    /// Whether a program may map it.
+    pub fn is_mappable(&self) -> bool {
+        self.is_system() || self.video.as_ref().map_or_else(|| self.map.lock().is_some(), |v| v.phys(0).is_some())
+    }
+
     /// Has the host show the buffer in the shared region (once).
     fn mapped(&self, g: &Gpu) -> Result<(u64, u64), i64> {
         let mut m = self.map.lock();
@@ -439,7 +472,7 @@ impl Bo {
                 }
             }
         }
-        Some(Bo { res: id, size: n as u64 * 4096, blob_mem: 0, flags: 0, map: Mutex::new(None), pages })
+        Some(Bo { res: id, size: n as u64 * 4096, blob_mem: 0, flags: 0, map: Mutex::new(None), pages, video: None, extra: Mutex::default() })
     }
 
     /// A buffer of pages a program already has (i915's USERPTR): each
@@ -447,7 +480,7 @@ impl Bo {
     /// with its mapping meanwhile.
     pub fn user(id: u32, pages: Vec<u64>) -> Bo {
         pages.iter().for_each(|&p| crate::mem::frame::share(p));
-        Bo { res: id, size: pages.len() as u64 * 4096, blob_mem: 0, flags: 0, map: Mutex::new(None), pages }
+        Bo { res: id, size: pages.len() as u64 * 4096, blob_mem: 0, flags: 0, map: Mutex::new(None), pages, video: None, extra: Mutex::default() }
     }
 
     /// The physical pages of a buffer of the computer's memory.
@@ -472,6 +505,9 @@ impl Bo {
         if self.is_system() {
             return Some((self.pages[(off / 4096) as usize], 0));
         }
+        if let Some(v) = &self.video {
+            return v.phys(off).map(|p| (p, crate::mem::paging::WRITE_COMBINE));
+        }
         let g = gpu::get()?;
         let (at, cache) = (*self.map.lock())?;
         Some((g.desc.shm_phys + at + off, cache))
@@ -487,6 +523,9 @@ impl Drop for Bo {
         if self.is_system() {
             core::mem::take(&mut self.pages).into_iter().for_each(crate::mem::frame::free);
             return;
+        }
+        if let Some(v) = &self.video {
+            return v.free(self.size);
         }
         let Some(g) = gpu::get() else { return };
         if let Some((at, _)) = *self.map.lock() {
@@ -925,7 +964,7 @@ fn create_blob(f: &Drm, g: &Gpu, a: &mut Arg) -> i64 {
     if !ok(g, &c) {
         return -err::EINVAL;
     }
-    let bo = Arc::new(Bo { res, size, blob_mem, flags: blob_flags, map: Mutex::new(None), pages: Vec::new() });
+    let bo = Arc::new(Bo { res, size, blob_mem, flags: blob_flags, map: Mutex::new(None), pages: Vec::new(), video: None, extra: Mutex::default() });
     let handle = f.st.lock().add(bo);
     a.set32(8, handle);
     a.set32(12, res);
@@ -987,7 +1026,7 @@ fn prime_import(f: &Drm, g: &Gpu, a: &mut Arg) -> i64 {
     let Kind::DmaBuf(bo) = &d.kind else { return -err::EINVAL };
     // Memory of the system's or of another device's driver is no resource
     // of this host.
-    if bo.is_system() {
+    if bo.is_system() || bo.is_video() {
         return -err::EINVAL;
     }
     let mut st = f.st.lock();
@@ -1013,7 +1052,7 @@ pub fn mmap_target(f: &Drm, off: u64, len: u64) -> Result<(Arc<Bo>, u64), i64> {
 
 /// A mapping of a dma-buf descriptor at `off`.
 pub fn mmap_dmabuf(bo: &Arc<Bo>, off: u64, len: u64) -> Result<u64, i64> {
-    if bo.is_system() {
+    if bo.is_system() || bo.is_video() {
         check_range(bo, off, len)?;
         return Ok(off);
     }
@@ -1063,7 +1102,7 @@ pub fn dmabuf_ioctl(req: u64, arg: u64) -> i64 {
 }
 
 fn check_range(bo: &Bo, off: u64, len: u64) -> Result<(), i64> {
-    if (!bo.is_system() && bo.map.lock().is_none()) || off.checked_add(len).is_none_or(|e| e > bo.size) {
+    if !bo.is_mappable() || off.checked_add(len).is_none_or(|e| e > bo.size) {
         return Err(-err::EINVAL);
     }
     Ok(())

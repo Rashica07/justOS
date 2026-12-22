@@ -893,7 +893,7 @@ della scheda non funzionano.
 | `virtiogpu` | virtio GPU (2D), fino a 16 monitor | provato |
 | `cirrus` | Cirrus Logic GD5446 (QEMU `-vga cirrus`), 640x480 e 800x600 | provato in QEMU |
 | `intelgpu` | grafica integrata Intel, da Skylake (Gen9) a Raptor Lake (Xe-LP); per le altre Intel (Arc, Haswell e precedenti) solo schermo col nome giusto; Meteor, Arrow e Lunar Lake riconosciute | tiene lo schermo del firmware col nome vero della scheda, legge il chip (GTT globale, memoria rubata, unità dai fusibili, frequenze, cosa mostra il display) fa eseguire comandi al motore di rendering (ring, contesto logico, execlists) e lo offre ai programmi come `/dev/dri/renderD129` (interfaccia i915, per iris e anv di Mesa): uno spazio di indirizzi con tabelle a 4 livelli e un contesto per ogni VM, i batch dal thread del driver, reset del motore se un batch si blocca. Con più monitor accesi dal firmware mostra un solo schermo su tutti (affiancati o duplicati) spostando solo i piani. Ogni passo scrive `intelgpu stage N` nel registro. Non provato su hardware |
-| `amdgpu` | AMD Radeon RX 6000 (RDNA2: Navi 21, 22, 23, 24; RX 6400–6950 XT); per le altre AMD (Vega, RX 5000, 7000, 9000, Ryzen integrate) solo generazione e schermo | tiene lo schermo del firmware col nome vero della scheda, legge la memoria video e la tabella di discovery (versione e indirizzi di ogni blocco), avvia il processore di sicurezza (PSP) se dorme, apre il suo ring e gli passa la regione protetta (TMR) e i firmware di SMU, SDMA, CP e RLC (che poi avvia il motore grafico), e fa eseguire comandi al motore SDMA 0 da un ring in memoria video. Il disegno (ring GFX, interfaccia per radv e radeonsi di Mesa) non c'è ancora. Ogni passo scrive `amdgpu stage N` nel registro. Non provato su hardware |
+| `amdgpu` | AMD Radeon RX 6000 (RDNA2: Navi 21, 22, 23, 24; RX 6400–6950 XT); per le altre AMD (Vega, RX 5000, 7000, 9000, Ryzen integrate) solo generazione e schermo | tiene lo schermo del firmware col nome vero della scheda, legge la memoria video e la tabella di discovery (versione e indirizzi di ogni blocco), avvia il processore di sicurezza (PSP) se dorme, apre il suo ring e gli passa la regione protetta (TMR) e i firmware di SMU, SDMA, CP e RLC (che poi avvia il motore grafico), fa eseguire comandi al motore SDMA 0 da un ring in memoria video, poi avvia il motore grafico (RLC, CP, ring GFX 0, tabelle delle pagine a 4 livelli, uno spazio di indirizzi per programma) e lo offre a radv e radeonsi di Mesa come `/dev/dri/renderD130` (`linux/amdgpu.rs` nel kernel). Se un lavoro non finisce in 10 secondi la GPU non si usa più fino al riavvio: non c'è il reset. Mancano cambio di risoluzione, code compute e SDMA per i programmi, video, gestione dei consumi. Dalla fase 9 in poi il codice del driver non è mai stato eseguito, nemmeno in emulazione (QEMU non ha una Radeon). Ogni passo scrive `amdgpu stage N` nel registro. Mai provato su hardware |
 | `nvgpu` | NVIDIA, da Kepler (GTX 600) a Blackwell (RTX 50) | tiene lo schermo del firmware col nome vero della scheda e legge il chip (famiglia e nome in codice dai registri PMC_BOOT), controlla che sia sveglio (motori fuori dal reset, orologio PTIMER che avanza). Per far eseguire comandi servirà il firmware GSP (Turing e successive). Prende ogni scheda video NVIDIA con la regola `pci-vendor 10de 03`. Non provato su hardware |
 | `fbgeneric` | qualunque altra scheda (Intel, AMD, NVIDIA, Hyper-V, ATI di QEMU…): usa il framebuffer del firmware (GOP o VESA) | provato in QEMU (`ati-vga`) |
 
@@ -920,8 +920,8 @@ Mancano ancora i driver per: l'accelerazione e il cambio di risoluzione
 delle schede video vere (le NVIDIA hanno lo schermo col nome vero tramite
 `nvgpu`, le AMD più vecchie delle RX 6000 tramite `fbgeneric`; le Intel integrate hanno `intelgpu`, che passa i
 batch di Mesa al motore di rendering ma non è ancora provato su hardware; le
-AMD RX 6000 hanno `amdgpu`, che avvia firmware e motore SDMA ma non disegna
-ancora).
+AMD RX 6000 hanno `amdgpu`, che fa lo stesso per radv e radeonsi, anche lui
+mai provato su una scheda vera).
 
 ### Provare un driver sul computer vero
 
@@ -935,7 +935,9 @@ la GPU esegue i comandi di justOS, `intelgpu stage 10` che la offre ai
 programmi). Per provare la GPU Intel con Mesa, prima di `log save`:
 `cd sys:/usr/bin` e `./vulkaninfo --summary` (deve dire «Intel(R) ... Graphics»). Per le AMD RX 6000
 la riga da cercare è `amdgpu stage 8: SDMA0 wrote 0xdeadbeef`: la GPU ha
-eseguito i comandi di justOS con i firmware avviati da justOS.
+eseguito i comandi di justOS con i firmware avviati da justOS. `amdgpu stage
+10` vuol dire che anche il motore grafico li esegue, `amdgpu stage 11` che la
+scheda è offerta ai programmi.
 
 ### Il pacchetto
 

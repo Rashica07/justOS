@@ -19,17 +19,16 @@
 
 use alloc::boxed::Box;
 use alloc::collections::BTreeMap;
-use alloc::string::String;
 use alloc::sync::Arc;
 use alloc::vec;
 use alloc::vec::Vec;
 use core::sync::atomic::{AtomicU32, Ordering};
 
 use super::drm::{Bo, Fence};
+use super::drm_core::{self, copy_in, copy_out, next_bo, read32, read64, signal, user_pages, wait_until, Arg, PciIds, Shared, CHANGED};
 use super::fd::{self, Desc, Kind};
-use super::{err, user_bytes, user_bytes_mut};
+use super::err;
 use crate::sync::{IrqLock, Mutex};
-use crate::task::WaitQueue;
 
 /// The render node's device numbers (226:129, as glibc packs them).
 pub const RDEV: u64 = 0xe281;
@@ -66,6 +65,20 @@ pub struct Info {
     pub llc: bool,
 }
 
+impl Info {
+    pub fn ids(&self) -> PciIds {
+        PciIds {
+            driver: "i915",
+            vendor: 0x8086,
+            device: self.device,
+            subsystem_vendor: self.subsystem_vendor,
+            subsystem: self.subsystem,
+            revision: self.revision,
+            location: self.location,
+        }
+    }
+}
+
 /// What runs the work.
 pub trait Backend: Send + Sync {
     /// A new GPU address space; its number.
@@ -99,16 +112,6 @@ pub fn register(dev: Device) -> bool {
 
 pub fn device() -> Option<Arc<Device>> {
     DEVICE.lock().clone()
-}
-
-/// Woken whenever a fence of this device is signaled or a sync object
-/// changes, for those waiting on several at once.
-static CHANGED: WaitQueue = WaitQueue::new();
-
-/// Signals `f` and wakes those waiting on sync objects.
-pub fn signal(f: &Fence) {
-    f.signal();
-    CHANGED.notify_all();
 }
 
 // ----------------------------------------------------------------------------
@@ -288,63 +291,6 @@ pub fn register_test_device() -> bool {
 }
 
 // ----------------------------------------------------------------------------
-// Sync objects
-
-/// A sync object: the fences of its timeline points, in order (a binary
-/// one has at most one, at point 0).
-#[derive(Default, Clone)]
-struct Syncobj {
-    points: Vec<(u64, Arc<Fence>)>,
-}
-
-impl Syncobj {
-    fn replace(&mut self, f: Arc<Fence>) {
-        self.points.clear();
-        self.points.push((0, f));
-    }
-
-    fn add(&mut self, point: u64, f: Arc<Fence>) {
-        if point == 0 {
-            return self.replace(f);
-        }
-        // Points already done before this one need not be kept.
-        let done = self.points.iter().take_while(|p| p.1.ready()).count();
-        if done > 1 {
-            self.points.drain(..done - 1);
-        }
-        self.points.push((point, f));
-    }
-
-    fn fence(&self) -> Option<Arc<Fence>> {
-        self.points.last().map(|p| p.1.clone())
-    }
-
-    /// The last point reached (all before it done too).
-    fn value(&self) -> u64 {
-        let mut v = 0;
-        for (p, f) in &self.points {
-            if !f.ready() {
-                break;
-            }
-            v = *p;
-        }
-        v
-    }
-
-    fn last_submitted(&self) -> u64 {
-        self.points.last().map_or(0, |p| p.0)
-    }
-
-    /// The fence that reaching `point` waits for (None: not submitted yet).
-    fn fence_for(&self, point: u64) -> Option<Arc<Fence>> {
-        if point == 0 {
-            return self.fence();
-        }
-        self.points.iter().find(|p| p.0 >= point).map(|p| p.1.clone())
-    }
-}
-
-// ----------------------------------------------------------------------------
 // A DRM file
 
 struct Ctx {
@@ -353,10 +299,6 @@ struct Ctx {
 
 #[derive(Default)]
 struct State {
-    handles: BTreeMap<u32, Arc<Bo>>,
-    next: u32,
-    syncobjs: BTreeMap<u32, Syncobj>,
-    next_sync: u32,
     /// Contexts and the address spaces they use (file numbers to the
     /// backend's).
     ctxs: BTreeMap<u32, Ctx>,
@@ -369,27 +311,10 @@ struct State {
     tiling: BTreeMap<u32, (u32, u32)>,
 }
 
-impl State {
-    fn add(&mut self, bo: Arc<Bo>) -> u32 {
-        if let Some((&h, _)) = self.handles.iter().find(|(_, b)| Arc::ptr_eq(b, &bo)) {
-            return h;
-        }
-        self.next += 1;
-        self.handles.insert(self.next, bo);
-        self.next
-    }
-
-    fn bo(&self, handle: u32) -> Result<Arc<Bo>, i64> {
-        self.handles.get(&handle).cloned().ok_or(-err::ENOENT)
-    }
-
-    fn sync(&mut self, handle: u32) -> Result<&mut Syncobj, i64> {
-        self.syncobjs.get_mut(&handle).ok_or(-err::ENOENT)
-    }
-}
-
 pub struct I915 {
     dev: Arc<Device>,
+    /// Locked after `st` where both are.
+    pub objs: Shared,
     st: Mutex<State>,
 }
 
@@ -407,165 +332,53 @@ impl Drop for I915 {
 pub fn open() -> Option<Kind> {
     let dev = device()?;
     let vm = dev.backend.vm_create().ok()?;
-    let mut st = State { next_ctx: 1, next_vm: 2, next_sync: 1, ..State::default() };
+    let mut st = State { next_ctx: 1, next_vm: 2, ..State::default() };
     st.vms.insert(1, vm);
     st.ctxs.insert(0, Ctx { vm: 1 });
-    Some(Kind::I915(Arc::new(I915 { dev, st: Mutex::new(st) })))
-}
-
-static NEXT_BO: AtomicU32 = AtomicU32::new(1);
-
-/// An ioctl's argument, copied in and (for those that answer) out.
-struct Arg {
-    buf: [u8; 256],
-}
-
-impl Arg {
-    fn u32(&self, at: usize) -> u32 {
-        u32::from_le_bytes(self.buf[at..at + 4].try_into().unwrap_or([0; 4]))
-    }
-
-    fn u64(&self, at: usize) -> u64 {
-        u64::from_le_bytes(self.buf[at..at + 8].try_into().unwrap_or([0; 8]))
-    }
-
-    fn set32(&mut self, at: usize, v: u32) {
-        self.buf[at..at + 4].copy_from_slice(&v.to_le_bytes());
-    }
-
-    fn set64(&mut self, at: usize, v: u64) {
-        self.buf[at..at + 8].copy_from_slice(&v.to_le_bytes());
-    }
-}
-
-fn read32(b: &[u8], at: usize) -> u32 {
-    u32::from_le_bytes(b[at..at + 4].try_into().unwrap_or([0; 4]))
-}
-
-fn read64(b: &[u8], at: usize) -> u64 {
-    u64::from_le_bytes(b[at..at + 8].try_into().unwrap_or([0; 8]))
-}
-
-/// A copy of `n` bytes of the program's at `ptr`.
-fn copy_in(ptr: u64, n: usize) -> Result<Vec<u8>, i64> {
-    if n == 0 {
-        return Ok(Vec::new());
-    }
-    Ok(user_bytes(ptr, n as u64)?.to_vec())
-}
-
-fn copy_out(ptr: u64, data: &[u8]) -> Result<(), i64> {
-    if data.is_empty() {
-        return Ok(());
-    }
-    user_bytes_mut(ptr, data.len() as u64)?.copy_from_slice(data);
-    Ok(())
+    Some(Kind::I915(Arc::new(I915 { dev, objs: Shared::default(), st: Mutex::new(st) })))
 }
 
 pub fn ioctl(f: &I915, req: u64, arg: u64) -> i64 {
-    let (dir, size, kind, nr) = (req >> 30, ((req >> 16) & 0x3fff) as usize, (req >> 8) & 0xff, req & 0xff);
-    if kind != 0x64 || size > 256 {
-        return -err::ENOTTY;
-    }
-    let mut a = Arg { buf: [0; 256] };
-    if dir & 1 != 0 && size > 0 {
-        match user_bytes(arg, size as u64) {
-            Ok(b) => a.buf[..size].copy_from_slice(b),
-            Err(e) => return e,
-        }
-    }
-    let r = match nr {
-        0x00 => version(&mut a),
-        0x09 => gem_close(f, &a),
-        0x0c => get_cap(&mut a),
-        0x2d => prime_export(f, &mut a),
-        0x2e => prime_import(f, &mut a),
-        0xbf => syncobj_create(f, &mut a),
-        0xc0 => f.st.lock().syncobjs.remove(&a.u32(0)).map_or(-err::EINVAL, |_| 0),
-        0xc1 => syncobj_export(f, &mut a),
-        0xc2 => syncobj_import(f, &mut a),
-        0xc3 => syncobj_wait(f, &mut a, false),
-        0xc4 => syncobj_reset(f, &a),
-        0xc5 => syncobj_signal(f, &a, false),
-        0xca => syncobj_wait(f, &mut a, true),
-        0xcb => syncobj_query(f, &a),
-        0xcc => syncobj_transfer(f, &a),
-        0xcd => syncobj_signal(f, &a, true),
+    drm_core::ioctl("i915", req, arg, |nr, a| call(f, nr, a))
+}
+
+fn call(f: &I915, nr: u64, a: &mut Arg) -> i64 {
+    match nr {
+        0x00 => drm_core::version(a, (1, 6), "i915", "20201103", "Intel Graphics"),
+        0x09 => gem_close(f, a),
+        0x2e => prime_import(f, a),
         // i915's own, from DRM_COMMAND_BASE (0x40).
-        0x46 => getparam(f, &a),
-        0x57 => busy(f, &mut a),
+        0x46 => getparam(f, a),
+        0x57 => busy(f, a),
         0x58 => 0,
-        0x5b => gem_create(f, &mut a),
+        0x5b => gem_create(f, a),
         // SET_DOMAIN: the memory is the computer's, kept coherent.
-        0x5f => f.st.lock().bo(a.u32(0)).map_or_else(|e| e, |_| 0),
-        0x61 => set_tiling(f, &mut a),
-        0x62 => get_tiling(f, &mut a),
-        0x63 => aperture(f, &mut a),
-        0x64 => mmap_offset(f, &mut a),
-        0x66 => madvise(f, &mut a),
-        0x69 => execbuffer(f, &mut a),
-        0x6c => gem_wait(f, &mut a),
-        0x6d => context_create(f, &mut a),
-        0x6e => context_destroy(f, &a),
-        0x6f => f.st.lock().bo(a.u32(0)).map_or_else(|e| e, |_| 0),
-        0x70 => f.st.lock().bo(a.u32(0)).map_or_else(|e| e, |_| {
+        0x5f => f.objs.bo(a.u32(0)).map_or_else(|e| e, |_| 0),
+        0x61 => set_tiling(f, a),
+        0x62 => get_tiling(f, a),
+        0x63 => aperture(f, a),
+        0x64 => mmap_offset(f, a),
+        0x66 => madvise(f, a),
+        0x69 => execbuffer(f, a),
+        0x6c => gem_wait(f, a),
+        0x6d => context_create(f, a),
+        0x6e => context_destroy(f, a),
+        0x6f => f.objs.bo(a.u32(0)).map_or_else(|e| e, |_| 0),
+        0x70 => f.objs.bo(a.u32(0)).map_or_else(|e| e, |_| {
             a.set32(4, 1);
             0
         }),
-        0x71 => reg_read(f, &mut a),
-        0x72 => reset_stats(f, &mut a),
-        0x73 => userptr(f, &mut a),
-        0x74 => context_getparam(f, &mut a),
-        0x75 => context_setparam(f, &a),
-        0x79 => query(f, &a),
-        0x7a => vm_create(f, &mut a),
-        0x7b => vm_destroy(f, &a),
-        0x7c => gem_create(f, &mut a),
-        _ => -err::EINVAL,
-    };
-    // What a driver asked that failed, to see what Mesa misses (waits
-    // that time out and busy buffers are no faults).
-    if r < 0 && r != -err::ETIME && r != -err::EBUSY && r != -err::EINTR && r != -err::EAGAIN {
-        crate::debug!("i915", "{}: ioctl 0x{nr:02x} (size {size}) failed: {r}", crate::user::current_name());
+        0x71 => reg_read(f, a),
+        0x72 => reset_stats(f, a),
+        0x73 => userptr(f, a),
+        0x74 => context_getparam(f, a),
+        0x75 => context_setparam(f, a),
+        0x79 => query(f, a),
+        0x7a => vm_create(f, a),
+        0x7b => vm_destroy(f, a),
+        0x7c => gem_create(f, a),
+        _ => drm_core::common(&f.objs, nr, a),
     }
-    if r >= 0 && dir & 2 != 0 && size > 0 {
-        match user_bytes_mut(arg, size as u64) {
-            Ok(b) => b.copy_from_slice(&a.buf[..size]),
-            Err(e) => return e,
-        }
-    }
-    r
-}
-
-fn version(a: &mut Arg) -> i64 {
-    a.set32(0, 1);
-    a.set32(4, 6);
-    a.set32(8, 0);
-    for (at, s) in [(16, "i915"), (32, "20201103"), (48, "Intel Graphics")] {
-        let (cap, ptr) = (a.u64(at), a.u64(at + 8));
-        let n = (cap as usize).min(s.len());
-        if ptr != 0 && n > 0 {
-            if let Err(e) = copy_out(ptr, &s.as_bytes()[..n]) {
-                return e;
-            }
-        }
-        a.set64(at, s.len() as u64);
-    }
-    0
-}
-
-fn get_cap(a: &mut Arg) -> i64 {
-    const CAP_PRIME: u64 = 5;
-    const CAP_SYNCOBJ: u64 = 0x13;
-    const CAP_SYNCOBJ_TIMELINE: u64 = 0x14;
-    let v = match a.u64(0) {
-        CAP_PRIME => 3,
-        CAP_SYNCOBJ | CAP_SYNCOBJ_TIMELINE => 1,
-        1..=0x15 => 0,
-        _ => return -err::EINVAL,
-    };
-    a.set64(8, v);
-    0
 }
 
 fn getparam(f: &I915, a: &Arg) -> i64 {
@@ -613,17 +426,16 @@ fn gem_create(f: &I915, a: &mut Arg) -> i64 {
     if size == 0 || size > MAX_BUFFER {
         return -err::EINVAL;
     }
-    let Some(bo) = Bo::system(NEXT_BO.fetch_add(1, Ordering::Relaxed), size) else { return -err::ENOMEM };
+    let Some(bo) = Bo::system(next_bo(), size) else { return -err::ENOMEM };
     a.set64(0, bo.size());
-    let h = f.st.lock().add(Arc::new(bo));
+    let h = f.objs.add(Arc::new(bo));
     a.set32(8, h);
     0
 }
 
 /// USERPTR {user_ptr, user_size, flags, handle}: a buffer of the
 /// program's own pages (anv imports a Wayland shm buffer so, for
-/// VK_EXT_external_memory_host). The pages are made present (and its own,
-/// for writing) now and kept while the buffer lives.
+/// VK_EXT_external_memory_host).
 fn userptr(f: &I915, a: &mut Arg) -> i64 {
     const READ_ONLY: u32 = 1;
     const PROBE: u32 = 2;
@@ -631,34 +443,12 @@ fn userptr(f: &I915, a: &mut Arg) -> i64 {
     if flags & !(READ_ONLY | PROBE) != 0 {
         return -err::EINVAL;
     }
-    if ptr % 4096 != 0 || size % 4096 != 0 || size == 0 || size > MAX_BUFFER {
-        return -err::EINVAL;
-    }
-    if ptr.checked_add(size).is_none_or(|e| e > crate::user::USER_TOP) {
-        return -err::EFAULT;
-    }
-    let write = flags & READ_ONLY == 0;
-    let cr3 = crate::arch::cpu::read_cr3();
-    let mut pages = Vec::new();
-    if pages.try_reserve_exact((size / 4096) as usize).is_err() {
-        return -err::ENOMEM;
-    }
-    let mut p = ptr;
-    while p < ptr + size {
-        let entry = crate::mem::paging::entry_in(cr3, p);
-        let ready = entry.is_some_and(|e| e & crate::mem::paging::USER != 0 && (!write || e & crate::mem::paging::WRITE != 0));
-        if !ready && !super::mm::fault(p, write) {
-            return -err::EFAULT;
-        }
-        match crate::mem::paging::translate_in(cr3, p) {
-            Some(phys) => pages.push(phys & !0xfff),
-            None => return -err::EFAULT,
-        }
-        p += 4096;
-    }
-    let bo = Bo::user(NEXT_BO.fetch_add(1, Ordering::Relaxed), pages);
-    let h = f.st.lock().add(Arc::new(bo));
-    a.set32(20, h);
+    let pages = match user_pages(ptr, size, flags & READ_ONLY == 0) {
+        Ok(p) => p,
+        Err(e) => return e,
+    };
+    let bo = Bo::user(next_bo(), pages);
+    a.set32(20, f.objs.add(Arc::new(bo)));
     0
 }
 
@@ -667,12 +457,12 @@ fn gem_close(f: &I915, a: &Arg) -> i64 {
     let mut st = f.st.lock();
     st.busy.remove(&h);
     st.tiling.remove(&h);
-    st.handles.remove(&h).map_or(-err::EINVAL, |_| 0)
+    f.objs.st.lock().handles.remove(&h).map_or(-err::EINVAL, |_| 0)
 }
 
 /// The offset to mmap a buffer at: its number, in the high half.
 fn mmap_offset(f: &I915, a: &mut Arg) -> i64 {
-    match f.st.lock().bo(a.u32(0)) {
+    match f.objs.bo(a.u32(0)) {
         Ok(bo) => {
             a.set64(8, (bo.id() as u64) << 32);
             0
@@ -681,21 +471,10 @@ fn mmap_offset(f: &I915, a: &mut Arg) -> i64 {
     }
 }
 
-/// A mapping of the file at `off`: the buffer and where in it it starts.
-pub fn mmap_target(f: &I915, off: u64, len: u64) -> Result<(Arc<Bo>, u64), i64> {
-    let id = (off >> 32) as u32;
-    let inner = off & 0xffff_ffff;
-    let bo = f.st.lock().handles.values().find(|b| b.id() == id).cloned().ok_or(-err::EINVAL)?;
-    if inner.checked_add(len).is_none_or(|e| e > bo.size()) {
-        return Err(-err::EINVAL);
-    }
-    Ok((bo, inner))
-}
-
 fn set_tiling(f: &I915, a: &mut Arg) -> i64 {
     let (h, mode, stride) = (a.u32(0), a.u32(4), a.u32(8));
     let mut st = f.st.lock();
-    if let Err(e) = st.bo(h) {
+    if let Err(e) = f.objs.bo(h) {
         return e;
     }
     st.tiling.insert(h, (mode, stride));
@@ -706,7 +485,7 @@ fn set_tiling(f: &I915, a: &mut Arg) -> i64 {
 
 fn get_tiling(f: &I915, a: &mut Arg) -> i64 {
     let st = f.st.lock();
-    if let Err(e) = st.bo(a.u32(0)) {
+    if let Err(e) = f.objs.bo(a.u32(0)) {
         return e;
     }
     let (mode, _) = st.tiling.get(&a.u32(0)).copied().unwrap_or((0, 0));
@@ -723,7 +502,7 @@ fn aperture(f: &I915, a: &mut Arg) -> i64 {
 }
 
 fn madvise(f: &I915, a: &mut Arg) -> i64 {
-    if let Err(e) = f.st.lock().bo(a.u32(0)) {
+    if let Err(e) = f.objs.bo(a.u32(0)) {
         return e;
     }
     // Buffers are never taken back: all still there.
@@ -733,7 +512,7 @@ fn madvise(f: &I915, a: &mut Arg) -> i64 {
 
 fn busy(f: &I915, a: &mut Arg) -> i64 {
     let st = f.st.lock();
-    if let Err(e) = st.bo(a.u32(0)) {
+    if let Err(e) = f.objs.bo(a.u32(0)) {
         return e;
     }
     let b = st.busy.get(&a.u32(0)).is_some_and(|f| !f.ready());
@@ -742,26 +521,11 @@ fn busy(f: &I915, a: &mut Arg) -> i64 {
     0
 }
 
-/// Waits until `ready`, or the uptime reaches `until_ns`. Whether ready.
-fn wait_until(until_ns: u64, mut ready: impl FnMut() -> bool) -> bool {
-    loop {
-        if ready() {
-            return true;
-        }
-        let now = crate::time::uptime_ns();
-        if now >= until_ns {
-            return false;
-        }
-        let ms = ((until_ns - now) / 1_000_000).clamp(1, 10);
-        CHANGED.wait_for_timeout(ms, || ready().then_some(()));
-    }
-}
-
 fn gem_wait(f: &I915, a: &mut Arg) -> i64 {
     let (h, timeout) = (a.u32(0), a.u64(8) as i64);
     let fence = {
         let st = f.st.lock();
-        if let Err(e) = st.bo(h) {
+        if let Err(e) = f.objs.bo(h) {
             return e;
         }
         st.busy.get(&h).cloned()
@@ -1008,241 +772,9 @@ fn query(f: &I915, a: &Arg) -> i64 {
     0
 }
 
-// --- Buffers between processes
-
-fn prime_export(f: &I915, a: &mut Arg) -> i64 {
-    const DRM_CLOEXEC: u32 = 0o2000000;
-    let bo = match f.st.lock().bo(a.u32(0)) {
-        Ok(b) => b,
-        Err(e) => return e,
-    };
-    let flags = a.u32(4);
-    let n = fd::install(Desc::new(Kind::DmaBuf(bo), flags & 3), flags & DRM_CLOEXEC != 0);
-    if n < 0 {
-        return n;
-    }
-    a.set32(8, n as u32);
-    0
-}
-
+/// PRIME_FD_TO_HANDLE: the computer's memory only.
 fn prime_import(f: &I915, a: &mut Arg) -> i64 {
-    let Some(d) = fd::get(a.u32(8) as i32) else { return -err::EBADF };
-    let Kind::DmaBuf(bo) = &d.kind else { return -err::EINVAL };
-    if !bo.is_system() {
-        return -err::EINVAL;
-    }
-    let handle = f.st.lock().add(bo.clone());
-    a.set32(0, handle);
-    0
-}
-
-// --- Sync objects
-
-fn syncobj_create(f: &I915, a: &mut Arg) -> i64 {
-    const SIGNALED: u32 = 1;
-    let flags = a.u32(4);
-    let mut s = Syncobj::default();
-    if flags & SIGNALED != 0 {
-        s.replace(Fence::done());
-    }
-    let mut st = f.st.lock();
-    let h = st.next_sync;
-    st.next_sync += 1;
-    st.syncobjs.insert(h, s);
-    a.set32(0, h);
-    0
-}
-
-/// HANDLE_TO_FD: only as a sync_file (EXPORT_SYNC_FILE).
-fn syncobj_export(f: &I915, a: &mut Arg) -> i64 {
-    const EXPORT_SYNC_FILE: u32 = 1;
-    const DRM_CLOEXEC: u32 = 0o2000000;
-    let (h, flags) = (a.u32(0), a.u32(4));
-    if flags & EXPORT_SYNC_FILE == 0 {
-        return -err::EINVAL;
-    }
-    let fence = match f.st.lock().sync(h) {
-        Ok(s) => s.fence(),
-        Err(e) => return e,
-    };
-    let Some(fence) = fence else { return -err::EINVAL };
-    let n = fd::install(Desc::new(Kind::Fence(fence), 0), flags & DRM_CLOEXEC != 0);
-    if n < 0 {
-        return n;
-    }
-    a.set32(8, n as u32);
-    0
-}
-
-/// FD_TO_HANDLE: only a sync_file into a sync object (IMPORT_SYNC_FILE).
-fn syncobj_import(f: &I915, a: &mut Arg) -> i64 {
-    const IMPORT_SYNC_FILE: u32 = 1;
-    let (h, flags, n) = (a.u32(0), a.u32(4), a.u32(8) as i32);
-    if flags & IMPORT_SYNC_FILE == 0 {
-        return -err::EINVAL;
-    }
-    let Some(d) = fd::get(n) else { return -err::EBADF };
-    let Kind::Fence(fence) = &d.kind else { return -err::EINVAL };
-    match f.st.lock().sync(h) {
-        Ok(s) => {
-            s.replace(fence.clone());
-            CHANGED.notify_all();
-            0
-        }
-        Err(e) => e,
-    }
-}
-
-/// The handles (and points) of an array argument.
-fn handles(ptr: u64, points: u64, n: usize) -> Result<Vec<(u32, u64)>, i64> {
-    if n > 4096 {
-        return Err(-err::EINVAL);
-    }
-    let h = copy_in(ptr, n * 4)?;
-    let p = if points != 0 { copy_in(points, n * 8)? } else { vec![0; n * 8] };
-    Ok((0..n).map(|i| (read32(&h, i * 4), read64(&p, i * 8))).collect())
-}
-
-fn syncobj_wait(f: &I915, a: &mut Arg, timeline: bool) -> i64 {
-    const WAIT_ALL: u32 = 1;
-    const WAIT_FOR_SUBMIT: u32 = 2;
-    const WAIT_AVAILABLE: u32 = 4;
-    // {handles, timeout_nsec, count, flags, first_signaled, pad,
-    // deadline} or, for timelines, {handles, points, timeout_nsec, count,
-    // flags, first_signaled, pad, deadline}.
-    let (ptr, points, timeout, n, flags, first) =
-        if timeline { (a.u64(0), a.u64(8), a.u64(16) as i64, a.u32(24) as usize, a.u32(28), 32) } else { (a.u64(0), 0, a.u64(8) as i64, a.u32(16) as usize, a.u32(20), 24) };
-    let list = match handles(ptr, points, n) {
-        Ok(l) => l,
-        Err(e) => return e,
-    };
-    if n == 0 {
-        return -err::EINVAL;
-    }
-    // Each one: done (Some(true)), not yet (Some(false)), or missing a
-    // fence it may not wait for (None).
-    let state = |i: usize| -> Option<bool> {
-        let st = f.st.lock();
-        let s = st.syncobjs.get(&list[i].0)?;
-        let point = list[i].1;
-        if flags & WAIT_AVAILABLE != 0 {
-            let ok = if point == 0 { s.fence().is_some() } else { s.last_submitted() >= point };
-            return Some(ok);
-        }
-        match s.fence_for(point) {
-            Some(fence) => Some(if point == 0 { fence.ready() } else { s.value() >= point }),
-            None if flags & WAIT_FOR_SUBMIT != 0 => Some(false),
-            None => None,
-        }
-    };
-    for i in 0..n {
-        if !f.st.lock().syncobjs.contains_key(&list[i].0) {
-            return -err::ENOENT;
-        }
-    }
-    let until = if timeout <= 0 { 0 } else { timeout as u64 };
-    let mut bad = false;
-    let mut which = 0u32;
-    let ok = wait_until(until, || {
-        let mut all = true;
-        for i in 0..n {
-            match state(i) {
-                Some(true) => {
-                    if flags & WAIT_ALL == 0 {
-                        which = i as u32;
-                        return true;
-                    }
-                }
-                Some(false) => all = false,
-                None => {
-                    bad = true;
-                    return true;
-                }
-            }
-        }
-        all
-    });
-    if bad {
-        return -err::EINVAL;
-    }
-    if !ok {
-        return -err::ETIME;
-    }
-    a.set32(first, which);
-    0
-}
-
-fn syncobj_reset(f: &I915, a: &Arg) -> i64 {
-    let list = match handles(a.u64(0), 0, a.u32(8) as usize) {
-        Ok(l) => l,
-        Err(e) => return e,
-    };
-    let mut st = f.st.lock();
-    for (h, _) in list {
-        match st.sync(h) {
-            Ok(s) => s.points.clear(),
-            Err(e) => return e,
-        }
-    }
-    0
-}
-
-fn syncobj_signal(f: &I915, a: &Arg, timeline: bool) -> i64 {
-    let (ptr, points, n) = if timeline { (a.u64(0), a.u64(8), a.u32(16)) } else { (a.u64(0), 0, a.u32(8)) };
-    let list = match handles(ptr, points, n as usize) {
-        Ok(l) => l,
-        Err(e) => return e,
-    };
-    let mut st = f.st.lock();
-    for (h, p) in list {
-        match st.sync(h) {
-            Ok(s) => s.add(p, Fence::done()),
-            Err(e) => return e,
-        }
-    }
-    drop(st);
-    CHANGED.notify_all();
-    0
-}
-
-fn syncobj_query(f: &I915, a: &Arg) -> i64 {
-    const LAST_SUBMITTED: u32 = 1;
-    let (ptr, points, n, flags) = (a.u64(0), a.u64(8), a.u32(16) as usize, a.u32(20));
-    let list = match handles(ptr, 0, n) {
-        Ok(l) => l,
-        Err(e) => return e,
-    };
-    let mut out = Vec::with_capacity(n * 8);
-    {
-        let st = f.st.lock();
-        for (h, _) in &list {
-            let Some(s) = st.syncobjs.get(h) else { return -err::ENOENT };
-            let v = if flags & LAST_SUBMITTED != 0 { s.last_submitted() } else { s.value() };
-            out.extend_from_slice(&v.to_le_bytes());
-        }
-    }
-    match copy_out(points, &out) {
-        Ok(()) => 0,
-        Err(e) => e,
-    }
-}
-
-fn syncobj_transfer(f: &I915, a: &Arg) -> i64 {
-    // {src_handle, dst_handle, src_point, dst_point, flags, pad}
-    let (src, dst, sp, dp) = (a.u32(0), a.u32(4), a.u64(8), a.u64(16));
-    let mut st = f.st.lock();
-    let fence = match st.sync(src) {
-        Ok(s) => s.fence_for(sp),
-        Err(e) => return e,
-    };
-    let Some(fence) = fence else { return -err::EINVAL };
-    match st.sync(dst) {
-        Ok(d) => d.add(dp, fence),
-        Err(e) => return e,
-    }
-    drop(st);
-    CHANGED.notify_all();
-    0
+    drm_core::prime_import(&f.objs, a, |bo| bo.is_system())
 }
 
 // --- Running batches
@@ -1289,16 +821,16 @@ fn execbuffer(f: &I915, a: &mut Arg) -> i64 {
             if k > 16 {
                 return -err::E2BIG;
             }
-            // TIMELINE_FENCES: {base (24), fence_count, handles_ptr,
+            // TIMELINE_FENCES: {base (32), fence_count, handles_ptr,
             // values_ptr}.
-            let b = match copy_in(ext, 48) {
+            let b = match copy_in(ext, 56) {
                 Ok(b) => b,
                 Err(e) => return e,
             };
             if read32(&b, 8) != 0 {
                 return -err::EINVAL;
             }
-            let (n, hp, vp) = (read64(&b, 24) as usize, read64(&b, 32), read64(&b, 40));
+            let (n, hp, vp) = (read64(&b, 32) as usize, read64(&b, 40), read64(&b, 48));
             if n > 4096 {
                 return -err::EINVAL;
             }
@@ -1323,13 +855,13 @@ fn execbuffer(f: &I915, a: &mut Arg) -> i64 {
             if of & OBJ_PINNED == 0 || read32(o, 4) != 0 {
                 return -err::EINVAL;
             }
-            match st.bo(h) {
+            match f.objs.bo(h) {
                 Ok(bo) => objects.push((h, bo, offset, of & OBJ_WRITE != 0)),
                 Err(e) => return e,
             }
         }
         for &(h, _, wait) in &fences {
-            if !st.syncobjs.contains_key(&h) {
+            if !f.objs.st.lock().syncobjs.contains_key(&h) {
                 return -err::ENOENT;
             }
             let _ = wait;
@@ -1351,16 +883,9 @@ fn execbuffer(f: &I915, a: &mut Arg) -> i64 {
         if fl & FENCE_WAIT == 0 {
             continue;
         }
-        // A point not submitted yet is waited for (Vulkan's queue thread
-        // submits in order; another process may still be submitting).
-        let mut fence = None;
-        let found = wait_until(crate::time::uptime_ns() + 10_000_000_000, || {
-            fence = f.st.lock().syncobjs.get(&h).and_then(|s| s.fence_for(point));
-            fence.is_some()
-        });
-        match fence {
-            Some(fe) if found => waits.push(fe),
-            _ => return -err::EINVAL,
+        match f.objs.fence_to_wait(h, point) {
+            Some(fence) => waits.push(fence),
+            None => return -err::EINVAL,
         }
     }
     for w in &waits {
@@ -1378,7 +903,7 @@ fn execbuffer(f: &I915, a: &mut Arg) -> i64 {
         }
         for &(h, point, fl) in &fences {
             if fl & FENCE_SIGNAL != 0 {
-                if let Some(s) = st.syncobjs.get_mut(&h) {
+                if let Some(s) = f.objs.st.lock().syncobjs.get_mut(&h) {
                     s.add(point, done.clone());
                 }
             }
@@ -1393,28 +918,4 @@ fn execbuffer(f: &I915, a: &mut Arg) -> i64 {
         a.set64(56, (rsvd2 & 0xffff_ffff) | (n as u64) << 32);
     }
     0
-}
-
-// ----------------------------------------------------------------------------
-// The device as files (with drm.rs's)
-
-/// The text a sysfs file of the device holds.
-pub fn sys_file(name: &str) -> Option<String> {
-    let d = device()?;
-    let i = &d.info;
-    let loc = i.location;
-    let slot = alloc::format!("0000:{:02x}:{:02x}.{}", loc >> 8, (loc >> 3) & 0x1f, loc & 7);
-    Some(match name {
-        "uevent" => alloc::format!(
-            "DRIVER=i915\nPCI_CLASS=30000\nPCI_ID=8086:{:04X}\nPCI_SUBSYS_ID={:04X}:{:04X}\nPCI_SLOT_NAME={}\nMODALIAS=pci:v00008086d{:08X}sv{:08X}sd{:08X}bc03sc00i00\n",
-            i.device, i.subsystem_vendor, i.subsystem, slot, i.device, i.subsystem_vendor, i.subsystem
-        ),
-        "vendor" => String::from("0x8086\n"),
-        "device" => alloc::format!("0x{:04x}\n", i.device),
-        "subsystem_vendor" => alloc::format!("0x{:04x}\n", i.subsystem_vendor),
-        "subsystem_device" => alloc::format!("0x{:04x}\n", i.subsystem),
-        "revision" => alloc::format!("0x{:02x}\n", i.revision),
-        "class" => String::from("0x030000\n"),
-        _ => return None,
-    })
 }

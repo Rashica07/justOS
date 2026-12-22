@@ -1260,6 +1260,13 @@ impl Shell {
                         println!("c'è già una GPU Intel");
                     }
                 }
+                Some("amd-prova") => {
+                    if crate::linux::amdgpu::register_test_device() {
+                        println!("/dev/dri/renderD130: AMD Navi 21 (1002:73bf), finta: non disegna");
+                    } else {
+                        println!("c'è già una GPU AMD");
+                    }
+                }
                 None => {
                     if let Some(g) = crate::dev::gpu::get() {
                         println!("/dev/dri/renderD128: virtio-gpu {:04x}:{:04x}", g.info.vendor, g.info.device);
@@ -1267,8 +1274,11 @@ impl Shell {
                     if let Some(d) = crate::linux::i915::device() {
                         println!("/dev/dri/renderD129: Intel {:04x}", d.info.device);
                     }
+                    if let Some(d) = crate::linux::amdgpu::device() {
+                        println!("/dev/dri/renderD130: AMD {:04x}", d.ids.device);
+                    }
                 }
-                _ => println!("usage: gpu [intel-prova]"),
+                _ => println!("usage: gpu [intel-prova|amd-prova]"),
             },
             "log" | "journal" if rest.first() == Some(&"save") => {
                 let j = crate::console::journal();

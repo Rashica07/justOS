@@ -75,8 +75,12 @@ sua interruzione: segnala ritardi e consumo di batteria.
    `intelgpu stage`, `amdgpu stage` o `nvgpu` del registro.
 2. Intel da Gen9 a Raptor Lake: c'è `/dev/dri/renderD129`? Un programma
    OpenGL o Vulkan lo usa, o cade sul rendering del processore?
-3. AMD: solo RX 6000 arriva a far eseguire comandi (SDMA); il disegno 3D
-   non c'è. NVIDIA: solo riconoscimento e schermo.
+3. AMD, solo RX 6000. NVIDIA: solo riconoscimento e schermo.
+   - [ ] il registro arriva a `amdgpu stage 11`; se no, qual è l'ultima riga?
+   - [ ] `gpu` elenca `/dev/dri/renderD130`
+   - [ ] `vulkaninfo --summary` dà il nome giusto della scheda (RADV)
+   - [ ] un programma Vulkan e uno OpenGL disegnano le immagini giuste
+   - [ ] dopo mezz'ora d'uso non c'è `the GPU did not finish its work`
 4. Se lo schermo si blocca o diventa nero, riavvia con un'altra scheda o
    senza il driver e riporta l'ultima riga `stage` vista.
 

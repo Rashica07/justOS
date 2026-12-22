@@ -9,7 +9,9 @@
 # timerfd and signalfd (init's main loop), edge-triggered epoll and short
 # sleeps (Firefox's event loop); one more the language programs get
 # (glibc's Italian locale, the translations of glibc and GTK); one more
-# the vector registers (AVX state across threads and in signal frames). Each is
+# the vector registers (AVX state across threads and in signal frames); one
+# more the DRM interfaces of the AMD and Intel GPUs (amdgpu, i915), on test
+# devices that run nothing. Each is
 # skipped (and noted) when its compiler is missing. A web server on this
 # machine answers their requests at 10.0.2.2.
 #
@@ -34,7 +36,7 @@ PORT=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); pr
 mkdir www && echo "hello from the host" > www/hello.txt
 (cd www && exec python3 -m http.server "$PORT" --bind 127.0.0.1 >/dev/null 2>&1) & PID=$!
 
-C=0; R=0; G=0; D=0; B=0; A=0; M=0; T=0; L=0; V=0; BM=0; PI=0; MR=0; PV=0; P2=0; MX=0; JC=0
+C=0; R=0; G=0; D=0; B=0; A=0; M=0; T=0; L=0; V=0; BM=0; PI=0; MR=0; PV=0; P2=0; MX=0; JC=0; DG=0
 if command -v musl-gcc >/dev/null 2>&1 && musl-gcc -static -O2 -o ct "$HERE/linux/threads-net.c" -lpthread 2>/dev/null; then
     strip ct; put ct ct && C=1
 fi
@@ -77,6 +79,9 @@ fi
 if command -v gcc >/dev/null 2>&1 && gcc -O2 -o lc "$HERE/linux/locale-test.c" 2>/dev/null; then
     strip lc; put lc lc && L=1
 fi
+if command -v gcc >/dev/null 2>&1 && gcc -static -O2 -o dg "$HERE/linux/amdgpu-test.c" 2>/dev/null; then
+    strip dg; put dg dg && DG=1
+fi
 if command -v gcc >/dev/null 2>&1 && gcc -O2 -o av "$HERE/linux/avx-test.c" -lpthread 2>/dev/null; then
     strip av; put av av && V=1
 fi
@@ -109,6 +114,7 @@ fi
     [ $PV = 1 ] && { echo "./pv"; echo '@sleep 1'; }
     [ $MX = 1 ] && { echo "./mx"; echo '@sleep 3'; }
     [ $JC = 1 ] && { echo "./jc"; echo '@sleep 3'; echo "./jc pg"; echo '@sleep 3'; echo "./jc tty"; echo '@sleep 2'; echo '@raw \032'; echo 'jobs'; echo 'fg'; echo '@sleep 2'; }
+    [ $DG = 1 ] && { echo "gpu amd-prova"; echo "gpu intel-prova"; echo "./dg"; echo '@sleep 2'; }
     [ $P2 = 1 ] && { echo "./p2"; echo '@sleep 1'; }
     [ $M = 1 ] && { echo "./ms"; echo '@sleep 2'; }
     [ $T = 1 ] && { echo "./ft"; echo '@sleep 3'; }
@@ -179,6 +185,7 @@ fi
     [ $L = 1 ] && printf '%s\n' 'lc: LANG=en_US.UTF-8 set=en_US.UTF-8' 'lc: codeset=UTF-8 number=1,234,567.89' \
         'lc: date=Friday 20 November 2026' 'lc: error=No such file or directory' 'lc: gtk=_Cancel Recent'
     # With AVX (QEMU=... -cpu max, or KVM) it checks more; either way:
+    [ $DG = 1 ] && printf '%s\n' 'dg: amdgpu 77 checks ok' 'dg: i915 29 checks ok'
     [ $V = 1 ] && echo 'av: done ok'
 } > expect.txt
 
