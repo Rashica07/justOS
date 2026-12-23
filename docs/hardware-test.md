@@ -103,6 +103,25 @@ quello del processore. Provato solo in QEMU (`pit=off,hpet=off`).
 - [ ] `log 200` dice da dove viene la frequenza del timer
 - [ ] `date` e `uptime` non si scostano da un orologio vero dopo dieci minuti, e neppure dopo una sospensione
 
+## Thunderbolt e USB4 (`thunderbolt`)
+
+Mai provato su un computer vero. Copia sempre le righe `thunderbolt:` di `log 200`
+e segna computer, dock e cavo.
+
+- [ ] all'avvio senza niente attaccato: nessun errore, e il registro dice se i
+      tunnel li fa il firmware (`left to it`) o il sistema
+- [ ] un dock attaccato prima dell'avvio, e uno attaccato dopo: il registro
+      dice che il router è arrivato
+- [ ] tastiera, mouse e chiavetta USB 3 nel dock funzionano
+- [ ] un monitor sul dock si accende (Intel da Meteor Lake in poi); due monitor;
+      staccarne uno lascia acceso l'altro
+- [ ] staccare e riattaccare il dock dieci volte; un secondo dock in catena
+- [ ] un dock Thunderbolt 3 e uno USB4
+- [ ] sospendere e risvegliare col dock attaccato, e staccandolo nel mezzo
+- [ ] su AMD: USB 3 nel dock funziona; il monitor per ora resta spento
+- [ ] dischi e schede grafiche esterne Thunderbolt: non si vedono, e non
+      disturbano il resto
+
 ## Touchpad e touchscreen I²C (`i2cdw`, `i2chid`)
 
 1. `acpi` mostra le righe `i2c` del touchpad; `log 200` le righe `i2cdw:`
@@ -197,8 +216,8 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] il suono di due monitor con altoparlanti dietro lo stesso hub
    - [ ] un dock o un monitor Thunderbolt o USB4 (da Ice Lake in poi): se il
          firmware fa il tunnel, il registro dice `a monitor through Thunderbolt
-         or USB4` e poi `lit`, e il monitor si accende; altrimenti resta spento
-         e il resto continua a funzionare. Segnare quale dei due, e il modello
+         or USB4` e poi `lit`, e il monitor si accende. Se li deve fare il
+         sistema, vedi [Thunderbolt e USB4](#thunderbolt-e-usb4-thunderbolt)
    - [ ] due monitor dietro due prese Thunderbolt: staccarne uno lascia
          acceso l'altro
    - [ ] sulla stessa presa, prima il dock Thunderbolt e poi un monitor USB-C

@@ -464,11 +464,17 @@ monitor che arrivano per un tunnel: lascia stare il PHY, che è di Thunderbolt,
 prende il clock comune dei tunnel e passa AUX di lì; se la stessa presa cambia
 dal tunnel all'uso normale, o viceversa, ricomincia da capo. Il tunnel però
 deve esserci già: lo fa il firmware del controller dove ne ha uno (Ice Lake,
-molti Tiger e Alder Lake); dove lo deve fare il sistema (da Meteor Lake in poi,
-USB4) manca ancora chi lo fa, e il monitor non si vede. Provato solo contro il
+molti Tiger e Alder Lake), altrimenti `thunderbolt`. Provato solo contro il
 chip finto dei test, mai su un computer vero.
 
-Non fa: i tunnel di Thunderbolt e USB4, i pannelli interni che il firmware ha lasciato spenti, la sospensione con monitor accesi da lui.
+**`thunderbolt`** (0.1.0) fa i tunnel dove il firmware li lascia al sistema
+(Lunar Lake sempre, le altre Intel quando il firmware lo dice, i controller USB4
+di AMD): DisplayPort e USB 3, anche con dock in catena. Non fa i tunnel PCI
+Express, quindi niente dischi o schede grafiche esterne. Provato solo contro
+router finti, mai su un computer vero. I dettagli nel suo
+[README](../system/drivers/thunderbolt/README.md).
+
+Non fa: i pannelli interni che il firmware ha lasciato spenti, la sospensione con monitor accesi da lui.
 
 Il modello in `tools/qemu/inteldisp.c` (lo stesso QEMU di
 `scripts/test-drivers.sh`) fa vedere un'immagine solo se orologi, porta,
@@ -1042,6 +1048,7 @@ della scheda non funzionano.
 | `rtw88` | Wi-Fi Realtek RTL8821CE (`10ec:b821`, `10ec:c821`), RTL8822BE (`10ec:b822`) e RTL8822CE (`10ec:c822`, `10ec:c82f`, due antenne), Wi-Fi 5; RTL8723DE (`10ec:d723`), Wi-Fi 4 a 2,4 GHz; le chiavette USB con gli stessi chip: RTL8821CU/RTL8811CU (`0bda:c811`, …), RTL8822BU (`0bda:b812`, …), RTL8822CU (`0bda:c82c`, …), RTL8723DU (`0bda:d723`, `7392:d611`) | scritto per intero (accensione ed eFuse, firmware da `system/firmware/rtw88` caricato con le pagine riservate e il DDMA, MAC, tabelle di BB e RF, canali e potenza, calibrazione I/Q dal firmware, sull'RTL8822CE calibrazione dei DAC e correzioni dell'eFuse, sull'RTL8822BE soglie CCA e front-end per tipo di RFE, sull'RTL8723DE firmware a pagine, calibrazione LC, calibrazione I/Q fatta dal driver e antenna al Wi-Fi con la coesistenza Bluetooth in modo solo Wi-Fi, ricezione, trasmissione, `wifi_register`; su USB registri con richieste di controllo, pacchetti sugli endpoint bulk con la somma del descrittore, code secondo gli endpoint OUT, thread sull'endpoint bulk IN); ricerca, cifratura e velocità le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `rtw8852be` | Wi-Fi Realtek RTL8852BE (`10ec:b852`, `10ec:b85b`), RTL8852CE (`10ec:c852`) e RTL8852AE (`10ec:8852`, `10ec:a85a`) | scritto per intero (firmware, MAC, tabelle di BB e RF, canali, ricezione, trasmissione, `wifi_register`), ma senza calibrazioni della radio né tabelle della potenza; ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `ps2kbd`, `ps2mouse` | tastiera e mouse PS/2 | provati |
+| `thunderbolt` | Thunderbolt 3 e 4, USB4 (classe PCI `0c0340` e gli id Intel): tunnel DisplayPort e USB 3 dove non li fa il firmware | provato contro router finti (`cargo test -p thunderbolt --lib`); sull'hardware vero non verificato |
 | `i2cdw` | controller I²C DesignWare: Intel LPSS (Skylake e successivi, Apollo/Gemini Lake, per classe PCI) e AMD (`AMDI0010`, `AMD0010`) | provato su un controller simulato (`cargo test -p justi2c`); sull'hardware vero non verificato |
 | `i2chid` | touchpad, touchscreen, tastiere e mouse HID su I²C (`PNP0C50`): touchpad di precisione di Windows con i gesti | provato su un touchpad simulato; sull'hardware vero non verificato |
 | `sdhci` | lettori di schede SD/MMC standard (per classe PCI): Intel, O2 Micro, Ricoh, AMD, Genesys GL9750/GL9755/GL9763E/GL9767 | provato con ADMA2, SDMA e senza DMA, schede SD e SDHC; i Genesys usano la stessa interfaccia (25 MHz, l'ultimo descrittore ADMA chiude), non provati su hardware |
