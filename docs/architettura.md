@@ -47,7 +47,7 @@ per UEFI (`tools/justtool/src/iso.rs`):
 | poi | stadio 2, kernel |
 | poi | immagine FAT dell'avvio UEFI: `BOOTX64.EFI`, `KERNEL.BIN`, `BOOTPACK.IMG`, `SYSTEM.IMG` |
 
-`SYSTEM.IMG` è il volume "System" (192 MiB, `make LIVE_SIZE=…`). Il loader
+`SYSTEM.IMG` è il volume "System" (224 MiB, `make LIVE_SIZE=…`). Il loader
 BIOS legge il pacchetto di avvio e il volume di sistema direttamente dai
 settori dell'immagine FAT, dove i file sono contigui e allineati a 2048
 byte. Entrambi i loader caricano il volume di sistema in memoria e lo
