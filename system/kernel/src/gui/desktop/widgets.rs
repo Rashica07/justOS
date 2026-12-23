@@ -49,6 +49,9 @@ const TOOL_H: i32 = 38;
 /// How long a chip that came under a full-screen app stays by the clock.
 const PEEK_MS: u64 = 4000;
 
+/// Around a chip, room for its shadow.
+pub(super) const CHIP_ROOM: i32 = 40;
+
 /// What a chip says and does.
 #[derive(Clone, PartialEq)]
 pub(super) struct ChipInfo {
@@ -354,6 +357,17 @@ impl Desktop {
             }
         }
         out
+    }
+
+    /// A window is over part of `r`: a chip there is solid, not glass.
+    fn under_window(&self, r: Rect) -> bool {
+        self.windows.iter().any(|w| w.shown(self.space) && w.rect.overlaps(&r))
+    }
+
+    /// The chips in the corner as they are drawn now: where, and whether
+    /// solid.
+    pub(super) fn chips_look(&self) -> Vec<(Rect, bool)> {
+        self.chip_rects(ms()).into_iter().map(|(_, r, _)| (r, self.under_window(r))).collect()
     }
 
     /// The chip by the clock under a full-screen app: which, its shape and
@@ -1156,7 +1170,7 @@ impl Desktop {
         }
         if !self.sh.locked {
             for (i, cr, d) in self.chip_rects(now) {
-                if r.overlaps(&cr.grow(40)) {
+                if r.overlaps(&cr.grow(CHIP_ROOM)) {
                     self.draw_chip(c, i, cr, d);
                 }
             }
@@ -1547,8 +1561,7 @@ impl Desktop {
     /// Chip `i` at `r`, `d` of its drop.
     fn draw_chip(&self, c: &mut Canvas, i: usize, r: Rect, d: Drop) {
         let Some(chip) = self.desk.chips.list.get(i) else { return };
-        let solid = self.windows.iter().any(|w| w.shown(self.space) && w.rect.overlaps(&r));
-        self.desk_glass(c, r, r.h / 2, 255, solid);
+        self.desk_glass(c, r, r.h / 2, 255, self.under_window(r));
         let a = d.show.clamp(0.0, 1.0);
         if a <= 0.0 {
             return;
