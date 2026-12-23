@@ -27,7 +27,8 @@ serial ./sh -c "ls -d /home/.wine/drive_c/Program*Files/PowerToys/PowerToys.*exe
 wait 3
 serial cd sys:/usr/lib/wine
 serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayFromInclude /d "CoreMessagingXP.dll" /f
-wait 10
+serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayInclude /d "user32.*;combase.*;coremessaging.*;ntdll.NtRemoveIoCompletionEx;ntdll.NtCancelWaitCompletionPacket;ntdll.NtAssociateWaitCompletionPacket;ntdll.NtCreateWaitCompletionPacket;ntdll.NtCreateIoCompletion;ntdll.NtAlpcDisconnectPort;ntdll.NtClose;ntdll.NtAlpcConnectPort;ntdll.NtSetIoCompletionEx;ntdll.NtAlpcQueryInformation;ntdll.NtAllocateReserveObject;ntdll.NtAlpcSendWaitReceivePort;ntdll.NtAlpcAcceptConnectPort;ntdll.NtAlpcCreatePort;kernelbase.GetHandleInformation;kernelbase.CloseHandle;kernelbase.DuplicateHandle;kernelbase.CreateEventW;kernelbase.CreateWaitableTimerExW;kernelbase.OpenThread;kernelbase.OpenProcessToken;kernelbase.OpenThreadToken;kernelbase.OpenProcess;kernelbase.GetTokenInformation;kernelbase.CreateThread;kernelbase.LoadLibraryExW;kernelbase.RaiseException;kernelbase.RaiseFailFastException;kernelbase.SetThreadpoolWait;kernelbase.RegQueryValueExW;kernel32.RaiseFailFastException" /f
+wait 20
 serial cd sys:/usr/bin
 serial export WINEDEBUG=err+all,fixme+all,warn+module,trace+alpc,warn+alpc,warn+dcomp,PowerToys.Settings.exe:+relay
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'C:\Program Files\PowerToys\PowerToys.exe' --open-settings 2>/home/ptrun.log; echo ptrun-ended=$?" &
@@ -40,9 +41,9 @@ serial ./sh -c "echo unloaded; grep -a -E 'initialization failed|init_failed|Att
 wait 5
 # What the library that gives up called before that, on its thread.
 serial ./sh -c "echo calls; t=$(grep -a -m1 'Call .*RaiseFailFastException' /home/ptrun.log | cut -c1-5); grep -a -n $t /home/ptrun.log | grep -a -m1 -B 260 'Call .*RaiseFailFastException' | sed 's/fixme/fxm/' | cut -c1-200"
-wait 15
-serial ./sh -c "echo rest; grep -a -v -E 'winediag|init_peb|warn:module|AlpcGetHeaderSize|AlpcGetMessageAttribute|AlpcInitializeMess|GetCurrentProcessorNumberEx|ThreadIsIoPending|PROCESSOR_PERFORMANCE|EtwEventSetInformation|Windows.Data.Json|CreateFile2 Ign|:(Call|Ret) ' /home/ptrun.log | sed 's/fixme/fxm/' | cut -c1-240 | tail -n 700"
-wait 10
+wait 40
+serial ./sh -c "echo rest; grep -a -v -E 'winediag|init_peb|warn:module|AlpcGetHeaderSize|AlpcGetMessageAttribute|AlpcInitializeMess|GetCurrentProcessorNumberEx|ThreadIsIoPending|PROCESSOR_PERFORMANCE|EtwEventSetInformation|Windows.Data.Json|CreateFile2 Ign|:(Call|Ret) ' /home/ptrun.log | sed 's/fixme/fxm/' | cut -c1-240 | tail -n 300"
+wait 30
 serial ./sh -c "echo logs; find /usr/lib/wine /home /root -path '*PowerToys*' -name 'runner-log*' -exec tail -n 40 {} \; 2>/dev/null | cut -c1-240"
 wait 5
 serial shutdown
