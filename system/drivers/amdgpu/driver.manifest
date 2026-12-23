@@ -1,5 +1,5 @@
-# AMD Radeon R9 285, 380 and Fury, RX 400, 500, Vega, 5000, 6000 and 7000
-# graphics (GCN 3 to 5, RDNA1 to 3), those of Carrizo and Stoney processors
+# AMD Radeon R7 260, R9 285 to 390 and Fury, RX 400, 500, Vega, 5000, 6000 and
+# 7000 graphics (GCN 2 to 5, RDNA1 to 3), those of Kaveri to Stoney processors
 # and those inside the Ryzen 2000 to 9000 and AI 9. It keeps the screen,
 # reads the chip, starts the PSP and the firmware, and makes SDMA engine 0
 # run commands, then the graphics engine, which programs use through Mesa
@@ -11,9 +11,9 @@
 # device (Ryzen AI 9 too) come through the pci-vendor rule; older GCN and
 # RDNA4 get their screen under the right name.
 name        = amdgpu
-version     = 0.18.0
+version     = 0.19.0
 class       = display
-description = AMD Radeon graphics (R9 285, 380, Fury, RX 400 to 7000, Ryzen)
+description = AMD Radeon graphics (R7 260, R9 285 to 390, Fury, RX 400 to 7000, Ryzen)
 author      = justOS
 match       = pci 1002:7310     # Navi 10
 match       = pci 1002:7312     # Navi 10

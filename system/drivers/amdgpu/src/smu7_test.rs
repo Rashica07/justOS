@@ -319,7 +319,8 @@ fn processors_load_by_jobs() {
 
 #[test]
 fn memory_takes_its_microcode() {
-    for chip in [Island::Tonga, Island::Polaris11] {
+    for chip in [Island::Tonga, Island::Hawaii, Island::Polaris11] {
+        let old = chip != Island::Polaris11;
         let mut c = Smu::new(chip, true);
         c.regs.insert(g::MC_SEQ_MISC0, 0x5000_0040);
         let mut f = file(&[7, 8, 9], 1, [16, 128, 0]);
@@ -330,10 +331,10 @@ fn memory_takes_its_microcode() {
         assert_eq!(c.pgm, [7, 8, 9]);
         assert_eq!(c.regs[&g::MC_SEQ_IO_DEBUG_DATA], 0x22);
         assert_eq!(c.regs[&g::MC_SEQ_SUP_CNTL], 1);
-        assert_eq!(c.regs[&g::MC_SEQ_MISC0] & 0x40, if chip == Island::Tonga { 0x40 } else { 0 });
-        // Tonga's stays when it runs.
+        assert_eq!(c.regs[&g::MC_SEQ_MISC0] & 0x40, if old { 0x40 } else { 0 });
+        // The older ones' stays when it runs.
         load_memory(&mut c, chip, &f).unwrap();
-        assert_eq!(c.pgm.len(), if chip == Island::Tonga { 3 } else { 6 });
+        assert_eq!(c.pgm.len(), if old { 3 } else { 6 });
     }
     let mut c = Smu::new(Island::Tonga, true);
     assert!(load_memory(&mut c, Island::Tonga, &file(&[7], 1, [16, 4096, 0])).is_err());

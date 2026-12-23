@@ -14,6 +14,8 @@ last two are identical to *_mec, so they are not here.
 For GCN 3 and 4 (tonga, fiji, polaris10, polaris11, polaris12, vegam, carrizo,
 stoney), of Polaris the *_2 files where there are two. The *_mec2 files are
 identical to *_mec or not used, and fiji_mc is not used, so they are not here.
+For GCN 2 (bonaire, hawaii, kaveri, kabini, mullins), without the power
+manager's *_smc, which the video BIOS starts.
 And what the monitors of the RX 7000 and of the Ryzen 6000 and newer need: the
 display microcontroller's firmware (*_dmcub) and what the security processor
 takes first (*_sos, *_toc).
@@ -22,7 +24,7 @@ Source: linux-firmware, https://gitlab.com/kernel-firmware/linux-firmware
 Branch: main, fetched 2026-12-20 (the *_dmcub, *_toc and psp_13_0_* files
 2026-12-22, dcn_3_5_dmcub and psp_14_0_0_toc and those for graphics inside
 processors, navi1*, gc_11_*, sdma_6_*, smu_13_*, vega*, raven*, picasso,
-tonga, fiji, polaris*, vegam, carrizo, stoney, renoir and green_sardine 2026-12-23). Files not modified.
+bonaire, hawaii, kaveri, kabini, mullins, tonga, fiji, polaris*, vegam, carrizo, stoney, renoir and green_sardine 2026-12-23). Files not modified.
 Licence: LICENSE.amdgpu
 
 File: amdgpu/beige_goby_ce.bin
@@ -43,6 +45,22 @@ File: amdgpu/beige_goby_smc.bin
   sha256 f3489486b8cbd2e4cb5298cd5fbc8a90f1d885e07f8bd356addafad0be5303d5
 File: amdgpu/beige_goby_sos.bin
   sha256 cdee142c0f33d9a3f956edf04019a11a4dd3a1c48eea6da91913fafa045857f0
+File: amdgpu/bonaire_ce.bin
+  sha256 d776b5e6867d2c9588fe64aa34045f5bbf699c3275acbce1fcd4fa7c3fcaf6c2
+File: amdgpu/bonaire_mc.bin
+  sha256 a2d2dfe6e7cea4be2186c5a0ba84392fe3df7709b3058da8d8ca41ca49b0814a
+File: amdgpu/bonaire_me.bin
+  sha256 206aafa0549bdb4f47c6dc53ec040056ea109ba9e8a8c472c9e8a4d2a2cfe959
+File: amdgpu/bonaire_mec.bin
+  sha256 83347869ce7981552f33cae2e68969371a2942368f09433588e10ff8a518dc7b
+File: amdgpu/bonaire_pfp.bin
+  sha256 829c5148945eb3a46e1f9a5aa64f813f0ace11b1a82f90993c6a3f3ee458f7ca
+File: amdgpu/bonaire_rlc.bin
+  sha256 2f6d653e9be6063072d29c553988e41c2be3aad7a0dfdc892f8c637f5608ba81
+File: amdgpu/bonaire_sdma.bin
+  sha256 638602157d38a25e584e81710c9c3a36731c52599d92e010b77dd53890dc662a
+File: amdgpu/bonaire_sdma1.bin
+  sha256 8bb8fc3280153dbc9dc545d3ec046fa38361be5acf7e6f956aa0fd57196c84b8
 File: amdgpu/carrizo_ce.bin
   sha256 332db9aa5d5cd3c20c464036713d68fc7ed0a4d57fad0db5f8c0843c10398e99
 File: amdgpu/carrizo_me.bin
@@ -221,6 +239,64 @@ File: amdgpu/green_sardine_rlc.bin
   sha256 66f4397c2e9d19af245f9da290c8678eb1a51cc815fa7864a9383c2cd0db319d
 File: amdgpu/green_sardine_sdma.bin
   sha256 cba8658ea950a99115ca46ee88c9622240632a0ca1731abbcd18b6d9be9e09de
+File: amdgpu/hawaii_ce.bin
+  sha256 173ff0d1633fa0e0a22e0b7e92780b4ec9bb0a72346f0c0ccd8ffe899078763a
+File: amdgpu/hawaii_mc.bin
+  sha256 96bff75bd1e3c232461c20a1c0317634974908f808114a177333fc303d2885b5
+File: amdgpu/hawaii_me.bin
+  sha256 fef325182b041b97fd9b1cb92b0d8556b6d399a83fc74f1d1114b4e3f590eb8d
+File: amdgpu/hawaii_mec.bin
+  sha256 50fbc59d7474bb2a7b8901fa5cab4046f2c4e727aaea62bb754c0e296cdb1d13
+File: amdgpu/hawaii_pfp.bin
+  sha256 d0194b0a8856b57c8464bb09214fe8f66ea28ba8d979359b30efb50579d62447
+File: amdgpu/hawaii_rlc.bin
+  sha256 ab3b064e173667e1a58f4d200102f10e4aebddf7e4e003cde1e79657301910a7
+File: amdgpu/hawaii_sdma.bin
+  sha256 638602157d38a25e584e81710c9c3a36731c52599d92e010b77dd53890dc662a
+File: amdgpu/hawaii_sdma1.bin
+  sha256 8bb8fc3280153dbc9dc545d3ec046fa38361be5acf7e6f956aa0fd57196c84b8
+File: amdgpu/kabini_ce.bin
+  sha256 938d3f602ce9029ac6188bda2eea036c3b68572a50ff407374e6e43b0865f374
+File: amdgpu/kabini_me.bin
+  sha256 bf462933ee4a6412b20c41f5bdf9ce1240c31ee691b3206348d00a6d024189d2
+File: amdgpu/kabini_mec.bin
+  sha256 aeffabb7bdd3d4dfe9f26f3f7dc5ac5d0eb34d435c978fca1a924ed45bb584b0
+File: amdgpu/kabini_pfp.bin
+  sha256 11e6b126b1528374ee5d763edbf13b4966a35169e9ac8028f735e617cbf4211f
+File: amdgpu/kabini_rlc.bin
+  sha256 e7a72f8987b43f83b03ba26ea343990b31bce829ace043be22f00a0375a811fe
+File: amdgpu/kabini_sdma.bin
+  sha256 638602157d38a25e584e81710c9c3a36731c52599d92e010b77dd53890dc662a
+File: amdgpu/kabini_sdma1.bin
+  sha256 8bb8fc3280153dbc9dc545d3ec046fa38361be5acf7e6f956aa0fd57196c84b8
+File: amdgpu/kaveri_ce.bin
+  sha256 938d3f602ce9029ac6188bda2eea036c3b68572a50ff407374e6e43b0865f374
+File: amdgpu/kaveri_me.bin
+  sha256 bf462933ee4a6412b20c41f5bdf9ce1240c31ee691b3206348d00a6d024189d2
+File: amdgpu/kaveri_mec.bin
+  sha256 e86d5846f8433bc682b7dbdf2a4563ec1c527e223ca77460ef15294507b9ba32
+File: amdgpu/kaveri_pfp.bin
+  sha256 ec115b371676408ba4eaadb63381b066469ab85a11f1b96eb29782334c702017
+File: amdgpu/kaveri_rlc.bin
+  sha256 17eb4bfc2fca9b61bb01a8e4b8ffac06146f08fdc8182105ecbda0c24ae128a1
+File: amdgpu/kaveri_sdma.bin
+  sha256 638602157d38a25e584e81710c9c3a36731c52599d92e010b77dd53890dc662a
+File: amdgpu/kaveri_sdma1.bin
+  sha256 8bb8fc3280153dbc9dc545d3ec046fa38361be5acf7e6f956aa0fd57196c84b8
+File: amdgpu/mullins_ce.bin
+  sha256 938d3f602ce9029ac6188bda2eea036c3b68572a50ff407374e6e43b0865f374
+File: amdgpu/mullins_me.bin
+  sha256 bf462933ee4a6412b20c41f5bdf9ce1240c31ee691b3206348d00a6d024189d2
+File: amdgpu/mullins_mec.bin
+  sha256 aeffabb7bdd3d4dfe9f26f3f7dc5ac5d0eb34d435c978fca1a924ed45bb584b0
+File: amdgpu/mullins_pfp.bin
+  sha256 11e6b126b1528374ee5d763edbf13b4966a35169e9ac8028f735e617cbf4211f
+File: amdgpu/mullins_rlc.bin
+  sha256 21e4d2973b8388864fb489a3c7cbbc55a13b787b884027ff79bb4cd71ed86ce1
+File: amdgpu/mullins_sdma.bin
+  sha256 638602157d38a25e584e81710c9c3a36731c52599d92e010b77dd53890dc662a
+File: amdgpu/mullins_sdma1.bin
+  sha256 8bb8fc3280153dbc9dc545d3ec046fa38361be5acf7e6f956aa0fd57196c84b8
 File: amdgpu/navi10_ce.bin
   sha256 f29dc48a371fc27a41a9c29afbbe4668c5655a73d917c3ff833c2dbbe546fd3a
 File: amdgpu/navi10_me.bin

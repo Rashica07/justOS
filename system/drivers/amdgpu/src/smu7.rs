@@ -10,7 +10,7 @@ use alloc::vec::Vec;
 
 use crate::atom::{Atom, Card};
 use crate::dmub::Ram;
-use crate::gc080 as g;
+use crate::{gc070, gc080 as g};
 use crate::gfx::field;
 use crate::gfx8::{poll, Island};
 use crate::{fw_header, hi, lo, mec_jump_table, payload, u32_at};
@@ -75,6 +75,12 @@ impl Mailbox {
     }
 }
 
+/// GCN 2 has the pair elsewhere.
+fn smc_read_gcn2(c: &mut impl Card, at: u32) -> u32 {
+    c.write(gc070::SMC_IND_INDEX_0, at);
+    c.read(gc070::SMC_IND_DATA_0)
+}
+
 fn smc_read(c: &mut impl Card, at: u32) -> u32 {
     c.write(SMC_IND_INDEX, at);
     c.read(SMC_IND_DATA)
@@ -90,7 +96,7 @@ fn smc_field(c: &mut impl Card, at: u32, mask: u32, v: u32) {
     smc_write(c, at, field(old, mask, v));
 }
 
-fn words(b: &[u8]) -> impl Iterator<Item = u32> + '_ {
+pub(crate) fn words(b: &[u8]) -> impl Iterator<Item = u32> + '_ {
     b.chunks_exact(4).map(|w| u32::from_le_bytes([w[0], w[1], w[2], w[3]]))
 }
 
@@ -127,7 +133,7 @@ fn kicker(chip: Island, device: u32, rev: u32) -> Kicker {
 pub fn memory_file(c: &mut impl Card, chip: Island, device: u32, rev: u32) -> Option<String> {
     let k = kicker(chip, device, rev);
     let kind = match chip {
-        Island::Tonga => "",
+        Island::Tonga | Island::Bonaire | Island::Hawaii => "",
         Island::Polaris10 if k == Kicker::Second => "_k",
         Island::Polaris11 | Island::Polaris12 if k != Kicker::No => "_k",
         Island::Polaris10 | Island::Polaris11 => "",
@@ -145,9 +151,10 @@ pub fn memory_file(c: &mut impl Card, chip: Island, device: u32, rev: u32) -> Op
     Some(format!("{}{kind}_mc", chip.fw_name()))
 }
 
-/// The SMU's own firmware. Processors have it in their BIOS.
+/// The SMU's own firmware. Processors have it in their BIOS, and GCN 2 starts
+/// without.
 pub fn smu_file(c: &mut impl Card, chip: Island, device: u32, rev: u32) -> Option<String> {
-    if chip.inside() {
+    if chip.inside() || chip.gcn2() {
         return None;
     }
     let secure = smc_read(c, SMU_FIRMWARE) & SMU_SEL != 0;
@@ -211,7 +218,8 @@ pub fn load_memory(c: &mut impl Card, chip: Island, file: &[u8]) -> Result<(), S
     let (size, at) = (u32_at(file, 32).ok_or_else(bad)?, u32_at(file, 36).ok_or_else(bad)?);
     let io = file.get(at as usize..).and_then(|f| f.get(..size as usize)).ok_or_else(bad)?;
     let io: Vec<u32> = words(io).collect();
-    if chip == Island::Tonga {
+    let old = chip == Island::Tonga || chip.gcn2();
+    if old {
         if c.read(g::MC_SEQ_SUP_CNTL) & g::MC_SEQ_SUP_CNTL__RUN != 0 {
             return Ok(());
         }
@@ -225,7 +233,7 @@ pub fn load_memory(c: &mut impl Card, chip: Island, file: &[u8]) -> Result<(), S
         c.write(g::MC_SEQ_IO_DEBUG_INDEX, pair[0]);
         c.write(g::MC_SEQ_IO_DEBUG_DATA, pair[1]);
     }
-    if chip != Island::Tonga {
+    if !old {
         c.write(g::MC_SEQ_SUP_CNTL, 8);
         c.write(g::MC_SEQ_SUP_CNTL, 0x10);
     }
@@ -235,12 +243,11 @@ pub fn load_memory(c: &mut impl Card, chip: Island, file: &[u8]) -> Result<(), S
     for v in [8, 4, 1] {
         c.write(g::MC_SEQ_SUP_CNTL, v);
     }
-    let trained = match chip {
-        Island::Tonga => {
-            let both = g::MC_SEQ_TRAIN_WAKEUP_CNTL__TRAIN_DONE_D0 | g::MC_SEQ_TRAIN_WAKEUP_CNTL__TRAIN_DONE_D1;
-            poll(c, 200, |c| c.read(g::MC_SEQ_TRAIN_WAKEUP_CNTL) & both == both)
-        }
-        _ => poll(c, 200, |c| c.read(g::MC_SEQ_MISC0) & 0x80 != 0),
+    let trained = if old {
+        let both = g::MC_SEQ_TRAIN_WAKEUP_CNTL__TRAIN_DONE_D0 | g::MC_SEQ_TRAIN_WAKEUP_CNTL__TRAIN_DONE_D1;
+        poll(c, 200, |c| c.read(g::MC_SEQ_TRAIN_WAKEUP_CNTL) & both == both)
+    } else {
+        poll(c, 200, |c| c.read(g::MC_SEQ_MISC0) & 0x80 != 0)
     };
     if trained {
         Ok(())
@@ -328,7 +335,7 @@ pub fn start(c: &mut impl Card, chip: Island, file: &[u8]) -> Result<(), String>
 // ----------------------------------------------------------------------------
 // The clock and the revision
 
-/// What the timestamps count, in kHz (`vi_get_xclk`), from the reference
+/// What the timestamps count, in kHz (`vi_get_xclk`, `cik_get_xclk`), from the reference
 /// clock of the video BIOS.
 pub fn clock_khz(c: &mut impl Card, chip: Island, bios: Option<&Atom>) -> u32 {
     // Its BIOS says 48 MHz, which is not so.
@@ -337,7 +344,10 @@ pub fn clock_khz(c: &mut impl Card, chip: Island, bios: Option<&Atom>) -> u32 {
     }
     let told = bios.and_then(|b| b.u16(b.table(4)?.0 + 82)).map(|v| v as u32 * 10);
     let reference = told.filter(|v| (10_000..=200_000).contains(v)).unwrap_or(if chip.inside() { 48_000 } else { 27_000 });
-    if chip.inside() {
+    if chip.gcn2() {
+        let (at, bit, by) = if chip.inside() { (GENERAL_PWRMGT, 0x8000, 2) } else { (CG_CLKPIN_CNTL, 2, 4) };
+        reference / if smc_read_gcn2(c, at) & bit != 0 { by } else { 1 }
+    } else if chip.inside() {
         reference
     } else if smc_read(c, CG_CLKPIN_CNTL_2) & 0x100 != 0 {
         10_000
@@ -347,12 +357,15 @@ pub fn clock_khz(c: &mut impl Card, chip: Island, bios: Option<&Atom>) -> u32 {
         reference
     }
 }
+const GENERAL_PWRMGT: u32 = 0xc020_0000;
 const CG_CLKPIN_CNTL: u32 = 0xc050_01a0;
 const CG_CLKPIN_CNTL_2: u32 = 0xc050_01a4;
 
 /// The revision of the chip (`vi_get_rev_id`).
 pub fn revision(c: &mut impl Card, chip: Island) -> u32 {
-    if chip.inside() {
+    if chip.gcn2() {
+        c.read(gc070::CC_DRM_ID_STRAPS) >> 28
+    } else if chip.inside() {
         smc_read(c, 0xc001_4044) >> 9 & 0xf
     } else {
         c.read(g::PCIE_EFUSE4) >> 28

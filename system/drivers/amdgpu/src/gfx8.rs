@@ -1,17 +1,19 @@
 //! The GCN 3 and 4 graphics engine (GFX 8): R9 285 and 380, R9 Fury, RX 400
-//! and 500, and the A-series processors of 2015 and 2016. Its registers have no
-//! discovery table: they are the same on all of them, by absolute number
-//! (`gc080`). What to write, and in which order, follows Linux's `gfx_v8_0.c`,
-//! `gmc_v8_0.c` and `sdma_v3_0.c` (MIT).
+//! and 500, and the A-series processors of 2015 and 2016; and GCN 2's (GFX 7):
+//! R7 260, R9 290 and 390, and the A-series of 2013 and 2014. Its registers
+//! have no discovery table: they are the same on all of them, by absolute
+//! number (`gc080`), but for a few of GCN 2 (`gc070`). What to write, and in
+//! which order, follows Linux's `gfx_v8_0.c`, `gmc_v8_0.c`, `sdma_v3_0.c` and
+//! their `v7_0` (MIT).
 
 use alloc::vec::Vec;
 
 use crate::atom::{Atom, Card};
-use crate::gc080 as g;
 use crate::gfx::{
     field, get, pkt3, GcInfo, Pm4, CLEAR_STATE, CONTEXT_CONTROL, CONTEXT_REG_START, PFP_SYNC_ME, PREAMBLE_CNTL, SET_CONTEXT_REG,
     WAIT_REG_MEM,
 };
+use crate::{gc070 as x, gc080 as g, gfx7};
 use crate::{hi, lo};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -24,6 +26,13 @@ pub enum Island {
     VegaM,
     Carrizo,
     Stoney,
+    Bonaire,
+    Hawaii,
+    Kaveri,
+    /// The Kaveri with the smaller graphics core.
+    Spooky,
+    Kabini,
+    Mullins,
 }
 
 /// The GPU's address space is 64 GiB, in 2^15 blocks of 2 MiB.
@@ -39,6 +48,10 @@ const MTYPE_NC: u32 = 1;
 const MTYPE_UC: u32 = 3;
 const UNALIGNED: u32 = 3;
 const SURFACE_SYNC: u32 = 0x43;
+/// In a tiling mode, the bytes after which a tile is split.
+const TILE_SPLIT: u32 = 0x3800;
+/// The northbridge's way around the page tables (its bit 0).
+const CHUB_CONTROL: u32 = 0x619;
 const EVENT_WRITE: u32 = 0x46;
 const EVENT_WRITE_EOP: u32 = 0x47;
 
@@ -52,6 +65,12 @@ pub fn island(device: u16) -> Option<Island> {
         0x6980..=0x699f => Island::Polaris12,
         0x9870..=0x9877 => Island::Carrizo,
         0x98e4 => Island::Stoney,
+        0x6640 | 0x6641 | 0x6646 | 0x6647 | 0x6649 | 0x6650 | 0x6651 | 0x6658 | 0x665c | 0x665d | 0x665f => Island::Bonaire,
+        0x67a0..=0x67a2 | 0x67a8..=0x67aa | 0x67b0 | 0x67b1 | 0x67b8..=0x67ba | 0x67be => Island::Hawaii,
+        0x1312 | 0x1316 | 0x1317 => Island::Spooky,
+        0x1304..=0x1307 | 0x1309..=0x1311 | 0x1313 | 0x1315 | 0x1318 | 0x131b..=0x131d => Island::Kaveri,
+        0x9830..=0x983f => Island::Kabini,
+        0x9850..=0x985f => Island::Mullins,
         _ => return None,
     })
 }
@@ -61,7 +80,23 @@ type Tiling = &'static [(u32, u32)];
 impl Island {
     /// Part of a processor.
     pub fn inside(self) -> bool {
-        matches!(self, Island::Carrizo | Island::Stoney)
+        matches!(self, Island::Carrizo | Island::Stoney | Island::Kaveri | Island::Spooky | Island::Kabini | Island::Mullins)
+    }
+
+    /// GCN 2 (GFX 7), whose firmware the driver loads itself.
+    pub fn gcn2(self) -> bool {
+        use Island::*;
+        matches!(self, Bonaire | Hawaii | Kaveri | Spooky | Kabini | Mullins)
+    }
+
+    /// The versions of its graphics engine.
+    pub fn version(self) -> (u32, u32) {
+        match self {
+            Island::Kaveri | Island::Spooky => (7, 1),
+            Island::Bonaire | Island::Kabini | Island::Mullins => (7, 2),
+            Island::Hawaii => (7, 3),
+            _ => (8, 0),
+        }
     }
 
     /// The number AMD's libraries know the chip by.
@@ -76,6 +111,13 @@ impl Island {
                 Island::VegaM => 0x6e,
                 Island::Carrizo => 1,
                 Island::Stoney => 0x61,
+                Island::Bonaire => 0x14,
+                Island::Hawaii => 0x28,
+                Island::Kaveri => 1,
+                Island::Spooky => 0x41,
+                Island::Kabini if revision == 2 => 0x83,
+                Island::Kabini => 0x81,
+                Island::Mullins => 0xa1,
             }
     }
 
@@ -90,6 +132,11 @@ impl Island {
             Island::VegaM => "vegam",
             Island::Carrizo => "carrizo",
             Island::Stoney => "stoney",
+            Island::Bonaire => "bonaire",
+            Island::Hawaii => "hawaii",
+            Island::Kaveri | Island::Spooky => "kaveri",
+            Island::Kabini => "kabini",
+            Island::Mullins => "mullins",
         }
     }
 
@@ -103,6 +150,11 @@ impl Island {
             Island::VegaM => "Vega M",
             Island::Carrizo => "Carrizo",
             Island::Stoney => "Stoney Ridge",
+            Island::Bonaire => "Bonaire",
+            Island::Hawaii => "Hawaii",
+            Island::Kaveri | Island::Spooky => "Kaveri",
+            Island::Kabini => "Kabini",
+            Island::Mullins => "Mullins",
         }
     }
 
@@ -116,6 +168,11 @@ impl Island {
             Island::VegaM => "Radeon RX Vega M",
             Island::Carrizo => "Radeon R5/R7 of the A-series",
             Island::Stoney => "Radeon R2 to R5 of the A-series",
+            Island::Bonaire => "Radeon HD 7790/R7 260",
+            Island::Hawaii => "Radeon R9 290/390",
+            Island::Kaveri | Island::Spooky => "Radeon R4 to R7 of the A-series",
+            Island::Kabini => "Radeon HD 8000/R3 of the A-series",
+            Island::Mullins => "Radeon R2 to R6 of the A-series",
         }
     }
 
@@ -130,6 +187,11 @@ impl Island {
             Island::Polaris11 | Island::Polaris12 | Island::VegaM => [&[], g::POLARIS11_MEMORY],
             Island::Carrizo => [g::CARRIZO_CLOCKS, g::CARRIZO_MEMORY],
             Island::Stoney => [g::STONEY_CLOCKS, g::STONEY_MEMORY],
+            Island::Bonaire => [x::BONAIRE_CLOCKS, x::BONAIRE_ENGINE],
+            Island::Hawaii => [x::HAWAII_CLOCKS, x::HAWAII_ENGINE],
+            Island::Kaveri | Island::Spooky => [x::KAVERI_CLOCKS, x::KAVERI_ENGINE],
+            Island::Kabini => [x::KABINI_CLOCKS, x::KABINI_ENGINE],
+            Island::Mullins => [x::KABINI_CLOCKS, x::MULLINS_ENGINE],
         }
     }
 
@@ -142,6 +204,8 @@ impl Island {
             Island::VegaM => [g::VEGAM_ENGINE, g::POLARIS11_SDMA],
             Island::Carrizo => [g::CARRIZO_ENGINE, g::CARRIZO_SDMA],
             Island::Stoney => [g::STONEY_ENGINE, g::STONEY_SDMA],
+            // GCN 2 has them all in the first lists.
+            _ => [&[], &[]],
         }
     }
 
@@ -151,6 +215,18 @@ impl Island {
             Island::Fiji | Island::VegaM => g::FIJI_TILING,
             Island::Polaris11 | Island::Polaris12 => g::POLARIS11_TILING,
             Island::Carrizo | Island::Stoney => g::CARRIZO_TILING,
+            Island::Bonaire => x::BONAIRE_TILING,
+            Island::Hawaii => x::HAWAII_TILING,
+            Island::Kaveri | Island::Spooky | Island::Kabini | Island::Mullins => x::KAVERI_TILING,
+        }
+    }
+
+    /// The tiling modes that split their tiles at a row of the memory.
+    fn split_by_row(self) -> &'static [u32] {
+        match self {
+            Island::Hawaii => x::HAWAII_BY_ROW,
+            _ if self.gcn2() => x::BY_ROW,
+            _ => &[],
         }
     }
 
@@ -158,10 +234,10 @@ impl Island {
     fn raster(self) -> [u32; 2] {
         match self {
             Island::Tonga | Island::Polaris10 => [0x1600_0012, 0x2a],
-            Island::Fiji | Island::VegaM => [0x3a00_161a, 0x2e],
-            Island::Polaris11 | Island::Polaris12 => [0x1600_0012, 0],
-            Island::Carrizo => [2, 0],
-            Island::Stoney => [0, 0],
+            Island::Fiji | Island::VegaM | Island::Hawaii => [0x3a00_161a, 0x2e],
+            Island::Polaris11 | Island::Polaris12 | Island::Bonaire => [0x1600_0012, 0],
+            Island::Carrizo | Island::Kaveri | Island::Spooky => [2, 0],
+            Island::Stoney | Island::Kabini | Island::Mullins => [0, 0],
         }
     }
 
@@ -173,7 +249,11 @@ impl Island {
             Island::Fiji => (4, 16, 4, 16),
             Island::Carrizo => (1, 8, 2, 2),
             Island::Stoney => (1, 3, 1, 2),
-            _ => {
+            Island::Bonaire => (2, 7, 2, 4),
+            Island::Hawaii => (4, 11, 4, 16),
+            Island::Kaveri | Island::Spooky => (1, 8, 2, 4),
+            Island::Kabini | Island::Mullins => (1, 2, 1, 2),
+            Island::Polaris10 | Island::Polaris11 | Island::Polaris12 | Island::VegaM => {
                 let a = bios?;
                 let (at, 2, 1..) = a.table(14)? else { return None };
                 let b = |i: usize| a.u8(at + i).map(u32::from);
@@ -185,7 +265,7 @@ impl Island {
                 (b(6)?, b(8)?, b(10)?, b(11)?)
             }
         };
-        let gs_threads = if self == Island::Stoney { 16 } else { 32 };
+        let gs_threads = if self == Island::Stoney || self.gcn2() && self.inside() { 16 } else { 32 };
         Some(GcInfo {
             se,
             sa_per_se: 1,
@@ -205,6 +285,8 @@ impl Island {
         let base = match self {
             Island::Polaris11 | Island::Polaris12 => 0x2201_1002,
             Island::Carrizo | Island::Stoney => 0x2201_0001,
+            Island::Hawaii => 0x1201_1003,
+            _ if self.gcn2() => 0x1201_0001,
             _ => 0x2201_1003,
         };
         let row = if self.inside() {
@@ -226,7 +308,7 @@ pub fn golden(c: &mut impl Card, list: &[g::Golden]) {
     }
 }
 
-fn set(c: &mut impl Card, reg: u32, fields: &[(u32, u32)]) {
+pub(crate) fn set(c: &mut impl Card, reg: u32, fields: &[(u32, u32)]) {
     let old = c.read(reg);
     c.write(reg, fields.iter().fold(old, |v, &(mask, f)| field(v, mask, f)));
 }
@@ -272,26 +354,26 @@ pub struct Memory {
     pub scratch: u64,
 }
 
-fn memory_idle(c: &mut impl Card) -> bool {
+fn memory_idle(c: &mut impl Card, chip: Island) -> bool {
     let busy = g::SRBM_STATUS__MCB_BUSY
         | g::SRBM_STATUS__MCB_NON_DISPLAY_BUSY
         | g::SRBM_STATUS__MCC_BUSY
         | g::SRBM_STATUS__MCD_BUSY
         | g::SRBM_STATUS__VMC_BUSY
-        | g::SRBM_STATUS__VMC1_BUSY;
+        | if chip.gcn2() { 0 } else { g::SRBM_STATUS__VMC1_BUSY };
     poll(c, 100, |c| c.read(g::SRBM_STATUS) & busy == 0)
 }
 
 /// `gmc_v8_0_mc_program`: where the video memory is; nothing else is reached
 /// without a page table.
-pub fn memory(c: &mut impl Card, m: &Memory) {
+pub fn memory(c: &mut impl Card, chip: Island, m: &Memory) {
     for i in 0..32 {
         for j in 0..5 {
             c.write(0xb05 + 6 * i + j, 0);
         }
     }
     c.write(g::HDP_REG_COHERENCY_FLUSH_CNTL, 0);
-    memory_idle(c);
+    memory_idle(c, chip);
     set(c, g::VGA_HDP_CONTROL, &[(g::VGA_HDP_CONTROL__VGA_MEMORY_DISABLE, 1)]);
     set(c, g::VGA_RENDER_CONTROL, &[(g::VGA_RENDER_CONTROL__VGA_VSTATUS_CNTL, 0)]);
     c.write(g::MC_VM_SYSTEM_APERTURE_LOW_ADDR, (m.vram.0 >> 12) as u32);
@@ -301,7 +383,7 @@ pub fn memory(c: &mut impl Card, m: &Memory) {
     c.write(g::MC_VM_AGP_BASE, 0);
     c.write(g::MC_VM_AGP_TOP, 0);
     c.write(g::MC_VM_AGP_BOT, 0x3ff_ffff);
-    memory_idle(c);
+    memory_idle(c, chip);
     c.write(g::BIF_FB_EN, g::BIF_FB_EN__FB_READ_EN | g::BIF_FB_EN__FB_WRITE_EN);
     set(c, g::HDP_MISC_CNTL, &[(g::HDP_MISC_CNTL__FLUSH_INVALIDATE_CACHE, 0)]);
     let v = c.read(g::HDP_HOST_PATH_CNTL);
@@ -319,7 +401,7 @@ pub fn root_register(vmid: u32) -> u32 {
 
 /// `gmc_v8_0_gart_enable`: the page tables, with nothing in any of them.
 /// Contexts 1 to 15 share all but the root, 2^15 entries of 2 MiB.
-pub fn page_tables(c: &mut impl Card, m: &Memory) {
+pub fn page_tables(c: &mut impl Card, chip: Island, m: &Memory) {
     let scratch = (m.scratch >> 12) as u32;
     set(
         c,
@@ -355,7 +437,9 @@ pub fn page_tables(c: &mut impl Card, m: &Memory) {
             (g::VM_L2_CNTL3__L2_CACHE_BIGK_FRAGMENT_SIZE, 9),
         ],
     );
-    set(c, g::VM_L2_CNTL4, &[(VMC_TAPS, 0)]);
+    if !chip.gcn2() {
+        set(c, g::VM_L2_CNTL4, &[(VMC_TAPS, 0)]);
+    }
     // Context 0, the driver's: it only uses the video memory, by its address,
     // so its table covers a page nobody touches.
     c.write(g::VM_CONTEXT0_PAGE_TABLE_START_ADDR, 0);
@@ -394,10 +478,15 @@ pub fn page_tables(c: &mut impl Card, m: &Memory) {
             (g::VM_CONTEXT1_CNTL__VALID_PROTECTION_FAULT_ENABLE_DEFAULT, 1),
             (g::VM_CONTEXT1_CNTL__READ_PROTECTION_FAULT_ENABLE_DEFAULT, 1),
             (g::VM_CONTEXT1_CNTL__WRITE_PROTECTION_FAULT_ENABLE_DEFAULT, 1),
-            (g::VM_CONTEXT1_CNTL__EXECUTE_PROTECTION_FAULT_ENABLE_DEFAULT, 1),
             (g::VM_CONTEXT1_CNTL__PAGE_TABLE_BLOCK_SIZE, 0),
         ],
     );
+    if !chip.gcn2() {
+        set(c, g::VM_CONTEXT1_CNTL, &[(g::VM_CONTEXT1_CNTL__EXECUTE_PROTECTION_FAULT_ENABLE_DEFAULT, 1)]);
+    }
+    if matches!(chip, Island::Kaveri | Island::Spooky) {
+        set(c, CHUB_CONTROL, &[(1, 0)]);
+    }
     invalidate(c, 1);
 }
 
@@ -513,7 +602,9 @@ pub fn harvested(full: [u32; 2], info: &GcInfo, backends: u32) -> Vec<[u32; 2]> 
 pub fn constants(c: &mut impl Card, chip: Island, info: &GcInfo) -> Shape {
     set(c, g::GRBM_CNTL, &[(g::GRBM_CNTL__READ_TIMEOUT, 0xff)]);
     let addr_config = chip.addr_config(c);
-    for reg in [g::GB_ADDR_CONFIG, g::HDP_ADDR_CONFIG, g::DMIF_ADDR_CALC] {
+    let gcn2 = chip.gcn2();
+    let dmif = if gcn2 { x::DMIF_ADDR_CALC } else { g::DMIF_ADDR_CALC };
+    for reg in [g::GB_ADDR_CONFIG, g::HDP_ADDR_CONFIG, dmif] {
         c.write(reg, addr_config);
     }
     let mut s = Shape {
@@ -525,7 +616,9 @@ pub fn constants(c: &mut impl Card, chip: Island, info: &GcInfo) -> Shape {
         tiles: [0; 32],
         macrotiles: [0; 16],
     };
+    let row = get(addr_config, g::GB_ADDR_CONFIG__ROW_SIZE);
     for &(reg, v) in chip.tiling() {
+        let v = if chip.split_by_row().contains(&reg) { field(v, TILE_SPLIT, 4 + row) } else { v };
         c.write(reg, v);
         if reg >= g::GB_MACROTILE_MODE0 {
             s.macrotiles[(reg - g::GB_MACROTILE_MODE0) as usize] = v;
@@ -568,10 +661,15 @@ pub fn constants(c: &mut impl Card, chip: Island, info: &GcInfo) -> Shape {
     );
     for vmid in 0..16 {
         select_vm(c, vmid);
-        let (kind, bases) = if vmid == 0 { (MTYPE_UC, 0) } else { (MTYPE_NC, 0x2000) };
-        let v = field(0, g::SH_MEM_CONFIG__DEFAULT_MTYPE, kind);
-        let v = field(v, g::SH_MEM_CONFIG__APE1_MTYPE, MTYPE_UC);
-        c.write(g::SH_MEM_CONFIG, field(v, g::SH_MEM_CONFIG__ALIGNMENT_MODE, UNALIGNED));
+        let kind = if vmid == 0 && !gcn2 { MTYPE_UC } else { MTYPE_NC };
+        let bases = if vmid == 0 { 0 } else { 0x2000 };
+        let (default, ape1, alignment) = if gcn2 {
+            (x::SH_MEM_CONFIG__DEFAULT_MTYPE, x::SH_MEM_CONFIG__APE1_MTYPE, x::SH_MEM_CONFIG__ALIGNMENT_MODE)
+        } else {
+            (g::SH_MEM_CONFIG__DEFAULT_MTYPE, g::SH_MEM_CONFIG__APE1_MTYPE, g::SH_MEM_CONFIG__ALIGNMENT_MODE)
+        };
+        let v = field(field(0, default, kind), ape1, MTYPE_UC);
+        c.write(g::SH_MEM_CONFIG, field(v, alignment, UNALIGNED));
         c.write(g::SH_MEM_BASES, bases);
         c.write(g::SH_MEM_APE1_BASE, 1);
         c.write(g::SH_MEM_APE1_LIMIT, 0);
@@ -602,41 +700,58 @@ pub fn constants(c: &mut impl Card, chip: Island, info: &GcInfo) -> Shape {
         g::SPI_ARB_PRIORITY__PIPE_ORDER_TS3,
     ];
     set(c, g::SPI_ARB_PRIORITY, &ts.map(|m| (m, 2)));
+    if gcn2 {
+        gfx7::constants(c);
+    }
     s
 }
 
 /// Stops the RLC, the small processor that looks after the others, and resets
 /// it: its firmware goes in next.
-pub fn stop_rlc(c: &mut impl Card, info: &GcInfo) {
-    set(c, g::RLC_CNTL, &[(g::RLC_CNTL__RLC_ENABLE_F32, 0)]);
-    set(
-        c,
-        g::CP_INT_CNTL_RING0,
-        &[
-            (g::CP_INT_CNTL_RING0__CNTX_BUSY_INT_ENABLE, 0),
-            (g::CP_INT_CNTL_RING0__CNTX_EMPTY_INT_ENABLE, 0),
-            (g::CP_INT_CNTL_RING0__CMP_BUSY_INT_ENABLE, 0),
-            (g::CP_INT_CNTL_RING0__GFX_IDLE_INT_ENABLE, 0),
-        ],
-    );
+pub fn stop_rlc(c: &mut impl Card, chip: Island, info: &GcInfo) {
+    let gcn2 = chip.gcn2();
+    if gcn2 {
+        c.write(x::RLC_CNTL, 0);
+    } else {
+        set(c, g::RLC_CNTL, &[(g::RLC_CNTL__RLC_ENABLE_F32, 0)]);
+    }
+    set(c, g::CP_INT_CNTL_RING0, &[(g::CP_INT_CNTL_RING0__CNTX_BUSY_INT_ENABLE, 0), (g::CP_INT_CNTL_RING0__CNTX_EMPTY_INT_ENABLE, 0)]);
+    if !gcn2 {
+        set(c, g::CP_INT_CNTL_RING0, &[(g::CP_INT_CNTL_RING0__CMP_BUSY_INT_ENABLE, 0), (g::CP_INT_CNTL_RING0__GFX_IDLE_INT_ENABLE, 0)]);
+    }
+    let (units, others) = if gcn2 {
+        (x::RLC_SERDES_CU_MASTER_BUSY, x::RLC_SERDES_NONCU_MASTER_BUSY)
+    } else {
+        (g::RLC_SERDES_CU_MASTER_BUSY, g::RLC_SERDES_NONCU_MASTER_BUSY)
+    };
     for se in 0..info.se {
         select(c, Some(se));
-        poll(c, 100, |c| c.read(g::RLC_SERDES_CU_MASTER_BUSY) == 0);
+        poll(c, 100, |c| c.read(units) == 0);
     }
     select(c, None);
     let busy = g::RLC_SERDES_NONCU_MASTER_BUSY__SE_MASTER_BUSY
         | g::RLC_SERDES_NONCU_MASTER_BUSY__GC_MASTER_BUSY
-        | g::RLC_SERDES_NONCU_MASTER_BUSY__TC0_MASTER_BUSY
-        | g::RLC_SERDES_NONCU_MASTER_BUSY__TC1_MASTER_BUSY;
-    poll(c, 100, |c| c.read(g::RLC_SERDES_NONCU_MASTER_BUSY) & busy == 0);
+        | if gcn2 {
+            x::RLC_SERDES_NONCU_MASTER_BUSY__TC0_MASTER_BUSY | x::RLC_SERDES_NONCU_MASTER_BUSY__TC1_MASTER_BUSY
+        } else {
+            g::RLC_SERDES_NONCU_MASTER_BUSY__TC0_MASTER_BUSY | g::RLC_SERDES_NONCU_MASTER_BUSY__TC1_MASTER_BUSY
+        };
+    poll(c, 100, |c| c.read(others) & busy == 0);
+    if gcn2 {
+        set(c, x::RLC_CGCG_CGLS_CTRL, &[(x::RLC_CGCG_CGLS_CTRL__CGCG_EN, 0), (x::RLC_CGCG_CGLS_CTRL__CGLS_EN, 0)]);
+    }
     for on in [1, 0] {
         set(c, g::GRBM_SOFT_RESET, &[(g::GRBM_SOFT_RESET__SOFT_RESET_RLC, on)]);
         c.delay_us(50);
     }
 }
 
-pub fn start_rlc(c: &mut impl Card) {
-    set(c, g::RLC_CNTL, &[(g::RLC_CNTL__RLC_ENABLE_F32, 1)]);
+pub fn start_rlc(c: &mut impl Card, chip: Island) {
+    if chip.gcn2() {
+        c.write(x::RLC_CNTL, g::RLC_CNTL__RLC_ENABLE_F32);
+    } else {
+        set(c, g::RLC_CNTL, &[(g::RLC_CNTL__RLC_ENABLE_F32, 1)]);
+    }
     c.delay_us(50);
 }
 
@@ -662,17 +777,21 @@ pub struct Ring {
 /// `gfx_v8_0_cp_gfx_resume`: the graphics ring, empty, and its processors
 /// started.
 pub fn start_ring(c: &mut impl Card, chip: Island, ring: &Ring) {
+    let gcn2 = chip.gcn2();
+    if gcn2 {
+        gfx7::before_ring(c, chip);
+    }
     c.write(g::CP_RB_WPTR_DELAY, 0);
     c.write(g::CP_RB_VMID, 0);
     let size = (ring.dwords / 2).ilog2();
-    let v = [
-        (g::CP_RB0_CNTL__RB_BUFSZ, size),
-        (g::CP_RB0_CNTL__RB_BLKSZ, size - 2),
-        (g::CP_RB0_CNTL__MTYPE, 3),
-        (g::CP_RB0_CNTL__MIN_IB_AVAILSZ, 1),
-    ]
-    .iter()
-    .fold(0, |v, &(m, f)| field(v, m, f));
+    let v = field(0, g::CP_RB0_CNTL__RB_BUFSZ, size);
+    let v = if gcn2 {
+        // The read pointer is written out every page.
+        field(v, g::CP_RB0_CNTL__RB_BLKSZ, 9)
+    } else {
+        let more = [(g::CP_RB0_CNTL__RB_BLKSZ, size - 2), (g::CP_RB0_CNTL__MTYPE, 3), (g::CP_RB0_CNTL__MIN_IB_AVAILSZ, 1)];
+        more.iter().fold(v, |v, &(m, f)| field(v, m, f))
+    };
     c.write(g::CP_RB0_CNTL, v);
     c.write(g::CP_RB0_CNTL, v | g::CP_RB0_CNTL__RB_RPTR_WR_ENA);
     c.write(g::CP_RB0_WPTR, 0);
@@ -684,8 +803,10 @@ pub fn start_ring(c: &mut impl Card, chip: Island, ring: &Ring) {
     c.write(g::CP_RB0_CNTL, v);
     c.write(g::CP_RB0_BASE, lo(ring.at >> 8));
     c.write(g::CP_RB0_BASE_HI, hi(ring.at >> 8));
-    set(c, g::CP_RB_DOORBELL_CONTROL, &[(g::CP_RB_DOORBELL_CONTROL__DOORBELL_EN, 0)]);
-    if !chip.inside() {
+    if !gcn2 {
+        set(c, g::CP_RB_DOORBELL_CONTROL, &[(g::CP_RB_DOORBELL_CONTROL__DOORBELL_EN, 0)]);
+    }
+    if !chip.inside() && !gcn2 {
         c.write(CP_RB_DOORBELL_RANGE_LOWER, 0);
         c.write(CP_RB_DOORBELL_RANGE_UPPER, 0x7f_fffc);
     }
@@ -701,8 +822,14 @@ const CP_RB_DOORBELL_RANGE_UPPER: u32 = 0x305b;
 
 /// `sdma_v3_0_gfx_resume`: the first copier's ring, empty, and its processor
 /// started.
-pub fn start_sdma(c: &mut impl Card, ring: &Ring, addr_config: u32) {
-    let switch = |c: &mut _, on| set(c, g::SDMA0_CNTL, &[(g::SDMA0_CNTL__AUTO_CTXSW_ENABLE, on), (g::SDMA0_CNTL__ATC_L1_ENABLE, 1)]);
+pub fn start_sdma(c: &mut impl Card, chip: Island, ring: &Ring, addr_config: u32) {
+    let gcn2 = chip.gcn2();
+    let switch = |c: &mut _, on| {
+        set(c, g::SDMA0_CNTL, &[(g::SDMA0_CNTL__AUTO_CTXSW_ENABLE, on)]);
+        if !gcn2 {
+            set(c, g::SDMA0_CNTL, &[(g::SDMA0_CNTL__ATC_L1_ENABLE, 1)]);
+        }
+    };
     switch(c, 0);
     stop_sdma(c);
     for vmid in 0..16 {
@@ -713,7 +840,10 @@ pub fn start_sdma(c: &mut impl Card, ring: &Ring, addr_config: u32) {
     select_vm(c, 0);
     c.write(g::SDMA0_TILING_CONFIG, addr_config & 0x70);
     c.write(g::SDMA0_SEM_WAIT_FAIL_TIMER_CNTL, 0);
-    let old = c.read(g::SDMA0_GFX_RB_CNTL);
+    if gcn2 {
+        c.write(x::SDMA0_SEM_INCOMPLETE_TIMER_CNTL, 0);
+    }
+    let old = if gcn2 { 0 } else { c.read(g::SDMA0_GFX_RB_CNTL) };
     let v = field(old, g::SDMA0_GFX_RB_CNTL__RB_SIZE, ring.dwords.ilog2());
     c.write(g::SDMA0_GFX_RB_CNTL, v);
     for reg in [g::SDMA0_GFX_RB_RPTR, g::SDMA0_GFX_RB_WPTR, g::SDMA0_GFX_IB_RPTR, g::SDMA0_GFX_IB_OFFSET] {
@@ -724,10 +854,12 @@ pub fn start_sdma(c: &mut impl Card, ring: &Ring, addr_config: u32) {
     let v = field(v, g::SDMA0_GFX_RB_CNTL__RPTR_WRITEBACK_ENABLE, 1);
     c.write(g::SDMA0_GFX_RB_BASE, lo(ring.at >> 8));
     c.write(g::SDMA0_GFX_RB_BASE_HI, hi(ring.at >> 8));
-    set(c, g::SDMA0_GFX_DOORBELL, &[(g::SDMA0_GFX_DOORBELL__ENABLE, 0)]);
-    c.write(SDMA0_GFX_RB_WPTR_POLL_ADDR_LO, lo(ring.wptr));
-    c.write(SDMA0_GFX_RB_WPTR_POLL_ADDR_HI, hi(ring.wptr));
-    set(c, g::SDMA0_GFX_RB_WPTR_POLL_CNTL, &[(1, 0)]);
+    if !gcn2 {
+        set(c, g::SDMA0_GFX_DOORBELL, &[(g::SDMA0_GFX_DOORBELL__ENABLE, 0)]);
+        c.write(SDMA0_GFX_RB_WPTR_POLL_ADDR_LO, lo(ring.wptr));
+        c.write(SDMA0_GFX_RB_WPTR_POLL_ADDR_HI, hi(ring.wptr));
+        set(c, g::SDMA0_GFX_RB_WPTR_POLL_CNTL, &[(1, 0)]);
+    }
     c.write(g::SDMA0_GFX_RB_CNTL, field(v, g::SDMA0_GFX_RB_CNTL__RB_ENABLE, 1));
     set(c, g::SDMA0_GFX_IB_CNTL, &[(g::SDMA0_GFX_IB_CNTL__IB_ENABLE, 1)]);
     set(c, g::SDMA0_F32_CNTL, &[(g::SDMA0_F32_CNTL__HALT, 0)]);
@@ -743,9 +875,14 @@ pub fn stop_sdma(c: &mut impl Card) {
 }
 
 /// The counter behind the timestamps.
-pub fn clock(c: &mut impl Card) -> u64 {
-    c.write(g::RLC_CAPTURE_GPU_CLOCK_COUNT, 1);
-    u64::from(c.read(g::RLC_GPU_CLOCK_COUNT_LSB)) | u64::from(c.read(g::RLC_GPU_CLOCK_COUNT_MSB)) << 32
+pub fn clock(c: &mut impl Card, chip: Island) -> u64 {
+    let (capture, low, high) = if chip.gcn2() {
+        (x::RLC_CAPTURE_GPU_CLOCK_COUNT, x::RLC_GPU_CLOCK_COUNT_LSB, x::RLC_GPU_CLOCK_COUNT_MSB)
+    } else {
+        (g::RLC_CAPTURE_GPU_CLOCK_COUNT, g::RLC_GPU_CLOCK_COUNT_LSB, g::RLC_GPU_CLOCK_COUNT_MSB)
+    };
+    c.write(capture, 1);
+    u64::from(c.read(low)) | u64::from(c.read(high)) << 32
 }
 
 // ---------------------------------------------------------------------------
@@ -774,7 +911,7 @@ impl Pm4 {
     pub fn clear_state8(&mut self, chip: Island) {
         self.pkt(PREAMBLE_CNTL, &[2 << 28]);
         self.pkt(CONTEXT_CONTROL, &[0x8000_0000, 0x8000_0000]);
-        for (reg, values) in g::CLEAR_STATE {
+        for (reg, values) in if chip.gcn2() { x::CLEAR_STATE } else { g::CLEAR_STATE } {
             self.0.push(pkt3(SET_CONTEXT_REG, values.len() as u32));
             self.0.push(reg - CONTEXT_REG_START);
             self.0.extend_from_slice(values);
@@ -783,6 +920,10 @@ impl Pm4 {
         self.pkt(SET_CONTEXT_REG, &[g::PA_SC_RASTER_CONFIG - CONTEXT_REG_START, a, b]);
         self.pkt(PREAMBLE_CNTL, &[3 << 28]);
         self.pkt(CLEAR_STATE, &[0]);
+        if chip.gcn2() {
+            // How many vertices are used again, and how many let go at once.
+            self.pkt(SET_CONTEXT_REG, &[0x316, 0xe, 0x10]);
+        }
     }
 
     /// Gives context `vmid` its page tables and waits until the old ones are
@@ -808,14 +949,17 @@ impl Pm4 {
         self.pkt(EVENT_WRITE, &[0x24]);
     }
 
-    pub fn mem_sync8(&mut self) {
-        self.pkt(SURFACE_SYNC, &[TCL1 | TC | TC_WB | SH_KCACHE | SH_ICACHE, u32::MAX, 0, 0xa]);
+    pub fn mem_sync8(&mut self, chip: Island) {
+        // GCN 2's last cache holds nothing the memory does not.
+        let written = if chip.gcn2() { 0 } else { TC_WB };
+        self.pkt(SURFACE_SYNC, &[TCL1 | TC | written | SH_KCACHE | SH_ICACHE, u32::MAX, 0, 0xa]);
     }
 
     /// Writes `v` once everything before is drawn and out of the caches. The
     /// chip may forget the caches of the first of these events: there are two.
-    pub fn fence8(&mut self, at: u64, v: u32) {
-        let caches = 1 << 15 | 1 << 16 | 1 << 17;
+    pub fn fence8(&mut self, chip: Island, at: u64, v: u32) {
+        let written = if chip.gcn2() { 0 } else { 1 << 15 };
+        let caches = written | 1 << 16 | 1 << 17;
         for v in [v.wrapping_sub(1), v] {
             self.pkt(EVENT_WRITE_EOP, &[caches | 0x14 | 5 << 8, lo(at) & !3, hi(at) & 0xffff | 1 << 29, v, 0]);
         }
@@ -824,4 +968,4 @@ impl Pm4 {
 
 #[cfg(test)]
 #[path = "gfx8_test.rs"]
-mod tests;
+pub(crate) mod tests;

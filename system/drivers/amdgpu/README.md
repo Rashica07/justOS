@@ -11,7 +11,8 @@ i processori: Ryzen 6000 (Rembrandt), 7000 e 9000 da tavolo (Raphael), 7020
 Hawk Point). E per le Vega (GCN 5): Vega 10 (RX Vega 56 e 64), Vega 12 (PRO
 Vega 16 e 20) e Vega 20 (Radeon VII), con la grafica dei Ryzen 2000 e 3000
 (Raven, Raven 2, Picasso) e 4000 e 5000 (Renoir, Cezanne, Lucienne, Barcelo).
-E per GCN 3 e 4: R9 285 e 380 (Tonga), R9 Fury e Nano (Fiji), RX 400 e 500
+E per GCN 2: HD 7790, R7 260 e 360 (Bonaire), R9 290 e 390 (Hawaii), con la
+grafica dei processori Kaveri, Kabini e Mullins. E per GCN 3 e 4: R9 285 e 380 (Tonga), R9 Fury e Nano (Fiji), RX 400 e 500
 (Polaris 10, 11, 12), Vega M dei Core Kaby Lake-G, e la grafica dei
 processori Carrizo, Bristol Ridge e Stoney Ridge.
 Gli ID PCI delle schede vengono da
@@ -123,6 +124,15 @@ Il motore grafico non viene mai spento tra un lavoro e l'altro, la memoria
 condivisa sul chip (GDS) non è offerta e il processore delle code compute resta
 fermo. Una correzione di Linux per tre modelli di RX 580 (tensione regolata
 via I²C) non c'è.
+
+GCN 2 (GFX 7: Bonaire, Hawaii, Kaveri, Kabini, Mullins) segue lo stesso giro,
+con i suoi registri (`gc070.rs`) e queste differenze (`gfx7.rs`):
+
+- il driver scrive da sé i firmware nei motori, parola per parola; il gestore
+  dei consumi resta quello avviato dal BIOS video, con le sue frequenze;
+- le pagine non hanno il bit che permette di eseguirvi codice;
+- i firmware sono `bonaire_*`, `hawaii_*`, `kaveri_*`, `kabini_*` e
+  `mullins_*`.
 
 ## I monitor
 

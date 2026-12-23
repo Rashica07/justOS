@@ -30,12 +30,14 @@ mod dcn_test;
 #[allow(dead_code)]
 #[path = "../../intelgpu/src/monitor.rs"]
 pub mod monitor;
+pub mod gc070;
 pub mod gc080;
 pub mod gc090;
 pub mod gc101;
 pub mod gc103;
 pub mod gc110;
 pub mod gfx;
+pub mod gfx7;
 pub mod gfx8;
 pub mod smu7;
 
@@ -98,7 +100,7 @@ pub enum Chip {
     Renoir,
     /// Inside the Ryzen 5000 with graphics and the 7030.
     Cezanne,
-    /// Graphics Core Next 3 and 4: told apart by the PCI device alone.
+    /// Graphics Core Next 2, 3 and 4: told apart by the PCI device alone.
     Island(gfx8::Island),
 }
 
@@ -311,8 +313,12 @@ impl Chip {
             Chip::Strix => 150,
             Chip::Vega10 | Chip::Vega12 | Chip::Vega20 => 141,
             _ if self.ninth() => 142,
-            Chip::Island(i) if i.inside() => 135,
-            Chip::Island(_) => 130,
+            Chip::Island(i) => match (i.gcn2(), i.inside()) {
+                (true, false) => 120,
+                (true, true) => 125,
+                (false, false) => 130,
+                (false, true) => 135,
+            },
             _ => 143,
         }
     }

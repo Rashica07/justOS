@@ -1,7 +1,8 @@
 //! The driver for AMD Radeon RX 6000 graphics (RDNA2: Navi 21, 22, 23, 24),
 //! RX 5000 (RDNA1: Navi 10, 12, 14), RX 7000 (RDNA3), RX Vega and Radeon VII,
-//! those inside the Ryzen 2000 to 9000 and AI 9 (Strix Point), and GCN 3 and
-//! 4: R9 285, 380 and Fury, RX 400 and 500, Carrizo and Stoney (`eighth.rs`).
+//! those inside the Ryzen 2000 to 9000 and AI 9 (Strix Point), and GCN 2
+//! to 4: R7 260, R9 285 to 390 and Fury, RX 400 and 500, Kaveri, Kabini,
+//! Mullins, Carrizo and Stoney (`eighth.rs`).
 //!
 //! What it does today:
 //!
@@ -52,7 +53,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Stat
 
 justdrv::driver! {
     name: "amdgpu",
-    version: "0.18.0",
+    version: "0.19.0",
     probe: probe,
 }
 

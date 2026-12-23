@@ -830,6 +830,7 @@ impl Core {
     fn vm(&mut self, id: u32) -> Option<&mut Vm> {
         if !self.vms.contains_key(&id) {
             let format = match self.e.chip {
+                Chip::Island(i) if i.gcn2() => Format::Seventh,
                 Chip::Island(_) => Format::Eighth,
                 c if c.ninth() => Format::Ninth,
                 _ => Format::Tenth,
@@ -895,10 +896,10 @@ impl Core {
         let mut p = Pm4::new();
         let had = v.vmid;
         let id = had.unwrap_or(oldest);
-        let eighth = self.e.r.eighth().is_some();
+        let eighth = self.e.r.eighth();
         if had.is_none() || v.dirty {
             p.wait_mem(mc, previous);
-            if eighth {
+            if eighth.is_some() {
                 p.vm_flush8(id as u32, v.space.root);
             } else {
                 p.vm_flush(&self.e.hub, id as u32, v.space.root | 1);
@@ -915,9 +916,9 @@ impl Core {
         }
         let switch = self.client != client;
         self.client = client;
-        if eighth {
+        if let Some(chip) = eighth {
             p.hdp_flush8();
-            p.mem_sync8();
+            p.mem_sync8(chip);
             if switch {
                 p.vgt_flush8();
             }
@@ -925,14 +926,14 @@ impl Core {
             p.mem_sync(self.e.chip);
         }
         p.context_control(switch, ibs.iter().any(|i| i.preamble));
-        if !eighth {
+        if eighth.is_none() {
             p.frame(true);
         }
         for ib in ibs.iter().filter(|i| switch || !i.preamble) {
             p.ib(ib, id as u32);
         }
-        if eighth {
-            p.fence8(mc, seq);
+        if let Some(chip) = eighth {
+            p.fence8(chip, mc, seq);
         } else {
             p.frame(false);
             p.fence(mc, seq as u64, false, self.e.chip);
@@ -1102,9 +1103,9 @@ unsafe extern "C" fn clock(ctx: *mut c_void) -> u64 {
     // SAFETY: as above.
     let r = &unsafe { engine(ctx) }.r;
     let e = unsafe { engine(ctx) };
-    if r.eighth().is_some() {
+    if let Some(chip) = r.eighth() {
         let _one = e.clock.lock();
-        return gfx8::clock(&mut Raw(r));
+        return gfx8::clock(&mut Raw(r), chip);
     }
     let Some((upper, lower)) = e.chip.clock(amd_gpu::find_ip(&r.ips, hwid::SMUIO).map(|i| i.version).unwrap_or_default()) else {
         // Asked for, then read: one at a time.
@@ -1291,8 +1292,8 @@ pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
     e.r.wr(scratch, 0xcafe_dead);
     p.set_uconfig(scratch, 0xdead_beef);
     c.seq = 1;
-    if island.is_some() {
-        p.fence8(e.vm.mc(GFX_FENCE), 1);
+    if let Some(chip) = island {
+        p.fence8(chip, e.vm.mc(GFX_FENCE), 1);
     } else {
         p.fence(e.vm.mc(GFX_FENCE), 1, false, card.chip);
     }
@@ -1344,6 +1345,11 @@ pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
         Chip::Island(Island::VegaM) => (1024, 1_190_000, 800_000),
         Chip::Island(Island::Carrizo) => (128, 800_000, 1_066_000),
         Chip::Island(Island::Stoney) => (64, 900_000, 1_066_000),
+        Chip::Island(Island::Bonaire) => (128, 1_000_000, 1_500_000),
+        Chip::Island(Island::Hawaii) => (512, 1_000_000, 1_250_000),
+        Chip::Island(Island::Kaveri | Island::Spooky) => (128, 720_000, 1_066_000),
+        Chip::Island(Island::Kabini) => (64, 600_000, 800_000),
+        Chip::Island(Island::Mullins) => (64, 800_000, 933_000),
     };
     let ctx = e as *const Engine as *mut c_void;
     let version = amd_gpu::find_ip(&e.r.ips, hwid::GC).map(|i| i.version).unwrap_or_default();
@@ -1355,12 +1361,14 @@ pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
         chip_revision,
         external_revision: card.chip.external_revision(card.pci_device, chip_revision),
         gc_major: match card.chip {
-            Chip::Island(_) => 8,
+            Chip::Island(i) => i.version().0,
             c if c.ninth() => 9,
             _ if third => 11,
             _ => 10,
         },
-        gc_minor: if card.chip.ninth() || island.is_some() {
+        gc_minor: if let Some(chip) = island {
+            chip.version().1
+        } else if card.chip.ninth() {
             version.1 as u32
         } else if card.chip.first() {
             1 | topo.steering

@@ -566,6 +566,8 @@ pub trait Tables {
 /// Which entries the graphics engine reads.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Format {
+    /// GFX 7: those of GFX 8 without the bit that lets code run.
+    Seventh,
     /// GFX 8: two levels, the first of 2^15 entries.
     Eighth,
     Ninth,
@@ -594,7 +596,7 @@ impl Space {
 
     fn root_pages(format: Format) -> u64 {
         match format {
-            Format::Eighth => crate::gfx8::ROOT_PAGES,
+            Format::Seventh | Format::Eighth => crate::gfx8::ROOT_PAGES,
             _ => 1,
         }
     }
@@ -603,7 +605,7 @@ impl Space {
     fn leaf(&mut self, m: &mut dyn Tables, va: u64, make: bool) -> Result<Option<u64>, NoMemory> {
         let mut page = self.root;
         let (levels, first) = match self.format {
-            Format::Eighth => (1u8, crate::gfx8::ROOT_PAGES * 512 - 1),
+            Format::Seventh | Format::Eighth => (1u8, crate::gfx8::ROOT_PAGES * 512 - 1),
             _ => (3, 511),
         };
         for level in (0..levels).rev() {
@@ -626,12 +628,16 @@ impl Space {
     /// Points `count` pages from `va` at `to`. On failure part of the range
     /// may be mapped; the caller unmaps it.
     pub fn map(&mut self, m: &mut dyn Tables, va: u64, count: u64, to: &Target<'_>, flags: u32) -> Result<(), NoMemory> {
-        let eighth = self.format == Format::Eighth;
-        // GFX 8 has no sparse entries: `gfx8::sparse` lets the GPU go past
+        let eighth = matches!(self.format, Format::Seventh | Format::Eighth);
+        // GFX 7 and 8 have no sparse entries: `gfx8::sparse` lets the GPU go past
         // the empty ones.
         let to = if eighth && matches!(to, Target::Sparse) { &Target::Nothing } else { to };
         let make = !matches!(to, Target::Nothing);
-        let base = if eighth { pte_access(flags) } else { pte_bits(flags, self.format == Format::Ninth) };
+        let base = match self.format {
+            Format::Seventh => pte_access(flags & !va::EXEC),
+            Format::Eighth => pte_access(flags),
+            f => pte_bits(flags, f == Format::Ninth),
+        };
         let mut buf = [0u64; 512];
         let mut i = 0;
         while i < count {
@@ -930,6 +936,18 @@ mod tests {
 
     const NINTH: [Chip; 8] =
         [Chip::Vega10, Chip::Vega12, Chip::Vega20, Chip::Raven, Chip::Raven2, Chip::Picasso, Chip::Renoir, Chip::Cezanne];
+
+    #[test]
+    fn seventh_generation_entries() {
+        for (format, exec) in [(Format::Seventh, 0), (Format::Eighth, EXECUTABLE)] {
+            let mut m = Memory { limit: 70, ..Default::default() };
+            let mut s = Space::new(&mut m, format).unwrap();
+            assert_eq!(m.pages.len(), 64);
+            s.map(&mut m, 0x1000, 1, &Target::Video(0x5000), va::READ | va::EXEC).unwrap();
+            let table = m.pages[&s.root][0] & !0xfff;
+            assert_eq!(m.pages[&table][1], 0x5000 | VALID | READABLE | exec);
+        }
+    }
 
     #[test]
     fn eighth_generation_tables() {

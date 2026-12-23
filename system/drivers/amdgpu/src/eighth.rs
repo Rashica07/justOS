@@ -1,7 +1,8 @@
-//! GCN 3 and 4 (Radeon RX 400 and 500, R9 285, 380 and Fury, the Ryzens'
-//! predecessors): brings up what the graphics engine needs, in the order of
-//! Linux's `vi.c`. No PSP: the driver hands the firmware to the memory
-//! controller and to the power manager itself.
+//! GCN 2 to 4 (Radeon R7 260, R9 285 to 390 and Fury, RX 400 and 500, the
+//! Ryzens' predecessors): brings up what the graphics engine needs, in the order of
+//! Linux's `vi.c` and `cik.c`. No PSP: the driver hands the firmware to the
+//! memory controller and to the power manager itself, on GCN 2 (`gfx7.rs`) to
+//! every engine.
 
 use alloc::format;
 use alloc::string::String;
@@ -9,7 +10,7 @@ use alloc::vec::Vec;
 
 use amd_gpu::atom::{self, Atom};
 use amd_gpu::gfx8::{self, Island};
-use amd_gpu::{gc080, smu7, Chip};
+use amd_gpu::{gc080, gfx7, smu7, Chip};
 use justdrv::{Mmio, Pci};
 
 use crate::{engine, heads, Card, Regs, Shared, Vram, AREA, IMAGES, SCRATCH, SDMA_RING, SDMA_WB, SHARED};
@@ -69,35 +70,46 @@ pub fn bring_up(card: &Card, r: Regs, chip: Island, mem: u64, start: u64) -> Res
     // Stage 5: the memory controller and the page tables.
     vm.zero(0, IMAGES);
     let memory = gfx8::Memory { vram: (first, end), scratch: vm.mc(SCRATCH) };
-    gfx8::memory(c, &memory);
+    gfx8::memory(c, chip, &memory);
     if let Some(name) = smu7::memory_file(c, chip, device, revision) {
         smu7::load_memory(c, chip, &need(&name)?).map_err(|e| format!("stage 5 failed: {e}"))?;
     }
-    gfx8::page_tables(c, &memory);
+    gfx8::page_tables(c, chip, &memory);
     justdrv::info!("amdgpu stage 5: the memory controller runs; video memory at {first:#x}..{end:#x}");
 
-    // Stage 7: the power manager, which loads the other engines' firmware.
+    // Stage 7: the power manager, which loads the other engines' firmware;
+    // on GCN 2 the driver does.
     let files = smu7::Files::open(chip, load).map_err(|e| format!("stage 4 failed: {e}"))?;
-    gfx8::stop_rlc(c, &info);
+    gfx8::stop_rlc(c, chip, &info);
     if let Some(name) = smu7::smu_file(c, chip, device, revision) {
         smu7::start(c, chip, &need(&name)?).map_err(|e| format!("stage 6 failed: {e}"))?;
     }
-    let at = vm.mc(SHARED);
-    let mmio = Mmio::map(card.regs.0, card.regs.1 as usize).ok_or("stage 7 failed: cannot map the registers")?;
-    let second = Regs { mmio, size: r.size, ips: Vec::new(), flush: None, read_cache: false, chip: r.chip };
-    smu7::load(c, &mut Shared { r: second, vm: area()? }, at, chip, &files).map_err(|e| format!("stage 7 failed: {e}"))?;
-    justdrv::info!("amdgpu stage 7: the power manager loaded the firmware of {}", chip.code_name());
+    let failed = |e| format!("stage 7 failed: {e}");
+    if chip.gcn2() {
+        gfx8::stop_sdma(c);
+        gfx8::halt(c);
+        gfx7::load_rlc(c, chip, &files.rlc).map_err(failed)?;
+        gfx7::load_sdma(c, &files.sdma).map_err(failed)?;
+        gfx7::load_ring(c, &files.pfp, &files.ce, &files.me).map_err(failed)?;
+        justdrv::info!("amdgpu stage 7: the firmware of {} is loaded", chip.code_name());
+    } else {
+        let at = vm.mc(SHARED);
+        let mmio = Mmio::map(card.regs.0, card.regs.1 as usize).ok_or("stage 7 failed: cannot map the registers")?;
+        let second = Regs { mmio, size: r.size, ips: Vec::new(), flush: None, read_cache: false, chip: r.chip };
+        smu7::load(c, &mut Shared { r: second, vm: area()? }, at, chip, &files).map_err(failed)?;
+        justdrv::info!("amdgpu stage 7: the power manager loaded the firmware of {}", chip.code_name());
+    }
 
     for list in chip.golden_engine() {
         gfx8::golden(c, list);
     }
     let shape = gfx8::constants(c, chip, &info);
-    gfx8::start_rlc(c);
+    gfx8::start_rlc(c, chip);
 
     // Stage 8: the copier, with a write to video memory.
     const SEEN: u64 = SDMA_WB + 0x10;
     let ring = gfx8::Ring { at: vm.mc(SDMA_RING), dwords: 0x400, rptr: vm.mc(SDMA_WB), wptr: vm.mc(SDMA_WB + 8) };
-    gfx8::start_sdma(c, &ring, shape.addr_config);
+    gfx8::start_sdma(c, chip, &ring, shape.addr_config);
     vm.put32s(SDMA_RING, &gfx8::sdma_write(vm.mc(SEEN), 0xdead_beef));
     let _ = vm.get32(SDMA_RING);
     r.hdp_flush();

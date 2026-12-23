@@ -7,9 +7,9 @@ use crate::Chip;
 /// Registers that keep what is written; some are one for each engine, some
 /// one for each context.
 #[derive(Default)]
-struct Fake {
-    regs: HashMap<(u32, u32), u32>,
-    writes: Vec<(u32, u32)>,
+pub(crate) struct Fake {
+    pub regs: HashMap<(u32, u32), u32>,
+    pub writes: Vec<(u32, u32)>,
 }
 
 const PER_ENGINE: [u32; 6] = [
@@ -32,11 +32,11 @@ impl Fake {
             (reg, 0)
         }
     }
-    fn reg(&self, reg: u32) -> u32 {
+    pub fn reg(&self, reg: u32) -> u32 {
         self.regs.get(&(reg, 0)).copied().unwrap_or(0)
     }
     /// The place of a write, in order.
-    fn when(&self, reg: u32, v: u32) -> usize {
+    pub fn when(&self, reg: u32, v: u32) -> usize {
         self.writes.iter().position(|w| *w == (reg, v)).unwrap()
     }
 }
@@ -58,19 +58,20 @@ impl Card for Fake {
 
 #[test]
 fn chips() {
-    // Every chip here is one whose monitors are driven, of GFX 8.
+    // Every chip here is one whose monitors are driven, of GFX 7 or 8.
     let mut seen = 0;
     for id in 0..=u16::MAX {
         let gc = crate::older(id).map(|ips| crate::find_ip(&ips, crate::hwid::GC).unwrap().version);
-        if gc.is_some_and(|v| v.0 == 8) {
+        if gc.is_some_and(|v| v.0 == 7 || v.0 == 8) {
             assert!(island(id).is_some(), "{id:#x}");
             seen += 1;
         }
-        if island(id).is_some() {
-            assert!(gc.is_none_or(|v| v.0 == 8), "{id:#x}");
+        if let Some(chip) = island(id) {
+            assert!(gc.is_none_or(|v| u32::from(v.0) == chip.version().0), "{id:#x}");
+            assert_eq!(chip.gcn2(), chip.version().0 == 7);
         }
     }
-    assert!(seen > 30, "{seen}");
+    assert!(seen > 100, "{seen}");
     assert_eq!(Island::Polaris10.external_revision(0xf), 0x5f);
     assert_eq!(Chip::Island(Island::Carrizo).family(), 135);
     assert_eq!(Chip::Island(Island::Fiji).family(), 130);
@@ -211,11 +212,11 @@ fn missing_backends() {
 fn memory_and_tables() {
     let m = Memory { vram: (0xf4_0000_0000, 0xf5_0000_0000), scratch: 0xf4_0010_5000 };
     let mut c = Fake::default();
-    memory(&mut c, &m);
+    memory(&mut c, Island::Tonga, &m);
     assert_eq!(c.reg(g::MC_VM_SYSTEM_APERTURE_LOW_ADDR), 0xf40_0000);
     assert_eq!(c.reg(g::MC_VM_SYSTEM_APERTURE_HIGH_ADDR), 0xf4f_ffff);
     assert_eq!(c.reg(g::MC_VM_SYSTEM_APERTURE_DEFAULT_ADDR), 0xf40_0105);
-    page_tables(&mut c, &m);
+    page_tables(&mut c, Island::Tonga, &m);
     assert_eq!(c.reg(g::VM_CONTEXT1_PAGE_TABLE_START_ADDR), 0);
     assert_eq!(c.reg(g::VM_CONTEXT1_PAGE_TABLE_END_ADDR), 0xff_ffff);
     assert_eq!(get(c.reg(g::VM_CONTEXT1_CNTL), g::VM_CONTEXT1_CNTL__PAGE_TABLE_DEPTH), 1);
@@ -258,7 +259,7 @@ fn rings() {
     halt(&mut c);
     assert_eq!(c.reg(g::CP_ME_CNTL), HALTS);
 
-    start_sdma(&mut c, &ring(0x400), 0x2201_1073);
+    start_sdma(&mut c, Island::Tonga, &ring(0x400), 0x2201_1073);
     let cntl = c.reg(g::SDMA0_GFX_RB_CNTL);
     assert_eq!(get(cntl, g::SDMA0_GFX_RB_CNTL__RB_SIZE), 10);
     assert_eq!(get(cntl, g::SDMA0_GFX_RB_CNTL__RB_ENABLE), 1);
@@ -268,13 +269,13 @@ fn rings() {
     stop_sdma(&mut c);
     assert_eq!(get(c.reg(g::SDMA0_F32_CNTL), g::SDMA0_F32_CNTL__HALT), 1);
 
-    stop_rlc(&mut c, &Island::Tonga.info(None).unwrap());
+    stop_rlc(&mut c, Island::Tonga, &Island::Tonga.info(None).unwrap());
     assert_eq!(get(c.reg(g::GRBM_SOFT_RESET), g::GRBM_SOFT_RESET__SOFT_RESET_RLC), 0);
-    start_rlc(&mut c);
+    start_rlc(&mut c, Island::Tonga);
     assert_eq!(get(c.reg(g::RLC_CNTL), g::RLC_CNTL__RLC_ENABLE_F32), 1);
     c.regs.insert((g::RLC_GPU_CLOCK_COUNT_MSB, 0), 2);
     c.regs.insert((g::RLC_GPU_CLOCK_COUNT_LSB, 0), 7);
-    assert_eq!(clock(&mut c), 0x2_0000_0007);
+    assert_eq!(clock(&mut c, Island::Tonga), 0x2_0000_0007);
 }
 
 #[test]
@@ -287,7 +288,7 @@ fn packets() {
         p.0
     };
     // Two events that end the pipe, only the second with the number waited for.
-    let f = made(&|p| p.fence8(0xf4_0012_4040, 7));
+    let f = made(&|p| p.fence8(Island::Tonga, 0xf4_0012_4040, 7));
     assert_eq!(f.len(), 12);
     assert_eq!(f[..6], [0xc004_4700, 0x3_8514, 0x12_4040, 0x2000_00f4, 6, 0]);
     assert_eq!(f[10], 7);
@@ -296,16 +297,16 @@ fn packets() {
     let at = |v: &[u32], x: u32| v.iter().position(|w| *w == x);
     assert!(at(&v, root_register(9)).unwrap() < at(&v, 0xf41_2345).unwrap());
     assert!(at(&v, 0xf41_2345).unwrap() < at(&v, 1 << 9).unwrap());
-    assert_eq!(made(&|p| p.mem_sync8())[..2], [0xc003_4300, 0x28c4_0000]);
+    assert_eq!(made(&|p| p.mem_sync8(Island::Tonga))[..2], [0xc003_4300, 0x28c4_0000]);
     // Every packet is as long as its header says.
-    for chip in [Island::Tonga, Island::Stoney] {
+    for chip in [Island::Tonga, Island::Stoney, Island::Hawaii] {
         let w = made(&|p| {
             p.clear_state8(chip);
             p.vm_flush8(1, 0);
             p.hdp_flush8();
             p.vgt_flush8();
-            p.mem_sync8();
-            p.fence8(0, 1);
+            p.mem_sync8(chip);
+            p.fence8(chip, 0, 1);
         });
         let mut i = 0;
         while i < w.len() {
