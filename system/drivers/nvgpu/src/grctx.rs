@@ -1,9 +1,10 @@
 //! The first context of the graphics engine: the state every program starts
 //! from, which the engine is driven to once and then saved (nouveau's
 //! `gf100_grctx_generate` and the files `ctxgk104.c`, `ctxgk110.c`,
-//! `ctxgk208.c` and `ctxgm107.c`).
+//! `ctxgk208.c`, `ctxgm107.c` and `ctxgm200.c`).
 
-use crate::gr::{gpc, ppc, tpc, Gr};
+use crate::acr::records;
+use crate::gr::{flat, flat_methods, gpc, ppc, tpc, Gr, Model};
 use crate::mem::{Card, Pool, PAGE};
 use crate::regs::Regs;
 use crate::vmm::Space;
@@ -16,15 +17,23 @@ pub const PRIVATE: u64 = PRIVATE_END - (4 << 30);
 pub const PRIVATE_END: u64 = crate::vmm::END;
 const SHARED: u64 = PRIVATE + 0xc000_0000;
 const PAGEPOOL: u64 = SHARED;
-const BUNDLE: u64 = SHARED + 0x1_0000;
+const BUNDLE: u64 = SHARED + 0x4_0000;
 const ATTRIB: u64 = SHARED + 0x10_0000;
-const PAGEPOOL_BYTES: u64 = 0x8000;
 const BUNDLE_BYTES: u64 = 0x3000;
+
+fn pagepool_bytes(m: &Model) -> u64 {
+    if m.signed() {
+        0x2_0000
+    } else {
+        0x8000
+    }
+}
 
 /// The buffers that all contexts share, at the same addresses in each
 /// address space.
 pub struct Shared {
     pagepool: u64,
+    pagepool_bytes: u64,
     bundle: u64,
     attrib: u64,
     attrib_bytes: u64,
@@ -34,8 +43,10 @@ impl Shared {
     pub fn new<C: Card>(card: &C, pool: &mut Pool, gr: &Gr) -> Option<Shared> {
         let a = &gr.model.attrib;
         let attrib_bytes = 0x20 * (a.beta_max + a.alpha_max) as u64 * gr.total as u64;
+        let pagepool_bytes = pagepool_bytes(gr.model);
         Some(Shared {
-            pagepool: pool.take(card, PAGEPOOL_BYTES)?,
+            pagepool: pool.take(card, pagepool_bytes)?,
+            pagepool_bytes,
             bundle: pool.take(card, BUNDLE_BYTES)?,
             attrib: pool.take(card, attrib_bytes)?,
             attrib_bytes,
@@ -45,7 +56,7 @@ impl Shared {
     /// Shows the buffers to an address space.
     pub fn map<C: Card>(&self, card: &C, pool: &mut Pool, space: &mut Space) -> bool {
         [
-            (PAGEPOOL, self.pagepool, PAGEPOOL_BYTES, true),
+            (PAGEPOOL, self.pagepool, self.pagepool_bytes, true),
             (BUNDLE, self.bundle, BUNDLE_BYTES, true),
             (ATTRIB, self.attrib, self.attrib_bytes, false),
         ]
@@ -124,8 +135,10 @@ fn floorsweep<R: Regs>(r: &R, gr: &Gr) {
     }
     let mut counts = [0u32; 4];
     for (g, &tpcs) in gr.tpcs.iter().enumerate() {
-        r.wr(gpc(g, 0xc08), tpcs);
-        r.wr(gpc(g, 0xc8c), tpcs);
+        if !gr.model.signed() {
+            r.wr(gpc(g, 0xc08), tpcs);
+            r.wr(gpc(g, 0xc8c), tpcs);
+        }
         counts[g / 8] |= tpcs << (g % 8 * 4);
     }
     for at in [0x40_6028, 0x40_5870] {
@@ -154,6 +167,22 @@ fn floorsweep<R: Regs>(r: &R, gr: &Gr) {
         (at..).step_by(4).zip(data).for_each(|(at, v)| r.wr(at, v));
     }
 
+    if gr.model.signed() {
+        (0..).zip(skipped(gr)).for_each(|(i, v)| r.wr(0x40_64d0 + i * 4, v));
+        r.wr(0x40_6500, 0);
+        r.wr(0x40_5b00, total << 8 | gr.gpcs as u32);
+        let mask = (0..).zip(&gr.tpcs).fold(0, |v, (g, &n)| v | ((1 << n) - 1) << (g * 4));
+        r.wr(0x40_41c4, mask);
+        // Which unit is which, both ways.
+        let (mut dist, mut gpcs) = ([0u32; 16], [0u32; 16]);
+        for (i, &(g, t)) in gr.units.iter().enumerate() {
+            dist[i / 4] |= ((g << 4 | t) as u32) << (i % 4 * 8);
+            gpcs[g] |= (i as u32) << (t * 8);
+        }
+        (0..).zip(&dist[..total.div_ceil(4) as usize]).for_each(|(i, &v)| r.wr(0x40_5b60 + i * 4, v));
+        (0..).zip(&gpcs[..gr.gpcs]).for_each(|(i, &v)| r.wr(0x40_5ba0 + i * 4, v));
+        return;
+    }
     shares(r, gr);
     (0..8).for_each(|i| r.wr(0x40_64d0 + i * 4, 0));
     if gr.model.maxwell {
@@ -161,6 +190,21 @@ fn floorsweep<R: Regs>(r: &R, gr: &Gr) {
     }
     r.wr(0x40_5b00, total << 8 | gr.gpcs as u32);
     r.mask(0x41_9f78, if gr.model.first { 9 } else { 8 }, 0);
+}
+
+/// For every cluster a byte with the units that its groups have more than
+/// the smallest group has.
+fn skipped(gr: &Gr) -> [u32; 8] {
+    let sizes = gr.groups.iter().flatten().map(|m| m.count_ones());
+    let least = sizes.filter(|&n| n != 0).min().unwrap_or(0);
+    let mut out = [0; 8];
+    for (g, groups) in gr.groups.iter().enumerate() {
+        for &group in groups {
+            let kept = (least..group.count_ones()).fold(group, |m, _| m & (m - 1));
+            out[g / 4] |= ((group ^ kept) as u32) << (g % 4 * 8);
+        }
+    }
+    out
 }
 
 /// Which shader units serve vertices and which pixels, for 32 mixes.
@@ -205,8 +249,10 @@ fn first_state<R: Regs>(r: &R, gr: &Gr) -> bool {
     let m = gr.model;
     r.wr(0x260, 0);
     let p = m.packs;
-    for pack in [p.hub, p.gpc_0, p.zcull, p.gpc_1, p.tpc, p.ppc] {
-        gr.mmio(r, pack);
+    let files = gr.firmware.as_ref().map(|(_, files)| files);
+    match files {
+        Some(files) => gr.mmio(r, records(&files.context, 12)),
+        None => [p.hub, p.gpc_0, p.zcull, p.gpc_1, p.tpc, p.ppc].into_iter().for_each(|pack| gr.mmio(r, flat(pack))),
     }
     let mut good = gr.idle(r);
     let timeout = r.mask(0x40_4154, u32::MAX, 0);
@@ -217,14 +263,24 @@ fn first_state<R: Regs>(r: &R, gr: &Gr) -> bool {
     }
     floorsweep(r, gr);
     good &= gr.idle(r);
-    good &= gr.icmd(r, p.icmd);
+    good &= match files {
+        Some(files) => gr.icmd(r, records(&files.bundles, 8)),
+        None => gr.icmd(r, flat(p.icmd)),
+    };
     r.wr(0x40_4154, timeout);
-    gr.methods(r, p.mthd);
+    match files {
+        Some(files) => gr.methods(r, records(&files.methods, 8)),
+        None => gr.methods(r, flat_methods(p.mthd)),
+    }
     r.wr(0x260, 1);
     if m.big {
         r.mask(0x41_9eb0, 0x1000, 0x1000);
     }
-    if m.maxwell {
+    if m.signed() {
+        r.wr(0x41_8e94, 0xc423_0000);
+        r.wr(0x41_8e4c, 0x7000_0000);
+        r.mask(0x41_9a3c, 0x14, 0);
+    } else if m.maxwell {
         r.mask(0x41_9e00, 0x0080_8080, 0x0080_8080);
         for at in [0x41_9ccc, 0x41_9f80, 0x41_9f88] {
             r.mask(at, 0x8000_0000, 0x8000_0000);
@@ -257,18 +313,30 @@ pub fn golden<C: Card>(card: &C, pool: &mut Pool, gr: &Gr, space: &mut Space, in
     }
     context(card, inst, PRIVATE + BEFORE);
     good &= space.commit(card);
-    r.wr(0x40_9840, 0x8000_0000);
-    r.wr(0x40_9500, 0x8000_0000 | (inst >> 12) as u32);
-    r.wr(0x40_9504, 1);
-    if !r.wait(0x40_9800, 0x8000_0000, 0x8000_0000, 2000) {
-        return Err("the engine does not take the first context");
+    if gr.model.signed() {
+        for (i, v) in HEADER {
+            card.vwr(data + i, v);
+        }
+        command(r, inst, 3, 0x10, 0x20)?;
+    } else {
+        r.wr(0x40_9840, 0x8000_0000);
+        r.wr(0x40_9500, 0x8000_0000 | (inst >> 12) as u32);
+        r.wr(0x40_9504, 1);
+        if !r.wait(0x40_9800, 0x8000_0000, 0x8000_0000, 2000) {
+            return Err("the engine does not take the first context");
+        }
     }
     good &= first_state(card, gr);
-    // Switching to no channel saves the state.
-    r.mask(0x40_9b04, 0x8000_0000, 0);
-    r.wr(0x40_9000, 0x100);
-    if !r.wait(0x40_9b00, 0x8000_0000, 0, 2000) {
-        return Err("the engine does not save the first context");
+    if gr.model.signed() {
+        command(r, inst, 9, 1, 2)?;
+        r.mask(0x40_9b00, 0x8000_0000, 0);
+    } else {
+        // Switching to no channel saves the state.
+        r.mask(0x40_9b04, 0x8000_0000, 0);
+        r.wr(0x40_9000, 0x100);
+        if !r.wait(0x40_9b00, 0x8000_0000, 0, 2000) {
+            return Err("the engine does not save the first context");
+        }
     }
     if !good {
         return Err("the engine does not reach its first state");
@@ -280,6 +348,28 @@ pub fn golden<C: Card>(card: &C, pool: &mut Pool, gr: &Gr, space: &mut Space, in
     space.commit(card);
     pool.give(data, bytes);
     Ok(image)
+}
+
+/// What NVIDIA's programs read in the header of a context.
+const HEADER: [(u64, u32); 4] = [(0x1c, 1), (0x20, 0), (0x28, 0), (0x2c, 0)];
+
+/// Has NVIDIA's program switch to or save the context of `inst`; it answers
+/// with one of the bits.
+fn command<R: Regs>(r: &R, inst: u64, what: u32, good: u32, bad: u32) -> Result<(), &'static str> {
+    r.mask(0x40_9800, good | bad, 0);
+    r.wr(0x40_9500, 0x8000_0000 | (inst >> 12) as u32);
+    r.wr(0x40_9504, what);
+    let start = r.now_ms();
+    loop {
+        let answer = r.rd(0x40_9800);
+        if answer & good != 0 {
+            return Ok(());
+        }
+        if answer & bad != 0 || r.now_ms().saturating_sub(start) > 2000 {
+            return Err("NVIDIA's context program does not switch");
+        }
+        r.delay_us(1);
+    }
 }
 
 /// Points an instance block to its context.
@@ -298,6 +388,15 @@ pub fn fill<C: Card>(card: &C, gr: &Gr, image: &[u32], at: u64, list: u64, list_
         card.vwr(list + n * 8 + 4, value);
         n += 1;
     });
+    if gr.model.signed() {
+        (0..).step_by(4).zip(image).for_each(|(i, &word)| card.vwr(at + i, word));
+        for (i, v) in
+            [(0xf4, 0), (0xf8, 0), (0x10, n as u32), (0x14, list_va as u32), (0x18, (list_va >> 32) as u32)].into_iter().chain(HEADER)
+        {
+            card.vwr(at + i, v);
+        }
+        return;
+    }
     for (i, &word) in (0..).zip(image) {
         let word = match i {
             0 => n as u32,

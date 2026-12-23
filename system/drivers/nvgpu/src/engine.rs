@@ -20,6 +20,7 @@ use justdrv::{
     AmdgpuMap, Event, GpuDone, Mmio, Mutex, NouveauDesc, NouveauPush, Status, AMDGPU_MAP_NONE, AMDGPU_MAP_SPARSE, AMDGPU_MAP_SYSTEM,
     AMDGPU_MAP_VIDEO, E_INVAL, E_IO, E_NOMEM, OK,
 };
+use nv_gpu::acr::Files;
 use nv_gpu::bus::Gpios;
 use nv_gpu::mem::{self, Card, Pool, Ranges, PAGE};
 use nv_gpu::regs::{read_vbios, Regs, Vram};
@@ -496,7 +497,7 @@ pub fn start(gpu: &Gpu, memory: Memory) -> Result<(), String> {
             return Err(format!("the window shows other memory ({seen:#x})"));
         }
         let script = || {
-            let Some(at) = bios.engine_script().filter(|_| model.maxwell) else { return };
+            let Some(at) = bios.engine_script().filter(|_| model.maxwell && !model.signed()) else { return };
             let out = Output {
                 kind: OutKind::Tmds,
                 or: 1,
@@ -516,7 +517,12 @@ pub fn start(gpu: &Gpu, memory: Memory) -> Result<(), String> {
             bar.wr(0x61_9444, kept);
         };
         let voltage = if model.maxwell { bios.engine_voltage() } else { Vec::new() };
-        let (core, clear) = work::start(bar, gpu.chip, model, pool, vram, &voltage, script)?;
+        let files = if model.signed() {
+            Some(Files::new(gpu.chip, justdrv::firmware).ok_or("NVIDIA's microcode is not among the system's files")?)
+        } else {
+            None
+        };
+        let (core, clear) = work::start(bar, gpu.chip, model, pool, vram, files, &voltage, script)?;
         Ok((bar, core, clear, page))
     });
     // The card keeps the address from now on.

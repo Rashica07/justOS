@@ -2,8 +2,7 @@
 
 Driver per le schede video NVIDIA, da Kepler (GeForce GTX 600) a Blackwell
 (GeForce RTX 50). Accende i monitor fino ad Ampere (RTX 30) e, con Kepler e
-la prima Maxwell (GTX 600, GTX 700, GTX 750), avvia il motore grafico e lo
-offre a Mesa.
+Maxwell (da GTX 600 a GTX 900), avvia il motore grafico e lo offre a Mesa.
 
 **Mai provato su una scheda vera.** I test girano su una scheda simulata
 (`src/fake.rs`, `src/fake_gr.rs`), scritta anche lei dalle fonti di nouveau: se
@@ -33,7 +32,8 @@ scrivono `nvgpu display`.
 | Generazione | Schede | Monitor | Accelerazione |
 | --- | --- | --- | --- |
 | Kepler, prima Maxwell (GM107, GM108) | GTX 600, GTX 700, GTX 750 | motore EVO (`evo.rs`) | scritta |
-| seconda Maxwell, Pascal | GTX 900, GTX 10 | motore EVO | no |
+| seconda Maxwell (GM200, GM204, GM206) | GTX 900 | motore EVO | scritta, col microcodice firmato di NVIDIA (`acr.rs`) |
+| Pascal | GTX 10 | motore EVO | no |
 | Volta, Turing, Ampere | GTX 16, RTX 20, RTX 30 | motore NVDisplay (`nvd.rs`) | no |
 | Ada, Blackwell | RTX 40, RTX 50 | solo lo schermo del firmware | no |
 
@@ -54,6 +54,7 @@ hanno ancora un chip Fermi, che il driver non accelera.
 | `hub.rs` | più monitor su una presa DisplayPort |
 | `heads.rs` | il collegamento col kernel per i monitor |
 | `gr.rs`, `grctx.rs` | motore grafico e contesti |
+| `acr.rs` | microcodice firmato di NVIDIA: lo fa controllare e caricare |
 | `grtab.rs`, `ucode.rs` | tabelle di registri e microcodice, da nouveau (MIT) |
 | `mem.rs`, `vmm.rs` | memoria video e tabelle delle pagine |
 | `fifo.rs`, `work.rs` | canali, lavori dei programmi, mappe |
@@ -93,12 +94,20 @@ motore si ferma fino al riavvio e i lavori finiscono con un errore.
 La scheda resta ai clock dell'avvio, molto più bassi di quelli di gioco: anche
 quando funziona, va piano.
 
+Fino alla GTX 750 il microcodice è quello di nouveau (`ucode.rs`). Le GTX 900
+accettano solo quello firmato da NVIDIA, che sta in
+`sys:/system/firmware/nvidia/` (origine e licenza in `WHENCE` lì accanto). Il
+driver lo mette in memoria video e un altro programma firmato, sul processore
+per l'energia (PMU), lo controlla, chiude quella memoria e carica i due
+processori dei contesti. I test usano i file veri, ma la parte della scheda che
+controlla le firme è finta: che NVIDIA li accetti lo dice solo una scheda vera.
+
 ## Cosa manca
 
 - Più monitor su una presa con le schede Volta (Titan V): i registri non sono
   in nessuna fonte pubblica. L'hub lì vale come un monitor solo.
-- L'accelerazione dalla seconda Maxwell (GTX 900) in poi: fino a Volta vuole
-  i firmware firmati dei motori grafici, da Turing il firmware GSP di NVIDIA.
+- L'accelerazione da Pascal (GTX 10) in poi: fino a Volta vuole altri
+  firmware firmati, da Turing il firmware GSP di NVIDIA.
 - Con l'accelerazione: cambio dei clock, risparmio di energia, compressione
   della memoria, pagine grandi, memoria sparsa, video.
 - I monitor da Ada in poi, che passano dallo stesso firmware GSP.

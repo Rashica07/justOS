@@ -1,6 +1,7 @@
 //! The graphics engine at work: address spaces, channels and jobs. One
 //! thread owns a [`Core`]; [`Clear`] empties memory from any other.
 
+use crate::acr::{Acr, Files};
 use crate::fifo::{self, Event, Fifo, Ring, BLOCK_BYTES, CHANNELS, PATCH_AT};
 use crate::gr::{self, Gr, Model};
 use crate::grctx::{self, Shared, PRIVATE, PRIVATE_END};
@@ -161,6 +162,7 @@ pub fn start<'a, C: Card, D: Done>(
     model: &'static Model,
     mut pool: Pool,
     vram: u64,
+    files: Option<Files>,
     voltage: &[Vec<u32>],
     script: impl FnOnce(),
 ) -> Result<(Core<'a, C, D>, Clear), String> {
@@ -178,10 +180,13 @@ pub fn start<'a, C: Card, D: Done>(
     }
     gr::memory_side(card, model);
     let mut gr = Gr::new(card, &mut pool, model).ok_or("the engine's units do not answer")?;
+    if let Some(files) = files {
+        gr.firmware = Some((Acr::new(card, &mut pool, &files)?, files));
+    }
     gr.init(card, voltage, script)?;
     const FULL: &str = "no memory for the driver";
     let shared = Shared::new(card, &mut pool, &gr).ok_or(FULL)?;
-    let fifo = Fifo::new(card, &mut pool, runlist, model.maxwell, !model.first && !model.big).ok_or(FULL)?;
+    let fifo = Fifo::new(card, &mut pool, runlist, model).ok_or(FULL)?;
 
     // The driver's own channel sees all of video memory.
     let mut space = vmm::identity(card, &mut pool, vram).ok_or(FULL)?;

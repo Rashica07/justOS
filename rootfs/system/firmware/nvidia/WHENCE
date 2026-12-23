@@ -1,0 +1,12 @@
+Signed microcode for NVIDIA graphics cards, loaded by the nvgpu driver
+(system/drivers/nvgpu): GeForce GTX 900 (GM200, GM204, GM206). The graphics
+engine of these cards only runs programs that NVIDIA signed.
+
+From linux-firmware (https://gitlab.com/kernel-firmware/linux-firmware),
+directory nvidia/, unmodified. There many of these names are links between
+chips; here each file is present once and the driver knows the links
+(`directory` in src/acr.rs).
+
+Licence: LICENCE.nvidia. Redistributable, not open source: section 2.1.2
+allows distribution of the unmodified files for operating systems under an
+open source licence, together with a copy of the licence.

@@ -1,8 +1,10 @@
-//! The graphics engine of Kepler and the first Maxwell: its units, its
+//! The graphics engine of Kepler and Maxwell: its units, its
 //! setup and its context-switching processors, as nouveau starts them
-//! (`nvkm/engine/gr/gf100.c` and the files of each chip). These chips take
-//! nouveau's own microcode; the later ones need NVIDIA's signed one.
+//! (`nvkm/engine/gr/gf100.c` and the files of each chip). Up to the first
+//! Maxwell they take nouveau's own microcode; the second needs NVIDIA's
+//! signed one ([`crate::acr`]).
 
+use crate::acr::{records, Acr, Files};
 use crate::mem::{Card, Pool};
 use crate::regs::{Chip, Regs};
 use crate::{grtab, ucode};
@@ -13,7 +15,9 @@ use alloc::vec::Vec;
 /// What differs between the chips.
 pub struct Model {
     pub packs: &'static grtab::Packs,
-    ucode: &'static ucode::Ucode,
+    /// None when the processors only take NVIDIA's signed programs, which
+    /// come with their own tables in place of `packs`.
+    ucode: Option<&'static ucode::Ucode>,
     pub maxwell: bool,
     /// The first Kepler generation (GK104, GK106, GK107).
     pub first: bool,
@@ -44,7 +48,7 @@ const MAXWELL: Attrib = Attrib { beta_max: 0xff0, beta: 0xaa0, alpha_max: 0x1800
 
 static GK104: Model = Model {
     packs: &grtab::GK104,
-    ucode: &ucode::GK104,
+    ucode: Some(&ucode::GK104),
     maxwell: false,
     first: true,
     big: false,
@@ -57,7 +61,7 @@ static GK104: Model = Model {
 };
 static GK110: Model = Model {
     packs: &grtab::GK110,
-    ucode: &ucode::GK110,
+    ucode: Some(&ucode::GK110),
     first: false,
     big: true,
     ppcs: 2,
@@ -69,7 +73,7 @@ static GK110: Model = Model {
 static GK110B: Model = Model { packs: &grtab::GK110B, token_limit: 0x600, ..GK110 };
 static GK208: Model = Model {
     packs: &grtab::GK208,
-    ucode: &ucode::GK208,
+    ucode: Some(&ucode::GK208),
     big: false,
     ppcs: 1,
     fifo_depth: 0xc2,
@@ -79,7 +83,7 @@ static GK208: Model = Model {
 };
 static GM107: Model = Model {
     packs: &grtab::GM107,
-    ucode: &ucode::GM107,
+    ucode: Some(&ucode::GM107),
     maxwell: true,
     big: false,
     attrib: MAXWELL,
@@ -87,6 +91,22 @@ static GM107: Model = Model {
     classes: [0x902d, 0xa140, 0xb097, 0xb0c0, 0xb0b5],
     ..GK110
 };
+static GM200: Model = Model {
+    ucode: None,
+    attrib: Attrib { beta_max: 0x600, beta: 0x400, alpha_max: 0x1800, alpha: 0x1000 },
+    fifo_depth: 0x180,
+    token_limit: 0x780,
+    classes: [0x902d, 0xa140, 0xb197, 0xb1c0, 0xb0b5],
+    channel: 0xb06f,
+    ..GM107
+};
+
+impl Model {
+    /// Whether the processors only take NVIDIA's signed programs.
+    pub fn signed(&self) -> bool {
+        self.ucode.is_none()
+    }
+}
 
 /// The model of a chip this driver can accelerate.
 pub fn model(chip: Chip) -> Option<&'static Model> {
@@ -96,6 +116,7 @@ pub fn model(chip: Chip) -> Option<&'static Model> {
         0xf1 => &GK110B,
         0x106 | 0x108 => &GK208,
         0x117 | 0x118 => &GM107,
+        0x120 | 0x124 | 0x126 => &GM200,
         _ => return None,
     })
 }
@@ -193,6 +214,12 @@ fn fused<R: Regs>(r: &R) -> bool {
 /// firmware does not always set up (`privring/gk104.c`, `ltc/gk104.c` and
 /// `ltc/gm107.c`).
 pub fn memory_side<R: Regs>(r: &R, m: &Model) {
+    if m.signed() {
+        // Large pages of 128 KiB, and no memory for compression.
+        r.mask(0x10_0c80, 0x1801, 0);
+        r.wr(0x17_e278, 0);
+        return;
+    }
     for (at, value) in [
         (0x12_2318, 0x1000),
         (0x12_231c, 0x200),
@@ -236,6 +263,20 @@ pub struct Gr {
     pub spare: [u64; 2],
     /// Bytes of a context, known once the processors run.
     pub size: u32,
+    /// NVIDIA's signed programs and tables, for the models that need them.
+    pub firmware: Option<(Acr, Files)>,
+}
+
+/// The registers and values of a pack.
+pub fn flat(pack: grtab::Pack) -> impl Iterator<Item = (u32, u32)> {
+    pack.iter().flat_map(|p| p.0).flat_map(|&(at, count, step, value)| (0..count as u32).map(move |i| (at + i * step, value)))
+}
+
+/// The methods of a pack, as the engine takes them, and their values.
+pub fn flat_methods(pack: grtab::Pack) -> impl Iterator<Item = (u32, u32)> {
+    pack.iter().flat_map(|&(list, class)| {
+        list.iter().flat_map(move |&(at, count, step, value)| (0..count as u32).map(move |i| (class | (at + i * step) << 14, value)))
+    })
 }
 
 /// The order in which the tiles of the screen go around the clusters.
@@ -279,21 +320,27 @@ impl Gr {
     /// Reads which units the card has.
     pub fn new<C: Card>(card: &C, pool: &mut Pool, model: &'static Model) -> Option<Gr> {
         let v = card.rd(0x40_9604);
-        let (gpcs, rops) = ((v & 0x1f) as usize, v >> 16 & 0x1f);
+        let gpcs = (v & 0x1f) as usize;
+        let rops = if model.signed() { card.rd(0x12_006c) & 0x1f } else { v >> 16 & 0x1f };
         let tpcs: Vec<u32> = (0..gpcs).map(|i| card.rd(gpc(i, 0x2608)) & 0x1f).collect();
         let total = tpcs.iter().sum();
         // An engine without power answers with an error pattern.
-        if !(1..=8).contains(&gpcs) || rops == 0 || total == 0 || tpcs.iter().any(|&n| n > 8) {
+        if !(1..=8).contains(&gpcs) || rops == 0 || !(1..32).contains(&total) || tpcs.iter().any(|&n| n > 8) {
             return None;
         }
         let groups =
             (0..gpcs).map(|i| [0, 1].map(|j| if j < model.ppcs { card.rd(gpc(i, 0xc30 + j as u32 * 4)) as u8 } else { 0 })).collect();
-        let (tiles, row) = tiles(&tpcs, total);
+        let (tiles, row) = match (gpcs, total) {
+            (2, 8) if model.signed() => ([0, 1, 1, 0, 0, 1, 1, 0].to_vec(), 1),
+            (4, 16) if model.signed() => ([0, 1, 2, 3, 2, 3, 0, 1, 3, 0, 1, 2, 1, 2, 3, 0].to_vec(), 4),
+            (6, 24) if model.signed() => ([0, 1, 2, 3, 4, 5, 3, 4, 5, 0, 1, 2].repeat(2), 5),
+            _ => tiles(&tpcs, total),
+        };
         let most = tpcs.iter().copied().max().unwrap_or(0) as usize;
         let units = (0..most).flat_map(|t| (0..gpcs).map(move |g| (g, t))).filter(|&(g, t)| t < tpcs[g] as usize);
         let units = units.collect();
         let spare = [pool.take(card, 0x2_0000)?, pool.take(card, 0x2_0000)?];
-        Some(Gr { model, gpcs, tpcs, total, rops, groups, tiles, row, units, spare, size: 0 })
+        Some(Gr { model, gpcs, tpcs, total, rops, groups, tiles, row, units, spare, size: 0, firmware: None })
     }
 
     /// Whether the engine has nothing to do.
@@ -312,49 +359,38 @@ impl Gr {
         }
     }
 
-    pub fn mmio<R: Regs>(&self, r: &R, pack: grtab::Pack) {
-        for &(at, count, step, value) in pack.iter().flat_map(|p| p.0) {
-            for i in 0..count as u32 {
-                r.wr(at + i * step, value);
-            }
-        }
+    pub fn mmio<R: Regs>(&self, r: &R, list: impl Iterator<Item = (u32, u32)>) {
+        list.for_each(|(at, value)| r.wr(at, value));
     }
 
     /// The first state of the 3D pipeline, through the engine's own
     /// register for it.
-    pub fn icmd<R: Regs>(&self, r: &R, pack: grtab::Pack) -> bool {
+    pub fn icmd<R: Regs>(&self, r: &R, list: impl Iterator<Item = (u32, u32)>) -> bool {
         let mut good = true;
         let mut last = None;
         r.wr(0x40_0208, 0x8000_0000);
-        for &(at, count, step, value) in pack.iter().flat_map(|p| p.0) {
+        for (at, value) in list {
             if last.replace(value) != Some(value) {
                 r.wr(0x40_0204, value);
             }
-            for i in 0..count as u32 {
-                let at = at + i * step;
-                r.wr(0x40_0200, at);
-                if at & 0xffff == 0xe100 {
-                    good &= self.idle(r);
-                }
-                good &= r.wait(0x40_0700, 4, 0, 2000);
+            r.wr(0x40_0200, at);
+            if at & 0xffff == 0xe100 {
+                good &= self.idle(r);
             }
+            good &= r.wait(0x40_0700, 4, 0, 2000);
         }
         r.wr(0x40_0208, 0);
         good
     }
 
     /// The first state of each class.
-    pub fn methods<R: Regs>(&self, r: &R, pack: grtab::Pack) {
+    pub fn methods<R: Regs>(&self, r: &R, list: impl Iterator<Item = (u32, u32)>) {
         let mut last = None;
-        for (list, class) in pack {
-            for &(at, count, step, value) in *list {
-                if last.replace(value) != Some(value) {
-                    r.wr(0x40_448c, value);
-                }
-                for i in 0..count as u32 {
-                    r.wr(0x40_4488, 0x8000_0000 | class | (at + i * step) << 14);
-                }
+        for (method, value) in list {
+            if last.replace(value) != Some(value) {
+                r.wr(0x40_448c, value);
             }
+            r.wr(0x40_4488, 0x8000_0000 | method);
         }
     }
 
@@ -366,7 +402,10 @@ impl Gr {
         let m = self.model;
         r.mask(0x40_0500, 0x0001_0001, 0);
         self.mmu(r);
-        self.mmio(r, m.packs.mmio);
+        match &self.firmware {
+            Some((_, files)) => self.mmio(r, records(&files.mmio, 8)),
+            None => self.mmio(r, flat(m.packs.mmio)),
+        }
         if !self.idle(r) {
             return Err("the engine does not become idle");
         }
@@ -382,7 +421,10 @@ impl Gr {
         self.zcull(r);
         // As many second-level caches and pixel units as the card has.
         r.wr(0x41_88ac, r.rd(0x10_0800));
-        let fbps = r.rd(0x12_0074);
+        if m.signed() {
+            r.wr(0x41_833c, r.rd(0x10_0804));
+        }
+        let fbps = r.rd(if m.signed() { 0x12_006c } else { 0x12_0074 });
         r.mask(0x40_8850, 0xf, fbps);
         r.mask(0x40_8958, 0xf, fbps);
         script();
@@ -393,11 +435,26 @@ impl Gr {
         self.exceptions(r);
         r.wr(0x40_0054, if m.maxwell { 0x2c35_0f63 } else { 0x34ce_3464 });
         self.clear_values(r);
-        self.start(r)
+        self.start(r)?;
+        // The largest known is under 1 MiB.
+        if self.size == 0 || self.size > 0x40_0000 {
+            Err("a context of an impossible size")
+        } else {
+            Ok(())
+        }
     }
 
     fn mmu<R: Regs>(&self, r: &R) {
-        if self.model.maxwell {
+        if self.model.signed() {
+            // The clusters get what the memory unit has.
+            r.wr(0x10_0cc8, (self.spare[1] >> 8) as u32);
+            r.wr(0x10_0ccc, (self.spare[0] >> 8) as u32);
+            r.mask(0x10_0cc4, 0x6_0000, 2 << 17);
+            r.wr(0x41_8880, r.rd(0x10_0c80) & 0xf000_1fff);
+            r.wr(0x41_8890, 0);
+            r.wr(0x41_8894, 0);
+            r.wr(0x41_88b0, r.rd(0x10_0cc4));
+        } else if self.model.maxwell {
             for at in [0x41_8880, 0x41_8890, 0x41_8894] {
                 r.wr(at, 0);
             }
@@ -441,7 +498,11 @@ impl Gr {
             r.wr(0x40_9c14, 0x3e3e);
             r.wr(0x40_9c24, 0x000f_0001);
         } else {
-            r.wr(0x40_9c24, 0x000e_0001);
+            r.wr(0x40_9c24, if m.signed() { 0x000e_0000 } else { 0x000e_0001 });
+        }
+        if m.signed() {
+            r.wr(0x40_5848, ON);
+            r.mask(0x40_584c, 1, 1);
         }
         for at in [0x40_4000, 0x40_4600, 0x40_8030, 0x40_6018, 0x40_4490] {
             r.wr(at, ON);
@@ -530,8 +591,8 @@ impl Gr {
 
     /// Loads and starts the two context-switching processors and tells them
     /// which registers make a context.
-    fn start<R: Regs>(&mut self, r: &R) -> Result<(), &'static str> {
-        let u = self.model.ucode;
+    fn start<C: Card>(&mut self, r: &C) -> Result<(), &'static str> {
+        let Some(u) = self.model.ucode else { return self.start_signed(r) };
         r.wr(0x260, 0);
         load(r, HUB, u.hub_code, u.hub_data);
         load(r, CLUSTER, u.gpc_code, u.gpc_data);
@@ -548,12 +609,41 @@ impl Gr {
             return Err("the context processors do not start");
         }
         self.size = r.rd(0x40_9804);
-        // The largest known is under 1 MiB.
-        if self.size == 0 || self.size > 0x40_0000 {
-            Err("a context of an impossible size")
-        } else {
-            Ok(())
+        Ok(())
+    }
+
+    /// The same with NVIDIA's signed programs, which know the registers.
+    fn start_signed<C: Card>(&mut self, r: &C) -> Result<(), &'static str> {
+        let (acr, _) = self.firmware.as_mut().ok_or("NVIDIA's microcode is missing")?;
+        r.wr(0x260, 0);
+        acr.load(r)?;
+        r.wr(0x260, 1);
+        for at in [0x40_9800, CLUSTER + 0x10c, HUB + 0x10c] {
+            r.wr(at, 0);
         }
+        for at in [CLUSTER, HUB] {
+            // Another register starts a processor that a signed program closed.
+            r.wr(at + if r.rd(at + 0x100) & 0x40 != 0 { 0x130 } else { 0x100 }, 2);
+        }
+        if !r.wait(0x40_9800, 1, 1, 2000) {
+            return Err("the context processors do not start");
+        }
+        // The longest time for a switch.
+        r.wr(0x40_9800, 0);
+        r.wr(0x40_9500, 0x7fff_ffff);
+        r.wr(0x40_9504, 0x21);
+        r.wr(0x40_9800, 0);
+        r.wr(0x40_9500, 0);
+        r.wr(0x40_9504, 0x10);
+        let start = r.now_ms();
+        while self.size == 0 {
+            if r.now_ms().saturating_sub(start) > 2000 {
+                return Err("the context processors do not tell the size of a context");
+            }
+            self.size = r.rd(0x40_9800);
+            r.delay_us(1);
+        }
+        Ok(())
     }
 
     /// Reads and answers what the engine reports; gives lines for the log.

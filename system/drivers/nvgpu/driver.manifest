@@ -1,9 +1,9 @@
 # NVIDIA graphics, Kepler to Blackwell: it keeps the firmware's screen under
 # the card's real name, up to Ampere sets the monitors' modes, and with Kepler
-# and the first Maxwell offers the graphics engine to Mesa. NVIDIA has too many device ids to
+# and Maxwell offers the graphics engine to Mesa. NVIDIA has too many device ids to
 # list, so the rule takes every NVIDIA display device (not its HDMI audio).
 name        = nvgpu
-version     = 0.6.0
+version     = 0.7.0
 class       = display
 description = NVIDIA graphics
 author      = justOS

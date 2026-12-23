@@ -3,6 +3,7 @@
 //! `gm107.c`). All of them go on the graphics engine's runlist, which also
 //! holds a copy engine.
 
+use crate::gr::Model;
 use crate::mem::{Card, Pool, PAGE};
 use alloc::format;
 use alloc::string::String;
@@ -138,11 +139,16 @@ impl Ring {
 }
 
 impl Fifo {
-    pub fn new<C: Card>(card: &C, pool: &mut Pool, runlist: u32, maxwell: bool, timeout: bool) -> Option<Fifo> {
+    pub fn new<C: Card>(card: &C, pool: &mut Pool, runlist: u32, model: &Model) -> Option<Fifo> {
         let users = pool.take(card, CHANNELS as u64 * USER_BYTES)?;
         let lists = [pool.take(card, PAGE)?, pool.take(card, PAGE)?];
-        card.wr(0x204, u32::MAX);
-        let pbdmas = card.rd(0x204);
+        let pbdmas = if model.signed() {
+            1u32.checked_shl(card.rd(0x2004) & 0xff).map_or(u32::MAX, |v| v - 1)
+        } else {
+            card.wr(0x204, u32::MAX);
+            card.rd(0x204)
+        };
+        let (maxwell, timeout) = (model.maxwell, !model.first && !model.big);
         let fifo = Fifo { users, lists, current: 0, runlist, pbdmas, maxwell, timeout, channels: Vec::new() };
         fifo.init(card);
         Some(fifo)

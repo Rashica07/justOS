@@ -6,6 +6,7 @@
 
 extern crate alloc;
 
+pub mod acr;
 pub mod bus;
 pub mod card;
 pub mod dp;
