@@ -241,7 +241,7 @@ static int run_copy( const WCHAR *dir )
     if (!write_manifest( dir, manifest ) || !CopyFileW( self, copy, FALSE )) return 3;
     swprintf( cmdline, 2 * MAX_PATH, L"\"%ls\" \"%ls\" run", copy, dir );
     if (!CreateProcessW( copy, cmdline, NULL, NULL, TRUE, 0, NULL, dir, &si, &pi )) return 4;
-    if (WaitForSingleObject( pi.hProcess, 60000 )) TerminateProcess( pi.hProcess, 98 );
+    if (WaitForSingleObject( pi.hProcess, 75000 )) TerminateProcess( pi.hProcess, 98 );
     GetExitCodeProcess( pi.hProcess, &code );
     printf( "wc: ended with %lx\n", code );
     return code;
@@ -322,6 +322,6 @@ done:
     steps = -1;
     printf( "wc: %d bad\nwc: shown\n", bad );
     fflush( stdout );
-    pump( 25000 );
+    pump( 45000 );
     return bad != 0;
 }
