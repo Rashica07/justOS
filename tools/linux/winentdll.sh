@@ -64,6 +64,8 @@
 #    authentication, as the server's registration does, instead of failing
 #    with 1747: Microsoft 365's installer (OfficeClickToRun) talks so
 #    between its own processes;
+#  - failfast-says-why-zz-delayed.patch: which library or function a delayed
+#    import did not find (ntdll);
 #  - failfast-says-why.patch: a program that ends by RaiseFailFastException
 #    leaves in the log the code, its parameters and where it was called from;
 #  - riched20-readable-text.patch: a document's text colour that its
@@ -174,6 +176,8 @@
 #    IAgileObject (combase): .NET's WinRT asked for one without end;
 #  - winui3-windows-zz-coreui.patch: CoreUICreate, which WinUI opens a port for
 #    Visual Studio with (coremessaging), and user32's function 2582;
+#  - winui3-windows-zz-input-window.patch: user32's function 2582, for the
+#    window WinUI takes its input with;
 #  - winui3-windows-zz-ports.patch: the context sent with an ALPC request comes
 #    back with its reply; WINEDEBUG=+alpc shows the messages;
 #  - winui3-windows-waits.patch: a wait completion packet lets its object go
