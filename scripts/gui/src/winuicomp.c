@@ -8,6 +8,8 @@
  * them: the numbers are those of Microsoft.UI.winmd. */
 #define COBJMACROS
 #include <windows.h>
+#include <psapi.h>
+#include <tlhelp32.h>
 #include <shellapi.h>
 #include <roapi.h>
 #include <winstring.h>
@@ -29,12 +31,107 @@ static HMODULE modules[ARRAYSIZE(libraries)];
 static HRESULT (WINAPI *pRoInitialize)( RO_INIT_TYPE );
 static HRESULT (WINAPI *pWindowsCreateString)( const WCHAR *, UINT32, HSTRING * );
 static int bad;
+static volatile LONG steps;  /* what said() has said: the watcher looks whether it goes on */
 
 static void said( const char *what, HRESULT hr )
 {
     printf( "wc: %s %s %08lx\n", SUCCEEDED(hr) ? "ok" : "BAD", what, hr );
     fflush( stdout );
     if (FAILED(hr)) bad++;
+    InterlockedIncrement( &steps );
+}
+
+/* An address as module+offset, and the exported function before it. */
+static void print_address( DWORD64 addr )
+{
+    IMAGE_EXPORT_DIRECTORY *exports;
+    const IMAGE_NT_HEADERS *nt;
+    const char *best = NULL;
+    char name[MAX_PATH];
+    DWORD best_rva = 0, rva, i, *funcs, *names;
+    HMODULE module;
+    WORD *ordinals;
+
+    if (!GetModuleHandleExW( GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                             (const WCHAR *)addr, &module ))
+    {
+        printf( "wc:   %llx\n", addr );
+        return;
+    }
+    GetModuleBaseNameA( GetCurrentProcess(), module, name, MAX_PATH );
+    nt = (const IMAGE_NT_HEADERS *)((char *)module + ((IMAGE_DOS_HEADER *)module)->e_lfanew);
+    rva = addr - (DWORD64)module;
+    if (nt->OptionalHeader.DataDirectory[0].VirtualAddress)
+    {
+        exports = (void *)((char *)module + nt->OptionalHeader.DataDirectory[0].VirtualAddress);
+        funcs = (void *)((char *)module + exports->AddressOfFunctions);
+        names = (void *)((char *)module + exports->AddressOfNames);
+        ordinals = (void *)((char *)module + exports->AddressOfNameOrdinals);
+        for (i = 0; i < exports->NumberOfNames; i++)
+        {
+            DWORD at = funcs[ordinals[i]];
+            if (at > rva || at < best_rva) continue;
+            best_rva = at;
+            best = (char *)module + names[i];
+        }
+    }
+    printf( "wc:   %s+%lx", name, rva );
+    if (best && rva - best_rva < 0x1000) printf( " %s+%lx", best, rva - best_rva );
+    printf( "\n" );
+}
+
+/* Where every thread waits, if nothing has gone on for a while. */
+static DWORD WINAPI watcher( void *arg )
+{
+    THREADENTRY32 entry = { sizeof(entry) };
+    HANDLE snapshot, thread;
+    LONG before;
+
+    do
+    {
+        before = steps;
+        Sleep( 12000 );
+        if (steps == -1) return 0;
+    } while (steps != before);
+
+    snapshot = CreateToolhelp32Snapshot( TH32CS_SNAPTHREAD, 0 );
+    if (!Thread32First( snapshot, &entry )) return 0;
+    do
+    {
+        static CONTEXT context;
+        DWORD64 args[4];
+        int depth;
+
+        if (entry.th32OwnerProcessID != GetCurrentProcessId() || entry.th32ThreadID == GetCurrentThreadId()) continue;
+        if (!(thread = OpenThread( THREAD_ALL_ACCESS, FALSE, entry.th32ThreadID ))) continue;
+        SuspendThread( thread );
+        context.ContextFlags = CONTEXT_FULL;
+        GetThreadContext( thread, &context );
+        ResumeThread( thread );
+        args[0] = context.R10; args[1] = context.Rdx; args[2] = context.R8; args[3] = context.R9;
+        printf( "wc: thread %04lx (%llx %llx %llx %llx)\n", entry.th32ThreadID, args[0], args[1], args[2], args[3] );
+        for (depth = 0; depth < 26 && context.Rip; depth++)
+        {
+            DWORD64 base, frame;
+            RUNTIME_FUNCTION *func;
+            void *data;
+
+            print_address( context.Rip );
+            if ((func = RtlLookupFunctionEntry( context.Rip, &base, NULL )))
+                RtlVirtualUnwind( UNW_FLAG_NHANDLER, base, context.Rip, func, &context, &data, &frame, NULL );
+            else
+            {
+                if (IsBadReadPtr( (void *)context.Rsp, 8 )) break;
+                context.Rip = *(DWORD64 *)context.Rsp;
+                context.Rsp += 8;
+            }
+        }
+        fflush( stdout );
+        CloseHandle( thread );
+    } while (Thread32Next( snapshot, &entry ));
+    printf( "wc: watched\n" );
+    fflush( stdout );
+    return 0;
 }
 
 static IUnknown *factory( const WCHAR *name )
@@ -144,7 +241,7 @@ static int run_copy( const WCHAR *dir )
     if (!write_manifest( dir, manifest ) || !CopyFileW( self, copy, FALSE )) return 3;
     swprintf( cmdline, 2 * MAX_PATH, L"\"%ls\" \"%ls\" run", copy, dir );
     if (!CreateProcessW( copy, cmdline, NULL, NULL, TRUE, 0, NULL, dir, &si, &pi )) return 4;
-    WaitForSingleObject( pi.hProcess, 90000 );
+    if (WaitForSingleObject( pi.hProcess, 60000 )) TerminateProcess( pi.hProcess, 98 );
     GetExitCodeProcess( pi.hProcess, &code );
     printf( "wc: ended with %lx\n", code );
     return code;
@@ -168,6 +265,7 @@ int main(void)
     if (argc < 3) return run_copy( argv[1] );
     pRoInitialize = (void *)GetProcAddress( LoadLibraryW( L"combase.dll" ), "RoInitialize" );
     pWindowsCreateString = (void *)GetProcAddress( GetModuleHandleW( L"combase.dll" ), "WindowsCreateString" );
+    CreateThread( NULL, 0, watcher, NULL, 0, NULL );
     said( "RoInitialize", pRoInitialize( RO_INIT_SINGLETHREADED ) );
     SetProcessDPIAware();
     SetDllDirectoryW( argv[1] );
@@ -221,6 +319,7 @@ int main(void)
         said( "Show", CALL( site, 17 ) );
     }
 done:
+    steps = -1;
     printf( "wc: %d bad\nwc: shown\n", bad );
     fflush( stdout );
     pump( 25000 );
