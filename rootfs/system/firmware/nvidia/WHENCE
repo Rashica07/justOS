@@ -1,6 +1,7 @@
 Signed microcode for NVIDIA graphics cards, loaded by the nvgpu driver
-(system/drivers/nvgpu): GeForce GTX 900 (GM200, GM204, GM206). The graphics
-engine of these cards only runs programs that NVIDIA signed.
+(system/drivers/nvgpu): GeForce GTX 900 (GM200, GM204, GM206) and
+GTX 10 (GP100, GP102, GP104, GP106, GP107, GP108). The
+graphics engine of these cards only runs programs that NVIDIA signed.
 
 From linux-firmware (https://gitlab.com/kernel-firmware/linux-firmware),
 directory nvidia/, unmodified. There many of these names are links between

@@ -1,10 +1,10 @@
 //! The first context of the graphics engine: the state every program starts
 //! from, which the engine is driven to once and then saved (nouveau's
 //! `gf100_grctx_generate` and the files `ctxgk104.c`, `ctxgk110.c`,
-//! `ctxgk208.c`, `ctxgm107.c` and `ctxgm200.c`).
+//! `ctxgk208.c`, `ctxgm107.c`, `ctxgm200.c`, `ctxgp100.c` and `ctxgp102.c`).
 
 use crate::acr::records;
-use crate::gr::{flat, flat_methods, gpc, ppc, tpc, Gr, Model};
+use crate::gr::{flat, flat_methods, gpc, ppc, tpc, Gr, Model, Pascal};
 use crate::mem::{Card, Pool, PAGE};
 use crate::regs::Regs;
 use crate::vmm::Space;
@@ -29,6 +29,22 @@ fn pagepool_bytes(m: &Model) -> u64 {
     }
 }
 
+/// Bytes of the buffer for what the shaders of a shape hand to the next.
+fn attrib_bytes(gr: &Gr) -> u64 {
+    let a = &gr.model.attrib;
+    let Some(p) = gr.model.pascal else { return 0x20 * (a.beta_max + a.alpha_max) as u64 * gr.total as u64 };
+    // Room for every group of the design, present or not.
+    let each = if p.first() { a.beta_max } else { p.stopped };
+    let units = a.alpha_max * gr.total + gr.gpcs as u32 * each * gr.model.ppcs as u32 * largest_group(gr);
+    let bytes = units as u64 * 0x20;
+    (bytes + if p.first() { 128 } else { 127 }) & !127
+}
+
+/// The most TPCs that a group of the card has.
+fn largest_group(gr: &Gr) -> u32 {
+    gr.groups.iter().flatten().map(|mask| mask.count_ones()).max().unwrap_or(0)
+}
+
 /// The buffers that all contexts share, at the same addresses in each
 /// address space.
 pub struct Shared {
@@ -37,12 +53,13 @@ pub struct Shared {
     bundle: u64,
     attrib: u64,
     attrib_bytes: u64,
+    /// Whether programs may not touch the last one, as nouveau has it.
+    closed: bool,
 }
 
 impl Shared {
     pub fn new<C: Card>(card: &C, pool: &mut Pool, gr: &Gr) -> Option<Shared> {
-        let a = &gr.model.attrib;
-        let attrib_bytes = 0x20 * (a.beta_max + a.alpha_max) as u64 * gr.total as u64;
+        let attrib_bytes = attrib_bytes(gr);
         let pagepool_bytes = pagepool_bytes(gr.model);
         Some(Shared {
             pagepool: pool.take(card, pagepool_bytes)?,
@@ -50,6 +67,7 @@ impl Shared {
             bundle: pool.take(card, BUNDLE_BYTES)?,
             attrib: pool.take(card, attrib_bytes)?,
             attrib_bytes,
+            closed: gr.model.pascal.is_some(),
         })
     }
 
@@ -58,7 +76,7 @@ impl Shared {
         [
             (PAGEPOOL, self.pagepool, self.pagepool_bytes, true),
             (BUNDLE, self.bundle, BUNDLE_BYTES, true),
-            (ATTRIB, self.attrib, self.attrib_bytes, false),
+            (ATTRIB, self.attrib, self.attrib_bytes, self.closed),
         ]
         .into_iter()
         .all(|(va, at, bytes, private)| space.map(card, pool, va, at, bytes, private))
@@ -71,12 +89,14 @@ pub fn patches<R: Regs>(r: &R, gr: &Gr, mut put: impl FnMut(u32, u32)) {
     let m = gr.model;
     let a = &m.attrib;
     put(0x40_800c, (PAGEPOOL >> 8) as u32);
-    put(0x40_8010, 0x8000_0000);
+    put(0x40_8010, if m.pascal.is_some() { 0x8007_d800 } else { 0x8000_0000 });
     put(0x41_9004, (PAGEPOOL >> 8) as u32);
     put(0x41_9008, 0);
-    put(0x40_64cc, 0x8000_0000);
-    if m.maxwell {
-        put(0x41_8e30, 0x8000_0000);
+    if m.pascal.is_none() {
+        put(0x40_64cc, 0x8000_0000);
+        if m.maxwell {
+            put(0x41_8e30, 0x8000_0000);
+        }
     }
 
     let size = 0x8000_0000 | (BUNDLE_BYTES >> 8) as u32;
@@ -93,6 +113,11 @@ pub fn patches<R: Regs>(r: &R, gr: &Gr, mut put: impl FnMut(u32, u32)) {
         put(0x41_9c2c, 0x1000_0000 | (ATTRIB >> 12) as u32);
     }
 
+    if let Some(p) = m.pascal {
+        put(0x41_9b00, (ATTRIB >> 12) as u32);
+        put(0x41_9b04, 0x8000_0000 | (attrib_bytes(gr) >> 7) as u32);
+        return pascal_shares(gr, p, put);
+    }
     put(0x40_5830, a.beta << 16 | a.alpha);
     put(0x40_64c4, (a.alpha / 4) << 16 | 0xffff);
     let (mut beta_at, mut alpha_at) = (0, a.beta_max * gr.total);
@@ -120,6 +145,39 @@ pub fn patches<R: Regs>(r: &R, gr: &Gr, mut put: impl FnMut(u32, u32)) {
             put(at, r.rd(at));
         }
     }
+}
+
+/// The share of every group of Pascal in the attribute buffer.
+fn pascal_shares(gr: &Gr, p: &Pascal, mut put: impl FnMut(u32, u32)) {
+    let a = &gr.model.attrib;
+    put(0x40_5830, a.beta);
+    put(0x40_585c, a.alpha);
+    put(0x40_64c4, (a.alpha / 4) << 16 | 0xffff);
+    let most = largest_group(gr);
+    let beta = a.beta * most;
+    let kept = most * if p.first() { a.beta_max } else { p.stopped };
+    let (mut alpha_at, mut beta_at) = (0, a.alpha_max * gr.total);
+    for (g, groups) in gr.groups.iter().enumerate() {
+        for (j, mask) in groups.iter().enumerate().filter(|(_, mask)| **mask != 0) {
+            let count = mask.count_ones();
+            if p.first() {
+                put(ppc(g, j, 0xc0), beta);
+            } else {
+                put(ppc(g, j, 0xc0), kept);
+                put(gpc(g, 0xc44 + j as u32 * 4), beta);
+            }
+            put(ppc(g, j, 0xf4), beta_at);
+            put(ppc(g, j, 0xf0), beta);
+            beta_at += kept;
+            put(ppc(g, j, 0xe4), a.alpha * count);
+            put(ppc(g, j, 0xf8), alpha_at);
+            alpha_at += a.alpha_max * count;
+            put(0x41_8ea0 + (g * gr.model.ppcs + j) as u32 * 4, beta);
+        }
+    }
+    let (at, value) = if p.first() { (0x41_8eec, 0) } else { (0x41_81e4, 0x100) };
+    put(at, value);
+    put(0x41_befc, value);
 }
 
 /// Tells every unit which shader units, tiles and pixel units there are.
@@ -171,16 +229,19 @@ fn floorsweep<R: Regs>(r: &R, gr: &Gr) {
         (0..).zip(skipped(gr)).for_each(|(i, v)| r.wr(0x40_64d0 + i * 4, v));
         r.wr(0x40_6500, 0);
         r.wr(0x40_5b00, total << 8 | gr.gpcs as u32);
-        let mask = (0..).zip(&gr.tpcs).fold(0, |v, (g, &n)| v | ((1 << n) - 1) << (g * 4));
+        // Tables of Pascal have a row of the design's clusters per four units.
+        let (clusters, each) = gr.model.pascal.map_or((gr.gpcs, 4), |p| p.limits);
+        let mask = (0..).zip(&gr.tpcs).fold(0, |v, (g, &n)| v | ((1 << n) - 1) << (g * each));
         r.wr(0x40_41c4, mask);
         // Which unit is which, both ways.
         let (mut dist, mut gpcs) = ([0u32; 16], [0u32; 16]);
         for (i, &(g, t)) in gr.units.iter().enumerate() {
             dist[i / 4] |= ((g << 4 | t) as u32) << (i % 4 * 8);
-            gpcs[g] |= (i as u32) << (t * 8);
+            gpcs[g + clusters * (t / 4)] |= (i as u32) << (t % 4 * 8);
         }
         (0..).zip(&dist[..total.div_ceil(4) as usize]).for_each(|(i, &v)| r.wr(0x40_5b60 + i * 4, v));
-        (0..).zip(&gpcs[..gr.gpcs]).for_each(|(i, &v)| r.wr(0x40_5ba0 + i * 4, v));
+        let used = if gr.model.pascal.is_some() { gpcs.len() } else { gr.gpcs };
+        (0..).zip(&gpcs[..used]).for_each(|(i, &v)| r.wr(0x40_5ba0 + i * 4, v));
         return;
     }
     shares(r, gr);
@@ -276,7 +337,12 @@ fn first_state<R: Regs>(r: &R, gr: &Gr) -> bool {
     if m.big {
         r.mask(0x41_9eb0, 0x1000, 0x1000);
     }
-    if m.signed() {
+    if let Some(p) = m.pascal {
+        r.mask(0x41_9a3c, 0x14, 0);
+        if p.largest {
+            r.mask(0x40_8840, 3, 0);
+        }
+    } else if m.signed() {
         r.wr(0x41_8e94, 0xc423_0000);
         r.wr(0x41_8e4c, 0x7000_0000);
         r.mask(0x41_9a3c, 0x14, 0);

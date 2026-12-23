@@ -274,13 +274,15 @@ sua interruzione: segnala ritardi e consumo di batteria.
          sull'hub del punto 4, anche col suono e con un monitor HDMI acceso
          insieme; su una Titan V l'hub vale come un monitor solo
    - [ ] RTX 40 e 50: resta lo schermo del firmware, senza errori
-   - [ ] da GTX 600 a GTX 900 (Kepler e Maxwell), accelerazione: il
+   - [ ] da GTX 600 a GTX 10 (Kepler, Maxwell e Pascal), accelerazione: il
          registro arriva a `nvgpu stage 7` e il numero di MiB è giusto; se si
          ferma a 5 o 6, i monitor restano accesi e serve quella riga
-   - [ ] GTX 900: nessuna riga `signed program fails`, `is not protected` o
+   - [ ] GTX 900 e 10: nessuna riga `signed program fails`, `is not protected` o
          `context processors do not start` (il microcodice firmato di NVIDIA)
+   - [ ] GTX 10: nessuna riga `films stays closed` o `refuses` (il processore
+         SEC2); servono sia una GTX 1060–1080 sia una GTX 1050 o GT 1030
    - [ ] lì, nel Terminale: `ls /dev/dri` mostra `renderD131`, e
-         `glxinfo -B` nomina la scheda (NVE4, NVF0, NV106, NV117, NV124…) e non
+         `glxinfo -B` nomina la scheda (NVE4, NVF0, NV106, NV117, NV124, NV134…) e non
          llvmpipe; `glxgears` disegna gli ingranaggi giusti, anche
          ridimensionando la finestra
    - [ ] lì, Vulkan: `NVK_I_WANT_A_BROKEN_VULKAN_DRIVER=1 vkcube` disegna il cubo

@@ -9,7 +9,7 @@
 //!   running);
 //! * from Kepler to Ampere drives the display engine: finds the monitors and
 //!   sets their modes (`heads.rs`);
-//! * on Kepler and Maxwell starts the graphics engine and offers it
+//! * on Kepler, Maxwell and Pascal starts the graphics engine and offers it
 //!   to programs (`engine.rs`).
 //!
 //! Running commands on the GPU needs NVIDIA's GSP firmware on Turing and
@@ -32,7 +32,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Stat
 
 justdrv::driver! {
     name: "nvgpu",
-    version: "0.7.0",
+    version: "0.8.0",
     probe: probe,
 }
 

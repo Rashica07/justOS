@@ -1,6 +1,8 @@
 //! Address spaces of the graphics engine (Fermi to Maxwell, nouveau's
 //! `nvkm/subdev/mmu/vmmgf100.c` and `vmmgk104.c`): a directory of 8192
 //! entries, 128 MiB each, that point to tables of 4 KiB or 128 KiB pages.
+//! Pascal has a format of its own but still takes this one, which nouveau
+//! used for it at first and still does when asked (`GP100MmuLayout`).
 
 use crate::mem::{Card, Pool, PAGE};
 use alloc::collections::BTreeMap;
@@ -38,8 +40,12 @@ const KINDS: [u8; 256] = [
     0xfe, 0xfe, 0xfe, 0xfe, 0xfe, 0xfe, 0xfe, 0xfe, 0xfe, 0xfe, 0xfe, 0xfe, 0xff, 0xfd, 0xfe, 0xff,
 ];
 
-/// The kind to map for the one asked for.
-pub fn kind(asked: u32) -> Option<u8> {
+/// The kind to map for the one asked for. The second Maxwell and Pascal
+/// have two more (`gm200_mmu_kind`).
+pub fn kind(asked: u32, signed: bool) -> Option<u8> {
+    if signed && matches!(asked, 0x2a | 0x2b) {
+        return Some(asked as u8);
+    }
     KINDS.get(asked as usize).copied().filter(|&k| k != 0xff)
 }
 

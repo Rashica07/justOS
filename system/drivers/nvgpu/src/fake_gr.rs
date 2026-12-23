@@ -37,7 +37,28 @@ pub struct Fake {
     pub astray: Cell<bool>,
     /// Signed programs that ran.
     pub checks: Cell<u32>,
+    /// A processor of its own loads the others.
+    pub split: Cell<bool>,
+    /// The video BIOS closed memory for protected films.
+    pub films: Cell<bool>,
+    /// Memories of the processors for signed programs, by port.
+    pub small: RefCell<BTreeMap<(u32, u32), u32>>,
+    /// Where the loading processor has its queues.
+    pub queues: Cell<u32>,
+    /// What the loading processor holds: nothing, its program, or the
+    /// program running.
+    pub second: Cell<u32>,
+    /// Commands it took, and the result it gives.
+    pub orders: RefCell<Vec<(u8, u32)>>,
+    pub refuse: Cell<u32>,
 }
+
+const SEC2: u32 = 0x8_7000;
+const VIDEO: u32 = 0x8_4000;
+const POWER: u32 = 0x10_a000;
+/// Sizes of its queues: three commands and an answer fit.
+const ORDERS: u32 = 64;
+const ANSWERS: u32 = 72;
 
 /// Where the engine reads the size of a context from.
 const SIZE: u32 = 0x3_1234;
@@ -61,6 +82,13 @@ impl Fake {
             given: Default::default(),
             astray: Cell::new(false),
             checks: Cell::new(0),
+            split: Cell::new(false),
+            films: Cell::new(false),
+            small: Default::default(),
+            queues: Cell::new(0x100_0000),
+            second: Cell::new(0),
+            orders: Default::default(),
+            refuse: Cell::new(0),
         };
         let set = |at, v| {
             fake.regs.borrow_mut().insert(at, v);
@@ -145,14 +173,197 @@ impl Fake {
         fake
     }
 
-    /// What the power management processor's loader and the signed program
-    /// after it do.
-    fn check(&self) {
+    /// A Pascal with the same units; from GP102 a second processor loads
+    /// the programs.
+    pub fn pascal(chip: u16) -> Fake {
+        let fake = Fake::signed();
+        if chip >= 0x137 {
+            // The small ones have two clusters at most.
+            fake.set(0x40_9604, 0x0004_0002);
+        }
+        if chip > 0x130 {
+            fake.split.set(true);
+            fake.films.set(true);
+            for base in [SEC2, POWER] {
+                fake.set(base + 0x108, 0xc0);
+            }
+            let table = [
+                0x8000_0000 | 7 << 9 | 0x34 | 2,
+                0x26 << 3 | 1,
+                0x8000_0000 | 0xd << 2 | 3,
+                0x8000_0000 | 14 << 9 | 4 | 2,
+                SEC2 | 1,
+                0x8000_0000 | 0x10 << 2 | 3,
+                0x8000_0000 | 15 << 9 | 4 | 2,
+                VIDEO | 1,
+            ];
+            for (i, v) in table.into_iter().enumerate() {
+                fake.set(0x2_271c + i as u32 * 4, v);
+            }
+        }
+        fake
+    }
+
+    /// Loads the context-switching processor `i` from the headers at `start`.
+    fn context(&self, start: u64, i: usize) {
+        let (header, signature) = if self.split.get() { (24, 192) } else { (20, 76) };
+        let info = start + self.vrd(start + i as u64 * header + 4) as u64;
+        let l = |j: u64| self.vrd(info + signature + j * 4);
+        let image = start + l(0) as u64;
+        let words = |at: u64, n: u32| (at..at + n as u64).step_by(4).map(|at| self.vrd(at)).collect::<Vec<_>>();
+        // The loader and what it is told to load.
+        assert_eq!(l(3), l(7));
+        assert_eq!(l(4) & 0xff, 0);
+        let list = words(start + l(5) as u64, 256);
+        let at = list[9] as u64 | (list[10] as u64) << 32;
+        assert_eq!((at, list[12]), (image + l(3) as u64, l(8)));
+        assert_eq!((list[16] as u64, list[18]), (image + l(9) as u64, l(10)));
+        assert_eq!(l(1), l(3) + l(8));
+        assert_eq!(l(9), l(1));
+        // The clusters' one is loaded with the driver's rights.
+        assert_eq!((l(6), l(11)), (256, i as u32 * 8));
+        self.code.borrow_mut()[i] = words(at, list[12]);
+        let words = words(list[16] as u64, list[18]);
+        self.falcon.borrow_mut()[i] = (0..).step_by(4).zip(words).collect();
+        self.set([0x40_9100, 0x41_a100][i], 0x40);
+    }
+
+    /// What the program on the second processor is and how it is loaded.
+    fn own(&self, start: u64) {
+        let info = start + self.vrd(start + 2 * 24 + 4) as u64;
+        let l = |j: u64| self.vrd(info + 192 + j * 4);
+        let desc = std::fs::read(format!(
+            "{}/../../../rootfs/system/firmware/nvidia/gp102/sec2/desc-1.bin",
+            env!("CARGO_MANIFEST_DIR")
+        ))
+        .unwrap();
+        let d = |i: usize| u32::from_le_bytes(desc[i * 4..i * 4 + 4].try_into().unwrap());
+        let image = start + l(0) as u64;
+        assert_eq!((l(4), l(6), l(11)), (d(22), 256, 0));
+        let list: Vec<u32> = (0..21).map(|i| self.vrd(start + l(5) as u64 + i * 4)).collect();
+        let app = image + d(24) as u64;
+        assert_eq!([8, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20].map(|i| list[i]), [6, 0, d(29), d(30), 0, 0, d(27), 0, d(32), 1, 0x100_0000]);
+        assert_eq!((list[9] as u64, list[16] as u64), (app, app + d(31) as u64));
+        assert_eq!((l(7), l(8), l(9), l(10)), (d(24) + d(29), d(30), d(24) + d(31), d(32)));
+        // Loader and code, then the data up to the end, in whole pages.
+        assert_eq!((l(1) % 256, l(2) % 256), (0, 0));
+        assert!(l(1) <= l(9) && l(1) + l(2) == 0x200 + d(25));
+    }
+
+    /// The word at `at` of the second processor's memory, as it sees it.
+    fn small(&self, at: u32) -> (u32, u32) {
+        if at >= 0x100_0000 { (SEC2 + 0xac0, at - 0x100_0000) } else { (SEC2 + 0x1c0, at) }
+    }
+    fn small_rd(&self, at: u32) -> u32 {
+        self.small.borrow().get(&self.small(at)).copied().unwrap_or(0xdead_dead)
+    }
+    fn small_wr(&self, at: u32, words: &[u32]) {
+        for (i, v) in words.iter().enumerate() {
+            self.small.borrow_mut().insert(self.small(at + i as u32 * 4), *v);
+        }
+    }
+
+    /// The loading program starts and tells of its queues.
+    fn greet(&self) {
+        let orders = self.queues.get();
+        let answers = orders + ORDERS;
+        self.second.set(2);
+        self.small_wr(answers, &[1 | 24 << 8, 2 << 8, orders, ORDERS | 2 << 16, answers, ANSWERS | 1 << 24]);
+        for (at, v) in [(0xa10, orders), (0xa14, orders), (0xa30, answers + 24), (0xa34, answers), (8, 0x40)] {
+            self.set(SEC2 + at, v);
+        }
+    }
+
+    /// The loading program works on what is in its queue.
+    fn obey(&self) {
+        if self.deaf.get() {
+            return;
+        }
+        let start = self.queues.get();
+        let (put, mut get) = (self.reg(SEC2 + 0xa10), self.reg(SEC2 + 0xa14));
+        assert!((start..start + ORDERS).contains(&put) && put % 4 == 0);
+        while get != put {
+            let first = self.small_rd(get).to_le_bytes();
+            if first[0] == 0 {
+                assert_eq!(first, [0, 4, 0, 0]);
+                get = start;
+                continue;
+            }
+            let id = if first[1] == 16 { self.small_rd(get + 12) } else { 0 };
+            get += first[1].next_multiple_of(4) as u32;
+            assert!(get <= start + ORDERS);
+            self.orders.borrow_mut().push((first[0], id));
+            match first[0] {
+                6 => {
+                    self.second.set(0);
+                    self.set(SEC2 + 0x100, 0x10);
+                }
+                8 => {
+                    assert_eq!((first[1], first[2]), (16, 3));
+                    let (closed, _) = self.closed.get().unwrap();
+                    self.context(closed, id as usize - 2);
+                    let answers = start + ORDERS;
+                    let mut at = self.reg(SEC2 + 0xa30);
+                    // Messages of another unit and to another command come
+                    // before the answer.
+                    for (unit, number, result) in [(5, first[3], 9), (8, first[3] ^ 1, 9), (8, first[3], self.refuse.get())] {
+                        if at + 16 > answers + ANSWERS {
+                            at = answers;
+                        }
+                        self.small_wr(at, &[unit | 16 << 8 | (number as u32) << 24, 0, result, id]);
+                        at += 16;
+                    }
+                    self.set(SEC2 + 0xa30, at);
+                }
+                _ => panic!("unknown command {first:x?}"),
+            }
+        }
+        self.set(SEC2 + 0xa14, get);
+    }
+
+    /// Runs what was loaded on one of Pascal's processors.
+    fn run(&self, base: u32) {
+        self.set(base + 0x40, 0);
+        match base {
+            VIDEO => {
+                let file = std::fs::read(format!(
+                    "{}/../../../rootfs/system/firmware/nvidia/gp102/nvdec/scrubber.bin",
+                    env!("CARGO_MANIFEST_DIR")
+                ))
+                .unwrap();
+                let w = |at: usize| u32::from_le_bytes(file[at..at + 4].try_into().unwrap());
+                let data: Vec<u32> = (0..64).map(|i| w(w(16) as usize + 0xc00 + i * 4)).collect();
+                // The signature is put in at the start of the data.
+                let given = self.given.borrow();
+                assert!(data[..4] == [0; 4] && given[..4].iter().all(|&v| v != 0));
+                assert_eq!(given[4..], data[4..]);
+                assert_eq!(self.reg(base + 0x624) & 0x80, 0x80);
+                assert!(self.reg(0x200) & 1 << 15 != 0);
+                self.films.set(self.astray.get());
+            }
+            SEC2 if self.second.get() == 1 => self.greet(),
+            SEC2 => {
+                assert!(self.reg(0x200) & 1 << 14 != 0);
+                self.check(base);
+                self.second.set(1);
+                self.set(base + 0x100, 0x50);
+            }
+            _ => {
+                assert!(self.closed.get().is_some() && self.second.get() == 0);
+                self.check(base);
+            }
+        }
+    }
+
+    /// What the loader on a processor for signed programs and the signed
+    /// program after it do.
+    fn check(&self, base: u32) {
+        let split = self.split.get();
         let given = self.given.borrow();
-        assert_eq!(given.len(), 19);
-        assert_eq!(self.reg(0x10_a20c) >> 12 & 7, 0);
-        assert_eq!(self.reg(0x10_ae10), 6);
-        let inst = ((self.reg(0x10_a480) & 0x0fff_ffff) as u64) << 12;
+        assert_eq!(given.len(), if split { 21 } else { 19 });
+        assert_eq!(self.reg(base + if split { 0xdc } else { 0x20c }) >> 12 & 7, 0);
+        assert_eq!(self.reg(base + 0xe10), if base == POWER { 6 } else { 0 });
+        let inst = ((self.reg(base + if base == POWER { 0x480 } else { 0x54 }) & 0x0fff_ffff) as u64) << 12;
         let wide = |i: usize| given[i] as u64 | (given[i + 1] as u64) << 32;
         let (code, data) = (wide(9), wide(16));
         assert_eq!((given[8], given[11], given[15]), (1, 0, 0));
@@ -161,41 +372,40 @@ impl Fake {
             self.walk(inst, at).expect("signed program not mapped");
         }
         let word = |at: u64| self.vrd(self.walk(inst, at).unwrap());
-        self.set(0x10_a040, 0);
+        self.set(base + 0x40, 0);
         self.checks.set(self.checks.get() + 1);
-        if word(data + 0x210) == 0 {
+        let at = data + if split { 0x210 } else { 0x200 };
+        if if split { base == POWER } else { word(at + 0x10) == 0 } {
             self.closed.set(None);
             return;
         }
-        assert_eq!([0x200, 0x20c, 0x218, 0x21c, 0x220, 0x224].map(|i| word(data + i)), [1, 2, 1, 0xf, 0xc, 2]);
-        let (start, end) = ((word(data + 0x210) as u64) << 8, (word(data + 0x214) as u64) << 8);
+        assert_eq!([0, 0xc, 0x18, 0x1c, 0x20, 0x24].map(|i| word(at + i)), [1, 2, 1, 0xf, 0xc, 2]);
+        let (start, end) = ((word(at + 0x10) as u64) << 8, (word(at + 0x14) as u64) << 8);
         assert_eq!((start % 0x4_0000, end % 0x4_0000), (0, 0));
         self.closed.set(Some((start, end + if self.astray.get() { 0x4_0000 } else { 0 })));
+        if split {
+            // The contents come from the copy.
+            let from = (word(at + 0x28) as u64) << 8;
+            assert_eq!(from + end - start, start);
+            for i in (0..end - start).step_by(4) {
+                self.vwr(start + i, self.vrd(from + i));
+            }
+            assert_eq!(self.vrd(start + 72), u32::MAX);
+            for (i, id) in [2, 3, 7].into_iter().enumerate() {
+                let header = start + i as u64 * 24;
+                assert_eq!([0, 8, 12, 20].map(|j| self.vrd(header + j)), [id, 7, (id != 7) as u32, 1]);
+                let info = start + self.vrd(header + 4) as u64;
+                assert_eq!(self.vrd(header + 16), self.vrd(info + 80));
+            }
+            self.own(start);
+            return;
+        }
         assert_eq!(self.vrd(start + 40), u32::MAX);
         for (i, id) in [(0, 2), (1, 3)] {
             let header = start + i as u64 * 20;
             assert_eq!([0, 8, 16].map(|j| self.vrd(header + j)), [id, 0, 1]);
-            let info = start + self.vrd(header + 4) as u64;
-            let l = |j: u64| self.vrd(info + 76 + j * 4);
-            let image = start + l(0) as u64;
-            let words = |at: u64, n: u32| (at..at + n as u64).step_by(4).map(|at| self.vrd(at)).collect::<Vec<_>>();
-            // The loader and what it is told to load.
-            assert_eq!(l(3), l(7));
-            assert_eq!(l(4) & 0xff, 0);
-            let list = words(start + l(5) as u64, 256);
-            let at = list[9] as u64 | (list[10] as u64) << 32;
-            assert_eq!((at, list[12]), (image + l(3) as u64, l(8)));
-            assert_eq!((list[16] as u64, list[18]), (image + l(9) as u64, l(10)));
-            assert_eq!(l(1), l(3) + l(8));
-            assert_eq!(l(9), l(1));
-            // The clusters' one is loaded with the driver's rights.
-            assert_eq!((l(6), l(11)), (256, i as u32 * 8));
-            self.code.borrow_mut()[i] = words(at, list[12]);
-            let words = words(list[16] as u64, list[18]);
-            self.falcon.borrow_mut()[i] = (0..).step_by(4).zip(words).collect();
+            self.context(start, i);
         }
-        self.set(0x40_9100, 0x40);
-        self.set(0x41_a100, 0x40);
     }
 
     /// The context goes to memory: every word its number.
@@ -225,7 +435,7 @@ impl Fake {
             self.ran.borrow_mut().push((id, va, bytes));
             let word = |i: u64| self.vrd(self.walk(inst, va + i * 4).expect("commands not mapped"));
             if bytes == 60 {
-                assert!([0xa0b5, 0xb0b5].contains(&word(1)));
+                assert!([0xa0b5, 0xb0b5, 0xc0b5, 0xc1b5].contains(&word(1)));
                 assert_eq!([word(0), word(2), word(9), word(13)], [0x2001_8000, 0x2006_8102, 0x2003_81c0, 0x2001_80c0]);
                 assert_eq!([5, 6, 7, 10, 12, 14].map(word), [0x1000, 0x1000, 0x400, 0, 0x3_0004, 0x786]);
                 let to = (word(3) as u64) << 32 | word(4) as u64;
@@ -260,6 +470,12 @@ impl Regs for Fake {
                     v => v,
                 }
             }
+            0x10_0cd0 => self.reg(at) & 0xf | (self.films.get() as u32) << 4,
+            _ if self.split.get() && matches!(at, 0x8_71c4 | 0x8_7ac4) => {
+                let from = self.reg(at - 4);
+                self.set(at - 4, from + (from >> 25 & 1) * 4);
+                self.small.borrow().get(&(at - 4, from & 0xffff)).copied().unwrap_or(0xdead_dead)
+            }
             0x10_0c80 => self.reg(at) | 0x0001_8000,
             0x204 => self.reg(at) & 7,
             0x40_91c4 | 0x41_a1c4 => {
@@ -288,6 +504,53 @@ impl Regs for Fake {
             _ if matches!(at & !0xe000, 0x4_0108 | 0x4_0148) => self.set(at, self.reg(at) & !v),
             0x2_0520..=0x2_0530 => self.set(at, v & !(1 << 31)),
             0x40_4170 => self.set(at, v & !0x10),
+            _ if self.split.get() && [SEC2, VIDEO, POWER].contains(&(at & !0xfff)) => {
+                let (base, reg) = (at & !0xfff, at & 0xfff);
+                match reg {
+                    4 => self.set(base + 8, self.reg(base + 8) & !v),
+                    0x54 | 0x480 => {
+                        self.set(at, v);
+                        self.set(base + 0xdc, 5 << 12);
+                        self.set(base + 8, self.reg(base + 8) | 8);
+                    }
+                    0x58 if v & 2 != 0 => self.set(base + 0xdc, 0),
+                    0x3c0 if v & 1 != 0 => {
+                        self.set(at, v);
+                        self.set(base + 0x100, 0);
+                        if base == SEC2 {
+                            self.second.set(0);
+                        }
+                    }
+                    0x1c0 => {
+                        self.set(at, v);
+                        if v == 1 << 24 {
+                            self.given.borrow_mut().clear();
+                        }
+                    }
+                    0x1c4 | 0xac4 => {
+                        let to = self.reg(at - 4);
+                        assert_eq!(to >> 24, 1);
+                        self.set(at - 4, to + 4);
+                        self.small.borrow_mut().insert((at - 4, to & 0xffff), v);
+                        if reg == 0x1c4 {
+                            self.given.borrow_mut().push(v);
+                        }
+                    }
+                    0x100 | 0x130 if v == 2 => {
+                        // From then on only the other register starts it.
+                        assert_eq!(self.reg(base + 0x100) & 0x40 != 0, reg == 0x130);
+                        self.set(base + 0x100, 0x10);
+                        if !self.deaf.get() {
+                            self.run(base);
+                        }
+                    }
+                    0xa10 if base == SEC2 => {
+                        self.set(at, v);
+                        self.obey();
+                    }
+                    _ => self.set(at, v),
+                }
+            }
             0x10_a480 => {
                 self.set(at, v);
                 self.set(0x10_a20c, 5 << 12);
@@ -298,7 +561,7 @@ impl Regs for Fake {
             0x10_a100 if v == 2 => {
                 self.set(at, 0x10);
                 if !self.deaf.get() {
-                    self.check();
+                    self.check(POWER);
                 }
             }
             // The switch processor waits for the clusters' one.
@@ -371,6 +634,8 @@ mod tests {
     use crate::gr::{self, Gr};
     use crate::grctx::{self, Shared, PRIVATE};
     use crate::regs::Chip;
+    use crate::sec2::Sec2;
+    use alloc::string::ToString;
     use crate::vmm::{self, Space};
 
     struct Ready {
@@ -382,9 +647,12 @@ mod tests {
     }
 
     const SIGNED: [u16; 3] = [0x120, 0x124, 0x126];
+    const PASCAL: [u16; 6] = [0x130, 0x132, 0x134, 0x136, 0x137, 0x138];
 
     fn card(chip: u16) -> Fake {
-        if chip >= 0x120 {
+        if chip >= 0x130 {
+            Fake::pascal(chip)
+        } else if chip >= 0x120 {
             Fake::signed()
         } else {
             Fake::new(chip >= 0x110)
@@ -423,9 +691,10 @@ mod tests {
 
     #[test]
     fn every_model_reaches_its_first_context() {
-        for chip in [0xe4, 0xe6, 0xe7, 0xf0, 0xf1, 0x106, 0x108, 0x117, 0x118].into_iter().chain(SIGNED) {
+        for chip in [0xe4, 0xe6, 0xe7, 0xf0, 0xf1, 0x106, 0x108, 0x117, 0x118].into_iter().chain(SIGNED).chain(PASCAL) {
             let Ready { fake, gr, image, .. } = ready(chip);
-            assert_eq!((gr.gpcs, gr.total, gr.rops), (3, 5, 4), "{chip:x}");
+            let small = chip >= 0x137;
+            assert_eq!((gr.gpcs, gr.total, gr.rops), if small { (2, 3, 4) } else { (3, 5, 4) }, "{chip:x}");
             assert_eq!(image.len() as u32, (SIZE & !3) / 4);
             assert_eq!(image[..2], [100, 101]);
             // Both processors have whole pages of code, tagged in order.
@@ -437,7 +706,7 @@ mod tests {
             if chip < 0x120 {
                 assert_eq!(fake.reg(if chip >= 0x110 { 0x17_e27c } else { 0x17_e8d8 }), 3);
             }
-            assert_eq!(fake.reg(0x40_5b00), 5 << 8 | 3);
+            assert_eq!(fake.reg(0x40_5b00), if small { 3 << 8 | 2 } else { 5 << 8 | 3 });
             if chip < 0x120 {
                 assert_eq!(fake.reg(0x40_5870), 0x212);
                 assert_eq!(fake.reg(0x40_6028), 0x212);
@@ -445,7 +714,7 @@ mod tests {
             // Interrupts of the power unit are back on.
             assert_eq!(fake.reg(0x260), 1);
         }
-        assert!(gr::model(Chip(0x130)).is_none());
+        assert!(gr::model(Chip(0x162)).is_none());
         assert!(gr::model(Chip(0xc0)).is_none());
     }
 
@@ -511,6 +780,20 @@ mod tests {
             let ram: Vec<u32> = fake.ram.borrow().values().copied().collect();
             assert!(ram.windows(4).any(|w| w == there) && !ram.windows(4).any(|w| w == not));
         }
+        // Pascal's other two processors tell it in registers of their own.
+        let signs = |at: u32, mode: u32| {
+            let fake = Fake::pascal(0x134);
+            fake.set(at, mode);
+            Acr::new(&fake, &mut fake.pool(), &Files::new(Chip(0x134), shipped).unwrap()).unwrap();
+            let ram: Vec<u32> = fake.ram.borrow().values().copied().collect();
+            let video = fake.log.borrow().iter().filter(|w| w.0 == VIDEO + 0x1c4).map(|w| w.1).collect::<Vec<_>>();
+            (ram, video)
+        };
+        let usual = signs(VIDEO + 0xd00, 0);
+        let video = signs(VIDEO + 0xd00, 0x10_0000);
+        assert!(video.0 == usual.0 && video.1 != usual.1);
+        let second = signs(SEC2 + 0x408, 0x10_0000);
+        assert!(second.0 != usual.0 && second.1 == usual.1);
     }
 
     #[test]
@@ -536,7 +819,7 @@ mod tests {
             let read = |file: &str| if file.ends_with(missing) { None } else { shipped(file) };
             assert!(Files::new(Chip(0x126), read).is_none(), "{missing}");
         }
-        assert!(Files::new(Chip(0x130), shipped).is_none());
+        assert!(Files::new(Chip(0x162), shipped).is_none());
         for (chip, own) in SIGNED.into_iter().zip(["gm200", "gm200", "gm206"]) {
             let files = Files::new(Chip(chip), shipped).unwrap();
             assert_eq!(Some(files.check), shipped(&format!("nvidia/{own}/acr/ucode_load.bin")));
@@ -597,6 +880,213 @@ mod tests {
         assert_eq!((fake.closed.get(), fake.checks.get()), (None, 3));
         acr.release(&fake);
         assert_eq!(fake.checks.get(), 3);
+    }
+
+    #[test]
+    fn every_chip_takes_its_own_files() {
+        // The links of linux-firmware's WHENCE: own code, data and first
+        // state, loaders of the graphics engine, checking programs.
+        for (chip, loader, code, data, mmio, bundles, check, second) in [
+            (0x130, "gm200", "gp100", "gp100", "gp100", "gp100", "gp100", false),
+            (0x132, "gm200", "gp102", "gp102", "gp102", "gp102", "gp102", true),
+            (0x134, "gm200", "gp104", "gp104", "gp102", "gp102", "gp102", true),
+            (0x136, "gm200", "gp102", "gp106", "gp102", "gp102", "gp102", true),
+            (0x137, "gp107", "gp107", "gp107", "gp107", "gp102", "gp102", true),
+            (0x138, "gp108", "gp108", "gp108", "gp108", "gp108", "gp102", true),
+        ] {
+            let read = RefCell::new(Vec::new());
+            let files = Files::new(Chip(chip), |file| {
+                read.borrow_mut().push(file.to_string());
+                shipped(file)
+            });
+            let files = files.unwrap();
+            assert_eq!(files.second.is_some(), second);
+            let mut wanted = Vec::new();
+            for name in ["fecs", "gpccs"] {
+                for (own, what) in [(loader, "bl"), (code, "inst"), (data, "data"), (data, "sig")] {
+                    wanted.push(format!("nvidia/{own}/gr/{name}_{what}.bin"));
+                }
+            }
+            wanted.extend(["nonctx", "ctx"].map(|w| format!("nvidia/{mmio}/gr/sw_{w}.bin")));
+            wanted.extend(["bundle", "method"].map(|w| format!("nvidia/{bundles}/gr/sw_{w}_init.bin")));
+            wanted.extend(["bl", "ucode_load", "ucode_unload"].map(|w| format!("nvidia/{check}/acr/{w}.bin")));
+            if second {
+                wanted.extend(["acr/unload_bl", "sec2/image-1", "sec2/desc-1", "sec2/sig-1", "nvdec/scrubber"].map(|w| format!("nvidia/gp102/{w}.bin")));
+            } else {
+                wanted.push("nvidia/gp100/acr/bl.bin".to_string());
+            }
+            wanted.sort();
+            let mut read = read.into_inner();
+            read.sort();
+            assert_eq!(read, wanted, "{chip:x}");
+        }
+        for missing in ["unload_bl.bin", "image-1.bin", "desc-1.bin", "sig-1.bin", "scrubber.bin"] {
+            let read = |file: &str| if file.ends_with(missing) { None } else { shipped(file) };
+            assert!(Files::new(Chip(0x134), read).is_none(), "{missing}");
+        }
+    }
+
+    #[test]
+    fn a_second_processor_loads_the_programs() {
+        let code = |chip: &str, name: &str| shipped(&format!("nvidia/{chip}/gr/{name}_inst.bin")).unwrap();
+        for (chip, own, queues) in [(0x132, "gp102", 0x100_0000), (0x134, "gp104", 0x2000), (0x138, "gp108", 0x100_0400)] {
+            let fake = Fake::pascal(chip);
+            fake.queues.set(queues);
+            let mut pool = fake.pool();
+            let files = Files::new(Chip(chip), shipped).unwrap();
+            let mut acr = Acr::new(&fake, &mut pool, &files).unwrap();
+            // The memory for films is open again, by the video decoder.
+            assert!(!fake.films.get());
+            assert!(fake.log.borrow().iter().any(|w| *w == (VIDEO + 0x100, 2)));
+            // Its code lies where its tag says, the second part marked.
+            let to = |base: u32, reg: u32| -> Vec<u32> { fake.log.borrow().iter().filter(|w| w.0 == base + reg).map(|w| w.1).collect() };
+            let places = to(VIDEO, 0x180);
+            assert_eq!([places[0] >> 24, places[1] >> 24, places.len() as u32], [1, 0x11, 2]);
+            let log: Vec<_> = fake.log.borrow().iter().filter(|w| w.0 == VIDEO + 0x180 || w.0 == VIDEO + 0x188).copied().collect();
+            for two in log.windows(2).filter(|two| two[0].0 == VIDEO + 0x180) {
+                assert_eq!(two[1], (VIDEO + 0x188, (two[0].1 & 0xff_ffff) >> 8));
+            }
+            acr.load(&fake).unwrap();
+            // The boot code of SEC2 and PMU goes to the end of their memory.
+            for base in [POWER, SEC2] {
+                assert!(base == POWER || !to(base, 0x180).is_empty());
+                for place in to(base, 0x180) {
+                    let size = (fake.reg(base + 0x108) & 0x1ff) << 8;
+                    assert!(place >> 24 == 1 && place & 0xff_ffff != 0 && place & 0xff_ffff < size, "{place:x} {size:x}");
+                }
+            }
+            assert_eq!(*fake.orders.borrow(), [(8, 2), (8, 3)]);
+            for (i, name) in ["fecs", "gpccs"].into_iter().enumerate() {
+                let bytes = code(own, name);
+                assert!(bytes.iter().enumerate().all(|(at, b)| (fake.code.borrow()[i][at / 4] >> (at % 4 * 8)) as u8 == *b));
+            }
+            // Again: its program ends before the memory is opened.
+            let closed = fake.closed.get().unwrap();
+            fake.orders.take();
+            fake.checks.set(0);
+            acr.load(&fake).unwrap();
+            assert_eq!(*fake.orders.borrow(), [(6, 0), (8, 2), (8, 3)]);
+            assert_eq!((fake.closed.get(), fake.checks.get()), (Some(closed), 2));
+            acr.release(&fake);
+            assert_eq!((fake.closed.get(), fake.second.get()), (None, 0));
+            // Nothing to open when the BIOS closed nothing.
+            let fake = Fake::pascal(chip);
+            fake.films.set(false);
+            Acr::new(&fake, &mut fake.pool(), &files).unwrap();
+            assert!(!fake.log.borrow().iter().any(|w| w.0 == VIDEO + 0x100));
+        }
+    }
+
+    #[test]
+    fn queues_go_around() {
+        for queues in [0x100_0000, 0x2000] {
+            let fake = Fake::pascal(0x134);
+            fake.queues.set(queues);
+            let files = Files::new(Chip(0x134), shipped).unwrap();
+            let mut acr = Acr::new(&fake, &mut fake.pool(), &files).unwrap();
+            acr.load(&fake).unwrap();
+            fake.orders.take();
+            // Its program starts from the beginning.
+            fake.second.set(1);
+            fake.set(SEC2 + 0x100, 0x50);
+            let mut second = Sec2::start(&fake, SEC2).unwrap();
+            for i in 0..40 {
+                second.load(&fake, 2 + i % 2).unwrap();
+            }
+            assert_eq!(fake.orders.borrow().len(), 40);
+            fake.refuse.set(0x1f);
+            assert!(second.load(&fake, 2).unwrap_err().contains("refuses"));
+            fake.refuse.set(0);
+            second.load(&fake, 2).unwrap();
+            // A command waits while it would reach what is not read yet.
+            fake.deaf.set(true);
+            for (put, get, room) in [(48, 32, true), (48, 16, false), (24, 44, true), (24, 40, false), (44, 20, true), (0, 0, true)] {
+                fake.set(SEC2 + 0xa10, queues + put);
+                fake.set(SEC2 + 0xa14, queues + get);
+                let words = if room { "does not answer" } else { "takes no" };
+                assert!(second.load(&fake, 2).unwrap_err().contains(words), "{put} {get}");
+                assert_eq!(fake.reg(SEC2 + 0xa10) != queues + put, room);
+            }
+            fake.deaf.set(false);
+            (fake.set(SEC2 + 0xa10, queues), fake.set(SEC2 + 0xa14, queues));
+            second.stop(&fake);
+            assert_eq!(fake.second.get(), 0);
+        }
+    }
+
+    #[test]
+    fn what_goes_wrong_on_pascal_is_told() {
+        let start = |chip: u16, fake: &Fake, change: &dyn Fn(&mut Files)| {
+            let mut files = Files::new(Chip(chip), shipped).unwrap();
+            change(&mut files);
+            work::start::<_, Tell>(fake, Chip(chip), gr::model(Chip(chip)).unwrap(), fake.pool(), 1 << 32, Some(files), &[], || ()).err()
+        };
+        assert_eq!(start(0x134, &Fake::pascal(0x134), &|_| ()), None);
+        let cut: [&dyn Fn(&mut Files); 8] = [
+            &|f| f.second.as_mut().unwrap().scrubber.truncate(0x200),
+            &|f| f.second.as_mut().unwrap().scrubber[0] ^= 1,
+            &|f| f.second.as_mut().unwrap().image.truncate(0x1000),
+            &|f| f.second.as_mut().unwrap().desc.truncate(0x40),
+            &|f| f.second.as_mut().unwrap().desc[24 * 4 + 3] = 0xff,
+            &|f| f.second.as_mut().unwrap().signature.truncate(76),
+            &|f| f.open_loader.truncate(20),
+            &|f| f.hub.signature.truncate(76),
+        ];
+        for (i, change) in cut.into_iter().enumerate() {
+            assert!(start(0x134, &Fake::pascal(0x134), change).unwrap().contains("not as expected"), "{i}");
+        }
+        let failed = |change: &dyn Fn(&Fake)| {
+            let fake = Fake::pascal(0x134);
+            change(&fake);
+            start(0x134, &fake, &|_| ()).unwrap()
+        };
+        assert!(failed(&|f| f.deaf.set(true)).contains("films stays closed"));
+        assert!(failed(&|f| {
+            f.films.set(false);
+            f.deaf.set(true)
+        })
+        .contains("signed program fails"));
+        // The decoder's program ends, and leaves the memory closed.
+        assert!(failed(&|f| f.astray.set(true)).contains("films stays closed"));
+        assert!(failed(&|f| {
+            f.films.set(false);
+            f.astray.set(true)
+        })
+        .contains("not protected"));
+        assert!(failed(&|f| f.refuse.set(1)).contains("refuses"));
+        // A table without the two processors.
+        assert!(failed(&|f| f.set(0x2_2724, 0)).contains("no "));
+    }
+
+    #[test]
+    fn faults_of_pascal_are_read_in_their_own_way() {
+        let Ready { fake, mut pool, .. } = ready(0x136);
+        let fifo = Fifo::new(&fake, &mut pool, 0, gr::model(Chip(0x136)).unwrap()).unwrap();
+        for (what, words) in [
+            (0x0001_4202u32, ["no page", "writing", "client 0x42"]),
+            (0x0000_4212, ["refused", "reading", "client 0x42"]),
+            (0x0002_0186, ["read only", "reading", "client 0x1,"]),
+        ] {
+            fake.set(0x2100, 1 << 28);
+            fake.set(0x259c, 1);
+            fake.set(0x280c, what);
+            let mut events = Vec::new();
+            fifo.events(&fake, &mut events);
+            let Event::Fatal(text) = &events[0] else { panic!() };
+            assert!(words.iter().all(|w| text.contains(w)), "{text}");
+        }
+    }
+
+    #[test]
+    fn the_first_pascal_has_its_memory_unit_twice() {
+        for (chip, twice) in [(0x130, true), (0x132, false), (0x120, false)] {
+            let fake = ready(chip).fake;
+            for i in [0x80, 0xc4, 0xc8, 0xcc] {
+                let there = fake.log.borrow().iter().any(|w| w.0 == 0x1f_ac00 + i);
+                assert_eq!(there, twice, "{chip:x} {i:x}");
+                assert!(!twice || fake.reg(0x1f_ac00 + i) == fake.rd(0x10_0c00 + i));
+            }
+        }
     }
 
     #[test]
@@ -675,13 +1165,13 @@ mod tests {
 
     #[test]
     fn channels_run_and_signal() {
-        for (chip, maxwell, runlist) in [(0xe4, false, 0), (0x108, false, 1), (0x117, true, 0), (0x124, true, 0)] {
+        for (chip, maxwell, runlist) in [(0xe4, false, 0), (0x108, false, 1), (0x117, true, 0), (0x124, true, 0), (0x130, true, 0), (0x134, true, 0)] {
             let Ready { fake, mut pool, gr, shared, image } = ready(chip);
             let units = fifo::units(&fake);
-            assert_eq!(units.len(), 3);
+            assert_eq!(units.len(), if chip > 0x130 { 5 } else { 3 });
             assert_eq!((units[0].kind, units[0].runlist, units[0].reset), (0, Some(0), Some(12)));
             assert_eq!((units[1].kind, units[1].engine, units[1].runlist), (1, Some(1), Some(1)));
-            assert_eq!(units[1].fault, Some(0x15));
+            assert_eq!((units[1].fault, units[1].base), (Some(0x15), 0));
             let mut fifo = Fifo::new(&fake, &mut pool, runlist, gr::model(Chip(chip)).unwrap()).unwrap();
             let mut space = Space::new(&fake, &mut pool).unwrap();
             assert!(shared.map(&fake, &mut pool, &mut space));
@@ -865,10 +1355,12 @@ mod tests {
         assert_eq!(entry(Place::Video, 0x1000, 0, true), 0x13);
         let system = entry(Place::System, 0x1000, 0, false);
         assert_eq!((system & 0xff, system >> 32), (0x11, 5));
-        assert_eq!(vmm::kind(0), Some(0));
-        assert_eq!(vmm::kind(0xfe), Some(0xfe));
-        assert_eq!(vmm::kind(0x100), None);
-        assert_eq!(vmm::kind(0xff), None);
+        assert_eq!(vmm::kind(0, false), Some(0));
+        assert_eq!(vmm::kind(0xfe, false), Some(0xfe));
+        assert_eq!(vmm::kind(0x100, true), None);
+        assert_eq!(vmm::kind(0xff, true), None);
+        assert_eq!([0x2a, 0x2b].map(|k| vmm::kind(k, true)), [Some(0x2a), Some(0x2b)]);
+        assert!([0x2a, 0x2b].iter().all(|&k| vmm::kind(k, false) != Some(k as u8)));
     }
 
     #[test]
@@ -921,10 +1413,14 @@ mod tests {
 
     #[test]
     fn jobs_run_on_every_model() {
-        for chip in [0xe4, 0xe7, 0xf0, 0x108, 0x117].into_iter().chain(SIGNED) {
+        for chip in [0xe4, 0xe7, 0xf0, 0x108, 0x117].into_iter().chain(SIGNED).chain(PASCAL) {
             let fake = card(chip);
             let (mut core, mut clear) = started(&fake, chip).unwrap();
-            assert_eq!(core.units(), work::Units { gpcs: 3, tpcs: 5, rops: 4 });
+            assert_eq!(core.units(), if chip >= 0x137 {
+                work::Units { gpcs: 2, tpcs: 3, rops: 4 }
+            } else {
+                work::Units { gpcs: 3, tpcs: 5, rops: 4 }
+            });
             // Graphics, channels and the copy engine beside them were reset.
             assert!(fake.log.borrow().iter().any(|w| *w == (0x200, 0)));
             assert_eq!(fake.reg(0x200) & 0x11c0, 0x1180);

@@ -661,7 +661,7 @@ vera. `scripts/linux/amdgpu-test.c` (in `scripts/test-linux.sh`) controlla
 gli ioctl di entrambe le interfacce.
 
 **Grafica NVIDIA (nouveau).** `linux/nouveau.rs` fa lo stesso per le schede da
-GTX 600 a GTX 900 (Kepler e Maxwell), come `/dev/dri/renderD131`, con le
+GTX 600 a GTX 10 (Kepler, Maxwell e Pascal), come `/dev/dri/renderD131`, con le
 due interfacce del driver nouveau di Linux: GEM_PUSHBUF per nvc0 (OpenGL),
 VM_INIT, VM_BIND ed EXEC per NVK (Vulkan). Il lavoro lo fa il driver `nvgpu`;
 le mappe e i sync object sono in comune con amdgpu (`linux/drm_vm.rs`). Su
@@ -670,7 +670,7 @@ queste schede Mesa 25.2 accetta NVK solo con la variabile
 finta che non esegue nulla: Mesa vera la apre, compila gli shader, invia il
 lavoro e ne aspetta la fine, in OpenGL e in Vulkan. Mai provato su una scheda.
 
-Manca: l'accelerazione per le NVIDIA dalla GTX 10 in poi, la prova di `intelgpu`, `amdgpu` e `nvgpu` su computer veri,
+Manca: l'accelerazione per le NVIDIA dalla GTX 16 in poi, la prova di `intelgpu`, `amdgpu` e `nvgpu` su computer veri,
 e i buffer dma-buf senza copie.
 
 `make test-win3d` (a mano, non nelle 14 suite: vuole l'immagine con Wine

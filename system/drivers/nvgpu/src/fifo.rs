@@ -36,6 +36,8 @@ pub struct Unit {
     /// Its bit in the master enable register.
     pub reset: Option<u32>,
     pub fault: Option<u32>,
+    /// Where its registers are, when the table tells.
+    pub base: u32,
 }
 
 pub fn units<C: Card>(card: &C) -> Vec<Unit> {
@@ -44,7 +46,10 @@ pub fn units<C: Card>(card: &C) -> Vec<Unit> {
     for i in 0..64 {
         let v = card.rd(0x2_2700 + i * 4);
         match v & 3 {
-            1 if v & 4 != 0 => unit.fault = Some(v >> 3 & 0x7f),
+            1 => {
+                unit.base = v & 0xff_f000;
+                unit.fault = (v & 4 != 0).then_some(v >> 3 & 0x7f);
+            }
             2 => {
                 unit.engine = (v & 0x20 != 0).then_some(v >> 26 & 0xf);
                 unit.runlist = (v & 0x10 != 0).then_some(v >> 21 & 0xf);
@@ -72,6 +77,7 @@ pub struct Fifo {
     pbdmas: u32,
     /// The first Maxwell names a channel by its instance block as well.
     maxwell: bool,
+    pascal: bool,
     /// The later Kepler chips and Maxwell have a timeout more.
     timeout: bool,
     channels: Vec<Channel>,
@@ -149,7 +155,8 @@ impl Fifo {
             card.rd(0x204)
         };
         let (maxwell, timeout) = (model.maxwell, !model.first && !model.big);
-        let fifo = Fifo { users, lists, current: 0, runlist, pbdmas, maxwell, timeout, channels: Vec::new() };
+        let fifo =
+            Fifo { users, lists, current: 0, runlist, pbdmas, maxwell, pascal: model.pascal.is_some(), timeout, channels: Vec::new() };
         fifo.init(card);
         Some(fifo)
     }
@@ -287,7 +294,7 @@ impl Fifo {
         if stat & 1 << 28 != 0 {
             let units = card.rd(0x259c);
             for u in (0..32).filter(|u| units & 1 << u != 0) {
-                out.push(Event::Fatal(fault(card, u)));
+                out.push(Event::Fatal(fault(card, u, self.pascal)));
                 card.wr(0x259c, 1 << u);
             }
         }
@@ -306,10 +313,12 @@ impl Fifo {
 }
 
 /// One unit's page fault, in words.
-fn fault<C: Card>(card: &C, unit: u32) -> String {
+fn fault<C: Card>(card: &C, unit: u32, pascal: bool) -> String {
     let at = 0x2800 + unit * 0x10;
     let [inst, low, high, what] = [0, 4, 8, 12].map(|i| card.rd(at + i));
-    let reason = match what & 0xf {
+    // Pascal has more reasons, kinds of access and clients.
+    let (reasons, write, clients) = if pascal { (0x1f, what & 0x7_0000 == 0x1_0000, 0x7f) } else { (0xf, what & 0x80 != 0, 0x3f) };
+    let reason = match what & reasons {
         0 => "no directory",
         1 => "no table",
         2 => "no page",
@@ -319,8 +328,8 @@ fn fault<C: Card>(card: &C, unit: u32) -> String {
     };
     format!(
         "page fault ({reason}) {} {high:#x}{low:08x}, unit {unit}, client {:#x}, instance {:#x}",
-        if what & 0x80 != 0 { "writing" } else { "reading" },
-        what >> 8 & 0x3f,
+        if write { "writing" } else { "reading" },
+        what >> 8 & clients,
         (inst as u64) << 12
     )
 }

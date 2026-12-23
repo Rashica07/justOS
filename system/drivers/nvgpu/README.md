@@ -1,8 +1,8 @@
 # nvgpu
 
 Driver per le schede video NVIDIA, da Kepler (GeForce GTX 600) a Blackwell
-(GeForce RTX 50). Accende i monitor fino ad Ampere (RTX 30) e, con Kepler e
-Maxwell (da GTX 600 a GTX 900), avvia il motore grafico e lo offre a Mesa.
+(GeForce RTX 50). Accende i monitor fino ad Ampere (RTX 30) e, con Kepler,
+Maxwell e Pascal (da GTX 600 a GTX 10), avvia il motore grafico e lo offre a Mesa.
 
 **Mai provato su una scheda vera.** I test girano su una scheda simulata
 (`src/fake.rs`, `src/fake_gr.rs`), scritta anche lei dalle fonti di nouveau: se
@@ -33,7 +33,7 @@ scrivono `nvgpu display`.
 | --- | --- | --- | --- |
 | Kepler, prima Maxwell (GM107, GM108) | GTX 600, GTX 700, GTX 750 | motore EVO (`evo.rs`) | scritta |
 | seconda Maxwell (GM200, GM204, GM206) | GTX 900 | motore EVO | scritta, col microcodice firmato di NVIDIA (`acr.rs`) |
-| Pascal | GTX 10 | motore EVO | no |
+| Pascal | GTX 10 | motore EVO | scritta, col microcodice firmato di NVIDIA (`acr.rs`, `sec2.rs`) |
 | Volta, Turing, Ampere | GTX 16, RTX 20, RTX 30 | motore NVDisplay (`nvd.rs`) | no |
 | Ada, Blackwell | RTX 40, RTX 50 | solo lo schermo del firmware | no |
 
@@ -55,6 +55,7 @@ hanno ancora un chip Fermi, che il driver non accelera.
 | `heads.rs` | il collegamento col kernel per i monitor |
 | `gr.rs`, `grctx.rs` | motore grafico e contesti |
 | `acr.rs` | microcodice firmato di NVIDIA: lo fa controllare e caricare |
+| `sec2.rs` | Pascal: gli ordini al processore di sicurezza (SEC2) |
 | `grtab.rs`, `ucode.rs` | tabelle di registri e microcodice, da nouveau (MIT) |
 | `mem.rs`, `vmm.rs` | memoria video e tabelle delle pagine |
 | `fifo.rs`, `work.rs` | canali, lavori dei programmi, mappe |
@@ -94,7 +95,7 @@ motore si ferma fino al riavvio e i lavori finiscono con un errore.
 La scheda resta ai clock dell'avvio, molto più bassi di quelli di gioco: anche
 quando funziona, va piano.
 
-Fino alla GTX 750 il microcodice è quello di nouveau (`ucode.rs`). Le GTX 900
+Fino alla GTX 750 il microcodice è quello di nouveau (`ucode.rs`). Le GTX 900 e 10
 accettano solo quello firmato da NVIDIA, che sta in
 `sys:/system/firmware/nvidia/` (origine e licenza in `WHENCE` lì accanto). Il
 driver lo mette in memoria video e un altro programma firmato, sul processore
@@ -102,12 +103,23 @@ per l'energia (PMU), lo controlla, chiude quella memoria e carica i due
 processori dei contesti. I test usano i file veri, ma la parte della scheda che
 controlla le firme è finta: che NVIDIA li accetti lo dice solo una scheda vera.
 
+Sulle GTX 10 (tranne il GP100 delle schede da calcolo, che fa come le GTX 900)
+il controllo lo fa un altro processore, SEC2: ci resta acceso un programma
+firmato che riceve l'ordine di caricare i due processori dei contesti
+(`sec2.rs`). Se il BIOS ha chiuso la memoria riservata ai film, prima un
+programma firmato del decoder video la vuota e la riapre.
+
+Le tabelle delle pagine di Pascal sono nel formato vecchio, quello di Maxwell,
+che la scheda accetta ancora: è il modo che nouveau usava da Linux 4.10 a 4.15
+e che oggi si sceglie con `GP100MmuLayout=0`. La messa a punto della memoria
+video che nouveau fa all'avvio con gli script del BIOS qui manca.
+
 ## Cosa manca
 
 - Più monitor su una presa con le schede Volta (Titan V): i registri non sono
   in nessuna fonte pubblica. L'hub lì vale come un monitor solo.
-- L'accelerazione da Pascal (GTX 10) in poi: fino a Volta vuole altri
-  firmware firmati, da Turing il firmware GSP di NVIDIA.
+- L'accelerazione da Volta (Titan V) in poi: Volta vuole altri firmware
+  firmati, da Turing serve il firmware GSP di NVIDIA.
 - Con l'accelerazione: cambio dei clock, risparmio di energia, compressione
   della memoria, pagine grandi, memoria sparsa, video.
 - I monitor da Ada in poi, che passano dallo stesso firmware GSP.

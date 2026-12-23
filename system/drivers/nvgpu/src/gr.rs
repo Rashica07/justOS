@@ -1,7 +1,7 @@
-//! The graphics engine of Kepler and Maxwell: its units, its
+//! The graphics engine of Kepler, Maxwell and Pascal: its units, its
 //! setup and its context-switching processors, as nouveau starts them
 //! (`nvkm/engine/gr/gf100.c` and the files of each chip). Up to the first
-//! Maxwell they take nouveau's own microcode; the second needs NVIDIA's
+//! Maxwell they take nouveau's own microcode; the later ones need NVIDIA's
 //! signed one ([`crate::acr`]).
 
 use crate::acr::{records, Acr, Files};
@@ -32,6 +32,28 @@ pub struct Model {
     pub classes: [u32; 5],
     /// The class of the channels.
     pub channel: u32,
+    /// What only Pascal has.
+    pub pascal: Option<&'static Pascal>,
+}
+
+/// What the GeForce GTX 10 does in its own way.
+pub struct Pascal {
+    /// Share of the attribute buffer for a context that is stopped in the
+    /// middle of its shapes, in the units of [`Attrib`]; 0 on GP100, which
+    /// has the older layout.
+    pub stopped: u32,
+    /// The most clusters and TPCs per cluster of the design, which some
+    /// tables are laid out for.
+    pub limits: (usize, usize),
+    /// GP102 clears two bits of its own at the end of the first state.
+    pub largest: bool,
+}
+
+impl Pascal {
+    /// GP100, the one that is not in a GeForce.
+    pub fn first(&self) -> bool {
+        self.stopped == 0
+    }
 }
 
 /// Shares of the attribute buffer, in units of 32 bytes per TPC.
@@ -58,6 +80,7 @@ static GK104: Model = Model {
     token_limit: 0x600,
     classes: [0x902d, 0xa040, 0xa097, 0xa0c0, 0xa0b5],
     channel: 0xa06f,
+    pascal: None,
 };
 static GK110: Model = Model {
     packs: &grtab::GK110,
@@ -100,6 +123,30 @@ static GM200: Model = Model {
     channel: 0xb06f,
     ..GM107
 };
+static GP100: Model = Model {
+    attrib: Attrib { beta_max: 0x660, beta: 0x440, alpha_max: 0xc00, alpha: 0x800 },
+    token_limit: 0x1080,
+    classes: [0x902d, 0xa140, 0xc097, 0xc0c0, 0xc0b5],
+    channel: 0xc06f,
+    pascal: Some(&Pascal { stopped: 0, limits: (6, 5), largest: false }),
+    ..GM200
+};
+static GP102: Model = Model {
+    ppcs: 3,
+    attrib: Attrib { beta_max: 0x4b0, beta: 0x320, alpha_max: 0xc00, alpha: 0x800 },
+    token_limit: 0x900,
+    classes: [0x902d, 0xa140, 0xc197, 0xc1c0, 0xc1b5],
+    pascal: Some(&Pascal { stopped: 0xba8, limits: (6, 5), largest: true }),
+    ..GP100
+};
+static GP104: Model = Model { pascal: Some(&Pascal { stopped: 0xba8, limits: (6, 5), largest: false }), ..GP102 };
+static GP107: Model = Model {
+    ppcs: 1,
+    attrib: Attrib { beta_max: 0x15de, beta: 0x540, alpha_max: 0xc00, alpha: 0x800 },
+    token_limit: 0x300,
+    pascal: Some(&Pascal { stopped: 0xe94, limits: (2, 3), largest: false }),
+    ..GP102
+};
 
 impl Model {
     /// Whether the processors only take NVIDIA's signed programs.
@@ -117,6 +164,10 @@ pub fn model(chip: Chip) -> Option<&'static Model> {
         0x106 | 0x108 => &GK208,
         0x117 | 0x118 => &GM107,
         0x120 | 0x124 | 0x126 => &GM200,
+        0x130 => &GP100,
+        0x132 => &GP102,
+        0x134 | 0x136 => &GP104,
+        0x137 | 0x138 => &GP107,
         _ => return None,
     })
 }
@@ -217,7 +268,13 @@ pub fn memory_side<R: Regs>(r: &R, m: &Model) {
     if m.signed() {
         // Large pages of 128 KiB, and no memory for compression.
         r.mask(0x10_0c80, 0x1801, 0);
-        r.wr(0x17_e278, 0);
+        match m.pascal {
+            None => r.wr(0x17_e278, 0),
+            Some(_) => {
+                // No second translation of the card's own addresses.
+                r.mask(0x10_0c14, 0x4_0000, 0);
+            }
+        }
         return;
     }
     for (at, value) in [
@@ -253,7 +310,7 @@ pub struct Gr {
     pub total: u32,
     pub rops: u32,
     /// For every cluster and group: the TPCs in it; 0 when it is absent.
-    pub groups: Vec<[u8; 2]>,
+    pub groups: Vec<[u8; 3]>,
     /// The cluster of every screen tile.
     pub tiles: Vec<u8>,
     pub row: u32,
@@ -325,11 +382,12 @@ impl Gr {
         let tpcs: Vec<u32> = (0..gpcs).map(|i| card.rd(gpc(i, 0x2608)) & 0x1f).collect();
         let total = tpcs.iter().sum();
         // An engine without power answers with an error pattern.
-        if !(1..=8).contains(&gpcs) || rops == 0 || !(1..32).contains(&total) || tpcs.iter().any(|&n| n > 8) {
+        let (clusters, each) = model.pascal.map_or((8, 8), |p| p.limits);
+        if !(1..=clusters).contains(&gpcs) || rops == 0 || !(1..32).contains(&total) || tpcs.iter().any(|&n| n as usize > each) {
             return None;
         }
         let groups =
-            (0..gpcs).map(|i| [0, 1].map(|j| if j < model.ppcs { card.rd(gpc(i, 0xc30 + j as u32 * 4)) as u8 } else { 0 })).collect();
+            (0..gpcs).map(|i| [0, 1, 2].map(|j| if j < model.ppcs { card.rd(gpc(i, 0xc30 + j as u32 * 4)) as u8 } else { 0 })).collect();
         let (tiles, row) = match (gpcs, total) {
             (2, 8) if model.signed() => ([0, 1, 1, 0, 0, 1, 1, 0].to_vec(), 1),
             (4, 16) if model.signed() => ([0, 1, 2, 3, 2, 3, 0, 1, 3, 0, 1, 2, 1, 2, 3, 0].to_vec(), 4),
@@ -425,15 +483,21 @@ impl Gr {
             r.wr(0x41_833c, r.rd(0x10_0804));
         }
         let fbps = r.rd(if m.signed() { 0x12_006c } else { 0x12_0074 });
+        let fbps = if m.pascal.is_some() { fbps & 0xf } else { fbps };
         r.mask(0x40_8850, 0xf, fbps);
         r.mask(0x40_8958, 0xf, fbps);
+        if m.pascal.is_some_and(|p| !p.first()) {
+            r.wr(0x41_81d0, (0..self.gpcs).fold(0, |all, g| all | (r.rd(gpc(g, 0xc50)) & 0xf) << (g * 4)));
+        }
         script();
         r.wr(0x40_0500, 0x0001_0001);
         r.wr(0x40_0100, u32::MAX);
         r.wr(0x40_013c, u32::MAX);
         r.wr(0x40_0124, 2);
         self.exceptions(r);
-        r.wr(0x40_0054, if m.maxwell { 0x2c35_0f63 } else { 0x34ce_3464 });
+        if m.pascal.is_none() {
+            r.wr(0x40_0054, if m.maxwell { 0x2c35_0f63 } else { 0x34ce_3464 });
+        }
         self.clear_values(r);
         self.start(r)?;
         // The largest known is under 1 MiB.
@@ -450,6 +514,11 @@ impl Gr {
             r.wr(0x10_0cc8, (self.spare[1] >> 8) as u32);
             r.wr(0x10_0ccc, (self.spare[0] >> 8) as u32);
             r.mask(0x10_0cc4, 0x6_0000, 2 << 17);
+            if self.model.pascal.is_some_and(|p| p.first()) {
+                for i in [0x80, 0xc4, 0xc8, 0xcc] {
+                    r.wr(0x1f_ac00 + i, r.rd(0x10_0c00 + i));
+                }
+            }
             r.wr(0x41_8880, r.rd(0x10_0c80) & 0xf000_1fff);
             r.wr(0x41_8890, 0);
             r.wr(0x41_8894, 0);
@@ -498,7 +567,14 @@ impl Gr {
             r.wr(0x40_9c14, 0x3e3e);
             r.wr(0x40_9c24, 0x000f_0001);
         } else {
-            r.wr(0x40_9c24, if m.signed() { 0x000e_0000 } else { 0x000e_0001 });
+            r.wr(
+                0x40_9c24,
+                match (m.pascal, m.signed()) {
+                    (Some(_), _) => 0x000e_0002,
+                    (None, true) => 0x000e_0000,
+                    (None, false) => 0x000e_0001,
+                },
+            );
         }
         if m.signed() {
             r.wr(0x40_5848, ON);
@@ -511,6 +587,10 @@ impl Gr {
         r.wr(0x40_5840, ON);
         r.wr(0x40_5844, 0x00ff_ffff);
         r.mask(0x41_9cc0, 8, 8);
+        if m.pascal.is_some_and(Pascal::first) {
+            r.mask(0x41_9c9c, 0x1_0000, 0x1_0000);
+            r.mask(0x41_9c9c, 0x2_0000, 0x2_0000);
+        }
         for &(g, t) in &self.units {
             r.wr(tpc(g, t, 0x48c), ON);
         }
@@ -541,7 +621,14 @@ impl Gr {
                     r.wr(tpc(g, t, 0x430), ON);
                 }
                 r.wr(tpc(g, t, 0x644), if m.maxwell { 0x00df_fffe } else { 0x001f_fffe });
-                r.wr(tpc(g, t, 0x64c), if m.maxwell { 5 } else { 0xf });
+                r.wr(
+                    tpc(g, t, 0x64c),
+                    match (m.pascal, m.maxwell) {
+                        (Some(_), _) => 0x105,
+                        (None, true) => 5,
+                        (None, false) => 0xf,
+                    },
+                );
             }
             r.wr(gpc(g, 0x2c90), u32::MAX);
             r.wr(gpc(g, 0x2c94), u32::MAX);
@@ -562,12 +649,26 @@ impl Gr {
         const ONE: u32 = 0x3f80_0000;
         let (pick, colour_at, depth_at) =
             if self.model.maxwell { (0x17_e338, 0x17_e33c, 0x17_e34c) } else { (0x17_ea44, 0x17_ea48, 0x17_ea58) };
+        // Pascal keeps the values themselves in place of a port to them; the
+        // formats are packed by four.
+        let pascal = self.model.pascal;
+        let pack = |at: u32, i: u32, format: u32| {
+            let shift = (i - 1) % 4 * 7;
+            r.mask(at + (i - 1) / 4 * 4, 0x7f << shift, format << shift);
+        };
         // Format, value in the shaders' format, value in the cache's.
         let colours = [(1, 0, 0), (2, ONE, u32::MAX), (4, 0, 0), (4, ONE, ONE)];
         for i in 1..16u32 {
             let (format, value, cached) = colours.get(i as usize - 1).copied().unwrap_or((0, 0, 0));
             r.mask(pick, 0xf, i);
             (0..4).for_each(|k| r.wr(colour_at + k * 4, cached));
+            if pascal.is_some() {
+                if format != 0 {
+                    (0..4).for_each(|k| r.wr(0x41_8010 + k * 0x3c + (i - 1) * 4, value));
+                }
+                pack(0x41_8100, i, format);
+                continue;
+            }
             if format != 0 {
                 (0..4).for_each(|k| r.wr(0x40_5804 + k * 4, value));
             }
@@ -580,12 +681,32 @@ impl Gr {
             let (format, value) = depths.get(i as usize - 1).copied().unwrap_or((0, 0));
             r.mask(pick, 0xf, i);
             r.wr(depth_at, value);
+            if pascal.is_some() {
+                if format != 0 {
+                    r.wr(0x41_8110 + (i - 1) * 4, value);
+                }
+                pack(0x41_814c, i, format);
+                continue;
+            }
             if format != 0 {
                 r.wr(0x40_5818, value);
             }
             r.wr(0x40_581c, format);
             r.wr(0x40_5820, i);
             r.wr(0x40_5824, 5);
+        }
+        if pascal.is_none_or(Pascal::first) {
+            return;
+        }
+        let stencils = [(1, 0), (1, 1), (1, 0xff)];
+        for i in 1..16u32 {
+            let (format, value) = stencils.get(i as usize - 1).copied().unwrap_or((0, 0));
+            r.mask(pick, 0xf, i);
+            r.wr(0x17_e204, value);
+            if format != 0 {
+                r.wr(0x41_815c + (i - 1) * 4, value);
+            }
+            pack(0x41_8198, i, format);
         }
     }
 

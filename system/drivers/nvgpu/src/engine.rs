@@ -1,4 +1,4 @@
-//! The graphics engine of Kepler and of the first Maxwell, offered to
+//! The graphics engine of Kepler, Maxwell and Pascal, offered to
 //! programs through the kernel's nouveau interface.
 //!
 //! The library (`work.rs` and what it uses) knows the hardware. Here are the
@@ -144,6 +144,9 @@ struct Queue {
 
 struct Engine {
     bar: &'static Bar,
+    /// The chip runs signed microcode and has the page kinds that came
+    /// with it.
+    signed: bool,
     queue: Mutex<Queue>,
     wake: Event,
     /// Held by who opens a channel, until the thread has answered.
@@ -322,7 +325,7 @@ unsafe extern "C" fn vm_map(ctx: *mut c_void, map: *const AmdgpuMap, done: GpuDo
     if !work::allowed(map.addr, map.count) || map.kind == AMDGPU_MAP_SPARSE || map.kind > AMDGPU_MAP_NONE {
         return E_INVAL;
     }
-    if u32::try_from(map.flags).ok().and_then(vmm::kind).is_none() {
+    if u32::try_from(map.flags).ok().and_then(|k| vmm::kind(k, e.signed)).is_none() {
         return E_INVAL;
     }
     let pages = if map.kind == AMDGPU_MAP_SYSTEM {
@@ -481,6 +484,10 @@ pub fn start(gpu: &Gpu, memory: Memory) -> Result<(), String> {
     let started = heads::quiet(|| {
         // Nothing here listens to interrupts.
         io.wr(0x140, 0);
+        if gpu.chip.pascal() {
+            io.wr(0x180, u32::MAX);
+            io.wr(0x184, u32::MAX);
+        }
         io.wr(0x10_0c10, (order.phys() >> 8) as u32);
         let inst = vmm::window(&Peek(&io), &mut pool, window).ok_or("no page tables for the window")?;
         WINDOW_TAKEN.store(true, Ordering::Release);
@@ -516,7 +523,7 @@ pub fn start(gpu: &Gpu, memory: Memory) -> Result<(), String> {
             }
             bar.wr(0x61_9444, kept);
         };
-        let voltage = if model.maxwell { bios.engine_voltage() } else { Vec::new() };
+        let voltage = if model.maxwell && !gpu.chip.pascal() { bios.engine_voltage() } else { Vec::new() };
         let files = if model.signed() {
             Some(Files::new(gpu.chip, justdrv::firmware).ok_or("NVIDIA's microcode is not among the system's files")?)
         } else {
@@ -540,6 +547,7 @@ pub fn start(gpu: &Gpu, memory: Memory) -> Result<(), String> {
 
     let e: &'static Engine = Box::leak(Box::new(Engine {
         bar,
+        signed: model.signed(),
         queue: Mutex::new(Queue { work: VecDeque::new(), vms: Vec::new(), channels: BTreeMap::new(), next_vm: 1 }),
         wake: Event::new(),
         opening: Mutex::new(()),

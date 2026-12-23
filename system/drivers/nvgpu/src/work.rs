@@ -340,7 +340,7 @@ impl<C: Card, D: Done> Core<'_, C, D> {
     /// Maps `count` pages from `va`. What is there is taken away only once
     /// the jobs before have ended.
     pub fn map(&mut self, vm: u32, va: u64, count: u64, to: &Target<'_>, kind: u32) -> bool {
-        let (Some(kind), true) = (vmm::kind(kind), allowed(va, count)) else { return false };
+        let (Some(kind), true) = (vmm::kind(kind, self.gr.model.signed()), allowed(va, count)) else { return false };
         if matches!(to, Target::System(p) if p.len() as u64 != count) || self.lost || !self.space(vm) {
             return false;
         }

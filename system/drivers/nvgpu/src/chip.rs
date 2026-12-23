@@ -33,6 +33,7 @@ mod mst_fake;
 pub mod nvd;
 pub mod pll;
 pub mod regs;
+pub mod sec2;
 pub mod sor;
 #[rustfmt::skip]
 pub mod ucode;
