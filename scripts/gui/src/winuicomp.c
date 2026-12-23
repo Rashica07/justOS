@@ -1,0 +1,157 @@
+/* A window drawn by the Windows App SDK's own compositor (WinUI 3 without
+ * XAML): its message queue, a visual of one colour, the island that holds it
+ * and the bridge that puts the island in a window. Each step says how it went.
+ * winuicomp.exe <folder of the SDK's libraries>
+ * The interfaces are called by their place, as MinGW has no declarations of
+ * them: the numbers are those of Microsoft.UI.winmd. */
+#define COBJMACROS
+#include <windows.h>
+#include <shellapi.h>
+#include <roapi.h>
+#include <winstring.h>
+#include <stdio.h>
+
+typedef HRESULT (WINAPI *get_factory)( HSTRING, IUnknown ** );
+
+typedef struct { float x, y; } vec2;
+typedef struct { INT32 x, y, width, height; } rect32;
+
+#define CALL(obj, slot, ...) \
+    ((HRESULT (WINAPI *)())(*(void ***)(obj))[slot])( obj, ##__VA_ARGS__ )
+
+static const WCHAR *libraries[] = { L"CoreMessagingXP.dll", L"dcompi.dll", L"Microsoft.UI.dll", L"Microsoft.UI.Input.dll",
+                                    L"Microsoft.UI.Windowing.Core.dll", L"Microsoft.UI.Windowing.dll", L"dwmcorei.dll" };
+static HMODULE modules[ARRAYSIZE(libraries)];
+static HRESULT (WINAPI *pRoInitialize)( RO_INIT_TYPE );
+static HRESULT (WINAPI *pWindowsCreateString)( const WCHAR *, UINT32, HSTRING * );
+static int bad;
+
+static void said( const char *what, HRESULT hr )
+{
+    printf( "wc: %s %s %08lx\n", SUCCEEDED(hr) ? "ok" : "BAD", what, hr );
+    fflush( stdout );
+    if (FAILED(hr)) bad++;
+}
+
+static IUnknown *factory( const WCHAR *name )
+{
+    IUnknown *ret = NULL;
+    HSTRING str;
+    HRESULT hr = E_FAIL;
+    unsigned int i;
+
+    pWindowsCreateString( name, wcslen( name ), &str );
+    for (i = 0; i < ARRAYSIZE(libraries) && !ret; i++)
+    {
+        get_factory get = (get_factory)(void *)GetProcAddress( modules[i], "DllGetActivationFactory" );
+        if (get && SUCCEEDED(hr = get( str, &ret ))) printf( "wc: %ls is in %ls\n", name, libraries[i] );
+        else ret = NULL;
+    }
+    if (!ret) said( "factory", hr );
+    return ret;
+}
+
+static void *query( void *obj, const WCHAR *iid, const char *what )
+{
+    void *ret = NULL;
+    GUID guid;
+    HRESULT hr;
+
+    if (!obj) return NULL;
+    IIDFromString( iid, &guid );
+    hr = IUnknown_QueryInterface( (IUnknown *)obj, &guid, &ret );
+    said( what, hr );
+    return FAILED(hr) ? NULL : ret;
+}
+
+static void pump( DWORD ms )
+{
+    DWORD end = GetTickCount() + ms;
+    MSG msg;
+
+    while ((int)(end - GetTickCount()) > 0)
+    {
+        while (PeekMessageW( &msg, 0, 0, 0, PM_REMOVE ))
+        {
+            TranslateMessage( &msg );
+            DispatchMessageW( &msg );
+        }
+        MsgWaitForMultipleObjects( 0, NULL, FALSE, 50, QS_ALLINPUT );
+    }
+}
+
+int main(void)
+{
+    static const rect32 place = { 0, 0, 500, 300 };
+    void *statics, *controller = NULL, *inst = NULL, *compositor, *sprite = NULL, *visual, *brush = NULL, *brush_base;
+    void *island = NULL, *bridge = NULL, *site;
+    WNDCLASSW cls = { .lpfnWndProc = DefWindowProcW, .lpszClassName = L"winuicomp", .hbrBackground = (HBRUSH)(COLOR_WINDOW + 1) };
+    WCHAR **argv, path[MAX_PATH];
+    vec2 size = { 500, 300 };
+    unsigned int i;
+    HRESULT hr;
+    HWND hwnd;
+    int argc;
+
+    argv = CommandLineToArgvW( GetCommandLineW(), &argc );
+    if (argc < 2) return 2;
+    pRoInitialize = (void *)GetProcAddress( LoadLibraryW( L"combase.dll" ), "RoInitialize" );
+    pWindowsCreateString = (void *)GetProcAddress( GetModuleHandleW( L"combase.dll" ), "WindowsCreateString" );
+    said( "RoInitialize", pRoInitialize( RO_INIT_SINGLETHREADED ) );
+    SetProcessDPIAware();
+    SetDllDirectoryW( argv[1] );
+    for (i = 0; i < ARRAYSIZE(libraries); i++)
+    {
+        swprintf( path, MAX_PATH, L"%ls\\%ls", argv[1], libraries[i] );
+        modules[i] = LoadLibraryExW( path, NULL, LOAD_WITH_ALTERED_SEARCH_PATH );
+        printf( "wc: %s %ls, error %lu\n", modules[i] ? "ok" : "BAD", libraries[i], modules[i] ? 0 : GetLastError() );
+        if (!modules[i]) bad++;
+    }
+    fflush( stdout );
+
+    cls.hInstance = GetModuleHandleW( NULL );
+    RegisterClassW( &cls );
+    hwnd = CreateWindowW( L"winuicomp", L"winuicomp", WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN | WS_VISIBLE, 100, 100, 700, 500, 0, 0, 0, 0 );
+
+    if ((statics = query( factory( L"Microsoft.UI.Dispatching.DispatcherQueueController" ),
+                          L"{f18d6145-722b-593d-bcf2-a61e713f0037}", "queue statics" )))
+        said( "CreateOnCurrentThread", CALL( statics, 7, &controller ) );
+    pump( 200 );
+
+    if ((statics = factory( L"Microsoft.UI.Composition.Compositor" )))
+    {
+        hr = CALL( statics, 6, &inst );
+        said( "new Compositor", hr );
+        if (FAILED(hr)) inst = NULL;
+    }
+    if (!(compositor = query( inst, L"{95213c13-c4cb-57de-b267-d21ab901ae38}", "ICompositor" ))) goto done;
+    pump( 500 );
+
+    said( "CreateSpriteVisual", CALL( compositor, 22, &sprite ) );
+    if (!(visual = query( sprite, L"{c0eeab6c-c897-5ac6-a1c9-63abd5055b9b}", "IVisual" ))) goto done;
+    said( "put_Size", ((HRESULT (WINAPI *)( void *, vec2 ))(*(void ***)visual)[36])( visual, size ) );
+    said( "CreateColorBrush", CALL( compositor, 8, 0x40a020ffu, &brush ) );  /* A, R, G, B from the lowest byte */
+    if (brush)
+    {
+        void *mine = query( sprite, L"{7e964632-45e4-5761-806d-5b4022c14f26}", "ISpriteVisual" );
+        brush_base = query( brush, L"{483924e7-99a5-5377-968b-dec6d40bbccd}", "ICompositionBrush" );
+        if (mine && brush_base) said( "put_Brush", CALL( mine, 7, brush_base ) );
+    }
+    pump( 500 );
+
+    if ((statics = query( factory( L"Microsoft.UI.Content.ContentIsland" ), L"{7b9eb7cc-8c43-5e0a-ab23-ab48628fd223}", "island statics" )))
+        said( "ContentIsland.Create", CALL( statics, 6, visual, &island ) );
+    if ((statics = query( factory( L"Microsoft.UI.Content.DesktopChildSiteBridge" ), L"{ab6b82de-6a47-5de3-a860-613c8db679ab}", "bridge statics" )))
+        said( "DesktopChildSiteBridge.Create", CALL( statics, 6, compositor, (UINT64)(ULONG_PTR)hwnd, &bridge ) );
+    if ((site = query( bridge, L"{f0ae8750-905c-50a2-8a12-4545c6245bb4}", "IDesktopSiteBridge" )) && island)
+    {
+        said( "Connect", CALL( site, 9, island ) );
+        said( "MoveAndResize", CALL( site, 13, &place ) );
+        said( "Show", CALL( site, 17 ) );
+    }
+done:
+    printf( "wc: %d bad\nwc: shown\n", bad );
+    fflush( stdout );
+    pump( 25000 );
+    return bad != 0;
+}
