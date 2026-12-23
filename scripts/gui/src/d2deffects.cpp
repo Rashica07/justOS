@@ -6,7 +6,10 @@
 #include <windows.h>
 #include <initguid.h>
 #include <d3d11.h>
+#include <d3d11_4.h>
+#include <d3d11shader.h>
 #include <dxgi.h>
+#include <dxgi1_5.h>
 #include <d2d1.h>
 #include <wincodec.h>
 #include <d2d1_1.h>
@@ -520,6 +523,7 @@ struct mine
     float tint[4];
 };
 static int alive, prepared;
+static const char *profile = "ps_4_0";
 static struct mine *from_transform(void *p) { return (struct mine *)((char *)p - offsetof(struct mine, transform)); }
 
 static HRESULT WINAPI impl_QueryInterface(struct mine *m, REFIID iid, void **out)
@@ -540,6 +544,45 @@ static ULONG WINAPI impl_Release(struct mine *m)
     }
     return r;
 }
+
+/* The later revisions of the context an effect is given: Paint.NET's effects
+ * all ask for the second. */
+static void context_revisions(IUnknown *context)
+{
+    static const GUID iid_1 = {0x84ab595a, 0xfc81, 0x4546, {0xba, 0xcd, 0xe8, 0xef, 0x4d, 0x8a, 0xbe, 0x7a}};
+    static const GUID iid_2 = {0x577ad2a0, 0x9fc7, 0x4dda, {0x8b, 0x18, 0xda, 0xb8, 0x10, 0x14, 0x00, 0x52}};
+    static const UINT32 extents[3] = {2, 2, 2}, strides[2] = {8, 16};
+    static const struct { float xy[8]; UINT32 gamma; } srgb = {{.64f, .33f, .30f, .60f, .15f, .06f, .9505f, 1.089f}, 0};
+    static bool looked;
+    BYTE data[32] = {0};
+    IUnknown *c1 = NULL, *c2 = NULL, *made;
+
+    if (looked) return;
+    looked = true;
+    context->QueryInterface(iid_1, (void **)&c1);
+    context->QueryInterface(iid_2, (void **)&c2);
+    check_true("effect context 1", c1 != NULL);
+    check_true("effect context 2", c2 != NULL);
+    if (c1)
+    {
+        made = NULL;
+        check_true("its lookup table", SUCCEEDED(COM(c1, 24, (void *, UINT32, const UINT32 *, const BYTE *, UINT32, const UINT32 *, IUnknown **))
+                (c1, D2D1_BUFFER_PRECISION_8BPC_UNORM, extents, data, sizeof(data), strides, &made)) && made);
+        if (made) made->Release();
+        c1->Release();
+    }
+    if (c2)
+    {
+        made = NULL;
+        check_true("its scRGB colours", SUCCEEDED(COM(c2, 25, (void *, UINT32, IUnknown **))(c2, 1, &made)) && made);
+        if (made) made->Release();
+        made = NULL;
+        check_true("its simple profile", SUCCEEDED(COM(c2, 26, (void *, const void *, IUnknown **))(c2, &srgb, &made)) && made);
+        if (made) made->Release();
+        c2->Release();
+    }
+}
+
 static HRESULT WINAPI impl_Initialize(struct mine *m, void *context, void *graph)
 {
     HRESULT (WINAPI *compile)(const void *, SIZE_T, const char *, const void *, void *, const char *, const char *, UINT, UINT, ID3D10Blob **, ID3D10Blob **);
@@ -547,7 +590,7 @@ static HRESULT WINAPI impl_Initialize(struct mine *m, void *context, void *graph
     HRESULT hr;
 
     compile = (decltype(compile))GetProcAddress(LoadLibraryA("d3dcompiler_47.dll"), "D3DCompile");
-    if (!compile || FAILED(hr = compile(shader_code, sizeof(shader_code) - 1, NULL, NULL, NULL, "main", "ps_4_0", 0, 0, &code, NULL)))
+    if (!compile || FAILED(hr = compile(shader_code, sizeof(shader_code) - 1, NULL, NULL, NULL, "main", profile, 0, 0, &code, NULL)))
     {
         printf("BAD D3DCompile\n");
         return E_FAIL;
@@ -555,6 +598,7 @@ static HRESULT WINAPI impl_Initialize(struct mine *m, void *context, void *graph
     hr = COM(context, 11, (void *, REFGUID, const BYTE *, UINT32))(context, shader_id, code->GetBufferPointer(), code->GetBufferSize());
     code->Release();
     if (FAILED(hr)) return hr;
+    context_revisions((IUnknown *)context);
     return COM(graph, 4, (void *, void *))(graph, &m->transform);
 }
 static HRESULT WINAPI impl_PrepareForRender(struct mine *m, UINT type)
@@ -639,6 +683,51 @@ static void custom(void)
     ((IUnknown *)f)->Release();
     ((IUnknown *)e)->Release();
     check_true("own effect freed", alive == 0);
+
+    /* On a device of Direct2D's own, with a shader of model 5: how Paint.NET
+     * paints its windows. */
+    {
+        D2D1_RENDER_TARGET_PROPERTIES props = {D2D1_RENDER_TARGET_TYPE_DEFAULT, {DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED}, 96, 96};
+        BITMAPINFO info = {{sizeof(BITMAPINFOHEADER), 32, -32, 1, 32, BI_RGB}};
+        D2D1_BITMAP_PROPERTIES bp = {{DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED}, 96, 96};
+        ID2D1DCRenderTarget *painter = NULL;
+        ID2D1DeviceContext *own = NULL;
+        ID2D1Bitmap *picture = NULL;
+        RECT all = {0, 0, 32, 32};
+        HDC hdc = CreateCompatibleDC(NULL);
+        D2D1_COLOR_F black = {0, 0, 0, 1};
+        D2D1_SIZE_U size = {16, 16};
+        DWORD *bits = NULL, green[256];
+        HBITMAP dib = CreateDIBSection(hdc, &info, DIB_RGB_COLORS, (void **)&bits, NULL, 0);
+        int i;
+
+        for (i = 0; i < 256; ++i) green[i] = 0xff00ff00;
+        SelectObject(hdc, dib);
+        profile = "ps_5_0";
+        hr = factory->CreateDCRenderTarget(&props, &painter);
+        if (painter) painter->BindDC(hdc, &all);
+        if (painter) painter->QueryInterface(IID_ID2D1DeviceContext, (void **)&own);
+        e = NULL;
+        if (own) hr = own->CreateEffect(CLSID_Mine, &e);
+        check_true("own effect of model 5", SUCCEEDED(hr) && e);
+        if (e && SUCCEEDED(own->CreateBitmap(size, green, 64, &bp, &picture)))
+        {
+            e->SetInput(0, picture);
+            own->BeginDraw();
+            own->Clear(&black);
+            own->DrawImage(e);
+            check_true("its drawing", SUCCEEDED(own->EndDraw()));
+            GdiFlush();
+            check_true("its pixels", (bits[8 * 32 + 1] & 0xffffff) == 0xffffff && (bits[8 * 32 + 10] & 0xffffff) == 0x00ff00
+                    && !(bits[8 * 32 + 20] & 0xffffff));
+        }
+        if (picture) picture->Release();
+        if (e) ((IUnknown *)e)->Release();
+        if (own) own->Release();
+        if (painter) painter->Release();
+        DeleteDC(hdc); DeleteObject(dib);
+        profile = "ps_4_0";
+    }
 }
 
 static ID2D1CommandList *list(void)
@@ -655,6 +744,44 @@ static ID2D1CommandList *list(void)
     l->Close();
     dc->SetTarget((ID2D1Image *)target);
     return l;
+}
+
+/* A list made the target in the middle of drawing, as Paint.NET's buttons do. */
+static void list_while_drawing(void)
+{
+    ID2D1Brush *blue = solid(0, 0, 1, 1), *green = solid(0, 1, 0, 1), *red = solid(1, 0, 0, 1);
+    ID2D1CommandList *l = NULL, *empty = NULL;
+    ID2D1Image *image = NULL;
+
+    dc->CreateCommandList(&l);
+    dc->CreateCommandList(&empty);
+    begin(0, 0, 0, 0);
+    fill(green, 0, 0, 64, 4);
+    dc->SetTarget((ID2D1Image *)l);
+    fill(blue, 4, 8, 12, 16);
+    dc->SetTarget((ID2D1Image *)target);
+    fill(green, 0, 60, 64, 64);
+    dc->SetTarget((ID2D1Image *)l);
+    fill(red, 20, 8, 28, 16);
+    check_true("a list's Close", l->Close() == S_OK);
+    dc->GetTarget(&image);
+    check_true("closed, no target", !image);
+    if (image) image->Release();
+    dc->SetTarget((ID2D1Image *)target);
+    draw_mode(l, 0, 0, D2D1_COMPOSITE_MODE_SOURCE_OVER);
+    end();
+    check("before the list", 40, 2, 0xff00ff00, 1); check("between", 40, 62, 0xff00ff00, 1);
+    check("in the list", 8, 12, 0xff0000ff, 1); check("in the list again", 24, 12, 0xffff0000, 1); check("not in the list", 40, 12, 0, 1);
+    check_true("closed twice", l->Close() == D2DERR_WRONG_STATE);
+    check_true("an empty list's Close", empty->Close() == S_OK);
+
+    dc->BeginDraw();
+    dc->SetTarget((ID2D1Image *)l);
+    check_true("a closed list as the target", dc->EndDraw(NULL, NULL) == D2DERR_WRONG_STATE);
+    dc->SetTarget((ID2D1Image *)target);
+    begin(0, 0, 0, 0); draw_mode(l, 0, 0, D2D1_COMPOSITE_MODE_SOURCE_OVER); end();
+    check("the list still", 8, 12, 0xff0000ff, 1);
+    l->Release(); empty->Release(); blue->Release(); green->Release(); red->Release();
 }
 
 static void lists_and_layers(void)
@@ -921,6 +1048,243 @@ static void geometries(void)
     path->Release();
 }
 
+/* Direct3D's newer interfaces, which Paint.NET asks its device for. */
+static void newer_interfaces(void)
+{
+    D3D11_RASTERIZER_DESC2 rd = {}, got;
+    D3D11_TEXTURE2D_DESC td = {4, 4, 1, 1, DXGI_FORMAT_B8G8R8A8_UNORM, {1, 0}, D3D11_USAGE_DEFAULT, D3D11_BIND_RENDER_TARGET};
+    const FLOAT red[4] = {1, 0, 0, 1};
+    ID3D11RasterizerState2 *rs = NULL, *again = NULL;
+    ID3D11DeviceContext4 *ctx = NULL;
+    ID3D11DeviceContext3 *imm3 = NULL, *deferred = NULL;
+    ID3D11CommandList *list = NULL;
+    D3D11_MAPPED_SUBRESOURCE map;
+    ID3D11Texture2D *t = NULL, *read = NULL;
+    ID3D11RenderTargetView *rtv = NULL;
+    ID3D11Device5 *dev = NULL;
+    IDXGIDevice4 *dxgi4 = NULL;
+    HANDLE event;
+
+    check_true("ID3D11Device5", SUCCEEDED(d3d->QueryInterface(IID_ID3D11Device5, (void **)&dev)) && dev);
+    if (!dev) return;
+    check_true("IDXGIDevice4", SUCCEEDED(dev->QueryInterface(IID_IDXGIDevice4, (void **)&dxgi4)) && dxgi4);
+    if (dxgi4)
+    {
+        IDXGIResource *res = NULL;
+        DXGI_RECLAIM_RESOURCE_RESULTS result = (DXGI_RECLAIM_RESOURCE_RESULTS)9;
+        tex->QueryInterface(IID_IDXGIResource, (void **)&res);
+        check_true("offer and reclaim", res && SUCCEEDED(dxgi4->OfferResources1(1, &res, DXGI_OFFER_RESOURCE_PRIORITY_NORMAL, 0))
+                && SUCCEEDED(dxgi4->ReclaimResources1(1, &res, &result)) && result == DXGI_RECLAIM_RESOURCE_RESULT_OK);
+        if (res) res->Release();
+        dxgi4->Release();
+    }
+    dev->GetImmediateContext3(&imm3);
+    check_true("GetImmediateContext3", imm3 && (void *)imm3 == (void *)imm);
+    check_true("ID3D11DeviceContext4", SUCCEEDED(imm->QueryInterface(IID_ID3D11DeviceContext4, (void **)&ctx)) && ctx);
+    rd.FillMode = D3D11_FILL_SOLID; rd.CullMode = D3D11_CULL_BACK; rd.DepthClipEnable = TRUE; rd.DepthBias = 7;
+    check_true("CreateRasterizerState2", SUCCEEDED(dev->CreateRasterizerState2(&rd, &rs)) && rs);
+    if (rs)
+    {
+        rs->GetDesc2(&got);
+        check_true("GetDesc2", got.DepthBias == 7 && got.CullMode == D3D11_CULL_BACK && !got.ConservativeRaster);
+        dev->CreateRasterizerState2(&rd, &again);
+        check_true("the same state twice", again == rs);
+    }
+    dev->CreateTexture2D(&td, NULL, &t);
+    td.Usage = D3D11_USAGE_STAGING; td.BindFlags = 0; td.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+    dev->CreateTexture2D(&td, NULL, &read);
+    dev->CreateRenderTargetView((ID3D11Resource *)t, NULL, &rtv);
+    check_true("CreateDeferredContext3", SUCCEEDED(dev->CreateDeferredContext3(0, &deferred)) && deferred);
+    if (deferred && ctx && rtv && read)
+    {
+        deferred->ClearRenderTargetView(rtv, red);
+        deferred->CopyResource((ID3D11Resource *)read, (ID3D11Resource *)t);
+        check_true("FinishCommandList", SUCCEEDED(deferred->FinishCommandList(FALSE, &list)) && list);
+        if (list) ctx->ExecuteCommandList(list, FALSE);
+        event = CreateEventA(NULL, TRUE, FALSE, NULL);
+        ctx->Flush1(D3D11_CONTEXT_TYPE_ALL, event);
+        check_true("Flush1's event", WaitForSingleObject(event, 5000) == WAIT_OBJECT_0);
+        CloseHandle(event);
+        if (SUCCEEDED(ctx->Map((ID3D11Resource *)read, 0, D3D11_MAP_READ, 0, &map)))
+        {
+            check_true("what the deferred context drew", *(DWORD *)map.pData == 0xffff0000);
+            ctx->Unmap((ID3D11Resource *)read, 0);
+        }
+        else check_true("Map", 0);
+    }
+    if (list) list->Release();
+    if (deferred) deferred->Release();
+    if (rtv) rtv->Release();
+    if (read) read->Release();
+    if (t) t->Release();
+    if (again) again->Release();
+    if (rs) rs->Release();
+    if (ctx) ctx->Release();
+    if (imm3) imm3->Release();
+    dev->Release();
+}
+
+/* What a compiled shader says it needs, which Paint.NET asks of each of its own. */
+static void shader_needs(void)
+{
+    static const struct { const char *profile; D3D_FEATURE_LEVEL level; } profiles[] =
+    {
+        {"ps_4_0", D3D_FEATURE_LEVEL_10_0}, {"ps_4_1", D3D_FEATURE_LEVEL_10_1}, {"ps_5_0", D3D_FEATURE_LEVEL_11_0},
+    };
+    static const GUID iid = {0x8d536ca1, 0x0cca, 0x4956, {0xa8, 0x37, 0x78, 0x69, 0x63, 0x75, 0x55, 0x84}};
+    static const char code[] = "float4 main(float4 p : SV_POSITION) : SV_TARGET { return p; }";
+    HRESULT (WINAPI *compile)(const void *, SIZE_T, const char *, const void *, void *, const char *, const char *, UINT, UINT, ID3D10Blob **, ID3D10Blob **);
+    HRESULT (WINAPI *reflect)(const void *, SIZE_T, REFIID, void **);
+    HMODULE compiler = LoadLibraryA("d3dcompiler_47.dll");
+    unsigned int i;
+
+    HRESULT (WINAPI *declare)(void) = (decltype(declare))GetProcAddress(GetModuleHandleA("dxgi.dll"), "DXGIDeclareAdapterRemovalSupport");
+    check_true("removal of a card", declare && declare() == S_OK && declare() != S_OK);
+
+    compile = (decltype(compile))GetProcAddress(compiler, "D3DCompile");
+    reflect = (decltype(reflect))GetProcAddress(compiler, "D3DReflect");
+    for (i = 0; i < sizeof(profiles) / sizeof(*profiles); ++i)
+    {
+        ID3D11ShaderReflection *reflection = NULL;
+        D3D_FEATURE_LEVEL level = (D3D_FEATURE_LEVEL)0;
+        ID3D10Blob *blob = NULL;
+
+        compile(code, sizeof(code) - 1, NULL, NULL, NULL, "main", profiles[i].profile, 0, 0, &blob, NULL);
+        if (blob) reflect(blob->GetBufferPointer(), blob->GetBufferSize(), iid, (void **)&reflection);
+        check_true(profiles[i].profile, reflection && SUCCEEDED(reflection->GetMinFeatureLevel(&level))
+                && level == profiles[i].level && !reflection->GetRequiresFlags());
+        if (reflection) reflection->Release();
+        if (blob) blob->Release();
+    }
+}
+
+/* The pixels of a WIC bitmap that a program holds locked, and the colours a WIC
+ * format is in: Paint.NET draws its background and makes its profiles so. */
+static void wic_pixels(void)
+{
+    static const D2D1_BITMAP_PROPERTIES any = {{DXGI_FORMAT_UNKNOWN, D2D1_ALPHA_MODE_UNKNOWN}, 96, 96};
+    static DWORD colours[8 * 8];
+    IWICImagingFactory *wic = NULL;
+    IWICBitmap *picture = NULL;
+    IWICBitmapLock *lock = NULL;
+    ID2D1Bitmap *shared = NULL;
+    WICRect all = {0, 0, 8, 8};
+    HRESULT hr;
+    int i;
+
+    CoInitializeEx(NULL, COINIT_MULTITHREADED);
+    CoCreateInstance(CLSID_WICImagingFactory, NULL, CLSCTX_INPROC_SERVER, IID_IWICImagingFactory, (void **)&wic);
+    check_true("WIC", wic != NULL);
+    if (!wic) return;
+    for (i = 0; i < 64; ++i) colours[i] = i % 8 < 4 ? 0xffff0000 : 0x80008000;
+    wic->CreateBitmapFromMemory(8, 8, GUID_WICPixelFormat32bppPBGRA, 32, sizeof(colours), (BYTE *)colours, &picture);
+    if (picture) picture->Lock(&all, WICBitmapLockRead, &lock);
+    check_true("a lock", lock != NULL);
+    if (lock)
+    {
+        hr = dc->CreateSharedBitmap(IID_IWICBitmapLock, lock, &any, &shared);
+        check_true("a bitmap of a lock", SUCCEEDED(hr) && shared);
+        lock->Release();
+        if (shared)
+        {
+            D2D1_RECT_F to = rc(10, 10, 18, 18);
+            begin(0, 0, 0, 0); dc->DrawBitmap(shared, &to, 1, D2D1_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR, NULL); end();
+            check("locked pixels", 11, 12, 0xffff0000, 1); check("locked pixels", 16, 17, 0x80008000, 1);
+            check("locked pixels", 19, 12, 0, 0);
+            shared->Release();
+        }
+    }
+    if (picture) picture->Release();
+
+    /* The colour wheel's have more bits. */
+    {
+        static float deep[4 * 4 * 4];
+        for (i = 0; i < 16; ++i) { deep[i * 4 + 2] = 1; deep[i * 4 + 3] = 1; }
+        picture = NULL; lock = NULL; shared = NULL; all.Width = all.Height = 4;
+        wic->CreateBitmapFromMemory(4, 4, GUID_WICPixelFormat128bppPRGBAFloat, 64, sizeof(deep), (BYTE *)deep, &picture);
+        if (picture) picture->Lock(&all, WICBitmapLockRead, &lock);
+        hr = lock ? dc->CreateSharedBitmap(IID_IWICBitmapLock, lock, &any, &shared) : E_FAIL;
+        check_true("a bitmap of floats", SUCCEEDED(hr) && shared);
+        if (shared)
+        {
+            D2D1_RECT_F to = rc(10, 10, 14, 14);
+            begin(0, 0, 0, 0); dc->DrawBitmap(shared, &to, 1, D2D1_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR, NULL); end();
+            check("floats", 12, 12, 0xff0000ff, 1);
+            shared->Release();
+        }
+        if (lock) lock->Release();
+        if (picture) picture->Release();
+    }
+
+    for (i = 0; i < 2; ++i)
+    {
+        IWICComponentInfo *component = NULL;
+        IWICPixelFormatInfo *format = NULL;
+        IWICColorContext *context = NULL;
+        WICColorContextType type = WICColorContextUninitialized;
+        BYTE profile[8192] = {0};
+        UINT size = 0;
+
+        wic->CreateComponentInfo(i ? GUID_WICPixelFormat128bppRGBAFloat : GUID_WICPixelFormat32bppPBGRA, &component);
+        if (component) component->QueryInterface(IID_IWICPixelFormatInfo, (void **)&format);
+        hr = format ? format->GetColorContext(&context) : E_FAIL;
+        check_true(i ? "a linear format's colours" : "a format's colours", SUCCEEDED(hr) && context
+                && SUCCEEDED(context->GetType(&type)) && type == WICColorContextProfile
+                && SUCCEEDED(context->GetProfileBytes(sizeof(profile), profile, &size)) && size > 128
+                && !memcmp(profile + 36, "acsp", 4) && (UINT)(profile[2] << 8 | profile[3]) == size
+                /* the curve of a linear one has no points */
+                && (i ? size < 1000 : size > 1000));
+        if (context) context->Release();
+        if (format) format->Release();
+        if (component) component->Release();
+    }
+    wic->Release();
+}
+
+/* Drawing on a GDI device context goes over what it has, whichever interface
+ * of the target begins it. */
+static void device_contexts(void)
+{
+    D2D1_RENDER_TARGET_PROPERTIES desc = {D2D1_RENDER_TARGET_TYPE_DEFAULT, {DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED}};
+    BITMAPINFO info = {{sizeof(BITMAPINFOHEADER), N, -N, 1, 32, BI_RGB}};
+    RECT whole = {0, 0, N, N}, part = {16, 16, 48, 48};
+    HDC hdc = CreateCompatibleDC(NULL);
+    D2D1_COLOR_F blue = col(0, 0, 1, 1);
+    ID2D1DCRenderTarget *rt;
+    ID2D1DeviceContext *context;
+    HBITMAP bitmap;
+    HBRUSH red = CreateSolidBrush(RGB(255, 0, 0));
+    DWORD *bits;
+    int i;
+
+    bitmap = CreateDIBSection(NULL, &info, DIB_RGB_COLORS, (void **)&bits, NULL, 0);
+    SelectObject(hdc, bitmap);
+    if (FAILED(factory->CreateDCRenderTarget(&desc, &rt))) { check_true("a target for a device context", 0); return; }
+    check_true("its ID2D1DeviceContext", SUCCEEDED(rt->QueryInterface(IID_ID2D1DeviceContext, (void **)&context)));
+    for (i = 0; i < 2; ++i)
+    {
+        ID2D1RenderTarget *drawn = i ? (ID2D1RenderTarget *)context : (ID2D1RenderTarget *)rt;
+        ID2D1SolidColorBrush *brush;
+
+        FillRect(hdc, &whole, red);
+        check_true("BindDC", SUCCEEDED(rt->BindDC(hdc, &part)));
+        drawn->BeginDraw();
+        drawn->CreateSolidColorBrush(&blue, NULL, &brush);
+        drawn->FillRectangle(rc(4, 4, 12, 12), brush);
+        check_true("EndDraw", SUCCEEDED(drawn->EndDraw(NULL, NULL)));
+        brush->Release();
+        GdiFlush();
+        check_true(i ? "begun by the context: what is drawn" : "what is drawn", (bits[24 * N + 24] & 0xffffff) == 0x0000ff);
+        check_true(i ? "begun by the context: what was there" : "what was there", (bits[40 * N + 40] & 0xffffff) == 0xff0000);
+        check_true("outside", (bits[4 * N + 4] & 0xffffff) == 0xff0000);
+    }
+    context->Release();
+    rt->Release();
+    DeleteDC(hdc);
+    DeleteObject(bitmap);
+    DeleteObject(red);
+}
+
 int main(void)
 {
     HRESULT (WINAPI *create)(D2D1_FACTORY_TYPE, REFIID, const D2D1_FACTORY_OPTIONS *, void **);
@@ -954,9 +1318,14 @@ int main(void)
     newer_effects();
     lifetimes();
     custom();
+    list_while_drawing();
     lists_and_layers();
     gradients_and_masks();
     geometries();
+    newer_interfaces();
+    wic_pixels();
+    device_contexts();
+    shader_needs();
     printf("d2deffects: %d checks, %d bad\n", done, bad);
     return bad;
 }

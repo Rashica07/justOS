@@ -64,6 +64,8 @@
 #    authentication, as the server's registration does, instead of failing
 #    with 1747: Microsoft 365's installer (OfficeClickToRun) talks so
 #    between its own processes;
+#  - failfast-says-why.patch: a program that ends by RaiseFailFastException
+#    leaves in the log the code, its parameters and where it was called from;
 #  - riched20-readable-text.patch: a document's text colour that its
 #    background hides (black RTF licences on the dark theme) takes the
 #    theme's text colour;
@@ -118,13 +120,66 @@
 #    it at start) from the Windows zones, with IANA names mapped as CLDR does;
 #  - d3d11-shared-resources.patch: textures shared by handle between the
 #    Direct3D devices of a program (Office draws on one, composes on another);
+#  - d3d11-version5.patch: the device and its context up to ID3D11Device5 and
+#    ID3D11DeviceContext4, as in the newer Wine (its d3d11 as a whole needs its
+#    wined3d too), with the contexts, Flush1 and rasterizer states working and
+#    fences, tiles and the views' newer descriptions refused; Paint.NET closed
+#    without them;
 #  - dxgi-sequential-keep-contents.patch: after a present the back buffer of a
 #    sequential swap chain holds the frame presented, which Office draws on;
+#  - dxgi-version5.patch: the DXGI device up to IDXGIDevice4; memory offered
+#    is never taken, so what is reclaimed is as it was;
 #  - dxgi-warp-adapter.patch: EnumWarpAdapter gives the first adapter; Paint.NET
 #    stopped without one;
 #  - windows.web-json.patch: Windows's JSON classes (Windows.Data.Json), with
 #    which the steps of PowerToys' setup write settings; objects and arrays
 #    returned E_NOTIMPL;
+#  - d3dcompiler-min-feature-level.patch: the least card a compiled shader
+#    needs and the features it asks for (ID3D11ShaderReflection), which
+#    Paint.NET's effects ask of each of their shaders;
+#  - dxgi-removal-support.patch: a program can say that it copes with a card
+#    which goes away, and ask whether an output puts pictures together;
+#  - ntdll-active-context-information.patch: a function of ntdll.dll without
+#    which WinUI 3 programs end, as Wine 11 has it;
+#  - winui3-ui-settings.patch: windows.ui.dll as in Wine 11: programs can ask
+#    to be told of new colours, and whether the contrast is high;
+#  - windowscodecs-format-colors.patch: the colours (an ICC profile) a pixel
+#    format is in, sRGB or scRGB; without, those of Paint.NET's effects that
+#    convert colours were not made;
+#  - winui3-small-classes.patch: two classes PowerToys ended without: the
+#    virtual desktops (IVirtualDesktopManager: there is one, with every window
+#    on it) in shell32.dll, Windows.UI.ColorHelper and Colors in windows.ui.dll;
+#  - winui3-windows-app-sdk.patch (with bcp47mrm, elscore, ninput, dcomp,
+#    profapi, wintypes, dwmapi and apisetschema, also built here): what else
+#    those libraries import and Wine 10.0 has only as a stub that ends the
+#    program, or not at all. ntdll's generic tables and fast activation of
+#    contexts are of Wine 11; combase keeps errors with their message;
+#  - winui3-windows-ui-composition.patch: DirectComposition (dcomp.dll), which
+#    Wine has only as a stub: windows drawn as trees of visuals, by Direct2D,
+#    with swap chains for composition (dxgi), surfaces and clips; and on it
+#    the classes of Windows.UI.Composition that show a swap chain or a colour
+#    in a window, which Paint.NET's canvas is. Animations are at their end at
+#    once, and the methods are in the order of Microsoft's headers;
+#  - winui3-windows-ui-visual2.patch: a visual's size and place as a part of
+#    its parent's (the root's: of the window's), laid out again with it, which
+#    the Windows App SDK asks its containers for, and ICompositor5;
+#  - winui3-windows-zz-feedback.patch: user32 has the settings of the marks
+#    under a finger (there are none), which Paint.NET calls for each window;
+#  - winui3-windows-zz-ports.patch: the context sent with an ALPC request comes
+#    back with its reply; WINEDEBUG=+alpc shows the messages;
+#  - winui3-windows-waits.patch: a wait completion packet lets its object go
+#    when the wait is over; what is sent at an ALPC port that clients connect to
+#    comes back to it, and a refused message is logged;
+#  - winui3-wait-ports.patch: ntdll.dll has ALPC ports, which carry messages within
+#    a process: every WinUI 3 program makes one, connects to it, and ends
+#    without. The attributes of messages are of Wine 11. The wineserver has
+#    the directory of their names, \RPC Control;
+#  - winui3-wait-packets.patch: what the libraries of WinUI 3 (the Windows
+#    App SDK: PowerToys' windows) call and Wine lacks, where the program
+#    ended: wait completion packets, in ntdll.dll on its thread pool (the
+#    system calls' numbers stay those of Debian's ntdll.so), and small
+#    answers of kernelbase, user32, uxtheme, shcore and powrprof (no
+#    packages, no animations in the themes); ALPC only says it is not there;
 #  - uianimation-animate.patch: Windows's animations (UIAnimation), which
 #    Paint.NET's controls fade with; Wine's returned E_NOTIMPL;
 #  - windows-storage-datawriter.patch: Windows.Storage.Streams.DataWriter,
@@ -164,6 +219,9 @@
 #    which Wine 10.0's Wayland driver did not have: text copied in a Windows
 #    program goes to justOS's clipboard (through justwl's data device) and
 #    text copied in justOS comes into Windows programs;
+#  - winewayland-placement.patch (the same winewayland.so): the owner of a
+#    window and its place over it go to justwl, and to the desktop (Paint.NET's
+#    tools were piled up in a corner);
 #  - winewayland-minimize.patch (the same winewayland.so): a minimized
 #    window is minimized on the desktop (it stayed there as an empty frame
 #    of 160x24, its iconic caption) and restored when the desktop gives it
@@ -202,6 +260,20 @@
 #    input is taken away (Paint.NET). No Wine draws effects, layers,
 #    blend modes or dashed lines, nor combines geometries:
 #    newer/d2d1/effect_render.c, effect_objects.c and geometry_ops.c do.
+#    newer/d2d1-newer-context.patch: the later revisions of the context that a
+#    program's own effects are given (ID2D1EffectContext1 and 2); each of
+#    Paint.NET's asks for the second, and none was made without;
+#    newer/d2d1-own-device.patch: the device Direct2D makes for itself is the
+#    best the card can do, as on Windows, not one of Direct3D 10.0, which
+#    refuses shaders of model 5 (Paint.NET's);
+#    newer/d2d1-target-lists.patch: a command list may become the target while
+#    drawing, takes commands until it is closed, and then is no target any more
+#    (Paint.NET's buttons ended the program);
+#    newer/d2d1-text-on-dc.patch: drawing on a GDI device context goes over
+#    what it has, also when begun through ID2D1DeviceContext (the black boxes
+#    behind the texts of Paint.NET's menus);
+#    newer/d2d1-shared-locks.patch: bitmaps of the locked pixels of a WIC
+#    bitmap (CreateSharedBitmap), with which Paint.NET draws its background;
 #
 # The DLLs in DLLS32 are built for 32-bit programs too (i386-windows, used
 # by 32-bit programs in Wine's WoW64 mode), with a MinGW compiler for i686
@@ -242,7 +314,7 @@ NEWER=11.23
 NEWER_SUM=b3eeee8837383b3eefb65e5b95851a2568d1dc54702cb100207dd0082b1a227f
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32 uianimation windows.web"
+DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32 uianimation windows.web uxtheme shcore powrprof windows.ui windowscodecs d3dcompiler_47 ninput dcomp profapi bcp47mrm elscore wintypes dwmapi apisetschema"
 DLLS32="ntdll shell32 dwrite riched20 d2d1 comctl32 uianimation"
 PROGRAMS="cmd taskkill winemenubuilder services bcdboot"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows

@@ -995,7 +995,7 @@ impl Desktop {
         self.fx.push(Fx { id, kind, anim: Anim::new(Fx::ms(kind)), snap, at, dock, last: at });
     }
 
-    fn open(&mut self, l: &mut Looper, app: Box<dyn App>, single: bool) -> u32 {
+    fn open(&mut self, l: &mut Looper, mut app: Box<dyn App>, single: bool) -> u32 {
         if single {
             if let Some(id) = self.windows.iter().rev().find(|w| w.app.kind() == app.kind()).map(|w| w.id) {
                 self.raise(l, id);
@@ -1021,8 +1021,13 @@ impl Desktop {
         // losing its bottom; any other fits in the work area.
         let area = if ah > work.h && !app.resizable() { Rect::new(work.x, mon.y + 4, work.w, work.bottom() - mon.y - 4) } else { work };
         let (aw, full_h) = (aw.min(area.w), ah.min(area.h));
+        let at = app.take_place();
         let (x, y) = match parent {
-            Some((r, ..)) => place_over(r, aw, full_h, area),
+            Some((r, ..)) => match at {
+                // Where its program wants it over that window.
+                Some(at) => place_from(r, at, aw, full_h, area),
+                None => place_over(r, aw, full_h, area),
+            },
             // The keyboard on the screen: at the bottom in the middle, over
             // the dock's row, as a tablet's.
             None if app.floating() => (area.x + (area.w - aw) / 2, area.bottom() - full_h - 8),
@@ -3128,6 +3133,13 @@ fn place_over(parent: Rect, w: i32, h: i32, area: Rect) -> (i32, i32) {
     (x.clamp(area.x, (area.right() - w).max(area.x)), y.clamp(area.y, (area.bottom() - h).max(area.y)))
 }
 
+/// Where a window `w` x `h` goes that its program wants at `at` from the
+/// corner of the one it belongs to (`parent`), inside `area`.
+fn place_from(parent: Rect, at: (i32, i32), w: i32, h: i32, area: Rect) -> (i32, i32) {
+    let (x, y) = (parent.x.saturating_add(at.0), parent.y.saturating_add(at.1));
+    (x.clamp(area.x, (area.right() - w).max(area.x)), y.clamp(area.y, (area.bottom() - h).max(area.y)))
+}
+
 /// `a` on the way to `b`, `g` of the way (past 1 overshoots).
 fn glide_rect(a: Rect, b: Rect, g: f32) -> Rect {
     let l = |p: i32, q: i32| round(p as f32 + (q - p) as f32 * g) as i32;
@@ -3629,6 +3641,41 @@ impl Desktop {
                         let before = w.bounds();
                         w.rect = Rect::new(x, y, ow, oh);
                         l.damage(before.union(&w.bounds()));
+                    }
+                }
+                // A window its program made bigger or smaller by itself: its
+                // top left corner stays, if there is room.
+                let grown: Vec<(u32, (i32, i32))> =
+                    self.windows.iter_mut().filter_map(|w| w.app.take_grown().map(|s| (w.id, s))).collect();
+                for (id, (cw, ch)) in grown {
+                    let Some(r) = self.window(id).map(|w| w.rect) else { continue };
+                    let work = self.work_area_on(self.monitor_of(r));
+                    let Some(w) = self.window_mut(id) else { continue };
+                    let before = w.bounds();
+                    if !w.zoomed() && w.snapped.is_none() {
+                        let (ow, oh) = Window::outer_size(cw, ch);
+                        let (ow, oh) = (ow.min(work.w), oh.min(work.h));
+                        let x = r.x.min(work.right() - ow).max(r.x.min(work.x));
+                        let y = r.y.min(work.bottom() - oh).max(r.y.min(work.y));
+                        w.rect = Rect::new(x, y, ow, oh);
+                    }
+                    l.damage_over(before.union(&w.bounds()));
+                }
+                // A window its program moved over the one it belongs to.
+                let moved: Vec<(u32, u64, (i32, i32))> =
+                    self.windows.iter_mut().filter_map(|w| w.app.take_place().map(|at| (w.id, w.app.parent(), at))).collect();
+                for (id, parent, at) in moved {
+                    let Some(up) = self.windows.iter().find(|w| parent != 0 && w.app.ident() == parent).map(|w| w.rect) else { continue };
+                    let Some(r) = self.window(id).filter(|w| !w.zoomed() && w.snapped.is_none()).map(|w| w.rect) else { continue };
+                    let work = self.work_area_on(self.monitor_of(up));
+                    let (x, y) = place_from(up, at, r.w, r.h, work);
+                    if (x, y) == (r.x, r.y) {
+                        continue;
+                    }
+                    if let Some(w) = self.window_mut(id) {
+                        let before = w.bounds();
+                        (w.rect.x, w.rect.y) = (x, y);
+                        l.damage_over(before.union(&w.bounds()));
                     }
                 }
                 // Programs that ended take their windows with them.

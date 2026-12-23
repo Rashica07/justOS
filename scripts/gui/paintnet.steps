@@ -13,10 +13,10 @@ serial export XDG_RUNTIME_DIR=/home/tmp
 serial export WINEDEBUG=err+all,fixme+all,warn+d2d,warn+dxgi,warn+d3d11,warn+d3d
 # What it throws, and what the control that draws calls (scripts/gui/src/nethook.cs).
 serial cd sys:/usr/bin
-serial ./sh -c "cd /usr/lib/wine && export DOTNET_STARTUP_HOOKS='Z:\home\nethook.dll' NETHOOK_OUT='Z:\home\nethook.txt' NETHOOK_TYPES=PaintDotNet.Controls.Direct2DControlImpl; ./wine64 'Z:\home\pdn\paintdotnet.exe' 2>/home/pdn.log; echo pdn-ended=$?" &
+serial ./sh -c "cd /usr/lib/wine && export DOTNET_STARTUP_HOOKS='Z:\home\nethook.dll' NETHOOK_OUT='Z:\home\nethook.txt'; ./wine64 'Z:\home\pdn\paintdotnet.exe' 2>/home/pdn.log; echo pdn-ended=$?" &
 wait 150
 shot paintnet
-serial ./sh -c "echo hooked; cut -c1-300 /home/nethook.txt | head -n 1500"
+serial ./sh -c "echo hooked; grep -v -E '^(method|type|  try|  [0-9a-f]+) ' /home/nethook.txt | cut -c1-600 | tail -n 700"
 wait 30
 serial ./sh -c "echo effects; grep -a -E '(warn|fixme|err):d2d' /home/pdn.log | sed 's/^[0-9a-f]*://; s/fixme/fxm/; s/hr 0x/hr :/g; s/0x[0-9A-Fa-f]*/P/g; s/00000[0-9A-Fa-f]*/P/g' | sort | uniq -c | sort -rn | head -n 120"
 wait 10

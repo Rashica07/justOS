@@ -22,12 +22,14 @@ internal static class StartupHook
 
     public static void Initialize()
     {
-        file = new StreamWriter(Environment.GetEnvironmentVariable("NETHOOK_OUT") ?? "nethook.txt") { AutoFlush = true };
+        // The program may start others, such as the window that says it crashed.
+        file = new StreamWriter(new FileStream(Environment.GetEnvironmentVariable("NETHOOK_OUT") ?? "nethook.txt",
+            FileMode.Append, FileAccess.Write, FileShare.ReadWrite)) { AutoFlush = true };
         foreach (string t in (Environment.GetEnvironmentVariable("NETHOOK_TYPES") ?? "").Split(';'))
             if (t != "") wanted.Add(t);
         AppDomain.CurrentDomain.FirstChanceException += (o, e) => Thrown(e.Exception);
         AppDomain.CurrentDomain.ProcessExit += (o, e) => List();
-        file.WriteLine("nethook: here, " + Environment.Version);
+        file.WriteLine("nethook: here, " + Environment.Version + ", process " + Environment.ProcessId);
     }
 
     static void Thrown(Exception e)

@@ -33,6 +33,8 @@ pub struct Win {
     /// Its handle (also its [`App::ident`]), and its parent's (0: none).
     pub handle: u64,
     pub parent: u64,
+    /// Where it is to go over its parent ([`App::take_place`]).
+    pub place: Option<(i32, i32)>,
     /// The process that made it (0: not known).
     pub pid: u32,
     /// It draws a title row of its own ([`App::own_title`]).
@@ -48,6 +50,8 @@ pub struct Win {
     /// ([`App::take_resize`]).
     pub refit: bool,
     pub resize_to: Option<(i32, i32)>,
+    /// The size the program gave it by itself ([`App::take_grown`]).
+    pub grown: Option<(i32, i32)>,
     /// The see-through margins round the frame (left, top, right, bottom;
     /// units), of a program that draws its own title: [`margins`].
     pub inset: (i32, i32, i32, i32),
@@ -361,6 +365,20 @@ impl App for WlWindow {
 
     fn take_resize(&mut self) -> Option<(i32, i32)> {
         self.win.lock().resize_to.take()
+    }
+
+    fn take_grown(&mut self) -> Option<(i32, i32)> {
+        let mut w = self.win.lock();
+        let (cw, ch) = w.grown.take()?;
+        // Its answer to the size the desktop has now comes again: a window
+        // that stays as it is asks the program for that one.
+        w.area = (0, 0);
+        let (l, t, r, b) = w.inset;
+        Some(((cw - l - r).max(1), (ch - t - b).max(1)))
+    }
+
+    fn take_place(&mut self) -> Option<(i32, i32)> {
+        self.win.lock().place.take()
     }
 
     fn restored(&mut self) {
