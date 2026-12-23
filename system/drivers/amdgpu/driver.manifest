@@ -11,7 +11,7 @@
 # device (Ryzen AI 9 too) come through the pci-vendor rule; RDNA4 and
 # the cards without monitors (Hainan) get their screen under the right name.
 name        = amdgpu
-version     = 0.20.0
+version     = 0.21.0
 class       = display
 description = AMD Radeon graphics (HD 7700 to 7900, R7, R9, Fury, RX 400 to 7000, Ryzen)
 author      = justOS

@@ -40,6 +40,10 @@ const MODE_DVI: u32 = 2;
 const MODE_HDMI: u32 = 3;
 /// The connector's number for the video BIOS.
 const USB_C: u16 = 24;
+/// The lines from here on are the USB4 router's inputs.
+const INPUT_LINES: usize = 16;
+/// The link encoder of a tunnel nothing is sent through.
+pub(crate) const NOWHERE: usize = usize::MAX;
 /// Above this an HDMI link is scrambled, its clock divided by 4 (HDMI 2.0).
 const SCRAMBLED_KHZ: u32 = 340_000;
 
@@ -57,13 +61,16 @@ pub struct Output {
     /// The connector's and the encoder's numbers for the video BIOS.
     object: u8,
     pub(crate) encoder: u8,
-    /// Transmitter, and with it the link encoder and the PHY's PLL.
+    /// Transmitter, and with it the link encoder and the PHY's PLL. A tunnel
+    /// has a link encoder only while it is lit.
     pub phy: usize,
     /// The front end, chosen when the output is lit.
     pub(crate) front: usize,
     /// The DDC and AUX line, and the hot plug pin.
     pub(crate) line: Option<usize>,
     hpd: Option<usize>,
+    /// The USB4 router's input that leads to it, instead of a transmitter.
+    pub(crate) input: Option<usize>,
     /// The fastest DisplayPort rate (kHz of a symbol), and whether the
     /// connector takes HDMI at 6 Gbit/s.
     pub(crate) max_rate: u32,
@@ -114,6 +121,7 @@ pub struct DpSink {
 impl Output {
     pub fn name(&self) -> &'static str {
         match self.kind {
+            _ if self.input.is_some() => "USB4",
             Kind::Dvi => "DVI",
             Kind::Hdmi => "HDMI",
             Kind::Dp => "DisplayPort",
@@ -237,6 +245,7 @@ impl<C: Card> Dcn<C> {
                 phy,
                 line,
                 hpd,
+                input: None,
                 max_rate: if caps & 8 != 0 {
                     810_000
                 } else if caps & 2 != 0 {
@@ -264,6 +273,90 @@ impl<C: Card> Dcn<C> {
             self.note(s);
         }
         Ok(())
+    }
+
+    /// The monitors that may be at the end of a USB4 tunnel: an output for
+    /// each input of the router.
+    pub(crate) fn find_tunnels(&mut self) {
+        let n = self.inputs();
+        for i in 0..n {
+            self.outs.push(Output {
+                kind: Kind::Dp,
+                object: 19,
+                encoder: 0,
+                phy: NOWHERE,
+                line: Some(INPUT_LINES + i),
+                hpd: None,
+                input: Some(i),
+                max_rate: 810_000,
+                hdmi_6g: false,
+                front: 0,
+                ready: false,
+                sink: None,
+                trunk: None,
+                behind: None,
+                branch: false,
+                sinks: None,
+                sinks_seen: None,
+            });
+        }
+        if n != 0 {
+            self.note(format!("{n} DisplayPort inputs of the USB4 router"));
+        }
+    }
+
+    /// The link encoders the firmware sends through tunnels: they run, and
+    /// their own connectors are empty.
+    pub(crate) fn strays(&mut self) -> Vec<usize> {
+        if self.inputs() == 0 {
+            return Vec::new();
+        }
+        let mut list = Vec::new();
+        for n in 0..self.v.regs[crate::dcn_regs::DIG0_DIG_BE_CNTL::REG].len() {
+            if has!(self, DIG0_DIG_BE_CNTL[n]) && self.link_state(n).0 && !self.lit.iter().any(|l| self.outs[l.output].phy == n) {
+                let own = self.outs.iter().position(|o| o.phy == n && o.input.is_none() && o.behind.is_none());
+                if !own.is_some_and(|o| self.plugged(o)) {
+                    list.push(n);
+                }
+            }
+        }
+        list
+    }
+
+    /// The output whose link `o` uses: itself, or the one its hub is on.
+    fn root(&self, o: usize) -> usize {
+        self.outs[o].behind.map_or(o, |b| b.root)
+    }
+
+    fn set_link(&mut self, root: usize, phy: usize) {
+        for i in 0..self.outs.len() {
+            if self.root(i) == root {
+                self.outs[i].phy = phy;
+            }
+        }
+    }
+
+    /// The link encoder for output `o`, about to be lit. Connectors have
+    /// their own; tunnels take one that nobody uses and, if possible, nobody
+    /// is likely to.
+    pub(crate) fn take_link(&mut self, o: usize) -> Result<usize, String> {
+        let root = self.root(o);
+        let used: Vec<(usize, usize)> = self.lit.iter().map(|l| (self.outs[l.output].phy, self.root(l.output))).collect();
+        if self.outs[root].input.is_none() || used.iter().any(|u| u.1 == root) {
+            let phy = self.outs[o].phy;
+            return if used.iter().any(|u| u.0 == phy && u.1 != root) { Err(String::from("a tunnel has its link encoder")) } else { Ok(phy) };
+        }
+        // Which encoders are next to which half of the router.
+        let near = match self.v.name {
+            "3.1.4" | "3.5.0" => self.outs[root].input.map(|i| 2 + i / 2),
+            _ => None,
+        };
+        let wanted = |f: usize| self.outs.iter().any(|o| o.phy == f && o.input.is_none() && (o.sink.is_some() || o.trunk.is_some()));
+        let all = 0..self.v.regs[crate::dcn_regs::DIG0_DIG_BE_CNTL::REG].len();
+        let free = all.filter(|&f| has!(self, DIG0_DIG_BE_CNTL[f]) && !used.iter().any(|u| u.0 == f));
+        let phy = free.min_by_key(|&f| (wanted(f), near.is_some_and(|n| n != f), f)).ok_or("no link encoder is free")?;
+        self.set_link(root, phy);
+        Ok(phy)
     }
 
     fn connectors(&self, start: usize, minor: u8) -> Vec<Connector> {
@@ -349,7 +442,10 @@ impl<C: Card> Dcn<C> {
     // ------------------------------------------------------------------------
     // The monitors
 
-    fn plugged(&mut self, o: usize) -> bool {
+    pub(crate) fn plugged(&mut self, o: usize) -> bool {
+        if let Some(i) = self.outs[o].input {
+            return self.input_plugged(i);
+        }
         match self.outs[o].hpd {
             Some(p) if self.outs[o].kind != Kind::Edp => get!(self, HPD0_DC_HPD_INT_STATUS[p], DC_HPD_SENSE) == 1,
             _ => true,
@@ -371,6 +467,9 @@ impl<C: Card> Dcn<C> {
     pub(crate) fn detect(&mut self, o: usize) -> Option<Sink> {
         let line = self.outs[o].line?;
         let kind = self.outs[o].kind;
+        if self.outs[o].input.is_some() {
+            return self.detect_dp(o, line).map(Sink::Dp);
+        }
         if matches!(kind, Kind::Dp | Kind::Edp) {
             self.pads(line, true);
             let mut sink = self.detect_dp(o, line);
@@ -566,7 +665,7 @@ impl<C: Card> Dcn<C> {
     pub fn poll(&mut self) -> bool {
         let mut changed = false;
         for o in 0..self.outs.len() {
-            if self.outs[o].kind == Kind::Edp || self.outs[o].hpd.is_none() || self.outs[o].behind.is_some() {
+            if self.outs[o].kind == Kind::Edp || self.outs[o].hpd.is_none() && self.outs[o].input.is_none() || self.outs[o].behind.is_some() {
                 continue;
             }
             let there = self.plugged(o);
@@ -604,6 +703,9 @@ impl<C: Card> Dcn<C> {
 
     /// One message: the reply's code and its bytes.
     fn aux(&mut self, n: usize, cmd: u8, address: u32, data: &[u8], want: usize) -> Option<(u8, Vec<u8>)> {
+        if let Some(i) = n.checked_sub(INPUT_LINES) {
+            return self.input_aux(i, cmd, address, data, want);
+        }
         // 2: the panel's microcontroller has it.
         if get!(self, DP_AUX0_AUX_ARB_CONTROL[n], AUX_REG_RW_CNTL_STATUS) == 2 {
             return None;
@@ -656,6 +758,8 @@ impl<C: Card> Dcn<C> {
 
     /// As `aux`, asking again while the monitor is busy or silent.
     fn aux_retry(&mut self, n: usize, cmd: u8, address: u32, data: &[u8], want: usize) -> Option<Vec<u8>> {
+        // The router has asked again by itself.
+        let most = if n < INPUT_LINES { 6 } else { 1 };
         let mut silent = 0;
         for _ in 0..20 {
             match self.aux(n, cmd, address, data, want) {
@@ -663,7 +767,7 @@ impl<C: Card> Dcn<C> {
                 // 2, 8: "later", from the channel or from the I2C behind it.
                 Some((2 | 8, _)) => {}
                 Some(_) => return None,
-                None if silent == 6 => return None,
+                None if silent == most => return None,
                 None => silent += 1,
             }
             self.us(500);
@@ -777,6 +881,13 @@ impl<C: Card> Dcn<C> {
     /// levels.
     fn transmitter(&mut self, o: usize, action: u8, mode: u8, lanes: u32, symbol_khz: u32) -> Result<(), String> {
         let out = &self.outs[o];
+        if let Some(i) = out.input {
+            // The router has the PHY, and its levels are none of ours.
+            return match action {
+                ENABLE | DISABLE => self.input_link(i, out.phy, action == ENABLE, mode as u32, lanes, symbol_khz),
+                _ => Ok(()),
+            };
+        }
         let hpd = out.hpd.map_or(0, |p| p as u32 + 1);
         let mut p = [0u32; 4];
         if self.shared_plls() {
@@ -1083,10 +1194,17 @@ impl<C: Card> Dcn<C> {
         if let Err(e) = self.transmitter(o, DISABLE, mode as u8, 0, 0) {
             self.note(e);
         }
+        if self.outs[o].input.is_some() {
+            set!(self, DP0_DP_LINK_CNTL[phy], DP_LINK_TRAINING_COMPLETE: 0);
+        }
         self.link_enable(phy, false);
         set!(self, DIG0_DIG_BE_CNTL[phy], DIG_FE_SOURCE_SELECT: 0);
         if self.split() {
             set!(self, SYMCLKA_CLOCK_ENABLE[phy], SYMCLKA_CLOCK_ENABLE: 0);
+        }
+        let root = self.root(o);
+        if self.outs[root].input.is_some() {
+            self.set_link(root, NOWHERE);
         }
     }
 
@@ -1095,7 +1213,10 @@ impl<C: Card> Dcn<C> {
         let phy = self.outs[o].phy;
         // Monitors behind a hub share the transmitter.
         let main = self.outs[o].behind.map_or(o, |b| b.root);
-        if !self.outs[main].ready {
+        if self.outs[o].input.is_some() {
+            // The pin after the last: none.
+            set!(self, DIG0_DIG_BE_CNTL[phy], DIG_HPD_SELECT: 5);
+        } else if !self.outs[main].ready {
             self.transmitter(o, INIT, 0, 4, 0)?;
             if let Some(line) = self.outs[o].line {
                 let pin = self.outs[o].hpd.unwrap_or(0);
@@ -1229,7 +1350,10 @@ impl<C: Card> Dcn<C> {
     /// DisplayPort link training: the clock, then the symbols.
     fn train(&mut self, o: usize, phy: usize, line: usize, d: &DpSink, (rate, index, lanes): (u32, Option<u8>, u32)) -> Result<(), String> {
         const SILENT: &str = "the monitor stopped answering";
-        let n = lanes as usize;
+        // Through a tunnel the router sets the levels, and is told the pattern
+        // only.
+        let tunnel = self.outs[o].input.is_some();
+        let n = if tunnel { 0 } else { lanes as usize };
         // 8b/10b, no spread spectrum; the lanes and the rate.
         let bw = if index.is_some() { 0 } else { (rate / 27_000) as u8 };
         let mut ok = self.dpcd_write(line, 0x107, &[0, 1]) && self.dpcd_write(line, 0x100, &[bw, lanes as u8 | (d.enhanced as u8) << 7]);
@@ -1264,10 +1388,10 @@ impl<C: Card> Dcn<C> {
             same = if next == levels { same + 1 } else { 1 };
             levels = next;
             self.drive(o, &levels, lanes, rate)?;
-            if !self.dpcd_write(line, 0x103, &levels[..n]) {
+            if !tunnel && !self.dpcd_write(line, 0x103, &levels[..n]) {
                 return Err(String::from(SILENT));
             }
-            full = levels[..n].iter().all(|s| s & 4 != 0);
+            full = levels[..lanes as usize].iter().all(|s| s & 4 != 0);
         }
         if !locked {
             return Err(String::from("the monitor does not lock on the link's clock"));
@@ -1295,11 +1419,16 @@ impl<C: Card> Dcn<C> {
             }
             levels = adjust(&st, lanes);
             self.drive(o, &levels, lanes, rate)?;
-            if !self.dpcd_write(line, 0x103, &levels[..n]) {
+            if !tunnel && !self.dpcd_write(line, 0x103, &levels[..n]) {
                 break;
             }
         }
         self.dpcd_write(line, 0x102, &[0]);
+        if trained && tunnel {
+            // The far end may still lose it.
+            self.us(5000);
+            trained = self.dpcd_read(line, 0x202, &mut st) && link_ok(&st, lanes, true);
+        }
         if !trained {
             return Err(String::from("the link's symbols do not line up"));
         }

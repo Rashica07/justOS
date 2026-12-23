@@ -118,7 +118,12 @@ e segna computer, dock e cavo.
 - [ ] staccare e riattaccare il dock dieci volte; un secondo dock in catena
 - [ ] un dock Thunderbolt 3 e uno USB4
 - [ ] sospendere e risvegliare col dock attaccato, e staccandolo nel mezzo
-- [ ] su AMD: USB 3 nel dock funziona; il monitor per ora resta spento
+- [ ] su AMD (Ryzen 6000 con id `1681`, 7040, 8040, AI 9): USB 3 nel dock
+      funziona; il registro di `amdgpu` dice `4 DisplayPort inputs of the USB4
+      router`, poi `USB4: monitor plugged in`, e il monitor si accende. Segna
+      ogni riga con `USB4` o `microcontroller`
+- [ ] su AMD: un monitor sul dock insieme a uno su HDMI, e due sul dock;
+      staccare e riattaccare; accendere il computer col dock già attaccato
 - [ ] dischi e schede grafiche esterne Thunderbolt: non si vedono, e non
       disturbano il resto
 

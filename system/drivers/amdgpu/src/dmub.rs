@@ -9,7 +9,7 @@
 //! (MIT).
 
 use crate::atom::Card;
-use crate::dcn::{get, set, wait, wr, Dcn};
+use crate::dcn::{get, rd, set, wait, wr, Dcn};
 use crate::{fw_header, u32_at};
 use alloc::boxed::Box;
 use alloc::format;
@@ -41,8 +41,23 @@ const TRACE_RING: u32 = 0xa000_0000;
 const STOP_FW: u32 = 2;
 const STOPPED: u32 = 0xdead_dead;
 
-/// Commands of the type "video BIOS".
+/// The controller's side of the mailbox may be used, and it may drive the
+/// DisplayPort inputs of the USB4 router.
+const TUNNELS: u32 = 1 << 7 | 1 << 9;
+/// The types of commands.
+const AUX_ACCESS: u32 = 70;
+const OUTBOX_ENABLE: u32 = 71;
+const DPIA: u32 = 77;
+const QUERY_HPD: u32 = 82;
 const VBIOS: u32 = 128;
+/// Commands of the type "DPIA".
+const DIG_CONTROL: u32 = 0;
+const MST_SLOTS: u32 = 2;
+/// The answer to an AUX message, in the controller's side of the mailbox.
+const AUX_REPLY: u32 = 1;
+/// The router's DisplayPort inputs.
+const INPUTS: usize = 4;
+/// Commands of the type "video BIOS".
 pub(crate) const DIG1_TRANSMITTER: u32 = 1;
 pub(crate) const SET_PIXEL_CLOCK: u32 = 2;
 pub(crate) const PANEL: u32 = 15;
@@ -94,12 +109,14 @@ pub struct Dmub {
     pub(crate) muxed: bool,
     mail: u64,
     tail: u32,
+    /// Whether it reaches monitors through USB4.
+    tunnels: bool,
 }
 
 impl Dmub {
     /// `ram` has `MEMORY` bytes at `address`.
     pub fn new(ram: Box<dyn Ram + Send>, address: u64, f: &Firmware, muxed: bool) -> Dmub {
-        Dmub { ram, address, state: f.state, trace: f.trace, muxed, mail: 0, tail: 0 }
+        Dmub { ram, address, state: f.state, trace: f.trace, muxed, mail: 0, tail: 0, tunnels: false }
     }
 }
 
@@ -145,8 +162,10 @@ impl<C: Card> Dcn<C> {
 
         // Never the deep idle state (Z10): nobody would restore the engine.
         // Nor, since DCN 3.5, those the firmware enters by itself (IPS).
+        // Which engines sit next to a router.
+        let tunnels = d.muxed || matches!(self.v.name, "3.1.4" | "3.5.0");
         let idle = if self.split() { 1 << 6 | 1 << 20 } else { 1 << 6 };
-        wr!(self, DMCUB_SCRATCH14[0], idle | (d.muxed as u32) << 10);
+        wr!(self, DMCUB_SCRATCH14[0], idle | (d.muxed as u32) << 10 | if tunnels { TUNNELS } else { 0 });
         set!(self, DMU_CLK_CNTL[0], LONO_DISPCLK_GATE_DISABLE: 1, LONO_SOCCLK_GATE_DISABLE: 1, LONO_DMCUBCLK_GATE_DISABLE: 1);
         set!(self, MMHUBBUB_SOFT_RESET[0], DMUIF_SOFT_RESET: 0);
         wr!(self, DMCUB_SCRATCH15[0], 0);
@@ -160,6 +179,12 @@ impl<C: Card> Dcn<C> {
             status = get!(self, DMCUB_SCRATCH0[0], DMCUB_SCRATCH0);
             if status & 3 == 3 {
                 self.dmub = Some(d);
+                if tunnels {
+                    match self.dmub_command(OUTBOX_ENABLE, 0, 4, &[1]) {
+                        Ok(_) => self.tunnels_on(true),
+                        Err(e) => self.note(format!("no monitors through USB4: {e}")),
+                    }
+                }
                 return Ok(());
             }
             self.us(100);
@@ -202,9 +227,14 @@ impl<C: Card> Dcn<C> {
     /// `bytes` is the size of the command's own structure. Returns its first
     /// word, where some commands answer.
     pub(crate) fn dmub_send(&mut self, sub: u32, bytes: u32, args: &[u32]) -> Result<u32, String> {
+        self.dmub_command(VBIOS, sub, bytes, args).map(|r| r[1])
+    }
+
+    /// One command of any type; what its entry says afterwards.
+    fn dmub_command(&mut self, kind: u32, sub: u32, bytes: u32, args: &[u32]) -> Result<[u32; 4], String> {
         let Some(d) = self.dmub.as_mut() else { return Err("no display microcontroller".to_string()) };
         let mut entry = [0u8; ENTRY as usize];
-        entry[..4].copy_from_slice(&(VBIOS | sub << 8 | bytes << 24).to_le_bytes());
+        entry[..4].copy_from_slice(&(kind | sub << 8 | bytes << 24).to_le_bytes());
         for (b, v) in entry[4..].chunks_exact_mut(4).zip(args) {
             b.copy_from_slice(&v.to_le_bytes());
         }
@@ -215,9 +245,108 @@ impl<C: Card> Dcn<C> {
         let tail = d.tail;
         wr!(self, DMCUB_INBOX1_WPTR[0], tail);
         if wait!(self, DMCUB_INBOX1_RPTR[0], DMCUB_INBOX1_RPTR == tail, 500_000) {
-            return Ok(self.dmub.as_mut().map_or(0, |d| d.ram.get32(at + 4)));
+            return Ok(self.dmub.as_mut().map_or([0; 4], |d| [0, 4, 8, 12].map(|i| d.ram.get32(at + i))));
         }
-        Err(format!("the display microcontroller does not carry out command {sub}"))
+        Err(format!("the display microcontroller does not carry out command {kind}.{sub}"))
+    }
+
+    // ------------------------------------------------------------------------
+    // Monitors through USB4: the router's DisplayPort inputs (DPIA)
+
+    /// How many inputs the router has for this engine.
+    pub(crate) fn inputs(&self) -> usize {
+        if self.dmub.as_ref().is_some_and(|d| d.tunnels) { INPUTS } else { 0 }
+    }
+
+    fn tunnels_on(&mut self, on: bool) {
+        if let Some(d) = self.dmub.as_mut() {
+            d.tunnels = on;
+        }
+    }
+
+    /// Whether a tunnel ends in a monitor at input `n`.
+    pub(crate) fn input_plugged(&mut self, n: usize) -> bool {
+        if self.inputs() == 0 {
+            return false;
+        }
+        match self.dmub_command(QUERY_HPD, 0, 12, &[n as u32, 1, 0]) {
+            Ok(r) => r[3] == 0 && r[1] >> 8 & 0xff != 0,
+            Err(e) => {
+                // It would be asked again at every look.
+                self.note(format!("no more monitors through USB4: {e}"));
+                self.tunnels_on(false);
+                false
+            }
+        }
+    }
+
+    /// Link encoder `phy` to input `n`, or away from it.
+    pub(crate) fn input_link(&mut self, n: usize, phy: usize, on: bool, mode: u32, lanes: u32, symbol_khz: u32) -> Result<(), String> {
+        // The hot plug pin after the last: none.
+        let args = [phy as u32 | (on as u32) << 8 | mode << 16 | lanes << 24, symbol_khz / 10, 6 | (n as u32) << 16, 0];
+        self.dmub_command(DPIA, DIG_CONTROL, 16, &args).map(drop)
+    }
+
+    /// How many slots of the link at input `n` have pictures.
+    pub(crate) fn input_slots(&mut self, n: usize, slots: u32) {
+        match self.dmub_command(DPIA, MST_SLOTS, 4, &[slots | (n as u32) << 8]) {
+            Ok(r) if r[0] >> 16 & 1 == 1 && r[1] >> 16 & 0xff == 0 => {}
+            Ok(r) => self.note(format!("USB4: {slots} slots of input {n} refused ({:#x}, {:#x})", r[0], r[1])),
+            Err(e) => self.note(e),
+        }
+    }
+
+    /// The next message of the controller, if there is one.
+    fn dmub_news(&mut self) -> Option<[u32; 8]> {
+        let at = rd!(self, DMCUB_OUTBOX0_RPTR[1]) % RING;
+        if at == rd!(self, DMCUB_OUTBOX0_WPTR[1]) {
+            return None;
+        }
+        let d = self.dmub.as_mut()?;
+        let from = d.mail + (RING + at) as u64;
+        let m = core::array::from_fn(|i| d.ram.get32(from + i as u64 * 4));
+        wr!(self, DMCUB_OUTBOX0_RPTR[1], (at + ENTRY) % RING);
+        Some(m)
+    }
+
+    /// An AUX message to what is behind input `n`: the reply's code and bytes.
+    pub(crate) fn input_aux(&mut self, n: usize, cmd: u8, address: u32, data: &[u8], want: usize) -> Option<(u8, Vec<u8>)> {
+        if self.inputs() == 0 {
+            return None;
+        }
+        // Answers nobody waited for any more.
+        for _ in 0..RING / ENTRY {
+            if self.dmub_news().is_none() {
+                break;
+            }
+        }
+        let mut args = [0; 9];
+        args[0] = n as u32;
+        args[2] = 1;
+        args[3] = (cmd < 8) as u32 | (cmd as u32) << 12 | (data.len().max(want) as u32) << 16;
+        args[4] = address;
+        for (i, b) in data.iter().enumerate().take(16) {
+            args[5 + i / 4] |= (*b as u32) << (8 * (i % 4));
+        }
+        self.dmub_command(AUX_ACCESS, 0, 0, &args).ok()?;
+        for _ in 0..10_000 {
+            let Some(m) = self.dmub_news() else {
+                self.us(100);
+                continue;
+            };
+            if m[0] & 0xff != AUX_REPLY || m[2] & 0xff != n as u32 {
+                continue;
+            }
+            if m[2] >> 8 & 0xff != 0 {
+                return None;
+            }
+            // The code is in either half.
+            let code = m[3] as u8;
+            let code = if code >> 4 != 0 { code >> 4 } else { code };
+            let bytes: Vec<u8> = m[4..].iter().flat_map(|w| w.to_le_bytes()).take((m[3] >> 8 & 0xff) as usize).collect();
+            return Some((code, bytes));
+        }
+        None
     }
 }
 

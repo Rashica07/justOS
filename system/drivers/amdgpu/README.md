@@ -204,8 +204,17 @@ la parte che le schede con DCE hanno diversa.
   quella del firmware. Se manca un file non si tocca niente e il registro
   dice quale.
 - Le porte USB-C di queste schede vanno come DisplayPort se l'adattatore è
-  in quella modalità. Niente USB4 né Thunderbolt. Con i firmware DMUB
-  4.0.0 – 4.0.10 su DCN 3.1.2 e 3.1.4 non si sa quante linee ha la porta.
+  in quella modalità. Con i firmware DMUB 4.0.0 – 4.0.10 su DCN 3.1.2 e
+  3.1.4 non si sa quante linee ha la porta.
+- Monitor dietro un dock USB4 o Thunderbolt: su Ryzen 6000 (solo id `1681`),
+  7040, 8040 e AI 9. Il tunnel lo fa `thunderbolt` (o il firmware); qui il
+  monitor arriva da uno dei quattro ingressi DisplayPort del router, che nel
+  registro si chiamano `USB4`. AUX, presenza e collegamento passano dal DMUB;
+  un ingresso non ha un codificatore suo e ne prende uno libero quando si
+  accende. Anche gli hub con più monitor. Non c'è la ripartizione della banda
+  fra i tunnel: se due monitor insieme chiedono più del cavo, uno può restare
+  spento. Se il firmware ne ha accesi due prima dell'avvio, non si può
+  rileggere quale va dove.
 - Su DCN 3.5 il microcontrollore potrebbe addormentare da solo il motore
   video (IPS): il driver glielo vieta, quindi si consuma un po' di più. Il
   clock di riferimento dei DisplayPort è quello che il BIOS video dichiara;

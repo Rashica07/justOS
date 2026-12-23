@@ -469,7 +469,8 @@ chip finto dei test, mai su un computer vero.
 
 **`thunderbolt`** (0.1.0) fa i tunnel dove il firmware li lascia al sistema
 (Lunar Lake sempre, le altre Intel quando il firmware lo dice, i controller USB4
-di AMD): DisplayPort e USB 3, anche con dock in catena. Non fa i tunnel PCI
+di AMD): DisplayPort e USB 3, anche con dock in catena. Su AMD i monitor del
+tunnel li accende `amdgpu` (dalla 0.21.0, da Ryzen 6000 a AI 9). Non fa i tunnel PCI
 Express, quindi niente dischi o schede grafiche esterne. Provato solo contro
 router finti, mai su un computer vero. I dettagli nel suo
 [README](../system/drivers/thunderbolt/README.md).

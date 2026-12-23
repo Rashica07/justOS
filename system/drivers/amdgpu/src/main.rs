@@ -53,7 +53,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Stat
 
 justdrv::driver! {
     name: "amdgpu",
-    version: "0.20.0",
+    version: "0.21.0",
     probe: probe,
 }
 

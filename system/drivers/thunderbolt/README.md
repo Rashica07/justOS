@@ -28,8 +28,8 @@ rispondono come dicono la specifica USB4 e il driver di Linux.
 | gli altri controller USB4 (classe PCI `0c0340`, AMD compresa) | questo driver |
 
 Dove li fa il firmware il driver scrive `left to it` nel registro e non tocca
-niente. Su AMD i tunnel vengono fatti, ma `amdgpu` non accende ancora i monitor
-che ci passano dentro: per ora serve solo a USB 3.
+niente. Su AMD i monitor che passano nei tunnel li accende `amdgpu` (dalla
+0.21.0) su Ryzen 6000, 7040, 8040 e AI 9.
 
 ## Cosa non fa
 
