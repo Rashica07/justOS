@@ -3657,7 +3657,7 @@ impl Desktop {
                     if let Some(w) = self.window_mut(id) {
                         let before = w.bounds();
                         (w.rect.x, w.rect.y) = (x, y);
-                        l.damage(before.union(&w.bounds()));
+                        l.damage_over(before.union(&w.bounds()));
                     }
                 }
                 // Programs that ended take their windows with them.
