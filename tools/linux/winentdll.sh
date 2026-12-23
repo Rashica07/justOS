@@ -64,6 +64,8 @@
 #    authentication, as the server's registration does, instead of failing
 #    with 1747: Microsoft 365's installer (OfficeClickToRun) talks so
 #    between its own processes;
+#  - failfast-says-why.patch: a program that ends by RaiseFailFastException
+#    leaves in the log the code, its parameters and where it was called from;
 #  - riched20-readable-text.patch: a document's text colour that its
 #    background hides (black RTF licences on the dark theme) takes the
 #    theme's text colour;
@@ -158,6 +160,9 @@
 #    the classes of Windows.UI.Composition that show a swap chain or a colour
 #    in a window, which Paint.NET's canvas is. Animations are at their end at
 #    once, and the methods are in the order of Microsoft's headers;
+#  - winui3-windows-ui-visual2.patch: a visual's size and place as a part of
+#    its parent's (the root's: of the window's), laid out again with it, which
+#    the Windows App SDK asks its containers for;
 #  - winui3-windows-zz-feedback.patch: user32 has the settings of the marks
 #    under a finger (there are none), which Paint.NET calls for each window;
 #  - winui3-windows-waits.patch: a wait completion packet lets its object go

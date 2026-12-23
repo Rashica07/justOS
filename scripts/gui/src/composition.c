@@ -7,8 +7,10 @@
  *           the red square at half opacity | magenta circle
  *   below:  yellow square (stretched) | cyan square | white bar (uniform) |
  *           a tilted cyan square with a red one in it
+ *   right:  a violet strip as high as the window, on its edge
  *
- * The first square turns orange after a while, by its swap chain's present alone.
+ * After a while the first square turns orange, by its swap chain's present
+ * alone, and the window gets larger: the strip follows its edge.
  *
  * x86_64-w64-mingw32-gcc -O2 -o composition.exe composition.c -ld3d11 -ldxgi -lole32 -lgdi32 -luuid */
 #define COBJMACROS
@@ -48,6 +50,7 @@ DEFINE_GUID(iid_interop, 0x25297d5c, 0x3ad4, 0x4c9c, 0xb5, 0xcf, 0xe3, 0x6a, 0x3
 DEFINE_GUID(iid_desktop_interop, 0x29e691fa, 0x4567, 0x4dca, 0xb3, 0x19, 0xd0, 0xf2, 0x07, 0xeb, 0x68, 0x07);
 DEFINE_GUID(iid_target, 0xa1bea8ba, 0xd726, 0x4663, 0x81, 0x29, 0x6b, 0x5e, 0x79, 0x27, 0xff, 0xa6);
 DEFINE_GUID(iid_visual, 0x117e202d, 0xa859, 0x4c89, 0x87, 0x3b, 0xc2, 0xaa, 0x56, 0x67, 0x88, 0xe3);
+DEFINE_GUID(iid_visual2, 0x3052b611, 0x56c3, 0x4c3e, 0x8b, 0xf3, 0xf6, 0xe1, 0xad, 0x47, 0x3f, 0x06);
 DEFINE_GUID(iid_container, 0x02f6bc74, 0xed20, 0x4773, 0xaf, 0xe6, 0xd4, 0x9b, 0x4a, 0x93, 0xdb, 0x32);
 DEFINE_GUID(iid_brush, 0xab0d7608, 0x30c0, 0x40e9, 0xb5, 0x68, 0xb6, 0x0a, 0x6b, 0xd1, 0xfb, 0x46);
 
@@ -231,7 +234,8 @@ static void windows_ui_composition(HWND hwnd)
     static const WCHAR name[] = L"Windows.UI.Composition.Core.CompositorController";
     void *controller = NULL, *compositor = NULL, *interop, *desktop, *target = NULL, *base, *top = NULL, *container, *children;
     void *brush = NULL, *visual, *inner;
-    color_t cyan = {255, 0, 255, 255}, red = {255, 255, 0, 0};
+    color_t cyan = {255, 0, 255, 255}, red = {255, 255, 0, 0}, violet = {255, 128, 0, 255};
+    vector2 got = {0};
     vector3 center = {50.0f, 50.0f, 0.0f};
     hstring s;
     INT64 token = 0;
@@ -271,6 +275,19 @@ static void windows_ui_composition(HWND hwnd)
     hr_ok(((HRESULT (WINAPI *)(void *, vector2))VTBL(visual)[36])(visual, (vector2){40.0f, 40.0f}), "its smaller size");
     hr_ok(CALLP(children, 6, &count), "how many");
     ok(count == 4, "four children");
+    visual = query(top, &iid_visual2, "a visual's second interface");
+    hr_ok(((HRESULT (WINAPI *)(void *, vector2))VTBL(visual)[11])(visual, (vector2){1.0f, 1.0f}), "as large as the window");
+    hr_ok(((HRESULT (WINAPI *)(void *, color_t, void **))VTBL(compositor)[8])(compositor, violet, &brush), "the strip's colour");
+    visual = query(sprite(compositor, -20, 0, brush, children), &iid_visual, "the strip");
+    hr_ok(((HRESULT (WINAPI *)(void *, vector2))VTBL(visual)[36])(visual, (vector2){20.0f, 0.0f}), "its width");
+    visual = query(visual, &iid_visual2, "the strip's second interface");
+    hr_ok(((HRESULT (WINAPI *)(void *, vector2))VTBL(visual)[11])(visual, (vector2){0.0f, 1.0f}), "its parent's height");
+    hr_ok(CALLP(visual, 10, &got), "that again");
+    ok(got.x == 0.0f && got.y == 1.0f, "the relative size it was given");
+    hr_ok(((HRESULT (WINAPI *)(void *, vector3))VTBL(visual)[9])(visual, (vector3){1.0f, 0.0f, 0.0f}), "its parent's right edge");
+    base = visual;
+    hr_ok(CALLP(visual, 6, &base), "whose transform it takes");
+    ok(!base, "its parent's");
     ok(needed == 1, "one commit for all of them");
     hr_ok(CALL0(controller, 7), "the controller's commit");
     hr_ok(CALLF(visual, 23, 1.0f), "an opacity");
@@ -314,6 +331,8 @@ done:
         if (!turned && GetTickCount() - start > 45000)
         {
             fill(red, 1.0f, 0.5f, 0.0f);
+            SetWindowPos(hwnd, NULL, 0, 0, rect.right - rect.left + 80, rect.bottom - rect.top + 40,
+                    SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
             turned = TRUE;
             printf("dc: turned, %d bad\n", bad);
         }
