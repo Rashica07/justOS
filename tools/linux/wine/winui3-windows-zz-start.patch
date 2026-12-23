@@ -48,7 +48,7 @@ diff --git a/dlls/twinapi.appcore/core_application.c b/dlls/twinapi.appcore/core
 new file mode 100644
 --- /dev/null
 +++ b/dlls/twinapi.appcore/core_application.c
-@@ -0,0 +1,320 @@
+@@ -0,0 +1,328 @@
 +/* WinRT Windows.ApplicationModel.Core.CoreApplication implementation
 + *
 + * This library is free software; you can redistribute it and/or
@@ -71,7 +71,8 @@ new file mode 100644
 +WINE_DEFAULT_DEBUG_CHANNEL(twinapi);
 +
 +/* What the Windows App SDK registers its last handler of errors with; in no
-+ * public header. The program's errors are its own here: no event comes. */
++ * public header, and only an IUnknown. The program's errors are its own here:
++ * no event comes. */
 +static const GUID IID_ICoreApplicationFinalUnhandledError =
 +    {0x17b0e613, 0x942a, 0x422d, {0x90, 0x4c, 0xf9, 0x0d, 0xc7, 0x1a, 0x7d, 0xae}};
 +
@@ -82,9 +83,6 @@ new file mode 100644
 +    HRESULT (WINAPI *QueryInterface)( ICoreApplicationFinalUnhandledError *iface, REFIID iid, void **out );
 +    ULONG (WINAPI *AddRef)( ICoreApplicationFinalUnhandledError *iface );
 +    ULONG (WINAPI *Release)( ICoreApplicationFinalUnhandledError *iface );
-+    HRESULT (WINAPI *GetIids)( ICoreApplicationFinalUnhandledError *iface, ULONG *iid_count, IID **iids );
-+    HRESULT (WINAPI *GetRuntimeClassName)( ICoreApplicationFinalUnhandledError *iface, HSTRING *class_name );
-+    HRESULT (WINAPI *GetTrustLevel)( ICoreApplicationFinalUnhandledError *iface, TrustLevel *trust_level );
 +    HRESULT (WINAPI *add_FinalUnhandledErrorDetected)( ICoreApplicationFinalUnhandledError *iface, IUnknown *handler,
 +                                                       EventRegistrationToken *token );
 +    HRESULT (WINAPI *remove_FinalUnhandledErrorDetected)( ICoreApplicationFinalUnhandledError *iface,
@@ -333,7 +331,21 @@ new file mode 100644
 +    unhandled_error_remove_UnhandledErrorDetected,
 +};
 +
-+DEFINE_IINSPECTABLE( final_error, ICoreApplicationFinalUnhandledError, struct factory, IActivationFactory_iface )
++static HRESULT WINAPI final_error_QueryInterface( ICoreApplicationFinalUnhandledError *iface, REFIID iid, void **out )
++{
++    struct factory *impl = CONTAINING_RECORD( iface, struct factory, ICoreApplicationFinalUnhandledError_iface );
++    return IActivationFactory_QueryInterface( &impl->IActivationFactory_iface, iid, out );
++}
++
++static ULONG WINAPI final_error_AddRef( ICoreApplicationFinalUnhandledError *iface )
++{
++    return 2;
++}
++
++static ULONG WINAPI final_error_Release( ICoreApplicationFinalUnhandledError *iface )
++{
++    return 1;
++}
 +
 +static HRESULT WINAPI final_error_add_FinalUnhandledErrorDetected( ICoreApplicationFinalUnhandledError *iface, IUnknown *handler, EventRegistrationToken *token )
 +{
@@ -350,10 +362,6 @@ new file mode 100644
 +    final_error_QueryInterface,
 +    final_error_AddRef,
 +    final_error_Release,
-+    /* IInspectable methods */
-+    final_error_GetIids,
-+    final_error_GetRuntimeClassName,
-+    final_error_GetTrustLevel,
 +    /* ICoreApplicationFinalUnhandledError methods */
 +    final_error_add_FinalUnhandledErrorDetected,
 +    final_error_remove_FinalUnhandledErrorDetected,

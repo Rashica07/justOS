@@ -212,7 +212,8 @@ static void imports(void)
     ok(well_formed != NULL, "IsWellFormedTag");
 }
 
-/* What WinUI asks of the application itself as it starts. */
+/* What WinUI asks of the application itself as it starts. The interface of the
+ * last errors is an IUnknown, not an IInspectable. */
 static void application(void)
 {
     static const GUID iid_final = {0x17b0e613,0x942a,0x422d,{0x90,0x4c,0xf9,0x0d,0xc7,0x1a,0x7d,0xae}};
@@ -230,8 +231,8 @@ static void application(void)
     ok(SUCCEEDED(factory(L"Windows.ApplicationModel.Core.CoreApplication", &iid_final, (void **)&app)) && app, "CoreApplication");
     if (app)
     {
-        ok(((HRESULT (WINAPI *)(void *, void *, INT64 *))VTBL(app)[6])(app, app, &token) == S_OK && token, "told of the last errors");
-        ok(((HRESULT (WINAPI *)(void *, INT64))VTBL(app)[7])(app, token) == S_OK, "and no more");
+        ok(((HRESULT (WINAPI *)(void *, void *, INT64 *))VTBL(app)[3])(app, app, &token) == S_OK && token, "told of the last errors");
+        ok(((HRESULT (WINAPI *)(void *, INT64))VTBL(app)[4])(app, token) == S_OK, "and no more");
     }
     ok(SUCCEEDED(factory(L"Windows.Globalization.ApplicationLanguages", &iid_languages, (void **)&languages)) && languages, "ApplicationLanguages");
     if (languages)
