@@ -71,6 +71,8 @@ impl Fake {
             0x8000_0000 | 1 << 2 | 3,
             0x8000_0000 | 6 << 9 | 1 << 26 | 1 << 21 | 0x34 | 2,
             0x15 << 3 | 4 | 1,
+            0x8000_0000 | 3 << 2 | 3,
+            7 << 9 | 0x34 | 2,
         ]
         .into_iter()
         .enumerate()
@@ -101,6 +103,12 @@ impl Fake {
             return None;
         }
         // 128 MiB in a table; the small pages' one is in the high word.
+        // Video memory in large pages is in the low one.
+        let large = self.vrd(dir + (va >> 27) * 8);
+        if large & 1 != 0 {
+            let low = self.vrd((((large & !0xf) as u64) << 8) + (va >> 17 & 0x3ff) * 8);
+            return (low & 1 != 0).then(|| ((low >> 4) as u64) << 12 | va & 0x1_ffff);
+        }
         let table = self.vrd(dir + (va >> 27) * 8 + 4);
         if table & 1 == 0 {
             return None;
@@ -126,8 +134,18 @@ impl Fake {
             let (low, high) = (self.vrd(entry), self.vrd(entry + 4));
             let (va, bytes) = (low as u64 | ((high & 0xff) as u64) << 32, high >> 8 & 0x7f_ffff);
             self.ran.borrow_mut().push((id, va, bytes));
-            if (grctx::PRIVATE..grctx::PRIVATE_END).contains(&va) {
-                let words: Vec<u32> = (0..5).map(|i| self.vrd(self.walk(inst, va + i * 4).expect("fence not mapped"))).collect();
+            let word = |i: u64| self.vrd(self.walk(inst, va + i * 4).expect("commands not mapped"));
+            if bytes == 60 {
+                assert!([0xa0b5, 0xb0b5].contains(&word(1)));
+                assert_eq!([word(0), word(2), word(9), word(13)], [0x2001_8000, 0x2006_8102, 0x2003_81c0, 0x2001_80c0]);
+                assert_eq!([5, 6, 7, 10, 12, 14].map(word), [0x1000, 0x1000, 0x400, 0, 0x3_0004, 0x786]);
+                let to = (word(3) as u64) << 32 | word(4) as u64;
+                for at in (to..to + word(8) as u64 * PAGE).step_by(4) {
+                    let at = self.walk(inst, at).expect("cleared memory not mapped");
+                    self.ram.borrow_mut().remove(&at);
+                }
+            } else if (grctx::PRIVATE..grctx::PRIVATE_END).contains(&va) {
+                let words: Vec<u32> = (0..5).map(word).collect();
                 assert_eq!((words[0], words[4], bytes), (0x2004_0004, 2, 20));
                 let to = (words[1] as u64) << 32 | words[2] as u64;
                 assert_eq!(to % 16, 0);
@@ -199,7 +217,7 @@ impl Regs for Fake {
     }
     fn wr8(&self, _: u32, _: u8) {}
     fn delay_us(&self, us: u32) {
-        self.now.set(self.now.get() + us as u64 / 1000);
+        self.now.set(self.now.get() + us.div_ceil(1000) as u64);
     }
     fn now_ms(&self) -> u64 {
         self.now.get()
@@ -244,7 +262,7 @@ mod tests {
         assert!(gr::power_up(&fake, Chip(chip), model));
         gr::memory_side(&fake, model);
         let mut gr = Gr::new(&fake, &mut pool, model).unwrap();
-        gr.init(&fake, &[[1; 11]; 5], || ()).unwrap();
+        gr.init(&fake, &alloc::vec![alloc::vec![1; 11]; 5], || ()).unwrap();
         let shared = Shared::new(&fake, &mut pool, &gr).unwrap();
         let before = pool.ranges.available();
         let mut space = Space::new(&fake, &mut pool).unwrap();
@@ -335,7 +353,7 @@ mod tests {
         for (chip, maxwell) in [(0xe4, false), (0x108, false), (0x117, true)] {
             let Ready { fake, mut pool, gr, shared, image } = ready(chip);
             let units = fifo::units(&fake);
-            assert_eq!(units.len(), 2);
+            assert_eq!(units.len(), 3);
             assert_eq!((units[0].kind, units[0].runlist, units[0].reset), (0, Some(0), Some(12)));
             assert_eq!((units[1].kind, units[1].engine, units[1].runlist), (1, Some(1), Some(1)));
             assert_eq!(units[1].fault, Some(0x15));
@@ -361,12 +379,12 @@ mod tests {
                 assert!(space.commit(&fake));
                 assert!(fifo.add(&fake, id, block, va));
                 // Around the ring more than once.
-                let mut put = 0;
+                let mut ring = fifo.ring(id, block, va);
                 for seq in 1..1500u32 {
-                    assert!(fifo.room(&fake, id, put, 4));
+                    assert!(ring.room(&fake, 4));
                     let pushes = [(0x40_0000_1000, 0x100), (0xff_ffff_f000, 0x7f_fffc), (0x1000, 4)];
-                    put = fifo.submit(&fake, id, (block, va), put, seq, &pushes, seq);
-                    assert_eq!(fake.vrd(block + fifo::FENCE_AT), seq);
+                    assert_eq!(ring.submit(&fake, &pushes), seq);
+                    assert_eq!(ring.done(&fake), seq);
                 }
                 let ran = fake.ran.take();
                 assert_eq!(ran.len(), 1499 * 4);
@@ -383,12 +401,22 @@ mod tests {
     #[test]
     fn a_full_ring_is_seen() {
         let fake = Fake::new(false);
-        let fifo = Fifo::new(&fake, &mut fake.pool(), 0, false, false).unwrap();
-        assert!(fifo.room(&fake, 0, 0, fifo::RING - 1));
-        assert!(!fifo.room(&fake, 0, 0, fifo::RING));
-        assert!(!fifo.room(&fake, 0, fifo::RING - 1, 1));
-        fake.vwr(fifo.user(0) + 0x88, 10);
-        assert!(fifo.room(&fake, 0, 5, 4) && !fifo.room(&fake, 0, 5, 5));
+        let mut pool = fake.pool();
+        let fifo = Fifo::new(&fake, &mut pool, 0, false, false).unwrap();
+        let block = pool.take(&fake, fifo::BLOCK_BYTES).unwrap();
+        let mut ring = fifo.ring(5, block, PRIVATE);
+        assert!(ring.room(&fake, fifo::RING - 2));
+        assert!(!ring.room(&fake, fifo::RING - 1));
+        // The card has read past where the commands end: all but 5 are free.
+        fake.vwr(fifo.user(5) + 0x88, 6);
+        assert!(ring.room(&fake, 4) && !ring.room(&fake, 5));
+        // As many jobs as there are fences on their way.
+        ring.seq = fifo::SLOTS - 1;
+        assert!(ring.room(&fake, 1));
+        ring.seq += 1;
+        assert!(!ring.room(&fake, 1));
+        fake.vwr(block + fifo::FENCE_AT, 1);
+        assert!(ring.room(&fake, 1));
     }
 
     #[test]
@@ -518,5 +546,159 @@ mod tests {
         assert!(vmm::open_window(&fake, inst, true));
         assert_eq!(fake.reg(0x1704), 0x8000_0000 | (inst >> 12) as u32);
         assert_eq!(fake.reg(0x10_0cb8) as u64, dir >> 8);
+    }
+
+    use crate::work::{self, Clear, Core, Done, Target, HANG_MS};
+    use std::rc::Rc;
+    use std::string::String;
+
+    type Answers = Rc<RefCell<Vec<(u32, bool)>>>;
+    struct Tell(Answers, u32);
+    impl Done for Tell {
+        fn done(self, ok: bool) {
+            self.0.borrow_mut().push((self.1, ok));
+        }
+    }
+
+    fn started(fake: &Fake, chip: u16) -> Result<(Core<'_, Fake, Tell>, Clear), String> {
+        let model = gr::model(Chip(chip)).unwrap();
+        work::start(fake, Chip(chip), model, fake.pool(), 1 << 32, &[], || ())
+    }
+
+    #[test]
+    fn jobs_run_on_every_model() {
+        for chip in [0xe4, 0xe7, 0xf0, 0x108, 0x117] {
+            let fake = Fake::new(chip >= 0x110);
+            let (mut core, mut clear) = started(&fake, chip).unwrap();
+            assert_eq!(core.units(), work::Units { gpcs: 3, tpcs: 5, rops: 4 });
+            // Graphics, channels and the copy engine beside them were reset.
+            assert!(fake.log.borrow().iter().any(|w| *w == (0x200, 0)));
+            assert_eq!(fake.reg(0x200) & 0x11c0, 0x1180);
+
+            // Memory far beyond the window is emptied.
+            let at = (1u64 << 32) - 2 * PAGE;
+            for i in [0, PAGE - 4, PAGE, 2 * PAGE - 4] {
+                fake.vwr(at + i, 7);
+            }
+            fake.vwr(at - 4, 7);
+            assert!(clear.clear(&fake, at, 2 * PAGE));
+            assert_eq!([at - 4, at, at + PAGE - 4, at + PAGE, at + 2 * PAGE - 4].map(|a| fake.vrd(a)), [7, 0, 0, 0, 0]);
+            fake.ran.take();
+
+            let said = Answers::default();
+            assert!(core.open(0, 1) && core.open(5, 1) && core.open(6, 2));
+            assert!(!core.open(0, 1) && !core.open(work::PROGRAMS, 1));
+            assert_eq!(*fake.list.borrow(), [127, 0, 5, 6]);
+            assert!(core.map(1, 0x10_0000, 2, &Target::Video(0x8000_0000), 0xfe));
+            assert!(core.map(2, 0x10_0000, 2, &Target::System(&[0x5000, 0x9000]), 0));
+            let inst = |id: u32| ((fake.reg(0x80_0000 + id * 8) & 0x0fff_ffff) as u64) << 12;
+            assert_eq!(fake.walk(inst(0), 0x10_1004), Some(0x8000_1004));
+            assert_eq!(fake.walk(inst(5), 0x10_1004), Some(0x8000_1004));
+            assert_eq!(fake.walk(inst(6), 0x10_1004), Some(0x9004));
+            core.run(0, &[(0x10_0000, 64), (0x10_1000, 8)], Tell(said.clone(), 1));
+            core.run(6, &[(0x10_0000, 4)], Tell(said.clone(), 2));
+            core.run(0, &[], Tell(said.clone(), 3));
+            core.run(9, &[(0x10_0000, 4)], Tell(said.clone(), 4));
+            assert!(core.busy());
+            core.poll();
+            assert!(!core.busy());
+            assert_eq!(*said.borrow(), [(4, false), (1, true), (3, true), (2, true)]);
+            let ran: Vec<_> = fake.ran.take().into_iter().filter(|r| r.1 < PRIVATE).collect();
+            assert_eq!(ran, [(0, 0x10_0000, 64), (0, 0x10_1000, 8), (6, 0x10_0000, 4)]);
+
+            // Taken away, then the whole space.
+            assert!(core.map(1, 0x10_1000, 1, &Target::Nothing, 0));
+            assert_eq!(fake.walk(inst(0), 0x10_1004), None);
+            assert_eq!(fake.walk(inst(0), 0x10_0004), Some(0x8000_0004));
+            core.close(5);
+            assert_eq!(*fake.list.borrow(), [127, 0, 6]);
+            core.destroy(1);
+            core.destroy(2);
+            assert_eq!(*fake.list.borrow(), [127]);
+            assert_eq!(core.notes, [""; 0]);
+        }
+    }
+
+    #[test]
+    fn what_programs_may_map() {
+        let fake = Fake::new(false);
+        let (mut core, _clear) = started(&fake, 0xe4).unwrap();
+        let mut try_at = |va, count, kind| core.map(1, va, count, &Target::Video(0), kind);
+        assert!(try_at(0, 1, 0) && try_at(PRIVATE - PAGE, 1, 0) && try_at(grctx::PRIVATE_END, 1, 0));
+        assert!(try_at(vmm::END - PAGE, 1, 0));
+        assert!(!try_at(0, 0, 0) && !try_at(1, 1, 0) && !try_at(PRIVATE, 1, 0) && !try_at(PRIVATE - PAGE, 2, 0));
+        assert!(!try_at(grctx::PRIVATE_END - PAGE, 1, 0) && !try_at(vmm::END - PAGE, 2, 0) && !try_at(0, u64::MAX, 0));
+        assert!(!try_at(u64::MAX & !0xfff, 1, 0) && !try_at(0, 1, 0xff));
+        assert!(!core.map(1, 0, 2, &Target::System(&[0]), 0));
+    }
+
+    #[test]
+    fn a_hang_gives_up_every_job() {
+        for how in 0..3 {
+            let fake = Fake::new(false);
+            let (mut core, mut clear) = started(&fake, 0xe4).unwrap();
+            let said = Answers::default();
+            assert!(core.open(0, 1) && core.open(1, 2));
+            fake.stuck.set(true);
+            core.run(0, &[(0x1000, 4)], Tell(said.clone(), 1));
+            core.run(1, &[(0x1000, 4)], Tell(said.clone(), 2));
+            core.poll();
+            assert!(!core.lost() && said.borrow().is_empty());
+            match how {
+                // Taking memory away waits for the jobs, not forever.
+                0 => assert!(!core.map(1, 0, 1, &Target::Nothing, 0) || core.lost()),
+                1 => fake.set(0x2100, 1 << 8),
+                _ => fake.now.set(fake.now.get() + HANG_MS + 1),
+            }
+            fake.set(0x254c, 10);
+            core.poll();
+            assert!(core.lost());
+            assert_eq!(*said.borrow(), [(1, false), (2, false)]);
+            assert_eq!((fake.reg(0x200) & 0x1100, fake.reg(0x2630) & 1), (0, 1));
+            assert_eq!(core.notes.len(), 1);
+            core.run(0, &[], Tell(said.clone(), 3));
+            assert_eq!(said.borrow().last(), Some(&(3, false)));
+            assert!(!core.open(2, 1) && !core.map(1, 0, 1, &Target::Video(0), 0));
+            assert!(!clear.clear(&fake, 0x1000_0000, PAGE));
+            core.destroy(1);
+            core.destroy(2);
+        }
+    }
+
+    #[test]
+    fn a_full_channel_waits_for_the_card() {
+        let fake = Fake::new(false);
+        let (mut core, _clear) = started(&fake, 0xe4).unwrap();
+        let said = Answers::default();
+        assert!(core.open(0, 1));
+        let pushes = vec![(0x1000, 4); 1024];
+        for i in 0..20 {
+            core.run(0, &pushes, Tell(said.clone(), i));
+        }
+        for i in 20..400 {
+            core.run(0, &[], Tell(said.clone(), i));
+        }
+        core.poll();
+        assert_eq!(*said.borrow(), (0..400).map(|i| (i, true)).collect::<Vec<_>>());
+        // More than a ring could ever hold.
+        core.run(0, &vec![(0x1000, 4); 4096], Tell(said.clone(), 400));
+        assert_eq!(said.borrow().last(), Some(&(400, false)));
+    }
+
+    #[test]
+    fn closed_channels_give_their_memory_back() {
+        let fake = Fake::new(false);
+        let (mut core, _clear) = started(&fake, 0xe4).unwrap();
+        let free = core.pool.ranges.available();
+        for i in 0..3 {
+            assert!(core.open(3, i) && core.open(4, i) && core.map(i, 0x1000, 1, &Target::Video(0), 0));
+            assert!(core.pool.ranges.available() < free);
+            if i == 1 {
+                core.close(4);
+            }
+            core.destroy(i);
+            assert_eq!(core.pool.ranges.available(), free);
+        }
+        assert_eq!(core.notes, [""; 0]);
     }
 }

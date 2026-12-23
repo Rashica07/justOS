@@ -147,12 +147,8 @@ impl Space {
     }
 }
 
-/// The processor's window with every address in it equal to the one in video
-/// memory. The channels' doorbells need the window to go through a
-/// directory; the picture on the screen stays where it is. Gives the
-/// instance block's place; [`open_window`] turns it on.
-pub fn window<C: Card>(card: &C, pool: &mut Pool, bytes: u64) -> Option<u64> {
-    let inst = pool.take(card, PAGE)?;
+/// An address space with video memory at its own addresses, in large pages.
+pub fn identity<C: Card>(card: &C, pool: &mut Pool, bytes: u64) -> Option<Space> {
     let dir = pool.take(card, DIR_BYTES)?;
     for i in 0..bytes.div_ceil(LARGE << LARGE_SHIFT) {
         let table = pool.take(card, LARGE * 8)?;
@@ -165,6 +161,16 @@ pub fn window<C: Card>(card: &C, pool: &mut Pool, bytes: u64) -> Option<u64> {
         // The large pages' table is the low half of the entry.
         card.vwr64(dir + i * 8, table >> 8 | 1);
     }
+    Some(Space { dir, tables: BTreeMap::new() })
+}
+
+/// The processor's window with every address in it equal to the one in video
+/// memory. The channels' doorbells need the window to go through a
+/// directory; the picture on the screen stays where it is. Gives the
+/// instance block's place; [`open_window`] turns it on.
+pub fn window<C: Card>(card: &C, pool: &mut Pool, bytes: u64) -> Option<u64> {
+    let inst = pool.take(card, PAGE)?;
+    let dir = identity(card, pool, bytes)?.dir;
     join(card, inst, dir, bytes);
     (card.flush() && invalidate(card, dir, true)).then_some(inst)
 }

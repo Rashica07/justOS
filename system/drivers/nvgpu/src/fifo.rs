@@ -90,6 +90,53 @@ pub enum Event {
     Fatal(String),
 }
 
+/// A channel's commands: who has it can hand them over, whatever else goes
+/// on with the card.
+pub struct Ring {
+    user: u64,
+    block: u64,
+    va: u64,
+    put: u32,
+    /// Of the last job.
+    pub seq: u32,
+}
+
+impl Ring {
+    /// Whether there is room for a job of `count` buffers.
+    pub fn room<C: Card>(&self, card: &C, count: u32) -> bool {
+        let get = card.vrd(self.user + 0x88) % RING;
+        RING - 1 - (self.put.wrapping_sub(get) % RING) > count && self.seq.wrapping_sub(self.done(card)) < SLOTS
+    }
+
+    /// The last job that has ended.
+    pub fn done<C: Card>(&self, card: &C) -> u32 {
+        card.vrd(self.block + FENCE_AT)
+    }
+
+    /// Writes the buffers of commands (address, bytes) and the fence after
+    /// them to the ring, then rings the doorbell; gives the job's number.
+    pub fn submit<C: Card>(&mut self, card: &C, pushes: &[(u64, u32)]) -> u32 {
+        self.seq = self.seq.wrapping_add(1);
+        let fence = self.va + FENCE_AT;
+        let at = PUSH_AT + (self.seq % SLOTS) as u64 * FENCE_BYTES;
+        // Host methods 0x10 to 0x1c: write the number once the engine is idle.
+        for (i, word) in [0x2004_0004, (fence >> 32) as u32, fence as u32, self.seq, 2].into_iter().enumerate() {
+            card.vwr(self.block + at + i as u64 * 4, word);
+        }
+        for &(address, bytes) in pushes.iter().chain([&(self.va + at, 20)]) {
+            let entry = self.block + RING_AT + self.put as u64 * 8;
+            card.vwr(entry, address as u32);
+            card.vwr(entry + 4, (address >> 32) as u32 | bytes << 8);
+            self.put = (self.put + 1) % RING;
+        }
+        card.flush();
+        card.vwr(self.user + 0x8c, self.put);
+        // Out of the processor's write buffers.
+        core::sync::atomic::fence(core::sync::atomic::Ordering::SeqCst);
+        self.seq
+    }
+}
+
 impl Fifo {
     pub fn new<C: Card>(card: &C, pool: &mut Pool, runlist: u32, maxwell: bool, timeout: bool) -> Option<Fifo> {
         let users = pool.take(card, CHANNELS as u64 * USER_BYTES)?;
@@ -198,33 +245,14 @@ impl Fifo {
         card.wait(0x2284 + self.runlist * 8, 0x10_0000, 0, 2000)
     }
 
-    /// Whether the channel's ring has room for `count` more entries.
-    pub fn room<C: Card>(&self, card: &C, id: u32, put: u32, count: u32) -> bool {
-        let get = card.vrd(self.user(id) + 0x88) % RING;
-        RING - 1 - (put.wrapping_sub(get) % RING) >= count
+    /// The commands' way into the channel added with the same place.
+    pub fn ring(&self, id: u32, block: u64, va: u64) -> Ring {
+        Ring { user: self.user(id), block, va, put: 0, seq: 0 }
     }
 
-    /// Writes the buffers of commands (address, bytes) and the fence `seq`
-    /// after them to the ring, then rings the doorbell; gives the ring's new
-    /// end. `slot` says which piece of fence commands is free.
-    #[allow(clippy::too_many_arguments)]
-    pub fn submit<C: Card>(&self, card: &C, id: u32, (block, va): (u64, u64), put: u32, slot: u32, pushes: &[(u64, u32)], seq: u32) -> u32 {
-        let fence = va + FENCE_AT;
-        let at = PUSH_AT + (slot % SLOTS) as u64 * FENCE_BYTES;
-        // Host methods 0x10 to 0x1c: write `seq` once the engine is idle.
-        for (i, word) in [0x2004_0004, (fence >> 32) as u32, fence as u32, seq, 2].into_iter().enumerate() {
-            card.vwr(block + at + i as u64 * 4, word);
-        }
-        let mut put = put % RING;
-        for &(address, bytes) in pushes.iter().chain([&(va + at, 20)]) {
-            let entry = block + RING_AT + put as u64 * 8;
-            card.vwr(entry, address as u32);
-            card.vwr(entry + 4, (address >> 32) as u32 | bytes << 8);
-            put = (put + 1) % RING;
-        }
-        card.flush();
-        card.vwr(self.user(id) + 0x8c, put);
-        put
+    /// Keeps every channel off the card for good.
+    pub fn stop<C: Card>(&self, card: &C) {
+        card.mask(0x2630, 1 << self.runlist, 1 << self.runlist);
     }
 
     /// Reads and answers what the card reports; the driver polls.

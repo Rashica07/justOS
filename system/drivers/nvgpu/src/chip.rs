@@ -37,6 +37,7 @@ pub mod sor;
 pub mod ucode;
 pub mod vbios;
 pub mod vmm;
+pub mod work;
 
 /// PMC_BOOT_0: the chip's id since the first GeForce.
 pub const PMC_BOOT_0: usize = 0x0;

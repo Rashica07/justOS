@@ -359,9 +359,9 @@ impl Gr {
     }
 
     /// Starts the engine up to the point where contexts can be made.
-    /// `voltage` holds the pairs of the VBIOS for the first Maxwell and
+    /// `voltage` holds the lines of the VBIOS for the first Maxwell and
     /// `script` runs the VBIOS's script for it.
-    pub fn init<C: Card>(&mut self, card: &C, voltage: &[[u32; 11]], script: impl FnOnce()) -> Result<(), &'static str> {
+    pub fn init<C: Card>(&mut self, card: &C, voltage: &[Vec<u32>], script: impl FnOnce()) -> Result<(), &'static str> {
         let r = card;
         let m = self.model;
         r.mask(0x40_0500, 0x0001_0001, 0);
@@ -374,8 +374,9 @@ impl Gr {
             const PAIRS: [(u32, u32); 5] =
                 [(0x41_9ed8, 0x41_9ee0), (0x41_9ad0, 0x41_9ad4), (0x41_9ae0, 0x41_9ae4), (0x41_9af0, 0x41_9af4), (0x41_9af8, 0x41_9afc)];
             let Some(&(control, data)) = PAIRS.get(i) else { break };
-            r.wr(control, line[0]);
-            line[1..].iter().for_each(|&v| r.wr(data, v));
+            let Some((first, rest)) = line.split_first() else { break };
+            r.wr(control, *first);
+            rest.iter().for_each(|&v| r.wr(data, v));
         }
         r.wr(gpc(0, 0x3018), 1);
         self.zcull(r);

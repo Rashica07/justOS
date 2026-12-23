@@ -234,22 +234,44 @@ impl Bios {
     /// A BIT entry: version, length, offset.
     fn entry(&self, id: u8) -> Option<(u8, usize, usize)> {
         let (size, count) = (self.u8(self.bit + 9) as usize, self.u8(self.bit + 10) as usize);
-        (0..count).map(|i| self.bit + 12 + i * size).find(|&e| self.u8(e) == id).map(|e| {
-            (self.u8(e + 1), self.u16(e + 2) as usize, self.u16(e + 4) as usize)
-        })
+        (0..count)
+            .map(|i| self.bit + 12 + i * size)
+            .find(|&e| self.u8(e) == id)
+            .map(|e| (self.u8(e + 1), self.u16(e + 2) as usize, self.u16(e + 4) as usize))
+    }
+
+    /// What a table of the performance entry says of itself, at `field`:
+    /// where it is, with the version and the header's size right.
+    fn performance(&self, field: usize, version: u8, header: u8) -> Option<usize> {
+        let (v, length, at) = self.entry(b'P')?;
+        if v != 2 || length < field + 4 {
+            return None;
+        }
+        let table = self.u32(at + field) as usize;
+        (table != 0 && self.u8(table) == version && self.u8(table + 1) >= header).then_some(table)
+    }
+
+    /// First Maxwell: what the graphics engine's voltage registers get, for
+    /// each the control word and then the data.
+    pub fn engine_voltage(&self) -> Vec<Vec<u32>> {
+        let Some(at) = self.performance(0x60, 0x10, 1) else { return Vec::new() };
+        let first = at + self.u8(at + 1) as usize;
+        let (lines, words) = (self.u8(at + 2) as usize, self.u8(at + 3) as usize);
+        let rest = first + lines * 4;
+        let line = |i: usize| core::iter::once(first + i * 4).chain((0..words).map(|j| rest + j * 4)).map(|a| self.u32(a)).collect();
+        (0..lines.min(5)).map(line).collect()
+    }
+
+    /// First Maxwell: the script to run while the graphics engine starts.
+    pub fn engine_script(&self) -> Option<usize> {
+        let at = self.performance(0x28, 0x20, 8)?;
+        Some(self.u32(at + 4) as usize).filter(|&s| s != 0)
     }
 
     pub fn script_tables(&self) -> Option<ScriptTables> {
         let (_, _, at) = self.entry(b'I')?;
         let p = |o: usize| self.u16(at + o) as usize;
-        Some(ScriptTables {
-            scripts: p(0),
-            macros: p(4),
-            conditions: p(6),
-            io_conditions: p(8),
-            io_flags: p(0xa),
-            xlat: p(0x10),
-        })
+        Some(ScriptTables { scripts: p(0), macros: p(4), conditions: p(6), io_conditions: p(8), io_flags: p(0xa), xlat: p(0x10) })
     }
 
     fn dcb(&self) -> Option<(usize, u8, usize, usize, usize)> {
@@ -321,10 +343,7 @@ impl Bios {
         }
         let e = t + hdr + index as usize * len;
         let b = |i: usize| if i < len { self.u8(e + i) } else { 0 };
-        (b(0) != 0xff).then(|| Connector {
-            kind: b(0),
-            hpd: b(1) >> 4 & 3 | (b(2) & 3) << 2 | (b(3) & 7) << 4,
-        })
+        (b(0) != 0xff).then(|| Connector { kind: b(0), hpd: b(1) >> 4 & 3 | (b(2) & 3) << 2 | (b(3) & 7) << 4 })
     }
 
     fn wires_table(&self) -> Option<(u8, usize, u8, usize)> {
@@ -369,8 +388,7 @@ impl Bios {
         let mut out = Vec::new();
         let Some((at, _, header, _, _)) = self.dcb() else { return out };
         let Some(t) = (header >= 0xc).then(|| self.ptr(at + 0xa)).flatten() else { return out };
-        let (version, hdr, count, len) =
-            (self.u8(t), self.u8(t + 1) as usize, self.u8(t + 2) as usize, self.u8(t + 3) as usize);
+        let (version, hdr, count, len) = (self.u8(t), self.u8(t + 1) as usize, self.u8(t + 2) as usize, self.u8(t + 3) as usize);
         if !(0x40..=0x41).contains(&version) {
             return out;
         }
@@ -388,14 +406,7 @@ impl Bios {
                     unk1: (v >> 24 & 0x1f) as u8,
                 }
             } else {
-                Gpio {
-                    func: (v >> 8) as u8,
-                    line: (v & 0x1f) as u8,
-                    log: [two(27), two(29)],
-                    defs: v & 0x0100_0000 != 0,
-                    unk0: 0,
-                    unk1: 0,
-                }
+                Gpio { func: (v >> 8) as u8, line: (v & 0x1f) as u8, log: [two(27), two(29)], defs: v & 0x0100_0000 != 0, unk0: 0, unk1: 0 }
             };
             if g.func != 0xff {
                 out.push(g);
@@ -416,8 +427,7 @@ impl Bios {
         if !(0x20..=0x22).contains(&v) {
             return None;
         }
-        let (hdr, len, count, sub) =
-            (self.u8(t + 1) as usize, self.u8(t + 2) as usize, self.u8(t + 3) as usize, self.u8(t + 4) as usize);
+        let (hdr, len, count, sub) = (self.u8(t + 1) as usize, self.u8(t + 2) as usize, self.u8(t + 3) as usize, self.u8(t + 4) as usize);
         for i in 0..count {
             let Some(o) = self.ptr(t + hdr + i * len) else { continue };
             let mut m = self.u16(o + 2);
@@ -443,9 +453,8 @@ impl Bios {
     pub fn ied_on(&self, out: &Output, head: u8, proto: u8, flags: u8, khz: u32, n: usize) -> Option<usize> {
         let (kind, mask) = ied_name(out, head);
         let (o, hdr, count) = self.ied(kind, mask)?;
-        let config = (0..count).map(|i| o + hdr + i * 6).find(|&c| {
-            (self.u8(c) == 0xff || self.u8(c) == proto) && self.u8(c + 1) == flags
-        })?;
+        let config =
+            (0..count).map(|i| o + hdr + i * 6).find(|&c| (self.u8(c) == 0xff || self.u8(c) == proto) && self.u8(c + 1) == flags)?;
         let mut cmp = self.ptr(config + 2 + n * 2)?;
         for _ in 0..64 {
             let limit = self.u16(cmp) as u32;
@@ -481,12 +490,17 @@ impl Bios {
                 continue;
             }
             let s = |a: usize| self.u16(o + a);
-            let (script, lnkcmp) = if v >= 0x40 {
-                ([s(5), s(7), s(0xb), s(0xd), s(0xf)], s(9))
-            } else {
-                ([s(6), s(8), s(0xc), s(0xe), s(0x10)], s(0xa))
-            };
-            return Some(DpTable { version: v, header: t, outp: o, outp_len: self.u8(t + 4) as usize, script, lnkcmp, flags: self.u8(o + if v >= 0x40 { 4 } else { 5 }) });
+            let (script, lnkcmp) =
+                if v >= 0x40 { ([s(5), s(7), s(0xb), s(0xd), s(0xf)], s(9)) } else { ([s(6), s(8), s(0xc), s(0xe), s(0x10)], s(0xa)) };
+            return Some(DpTable {
+                version: v,
+                header: t,
+                outp: o,
+                outp_len: self.u8(t + 4) as usize,
+                script,
+                lnkcmp,
+                flags: self.u8(o + if v >= 0x40 { 4 } else { 5 }),
+            });
         }
         None
     }
@@ -574,8 +588,7 @@ impl Bios {
             return None;
         }
         let t = self.u32(at) as usize;
-        let (v, hdr, size, count) =
-            (self.u8(t), self.u8(t + 1) as usize, self.u8(t + 2) as usize, self.u8(t + 3) as usize);
+        let (v, hdr, size, count) = (self.u8(t), self.u8(t + 1) as usize, self.u8(t + 2) as usize, self.u8(t + 3) as usize);
         let want = 0x80 + head;
         let e = (0..count).map(|i| t + hdr + i * size).find(|&e| self.u8(e) == want)?;
         let mhz = |a: usize| self.u16(a) as u32 * 1000;
@@ -607,8 +620,7 @@ impl Bios {
         // Without one of its own the generator runs from the crystal.
         let l = PllLimits { reference: if l.reference == 0 { 27_000 } else { l.reference }, ..l };
         let sane = |r: (u32, u32)| r.0 <= r.1 && r.1 > 0;
-        (sane(l.vco) && sane(l.input) && l.input.0 > 0 && sane(l.m) && sane(l.n) && l.p.0 > 0 && sane(l.p))
-            .then_some(l)
+        (sane(l.vco) && sane(l.input) && l.input.0 > 0 && sane(l.m) && sane(l.n) && l.p.0 > 0 && sane(l.p)).then_some(l)
     }
 }
 
@@ -619,4 +631,38 @@ fn first_link(out: &Output) -> u16 {
 
 fn ied_name(out: &Output, head: u8) -> (u16, u16) {
     (out.hash().0, 0x100 << head | first_link(out) << 6 | out.or as u16)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn what_the_graphics_engine_needs() {
+        let mut data = alloc::vec![0u8; 0x400];
+        let mut put = |at: usize, bytes: &[u8]| data[at..at + bytes.len()].copy_from_slice(bytes);
+        put(0x109, &[6, 1]);
+        put(0x10c, &[b'P', 2, 0x64, 0, 0x40, 1]);
+        put(0x140 + 0x28, &[0x20, 2]);
+        put(0x140 + 0x60, &[0, 3]);
+        put(0x220, &[0x20, 8, 0, 0, 0x34, 0x12]);
+        put(0x300, &[0x10, 5, 6, 2]);
+        for i in 0..8 {
+            put(0x305 + i * 4, &[i as u8 + 1]);
+        }
+        let bios = |data: &[u8]| Bios { data: data.to_vec(), image0: 0x400, moved: 0, bit: 0x100 };
+        let b = bios(&data);
+        assert_eq!(b.engine_script(), Some(0x1234));
+        assert_eq!(b.engine_voltage(), (1..6).map(|i| alloc::vec![i, 7, 8]).collect::<Vec<_>>());
+        // An older table, or one that is too short to have them.
+        for (at, value) in [(0x10d, 1), (0x10e, 0x2b), (0x221, 7), (0x300, 0x20)] {
+            let mut other = data.clone();
+            other[at] = value;
+            let b = bios(&other);
+            assert_eq!(b.engine_script().is_some(), at == 0x300);
+            assert_eq!(b.engine_voltage().is_empty(), at != 0x221);
+        }
+        data[0x10e] = 0x63;
+        assert!(bios(&data).engine_voltage().is_empty());
+    }
 }
