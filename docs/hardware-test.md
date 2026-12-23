@@ -165,6 +165,11 @@ sua interruzione: segnala ritardi e consumo di batteria.
          stesse prove su HDMI e su USB-C nei due versi, poi due monitor
          insieme, uno 4K a 60 Hz. Se un monitor resta nero, copia tutte le
          righe `intelgpu` del registro
+   - [ ] Meteor Lake e Arrow Lake, motore di rendering: il registro dice
+         `GTT entries at ... (in memory)`, `the GuC runs` e `the GPU works
+         (GuC, ...)`; un programma OpenGL disegna giusto per dieci minuti;
+         niente `reset`. Se la macchina si blocca all'avvio, segna l'ultima
+         riga `intelgpu stage` che si legge
    - [ ] staccato il monitor, una chiavetta USB nella stessa presa funziona, e
          il monitor si riaccende quando torna
    - [ ] un dock o adattatore USB-C con HDMI e USB insieme: funzionano entrambi?

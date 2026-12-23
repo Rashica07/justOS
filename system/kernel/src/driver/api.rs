@@ -288,6 +288,15 @@ unsafe extern "C" fn api_i915_register(device: u32, desc: *const justdk::I915Des
     }
 }
 
+unsafe extern "C" fn api_i915_hwconfig(device: u32, table: *const u8, len: usize) -> Status {
+    if table.is_null() || len > 1 << 16 || dev::info(device).is_none() {
+        return E_INVAL;
+    }
+    // SAFETY: the driver passes `len` bytes for the call.
+    crate::linux::i915::set_hwconfig(device, unsafe { core::slice::from_raw_parts(table, len) });
+    OK
+}
+
 unsafe extern "C" fn api_amdgpu_register(device: u32, desc: *const justdk::AmdgpuDesc) -> Status {
     if desc.is_null() {
         return E_INVAL;
@@ -478,4 +487,5 @@ pub static KERNEL_API: KernelApi = KernelApi {
     net_link: api_net_link,
     acpi_table: api_acpi_table,
     audio_state: api_audio_state,
+    i915_hwconfig: api_i915_hwconfig,
 };

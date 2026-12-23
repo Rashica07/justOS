@@ -7,7 +7,8 @@
 //! time: the thread writes into the context's ring a cache invalidation, a
 //! jump to the program's batch and a flush that stores a sequence number in
 //! the engine's status page, submits the context through the execlists and
-//! watches the number. A batch that does not finish in [`HANG_MS`] resets
+//! watches the number. On Meteor Lake the GuC firmware takes the contexts
+//! instead (`micro`). A batch that does not finish in [`HANG_MS`] resets
 //! the engine.
 //!
 //! The buffers are mapped when their batch is queued and stay mapped until
@@ -23,6 +24,7 @@ use core::ffi::c_void;
 use intel_gt::{reg, Platform, Ppgtt, Tables};
 use justdrv::{Dma, Event, GpuDone, I915Desc, I915Object, Mutex, Status, E_INVAL, E_NOMEM, OK};
 
+use crate::micro::Micro;
 use crate::{flush, Buf, Hw};
 
 /// A batch that runs longer than this is taken as hung.
@@ -70,6 +72,8 @@ struct Ctx {
     tail: u32,
     /// The engine has saved the context once: later submissions load it.
     started: bool,
+    /// The GuC knows the context and may run it.
+    known: bool,
 }
 
 struct Vm {
@@ -107,6 +111,8 @@ pub struct Runner {
     hwsp: Buf,
     /// What every context asks for.
     setup: intel_gt::ContextSetup,
+    /// Where the GuC takes the work.
+    micro: Option<Mutex<Micro>>,
     /// The global GTT address of the first context slot.
     slots_base: u64,
     st: Mutex<State>,
@@ -137,9 +143,14 @@ impl Runner {
             return None;
         };
         self.hw.flush_ggtt();
+        if let Some(Err(e)) = self.micro.as_ref().map(|m| m.lock().flush_ggtt()) {
+            justdrv::warn!("intelgpu: {e}");
+            st.free_slots.push(slot);
+            return None;
+        }
         let v = st.vms.get_mut(&vm)?;
         self.lrc(&image, &ring, &v.ppgtt);
-        v.ctx = Some(Ctx { slot, image, ring, tail: 0, started: false });
+        v.ctx = Some(Ctx { slot, image, ring, tail: 0, started: false, known: false });
         Some(())
     }
 
@@ -176,6 +187,9 @@ impl Runner {
     }
 
     fn run(&self, job: Job) {
+        if self.micro.as_ref().is_some_and(|m| !m.lock().alive()) {
+            self.restart();
+        }
         let mut st = self.st.lock();
         st.seqno = st.seqno.wrapping_add(1);
         let seq = st.seqno;
@@ -191,7 +205,8 @@ impl Runner {
         let mut cmds: Vec<u32> = Vec::with_capacity(96);
         if !ctx.started {
             // The settings the context keeps a copy of.
-            let list: Vec<(u32, u32)> = intel_gt::setup::context_changes(&self.plat).iter().map(|c| (c.reg, self.hw.changed(c))).collect();
+            let list: Vec<(u32, u32)> =
+                self.hw.alone(|| intel_gt::setup::context_changes(&self.plat).iter().map(|c| (c.reg, self.hw.changed(c))).collect());
             cmds.extend_from_slice(&intel_gt::load_registers(&list));
         }
         cmds.extend_from_slice(&intel_gt::invalidate(&self.plat, self.hwsp.ggtt + SCRATCH as u32 * 4));
@@ -213,7 +228,7 @@ impl Runner {
         }
         ctx.ring.flush();
         let st_page = intel_gt::LRC_STATE_PAGE * 1024;
-        if ctx.started {
+        if ctx.started && self.micro.is_none() {
             ctx.image.write32(st_page + intel_gt::ctx::CONTEXT_CONTROL, intel_gt::context_control_restore(&self.plat));
         }
         ctx.image.write32(st_page + intel_gt::ctx::RING_TAIL, ctx.tail);
@@ -221,17 +236,36 @@ impl Runner {
         let desc = intel_gt::descriptor(&self.plat, ctx.image.ggtt, ctx.slot + 1);
         let (image, tail) = (ctx.image.mem.as_ptr() as usize, ctx.tail);
         let csb = self.csb_written();
-        self.hw.submit(desc);
+        let id = ctx.slot + 1;
+        let taken = match self.micro.as_ref() {
+            None => {
+                self.hw.submit(desc);
+                Ok(())
+            }
+            Some(m) if ctx.known => m.lock().run(id),
+            Some(m) => {
+                ctx.known = true;
+                m.lock().begin(id, desc)
+            }
+        };
         drop(st);
 
         let start = justdrv::time_ms();
         let mut again = false;
         let finished = loop {
+            if let Err(e) = &taken {
+                justdrv::warn!("intelgpu: {e}");
+                break false;
+            }
             if self.hwsp.read32(SEQNO).wrapping_sub(seq) as i32 >= 0 {
                 break true;
             }
             let ms = justdrv::time_ms() - start;
-            if ms >= 200 && !again && self.csb_written() == csb {
+            if let Some(Err(e)) = self.micro.as_ref().map(|m| m.lock().watch()) {
+                justdrv::warn!("intelgpu: {e}");
+                break false;
+            }
+            if self.micro.is_none() && ms >= 200 && !again && self.csb_written() == csb {
                 // The engine did not take the context: its save of the
                 // previous run may have hidden the new tail. Once more.
                 again = true;
@@ -250,7 +284,13 @@ impl Runner {
                 justdrv::sleep_ms(1);
             }
         };
-        if finished {
+        if finished && self.micro.is_some() {
+            self.stats.lock().0 += 1;
+            if let Err(e) = self.first_done(job.vm) {
+                justdrv::warn!("intelgpu: {e}");
+                self.restart();
+            }
+        } else if finished {
             // Let the engine save the context before it is changed again.
             // (one event when it went active, one when it went idle).
             justdrv::wait_until(10, || self.csb_events(csb) >= 2);
@@ -272,17 +312,43 @@ impl Runner {
             s.1 += 1;
             s.1
         };
-        justdrv::warn!("intelgpu: a batch (address space {vm}, at {batch:#x}) did not finish in {HANG_MS} ms; reset {resets}");
+        justdrv::warn!("intelgpu: a batch (address space {vm}, at {batch:#x}) did not finish; reset {resets}");
         self.hw.dump();
+        self.restart();
+    }
+
+    /// After a context's first batch: off the engine, so that its saved state
+    /// can be told to be loaded from now on, and on again.
+    fn first_done(&self, vm: u32) -> Result<(), alloc::string::String> {
+        let mut st = self.st.lock();
+        let ctx = st.vms.get_mut(&vm).and_then(|v| v.ctx.as_mut());
+        let (Some(c), Some(m)) = (ctx.filter(|c| !c.started), self.micro.as_ref()) else { return Ok(()) };
+        let mut m = m.lock();
+        m.pause(c.slot + 1)?;
+        let control = intel_gt::LRC_STATE_PAGE * 1024 + intel_gt::ctx::CONTEXT_CONTROL;
+        c.image.write32(control, intel_gt::context_control_restore(&self.plat));
+        c.started = true;
+        m.resume(c.slot + 1)
+    }
+
+    /// Resets the engine, and every context to its beginning.
+    fn restart(&self) {
+        if let Some(Err(e)) = self.micro.as_ref().map(|m| m.lock().stop()) {
+            justdrv::warn!("intelgpu: {e}");
+        }
         if let Err(e) = self.hw.reset_render() {
             justdrv::warn!("intelgpu {e}");
         }
         self.hw.engine_init(self.hwsp.ggtt);
+        if let Some(Err(e)) = self.micro.as_ref().map(|m| m.lock().boot(self.hw, None)) {
+            justdrv::warn!("intelgpu: {e}; no more batches run");
+        }
         let mut st = self.st.lock();
         for v in st.vms.values_mut() {
             if let Some(c) = v.ctx.as_mut() {
                 c.tail = 0;
                 c.started = false;
+                c.known = false;
                 self.lrc(&c.image, &c.ring, &v.ppgtt);
             }
         }
@@ -296,12 +362,18 @@ impl Runner {
                 match w {
                     Work::Run(job) => self.run(job),
                     Work::Destroy(vm) => {
-                        let mut st = self.st.lock();
-                        if let Some(v) = st.vms.remove(&vm) {
-                            if let Some(c) = v.ctx {
-                                st.free_slots.push(c.slot);
+                        let gone = self.st.lock().vms.remove(&vm);
+                        let Some(c) = gone.as_ref().and_then(|v| v.ctx.as_ref()) else { continue };
+                        if let Some(m) = self.micro.as_ref().filter(|_| c.known) {
+                            let mut m = m.lock();
+                            let done = m.pause(c.slot + 1).and_then(|_| m.end(c.slot + 1));
+                            drop(m);
+                            if let Err(e) = done {
+                                justdrv::warn!("intelgpu: {e}");
+                                self.restart();
                             }
                         }
+                        self.st.lock().free_slots.push(c.slot);
                     }
                 }
             }
@@ -321,7 +393,7 @@ unsafe extern "C" fn vm_create(ctx: *mut c_void) -> Status {
     // SAFETY: the kernel passes the descriptor's context.
     let r = unsafe { runner(ctx) };
     let mut tables = PageTables(BTreeMap::new());
-    let Some(ppgtt) = Ppgtt::new(&mut tables) else { return E_NOMEM };
+    let Some(ppgtt) = Ppgtt::new(&mut tables, intel_gt::page_attributes(&r.plat)) else { return E_NOMEM };
     let mut st = r.st.lock();
     let id = st.next_vm;
     st.next_vm += 1;
@@ -405,7 +477,7 @@ pub struct Units {
 /// Offers the render engine to programs. `hwsp` is the engine's status page,
 /// already set up; `top` the end of the global GTT the driver may use for
 /// its contexts (they go just below it).
-pub fn start(device: u32, hw: &'static Hw, plat: Platform, hwsp: Buf, top: u64, units: Units) -> Result<(), &'static str> {
+pub fn start(device: u32, hw: &'static Hw, plat: Platform, (hwsp, micro): (Buf, Option<Micro>), top: u64, units: Units) -> Result<(), &'static str> {
     let slots_base = top.checked_sub(GGTT_SLOTS).ok_or("the global GTT is too small")?;
     let subslices = units.subslice_mask.count_ones();
     let switch = intel_gt::on_switch(&plat, hwsp.ggtt + SCRATCH as u32 * 4, hwsp.ggtt + SAVE as u32 * 4, subslices == 3 && !plat.llc());
@@ -416,12 +488,18 @@ pub fn start(device: u32, hw: &'static Hw, plat: Platform, hwsp: Buf, top: u64, 
         units: intel_gt::units_request(&plat, units.slice_mask.count_ones(), subslices),
         on_switch: (hwsp.ggtt + ON_SWITCH as u32 * 4, switch.len() as u32 * 4),
     };
-    let timestamp_hz = intel_gt::timestamp_hz(&plat, hw.mmio.read32(0xD00));
+    let timestamp_hz = if plat.graphics == 127 {
+        let [mode, over, config] = [reg::CTC_MODE, reg::TIMESTAMP_OVERRIDE, reg::RPM_CONFIG0].map(|r| hw.mmio.read32(r));
+        intel_gt::timestamp_hz_127(&plat, mode, over, config)
+    } else {
+        intel_gt::timestamp_hz(&plat, hw.mmio.read32(reg::RPM_CONFIG0))
+    };
     let r: &'static Runner = Box::leak(Box::new(Runner {
         hw,
         plat,
         hwsp,
         setup,
+        micro: micro.map(Mutex::new),
         slots_base,
         st: Mutex::new(State { vms: BTreeMap::new(), next_vm: 1, queue: VecDeque::new(), free_slots: (0..SLOTS).rev().collect(), seqno: 0 }),
         wake: Event::new(),

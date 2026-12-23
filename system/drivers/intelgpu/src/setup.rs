@@ -28,6 +28,11 @@ impl Change {
     pub fn apply(&self, old: u32) -> u32 {
         old & !self.clear | self.set
     }
+
+    /// Whether the register's upper half says which bits change.
+    pub fn masked(&self) -> bool {
+        self.clear == u32::MAX && self.set >> 16 != 0 && self.set & 0xFFFF & !(self.set >> 16) == 0
+    }
 }
 
 const fn whole(reg: u32, set: u32) -> Change {
@@ -88,6 +93,9 @@ const L3SQCREG1: u32 = 0xB100;
 const L3SQCREG4: u32 = 0xB118;
 const SCRATCH1: u32 = 0xB11C;
 const MCR_SELECTOR: u32 = 0x0FDC;
+const MCR_SELECTOR_127: u32 = 0x0FD4;
+const XEHP_HDC_CHICKEN0: u32 = 0xE5F0;
+const MI_MODE: u32 = 0x209C;
 const PS_INVOCATION_COUNT: u32 = 0x2348;
 
 fn atom(p: &Platform) -> bool {
@@ -164,6 +172,15 @@ pub fn context_changes(p: &Platform) -> Vec<Change> {
             v.push(on(HDC_CHICKEN0, 1 << 6));
             v.push(or(0x5584, 1 << 5));
         }
+        127 => {
+            // No nested batches; then the errata's.
+            v.push(off(MI_MODE, 1 << 12));
+            v.push(on(0x6208, 1 << 5));
+            v.push(change(0xB158, 0x3FF, 0x7F));
+            v.push(change(0x6604, 0xFF << 16, 4 << 16));
+            v.push(on(CACHE_MODE_1, 1 << 11));
+            v.push(on(0x7044, 1 << 5));
+        }
         _ => {}
     }
     v
@@ -175,12 +192,15 @@ pub fn context_changes(p: &Platform) -> Vec<Change> {
 pub fn engine_changes(p: &Platform, first: (u32, u32)) -> Vec<Change> {
     let mut v = Vec::new();
     let (slice, subslice) = first;
-    if p.graphics >= 11 {
+    if p.graphics == 127 {
+        let (reg, value) = steer_127((slice, subslice));
+        v.push(whole(reg, value));
+    } else if p.graphics >= 11 {
         v.push(change(MCR_SELECTOR, 0xF << 27 | 7 << 24, (slice & 0xF) << 27 | (subslice & 7) << 24));
     } else {
         v.push(change(MCR_SELECTOR, 3 << 26 | 3 << 24, (slice & 3) << 26 | (subslice & 3) << 24));
     }
-    if (9..=12).contains(&p.graphics) {
+    if (9..=12).contains(&p.graphics) || p.graphics == 127 {
         // Each context chooses how finely it may be interrupted.
         v.push(on(FF_SLICE_CS_CHICKEN1, 1 << 14));
     }
@@ -258,6 +278,19 @@ pub fn engine_changes(p: &Platform, first: (u32, u32)) -> Vec<Change> {
                 }
             }
         }
+        127 => {
+            v.push(or(0xCF2C, 1 << 3));
+            v.push(or(0xCF30, 1 << 3));
+            v.push(or(0x8718, 1 << 23));
+            v.push(or(0xB188, 1 << 3));
+            v.push(or(0x8724, 1 << 30));
+            // The command streamer's own accesses uncached: index 9.
+            v.push(field(0x20C4, 0x3FFF, (UNCACHED_127 << 1) << 7 | UNCACHED_127 << 1));
+            v.push(on(XEHP_HDC_CHICKEN0, 1 << 3));
+            v.push(change(0xE530, 3 << 5, 2 << 5));
+            v.push(on(0xE49C, 1 << 9));
+            v.push(on(SAMPLER_MODE, 1 << 0));
+        }
         _ => {}
     }
     v
@@ -283,6 +316,7 @@ pub fn program_registers(p: &Platform) -> [u32; NONPRIV_SLOTS] {
         (9, _) => &[CTX_PREEMPT, CS_CHICKEN1, HDC_CHICKEN1, COMMON_SLICE_CHICKEN2],
         (11, _) => &[HALF_SLICE_CHICKEN7, SAMPLER_MODE, ECO_CHICKEN1, PS_INVOCATION_COUNT | READ_ONLY | RANGE_4],
         (12, _) => &[PS_INVOCATION_COUNT | READ_ONLY | RANGE_4, COMMON_SLICE_CHICKEN1, HIZ_CHICKEN, HDC_CHICKEN1],
+        (127, _) => &[HDC_CHICKEN1],
         _ => &[],
     };
     let mut out = [crate::reg::RCS_BASE as u32 + 0x94; NONPRIV_SLOTS];
@@ -369,10 +403,87 @@ fn mocs_entry(p: &Platform, i: usize) -> Mocs {
     }
 }
 
+/// Meteor Lake: the unit (group, number) reads of register `reg` must go to,
+/// if there is one register for every unit. `unit` is a subslice that exists
+/// (`steering_127`).
+pub fn steering(reg: u32, unit: (u32, u32)) -> Option<(u32, u32)> {
+    const ANY: &[(u32, u32)] = &[
+        (0x0B00, 0x0BFF),
+        (0x1000, 0x1FFF),
+        (0x4000, 0x48FF),
+        (0x8700, 0x87FF),
+        (0xB000, 0xB0FF),
+        (0xC800, 0xCFFF),
+        (0xD880, 0xD8FF),
+        (0xDD00, 0xDDFF),
+    ];
+    const UNITS: &[(u32, u32)] = &[
+        // The L3's banks: the group is one that exists too.
+        (0xB100, 0xB3FF),
+        (0x5200, 0x52FF),
+        (0x5500, 0x7FFF),
+        (0x8140, 0x815F),
+        (0x94D0, 0x955F),
+        (0x9680, 0x96FF),
+        (0xD800, 0xD87F),
+        (0xDC00, 0xDCFF),
+        (0xDE80, 0xE8FF),
+    ];
+    let within = |l: &[(u32, u32)]| l.iter().any(|&(a, b)| (a..=b).contains(&reg));
+    if within(ANY) {
+        Some((0, 0))
+    } else {
+        within(UNITS).then_some(unit)
+    }
+}
+
+/// Meteor Lake: the register that chooses the unit, and its value: writes go
+/// to all of them.
+pub fn steer_127(unit: (u32, u32)) -> (u32, u32) {
+    (MCR_SELECTOR_127, 1 << 31 | (unit.0 & 0xF) << 8 | unit.1 & 0xF)
+}
+
+/// Meteor Lake's index of uncached memory.
+const UNCACHED_127: u32 = 9;
+
+/// Meteor Lake's 16 entries: whether the page's attributes or the index
+/// say how the fourth level caches, and the L3.
+const MOCS_127: [Mocs; 16] = {
+    const PAGE: u32 = 1 << 8;
+    const L4_WT: u32 = PAGE | 1 << 2;
+    const L4_UC: u32 = PAGE | 3 << 2;
+    const LOOKUP: u16 = 1 << 7;
+    const GLOBAL: u16 = 1 << 6;
+    [
+        (0, LOOKUP | L3_WB),
+        (PAGE, LOOKUP | L3_WB),
+        (PAGE, LOOKUP | L3_UC),
+        (L4_UC, LOOKUP | L3_UC),
+        (PAGE, LOOKUP | GLOBAL | L3_UC),
+        (L4_UC, LOOKUP | GLOBAL | L3_UC),
+        (PAGE, L3_UC),
+        (L4_UC, L3_UC),
+        (PAGE, GLOBAL | L3_UC),
+        (L4_UC, GLOBAL | L3_UC),
+        // 10 to 13 are not used: as 1.
+        (PAGE, LOOKUP | L3_WB),
+        (PAGE, LOOKUP | L3_WB),
+        (PAGE, LOOKUP | L3_WB),
+        (PAGE, LOOKUP | L3_WB),
+        (L4_WT, LOOKUP | L3_WB),
+        (PAGE, GLOBAL | L3_UC),
+    ]
+};
+
 /// The registers' values: 64 for the last-level cache, then 32 for the L3
 /// with two entries each. Broadwell has no such tables.
 pub fn mocs_setup(p: &Platform) -> Vec<(usize, u32)> {
     let mut v = Vec::new();
+    if p.graphics == 127 {
+        v.extend(MOCS_127.iter().enumerate().map(|(i, m)| (0x4000 + i * 4, m.0)));
+        v.extend(MOCS_127.chunks(2).enumerate().map(|(i, m)| (0xB020 + i * 4, m[0].1 as u32 | (m[1].1 as u32) << 16)));
+        return v;
+    }
     if !(9..=12).contains(&p.graphics) {
         return v;
     }
@@ -413,6 +524,43 @@ mod tests {
     }
 
     #[test]
+    fn meteor_lake() {
+        let mtl = platform(0x7D55).unwrap();
+        let m = mocs_setup(&mtl);
+        assert_eq!(m.len(), 24);
+        let at = |r: usize| m.iter().find(|x| x.0 == r).unwrap().1;
+        // By page and cached, uncached, uncached in the L3 alone, written
+        // through in the fourth level.
+        assert_eq!([at(0x4000), at(0x4004), at(0x4024), at(0x4038), at(0x403C)], [0, 0x100, 0x10C, 0x104, 0x100]);
+        assert_eq!([at(0xB020), at(0xB024), at(0xB030), at(0xB03C)], [0x00B0_00B0, 0x0090_0090, 0x0050_0050, 0x0050_00B0]);
+
+        // First the unit the reads that follow go to.
+        let e = engine_changes(&mtl, (1, 2));
+        assert_eq!((e[0].reg, e[0].apply(0)), (0xFD4, 0x8000_0102));
+        let done = |r: u32, old: u32| e.iter().find(|c| c.reg == r).map(|c| c.apply(old));
+        assert_eq!(done(0xCF2C, 1), Some(9));
+        assert_eq!(done(0x8718, 0), Some(1 << 23));
+        assert_eq!(done(0x20C4, 0), Some(0x3FFF_0912));
+        assert_eq!(done(0xE530, 0x7F), Some(0x5F));
+        assert_eq!(done(0xE49C, 0), Some(1 << 25 | 1 << 9));
+        let c = context_changes(&mtl);
+        let done = |r: u32, old: u32| c.iter().find(|c| c.reg == r).map(|c| c.apply(old));
+        assert_eq!(done(0x209C, 0), Some(1 << 28));
+        assert_eq!(done(0xB158, 0xFFFF_FFFF), Some(0xFFFF_FC7F));
+        assert_eq!(done(0x6604, 0xFFFF_FFFF), Some(0xFF04_FFFF));
+        assert_eq!(program_registers(&mtl)[..2], [0x7304, 0x2094]);
+
+        // Registers there is one of, one a unit, one a bank.
+        assert_eq!(steering(0x2080, (1, 2)), None);
+        assert_eq!(steering(0x6604, (1, 2)), Some((1, 2)));
+        assert_eq!(steering(0xB158, (1, 2)), Some((1, 2)));
+        assert_eq!(steering(0xB020, (1, 2)), Some((0, 0)));
+        assert_eq!(steering(0xCF2C, (1, 2)), Some((0, 0)));
+        assert!(on(0x10, 4).masked() && off(0x10, 4).masked() && !change(0x10, 1, 1).masked());
+        assert!(!whole(0x10, 0x100).masked() && !change(0x10, 3 << 16, 1 << 16).masked());
+    }
+
+    #[test]
     fn changes() {
         let c = change(0x10, 0xF0, 0x20);
         assert!(c.needs_read());
@@ -423,7 +571,7 @@ mod tests {
         for (id, _) in crate::IDS {
             let p = platform(*id).unwrap();
             let v = context_changes(&p);
-            assert_eq!(v.is_empty(), p.graphics > 12, "{id:#x}");
+            assert_eq!(v.is_empty(), p.graphics == 20, "{id:#x}");
             // The registers fit one LOAD_REGISTER_IMM.
             assert!(v.len() < 32);
             assert!(engine_changes(&p, (0, 0)).iter().chain(&v).all(|c| c.reg % 4 == 0));

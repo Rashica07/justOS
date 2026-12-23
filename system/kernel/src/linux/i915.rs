@@ -54,6 +54,8 @@ pub struct Info {
     pub timestamp_hz: u64,
     /// The topology query's answer (drm_i915_query_topology_info).
     pub topology: Vec<u8>,
+    /// The GuC's table of the hardware's configuration; empty without.
+    pub hwconfig: Vec<u8>,
     /// Execution units and subslices in all.
     pub eu_total: u32,
     pub subslice_total: u32,
@@ -99,6 +101,13 @@ pub struct Device {
 }
 
 static DEVICE: IrqLock<Option<Arc<Device>>> = IrqLock::new(None);
+/// The hardware's table a driver gave, and its device.
+static HWCONFIG: Mutex<Option<(u32, Vec<u8>)>> = Mutex::new(None);
+
+/// Keeps the table that describes the hardware of `device`, for programs.
+pub fn set_hwconfig(device: u32, table: &[u8]) {
+    *HWCONFIG.lock() = Some((device, table.to_vec()));
+}
 
 /// Shows `dev` to programs as /dev/dri/renderD129 (the first one only).
 pub fn register(dev: Device) -> bool {
@@ -235,6 +244,7 @@ pub fn register_driver(dev: &justdk::DeviceInfo, desc: &'static justdk::I915Desc
         location: dev.location,
         timestamp_hz: desc.timestamp_hz,
         topology: topology(desc.slice_mask, desc.subslice_mask, desc.eu_per_subslice),
+        hwconfig: HWCONFIG.lock().as_ref().filter(|t| t.0 == dev.id).map(|t| t.1.clone()).unwrap_or_default(),
         eu_total: subslices * desc.eu_per_subslice,
         subslice_total: subslices,
         slice_mask: desc.slice_mask,
@@ -289,6 +299,7 @@ pub fn register_test_device(which: usize) -> bool {
         location: 0xfe00,
         timestamp_hz,
         topology: topology(1, subslice_mask, eus),
+        hwconfig: Vec::new(),
         eu_total: subslice_mask.count_ones() * eus,
         subslice_total: subslice_mask.count_ones(),
         slice_mask: 1,
@@ -760,6 +771,8 @@ fn query(f: &I915, a: &Arg) -> i64 {
                 v[32..40].copy_from_slice(&mem.to_le_bytes());
                 Some(v)
             }
+            // HWCONFIG_BLOB.
+            5 if !f.dev.info.hwconfig.is_empty() => Some(f.dev.info.hwconfig.clone()),
             _ => None,
         };
         let len: i32 = match answer {

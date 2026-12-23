@@ -726,6 +726,11 @@ pub struct KernelApi {
     /// [`AUDIO_UNPLUGGED`], or 0 for an ordinary one. Safe from any thread
     /// (not from interrupt handlers).
     pub audio_state: unsafe extern "C" fn(output: u32, state: u32) -> Status,
+    // Intel graphics
+    /// The table that describes an Intel GPU's hardware, as its GuC firmware
+    /// gives it (Meteor Lake and later: Mesa needs it), copied. To be called
+    /// before `i915_register`.
+    pub i915_hwconfig: unsafe extern "C" fn(device: u32, table: *const u8, len: usize) -> Status,
 }
 
 // ----------------------------------------------------------------------------
