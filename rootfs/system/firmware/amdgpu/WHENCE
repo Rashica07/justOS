@@ -1,13 +1,17 @@
 Firmware for AMD Radeon RX 6000 graphics (RDNA2: Navi 21 sienna_cichlid,
 Navi 22 navy_flounder, Navi 23 dimgrey_cavefish, Navi 24 beige_goby),
-loaded by the amdgpu driver (system/drivers/amdgpu).
+loaded by the amdgpu driver (system/drivers/amdgpu), and for the RDNA2 graphics
+inside processors: Ryzen 6000 (yellow_carp), 7000 and 9000 (gc_10_3_6,
+sdma_5_2_6), 7020 (gc_10_3_7, sdma_5_2_7) and the Steam Deck (vangogh). Their
+*_mec2 files are identical to *_mec, so they are not here.
 And what the monitors of the RX 7000 and of the Ryzen 6000 and newer need: the
 display microcontroller's firmware (*_dmcub) and what the security processor
 takes first (*_sos, *_toc).
 
 Source: linux-firmware, https://gitlab.com/kernel-firmware/linux-firmware
 Branch: main, fetched 2026-12-20 (the *_dmcub, *_toc and psp_13_0_* files
-2026-12-22, dcn_3_5_dmcub and psp_14_0_0_toc 2026-12-23). Files not modified.
+2026-12-22, dcn_3_5_dmcub and psp_14_0_0_toc and those for graphics inside
+processors 2026-12-23). Files not modified.
 Licence: LICENSE.amdgpu
 
 File: amdgpu/beige_goby_ce.bin
@@ -58,6 +62,26 @@ File: amdgpu/dimgrey_cavefish_smc.bin
   sha256 cc822ff5d95b8f8fbc0856138c08e462027dcd90c0ac6cf33d5ce34888731d00
 File: amdgpu/dimgrey_cavefish_sos.bin
   sha256 ec4ac3c065b814ad164eb6d19f2009c225baed0eb52a7bcbaae324c4b0be11b2
+File: amdgpu/gc_10_3_6_ce.bin
+  sha256 ed5fe8488d16ecc0923ff34afe8aa67177d5e1f3242e1de48ef1643b263ba33b
+File: amdgpu/gc_10_3_6_me.bin
+  sha256 776d2299bc4f3abffd4a7999f5a21a4e38aced8b6b4c199a83610dbabf08176d
+File: amdgpu/gc_10_3_6_mec.bin
+  sha256 7003c4a77537e9edaf67064104cd9371fac38a84f71f948349140b28d3c210e8
+File: amdgpu/gc_10_3_6_pfp.bin
+  sha256 042f5d2d223aac6a62b500a47d0d0bf33984200110da0ffca4fe5df9a96571c0
+File: amdgpu/gc_10_3_6_rlc.bin
+  sha256 acfbac75c0dcfbfe40e222640ef17eb3dc8d206d30bc3863f275f2dd1cb132a5
+File: amdgpu/gc_10_3_7_ce.bin
+  sha256 50415ecc31306104d3f8bf1c19fc7680e1b478f85a48445b4d02ba8dca5576de
+File: amdgpu/gc_10_3_7_me.bin
+  sha256 9eb0b56e9bcc9dad5d53437b162226fcb37e5df102832260f1232832f3658edf
+File: amdgpu/gc_10_3_7_mec.bin
+  sha256 ee58a523375bcf5b89400b32b801f95e182b632a26bce4f2bed5c07928d486dc
+File: amdgpu/gc_10_3_7_pfp.bin
+  sha256 3ae29aac3f424f7de97f82ce7158beba69509afb2dcbf1a428dc315df474a524
+File: amdgpu/gc_10_3_7_rlc.bin
+  sha256 a02585ebe3b36d942e883057119572d9497600c52fc65b8a523487eb65d874f2
 File: amdgpu/navy_flounder_ce.bin
   sha256 6d62d58b9996135852e33610108906ba3c4f69026f20cfa4f455f0d50af23fca
 File: amdgpu/navy_flounder_me.bin
@@ -92,6 +116,10 @@ File: amdgpu/psp_13_0_8_toc.bin
   sha256 d1cde732906d11bca2b8d7df3c3d4bcb5696501f7e570ceab8504a79dc94962f
 File: amdgpu/psp_14_0_0_toc.bin
   sha256 da82e510ba90b3939656ecd2092870e5eef1c1b71ad2a4b776bc9e57bae1f05f
+File: amdgpu/sdma_5_2_6.bin
+  sha256 3a163db00eb7e4752be8adbd61cf7dd8f08d924e59a6f798ced7dfcd89f340ed
+File: amdgpu/sdma_5_2_7.bin
+  sha256 16fe80dc866b323e15a06f51646ef0f036878ad34da66921fcdb8167207d6b2b
 File: amdgpu/sienna_cichlid_ce.bin
   sha256 156769265ed26c8cb14902a13e14871732245daeffb793bdf394c1bd3de76f00
 File: amdgpu/sienna_cichlid_me.bin
@@ -110,7 +138,33 @@ File: amdgpu/sienna_cichlid_smc.bin
   sha256 0eb99764288f764fd853d6973693ffa52419cc7ba62074aee85df4a3e8d0286d
 File: amdgpu/sienna_cichlid_sos.bin
   sha256 67706b9e1545bf68850bf9cea97660af5972574ecb0ca30041174efbb59fac37
+File: amdgpu/vangogh_ce.bin
+  sha256 de39ff5c1f45a4a3d2b7e0760a2ff64a593e5f3e03e82600c62e18bc72f48e01
+File: amdgpu/vangogh_me.bin
+  sha256 922444d873abfe592af8f3ea0faa61a053ce94269ad3dd19dbd72cb5a96eceeb
+File: amdgpu/vangogh_mec.bin
+  sha256 48ac7448a86f75dac168c19c0f4e10734cc2c5fa9fc7cb28aacfad5c59527170
+File: amdgpu/vangogh_pfp.bin
+  sha256 425359a89c32fa4b9ae7ce487f23a76e51c9003882185c30d7b167bbeefdc6ba
+File: amdgpu/vangogh_rlc.bin
+  sha256 a3512355132203d8aca122e246b3fa8dcf5aa13c064011e8ffedf5674656b58b
+File: amdgpu/vangogh_sdma.bin
+  sha256 7e81b24cb357e3373bf0d7b94bff53c8b0225fd87d07d6940d98241d9ec572fd
+File: amdgpu/vangogh_toc.bin
+  sha256 2ca90c91f7e1756d5c1bd5443007768c692fbe14a228eb5a87e47953c62f5d75
+File: amdgpu/yellow_carp_ce.bin
+  sha256 bd1fd7a357d7c9aa489469166435aa2d3e2ee1b324d4be35e9a648c794281674
 File: amdgpu/yellow_carp_dmcub.bin
   sha256 8d546bbbdcec355625dfb4bb4baef78841793c9c0209be42df5305855094f4eb
+File: amdgpu/yellow_carp_me.bin
+  sha256 e2eeb8958a08231813943dabffd0e18ab65e7c0338a36155b9e6584ce55df31f
+File: amdgpu/yellow_carp_mec.bin
+  sha256 9020014a34a9357b28058f4ecdf1f0d3ffbcac7265df04c544722ed5f7447e9b
+File: amdgpu/yellow_carp_pfp.bin
+  sha256 b817f15a37ae080d5037a159732d60be24dda0bed74b6a3ba609d7c38f4d29a7
+File: amdgpu/yellow_carp_rlc.bin
+  sha256 bf41c78ecf4f3444ee14c917358485e55bfc5c496779821f1cad643b25a3da7f
+File: amdgpu/yellow_carp_sdma.bin
+  sha256 be8cdc90616c6aa1e92cf1307e18515958a5c6b80552e20fa4452e2e61c18fd4
 File: amdgpu/yellow_carp_toc.bin
   sha256 9fc8da2f6106bf657222ca4bcca687e66e657e5710278c694d9d0e862221758d

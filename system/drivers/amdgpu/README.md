@@ -2,8 +2,11 @@
 
 Driver per le schede AMD Radeon RX 6000 (RDNA2): Navi 21 (RX 6800, 6800 XT,
 6900 XT, 6950 XT), Navi 22 (RX 6700, 6700 XT, 6750 XT), Navi 23 (RX 6600,
-6600 XT, 6650 XT) e Navi 24 (RX 6400, 6500 XT). Gli ID PCI vengono da
-`amdgpu_drv.c` di Linux.
+6600 XT, 6650 XT) e Navi 24 (RX 6400, 6500 XT); e per la grafica RDNA2 dentro
+i processori: Ryzen 6000 (Rembrandt), 7000 e 9000 da tavolo (Raphael), 7020
+(Mendocino) e Steam Deck (Van Gogh). Gli ID PCI delle schede vengono da
+`amdgpu_drv.c` di Linux; la grafica nei processori si riconosce dalla tabella
+di discovery (GC 10.3.1, 10.3.3, 10.3.6 e 10.3.7).
 
 ## Cosa fa
 
@@ -29,6 +32,12 @@ Driver per le schede AMD Radeon RX 6000 (RDNA2): Navi 21 (RX 6800, 6800 XT,
 9. Avvia il motore grafico e il suo ring, prova un lavoro in uno spazio di
    indirizzi suo e offre la scheda ai programmi come `/dev/dri/renderD130`
    (radv e radeonsi di Mesa), fasi 9-11 in `src/engine.rs`.
+
+Dentro un processore cambia questo: la memoria video è un pezzo di quella del
+computer; il PSP e il gestore dei consumi li ha già avviati il firmware, quindi
+la fase 6 non c'è e il PSP riceve solo l'indice (`*_toc.bin`), che dice quanto
+dev'essere grande la regione protetta; se il PSP l'ha già avuta per i monitor,
+il driver continua con lo stesso ring. Senza tabella di discovery si ferma.
 
 ## I monitor
 
@@ -105,7 +114,8 @@ copia su una chiavetta).
 
 - Le code compute e SDMA per i programmi, gli interrupt (IH), il reset, la
   gestione dei consumi, il video.
-- Il motore grafico delle altre generazioni AMD.
+- Il motore grafico delle altre generazioni AMD, e di GC 10.3.0 – 10.3.7 lo
+  spegnimento tra un lavoro e l'altro (GFXOFF).
 - I monitor delle schede prima di GCN (HD 6000 e precedenti), con DCN 3.5.1 e
   3.6 (gli altri Ryzen AI) e con DCN 4 (RX 9000): lì resta lo schermo del
   firmware. I registri di questi motori non sono nelle fonti usate (Linux
@@ -118,7 +128,7 @@ copia su una chiavetta).
 ## Le altre schede AMD
 
 Tutte le altre schede video AMD (GCN più vecchie, Vega, RDNA1 / RX 5000,
-RDNA3 / RX 7000, RDNA4 / RX 9000 e le grafiche integrate dei Ryzen) sono
+RDNA3 / RX 7000, RDNA4 / RX 9000 e le grafiche integrate non RDNA2) sono
 prese dalla regola `pci-vendor 1002 03`: il driver legge la generazione
 dalla tabella di discovery, tiene lo schermo del firmware col nome giusto e
 accende i monitor se conosce il motore video, ma non avvia il motore grafico.

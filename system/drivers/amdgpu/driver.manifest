@@ -8,7 +8,7 @@
 # RDNA4, Ryzen integrated) gets its screen under the right name through the
 # pci-vendor rule.
 name        = amdgpu
-version     = 0.12.0
+version     = 0.13.0
 class       = display
 description = AMD Radeon graphics (RX 6000)
 author      = justOS

@@ -31,7 +31,17 @@ pub fn golden(chip: Chip) -> &'static [Golden] {
         Chip::NavyFlounder => gc103::GOLDEN_NAVI22,
         Chip::DimgreyCavefish => gc103::GOLDEN_NAVI23,
         Chip::BeigeGoby => gc103::GOLDEN_NAVI24,
+        Chip::VanGogh => gc103::GOLDEN_VAN_GOGH,
+        Chip::Rembrandt => gc103::GOLDEN_REMBRANDT,
+        Chip::Raphael => gc103::GOLDEN_RAPHAEL,
+        Chip::Mendocino => gc103::GOLDEN_MENDOCINO,
     }
+}
+
+/// The groups of the L2 translation cache that serve only the shader arrays in
+/// `disabled`: two for each.
+pub fn bypass_groups(disabled: u32) -> u32 {
+    (0..16).filter(|i| disabled & 1 << i != 0).fold(0, |m, i| m | 3 << (2 * i))
 }
 
 /// What a golden setting leaves in its register.

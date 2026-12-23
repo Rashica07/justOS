@@ -134,6 +134,8 @@ pub mod r {
     pub const GC_THROTTLE_CTRL: Reg = (0, 0x2030);
     pub const PA_SC_ENHANCE_3: Reg = (0, 0x1085);
     pub const CC_GC_SA_UNIT_DISABLE: Reg = (0, 0xfe9);
+    /// Only on the chips [`Chip::bypasses`](crate::Chip::bypasses) names.
+    pub const GCUTCL2_HARVEST_BYPASS_GROUPS: Reg = (0, 0x16f8);
     pub const GC_USER_SA_UNIT_DISABLE: Reg = (0, 0xfea);
     pub const VGT_TF_RING_SIZE: Reg = (0, 0xfc3);
     pub const VGT_TF_MEMORY_BASE: Reg = (0, 0xfc5);
@@ -401,6 +403,115 @@ pub const GOLDEN_NAVI24: &[Golden] = &[
     ((1, 0x39c9), 0xf0f001ff, 0x00000000), // SQ_PERFCOUNTER9_SELECT
     ((0, 0x12e2), 0xfff7ffff, 0x01030000), // TA_CNTL_AUX
     ((0, 0x1588), 0xffbfffff, 0x00a00000), // UTCL1_CTRL
+];
+
+/// AMD's golden settings for Van Gogh.
+#[rustfmt::skip]
+pub const GOLDEN_VAN_GOGH: &[Golden] = &[
+    ((1, 0x507a), 0xff7f0fff, 0x30000100), // CGTT_SPI_RA0_CLK_CTRL
+    ((1, 0x507b), 0xff7f0fff, 0x7e000100), // CGTT_SPI_RA1_CLK_CTRL
+    ((1, 0x2d90), 0x000000ff, 0x000000e4), // CH_PIPE_STEER
+    ((0, 0x13ae), 0xffffffff, 0x00000200), // DB_DEBUG3
+    ((0, 0x13af), 0xffffffff, 0x00800000), // DB_DEBUG4
+    ((0, 0x13bf), 0x7fff0f1f, 0x00b80000), // DB_EXCEPTION_CONTROL
+    ((0, 0x13de), 0x0c1807ff, 0x00000142), // GB_ADDR_CONFIG
+    ((0, 0x1580), 0x1ff1ffff, 0x00000500), // GCR_GENERAL_CNTL_Vangogh
+    ((1, 0x2d10), 0x000000ff, 0x000000e4), // GL1_PIPE_STEER
+    ((1, 0x2e25), 0x77777777, 0x32103210), // GL2_PIPE_STEER_0
+    ((1, 0x2e26), 0x77777777, 0x32103210), // GL2_PIPE_STEER_1
+    ((1, 0x2e21), 0xffffffff, 0xfffffff3), // GL2A_ADDR_MATCH_MASK
+    ((1, 0x2e03), 0xffffffff, 0xfffffff3), // GL2C_ADDR_MATCH_MASK
+    ((1, 0x2e08), 0xff8fff0f, 0x580f1008), // GL2C_CM_CTRL1
+    ((1, 0x2e0c), 0xf7ffffff, 0x00f80988), // GL2C_CTRL3
+    ((0, 0x1025), 0xf17fffff, 0x01200007), // PA_CL_ENHANCE
+    ((0, 0x1070), 0xffffffff, 0x00000800), // PA_SC_BINNER_TIMEOUT_COUNTER
+    ((0, 0x107c), 0xffffffbf, 0x00000020), // PA_SC_ENHANCE_2
+    ((1, 0x2441), 0xffffffff, 0x00070103), // SPI_CONFIG_CNTL_1_Vangogh
+    ((0, 0x10ba), 0x000017ff, 0x00001000), // SQG_CONFIG
+    ((0, 0x11b8), 0x00010000, 0x00010020), // SX_DEBUG_1
+    ((0, 0x12e2), 0xfff7ffff, 0x01030000), // TA_CNTL_AUX
+    ((0, 0x1588), 0xffffffff, 0x00400000), // UTCL1_CTRL
+    ((0, 0x1009), 0x00000fff, 0x000000ff), // VGT_GS_MAX_WAVE_ID
+    ((0, 0x10a2), 0x00000020, 0x00000020), // LDS_CONFIG
+];
+
+/// AMD's golden settings for Rembrandt.
+#[rustfmt::skip]
+pub const GOLDEN_REMBRANDT: &[Golden] = &[
+    ((1, 0x507c), 0xff7f0fff, 0x78000100), // CGTT_SPI_CS_CLK_CTRL
+    ((1, 0x2d90), 0x000000ff, 0x000000e4), // CH_PIPE_STEER
+    ((0, 0x1f53), 0x0007ffff, 0x0000c200), // CPF_GCR_CNTL
+    ((0, 0x13ae), 0xffffffff, 0x00000280), // DB_DEBUG3
+    ((0, 0x13af), 0xffffffff, 0x00800000), // DB_DEBUG4
+    ((0, 0x13de), 0x0c1807ff, 0x00000242), // GB_ADDR_CONFIG
+    ((0, 0x1580), 0x1ff1ffff, 0x00000500), // GCR_GENERAL_CNTL_Vangogh
+    ((1, 0x2d10), 0x000000ff, 0x000000e4), // GL1_PIPE_STEER
+    ((1, 0x2e25), 0x77777777, 0x32103210), // GL2_PIPE_STEER_0
+    ((1, 0x2e26), 0x77777777, 0x32103210), // GL2_PIPE_STEER_1
+    ((1, 0x2e21), 0xffffffff, 0xfffffff3), // GL2A_ADDR_MATCH_MASK
+    ((1, 0x2e03), 0xffffffff, 0xfffffff3), // GL2C_ADDR_MATCH_MASK
+    ((1, 0x2e08), 0xff8fff0f, 0x580f1008), // GL2C_CM_CTRL1
+    ((1, 0x2e0c), 0xf7ffffff, 0x00f80988), // GL2C_CTRL3
+    ((0, 0x10a2), 0x000001ff, 0x00000020), // LDS_CONFIG
+    ((0, 0x1025), 0xf17fffff, 0x01200007), // PA_CL_ENHANCE
+    ((0, 0x1070), 0xffffffff, 0x00000800), // PA_SC_BINNER_TIMEOUT_COUNTER
+    ((0, 0x107c), 0xffffffbf, 0x00000820), // PA_SC_ENHANCE_2
+    ((0, 0x12e2), 0xfff7ffff, 0x01030000), // TA_CNTL_AUX
+    ((0, 0x1588), 0xffffffff, 0x00100000), // UTCL1_CTRL
+];
+
+/// AMD's golden settings for Raphael.
+#[rustfmt::skip]
+pub const GOLDEN_RAPHAEL: &[Golden] = &[
+    ((1, 0x507c), 0xff7f0fff, 0x78000100), // CGTT_SPI_CS_CLK_CTRL
+    ((1, 0x2d90), 0x000000ff, 0x00000044), // CH_PIPE_STEER
+    ((0, 0x1f53), 0x0007ffff, 0x0000c200), // CPF_GCR_CNTL
+    ((0, 0x13ae), 0xffffffff, 0x00000280), // DB_DEBUG3
+    ((0, 0x13af), 0xffffffff, 0x00800000), // DB_DEBUG4
+    ((0, 0x13de), 0x0c1807ff, 0x00000042), // GB_ADDR_CONFIG
+    ((0, 0x1580), 0x1ff1ffff, 0x00000500), // GCR_GENERAL_CNTL_Vangogh
+    ((1, 0x2d10), 0x000000ff, 0x00000044), // GL1_PIPE_STEER
+    ((1, 0x2e25), 0x77777777, 0x32103210), // GL2_PIPE_STEER_0
+    ((1, 0x2e26), 0x77777777, 0x32103210), // GL2_PIPE_STEER_1
+    ((1, 0x2e21), 0xffffffff, 0xfffffff3), // GL2A_ADDR_MATCH_MASK
+    ((1, 0x2e03), 0xffffffff, 0xfffffff3), // GL2C_ADDR_MATCH_MASK
+    ((1, 0x2e08), 0xff8fff0f, 0x580f1008), // GL2C_CM_CTRL1
+    ((1, 0x2e0c), 0xf7ffffff, 0x00f80988), // GL2C_CTRL3
+    ((0, 0x10a2), 0x000001ff, 0x00000020), // LDS_CONFIG
+    ((0, 0x1025), 0xf17fffff, 0x01200007), // PA_CL_ENHANCE
+    ((0, 0x1070), 0xffffffff, 0x00000800), // PA_SC_BINNER_TIMEOUT_COUNTER
+    ((0, 0x107c), 0xffffffbf, 0x00000820), // PA_SC_ENHANCE_2
+    ((0, 0x10ba), 0x000017ff, 0x00001000), // SQG_CONFIG
+    ((0, 0x11b8), 0xffffff7f, 0x00010020), // SX_DEBUG_1
+    ((0, 0x12e2), 0xfff7ffff, 0x01030000), // TA_CNTL_AUX
+    ((0, 0x1588), 0xffffffff, 0x00100000), // UTCL1_CTRL
+];
+
+/// AMD's golden settings for Mendocino.
+#[rustfmt::skip]
+pub const GOLDEN_MENDOCINO: &[Golden] = &[
+    ((1, 0x507c), 0xff7f0fff, 0x78000100), // CGTT_SPI_CS_CLK_CTRL
+    ((1, 0x2d90), 0x000000ff, 0x000000e4), // CH_PIPE_STEER
+    ((0, 0x1f53), 0x0007ffff, 0x0000c200), // CPF_GCR_CNTL
+    ((0, 0x13ae), 0xffffffff, 0x00000280), // DB_DEBUG3
+    ((0, 0x13af), 0xffffffff, 0x00800000), // DB_DEBUG4
+    ((0, 0x13de), 0x0c1807ff, 0x00000041), // GB_ADDR_CONFIG
+    ((0, 0x1580), 0x1ff1ffff, 0x00000500), // GCR_GENERAL_CNTL_Vangogh
+    ((1, 0x2d10), 0x000000ff, 0x000000e4), // GL1_PIPE_STEER
+    ((1, 0x2e25), 0x77777777, 0x32103210), // GL2_PIPE_STEER_0
+    ((1, 0x2e26), 0x77777777, 0x32103210), // GL2_PIPE_STEER_1
+    ((1, 0x2e21), 0xffffffff, 0xffffffff), // GL2A_ADDR_MATCH_MASK
+    ((1, 0x2e03), 0xffffffff, 0xffffffff), // GL2C_ADDR_MATCH_MASK
+    ((1, 0x2e08), 0xff8fff0f, 0x580f1008), // GL2C_CM_CTRL1
+    ((1, 0x2e0c), 0xf7ffffff, 0x00f80988), // GL2C_CTRL3
+    ((0, 0x10a2), 0x000001ff, 0x00000020), // LDS_CONFIG
+    ((0, 0x1025), 0xf000003f, 0x01200007), // PA_CL_ENHANCE
+    ((0, 0x1070), 0xffffffff, 0x00000800), // PA_SC_BINNER_TIMEOUT_COUNTER
+    ((0, 0x107c), 0xffffffbf, 0x00000820), // PA_SC_ENHANCE_2
+    ((0, 0x10ba), 0x000017ff, 0x00001000), // SQG_CONFIG
+    ((0, 0x11b8), 0xffffff7f, 0x00010020), // SX_DEBUG_1
+    ((0, 0x12e2), 0xfff7ffff, 0x01030000), // TA_CNTL_AUX
+    ((0, 0x1588), 0xffffffff, 0x00100000), // UTCL1_CTRL
 ];
 
 /// The context registers' clear state: first register (dword) and values.

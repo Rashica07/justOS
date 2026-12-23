@@ -126,11 +126,15 @@ fn cam_remap(r: &Regs) -> bool {
     true
 }
 
+/// The shader arrays the chip was made or sold without, a bit each.
+fn disabled_arrays(r: &Regs, gc: &GcInfo) -> u32 {
+    (r.gr(r::CC_GC_SA_UNIT_DISABLE) >> 8 | r.gr(r::GC_USER_SA_UNIT_DISABLE) >> 8) & bits(gc.se * gc.sa_per_se)
+}
+
 fn topology(r: &Regs, gc: &GcInfo) -> Topology {
     let mut t = Topology::default();
     let rbs = gc.rb_per_se / gc.sa_per_se;
-    let disabled =
-        (r.gr(r::CC_GC_SA_UNIT_DISABLE) >> 8 | r.gr(r::GC_USER_SA_UNIT_DISABLE) >> 8) & bits(gc.se * gc.sa_per_se);
+    let disabled = disabled_arrays(r, gc);
     for se in 0..gc.se {
         for sa in 0..gc.sa_per_se {
             let n = se * gc.sa_per_se + sa;
@@ -291,7 +295,12 @@ fn start_engine(chip: Chip, r: &Regs, vm: &Vram, gc: &GcInfo) -> Result<Topology
         let old = if mask == u32::MAX { 0 } else { r.gr(reg) };
         r.gw(reg, gfx::golden_value(old, mask, value));
     }
-    let remapped = cam_remap(r);
+    if chip.bypasses() {
+        let missing = disabled_arrays(r, gc);
+        r.gw(r::GCUTCL2_HARVEST_BYPASS_GROUPS, gfx::bypass_groups(missing));
+    }
+    // Inside a processor, the chip's own firmware remaps them.
+    let remapped = !chip.inside() && cam_remap(r);
     constants(r);
     let t = topology(r, gc);
 
@@ -422,6 +431,8 @@ pub struct Engine {
     r: Regs,
     vm: Vram,
     hub: HubRegs,
+    /// The registers of the clock timestamps count.
+    clock: (u32, u32),
     queue: Mutex<Queue>,
     wake: Event,
     /// Free video memory, in pages.
@@ -854,11 +865,12 @@ fn push(e: &Engine, vm: u32, w: Work) -> Status {
 unsafe extern "C" fn clock(ctx: *mut c_void) -> u64 {
     // SAFETY: as above.
     let r = &unsafe { engine(ctx) }.r;
+    let (upper, lower) = unsafe { engine(ctx) }.clock;
     let read = |off| r.r(hwid::SMUIO, 1, off) as u64;
-    let hi = read(reg::GOLDEN_TSC_COUNT_UPPER);
-    let lo = read(reg::GOLDEN_TSC_COUNT_LOWER);
-    let again = read(reg::GOLDEN_TSC_COUNT_UPPER);
-    if again == hi { hi << 32 | lo } else { again << 32 | read(reg::GOLDEN_TSC_COUNT_LOWER) }
+    let hi = read(upper);
+    let lo = read(lower);
+    let again = read(upper);
+    if again == hi { hi << 32 | lo } else { again << 32 | read(lower) }
 }
 
 // ----------------------------------------------------------------------------
@@ -956,11 +968,13 @@ pub fn start(card: Card<'_>, r: Regs, vm: Vram) -> Result<(), String> {
         inv_req: r.at(r::GCVM_INVALIDATE_ENG0_REQ),
         inv_ack: r.at(r::GCVM_INVALIDATE_ENG0_ACK),
     };
-    let chip_revision = r.r(hwid::NBIF, 2, reg::RCC_DEV0_EPF0_STRAP0) >> 24 & 0xf;
+    let nbif = amd_gpu::find_ip(&r.ips, hwid::NBIF).map(|i| i.version).unwrap_or_default();
+    let chip_revision = r.r(hwid::NBIF, 2, amd_gpu::revision_place(nbif)) >> 24 & 0xf;
     let e: &'static Engine = Box::leak(Box::new(Engine {
         r,
         vm,
         hub,
+        clock: card.chip.clock(),
         queue: Mutex::new(Queue { work: VecDeque::new(), vms: BTreeSet::new(), next_vm: 2 }),
         wake: Event::new(),
         memory: Mutex::new(memory),
@@ -1003,20 +1017,24 @@ pub fn start(card: Card<'_>, r: Regs, vm: Vram) -> Result<(), String> {
 
     // Nominal clocks, for programs that show or weigh them: the power
     // manager is not asked for others.
-    let (external, bits, shader_khz, memory_khz) = match card.chip {
-        Chip::SiennaCichlid => (0x28, 256, 2_250_000, 1_000_000),
-        Chip::NavyFlounder => (0x32, 192, 2_581_000, 1_000_000),
-        Chip::DimgreyCavefish => (0x3c, 128, 2_491_000, 1_000_000),
-        Chip::BeigeGoby => (0x46, 64, 2_815_000, 1_124_000),
+    let (bits, shader_khz, memory_khz) = match card.chip {
+        Chip::SiennaCichlid => (256, 2_250_000, 1_000_000),
+        Chip::NavyFlounder => (192, 2_581_000, 1_000_000),
+        Chip::DimgreyCavefish => (128, 2_491_000, 1_000_000),
+        Chip::BeigeGoby => (64, 2_815_000, 1_124_000),
+        Chip::VanGogh => (128, 1_600_000, 2_750_000),
+        Chip::Rembrandt => (128, 2_400_000, 2_400_000),
+        Chip::Raphael => (128, 2_200_000, 2_600_000),
+        Chip::Mendocino => (64, 1_900_000, 2_750_000),
     };
     let ctx = e as *const Engine as *mut c_void;
     let desc: &'static AmdgpuDesc = Box::leak(Box::new(AmdgpuDesc {
         ctx,
         pci_device: card.pci_device,
         pci_revision: card.pci_revision,
-        family: 143,
+        family: card.chip.family(),
         chip_revision,
-        external_revision: chip_revision + external,
+        external_revision: card.chip.external_revision(card.pci_device, chip_revision),
         gc_major: 10,
         gc_minor: 3,
         clock_khz: 100_000,

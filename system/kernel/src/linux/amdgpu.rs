@@ -991,11 +991,14 @@ fn device_info(d: &AmdgpuDesc) -> Vec<u8> {
     b.u32(&[d.pci_device, d.chip_revision, d.external_revision, d.pci_revision, d.family, d.shader_engines, d.arrays_per_engine, d.clock_khz]);
     b.u64(&[d.shader_khz, d.memory_khz]);
     b.u32(&[cus, 0]).u32(&d.units);
+    // Inside a processor (AMDGPU_FAMILY_VGH, _YC, _GC_10_3_6, _GC_10_3_7).
+    let fused = matches!(d.family, 144 | 146 | 149 | 151);
     // Hardware contexts: 8; the PCI Express generation is not known.
     b.u32(&[d.backends_mask, d.backends_per_engine * d.shader_engines, 8, 0]);
-    b.u64(&[0, VA_START, HOLE_START]);
-    // Alignment, fragment and GART page sizes, CE RAM, GDDR6 (9).
-    b.u32(&[PAGE as u32, 2 << 20, PAGE as u32, 0, 9, d.vram_bits, 0, d.double_offchip_lds]);
+    // AMDGPU_IDS_FLAGS_FUSION: video memory is a part of the computer's.
+    b.u64(&[fused as u64, VA_START, HOLE_START]);
+    // Alignment, fragment and GART page sizes, CE RAM, GDDR6 (9) or DDR5 (10).
+    b.u32(&[PAGE as u32, 2 << 20, PAGE as u32, 0, if fused { 10 } else { 9 }, d.vram_bits, 0, d.double_offchip_lds]);
     b.u64(&[0; 4]).u32(&[0; 4]);
     b.u32(&[d.wave_size, d.gprs, d.units_per_array, d.tcc_blocks, d.gs_table_depth, d.gs_prim_depth, d.gs_threads, 0]);
     b.u32(&[0; 16]);
