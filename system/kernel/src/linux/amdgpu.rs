@@ -991,16 +991,24 @@ fn device_info(d: &AmdgpuDesc) -> Vec<u8> {
     b.u32(&[d.pci_device, d.chip_revision, d.external_revision, d.pci_revision, d.family, d.shader_engines, d.arrays_per_engine, d.clock_khz]);
     b.u64(&[d.shader_khz, d.memory_khz]);
     b.u32(&[cus, 0]).u32(&d.units);
+    // Inside a processor (AMDGPU_FAMILY_VGH, _YC, _GC_10_3_6, _GC_10_3_7, _GC_11_0_1).
+    let fused = matches!(d.family, 144 | 146 | 148 | 149 | 151);
     // Hardware contexts: 8; the PCI Express generation is not known.
     b.u32(&[d.backends_mask, d.backends_per_engine * d.shader_engines, 8, 0]);
-    b.u64(&[0, VA_START, HOLE_START]);
-    // Alignment, fragment and GART page sizes, CE RAM, GDDR6 (9).
-    b.u32(&[PAGE as u32, 2 << 20, PAGE as u32, 0, 9, d.vram_bits, 0, d.double_offchip_lds]);
+    // AMDGPU_IDS_FLAGS_FUSION: video memory is a part of the computer's.
+    b.u64(&[fused as u64, VA_START, HOLE_START]);
+    // Alignment, fragment and GART page sizes, CE RAM, GDDR6 (9), DDR5 (10) or HBM (6).
+    let kind = match d.vram_bits {
+        _ if fused => 10,
+        1024.. => 6,
+        _ => 9,
+    };
+    b.u32(&[PAGE as u32, 2 << 20, PAGE as u32, 0, kind, d.vram_bits, 0, d.double_offchip_lds]);
     b.u64(&[0; 4]).u32(&[0; 4]);
     b.u32(&[d.wave_size, d.gprs, d.units_per_array, d.tcc_blocks, d.gs_table_depth, d.gs_prim_depth, d.gs_threads, 0]);
     b.u32(&[0; 16]);
     b.u64(&[HOLE_END, HOLE_END | VA_END]);
-    b.u32(&[0, 0]).u64(&[d.tcc_disabled as u64, 0, 0]);
+    b.u32(&[d.gc_minor & !0xff, 0]).u64(&[d.tcc_disabled as u64, 0, 0]);
     // Cache sizes, for interfaces newer than 3.46.
     b.u32(&[0; 6]).u64(&[0]).u32(&[0; 6]);
     b.0
@@ -1022,7 +1030,10 @@ fn info(f: &Amdgpu, a: &mut Arg) -> Result<i64, i64> {
         // HW_IP_INFO: {major, minor, capabilities, start and size alignment,
         // rings, version, user queues}: the graphics ring only.
         0x02 => match a.u32(16) {
-            0 => b.u32(&[d.gc_major, d.gc_minor, 0, 0, 32, 32, 1, d.gc_major << 16 | d.gc_minor << 8, 0, 0]),
+            0 => {
+                let minor = d.gc_minor & 0xff;
+                b.u32(&[d.gc_major, minor, 0, 0, 32, 32, 1, d.gc_major << 16 | minor << 8, 0, 0])
+            }
             1..=9 => b.u32(&[0; 10]),
             _ => return Err(-err::EINVAL),
         },

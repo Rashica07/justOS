@@ -1,4 +1,4 @@
-//! What the amdgpu driver knows about AMD's RDNA2 graphics chips, kept free of
+//! What the amdgpu driver knows about AMD's RDNA1 and RDNA2 chips, kept free of
 //! hardware access so that it is tested on the build machine: the device
 //! table, the IP discovery table, the firmware headers, the commands of the
 //! platform security processor (PSP) and the packets of the SDMA engine.
@@ -30,7 +30,9 @@ mod dcn_test;
 #[allow(dead_code)]
 #[path = "../../intelgpu/src/monitor.rs"]
 pub mod monitor;
+pub mod gc101;
 pub mod gc103;
+pub mod gc110;
 pub mod gfx;
 
 use alloc::vec::Vec;
@@ -38,7 +40,8 @@ use alloc::vec::Vec;
 // ----------------------------------------------------------------------------
 // The chips
 
-/// The RDNA2 (Navi 2x) chips with their own GPU block.
+/// The RDNA2 chips: cards (Navi 2x), then graphics inside a processor; and the
+/// RDNA1 cards (Navi 1x).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Chip {
     /// Navi 21: RX 6800, 6800 XT, 6900 XT, 6950 XT, PRO W6800.
@@ -49,6 +52,49 @@ pub enum Chip {
     DimgreyCavefish,
     /// Navi 24: RX 6400, 6500 XT, PRO W6400.
     BeigeGoby,
+    /// Inside the processor of the Steam Deck.
+    VanGogh,
+    /// Radeon 660M and 680M, inside the Ryzen 6000 and 7035.
+    Rembrandt,
+    /// Inside the desktop Ryzen 7000 and 9000.
+    Raphael,
+    /// Radeon 610M, inside the Ryzen 7020.
+    Mendocino,
+    /// RX 5600, 5700, 5700 XT, PRO W5700.
+    Navi10,
+    /// PRO 5600M and V520.
+    Navi12,
+    /// RX 5300, 5500, 5500 XT, PRO W5500.
+    Navi14,
+    /// RX 7900 GRE, 7900 XT, 7900 XTX, PRO W7800, W7900.
+    Navi31,
+    /// RX 7700 XT, 7800 XT, PRO W7700.
+    Navi32,
+    /// RX 7600, 7600 XT, 7700S, PRO W7500, W7600.
+    Navi33,
+    /// Radeon 760M and 780M, inside the Ryzen 7040, 8040 and 8000G.
+    Phoenix,
+    /// Radeon 740M, inside the smaller of the same Ryzen.
+    Phoenix2,
+}
+
+/// The chip whose graphics block, by the discovery table, is `gc`.
+pub fn chip_of(gc: (u8, u8, u8)) -> Option<Chip> {
+    use Chip::*;
+    let (10, 3, step) = gc else {
+        return match gc {
+            (10, 1, 10) => Some(Navi10),
+            (10, 1, 2) => Some(Navi12),
+            (10, 1, 1) => Some(Navi14),
+            (11, 0, 0) => Some(Navi31),
+            (11, 0, 1) => Some(Phoenix),
+            (11, 0, 2) => Some(Navi33),
+            (11, 0, 3) => Some(Navi32),
+            (11, 0, 4) => Some(Phoenix2),
+            _ => None,
+        };
+    };
+    [SiennaCichlid, VanGogh, NavyFlounder, Rembrandt, DimgreyCavefish, BeigeGoby, Raphael, Mendocino].get(step as usize).copied()
 }
 
 /// The chip behind an AMD PCI device ID, from Linux's `amdgpu_drv.c`.
@@ -63,6 +109,9 @@ pub fn chip(device: u16) -> Option<Chip> {
             DimgreyCavefish
         }
         0x7420 | 0x7421 | 0x7422 | 0x7423 | 0x7424 | 0x743f => BeigeGoby,
+        0x7310 | 0x7312 | 0x7318 | 0x7319 | 0x731a | 0x731b | 0x731e | 0x731f => Navi10,
+        0x7360 | 0x7362 => Navi12,
+        0x7340 | 0x7341 | 0x7347 | 0x734f => Navi14,
         _ => return None,
     })
 }
@@ -75,6 +124,119 @@ impl Chip {
             Chip::NavyFlounder => "navy_flounder",
             Chip::DimgreyCavefish => "dimgrey_cavefish",
             Chip::BeigeGoby => "beige_goby",
+            Chip::VanGogh => "vangogh",
+            Chip::Rembrandt => "yellow_carp",
+            Chip::Raphael => "gc_10_3_6",
+            Chip::Mendocino => "gc_10_3_7",
+            Chip::Navi10 => "navi10",
+            Chip::Navi12 => "navi12",
+            Chip::Navi14 => "navi14",
+            Chip::Navi31 => "gc_11_0_0",
+            Chip::Navi32 => "gc_11_0_3",
+            Chip::Navi33 => "gc_11_0_2",
+            Chip::Phoenix => "gc_11_0_1",
+            Chip::Phoenix2 => "gc_11_0_4",
+        }
+    }
+
+    /// Whether it is of the first generation of RDNA (GC 10.1).
+    pub fn first(self) -> bool {
+        matches!(self, Chip::Navi10 | Chip::Navi12 | Chip::Navi14)
+    }
+
+    /// Whether it is of the third generation of RDNA (GC 11.0).
+    pub fn third(self) -> bool {
+        matches!(self, Chip::Navi31 | Chip::Navi32 | Chip::Navi33 | Chip::Phoenix | Chip::Phoenix2)
+    }
+
+    /// Where its graphics engine has a register of `gc103.rs`.
+    pub fn place(self, reg: gc103::Reg) -> gc103::Reg {
+        if self.first() {
+            gc101::place(reg)
+        } else if self.third() {
+            gc110::place(self, reg)
+        } else {
+            reg
+        }
+    }
+
+    /// What ends the names of its command processors' firmware files: the
+    /// Navi 14 cards take another set, but for the later RX 5500.
+    pub fn cp_suffix(self, device: u32, revision: u32) -> &'static str {
+        if self == Chip::Navi14 && !(device == 0x7340 && revision != 0) { "_wks" } else { "" }
+    }
+
+    /// The file of its SDMA engine's firmware.
+    pub fn sdma_fw(self) -> &'static str {
+        match self {
+            Chip::SiennaCichlid => "sienna_cichlid_sdma",
+            Chip::NavyFlounder => "navy_flounder_sdma",
+            Chip::DimgreyCavefish => "dimgrey_cavefish_sdma",
+            Chip::BeigeGoby => "beige_goby_sdma",
+            Chip::VanGogh => "vangogh_sdma",
+            Chip::Rembrandt => "yellow_carp_sdma",
+            Chip::Raphael => "sdma_5_2_6",
+            Chip::Mendocino => "sdma_5_2_7",
+            Chip::Navi10 => "navi10_sdma",
+            Chip::Navi12 => "navi12_sdma",
+            Chip::Navi14 => "navi14_sdma",
+            Chip::Navi31 => "sdma_6_0_0",
+            Chip::Navi32 => "sdma_6_0_3",
+            Chip::Navi33 => "sdma_6_0_2",
+            Chip::Phoenix | Chip::Phoenix2 => "sdma_6_0_1",
+        }
+    }
+
+    /// Whether it is inside a processor: its video memory is a part of the
+    /// computer's, and the computer's firmware starts its security processor.
+    pub fn inside(self) -> bool {
+        matches!(self, Chip::VanGogh | Chip::Rembrandt | Chip::Raphael | Chip::Mendocino | Chip::Phoenix | Chip::Phoenix2)
+    }
+
+    /// Whether its L2 translation cache wants to know the missing arrays.
+    pub fn bypasses(self) -> bool {
+        matches!(self, Chip::VanGogh | Chip::Rembrandt)
+    }
+
+    /// The upper and lower halves of the 100 MHz clock every timestamp counts
+    /// (SMUIO segment 1).
+    pub fn clock(self) -> (u32, u32) {
+        match self {
+            Chip::VanGogh | Chip::Rembrandt | Chip::Mendocino => (0x25, 0x26),
+            Chip::Raphael => (0x2d, 0x2e),
+            _ if self.third() => (0x2d, 0x2e),
+            _ => (0x102, 0x103),
+        }
+    }
+
+    /// AMD's number for its family (`amdgpu_drm.h`).
+    pub fn family(self) -> u32 {
+        match self {
+            Chip::VanGogh => 144,
+            Chip::Rembrandt => 146,
+            Chip::Raphael => 149,
+            Chip::Mendocino => 151,
+            Chip::Navi31 | Chip::Navi32 | Chip::Navi33 => 145,
+            Chip::Phoenix | Chip::Phoenix2 => 148,
+            _ => 143,
+        }
+    }
+
+    /// The revision programs tell it by, from the chip's own (`nv.c`,
+    /// `soc21.c`).
+    pub fn external_revision(self, device: u32, revision: u32) -> u32 {
+        match self {
+            Chip::Rembrandt if device == 0x1681 => 0x20,
+            Chip::SiennaCichlid => revision + 0x28,
+            Chip::NavyFlounder => revision + 0x32,
+            Chip::DimgreyCavefish => revision + 0x3c,
+            Chip::BeigeGoby => revision + 0x46,
+            Chip::Navi12 => revision + 0xa,
+            Chip::Navi14 => revision + 0x14,
+            Chip::Navi33 => revision + 0x10,
+            Chip::Navi32 => revision + 0x20,
+            Chip::Phoenix2 => revision + 0x80,
+            _ => revision + 1,
         }
     }
 
@@ -84,6 +246,18 @@ impl Chip {
             Chip::NavyFlounder => "Navi 22",
             Chip::DimgreyCavefish => "Navi 23",
             Chip::BeigeGoby => "Navi 24",
+            Chip::VanGogh => "Van Gogh",
+            Chip::Rembrandt => "Rembrandt",
+            Chip::Raphael => "Raphael",
+            Chip::Mendocino => "Mendocino",
+            Chip::Navi10 => "Navi 10",
+            Chip::Navi12 => "Navi 12",
+            Chip::Navi14 => "Navi 14",
+            Chip::Navi31 => "Navi 31",
+            Chip::Navi32 => "Navi 32",
+            Chip::Navi33 => "Navi 33",
+            Chip::Phoenix => "Phoenix",
+            Chip::Phoenix2 => "Phoenix 2",
         }
     }
 
@@ -93,6 +267,18 @@ impl Chip {
             Chip::NavyFlounder => "Radeon RX 6700",
             Chip::DimgreyCavefish => "Radeon RX 6600",
             Chip::BeigeGoby => "Radeon RX 6400/6500",
+            Chip::VanGogh => "Radeon graphics of the Steam Deck",
+            Chip::Rembrandt => "Radeon 660M/680M",
+            Chip::Raphael => "Radeon graphics of the Ryzen 7000/9000",
+            Chip::Mendocino => "Radeon 610M",
+            Chip::Navi10 => "Radeon RX 5600/5700",
+            Chip::Navi12 => "Radeon PRO 5600M",
+            Chip::Navi14 => "Radeon RX 5300/5500",
+            Chip::Navi31 => "Radeon RX 7900",
+            Chip::Navi32 => "Radeon RX 7700/7800",
+            Chip::Navi33 => "Radeon RX 7600",
+            Chip::Phoenix => "Radeon 760M/780M",
+            Chip::Phoenix2 => "Radeon 740M",
         }
     }
 
@@ -100,8 +286,9 @@ impl Chip {
     pub fn sdma_engines(self) -> u32 {
         match self {
             Chip::SiennaCichlid => 4,
-            Chip::NavyFlounder | Chip::DimgreyCavefish => 2,
-            Chip::BeigeGoby => 1,
+            Chip::NavyFlounder | Chip::DimgreyCavefish | Chip::Navi10 | Chip::Navi12 | Chip::Navi14 => 2,
+            Chip::Navi31 | Chip::Navi32 | Chip::Navi33 => 2,
+            _ => 1,
         }
     }
 }
@@ -125,7 +312,8 @@ pub mod hwid {
 }
 
 /// The segment bases Navi 2x uses when the discovery table cannot be read
-/// (`sienna_cichlid_ip_offset.h`; the other Navi 2x chips share them).
+/// (`sienna_cichlid_ip_offset.h`; the other Navi 2x chips share them, and Navi 1x
+/// those that `navi10_ip_offset.h` has).
 pub fn default_base(hw_id: u16, seg: usize) -> Option<u32> {
     let segs: &[u32] = match hw_id {
         hwid::GC => &[0x1260, 0xa000, 0x1_c000, 0x0240_2c00],
@@ -147,12 +335,7 @@ pub mod reg {
     pub const MM_INDEX_HI: u32 = 0x6;
     pub const RCC_CONFIG_MEMSIZE: u32 = 0xde3;
 
-    // SMUIO segment 1: the 100 MHz clock every timestamp counts.
-    pub const GOLDEN_TSC_COUNT_UPPER: u32 = 0x102;
-    pub const GOLDEN_TSC_COUNT_LOWER: u32 = 0x103;
-
     // NBIO segment 2.
-    pub const RCC_DEV0_EPF0_STRAP0: u32 = 0x11;
     pub const HDP_MEM_COHERENCY_FLUSH_CNTL: u32 = 0xf7;
     // HDP segment 0.
     pub const HDP_READ_CACHE_INVALIDATE: u32 = 0xd1;
@@ -224,6 +407,16 @@ pub mod reg {
     pub const SDMA_CNTL_UTC_L1_ENABLE: u32 = 1 << 1;
     pub const SDMA_CNTL_MIDCMD_PREEMPT_ENABLE: u32 = 1 << 5;
     pub const SDMA_F32_HALT: u32 = 1 << 0;
+    pub const SDMA6_TH1_RESET: u32 = 1 << 13;
+    pub const SDMA6_CTXEMPTY_INT_ENABLE: u32 = 1 << 28;
+    pub const SDMA6_LLC_NOALLOC: u32 = 1 << 24;
+    pub const SDMA6_FREEZE: u32 = 1 << 4;
+    // The power manager's mailbox (MP1).
+    pub const SMU_MESSAGE: u32 = 0x282;
+    pub const SMU_PARAMETER: u32 = 0x292;
+    pub const SMU_ANSWER: u32 = 0x29a;
+    /// Turns the graphics engine on through the chip's own IMU.
+    pub const SMU_ENABLE_GFX_IMU: u32 = 0x16;
     pub const RB_ENABLE: u32 = 1 << 0;
     pub const RPTR_WRITEBACK_ENABLE: u32 = 1 << 12;
     pub const IB_ENABLE: u32 = 1 << 0;
@@ -242,6 +435,25 @@ pub fn sdma_rb_cntl(old: u32, ring_bytes: u32) -> u32 {
 /// SDMA0_UTCL1_CNTL with RESP_MODE 3 and REDO_DELAY 9, as Linux sets it.
 pub fn sdma_utcl1_cntl(old: u32) -> u32 {
     (old & !(0x3e | 0xe00)) | (9 << 1) | (3 << 9)
+}
+
+/// SDMA0_UTCL1_PAGE of GC 10.1: reads do not allocate in the L2 cache, writes
+/// bypass it.
+pub fn sdma_utcl1_page(old: u32) -> u32 {
+    old & 0xff_0fff | 2 << 12 | 3 << 14
+}
+
+/// SDMA0_QUEUE0_RB_CNTL of SDMA 6, for a ring of this size, not on yet: the
+/// engine writes its read pointer to memory and may read the write pointer
+/// there; the ring is the kernel's.
+pub fn sdma6_rb_cntl(old: u32, ring_bytes: u32) -> u32 {
+    let order = (ring_bytes / 4).trailing_zeros();
+    old & !(0x3e | 1 << 8 | reg::RB_ENABLE) | order << 1 | 1 << 11 | reg::RPTR_WRITEBACK_ENABLE | 1 << 23
+}
+
+/// SDMA0_UTCL1_CNTL of SDMA 6 with RESP_MODE 3 and REDO_DELAY 9.
+pub fn sdma6_utcl1_cntl(old: u32) -> u32 {
+    old & !(0x1f | 0x600) | 9 | 3 << 9
 }
 
 /// xxMC_VM_MX_L1_TLB_CNTL: L1 TLB on, system aperture first, advanced driver
@@ -492,6 +704,20 @@ pub fn flush_place(nbif: (u8, u8, u8)) -> (usize, u32) {
     }
 }
 
+/// The register of NBIF segment 2 with the chip's revision (bits 24 to 27).
+pub fn revision_place(nbif: (u8, u8, u8)) -> u32 {
+    match nbif {
+        (7, 2, 1) | (7, 3, 0) | (7, 5, 0) | (7, 7, _) => 0x15,
+        (4, 3, _) => 0x16,
+        _ => 0x11,
+    }
+}
+
+/// Whether the HDP (`version`) has a read cache to drop.
+pub fn hdp_read_cache(version: (u8, u8, u8)) -> bool {
+    version < (5, 2, 1)
+}
+
 /// The firmware of display engine `version`'s microcontroller, a file of
 /// linux-firmware's `amdgpu` folder.
 pub fn display_firmware(version: (u8, u8, u8)) -> Option<&'static str> {
@@ -522,8 +748,21 @@ pub fn security_firmware(version: (u8, u8, u8)) -> Option<(usize, &'static str, 
         (13, 0, 8) => (0, "psp_13_0_8_toc", false),
         (13, 0, 11) => (0, "psp_13_0_11_toc", false),
         (14, 0, 0) => (0, "psp_14_0_0_toc", false),
+        (11, 5, 0) => (0, "vangogh_toc", false),
         _ => return None,
     })
+}
+
+/// The power manager's firmware of an RX 7000, a file of linux-firmware's
+/// `amdgpu` folder, and whether the security processor must have it before its
+/// own memory region (`amdgpu_psp.c`).
+pub fn power_firmware(mp0: (u8, u8, u8)) -> Option<(&'static str, bool)> {
+    match mp0 {
+        (13, 0, 0) => Some(("smu_13_0_0", true)),
+        (13, 0, 7) => Some(("smu_13_0_7", true)),
+        (13, 0, 10) => Some(("smu_13_0_10", false)),
+        _ => None,
+    }
 }
 
 impl Chip {
@@ -534,8 +773,26 @@ impl Chip {
             Chip::SiennaCichlid | Chip::NavyFlounder => (3, 0, 0),
             Chip::DimgreyCavefish => (3, 0, 2),
             Chip::BeigeGoby => (3, 0, 3),
+            Chip::VanGogh => (3, 0, 1),
+            Chip::Rembrandt => (3, 1, 2),
+            Chip::Raphael => (3, 1, 5),
+            Chip::Mendocino => (3, 1, 6),
+            Chip::Navi10 | Chip::Navi12 => (2, 0, 0),
+            Chip::Navi14 => (2, 0, 2),
+            // These are only found by their discovery table.
+            Chip::Navi31 | Chip::Navi32 => (3, 2, 0),
+            Chip::Navi33 => (3, 2, 1),
+            Chip::Phoenix | Chip::Phoenix2 => (3, 1, 4),
         };
-        (engine, (2, 1, 0))
+        let hub = match self {
+            Chip::Navi31 => (3, 0, 0),
+            Chip::Navi32 | Chip::Navi33 => (3, 0, 2),
+            Chip::Phoenix | Chip::Phoenix2 => (3, 0, 1),
+            _ if self.inside() => (2, 4, 0),
+            _ if self.first() => (2, 0, 0),
+            _ => (2, 1, 0),
+        };
+        (engine, hub)
     }
 }
 
@@ -668,7 +925,8 @@ pub fn sos_parts(f: &[u8]) -> Option<Sos<'_>> {
         sos: slice(f, start.checked_add(sos_off)?, u32_at(f, 40)?)?,
         kdb: if h.version.1 >= 1 { part(56) } else { None },
         spl: if h.version.1 >= 3 { part(68) } else { None },
-        toc: None,
+        // Version 1.2 has no table of contents.
+        toc: if h.version.1 == 1 || h.version.1 >= 3 { part(44) } else { None },
         soc: None,
         intf: None,
         dbg: None,
@@ -728,6 +986,7 @@ pub mod fw {
     pub const RLC_V: u32 = 7;
     pub const RLC_G: u32 = 8;
     pub const SDMA0: u32 = 9;
+    pub const SDMA1: u32 = 10;
     pub const SMU: u32 = 18;
     pub const RLC_RESTORE_LIST_GPM_MEM: u32 = 20;
     pub const RLC_RESTORE_LIST_SRM_MEM: u32 = 21;
@@ -737,10 +996,29 @@ pub mod fw {
     pub const GLOBAL_TAP_DELAYS: u32 = 27;
     pub const SE0_TAP_DELAYS: u32 = 28;
     pub const SE1_TAP_DELAYS: u32 = 29;
+    pub const CP_MES: u32 = 33;
+    pub const MES_STACK: u32 = 34;
     pub const RLC_DRAM_BOOT: u32 = 48;
     pub const DMUB: u32 = 51;
     pub const SE2_TAP_DELAYS: u32 = 65;
     pub const SE3_TAP_DELAYS: u32 = 66;
+    pub const IMU_I: u32 = 68;
+    pub const IMU_D: u32 = 69;
+    pub const SDMA_TH0: u32 = 71;
+    pub const SDMA_TH1: u32 = 72;
+    pub const CP_MES_KIQ: u32 = 81;
+    pub const MES_KIQ_STACK: u32 = 82;
+    pub const RS64_PFP: u32 = 87;
+    pub const RS64_ME: u32 = 88;
+    pub const RS64_MEC: u32 = 89;
+    pub const RS64_PFP_P0_STACK: u32 = 90;
+    pub const RS64_PFP_P1_STACK: u32 = 91;
+    pub const RS64_ME_P0_STACK: u32 = 92;
+    pub const RS64_ME_P1_STACK: u32 = 93;
+    pub const RS64_MEC_P0_STACK: u32 = 94;
+    pub const RS64_MEC_P1_STACK: u32 = 95;
+    pub const RS64_MEC_P2_STACK: u32 = 96;
+    pub const RS64_MEC_P3_STACK: u32 = 97;
 }
 
 /// One image to hand to the PSP.
@@ -755,6 +1033,8 @@ pub struct Load<'a> {
 pub struct Files<'a> {
     pub smc: Option<&'a [u8]>,
     pub sdma: &'a [u8],
+    /// Where the second engine has its own.
+    pub sdma1: Option<&'a [u8]>,
     pub ce: &'a [u8],
     pub pfp: &'a [u8],
     pub me: &'a [u8],
@@ -771,6 +1051,9 @@ pub fn load_plan<'a>(f: &Files<'a>) -> Result<Vec<Load<'a>>, &'static str> {
         out.push(Load { fw_type: fw::SMU, name: "SMC", data: payload(smc).ok_or("bad SMC firmware")? });
     }
     out.push(Load { fw_type: fw::SDMA0, name: "SDMA0", data: payload(f.sdma).ok_or("bad SDMA firmware")? });
+    if let Some(sdma1) = f.sdma1 {
+        out.push(Load { fw_type: fw::SDMA1, name: "SDMA1", data: payload(sdma1).ok_or("bad SDMA1 firmware")? });
+    }
     out.push(Load { fw_type: fw::CP_CE, name: "CE", data: payload(f.ce).ok_or("bad CE firmware")? });
     out.push(Load { fw_type: fw::CP_PFP, name: "PFP", data: payload(f.pfp).ok_or("bad PFP firmware")? });
     out.push(Load { fw_type: fw::CP_ME, name: "ME", data: payload(f.me).ok_or("bad ME firmware")? });
@@ -778,7 +1061,86 @@ pub fn load_plan<'a>(f: &Files<'a>) -> Result<Vec<Load<'a>>, &'static str> {
     if let Some(mec2) = f.mec2 {
         out.push(Load { fw_type: fw::CP_MEC, name: "MEC2", data: mec_payload(mec2).ok_or("bad MEC2 firmware")? });
     }
-    let rlc = f.rlc;
+    rlc_parts(f.rlc, &mut out)?;
+    Ok(out)
+}
+
+/// The firmware files of one chip with GC 11.
+pub struct Files11<'a> {
+    /// The power manager's, unless the PSP has it already.
+    pub smc: Option<&'a [u8]>,
+    pub sdma: &'a [u8],
+    pub pfp: &'a [u8],
+    pub me: &'a [u8],
+    pub mec: &'a [u8],
+    /// The scheduler, and the one for the kernel's queues.
+    pub mes: &'a [u8],
+    pub kiq: &'a [u8],
+    pub imu: &'a [u8],
+    pub rlc: &'a [u8],
+}
+
+/// A part of a file whose place its header gives: the offset's at `at`, the
+/// size's at `size`.
+fn part_at(f: &[u8], at: usize, size: usize) -> Option<&[u8]> {
+    slice(f, u32_at(f, at)?, u32_at(f, size)?)
+}
+
+/// Where a command processor of the RS64 kind starts, in its own memory; the
+/// older kind starts by itself.
+pub fn rs64_start(f: &[u8]) -> Option<u64> {
+    fw_header(f).filter(|h| h.version.0 == 2)?;
+    Some((u32_at(f, 56)? as u64) << 32 | u32_at(f, 52)? as u64)
+}
+
+/// The same as [`load_plan`] for GC 11.
+pub fn load_plan11<'a>(f: &Files11<'a>) -> Result<Vec<Load<'a>>, &'static str> {
+    let mut out = Vec::new();
+    let mut add = |fw_type, name: &'static str, data: Option<&'a [u8]>| -> Result<(), &'static str> {
+        out.push(Load { fw_type, name, data: data.filter(|d| !d.is_empty()).ok_or(name)? });
+        Ok(())
+    };
+    if let Some(smc) = f.smc {
+        add(fw::SMU, "SMC", payload(smc))?;
+    }
+    let sdma = fw_header(f.sdma).filter(|h| h.version.0 == 2).ok_or("SDMA")?;
+    let size = |at| u32_at(f.sdma, at);
+    add(fw::SDMA_TH0, "SDMA_TH0", size(36).and_then(|n| slice(f.sdma, sdma.array_offset, n)))?;
+    add(fw::SDMA_TH1, "SDMA_TH1", part_at(f.sdma, 48, 52))?;
+    if rs64_start(f.pfp).is_some() {
+        // The code, then each pipe's copy of the data.
+        let code = |f: &'a [u8]| rs64_start(f).and_then(|_| slice(f, fw_header(f)?.array_offset, u32_at(f, 36)?));
+        let data = |f: &'a [u8]| part_at(f, 48, 44);
+        add(fw::RS64_PFP, "RS64_PFP", code(f.pfp))?;
+        add(fw::RS64_ME, "RS64_ME", code(f.me))?;
+        add(fw::RS64_MEC, "RS64_MEC", code(f.mec))?;
+        add(fw::RS64_PFP_P0_STACK, "RS64_PFP_P0_STACK", data(f.pfp))?;
+        add(fw::RS64_PFP_P1_STACK, "RS64_PFP_P1_STACK", data(f.pfp))?;
+        add(fw::RS64_ME_P0_STACK, "RS64_ME_P0_STACK", data(f.me))?;
+        add(fw::RS64_ME_P1_STACK, "RS64_ME_P1_STACK", data(f.me))?;
+        add(fw::RS64_MEC_P0_STACK, "RS64_MEC_P0_STACK", data(f.mec))?;
+        add(fw::RS64_MEC_P1_STACK, "RS64_MEC_P1_STACK", data(f.mec))?;
+        add(fw::RS64_MEC_P2_STACK, "RS64_MEC_P2_STACK", data(f.mec))?;
+        add(fw::RS64_MEC_P3_STACK, "RS64_MEC_P3_STACK", data(f.mec))?;
+    } else {
+        add(fw::CP_PFP, "PFP", payload(f.pfp))?;
+        add(fw::CP_ME, "ME", payload(f.me))?;
+        add(fw::CP_MEC, "MEC1", mec_payload(f.mec))?;
+    }
+    add(fw::CP_MES, "MES", part_at(f.mes, 40, 36))?;
+    add(fw::MES_STACK, "MES_STACK", part_at(f.mes, 52, 48))?;
+    add(fw::CP_MES_KIQ, "MES_KIQ", part_at(f.kiq, 40, 36))?;
+    add(fw::MES_KIQ_STACK, "MES_KIQ_STACK", part_at(f.kiq, 52, 48))?;
+    let imu = fw_header(f.imu).ok_or("IMU")?.array_offset;
+    let (code, data) = (u32_at(f.imu, 32).ok_or("IMU")?, u32_at(f.imu, 40).ok_or("IMU")?);
+    add(fw::IMU_I, "IMU_I", slice(f.imu, imu, code))?;
+    add(fw::IMU_D, "IMU_D", imu.checked_add(code).and_then(|at| slice(f.imu, at, data)))?;
+    rlc_parts(f.rlc, &mut out)?;
+    Ok(out)
+}
+
+/// The parts of the RLC's file, itself last.
+fn rlc_parts<'a>(rlc: &'a [u8], out: &mut Vec<Load<'a>>) -> Result<(), &'static str> {
     let h = fw_header(rlc).ok_or("bad RLC firmware")?;
     if h.version.0 != 2 {
         return Err("RLC firmware is not version 2");
@@ -809,7 +1171,7 @@ pub fn load_plan<'a>(f: &Files<'a>) -> Result<Vec<Load<'a>>, &'static str> {
     part(3, 180, fw::RLC_P, "RLC_P")?;
     part(3, 196, fw::RLC_V, "RLC_V")?;
     out.push(Load { fw_type: fw::RLC_G, name: "RLC_G", data: payload(rlc).ok_or("bad RLC firmware")? });
-    Ok(out)
+    Ok(())
 }
 
 // ----------------------------------------------------------------------------
@@ -967,7 +1329,8 @@ mod tests {
         assert_eq!(chip(0x73bf), Some(Chip::SiennaCichlid));
         assert_eq!(chip(0x73df), Some(Chip::NavyFlounder));
         assert_eq!(chip(0x743f), Some(Chip::BeigeGoby));
-        assert_eq!(chip(0x7340), None);
+        assert_eq!([0x731f, 0x7362, 0x7340].map(chip), [Some(Chip::Navi10), Some(Chip::Navi12), Some(Chip::Navi14)]);
+        assert_eq!(chip(0x7311), None);
         assert_eq!(Chip::DimgreyCavefish.fw_name(), "dimgrey_cavefish");
         assert_eq!(Chip::BeigeGoby.sdma_engines(), 1);
     }
@@ -1136,6 +1499,7 @@ mod tests {
             let files = Files {
                 smc: Some(&smc),
                 sdma: &sdma,
+                sdma1: None,
                 ce: &ce,
                 pfp: &pfp,
                 me: &me,
@@ -1149,6 +1513,158 @@ mod tests {
             println!("  sys {} sos {} kdb {:?} spl {:?}", p.sys.len(), p.sos.len(), p.kdb.map(|v| v.len()), p.spl.map(|v| v.len()));
             assert!(plan.len() >= 15 && p.kdb.is_some() && p.spl.is_some());
         }
+        // The first generation: two SDMA files, and the PSP's table of contents.
+        for (chip, wks) in [(Chip::Navi10, ""), (Chip::Navi12, ""), (Chip::Navi14, ""), (Chip::Navi14, "_wks")] {
+            let get = |p: &str| std::fs::read(format!("{dir}/{}_{p}.bin", chip.fw_name())).unwrap_or_else(|e| panic!("{chip:?} {p}: {e}"));
+            let cp = |p: &str| get(&format!("{p}{wks}"));
+            let (smc, sdma, sdma1, rlc, sos) = (get("smc"), get("sdma"), get("sdma1"), get("rlc"), get("sos"));
+            let (ce, pfp, me, mec) = (cp("ce"), cp("pfp"), cp("me"), cp("mec"));
+            assert_eq!(chip.sdma_fw(), format!("{}_sdma", chip.fw_name()));
+            let files =
+                Files { smc: Some(&smc), sdma: &sdma, sdma1: Some(&sdma1), ce: &ce, pfp: &pfp, me: &me, mec: &mec, mec2: Some(&mec), rlc: &rlc };
+            let plan = load_plan(&files).unwrap();
+            assert_eq!(plan[..8].iter().map(|l| l.name).collect::<Vec<_>>(), ["SMC", "SDMA0", "SDMA1", "CE", "PFP", "ME", "MEC1", "MEC2"]);
+            assert_eq!(plan.last().unwrap().name, "RLC_G");
+            assert!(plan.iter().map(|l| l.data.len().next_multiple_of(4096)).sum::<usize>() <= 10 << 20);
+            let p = sos_parts(&sos).unwrap();
+            let toc = p.toc.unwrap();
+            println!("{chip:?}: toc {} {:x?} kdb {:?}", toc.len(), &toc[..16], p.kdb.map(|v| v.len()));
+            assert!(p.kdb.is_some() && p.spl.is_none() && toc.len() == 0x600);
+        }
+        // Inside processors: no power manager's nor PSP's own firmware.
+        for chip in [Chip::VanGogh, Chip::Rembrandt, Chip::Raphael, Chip::Mendocino] {
+            let file = |name: &str| std::fs::read(format!("{dir}/{name}.bin")).unwrap_or_else(|e| panic!("{name}: {e}"));
+            let get = |p: &str| file(&format!("{}_{p}", chip.fw_name()));
+            let (sdma, ce, pfp, me, mec, rlc) = (file(chip.sdma_fw()), get("ce"), get("pfp"), get("me"), get("mec"), get("rlc"));
+            let files = Files { smc: None, sdma: &sdma, sdma1: None, ce: &ce, pfp: &pfp, me: &me, mec: &mec, mec2: Some(&mec), rlc: &rlc };
+            let plan = load_plan(&files).unwrap();
+            println!("{chip:?}: {:?}", plan.iter().map(|l| (l.name, l.data.len())).collect::<Vec<_>>());
+            assert_eq!(plan[..6].iter().map(|l| l.name).collect::<Vec<_>>(), ["SDMA0", "CE", "PFP", "ME", "MEC1", "MEC2"]);
+            assert!(plan.len() >= 10 && plan.last().unwrap().name == "RLC_G");
+            // What main.rs has room for.
+            assert!(plan.iter().map(|l| l.data.len().next_multiple_of(4096)).sum::<usize>() <= 10 << 20);
+        }
+    }
+
+    /// The same for GC 11.
+    #[test]
+    fn real_files_of_the_third_generation() {
+        let Ok(dir) = std::env::var("AMDGPU_FIRMWARE") else { return };
+        let file = |name: &str| std::fs::read(format!("{dir}/{name}.bin")).unwrap_or_else(|e| panic!("{name}: {e}"));
+        for chip in [Chip::Navi31, Chip::Navi32, Chip::Navi33, Chip::Phoenix, Chip::Phoenix2] {
+            let get = |p: &str| file(&format!("{}_{p}", chip.fw_name()));
+            let (sdma, pfp, me, mec, rlc) = (file(chip.sdma_fw()), get("pfp"), get("me"), get("mec"), get("rlc"));
+            let (mes, kiq, imu) = (get("mes_2"), get("mes1"), get("imu"));
+            let files = Files11 { smc: None, sdma: &sdma, pfp: &pfp, me: &me, mec: &mec, mes: &mes, kiq: &kiq, imu: &imu, rlc: &rlc };
+            let plan = load_plan11(&files).unwrap();
+            println!("{chip:?}: {:?}", plan.iter().map(|l| (l.name, l.data.len())).collect::<Vec<_>>());
+            let rs64 = !chip.inside();
+            assert_eq!([&pfp, &me, &mec].map(|f| rs64_start(f)), [rs64.then_some(0x7_0000_0000_3000); 3], "{chip:?}");
+            assert_eq!(plan.iter().filter(|l| l.name.starts_with("RS64_")).count(), if rs64 { 11 } else { 0 });
+            assert_eq!([plan[0].name, plan[1].name, plan.last().unwrap().name], ["SDMA_TH0", "SDMA_TH1", "RLC_G"]);
+            // The two parts of the IMU's file fill it.
+            let part = |n: &str| plan.iter().find(|l| l.name == n).unwrap().data;
+            assert_eq!(part("IMU_I").len() + part("IMU_D").len() + 256, imu.len());
+            assert!(["RLC_IRAM", "RLC_DRAM", "RLC_P"].iter().all(|n| !part(n).is_empty()), "{chip:?}");
+            // Empty in the files of the ones inside processors.
+            assert_eq!(plan.iter().any(|l| l.name == "RLC_V"), rs64);
+            assert!(plan.iter().map(|l| l.data.len().next_multiple_of(4096)).sum::<usize>() <= 10 << 20);
+        }
+        let other = file("gc_11_0_0_rlc_1");
+        assert!(rlc_parts(&other, &mut Vec::new()).is_ok());
+        for v in [0, 7, 10] {
+            let (name, _) = power_firmware((13, 0, v)).unwrap();
+            assert!((200 << 10..1 << 20).contains(&payload(&file(name)).unwrap().len()));
+        }
+    }
+
+    #[test]
+    fn third_generation() {
+        use Chip::*;
+        let all = [0, 1, 2, 3, 4].map(|s| chip_of((11, 0, s)).unwrap());
+        assert_eq!(all, [Navi31, Phoenix, Navi33, Navi32, Phoenix2]);
+        assert!(all.iter().all(|c| c.third() && !c.first() && !c.bypasses() && c.clock() == (0x2d, 0x2e) && c.cp_suffix(0, 0).is_empty()));
+        assert!((0..8).all(|s| !chip_of((10, 3, s)).unwrap().third()) && !Navi10.third());
+        assert_eq!(all.map(|c| c.inside()), [false, true, false, false, true]);
+        assert_eq!(all.map(|c| c.family()), [145, 148, 145, 145, 148]);
+        assert_eq!(all.map(|c| c.external_revision(0, 1)), [2, 2, 0x11, 0x21, 0x81]);
+        assert_eq!(all.map(|c| c.sdma_engines()), [2, 1, 2, 2, 1]);
+        assert_eq!(all.map(|c| c.sdma_fw()), ["sdma_6_0_0", "sdma_6_0_1", "sdma_6_0_2", "sdma_6_0_3", "sdma_6_0_1"]);
+        assert!(all.iter().all(|c| display_engine(c.display_versions().0).is_some() && memory_place(c.display_versions().1).is_some()));
+        assert_eq!([0, 7, 10].map(|v| power_firmware((13, 0, v)).unwrap().1), [true, true, false]);
+        assert!([(11, 0, 7), (13, 0, 4)].iter().all(|&v| power_firmware(v).is_none()));
+        // Registers elsewhere, by chip and generation.
+        let place = |c: Chip, reg| c.place(reg);
+        assert_eq!([Navi31, Navi32, SiennaCichlid].map(|c| place(c, (0, reg::GCVM_L2_CNTL)).1), [0x15bc, 0x15c0, 0x15bc]);
+        assert_eq!([Navi31, Phoenix, SiennaCichlid].map(|c| place(c, gc103::r::RLC_RLCS_BOOTLOAD_STATUS).1), [0x4e82, 0x4e7e, 0x4e8d]);
+        assert_eq!([Navi31, Navi32].map(|c| place(c, (0, reg::GCMC_VM_MX_L1_TLB_CNTL)).1), [0x167f, 0x168f]);
+        assert_eq!(place(Navi33, (0, reg::SDMA0_F32_CNTL)), (1, 0x589a));
+        // GC 11's own are already at their place.
+        use gc110::*;
+        for own in [
+            CP_PFP_PRGRM_CNTR_START,
+            CP_PFP_PRGRM_CNTR_START_HI,
+            CP_ME_PRGRM_CNTR_START,
+            CP_ME_PRGRM_CNTR_START_HI,
+            CP_MEC_RS64_PRGRM_CNTR_START,
+            CP_MEC_RS64_PRGRM_CNTR_START_HI,
+            CP_MEC_RS64_CNTL,
+            CP_DEBUG,
+            SDMA0_FREEZE,
+            SDMA0_UTCL1_PAGE,
+            SDMA0_QUEUE0_PREEMPT,
+        ] {
+            assert!(all.iter().all(|c| c.place(own) == own), "{own:?}");
+        }
+        assert_eq!(sdma6_rb_cntl(0, 0x1000), 10 << 1 | 0x80_1800);
+        assert_eq!(sdma6_rb_cntl(u32::MAX, 0x1000), 0xffff_fed4);
+        assert_eq!(sdma6_utcl1_cntl(0), 0x609);
+        assert_eq!(sdma6_utcl1_cntl(u32::MAX), 0xffff_ffe9);
+    }
+
+    /// The parts of GC 11's files, where their headers say, in the order AMD
+    /// loads them.
+    #[test]
+    fn plan_of_the_third_generation() {
+        // 256 bytes of header, then `parts` bytes numbered by part.
+        let make = |major: u16, fields: &[(usize, u32)], len: usize| {
+            let mut f = vec![0u8; 256 + len];
+            let mut put = |at: usize, v: u32| f[at..at + 4].copy_from_slice(&v.to_le_bytes());
+            put(0, 256 + len as u32);
+            put(8, major as u32);
+            put(20, len as u32);
+            put(24, 256);
+            for &(at, v) in fields {
+                put(at, v);
+            }
+            for i in 0..len {
+                f[256 + i] = (i / 16) as u8;
+            }
+            f
+        };
+        let sdma = make(2, &[(36, 0x20), (48, 0x120), (52, 0x10)], 0x30);
+        let rs = make(2, &[(36, 0x20), (40, 0), (44, 0x10), (48, 0x120), (52, 0x3000), (56, 7)], 0x30);
+        let old = make(1, &[], 0x30);
+        let mes = make(1, &[(36, 0x10), (40, 0x100), (48, 0x20), (52, 0x110)], 0x30);
+        let imu = make(1, &[(32, 0x10), (40, 0x20)], 0x30);
+        let rlc = make(2, &[], 0x20);
+        let mut files = Files11 { smc: Some(&old), sdma: &sdma, pfp: &rs, me: &rs, mec: &rs, mes: &mes, kiq: &mes, imu: &imu, rlc: &rlc };
+        let plan = load_plan11(&files).unwrap();
+        let types: Vec<_> = plan.iter().map(|l| l.fw_type).collect();
+        assert_eq!(types, [18, 71, 72, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 33, 34, 81, 82, 68, 69, 8]);
+        let part = |n: &str| plan.iter().find(|l| l.name == n).map(|l| (l.data[0], l.data.len())).unwrap();
+        assert_eq!([part("SDMA_TH0"), part("SDMA_TH1")], [(0, 0x20), (2, 0x10)]);
+        assert_eq!([part("RS64_ME"), part("RS64_ME_P1_STACK")], [(0, 0x20), (2, 0x10)]);
+        assert_eq!([part("MES"), part("MES_STACK"), part("MES_KIQ"), part("MES_KIQ_STACK")], [(0, 0x10), (1, 0x20), (0, 0x10), (1, 0x20)]);
+        assert_eq!([part("IMU_I"), part("IMU_D")], [(0, 0x10), (1, 0x20)]);
+        assert_eq!(rs64_start(&rs), Some(0x7_0000_3000));
+        // The older kind of command processor.
+        (files.smc, files.pfp, files.me, files.mec) = (None, &old, &old, &old);
+        let names: Vec<_> = load_plan11(&files).unwrap().iter().map(|l| l.name).take(6).collect();
+        assert_eq!(names, ["SDMA_TH0", "SDMA_TH1", "PFP", "ME", "MEC1", "MES"]);
+        // One of each kind is a mistake.
+        files.pfp = &rs;
+        assert_eq!(load_plan11(&files).err(), Some("RS64_ME"));
     }
 
     /// The same for the display microcontrollers and what the PSP needs first.
@@ -1162,7 +1678,7 @@ mod tests {
             println!("{name}: image {}, state {:#x}, trace {:#x}", f.image.len(), f.state, f.trace);
             assert!((1 << 16..1 << 20).contains(&f.image.len()));
         }
-        for v in [0, 1, 3, 4, 5, 7, 8, 10, 11].map(|c| (13, 0, c)).into_iter().chain([(14, 0, 0)]) {
+        for v in [0, 1, 3, 4, 5, 7, 8, 10, 11].map(|c| (13, 0, c)).into_iter().chain([(14, 0, 0), (11, 5, 0)]) {
             let (_, name, whole) = security_firmware(v).unwrap();
             let f = get(name);
             let sos = whole.then(|| sos_parts(&f).unwrap());
@@ -1185,6 +1701,7 @@ mod tests {
         let files = Files {
             smc: Some(&small),
             sdma: &small,
+            sdma1: Some(&small),
             ce: &small,
             pfp: &small,
             me: &small,
@@ -1196,10 +1713,50 @@ mod tests {
         let names: Vec<_> = plan.iter().map(|l| l.name).collect();
         assert_eq!(
             names,
-            ["SMC", "SDMA0", "CE", "PFP", "ME", "MEC1", "GLOBAL_TAP_DELAYS", "RLC_RESTORE_LIST_CNTL", "RLC_P", "RLC_G"]
+            ["SMC", "SDMA0", "SDMA1", "CE", "PFP", "ME", "MEC1", "GLOBAL_TAP_DELAYS", "RLC_RESTORE_LIST_CNTL", "RLC_P", "RLC_G"]
         );
-        assert_eq!(plan[8].data.len(), 0x30);
+        assert_eq!(plan[9].data.len(), 0x30);
+        assert_eq!(plan[2].fw_type, 10);
         assert_eq!(plan.last().unwrap().fw_type, fw::RLC_G);
+    }
+
+    #[test]
+    fn graphics_inside_processors() {
+        use Chip::*;
+        assert_eq!([1, 3, 6, 7].map(|s| chip_of((10, 3, s)).unwrap()), [VanGogh, Rembrandt, Raphael, Mendocino]);
+        assert_eq!([0, 2, 4, 5].map(|s| chip_of((10, 3, s)).unwrap()), [SiennaCichlid, NavyFlounder, DimgreyCavefish, BeigeGoby]);
+        assert!([(10, 1, 3), (11, 3, 1), (10, 3, 8)].iter().all(|&v| chip_of(v).is_none()));
+        assert_eq!([0, 1, 2, 3, 4, 5, 6, 7].map(|s| chip_of((10, 3, s)).unwrap().inside()), [false, true, false, true, false, false, true, true]);
+        assert_eq!([0, 1, 2, 3, 4, 5, 6, 7].map(|s| chip_of((10, 3, s)).unwrap().bypasses()), [false, true, false, true, false, false, false, false]);
+        assert_eq!([SiennaCichlid, VanGogh, Rembrandt, Raphael, Mendocino].map(|c| c.family()), [143, 144, 146, 149, 151]);
+        assert_eq!([VanGogh, Rembrandt, Raphael, Mendocino, BeigeGoby].map(|c| c.clock().0), [0x25, 0x25, 0x2d, 0x25, 0x102]);
+        assert_eq!(Rembrandt.external_revision(0x1681, 2), 0x20);
+        assert_eq!(Rembrandt.external_revision(0x164d, 2), 3);
+        assert_eq!([SiennaCichlid, NavyFlounder, DimgreyCavefish, BeigeGoby, Raphael].map(|c| c.external_revision(0, 1)), [0x29, 0x33, 0x3d, 0x47, 2]);
+        assert_eq!([(7, 2, 0), (7, 2, 1), (7, 3, 0), (7, 5, 0), (3, 3, 1)].map(revision_place), [0x11, 0x15, 0x15, 0x15, 0x11]);
+        assert_eq!([(4, 3, 0), (4, 3, 1), (7, 7, 0), (7, 7, 1)].map(revision_place), [0x16, 0x16, 0x15, 0x15]);
+        assert!(hdp_read_cache((5, 0, 3)) && !hdp_read_cache((5, 2, 1)) && !hdp_read_cache((6, 0, 0)));
+        assert_eq!(
+            [VanGogh, Rembrandt, Raphael, Mendocino].map(|c| c.sdma_fw()),
+            ["vangogh_sdma", "yellow_carp_sdma", "sdma_5_2_6", "sdma_5_2_7"]
+        );
+        assert_eq!(security_firmware((11, 5, 0)), Some((0, "vangogh_toc", false)));
+        let first = [(10, 1, 10), (10, 1, 2), (10, 1, 1)].map(|v| chip_of(v).unwrap());
+        assert_eq!(first, [Navi10, Navi12, Navi14]);
+        assert!(first.iter().all(|c| c.first() && !c.inside() && !c.bypasses() && c.sdma_engines() == 2 && c.family() == 143));
+        assert!((0..8).all(|s| !chip_of((10, 3, s)).unwrap().first()));
+        assert_eq!(first.map(|c| c.external_revision(0, 1)), [2, 0xb, 0x15]);
+        assert_eq!(first.map(|c| c.cp_suffix(0x7340, 0)), ["", "", "_wks"]);
+        assert_eq!([Navi14.cp_suffix(0x7340, 0xc5), Navi14.cp_suffix(0x7341, 0xc5), Navi10.cp_suffix(0x731f, 0)], ["", "_wks", ""]);
+        assert!(first.iter().all(|c| display_engine(c.display_versions().0).is_some() && c.display_versions().1 == (2, 0, 0)));
+        assert_eq!(sdma_utcl1_page(u32::MAX), 0xff_efff);
+        assert_eq!(gfx::bypass_groups(0), 0);
+        assert_eq!(gfx::bypass_groups(0b1010), 0b1100_1100);
+        // Only their own tables set how addresses are spread over memory.
+        for s in 0..8 {
+            let c = chip_of((10, 3, s)).unwrap();
+            assert_eq!(gfx::golden(c).iter().any(|g| g.0 == gc103::r::GB_ADDR_CONFIG), c.inside(), "{c:?}");
+        }
     }
 
     #[test]

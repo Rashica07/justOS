@@ -1402,7 +1402,7 @@ fn a_hub_and_its_monitors() {
         assert_eq!(on_hub(&fake, &d), [FHD, FHD, QHD]);
         // On a front end that is not its own.
         {
-            use regs::{DIG0_DIG_BE_CNTL as B, DIG0_DIG_FE_CNTL as F};
+            use regs::DIG0_DIG_FE_CNTL as F;
             fake.0.borrow_mut().hpd[1] = false;
             assert!(d.poll());
             d.show(&heads[..1], &FB).unwrap();
