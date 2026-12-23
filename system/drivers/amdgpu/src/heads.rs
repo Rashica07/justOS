@@ -30,6 +30,16 @@ struct Io {
 const PCIE_INDEX2: usize = 0xe * 4;
 const PCIE_DATA2: usize = 0xf * 4;
 
+pub fn delay_us(us: u32) {
+    if us >= 1000 {
+        justdrv::sleep_ms((us as u64).div_ceil(1000) + 1);
+    } else {
+        for _ in 0..us {
+            justdrv::port::io_wait();
+        }
+    }
+}
+
 impl Card for Io {
     fn read(&mut self, reg: u32) -> u32 {
         let at = reg as usize * 4;
@@ -51,13 +61,7 @@ impl Card for Io {
         let _ = self.mmio.read32(PCIE_DATA2);
     }
     fn delay_us(&mut self, us: u32) {
-        if us >= 1000 {
-            justdrv::sleep_ms((us as u64).div_ceil(1000) + 1);
-        } else {
-            for _ in 0..us {
-                justdrv::port::io_wait();
-            }
-        }
+        delay_us(us);
     }
     fn now_ms(&mut self) -> u64 {
         justdrv::time_ms()

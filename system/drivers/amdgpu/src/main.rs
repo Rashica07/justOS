@@ -1,6 +1,7 @@
 //! The driver for AMD Radeon RX 6000 graphics (RDNA2: Navi 21, 22, 23, 24),
 //! RX 5000 (RDNA1: Navi 10, 12, 14), RX 7000 (RDNA3), RX Vega and Radeon VII,
-//! and those inside the Ryzen 2000 to 9000 and AI 9 (Strix Point).
+//! those inside the Ryzen 2000 to 9000 and AI 9 (Strix Point), and GCN 3 and
+//! 4: R9 285, 380 and Fury, RX 400 and 500, Carrizo and Stoney (`eighth.rs`).
 //!
 //! What it does today:
 //!
@@ -33,6 +34,7 @@
 
 extern crate alloc;
 
+mod eighth;
 mod engine;
 mod heads;
 
@@ -42,14 +44,15 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use amd_gpu::atom::Atom;
 use amd_gpu::dmub::{Dmub, Firmware as DmubFirmware, Ram};
-use amd_gpu::{gfx, hwid, reg, Chip};
+use amd_gpu::gfx8::Island;
+use amd_gpu::{gc080, gfx, hwid, reg, Chip};
 use core::cell::Cell;
 use core::ffi::c_void;
 use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Status, E_INVAL, E_NODEV, OK, RES_MEMORY};
 
 justdrv::driver! {
     name: "amdgpu",
-    version: "0.17.0",
+    version: "0.18.0",
     probe: probe,
 }
 
@@ -282,16 +285,24 @@ struct Other {
     card: Card,
     ips: Vec<amd_gpu::Ip>,
     mem: u64,
+    /// The chip, when its graphics engine is driven.
+    island: Option<Island>,
 }
 
 unsafe extern "C" fn other_worker(ctx: *mut c_void) {
     // SAFETY: ctx is the leaked Other.
     let o = unsafe { &*(ctx as *const Other) };
     let Some(mmio) = Mmio::map(o.card.regs.0, o.card.regs.1 as usize) else { return };
-    let r = Regs { mmio, size: o.card.regs.1 as usize, ips: o.ips.clone(), flush: None, read_cache: false, chip: None };
+    let r = Regs { mmio, size: o.card.regs.1 as usize, ips: o.ips.clone(), flush: None, read_cache: false, chip: o.island.map(Chip::Island) };
     let version = |hw| amd_gpu::find_ip(&r.ips, hw).map(|i| i.version).unwrap_or_default();
-    if let Err(e) = o.card.monitors(&r, o.mem, version(hwid::DMU), version(hwid::MMHUB)) {
+    let free = o.card.monitors(&r, o.mem, version(hwid::DMU), version(hwid::MMHUB)).unwrap_or_else(|e| {
         justdrv::warn!("amdgpu display: {e}");
+        o.card.free()
+    });
+    if let Some(chip) = o.island {
+        if let Err(e) = eighth::bring_up(&o.card, r, chip, o.mem, free) {
+            justdrv::warn!("amdgpu: {e}; the monitors go on without 3D");
+        }
     }
 }
 
@@ -325,6 +336,7 @@ fn probe_other(dev: &DeviceInfo) -> Status {
     if let Some(chip) = family.and_then(amd_gpu::chip_of).map(|c| c.refine(dev.device as u32)) {
         return probe_rdna(dev, chip);
     }
+    let island = amd_gpu::gfx8::island(dev.device).filter(|_| family.is_some());
     let gen = family.and_then(|v| amd_gpu::gc_family(v.0, v.1));
     let name = match gen {
         Some(g) => format!("AMD Radeon {g}"),
@@ -334,11 +346,12 @@ fn probe_other(dev: &DeviceInfo) -> Status {
     let shown = screen.is_some();
     match family {
         Some((a, b, c)) => justdrv::info!(
-            "amdgpu stage 1: {:04x}:{:04x}, GC {a}.{b}.{c}, {}: screen {}; only Vega and RDNA1 to RDNA3 draw for now",
+            "amdgpu stage 1: {:04x}:{:04x}, GC {a}.{b}.{c}, {}: screen {}{}",
             dev.vendor,
             dev.device,
             gen.unwrap_or("unknown generation"),
-            if shown { "kept" } else { "not on this card" }
+            if shown { "kept" } else { "not on this card" },
+            if island.is_some() { "" } else { "; its graphics engine is not driven" }
         ),
         None => justdrv::info!(
             "amdgpu stage 1: {:04x}:{:04x}, no discovery table (older than the HD 7700): screen {}",
@@ -352,7 +365,7 @@ fn probe_other(dev: &DeviceInfo) -> Status {
     if let (Some((ips, mem)), RES_MEMORY) = (engine, vram.kind) {
         Pci(dev.id).enable(false, true, true);
         let card = Card { device: dev.id, location: dev.location, name, vram: (vram.base, vram.size), regs: (regs.base, regs.size), screen, psp: Cell::new(None) };
-        let other = Box::leak(Box::new(Other { card, ips, mem }));
+        let other = Box::leak(Box::new(Other { card, ips, mem, island }));
         justdrv::spawn("amdgpu", other_worker, other as *mut Other as *mut c_void);
         return OK;
     }
@@ -519,7 +532,15 @@ impl Regs {
     }
 
     /// Writes what the CPU put in video memory out of the HDP's write cache.
+    fn eighth(&self) -> Option<Island> {
+        self.chip.and_then(Chip::eighth)
+    }
     fn hdp_flush(&self) {
+        if self.eighth().is_some() {
+            self.wr(gc080::HDP_MEM_COHERENCY_FLUSH_CNTL, 1);
+            let _ = self.rd(gc080::HDP_MEM_COHERENCY_FLUSH_CNTL);
+            return;
+        }
         if let Some(at) = self.flush {
             self.wr(at, 0);
             let _ = self.rd(reg::RCC_CONFIG_MEMSIZE);
@@ -531,6 +552,11 @@ impl Regs {
 
     /// Drops what the HDP read cache holds, so the CPU sees what the GPU wrote.
     fn hdp_invalidate(&self) {
+        if self.eighth().is_some() {
+            self.wr(gc080::HDP_DEBUG0, 1);
+            let _ = self.rd(gc080::HDP_DEBUG0);
+            return;
+        }
         if self.flush.is_some() && !self.read_cache {
             return;
         }
@@ -885,6 +911,7 @@ impl Gpu {
                 used,
                 info,
                 clock_khz,
+                shape: None,
                 rs64: match (third, amd_gpu::rs64_start(&fw.pfp), amd_gpu::rs64_start(&fw.me), amd_gpu::rs64_start(&fw.mec)) {
                     (true, Some(pfp), Some(me), Some(mec)) => Some([pfp, me, mec]),
                     _ => None,

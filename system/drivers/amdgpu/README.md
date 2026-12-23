@@ -11,6 +11,9 @@ i processori: Ryzen 6000 (Rembrandt), 7000 e 9000 da tavolo (Raphael), 7020
 Hawk Point). E per le Vega (GCN 5): Vega 10 (RX Vega 56 e 64), Vega 12 (PRO
 Vega 16 e 20) e Vega 20 (Radeon VII), con la grafica dei Ryzen 2000 e 3000
 (Raven, Raven 2, Picasso) e 4000 e 5000 (Renoir, Cezanne, Lucienne, Barcelo).
+E per GCN 3 e 4: R9 285 e 380 (Tonga), R9 Fury e Nano (Fiji), RX 400 e 500
+(Polaris 10, 11, 12), Vega M dei Core Kaby Lake-G, e la grafica dei
+processori Carrizo, Bristol Ridge e Stoney Ridge.
 Gli ID PCI delle schede vengono da
 `amdgpu_drv.c` di Linux; la grafica nei processori si riconosce dalla tabella
 di discovery (GC 10.3.1, 10.3.3, 10.3.6, 10.3.7, 11.0.1 e 11.0.4).
@@ -98,6 +101,28 @@ Le tabelle delle pagine sono sempre semplici, a 4 livelli: Linux su GC 9 ne usa
 di più compatte, quindi qui le traduzioni possono costare un po' di più. I
 Vega 20 per i server (MI50, MI60) sono trattati come la Radeon VII; più schede
 unite tra loro (XGMI) no. Mancano le stesse cose delle RX 7000.
+
+In GCN 3 e 4 (GFX 8: Tonga, Fiji, Polaris, Vega M, Carrizo, Stoney) il giro è
+un altro (`src/eighth.rs`, `gfx8.rs`, `smu7.rs`, `gc080.rs`):
+
+- non c'è il PSP: il driver manda sulle schede il microcodice al controller
+  della memoria e al gestore dei consumi (SMU 7), che poi carica gli altri
+  firmware; nei processori (SMU 8) il gestore dei consumi è già acceso e li
+  carica con una lista di lavori;
+- non c'è la tabella di discovery: quanti motori e unità ci sono si sa dal
+  tipo di chip o, su Polaris e Vega M, dal BIOS video; quelli spenti in
+  fabbrica dai registri;
+- le tabelle delle pagine hanno due livelli e ogni programma ha 64 GiB di
+  indirizzi; la memoria «sparse» vale per tutti i programmi insieme;
+- a Mesa si dicono anche le tabelle del tiling e la configurazione del
+  rasterizzatore, che su queste schede sceglie il driver;
+- i firmware sono `tonga_*`, `fiji_*`, `polaris1*_*`, `vegam_*`, `carrizo_*` e
+  `stoney_*`.
+
+Il motore grafico non viene mai spento tra un lavoro e l'altro, la memoria
+condivisa sul chip (GDS) non è offerta e il processore delle code compute resta
+fermo. Una correzione di Linux per tre modelli di RX 580 (tensione regolata
+via I²C) non c'è.
 
 ## I monitor
 
@@ -187,7 +212,7 @@ copia su una chiavetta).
 
 ## Le altre schede AMD
 
-Tutte le altre schede video AMD (GCN più vecchie, RDNA4 / RX 9000 e le
+Tutte le altre schede video AMD (GCN 1 e 2, RDNA4 / RX 9000 e le
 grafiche degli altri Ryzen AI) sono prese dalla regola `pci-vendor 1002 03`: il driver
 legge la generazione dalla tabella di discovery, tiene lo schermo del firmware col nome giusto e
 accende i monitor se conosce il motore video, ma non avvia il motore grafico.
