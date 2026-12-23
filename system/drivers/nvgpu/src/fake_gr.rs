@@ -202,6 +202,7 @@ impl Regs for Fake {
                 }
             }
             0x2274 => {
+                self.set(at, v);
                 let list = ((self.reg(0x2270) & 0x0fff_ffff) as u64) << 12;
                 let ids = (0..(v & 0xfffff) as u64).map(|i| self.vrd(list + i * 8)).collect();
                 *self.list.borrow_mut() = ids;
@@ -300,6 +301,20 @@ mod tests {
     }
 
     #[test]
+    fn power_is_cycled_only_where_needed() {
+        // The first Keplers say it in a fuse; the first Maxwell never needs it.
+        for (chip, fuse, cycled) in [(0xe4u16, 0, false), (0xe4, 1, true), (0xf0, 0, true), (0x117, 1, false)] {
+            let fake = Fake::new(chip >= 0x110);
+            fake.set(0x2_141c, fuse);
+            assert!(gr::power_up(&fake, Chip(chip), gr::model(Chip(chip)).unwrap()));
+            assert_eq!(fake.log.borrow().iter().any(|w| w.0 == 0x200), cycled, "{chip:x}");
+        }
+        // The two spare pages are not one.
+        let fake = ready(0xe4).fake;
+        assert!(fake.reg(0x41_88b4) != 0 && fake.reg(0x41_88b4) != fake.reg(0x41_88b8));
+    }
+
+    #[test]
     fn units_go_around_the_clusters() {
         let r = ready(0xe4);
         // The two clusters with two units are first in line.
@@ -346,18 +361,29 @@ mod tests {
         // The end is told in the word after.
         let end = falcon[0][&4];
         assert!(end > from && falcon[0].contains_key(&(end - 4)) && !falcon[0].contains_key(&end));
+        // The clusters' processor has a list for each kind of unit.
+        let g = &crate::grtab::GK104;
+        let count = |p: crate::grtab::Pack| -> u32 { p.iter().flat_map(|p| p.0).map(|&(_, count, ..)| count as u32).sum() };
+        for (slot, base, wanted) in
+            [(0, 0x41_8000, count(g.gpc_0) + count(g.gpc_1)), (4, 0x41_9800, count(g.tpc)), (8, 0x41_be00, count(g.ppc))]
+        {
+            let (from, end) = (falcon[1][&slot], falcon[1][&(slot + 4)]);
+            let words: Vec<u32> = (from..end).step_by(4).map(|at| falcon[1][&at]).collect();
+            assert_eq!(words.iter().map(|w| (w >> 26) + 1).sum::<u32>(), wanted, "{base:x}");
+        }
+        assert_eq!(falcon[1][&falcon[1][&4]] & 0x3ff_ffff, g.tpc[0].0[0].0 - 0x41_9800);
     }
 
     #[test]
     fn channels_run_and_signal() {
-        for (chip, maxwell) in [(0xe4, false), (0x108, false), (0x117, true)] {
+        for (chip, maxwell, runlist) in [(0xe4, false, 0), (0x108, false, 1), (0x117, true, 0)] {
             let Ready { fake, mut pool, gr, shared, image } = ready(chip);
             let units = fifo::units(&fake);
             assert_eq!(units.len(), 3);
             assert_eq!((units[0].kind, units[0].runlist, units[0].reset), (0, Some(0), Some(12)));
             assert_eq!((units[1].kind, units[1].engine, units[1].runlist), (1, Some(1), Some(1)));
             assert_eq!(units[1].fault, Some(0x15));
-            let mut fifo = Fifo::new(&fake, &mut pool, 0, maxwell, chip >= 0x100).unwrap();
+            let mut fifo = Fifo::new(&fake, &mut pool, runlist, maxwell, chip >= 0x100).unwrap();
             let mut space = Space::new(&fake, &mut pool).unwrap();
             assert!(shared.map(&fake, &mut pool, &mut space));
             let size = (gr.size as u64).next_multiple_of(PAGE);
@@ -392,7 +418,19 @@ mod tests {
                 assert_eq!(ran[5], (id, 0x7f_ffff_f000, 0x7f_fffc));
             }
             assert_eq!(*fake.list.borrow(), [3, 7]);
+            // The first Maxwell finds the channel by its instance block too.
+            let list = (fake.reg(0x2270) as u64) << 12;
+            let block = fake.reg(0x80_0038) & 0x0fff_ffff;
+            assert_eq!(fake.vrd(list + 12), if maxwell { block } else { 0 });
+            assert_eq!(fake.reg(0x2274), runlist << 20 | 2);
+            assert_eq!(fake.reg(0x80_003c) >> 16 & 0xf, runlist);
+            fake.log.take();
             assert!(fifo.remove(&fake, 3));
+            // Told to stop, off the list, then taken off the engine.
+            let log = fake.log.take();
+            let at = |what: &dyn Fn(&(u32, u32)) -> bool| log.iter().position(what).unwrap();
+            let stop = at(&|w| w.0 == 0x80_001c && w.1 & 0x800 != 0);
+            assert!(stop < at(&|w| w.0 == 0x2274) && at(&|w| w.0 == 0x2274) < at(&|w| *w == (0x2634, 3)));
             assert_eq!(*fake.list.borrow(), [7]);
             assert_eq!(fake.reg(0x80_0018), 0);
         }

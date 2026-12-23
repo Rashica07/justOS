@@ -660,7 +660,17 @@ radv e con radeonsi; che i disegni escano giusti può dirlo solo una scheda
 vera. `scripts/linux/amdgpu-test.c` (in `scripts/test-linux.sh`) controlla
 gli ioctl di entrambe le interfacce.
 
-Manca: l'accelerazione per NVIDIA (`nvgpu` accende solo i monitor), la prova di `intelgpu` e `amdgpu` su computer veri,
+**Grafica NVIDIA (nouveau).** `linux/nouveau.rs` fa lo stesso per le GTX 600 e
+700 (Kepler) e la GTX 750 (prima Maxwell), come `/dev/dri/renderD131`, con le
+due interfacce del driver nouveau di Linux: GEM_PUSHBUF per nvc0 (OpenGL),
+VM_INIT, VM_BIND ed EXEC per NVK (Vulkan). Il lavoro lo fa il driver `nvgpu`;
+le mappe e i sync object sono in comune con amdgpu (`linux/drm_vm.rs`). Su
+queste schede Mesa 25.2 accetta NVK solo con la variabile
+`NVK_I_WANT_A_BROKEN_VULKAN_DRIVER=1`. `gpu nvidia-prova` registra una GTX 680
+finta che non esegue nulla: Mesa vera la apre, compila gli shader, invia il
+lavoro e ne aspetta la fine, in OpenGL e in Vulkan. Mai provato su una scheda.
+
+Manca: l'accelerazione per le NVIDIA dalla GTX 900 in poi, la prova di `intelgpu`, `amdgpu` e `nvgpu` su computer veri,
 e i buffer dma-buf senza copie.
 
 `make test-win3d` (a mano, non nelle 14 suite: vuole l'immagine con Wine

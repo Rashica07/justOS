@@ -145,7 +145,8 @@ chiamate `WIN_CREATE`/`WIN_PRESENT`/`WIN_EVENT`.
    Linux (i915/amdgpu: milioni di righe) dietro uno strato di compatibilità,
    oppure Mesa con un backend per justOS. È il lavoro più grande della lista.
    Scritti, da provare su schede vere: `intelgpu` (Broadwell–Raptor Lake) e
-   `amdgpu` (da HD 7700 a R9 390 e Fury, da RX 400 a RX 7000), con le interfacce i915 e amdgpu per Mesa.
+   `amdgpu` (da HD 7700 a R9 390 e Fury, da RX 400 a RX 7000), con le interfacce i915 e amdgpu per Mesa;
+   `nvgpu` disegna con GTX 600, 700 e 750 (interfaccia nouveau). Le GTX 900 e GTX 10 vogliono i firmware firmati di NVIDIA.
    Fermi per mancanza di fonti: i sorgenti pubblici usati (Linux 6.8) non
    descrivono Intel Arc B (Battlemage), il motore di disegno di Lunar Lake
    (Xe2), i Ryzen AI (GC 11.5.1 e 11.5.2, DCN 3.5.1 e 3.6) e le RX 9000
