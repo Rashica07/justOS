@@ -37,6 +37,8 @@ mod demand;
 mod hub;
 #[path = "typec.rs"]
 mod typec;
+#[path = "vga.rs"]
+mod vga;
 #[cfg(test)]
 pub(crate) use bdw::wrpll;
 #[cfg(test)]
@@ -219,6 +221,8 @@ pub struct Chip {
     pub pch: Option<Pch>,
     /// The video BIOS table's connectors.
     pub children: Vec<Child>,
+    /// That table has nothing against a VGA connector.
+    pub vga: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -227,11 +231,14 @@ enum Sink {
     /// interval.
     Dp { rate: u32, lanes: u32, rev: u8, interval: u8, enhanced: bool },
     Tmds,
+    Vga,
 }
 
 #[derive(Clone, Debug)]
 struct Port {
     ddi: u8,
+    /// The converter in Broadwell's south bridge.
+    vga: bool,
     /// The combo PHY; it means nothing on a Type-C port.
     phy: u8,
     /// The Type-C port, from 0, and what the display has of its plug.
@@ -270,6 +277,9 @@ impl Port {
         }
         if let Some(tc) = self.tc {
             return format!("DDI TC{}", tc + 1);
+        }
+        if self.vga {
+            return String::from("VGA");
         }
         match (gen, self.ddi) {
             (Gen::Rkl | Gen::Adls, d @ 3..) => format!("DDI TC{}", d - 2),
@@ -493,6 +503,7 @@ impl<I: Io> Display<I> {
             }
             out.push(Port {
                 ddi,
+                vga: false,
                 phy,
                 tc,
                 plug: Default::default(),
@@ -504,6 +515,32 @@ impl<I: Io> Display<I> {
                 hdmi: kid.is_none_or(|c| c.hdmi),
                 internal: kid.map_or(ddi == 0, |c| c.internal),
                 wiring,
+                hpd_works: true,
+                live: false,
+                seen: false,
+                plugged: None,
+                behind: None,
+                trunk: None,
+                branch: false,
+                sinks: None,
+                sinks_seen: None,
+            });
+        }
+        if self.vga_present(gen) {
+            out.push(Port {
+                ddi: vga::DDI,
+                phy: vga::DDI,
+                vga: true,
+                tc: None,
+                plug: Default::default(),
+                tunnel: false,
+                aux: 0,
+                ddc: vga::DDC,
+                hpd: vga::HPD,
+                dp: false,
+                hdmi: false,
+                internal: false,
+                wiring: 0,
                 hpd_works: true,
                 live: false,
                 seen: false,
@@ -571,7 +608,9 @@ impl<I: Io> Display<I> {
                     (func >> 28 & 7) as u8
                 };
                 // Bigger lanes than the driver's pipes, or MST: not ours.
-                lit.port = self.ports.iter().position(|p| p.ddi == ddi && !p.internal && func >> 24 & 7 <= 2);
+                let mode = func >> 24 & 7;
+                lit.port = self.ports.iter().position(|p| p.ddi == ddi && !p.internal && if p.vga { mode == 4 } else { mode <= 2 });
+                lit.dp &= !lit.port.is_some_and(|p| self.ports[p].vga);
             }
             if lit.clock_khz == 0 {
                 lit.clock_khz = (lit.htotal as u64 * (lit.height as u64 + 40) * 61 / 1000) as u32;
@@ -902,7 +941,9 @@ impl<I: Io> Display<I> {
         let (mut ddi, mut tc) = (0, 0);
         let old = matches!(self.chip.pch, Some(Pch::Lpt | Pch::LptLp | Pch::Spt | Pch::Cnp)) || self.chip.pch.is_none() && self.chip.ver <= 9;
         for p in &self.ports {
-            if old {
+            if p.vga {
+                self.vga_watch();
+            } else if old {
                 // Pins B, C, D, A.
                 ddi |= match p.hpd {
                     0x20_0000 => 1 << 4,
@@ -933,6 +974,9 @@ impl<I: Io> Display<I> {
     /// Something is plugged into a connector.
     fn live(&mut self, gen: Gen, port: usize, isr: u32) -> bool {
         let p = &self.ports[port];
+        if p.vga {
+            return self.vga_live();
+        }
         let Some(tc) = p.tc else { return isr & p.hpd != 0 };
         let wired = isr & p.hpd != 0;
         let live = self.tc_live(gen, tc);
@@ -999,6 +1043,9 @@ impl<I: Io> Display<I> {
     /// Asks the monitor on `port` what it is.
     fn probe(&mut self, port: usize) {
         let Some(gen) = self.chip.gen else { return };
+        if self.ports[port].vga {
+            return self.vga_probe(port);
+        }
         self.hub_stop(port);
         if !self.tc_connect(gen, port) {
             self.ports[port].plugged = None;
@@ -1547,6 +1594,7 @@ impl<I: Io> Display<I> {
         }
         match sink {
             Sink::Dp { rate, lanes, .. } => !clocks::link_choices(t.clock_khz, rate, lanes).is_empty() && self.hub_can(p, rate, lanes, t.clock_khz),
+            Sink::Vga => t.clock_khz >= 25_000 && vga::lanes(t.clock_khz).is_some(),
             Sink::Tmds => {
                 let mut max = if new { 594_000 } else { 300_000 };
                 if !m.hdmi || p.dp && !p.hdmi {
@@ -1604,6 +1652,7 @@ impl<I: Io> Display<I> {
                     self.hub_links(port, rate, lanes).unwrap_or_else(|| clocks::link_choices(t.clock_khz, rate, lanes))
                 }
                 Sink::Tmds => vec![(0, 4)],
+                Sink::Vga => vec![(0, vga::lanes(t.clock_khz).unwrap_or(2))],
             };
             for (rate, lanes) in links {
                 if gen.cx0() {
@@ -1612,6 +1661,7 @@ impl<I: Io> Display<I> {
                 let r = match sink {
                     Sink::Dp { rev, interval, enhanced, .. } => self.light_dp(gen, port, pipe, &t, rate, lanes, (rev, interval, enhanced)),
                     Sink::Tmds => self.light_tmds(gen, port, pipe, &t),
+                    Sink::Vga => self.light_vga(gen, pipe, &t, lanes),
                 };
                 let lit = Lit {
                     pipe,
@@ -2138,7 +2188,7 @@ impl<I: Io> Display<I> {
         }
         io.rmw(tr(l.trans, TRANS_FUNC), ON | 15 << 27 | 7 << 24 | 1 | 1 << 4 | if hub { 3 << 10 } else { 0 }, 0);
         self.scaler_off(l.pipe);
-        if hub {
+        if hub || p.vga {
             // It stays awake, to say what comes and goes.
         } else if l.dp {
             // It may be gone already.
@@ -2149,7 +2199,9 @@ impl<I: Io> Display<I> {
         if gen.ver() < 12 || !last {
             self.trans_clock(gen, l.trans, None);
         }
-        if last {
+        if p.vga {
+            self.vga_off();
+        } else if last {
             let buf = ddi_reg(p.ddi, DDI_BUF_CTL);
             io.rmw(buf, ON, 0);
             if gen.cx0() {
@@ -2169,6 +2221,7 @@ impl<I: Io> Display<I> {
             self.clock_off(gen, p);
         }
         // Its share of the buffer goes back at the next change.
+        let io = &self.io;
         if !self.is_bdw() {
             io.wr(pi(l.pipe, PLANE_BUF_CFG), 0);
         }

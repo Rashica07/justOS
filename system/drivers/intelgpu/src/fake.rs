@@ -38,6 +38,11 @@ const AGREED: usize = usize::MAX - 1;
 const LEVEL: usize = usize::MAX - 2;
 /// The codec's buffers, 32 words for each transcoder.
 const ELD: usize = 1 << 32;
+/// The south bridge's sideband: its clocks, and from 1 << 16 its PHY.
+const SBI: usize = 1 << 33;
+/// The one voltage level at which the link to that bridge trains.
+const FDI_LEVEL: usize = usize::MAX - 3;
+const ADPA: usize = 0xE_1100;
 
 pub struct Fake {
     gen: Gen,
@@ -102,6 +107,10 @@ impl Fake {
             for d in 0..5 {
                 f.put(0x4_6100 + d * 4, 7 << 29);
             }
+            // The bridge's clocks off; the board turns its lanes around.
+            f.put(SBI + 0x20C, 1);
+            f.put(SBI + 0x60C, 1);
+            f.put(0xF_000C, 1 << 15);
         } else if gen != Gen::Skl {
             f.put(0x4_6010, 0);
             let ratio = match ref_khz {
@@ -161,6 +170,7 @@ impl Fake {
         if self.gen == Gen::Bdw {
             let sel = self.get(0x4_6100 + ddi as usize * 4) >> 29;
             return match sel {
+                3 => (self.get(0x4_6020) >> 26 == 0b10_0101).then_some(270_000),
                 0..=2 => Some([540_000, 270_000, 162_000][sel as usize]),
                 4 | 5 => {
                     let v = self.get(if sel == 4 { 0x4_6040 } else { 0x4_6060 });
@@ -438,6 +448,65 @@ impl Fake {
         }
     }
 
+    /// The link to the south bridge: its PHY and reference set up, both ends
+    /// on, the right level.
+    fn fdi_trained(&self) -> bool {
+        let phy = |r: usize| self.get(SBI + (1 << 16) + r);
+        let buf = self.get(0x6_4400);
+        let level = buf >> 24 & 15;
+        let rx = self.get(0xF_000C);
+        let lanes = |v: u32, at: u32| v >> at & 7;
+        phy(0x8008) >> 24 == 0x12
+            && phy(0x21EC) >> 28 == 4
+            && self.get(SBI + 0x20C) & 9 == 0
+            && self.get(SBI + 0x2A00) & 1 != 0
+            && self.get(SBI + 0x200) & 0xFFFF == 0x25
+            && self.ddi_clock(4) == Some(270_000)
+            && buf >> 31 != 0
+            && level == self.get(FDI_LEVEL)
+            && self.get(0x6_4F80 + level as usize * 8) != 0
+            && self.get(0x6_4440) & (1 << 31 | 1 << 15 | 1 << 18) == 1 << 31 | 1 << 15 | 1 << 18
+            && rx & (1 << 31 | 1 << 13 | 1 << 10 | 1 << 6 | 1 << 4) == 1 << 31 | 1 << 13 | 1 << 10 | 1 << 6 | 1 << 4
+            && rx >> 15 & 3 == 1
+            && lanes(rx, 19) == lanes(buf, 1)
+            && self.get(0xF_0010) == 2 << 20 | 0x90
+            && self.get(0xF_0030) == 63 << 25
+    }
+
+    /// The bridge's pixel clock.
+    fn vga_clock(&self) -> Option<u32> {
+        let (phase, aux) = (self.get(SBI + 0x600), self.get(SBI + 0x610) >> 4 & 1);
+        if self.get(SBI + 0x60C) & 1 != 0 || phase & 1 == 0 || self.get(0xC_6020) & 1 == 0 {
+            return None;
+        }
+        let steps = ((phase >> 1 & 0x7F) + 2) * 64 + (phase >> 8 & 0x7F);
+        Some(172_800_000 / (steps << aux))
+    }
+
+    fn vga_picture(&self, pipe: usize, func: u32, pixel: u32) {
+        if !self.fdi_trained() || self.get(0x6_4440) >> 8 & 7 != 3 {
+            self.bad(String::from("VGA: a picture on a link that is not trained"));
+        }
+        if func >> 1 & 7 != self.get(0x6_4400) >> 1 & 7 {
+            self.bad(String::from("VGA: not the link's lanes"));
+        }
+        if self.get(0xF_0008) >> 30 != 3 || self.get(0xF_0064) >> 31 == 0 {
+            self.bad(String::from("VGA: the bridge's transcoder is off"));
+        }
+        for r in [0, 4, 8, 0xC, 0x10, 0x14, 0x28] {
+            if self.get(0xE_0000 + r) != self.get(0x6_0000 + pipe * 0x1000 + r) {
+                self.bad(format!("VGA: timing {r:#x} differs"));
+            }
+        }
+        if !self.vga_clock().is_some_and(|c| c.abs_diff(pixel) * 5000 <= pixel) {
+            self.bad(format!("VGA: {pixel} kHz in, {:?} out", self.vga_clock()));
+        }
+        let adpa = self.get(ADPA);
+        if adpa >> 31 == 0 || adpa >> 10 & 3 != 0 || adpa >> 3 & 3 != func >> 16 & 3 {
+            self.bad(format!("VGA: converter {adpa:#x}"));
+        }
+    }
+
     pub fn picture(&self, pipe: usize) -> Option<(u8, (u32, u32), (u32, u32))> {
         let o = pipe * 0x1000;
         if self.get(0x7_0008 + o) >> 31 == 0 {
@@ -479,7 +548,7 @@ impl Fake {
             if self.gen.ver() < 12 && func >> 10 & 3 != 0 {
                 self.bad(format!("pipe {pipe}: a leader before display 12"));
             }
-        } else if func >> 24 & 7 == 2 && slots != 64 {
+        } else if matches!(func >> 24 & 7, 2 | 4) && slots != 64 {
             self.bad(format!("pipe {pipe}: transfer units of {slots}"));
         }
         let pixel = if func >> 24 & 7 >= 2 {
@@ -501,6 +570,12 @@ impl Fake {
         } else {
             clock
         };
+        if func >> 24 & 7 == 4 {
+            self.vga_picture(pipe, func, pixel);
+        }
+        if (func >> 24 & 7 == 4) != (self.gen == Gen::Bdw && ddi == 4) {
+            self.bad(format!("DDI {ddi}: the wrong mode"));
+        }
         if pixel > core * if self.gen.ver() >= 11 { 2 } else { 1 } {
             self.bad(format!("pipe {pipe}: {pixel} kHz with the core at {core}"));
         }
@@ -711,7 +786,13 @@ impl Io for Rc<Fake> {
                 let r = self.window(r);
                 if r & 0xFFFF == 0x236C { 1 << 15 } else { self.get(r) }
             }
-            0xC_4000 => self.plugs.borrow().iter().fold(0, |m, p| m | p.hpd),
+            // The VGA connector's bit says that something changed, not what.
+            0xC_4000 => self.plugs.borrow().iter().fold(0, |m, p| m | p.hpd & !(1 << 19)),
+            ADPA => {
+                let here = self.plugs.borrow().iter().any(|p| p.hpd == 1 << 19) && self.get(r) >> 23 & 1 != 0;
+                self.get(r) & !(3 << 24) | if here { 3 << 24 } else { 0 }
+            }
+            0x6_4444 => (self.fdi_trained() as u32) << 12,
             0xC_510C => {
                 let (plug, at) = self.gmbus.get();
                 self.gmbus.set((plug, at + 4));
@@ -749,6 +830,36 @@ impl Io for Rc<Fake> {
                     }
                     v = old & !(7 << 28);
                 }
+                ADPA => {
+                    if v >> 31 != 0 && old >> 31 == 0 && self.get(0xF_0008) >> 30 != 3 {
+                        self.bad(String::from("VGA: the converter on before its picture"));
+                    }
+                    v &= !(1 << 16);
+                }
+                0xC_2004 => v = v & !(1 << 13) | (v >> 12 & 1) << 13,
+                0xC_6008 if v & 1 != 0 => {
+                    let at = SBI + ((v >> 16 & 1) << 16 | self.get(0xC_6000) >> 16) as usize;
+                    match (v >> 16 & 1, v >> 8 & 0xFF) {
+                        (0, 6) | (1, 2) => self.put(0xC_6004, self.get(at)),
+                        (0, 7) | (1, 3) => {
+                            if at == SBI + 0x600 && self.get(SBI + 0x60C) & 1 == 0 {
+                                self.bad(String::from("VGA: the pixel clock changed while running"));
+                            }
+                            self.put(at, self.get(0xC_6004));
+                        }
+                        op => self.bad(format!("sideband operation {op:?}")),
+                    }
+                    v &= !1;
+                }
+                0xF_0008 => {
+                    if v >> 31 != 0 && self.vga_clock().is_none() {
+                        self.bad(String::from("VGA: the bridge's transcoder without a clock"));
+                    }
+                    v = v & !(1 << 30) | v >> 31 << 30;
+                }
+                0x4_6020 if self.get(0x4_6110) >> 29 == 3 && self.get(0x6_4400) >> 31 != 0 && v != old => self.bad(String::from("the link's PLL changed under it")),
+                0x6_4400 if v >> 31 != 0 && v >> 24 & 15 > 8 => self.bad(String::from("VGA: a level that is not in the table")),
+                0x6_4400 if v >> 31 == 0 && old >> 31 != 0 && self.get(0xF_0008) >> 30 != 0 => self.bad(String::from("VGA: the link off under the bridge's transcoder")),
                 0x13_8124 if v & 0xFF == 0x19 && self.get(0x13_8128) == 0 => self.put(0x4_3408, 0),
                 _ => {}
             }
@@ -1027,7 +1138,7 @@ fn chip(gen: Gen, device: u16) -> Chip {
     // Port A is a panel's unless the firmware's table says otherwise.
     let kid = Child { letter: 0, dp: true, hdmi: false, internal: false, ddc_pin: 0, aux: Some(0), lane_reversal: false };
     let children = if gen.cx0() { vec![kid, Child { letter: 1, dp: false, hdmi: true, aux: None, ..kid }] } else { Vec::new() };
-    Chip { gen: Some(gen), ver: gen.ver(), device, pch: Some(Pch::usual(gen)), children }
+    Chip { gen: Some(gen), ver: gen.ver(), device, pch: Some(Pch::usual(gen)), children, vga: true }
 }
 
 fn show(d: &mut Display<Rc<Fake>>, width: u32, heads: &[crate::display::Head]) -> bool {
@@ -1750,6 +1861,121 @@ fn broadwell_s_boards() {
     }
 }
 
+/// A Broadwell desktop's connectors: VGA, and HDMI on DDI B.
+fn vga_board(set: &[(usize, u32)], chip: Chip, plugs: Vec<Plug>) -> (Rc<Fake>, Display<Rc<Fake>>) {
+    let f = Rc::new(Fake::new(Gen::Bdw, 24_000));
+    f.put(0xC_6204, 125);
+    for &(r, v) in set {
+        f.put(r, v);
+    }
+    *f.plugs.borrow_mut() = plugs;
+    let d = Display::new(f.clone(), Chip { pch: Some(Pch::Lpt), ..chip });
+    (f, d)
+}
+
+fn analog(khz: u32, h: [u32; 4], v: [u32; 4]) -> Plug {
+    Plug { edid: edid(khz, h, v, None), ..hdmi(4, 2, 1 << 19) }
+}
+
+fn vga_dark(f: &Fake) -> bool {
+    [0xF_0008, 0x6_4400, 0x6_4440, 0xF_000C, 0x4_6020, ADPA].iter().all(|&r| f.get(r) >> 31 == 0)
+        && f.get(0xC_6020) == 0
+        && f.get(SBI + 0x60C) & 1 != 0
+        && f.get(0x4_6110) >> 29 == 7
+        && f.get(0xF_000C) & (1 << 13 | 1 << 4) == 0
+        && f.get(0xF_0010) >> 24 == 0b1010
+}
+
+#[test]
+fn vga() {
+    let bdw = || chip(Gen::Bdw, 0x1612);
+    let fhd = || analog(FHD.0, FHD.1, FHD.2);
+    // Each level is tried until one trains.
+    for level in [0, 1, 8] {
+        let (f, mut d) = vga_board(&[(FDI_LEVEL, level)], bdw(), vec![fhd(), hdmi(1, 5, 1 << 21)]);
+        assert_eq!(d.outputs().iter().flatten().count(), 2, "{:#?}", d.notes);
+        assert!(show(&mut d, 3840, &[(0, 0, 0, 1920, 1080), (3, 1920, 0, 1920, 1080)]), "{:#?}", d.notes);
+        let mut on: Vec<u8> = (0..2).map(|p| f.picture(p).unwrap().0).collect();
+        on.sort_unstable();
+        assert_eq!(on, [1, 4]);
+        clean(&f, &d.notes);
+        assert!(d.notes.iter().any(|n| n.starts_with("VGA: monitor, 1920x1080")), "{:#?}", d.notes);
+        // Unplugged, everything on the way stops; plugged, it comes back.
+        f.plugs.borrow_mut().remove(0);
+        assert!(!d.poll() && d.poll());
+        assert_eq!(d.outputs().iter().flatten().count(), 1);
+        assert!(vga_dark(&f), "{:#?}", d.notes);
+        f.plugs.borrow_mut().insert(0, fhd());
+        assert!(!d.poll() && d.poll());
+        assert_eq!(d.outputs().iter().flatten().count(), 2);
+        assert!(show(&mut d, 3840, &[(0, 0, 0, 1920, 1080), (3, 1920, 0, 1920, 1080)]), "{:#?}", d.notes);
+        assert!((0..2).all(|p| f.picture(p).is_some()));
+        clean(&f, &d.notes);
+    }
+    // No level trains: said, and nothing left on.
+    let (f, mut d) = vga_board(&[(FDI_LEVEL, 15)], bdw(), vec![fhd()]);
+    show(&mut d, 1920, &[(3, 0, 0, 1920, 1080)]);
+    assert!(d.notes.iter().any(|n| n.contains("did not train")), "{:#?}", d.notes);
+    assert!(vga_dark(&f));
+    clean(&f, &d.notes);
+    // A slow mode uses one lane, and the largest divider.
+    let (f, mut d) = vga_board(&[], bdw(), vec![analog(25_175, [640, 656, 752, 800], [480, 490, 492, 525])]);
+    assert!(show(&mut d, 640, &[(3, 0, 0, 640, 480)]), "{:#?}", d.notes);
+    assert!(f.picture(0).is_some() && f.get(0x6_4400) >> 1 & 7 == 0);
+    clean(&f, &d.notes);
+    // More than two lanes carry is not offered.
+    let (f, d) = vga_board(&[], bdw(), vec![analog(QHD.0, QHD.1, QHD.2)]);
+    assert!(d.outputs().iter().flatten().all(|&s| s != (2560, 1440)), "{:?}", d.outputs());
+    clean(&f, &d.notes);
+    // A cable without the data wires: the safe mode.
+    let (f, mut d) = vga_board(&[], bdw(), vec![Plug { edid: Vec::new(), ..fhd() }]);
+    let (w, h) = d.outputs()[3].unwrap();
+    assert!(show(&mut d, w, &[(3, 0, 0, w, h)]), "{:#?}", d.notes);
+    assert!(f.picture(0).is_some());
+    clean(&f, &d.notes);
+    // Nothing plugged in: no output.
+    let (f, d) = vga_board(&[], bdw(), vec![]);
+    assert!(d.outputs().iter().flatten().next().is_none() && f.get(ADPA) >> 16 & 0x3FF == 0b1111_0100);
+    // Boards without the connector: by a strap, by DDI A's lanes, by the
+    // table; and a laptop's bridge has none.
+    let none = |set: &[(usize, u32)], c: Chip| {
+        let (f, d) = vga_board(set, c, vec![fhd()]);
+        assert!(d.outputs().iter().flatten().next().is_none() && f.get(ADPA) == 0, "{:?}", d.outputs());
+    };
+    none(&[(0xC_2014, 7 | 1 << 6)], bdw());
+    none(&[(0x6_4000, 1 << 4)], bdw());
+    none(&[], Chip { vga: false, ..bdw() });
+    let f = Rc::new(Fake::new(Gen::Bdw, 24_000));
+    *f.plugs.borrow_mut() = vec![fhd()];
+    let d = Display::new(f.clone(), Chip { pch: Some(Pch::LptLp), ..bdw() });
+    assert!(d.outputs().iter().flatten().next().is_none() && f.get(ADPA) == 0);
+}
+
+/// The firmware's own picture on VGA is taken over, its reference left alone.
+#[test]
+fn vga_from_the_firmware() {
+    let (f, mut d) = vga_board(&[], chip(Gen::Bdw, 0x1612), vec![analog(FHD.0, FHD.1, FHD.2)]);
+    assert!(show(&mut d, 1920, &[(3, 0, 0, 1920, 1080)]), "{:#?}", d.notes);
+    drop(d);
+    f.put(SBI + 0x204, 0x55);
+    let mut d = Display::new(f.clone(), Chip { pch: Some(Pch::Lpt), ..chip(Gen::Bdw, 0x1612) });
+    assert_eq!(d.outputs(), [Some((1920, 1080)), None, None, None]);
+    assert_eq!(f.get(ADPA) >> 31, 1, "the search for a monitor put the picture out");
+    f.plugs.borrow_mut().push(hdmi(1, 5, 1 << 21));
+    assert!(!d.poll() && d.poll());
+    assert!(show(&mut d, 3840, &[(0, 0, 0, 1920, 1080), (1, 1920, 0, 1920, 1080)]), "{:#?}", d.notes);
+    assert!((0..2).all(|p| f.picture(p).is_some()));
+    clean(&f, &d.notes);
+    // With a WRPLL on the bridge's reference, that one is not touched.
+    let f = Rc::new(Fake::new(Gen::Bdw, 24_000));
+    f.put(0x4_6060, 1 << 31 | 1 << 28);
+    f.put(SBI + 0x204, 0x55);
+    *f.plugs.borrow_mut() = vec![analog(FHD.0, FHD.1, FHD.2)];
+    let mut d = Display::new(f.clone(), Chip { pch: Some(Pch::Lpt), ..chip(Gen::Bdw, 0x1612) });
+    show(&mut d, 1920, &[(3, 0, 0, 1920, 1080)]);
+    assert_eq!(f.get(SBI + 0x204), 0x55);
+}
+
 #[test]
 fn pll_clocks() {
     use crate::clocks::{combo_hdmi_pll, skl_hdmi_pll};
@@ -1814,6 +2040,17 @@ fn the_firmware_s_table() {
     assert!(kids[0].internal && kids[0].dp && kids[0].letter == 0 && kids[0].aux == Some(0));
     assert!(kids[1].dp && kids[1].hdmi && !kids[1].internal && kids[1].letter == 1);
     assert_eq!((kids[1].ddc_pin, kids[1].aux), (2, Some(1)));
+    // The table's word on VGA counts from version 155, if it is there.
+    let vga = |version: u8, features: &[u8]| {
+        let mut bdb = b"BIOS_DATA_BLOCK ".to_vec();
+        bdb.extend([version, 0, 22, 0, 25 + features.len() as u8, 0, 1, features.len() as u8, 0]);
+        bdb.extend(features);
+        let mut t = vbt[..48].to_vec();
+        t.extend(&bdb);
+        crate::monitor::vbt_vga(&t)
+    };
+    assert!(vga(228, &[0, 0, 0, 0, 1]) && !vga(155, &[0, 0, 0, 0, 0xFE]));
+    assert!(vga(154, &[0; 5]) && vga(228, &[0; 4]) && crate::monitor::vbt_vga(&[]) && crate::monitor::vbt_vga(&vbt));
     // Cut short anywhere, it is refused or shorter, never read past the end.
     for n in 0..vbt.len() {
         assert!(crate::monitor::parse_vbt(&vbt[..n]).len() <= 2);

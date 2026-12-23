@@ -96,7 +96,7 @@ impl<I: Io> Display<I> {
         let (rate, lanes) = match *sink {
             Sink::Dp { rate, lanes, .. } if self.ports[port].behind.is_some() => (rate, lanes),
             Sink::Dp { rate, lanes, .. } => clocks::link_choices(t.clock_khz, rate, lanes).first().copied().unwrap_or((0, 4)),
-            Sink::Tmds => (0, 4),
+            Sink::Tmds | Sink::Vga => (0, 4),
         };
         self.sound_needs(rate, lanes) * if self.chip.ver >= 11 { 2 } else { 1 }
     }

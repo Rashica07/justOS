@@ -161,8 +161,11 @@ sua interruzione: segnala ritardi e consumo di batteria.
          l'avvio) mostra il desktop
    - [ ] lo schermo del portatile non cambia mai luminosità, colori o misura
    - [ ] Broadwell (Core di quinta generazione): le stesse prove, sia HDMI sia
-         DisplayPort, e su un fisso se il DisplayPort viene riconosciuto; la
-         VGA non è fatta
+         DisplayPort, e su un fisso se il DisplayPort viene riconosciuto
+   - [ ] fisso Broadwell con la VGA: il registro dice `VGA: monitor, ...` e
+         poi `VGA on pipe ...: lit`; colori e bordi giusti, immagine ferma;
+         staccando e riattaccando il cavo torna; insieme a un HDMI; con un
+         cavo senza EDID mostra una risoluzione bassa ma leggibile
    - [ ] portatili Ice Lake, Tiger Lake, Alder/Raptor Lake-P: un monitor su
          USB-C (cavo o adattatore DisplayPort) si accende, con la spina nei
          due versi; il registro dice `DDI TC...`
