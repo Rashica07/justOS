@@ -128,7 +128,7 @@ sua interruzione: segnala ritardi e consumo di batteria.
    `intelgpu stage`, `amdgpu stage` o `nvgpu` del registro.
 2. Intel da Broadwell (Gen8) a Raptor Lake, Atom compresi: c'è `/dev/dri/renderD129`? Un programma
    OpenGL o Vulkan lo usa, o cade sul rendering del processore?
-3. AMD, solo RX 5000 (Navi 10, 12 e 14), RX 6000 e la grafica RDNA2 dentro i processori (Ryzen 6000, 7020,
+3. AMD, solo RX 5000 (Navi 10, 12 e 14), RX 6000, RX 7000 (Navi 31, 32 e 33), la grafica dei Ryzen 7040 e 8040 e la grafica RDNA2 dentro i processori (Ryzen 6000, 7020,
    7000 e 9000 da tavolo, Steam Deck: almeno uno per tipo). NVIDIA: vedi in fondo.
    - [ ] il registro arriva a `amdgpu stage 11`; se no, qual è l'ultima riga?
    - [ ] `gpu` elenca `/dev/dri/renderD130`

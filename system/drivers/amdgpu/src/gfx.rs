@@ -10,6 +10,7 @@ use alloc::vec::Vec;
 
 use crate::gc101;
 use crate::gc103::{self, Golden};
+use crate::gc110;
 use crate::{hi, lo, Chip};
 
 // ----------------------------------------------------------------------------
@@ -39,6 +40,8 @@ pub fn golden(chip: Chip) -> &'static [Golden] {
         Chip::Navi10 => gc101::GOLDEN_NAVI10,
         Chip::Navi12 => gc101::GOLDEN_NAVI12,
         Chip::Navi14 => gc101::GOLDEN_NAVI14,
+        Chip::Navi31 | Chip::Navi32 | Chip::Navi33 => gc110::GOLDEN,
+        Chip::Phoenix | Chip::Phoenix2 => gc110::GOLDEN_INSIDE,
     }
 }
 
@@ -46,6 +49,14 @@ pub fn golden(chip: Chip) -> &'static [Golden] {
 pub fn golden_sdma(chip: Chip) -> [&'static [Golden]; 2] {
     let own = if chip == Chip::Navi12 { gc101::GOLDEN_SDMA_NAVI12 } else { &[] };
     if chip.first() { [gc101::GOLDEN_SDMA, own] } else { [&[]; 2] }
+}
+
+/// GC 11: the backends that work, when the chip's masks say which ones (`off`)
+/// and which shader arrays (`arrays`) do not.
+pub fn backends(gc: &GcInfo, off: u32, arrays: u32) -> u32 {
+    let per_array = gc.rb_per_se / gc.sa_per_se;
+    let whole = (0..gc.se * gc.sa_per_se).filter(|n| arrays >> n & 1 == 0).fold(0u64, |m, n| m | 3 << (n * per_array));
+    whole as u32 & !off & ((1u64 << (gc.rb_per_se * gc.se).min(32)) - 1) as u32
 }
 
 /// How the scan converters share the screen (`PA_SC_TILE_STEERING_OVERRIDE`)
@@ -134,7 +145,7 @@ pub fn gc_info(bin: &[u8]) -> Option<GcInfo> {
         sa_per_se: n(16)?,
         packer_per_sc: n(17)?,
     };
-    let sane = (1..=4).contains(&g.se) && (1..=2).contains(&g.sa_per_se) && g.cu_per_sa != 0 && (1..=8).contains(&g.rb_per_se);
+    let sane = (1..=8).contains(&g.se) && (1..=2).contains(&g.sa_per_se) && g.cu_per_sa != 0 && (1..=8).contains(&g.rb_per_se);
     sane.then_some(g)
 }
 
@@ -207,10 +218,10 @@ impl Pm4 {
     }
 
     /// The clear state the RLC and the command processor reload contexts from.
-    pub fn clear_state(&mut self, tile_steering: Option<(u32, u32)>) {
+    pub fn clear_state(&mut self, chip: Chip, tile_steering: Option<(u32, u32)>) {
         self.pkt(PREAMBLE_CNTL, &[2 << 28]);
         self.pkt(CONTEXT_CONTROL, &[0x8000_0000, 0x8000_0000]);
-        for (reg, values) in gc103::CLEAR_STATE {
+        for (reg, values) in if chip.third() { gc110::CLEAR_STATE } else { gc103::CLEAR_STATE } {
             self.0.push(pkt3(SET_CONTEXT_REG, values.len() as u32));
             self.0.push(reg - CONTEXT_REG_START);
             self.0.extend_from_slice(values);
@@ -283,9 +294,10 @@ impl Pm4 {
     }
 
     /// Flushes the caches and writes `v` (`wide`: 64 bits) once everything
-    /// before it is done.
-    pub fn fence(&mut self, addr: u64, v: u64, wide: bool) {
-        let what = 1 << 22 | 1 << 21 | 1 << 13 | 1 << 12 | 3 << 25 | 0x14 | 5 << 8;
+    /// before it is done. GC 11 (`third`) also drops the shader caches here.
+    pub fn fence(&mut self, addr: u64, v: u64, wide: bool, third: bool) {
+        let caches = if third { 1 << 20 | 1 << 16 | 1 << 15 | 1 << 14 } else { 0 };
+        let what = caches | 1 << 22 | 1 << 21 | 1 << 13 | 1 << 12 | 3 << 25 | 0x14 | 5 << 8;
         let sel = if wide { 2 } else { 1 } << 29;
         self.pkt(RELEASE_MEM, &[what, sel, lo(addr), hi(addr), lo(v), hi(v), 0]);
     }
@@ -620,6 +632,25 @@ mod tests {
     }
 
     #[test]
+    fn third_generation() {
+        // RX 7900: six engines of two arrays, two backends each.
+        let gc = GcInfo { se: 6, sa_per_se: 2, rb_per_se: 4, ..Default::default() };
+        assert_eq!(backends(&gc, 0, 0), 0xff_ffff);
+        assert_eq!(backends(&gc, 0, 1 << 11 | 1), 0x3f_fffc);
+        assert_eq!(backends(&gc, 0xf0_0000, 0), 0x0f_ffff);
+        // Its clear state is its own.
+        let words = |chip| {
+            let mut p = Pm4::new();
+            p.clear_state(chip, None);
+            p.0
+        };
+        assert_ne!(words(Chip::Navi31), words(Chip::SiennaCichlid));
+        assert_eq!(words(Chip::Phoenix), words(Chip::Navi31));
+        assert_eq!(golden(Chip::Navi32), golden(Chip::Navi31));
+        assert_ne!(golden(Chip::Phoenix), golden(Chip::Navi31));
+    }
+
+    #[test]
     fn gc_table() {
         let mut b = std::vec![0u8; 256];
         b[4] = 1;
@@ -655,7 +686,7 @@ mod tests {
     #[test]
     fn packets() {
         let mut p = Pm4::new();
-        p.clear_state(Some((0xa0d7, 0)));
+        p.clear_state(Chip::SiennaCichlid, Some((0xa0d7, 0)));
         p.ce_partition();
         let v = ops(&p.0);
         assert_eq!(v.len(), 2 + 8 + 1 + 2 + 1);
@@ -671,7 +702,10 @@ mod tests {
         p.frame(true);
         p.ib(&Ib { va: 0x8000_1000_0000, dwords: 16, ce: false, preamble: false }, 3);
         p.frame(false);
-        p.fence(0x1_0000_0010, 8, false);
+        let mut third = Pm4::new();
+        third.fence(0x1_0000_0010, 8, false, true);
+        assert_eq!(third.0[1], 0x0671_f514 | 1 << 13 | 1 << 12);
+        p.fence(0x1_0000_0010, 8, false, false);
         p.switch_buffer();
         p.pad();
         assert_eq!(p.0.len(), RING_ALIGN);

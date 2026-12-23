@@ -6,9 +6,11 @@ Driver per le schede AMD Radeon RX 6000 (RDNA2): Navi 21 (RX 6800, 6800 XT,
 i processori: Ryzen 6000 (Rembrandt), 7000 e 9000 da tavolo (Raphael), 7020
 (Mendocino) e Steam Deck (Van Gogh). Anche per le RX 5000 (RDNA1): Navi 10
 (RX 5600, 5700, 5700 XT), Navi 14 (RX 5300, 5500, 5500 XT) e Navi 12 (PRO
-5600M). Gli ID PCI delle schede vengono da
+5600M). E per le RX 7000 (RDNA3): Navi 31 (RX 7900), Navi 32 (RX 7700 XT e
+7800 XT) e Navi 33 (RX 7600), con la grafica dei Ryzen 7040 e 8040 (Phoenix,
+Hawk Point). Gli ID PCI delle schede vengono da
 `amdgpu_drv.c` di Linux; la grafica nei processori si riconosce dalla tabella
-di discovery (GC 10.3.1, 10.3.3, 10.3.6 e 10.3.7).
+di discovery (GC 10.3.1, 10.3.3, 10.3.6, 10.3.7, 11.0.1 e 11.0.4).
 
 ## Cosa fa
 
@@ -48,6 +50,25 @@ calcolo mancanti vanno tolte da chi aspetta le risposte della cache. Le Navi 14
 usano i file `*_wks.bin` per il processore dei comandi, tranne le RX 5500 più
 recenti. I ritardi di campionamento dei contatori di prestazioni (SPM), che
 Linux imposta, qui non ci sono: servono solo a chi misura le prestazioni.
+
+Nelle RX 7000 e nei Ryzen 7040 e 8040 (GC 11) cambia di più (`src/gc110.rs`):
+
+- i registri sono in gran parte altrove, e senza tabella di discovery il
+  driver si ferma;
+- non c'è più il processore CE; nelle schede PFP, ME e MEC sono di un tipo
+  nuovo (RS64), con un codice e uno stack per ogni parte, e il driver dice loro
+  da dove partire; nei Ryzen sono ancora del tipo vecchio;
+- il PSP riceve anche il firmware dello scheduler (MES), che l'avvio pretende
+  ma che justOS non usa, e quello dell'IMU, che accende il motore grafico; nei
+  Ryzen è il gestore dei consumi che glielo chiede;
+- sulle RX 7900 e 7600 il firmware del gestore dei consumi va caricato prima
+  di chiedere la regione protetta;
+- l'hub della memoria del motore grafico si prepara solo dopo l'avvio;
+- i firmware sono `gc_11_0_*.bin`, `sdma_6_0_*.bin` e `smu_13_0_*.bin`.
+
+Non sono offerti ai programmi GDS e OA (il transform feedback di Mesa
+probabilmente li vuole: non verificato), le code compute e MES e l'opzione
+`CONFORMANT_TRUNC_COORD`. Le velocità dichiarate sono quelle nominali.
 
 ## I monitor
 
@@ -124,8 +145,8 @@ copia su una chiavetta).
 
 - Le code compute e SDMA per i programmi, gli interrupt (IH), il reset, la
   gestione dei consumi, il video.
-- Il motore grafico delle altre generazioni AMD, e di GC 10.3.0 – 10.3.7 lo
-  spegnimento tra un lavoro e l'altro (GFXOFF).
+- Il motore grafico delle altre generazioni AMD, e di quelle che
+  conosce lo spegnimento tra un lavoro e l'altro (GFXOFF).
 - I monitor delle schede prima di GCN (HD 6000 e precedenti), con DCN 3.5.1 e
   3.6 (gli altri Ryzen AI) e con DCN 4 (RX 9000): lì resta lo schermo del
   firmware. I registri di questi motori non sono nelle fonti usate (Linux
@@ -137,9 +158,8 @@ copia su una chiavetta).
 
 ## Le altre schede AMD
 
-Tutte le altre schede video AMD (GCN più vecchie, Vega, RDNA3 / RX 7000,
-RDNA4 / RX 9000 e le grafiche integrate non RDNA2) sono
-prese dalla regola `pci-vendor 1002 03`: il driver legge la generazione
+Tutte le altre schede video AMD (GCN più vecchie, Vega, RDNA4 / RX 9000 e
+le grafiche integrate non RDNA2 né RDNA3 dei 7040 e 8040) sono prese dalla regola `pci-vendor 1002 03`: il driver legge la generazione
 dalla tabella di discovery, tiene lo schermo del firmware col nome giusto e
 accende i monitor se conosce il motore video, ma non avvia il motore grafico.
 
