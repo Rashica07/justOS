@@ -8,6 +8,8 @@
 use alloc::collections::BTreeMap;
 use alloc::vec::Vec;
 
+use crate::atom::Atom;
+use crate::gc090;
 use crate::gc101;
 use crate::gc103::{self, Golden};
 use crate::gc110;
@@ -42,13 +44,53 @@ pub fn golden(chip: Chip) -> &'static [Golden] {
         Chip::Navi14 => gc101::GOLDEN_NAVI14,
         Chip::Navi31 | Chip::Navi32 | Chip::Navi33 => gc110::GOLDEN,
         Chip::Phoenix | Chip::Phoenix2 => gc110::GOLDEN_INSIDE,
+        // In several parts: `golden9`.
+        _ => &[],
     }
 }
 
-/// The same for its SDMA engines (GC 10.1).
+/// The same for GC 9, in the order they are written.
+pub fn golden9(chip: Chip) -> [&'static [Golden]; 3] {
+    use gc090::*;
+    match chip {
+        Chip::Vega10 => [GOLDEN_90, GOLDEN_VEGA10, GOLDEN_COMMON],
+        Chip::Vega12 => [GOLDEN_VEGA12, GOLDEN_VEGA12_OWN, GOLDEN_COMMON],
+        Chip::Vega20 => [GOLDEN_90, GOLDEN_VEGA20, GOLDEN_COMMON],
+        Chip::Raven | Chip::Picasso => [GOLDEN_91, GOLDEN_RAVEN, GOLDEN_COMMON],
+        Chip::Raven2 => [GOLDEN_91, GOLDEN_RAVEN2, GOLDEN_COMMON],
+        Chip::Renoir | Chip::Cezanne => [GOLDEN_RENOIR, &[], &[]],
+        _ => [&[]; 3],
+    }
+}
+
+/// GC 9: how memory is spread over the chip, as programs are told, from what
+/// the register holds (`gfx_v9_0_gpu_early_init`).
+pub fn addr_config9(chip: Chip, register: u32) -> u32 {
+    let kept = register & !0xf3e7_77ff;
+    match chip {
+        Chip::Vega10 => 0x2a11_4042,
+        Chip::Vega12 => 0x2410_4041,
+        Chip::Vega20 => kept | 0x2201_4042,
+        Chip::Raven | Chip::Picasso => 0x2400_0042,
+        Chip::Raven2 => 0x2601_3041,
+        _ => kept | 0x2201_0042,
+    }
+}
+
+/// The same for its SDMA engines (GC 10.1, and GC 9, whose registers count from
+/// the engine's own base).
 pub fn golden_sdma(chip: Chip) -> [&'static [Golden]; 2] {
     let own = if chip == Chip::Navi12 { gc101::GOLDEN_SDMA_NAVI12 } else { &[] };
-    if chip.first() { [gc101::GOLDEN_SDMA, own] } else { [&[]; 2] }
+    match chip {
+        _ if chip.first() => [gc101::GOLDEN_SDMA, own],
+        Chip::Vega10 => [gc090::SDMA_VEGA, gc090::SDMA_VEGA10],
+        Chip::Vega12 => [gc090::SDMA_VEGA, gc090::SDMA_VEGA12],
+        Chip::Vega20 => [&[((0, 0x147), 0xffff_fff0, 0x0040_3000)], gc090::SDMA0_VEGA20],
+        Chip::Raven | Chip::Picasso => [gc090::SDMA_RAVEN, gc090::SDMA_RAVEN1],
+        Chip::Raven2 => [gc090::SDMA_RAVEN, gc090::SDMA_RAVEN2],
+        Chip::Renoir | Chip::Cezanne => [gc090::SDMA_RENOIR, &[]],
+        _ => [&[]; 2],
+    }
 }
 
 /// GC 11: the backends that work, when the chip's masks say which ones (`off`)
@@ -122,8 +164,11 @@ pub fn gc_info(bin: &[u8]) -> Option<GcInfo> {
     let u16_at = |o: usize| Some(u16::from_le_bytes(bin.get(o..o + 2)?.try_into().ok()?));
     let table = if u16_at(4)? == 2 { 16 } else { 12 };
     let at = u16_at(table + 8)? as usize;
-    if at == 0 || u16_at(at + 4)? != 1 {
-        return None;
+    match u16_at(at + 4)? {
+        _ if at == 0 => return None,
+        1 => {}
+        2 => return gpu_info(bin.get(at + 12..)?),
+        _ => return None,
     }
     let n = |i: usize| Some(u32::from_le_bytes(bin.get(at + 12 + i * 4..at + 16 + i * 4)?.try_into().ok()?));
     let g = GcInfo {
@@ -147,6 +192,68 @@ pub fn gc_info(bin: &[u8]) -> Option<GcInfo> {
     };
     let sane = (1..=8).contains(&g.se) && (1..=2).contains(&g.sa_per_se) && g.cu_per_sa != 0 && (1..=8).contains(&g.rb_per_se);
     sane.then_some(g)
+}
+
+/// The same for GC 9: 15 numbers, in its discovery table (Ryzen 4000 and
+/// later) or in the `gpu_info` firmware file.
+pub fn gpu_info(b: &[u8]) -> Option<GcInfo> {
+    let n = |i: usize| Some(u32::from_le_bytes(b.get(i * 4..i * 4 + 4)?.try_into().ok()?));
+    sane9(GcInfo {
+        se: n(0)?,
+        cu_per_sa: n(1)?,
+        sa_per_se: n(2)?,
+        rb_per_se: n(3)?,
+        gl2c: n(4)?,
+        gprs: n(5)?,
+        gs_threads: n(6)?,
+        gs_table_depth: n(7)?,
+        gs_prim_depth: n(8)?,
+        param_cache_depth: n(9)?,
+        double_offchip_lds: n(10)?,
+        wave_size: n(11)?,
+        waves_per_simd: n(12)?,
+        scratch_slots: n(13)?,
+        lds_size: n(14)?,
+        ..Default::default()
+    })
+}
+
+/// The same for the Vega 20, from its video BIOS: `atom_gfx_info_v2_4`.
+pub fn gfx_info(a: &Atom) -> Option<GcInfo> {
+    let (at, 2, 4) = a.table(14)? else { return None };
+    let b = |i: usize| a.u8(at + i).map(u32::from);
+    let h = |i: usize| a.u16(at + i).map(u32::from);
+    sane9(GcInfo {
+        se: b(6)?,
+        cu_per_sa: b(8)?,
+        sa_per_se: b(9)?,
+        rb_per_se: b(10)?,
+        gl2c: b(11)?,
+        gprs: h(48)?,
+        gs_prim_depth: h(50)?,
+        param_cache_depth: h(52)?,
+        wave_size: h(54)?,
+        waves_per_simd: h(56)?,
+        lds_size: h(58)?,
+        gs_threads: b(60)?,
+        gs_table_depth: b(61)?,
+        double_offchip_lds: b(62)?,
+        scratch_slots: b(63)?,
+        ..Default::default()
+    })
+}
+
+/// The clock GC 9's timestamps count, in kHz, from its video BIOS
+/// (`atom_smu_info`, `soc15_get_xclk`); `inside` a Ryzen, a quarter of it.
+pub fn reference_clock(a: &Atom, inside: bool) -> Option<u32> {
+    let (at, 3 | 4, _) = a.table(8)? else { return None };
+    let khz = a.u32(at + 16)?.checked_mul(10)? / if inside { 4 } else { 1 };
+    (10_000..=200_000).contains(&khz).then_some(khz)
+}
+
+fn sane9(g: GcInfo) -> Option<GcInfo> {
+    let sane = (1..=4).contains(&g.se) && (1..=2).contains(&g.sa_per_se) && (1..=16).contains(&g.cu_per_sa);
+    (sane && (1..=8).contains(&g.rb_per_se) && g.rb_per_se >= g.sa_per_se && g.wave_size == 64).then_some(g)
 }
 
 /// A mask of the `n` low bits.
@@ -219,9 +326,14 @@ impl Pm4 {
 
     /// The clear state the RLC and the command processor reload contexts from.
     pub fn clear_state(&mut self, chip: Chip, tile_steering: Option<(u32, u32)>) {
+        let table = match chip {
+            _ if chip.third() => gc110::CLEAR_STATE,
+            _ if chip.ninth() => gc090::CLEAR_STATE,
+            _ => gc103::CLEAR_STATE,
+        };
         self.pkt(PREAMBLE_CNTL, &[2 << 28]);
         self.pkt(CONTEXT_CONTROL, &[0x8000_0000, 0x8000_0000]);
-        for (reg, values) in if chip.third() { gc110::CLEAR_STATE } else { gc103::CLEAR_STATE } {
+        for (reg, values) in table {
             self.0.push(pkt3(SET_CONTEXT_REG, values.len() as u32));
             self.0.push(reg - CONTEXT_REG_START);
             self.0.extend_from_slice(values);
@@ -243,6 +355,12 @@ impl Pm4 {
         self.pkt(SET_UCONFIG_REG, &[reg - UCONFIG_REG_START, v]);
     }
 
+    /// GC 9: tells the command processor too that indices have 16 bits.
+    /// `reg`: `VGT_INDEX_TYPE`.
+    pub fn index_type(&mut self, reg: u32) {
+        self.pkt(SET_UCONFIG_REG, &[2 << 28 | (reg - UCONFIG_REG_START), 0]);
+    }
+
     /// Writes any register, from the prefetch parser.
     pub fn write_reg(&mut self, reg: u32, v: u32) {
         self.pkt(WRITE_DATA, &[1 << 30 | 1 << 20, reg, 0, v]);
@@ -262,12 +380,18 @@ impl Pm4 {
     pub fn vm_flush(&mut self, hub: &HubRegs, vmid: u32, pd: u64) {
         self.write_reg(hub.ctx0_base_lo + 2 * vmid, lo(pd));
         self.write_reg(hub.ctx0_base_lo + 2 * vmid + 1, hi(pd));
-        self.write_wait_reg(hub.inv_req, hub.inv_ack, invalidate_req(vmid), 1 << vmid);
+        self.write_wait_reg(hub.inv_req, hub.inv_ack, invalidate_req(vmid, hub.ninth), 1 << vmid);
         self.pkt(PFP_SYNC_ME, &[0]);
     }
 
     /// Drops the shader caches before a job reads what others wrote.
-    pub fn mem_sync(&mut self) {
+    pub fn mem_sync(&mut self, chip: Chip) {
+        if chip.ninth() {
+            // The shaders' instructions and constants, their L1, and the L2,
+            // written back as well.
+            let what = 1 << 29 | 1 << 27 | 1 << 23 | 1 << 22 | 1 << 18;
+            return self.pkt(ACQUIRE_MEM, &[what, 0xffff_ffff, 0xff_ffff, 0, 0, 0xa]);
+        }
         let gcr = 1 << 14 | 1 << 15 | 1 << 5 | 1 << 4 | 1 << 9 | 1 << 8 | 1 << 7 | 1;
         self.pkt(ACQUIRE_MEM, &[0, 0xffff_ffff, 0xff_ffff, 0, 0, 0xa, gcr]);
     }
@@ -294,10 +418,15 @@ impl Pm4 {
     }
 
     /// Flushes the caches and writes `v` (`wide`: 64 bits) once everything
-    /// before it is done. GC 11 (`third`) also drops the shader caches here.
-    pub fn fence(&mut self, addr: u64, v: u64, wide: bool, third: bool) {
-        let caches = if third { 1 << 20 | 1 << 16 | 1 << 15 | 1 << 14 } else { 0 };
-        let what = caches | 1 << 22 | 1 << 21 | 1 << 13 | 1 << 12 | 3 << 25 | 0x14 | 5 << 8;
+    /// before it is done. GC 11 also drops the shader caches here.
+    pub fn fence(&mut self, addr: u64, v: u64, wide: bool, chip: Chip) {
+        let caches = match chip {
+            // The L1, and the L2 with what it knows of compression, written back.
+            _ if chip.ninth() => 1 << 21 | 1 << 17 | 1 << 16 | 1 << 15,
+            _ if chip.third() => 1 << 20 | 1 << 16 | 1 << 15 | 1 << 14 | 1 << 22 | 1 << 21 | 1 << 13 | 1 << 12 | 3 << 25,
+            _ => 1 << 22 | 1 << 21 | 1 << 13 | 1 << 12 | 3 << 25,
+        };
+        let what = caches | 0x14 | 5 << 8;
         let sel = if wide { 2 } else { 1 } << 29;
         self.pkt(RELEASE_MEM, &[what, sel, lo(addr), hi(addr), lo(v), hi(v), 0]);
     }
@@ -319,17 +448,19 @@ pub struct HubRegs {
     pub ctx0_base_lo: u32,
     pub inv_req: u32,
     pub inv_ack: u32,
+    pub ninth: bool,
 }
 
 /// An invalidation of every cached translation of a VMID.
-pub fn invalidate_req(vmid: u32) -> u32 {
+pub fn invalidate_req(vmid: u32, ninth: bool) -> u32 {
     use gc103::f::*;
-    1 << vmid
-        | GCVM_INVALIDATE_ENG0_REQ_INVALIDATE_L2_PTES
+    let what = GCVM_INVALIDATE_ENG0_REQ_INVALIDATE_L2_PTES
         | GCVM_INVALIDATE_ENG0_REQ_INVALIDATE_L2_PDE0
         | GCVM_INVALIDATE_ENG0_REQ_INVALIDATE_L2_PDE1
         | GCVM_INVALIDATE_ENG0_REQ_INVALIDATE_L2_PDE2
-        | GCVM_INVALIDATE_ENG0_REQ_INVALIDATE_L1_PTES
+        | GCVM_INVALIDATE_ENG0_REQ_INVALIDATE_L1_PTES;
+    // One bit lower in GC 9.
+    1 << vmid | what >> ninth as u32
 }
 
 /// The control value of contexts 1 to 15: four levels, 2 MiB per last
@@ -387,8 +518,9 @@ pub mod va {
     pub const NOALLOC: u32 = 1 << 9;
 }
 
-/// The bits of a page table entry for the interface's mapping flags.
-pub fn pte_bits(flags: u32) -> u64 {
+/// The bits of a page table entry for the interface's mapping flags; those of
+/// GC 9 (`ninth`) have the memory type elsewhere and no way around the last cache.
+pub fn pte_bits(flags: u32, ninth: bool) -> u64 {
     let mut p = 0;
     for (f, b) in [(va::READ, READABLE), (va::WRITE, WRITEABLE), (va::EXEC, EXECUTABLE), (va::NOALLOC, NOALLOC)] {
         if flags & f != 0 {
@@ -401,7 +533,11 @@ pub fn pte_bits(flags: u32) -> u64 {
         va::MTYPE_UC => 3,
         _ => 0,
     };
-    p | mtype << 48
+    if ninth {
+        p & !NOALLOC | mtype << 57
+    } else {
+        p | mtype << 48
+    }
 }
 
 /// What a range of addresses maps to.
@@ -429,6 +565,7 @@ pub struct Space {
     pub root: u64,
     /// Tables below the root: (level 2 to 0, address >> its reach) → page.
     tables: BTreeMap<(u8, u64), u64>,
+    ninth: bool,
 }
 
 /// Address bits below an entry of the tables of `level` (0: the last).
@@ -437,8 +574,8 @@ fn shift(level: u8) -> u32 {
 }
 
 impl Space {
-    pub fn new(m: &mut dyn Tables) -> Option<Space> {
-        Some(Space { root: m.alloc()?, tables: BTreeMap::new() })
+    pub fn new(m: &mut dyn Tables, ninth: bool) -> Option<Space> {
+        Some(Space { root: m.alloc()?, tables: BTreeMap::new(), ninth })
     }
 
     /// The last-level table for `va`, made if `make`.
@@ -465,7 +602,7 @@ impl Space {
     /// may be mapped; the caller unmaps it.
     pub fn map(&mut self, m: &mut dyn Tables, va: u64, count: u64, to: &Target<'_>, flags: u32) -> Result<(), NoMemory> {
         let make = !matches!(to, Target::Nothing);
-        let base = pte_bits(flags);
+        let base = pte_bits(flags, self.ninth);
         let mut buf = [0u64; 512];
         let mut i = 0;
         while i < count {
@@ -693,19 +830,19 @@ mod tests {
         assert_eq!(&p.0[..5], &[0xc000_4a00, 2 << 28, 0xc001_2800, 0x8000_0000, 0x8000_0000]);
         assert_eq!(&p.0[5..7], &[0xc000_6900 | 215 << 16, 0]);
 
-        let hub = HubRegs { ctx0_base_lo: 100, inv_req: 200, inv_ack: 300 };
+        let hub = HubRegs { ctx0_base_lo: 100, inv_req: 200, inv_ack: 300, ninth: false };
         let mut p = Pm4::new();
         p.wait_mem(0x1_0000_0010, 7);
         p.vm_flush(&hub, 3, 0x2_0000_1001);
-        p.mem_sync();
+        p.mem_sync(Chip::Navi10);
         p.context_control(true, false);
         p.frame(true);
         p.ib(&Ib { va: 0x8000_1000_0000, dwords: 16, ce: false, preamble: false }, 3);
         p.frame(false);
         let mut third = Pm4::new();
-        third.fence(0x1_0000_0010, 8, false, true);
+        third.fence(0x1_0000_0010, 8, false, Chip::Navi31);
         assert_eq!(third.0[1], 0x0671_f514 | 1 << 13 | 1 << 12);
-        p.fence(0x1_0000_0010, 8, false, false);
+        p.fence(0x1_0000_0010, 8, false, Chip::Navi10);
         p.switch_buffer();
         p.pad();
         assert_eq!(p.0.len(), RING_ALIGN);
@@ -755,10 +892,132 @@ mod tests {
         }
     }
 
+    const NINTH: [Chip; 8] =
+        [Chip::Vega10, Chip::Vega12, Chip::Vega20, Chip::Raven, Chip::Raven2, Chip::Picasso, Chip::Renoir, Chip::Cezanne];
+
+    #[test]
+    fn ninth_generation() {
+        // The settings, in order and for the right chip.
+        assert!(NINTH.iter().all(|c| golden(*c).is_empty() && !golden9(*c)[0].is_empty() && !golden_sdma(*c)[0].is_empty()));
+        let copy = |c| golden_sdma(c)[1].iter().find(|g| g.0 == (0, 0x1e)).map(|g| g.2);
+        assert_ne!(copy(Chip::Raven), copy(Chip::Raven2));
+        assert_eq!(copy(Chip::Vega10), Some(0x0010_4002));
+        assert!(golden9(Chip::Navi10).iter().all(|t| t.is_empty()));
+        let last = |c| {
+            golden9(c)
+                .concat()
+                .iter()
+                .rev()
+                .find(|g| g.0 == gc103::r::GB_ADDR_CONFIG || g.0 == gc090::place(gc103::r::GB_ADDR_CONFIG))
+                .map(|g| g.2)
+        };
+        assert_eq!(
+            NINTH.map(last),
+            [0x2a114042, 0x24104041, 0x22014042, 0x24000042, 0x26013041, 0x24000042, 0x24000042, 0x24000042].map(Some)
+        );
+        assert_eq!(addr_config9(Chip::Vega20, 0x0418_8800), 0x2201_4042 | 0x0418_8800);
+        assert_eq!(addr_config9(Chip::Cezanne, 0xffff_ffff), 0x2e19_8842);
+        assert_eq!(addr_config9(Chip::Raven2, 0xffff_ffff), 0x2601_3041);
+
+        // The packets.
+        let mut p = Pm4::new();
+        p.clear_state(Chip::Vega10, None);
+        p.index_type(0xc243);
+        let n = p.0.len();
+        assert_eq!(p.0[n - 3..], [0xc001_7900, 2 << 28 | 0x243, 0]);
+        assert_eq!(ops(&p.0).iter().filter(|o| **o == 0x69).count(), gc090::CLEAR_STATE.len());
+        // The first section is as long as GC 9's.
+        let (reg, values) = gc090::CLEAR_STATE[0];
+        assert_eq!(p.0[5..7], [0xc000_6900 | (values.len() as u32) << 16, reg - 0xa000]);
+        assert_eq!(p.0[7..7 + values.len()], *values);
+        let mut p = Pm4::new();
+        p.mem_sync(Chip::Raven);
+        assert_eq!(p.0, [0xc005_5800, 0x28c4_0000, 0xffff_ffff, 0xff_ffff, 0, 0, 0xa]);
+        let mut p = Pm4::new();
+        p.fence(0x1_0000_0010, 8, false, Chip::Renoir);
+        assert_eq!(p.0[1], 0x0023_8514);
+        assert_eq!(p.0.len(), 8);
+
+        // The hub: every level and the L1 one bit lower, the VMID in place.
+        let old = invalidate_req(0, false) & !1;
+        assert_eq!(invalidate_req(3, true), 1 << 3 | old >> 1);
+        assert_eq!(invalidate_req(3, true) & 0xffff, 1 << 3);
+        let hub = HubRegs { ctx0_base_lo: 100, inv_req: 200, inv_ack: 300, ninth: true };
+        let mut p = Pm4::new();
+        p.vm_flush(&hub, 3, 0x2_0000_1001);
+        assert!(p.0.contains(&invalidate_req(3, true)));
+
+        // The entries: the memory type is elsewhere, and one flag means less.
+        let all = va::READ | va::WRITE | va::EXEC;
+        for flags in [all, all | va::NOALLOC] {
+            assert_eq!(pte_bits(flags, true) & (0x1ff << 48 | 1 << 58), 0);
+        }
+        assert_eq!(pte_bits(all | va::MTYPE_UC, true) >> 57, 3);
+        assert_eq!(pte_bits(all | va::MTYPE_UC, false) >> 48 & 7, 3);
+        assert_eq!(pte_bits(all, true) & 0xfff, pte_bits(all, false) & 0xfff);
+    }
+
+    /// Without a discovery table: the file, or the video BIOS.
+    #[test]
+    fn sizes_of_the_ninth() {
+        let words = |w: &[u32]| w.iter().flat_map(|v| v.to_le_bytes()).collect::<Vec<_>>();
+        let raven = [1, 11, 1, 2, 4, 256, 32, 32, 1792, 1024, 1, 64, 10, 32, 64];
+        let g = gpu_info(&words(&raven)).unwrap();
+        assert_eq!((g.se, g.cu_per_sa, g.sa_per_se, g.rb_per_se, g.gl2c), (1, 11, 1, 2, 4));
+        assert_eq!((g.gs_prim_depth, g.param_cache_depth, g.double_offchip_lds, g.waves_per_simd), (1792, 1024, 1, 10));
+        assert!(gpu_info(&words(&raven[..14])).is_none());
+        for (i, v) in [(0, 0), (0, 5), (1, 17), (2, 3), (3, 0), (11, 32)] {
+            let mut bad = raven;
+            bad[i] = v;
+            assert!(gpu_info(&words(&bad)).is_none(), "{i}");
+        }
+        let mut bad = raven;
+        (bad[2], bad[3]) = (2, 1);
+        assert!(gpu_info(&words(&bad)).is_none());
+        // The same in a discovery table.
+        let mut b = std::vec![0u8; 64 + 12];
+        b[4] = 1;
+        b[20..22].copy_from_slice(&64u16.to_le_bytes());
+        b[68] = 2;
+        b.extend(words(&raven));
+        assert_eq!(gc_info(&b).map(|g| (g.cu_per_sa, g.lds_size)), Some((11, 64)));
+
+        let bios = |smu: u8, khz10: u32, gfx: (u8, u8)| {
+            let mut b = std::vec![0u8; 0x400];
+            b[..2].copy_from_slice(&[0x55, 0xaa]);
+            b[0x48] = 0x50;
+            b[0x54..0x58].copy_from_slice(b"ATOM");
+            b[0x70..0x72].copy_from_slice(&0x100u16.to_le_bytes());
+            b[0x104 + 16..0x104 + 18].copy_from_slice(&0x200u16.to_le_bytes());
+            b[0x104 + 28..0x104 + 30].copy_from_slice(&0x300u16.to_le_bytes());
+            b[0x202] = smu;
+            b[0x210..0x214].copy_from_slice(&khz10.to_le_bytes());
+            (b[0x302], b[0x303]) = gfx;
+            for (i, v) in [(6, 4), (8, 16), (9, 1), (10, 4), (11, 16), (54, 64), (56, 10), (58, 128), (60, 32), (61, 32), (62, 1), (63, 32)]
+            {
+                b[0x300 + i] = v;
+            }
+            for (i, v) in [(48, 256u16), (50, 1792), (52, 2048)] {
+                b[0x300 + i..0x302 + i].copy_from_slice(&v.to_le_bytes());
+            }
+            Atom::new(b).unwrap()
+        };
+        let g = gfx_info(&bios(3, 0, (2, 4))).unwrap();
+        assert_eq!((g.se, g.cu_per_sa, g.sa_per_se, g.rb_per_se, g.gl2c, g.gprs), (4, 16, 1, 4, 16, 256));
+        assert_eq!((g.gs_prim_depth, g.param_cache_depth, g.wave_size, g.waves_per_simd, g.lds_size), (1792, 2048, 64, 10, 128));
+        assert_eq!((g.gs_threads, g.gs_table_depth, g.double_offchip_lds, g.scratch_slots), (32, 32, 1, 32));
+        assert!(gfx_info(&bios(3, 0, (2, 7))).is_none());
+        assert_eq!(reference_clock(&bios(3, 2700, (2, 4)), false), Some(27_000));
+        assert_eq!(reference_clock(&bios(4, 10_000, (2, 4)), true), Some(25_000));
+        for (smu, v) in [(2, 2700), (3, 0), (3, u32::MAX)] {
+            assert_eq!(reference_clock(&bios(smu, v, (2, 4)), false), None);
+        }
+    }
+
     #[test]
     fn page_tables() {
         let mut m = Memory { limit: 64, ..Default::default() };
-        let mut s = Space::new(&mut m).unwrap();
+        let mut s = Space::new(&mut m, false).unwrap();
         let rw = va::READ | va::WRITE;
         // Across a 2 MiB boundary, high in the address space.
         let va = 0x8000_001f_e000;

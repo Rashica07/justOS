@@ -991,8 +991,8 @@ fn device_info(d: &AmdgpuDesc) -> Vec<u8> {
     b.u32(&[d.pci_device, d.chip_revision, d.external_revision, d.pci_revision, d.family, d.shader_engines, d.arrays_per_engine, d.clock_khz]);
     b.u64(&[d.shader_khz, d.memory_khz]);
     b.u32(&[cus, 0]).u32(&d.units);
-    // Inside a processor (AMDGPU_FAMILY_VGH, _YC, _GC_10_3_6, _GC_10_3_7, _GC_11_0_1).
-    let fused = matches!(d.family, 144 | 146 | 148 | 149 | 151);
+    // Inside a processor (AMDGPU_FAMILY_RV, _VGH, _YC, _GC_10_3_6, _GC_10_3_7, _GC_11_0_1).
+    let fused = matches!(d.family, 142 | 144 | 146 | 148 | 149 | 151);
     // Hardware contexts: 8; the PCI Express generation is not known.
     b.u32(&[d.backends_mask, d.backends_per_engine * d.shader_engines, 8, 0]);
     // AMDGPU_IDS_FLAGS_FUSION: video memory is a part of the computer's.

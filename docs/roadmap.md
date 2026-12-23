@@ -145,7 +145,7 @@ chiamate `WIN_CREATE`/`WIN_PRESENT`/`WIN_EVENT`.
    Linux (i915/amdgpu: milioni di righe) dietro uno strato di compatibilità,
    oppure Mesa con un backend per justOS. È il lavoro più grande della lista.
    Scritti, da provare su schede vere: `intelgpu` (Broadwell–Raptor Lake) e
-   `amdgpu` (RX 5000, 6000 e 7000), con le interfacce i915 e amdgpu per Mesa.
+   `amdgpu` (RX Vega, RX 5000, 6000 e 7000), con le interfacce i915 e amdgpu per Mesa.
 5. **Gesti**: ~~driver I²C-HID multi-touch~~ fatto (`i2cdw`, `i2chid`,
    `libs/justi2c`), con tocchi, due dita per scorrere e clickpad. Restano
    tre dita per la vista d'insieme e per cambiare desktop

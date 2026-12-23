@@ -27,6 +27,7 @@ use alloc::vec::Vec;
 use core::ffi::c_void;
 use core::sync::atomic::{fence, AtomicBool, AtomicU32, Ordering};
 
+use amd_gpu::gc090;
 use amd_gpu::gc101;
 use amd_gpu::gc103::{d, f, r, Golden, Reg};
 use amd_gpu::gc110;
@@ -76,9 +77,14 @@ impl Regs {
 
     /// Writes golden settings, whose registers are at the chip's own places.
     pub fn golden(&self, table: &[Golden]) {
+        self.golden_of(hwid::GC, table);
+    }
+
+    /// The same for those of block `hw`.
+    pub fn golden_of(&self, hw: u16, table: &[Golden]) {
         for &((seg, off), mask, value) in table {
-            let old = if mask == u32::MAX { 0 } else { self.r(hwid::GC, seg, off) };
-            self.w(hwid::GC, seg, off, gfx::golden_value(old, mask, value));
+            let old = if mask == u32::MAX { 0 } else { self.r(hw, seg, off) };
+            self.w(hw, seg, off, gfx::golden_value(old, mask, value));
         }
     }
 
@@ -144,7 +150,7 @@ fn cam_remap(r: &Regs) -> bool {
 
 /// The shader arrays the chip was made or sold without, a bit each.
 fn disabled_arrays(r: &Regs, gc: &GcInfo) -> u32 {
-    if r.first() {
+    if r.first() || r.ninth() {
         return 0;
     }
     (r.gr(r::CC_GC_SA_UNIT_DISABLE) >> 8 | r.gr(r::GC_USER_SA_UNIT_DISABLE) >> 8) & bits(gc.se * gc.sa_per_se)
@@ -173,16 +179,21 @@ fn topology(r: &Regs, gc: &GcInfo) -> Topology {
             t.backends |= (!off & bits(rbs)) << (n * rbs);
             let off = get(r.gr(r::CC_GC_SHADER_ARRAY_CONFIG), f::CC_GC_SHADER_ARRAY_CONFIG_INACTIVE_WGPS)
                 | get(r.gr(r::GC_USER_SHADER_ARRAY_CONFIG), f::GC_USER_SHADER_ARRAY_CONFIG_INACTIVE_WGPS);
-            t.units[(se % 4 * 4 + sa + se / 4 * 2) as usize] = cus_of_wgps(!off & bits(gc.cu_per_sa / 2));
+            t.units[(se % 4 * 4 + sa + se / 4 * 2) as usize] =
+                if r.ninth() { !off & bits(gc.cu_per_sa) } else { cus_of_wgps(!off & bits(gc.cu_per_sa / 2)) };
         }
     }
     r.select(None);
     if r.third() {
         t.backends = backends(r, gc, disabled);
     }
+    t.gb_addr_config = r.gr(r::GB_ADDR_CONFIG);
+    if let Some(chip) = r.chip.filter(|c| c.ninth()) {
+        t.gb_addr_config = gfx::addr_config9(chip, t.gb_addr_config);
+        return t;
+    }
     let tcc = r.gr(r::CGTS_TCC_DISABLE) | r.gr(r::CGTS_USER_TCC_DISABLE);
     t.tcc_disabled = get(tcc, f::CGTS_TCC_DISABLE_TCC_DISABLE) | get(tcc, f::CGTS_TCC_DISABLE_HI_TCC_DISABLE) << 16;
-    t.gb_addr_config = r.gr(r::GB_ADDR_CONFIG);
     if r.first() {
         t.steering = gfx::tile_steering(gc, (t.backends & bits(rbs)).count_ones());
     }
@@ -191,14 +202,15 @@ fn topology(r: &Regs, gc: &GcInfo) -> Topology {
 
 fn constants(r: &Regs) {
     r.gw(r::GRBM_CNTL, field(r.gr(r::GRBM_CNTL), f::GRBM_CNTL_READ_TIMEOUT, 0xff));
-    if !r.third() {
+    if !r.third() && !r.ninth() {
         r.gw(r::DB_RING_CONTROL, field(r.gr(r::DB_RING_CONTROL), f::DB_RING_CONTROL_COUNTER_CONTROL, 1));
     }
     for vmid in 0..16 {
         r.gw(r::GRBM_GFX_CNTL, field(0, f::GRBM_GFX_CNTL_VMID, vmid));
         // 64-bit addresses, unaligned accesses allowed.
         let v = field(0, f::SH_MEM_CONFIG_ALIGNMENT_MODE, 3);
-        r.gw(r::SH_MEM_CONFIG, field(v, f::SH_MEM_CONFIG_INITIAL_INST_PREFETCH, 3));
+        let v = if r.ninth() { gc090::SH_MEM_CONFIG } else { field(v, f::SH_MEM_CONFIG_INITIAL_INST_PREFETCH, 3) };
+        r.gw(r::SH_MEM_CONFIG, v);
         if vmid != 0 {
             let v = field(0, f::SH_MEM_BASES_PRIVATE_BASE, 0x1000);
             r.gw(r::SH_MEM_BASES, field(v, f::SH_MEM_BASES_SHARED_BASE, 0x2000));
@@ -227,13 +239,14 @@ fn hub(r: &Regs, vm: &Vram) {
     r.gw(
         r::GCVM_L2_PROTECTION_FAULT_CNTL2,
         v | f::GCVM_L2_PROTECTION_FAULT_CNTL2_ACTIVE_PAGE_MIGRATION_PTE_READ_RETRY
-            | if r.first() || r.third() { 0 } else { f::GCVM_L2_PROTECTION_FAULT_CNTL2_ENABLE_RETRY_FAULT_INTERRUPT },
+            | if r.first() || r.third() || r.ninth() { 0 } else { f::GCVM_L2_PROTECTION_FAULT_CNTL2_ENABLE_RETRY_FAULT_INTERRUPT },
     );
     let mut v = r.gr(r::GCVM_L2_CNTL);
+    let page_out = if r.ninth() { v & f::GCVM_L2_CNTL_ENABLE_DEFAULT_PAGE_OUT_TO_SYSTEM_MEMORY != 0 } else { true };
     for (mask, x) in [
         (f::GCVM_L2_CNTL_ENABLE_L2_CACHE, 1),
-        (f::GCVM_L2_CNTL_ENABLE_L2_FRAGMENT_PROCESSING, 0),
-        (f::GCVM_L2_CNTL_ENABLE_DEFAULT_PAGE_OUT_TO_SYSTEM_MEMORY, 1),
+        (f::GCVM_L2_CNTL_ENABLE_L2_FRAGMENT_PROCESSING, r.ninth() as u32),
+        (f::GCVM_L2_CNTL_ENABLE_DEFAULT_PAGE_OUT_TO_SYSTEM_MEMORY, page_out as u32),
         (f::GCVM_L2_CNTL_L2_PDE0_CACHE_TAG_GENERATION_MODE, 0),
         (f::GCVM_L2_CNTL_PDE_FAULT_CLASSIFICATION, 0),
         (f::GCVM_L2_CNTL_CONTEXT1_IDENTITY_ACCESS_MODE, 1),
@@ -250,7 +263,9 @@ fn hub(r: &Regs, vm: &Vram) {
     r.gw(r::GCVM_L2_CNTL3, field(v, f::GCVM_L2_CNTL3_L2_CACHE_BIGK_FRAGMENT_SIZE, 6));
     let v = field(d::GCVM_L2_CNTL4, f::GCVM_L2_CNTL4_VMC_TAP_PDE_REQUEST_PHYSICAL, 0);
     r.gw(r::GCVM_L2_CNTL4, field(v, f::GCVM_L2_CNTL4_VMC_TAP_PTE_REQUEST_PHYSICAL, 0));
-    r.gw(r::GCVM_L2_CNTL5, field(d::GCVM_L2_CNTL5, f::GCVM_L2_CNTL5_L2_CACHE_SMALLK_FRAGMENT_SIZE, 0));
+    if !r.ninth() {
+        r.gw(r::GCVM_L2_CNTL5, field(d::GCVM_L2_CNTL5, f::GCVM_L2_CNTL5_L2_CACHE_SMALLK_FRAGMENT_SIZE, 0));
+    }
 
     // VMID 0: an empty range.
     split(r::GCVM_CONTEXT0_PAGE_TABLE_START_ADDR_LO32, r::GCVM_CONTEXT0_PAGE_TABLE_START_ADDR_HI32, 1);
@@ -289,7 +304,7 @@ fn hub(r: &Regs, vm: &Vram) {
 
 /// Drops the translations of a VMID, from the processor.
 fn invalidate(r: &Regs, vmid: u32) -> bool {
-    r.gw(nth(r::GCVM_INVALIDATE_ENG0_REQ, CPU_ENGINE), gfx::invalidate_req(vmid));
+    r.gw(nth(r::GCVM_INVALIDATE_ENG0_REQ, CPU_ENGINE), gfx::invalidate_req(vmid, r.ninth()));
     if r.first() || r.third() {
         // Time for the last answer to go.
         let _ = r.gr(nth(r::GCVM_INVALIDATE_ENG0_REQ, CPU_ENGINE));
@@ -334,6 +349,12 @@ fn status(r: &Regs) -> String {
     )
 }
 
+/// The register for scan conversion that the clear state ends with, and its
+/// value; GC 9 has none.
+fn steering(chip: Chip, r: &Regs, t: &Topology) -> Option<(u32, u32)> {
+    (!chip.ninth()).then(|| (r.at(r::PA_SC_TILE_STEERING_OVERRIDE), t.steering))
+}
+
 /// GC 11: tells the command processors of the RS64 kind where their programs
 /// start, in each of their pipes, and starts them again from there.
 fn start_rs64(r: &Regs, [pfp, me, mec]: [u64; 3]) {
@@ -365,12 +386,34 @@ fn start_rs64(r: &Regs, [pfp, me, mec]: [u64; 3]) {
     }
 }
 
+/// GC 9: stops the RLC, whose program the PSP started, and waits for what it
+/// asked of the others.
+fn stop_rlc(r: &Regs, gc: &GcInfo) {
+    r.gw(r::RLC_CNTL, r.gr(r::RLC_CNTL) & !gc090::RLC_ENABLE_F32);
+    let mut idle = true;
+    for se in 0..gc.se {
+        for sa in 0..gc.sa_per_se {
+            r.select(Some((se, sa)));
+            idle &= justdrv::wait_until(100, || r.gr(gc090::RLC_SERDES_CU_MASTER_BUSY) == 0);
+        }
+    }
+    r.select(None);
+    idle &= justdrv::wait_until(100, || r.gr(gc090::RLC_SERDES_NONCU_MASTER_BUSY) & gc090::NONCU_BUSY == 0);
+    if !idle {
+        justdrv::warn!("amdgpu stage 9: the RLC's requests do not end");
+    }
+    // No clock gating, and no load balancing between compute units.
+    r.gw(gc090::RLC_CGCG_CGLS_CTRL, 0);
+    r.gw(gc090::RLC_LB_CNTL, r.gr(gc090::RLC_LB_CNTL) & !1);
+}
+
 /// Stage 9: the registers, the RLC's clear state and the command processor.
 fn start_engine(chip: Chip, r: &Regs, vm: &Vram, gc: &GcInfo, rs64: Option<[u64; 3]>) -> Result<Topology, String> {
     let ready = || {
         r.gr(r::RLC_RLCS_BOOTLOAD_STATUS) & f::RLC_RLCS_BOOTLOAD_STATUS_BOOTLOAD_COMPLETE != 0 && r.gr(r::CP_STAT) == 0
     };
-    if !justdrv::wait_until(1000, ready) {
+    // Before GC 10 the PSP does not start the engine.
+    if !chip.ninth() && !justdrv::wait_until(1000, ready) {
         return Err(format!("stage 9 failed: the graphics firmware is not ready ({})", status(r)));
     }
     if let Some(starts) = rs64 {
@@ -382,19 +425,25 @@ fn start_engine(chip: Chip, r: &Regs, vm: &Vram, gc: &GcInfo, rs64: Option<[u64;
         r.gw(gc110::CP_DEBUG, r.gr(gc110::CP_DEBUG) | gc110::CPG_UTCL1_ERROR_HALT_DISABLE);
     }
     r.golden(gfx::golden(chip));
+    for table in gfx::golden9(chip) {
+        r.golden(table);
+    }
     if chip.bypasses() {
         let missing = disabled_arrays(r, gc);
         r.gw(r::GCUTCL2_HARVEST_BYPASS_GROUPS, gfx::bypass_groups(missing));
     }
-    // Inside a processor, the chip's own firmware remaps them; GC 11 has them
-    // where Mesa writes.
-    let remapped = !chip.inside() && !chip.third() && cam_remap(r);
+    // Inside a processor, the chip's own firmware remaps them; GC 11 and 9 have
+    // them where Mesa writes.
+    let remapped = !chip.inside() && !chip.third() && !chip.ninth() && cam_remap(r);
     constants(r);
     let t = topology(r, gc);
 
     // The RLC.
+    if chip.ninth() {
+        stop_rlc(r, gc);
+    }
     let mut csb = Pm4::new();
-    csb.clear_state(chip, Some((r.at(r::PA_SC_TILE_STEERING_OVERRIDE), t.steering)));
+    csb.clear_state(chip, steering(chip, r, &t));
     vm.put32s(CSB, &csb.0);
     r.hdp_flush();
     let at = vm.mc(CSB);
@@ -402,7 +451,14 @@ fn start_engine(chip: Chip, r: &Regs, vm: &Vram, gc: &GcInfo, rs64: Option<[u64;
     r.gw(r::RLC_CSIB_ADDR_LO, at as u32 & !3);
     r.gw(r::RLC_CSIB_LENGTH, csb.0.len() as u32);
     r.gw(r::RLC_SPM_MC_CNTL, field(r.gr(r::RLC_SPM_MC_CNTL), f::RLC_SPM_MC_CNTL_RLC_SPM_VMID, 0xf));
-    r.gw(r::RLC_SRM_CNTL, r.gr(r::RLC_SRM_CNTL) | f::RLC_SRM_CNTL_AUTO_INCR_ADDR | f::RLC_SRM_CNTL_SRM_ENABLE);
+    if chip.ninth() {
+        // What the RLC saves and restores only serves to turn the engine off,
+        // which is not done.
+        r.gw(r::RLC_CNTL, r.gr(r::RLC_CNTL) | gc090::RLC_ENABLE_F32);
+        justdrv::sleep_ms(1);
+    } else {
+        r.gw(r::RLC_SRM_CNTL, r.gr(r::RLC_SRM_CNTL) | f::RLC_SRM_CNTL_AUTO_INCR_ADDR | f::RLC_SRM_CNTL_SRM_ENABLE);
+    }
     if chip.first() {
         harvest(r, gc, &t);
     }
@@ -428,7 +484,9 @@ fn start_engine(chip: Chip, r: &Regs, vm: &Vram, gc: &GcInfo, rs64: Option<[u64;
     r.gw(r::CP_RB0_CNTL, cntl);
     r.gw(r::CP_RB0_BASE, (ring >> 8) as u32);
     r.gw(r::CP_RB0_BASE_HI, (ring >> 40) as u32);
-    r.gw(r::CP_RB_ACTIVE, 1);
+    if !chip.ninth() {
+        r.gw(r::CP_RB_ACTIVE, 1);
+    }
     r.gw(r::CP_RB_DOORBELL_CONTROL, r.gr(r::CP_RB_DOORBELL_CONTROL) & !f::CP_RB_DOORBELL_CONTROL_DOORBELL_EN);
 
     r.gw(r::CP_MAX_CONTEXT, 7);
@@ -523,7 +581,9 @@ pub struct Engine {
     vm: Vram,
     hub: HubRegs,
     /// The registers of the clock timestamps count.
-    clock: (u32, u32),
+    chip: Chip,
+    /// Held while the RLC's clock is asked for and read.
+    clock: Mutex<()>,
     queue: Mutex<Queue>,
     wake: Event,
     /// Free video memory, in pages.
@@ -565,8 +625,9 @@ impl Engine {
                 self.vm.put32s(SDMA_WB + 8, &[(s.wptr << 2) as u32, (s.wptr >> 30) as u32]);
             }
             self.r.hdp_flush();
-            self.r.w(hwid::GC, 0, reg::SDMA0_GFX_RB_WPTR, (s.wptr << 2) as u32);
-            self.r.w(hwid::GC, 0, reg::SDMA0_GFX_RB_WPTR_HI, (s.wptr >> 30) as u32);
+            let hw = self.r.sdma();
+            self.r.w(hw, 0, reg::SDMA0_GFX_RB_WPTR, (s.wptr << 2) as u32);
+            self.r.w(hw, 0, reg::SDMA0_GFX_RB_WPTR_HI, (s.wptr >> 30) as u32);
             let seq = s.seq;
             let ok = justdrv::wait_until(2000, || {
                 self.r.hdp_invalidate();
@@ -719,7 +780,7 @@ impl Core {
 
     fn vm(&mut self, id: u32) -> Option<&mut Vm> {
         if !self.vms.contains_key(&id) {
-            let space = Space::new(&mut self.pool)?;
+            let space = Space::new(&mut self.pool, self.e.r.ninth())?;
             self.vms.insert(id, Vm { space, vmid: None, dirty: true, last: 0 });
         }
         self.vms.get_mut(&id)
@@ -790,16 +851,15 @@ impl Core {
         }
         let switch = self.client != client;
         self.client = client;
-        p.mem_sync();
+        p.mem_sync(self.e.chip);
         p.context_control(switch, ibs.iter().any(|i| i.preamble));
         p.frame(true);
         for ib in ibs.iter().filter(|i| switch || !i.preamble) {
             p.ib(ib, id as u32);
         }
         p.frame(false);
-        let third = self.e.r.third();
-        p.fence(mc, seq as u64, false, third);
-        if !third {
+        p.fence(mc, seq as u64, false, self.e.chip);
+        if !self.e.chip.third() {
             p.switch_buffer();
         }
         self.commit(p);
@@ -963,7 +1023,13 @@ fn push(e: &Engine, vm: u32, w: Work) -> Status {
 unsafe extern "C" fn clock(ctx: *mut c_void) -> u64 {
     // SAFETY: as above.
     let r = &unsafe { engine(ctx) }.r;
-    let (upper, lower) = unsafe { engine(ctx) }.clock;
+    let e = unsafe { engine(ctx) };
+    let Some((upper, lower)) = e.chip.clock() else {
+        // Asked for, then read: one at a time.
+        let _one = e.clock.lock();
+        r.gw(gc090::RLC_CAPTURE_GPU_CLOCK_COUNT, 1);
+        return r.gr(gc090::RLC_GPU_CLOCK_COUNT_LSB) as u64 | (r.gr(gc090::RLC_GPU_CLOCK_COUNT_MSB) as u64) << 32;
+    };
     let read = |off| r.r(hwid::SMUIO, 1, off) as u64;
     let hi = read(upper);
     let lo = read(lower);
@@ -974,7 +1040,7 @@ unsafe extern "C" fn clock(ctx: *mut c_void) -> u64 {
 // ----------------------------------------------------------------------------
 
 /// The card, as the rest of the driver found it.
-pub struct Card<'a> {
+pub struct Card {
     /// Where the programs of PFP, ME and MEC start, when they are RS64 ones.
     pub rs64: Option<[u64; 3]>,
     pub device: u32,
@@ -986,7 +1052,9 @@ pub struct Card<'a> {
     pub vram: u64,
     /// Where the driver's own area ends.
     pub used: u64,
-    pub discovery: &'a [u8],
+    pub info: GcInfo,
+    /// What the timestamps count.
+    pub clock_khz: u32,
     pub firmware: [u32; 6],
 }
 
@@ -1043,8 +1111,8 @@ fn test(c: &mut Core) -> Result<(), String> {
 }
 
 /// Stages 9 to 11: starts the graphics engine and offers it to programs.
-pub fn start(card: Card<'_>, r: Regs, vm: Vram) -> Result<(), String> {
-    let gc = gfx::gc_info(card.discovery).ok_or("stage 9 failed: no graphics table in the discovery data")?;
+pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
+    let gc = card.info;
     let topo = start_engine(card.chip, &r, &vm, &gc, card.rs64)?;
 
     // Page tables: 32 MiB (64 on a card with a large window).
@@ -1067,6 +1135,7 @@ pub fn start(card: Card<'_>, r: Regs, vm: Vram) -> Result<(), String> {
         ctx0_base_lo: r.at(r::GCVM_CONTEXT0_PAGE_TABLE_BASE_ADDR_LO32),
         inv_req: r.at(r::GCVM_INVALIDATE_ENG0_REQ),
         inv_ack: r.at(r::GCVM_INVALIDATE_ENG0_ACK),
+        ninth: r.ninth(),
     };
     let nbif = amd_gpu::find_ip(&r.ips, hwid::NBIF).map(|i| i.version).unwrap_or_default();
     let chip_revision = r.r(hwid::NBIF, 2, amd_gpu::revision_place(nbif)) >> 24 & 0xf;
@@ -1074,7 +1143,8 @@ pub fn start(card: Card<'_>, r: Regs, vm: Vram) -> Result<(), String> {
         r,
         vm,
         hub,
-        clock: card.chip.clock(),
+        chip: card.chip,
+        clock: Mutex::new(()),
         queue: Mutex::new(Queue { work: VecDeque::new(), vms: BTreeSet::new(), next_vm: 2 }),
         wake: Event::new(),
         memory: Mutex::new(memory),
@@ -1098,14 +1168,17 @@ pub fn start(card: Card<'_>, r: Regs, vm: Vram) -> Result<(), String> {
     // The ring: the clear state, then a register and a fence.
     let mut p = Pm4::new();
     let third = card.chip.third();
-    p.clear_state(card.chip, Some((e.r.at(r::PA_SC_TILE_STEERING_OVERRIDE), topo.steering)));
+    p.clear_state(card.chip, steering(card.chip, &e.r, &topo));
     if !third {
         p.ce_partition();
+    }
+    if card.chip.ninth() {
+        p.index_type(e.r.at(gc090::VGT_INDEX_TYPE));
     }
     e.r.gw(r::SCRATCH_REG0, 0xcafe_dead);
     p.set_uconfig(e.r.at(r::SCRATCH_REG0), 0xdead_beef);
     c.seq = 1;
-    p.fence(e.vm.mc(GFX_FENCE), 1, false, third);
+    p.fence(e.vm.mc(GFX_FENCE), 1, false, card.chip);
     c.commit(p);
     if !justdrv::wait_until(1000, || e.r.gr(r::SCRATCH_REG0) == 0xdead_beef) {
         return Err(format!("stage 9 failed: the graphics ring does not run ({})", status(&e.r)));
@@ -1137,8 +1210,17 @@ pub fn start(card: Card<'_>, r: Regs, vm: Vram) -> Result<(), String> {
         Chip::Navi33 => (128, 2_655_000, 1_125_000),
         Chip::Phoenix => (128, 2_700_000, 2_800_000),
         Chip::Phoenix2 => (128, 2_500_000, 2_800_000),
+        Chip::Vega10 => (2048, 1_546_000, 945_000),
+        Chip::Vega12 => (1024, 1_300_000, 750_000),
+        Chip::Vega20 => (4096, 1_750_000, 1_000_000),
+        Chip::Raven => (128, 1_250_000, 1_200_000),
+        Chip::Raven2 => (128, 1_200_000, 1_200_000),
+        Chip::Picasso => (128, 1_400_000, 1_200_000),
+        Chip::Renoir => (128, 2_100_000, 1_600_000),
+        Chip::Cezanne => (128, 2_000_000, 1_600_000),
     };
     let ctx = e as *const Engine as *mut c_void;
+    let version = amd_gpu::find_ip(&e.r.ips, hwid::GC).map(|i| i.version).unwrap_or_default();
     let desc: &'static AmdgpuDesc = Box::leak(Box::new(AmdgpuDesc {
         ctx,
         pci_device: card.pci_device,
@@ -1146,15 +1228,21 @@ pub fn start(card: Card<'_>, r: Regs, vm: Vram) -> Result<(), String> {
         family: card.chip.family(),
         chip_revision,
         external_revision: card.chip.external_revision(card.pci_device, chip_revision),
-        gc_major: if third { 11 } else { 10 },
-        gc_minor: if card.chip.first() {
+        gc_major: match card.chip {
+            c if c.ninth() => 9,
+            _ if third => 11,
+            _ => 10,
+        },
+        gc_minor: if card.chip.ninth() {
+            version.1 as u32
+        } else if card.chip.first() {
             1 | topo.steering
         } else if third {
             0
         } else {
             3
         },
-        clock_khz: 100_000,
+        clock_khz: card.clock_khz,
         shader_engines: gc.se,
         arrays_per_engine: gc.sa_per_se,
         units_per_array: gc.cu_per_sa,

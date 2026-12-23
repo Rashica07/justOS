@@ -1,5 +1,6 @@
-//! The driver for AMD Radeon RX 6000 graphics (RDNA2: Navi 21, 22, 23, 24)
-//! and RX 5000 (RDNA1: Navi 10, 12, 14).
+//! The driver for AMD Radeon RX 6000 graphics (RDNA2: Navi 21, 22, 23, 24),
+//! RX 5000 (RDNA1: Navi 10, 12, 14), RX 7000 (RDNA3), RX Vega and Radeon VII,
+//! and those inside the Ryzen 2000 to 9000.
 //!
 //! What it does today:
 //!
@@ -39,15 +40,16 @@ use alloc::boxed::Box;
 use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
+use amd_gpu::atom::Atom;
 use amd_gpu::dmub::{Dmub, Firmware as DmubFirmware, Ram};
-use amd_gpu::{hwid, reg, Chip};
+use amd_gpu::{gfx, hwid, reg, Chip};
 use core::cell::Cell;
 use core::ffi::c_void;
 use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Status, E_INVAL, E_NODEV, OK, RES_MEMORY};
 
 justdrv::driver! {
     name: "amdgpu",
-    version: "0.15.0",
+    version: "0.16.0",
     probe: probe,
 }
 
@@ -293,7 +295,8 @@ unsafe extern "C" fn other_worker(ctx: *mut c_void) {
     }
 }
 
-/// Other AMD graphics (older GCN, Vega, RDNA4, older Ryzen): the generation from the discovery table, and the screen.
+/// Other AMD graphics (older GCN, RDNA4): the generation from the discovery
+/// table, and the screen.
 fn probe_other(dev: &DeviceInfo) -> Status {
     let older = amd_gpu::older(dev.device);
     // The first GCN cards have their registers in BAR 2.
@@ -319,7 +322,7 @@ fn probe_other(dev: &DeviceInfo) -> Status {
             }
         }
     }
-    if let Some(chip) = family.and_then(amd_gpu::chip_of) {
+    if let Some(chip) = family.and_then(amd_gpu::chip_of).map(|c| c.refine(dev.device as u32)) {
         return probe_rdna(dev, chip);
     }
     let gen = family.and_then(|v| amd_gpu::gc_family(v.0, v.1));
@@ -331,7 +334,7 @@ fn probe_other(dev: &DeviceInfo) -> Status {
     let shown = screen.is_some();
     match family {
         Some((a, b, c)) => justdrv::info!(
-            "amdgpu stage 1: {:04x}:{:04x}, GC {a}.{b}.{c}, {}: screen {}; only RDNA1, RDNA2 and RDNA3 draw for now",
+            "amdgpu stage 1: {:04x}:{:04x}, GC {a}.{b}.{c}, {}: screen {}; only Vega and RDNA1 to RDNA3 draw for now",
             dev.vendor,
             dev.device,
             gen.unwrap_or("unknown generation"),
@@ -457,6 +460,20 @@ impl Regs {
     /// The graphics engine is GC 11.
     fn third(&self) -> bool {
         self.chip.is_some_and(Chip::third)
+    }
+
+    /// The graphics engine is GC 9.
+    fn ninth(&self) -> bool {
+        self.chip.is_some_and(Chip::ninth)
+    }
+
+    /// The block the registers of the first SDMA engine count from.
+    fn sdma(&self) -> u16 {
+        if self.ninth() {
+            hwid::SDMA0
+        } else {
+            hwid::GC
+        }
     }
 
     fn rd(&self, dw: u32) -> u32 {
@@ -617,13 +634,17 @@ fn power_file(mp0: (u8, u8, u8), before: bool) -> Option<&'static str> {
     amd_gpu::power_firmware(mp0).filter(|p| p.1 == before).map(|p| p.0)
 }
 
-fn load_fw(chip: Chip, (device, revision): (u32, u32), mp0: (u8, u8, u8)) -> Result<Firmware, String> {
+/// `smu`: the version of the power manager's firmware, where it is known.
+fn load_fw(chip: Chip, (device, revision): (u32, u32), mp0: (u8, u8, u8), smu: u32) -> Result<Firmware, String> {
     let get = |part: &str| justdrv::firmware(&format!("amdgpu/{}_{}.bin", chip.fw_name(), part));
     let file = |name: &str| justdrv::firmware(&format!("amdgpu/{name}.bin")).ok_or_else(|| format!("stage 4 failed: no firmware amdgpu/{name}.bin"));
     let need = |part: &str| file(&format!("{}_{part}", chip.fw_name()));
     let cp = |part: &str| file(&format!("{}_{part}{}", chip.fw_name(), chip.cp_suffix(device, revision)));
     let third = chip.third();
-    let psp = if chip.inside() || third {
+    let psp = if chip.inside() && chip.ninth() {
+        // It runs, and has all it needs.
+        Vec::new()
+    } else if chip.inside() || third {
         let (_, name, _) = amd_gpu::security_firmware(mp0).ok_or_else(|| format!("stage 4 failed: security processor {mp0:?} is not one this driver knows"))?;
         file(name)?
     } else {
@@ -633,17 +654,18 @@ fn load_fw(chip: Chip, (device, revision): (u32, u32), mp0: (u8, u8, u8)) -> Res
         psp,
         smc: match power_file(mp0, false) {
             Some(name) => Some(file(name)?),
+            None if device == 0x687f && matches!(revision, 0xc0 | 0xc1 | 0xc3) => get("acg_smc"),
             None => get("smc"),
         },
         sdma: file(chip.sdma_fw())?,
-        sdma1: if chip.first() { Some(need("sdma1")?) } else { None },
+        sdma1: if chip.first() || chip.ninth() && !chip.inside() { Some(need("sdma1")?) } else { None },
         ce: if third { Vec::new() } else { cp("ce")? },
         pfp: cp("pfp")?,
         me: cp("me")?,
         mec: cp("mec")?,
         mec2: get("mec2"),
-        // One revision of the RX 7900 has its own.
-        rlc: need(if chip == Chip::Navi31 && revision == 0xce { "rlc_1" } else { "rlc" })?,
+        // One revision of the RX 7900 has its own, and some Ryzen.
+        rlc: need(chip.rlc_suffix(revision, smu))?,
         third: if third { Some([need("mes_2")?, need("mes1")?, need("imu")?]) } else { None },
     })
 }
@@ -662,7 +684,14 @@ impl Gpu {
         // Stage 3: the IP discovery table.
         let mut bin = alloc::vec![0u8; amd_gpu::DISCOVERY_SIZE];
         r.vram_read(((mem_mb as u64) << 20) - amd_gpu::DISCOVERY_OFFSET, &mut bin);
-        match amd_gpu::parse_discovery(&bin) {
+        // Vega and the first Ryzen have none.
+        let known = if self.chip.ninth() {
+            let device = self.ids.0 as u16;
+            amd_gpu::raven(device, r.rd(amd_gpu::RAVEN_STRAP)).or_else(|| amd_gpu::vega(device))
+        } else {
+            None
+        };
+        match known.map_or_else(|| amd_gpu::parse_discovery(&bin), Ok) {
             Ok(ips) => {
                 let v = |hw| amd_gpu::find_ip(&ips, hw).map(|i| i.version).unwrap_or_default();
                 let (gc, mp0, mmhub, sdma) = (v(hwid::GC), v(hwid::MP0), v(hwid::MMHUB), v(hwid::SDMA0));
@@ -685,6 +714,7 @@ impl Gpu {
                 let own = match self.chip {
                     c if c.first() => (10, 1),
                     c if c.third() => (11, 0),
+                    c if c.ninth() => (9, gc.1),
                     _ => (10, 3),
                 };
                 if gc.0 != 0 && (gc.0, gc.1) != own {
@@ -692,7 +722,9 @@ impl Gpu {
                 }
                 r.ips = ips;
             }
-            Err(e) if self.chip.inside() || self.chip.third() => return Err(format!("stage 3 failed: discovery table unreadable ({e})")),
+            Err(e) if self.chip.inside() || self.chip.third() || self.chip.ninth() => {
+                return Err(format!("stage 3 failed: discovery table unreadable ({e})"))
+            }
             Err(e) => justdrv::warn!("amdgpu stage 3: discovery table unreadable ({e}), using the usual register bases"),
         }
         // The monitors, which need no firmware files.
@@ -715,15 +747,21 @@ impl Gpu {
         let trusted = self.card.psp.get();
         let start = trusted.map_or(start, |t| start.max(t.end));
         let third = self.chip.third();
-        if self.chip.inside() || third {
+        let ninth = self.chip.ninth();
+        if self.chip.inside() && !ninth || third {
             r.place_flush().map_err(|e| format!("stage 3 failed: {e}"))?;
         }
 
         // Stage 4: firmware.
         let mp0 = amd_gpu::find_ip(&r.ips, hwid::MP0).map(|i| i.version).unwrap_or_default();
-        let fw = load_fw(self.chip, self.ids, mp0)?;
+        let smu = if ninth && self.chip.inside() { self.wake(&r) } else { 0 };
+        let mut fw = load_fw(self.chip, self.ids, mp0, smu)?;
+        if matches!(self.chip, Chip::Vega10 | Chip::Vega12) && smc_runs(&r) {
+            fw.smc = None;
+        }
         let sos = if self.chip.inside() { None } else { Some(amd_gpu::sos_parts(&fw.psp).ok_or("stage 4 failed: bad PSP firmware")?) };
         let toc = match &sos {
+            None if ninth => None,
             None => Some(amd_gpu::payload(&fw.psp)),
             Some(sos) => (self.chip.first() || third).then_some(sos.toc),
         };
@@ -749,7 +787,7 @@ impl Gpu {
                 imu,
                 rlc: &fw.rlc,
             }),
-            None => amd_gpu::load_plan(&amd_gpu::Files {
+            None => (if ninth { amd_gpu::load_plan9 } else { amd_gpu::load_plan })(&amd_gpu::Files {
                 smc: fw.smc.as_deref(),
                 sdma: &fw.sdma,
                 sdma1: fw.sdma1.as_deref(),
@@ -757,8 +795,9 @@ impl Gpu {
                 pfp: &fw.pfp,
                 me: &fw.me,
                 mec: &fw.mec,
-                // Where there is no second file they are the same.
-                mec2: fw.mec2.as_deref().or((self.chip.inside() || self.chip.first()).then_some(&fw.mec)),
+                // Where there is no second file they are the same, but the Ryzen
+                // 4000 and 5000 have no second one.
+                mec2: fw.mec2.as_deref().or((self.chip.inside() && !ninth || self.chip.first()).then_some(&fw.mec)),
                 rlc: &fw.rlc,
             }),
         };
@@ -787,6 +826,12 @@ impl Gpu {
         // Stage 5: the hubs see video memory through the system aperture.
         // The graphics one of GC 11 may still be off.
         self.hubs(&r, &vm, place, (fb_start, fb_end), [!third, true]);
+        if ninth {
+            let misc = r.r(hwid::HDP, 0, reg::HDP4_MISC_CNTL);
+            r.w(hwid::HDP, 0, reg::HDP4_MISC_CNTL, misc | 1);
+            r.w(hwid::HDP, 0, reg::HDP4_NONSURFACE_BASE, (fb_start >> 8) as u32);
+            r.w(hwid::HDP, 0, reg::HDP4_NONSURFACE_BASE_HI, (fb_start >> 40) as u32);
+        }
 
         // Stage 6: the PSP's own firmware.
         let seg = amd_gpu::security_firmware(mp0).map_or(0, |s| s.0);
@@ -826,6 +871,7 @@ impl Gpu {
         self.sdma_test(&r, &vm)?;
 
         // Stages 9 to 11: the graphics engine, offered to programs.
+        let (info, clock_khz) = self.figures(&r, &bin)?;
         let version = |b: &[u8]| amd_gpu::u32_at(b, 16).unwrap_or(0);
         engine::start(
             engine::Card {
@@ -836,7 +882,8 @@ impl Gpu {
                 window: self.card.vram,
                 vram: (mem_mb as u64) << 20,
                 used,
-                discovery: &bin,
+                info,
+                clock_khz,
                 rs64: match (third, amd_gpu::rs64_start(&fw.pfp), amd_gpu::rs64_start(&fw.me), amd_gpu::rs64_start(&fw.mec)) {
                     (true, Some(pfp), Some(me), Some(mec)) => Some([pfp, me, mec]),
                     _ => None,
@@ -846,6 +893,44 @@ impl Gpu {
             r,
             vm,
         )
+    }
+
+    /// A Ryzen 2000 to 5000: has the power manager turn on what this driver
+    /// needs, and leave it on. Returns the version of its firmware, or 0.
+    fn wake(&self, r: &Regs) -> u32 {
+        let send = |message| match smu_send(r, message, 0) {
+            Ok(()) => r.r(hwid::MP1, 0, reg::SMU_PARAMETER),
+            Err(e) => {
+                justdrv::warn!("amdgpu {e}");
+                0
+            }
+        };
+        send(reg::SMU9_POWER_UP_SDMA);
+        send(reg::SMU9_DISABLE_GFX_OFF);
+        send(reg::SMU9_VERSION)
+    }
+
+    /// How large the graphics engine is, and its clock for timestamps in kHz.
+    fn figures(&self, r: &Regs, discovery: &[u8]) -> Result<(gfx::GcInfo, u32), String> {
+        let chip = self.chip;
+        if !chip.ninth() || matches!(chip, Chip::Renoir | Chip::Cezanne) {
+            let info = gfx::gc_info(discovery).ok_or("stage 9 failed: no graphics table in the discovery data")?;
+            return Ok((info, 100_000));
+        }
+        let bios = heads::video_bios(r, self.card.device, self.card.location).and_then(|b| Atom::new(b.0).ok());
+        let usual = if chip.inside() { 25_000 } else { 27_000 };
+        let clock = bios.as_ref().and_then(|b| gfx::reference_clock(b, chip.inside()));
+        if clock.is_none() {
+            justdrv::warn!("amdgpu stage 9: no reference clock in the video BIOS, taking {usual} kHz");
+        }
+        let info = if chip == Chip::Vega20 {
+            bios.as_ref().and_then(gfx::gfx_info).ok_or("stage 9 failed: the video BIOS does not tell the size of the graphics engine")?
+        } else {
+            let name = format!("amdgpu/{}_gpu_info.bin", chip.fw_name());
+            let file = justdrv::firmware(&name).ok_or_else(|| format!("stage 9 failed: no firmware {name}"))?;
+            amd_gpu::payload(&file).and_then(gfx::gpu_info).ok_or_else(|| format!("stage 9 failed: bad firmware {name}"))?
+        };
+        Ok((info, clock.unwrap_or(usual)))
     }
 
     /// `want`: the graphics hub, the memory hub.
@@ -884,15 +969,16 @@ impl Gpu {
     }
 
     fn sdma_test(&self, r: &Regs, vm: &Vram) -> Result<(), String> {
-        let third = r.third();
+        let (third, ninth) = (r.third(), r.ninth());
+        let hw = r.sdma();
         let at = |off| if third { r.place((0, off)) } else { (0, off) };
-        let g = |off| r.r(hwid::GC, at(off).0, at(off).1);
-        let s = |off, v| r.w(hwid::GC, at(off).0, at(off).1, v);
+        let g = |off| r.r(hw, at(off).0, at(off).1);
+        let s = |off, v| r.w(hw, at(off).0, at(off).1, v);
         for table in amd_gpu::gfx::golden_sdma(self.chip) {
-            r.golden(table);
+            r.golden_of(hw, table);
         }
         // Stop and reset the engine, as Linux does before starting it (it does
-        // not reset the first generation's).
+        // not reset the first generation's, nor GC 9's).
         s(reg::SDMA0_GFX_RB_CNTL, g(reg::SDMA0_GFX_RB_CNTL) & !reg::RB_ENABLE);
         s(reg::SDMA0_GFX_IB_CNTL, g(reg::SDMA0_GFX_IB_CNTL) & !reg::IB_ENABLE);
         s(reg::SDMA0_F32_CNTL, g(reg::SDMA0_F32_CNTL) | reg::SDMA_F32_HALT);
@@ -903,7 +989,7 @@ impl Gpu {
             s(amd_gpu::gc110::SDMA0_QUEUE0_PREEMPT.1, 0);
             justdrv::sleep_ms(1);
         }
-        if !r.first() {
+        if !r.first() && !ninth {
             let rst = g(reg::GRBM_SOFT_RESET);
             s(reg::GRBM_SOFT_RESET, rst | reg::SOFT_RESET_SDMA0);
             let _ = g(reg::GRBM_SOFT_RESET);
@@ -937,7 +1023,10 @@ impl Gpu {
         s(reg::SDMA0_GFX_DOORBELL, g(reg::SDMA0_GFX_DOORBELL) & !reg::DOORBELL_ENABLE);
         s(reg::SDMA0_GFX_MINOR_PTR_UPDATE, 0);
         let (on, old) = (g(reg::SDMA0_CNTL), g(reg::SDMA0_UTCL1_CNTL));
-        if third {
+        if ninth {
+            s(reg::SDMA0_CNTL, on | reg::SDMA4_AUTO_CTXSW_ENABLE | reg::SDMA_CNTL_UTC_L1_ENABLE);
+            s(reg::SDMA4_UTCL1_TIMEOUT, 0x0080_0080);
+        } else if third {
             s(reg::SDMA0_CNTL, on | reg::SDMA6_CTXEMPTY_INT_ENABLE);
             s(reg::SDMA0_UTCL1_CNTL, amd_gpu::sdma6_utcl1_cntl(old));
             let (_, page) = amd_gpu::gc110::SDMA0_UTCL1_PAGE;
@@ -997,11 +1086,15 @@ fn psp_load(psp: &mut Psp<'_>, vm: &Vram, plan: &[amd_gpu::Load<'_>]) -> Result<
         r.hdp_flush();
         psp.submit(l.name, &amd_gpu::cmd_load_ip_fw(vm.mc(at), l.data.len() as u32, l.fw_type))?;
         at += (l.data.len() as u64).next_multiple_of(4096);
-        if l.fw_type == amd_gpu::fw::RLC_G {
+        if l.fw_type == amd_gpu::fw::RLC_G && !r.ninth() {
             psp.submit("AUTOLOAD_RLC", &amd_gpu::psp_cmd(amd_gpu::CMD_AUTOLOAD_RLC, &[]))?;
         }
     }
     justdrv::info!("amdgpu stage 7: PSP loaded {} firmware images", plan.len());
+    if r.ninth() {
+        // Nothing starts by itself.
+        return Ok(());
+    }
     if r.third() && r.chip.is_some_and(Chip::inside) {
         // Here the power manager turns the engine on.
         smu_send(r, reg::SMU_ENABLE_GFX_IMU, 1)?;
@@ -1021,7 +1114,14 @@ fn psp_load(psp: &mut Psp<'_>, vm: &Vram, plan: &[amd_gpu::Load<'_>]) -> Result<
     Ok(())
 }
 
-/// Sends a message to the power manager of a Ryzen 7040 and waits for its
+/// Whether the power manager of a Vega 10 or 12 runs: then it has its firmware.
+fn smc_runs(r: &Regs) -> bool {
+    r.wr(reg::PCIE_INDEX2, reg::SMC9_FLAGS);
+    let _ = r.rd(reg::PCIE_INDEX2);
+    r.rd(reg::PCIE_DATA2) & 1 != 0
+}
+
+/// Sends a message to the power manager of a Ryzen and waits for its
 /// answer.
 fn smu_send(r: &Regs, message: u32, parameter: u32) -> Result<(), String> {
     let mp1 = amd_gpu::find_ip(&r.ips, hwid::MP1).map(|i| i.version).unwrap_or_default();
@@ -1049,7 +1149,9 @@ fn hub_registers(top: u32, offset: u32) -> [u32; 8] {
 fn aperture(r: &Regs, name: &str, (hw, seg): (u16, usize), regs: [u32; 8], (start, end): (u64, u64), scratch: u64) {
     let [low, high, agp_base, agp_bot, agp_top, def_lo, def_hi, tlb] = regs;
     let t = r.r(hw, seg, tlb);
-    if amd_gpu::aperture_covers(r.r(hw, seg, low), r.r(hw, seg, high), start, end) && t & 1 != 0 {
+    // Some Ryzen need it one step further, or the end of memory faults.
+    let further = matches!(r.chip, Some(Chip::Raven2 | Chip::Renoir | Chip::Cezanne)) as u32;
+    if further == 0 && amd_gpu::aperture_covers(r.r(hw, seg, low), r.r(hw, seg, high), start, end) && t & 1 != 0 {
         justdrv::info!("amdgpu stage 5: {name} hub already sees video memory (TLB control {t:#x})");
         return;
     }
@@ -1058,10 +1160,11 @@ fn aperture(r: &Regs, name: &str, (hw, seg): (u16, usize), regs: [u32; 8], (star
     r.w(hw, seg, agp_bot, 0xff_ffff);
     r.w(hw, seg, agp_top, 0);
     r.w(hw, seg, low, (start >> 18) as u32);
-    r.w(hw, seg, high, (end >> 18) as u32);
+    r.w(hw, seg, high, (end >> 18) as u32 + further);
     r.w(hw, seg, def_lo, (scratch >> 12) as u32);
     r.w(hw, seg, def_hi, (scratch >> 44) as u32);
-    r.w(hw, seg, tlb, amd_gpu::l1_tlb_cntl(t));
+    // GC 9 also has a cache for the processor's own translations.
+    r.w(hw, seg, tlb, amd_gpu::l1_tlb_cntl(t) | (r.ninth() as u32) << 13);
     justdrv::info!("amdgpu stage 5: {name} hub: system aperture set to video memory");
 }
 
@@ -1108,8 +1211,11 @@ struct Psp<'a> {
 impl<'a> Psp<'a> {
     /// Opens the ring.
     fn open(r: &'a Regs, vm: &'a Vram, seg: usize) -> Result<Psp<'a>, String> {
-        r.wait(hwid::MP0, seg, reg::C2PMSG_64, 1000, amd_gpu::psp_ready)
-            .map_err(|v| format!("stage 7 failed: the PSP is not ready for a ring ({v:#x})"))?;
+        // Some of GC 9's do not say it.
+        match r.wait(hwid::MP0, seg, reg::C2PMSG_64, 1000, amd_gpu::psp_ready) {
+            Err(v) if !r.ninth() => return Err(format!("stage 7 failed: the PSP is not ready for a ring ({v:#x})")),
+            _ => {}
+        }
         let ring = vm.mc(RING);
         r.w(hwid::MP0, seg, reg::C2PMSG_69, ring as u32);
         r.w(hwid::MP0, seg, reg::C2PMSG_70, (ring >> 32) as u32);

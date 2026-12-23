@@ -198,7 +198,7 @@ unsafe extern "C" fn watch(_ctx: *mut c_void) {
 
 /// The card's video BIOS: from the ACPI tables, from the start of video
 /// memory (where a legacy start leaves it), from the card's flash.
-fn video_bios(r: &Regs, device: u32, at: u32) -> Option<(Vec<u8>, &'static str)> {
+pub fn video_bios(r: &Regs, device: u32, at: u32) -> Option<(Vec<u8>, &'static str)> {
     let good = |b: &Vec<u8>| Atom::new(b.clone()).is_ok();
     let pci = Pci(device);
     let place = (at >> 8 & 0xff, at >> 3 & 31, at & 7);
