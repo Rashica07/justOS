@@ -1,4 +1,5 @@
-//! What the DRM drivers for real GPUs (i915.rs, amdgpu.rs) have in common:
+//! What the DRM drivers for real GPUs (i915.rs, amdgpu.rs,
+//! nouveau.rs) have in common:
 //! an ioctl's argument, the handles of a file's buffers, buffers between
 //! processes (PRIME) and sync objects (binary and timeline).
 //!

@@ -12,16 +12,16 @@ use alloc::boxed::Box;
 use alloc::string::String;
 use alloc::vec::Vec;
 use core::ffi::c_void;
-use core::sync::atomic::{AtomicPtr, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicPtr, Ordering};
 use justdrv::{DisplayHead, DisplayMode, DisplayOutput, Framebuffer, Mmio, Mutex, Pci, Status, E_INVAL, OK, OUTPUT_CONNECTED};
 use nv_gpu::card::{Display, Head, Surface};
 use nv_gpu::nvd::ROOM;
 use nv_gpu::regs::{engine_memory, place, read_vbios, vram_size, window_mode, Regs, WINDOW_VIRTUAL};
 
 /// The registers, all 16 MiB of them.
-struct Io(Mmio);
+pub struct Io(pub Mmio);
 
-const REGISTERS: usize = 16 << 20;
+pub const REGISTERS: usize = 16 << 20;
 
 impl Regs for Io {
     fn rd(&self, reg: u32) -> u32 {
@@ -73,6 +73,10 @@ struct Heads {
     screen: Mutex<Screen>,
 }
 
+/// The graphics engine set the window up: it shows video memory as it is,
+/// through page tables that must stay.
+pub static WINDOW_TAKEN: AtomicBool = AtomicBool::new(false);
+
 static HEADS: AtomicPtr<Heads> = AtomicPtr::new(core::ptr::null_mut());
 
 fn heads() -> Option<&'static Heads> {
@@ -112,7 +116,7 @@ impl Heads {
         }
         if let Some((mmio, reg)) = &self.straighten {
             let v = mmio.read32(*reg as usize);
-            if v & WINDOW_VIRTUAL != 0 {
+            if v & WINDOW_VIRTUAL != 0 && !WINDOW_TAKEN.load(Ordering::Acquire) {
                 mmio.write32(*reg as usize, v & !WINDOW_VIRTUAL);
                 let _ = mmio.read32(*reg as usize);
             }
@@ -151,7 +155,13 @@ unsafe extern "C" fn outputs(ctx: *mut c_void, out: *mut DisplayOutput, max: usi
     list.len()
 }
 
-unsafe extern "C" fn set_heads(ctx: *mut c_void, size: DisplayMode, heads: *const DisplayHead, count: usize, fb: *mut Framebuffer) -> Status {
+unsafe extern "C" fn set_heads(
+    ctx: *mut c_void,
+    size: DisplayMode,
+    heads: *const DisplayHead,
+    count: usize,
+    fb: *mut Framebuffer,
+) -> Status {
     if heads.is_null() || fb.is_null() || count == 0 || count > 4 {
         return E_INVAL;
     }
@@ -193,8 +203,21 @@ unsafe extern "C" fn watch(_ctx: *mut c_void) {
     }
 }
 
+/// Runs `f` while the display leaves the registers alone.
+pub fn quiet<T>(f: impl FnOnce() -> T) -> T {
+    let _screen = heads().map(|h| h.screen.lock());
+    f()
+}
+
+/// Video memory after the display has taken its part.
+pub struct Memory {
+    pub size: u64,
+    /// Start and size of the parts in use.
+    pub busy: Vec<(u64, u64)>,
+}
+
 /// Looks at the display engine and offers its monitors to the kernel.
-pub fn start(gpu: &Gpu) -> Result<(), String> {
+pub fn start(gpu: &Gpu) -> Result<Memory, String> {
     let map = || Mmio::map(gpu.regs.0, REGISTERS).ok_or("cannot map the registers");
     let io = Io(map()?);
     // Events are looked for, never delivered.
@@ -219,13 +242,15 @@ pub fn start(gpu: &Gpu) -> Result<(), String> {
     if let Some(f) = &firmware {
         busy.push((f.phys - base, f.pitch as u64 * f.height as u64));
     }
-    let (mem, picture, room) = place(vram.min(size), ROOM, &busy).ok_or("no room for a picture in video memory")?;
+    let (mem, picture, room) =
+        place(vram.min(size), ROOM, &busy, nv_gpu::gr::model(gpu.chip).is_some()).ok_or("no room for a picture in video memory")?;
 
     let mut display = Display::new(io, gpu.chip, bios, mem)?;
     tell(&mut display);
     let connected = display.outputs().iter().flatten().count();
     let virt = justdrv::map_framebuffer(base + picture, room as usize).ok_or("cannot map the framebuffer")?;
-    let number = gpu.screen.map(|s| s.0).or_else(|| register(gpu.device, Framebuffer::default(), &gpu.name)).ok_or("the kernel takes no display")?;
+    let number =
+        gpu.screen.map(|s| s.0).or_else(|| register(gpu.device, Framebuffer::default(), &gpu.name)).ok_or("the kernel takes no display")?;
     let hs = Box::leak(Box::new(Heads {
         number,
         phys: base + picture,
@@ -250,5 +275,6 @@ pub fn start(gpu: &Gpu) -> Result<(), String> {
         justdrv::display_changed(number);
     }
     justdrv::spawn("nvgpu-hpd", watch, core::ptr::null_mut());
-    Ok(())
+    busy.push((mem, picture + room - mem));
+    Ok(Memory { size: vram, busy })
 }
