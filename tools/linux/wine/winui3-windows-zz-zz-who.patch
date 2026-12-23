@@ -1,0 +1,53 @@
+Who asks the free-threaded marshaler without end (PowerToys): to be taken out.
+
+diff --git a/dlls/combase/marshal.c b/dlls/combase/marshal.c
+--- a/dlls/combase/marshal.c
++++ b/dlls/combase/marshal.c
+@@ -22,6 +22,7 @@
+ #include <assert.h>
+ 
+ #define COBJMACROS
++#include "winternl.h"
+ #include "objbase.h"
+ 
+ #include "dcom.h"
+@@ -177,6 +178,31 @@
+     return hr;
+ }
+ 
++/* Who asks without end. */
++static void say_who( const void *object )
++{
++    static LONG said;
++    void *frames[60];
++    WCHAR name[MAX_PATH];
++    HMODULE module;
++    DWORD i, count;
++
++    if ((char *)&count - (char *)NtCurrentTeb()->DeallocationStack > 0x400000) return;
++    if (InterlockedExchange( &said, 1 )) return;
++    count = RtlCaptureStackBackTrace( 1, ARRAY_SIZE(frames), frames, NULL );
++    for (i = 0; i < count; i++)
++    {
++        if (!GetModuleHandleExW( GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
++                                 frames[i], &module ))
++        {
++            ERR( "who: %p asks from %p\n", object, frames[i] );
++            continue;
++        }
++        if (!GetModuleFileNameW( module, name, ARRAY_SIZE(name) )) name[0] = 0;
++        ERR( "who: %p asks from %s+%#Ix\n", object, debugstr_w( name ), (char *)frames[i] - (char *)module );
++    }
++}
++
+ static HRESULT WINAPI ftmarshaler_inner_QueryInterface(IUnknown *iface, REFIID riid, void **obj)
+ {
+     struct ftmarshaler *marshaler = impl_ft_from_IUnknown(iface);
+@@ -192,6 +218,7 @@
+     else
+     {
+         FIXME("No interface for %s\n", debugstr_guid(riid));
++        say_who(iface);
+         return E_NOINTERFACE;
+     }
+ 

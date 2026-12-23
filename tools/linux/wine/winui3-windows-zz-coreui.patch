@@ -1,6 +1,6 @@
 CoreUICreate, with which WinUI opens the port Visual Studio looks at its windows
-through, and cannot do without. Its interfaces are not public: this object says
-which methods are called. And user32's function 2582, which gives nothing.
+through, and cannot do without. Its interfaces are not public: they have the
+methods it calls. And user32's function 2582, which gives nothing.
 
 diff --git a/dlls/coremessaging/Makefile.in b/dlls/coremessaging/Makefile.in
 --- a/dlls/coremessaging/Makefile.in
@@ -19,7 +19,7 @@ diff --git a/dlls/coremessaging/coremessaging.spec b/dlls/coremessaging/coremess
  @ stub CoreUIConfigureTestHost
  @ stub CoreUIConfigureUserIntegration
 -@ stub CoreUICreate
-+@ stdcall CoreUICreate(ptr ptr ptr ptr)
++@ stdcall CoreUICreate(ptr)
  @ stub CoreUICreateAnonymousStream
  @ stub CoreUICreateEx
  @ stub CoreUIInitializeTestService
@@ -39,7 +39,7 @@ diff --git a/dlls/coremessaging/coreui.c b/dlls/coremessaging/coreui.c
 new file mode 100644
 --- /dev/null
 +++ b/dlls/coremessaging/coreui.c
-@@ -0,0 +1,148 @@
+@@ -0,0 +1,161 @@
 +/* CoreMessaging's own messages (CoreUICreate)
 + *
 + * This library is free software; you can redistribute it and/or
@@ -63,75 +63,64 @@ new file mode 100644
 +#define COBJMACROS
 +#include "windef.h"
 +#include "winbase.h"
-+#include "winternl.h"
 +#include "objbase.h"
 +
 +#include "wine/debug.h"
 +
 +WINE_DEFAULT_DEBUG_CHANNEL(messaging);
 +
-+/* Nothing of these interfaces is public: an object that says which of its
-+ * methods is called, with what, and gives another such object where a
-+ * pointer is asked for. */
++/* WinUI opens a port by name when it starts, for Visual Studio to look into its
++ * windows, and gives up without. Nothing of these interfaces is public: they
++ * have the methods it calls, by their places. No program comes to the port, so
++ * what is told of who does is never called. */
++
++enum kind { SESSION, SECURITY, PORT };
++
++static const GUID iids[] =
++{
++    {0x4b2edab9, 0x129b, 0x4733, {0xbe, 0x15, 0x35, 0x68, 0x53, 0xd5, 0x5a, 0xce}},
++    {0xfcd9d50d, 0x0902, 0x4a2d, {0xac, 0x94, 0xb9, 0x5c, 0x33, 0x16, 0xf6, 0xa0}},
++    {0x37a94c05, 0x1aa6, 0x4cea, {0x90, 0x49, 0x08, 0x3b, 0xba, 0x05, 0x5c, 0xec}},
++};
 +
 +struct object
 +{
 +    const void *const *vtbl;
 +    LONG ref;
-+    LONG id;
++    enum kind kind;
 +};
 +
 +static const void *const object_vtbl[];
 +
-+static struct object *object_create( const char *from, LONG of )
++static HRESULT object_create( enum kind kind, void **out )
 +{
-+    static LONG last;
 +    struct object *object;
 +
-+    if (!(object = calloc( 1, sizeof(*object) ))) return NULL;
++    if (!out) return E_POINTER;
++    *out = NULL;
++    if (!(object = calloc( 1, sizeof(*object) ))) return E_OUTOFMEMORY;
 +    object->vtbl = object_vtbl;
 +    object->ref = 1;
-+    object->id = InterlockedIncrement( &last );
-+    FIXME( "object %ld, from %s of object %ld\n", object->id, from, of );
-+    return object;
-+}
-+
-+static HRESULT called( LONG id, int method, void **args, unsigned int count )
-+{
-+    const NT_TIB *tib = &NtCurrentTeb()->Tib;
-+    void **out = NULL;
-+    unsigned int i;
-+
-+    for (i = 0; i < count; i++)
-+    {
-+        void **p = args[i];
-+
-+        if ((ULONG_PTR)p < 0x10000 || IsBadReadPtr( p, 32 ))
-+            FIXME( "object %ld method %d: argument %u: %p\n", id, method, i + 1, p );
-+        else
-+            FIXME( "object %ld method %d: argument %u: %p -> %p %p %p %p %s\n", id, method, i + 1, p,
-+                   p[0], p[1], p[2], p[3], debugstr_wn( (WCHAR *)p, 16 ) );
-+        if (i < 6 && (void *)p >= tib->StackLimit && (void *)p < tib->StackBase && !((ULONG_PTR)p & 7) && !*p) out = p;
-+    }
-+    if (out)
-+    {
-+        char from[16];
-+        sprintf( from, "method %d", method );
-+        *out = object_create( from, id );
-+    }
++    object->kind = kind;
++    TRACE( "object %p, kind %d\n", object, kind );
++    *out = object;
 +    return S_OK;
 +}
 +
 +static HRESULT WINAPI object_QueryInterface( struct object *object, REFIID iid, void **out )
 +{
-+    FIXME( "object %ld, iid %s, out %p\n", object->id, debugstr_guid( iid ), out );
-+    if (IsEqualGUID( iid, &IID_IUnknown ))
++    TRACE( "object %p, iid %s, out %p\n", object, debugstr_guid( iid ), out );
++
++    if (IsEqualGUID( iid, &IID_IUnknown ) || IsEqualGUID( iid, &iids[object->kind] ))
 +    {
 +        InterlockedIncrement( &object->ref );
 +        *out = object;
++        return S_OK;
 +    }
-+    else *out = object_create( "QueryInterface", object->id );
-+    return S_OK;
++
++    FIXME( "%s not implemented, returning E_NOINTERFACE.\n", debugstr_guid( iid ) );
++    *out = NULL;
++    return E_NOINTERFACE;
 +}
 +
 +static ULONG WINAPI object_AddRef( struct object *object )
@@ -142,27 +131,54 @@ new file mode 100644
 +static ULONG WINAPI object_Release( struct object *object )
 +{
 +    ULONG ref = InterlockedDecrement( &object->ref );
-+    FIXME( "object %ld, ref %lu\n", object->id, ref );
++    TRACE( "object %p, ref %lu\n", object, ref );
++    if (!ref) free( object );
 +    return ref;
 +}
 +
++static HRESULT object_call( struct object *object, int method, void *a, void *b, void *c, void *d )
++{
++    TRACE( "object %p, kind %d, method %d: %p, %p, %p, %p\n", object, object->kind, method, a, b, c, d );
++
++    switch (object->kind)
++    {
++    case SESSION:
++        if (method == 3) return object_create( PORT, a );
++        /* who may come, by a security descriptor */
++        if (method == 8) return object_create( SECURITY, b );
++        /* a function to call when one does, its context, and who may */
++        if (method == 12)
++        {
++            if (!d) return E_POINTER;
++            *(void **)d = NULL;
++            return S_OK;
++        }
++        break;
++    case PORT:
++        /* the port's name */
++        if (method == 5)
++        {
++            TRACE( "port %s\n", debugstr_w( a ) );
++            return S_OK;
++        }
++        break;
++    case SECURITY:
++        break;
++    }
++    FIXME( "kind %d, method %d: %p, %p, %p, %p stub!\n", object->kind, method, a, b, c, d );
++    return E_NOTIMPL;
++}
++
 +#define METHOD(n) \
-+static HRESULT WINAPI method_##n( struct object *object, void *a, void *b, void *c, void *d, void *e, void *f ) \
++static HRESULT WINAPI method_##n( struct object *object, void *a, void *b, void *c, void *d ) \
 +{ \
-+    void *args[] = { a, b, c, d, e, f }; \
-+    return called( object->id, n, args, ARRAY_SIZE(args) ); \
++    return object_call( object, n, a, b, c, d ); \
 +}
 +METHOD(3) METHOD(4) METHOD(5) METHOD(6) METHOD(7) METHOD(8)
 +METHOD(9) METHOD(10) METHOD(11) METHOD(12) METHOD(13) METHOD(14)
 +METHOD(15) METHOD(16) METHOD(17) METHOD(18) METHOD(19) METHOD(20)
 +METHOD(21) METHOD(22) METHOD(23) METHOD(24) METHOD(25) METHOD(26)
-+METHOD(27) METHOD(28) METHOD(29) METHOD(30) METHOD(31) METHOD(32)
-+METHOD(33) METHOD(34) METHOD(35) METHOD(36) METHOD(37) METHOD(38)
-+METHOD(39) METHOD(40) METHOD(41) METHOD(42) METHOD(43) METHOD(44)
-+METHOD(45) METHOD(46) METHOD(47) METHOD(48) METHOD(49) METHOD(50)
-+METHOD(51) METHOD(52) METHOD(53) METHOD(54) METHOD(55) METHOD(56)
-+METHOD(57) METHOD(58) METHOD(59) METHOD(60) METHOD(61) METHOD(62)
-+METHOD(63)
++METHOD(27) METHOD(28) METHOD(29) METHOD(30) METHOD(31)
 +#undef METHOD
 +
 +static const void *const object_vtbl[] =
@@ -174,17 +190,14 @@ new file mode 100644
 +    method_9, method_10, method_11, method_12, method_13, method_14,
 +    method_15, method_16, method_17, method_18, method_19, method_20,
 +    method_21, method_22, method_23, method_24, method_25, method_26,
-+    method_27, method_28, method_29, method_30, method_31, method_32,
-+    method_33, method_34, method_35, method_36, method_37, method_38,
-+    method_39, method_40, method_41, method_42, method_43, method_44,
-+    method_45, method_46, method_47, method_48, method_49, method_50,
-+    method_51, method_52, method_53, method_54, method_55, method_56,
-+    method_57, method_58, method_59, method_60, method_61, method_62,
-+    method_63,
++    method_27, method_28, method_29, method_30, method_31,
 +};
 +
-+HRESULT WINAPI CoreUICreate( void *a, void *b, void *c, void *d )
++/***********************************************************************
++ *          CoreUICreate (COREMESSAGING.@)
++ */
++HRESULT WINAPI CoreUICreate( void **session )
 +{
-+    void *args[] = { a, b, c, d };
-+    return called( 0, 0, args, ARRAY_SIZE(args) );
++    TRACE( "session %p\n", session );
++    return object_create( SESSION, session );
 +}
