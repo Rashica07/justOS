@@ -30,7 +30,7 @@ serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayFromInclude /d "CoreM
 serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayInclude /d "user32.*;combase.*;coremessaging.*;ntdll.NtRemoveIoCompletionEx;ntdll.NtCancelWaitCompletionPacket;ntdll.NtAssociateWaitCompletionPacket;ntdll.NtCreateWaitCompletionPacket;ntdll.NtCreateIoCompletion;ntdll.NtAlpcDisconnectPort;ntdll.NtClose;ntdll.NtAlpcConnectPort;ntdll.NtSetIoCompletionEx;ntdll.NtAlpcQueryInformation;ntdll.NtAllocateReserveObject;ntdll.NtAlpcSendWaitReceivePort;ntdll.NtAlpcAcceptConnectPort;ntdll.NtAlpcCreatePort;kernelbase.GetHandleInformation;kernelbase.CloseHandle;kernelbase.DuplicateHandle;kernelbase.CreateEventW;kernelbase.CreateWaitableTimerExW;kernelbase.OpenThread;kernelbase.OpenProcessToken;kernelbase.OpenThreadToken;kernelbase.OpenProcess;kernelbase.GetTokenInformation;kernelbase.CreateThread;kernelbase.LoadLibraryExW;kernelbase.RaiseException;kernelbase.RaiseFailFastException;kernelbase.SetThreadpoolWait;kernelbase.RegQueryValueExW;kernel32.RaiseFailFastException" /f
 wait 20
 serial cd sys:/usr/bin
-serial export WINEDEBUG=err+all,fixme+all,warn+module,warn+dcomp
+serial export WINEDEBUG=err+all,fixme+all,warn+module,warn+dcomp,trace+twinapi,trace+combase
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'C:\Program Files\PowerToys\PowerToys.exe' --open-settings 2>/home/ptrun.log; echo ptrun-ended=$?" &
 wait 120
 shot powertoys
@@ -39,10 +39,10 @@ wait 10
 # A library that is there and does not load: what came just before.
 serial ./sh -c "echo unloaded; grep -a -E 'initialization failed|init_failed|Attempt to load library|failed to load|err:' /home/ptrun.log | sed 's/^[0-9a-f]*://; s/fixme/fxm/' | cut -c1-240 | sort | uniq -c | sort -rn | head -n 60"
 wait 5
-# What the library that gives up called before that, on its thread.
-serial ./sh -c "echo calls; t=$(grep -a -m1 'RaiseFailFastException code' /home/ptrun.log | cut -c1-5); grep -a -c ':Call ' /home/ptrun.log; grep -a ^$t /home/ptrun.log | grep -a -v dump_mess | grep -a -m1 -B 300 'RaiseFailFastException code' | sed 's/fixme/fxm/' | cut -c6-190"
-wait 40
-serial ./sh -c "echo rest; grep -a -v -E 'winediag|init_peb|warn:module|AlpcGetHeaderSize|AlpcGetMessageAttribute|AlpcInitializeMess|GetCurrentProcessorNumberEx|ThreadIsIoPending|PROCESSOR_PERFORMANCE|EtwEventSetInformation|Windows.Data.Json|CreateFile2 Ign|:(Call|Ret) ' /home/ptrun.log | sed 's/fixme/fxm/' | cut -c1-240 | tail -n 300"
+# How WinUI gets at CoreApplication, and what it asks of it.
+serial ./sh -c "echo core; grep -a -A 25 'Factory.*CoreApplication' /home/ptrun.log | sed 's/fixme/fxm/' | cut -c1-200 | head -n 160"
+wait 20
+serial ./sh -c "echo rest; grep -a -v -E 'winediag|init_peb|warn:module|AlpcGetHeaderSize|AlpcGetMessageAttribute|AlpcInitializeMess|GetCurrentProcessorNumberEx|ThreadIsIoPending|PROCESSOR_PERFORMANCE|EtwEventSetInformation|Windows.Data.Json|trace:|CreateFile2 Ign|:(Call|Ret) ' /home/ptrun.log | sed 's/fixme/fxm/' | cut -c1-240 | tail -n 300"
 wait 30
 serial ./sh -c "echo logs; find /usr/lib/wine /home /root -path '*PowerToys*' -name 'runner-log*' -exec tail -n 40 {} \; 2>/dev/null | cut -c1-240"
 wait 5
