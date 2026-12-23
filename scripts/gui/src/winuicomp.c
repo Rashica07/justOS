@@ -2,6 +2,8 @@
  * XAML): its message queue, a visual of one colour, the island that holds it
  * and the bridge that puts the island in a window. Each step says how it went.
  * winuicomp.exe <folder of the SDK's libraries>
+ * It runs from a copy in that folder, with a manifest that names the SDK's
+ * classes, as a program that brings the SDK with it has.
  * The interfaces are called by their place, as MinGW has no declarations of
  * them: the numbers are those of Microsoft.UI.winmd. */
 #define COBJMACROS
@@ -10,6 +12,8 @@
 #include <roapi.h>
 #include <winstring.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 typedef HRESULT (WINAPI *get_factory)( HSTRING, IUnknown ** );
 
@@ -80,6 +84,72 @@ static void pump( DWORD ms )
     }
 }
 
+/* The manifest, from the list of classes in the SDK's package, two folders up. */
+static BOOL write_manifest( const WCHAR *dir, const WCHAR *name )
+{
+    WCHAR path[MAX_PATH];
+    char *text, *p, *end;
+    FILE *in, *out;
+    size_t len;
+    int classes = 0;
+
+    swprintf( path, MAX_PATH, L"%ls\\..\\..\\package.appxfragment", dir );
+    if (!(in = _wfopen( path, L"rb" ))) return FALSE;
+    if (!(out = _wfopen( name, L"wb" ))) return FALSE;
+    text = calloc( 1, 1 << 20 );
+    len = fread( text, 1, (1 << 20) - 1, in );
+    fclose( in );
+    fprintf( out, "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>\n"
+             "<assembly manifestVersion=\"1.0\" xmlns=\"urn:schemas-microsoft-com:asm.v1\">\n"
+             "<assemblyIdentity version=\"1.0.0.0\" name=\"winuicomp\"/>\n" );
+    for (p = text; p < text + len && (p = strstr( p, "<Path>" )); )
+    {
+        char *next;
+
+        p += 6;
+        if (!(end = strstr( p, "</Path>" ))) break;
+        fprintf( out, "<file name=\"%.*s\">\n", (int)(end - p), p );
+        p = end;
+        if (!(next = strstr( p, "<Path>" ))) next = text + len;
+        while ((p = strstr( p, "ActivatableClassId=\"" )) && p < next)
+        {
+            p += 20;
+            end = strchr( p, '"' );
+            fprintf( out, "<activatableClass name=\"%.*s\" threadingModel=\"both\" xmlns=\"urn:schemas-microsoft-com:winrt.v1\"/>\n",
+                     (int)(end - p), p );
+            p = end;
+            classes++;
+        }
+        fprintf( out, "</file>\n" );
+        p = next;
+    }
+    fprintf( out, "</assembly>\n" );
+    fclose( out );
+    printf( "wc: %d classes\n", classes );
+    fflush( stdout );
+    return classes > 0;
+}
+
+/* Starts the copy, with the same output, and waits for it. */
+static int run_copy( const WCHAR *dir )
+{
+    WCHAR self[MAX_PATH], copy[MAX_PATH], manifest[MAX_PATH], cmdline[2 * MAX_PATH];
+    STARTUPINFOW si = { sizeof(si) };
+    PROCESS_INFORMATION pi;
+    DWORD code = 99;
+
+    GetModuleFileNameW( NULL, self, MAX_PATH );
+    swprintf( copy, MAX_PATH, L"%ls\\winuicomp.exe", dir );
+    swprintf( manifest, MAX_PATH, L"%ls.manifest", copy );
+    if (!write_manifest( dir, manifest ) || !CopyFileW( self, copy, FALSE )) return 3;
+    swprintf( cmdline, 2 * MAX_PATH, L"\"%ls\" \"%ls\" run", copy, dir );
+    if (!CreateProcessW( copy, cmdline, NULL, NULL, TRUE, 0, NULL, dir, &si, &pi )) return 4;
+    WaitForSingleObject( pi.hProcess, 90000 );
+    GetExitCodeProcess( pi.hProcess, &code );
+    printf( "wc: ended with %lx\n", code );
+    return code;
+}
+
 int main(void)
 {
     static const rect32 place = { 0, 0, 500, 300 };
@@ -95,6 +165,7 @@ int main(void)
 
     argv = CommandLineToArgvW( GetCommandLineW(), &argc );
     if (argc < 2) return 2;
+    if (argc < 3) return run_copy( argv[1] );
     pRoInitialize = (void *)GetProcAddress( LoadLibraryW( L"combase.dll" ), "RoInitialize" );
     pWindowsCreateString = (void *)GetProcAddress( GetModuleHandleW( L"combase.dll" ), "WindowsCreateString" );
     said( "RoInitialize", pRoInitialize( RO_INIT_SINGLETHREADED ) );

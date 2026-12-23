@@ -17,7 +17,7 @@ serial ./sh -c "ls /home/wsdk/runtimes-framework/win-x64/native | tr '\n' ' '; c
 until 100 one-ended
 wait 3
 serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme+all,warn+module,warn+d2d,warn+dcomp,warn+dxgi,warn+d3d11,warn+combase ./wine64 'Z:\home\winuicomp.exe' 'Z:\home\wsdk\runtimes-framework\win-x64\native' 2>/home/wc.log; echo comp-ended=$?" &
-wait 28
+wait 35
 shot winuicomp
 wait 25
 serial ./sh -c "echo wclog; grep -a -v -E 'winediag|init_peb|find_builtin|AlpcGetHeaderSize|AlpcGetMessageAttribute|AlpcInitializeMess|GetCurrentProcessorNumberEx|EtwEventSetInformation' /home/wc.log | uniq | tail -n 230 | cut -c1-210"
