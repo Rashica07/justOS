@@ -373,6 +373,12 @@ pub struct WifiDesc {
 // ----------------------------------------------------------------------------
 // Sound
 
+/// The sound goes to this output by itself only when there is no other (a
+/// monitor's loudspeakers); it can always be chosen.
+pub const AUDIO_SECONDARY: u32 = 1;
+/// Nothing is plugged into this output now: it is not offered.
+pub const AUDIO_UNPLUGGED: u32 = 2;
+
 /// Queues `frames` frames of interleaved signed 16-bit samples (`channels`
 /// per frame, at `rate`). Blocks while the device's buffer is full; returns
 /// [`OK`] once everything is queued.
@@ -709,6 +715,17 @@ pub struct KernelApi {
     /// up. The kernel asks for an address when it comes back. Safe from any
     /// thread and in interrupt handlers.
     pub net_link: unsafe extern "C" fn(iface: u32, up: bool),
+
+    // ACPI
+    /// The first ACPI table with this signature, checked, header included;
+    /// null if the firmware has none. It stays where it is, read-only.
+    pub acpi_table: unsafe extern "C" fn(signature: *const u8, len: *mut usize) -> *const u8,
+    // Sound outputs that come and go
+    /// Says how the kernel should treat sound output `output` (the number
+    /// `audio_register` returned): [`AUDIO_SECONDARY`] and
+    /// [`AUDIO_UNPLUGGED`], or 0 for an ordinary one. Safe from any thread
+    /// (not from interrupt handlers).
+    pub audio_state: unsafe extern "C" fn(output: u32, state: u32) -> Status,
 }
 
 // ----------------------------------------------------------------------------

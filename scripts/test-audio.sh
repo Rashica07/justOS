@@ -21,6 +21,9 @@
 # Cases: hda (ICH9 + line out), hda-duplex (ICH6), hda-speaker, ac97, virtio,
 # virtio-mic (the shell records that 1000 Hz tone with mic),
 # linux, linux-nocard, linux-rec, linux-rec-nocard.
+# With the QEMU of scripts/build-qemu.sh, a graphics card's codec too:
+# hda-monitor (a monitor is all there is to play through, plugged in after the
+# start) and hda-both (the monitor must not take the sound from the line out).
 # SLEEP=1 puts the machine to sleep (S3) for a few seconds first: the
 # drivers must set the card up again on waking.
 set -u
@@ -30,7 +33,7 @@ HERE=$(dirname "$0")
 JUSTTOOL=${JUSTTOOL:-$HERE/../tools/target/release/justtool}
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
-CASES=${*:-hda hda-duplex hda-speaker ac97 virtio virtio-mic linux linux-nocard linux-rec linux-rec-nocard}
+CASES=${*:-hda hda-duplex hda-speaker ac97 virtio virtio-mic hda-monitor hda-both linux linux-nocard linux-rec linux-rec-nocard}
 
 SLEEP_CMDS=
 [ "${SLEEP:-0}" = 1 ] && SLEEP_CMDS='suspend 3
@@ -252,6 +255,8 @@ for c in $CASES; do
         hda) ARGS="-device ich9-intel-hda -device hda-output,audiodev=snd" ;;
         hda-duplex) ARGS="-device intel-hda -device hda-duplex,audiodev=snd" ;;
         hda-speaker) ARGS="-device ich9-intel-hda -device hda-micro,audiodev=snd" ;;
+        hda-monitor) ARGS="-device ich9-intel-hda -device hda-hdmi,audiodev=snd,plug-after=4000" ;;
+        hda-both) ARGS="-audiodev none,id=no -device ich9-intel-hda -device hda-output,audiodev=snd -device hda-hdmi,audiodev=no" ;;
         ac97) ARGS="-device AC97,audiodev=snd" ;;
         virtio|virtio-mic) ARGS="-device virtio-sound-pci,audiodev=snd" ;;
         linux) ARGS="-device ich9-intel-hda -device hda-output,audiodev=snd" ;;
@@ -266,6 +271,12 @@ for c in $CASES; do
             IMG=$WORK/linux.img
             CMDS=$WORK/linux.txt ;;
     esac
+    CASE_QEMU=${QEMU:-qemu-system-x86_64}
+    case $c in
+        hda-monitor|hda-both)
+            CASE_QEMU=$HERE/../build/qemu/build/qemu-system-x86_64
+            [ -x "$CASE_QEMU" ] || { printf '  skip  %s (needs scripts/build-qemu.sh)\n' "$c"; continue; } ;;
+    esac
     rm -f "$WORK/out.wav" "$WORK/after.img"
     case $c in
         linux-rec*|virtio-mic)
@@ -277,7 +288,7 @@ for c in $CASES; do
             SDL_AUDIODRIVER=disk SDL_DISKAUDIOFILEIN=$WORK/mic.raw SDL_DISKAUDIOFILE=$WORK/out.raw KEEP_DISK=$WORK/after.img \
                 "$HERE/test.sh" "$IMG" "$CMDS" -audiodev sdl,id=snd $ARGS > "$WORK/out.txt" 2>&1 ;;
         *)
-            "$HERE/test.sh" "$IMG" "$CMDS" -audiodev "wav,id=snd,path=$WORK/out.wav" $ARGS > "$WORK/out.txt" 2>&1 ;;
+            QEMU=$CASE_QEMU "$HERE/test.sh" "$IMG" "$CMDS" -audiodev "wav,id=snd,path=$WORK/out.wav" $ARGS > "$WORK/out.txt" 2>&1 ;;
     esac
     STATUS=$?
     rm -f "$WORK/out.raw"

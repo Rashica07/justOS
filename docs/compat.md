@@ -660,7 +660,7 @@ radv e con radeonsi; che i disegni escano giusti può dirlo solo una scheda
 vera. `scripts/linux/amdgpu-test.c` (in `scripts/test-linux.sh`) controlla
 gli ioctl di entrambe le interfacce.
 
-Manca: il driver per NVIDIA, la prova di `intelgpu` e `amdgpu` su computer veri,
+Manca: l'accelerazione per NVIDIA (`nvgpu` accende solo i monitor), la prova di `intelgpu` e `amdgpu` su computer veri,
 e i buffer dma-buf senza copie.
 
 `make test-win3d` (a mano, non nelle 14 suite: vuole l'immagine con Wine

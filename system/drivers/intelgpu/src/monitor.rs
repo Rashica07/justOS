@@ -70,6 +70,9 @@ pub struct Monitor {
     pub max_tmds_khz: u32,
     /// It descrambles (HDMI 2.0) and has the registers to turn that on.
     pub scrambling: bool,
+    /// What the sound's codec is told of it (the ELD); empty when it plays no
+    /// sound.
+    pub eld: Vec<u8>,
 }
 
 impl Monitor {
@@ -118,17 +121,21 @@ pub fn parse_edid(e: &[u8]) -> Option<Monitor> {
     let mut m = Monitor::default();
     let mut found: Vec<Timing> = (0..4).filter_map(|i| detailed(&e[54 + i * 18..72 + i * 18])).collect();
     let preferred = found.first().copied();
+    let (mut sound, mut speakers, mut formats) = (false, 0, Vec::new());
     for b in e[128..].chunks_exact(128) {
         if b[0] != 2 || !block_ok(b) {
             continue;
         }
         let dtd = (b[2] as usize).min(127);
+        sound |= b[1] >= 2 && b[3] & 0x40 != 0;
         if b[1] >= 3 {
             let mut i = 4;
             while i < dtd {
                 let (tag, len) = (b[i] >> 5, b[i] as usize & 31);
                 let data = &b[i + 1..(i + 1 + len).min(127)];
                 match tag {
+                    1 => formats.extend_from_slice(&data[..data.len() / 3 * 3]),
+                    4 => speakers = data.first().copied().unwrap_or(0),
                     2 => {
                         for &svd in data {
                             // Bit 7 marks a native mode only for codes 1-64.
@@ -171,7 +178,29 @@ pub fn parse_edid(e: &[u8]) -> Option<Monitor> {
     found.dedup();
     found.push(FALLBACK);
     m.timings = found;
+    if sound {
+        m.eld = eld(e, speakers, &formats);
+    }
     Some(m)
+}
+
+/// The digest of an EDID that the sound's codec keeps (HD Audio 1.0a,
+/// 7.3.3.34.1).
+fn eld(e: &[u8], speakers: u8, formats: &[u8]) -> Vec<u8> {
+    let name = (0..4).map(|i| &e[54 + i * 18..72 + i * 18]).find(|d| d[..4] == [0, 0, 0, 0xFC]).map_or(&[][..], |d| &d[5..18]);
+    let name = name.split(|&c| c == b'\n').next().unwrap_or(&[]);
+    let formats = &formats[..formats.len().min(45)];
+    let mut out = alloc::vec![0u8; 20];
+    out[0] = 2 << 3;
+    out[4] = 3 << 5 | name.len() as u8;
+    out[5] = (formats.len() as u8 / 3) << 4;
+    out[7] = speakers;
+    out[16..20].copy_from_slice(&e[8..12]);
+    out.extend_from_slice(name);
+    out.extend_from_slice(formats);
+    out.resize(out.len().next_multiple_of(4), 0);
+    out[2] = (out.len() as u8 - 4) / 4;
+    out
 }
 
 // ----------------------------------------------------------------------------

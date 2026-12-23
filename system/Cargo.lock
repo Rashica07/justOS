@@ -26,7 +26,7 @@ dependencies = [
 
 [[package]]
 name = "amdgpu"
-version = "0.1.0"
+version = "0.11.0"
 dependencies = [
  "justdrv",
 ]
@@ -178,7 +178,7 @@ dependencies = [
 
 [[package]]
 name = "hda"
-version = "1.2.0"
+version = "1.4.0"
 dependencies = [
  "justdrv",
 ]
@@ -237,7 +237,7 @@ dependencies = [
 
 [[package]]
 name = "intelgpu"
-version = "0.2.0"
+version = "0.8.0"
 dependencies = [
  "justdrv",
 ]
@@ -492,7 +492,7 @@ dependencies = [
 
 [[package]]
 name = "nvgpu"
-version = "0.1.0"
+version = "0.5.0"
 dependencies = [
  "justdrv",
 ]

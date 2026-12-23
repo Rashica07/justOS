@@ -236,9 +236,10 @@ funzioni sicure:
 | Bluetooth | `hci_register` con un `HciDesc` (la funzione che manda comandi e dati ACL al controller), `hci_receive` per gli eventi e i dati in arrivo (vedi [Bluetooth](#bluetooth)) |
 | firmware | `firmware(nome)`: un file di `sys:/system/firmware/` (per i chip che lo vogliono caricato all'avvio) |
 | Wi-Fi | `wifi_register` con un `WifiDesc` (indirizzo MAC, canali, invio di un frame 802.11, cambio di canale, `set_link` per la rete a cui la stazione si è associata), `wifi_receive` per i frame in arrivo con canale e potenza del segnale. La scheda manda e riceve frame 802.11 grezzi: ricerca delle reti, autenticazione, WPA2/WPA3 e cifratura li fa il kernel (`justwifi`), non il driver |
-| suono | `audio_register` con un `AudioDesc` (scrittura di campioni a 16 bit, svuotamento); `audio_queued` dice al kernel quanti campioni la scheda ha ancora da suonare; `pcm::PcmRing` gestisce il buffer circolare che quasi ogni scheda audio legge in loop |
+| suono | `audio_register` con un `AudioDesc` (scrittura di campioni a 16 bit, svuotamento); `audio_queued` dice al kernel quanti campioni la scheda ha ancora da suonare; `audio_state` dice che un'uscita è secondaria (un monitor: suona da sola solo se non c'è altro) o scollegata (non viene proposta); `pcm::PcmRing` gestisce il buffer circolare che quasi ogni scheda audio legge in loop |
 | registrazione | `capture_register` con un `CaptureDesc` (accensione e spegnimento dell'ingresso, lettura di campioni a 16 bit); `pcm::CaptureRing` gestisce il buffer circolare in cui la scheda scrive (vedi sotto) |
 | schermo | `display_register` con un `DisplayDesc` (modi, cambio di modo, aggiornamento di un rettangolo); `map_framebuffer` mappa la memoria video in write-combining; `display_heads` e `display_changed` per più monitor (vedi sotto) |
+| tabelle ACPI | `acpi_table(firma)`: la prima tabella ACPI con quella firma, già controllata, intestazione compresa (`amdgpu` ci cerca il BIOS video, tabella `VFCT`) |
 | sospensione | `power_hooks`: come il dispositivo si ferma prima della sospensione e riparte al risveglio (vedi sotto) |
 
 Il driver dichiara la versione dell'ABI per cui è compilato
@@ -254,7 +255,11 @@ PulseAudio riporta; un driver che non lo chiama funziona lo stesso, e il
 kernel stima la coda dal tempo), e `capture_register`, in fondo alla
 tabella: i driver di prima, che non lo conoscono, funzionano come prima;
 un driver che lo usa chiede un kernel che lo ha (`justdrv` controlla la
-lunghezza della tabella).
+lunghezza della tabella). Con `audio_state(uscita, stato)` un driver dice
+che un'uscita è di riserva (`AUDIO_SECONDARY`: il suono ci va da solo
+soltanto se non c'è altro, o se l'utente la sceglie) o che ora non c'è
+niente attaccato (`AUDIO_UNPLUGGED`: non è elencata e il suono passa a
+un'altra); vale per le uscite sui monitor.
 
 ### Registrazione
 
@@ -278,7 +283,7 @@ salta a mezzo buffer dalla scheda (perde il suono vecchio invece di
 leggere dati sovrascritti). Anche lui ha `pause` e `unpause` per la
 sospensione.
 
-Il driver `hda` (1.2.0) cerca nel codec un convertitore d'ingresso (ADC)
+Il driver `hda` cerca nel codec un convertitore d'ingresso (ADC)
 con un percorso, attraverso mixer e selettori, fino a un pin d'ingresso:
 prima un microfono, poi un ingresso di linea, poi qualunque pin che sa
 ricevere. Accende il pin (con la polarizzazione per i microfoni, quando
@@ -286,6 +291,28 @@ c'è), toglie il muto e mette il guadagno a 0 dB lungo il percorso, e usa
 il primo stream d'ingresso del controller a 48 kHz, 16 bit, stereo. In
 QEMU lo provano `hda-duplex` e `hda-micro`, che hanno un ingresso;
 `hda-output` no, e la scheda resta solo d'uscita.
+
+Dalla 1.3.0 `hda` suona anche dai monitor HDMI e DisplayPort
+(`src/hdmi.rs`). Il codec della scheda grafica ha un pin per presa e dice,
+quando il driver video gliel'ha scritto, che monitor c'è e se ha
+altoparlanti (l'ELD). Il driver guarda i pin ogni secondo: al primo monitor
+che suona aggiunge un'uscita di riserva con uno stream suo, e più monitor
+suonano insieme. Gestisce i codec di Intel (che compaiono solo quando
+`intelgpu` ha acceso il blocco audio), il controller separato di Broadwell,
+quelli di AMD (che non guardano la cache del processore: il driver la
+svuota) e di NVIDIA. Il codec HDMI finto è `tools/qemu/hda-hdmi.c`, provato
+da `scripts/test-audio.sh` con `hda-monitor` e `hda-both`: ha un solo
+monitor e risponde come il codec di Skylake; le parti di AMD, NVIDIA e
+Broadwell le provano soltanto i test del driver o niente. Mai provato su
+una scheda vera.
+
+La metà che sta nella scheda grafica la scrivono `intelgpu` (dalla 0.6.0),
+`amdgpu` (dalla 0.10.0, `src/audio.rs`) e `nvgpu` (dalla 0.4.0, in
+`src/sor.rs`), solo per i monitor che accendono loro: con l'immagine
+lasciata dal firmware il suono del monitor non c'è finché non si cambia
+misura o disposizione. `nvgpu` fa anche comparire la funzione audio delle
+schede che il firmware lascia nascosta, e quando non tutte le uscite della
+scheda portano il suono le tiene per i monitor con gli altoparlanti.
 
 Il kernel converte ogni suono al formato dell'uscita (frequenza, canali) e
 applica il volume da sé: un driver audio dichiara un solo formato e lascia
@@ -336,7 +363,7 @@ per ognuna); se un driver le rifiuta, le rimette tutte alla risoluzione del
 principale. Anche `intelgpu` le accetta: ogni pipe accesa dal firmware ha
 la sua misura.
 
-`intelgpu` accende i monitor da solo, da Skylake a Raptor Lake: legge gli
+`intelgpu` accende i monitor da solo, da Broadwell ad Arrow Lake: legge gli
 EDID (GMBUS per HDMI, canale AUX per DisplayPort), avvia i PLL, addestra il
 collegamento DisplayPort, divide il buffer fra le pipe, scala l'immagine
 quando il desktop non ha la misura del monitor e guarda una volta al secondo
@@ -346,11 +373,68 @@ di 96 MiB della GTT globale sotto gli indirizzi del motore di rendering, e
 ogni piano ne mostra il suo rettangolo (`PLANE_OFFSET`); tornando alla
 disposizione dell'avvio, i registri tornano come li aveva lasciati il
 firmware. Su Apollo/Gemini Lake usa solo le pipe accese dal firmware
-(scalate); su Broadwell tiene lo schermo del firmware. Non fa: le porte
-Type-C dei portatili (PHY Dekel e MG), più monitor su una presa (MST),
-l'audio dei monitor, i pannelli interni che il firmware ha lasciato spenti,
-la frequenza del display (CDCLK, tiene quella del firmware: i modi che non
-ci stanno non sono offerti), la sospensione con monitor accesi da lui.
+(scalate).
+
+Broadwell (`src/bdw.rs`) ha le porte e i transcoder di Skylake, ma piani,
+scalatore, soglie della memoria, PLL e canali AUX di prima. Il driver usa le
+porte B, C e D che la scheda dice di avere, fino a tre monitor; resta fuori
+la VGA. È scritto dalle fonti di Linux e provato solo su un modello dentro
+i test del driver: QEMU non ha uno schermo Broadwell, nemmeno il nostro.
+
+La frequenza interna del motore video (`src/cdclk.rs`) limita i pixel al
+secondo di ogni monitor, e il firmware la lascia bassa: per un 4K a 60 Hz il
+driver la alza, fino al massimo del chip. Per farlo spegne e riaccende i
+monitor; non lo fa se è acceso il pannello del portatile, che non sa
+riaccendere (tranne su Alder Lake-P, dove cambia a schermi accesi): lì il
+limite resta la frequenza del firmware. Provato solo sul modello dei test.
+
+Le porte Type-C dei portatili Ice Lake (PHY MG), Tiger Lake e Alder/Raptor
+Lake-P (PHY Dekel) sono in `typec.rs`: monitor USB-C (DisplayPort sulle 2 o 4
+linee che la presa gli lascia) e prese HDMI o DisplayPort collegate a quei
+PHY. Il driver prende il PHY alla parte USB quando arriva il monitor e lo
+restituisce quando se ne va; usa solo le porte che la tabella del firmware
+(VBT) elenca. Su Tiger Lake chiede al firmware di non addormentare il blocco
+Type-C, che consuma un po' di più. Scritto dal driver i915 di Linux e provato
+solo sul modello dentro i test del driver: QEMU non ha queste porte, e
+nessun chip vero l'ha eseguito.
+
+Meteor Lake e Arrow Lake (dalla 0.8.0) hanno PHY e PLL nuovi: `cx0.rs` parla
+col PHY a messaggi (C10 sulle prese fisse, C20 su quelle Type-C) e gli dà la
+tabella di ogni frequenza; `demand.rs` dice al chip quanta banda e quanta
+tensione servono ai monitor accesi, prima di accenderli e dopo averli spenti.
+Suono, hub e 4K a 60 Hz come sugli altri. Il motore di rendering di questi
+chip prende lavoro solo dal firmware GuC: per ora disegna il processore.
+Scritto da i915 e provato solo sul modello dentro i test (`src/cx0_fake.rs`):
+nemmeno QEMU ha questo schermo.
+
+Il suono sui monitor (`src/audio.rs`): quando accende un monitor che ha
+altoparlanti, o ne trova uno acceso dal firmware, il driver dà al codec la
+sua descrizione, imposta gli orologi del suono e apre il canale; `hda` fa il
+resto. Se serve alza la frequenza interna, ma non spegne per questo
+l'immagine del firmware. Resta muto un monitor HDMI che non sa dire se
+accetta tutti i livelli di colore, perché il driver lo pilota come DVI (lo
+scrive nel registro). Provato solo sul modello dei test.
+
+Più monitor su una presa DisplayPort (MST, `src/hub.rs`): un hub, un dock o
+una fila di monitor collegati uno all'altro. Il driver chiede all'hub chi c'è
+(anche dietro altri hub), dà a ogni monitor una pipe e una parte del
+collegamento, e la divide in modo che tutti si accendano: se due 4K non ci
+stanno, scendono di misura. Segue i monitor che arrivano e se ne vanno
+dall'hub; col suono, `hda` (dalla 1.4.0) distingue i monitor dello stesso
+pin. Con un monitor solo l'hub resta un collegamento normale. Prima di Tiger
+Lake le porte A ed E non lo sanno fare, e i monitor sono al massimo tre o
+quattro in tutto, quante sono le pipe. I messaggi sono in `src/mst.rs`,
+provati contro un hub finto (`src/mst_fake.rs`) che ne controlla ogni byte:
+mai contro uno vero, e QEMU non ne ha.
+
+`amdgpu` (dalla 0.11.0, `src/hub.rs`) fa lo stesso su tutte le schede di cui
+accende i monitor, con gli stessi messaggi: fino a quattro monitor per presa,
+ognuno col suo suono. `nvgpu` (dalla 0.5.0, `src/hub.rs`) pure, da Kepler ad
+Ampere: non su Volta (i registri non sono in nessuna fonte pubblica) e non
+sulle schede il cui BIOS dice di non saperlo fare. Anche questi sono provati
+solo contro l'hub finto.
+
+Non fa: i monitor dietro Thunderbolt o USB4, la VGA di Broadwell, i pannelli interni che il firmware ha lasciato spenti, la sospensione con monitor accesi da lui.
 
 Il modello in `tools/qemu/inteldisp.c` (lo stesso QEMU di
 `scripts/test-drivers.sh`) fa vedere un'immagine solo se orologi, porta,
@@ -928,16 +1012,16 @@ della scheda non funzionano.
 | `i2chid` | touchpad, touchscreen, tastiere e mouse HID su I²C (`PNP0C50`): touchpad di precisione di Windows con i gesti | provato su un touchpad simulato; sull'hardware vero non verificato |
 | `sdhci` | lettori di schede SD/MMC standard (per classe PCI): Intel, O2 Micro, Ricoh, AMD, Genesys GL9750/GL9755/GL9763E/GL9767 | provato con ADMA2, SDMA e senza DMA, schede SD e SDHC; i Genesys usano la stessa interfaccia (25 MHz, l'ultimo descrittore ADMA chiude), non provati su hardware |
 | `rtsx` | lettori di schede Realtek su PCIe: RTS5209, RTS5227, RTS522A, RTS5229, RTS5249, RTS524A, RTS525A, RTS5260, RTS5261, RTS5228, RTS5264, RTL8411, RTL8411B, RTL8402 (SD, SDHC/SDXC, MMC) | scritto per intero (buffer dei comandi del chip, PLL a spettro espanso, alimentazione della scheda per ogni famiglia, DMA con tabella scatter-gather, bus a 4 bit a 25 MHz, sospensione); niente interruzioni, il driver interroga lo stato. Non provato su hardware |
-| `hda` | audio HD Intel (per classe PCI), codec Realtek, Conexant, IDT, VIA, Cirrus | provato con uscita di linea e altoparlante, e la registrazione da microfono e ingresso di linea (`hda-duplex`); sui codec veri non verificato |
+| `hda` | audio HD Intel (per classe PCI), codec Realtek, Conexant, IDT, VIA, Cirrus | provato con uscita di linea e altoparlante, e la registrazione da microfono e ingresso di linea (`hda-duplex`); sui codec veri non verificato. Suono dai monitor HDMI e DisplayPort: provato con un codec finto, mai su una scheda vera |
 | `ac97` | audio AC'97 Intel ICH, SiS, nVidia, AMD | provato (82801AA) |
 | `virtiosound` | audio virtio delle macchine virtuali (`1af4:1059`) | provato in QEMU: riproduzione, microfono, sospensione; usa la prima uscita e il primo ingresso a 16 bit |
 | `bochsvga` | schermo di QEMU (VGA standard, bochs-display), Bochs, VirtualBox VBoxVGA, QXL | provato in QEMU |
 | `vmsvga` | VMware SVGA II: VMware, VirtualBox VMSVGA | provato in QEMU |
 | `virtiogpu` | virtio GPU (2D), fino a 16 monitor | provato |
 | `cirrus` | Cirrus Logic GD5446 (QEMU `-vga cirrus`), 640x480 e 800x600 | provato in QEMU |
-| `intelgpu` | grafica integrata Intel, da Broadwell (Gen8) a Raptor Lake (Xe-LP), Atom compresi (Apollo, Gemini, Jasper, Elkhart Lake); per le altre Intel (Arc, Haswell e precedenti) solo schermo col nome giusto; Meteor, Arrow e Lunar Lake riconosciute | tiene lo schermo del firmware col nome vero della scheda, legge il chip (GTT globale, memoria rubata, unità dai fusibili, frequenze, cosa mostra il display) fa eseguire comandi al motore di rendering (ring, contesto logico, execlists) e lo offre ai programmi come `/dev/dri/renderD129` (interfaccia i915, per iris e anv di Mesa, hasvk su Broadwell): uno spazio di indirizzi con tabelle a 4 livelli e un contesto per ogni VM, i batch dal thread del driver, reset del motore se un batch si blocca. Imposta le tabelle di cache (MOCS), le correzioni per gli errori noti dei chip e i registri che i programmi possono scrivere, come Linux. Da Skylake a Raptor Lake accende i monitor HDMI, DVI e DisplayPort, cambia risoluzione e li affianca o duplica (niente Type-C, MST, audio dei monitor). Ogni passo scrive `intelgpu stage N` nel registro. Lo schermo è provato su un nostro modello, il motore su GPU finte: niente provato su hardware |
-| `amdgpu` | AMD Radeon RX 6000 (RDNA2: Navi 21, 22, 23, 24; RX 6400–6950 XT); per le altre AMD (Vega, RX 5000, 7000, 9000, Ryzen integrate) solo generazione e schermo | tiene lo schermo del firmware col nome vero della scheda, legge la memoria video e la tabella di discovery (versione e indirizzi di ogni blocco), avvia il processore di sicurezza (PSP) se dorme, apre il suo ring e gli passa la regione protetta (TMR) e i firmware di SMU, SDMA, CP e RLC (che poi avvia il motore grafico), fa eseguire comandi al motore SDMA 0 da un ring in memoria video, poi avvia il motore grafico (RLC, CP, ring GFX 0, tabelle delle pagine a 4 livelli, uno spazio di indirizzi per programma) e lo offre a radv e radeonsi di Mesa come `/dev/dri/renderD130` (`linux/amdgpu.rs` nel kernel). Se un lavoro non finisce in 10 secondi la GPU non si usa più fino al riavvio: non c'è il reset. Mancano cambio di risoluzione, code compute e SDMA per i programmi, video, gestione dei consumi. Dalla fase 9 in poi il codice del driver non è mai stato eseguito, nemmeno in emulazione (QEMU non ha una Radeon). Ogni passo scrive `amdgpu stage N` nel registro. Mai provato su hardware |
-| `nvgpu` | NVIDIA, da Kepler (GTX 600) a Blackwell (RTX 50) | tiene lo schermo del firmware col nome vero della scheda e legge il chip (famiglia e nome in codice dai registri PMC_BOOT), controlla che sia sveglio (motori fuori dal reset, orologio PTIMER che avanza). Per far eseguire comandi servirà il firmware GSP (Turing e successive). Prende ogni scheda video NVIDIA con la regola `pci-vendor 10de 03`. Non provato su hardware |
+| `intelgpu` | grafica integrata Intel, da Broadwell (Gen8) a Raptor Lake (Xe-LP), Atom compresi (Apollo, Gemini, Jasper, Elkhart Lake); per le altre Intel (Arc, Haswell e precedenti) solo schermo col nome giusto; su Meteor e Arrow Lake i monitor ma non il motore di rendering; Lunar Lake riconosciuta | tiene lo schermo del firmware col nome vero della scheda, legge il chip (GTT globale, memoria rubata, unità dai fusibili, frequenze, cosa mostra il display) fa eseguire comandi al motore di rendering (ring, contesto logico, execlists) e lo offre ai programmi come `/dev/dri/renderD129` (interfaccia i915, per iris e anv di Mesa, hasvk su Broadwell): uno spazio di indirizzi con tabelle a 4 livelli e un contesto per ogni VM, i batch dal thread del driver, reset del motore se un batch si blocca. Imposta le tabelle di cache (MOCS), le correzioni per gli errori noti dei chip e i registri che i programmi possono scrivere, come Linux. Da Broadwell ad Arrow Lake accende i monitor HDMI, DVI e DisplayPort, col suono e anche dietro un hub MST, cambia risoluzione e li affianca o duplica, anche sulle porte USB-C dei portatili da Ice Lake in poi (niente Thunderbolt). Ogni passo scrive `intelgpu stage N` nel registro. Lo schermo è provato su un nostro modello, il motore su GPU finte: niente provato su hardware |
+| `amdgpu` | AMD Radeon RX 6000 (RDNA2: Navi 21, 22, 23, 24; RX 6400–6950 XT); monitor anche su HD 7700–7900, R7 240, 250, 260 e 360, R9 270, 280, R9 285, 290, 380, 390 e Fury, RX 400 e 500, RX Vega, RX 5000 e 7000, sulla grafica integrata di Kaveri, Kabini, Mullins, Carrizo, Stoney e dei Ryzen da 2000 a 7000 e su Van Gogh; per le altre AMD (RX 9000, Ryzen più recenti) solo generazione e schermo | tiene lo schermo del firmware col nome vero della scheda, legge la memoria video e la tabella di discovery (versione e indirizzi di ogni blocco), avvia il processore di sicurezza (PSP) se dorme, apre il suo ring e gli passa la regione protetta (TMR) e i firmware di SMU, SDMA, CP e RLC (che poi avvia il motore grafico), fa eseguire comandi al motore SDMA 0 da un ring in memoria video, poi avvia il motore grafico (RLC, CP, ring GFX 0, tabelle delle pagine a 4 livelli, uno spazio di indirizzi per programma) e lo offre a radv e radeonsi di Mesa come `/dev/dri/renderD130` (`linux/amdgpu.rs` nel kernel). Accende i monitor (HDMI, DVI, DisplayPort, schermo del portatile) nella misura e disposizione chieste, con i programmi del BIOS video per i trasmettitori o, sui Ryzen 6000 e 7000 e sulle RX 7000, col microcontrollore del display (DMUB): provato solo contro una scheda finta. Se un lavoro non finisce in 10 secondi la GPU non si usa più fino al riavvio: non c'è il reset. Mancano code compute e SDMA per i programmi, video, gestione dei consumi. Dalla fase 9 in poi il codice del driver non è mai stato eseguito, nemmeno in emulazione (QEMU non ha una Radeon). Ogni passo scrive `amdgpu stage N` nel registro. Mai provato su hardware |
+| `nvgpu` | NVIDIA, da Kepler (GTX 600) a Blackwell (RTX 50) | tiene lo schermo del firmware col nome vero della scheda e legge il chip (famiglia e nome in codice dai registri PMC_BOOT), controlla che sia sveglio (motori fuori dal reset, orologio PTIMER che avanza). Da Kepler ad Ampere (GTX 600 – RTX 30) accende i monitor (HDMI, DVI, DisplayPort, pannelli eDP), anche più d'uno, e cambia risoluzione: legge il BIOS video (connettori, script, limiti dei clock), addestra i link DisplayPort e programma il motore video (`evo` fino a Pascal, `nvd` da Volta). Da Ada (RTX 40) in poi i monitor passano dal firmware GSP di NVIDIA: resta lo schermo del firmware. Nessuna accelerazione. Provato solo su una scheda simulata nei test. Prende ogni scheda video NVIDIA con la regola `pci-vendor 10de 03`. Non provato su hardware |
 | `fbgeneric` | qualunque altra scheda (Intel, AMD, NVIDIA, Hyper-V, ATI di QEMU…): usa il framebuffer del firmware (GOP o VESA) | provato in QEMU (`ati-vga`) |
 
 `fbgeneric` non cambia risoluzione: tiene il modo scelto dal firmware. Il
@@ -960,8 +1044,8 @@ Per una prova ripetibile su una scheda fisica, vedere [Prova del Wi-Fi su
 hardware reale](wifi-hardware-test.md).
 
 Mancano ancora i driver per: l'accelerazione e il cambio di risoluzione
-di molte schede video vere (le NVIDIA hanno lo schermo col nome vero tramite
-`nvgpu`, le AMD più vecchie delle RX 6000 tramite `fbgeneric`; le Intel integrate hanno `intelgpu`, che accende i monitor e passa i
+di molte schede video vere (le NVIDIA hanno `nvgpu`, che fino alle RTX 30 accende i
+monitor ma non fa eseguire comandi, mai provato su una scheda vera; le AMD più vecchie delle RX 6000 tramite `fbgeneric`; le Intel integrate hanno `intelgpu`, che accende i monitor e passa i
 batch di Mesa al motore di rendering ma non è ancora provato su hardware; le
 AMD RX 6000 hanno `amdgpu`, che fa lo stesso per radv e radeonsi, anche lui
 mai provato su una scheda vera).

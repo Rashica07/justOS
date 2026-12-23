@@ -11,6 +11,25 @@
 
 extern crate alloc;
 
+pub mod atom;
+mod audio;
+pub mod dcn;
+pub mod dcn_out;
+pub mod dcn_regs;
+mod dce;
+mod dce_pll;
+mod hub;
+#[path = "../../intelgpu/src/mst.rs"]
+pub mod mst;
+#[cfg(test)]
+#[path = "../../intelgpu/src/mst_fake.rs"]
+mod mst_fake;
+pub mod dmub;
+#[cfg(test)]
+mod dcn_test;
+#[allow(dead_code)]
+#[path = "../../intelgpu/src/monitor.rs"]
+pub mod monitor;
 pub mod gc103;
 pub mod gfx;
 
@@ -101,6 +120,8 @@ pub mod hwid {
     pub const SDMA0: u16 = 42;
     pub const NBIF: u16 = 108;
     pub const MP0: u16 = 255;
+    /// The display engine.
+    pub const DMU: u16 = 271;
 }
 
 /// The segment bases Navi 2x uses when the discovery table cannot be read
@@ -113,6 +134,7 @@ pub fn default_base(hw_id: u16, seg: usize) -> Option<u32> {
         hwid::MP0 => &[0x1_6000, 0x00dc_0000, 0x00e0_0000, 0x00e4_0000, 0x0243_fc00],
         hwid::SMUIO => &[0x1_6800, 0x1_6a00, 0x44_0000, 0x0240_1000],
         hwid::NBIF => &[0x0, 0x14, 0xd20, 0x1_0400, 0x0241_b000],
+        hwid::DMU => &[0x12, 0xc0, 0x34c0, 0x9000, 0x0240_3c00],
         _ => &[],
     };
     segs.get(seg).copied()
@@ -134,6 +156,9 @@ pub mod reg {
     pub const HDP_MEM_COHERENCY_FLUSH_CNTL: u32 = 0xf7;
     // HDP segment 0.
     pub const HDP_READ_CACHE_INVALIDATE: u32 = 0xd1;
+    /// NBIF segment 2, after RDNA2: the byte address where the register that
+    /// flushes the HDP appears.
+    pub const REMAP_HDP_MEM_FLUSH_CNTL: u32 = 0x12d;
 
     // MP0 segment 0: the PSP mailbox.
     pub const C2PMSG_35: u32 = 0x63;
@@ -315,6 +340,9 @@ pub fn parse_discovery(bin: &[u8]) -> Result<Vec<Ip>, &'static str> {
 /// The graphics generation of a GC (graphics and compute) block version.
 pub fn gc_family(major: u8, minor: u8) -> Option<&'static str> {
     Some(match (major, minor) {
+        (6, _) => "GCN 1 (Radeon HD 7700 to 7900, R7 240, R9 270 and 280)",
+        (7, _) => "GCN 2 (Radeon R7 260, R9 290 and 390)",
+        (8, _) => "GCN 3 and 4 (Radeon R9 285 to RX 500)",
         (9, _) => "Vega (GCN 5)",
         (10, 1) => "RDNA1 (Radeon RX 5000)",
         (10, 3) => "RDNA2",
@@ -327,6 +355,229 @@ pub fn gc_family(major: u8, minor: u8) -> Option<&'static str> {
 /// The first instance of an IP block.
 pub fn find_ip(ips: &[Ip], hw_id: u16) -> Option<&Ip> {
     ips.iter().find(|i| i.hw_id == hw_id && i.instance == 0)
+}
+
+/// What Raven and Picasso (Ryzen 2000 and 3000 with graphics) hold: they carry
+/// no discovery table, and their registers are where `vega10_ip_offset.h` says.
+/// `strap` is register `RAVEN_STRAP`, which tells the small Raven2.
+pub fn raven(device: u16, strap: u32) -> Option<Vec<Ip>> {
+    if !matches!(device, 0x15dd | 0x15d8) {
+        return None;
+    }
+    let small = strap >> 24 & 0xf >= 8;
+    let ip = |hw_id, version, bases: &[u32]| Ip { hw_id, instance: 0, version, bases: bases.to_vec() };
+    Some(alloc::vec![
+        ip(hwid::GC, if small { (9, 2, 2) } else { (9, 1, 0) }, &[0x2000, 0xa000]),
+        ip(hwid::MMHUB, (9, 1, 0), &[0x1_a000]),
+        ip(hwid::DMU, (1, 0, small as u8), &[0x12, 0xc0, 0x34c0]),
+    ])
+}
+
+/// The same for Vega's cards: Vega 10 (RX Vega 56 and 64), 12 and 20
+/// (Radeon VII).
+pub fn vega(device: u16) -> Option<Vec<Ip>> {
+    let (gc, mmhub, display, smu) = match device {
+        0x6860..=0x6864 | 0x6867..=0x686f | 0x687f => ((9, 0, 1), (9, 0, 0), (12, 0, 0), (9, 0, 0)),
+        0x69a0..=0x69a3 | 0x69af => ((9, 2, 1), (9, 3, 0), (12, 0, 1), (9, 0, 1)),
+        0x66a0..=0x66a4 | 0x66a7 | 0x66af => ((9, 4, 0), (9, 4, 0), (12, 1, 0), (11, 0, 2)),
+        _ => return None,
+    };
+    let ip = |hw_id, version, bases: &[u32]| Ip { hw_id, instance: 0, version, bases: bases.to_vec() };
+    Some(alloc::vec![
+        ip(hwid::GC, gc, &[0x2000, 0xa000]),
+        ip(hwid::MMHUB, mmhub, &[0x1_a000]),
+        ip(hwid::DMU, display, &[0x12, 0xc0, 0x34c0]),
+        ip(hwid::SMUIO, smu, &[0x1_6800]),
+    ])
+}
+
+/// The same for what came before (HD 7700 to RX 500, and the APUs of then),
+/// whose registers all count from 0.
+pub fn older(device: u16) -> Option<Vec<Ip>> {
+    let (gc, display) = match device {
+        // Tahiti, Pitcairn and Cape Verde (HD 7700 to 7900, R9 270 and 280),
+        // then Oland (R7 240 and 250) with two pipes.
+        0x6780 | 0x6784 | 0x6788 | 0x678a | 0x6790..=0x6792 | 0x6798..=0x679b | 0x679e | 0x679f => ((6, 0, 0), (6, 0, 0)),
+        0x6800..=0x6802 | 0x6806 | 0x6808..=0x6811 | 0x6816..=0x6819 => ((6, 0, 1), (6, 0, 0)),
+        0x6820..=0x6831 | 0x6835 | 0x6837..=0x6839 | 0x683b | 0x683d | 0x683f => ((6, 0, 1), (6, 0, 0)),
+        0x6600..=0x6608 | 0x6610 | 0x6611 | 0x6613 | 0x6617 | 0x6620 | 0x6621 | 0x6623 | 0x6631 => ((6, 0, 2), (6, 4, 0)),
+        // Bonaire (R7 260 and 360) and Hawaii (R9 290 and 390).
+        0x6640 | 0x6641 | 0x6646 | 0x6647 | 0x6649 | 0x6650 | 0x6651 | 0x6658 | 0x665c | 0x665d | 0x665f => ((7, 2, 0), (8, 0, 0)),
+        0x67a0..=0x67a2 | 0x67a8..=0x67aa | 0x67b0 | 0x67b1 | 0x67b8..=0x67ba | 0x67be => ((7, 3, 0), (8, 0, 0)),
+        // Kaveri, then Kabini and Mullins with two pipes.
+        0x1304..=0x1307 | 0x1309..=0x1313 | 0x1315..=0x1318 | 0x131b..=0x131d => ((7, 1, 0), (8, 0, 1)),
+        0x9830..=0x983f | 0x9850..=0x985f => ((7, 2, 1), (8, 0, 3)),
+        // Tonga (R9 285 and 380) and Fiji (R9 Fury).
+        0x6920 | 0x6921 | 0x6928 | 0x6929 | 0x692b | 0x692f | 0x6930 | 0x6938 | 0x6939 => ((8, 0, 2), (10, 0, 0)),
+        0x7300 | 0x730f => ((8, 0, 3), (10, 0, 0)),
+        // Carrizo and Bristol Ridge, and Stoney with a pipe less.
+        0x9870 | 0x9874..=0x9877 => ((8, 0, 1), (11, 0, 0)),
+        0x98e4 => ((8, 1, 0), (11, 0, 1)),
+        // Polaris 10 and 20, and the one inside Intel's Kaby Lake-G.
+        0x67c0..=0x67c2 | 0x67c4 | 0x67c7..=0x67ca | 0x67cc | 0x67cf | 0x67d0 | 0x67df | 0x6fdf => ((8, 0, 3), (11, 2, 0)),
+        0x694c | 0x694e | 0x694f => ((8, 0, 3), (11, 2, 0)),
+        // Polaris 11 and 12: a pipe less.
+        0x67e0 | 0x67e1 | 0x67e3 | 0x67e7..=0x67e9 | 0x67eb | 0x67ef | 0x67ff => ((8, 0, 4), (11, 2, 1)),
+        0x6980 | 0x6981 | 0x6985..=0x6987 | 0x6995 | 0x6997 | 0x699f => ((8, 0, 4), (11, 2, 1)),
+        _ => return None,
+    };
+    let ip = |hw_id, version| Ip { hw_id, instance: 0, version, bases: alloc::vec![0; 5] };
+    let mut ips = alloc::vec![ip(hwid::GC, gc), ip(hwid::MMHUB, (8, 1, 0)), ip(hwid::DMU, display)];
+    // The APUs have no flash of their own.
+    match display {
+        (8, 0, 1 | 3) | (11, 0, _) => {}
+        (6, ..) => ips.push(ip(hwid::SMUIO, (6, 0, 0))),
+        (8, ..) => ips.push(ip(hwid::SMUIO, (7, 0, 0))),
+        _ => ips.push(ip(hwid::SMUIO, (7, 1, 3))),
+    }
+    Some(ips)
+}
+
+/// Their CONFIG_MEMSIZE, in MiB, MC_VM_FB_LOCATION, where the video memory is
+/// (first and last 16 MiB), and MC_VM_FB_OFFSET, where the APUs have it in the
+/// computer's (4 MiB).
+pub const OLDER_MEMSIZE: u32 = 0x150a;
+pub const OLDER_FB_LOCATION: u32 = 0x809;
+pub const OLDER_FB_OFFSET: u32 = 0x81a;
+/// The index of the flash's own index and data registers.
+pub const OLDER_ROM_INDEX: u32 = 0xc060_0010;
+pub const OLDER_ROM_DATA: u32 = 0xc060_0014;
+
+/// RCC_DEV0_EPF0_STRAP0, with the chip's revision.
+pub const RAVEN_STRAP: u32 = 0xd2f;
+
+// ----------------------------------------------------------------------------
+// The display engine and the video BIOS
+
+/// The registers of display engine `version` and how many pipes it was made
+/// with; 8 to 12 are DCE, before DCN. Those from 3.1 on leave their transmitters to a microcontroller: see
+/// [`display_firmware`].
+pub fn display_engine(version: (u8, u8, u8)) -> Option<(&'static dcn_regs::Version, usize)> {
+    Some(match version {
+        (6, 0, 0) => (&dcn_regs::DCE_6_0, 6),
+        (6, 4, 0) => (&dcn_regs::DCE_6_0, 2),
+        (8, 0, 0) => (&dcn_regs::DCE_8_0, 6),
+        (8, 0, 1) => (&dcn_regs::DCE_8_0, 4),
+        (8, 0, 3) => (&dcn_regs::DCE_8_0, 2),
+        (10, 0, 0) => (&dcn_regs::DCE_10_0, 6),
+        (11, 0, 0) => (&dcn_regs::DCE_11_0, 3),
+        (11, 0, 1) => (&dcn_regs::DCE_11_0, 2),
+        (11, 2, 0) => (&dcn_regs::DCE_11_2, 6),
+        (11, 2, 1) => (&dcn_regs::DCE_11_2, 5),
+        (1, 0, 0) => (&dcn_regs::DCN_1_0, 4),
+        (1, 0, 1) => (&dcn_regs::DCN_1_0, 3),
+        (2, 0, 0) => (&dcn_regs::DCN_2_0_0, 6),
+        (2, 0, 2) => (&dcn_regs::DCN_2_0_0, 5),
+        (2, 1, 0) => (&dcn_regs::DCN_2_1_0, 4),
+        (3, 0, 0) => (&dcn_regs::DCN_3_0_0, 6),
+        (3, 0, 1) => (&dcn_regs::DCN_3_0_1, 4),
+        (3, 0, 2) => (&dcn_regs::DCN_3_0_2, 5),
+        (3, 0, 3) => (&dcn_regs::DCN_3_0_3, 2),
+        (3, 1, 2 | 3) => (&dcn_regs::DCN_3_1_2, 4),
+        (3, 1, 4) => (&dcn_regs::DCN_3_1_4, 4),
+        (3, 1, 5) => (&dcn_regs::DCN_3_1_5, 4),
+        (3, 1, 6) => (&dcn_regs::DCN_3_1_6, 4),
+        (3, 2, 0) => (&dcn_regs::DCN_3_2_0, 4),
+        (3, 2, 1) => (&dcn_regs::DCN_3_2_1, 4),
+        (12, 0, 0 | 1) | (12, 1, 0) => (&dcn_regs::DCE_12_0, 6),
+        _ => return None,
+    })
+}
+
+/// The firmware of display engine `version`'s microcontroller, a file of
+/// linux-firmware's `amdgpu` folder.
+pub fn display_firmware(version: (u8, u8, u8)) -> Option<&'static str> {
+    Some(match version {
+        (3, 1, 2 | 3) => "yellow_carp_dmcub",
+        (3, 1, 4) => "dcn_3_1_4_dmcub",
+        (3, 1, 5) => "dcn_3_1_5_dmcub",
+        (3, 1, 6) => "dcn_3_1_6_dmcub",
+        (3, 2, 0) => "dcn_3_2_0_dmcub",
+        (3, 2, 1) => "dcn_3_2_1_dmcub",
+        _ => return None,
+    })
+}
+
+/// What security processor (MP0) `version` needs before it loads firmware:
+/// the segment of its mailbox, the file, and whether the file is the
+/// processor's whole firmware (cards) or only its table of contents (inside
+/// a processor, where the computer's firmware started it).
+pub fn security_firmware(version: (u8, u8, u8)) -> Option<(usize, &'static str, bool)> {
+    Some(match version {
+        (13, 0, 0) => (0, "psp_13_0_0_sos", true),
+        (13, 0, 7) => (0, "psp_13_0_7_sos", true),
+        (13, 0, 10) => (0, "psp_13_0_10_sos", true),
+        (13, 0, 1 | 3) => (0, "yellow_carp_toc", false),
+        (13, 0, 4) => (1, "psp_13_0_4_toc", false),
+        (13, 0, 5) => (0, "psp_13_0_5_toc", false),
+        (13, 0, 8) => (0, "psp_13_0_8_toc", false),
+        (13, 0, 11) => (0, "psp_13_0_11_toc", false),
+        _ => return None,
+    })
+}
+
+impl Chip {
+    /// The versions of its display engine and memory hub, for a card whose
+    /// discovery table cannot be read.
+    pub fn display_versions(self) -> ((u8, u8, u8), (u8, u8, u8)) {
+        let engine = match self {
+            Chip::SiennaCichlid | Chip::NavyFlounder => (3, 0, 0),
+            Chip::DimgreyCavefish => (3, 0, 2),
+            Chip::BeigeGoby => (3, 0, 3),
+        };
+        (engine, (2, 1, 0))
+    }
+}
+
+/// Where memory hub `version` says how the GPU sees video memory: segment,
+/// and the registers of its base, top and offset.
+pub fn memory_place(version: (u8, u8, u8)) -> Option<(usize, u32, u32, u32)> {
+    Some(match version {
+        (9, ..) => (0, 0x82c, 0x82d, 0x817),
+        (2, 0 | 1, _) => (0, 0x86c, 0x86d, 0x857),
+        (2, 3 | 4, _) => (1, 0x8ec, 0x8ed, 0x8d7),
+        (3, 0, 0) => (0, 0x8ec, 0x8ed, 0x8d7),
+        (3, 0, 1) => (1, 0x8ec, 0x8ed, 0x8d7),
+        (3, 0, 2) => (0, 0x86c, 0x86d, 0x857),
+        (3, 3, 0) => (1, 0x9ec, 0x9ed, 0x9d7),
+        _ => return None,
+    })
+}
+
+/// The index and data registers of the video BIOS's flash (SMUIO segment 0).
+pub fn rom_place(version: (u8, u8, u8)) -> Option<(u32, u32)> {
+    match version {
+        (6, 0, 0) => Some((0x2a, 0x2b)),
+        (7, 0, 0) => Some((0x80, 0x81)),
+        (7, 1, 3) => Some((0x1ac, 0x1ad)),
+        (9, 0, 0 | 1) => Some((0x28, 0x29)),
+        (11, 0, 0 | 2 | 3 | 4 | 7 | 8) => Some((0xe4, 0xe5)),
+        (11, 0, 6 | 10 | 11) | (11, 5, 0) | (13, 0, 1 | 2 | 9 | 10) => Some((0xe5, 0xe6)),
+        (13, 0, 6 | 8) | (14, 0, 0) => Some((0xe4, 0xe5)),
+        _ => None,
+    }
+}
+
+/// How long the video BIOS that starts like this is.
+pub fn bios_len(start: &[u8]) -> Option<usize> {
+    (start.get(..2)? == [0x55, 0xaa] && *start.get(2)? != 0).then(|| start[2] as usize * 512)
+}
+
+/// The video BIOS of a card, from the ACPI table "VFCT" the firmware leaves
+/// it in (the only place, for graphics inside a processor).
+pub fn vfct_image(t: &[u8], place: (u32, u32, u32), ids: (u16, u16)) -> Option<Vec<u8>> {
+    let mut at = u32_at(t, 52)? as usize;
+    loop {
+        let word = |n: usize| u32_at(t, at.checked_add(n * 4)?);
+        let len = word(6)? as usize;
+        let image = at.checked_add(28)?;
+        let next = image.checked_add(len)?;
+        if (word(0)?, word(1)?, word(2)?) == place && word(3)? == ids.0 as u32 | (ids.1 as u32) << 16 {
+            let i = t.get(image..next)?;
+            return bios_len(i).filter(|&n| n <= len).map(|_| i.to_vec());
+        }
+        at = next;
+    }
 }
 
 // ----------------------------------------------------------------------------
@@ -371,19 +622,27 @@ pub fn mec_payload(f: &[u8]) -> Option<&[u8]> {
     slice(f, h.array_offset, h.ucode_size.checked_sub(jt * 4)?)
 }
 
-/// The parts of the PSP's own firmware (`psp_firmware_header_v1_3`).
+/// The parts of the PSP's own firmware (`psp_firmware_header_v1_3` and
+/// `v2_0`).
 #[derive(Debug)]
 pub struct Sos<'a> {
     pub sys: &'a [u8],
     pub sos: &'a [u8],
     pub kdb: Option<&'a [u8]>,
     pub spl: Option<&'a [u8]>,
+    pub toc: Option<&'a [u8]>,
+    pub soc: Option<&'a [u8]>,
+    pub intf: Option<&'a [u8]>,
+    pub dbg: Option<&'a [u8]>,
+    pub ras: Option<&'a [u8]>,
 }
 
 pub fn sos_parts(f: &[u8]) -> Option<Sos<'_>> {
     let h = fw_header(f)?;
-    if h.version.0 != 1 {
-        return None;
+    match h.version.0 {
+        1 => {}
+        2 => return sos_parts_v2(f, h.array_offset),
+        _ => return None,
     }
     let start = h.array_offset;
     let sos_off = u32_at(f, 36)?;
@@ -399,6 +658,54 @@ pub fn sos_parts(f: &[u8]) -> Option<Sos<'_>> {
         sos: slice(f, start.checked_add(sos_off)?, u32_at(f, 40)?)?,
         kdb: if h.version.1 >= 1 { part(56) } else { None },
         spl: if h.version.1 >= 3 { part(68) } else { None },
+        toc: None,
+        soc: None,
+        intf: None,
+        dbg: None,
+        ras: None,
+    })
+}
+
+impl<'a> Sos<'a> {
+    /// What the PSP's bootloader is given, in order: name, command, image.
+    pub fn steps(&self) -> Vec<(&'static str, u32, &'a [u8])> {
+        let part = |name, cmd, data: Option<&'a [u8]>| data.map(|d| (name, cmd, d));
+        [
+            part("key database", bl::LOAD_KEY_DATABASE, self.kdb),
+            part("SPL table", bl::LOAD_TOS_SPL_TABLE, self.spl),
+            part("system driver", bl::LOAD_SYSDRV, Some(self.sys)),
+            part("SoC driver", bl::LOAD_SOCDRV, self.soc),
+            part("interface driver", bl::LOAD_INTFDRV, self.intf),
+            part("debug driver", bl::LOAD_DBGDRV, self.dbg),
+            part("RAS driver", bl::LOAD_RASDRV, self.ras),
+            part("secure OS", bl::LOAD_SOSDRV, Some(self.sos)),
+        ]
+        .into_iter()
+        .flatten()
+        .collect()
+    }
+}
+
+/// `psp_firmware_header_v2_0`: a list of parts, each with its type.
+fn sos_parts_v2(f: &[u8], start: u32) -> Option<Sos<'_>> {
+    let count = u32_at(f, 32)?;
+    if count > 64 {
+        return None;
+    }
+    let part = |kind: u32| -> Option<&[u8]> {
+        let at = (0..count as usize).map(|i| 36 + i * 16).find(|&at| u32_at(f, at) == Some(kind))?;
+        slice(f, start.checked_add(u32_at(f, at + 8)?)?, u32_at(f, at + 12)?).filter(|p| !p.is_empty())
+    };
+    Some(Sos {
+        sos: part(1)?,
+        sys: part(2)?,
+        kdb: part(3),
+        toc: part(4),
+        spl: part(5),
+        soc: part(7),
+        intf: part(8),
+        dbg: part(9),
+        ras: part(10),
     })
 }
 
@@ -421,6 +728,7 @@ pub mod fw {
     pub const SE0_TAP_DELAYS: u32 = 28;
     pub const SE1_TAP_DELAYS: u32 = 29;
     pub const RLC_DRAM_BOOT: u32 = 48;
+    pub const DMUB: u32 = 51;
     pub const SE2_TAP_DELAYS: u32 = 65;
     pub const SE3_TAP_DELAYS: u32 = 66;
 }
@@ -502,6 +810,10 @@ pub mod bl {
     pub const LOAD_SYSDRV: u32 = 0x1_0000;
     pub const LOAD_SOSDRV: u32 = 0x2_0000;
     pub const LOAD_KEY_DATABASE: u32 = 0x8_0000;
+    pub const LOAD_SOCDRV: u32 = 0xb_0000;
+    pub const LOAD_DBGDRV: u32 = 0xc_0000;
+    pub const LOAD_INTFDRV: u32 = 0xd_0000;
+    pub const LOAD_RASDRV: u32 = 0xe_0000;
     pub const LOAD_TOS_SPL_TABLE: u32 = 0x1000_0000;
 }
 
@@ -517,9 +829,12 @@ pub const TMR_SIZE: u32 = 0x40_0000;
 
 pub const CMD_SETUP_TMR: u32 = 5;
 pub const CMD_LOAD_IP_FW: u32 = 6;
+pub const CMD_LOAD_TOC: u32 = 0x20;
 pub const CMD_AUTOLOAD_RLC: u32 = 0x21;
 /// The response status inside the command buffer.
 pub const RESP_STATUS: usize = 864;
+/// How big a trusted memory region the table of contents asks for.
+pub const RESP_TMR_SIZE: usize = 880;
 pub const CMD_BYTES: usize = 1024;
 
 fn lo(v: u64) -> u32 {
@@ -585,6 +900,51 @@ mod tests {
 
     fn put32(b: &mut [u8], off: usize, v: u32) {
         b[off..off + 4].copy_from_slice(&v.to_le_bytes());
+    }
+
+    #[test]
+    fn raven_without_a_table() {
+        let of = |device, strap| raven(device, strap).map(|l| (find_ip(&l, hwid::DMU).unwrap().version, find_ip(&l, hwid::GC).unwrap().version));
+        assert_eq!(of(0x15dd, 0), Some(((1, 0, 0), (9, 1, 0))));
+        assert_eq!(of(0x15d8, 0x0800_0000), Some(((1, 0, 1), (9, 2, 2))));
+        assert_eq!(of(0x1636, 0), None);
+        assert_eq!(display_engine((1, 0, 1)).map(|e| e.1), Some(3));
+        for (device, gc) in [(0x687f, (9, 0, 1)), (0x69af, (9, 2, 1)), (0x66af, (9, 4, 0))] {
+            let l = vega(device).unwrap();
+            assert_eq!(find_ip(&l, hwid::GC).unwrap().version, gc);
+            assert_eq!(display_engine(find_ip(&l, hwid::DMU).unwrap().version).map(|e| e.0.name), Some("DCE 12.0"));
+            assert!(rom_place(find_ip(&l, hwid::SMUIO).unwrap().version).is_some());
+        }
+        assert_eq!(vega(0x67df), None);
+        for (device, pipes) in [(0x67df, 6), (0x67ff, 5), (0x699f, 5)] {
+            let l = older(device).unwrap();
+            assert_eq!(display_engine(find_ip(&l, hwid::DMU).unwrap().version).map(|e| (e.0.name, e.1)), Some(("DCE 11.2", pipes)));
+            assert!(rom_place(find_ip(&l, hwid::SMUIO).unwrap().version).is_some());
+        }
+        for (device, name, pipes) in [(0x6798, "DCE 6.0", 6), (0x6818, "DCE 6.0", 6), (0x683d, "DCE 6.0", 6), (0x6613, "DCE 6.0", 2), (0x6658, "DCE 8.0", 6), (0x67b1, "DCE 8.0", 6), (0x130f, "DCE 8.0", 4), (0x9830, "DCE 8.0", 2), (0x9851, "DCE 8.0", 2), (0x6939, "DCE 10.0", 6), (0x7300, "DCE 10.0", 6), (0x9874, "DCE 11.0", 3), (0x98e4, "DCE 11.0", 2)] {
+            let l = older(device).unwrap();
+            assert_eq!(display_engine(find_ip(&l, hwid::DMU).unwrap().version).map(|e| (e.0.name, e.1)), Some((name, pipes)));
+        }
+        assert_eq!(older(0x687f), None);
+    }
+
+    #[test]
+    fn finds_the_video_bios() {
+        let mut t = vec![0u8; 76];
+        put32(&mut t, 52, 76);
+        for (bus, id, fill) in [(3u32, 0x73bf_1002u32, 1u8), (8, 0x1638_1002, 2)] {
+            for w in [bus, 0, 0, id, 0, 0, 512] {
+                t.extend_from_slice(&w.to_le_bytes());
+            }
+            t.extend_from_slice(&[0x55, 0xaa, 1, fill]);
+            t.resize(t.len() + 508, 0);
+        }
+        assert_eq!(vfct_image(&t, (8, 0, 0), (0x1002, 0x1638)).unwrap()[3], 2);
+        assert_eq!(vfct_image(&t, (3, 0, 0), (0x1002, 0x73bf)).unwrap().len(), 512);
+        assert!(vfct_image(&t, (9, 0, 0), (0x1002, 0x1638)).is_none());
+        put32(&mut t, 76 + 24, u32::MAX);
+        assert!(vfct_image(&t, (8, 0, 0), (0x1002, 0x1638)).is_none());
+        assert_eq!((bios_len(&[0x55, 0xaa, 128]), bios_len(&[0x55, 0xaa]), bios_len(&[0; 8])), (Some(65536), None, None));
     }
 
     fn put16(b: &mut [u8], off: usize, v: u16) {
@@ -666,7 +1026,7 @@ mod tests {
         assert_eq!(find_ip(&ips, hwid::MP0).unwrap().bases, vec![0x16000]);
         assert_eq!(gc_family(10, 3), Some("RDNA2"));
         assert_eq!(gc_family(11, 0), Some("RDNA3 (Radeon RX 7000)"));
-        assert_eq!(gc_family(8, 0), None);
+        assert_eq!(gc_family(5, 0), None);
         let mut bad = b.clone();
         bad[0x120] ^= 1;
         assert_eq!(parse_discovery(&bad), Err("discovery checksum mismatch"));
@@ -709,6 +1069,37 @@ mod tests {
         assert_eq!(p.spl.unwrap()[0], 0xdd);
     }
 
+    #[test]
+    fn parses_a_list_of_psp_parts() {
+        let mut f = vec![0u8; 0x400];
+        put32(&mut f, 0, 0x400);
+        put16(&mut f, 8, 2);
+        put32(&mut f, 24, 0x100);
+        put32(&mut f, 32, 5);
+        for (i, kind) in [2u32, 1, 4, 7, 9].into_iter().enumerate() {
+            put32(&mut f, 36 + i * 16, kind);
+            put32(&mut f, 36 + i * 16 + 8, i as u32 * 0x40);
+            put32(&mut f, 36 + i * 16 + 12, if kind == 9 { 0 } else { 0x40 });
+            f[0x100 + i * 0x40] = kind as u8;
+        }
+        let p = sos_parts(&f).unwrap();
+        assert_eq!(p.toc.unwrap()[0], 4);
+        let order: Vec<_> = p.steps().iter().map(|s| (s.1, s.2[0])).collect();
+        assert_eq!(order, [(bl::LOAD_SYSDRV, 2), (bl::LOAD_SOCDRV, 7), (bl::LOAD_SOSDRV, 1)]);
+        put32(&mut f, 36 + 12, 0x1000);
+        assert!(sos_parts(&f).is_none());
+    }
+
+    /// Every engine with a microcontroller has its firmware's name.
+    #[test]
+    fn microcontroller_files() {
+        for (a, b, c) in (1..5).flat_map(|a| (0..8).flat_map(move |b| (0..8).map(move |c| (a, b, c)))) {
+            let recent = display_engine((a, b, c)).is_some() && (a, b) >= (3, 1);
+            assert_eq!(display_firmware((a, b, c)).is_some(), recent, "{a}.{b}.{c}");
+        }
+        assert!(security_firmware((11, 0, 7)).is_none());
+    }
+
     /// The first words of the real sienna_cichlid_me.bin.
     #[test]
     fn real_header() {
@@ -746,6 +1137,27 @@ mod tests {
             println!("{chip}: {:?}", plan.iter().map(|l| (l.name, l.data.len())).collect::<Vec<_>>());
             println!("  sys {} sos {} kdb {:?} spl {:?}", p.sys.len(), p.sos.len(), p.kdb.map(|v| v.len()), p.spl.map(|v| v.len()));
             assert!(plan.len() >= 15 && p.kdb.is_some() && p.spl.is_some());
+        }
+    }
+
+    /// The same for the display microcontrollers and what the PSP needs first.
+    #[test]
+    fn real_display_files() {
+        let Ok(dir) = std::env::var("AMDGPU_FIRMWARE") else { return };
+        let get = |n: &str| std::fs::read(format!("{dir}/{n}.bin")).unwrap_or_else(|e| panic!("{n}: {e}"));
+        for v in [(3, 1, 2), (3, 1, 4), (3, 1, 5), (3, 1, 6), (3, 2, 0), (3, 2, 1)] {
+            let name = display_firmware(v).unwrap();
+            let f = dmub::Firmware::parse(&get(name)).unwrap();
+            println!("{name}: image {}, state {:#x}, trace {:#x}", f.image.len(), f.state, f.trace);
+            assert!((1 << 16..1 << 20).contains(&f.image.len()));
+        }
+        for c in [0, 1, 3, 4, 5, 7, 8, 10, 11] {
+            let (_, name, whole) = security_firmware((13, 0, c)).unwrap();
+            let f = get(name);
+            let sos = whole.then(|| sos_parts(&f).unwrap());
+            let toc = sos.as_ref().map_or_else(|| payload(&f), |s| s.toc).unwrap();
+            println!("{name}: contents {}, {:?}", toc.len(), sos.map(|s| s.steps().iter().map(|p| (p.0, p.2.len())).collect::<Vec<_>>()));
+            assert!(!toc.is_empty() && toc.len() < 1 << 20);
         }
     }
 

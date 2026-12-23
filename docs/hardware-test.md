@@ -128,15 +128,15 @@ sua interruzione: segnala ritardi e consumo di batteria.
    `intelgpu stage`, `amdgpu stage` o `nvgpu` del registro.
 2. Intel da Broadwell (Gen8) a Raptor Lake, Atom compresi: c'è `/dev/dri/renderD129`? Un programma
    OpenGL o Vulkan lo usa, o cade sul rendering del processore?
-3. AMD, solo RX 6000. NVIDIA: solo riconoscimento e schermo.
+3. AMD, solo RX 6000. NVIDIA: vedi in fondo.
    - [ ] il registro arriva a `amdgpu stage 11`; se no, qual è l'ultima riga?
    - [ ] `gpu` elenca `/dev/dri/renderD130`
    - [ ] `vulkaninfo --summary` dà il nome giusto della scheda (RADV)
    - [ ] un programma Vulkan e uno OpenGL disegnano le immagini giuste
    - [ ] dopo mezz'ora d'uso non c'è `the GPU did not finish its work`
-4. Monitor su Intel, da Skylake a Raptor Lake (mai provato su un computer
+4. Monitor su Intel, da Broadwell ad Arrow Lake (mai provato su un computer
    vero). Prima con lo schermo dell'avvio soltanto, poi con un monitor in
-   più su HDMI o DisplayPort (non Type-C):
+   più su HDMI o DisplayPort:
    - [ ] il registro dice `DDI ...: HDMI monitor` o `DisplayPort monitor` con
          la misura giusta, e poi `lit`; se dice altro, copia la riga
    - [ ] `display` elenca due monitor, e con `display mirror off` ognuno
@@ -145,11 +145,88 @@ sua interruzione: segnala ritardi e consumo di batteria.
          intera e senza righe che tremano (se trema: è il buffer)
    - [ ] staccando il cavo il desktop torna su un monitor solo, riattaccandolo
          si riaccende
+   - [ ] un monitor 4K arriva a 60 Hz; se il registro dice `core clock: from
+         ... to ... MHz`, tutti i monitor si riaccendono subito dopo
    - [ ] un monitor 4K: a che frequenza va?
+   - [ ] con un monitor che ha altoparlanti il registro dice `DDI ...: with
+         sound` e poi `hda: sound through` col nome del monitor; scegliendo
+         l'uscita `Monitor` nelle Impostazioni il suono esce da lì, per
+         almeno dieci minuti senza salti; staccando il monitor torna alle casse
    - [ ] un computer senza immagine del firmware (monitor acceso dopo
          l'avvio) mostra il desktop
    - [ ] lo schermo del portatile non cambia mai luminosità, colori o misura
-5. Se lo schermo si blocca o diventa nero, riavvia con un'altra scheda o
+   - [ ] Broadwell (Core di quinta generazione): le stesse prove, sia HDMI sia
+         DisplayPort, e su un fisso se il DisplayPort viene riconosciuto; la
+         VGA non è fatta
+   - [ ] portatili Ice Lake, Tiger Lake, Alder/Raptor Lake-P: un monitor su
+         USB-C (cavo o adattatore DisplayPort) si accende, con la spina nei
+         due versi; il registro dice `DDI TC...`
+   - [ ] Meteor Lake e Arrow Lake (Core Ultra serie 1 e 2, non i 200V): le
+         stesse prove su HDMI e su USB-C nei due versi, poi due monitor
+         insieme, uno 4K a 60 Hz. Se un monitor resta nero, copia tutte le
+         righe `intelgpu` del registro
+   - [ ] staccato il monitor, una chiavetta USB nella stessa presa funziona, e
+         il monitor si riaccende quando torna
+   - [ ] un dock o adattatore USB-C con HDMI e USB insieme: funzionano entrambi?
+   - [ ] la presa HDMI di quei portatili
+   - [ ] un hub o un dock DisplayPort (MST) con due monitor, o due monitor
+         in fila: il registro dice `a hub with 2 monitors`, poi una riga per
+         monitor (`DDI C.1: monitor, ...`) e una `lit` per ognuno; le
+         immagini sono diverse e ferme, e ognuna è sul monitor giusto
+   - [ ] sull'hub, staccare un monitor lascia acceso o riaccende l'altro;
+         riattaccarlo lo riporta; staccare tutto l'hub e riattaccarlo pure
+   - [ ] un hub con un monitor solo si comporta come un cavo
+   - [ ] il suono di due monitor con altoparlanti dietro lo stesso hub
+   - [ ] un dock Thunderbolt: il monitor non si accende (non è fatto), ma il
+         registro lo dice e il resto continua a funzionare
+5. Monitor su AMD: HD 7700–7900, R7 240, 250, 260 e 360, R9 270, 280, 285, 290, 380, 390 e Fury, processori Kaveri, Kabini, Mullins, Carrizo e Stoney, RX 400 e 500, RX Vega, RX 5000, 6000 e 7000, Ryzen da 2000 a 7000 con grafica
+   integrata, e Van Gogh. Mai provato su un computer vero: il codice ha visto solo una scheda finta. Le stesse prove del punto 4, e in più:
+   - [ ] il registro dice `amdgpu display: engine (...), video BIOS of ... KiB
+         from ...`; se dice altro, copia la riga
+   - [ ] il numero di monitor nella riga `amdgpu display: ... monitors` è giusto
+   - [ ] con un monitor solo l'immagine dell'avvio non cambia e non lampeggia
+         finché non si cambia misura
+   - [ ] se una misura non riesce, torna l'immagine di prima
+
+   Il suono (solo su un monitor acceso da justOS: prima cambia misura):
+   - [ ] con un monitor che ha altoparlanti il registro dice `hda: sound
+         through` col nome del monitor, e scegliendo l'uscita `Monitor` il
+         suono esce da lì, alla velocità giusta, per almeno dieci minuti;
+         sia HDMI sia DisplayPort
+
+   Un hub o un dock DisplayPort (MST), o due monitor in fila: le prove
+   sull'hub del punto 4, e in più:
+   - [ ] un monitor HDMI acceso insieme ai due dell'hub (serve una scheda che
+         ne regge tre)
+   - [ ] prima di cambiare misura, l'immagine del firmware sull'hub resta o
+         torna da sola entro pochi secondi dall'avvio
+
+   Ryzen 6000 e 7000 con grafica integrata e RX 7000 usano anche il
+   processore di sicurezza e un microcontrollore, già all'avvio:
+   - [ ] il registro dice `PSP loaded the display microcontroller's firmware`;
+         se no, copia tutte le righe `amdgpu`
+   - [ ] l'immagine dell'avvio resta accesa dopo quella riga
+   - [ ] un monitor su USB-C (adattatore o cavo DisplayPort) si accende, dritto
+         e con la spina girata
+6. Monitor su NVIDIA, da GTX 600 a RTX 30. Mai provato su un computer vero:
+   il codice ha visto solo una scheda finta. Serve almeno una scheda per
+   gruppo: Kepler (GTX 600/700), prima Maxwell (GTX 750), seconda Maxwell
+   (GTX 900), Pascal (GTX 10), Turing (GTX 16, RTX 20), Ampere (RTX 30). Le
+   stesse prove del punto 4, e in più:
+   - [ ] il registro dice `nvgpu display: video BIOS of ... KiB`, e i MiB di
+         memoria sono quelli della scheda (3584 su una GTX 970)
+   - [ ] nessuna riga con `refused`, `does not finish` o `no clock setting`
+   - [ ] l'immagine dell'avvio non cambia finché non si cambia misura; se una
+         misura non riesce, torna l'immagine di prima
+   - [ ] un monitor HDMI, uno DVI e uno DisplayPort, ognuno da solo e insieme
+   - [ ] su un portatile il pannello si riaccende dopo il cambio di misura
+   - [ ] il suono del monitor, come al punto 5; se `hda` non trova la scheda
+         audio NVIDIA, dillo
+   - [ ] un hub o un dock DisplayPort (MST), o due monitor in fila: le prove
+         sull'hub del punto 4, anche col suono e con un monitor HDMI acceso
+         insieme; su una Titan V l'hub vale come un monitor solo
+   - [ ] RTX 40 e 50: resta lo schermo del firmware, senza errori
+7. Se lo schermo si blocca o diventa nero, riavvia con un'altra scheda o
    senza il driver e riporta l'ultima riga `stage` vista.
 
 ## Memoria UFS (`ufs`)

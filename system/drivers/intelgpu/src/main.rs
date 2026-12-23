@@ -41,7 +41,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Dma, Framebuffer, Mmio, Pci,
 
 justdrv::driver! {
     name: "intelgpu",
-    version: "0.2.0",
+    version: "0.8.0",
     probe: probe,
 }
 
@@ -124,7 +124,7 @@ fn probe_other(dev: &DeviceInfo) -> Status {
     let name = format!("Intel {}", intel_gt::other_name(dev.device));
     let shown = take_screen(dev, &name).is_some();
     justdrv::info!(
-        "intelgpu stage 1: {:04x}:{:04x}, {name}: screen {}; not started (only Broadwell to Raptor Lake for now)",
+        "intelgpu stage 1: {:04x}:{:04x}, {name}: screen {}; not started (only Broadwell to Arrow Lake for now)",
         dev.vendor,
         dev.device,
         if shown { "kept" } else { "not on this card" }
@@ -274,8 +274,7 @@ impl Gpu {
     /// is none anywhere).
     fn monitors(&self, mmio: Mmio, gtt: Mmio, entries: u64) {
         let boot = justdrv::boot_framebuffer();
-        // Broadwell's planes have other registers: the firmware's screen.
-        if self.plat.graphics < 9 || boot.is_some() && self.display.is_none() {
+        if boot.is_some() && self.display.is_none() {
             return;
         }
         // In a window below the GTT addresses the render engine's work uses.
@@ -452,7 +451,7 @@ impl Hw {
         mem.as_mut_slice().fill(0);
         let ggtt = *next;
         for i in 0..pages as u64 {
-            self.set_pte(ggtt / 4096 + i, intel_gt::ggtt_pte(mem.phys() + i * 4096));
+            self.set_pte(ggtt / 4096 + i, intel_gt::ggtt_pte(self.plat.graphics, mem.phys() + i * 4096));
         }
         *next += pages as u64 * 4096;
         Ok(Buf { mem, ggtt: ggtt as u32 })
@@ -653,7 +652,7 @@ impl Hw {
     fn map_at(&self, ggtt: u64, pages: usize) -> Option<Buf> {
         let mem = Dma::new(pages * 4096)?;
         for i in 0..pages as u64 {
-            self.set_pte(ggtt / 4096 + i, intel_gt::ggtt_pte(mem.phys() + i * 4096));
+            self.set_pte(ggtt / 4096 + i, intel_gt::ggtt_pte(self.plat.graphics, mem.phys() + i * 4096));
         }
         Some(Buf { mem, ggtt: ggtt as u32 })
     }
