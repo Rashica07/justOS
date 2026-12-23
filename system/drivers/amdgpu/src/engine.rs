@@ -1024,7 +1024,7 @@ unsafe extern "C" fn clock(ctx: *mut c_void) -> u64 {
     // SAFETY: as above.
     let r = &unsafe { engine(ctx) }.r;
     let e = unsafe { engine(ctx) };
-    let Some((upper, lower)) = e.chip.clock() else {
+    let Some((upper, lower)) = e.chip.clock(amd_gpu::find_ip(&r.ips, hwid::SMUIO).map(|i| i.version).unwrap_or_default()) else {
         // Asked for, then read: one at a time.
         let _one = e.clock.lock();
         r.gw(gc090::RLC_CAPTURE_GPU_CLOCK_COUNT, 1);
@@ -1210,6 +1210,7 @@ pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
         Chip::Navi33 => (128, 2_655_000, 1_125_000),
         Chip::Phoenix => (128, 2_700_000, 2_800_000),
         Chip::Phoenix2 => (128, 2_500_000, 2_800_000),
+        Chip::Strix => (128, 2_900_000, 3_750_000),
         Chip::Vega10 => (2048, 1_546_000, 945_000),
         Chip::Vega12 => (1024, 1_300_000, 750_000),
         Chip::Vega20 => (4096, 1_750_000, 1_000_000),
@@ -1238,7 +1239,7 @@ pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
         } else if card.chip.first() {
             1 | topo.steering
         } else if third {
-            0
+            if card.chip == Chip::Strix { 5 } else { 0 }
         } else {
             3
         },

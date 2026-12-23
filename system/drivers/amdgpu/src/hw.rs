@@ -77,6 +77,8 @@ pub enum Chip {
     Phoenix,
     /// Radeon 740M, inside the smaller of the same Ryzen.
     Phoenix2,
+    /// Radeon 880M and 890M, inside the Ryzen AI 9 (GC 11.5).
+    Strix,
     /// RX Vega 56 and 64, Vega Frontier Edition, PRO WX 8200 and 9100.
     Vega10,
     /// PRO Vega 16 and 20.
@@ -108,6 +110,7 @@ pub fn chip_of(gc: (u8, u8, u8)) -> Option<Chip> {
             (11, 0, 2) => Some(Navi33),
             (11, 0, 3) => Some(Navi32),
             (11, 0, 4) => Some(Phoenix2),
+            (11, 5, 0) => Some(Strix),
             (9, 0, 1) => Some(Vega10),
             (9, 2, 1) => Some(Vega12),
             (9, 4, 0) => Some(Vega20),
@@ -169,6 +172,7 @@ impl Chip {
             Chip::Navi33 => "gc_11_0_2",
             Chip::Phoenix => "gc_11_0_1",
             Chip::Phoenix2 => "gc_11_0_4",
+            Chip::Strix => "gc_11_5_0",
             Chip::Vega10 => "vega10",
             Chip::Vega12 => "vega12",
             Chip::Vega20 => "vega20",
@@ -185,9 +189,9 @@ impl Chip {
         matches!(self, Chip::Navi10 | Chip::Navi12 | Chip::Navi14)
     }
 
-    /// Whether it is of the third generation of RDNA (GC 11.0).
+    /// Whether it is of the third generation of RDNA (GC 11).
     pub fn third(self) -> bool {
-        matches!(self, Chip::Navi31 | Chip::Navi32 | Chip::Navi33 | Chip::Phoenix | Chip::Phoenix2)
+        matches!(self, Chip::Navi31 | Chip::Navi32 | Chip::Navi33 | Chip::Phoenix | Chip::Phoenix2 | Chip::Strix)
     }
 
     /// Whether it is a Vega (GC 9).
@@ -245,6 +249,7 @@ impl Chip {
             Chip::Navi32 => "sdma_6_0_3",
             Chip::Navi33 => "sdma_6_0_2",
             Chip::Phoenix | Chip::Phoenix2 => "sdma_6_0_1",
+            Chip::Strix => "sdma_6_1_0",
             Chip::Vega10 => "vega10_sdma",
             Chip::Vega12 => "vega12_sdma",
             Chip::Vega20 => "vega20_sdma",
@@ -260,7 +265,7 @@ impl Chip {
     /// computer's, and the computer's firmware starts its security processor.
     pub fn inside(self) -> bool {
         use Chip::*;
-        matches!(self, VanGogh | Rembrandt | Raphael | Mendocino | Phoenix | Phoenix2 | Raven | Raven2 | Picasso | Renoir | Cezanne)
+        matches!(self, VanGogh | Rembrandt | Raphael | Mendocino | Phoenix | Phoenix2 | Strix | Raven | Raven2 | Picasso | Renoir | Cezanne)
     }
 
     /// Whether its L2 translation cache wants to know the missing arrays.
@@ -270,9 +275,10 @@ impl Chip {
 
     /// The upper and lower halves of the 100 MHz clock every timestamp counts
     /// (SMUIO segment 1); none where the RLC counts them, from GC 9's reference
-    /// clock.
-    pub fn clock(self) -> Option<(u32, u32)> {
+    /// clock. `smuio`: that block's version.
+    pub fn clock(self, smuio: (u8, u8, u8)) -> Option<(u32, u32)> {
         Some(match self {
+            _ if self.third() && smuio >= (15, 0, 0) => (0x30, 0x31),
             Chip::VanGogh | Chip::Rembrandt | Chip::Mendocino | Chip::Renoir | Chip::Cezanne => (0x25, 0x26),
             Chip::Raphael => (0x2d, 0x2e),
             _ if self.third() => (0x2d, 0x2e),
@@ -290,6 +296,7 @@ impl Chip {
             Chip::Mendocino => 151,
             Chip::Navi31 | Chip::Navi32 | Chip::Navi33 => 145,
             Chip::Phoenix | Chip::Phoenix2 => 148,
+            Chip::Strix => 150,
             Chip::Vega10 | Chip::Vega12 | Chip::Vega20 => 141,
             _ if self.ninth() => 142,
             _ => 143,
@@ -310,6 +317,7 @@ impl Chip {
             Chip::Navi33 => revision + 0x10,
             Chip::Navi32 => revision + 0x20,
             Chip::Phoenix2 => revision + 0x80,
+            Chip::Strix if revision != 0 => revision + 0x10,
             Chip::Vega10 => 1,
             Chip::Vega12 => revision + 0x14,
             Chip::Vega20 => revision + 0x28,
@@ -340,6 +348,7 @@ impl Chip {
             Chip::Navi33 => "Navi 33",
             Chip::Phoenix => "Phoenix",
             Chip::Phoenix2 => "Phoenix 2",
+            Chip::Strix => "Strix Point",
             Chip::Vega10 => "Vega 10",
             Chip::Vega12 => "Vega 12",
             Chip::Vega20 => "Vega 20",
@@ -369,6 +378,7 @@ impl Chip {
             Chip::Navi33 => "Radeon RX 7600",
             Chip::Phoenix => "Radeon 760M/780M",
             Chip::Phoenix2 => "Radeon 740M",
+            Chip::Strix => "Radeon 880M/890M",
             Chip::Vega10 => "Radeon RX Vega 56/64",
             Chip::Vega12 => "Radeon PRO Vega 16/20",
             Chip::Vega20 => "Radeon VII",
@@ -915,6 +925,7 @@ impl Chip {
             Chip::Navi31 | Chip::Navi32 => (3, 2, 0),
             Chip::Navi33 => (3, 2, 1),
             Chip::Phoenix | Chip::Phoenix2 => (3, 1, 4),
+            Chip::Strix => (3, 5, 0),
             Chip::Vega10 => (12, 0, 0),
             Chip::Vega12 => (12, 0, 1),
             Chip::Vega20 => (12, 1, 0),
@@ -926,6 +937,7 @@ impl Chip {
             Chip::Navi31 => (3, 0, 0),
             Chip::Navi32 | Chip::Navi33 => (3, 0, 2),
             Chip::Phoenix | Chip::Phoenix2 => (3, 0, 1),
+            Chip::Strix => (3, 3, 0),
             _ if self.ninth() => (9, 0, 0),
             _ if self.inside() => (2, 4, 0),
             _ if self.first() => (2, 0, 0),
@@ -1711,7 +1723,7 @@ mod tests {
     fn real_files_of_the_third_generation() {
         let Ok(dir) = std::env::var("AMDGPU_FIRMWARE") else { return };
         let file = |name: &str| std::fs::read(format!("{dir}/{name}.bin")).unwrap_or_else(|e| panic!("{name}: {e}"));
-        for chip in [Chip::Navi31, Chip::Navi32, Chip::Navi33, Chip::Phoenix, Chip::Phoenix2] {
+        for chip in [Chip::Navi31, Chip::Navi32, Chip::Navi33, Chip::Phoenix, Chip::Phoenix2, Chip::Strix] {
             let get = |p: &str| file(&format!("{}_{p}", chip.fw_name()));
             let (sdma, pfp, me, mec, rlc) = (file(chip.sdma_fw()), get("pfp"), get("me"), get("mec"), get("rlc"));
             let (mes, kiq, imu) = (get("mes_2"), get("mes1"), get("imu"));
@@ -1811,7 +1823,7 @@ mod tests {
         assert!(NINTH.iter().all(|c| c.ninth() && !c.third() && !c.first() && !c.bypasses()));
         assert!(!Navi10.ninth() && !Phoenix.ninth() && !SiennaCichlid.ninth());
         assert_eq!(NINTH.map(|c| c.inside()), [false, false, false, true, true, true, true, true]);
-        assert_eq!(NINTH.map(|c| c.clock().is_some()), [false, false, false, false, false, false, true, true]);
+        assert_eq!(NINTH.map(|c| c.clock((9, 0, 0)).is_some()), [false, false, false, false, false, false, true, true]);
         assert_eq!(NINTH.map(|c| c.family()), [141, 141, 141, 142, 142, 142, 142, 142]);
         assert_eq!(NINTH.map(|c| c.external_revision(0, 1)), [1, 0x15, 0x29, 0x21, 0x7a, 0x42, 0x92, 0xa2]);
         assert_eq!(NINTH.map(|c| c.sdma_engines()), [2, 2, 2, 1, 1, 1, 1, 1]);
@@ -1867,7 +1879,7 @@ mod tests {
         assert!(all.iter().all(|c| c.third()
             && !c.first()
             && !c.bypasses()
-            && c.clock() == Some((0x2d, 0x2e))
+            && c.clock((13, 0, 0)) == Some((0x2d, 0x2e))
             && c.cp_suffix(0, 0).is_empty()));
         assert!((0..8).all(|s| !chip_of((10, 3, s)).unwrap().third()) && !Navi10.third());
         assert_eq!(all.map(|c| c.inside()), [false, true, false, false, true]);
@@ -1884,6 +1896,36 @@ mod tests {
         assert_eq!([Navi31, Phoenix, SiennaCichlid].map(|c| place(c, gc103::r::RLC_RLCS_BOOTLOAD_STATUS).1), [0x4e82, 0x4e7e, 0x4e8d]);
         assert_eq!([Navi31, Navi32].map(|c| place(c, (0, reg::GCMC_VM_MX_L1_TLB_CNTL)).1), [0x167f, 0x168f]);
         assert_eq!(place(Navi33, (0, reg::SDMA0_F32_CNTL)), (1, 0x589a));
+        // GC 11.5: the memory hub is 4 registers further, the rest where it was.
+        assert_eq!(chip_of((11, 5, 0)), Some(Strix));
+        assert_eq!([(11, 5, 1), (11, 5, 2), (11, 5, 3)].map(chip_of), [None; 3]);
+        assert!(Strix.third() && Strix.inside() && !Strix.bypasses());
+        assert_eq!((Strix.family(), Strix.sdma_engines(), Strix.sdma_fw()), (150, 1, "sdma_6_1_0"));
+        assert_eq!([0, 1, 4].map(|r| Strix.external_revision(0x150e, r)), [1, 0x11, 0x14]);
+        assert_eq!([(14, 0, 0), (15, 0, 0)].map(|v| Strix.clock(v)), [Some((0x2d, 0x2e)), Some((0x30, 0x31))]);
+        assert_eq!(SiennaCichlid.clock((15, 0, 0)), Some((0x102, 0x103)));
+        let (engine, hub) = Strix.display_versions();
+        assert!(display_engine(engine).is_some());
+        assert_eq!(memory_place(hub), Some((1, 0x9ec, 0x9ed, 0x9d7)));
+        use gc103::r;
+        for (reg, at) in [
+            (r::GCVM_L2_CNTL, 0x15c0),
+            (r::GCVM_L2_CNTL4, 0x15d8),
+            (r::GCVM_L2_CNTL5, 0x15de),
+            (r::GCVM_L2_PROTECTION_FAULT_STATUS, 0x15cc),
+            (r::GCVM_CONTEXT0_CNTL, 0x168c),
+            (r::GCVM_INVALIDATE_ENG0_REQ, 0x16af),
+            (r::GCVM_CONTEXT0_PAGE_TABLE_BASE_ADDR_LO32, 0x16f7),
+            (r::GCVM_CONTEXT0_PAGE_TABLE_END_ADDR_HI32, 0x1738),
+            (r::GCUTCL2_HARVEST_BYPASS_GROUPS, 0x15ba),
+            ((0, reg::GCMC_VM_MX_L1_TLB_CNTL), 0x1683),
+            ((0, reg::GCMC_VM_AGP_TOP), 0x167e),
+            ((0, reg::GCMC_VM_SYSTEM_APERTURE_LOW_ADDR), 0x1681),
+        ] {
+            assert_eq!(place(Strix, reg), (0, at));
+        }
+        assert_eq!(place(Strix, r::RLC_RLCS_BOOTLOAD_STATUS).1, 0x4e7e);
+        assert_eq!(place(Strix, (0, reg::SDMA0_F32_CNTL)), (1, 0x589a));
         // GC 11's own are already at their place.
         use gc110::*;
         for own in [
@@ -2014,7 +2056,7 @@ mod tests {
         assert_eq!([0, 1, 2, 3, 4, 5, 6, 7].map(|s| chip_of((10, 3, s)).unwrap().inside()), [false, true, false, true, false, false, true, true]);
         assert_eq!([0, 1, 2, 3, 4, 5, 6, 7].map(|s| chip_of((10, 3, s)).unwrap().bypasses()), [false, true, false, true, false, false, false, false]);
         assert_eq!([SiennaCichlid, VanGogh, Rembrandt, Raphael, Mendocino].map(|c| c.family()), [143, 144, 146, 149, 151]);
-        assert_eq!([VanGogh, Rembrandt, Raphael, Mendocino, BeigeGoby].map(|c| c.clock().unwrap().0), [0x25, 0x25, 0x2d, 0x25, 0x102]);
+        assert_eq!([VanGogh, Rembrandt, Raphael, Mendocino, BeigeGoby].map(|c| c.clock((13, 0, 0)).unwrap().0), [0x25, 0x25, 0x2d, 0x25, 0x102]);
         assert_eq!(Rembrandt.external_revision(0x1681, 2), 0x20);
         assert_eq!(Rembrandt.external_revision(0x164d, 2), 3);
         assert_eq!([SiennaCichlid, NavyFlounder, DimgreyCavefish, BeigeGoby, Raphael].map(|c| c.external_revision(0, 1)), [0x29, 0x33, 0x3d, 0x47, 2]);

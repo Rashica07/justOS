@@ -42,7 +42,7 @@ pub fn golden(chip: Chip) -> &'static [Golden] {
         Chip::Navi10 => gc101::GOLDEN_NAVI10,
         Chip::Navi12 => gc101::GOLDEN_NAVI12,
         Chip::Navi14 => gc101::GOLDEN_NAVI14,
-        Chip::Navi31 | Chip::Navi32 | Chip::Navi33 => gc110::GOLDEN,
+        Chip::Navi31 | Chip::Navi32 | Chip::Navi33 | Chip::Strix => gc110::GOLDEN,
         Chip::Phoenix | Chip::Phoenix2 => gc110::GOLDEN_INSIDE,
         // In several parts: `golden9`.
         _ => &[],
@@ -785,6 +785,7 @@ mod tests {
         assert_eq!(words(Chip::Phoenix), words(Chip::Navi31));
         assert_eq!(golden(Chip::Navi32), golden(Chip::Navi31));
         assert_ne!(golden(Chip::Phoenix), golden(Chip::Navi31));
+        assert_eq!(golden(Chip::Strix), golden(Chip::Navi31));
     }
 
     #[test]

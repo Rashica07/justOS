@@ -7,7 +7,7 @@ for the RX 5000 (RDNA1: navi10, navi12, navi14). The *_mec2 files of these two
 are identical to *_mec, so they are not here.
 For the RX 7000 (RDNA3) and the graphics of the Ryzen 7040 and 8040: gc_11_0_0
 (Navi 31), gc_11_0_3 (Navi 32), gc_11_0_2 (Navi 33), gc_11_0_1 and gc_11_0_4
-(Ryzen), sdma_6_0_* and smu_13_0_*.
+(Ryzen), sdma_6_0_* and smu_13_0_*; for the Ryzen AI 9: gc_11_5_0, sdma_6_1_0.
 For the Vega cards (vega10, vega12, vega20) and the graphics of the Ryzen 2000
 to 5000 (raven, raven2, picasso, renoir, green_sardine); the *_mec2 files of the
 last two are identical to *_mec, so they are not here.
@@ -162,6 +162,20 @@ File: amdgpu/gc_11_0_4_pfp.bin
   sha256 e475f7e1afd6d475c164f109446bdb76c37bb02db45b945fe17ceb7a80cd984f
 File: amdgpu/gc_11_0_4_rlc.bin
   sha256 257ced82d7bec41249b06592ee0c44fb8f9262de2c6af9c52dc6f6a8a702063e
+File: amdgpu/gc_11_5_0_imu.bin
+  sha256 469add57cafead90ab1953d6039cd8e39bc50dfd78aa5fd78f019ccf66a0af41
+File: amdgpu/gc_11_5_0_me.bin
+  sha256 338019a1fcdab39729e3f492ffc9f5970c2c81b12c8a4f431494ca28cfdadedf
+File: amdgpu/gc_11_5_0_mec.bin
+  sha256 5e022bae6638967d82e2b1077e3024f52bc83b3cb850aa31fba51469c7517c4c
+File: amdgpu/gc_11_5_0_mes1.bin
+  sha256 c0ae823eb2f3801ba4f0115ff79711ed90a21e224a1f6b430b65ff5496f4225f
+File: amdgpu/gc_11_5_0_mes_2.bin
+  sha256 f1ba70e8f45f0f1eb1c5a450b766adf5fc4f772c255d49a64682a6577153f5db
+File: amdgpu/gc_11_5_0_pfp.bin
+  sha256 82ccf0265d841351183b011a79422799431f0c11f6d11165d64d7dfe404bda31
+File: amdgpu/gc_11_5_0_rlc.bin
+  sha256 0dc8b6ef5530a4a53938c8baa0d49cd458607d95233237859fa98d44feb3e985
 File: amdgpu/green_sardine_ce.bin
   sha256 3bba10cff48ec51eb63e78078456596258c9fea2e8b38d91d02be66c0aca70fd
 File: amdgpu/green_sardine_me.bin
@@ -346,6 +360,8 @@ File: amdgpu/sdma_6_0_2.bin
   sha256 16c374344d2894da751f7028f9ec1f7520035fa9548d8c750d99a00a4afa86c7
 File: amdgpu/sdma_6_0_3.bin
   sha256 d47ac4db523aa35d77b27d57c35d4c04f431229dec6c0d667c36d98b985a6933
+File: amdgpu/sdma_6_1_0.bin
+  sha256 85f9f3714de68eee74cdf4852d709bc36a5c73a00e943b707bc2ce10d6b7bab4
 File: amdgpu/sienna_cichlid_ce.bin
   sha256 156769265ed26c8cb14902a13e14871732245daeffb793bdf394c1bd3de76f00
 File: amdgpu/sienna_cichlid_me.bin

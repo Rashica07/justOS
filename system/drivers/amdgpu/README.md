@@ -69,6 +69,12 @@ Nelle RX 7000 e nei Ryzen 7040 e 8040 (GC 11) cambia di più (`src/gc110.rs`):
 - l'hub della memoria del motore grafico si prepara solo dopo l'avvio;
 - i firmware sono `gc_11_0_*.bin`, `sdma_6_0_*.bin` e `smu_13_0_*.bin`.
 
+I Ryzen AI 9 (Strix Point, GC 11.5.0, Radeon 880M e 890M) sono come i Ryzen
+7040, con l'hub della memoria quattro registri più avanti, i valori iniziali
+delle schede e i loro firmware (`gc_11_5_0_*.bin`, `sdma_6_1_0.bin`). Gli altri
+Ryzen AI (GC 11.5.1 e 11.5.2) no: i sorgenti da cui viene questo codice (Linux
+6.8) non li conoscono.
+
 Non sono offerti ai programmi GDS e OA (il transform feedback di Mesa
 probabilmente li vuole: non verificato), le code compute e MES e l'opzione
 `CONFORMANT_TRUNC_COORD`. Le velocità dichiarate sono quelle nominali.
@@ -182,7 +188,7 @@ copia su una chiavetta).
 ## Le altre schede AMD
 
 Tutte le altre schede video AMD (GCN più vecchie, RDNA4 / RX 9000 e le
-grafiche dei Ryzen AI) sono prese dalla regola `pci-vendor 1002 03`: il driver
+grafiche degli altri Ryzen AI) sono prese dalla regola `pci-vendor 1002 03`: il driver
 legge la generazione dalla tabella di discovery, tiene lo schermo del firmware col nome giusto e
 accende i monitor se conosce il motore video, ma non avvia il motore grafico.
 

@@ -1,6 +1,6 @@
 //! The driver for AMD Radeon RX 6000 graphics (RDNA2: Navi 21, 22, 23, 24),
 //! RX 5000 (RDNA1: Navi 10, 12, 14), RX 7000 (RDNA3), RX Vega and Radeon VII,
-//! and those inside the Ryzen 2000 to 9000.
+//! and those inside the Ryzen 2000 to 9000 and AI 9 (Strix Point).
 //!
 //! What it does today:
 //!
@@ -49,7 +49,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Stat
 
 justdrv::driver! {
     name: "amdgpu",
-    version: "0.16.0",
+    version: "0.17.0",
     probe: probe,
 }
 
@@ -713,6 +713,7 @@ impl Gpu {
                 );
                 let own = match self.chip {
                     c if c.first() => (10, 1),
+                    Chip::Strix => (11, 5),
                     c if c.third() => (11, 0),
                     c if c.ninth() => (9, gc.1),
                     _ => (10, 3),
