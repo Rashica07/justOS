@@ -221,6 +221,8 @@ static void application(void)
     static const GUID iid_language2 = {0x6a47e5b5,0xd94d,0x4886,{0xa4,0x04,0xa5,0xa5,0xb9,0xd5,0xb4,0x94}};
     static const GUID iid_keyboard = {0x3a3f9b56,0x6798,0x4bbc,{0x83,0x3e,0x0f,0x34,0xb1,0x7c,0x65,0xff}};
     HRESULT (WINAPI *activate)(hstring, IUnknown **) = (void *)GetProcAddress(GetModuleHandleA("combase.dll"), "RoActivateInstance");
+    static const GUID iid_agile = {0x94ea2b94,0xe9cc,0x49e0,{0xc0,0xff,0xee,0x64,0xca,0x8f,0x5b,0x90}};
+    IUnknown *marshaler = NULL, *agile = NULL;
     IUnknown *app, *languages, *list = NULL, *maker, *language = NULL, *two = NULL, *caps = NULL, *keys = NULL;
     INT64 token = 0;
     hstring s = NULL, first = NULL;
@@ -233,6 +235,8 @@ static void application(void)
         ok(((HRESULT (WINAPI *)(void *, void *, INT64 *))VTBL(app)[11])(app, app, &token) == S_OK && token, "told of the last errors");
         ok(((HRESULT (WINAPI *)(void *, INT64))VTBL(app)[12])(app, token) == S_OK, "and no more");
     }
+    ok(CoCreateFreeThreadedMarshaler(NULL, &marshaler) == S_OK && marshaler &&
+       IUnknown_QueryInterface(marshaler, &iid_agile, (void **)&agile) == S_OK && agile, "a marshaler of any apartment");
     ok(SUCCEEDED(factory(L"Windows.Globalization.ApplicationLanguages", &iid_languages, (void **)&languages)) && languages, "ApplicationLanguages");
     if (languages)
     {

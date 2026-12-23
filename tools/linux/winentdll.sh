@@ -170,6 +170,8 @@
 #  - winui3-windows-zz-start.patch: what WinUI asks for as a program starts:
 #    CoreApplication, the program's languages, whether there is a keyboard
 #    (twinapi.appcore, windows.globalization, windows.ui);
+#  - winui3-windows-zz-agile.patch: the free-threaded marshaler is an
+#    IAgileObject (combase): .NET's WinRT asked for one without end;
 #  - winui3-windows-zz-coreui.patch: CoreUICreate, which WinUI opens a port for
 #    Visual Studio with (coremessaging), and user32's function 2582;
 #  - winui3-windows-zz-ports.patch: the context sent with an ALPC request comes

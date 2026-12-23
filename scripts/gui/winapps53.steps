@@ -39,10 +39,9 @@ wait 10
 # A library that is there and does not load: what came just before.
 serial ./sh -c "echo unloaded; grep -a -E 'initialization failed|init_failed|Attempt to load library|failed to load|err:' /home/ptrun.log | sed 's/^[0-9a-f]*://; s/fixme/fxm/' | cut -c1-240 | sort | uniq -c | sort -rn | head -n 60"
 wait 5
-# The libraries that are in none of the places looked at, and who asks for an
-# interface without end.
-serial ./sh -c "echo absent; grep -a 'load_dll Failed to load' /home/ptrun.log | sed 's/.*Failed to load module//' | sort -u | cut -c1-160 | head -n 80; grep -a 'who:' /home/ptrun.log | cut -c1-200 | head -n 130"
-wait 30
+# The library a delayed import does not find: what came just before.
+serial ./sh -c "echo absent; grep -a -m1 -B 45 'ignoring exception c06d007' /home/ptrun.log | sed 's/fixme/fxm/' | cut -c1-200"
+wait 20
 serial ./sh -c "echo rest; grep -a -v -E 'winediag|init_peb|warn:module|AlpcGetHeaderSize|AlpcGetMessageAttribute|AlpcInitializeMess|GetCurrentProcessorNumberEx|ThreadIsIoPending|PROCESSOR_PERFORMANCE|EtwEventSetInformation|Windows.Data.Json|trace:|CreateFile2 Ign|IsApiContract|ftmarshaler_inner|:(Call|Ret) ' /home/ptrun.log | sed 's/fixme/fxm/' | cut -c1-240 | tail -n 420"
 wait 30
 serial ./sh -c "echo logs; find /usr/lib/wine /home /root -path '*PowerToys*' -name 'runner-log*' -exec tail -n 40 {} \; 2>/dev/null | cut -c1-240"
