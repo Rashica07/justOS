@@ -3,15 +3,21 @@ Who asks the free-threaded marshaler without end (PowerToys): to be taken out.
 diff --git a/dlls/combase/marshal.c b/dlls/combase/marshal.c
 --- a/dlls/combase/marshal.c
 +++ b/dlls/combase/marshal.c
-@@ -22,6 +22,7 @@
+@@ -19,9 +19,13 @@
+  * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
+  */
+ 
++#include <stdarg.h>
  #include <assert.h>
  
  #define COBJMACROS
++#include "windef.h"
++#include "winbase.h"
 +#include "winternl.h"
  #include "objbase.h"
  
  #include "dcom.h"
-@@ -177,6 +178,31 @@
+@@ -177,6 +181,31 @@
      return hr;
  }
  
@@ -43,7 +49,7 @@ diff --git a/dlls/combase/marshal.c b/dlls/combase/marshal.c
  static HRESULT WINAPI ftmarshaler_inner_QueryInterface(IUnknown *iface, REFIID riid, void **obj)
  {
      struct ftmarshaler *marshaler = impl_ft_from_IUnknown(iface);
-@@ -192,6 +218,7 @@
+@@ -192,6 +221,7 @@
      else
      {
          FIXME("No interface for %s\n", debugstr_guid(riid));
