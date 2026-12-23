@@ -3643,6 +3643,24 @@ impl Desktop {
                         l.damage(before.union(&w.bounds()));
                     }
                 }
+                // A window its program made bigger or smaller by itself: its
+                // top left corner stays, if there is room.
+                let grown: Vec<(u32, (i32, i32))> =
+                    self.windows.iter_mut().filter_map(|w| w.app.take_grown().map(|s| (w.id, s))).collect();
+                for (id, (cw, ch)) in grown {
+                    let Some(r) = self.window(id).map(|w| w.rect) else { continue };
+                    let work = self.work_area_on(self.monitor_of(r));
+                    let Some(w) = self.window_mut(id) else { continue };
+                    let before = w.bounds();
+                    if !w.zoomed() && w.snapped.is_none() {
+                        let (ow, oh) = Window::outer_size(cw, ch);
+                        let (ow, oh) = (ow.min(work.w), oh.min(work.h));
+                        let x = r.x.min(work.right() - ow).max(r.x.min(work.x));
+                        let y = r.y.min(work.bottom() - oh).max(r.y.min(work.y));
+                        w.rect = Rect::new(x, y, ow, oh);
+                    }
+                    l.damage_over(before.union(&w.bounds()));
+                }
                 // A window its program moved over the one it belongs to.
                 let moved: Vec<(u32, u64, (i32, i32))> =
                     self.windows.iter_mut().filter_map(|w| w.app.take_place().map(|at| (w.id, w.app.parent(), at))).collect();

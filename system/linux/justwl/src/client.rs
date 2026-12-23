@@ -326,6 +326,10 @@ struct Top {
     popups: Vec<u32>,
     /// The size last asked for (0: the client chooses).
     asked: (i32, i32),
+    /// When the desktop asked for that, and the size of the window at its
+    /// last commit (see [`grows_itself`]).
+    asked_at: u64,
+    was: (i32, i32),
     /// The program asked to be maximised (a Windows program saved so):
     /// it is told it is, filling the desktop's window.
     maximized: bool,
@@ -1306,6 +1310,8 @@ impl Client {
                     max: (0, 0),
                     popups: Vec::new(),
                     asked: (0, 0),
+                    asked_at: 0,
+                    was: (0, 0),
                     maximized: false,
                     iconic: Iconic::No,
                     nc: None,
@@ -1793,6 +1799,23 @@ impl Client {
         if t.win.is_none() && t.xdg.acked && *mapped {
             self.map_window(id);
         }
+        if self.windows {
+            self.grow(id);
+        }
+    }
+
+    /// Tells the desktop of a Windows program that gave its window another
+    /// size by itself (`SetWindowPos`: a dialog showing its details).
+    fn grow(&mut self, id: u32) {
+        let now = self.window_size(id);
+        let Some(Surface { role: Role::Top(t), mapped: true, .. }) = self.surfs.get_mut(&id) else { return };
+        let Some(win) = &t.win else { return };
+        let was = core::mem::replace(&mut t.was, now);
+        let still = t.iconic == Iconic::No && !t.maximized && !iconic_size(now.0, now.1);
+        if still && grows_itself(was, now, t.asked, crate::sys::uptime_ms().saturating_sub(t.asked_at)) {
+            crate::debug!("the program's own size: {now:?}, was {was:?}");
+            bridge::resize(win.lock().handle, now.0, now.1);
+        }
     }
 
     fn commit_popup(&mut self, id: u32) {
@@ -2193,8 +2216,12 @@ impl Client {
                 }
             }
             Input::Resize(w, h) => {
+                let now = self.window_size(t);
                 let Some(Surface { role: Role::Top(top), .. }) = self.surfs.get_mut(&t) else { return };
                 let before = core::mem::replace(&mut top.asked, (w, h));
+                if (before, now) != ((w, h), (w, h)) {
+                    top.asked_at = crate::sys::uptime_ms();
+                }
                 if let Some(win) = &top.win {
                     win.lock().area = (w, h);
                 }
@@ -2547,6 +2574,14 @@ fn import(s: &mut Surface, b: &Buf, damage: Rect) -> bool {
     }
     s.opaque = opaque;
     full
+}
+
+/// Whether a window that was `was` big and is `now` got that size from its
+/// program: not the size the desktop asked for, `ago` ms before, nor the one
+/// a program with sizes of its own (a terminal's cells) makes of it.
+fn grows_itself(was: (i32, i32), now: (i32, i32), asked: (i32, i32), ago: u64) -> bool {
+    const ANSWER_MS: u64 = 1500;
+    was != (0, 0) && was != now && now != asked && (asked == (0, 0) || ago > ANSWER_MS)
 }
 
 /// The frame a Windows program draws around a window, as Wine does under
@@ -2998,6 +3033,8 @@ mod tests {
             max: (0, 0),
             popups: Vec::new(),
             asked: (0, 0),
+            asked_at: 0,
+            was: (0, 0),
             maximized: false,
             iconic: Iconic::No,
             nc: None,
@@ -3064,5 +3101,14 @@ mod tests {
         let moved: Vec<_> = calls.iter().filter(|c| c.0 == wb::PLACE).map(|c| (c.1[0], c.1[1], c.1[2])).collect();
         assert_eq!(moved, [(2, 1, 300 | 250 << 32)]);
         assert!(calls.iter().all(|c| c.0 != wb::PARENT), "still its owner's");
+    }
+
+    #[test]
+    fn sizes_of_the_programs_own() {
+        assert!(!grows_itself((0, 0), (200, 100), (0, 0), 9000), "it just opened");
+        assert!(grows_itself((200, 100), (200, 300), (200, 100), 9000));
+        assert!(grows_itself((200, 100), (200, 300), (0, 0), 9000), "before the desktop asked for any");
+        assert!(!grows_itself((200, 100), (640, 480), (640, 480), 9000), "a late answer");
+        assert!(!grows_itself((200, 100), (640, 476), (640, 480), 20), "whole lines of text");
     }
 }

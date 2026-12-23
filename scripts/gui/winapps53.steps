@@ -25,16 +25,23 @@ wait 15
 serial cd sys:/usr/bin
 serial ./sh -c "ls -d /home/.wine/drive_c/Program*Files/PowerToys/PowerToys.*exe /home/.wine/drive_c/Program*Files/PowerToys/*FindMyMouse*"
 wait 3
-serial export WINEDEBUG=err+all,fixme+all,warn+module,trace+alpc,warn+alpc,warn+dcomp
+serial cd sys:/usr/lib/wine
+serial ./wine64 reg add "HKCU\\Software\\Wine\\Debug" /v RelayFromInclude /d "CoreMessagingXP.dll" /f
+wait 10
+serial cd sys:/usr/bin
+serial export WINEDEBUG=err+all,fixme+all,warn+module,trace+alpc,warn+alpc,warn+dcomp,PowerToys.Settings.exe:+relay
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'C:\Program Files\PowerToys\PowerToys.exe' --open-settings 2>/home/ptrun.log; echo ptrun-ended=$?" &
-wait 90
+wait 120
 shot powertoys
 serial ./sh -c "echo missing; grep -a -E 'import_dll|not found|Failed to find library|unimplemented|could not load|entry point' /home/ptrun.log | sed 's/^[0-9a-f]*://; s/fixme/fxm/' | cut -c1-260 | sort | uniq -c | sort -rn | head -n 120"
 wait 10
 # A library that is there and does not load: what came just before.
 serial ./sh -c "echo unloaded; grep -a -E 'initialization failed|init_failed|Attempt to load library|failed to load|err:' /home/ptrun.log | sed 's/^[0-9a-f]*://; s/fixme/fxm/' | cut -c1-240 | sort | uniq -c | sort -rn | head -n 60"
 wait 5
-serial ./sh -c "echo rest; grep -a -v -E 'winediag|init_peb|warn:module|AlpcGetHeaderSize|AlpcGetMessageAttribute|AlpcInitializeMess|GetCurrentProcessorNumberEx|ThreadIsIoPending|PROCESSOR_PERFORMANCE|EtwEventSetInformation|Windows.Data.Json|CreateFile2 Ign' /home/ptrun.log | sed 's/fixme/fxm/' | cut -c1-240 | tail -n 700"
+# What the library that gives up called before that, on its thread.
+serial ./sh -c "echo calls; t=$(grep -a -m1 'Call .*RaiseFailFastException' /home/ptrun.log | cut -c1-5); grep -a -n $t /home/ptrun.log | grep -a -m1 -B 260 'Call .*RaiseFailFastException' | sed 's/fixme/fxm/' | cut -c1-200"
+wait 15
+serial ./sh -c "echo rest; grep -a -v -E 'winediag|init_peb|warn:module|AlpcGetHeaderSize|AlpcGetMessageAttribute|AlpcInitializeMess|GetCurrentProcessorNumberEx|ThreadIsIoPending|PROCESSOR_PERFORMANCE|EtwEventSetInformation|Windows.Data.Json|CreateFile2 Ign|:(Call|Ret) ' /home/ptrun.log | sed 's/fixme/fxm/' | cut -c1-240 | tail -n 700"
 wait 10
 serial ./sh -c "echo logs; find /usr/lib/wine /home /root -path '*PowerToys*' -name 'runner-log*' -exec tail -n 40 {} \; 2>/dev/null | cut -c1-240"
 wait 5

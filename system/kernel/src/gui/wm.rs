@@ -494,6 +494,11 @@ pub trait App {
     }
     /// The window, minimised, was brought back.
     fn restored(&mut self) {}
+    /// The program gave its window's content another size by itself: asked
+    /// once.
+    fn take_grown(&mut self) -> Option<(i32, i32)> {
+        None
+    }
     /// The program wants its content this size now (once). Only a
     /// program's window that opened minimised, as small as its caption.
     fn take_resize(&mut self) -> Option<(i32, i32)> {

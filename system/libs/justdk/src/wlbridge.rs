@@ -79,6 +79,9 @@ pub const MINIMIZE: u64 = 0x4a57_000f;
 /// it is when it is open already).
 pub const PLACE: u64 = 0x4a57_0010;
 pub const NO_PLACE: u64 = 0x8000_0000_8000_0000;
+/// `[handle, width, height]`: the program made its window's content this
+/// size by itself (units).
+pub const RESIZE: u64 = 0x4a57_0011;
 pub const POINTER_FREE: u64 = 0;
 pub const POINTER_LOCKED: u64 = 1;
 pub const POINTER_CONFINED: u64 = 2;

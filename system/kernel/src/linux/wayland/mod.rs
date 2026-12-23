@@ -270,6 +270,15 @@ pub fn ioctl(b: &Arc<Bridge>, req: u64, arg: u64) -> i64 {
             }
             None => -err::ENOENT,
         },
+        wb::RESIZE => match b.win(w[0]) {
+            Some(win) => {
+                let (cw, ch) = ((w[1] as i32).clamp(1, MAX_W), (w[2] as i32).clamp(1, MAX_H));
+                win.lock().grown = Some((cw, ch));
+                crate::dev::input::wake_gui_soon();
+                0
+            }
+            None => -err::ENOENT,
+        },
         wb::CLOSE => {
             let gone = {
                 let mut wins = b.wins.lock();
@@ -399,6 +408,7 @@ fn create(b: &Arc<Bridge>, w: &[u64; 8]) -> i64 {
         minimize_asked: None,
         refit: false,
         resize_to: None,
+        grown: None,
         inset: (0, 0, 0, 0),
         inset_seen: ((0, 0, 0, 0), 0),
         constraint: wb::POINTER_FREE,

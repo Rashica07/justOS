@@ -236,6 +236,13 @@ pub fn request_move(h: u64) {
     }
 }
 
+/// The program gave its window another size.
+pub fn resize(h: u64, w: i32, ht: i32) {
+    if h != 0 {
+        call(wb::RESIZE, &mut [h, w as u64, ht as u64, 0, 0, 0, 0, 0]);
+    }
+}
+
 pub fn request_minimize(h: u64, on: bool) {
     if h != 0 {
         call(wb::MINIMIZE, &mut [h, on as u64, 0, 0, 0, 0, 0, 0]);
