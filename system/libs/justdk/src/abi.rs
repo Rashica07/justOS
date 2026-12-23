@@ -731,6 +731,10 @@ pub struct KernelApi {
     /// gives it (Meteor Lake and later: Mesa needs it), copied. To be called
     /// before `i915_register`.
     pub i915_hwconfig: unsafe extern "C" fn(device: u32, table: *const u8, len: usize) -> Status,
+    /// Registers an NVIDIA GPU that runs programs' command buffers; programs
+    /// see it as a Linux nouveau render node. The descriptor lives as long as
+    /// the driver.
+    pub nouveau_register: unsafe extern "C" fn(device: u32, desc: *const NouveauDesc) -> Status,
 }
 
 // ----------------------------------------------------------------------------
@@ -978,6 +982,71 @@ pub struct AmdgpuDesc {
 // SAFETY: the context belongs to the driver, whose calls are thread-safe.
 unsafe impl Send for AmdgpuDesc {}
 unsafe impl Sync for AmdgpuDesc {}
+
+// ----------------------------------------------------------------------------
+// NVIDIA graphics
+
+/// A buffer of commands: `bytes` at `addr` in the channel's address space.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct NouveauPush {
+    pub addr: u64,
+    pub bytes: u32,
+    pub _pad: u32,
+}
+
+/// A new channel in an address space: its number (1 and on) or an error.
+pub type NouveauChannelCreate = unsafe extern "C" fn(ctx: *mut c_void, vm: u32) -> Status;
+/// Its jobs are done first.
+pub type NouveauChannelDestroy = unsafe extern "C" fn(ctx: *mut c_void, channel: u32);
+/// Runs buffers of commands, in order; `done` as for [`AmdgpuVmMap`].
+pub type NouveauSubmit = unsafe extern "C" fn(
+    ctx: *mut c_void,
+    channel: u32,
+    pushes: *const NouveauPush,
+    count: usize,
+    done: GpuDone,
+    cookie: *mut c_void,
+) -> Status;
+
+/// An NVIDIA GPU's description and calls (see
+/// [`KernelApi::nouveau_register`]). Memory and address spaces work as for
+/// [`AmdgpuDesc`]; the `flags` of an [`AmdgpuMap`] are the kind of its pages.
+#[repr(C)]
+pub struct NouveauDesc {
+    pub ctx: *mut c_void,
+    pub pci_device: u32,
+    pub pci_revision: u32,
+    pub chipset: u32,
+    /// Clusters, texture units and pixel units of the graphics engine.
+    pub gpcs: u32,
+    pub tpcs: u32,
+    pub rops: u32,
+    /// What programs may use of an address space ends here, and a part of
+    /// it is the driver's.
+    pub va_end: u64,
+    pub private_start: u64,
+    pub private_end: u64,
+    /// Video memory programs may use, and the part the processor reaches,
+    /// at physical address `visible_phys` + offset.
+    pub vram_size: u64,
+    pub visible_size: u64,
+    pub visible_phys: u64,
+    pub vm_create: AmdgpuVmCreate,
+    pub vm_destroy: AmdgpuVmDestroy,
+    pub mem_alloc: AmdgpuAlloc,
+    pub mem_free: AmdgpuFree,
+    pub vm_map: AmdgpuVmMap,
+    pub channel_create: NouveauChannelCreate,
+    pub channel_destroy: NouveauChannelDestroy,
+    pub submit: NouveauSubmit,
+    /// The GPU's clock in nanoseconds.
+    pub clock: AmdgpuClock,
+}
+
+// SAFETY: the context belongs to the driver, whose calls are thread-safe.
+unsafe impl Send for NouveauDesc {}
+unsafe impl Sync for NouveauDesc {}
 
 // ----------------------------------------------------------------------------
 // Cameras

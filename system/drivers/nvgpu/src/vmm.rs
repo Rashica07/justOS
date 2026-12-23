@@ -175,6 +175,29 @@ pub fn window<C: Card>(card: &C, pool: &mut Pool, bytes: u64) -> Option<u64> {
     (card.flush() && invalidate(card, dir, true)).then_some(inst)
 }
 
+/// What a window that goes through page tables shows at `va`, if that is
+/// video memory.
+pub fn shown<C: Card>(card: &C, va: u64) -> Option<u64> {
+    let window = card.rd(0x1704);
+    let read = |at: u64| card.vrd(at) as u64 | (card.vrd(at + 4) as u64) << 32;
+    if window & 0xb000_0000 != 0x8000_0000 {
+        return None;
+    }
+    let dir = read(((window & 0x0fff_ffff) as u64) << 12 | 0x200) & 0xff_ffff_f000;
+    let small = card.rd(0x10_0c80) & 1;
+    let (reach, large) = (27 - small, 17 - small);
+    let tables = read(dir + (va >> reach) * 8);
+    let within = va & ((1 << reach) - 1);
+    // The small pages' table is in the high half, the large ones' in the low.
+    for (table, shift) in [(tables >> 32, 12), (tables & 0xffff_ffff, large)] {
+        let entry = if table & 3 == 1 { read((table >> 4 << 12) + (within >> shift) * 8) } else { 0 };
+        if entry & 1 != 0 {
+            return (entry >> 33 & 3 == 0).then_some(((entry & 0xffff_fff0) << 8) + (within & ((1 << shift) - 1)));
+        }
+    }
+    None
+}
+
 pub fn open_window<C: Card>(card: &C, inst: u64, maxwell: bool) -> bool {
     card.wr(0x1704, 0x8000_0000 | (inst >> 12) as u32);
     if maxwell {

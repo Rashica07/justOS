@@ -546,6 +546,20 @@ mod tests {
         assert!(vmm::open_window(&fake, inst, true));
         assert_eq!(fake.reg(0x1704), 0x8000_0000 | (inst >> 12) as u32);
         assert_eq!(fake.reg(0x10_0cb8) as u64, dir >> 8);
+
+        // Read back, with small pages too, as a firmware could have it.
+        for at in [0, (1 << 28) + 0x1_2344] {
+            assert_eq!(vmm::shown(&fake, at), Some(at));
+        }
+        assert_eq!(vmm::shown(&fake, (1 << 28) + (1 << 17)), None);
+        let mut space = vmm::Space::new(&fake, &mut pool).unwrap();
+        assert!(space.map(&fake, &mut pool, 0x40_3000, 0x123_4000, PAGE, false));
+        fake.set(0x1704, 0);
+        assert_eq!(vmm::shown(&fake, 0x40_3010), None);
+        vmm::join(&fake, inst, space.dir, vmm::END);
+        fake.set(0x1704, 0x8000_0000 | (inst >> 12) as u32);
+        assert_eq!(vmm::shown(&fake, 0x40_3010), Some(0x123_4010));
+        assert_eq!(vmm::shown(&fake, 0x40_4000), None);
     }
 
     use crate::work::{self, Clear, Core, Done, Target, HANG_MS};
@@ -617,6 +631,15 @@ mod tests {
             assert_eq!(*fake.list.borrow(), [127]);
             assert_eq!(core.notes, [""; 0]);
         }
+    }
+
+    #[test]
+    fn a_trial() {
+        let model = gr::model(Chip(0x117)).unwrap();
+        let words = work::trial(model, (0x12_3456_7000, 5), (0x1_0000_2000, 6));
+        assert_eq!(words[..7], [0x2001_0000, 0xb097, 0x2004_06c0, 0x12, 0x3456_7000, 5, 0x1000_f010]);
+        assert_eq!(words[7..13], [0x2001_8000, 0xb0b5, 0x2006_8102, 1, 0x2000, 0x1000]);
+        assert_eq!((words[15], words[17]), (1, 6));
     }
 
     #[test]

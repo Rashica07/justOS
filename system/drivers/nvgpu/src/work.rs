@@ -74,6 +74,53 @@ pub struct Units {
     pub rops: u32,
 }
 
+/// A command: `count` values for the registers from `at` on, of the class on
+/// a subchannel.
+fn method(subchannel: u32, at: u32, count: u32) -> u32 {
+    0x2000_0000 | count << 16 | subchannel << 13 | at >> 2
+}
+
+/// Fills `pages` pages from `to` with one value, by the copy engine.
+fn fill(class: u32, to: u64, pages: u32, value: u32) -> [u32; 15] {
+    const COPY: u32 = 4;
+    [
+        method(COPY, 0, 1),
+        class,
+        method(COPY, 0x408, 6),
+        (to >> 32) as u32,
+        to as u32,
+        PAGE as u32,
+        PAGE as u32,
+        PAGE as u32 / 4,
+        pages,
+        method(COPY, 0x700, 3),
+        value,
+        0,
+        // Each 32-bit pixel is the first constant.
+        3 << 16 | 4,
+        method(COPY, 0x300, 1),
+        // Pixels remapped, many lines, plain layout, written out.
+        1 << 10 | 1 << 9 | 1 << 8 | 1 << 7 | 1 << 2 | 2,
+    ]
+}
+
+/// Commands like a program's: the 3D engine writes the first value at one
+/// place, the copy engine fills the page at another with the second.
+pub fn trial(model: &Model, first: (u64, u32), second: (u64, u32)) -> Vec<u32> {
+    let mut words = alloc::vec![
+        method(0, 0, 1),
+        model.classes[2],
+        // A short report once everything before is done.
+        method(0, 0x1b00, 4),
+        (first.0 >> 32) as u32,
+        first.0 as u32,
+        first.1,
+        0x1000_f010,
+    ];
+    words.extend_from_slice(&fill(model.classes[4], second.0, 1, second.1));
+    words
+}
+
 /// Empties video memory with a channel of its own.
 pub struct Clear {
     ring: Ring,
@@ -86,30 +133,10 @@ impl Clear {
     /// Fills whole pages with zeros.
     pub fn clear<C: Card>(&mut self, card: &C, at: u64, bytes: u64) -> bool {
         const LINES: u64 = 1 << 18;
-        const SUBCHANNEL: u32 = 4;
-        let method = |at: u32, count: u32| 0x2000_0000 | count << 16 | SUBCHANNEL << 13 | at >> 2;
         for first in (0..bytes / PAGE).step_by(LINES as usize) {
             let to = at + first * PAGE;
             let lines = (bytes / PAGE - first).min(LINES) as u32;
-            let words = [
-                method(0, 1),
-                self.class,
-                method(0x408, 6),
-                (to >> 32) as u32,
-                to as u32,
-                PAGE as u32,
-                PAGE as u32,
-                PAGE as u32 / 4,
-                lines,
-                method(0x700, 3),
-                0,
-                0,
-                // Each 32-bit pixel is the first constant.
-                3 << 16 | 4,
-                method(0x300, 1),
-                // Pixels remapped, many lines, plain layout, written out.
-                1 << 10 | 1 << 9 | 1 << 8 | 1 << 7 | 1 << 2 | 2,
-            ];
+            let words = fill(self.class, to, lines, 0);
             for (at, &w) in (self.commands..).step_by(4).zip(&words) {
                 card.vwr(at, w);
             }

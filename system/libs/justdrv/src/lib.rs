@@ -885,6 +885,13 @@ pub fn amdgpu_register(device: u32, desc: &'static AmdgpuDesc) -> Status {
     unsafe { (api().amdgpu_register)(device, desc) }
 }
 
+/// Registers an NVIDIA GPU that runs programs' command buffers (see
+/// `NouveauDesc`); programs see it as a Linux nouveau render node.
+pub fn nouveau_register(device: u32, desc: &'static NouveauDesc) -> Status {
+    // SAFETY: kernel call with a valid descriptor.
+    unsafe { (api().nouveau_register)(device, desc) }
+}
+
 /// Registers a camera; returns its number or an error.
 pub fn camera_register(device: u32, desc: &'static CameraDesc) -> Status {
     // SAFETY: kernel call with a valid descriptor.

@@ -6,9 +6,11 @@
 //!   card's real name;
 //! * reads the chip (its family and code name from the PMC_BOOT registers)
 //!   and checks it is awake (the engines out of reset, the PTIMER clock
-//!   running).
+//!   running);
 //! * from Kepler to Ampere drives the display engine: finds the monitors and
-//!   sets their modes (`heads.rs`).
+//!   sets their modes (`heads.rs`);
+//! * on Kepler and the first Maxwell starts the graphics engine and offers it
+//!   to programs (`engine.rs`).
 //!
 //! Running commands on the GPU needs NVIDIA's GSP firmware on Turing and
 //! newer, and so do the monitors from Ada on. The work runs on its own
@@ -19,6 +21,7 @@
 
 extern crate alloc;
 
+mod engine;
 mod heads;
 
 use alloc::boxed::Box;
@@ -162,6 +165,7 @@ impl Gpu {
             justdrv::info!("nvgpu stage 4: this chip keeps the firmware's screen; its monitors cannot be driven yet");
             return Ok(());
         }
-        heads::start(self).map_err(|e| format!("stage 4 failed: {e}; the firmware's screen stays"))
+        let memory = heads::start(self).map_err(|e| format!("stage 4 failed: {e}; the firmware's screen stays"))?;
+        engine::start(self, memory)
     }
 }

@@ -208,8 +208,9 @@ pub fn engine_memory<R: Regs>(r: &R, chip: Chip) -> (u64, u64) {
 
 /// Picks video memory for the display engine and the picture: the largest
 /// part under `end` that `busy` (start and size) leaves free. Gives the
-/// engine's place, the picture's and the picture's size.
-pub fn place(end: u64, engine: u64, busy: &[(u64, u64)]) -> Option<(u64, u64, u64)> {
+/// engine's place, the picture's and the picture's size; `share` leaves half
+/// of the part to others.
+pub fn place(end: u64, engine: u64, busy: &[(u64, u64)], share: bool) -> Option<(u64, u64, u64)> {
     const MIB: u64 = 1 << 20;
     // The first and the last megabytes hold things of the firmware's.
     let (start, end) = (16 * MIB, end.checked_sub(16 * MIB)?);
@@ -221,7 +222,7 @@ pub fn place(end: u64, engine: u64, busy: &[(u64, u64)]) -> Option<(u64, u64, u6
         .max_by_key(|g| g.1)?;
     let picture = at + engine.next_multiple_of(MIB);
     // Four 4K monitors side by side fit in this.
-    let room = (at + room).checked_sub(picture)?.min(256 * MIB) & !0xffff;
+    let room = (at + if share { room / 2 } else { room }).checked_sub(picture)?.min(256 * MIB) & !0xffff;
     (room >= 16 * MIB).then_some((at, picture, room))
 }
 
@@ -232,12 +233,13 @@ mod tests {
     #[test]
     fn places() {
         const M: u64 = 1 << 20;
-        assert_eq!(place(256 * M, 0x3_0000, &[]), Some((16 * M, 17 * M, 223 * M)));
+        assert_eq!(place(256 * M, 0x3_0000, &[], false), Some((16 * M, 17 * M, 223 * M)));
         // Around the firmware's picture, in the larger half.
-        assert_eq!(place(256 * M, 0x3_0000, &[(0, 32 * M)]), Some((32 * M, 33 * M, 207 * M)));
-        assert_eq!(place(256 * M, 0x3_0000, &[(200 * M, 8 * M), (0, 0)]), Some((16 * M, 17 * M, 183 * M)));
-        assert_eq!(place(8192 * M, 0x3_0000, &[(20 * M, 8 * M), (24 * M, 8 * M)]), Some((32 * M, 33 * M, 256 * M)));
-        assert_eq!(place(48 * M, 0x3_0000, &[(20 * M, 8 * M)]), None);
-        assert_eq!(place(M, 0, &[]), None);
+        assert_eq!(place(256 * M, 0x3_0000, &[(0, 32 * M)], false), Some((32 * M, 33 * M, 207 * M)));
+        assert_eq!(place(256 * M, 0x3_0000, &[(200 * M, 8 * M), (0, 0)], false), Some((16 * M, 17 * M, 183 * M)));
+        assert_eq!(place(8192 * M, 0x3_0000, &[(20 * M, 8 * M), (24 * M, 8 * M)], false), Some((32 * M, 33 * M, 256 * M)));
+        assert_eq!(place(48 * M, 0x3_0000, &[(20 * M, 8 * M)], false), None);
+        assert_eq!(place(M, 0, &[], false), None);
+        assert_eq!(place(256 * M, 0x3_0000, &[], true), Some((16 * M, 17 * M, 111 * M)));
     }
 }
