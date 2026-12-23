@@ -908,6 +908,16 @@ volta sola, serve dietro Applicazioni, la vista d'insieme e il blocco. I clic de
 messi in coda dal driver, così un clic rapido non si perde anche se la
 scrivania sta disegnando un'animazione.
 
+Ciò che sta fermo (lo sfondo, i widget, le finestre) è tenuto in una sola
+immagine grande come lo schermo (`desktop/backdrop.rs`): un fotogramma la
+copia e disegna solo ciò che si muove, cioè la barra, Applicazioni, un menu,
+una finestra trascinata o che si apre. `Looper::damage` dice che qualcosa è
+cambiato, e quella parte dell'immagine si ridipinge; `Looper::damage_over`
+che si è mosso solo qualcosa sopra. Nel dubbio si usa `damage`: costa di più,
+ma non lascia mai sullo schermo un disegno vecchio. Una finestra tutta
+coperta non si disegna. Se la memoria libera è meno di otto volte
+l'immagine, si disegna tutto ogni volta.
+
 La console di testo continua a esistere: con la grafica attiva è una griglia di
 80x25 caratteri che la finestra Terminale disegna, e la tastiera passa alla
 shell solo quando il Terminale è in primo piano.

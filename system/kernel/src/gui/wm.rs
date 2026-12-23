@@ -19,6 +19,7 @@ use crate::dev::input::{Key, KeyEvent};
 use alloc::boxed::Box;
 use alloc::format;
 use alloc::string::String;
+use alloc::vec;
 use alloc::vec::Vec;
 use justshell::wm::{handle_at, MIN_H, MIN_W};
 pub use justshell::wm::{Handle, Mode, R};
@@ -805,10 +806,7 @@ impl Window {
         let side = self.app.sidebar().min(body.w / 2);
         let split = (side > 0 && !full).then(|| self.split_panels(side));
         let own = self.app.own_title();
-        if own {
-            // No title row of the frame's to keep in step with the title.
-            self.drawn_title = self.app.title();
-        }
+        self.note_title(c, clip);
         if clip.overlaps(&self.bounds()) {
             // Dark glass: the blurred wallpaper under the tint, a white
             // line inside the edge and a lighter one along the top; for a
@@ -850,15 +848,7 @@ impl Window {
             let t = self.title_rect();
             let (lh, _) = text::metrics(Font::Strong15);
             let pill = self.controls();
-            // The title counts as drawn only when all of the title bar (on
-            // the screen) was: a repaint of a small part (the pointer
-            // passing over it) would otherwise put only a piece of a new
-            // title on the screen, and never repaint the bar for the rest.
             let title = self.app.title();
-            let shown = t.intersect(&c.bounds());
-            if clip.intersect(&shown) == shown {
-                self.drawn_title = title.clone();
-            }
             let mut room = split.map_or(pill.x, |(sp, _)| sp.right()) - t.x - 40;
             // The menus follow a long title at a third of the row
             // ([`menu_rects`](Self::menu_rects)): it ends before them.
@@ -927,6 +917,49 @@ impl Window {
         }
     }
 
+    /// The title counts as drawn only when all of the title bar (on the
+    /// screen) was: a repaint of a small part (the pointer passing over it)
+    /// would otherwise put only a piece of a new title on the screen, and
+    /// never repaint the bar for the rest.
+    fn note_title(&mut self, c: &Canvas, clip: Rect) {
+        let shown = self.title_rect().intersect(&c.bounds());
+        // A program with a title row of its own has none of the frame's to
+        // keep in step with the title.
+        if self.app.own_title() || clip.overlaps(&self.bounds()) && clip.intersect(&shown) == shown {
+            self.drawn_title = self.app.title();
+        }
+    }
+
+    /// Whether the window hides all that is under `area`: inside its frame,
+    /// or one of its panels, away from the round corners and the shadow.
+    pub fn hides(&self, c: &Canvas, area: Rect) -> bool {
+        let side = self.app.sidebar().min(self.body().w / 2);
+        if side > 0 && !self.full() {
+            let (sp, mp) = self.split_panels(side);
+            return c.covers_round_corners(sp, SIDE_RADS, area) || c.covers_round_corners(mp, MAIN_RADS, area);
+        }
+        if self.app.own_title() && self.app.title_colour().is_some_and(|c| c >> 24 != 0xFF) {
+            return false;
+        }
+        let rad = if self.full() { 0 } else { FRAME_RAD };
+        c.covers_round_corners(self.rect, [rad; 4], area)
+    }
+
+    /// Instead of [`draw`](Self::draw), when other windows hide all of it
+    /// inside `clip`: nothing is painted, but a program still hears its
+    /// size, its focus, and that its last picture was taken (it may be
+    /// waiting for that to make the next).
+    pub fn draw_hidden(&mut self, c: &mut Canvas, blur: &Canvas, focused: bool, clip: Rect) {
+        self.note_title(c, clip);
+        let body = self.body();
+        if self.app.ident() != 0 && clip.overlaps(&body) {
+            let saved = c.clip();
+            c.set_clip(Rect::EMPTY);
+            self.app.draw(c, body, blur, focused);
+            c.set_clip(saved);
+        }
+    }
+
     /// The pill of window buttons.
     fn draw_controls(&self, c: &mut Canvas, focused: bool) {
         let full = self.full();
@@ -988,17 +1021,51 @@ impl Window {
     }
 
     /// The window drawn on its own (for the animations): the picture and
-    /// where it goes on the screen.
-    pub fn snapshot(&mut self, blur: &Canvas, focused: bool) -> (Canvas, Rect) {
+    /// where it goes on the screen. `shown` is the screen as it is with all
+    /// of the window on it, when there is one: what of it nothing shows
+    /// through is copied from there, and only the edges are drawn.
+    pub fn snapshot(&mut self, blur: &Canvas, focused: bool, shown: Option<&Canvas>) -> (Canvas, Rect) {
         let b = self.bounds();
         let local_blur = blur.crop(b);
         let mut layer = Canvas::new_layer_at(b.w, b.h, blur.scale());
         let saved = self.rect;
         self.rect = self.rect.offset(-b.x, -b.y);
         let all = layer.bounds();
-        self.draw(&mut layer, &local_blur, focused, all);
+        // A program is told of each drawing: it gets one, of all of it.
+        let copied = shown.filter(|_| self.app.ident() == 0).map(|s| (s, self.solid()));
+        match copied {
+            Some((s, solid)) if solid.iter().all(|r| self.hides(&layer, *r) && s.bounds().intersect(&r.offset(b.x, b.y)) == r.offset(b.x, b.y)) => {
+                let (top, bottom) = (solid[0].y, solid[0].bottom());
+                let mut edges = vec![Rect::new(0, 0, all.w, top), Rect::new(0, bottom, all.w, all.h - bottom)];
+                let mut x = 0;
+                for r in &solid {
+                    layer.blit_opaque(s, r.x + b.x, r.y + b.y, *r);
+                    edges.push(Rect::new(x, top, r.x - x, bottom - top));
+                    x = r.right();
+                }
+                edges.push(Rect::new(x, top, all.w - x, bottom - top));
+                for e in edges.into_iter().filter(|e| !e.is_empty()) {
+                    layer.set_clip(e);
+                    self.draw(&mut layer, &local_blur, focused, e);
+                }
+                layer.reset_clip();
+            }
+            _ => self.draw(&mut layer, &local_blur, focused, all),
+        }
         self.rect = saved;
         (layer, b)
+    }
+
+    /// The parts of the frame between its round corners, left to right: the
+    /// whole width of it, or of each of its two panels.
+    fn solid(&self) -> Vec<Rect> {
+        let side = self.app.sidebar().min(self.body().w / 2);
+        let between = |r: Rect| Rect::new(r.x, r.y + FRAME_RAD, r.w, r.h - 2 * FRAME_RAD);
+        if side > 0 && !self.full() {
+            let (sp, mp) = self.split_panels(side);
+            return vec![between(sp), between(mp)];
+        }
+        vec![between(self.rect)]
     }
 
     /// The smallest frame: 460 x 320 for a window that can be resized (or

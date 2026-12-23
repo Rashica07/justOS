@@ -29,9 +29,11 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use core::cell::Cell;
 
+mod backdrop;
 mod keys;
 mod snip;
 mod shell;
+use backdrop::Backdrop;
 use keys::{draw_cheat, Cheat};
 pub(super) mod widgets;
 mod appwidget;
@@ -562,6 +564,8 @@ struct Desktop {
     main_at: usize,
     sharp: Canvas,
     blur: Canvas,
+    /// The wallpaper with the windows at rest on it, as one picture.
+    backdrop: Backdrop,
     windows: Vec<Window>,
     next_id: u32,
     drag: Option<Drag>,
@@ -822,7 +826,9 @@ impl Desktop {
         if let Some(i) = self.windows.iter().position(|w| w.id == id) {
             let before = self.focused();
             let win = self.windows.remove(i);
-            l.damage(win.bounds());
+            // The backdrop sees by itself which windows changed places or
+            // lost the focus.
+            l.damage_over(win.bounds());
             self.windows.push(win);
             // Its family comes along: the window it belongs to and the
             // dialogs, which go back above it (and the top one has the
@@ -841,10 +847,10 @@ impl Desktop {
             // The window that lost focus redraws its title.
             for f in [before, self.focused()].into_iter().flatten() {
                 if let Some(w) = self.window(f) {
-                    l.damage(w.bounds());
+                    l.damage_over(w.bounds());
                 }
             }
-            l.damage(self.clock_zone());
+            l.damage_over(self.clock_zone());
         }
     }
 
@@ -973,13 +979,19 @@ impl Desktop {
                 }
             }
         }
+        // On the screen as it is now, if nothing is over it: most of its
+        // picture is there already.
+        let kept = self.window(id).is_some_and(|w| self.backdrop.shows(id, w.bounds(), focused, l.changed())).then(|| self.backdrop.take()).flatten();
         let Some(win) = self.window_mut(id) else {
             self.blur = blur;
             return;
         };
-        let (snap, at) = win.snapshot(&blur, focused);
+        let (snap, at) = win.snapshot(&blur, focused, kept.as_ref());
         self.blur = blur;
-        l.damage(at);
+        if kept.is_some() {
+            self.backdrop.give(kept);
+        }
+        l.damage_over(at);
         self.fx.push(Fx { id, kind, anim: Anim::new(Fx::ms(kind)), snap, at, dock, last: at });
     }
 
@@ -1034,12 +1046,12 @@ impl Desktop {
         win.rect.h = full_h;
         let kind = String::from(win.app.kind());
         if let Some(prev) = self.windows.last() {
-            l.damage(prev.bounds());
+            l.damage_over(prev.bounds());
         }
         // A program that was starting has its window: its icon in the dock
         // is the window's now.
         if self.starting.iter().any(|s| s.kind == kind) {
-            l.damage(self.dock_zone());
+            l.damage_over(self.dock_zone());
             self.starting.retain(|s| s.kind != kind);
         }
         self.windows.push(win);
@@ -1048,8 +1060,8 @@ impl Desktop {
         }
         // A dialog brings its window up, right below it.
         self.restack(l);
-        l.damage(self.dock_zone());
-        l.damage(self.clock_zone());
+        l.damage_over(self.dock_zone());
+        l.damage_over(self.clock_zone());
         self.bounce_icon(&kind);
         id
     }
@@ -1107,12 +1119,12 @@ impl Desktop {
         if let Some(i) = self.windows.iter().position(|w| w.id == id) {
             let mut win = self.windows.remove(i);
             win.app.close();
-            l.damage(win.bounds());
+            l.damage_over(win.bounds());
         }
-        l.damage(self.dock_zone());
-        l.damage(self.clock_zone());
+        l.damage_over(self.dock_zone());
+        l.damage_over(self.clock_zone());
         if let Some(top) = self.windows.last() {
-            l.damage(top.bounds());
+            l.damage_over(top.bounds());
         }
     }
 
@@ -1125,9 +1137,9 @@ impl Desktop {
             self.start_fx(l, m, FxKind::Minimize);
         }
         if let Some(top) = self.windows.iter().rev().filter(|w| !going.contains(&w.id) && w.shown(self.space)).map(|w| w.bounds()).next() {
-            l.damage(top);
+            l.damage_over(top);
         }
-        l.damage(self.clock_zone());
+        l.damage_over(self.clock_zone());
     }
 
     /// Where window `id` goes maximised: its monitor above the bar (on
@@ -1460,7 +1472,7 @@ impl Desktop {
         let half = self.main_mon().w / 2;
         let mut snaps = Vec::new();
         for w in self.windows.iter_mut().filter(|w| !w.minimized) {
-            let (pic, at) = w.snapshot(&self.blur, Some(w.id) == focused);
+            let (pic, at) = w.snapshot(&self.blur, Some(w.id) == focused, None);
             snaps.push((w.id, shrink(pic, half), at, w.rect));
         }
         self.overview = Some(Overview { anim: Anim::new(460), closing: false, settled: false, snaps, held: None, follow: None });
@@ -1751,7 +1763,7 @@ impl Desktop {
     fn hop_again(&mut self, l: &mut Looper, key: &str) -> bool {
         let Some(kind) = self.starting.iter().find(|s| s.path == key).map(|s| s.kind.clone()) else { return false };
         self.bounce_icon(&kind);
-        l.damage(self.dock_zone());
+        l.damage_over(self.dock_zone());
         true
     }
 
@@ -1789,7 +1801,7 @@ impl Desktop {
                 let _ = (&s.note, &note_icon);
                 match s.icon {
                     Some(icon) if capsule => {
-                        l.damage(self.dock_zone());
+                        l.damage_over(self.dock_zone());
                         self.starting.push(Starting {
                             path: s.key,
                             kind: icon.clone(),
@@ -1865,7 +1877,7 @@ impl Desktop {
         if ended.is_empty() {
             return;
         }
-        l.damage(self.dock_zone());
+        l.damage_over(self.dock_zone());
         for &(i, gone) in ended.iter().rev() {
             let s = self.starting.remove(i);
             if gone && !self.crashed.contains(&s.pid) {
@@ -1873,7 +1885,7 @@ impl Desktop {
                 self.notify(l, s.label, text, s.icon);
             }
         }
-        l.damage(self.dock_zone());
+        l.damage_over(self.dock_zone());
     }
 
     fn launch(&mut self, l: &mut Looper, e: Launch) {
@@ -2015,9 +2027,9 @@ impl Desktop {
 
     fn show_popup(&mut self, l: &mut Looper, p: Popup) {
         if let Some(old) = self.popup.take() {
-            l.damage(self.popup_area(&old));
+            l.damage_over(self.popup_area(&old));
         }
-        l.damage(self.popup_area(&p));
+        l.damage_over(self.popup_area(&p));
         self.dock_menu = None;
         self.popup = Some(p);
     }
@@ -2150,7 +2162,7 @@ impl Desktop {
 
     fn close_popup(&mut self, l: &mut Looper) {
         if let Some(p) = self.popup.take() {
-            l.damage(self.popup_area(&p));
+            l.damage_over(self.popup_area(&p));
             if let Some((id, _)) = p.of {
                 if let Some(w) = self.window_mut(id) {
                     w.menu_open = None;
@@ -2563,13 +2575,16 @@ impl Desktop {
             return;
         }
         if held {
+            if let Some(Drag::Move(id, ..) | Drag::Resize(id, ..)) = self.drag {
+                self.backdrop.held = Some(id);
+            }
             match self.drag {
                 Some(Drag::Move(id, dx, dy)) => {
                     let area = self.screen();
                     let zone = if self.window(id).is_some_and(|w| w.app.resizable()) { self.snap_zone(x, y) } else { None };
                     if zone != self.snap_preview {
                         for r in [self.snap_preview, zone].into_iter().flatten() {
-                            l.damage(r.grow(4));
+                            l.damage_over(r.grow(4));
                         }
                         self.snap_preview = zone;
                     }
@@ -2597,7 +2612,7 @@ impl Desktop {
                             win.rect.y = (y - dy).clamp(0, area.bottom() - 60);
                         }
                         let after = win.bounds();
-                        l.damage(before.union(&after));
+                        l.damage_over(before.union(&after));
                     }
                     if new_drag.is_some() {
                         self.drag = new_drag;
@@ -2612,7 +2627,7 @@ impl Desktop {
                         win.rect = wm::from_r(r);
                         win.snapped = None;
                         let after = win.bounds();
-                        l.damage(before.union(&after));
+                        l.damage_over(before.union(&after));
                     }
                     return;
                 }
@@ -2659,7 +2674,7 @@ impl Desktop {
             }
         }
         if let Some(p) = &self.popup {
-            l.damage(p.rect);
+            l.damage_over(p.rect);
             // A window's menu open: over another of its titles, that one
             // opens, as in a menu bar.
             if let Some((id, m)) = p.of {
@@ -2713,8 +2728,8 @@ impl Desktop {
     /// The pointer moved while carrying files: the icon follows it, and the
     /// window or dock icon under it hears of them.
     fn carry_move(&mut self, l: &mut Looper, was: (i32, i32), x: i32, y: i32) {
-        l.damage(carry_rect(was.0, was.1));
-        l.damage(carry_rect(x, y));
+        l.damage_over(carry_rect(was.0, was.1));
+        l.damage_over(carry_rect(x, y));
         let Some(mut carry) = self.carry.take() else { return };
         let (ctrl, alt, _) = input::mods();
         carry.copy = ctrl || alt;
@@ -2752,7 +2767,7 @@ impl Desktop {
     /// the dock icon under the pointer, or back where they were.
     fn carry_drop(&mut self, l: &mut Looper, carry: Carry) {
         let (x, y) = self.mouse;
-        l.damage(carry_rect(x, y));
+        l.damage_over(carry_rect(x, y));
         // The window they came from forgets the press.
         if let Some(win) = self.window_mut(carry.from) {
             let body = win.body();
@@ -2762,7 +2777,7 @@ impl Desktop {
         if let Some(i) = carry.dock {
             let items = self.bar_items();
             let Some(item) = items.get(i) else { return };
-            l.damage(self.dock_zone());
+            l.damage_over(self.dock_zone());
             if item.kind == "trash" {
                 if let Err(e) = dnd::to_bin(&carry.paths) {
                     self.notify(l, String::from("Cestino"), e, String::from("trash"));
@@ -2871,13 +2886,14 @@ impl Desktop {
             }
             Some(Drag::Move(id, ..)) => {
                 if let Some(zone) = self.snap_preview.take() {
-                    l.damage(zone.grow(4));
+                    l.damage_over(zone.grow(4));
                     self.snap(l, id, zone);
                 }
             }
             _ => {}
         }
         self.drag = None;
+        self.backdrop.held = None;
     }
 
     // ------------------------------------------------------------------
@@ -3362,6 +3378,10 @@ impl View for Desktop {
         quit
     }
 
+    fn changed(&mut self, r: Rect) {
+        self.backdrop.changed(r);
+    }
+
     fn draw(&mut self, c: &mut Canvas, r: Rect) {
         self.paint(c, r);
         // The system stopped in another thread: its message stays on the
@@ -3708,7 +3728,7 @@ impl Desktop {
                 for (i, f) in self.fx.iter_mut().enumerate() {
                     let (r, _) = f.place();
                     let r = r.grow(2);
-                    l.damage(f.last.union(&r));
+                    l.damage_over(f.last.union(&r));
                     f.last = r;
                     if f.anim.done() {
                         finished.push(i);
@@ -3716,18 +3736,22 @@ impl Desktop {
                 }
                 for &i in finished.iter().rev() {
                     let f = self.fx.remove(i);
-                    l.damage(f.last.union(&f.at));
+                    l.damage_over(f.last.union(&f.at));
                     if f.kind == FxKind::Minimize {
                         if let Some(w) = self.window_mut(f.id) {
                             w.minimized = true;
                         }
-                        l.damage(self.dock_zone());
+                        // The next window has the focus now, and looks it.
+                        if let Some(w) = self.focused().and_then(|id| self.window(id)) {
+                            l.damage_over(w.bounds());
+                        }
+                        l.damage_over(self.dock_zone());
                     }
                 }
                 let area = self.popup.as_ref().map(|p| self.popup_area(p));
                 if let (Some(p), Some(area)) = (self.popup.as_mut(), area) {
                     if !p.settled {
-                        l.damage(area);
+                        l.damage_over(area);
                         p.settled = p.anim.done();
                     }
                 }
@@ -3762,7 +3786,7 @@ impl Desktop {
                     self.swipe_settle(l);
                 }
                 if let Some(a) = &self.space_hud {
-                    l.damage(ui::with_shadow(self.space_hud_rect()));
+                    l.damage_over(ui::with_shadow(self.space_hud_rect()));
                     if a.elapsed() > SPACE_HUD_MS {
                         self.space_hud = None;
                     }
@@ -3784,63 +3808,64 @@ impl Desktop {
         if let Some(s) = &self.snip {
             return s.draw(c, r);
         }
-        self.paint_desktop(c, r);
+        self.paint_kept(c, r);
     }
 
+    /// The desktop inside `r`, all of it drawn now.
     fn paint_desktop(&mut self, c: &mut Canvas, r: Rect) {
         if let Some(o) = &self.overview {
             self.draw_overview(c, o);
             return;
         }
+        match self.sliding() {
+            Some(off) => self.paint_sliding(c, r, off),
+            None => self.paint_under(c, r, None),
+        }
+        self.paint_over(c, r, None);
+    }
+
+    /// How far three fingers have moved the desktops: this one and the next
+    /// are side by side.
+    fn sliding(&self) -> Option<i32> {
+        self.swipe.as_ref().filter(|s| s.sideways && s.off != 0).map(|s| s.off)
+    }
+
+    /// The wallpaper, the widgets and the windows of two desktops, moved by
+    /// `off`.
+    fn paint_sliding(&mut self, c: &mut Canvas, r: Rect, off: i32) {
         c.blit(&self.sharp, r.x, r.y, r);
         self.draw_desk(c, r);
-        let clock_under = self.clock_covered();
-        if clock_under && r.overlaps(&self.clock_zone()) {
+        if self.clock_covered() && r.overlaps(&self.clock_zone()) {
             self.draw_clock(c);
         }
         let focused = self.focused();
-        let blur = &self.blur;
-        let fx = &self.fx;
-        let dragged = match self.drag {
-            Some(Drag::Move(id, ..)) => Some(id),
-            _ => None,
-        };
-        // Three fingers moving the desktops: this one and the next side by side.
-        let slide = self.swipe.as_ref().filter(|s| s.sideways && s.off != 0).map(|s| s.off);
         let (space, wide) = (self.space, self.w);
         for w in self.windows.iter_mut() {
-            if let Some(off) = slide {
-                let dx = match off {
-                    _ if w.minimized => None,
-                    _ if w.app.floating() => Some(0),
-                    _ if w.space == space => Some(off),
-                    o if o < 0 && w.space == space + 1 => Some(off + wide),
-                    o if o > 0 && w.space + 1 == space => Some(off - wide),
-                    _ => None,
-                };
-                if let Some(dx) = dx {
-                    w.rect.x += dx;
-                    if r.overlaps(&w.bounds()) && !fx.iter().any(|f| f.id == w.id) {
-                        let f = Some(w.id) == focused;
-                        w.draw(c, blur, f, r);
-                    }
-                    w.rect.x -= dx;
+            let dx = match off {
+                _ if w.minimized => None,
+                _ if w.app.floating() => Some(0),
+                _ if w.space == space => Some(off),
+                o if o < 0 && w.space == space + 1 => Some(off + wide),
+                o if o > 0 && w.space + 1 == space => Some(off - wide),
+                _ => None,
+            };
+            if let Some(dx) = dx {
+                w.rect.x += dx;
+                if r.overlaps(&w.bounds()) && !self.fx.iter().any(|f| f.id == w.id) {
+                    let f = Some(w.id) == focused;
+                    w.draw(c, &self.blur, f, r);
                 }
-                continue;
+                w.rect.x -= dx;
             }
-            if let (Some(zone), true) = (self.snap_preview, Some(w.id) == dragged) {
-                // Where the window will go, under it.
-                if r.overlaps(&zone.grow(4)) {
-                    c.blit_round(blur, zone, 22, ui::GLASS_LIGHT);
-                    // A dark edge over a light picture, a white one over a dark one.
-                    let edge = if ui::wants_ink(blur, zone) { WALL_SNAP_INK } else { WALL_SNAP };
-                    c.stroke_round(zone, 22, 2, edge);
-                }
-            }
-            if w.shown(self.space) && r.overlaps(&w.bounds()) && !fx.iter().any(|f| f.id == w.id) {
-                let f = Some(w.id) == focused;
-                w.draw(c, blur, f, r);
-            }
+        }
+    }
+
+    /// Draws what is over the windows at rest inside `r`: the one in the
+    /// user's hand (`lifted`), those on their way, the menus, the launchpad,
+    /// the dock.
+    fn paint_over(&mut self, c: &mut Canvas, r: Rect, lifted: Option<u32>) {
+        if let Some(id) = lifted {
+            self.draw_lifted(c, r, id);
         }
         for f in self.fx.iter_mut() {
             let (dst, opacity) = f.place();
@@ -3856,7 +3881,7 @@ impl Desktop {
             }
         }
         self.draw_dim(c);
-        if !clock_under && r.overlaps(&self.clock_zone()) {
+        if !self.clock_covered() && r.overlaps(&self.clock_zone()) {
             self.draw_clock(c);
         }
         self.draw_desk_over(c, r);
@@ -3957,6 +3982,7 @@ pub fn run(d: &mut Display) {
         main_at,
         sharp,
         blur,
+        backdrop: Backdrop::default(),
         windows: Vec::new(),
         next_id: 1,
         drag: None,
