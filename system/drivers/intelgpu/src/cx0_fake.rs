@@ -100,6 +100,11 @@ impl Fake {
     pub(super) fn cx0_clock(&self, ddi: u8) -> Option<u32> {
         let (_, _, clock) = regs(ddi);
         let (v, m) = (self.get(clock), self.cx0_master(ddi));
+        if self.tunnel(ddi) {
+            let select = v >> 12 & 15;
+            let runs = select >= 12 && v >> 10 & 1 != 0 && v >> 18 & 3 == 3 && self.get(regs(ddi).0) >> 11 & 1 != 0;
+            return runs.then(|| [162_000, 270_000, 540_000, 810_000][select as usize - 12]);
+        }
         let runs = v >> (28 - 4 * m) & 15 == 15 && v >> 12 & 15 == 8 && v >> 10 & 1 != 0;
         (runs && self.cx0_ready(ddi)).then(|| self.cx0_set(ddi))
     }
@@ -108,6 +113,15 @@ impl Fake {
     pub(super) fn cx0_picture(&self, ddi: u8, dp: bool, lanes: u32) {
         let (ctl, _, _) = regs(ddi);
         let v = self.get(ctl);
+        if self.tunnel(ddi) {
+            let way = if self.gen == Gen::Lnl { self.get(0x6_4000 + ddi as usize * 0x100) } else { v };
+            let width = [0, 0, 1, 9, 3][lanes as usize];
+            let said = self.get(0x6_4030 + ddi as usize * 0x100);
+            if self.cx0_owned(ddi) || !dp || way >> 28 & 3 != 3 || v >> 1 & 7 != width || v >> 18 & 3 != 0 || Some(said) != self.cx0_clock(ddi) {
+                self.bad(format!("DDI {ddi}: a tunnel with its buffer at {v:#x}, {said} kHz"));
+            }
+            return;
+        }
         let alt = self.plugs.borrow().iter().find(|p| p.ddi == ddi).map_or(0, |p| p.alt);
         if ddi >= 2 && !self.cx0_owned(ddi) || alt != 0 && lanes > alt {
             self.bad(format!("DDI {ddi}: {lanes} lanes of {alt}, or not the display's"));
@@ -320,7 +334,7 @@ impl Fake {
                         self.bad(format!("AUX {ch} without power"));
                     }
                     let usb = self.plugs.borrow().iter().any(|p| p.ddi == ch && p.alt != 0);
-                    if usb && !self.cx0_owned(ch) {
+                    if usb && v >> 11 & 1 == 0 && !self.cx0_owned(ch) {
                         self.bad(format!("AUX {ch}: the PHY is not the display's"));
                     }
                     self.aux(ch, v);
@@ -365,6 +379,12 @@ impl Fake {
             }
             if r == clock {
                 let asked = v & 0xAA << 24;
+                if v >> 19 & 1 != 0 && (self.get(ctl) >> 11 & 1 == 0 || v >> 12 & 15 < 12) {
+                    self.bad(format!("DDI {ch}: the tunnels' clock asked with {v:#x}"));
+                }
+                if lit && old >> 19 & 1 != 0 && v >> 19 & 1 == 0 {
+                    self.bad(format!("DDI {ch}: the tunnel's clock cut off while on"));
+                }
                 if v & 0x88 << 24 & !old != 0 && !self.cx0_ready(ch) || lit && (v ^ old) & 0xAA << 24 != 0 {
                     self.bad(format!("DDI {ch}: clocks {old:#x} to {v:#x}"));
                 }
@@ -374,7 +394,7 @@ impl Fake {
                 if v & 0x88 << 24 & !old != 0 && self.get(GRANTED + 4) >> 8 & 0x7FF < self.cx0_set(ch) / 1000 {
                     self.bad(format!("DDI {ch}: a clock faster than granted"));
                 }
-                self.put(r, v & !(0x55 << 24) | asked >> 1);
+                self.put(r, v & !(0x55 << 24 | 1 << 18) | asked >> 1 | (v >> 19 & 1) << 18);
                 return true;
             }
             for half in 0..2 {

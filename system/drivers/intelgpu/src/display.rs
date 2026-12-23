@@ -13,7 +13,8 @@
 //! `cdclk.rs`, several monitors on one plug in `hub.rs` and `mst.rs`, Meteor
 //! Lake's PHYs and PLLs in `cx0.rs` and the power it asks for in `demand.rs`.
 //!
-//! Left out on purpose: monitors behind Thunderbolt or USB4, laptop panels
+//! Left out on purpose: making Thunderbolt's tunnels (the firmware's job; a
+//! monitor behind one that is there lights), laptop panels
 //! the firmware did not light (their power sequence and backlight).
 
 use crate::clocks::{self, Drive, Gen, Pll};
@@ -980,12 +981,13 @@ impl<I: Io> Display<I> {
         let Some(tc) = p.tc else { return isr & p.hpd != 0 };
         let wired = isr & p.hpd != 0;
         let live = self.tc_live(gen, tc);
-        if live.tunnel && !p.tunnel {
-            let s = format!("{}: Thunderbolt or USB4: a monitor behind it is not reached", p.name(gen));
+        let tunnel = live.tunnel && !live.alt && !wired;
+        if tunnel && !p.tunnel {
+            let s = format!("{}: a monitor through Thunderbolt or USB4", p.name(gen));
             self.note(s);
         }
-        self.ports[port].tunnel = live.tunnel;
-        wired || live.alt
+        self.ports[port].tunnel = tunnel;
+        wired || live.alt || live.tunnel
     }
 
     /// Looks for monitors that came or went. Call it about once a second;
@@ -1014,7 +1016,7 @@ impl<I: Io> Display<I> {
                     self.tc_release(gen, i);
                 }
                 changed = true;
-            } else if live && self.ports[i].live && !self.link_up(i) {
+            } else if live && self.ports[i].live && (self.ports[i].tunnel != self.ports[i].plug.tunnel || !self.link_up(i)) {
                 self.dark(i);
                 self.probe(i);
                 changed = true;
@@ -1054,7 +1056,7 @@ impl<I: Io> Display<I> {
         }
         let (aux, ddc, dp, hdmi, live, plug) = {
             let p = &self.ports[port];
-            (p.aux, p.ddc, p.dp || p.plug.alt, p.hdmi, p.live, p.plug)
+            (p.aux, p.ddc, p.dp || p.plug.alt || p.plug.tunnel, p.hdmi, p.live, p.plug)
         };
         let mut found = None;
         if dp {
@@ -1100,7 +1102,7 @@ impl<I: Io> Display<I> {
             }
         }
         // HDMI, or an HDMI monitor on a passive DisplayPort adapter.
-        if found.is_none() && !plug.alt {
+        if found.is_none() && !plug.alt && !plug.tunnel {
             if let Some(m) = self.edid(|d, b| d.edid_gmbus(ddc, b)) {
                 found = Some((Sink::Tmds, m));
             } else if hdmi && !dp && live {
@@ -1141,6 +1143,8 @@ impl<I: Io> Display<I> {
     /// One message on a DisplayPort AUX channel: the reply code and data.
     fn aux(&self, ch: u8, cmd: u8, addr: u32, out: &[u8], want: usize) -> Option<(u8, Vec<u8>)> {
         let io = &self.io;
+        // Through the tunnel instead of the plug's own pins.
+        let tunnel = (self.ports.iter().any(|p| p.aux == ch && p.plug.tunnel) as u32) << 11;
         let len = if out.is_empty() { want } else { out.len() };
         let mut msg = vec![cmd << 4 | (addr >> 16) as u8 & 15, (addr >> 8) as u8, addr as u8];
         if len > 0 {
@@ -1165,7 +1169,7 @@ impl<I: Io> Display<I> {
             }
             // Busy, done, interrupt, both errors.
             const FLAGS: u32 = 1 << 30 | 1 << 28 | 1 << 25;
-            io.wr(ctl, ON | 1 << 29 | FLAGS | how | (msg.len() as u32) << 20);
+            io.wr(ctl, ON | 1 << 29 | FLAGS | how | tunnel | (msg.len() as u32) << 20);
             if !io.wait(ctl, ON, 0, 10_000) {
                 return None;
             }
@@ -1367,8 +1371,19 @@ impl<I: Io> Display<I> {
             }
             return;
         }
-        self.io.rmw(PW_AUX2, 0, 2 << (aux * 2));
         let tc = self.ports[port].tc;
+        if let Some(tc) = tc.filter(|_| self.ports[port].plug.tunnel) {
+            let at = typec::tunnel_aux(gen, tc);
+            self.io.rmw(AUX_CTL + aux as usize * 0x100, 1 << 30 | 1 << 28 | 1 << 25, 1 << 11);
+            self.io.rmw(PW_AUX2, 0, 2 << at);
+            // It may never come, if the tunnel is gone.
+            self.io.wait(PW_AUX2, 1 << at, 1 << at, 2000);
+            return;
+        }
+        if gen.ver() >= 11 && tc.is_some() {
+            self.io.rmw(AUX_CTL + aux as usize * 0x100, 1 << 30 | 1 << 28 | 1 << 25 | 1 << 11, 0);
+        }
+        self.io.rmw(PW_AUX2, 0, 2 << (aux * 2));
         if gen.ver() == 11 && tc.is_none() {
             self.io.rmw(combo(phy, 0, 12), 0, 1);
         }
@@ -2056,6 +2071,8 @@ impl<I: Io> Display<I> {
         } else if gen.cx0() {
             // If the PHY does not answer the training will tell.
             let _ = self.cx0_drive(p, link.rate, link.lanes, link.set.map(index));
+        } else if p.plug.tunnel {
+            // The levels are the tunnel's business.
         } else if let Some(tc) = p.tc {
             self.tc_drive(gen, tc, link.rate, 0, link.set.map(index));
         } else {
@@ -2081,7 +2098,7 @@ impl<I: Io> Display<I> {
         let base = ON | if hub { 1 << 27 } else { (enhanced as u32) << 18 };
         io.wr(tp, base);
         io.rd(tp);
-        if let Some(tc) = p.tc.filter(|_| gen == Gen::Adlp) {
+        if let Some(tc) = p.tc.filter(|_| gen == Gen::Adlp && !p.plug.tunnel) {
             self.tc_unreset(tc);
         }
         if gen.cx0() {

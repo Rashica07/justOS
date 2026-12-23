@@ -7,8 +7,9 @@
 //! and it hands it back once the monitor is gone.
 //!
 //! After the Linux i915 driver (MIT licensed): intel_tc.c, intel_ddi.c and
-//! intel_dpll_mgr.c. Left out: DisplayPort tunnelled through Thunderbolt or
-//! USB4, which needs a driver for the tunnels too. Meteor Lake's PHY is in
+//! intel_dpll_mgr.c. DisplayPort tunnelled through Thunderbolt or
+//! USB4 goes through the same port with the PHY left alone; making the tunnel
+//! is up to the firmware or to a driver of its own. Meteor Lake's PHY is in
 //! cx0.rs; how it is taken from the USB side is here.
 
 use super::*;
@@ -49,6 +50,24 @@ pub(crate) fn tc_of(gen: Gen, ddi: u8) -> Option<u8> {
     }
 }
 
+/// The PLL all the tunnels share.
+const TBT_PLL: usize = 0x4_6020;
+
+/// The choice of clock for a tunnel at `rate`; the lowest is the first.
+pub(super) fn tunnel_clock(rate: u32) -> u32 {
+    match rate {
+        0..=162_000 => 0xC,
+        270_000 => 0xD,
+        540_000 => 0xE,
+        _ => 0xF,
+    }
+}
+
+/// Where a tunnel's AUX channel has its power bits.
+pub(super) fn tunnel_aux(gen: Gen, tc: u8) -> u32 {
+    (if gen.ver() == 11 { 8 } else { 9 } + tc as u32) * 2
+}
+
 /// What the plug carries now.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(super) struct Live {
@@ -62,6 +81,8 @@ pub(super) struct Live {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) struct Plugged {
     pub alt: bool,
+    /// Inside Thunderbolt or USB4: the PHY is not the display's.
+    pub tunnel: bool,
     /// The pin assignment, A from 1; 0 on a legacy port.
     pub pins: u8,
     pub lanes: u32,
@@ -69,7 +90,7 @@ pub(super) struct Plugged {
 
 impl Default for Plugged {
     fn default() -> Plugged {
-        Plugged { alt: false, pins: 0, lanes: 4 }
+        Plugged { alt: false, tunnel: false, pins: 0, lanes: 4 }
     }
 }
 
@@ -219,9 +240,26 @@ impl<I: Io> Display<I> {
 
     /// Takes the PHY of a Type-C port over from the USB side; true at once
     /// on the other ports. Harmless when it is the display's already.
+    /// The monitor on this port is inside a tunnel and nowhere else.
+    pub(super) fn tunnelled(&self, gen: Gen, port: usize) -> bool {
+        let p = &self.ports[port];
+        let Some(tc) = p.tc else { return false };
+        let live = self.tc_live(gen, tc);
+        live.tunnel && !live.alt && self.io.rd(SDEISR) & p.hpd == 0
+    }
+
     pub(super) fn tc_connect(&mut self, gen: Gen, port: usize) -> bool {
         let (ddi, Some(tc)) = (self.ports[port].ddi, self.ports[port].tc) else { return true };
         let alt = self.tc_live(gen, tc).alt;
+        let tunnel = self.tunnelled(gen, port);
+        if self.ports[port].plug.tunnel != tunnel {
+            self.tc_release(gen, port);
+        }
+        if tunnel {
+            self.ports[port].plug = Plugged { tunnel, ..Plugged::default() };
+            self.aux_power(gen, port);
+            return true;
+        }
         if gen == Gen::Icl && !alt {
             self.aux_power(gen, port);
         }
@@ -285,6 +323,11 @@ impl<I: Io> Display<I> {
         if gen.cx0() {
             self.io.rmw(cx0::aux_ctl(gen, aux), cx0::AUX_POWER, 0);
             self.cx0_give(ddi);
+            self.ports[port].plug = Plugged::default();
+            return;
+        }
+        if self.ports[port].plug.tunnel {
+            self.io.rmw(PW_AUX2, 2 << tunnel_aux(gen, tc), 0);
             self.ports[port].plug = Plugged::default();
             return;
         }
@@ -354,6 +397,9 @@ impl<I: Io> Display<I> {
     /// Lanes, PLL, clock, power and lane modes: all that comes before the
     /// transcoder. `rate` 0: HDMI at `khz`.
     pub(super) fn tc_start(&self, gen: Gen, p: &Port, tc: u8, rate: u32, khz: u32, lanes: u32) -> Result<(), &'static str> {
+        if p.plug.tunnel {
+            return self.tunnel_start(gen, p.ddi, tc, rate);
+        }
         let io = &self.io;
         let dekel = gen.ver() >= 12;
         let want = dividers(dekel, rate != 0, if rate != 0 { rate } else { khz }).ok_or("no PLL setting")?;
@@ -378,8 +424,39 @@ impl<I: Io> Display<I> {
         Ok(())
     }
 
+    /// The clock of a monitor inside a tunnel, the same for all the ports;
+    /// the PHY belongs to Thunderbolt.
+    fn tunnel_start(&self, gen: Gen, ddi: u8, tc: u8, rate: u32) -> Result<(), &'static str> {
+        let io = &self.io;
+        if io.rd(TBT_PLL) >> 30 != 3 {
+            // 24 MHz, or 19.2 (38.4 counts as its half).
+            let (cfg, v) = match (gen.ver() >= 12, self.ref_khz == 24_000) {
+                (false, true) => (0x16_4100, [0x4000 << 10 | 0x151, 0x53]),
+                (false, false) => (0x16_4100, [0x7000 << 10 | 0x1A5, 0x53]),
+                (true, true) => (0x16_429C, [0x4000 << 10 | 0x43, 0]),
+                (true, false) => (0x16_429C, [0x3000 << 10 | 0x54, 0]),
+            };
+            io.rmw(TBT_PLL, 0, 1 << 27);
+            if !io.wait(TBT_PLL, 1 << 26, 1 << 26, 1000) {
+                return Err("the tunnels' PLL has no power");
+            }
+            io.wr(cfg, v[0]);
+            io.wr(cfg + 4, v[1]);
+            io.rmw(TBT_PLL, 0, ON);
+            if !io.wait(TBT_PLL, 1 << 30, 1 << 30, 1000) {
+                return Err("the tunnels' PLL did not lock");
+            }
+        }
+        io.wr(DDI_CLK_SEL + ddi as usize * 4, tunnel_clock(rate) << 28);
+        io.rmw(CLOCK_GATES, Self::tc_gate(tc), 0);
+        Ok(())
+    }
+
     fn tc_pll_stop(&self, gen: Gen, tc: u8) {
-        let r = Self::tc_pll_reg(gen, tc);
+        self.pll_down(Self::tc_pll_reg(gen, tc));
+    }
+
+    fn pll_down(&self, r: usize) {
         self.io.rmw(r, ON, 0);
         self.io.wait(r, 1 << 30, 0, 1000);
         self.io.rmw(r, 1 << 27, 0);
@@ -387,9 +464,16 @@ impl<I: Io> Display<I> {
     }
 
     pub(super) fn tc_clock_off(&self, gen: Gen, ddi: u8, tc: u8) {
+        let select = |d: u8| self.io.rd(DDI_CLK_SEL + d as usize * 4) >> 28;
+        let tunnel = select(ddi) >= tunnel_clock(0);
         self.io.rmw(CLOCK_GATES, 0, Self::tc_gate(tc));
         self.io.wr(DDI_CLK_SEL + ddi as usize * 4, 0);
-        self.tc_pll_stop(gen, tc);
+        if !tunnel {
+            self.tc_pll_stop(gen, tc);
+        } else if !self.ports.iter().any(|p| p.tc.is_some() && select(p.ddi) >= tunnel_clock(0)) {
+            // The tunnels share one PLL: this was the last.
+            self.pll_down(TBT_PLL);
+        }
     }
 
     fn tc_pll_write(&self, dekel: bool, tc: u8, want: TcPll) -> Result<(), &'static str> {

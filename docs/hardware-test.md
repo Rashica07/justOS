@@ -195,8 +195,14 @@ sua interruzione: segnala ritardi e consumo di batteria.
          riattaccarlo lo riporta; staccare tutto l'hub e riattaccarlo pure
    - [ ] un hub con un monitor solo si comporta come un cavo
    - [ ] il suono di due monitor con altoparlanti dietro lo stesso hub
-   - [ ] un dock Thunderbolt: il monitor non si accende (non è fatto), ma il
-         registro lo dice e il resto continua a funzionare
+   - [ ] un dock o un monitor Thunderbolt o USB4 (da Ice Lake in poi): se il
+         firmware fa il tunnel, il registro dice `a monitor through Thunderbolt
+         or USB4` e poi `lit`, e il monitor si accende; altrimenti resta spento
+         e il resto continua a funzionare. Segnare quale dei due, e il modello
+   - [ ] due monitor dietro due prese Thunderbolt: staccarne uno lascia
+         acceso l'altro
+   - [ ] sulla stessa presa, prima il dock Thunderbolt e poi un monitor USB-C
+         semplice, e al contrario: si accende ogni volta
 5. Monitor su AMD: HD 7700–7900, R7 240, 250, 260 e 360, R9 270, 280, 285, 290, 380, 390 e Fury, processori Kaveri, Kabini, Mullins, Carrizo e Stoney, RX 400 e 500, RX Vega, RX 5000, 6000 e 7000, Ryzen da 2000 a 7000 con grafica
    integrata, e Van Gogh. Mai provato su un computer vero: il codice ha visto solo una scheda finta. Le stesse prove del punto 4, e in più:
    - [ ] il registro dice `amdgpu display: engine (...), video BIOS of ... KiB

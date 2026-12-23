@@ -242,6 +242,19 @@ impl Fake {
     /// A Type-C DDI's clock, from its own PLL.
     fn tc_clock(&self, ddi: u8, tc: u8) -> Option<u32> {
         let gate = if tc < 3 { 12 + tc } else { 18 + tc };
+        let select = self.get(0x4_6100 + ddi as usize * 4) >> 28;
+        if self.tunnel(ddi) {
+            // The clock all the tunnels share: 8.1 GHz, or a fifth of that.
+            let cfg = self.get(if self.gen == Gen::Icl { 0x16_4100 } else { 0x16_429C }) as u64;
+            let reference = self.ref_khz.min(24_000) as u64;
+            let reference = if reference == 24_000 && self.ref_khz != 24_000 { 19_200 } else { reference };
+            let dco = (cfg & 0x3FF) * reference + (cfg >> 10) * reference / 0x8000;
+            let runs = self.get(0x4_6020) >> 30 == 3 && self.get(0x16_4280) >> gate & 1 == 0 && select >= 12;
+            if runs && dco != if self.gen == Gen::Icl { 8_100_000 } else { 1_620_000 } {
+                self.bad(format!("the tunnels' PLL at {dco} kHz"));
+            }
+            return runs.then(|| [162_000, 270_000, 540_000, 810_000][select as usize - 12]);
+        }
         let pll = self.get(if self.gen == Gen::Adlp { 0x4_6038 + tc as usize * 8 } else { 0x4_6030 + tc as usize * 4 });
         if self.get(0x4_6100 + ddi as usize * 4) != 8 << 28 || self.get(0x16_4280) >> gate & 1 != 0 || pll >> 30 != 3 {
             return None;
@@ -260,6 +273,11 @@ impl Fake {
             self.bad(format!("DDI {ddi}: its PLL at {dco} kHz"));
         }
         Some(((dco + div / 2) / div) as u32)
+    }
+
+    /// The port's monitor is inside a tunnel.
+    pub fn tunnel(&self, ddi: u8) -> bool {
+        self.plugs.borrow().iter().any(|p| p.ddi == ddi && p.tunnel)
     }
 
     /// Whether the Type-C block sleeps: its registers read as ones.
@@ -294,6 +312,12 @@ impl Fake {
 
     /// A Type-C port's part in a picture.
     fn tc_picture(&self, ddi: u8, tc: u8, dp: bool, lanes: u32) {
+        if self.tunnel(ddi) {
+            if self.owned(ddi, tc) || !dp {
+                self.bad(format!("DDI {ddi}: a tunnel's PHY taken"));
+            }
+            return;
+        }
         let alt = self.plugs.borrow().iter().find(|p| p.ddi == ddi).map_or(0, |p| p.alt);
         let (fia, i) = self.fia(tc);
         let mode = |ln: usize| if self.gen == Gen::Icl { self.get(0x16_83A0 + tc as usize * 0x1000 + ln * 0x400) } else { self.get(dkl(tc, ln, 0xA0)) } >> 6 & 3;
@@ -311,6 +335,10 @@ impl Fake {
     }
 
     fn io_power(&self, ddi: u8) -> bool {
+        if self.tunnel(ddi) {
+            // The PHY is not ours to power.
+            return self.get(0x4_5454) >> (ddi * 2) & 3 == 0;
+        }
         if self.gen == Gen::Bdw {
             return self.get(0x4_5404) >> 30 & 1 != 0;
         }
@@ -682,7 +710,17 @@ impl Fake {
                 self.bad(format!("AUX {ch}: {ctl:#x}"));
             }
         }
-        if self.gen.ver() >= 11 && !self.gen.cx0() && self.get(0x4_5444) >> (ch * 2) & 1 == 0 {
+        let tunnel = self.tunnel(ch);
+        let there = self.plugs.borrow().iter().any(|p| p.ddi == ch);
+        if self.gen.ver() >= 11 && there && (ctl >> 11 & 1 != 0) != tunnel {
+            // The wrong way: nobody hears.
+            return done(false, &[]);
+        }
+        let well = match tc_of(self.gen, ch).filter(|_| tunnel) {
+            Some(tc) => tc + if self.gen == Gen::Icl { 8 } else { 9 },
+            None => ch,
+        };
+        if self.gen.ver() >= 11 && !self.gen.cx0() && there && self.get(0x4_5444) >> (well * 2) & 1 == 0 {
             self.bad(format!("AUX {ch} without power"));
         }
         let n = (ctl >> 20 & 31) as usize;
@@ -885,7 +923,7 @@ impl Io for Rc<Fake> {
             // Power wells: the state follows the request.
             0x4_5404 | 0x4_5444 | 0x4_5454 => v = v & 0xAAAA_AAAA | (v & 0xAAAA_AAAA) >> 1,
             // PLLs.
-            0x4_6010 | 0x4_6014 | 0x4_6018 | 0x4_6030..=0x4_6054 if self.gen.ver() >= 11 => {
+            0x4_6010 | 0x4_6014 | 0x4_6018 | 0x4_6020 | 0x4_6030..=0x4_6054 if self.gen.ver() >= 11 => {
                 if v >> 31 != 0 && old >> 26 & 1 == 0 {
                     self.bad(format!("PLL {r:#x} started without power"));
                 }
@@ -903,7 +941,7 @@ impl Io for Rc<Fake> {
                 let ddi = (r - 0x6_4000 >> 8) as u8;
                 if let Some(tc) = tc_of(self.gen, ddi).filter(|_| v >> 31 != 0 && old >> 31 == 0) {
                     let held = self.gen == Gen::Adlp && self.tp(ddi) >> 31 != 0 && (0..2).any(|ln| self.get(dkl(tc, ln, 0x14)) != 0);
-                    if held || !self.owned(ddi, tc) && v & 1 << 6 == 0 {
+                    if !self.tunnel(ddi) && (held || !self.owned(ddi, tc) && v & 1 << 6 == 0) {
                         self.bad(format!("DDI {ddi} on with its PHY in reset or not the display's"));
                     }
                 }
@@ -1664,6 +1702,7 @@ const LAPTOPS: &[(Gen, u16, u32, u8, u8)] = &[
     (Gen::Icl, 0x8A52, 24_000, 2, 2),
     (Gen::Tgl, 0x9A49, 38_400, 3, 3),
     (Gen::Tgl, 0x9A49, 19_200, 3, 3),
+    (Gen::Tgl, 0x9A49, 24_000, 3, 3),
     (Gen::Adlp, 0x46A6, 38_400, 5, 3),
     (Gen::Mtl, 0x7D55, 38_400, 5, 3),
     (Gen::Lnl, 0x64A0, 38_400, 5, 3),
@@ -1711,18 +1750,64 @@ fn type_c_ports() {
 }
 
 #[test]
-fn thunderbolt_is_said_and_left_alone() {
-    for &(gen, device, reference, letter, ddi) in LAPTOPS {
+fn thunderbolt() {
+    for (&(gen, device, reference, letter, ddi), four_k) in LAPTOPS.iter().flat_map(|l| [(l, false), (l, true)]) {
         let f = Rc::new(Fake::new(gen, reference));
-        let plug = Plug { tunnel: true, ..dp(&f, ddi + 1, 0, 540_000) };
-        f.plugs.borrow_mut().push(plug);
+        let ((w, h), rate) = if four_k { ((3840, 2160), 540_000) } else { ((2560, 1440), 270_000) };
+        let plug = |i, tunnel, alt| {
+            let mut p = Plug { tunnel, alt, ..dp(&f, ddi + i, 0, 540_000) };
+            if four_k {
+                p.edid = edid(594_000, [3840, 4016, 4104, 4400], [2160, 2168, 2178, 2250], None);
+            }
+            p
+        };
+        let mut both = laptop(gen, device, letter);
+        both.children[0] = Child { letter, aux: Some(letter), ..both.children[1] };
+        // Any plug may carry DisplayPort, whatever the firmware's table says.
+        (both.children[1].dp, both.children[1].hdmi) = (false, true);
+        let start = f.r.borrow().clone();
+        let phy = |tc: u8| {
+            let (mg, dkl) = (0x16_8000 + tc as usize * 0x1000, 0x1000_0000 + ((tc as usize) << 16));
+            f.r.borrow().iter().any(|(r, v)| start.get(r).unwrap_or(&0) != v && ((mg..mg + 0x1000).contains(r) || (dkl..dkl + 0x1_0000).contains(r)))
+        };
+        let shared = || !gen.cx0() && f.get(0x4_6020) != 0;
         if gen == Gen::Icl {
             f.put(AWAKE, 1);
         }
-        let mut d = Display::new(f.clone(), laptop(gen, device, letter));
+        let first = plug(1, true, 0);
+        f.plugs.borrow_mut().push(first);
+        let mut d = Display::new(f.clone(), both);
+        assert_eq!(d.outputs(), [None, Some((w, h))], "{gen:?} {:#?}", d.notes);
         assert!(!d.poll() && !d.poll());
-        assert_eq!(d.outputs(), [None; 2]);
         assert_eq!(d.notes.iter().filter(|n| n.contains("Thunderbolt")).count(), 1, "{gen:?} {:#?}", d.notes);
+        assert!(show(&mut d, w, &[(1, 0, 0, w, h)]), "{gen:?} {:#?}", d.notes);
+        let lit = |port| (0..4).filter_map(|p| f.picture(p)).any(|p| p == (ddi + port, (w, h), (w, h)));
+        assert!(lit(1) && f.ddi_clock(ddi + 1) == Some(rate), "{gen:?} {:#?}", d.notes);
+        assert!(!phy(0) && !phy(1) && shared() != gen.cx0(), "{gen:?} {} {} {}", phy(0), phy(1), shared());
+        // Another; then the first goes, and the clock they share stays.
+        let second = plug(0, true, 0);
+        f.plugs.borrow_mut().push(second);
+        assert!(!d.poll() && d.poll());
+        assert!(show(&mut d, w * 2, &[(0, 0, 0, w, h), (1, w, 0, w, h)]), "{gen:?} {:#?}", d.notes);
+        assert!(lit(0) && lit(1));
+        f.plugs.borrow_mut().remove(0);
+        assert!(!d.poll() && d.poll());
+        assert!(lit(0) && f.ddi_clock(ddi + 1).is_none() && shared() != gen.cx0());
+        // The same port, now without a tunnel: the display's own again.
+        f.plugs.borrow_mut()[0] = plug(0, false, 4);
+        assert!(d.poll(), "{gen:?}");
+        assert!(!shared(), "{gen:?}");
+        assert!(show(&mut d, w, &[(0, 0, 0, w, h)]), "{gen:?} {:#?}", d.notes);
+        assert!(lit(0) && f.owned(ddi, 0));
+        // And back.
+        f.plugs.borrow_mut()[0] = plug(0, true, 0);
+        assert!(d.poll(), "{gen:?}");
+        assert!(!f.owned(ddi, 0));
+        assert!(show(&mut d, w, &[(0, 0, 0, w, h)]), "{gen:?} {:#?}", d.notes);
+        assert!(lit(0));
+        f.plugs.borrow_mut().clear();
+        assert!(!d.poll() && d.poll() && !shared());
+        assert_eq!(f.get(0x4_5444) >> 16, 0);
         clean(&f, &d.notes);
     }
 }
