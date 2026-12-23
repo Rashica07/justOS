@@ -363,7 +363,7 @@ per ognuna); se un driver le rifiuta, le rimette tutte alla risoluzione del
 principale. Anche `intelgpu` le accetta: ogni pipe accesa dal firmware ha
 la sua misura.
 
-`intelgpu` accende i monitor da solo, da Broadwell ad Arrow Lake: legge gli
+`intelgpu` accende i monitor da solo, da Broadwell a Lunar Lake: legge gli
 EDID (GMBUS per HDMI, canale AUX per DisplayPort), avvia i PLL, addestra il
 collegamento DisplayPort, divide il buffer fra le pipe, scala l'immagine
 quando il desktop non ha la misura del monitor e guarda una volta al secondo
@@ -402,10 +402,31 @@ Meteor Lake e Arrow Lake (dalla 0.8.0) hanno PHY e PLL nuovi: `cx0.rs` parla
 col PHY a messaggi (C10 sulle prese fisse, C20 su quelle Type-C) e gli dà la
 tabella di ogni frequenza; `demand.rs` dice al chip quanta banda e quanta
 tensione servono ai monitor accesi, prima di accenderli e dopo averli spenti.
-Suono, hub e 4K a 60 Hz come sugli altri. Il motore di rendering di questi
-chip prende lavoro solo dal firmware GuC: per ora disegna il processore.
-Scritto da i915 e provato solo sul modello dentro i test (`src/cx0_fake.rs`):
-nemmeno QEMU ha questo schermo.
+Suono, hub e 4K a 60 Hz come sugli altri. Scritto da i915 e provato solo sul
+modello dentro i test (`src/cx0_fake.rs`): nemmeno QEMU ha questo schermo.
+
+Lunar Lake (Core Ultra 200V, dalla 0.10.0) usa gli stessi PHY, ma sposta alcuni
+registri, accende a parte il blocco Type-C e ricava la frequenza della memoria
+del motore video dal PLL. Il driver sceglie solo le quattro frequenze interne
+che tengono fisso quel rapporto, le sole che la fonte usata (Linux 6.8) copre.
+Solo i monitor: il motore di rendering (Xe2) non parte. Provato solo sul
+modello dentro i test.
+
+Il motore di rendering di Meteor e Arrow Lake (dalla 0.9.0) prende lavoro dal GuC, un
+microcontrollore con un firmware di Intel (`/system/firmware/i915`, file non
+modificato, licenza accanto). `src/guc.rs` lo carica, gli descrive il motore e
+ci parla con due anelli di messaggi; `src/micro.rs` gli dà la memoria nella
+GTT globale. Se un batch si blocca, o il GuC smette di rispondere, il driver
+azzera GuC e motore e riparte. Provato solo contro un GuC finto dentro i test
+(`src/guc_fake.rs`), che controlla ogni messaggio ma non è il firmware vero.
+Limiti noti:
+
+- le frequenze le decide il chip: il driver non le alza e non le abbassa;
+- la 0.8.0 scriveva la GTT globale dalla finestra PCI, cosa che su Meteor Lake
+  può bloccare la macchina. Ora, se il BIOS lo permette, la scrive dove sta
+  in memoria. Linux per lo stesso motivo la aggiorna anche col motore di
+  copia, che qui non c'è: resta un rischio, da verificare su un computer vero;
+- solo il motore di rendering: niente copia, calcolo separato o video.
 
 Il suono sui monitor (`src/audio.rs`): quando accende un monitor che ha
 altoparlanti, o ne trova uno acceso dal firmware, il driver dà al codec la
@@ -1019,8 +1040,8 @@ della scheda non funzionano.
 | `vmsvga` | VMware SVGA II: VMware, VirtualBox VMSVGA | provato in QEMU |
 | `virtiogpu` | virtio GPU (2D), fino a 16 monitor | provato |
 | `cirrus` | Cirrus Logic GD5446 (QEMU `-vga cirrus`), 640x480 e 800x600 | provato in QEMU |
-| `intelgpu` | grafica integrata Intel, da Broadwell (Gen8) a Raptor Lake (Xe-LP), Atom compresi (Apollo, Gemini, Jasper, Elkhart Lake); per le altre Intel (Arc, Haswell e precedenti) solo schermo col nome giusto; su Meteor e Arrow Lake i monitor ma non il motore di rendering; Lunar Lake riconosciuta | tiene lo schermo del firmware col nome vero della scheda, legge il chip (GTT globale, memoria rubata, unità dai fusibili, frequenze, cosa mostra il display) fa eseguire comandi al motore di rendering (ring, contesto logico, execlists) e lo offre ai programmi come `/dev/dri/renderD129` (interfaccia i915, per iris e anv di Mesa, hasvk su Broadwell): uno spazio di indirizzi con tabelle a 4 livelli e un contesto per ogni VM, i batch dal thread del driver, reset del motore se un batch si blocca. Imposta le tabelle di cache (MOCS), le correzioni per gli errori noti dei chip e i registri che i programmi possono scrivere, come Linux. Da Broadwell ad Arrow Lake accende i monitor HDMI, DVI e DisplayPort, col suono e anche dietro un hub MST, cambia risoluzione e li affianca o duplica, anche sulle porte USB-C dei portatili da Ice Lake in poi (niente Thunderbolt). Ogni passo scrive `intelgpu stage N` nel registro. Lo schermo è provato su un nostro modello, il motore su GPU finte: niente provato su hardware |
-| `amdgpu` | AMD Radeon RX 6000 (RDNA2: Navi 21, 22, 23, 24; RX 6400–6950 XT); monitor anche su HD 7700–7900, R7 240, 250, 260 e 360, R9 270, 280, R9 285, 290, 380, 390 e Fury, RX 400 e 500, RX Vega, RX 5000 e 7000, sulla grafica integrata di Kaveri, Kabini, Mullins, Carrizo, Stoney e dei Ryzen da 2000 a 7000 e su Van Gogh; per le altre AMD (RX 9000, Ryzen più recenti) solo generazione e schermo | tiene lo schermo del firmware col nome vero della scheda, legge la memoria video e la tabella di discovery (versione e indirizzi di ogni blocco), avvia il processore di sicurezza (PSP) se dorme, apre il suo ring e gli passa la regione protetta (TMR) e i firmware di SMU, SDMA, CP e RLC (che poi avvia il motore grafico), fa eseguire comandi al motore SDMA 0 da un ring in memoria video, poi avvia il motore grafico (RLC, CP, ring GFX 0, tabelle delle pagine a 4 livelli, uno spazio di indirizzi per programma) e lo offre a radv e radeonsi di Mesa come `/dev/dri/renderD130` (`linux/amdgpu.rs` nel kernel). Accende i monitor (HDMI, DVI, DisplayPort, schermo del portatile) nella misura e disposizione chieste, con i programmi del BIOS video per i trasmettitori o, sui Ryzen 6000 e 7000 e sulle RX 7000, col microcontrollore del display (DMUB): provato solo contro una scheda finta. Se un lavoro non finisce in 10 secondi la GPU non si usa più fino al riavvio: non c'è il reset. Mancano code compute e SDMA per i programmi, video, gestione dei consumi. Dalla fase 9 in poi il codice del driver non è mai stato eseguito, nemmeno in emulazione (QEMU non ha una Radeon). Ogni passo scrive `amdgpu stage N` nel registro. Mai provato su hardware |
+| `intelgpu` | grafica integrata Intel, da Broadwell (Gen8) a Arrow Lake e, solo per i monitor, Lunar Lake; Atom compresi (Apollo, Gemini, Jasper, Elkhart Lake); per le altre Intel (Arc, Haswell e precedenti) solo schermo col nome giusto | tiene lo schermo del firmware col nome vero della scheda, legge il chip (GTT globale, memoria rubata, unità dai fusibili, frequenze, cosa mostra il display) fa eseguire comandi al motore di rendering (ring, contesto logico, execlists; su Meteor e Arrow Lake dal firmware GuC) e lo offre ai programmi come `/dev/dri/renderD129` (interfaccia i915, per iris e anv di Mesa, hasvk su Broadwell): uno spazio di indirizzi con tabelle a 4 livelli e un contesto per ogni VM, i batch dal thread del driver, reset del motore se un batch si blocca. Imposta le tabelle di cache (MOCS), le correzioni per gli errori noti dei chip e i registri che i programmi possono scrivere, come Linux. Da Broadwell a Lunar Lake accende i monitor HDMI, DVI e DisplayPort, col suono e anche dietro un hub MST, cambia risoluzione e li affianca o duplica, anche sulle porte USB-C dei portatili da Ice Lake in poi (niente Thunderbolt). Ogni passo scrive `intelgpu stage N` nel registro. Lo schermo è provato su un nostro modello, il motore su GPU finte: niente provato su hardware |
+| `amdgpu` | AMD Radeon RX 6000 (RDNA2: Navi 21, 22, 23, 24; RX 6400–6950 XT); monitor anche su HD 7700–7900, R7 240, 250, 260 e 360, R9 270, 280, R9 285, 290, 380, 390 e Fury, RX 400 e 500, RX Vega, RX 5000 e 7000, sulla grafica integrata di Kaveri, Kabini, Mullins, Carrizo, Stoney e dei Ryzen da 2000 a 7000 e AI 9 (Strix Point) e su Van Gogh; per le altre AMD (RX 9000, altri Ryzen AI) solo generazione e schermo | tiene lo schermo del firmware col nome vero della scheda, legge la memoria video e la tabella di discovery (versione e indirizzi di ogni blocco), avvia il processore di sicurezza (PSP) se dorme, apre il suo ring e gli passa la regione protetta (TMR) e i firmware di SMU, SDMA, CP e RLC (che poi avvia il motore grafico), fa eseguire comandi al motore SDMA 0 da un ring in memoria video, poi avvia il motore grafico (RLC, CP, ring GFX 0, tabelle delle pagine a 4 livelli, uno spazio di indirizzi per programma) e lo offre a radv e radeonsi di Mesa come `/dev/dri/renderD130` (`linux/amdgpu.rs` nel kernel). Accende i monitor (HDMI, DVI, DisplayPort, schermo del portatile) nella misura e disposizione chieste, con i programmi del BIOS video per i trasmettitori o, sui Ryzen 6000, 7000 e AI 9 e sulle RX 7000, col microcontrollore del display (DMUB): provato solo contro una scheda finta. Se un lavoro non finisce in 10 secondi la GPU non si usa più fino al riavvio: non c'è il reset. Mancano code compute e SDMA per i programmi, video, gestione dei consumi. Dalla fase 9 in poi il codice del driver non è mai stato eseguito, nemmeno in emulazione (QEMU non ha una Radeon). Ogni passo scrive `amdgpu stage N` nel registro. Mai provato su hardware |
 | `nvgpu` | NVIDIA, da Kepler (GTX 600) a Blackwell (RTX 50) | tiene lo schermo del firmware col nome vero della scheda e legge il chip (famiglia e nome in codice dai registri PMC_BOOT), controlla che sia sveglio (motori fuori dal reset, orologio PTIMER che avanza). Da Kepler ad Ampere (GTX 600 – RTX 30) accende i monitor (HDMI, DVI, DisplayPort, pannelli eDP), anche più d'uno, e cambia risoluzione: legge il BIOS video (connettori, script, limiti dei clock), addestra i link DisplayPort e programma il motore video (`evo` fino a Pascal, `nvd` da Volta). Da Ada (RTX 40) in poi i monitor passano dal firmware GSP di NVIDIA: resta lo schermo del firmware. Nessuna accelerazione. Provato solo su una scheda simulata nei test. Prende ogni scheda video NVIDIA con la regola `pci-vendor 10de 03`. Non provato su hardware |
 | `fbgeneric` | qualunque altra scheda (Intel, AMD, NVIDIA, Hyper-V, ATI di QEMU…): usa il framebuffer del firmware (GOP o VESA) | provato in QEMU (`ati-vga`) |
 

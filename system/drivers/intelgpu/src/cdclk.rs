@@ -41,6 +41,13 @@ const ADLP: [&[Rate]; 3] = [
 ];
 /// Meteor Lake's, with one crystal; some go through `squash` too.
 const MTL: &[Rate] = &[r(172_800, 2, 16), r(192_000, 2, 16), r(307_200, 2, 16), r(480_000, 2, 25), r(556_800, 2, 29), r(652_800, 2, 34)];
+/// Lunar Lake's that drop no pulse. The memory side of the display runs on
+/// the PLL itself there: with these it is at twice the core clock.
+const LNL: &[Rate] = &[r(307_200, 2, 16), r(480_000, 2, 25), r(556_800, 2, 29), r(652_800, 2, 34)];
+/// In each slice of the data buffer, how often it serves at least.
+const TRACKER: u32 = 7 << 16;
+/// Lunar Lake: the memory side's clock is the PLL's.
+const FROM_PLL: u32 = 1 << 25;
 /// Broadwell's, and Skylake's by its PLL (8.1 or 8.64 GHz), with the value
 /// that selects each in place of the divider.
 const BDW: &[Rate] = &[r(337_500, 2, 0), r(450_000, 0, 0), r(540_000, 1, 0), r(675_000, 3, 0)];
@@ -75,6 +82,7 @@ impl<I: Io> Display<I> {
             Gen::Rkl => RKL[by_ref],
             Gen::Adlp => ADLP[by_ref],
             Gen::Mtl => MTL,
+            Gen::Lnl => LNL,
             Gen::Ehl => &ICL[by_ref][..5],
             _ => ICL[by_ref],
         }
@@ -87,7 +95,31 @@ impl<I: Io> Display<I> {
             Some(Gen::Bdw) => self.bdw_cdclk().unwrap_or(0),
             // Some firmware leaves a wrong number beside the selection.
             Some(Gen::Skl) => self.skl_table().iter().find(|r| r.1 == v >> 26 & 3).map_or(0, |r| r.0),
+            Some(Gen::Lnl) => self.lnl_core_now(v),
             _ => (v & DECIMAL) * 500 + 1000,
+        }
+    }
+
+    /// Lunar Lake does not say it: from the PLL, its divider and the pulses.
+    fn lnl_core_now(&self, ctl: u32) -> u32 {
+        let s = self.io.rd(SQUASH);
+        let pulses = if s & ON != 0 { (s & 0xFFFF).count_ones() } else { 16 };
+        // In halves of the divider: 1, 1.5, 2 and 4.
+        self.ref_khz * (self.io.rd(PLL) & 0xFF) / [2, 3, 4, 8][(ctl >> 22 & 3) as usize] * pulses / 16
+    }
+
+    /// Lunar Lake: tells the data buffer how much faster than the core clock
+    /// the memory side runs, twice as much when both halves of the bus work
+    /// for one pipe.
+    pub(crate) fn track(&self, gen: Gen) {
+        let io = &self.io;
+        let core = self.lnl_core_now(io.rd(CDCLK_CTL));
+        if gen != Gen::Lnl || core == 0 {
+            return;
+        }
+        let ratio = (self.ref_khz * (io.rd(PLL) & 0xFF)).div_ceil(core) << (io.rd(MBUS_CTL) >> 31);
+        for s in BUFFER_SLICES {
+            io.rmw(s, TRACKER, (ratio - 1).min(7) << 16);
         }
     }
 
@@ -99,7 +131,7 @@ impl<I: Io> Display<I> {
     /// light again.
     fn clock_moves(&self) -> bool {
         let again = |l: &Lit| l.port.is_some_and(|p| !self.ports[p].internal && self.ports[p].plugged.is_some());
-        !self.clock_stuck && (matches!(self.chip.gen, Some(Gen::Adlp | Gen::Mtl)) || self.lit.iter().all(again))
+        !self.clock_stuck && (matches!(self.chip.gen, Some(Gen::Adlp | Gen::Mtl | Gen::Lnl)) || self.lit.iter().all(again))
     }
 
     /// The fastest pixel clock a pipe can have, in kHz.
@@ -118,7 +150,7 @@ impl<I: Io> Display<I> {
             return;
         }
         let Some(&rate) = self.rates().iter().find(|r| r.0 >= need) else { return };
-        if !matches!(gen, Gen::Adlp | Gen::Mtl) {
+        if !matches!(gen, Gen::Adlp | Gen::Mtl | Gen::Lnl) {
             while let Some(p) = self.lit.iter().find_map(|l| l.port) {
                 self.dark(p);
             }
@@ -139,7 +171,7 @@ impl<I: Io> Display<I> {
         let done = match gen {
             Gen::Bdw => self.bdw_core(rate),
             Gen::Skl => self.skl_core(rate),
-            Gen::Mtl => self.mtl_core(rate),
+            Gen::Mtl | Gen::Lnl => self.mtl_core(gen, rate),
             _ => self.icl_core(gen, rate),
         };
         self.cdclk_khz = self.clock_now();
@@ -214,13 +246,13 @@ impl<I: Io> Display<I> {
     }
 
     /// Only ever faster: first every pulse the new rate wants, then the PLL.
-    fn mtl_core(&self, (khz, _, ratio): Rate) -> Result<(), &'static str> {
+    fn mtl_core(&self, gen: Gen, (khz, _, ratio): Rate) -> Result<(), &'static str> {
         let io = &self.io;
         self.demand(khz, None);
         let write = |ratio: u32, pulses: u32| {
             let n = if pulses == 0 { 16 } else { pulses.count_ones() };
             io.wr(SQUASH, if pulses == 0 { 0 } else { ON | 15 << 24 | pulses });
-            io.wr(CDCLK_CTL, 7 << 19 | decimal(self.ref_khz * ratio / 2 * n / 16));
+            io.wr(CDCLK_CTL, 7 << 19 | if gen == Gen::Lnl { FROM_PLL } else { decimal(self.ref_khz * ratio / 2 * n / 16) });
         };
         let had = io.rd(PLL) & 0xFF;
         let pulses = squash(khz);
@@ -229,6 +261,7 @@ impl<I: Io> Display<I> {
             self.slide(ratio)?;
             write(ratio, pulses);
         }
+        self.track(gen);
         Ok(())
     }
 

@@ -156,9 +156,6 @@ pub mod reg {
     pub const HDP_MEM_COHERENCY_FLUSH_CNTL: u32 = 0xf7;
     // HDP segment 0.
     pub const HDP_READ_CACHE_INVALIDATE: u32 = 0xd1;
-    /// NBIF segment 2, after RDNA2: the byte address where the register that
-    /// flushes the HDP appears.
-    pub const REMAP_HDP_MEM_FLUSH_CNTL: u32 = 0x12d;
 
     // MP0 segment 0: the PSP mailbox.
     pub const C2PMSG_35: u32 = 0x63;
@@ -346,6 +343,7 @@ pub fn gc_family(major: u8, minor: u8) -> Option<&'static str> {
         (9, _) => "Vega (GCN 5)",
         (10, 1) => "RDNA1 (Radeon RX 5000)",
         (10, 3) => "RDNA2",
+        (11, 5) => "RDNA3.5 (Ryzen AI 300)",
         (11, _) => "RDNA3 (Radeon RX 7000)",
         (12, _) => "RDNA4 (Radeon RX 9000)",
         _ => return None,
@@ -479,9 +477,19 @@ pub fn display_engine(version: (u8, u8, u8)) -> Option<(&'static dcn_regs::Versi
         (3, 1, 6) => (&dcn_regs::DCN_3_1_6, 4),
         (3, 2, 0) => (&dcn_regs::DCN_3_2_0, 4),
         (3, 2, 1) => (&dcn_regs::DCN_3_2_1, 4),
+        (3, 5, 0) => (&dcn_regs::DCN_3_5_0, 4),
         (12, 0, 0 | 1) | (12, 1, 0) => (&dcn_regs::DCE_12_0, 6),
         _ => return None,
     })
+}
+
+/// The segment and offset in the NBIF, after RDNA2, of the register that says
+/// at which byte address the one that flushes the HDP appears.
+pub fn flush_place(nbif: (u8, u8, u8)) -> (usize, u32) {
+    match nbif {
+        (7, 11, _) => (5, 0x8e4d),
+        _ => (2, 0x12d),
+    }
 }
 
 /// The firmware of display engine `version`'s microcontroller, a file of
@@ -494,6 +502,7 @@ pub fn display_firmware(version: (u8, u8, u8)) -> Option<&'static str> {
         (3, 1, 6) => "dcn_3_1_6_dmcub",
         (3, 2, 0) => "dcn_3_2_0_dmcub",
         (3, 2, 1) => "dcn_3_2_1_dmcub",
+        (3, 5, 0) => "dcn_3_5_dmcub",
         _ => return None,
     })
 }
@@ -512,6 +521,7 @@ pub fn security_firmware(version: (u8, u8, u8)) -> Option<(usize, &'static str, 
         (13, 0, 5) => (0, "psp_13_0_5_toc", false),
         (13, 0, 8) => (0, "psp_13_0_8_toc", false),
         (13, 0, 11) => (0, "psp_13_0_11_toc", false),
+        (14, 0, 0) => (0, "psp_14_0_0_toc", false),
         _ => return None,
     })
 }
@@ -1093,6 +1103,7 @@ mod tests {
     /// Every engine with a microcontroller has its firmware's name.
     #[test]
     fn microcontroller_files() {
+        assert_eq!((flush_place((7, 7, 0)), flush_place((7, 11, 0))), ((2, 0x12d), (5, 0x8e4d)));
         for (a, b, c) in (1..5).flat_map(|a| (0..8).flat_map(move |b| (0..8).map(move |c| (a, b, c)))) {
             let recent = display_engine((a, b, c)).is_some() && (a, b) >= (3, 1);
             assert_eq!(display_firmware((a, b, c)).is_some(), recent, "{a}.{b}.{c}");
@@ -1145,14 +1156,14 @@ mod tests {
     fn real_display_files() {
         let Ok(dir) = std::env::var("AMDGPU_FIRMWARE") else { return };
         let get = |n: &str| std::fs::read(format!("{dir}/{n}.bin")).unwrap_or_else(|e| panic!("{n}: {e}"));
-        for v in [(3, 1, 2), (3, 1, 4), (3, 1, 5), (3, 1, 6), (3, 2, 0), (3, 2, 1)] {
+        for v in [(3, 1, 2), (3, 1, 4), (3, 1, 5), (3, 1, 6), (3, 2, 0), (3, 2, 1), (3, 5, 0)] {
             let name = display_firmware(v).unwrap();
             let f = dmub::Firmware::parse(&get(name)).unwrap();
             println!("{name}: image {}, state {:#x}, trace {:#x}", f.image.len(), f.state, f.trace);
             assert!((1 << 16..1 << 20).contains(&f.image.len()));
         }
-        for c in [0, 1, 3, 4, 5, 7, 8, 10, 11] {
-            let (_, name, whole) = security_firmware((13, 0, c)).unwrap();
+        for v in [0, 1, 3, 4, 5, 7, 8, 10, 11].map(|c| (13, 0, c)).into_iter().chain([(14, 0, 0)]) {
+            let (_, name, whole) = security_firmware(v).unwrap();
             let f = get(name);
             let sos = whole.then(|| sos_parts(&f).unwrap());
             let toc = sos.as_ref().map_or_else(|| payload(&f), |s| s.toc).unwrap();

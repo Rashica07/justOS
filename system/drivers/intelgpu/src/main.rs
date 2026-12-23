@@ -1,19 +1,20 @@
 //! The driver for Intel integrated graphics, Broadwell (Gen8) to Raptor Lake
-//! (Xe-LP), with Meteor Lake and Lunar Lake recognised.
+//! (Xe-LP), Meteor Lake and Arrow Lake; on Lunar Lake only the monitors.
 //!
 //! What it does today:
 //!
 //! * keeps the screen the firmware set up (like `fbgeneric`), under the
 //!   card's real name, until another resolution or monitor is wanted;
-//! * lights monitors itself on HDMI, DVI and DisplayPort, from Skylake to
-//!   Raptor Lake, sets their modes, scales, and notices them plugged in and
+//! * lights monitors itself on HDMI, DVI and DisplayPort, from Broadwell to
+//!   Lunar Lake, sets their modes, scales, and notices them plugged in and
 //!   out (see `heads` and the library's `display`);
 //! * reads the chip: its family, the global GTT and stolen memory, the
 //!   execution units from the fuses, the frequencies, and what the display
 //!   engine is showing;
 //! * makes the render engine run commands: it builds a ring and a logical
 //!   ring context, maps them in the global GTT and submits them through the
-//!   execlists, then checks the engine wrote what the commands said;
+//!   execlists or, on Meteor Lake and Arrow Lake, through the GuC firmware
+//!   (see `micro`), then checks the engine wrote what the commands said;
 //! * offers the render engine to programs through the kernel's i915
 //!   interface, so that Mesa's iris (OpenGL) and anv (Vulkan) run on it
 //!   (see `run`).
@@ -29,6 +30,7 @@
 extern crate alloc;
 
 mod heads;
+mod micro;
 mod run;
 
 use alloc::boxed::Box;
@@ -36,12 +38,14 @@ use alloc::format;
 use alloc::string::String;
 use core::cell::Cell;
 use core::ffi::c_void;
+use intel_gt::guc::Chip;
 use intel_gt::{reg, Platform};
+use micro::Micro;
 use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Dma, Framebuffer, Mmio, Pci, Status, E_INVAL, E_NODEV, OK, RES_MEMORY};
 
 justdrv::driver! {
     name: "intelgpu",
-    version: "0.8.0",
+    version: "0.10.0",
     probe: probe,
 }
 
@@ -195,6 +199,23 @@ unsafe extern "C" fn worker(ctx: *mut c_void) {
 
 /// The global GTT addresses the driver uses: the top 4 MiB.
 const OWN_GGTT: u64 = 4 << 20;
+
+/// The end of the global GTT the driver uses: the GuC does not see its last
+/// addresses.
+fn ggtt_top(plat: &Platform, entries: u64) -> u64 {
+    if plat.guc() {
+        (entries * 4096).min(intel_gt::guc::GGTT_TOP as u64)
+    } else {
+        entries * 4096
+    }
+}
+
+/// What the render engine's work takes below that end: the driver's own, the
+/// contexts, the GuC's memory.
+fn ggtt_used(plat: &Platform) -> u64 {
+    OWN_GGTT + run::GGTT_SLOTS + if plat.guc() { micro::GUC_GGTT } else { 0 }
+}
+
 /// Addresses in the test context's own page tables.
 const BATCH: u64 = 0x1_0000;
 const TARGET: u64 = 0x2_0000;
@@ -224,11 +245,25 @@ impl Gpu {
             return Err(format!("stage 2 failed: no global GTT ({gsm:#x} bytes of entries)"));
         }
         let mmio = Mmio::map(self.bar0, (self.bar0_size / 2) as usize).ok_or("stage 2 failed: cannot map the registers")?;
-        let gtt = Mmio::map(self.bar0 + self.bar0_size / 2, gsm as usize).ok_or("stage 2 failed: cannot map the GTT")?;
         let probe = mmio.read32(reg::GDRST);
         if probe == u32::MAX {
             return Err(String::from("stage 2 failed: the registers read all ones"));
         }
+        // On Meteor Lake the window on the GTT can hang the machine: the
+        // table is reached where it is in memory, if the BIOS allows it.
+        let direct = self.plat.graphics == 127 && mmio.read32(reg::STOLEN_ACCESS) == 1;
+        let table = if direct {
+            (mmio.read32(reg::GSMBASE) as u64 | (mmio.read32(reg::GSMBASE + 4) as u64) << 32) & !0xF_FFFF
+        } else {
+            self.bar0 + self.bar0_size / 2
+        };
+        if self.plat.graphics == 127 {
+            justdrv::info!("intelgpu stage 2: GTT entries at {table:#x} ({})", if direct { "in memory" } else { "through the registers' window" });
+        }
+        if table == 0 {
+            return Err(String::from("stage 2 failed: the BIOS does not say where the GTT is"));
+        }
+        let gtt = Mmio::map(table, gsm as usize).ok_or("stage 2 failed: cannot map the GTT")?;
         Ok((mmio, gtt, gsm / 8))
     }
 
@@ -279,7 +314,7 @@ impl Gpu {
         }
         // In a window below the GTT addresses the render engine's work uses.
         let shown = self.shown(mmio, gtt, entries, false);
-        let below = (entries * 4096).saturating_sub(OWN_GGTT + run::GGTT_SLOTS + heads::WINDOW) & !(intel_gt::PLANE_SURF_ALIGN - 1);
+        let below = ggtt_top(&self.plat, entries).saturating_sub(ggtt_used(&self.plat) + heads::WINDOW) & !(intel_gt::PLANE_SURF_ALIGN - 1);
         if below < (256 << 20) || shown.iter().any(|&(a, b)| b > below && a < below + heads::WINDOW) {
             justdrv::info!("intelgpu stage 3: no room in the GTT for a screen of the driver's own");
             return;
@@ -297,6 +332,12 @@ impl Gpu {
         let mut shown = self.shown(mmio, gtt, entries, false);
         shown.extend(heads::window());
 
+        // Lunar Lake: its render engine is of another kind, only the monitors.
+        if !self.plat.execlists() && !self.plat.guc() {
+            justdrv::info!("intelgpu stage 4: the render engine of {} is not known: only the monitors", self.plat.name());
+            return Ok(());
+        }
+
         // Stage 4: wake the GT and read what it is made of.
         let hw = Hw { mmio, gtt, plat: self.plat, entries, first: Cell::new((0, 0)) };
         hw.forcewake(true)?;
@@ -304,6 +345,12 @@ impl Gpu {
         let (rp0, rp1, rpn) = (cap & 0xFF, (cap >> 8) & 0xFF, (cap >> 16) & 0xFF);
         let (ss, eu) = (mmio.read32(reg::GEN11_GT_SUBSLICE_DISABLE), mmio.read32(reg::GEN11_EU_DISABLE));
         let (topo, units) = match self.plat.graphics {
+            127 => {
+                // The fuse says which pairs of EUs are there, not which not.
+                let t = intel_gt::topology_gen12(ss, !eu);
+                let per = t.eus / t.subslices.max(1);
+                (format!("{t:?}"), run::Units { slice_mask: 1, subslice_mask: ss, eu_per_subslice: per })
+            }
             12 => {
                 let t = intel_gt::topology_gen12(ss, eu);
                 let per = t.eus / t.subslices.max(1);
@@ -331,28 +378,29 @@ impl Gpu {
         );
 
         // Reads of the per-slice registers go to units that exist.
-        hw.first.set((units.slice_mask.trailing_zeros() & 31, units.subslice_mask.trailing_zeros() & 31));
+        hw.first.set(if self.plat.graphics == 127 {
+            intel_gt::steering_127(ss, mmio.read32(reg::FUSE4))
+        } else {
+            (units.slice_mask.trailing_zeros() & 31, units.subslice_mask.trailing_zeros() & 31)
+        });
 
         // Stage 5 on: make the render engine work.
-        if !self.plat.execlists() {
-            hw.forcewake(false)?;
-            justdrv::info!("intelgpu stage 5: {} takes work only through the GuC firmware: not yet", self.plat.name());
-            return Ok(());
-        }
-        let hwsp = match hw.render_test(&shown) {
+        let chip = Chip { platform: self.plat, device: self.device, revision: self.revision };
+        let (hwsp, micro) = match hw.render_test(self.id, chip, &shown) {
             Ok(h) => h,
             Err(e) => {
                 hw.dump();
+                // Nothing may still use the test's memory.
+                hw.reset_render()?;
                 hw.forcewake(false)?;
                 return Err(e);
             }
         };
-        let _ = self.revision;
 
         // Stage 10: programs' batches. The GT stays awake from now on.
-        let top = hw.entries * 4096 - OWN_GGTT;
+        let top = ggtt_top(&self.plat, hw.entries) - OWN_GGTT;
         let hw: &'static Hw = Box::leak(Box::new(hw));
-        run::start(self.id, hw, self.plat, hwsp, top, units).map_err(|e| format!("stage 10 failed: {e}"))
+        run::start(self.id, hw, self.plat, (hwsp, micro), top, units).map_err(|e| format!("stage 10 failed: {e}"))
     }
 }
 
@@ -429,7 +477,7 @@ impl Hw {
 
     fn forcewake(&self, on: bool) -> Result<(), String> {
         let domains = [
-            (reg::FORCEWAKE_GT, reg::FORCEWAKE_ACK_GT, "GT"),
+            (reg::FORCEWAKE_GT, if self.plat.graphics > 12 { reg::FORCEWAKE_ACK_GT_127 } else { reg::FORCEWAKE_ACK_GT }, "GT"),
             (reg::FORCEWAKE_RENDER, reg::FORCEWAKE_ACK_RENDER, "render"),
         ];
         // Broadwell wakes as a whole.
@@ -451,7 +499,7 @@ impl Hw {
         mem.as_mut_slice().fill(0);
         let ggtt = *next;
         for i in 0..pages as u64 {
-            self.set_pte(ggtt / 4096 + i, intel_gt::ggtt_pte(self.plat.graphics, mem.phys() + i * 4096));
+            self.set_pte(ggtt / 4096 + i, intel_gt::ggtt_pte_shared(self.plat.graphics, mem.phys() + i * 4096));
         }
         *next += pages as u64 * 4096;
         Ok(Buf { mem, ggtt: ggtt as u32 })
@@ -470,16 +518,20 @@ impl Hw {
         Ok(())
     }
 
-    fn render_test(&self, shown: &[(u64, u64)]) -> Result<Buf, String> {
+    fn render_test(&self, id: u32, chip: Chip, shown: &[(u64, u64)]) -> Result<(Buf, Option<Micro>), String> {
         // Stage 6: the engine's status page, a ring, a context image and an
         // empty top-level page table, at the top of the global GTT.
-        let top = self.entries * 4096;
-        let used = OWN_GGTT + run::GGTT_SLOTS;
+        let top = ggtt_top(&self.plat, self.entries);
+        let used = ggtt_used(&self.plat);
         if top < used + OWN_GGTT {
             return Err(format!("stage 6 failed: the global GTT is only {} MiB", top >> 20));
         }
         if let Some((a, b)) = shown.iter().find(|&&(a, b)| b > top - used && a < top) {
             return Err(format!("stage 6 failed: the screen uses the top of the GTT ({a:#x}..{b:#x})"));
+        }
+        let mut micro = if self.plat.guc() { Some(Micro::new(self, chip, top - used)?) } else { None };
+        if let Some(m) = micro.as_mut() {
+            m.stop().map_err(|e| format!("stage 5 failed: {e}"))?;
         }
         self.reset_render()?;
         let mut next = top - OWN_GGTT;
@@ -498,8 +550,8 @@ impl Hw {
         pml4.write::<u64>(0, intel_gt::ppgtt_entry(pdp.phys()));
         pdp.write::<u64>(0, intel_gt::ppgtt_entry(pd.phys()));
         pd.write::<u64>(0, intel_gt::ppgtt_entry(pt.phys()));
-        pt.write::<u64>(intel_gt::ppgtt_indices(BATCH)[3] * 8, intel_gt::ppgtt_entry(batch.phys()));
-        pt.write::<u64>(intel_gt::ppgtt_indices(TARGET)[3] * 8, intel_gt::ppgtt_entry(target.phys()));
+        pt.write::<u64>(intel_gt::ppgtt_indices(BATCH)[3] * 8, intel_gt::ppgtt_entry(batch.phys()) | intel_gt::page_attributes(&self.plat));
+        pt.write::<u64>(intel_gt::ppgtt_indices(TARGET)[3] * 8, intel_gt::ppgtt_entry(target.phys()) | intel_gt::page_attributes(&self.plat));
         for d in [&pml4, &pdp, &pd, &pt, &target] {
             flush(d.as_ptr(), 4096);
         }
@@ -539,8 +591,18 @@ impl Hw {
         let m = &self.mmio;
         self.engine_init(hwsp.ggtt);
         let desc = intel_gt::descriptor(&self.plat, ctx.ggtt, 1);
+        if let Some(m) = micro.as_mut() {
+            let give = |t: &[u8]| {
+                justdrv::i915_hwconfig(id, t);
+            };
+            m.boot(self, Some(&give)).map_err(|e| format!("stage 7 failed: {e}"))?;
+            justdrv::info!("intelgpu stage 7: the GuC runs");
+        }
         let start = justdrv::time_ms();
-        self.submit(desc);
+        match micro.as_mut() {
+            Some(m) => m.begin(1, desc).map_err(|e| format!("stage 7 failed: {e}"))?,
+            None => self.submit(desc),
+        }
         justdrv::info!("intelgpu stage 7: context {desc:#018x} submitted");
 
         // Stage 8: the engine wrote the values.
@@ -586,7 +648,14 @@ impl Hw {
         }
         flush(batch.as_ptr(), 4096);
         // Wait until the engine has saved the context, then change it.
-        justdrv::sleep_ms(20);
+        match micro.as_mut() {
+            Some(m) => {
+                m.pause(1).map_err(|e| format!("stage 9 failed: {e}"))?;
+                // The state of a fresh context, for the GuC's resets.
+                m.fresh_context(|i| ctx.read32(i))?;
+            }
+            None => justdrv::sleep_ms(20),
+        }
         ctx.flush();
         let st = intel_gt::LRC_STATE_PAGE * 1024;
         let saved_head = ctx.read32(st + intel_gt::ctx::RING_HEAD);
@@ -594,7 +663,10 @@ impl Hw {
         ctx.write32(st + intel_gt::ctx::RING_TAIL, cmds.len() as u32 * 4);
         ctx.flush();
         let start = justdrv::time_ms();
-        self.submit(desc);
+        match micro.as_mut() {
+            Some(m) => m.resume(1).map_err(|e| format!("stage 9 failed: {e}"))?,
+            None => self.submit(desc),
+        }
         let done = justdrv::wait_until(1000, || hwsp.read32(0x44) == MAGIC + 4);
         flush(target.as_ptr(), 64);
         justdrv::info!(
@@ -610,21 +682,51 @@ impl Hw {
             self.reset_render()?;
             return Err(String::from("stage 9 failed: the second submission did not finish"));
         }
-        justdrv::info!("intelgpu: the GPU works (execlists, saved contexts, per-process page tables)");
+        if let Some(m) = micro.as_mut() {
+            m.pause(1).and_then(|_| m.end(1)).map_err(|e| format!("stage 9 failed: {e}"))?;
+        }
+        justdrv::info!("intelgpu: the GPU works ({}, saved contexts, per-process page tables)", if micro.is_some() { "GuC" } else { "execlists" });
         // The buffers stay mapped: the engine keeps the status page.
         core::mem::forget((ring, ctx, pml4, pdp, pd, pt, batch, target));
-        Ok(hwsp)
+        Ok((hwsp, micro))
     }
 
     /// A register's value after `c`.
     fn changed(&self, c: &intel_gt::setup::Change) -> u32 {
-        c.apply(if c.needs_read() { self.mmio.read32(c.reg as usize) } else { 0 })
+        if !c.needs_read() {
+            return c.apply(0);
+        }
+        let unit = intel_gt::setup::steering(c.reg, self.first.get()).filter(|_| self.plat.graphics == 127);
+        if let Some(unit) = unit {
+            let (r, v) = intel_gt::setup::steer_127(unit);
+            self.mmio.write32(r as usize, v);
+        }
+        c.apply(self.mmio.read32(c.reg as usize))
+    }
+
+    /// Meteor Lake: does `f` with the choice of the unit to talk to kept
+    /// from the firmware, which uses it too.
+    fn alone<T>(&self, f: impl FnOnce() -> T) -> T {
+        if self.plat.graphics != 127 {
+            return f();
+        }
+        // Reading 1 takes the lock.
+        if !justdrv::wait_until(100, || self.mmio.read32(reg::MCR_LOCK) == 1) {
+            justdrv::warn!("intelgpu: the firmware keeps the lock of the units' registers");
+        }
+        let r = f();
+        self.mmio.write32(reg::MCR_LOCK, 1);
+        r
     }
 
     /// The engine in execlist mode, with its status page at `hwsp` and the
     /// page attributes programs' buffers are mapped with, the cache settings
     /// by index, the errata's settings and the registers programs may write.
     fn engine_init(&self, hwsp: u32) {
+        self.alone(|| self.engine_setup(hwsp));
+    }
+
+    fn engine_setup(&self, hwsp: u32) {
         let m = &self.mmio;
         for (r, v) in intel_gt::pat_setup(&self.plat) {
             m.write32(r, v);
@@ -652,7 +754,7 @@ impl Hw {
     fn map_at(&self, ggtt: u64, pages: usize) -> Option<Buf> {
         let mem = Dma::new(pages * 4096)?;
         for i in 0..pages as u64 {
-            self.set_pte(ggtt / 4096 + i, intel_gt::ggtt_pte(self.plat.graphics, mem.phys() + i * 4096));
+            self.set_pte(ggtt / 4096 + i, intel_gt::ggtt_pte_shared(self.plat.graphics, mem.phys() + i * 4096));
         }
         Some(Buf { mem, ggtt: ggtt as u32 })
     }

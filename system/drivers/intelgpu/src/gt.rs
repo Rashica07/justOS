@@ -17,6 +17,9 @@ pub mod clocks;
 pub mod display;
 #[cfg(test)]
 mod fake;
+pub mod guc;
+#[cfg(test)]
+mod guc_fake;
 pub mod monitor;
 pub mod mst;
 #[cfg(test)]
@@ -106,13 +109,19 @@ impl Platform {
         self.graphics <= 12
     }
 
+    /// Whether the driver submits work through the GuC firmware (`guc`).
+    pub fn guc(&self) -> bool {
+        self.graphics == 127
+    }
+
     /// The offsets of the first registers of the render engine's context
     /// image, which differ by generation.
     fn rcs_ring_regs(&self) -> &'static [u16] {
         match self.graphics {
             8 | 9 => &[0x244, 0x034, 0x030, 0x038, 0x03c, 0x168, 0x140, 0x110, 0x11c, 0x114, 0x118, 0x1c0, 0x1c4, 0x1c8],
             11 => &[0x244, 0x034, 0x030, 0x038, 0x03c, 0x168, 0x140, 0x110, 0x11c, 0x114, 0x118, 0x1c0, 0x1c4, 0x1c8, 0x180],
-            _ => &[0x244, 0x034, 0x030, 0x038, 0x03c, 0x168, 0x140, 0x110, 0x1c0, 0x1c4, 0x1c8, 0x180, 0x2b4],
+            12 => &[0x244, 0x034, 0x030, 0x038, 0x03c, 0x168, 0x140, 0x110, 0x1c0, 0x1c4, 0x1c8, 0x180, 0x2b4],
+            _ => &[0x244, 0x034, 0x030, 0x038, 0x03c, 0x168, 0x140, 0x110, 0x1c0, 0x1c4, 0x1c8, 0x180, 0x2b4, 0x120, 0x124],
         }
     }
 }
@@ -234,9 +243,32 @@ pub fn stolen_size(gmch_ctrl: u16) -> u64 {
 
 /// A global GTT entry mapping a page of system memory. From Meteor Lake on
 /// the entry also says how the page is cached, and 0 is "in the GPU's own
-/// cache": what the processor writes is shown only uncached (2).
+/// cache": what the processor writes is shown only uncached (2; on Lunar
+/// Lake 3, that `screen_pat` sets).
 pub fn ggtt_pte(graphics: u32, phys: u64) -> u64 {
-    (phys & 0x7F_FFFF_F000) | 1 | if graphics > 12 { 2 << 52 } else { 0 }
+    (phys & 0x7F_FFFF_F000) | 1 | match graphics {
+        20 => 3 << 52,
+        13.. => 2 << 52,
+        _ => 0,
+    }
+}
+
+/// Lunar Lake's page attributes start with no uncached entry a GTT entry
+/// can name: the register and value that make 3 one, in no cache. The other
+/// entries stay as they are, the firmware's picture uses them.
+pub fn screen_pat(graphics: u32) -> Option<(usize, u32)> {
+    (graphics == 20).then_some((0x480C, 3 << 4 | 3 << 2))
+}
+
+/// The same for memory the render engine and the GuC share with the
+/// processor: on Meteor Lake through the processor's caches (entry 3 of
+/// the page attributes, `pat_setup`).
+pub fn ggtt_pte_shared(graphics: u32, phys: u64) -> u64 {
+    if graphics == 127 {
+        (phys & 0x7F_FFFF_F000) | 1 | 3 << 52
+    } else {
+        ggtt_pte(graphics, phys)
+    }
 }
 
 /// The physical page a global GTT entry maps, if it is present.
@@ -288,6 +320,8 @@ pub mod reg {
     pub const FORCEWAKE_ACK_RENDER: usize = 0x0D84;
     pub const FORCEWAKE_GT: usize = 0xA188;
     pub const FORCEWAKE_ACK_GT: usize = 0x13_0044;
+    /// From Meteor Lake on.
+    pub const FORCEWAKE_ACK_GT_127: usize = 0x0DFC;
     pub const FORCEWAKE_KERNEL: u32 = 1 << 0;
 
     /// Flushes the GPU's view of the global GTT after entries change.
@@ -301,6 +335,19 @@ pub mod reg {
     pub const GEN11_GT_SLICE_ENABLE: usize = 0x9138;
     pub const GEN11_GT_SUBSLICE_DISABLE: usize = 0x913C;
     pub const GEN11_GT_VEBOX_VDBOX_DISABLE: usize = 0x9140;
+    /// Meteor Lake: the banks of the L3.
+    pub const FUSE4: usize = 0x9114;
+    /// Where the timestamp's clock comes from.
+    pub const RPM_CONFIG0: usize = 0x0D00;
+    pub const CTC_MODE: usize = 0xA26C;
+    pub const TIMESTAMP_OVERRIDE: usize = 0x4_4074;
+    /// Meteor Lake: which unit reads of the per-unit registers go to, and
+    /// the lock shared with the firmware.
+    pub const MCR_LOCK: usize = 0x0FD0;
+    /// Meteor Lake: 1 when the BIOS lets the driver reach the global GTT's
+    /// entries where they are in memory, and where that is.
+    pub const STOLEN_ACCESS: usize = 0x13_8914;
+    pub const GSMBASE: usize = 0x10_8100;
 
     /// Display: per pipe, 0x1000 apart.
     pub const PIPESRC: usize = 0x6_001C;
@@ -366,6 +413,26 @@ pub fn plan_planes(pipes: &[LitPipe], width: u32, surf: u64, heads: &[(u32, u32,
     Some(out)
 }
 
+/// Meteor Lake: the subslice (group, unit) reads of the per-unit registers
+/// go to, from the fuses: one that exists, in a group whose number is also
+/// a bank of the L3 that exists, so that one choice serves for both.
+pub fn steering_127(subslices: u32, fuse4: u32) -> (u32, u32) {
+    // Every bit of the fuse is two banks.
+    let banks = (0..3).filter(|b| fuse4 >> (4 + b) & 1 != 0).fold(0u32, |m, b| m | 3 << (2 * b));
+    let there = |n: &u32| subslices >> n & 1 != 0;
+    let n = (0..32).filter(there).find(|n| banks >> (n / 4) & 1 != 0).or((0..32).find(there)).unwrap_or(0);
+    (n / 4, n % 4)
+}
+
+/// Meteor Lake's timestamp frequency: divided from the display's reference
+/// clock or, as on the others, from the crystal.
+pub fn timestamp_hz_127(plat: &Platform, ctc_mode: u32, over: u32, rpm_config0: u32) -> u64 {
+    if ctc_mode & 1 == 0 {
+        return timestamp_hz(plat, rpm_config0);
+    }
+    ((over & 0x3FF) as u64 + 1) * 1_000_000 + 1_000_000 / ((over >> 12 & 0xF) as u64 + 1)
+}
+
 /// A masked register write: the upper half says which bits change.
 pub const fn masked_enable(bits: u32) -> u32 {
     bits << 16 | bits
@@ -415,6 +482,17 @@ pub fn batch_start(addr: u64) -> [u32; 3] {
 /// An entry of the per-process page tables (any level): present, writable.
 pub fn ppgtt_entry(phys: u64) -> u64 {
     (phys & 0x7F_FFFF_F000) | 3
+}
+
+/// What the entries of programs' pages say besides the address: on Meteor
+/// Lake, page attribute 3 (the GPU looks into the processor's caches, so
+/// that every mapping of a program's stays right).
+pub fn page_attributes(plat: &Platform) -> u64 {
+    if plat.graphics == 127 {
+        3 << 3
+    } else {
+        0
+    }
 }
 
 /// The four table indices (PML4, PDP, PD, PT) of a 48-bit address.
@@ -501,6 +579,9 @@ pub fn lrc_state(plat: &Platform, ring: u32, ring_size: u32, tail: u32, pml4: u6
     while s.len() < 0x41 {
         s.push(MI_NOOP);
     }
+    if plat.graphics == 127 {
+        s[0x36..0x3B].copy_from_slice(&[lri(2, true), base + 0x5A8, 0, base + 0x5AC, 0]);
+    }
     s.extend_from_slice(&[lri(1, false), base + 0xC8, set.units]);
     s.push(if plat.graphics >= 11 { MI_BATCH_BUFFER_END | 1 } else { MI_BATCH_BUFFER_END });
 
@@ -531,7 +612,7 @@ pub fn units_request(plat: &Platform, slices: u32, subslices: u32) -> u32 {
     let slice = |n: u32, shift: u32| ENABLE | 1 << 18 | n << shift;
     let subslice = ENABLE | 1 << 11 | subslices << 8;
     match plat.graphics {
-        8 => 0,
+        8 | 127 => 0,
         9 if matches!(plat.family, Family::Broxton | Family::GeminiLake) => EIGHT_EUS | if subslices > 1 { subslice } else { 0 },
         9 => EIGHT_EUS | if slices > 1 { slice(slices, 15) } else { 0 },
         // The subslices' field is too small: all of them are "two slices".
@@ -594,6 +675,11 @@ pub fn descriptor(plat: &Platform, lrca: u32, id: u32) -> u64 {
     const ADDRESSING_64B: u64 = 3 << 3;
     const L3LLC_COHERENT: u64 = 1 << 5;
     const PRIVILEGE: u64 = 1 << 8;
+    /// The normal priority, for the GuC.
+    const NORMAL: u64 = 1 << 9;
+    if plat.guc() {
+        return VALID | ADDRESSING_64B | PRIVILEGE | NORMAL | (lrca as u64 & 0xFFFF_F000);
+    }
     let low = VALID | ADDRESSING_64B | L3LLC_COHERENT | PRIVILEGE | (lrca as u64 & 0xFFFF_F000);
     if plat.graphics >= 11 {
         low | ((id as u64 & 0x7FF) << 37)
@@ -666,7 +752,7 @@ impl Platform {
     /// chips do not: they look into the processor's caches when the page
     /// attributes say so, except for the page tables).
     pub fn llc(&self) -> bool {
-        !matches!(self.family, Family::Broxton | Family::GeminiLake | Family::ElkhartLake)
+        !matches!(self.family, Family::Broxton | Family::GeminiLake | Family::ElkhartLake) && self.graphics <= 12
     }
 }
 
@@ -694,6 +780,9 @@ pub fn pat_setup(plat: &Platform) -> Vec<(usize, u32)> {
             let v = [WB | LLC, WC | LLCELLC, screen, UC, WB | LLCELLC, WB | LLCELLC | age(1), WB | LLCELLC | age(2), WB | LLCELLC | age(3)];
             v.iter().enumerate().map(|(i, &x)| (0x40E0 + i * 4, x)).collect()
         }
+        // Write-back, write-through, uncached, and write-back looking into
+        // the processor's caches one way and both ways.
+        127 => [0, 1 << 2, 3 << 2, 2, 3].iter().enumerate().map(|(i, &x)| (0x4800 + i * 4, x)).collect(),
         _ => [WB, WC, WT, UC, WB, WB, WB, WB].iter().enumerate().map(|(i, &x)| (0x4800 + i * 4, x)).collect(),
     }
 }
@@ -738,6 +827,10 @@ const PC_TILE_CACHE_FLUSH: u32 = 1 << 28;
 const PC_COMMAND_CACHE_INVALIDATE: u32 = 1 << 29;
 /// In the command's first dword, Gen12.
 const PC0_HDC_PIPELINE_FLUSH: u32 = 1 << 9;
+/// The same, Meteor Lake: the compression's cache.
+const PC0_CCS_FLUSH: u32 = 1 << 13;
+/// Meteor Lake wants an empty depth flush before every other flush.
+const DEPTH_FLUSH_FIRST: [u32; 6] = [GFX_OP_PIPE_CONTROL, PC_DEPTH_CACHE_FLUSH, 0, 0, 0, 0];
 const MI_ARB_ON_OFF: u32 = 0x08 << 23;
 const MI_ARB_CHECK: u32 = 0x05 << 23;
 const MI_LRI_MMIO_REMAP: u32 = 1 << 17;
@@ -779,6 +872,13 @@ pub fn invalidate(plat: &Platform, scratch: u32) -> Vec<u32> {
     if plat.graphics >= 11 {
         flags |= PC_COMMAND_CACHE_INVALIDATE;
     }
+    if plat.graphics == 127 {
+        v.extend_from_slice(&DEPTH_FLUSH_FIRST);
+        let flush = PC_TILE_CACHE_FLUSH | PC_RENDER_TARGET_CACHE_FLUSH | PC_DEPTH_CACHE_FLUSH | PC_DEPTH_STALL | PC_DC_FLUSH;
+        let flush = flush | PC_FLUSH_ENABLE | PC_QW_WRITE | PC_GLOBAL_GTT | PC_CS_STALL;
+        v.extend_from_slice(&[GFX_OP_PIPE_CONTROL | PC0_HDC_PIPELINE_FLUSH | PC0_CCS_FLUSH, flush, scratch, 0, 0, 0]);
+        v.extend_from_slice(&DEPTH_FLUSH_FIRST);
+    }
     if plat.graphics >= 12 {
         // Without the parser reading ahead: it would see the old entries.
         v.push(MI_ARB_CHECK | 1 << 8 | 1);
@@ -804,10 +904,18 @@ pub fn flush_and_store(plat: &Platform, addr: u32, seqno: u32) -> Vec<u32> {
     }
     if plat.graphics >= 12 {
         first |= PC0_HDC_PIPELINE_FLUSH;
-        flags |= PC_FLUSH_L3 | PC_DEPTH_STALL | PC_FLUSH_ENABLE;
+        flags |= PC_FLUSH_ENABLE;
+    }
+    if plat.graphics == 12 {
+        flags |= PC_FLUSH_L3 | PC_DEPTH_STALL;
     }
     let store = PC_FLUSH_ENABLE | PC_CS_STALL | PC_QW_WRITE | PC_GLOBAL_GTT;
-    alloc::vec![first, flags, 0, 0, 0, 0, GFX_OP_PIPE_CONTROL, store, addr, 0, seqno, 0]
+    let mut v = Vec::new();
+    if plat.graphics == 127 {
+        v.extend_from_slice(&DEPTH_FLUSH_FIRST);
+    }
+    v.extend_from_slice(&[first, flags, 0, 0, 0, 0, GFX_OP_PIPE_CONTROL, store, addr, 0, seqno, 0]);
+    v
 }
 
 /// Where per-process page tables live: what a [`Ppgtt`] needs of memory.
@@ -821,11 +929,13 @@ pub trait Tables {
 /// A 4-level per-process GTT (48-bit addresses), as the PML4's address.
 pub struct Ppgtt {
     pub root: u64,
+    /// `page_attributes`.
+    pub attributes: u64,
 }
 
 impl Ppgtt {
-    pub fn new(t: &mut impl Tables) -> Option<Ppgtt> {
-        Some(Ppgtt { root: t.alloc()? })
+    pub fn new(t: &mut impl Tables, attributes: u64) -> Option<Ppgtt> {
+        Some(Ppgtt { root: t.alloc()?, attributes })
     }
 
     /// The page table holding `addr`'s entry, made if `make`.
@@ -857,7 +967,7 @@ impl Ppgtt {
                 table = self.table(t, a, true);
             }
             let Some(pt) = table else { return false };
-            t.write(pt, i, ppgtt_entry(page));
+            t.write(pt, i, ppgtt_entry(page) | self.attributes);
         }
         true
     }
@@ -928,6 +1038,8 @@ mod tests {
         assert_eq!(ggtt_pte(12, 0x1234_5000), 0x1234_5001);
         assert_eq!(ggtt_pte(127, 0x1234_5000), 0x20_0000_1234_5001);
         assert_eq!(pte_page(ggtt_pte(127, 0x1234_5000)), Some(0x1234_5000));
+        assert_eq!(ggtt_pte(20, 0x1234_5000), 0x30_0000_1234_5001);
+        assert_eq!((screen_pat(20), screen_pat(127)), (Some((0x480C, 0x3C)), None));
         assert_eq!(pte_page(0x1234_5003), Some(0x1234_5000));
         assert_eq!(pte_page(0x1234_5000), None);
     }
@@ -968,6 +1080,55 @@ mod tests {
             assert_eq!(s[0x21] >> 23, 0x22);
             assert_eq!(*s.last().unwrap() >> 23, 0x0A);
         }
+    }
+
+    #[test]
+    fn meteor_lake() {
+        let mtl = platform(0x7D55).unwrap();
+        let tgl = platform(0x9A49).unwrap();
+        assert!(mtl.guc() && !mtl.execlists() && !mtl.llc() && !tgl.guc() && tgl.llc());
+        // Memory shared with the processor: attribute 3.
+        assert_eq!(ggtt_pte_shared(127, 0x1234_5678), 0x30_0000_1234_5001);
+        assert_eq!(ggtt_pte_shared(12, 0x1234_5000), 0x1234_5001);
+        assert_eq!((page_attributes(&mtl), page_attributes(&tgl)), (0x18, 0));
+        assert_eq!(pat_setup(&mtl), [(0x4800, 0), (0x4804, 4), (0x4808, 0xC), (0x480C, 2), (0x4810, 3)]);
+        // For the GuC: no number, normal priority.
+        assert_eq!(descriptor(&mtl, 0x00FF_0000, 5), 0x00FF_0319);
+        assert_eq!(units_request(&mtl, 1, 8), 0);
+
+        let s = lrc_state(&mtl, 0x10_0000, 4 * 4096, 0x40, 0xABCD_E000, ContextSetup { units: 0, on_switch: (0, 0) });
+        assert_eq!(s[1] & 0xFF, 2 * 15 - 1);
+        assert_eq!((s[ctx::RING_TAIL - 1], s[ctx::RING_TAIL], s[ctx::BB_STATE - 1]), (0x2030, 0x40, 0x2110));
+        assert_eq!((s[ctx::TIMESTAMP - 1], s[ctx::PDP0_LDW]), (0x23A8, 0xABCD_E000));
+        assert_eq!(s[0x36..0x3B], [0x1108_1003, 0x25A8, 0, 0x25AC, 0]);
+        let s = lrc_state(&tgl, 0x10_0000, 4 * 4096, 0x40, 0xABCD_E000, ContextSetup { units: 0, on_switch: (0, 0) });
+        assert_eq!(s[0x36], 0);
+
+        // Depth flush, all the caches with the compression's, depth flush.
+        const DEPTH: [u32; 6] = [0x7A00_0004, 1, 0, 0, 0, 0];
+        let v = invalidate(&mtl, 0x80);
+        assert_eq!(v[..6], DEPTH);
+        assert_eq!(v[6..12], [0x7A00_2204, 0x1110_70A1, 0x80, 0, 0, 0]);
+        assert_eq!(v[12..18], DEPTH);
+        assert_eq!(v[18..], invalidate(&tgl, 0x80));
+        let (f, t) = (flush_and_store(&mtl, 0x80, 9), flush_and_store(&tgl, 0x80, 9));
+        assert_eq!(f[..6], DEPTH);
+        assert_eq!((f[6], f[7] | 1 << 27 | 1 << 13), (t[0], t[1]));
+        assert_eq!(f[7] & (1 << 27 | 1 << 13), 0);
+        assert_eq!(f[8..], t[2..]);
+
+        // Subslices 0 to 3 are off, and so are banks 0 and 1 of the L3.
+        assert_eq!(steering_127(0xFF0, 0x70), (1, 0));
+        assert_eq!(steering_127(0xFFF, 0x60), (2, 0));
+        assert_eq!(steering_127(0x040, 0x40), (1, 2));
+        assert_eq!(steering_127(0, 0), (0, 0));
+
+        assert_eq!(timestamp_hz_127(&mtl, 0, 0, (2 << 3) | (2 << 1)), 19_200_000);
+        // 38.4 MHz from the display's: 37 + 1, and 2 fifths.
+        assert_eq!(timestamp_hz_127(&mtl, 1, 37 | 4 << 12, 0), 38_200_000);
+        // Two halves of 64 EUs: every bit of the fuse is a pair.
+        let t = topology_gen12(0xFF, !0xFFu32);
+        assert_eq!((t.subslices, t.eus), (8, 128));
     }
 
     #[test]
@@ -1042,7 +1203,7 @@ mod tests {
     #[test]
     fn page_tables() {
         let mut m = Mem(Default::default());
-        let vm = Ppgtt::new(&mut m).unwrap();
+        let vm = Ppgtt::new(&mut m, 0).unwrap();
         // Across a page table boundary (2 MiB) and high in the space.
         let base = 0x7FFF_001F_E000u64;
         assert!(vm.map(&mut m, base, &[0xA000, 0xB000, 0xC000, 0xD000]));
@@ -1052,6 +1213,12 @@ mod tests {
         assert_eq!(vm.lookup(&mut m, 0x1000), None);
         // PML4, PDP, PD, then two page tables.
         assert_eq!(m.0.len(), 5);
+        // With attributes the page found is the same, and every page has them.
+        let mut n = Mem(Default::default());
+        let with = Ppgtt::new(&mut n, 0x18).unwrap();
+        assert!(with.map(&mut n, 0x5000, &[0xA000]));
+        assert_eq!(with.lookup(&mut n, 0x5000), Some(0xA000));
+        assert_eq!(n.0.values().map(|t| t[5]).max(), Some(0xA01B));
         // Mapping again changes entries only.
         assert!(vm.map(&mut m, base + 0x1000, &[0xE000]));
         assert_eq!(vm.lookup(&mut m, base + 0x1000), Some(0xE000));

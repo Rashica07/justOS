@@ -7,7 +7,7 @@ takes first (*_sos, *_toc).
 
 Source: linux-firmware, https://gitlab.com/kernel-firmware/linux-firmware
 Branch: main, fetched 2026-12-20 (the *_dmcub, *_toc and psp_13_0_* files
-2026-12-22). Files not modified.
+2026-12-22, dcn_3_5_dmcub and psp_14_0_0_toc 2026-12-23). Files not modified.
 Licence: LICENSE.amdgpu
 
 File: amdgpu/beige_goby_ce.bin
@@ -38,6 +38,8 @@ File: amdgpu/dcn_3_2_0_dmcub.bin
   sha256 82713e08816638b8135a3e1b8ce670762a7174c623e10cdcd18ea036604e85bb
 File: amdgpu/dcn_3_2_1_dmcub.bin
   sha256 3648f36b7d0ffbb0fa29ddb61b5637d8fc837669093b5bb9098bdc69fed5e010
+File: amdgpu/dcn_3_5_dmcub.bin
+  sha256 d34d8b3b38ef5120c0393d35dc5f0b9095c0b226617e52959063077aabe2ff91
 File: amdgpu/dimgrey_cavefish_ce.bin
   sha256 5ca83eb729c449d14a474c1bd5d29cdd3ba331f678a2013c4abf3b56a7b2bccb
 File: amdgpu/dimgrey_cavefish_me.bin
@@ -88,6 +90,8 @@ File: amdgpu/psp_13_0_7_sos.bin
   sha256 94db505fa6482f258c33a0a8d412050f6d843ab4ada368252e988f82f8a26fa8
 File: amdgpu/psp_13_0_8_toc.bin
   sha256 d1cde732906d11bca2b8d7df3c3d4bcb5696501f7e570ceab8504a79dc94962f
+File: amdgpu/psp_14_0_0_toc.bin
+  sha256 da82e510ba90b3939656ecd2092870e5eef1c1b71ad2a4b776bc9e57bae1f05f
 File: amdgpu/sienna_cichlid_ce.bin
   sha256 156769265ed26c8cb14902a13e14871732245daeffb793bdf394c1bd3de76f00
 File: amdgpu/sienna_cichlid_me.bin

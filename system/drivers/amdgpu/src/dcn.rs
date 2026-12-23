@@ -1,5 +1,5 @@
-//! AMD's display engine, DCN 1.0 to 3.2.1 (Radeon RX 5000 to 7000, the
-//! graphics of Ryzen 2000 to 7000, Van Gogh): from a framebuffer in video
+//! AMD's display engine, DCN 1.0 to 3.5.0 (Radeon RX 5000 to 7000, the
+//! graphics of Ryzen 2000 to 7000 and AI 9, Van Gogh): from a framebuffer in video
 //! memory to the monitors. Here are the clocks, the pipes and the timing; `dcn_out.rs` has
 //! the connectors and what goes down the cable.
 //!
@@ -352,7 +352,7 @@ impl<C: Card> Dcn<C> {
             disp_khz: 0,
             dp_ref_khz: match v.name {
                 "2.0.0" => 700_000,
-                "DCE 6.0" | "DCE 8.0" | "DCE 10.0" | "DCE 11.0" | "DCE 11.2" | "DCE 12.0" | "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" | "3.1.6" => 600_000,
+                "DCE 6.0" | "DCE 8.0" | "DCE 10.0" | "DCE 11.0" | "DCE 11.2" | "DCE 12.0" | "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" | "3.1.6" | "3.5.0" => 600_000,
                 "3.2.0" | "3.2.1" => 716_666,
                 _ => 730_000,
             },
@@ -385,7 +385,7 @@ impl<C: Card> Dcn<C> {
     fn clocks(&mut self) -> Result<(), String> {
         let mut vco = match self.v.name {
             "2.0.0" => 3_850_000,
-            "DCE 6.0" | "DCE 8.0" | "DCE 10.0" | "DCE 11.0" | "DCE 11.2" | "DCE 12.0" | "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" => 3_600_000,
+            "DCE 6.0" | "DCE 8.0" | "DCE 10.0" | "DCE 11.0" | "DCE 11.2" | "DCE 12.0" | "1.0" | "2.1.0" | "3.0.1" | "3.1.2" | "3.1.4" | "3.1.5" | "3.5.0" => 3_600_000,
             "3.1.6" => 2_500_000,
             "3.2.0" | "3.2.1" => 4_300_000,
             _ => 3_650_000,
@@ -481,6 +481,31 @@ impl<C: Card> Dcn<C> {
         !self.old() && self.v.name >= "3.1"
     }
 
+    /// DCN 3.5: the encoders' modes and clocks are in registers of their own.
+    pub(crate) fn split(&self) -> bool {
+        has!(self, DIG0_DIG_BE_CLK_CNTL[0])
+    }
+
+    /// Whether link encoder `phy` runs, and its mode.
+    pub(crate) fn link_state(&mut self, phy: usize) -> (bool, u32) {
+        if self.split() {
+            return (get!(self, DIG0_DIG_BE_CLK_CNTL[phy], DIG_BE_CLK_EN) == 1, get!(self, DIG0_DIG_BE_CLK_CNTL[phy], DIG_BE_MODE));
+        }
+        (get!(self, DIG0_DIG_BE_EN_CNTL[phy], DIG_ENABLE) == 1, get!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE))
+    }
+
+    /// The mode of link encoder `phy`, and the front end it sends.
+    pub(crate) fn link_mode(&mut self, phy: usize, mode: u32, front: usize) {
+        set!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE: mode, DIG_FE_SOURCE_SELECT: 1 << front);
+        // There its clock runs before the transmitter does.
+        set!(self, DIG0_DIG_BE_CLK_CNTL[phy], DIG_BE_MODE: mode, DIG_BE_CLK_EN: 1);
+    }
+
+    pub(crate) fn link_enable(&mut self, phy: usize, on: bool) {
+        set!(self, DIG0_DIG_BE_EN_CNTL[phy], DIG_ENABLE: on);
+        set!(self, DIG0_DIG_BE_CLK_CNTL[phy], DIG_BE_CLK_EN: on);
+    }
+
     pub(crate) fn us(&mut self, n: u32) {
         self.c.delay_us(n)
     }
@@ -503,7 +528,7 @@ impl<C: Card> Dcn<C> {
             return self.dce_power(p);
         }
         // DCN 3.2 has no such request for its pipes.
-        let old = if self.v.name >= "3.2" { 1 } else { get!(self, DC_IP_REQUEST_CNTL[0], IP_REQUEST_EN) };
+        let old = if self.v.name.starts_with("3.2") { 1 } else { get!(self, DC_IP_REQUEST_CNTL[0], IP_REQUEST_EN) };
         if old == 0 {
             set!(self, DC_IP_REQUEST_CNTL[0], IP_REQUEST_EN: 1);
         }
@@ -529,6 +554,10 @@ impl<C: Card> Dcn<C> {
         }
         // The DPP runs at its full clock, not at a part of it.
         nth!(self, DPPCLK_DTO_CTRL[0], DPPCLK0_DTO_ENABLE << 4 * p, 0);
+        if self.split() {
+            put!(self, DPPCLK0_DTO_PARAM[p], DPPCLK0_DTO_PHASE: 0xff, DPPCLK0_DTO_MODULO: 0xff);
+            nth!(self, DPPCLK_CTRL[0], DPPCLK0_EN << 3 * p, 1);
+        }
     }
 
     /// Shares the hub's buffer out (DCN 3.1 on): 192 KiB for each pipe, and
@@ -537,7 +566,7 @@ impl<C: Card> Dcn<C> {
         // In segments of 64 KiB.
         let total = match self.v.name {
             _ if !self.recent() => return,
-            "3.1.2" | "3.1.4" => 28,
+            "3.1.2" | "3.1.4" | "3.5.0" => 28,
             "3.1.5" | "3.1.6" => 16,
             _ => 20,
         };
@@ -872,7 +901,7 @@ impl<C: Card> Dcn<C> {
         (0..self.outs.len())
             .filter(|&o| {
                 let phy = self.outs[o].phy;
-                get!(self, DIG0_DIG_BE_EN_CNTL[phy], DIG_ENABLE) == 1
+                self.link_state(phy).0
                     && (0..TIMERS).any(|p| self.feeds(p, phy))
             })
             .collect()
@@ -893,11 +922,30 @@ impl<C: Card> Dcn<C> {
 
     /// Everything off, whoever lit it: the engine is ours from here on.
     pub(crate) fn take_over(&mut self) {
+        if self.split() {
+            // The clocks stop by themselves when nobody wants them, but for
+            // the transmitters' and those of what this driver never uses.
+            wr!(self, DCCG_GATE_DISABLE_CNTL[0], 0);
+            put!(
+                self,
+                DCCG_GATE_DISABLE_CNTL2[0],
+                PHYASYMCLK_ROOT_GATE_DISABLE: 1,
+                PHYBSYMCLK_ROOT_GATE_DISABLE: 1,
+                PHYCSYMCLK_ROOT_GATE_DISABLE: 1,
+                PHYDSYMCLK_ROOT_GATE_DISABLE: 1,
+                PHYESYMCLK_ROOT_GATE_DISABLE: 1,
+            );
+            wr!(self, DCCG_GATE_DISABLE_CNTL5[0], !0);
+            for p in 0..4 {
+                nth!(self, DCCG_GATE_DISABLE_CNTL5[0], DTBCLK_P0_GATE_DISABLE << p, 0);
+                nth!(self, DCCG_GATE_DISABLE_CNTL5[0], DPSTREAMCLK0_GATE_DISABLE << 2 * p, 0);
+            }
+        }
         let phys = self.v.regs[regs::DIG0_DIG_BE_CNTL::REG].len();
-        let on: Vec<usize> = (0..phys).filter(|&n| has!(self, DIG0_DIG_BE_EN_CNTL[n]) && get!(self, DIG0_DIG_BE_EN_CNTL[n], DIG_ENABLE) == 1).collect();
+        let on: Vec<usize> = (0..phys).filter(|&n| has!(self, DIG0_DIG_BE_EN_CNTL[n]) && self.link_state(n).0).collect();
         for &n in &on {
             let fronts = get!(self, DIG0_DIG_BE_CNTL[n], DIG_FE_SOURCE_SELECT);
-            if matches!(get!(self, DIG0_DIG_BE_CNTL[n], DIG_MODE), 0 | 5) {
+            if matches!(self.link_state(n).1, 0 | 5) {
                 for f in (0..phys).filter(|f| fronts >> f & 1 == 1) {
                     self.dp_blank(f);
                 }
@@ -909,11 +957,15 @@ impl<C: Card> Dcn<C> {
             }
         }
         for &n in &on {
+            let fronts = get!(self, DIG0_DIG_BE_CNTL[n], DIG_FE_SOURCE_SELECT);
             match self.outs.iter().position(|o| o.phy == n && o.behind.is_none()) {
                 Some(o) => self.port_off(o),
-                None => set!(self, DIG0_DIG_BE_EN_CNTL[n], DIG_ENABLE: 0),
+                None => self.link_enable(n, false),
             }
             set!(self, DIG0_DIG_BE_CNTL[n], DIG_FE_SOURCE_SELECT: 0);
+            for f in (0..phys).filter(|f| fronts >> f & 1 == 1) {
+                self.front_off(f);
+            }
         }
         if self.older() {
             self.dce_gate(0, 7);
@@ -1042,7 +1094,7 @@ impl<C: Card> Dcn<C> {
         let l = self.lit.remove(k);
         self.sound_off(output);
         let (phy, front) = (self.outs[output].phy, self.outs[output].front);
-        if matches!(self.outs[output].sink, Some(Sink::Dp(_))) || get!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE) == 0 {
+        if matches!(self.outs[output].sink, Some(Sink::Dp(_))) || self.link_state(phy).1 == 0 {
             self.dp_blank(front);
         }
         let last = self.hub_leave(output);
@@ -1052,6 +1104,7 @@ impl<C: Card> Dcn<C> {
         if last {
             self.port_off(output);
         }
+        self.front_off(front);
         set!(self, OTG0_PIXEL_RATE_CNTL[l.pipe], DP_DTO0_ENABLE: 0);
         set!(self, OPP_PIPE0_OPP_PIPE_CONTROL[l.pipe], OPP_PIPE_CLOCK_EN: 0);
     }

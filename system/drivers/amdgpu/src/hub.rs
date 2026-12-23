@@ -85,7 +85,7 @@ impl<C: Card> Dcn<C> {
             return false;
         }
         let phy = self.outs[o].phy;
-        if get!(self, DIG0_DIG_BE_EN_CNTL[phy], DIG_ENABLE) == 1 {
+        if self.link_state(phy).0 {
             // The firmware's picture would go. The next look takes more
             // monitors than one for news, once the driver is up.
             let n = self.sinks(o);

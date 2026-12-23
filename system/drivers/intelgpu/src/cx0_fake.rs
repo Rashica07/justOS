@@ -1,4 +1,4 @@
-//! The part of the model that is only Meteor Lake's: the two kinds of PHY
+//! The part of the model that is only Meteor Lake's and Lunar Lake's: the two kinds of PHY
 //! behind their message bus, the requests to the power controller, and the
 //! Type-C block's new registers.
 
@@ -29,14 +29,17 @@ fn regs(ddi: u8) -> (usize, usize, usize) {
 
 const PORTS: [u8; 6] = [0, 1, 3, 4, 5, 6];
 
-pub(super) fn aux_base(ch: u8) -> usize {
-    if ch < 2 { 0x6_4010 + ch as usize * 0x100 } else { 0x16_F210 + (ch as usize - 3) * 0x200 }
+pub(super) fn aux_base(gen: Gen, ch: u8) -> usize {
+    if ch < 2 && gen == Gen::Lnl { [0x16_FA10, 0x16_FC10][ch as usize] } else if ch < 2 { 0x6_4010 + ch as usize * 0x100 } else { 0x16_F210 + (ch as usize - 3) * 0x200 }
 }
 
 impl Fake {
     pub(super) fn cx0_new(&self) {
         // 652.8 MHz.
         self.put(0x4_6070, 3 << 30 | 34);
+        if self.gen == Gen::Lnl {
+            self.put(0x4_6000, 7 << 19 | 1 << 25);
+        }
         self.put(0x4_5780, 5);
         for ddi in PORTS {
             // Idle, the PHY's part of the chip ready, in reset, asleep.
@@ -110,7 +113,8 @@ impl Fake {
             self.bad(format!("DDI {ddi}: {lanes} lanes of {alt}, or not the display's"));
         }
         let width = [0, 0, 1, 9, 3][lanes as usize];
-        if v >> 28 & 3 != 3 || v >> 1 & 7 != width || v >> 18 & 3 != 0 || v >> 11 & 1 != 0 || v >> 7 & 1 != 0 || self.get(ctl + 8) & 15 != 0 {
+        let way = if self.gen == Gen::Lnl { self.get(0x6_4000 + ddi as usize * 0x100) } else { v };
+        if way >> 28 & 3 != 3 || v >> 1 & 7 != width || v >> 18 & 3 != 0 || v >> 11 & 1 != 0 || v >> 7 & 1 != 0 || self.get(ctl + 8) & 15 != 0 {
             self.bad(format!("DDI {ddi}: {lanes} lanes with its buffer at {v:#x}"));
         }
         let back = v >> 16 & 1;
@@ -167,6 +171,13 @@ impl Fake {
         let enough = (b >> 20 & 0x7FF) * 1000 >= core && a >> 12 & 7 >= volts && a >> 6 & 3 >= pipes.min(3) && a >> 4 & 3 >= slices.min(3) && a & 7 >= wired;
         if !enough || b >> 8 & 0x7FF < clock / 1000 || b >> 4 & 7 == 0 || b & 7 <= all || a >> 16 == 0 {
             self.bad(format!("the power controller granted {a:#x} {b:#x}: {pipes} pipes, {all} ports, core {core}, port {clock}"));
+        }
+        if self.gen == Gen::Lnl {
+            // The memory side runs on the PLL.
+            let ratio = (self.get(0x4_6070) & 0xFF) * self.ref_khz / core << (self.get(0x4_438C) >> 31);
+            if let Some(r) = [0x4_5008, 0x4_4FE8, 0x4_4300, 0x4_4304].iter().find(|r| self.get(**r) >> 16 & 7 != ratio - 1) {
+                self.bad(format!("the buffer's slice {r:#x} served as {:#x}, ratio {ratio}", self.get(*r)));
+            }
         }
         for p in 0..4 {
             let alone = on(0x7_0008 + (3 - p) * 0x1000) == 0;
@@ -260,7 +271,7 @@ impl Fake {
 
     /// A write that only this chip understands; true when it was one.
     pub(super) fn cx0_wr(&self, r: usize, v: u32) -> bool {
-        if self.gen != Gen::Mtl {
+        if !self.gen.cx0() {
             return false;
         }
         let old = self.get(r);
@@ -268,6 +279,15 @@ impl Fake {
             0x4_5444 | 0x4_5454 | 0x4_6010..=0x4_6060 | 0x4_6100..=0x4_6120 | 0x6_C000..=0x6_CFFF | 0x13_8124..=0x13_812C | 0x16_0000..=0x16_14FF | 0x16_1600..=0x16_2FFF | 0x16_3890..=0x16_38A0 | 0x16_4280..=0x16_42C0 | 0x16_8000..=0x16_DFFF | 0x4_4038..=0x4_403C => {
                 self.bad(format!("{r:#x} is not Meteor Lake's"));
                 return false;
+            }
+            // The other place of these on Lunar Lake; and what it has not.
+            0x6_4010 | 0x6_4110 | 0x16_3000..=0x16_3FFF | 0x16_E000..=0x16_EFFF | 0xC_4038 | 0xC_2000 if self.gen == Gen::Lnl => {
+                self.bad(format!("{r:#x} is not Lunar Lake's"));
+                return false;
+            }
+            0x16_FE04 => {
+                self.put(r, v & !(1 << 30) | v >> 31 << 30);
+                return true;
             }
             0x4_6070 => {
                 if v >> 31 == 0 {
@@ -290,8 +310,11 @@ impl Fake {
             _ => {}
         }
         for ch in PORTS {
-            if r == aux_base(ch) {
+            if r == aux_base(self.gen, ch) {
                 let power = v >> 19 & 1;
+                if ch >= 2 && self.gen == Gen::Lnl && v >> 19 & 1 != 0 && self.get(0x16_FE04) >> 30 & 1 == 0 {
+                    self.bad(format!("AUX {ch}: the Type-C block has no power"));
+                }
                 if v >> 31 != 0 && old >> 31 == 0 {
                     if old >> 18 & 1 == 0 {
                         self.bad(format!("AUX {ch} without power"));
@@ -311,6 +334,9 @@ impl Fake {
             let lit = self.get(0x6_4000 + ch as usize * 0x100) >> 31 != 0;
             if r == ctl {
                 let kept = 1 << 24 | 1 << 7;
+                if self.gen == Gen::Lnl && v >> 29 & 1 != 0 {
+                    self.bad(format!("DDI {ch}: the way to its PHY asked in the old place"));
+                }
                 if v >> 6 & 1 != 0 && (old >> 4 & 1 == 0 || ch < 2) {
                     self.bad(format!("DDI {ch}: its PHY taken without power"));
                 }
@@ -371,10 +397,16 @@ impl Fake {
     /// The port is on or off: its buffer is busy or idle.
     pub(super) fn cx0_buffer(&self, ddi: u8, on: bool) {
         let r = regs(ddi).0;
-        if on && self.get(r) >> 28 & 1 == 0 {
+        let way = if self.gen == Gen::Lnl { 0x6_4000 + ddi as usize * 0x100 } else { r };
+        if on && self.get(way) >> 28 & 1 == 0 {
             self.bad(format!("DDI {ddi} on, its PHY out of reach"));
         }
         self.put(r, self.get(r) & !(1 << 7) | (!on as u32) << 7);
+    }
+
+    /// Where Lunar Lake says a plug's pin assignment: C, or D.
+    pub(super) fn pins(&self, p: &Plug) -> u32 {
+        if self.gen == Gen::Lnl { [0, 4, 4, 0, 3][p.alt as usize] << 25 } else { 0 }
     }
 
     /// The Type-C block's plugs, if it was told to look.
@@ -421,23 +453,25 @@ fn cx0_clocks() {
     assert_eq!((setting(3, 0, 25_000), setting(3, 0, 600_001)), (None, None));
 }
 
-fn on_type_c(plug: Plug, wiring: u32) -> (Rc<Fake>, Display<Rc<Fake>>) {
-    let f = Rc::new(Fake::new(Gen::Mtl, 38_400));
+const BOTH: [(Gen, u16); 2] = [(Gen::Mtl, 0x7D55), (Gen::Lnl, 0x64A0)];
+
+fn on_type_c((gen, device): (Gen, u16), plug: Plug, wiring: u32) -> (Rc<Fake>, Display<Rc<Fake>>) {
+    let f = Rc::new(Fake::new(gen, 38_400));
     let r = regs(plug.ddi).0;
     f.put(r, f.get(r) | wiring);
     let kid = Child { letter: plug.ddi + 2, dp: plug.dp, hdmi: !plug.dp, internal: false, ddc_pin: 0, aux: plug.dp.then_some(plug.ddi + 2), lane_reversal: false };
     f.plugs.borrow_mut().push(plug);
-    let d = Display::new(f.clone(), Chip { children: vec![kid], ..chip(Gen::Mtl, 0x7D55) });
+    let d = Display::new(f.clone(), Chip { children: vec![kid], ..chip(gen, device) });
     (f, d)
 }
 
 /// 4K at 60 Hz on a wired Type-C port, its lanes the right way and turned.
 #[test]
 fn cx0_hdmi_4k_at_60() {
-    for wiring in [0, 1 << 16] {
+    for (card, wiring) in BOTH.iter().flat_map(|c| [(*c, 0), (*c, 1 << 16)]) {
         let mut p = hdmi(3, 9, 1 << 24);
         p.edid = edid(594_000, [3840, 4016, 4104, 4400], [2160, 2168, 2178, 2250], Some((68, true)));
-        let (f, mut d) = on_type_c(p, wiring);
+        let (f, mut d) = on_type_c(card, p, wiring);
         assert!(show(&mut d, 3840, &[(0, 0, 0, 3840, 2160)]), "{:#?}", d.notes);
         assert_eq!(f.picture(0), Some((3, (3840, 2160), (3840, 2160))));
         assert_eq!(f.get(0x6_0400) & 0x11, 0x11);
@@ -459,8 +493,8 @@ fn cx0_hdmi_4k_at_60() {
 /// leaves the port dark, and is said.
 #[test]
 fn cx0_hard_of_hearing() {
-    for (deaf, lit) in [(2, true), (u32::MAX, false)] {
-        let (f, mut d) = on_type_c(hdmi(3, 9, 1 << 24), 0);
+    for (card, deaf, lit) in BOTH.iter().flat_map(|c| [(*c, 2, true), (*c, u32::MAX, false)]) {
+        let (f, mut d) = on_type_c(card, hdmi(3, 9, 1 << 24), 0);
         f.deaf.set(deaf);
         show(&mut d, 1920, &[(0, 0, 0, 1920, 1080)]);
         assert_eq!(f.picture(0).is_some(), lit, "{:#?}", d.notes);
@@ -473,42 +507,46 @@ fn cx0_hard_of_hearing() {
 /// A hub on a USB-C plug.
 #[test]
 fn cx0_hub_on_type_c() {
-    let f = Fake::new(Gen::Mtl, 38_400);
-    let (hub, plug) = with_hub(&f, 4, 0, &[QHD, FHD]);
-    let (g, mut d) = on_type_c(Plug { alt: 4, ..plug }, 0);
-    g.dpcd.borrow_mut().extend(f.dpcd.borrow().iter());
-    d.poll();
-    d.poll();
-    let (a, b) = (of_size(&d, (2560, 1440))[0], of_size(&d, (1920, 1080))[0]);
-    assert!(show(&mut d, 4480, &[(a, 0, 0, 2560, 1440), (b, 2560, 0, 1920, 1080)]), "{:#?}", d.notes);
-    assert_eq!(g.on_hub(4), [(0, (2560, 1440)), (1, (1920, 1080))]);
-    assert!(g.picture(0).is_some() && g.picture(1).is_some());
-    hub.gone(true);
-    g.plugs.borrow_mut().clear();
-    assert!(!d.poll() && d.poll());
-    assert!(g.picture(0).is_none() && !g.cx0_owned(4));
-    clean(&g, &d.notes);
+    for card in BOTH {
+        let f = Fake::new(card.0, 38_400);
+        let (hub, plug) = with_hub(&f, 4, 0, &[QHD, FHD]);
+        let (g, mut d) = on_type_c(card, Plug { alt: 4, ..plug }, 0);
+        g.dpcd.borrow_mut().extend(f.dpcd.borrow().iter());
+        d.poll();
+        d.poll();
+        let (a, b) = (of_size(&d, (2560, 1440))[0], of_size(&d, (1920, 1080))[0]);
+        assert!(show(&mut d, 4480, &[(a, 0, 0, 2560, 1440), (b, 2560, 0, 1920, 1080)]), "{:#?}", d.notes);
+        assert_eq!(g.on_hub(4), [(0, (2560, 1440)), (1, (1920, 1080))]);
+        assert!(g.picture(0).is_some() && g.picture(1).is_some());
+        hub.gone(true);
+        g.plugs.borrow_mut().clear();
+        assert!(!d.poll() && d.poll());
+        assert!(g.picture(0).is_none() && !g.cx0_owned(4));
+        clean(&g, &d.notes);
+    }
 }
 
 /// A monitor with two lanes, on both kinds of PHY, turned or not.
 #[test]
 fn cx0_two_lanes() {
-    for (ddi, hpd) in [(1, 1 << 17), (3, 1 << 24)] {
-        // Turned by the board (the register says so) or by the firmware's table.
-        for (wiring, lane_reversal) in [(0, false), (1 << 16, false), (0, true)] {
-            let f = Rc::new(Fake::new(Gen::Mtl, 38_400));
-            let r = regs(ddi).0;
-            f.put(r, f.get(r) | wiring);
-            let plug = Plug { edid: edid(FHD.0, FHD.1, FHD.2, None), ..dp(&f, ddi, hpd, 540_000) };
-            f.dpcd.borrow_mut().insert((ddi, 2), 0xC2);
-            f.plugs.borrow_mut().push(plug);
-            let letter = if ddi < 2 { ddi } else { ddi + 2 };
-            let kid = Child { letter, dp: true, hdmi: false, internal: false, ddc_pin: 0, aux: Some(letter), lane_reversal };
-            let mut d = Display::new(f.clone(), Chip { children: vec![kid], ..chip(Gen::Mtl, 0x7D55) });
-            assert!(show(&mut d, 1920, &[(0, 0, 0, 1920, 1080)]), "{:#?}", d.notes);
-            assert!(f.picture(0).is_some());
-            assert_eq!(f.get(0x6_0400) >> 1 & 7, 1);
-            clean(&f, &d.notes);
+    for (gen, device) in BOTH {
+        for (ddi, hpd) in [(1, 1 << 17), (3, 1 << 24)] {
+            // Turned by the board (the register says so) or by the firmware's table.
+            for (wiring, lane_reversal) in [(0, false), (1 << 16, false), (0, true)] {
+                let f = Rc::new(Fake::new(gen, 38_400));
+                let r = regs(ddi).0;
+                f.put(r, f.get(r) | wiring);
+                let plug = Plug { edid: edid(FHD.0, FHD.1, FHD.2, None), ..dp(&f, ddi, hpd, 540_000) };
+                f.dpcd.borrow_mut().insert((ddi, 2), 0xC2);
+                f.plugs.borrow_mut().push(plug);
+                let letter = if ddi < 2 { ddi } else { ddi + 2 };
+                let kid = Child { letter, dp: true, hdmi: false, internal: false, ddc_pin: 0, aux: Some(letter), lane_reversal };
+                let mut d = Display::new(f.clone(), Chip { children: vec![kid], ..chip(gen, device) });
+                assert!(show(&mut d, 1920, &[(0, 0, 0, 1920, 1080)]), "{:#?}", d.notes);
+                assert!(f.picture(0).is_some());
+                assert_eq!(f.get(0x6_0400) >> 1 & 7, 1);
+                clean(&f, &d.notes);
+            }
         }
     }
 }
@@ -516,18 +554,35 @@ fn cx0_two_lanes() {
 /// 640 MHz: the core clock's PLL slides under the picture that is on.
 #[test]
 fn cx0_core_slides() {
-    let f = Rc::new(Fake::new(Gen::Mtl, 38_400));
-    for (r, v) in [(0x4_6000, 7 << 19 | 612), (0x4_6070, 3 << 30 | 16)] {
-        f.put(r, v);
+    for (gen, device) in BOTH {
+        let f = Rc::new(Fake::new(gen, 38_400));
+        for (r, v) in [(0x4_6000, 7 << 19 | if gen == Gen::Lnl { 1 << 25 } else { 612 }), (0x4_6070, 3 << 30 | 16)] {
+            f.put(r, v);
+        }
+        let big = edid(640_000, [3840, 3888, 3920, 4800], [2160, 2163, 2168, 2222], None);
+        let plugs = [hdmi(1, 2, 1 << 17), Plug { edid: big, ..dp(&f, 0, 1 << 16, 540_000) }];
+        f.plugs.borrow_mut().extend(plugs);
+        let mut d = Display::new(f.clone(), chip(gen, device));
+        let (a, b) = (of_size(&d, (1920, 1080))[0], of_size(&d, (3840, 2160))[0]);
+        assert!(show(&mut d, 1920, &[(a, 0, 0, 1920, 1080)]));
+        assert!(show(&mut d, 5760, &[(a, 0, 0, 1920, 1080), (b, 1920, 0, 3840, 2160)]), "{:#?}", d.notes);
+        assert!(f.picture(0).is_some() && f.picture(1).is_some());
+        assert_eq!(f.core_clock(), 480_000);
+        clean(&f, &d.notes);
     }
-    let big = edid(640_000, [3840, 3888, 3920, 4800], [2160, 2163, 2168, 2222], None);
-    let plugs = [hdmi(1, 2, 1 << 17), Plug { edid: big, ..dp(&f, 0, 1 << 16, 540_000) }];
-    f.plugs.borrow_mut().extend(plugs);
-    let mut d = Display::new(f.clone(), chip(Gen::Mtl, 0x7D55));
-    let (a, b) = (of_size(&d, (1920, 1080))[0], of_size(&d, (3840, 2160))[0]);
-    assert!(show(&mut d, 1920, &[(a, 0, 0, 1920, 1080)]));
-    assert!(show(&mut d, 5760, &[(a, 0, 0, 1920, 1080), (b, 1920, 0, 3840, 2160)]), "{:#?}", d.notes);
-    assert!(f.picture(0).is_some() && f.picture(1).is_some());
-    assert_eq!(f.core_clock(), 480_000);
-    clean(&f, &d.notes);
+}
+
+/// Lunar Lake's data buffer is told how the memory side's clock compares
+/// with the core's.
+#[test]
+fn the_memory_side_s_clock() {
+    let f = Rc::new(Fake::new(Gen::Lnl, 38_400));
+    let d = Display::new(f.clone(), chip(Gen::Lnl, 0x64A0));
+    // (Pulses dropped, bus joined, what the slices are told.)
+    for (squash, joined, want) in [(0, 0, 1), (0, 1 << 31, 3), (1 << 31 | 15 << 24 | 0xAAAA, 0, 3), (1 << 31 | 15 << 24 | 0xB6B6, 1 << 31, 7)] {
+        f.put(0x4_6008, squash);
+        f.put(0x4_438C, joined);
+        d.track(Gen::Lnl);
+        assert!([0x4_5008, 0x4_4FE8, 0x4_4300, 0x4_4304].iter().all(|r| f.get(*r) >> 16 & 7 == want), "{squash:#x} {joined:#x}");
+    }
 }

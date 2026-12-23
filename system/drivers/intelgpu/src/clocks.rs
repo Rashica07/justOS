@@ -29,6 +29,8 @@ pub enum Gen {
     Adlp,
     /// Meteor Lake and Arrow Lake, display 14.
     Mtl,
+    /// Lunar Lake, display 20.
+    Lnl,
 }
 
 impl Gen {
@@ -40,6 +42,7 @@ impl Gen {
             Gen::Tgl | Gen::Rkl | Gen::Adls => 12,
             Gen::Adlp => 13,
             Gen::Mtl => 14,
+            Gen::Lnl => 20,
         }
     }
     pub fn of(f: crate::Family) -> Option<Gen> {
@@ -55,8 +58,14 @@ impl Gen {
             AlderLakeP | AlderLakeN | RaptorLakeP => Gen::Adlp,
             // Two names, one display engine.
             MeteorLake | ArrowLake => Gen::Mtl,
+            LunarLake => Gen::Lnl,
             _ => return None,
         })
+    }
+    /// Its PHYs are Synopsys's and its power controller has no mailbox:
+    /// Meteor Lake and after.
+    pub fn cx0(self) -> bool {
+        matches!(self, Gen::Mtl | Gen::Lnl)
     }
 }
 
@@ -508,7 +517,7 @@ pub fn buffer_slices(gen: Gen, active: u8, pipe: u8) -> u8 {
                 _ => 2,
             }
         }
-        Gen::Adlp | Gen::Mtl => [3, 12, 12, 3][pipe as usize & 3],
+        Gen::Adlp | Gen::Mtl | Gen::Lnl => [3, 12, 12, 3][pipe as usize & 3],
     }
 }
 

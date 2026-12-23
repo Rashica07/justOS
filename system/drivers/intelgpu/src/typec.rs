@@ -21,7 +21,10 @@ const PICA_ISR: usize = 0x16_FE50;
 const PICA_HOTPLUG: usize = 0x16_F270;
 const TC_HOTPLUG: usize = 0x4_4038;
 const TBT_HOTPLUG: usize = 0x4_4030;
-/// From Alder Lake-P, per port, 4 apart: bit 2 the PHY is ready.
+/// Lunar Lake: the power of the Type-C block's display part.
+const PICA_POWER: usize = 0x16_FE04;
+/// From Alder Lake-P, per port, 4 apart: bit 2 the PHY is ready; on Lunar
+/// Lake bits 25-28 the plug's pin assignment.
 const TCSS_STATUS: usize = 0x16_1500;
 /// Alder Lake-P, DDI_BUF_CTL: the PHY is the display's.
 const OWNED: u32 = 1 << 6;
@@ -41,7 +44,7 @@ const DKL_BANK: usize = 0x10_10A0;
 pub(crate) fn tc_of(gen: Gen, ddi: u8) -> Option<u8> {
     match (gen, ddi) {
         (Gen::Icl, 2..=5) => Some(ddi - 2),
-        (Gen::Tgl, 3..=8) | (Gen::Adlp | Gen::Mtl, 3..=6) => Some(ddi - 3),
+        (Gen::Tgl, 3..=8) | (Gen::Adlp | Gen::Mtl | Gen::Lnl, 3..=6) => Some(ddi - 3),
         _ => None,
     }
 }
@@ -114,10 +117,13 @@ const DKL_HDMI: (u8, u8) = (0, 0xA);
 
 impl<I: Io> Display<I> {
     /// A Type-C port's FIA and its place there; none while the whole block
-    /// sleeps ("TC-cold").
+    /// sleeps ("TC-cold"), and on Lunar Lake, that says it elsewhere.
     fn fia(&self, gen: Gen, tc: u8) -> Option<(usize, u32)> {
         const FIA: [usize; 3] = [0x16_3000, 0x16_E000, 0x16_F000];
-        let first = self.io.rd(FIA[0] + if gen == Gen::Mtl { FIA_PINS } else { FIA_STATE });
+        if gen == Gen::Lnl {
+            return None;
+        }
+        let first = self.io.rd(FIA[0] + if gen.cx0() { FIA_PINS } else { FIA_STATE });
         if first == !0 {
             return None;
         }
@@ -127,7 +133,7 @@ impl<I: Io> Display<I> {
 
     pub(super) fn tc_live(&self, gen: Gen, tc: u8) -> Live {
         if gen.ver() >= 13 {
-            let v = self.io.rd(if gen == Gen::Mtl { PICA_ISR } else { HPD_ISR }) >> tc;
+            let v = self.io.rd(if gen.cx0() { PICA_ISR } else { HPD_ISR }) >> tc;
             return Live { alt: v & 1 << 16 != 0, tunnel: v & 1 != 0 };
         }
         let Some((fia, i)) = self.fia(gen, tc) else { return Live::default() };
@@ -145,6 +151,13 @@ impl<I: Io> Display<I> {
         if ports == 0 {
             return;
         }
+        if gen == Gen::Lnl {
+            // For good: the lanes and the AUX channels hang from it.
+            self.io.wr(PICA_POWER, ON);
+            if !self.io.wait(PICA_POWER, 1 << 30, 1 << 30, 1000) {
+                self.note(String::from("the Type-C block has no power"));
+            }
+        }
         if gen == Gen::Tgl {
             let awake = (0..3).any(|_| {
                 let ok = self.pcode(0x26, 0).is_some_and(|v| v & 1 == 0);
@@ -157,7 +170,7 @@ impl<I: Io> Display<I> {
                 self.note(String::from("the Type-C block does not wake"));
             }
         }
-        if gen == Gen::Mtl {
+        if gen.cx0() {
             for tc in (0..4).filter(|t| ports & 8 << (t * 4) != 0) {
                 // The status bits clear when written as ones.
                 self.io.rmw(PICA_HOTPLUG + tc * 0x200, 3 << 4 | 3, 1 << 6 | 1 << 2);
@@ -212,7 +225,7 @@ impl<I: Io> Display<I> {
         if gen == Gen::Icl && !alt {
             self.aux_power(gen, port);
         }
-        let ok = if gen == Gen::Mtl {
+        let ok = if gen.cx0() {
             self.cx0_take(ddi, || self.tc_ready(gen, tc))
         } else if gen == Gen::Adlp {
             let had = self.io.rd(PW_DDI2) & 1 << (ddi * 2) != 0;
@@ -232,9 +245,14 @@ impl<I: Io> Display<I> {
         // A wired port's firmware may not say; its PHY has no other user.
         let mut plug = Plugged { alt, ..Plugged::default() };
         let fia = self.fia(gen, tc);
-        if let Some((fia, i)) = fia {
+        if gen == Gen::Lnl {
+            plug.pins = (self.io.rd(TCSS_STATUS + tc as usize * 4) >> 25 & 15) as u8;
+            if alt {
+                plug.lanes = if matches!(plug.pins, 3 | 5) { 4 } else { 2 };
+            }
+        } else if let Some((fia, i)) = fia {
             plug.pins = (self.io.rd(fia + FIA_PINS) >> (i * 4) & 15) as u8;
-            if alt && gen == Gen::Mtl {
+            if alt && gen.cx0() {
                 // Assignments C and E have no USB beside.
                 plug.lanes = if matches!(plug.pins, 3 | 5) { 4 } else { 2 };
             } else if alt {
@@ -245,7 +263,7 @@ impl<I: Io> Display<I> {
                 };
             }
         }
-        if alt && !(ok && fia.is_some() && self.tc_live(gen, tc).alt) {
+        if alt && !(ok && (fia.is_some() || gen == Gen::Lnl) && self.tc_live(gen, tc).alt) {
             self.tc_release(gen, port);
             return false;
         }
@@ -254,7 +272,7 @@ impl<I: Io> Display<I> {
         if gen == Gen::Adlp {
             // Every write of DDI_BUF_CTL has to keep it.
             p.wiring |= OWNED;
-        } else if gen != Gen::Mtl {
+        } else if !gen.cx0() {
             // The lanes hang from this well too, not only the AUX channel.
             self.aux_power(gen, port);
         }
@@ -264,8 +282,8 @@ impl<I: Io> Display<I> {
     /// Hands a Type-C port's PHY back.
     pub(super) fn tc_release(&mut self, gen: Gen, port: usize) {
         let (ddi, aux, Some(tc)) = (self.ports[port].ddi, self.ports[port].aux, self.ports[port].tc) else { return };
-        if gen == Gen::Mtl {
-            self.io.rmw(cx0::aux_ctl(aux), cx0::AUX_POWER, 0);
+        if gen.cx0() {
+            self.io.rmw(cx0::aux_ctl(gen, aux), cx0::AUX_POWER, 0);
             self.cx0_give(ddi);
             self.ports[port].plug = Plugged::default();
             return;

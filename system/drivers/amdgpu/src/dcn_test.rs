@@ -209,6 +209,36 @@ impl State {
         rows
     }
 
+    /// A link encoder's mode, wherever this engine has it.
+    fn mode(&self, phy: usize) -> u32 {
+        use regs::{DIG0_DIG_BE_CLK_CNTL as K, DIG0_DIG_BE_CNTL as B};
+        self.f(B::REG, phy, B::DIG_MODE) + self.f(K::REG, phy, K::DIG_BE_MODE)
+    }
+
+    /// DCN 3.5: whether both ends of a link have their clocks and agree.
+    fn joined(&self, front: usize, phy: usize) {
+        use regs::{DIG0_DIG_BE_CLK_CNTL as K, DIG0_DIG_FE_CLK_CNTL as F, DIG0_DIG_FE_EN_CNTL as E, DIG0_STREAM_MAPPER_CONTROL as M, SYMCLKA_CLOCK_ENABLE as C};
+        if self.v.name != "3.5.0" {
+            return;
+        }
+        assert_eq!((self.f(F::REG, front, F::DIG_FE_MODE), self.f(K::REG, phy, K::DIG_BE_CLK_EN)), (self.mode(phy), 1));
+        assert_eq!((self.f(F::REG, front, F::DIG_FE_CLK_EN), self.f(E::REG, front, E::DIG_FE_ENABLE)), (1, 1));
+        assert_eq!((self.f(C::REG, front, C::SYMCLKA_FE_EN), self.f(C::REG, front, C::SYMCLKA_FE_SRC_SEL)), (1, phy as u32));
+        assert_eq!((self.f(C::REG, phy, C::SYMCLKA_CLOCK_ENABLE), self.f(M::REG, front, M::DIG_STREAM_LINK_TARGET)), (1, phy as u32));
+    }
+
+    /// DCN 3.5: the front ends that run.
+    fn awake(&self) -> usize {
+        use regs::{DIG0_DIG_FE_CLK_CNTL as F, DIG0_DIG_FE_EN_CNTL as E, SYMCLKA_CLOCK_ENABLE as C};
+        let mut n = 0;
+        for f in 0..5 {
+            let on = self.f(F::REG, f, F::DIG_FE_CLK_EN);
+            assert_eq!((self.f(E::REG, f, E::DIG_FE_ENABLE), self.f(C::REG, f, C::SYMCLKA_FE_EN)), (on, on), "front end {f}");
+            n += on as usize;
+        }
+        n
+    }
+
     /// The front ends that feed a link encoder.
     fn fronts(&self, back: usize) -> u32 {
         self.f(regs::DIG0_DIG_BE_CNTL::REG, back, regs::DIG0_DIG_BE_CNTL::DIG_FE_SOURCE_SELECT)
@@ -357,6 +387,9 @@ impl Card for Fake {
             regs::DOMAIN0_PG_STATUS::REG => {
                 use regs::{DOMAIN0_PG_CONFIG as C, DOMAIN0_PG_STATUS as R};
                 let (gate, status) = if s.v.name >= "3.1" { (C::DOMAIN_POWER_GATE, R::DOMAIN_PGFSM_PWR_STATUS) } else { (C::DOMAIN0_POWER_GATE, R::DOMAIN0_PGFSM_PWR_STATUS) };
+                if s.v.name == "3.5.0" {
+                    assert_eq!(s.f(regs::DC_IP_REQUEST_CNTL::REG, 0, regs::DC_IP_REQUEST_CNTL::IP_REQUEST_EN), 1);
+                }
                 let off = s.f(C::REG, n, gate);
                 s.set(r, n, status, off * 2);
             }
@@ -550,7 +583,7 @@ impl Card for Fake {
                 if s.f(r, n, R::DP_VID_STREAM_ENABLE) == 1 {
                     let l = regs::DP0_DP_LINK_CNTL::REG;
                     let phy = s.back(n);
-                    if s.f(regs::DIG0_DIG_BE_CNTL::REG, phy, regs::DIG0_DIG_BE_CNTL::DIG_MODE) == 5 {
+                    if s.mode(phy) == 5 {
                         assert!(s.rows().iter().any(|r| r.0 == n as u32), "a picture without slots");
                     }
                     assert_eq!(s.f(l, phy, regs::DP0_DP_LINK_CNTL::DP_LINK_TRAINING_COMPLETE), 1, "picture before the link");
@@ -761,6 +794,10 @@ fn card_on(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]), h
         s.set(OTG0_OTG_CONTROL::REG, 0, OTG0_OTG_CONTROL::OTG_MASTER_EN, 1);
     }
     s.set(DIG0_DIG_BE_EN_CNTL::REG, 0, DIG0_DIG_BE_EN_CNTL::DIG_ENABLE, 1);
+    s.set(DIG0_DIG_BE_CLK_CNTL::REG, 0, DIG0_DIG_BE_CLK_CNTL::DIG_BE_CLK_EN, 1);
+    s.set(DIG0_DIG_FE_CLK_CNTL::REG, 0, DIG0_DIG_FE_CLK_CNTL::DIG_FE_CLK_EN, 1);
+    s.set(DIG0_DIG_FE_EN_CNTL::REG, 0, DIG0_DIG_FE_EN_CNTL::DIG_FE_ENABLE, 1);
+    s.set(SYMCLKA_CLOCK_ENABLE::REG, 0, SYMCLKA_CLOCK_ENABLE::SYMCLKA_FE_EN, 1);
     s.set(DIG0_DIG_BE_CNTL::REG, 0, DIG0_DIG_BE_CNTL::DIG_FE_SOURCE_SELECT, 1);
     s.set(DP0_DP_LINK_CNTL::REG, 0, DP0_DP_LINK_CNTL::DP_LINK_TRAINING_COMPLETE, 1);
     s.set(DP0_DP_VID_STREAM_CNTL::REG, 0, DP0_DP_VID_STREAM_CNTL::DP_VID_STREAM_ENABLE, 1);
@@ -791,7 +828,7 @@ fn card_on(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]), h
     (fake, d)
 }
 
-const ALL: [&Version; 19] = [
+const ALL: [&Version; 20] = [
     &regs::DCE_6_0,
     &regs::DCE_8_0,
     &regs::DCE_10_0,
@@ -811,6 +848,7 @@ const ALL: [&Version; 19] = [
     &regs::DCN_3_1_6,
     &regs::DCN_3_2_0,
     &regs::DCN_3_2_1,
+    &regs::DCN_3_5_0,
 ];
 
 #[test]
@@ -866,8 +904,21 @@ fn lights_two_monitors() {
                 assert_eq!(s.f(MPC_OUT0_MUX::REG, n, MPC_OUT0_MUX::MPC_OUT_MUX), n as u32);
                 assert_eq!(s.f(DIG0_DIG_FE_CNTL::REG, n, DIG0_DIG_FE_CNTL::DIG_SOURCE_SELECT), n as u32);
                 assert_eq!(s.f(DIG0_DIG_BE_CNTL::REG, n, DIG0_DIG_BE_CNTL::DIG_FE_SOURCE_SELECT), 1 << n);
-                assert_eq!(s.f(DIG0_DIG_BE_CNTL::REG, n, DIG0_DIG_BE_CNTL::DIG_MODE), [0, 3][n]);
-                assert_eq!(s.f(DIG0_DIG_BE_EN_CNTL::REG, n, DIG0_DIG_BE_EN_CNTL::DIG_ENABLE), 1);
+                assert_eq!(s.mode(n), [0, 3][n]);
+                assert_eq!(s.f(DIG0_DIG_BE_EN_CNTL::REG, n, DIG0_DIG_BE_EN_CNTL::DIG_ENABLE), (v.name != "3.5.0") as u32);
+                s.joined(n, n);
+                if v.name == "3.5.0" {
+                    assert_eq!(s.mem[&s.at(DPPCLK_CTRL::REG, 0)] >> (3 * n) & 7, 1);
+                    use DPPCLK0_DTO_PARAM as D;
+                    assert_eq!((s.f(D::REG, n, D::DPPCLK0_DTO_PHASE), s.f(D::REG, n, D::DPPCLK0_DTO_MODULO)), (0xff, 0xff));
+                    assert_eq!(s.awake(), 2);
+                    assert_eq!(s.f(DCHUBBUB_COMPBUF_CTRL::REG, 0, DCHUBBUB_COMPBUF_CTRL::COMPBUF_SIZE), 28 - 4 * 3);
+                    // The clocks of what nobody uses may stop.
+                    assert_eq!(s.mem[&s.at(DCCG_GATE_DISABLE_CNTL5::REG, 0)], !0x2a8f);
+                    assert_eq!(s.mem[&s.at(DCCG_GATE_DISABLE_CNTL::REG, 0)], 0);
+                    use DCCG_GATE_DISABLE_CNTL2 as H;
+                    assert_eq!((s.f(H::REG, 0, H::PHYASYMCLK_ROOT_GATE_DISABLE), s.f(H::REG, 0, H::PHYESYMCLK_ROOT_GATE_DISABLE)), (1, 1));
+                }
                 if recent(v) {
                     assert_eq!(s.f(DCHUBBUB_DET0_CTRL::REG, n, DCHUBBUB_DET0_CTRL::DET0_SIZE), 3);
                     assert_eq!(s.f(OTG0_PIXEL_RATE_CNTL::REG, n, OTG0_PIXEL_RATE_CNTL::PIPE0_DTO_SRC_SEL), 1 - n as u32);
@@ -905,6 +956,27 @@ fn lights_two_monitors() {
         assert_eq!(d.outputs(), [Some((1920, 1080)), None]);
         assert_eq!(d.lit.len(), 1);
         assert!(!fake.0.borrow().on.contains(&1));
+        if v.name == "3.5.0" {
+            let s = fake.0.borrow();
+            use regs::SYMCLKA_CLOCK_ENABLE as C;
+            assert_eq!((s.awake(), s.f(C::REG, 0, C::SYMCLKA_CLOCK_ENABLE), s.f(C::REG, 1, C::SYMCLKA_CLOCK_ENABLE)), (1, 1, 0));
+        }
+    }
+}
+
+/// The microcontroller of DCN 3.5 must not put the engine to sleep.
+#[test]
+fn stays_awake() {
+    let (fake, d) = card_with(&regs::DCN_3_5_0, 540_000, true, |_| {});
+    let mut d = d.unwrap();
+    // What the firmware lit goes to sleep, and only that runs which is asked.
+    d.show(&[(1, 0, 0, 1920, 1080)], &Surface { address: 0x80_0400_0000, pitch: 1920, height: 1080 }).unwrap();
+    let s = fake.0.borrow();
+    assert_eq!(s.awake(), 1);
+    assert_eq!(s.mem[&s.at(regs::DMCUB_SCRATCH14::REG, 0)], 1 << 20 | 1 << 6 | 1 << 10);
+    use regs::DMU_CLK_CNTL as K;
+    for f in [K::LONO_DISPCLK_GATE_DISABLE, K::LONO_SOCCLK_GATE_DISABLE, K::LONO_DMCUBCLK_GATE_DISABLE] {
+        assert_eq!(s.f(K::REG, 0, f), 1);
     }
 }
 
@@ -1019,7 +1091,7 @@ fn dce_lights_two_monitors(v: &'static Version) {
                 assert_eq!(s.f(OTG0_PIXEL_RATE_CNTL::REG, n, OTG0_PIXEL_RATE_CNTL::DP_DTO0_ENABLE), 1 - n as u32);
             }
             assert_eq!(s.f(DIG0_DIG_FE_CNTL::REG, n, DIG0_DIG_FE_CNTL::DIG_SOURCE_SELECT), n as u32);
-            assert_eq!(s.f(DIG0_DIG_BE_CNTL::REG, n, DIG0_DIG_BE_CNTL::DIG_MODE), [0, 3][n]);
+            assert_eq!(s.mode(n), [0, 3][n]);
         }
         use CRTC0_PHYPLL_PIXEL_RATE_CNTL as P;
         if !shared_plls(v) {
@@ -1220,7 +1292,7 @@ fn on_hub(fake: &Fake, d: &Dcn<Fake>) -> Vec<(u32, u32)> {
     let rows = s.rows();
     let fronts = rows.iter().fold(0, |a, r| a | 1 << r.0);
     if !rows.is_empty() {
-        assert_eq!((s.f(B::REG, 0, B::DIG_MODE), s.f(B::REG, 0, B::DIG_FE_SOURCE_SELECT)), (5, fronts));
+        assert_eq!((s.mode(0), s.f(B::REG, 0, B::DIG_FE_SOURCE_SELECT)), (5, fronts));
         assert!(s.on.contains(&0));
     }
     for f in (0..6).filter(|&f| d.lit.iter().all(|l| d.outs[l.output].front != f)) {
@@ -1230,6 +1302,7 @@ fn on_hub(fake: &Fake, d: &Dcn<Fake>) -> Vec<(u32, u32)> {
     let lit: Vec<_> = rows.iter().map(|r| *d.lit.iter().find(|l| d.outs[l.output].front == r.0 as usize && d.outs[l.output].phy == 0).unwrap()).collect();
     for (r, l) in rows.iter().zip(&lit) {
         let f = r.0 as usize;
+        s.joined(f, 0);
         assert_eq!((s.f(F::REG, f, F::DIG_SOURCE_SELECT), s.f(V::REG, f, V::DP_VID_STREAM_ENABLE)), (l.pipe as u32, 1));
         // Its data, in 1/2^26 of a slot of 27/32 MB/s, fit and are not wasted.
         let fill = (s.f(R::REG, f, R::DP_MSE_RATE_X) as u64) << 26 | s.f(R::REG, f, R::DP_MSE_RATE_Y) as u64;
@@ -1339,7 +1412,7 @@ fn a_hub_and_its_monitors() {
             assert!(d.poll());
             d.show(&[heads[0], heads[1], (1, 4480, 0, 1920, 1080)], &FB).unwrap();
             let s = fake.0.borrow();
-            assert_eq!((d.lit.len(), d.outs[1].front, s.fronts(1), s.f(B::REG, 1, B::DIG_MODE)), (3, 2, 4, 3));
+            assert_eq!((d.lit.len(), d.outs[1].front, s.fronts(1), s.mode(1)), (3, 2, 4, 3));
             assert_eq!(s.f(F::REG, 2, F::DIG_SOURCE_SELECT), d.lit[2].pipe as u32);
         }
         // The HDMI monitor alone with the first.
@@ -1408,7 +1481,10 @@ fn a_hub_loses_its_link_and_trains_slower() {
         assert!(d.poll());
         assert_eq!(d.outputs(), [Some(FHD), Some(FHD), None, None]);
         d.show(&[(0, 0, 0, 1920, 1080)], &FB).unwrap();
-        assert_eq!(fake.0.borrow().f(regs::DIG0_DIG_BE_CNTL::REG, 0, regs::DIG0_DIG_BE_CNTL::DIG_MODE), 0);
+        assert_eq!(fake.0.borrow().mode(0), 0);
+        if v.name == "3.5.0" {
+            assert_eq!(fake.0.borrow().awake(), 1);
+        }
         hub.clean();
     }
 }
@@ -1481,11 +1557,12 @@ fn the_firmware_on_a_hub() {
             if n == 1 {
                 // It may have sent its picture as one of several.
                 fake.0.borrow_mut().set(regs::DIG0_DIG_BE_CNTL::REG, 0, regs::DIG0_DIG_BE_CNTL::DIG_MODE, 5);
+                fake.0.borrow_mut().set(regs::DIG0_DIG_BE_CLK_CNTL::REG, 0, regs::DIG0_DIG_BE_CLK_CNTL::DIG_BE_MODE, 5);
                 fake.0.borrow_mut().set(regs::DP0_DP_MSE_SAT0::REG, 0, regs::DP0_DP_MSE_SAT0::DP_MSE_SAT_SLOT_COUNT0, 14);
                 assert!(hub.wr(0x111, &[1]));
                 d.show(&[(0, 0, 0, 1920, 1080)], &FB).unwrap();
                 assert!(!hub.streams() && d.lit.len() == 1, "{}", v.name);
-                assert_eq!(fake.0.borrow().f(regs::DIG0_DIG_BE_CNTL::REG, 0, regs::DIG0_DIG_BE_CNTL::DIG_MODE), 0);
+                assert_eq!(fake.0.borrow().mode(0), 0);
                 continue;
             }
             assert_eq!((news, hub.streams(), d.firmware_heads().is_some()), (1, true, false), "{}", v.name);

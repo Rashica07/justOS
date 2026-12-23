@@ -871,6 +871,13 @@ pub fn i915_register(device: u32, desc: &'static I915Desc) -> Status {
     unsafe { (api().i915_register)(device, desc) }
 }
 
+/// Gives the kernel the table that describes an Intel GPU's hardware, for
+/// programs; before `i915_register`.
+pub fn i915_hwconfig(device: u32, table: &[u8]) -> Status {
+    // SAFETY: kernel call; the table is copied.
+    unsafe { (api().i915_hwconfig)(device, table.as_ptr(), table.len()) }
+}
+
 /// Registers an AMD GPU that runs programs' command buffers (see
 /// `AmdgpuDesc`); programs see it as a Linux amdgpu render node.
 pub fn amdgpu_register(device: u32, desc: &'static AmdgpuDesc) -> Status {
