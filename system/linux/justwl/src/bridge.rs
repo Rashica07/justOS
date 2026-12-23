@@ -144,8 +144,9 @@ fn route(e: Event) {
 
 /// Opens a window of process `pid`'s, for toplevel `surface` of the
 /// client with `inbox`: its handle (0 if the desktop said no).
-pub fn create(inbox: &Arc<Inbox>, surface: u32, pid: u32, w: i32, h: i32, parent: u64, title: &str, app_id: &str) -> u64 {
-    let mut a = [pid as u64, w as u64, h as u64, parent, title.as_ptr() as u64, title.len() as u64, app_id.as_ptr() as u64, app_id.len() as u64];
+pub fn create(inbox: &Arc<Inbox>, surface: u32, pid: u32, w: i32, h: i32, parent: u64, title: &str, app_id: &str, at: Option<(i32, i32)>) -> u64 {
+    let lens = title.len() as u64 | (app_id.len() as u64) << 32;
+    let mut a = [pid as u64, w as u64, h as u64, parent, title.as_ptr() as u64, lens, app_id.as_ptr() as u64, place_word(at)];
     let r = call(wb::CREATE, &mut a);
     if r <= 0 {
         eprintln!("justwl: no window for process {pid} ({r})");
@@ -176,6 +177,18 @@ pub fn set_title(h: u64, title: &str) {
 pub fn set_parent(h: u64, parent: u64) {
     if h != 0 {
         call(wb::PARENT, &mut [h, parent, 0, 0, 0, 0, 0, 0]);
+    }
+}
+
+fn place_word(at: Option<(i32, i32)>) -> u64 {
+    at.map_or(wb::NO_PLACE, |(x, y)| (x as u32 as u64) | ((y as u32 as u64) << 32))
+}
+
+/// Window `h` belongs to `parent`, with its corner at `at` from that
+/// one's (None: where the desktop has it).
+pub fn place(h: u64, parent: u64, at: Option<(i32, i32)>) {
+    if h != 0 {
+        call(wb::PLACE, &mut [h, parent, place_word(at), 0, 0, 0, 0, 0]);
     }
 }
 

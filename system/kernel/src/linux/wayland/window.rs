@@ -33,6 +33,8 @@ pub struct Win {
     /// Its handle (also its [`App::ident`]), and its parent's (0: none).
     pub handle: u64,
     pub parent: u64,
+    /// Where it is to go over its parent ([`App::take_place`]).
+    pub place: Option<(i32, i32)>,
     /// The process that made it (0: not known).
     pub pid: u32,
     /// It draws a title row of its own ([`App::own_title`]).
@@ -361,6 +363,10 @@ impl App for WlWindow {
 
     fn take_resize(&mut self) -> Option<(i32, i32)> {
         self.win.lock().resize_to.take()
+    }
+
+    fn take_place(&mut self) -> Option<(i32, i32)> {
+        self.win.lock().place.take()
     }
 
     fn restored(&mut self) {

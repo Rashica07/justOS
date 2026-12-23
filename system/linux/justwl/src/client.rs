@@ -19,7 +19,9 @@
 //! yet), and pointer constraints with relative motion (a game locks the
 //! pointer, a CAD program confines it to its window). A
 //! toplevel's parent (`set_parent`: a dialog's window) goes to the
-//! desktop, which keeps the dialog above it.
+//! desktop, which keeps the dialog above it; so do the owner of a Windows
+//! program's window and its place over it, which Wine tells with a protocol
+//! of ours (`justos_placement_v1`).
 
 use crate::bridge::{self, Inbox, Input};
 use crate::keymap;
@@ -174,6 +176,7 @@ enum Iface {
     Dmabuf,
     DmabufFeedback,
     DmabufParams,
+    Placement,
 }
 
 /// The globals, by name (index + 1), with the versions offered.
@@ -190,6 +193,9 @@ const GLOBALS: &[(&str, u32, Iface)] = &[
     ("wp_viewporter", 1, Iface::Viewporter),
     ("zwp_pointer_constraints_v1", 1, Iface::Constraints),
     ("zwp_relative_pointer_manager_v1", 1, Iface::RelManager),
+    // Ours: Wine tells which window an owned one belongs to, and where it
+    // goes over it (tools/linux/wine/winewayland-placement.patch).
+    ("justos_placement_v1", 1, Iface::Placement),
     // Only offered with a GPU's render node (render_node()).
     ("zwp_linux_dmabuf_v1", 4, Iface::Dmabuf),
 ];
@@ -334,6 +340,11 @@ struct Top {
     /// The toplevel it belongs to (`set_parent`: a dialog's window; its
     /// wl_surface, 0 for none).
     parent: u32,
+    /// The toplevel that owns it, of a Windows program (0: none), and where
+    /// it goes over it (None: in its middle). Not its `parent`: an owned
+    /// window can draw a title row of its own.
+    owner: u32,
+    at: Option<(i32, i32)>,
 }
 
 /// A toplevel's minimised state ([`Top::iconic`]).
@@ -1040,6 +1051,13 @@ impl Client {
                 self.add(id, Iface::RelPointer, 1, Data::None);
             }
             (Iface::RelManager, _) | (Iface::RelPointer, _) => {}
+            // justos_placement_v1: place, center.
+            (Iface::Placement, 0 | 1) => {
+                let (surf, owner) = (a.uint(), a.uint());
+                let at = (op == 0).then(|| (a.int(), a.int()));
+                self.place_owned(surf, owner, at);
+            }
+            (Iface::Placement, _) => {}
             (Iface::DecoManager, 0) => self.destroyed(obj),
             (Iface::DecoManager, 1) => {
                 let (id, top) = (a.uint(), a.uint());
@@ -1293,6 +1311,8 @@ impl Client {
                     nc: None,
                     key: next_key(),
                     parent: 0,
+                    owner: 0,
+                    at: None,
                 });
             }
             2 => {
@@ -1453,6 +1473,47 @@ impl Client {
         self.update_own_title(surf);
     }
 
+    /// The window's handle of toplevel `surf`, when it is on the desktop.
+    fn handle_of(&self, surf: u32) -> u64 {
+        match self.surfs.get(&surf).map(|s| &s.role) {
+            Some(Role::Top(t)) => t.win.as_ref().map_or(0, |w| w.lock().handle),
+            _ => 0,
+        }
+    }
+
+    /// Toplevel `surf` of a Windows program is owned by toplevel `owner`,
+    /// and goes to `at` over it.
+    fn place_owned(&mut self, surf: u32, owner: u32, at: Option<(i32, i32)>) {
+        let parent = self.handle_of(owner);
+        let Some(Surface { role: Role::Top(t), .. }) = self.surfs.get_mut(&surf) else { return };
+        if surf == owner {
+            return;
+        }
+        crate::debug!("toplevel {surf} is owned by {owner}, at {at:?}");
+        (t.owner, t.at) = (owner, at);
+        if let Some(w) = t.win.clone().filter(|_| parent != 0) {
+            let mut w = w.lock();
+            (w.parent, w.sent.2) = (parent, parent);
+            bridge::place(w.handle, parent, at);
+        }
+    }
+
+    /// Toplevel `owner` is on the desktop, as window `handle`: the ones it
+    /// owns that are there already (it came later, or was hidden) are told.
+    fn adopt(&mut self, owner: u32, handle: u64) {
+        for s in self.surfs.values() {
+            let Role::Top(Top { win: Some(w), owner: o, at, parent: 0, .. }) = &s.role else { continue };
+            if *o != owner {
+                continue;
+            }
+            let mut w = w.lock();
+            // One that had its place stays there.
+            let at = if w.parent == 0 { *at } else { None };
+            (w.parent, w.sent.2) = (handle, handle);
+            bridge::place(w.handle, handle, at);
+        }
+    }
+
     /// Toplevel `surf` went, and `up` was its parent: the toplevels that
     /// belonged to it belong to that one now, as xdg-shell says.
     fn orphan(&mut self, surf: u32, up: u32) {
@@ -1577,6 +1638,13 @@ impl Client {
         }
         if let Some(up) = up {
             self.orphan(id, up);
+        }
+        // Its number may be another surface's next.
+        for s in self.surfs.values_mut() {
+            match &mut s.role {
+                Role::Top(t) if t.owner == id => t.owner = 0,
+                _ => {}
+            }
         }
         if self.keyboard == Some(id) {
             self.keyboard = None;
@@ -1737,8 +1805,9 @@ impl Client {
     /// Shows a toplevel on the desktop, the first time it has content.
     fn map_window(&mut self, id: u32) {
         let (w, h) = self.window_size(id);
-        let (title, app_id, key, parent) = match self.surfs.get(&id).map(|s| &s.role) {
-            Some(Role::Top(t)) => (t.title.clone(), t.app_id.clone(), t.key, t.parent),
+        let (title, app_id, key, parent, at) = match self.surfs.get(&id).map(|s| &s.role) {
+            Some(Role::Top(t)) if t.parent == 0 => (t.title.clone(), t.app_id.clone(), t.key, t.owner, t.at),
+            Some(Role::Top(t)) => (t.title.clone(), t.app_id.clone(), t.key, t.parent, None),
             _ => return,
         };
         let _ = key;
@@ -1754,12 +1823,9 @@ impl Client {
         if self.windows && title.is_empty() && (w <= 4 || h <= 4) {
             return;
         }
-        let parent = match self.surfs.get(&parent).map(|s| &s.role) {
-            Some(Role::Top(t)) => t.win.as_ref().map_or(0, |w| w.lock().handle),
-            _ => 0,
-        };
+        let parent = self.handle_of(parent);
         // A Windows program installed from the launcher has its own icon.
-        let handle = bridge::create(&self.inbox, id, self.pid, w, h, parent, &title, &app_id);
+        let handle = bridge::create(&self.inbox, id, self.pid, w, h, parent, &title, &app_id, at);
         if handle == 0 {
             return;
         }
@@ -1771,6 +1837,7 @@ impl Client {
                 bridge::request_minimize(handle, true);
             }
         }
+        self.adopt(id, handle);
         self.update_resizable(id);
         self.update_own_title(id);
         // It is on every monitor, as far as the program knows: they all
@@ -2936,6 +3003,8 @@ mod tests {
             nc: None,
             key: 1,
             parent: 0,
+            owner: 0,
+            at: None,
         });
         assert_eq!(windows_frame(&s), None);
     }

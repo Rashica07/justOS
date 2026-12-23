@@ -212,6 +212,9 @@
 #    which Wine 10.0's Wayland driver did not have: text copied in a Windows
 #    program goes to justOS's clipboard (through justwl's data device) and
 #    text copied in justOS comes into Windows programs;
+#  - winewayland-placement.patch (the same winewayland.so): the owner of a
+#    window and its place over it go to justwl, and to the desktop (Paint.NET's
+#    tools were piled up in a corner);
 #  - winewayland-minimize.patch (the same winewayland.so): a minimized
 #    window is minimized on the desktop (it stayed there as an empty frame
 #    of 160x24, its iconic caption) and restored when the desktop gives it

@@ -451,6 +451,13 @@ pub trait App {
     fn parent(&self) -> u64 {
         0
     }
+    /// Where the window is to go over the one it belongs to
+    /// ([`parent`](Self::parent)): its top left corner from that one's.
+    /// Asked for before it opens (None: in the middle) and while it is
+    /// open; each is told once.
+    fn take_place(&mut self) -> Option<(i32, i32)> {
+        None
+    }
     /// A window that floats over all the others and never takes the focus
     /// (the keyboard on the screen): a click on it leaves the keys going
     /// to the window in front, and it is on every desktop.

@@ -216,6 +216,16 @@ pub fn ioctl(b: &Arc<Bridge>, req: u64, arg: u64) -> i64 {
             }
             None => -err::ENOENT,
         },
+        wb::PLACE => match b.win(w[0]) {
+            Some(win) => {
+                let mut win = win.lock();
+                win.parent = if w[1] == w[0] { 0 } else { w[1] };
+                win.place = place(w[2]);
+                crate::dev::input::wake_gui_soon();
+                0
+            }
+            None => -err::ENOENT,
+        },
         wb::RESIZABLE => match b.win(w[0]) {
             Some(win) => {
                 win.lock().resizable = w[1] != 0;
@@ -354,11 +364,11 @@ fn iconic((w, h): (i32, i32)) -> bool {
 fn create(b: &Arc<Bridge>, w: &[u64; 8]) -> i64 {
     let pid = w[0] as u32;
     let (cw, ch) = ((w[1] as i32).clamp(1, MAX_W), (w[2] as i32).clamp(1, MAX_H));
-    let title = match user_text(w[4], w[5]) {
+    let title = match user_text(w[4], w[5] & 0xffff_ffff) {
         Ok(t) => t,
         Err(e) => return e,
     };
-    let app_id = match user_text(w[6], w[7]) {
+    let app_id = match user_text(w[6], w[5] >> 32) {
         Ok(t) => t,
         Err(e) => return e,
     };
@@ -382,6 +392,7 @@ fn create(b: &Arc<Bridge>, w: &[u64; 8]) -> i64 {
         ended: false,
         handle,
         parent: w[3],
+        place: place(w[7]),
         pid,
         own_title: false,
         move_asked: false,
@@ -395,6 +406,11 @@ fn create(b: &Arc<Bridge>, w: &[u64; 8]) -> i64 {
     b.wins.lock().push(win.clone());
     window::open(win, Arc::downgrade(b), icon);
     handle as i64
+}
+
+/// A place over the parent, as the bridge has it ([`wb::PLACE`]).
+fn place(v: u64) -> Option<(i32, i32)> {
+    (v != wb::NO_PLACE).then_some((v as u32 as i32, (v >> 32) as u32 as i32))
 }
 
 /// A new frame: the dirty rows copied from the compositor's memory.
