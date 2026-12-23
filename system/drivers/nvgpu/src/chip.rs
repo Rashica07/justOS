@@ -12,8 +12,16 @@ pub mod dp;
 pub mod evo;
 #[cfg(test)]
 mod fake;
+#[cfg(test)]
+mod fake_gr;
+pub mod fifo;
+pub mod gr;
+pub mod grctx;
+#[rustfmt::skip]
+pub mod grtab;
 mod hub;
 pub mod init;
+pub mod mem;
 #[path = "../../intelgpu/src/monitor.rs"]
 pub mod monitor;
 #[path = "../../intelgpu/src/mst.rs"]
@@ -25,7 +33,10 @@ pub mod nvd;
 pub mod pll;
 pub mod regs;
 pub mod sor;
+#[rustfmt::skip]
+pub mod ucode;
 pub mod vbios;
+pub mod vmm;
 
 /// PMC_BOOT_0: the chip's id since the first GeForce.
 pub const PMC_BOOT_0: usize = 0x0;
