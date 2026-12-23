@@ -140,12 +140,17 @@ static void messages(HANDLE server, HANDLE packet, assoc_t assoc)
     CloseHandle(h->handle); CloseHandle(event);
 
     /* A question without waiting for the answer. */
-    ok(p_sendrecv(mine, 0, say(&m, "well?"), NULL, NULL, NULL, NULL, NULL) == 0, "ask");
+    a.allocated = a.valid = 0x20000000;
+    c = p_part(&a, 0x20000000);
+    memset(c, 0, sizeof(*c)); c->message = (void *)0x5678;
+    ok(p_sendrecv(mine, 0, say(&m, "well?"), &a, NULL, NULL, NULL, NULL) == 0, "ask");
     n = m.id;
     ok(hear(server, &r, NULL, 100) == 0 && (r.type & 0xff) == 1 && r.id == n, "asked");
     say(&m, "well."); m.id = r.id;
     ok(p_sendrecv(theirs, 0x10000, &m, NULL, NULL, NULL, NULL, NULL) == 0, "answer");
-    ok(hear(mine, &r, NULL, 100) == 0 && (r.type & 0xff) == 2 && r.id == n && !strcmp(r.data, "well."), "answered");
+    ok(hear(mine, &r, &a, 100) == 0 && (r.type & 0xff) == 2 && r.id == n && !strcmp(r.data, "well."), "answered");
+    c = p_part(&a, 0x20000000);
+    ok((a.valid & 0x20000000) && c->message == (void *)0x5678 && c->id == n, "what it was asked with");
     ok(p_ask(theirs, 0, basic, sizeof(basic), &n) == 0 && *(void **)(basic + 2) == (void *)0x1234, "the port's context");
 
     ok(p_leave(mine, 0) == 0, "leave");

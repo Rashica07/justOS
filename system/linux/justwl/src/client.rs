@@ -580,6 +580,10 @@ pub fn serve(sock: UnixStream) {
         Err(e) => return crate::warn!("client {pid}: {e}"),
     };
     let name = bridge::name_of(pid);
+    client(sock, pid, inbox, &name).run();
+}
+
+fn client(sock: UnixStream, pid: u32, inbox: Arc<Inbox>, name: &str) -> Client {
     let mut objs = BTreeMap::new();
     objs.insert(1, Obj { iface: Iface::Display, version: 1, data: Data::None });
     Client {
@@ -602,7 +606,6 @@ pub fn serve(sock: UnixStream) {
         clip: Clip { told: 0, source: None, own: Arc::new(AtomicU64::new(0)), text: Arc::new(String::new()), next_id: 0xff00_0000 },
         dead: false,
     }
-    .run();
 }
 
 impl Client {
@@ -677,11 +680,8 @@ impl Client {
         for s in self.surfs.values() {
             if let Role::Top(t) = &s.role {
                 if let Some(w) = &t.win {
-                    let p = match self.surfs.get(&t.parent).map(|s| &s.role) {
-                        Some(Role::Top(Top { win: Some(pw), .. })) if t.parent != 0 => pw.lock().handle,
-                        _ => 0,
-                    };
-                    parents.push((w.clone(), p));
+                    let up = if t.parent != 0 { t.parent } else { t.owner };
+                    parents.push((w.clone(), self.handle_of(up)));
                 }
             }
         }
@@ -3014,5 +3014,55 @@ mod tests {
         assert_eq!(plain_title("\u{202a}Microsoft 365 e Office\u{202c}"), "Microsoft 365 e Office");
         assert_eq!(plain_title("\u{200f}Documento1 - Word"), "Documento1 - Word");
         assert_eq!(plain_title("Senza titolo"), "Senza titolo");
+    }
+
+    /// Sends a request with arguments of four bytes each.
+    fn send(c: &mut Client, obj: u32, op: u16, args: &[u32]) {
+        let body: Vec<u8> = args.iter().flat_map(|a| a.to_le_bytes()).collect();
+        let mut fds = VecDeque::new();
+        c.request(obj, op, &mut Args::new(&body, &mut fds));
+        assert!(!c.dead);
+    }
+
+    /// A toplevel of surface `id`, as Wine makes it.
+    fn toplevel(c: &mut Client, id: u32) {
+        send(c, 3, 0, &[id]);
+        send(c, 4, 2, &[id + 1, id]);
+        send(c, id + 1, 1, &[id + 2]);
+    }
+
+    fn show(c: &mut Client, id: u32) {
+        let s = c.surfs.get_mut(&id).unwrap();
+        (s.pw, s.ph) = (200, 100);
+        s.px = vec![0xffff_ffff; 200 * 100];
+        s.mapped = true;
+        c.map_window(id);
+    }
+
+    #[test]
+    fn owned_windows_go_over_their_owner() {
+        use justdk::wlbridge as wb;
+        bridge::open_test();
+        let mut c = client(UnixStream::pair().unwrap().0, 1, Inbox::new().unwrap(), "wine64");
+        c.bind(3, Iface::Compositor, 4);
+        c.bind(4, Iface::WmBase, 1);
+        c.bind(5, Iface::Placement, 1);
+        for id in [10, 20, 30] {
+            toplevel(&mut c, id);
+        }
+        show(&mut c, 10);
+        send(&mut c, 5, 0, &[20, 10, 40, -80i32 as u32]);
+        show(&mut c, 20);
+        send(&mut c, 5, 1, &[30, 10]);
+        show(&mut c, 30);
+        c.sync_windows();
+        send(&mut c, 5, 0, &[20, 10, 300, 250]);
+        c.sync_windows();
+        let calls = bridge::CALLS.lock().unwrap().clone();
+        let made: Vec<_> = calls.iter().filter(|c| c.0 == wb::CREATE).map(|c| (c.1[3], c.1[7])).collect();
+        assert_eq!(made, [(0, wb::NO_PLACE), (1, 40 | (-80i32 as u32 as u64) << 32), (1, wb::NO_PLACE)]);
+        let moved: Vec<_> = calls.iter().filter(|c| c.0 == wb::PLACE).map(|c| (c.1[0], c.1[1], c.1[2])).collect();
+        assert_eq!(moved, [(2, 1, 300 | 250 << 32)]);
+        assert!(calls.iter().all(|c| c.0 != wb::PARENT), "still its owner's");
     }
 }

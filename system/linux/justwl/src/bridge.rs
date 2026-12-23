@@ -91,8 +91,26 @@ fn fd() -> RawFd {
     get().dev.as_raw_fd()
 }
 
+#[cfg(not(test))]
 fn call(req: u64, w: &mut [u64; 8]) -> i64 {
     sys::ioctl8(fd(), req, w)
+}
+
+/// The bridge of the tests, to a desktop that keeps what it was asked.
+#[cfg(test)]
+pub fn open_test() {
+    BRIDGE.get_or_init(|| Bridge { dev: File::open("/dev/null").unwrap(), owners: Mutex::new(BTreeMap::new()) });
+}
+
+/// What the tests' desktop was asked; windows get the handles 1, 2...
+#[cfg(test)]
+pub static CALLS: Mutex<Vec<(u64, [u64; 8])>> = Mutex::new(Vec::new());
+
+#[cfg(test)]
+fn call(req: u64, w: &mut [u64; 8]) -> i64 {
+    let mut calls = CALLS.lock().unwrap();
+    calls.push((req, *w));
+    if req == wb::CREATE { calls.iter().filter(|c| c.0 == req).count() as i64 } else { 0 }
 }
 
 /// Reads events for as long as the device is open.

@@ -1,7 +1,7 @@
 /* Windows that belong to another, as Paint.NET's tools and any dialog: a
  * main window (grey, 800x500) with three tools of its own, 40,80 (red),
  * 560,80 (green) and 560,300 (blue) from its corner. After 25 seconds the
- * red one moves to 300,250; after 50 the main window is disabled and a
+ * red one moves to 300,250 and the green one gets higher; after 50 the main window is disabled and a
  * dialog (white) opens, which goes in the middle of it, although the
  * program puts it in the corner of the screen. */
 #include <windows.h>
@@ -57,6 +57,7 @@ int main(void)
             if (!step++)
             {
                 place(tool[0], 300, 250);
+                SetWindowPos(tool[1], NULL, 0, 0, 200, 200, SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
                 printf("owned: moved\n");
             }
             else if (!dialog)
