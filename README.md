@@ -100,7 +100,7 @@ qemu-system-x86_64 -m 2G -cdrom justos.iso
   and USB dongles, MediaTek and Qualcomm Atheros are written but not yet tried
   on real hardware).
 - **Not yet:** graphics acceleration (everything is drawn by the CPU; drivers
-  for Intel integrated graphics and AMD Radeon RX Vega and RX 5000 to 7000 cards start the
+  for Intel integrated graphics and AMD Radeon HD 7700 to RX 7000 cards start the
   GPU but are not yet tried on real hardware).
 
 Most drivers are tested in QEMU and not yet on much real hardware. If you try

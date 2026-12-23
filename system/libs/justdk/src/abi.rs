@@ -963,6 +963,16 @@ pub struct AmdgpuDesc {
     pub vm_map: AmdgpuVmMap,
     pub submit: AmdgpuSubmit,
     pub clock: AmdgpuClock,
+    // What follows is only there, and only read, when `gc_major` is below 9:
+    // drivers made before it have a shorter table.
+    /// MC_ARB_RAMCFG.
+    pub ramcfg: u32,
+    /// CC_RB_BACKEND_DISABLE, PA_SC_RASTER_CONFIG and _1 of each engine.
+    pub raster: [[u32; 3]; 4],
+    /// GB_TILE_MODE0 to 31.
+    pub tiles: [u32; 32],
+    /// GB_MACROTILE_MODE0 to 15.
+    pub macrotiles: [u32; 16],
 }
 
 // SAFETY: the context belongs to the driver, whose calls are thread-safe.

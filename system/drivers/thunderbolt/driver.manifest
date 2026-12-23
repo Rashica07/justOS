@@ -1,0 +1,29 @@
+# Thunderbolt and USB4 host interfaces whose tunnels are left to the system.
+# The driver steps back where the firmware makes them by itself.
+name        = thunderbolt
+version     = 0.1.0
+class       = bus
+description = Thunderbolt and USB4 docks and monitors
+author      = justOS
+boot        = yes
+match       = pci-class 0c:03:40
+match       = pci 8086:8a0d     # Ice Lake
+match       = pci 8086:8a17
+match       = pci 8086:9a1b     # Tiger Lake
+match       = pci 8086:9a1d
+match       = pci 8086:9a1f     # Tiger Lake-H
+match       = pci 8086:9a21
+match       = pci 8086:463e     # Alder Lake
+match       = pci 8086:466d
+match       = pci 8086:a73e     # Raptor Lake
+match       = pci 8086:a76d
+match       = pci 8086:7eb2     # Meteor Lake, Arrow Lake
+match       = pci 8086:7ec2
+match       = pci 8086:7ec3
+match       = pci 8086:a833     # Lunar Lake
+match       = pci 8086:a834
+match       = pci 8086:e333     # Panther Lake
+match       = pci 8086:e334
+match       = pci 8086:e433
+match       = pci 8086:e434
+match       = pci 8086:4d33     # Wildcat Lake

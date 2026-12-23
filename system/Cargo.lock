@@ -26,7 +26,7 @@ dependencies = [
 
 [[package]]
 name = "amdgpu"
-version = "0.17.0"
+version = "0.21.0"
 dependencies = [
  "justdrv",
 ]
@@ -237,7 +237,7 @@ dependencies = [
 
 [[package]]
 name = "intelgpu"
-version = "0.10.0"
+version = "0.12.0"
 dependencies = [
  "justdrv",
 ]
@@ -612,6 +612,13 @@ version = "1.0.0"
 dependencies = [
  "justrt",
  "justui",
+]
+
+[[package]]
+name = "thunderbolt"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
 ]
 
 [[package]]

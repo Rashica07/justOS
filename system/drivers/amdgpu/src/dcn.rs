@@ -12,7 +12,7 @@
 //! `dc/dcn32`, MIT licensed). They have never run on a real card.
 
 use crate::atom::{Atom, Card};
-use crate::dcn_out::{Output, Sink};
+use crate::dcn_out::{Output, Sink, NOWHERE};
 use crate::dcn_regs::{self as regs, Version};
 use crate::dmub::Dmub;
 use crate::monitor::Timing;
@@ -374,6 +374,7 @@ impl<C: Card> Dcn<C> {
         d.pipes = (0..pipes).filter(|&n| broken >> n & 1 == 0 && (d.old() && has!(d, CRTC0_CRTC_CONTROL[n]) || has!(d, OTG0_OTG_CONTROL[n]) && has!(d, HUBP0_DCHUBP_CNTL[n]))).collect();
         d.find_outputs()?;
         d.start_dmub()?;
+        d.find_tunnels();
         let shown = d.firmware_outputs();
         if !shown.is_empty() {
             d.firmware = Some(shown);
@@ -898,13 +899,30 @@ impl<C: Card> Dcn<C> {
 
     /// The outputs the firmware lights.
     fn firmware_outputs(&mut self) -> Vec<usize> {
+        let strays = self.strays();
+        if !strays.is_empty() {
+            // Which goes where cannot be read back.
+            let tunnels: Vec<usize> = (0..self.outs.len()).filter(|&o| self.outs[o].input.is_some() && self.plugged(o)).collect();
+            for (n, o) in strays.into_iter().zip(tunnels) {
+                self.outs[o].phy = n;
+            }
+        }
         (0..self.outs.len())
             .filter(|&o| {
                 let phy = self.outs[o].phy;
-                self.link_state(phy).0
+                phy != NOWHERE
+                    && (self.outs[o].input.is_some() || !self.outs.iter().any(|t| t.input.is_some() && t.phy == phy))
+                    && self.link_state(phy).0
                     && (0..TIMERS).any(|p| self.feeds(p, phy))
             })
             .collect()
+    }
+
+    /// The output link encoder `n` sends to: a tunnel that has it, or its
+    /// connector.
+    fn sender(&self, n: usize) -> Option<usize> {
+        let mine = |o: &usize| self.outs[*o].phy == n && self.outs[*o].behind.is_none();
+        (0..self.outs.len()).filter(mine).min_by_key(|&o| self.outs[o].input.is_none())
     }
 
     fn runs(&mut self, p: usize) -> bool {
@@ -958,7 +976,7 @@ impl<C: Card> Dcn<C> {
         }
         for &n in &on {
             let fronts = get!(self, DIG0_DIG_BE_CNTL[n], DIG_FE_SOURCE_SELECT);
-            match self.outs.iter().position(|o| o.phy == n && o.behind.is_none()) {
+            match self.sender(n) {
                 Some(o) => self.port_off(o),
                 None => self.link_enable(n, false),
             }
@@ -1020,6 +1038,16 @@ impl<C: Card> Dcn<C> {
                 self.dark(l.output);
             }
         }
+        // A connector has one link encoder; a tunnel can go through another.
+        for (h, _) in &want {
+            let o = h.0 as usize;
+            let (phy, tunnel) = (self.outs[o].phy, self.outs[o].input.is_some());
+            for l in self.lit.clone() {
+                if !tunnel && self.outs[l.output].input.is_some() && self.outs[l.output].phy == phy {
+                    self.dark(l.output);
+                }
+            }
+        }
         let mut why = String::from("nothing to show");
         for (h, t) in &want {
             let output = h.0 as usize;
@@ -1051,7 +1079,7 @@ impl<C: Card> Dcn<C> {
 
     fn light(&mut self, output: usize, p: usize, t: Timing) -> Result<(), String> {
         let sink = self.outs[output].sink.clone().ok_or("no monitor")?;
-        let phy = self.outs[output].phy;
+        let phy = self.take_link(output)?;
         let dp = matches!(sink, Sink::Dp(_));
         self.outs[output].front = self.free_front(output).ok_or("no front end is free")?;
         self.power_pipe(p);

@@ -5,12 +5,13 @@
 //!
 //! After the Linux i915 driver (MIT licensed): intel_cx0_phy.c, intel_ddi.c
 //! and intel_ddi_buf_trans.c. Left out: DisplayPort 2's rates, HDMI 2.1's,
-//! spread spectrum and the tunnels.
+//! spread spectrum.
 
 #[path = "cx0_tables.rs"]
 mod tables;
 
 use super::*;
+use super::typec::tunnel_clock;
 use tables::{C10, C20};
 
 /// Where a port's registers are.
@@ -279,6 +280,16 @@ impl<I: Io> Display<I> {
     pub(super) fn cx0_start(&self, p: &Port, rate: u32, khz: u32, lanes: u32) -> Done {
         let io = &self.io;
         let a = at(p.ddi);
+        if p.plug.tunnel {
+            io.rmw(a.ctl, 0, TO_TUNNEL);
+            io.rmw(a.clock, 15 << 12, tunnel_clock(rate) << 12 | 1 << 10);
+            io.rmw(a.clock, 0, 1 << 19);
+            if !io.wait(a.clock, 1 << 18, 1 << 18, 100) {
+                return Err("the tunnel's PLL did not lock");
+            }
+            io.wr(a.khz, rate);
+            return Ok(());
+        }
         let want = setting(p.ddi, rate, khz).ok_or("no PLL setting")?;
         let on = halves(p);
         let back = reversed(p);
@@ -399,6 +410,13 @@ impl<I: Io> Display<I> {
     pub(super) fn cx0_stop(&self, ddi: u8) {
         let io = &self.io;
         let a = at(ddi);
+        if io.rd(a.clock) >> 12 & 15 >= tunnel_clock(0) {
+            io.rmw(a.clock, 1 << 19, 0);
+            io.wait(a.clock, 1 << 18, 0, 100);
+            io.rmw(a.clock, 15 << 12 | 1 << 10, 0);
+            io.wr(a.khz, 0);
+            return;
+        }
         self.lanes_to(a, if a.c10 { 9 } else { 12 });
         // The PLL's requests and the reference clock's, for both halves.
         io.rmw(a.clock, 0xAA << 24, 0);
@@ -432,6 +450,9 @@ impl<I: Io> Display<I> {
     /// Voltages, lane by lane: `levels` counts as DisplayPort does. `rate`
     /// 0: HDMI.
     pub(super) fn cx0_drive(&self, p: &Port, rate: u32, lanes: u32, levels: [usize; 4]) -> Done {
+        if p.plug.tunnel {
+            return Ok(());
+        }
         let a = at(p.ddi);
         let on = halves(p);
         if a.c10 {

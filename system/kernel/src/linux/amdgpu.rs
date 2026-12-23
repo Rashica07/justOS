@@ -48,6 +48,16 @@ const VA_END: u64 = (1 << 48) - (4 << 20);
 const HOLE_START: u64 = 1 << 47;
 const HOLE_END: u64 = 0xffff_8000_0000_0000;
 
+/// The end of the addresses programs may use on this chip: GFX 8 has 64 GiB,
+/// so neither a hole nor a high half.
+fn va_end(d: &AmdgpuDesc) -> u64 {
+    if d.gc_major < 9 {
+        (1 << 36) - (4 << 20)
+    } else {
+        VA_END
+    }
+}
+
 // ----------------------------------------------------------------------------
 // The device
 
@@ -306,6 +316,10 @@ mod test {
         vm_map,
         submit,
         clock,
+        ramcfg: 0,
+        raster: [[0; 3]; 4],
+        tiles: [0; 32],
+        macrotiles: [0; 16],
     };
 }
 
@@ -614,7 +628,7 @@ fn gem_va(f: &Amdgpu, a: &mut Arg) -> Result<i64, i64> {
         return Err(-err::EINVAL);
     }
     let va = va & VA_BITS;
-    let end = va.checked_add(size).filter(|&e| e <= VA_END).ok_or(-err::EINVAL)?;
+    let end = va.checked_add(size).filter(|&e| e <= va_end(f.dev.desc)).ok_or(-err::EINVAL)?;
     if va % PAGE != 0 || size % PAGE != 0 || offset % PAGE != 0 || (size == 0 && op != UNMAP) {
         return Err(-err::EINVAL);
     }
@@ -991,27 +1005,56 @@ fn device_info(d: &AmdgpuDesc) -> Vec<u8> {
     b.u32(&[d.pci_device, d.chip_revision, d.external_revision, d.pci_revision, d.family, d.shader_engines, d.arrays_per_engine, d.clock_khz]);
     b.u64(&[d.shader_khz, d.memory_khz]);
     b.u32(&[cus, 0]).u32(&d.units);
-    // Inside a processor (AMDGPU_FAMILY_RV, _VGH, _YC, _GC_10_3_6, _GC_10_3_7, _GC_11_0_1, _GC_11_5_0).
-    let fused = matches!(d.family, 142 | 144 | 146 | 148 | 149 | 150 | 151);
+    // Inside a processor (AMDGPU_FAMILY_CZ, _RV, _VGH, _YC, _GC_10_3_6, _GC_10_3_7, _GC_11_0_1, _GC_11_5_0).
+    let fused = matches!(d.family, 135 | 142 | 144 | 146 | 148 | 149 | 150 | 151);
     // Hardware contexts: 8; the PCI Express generation is not known.
     b.u32(&[d.backends_mask, d.backends_per_engine * d.shader_engines, 8, 0]);
     // AMDGPU_IDS_FLAGS_FUSION: video memory is a part of the computer's.
-    b.u64(&[fused as u64, VA_START, HOLE_START]);
-    // Alignment, fragment and GART page sizes, CE RAM, GDDR6 (9), DDR5 (10) or HBM (6).
+    let old = d.gc_major < 9;
+    b.u64(&[fused as u64, VA_START, va_end(d).min(HOLE_START)]);
+    // Alignment, fragment and GART page sizes, CE RAM, GDDR5 (5), HBM (6),
+    // DDR4 (8), GDDR6 (9) or DDR5 (10).
     let kind = match d.vram_bits {
-        _ if fused => 10,
+        _ if fused => if old { 8 } else { 10 },
         1024.. => 6,
+        _ if old => 5,
         _ => 9,
     };
-    b.u32(&[PAGE as u32, 2 << 20, PAGE as u32, 0, kind, d.vram_bits, 0, d.double_offchip_lds]);
+    b.u32(&[PAGE as u32, 2 << 20, PAGE as u32, if old { 0x8000 } else { 0 }, kind, d.vram_bits, 0, d.double_offchip_lds]);
     b.u64(&[0; 4]).u32(&[0; 4]);
     b.u32(&[d.wave_size, d.gprs, d.units_per_array, d.tcc_blocks, d.gs_table_depth, d.gs_prim_depth, d.gs_threads, 0]);
     b.u32(&[0; 16]);
-    b.u64(&[HOLE_END, HOLE_END | VA_END]);
+    b.u64(&if old { [0, 0] } else { [HOLE_END, HOLE_END | VA_END] });
     b.u32(&[d.gc_minor & !0xff, 0]).u64(&[d.tcc_disabled as u64, 0, 0]);
     // Cache sizes, for interfaces newer than 3.46.
     b.u32(&[0; 6]).u64(&[0]).u32(&[0; 6]);
     b.0
+}
+
+/// READ_MMR_REG: the registers Mesa reads, `at` with the engine `instance`
+/// asks for. GFX 8 needs them for the layout of pictures.
+fn mmr(d: &AmdgpuDesc, at: u32, instance: u32) -> Option<u32> {
+    if at == 0x263e {
+        return Some(d.gb_addr_config);
+    }
+    if d.gc_major >= 9 {
+        return None;
+    }
+    // The low byte is the shader engine, all of them read as the first.
+    let engine = match instance & 0xff {
+        0xff => 0,
+        n => n as usize,
+    };
+    let of = |n: usize| d.raster.get(engine).map(|r| r[n]);
+    match at {
+        0x9d8 => Some(d.ramcfg),
+        0x263d => of(0),
+        0xa0d4 => of(1),
+        0xa0d5 => of(2),
+        0x2644..=0x2663 => Some(d.tiles[at as usize - 0x2644]),
+        0x2664..=0x2673 => Some(d.macrotiles[at as usize - 0x2664]),
+        _ => None,
+    }
 }
 
 /// INFO {answer, its size, query, query's own}.
@@ -1032,7 +1075,9 @@ fn info(f: &Amdgpu, a: &mut Arg) -> Result<i64, i64> {
         0x02 => match a.u32(16) {
             0 => {
                 let minor = d.gc_minor & 0xff;
-                b.u32(&[d.gc_major, minor, 0, 0, 32, 32, 1, d.gc_major << 16 | minor << 8, 0, 0])
+                // The full version: only chips that tell it themselves.
+                let version = if d.gc_major < 9 { 0 } else { d.gc_major << 16 | minor << 8 };
+                b.u32(&[d.gc_major, minor, 0, 0, 32, 32, 1, version, 0, 0])
             }
             1..=9 => b.u32(&[0; 10]),
             _ => return Err(-err::EINVAL),
@@ -1064,9 +1109,18 @@ fn info(f: &Amdgpu, a: &mut Arg) -> Result<i64, i64> {
         0x11 => b.u64(&[used_gtt]),
         0x13 => b.u32(&[0; 8]),
         0x14 => b.u64(&[d.vram_size, d.visible_size, gtt]),
-        // READ_MMR_REG: GB_ADDR_CONFIG, the one Mesa reads.
-        0x15 if a.u32(16) == 0x263e && a.u32(20) == 1 => b.u32(&[d.gb_addr_config]),
-        0x15 => return Err(-err::EFAULT),
+        // READ_MMR_REG {first, count, instance}.
+        0x15 => {
+            let (first, count, instance) = (a.u32(16), a.u32(20), a.u32(24));
+            if !(1..=128).contains(&count) {
+                return Err(-err::EINVAL);
+            }
+            for at in 0..count {
+                let v = first.checked_add(at).and_then(|at| mmr(d, at, instance));
+                b.u32(&[v.ok_or(-err::EFAULT)?]);
+            }
+            &mut b
+        }
         0x16 => {
             b.0 = device_info(d);
             &mut b

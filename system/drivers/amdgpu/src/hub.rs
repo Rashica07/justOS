@@ -85,7 +85,8 @@ impl<C: Card> Dcn<C> {
             return false;
         }
         let phy = self.outs[o].phy;
-        if self.link_state(phy).0 {
+        let runs = if self.outs[o].input.is_some() { !self.strays().is_empty() } else { self.link_state(phy).0 };
+        if runs {
             // The firmware's picture would go. The next look takes more
             // monitors than one for news, once the driver is up.
             let n = self.sinks(o);
@@ -266,6 +267,9 @@ impl<C: Card> Dcn<C> {
             for (row, s) in rows.iter_mut().zip(&t.streams) {
                 *row = (s.front, s.count);
             }
+        }
+        if let Some(i) = self.outs[root].input {
+            self.input_slots(i, rows.iter().map(|r| r.1).sum());
         }
         let [a, b, c, d] = rows;
         set!(self, DP0_DP_MSE_SAT0[phy], DP_MSE_SAT_SRC0: a.0, DP_MSE_SAT_SLOT_COUNT0: a.1, DP_MSE_SAT_SRC1: b.0, DP_MSE_SAT_SLOT_COUNT1: b.1);

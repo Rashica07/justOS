@@ -11,6 +11,11 @@ i processori: Ryzen 6000 (Rembrandt), 7000 e 9000 da tavolo (Raphael), 7020
 Hawk Point). E per le Vega (GCN 5): Vega 10 (RX Vega 56 e 64), Vega 12 (PRO
 Vega 16 e 20) e Vega 20 (Radeon VII), con la grafica dei Ryzen 2000 e 3000
 (Raven, Raven 2, Picasso) e 4000 e 5000 (Renoir, Cezanne, Lucienne, Barcelo).
+E per GCN 1: HD 7900, R9 280 (Tahiti), HD 7800, R9 270 (Pitcairn), HD 7700,
+R7 250X (Cape Verde), R7 240 e 250 (Oland). E per GCN 2: HD 7790, R7 260 e 360 (Bonaire), R9 290 e 390 (Hawaii), con la
+grafica dei processori Kaveri, Kabini e Mullins. E per GCN 3 e 4: R9 285 e 380 (Tonga), R9 Fury e Nano (Fiji), RX 400 e 500
+(Polaris 10, 11, 12), Vega M dei Core Kaby Lake-G, e la grafica dei
+processori Carrizo, Bristol Ridge e Stoney Ridge.
 Gli ID PCI delle schede vengono da
 `amdgpu_drv.c` di Linux; la grafica nei processori si riconosce dalla tabella
 di discovery (GC 10.3.1, 10.3.3, 10.3.6, 10.3.7, 11.0.1 e 11.0.4).
@@ -99,6 +104,51 @@ di più compatte, quindi qui le traduzioni possono costare un po' di più. I
 Vega 20 per i server (MI50, MI60) sono trattati come la Radeon VII; più schede
 unite tra loro (XGMI) no. Mancano le stesse cose delle RX 7000.
 
+In GCN 3 e 4 (GFX 8: Tonga, Fiji, Polaris, Vega M, Carrizo, Stoney) il giro è
+un altro (`src/eighth.rs`, `gfx8.rs`, `smu7.rs`, `gc080.rs`):
+
+- non c'è il PSP: il driver manda sulle schede il microcodice al controller
+  della memoria e al gestore dei consumi (SMU 7), che poi carica gli altri
+  firmware; nei processori (SMU 8) il gestore dei consumi è già acceso e li
+  carica con una lista di lavori;
+- non c'è la tabella di discovery: quanti motori e unità ci sono si sa dal
+  tipo di chip o, su Polaris e Vega M, dal BIOS video; quelli spenti in
+  fabbrica dai registri;
+- le tabelle delle pagine hanno due livelli e ogni programma ha 64 GiB di
+  indirizzi; la memoria «sparse» vale per tutti i programmi insieme;
+- a Mesa si dicono anche le tabelle del tiling e la configurazione del
+  rasterizzatore, che su queste schede sceglie il driver;
+- i firmware sono `tonga_*`, `fiji_*`, `polaris1*_*`, `vegam_*`, `carrizo_*` e
+  `stoney_*`.
+
+Il motore grafico non viene mai spento tra un lavoro e l'altro, la memoria
+condivisa sul chip (GDS) non è offerta e il processore delle code compute resta
+fermo. Una correzione di Linux per tre modelli di RX 580 (tensione regolata
+via I²C) non c'è.
+
+GCN 2 (GFX 7: Bonaire, Hawaii, Kaveri, Kabini, Mullins) segue lo stesso giro,
+con i suoi registri (`gc070.rs`) e queste differenze (`gfx7.rs`):
+
+- il driver scrive da sé i firmware nei motori, parola per parola; il gestore
+  dei consumi resta quello avviato dal BIOS video, con le sue frequenze;
+- le pagine non hanno il bit che permette di eseguirvi codice;
+- i firmware sono `bonaire_*`, `hawaii_*`, `kaveri_*`, `kabini_*` e
+  `mullins_*`.
+
+GCN 1 (GFX 6: Tahiti, Pitcairn, Cape Verde, Oland) fa come GCN 2, con registri
+in parte suoi (`gc060.rs`) e queste differenze (`gfx6.rs`):
+
+- il motore di copia è quello di prima dell'SDMA (`DMA0`): non ha un firmware
+  e i suoi comandi sono altri; copia al più 1 MiB meno un pezzo per volta;
+- il motore grafico non ha i registri "di configurazione utente": quelli che
+  gli altri scrivono così si scrivono come registri di configurazione;
+- quando una pagina manca, la scheda non dice il nome di chi l'ha chiesta;
+- i firmware sono `tahiti_*`, `pitcairn_*`, `verde_*`, `oland_*` e, per la
+  memoria di alcune schede, `si58_mc.bin`.
+
+Hainan (R5 M230 e simili, `0x6660` e seguenti) resta fuori: non ha uscite per
+i monitor.
+
 ## I monitor
 
 `src/heads.rs` dà al kernel le uscite, le misure e la disposizione dei
@@ -154,8 +204,17 @@ la parte che le schede con DCE hanno diversa.
   quella del firmware. Se manca un file non si tocca niente e il registro
   dice quale.
 - Le porte USB-C di queste schede vanno come DisplayPort se l'adattatore è
-  in quella modalità. Niente USB4 né Thunderbolt. Con i firmware DMUB
-  4.0.0 – 4.0.10 su DCN 3.1.2 e 3.1.4 non si sa quante linee ha la porta.
+  in quella modalità. Con i firmware DMUB 4.0.0 – 4.0.10 su DCN 3.1.2 e
+  3.1.4 non si sa quante linee ha la porta.
+- Monitor dietro un dock USB4 o Thunderbolt: su Ryzen 6000 (solo id `1681`),
+  7040, 8040 e AI 9. Il tunnel lo fa `thunderbolt` (o il firmware); qui il
+  monitor arriva da uno dei quattro ingressi DisplayPort del router, che nel
+  registro si chiamano `USB4`. AUX, presenza e collegamento passano dal DMUB;
+  un ingresso non ha un codificatore suo e ne prende uno libero quando si
+  accende. Anche gli hub con più monitor. Non c'è la ripartizione della banda
+  fra i tunnel: se due monitor insieme chiedono più del cavo, uno può restare
+  spento. Se il firmware ne ha accesi due prima dell'avvio, non si può
+  rileggere quale va dove.
 - Su DCN 3.5 il microcontrollore potrebbe addormentare da solo il motore
   video (IPS): il driver glielo vieta, quindi si consuma un po' di più. Il
   clock di riferimento dei DisplayPort è quello che il BIOS video dichiara;
@@ -187,7 +246,7 @@ copia su una chiavetta).
 
 ## Le altre schede AMD
 
-Tutte le altre schede video AMD (GCN più vecchie, RDNA4 / RX 9000 e le
+Tutte le altre schede video AMD (RDNA4 / RX 9000, Hainan e le
 grafiche degli altri Ryzen AI) sono prese dalla regola `pci-vendor 1002 03`: il driver
 legge la generazione dalla tabella di discovery, tiene lo schermo del firmware col nome giusto e
 accende i monitor se conosce il motore video, ma non avvia il motore grafico.

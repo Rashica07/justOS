@@ -263,27 +263,43 @@ pub fn parse_vbt(vbt: &[u8]) -> Vec<Child> {
     general_definitions(vbt).unwrap_or_default()
 }
 
-fn general_definitions(vbt: &[u8]) -> Option<Vec<Child>> {
+/// The board may have a VGA connector: only a table new enough to be
+/// trusted on it (155) says no.
+pub fn vbt_vga(vbt: &[u8]) -> bool {
+    let general = || block(vbt, 1)?.get(4).copied();
+    match (bios_data(vbt).and_then(|bdb| le16(bdb, 16)), general()) {
+        (Some(155..), Some(features)) => features & 1 != 0,
+        _ => true,
+    }
+}
+
+fn bios_data(vbt: &[u8]) -> Option<&[u8]> {
     if !vbt.starts_with(b"$VBT") {
         return None;
     }
     let bdb = vbt.get(le16(vbt, 28)? | le16(vbt, 30)? << 16..)?;
-    if !bdb.starts_with(b"BIOS_DATA_BLOCK") {
-        return None;
-    }
+    bdb.starts_with(b"BIOS_DATA_BLOCK").then_some(bdb)
+}
+
+fn block(vbt: &[u8], want: u8) -> Option<&[u8]> {
+    let bdb = bios_data(vbt)?;
     let end = le16(bdb, 20)?;
     let mut i = le16(bdb, 18)?;
     // Blocks: a one-byte number, a two-byte length, the data.
-    let block = loop {
+    loop {
         if i + 3 > end {
             return None;
         }
         let (id, len) = (*bdb.get(i)?, le16(bdb, i + 1)?);
-        if id == 2 {
-            break bdb.get(i + 3..i + 3 + len)?;
+        if id == want {
+            return bdb.get(i + 3..i + 3 + len);
         }
         i += 3 + len;
-    };
+    }
+}
+
+fn general_definitions(vbt: &[u8]) -> Option<Vec<Child>> {
+    let block = block(vbt, 2)?;
     let size = *block.get(4)? as usize;
     if size < 26 {
         return None;

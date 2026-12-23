@@ -6,7 +6,7 @@
 //! * keeps the screen the firmware set up (like `fbgeneric`), under the
 //!   card's real name, until another resolution or monitor is wanted;
 //! * lights monitors itself on HDMI, DVI and DisplayPort, from Broadwell to
-//!   Lunar Lake, sets their modes, scales, and notices them plugged in and
+//!   Lunar Lake, and on Broadwell desktops' VGA, sets their modes, scales, and notices them plugged in and
 //!   out (see `heads` and the library's `display`);
 //! * reads the chip: its family, the global GTT and stolen memory, the
 //!   execution units from the fuses, the frequencies, and what the display
@@ -45,7 +45,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Dma, Framebuffer, Mmio, Pci,
 
 justdrv::driver! {
     name: "intelgpu",
-    version: "0.10.0",
+    version: "0.12.0",
     probe: probe,
 }
 

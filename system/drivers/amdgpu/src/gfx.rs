@@ -271,26 +271,36 @@ pub fn cus_of_wgps(wgps: u32) -> u32 {
 
 const NOP: u32 = 0x10;
 const SET_BASE: u32 = 0x11;
-const CLEAR_STATE: u32 = 0x12;
-const CONTEXT_CONTROL: u32 = 0x28;
+pub(crate) const CLEAR_STATE: u32 = 0x12;
+pub(crate) const CONTEXT_CONTROL: u32 = 0x28;
 const INDIRECT_BUFFER_CNST: u32 = 0x33;
 const WRITE_DATA: u32 = 0x37;
-const WAIT_REG_MEM: u32 = 0x3c;
+pub(crate) const WAIT_REG_MEM: u32 = 0x3c;
 const INDIRECT_BUFFER: u32 = 0x3f;
-const PFP_SYNC_ME: u32 = 0x42;
+pub(crate) const PFP_SYNC_ME: u32 = 0x42;
 const RELEASE_MEM: u32 = 0x49;
-const PREAMBLE_CNTL: u32 = 0x4a;
+pub(crate) const PREAMBLE_CNTL: u32 = 0x4a;
 const ACQUIRE_MEM: u32 = 0x58;
-const SET_CONTEXT_REG: u32 = 0x69;
+pub(crate) const SET_CONTEXT_REG: u32 = 0x69;
 const SET_UCONFIG_REG: u32 = 0x79;
 const SWITCH_BUFFER: u32 = 0x8b;
 const FRAME_CONTROL: u32 = 0x90;
 
-const CONTEXT_REG_START: u32 = 0xa000;
+pub(crate) const CONTEXT_REG_START: u32 = 0xa000;
 const UCONFIG_REG_START: u32 = 0xc000;
 
 /// The one-dword NOP the ring is padded with.
 pub const PAD: u32 = pkt3(NOP, 0x3fff);
+/// GCN 1's: a packet of another type, as it does not know the short one.
+const PAD_FIRST: u32 = 0x8000_0000;
+
+pub fn pad_of(chip: Chip) -> u32 {
+    if chip.eighth().is_some_and(|i| i.gcn1()) {
+        PAD_FIRST
+    } else {
+        PAD
+    }
+}
 /// The command processor fetches the ring in blocks of this many dwords.
 pub const RING_ALIGN: usize = 256;
 
@@ -319,7 +329,7 @@ impl Pm4 {
         Pm4(Vec::new())
     }
 
-    fn pkt(&mut self, op: u32, body: &[u32]) {
+    pub(crate) fn pkt(&mut self, op: u32, body: &[u32]) {
         self.0.push(pkt3(op, body.len() as u32 - 1));
         self.0.extend_from_slice(body);
     }
@@ -436,8 +446,8 @@ impl Pm4 {
     }
 
     /// Fills up to the fetch block, the packets starting at block boundary.
-    pub fn pad(&mut self) {
-        self.0.resize(self.0.len().next_multiple_of(RING_ALIGN), PAD);
+    pub fn pad(&mut self, chip: Chip) {
+        self.0.resize(self.0.len().next_multiple_of(RING_ALIGN), pad_of(chip));
     }
 }
 
@@ -518,15 +528,16 @@ pub mod va {
     pub const NOALLOC: u32 = 1 << 9;
 }
 
+/// What a mapping allows, the same on every generation.
+fn pte_access(flags: u32) -> u64 {
+    let bits = [(va::READ, READABLE), (va::WRITE, WRITEABLE), (va::EXEC, EXECUTABLE)];
+    bits.iter().filter(|(f, _)| flags & f != 0).fold(0, |p, (_, b)| p | b)
+}
+
 /// The bits of a page table entry for the interface's mapping flags; those of
 /// GC 9 (`ninth`) have the memory type elsewhere and no way around the last cache.
 pub fn pte_bits(flags: u32, ninth: bool) -> u64 {
-    let mut p = 0;
-    for (f, b) in [(va::READ, READABLE), (va::WRITE, WRITEABLE), (va::EXEC, EXECUTABLE), (va::NOALLOC, NOALLOC)] {
-        if flags & f != 0 {
-            p |= b;
-        }
-    }
+    let p = pte_access(flags);
     let mtype: u64 = match flags & va::MTYPE {
         va::MTYPE_WC => 1,
         va::MTYPE_CC => 2,
@@ -534,7 +545,9 @@ pub fn pte_bits(flags: u32, ninth: bool) -> u64 {
         _ => 0,
     };
     if ninth {
-        p & !NOALLOC | mtype << 57
+        p | mtype << 57
+    } else if flags & va::NOALLOC != 0 {
+        p | NOALLOC | mtype << 48
     } else {
         p | mtype << 48
     }
@@ -553,19 +566,32 @@ pub enum Target<'a> {
 
 /// Video memory for the tables.
 pub trait Tables {
-    /// A zeroed page, as the hub addresses it.
-    fn alloc(&mut self) -> Option<u64>;
-    fn free(&mut self, page: u64);
+    /// Zeroed pages in a row, as the hub addresses them.
+    fn alloc(&mut self, pages: u64) -> Option<u64>;
+    fn free(&mut self, page: u64, pages: u64);
     /// Writes consecutive entries of a table.
     fn write(&mut self, page: u64, index: usize, entries: &[u64]);
 }
 
-/// One address space: a four-level table of 512 entries a level.
+/// Which entries the graphics engine reads.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Format {
+    /// GFX 7: those of GFX 8 without the bit that lets code run.
+    Seventh,
+    /// GFX 8: two levels, the first of 2^15 entries.
+    Eighth,
+    Ninth,
+    /// GFX 10 and 11.
+    Tenth,
+}
+
+/// One address space: a four-level table of 512 entries a level (on GFX 8 a
+/// two-level one).
 pub struct Space {
     pub root: u64,
     /// Tables below the root: (level 2 to 0, address >> its reach) → page.
     tables: BTreeMap<(u8, u64), u64>,
-    ninth: bool,
+    format: Format,
 }
 
 /// Address bits below an entry of the tables of `level` (0: the last).
@@ -574,22 +600,33 @@ fn shift(level: u8) -> u32 {
 }
 
 impl Space {
-    pub fn new(m: &mut dyn Tables, ninth: bool) -> Option<Space> {
-        Some(Space { root: m.alloc()?, tables: BTreeMap::new(), ninth })
+    pub fn new(m: &mut dyn Tables, format: Format) -> Option<Space> {
+        Some(Space { root: m.alloc(Space::root_pages(format))?, tables: BTreeMap::new(), format })
+    }
+
+    fn root_pages(format: Format) -> u64 {
+        match format {
+            Format::Seventh | Format::Eighth => crate::gfx8::ROOT_PAGES,
+            _ => 1,
+        }
     }
 
     /// The last-level table for `va`, made if `make`.
     fn leaf(&mut self, m: &mut dyn Tables, va: u64, make: bool) -> Result<Option<u64>, NoMemory> {
         let mut page = self.root;
-        for level in (0..3u8).rev() {
+        let (levels, first) = match self.format {
+            Format::Seventh | Format::Eighth => (1u8, crate::gfx8::ROOT_PAGES * 512 - 1),
+            _ => (3, 511),
+        };
+        for level in (0..levels).rev() {
             let up = shift(level + 1);
             let key = (level, va >> up);
             page = match self.tables.get(&key) {
                 Some(p) => *p,
                 None if !make => return Ok(None),
                 None => {
-                    let p = m.alloc().ok_or(NoMemory)?;
-                    m.write(page, (va >> up & 511) as usize, &[p | VALID]);
+                    let p = m.alloc(1).ok_or(NoMemory)?;
+                    m.write(page, (va >> up & first) as usize, &[p | VALID]);
                     self.tables.insert(key, p);
                     p
                 }
@@ -601,8 +638,16 @@ impl Space {
     /// Points `count` pages from `va` at `to`. On failure part of the range
     /// may be mapped; the caller unmaps it.
     pub fn map(&mut self, m: &mut dyn Tables, va: u64, count: u64, to: &Target<'_>, flags: u32) -> Result<(), NoMemory> {
+        let eighth = matches!(self.format, Format::Seventh | Format::Eighth);
+        // GFX 7 and 8 have no sparse entries: `gfx8::sparse` lets the GPU go past
+        // the empty ones.
+        let to = if eighth && matches!(to, Target::Sparse) { &Target::Nothing } else { to };
         let make = !matches!(to, Target::Nothing);
-        let base = pte_bits(flags, self.ninth);
+        let base = match self.format {
+            Format::Seventh => pte_access(flags & !va::EXEC),
+            Format::Eighth => pte_access(flags),
+            f => pte_bits(flags, f == Format::Ninth),
+        };
         let mut buf = [0u64; 512];
         let mut i = 0;
         while i < count {
@@ -632,9 +677,9 @@ impl Space {
     /// Gives every table back.
     pub fn destroy(self, m: &mut dyn Tables) {
         for p in self.tables.into_values() {
-            m.free(p);
+            m.free(p, 1);
         }
-        m.free(self.root);
+        m.free(self.root, Space::root_pages(self.format));
     }
 }
 
@@ -845,7 +890,7 @@ mod tests {
         assert_eq!(third.0[1], 0x0671_f514 | 1 << 13 | 1 << 12);
         p.fence(0x1_0000_0010, 8, false, Chip::Navi10);
         p.switch_buffer();
-        p.pad();
+        p.pad(Chip::Navi10);
         assert_eq!(p.0.len(), RING_ALIGN);
         assert_eq!(ops(&p.0), [0x3c, 0x37, 0x37, 0x3c, 0x42, 0x58, 0x28, 0x90, 0x3f, 0x90, 0x49, 0x8b]);
         let ib = p.0.iter().position(|d| *d == pkt3(INDIRECT_BUFFER, 2)).unwrap();
@@ -862,18 +907,24 @@ mod tests {
     }
 
     impl Tables for Memory {
-        fn alloc(&mut self) -> Option<u64> {
+        fn alloc(&mut self, pages: u64) -> Option<u64> {
             if self.pages.len() >= self.limit {
                 return None;
             }
-            self.next += PAGE;
-            self.pages.insert(self.next, [0; 512]);
-            Some(self.next)
+            let first = self.next + PAGE;
+            for _ in 0..pages {
+                self.next += PAGE;
+                self.pages.insert(self.next, [0; 512]);
+            }
+            Some(first)
         }
-        fn free(&mut self, page: u64) {
-            assert!(self.pages.remove(&page).is_some());
+        fn free(&mut self, page: u64, pages: u64) {
+            for i in 0..pages {
+                assert!(self.pages.remove(&(page + i * PAGE)).is_some());
+            }
         }
         fn write(&mut self, page: u64, index: usize, entries: &[u64]) {
+            let (page, index) = (page + (index / 512) as u64 * PAGE, index % 512);
             self.pages.get_mut(&page).unwrap()[index..index + entries.len()].copy_from_slice(entries);
         }
     }
@@ -895,6 +946,45 @@ mod tests {
 
     const NINTH: [Chip; 8] =
         [Chip::Vega10, Chip::Vega12, Chip::Vega20, Chip::Raven, Chip::Raven2, Chip::Picasso, Chip::Renoir, Chip::Cezanne];
+
+    #[test]
+    fn seventh_generation_entries() {
+        for (format, exec) in [(Format::Seventh, 0), (Format::Eighth, EXECUTABLE)] {
+            let mut m = Memory { limit: 70, ..Default::default() };
+            let mut s = Space::new(&mut m, format).unwrap();
+            assert_eq!(m.pages.len(), 64);
+            s.map(&mut m, 0x1000, 1, &Target::Video(0x5000), va::READ | va::EXEC).unwrap();
+            let table = m.pages[&s.root][0] & !0xfff;
+            assert_eq!(m.pages[&table][1], 0x5000 | VALID | READABLE | exec);
+        }
+    }
+
+    #[test]
+    fn eighth_generation_tables() {
+        let mut m = Memory { limit: 70, ..Default::default() };
+        let mut s = Space::new(&mut m, Format::Eighth).unwrap();
+        assert_eq!(m.pages.len(), 64);
+        let root = s.root;
+        let entry = |m: &Memory, va: u64| {
+            let e = m.pages[&(root + (va >> 30) * PAGE)][(va >> 21 & 511) as usize];
+            assert_eq!(e & 0xfff, VALID);
+            m.pages[&(e & !0xfff)][(va >> 12 & 511) as usize]
+        };
+        // At the end of the 64 GiB, across two tables, with flags GFX 8 lacks.
+        let va = crate::gfx8::VA_END - (2 << 20) - 2 * PAGE;
+        let flags = va::READ | va::EXEC | va::NOALLOC | va::MTYPE_UC;
+        s.map(&mut m, va, 4, &Target::Video(0xf4_0000_1000), flags).unwrap();
+        assert_eq!(m.pages.len(), 66);
+        assert_eq!(entry(&m, va), 0xf4_0000_1000 | VALID | READABLE | EXECUTABLE);
+        assert_eq!(entry(&m, va + 3 * PAGE) & !0xf80, 0xf4_0000_4000 | VALID | READABLE | EXECUTABLE);
+        s.map(&mut m, va, 1, &Target::System(&[0x12_3456_7000]), va::WRITE).unwrap();
+        assert_eq!(entry(&m, va), 0x12_3456_7000 | VALID | SYSTEM | SNOOPED | WRITEABLE);
+        // Sparse ranges are empty ones.
+        s.map(&mut m, va, 1, &Target::Sparse, va::READ).unwrap();
+        assert_eq!(entry(&m, va), 0);
+        s.destroy(&mut m);
+        assert!(m.pages.is_empty());
+    }
 
     #[test]
     fn ninth_generation() {
@@ -1018,7 +1108,7 @@ mod tests {
     #[test]
     fn page_tables() {
         let mut m = Memory { limit: 64, ..Default::default() };
-        let mut s = Space::new(&mut m, false).unwrap();
+        let mut s = Space::new(&mut m, Format::Tenth).unwrap();
         let rw = va::READ | va::WRITE;
         // Across a 2 MiB boundary, high in the address space.
         let va = 0x8000_001f_e000;

@@ -11,7 +11,7 @@ use alloc::vec::Vec;
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicPtr, Ordering};
 use intel_gt::display::{Chip, Display, Head, Io, Pch};
-use intel_gt::monitor::{self, Child, VbtPlace};
+use intel_gt::monitor::{self, VbtPlace};
 use intel_gt::reg;
 use justdrv::{DisplayHead, DisplayMode, DisplayOutput, Dma, Framebuffer, Mmio, Mutex, Pci, Status, E_INVAL, E_IO, E_NODEV, E_NOMEM, OK, OUTPUT_CONNECTED};
 
@@ -205,8 +205,8 @@ fn pch() -> Option<Pch> {
     (0..256).map(Pci).filter(|p| p.read32(0x08) >> 16 == 0x0601 && p.read16(0) == 0x8086).find_map(|p| Pch::of(p.read16(2)))
 }
 
-/// The connectors, from the video BIOS table the firmware left in memory.
-fn children(pci: &Pci) -> Vec<Child> {
+/// The video BIOS table the firmware left in memory; empty if none.
+fn bios_table(pci: &Pci) -> Vec<u8> {
     let base = pci.read32(0xFC) as u64;
     if base == 0 || base == u32::MAX as u64 {
         return Vec::new();
@@ -220,8 +220,8 @@ fn children(pci: &Pci) -> Vec<Child> {
     };
     let Some(op) = read(base, monitor::OPREGION_SIZE) else { return Vec::new() };
     match monitor::vbt_place(&op, base) {
-        Some(VbtPlace::Inside) => monitor::parse_vbt(monitor::vbt_inside(&op)),
-        Some(VbtPlace::Apart(phys, len)) => read(phys, len as usize).map_or_else(Vec::new, |v| monitor::parse_vbt(&v)),
+        Some(VbtPlace::Inside) => monitor::vbt_inside(&op).to_vec(),
+        Some(VbtPlace::Apart(phys, len)) => read(phys, len as usize).unwrap_or_default(),
         None => Vec::new(),
     }
 }
@@ -239,7 +239,8 @@ pub struct Place {
 /// `register` gives the display's number: called only if there is something
 /// to show on.
 pub fn start(gpu: &crate::Gpu, place: Place, firmware: Option<Framebuffer>, register: impl FnOnce() -> Option<u32>) -> Status {
-    let kids = children(&gpu.pci);
+    let table = bios_table(&gpu.pci);
+    let kids = monitor::parse_vbt(&table);
     let pch = pch();
     justdrv::info!("intelgpu stage 3: {} connectors in the firmware's table, south bridge {pch:?}", kids.len());
     for k in &kids {
@@ -247,7 +248,7 @@ pub fn start(gpu: &crate::Gpu, place: Place, firmware: Option<Framebuffer>, regi
     }
     let gen = intel_gt::clocks::Gen::of(gpu.plat.family);
     let ver = gen.map_or(if gpu.plat.graphics < 11 { 9 } else { 13 }, |g| g.ver());
-    let chip = Chip { gen, ver, device: gpu.device, pch, children: kids };
+    let chip = Chip { gen, ver, device: gpu.device, pch, children: kids, vga: monitor::vbt_vga(&table) };
     let mut display = Display::new(Regs(place.mmio), chip);
     tell(&mut display);
     let connected = display.outputs().iter().flatten().count();

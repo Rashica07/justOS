@@ -648,7 +648,7 @@ senza scheda, `gpu intel-prova` nella shell registra una Tiger Lake finta (con
 dà ogni batch per finito senza eseguirlo:
 `scripts/gui/intel1.steps` la prova con vulkaninfo ed eglinfo.
 
-**Grafica AMD (amdgpu).** `linux/amdgpu.rs` fa lo stesso per le AMD RX Vega, RX 5000, 6000 e 7000 e i Ryzen con grafica da 2000 a 9000 e AI 9,
+**Grafica AMD (amdgpu).** `linux/amdgpu.rs` fa lo stesso per le AMD HD 7700, 7800 e 7900, R7 240-360, R9 270-390 e Fury, RX 400, 500, Vega, 5000, 6000 e 7000 i processori da Kaveri a Stoney e i Ryzen con grafica da 2000 a 9000 e AI 9,
 come `/dev/dri/renderD130`, con gli ioctl del driver amdgpu di Linux (DRM
 3.46) che usano radeonsi (OpenGL) e radv (Vulkan): buffer nella memoria video
 o del computer, GEM_VA, contesti, CS sul ring grafico, fence. Il lavoro lo fa

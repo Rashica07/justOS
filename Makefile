@@ -198,8 +198,8 @@ endif
 ISO      := $(BUILD)/justos.iso
 # Size of the live CD's system volume (it lives in memory). 128M ran out
 # once the Bluetooth and Wi-Fi firmware grew, 160M once the graphics drivers
-# drove their monitors.
-LIVE_SIZE ?= 192M
+# drove their monitors, 192M once they drove their render engines.
+LIVE_SIZE ?= 224M
 # The live CD needs Debian's trust keys for `deb get`, not the full Linux tree.
 LIVE_KEYRING := $(BUILD)/live-keyring-$(LINUX_DIST)/usr/share/keyrings/debian-archive-keyring.pgp
 # App updates: the signing key (kept out of the repository) and where the
@@ -524,6 +524,7 @@ check:
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p brcmfmac --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p rtw88 --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p intelgpu --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p thunderbolt --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p hda --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p amdgpu --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p nvgpu --lib

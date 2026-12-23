@@ -60,6 +60,17 @@ struct State {
     endpoints: HashMap<(usize, u32), u32>,
     /// What is in the DisplayPort connector, if not a monitor.
     hub: Option<Rc<Hub>>,
+    /// The monitor or the hub is behind this input of the USB4 router, not in
+    /// the connector; and the link encoder it was given.
+    tunnel: Option<u32>,
+    dig: usize,
+    /// The link encoders' connections, and the slots, as the router was told.
+    joins: Vec<[u32; 3]>,
+    slots: Vec<u32>,
+    /// The microcontroller does not know of tunnels.
+    deaf: bool,
+    /// The AUX messages through the router.
+    asked: u32,
 }
 
 #[derive(Clone)]
@@ -164,7 +175,14 @@ impl State {
             let mut ram = self.ram.clone();
             let w: Vec<u32> = (0..16).map(|i| ram.get32(at + tail as u64 + i * 4)).collect();
             let (sub, bytes) = (w[0] >> 8 & 0xff, w[0] >> 24);
-            assert_eq!(w[0] & 0xff, 128);
+            if w[0] & 0xff != 128 {
+                if self.deaf {
+                    return;
+                }
+                self.usb4(&w, at + tail as u64);
+                tail = (tail + 64) % size;
+                continue;
+            }
             self.dmub.push(sub);
             match (sub, bytes) {
                 (1, 60) => self.transmitter(w[1], w[2]),
@@ -177,6 +195,91 @@ impl State {
             tail = (tail + 64) % size;
         }
         self.set(regs::DMCUB_INBOX1_RPTR::REG, 0, regs::DMCUB_INBOX1_RPTR::DMCUB_INBOX1_RPTR, end);
+    }
+
+    /// The commands about the router. The entry lies at `at`.
+    fn usb4(&mut self, w: &[u32], at: u64) {
+        assert!(matches!(self.v.name, "3.1.2" | "3.1.4" | "3.5.0"));
+        let mut ram = self.ram.clone();
+        match (w[0] & 0xff, w[0] >> 8 & 0xff, w[0] >> 24) {
+            (71, 0, 4) => assert_eq!(w[1], 1),
+            (82, 0, 12) => {
+                assert_eq!(w[2], 1);
+                // Nothing holds of an input it knows nothing about.
+                let odd = self.tunnel == Some(w[1] & 0xff ^ 1);
+                ram.put(at + 5, &[(odd || self.tunnel == Some(w[1] & 0xff)) as u8]);
+                ram.put(at + 12, &[odd as u8, 0, 0, 0]);
+            }
+            (77, 0, 16) => {
+                assert_eq!((w[3] & 0xffff, w[4]), (6, 0));
+                let (dig, on) = (w[1] & 0xff, w[1] >> 8 & 0xff == 1);
+                assert_eq!(self.tunnel.unwrap_or(w[3] >> 16), w[3] >> 16);
+                if on {
+                    use regs::DIG0_DIG_BE_CNTL as B;
+                    assert_eq!(self.f(B::REG, dig as usize, B::DIG_HPD_SELECT), 5);
+                    self.dig = dig as usize;
+                    self.on.insert(dig);
+                } else {
+                    assert!(self.tunnel.is_none() || !self.hub.as_ref().is_some_and(|h| h.streams()) || self.rows().is_empty());
+                    self.on.remove(&dig);
+                }
+                self.joins.push([w[1], w[2], w[3]]);
+            }
+            (77, 2, 4) => {
+                assert!(self.tunnel.is_none_or(|t| t == w[1] >> 8));
+                self.slots.push(w[1] & 0xff);
+                ram.put(at + 2, &[1]);
+            }
+            (70, 0, 0) => {
+                assert_eq!((w[2], w[3]), (0, 1));
+                let (i2c, action, len) = (w[4] & 0xff, w[4] >> 8 & 0xff, w[4] >> 16);
+                assert_eq!(i2c == 1, action < 0x80);
+                // News of another kind, and an answer to somebody else.
+                self.news(&[2, 0, w[1]]);
+                self.news(&[1, 0, w[1] ^ 1, 0]);
+                if self.tunnel != Some(w[1]) {
+                    return self.news(&[1, 0, w[1] | 1 << 8, 1 << 8, 0]);
+                }
+                self.asked += 1;
+                if self.asked % 5 == 0 {
+                    // Later, in the one form and in the other.
+                    return self.news(&[1, 0, w[1], if self.asked % 2 == 0 { 2 } else { 0x20 }]);
+                }
+                let a = w[5];
+                self.aux = vec![(action | a >> 16) as u8, (a >> 8) as u8, a as u8];
+                if len != 0 {
+                    self.aux.push(len as u8 - 1);
+                }
+                if action & 0x10 == 0 {
+                    let data: Vec<u8> = w[6..10].iter().flat_map(|w| w.to_le_bytes()).take(len as usize).collect();
+                    if action == 0x80 {
+                        let to = a as usize..(a + len) as usize;
+                        assert!(!to.contains(&0x103), "the levels are the router's");
+                    }
+                    self.aux.extend(data);
+                }
+                self.aux_go();
+                let r = core::mem::take(&mut self.aux);
+                let mut m = vec![1, 0, w[1], r[0] as u32 | (r.len() as u32 - 1) << 8];
+                m.extend(r[1..].chunks(4).map(|c| c.iter().rev().fold(0, |v, b| v << 8 | *b as u32)));
+                self.news(&m);
+            }
+            x => panic!("command {x:?}"),
+        }
+    }
+
+    /// A message in the microcontroller's side of the mailbox.
+    fn news(&mut self, m: &[u32]) {
+        let r = regs::DMCUB_OUTBOX0_WPTR::REG;
+        let a = self.at(r, 1);
+        let at = self.mem[&a];
+        let word = |s: &State, r: usize, n: usize| s.mem[&s.at(r, n)];
+        assert_eq!(word(self, regs::DMCUB_OUTBOX0_SIZE::REG, 1), 0x2000);
+        let from = word(self, regs::DMCUB_REGION3_CW0_OFFSET::REG, 4) as u64 | (word(self, regs::DMCUB_REGION3_CW0_OFFSET_HIGH::REG, 4) as u64) << 32;
+        let from = from - DMUB + (word(self, regs::DMCUB_OUTBOX0_BASE_ADDRESS::REG, 1) - word(self, regs::DMCUB_REGION3_CW0_BASE_ADDRESS::REG, 4)) as u64;
+        let bytes: Vec<u8> = m.iter().flat_map(|w| w.to_le_bytes()).collect();
+        self.ram.clone().put(from + at as u64, &bytes);
+        self.mem.insert(a, (at + 64) % 0x2000);
     }
 
     fn transmitter(&mut self, p: u32, clock: u32) {
@@ -201,7 +304,7 @@ impl State {
             (B::REG, B::DP_MSE_SAT_SRC2, B::DP_MSE_SAT_SLOT_COUNT2),
             (B::REG, B::DP_MSE_SAT_SRC3, B::DP_MSE_SAT_SLOT_COUNT3),
         ];
-        let mut rows: Vec<_> = all.iter().map(|x| (self.f(x.0, 0, x.1), self.f(x.0, 0, x.2))).collect();
+        let mut rows: Vec<_> = all.iter().map(|x| (self.f(x.0, self.dig, x.1), self.f(x.0, self.dig, x.2))).collect();
         while rows.last() == Some(&(0, 0)) {
             rows.pop();
         }
@@ -255,12 +358,12 @@ impl State {
     fn dpcd_read(&self, a: usize) -> u8 {
         let lanes = (self.dpcd[0x101] & 7) as usize;
         let rate = self.dpcd[0x100] as u32 * 27_000;
-        let phy = 0;
+        let phy = self.dig;
         let wire = self.f(regs::DP0_DP_DPHY_TRAINING_PATTERN_SEL::REG, phy, regs::DP0_DP_DPHY_TRAINING_PATTERN_SEL::DPHY_TRAINING_PATTERN_SEL);
         let sent = self.dpcd[0x102] & 7;
         // The lanes lock from the level 1 on, if the link is lit as told.
-        let powered = self.on.contains(&0);
-        let locked = |l: usize| l < lanes && powered && self.dpcd[0x103 + l] & 3 >= 1 && rate <= self.trains;
+        let powered = self.on.contains(&(phy as u32));
+        let locked = |l: usize| l < lanes && powered && (self.tunnel.is_some() || self.dpcd[0x103 + l] & 3 >= 1) && rate <= self.trains;
         let same = sent as u32 == wire + 1 || sent == 7 && wire == 3 || sent == 0;
         let symbols = same && (sent == 0 || sent >= 2);
         match a {
@@ -571,6 +674,7 @@ impl Card for Fake {
                     s.i2c_go();
                 }
             }
+            regs::DMCUB_OUTBOX0_RPTR::REG => assert!(n != 1 || v < 0x2000),
             regs::DMCUB_INBOX1_WPTR::REG if s.dmub_runs() => s.dmub_go(),
             regs::DMCUB_GPINT_DATAIN1::REG if v >> 28 == 1 && s.dmub_runs() => {
                 assert_eq!(v, 0x1002_0000);
@@ -591,11 +695,14 @@ impl Card for Fake {
             }
             regs::DP0_DP_MSE_SAT_UPDATE::REG => {
                 use regs::DP0_DP_MSE_SAT_UPDATE as R;
-                assert_eq!((n, s.f(r, n, R::DP_MSE_SAT_UPDATE)), (0, 1));
+                assert_eq!((n, s.f(r, n, R::DP_MSE_SAT_UPDATE)), (s.dig, 1));
                 s.set(r, n, R::DP_MSE_SAT_UPDATE, 0);
                 let rows = s.rows();
-                assert!(rows.iter().all(|r| s.back(r.0 as usize) == 0));
-                if let (Some(h), true) = (&s.hub, s.hpd[0]) {
+                assert!(rows.iter().all(|r| s.back(r.0 as usize) == s.dig));
+                if s.tunnel.is_some() {
+                    assert_eq!(s.slots.last(), Some(&rows.iter().map(|r| r.1).sum()));
+                }
+                if let (Some(h), true) = (&s.hub, s.hpd[0] || s.tunnel.is_some()) {
                     h.change_over(&rows.iter().map(|r| r.1).collect::<Vec<_>>());
                 }
             }
@@ -746,6 +853,17 @@ fn card_with(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]))
 
 /// With `hub` in the DisplayPort connector.
 fn card_on(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]), hub: Option<Rc<Hub>>) -> (Fake, Result<Dcn<Fake>, String>) {
+    let (fake, mut d) = card_set(v, trains, muxed, edit, hub, |_| {});
+    // Without the empty tunnels an output has the same number everywhere.
+    if let Ok(d) = &mut d {
+        assert_eq!(d.outs.iter().filter(|o| o.input.is_some()).count(), if muxed || matches!(v.name, "3.1.4" | "3.5.0") { 4 } else { 0 });
+        d.outs.retain(|o| o.input.is_none());
+    }
+    (fake, d)
+}
+
+/// With `set` for what differs before the driver starts.
+fn card_set(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]), hub: Option<Rc<Hub>>, set: impl FnOnce(&mut State)) -> (Fake, Result<Dcn<Fake>, String>) {
     let mut names = HashMap::new();
     for (r, l) in v.regs.iter().enumerate() {
         for (n, &x) in l.iter().enumerate().filter(|x| *x.1 != 0) {
@@ -781,6 +899,12 @@ fn card_on(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]), h
         // The first endpoint goes nowhere.
         endpoints: HashMap::from([((0, 0x56), 1 << 30)]),
         hub,
+        tunnel: None,
+        dig: 0,
+        joins: Vec::new(),
+        slots: Vec::new(),
+        deaf: false,
+        asked: 0,
     };
     // The firmware lit the DisplayPort monitor with timing generator 0.
     use regs::*;
@@ -822,6 +946,7 @@ fn card_on(v: &'static Version, trains: u32, muxed: bool, edit: fn(&mut [u8]), h
         let f = Firmware { image: Vec::new(), state: 0x1_0000, trace: 0x1_0000 };
         dmub = Some(Dmub::new(Box::new(s.ram.clone()), DMUB, &f, muxed));
     }
+    set(&mut s);
     let fake = Fake(Rc::new(RefCell::new(s)));
     let memory = Memory { start: 0x80_0000_0000, end: 0x83_ffff_ffff, offset: 0 };
     let d = Dcn::new(fake.clone(), v, BASE, if recent(v) { 4 } else { 6 }, rom, memory, dmub);
@@ -973,7 +1098,7 @@ fn stays_awake() {
     d.show(&[(1, 0, 0, 1920, 1080)], &Surface { address: 0x80_0400_0000, pitch: 1920, height: 1080 }).unwrap();
     let s = fake.0.borrow();
     assert_eq!(s.awake(), 1);
-    assert_eq!(s.mem[&s.at(regs::DMCUB_SCRATCH14::REG, 0)], 1 << 20 | 1 << 6 | 1 << 10);
+    assert_eq!(s.mem[&s.at(regs::DMCUB_SCRATCH14::REG, 0)], 1 << 20 | 1 << 6 | 1 << 10 | 1 << 7 | 1 << 9);
     use regs::DMU_CLK_CNTL as K;
     for f in [K::LONO_DISPCLK_GATE_DISABLE, K::LONO_SOCCLK_GATE_DISABLE, K::LONO_DMCUBCLK_GATE_DISABLE] {
         assert_eq!(s.f(K::REG, 0, f), 1);
@@ -990,7 +1115,7 @@ fn microcontroller() {
         // It has the video BIOS in its first window.
         assert_eq!(s.ram.0.lock().unwrap()[..3], [0x55, 0xaa, 8]);
         assert_eq!(s.mem[&s.at(regs::DMCUB_SCRATCH0::REG, 0)] & 3, 3);
-        assert_eq!(s.mem[&s.at(regs::DMCUB_SCRATCH14::REG, 0)], 1 << 6 | 1 << 10);
+        assert_eq!(s.mem[&s.at(regs::DMCUB_SCRATCH14::REG, 0)], 1 << 6 | 1 << 10 | 1 << 7 | 1 << 9);
     }
     for _ in 0..300 {
         d.dmub_send(dmub::PANEL, 8, &[2, 0]).unwrap();
@@ -1292,17 +1417,17 @@ fn on_hub(fake: &Fake, d: &Dcn<Fake>) -> Vec<(u32, u32)> {
     let rows = s.rows();
     let fronts = rows.iter().fold(0, |a, r| a | 1 << r.0);
     if !rows.is_empty() {
-        assert_eq!((s.mode(0), s.f(B::REG, 0, B::DIG_FE_SOURCE_SELECT)), (5, fronts));
-        assert!(s.on.contains(&0));
+        assert_eq!((s.mode(s.dig), s.f(B::REG, s.dig, B::DIG_FE_SOURCE_SELECT)), (5, fronts));
+        assert!(s.on.contains(&(s.dig as u32)));
     }
     for f in (0..6).filter(|&f| d.lit.iter().all(|l| d.outs[l.output].front != f)) {
         assert_eq!((s.f(R::REG, f, R::DP_MSE_RATE_X), s.f(R::REG, f, R::DP_MSE_RATE_Y)), (0, 0), "{f} still sends");
     }
     let slot = s.dpcd[0x100] as u64 * 27 / 54 * (s.dpcd[0x101] & 7) as u64;
-    let lit: Vec<_> = rows.iter().map(|r| *d.lit.iter().find(|l| d.outs[l.output].front == r.0 as usize && d.outs[l.output].phy == 0).unwrap()).collect();
+    let lit: Vec<_> = rows.iter().map(|r| *d.lit.iter().find(|l| d.outs[l.output].front == r.0 as usize && d.outs[l.output].phy == s.dig).unwrap()).collect();
     for (r, l) in rows.iter().zip(&lit) {
         let f = r.0 as usize;
-        s.joined(f, 0);
+        s.joined(f, s.dig);
         assert_eq!((s.f(F::REG, f, F::DIG_SOURCE_SELECT), s.f(V::REG, f, V::DP_VID_STREAM_ENABLE)), (l.pipe as u32, 1));
         // Its data, in 1/2^26 of a slot of 27/32 MB/s, fit and are not wasted.
         let fill = (s.f(R::REG, f, R::DP_MSE_RATE_X) as u64) << 26 | s.f(R::REG, f, R::DP_MSE_RATE_Y) as u64;
@@ -1574,4 +1699,193 @@ fn the_firmware_on_a_hub() {
             hub.clean();
         }
     }
+}
+
+/// A card with the monitor or `hub` behind input `n` of the USB4 router. The
+/// firmware lit nothing unless `lit`: then the monitor, with link encoder 0.
+fn tunnelled(v: &'static Version, n: u32, trains: u32, lit: bool, hub: Option<Rc<Hub>>) -> (Fake, Dcn<Fake>) {
+    let (fake, d) = card_set(v, trains, v.name == "3.1.2", |_| {}, hub, |s| {
+        s.hpd[0] = false;
+        s.tunnel = Some(n);
+        if !lit {
+            use regs::*;
+            s.on.clear();
+            for r in [OTG0_OTG_CONTROL::REG, DIG0_DIG_BE_EN_CNTL::REG, DIG0_DIG_BE_CLK_CNTL::REG, DIG0_DIG_BE_CNTL::REG, DP0_DP_LINK_CNTL::REG, DP0_DP_VID_STREAM_CNTL::REG] {
+                if !v.regs[r].is_empty() {
+                    let a = s.at(r, 0);
+                    s.mem.insert(a, 0);
+                }
+            }
+        }
+    });
+    let mut d = d.unwrap();
+    // The entry a command leaves is read whole.
+    d.dmub_send(dmub::PANEL, 8, &[2, 0]).unwrap();
+    (fake, d)
+}
+
+const ROUTERS: [&Version; 3] = [&regs::DCN_3_1_2, &regs::DCN_3_1_4, &regs::DCN_3_5_0];
+
+#[test]
+fn a_monitor_through_usb4() {
+    for v in ROUTERS {
+        for n in 0..4 {
+            let (fake, mut d) = tunnelled(v, n, 540_000, false, None);
+            let o = 2 + n as usize;
+            let mut there = vec![None; 6];
+            (there[1], there[o]) = (Some(FHD), Some(FHD));
+            assert_eq!(d.outputs(), there, "{}: {:?}", v.name, d.notes);
+            assert_eq!((d.outs[o].name(), d.firmware_heads()), ("USB4", None));
+            d.show(&[(1, 0, 0, 1920, 1080), (o as u32, 1920, 0, 1920, 1080)], &FB).unwrap();
+            assert_eq!(d.lit.len(), 2, "{}: {:?}", v.name, d.notes);
+            // Next to its half of the router, where that matters.
+            let dig = if v.name == "3.1.2" { 0 } else { 2 + n as usize / 2 };
+            {
+                let s = fake.0.borrow();
+                assert_eq!((d.outs[o].phy, s.dig), (dig, dig));
+                assert_eq!(s.joins.last(), Some(&[dig as u32 | 1 << 8 | 4 << 24, 16_200, 6 | n << 16]));
+                assert_eq!((s.mode(dig), s.fronts(dig)), (0, 1 << d.outs[o].front));
+                s.joined(d.outs[o].front, dig);
+                // Told once each: symbols to lock on, to line up, the end.
+                assert_eq!((s.dpcd[0x100], s.dpcd[0x101], s.dpcd[0x102], s.dpcd[0x103]), (6, 0x84, 0, 0));
+                // The transmitters only have to do with the HDMI connector.
+                assert!(s.calls.iter().all(|c| c.0 == 1), "{:?}", s.calls);
+            }
+            assert!(!d.poll());
+            // The link is lost, and trained again.
+            fake.0.borrow_mut().trains = 0;
+            assert!(d.poll() && d.lit.len() == 1);
+            assert_eq!(fake.0.borrow().joins.last().unwrap()[0], dig as u32);
+            fake.0.borrow_mut().trains = 540_000;
+            d.show(&[(1, 0, 0, 1920, 1080), (o as u32, 1920, 0, 1920, 1080)], &FB).unwrap();
+            assert_eq!(d.lit.len(), 2);
+            // Pulled out: the link encoder is free again.
+            fake.0.borrow_mut().tunnel = None;
+            assert!(d.poll() && !d.poll());
+            assert!(d.lit.len() == 1 && !fake.0.borrow().on.contains(&(dig as u32)));
+            assert_eq!((d.outs[o].phy, d.outputs()[o]), (crate::dcn_out::NOWHERE, None));
+        }
+    }
+}
+
+/// A link that does not train is taken down.
+#[test]
+fn usb4_without_a_link() {
+    for v in ROUTERS {
+        let (fake, mut d) = tunnelled(v, 1, 0, false, None);
+        assert!(d.show(&[(3, 0, 0, 1920, 1080)], &FB).is_err());
+        assert!(d.lit.is_empty() && fake.0.borrow().on.is_empty());
+    }
+}
+
+/// What the firmware lit through a tunnel is recognized, and taken down.
+#[test]
+fn usb4_from_the_firmware() {
+    for v in ROUTERS {
+        let (fake, mut d) = tunnelled(v, 3, 540_000, true, None);
+        assert_eq!(d.firmware_heads(), Some(&[5][..]), "{}: {:?}", v.name, d.notes);
+        assert!(fake.0.borrow().joins.is_empty());
+        d.show(&[(5, 0, 0, 1920, 1080)], &FB).unwrap();
+        let s = fake.0.borrow();
+        assert_eq!((s.joins[0][0], s.joins[0][2]), (0, 6 | 3 << 16));
+        assert_eq!(s.joins.len(), 2);
+        assert!(s.on.len() == 1 && s.calls.iter().all(|c| c.0 != 0));
+    }
+}
+
+/// The mailbox holds what nobody waited for, and refusals.
+#[test]
+fn usb4_messages() {
+    let (fake, mut d) = tunnelled(&regs::DCN_3_1_2, 0, 540_000, false, None);
+    fake.0.borrow_mut().asked = 0;
+    fake.0.borrow_mut().news(&[1, 0, 0, 1 << 8, 0x77]);
+    assert_eq!(d.input_aux(0, 9, 0, &[], 1), Some((0, vec![0x12])));
+    assert_eq!(d.input_aux(1, 9, 0, &[], 1), None);
+    // A second tunnel gets another link encoder.
+    d.show(&[(2, 0, 0, 1920, 1080)], &FB).unwrap();
+    assert_eq!((d.outs[2].phy, d.take_link(4)), (0, Ok(2)));
+}
+
+/// The connector's picture is not taken for the tunnel's.
+#[test]
+fn usb4_beside_the_firmware() {
+    for v in ROUTERS {
+        let (_, d) = card_set(v, 540_000, v.name == "3.1.2", |_| {}, None, |s| s.tunnel = Some(1));
+        assert_eq!(d.unwrap().firmware_heads(), Some(&[0][..]));
+    }
+}
+
+/// A connector has only its own link encoder: a tunnel makes room.
+#[test]
+fn a_tunnel_makes_room() {
+    let (fake, mut d) = tunnelled(&regs::DCN_3_1_2, 0, 540_000, false, None);
+    // The HDMI monitor is not in yet.
+    d.outs[1].sink = None;
+    fake.0.borrow_mut().hpd[1] = false;
+    d.outs[1].phy = 0;
+    d.show(&[(2, 0, 0, 1920, 1080)], &FB).unwrap();
+    assert_eq!(d.outs[2].phy, 0);
+    fake.0.borrow_mut().hpd[1] = true;
+    assert!(d.poll());
+    d.show(&[(2, 0, 0, 1920, 1080), (1, 1920, 0, 1920, 1080)], &FB).unwrap();
+    assert_eq!((d.lit.len(), d.outs[2].phy, d.outs[1].phy), (2, 1, 0), "{:?}", d.notes);
+}
+
+#[test]
+fn a_hub_through_usb4() {
+    for v in ROUTERS {
+        let hub = with_hub(&[QHD, FHD]);
+        let (fake, mut d) = tunnelled(v, 2, 540_000, false, None);
+        fake.0.borrow_mut().tunnel = None;
+        assert!(d.poll());
+        {
+            let mut s = fake.0.borrow_mut();
+            s.hub = Some(hub.clone());
+            s.tunnel = Some(2);
+        }
+        assert!(d.poll() && !d.poll(), "{}: {:?}", v.name, d.notes);
+        assert_eq!(d.outputs(), [None, Some(FHD), None, None, None, None, Some(QHD), Some(FHD)]);
+        d.show(&[(6, 0, 0, 2560, 1440), (7, 2560, 0, 1920, 1080)], &FB).unwrap();
+        assert_eq!(on_hub(&fake, &d), [QHD, FHD]);
+        let dig = if v.name == "3.1.2" { 0 } else { 3 };
+        assert_eq!((d.outs[4].phy, d.outs[6].phy, d.outs[7].phy), (dig, dig, dig));
+        assert_eq!(fake.0.borrow().joins.last().unwrap()[0], dig as u32 | 1 << 8 | 5 << 16 | 4 << 24);
+        assert_eq!(fake.0.borrow().joins.len(), 1);
+        // One of the two, then the other again, on the same link.
+        d.show(&[(7, 0, 0, 1920, 1080)], &FB).unwrap();
+        assert_eq!(on_hub(&fake, &d), [FHD]);
+        d.show(&[(6, 0, 0, 2560, 1440), (7, 2560, 0, 1920, 1080)], &FB).unwrap();
+        assert_eq!(on_hub(&fake, &d).len(), 2);
+        assert_eq!((fake.0.borrow().joins.len(), d.outs[6].phy), (1, dig));
+        hub.clean();
+        hub.gone(true);
+        fake.0.borrow_mut().tunnel = None;
+        assert!(d.poll() && !d.poll());
+        assert!(d.lit.is_empty() && fake.0.borrow().on.is_empty());
+        assert_eq!(d.outs[4].phy, crate::dcn_out::NOWHERE);
+        hub.clean();
+    }
+}
+
+/// A hub the firmware lit stands until the first layout.
+#[test]
+fn a_hub_through_usb4_at_start() {
+    for v in ROUTERS {
+        let hub = with_hub(&[QHD, FHD]);
+        let (fake, mut d) = tunnelled(v, 0, 540_000, true, Some(hub.clone()));
+        assert_eq!(d.firmware_heads(), Some(&[2][..]), "{}: {:?}", v.name, d.notes);
+        assert!(d.outs[2].trunk.is_none() && fake.0.borrow().joins.is_empty());
+        d.show(&[(2, 0, 0, 1920, 1080)], &FB).unwrap_or_else(|e| panic!("{e} {:?}", d.notes));
+        assert!(!d.poll() && d.poll(), "{:?}", d.notes);
+        assert_eq!(d.outputs()[6..], [Some(QHD), Some(FHD)]);
+    }
+}
+
+/// Without an answer about tunnels there are none, and the rest goes on.
+#[test]
+fn no_usb4() {
+    let (_, d) = card_set(&regs::DCN_3_1_4, 540_000, false, |_| {}, None, |s| s.deaf = true);
+    let d = d.unwrap();
+    assert_eq!(d.outputs(), [Some(FHD); 2]);
+    assert!(d.notes.iter().any(|n| n.contains("no monitors through USB4")));
 }

@@ -27,17 +27,20 @@ use alloc::vec::Vec;
 use core::ffi::c_void;
 use core::sync::atomic::{fence, AtomicBool, AtomicU32, Ordering};
 
+use amd_gpu::{gc060, gc080};
 use amd_gpu::gc090;
 use amd_gpu::gc101;
 use amd_gpu::gc103::{d, f, r, Golden, Reg};
 use amd_gpu::gc110;
-use amd_gpu::gfx::{self, bits, cus_of_wgps, field, get, GcInfo, HubRegs, Ib, Pm4, Ranges, Space, Tables, Target, PAGE};
-use amd_gpu::{hwid, reg, Chip};
+use amd_gpu::gfx::{self, bits, cus_of_wgps, field, get, Format, GcInfo, HubRegs, Ib, Pm4, Ranges, Space, Tables, Target, PAGE};
+use amd_gpu::gfx8::{self, Island};
+use amd_gpu::{hwid, reg, smu7, Chip};
 use justdrv::{
     AmdgpuDesc, AmdgpuIb, AmdgpuMap, Event, GpuDone, Mutex, Status, AMDGPU_MAP_NONE, AMDGPU_MAP_SPARSE, AMDGPU_MAP_SYSTEM,
     AMDGPU_MAP_VIDEO, E_INVAL, E_IO, E_NOMEM, OK,
 };
 
+use crate::eighth::Raw;
 use crate::{Regs, Vram, RING, SCRATCH, SDMA_RING, SDMA_WB};
 
 const GFX_RING: u64 = RING + 0x1_0000;
@@ -304,6 +307,10 @@ fn hub(r: &Regs, vm: &Vram) {
 
 /// Drops the translations of a VMID, from the processor.
 fn invalidate(r: &Regs, vmid: u32) -> bool {
+    if r.eighth().is_some() {
+        gfx8::invalidate(&mut Raw(r), 1 << vmid);
+        return true;
+    }
     r.gw(nth(r::GCVM_INVALIDATE_ENG0_REQ, CPU_ENGINE), gfx::invalidate_req(vmid, r.ninth()));
     if r.first() || r.third() {
         // Time for the last answer to go.
@@ -337,6 +344,15 @@ fn navi21(r: &Regs, gc: &GcInfo) {
 }
 
 fn status(r: &Regs) -> String {
+    if r.eighth().is_some() {
+        return format!(
+            "CP_STAT {:#x}, GRBM {:#x} {:#x}, read pointer {:#x}",
+            r.rd(gc080::CP_STAT),
+            r.rd(gc080::GRBM_STATUS),
+            r.rd(gc080::GRBM_STATUS2),
+            r.rd(gc080::CP_RB0_RPTR)
+        );
+    }
     format!(
         "CP_STAT {:#x}, busy {:#x}, stalled {:#x}, GRBM {:#x}, read pointer {:#x}, fault {:#x} at {:#x}",
         r.gr(r::CP_STAT),
@@ -522,15 +538,17 @@ struct Pool {
 }
 
 impl Tables for Pool {
-    fn alloc(&mut self) -> Option<u64> {
-        let n = self.free.alloc(1, 1, u64::MAX, false)?;
+    fn alloc(&mut self, pages: u64) -> Option<u64> {
+        let n = self.free.alloc(pages, 1, u64::MAX, false)?;
         let page = self.pa + n * PAGE;
-        self.write(page, 0, &[0; 512]);
+        for i in 0..pages {
+            self.write(page + i * PAGE, 0, &[0; 512]);
+        }
         Some(page)
     }
 
-    fn free(&mut self, page: u64) {
-        self.free.free((page - self.pa) / PAGE, 1);
+    fn free(&mut self, page: u64, pages: u64) {
+        self.free.free((page - self.pa) / PAGE, pages);
     }
 
     fn write(&mut self, page: u64, index: usize, entries: &[u64]) {
@@ -606,16 +624,26 @@ impl Engine {
         const DWORDS: u64 = 0x1000 / 4;
         let mut s = self.sdma.lock();
         let (mut at, end) = (self.vm.mc_base + offset, self.vm.mc_base + offset + bytes);
+        let eighth = self.r.eighth();
+        let nop = eighth.map_or(0, gfx8::sdma_nop);
         while at < end {
             let mut p: Vec<u32> = Vec::new();
             while at < end && p.len() < 320 {
-                let n = (end - at).min(gfx::SDMA_FILL_MAX);
-                p.extend_from_slice(&gfx::sdma_zero(at, n as u32));
+                let n = (end - at).min(eighth.map_or(gfx::SDMA_FILL_MAX, |chip| gfx8::sdma_fill_max(chip) as u64));
+                match eighth {
+                    Some(chip) => p.extend_from_slice(&gfx8::sdma_zero(chip, at, n as u32)),
+                    None => p.extend_from_slice(&gfx::sdma_zero(at, n as u32)),
+                }
                 at += n;
             }
             s.seq = s.seq.wrapping_add(1);
-            p.resize(p.len().next_multiple_of(8), 0);
-            p.extend_from_slice(&amd_gpu::sdma_write(self.vm.mc(FENCE), s.seq));
+            p.resize(p.len().next_multiple_of(8), nop);
+            if let Some(chip) = eighth {
+                p.extend_from_slice(&gfx8::sdma_write(chip, self.vm.mc(FENCE), s.seq));
+                p.resize(p.len().next_multiple_of(16), nop);
+            } else {
+                p.extend_from_slice(&amd_gpu::sdma_write(self.vm.mc(FENCE), s.seq));
+            }
             for v in p {
                 self.vm.put32s(SDMA_RING + s.wptr % DWORDS * 4, &[v]);
                 s.wptr += 1;
@@ -625,9 +653,13 @@ impl Engine {
                 self.vm.put32s(SDMA_WB + 8, &[(s.wptr << 2) as u32, (s.wptr >> 30) as u32]);
             }
             self.r.hdp_flush();
-            let hw = self.r.sdma();
-            self.r.w(hw, 0, reg::SDMA0_GFX_RB_WPTR, (s.wptr << 2) as u32);
-            self.r.w(hw, 0, reg::SDMA0_GFX_RB_WPTR_HI, (s.wptr >> 30) as u32);
+            if let Some(chip) = eighth {
+                self.r.wr(gfx8::sdma_wptr(chip), (s.wptr % DWORDS << 2) as u32);
+            } else {
+                let hw = self.r.sdma();
+                self.r.w(hw, 0, reg::SDMA0_GFX_RB_WPTR, (s.wptr << 2) as u32);
+                self.r.w(hw, 0, reg::SDMA0_GFX_RB_WPTR_HI, (s.wptr >> 30) as u32);
+            }
             let seq = s.seq;
             let ok = justdrv::wait_until(2000, || {
                 self.r.hdp_invalidate();
@@ -648,6 +680,15 @@ impl Engine {
 
     /// Tells about a page fault (the first ones) and arms the next.
     fn check_faults(&self) {
+        if let Some(chip) = self.r.eighth() {
+            if let Some((at, vmid, client, write, why)) = gfx8::fault(&mut Raw(&self.r), chip) {
+                if self.faults.fetch_add(1, Ordering::Relaxed) < 16 {
+                    let (what, client) = (if write { "write" } else { "read" }, client.escape_ascii());
+                    justdrv::warn!("amdgpu: page fault: VMID {vmid}, {what} at {at:#x}, client {client} ({why:#x}; {})", status(&self.r));
+                }
+            }
+            return;
+        }
         let s = self.r.gr(r::GCVM_L2_PROTECTION_FAULT_STATUS);
         if s == 0 {
             return;
@@ -697,6 +738,8 @@ struct Core {
     wptr: u64,
     seq: u32,
     client: u64,
+    /// GFX 8: empty pages may be read.
+    sparse: bool,
 }
 
 // SAFETY: the pool's pointer is to memory only this thread writes.
@@ -705,7 +748,7 @@ unsafe impl Send for Core {}
 impl Core {
     /// Writes packets to the ring and lets the command processor go.
     fn commit(&mut self, mut p: Pm4) {
-        p.pad();
+        p.pad(self.e.chip);
         for v in &p.0 {
             self.e.vm.put32s(GFX_RING + self.wptr % GFX_RING_DWORDS * 4, &[*v]);
             self.wptr += 1;
@@ -713,6 +756,9 @@ impl Core {
         // The page tables are written through a write-combining window.
         fence(Ordering::SeqCst);
         self.e.r.hdp_flush();
+        if self.e.r.eighth().is_some() {
+            return self.e.r.wr(gc080::CP_RB0_WPTR, (self.wptr % GFX_RING_DWORDS) as u32);
+        }
         self.e.r.gw(r::CP_RB0_WPTR, self.wptr as u32);
         self.e.r.gw(r::CP_RB0_WPTR_HI, (self.wptr >> 32) as u32);
     }
@@ -750,10 +796,17 @@ impl Core {
             status(r)
         );
         self.e.lost.store(true, Ordering::Release);
-        let halt = f::CP_ME_CNTL_PFP_HALT | f::CP_ME_CNTL_ME_HALT | f::CP_ME_CNTL_CE_HALT;
-        r.gw(r::CP_ME_CNTL, r.gr(r::CP_ME_CNTL) | halt);
+        if let Some(chip) = r.eighth() {
+            gfx8::halt(&mut Raw(r), chip);
+            r.wr(gc080::VM_CONTEXT1_PAGE_TABLE_START_ADDR, 1);
+            r.wr(gc080::VM_CONTEXT1_PAGE_TABLE_END_ADDR, 0);
+            gfx8::invalidate(&mut Raw(r), 0xfffe);
+        } else {
+            let halt = f::CP_ME_CNTL_PFP_HALT | f::CP_ME_CNTL_ME_HALT | f::CP_ME_CNTL_CE_HALT;
+            r.gw(r::CP_ME_CNTL, r.gr(r::CP_ME_CNTL) | halt);
+        }
         // Empty address ranges: every access goes to the default page.
-        for n in 1..16 {
+        for n in if r.eighth().is_some() { 0..0 } else { 1..16 } {
             r.gw(nth(r::GCVM_CONTEXT0_PAGE_TABLE_BASE_ADDR_LO32, 2 * n), 0);
             r.gw(nth(r::GCVM_CONTEXT0_PAGE_TABLE_BASE_ADDR_HI32, 2 * n), 0);
             r.gw(nth(r::GCVM_CONTEXT0_PAGE_TABLE_START_ADDR_LO32, 2 * n), 1);
@@ -780,7 +833,13 @@ impl Core {
 
     fn vm(&mut self, id: u32) -> Option<&mut Vm> {
         if !self.vms.contains_key(&id) {
-            let space = Space::new(&mut self.pool, self.e.r.ninth())?;
+            let format = match self.e.chip {
+                Chip::Island(i) if i.gcn1() || i.gcn2() => Format::Seventh,
+                Chip::Island(_) => Format::Eighth,
+                c if c.ninth() => Format::Ninth,
+                _ => Format::Tenth,
+            };
+            let space = Space::new(&mut self.pool, format)?;
             self.vms.insert(id, Vm { space, vmid: None, dirty: true, last: 0 });
         }
         self.vms.get_mut(&id)
@@ -793,6 +852,13 @@ impl Core {
             self.finish(last);
         }
         let pa = self.e.vm.pa_base;
+        if m.kind == AMDGPU_MAP_SPARSE && self.e.r.eighth().is_some() && !self.sparse {
+            // Only then may an empty page be read: it hides mistakes too.
+            self.sparse = true;
+            if let Some(chip) = self.e.r.eighth() {
+                gfx8::sparse(&mut Raw(&self.e.r), chip);
+            }
+        }
         let to = match m.kind {
             AMDGPU_MAP_SYSTEM => Target::System(pages),
             AMDGPU_MAP_VIDEO => Target::Video(pa + m.video),
@@ -836,9 +902,14 @@ impl Core {
         let mut p = Pm4::new();
         let had = v.vmid;
         let id = had.unwrap_or(oldest);
+        let eighth = self.e.r.eighth();
         if had.is_none() || v.dirty {
             p.wait_mem(mc, previous);
-            p.vm_flush(&self.e.hub, id as u32, v.space.root | 1);
+            if let Some(chip) = eighth {
+                p.vm_flush8(chip, id as u32, v.space.root);
+            } else {
+                p.vm_flush(&self.e.hub, id as u32, v.space.root | 1);
+            }
         }
         v.vmid = Some(id);
         v.dirty = false;
@@ -851,14 +922,32 @@ impl Core {
         }
         let switch = self.client != client;
         self.client = client;
-        p.mem_sync(self.e.chip);
-        p.context_control(switch, ibs.iter().any(|i| i.preamble));
-        p.frame(true);
+        if let Some(chip) = eighth {
+            p.hdp_flush8(chip);
+            p.mem_sync8(chip);
+            if switch {
+                p.vgt_flush8();
+            }
+        } else {
+            p.mem_sync(self.e.chip);
+        }
+        if eighth.is_some_and(Island::gcn1) {
+            p.context_control6(switch);
+        } else {
+            p.context_control(switch, ibs.iter().any(|i| i.preamble));
+        }
+        if eighth.is_none() {
+            p.frame(true);
+        }
         for ib in ibs.iter().filter(|i| switch || !i.preamble) {
             p.ib(ib, id as u32);
         }
-        p.frame(false);
-        p.fence(mc, seq as u64, false, self.e.chip);
+        if let Some(chip) = eighth {
+            p.fence8(chip, mc, seq);
+        } else {
+            p.frame(false);
+            p.fence(mc, seq as u64, false, self.e.chip);
+        }
         if !self.e.chip.third() {
             p.switch_buffer();
         }
@@ -976,7 +1065,7 @@ unsafe extern "C" fn vm_map(ctx: *mut c_void, map: *const AmdgpuMap, done: GpuDo
     // SAFETY: as above; the map is valid for the call.
     let (e, map) = unsafe { (engine(ctx), *map) };
     let end = map.count.checked_mul(PAGE).and_then(|n| map.addr.checked_add(n));
-    if map.addr % PAGE != 0 || end.is_none_or(|v| v > gfx::VA_END) || map.kind > AMDGPU_MAP_NONE {
+    if map.addr % PAGE != 0 || end.is_none_or(|v| v > if e.r.eighth().is_some() { gfx8::VA_END } else { gfx::VA_END }) || map.kind > AMDGPU_MAP_NONE {
         return E_INVAL;
     }
     let pages = if map.kind == AMDGPU_MAP_SYSTEM {
@@ -1024,6 +1113,10 @@ unsafe extern "C" fn clock(ctx: *mut c_void) -> u64 {
     // SAFETY: as above.
     let r = &unsafe { engine(ctx) }.r;
     let e = unsafe { engine(ctx) };
+    if let Some(chip) = r.eighth() {
+        let _one = e.clock.lock();
+        return gfx8::clock(&mut Raw(r), chip);
+    }
     let Some((upper, lower)) = e.chip.clock(amd_gpu::find_ip(&r.ips, hwid::SMUIO).map(|i| i.version).unwrap_or_default()) else {
         // Asked for, then read: one at a time.
         let _one = e.clock.lock();
@@ -1047,6 +1140,8 @@ pub struct Card {
     pub pci_device: u32,
     pub pci_revision: u32,
     pub chip: Chip,
+    /// What a chip of [`gfx8`] is made of; the others tell when they start.
+    pub shape: Option<gfx8::Shape>,
     /// The physical address and size of the video memory window.
     pub window: (u64, u64),
     pub vram: u64,
@@ -1068,14 +1163,18 @@ unsafe extern "C" fn count_answer(_: *mut c_void, answer: u32) {
 /// to the computer's memory, the way programs' will.
 fn test(c: &mut Core) -> Result<(), String> {
     let out = justdrv::Dma::new(4096).ok_or("stage 10 failed: no memory")?;
-    let (ib_va, vram_va, ram_va) = (0x10_0000_0000u64, 0x10_0000_1000u64, 0x7fff_0000_0000u64);
     let e = c.e;
+    let (ib_va, vram_va, ram_va) = if e.r.eighth().is_some() {
+        (0x1_0000_0000, 0x1_0000_1000, 0xe_0000_0000)
+    } else {
+        (0x10_0000_0000u64, 0x10_0000_1000u64, 0x7fff_0000_0000u64)
+    };
     let mut ib: Vec<u32> = Vec::new();
     for (va, v) in [(vram_va, 0x600d_0001u32), (ram_va, 0x600d_0002)] {
         // WRITE_DATA to memory, by the micro engine, confirmed.
         ib.extend_from_slice(&[gfx::pkt3(0x37, 3), 5 << 8 | 1 << 20, va as u32, (va >> 32) as u32, v]);
     }
-    ib.resize(16, gfx::PAD);
+    ib.resize(16, gfx::pad_of(e.chip));
     e.vm.put32s(TEST_IB, &ib);
     e.vm.put32s(TEST_OUT, &[0]);
     out.write::<u32>(0, 0);
@@ -1113,7 +1212,16 @@ fn test(c: &mut Core) -> Result<(), String> {
 /// Stages 9 to 11: starts the graphics engine and offers it to programs.
 pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
     let gc = card.info;
-    let topo = start_engine(card.chip, &r, &vm, &gc, card.rs64)?;
+    let island = r.eighth();
+    let shape = card.shape.unwrap_or_default();
+    let topo = match island {
+        Some(chip) => {
+            let ring = gfx8::Ring { at: vm.mc(GFX_RING), dwords: GFX_RING_DWORDS as u32, rptr: vm.mc(GFX_WB), wptr: vm.mc(GFX_WB + 8) };
+            gfx8::start_ring(&mut Raw(&r), chip, &ring);
+            Topology { units: shape.units, backends: shape.backends, tcc_disabled: 0, gb_addr_config: shape.addr_config, steering: 0 }
+        }
+        None => start_engine(card.chip, &r, &vm, &gc, card.rs64)?,
+    };
 
     // Page tables: 32 MiB (64 on a card with a large window).
     let tables = card.used.next_multiple_of(2 << 20);
@@ -1127,10 +1235,14 @@ pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
     let base = justdrv::map_framebuffer(card.window.0 + tables, size as usize).ok_or("stage 9 failed: cannot map the page tables")?;
     let mut free = Ranges::new();
     free.free(0, size / PAGE);
-    let pool = Pool { base, pa: vm.pa_base + tables, free };
+    // GFX 8 finds its tables where the memory controller has them, not at the
+    // plain offset that is right for the pages.
+    let pa = if island.is_some() { vm.mc_base } else { vm.pa_base };
+    let pool = Pool { base, pa: pa + tables, free };
     let mut memory = Ranges::new();
     memory.free(from / PAGE, (end - from) / PAGE);
 
+    // Not used on GFX 8.
     let hub = HubRegs {
         ctx0_base_lo: r.at(r::GCVM_CONTEXT0_PAGE_TABLE_BASE_ADDR_LO32),
         inv_req: r.at(r::GCVM_INVALIDATE_ENG0_REQ),
@@ -1138,7 +1250,10 @@ pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
         ninth: r.ninth(),
     };
     let nbif = amd_gpu::find_ip(&r.ips, hwid::NBIF).map(|i| i.version).unwrap_or_default();
-    let chip_revision = r.r(hwid::NBIF, 2, amd_gpu::revision_place(nbif)) >> 24 & 0xf;
+    let chip_revision = match island {
+        Some(chip) => smu7::revision(&mut Raw(&r), chip),
+        None => r.r(hwid::NBIF, 2, amd_gpu::revision_place(nbif)) >> 24 & 0xf,
+    };
     let e: &'static Engine = Box::leak(Box::new(Engine {
         r,
         vm,
@@ -1150,7 +1265,7 @@ pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
         memory: Mutex::new(memory),
         visible,
         // The first test left one packet of 8 dwords.
-        sdma: Mutex::new(Sdma { wptr: 8, seq: 0 }),
+        sdma: Mutex::new(Sdma { wptr: if island.is_some() { 16 } else { 8 }, seq: 0 }),
         lost: AtomicBool::new(false),
         faults: AtomicU32::new(0),
     }));
@@ -1163,24 +1278,42 @@ pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
         wptr: 0,
         seq: 0,
         client: 0,
+        sparse: false,
     }));
 
     // The ring: the clear state, then a register and a fence.
     let mut p = Pm4::new();
     let third = card.chip.third();
-    p.clear_state(card.chip, steering(card.chip, &e.r, &topo));
+    match island {
+        Some(chip) => p.clear_state8(chip),
+        None => p.clear_state(card.chip, steering(card.chip, &e.r, &topo)),
+    }
     if !third {
         p.ce_partition();
     }
     if card.chip.ninth() {
         p.index_type(e.r.at(gc090::VGT_INDEX_TYPE));
     }
-    e.r.gw(r::SCRATCH_REG0, 0xcafe_dead);
-    p.set_uconfig(e.r.at(r::SCRATCH_REG0), 0xdead_beef);
+    let first = island.is_some_and(Island::gcn1);
+    let scratch = match island {
+        Some(_) if first => gc060::SCRATCH_REG0,
+        Some(_) => gc080::SCRATCH_REG0,
+        None => e.r.at(r::SCRATCH_REG0),
+    };
+    e.r.wr(scratch, 0xcafe_dead);
+    if first {
+        p.set_config(scratch, 0xdead_beef);
+    } else {
+        p.set_uconfig(scratch, 0xdead_beef);
+    }
     c.seq = 1;
-    p.fence(e.vm.mc(GFX_FENCE), 1, false, card.chip);
+    if let Some(chip) = island {
+        p.fence8(chip, e.vm.mc(GFX_FENCE), 1);
+    } else {
+        p.fence(e.vm.mc(GFX_FENCE), 1, false, card.chip);
+    }
     c.commit(p);
-    if !justdrv::wait_until(1000, || e.r.gr(r::SCRATCH_REG0) == 0xdead_beef) {
+    if !justdrv::wait_until(1000, || e.r.rd(scratch) == 0xdead_beef) {
         return Err(format!("stage 9 failed: the graphics ring does not run ({})", status(&e.r)));
     }
     if !justdrv::wait_until(1000, || e.fence() == 1) {
@@ -1219,6 +1352,23 @@ pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
         Chip::Picasso => (128, 1_400_000, 1_200_000),
         Chip::Renoir => (128, 2_100_000, 1_600_000),
         Chip::Cezanne => (128, 2_000_000, 1_600_000),
+        Chip::Island(Island::Tahiti) => (384, 925_000, 1_375_000),
+        Chip::Island(Island::Pitcairn) => (256, 1_000_000, 1_200_000),
+        Chip::Island(Island::Verde) => (128, 1_000_000, 1_125_000),
+        Chip::Island(Island::Oland) => (128, 780_000, 1_150_000),
+        Chip::Island(Island::Tonga) => (256, 918_000, 1_375_000),
+        Chip::Island(Island::Fiji) => (4096, 1_050_000, 500_000),
+        Chip::Island(Island::Polaris10) => (256, 1_340_000, 2_000_000),
+        Chip::Island(Island::Polaris11) => (128, 1_275_000, 1_750_000),
+        Chip::Island(Island::Polaris12) => (128, 1_183_000, 1_750_000),
+        Chip::Island(Island::VegaM) => (1024, 1_190_000, 800_000),
+        Chip::Island(Island::Carrizo) => (128, 800_000, 1_066_000),
+        Chip::Island(Island::Stoney) => (64, 900_000, 1_066_000),
+        Chip::Island(Island::Bonaire) => (128, 1_000_000, 1_500_000),
+        Chip::Island(Island::Hawaii) => (512, 1_000_000, 1_250_000),
+        Chip::Island(Island::Kaveri | Island::Spooky) => (128, 720_000, 1_066_000),
+        Chip::Island(Island::Kabini) => (64, 600_000, 800_000),
+        Chip::Island(Island::Mullins) => (64, 800_000, 933_000),
     };
     let ctx = e as *const Engine as *mut c_void;
     let version = amd_gpu::find_ip(&e.r.ips, hwid::GC).map(|i| i.version).unwrap_or_default();
@@ -1230,11 +1380,14 @@ pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
         chip_revision,
         external_revision: card.chip.external_revision(card.pci_device, chip_revision),
         gc_major: match card.chip {
+            Chip::Island(i) => i.version().0,
             c if c.ninth() => 9,
             _ if third => 11,
             _ => 10,
         },
-        gc_minor: if card.chip.ninth() {
+        gc_minor: if let Some(chip) = island {
+            chip.version().1
+        } else if card.chip.ninth() {
             version.1 as u32
         } else if card.chip.first() {
             1 | topo.steering
@@ -1273,6 +1426,10 @@ pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
         vm_map,
         submit,
         clock,
+        ramcfg: shape.ramcfg,
+        raster: shape.raster,
+        tiles: shape.tiles,
+        macrotiles: shape.macrotiles,
     }));
     if justdrv::spawn("amdgpu-run", thread, c as *mut Core as *mut c_void) < 0 {
         return Err(String::from("stage 11 failed: cannot start the submission thread"));

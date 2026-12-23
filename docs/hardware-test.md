@@ -103,6 +103,30 @@ quello del processore. Provato solo in QEMU (`pit=off,hpet=off`).
 - [ ] `log 200` dice da dove viene la frequenza del timer
 - [ ] `date` e `uptime` non si scostano da un orologio vero dopo dieci minuti, e neppure dopo una sospensione
 
+## Thunderbolt e USB4 (`thunderbolt`)
+
+Mai provato su un computer vero. Copia sempre le righe `thunderbolt:` di `log 200`
+e segna computer, dock e cavo.
+
+- [ ] all'avvio senza niente attaccato: nessun errore, e il registro dice se i
+      tunnel li fa il firmware (`left to it`) o il sistema
+- [ ] un dock attaccato prima dell'avvio, e uno attaccato dopo: il registro
+      dice che il router è arrivato
+- [ ] tastiera, mouse e chiavetta USB 3 nel dock funzionano
+- [ ] un monitor sul dock si accende (Intel da Meteor Lake in poi); due monitor;
+      staccarne uno lascia acceso l'altro
+- [ ] staccare e riattaccare il dock dieci volte; un secondo dock in catena
+- [ ] un dock Thunderbolt 3 e uno USB4
+- [ ] sospendere e risvegliare col dock attaccato, e staccandolo nel mezzo
+- [ ] su AMD (Ryzen 6000 con id `1681`, 7040, 8040, AI 9): USB 3 nel dock
+      funziona; il registro di `amdgpu` dice `4 DisplayPort inputs of the USB4
+      router`, poi `USB4: monitor plugged in`, e il monitor si accende. Segna
+      ogni riga con `USB4` o `microcontroller`
+- [ ] su AMD: un monitor sul dock insieme a uno su HDMI, e due sul dock;
+      staccare e riattaccare; accendere il computer col dock già attaccato
+- [ ] dischi e schede grafiche esterne Thunderbolt: non si vedono, e non
+      disturbano il resto
+
 ## Touchpad e touchscreen I²C (`i2cdw`, `i2chid`)
 
 1. `acpi` mostra le righe `i2c` del touchpad; `log 200` le righe `i2cdw:`
@@ -129,6 +153,9 @@ sua interruzione: segnala ritardi e consumo di batteria.
 2. Intel da Broadwell (Gen8) a Raptor Lake, Atom compresi: c'è `/dev/dri/renderD129`? Un programma
    OpenGL o Vulkan lo usa, o cade sul rendering del processore?
 3. AMD, solo RX 5000 (Navi 10, 12 e 14), RX 6000, RX 7000 (Navi 31, 32 e 33), RX Vega e Radeon VII,
+   HD 7700, 7800 e 7900, R7 240 e 250, R9 270 e 280,
+   R9 285, 380 e Fury, RX 400 e 500, HD 7790, R7 260 e 360, R9 290 e 390,
+   la grafica di Kaveri, Kabini, Mullins, Carrizo e Stoney,
    la grafica dei Ryzen da 2000 a 5000 (uno di ogni serie), dei Ryzen 7040, 8040 e AI 9 e la grafica RDNA2 dentro i processori (Ryzen 6000, 7020,
    7000 e 9000 da tavolo, Steam Deck: almeno uno per tipo). NVIDIA: vedi in fondo.
    - [ ] il registro arriva a `amdgpu stage 11`; se no, qual è l'ultima riga?
@@ -158,8 +185,11 @@ sua interruzione: segnala ritardi e consumo di batteria.
          l'avvio) mostra il desktop
    - [ ] lo schermo del portatile non cambia mai luminosità, colori o misura
    - [ ] Broadwell (Core di quinta generazione): le stesse prove, sia HDMI sia
-         DisplayPort, e su un fisso se il DisplayPort viene riconosciuto; la
-         VGA non è fatta
+         DisplayPort, e su un fisso se il DisplayPort viene riconosciuto
+   - [ ] fisso Broadwell con la VGA: il registro dice `VGA: monitor, ...` e
+         poi `VGA on pipe ...: lit`; colori e bordi giusti, immagine ferma;
+         staccando e riattaccando il cavo torna; insieme a un HDMI; con un
+         cavo senza EDID mostra una risoluzione bassa ma leggibile
    - [ ] portatili Ice Lake, Tiger Lake, Alder/Raptor Lake-P: un monitor su
          USB-C (cavo o adattatore DisplayPort) si accende, con la spina nei
          due versi; il registro dice `DDI TC...`
@@ -189,8 +219,14 @@ sua interruzione: segnala ritardi e consumo di batteria.
          riattaccarlo lo riporta; staccare tutto l'hub e riattaccarlo pure
    - [ ] un hub con un monitor solo si comporta come un cavo
    - [ ] il suono di due monitor con altoparlanti dietro lo stesso hub
-   - [ ] un dock Thunderbolt: il monitor non si accende (non è fatto), ma il
-         registro lo dice e il resto continua a funzionare
+   - [ ] un dock o un monitor Thunderbolt o USB4 (da Ice Lake in poi): se il
+         firmware fa il tunnel, il registro dice `a monitor through Thunderbolt
+         or USB4` e poi `lit`, e il monitor si accende. Se li deve fare il
+         sistema, vedi [Thunderbolt e USB4](#thunderbolt-e-usb4-thunderbolt)
+   - [ ] due monitor dietro due prese Thunderbolt: staccarne uno lascia
+         acceso l'altro
+   - [ ] sulla stessa presa, prima il dock Thunderbolt e poi un monitor USB-C
+         semplice, e al contrario: si accende ogni volta
 5. Monitor su AMD: HD 7700–7900, R7 240, 250, 260 e 360, R9 270, 280, 285, 290, 380, 390 e Fury, processori Kaveri, Kabini, Mullins, Carrizo e Stoney, RX 400 e 500, RX Vega, RX 5000, 6000 e 7000, Ryzen da 2000 a 7000 con grafica
    integrata, e Van Gogh. Mai provato su un computer vero: il codice ha visto solo una scheda finta. Le stesse prove del punto 4, e in più:
    - [ ] il registro dice `amdgpu display: engine (...), video BIOS of ... KiB

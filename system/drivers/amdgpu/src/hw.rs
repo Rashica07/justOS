@@ -30,11 +30,18 @@ mod dcn_test;
 #[allow(dead_code)]
 #[path = "../../intelgpu/src/monitor.rs"]
 pub mod monitor;
+pub mod gc060;
+pub mod gc070;
+pub mod gc080;
 pub mod gc090;
 pub mod gc101;
 pub mod gc103;
 pub mod gc110;
 pub mod gfx;
+pub mod gfx6;
+pub mod gfx7;
+pub mod gfx8;
+pub mod smu7;
 
 use alloc::vec::Vec;
 
@@ -95,6 +102,8 @@ pub enum Chip {
     Renoir,
     /// Inside the Ryzen 5000 with graphics and the 7030.
     Cezanne,
+    /// Graphics Core Next 2, 3 and 4: told apart by the PCI device alone.
+    Island(gfx8::Island),
 }
 
 /// The chip whose graphics block, by the discovery table, is `gc`.
@@ -181,6 +190,7 @@ impl Chip {
             Chip::Picasso => "picasso",
             Chip::Renoir => "renoir",
             Chip::Cezanne => "green_sardine",
+            Chip::Island(i) => i.fw_name(),
         }
     }
 
@@ -198,6 +208,10 @@ impl Chip {
     pub fn ninth(self) -> bool {
         use Chip::*;
         matches!(self, Vega10 | Vega12 | Vega20 | Raven | Raven2 | Picasso | Renoir | Cezanne)
+    }
+
+    pub fn eighth(self) -> Option<gfx8::Island> {
+        if let Chip::Island(i) = self { Some(i) } else { None }
     }
 
     /// Where its graphics engine has a register of `gc103.rs`.
@@ -258,6 +272,7 @@ impl Chip {
             Chip::Picasso => "picasso_sdma",
             Chip::Renoir => "renoir_sdma",
             Chip::Cezanne => "green_sardine_sdma",
+            Chip::Island(i) => i.fw_name(),
         }
     }
 
@@ -266,6 +281,7 @@ impl Chip {
     pub fn inside(self) -> bool {
         use Chip::*;
         matches!(self, VanGogh | Rembrandt | Raphael | Mendocino | Phoenix | Phoenix2 | Strix | Raven | Raven2 | Picasso | Renoir | Cezanne)
+            || self.eighth().is_some_and(gfx8::Island::inside)
     }
 
     /// Whether its L2 translation cache wants to know the missing arrays.
@@ -282,7 +298,7 @@ impl Chip {
             Chip::VanGogh | Chip::Rembrandt | Chip::Mendocino | Chip::Renoir | Chip::Cezanne => (0x25, 0x26),
             Chip::Raphael => (0x2d, 0x2e),
             _ if self.third() => (0x2d, 0x2e),
-            _ if self.ninth() => return None,
+            _ if self.ninth() || self.eighth().is_some() => return None,
             _ => (0x102, 0x103),
         })
     }
@@ -299,6 +315,13 @@ impl Chip {
             Chip::Strix => 150,
             Chip::Vega10 | Chip::Vega12 | Chip::Vega20 => 141,
             _ if self.ninth() => 142,
+            Chip::Island(i) if i.gcn1() => 110,
+            Chip::Island(i) => match (i.gcn2(), i.inside()) {
+                (true, false) => 120,
+                (true, true) => 125,
+                (false, false) => 130,
+                (false, true) => 135,
+            },
             _ => 143,
         }
     }
@@ -326,6 +349,7 @@ impl Chip {
             Chip::Picasso => revision + 0x41,
             Chip::Renoir => revision + 0x91,
             Chip::Cezanne => revision + 0xa1,
+            Chip::Island(i) => i.external_revision(revision),
             _ => revision + 1,
         }
     }
@@ -357,6 +381,7 @@ impl Chip {
             Chip::Picasso => "Picasso",
             Chip::Renoir => "Renoir",
             Chip::Cezanne => "Cezanne",
+            Chip::Island(i) => i.code_name(),
         }
     }
 
@@ -387,6 +412,7 @@ impl Chip {
             Chip::Picasso => "Radeon Vega graphics of the Ryzen 3000",
             Chip::Renoir => "Radeon graphics of the Ryzen 4000/5000",
             Chip::Cezanne => "Radeon graphics of the Ryzen 5000/7030",
+            Chip::Island(i) => i.cards(),
         }
     }
 
@@ -932,6 +958,8 @@ impl Chip {
             Chip::Raven | Chip::Picasso => (1, 0, 0),
             Chip::Raven2 => (1, 0, 1),
             Chip::Renoir | Chip::Cezanne => (2, 1, 0),
+            // Theirs is in `older`.
+            Chip::Island(_) => (0, 0, 0),
         };
         let hub = match self {
             Chip::Navi31 => (3, 0, 0),
