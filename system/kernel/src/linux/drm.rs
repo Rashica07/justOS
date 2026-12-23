@@ -81,8 +81,8 @@ pub fn present() -> bool {
     gpu::get().is_some()
 }
 
-/// The render nodes there are: 128 (virtio-gpu), 129 (Intel, i915)
-/// and 130 (AMD, amdgpu).
+/// The render nodes there are: 128 (virtio-gpu), 129 (Intel, i915),
+/// 130 (AMD, amdgpu) and 131 (NVIDIA, nouveau).
 fn minors() -> Vec<u32> {
     let mut v = Vec::new();
     if present() {
@@ -93,6 +93,9 @@ fn minors() -> Vec<u32> {
     }
     if super::amdgpu::device().is_some() {
         v.push(super::amdgpu::MINOR);
+    }
+    if super::nouveau::device().is_some() {
+        v.push(super::nouveau::MINOR);
     }
     v
 }
@@ -184,6 +187,9 @@ pub fn file(text: &str) -> Option<Kind> {
     if text == super::amdgpu::NODE {
         return super::amdgpu::open();
     }
+    if text == super::nouveau::NODE {
+        return super::nouveau::open();
+    }
     if text == NODE {
         gpu::get()?;
         return Some(Kind::Drm(Arc::new(Drm { st: Mutex::new(State::default()) })));
@@ -198,6 +204,8 @@ pub fn file(text: &str) -> Option<Kind> {
         super::i915::device()?.info.ids().sys_file(rest.strip_prefix("/device/")?)?
     } else if minor == super::amdgpu::MINOR {
         super::amdgpu::device()?.ids.sys_file(rest.strip_prefix("/device/")?)?
+    } else if minor == super::nouveau::MINOR {
+        super::nouveau::device()?.ids.sys_file(rest.strip_prefix("/device/")?)?
     } else {
         let g = gpu::get()?;
         let i = g.info;
@@ -235,6 +243,8 @@ pub fn node_rdev(text: &str) -> Option<u64> {
         Some(super::i915::RDEV)
     } else if text == super::amdgpu::NODE && super::amdgpu::device().is_some() {
         Some(super::amdgpu::RDEV)
+    } else if text == super::nouveau::NODE && super::nouveau::device().is_some() {
+        Some(super::nouveau::RDEV)
     } else {
         None
     }
@@ -406,23 +416,25 @@ pub struct Bo {
     /// The frames of a buffer in the computer's memory (empty for a
     /// host's).
     pages: Vec<u64>,
-    /// Its place in an AMD GPU's video memory.
-    video: Option<super::amdgpu::Video>,
+    /// Its place in a GPU's video memory.
+    video: Option<super::drm_vm::Video>,
     /// What amdgpu.rs keeps of it.
     pub extra: Mutex<super::amdgpu::Extra>,
+    /// And nouveau.rs.
+    pub nv: Mutex<super::nouveau::Extra>,
 }
 
 impl Bo {
-    /// A buffer in an AMD GPU's video memory.
-    pub fn video(id: u32, size: u64, video: super::amdgpu::Video) -> Bo {
-        Bo { res: id, size, blob_mem: 0, flags: 0, map: Mutex::new(None), pages: Vec::new(), video: Some(video), extra: Mutex::default() }
+    /// A buffer in a GPU's video memory.
+    pub fn video(id: u32, size: u64, video: super::drm_vm::Video) -> Bo {
+        Bo { res: id, size, blob_mem: 0, flags: 0, map: Mutex::new(None), pages: Vec::new(), video: Some(video), extra: Mutex::default(), nv: Mutex::default() }
     }
 
     pub fn is_video(&self) -> bool {
         self.video.is_some()
     }
 
-    pub fn video_memory(&self) -> Option<&super::amdgpu::Video> {
+    pub fn video_memory(&self) -> Option<&super::drm_vm::Video> {
         self.video.as_ref()
     }
 
@@ -472,7 +484,7 @@ impl Bo {
                 }
             }
         }
-        Some(Bo { res: id, size: n as u64 * 4096, blob_mem: 0, flags: 0, map: Mutex::new(None), pages, video: None, extra: Mutex::default() })
+        Some(Bo { res: id, size: n as u64 * 4096, blob_mem: 0, flags: 0, map: Mutex::new(None), pages, video: None, extra: Mutex::default(), nv: Mutex::default() })
     }
 
     /// A buffer of pages a program already has (i915's USERPTR): each
@@ -480,7 +492,7 @@ impl Bo {
     /// with its mapping meanwhile.
     pub fn user(id: u32, pages: Vec<u64>) -> Bo {
         pages.iter().for_each(|&p| crate::mem::frame::share(p));
-        Bo { res: id, size: pages.len() as u64 * 4096, blob_mem: 0, flags: 0, map: Mutex::new(None), pages, video: None, extra: Mutex::default() }
+        Bo { res: id, size: pages.len() as u64 * 4096, blob_mem: 0, flags: 0, map: Mutex::new(None), pages, video: None, extra: Mutex::default(), nv: Mutex::default() }
     }
 
     /// The physical pages of a buffer of the computer's memory.
@@ -964,7 +976,7 @@ fn create_blob(f: &Drm, g: &Gpu, a: &mut Arg) -> i64 {
     if !ok(g, &c) {
         return -err::EINVAL;
     }
-    let bo = Arc::new(Bo { res, size, blob_mem, flags: blob_flags, map: Mutex::new(None), pages: Vec::new(), video: None, extra: Mutex::default() });
+    let bo = Arc::new(Bo { res, size, blob_mem, flags: blob_flags, map: Mutex::new(None), pages: Vec::new(), video: None, extra: Mutex::default(), nv: Mutex::default() });
     let handle = f.st.lock().add(bo);
     a.set32(8, handle);
     a.set32(12, res);

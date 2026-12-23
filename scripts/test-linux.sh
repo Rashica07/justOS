@@ -10,8 +10,8 @@
 # sleeps (Firefox's event loop); one more the language programs get
 # (glibc's Italian locale, the translations of glibc and GTK); one more
 # the vector registers (AVX state across threads and in signal frames); one
-# more the DRM interfaces of the AMD and Intel GPUs (amdgpu, i915), on test
-# devices that run nothing. Each is
+# more the DRM interfaces of the AMD, Intel and NVIDIA GPUs (amdgpu, i915,
+# nouveau), on test devices that run nothing. Each is
 # skipped (and noted) when its compiler is missing. A web server on this
 # machine answers their requests at 10.0.2.2.
 #
@@ -114,7 +114,7 @@ fi
     [ $PV = 1 ] && { echo "./pv"; echo '@sleep 1'; }
     [ $MX = 1 ] && { echo "./mx"; echo '@sleep 3'; }
     [ $JC = 1 ] && { echo "./jc"; echo '@sleep 3'; echo "./jc pg"; echo '@sleep 3'; echo "./jc tty"; echo '@sleep 2'; echo '@raw \032'; echo 'jobs'; echo 'fg'; echo '@sleep 2'; }
-    [ $DG = 1 ] && { echo "gpu amd-prova"; echo "gpu intel-prova"; echo "./dg"; echo '@sleep 2'; }
+    [ $DG = 1 ] && { echo "gpu amd-prova"; echo "gpu intel-prova"; echo "gpu nvidia-prova"; echo "./dg"; echo '@sleep 2'; }
     [ $P2 = 1 ] && { echo "./p2"; echo '@sleep 1'; }
     [ $M = 1 ] && { echo "./ms"; echo '@sleep 2'; }
     [ $T = 1 ] && { echo "./ft"; echo '@sleep 3'; }
@@ -186,7 +186,7 @@ fi
     [ $L = 1 ] && printf '%s\n' 'lc: LANG=en_US.UTF-8 set=en_US.UTF-8' 'lc: codeset=UTF-8 number=1,234,567.89' \
         'lc: date=Friday 20 November 2026' 'lc: error=No such file or directory' 'lc: gtk=_Cancel Recent'
     # With AVX (QEMU=... -cpu max, or KVM) it checks more; either way:
-    [ $DG = 1 ] && printf '%s\n' 'dg: amdgpu 77 checks ok' 'dg: i915 29 checks ok'
+    [ $DG = 1 ] && printf '%s\n' 'dg: amdgpu 77 checks ok' 'dg: i915 29 checks ok' 'dg: nouveau 63 checks ok'
     [ $V = 1 ] && echo 'av: done ok'
 } > expect.txt
 

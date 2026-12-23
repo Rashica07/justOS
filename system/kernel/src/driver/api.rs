@@ -310,6 +310,19 @@ unsafe extern "C" fn api_amdgpu_register(device: u32, desc: *const justdk::Amdgp
     }
 }
 
+unsafe extern "C" fn api_nouveau_register(device: u32, desc: *const justdk::NouveauDesc) -> Status {
+    if desc.is_null() {
+        return E_INVAL;
+    }
+    let Some(info) = dev::info(device) else { return E_INVAL };
+    // SAFETY: the driver leaks the descriptor.
+    if crate::linux::nouveau::register_driver(&info, unsafe { &*desc }) {
+        OK
+    } else {
+        justdk::E_BUSY
+    }
+}
+
 unsafe extern "C" fn api_gpu_register(device: u32, desc: *const GpuDesc) -> Status {
     if desc.is_null() {
         return E_INVAL;
@@ -488,4 +501,5 @@ pub static KERNEL_API: KernelApi = KernelApi {
     acpi_table: api_acpi_table,
     audio_state: api_audio_state,
     i915_hwconfig: api_i915_hwconfig,
+    nouveau_register: api_nouveau_register,
 };

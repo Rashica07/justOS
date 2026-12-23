@@ -16,17 +16,17 @@
 //! The layouts follow Linux's include/uapi/drm/amdgpu_drm.h (MIT licensed),
 //! as Mesa 26 uses them.
 
-use alloc::boxed::Box;
 use alloc::collections::BTreeMap;
 use alloc::sync::Arc;
 use alloc::vec::Vec;
 use core::ffi::c_void;
-use core::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use core::sync::atomic::{AtomicU64, Ordering};
 
-use justdk::{AmdgpuDesc, AmdgpuIb, AmdgpuMap, GpuDone, Status, AMDGPU_MAP_NONE, AMDGPU_MAP_SPARSE, AMDGPU_MAP_SYSTEM, AMDGPU_MAP_VIDEO};
+use justdk::{AmdgpuDesc, AmdgpuIb, AmdgpuMap, GpuDone, Status};
 
 use super::drm::{Bo, Fence};
-use super::drm_core::{self, copy_in, copy_out, next_bo, read32, read64, signal, wait_until, Arg, PciIds, Shared, Syncobj, CHANGED};
+use super::drm_core::{self, copy_in, copy_out, next_bo, read32, read64, wait_until, Arg, PciIds, Shared, Syncobj, CHANGED};
+use super::drm_vm::{Calls, Gpu, Range, Ranges, system_share, PAGE};
 use super::err;
 use super::fd::{self, Desc, Kind};
 use crate::sync::{IrqLock, Mutex};
@@ -36,7 +36,6 @@ pub const RDEV: u64 = 0xe282;
 pub const NODE: &str = "/dev/dri/renderD130";
 pub const MINOR: u32 = 130;
 
-const PAGE: u64 = 4096;
 const MAX_LIST: usize = 1 << 16;
 const DOMAIN_GTT: u64 = 2;
 const DOMAIN_VRAM: u64 = 4;
@@ -64,14 +63,7 @@ fn va_end(d: &AmdgpuDesc) -> u64 {
 pub struct Device {
     pub ids: PciIds,
     desc: &'static AmdgpuDesc,
-    /// Bytes of video memory in use, and of the part programs map.
-    used: AtomicU64,
-    used_visible: AtomicU64,
-    /// Work given to the driver and not yet done: what comes after it in
-    /// the queue need not wait for it.
-    pending: IrqLock<Vec<Arc<Fence>>>,
-    /// The GPU hung: nothing runs any more.
-    lost: AtomicBool,
+    gpu: Arc<Gpu>,
 }
 
 static DEVICE: IrqLock<Option<Arc<Device>>> = IrqLock::new(None);
@@ -89,10 +81,10 @@ fn register(ids: PciIds, desc: &'static AmdgpuDesc) -> bool {
     *d = Some(Arc::new(Device {
         ids,
         desc,
-        used: AtomicU64::new(0),
-        used_visible: AtomicU64::new(0),
-        pending: IrqLock::new(Vec::new()),
-        lost: AtomicBool::new(false),
+        gpu: Gpu::new(
+            "amdgpu",
+            Calls { ctx: desc.ctx, visible_phys: desc.visible_phys, mem_alloc: desc.mem_alloc, mem_free: desc.mem_free, vm_map: desc.vm_map },
+        ),
     }));
     true
 }
@@ -115,32 +107,6 @@ pub fn register_driver(dev: &justdk::DeviceInfo, desc: &'static AmdgpuDesc) -> b
     ok
 }
 
-/// A buffer's place in video memory.
-pub struct Video {
-    dev: Arc<Device>,
-    offset: u64,
-    /// Whether the processor reaches it.
-    visible: bool,
-}
-
-impl Video {
-    /// The physical address of its byte `off`, for a program's mapping.
-    pub fn phys(&self, off: u64) -> Option<u64> {
-        self.visible.then_some(self.dev.desc.visible_phys + self.offset + off)
-    }
-
-    pub fn free(&self, size: u64) {
-        let d = &self.dev;
-        // SAFETY: the driver's call with its context; nothing uses the
-        // memory any more (what the GPU has mapped keeps its buffer).
-        unsafe { (d.desc.mem_free)(d.desc.ctx, self.offset, size) };
-        d.used.fetch_sub(size, Ordering::Relaxed);
-        if self.visible {
-            d.used_visible.fetch_sub(size, Ordering::Relaxed);
-        }
-    }
-}
-
 /// What the driver knows of a buffer, whichever process uses it.
 #[derive(Default)]
 pub struct Extra {
@@ -154,83 +120,6 @@ pub struct Extra {
     meta_flags: u64,
     tiling: u64,
     data: Vec<u8>,
-}
-
-/// Work given to the driver: its fence, and what is kept until it is done.
-struct Work {
-    dev: Arc<Device>,
-    done: Arc<Fence>,
-    /// Buffers a change took out of the address space.
-    keep: Vec<Arc<Bo>>,
-    /// A job's user fence: where its number is written.
-    user: Option<(Arc<Bo>, u64, u64)>,
-}
-
-unsafe extern "C" fn work_done(cookie: *mut c_void, answer: u32) {
-    // SAFETY: the cookie is the Work `give` leaked, given back once.
-    let mut w = unsafe { Box::from_raw(cookie as *mut Work) };
-    if answer != 0 && !w.dev.lost.swap(true, Ordering::AcqRel) {
-        crate::warn!("amdgpu", "the GPU did not finish its work; it is not used any more");
-    }
-    if let Some((bo, off, seq)) = &w.user {
-        if let Some((phys, _)) = bo.page(*off) {
-            // SAFETY: an aligned word in a page the buffer owns (checked by
-            // submit), written as the GPU would.
-            unsafe { ((crate::mem::phys_to_virt(phys) + off % PAGE) as *mut u64).write_volatile(*seq) };
-        }
-    }
-    w.dev.pending.lock().retain(|f| !Arc::ptr_eq(f, &w.done));
-    signal(&w.done);
-    w.keep.clear();
-}
-
-impl Device {
-    /// Queues work with `call`, which passes the driver the callback and
-    /// cookie; its fence.
-    fn give(self: &Arc<Self>, keep: Vec<Arc<Bo>>, user: Option<(Arc<Bo>, u64, u64)>, call: impl FnOnce(GpuDone, *mut c_void) -> Status) -> Result<Arc<Fence>, i64> {
-        let done = Fence::new();
-        self.pending.lock().push(done.clone());
-        let work = Box::into_raw(Box::new(Work { dev: self.clone(), done: done.clone(), keep, user }));
-        let r = call(work_done, work as *mut c_void);
-        if r < 0 {
-            self.pending.lock().retain(|f| !Arc::ptr_eq(f, &done));
-            // SAFETY: the driver refused it, so it will not call work_done.
-            drop(unsafe { Box::from_raw(work) });
-            return Err(match r {
-                justdk::E_NOMEM => -err::ENOMEM,
-                justdk::E_INVAL => -err::EINVAL,
-                _ => -err::EIO,
-            });
-        }
-        Ok(done)
-    }
-
-    fn map(self: &Arc<Self>, map: AmdgpuMap, keep: Vec<Arc<Bo>>) -> Result<Arc<Fence>, i64> {
-        // SAFETY: the map and its pages live for the call.
-        self.give(keep, None, |done, cookie| unsafe { (self.desc.vm_map)(self.desc.ctx, &map, done, cookie) })
-    }
-
-    /// Waits for a fence, unless it is of work queued before what follows.
-    fn wait_foreign(&self, f: &Arc<Fence>) {
-        if !self.pending.lock().iter().any(|p| Arc::ptr_eq(p, f)) {
-            wait_until(u64::MAX, || f.ready());
-        }
-    }
-
-    /// `bytes` of video memory.
-    fn video(self: &Arc<Self>, bytes: u64, align: u64, visible: bool) -> Option<Video> {
-        let mut offset = 0;
-        // SAFETY: the driver's call; offset lives for it.
-        let r = unsafe { (self.desc.mem_alloc)(self.desc.ctx, bytes, align, visible, &mut offset) };
-        if r < 0 {
-            return None;
-        }
-        self.used.fetch_add(bytes, Ordering::Relaxed);
-        if visible {
-            self.used_visible.fetch_add(bytes, Ordering::Relaxed);
-        }
-        Some(Video { dev: self.clone(), offset, visible })
-    }
 }
 
 // ----------------------------------------------------------------------------
@@ -361,14 +250,6 @@ impl Ctx {
     }
 }
 
-/// A range of the address space, in pages.
-struct Range {
-    pages: u64,
-    /// The buffer (None: sparse) and the page of it the range starts at.
-    bo: Option<Arc<Bo>>,
-    at: u64,
-}
-
 #[derive(Default)]
 struct State {
     ctxs: BTreeMap<u32, Ctx>,
@@ -376,35 +257,7 @@ struct State {
     lists: BTreeMap<u32, Vec<Arc<Bo>>>,
     next_list: u32,
     /// What is mapped, by first page.
-    ranges: BTreeMap<u64, Range>,
-}
-
-impl State {
-    fn overlaps(&self, first: u64, end: u64) -> bool {
-        self.ranges.range(..end).next_back().is_some_and(|(s, r)| s + r.pages > first)
-    }
-
-    /// Forgets what is mapped between two pages: the parts taken out, each
-    /// with its buffer. Ranges that go beyond keep the rest.
-    fn take(&mut self, first: u64, end: u64) -> Vec<(u64, u64, Option<Arc<Bo>>)> {
-        let mut out = Vec::new();
-        while let Some((&s, r)) = self.ranges.range(..end).next_back() {
-            let e = s + r.pages;
-            if e <= first {
-                break;
-            }
-            let (bo, at) = (r.bo.clone(), r.at);
-            self.ranges.remove(&s);
-            if e > end {
-                self.ranges.insert(end, Range { pages: e - end, bo: bo.clone(), at: at + (end - s) });
-            }
-            if s < first {
-                self.ranges.insert(s, Range { pages: first - s, bo: bo.clone(), at });
-            }
-            out.push((s.max(first), e.min(end), bo));
-        }
-        out
-    }
+    ranges: Ranges,
 }
 
 pub struct Amdgpu {
@@ -415,41 +268,10 @@ pub struct Amdgpu {
     st: Mutex<State>,
 }
 
-impl Amdgpu {
-    /// Takes ranges out of the address space; the last change's fence.
-    /// Their buffers are kept until the GPU is through with them.
-    fn unmap(&self, parts: Vec<(u64, u64, Option<Arc<Bo>>)>) -> Result<Option<Arc<Fence>>, i64> {
-        let mut last = None;
-        for (first, end, bo) in parts {
-            let map = AmdgpuMap {
-                vm: self.vm,
-                kind: AMDGPU_MAP_NONE,
-                addr: first * PAGE,
-                count: end - first,
-                pages: core::ptr::null(),
-                video: 0,
-                flags: 0,
-                _pad: 0,
-            };
-            // Were the driver to refuse, the GPU could still reach the
-            // buffer: better to lose its memory than to give it away.
-            let spare = bo.clone();
-            match self.dev.map(map, bo.into_iter().collect()) {
-                Ok(f) => last = Some(f),
-                Err(e) => {
-                    core::mem::forget(spare);
-                    return Err(e);
-                }
-            }
-        }
-        Ok(last)
-    }
-}
-
 impl Drop for Amdgpu {
     fn drop(&mut self) {
-        let parts = self.st.lock().take(0, u64::MAX);
-        let _ = self.unmap(parts);
+        let parts = self.st.lock().ranges.take(0, u64::MAX);
+        let _ = self.dev.gpu.unmap(self.vm, parts);
         // SAFETY: the driver's call with its context.
         unsafe { (self.dev.desc.vm_destroy)(self.dev.desc.ctx, self.vm) }
     }
@@ -472,7 +294,7 @@ pub fn ioctl(f: &Amdgpu, req: u64, arg: u64) -> i64 {
             0x00 => Ok(drm_core::version(a, (3, 46), "amdgpu", "20150101", "AMD GPU")),
             // Its mappings keep the buffer until they go.
             0x09 => f.objs.st.lock().handles.remove(&a.u32(0)).map(|_| 0).ok_or(-err::EINVAL),
-            0x2e => Ok(drm_core::prime_import(&f.objs, a, |bo| bo.is_system() || bo.is_video())),
+            0x2e => Ok(drm_core::prime_import(&f.objs, a, |bo| f.dev.gpu.reaches(bo))),
             // amdgpu's own, from DRM_COMMAND_BASE (0x40).
             0x40 => gem_create(f, a),
             0x41 => f.objs.bo(a.u32(0)).and_then(|bo| {
@@ -520,11 +342,11 @@ fn gem_create(f: &Amdgpu, a: &mut Arg) -> Result<i64, i64> {
     let (size, align, domains, flags) = (a.u64(0), a.u64(8), a.u64(16), a.u64(24));
     let d = &f.dev;
     // GDS, GWS, OA and doorbells are not offered.
-    if size == 0 || size > d.desc.vram_size.max(gtt_size()) || domains & !7 != 0 || flags & ENCRYPTED != 0 || align > 1 << 30 || !align.is_power_of_two() && align != 0 {
+    if size == 0 || size > d.desc.vram_size.max(system_share()) || domains & !7 != 0 || flags & ENCRYPTED != 0 || align > 1 << 30 || !align.is_power_of_two() && align != 0 {
         return Err(-err::EINVAL);
     }
     let size = size.next_multiple_of(PAGE);
-    let video = if domains & DOMAIN_VRAM != 0 { d.video(size, align.max(PAGE), flags & NO_CPU_ACCESS == 0) } else { None };
+    let video = if domains & DOMAIN_VRAM != 0 { d.gpu.video(size, align.max(PAGE), flags & NO_CPU_ACCESS == 0) } else { None };
     // What does not fit in video memory goes in the computer's, as Linux
     // does.
     let bo = match video {
@@ -642,7 +464,7 @@ fn gem_va(f: &Amdgpu, a: &mut Arg) -> Result<i64, i64> {
     }
     for (h, _) in drm_core::handles(waits, 0, count)? {
         let w = f.objs.fence_to_wait(h, 0).ok_or(-err::EINVAL)?;
-        f.dev.wait_foreign(&w);
+        f.dev.gpu.wait_foreign(&w);
     }
     if out != 0 && !f.objs.st.lock().syncobjs.contains_key(&out) {
         return Err(-err::ENOENT);
@@ -651,9 +473,9 @@ fn gem_va(f: &Amdgpu, a: &mut Arg) -> Result<i64, i64> {
     let mut st = f.st.lock();
     let mut done = None;
     match op {
-        MAP if st.overlaps(first, last) => return Err(-err::EINVAL),
+        MAP if st.ranges.overlap(first, last).is_some() => return Err(-err::EINVAL),
         UNMAP => {
-            let r = st.ranges.get(&first).ok_or(-err::ENOENT)?;
+            let r = st.ranges.0.get(&first).ok_or(-err::ENOENT)?;
             let same = match (&r.bo, &bo) {
                 (Some(x), Some(y)) => Arc::ptr_eq(x, y),
                 (None, None) => true,
@@ -663,38 +485,19 @@ fn gem_va(f: &Amdgpu, a: &mut Arg) -> Result<i64, i64> {
                 return Err(-err::ENOENT);
             }
             let last = first + r.pages;
-            let parts = st.take(first, last);
-            done = f.unmap(parts)?;
+            let parts = st.ranges.take(first, last);
+            done = f.dev.gpu.unmap(f.vm, parts)?;
         }
         CLEAR | REPLACE => {
-            let parts = st.take(first, last);
-            done = f.unmap(parts)?;
+            let parts = st.ranges.take(first, last);
+            done = f.dev.gpu.unmap(f.vm, parts)?;
         }
         _ => {}
     }
     if matches!(op, MAP | REPLACE) {
         let at = offset / PAGE;
-        let mut map = AmdgpuMap {
-            vm: f.vm,
-            kind: AMDGPU_MAP_SPARSE,
-            addr: va,
-            count: last - first,
-            pages: core::ptr::null(),
-            video: 0,
-            flags: flags & !DELAY,
-            _pad: 0,
-        };
-        if let Some(bo) = &bo {
-            if let Some(v) = bo.video_memory() {
-                map.kind = AMDGPU_MAP_VIDEO;
-                map.video = v.offset + offset;
-            } else {
-                map.kind = AMDGPU_MAP_SYSTEM;
-                map.pages = bo.frames()[at as usize..].as_ptr();
-            }
-        }
-        done = Some(f.dev.map(map, bo.iter().cloned().collect())?);
-        st.ranges.insert(first, Range { pages: last - first, bo, at });
+        done = Some(f.dev.gpu.map_buffer(f.vm, (first, last), bo.as_ref(), at, flags & !DELAY)?);
+        st.ranges.0.insert(first, Range { pages: last - first, bo, at });
     }
     drop(st);
     if out != 0 {
@@ -715,7 +518,7 @@ fn context(f: &Amdgpu, a: &mut Arg) -> Result<i64, i64> {
     if op != 1 && !st.ctxs.contains_key(&id) {
         return Err(-err::EINVAL);
     }
-    let lost = f.dev.lost.load(Ordering::Acquire);
+    let lost = f.dev.gpu.is_lost();
     match op {
         1 => {
             // Above normal is for privileged programs; Mesa then asks for
@@ -887,9 +690,9 @@ fn submit(f: &Amdgpu, a: &mut Arg) -> Result<i64, i64> {
     }
     for (h, point) in waits {
         let w = f.objs.fence_to_wait(h, point).ok_or(-err::EINVAL)?;
-        f.dev.wait_foreign(&w);
+        f.dev.gpu.wait_foreign(&w);
     }
-    if f.dev.lost.load(Ordering::Acquire) {
+    if f.dev.gpu.is_lost() {
         return Err(-err::ECANCELED);
     }
     let d = &f.dev;
@@ -902,7 +705,7 @@ fn submit(f: &Amdgpu, a: &mut Arg) -> Result<i64, i64> {
         // The buffers stay while the address space has them, and changes of
         // it wait for this job.
         // SAFETY: the list lives for the call.
-        let done = d.give(Vec::new(), user, |done, cookie| unsafe { (d.desc.submit)(d.desc.ctx, f.vm, c.client, ibs.as_ptr(), ibs.len(), done, cookie) })?;
+        let done = d.gpu.give(Vec::new(), user, |done, cookie| unsafe { (d.desc.submit)(d.desc.ctx, f.vm, c.client, ibs.as_ptr(), ibs.len(), done, cookie) })?;
         c.next += 1;
         c.fences.retain(|_, f| !f.ready());
         c.fences.insert(seq, done.clone());
@@ -976,11 +779,6 @@ fn fence_to_handle(f: &Amdgpu, a: &mut Arg) -> Result<i64, i64> {
 }
 
 // --- What the device is
-
-/// The computer's memory the GPU may use: three quarters of it.
-fn gtt_size() -> u64 {
-    (crate::mem::frame::stats().1 / 4 * 3) & !(PAGE - 1)
-}
 
 /// The words of an answer, in the layout's order.
 #[derive(Default)]
@@ -1062,14 +860,14 @@ fn info(f: &Amdgpu, a: &mut Arg) -> Result<i64, i64> {
     let (ptr, size, query) = (a.u64(0), a.u32(8) as usize, a.u32(12));
     let d = f.dev.desc;
     let mut b = Answer::default();
-    let used = f.dev.used.load(Ordering::Relaxed);
-    let used_visible = f.dev.used_visible.load(Ordering::Relaxed);
-    let gtt = gtt_size();
+    let used = f.dev.gpu.used.load(Ordering::Relaxed);
+    let used_visible = f.dev.gpu.used_visible.load(Ordering::Relaxed);
+    let gtt = system_share();
     let (free, total) = crate::mem::frame::stats();
     let used_gtt = (total - free).min(gtt);
     match query {
         // ACCEL_WORKING.
-        0x00 => b.u32(&[!f.dev.lost.load(Ordering::Acquire) as u32]),
+        0x00 => b.u32(&[!f.dev.gpu.is_lost() as u32]),
         // HW_IP_INFO: {major, minor, capabilities, start and size alignment,
         // rings, version, user queues}: the graphics ring only.
         0x02 => match a.u32(16) {
@@ -1134,7 +932,7 @@ fn info(f: &Amdgpu, a: &mut Arg) -> Result<i64, i64> {
             }
             &mut b
         }
-        0x1f => b.u32(&[f.dev.lost.load(Ordering::Acquire) as u32]),
+        0x1f => b.u32(&[f.dev.gpu.is_lost() as u32]),
         // VIDEO_CAPS: nothing is decoded or encoded.
         0x21 => b.u32(&[0; 48]),
         0x22 => b.u32(&[192, 0, 0, 0, 0, 0, 0, 0, 0, 0]),

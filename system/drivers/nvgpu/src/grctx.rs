@@ -10,9 +10,10 @@ use crate::vmm::Space;
 use alloc::vec::Vec;
 
 /// The part of every address space that the driver keeps for itself: 4 GiB
-/// that programs are told not to use.
-pub const PRIVATE: u64 = 0x7f_0000_0000;
-pub const PRIVATE_END: u64 = 0x80_0000_0000;
+/// that programs are told not to use, at the top, where Mesa's Vulkan
+/// driver leaves the kernel room.
+pub const PRIVATE: u64 = PRIVATE_END - (4 << 30);
+pub const PRIVATE_END: u64 = crate::vmm::END;
 const SHARED: u64 = PRIVATE + 0xc000_0000;
 const PAGEPOOL: u64 = SHARED;
 const BUNDLE: u64 = SHARED + 0x1_0000;

@@ -382,14 +382,14 @@ mod tests {
                 let mut ring = fifo.ring(id, block, va);
                 for seq in 1..1500u32 {
                     assert!(ring.room(&fake, 4));
-                    let pushes = [(0x40_0000_1000, 0x100), (0xff_ffff_f000, 0x7f_fffc), (0x1000, 4)];
+                    let pushes = [(0x40_0000_1000, 0x100), (0x7f_ffff_f000, 0x7f_fffc), (0x1000, 4)];
                     assert_eq!(ring.submit(&fake, &pushes), seq);
                     assert_eq!(ring.done(&fake), seq);
                 }
                 let ran = fake.ran.take();
                 assert_eq!(ran.len(), 1499 * 4);
                 assert_eq!(ran[0], (id, 0x40_0000_1000, 0x100));
-                assert_eq!(ran[5], (id, 0xff_ffff_f000, 0x7f_fffc));
+                assert_eq!(ran[5], (id, 0x7f_ffff_f000, 0x7f_fffc));
             }
             assert_eq!(*fake.list.borrow(), [3, 7]);
             assert!(fifo.remove(&fake, 3));
@@ -647,10 +647,9 @@ mod tests {
         let fake = Fake::new(false);
         let (mut core, _clear) = started(&fake, 0xe4).unwrap();
         let mut try_at = |va, count, kind| core.map(1, va, count, &Target::Video(0), kind);
-        assert!(try_at(0, 1, 0) && try_at(PRIVATE - PAGE, 1, 0) && try_at(grctx::PRIVATE_END, 1, 0));
-        assert!(try_at(vmm::END - PAGE, 1, 0));
+        assert!(try_at(0, 1, 0) && try_at(PRIVATE - PAGE, 1, 0));
         assert!(!try_at(0, 0, 0) && !try_at(1, 1, 0) && !try_at(PRIVATE, 1, 0) && !try_at(PRIVATE - PAGE, 2, 0));
-        assert!(!try_at(grctx::PRIVATE_END - PAGE, 1, 0) && !try_at(vmm::END - PAGE, 2, 0) && !try_at(0, u64::MAX, 0));
+        assert!(!try_at(grctx::PRIVATE_END - PAGE, 1, 0) && !try_at(vmm::END, 1, 0) && !try_at(0, u64::MAX, 0));
         assert!(!try_at(u64::MAX & !0xfff, 1, 0) && !try_at(0, 1, 0xff));
         assert!(!core.map(1, 0, 2, &Target::System(&[0]), 0));
     }

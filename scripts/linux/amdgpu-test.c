@@ -1,8 +1,10 @@
 /* /dev/dri/renderD130 as Mesa's AMD drivers use it, on the test device of
  * the shell's "gpu amd-prova" (a Navi 21 that runs nothing): what the device
  * is, buffers and their mappings, the address space, submissions and their
- * fences. And, on it and on the Intel test device ("gpu intel-prova"), what
- * the DRM drivers share: sync objects and buffers between files. Prints
+ * fences. And, on it and on the Intel and NVIDIA test devices ("gpu
+ * intel-prova", "gpu nvidia-prova"), what the DRM drivers share: sync
+ * objects and buffers between files; on NVIDIA's also both ways to submit,
+ * OpenGL's (GEM_PUSHBUF) and Vulkan's (VM_BIND and EXEC). Prints
  * "dg: <node> <n> checks ok", or a line for each that fails. */
 #include <errno.h>
 #include <fcntl.h>
@@ -18,6 +20,7 @@
 #include <unistd.h>
 #include <drm/amdgpu_drm.h>
 #include <drm/i915_drm.h>
+#include <drm/nouveau_drm.h>
 
 static int checks, bad;
 #define CHECK(c) do { checks++; if (!(c)) { bad++; printf("dg: line %d: %s (errno %d)\n", __LINE__, #c, errno); } } while (0)
@@ -264,6 +267,137 @@ static void intel(int fd) {
     FAILS(close_bo(fd, c.handle), EINVAL);
 }
 
+#define NV(name) DRM_IOCTL_NOUVEAU_##name
+
+/* A new buffer; the kernel's answer in *g. */
+static int nv_new(int fd, struct drm_nouveau_gem_new *g, uint32_t domain, uint64_t size, uint32_t kind) {
+    memset(g, 0, sizeof *g);
+    g->info.domain = domain, g->info.size = size, g->info.tile_flags = kind << 8;
+    return ioctl(fd, NV(GEM_NEW), g);
+}
+
+static int nv_channel(int fd, uint32_t engine, int *channel) {
+    struct drm_nouveau_channel_alloc c = {.fb_ctxdma_handle = ~0u, .tt_ctxdma_handle = engine};
+    int r = ioctl(fd, NV(CHANNEL_ALLOC), &c);
+    *channel = c.channel;
+    return r;
+}
+
+/* OpenGL's way: the kernel places the buffers. */
+static void nv_old(int fd) {
+    struct drm_nouveau_getparam q = {.param = NOUVEAU_GETPARAM_CHIPSET_ID};
+    CHECK(!ioctl(fd, NV(GETPARAM), &q) && q.value == 0xe4);
+    q.param = 99;
+    FAILS(ioctl(fd, NV(GETPARAM), &q), EINVAL);
+    /* The classes of its engines. */
+    struct { uint8_t version, type, pad[4], owner, route; uint64_t token, object; uint8_t v, count, pad2[6]; struct { int32_t oclass; int16_t least, most; } c[8]; } n = {.type = 1, .owner = 0xff, .count = 8};
+    CHECK(!ioctl(fd, DRM_IOWR(DRM_COMMAND_BASE + DRM_NOUVEAU_NVIF, n), &n) && n.count == 5 && n.c[2].oclass == 0xa097);
+
+    struct drm_nouveau_gem_new a, b, k;
+    CHECK(!nv_new(fd, &a, NOUVEAU_GEM_DOMAIN_GART | NOUVEAU_GEM_DOMAIN_MAPPABLE, 5000, 0));
+    CHECK(a.info.size == 8192 && a.info.domain == NOUVEAU_GEM_DOMAIN_GART && a.info.offset && a.info.offset % 4096 == 0);
+    CHECK(!nv_new(fd, &b, NOUVEAU_GEM_DOMAIN_VRAM, 4096, 0) && b.info.domain == NOUVEAU_GEM_DOMAIN_VRAM);
+    CHECK(b.info.offset >= a.info.offset + 8192 || b.info.offset + 4096 <= a.info.offset);
+    /* Tiled: at a multiple of a large page. */
+    CHECK(!nv_new(fd, &k, NOUVEAU_GEM_DOMAIN_VRAM, 4096, 0xfe) && k.info.offset % 0x20000 == 0 && k.info.tile_flags >> 8 == 0xfe);
+    FAILS(nv_new(fd, &k, NOUVEAU_GEM_DOMAIN_VRAM, 0, 0), EINVAL);
+    FAILS(nv_new(fd, &k, NOUVEAU_GEM_DOMAIN_GART | NOUVEAU_GEM_DOMAIN_NO_SHARE, 4096, 0), EINVAL);
+    uint32_t *p = mmap(0, 8192, PROT_READ | PROT_WRITE, MAP_SHARED, fd, a.info.map_handle);
+    CHECK(p != MAP_FAILED && !p[2047]);
+    p[0] = 0x12345678;
+
+    int channel, video;
+    FAILS(nv_channel(fd, 2, &video), ENOSYS);
+    CHECK(!nv_channel(fd, 1, &channel) && channel > 0);
+    struct drm_nouveau_gem_pushbuf_bo l[2] = {{.handle = a.info.handle, .valid_domains = 4}, {.handle = b.info.handle, .valid_domains = 2}};
+    struct drm_nouveau_gem_pushbuf_push ps = {.bo_index = 0, .offset = 0, .length = 64};
+    struct drm_nouveau_gem_pushbuf s = {.channel = channel, .nr_buffers = 2, .buffers = P(l), .nr_push = 1, .push = P(&ps)};
+    CHECK(!ioctl(fd, NV(GEM_PUSHBUF), &s) && !s.suffix0 && s.vram_available && s.gart_available);
+    struct drm_nouveau_gem_cpu_prep w = {.handle = b.info.handle, .flags = NOUVEAU_GEM_CPU_PREP_WRITE};
+    CHECK(!ioctl(fd, NV(GEM_CPU_PREP), &w));
+    ps.bo_index = 2;
+    FAILS(ioctl(fd, NV(GEM_PUSHBUF), &s), EINVAL);
+    ps.bo_index = 0, s.channel = channel + 1000;
+    FAILS(ioctl(fd, NV(GEM_PUSHBUF), &s), ENOENT);
+
+    /* In another file: the same memory, with an address of its own. */
+    struct drm_prime_handle ph = {.handle = a.info.handle, .flags = DRM_CLOEXEC | DRM_RDWR};
+    CHECK(!ioctl(fd, DRM_IOCTL_PRIME_HANDLE_TO_FD, &ph));
+    int other = open("/dev/dri/renderD131", O_RDWR | O_CLOEXEC);
+    CHECK(other >= 0 && !ioctl(other, DRM_IOCTL_PRIME_FD_TO_HANDLE, &ph));
+    struct drm_nouveau_gem_info i = {.handle = ph.handle};
+    CHECK(!ioctl(other, NV(GEM_INFO), &i) && i.offset && i.size == 8192);
+    uint32_t *o = mmap(0, 8192, PROT_READ, MAP_SHARED, other, i.map_handle);
+    CHECK(o != MAP_FAILED && o[0] == 0x12345678);
+    close(ph.fd);
+    close(other);
+
+    /* A closed buffer leaves its address to others. */
+    uint64_t was = a.info.offset;
+    CHECK(!close_bo(fd, a.info.handle));
+    CHECK(!nv_new(fd, &a, NOUVEAU_GEM_DOMAIN_GART, 8192, 0) && a.info.offset == was);
+    struct drm_nouveau_channel_free cf = {channel};
+    CHECK(!ioctl(fd, NV(CHANNEL_FREE), &cf));
+    FAILS(ioctl(fd, NV(CHANNEL_FREE), &cf), ENOENT);
+    /* Too late for the other way. */
+    struct drm_nouveau_vm_init vi = {1ull << 39, 1ull << 39};
+    FAILS(ioctl(fd, NV(VM_INIT), &vi), ENOSYS);
+}
+
+static int nv_bind(int fd, uint32_t op, uint32_t handle, uint64_t addr, uint64_t offset, uint64_t range) {
+    struct drm_nouveau_vm_bind_op o = {.op = op, .handle = handle, .addr = addr, .bo_offset = offset, .range = range};
+    struct drm_nouveau_vm_bind b = {.op_count = 1, .op_ptr = P(&o)};
+    return ioctl(fd, NV(VM_BIND), &b);
+}
+
+/* Vulkan's way: the program does. */
+static void nv_new_way(int fd) {
+    struct drm_nouveau_vm_init vi = {1ull << 38, 1ull << 38};
+    FAILS(ioctl(fd, NV(VM_INIT), &vi), EINVAL);
+    vi.kernel_managed_addr = vi.kernel_managed_size = 1ull << 39;
+    CHECK(!ioctl(fd, NV(VM_INIT), &vi));
+    struct drm_nouveau_gem_new a;
+    CHECK(!nv_new(fd, &a, NOUVEAU_GEM_DOMAIN_GART | NOUVEAU_GEM_DOMAIN_NO_SHARE, 65536, 0) && !a.info.offset);
+    uint32_t h = a.info.handle;
+    CHECK(!nv_bind(fd, DRM_NOUVEAU_VM_BIND_OP_MAP, h, 0x100000, 0, 65536));
+    /* Out of the middle, and over what is there. */
+    CHECK(!nv_bind(fd, DRM_NOUVEAU_VM_BIND_OP_UNMAP, 0, 0x104000, 0, 0x4000));
+    CHECK(!nv_bind(fd, DRM_NOUVEAU_VM_BIND_OP_MAP, h, 0x102000, 0x8000, 0x4000));
+    FAILS(nv_bind(fd, DRM_NOUVEAU_VM_BIND_OP_MAP, h, 0x100000, 0x8000, 65536), EINVAL);
+    FAILS(nv_bind(fd, DRM_NOUVEAU_VM_BIND_OP_MAP, h, 0x100800, 0, 4096), EINVAL);
+    FAILS(nv_bind(fd, DRM_NOUVEAU_VM_BIND_OP_MAP, h, (1ull << 40) - 4096, 0, 4096), EINVAL);
+    FAILS(nv_bind(fd, DRM_NOUVEAU_VM_BIND_OP_MAP, h + 100, 0x100000, 0, 4096), ENOENT);
+
+    int channel;
+    CHECK(!nv_channel(fd, 1, &channel));
+    struct drm_syncobj_create so = {0};
+    CHECK(!ioctl(fd, DRM_IOCTL_SYNCOBJ_CREATE, &so));
+    /* A change of the address space signals point 3; work waits for it and
+     * signals 4. */
+    struct drm_nouveau_sync s[2] = {{DRM_NOUVEAU_SYNC_TIMELINE_SYNCOBJ, so.handle, 3}, {DRM_NOUVEAU_SYNC_TIMELINE_SYNCOBJ, so.handle, 4}};
+    struct drm_nouveau_vm_bind_op o = {.op = DRM_NOUVEAU_VM_BIND_OP_MAP, .handle = h, .addr = 0x200000, .range = 65536};
+    struct drm_nouveau_vm_bind b = {.op_count = 1, .op_ptr = P(&o), .sig_count = 1, .sig_ptr = P(&s[0])};
+    FAILS(ioctl(fd, NV(VM_BIND), &b), EINVAL);
+    b.flags = DRM_NOUVEAU_VM_BIND_RUN_ASYNC;
+    CHECK(!ioctl(fd, NV(VM_BIND), &b));
+    struct drm_nouveau_exec_push ps[2] = {{.va = 0x200000, .va_len = 256}, {.va = 0x201000, .va_len = 64, .flags = DRM_NOUVEAU_EXEC_PUSH_NO_PREFETCH}};
+    struct drm_nouveau_exec e = {.channel = channel, .push_count = 2, .push_ptr = P(ps), .wait_count = 1, .wait_ptr = P(&s[0]), .sig_count = 1, .sig_ptr = P(&s[1])};
+    CHECK(!ioctl(fd, NV(EXEC), &e));
+    uint64_t point = 4, value = 0;
+    struct drm_syncobj_timeline_wait tw = {.handles = P(&so.handle), .points = P(&point), .count_handles = 1, .timeout_nsec = INT64_MAX};
+    CHECK(!ioctl(fd, DRM_IOCTL_SYNCOBJ_TIMELINE_WAIT, &tw));
+    struct drm_syncobj_timeline_array ta = {.handles = P(&so.handle), .points = P(&value), .count_handles = 1};
+    CHECK(!ioctl(fd, DRM_IOCTL_SYNCOBJ_QUERY, &ta) && value == 4);
+    /* No commands: only the sync objects. */
+    e.push_count = 0, s[1].timeline_value = 5;
+    CHECK(!ioctl(fd, NV(EXEC), &e) && !ioctl(fd, DRM_IOCTL_SYNCOBJ_QUERY, &ta) && value == 5);
+    s[0].handle = 999;
+    FAILS(ioctl(fd, NV(EXEC), &e), ENOENT);
+    struct drm_nouveau_gem_pushbuf old = {.channel = channel};
+    FAILS(ioctl(fd, NV(GEM_PUSHBUF), &old), ENOSYS);
+    CHECK(!close_bo(fd, h));
+}
+
 int main(void) {
     int fd = open("/dev/dri/renderD130", O_RDWR | O_CLOEXEC);
     CHECK(fd >= 0);
@@ -277,5 +411,14 @@ int main(void) {
     syncobjs(fd);
     close(fd);
     finish("i915");
+    fd = open("/dev/dri/renderD131", O_RDWR | O_CLOEXEC);
+    CHECK(fd >= 0);
+    nv_old(fd);
+    syncobjs(fd);
+    close(fd);
+    fd = open("/dev/dri/renderD131", O_RDWR | O_CLOEXEC);
+    nv_new_way(fd);
+    close(fd);
+    finish("nouveau");
     return 0;
 }
