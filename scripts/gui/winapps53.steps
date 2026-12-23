@@ -30,7 +30,7 @@ serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayFromInclude /d "CoreM
 serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayInclude /d "user32.*;combase.*;coremessaging.*;ntdll.NtRemoveIoCompletionEx;ntdll.NtCancelWaitCompletionPacket;ntdll.NtAssociateWaitCompletionPacket;ntdll.NtCreateWaitCompletionPacket;ntdll.NtCreateIoCompletion;ntdll.NtAlpcDisconnectPort;ntdll.NtClose;ntdll.NtAlpcConnectPort;ntdll.NtSetIoCompletionEx;ntdll.NtAlpcQueryInformation;ntdll.NtAllocateReserveObject;ntdll.NtAlpcSendWaitReceivePort;ntdll.NtAlpcAcceptConnectPort;ntdll.NtAlpcCreatePort;kernelbase.GetHandleInformation;kernelbase.CloseHandle;kernelbase.DuplicateHandle;kernelbase.CreateEventW;kernelbase.CreateWaitableTimerExW;kernelbase.OpenThread;kernelbase.OpenProcessToken;kernelbase.OpenThreadToken;kernelbase.OpenProcess;kernelbase.GetTokenInformation;kernelbase.CreateThread;kernelbase.LoadLibraryExW;kernelbase.RaiseException;kernelbase.RaiseFailFastException;kernelbase.SetThreadpoolWait;kernelbase.RegQueryValueExW;kernel32.RaiseFailFastException" /f
 wait 20
 serial cd sys:/usr/bin
-serial export WINEDEBUG=err+all,fixme+all,warn+module,trace+alpc,warn+alpc,warn+dcomp,trace+relay
+serial export WINEDEBUG=err+all,fixme+all,warn+module,warn+dcomp
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'C:\Program Files\PowerToys\PowerToys.exe' --open-settings 2>/home/ptrun.log; echo ptrun-ended=$?" &
 wait 120
 shot powertoys
