@@ -860,7 +860,7 @@ impl Desktop {
     }
 
     pub(super) fn damage_bar(&self, l: &mut Looper) {
-        l.damage(self.dock_zone());
+        l.damage_over(self.dock_zone());
         self.sh.painted.set(Rect::EMPTY);
     }
 
@@ -1124,13 +1124,13 @@ impl Desktop {
     fn after_go(&mut self, l: &mut Looper, was: BarState, now: u64) {
         let s = self.sh.bar.state;
         if self.sh.dim.set(now, if s.dims_desktop() { 1.0 } else { 0.0 }) {
-            l.damage(self.screen());
+            l.damage_over(self.screen());
         }
         if self.sh.lp.set(now, if s == BarState::Launch { 1.0 } else { 0.0 }) {
-            l.damage(self.screen());
+            l.damage_over(self.screen());
         }
         if s.hides_windows() != was.hides_windows() || s.is_cc() != was.is_cc() {
-            l.damage(self.screen());
+            l.damage_over(self.screen());
         }
         self.sh.hover = None;
         if s == BarState::Idle {
@@ -1246,7 +1246,7 @@ impl Desktop {
             MenuAct::FolderUnpin => self.unpin_folder(l, &name),
             _ => {}
         }
-        l.damage(self.screen());
+        l.damage_over(self.screen());
     }
 
     /// The system's menu, over the mark.
@@ -1946,7 +1946,7 @@ impl Desktop {
             Level::Volume => crate::gui::change_volume(v.min(100)),
             Level::Brightness => {
                 crate::gui::set_brightness(v.clamp(20, 100));
-                l.damage(self.screen());
+                l.damage_over(self.screen());
             }
             Level::Keyboard => crate::acpi::kbdlight::set_percent(v),
         }
@@ -2402,7 +2402,7 @@ impl Desktop {
             Part::Found(i) => self.choose_found(l, i),
             Part::Dot(p) => {
                 self.sh.page = p;
-                l.damage(self.screen());
+                l.damage_over(self.screen());
             }
             // It opens when let go: dragged, it goes onto the desktop.
             Part::Folder(g) => self.sh.card_press = Some((g, x, y)),
@@ -2415,7 +2415,7 @@ impl Desktop {
                     } else {
                         self.pin_folder(l, &name);
                     }
-                    l.damage(self.screen());
+                    l.damage_over(self.screen());
                 }
             }
         }
@@ -2505,7 +2505,7 @@ impl Desktop {
             }
         }
         self.clamp_page();
-        l.damage(self.screen());
+        l.damage_over(self.screen());
     }
 
     fn clamp_page(&mut self) {
@@ -2523,7 +2523,7 @@ impl Desktop {
                 let max = rows.div_ceil(f.cols).saturating_sub(f.rows);
                 let top = self.sh.folder_top as i32 + lines.signum();
                 self.sh.folder_top = (top.max(0) as usize).min(max);
-                l.damage(self.screen());
+                l.damage_over(self.screen());
                 true
             }
             BarState::Launch => {
@@ -2532,7 +2532,7 @@ impl Desktop {
                     self.sh.wheel_at = now;
                     self.sh.page = if lines > 0 { self.sh.page + 1 } else { self.sh.page.saturating_sub(1) };
                     self.clamp_page();
-                    l.damage(self.screen());
+                    l.damage_over(self.screen());
                 }
                 true
             }
@@ -2588,7 +2588,7 @@ impl Desktop {
             self.sh.hover = p;
             self.damage_bar(l);
             if self.sh.bar.state == BarState::Launch {
-                l.damage(self.screen());
+                l.damage_over(self.screen());
             }
         }
     }
@@ -2929,12 +2929,12 @@ impl Desktop {
         self.sh.folder_from = from;
         self.sh.folder_top = 0;
         self.sh.fold.set(ms(), 1.0);
-        l.damage(self.screen());
+        l.damage_over(self.screen());
     }
 
     fn close_folder(&mut self, l: &mut Looper) {
         self.sh.fold.set(ms(), 0.0);
-        l.damage(self.screen());
+        l.damage_over(self.screen());
     }
 
     fn launch_part(&self, x: i32, y: i32) -> Option<Part> {
@@ -3100,7 +3100,7 @@ impl Desktop {
         let now = ms();
         let busy = self.shell_moving();
         if self.sh.busy && !busy {
-            l.damage(self.screen());
+            l.damage_over(self.screen());
         }
         self.sh.busy = busy;
         if self.sh.bar.moving(now)
@@ -3118,18 +3118,18 @@ impl Desktop {
             || self.sh.veil.moving(now)
             || self.sh.fold.moving(now)
         {
-            l.damage(self.screen());
+            l.damage_over(self.screen());
         }
         // The folder shut: gone.
         if self.sh.folder.is_some() && self.sh.fold.target() <= 0.0 && !self.sh.fold.moving(now) {
             self.sh.folder = None;
-            l.damage(self.screen());
+            l.damage_over(self.screen());
         }
         if self.sh.bar.state == BarState::Launch && apps::search::searching(&self.sh.index) {
             let more = apps::search::step(&mut self.sh.index);
             if !more.is_empty() || !apps::search::searching(&self.sh.index) {
                 self.sh.found.extend(more);
-                l.damage(self.screen());
+                l.damage_over(self.screen());
             }
         }
         self.pin_timers(l);
