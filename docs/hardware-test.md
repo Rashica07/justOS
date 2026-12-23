@@ -134,7 +134,7 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] `vulkaninfo --summary` dà il nome giusto della scheda (RADV)
    - [ ] un programma Vulkan e uno OpenGL disegnano le immagini giuste
    - [ ] dopo mezz'ora d'uso non c'è `the GPU did not finish its work`
-4. Monitor su Intel, da Broadwell ad Arrow Lake (mai provato su un computer
+4. Monitor su Intel, da Broadwell a Lunar Lake (mai provato su un computer
    vero). Prima con lo schermo dell'avvio soltanto, poi con un monitor in
    più su HDMI o DisplayPort:
    - [ ] il registro dice `DDI ...: HDMI monitor` o `DisplayPort monitor` con
@@ -165,6 +165,11 @@ sua interruzione: segnala ritardi e consumo di batteria.
          stesse prove su HDMI e su USB-C nei due versi, poi due monitor
          insieme, uno 4K a 60 Hz. Se un monitor resta nero, copia tutte le
          righe `intelgpu` del registro
+   - [ ] Lunar Lake (Core Ultra 200V): le stesse prove di Meteor Lake sui
+         monitor; il registro dice anche `the render engine of Lunar Lake is
+         not known: only the monitors`. Guarda se l'immagine ha righe o
+         pezzi vecchi (memoria non aggiornata) e se compare `the Type-C block
+         has no power`
    - [ ] Meteor Lake e Arrow Lake, motore di rendering: il registro dice
          `GTT entries at ... (in memory)`, `the GuC runs` e `the GPU works
          (GuC, ...)`; un programma OpenGL disegna giusto per dieci minuti;

@@ -13,7 +13,7 @@ use core::sync::atomic::{AtomicPtr, Ordering};
 use intel_gt::display::{Chip, Display, Head, Io, Pch};
 use intel_gt::monitor::{self, Child, VbtPlace};
 use intel_gt::reg;
-use justdrv::{DisplayHead, DisplayMode, DisplayOutput, Dma, Framebuffer, Mmio, Mutex, Pci, Status, E_INVAL, E_NODEV, E_NOMEM, OK, OUTPUT_CONNECTED};
+use justdrv::{DisplayHead, DisplayMode, DisplayOutput, Dma, Framebuffer, Mmio, Mutex, Pci, Status, E_INVAL, E_IO, E_NODEV, E_NOMEM, OK, OUTPUT_CONNECTED};
 
 /// The global GTT window for the shared framebuffer: two 3840 x 2160
 /// monitors side by side fit.
@@ -108,6 +108,20 @@ impl Heads {
         let Some(mem) = Dma::new(bytes as usize) else { return E_NOMEM };
         mem.as_mut_slice().fill(0);
         crate::flush(mem.as_ptr(), mem.len());
+        if let Some((r, v)) = intel_gt::screen_pat(self.graphics) {
+            // Among the GT's registers: awake to be written.
+            self.mmio.write32(reg::FORCEWAKE_GT, intel_gt::masked_enable(reg::FORCEWAKE_KERNEL));
+            let awake = justdrv::wait_until(50, || self.mmio.read32(reg::FORCEWAKE_ACK_GT_127) & reg::FORCEWAKE_KERNEL != 0);
+            if awake {
+                self.mmio.write32(r, v);
+                self.mmio.read32(r);
+            }
+            self.mmio.write32(reg::FORCEWAKE_GT, intel_gt::masked_disable(reg::FORCEWAKE_KERNEL));
+            if !awake {
+                justdrv::warn!("intelgpu: the GT does not wake, the page attributes stay as they were");
+                return E_IO;
+            }
+        }
         for i in 0..bytes / 4096 {
             self.set_pte(self.window / 4096 + i, intel_gt::ggtt_pte(self.graphics, mem.phys() + i * 4096));
         }

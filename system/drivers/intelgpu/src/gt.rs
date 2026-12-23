@@ -243,9 +243,21 @@ pub fn stolen_size(gmch_ctrl: u16) -> u64 {
 
 /// A global GTT entry mapping a page of system memory. From Meteor Lake on
 /// the entry also says how the page is cached, and 0 is "in the GPU's own
-/// cache": what the processor writes is shown only uncached (2).
+/// cache": what the processor writes is shown only uncached (2; on Lunar
+/// Lake 3, that `screen_pat` sets).
 pub fn ggtt_pte(graphics: u32, phys: u64) -> u64 {
-    (phys & 0x7F_FFFF_F000) | 1 | if graphics > 12 { 2 << 52 } else { 0 }
+    (phys & 0x7F_FFFF_F000) | 1 | match graphics {
+        20 => 3 << 52,
+        13.. => 2 << 52,
+        _ => 0,
+    }
+}
+
+/// Lunar Lake's page attributes start with no uncached entry a GTT entry
+/// can name: the register and value that make 3 one, in no cache. The other
+/// entries stay as they are, the firmware's picture uses them.
+pub fn screen_pat(graphics: u32) -> Option<(usize, u32)> {
+    (graphics == 20).then_some((0x480C, 3 << 4 | 3 << 2))
 }
 
 /// The same for memory the render engine and the GuC share with the
@@ -308,7 +320,7 @@ pub mod reg {
     pub const FORCEWAKE_ACK_RENDER: usize = 0x0D84;
     pub const FORCEWAKE_GT: usize = 0xA188;
     pub const FORCEWAKE_ACK_GT: usize = 0x13_0044;
-    /// On Meteor Lake.
+    /// From Meteor Lake on.
     pub const FORCEWAKE_ACK_GT_127: usize = 0x0DFC;
     pub const FORCEWAKE_KERNEL: u32 = 1 << 0;
 
@@ -1026,6 +1038,8 @@ mod tests {
         assert_eq!(ggtt_pte(12, 0x1234_5000), 0x1234_5001);
         assert_eq!(ggtt_pte(127, 0x1234_5000), 0x20_0000_1234_5001);
         assert_eq!(pte_page(ggtt_pte(127, 0x1234_5000)), Some(0x1234_5000));
+        assert_eq!(ggtt_pte(20, 0x1234_5000), 0x30_0000_1234_5001);
+        assert_eq!((screen_pat(20), screen_pat(127)), (Some((0x480C, 0x3C)), None));
         assert_eq!(pte_page(0x1234_5003), Some(0x1234_5000));
         assert_eq!(pte_page(0x1234_5000), None);
     }

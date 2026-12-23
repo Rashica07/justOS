@@ -1,4 +1,4 @@
-//! The PHYs of Meteor Lake and Arrow Lake: "C10" on the ports wired to the
+//! The PHYs of Meteor Lake, Arrow Lake and Lunar Lake: "C10" on the ports wired to the
 //! board, "C20" behind the Type-C ones. Both are Synopsys designs, reached
 //! one byte at a time over a message bus, and each makes its own clock: the
 //! chip's shared PLLs are gone.
@@ -44,12 +44,22 @@ pub(super) fn buf_ctl(ddi: u8) -> usize {
 }
 
 /// An AUX channel's control register.
-pub(super) fn aux_ctl(ch: u8) -> usize {
-    if ch < 2 { AUX_CTL + ch as usize * 0x100 } else { 0x16_F210 + (ch as usize - 3) * 0x200 }
+pub(super) fn aux_ctl(gen: Gen, ch: u8) -> usize {
+    match ch {
+        // Lunar Lake has all of them in one row, the wired ports' last.
+        0 | 1 if gen == Gen::Lnl => 0x16_FA10 + ch as usize * 0x200,
+        0 | 1 => AUX_CTL + ch as usize * 0x100,
+        _ => 0x16_F210 + (ch as usize - 3) * 0x200,
+    }
+}
+/// Lunar Lake asks for the way to the PHY in DDI_BUF_CTL, where every write
+/// has to keep it.
+pub(super) fn link_bit(gen: Gen) -> u32 {
+    if gen == Gen::Lnl { LINK_ON } else { 0 }
 }
 pub(super) const AUX_POWER: u32 = 1 << 19;
 
-// PORT_BUF_CTL1.
+// PORT_BUF_CTL1; the first two in DDI_BUF_CTL on Lunar Lake.
 const LINK_ON: u32 = 1 << 29;
 const LINK_IS_ON: u32 = 1 << 28;
 const SOC_READY: u32 = 1 << 24;
@@ -399,8 +409,8 @@ impl<I: Io> Display<I> {
     }
 
     /// The link between the display engine and the PHY's part of the chip.
-    pub(super) fn cx0_link(&self, ddi: u8, on: bool) -> Done {
-        let r = at(ddi).ctl;
+    pub(super) fn cx0_link(&self, gen: Gen, ddi: u8, on: bool) -> Done {
+        let r = if gen == Gen::Lnl { ddi_reg(ddi, DDI_BUF_CTL) } else { at(ddi).ctl };
         self.io.rmw(r, LINK_ON, if on { LINK_ON } else { 0 });
         if self.io.wait(r, LINK_IS_ON, if on { LINK_IS_ON } else { 0 }, 200) {
             Ok(())

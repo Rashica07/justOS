@@ -1,12 +1,12 @@
 //! The driver for Intel integrated graphics, Broadwell (Gen8) to Raptor Lake
-//! (Xe-LP), Meteor Lake and Arrow Lake, with Lunar Lake recognised.
+//! (Xe-LP), Meteor Lake and Arrow Lake; on Lunar Lake only the monitors.
 //!
 //! What it does today:
 //!
 //! * keeps the screen the firmware set up (like `fbgeneric`), under the
 //!   card's real name, until another resolution or monitor is wanted;
-//! * lights monitors itself on HDMI, DVI and DisplayPort, from Skylake to
-//!   Arrow Lake, sets their modes, scales, and notices them plugged in and
+//! * lights monitors itself on HDMI, DVI and DisplayPort, from Broadwell to
+//!   Lunar Lake, sets their modes, scales, and notices them plugged in and
 //!   out (see `heads` and the library's `display`);
 //! * reads the chip: its family, the global GTT and stolen memory, the
 //!   execution units from the fuses, the frequencies, and what the display
@@ -45,7 +45,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Dma, Framebuffer, Mmio, Pci,
 
 justdrv::driver! {
     name: "intelgpu",
-    version: "0.9.0",
+    version: "0.10.0",
     probe: probe,
 }
 
@@ -332,6 +332,12 @@ impl Gpu {
         let mut shown = self.shown(mmio, gtt, entries, false);
         shown.extend(heads::window());
 
+        // Lunar Lake: its render engine is of another kind, only the monitors.
+        if !self.plat.execlists() && !self.plat.guc() {
+            justdrv::info!("intelgpu stage 4: the render engine of {} is not known: only the monitors", self.plat.name());
+            return Ok(());
+        }
+
         // Stage 4: wake the GT and read what it is made of.
         let hw = Hw { mmio, gtt, plat: self.plat, entries, first: Cell::new((0, 0)) };
         hw.forcewake(true)?;
@@ -379,11 +385,6 @@ impl Gpu {
         });
 
         // Stage 5 on: make the render engine work.
-        if !self.plat.execlists() && !self.plat.guc() {
-            hw.forcewake(false)?;
-            justdrv::info!("intelgpu stage 5: {} takes work only through the GuC firmware: not yet", self.plat.name());
-            return Ok(());
-        }
         let chip = Chip { platform: self.plat, device: self.device, revision: self.revision };
         let (hwsp, micro) = match hw.render_test(self.id, chip, &shown) {
             Ok(h) => h,
@@ -476,7 +477,7 @@ impl Hw {
 
     fn forcewake(&self, on: bool) -> Result<(), String> {
         let domains = [
-            (reg::FORCEWAKE_GT, if self.plat.graphics == 127 { reg::FORCEWAKE_ACK_GT_127 } else { reg::FORCEWAKE_ACK_GT }, "GT"),
+            (reg::FORCEWAKE_GT, if self.plat.graphics > 12 { reg::FORCEWAKE_ACK_GT_127 } else { reg::FORCEWAKE_ACK_GT }, "GT"),
             (reg::FORCEWAKE_RENDER, reg::FORCEWAKE_ACK_RENDER, "render"),
         ];
         // Broadwell wakes as a whole.
