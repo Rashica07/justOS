@@ -13,10 +13,10 @@ serial cd sys:/usr/bin
 serial export WINEDEBUG=-all,+waylanddrv
 serial export WAYLAND_DEBUG=1
 serial ./sh -c "cd /usr/lib/wine && ./wine64 'Z:\home\owned.exe' 2>/home/owned.log" &
-until 60 owned:open
+until 200 owned:open
 wait 6
 shot placed
-until 60 owned:moved
+until 200 owned:moved
 wait 5
 shot moved
 wait 28

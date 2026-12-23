@@ -26,7 +26,7 @@ serial cd sys:/usr/bin
 serial ./sh -c "ls -d /home/.wine/drive_c/Program*Files/PowerToys/PowerToys.*exe /home/.wine/drive_c/Program*Files/PowerToys/*FindMyMouse*"
 wait 3
 serial cd sys:/usr/lib/wine
-serial ./wine64 reg add "HKCU\\Software\\Wine\\Debug" /v RelayFromInclude /d "CoreMessagingXP.dll" /f
+serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayFromInclude /d "CoreMessagingXP.dll" /f
 wait 10
 serial cd sys:/usr/bin
 serial export WINEDEBUG=err+all,fixme+all,warn+module,trace+alpc,warn+alpc,warn+dcomp,PowerToys.Settings.exe:+relay
