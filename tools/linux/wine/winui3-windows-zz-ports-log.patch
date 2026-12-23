@@ -1,0 +1,27 @@
+What goes through ALPC ports is written in the log (WINEDEBUG=+alpc): the
+messages sent and the replies, with their first bytes.
+
+diff --git a/dlls/ntdll/alpc.c b/dlls/ntdll/alpc.c
+--- a/dlls/ntdll/alpc.c
++++ b/dlls/ntdll/alpc.c
+@@ -918,8 +918,9 @@
+     RtlLeaveCriticalSection( &alpc_section );
+     if (send_msg)
+     {
+-        TRACE( "%p: sent message %#lx, status %#lx.\n", port_handle, send_msg->MessageId, status );
+-        if (status) dump_message( send_msg, send_msg_attr );
++        if (status) WARN( "%p: message %#lx refused, status %#lx.\n", port_handle, send_msg->MessageId, status );
++        else TRACE( "%p: sent message %#lx.\n", port_handle, send_msg->MessageId );
++        if (status || TRACE_ON(alpc)) dump_message( send_msg, send_msg_attr );
+     }
+ 
+     if (sync)
+@@ -932,6 +933,8 @@
+             status = copy_message( port, waiter.reply, recv_msg, recv_buffer_size, recv_msg_attr );
+             free_message( waiter.reply );
+             RtlLeaveCriticalSection( &alpc_section );
++            TRACE( "%p: reply, status %#lx.\n", port_handle, status );
++            if (!status && TRACE_ON(alpc)) dump_message( recv_msg, recv_msg_attr );
+         }
+     }
+     else if (!status && recv_msg)

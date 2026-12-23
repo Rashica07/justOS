@@ -162,9 +162,10 @@
 #    once, and the methods are in the order of Microsoft's headers;
 #  - winui3-windows-ui-visual2.patch: a visual's size and place as a part of
 #    its parent's (the root's: of the window's), laid out again with it, which
-#    the Windows App SDK asks its containers for;
+#    the Windows App SDK asks its containers for, and ICompositor5;
 #  - winui3-windows-zz-feedback.patch: user32 has the settings of the marks
 #    under a finger (there are none), which Paint.NET calls for each window;
+#  - winui3-windows-zz-ports-log.patch: WINEDEBUG=+alpc shows the messages;
 #  - winui3-windows-waits.patch: a wait completion packet lets its object go
 #    when the wait is over; what is sent at an ALPC port that clients connect to
 #    comes back to it, and a refused message is logged;
