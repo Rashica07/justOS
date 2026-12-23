@@ -1657,9 +1657,10 @@ impl<D: BlockDevice> FileSystem for Fs<D> {
     }
 }
 
-/// A block device backed by a byte vector (boot packs, tests).
-pub struct MemDisk {
-    pub data: Vec<u8>,
+/// A block device in memory: a byte vector (the RAM disk, tests), or bytes
+/// that are somewhere already (what the boot loader read).
+pub struct MemDisk<T = Vec<u8>> {
+    pub data: T,
     pub read_only: bool,
 }
 
@@ -1669,10 +1670,10 @@ impl MemDisk {
     }
 }
 
-impl BlockDevice for MemDisk {
+impl<T: AsRef<[u8]> + AsMut<[u8]>> BlockDevice for MemDisk<T> {
     fn read_block(&mut self, block: u64, buf: &mut Block) -> Result<()> {
         let at = block as usize * BLOCK_SIZE;
-        buf.copy_from_slice(self.data.get(at..at + BLOCK_SIZE).ok_or(Error::Io)?);
+        buf.copy_from_slice(self.data.as_ref().get(at..at + BLOCK_SIZE).ok_or(Error::Io)?);
         Ok(())
     }
     fn write_block(&mut self, block: u64, buf: &Block) -> Result<()> {
@@ -1680,11 +1681,11 @@ impl BlockDevice for MemDisk {
             return Err(Error::ReadOnly);
         }
         let at = block as usize * BLOCK_SIZE;
-        self.data.get_mut(at..at + BLOCK_SIZE).ok_or(Error::Io)?.copy_from_slice(buf);
+        self.data.as_mut().get_mut(at..at + BLOCK_SIZE).ok_or(Error::Io)?.copy_from_slice(buf);
         Ok(())
     }
     fn block_count(&self) -> u64 {
-        (self.data.len() / BLOCK_SIZE) as u64
+        (self.data.as_ref().len() / BLOCK_SIZE) as u64
     }
     fn read_only(&self) -> bool {
         self.read_only

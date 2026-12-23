@@ -233,15 +233,26 @@ fn name_for(label: &str, fallback: &str, may_be_sys: bool) -> String {
     name
 }
 
+/// A volume the boot loader read, used where it is: a copy would take its
+/// size once more, which a live CD's cannot afford on a small computer.
+///
+/// # Safety
+/// Only once for the same memory, which nothing else uses.
+unsafe fn loaded_disk(phys: u64, size: u64, read_only: bool) -> MemDisk<&'static mut [u8]> {
+    // SAFETY: the frame allocator keeps what the loader read reserved
+    // forever, and the caller asks for it once.
+    let data = unsafe { core::slice::from_raw_parts_mut(crate::mem::phys_to_virt(phys) as *mut u8, size as usize) };
+    MemDisk { data, read_only }
+}
+
 /// Mounts the boot pack (a JustFS image the loader put in memory).
 pub fn mount_boot_pack(phys: u64, size: u64) {
     if size == 0 {
         crate::warn!("fs", "the boot loader passed no boot pack");
         return;
     }
-    // SAFETY: the frame allocator keeps the pack's memory reserved forever.
-    let bytes = unsafe { core::slice::from_raw_parts(crate::mem::phys_to_virt(phys) as *const u8, size as usize) };
-    let disk = MemDisk { data: bytes.to_vec(), read_only: true };
+    // SAFETY: called once, as the kernel starts.
+    let disk = unsafe { loaded_disk(phys, size, true) };
     match Fs::mount(Box::new(disk) as Box<dyn BlockDevice + Send>, &CLOCK) {
         Ok(fs) => {
             mount("boot", "memory", None, Box::new(fs));
@@ -253,9 +264,8 @@ pub fn mount_boot_pack(phys: u64, size: u64) {
 /// Mounts the system volume the boot loader read from a live CD as `sys:`.
 /// It lives in memory: changes last until the computer is turned off.
 pub fn mount_live_system(phys: u64, size: u64) {
-    // SAFETY: the frame allocator keeps the volume's memory reserved.
-    let bytes = unsafe { core::slice::from_raw_parts(crate::mem::phys_to_virt(phys) as *const u8, size as usize) };
-    let disk = MemDisk { data: bytes.to_vec(), read_only: false };
+    // SAFETY: called once, as the kernel starts.
+    let disk = unsafe { loaded_disk(phys, size, false) };
     match Fs::mount(Box::new(disk) as Box<dyn BlockDevice + Send>, &CLOCK) {
         Ok(fs) => {
             mount("sys", "memory (live CD)", None, Box::new(fs));
