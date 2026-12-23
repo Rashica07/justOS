@@ -22,5 +22,18 @@ shot winuicomp
 wait 40
 serial ./sh -c "echo wclog; grep -a -v -E 'winediag|init_peb|find_builtin|AlpcGetHeaderSize|AlpcGetMessageAttribute|AlpcInitializeMess|GetCurrentProcessorNumberEx|EtwEventSetInformation' /home/wc.log | uniq | tail -n 230 | cut -c1-210"
 wait 20
+# The same with every call of its input and message threads: the first ones of each
+# thread, then the last ones of all.
+serial cd sys:/usr/lib/wine
+serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayFromInclude /d "CoreMessagingXP.dll;Microsoft.InputStateManager.dll;dwmcorei.dll;marshal.dll" /f
+wait 5
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme+all,+relay ./wine64 'Z:\home\winuicomp.exe' 'Z:\home\wsdk\runtimes-framework\win-x64\native' 2>&1 >/home/wc2.txt | head -c 60000000 >/home/relay.log; echo relay-ended"
+until 100 relay-ended
+serial ./sh -c "grep -a -v -E 'CriticalSection|SRWLock|Heap|LastError|LastWin32|mem(set|cpy|move|cmp)|TlsGet|FlsGet|QueryPerf|GetCurrentThreadId|GetCurrentProcess|EventWrite|EtwEvent|EventReg|EventSet|SListEntry|SList|Interlocked|__|_vsn|malloc|free|InitOnce|IsDebugger|GetProcAddress|GetTickCount|SystemTime|wcs|str|find_builtin|purecall|TlsSet|FlsSet|_initterm|onexit|EncodePointer|OutputDebug' /home/relay.log >/home/relay2.log; echo calls; for t in $(cut -c1-4 /home/relay2.log | sort | uniq); do echo thread $t; grep -a -c ^$t /home/relay2.log; grep -a ^$t /home/relay2.log | head -n 240 | cut -c1-170; done; echo calls-ended"
+until 200 calls-ended
+wait 40
+serial ./sh -c "echo lastcalls; tail -n 130 /home/relay2.log | cut -c1-170"
+wait 20
 serial shutdown
 wait 20
