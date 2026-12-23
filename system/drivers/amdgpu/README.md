@@ -51,6 +51,7 @@ la parte che le schede con DCE hanno diversa.
 | DCN 3.0.1 | Van Gogh |
 | DCN 3.1.2 – 3.1.6 | Ryzen 6000 e 7000 con grafica integrata (Rembrandt, Phoenix, Raphael, Mendocino) |
 | DCN 3.2.0, 3.2.1 | RX 7000 (Navi 31, 32, 33) |
+| DCN 3.5.0 | Ryzen AI 9 (Strix Point) |
 
 - Le uscite e i programmi che accendono i trasmettitori vengono dal BIOS
   video (byte-code ATOM, `src/atom.rs`), cercato nella tabella ACPI `VFCT`,
@@ -86,6 +87,10 @@ la parte che le schede con DCE hanno diversa.
 - Le porte USB-C di queste schede vanno come DisplayPort se l'adattatore è
   in quella modalità. Niente USB4 né Thunderbolt. Con i firmware DMUB
   4.0.0 – 4.0.10 su DCN 3.1.2 e 3.1.4 non si sa quante linee ha la porta.
+- Su DCN 3.5 il microcontrollore potrebbe addormentare da solo il motore
+  video (IPS): il driver glielo vieta, quindi si consuma un po' di più. Il
+  clock di riferimento dei DisplayPort è quello che il BIOS video dichiara;
+  Linux lo chiede anche all'SMU.
 - I registri di `src/dcn_regs.rs` sono generati da `gen/dcn_regs.py` a
   partire dalle intestazioni di Linux (licenza MIT).
 
@@ -101,8 +106,10 @@ copia su una chiavetta).
 - Le code compute e SDMA per i programmi, gli interrupt (IH), il reset, la
   gestione dei consumi, il video.
 - Il motore grafico delle altre generazioni AMD.
-- I monitor delle schede prima di GCN (HD 6000 e precedenti) e con DCN 3.5
-  e successivi (Ryzen AI 300, RX 9000): lì resta lo schermo del firmware.
+- I monitor delle schede prima di GCN (HD 6000 e precedenti), con DCN 3.5.1 e
+  3.6 (gli altri Ryzen AI) e con DCN 4 (RX 9000): lì resta lo schermo del
+  firmware. I registri di questi motori non sono nelle fonti usate (Linux
+  6.8).
 - Il suono sui monitor accesi dal firmware e, su alcune grafiche integrate,
   il risveglio della funzione audio quando dorme.
 - DisplayPort DSC, HDR, frequenze sopra quelle che i clock del firmware

@@ -10,7 +10,7 @@ import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VERSIONS = ["1_0", "2_0_0", "2_1_0", "3_0_0", "3_0_1", "3_0_2", "3_0_3",
-            "3_1_2", "3_1_4", "3_1_5", "3_1_6", "3_2_0", "3_2_1"]
+            "3_1_2", "3_1_4", "3_1_5", "3_1_6", "3_2_0", "3_2_1", "3_5_0"]
 # The engines before DCN.
 OLD = ["DCE_12_0", "DCE_11_2", "DCE_11_0", "DCE_10_0", "DCE_8_0", "DCE_6_0"]
 # What they call otherwise.
@@ -89,6 +89,8 @@ def instances(r):
         return [f"DC_HPD{i}_{r[8:]}" for i in range(1, 7)]
     if r.startswith("PHYPLLA_"):
         return ["PHYPLL" + c + r[7:] for c in "ABCDEFG"]
+    if r.startswith("SYMCLKA_"):
+        return ["SYMCLK" + c + r[7:] for c in "ABCDE"]
     if r.startswith("CURSOR0_0_"):
         return [f"CURSOR0_{i}_{r[10:]}" for i in range(12)]
     if "0" in r:

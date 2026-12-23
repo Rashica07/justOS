@@ -884,6 +884,22 @@ impl<C: Card> Dcn<C> {
     pub(crate) fn front_end(&mut self, o: usize, p: usize, t: &Timing) {
         let f = self.outs[o].front;
         set!(self, DIG0_DIG_FE_CNTL[f], DIG_SOURCE_SELECT: p, DIG_STEREOSYNC_SELECT: p, TMDS_PIXEL_ENCODING: 0, TMDS_COLOR_FORMAT: 0);
+        if self.split() {
+            let mode = match &self.outs[o].sink {
+                Some(Sink::Tmds(m)) if m.hdmi => MODE_HDMI,
+                Some(Sink::Tmds(_)) => MODE_DVI,
+                _ if self.outs[o].behind.is_some() => MODE_MST,
+                _ => MODE_DP,
+            };
+            let phy = self.outs[o].phy;
+            set!(self, DIG0_HDMI_CONTROL[f], TMDS_PIXEL_ENCODING: 0, TMDS_COLOR_FORMAT: 0);
+            set!(self, DIG0_DIG_FE_CLK_CNTL[f], DIG_FE_MODE: mode);
+            // The transmitter's clock comes to both ends, and the picture goes
+            // to it.
+            set!(self, SYMCLKA_CLOCK_ENABLE[phy], SYMCLKA_CLOCK_ENABLE: 1);
+            set!(self, SYMCLKA_CLOCK_ENABLE[f], SYMCLKA_FE_EN: 1, SYMCLKA_FE_SRC_SEL: phy);
+            set!(self, DIG0_STREAM_MAPPER_CONTROL[f], DIG_STREAM_LINK_TARGET: phy);
+        }
         if matches!(self.outs[o].sink, Some(Sink::Dp(_))) {
             self.dp_attributes(f, t);
             return;
@@ -979,11 +995,24 @@ impl<C: Card> Dcn<C> {
         set!(self, DIG0_HDMI_DB_CONTROL[f], HDMI_DB_DISABLE: 1);
     }
 
+    /// Front end `f` no longer sends anything.
+    pub(crate) fn front_off(&mut self, f: usize) {
+        if self.split() {
+            set!(self, DIG0_DIG_FIFO_CTRL0[f], DIG_FIFO_ENABLE: 0);
+            set!(self, DIG0_DIG_FE_EN_CNTL[f], DIG_FE_ENABLE: 0);
+            set!(self, DIG0_DIG_FE_CLK_CNTL[f], DIG_FE_CLK_EN: 0);
+            set!(self, SYMCLKA_CLOCK_ENABLE[f], SYMCLKA_FE_EN: 0, SYMCLKA_FE_SRC_SEL: 0);
+        }
+    }
+
     /// Resets the front end's FIFO.
     fn dig_start(&mut self, f: usize) {
         if has!(self, DIG0_DIG_FIFO_CTRL0[f]) {
+            set!(self, DIG0_DIG_FE_CLK_CNTL[f], DIG_FE_CLK_EN: 1);
+            set!(self, DIG0_DIG_FE_EN_CNTL[f], DIG_FE_ENABLE: 1);
             // The FIFO answers in the link's clock, or not at all without one.
-            let us = if get!(self, DIG0_DIG_FE_CNTL[f], DIG_SYMCLK_FE_ON) == 1 { 50_000 } else { 10 };
+            let runs = get!(self, DIG0_DIG_FE_CNTL[f], DIG_SYMCLK_FE_ON) == 1 || get!(self, DIG0_DIG_FE_CLK_CNTL[f], DIG_FE_SYMCLK_FE_G_CLOCK_ON) == 1;
+            let us = if runs { 50_000 } else { 10 };
             set!(self, DIG0_DIG_FIFO_CTRL0[f], DIG_FIFO_OUTPUT_PIXEL_MODE: 0, DIG_FIFO_READ_START_LEVEL: 7);
             for reset in [1, 0] {
                 set!(self, DIG0_DIG_FIFO_CTRL0[f], DIG_FIFO_RESET: reset);
@@ -1039,7 +1068,7 @@ impl<C: Card> Dcn<C> {
         if self.outs[o].kind == Kind::Edp {
             let _ = self.transmitter(o, BACKLIGHT_OFF, 0, 0, 0);
         }
-        let mode = get!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE);
+        let mode = self.link_state(phy).1;
         // A hub of ours stays awake, to tell what comes and goes.
         let ours = self.outs[o].trunk.is_some() || self.outs[o].behind.is_some();
         if let (true, false, Some(line)) = (matches!(mode, MODE_DP | MODE_MST), ours, self.outs[o].line) {
@@ -1054,8 +1083,11 @@ impl<C: Card> Dcn<C> {
         if let Err(e) = self.transmitter(o, DISABLE, mode as u8, 0, 0) {
             self.note(e);
         }
-        set!(self, DIG0_DIG_BE_EN_CNTL[phy], DIG_ENABLE: 0);
+        self.link_enable(phy, false);
         set!(self, DIG0_DIG_BE_CNTL[phy], DIG_FE_SOURCE_SELECT: 0);
+        if self.split() {
+            set!(self, SYMCLKA_CLOCK_ENABLE[phy], SYMCLKA_CLOCK_ENABLE: 0);
+        }
     }
 
     /// The link of output `o` up, and the picture on it.
@@ -1092,7 +1124,7 @@ impl<C: Card> Dcn<C> {
             }
         }
         let front = self.outs[o].front;
-        set!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE: mode, DIG_FE_SOURCE_SELECT: 1 << front);
+        self.link_mode(phy, mode, front);
         // Linux writes it by the link encoder's number or by the front end's,
         // which there are the same.
         for n in [phy, front] {
@@ -1100,7 +1132,7 @@ impl<C: Card> Dcn<C> {
         }
         self.dig_start(front);
         self.transmitter(o, ENABLE, mode as u8, 4, t.clock_khz)?;
-        set!(self, DIG0_DIG_BE_EN_CNTL[phy], DIG_ENABLE: 1);
+        self.link_enable(phy, true);
         Ok(())
     }
 
@@ -1119,7 +1151,7 @@ impl<C: Card> Dcn<C> {
             None => links(t.clock_khz, self.cable_lanes(o, d.lanes), &d.rates),
         };
         for (rate, index, lanes) in list {
-            set!(self, DIG0_DIG_BE_CNTL[phy], DIG_MODE: mode, DIG_FE_SOURCE_SELECT: 1 << front);
+            self.link_mode(phy, mode, front);
             set!(self, DP0_DP_CONFIG[phy], DP_UDI_LANES: lanes - 1);
             if self.shared_plls() {
                 if let Some(p) = self.lit.iter().find(|l| l.output == o).map(|l| l.pipe) {
@@ -1127,7 +1159,7 @@ impl<C: Card> Dcn<C> {
                 }
             }
             self.transmitter(o, ENABLE, mode as u8, lanes, rate)?;
-            set!(self, DIG0_DIG_BE_EN_CNTL[phy], DIG_ENABLE: 1);
+            self.link_enable(phy, true);
             match self.train(o, phy, line, d, (rate, index, lanes)) {
                 Ok(()) => {
                     // The picture's framing, then the picture.
@@ -1145,7 +1177,7 @@ impl<C: Card> Dcn<C> {
                     why = format!("{lanes} lanes at {} Mbit/s: {e}", rate / 100);
                     self.note(why.clone());
                     self.transmitter(o, DISABLE, mode as u8, 0, 0)?;
-                    set!(self, DIG0_DIG_BE_EN_CNTL[phy], DIG_ENABLE: 0);
+                    self.link_enable(phy, false);
                 }
             }
         }

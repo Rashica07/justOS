@@ -45,7 +45,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Stat
 
 justdrv::driver! {
     name: "amdgpu",
-    version: "0.11.0",
+    version: "0.12.0",
     probe: probe,
 }
 
@@ -404,10 +404,15 @@ impl Regs {
     /// Finds the flush register of a chip after RDNA2, or gives it a place as
     /// Linux does: in the page before the first 512 KiB end.
     fn place_flush(&mut self) -> Result<(), String> {
-        let mut at = self.r(hwid::NBIF, 2, reg::REMAP_HDP_MEM_FLUSH_CNTL);
+        let place = amd_gpu::find_ip(&self.ips, hwid::NBIF).and_then(|ip| {
+            let (seg, off) = amd_gpu::flush_place(ip.version);
+            Some(ip.bases.get(seg)? + off)
+        });
+        let place = place.filter(|p| *p as usize * 4 + 4 <= self.size).ok_or("the cache flush register's place is unknown")?;
+        let mut at = self.rd(place);
         if at == 0 {
             at = 0x7_f000;
-            self.w(hwid::NBIF, 2, reg::REMAP_HDP_MEM_FLUSH_CNTL, at);
+            self.wr(place, at);
         }
         if at as usize + 4 > self.size {
             return Err(format!("the cache flush register is out of reach ({at:#x})"));

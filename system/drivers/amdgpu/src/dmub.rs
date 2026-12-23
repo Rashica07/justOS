@@ -144,7 +144,10 @@ impl<C: Card> Dcn<C> {
         wr!(self, DMCUB_OUTBOX0_SIZE[1], RING);
 
         // Never the deep idle state (Z10): nobody would restore the engine.
-        wr!(self, DMCUB_SCRATCH14[0], 1 << 6 | (d.muxed as u32) << 10);
+        // Nor, since DCN 3.5, those the firmware enters by itself (IPS).
+        let idle = if self.split() { 1 << 6 | 1 << 20 } else { 1 << 6 };
+        wr!(self, DMCUB_SCRATCH14[0], idle | (d.muxed as u32) << 10);
+        set!(self, DMU_CLK_CNTL[0], LONO_DISPCLK_GATE_DISABLE: 1, LONO_SOCCLK_GATE_DISABLE: 1, LONO_DMCUBCLK_GATE_DISABLE: 1);
         set!(self, MMHUBBUB_SOFT_RESET[0], DMUIF_SOFT_RESET: 0);
         wr!(self, DMCUB_SCRATCH15[0], 0);
         set!(self, DMCUB_CNTL[0], DMCUB_ENABLE: 1, DMCUB_TRACEPORT_EN: 1);
@@ -180,8 +183,11 @@ impl<C: Card> Dcn<C> {
             // One that does not answer hangs: the reset is for it too.
         }
         set!(self, DMCUB_CNTL2[0], DMCUB_SOFT_RESET: 1);
+        self.us(1);
         set!(self, DMCUB_CNTL[0], DMCUB_ENABLE: 0);
-        set!(self, MMHUBBUB_SOFT_RESET[0], DMUIF_SOFT_RESET: 1);
+        if !self.split() {
+            set!(self, MMHUBBUB_SOFT_RESET[0], DMUIF_SOFT_RESET: 1);
+        }
         wr!(self, DMCUB_INBOX1_RPTR[0], 0);
         wr!(self, DMCUB_INBOX1_WPTR[0], 0);
         wr!(self, DMCUB_OUTBOX0_RPTR[1], 0);

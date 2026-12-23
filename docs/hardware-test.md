@@ -206,8 +206,8 @@ sua interruzione: segnala ritardi e consumo di batteria.
    - [ ] prima di cambiare misura, l'immagine del firmware sull'hub resta o
          torna da sola entro pochi secondi dall'avvio
 
-   Ryzen 6000 e 7000 con grafica integrata e RX 7000 usano anche il
-   processore di sicurezza e un microcontrollore, già all'avvio:
+   Ryzen 6000, 7000 e AI 9 (HX 370, 365) con grafica integrata e RX 7000 usano
+   anche il processore di sicurezza e un microcontrollore, già all'avvio:
    - [ ] il registro dice `PSP loaded the display microcontroller's firmware`;
          se no, copia tutte le righe `amdgpu`
    - [ ] l'immagine dell'avvio resta accesa dopo quella riga
