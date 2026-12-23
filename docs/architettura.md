@@ -52,8 +52,9 @@ BIOS legge il pacchetto di avvio e il volume di sistema direttamente dai
 settori dell'immagine FAT, dove i file sono contigui e allineati a 2048
 byte. Entrambi i loader caricano il volume di sistema in memoria e lo
 passano nella `BootInfo`; il kernel lo monta come `sys:` (in memoria: le
-modifiche si perdono allo spegnimento). Così non serve un driver per i
-lettori CD.
+modifiche si perdono allo spegnimento) dove il loader l'ha messo, senza
+copiarlo: due copie non starebbero in 512 MiB. Così non serve un driver per
+i lettori CD.
 
 ### JustBoot per BIOS (`boot/bios`)
 
