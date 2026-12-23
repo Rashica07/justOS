@@ -49,19 +49,25 @@ pub const CPG_UTCL1_ERROR_HALT_DISABLE: u32 = 1 << 15;
 
 /// Where a register of `gc103.rs` is in GC 11.
 pub fn place(chip: Chip, (seg, off): Reg) -> Reg {
-    let navi32 = chip == Chip::Navi32;
+    // The hub's first registers are 4 further in these, and the others 4 too in
+    // GC 11.5 and 16 in Navi 32.
+    let further = matches!(chip, Chip::Navi32 | Chip::Strix);
+    let more = match chip {
+        Chip::Navi32 => 0x10,
+        Chip::Strix => 4,
+        _ => 0,
+    };
     let off = match (seg, off) {
         // The memory hub.
-        (0, 0x15dc) if navi32 => 0x15de, // GCVM_L2_CNTL5
-        (0, 0x15dc) => 0x15da,           // GCVM_L2_CNTL5
-        (0, 0x15bc..=0x15d4) if navi32 => off + 4,
+        (0, 0x15dc) if further => 0x15de, // GCVM_L2_CNTL5
+        (0, 0x15dc) => 0x15da,            // GCVM_L2_CNTL5
+        (0, 0x15bc..=0x15d4) if further => off + 4,
         (0, 0x15bc..=0x15d4) => off,
-        (0, 0x15fc..=0x16c6) if navi32 => off + 0x9c,
-        (0, 0x15fc..=0x16c6) => off + 0x8c,
+        (0, 0x15fc..=0x16c6) => off + 0x8c + more,
         (0, 0x16e7..=0x16e9) => off - 0x140,
-        (0, 0x16fc..=0x1703) if navi32 => off - 0x74,
-        (0, 0x16fc..=0x1703) => off - 0x84,
-        (0, 0x16f8) => 0x15b9, // GCUTCL2_HARVEST_BYPASS_GROUPS
+        (0, 0x16fc..=0x1703) => off - 0x84 + more,
+        (0, 0x16f8) if chip == Chip::Strix => 0x15ba, // GCUTCL2_HARVEST_BYPASS_GROUPS
+        (0, 0x16f8) => 0x15b9,
         (0, 0x0021) => 0x0022, // SDMA0_SEM_WAIT_FAIL_TIMER_CNTL
         // What went to the other segment.
         (0, 0x002a) => return (1, 0x589a),                // SDMA0_F32_CNTL

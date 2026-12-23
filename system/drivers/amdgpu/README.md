@@ -8,7 +8,10 @@ i processori: Ryzen 6000 (Rembrandt), 7000 e 9000 da tavolo (Raphael), 7020
 (RX 5600, 5700, 5700 XT), Navi 14 (RX 5300, 5500, 5500 XT) e Navi 12 (PRO
 5600M). E per le RX 7000 (RDNA3): Navi 31 (RX 7900), Navi 32 (RX 7700 XT e
 7800 XT) e Navi 33 (RX 7600), con la grafica dei Ryzen 7040 e 8040 (Phoenix,
-Hawk Point). Gli ID PCI delle schede vengono da
+Hawk Point). E per le Vega (GCN 5): Vega 10 (RX Vega 56 e 64), Vega 12 (PRO
+Vega 16 e 20) e Vega 20 (Radeon VII), con la grafica dei Ryzen 2000 e 3000
+(Raven, Raven 2, Picasso) e 4000 e 5000 (Renoir, Cezanne, Lucienne, Barcelo).
+Gli ID PCI delle schede vengono da
 `amdgpu_drv.c` di Linux; la grafica nei processori si riconosce dalla tabella
 di discovery (GC 10.3.1, 10.3.3, 10.3.6, 10.3.7, 11.0.1 e 11.0.4).
 
@@ -66,9 +69,35 @@ Nelle RX 7000 e nei Ryzen 7040 e 8040 (GC 11) cambia di più (`src/gc110.rs`):
 - l'hub della memoria del motore grafico si prepara solo dopo l'avvio;
 - i firmware sono `gc_11_0_*.bin`, `sdma_6_0_*.bin` e `smu_13_0_*.bin`.
 
+I Ryzen AI 9 (Strix Point, GC 11.5.0, Radeon 880M e 890M) sono come i Ryzen
+7040, con l'hub della memoria quattro registri più avanti, i valori iniziali
+delle schede e i loro firmware (`gc_11_5_0_*.bin`, `sdma_6_1_0.bin`). Gli altri
+Ryzen AI (GC 11.5.1 e 11.5.2) no: i sorgenti da cui viene questo codice (Linux
+6.8) non li conoscono.
+
 Non sono offerti ai programmi GDS e OA (il transform feedback di Mesa
 probabilmente li vuole: non verificato), le code compute e MES e l'opzione
 `CONFORMANT_TRUNC_COORD`. Le velocità dichiarate sono quelle nominali.
+
+Nelle Vega e nei Ryzen da 2000 a 5000 (GC 9) cambia questo (`src/gc090.rs`):
+
+- solo i Ryzen 4000 e 5000 hanno la tabella di discovery; per gli altri gli
+  indirizzi dei blocchi sono quelli di Linux, e la dimensione del motore
+  grafico viene da `*_gpu_info.bin` o, sulla Radeon VII, dal BIOS video;
+- il PSP non avvia niente da solo: il driver ferma l'RLC, gli dà lo stato
+  iniziale e lo riavvia, poi avvia il processore dei comandi;
+- il motore SDMA ha registri suoi e passa dall'hub MM, non da quello grafico;
+- nei Ryzen il PSP non vuole nessun indice, e il driver chiede al gestore dei
+  consumi di accendere l'SDMA e di non spegnere il motore grafico;
+- su Vega 10 e 12 il firmware del gestore dei consumi si carica solo se non
+  gira già;
+- i tempi li conta l'RLC col clock di riferimento del BIOS video (27 MHz sulle
+  schede, 25 MHz sui Ryzen 2000 e 3000), non a 100 MHz.
+
+Le tabelle delle pagine sono sempre semplici, a 4 livelli: Linux su GC 9 ne usa
+di più compatte, quindi qui le traduzioni possono costare un po' di più. I
+Vega 20 per i server (MI50, MI60) sono trattati come la Radeon VII; più schede
+unite tra loro (XGMI) no. Mancano le stesse cose delle RX 7000.
 
 ## I monitor
 
@@ -158,9 +187,9 @@ copia su una chiavetta).
 
 ## Le altre schede AMD
 
-Tutte le altre schede video AMD (GCN più vecchie, Vega, RDNA4 / RX 9000 e
-le grafiche integrate non RDNA2 né RDNA3 dei 7040 e 8040) sono prese dalla regola `pci-vendor 1002 03`: il driver legge la generazione
-dalla tabella di discovery, tiene lo schermo del firmware col nome giusto e
+Tutte le altre schede video AMD (GCN più vecchie, RDNA4 / RX 9000 e le
+grafiche degli altri Ryzen AI) sono prese dalla regola `pci-vendor 1002 03`: il driver
+legge la generazione dalla tabella di discovery, tiene lo schermo del firmware col nome giusto e
 accende i monitor se conosce il motore video, ma non avvia il motore grafico.
 
 Non è ancora stato provato su hardware.
