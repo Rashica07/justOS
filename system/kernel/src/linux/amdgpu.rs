@@ -997,13 +997,18 @@ fn device_info(d: &AmdgpuDesc) -> Vec<u8> {
     b.u32(&[d.backends_mask, d.backends_per_engine * d.shader_engines, 8, 0]);
     // AMDGPU_IDS_FLAGS_FUSION: video memory is a part of the computer's.
     b.u64(&[fused as u64, VA_START, HOLE_START]);
-    // Alignment, fragment and GART page sizes, CE RAM, GDDR6 (9) or DDR5 (10).
-    b.u32(&[PAGE as u32, 2 << 20, PAGE as u32, 0, if fused { 10 } else { 9 }, d.vram_bits, 0, d.double_offchip_lds]);
+    // Alignment, fragment and GART page sizes, CE RAM, GDDR6 (9), DDR5 (10) or HBM (6).
+    let kind = match d.vram_bits {
+        _ if fused => 10,
+        1024.. => 6,
+        _ => 9,
+    };
+    b.u32(&[PAGE as u32, 2 << 20, PAGE as u32, 0, kind, d.vram_bits, 0, d.double_offchip_lds]);
     b.u64(&[0; 4]).u32(&[0; 4]);
     b.u32(&[d.wave_size, d.gprs, d.units_per_array, d.tcc_blocks, d.gs_table_depth, d.gs_prim_depth, d.gs_threads, 0]);
     b.u32(&[0; 16]);
     b.u64(&[HOLE_END, HOLE_END | VA_END]);
-    b.u32(&[0, 0]).u64(&[d.tcc_disabled as u64, 0, 0]);
+    b.u32(&[d.gc_minor & !0xff, 0]).u64(&[d.tcc_disabled as u64, 0, 0]);
     // Cache sizes, for interfaces newer than 3.46.
     b.u32(&[0; 6]).u64(&[0]).u32(&[0; 6]);
     b.0
@@ -1025,7 +1030,10 @@ fn info(f: &Amdgpu, a: &mut Arg) -> Result<i64, i64> {
         // HW_IP_INFO: {major, minor, capabilities, start and size alignment,
         // rings, version, user queues}: the graphics ring only.
         0x02 => match a.u32(16) {
-            0 => b.u32(&[d.gc_major, d.gc_minor, 0, 0, 32, 32, 1, d.gc_major << 16 | d.gc_minor << 8, 0, 0]),
+            0 => {
+                let minor = d.gc_minor & 0xff;
+                b.u32(&[d.gc_major, minor, 0, 0, 32, 32, 1, d.gc_major << 16 | minor << 8, 0, 0])
+            }
             1..=9 => b.u32(&[0; 10]),
             _ => return Err(-err::EINVAL),
         },

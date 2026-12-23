@@ -1,4 +1,4 @@
-//! The graphics engine of GC 10.3: the packets its command processor reads,
+//! The graphics engine of GC 10.3 and 10.1: the packets its command processor reads,
 //! the page tables of its memory hub and the chip's configuration. Free of
 //! hardware access, like the rest of this library.
 //!
@@ -8,6 +8,7 @@
 use alloc::collections::BTreeMap;
 use alloc::vec::Vec;
 
+use crate::gc101;
 use crate::gc103::{self, Golden};
 use crate::{hi, lo, Chip};
 
@@ -35,7 +36,37 @@ pub fn golden(chip: Chip) -> &'static [Golden] {
         Chip::Rembrandt => gc103::GOLDEN_REMBRANDT,
         Chip::Raphael => gc103::GOLDEN_RAPHAEL,
         Chip::Mendocino => gc103::GOLDEN_MENDOCINO,
+        Chip::Navi10 => gc101::GOLDEN_NAVI10,
+        Chip::Navi12 => gc101::GOLDEN_NAVI12,
+        Chip::Navi14 => gc101::GOLDEN_NAVI14,
     }
+}
+
+/// The same for its SDMA engines (GC 10.1).
+pub fn golden_sdma(chip: Chip) -> [&'static [Golden]; 2] {
+    let own = if chip == Chip::Navi12 { gc101::GOLDEN_SDMA_NAVI12 } else { &[] };
+    if chip.first() { [gc101::GOLDEN_SDMA, own] } else { [&[]; 2] }
+}
+
+/// How the scan converters share the screen (`PA_SC_TILE_STEERING_OVERRIDE`)
+/// in GC 10.1, where a shader array has `backends` that work.
+pub fn tile_steering(gc: &GcInfo, backends: u32) -> u32 {
+    let sc = (gc.sc_per_se / gc.sa_per_se).max(1);
+    let log2 = |v: u32| v.max(1).next_power_of_two().ilog2();
+    (log2(gc.se * gc.sa_per_se * sc) & 3) << 12 | (log2(backends / sc) & 3) << 16 | (log2(gc.packer_per_sc) & 1) << 20
+}
+
+/// GC 10.1: what `UTCL1_UTCL0_INVREQ_DISABLE` and `GCRD_SA_TARGETS_DISABLE`
+/// must be in a shader array with these compute units out of `units`, so that
+/// nobody waits for the missing ones.
+pub fn harvest(working: u32, units: u32, (requests, targets): (u32, u32)) -> (u32, u32) {
+    let max = units / 2;
+    let (mut r, mut t) = (requests & !bits(4 * max), targets & !bits(3 * max));
+    for k in (0..max).filter(|k| working & 3 << (2 * k) == 0) {
+        r |= 3 << (2 * k) | 3 << (2 * (max + k));
+        t |= 3 << (2 * k) | 1 << (2 * max + k);
+    }
+    (r, t)
 }
 
 /// The groups of the L2 translation cache that serve only the shader arrays in
@@ -71,6 +102,7 @@ pub struct GcInfo {
     pub waves_per_simd: u32,
     pub scratch_slots: u32,
     pub lds_size: u32,
+    pub sc_per_se: u32,
     pub packer_per_sc: u32,
 }
 
@@ -98,6 +130,7 @@ pub fn gc_info(bin: &[u8]) -> Option<GcInfo> {
         waves_per_simd: n(12)?,
         scratch_slots: n(13)?,
         lds_size: n(14)?,
+        sc_per_se: n(15)?,
         sa_per_se: n(16)?,
         packer_per_sc: n(17)?,
     };
@@ -562,6 +595,31 @@ mod tests {
     }
 
     #[test]
+    fn first_generation() {
+        use gc101::place;
+        assert_eq!([Chip::Navi10, Chip::Navi12, Chip::Navi14].map(|c| golden(c).len()), [40, 42, 38]);
+        assert_eq!(golden_sdma(Chip::Navi10).map(|t| t.len()), [24, 0]);
+        assert_eq!(golden_sdma(Chip::Navi12).map(|t| t.len()), [24, 4]);
+        assert_eq!(golden_sdma(Chip::SiennaCichlid).map(|t| t.len()), [0, 0]);
+        // The memory hub is elsewhere, but for what surrounds it.
+        assert_eq!([0x15bb, 0x15bc, 0x15db, 0x15dc, 0x15e1, 0x15e2, 0x1703, 0x1704].map(|o| place((0, o)).1),
+            [0x15bb, 0x15e0, 0x15ff, 0x1601, 0x1606, 0x1606, 0x1727, 0x1704]);
+        assert_eq!(place(gc103::r::VGT_TF_MEMORY_BASE), (0, 0x100e));
+        assert_eq!(place((1, 0x5007)), (1, 0x500b));
+        assert_eq!(place((1, 0x15dc)), (1, 0x15dc));
+
+        // Navi 10, with 16 render backends; Navi 14, with 8.
+        let gc = |se, sc_per_se| GcInfo { se, sa_per_se: 2, sc_per_se, packer_per_sc: 2, ..Default::default() };
+        assert_eq!(tile_steering(&gc(2, 2), 16), 2 << 12 | 0 << 16 | 1 << 20);
+        assert_eq!(tile_steering(&gc(1, 2), 2), 1 << 12 | 1 << 16 | 1 << 20);
+        assert_eq!(tile_steering(&gc(1, 4), 4), 2 << 12 | 1 << 16 | 1 << 20);
+
+        // Five pairs of units, all there; then without the second and the last.
+        assert_eq!(harvest(0x3ff, 10, (0xfff0_1234, 0xffff_1234)), (0xfff0_0000, 0xffff_0000 & !bits(15)));
+        assert_eq!(harvest(0b00_1101_0011, 10, (0, 0)), (0x300 | 0xc | 0xc_0000 & 0 | 3 << 12 | 3 << 18, 0x300 | 0xc | 1 << 11 | 1 << 14));
+    }
+
+    #[test]
     fn gc_table() {
         let mut b = std::vec![0u8; 256];
         b[4] = 1;
@@ -572,6 +630,7 @@ mod tests {
         }
         let g = gc_info(&b).unwrap();
         assert_eq!((g.se, g.sa_per_se, g.cu_per_sa, g.rb_per_se, g.packer_per_sc), (2, 2, 10, 8, 4));
+        assert_eq!(g.sc_per_se, 4);
         b[76] = 9;
         assert!(gc_info(&b).is_none());
         assert!(gc_info(&b[..40]).is_none());

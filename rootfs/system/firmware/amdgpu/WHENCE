@@ -2,8 +2,9 @@ Firmware for AMD Radeon RX 6000 graphics (RDNA2: Navi 21 sienna_cichlid,
 Navi 22 navy_flounder, Navi 23 dimgrey_cavefish, Navi 24 beige_goby),
 loaded by the amdgpu driver (system/drivers/amdgpu), and for the RDNA2 graphics
 inside processors: Ryzen 6000 (yellow_carp), 7000 and 9000 (gc_10_3_6,
-sdma_5_2_6), 7020 (gc_10_3_7, sdma_5_2_7) and the Steam Deck (vangogh). Their
-*_mec2 files are identical to *_mec, so they are not here.
+sdma_5_2_6), 7020 (gc_10_3_7, sdma_5_2_7) and the Steam Deck (vangogh); and
+for the RX 5000 (RDNA1: navi10, navi12, navi14). The *_mec2 files of these two
+are identical to *_mec, so they are not here.
 And what the monitors of the RX 7000 and of the Ryzen 6000 and newer need: the
 display microcontroller's firmware (*_dmcub) and what the security processor
 takes first (*_sos, *_toc).
@@ -11,7 +12,7 @@ takes first (*_sos, *_toc).
 Source: linux-firmware, https://gitlab.com/kernel-firmware/linux-firmware
 Branch: main, fetched 2026-12-20 (the *_dmcub, *_toc and psp_13_0_* files
 2026-12-22, dcn_3_5_dmcub and psp_14_0_0_toc and those for graphics inside
-processors 2026-12-23). Files not modified.
+processors and navi1* 2026-12-23). Files not modified.
 Licence: LICENSE.amdgpu
 
 File: amdgpu/beige_goby_ce.bin
@@ -82,6 +83,68 @@ File: amdgpu/gc_10_3_7_pfp.bin
   sha256 3ae29aac3f424f7de97f82ce7158beba69509afb2dcbf1a428dc315df474a524
 File: amdgpu/gc_10_3_7_rlc.bin
   sha256 a02585ebe3b36d942e883057119572d9497600c52fc65b8a523487eb65d874f2
+File: amdgpu/navi10_ce.bin
+  sha256 f29dc48a371fc27a41a9c29afbbe4668c5655a73d917c3ff833c2dbbe546fd3a
+File: amdgpu/navi10_me.bin
+  sha256 44bbf5fa1d0fc04a1b5ebc5159b8139a93c8a5026ffa5801c3ce17ab0a51fd42
+File: amdgpu/navi10_mec.bin
+  sha256 5883403c6bdfdf10b4ad7870b6111f95fb09374f937f964d7bd9f4bc72743b0f
+File: amdgpu/navi10_pfp.bin
+  sha256 6245765e4dfd86bff9ae99abdf1829f1d68e64ff71ea4c34d23c6f197f14aba4
+File: amdgpu/navi10_rlc.bin
+  sha256 1f52478fb78dee904361b93ad67955fcff151bb7a7772bbfbd2c448c814be1f5
+File: amdgpu/navi10_sdma.bin
+  sha256 1f06e4691b730191ba9e22647c6c4bec231dbe5ca0e1bfcacf35fb7b790119f0
+File: amdgpu/navi10_sdma1.bin
+  sha256 1f474ed127b33cc41fb610e9c3b276b6bc9688b700d4e2987cdc72603eebc429
+File: amdgpu/navi10_smc.bin
+  sha256 49ed339d0ff71fe64347380ee12b00c3c69a546f454bcd4323c411c72fe6fb2e
+File: amdgpu/navi10_sos.bin
+  sha256 3112ea8519545ac89c1623e2e08e841a6a9bc31c2aab2f9b787979e51277e395
+File: amdgpu/navi12_ce.bin
+  sha256 629cb46be3d7a41047436489a0ff1fb278301d972063edefb8ad6bf1aa23dea4
+File: amdgpu/navi12_me.bin
+  sha256 b03aa30b4dda3173d1bec0cfa30bcc3ad759ea1c19b5d80ee54b2edbc571f4eb
+File: amdgpu/navi12_mec.bin
+  sha256 71ba78d34879d0292d09221a3a624012e7f24f7d97efbf1549e078b1804a83ec
+File: amdgpu/navi12_pfp.bin
+  sha256 8f977d40665aa1d4fed9f74b0a44f07555a008f125c4e5e6527a10ee51c5d555
+File: amdgpu/navi12_rlc.bin
+  sha256 c6d790e83db903cde2fd78e635e080fd0e5cd2bfcbf560d1dacd839f0a2c758b
+File: amdgpu/navi12_sdma.bin
+  sha256 d2b0c674c777912e8581f9275b3555f4fafda09dd957bd5ddaedc438f6ce6a33
+File: amdgpu/navi12_sdma1.bin
+  sha256 f657869e0a315a33e056955ad5a9496542ac57ef505db94023753cb2fe56acb3
+File: amdgpu/navi12_smc.bin
+  sha256 b91ec559e28160a96a92ca48d8d7e9ebc7aafdab22857ddda5daf13a5d97a550
+File: amdgpu/navi12_sos.bin
+  sha256 a93ea08dfe4b6f90b241f713f8268392b2e0340898ab8d4800c02b4ee91a9223
+File: amdgpu/navi14_ce.bin
+  sha256 4d239c4e8b3e90088955ece6ca80d6e840503f151f9d987c172a76025029fd5f
+File: amdgpu/navi14_ce_wks.bin
+  sha256 ad71bd45d2633a6edcbc0ad5e3678d89aafd6ac43b534f926631ac10cf9561bf
+File: amdgpu/navi14_me.bin
+  sha256 bc1288d34084ebca95bd27b882421776c2d0481ec0597733903507a884db55de
+File: amdgpu/navi14_me_wks.bin
+  sha256 e54cdc80c4200d79e4192770c9525317a793d7ebe4e9aee428aa9f973bc9bb93
+File: amdgpu/navi14_mec.bin
+  sha256 d2f023d29c361dfe1e0ff37d707dc3aa70b715b2359a2dbcaf5603d6fa1f2c61
+File: amdgpu/navi14_mec_wks.bin
+  sha256 a9de11614b93155160bd871ad02701a5b57f1511b52842b90b55ba08d44e607a
+File: amdgpu/navi14_pfp.bin
+  sha256 2da97a1c3677a2d2f30b277be14ea702b9100fc884d2181c1978ff7e186e911c
+File: amdgpu/navi14_pfp_wks.bin
+  sha256 4e6af22e38a9ea14194bf61a2ce285dda646c5296ae131205a96e83eefe1ccca
+File: amdgpu/navi14_rlc.bin
+  sha256 e439e49583634005e0455d78565d97382c2c751e5a1ce079e1c724d4e9f32560
+File: amdgpu/navi14_sdma.bin
+  sha256 b86560000000a8cb7b1cd0f9f7211d204b547d2849212c7f051b63cba9f177ab
+File: amdgpu/navi14_sdma1.bin
+  sha256 b69fb6cee714091e026fd39b72386b42718098e3da4cf1e90e748cba23e00144
+File: amdgpu/navi14_smc.bin
+  sha256 ffffaa9068ff481b653dc129abb13b7723a3d3d480b81685e90d0bf84751ea7a
+File: amdgpu/navi14_sos.bin
+  sha256 bb1ab24b6f4ce4b537e8555402bfc15f2d07bc46285c8dee8e5c0ba888c41653
 File: amdgpu/navy_flounder_ce.bin
   sha256 6d62d58b9996135852e33610108906ba3c4f69026f20cfa4f455f0d50af23fca
 File: amdgpu/navy_flounder_me.bin

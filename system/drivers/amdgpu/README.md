@@ -4,7 +4,9 @@ Driver per le schede AMD Radeon RX 6000 (RDNA2): Navi 21 (RX 6800, 6800 XT,
 6900 XT, 6950 XT), Navi 22 (RX 6700, 6700 XT, 6750 XT), Navi 23 (RX 6600,
 6600 XT, 6650 XT) e Navi 24 (RX 6400, 6500 XT); e per la grafica RDNA2 dentro
 i processori: Ryzen 6000 (Rembrandt), 7000 e 9000 da tavolo (Raphael), 7020
-(Mendocino) e Steam Deck (Van Gogh). Gli ID PCI delle schede vengono da
+(Mendocino) e Steam Deck (Van Gogh). Anche per le RX 5000 (RDNA1): Navi 10
+(RX 5600, 5700, 5700 XT), Navi 14 (RX 5300, 5500, 5500 XT) e Navi 12 (PRO
+5600M). Gli ID PCI delle schede vengono da
 `amdgpu_drv.c` di Linux; la grafica nei processori si riconosce dalla tabella
 di discovery (GC 10.3.1, 10.3.3, 10.3.6 e 10.3.7).
 
@@ -38,6 +40,14 @@ computer; il PSP e il gestore dei consumi li ha già avviati il firmware, quindi
 la fase 6 non c'è e il PSP riceve solo l'indice (`*_toc.bin`), che dice quanto
 dev'essere grande la regione protetta; se il PSP l'ha già avuta per i monitor,
 il driver continua con lo stesso ring. Senza tabella di discovery si ferma.
+
+Nelle RX 5000 (GC 10.1) cambia questo: alcuni registri sono altrove
+(`src/gc101.rs`), i due motori SDMA hanno ciascuno il suo firmware, la regione
+protetta è grande quanto dice l'indice dentro `*_sos.bin`, e le unità di
+calcolo mancanti vanno tolte da chi aspetta le risposte della cache. Le Navi 14
+usano i file `*_wks.bin` per il processore dei comandi, tranne le RX 5500 più
+recenti. I ritardi di campionamento dei contatori di prestazioni (SPM), che
+Linux imposta, qui non ci sono: servono solo a chi misura le prestazioni.
 
 ## I monitor
 
@@ -127,8 +137,8 @@ copia su una chiavetta).
 
 ## Le altre schede AMD
 
-Tutte le altre schede video AMD (GCN più vecchie, Vega, RDNA1 / RX 5000,
-RDNA3 / RX 7000, RDNA4 / RX 9000 e le grafiche integrate non RDNA2) sono
+Tutte le altre schede video AMD (GCN più vecchie, Vega, RDNA3 / RX 7000,
+RDNA4 / RX 9000 e le grafiche integrate non RDNA2) sono
 prese dalla regola `pci-vendor 1002 03`: il driver legge la generazione
 dalla tabella di discovery, tiene lo schermo del firmware col nome giusto e
 accende i monitor se conosce il motore video, ma non avvia il motore grafico.

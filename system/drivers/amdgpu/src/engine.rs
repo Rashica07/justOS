@@ -27,7 +27,8 @@ use alloc::vec::Vec;
 use core::ffi::c_void;
 use core::sync::atomic::{fence, AtomicBool, AtomicU32, Ordering};
 
-use amd_gpu::gc103::{d, f, r, Reg};
+use amd_gpu::gc101;
+use amd_gpu::gc103::{d, f, r, Golden, Reg};
 use amd_gpu::gfx::{self, bits, cus_of_wgps, field, get, GcInfo, HubRegs, Ib, Pm4, Ranges, Space, Tables, Target, PAGE};
 use amd_gpu::{hwid, reg, Chip};
 use justdrv::{
@@ -57,16 +58,27 @@ const CPU_ENGINE: u32 = 17;
 
 impl Regs {
     fn gr(&self, (seg, off): Reg) -> u32 {
+        let (seg, off) = self.place((seg, off));
         self.r(hwid::GC, seg, off)
     }
 
     fn gw(&self, (seg, off): Reg, v: u32) {
+        let (seg, off) = self.place((seg, off));
         self.w(hwid::GC, seg, off, v)
     }
 
     /// The absolute dword of a register, for packets.
-    fn at(&self, (seg, off): Reg) -> u32 {
+    fn at(&self, reg: Reg) -> u32 {
+        let (seg, off) = self.place(reg);
         self.base(hwid::GC, seg) + off
+    }
+
+    /// Writes golden settings, whose registers are at the chip's own places.
+    pub fn golden(&self, table: &[Golden]) {
+        for &((seg, off), mask, value) in table {
+            let old = if mask == u32::MAX { 0 } else { self.r(hwid::GC, seg, off) };
+            self.w(hwid::GC, seg, off, gfx::golden_value(old, mask, value));
+        }
     }
 
     /// Aims the next accesses at one shader array, or at all of them.
@@ -93,6 +105,8 @@ struct Topology {
     backends: u32,
     tcc_disabled: u32,
     gb_addr_config: u32,
+    /// `PA_SC_TILE_STEERING_OVERRIDE`.
+    steering: u32,
 }
 
 // ----------------------------------------------------------------------------
@@ -128,6 +142,9 @@ fn cam_remap(r: &Regs) -> bool {
 
 /// The shader arrays the chip was made or sold without, a bit each.
 fn disabled_arrays(r: &Regs, gc: &GcInfo) -> u32 {
+    if r.first {
+        return 0;
+    }
     (r.gr(r::CC_GC_SA_UNIT_DISABLE) >> 8 | r.gr(r::GC_USER_SA_UNIT_DISABLE) >> 8) & bits(gc.se * gc.sa_per_se)
 }
 
@@ -154,6 +171,9 @@ fn topology(r: &Regs, gc: &GcInfo) -> Topology {
     let tcc = r.gr(r::CGTS_TCC_DISABLE) | r.gr(r::CGTS_USER_TCC_DISABLE);
     t.tcc_disabled = get(tcc, f::CGTS_TCC_DISABLE_TCC_DISABLE) | get(tcc, f::CGTS_TCC_DISABLE_HI_TCC_DISABLE) << 16;
     t.gb_addr_config = r.gr(r::GB_ADDR_CONFIG);
+    if r.first {
+        t.steering = gfx::tile_steering(gc, (t.backends & bits(rbs)).count_ones());
+    }
     t
 }
 
@@ -193,7 +213,7 @@ fn hub(r: &Regs, vm: &Vram) {
     r.gw(
         r::GCVM_L2_PROTECTION_FAULT_CNTL2,
         v | f::GCVM_L2_PROTECTION_FAULT_CNTL2_ACTIVE_PAGE_MIGRATION_PTE_READ_RETRY
-            | f::GCVM_L2_PROTECTION_FAULT_CNTL2_ENABLE_RETRY_FAULT_INTERRUPT,
+            | if r.first { 0 } else { f::GCVM_L2_PROTECTION_FAULT_CNTL2_ENABLE_RETRY_FAULT_INTERRUPT },
     );
     let mut v = r.gr(r::GCVM_L2_CNTL);
     for (mask, x) in [
@@ -256,7 +276,25 @@ fn hub(r: &Regs, vm: &Vram) {
 /// Drops the translations of a VMID, from the processor.
 fn invalidate(r: &Regs, vmid: u32) -> bool {
     r.gw(nth(r::GCVM_INVALIDATE_ENG0_REQ, CPU_ENGINE), gfx::invalidate_req(vmid));
+    if r.first {
+        // Time for the last answer to go.
+        let _ = r.gr(nth(r::GCVM_INVALIDATE_ENG0_REQ, CPU_ENGINE));
+    }
     justdrv::wait_until(100, || r.gr(nth(r::GCVM_INVALIDATE_ENG0_ACK, CPU_ENGINE)) & 1 << vmid != 0)
+}
+
+/// GC 10.1: nobody asks anything of the missing compute units.
+fn harvest(r: &Regs, gc: &GcInfo, t: &Topology) {
+    for se in 0..gc.se {
+        for sa in 0..gc.sa_per_se {
+            r.select(Some((se, sa)));
+            let old = (r.gr(gc101::UTCL1_UTCL0_INVREQ_DISABLE), r.gr(gc101::GCRD_SA_TARGETS_DISABLE));
+            let new = gfx::harvest(t.units[(se * 4 + sa) as usize], gc.cu_per_sa, old);
+            r.gw(gc101::UTCL1_UTCL0_INVREQ_DISABLE, new.0);
+            r.gw(gc101::GCRD_SA_TARGETS_DISABLE, new.1);
+        }
+    }
+    r.select(None);
 }
 
 /// Navi 21: scan conversion with a whole shader engine missing, and what
@@ -291,10 +329,7 @@ fn start_engine(chip: Chip, r: &Regs, vm: &Vram, gc: &GcInfo) -> Result<Topology
         return Err(format!("stage 9 failed: the graphics firmware is not ready ({})", status(r)));
     }
     hub(r, vm);
-    for &(reg, mask, value) in gfx::golden(chip) {
-        let old = if mask == u32::MAX { 0 } else { r.gr(reg) };
-        r.gw(reg, gfx::golden_value(old, mask, value));
-    }
+    r.golden(gfx::golden(chip));
     if chip.bypasses() {
         let missing = disabled_arrays(r, gc);
         r.gw(r::GCUTCL2_HARVEST_BYPASS_GROUPS, gfx::bypass_groups(missing));
@@ -306,7 +341,7 @@ fn start_engine(chip: Chip, r: &Regs, vm: &Vram, gc: &GcInfo) -> Result<Topology
 
     // The RLC.
     let mut csb = Pm4::new();
-    csb.clear_state(Some((r.at(r::PA_SC_TILE_STEERING_OVERRIDE), 0)));
+    csb.clear_state(Some((r.at(r::PA_SC_TILE_STEERING_OVERRIDE), t.steering)));
     vm.put32s(CSB, &csb.0);
     r.hdp_flush();
     let at = vm.mc(CSB);
@@ -315,6 +350,9 @@ fn start_engine(chip: Chip, r: &Regs, vm: &Vram, gc: &GcInfo) -> Result<Topology
     r.gw(r::RLC_CSIB_LENGTH, csb.0.len() as u32);
     r.gw(r::RLC_SPM_MC_CNTL, field(r.gr(r::RLC_SPM_MC_CNTL), f::RLC_SPM_MC_CNTL_RLC_SPM_VMID, 0xf));
     r.gw(r::RLC_SRM_CNTL, r.gr(r::RLC_SRM_CNTL) | f::RLC_SRM_CNTL_AUTO_INCR_ADDR | f::RLC_SRM_CNTL_SRM_ENABLE);
+    if chip.first() {
+        harvest(r, gc, &t);
+    }
 
     // The ring.
     let (ring, wb) = (vm.mc(GFX_RING), vm.mc(GFX_WB));
@@ -997,7 +1035,7 @@ pub fn start(card: Card<'_>, r: Regs, vm: Vram) -> Result<(), String> {
 
     // The ring: the clear state, then a register and a fence.
     let mut p = Pm4::new();
-    p.clear_state(Some((e.r.at(r::PA_SC_TILE_STEERING_OVERRIDE), 0)));
+    p.clear_state(Some((e.r.at(r::PA_SC_TILE_STEERING_OVERRIDE), topo.steering)));
     p.ce_partition();
     e.r.gw(r::SCRATCH_REG0, 0xcafe_dead);
     p.set_uconfig(e.r.at(r::SCRATCH_REG0), 0xdead_beef);
@@ -1026,6 +1064,9 @@ pub fn start(card: Card<'_>, r: Regs, vm: Vram) -> Result<(), String> {
         Chip::Rembrandt => (128, 2_400_000, 2_400_000),
         Chip::Raphael => (128, 2_200_000, 2_600_000),
         Chip::Mendocino => (64, 1_900_000, 2_750_000),
+        Chip::Navi10 => (256, 1_905_000, 875_000),
+        Chip::Navi12 => (2048, 1_030_000, 770_000),
+        Chip::Navi14 => (128, 1_845_000, 875_000),
     };
     let ctx = e as *const Engine as *mut c_void;
     let desc: &'static AmdgpuDesc = Box::leak(Box::new(AmdgpuDesc {
@@ -1036,7 +1077,7 @@ pub fn start(card: Card<'_>, r: Regs, vm: Vram) -> Result<(), String> {
         chip_revision,
         external_revision: card.chip.external_revision(card.pci_device, chip_revision),
         gc_major: 10,
-        gc_minor: 3,
+        gc_minor: if card.chip.first() { 1 | topo.steering } else { 3 },
         clock_khz: 100_000,
         shader_engines: gc.se,
         arrays_per_engine: gc.sa_per_se,

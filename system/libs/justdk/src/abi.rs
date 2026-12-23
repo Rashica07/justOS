@@ -923,7 +923,8 @@ pub struct AmdgpuDesc {
     pub family: u32,
     pub chip_revision: u32,
     pub external_revision: u32,
-    /// The graphics block's version (major, minor).
+    /// The graphics block's version (major, minor); above the 8 bits of the
+    /// minor one, `PA_SC_TILE_STEERING_OVERRIDE` where it is not 0.
     pub gc_major: u32,
     pub gc_minor: u32,
     pub clock_khz: u32,

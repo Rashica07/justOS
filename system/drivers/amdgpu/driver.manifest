@@ -1,17 +1,31 @@
-# AMD Radeon RX 6000 graphics (RDNA2). It keeps the firmware's screen, reads
-# the chip, starts the PSP and the firmware, and makes SDMA engine 0 run
-# commands, then the graphics engine, which programs use through Mesa
-# (/dev/dri/renderD130). It drives the monitors of HD 7700 to 7900, R7 240 to
-# 260, R9 270 to 280X, R9 285 to 390 and Fury, RX 400, RX 500, RX Vega, RX
+# AMD Radeon RX 5000 and 6000 graphics (RDNA1, RDNA2). It keeps the firmware's
+# screen, reads the chip, starts the PSP and the firmware, and makes SDMA
+# engine 0 run commands, then the graphics engine, which programs use through
+# Mesa (/dev/dri/renderD130). It drives the monitors of HD 7700 to 7900, R7 240
+# to 260, R9 270 to 280X, R9 285 to 390 and Fury, RX 400, RX 500, RX Vega, RX
 # 5000, RX 6000, RX 7000, and the graphics of Kaveri, Kabini, Mullins, Carrizo,
-# Stoney, Ryzen 2000 to 7000 and Ryzen AI 9. IDs from Linux's amdgpu_drv.c. Every other AMD graphics device (GCN, Vega, RDNA1, RDNA3,
-# RDNA4, Ryzen integrated) gets its screen under the right name through the
-# pci-vendor rule.
+# Stoney, Ryzen 2000 to 7000 and Ryzen AI 9. IDs from Linux's amdgpu_drv.c.
+# Every other AMD graphics device (GCN, Vega, RDNA3, RDNA4, Ryzen integrated)
+# gets its screen under the right name through the pci-vendor rule.
 name        = amdgpu
-version     = 0.13.0
+version     = 0.14.0
 class       = display
-description = AMD Radeon graphics (RX 6000)
+description = AMD Radeon graphics (RX 5000, 6000)
 author      = justOS
+match       = pci 1002:7310     # Navi 10
+match       = pci 1002:7312     # Navi 10
+match       = pci 1002:7318     # Navi 10
+match       = pci 1002:7319     # Navi 10
+match       = pci 1002:731a     # Navi 10
+match       = pci 1002:731b     # Navi 10
+match       = pci 1002:731e     # Navi 10
+match       = pci 1002:731f     # Navi 10
+match       = pci 1002:7340     # Navi 14
+match       = pci 1002:7341     # Navi 14
+match       = pci 1002:7347     # Navi 14
+match       = pci 1002:734f     # Navi 14
+match       = pci 1002:7360     # Navi 12
+match       = pci 1002:7362     # Navi 12
 match       = pci 1002:73a0     # Navi 21
 match       = pci 1002:73a1     # Navi 21
 match       = pci 1002:73a2     # Navi 21
