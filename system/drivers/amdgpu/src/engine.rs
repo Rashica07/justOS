@@ -27,7 +27,7 @@ use alloc::vec::Vec;
 use core::ffi::c_void;
 use core::sync::atomic::{fence, AtomicBool, AtomicU32, Ordering};
 
-use amd_gpu::gc080;
+use amd_gpu::{gc060, gc080};
 use amd_gpu::gc090;
 use amd_gpu::gc101;
 use amd_gpu::gc103::{d, f, r, Golden, Reg};
@@ -624,19 +624,23 @@ impl Engine {
         const DWORDS: u64 = 0x1000 / 4;
         let mut s = self.sdma.lock();
         let (mut at, end) = (self.vm.mc_base + offset, self.vm.mc_base + offset + bytes);
-        let eighth = self.r.eighth().is_some();
+        let eighth = self.r.eighth();
+        let nop = eighth.map_or(0, gfx8::sdma_nop);
         while at < end {
             let mut p: Vec<u32> = Vec::new();
             while at < end && p.len() < 320 {
-                let n = (end - at).min(if eighth { gfx8::SDMA_FILL_MAX as u64 } else { gfx::SDMA_FILL_MAX });
-                p.extend_from_slice(&if eighth { gfx8::sdma_zero(at, n as u32) } else { gfx::sdma_zero(at, n as u32) });
+                let n = (end - at).min(eighth.map_or(gfx::SDMA_FILL_MAX, |chip| gfx8::sdma_fill_max(chip) as u64));
+                match eighth {
+                    Some(chip) => p.extend_from_slice(&gfx8::sdma_zero(chip, at, n as u32)),
+                    None => p.extend_from_slice(&gfx::sdma_zero(at, n as u32)),
+                }
                 at += n;
             }
             s.seq = s.seq.wrapping_add(1);
-            p.resize(p.len().next_multiple_of(8), 0);
-            if eighth {
-                p.extend_from_slice(&gfx8::sdma_write(self.vm.mc(FENCE), s.seq));
-                p.resize(p.len().next_multiple_of(16), 0);
+            p.resize(p.len().next_multiple_of(8), nop);
+            if let Some(chip) = eighth {
+                p.extend_from_slice(&gfx8::sdma_write(chip, self.vm.mc(FENCE), s.seq));
+                p.resize(p.len().next_multiple_of(16), nop);
             } else {
                 p.extend_from_slice(&amd_gpu::sdma_write(self.vm.mc(FENCE), s.seq));
             }
@@ -649,8 +653,8 @@ impl Engine {
                 self.vm.put32s(SDMA_WB + 8, &[(s.wptr << 2) as u32, (s.wptr >> 30) as u32]);
             }
             self.r.hdp_flush();
-            if eighth {
-                self.r.wr(gc080::SDMA0_GFX_RB_WPTR, (s.wptr % DWORDS << 2) as u32);
+            if let Some(chip) = eighth {
+                self.r.wr(gfx8::sdma_wptr(chip), (s.wptr % DWORDS << 2) as u32);
             } else {
                 let hw = self.r.sdma();
                 self.r.w(hw, 0, reg::SDMA0_GFX_RB_WPTR, (s.wptr << 2) as u32);
@@ -676,8 +680,8 @@ impl Engine {
 
     /// Tells about a page fault (the first ones) and arms the next.
     fn check_faults(&self) {
-        if self.r.eighth().is_some() {
-            if let Some((at, vmid, client, write, why)) = gfx8::fault(&mut Raw(&self.r)) {
+        if let Some(chip) = self.r.eighth() {
+            if let Some((at, vmid, client, write, why)) = gfx8::fault(&mut Raw(&self.r), chip) {
                 if self.faults.fetch_add(1, Ordering::Relaxed) < 16 {
                     let (what, client) = (if write { "write" } else { "read" }, client.escape_ascii());
                     justdrv::warn!("amdgpu: page fault: VMID {vmid}, {what} at {at:#x}, client {client} ({why:#x}; {})", status(&self.r));
@@ -744,7 +748,7 @@ unsafe impl Send for Core {}
 impl Core {
     /// Writes packets to the ring and lets the command processor go.
     fn commit(&mut self, mut p: Pm4) {
-        p.pad();
+        p.pad(self.e.chip);
         for v in &p.0 {
             self.e.vm.put32s(GFX_RING + self.wptr % GFX_RING_DWORDS * 4, &[*v]);
             self.wptr += 1;
@@ -792,8 +796,8 @@ impl Core {
             status(r)
         );
         self.e.lost.store(true, Ordering::Release);
-        if r.eighth().is_some() {
-            gfx8::halt(&mut Raw(r));
+        if let Some(chip) = r.eighth() {
+            gfx8::halt(&mut Raw(r), chip);
             r.wr(gc080::VM_CONTEXT1_PAGE_TABLE_START_ADDR, 1);
             r.wr(gc080::VM_CONTEXT1_PAGE_TABLE_END_ADDR, 0);
             gfx8::invalidate(&mut Raw(r), 0xfffe);
@@ -830,7 +834,7 @@ impl Core {
     fn vm(&mut self, id: u32) -> Option<&mut Vm> {
         if !self.vms.contains_key(&id) {
             let format = match self.e.chip {
-                Chip::Island(i) if i.gcn2() => Format::Seventh,
+                Chip::Island(i) if i.gcn1() || i.gcn2() => Format::Seventh,
                 Chip::Island(_) => Format::Eighth,
                 c if c.ninth() => Format::Ninth,
                 _ => Format::Tenth,
@@ -851,7 +855,9 @@ impl Core {
         if m.kind == AMDGPU_MAP_SPARSE && self.e.r.eighth().is_some() && !self.sparse {
             // Only then may an empty page be read: it hides mistakes too.
             self.sparse = true;
-            gfx8::sparse(&mut Raw(&self.e.r));
+            if let Some(chip) = self.e.r.eighth() {
+                gfx8::sparse(&mut Raw(&self.e.r), chip);
+            }
         }
         let to = match m.kind {
             AMDGPU_MAP_SYSTEM => Target::System(pages),
@@ -899,8 +905,8 @@ impl Core {
         let eighth = self.e.r.eighth();
         if had.is_none() || v.dirty {
             p.wait_mem(mc, previous);
-            if eighth.is_some() {
-                p.vm_flush8(id as u32, v.space.root);
+            if let Some(chip) = eighth {
+                p.vm_flush8(chip, id as u32, v.space.root);
             } else {
                 p.vm_flush(&self.e.hub, id as u32, v.space.root | 1);
             }
@@ -917,7 +923,7 @@ impl Core {
         let switch = self.client != client;
         self.client = client;
         if let Some(chip) = eighth {
-            p.hdp_flush8();
+            p.hdp_flush8(chip);
             p.mem_sync8(chip);
             if switch {
                 p.vgt_flush8();
@@ -925,7 +931,11 @@ impl Core {
         } else {
             p.mem_sync(self.e.chip);
         }
-        p.context_control(switch, ibs.iter().any(|i| i.preamble));
+        if eighth.is_some_and(Island::gcn1) {
+            p.context_control6(switch);
+        } else {
+            p.context_control(switch, ibs.iter().any(|i| i.preamble));
+        }
         if eighth.is_none() {
             p.frame(true);
         }
@@ -1164,7 +1174,7 @@ fn test(c: &mut Core) -> Result<(), String> {
         // WRITE_DATA to memory, by the micro engine, confirmed.
         ib.extend_from_slice(&[gfx::pkt3(0x37, 3), 5 << 8 | 1 << 20, va as u32, (va >> 32) as u32, v]);
     }
-    ib.resize(16, gfx::PAD);
+    ib.resize(16, gfx::pad_of(e.chip));
     e.vm.put32s(TEST_IB, &ib);
     e.vm.put32s(TEST_OUT, &[0]);
     out.write::<u32>(0, 0);
@@ -1208,11 +1218,7 @@ pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
         Some(chip) => {
             let ring = gfx8::Ring { at: vm.mc(GFX_RING), dwords: GFX_RING_DWORDS as u32, rptr: vm.mc(GFX_WB), wptr: vm.mc(GFX_WB + 8) };
             gfx8::start_ring(&mut Raw(&r), chip, &ring);
-            let mut units = [0; 16];
-            for (n, u) in shape.units.iter().enumerate() {
-                units[n * 4] = *u;
-            }
-            Topology { units, backends: shape.backends, tcc_disabled: 0, gb_addr_config: shape.addr_config, steering: 0 }
+            Topology { units: shape.units, backends: shape.backends, tcc_disabled: 0, gb_addr_config: shape.addr_config, steering: 0 }
         }
         None => start_engine(card.chip, &r, &vm, &gc, card.rs64)?,
     };
@@ -1288,9 +1294,18 @@ pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
     if card.chip.ninth() {
         p.index_type(e.r.at(gc090::VGT_INDEX_TYPE));
     }
-    let scratch = if island.is_some() { gc080::SCRATCH_REG0 } else { e.r.at(r::SCRATCH_REG0) };
+    let first = island.is_some_and(Island::gcn1);
+    let scratch = match island {
+        Some(_) if first => gc060::SCRATCH_REG0,
+        Some(_) => gc080::SCRATCH_REG0,
+        None => e.r.at(r::SCRATCH_REG0),
+    };
     e.r.wr(scratch, 0xcafe_dead);
-    p.set_uconfig(scratch, 0xdead_beef);
+    if first {
+        p.set_config(scratch, 0xdead_beef);
+    } else {
+        p.set_uconfig(scratch, 0xdead_beef);
+    }
     c.seq = 1;
     if let Some(chip) = island {
         p.fence8(chip, e.vm.mc(GFX_FENCE), 1);
@@ -1337,6 +1352,10 @@ pub fn start(card: Card, r: Regs, vm: Vram) -> Result<(), String> {
         Chip::Picasso => (128, 1_400_000, 1_200_000),
         Chip::Renoir => (128, 2_100_000, 1_600_000),
         Chip::Cezanne => (128, 2_000_000, 1_600_000),
+        Chip::Island(Island::Tahiti) => (384, 925_000, 1_375_000),
+        Chip::Island(Island::Pitcairn) => (256, 1_000_000, 1_200_000),
+        Chip::Island(Island::Verde) => (128, 1_000_000, 1_125_000),
+        Chip::Island(Island::Oland) => (128, 780_000, 1_150_000),
         Chip::Island(Island::Tonga) => (256, 918_000, 1_375_000),
         Chip::Island(Island::Fiji) => (4096, 1_050_000, 500_000),
         Chip::Island(Island::Polaris10) => (256, 1_340_000, 2_000_000),

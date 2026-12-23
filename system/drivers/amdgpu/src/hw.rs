@@ -30,6 +30,7 @@ mod dcn_test;
 #[allow(dead_code)]
 #[path = "../../intelgpu/src/monitor.rs"]
 pub mod monitor;
+pub mod gc060;
 pub mod gc070;
 pub mod gc080;
 pub mod gc090;
@@ -37,6 +38,7 @@ pub mod gc101;
 pub mod gc103;
 pub mod gc110;
 pub mod gfx;
+pub mod gfx6;
 pub mod gfx7;
 pub mod gfx8;
 pub mod smu7;
@@ -313,6 +315,7 @@ impl Chip {
             Chip::Strix => 150,
             Chip::Vega10 | Chip::Vega12 | Chip::Vega20 => 141,
             _ if self.ninth() => 142,
+            Chip::Island(i) if i.gcn1() => 110,
             Chip::Island(i) => match (i.gcn2(), i.inside()) {
                 (true, false) => 120,
                 (true, true) => 125,

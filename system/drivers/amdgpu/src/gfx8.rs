@@ -1,6 +1,7 @@
 //! The GCN 3 and 4 graphics engine (GFX 8): R9 285 and 380, R9 Fury, RX 400
 //! and 500, and the A-series processors of 2015 and 2016; and GCN 2's (GFX 7):
-//! R7 260, R9 290 and 390, and the A-series of 2013 and 2014. Its registers
+//! R7 260, R9 290 and 390, and the A-series of 2013 and 2014. What GCN 1
+//! (GFX 6) does its own way is in `gfx6`, and called from here. The registers
 //! have no discovery table: they are the same on all of them, by absolute
 //! number (`gc080`), but for a few of GCN 2 (`gc070`). What to write, and in
 //! which order, follows Linux's `gfx_v8_0.c`, `gmc_v8_0.c`, `sdma_v3_0.c` and
@@ -13,11 +14,15 @@ use crate::gfx::{
     field, get, pkt3, GcInfo, Pm4, CLEAR_STATE, CONTEXT_CONTROL, CONTEXT_REG_START, PFP_SYNC_ME, PREAMBLE_CNTL, SET_CONTEXT_REG,
     WAIT_REG_MEM,
 };
-use crate::{gc070 as x, gc080 as g, gfx7};
+use crate::{gc060 as y, gc070 as x, gc080 as g, gfx6, gfx7};
 use crate::{hi, lo};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Island {
+    Tahiti,
+    Pitcairn,
+    Verde,
+    Oland,
     Tonga,
     Fiji,
     Polaris10,
@@ -57,6 +62,10 @@ const EVENT_WRITE_EOP: u32 = 0x47;
 
 pub fn island(device: u16) -> Option<Island> {
     Some(match device {
+        0x6780 | 0x6784 | 0x6788 | 0x678a | 0x6790..=0x6792 | 0x6798..=0x679b | 0x679e | 0x679f => Island::Tahiti,
+        0x6800..=0x6802 | 0x6806 | 0x6808..=0x6811 | 0x6816..=0x6819 => Island::Pitcairn,
+        0x6820..=0x6831 | 0x6835 | 0x6837..=0x6839 | 0x683b | 0x683d | 0x683f => Island::Verde,
+        0x6600..=0x6608 | 0x6610 | 0x6611 | 0x6613 | 0x6617 | 0x6620 | 0x6621 | 0x6623 | 0x6631 => Island::Oland,
         0x6920 | 0x6921 | 0x6928 | 0x6929 | 0x692b | 0x692f | 0x6930 | 0x6938 | 0x6939 => Island::Tonga,
         0x7300 | 0x730f => Island::Fiji,
         0x67c0..=0x67df | 0x6fdf => Island::Polaris10,
@@ -83,6 +92,11 @@ impl Island {
         matches!(self, Island::Carrizo | Island::Stoney | Island::Kaveri | Island::Spooky | Island::Kabini | Island::Mullins)
     }
 
+    /// GCN 1 (GFX 6), which has most of its own way in `gfx6`.
+    pub fn gcn1(self) -> bool {
+        matches!(self, Island::Tahiti | Island::Pitcairn | Island::Verde | Island::Oland)
+    }
+
     /// GCN 2 (GFX 7), whose firmware the driver loads itself.
     pub fn gcn2(self) -> bool {
         use Island::*;
@@ -95,6 +109,7 @@ impl Island {
             Island::Kaveri | Island::Spooky => (7, 1),
             Island::Bonaire | Island::Kabini | Island::Mullins => (7, 2),
             Island::Hawaii => (7, 3),
+            _ if self.gcn1() => (6, 0),
             _ => (8, 0),
         }
     }
@@ -103,6 +118,11 @@ impl Island {
     pub fn external_revision(self, revision: u32) -> u32 {
         revision
             + match self {
+                // Its third stepping is number 6, whatever it says.
+                Island::Tahiti => return [1, 5].get(revision as usize).copied().unwrap_or(6),
+                Island::Pitcairn => 20,
+                Island::Verde => 40,
+                Island::Oland => 60,
                 Island::Tonga => 0x14,
                 Island::Fiji => 0x3c,
                 Island::Polaris10 => 0x50,
@@ -124,6 +144,10 @@ impl Island {
     /// The names of its firmware start with this.
     pub fn fw_name(self) -> &'static str {
         match self {
+            Island::Tahiti => "tahiti",
+            Island::Pitcairn => "pitcairn",
+            Island::Verde => "verde",
+            Island::Oland => "oland",
             Island::Tonga => "tonga",
             Island::Fiji => "fiji",
             Island::Polaris10 => "polaris10",
@@ -142,6 +166,10 @@ impl Island {
 
     pub fn code_name(self) -> &'static str {
         match self {
+            Island::Tahiti => "Tahiti",
+            Island::Pitcairn => "Pitcairn",
+            Island::Verde => "Cape Verde",
+            Island::Oland => "Oland",
             Island::Tonga => "Tonga",
             Island::Fiji => "Fiji",
             Island::Polaris10 => "Polaris 10",
@@ -160,6 +188,10 @@ impl Island {
 
     pub fn cards(self) -> &'static str {
         match self {
+            Island::Tahiti => "Radeon HD 7900/R9 280",
+            Island::Pitcairn => "Radeon HD 7800/R9 270",
+            Island::Verde => "Radeon HD 7700/R7 250X",
+            Island::Oland => "Radeon R7 240/250",
             Island::Tonga => "Radeon R9 285/380",
             Island::Fiji => "Radeon R9 Fury/Nano",
             Island::Polaris10 => "Radeon RX 470/480/570/580",
@@ -181,6 +213,10 @@ impl Island {
     /// is in.
     pub fn golden_early(self) -> [&'static [g::Golden]; 2] {
         match self {
+            Island::Tahiti => [y::TAHITI, &[]],
+            Island::Pitcairn => [y::PITCAIRN, &[]],
+            Island::Verde => [y::VERDE, &[]],
+            Island::Oland => [y::OLAND, &[]],
             Island::Tonga => [g::TONGA_CLOCKS, g::TONGA_MEMORY],
             Island::Fiji => [g::FIJI_CLOCKS, g::FIJI_MEMORY],
             Island::Polaris10 => [&[], g::POLARIS10_MEMORY],
@@ -204,13 +240,16 @@ impl Island {
             Island::VegaM => [g::VEGAM_ENGINE, g::POLARIS11_SDMA],
             Island::Carrizo => [g::CARRIZO_ENGINE, g::CARRIZO_SDMA],
             Island::Stoney => [g::STONEY_ENGINE, g::STONEY_SDMA],
-            // GCN 2 has them all in the first lists.
+            // GCN 1 and 2 have them all in the first lists.
             _ => [&[], &[]],
         }
     }
 
-    fn tiling(self) -> Tiling {
+    pub(crate) fn tiling(self) -> Tiling {
         match self {
+            Island::Tahiti | Island::Pitcairn => y::TAHITI_TILING,
+            Island::Verde => y::VERDE_TILING,
+            Island::Oland => y::OLAND_TILING,
             Island::Tonga | Island::Polaris10 => g::TONGA_TILING,
             Island::Fiji | Island::VegaM => g::FIJI_TILING,
             Island::Polaris11 | Island::Polaris12 => g::POLARIS11_TILING,
@@ -222,8 +261,10 @@ impl Island {
     }
 
     /// The tiling modes that split their tiles at a row of the memory.
-    fn split_by_row(self) -> &'static [u32] {
+    pub(crate) fn split_by_row(self) -> &'static [u32] {
         match self {
+            Island::Oland => y::OLAND_BY_ROW,
+            _ if self.gcn1() => y::BY_ROW,
             Island::Hawaii => x::HAWAII_BY_ROW,
             _ if self.gcn2() => x::BY_ROW,
             _ => &[],
@@ -231,8 +272,12 @@ impl Island {
     }
 
     /// PA_SC_RASTER_CONFIG and _1: which render backend draws which tile.
-    fn raster(self) -> [u32; 2] {
+    pub(crate) fn raster(self) -> [u32; 2] {
         match self {
+            // GCN 1 has only the first.
+            Island::Tahiti | Island::Pitcairn => [y::TAHITI_RASTER, 0],
+            Island::Verde => [y::VERDE_RASTER, 0],
+            Island::Oland => [y::OLAND_RASTER, 0],
             Island::Tonga | Island::Polaris10 => [0x1600_0012, 0x2a],
             Island::Fiji | Island::VegaM | Island::Hawaii => [0x3a00_161a, 0x2e],
             Island::Polaris11 | Island::Polaris12 | Island::Bonaire => [0x1600_0012, 0],
@@ -245,6 +290,10 @@ impl Island {
     pub fn info(self, bios: Option<&Atom>) -> Option<GcInfo> {
         // Engines, compute units and backends in each, texture caches.
         let (se, cu_per_sa, rb_per_se, gl2c) = match self {
+            Island::Tahiti => (2, 8, 4, 12),
+            Island::Pitcairn => (2, 5, 4, 8),
+            Island::Verde => (1, 5, 4, 4),
+            Island::Oland => (1, 6, 2, 4),
             Island::Tonga => (4, 8, 2, 8),
             Island::Fiji => (4, 16, 4, 16),
             Island::Carrizo => (1, 8, 2, 2),
@@ -265,10 +314,10 @@ impl Island {
                 (b(6)?, b(8)?, b(10)?, b(11)?)
             }
         };
-        let gs_threads = if self == Island::Stoney || self.gcn2() && self.inside() { 16 } else { 32 };
+        let gs_threads = if matches!(self, Island::Stoney | Island::Oland) || self.gcn2() && self.inside() { 16 } else { 32 };
         Some(GcInfo {
             se,
-            sa_per_se: 1,
+            sa_per_se: if self.gcn1() && self != Island::Oland { 2 } else { 1 },
             cu_per_sa,
             rb_per_se,
             gl2c,
@@ -281,8 +330,10 @@ impl Island {
     }
 
     /// GB_ADDR_CONFIG, with the size of the memory's rows.
-    fn addr_config(self, c: &mut impl Card) -> u32 {
+    pub(crate) fn addr_config(self, c: &mut impl Card) -> u32 {
         let base = match self {
+            Island::Tahiti | Island::Pitcairn => field(0x1201_1003, y::GB_ADDR_CONFIG__NUM_SHADER_ENGINES, 1),
+            Island::Verde | Island::Oland => field(0x1201_0002, y::GB_ADDR_CONFIG__NUM_SHADER_ENGINES, 0),
             Island::Polaris11 | Island::Polaris12 => 0x2201_1002,
             Island::Carrizo | Island::Stoney => 0x2201_0001,
             Island::Hawaii => 0x1201_1003,
@@ -360,7 +411,7 @@ fn memory_idle(c: &mut impl Card, chip: Island) -> bool {
         | g::SRBM_STATUS__MCC_BUSY
         | g::SRBM_STATUS__MCD_BUSY
         | g::SRBM_STATUS__VMC_BUSY
-        | if chip.gcn2() { 0 } else { g::SRBM_STATUS__VMC1_BUSY };
+        | if chip.gcn1() || chip.gcn2() { 0 } else { g::SRBM_STATUS__VMC1_BUSY };
     poll(c, 100, |c| c.read(g::SRBM_STATUS) & busy == 0)
 }
 
@@ -384,6 +435,9 @@ pub fn memory(c: &mut impl Card, chip: Island, m: &Memory) {
     c.write(g::MC_VM_AGP_TOP, 0);
     c.write(g::MC_VM_AGP_BOT, 0x3ff_ffff);
     memory_idle(c, chip);
+    if chip.gcn1() {
+        return;
+    }
     c.write(g::BIF_FB_EN, g::BIF_FB_EN__FB_READ_EN | g::BIF_FB_EN__FB_WRITE_EN);
     set(c, g::HDP_MISC_CNTL, &[(g::HDP_MISC_CNTL__FLUSH_INVALIDATE_CACHE, 0)]);
     let v = c.read(g::HDP_HOST_PATH_CNTL);
@@ -424,9 +478,13 @@ pub fn page_tables(c: &mut impl Card, chip: Island, m: &Memory) {
             (g::VM_L2_CNTL__ENABLE_L2_PDE0_CACHE_LRU_UPDATE_BY_WRITE, 1),
             (g::VM_L2_CNTL__EFFECTIVE_L2_QUEUE_SIZE, 7),
             (g::VM_L2_CNTL__CONTEXT1_IDENTITY_ACCESS_MODE, 1),
-            (g::VM_L2_CNTL__ENABLE_DEFAULT_PAGE_OUT_TO_SYSTEM_MEMORY, 1),
         ],
     );
+    if chip.gcn1() {
+        set(c, g::MC_VM_MX_L1_TLB_CNTL, &[(y::MC_VM_MX_L1_TLB_CNTL__ECO_BITS, 0xa)]);
+    } else {
+        set(c, g::VM_L2_CNTL, &[(g::VM_L2_CNTL__ENABLE_DEFAULT_PAGE_OUT_TO_SYSTEM_MEMORY, 1)]);
+    }
     set(c, g::VM_L2_CNTL2, &[(g::VM_L2_CNTL2__INVALIDATE_ALL_L1_TLBS, 1), (g::VM_L2_CNTL2__INVALIDATE_L2_CACHE, 1)]);
     set(
         c,
@@ -437,7 +495,8 @@ pub fn page_tables(c: &mut impl Card, chip: Island, m: &Memory) {
             (g::VM_L2_CNTL3__L2_CACHE_BIGK_FRAGMENT_SIZE, 9),
         ],
     );
-    if !chip.gcn2() {
+    let newer = !chip.gcn1() && !chip.gcn2();
+    if newer {
         set(c, g::VM_L2_CNTL4, &[(VMC_TAPS, 0)]);
     }
     // Context 0, the driver's: it only uses the video memory, by its address,
@@ -481,7 +540,7 @@ pub fn page_tables(c: &mut impl Card, chip: Island, m: &Memory) {
             (g::VM_CONTEXT1_CNTL__PAGE_TABLE_BLOCK_SIZE, 0),
         ],
     );
-    if !chip.gcn2() {
+    if newer {
         set(c, g::VM_CONTEXT1_CNTL, &[(g::VM_CONTEXT1_CNTL__EXECUTE_PROTECTION_FAULT_ENABLE_DEFAULT, 1)]);
     }
     if matches!(chip, Island::Kaveri | Island::Spooky) {
@@ -499,7 +558,7 @@ pub fn invalidate(c: &mut impl Card, mask: u32) {
 /// `gmc_v8_0_set_prt`: what has no page reads as zero and forgets what is
 /// written, in every context, instead of faulting. This chip has no bit for it
 /// in the page tables.
-pub fn sparse(c: &mut impl Card) {
+pub fn sparse(c: &mut impl Card, chip: Island) {
     let on = [
         g::VM_PRT_CNTL__CB_DISABLE_READ_FAULT_ON_UNMAPPED_ACCESS,
         g::VM_PRT_CNTL__CB_DISABLE_WRITE_FAULT_ON_UNMAPPED_ACCESS,
@@ -509,7 +568,18 @@ pub fn sparse(c: &mut impl Card) {
         g::VM_PRT_CNTL__L1_TLB_STORE_INVALID_ENTRIES,
         g::VM_PRT_CNTL__MASK_PDE0_FAULT,
     ];
-    set(c, g::VM_PRT_CNTL, &on.map(|m| (m, 1)));
+    if chip.gcn1() {
+        // Reads and writes have one bit together.
+        let on = [
+            y::VM_PRT_CNTL__CB_DISABLE_FAULT_ON_UNMAPPED_ACCESS,
+            y::VM_PRT_CNTL__TC_DISABLE_FAULT_ON_UNMAPPED_ACCESS,
+            y::VM_PRT_CNTL__L2_CACHE_STORE_INVALID_ENTRIES,
+            y::VM_PRT_CNTL__L1_TLB_STORE_INVALID_ENTRIES,
+        ];
+        set(c, g::VM_PRT_CNTL, &on.map(|m| (m, 1)));
+    } else {
+        set(c, g::VM_PRT_CNTL, &on.map(|m| (m, 1)));
+    }
     // The first 2 MiB and the last always fault.
     let guard = 0x20_0000 >> 12;
     for i in 0..4 {
@@ -520,13 +590,14 @@ pub fn sparse(c: &mut impl Card) {
 
 /// The last access to a page that was not there: (address, context, client,
 /// it was a write, which protections). Clears it.
-pub fn fault(c: &mut impl Card) -> Option<(u64, u32, [u8; 4], bool, u32)> {
+pub fn fault(c: &mut impl Card, chip: Island) -> Option<(u64, u32, [u8; 4], bool, u32)> {
     let status = c.read(g::VM_CONTEXT1_PROTECTION_FAULT_STATUS);
     if status == 0 || status == u32::MAX {
         return None;
     }
     let at = u64::from(c.read(g::VM_CONTEXT1_PROTECTION_FAULT_ADDR)) << 12;
-    let client = c.read(g::VM_CONTEXT1_PROTECTION_FAULT_MCCLIENT).to_be_bytes();
+    // GCN 1 has no name for it.
+    let client = if chip.gcn1() { *b"?   " } else { c.read(g::VM_CONTEXT1_PROTECTION_FAULT_MCCLIENT).to_be_bytes() };
     let old = c.read(g::VM_CONTEXT1_CNTL2);
     c.write(g::VM_CONTEXT1_CNTL2, old | 1);
     let f = |m| get(status, m);
@@ -546,8 +617,9 @@ pub fn fault(c: &mut impl Card) -> Option<(u64, u32, [u8; 4], bool, u32)> {
 /// What the engine turned out to be made of, for the driver and for Mesa.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Shape {
-    /// Working compute units of each engine, a bit each.
-    pub units: [u32; 4],
+    /// Working compute units, a bit each: array `n` of engine `e` is at
+    /// `4 * e + n`.
+    pub units: [u32; 16],
     /// Working render backends, a bit each, engine after engine.
     pub backends: u32,
     pub addr_config: u32,
@@ -600,6 +672,9 @@ pub fn harvested(full: [u32; 2], info: &GcInfo, backends: u32) -> Vec<[u32; 2]> 
 /// `gfx_v8_0_constants_init`: tiling, the render backends, what each context
 /// may do with memory, the rasterizer's queues.
 pub fn constants(c: &mut impl Card, chip: Island, info: &GcInfo) -> Shape {
+    if chip.gcn1() {
+        return gfx6::constants(c, chip, info);
+    }
     set(c, g::GRBM_CNTL, &[(g::GRBM_CNTL__READ_TIMEOUT, 0xff)]);
     let addr_config = chip.addr_config(c);
     let gcn2 = chip.gcn2();
@@ -608,7 +683,7 @@ pub fn constants(c: &mut impl Card, chip: Island, info: &GcInfo) -> Shape {
         c.write(reg, addr_config);
     }
     let mut s = Shape {
-        units: [0; 4],
+        units: [0; 16],
         backends: 0,
         addr_config,
         ramcfg: c.read(g::MC_ARB_RAMCFG),
@@ -633,7 +708,7 @@ pub fn constants(c: &mut impl Card, chip: Island, info: &GcInfo) -> Shape {
         s.backends |= (!all & ((1 << info.rb_per_se) - 1)) << (se * info.rb_per_se);
         s.raster[se as usize][0] = off;
         let off = c.read(g::CC_GC_SHADER_ARRAY_CONFIG) | c.read(g::GC_USER_SHADER_ARRAY_CONFIG);
-        s.units[se as usize] = !get(off, g::CC_GC_SHADER_ARRAY_CONFIG__INACTIVE_CUS) & ((1 << info.cu_per_sa) - 1);
+        s.units[se as usize * 4] = !get(off, g::CC_GC_SHADER_ARRAY_CONFIG__INACTIVE_CUS) & ((1 << info.cu_per_sa) - 1);
     }
     select(c, None);
     let full = chip.raster();
@@ -709,6 +784,9 @@ pub fn constants(c: &mut impl Card, chip: Island, info: &GcInfo) -> Shape {
 /// Stops the RLC, the small processor that looks after the others, and resets
 /// it: its firmware goes in next.
 pub fn stop_rlc(c: &mut impl Card, chip: Island, info: &GcInfo) {
+    if chip.gcn1() {
+        return gfx6::stop_rlc(c);
+    }
     let gcn2 = chip.gcn2();
     if gcn2 {
         c.write(x::RLC_CNTL, 0);
@@ -747,6 +825,9 @@ pub fn stop_rlc(c: &mut impl Card, chip: Island, info: &GcInfo) {
 }
 
 pub fn start_rlc(c: &mut impl Card, chip: Island) {
+    if chip.gcn1() {
+        return gfx6::start_rlc(c);
+    }
     if chip.gcn2() {
         c.write(x::RLC_CNTL, g::RLC_CNTL__RLC_ENABLE_F32);
     } else {
@@ -758,7 +839,10 @@ pub fn start_rlc(c: &mut impl Card, chip: Island) {
 const HALTS: u32 = g::CP_ME_CNTL__ME_HALT | g::CP_ME_CNTL__PFP_HALT | g::CP_ME_CNTL__CE_HALT;
 
 /// Halts the command processors, graphics and compute.
-pub fn halt(c: &mut impl Card) {
+pub fn halt(c: &mut impl Card, chip: Island) {
+    if chip.gcn1() {
+        return gfx6::halt(c);
+    }
     let old = c.read(g::CP_ME_CNTL);
     c.write(g::CP_ME_CNTL, old | HALTS);
     c.write(g::CP_MEC_CNTL, g::CP_MEC_CNTL__MEC_ME1_HALT | g::CP_MEC_CNTL__MEC_ME2_HALT);
@@ -777,6 +861,9 @@ pub struct Ring {
 /// `gfx_v8_0_cp_gfx_resume`: the graphics ring, empty, and its processors
 /// started.
 pub fn start_ring(c: &mut impl Card, chip: Island, ring: &Ring) {
+    if chip.gcn1() {
+        return gfx6::start_ring(c, ring);
+    }
     let gcn2 = chip.gcn2();
     if gcn2 {
         gfx7::before_ring(c, chip);
@@ -823,6 +910,9 @@ const CP_RB_DOORBELL_RANGE_UPPER: u32 = 0x305b;
 /// `sdma_v3_0_gfx_resume`: the first copier's ring, empty, and its processor
 /// started.
 pub fn start_sdma(c: &mut impl Card, chip: Island, ring: &Ring, addr_config: u32) {
+    if chip.gcn1() {
+        return gfx6::start_dma(c, ring);
+    }
     let gcn2 = chip.gcn2();
     let switch = |c: &mut _, on| {
         set(c, g::SDMA0_CNTL, &[(g::SDMA0_CNTL__AUTO_CTXSW_ENABLE, on)]);
@@ -831,7 +921,7 @@ pub fn start_sdma(c: &mut impl Card, chip: Island, ring: &Ring, addr_config: u32
         }
     };
     switch(c, 0);
-    stop_sdma(c);
+    stop_sdma(c, chip);
     for vmid in 0..16 {
         select_vm(c, vmid);
         c.write(g::SDMA0_GFX_VIRTUAL_ADDR, 0);
@@ -868,7 +958,10 @@ pub fn start_sdma(c: &mut impl Card, chip: Island, ring: &Ring, addr_config: u32
 const SDMA0_GFX_RB_WPTR_POLL_ADDR_HI: u32 = 0x3486;
 const SDMA0_GFX_RB_WPTR_POLL_ADDR_LO: u32 = 0x3487;
 
-pub fn stop_sdma(c: &mut impl Card) {
+pub fn stop_sdma(c: &mut impl Card, chip: Island) {
+    if chip.gcn1() {
+        return gfx6::stop_dma(c);
+    }
     set(c, g::SDMA0_GFX_RB_CNTL, &[(g::SDMA0_GFX_RB_CNTL__RB_ENABLE, 0)]);
     set(c, g::SDMA0_GFX_IB_CNTL, &[(g::SDMA0_GFX_IB_CNTL__IB_ENABLE, 0)]);
     set(c, g::SDMA0_F32_CNTL, &[(g::SDMA0_F32_CNTL__HALT, 1)]);
@@ -876,6 +969,9 @@ pub fn stop_sdma(c: &mut impl Card) {
 
 /// The counter behind the timestamps.
 pub fn clock(c: &mut impl Card, chip: Island) -> u64 {
+    if chip.gcn1() {
+        return gfx6::clock(c);
+    }
     let (capture, low, high) = if chip.gcn2() {
         (x::RLC_CAPTURE_GPU_CLOCK_COUNT, x::RLC_GPU_CLOCK_COUNT_LSB, x::RLC_GPU_CLOCK_COUNT_MSB)
     } else {
@@ -891,14 +987,42 @@ pub fn clock(c: &mut impl Card, chip: Island) -> u64 {
 
 /// The copier's packets: writes `v`, and zeroes `bytes`. Counts are the counts,
 /// not one less as on later chips.
-pub fn sdma_write(at: u64, v: u32) -> [u32; 5] {
+pub fn sdma_write(chip: Island, at: u64, v: u32) -> [u32; 5] {
+    if chip.gcn1() {
+        return gfx6::dma_write(at, v);
+    }
     [2, lo(at), hi(at), 1, v]
 }
-pub fn sdma_zero(at: u64, bytes: u32) -> [u32; 5] {
+pub fn sdma_zero(chip: Island, at: u64, bytes: u32) -> [u32; 5] {
+    if chip.gcn1() {
+        return gfx6::dma_zero(at, bytes);
+    }
     [0xb, lo(at), hi(at), 0, bytes]
 }
 /// The most one of them zeroes.
-pub const SDMA_FILL_MAX: u32 = 0x3f_f000;
+pub fn sdma_fill_max(chip: Island) -> u32 {
+    if chip.gcn1() {
+        gfx6::DMA_FILL_MAX
+    } else {
+        0x3f_f000
+    }
+}
+/// What rounds up the copier's ring and does nothing.
+pub fn sdma_nop(chip: Island) -> u32 {
+    if chip.gcn1() {
+        gfx6::DMA_NOP
+    } else {
+        0
+    }
+}
+/// The register with the copier's write pointer.
+pub fn sdma_wptr(chip: Island) -> u32 {
+    if chip.gcn1() {
+        y::DMA_RB_WPTR
+    } else {
+        g::SDMA0_GFX_RB_WPTR
+    }
+}
 
 const TCL1: u32 = 1 << 22;
 const TC: u32 = 1 << 23;
@@ -909,18 +1033,27 @@ const SH_ICACHE: u32 = 1 << 29;
 impl Pm4 {
     /// What a context starts from, with the rasterizer's configuration.
     pub fn clear_state8(&mut self, chip: Island) {
+        if chip.gcn1() {
+            self.initialize6();
+        }
         self.pkt(PREAMBLE_CNTL, &[2 << 28]);
         self.pkt(CONTEXT_CONTROL, &[0x8000_0000, 0x8000_0000]);
-        for (reg, values) in if chip.gcn2() { x::CLEAR_STATE } else { g::CLEAR_STATE } {
+        let state = match chip.version().0 {
+            6 => y::CLEAR_STATE,
+            7 => x::CLEAR_STATE,
+            _ => g::CLEAR_STATE,
+        };
+        for (reg, values) in state {
             self.0.push(pkt3(SET_CONTEXT_REG, values.len() as u32));
             self.0.push(reg - CONTEXT_REG_START);
             self.0.extend_from_slice(values);
         }
         let [a, b] = chip.raster();
-        self.pkt(SET_CONTEXT_REG, &[g::PA_SC_RASTER_CONFIG - CONTEXT_REG_START, a, b]);
+        let raster = [g::PA_SC_RASTER_CONFIG - CONTEXT_REG_START, a, b];
+        self.pkt(SET_CONTEXT_REG, if chip.gcn1() { &raster[..2] } else { &raster });
         self.pkt(PREAMBLE_CNTL, &[3 << 28]);
         self.pkt(CLEAR_STATE, &[0]);
-        if chip.gcn2() {
+        if chip.gcn1() || chip.gcn2() {
             // How many vertices are used again, and how many let go at once.
             self.pkt(SET_CONTEXT_REG, &[0x316, 0xe, 0x10]);
         }
@@ -928,7 +1061,10 @@ impl Pm4 {
 
     /// Gives context `vmid` its page tables and waits until the old ones are
     /// forgotten, by the front end too.
-    pub fn vm_flush8(&mut self, vmid: u32, root: u64) {
+    pub fn vm_flush8(&mut self, chip: Island, vmid: u32, root: u64) {
+        if chip.gcn1() {
+            return self.vm_flush6(vmid, root);
+        }
         self.write_reg(root_register(vmid), (root >> 12) as u32);
         self.write_reg(g::VM_INVALIDATE_REQUEST, 1 << vmid);
         self.pkt(WAIT_REG_MEM, &[0, g::VM_INVALIDATE_REQUEST, 0, 0, 0, 0x20]);
@@ -938,7 +1074,10 @@ impl Pm4 {
     }
 
     /// What the processor wrote into video memory is there to be read.
-    pub fn hdp_flush8(&mut self) {
+    pub fn hdp_flush8(&mut self, chip: Island) {
+        if chip.gcn1() {
+            return self.hdp_flush6();
+        }
         let done = g::GPU_HDP_FLUSH_DONE__CP0;
         self.pkt(WAIT_REG_MEM, &[1 << 6 | 3 | 1 << 8, g::GPU_HDP_FLUSH_REQ, g::GPU_HDP_FLUSH_DONE, done, done, 0x20]);
     }
@@ -950,14 +1089,17 @@ impl Pm4 {
     }
 
     pub fn mem_sync8(&mut self, chip: Island) {
-        // GCN 2's last cache holds nothing the memory does not.
-        let written = if chip.gcn2() { 0 } else { TC_WB };
+        // The last cache of GCN 1 and 2 holds nothing the memory does not.
+        let written = if chip.gcn1() || chip.gcn2() { 0 } else { TC_WB };
         self.pkt(SURFACE_SYNC, &[TCL1 | TC | written | SH_KCACHE | SH_ICACHE, u32::MAX, 0, 0xa]);
     }
 
     /// Writes `v` once everything before is drawn and out of the caches. The
     /// chip may forget the caches of the first of these events: there are two.
     pub fn fence8(&mut self, chip: Island, at: u64, v: u32) {
+        if chip.gcn1() {
+            return self.fence6(at, v);
+        }
         let written = if chip.gcn2() { 0 } else { 1 << 15 };
         let caches = written | 1 << 16 | 1 << 17;
         for v in [v.wrapping_sub(1), v] {

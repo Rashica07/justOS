@@ -291,6 +291,16 @@ const UCONFIG_REG_START: u32 = 0xc000;
 
 /// The one-dword NOP the ring is padded with.
 pub const PAD: u32 = pkt3(NOP, 0x3fff);
+/// GCN 1's: a packet of another type, as it does not know the short one.
+const PAD_FIRST: u32 = 0x8000_0000;
+
+pub fn pad_of(chip: Chip) -> u32 {
+    if chip.eighth().is_some_and(|i| i.gcn1()) {
+        PAD_FIRST
+    } else {
+        PAD
+    }
+}
 /// The command processor fetches the ring in blocks of this many dwords.
 pub const RING_ALIGN: usize = 256;
 
@@ -436,8 +446,8 @@ impl Pm4 {
     }
 
     /// Fills up to the fetch block, the packets starting at block boundary.
-    pub fn pad(&mut self) {
-        self.0.resize(self.0.len().next_multiple_of(RING_ALIGN), PAD);
+    pub fn pad(&mut self, chip: Chip) {
+        self.0.resize(self.0.len().next_multiple_of(RING_ALIGN), pad_of(chip));
     }
 }
 
@@ -880,7 +890,7 @@ mod tests {
         assert_eq!(third.0[1], 0x0671_f514 | 1 << 13 | 1 << 12);
         p.fence(0x1_0000_0010, 8, false, Chip::Navi10);
         p.switch_buffer();
-        p.pad();
+        p.pad(Chip::Navi10);
         assert_eq!(p.0.len(), RING_ALIGN);
         assert_eq!(ops(&p.0), [0x3c, 0x37, 0x37, 0x3c, 0x42, 0x58, 0x28, 0x90, 0x3f, 0x90, 0x49, 0x8b]);
         let ib = p.0.iter().position(|d| *d == pkt3(INDIRECT_BUFFER, 2)).unwrap();

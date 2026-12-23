@@ -11,7 +11,8 @@ i processori: Ryzen 6000 (Rembrandt), 7000 e 9000 da tavolo (Raphael), 7020
 Hawk Point). E per le Vega (GCN 5): Vega 10 (RX Vega 56 e 64), Vega 12 (PRO
 Vega 16 e 20) e Vega 20 (Radeon VII), con la grafica dei Ryzen 2000 e 3000
 (Raven, Raven 2, Picasso) e 4000 e 5000 (Renoir, Cezanne, Lucienne, Barcelo).
-E per GCN 2: HD 7790, R7 260 e 360 (Bonaire), R9 290 e 390 (Hawaii), con la
+E per GCN 1: HD 7900, R9 280 (Tahiti), HD 7800, R9 270 (Pitcairn), HD 7700,
+R7 250X (Cape Verde), R7 240 e 250 (Oland). E per GCN 2: HD 7790, R7 260 e 360 (Bonaire), R9 290 e 390 (Hawaii), con la
 grafica dei processori Kaveri, Kabini e Mullins. E per GCN 3 e 4: R9 285 e 380 (Tonga), R9 Fury e Nano (Fiji), RX 400 e 500
 (Polaris 10, 11, 12), Vega M dei Core Kaby Lake-G, e la grafica dei
 processori Carrizo, Bristol Ridge e Stoney Ridge.
@@ -134,6 +135,20 @@ con i suoi registri (`gc070.rs`) e queste differenze (`gfx7.rs`):
 - i firmware sono `bonaire_*`, `hawaii_*`, `kaveri_*`, `kabini_*` e
   `mullins_*`.
 
+GCN 1 (GFX 6: Tahiti, Pitcairn, Cape Verde, Oland) fa come GCN 2, con registri
+in parte suoi (`gc060.rs`) e queste differenze (`gfx6.rs`):
+
+- il motore di copia è quello di prima dell'SDMA (`DMA0`): non ha un firmware
+  e i suoi comandi sono altri; copia al più 1 MiB meno un pezzo per volta;
+- il motore grafico non ha i registri "di configurazione utente": quelli che
+  gli altri scrivono così si scrivono come registri di configurazione;
+- quando una pagina manca, la scheda non dice il nome di chi l'ha chiesta;
+- i firmware sono `tahiti_*`, `pitcairn_*`, `verde_*`, `oland_*` e, per la
+  memoria di alcune schede, `si58_mc.bin`.
+
+Hainan (R5 M230 e simili, `0x6660` e seguenti) resta fuori: non ha uscite per
+i monitor.
+
 ## I monitor
 
 `src/heads.rs` dà al kernel le uscite, le misure e la disposizione dei
@@ -222,7 +237,7 @@ copia su una chiavetta).
 
 ## Le altre schede AMD
 
-Tutte le altre schede video AMD (GCN 1 e 2, RDNA4 / RX 9000 e le
+Tutte le altre schede video AMD (RDNA4 / RX 9000, Hainan e le
 grafiche degli altri Ryzen AI) sono prese dalla regola `pci-vendor 1002 03`: il driver
 legge la generazione dalla tabella di discovery, tiene lo schermo del firmware col nome giusto e
 accende i monitor se conosce il motore video, ma non avvia il motore grafico.

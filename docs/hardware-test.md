@@ -129,6 +129,7 @@ sua interruzione: segnala ritardi e consumo di batteria.
 2. Intel da Broadwell (Gen8) a Raptor Lake, Atom compresi: c'è `/dev/dri/renderD129`? Un programma
    OpenGL o Vulkan lo usa, o cade sul rendering del processore?
 3. AMD, solo RX 5000 (Navi 10, 12 e 14), RX 6000, RX 7000 (Navi 31, 32 e 33), RX Vega e Radeon VII,
+   HD 7700, 7800 e 7900, R7 240 e 250, R9 270 e 280,
    R9 285, 380 e Fury, RX 400 e 500, HD 7790, R7 260 e 360, R9 290 e 390,
    la grafica di Kaveri, Kabini, Mullins, Carrizo e Stoney,
    la grafica dei Ryzen da 2000 a 5000 (uno di ogni serie), dei Ryzen 7040, 8040 e AI 9 e la grafica RDNA2 dentro i processori (Ryzen 6000, 7020,

@@ -133,6 +133,9 @@ fn kicker(chip: Island, device: u32, rev: u32) -> Kicker {
 pub fn memory_file(c: &mut impl Card, chip: Island, device: u32, rev: u32) -> Option<String> {
     let k = kicker(chip, device, rev);
     let kind = match chip {
+        // Boards with one kind of memory chip, whatever the GPU.
+        _ if chip.gcn1() && c.read(g::MC_SEQ_MISC0) >> 24 == 0x58 => return Some("si58_mc".to_string()),
+        _ if chip.gcn1() => "",
         Island::Tonga | Island::Bonaire | Island::Hawaii => "",
         Island::Polaris10 if k == Kicker::Second => "_k",
         Island::Polaris11 | Island::Polaris12 if k != Kicker::No => "_k",
@@ -151,10 +154,10 @@ pub fn memory_file(c: &mut impl Card, chip: Island, device: u32, rev: u32) -> Op
     Some(format!("{}{kind}_mc", chip.fw_name()))
 }
 
-/// The SMU's own firmware. Processors have it in their BIOS, and GCN 2 starts
-/// without.
+/// The SMU's own firmware. Processors have it in their BIOS, and GCN 1 and 2
+/// start without.
 pub fn smu_file(c: &mut impl Card, chip: Island, device: u32, rev: u32) -> Option<String> {
-    if chip.inside() || chip.gcn2() {
+    if chip.inside() || chip.gcn1() || chip.gcn2() {
         return None;
     }
     let secure = smc_read(c, SMU_FIRMWARE) & SMU_SEL != 0;
@@ -198,10 +201,12 @@ impl Files {
             ce: open(&format!("ce{new}"))?,
             pfp: open(&format!("pfp{new}"))?,
             me: open(&format!("me{new}"))?,
-            mec: open(&format!("mec{new}"))?,
-            sdma: open("sdma")?,
+            // GCN 1 has neither.
+            mec: if chip.gcn1() { Vec::new() } else { open(&format!("mec{new}"))? },
+            sdma: if chip.gcn1() { Vec::new() } else { open("sdma")? },
             sdma1: match chip {
                 Island::Stoney => None,
+                _ if chip.gcn1() => None,
                 _ => Some(open("sdma1")?),
             },
         })
@@ -218,7 +223,7 @@ pub fn load_memory(c: &mut impl Card, chip: Island, file: &[u8]) -> Result<(), S
     let (size, at) = (u32_at(file, 32).ok_or_else(bad)?, u32_at(file, 36).ok_or_else(bad)?);
     let io = file.get(at as usize..).and_then(|f| f.get(..size as usize)).ok_or_else(bad)?;
     let io: Vec<u32> = words(io).collect();
-    let old = chip == Island::Tonga || chip.gcn2();
+    let old = chip == Island::Tonga || chip.gcn1() || chip.gcn2();
     if old {
         if c.read(g::MC_SEQ_SUP_CNTL) & g::MC_SEQ_SUP_CNTL__RUN != 0 {
             return Ok(());
@@ -344,7 +349,13 @@ pub fn clock_khz(c: &mut impl Card, chip: Island, bios: Option<&Atom>) -> u32 {
     }
     let told = bios.and_then(|b| b.u16(b.table(4)?.0 + 82)).map(|v| v as u32 * 10);
     let reference = told.filter(|v| (10_000..=200_000).contains(v)).unwrap_or(if chip.inside() { 48_000 } else { 27_000 });
-    if chip.gcn2() {
+    if chip.gcn1() {
+        if c.read(SI_CLKPIN_CNTL_2) & 0x100 != 0 {
+            10_000
+        } else {
+            reference / if c.read(SI_CLKPIN_CNTL) & 2 != 0 { 4 } else { 1 }
+        }
+    } else if chip.gcn2() {
         let (at, bit, by) = if chip.inside() { (GENERAL_PWRMGT, 0x8000, 2) } else { (CG_CLKPIN_CNTL, 2, 4) };
         reference / if smc_read_gcn2(c, at) & bit != 0 { by } else { 1 }
     } else if chip.inside() {
@@ -357,13 +368,16 @@ pub fn clock_khz(c: &mut impl Card, chip: Island, bios: Option<&Atom>) -> u32 {
         reference
     }
 }
+/// GCN 1's are registers like the others.
+const SI_CLKPIN_CNTL: u32 = 0x198;
+const SI_CLKPIN_CNTL_2: u32 = 0x199;
 const GENERAL_PWRMGT: u32 = 0xc020_0000;
 const CG_CLKPIN_CNTL: u32 = 0xc050_01a0;
 const CG_CLKPIN_CNTL_2: u32 = 0xc050_01a4;
 
 /// The revision of the chip (`vi_get_rev_id`).
 pub fn revision(c: &mut impl Card, chip: Island) -> u32 {
-    if chip.gcn2() {
+    if chip.gcn1() || chip.gcn2() {
         c.read(gc070::CC_DRM_ID_STRAPS) >> 28
     } else if chip.inside() {
         smc_read(c, 0xc001_4044) >> 9 & 0xf

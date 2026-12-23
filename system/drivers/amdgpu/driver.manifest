@@ -1,5 +1,5 @@
-# AMD Radeon R7 260, R9 285 to 390 and Fury, RX 400, 500, Vega, 5000, 6000 and
-# 7000 graphics (GCN 2 to 5, RDNA1 to 3), those of Kaveri to Stoney processors
+# AMD Radeon HD 7700 to 7900, R7 240 to 360, R9 270 to 390 and Fury, RX 400,
+# 500, Vega, 5000, 6000 and 7000 graphics (GCN 1 to 5, RDNA1 to 3), those of Kaveri to Stoney processors
 # and those inside the Ryzen 2000 to 9000 and AI 9. It keeps the screen,
 # reads the chip, starts the PSP and the firmware, and makes SDMA engine 0
 # run commands, then the graphics engine, which programs use through Mesa
@@ -8,12 +8,12 @@
 # 5000, RX 6000, RX 7000, and the graphics of Kaveri, Kabini, Mullins,
 # Carrizo, Stoney, Ryzen 2000 to 7000 and Ryzen AI 9. IDs from Linux's
 # amdgpu_drv.c. Vega and older, the Ryzen 2000 to 5000 and every other AMD graphics
-# device (Ryzen AI 9 too) come through the pci-vendor rule; older GCN and
-# RDNA4 get their screen under the right name.
+# device (Ryzen AI 9 too) come through the pci-vendor rule; RDNA4 and
+# the cards without monitors (Hainan) get their screen under the right name.
 name        = amdgpu
-version     = 0.19.0
+version     = 0.20.0
 class       = display
-description = AMD Radeon graphics (R7 260, R9 285 to 390, Fury, RX 400 to 7000, Ryzen)
+description = AMD Radeon graphics (HD 7700 to 7900, R7, R9, Fury, RX 400 to 7000, Ryzen)
 author      = justOS
 match       = pci 1002:7310     # Navi 10
 match       = pci 1002:7312     # Navi 10

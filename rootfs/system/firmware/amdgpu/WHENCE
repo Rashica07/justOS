@@ -16,6 +16,8 @@ stoney), of Polaris the *_2 files where there are two. The *_mec2 files are
 identical to *_mec or not used, and fiji_mc is not used, so they are not here.
 For GCN 2 (bonaire, hawaii, kaveri, kabini, mullins), without the power
 manager's *_smc, which the video BIOS starts.
+For GCN 1 (tahiti, pitcairn, verde, oland) likewise, with si58_mc for the
+memory of some of those cards.
 And what the monitors of the RX 7000 and of the Ryzen 6000 and newer need: the
 display microcontroller's firmware (*_dmcub) and what the security processor
 takes first (*_sos, *_toc).
@@ -24,7 +26,7 @@ Source: linux-firmware, https://gitlab.com/kernel-firmware/linux-firmware
 Branch: main, fetched 2026-12-20 (the *_dmcub, *_toc and psp_13_0_* files
 2026-12-22, dcn_3_5_dmcub and psp_14_0_0_toc and those for graphics inside
 processors, navi1*, gc_11_*, sdma_6_*, smu_13_*, vega*, raven*, picasso,
-bonaire, hawaii, kaveri, kabini, mullins, tonga, fiji, polaris*, vegam, carrizo, stoney, renoir and green_sardine 2026-12-23). Files not modified.
+tahiti, pitcairn, verde, oland, si58_mc, bonaire, hawaii, kaveri, kabini, mullins, tonga, fiji, polaris*, vegam, carrizo, stoney, renoir and green_sardine 2026-12-23). Files not modified.
 Licence: LICENSE.amdgpu
 
 File: amdgpu/beige_goby_ce.bin
@@ -377,6 +379,16 @@ File: amdgpu/navy_flounder_smc.bin
   sha256 8c9642ce854447f6ec453b1679e34b6c961cd481eaf01f9295d25710b88bdc78
 File: amdgpu/navy_flounder_sos.bin
   sha256 bdb7342c92b218dc56ffcfb8cbc06d6f3e1e8eedfe7f4ae27393c42247f34751
+File: amdgpu/oland_ce.bin
+  sha256 04027c3a7c875aaf581ca438ae5ff93ec90002e0e057dc107e7b47048331ee3c
+File: amdgpu/oland_mc.bin
+  sha256 c7ea90b96507193d7cdfcda50145ea69f67bb38804664bfd4490e790f483002a
+File: amdgpu/oland_me.bin
+  sha256 87617358bb876187786c422c3456fef1d072e6532382ecace0847259045131cb
+File: amdgpu/oland_pfp.bin
+  sha256 1beadbc0b81464c8a85b9e2d981fb83f03ec11c365034332a978b94a6785148f
+File: amdgpu/oland_rlc.bin
+  sha256 012b8e872a0d6dbd718d5fcba462ba088ac39289dd6b8b66cce886698ff9314b
 File: amdgpu/picasso_ce.bin
   sha256 7770a26a59c84048f109765410d64dbfdefc313a448a400b92fabcee3f4eff7a
 File: amdgpu/picasso_gpu_info.bin
@@ -395,6 +407,16 @@ File: amdgpu/picasso_rlc_am4.bin
   sha256 919c8a8d0d9fe0bd02129173f235efb63cebbe7014c9e32de088c6485cf61410
 File: amdgpu/picasso_sdma.bin
   sha256 c7f19468456f1054fb7858f9bce82ce7245c455fe7e049f9e9397989d104372d
+File: amdgpu/pitcairn_ce.bin
+  sha256 04027c3a7c875aaf581ca438ae5ff93ec90002e0e057dc107e7b47048331ee3c
+File: amdgpu/pitcairn_mc.bin
+  sha256 620ba6469d8c0fe6948733d1a7743d8b96585bcb98d8ee118adaed45e9aa46f9
+File: amdgpu/pitcairn_me.bin
+  sha256 87617358bb876187786c422c3456fef1d072e6532382ecace0847259045131cb
+File: amdgpu/pitcairn_pfp.bin
+  sha256 aabdb871219fe135cb125c4e38adababdd27a02519324f5534abc00f46b24b5b
+File: amdgpu/pitcairn_rlc.bin
+  sha256 929f722b65558862b24569f1397ba1f9db2ef301b66440533ebed0a2195ee92c
 File: amdgpu/polaris10_ce_2.bin
   sha256 790ca90f5afa001a858909619a222442bfaec1a1f63c47396d21e0097609e24a
 File: amdgpu/polaris10_k2_smc.bin
@@ -547,6 +569,8 @@ File: amdgpu/sdma_6_0_3.bin
   sha256 d47ac4db523aa35d77b27d57c35d4c04f431229dec6c0d667c36d98b985a6933
 File: amdgpu/sdma_6_1_0.bin
   sha256 85f9f3714de68eee74cdf4852d709bc36a5c73a00e943b707bc2ce10d6b7bab4
+File: amdgpu/si58_mc.bin
+  sha256 5c97da8a26fd772be3a0f4dd7c244074e55b41d18cf4fff2d4a96640070fec9b
 File: amdgpu/sienna_cichlid_ce.bin
   sha256 156769265ed26c8cb14902a13e14871732245daeffb793bdf394c1bd3de76f00
 File: amdgpu/sienna_cichlid_me.bin
@@ -583,6 +607,16 @@ File: amdgpu/stoney_rlc.bin
   sha256 ab7d3f9c47d9763795d267a0d51722c89f5a2042aba232db575f4c86eb5638c6
 File: amdgpu/stoney_sdma.bin
   sha256 c23d03726ffdfb1fe253cfbfe36ab82ce5e69bede0d6c4157de71edb967a5fbb
+File: amdgpu/tahiti_ce.bin
+  sha256 04027c3a7c875aaf581ca438ae5ff93ec90002e0e057dc107e7b47048331ee3c
+File: amdgpu/tahiti_mc.bin
+  sha256 d33b357cce7af8eabea0fa22197131e7a337fd4201a8cff96ad288cd882af533
+File: amdgpu/tahiti_me.bin
+  sha256 87617358bb876187786c422c3456fef1d072e6532382ecace0847259045131cb
+File: amdgpu/tahiti_pfp.bin
+  sha256 aabdb871219fe135cb125c4e38adababdd27a02519324f5534abc00f46b24b5b
+File: amdgpu/tahiti_rlc.bin
+  sha256 46da3468097bb48a24ba47d0cc883695752d8e4f1d333c8a8bdb6e339894bac3
 File: amdgpu/tonga_ce.bin
   sha256 b4af0f8d8d3600f4b91b3e7e3021f7fa77eb539bbf6346d4e07d0b47311f6bf7
 File: amdgpu/tonga_k_smc.bin
@@ -699,6 +733,16 @@ File: amdgpu/vegam_sdma1.bin
   sha256 477f1eb3a796c1248f38fb98ff389e9bb49d7cae746556055484a60668f509a2
 File: amdgpu/vegam_smc.bin
   sha256 d6d422d2717b59bb7e23597157c2d6978b066475b4872045aff4702f2fee95eb
+File: amdgpu/verde_ce.bin
+  sha256 04027c3a7c875aaf581ca438ae5ff93ec90002e0e057dc107e7b47048331ee3c
+File: amdgpu/verde_mc.bin
+  sha256 879c3e9460b7d278258bd5e3cd99fba53be81d4f5cc2556e7eb5efc29f236313
+File: amdgpu/verde_me.bin
+  sha256 7bcda47e186e575668e51a6fd02c086ad122f7d79e69f3b57a109b11fb11e073
+File: amdgpu/verde_pfp.bin
+  sha256 a76ae8ae9e7c32118247a23fdc53086f1c91026dca87b732d39893b33873158e
+File: amdgpu/verde_rlc.bin
+  sha256 50c69aef44d0047e49b124937edd001d5828b3fa3e00aceebc78af48a5760fa0
 File: amdgpu/yellow_carp_ce.bin
   sha256 bd1fd7a357d7c9aa489469166435aa2d3e2ee1b324d4be35e9a648c794281674
 File: amdgpu/yellow_carp_dmcub.bin

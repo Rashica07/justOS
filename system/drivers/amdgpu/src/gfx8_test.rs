@@ -12,7 +12,8 @@ pub(crate) struct Fake {
     pub writes: Vec<(u32, u32)>,
 }
 
-const PER_ENGINE: [u32; 6] = [
+const PER_ENGINE: [u32; 7] = [
+    crate::gc060::SPI_STATIC_THREAD_MGMT_3,
     g::CC_RB_BACKEND_DISABLE,
     g::GC_USER_RB_BACKEND_DISABLE,
     g::CC_GC_SHADER_ARRAY_CONFIG,
@@ -25,7 +26,9 @@ impl Fake {
     fn at(&self, reg: u32) -> (u32, u32) {
         let index = |r| self.regs.get(&(r, 0)).copied().unwrap_or(0);
         if PER_ENGINE.contains(&reg) {
-            (reg, get(index(g::GRBM_GFX_INDEX), g::GRBM_GFX_INDEX__SE_INDEX))
+            // GCN 1 has it elsewhere; a chip only ever writes one.
+            let at = index(g::GRBM_GFX_INDEX) | index(crate::gc060::GRBM_GFX_INDEX);
+            (reg, get(at, g::GRBM_GFX_INDEX__SE_INDEX) | get(at, crate::gc060::GRBM_GFX_INDEX__SH_INDEX) << 8)
         } else if reg == g::SH_MEM_CONFIG || reg == g::SH_MEM_BASES {
             (reg, get(index(g::SRBM_GFX_CNTL), g::SRBM_GFX_CNTL__VMID))
         } else {
@@ -58,17 +61,17 @@ impl Card for Fake {
 
 #[test]
 fn chips() {
-    // Every chip here is one whose monitors are driven, of GFX 7 or 8.
+    // Every chip here is one whose monitors are driven, of GFX 6 to 8.
     let mut seen = 0;
     for id in 0..=u16::MAX {
         let gc = crate::older(id).map(|ips| crate::find_ip(&ips, crate::hwid::GC).unwrap().version);
-        if gc.is_some_and(|v| v.0 == 7 || v.0 == 8) {
+        if gc.is_some_and(|v| (6..=8).contains(&v.0)) {
             assert!(island(id).is_some(), "{id:#x}");
             seen += 1;
         }
         if let Some(chip) = island(id) {
             assert!(gc.is_none_or(|v| u32::from(v.0) == chip.version().0), "{id:#x}");
-            assert_eq!(chip.gcn2(), chip.version().0 == 7);
+            assert_eq!((chip.gcn1(), chip.gcn2()), (chip.version().0 == 6, chip.version().0 == 7));
         }
     }
     assert!(seen > 100, "{seen}");
@@ -143,7 +146,7 @@ fn engine_constants() {
         c.regs.insert((reg, se), field(0, g::CC_GC_SHADER_ARRAY_CONFIG__INACTIVE_CUS, 1 << se));
     }
     let s = constants(&mut c, Island::Tonga, &info);
-    assert_eq!(s.units, [0xfe, 0xfd, 0xfb, 0xf7]);
+    assert_eq!(s.units, [0xfe, 0, 0, 0, 0xfd, 0, 0, 0, 0xfb, 0, 0, 0, 0xf7, 0, 0, 0]);
     assert_eq!(s.backends, 0xff);
     assert_eq!(s.addr_config, 0x2201_1003 & !g::GB_ADDR_CONFIG__ROW_SIZE | field(0, g::GB_ADDR_CONFIG__ROW_SIZE, 2));
     assert_eq!([g::GB_ADDR_CONFIG, g::HDP_ADDR_CONFIG, g::DMIF_ADDR_CALC].map(|r| c.reg(r)), [s.addr_config; 3]);
@@ -228,17 +231,17 @@ fn memory_and_tables() {
     );
 
     // A fault is told once.
-    assert!(fault(&mut c).is_none());
+    assert!(fault(&mut c, Island::Tonga).is_none());
     let status = field(0, g::VM_CONTEXT1_PROTECTION_FAULT_STATUS__VMID, 5)
         | field(0, g::VM_CONTEXT1_PROTECTION_FAULT_STATUS__MEMORY_CLIENT_RW, 1)
         | field(0, g::VM_CONTEXT1_PROTECTION_FAULT_STATUS__PROTECTIONS, 1);
     c.regs.insert((g::VM_CONTEXT1_PROTECTION_FAULT_STATUS, 0), status);
     c.regs.insert((g::VM_CONTEXT1_PROTECTION_FAULT_ADDR, 0), 0x1234);
     c.regs.insert((g::VM_CONTEXT1_PROTECTION_FAULT_MCCLIENT, 0), 0x5443_3030);
-    assert_eq!(fault(&mut c), Some((0x123_4000, 5, *b"TC00", true, 1)));
+    assert_eq!(fault(&mut c, Island::Tonga), Some((0x123_4000, 5, *b"TC00", true, 1)));
     assert_eq!(c.reg(g::VM_CONTEXT1_CNTL2) & 1, 1);
 
-    sparse(&mut c);
+    sparse(&mut c, Island::Tonga);
     assert_eq!(c.reg(g::VM_PRT_APERTURE0_LOW_ADDR + 3), 0x200);
     assert_eq!(c.reg(g::VM_PRT_APERTURE0_HIGH_ADDR), 0xff_fe00);
 }
@@ -256,7 +259,7 @@ fn rings() {
     assert_eq!(c.reg(g::CP_RB0_CNTL) & g::CP_RB0_CNTL__RB_RPTR_WR_ENA, 0);
     assert_eq!(c.reg(g::CP_ME_CNTL), 0);
     assert!(c.when(g::CP_RB0_BASE, 0xf400_1100) < c.when(g::CP_ME_CNTL, 0));
-    halt(&mut c);
+    halt(&mut c, Island::Tonga);
     assert_eq!(c.reg(g::CP_ME_CNTL), HALTS);
 
     start_sdma(&mut c, Island::Tonga, &ring(0x400), 0x2201_1073);
@@ -266,7 +269,7 @@ fn rings() {
     assert_eq!(get(cntl, g::SDMA0_GFX_RB_CNTL__RPTR_WRITEBACK_ENABLE), 1);
     assert_eq!(c.reg(g::SDMA0_TILING_CONFIG), 0x70);
     assert_eq!(get(c.reg(g::SDMA0_F32_CNTL), g::SDMA0_F32_CNTL__HALT), 0);
-    stop_sdma(&mut c);
+    stop_sdma(&mut c, Island::Tonga);
     assert_eq!(get(c.reg(g::SDMA0_F32_CNTL), g::SDMA0_F32_CNTL__HALT), 1);
 
     stop_rlc(&mut c, Island::Tonga, &Island::Tonga.info(None).unwrap());
@@ -280,8 +283,8 @@ fn rings() {
 
 #[test]
 fn packets() {
-    assert_eq!(sdma_write(0xf4_0010_1000, 9), [2, 0x10_1000, 0xf4, 1, 9]);
-    assert_eq!(sdma_zero(0xf4_0010_1000, 0x1000), [0xb, 0x10_1000, 0xf4, 0, 0x1000]);
+    assert_eq!(sdma_write(Island::Tonga, 0xf4_0010_1000, 9), [2, 0x10_1000, 0xf4, 1, 9]);
+    assert_eq!(sdma_zero(Island::Tonga, 0xf4_0010_1000, 0x1000), [0xb, 0x10_1000, 0xf4, 0, 0x1000]);
     let made = |f: &dyn Fn(&mut Pm4)| {
         let mut p = Pm4::new();
         f(&mut p);
@@ -293,7 +296,7 @@ fn packets() {
     assert_eq!(f[..6], [0xc004_4700, 0x3_8514, 0x12_4040, 0x2000_00f4, 6, 0]);
     assert_eq!(f[10], 7);
     // The root is a page number.
-    let v = made(&|p| p.vm_flush8(9, 0xf4_1234_5000));
+    let v = made(&|p| p.vm_flush8(Island::Tonga, 9, 0xf4_1234_5000));
     let at = |v: &[u32], x: u32| v.iter().position(|w| *w == x);
     assert!(at(&v, root_register(9)).unwrap() < at(&v, 0xf41_2345).unwrap());
     assert!(at(&v, 0xf41_2345).unwrap() < at(&v, 1 << 9).unwrap());
@@ -302,8 +305,8 @@ fn packets() {
     for chip in [Island::Tonga, Island::Stoney, Island::Hawaii] {
         let w = made(&|p| {
             p.clear_state8(chip);
-            p.vm_flush8(1, 0);
-            p.hdp_flush8();
+            p.vm_flush8(Island::Tonga, 1, 0);
+            p.hdp_flush8(Island::Tonga);
             p.vgt_flush8();
             p.mem_sync8(chip);
             p.fence8(chip, 0, 1);

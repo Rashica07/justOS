@@ -1,7 +1,7 @@
 //! The driver for AMD Radeon RX 6000 graphics (RDNA2: Navi 21, 22, 23, 24),
 //! RX 5000 (RDNA1: Navi 10, 12, 14), RX 7000 (RDNA3), RX Vega and Radeon VII,
-//! those inside the Ryzen 2000 to 9000 and AI 9 (Strix Point), and GCN 2
-//! to 4: R7 260, R9 285 to 390 and Fury, RX 400 and 500, Kaveri, Kabini,
+//! those inside the Ryzen 2000 to 9000 and AI 9 (Strix Point), and GCN 1
+//! to 4: HD 7700 to 7900, R7, R9 and Fury, RX 400 and 500, Kaveri, Kabini,
 //! Mullins, Carrizo and Stoney (`eighth.rs`).
 //!
 //! What it does today:
@@ -53,7 +53,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Pci, Stat
 
 justdrv::driver! {
     name: "amdgpu",
-    version: "0.19.0",
+    version: "0.20.0",
     probe: probe,
 }
 
@@ -307,7 +307,7 @@ unsafe extern "C" fn other_worker(ctx: *mut c_void) {
     }
 }
 
-/// Other AMD graphics (older GCN, RDNA4): the generation from the discovery
+/// Other AMD graphics (RDNA4, what has no monitors): the generation from the discovery
 /// table, and the screen.
 fn probe_other(dev: &DeviceInfo) -> Status {
     let older = amd_gpu::older(dev.device);

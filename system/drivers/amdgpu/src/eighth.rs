@@ -1,8 +1,8 @@
-//! GCN 2 to 4 (Radeon R7 260, R9 285 to 390 and Fury, RX 400 and 500, the
-//! Ryzens' predecessors): brings up what the graphics engine needs, in the order of
-//! Linux's `vi.c` and `cik.c`. No PSP: the driver hands the firmware to the
-//! memory controller and to the power manager itself, on GCN 2 (`gfx7.rs`) to
-//! every engine.
+//! GCN 1 to 4 (Radeon HD 7700 to 7900, R7 240 to 360, R9 270 to 390 and Fury,
+//! RX 400 and 500, the Ryzens' predecessors): brings up what the graphics
+//! engine needs, in the order of Linux's `vi.c`, `cik.c` and `si.c`. No PSP:
+//! the driver hands the firmware to the memory controller and to the power
+//! manager itself, on GCN 1 and 2 (`gfx6.rs`, `gfx7.rs`) to every engine.
 
 use alloc::format;
 use alloc::string::String;
@@ -10,7 +10,7 @@ use alloc::vec::Vec;
 
 use amd_gpu::atom::{self, Atom};
 use amd_gpu::gfx8::{self, Island};
-use amd_gpu::{gc080, gfx7, smu7, Chip};
+use amd_gpu::{gc060, gc080, gfx6, gfx7, smu7, Chip};
 use justdrv::{Mmio, Pci};
 
 use crate::{engine, heads, Card, Regs, Shared, Vram, AREA, IMAGES, SCRATCH, SDMA_RING, SDMA_WB, SHARED};
@@ -78,16 +78,22 @@ pub fn bring_up(card: &Card, r: Regs, chip: Island, mem: u64, start: u64) -> Res
     justdrv::info!("amdgpu stage 5: the memory controller runs; video memory at {first:#x}..{end:#x}");
 
     // Stage 7: the power manager, which loads the other engines' firmware;
-    // on GCN 2 the driver does.
+    // on GCN 1 and 2 the driver does.
     let files = smu7::Files::open(chip, load).map_err(|e| format!("stage 4 failed: {e}"))?;
     gfx8::stop_rlc(c, chip, &info);
     if let Some(name) = smu7::smu_file(c, chip, device, revision) {
         smu7::start(c, chip, &need(&name)?).map_err(|e| format!("stage 6 failed: {e}"))?;
     }
     let failed = |e| format!("stage 7 failed: {e}");
-    if chip.gcn2() {
-        gfx8::stop_sdma(c);
-        gfx8::halt(c);
+    if chip.gcn1() {
+        gfx8::stop_sdma(c, chip);
+        gfx8::halt(c, chip);
+        gfx6::load_rlc(c, &files.rlc).map_err(failed)?;
+        gfx6::load_ring(c, &files.pfp, &files.ce, &files.me).map_err(failed)?;
+        justdrv::info!("amdgpu stage 7: the firmware of {} is loaded", chip.code_name());
+    } else if chip.gcn2() {
+        gfx8::stop_sdma(c, chip);
+        gfx8::halt(c, chip);
         gfx7::load_rlc(c, chip, &files.rlc).map_err(failed)?;
         gfx7::load_sdma(c, &files.sdma).map_err(failed)?;
         gfx7::load_ring(c, &files.pfp, &files.ce, &files.me).map_err(failed)?;
@@ -110,17 +116,20 @@ pub fn bring_up(card: &Card, r: Regs, chip: Island, mem: u64, start: u64) -> Res
     const SEEN: u64 = SDMA_WB + 0x10;
     let ring = gfx8::Ring { at: vm.mc(SDMA_RING), dwords: 0x400, rptr: vm.mc(SDMA_WB), wptr: vm.mc(SDMA_WB + 8) };
     gfx8::start_sdma(c, chip, &ring, shape.addr_config);
-    vm.put32s(SDMA_RING, &gfx8::sdma_write(vm.mc(SEEN), 0xdead_beef));
+    // Rounded up with what does nothing.
+    let mut p = gfx8::sdma_write(chip, vm.mc(SEEN), 0xdead_beef).to_vec();
+    p.resize(16, gfx8::sdma_nop(chip));
+    vm.put32s(SDMA_RING, &p);
     let _ = vm.get32(SDMA_RING);
     r.hdp_flush();
-    // Rounded up with zeros, which do nothing.
-    r.wr(gc080::SDMA0_GFX_RB_WPTR, 16 << 2);
+    r.wr(gfx8::sdma_wptr(chip), 16 << 2);
     let seen = justdrv::wait_until(1000, || {
         r.hdp_invalidate();
         vm.get32(SEEN) == 0xdead_beef
     });
     if !seen {
-        return Err(format!("stage 8 failed: SDMA engine 0 wrote nothing (status {:#x})", r.rd(gc080::SDMA0_STATUS_REG)));
+        let status = if chip.gcn1() { gc060::DMA_STATUS_REG } else { gc080::SDMA0_STATUS_REG };
+        return Err(format!("stage 8 failed: SDMA engine 0 wrote nothing (status {:#x})", r.rd(status)));
     }
     justdrv::info!("amdgpu stage 8: SDMA0 wrote 0xdeadbeef");
 
