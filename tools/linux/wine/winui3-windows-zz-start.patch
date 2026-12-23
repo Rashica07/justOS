@@ -48,7 +48,7 @@ diff --git a/dlls/twinapi.appcore/core_application.c b/dlls/twinapi.appcore/core
 new file mode 100644
 --- /dev/null
 +++ b/dlls/twinapi.appcore/core_application.c
-@@ -0,0 +1,328 @@
+@@ -0,0 +1,357 @@
 +/* WinRT Windows.ApplicationModel.Core.CoreApplication implementation
 + *
 + * This library is free software; you can redistribute it and/or
@@ -71,22 +71,29 @@ new file mode 100644
 +WINE_DEFAULT_DEBUG_CHANNEL(twinapi);
 +
 +/* What the Windows App SDK registers its last handler of errors with; in no
-+ * public header, and only an IUnknown. The program's errors are its own here:
-+ * no event comes. */
++ * public header. The program's errors are its own here: no event comes. Of its
++ * other methods only the places are known: one that is called says which. */
 +static const GUID IID_ICoreApplicationFinalUnhandledError =
 +    {0x17b0e613, 0x942a, 0x422d, {0x90, 0x4c, 0xf9, 0x0d, 0xc7, 0x1a, 0x7d, 0xae}};
 +
 +typedef struct ICoreApplicationFinalUnhandledError ICoreApplicationFinalUnhandledError;
++
++#define FINAL_ERROR_METHODS 64
 +
 +struct ICoreApplicationFinalUnhandledErrorVtbl
 +{
 +    HRESULT (WINAPI *QueryInterface)( ICoreApplicationFinalUnhandledError *iface, REFIID iid, void **out );
 +    ULONG (WINAPI *AddRef)( ICoreApplicationFinalUnhandledError *iface );
 +    ULONG (WINAPI *Release)( ICoreApplicationFinalUnhandledError *iface );
++    HRESULT (WINAPI *GetIids)( ICoreApplicationFinalUnhandledError *iface, ULONG *iid_count, IID **iids );
++    HRESULT (WINAPI *GetRuntimeClassName)( ICoreApplicationFinalUnhandledError *iface, HSTRING *class_name );
++    HRESULT (WINAPI *GetTrustLevel)( ICoreApplicationFinalUnhandledError *iface, TrustLevel *trust_level );
++    void *unknown_6[5];
 +    HRESULT (WINAPI *add_FinalUnhandledErrorDetected)( ICoreApplicationFinalUnhandledError *iface, IUnknown *handler,
 +                                                       EventRegistrationToken *token );
 +    HRESULT (WINAPI *remove_FinalUnhandledErrorDetected)( ICoreApplicationFinalUnhandledError *iface,
 +                                                          EventRegistrationToken token );
++    void *unknown_13[FINAL_ERROR_METHODS - 13];
 +};
 +
 +struct ICoreApplicationFinalUnhandledError
@@ -331,21 +338,7 @@ new file mode 100644
 +    unhandled_error_remove_UnhandledErrorDetected,
 +};
 +
-+static HRESULT WINAPI final_error_QueryInterface( ICoreApplicationFinalUnhandledError *iface, REFIID iid, void **out )
-+{
-+    struct factory *impl = CONTAINING_RECORD( iface, struct factory, ICoreApplicationFinalUnhandledError_iface );
-+    return IActivationFactory_QueryInterface( &impl->IActivationFactory_iface, iid, out );
-+}
-+
-+static ULONG WINAPI final_error_AddRef( ICoreApplicationFinalUnhandledError *iface )
-+{
-+    return 2;
-+}
-+
-+static ULONG WINAPI final_error_Release( ICoreApplicationFinalUnhandledError *iface )
-+{
-+    return 1;
-+}
++DEFINE_IINSPECTABLE( final_error, ICoreApplicationFinalUnhandledError, struct factory, IActivationFactory_iface )
 +
 +static HRESULT WINAPI final_error_add_FinalUnhandledErrorDetected( ICoreApplicationFinalUnhandledError *iface, IUnknown *handler, EventRegistrationToken *token )
 +{
@@ -357,14 +350,50 @@ new file mode 100644
 +    return remove_handler( "FinalUnhandledErrorDetected", token );
 +}
 +
++#define UNKNOWN(n) \
++static HRESULT WINAPI unknown_##n( ICoreApplicationFinalUnhandledError *iface, void *a, void *b, void *c ) \
++{ \
++    FIXME( "method %d: iface %p, %p, %p, %p stub!\n", n, iface, a, b, c ); \
++    return E_NOTIMPL; \
++}
++UNKNOWN(6) UNKNOWN(7) UNKNOWN(8) UNKNOWN(9) UNKNOWN(10) UNKNOWN(13)
++UNKNOWN(14) UNKNOWN(15) UNKNOWN(16) UNKNOWN(17) UNKNOWN(18) UNKNOWN(19)
++UNKNOWN(20) UNKNOWN(21) UNKNOWN(22) UNKNOWN(23) UNKNOWN(24) UNKNOWN(25)
++UNKNOWN(26) UNKNOWN(27) UNKNOWN(28) UNKNOWN(29) UNKNOWN(30) UNKNOWN(31)
++UNKNOWN(32) UNKNOWN(33) UNKNOWN(34) UNKNOWN(35) UNKNOWN(36) UNKNOWN(37)
++UNKNOWN(38) UNKNOWN(39) UNKNOWN(40) UNKNOWN(41) UNKNOWN(42) UNKNOWN(43)
++UNKNOWN(44) UNKNOWN(45) UNKNOWN(46) UNKNOWN(47) UNKNOWN(48) UNKNOWN(49)
++UNKNOWN(50) UNKNOWN(51) UNKNOWN(52) UNKNOWN(53) UNKNOWN(54) UNKNOWN(55)
++UNKNOWN(56) UNKNOWN(57) UNKNOWN(58) UNKNOWN(59) UNKNOWN(60) UNKNOWN(61)
++UNKNOWN(62) UNKNOWN(63)
++#undef UNKNOWN
++
 +static const struct ICoreApplicationFinalUnhandledErrorVtbl final_error_vtbl =
 +{
 +    final_error_QueryInterface,
 +    final_error_AddRef,
 +    final_error_Release,
++    /* IInspectable methods */
++    final_error_GetIids,
++    final_error_GetRuntimeClassName,
++    final_error_GetTrustLevel,
 +    /* ICoreApplicationFinalUnhandledError methods */
++    {
++        unknown_6, unknown_7, unknown_8, unknown_9, unknown_10,
++    },
 +    final_error_add_FinalUnhandledErrorDetected,
 +    final_error_remove_FinalUnhandledErrorDetected,
++    {
++        unknown_13, unknown_14, unknown_15, unknown_16, unknown_17, unknown_18,
++        unknown_19, unknown_20, unknown_21, unknown_22, unknown_23, unknown_24,
++        unknown_25, unknown_26, unknown_27, unknown_28, unknown_29, unknown_30,
++        unknown_31, unknown_32, unknown_33, unknown_34, unknown_35, unknown_36,
++        unknown_37, unknown_38, unknown_39, unknown_40, unknown_41, unknown_42,
++        unknown_43, unknown_44, unknown_45, unknown_46, unknown_47, unknown_48,
++        unknown_49, unknown_50, unknown_51, unknown_52, unknown_53, unknown_54,
++        unknown_55, unknown_56, unknown_57, unknown_58, unknown_59, unknown_60,
++        unknown_61, unknown_62, unknown_63,
++    },
 +};
 +
 +static struct factory factory =
