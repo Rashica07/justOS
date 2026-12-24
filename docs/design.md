@@ -182,7 +182,8 @@ Tutti in `justkit::Kit`. Il kernel li usa con `ui::kit()`, i programmi con
 | `alert`, `tag`, `pill` | stati | vedi *Stati* |
 | `toast` | una conferma che passa | pillola di vetro |
 | `empty` | un elenco vuoto | bordo tratteggiato, icona, titolo, spiegazione |
-| `spinner`, `bar` | attesa, avanzamento | un giro ogni 0,8 s |
+| `spinner` | attesa | un giro ogni 0,8 s |
+| `bar` | avanzamento | si riempie in proporzione, senza animazione |
 
 Stati di ogni controllo: sotto il puntatore più chiaro (i pulsanti salgono di
 un'unità), scelto con un riflesso in alto, disabilitato al 40 %
@@ -202,7 +203,8 @@ Due famiglie.
 **Simboli dell'interfaccia: [Lucide](https://lucide.dev).** Si chiamano per
 nome (`icon("wifi")`), con i nomi di lucide.dev; la tabella è
 `system/libs/arcc-core/src/ui/icons.rs`.
-- Un colore solo, quello del testo accanto.
+- Un colore solo, di regola quello del testo accanto. Nelle righe (`row`)
+  no: l'icona è `#BBBBBB` (`ROW_ICON`) e la freccia è `faint()`.
 - Misure usate dai componenti: 16 nei campi, 18 nei pulsanti e nei gruppi, 20
   nelle righe, 26 nel pulsante galleggiante (`fab`), 13 nei tag.
 - Le cifre dell'orologio e qualche disegno della scrivania sono invece a pixel
