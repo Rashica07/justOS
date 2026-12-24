@@ -177,10 +177,13 @@ def _():
 
 @icon("recorder")
 def _():
-    tile("#56575c", "#2f3034")
-    sign(rr(2.0, 3.9, 1.0, 0, 1.05), satin("#ff6459"), 0, "Microfono")
-    pts = [(-2.15, .75)] + arc_pts(2.15, 180, 360, 0, .3) + [(2.15, .75)]
-    sign(union(line(pts, .62), line([(0, -1.9), (0, -3.0)], .62)), white(), 0, "Sostegno")
+    # A voice being recorded; the red line is now.
+    tile("#5b5c62", "#2f3035")
+    for i, h in enumerate((1.0, 2.3, 1.5, 3.6, 2.2)):
+        sign(rr(.5, h, .25, -3.2 + i * .8, 0), white(), 0, "Voce")
+    for i in range(3):
+        sign(circ(.25, 1.6 + i * .8, 0), satin("#8b8d97"), 0, "Silenzio")
+    sign(union(line([(.85, -2.5), (.85, 2.4)], .32), circ(.5, .85, 2.6)), satin("#ff5a55"), .06, "Adesso")
 
 
 @icon("emoji")
