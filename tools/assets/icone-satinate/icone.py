@@ -109,6 +109,42 @@ def _():
     sign(line([(-.55, -2.25), (.55, 2.25)], .88), satin("#a4a6b0", "#8f919b", (2, -2)), .05, "Barra")
 
 
+@icon("photos")
+def _():
+    # Grey mountains as wide as the tile, an orange sun.
+    def peak(*pts):
+        return soften(Polygon(pts), .45)
+    tile("#ffffff", "#f1f3f7")
+    sign(circ(1.05, 1.35, 1.55), satin("#ff9a45", "#ff7a2b", (2.6, .5)), 0, "Sole")
+    part(peak((-8, -9), (-8, -3.4), (-1.45, 1.75), (4.2, -4.0), (4.2, -9)), satin("#a9acb7", "#8d909c", (1.6, -4)), .04, "Monte")
+    part(peak((-3.6, -9), (-3.2, -5.2), (1.9, -.75), (8, -5.6), (8, -9)), satin("#6d6f79", "#4b4c51", (-.8, -4.2)), .12, "Monte davanti")
+
+
+@icon("activity")
+def _():
+    # The graph of the load, as wide as the tile.
+    tile("#5b5c62", "#2f3035")
+    q = (bez((-6, -1.6), (-4.4, -1.6), (-3.6, -1.3), (-2.6, -.4), 20) + bez((-2.6, -.4), (-1.6, .6), (-1.2, 2.0), (-.5, 1.7), 20)[1:]
+         + bez((-.5, 1.7), (.3, 1.3), (.3, -1.4), (1.2, -1.3), 20)[1:] + bez((1.2, -1.3), (2.0, -1.2), (2.4, .9), (6, 2.2), 20)[1:])
+    part(Polygon([(-6, -9)] + q + [(6, -9)]), satin("#2f9e63", "#256f49", (1.8, -4.2)), .02, "Area")
+    part(line(q, .62), satin("#5bf09a"), .1, "Linea")
+
+
+@icon("window")
+def _():
+    # A program without an icon of its own: a plain box.
+    tile("#ffffff")
+    w, h = 2.75 * math.cos(math.radians(30)), 2.75
+
+    def face(pts, top, bottom):
+        sign(soften(Polygon([(x * w, y * h) for x, y in pts]).buffer(-.08), .12), satin(top, bottom, (2, -2.8)), 0, "Faccia")
+    face([(0, 1.05), (1, .55), (0, .05), (-1, .55)], "#d3d6df", "#c3c6d0")
+    face([(-1, .55), (0, .05), (0, -1.05), (-1, -.55)], "#a9acb7", "#8d909c")
+    face([(1, .55), (0, .05), (0, -1.05), (1, -.55)], "#74767f", "#5b5c62")
+    label = [(.52, .02), (.8, .16), (.8, -.12), (.52, -.26)]
+    sign(soften(Polygon([(x * w, y * h) for x, y in label]), .06), satin("#ff8a35"), .1, "Etichetta")
+
+
 @icon("disks")
 def _():
     # An external drive, from the front.
@@ -233,17 +269,6 @@ def _():
     sign(soften(union(rr(3.1, 1.08, .3, -1.6, .15), rr(1.08, 3.1, .3, -1.6, .15)), .1), white(), 0, "Croce")
     sign(circ(.78, 1.35, -.75), white(), 0, "Tasto")
     sign(circ(.78, 2.55, 1.0), satin("#ffe45e"), 0, "Tasto")
-
-
-@icon("window")
-def _():
-    # The tile is the window.
-    tile("#74a8ff", "#5a8dfb")
-    part(box(-FAR, -FAR, FAR, 1.75), white(), .04, "Contenuto")
-    for i in range(3):
-        sign(circ(.38, -2.3 + i * 1.15, 2.85), white(), 0, "Tasto")
-    sign(rr(4.6, .7, .35, -.35, .25), satin("#c9d6ee"), .04, "Riga")
-    sign(rr(3.0, .7, .35, -1.15, -1.25), satin("#c9d6ee"), .04, "Riga")
 
 
 @icon("screenshot")
