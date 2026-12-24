@@ -355,18 +355,19 @@ def _():
 
 
 def folder():
-    """The folder of the File app, in blue, on its own."""
-    x, top, bot = 4.23, 3.3, -3.4
-    back = Polygon([(-x, bot + .9), (-x, top), (-1.35, top)] + bez((-1.35, top), (-.55, top), (-.55, top - .95), (.3, top - .95), 16) + [(x, top - .95), (x, bot + .9)])
-    solid(back.buffer(-.6, join_style="mitre").buffer(.6, quad_segs=24), -1.0, 1.0, satin("#4a92fb", "#3a7df5"), EDGE, "Dietro")
-    solid(rr(2 * x, 4.75, .85, 0, bot + 2.375), -1.0, 1.08, satin("#86ccff", "#58a4ff", (1.4, bot)), EDGE, "Davanti")
+    """The classic folder: its tab behind, a plain front."""
+    x, top, low = 4.2, 3.45, -3.0
+    back = Polygon([(-x, low), (-x, top), (-1.8, top)] + bez((-1.8, top), (-1.25, top), (-1.15, top - .75), (-.55, top - .75)) + [(x, top - .75), (x, low)])
+    solid(back.buffer(-.5, join_style="mitre").buffer(.5, quad_segs=24), -1.0, 1.0, satin("#3f9df2", "#2f86e6"), .12, "Dietro")
+    solid(rr(2 * x, 5.55, .5, 0, -.675), -1.0, 1.14, satin("#7ccaff", "#4ba3f7", (2.1, -3.45)), .12, "Davanti")
 
 
 def on_folder(name):
+    """A folder with a white symbol on its front."""
     def add(f):
         def draw():
             folder()
-            sign(move(f(), 0, -1.02), satin("#f2fbff"), .07)
+            sign(move(f(), 0, -.7), white(), .13)
         ICONS[name] = draw
         return draw
     return add
@@ -377,39 +378,43 @@ icon("folder")(folder)
 
 @on_folder("folder-home")
 def _():
-    s = Polygon([(-1.75, .15), (0, 1.75), (1.75, .15), (1.35, .15), (1.35, -1.5), (-1.35, -1.5), (-1.35, .15)])
-    return soften(union(s.buffer(.06), s), .16) - rr(.85, 1.7, .3, 0, -1.4)
+    house = Polygon([(-2.0, .2), (0, 1.95), (2.0, .2), (1.45, .2), (1.45, -1.6), (-1.45, -1.6), (-1.45, .2)])
+    return soften(house.buffer(.06), .16) - rr(.95, 1.9, .3, 0, -1.35)
 
 
 @on_folder("folder-desktop")
 def _():
-    return union(rr(3.7, 2.2, .45, 0, .4), rr(2.0, .5, .25, 0, -1.3))
+    screen = rr(4.1, 2.75, .5, 0, .5) - rr(3.2, 1.85, .2, 0, .5)
+    return union(screen, rr(.9, .8, .05, 0, -1.1), rr(2.2, .5, .25, 0, -1.5))
 
 
 @on_folder("folder-documents")
 def _():
-    return union(rr(3.3, .58, .29, 0, 1.05), rr(3.3, .58, .29, 0, 0), rr(2.0, .58, .29, -.65, -1.05))
+    sheet = Polygon([(-1.4, -1.8), (-1.4, 1.8), (.45, 1.8), (1.4, .85), (1.4, -1.8)]).buffer(-.3, join_style="mitre").buffer(.3)
+    return sheet - union(*(rr(w, .3, .15, -.8 + w / 2, .55 - i * .7) for i, w in enumerate((1.6, 1.6, 1.0))))
 
 
 @on_folder("folder-downloads")
 def _():
-    return soften(union(line([(0, 1.35), (0, -.9)], .66), line([(-1.25, -.05), (0, -1.25), (1.25, -.05)], .66)), .04)
+    return soften(union(line([(0, 1.6), (0, -1.15)], .72), line([(-1.35, -.1), (0, -1.45), (1.35, -.1)], .72)), .04)
 
 
 @on_folder("folder-pictures")
 def _():
-    hills = Polygon([(-2.05, -1.35), (-.6, .85), (.35, -.45), (.9, .15), (2.05, -1.35)]).buffer(-.12, join_style="mitre").buffer(.24)
-    return union(hills, circ(.46, 1.15, 1.0))
+    hills = Polygon([(-2.35, -1.45), (-.7, 1.05), (.4, -.45), (1.05, .25), (2.35, -1.45)]).buffer(-.14, join_style="mitre").buffer(.28)
+    return union(hills, circ(.52, 1.35, 1.2))
 
 
 @on_folder("folder-music")
 def _():
-    return union(*(rr(.56, h, .28, (i - 2) * .92, 0) for i, h in enumerate((1.2, 2.5, 1.7, 3.0, 1.4))))
+    head = rot(affinity.scale(circ(.68), 1.15, .86), 20)
+    beam = Polygon([(-.82, .85), (1.75, 1.25), (1.75, 2.0), (-.82, 1.6)])
+    return soften(union(move(head, -1.3, -1.35), move(head, 1.27, -.95), box(-.82, -1.35, -.42, 1.3), box(1.35, -.95, 1.75, 1.7), beam), .06)
 
 
 @on_folder("folder-videos")
 def _():
-    return Polygon([(-1.05, 1.5), (1.65, 0), (-1.05, -1.5)]).buffer(-.3, join_style="mitre").buffer(.42, quad_segs=20)
+    return Polygon([(-1.3, 1.75), (1.85, 0), (-1.3, -1.75)]).buffer(-.35, join_style="mitre").buffer(.5, quad_segs=20)
 
 
 # ------------------------------------------------------------ file types
