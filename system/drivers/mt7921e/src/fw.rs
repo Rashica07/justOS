@@ -702,15 +702,15 @@ pub fn band(ch: u8) -> u8 {
     if ch > 14 { 1 } else { 0 }
 }
 
-/// CHANNEL_SWITCH and SET_RX_PATH: 20 MHz on `ch`, two antennas.
-pub fn chan_info(ch: u8, rx_path: bool) -> Vec<u8> {
-    let antennas = 3u8;
+/// CHANNEL_SWITCH and SET_RX_PATH: 20 MHz on `ch`, on `streams` antennas.
+pub fn chan_info(ch: u8, rx_path: bool, streams: u8) -> Vec<u8> {
+    let antennas = (1u8 << streams) - 1;
     Buf::default()
         .u8(ch) // control channel
         .u8(ch) // centre channel
         .u8(0) // 20 MHz
-        .u8(antennas.count_ones() as u8)
-        .u8(if rx_path { antennas } else { antennas.count_ones() as u8 })
+        .u8(streams)
+        .u8(if rx_path { antennas } else { streams })
         .u8(0) // switch reason: normal
         .u8(0) // band index
         .u8(0) // centre channel 2
@@ -744,8 +744,28 @@ pub fn chan_domain(channels: &[u8]) -> Vec<u8> {
     b.0
 }
 
-/// The MAC address out of GET_NIC_CAPAB's answer (the whole event).
-pub fn nic_mac(d: &[u8]) -> Option<[u8; 6]> {
+/// The MAC address in the card's capabilities.
+const CAP_MAC: u16 = 7;
+/// Its radio: the fifth byte is how many streams it does.
+const CAP_PHY: u16 = 8;
+
+/// The MAC address out of the capabilities `cap` finds.
+fn mac_of<'a>(cap: impl Fn(u16) -> Option<&'a [u8]>) -> Option<[u8; 6]> {
+    cap(CAP_MAC)?.get(..6)?.try_into().ok()
+}
+
+/// The streams of the card: two, unless it says one.
+fn streams_of<'a>(cap: impl Fn(u16) -> Option<&'a [u8]>) -> u8 {
+    if cap(CAP_PHY).and_then(|c| c.get(4)) == Some(&1) { 1 } else { 2 }
+}
+
+/// The MAC address and the streams out of GET_NIC_CAPAB's answer (the whole
+/// event).
+pub fn nic(d: &[u8]) -> (Option<[u8; 6]>, u8) {
+    (mac_of(|k| capability(d, k)), streams_of(|k| capability(d, k)))
+}
+
+fn capability(d: &[u8], want: u16) -> Option<&[u8]> {
     if d.len() < EVENT_HDR + 4 {
         return None;
     }
@@ -761,10 +781,8 @@ pub fn nic_mac(d: &[u8]) -> Option<[u8; 6]> {
         if o + len > d.len() {
             return None;
         }
-        if kind == 7 && len >= 6 {
-            let mut m = [0u8; 6];
-            m.copy_from_slice(&d[o..o + 6]);
-            return Some(m);
+        if kind == want as u32 {
+            return Some(&d[o..o + len]);
         }
         o += len;
     }
@@ -819,25 +837,116 @@ pub fn bss_basic(bssid: &[u8; 6], ch: u8, connected: bool) -> Vec<u8> {
 }
 
 /// BSS_INFO_UPDATE, RLM: the channel of the network.
-pub fn bss_rlm(ch: u8) -> Vec<u8> {
-    Buf::default().u8(0).zero(3).u16(2).u16(16).u8(ch).u8(ch).u8(0).u8(0).u8(2).u8(3).u8(1).u8(0).u8(0).u8(band(ch)).zero(2).0
+pub fn bss_rlm(ch: u8, streams: u8) -> Vec<u8> {
+    Buf::default().u8(0).zero(3).u16(2).u16(16).u8(ch).u8(ch).u8(0).u8(0).u8(streams).u8((1 << streams) - 1).u8(1).u8(0).u8(0).u8(band(ch)).zero(2).0
 }
 
 /// The station's state, as STA_REC_STATE says it.
 pub const STA_NONE: u8 = 0;
 pub const STA_ASSOC: u8 = 2;
 
+/// The 802.11n of an access point, at most what we use of it: 20 MHz, two
+/// streams.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Ht {
+    cap: u16,
+    ampdu: u8,
+    mcs: [u8; 2],
+}
+
+impl Ht {
+    /// From its HT element: the capability information, the A-MPDU
+    /// parameters, the MCS it receives; and the streams we send.
+    pub fn new(info: u16, ampdu: u8, mcs: [u8; 4], streams: u8) -> Ht {
+        // LDPC, SM power save, short guard interval at 20 MHz, STBC on
+        // receive; nothing at 40 MHz.
+        Ht { cap: info & 0x032d, ampdu: ampdu & 0x1f, mcs: [mcs[0], if streams > 1 { mcs[1] } else { 0 }] }
+    }
+
+    fn longest(self) -> u8 {
+        self.ampdu & 3
+    }
+}
+
+/// The bit of 802.11n among the PHY types of a station.
+const PHY_TYPE_HT: u8 = 1 << 4;
+const STA_REC_BA: u16 = 6;
+const STA_REC_HT: u16 = 9;
+const STA_REC_WTBL: u16 = 13;
+const WTBL_HT: u16 = 2;
+const WTBL_BA: u16 = 8;
+const WTBL_SMPS: u16 = 13;
+
+/// A block ack agreement with the access point, for a traffic class: `tx`
+/// for what we send. `ssn` is the sequence number it starts from.
+#[derive(Clone, Copy, Debug)]
+pub struct Agreement {
+    pub tx: bool,
+    pub on: bool,
+    pub tid: u8,
+    pub ssn: u16,
+    pub size: u16,
+}
+
+impl Agreement {
+    /// 1: we are the originator, 2: the recipient.
+    fn kind(&self) -> u8 {
+        if self.tx {
+            1
+        } else {
+            2
+        }
+    }
+
+    /// The start of the block ack entry for the firmware, without its
+    /// header (the same on both families).
+    fn entry(&self) -> Buf {
+        let on = (self.on as u8) << (self.tid & 7);
+        Buf::default().u8(self.tid).u8(self.kind()).u8(0).u8(on).u16(self.ssn).u16(self.size)
+    }
+}
+
+/// The header of STA_REC_UPDATE for the access point's entry, with one TLV.
+fn peer_rec(tlv: &[u8]) -> Vec<u8> {
+    Buf::default().u8(0).u8(WCID_PEER as u8).u16(1).u8(1).u8(0).u8((WCID_PEER >> 8) as u8).u8(0).bytes(tlv).0
+}
+
+/// The two STA_REC_UPDATE of an agreement, in order: the hardware's station
+/// table, then the firmware's.
+pub fn agreement(a: &Agreement, bssid: &[u8; 6]) -> [Vec<u8>; 2] {
+    let size = if a.on { a.size } else { 0 };
+    let ba = Buf::default().u16(WTBL_BA).u16(28).u8(a.tid).u8(a.kind()).zero(2);
+    let ba = if a.tx {
+        ba.u16(if a.on { a.ssn } else { 0 }).u8(a.on as u8).u8(0).u16(size).zero(14)
+    } else {
+        // The window's record is reset for this station and class (0).
+        ba.zero(4).u16(size).bytes(bssid).u8(a.tid).u8(0).u8(1).zero(5)
+    };
+    let wtbl = Buf::default().u16(STA_REC_WTBL).u16(4 + 8 + 28).u8(WCID_PEER as u8).u8(2).u16(1).u8((WCID_PEER >> 8) as u8).zero(3);
+    let rec = Buf::default().u16(STA_REC_BA).u16(12).bytes(&a.entry().0);
+    [peer_rec(&wtbl.bytes(&ba.0).0), peer_rec(&rec.0)]
+}
+
+/// The traffic class of an ADDBA request (an action frame), which the card
+/// must know of.
+fn addba_tid(frame: &[u8]) -> Option<u32> {
+    let ask = frame[0] & 0xfc == 0xd0 && frame.len() >= 24 + 9 && frame[24..26] == [3, 0];
+    ask.then(|| (le16(frame, 27) >> 2 & 0xf) as u32)
+}
+
 /// STA_REC_UPDATE. `peer` is the access point's address for its entry
 /// (WCID_PEER); `None` for our own entry (WCID_VIF), whose peer is the
-/// network's address `bssid`. `enable` false takes the entry down.
-pub fn sta_rec(peer: Option<&[u8; 6]>, bssid: &[u8; 6], ch: u8, aid: u16, enable: bool, state: u8, newly: bool) -> Vec<u8> {
+/// network's address `bssid`. `enable` false takes the entry down. `ht` is
+/// the access point's 802.11n, once associated.
+pub fn sta_rec(peer: Option<&[u8; 6]>, bssid: &[u8; 6], ch: u8, aid: u16, enable: bool, state: u8, ht: Option<Ht>) -> Vec<u8> {
+    let ht = ht.filter(|_| peer.is_some() && enable);
     let wcid = if peer.is_some() { WCID_PEER } else { WCID_VIF };
     let mut tlvs: Vec<u8> = Vec::new();
     let mut n = 0u16;
     if let Some(addr) = peer {
         let conn_state = if enable { 2 } else { 0 };
         let mut extra = 1u16;
-        if newly && enable {
+        if state != STA_ASSOC && enable {
             extra |= 2;
         }
         tlvs.extend(Buf::default().u16(0).u16(20).u32(CONNECTION_INFRA_AP).u8(conn_state).u8(1).u16(aid).bytes(addr).u16(extra).0);
@@ -845,10 +954,15 @@ pub fn sta_rec(peer: Option<&[u8; 6]>, bssid: &[u8; 6], ch: u8, aid: u16, enable
         if enable {
             let (basic_rate, phy_type, legacy) =
                 if band(ch) == 0 { (0x000f, 0x03u8, (0xffu16 << 6) | 0xf) } else { (0x0015, 0x08, 0xff << 6) };
+            let phy_type = phy_type | if ht.is_some() { PHY_TYPE_HT } else { 0 };
+            if let Some(h) = ht {
+                tlvs.extend(Buf::default().u16(STA_REC_HT).u16(8).u16(h.cap).u16(0).0);
+                n += 1;
+            }
             // STA_REC_PHY
-            tlvs.extend(Buf::default().u16(0x15).u16(12).u16(basic_rate).u8(phy_type).u8(0).u8(0).u8(0).u8(0).u8(0).0);
+            tlvs.extend(Buf::default().u16(0x15).u16(12).u16(basic_rate).u8(phy_type).u8(ht.map_or(0, |h| h.ampdu)).zero(4).0);
             // STA_REC_RA
-            tlvs.extend(Buf::default().u16(1).u16(16).u16(legacy).zero(10).0);
+            tlvs.extend(Buf::default().u16(1).u16(16).u16(legacy).bytes(&ht.map_or([0; 2], |h| h.mcs)).zero(8).0);
             // STA_REC_STATE
             tlvs.extend(Buf::default().u16(7).u16(12).u32(0).u8(state).u8(0).u8(0).u8(0).0);
             n += 3;
@@ -867,6 +981,12 @@ pub fn sta_rec(peer: Option<&[u8; 6]>, bssid: &[u8; 6], ch: u8, aid: u16, enable
         nested.extend(Buf::default().u16(1).u16(12).u8(0).u8(peer.is_some() as u8).u8(1).u8(1).zero(4).0);
         nested.extend(Buf::default().u16(6).u16(8).u8(1).u8(0).u8(1).u8(0).0);
         wn = 3;
+        if let Some(h) = ht {
+            let sm_dynamic = h.cap >> 2 & 3 == 1;
+            nested.extend(Buf::default().u16(WTBL_HT).u16(12).u8(1).u8(h.cap as u8 & 1).u8(h.longest()).u8(h.ampdu >> 2).zero(4).0);
+            nested.extend(Buf::default().u16(WTBL_SMPS).u16(8).u8(sm_dynamic as u8).zero(3).0);
+            wn += 2;
+        }
     }
     let wtbl_len = 4 + 8 + nested.len();
     tlvs.extend(Buf::default().u16(13).u16(wtbl_len as u16).u8(wcid as u8).u8(1).u16(wn).u8((wcid >> 8) as u8).zero(3).0);
@@ -880,7 +1000,10 @@ pub fn sta_rec(peer: Option<&[u8; 6]>, bssid: &[u8; 6], ch: u8, aid: u16, enable
 
 /// The MT7925 (connac3): its commands, all unified, and its descriptors.
 pub mod c3 {
-    use super::{band, le16, le32, Buf, Cmd, Frame, CONNECTION_INFRA_AP, CONNECTION_INFRA_STA, EVENT_HDR_7925, STA_ASSOC, WCID_PEER, WCID_VIF};
+    use super::{
+        band, le16, le32, mac_of, peer_rec, streams_of, Agreement, Buf, Cmd, Frame, Ht, CONNECTION_INFRA_AP, CONNECTION_INFRA_STA, EVENT_HDR_7925, PHY_TYPE_HT,
+        STA_ASSOC, STA_REC_BA, STA_REC_HT, WCID_PEER, WCID_VIF,
+    };
     use alloc::vec::Vec;
 
     pub const BAND_CONFIG: Cmd = Cmd::Uni(0x08);
@@ -902,9 +1025,14 @@ pub mod c3 {
         Buf::default().zero(4).bytes(&tlv(3, &[0; 0])).0
     }
 
-    /// The MAC address out of the NIC capability's answer (the whole
-    /// event): a count, then TLVs whose length counts their header.
-    pub fn nic_mac(d: &[u8]) -> Option<[u8; 6]> {
+    /// The MAC address and the streams out of the NIC capability's answer
+    /// (the whole event).
+    pub fn nic(d: &[u8]) -> (Option<[u8; 6]>, u8) {
+        (mac_of(|k| capability(d, k)), streams_of(|k| capability(d, k)))
+    }
+
+    /// The answer is a count, then TLVs whose length counts their header.
+    fn capability(d: &[u8], want: u16) -> Option<&[u8]> {
         let h = EVENT_HDR_7925;
         if d.len() < h + 4 {
             return None;
@@ -920,10 +1048,8 @@ pub mod c3 {
             if len < 4 || o + len > d.len() {
                 return None;
             }
-            if tag == 7 && len >= 10 {
-                let mut m = [0u8; 6];
-                m.copy_from_slice(&d[o + 4..o + 10]);
-                return Some(m);
+            if tag == want {
+                return Some(&d[o + 4..o + len]);
             }
             o += len;
         }
@@ -1020,14 +1146,14 @@ pub mod c3 {
     }
 
     /// BSS_INFO_UPDATE: the network `bssid` on `ch` we are a station of,
-    /// with our address `own`; `connected` once associated (it adds the
+    /// with our address `own`; `connected` once associated, with our streams (it adds the
     /// channel, which keeps the radio there).
-    pub fn bss_info(own: &[u8; 6], bssid: &[u8; 6], ch: u8, connected: bool) -> Vec<u8> {
+    pub fn bss_info(own: &[u8; 6], bssid: &[u8; 6], ch: u8, connected: Option<u8>) -> Vec<u8> {
         let g = band(ch) == 0;
         // PHY modes: 802.11b/g/n or a/n; basic PHY: ERP or OFDM index.
         let (phymode, basic_phy) = if g { (0x0e, 1) } else { (0x11, 3) };
         let mut m = Buf::default().u8(0).zero(3).0;
-        m.extend(bss_basic_tlv(Basic { bssid, connected, sta: WCID_PEER, bcn: 100, dtim: 1, phymode, basic_phy }));
+        m.extend(bss_basic_tlv(Basic { bssid, connected: connected.is_some(), sta: WCID_PEER, bcn: 100, dtim: 1, phymode, basic_phy }));
         // Security: open (the station encrypts in software).
         m.extend(tlv(16, &[0, 1, 0, 0]));
         // Rates for broadcast and multicast.
@@ -1040,21 +1166,22 @@ pub mod c3 {
         m.extend(tlv(26, &Buf::default().u8(0xff).u8(32).bytes(own).u8(0xff).u8(0xff).u8(0).u8(0).u8(0).zero(3).0));
         // Slot time.
         m.extend(tlv(23, &Buf::default().u8(1).zero(3).u16(if g { 20 } else { 9 }).zero(6).u8(0).u8(0).u16(0).0));
-        if connected {
-            m.extend(rlm_tlv(ch));
+        if let Some(streams) = connected {
+            m.extend(rlm_tlv(ch, streams));
         }
         m
     }
 
-    /// The channel TLV: 20 MHz on `ch`, two streams.
-    fn rlm_tlv(ch: u8) -> Vec<u8> {
-        tlv(2, &Buf::default().u8(ch).u8(ch).u8(0).u8(0).u8(2).u8(2).u8(0).u8(0).u8(band(ch)).zero(3).0)
+    /// The channel TLV: 20 MHz on `ch`.
+    fn rlm_tlv(ch: u8, streams: u8) -> Vec<u8> {
+        tlv(2, &Buf::default().u8(ch).u8(ch).u8(0).u8(0).u8(streams).u8(streams).u8(0).u8(0).u8(band(ch)).zero(3).0)
     }
 
     /// STA_REC_UPDATE. `peer` is the access point's address for its entry
     /// (WCID_PEER); `None` for our own entry (WCID_VIF). `enable` false
-    /// takes the entry down.
-    pub fn sta_rec(peer: Option<&[u8; 6]>, ch: u8, aid: u16, enable: bool, state: u8) -> Vec<u8> {
+    /// takes the entry down. `ht` is the access point's 802.11n, once
+    /// associated.
+    pub fn sta_rec(peer: Option<&[u8; 6]>, ch: u8, aid: u16, enable: bool, state: u8, ht: Option<Ht>) -> Vec<u8> {
         let wcid = if peer.is_some() { WCID_PEER } else { WCID_VIF };
         let mut tlvs: Vec<u8> = Vec::new();
         let mut n = 0u16;
@@ -1069,10 +1196,16 @@ pub mod c3 {
             if enable {
                 let (basic_rate, phy_type, legacy) =
                     if band(ch) == 0 { (0x000f, 0x03u8, (0xffu16 << 6) | 0xf) } else { (0x0015, 0x08, 0xff << 6) };
+                let phy_type = phy_type | if ht.is_some() { PHY_TYPE_HT } else { 0 };
+                let (ampdu, longest) = ht.map_or((0, 0), |h| (h.ampdu, h.longest()));
                 // PHY
-                tlvs.extend(tlv(0x15, &Buf::default().u16(basic_rate).u8(phy_type).zero(5).0));
-                // Rate control: the legacy rates.
-                tlvs.extend(tlv(1, &Buf::default().u16(legacy).zero(10).0));
+                tlvs.extend(tlv(0x15, &Buf::default().u16(basic_rate).u8(phy_type).u8(ampdu).zero(2).u8(longest).u8(0).0));
+                // Rate control: the legacy rates and the MCS.
+                tlvs.extend(tlv(1, &Buf::default().u16(legacy).bytes(&ht.map_or([0; 2], |h| h.mcs)).zero(8).0));
+                if let Some(h) = ht {
+                    tlvs.extend(tlv(STA_REC_HT, &Buf::default().u16(h.cap).u16(0).0));
+                    n += 1;
+                }
                 // State (version 2).
                 tlvs.extend(tlv(7, &Buf::default().u8(state).zero(3).u32(0).u8(0).u8(0).zero(2).0));
                 // MLD: the station alone.
@@ -1089,6 +1222,11 @@ pub mod c3 {
         let mut m = Buf::default().u8(0).u8(wcid as u8).u16(n).u8(1).u8(muar).u8((wcid >> 8) as u8).u8(0).0;
         m.extend(tlvs);
         m
+    }
+
+    /// The STA_REC_UPDATE of a block ack agreement.
+    pub fn agreement(a: &Agreement) -> Vec<u8> {
+        peer_rec(&tlv(STA_REC_BA, &a.entry().zero(4).0))
     }
 
     /// Kinds of channel request.
@@ -1167,7 +1305,13 @@ pub mod c3 {
         let data = ftype == 2;
         let hl = super::header_len(frame);
         let qos_at = if frame[1] & 0x80 != 0 { hl - 6 } else { hl - 2 };
-        let tid = if data && fc0 & 0x80 != 0 { (frame[qos_at] & 7) as u32 } else { 0 };
+        let tid = if data && fc0 & 0x80 != 0 {
+            (frame[qos_at] & 7) as u32
+        } else if super::addba_tid(frame).is_some() {
+            2 // a kind of management frame, here: MT_TX_ADDBA
+        } else {
+            0
+        };
         // Management frames go to the "always TX" queue, data to best effort.
         let q_idx = if data { 1u32 } else { 0x10 };
         let mut w1 = (wcid as u32 & 0xfff) | (2 << 14) | (((hl / 2) as u32) << 16) | (tid << 21);
@@ -1295,25 +1439,29 @@ pub const RATE_OFDM_6M: u16 = (1 << 6) | 11;
 pub const RATE_OFDM_24M: u16 = (1 << 6) | 9;
 
 /// Fills `out` (TXWI_LEN bytes) for `frame` at `frame_phys`, sent at
-/// `rate` from station entry `wcid`, with `token` to find it again in
-/// the card's "done" reports.
-pub fn txwi(out: &mut [u8], frame: &[u8], frame_phys: u32, wcid: u16, rate: u16, token: u16) {
+/// `rate` (`None`: the firmware picks it, and may aggregate) from station
+/// entry `wcid`, with `token` to find it again in the card's "done"
+/// reports.
+pub fn txwi(out: &mut [u8], frame: &[u8], frame_phys: u32, wcid: u16, rate: Option<u16>, token: u16) {
     let fc0 = frame[0];
     let ftype = ((fc0 >> 2) & 3) as u32;
     let stype = (fc0 >> 4) as u32;
     let group = frame[4] & 1 != 0;
     let data = ftype == 2;
-    let tid = if data && fc0 & 0x80 != 0 { (frame[header_len(frame) - 2] & 7) as u32 } else { 0 };
+    let ask = addba_tid(frame);
+    let tid = if data && fc0 & 0x80 != 0 { (frame[header_len(frame) - 2] & 7) as u32 } else { ask.unwrap_or(0) & 7 };
+    // A fixed rate goes without the HTC field and without block acks.
+    let (fixed, no_ba, w6) = rate.map_or((0, 0, 0), |r| ((1u32 << 31) | (1 << 13), 1u32 << 28, (1 << 2) | ((r as u32) << 16)));
     // Management frames go to the "always TX" queue, data to best effort.
     let q_idx = if data { 1u32 } else { 0x10 };
     let w = [
         (frame.len() as u32 + 32) | (q_idx << 25),
         (1u32 << 31) | (wcid as u32 & 0x3ff) | (2 << 16) | (((header_len(frame) / 2) as u32) << 11) | (tid << 20),
-        (ftype << 4) | stype | ((group as u32) << 10) | (1 << 31) | (1 << 13),
-        (15 << 11) | (1 << 28) | if group { 1 } else { 0 },
+        (ftype << 4) | stype | ((group as u32) << 10) | fixed,
+        (15 << 11) | no_ba | if group { 1 } else { 0 },
         0,
-        0,
-        (1 << 2) | ((rate as u32) << 16),
+        (ask.is_some() as u32) << 14,
+        w6,
         (ftype << 20) | (stype << 16),
     ];
     out[..32].copy_from_slice(&u32s(&w));
@@ -1651,21 +1799,21 @@ mod tests {
         assert_eq!(b.len(), 4 + 32);
         assert_eq!((le16(&b, 6), b[8], b[16], le16(&b, 30)), (32, 1, 1, 19));
         let ap = [0x10, 0x20, 0x30, 0x40, 0x50, 0x60];
-        let b = c3::bss_info(&mac, &ap, 6, false);
+        let b = c3::bss_info(&mac, &ap, 6, None);
         assert_eq!(b.len(), 4 + 32 + 8 + 16 + 8 + 20 + 20);
-        let b = c3::bss_info(&mac, &ap, 36, true);
+        let b = c3::bss_info(&mac, &ap, 36, Some(1));
         assert_eq!(b.len(), 4 + 32 + 8 + 16 + 8 + 20 + 20 + 16);
         // basic: not "disconnected", the access point, peer station, OFDM.
         assert_eq!((b[16], &b[18..24], le16(&b, 30), b[29], le16(&b, 32)), (0, &ap[..], 1, 0x11, 3));
         let rlm = 4 + 32 + 8 + 16 + 8 + 20 + 20;
-        assert_eq!((le16(&b, rlm), b[rlm + 4], b[rlm + 12]), (2, 36, 1));
-        let s = c3::sta_rec(Some(&ap), 6, 1, true, STA_NONE);
+        assert_eq!((le16(&b, rlm), b[rlm + 4], b[rlm + 8], b[rlm + 9], b[rlm + 12]), (2, 36, 1, 1, 1));
+        let s = c3::sta_rec(Some(&ap), 6, 1, true, STA_NONE, None);
         assert_eq!(s.len(), 8 + 20 + 12 + 16 + 16 + 28 + 8);
         assert_eq!((s[1], le16(&s, 2), s[5]), (1, 6, 0));
         assert_eq!(le16(&s, 8 + 18), 3);
-        let s = c3::sta_rec(None, 6, 0, true, STA_NONE);
+        let s = c3::sta_rec(None, 6, 0, true, STA_NONE, None);
         assert_eq!((s.len(), s[1], le16(&s, 2), s[5], le16(&s, 8)), (16, 19, 1, 0xe, 0x2b));
-        let s = c3::sta_rec(Some(&ap), 6, 1, false, STA_NONE);
+        let s = c3::sta_rec(Some(&ap), 6, 1, false, STA_NONE, None);
         assert_eq!((s.len(), le16(&s, 2), s[8 + 8]), (28, 1, 0));
         let r = c3::roc_acquire(6, 3, c3::ROC_LISTEN, 4000);
         assert_eq!(r.len(), 28);
@@ -1699,12 +1847,15 @@ mod tests {
         assert_eq!(response_status(cmd::PATCH_FINISH_REQ, &e, true), Some(Err(SEM_TAKEN as u32)));
         // NIC capability: two TLVs, the MAC address in the second.
         let mut n = vec![0u8; 44];
-        n.extend([2, 0, 0, 0]);
+        n.extend([3, 0, 0, 0]);
+        n.extend([8, 0, 12, 0, 1, 1, 1, 0, 1, 0, 0, 0]);
         n.extend([1, 0, 8, 0, 9, 9, 9, 9]);
         n.extend([7, 0, 12, 0, 2, 4, 6, 8, 10, 12, 0, 0]);
-        assert_eq!(c3::nic_mac(&n), Some([2, 4, 6, 8, 10, 12]));
-        n[44] = 1;
-        assert_eq!(c3::nic_mac(&n), None);
+        assert_eq!(c3::nic(&n), (Some([2, 4, 6, 8, 10, 12]), 1));
+        n[44] = 2;
+        assert_eq!(c3::nic(&n), (None, 1));
+        n[44] = 0;
+        assert_eq!(c3::nic(&n), (None, 2));
     }
 
     #[test]
@@ -1835,7 +1986,7 @@ mod tests {
         assert_eq!(le32(&m, 0), 68 | (2 << 23) | (0x20 << 25));
         assert_eq!(le16(&m, 32), 36);
         assert_eq!((m[36], m[37], m[38], m[39], m[41], m[43]), (0x10, 0xa0, 3, 3, 0, 0));
-        let m = mcu_message(cmd::CHANNEL_SWITCH, 5, &chan_info(36, false), false);
+        let m = mcu_message(cmd::CHANNEL_SWITCH, 5, &chan_info(36, false, 2), false);
         assert_eq!(m.len(), 64 + 76);
         assert_eq!((m[36], m[38], m[41], m[43]), (0xed, 1, 0x08, 1));
         assert_eq!(m[64 + 10], 1);
@@ -1870,14 +2021,17 @@ mod tests {
     fn nic_capability() {
         let mut e = vec![0u8; EVENT_HDR];
         e.extend(Buf::default().u16(2).u16(0).u32(1).u32(4).u32(0).u32(7).u32(8).bytes(&[2, 0, 0, 0x11, 0x22, 0x33, 0, 0]).0);
-        assert_eq!(nic_mac(&e), Some([2, 0, 0, 0x11, 0x22, 0x33]));
-        assert_eq!(nic_mac(&e[..EVENT_HDR + 2]), None);
+        assert_eq!(nic(&e), (Some([2, 0, 0, 0x11, 0x22, 0x33]), 2));
+        assert_eq!(nic(&e[..EVENT_HDR + 2]), (None, 2));
+        e[EVENT_HDR] = 3;
+        e.extend(Buf::default().u32(8).u32(8).bytes(&[1, 1, 1, 0, 1, 0, 0, 0]).0);
+        assert_eq!(nic(&e).1, 1);
     }
 
     #[test]
     fn station_records() {
         let ap = [0, 1, 2, 3, 4, 5];
-        let m = sta_rec(Some(&ap), &ap, 6, 0, true, STA_NONE, true);
+        let m = sta_rec(Some(&ap), &ap, 6, 0, true, STA_NONE, None);
         // header, basic, phy, ra, state, wtbl(+hdr) with 3 nested
         assert_eq!(m.len(), 8 + 20 + 12 + 16 + 12 + 12 + 20 + 12 + 8);
         assert_eq!(le16(&m, 2), 5);
@@ -1886,14 +2040,17 @@ mod tests {
         let w = 8 + 20 + 12 + 16 + 12;
         assert_eq!((le16(&m, w), le16(&m, w + 2)), (13, 12 + 40));
         assert_eq!(le16(&m, w + 6), 3);
-        let v = sta_rec(None, &ap, 6, 1, true, STA_ASSOC, false);
+        let v = sta_rec(None, &ap, 6, 1, true, STA_ASSOC, None);
         assert_eq!(v.len(), 8 + 12 + 40);
         assert_eq!((v[1], v[5]), (WCID_VIF as u8, 0xe));
-        let off = sta_rec(Some(&ap), &ap, 6, 0, false, STA_NONE, false);
+        let off = sta_rec(Some(&ap), &ap, 6, 0, false, STA_NONE, None);
         assert_eq!(off.len(), 8 + 20 + 12);
         assert_eq!(off[8 + 8], 0);
         assert_eq!(bss_basic(&ap, 36, false).len(), 4 + 32 + 8);
-        assert_eq!(bss_rlm(36).len(), 20);
+        assert_eq!(bss_rlm(36, 2)[8..], [36, 36, 0, 0, 2, 3, 1, 0, 0, 1, 0, 0]);
+        assert_eq!(bss_rlm(36, 1)[12..14], [1, 1]);
+        assert_eq!(chan_info(36, true, 1)[3..5], [1, 1]);
+        assert_eq!((&chan_info(36, true, 2)[3..5], &chan_info(36, false, 2)[3..5]), (&[2, 3][..], &[2, 2][..]));
         assert_eq!(dev_info(&ap, true).len(), 16);
     }
 
@@ -1903,7 +2060,7 @@ mod tests {
         f[0] = 0xb0; // authentication
         f[4] = 0x02;
         let mut t = [0u8; TXWI_LEN];
-        txwi(&mut t, &f, 0x1234_0000, WCID_VIF, RATE_CCK_1M, 5);
+        txwi(&mut t, &f, 0x1234_0000, WCID_VIF, Some(RATE_CCK_1M), 5);
         assert_eq!(le32(&t, 0), (30 + 32) | (0x10 << 25));
         assert_eq!(le32(&t, 4) & 0x3ff, 19);
         assert_eq!((le32(&t, 4) >> 11) & 0x1f, 12);
@@ -1915,11 +2072,95 @@ mod tests {
         d[0] = 0x88; // QoS data
         d[1] = 0x01;
         d[24] = 6;
-        txwi(&mut t, &d, 0, WCID_PEER, RATE_OFDM_24M, 1);
+        txwi(&mut t, &d, 0, WCID_PEER, None, 1);
+        assert_eq!((le32(&t, 8), le32(&t, 12), le32(&t, 24)), (0x28, 15 << 11, 0));
         assert_eq!(le32(&t, 0) >> 25, 1);
         assert_eq!((le32(&t, 4) >> 11) & 0x1f, 13);
         assert_eq!((le32(&t, 4) >> 20) & 7, 6);
         assert_eq!(header_len(&d), 26);
+        // An ADDBA request says so, with its class; its answer doesn't.
+        let mut a = vec![0u8; 24];
+        a[0] = 0xd0;
+        a.extend([3, 0, 1, 0x02 | 5 << 2, 0x10, 0, 0, 0x10, 0]);
+        txwi(&mut t, &a, 0, WCID_PEER, Some(RATE_OFDM_6M), 1);
+        assert_eq!((le32(&t, 4) >> 20 & 7, le32(&t, 20)), (5, 1 << 14));
+        assert_eq!((le32(&t, 8) >> 31, le32(&t, 12) >> 28, le32(&t, 24)), (1, 1, 1 << 2 | 75 << 16));
+        c3::txwi(&mut t, &a, 0, WCID_PEER, Some(15), 1);
+        assert_eq!(le32(&t, 4) >> 21 & 0xf, 2);
+        a[25] = 1;
+        txwi(&mut t, &a, 0, WCID_PEER, Some(RATE_OFDM_6M), 1);
+        assert_eq!((le32(&t, 4) >> 20 & 7, le32(&t, 20)), (0, 0));
+    }
+
+    /// The TLVs of a message: (tag, data without the header).
+    fn tlvs(mut m: &[u8]) -> Vec<(u16, &[u8])> {
+        let mut out = Vec::new();
+        while !m.is_empty() {
+            let len = le16(m, 2) as usize;
+            out.push((le16(m, 0), &m[4..len]));
+            m = &m[len..];
+        }
+        out
+    }
+
+    #[test]
+    fn stations_with_80211n() {
+        let ap = [0, 1, 2, 3, 4, 5];
+        let ht = Ht::new(0x19ef & !8, 0x17, [0xff, 0x0f, 0xff, 1], 2);
+        assert_eq!(Ht::new(0, 0xff, [0xff; 4], 1), Ht { cap: 0, ampdu: 0x1f, mcs: [0xff, 0] });
+        assert_eq!(ht, Ht { cap: 0x0125, ampdu: 0x17, mcs: [0xff, 0x0f] });
+        let m = sta_rec(Some(&ap), &ap, 6, 1, true, STA_ASSOC, Some(ht));
+        let t = tlvs(&m[8..]);
+        assert_eq!(t.iter().map(|t| t.0).collect::<Vec<_>>(), [0, 9, 0x15, 1, 7, 13]);
+        assert_eq!(le16(&m, 2) as usize, t.len());
+        assert_eq!(le16(&m, 8 + 18), 1); // extra_info: not new
+        assert_eq!(t[1].1, [0x25, 1, 0, 0]);
+        assert_eq!(t[2].1[2..], [0x13, 0x17, 0, 0, 0, 0]);
+        assert_eq!(t[3].1[2..], [0xff, 0x0f, 0, 0, 0, 0, 0, 0, 0, 0]);
+        let w = tlvs(&t[5].1[8..]);
+        assert_eq!(w.iter().map(|t| t.0).collect::<Vec<_>>(), [0, 1, 6, 2, 13]);
+        assert_eq!(le16(t[5].1, 2), 5);
+        assert_eq!(w[3].1, [1, 1, 3, 5, 0, 0, 0, 0]);
+        assert_eq!(w[4].1, [1, 0, 0, 0]);
+        // Taken down, or our own entry: none of it.
+        assert_eq!(sta_rec(Some(&ap), &ap, 6, 1, false, STA_NONE, Some(ht)), sta_rec(Some(&ap), &ap, 6, 1, false, STA_NONE, None));
+        assert_eq!(sta_rec(None, &ap, 6, 1, true, STA_ASSOC, Some(ht)), sta_rec(None, &ap, 6, 1, true, STA_ASSOC, None));
+
+        let m = c3::sta_rec(Some(&ap), 36, 1, true, STA_ASSOC, Some(ht));
+        let t = tlvs(&m[8..]);
+        assert_eq!(t.iter().map(|t| t.0).collect::<Vec<_>>(), [0, 0x15, 1, 9, 7, 0x20, 0x2b]);
+        assert_eq!(le16(&m, 2) as usize, t.len());
+        assert_eq!(t[1].1[2..], [0x18, 0x17, 0, 0, 3, 0]);
+        assert_eq!(t[2].1[2..4], [0xff, 0x0f]);
+        assert_eq!(t[3].1, [0x25, 1, 0, 0]);
+    }
+
+    #[test]
+    fn agreements() {
+        let ap = [0, 1, 2, 3, 4, 5];
+        let mut a = Agreement { tx: true, on: true, tid: 2, ssn: 0x123, size: 64 };
+        let head = [0, WCID_PEER as u8, 1, 0, 1, 0, 0, 0];
+        let [w, r] = agreement(&a, &ap);
+        assert_eq!((&w[..8], &r[..8]), (&head[..], &head[..]));
+        let t = tlvs(&w[8..]);
+        assert_eq!((t.len(), t[0].0), (1, 13));
+        assert_eq!(t[0].1[..8], [WCID_PEER as u8, 2, 1, 0, 0, 0, 0, 0]);
+        let ba = [2, 1, 0, 0, 0x23, 1, 1, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        assert_eq!(tlvs(&t[0].1[8..]), [(8, &ba[..])]);
+        let rec = [2, 1, 0, 4, 0x23, 1, 64, 0];
+        assert_eq!(tlvs(&r[8..]), [(6, &rec[..])]);
+        let r = c3::agreement(&a);
+        assert_eq!(r[..8], head);
+        assert_eq!(tlvs(&r[8..]), [(6, &[2, 1, 0, 4, 0x23, 1, 64, 0, 0, 0, 0, 0][..])]);
+        a.tx = false;
+        let [w, r] = agreement(&a, &ap);
+        let ba = [2, 2, 0, 0, 0, 0, 0, 0, 64, 0, 0, 1, 2, 3, 4, 5, 2, 0, 1, 0, 0, 0, 0, 0];
+        assert_eq!(tlvs(&w[20..]), [(8, &ba[..])]);
+        assert_eq!(r[13], 2);
+        a = Agreement { tx: true, on: false, ..a };
+        let [w, r] = agreement(&a, &ap);
+        assert_eq!(w[24..], [&[2u8, 1][..], &[0; 22]].concat()[..]);
+        assert_eq!(r[15], 0);
     }
 
     #[test]

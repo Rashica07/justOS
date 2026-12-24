@@ -38,9 +38,16 @@ l'autenticazione e WPA2/WPA3: il driver cambia canale (`CHANNEL_SWITCH`),
 manda e riceve frame 802.11 grezzi. Al primo frame di gestione verso un
 access point dà al firmware il suo BSS e la sua stazione; all'associazione
 li segna come collegati con l'AID; quando il collegamento finisce li
-toglie. I frame partono a velocità fisse: CCK 1M (2,4 GHz) o OFDM 6M
-(5 GHz) per la gestione, OFDM 24M per i dati; la cifratura CCMP la fa il
-kernel.
+toglie. I frame di gestione e quelli di gruppo partono a velocità fisse,
+CCK 1M (2,4 GHz) o OFDM 6M (5 GHz); quella dei dati la sceglie il firmware.
+La cifratura CCMP la fa il kernel.
+
+Le velocità arrivano al Wi-Fi 4 (802.11n) su canali da 20 MHz, con uno o due
+flussi secondo le antenne che la scheda dichiara: al più 144 Mb/s nominali.
+All'associazione il firmware riceve le capacità 802.11n dell'access point, e
+gli accordi di block ack (`set_agreement`) per aggregare i frame nei due
+versi: due comandi sulle MT7921/7922/7920 (la tabella delle stazioni
+dell'hardware, poi quella del firmware), uno sull'MT7925.
 
 ## MT7925
 
@@ -67,12 +74,10 @@ stessi, con queste differenze:
   MLD, slot; per la stazione PHY, velocità, stato, MLD, traduzione
   dell'intestazione);
 - i frame di gestione e quelli di gruppo partono alla velocità base fissa
-  (CCK 1M o OFDM 6M); i dati unicast alla velocità scelta dal firmware,
-  tra quelle legacy dell'access point.
+  (CCK 1M o OFDM 6M); i dati unicast alla velocità scelta dal firmware.
 
-Mancano: la ricerca fatta dal firmware, la cifratura in hardware, il
-controllo della velocità sull'MT7921 (velocità fisse), HT/VHT/HE/EHT, il
-multi-link, il risparmio energetico, i canali DFS, i 6 GHz, le tabelle
+Mancano: la ricerca fatta dal firmware, la cifratura in hardware, i canali
+da 40 MHz in su, VHT/HE/EHT (Wi-Fi 5, 6 e 7), il multi-link, il risparmio energetico, i canali DFS, i 6 GHz, le tabelle
 regolatorie (CLC).
 
 Il codice è diviso così: `fw.rs` (la mappa dei registri, i file del
