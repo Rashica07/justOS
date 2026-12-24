@@ -27,12 +27,13 @@ diff --git a/dlls/dcomp/dcomp.spec b/dlls/dcomp/dcomp.spec
 diff --git a/dlls/dcomp/dcomp_private.h b/dlls/dcomp/dcomp_private.h
 --- a/dlls/dcomp/dcomp_private.h
 +++ b/dlls/dcomp/dcomp_private.h
-@@ -96,6 +96,10 @@
+@@ -96,6 +96,11 @@
  void compose_device(IUnknown *device);
  void layout_window(HWND hwnd);
  
 +DEFINE_GUID(IID_shared_device, 0x28d6ad3d, 0xee2a, 0x4bcd, 0x94,0x19, 0x7d,0x54,0x80,0x04,0x35,0xb1);
-+HRESULT shared_device_create(IUnknown *device, void **out);
++DEFINE_GUID(IID_shared_visuals, 0xd14b6158, 0xc3fa, 0x4bce, 0x9c,0x1f, 0xb6,0x1d,0x86,0x65,0xea,0xb0);
++HRESULT shared_device_create(IUnknown *device, REFIID iid, void **out);
 +void trace_argument(unsigned int index, ULONG_PTR arg);
 +
  static inline D2D_MATRIX_3X2_F make_matrix(float a, float b, float c, float d, float x, float y)
@@ -45,8 +46,8 @@ diff --git a/dlls/dcomp/device.c b/dlls/dcomp/device.c
      else if (!device->first && (IsEqualGUID(iid, &IID_IUnknown) || IsEqualGUID(iid, &IID_IDCompositionDevice2)
              || IsEqualGUID(iid, &IID_IDCompositionDesktopDevice)))
          *out = &device->IDCompositionDesktopDevice_iface;
-+    else if (IsEqualGUID(iid, &IID_shared_device))
-+        return shared_device_create((IUnknown *)&device->IDCompositionDesktopDevice_iface, out);
++    else if (IsEqualGUID(iid, &IID_shared_device) || IsEqualGUID(iid, &IID_shared_visuals))
++        return shared_device_create((IUnknown *)&device->IDCompositionDesktopDevice_iface, iid, out);
      else
      {
          FIXME("%s not implemented.\n", debugstr_guid(iid));
@@ -65,7 +66,7 @@ diff --git a/dlls/dcomp/shared.c b/dlls/dcomp/shared.c
 new file mode 100644
 --- /dev/null
 +++ b/dlls/dcomp/shared.c
-@@ -0,0 +1,182 @@
+@@ -0,0 +1,235 @@
 +/*
 + * What the Windows App SDK's own compositor shares with this one
 + *
@@ -84,12 +85,30 @@ new file mode 100644
 + * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
 + */
 +
++#include "ntstatus.h"
++#define WIN32_NO_STATUS
 +#include "dcomp_private.h"
++#include "winternl.h"
 +
 +WINE_DEFAULT_DEBUG_CHANNEL(dcomp);
 +
 +/* WinUI draws with a compositor of its own (dwmcorei.dll), which gives what it
 + * drew to this one. Both sides know the visual between them by a handle. */
++
++static BOOL shared_handle_name(HANDLE handle, WCHAR name[64])
++{
++    char buffer[sizeof(OBJECT_NAME_INFORMATION) + 256 * sizeof(WCHAR)];
++    OBJECT_NAME_INFORMATION *info = (OBJECT_NAME_INFORMATION *)buffer;
++    const WCHAR *found;
++    ULONG length;
++
++    if (NtQueryObject(handle, ObjectNameInformation, info, sizeof(buffer) - sizeof(WCHAR), &length)) return FALSE;
++    if (!info->Name.Buffer) return FALSE;
++    info->Name.Buffer[info->Name.Length / sizeof(WCHAR)] = 0;
++    if (!(found = wcsstr(info->Name.Buffer, L"dcomp-shared-visual-")) || wcslen(found) >= 64) return FALSE;
++    wcscpy(name, found);
++    return TRUE;
++}
 +
 +void trace_argument(unsigned int index, ULONG_PTR arg)
 +{
@@ -98,6 +117,13 @@ new file mode 100644
 +    unsigned int i;
 +    HMODULE module;
 +
++    if (arg && arg < 0x10000)
++    {
++        WCHAR name[64];
++
++        if (shared_handle_name((HANDLE)arg, name)) FIXME("    %u is %s.\n", index, debugstr_w(name));
++        return;
++    }
 +    if (arg < 0x10000 || (arg & 3)) return;
 +    for (i = 0; i < 6 && !IsBadReadPtr(words + i, sizeof(*words)); ++i)
 +    {
@@ -138,6 +164,9 @@ new file mode 100644
 +    IUnknown IUnknown_iface;
 +    IUnknown *device;
 +    LONG refcount;
++    unsigned int known;     /* the methods that are the device's */
++    const char *name;
++    GUID iid;
 +};
 +
 +static struct shared_device *impl_from_IUnknown(IUnknown *iface)
@@ -147,8 +176,11 @@ new file mode 100644
 +
 +static HRESULT STDMETHODCALLTYPE shared_device_QueryInterface(IUnknown *iface, REFIID iid, void **out)
 +{
-+    if (IsEqualGUID(iid, &IID_shared_device))
++    struct shared_device *shared = impl_from_IUnknown(iface);
++
++    if (IsEqualGUID(iid, &shared->iid) || !shared->device)
 +    {
++        if (!shared->device) FIXME("%s is asked for %s.\n", shared->name, debugstr_guid(iid));
 +        IUnknown_AddRef(iface);
 +        *out = iface;
 +        return S_OK;
@@ -168,22 +200,24 @@ new file mode 100644
 +
 +    if (!refcount)
 +    {
-+        IUnknown_Release(shared->device);
++        if (shared->device) IUnknown_Release(shared->device);
 +        free(shared);
 +    }
 +    return refcount;
 +}
 +
-+/* It has more than forty methods, and starts as the devices everybody knows:
-+ * those go to the device itself. */
-+#define FIRST_PRIVATE   (sizeof(IDCompositionDesktopDeviceVtbl) / sizeof(void *))
++static HRESULT probe_create(IUnknown *device, const GUID *iid, unsigned int known, const char *name, void **out);
 +
++/* The first one has more than forty methods, and starts as the devices everybody
++ * knows: those go to the device itself. */
 +static HRESULT shared_device_call(IUnknown *iface, unsigned int method, const ULONG_PTR *args)
 +{
-+    IUnknown *device = impl_from_IUnknown(iface)->device;
++    struct shared_device *shared = impl_from_IUnknown(iface);
++    IUnknown *device = shared->device;
++    WCHAR name[64];
 +    unsigned int i;
 +
-+    if (method < FIRST_PRIVATE)
++    if (method < shared->known)
 +    {
 +        HRESULT (STDMETHODCALLTYPE *function)(IUnknown *, ULONG_PTR, ULONG_PTR, ULONG_PTR, ULONG_PTR,
 +                ULONG_PTR, ULONG_PTR, ULONG_PTR) = ((void **)device->lpVtbl)[method];
@@ -192,9 +226,21 @@ new file mode 100644
 +        TRACE("method %u returns %#lx.\n", method, hr);
 +        return hr;
 +    }
-+    FIXME("method %u (%#Ix, %#Ix, %#Ix, %#Ix, %#Ix, %#Ix).\n", method, args[0], args[1], args[2], args[3], args[4], args[5]);
-+    for (i = 0; i < 6; ++i) trace_argument(i, args[i]);
-+    return E_NOTIMPL;
++    FIXME("%s method %u (%#Ix, %#Ix, %#Ix, %#Ix, %#Ix, %#Ix).\n", shared->name, method, args[0], args[1], args[2], args[3], args[4], args[5]);
++    for (i = 0; i < 4; ++i) trace_argument(i, args[i]);
++    /* What is asked for with a shared handle: an object that says what is done with it. */
++    if (device && args[0] && args[0] < 0x10000 && shared_handle_name((HANDLE)args[0], name))
++    {
++        for (i = 1; i < 4; ++i)
++        {
++            void **out = (void **)args[i];
++
++            if (args[i] < 0x10000 || (args[i] & 7) || IsBadWritePtr(out, sizeof(*out)) || *out) continue;
++            FIXME("an object in argument %u.\n", i);
++            return probe_create(NULL, &IID_IUnknown, 0, method & 1 ? "object of an odd method" : "object of an even method", out);
++        }
++    }
++    return shared->device ? E_NOTIMPL : S_OK;
 +}
 +
 +#define METHODS \
@@ -235,7 +281,7 @@ new file mode 100644
 +#undef METHOD
 +};
 +
-+HRESULT shared_device_create(IUnknown *device, void **out)
++static HRESULT probe_create(IUnknown *device, const GUID *iid, unsigned int known, const char *name, void **out)
 +{
 +    struct shared_device *shared;
 +
@@ -243,8 +289,16 @@ new file mode 100644
 +    if (!(shared = calloc(1, sizeof(*shared)))) return E_OUTOFMEMORY;
 +    shared->IUnknown_iface.lpVtbl = (const IUnknownVtbl *)shared_device_vtbl;
 +    shared->refcount = 1;
-+    shared->device = device;
-+    IUnknown_AddRef(device);
++    shared->known = known;
++    shared->name = name;
++    shared->iid = *iid;
++    if ((shared->device = device)) IUnknown_AddRef(device);
 +    *out = &shared->IUnknown_iface;
 +    return S_OK;
++}
++
++HRESULT shared_device_create(IUnknown *device, REFIID iid, void **out)
++{
++    if (IsEqualGUID(iid, &IID_shared_visuals)) return probe_create(device, iid, 0, "shared visuals", out);
++    return probe_create(device, iid, sizeof(IDCompositionDesktopDeviceVtbl) / sizeof(void *), "device", out);
 +}
