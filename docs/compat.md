@@ -1165,9 +1165,11 @@ sorgenti di ATL prima di compilarli) e in `atl.sh`:
   anche CameraX) con `ImageReader` (YUV e JPEG), `SurfaceView` e
   `TextureView`: richieste singole, a raffica e ripetute, zoom, qualità e
   orientamento del JPEG, avvisi di fotocamera libera o occupata. È in
-  `tools/linux/atl/camera2.patch`. Provata sulla JVM con una webcam finta
-  (`ImageReader` e l'ordine delle risposte); non ancora in un'app dentro
-  justOS, né il disegno su `SurfaceView` e `TextureView`. Mancano le
+  `tools/linux/atl/camera2.patch`. Provata in QEMU con una webcam USB emulata
+  e l'app `tools/linux/atl/camera2-test`: permesso, anteprima insieme su
+  `SurfaceView` e `TextureView`, fotogrammi YUV con i colori giusti, foto
+  JPEG e anteprima che continua dopo lo scatto. Mai provata con una webcam
+  vera, né con app che usano CameraX. Mancano le
   `SurfaceTexture` per OpenGL, la registrazione con `MediaRecorder`, il
   reprocessing, le sessioni ad alta velocità e la torcia.
 - `atl-run --exec programma` esegue un programma qualsiasi nel contenitore
