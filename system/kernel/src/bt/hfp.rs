@@ -707,6 +707,10 @@ pub fn sco_complete(p: &[u8]) {
 
 static SCO_WAKE: WaitQueue = WaitQueue::new();
 static SCO_FAILED: AtomicBool = AtomicBool::new(false);
+/// Something records from the microphone.
+static RECORDING: AtomicBool = AtomicBool::new(false);
+/// Held by whoever opens or closes the link.
+static SCO_TURN: Mutex<()> = Mutex::new(());
 static SCO_GEN: AtomicU64 = AtomicU64::new(0);
 
 /// A link went: if it was the SCO link, the sound stops.
@@ -908,7 +912,13 @@ impl Mic {
 
 unsafe extern "C" fn mic_capture(_ctx: *mut c_void, on: u32) -> Status {
     // Opening the link waits for the controller: not in the capture thread.
-    let _ = crate::task::spawn("bt-sco-open", move || if on != 0 { open_sco() } else { close_sco() });
+    // One at a time, each doing what was asked last: a recording that stops
+    // while its link is being negotiated must not leave it open.
+    RECORDING.store(on != 0, Ordering::Release);
+    let _ = crate::task::spawn("bt-sco-open", || {
+        let _turn = SCO_TURN.lock();
+        if RECORDING.load(Ordering::Acquire) { open_sco() } else { close_sco() }
+    });
     OK
 }
 
