@@ -129,8 +129,9 @@ pub fn addr_cam(own: &[u8; 6], bssid: &[u8; 6], linked: bool, mac_id: u8, port: 
 /// The default CMAC control table of a MAC id (rtw89_fw_h2c_default_cmac_tbl,
 /// two transmit paths as the 8852B has): eight data words, each followed
 /// eight words later by the mask of the fields set. `c`: the 8852C, whose
-/// table has another number and no transmit paths here.
-pub fn default_cmac_tbl(mac_id: u8, c: bool) -> Cmd {
+/// table has another number and no transmit paths here. `one_path`: the
+/// 8851B's single radio.
+pub fn default_cmac_tbl(mac_id: u8, c: bool, one_path: bool) -> Cmd {
     let mut w = [0u32; 17];
     w[0] = field(mac_id as u32, 6, 0) | 1 << 7;
     // w1: MGQ_RPT_EN off.
@@ -138,8 +139,10 @@ pub fn default_cmac_tbl(mac_id: u8, c: bool) -> Cmd {
     if !c {
         // w5: TXPWR_MODE 0.
         w[13] |= field(0x7, 11, 9);
-        // w6: both paths on, path A -> 0, path B -> 1, no antenna select.
-        w[6] = field(3, 19, 16) | field(0, 21, 20) | field(1, 23, 22);
+        // w6: both paths on, path A -> 0, path B -> 1, no antenna select
+        // (__rtw89_fw_h2c_set_tx_path; one path: A alone).
+        let (paths, map_b) = if one_path { (1, 0) } else { (3, 1) };
+        w[6] = field(paths, 19, 16) | field(0, 21, 20) | field(map_b, 23, 22);
         w[14] |= field(0xF, 19, 16) | field(0xFF, 27, 20) | field(0xF, 31, 28);
     }
     // w7: Doppler and power tolerance 0.
@@ -321,7 +324,7 @@ mod tests {
 
     #[test]
     fn cmac() {
-        let c = default_cmac_tbl(0, true);
+        let c = default_cmac_tbl(0, true, false);
         assert_eq!((c.func, w(&c, 6), w(&c, 13), w(&c, 14)), (10, 0, 0, 0));
         assert_eq!(w(&c, 15), 3 << 18 | 0xF << 24);
         let c = assoc_cmac_tbl(1, 0, 36, false);
@@ -329,7 +332,9 @@ mod tests {
         assert_eq!((w(&c, 0), w(&c, 1), w(&c, 2), w(&c, 7)), (0x81, 3 << 25, 4 << 28, 1 << 17));
         assert_eq!(w(&c, 10), 0xF000_0800);
         assert_eq!(w(&assoc_cmac_tbl(0, 0, 6, true), 2), 0);
-        let c = default_cmac_tbl(0, false);
+        let c = default_cmac_tbl(0, false, true);
+        assert_eq!((w(&c, 6), w(&c, 14)), (1 << 16, 0xFFFF_0000));
+        let c = default_cmac_tbl(0, false, false);
         assert_eq!(c.func, 2);
         assert_eq!(c.body.len(), 68);
         assert_eq!(w(&c, 0), 1 << 7);

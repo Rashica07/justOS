@@ -745,9 +745,11 @@ impl Chip {
             return;
         }
         self.w32(HIMR0, bit(21));
+        // HS0ISR_IND_INT_EN; on the 8851B its workaround bit (_WKARND).
+        let ind = if self.b1 { bit(23) } else { bit(24) };
         self.w32(
             PCIE_HIMR00,
-            bit(17) | bit(0) | bit(1) | bit(2) | bit(18) | bit(19) | bit(20) | bit(24),
+            bit(17) | bit(0) | bit(1) | bit(2) | bit(18) | bit(19) | bit(20) | ind,
         );
         self.w32(PCIE_HIMR10, bit(28));
     }
