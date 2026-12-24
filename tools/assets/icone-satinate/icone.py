@@ -316,11 +316,17 @@ def _():
 
 @icon("keyboard")
 def _():
-    tile("#aab0bd", "#7f8694")
+    # The tile is the keyboard, one key pressed.
+    tile("#5b5c62", "#2f3035")
+    key, step = 1.22, 1.42
+    m = satin("#ffffff", "#e3e7f0", (2, -2))
     for r in range(2):
-        for i in range(3):
-            sign(rr(1.65, 1.5, .45, (i - 1) * 2.12, 1.95 - r * 1.95), white(), 0, "Tasto")
-    sign(rr(5.89, 1.5, .45, 0, -1.95), white(), 0, "Barra")
+        for i in range(5):
+            pressed = (r, i) == (0, 3)
+            sign(rr(key, key, .284, (i - 2) * step, (1 - r) * step), satin("#4f8dff") if pressed else m, 0, "Tasto")
+    for x in (-2, 2):
+        sign(rr(key, key, .284, x * step, -step), m, 0, "Tasto")
+    sign(rr(3 * step - .2, key, .284, 0, -step), m, 0, "Barra")
 
 
 @icon("help")
