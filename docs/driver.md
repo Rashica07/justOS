@@ -228,6 +228,7 @@ funzioni sicure:
 | interruzioni | `irq_attach`, `irq_detach` per la linea classica; `irq_attach_msi` per MSI-X o MSI; `irq_attach_any` prova MSI e ripiega sulla linea |
 | attese | `Event`: un thread aspetta (con un limite di tempo) che un altro thread o un gestore di interruzione lo svegli |
 | dispositivi figli | `device_add`, `device_remove` (per i driver di bus, come quelli USB) |
+| domini PCI | `pci_domain_add` con un `PciDomain`: per un driver di bus che ha dietro di sé uno spazio di configurazione PCI proprio (Intel VMD). Il driver dà la lettura e la scrittura di un dword; le funzioni aggiunte con `device_add` (`BUS_PCI`, `location = dominio << 16 \| bus/dispositivo/funzione`) sono poi dispositivi PCI come gli altri, con `pci_read`, `pci_write` e `irq_attach_msi` |
 | tempo e thread | `time_ms`, `sleep_ms`, `yield_now`, `wait_until`, `spawn` |
 | sincronizzazione | `IrqLock` (spinlock con interruzioni spente), `Mutex` |
 | dischi | `block_register` con un `BlockDesc` (lettura, scrittura, flush) |
@@ -1009,6 +1010,7 @@ della scheda non funzionano.
 | `ata` | controller IDE/PATA | provato |
 | `ahci` | controller SATA AHCI (qualunque marca, per classe PCI) | provato; trova anche i dischi che il firmware non ha avviato (provato in QEMU) |
 | `nvme` | dischi NVMe (per classe PCI) | provato |
+| `vmd` | Intel VMD (`8086:9a0b`, `467f`, `4c3d`, `a77f`, `7d0b`, `ad0b`, `201d`, `28c0`): l'SSD NVMe che molti portatili tengono dietro questa funzione | scritto, provato contro uno spazio di configurazione finto (`cargo test -p vmd --lib`); non provato su hardware vero |
 | `ufs` | memorie UFS saldate di portatili e tablet economici (per classe PCI) | provato solo in QEMU: due unità con settori da 4 KiB, lettura, scrittura e sospensione, sempre alla velocità lenta del collegamento (QEMU non emula quella alta); mai su un chip vero. L'installazione riesce, ma l'avvio da UFS non è provato: il firmware UEFI di QEMU non lo sa fare |
 | `virtioblk` | dischi virtio (interfaccia legacy e moderna) | provato |
 | `virtioscsi` | dischi di macchine virtuali dietro un controller virtio SCSI (il predefinito di Proxmox), interfaccia vecchia e moderna | provato: avvio da BIOS e UEFI, più dischi, settori da 4 KiB, un disco da 3 TB, sospensione; non usa i lettori CD né i dischi collegati a macchina accesa |

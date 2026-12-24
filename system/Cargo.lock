@@ -738,6 +738,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "vmd"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "vmsvga"
 version = "1.1.0"
 dependencies = [
