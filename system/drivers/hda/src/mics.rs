@@ -148,7 +148,7 @@ impl Voice {
                     let sample = i32::from_le_bytes(*from) as i64;
                     let sound = sample - (*centre >> 8);
                     *centre += sound;
-                    *to = (sound * 10 >> 16).clamp(i16::MIN as i64, i16::MAX as i64) as i16;
+                    *to = ((sound * 10) >> 16).clamp(i16::MIN as i64, i16::MAX as i64) as i16;
                 }
             })
             .count()

@@ -36,6 +36,11 @@ const FIRST_LINK: usize = 0x40;
 /// Where the first link's registers (LCAP, then LCTL) are, among the first
 /// `size` bytes of the controller's.
 pub fn first_link(size: usize, read: impl Fn(usize) -> u32) -> Option<usize> {
+    capability(size, read, LINKS).map(|at| at + FIRST_LINK)
+}
+
+/// Where the registers of the capability `id` are.
+pub fn capability(size: usize, read: impl Fn(usize) -> u32, id: u32) -> Option<usize> {
     let mut at = (read(LIST) & 0xFFFF) as usize;
     for _ in 0..10 {
         if at == 0 || !at.is_multiple_of(4) || at + FIRST_LINK + 8 > size {
@@ -45,8 +50,8 @@ pub fn first_link(size: usize, read: impl Fn(usize) -> u32) -> Option<usize> {
         if header == u32::MAX {
             return None;
         }
-        if header >> 16 & 0xFFF == LINKS {
-            return Some(at + FIRST_LINK);
+        if header >> 16 & 0xFFF == id {
+            return Some(at);
         }
         at = (header & 0xFFFF) as usize;
     }

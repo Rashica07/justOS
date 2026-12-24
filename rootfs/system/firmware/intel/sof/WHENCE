@@ -1,0 +1,28 @@
+Sound Open Firmware for the audio processor of Intel's chipsets from Cannon
+Lake to Raptor Lake, signed by Intel, loaded by the hda driver
+(system/drivers/hda) for the digital microphones of laptops.
+
+Source: sof-bin 2025.12.2, https://github.com/thesofproject/sof-bin, taken
+from Debian's package firmware-sof-signed 2025.12.2-1. Files not modified.
+The driver uses sof-cnl for Coffee Lake and Comet Lake too, sof-adl for
+Raptor Lake and sof-adl-s for Raptor Lake S, as sof-bin's links do.
+Licence: LICENCE.Intel
+
+File: intel/sof/sof-adl-n.ri
+  sha256 8433390e4abfe40b251ff3dec41604e7b817501d1097d51aa2f51c11444d3bf0
+File: intel/sof/sof-adl-s.ri
+  sha256 1bddc1c6e26de3ae37f914305a0d619fa51e1b2fa3ebc5a64550b3464cf13188
+File: intel/sof/sof-adl.ri
+  sha256 294e5a51b1d3fc4ceda57780927c2a2ec95bb5d23477f879a9fb648c6c01cb30
+File: intel/sof/sof-cnl.ri
+  sha256 c5119cfca9c4bdf5ab87a87af08fb8fb2bf92767e0f070ea4eb52a877f10359e
+File: intel/sof/sof-ehl.ri
+  sha256 2f5d777ace33497bf0cd1ed097318eec08ba1c1aaef09e9354a8cdf7279062f2
+File: intel/sof/sof-icl.ri
+  sha256 ba5b9271d8266a09ceef17582bc3de7d690d788e87a4df690055ce4eaf37b2ed
+File: intel/sof/sof-jsl.ri
+  sha256 0a7d63731f1bf8027a4618a8c8d55e1c3cbd87780f1b1e2d411b4ca9c0ad55a9
+File: intel/sof/sof-tgl-h.ri
+  sha256 b9be9b8c542cb042b777438410aa169ed9b39bdc30c70edbfec41cd23ee80528
+File: intel/sof/sof-tgl.ri
+  sha256 97c8d8dea6048329bfbb1dbbd56609934d388b7e3a9acffe20df0b7daf14d7d3

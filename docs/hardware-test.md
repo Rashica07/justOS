@@ -183,8 +183,17 @@ sua interruzione: segnala ritardi e consumo di batteria.
          almeno dieci minuti senza salti; staccando il monitor torna alle casse
    - [ ] su un portatile Intel dal 2016 in poi le casse suonano; annota la
          classe del controller audio (`04:01` o `04:03`) e la riga `hda:
-         codec` del registro. I microfoni digitali del portatile non ci
-         sono ancora: quello di una cuffia con filo sì
+         codec` del registro. Nelle registrazioni deve
+         sentirsi il microfono di una cuffia con filo
+   - [ ] microfoni digitali (portatili Intel da Cannon Lake a Raptor Lake,
+         2018-2023; mai provati): il registro dice `hda: N digital
+         microphones, firmware sof-...` e poi `digital microphones ready`,
+         e una registrazione ha la voce, senza salti per un minuto, a
+         velocità giusta e con volume normale; inserendo una cuffia con
+         microfono si passa a quello, togliendola si torna; dopo la
+         sospensione registra ancora. Se dice `the processor does not
+         start` o `not usable`, annota la riga intera: le casse devono
+         suonare lo stesso
    - [ ] un computer senza immagine del firmware (monitor acceso dopo
          l'avvio) mostra il desktop
    - [ ] lo schermo del portatile non cambia mai luminosità, colori o misura

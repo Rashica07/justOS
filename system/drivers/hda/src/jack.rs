@@ -164,13 +164,14 @@ pub struct Jacks {
     /// The inputs that can be recorded from.
     inputs: Vec<Pin>,
     input: Option<usize>,
+    headset: bool,
 }
 
 impl Jacks {
     /// `outputs` are all on, as the codec's setup leaves them.
     pub fn new(codec: u32, outputs: Vec<Output>, inputs: Vec<Pin>) -> Jacks {
         let on = alloc::vec![true; outputs.len()];
-        Jacks { codec, outputs, on, inputs, input: None }
+        Jacks { codec, outputs, on, inputs, input: None, headset: false }
     }
 
     /// Whether any jack can be seen at all: otherwise nothing is watched.
@@ -186,6 +187,11 @@ impl Jacks {
     /// The input recorded from.
     pub fn input(&self) -> Option<usize> {
         self.input
+    }
+
+    /// Whether that input is a microphone just plugged into a jack.
+    pub fn headset(&self) -> bool {
+        self.headset
     }
 
     /// The codec was just set up (at start, or after sleep): every output is
@@ -215,6 +221,7 @@ impl Jacks {
         let input = pick_input(&self.inputs, &mics);
         let changed = input != self.input;
         self.input = input;
+        self.headset = input.is_some_and(|i| input_rank(&self.inputs[i], mics[i]) == Some(0));
         Change { outputs, input: input.filter(|_| changed) }
     }
 

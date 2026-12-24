@@ -293,6 +293,16 @@ il primo stream d'ingresso del controller a 48 kHz, 16 bit, stereo. In
 QEMU lo provano `hda-duplex` e `hda-micro`, che hanno un ingresso;
 `hda-output` no, e la scheda resta solo d'uscita.
 
+Dalla 1.7.0 `hda` registra anche dai microfoni digitali dei portatili Intel
+da Cannon Lake a Raptor Lake, che nessun codec vede: li legge il processore
+audio (DSP) del chipset. Se la tabella ACPI `NHLT` (`src/nhlt.rs`) ne conta
+almeno uno, un filo a parte (`src/digital.rs`) carica nel DSP il firmware
+SOF (`src/sof.rs`, `src/dsp.rs`) con l'ultimo stream d'uscita, costruisce la
+catena dai microfoni alla memoria (`src/mics.rs`) e registra con l'ultimo
+stream d'ingresso. Hanno la precedenza sull'ingresso analogico, tranne
+quando in una presa c'è un microfono. Se qualcosa va storto il driver lo
+scrive nel registro e resta l'audio analogico. Mai provato su hardware.
+
 Dalla 1.5.0 `hda` guarda le prese del codec analogico (`src/jack.rs`).
 La configurazione predefinita di ogni pin dice cos'è (altoparlante,
 cuffie, linea, microfono) e come è collegato (presa, saldato dentro,
@@ -1096,7 +1106,7 @@ della scheda non funzionano.
 | `i2chid` | touchpad, touchscreen, tastiere e mouse HID su I²C (`PNP0C50`): touchpad di precisione di Windows con i gesti | provato su un touchpad simulato; sull'hardware vero non verificato |
 | `sdhci` | lettori di schede SD/MMC standard (per classe PCI): Intel, O2 Micro, Ricoh, AMD, Genesys GL9750/GL9755/GL9763E/GL9767 | provato con ADMA2, SDMA e senza DMA, schede SD e SDHC; i Genesys usano la stessa interfaccia (25 MHz, l'ultimo descrittore ADMA chiude), non provati su hardware |
 | `rtsx` | lettori di schede Realtek su PCIe: RTS5209, RTS5227, RTS522A, RTS5229, RTS5249, RTS524A, RTS525A, RTS5260, RTS5261, RTS5228, RTS5264, RTL8411, RTL8411B, RTL8402 (SD, SDHC/SDXC, MMC) | scritto per intero (buffer dei comandi del chip, PLL a spettro espanso, alimentazione della scheda per ogni famiglia, DMA con tabella scatter-gather, bus a 4 bit a 25 MHz, sospensione); niente interruzioni, il driver interroga lo stato. Non provato su hardware |
-| `hda` | audio HD Intel (per classe PCI, e i 49 controller Intel da Skylake in poi per codice, perché col DSP acceso dicono di essere di classe 04:01), codec Realtek, Conexant, IDT, VIA, Cirrus | provato con uscita di linea e altoparlante, e la registrazione da microfono e ingresso di linea (`hda-duplex`); sui codec veri non verificato. Rilevamento delle prese (cuffie, linea, microfono): provato solo con un codec finto. Suono dai monitor HDMI e DisplayPort: provato con un codec finto, mai su una scheda vera. Avvio dei controller da Skylake in poi (`skylake.rs`): mai provato, né su un PC né in emulazione; i microfoni digitali collegati al DSP non ci sono |
+| `hda` | audio HD Intel (per classe PCI, e i 49 controller Intel da Skylake in poi per codice, perché col DSP acceso dicono di essere di classe 04:01), codec Realtek, Conexant, IDT, VIA, Cirrus | provato con uscita di linea e altoparlante, e la registrazione da microfono e ingresso di linea (`hda-duplex`); sui codec veri non verificato. Rilevamento delle prese (cuffie, linea, microfono): provato solo con un codec finto. Suono dai monitor HDMI e DisplayPort: provato con un codec finto, mai su una scheda vera. Avvio dei controller da Skylake in poi (`skylake.rs`): mai provato, né su un PC né in emulazione. Microfoni digitali dei portatili collegati al DSP, da Cannon Lake a Raptor Lake (`digital.rs`, firmware SOF firmato da Intel in `system/firmware/intel/sof`): scritti per intero, provati sul PC di build solo i messaggi e l'avvio con un processore finto, **mai su hardware**; Meteor Lake e successivi (IPC4), Skylake e Kaby Lake, e i codec SoundWire non ci sono |
 | `ac97` | audio AC'97 Intel ICH, SiS, nVidia, AMD | provato (82801AA) |
 | `virtiosound` | audio virtio delle macchine virtuali (`1af4:1059`) | provato in QEMU: riproduzione, microfono, sospensione; usa la prima uscita e il primo ingresso a 16 bit |
 | `bochsvga` | schermo di QEMU (VGA standard, bochs-display), Bochs, VirtualBox VBoxVGA, QXL | provato in QEMU |

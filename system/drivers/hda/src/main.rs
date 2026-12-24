@@ -26,6 +26,8 @@
 
 extern crate alloc;
 
+mod digital;
+
 use alloc::boxed::Box;
 use alloc::format;
 use alloc::vec::Vec;
@@ -33,6 +35,7 @@ use justdrv::pcm::{CaptureRing, Hardware, PcmRing};
 use justdrv::{
     AudioDesc, CaptureDesc, DeviceInfo, Dma, Mmio, Mutex, Pci, Status, AUDIO_SECONDARY, AUDIO_UNPLUGGED, E_IO, E_NODEV, E_NOMEM, OK, RES_MEMORY,
 };
+use digital::Digital;
 use hda_codec::jack::{self, Jacks};
 use hda_codec::{skylake, Bus, Hdmi};
 use core::ffi::c_void;
@@ -40,7 +43,7 @@ use core::sync::atomic::{AtomicBool, AtomicPtr, Ordering};
 
 justdrv::driver! {
     name: "hda",
-    version: "1.6.0",
+    version: "1.7.0",
     probe: probe,
 }
 
@@ -619,7 +622,7 @@ impl Card {
     }
 
     fn setup(&self) {
-        setup_stream(&self.ring.hw, self.bdl, self.tag, PERIODS * PERIOD_BYTES, PERIODS);
+        setup_stream(&self.ring.hw, self.bdl, self.tag, PERIODS * PERIOD_BYTES, PERIODS, FORMAT);
     }
 }
 
@@ -717,12 +720,63 @@ struct Device {
     /// The monitors' output: made when the first one comes, kept for good.
     monitor_card: AtomicPtr<Card>,
     has_irq: AtomicBool,
+    /// The microphones that Intel's audio processor records from: null, or
+    /// kept for good.
+    digital: AtomicPtr<Digital>,
+    /// A microphone is plugged into a jack: it is the one wanted.
+    headset: AtomicBool,
+    /// The kernel records, and from the digital microphones.
+    recording: AtomicBool,
+    from_digital: AtomicBool,
+    /// The kernel knows that there is something to record from.
+    listed: AtomicBool,
 }
 
 impl Device {
     fn monitor_card(&self) -> Option<&'static Card> {
         // SAFETY: null, or leaked.
         unsafe { self.monitor_card.load(Ordering::Acquire).as_ref() }
+    }
+
+    fn digital(&self) -> Option<&'static Digital> {
+        // SAFETY: null, or leaked.
+        unsafe { self.digital.load(Ordering::Acquire).as_ref() }
+    }
+
+    /// The digital microphones, if they are the ones to record from.
+    fn wants_digital(&self) -> Option<&'static Digital> {
+        self.digital().filter(|d| d.up() && !(self.capture.is_some() && self.headset.load(Ordering::Relaxed)))
+    }
+
+    /// Starts or stops what the kernel records from.
+    fn switch_recording(&self, on: bool) {
+        if self.recording.swap(on, Ordering::Relaxed) {
+            if self.from_digital.load(Ordering::Relaxed) {
+                self.digital().inspect(|d| d.ring.stop());
+            } else if let Some(c) = &self.capture {
+                c.stop();
+            }
+        }
+        if on {
+            let digital = self.wants_digital();
+            self.from_digital.store(digital.is_some(), Ordering::Relaxed);
+            if let Some(d) = digital {
+                d.ring.start();
+            } else if let Some(c) = &self.capture {
+                c.start();
+            }
+        }
+    }
+
+    /// Tells the kernel, once, that there is `kind` to record from.
+    fn record(&self, kind: &str) {
+        if !self.listed.swap(true, Ordering::AcqRel) {
+            let name = justdrv::model_name(&format!("HD Audio, {kind}"));
+            let ctx = self as *const Device as *mut c_void;
+            let desc: &'static CaptureDesc = Box::leak(Box::new(CaptureDesc { ctx, rate: RATE, channels: 2, capture, read, name }));
+            justdrv::info!("recording from the {kind}");
+            justdrv::capture_register(self.id, desc);
+        }
     }
 
     fn cards(&self) -> impl Iterator<Item = &Card> {
@@ -733,7 +787,8 @@ impl Device {
     /// streams in use.
     fn interrupts(&self) {
         if self.has_irq.load(Ordering::Relaxed) {
-            let bits = self.cards().fold(1 << 31 | self.capture.is_some() as u32, |b, c| b | c.bit);
+            let recording = self.capture.is_some() as u32 | self.digital().map_or(0, Digital::bit);
+            let bits = self.cards().fold(1 << 31 | recording, |b, c| b | c.bit);
             self.hda.regs.write32(INTCTL, bits);
         }
     }
@@ -764,7 +819,7 @@ impl Device {
                 a.start(&codec);
             }
             if let Some(c) = &self.capture {
-                setup_stream(&c.hw, self.capture_bdl, CAPTURE_TAG, CAPTURE_PERIODS * CAPTURE_PERIOD_BYTES, CAPTURE_PERIODS);
+                setup_stream(&c.hw, self.capture_bdl, CAPTURE_TAG, CAPTURE_PERIODS * CAPTURE_PERIOD_BYTES, CAPTURE_PERIODS, FORMAT);
             }
         }
         self.cards().for_each(Card::setup);
@@ -822,6 +877,7 @@ impl Device {
         if core::mem::take(&mut a.due) || tick.is_multiple_of(if a.told { 50 } else { 10 }) {
             let (addr, afg) = self.codec;
             a.check(&Codec::new(&self.hda, addr, afg));
+            self.headset.store(a.jacks.headset(), Ordering::Relaxed);
         }
     }
 
@@ -877,6 +933,9 @@ unsafe extern "C" fn suspend(ctx: *mut c_void) -> Status {
     if let Some(c) = &d.capture {
         c.pause();
     }
+    if let Some(m) = d.digital() {
+        m.suspend();
+    }
     let regs = &d.hda.regs;
     regs.write32(INTCTL, 0);
     regs.write8(CORBCTL, 0);
@@ -887,7 +946,7 @@ unsafe extern "C" fn suspend(ctx: *mut c_void) -> Status {
 /// After sleep.
 unsafe extern "C" fn resume(ctx: *mut c_void) -> Status {
     // SAFETY: ctx is the leaked Device.
-    let d = unsafe { &*(ctx as *const Device) };
+    let d: &'static Device = unsafe { &*(ctx as *const Device) };
     let mut m = d.monitors.lock();
     // Broadwell's own controller has no power until the graphics is back.
     if d.broadwell {
@@ -901,6 +960,7 @@ unsafe extern "C" fn resume(ctx: *mut c_void) -> Status {
         c.unpause();
     }
     if ok {
+        digital::wake(d);
         OK
     } else {
         E_IO
@@ -961,7 +1021,7 @@ fn find_monitors(hda: &Controller, addr: u32, afg: u32) -> Option<Hdmi> {
 
 /// A stream reset and pointed at its buffer list (`periods` entries,
 /// `bytes` in all), with stream tag `tag`.
-fn setup_stream(stream: &Stream, bdl: u64, tag: u32, bytes: usize, periods: usize) {
+fn setup_stream(stream: &Stream, bdl: u64, tag: u32, bytes: usize, periods: usize, format: u16) {
     let (regs, base) = (&stream.regs, stream.base);
     stream.set_ctl(CTL_RESET);
     justdrv::wait_until(10, || stream.ctl() & CTL_RESET != 0);
@@ -971,7 +1031,7 @@ fn setup_stream(stream: &Stream, bdl: u64, tag: u32, bytes: usize, periods: usiz
     regs.write32(base + SD_BDPU, (bdl >> 32) as u32);
     regs.write32(base + SD_CBL, bytes as u32);
     regs.write16(base + SD_LVI, (periods - 1) as u16);
-    regs.write16(base + SD_FMT, FORMAT);
+    regs.write16(base + SD_FMT, format);
     stream.set_ctl(tag << 20);
 }
 
@@ -1014,12 +1074,7 @@ unsafe extern "C" fn queued(ctx: *mut c_void) -> usize {
 unsafe extern "C" fn capture(ctx: *mut c_void, on: u32) -> Status {
     // SAFETY: ctx is the leaked Device.
     let d = unsafe { &*(ctx as *const Device) };
-    let Some(c) = &d.capture else { return E_NODEV };
-    if on != 0 {
-        c.start();
-    } else {
-        c.stop();
-    }
+    d.switch_recording(on != 0);
     OK
 }
 
@@ -1027,6 +1082,14 @@ unsafe extern "C" fn read(ctx: *mut c_void, samples: *mut i16, frames: usize) ->
     // SAFETY: ctx is the leaked Device; samples has room for frames * 2
     // values.
     let d = unsafe { &*(ctx as *const Device) };
+    let digital = d.from_digital.load(Ordering::Relaxed);
+    if digital != d.wants_digital().is_some() {
+        // A headset came or left, or the processor is back or gone.
+        d.switch_recording(true);
+    }
+    if let Some(m) = d.digital().filter(|_| d.from_digital.load(Ordering::Relaxed)) {
+        return m.read(unsafe { core::slice::from_raw_parts_mut(samples, frames * 2) }) as Status;
+    }
     let Some(c) = &d.capture else { return 0 };
     let bytes = unsafe { core::slice::from_raw_parts_mut(samples as *mut u8, frames * 4) };
     // A frame is four bytes; about two of the capture's periods at most.
@@ -1051,6 +1114,9 @@ unsafe extern "C" fn irq(ctx: *mut c_void) {
     }
     if let Some(c) = d.capture.as_ref().filter(|c| completed(&c.hw)) {
         c.progress.signal();
+    }
+    if let Some(m) = d.digital().filter(|m| completed(&m.ring.hw.stream)) {
+        m.ring.progress.signal();
     }
     let regs = &d.hda.regs;
     let int = regs.read32(INTSTS);
@@ -1233,13 +1299,14 @@ fn start(dev: &DeviceInfo, regs: Mmio) -> Status {
     let capture = match input.and_then(|_| buffers(CAPTURE_PERIODS, CAPTURE_PERIOD_BYTES)) {
         Some((buf, bdl)) => {
             let stream = Stream { regs, base: 0x80, flush };
-            setup_stream(&stream, bdl, CAPTURE_TAG, CAPTURE_PERIODS * CAPTURE_PERIOD_BYTES, CAPTURE_PERIODS);
+            setup_stream(&stream, bdl, CAPTURE_TAG, CAPTURE_PERIODS * CAPTURE_PERIOD_BYTES, CAPTURE_PERIODS, FORMAT);
             capture_bdl = bdl;
             Some(CaptureRing::new(stream, buf))
         }
         None => None,
     };
 
+    let headset = jacks.as_ref().is_some_and(|a| a.jacks.headset());
     let look = spare.is_some() && (dev.vendor == 0x8086 || !codecs.is_empty());
     let watched = look || jacks.as_ref().is_some_and(|a| a.jacks.watched());
     let d: &'static Device = Box::leak(Box::new(Device {
@@ -1258,6 +1325,11 @@ fn start(dev: &DeviceInfo, regs: Mmio) -> Status {
         monitors: Mutex::new(Monitors { analog: jacks, look, codecs, seen: present, output: None, asleep: false }),
         monitor_card: AtomicPtr::new(core::ptr::null_mut()),
         has_irq: AtomicBool::new(false),
+        digital: AtomicPtr::new(core::ptr::null_mut()),
+        headset: AtomicBool::new(headset),
+        recording: AtomicBool::new(false),
+        from_digital: AtomicBool::new(false),
+        listed: AtomicBool::new(false),
     }));
     let ctx = d as *const Device as *mut c_void;
     // Many of NVIDIA's cards lose message interrupts: there the rings are
@@ -1273,14 +1345,12 @@ fn start(dev: &DeviceInfo, regs: Mmio) -> Status {
         }
     }
     if let Some(kind) = input.filter(|_| d.capture.is_some()) {
-        let name = justdrv::model_name(&format!("HD Audio, {kind}"));
-        let desc: &'static CaptureDesc = Box::leak(Box::new(CaptureDesc { ctx, rate: RATE, channels: 2, capture: self::capture, read, name }));
-        justdrv::info!("recording from the {kind}");
-        justdrv::capture_register(dev.id, desc);
+        d.record(kind);
     }
     if watched {
         justdrv::spawn("hda", watch, ctx);
     }
     justdrv::power_hooks(dev.id, ctx, Some(suspend), resume);
+    digital::find(dev, d, outputs);
     OK
 }
