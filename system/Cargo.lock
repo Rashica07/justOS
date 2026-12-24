@@ -259,7 +259,7 @@ dependencies = [
 
 [[package]]
 name = "just-kernel"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justaml",
  "justaudio",
@@ -284,15 +284,15 @@ dependencies = [
 
 [[package]]
 name = "justaml"
-version = "0.18.1"
+version = "0.19.0"
 
 [[package]]
 name = "justaudio"
-version = "0.18.1"
+version = "0.19.0"
 
 [[package]]
 name = "justdeb"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justtls",
 ]
@@ -307,18 +307,18 @@ dependencies = [
 
 [[package]]
 name = "justdk"
-version = "0.18.1"
+version = "0.19.0"
 
 [[package]]
 name = "justdrv"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justdk",
 ]
 
 [[package]]
 name = "justfat"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justfs",
  "justzip",
@@ -326,11 +326,11 @@ dependencies = [
 
 [[package]]
 name = "justfs"
-version = "0.18.1"
+version = "0.19.0"
 
 [[package]]
 name = "justgfx"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justlang",
  "justmath",
@@ -338,14 +338,14 @@ dependencies = [
 
 [[package]]
 name = "justi2c"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justdk",
 ]
 
 [[package]]
 name = "justimage"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justgfx",
  "justzip",
@@ -353,11 +353,11 @@ dependencies = [
 
 [[package]]
 name = "justjson"
-version = "0.18.1"
+version = "0.19.0"
 
 [[package]]
 name = "justkit"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justgfx",
  "justlang",
@@ -366,22 +366,22 @@ dependencies = [
 
 [[package]]
 name = "justlang"
-version = "0.18.1"
+version = "0.19.0"
 
 [[package]]
 name = "justmath"
-version = "0.18.1"
+version = "0.19.0"
 
 [[package]]
 name = "justnic"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
 name = "justntfs"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justfs",
  "justzip",
@@ -389,21 +389,21 @@ dependencies = [
 
 [[package]]
 name = "justpart"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justzip",
 ]
 
 [[package]]
 name = "justrt"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justdk",
 ]
 
 [[package]]
 name = "justsbc"
-version = "0.18.1"
+version = "0.19.0"
 
 [[package]]
 name = "justscript"
@@ -421,29 +421,29 @@ dependencies = [
 
 [[package]]
 name = "justscsi"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
 name = "justsetup"
-version = "0.18.1"
+version = "0.19.0"
 
 [[package]]
 name = "justshell"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justmath",
 ]
 
 [[package]]
 name = "justtls"
-version = "0.18.1"
+version = "0.19.0"
 
 [[package]]
 name = "justui"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justdk",
  "justgfx",
@@ -453,28 +453,28 @@ dependencies = [
 
 [[package]]
 name = "justusb"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
 name = "justvirtio"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
 name = "justwifi"
-version = "0.18.1"
+version = "0.19.0"
 dependencies = [
  "justtls",
 ]
 
 [[package]]
 name = "justzip"
-version = "0.18.1"
+version = "0.19.0"
 
 [[package]]
 name = "msk"
