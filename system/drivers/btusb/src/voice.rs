@@ -8,7 +8,8 @@
 //! Synchronous Connection Complete opens a link, Disconnection Complete
 //! ends it, and the setting is picked from the links there are and their
 //! air mode: CVSD with 16-bit samples takes setting 2 for one link (4 for
-//! two, 5 for three), transparent data (mSBC) setting 1.
+//! two, 5 for three), transparent data (mSBC) setting 6 where there is one
+//! (63 bytes, a whole packet of 60 at once), else 1.
 //!
 //! Each SCO packet (handle, length, data) goes out in pieces of the
 //! endpoint's packet size, one piece per service interval; what comes in is
@@ -150,10 +151,14 @@ impl Voice {
         let links = self.links.lock().clone();
         let Some(&(_, air)) = links.first() else { return 0 };
         let n = links.len().min(3);
-        let want = if air == AIR_CVSD { [2, 4, 5][n - 1] } else { 1 };
         // SAFETY: the interface of a present device.
         let config = unsafe { self.iface.config() };
-        (1..=want).rev().find(|&a| endpoints(config, self.iface.number, a).any(|e| e.kind() == EP_ISOCH)).unwrap_or(0)
+        let has = |a: u8| endpoints(config, self.iface.number, a).any(|e| e.kind() == EP_ISOCH);
+        if air != AIR_CVSD && has(6) {
+            return 6;
+        }
+        let want = if air == AIR_CVSD { [2, 4, 5][n - 1] } else { 1 };
+        (1..=want).rev().find(|&a| has(a)).unwrap_or(0)
     }
 
     fn stop(&self) {

@@ -768,6 +768,8 @@ fn setup(n: usize) {
     let _ = c(0x0C6D, &[1, 0]); // LE host
     let _ = c(0x0C7A, &[1]); // Secure Connections host (if the chip has it)
     let _ = c(0x0C26, &[0x60, 0x00]); // voice: CVSD, 16-bit samples
+    // Read Local Supported Features: whether headsets can speak wideband.
+    let features = c(0x1003, &[]).ok().filter(|r| r.len() >= 9).map(|r| r[1..9].to_vec());
     let _ = c(0x0C24, &[0x0C, 0x01, 0x00]); // computer, laptop
     let mut name = [0u8; 248];
     name[..6].copy_from_slice(b"justOS");
@@ -788,6 +790,7 @@ fn setup(n: usize) {
         st.txq.clear();
         st.powered
     };
+    hfp::controller_features(features.as_deref().unwrap_or(&[]));
     // Paired keyboards and mice connect by themselves: answer pages.
     let _ = c(0x0C1A, &[if powered { 2 } else { 0 }]);
     crate::info!("bt", "hci{n} ready: address {}, ACL {acl_mtu} x {acl_total}, LE {le_mtu} x {le_total}", addr_text(&addr));
