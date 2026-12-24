@@ -107,12 +107,12 @@ def _():
 @icon("disks")
 def _():
     # An external drive, from the front.
-    tile("#ffffff")
+    tile("#5b5c62", "#2f3035")
     top = union(poly([(-2.1, 2.3), (2.1, 2.3), (3.05, -.6), (-3.05, -.6)], .35), box(-2.9, -1.2, 2.9, -.5))
-    sign(soften(top, .1), satin("#e3e8f1", "#c3cad8", (2.3, -.6)), 0, "Coperchio")
-    sign(rr(6.1, 2.1, .6, 0, -1.4), satin("#686a73", "#4b4c51", (-.4, -2.4)), .08, "Fronte")
-    sign(circ(.34, 2.1, -1.4), satin("#3fe07f"), .2, "Spia")
-    sign(rr(2.2, .42, .21, -1.35, -1.4), satin("#9a9ca6"), .2, "Fessura")
+    sign(soften(top, .1), satin("#b4bccb", "#8f98aa", (2.3, -.6)), 0, "Coperchio")
+    sign(rr(6.1, 2.1, .6, 0, -1.4), satin("#ffffff", "#e3e7f0", (-.4, -2.4)), .08, "Fronte")
+    sign(circ(.34, 2.1, -1.4), satin("#35d873"), .2, "Spia")
+    sign(rr(2.2, .42, .21, -1.35, -1.4), satin("#a9b0bf"), .2, "Fessura")
 
 
 def scissors(k, x, y, a):
