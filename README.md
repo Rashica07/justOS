@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/brand/justos-dolomites.png" alt="justOS Dolomites" width="100%">
+<img src="docs/brand/justos-dolomites.jpg" alt="justOS Dolomites" width="100%">
 
 <h3>A desktop operating system for PCs, written from scratch in Rust.</h3>
 

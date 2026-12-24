@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Makes the README's picture: justOS's logo, as it is, and
-"Dolomites" in letters of clear glass, over
-the system's wallpaper (Enrosadira).
+"""Makes the README's picture: justOS's logo, as it is, and "Dolomites" in
+letters of clear glass, over the system's wallpaper (Enrosadira).
 
 The logo is the brand banner's (docs/brand/justos-banner.png), "Dolomites"
 is in Allo.
 
-Usage: tools/assets/gen_banner.py [output]   (docs/brand/justos-dolomites.png)
+Usage: tools/assets/gen_banner.py [output]   (docs/brand/justos-dolomites.jpg)
 """
 import os
 import sys
@@ -35,13 +34,6 @@ def sharp(mask, size):
     k = size[0] / mask.width
     big = mask.resize((size[0] * 2, size[1] * 2), Image.BICUBIC).filter(ImageFilter.GaussianBlur(k))
     return big.point(lambda v: max(0, min(255, (v - 128) * 4 + 128))).resize(size, Image.LANCZOS)
-
-
-def rounded(box, radius):
-    """A mask of the picture's size with a rounded box."""
-    m = Image.new("L", (W * 2, H * 2))
-    ImageDraw.Draw(m).rounded_rectangle((box[0] * 2, box[1] * 2, box[2] * 2 - 1, box[3] * 2 - 1), radius * 2, fill=255)
-    return m.resize((W, H), Image.LANCZOS)
 
 
 def main():
@@ -96,10 +88,9 @@ def main():
     im.paste(CREAM, (0, 0), logo)
     im.paste(ORANGE, (0, 0), dot)
 
-    # Round corners, for the page's light and dark theme.
-    im.putalpha(rounded((0, 0, W, H), 48))
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "docs/brand/justos-dolomites.png")
-    im.save(out, optimize=True)
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "docs/brand/justos-dolomites.jpg")
+    # A JPEG: a fifth of the PNG, so that the page shows it at once.
+    im.save(out, quality=88, optimize=True, progressive=True, subsampling=0)
 
 
 if __name__ == "__main__":
