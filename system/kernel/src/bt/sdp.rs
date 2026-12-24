@@ -203,7 +203,7 @@ fn record_avrcp(handle: u32, controller: bool) -> Vec<(u16, Vec<u8>)> {
 type Record = (u32, &'static [u16], Vec<(u16, Vec<u8>)>);
 
 /// The hands-free audio gateway (HFP 1.8): RFCOMM channel
-/// [`hfp::AG_CHANNEL`], no optional features.
+/// [`hfp::AG_CHANNEL`]; wideband speech when the controller has it.
 fn record_hfp_ag(handle: u32) -> Vec<(u16, Vec<u8>)> {
     let mut attrs = Vec::new();
     let mut v = alloc::vec![0x0A];
@@ -241,7 +241,7 @@ fn record_hfp_ag(handle: u32) -> Vec<(u16, Vec<u8>)> {
     attrs.push((0x0100, v));
     attrs.push((0x0301, alloc::vec![0x08, 0x01])); // can reject calls
     let mut v = Vec::new();
-    uint16(&mut v, 0);
+    uint16(&mut v, super::hfp::sdp_features());
     attrs.push((0x0311, v));
     attrs
 }

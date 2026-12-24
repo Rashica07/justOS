@@ -224,7 +224,7 @@ avida porta a un vicolo cieco.
 | Ethernet Atheros/Killer (`alc`), Marvell Yukon 2 (`msk`), Broadcom NetXtreme (`bge`), Aquantia AQtion (`aq`) | 🟡 provato su modelli emulati dei chip, da provare sulle schede vere |
 | Macchine virtuali Hyper-V (`hyperv`): dischi, rete, tastiera e mouse | 🟡 provato su un modello in QEMU, da provare su Hyper-V |
 | Wi-Fi | 🟡 stazione, WPA2/WPA3 (anche miste WPA/WPA2), WPA2/WPA3-Enterprise (PEAP, TTLS), servizio e interfaccia provati con un simulatore; i driver di Intel AX200/AX201/AX210/AX211 e della Realtek RTL8852BE sono scritti, da provare sulle schede |
-| Bluetooth | 🟡 driver `btusb` (Realtek RTL8852BU con il firmware), tastiere e mouse BR/EDR e LE, cuffie e casse (A2DP con SBC); tasti e volume (AVRCP), microfono (HFP con SCO); provato su un controller emulato |
+| Bluetooth | 🟡 driver `btusb` (Realtek RTL8852BU con il firmware), tastiere e mouse BR/EDR e LE, cuffie e casse (A2DP con SBC); tasti e volume (AVRCP), microfono (HFP con SCO, CVSD; voce a banda larga mSBC scritta, col solo codec provato sul computer di sviluppo); provato su un controller emulato |
 | Sospensione in RAM | ✅ S3, con tutti i driver inclusi; s2idle per i portatili senza S3 (Modern Standby) |
 | Batteria e temperatura | ✅ interprete AML `justaml`, embedded controller, GPE |
 
@@ -273,7 +273,8 @@ assoluto) e HFP (il microfono delle cuffie su RFCOMM e SCO); il servizio `just.b
 `bt`, *Impostazioni → Bluetooth* e il riquadro del centro di controllo.
 Provato con `make test-bt` su un RTL8852BU emulato (vedi
 [driver](driver.md#bluetooth)); sul chip vero e con cuffie vere va
-ancora provato. Mancano altri codec (AAC, aptX, mSBC).
+ancora provato. La voce a banda larga (mSBC) c'è, ma ne è provato solo il
+codec; mancano altri codec (AAC, aptX, LC3).
 
 **Batteria e temperatura.** Fatto: justOS esegue l'AML del firmware con il
 suo interprete, `justaml` (scritto da zero, provato con le tabelle di sette

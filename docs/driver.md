@@ -801,8 +801,15 @@ Lo stack del kernel tiene un controller alla volta e offre:
   dai loro tasti (la notifica VOLUME_CHANGED) il volume di sistema le segue;
 - il microfono delle cuffie (HFP 1.8, noi siamo l'audio gateway): il record
   SDP sul canale RFCOMM 1, RFCOMM sul PSM 3, i comandi AT della service
-  level connection (BRSF, CIND, CMER, CHLD; gli altri ricevono OK), poi un link SCO
-  (CVSD a 8 kHz, pacchetti HV1-HV3 ed EV3) quando un programma registra:
+  level connection (BRSF, BAC, CIND, CMER, CHLD; gli altri ricevono OK), poi un link
+  SCO quando un programma registra. La voce è a banda larga (mSBC, 16 kHz)
+  se il controller ha eSCO e porta dati trasparenti (Read Local Supported
+  Features) e le cuffie negoziano i codec e lo elencano: prima del link si
+  propone (+BCS), si aspetta AT+BCS e si apre un eSCO trasparente (T2, poi
+  T1); il codec (`justsbc::msbc`) è nel kernel, con l'intestazione H2 e il
+  numero di sequenza, frame da 57 byte in pacchetti da 60, e i frame persi
+  o rovinati sono coperti ripetendo l'ultimo buono sempre più piano.
+  Altrimenti, o se qualcosa va storto, CVSD a 8 kHz (pacchetti HV1-HV3).
   `btusb` lo passa sull'interfaccia isocrona del controller (`voice.rs`) e
   le cuffie diventano l'ingresso "Bluetooth headset";
 - il controllo di flusso ACL: i pacchetti aspettano in una coda e partono
@@ -814,8 +821,15 @@ Il servizio `just.bluetooth` lo apre alle app (con il permesso
 *Bluetooth*), il comando `bt` alla shell, *Impostazioni → Bluetooth* e il
 riquadro del centro di controllo all'utente.
 
-Manca: altri codec (AAC, aptX, mSBC per la voce a 16 kHz), più controller
+Manca: altri codec (AAC, aptX, LC3 per la voce a 32 kHz), più controller
 insieme, più cuffie insieme.
+
+mSBC è provato solo per il codec, sul computer di sviluppo (andata e
+ritorno, perdite, e nei due sensi con quello di FFmpeg): la negoziazione e
+il link non sono mai stati eseguiti, né con l'emulatore (le sue cuffie sono
+ancora solo CVSD) né con hardware vero. Con un adattatore che ha
+l'impostazione isocrona 6 `btusb` la usa, se no la 1; l'impostazione 3 che
+Linux preferisce su alcuni Realtek non è usata.
 
 `make test-bt` lo prova senza Bluetooth: `scripts/btemu.py` è un
 RTL8852BU finto che QEMU collega al suo xHCI con `usb-redir` (il

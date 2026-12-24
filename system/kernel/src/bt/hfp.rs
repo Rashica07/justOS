@@ -1,5 +1,5 @@
 //! HFP (Hands-Free Profile 1.8), the audio gateway side: the microphone of
-//! a Bluetooth headset.
+//! a Bluetooth headset, in narrowband (CVSD) or wideband (mSBC) speech.
 //!
 //! The headset (the hands-free unit) and we talk AT commands over one
 //! RFCOMM channel. RFCOMM (TS 07.10 as Bluetooth adapts it) runs on an
@@ -10,10 +10,18 @@
 //! its microphone becomes a sound input ([`capture`]).
 //!
 //! The sound goes over a SCO link, opened only while something records from
-//! that input: CVSD at 8 kHz, 16-bit samples, set up with Setup Synchronous
-//! Connection (the controller encodes the air format). What the headset
-//! hears meanwhile is what the system plays (the A2DP stream, taken down to
-//! 8 kHz mono), since a headset plays only one of the two at a time.
+//! that input, set up with Setup Synchronous Connection. CVSD: 8 kHz, 16-bit
+//! samples, the controller encodes the air format. mSBC: 16 kHz, encoded
+//! here (`justsbc::msbc`) and carried as transparent data over eSCO. It is
+//! used when the controller can do that, and the headset negotiates codecs
+//! (+BRSF) and lists it (AT+BAC): before the link we propose it (+BCS) and
+//! wait for the headset to agree (AT+BCS). If any of this fails, CVSD.
+//! What the headset hears meanwhile is what the system plays (the A2DP
+//! stream, taken down to the link's rate, mono), since a headset plays only
+//! one of the two at a time.
+//!
+//! The feature bits are those of HFP 1.8 as PipeWire's `defs.h` names them,
+//! the link's parameters those of Linux's `hci_conn.c` (T2, then T1).
 //!
 //! Either side opens RFCOMM: headsets usually do on their own; else we look
 //! up its hands-free channel with SDP and open it a moment after A2DP.
@@ -30,6 +38,7 @@ use alloc::vec::Vec;
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use justdk::{CaptureDesc, Status, OK};
+use justsbc::msbc::Receiver;
 
 /// The RFCOMM channel of our audio gateway (in our SDP record).
 pub const AG_CHANNEL: u8 = 3;
@@ -57,14 +66,58 @@ const MTU: u16 = 127;
 
 /// CVSD, 16-bit linear samples, two's complement: the voice setting.
 const VOICE_SETTING: u16 = 0x0060;
+/// Transparent data: the voice setting for mSBC.
+const VOICE_TRANSPARENT: u16 = 0x0003;
 /// SCO data per packet: 3 ms at 8 kHz (as USB adapters carry it, in three
 /// 17-byte isochronous packets with the header).
 const SCO_LEN: usize = 48;
 const RATE: u32 = 8000;
+/// The air mode of Synchronous Connection Complete for transparent data.
+const AIR_TRANSPARENT: u8 = 0x03;
 
-/// The audio gateway's features we tell (+BRSF): none of the optional ones
-/// (no calls to handle, no codec negotiation: CVSD).
-const AG_FEATURES: u32 = 0;
+/// The codecs' numbers in AT+BAC, +BCS and AT+BCS.
+const CODEC_CVSD: u8 = 1;
+const CODEC_MSBC: u8 = 2;
+/// The headset negotiates codecs (AT+BRSF).
+const HF_CODEC_NEGOTIATION: u32 = 1 << 7;
+/// We do (+BRSF): the only optional feature we have (no calls to handle).
+const AG_CODEC_NEGOTIATION: u32 = 1 << 9;
+/// Wideband speech, in the SDP record's supported features.
+const SDP_WIDEBAND: u16 = 1 << 5;
+
+/// Parameters of a synchronous link: maximum latency (ms), voice setting,
+/// retransmission effort and packet types (bits 6 to 9 forbid EDR ones).
+struct Link {
+    latency: u16,
+    voice: u16,
+    retransmission: u8,
+    packets: u16,
+}
+
+/// Any latency, HV1-HV3 allowed; no EDR packets.
+const LINK_CVSD: Link = Link { latency: 0xFFFF, voice: VOICE_SETTING, retransmission: 0xFF, packets: 0x03C7 };
+/// mSBC: T2 (2-EV3), then T1 (EV3) for a headset without EDR.
+const LINK_T2: Link = Link { latency: 0x000D, voice: VOICE_TRANSPARENT, retransmission: 2, packets: 0x0380 };
+const LINK_T1: Link = Link { latency: 0x0008, voice: VOICE_TRANSPARENT, retransmission: 2, packets: 0x03C8 };
+
+/// The controller has eSCO and carries transparent data.
+static WIDEBAND: AtomicBool = AtomicBool::new(false);
+
+/// What the controller says it can do (Read Local Supported Features): bit 3
+/// of the third byte is transparent SCO data, bit 7 of the fourth eSCO.
+pub fn controller_features(features: &[u8]) {
+    let can = features.len() >= 4 && features[2] & 0x08 != 0 && features[3] & 0x80 != 0;
+    WIDEBAND.store(can, Ordering::Release);
+}
+
+/// The supported features of our SDP record.
+pub fn sdp_features() -> u16 {
+    if WIDEBAND.load(Ordering::Acquire) { SDP_WIDEBAND } else { 0 }
+}
+
+fn ag_features() -> u32 {
+    if WIDEBAND.load(Ordering::Acquire) { AG_CODEC_NEGOTIATION } else { 0 }
+}
 
 struct Session {
     handle: u16,
@@ -84,6 +137,14 @@ struct Session {
     /// AT text so far (a command ends with CR).
     line: String,
     slc: bool,
+    /// Both sides negotiate codecs.
+    negotiation: bool,
+    /// The headset listed mSBC.
+    msbc: bool,
+    /// The codec agreed for the next link.
+    codec: u8,
+    /// The codec proposed with +BCS and not answered yet.
+    proposed: Option<u8>,
     /// Replies from the multiplexer for a waiting `connect`: frame type
     /// and DLCI, or the PN answer.
     events: VecDeque<(u8, u8)>,
@@ -192,6 +253,10 @@ fn new_session(handle: u16, chan: u16, initiator: bool) -> Session {
         pending: VecDeque::new(),
         line: String::new(),
         slc: false,
+        negotiation: false,
+        msbc: false,
+        codec: CODEC_CVSD,
+        proposed: None,
         events: VecDeque::new(),
     }
 }
@@ -327,7 +392,47 @@ fn at_command(c: &str) {
     };
     if let Some(v) = upper.strip_prefix("AT+BRSF=") {
         crate::info!("bt", "HFP: the headset's features {v}");
-        ok(&[&format!("+BRSF: {AG_FEATURES}")]);
+        let features: u32 = v.trim().parse().unwrap_or(0);
+        if let Some(s) = SESSION.lock().as_mut() {
+            s.negotiation = ag_features() & AG_CODEC_NEGOTIATION != 0 && features & HF_CODEC_NEGOTIATION != 0;
+        }
+        ok(&[&format!("+BRSF: {}", ag_features())]);
+    } else if let Some(v) = upper.strip_prefix("AT+BAC=") {
+        crate::info!("bt", "HFP: the headset's codecs {v}");
+        if let Some(s) = SESSION.lock().as_mut() {
+            s.msbc = v.split(',').any(|c| c.trim().parse() == Ok(CODEC_MSBC));
+            // A new list ends a selection under way (and may take mSBC away).
+            s.proposed = None;
+            if !s.msbc {
+                s.codec = CODEC_CVSD;
+            }
+        }
+        ok(&[]);
+        WAKE.notify_all();
+    } else if let Some(v) = upper.strip_prefix("AT+BCS=") {
+        let agreed = SESSION.lock().as_mut().is_some_and(|s| {
+            let yes = s.proposed.is_some() && s.proposed == v.trim().parse().ok();
+            if yes {
+                s.codec = s.proposed.take().unwrap_or(CODEC_CVSD);
+            }
+            yes
+        });
+        if agreed {
+            ok(&[]);
+        } else {
+            reply("ERROR");
+        }
+        WAKE.notify_all();
+    } else if upper == "AT+BCC" {
+        // The headset asks for the codec to be chosen again.
+        let want = SESSION.lock().as_ref().filter(|s| s.negotiation).map(|s| if s.msbc { CODEC_MSBC } else { CODEC_CVSD });
+        match want {
+            Some(codec) => {
+                ok(&[]);
+                propose(codec);
+            }
+            None => reply("ERROR"),
+        }
     } else if upper == "AT+CIND=?" {
         ok(&["+CIND: (\"service\",(0,1)),(\"call\",(0,1)),(\"callsetup\",(0-3)),(\"callheld\",(0-2)),(\"signal\",(0-5)),(\"roam\",(0,1)),(\"battchg\",(0-5))"]);
     } else if upper == "AT+CIND?" {
@@ -345,7 +450,7 @@ fn at_command(c: &str) {
     } else if let Some(v) = upper.strip_prefix("AT+VGM=") {
         crate::info!("bt", "HFP: microphone volume {v}/15");
         ok(&[]);
-    } else if ["AT+BAC=", "AT+CLIP", "AT+CCWA", "AT+CMEE", "AT+NREC", "AT+BIA", "AT+XAPL", "AT+IPHONEACCEV", "AT+XEVENT", "AT+BIND", "AT+BIEV", "AT+COPS=", "AT+CLCC", "AT+CNUM", "AT+BTRH", "AT+CHUP", "AT+CKPD"]
+    } else if ["AT+CLIP", "AT+CCWA", "AT+CMEE", "AT+NREC", "AT+BIA", "AT+XAPL", "AT+IPHONEACCEV", "AT+XEVENT", "AT+BIND", "AT+BIEV", "AT+COPS=", "AT+CLCC", "AT+CNUM", "AT+BTRH", "AT+CHUP", "AT+CKPD"]
         .iter()
         .any(|p| upper.starts_with(p))
     {
@@ -353,6 +458,24 @@ fn at_command(c: &str) {
     } else {
         reply("ERROR");
     }
+}
+
+/// Proposes `codec` to the headset (+BCS); it answers with AT+BCS.
+fn propose(codec: u8) {
+    if let Some(s) = SESSION.lock().as_mut() {
+        s.proposed = Some(codec);
+    }
+    reply(&format!("+BCS: {codec}"));
+}
+
+/// Agrees on `codec` with the headset; whether it did.
+fn select(codec: u8) -> bool {
+    propose(codec);
+    let answered = WAKE.wait_for_timeout(2000, || SESSION.lock().as_ref().is_none_or(|s| s.proposed.is_none()).then_some(()));
+    let mut guard = SESSION.lock();
+    let Some(s) = guard.as_mut() else { return false };
+    s.proposed = None;
+    answered.is_some() && s.codec == codec
 }
 
 /// The service level connection is up: the headset's microphone is a
@@ -364,9 +487,17 @@ fn connected() {
         return;
     }
     s.slc = true;
+    let wide = s.negotiation && s.msbc;
     drop(guard);
     crate::info!("bt", "HFP: connected, the headset's microphone is a sound input");
-    MIC.register();
+    // The input's rate is said once: with mSBC it is 16 kHz, and a link
+    // that falls back to CVSD is brought up to it.
+    WIDE_INPUT.store(wide, Ordering::Release);
+    if wide {
+        MIC_WIDE.register();
+    } else {
+        MIC.register();
+    }
 }
 
 // ----------------------------------------------------------------------------
@@ -479,7 +610,8 @@ pub fn link_gone(handle: Option<u16>) {
 
 fn end() {
     WAKE.notify_all();
-    if MIC.registered.swap(false, Ordering::AcqRel) {
+    let narrow = MIC.registered.swap(false, Ordering::AcqRel);
+    if MIC_WIDE.registered.swap(false, Ordering::AcqRel) || narrow {
         capture::remove_device(capture::BLUETOOTH);
         crate::info!("bt", "HFP: the headset's microphone is gone");
     }
@@ -493,28 +625,42 @@ struct Sco {
     handle: u16,
     /// The ACL link it belongs to.
     acl: u16,
+    /// Transparent data: mSBC.
+    msbc: bool,
+}
+
+impl Sco {
+    fn rate(&self) -> u32 {
+        if self.msbc { justsbc::msbc::RATE } else { RATE }
+    }
 }
 
 static SCO: IrqLock<Option<Sco>> = IrqLock::new(None);
-/// Samples from the headset's microphone (8 kHz, mono), until read.
+/// The microphone's input runs at 16 kHz.
+static WIDE_INPUT: AtomicBool = AtomicBool::new(false);
+/// The mSBC link's decoder.
+static RECEIVER: Mutex<Option<Receiver>> = Mutex::new(None);
+/// Samples from the headset's microphone (mono, at the input's rate), until
+/// read.
 static MIC_IN: IrqLock<VecDeque<i16>> = IrqLock::new(VecDeque::new());
 static MIC_WAKE: Event = Event::new();
-/// What the headset hears: the system's sound at 8 kHz, mono.
+/// What the headset hears: the system's sound at the link's rate, mono.
 static EAR: IrqLock<Ear> = IrqLock::new(Ear { samples: VecDeque::new(), pos: 0 });
 
 struct Ear {
     samples: VecDeque<i16>,
-    /// Where the next 8 kHz sample is, in the source, in 1/65536.
+    /// Where the link's next sample is, in the source, in 1/65536.
     pos: u64,
 }
 
 /// The A2DP output got `frames` stereo frames at `rate`: the headset hears
 /// them too while the SCO link is up.
 pub fn played(samples: &[i16], frames: usize, rate: u32) {
-    if SCO.lock().is_none() || rate == 0 {
+    let Some(link) = SCO.lock().map(|l| l.rate()) else { return };
+    if rate == 0 {
         return;
     }
-    let step = (u64::from(rate) << 16) / u64::from(RATE);
+    let step = (u64::from(rate) << 16) / u64::from(link);
     let mut e = EAR.lock();
     let mut pos = e.pos;
     while ((pos >> 16) as usize) < frames {
@@ -524,7 +670,7 @@ pub fn played(samples: &[i16], frames: usize, rate: u32) {
         pos += step;
     }
     e.pos = pos - ((frames as u64) << 16);
-    let max = RATE as usize;
+    let max = link as usize;
     if e.samples.len() > max {
         let over = e.samples.len() - max;
         e.samples.drain(..over);
@@ -539,13 +685,16 @@ pub fn sco_complete(p: &[u8]) {
     let handle = u16::from_le_bytes([p[1], p[2]]) & 0x0FFF;
     if p[0] != 0 {
         crate::warn!("bt", "HFP: no SCO link (status {:02x})", p[0]);
+        SCO_FAILED.store(true, Ordering::Release);
         SCO_WAKE.notify_all();
         return;
     }
     let mut a = [0u8; 6];
     a.copy_from_slice(&p[3..9]);
     let acl = ST.lock().conns.iter().find(|c| c.addr == a).map(|c| c.handle).unwrap_or(0);
-    *SCO.lock() = Some(Sco { handle, acl });
+    let msbc = p[16] == AIR_TRANSPARENT;
+    *RECEIVER.lock() = msbc.then(Receiver::default);
+    *SCO.lock() = Some(Sco { handle, acl, msbc });
     MIC_IN.lock().clear();
     *EAR.lock() = Ear { samples: VecDeque::new(), pos: 0 };
     crate::info!("bt", "HFP: SCO link {handle:#x} open (air mode {})", p[16]);
@@ -557,6 +706,7 @@ pub fn sco_complete(p: &[u8]) {
 }
 
 static SCO_WAKE: WaitQueue = WaitQueue::new();
+static SCO_FAILED: AtomicBool = AtomicBool::new(false);
 static SCO_GEN: AtomicU64 = AtomicU64::new(0);
 
 /// A link went: if it was the SCO link, the sound stops.
@@ -578,13 +728,31 @@ pub fn sco_data(p: &[u8]) {
         return;
     }
     let handle = u16::from_le_bytes([p[0], p[1]]) & 0x0FFF;
-    if SCO.lock().is_none_or(|l| l.handle != handle) {
-        return;
-    }
+    let Some(link) = SCO.lock().filter(|l| l.handle == handle) else { return };
     let n = (p[2] as usize).min(p.len() - 3);
+    let data = &p[3..3 + n];
+    let wide = WIDE_INPUT.load(Ordering::Acquire);
+    let mut samples = Vec::new();
+    if link.msbc {
+        let mut r = RECEIVER.lock();
+        let Some(r) = r.as_mut() else { return };
+        r.push(data, &mut samples);
+        // A headset that opened mSBC by itself on a narrow input.
+        if !wide {
+            samples = samples.iter().step_by(2).copied().collect();
+        }
+    } else {
+        for b in data.chunks_exact(2) {
+            let s = i16::from_le_bytes([b[0], b[1]]);
+            samples.push(s);
+            if wide {
+                samples.push(s);
+            }
+        }
+    }
     let mut m = MIC_IN.lock();
-    m.extend(p[3..3 + n].chunks_exact(2).map(|b| i16::from_le_bytes([b[0], b[1]])));
-    let max = RATE as usize;
+    m.extend(samples);
+    let max = if wide { justsbc::msbc::RATE } else { RATE } as usize;
     if m.len() > max {
         let over = m.len() - max;
         m.drain(..over);
@@ -598,25 +766,32 @@ fn sender(gen: u64) {
     let start = crate::time::uptime_ns();
     let mut sent: u64 = 0;
     let mut packets: u64 = 0;
+    let mut msbc = justsbc::msbc::Sender::default();
     while SCO_GEN.load(Ordering::Acquire) == gen {
         let Some(l) = *SCO.lock() else { break };
-        let due = (crate::time::uptime_ns() - start) * u64::from(RATE) / 1_000_000_000;
-        while sent + (SCO_LEN as u64 / 2) <= due {
-            let mut pkt = Vec::with_capacity(3 + SCO_LEN);
+        let due = (crate::time::uptime_ns() - start) * u64::from(l.rate()) / 1_000_000_000;
+        // Samples in a packet, and its bytes.
+        let (samples, len) = if l.msbc { (justsbc::msbc::SAMPLES, justsbc::msbc::PACKET) } else { (SCO_LEN / 2, SCO_LEN) };
+        while sent + samples as u64 <= due {
+            let mut pkt = Vec::with_capacity(3 + len);
             pkt.extend_from_slice(&l.handle.to_le_bytes());
-            pkt.push(SCO_LEN as u8);
+            pkt.push(len as u8);
+            let mut pcm = Vec::with_capacity(samples);
             let mut e = EAR.lock();
-            for _ in 0..SCO_LEN / 2 {
-                pkt.extend_from_slice(&e.samples.pop_front().unwrap_or(0).to_le_bytes());
-            }
+            pcm.extend((0..samples).map(|_| e.samples.pop_front().unwrap_or(0)));
             drop(e);
+            if l.msbc {
+                msbc.packet(&pcm, &mut pkt);
+            } else {
+                pkt.extend(pcm.iter().flat_map(|s| s.to_le_bytes()));
+            }
             if super::send_sco(&pkt) != OK {
                 break;
             }
-            sent += SCO_LEN as u64 / 2;
+            sent += samples as u64;
             packets += 1;
         }
-        crate::task::sleep_ms(6);
+        crate::task::sleep_ms(if l.msbc { 5 } else { 6 });
     }
     crate::info!("bt", "HFP: {packets} SCO packets sent");
 }
@@ -625,23 +800,56 @@ fn open_sco() {
     if SCO.lock().is_some() {
         return;
     }
-    let Some(acl) = SESSION.lock().as_ref().filter(|s| s.slc).map(|s| s.handle) else { return };
-    let mut c = Vec::with_capacity(17);
-    c.extend_from_slice(&acl.to_le_bytes());
+    let Some((acl, negotiation, msbc)) = SESSION.lock().as_ref().filter(|s| s.slc).map(|s| (s.handle, s.negotiation, s.msbc)) else {
+        return;
+    };
+    if negotiation && msbc {
+        if select(CODEC_MSBC) {
+            if setup_sco(acl, &LINK_T2) || setup_sco(acl, &LINK_T1) {
+                return;
+            }
+            crate::warn!("bt", "HFP: no wideband link, trying CVSD");
+        } else {
+            crate::warn!("bt", "HFP: the headset did not agree on mSBC, trying CVSD");
+        }
+        if !select(CODEC_CVSD) {
+            if let Some(s) = SESSION.lock().as_mut() {
+                s.codec = CODEC_CVSD;
+            }
+        }
+    }
+    setup_sco(acl, &LINK_CVSD);
+}
+
+/// The bytes of Setup and of Accept Synchronous Connection after the link's
+/// handle or address: 8000 bytes a second each way, then the link's.
+fn sco_params(l: &Link) -> Vec<u8> {
+    let mut c = Vec::with_capacity(15);
     c.extend_from_slice(&8000u32.to_le_bytes());
     c.extend_from_slice(&8000u32.to_le_bytes());
-    c.extend_from_slice(&0xFFFFu16.to_le_bytes()); // any latency
-    c.extend_from_slice(&VOICE_SETTING.to_le_bytes());
-    c.push(0xFF); // retransmissions: don't care
-    // HV1-HV3 and EV3 allowed; no EDR packets.
-    c.extend_from_slice(&0x03C7u16.to_le_bytes());
+    c.extend_from_slice(&l.latency.to_le_bytes());
+    c.extend_from_slice(&l.voice.to_le_bytes());
+    c.push(l.retransmission);
+    c.extend_from_slice(&l.packets.to_le_bytes());
+    c
+}
+
+/// Sets up a synchronous link on ACL link `acl`; whether it came.
+fn setup_sco(acl: u16, l: &Link) -> bool {
+    let mut c = Vec::from(acl.to_le_bytes());
+    c.extend_from_slice(&sco_params(l));
+    SCO_FAILED.store(false, Ordering::Release);
     if let Err(e) = super::command(0x0428, &c) {
         crate::warn!("bt", "HFP: SCO refused ({e:02x})");
-        return;
+        return false;
     }
-    if SCO_WAKE.wait_for_timeout(5000, || SCO.lock().map(|_| ())).is_none() {
+    let came = SCO_WAKE.wait_for_timeout(5000, || {
+        (SCO.lock().is_some() || SCO_FAILED.load(Ordering::Acquire)).then_some(())
+    });
+    if came.is_none() {
         crate::warn!("bt", "HFP: the SCO link did not come");
     }
+    SCO.lock().is_some()
 }
 
 fn close_sco() {
@@ -652,14 +860,9 @@ fn close_sco() {
 /// The parameters to accept a SCO link the headset asks for (Accept
 /// Synchronous Connection Request), after its address.
 pub fn accept_params() -> Vec<u8> {
-    let mut c = Vec::with_capacity(15);
-    c.extend_from_slice(&8000u32.to_le_bytes());
-    c.extend_from_slice(&8000u32.to_le_bytes());
-    c.extend_from_slice(&0xFFFFu16.to_le_bytes());
-    c.extend_from_slice(&VOICE_SETTING.to_le_bytes());
-    c.push(0xFF);
-    c.extend_from_slice(&0x003Fu16.to_le_bytes());
-    c
+    let msbc = SESSION.lock().as_ref().is_some_and(|s| s.codec == CODEC_MSBC);
+    // For CVSD every basic packet type.
+    sco_params(if msbc { &LINK_T2 } else { &Link { packets: 0x003F, ..LINK_CVSD } })
 }
 
 // ----------------------------------------------------------------------------
@@ -674,10 +877,8 @@ struct Mic {
 // from it.
 unsafe impl Sync for Mic {}
 
-static MIC: Mic = Mic {
-    desc: CaptureDesc { ctx: core::ptr::null_mut(), rate: RATE, channels: 1, capture: mic_capture, read: mic_read, name: name() },
-    registered: AtomicBool::new(false),
-};
+static MIC: Mic = Mic::new(RATE);
+static MIC_WIDE: Mic = Mic::new(justsbc::msbc::RATE);
 
 const fn name() -> [u8; 40] {
     let mut n = [0u8; 40];
@@ -691,6 +892,13 @@ const fn name() -> [u8; 40] {
 }
 
 impl Mic {
+    const fn new(rate: u32) -> Mic {
+        Mic {
+            desc: CaptureDesc { ctx: core::ptr::null_mut(), rate, channels: 1, capture: mic_capture, read: mic_read, name: name() },
+            registered: AtomicBool::new(false),
+        }
+    }
+
     fn register(&'static self) {
         if !self.registered.swap(true, Ordering::AcqRel) {
             capture::register(capture::BLUETOOTH, &self.desc);
