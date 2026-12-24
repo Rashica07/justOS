@@ -350,7 +350,7 @@ impl About {
             Font::Small,
             m.x + m.w / 2,
             m.bottom() - 34,
-            "Scritto da zero, in Rust · © Matthias Peterlini",
+            "Scritto da zero, in Rust · © just",
             ui::text_faint(),
         );
     }
