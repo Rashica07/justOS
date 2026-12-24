@@ -158,39 +158,11 @@ Linux **v6.18**:
 
 Mancano le stesse cose degli altri chip. **Non è provata su hardware.**
 
-## RTL8922AE (Wi-Fi 7): non c'è
+## RTL8922AE (Wi-Fi 7)
 
-La `10ec:8922` **non è supportata** e il manifest non la prende: è la
-generazione successiva del MAC ("BE"), e quasi niente del percorso di questo
-driver (generazione "AX") le si applica. Per scriverla, dal driver rtw89 di
-Linux **v6.18**, servono:
-
-- **accensione** (`rtw8922a.c`: `rtw8922a_pwr_on_func`,
-  `rtw8922a_pwr_off_func`, `rtw8922a_mac_enable_bb_rf`);
-- **efuse** (`efuse_be.c`): lettura fisica e logica nuove, mappa logica a
-  blocchi (`rtw8922a_efuse_blocks`, 0x70000 di spazio, 0x1300 byte fisici),
-  calibrazione a 0x1700;
-- **MAC** (`mac_be.c`, `rtw89_mac_gen_be`): `sys_init`, `trx_init` (DMAC e
-  CMAC), buffer DLE (589824 byte, quote proprie), controllo di flusso, CPU
-  della scheda e caricamento del firmware;
-- **firmware** `rtw8922a_fw-4.bin` o precedente (formato massimo 4): oltre
-  al firmware Wi-Fi c'è quello del microcontrollore del baseband
-  (`bbmcu_nr` 1), da caricare insieme; le tabelle di BB, radio A/B e NCTL
-  sono elementi del file (visti in `rtw8922a_fw-3.bin`);
-- **PCIe** (`pci_be.c`, `rtw8922ae.c`): registri di inizializzazione, DMA e
-  interruzioni nuovi, niente BD RAM, indirizzi dei frame nel formato v1;
-- **descrittori** v2: trasmissione (`txwd_body_v2`, `txwd_info_v2`),
-  comandi (`rxdesc_short_v2`) e ricezione (`rtw89_core_query_rxdesc_v2`);
-- **comandi H2C** diversi: tabelle CMAC "G7", tabella DMAC v2, CAM di
-  sicurezza v2, BA CAM v1, e le varianti v1 o v2 di ruolo, stazione e
-  canale da controllare in `fw.c`;
-- **baseband e radio** (`phy_be.c`, `rtw8922a.c`): banco dei registri e
-  preinizializzazione del BB, i due PHY e le modalità MLO/DBCC
-  (`rtw8922a_ctrl_mlo`), il cambio di canale
-  (`rtw8922a_set_channel`, `..._help`) e la radio (`rtw8922a_rfk.c`).
-
-Sono alcune migliaia di righe di sequenze: meglio un driver a parte, o un
-secondo percorso completo accanto a questo, che un innesto parziale.
+La `10ec:8922` non è presa da questo driver: è la generazione successiva del
+MAC ("BE"). La avvia in parte il driver `rtw8922ae` (non provato su hardware,
+non registra ancora una radio): vedi `system/drivers/rtw8922ae/README.md`.
 
 ## RTL8852CE
 
