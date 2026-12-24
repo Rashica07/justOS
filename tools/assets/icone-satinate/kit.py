@@ -1,7 +1,7 @@
 """The workshop of justOS's satin icons: flat shapes in low relief, materials, lights and camera,
 in Blender (the `bpy` module, or Blender's own Python with shapely added).
 
-Units: the picture is 10.24 wide, a tile 8.46, its face at z = 0; x goes
+Units: the picture is 10.44 wide, a tile 8.46, its face at z = 0; x goes
 right, y up, z towards the camera, which looks straight down the z axis.
 Flat shapes are shapely polygons; `solid` gives them a thickness and round
 edges as a Blender curve, so they stay editable in the .blend file.
@@ -15,7 +15,7 @@ from shapely import affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-PICTURE = 10.24
+PICTURE = 10.44
 TILE = 8.46
 
 # ---------------------------------------------------------------- shapes

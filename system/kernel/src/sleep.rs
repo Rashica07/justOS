@@ -169,7 +169,7 @@ pub fn request(reason: &'static str) {
     crate::task::spawn("sleep", move || {
         crate::info!("sleep", "{reason}");
         if let Err(e) = suspend(None) {
-            crate::gui::notify("Sospensione non riuscita", &e, "about");
+            crate::gui::notify("Sospensione non riuscita", &e, "info");
         }
     });
 }

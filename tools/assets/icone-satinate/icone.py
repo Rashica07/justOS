@@ -62,23 +62,6 @@ def _():
     part(near, satin("#2f62ee"), .08, "Collina vicina")
 
 
-@icon("messages")
-def _():
-    tile("#6fe88f", "#26c257")
-    b = union(circ(2.75, 0, .3), Polygon([(-2.6, -.6), (-2.75, -3.05), (-.1, -2.3)]).buffer(-.4, join_style="mitre").buffer(.52))
-    sign(soften(b, .12), white(), 0, "Fumetto")
-    for y, w, x in ((.85, 2.9, 0), (-.35, 1.8, -.55)):
-        sign(rr(w, .62, .31, x, y), satin("#35c964"), .14, "Riga")
-
-
-@icon("mail")
-def _():
-    # The tile is the envelope.
-    tile("#5cb3ff", "#3a7bff")
-    flap = Polygon([(-FAR, FAR), (-FAR, 3.6), (-.75, -.75)] + bez((-.75, -.75), (-.3, -1.12), (.3, -1.12), (.75, -.75), 16) + [(FAR, 3.6), (FAR, FAR)])
-    part(flap, satin("#f2fbff"), .06, "Lembo")
-
-
 @icon("calendar")
 def _():
     # The tile is the sheet. The day here is only an example: the system
@@ -255,87 +238,6 @@ def _():
 # ---------------------------------------------------------------- system
 
 
-@icon("search")
-def _():
-    tile("#c48dff", "#8d4dff")
-    x, y, d = -.6, .6, math.sqrt(.5)
-    sign(circ(2.0, x, y), satin("#d9b8ff"), -.06, "Lente")
-    sign(union(circ(2.4, x, y) - circ(1.65, x, y), line([(x + 2.2 * d, y - 2.2 * d), (2.65, -2.65)], .98)), white(), 0, "Lente")
-
-
-@icon("apps")
-def _():
-    # The shapes of the Just logo, in colour.
-    tile("#ffffff")
-    g, a = 1.42, 2.5
-    q = Polygon([(-a / 2, -a / 2), (a / 2, -a / 2), (a / 2, a / 2)] + arc_pts(a, 90, 180, a / 2, -a / 2))
-    sign(move(soften(q, .28), -g, g), satin("#4f8dff"), 0, "App")
-    sign(rr(a, a, .5, g, g), satin("#3ecf72"), 0, "App")
-    sign(rr(a, a, .5, -g, -g), satin("#a866ff"), 0, "App")
-    sign(circ(a / 2, g, -g), satin("#ff7a33"), 0, "App")
-
-
-@icon("games")
-def _():
-    # The tile is the gamepad.
-    tile("#ff93c4", "#f5529a")
-    sign(soften(union(rr(3.1, 1.08, .3, -1.6, .15), rr(1.08, 3.1, .3, -1.6, .15)), .1), white(), 0, "Croce")
-    sign(circ(.78, 1.35, -.75), white(), 0, "Tasto")
-    sign(circ(.78, 2.55, 1.0), satin("#ffe45e"), 0, "Tasto")
-
-
-@icon("screenshot")
-def _():
-    tile("#ffffff")
-    for a in range(4):
-        c = line([(1.15, 2.65)] + arc_pts(1.1, 90, 0, 1.55, 1.55, 24) + [(2.65, 1.15)], .72)
-        sign(rot(c, a * 90), ink(), 0, "Angolo")
-    sign(circ(1.15), satin("#4f9dff"), 0, "Scatto")
-
-
-@icon("archive")
-def _():
-    # The tile is the box.
-    tile("#e9b06d", "#d48f48")
-    part(box(-FAR, 1.35, FAR, FAR), satin("#ffd9a0", "#fbc781", (4.2, 1.3)), .1, "Coperchio")
-    sign(rr(3.0, 1.0, .5, 0, -.35), satin("#fff4e2"), 0, "Maniglia")
-
-
-@icon("computer")
-def _():
-    tile("#aab6cc", "#7886a3")
-    sign(rr(6.1, 4.3, .75, 0, .75), white(), 0, "Schermo")
-    sign(rr(5.0, 3.2, .35, 0, .75), satin("#66bdff", "#4a7dff", (2.4, -.9)), .1, "Immagine")
-    sign(rr(3.0, .78, .39, 0, -2.45), white(), 0, "Piede")
-
-
-@icon("wifi")
-def _():
-    tile("#66c9ff", "#3a8dff")
-
-    def fan(r0, r1):
-        return soften((circ(r1, 0, -2.5) - circ(r0, 0, -2.5)) & Polygon([(0, -2.5), (-9, 6.5), (9, 6.5)]), .3)
-    sign(fan(4.05, 5.2), white(), 0, "Onda")
-    sign(fan(2.1, 3.25), white(), 0, "Onda")
-    sign(circ(.82, 0, -2.05), white(), 0, "Punto")
-
-
-@icon("lock")
-def _():
-    tile("#ffcb62", "#ff9d2e")
-    pts = [(-1.4, 0), (-1.4, 1.35)] + arc_pts(1.4, 180, 0, 0, 1.35) + [(1.4, 0)]
-    sign(line(pts, .82), satin("#ffeccb"), -.04, "Arco")
-    sign(rr(4.9, 3.7, .95, 0, -1.2), white(), .04, "Corpo")
-    sign(rr(.78, 1.5, .39, 0, -1.2), satin("#ffab3d"), .16, "Toppa")
-
-
-@icon("user")
-def _():
-    tile("#6be6d3", "#25b8aa")
-    sign(circ(1.6, 0, 1.05), white(), 0, "Testa")
-    part(circ(3.25, 0, -4.35), white(), .02, "Spalle")
-
-
 @icon("keyboard")
 def _():
     # The tile is the keyboard, one key pressed.
@@ -349,34 +251,6 @@ def _():
     for x in (-2, 2):
         sign(rr(key, key, .284, x * step, -step), m, 0, "Tasto")
     sign(rr(3 * step - .2, key, .284, 0, -step), m, 0, "Barra")
-
-
-@icon("help")
-def _():
-    tile("#66d6f2", "#2ea0e6")
-    q = arc_pts(1.55, 170, -35, 0, 1.45) + bez((1.27, .56), (.75, -.1), (0, -.15), (0, -1.0), 16)
-    sign(line(q, 1.12), white(), 0, "Punto interrogativo")
-    sign(circ(.7, 0, -2.75), white(), 0, "Punto")
-
-
-@icon("power")
-def _():
-    tile("#ff8a80", "#f6485a")
-    sign(arc(2.4, 130, 410, 1.0, 0, -.3), white(), 0, "Anello")
-    sign(line([(0, 2.6), (0, .3)], 1.0), white(), 0, "Tratto")
-
-
-@icon("refresh")
-def _():
-    # Two arrows that chase each other.
-    tile("#74e79b", "#2bbd62")
-    r = 2.25
-    for k in (0, 180):
-        a = math.radians(40)
-        head = Polygon([(-1.2, 0), (1.2, 0), (0, 1.75)]).buffer(-.18, join_style="mitre").buffer(.2)
-        head = move(rot(head, 40 + 180 - 14), r * math.cos(a), r * math.sin(a))
-        s = union(arc(r, 160, 40, .95), head)
-        sign(rot(soften(s, .06), k), white(), 0, "Freccia")
 
 
 # --------------------------------------------------------------- folders
@@ -535,24 +409,6 @@ def _():
                              ([(1, .55), (0, .05), (0, -1.05), (1, -.55)], "#cf8232", "#bd7226")):
         q = Polygon([(x * w, y * h - .8) for x, y in pts])
         sign(soften(q.buffer(-.06), .1), satin(top, bottom, (1, -3)), 0, "Faccia")
-
-
-# -------------------------------------------------------- apps in the store
-
-
-@icon("game-disegno")
-def _():
-    tile("#ffffff")
-    wave = bez((-2.9, -2.55), (-2.1, -1.5), (-1.6, -1.6), (-1.0, -2.45)) + bez((-1.0, -2.45), (-.5, -3.1), (.2, -3.0), (.8, -2.4))[1:] + bez((.8, -2.4), (1.4, -1.8), (2.0, -1.9), (2.9, -2.6))[1:]
-    sign(line(wave, .66), satin("#4f8dff"), 0, "Tratto")
-
-    def d(s):
-        return move(rot(s, -45), -1.75, -1.0)
-    body = Polygon([(-.78, 1.35), (.78, 1.35), (.78, 5.1), (-.78, 5.1)])
-    sign(d(soften(union(Polygon([(0, -.12), (.78, 1.4), (-.78, 1.4)]), body), .06)), satin("#ffe0b0"), .1, "Legno")
-    sign(d(body & box(-2, 1.35, 2, 4.45)), satin("#ffb52e"), .13, "Matita")
-    sign(d(rr(1.56, 1.35, .5, 0, 5.0)), satin("#ff6f66"), .13, "Gomma")
-    sign(d(soften(Polygon([(0, -.12), (.3, .5), (-.3, .5)]), .04)), ink(), .13, "Mina")
 
 
 def main():

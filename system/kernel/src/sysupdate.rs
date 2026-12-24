@@ -467,11 +467,11 @@ pub fn start() {
         match confirm() {
             Ok(()) if flags & SLOT_FALLBACK != 0 => {
                 crate::warn!("update", "the new system did not start: back to justOS {}", crate::VERSION);
-                crate::gui::notify("Aggiornamento non riuscito", &format!("La nuova versione non è partita: justOS è tornato alla {}.", crate::VERSION), "about");
+                crate::gui::notify("Aggiornamento non riuscito", &format!("La nuova versione non è partita: justOS è tornato alla {}.", crate::VERSION), "update");
             }
             Ok(()) if flags & SLOT_TRIAL != 0 => {
                 crate::info!("update", "justOS {} works: slot {} confirmed", crate::VERSION, booted().map_or('?', name));
-                crate::gui::notify("justOS è aggiornato", &format!("Ora c'è la versione {}.", crate::VERSION), "about");
+                crate::gui::notify("justOS è aggiornato", &format!("Ora c'è la versione {}.", crate::VERSION), "update");
             }
             Ok(()) => {}
             Err(e) => {

@@ -111,7 +111,7 @@ fn pin_item(e: &str) -> Option<DockItem> {
         kept: true,
     };
     if e == "launcher" {
-        return Some(item("launcher", "apps".into(), "Applicazioni".into(), "launcher".into(), None));
+        return Some(item("launcher", "launcher".into(), "Applicazioni".into(), "launcher".into(), None));
     }
     if let Some(path) = e.strip_prefix("spawn:") {
         if !fs::abs(path).is_ok_and(|p| fs::exists(&p)) {
@@ -1941,7 +1941,7 @@ impl Desktop {
                     }
                     Err(e) => {
                         crate::warn!("desktop", "restart into Windows: {e}");
-                        self.shell_notify(l, String::from("Non riesco a riavviare in Windows"), e, String::from("restart"));
+                        self.shell_notify(l, String::from("Non riesco a riavviare in Windows"), e, String::from("info"));
                     }
                 }
             }

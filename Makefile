@@ -500,6 +500,7 @@ assets:
 	tools/assets/gen_fonts.py system/kernel/assets/fonts.bin
 	tools/assets/gen_fonts.py --sharp system/kernel/assets/fonts@2x.bin.gz
 	tools/assets/gen_certs.py rootfs
+	tools/assets/gen_update_icon.py
 	tools/assets/gen_pixicons.py rootfs/system/gui
 	tools/assets/gen_symbols.py rootfs/system/gui/symbols.bin
 	tools/assets/gen_logo.py docs/brand/justos-banner.png rootfs/system/gui/logo.qoi

@@ -60,6 +60,8 @@ const SIDE_STEP: i32 = 39;
 /// The margin round the content, and its widest column.
 const MARGIN: i32 = 28;
 const COLUMN: i32 = 720;
+/// The icon of the row with justOS's update.
+const UPDATE_ICON: i32 = 44;
 /// The margin inside a row, left and right (just UI's).
 const INSET: i32 = justkit::kit::size::ROW_PAD_X;
 /// A group of rows: its outer corners, the corners where two rows meet and
@@ -1399,12 +1401,14 @@ impl Prefs {
             (false, false) => bh + 2 + sh,
         };
         let (cw, ch) = self.ctl_size(&row.ctl, inner);
-        let tx = x + INSET;
-        let label_w = text::width(LABEL, &row.label).max(text::width(Font::Small, &row.desc).min(150));
+        // justOS's update has its icon before the text.
+        let lead = if row.ctl == Ctl::SysUpdate { UPDATE_ICON + 14 } else { 0 };
+        let tx = x + INSET + lead;
+        let label_w = lead + text::width(LABEL, &row.label).max(text::width(Font::Small, &row.desc).min(150));
         if !row.ctl.block() && (cw == 0 || label_w + 24 + cw <= inner) {
             let h = (text_h.max(ch) + 36).max(ROW_MIN);
             let ctl_r = Rect::new(x + w - INSET - cw, y + (h - ch) / 2, cw, ch);
-            let text_w = if cw > 0 { ctl_r.x - 16 - tx } else { inner };
+            let text_w = if cw > 0 { ctl_r.x - 16 - tx } else { inner - lead };
             // Beside a tall control the label stays at the top.
             let text_y = if ch > 48 { ctl_r.y + 4 } else { y + (h - text_h) / 2 };
             return Placed { r: Rect::new(x, y, w, h), ctl_r, text_x: tx, text_y, text_w, radii, row };
@@ -1412,8 +1416,8 @@ impl Prefs {
         let pad = justkit::kit::size::ROW_PAD_Y;
         let gap = if text_h > 0 { 14 } else { 0 };
         let h = pad + text_h + gap + ch + pad;
-        let ctl_r = Rect::new(tx, y + pad + text_h + gap, cw.min(inner), ch);
-        Placed { r: Rect::new(x, y, w, h), ctl_r, text_x: tx, text_y: y + pad, text_w: inner, radii, row }
+        let ctl_r = Rect::new(x + INSET, y + pad + text_h + gap, cw.min(inner), ch);
+        Placed { r: Rect::new(x, y, w, h), ctl_r, text_x: tx, text_y: y + pad, text_w: inner - lead, radii, row }
     }
 
     /// The content pane laid out: the section, or the search results.
@@ -1674,6 +1678,11 @@ impl Prefs {
     fn draw_label(&self, c: &mut Canvas, p: &Placed) {
         let (bh, _) = text::metrics(LABEL);
         let fg = if p.row.ctl == Ctl::Text { ui::text_dim() } else { ui::text() };
+        if p.row.ctl == Ctl::SysUpdate {
+            let (sh, _) = text::metrics(Font::Small);
+            let mid = p.text_y + (bh + 2 + sh) / 2;
+            res::draw_icon(c, "update", UPDATE_ICON, p.r.x + INSET, mid - UPDATE_ICON / 2);
+        }
         let label = text::fit(LABEL, &p.row.label, p.text_w);
         text::draw(c, LABEL, p.text_x, p.text_y, &label, fg);
         let (desc, color) = if !self.note.0.is_empty() && self.note.0 == p.row.label {
