@@ -1908,6 +1908,9 @@ pub fn sys_ioctl(fd: i32, req: u64, arg: u64) -> i64 {
     const FIONBIO: u64 = 0x5421;
     const FIONREAD: u64 = 0x541B;
     const FIOCLEX: u64 = 0x5451;
+    // An unsigned int in Linux: musl passes it as an int, so requests with
+    // the top bit set (_IOWR, _IOR) come sign extended.
+    let req = req as u32 as u64;
     let Some(d) = get(fd) else { return -err::EBADF };
     match req {
         FIONBIO => {
