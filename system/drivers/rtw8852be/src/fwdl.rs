@@ -73,6 +73,8 @@ const DLE_WDE_EN: u32 = bit(26);
 const DLE_PLE_EN: u32 = bit(23);
 const PKT_BUF_EN: u32 = bit(22);
 const DISPATCHER_EN: u32 = bit(18);
+// DMAC_CLK_EN only
+const AXIDMA_CLK_EN: u32 = bit(9);
 // HCI_FC_CTRL
 const HCI_FC_EN: u32 = bit(0);
 const HCI_FC_CH12_EN: u32 = bit(3);
@@ -147,7 +149,9 @@ impl Chip {
     pub(crate) fn dle_init(&self, cfg: &Dle, ext_wde_wcpu: Option<u32>) -> Result<(), Fail> {
         self.check_mac_en()?;
         self.clr32(DMAC_FUNC_EN, DLE_WDE_EN | DLE_PLE_EN);
-        self.set32(DMAC_CLK_EN, DLE_WDE_EN | DLE_PLE_EN);
+        // The 8851B's AXI DMA clock too (dle_clk_en_ax).
+        let axidma = if self.b1 { AXIDMA_CLK_EN } else { 0 };
+        self.set32(DMAC_CLK_EN, DLE_WDE_EN | DLE_PLE_EN | axidma);
         // dle_mix_cfg_ax: page size, start boundary, free pages.
         for ((sel, bound, free), reg) in cfg.pktbuf().into_iter().zip([WDE_PKTBUF_CFG, PLE_PKTBUF_CFG]) {
             let v = self.r32(reg) & !(0x3 | 0x3F << 8 | 0x1FFF << 16);
@@ -174,7 +178,8 @@ impl Chip {
         // The 8852C also turns on its DMAC's bit 14 (B_AX_DMAC_CRPRT).
         let crprt = if self.c { bit(14) } else { 0 };
         self.w32(DMAC_FUNC_EN, MAC_FUNC_EN | DMAC_FUNC_EN_BIT | DISPATCHER_EN | PKT_BUF_EN | crprt);
-        self.w32(DMAC_CLK_EN, DISPATCHER_EN);
+        let axidma = if self.b1 { AXIDMA_CLK_EN } else { 0 };
+        self.w32(DMAC_CLK_EN, DISPATCHER_EN | axidma);
         if self.a {
             self.dle_init(&DLFW_A, Some(DLFW_A_EXT_WDE_WCPU))?;
         } else if self.c {

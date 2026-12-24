@@ -14,8 +14,8 @@ use crate::{
     XTAL_SI_WL_RFC_S0, XTAL_SI_WL_RFC_S1,
 };
 use rtw8852b_fw::quota::{
-    hfc_ch_reg, hfc_ch_unused, hfc_ctrl_mix, Dle, HFC_CH, HFC_CH_A, HFC_CH_C, HFC_PREC, HFC_PUB, HFC_PUB_A, HFC_PUB_C, SCC, SCC_A,
-    SCC_C,
+    hfc_ch_reg, hfc_ch_unused, hfc_ctrl_mix, Dle, HFC_CH, HFC_CH_51B, HFC_CH_A, HFC_CH_C, HFC_PREC, HFC_PUB, HFC_PUB_51B, HFC_PUB_A,
+    HFC_PUB_C, SCC, SCC_51B, SCC_A, SCC_C,
 };
 
 const DMAC_CLK_EN: usize = 0x8404;
@@ -104,12 +104,15 @@ impl Chip {
             &SCC_A
         } else if self.c {
             &SCC_C
+        } else if self.b1 {
+            &SCC_51B
         } else {
             &SCC
         }
     }
 
-    /// __rtw8852bx_mac_enable_bb_rf; rtw89_mac_enable_bb_rf on the 8852A.
+    /// __rtw8852bx_mac_enable_bb_rf; rtw89_mac_enable_bb_rf on the 8852A;
+    /// rtw8851b_mac_enable_bb_rf (no regulator field).
     fn enable_bb_rf(&self) -> Result<(), Fail> {
         if self.a {
             self.set8(SYS_FUNC_EN, FEN_BBRSTB | FEN_BB_GLB_RSTN);
@@ -121,7 +124,9 @@ impl Chip {
             return self.enable_bb_rf_c();
         }
         self.set8(SYS_FUNC_EN, FEN_BBRSTB | FEN_BB_GLB_RSTN);
-        self.mask32(SPS_DIG_ON_CTRL0, 0x3 << 17, 1);
+        if !self.b1 {
+            self.mask32(SPS_DIG_ON_CTRL0, 0x3 << 17, 1);
+        }
         self.set32(WLRF_CTRL, AFC_AFEDIG);
         self.clr32(WLRF_CTRL, AFC_AFEDIG);
         self.set32(WLRF_CTRL, AFC_AFEDIG);
@@ -169,6 +174,8 @@ impl Chip {
             (&HFC_CH_A, HFC_PUB_A)
         } else if self.c {
             (&HFC_CH_C, HFC_PUB_C)
+        } else if self.b1 {
+            (&HFC_CH_51B, HFC_PUB_51B)
         } else {
             (&HFC_CH, HFC_PUB)
         };

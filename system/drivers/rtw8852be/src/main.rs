@@ -1,5 +1,5 @@
-//! Realtek RTL8852BE, RTL8852CE and RTL8852AE (802.11ax, Wi-Fi 6) PCIe
-//! driver, not yet tried on the cards.
+//! Realtek RTL8851BE, RTL8852BE, RTL8852CE and RTL8852AE (802.11ax, Wi-Fi
+//! 6) PCIe driver, not yet tried on the cards.
 //!
 //! What it does, each stage logged so that a run on the real card tells
 //! how far it got:
@@ -31,12 +31,16 @@
 //!  18. the receive worker; 19. transmit; 20. the radio registered with the
 //!      kernel (`wifi_register`), whose station does the rest (`radio`).
 //!
+//! The stages are the 8852B's; where another chip differs, its branch says
+//! so (the 8851B: its own power sequences, one radio path, `b8851`).
+//!
 //! Left out: the radio calibrations, transmit power tables, the firmware's
 //! rate adaptation, Bluetooth coexistence, power saving, DFS channels.
 //!
 //! The registers, bits and sequences come from the Linux rtw89 driver
 //! (rtw8852b.c, rtw8852b_common.c, rtw8852b_rfk.c, mac.c, efuse.c, fw.c,
-//! phy.c, cam.c, pci.c, reg.h, core.c), Copyright(c) 2019-2022
+//! phy.c, cam.c, pci.c, reg.h, core.c; v6.18's rtw8851b.c, rtw8851b_rfk.c
+//! and rtw8851be.c for the 8851B), Copyright(c) 2019-2023
 //! Realtek Corporation, licensed "GPL-2.0 OR BSD-3-Clause" and used here
 //! under BSD-3-Clause; the code is written anew. See README.md.
 
@@ -50,6 +54,7 @@ use alloc::vec::Vec;
 use core::sync::atomic::{AtomicU32, AtomicU8, Ordering};
 use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, E_NOMEM, RES_MEMORY};
 use rtw8852b_fw as fw;
+use rtw8852b_fw::b8851::{self, EFUSE_COUNTRY, EFUSE_PCIE_MAC, EFUSE_RFE_TYPE};
 
 mod fwdl;
 mod mac;
@@ -73,6 +78,10 @@ static FIRMWARE_C: &[u8] = include_bytes!("../firmware/rtw8852c_fw-1.bin");
 /// a blob (see the README).
 static FIRMWARE_A: &[u8] = include_bytes!("../firmware/rtw8852a_fw.bin");
 static TABLES_A: &[u8] = include_bytes!("../firmware/rtw8852a_tables.bin");
+/// linux-firmware's rtw89/rtw8851b_fw.bin, unchanged (same licence), and
+/// the tables of rtw89's rtw8851b_table.c as a blob.
+static FIRMWARE_51: &[u8] = include_bytes!("../firmware/rtw8851b_fw.bin");
+static TABLES_51: &[u8] = include_bytes!("../firmware/rtw8851b_tables.bin");
 
 /// One step of the 8852A's power tables (rtw89_pwr_cfg, the PCIe rows):
 /// the cuts it applies to (a mask of 1 << cv), then a byte register and
@@ -150,6 +159,11 @@ const IC_PWR_STATE: usize = 0x03F0;
 const SPS_DIG_OFF_CTRL0: usize = 0x0400;
 const DMAC_FUNC_EN: usize = 0x8400;
 const CMAC_FUNC_EN: usize = 0xC000;
+// The 8851B's (reg.h).
+const SPSLDO_ON_CTRL1: usize = 0x0204;
+const SPSANA_ON_CTRL1: usize = 0x0224;
+const WLAN_XTAL_SI_CONFIG: usize = 0x0274;
+const GPIO_PULL_LOW_EN: usize = 0x02E4;
 
 const fn bit(n: u32) -> u32 {
     1 << n
@@ -209,6 +223,7 @@ const CMAC_ALL: u32 = bit(30) | bit(29) | bit(28) | bit(15) | bit(5) | bit(4) | 
 
 // The crystal's serial interface: offsets and bits (mac.h).
 const XTAL_SI_CV: u8 = 0x41;
+const XTAL_SI_XTAL_DRV: u8 = 0x15;
 const XTAL_SI_XTAL_XMD_2: u8 = 0x24;
 const XTAL_SI_XTAL_XMD_4: u8 = 0x26;
 const XTAL_SI_WL_RFC_S0: u8 = 0x80;
@@ -224,6 +239,7 @@ const SI_SHDN_WL: u8 = 1 << 5;
 const SI_GND_SHDN_WL: u8 = 1 << 6;
 const SI_SRAM2RFC: u8 = 1 << 7;
 const SI_SRAM_DIS: u8 = 1 << 1;
+const SI_DRV_LATCH: u8 = 1 << 4;
 const SI_LDO_LPS: u8 = 0x70;
 const SI_LPS_CAP: u8 = 0x0F;
 const SI_RF00: u8 = 1;
@@ -232,9 +248,6 @@ const SI_RF00: u8 = 1;
 const PHYSICAL_EFUSE: usize = 1216;
 const LOGICAL_EFUSE: usize = 2048;
 const SEC_CTRL_EFUSE: usize = 4;
-const EFUSE_RFE_TYPE: usize = 0x2CA;
-const EFUSE_COUNTRY: usize = 0x2CB;
-const EFUSE_PCIE_MAC: usize = 0x400;
 /// The physical calibration area (phycap_addr, phycap_size), and the byte
 /// that says the power calibration was done at the factory.
 const PHYCAP_ADDR: usize = 0x580;
@@ -259,6 +272,10 @@ struct Chip {
     c: bool,
     /// An RTL8852AE (10ec:8852, 10ec:a85a).
     a: bool,
+    /// An RTL8851BE (10ec:b851): one antenna.
+    b1: bool,
+    /// The 8851B's calibration bytes, once the efuse was read.
+    cap: b8851::PhyCap,
     /// The chip's cut (0 for A, 1 for B...).
     cv: u8,
 }
@@ -270,6 +287,8 @@ impl Chip {
             FIRMWARE_A
         } else if self.c {
             FIRMWARE_C
+        } else if self.b1 {
+            FIRMWARE_51
         } else {
             FIRMWARE
         }
@@ -370,6 +389,9 @@ impl Chip {
         if self.c {
             return self.power_on_c();
         }
+        if self.b1 {
+            return self.power_on_b1();
+        }
         match trim {
             Some(t) if t.rfe == 5 => self.r.write16(SPS_ANA_ON_CTRL2, RFE_05_SPS_ANA),
             Some(_) => {}
@@ -433,6 +455,97 @@ impl Chip {
         Ok(())
     }
 
+    /// The 8851B power-on sequence (rtw8851b_pwr_on_func).
+    fn power_on_b1(&self) -> Result<(), Fail> {
+        self.clr32(SYS_PW_CTRL, AFSM_WLSUS_EN | AFSM_PCIE_SUS_EN);
+        self.set32(SYS_PW_CTRL, DIS_WLBT_PDNSUSEN_SOPC);
+        self.set32(WLLPS_CTRL, DIS_WLBT_LPSEN_LOPC);
+        self.clr32(SYS_PW_CTRL, APDM_HPDN);
+        self.clr32(SYS_PW_CTRL, APFM_SWLPS);
+        self.poll("system power ready", SYS_PW_CTRL, 20, |v| v & RDY_SYSPWR != 0)?;
+        self.set32(SYS_PW_CTRL, EN_WLON);
+        self.set32(SYS_PW_CTRL, APFN_ONMAC);
+        self.poll("MAC power on", SYS_PW_CTRL, 20, |v| v & APFN_ONMAC == 0)?;
+        for _ in 0..2 {
+            self.set8(PLATFORM_ENABLE, PLATFORM_EN);
+            self.clr8(PLATFORM_ENABLE, PLATFORM_EN);
+        }
+        self.set8(PLATFORM_ENABLE, PLATFORM_EN);
+        self.clr32(SYS_SDIO_CTRL, PCIE_CALIB_EN_V1);
+        self.xtal_write(XTAL_SI_ANAPAR_WL, SI_OFF_WEI, SI_OFF_WEI)?;
+        self.xtal_write(XTAL_SI_ANAPAR_WL, SI_OFF_EI, SI_OFF_EI)?;
+        self.xtal_write(XTAL_SI_ANAPAR_WL, 0, SI_RFC2RF)?;
+        self.xtal_write(XTAL_SI_ANAPAR_WL, SI_PON_WEI, SI_PON_WEI)?;
+        self.xtal_write(XTAL_SI_ANAPAR_WL, SI_PON_EI, SI_PON_EI)?;
+        self.xtal_write(XTAL_SI_ANAPAR_WL, 0, SI_SRAM2RFC)?;
+        self.xtal_write(XTAL_SI_SRAM_CTRL, 0, SI_SRAM_DIS)?;
+        self.xtal_write(XTAL_SI_XTAL_XMD_2, 0, SI_LDO_LPS)?;
+        self.xtal_write(XTAL_SI_XTAL_XMD_4, 0, SI_LPS_CAP)?;
+        self.xtal_write(XTAL_SI_XTAL_DRV, 0, SI_DRV_LATCH)?;
+        self.set32(PMC_DBG_CTRL2, SYSON_DIS_PMCR_AX_WRMSK);
+        self.set32(SYS_ISO_CTRL, ISO_EB2CORE);
+        self.clr32(SYS_ISO_CTRL, PWC_EV2EF_B15);
+        justdrv::sleep_ms(1);
+        self.clr32(SYS_ISO_CTRL, PWC_EV2EF_B14);
+        self.clr32(PMC_DBG_CTRL2, SYSON_DIS_PMCR_AX_WRMSK);
+        // GPIO 10 and 16 pulled low.
+        self.set32(GPIO_PULL_LOW_EN, bit(10) | bit(19));
+        let cv = self.cut_b1();
+        self.clr32(WLAN_XTAL_SI_CONFIG, bit(0));
+        if cv != 0 {
+            self.set32(SPSLDO_ON_CTRL1, bit(3));
+            self.set32(SPSANA_ON_CTRL1, bit(3));
+        }
+        self.set32(DMAC_FUNC_EN, DMAC_ALL);
+        self.set32(CMAC_FUNC_EN, CMAC_ALL);
+        // EESK pin: Bluetooth log.
+        self.mask32(EECS_EESK_FUNC_SEL, 0xF0, 0x1);
+        Ok(())
+    }
+
+    /// The 8851B's cut: SYS_CFG1's, or the efuse's when that says A (the
+    /// MAC must be on to read it).
+    fn cut_b1(&self) -> u8 {
+        if self.cv != 0 {
+            return self.cv;
+        }
+        match self.efuse_physical(false, b8851::EF_CV_OFFSET, 1) {
+            Ok(v) => b8851::efuse_cv(v[0]).unwrap_or(0),
+            Err(Fail(w, v)) => {
+                justdrv::warn!("chip cut from the efuse: {w} timed out ({v:#010x})");
+                0
+            }
+        }
+    }
+
+    /// The 8851B power-off sequence (rtw8851b_pwr_off_func).
+    fn power_off_b1(&self) -> Result<(), Fail> {
+        self.xtal_write(XTAL_SI_ANAPAR_WL, SI_RFC2RF, SI_RFC2RF)?;
+        self.xtal_write(XTAL_SI_ANAPAR_WL, 0, SI_OFF_EI)?;
+        self.xtal_write(XTAL_SI_ANAPAR_WL, 0, SI_OFF_WEI)?;
+        self.xtal_write(XTAL_SI_WL_RFC_S0, 0, SI_RF00)?;
+        self.xtal_write(XTAL_SI_ANAPAR_WL, SI_SRAM2RFC, SI_SRAM2RFC)?;
+        self.xtal_write(XTAL_SI_ANAPAR_WL, 0, SI_PON_EI)?;
+        self.xtal_write(XTAL_SI_ANAPAR_WL, 0, SI_PON_WEI)?;
+        self.set32(WLAN_XTAL_SI_CONFIG, bit(0));
+        self.set32(SYS_PW_CTRL, EN_WLON);
+        self.clr32(WLRF_CTRL, AFC_AFEDIG);
+        self.clr8(SYS_FUNC_EN, FEN_BB_GLB_RSTN | FEN_BBRSTB);
+        self.set32(SYS_PW_CTRL, APFM_OFFMAC);
+        self.poll("MAC power off", SYS_PW_CTRL, 20, |v| v & APFM_OFFMAC == 0)?;
+        self.w32(WLLPS_CTRL, SW_LPS_OPTION);
+        if self.cv == 0 {
+            // rtw8851b_patch_swr_pfm2pwm.
+            self.set32(SYS_PW_CTRL, bit(29) | bit(31));
+            self.set32(WLLPS_CTRL, bit(9) | bit(17));
+        } else {
+            self.set32(SPSLDO_ON_CTRL1, bit(3));
+            self.set32(SPSANA_ON_CTRL1, bit(3));
+        }
+        self.set32(SYS_PW_CTRL, APFM_SWLPS);
+        Ok(())
+    }
+
     /// The 8852C power-on sequence (rtw8852c_pwr_on_func): no regulator
     /// trims, no always-on power step.
     fn power_on_c(&self) -> Result<(), Fail> {
@@ -488,6 +601,9 @@ impl Chip {
     fn power_off(&self) -> Result<(), Fail> {
         if self.a {
             return self.power_seq(&PWR_OFF_A);
+        }
+        if self.b1 {
+            return self.power_off_b1();
         }
         if !self.c {
             self.r.write16(SPS_ANA_ON_CTRL2, DEFAULT_SPS_ANA);
@@ -611,11 +727,12 @@ fn cut_name(cv: u8) -> char {
 }
 
 fn probe(dev: &DeviceInfo) -> Status {
-    if dev.vendor != 0x10EC || !matches!(dev.device, 0xB852 | 0xB85B | 0xC852 | 0x8852 | 0xA85A) {
+    if dev.vendor != 0x10EC || !matches!(dev.device, 0xB851 | 0xB852 | 0xB85B | 0xC852 | 0x8852 | 0xA85A) {
         return E_NODEV;
     }
     let c = dev.device == 0xC852;
     let a = matches!(dev.device, 0x8852 | 0xA85A);
+    let b1 = dev.device == 0xB851;
     justdrv::info!(
         "stage 1: card {:04x}:{:04x}, subsystem {:04x}:{:04x}, revision {:#x}",
         dev.vendor,
@@ -639,7 +756,7 @@ fn probe(dev: &DeviceInfo) -> Status {
     let map = (bar.size as usize).min(0x80000);
     let Some(r) = Mmio::map(bar.base, map) else { return E_NOMEM };
     let cfg1 = r.read32(SYS_CFG1);
-    let chip = Chip { r, c, a, cv: ((cfg1 >> 12) & 0xF) as u8 };
+    let mut chip = Chip { r, c, a, b1, cap: b8851::PhyCap::default(), cv: ((cfg1 >> 12) & 0xF) as u8 };
     justdrv::info!("stage 1: BAR {n} at {:#x} ({} KiB), SYS_CFG1 {:#010x}", bar.base, bar.size >> 10, cfg1);
     if cfg1 == u32::MAX {
         justdrv::warn!("stage 1 failed: the card does not answer (registers read all ones)");
@@ -647,7 +764,7 @@ fn probe(dev: &DeviceInfo) -> Status {
     }
 
     // 2. The cut.
-    let cv = chip.cv;
+    let mut cv = chip.cv;
     if a {
         justdrv::info!("stage 2: RTL8852AE, chip cut {} (cv {cv})", cut_name(cv));
     } else {
@@ -670,12 +787,20 @@ fn probe(dev: &DeviceInfo) -> Status {
         return E_IO;
     }
     justdrv::info!("stage 3: powered on (SYS_PW_CTRL {:#010x}, IC_PWR_STATE {:#010x})", chip.r32(SYS_PW_CTRL), chip.r32(IC_PWR_STATE));
+    if b1 && cv == 0 {
+        chip.cv = chip.cut_b1();
+        cv = chip.cv;
+        justdrv::info!("stage 3: chip cut {} (cv {cv}) from the efuse", cut_name(cv));
+    }
 
     // 4. The efuse.
     let autoload = chip.r.read16(SYS_WL_EFUSE_CTRL) & AUTOLOAD_SUS != 0;
     let mut trim = None;
     let mut mac_addr = [0u8; 6];
-    match chip.efuse_physical(cv == 0 && !a, 0, PHYSICAL_EFUSE) {
+    // OTP burst mode on the first cut only of the 8852B (and, as before,
+    // the 8852C).
+    let burst = cv == 0 && !a && !b1;
+    match chip.efuse_physical(burst, 0, PHYSICAL_EFUSE) {
         Err(Fail(w, v)) => justdrv::warn!("stage 4: {w} timed out ({v:#010x})"),
         Ok(phy) => match efuse_logical(&phy) {
             None => justdrv::warn!("stage 4: the efuse map does not decode (first bytes {:02x?})", &phy[..16]),
@@ -685,7 +810,12 @@ fn probe(dev: &DeviceInfo) -> Status {
                 // The 8852C's calibration area is at 0x590 (0x60 bytes) and
                 // has no power-calibration mark.
                 let (cap_at, cap_len) = if c { (0x590, 0x60) } else { (PHYCAP_ADDR, PHYCAP_SIZE) };
-                let power_k = match chip.efuse_physical(cv == 0 && !a, cap_at, cap_len) {
+                let power_k = match chip.efuse_physical(burst, cap_at, cap_len) {
+                    Ok(cap) if b1 => {
+                        // Same area (0x580, 128 bytes); no power mark.
+                        chip.cap = b8851::PhyCap::parse(&cap);
+                        false
+                    }
                     Ok(cap) => !c && !a && cap[PWR_K_CHK_OFFSET - PHYCAP_ADDR] == PWR_K_CHK_VALUE,
                     Err(Fail(w, v)) => {
                         justdrv::warn!("stage 4: calibration area: {w} timed out ({v:#010x})");
@@ -837,7 +967,13 @@ fn probe(dev: &DeviceInfo) -> Status {
     }
 
     // 14. The baseband and radio tables.
-    let tables = if a { phytbl_a() } else { phy::file_tables(r.chip.firmware()) };
+    let tables = if a {
+        phytbl_a()
+    } else if b1 {
+        fw::phytbl::blob_tables(TABLES_51)
+    } else {
+        phy::file_tables(r.chip.firmware())
+    };
     match phy::init(&r.chip, &tables, rfe, cv) {
         Err(e) => {
             justdrv::warn!("stage 14 failed: PHY tables (RFE {rfe}, cut {}): {e}", cut_name(cv));
@@ -863,7 +999,7 @@ fn probe(dev: &DeviceInfo) -> Status {
             justdrv::info!(
                 "stage 14: RF 0x00 path A {:#07x}, path B {:#07x}",
                 r.chip.rf_r(0, 0, phy::RFREG_MASK),
-                r.chip.rf_r(1, 0, phy::RFREG_MASK)
+                if b1 { 0 } else { r.chip.rf_r(1, 0, phy::RFREG_MASK) }
             );
         }
     }
@@ -882,7 +1018,7 @@ fn probe(dev: &DeviceInfo) -> Status {
             fw::h2c::role_maintain(radio::MAC_ID, radio::PORT),
             fw::h2c::join_info(radio::MAC_ID, radio::PORT, false),
             fw::h2c::addr_cam(&mac_addr, &[0; 6], false, radio::MAC_ID, radio::PORT),
-            fw::h2c::default_cmac_tbl(radio::MAC_ID, r.chip.c),
+            fw::h2c::default_cmac_tbl(radio::MAC_ID, r.chip.c, r.chip.b1),
         ];
         let n = cmds.iter().filter(|c| st.h2c(&r.chip, c)).count();
         if r.chip.c {

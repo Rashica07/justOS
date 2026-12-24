@@ -189,6 +189,37 @@ impl Dle {
 }
 
 // ---------------------------------------------------------------------------
+// RTL8851B (rtw8851b_dle_mem_pcie): the download as on the 8852B; SCC has
+// wde_size6, ple_size6, wde_qt6, ple_qt18 and ple_qt58.
+
+const WDE_QT6: WdeQuota = WdeQuota { hif: 448, wcpu: 48, pkt_in: 0, cpu_io: 16 };
+
+pub const SCC_51B: Dle = Dle {
+    wde: DleSize { page: 64, lnk: 512, unlnk: 0 },
+    ple: SCC.ple,
+    wde_min: WDE_QT6,
+    wde_max: WDE_QT6,
+    ple_min: SCC.ple_min,
+    ple_max: SCC.ple_max,
+};
+
+/// rtw8851b_hfc_chcfg_pcie.
+pub const HFC_CH_51B: [HfcCh; 12] = {
+    let mut c = [HfcCh { min: 0, max: 0, grp: 0 }; 12];
+    let mut i = 0;
+    while i < 4 {
+        c[i] = HfcCh { min: 5, max: 343, grp: 0 };
+        i += 1;
+    }
+    c[8] = HfcCh { min: 4, max: 344, grp: 0 };
+    c[9] = c[8];
+    c
+};
+
+/// rtw8851b_hfc_pubcfg_pcie.
+pub const HFC_PUB_51B: (u32, u32, u32, u32) = (448, 0, 448, 0);
+
+// ---------------------------------------------------------------------------
 // RTL8852C (rtw8852c_dle_mem_pcie: wde_size19/ple_size19/ple_qt46/ple_qt47
 // for the download, wde_size4/ple_size3/wde_qt4/ple_qt44/ple_qt45 for SCC).
 
@@ -394,6 +425,18 @@ mod tests {
         assert!(max + HFC_PREC.h2c <= HFC_PUB.2 + HFC_PREC.h2c);
         assert_eq!(hfc_ctrl_mix(0xFFFF_FFFF, &HFC_PREC), 0xFFFF_F019);
         assert_eq!(ple[11], 0);
+    }
+
+    #[test]
+    fn rtl8851b() {
+        assert_eq!(SCC_51B.used(), FIFO_SIZE - SCC_RSVD);
+        assert_eq!(SCC_51B.pktbuf(), [(0, 0, 512), (1, 4, 496)]);
+        let (wde, ple) = SCC_51B.quota_regs(None);
+        assert_eq!(wde, [448 | 448 << 16, 48 | 48 << 16, 0, 16 | 16 << 16]);
+        assert_eq!((ple[0], ple[4], ple[6]), (147 | 147 << 16, 17 | 157 << 16, 89 | 229 << 16));
+        assert_eq!(hfc_ch_reg(HFC_CH_51B[3]), 5 | 343 << 16);
+        assert_eq!(hfc_ch_reg(HFC_CH_51B[9]), 4 | 344 << 16);
+        assert_eq!(HFC_CH_51B[10].max, 0);
     }
 
     #[test]

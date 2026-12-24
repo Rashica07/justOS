@@ -1,8 +1,8 @@
-# rtw8852be: Realtek RTL8852BE (Wi-Fi 6)
+# rtw8852be: Realtek RTL8852BE e famiglia (Wi-Fi 6)
 
-Il driver delle schede Wi-Fi Realtek RTL8852BE (PCI `10ec:b852`, `10ec:b85b`)
-, RTL8852CE (Wi-Fi 6E, PCI `10ec:c852`) e RTL8852AE (PCI `10ec:8852`,
-`10ec:a85a`).
+Il driver delle schede Wi-Fi Realtek RTL8852BE (PCI `10ec:b852`,
+`10ec:b85b`), RTL8852CE (Wi-Fi 6E, PCI `10ec:c852`), RTL8852AE (PCI
+`10ec:8852`, `10ec:a85a`) e RTL8851BE (una sola antenna, PCI `10ec:b851`).
 **Non è provato su hardware.** Tutti i passi sono scritti; ognuno scrive nel
 registro cosa ha fatto, così un avvio sulla scheda vera dice dove si ferma.
 
@@ -86,18 +86,54 @@ minuto, una riga `radio:` con i frame ricevuti e mandati.
   `rtw8852b_rfk.c`, `mac.c`, `mac.h`, `efuse.c`, `fw.c`, `fw.h`, `phy.c`,
   `phy.h`, `cam.c`, `cam.h`, `pci.c`, `pci.h`, `txrx.h`, `core.c`,
   `core.h`, `reg.h`), Copyright(c) 2019-2022 Realtek Corporation, con licenza "GPL-2.0 OR BSD-3-Clause": justOS li usa con la BSD-3-Clause.
-  Il codice è riscritto in Rust, nessuna riga copiata.
+  Il codice è riscritto in Rust, nessuna riga copiata. Per l'RTL8851BE
+  anche `rtw8851b.c`, `rtw8851b_rfk.c`, `rtw8851b_table.c`, `rtw8851be.c` e
+  `util.h` del tag v6.18, Copyright(c) 2022-2023 Realtek Corporation, stessa
+  doppia licenza (usati con la BSD-3-Clause).
 - **Firmware.** `firmware/rtw8852b_fw-2.bin` è il file di linux-firmware
   (`rtw89/rtw8852b_fw-2.bin`, sha256 `0b8b054e…87aaba`), non modificato.
   Licenza: `firmware/LICENCE.rtlwifi_firmware.txt` (ridistribuibile solo in
   forma binaria e senza modifiche, con quell'avviso; vietato il reverse
   engineering).
+- **RTL8851BE.** `firmware/rtw8851b_fw.bin` è `rtw89/rtw8851b_fw.bin` di
+  linux-firmware, non modificato (1164440 byte, sha256
+  `945c854d…4eee170b`), con la stessa licenza.
+  `firmware/rtw8851b_tables.bin` (23612 byte) contiene i dati di
+  `rtw8851b_table.c`, riordinati in binario da uno script.
 - **RTL8852AE.** `firmware/rtw8852a_fw.bin` è `rtw89/rtw8852a_fw.bin` di
   linux-firmware (sha256 `7eb1fe45…d04b0159`), non modificato, con la
   stessa licenza. `firmware/rtw8852a_tables.bin` contiene i dati delle
   tabelle di `rtw8852a_table.c` di rtw89 (Copyright(c) 2019-2020 Realtek
   Corporation, "GPL-2.0 OR BSD-3-Clause", usato con la BSD-3-Clause),
   solo riordinati in binario.
+
+## RTL8851BE
+
+La RTL8851BE (Wi-Fi 6, un solo percorso radio) segue `rtw8851b.c`,
+`rtw8851b_rfk.c`, `rtw8851be.c`, `mac.c` ed `efuse.c` di rtw89, Linux
+**v6.18**:
+
+- accensione e spegnimento dell'8851B; il taglio del chip, se il registro
+  dice A, è riletto dall'efuse;
+- buffer DLE (`wde_size6`), controllo di flusso (solo ACH0-3 e CH8/CH9) e
+  clock dell'AXI DMA propri;
+- firmware `rtw8851b_fw.bin` (immagine "CE"); il file non ha tabelle: BB,
+  radio A e NCTL vengono da `rtw8851b_table.c`, in
+  `firmware/rtw8851b_tables.bin` (stesso formato di quelle dell'8852A),
+  seguite dalle scritture di `rtw8851b_nctl_post_defs`;
+- un percorso radio e un flusso: tabella CMAC con il solo percorso A, rate
+  adaptation senza MCS 8-15, `WIFI_ONE_STREAM` al kernel;
+- uscite del commutatore TX/RX e, sulle schede con RFE di due antenne, i
+  GPIO 16 e 17; trim di fabbrica del termometro e della polarizzazione del
+  PA; ritardo dell'ADC dall'efuse;
+- canale a 20 MHz con le regole dell'8851B: SCO e FIR CCK, spuria sui
+  canali 151, 153 e 155, riduzione del fattore di cresta, controllo
+  dell'aggancio del sintetizzatore.
+
+Mancano, come per gli altri chip, le calibrazioni e le tabelle della
+potenza, e anche le correzioni di guadagno (tabella `bb_reg_gain` ed
+efuse). Il passo 3 e le righe di registro sono gli stessi degli altri chip
+(al passo 14 il percorso B risulta zero). **Non è provata su hardware.**
 
 ## RTL8852CE
 

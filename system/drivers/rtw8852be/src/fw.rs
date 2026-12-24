@@ -13,6 +13,7 @@
 
 extern crate alloc;
 
+pub mod b8851;
 pub mod desc;
 pub mod h2c;
 pub mod phytbl;
@@ -365,6 +366,29 @@ mod tests {
                 assert_eq!(parts(s).map(|(_, n)| n).sum::<usize>(), s.len);
             }
         }
+        assert!(elements(&f).is_empty());
+    }
+
+    #[test]
+    fn shipped_firmware_8851b() {
+        let f = file("firmware/rtw8851b_fw.bin").expect("firmware/rtw8851b_fw.bin");
+        assert_eq!(f.len(), 1_164_440);
+        let (list, ver) = entries(&f).unwrap();
+        std::println!("file version {ver:?}, {list:?}");
+        // The retail cut is B (cv 1); both A and B have a "CE" image, the
+        // only kind of Wi-Fi firmware in the file.
+        for cv in 0..2 {
+            let (e, data) = select(&f, cv).unwrap();
+            assert_eq!((e.cv, e.kind), (cv, TYPE_NORMAL_CE));
+            let img = parse(data).unwrap();
+            std::println!("cv {cv}: v{:?}, {} sections", img.version, img.sections.len());
+            assert_eq!(img.version[0], 0);
+            for s in &img.sections {
+                assert_eq!(parts(s).map(|(_, n)| n).sum::<usize>(), s.len);
+            }
+            assert!(download_header(&img).len() <= img.header_len);
+        }
+        // No tables in the file: they come from rtw8851b_tables.bin.
         assert!(elements(&f).is_empty());
     }
 
