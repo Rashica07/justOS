@@ -7,6 +7,7 @@ Flat shapes are shapely polygons; `solid` gives them a thickness and round
 edges as a Blender curve, so they stay editable in the .blend file.
 """
 import math
+import os
 
 import bpy
 from mathutils import Vector
@@ -76,6 +77,44 @@ def move(s, x, y):
 
 def scale(s, k, at=(0, 0)):
     return affinity.scale(s, k, k, origin=at)
+
+
+FONTS = {}
+
+
+def text(s, h, x, y, weight=800):
+    """Text in Allo, justOS's font: capitals `h` tall, centred on (x, y)."""
+    from fontTools.pens.recordingPen import DecomposingRecordingPen
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib.instancer import instantiateVariableFont
+    if weight not in FONTS:
+        file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fonts", "Allo.ttf")
+        FONTS[weight] = instantiateVariableFont(TTFont(file), {"wght": weight, "opsz": 32})
+    glyphs, names = FONTS[weight].getGlyphSet(), FONTS[weight].getBestCmap()
+    left, out = 0, Polygon()
+    for ch in s:
+        pen = DecomposingRecordingPen(glyphs)
+        glyphs[names[ord(ch)]].draw(pen)
+        pts = []
+        for op, a in pen.value:
+            if op == "moveTo":
+                pts = [a[0]]
+            elif op == "lineTo":
+                pts.append(a[0])
+            elif op == "qCurveTo":
+                on = pts[-1]
+                for i, c in enumerate(a[:-1]):
+                    e = a[-1] if i == len(a) - 2 else ((c[0] + a[i + 1][0]) / 2, (c[1] + a[i + 1][1]) / 2)
+                    for j in range(1, 11):
+                        t = j / 10
+                        pts.append(tuple((1 - t) ** 2 * p + 2 * t * (1 - t) * q + t * t * r for p, q, r in zip(on, c, e)))
+                    on = e
+            elif op == "closePath":
+                out = out.symmetric_difference(move(Polygon(pts).buffer(0), left, 0))
+        left += glyphs[names[ord(ch)]].width
+    x0, y0, x1, y1 = out.bounds
+    k = h / (y1 - y0)
+    return move(affinity.scale(move(out, -(x0 + x1) / 2, -(y0 + y1) / 2), k, k, origin=(0, 0)), x, y)
 
 
 def squircle(side):

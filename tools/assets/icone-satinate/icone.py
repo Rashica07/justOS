@@ -3,7 +3,7 @@
 material gives relief, as in the Store's icon. Where it can, the tile itself
 is the thing (the Store's bag, the mail's envelope, the emoji's face).
 
-Needs Blender's Python module and shapely (`pip install bpy shapely`).
+Needs Blender's Python module, shapely and fonttools (`pip install bpy shapely fonttools`).
 
 Usage: icone.py [--size 256] [--samples 96] [--out folder] [--blend file] [names...]
   Renders the icons (all, or the named ones) as justos-<name>.png. With --blend it
@@ -72,29 +72,23 @@ def _():
 
 @icon("calendar")
 def _():
-    # The tile is the sheet. The system writes today's date on it (gui/res.rs,
-    # draw_today): there, x from -2.46 to 2.46 and y from -1.73 to 2.24, only
-    # plain white.
+    # The tile is the sheet. The day here is only an example: the system
+    # writes today's over it (gui/res.rs, draw_today).
     tile("#ffffff")
-    part(box(-FAR, 2.42, FAR, FAR), satin("#ff6f66"), .04, "Testata")
-    for x in (-1.55, 1.55):
-        sign(circ(.36, x, 3.25), white(), .04, "Foro")
-    red, grey = satin("#ff685f"), satin("#56575b")
-    t, b = 2.0, 1.45
-    solid(union(line([(-.95, t), (-.95, b), (-.62, b)], .13), line([(-.24, t), (-.24, b + .2)] + arc_pts(.2, 180, 360, -.04, b + .2, 12) + [(.16, t)], .13),
-                line([(.55, b), (.55, t), (.92, b), (.92, t)], .13)), 0, .04, red, .01, "Giorno")
-    solid(union(line([(-1.0, -.22), (-.62, .08), (-.62, -1.2)], .34), line([(.1, .08), (1.0, .08), (.4, -1.2)], .34)), 0, .04, grey, .01, "Numero")
+    part(box(-FAR, 1.35, FAR, FAR), satin("#ff7d74", "#fb4b55", (4.2, 1.3)), .05, "Testata")
+    solid(text("LUN", 1.15, 0, 2.55), .05, .07, white(), .025, "Giorno")
+    solid(text("17", 3.1, 0, -1.3), 0, .07, ink(), .025, "Numero")
 
 
 @icon("clock")
 def _():
     # The tile is the dial.
-    tile("#56575c", "#2f3034")
+    tile("#ffffff")
     for a in range(0, 360, 90):
-        sign(rot(rr(.42, .9, .21, 0, 3.05), a), satin("#8b8c93"), 0, "Tacca")
-    sign(line([(0, 0), (0, 2.0)], .72), white(), 0, "Ore")
-    sign(line([(0, 0), (1.75, -1.0)], .72), white(), 0, "Minuti")
-    sign(circ(.62), satin("#ff7a33"), .1, "Perno")
+        sign(rot(rr(.5, 1.0, .25, 0, 3.05), a), satin("#d5dae4"), 0, "Tacca")
+    for a, n, up in ((-60, 1.7, 0), (60, 2.5, .02)):
+        sign(rot(line([(0, 0), (0, n)], .85), -a), ink(), up, "Lancetta")
+    sign(circ(.66), satin("#ff7a33"), .12, "Perno")
 
 
 @icon("code")
