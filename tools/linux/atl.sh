@@ -23,6 +23,8 @@ MIRROR=https://dl-cdn.alpinelinux.org/alpine
 # away automated clients).
 APORTS=https://raw.githubusercontent.com/alpinelinux/aports
 KEYS=$APORTS/master/main/alpine-keys
+# apk installs as a plain user only with --usermode, which root may not give.
+USERMODE=--usermode; [ "$(id -u)" != 0 ] || USERMODE=
 mkdir -p "$OUT/keys"
 OUT=$(cd "$OUT" && pwd)
 
@@ -45,7 +47,7 @@ fi
 
 TREE=$OUT/tree
 rm -rf "$TREE"; mkdir -p "$TREE"
-"$OUT/apk.static" --arch x86_64 --root "$TREE" --usermode --initdb --keys-dir "$OUT/keys" \
+"$OUT/apk.static" --arch x86_64 --root "$TREE" $USERMODE --initdb --keys-dir "$OUT/keys" \
     -X "$MIRROR/edge/main" -X "$MIRROR/edge/community" -X "$MIRROR/edge/testing" \
     --update-cache --no-scripts --no-progress \
     add alpine-baselayout-data musl android-translation-layer \
@@ -75,14 +77,16 @@ atl_api_impl() {
     # rather than gdk-pixbuf, which has no PNG loader here; TextClock showing
     # the time), then stubs for missing members. atl/camera.patch adds
     # the camera (android.hardware.Camera on /dev/videoN, YuvImage and a
-    # JPEG encoder), with libatl_camera.so below.
+    # JPEG encoder), with libatl_camera.so below; atl/camera2.patch, made
+    # on top of the stubs, adds android.hardware.camera2 and ImageReader.
     git -C "$src" apply "$HERE/atl/api-impl.patch"
     git -C "$src" apply "$HERE/atl/camera.patch"
     python3 "$HERE/atl/apistubs.py" "$HERE/atl/api-stubs.java" "$src/src/api-impl"
+    git -C "$src" apply "$HERE/atl/camera2.patch"
 
     dev=$OUT/dev
     rm -rf "$dev"; mkdir -p "$dev"
-    "$OUT/apk.static" --arch x86_64 --root "$dev" --usermode --initdb --keys-dir "$OUT/keys" \
+    "$OUT/apk.static" --arch x86_64 --root "$dev" $USERMODE --initdb --keys-dir "$OUT/keys" \
         -X "$MIRROR/edge/main" -X "$MIRROR/edge/community" -X "$MIRROR/edge/testing" \
         --update-cache --no-scripts --no-progress add art_standalone-dev
     boot=$dev/usr/lib/java/core-all_classes.jar:$dev/usr/lib/java/core-junit_classes.jar:$dev/usr/lib/java/junit-runner_classes.jar
@@ -101,7 +105,7 @@ atl_api_impl() {
     # libtranslation_layer_main.so is built from the unpatched sources),
     # next to that library, where TextView's System.loadLibrary finds it.
     # Against Alpine's GTK headers; it calls only GTK, so no libc.
-    "$OUT/apk.static" --arch x86_64 --root "$dev" --usermode --keys-dir "$OUT/keys" \
+    "$OUT/apk.static" --arch x86_64 --root "$dev" $USERMODE --keys-dir "$OUT/keys" \
         -X "$MIRROR/edge/main" -X "$MIRROR/edge/community" -X "$MIRROR/edge/testing" \
         --update-cache --no-scripts --no-progress add gtk4.0-dev
     natives=$(dirname "$(find "$TREE/usr/lib/java" -name libtranslation_layer_main.so | head -n 1)")
@@ -168,6 +172,9 @@ for d in "$TREE"/usr/share/icons/*/; do
 done
 # busybox's applets (ls, head…), for atl-run --exec /bin/sh.
 $SU chroot "$TREE" /bin/busybox --install -s
+# glycin's sandbox does not start on justOS (atl/bwrap.sh).
+$SU rm -f "$TREE/usr/bin/bwrap"
+$SU install -m 755 "$HERE/atl/bwrap.sh" "$TREE/usr/bin/bwrap"
 $SU chown -R "$(id -u):$(id -g)" "$TREE"
 rm -rf "$TREE/var/cache/apk" "$TREE/etc/apk/keys"
 mkdir -p "$TREE/etc/apk/keys" && cp "$OUT/keys"/*.pub "$TREE/etc/apk/keys/"

@@ -710,10 +710,22 @@ pub mod wmi {
 
     pub const VDEV_TYPE_STA: u32 = 2;
     pub const PEER_AUTHORIZE: u32 = 0x3;
+    /// The peer's SM power save: 0 none, 1 static, 2 dynamic.
+    pub const PEER_SMPS_STATE: u32 = 0x1;
     pub const PEER_FLAG_AUTH: u32 = 0x1;
     pub const PEER_FLAG_QOS: u32 = 0x2;
+    pub const PEER_FLAG_HT: u32 = 0x1000;
+    pub const PEER_FLAG_DYNAMIC_SMPS: u32 = 0x2_0000;
+    pub const PEER_FLAG_STATIC_SMPS: u32 = 0x4_0000;
+    pub const PEER_FLAG_SPATIAL_MUX: u32 = 0x20_0000;
     pub const MODE_11A: u32 = 0;
     pub const MODE_11G: u32 = 1;
+    pub const MODE_11NA_HT20: u32 = 4;
+    pub const MODE_11NG_HT20: u32 = 5;
+    /// `wmi_channel`: HT may be used on it.
+    pub const CHAN_ALLOW_HT: u32 = 1 << 11;
+    /// The short guard interval at 20 MHz, in an HT capability information.
+    pub const CAP_SGI20: u16 = 1 << 5;
 
     pub const SCAN_ID_BASE: u32 = 0xA000;
     pub const SCAN_FLAG_PASSIVE: u32 = 0x1;
@@ -963,9 +975,27 @@ pub mod wmi {
 
     /// A `wmi_channel`: 6 words.
     pub fn channel(ch: u8) -> [u32; 6] {
+        channel_mode(ch, legacy_mode(ch) | CHAN_ALLOW_HT)
+    }
+
+    fn legacy_mode(ch: u8) -> u32 {
+        if ch > 14 {
+            MODE_11A
+        } else {
+            MODE_11G
+        }
+    }
+
+    fn ht_mode(ch: u8) -> u32 {
+        if ch > 14 {
+            MODE_11NA_HT20
+        } else {
+            MODE_11NG_HT20
+        }
+    }
+
+    fn channel_mode(ch: u8, mut flags: u32) -> [u32; 6] {
         let f = freq(ch);
-        let mode = if ch > 14 { MODE_11A } else { MODE_11G };
-        let mut flags = mode;
         if passive(ch) {
             flags |= 1 << 7;
         }
@@ -1075,7 +1105,11 @@ pub mod wmi {
             w.push(u32::from_le_bytes(c));
         }
         w.extend_from_slice(&[0, 0, 0, 0]);
-        Cmd::new(cmd::VDEV_START).words(tag::VDEV_START, &w).words(tag::CHANNEL, &channel(ch)).array_header(tag::ARRAY_STRUCT, 0).done()
+        Cmd::new(cmd::VDEV_START)
+            .words(tag::VDEV_START, &w)
+            .words(tag::CHANNEL, &channel_mode(ch, ht_mode(ch)))
+            .array_header(tag::ARRAY_STRUCT, 0)
+            .done()
     }
 
     /// VDEV_START_RESP: vdev, status (0 = started).
@@ -1122,35 +1156,86 @@ pub mod wmi {
         v
     }
 
-    pub fn peer_assoc(vdev: u32, mac: &[u8; 6], aid: u16, ch: u8) -> Vec<u8> {
+    /// What an access point does of 802.11n, on 20 MHz.
+    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    pub struct Ht {
+        /// The capability information of its HT element.
+        pub caps: u16,
+        /// Its A-MPDU parameters (longest: bits 0-1, spacing: bits 2-4).
+        pub ampdu: u8,
+        /// The MCS it receives, a bit each.
+        pub mcs: [u8; 4],
+        /// The streams we send, 1 or 2.
+        pub streams: u32,
+    }
+
+    impl Ht {
+        /// The MCS to use: 0-7 for a peer that names none (the firmware stops
+        /// at an empty list).
+        fn rates(&self) -> Vec<u8> {
+            let v: Vec<u8> = (0..8 * self.streams.clamp(1, 2) as u8).filter(|&i| self.mcs[i as usize / 8] & 1 << (i % 8) != 0).collect();
+            if v.is_empty() {
+                (0..8).collect()
+            } else {
+                v
+            }
+        }
+
+        /// The peer flags. LDPC and STBC stay off: whether the card does them
+        /// is not read.
+        fn flags(&self) -> u32 {
+            PEER_FLAG_HT
+                | match self.caps >> 2 & 3 {
+                    0 => PEER_FLAG_STATIC_SMPS,
+                    1 => PEER_FLAG_DYNAMIC_SMPS,
+                    3 => PEER_FLAG_SPATIAL_MUX,
+                    _ => 0,
+                }
+        }
+
+        /// The least time between two frames of an aggregate, in us.
+        fn density(&self) -> u32 {
+            [0, 1, 1, 1, 2, 4, 8, 16][self.ampdu as usize >> 2 & 7]
+        }
+
+        /// The rate capabilities: HT, the short guard interval, two streams.
+        fn rate_caps(&self, rates: &[u8]) -> u32 {
+            let two = rates.iter().any(|&r| r > 7);
+            1 << 3 | u32::from(self.caps & CAP_SGI20 != 0) << 2 | u32::from(two)
+        }
+    }
+
+    /// The access point joined: `ht` if it does 802.11n.
+    pub fn peer_assoc(vdev: u32, mac: &[u8; 6], aid: u16, ch: u8, ht: Option<&Ht>) -> Vec<u8> {
         let m = mac_words(mac);
         let rates = legacy_rates(ch);
-        let mode = if ch > 14 { MODE_11A } else { MODE_11G };
+        let mcs = ht.map_or(Vec::new(), |h| h.rates());
+        let mode = if ht.is_some() { ht_mode(ch) } else { legacy_mode(ch) };
         let w = [
             m[0],
             m[1],
             vdev,
             1,
             aid as u32,
-            PEER_FLAG_AUTH | PEER_FLAG_QOS,
+            PEER_FLAG_AUTH | PEER_FLAG_QOS | ht.map_or(0, |h| h.flags()),
             0,
-            1,
-            0,
-            0,
-            0,
-            0,
-            1,
+            1, // listen interval
+            ht.map_or(0, |h| u32::from(h.caps & !(1 << 6))),
+            ht.map_or(0, |h| (1 << (13 + (h.ampdu & 3))) - 1),
+            ht.map_or(0, |h| h.density()),
+            ht.map_or(0, |h| h.rate_caps(&mcs)),
+            if mcs.iter().any(|&r| r > 7) { 2 } else { 1 }, // streams
             0,
             mode,
             0,
             0,
             rates.len() as u32,
-            0,
+            mcs.len() as u32,
         ];
         Cmd::new(cmd::PEER_ASSOC)
             .words(tag::PEER_ASSOC, &w)
             .bytes(tag::ARRAY_BYTE, &rates)
-            .bytes(tag::ARRAY_BYTE, &[])
+            .bytes(tag::ARRAY_BYTE, &mcs)
             .words(tag::VHT_RATE_SET, &[0, 0, 0, 0])
             .done()
     }
@@ -1188,11 +1273,14 @@ pub mod htt {
     pub const H2T_VERSION_REQ: u8 = 0;
     pub const H2T_TX_FRM: u8 = 1;
     pub const H2T_RX_RING_CFG: u8 = 2;
+    pub const H2T_AGGR_CFG: u8 = 5;
 
     pub const T2H_VERSION_CONF: u8 = 0x0;
     pub const T2H_RX_IND: u8 = 0x1;
     pub const T2H_PEER_MAP: u8 = 0x3;
     pub const T2H_PEER_UNMAP: u8 = 0x4;
+    pub const T2H_RX_ADDBA: u8 = 0x5;
+    pub const T2H_RX_DELBA: u8 = 0x6;
     pub const T2H_TX_COMPL_IND: u8 = 0x7;
     pub const T2H_MGMT_TX_COMPL: u8 = 0xe;
     pub const T2H_TX_CREDIT_UPDATE: u8 = 0xf;
@@ -1218,6 +1306,18 @@ pub mod htt {
             put16(&mut v, o);
         }
         v
+    }
+
+    /// The longest aggregates to send: 64 frames, each alone (our frames
+    /// are already encrypted, so the firmware cannot join them).
+    pub fn aggr_cfg() -> Vec<u8> {
+        Vec::from([H2T_AGGR_CFG, 64, 1])
+    }
+
+    /// RX_ADDBA or RX_DELBA: the firmware agreed with the access point on
+    /// aggregates to us, or ended it: the traffic class.
+    pub fn parse_ba(m: &[u8]) -> Option<usize> {
+        (m.len() >= 4).then(|| m[2] as usize & 0xf).filter(|&t| t < 8)
     }
 
     pub const PKT_RAW: u8 = 0;
@@ -1488,6 +1588,55 @@ pub fn rx_frame(first: &[u8], rest: &[u8], decap_pad: bool) -> Option<Vec<u8>> {
     }
 }
 
+/// An MPDU: the 802.11 frame of its MSDUs (first buffer, rest) for the
+/// kernel, or `None` for one to drop.
+///
+/// The card takes an A-MSDU apart, with the header only before the first
+/// part: it is put together again, as the kernel expects one frame for one
+/// sequence number. A protected one cannot be (its parts are cut from
+/// encrypted bytes).
+pub fn rx_mpdu(msdus: &[(Vec<u8>, Vec<u8>)], decap_pad: bool) -> Option<Vec<u8>> {
+    use htt::*;
+    const AMSDU: u8 = 0x80;
+    let (first, rest) = msdus.first()?;
+    let mut f = rx_frame(first, rest, decap_pad)?;
+    if (le32(first, RX_MSDU_START + 8) >> 8) & 3 != 1 {
+        return (msdus.len() == 1).then_some(f);
+    }
+    let hl = hdr_len(&f);
+    let qos = f[0] & 0x8C == 0x88 && hl >= 26;
+    if msdus.len() == 1 {
+        if qos && f[1] & 0x40 == 0 {
+            f[hl - 2] &= !AMSDU;
+        }
+        return Some(f);
+    }
+    if !qos || f[1] & 0x40 != 0 {
+        return None;
+    }
+    f.truncate(hl);
+    for (first, rest) in msdus {
+        while (f.len() - hl) % 4 != 0 {
+            f.push(0);
+        }
+        let len = msdu_info(first).0;
+        let mut d = Vec::from(&first[RX_PAYLOAD..first.len().min(RX_PAYLOAD + len)]);
+        if d.len() < len {
+            d.extend_from_slice(&rest[..rest.len().min(len - d.len())]);
+        }
+        let nhl = hdr_len(&d);
+        let at = if decap_pad { (nhl + 3) & !3 } else { nhl };
+        if attention(first) & ATTN_FCS_ERR != 0 || nhl < 24 || d.len() < at {
+            return None;
+        }
+        f.extend_from_slice(&d[4..10]);
+        f.extend_from_slice(&d[16..22]);
+        f.extend_from_slice(&((d.len() - at) as u16).to_be_bytes());
+        f.extend_from_slice(&d[at..]);
+    }
+    Some(f)
+}
+
 /// The signal of a received frame in dBm.
 pub fn rssi_dbm(rssi_comb: u8) -> i8 {
     if rssi_comb == 0x80 || rssi_comb == 0 {
@@ -1647,18 +1796,38 @@ mod tests {
         let ch = wmi::tlvs(t[1].1);
         assert_eq!(ch.len(), 2);
         assert_eq!(le32(ch[1].1, 0), 5180);
-        assert_eq!(le32(ch[1].1, 12), 1 << 7);
+        assert_eq!(le32(ch[1].1, 12), 1 << 7 | wmi::CHAN_ALLOW_HT);
         let v = wmi::vdev_start(0, 11, b"x");
         let t = wmi::tlvs(&v[4..]);
         assert_eq!(t[0].1.len(), 18 * 4);
         assert_eq!(le32(t[1].1, 0), 2462);
+        assert_eq!(le32(t[1].1, 12), wmi::MODE_11NG_HT20);
         assert_eq!(t[2], (wmi::tag::ARRAY_STRUCT, &[][..]));
-        let p = wmi::peer_assoc(0, &[2; 6], 5, 1);
+        let p = wmi::peer_assoc(0, &[2; 6], 5, 1, None);
         let t = wmi::tlvs(&p[4..]);
         assert_eq!(t[0].1.len(), 19 * 4);
         assert_eq!(le32(t[0].1, 16), 5);
         assert_eq!(t[1].1, &[0x82, 0x84, 0x8b, 0x96, 12, 18, 24, 36, 48, 72, 96, 108]);
         assert_eq!(t[3].0, wmi::tag::VHT_RATE_SET);
+        assert_eq!((le32(t[0].1, 20), le32(t[0].1, 56), t[2].1), (3, wmi::MODE_11G, &[][..]));
+        // 802.11n: two streams, short guard interval, 64 KiB, 8 us.
+        let h = wmi::Ht { caps: 0x11 << 8 | 0x6F, ampdu: 0x1B, mcs: [0xFF, 0xFF, 0, 0], streams: 2 };
+        let p = wmi::peer_assoc(0, &[2; 6], 5, 36, Some(&h));
+        let t = wmi::tlvs(&p[4..]);
+        let w = |i: usize| le32(t[0].1, i * 4);
+        assert_eq!((w(5), w(8), w(9), w(10)), (0x20_1003, 0x112F, 65535, 8));
+        assert_eq!((w(11), w(12), w(14), w(17), w(18)), (0xD, 2, wmi::MODE_11NA_HT20, 8, 16));
+        assert_eq!(t[2].1, (0..16).collect::<Vec<u8>>());
+        // One antenna of ours, static SM power save.
+        let p = wmi::peer_assoc(0, &[2; 6], 5, 1, Some(&wmi::Ht { streams: 1, caps: 0, ampdu: 0, ..h }));
+        let t = wmi::tlvs(&p[4..]);
+        let w = |i: usize| le32(t[0].1, i * 4);
+        assert_eq!((w(5), w(9), w(10), w(11), w(12), w(14), w(18)), (0x4_1003, 8191, 0, 8, 1, wmi::MODE_11NG_HT20, 8));
+        // No MCS named: 0-7, never an empty list.
+        let p = wmi::peer_assoc(0, &[2; 6], 5, 1, Some(&wmi::Ht { mcs: [0; 4], ..h }));
+        assert_eq!(wmi::tlvs(&p[4..])[2].1, (0..8).collect::<Vec<u8>>());
+        assert_eq!(htt::parse_ba(&[5, 64, 0x35, 0]), Some(5));
+        assert_eq!(htt::parse_ba(&[5, 64, 0x3f, 0]), None);
         assert_eq!(wmi::freq(14), 2484);
         assert_eq!(wmi::channel_of(5745), 149);
         assert_eq!(wmi::channel_of(2412), 1);
@@ -1778,6 +1947,21 @@ mod tests {
         let f = rx_frame(&b, &[], false).unwrap();
         assert_eq!(&f[..26], &orig[..]);
         assert_eq!(&f[26..], &[0xaa, 0xaa, 3, 0, 0, 0, 8, 0, 0x45]);
+        // Alone in an A-MSDU: a plain frame.
+        let mut ao = orig.clone();
+        ao[24] |= 0x80;
+        let one = (rx_buf(&nw, 1, 7, &ao), vec![]);
+        assert_eq!(rx_mpdu(&[one.clone()], false).unwrap(), f);
+        // Two: one A-MSDU again, the second part's own addresses.
+        let mut nw3 = nw.clone();
+        nw3[16..22].copy_from_slice(&[4; 6]);
+        nw3.push(0x46);
+        let two = rx_mpdu(&[one, (rx_buf(&nw3, 1, 7, &[]), vec![])], false).unwrap();
+        assert_eq!(&two[..26], &ao[..]);
+        assert_eq!(&two[26..40], &[1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 0, 9]);
+        assert_eq!(&two[40..49], &nw[24..]);
+        assert_eq!(&two[49..64], &[0, 1, 1, 1, 1, 1, 1, 4, 4, 4, 4, 4, 4, 0, 10]);
+        assert_eq!(&two[64..], &nw3[24..]);
         // Protected and not decrypted: the IV goes back in.
         let mut po = orig.clone();
         po[1] |= 0x40;
@@ -1792,6 +1976,10 @@ mod tests {
         assert_eq!(&f[..26], &po[..]);
         assert_eq!(&f[26..34], &[9, 9, 0, 0x20, 0, 0, 0, 0]);
         assert_eq!(&f[34..], &[0xde, 0xad]);
+        // Protected, whole: as it is; in parts: lost.
+        let p = (b, vec![]);
+        assert_eq!(rx_mpdu(&[p.clone()], false).unwrap(), f);
+        assert!(rx_mpdu(&[p.clone(), p], false).is_none());
         // Raw: the FCS comes off.
         let mut raw = orig.clone();
         raw.extend_from_slice(&[1, 2, 3, 0xf0, 0xf1, 0xf2, 0xf3]);

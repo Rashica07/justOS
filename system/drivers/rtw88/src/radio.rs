@@ -1,7 +1,8 @@
 //! Stages 7-9: the running radio.
 //!
 //! The card sends what the kernel's station gives it (management frames on
-//! the management queue at the lowest rate, data at 24 Mbit/s) and hands
+//! the management queue at the lowest rate, data at 24 Mbit/s, or with an
+//! 802.11n access point aggregated and at the rate the firmware picks) and hands
 //! every received frame to the kernel ([`justdrv::wifi_receive`]). A worker
 //! thread, woken by the interrupt or every 10 ms, empties the receive ring
 //! and takes back the sent slots; on a USB dongle it reads the bulk IN
@@ -12,8 +13,8 @@ use crate::hw::{Dev, Frame};
 use alloc::boxed::Box;
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicU32, AtomicU8, Ordering};
-use justdrv::{Event, Mmio, Mutex, Status, WifiDesc, WifiLink, E_BUSY, E_GONE, E_INVAL, E_IO, E_TIMEOUT, OK};
-use rtw88_hw::reg;
+use justdrv::{Event, Mmio, Mutex, Status, WifiAgreement, WifiDesc, WifiLink, E_BUSY, E_GONE, E_INVAL, E_IO, E_TIMEOUT, OK, WIFI_ONE_STREAM, WIFI_RX_AGG, WIFI_TX_AGG};
+use rtw88_hw::{rate, reg, Peer};
 
 /// 2.4 GHz 1-13 and the 5 GHz channels without radar detection rules;
 /// the RTL8723D has only the first 13.
@@ -24,10 +25,19 @@ pub(crate) struct State {
     rx_frames: u32,
     tx_frames: u32,
     rssi: i8,
+    /// The access point, its A-MPDU parameters, and its signal: an average
+    /// in eighths of a dB.
+    bssid: Option<[u8; 6]>,
+    ampdu: u8,
+    signal: Option<i32>,
 }
 
 impl State {
     fn count(&mut self, f: &[Frame]) {
+        for f in f.iter().filter(|f| self.bssid.is_some() && f.data.get(10..16) == self.bssid.as_ref().map(|b| &b[..])) {
+            let now = f.rssi as i32 * 8;
+            self.signal = Some(self.signal.map_or(now, |s| s + (now - s) / 8));
+        }
         self.rx_frames += f.len() as u32;
         if let Some(l) = f.last() {
             self.rssi = l.rssi;
@@ -118,7 +128,10 @@ impl Radio {
 
     fn link(&self, link: Option<&WifiLink>) -> Status {
         let Some(l) = link else {
-            self.state.lock().d.set_addresses(&self.mac, None);
+            let mut st = self.state.lock();
+            st.d.set_addresses(&self.mac, None);
+            st.bssid = None;
+            let _ = st.d.set_peer(None);
             justdrv::info!("link: left");
             return OK;
         };
@@ -126,9 +139,51 @@ impl Radio {
         if s != OK {
             return s;
         }
-        self.state.lock().d.set_addresses(&self.mac, Some(&l.bssid));
-        justdrv::info!("link: joined {} on channel {}, AID {}", crate::mac_text(&l.bssid), l.channel, l.aid);
+        let mut st = self.state.lock();
+        st.d.set_addresses(&self.mac, Some(&l.bssid));
+        (st.bssid, st.signal, st.ampdu) = (Some(l.bssid), None, l.ht_ampdu);
+        let peer = (l.ht != 0).then(|| Peer::new(l.ht_mcs, l.ht_info, st.d.paths, l.channel));
+        let rates = match (st.d.set_peer(peer), peer) {
+            (Err(e), _) => {
+                justdrv::warn!("link: {} ({:#x})", e.0, e.1);
+                "24 Mbit/s"
+            }
+            (_, None) => "24 Mbit/s",
+            (_, Some(p)) if p.rate > rate::MCS0 + 7 => "802.11n, two streams",
+            _ => "802.11n, one stream",
+        };
+        justdrv::info!("link: joined {} on channel {}, AID {}, {rates}", crate::mac_text(&l.bssid), l.channel, l.aid);
         OK
+    }
+
+    /// Receiving needs nothing: the card answers aggregates by itself.
+    fn agree(&self, a: &WifiAgreement) -> Status {
+        if a.tx != 0 {
+            let mut st = self.state.lock();
+            // At most as many frames as the receiver takes, 8 KiB of 1 KiB
+            // frames and up (tx.c, get_tx_ampdu_factor), halved.
+            let most = (4u16 << (st.ampdu & 3)) - 1;
+            let agg = (a.on != 0 && a.size >= 2).then(|| (most.min(a.size / 2) as u8, st.ampdu >> 2 & 7));
+            st.d.set_agg(agg);
+        }
+        OK
+    }
+
+    /// Every two seconds: the signal for the firmware; every minute, the
+    /// log.
+    fn periodic(&self, last: &mut (u64, u64)) {
+        let now = justdrv::time_ms();
+        if now - last.0 >= 2000 {
+            last.0 = now;
+            let mut st = self.state.lock();
+            if let Some(s) = st.signal {
+                st.d.report_rssi((s / 8) as i8);
+            }
+        }
+        if now - last.1 >= 60_000 {
+            last.1 = now;
+            self.log();
+        }
     }
 }
 
@@ -156,6 +211,12 @@ unsafe extern "C" fn c_set_link(ctx: *mut c_void, link: *const WifiLink) -> Stat
     r.link(unsafe { link.as_ref() })
 }
 
+unsafe extern "C" fn c_set_agreement(ctx: *mut c_void, a: *const WifiAgreement) -> Status {
+    // SAFETY: ctx is the leaked Radio; a is valid for the call.
+    let r = unsafe { &*(ctx as *const Radio) };
+    unsafe { a.as_ref() }.map_or(E_INVAL, |a| r.agree(a))
+}
+
 unsafe extern "C" fn c_irq(ctx: *mut c_void) {
     // SAFETY: ctx is the leaked Radio.
     let r = unsafe { &*(ctx as *const Radio) };
@@ -171,17 +232,13 @@ unsafe extern "C" fn c_irq(ctx: *mut c_void) {
 unsafe extern "C" fn c_worker(ctx: *mut c_void) {
     // SAFETY: ctx is the leaked Radio.
     let r = unsafe { &*(ctx as *const Radio) };
-    let mut last_log = justdrv::time_ms();
+    let mut last = (0, justdrv::time_ms());
     loop {
         r.wake.wait(10);
         r.state.lock().d.irq_ack();
         r.service();
         r.state.lock().d.irq_enable();
-        let now = justdrv::time_ms();
-        if now - last_log >= 60_000 {
-            last_log = now;
-            r.log();
-        }
+        r.periodic(&mut last);
     }
 }
 
@@ -193,7 +250,7 @@ unsafe extern "C" fn c_usb_worker(ctx: *mut c_void) {
     let r = unsafe { &*(ctx as *const Radio) };
     let Some(rx) = r.state.lock().d.usb_io().map(|u| u.receiver()) else { return };
     let mut buf = alloc::vec![0u8; 32768];
-    let mut last_log = justdrv::time_ms();
+    let mut last = (0, justdrv::time_ms());
     loop {
         let n = rx.receive(&mut buf, 100);
         if n > 0 {
@@ -211,11 +268,7 @@ unsafe extern "C" fn c_usb_worker(ctx: *mut c_void) {
             rx.clear();
             justdrv::sleep_ms(50);
         }
-        let now = justdrv::time_ms();
-        if now - last_log >= 60_000 {
-            last_log = now;
-            r.log();
-        }
+        r.periodic(&mut last);
     }
 }
 
@@ -226,9 +279,10 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, d: Dev, mac: [u8; 6]) -> Status {
     let bar = d.mmio();
     let usb = d.usb();
     let channel = d.channel;
+    let one = d.paths < 2;
     let eleven_n = d.chip.wcpu_11n();
     let channels: &'static [u8] = if eleven_n { &CHANNELS[..13] } else { &CHANNELS[..] };
-    let st = State { d, rx_frames: 0, tx_frames: 0, rssi: -100 };
+    let st = State { d, rx_frames: 0, tx_frames: 0, rssi: -100, bssid: None, ampdu: 0, signal: None };
     let r: &'static Radio = Box::leak(Box::new(Radio {
         state: Mutex::new(st),
         bar,
@@ -261,8 +315,9 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, d: Dev, mac: [u8; 6]) -> Status {
         _pad: [0; 2],
         channels: r.channels.as_ptr(),
         channel_count: r.channels.len() as u32,
-        flags: 0,
+        flags: WIFI_RX_AGG | WIFI_TX_AGG | if one { WIFI_ONE_STREAM } else { 0 },
         set_key: None,
+        set_agreement: Some(c_set_agreement),
         send: c_send,
         set_channel: c_set_channel,
         set_link: c_set_link,

@@ -1,7 +1,7 @@
 # Intel Wi-Fi 5, 6, 6E and 7 cards: 7260, 3160, 7265, 3165, 3168, 8260, 8265, 9260, 9560, AX200, AX201, AX210, AX211, BE200 (firmware from
 # system/firmware/iwlwifi). Not yet tried on a card. See README.md.
 name        = iwlwifi
-version     = 0.1.0
+version     = 0.2.0
 class       = network
 description = Intel Wi-Fi 5/6/6E/7 card (7260, 3160, 7265, 3168, 8260, 8265, 9260, 9560, AX200, AX201, AX210, AX211, BE200)
 author      = justOS

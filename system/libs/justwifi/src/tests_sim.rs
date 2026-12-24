@@ -167,6 +167,7 @@ impl Rig {
                         }
                     }
                     Out::Key(_) => panic!("a key for a card that does not encrypt"),
+                    Out::Agree(a) => panic!("an agreement for a card that does not aggregate: {a:?}"),
                     Out::Log(s) => println!("sta: {s}"),
                 }
             }

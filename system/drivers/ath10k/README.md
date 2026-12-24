@@ -72,7 +72,11 @@ eventi `MGMT_RX` (gestione).
   cifrati) dovrebbero funzionare; i frame di dati cifrati potrebbero
   essere scartati dal firmware. Il registro (`radio: ... dropped, ...
   sent`) aiuta a capirlo sulla scheda vera.
-- Solo velocità legacy (niente HT/VHT), niente risparmio energetico,
+- Al più il Wi-Fi 4 (802.11n) a 20 MHz, 144 Mb/s nominali con due antenne
+  (niente canali larghi né VHT). Gli accordi di aggregazione li fa il
+  firmware; il driver rimette in ordine i frame ricevuti
+  (`justwifi::agg::Reorder`). Un A-MSDU cifrato non si può ricomporre e si
+  perde. Niente risparmio energetico,
   niente canali DFS, niente tabelle regolatorie.
 - Le altre famiglie ath10k (QCA988x, QCA99x0, QCA4019, WCN3990) usano
   altre interfacce del firmware e non sono coperte.

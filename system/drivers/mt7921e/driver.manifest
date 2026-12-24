@@ -3,7 +3,7 @@
 # system/firmware/mediatek). Not yet tried on hardware.
 # See README.md.
 name        = mt7921e
-version     = 0.1.0
+version     = 0.2.0
 class       = network
 description = MediaTek Wi-Fi 6/6E/7 card or USB dongle (MT7921, MT7922, MT7920, MT7925, MT7921U, MT7925U)
 author      = justOS

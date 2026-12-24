@@ -2,6 +2,37 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
 
+## Novità della 0.19.0
+
+- **Fotocamera nelle app Android**: le app vedono le webcam USB sia con la vecchia API sia con `camera2`: anteprima, fotogrammi e foto JPEG, dopo aver chiesto il permesso. Serve il nuovo archivio di *App Android* dal Negozio. Provata in QEMU con una webcam emulata; mancano la registrazione video, la fotocamera come texture OpenGL e la torcia.
+- **Immagini nelle app Android**: le JPEG che un'app apre dalla memoria ora si vedono.
+- **Icone nuove** in tutto il sistema: cartelle, dischi, tipi di file e le app di justOS.
+- **Interfaccia più veloce**: ombre, vetro e riquadri si disegnano in molto meno tempo, e le animazioni ridisegnano solo ciò che si muove. I testi grigi e i pannelli di vetro si leggono sopra qualsiasi sfondo.
+- **Terminale**: si scorre indietro nell'output già passato.
+- **Programmi Windows**: Direct2D disegna effetti, livelli, sfumature e metodi di fusione; ci sono DirectComposition e le animazioni di Windows. Paint.NET si apre con la tela e le sue finestre di strumenti. PowerToys si installa, ma non funziona ancora del tutto.
+- **Programmi Linux**: i blocchi sui file bloccano davvero; `pidfd` e semafori con nome.
+- **CD live**: contiene le chiavi dell'archivio di Debian, e dice quando un programma richiede di installare justOS.
+
+### Driver nuovi, da provare
+
+**Nessuno di questi è mai stato provato su una scheda vera da chi lo ha scritto**: sono verificati con modelli simulati, o soltanto compilati sulla base di documentazione e sorgenti pubblici. Su un PC vero possono non funzionare o lasciare lo schermo nero. Tieni a portata di mano una chiavetta con la versione precedente e raccontaci com'è andata in una [issue](https://github.com/justapps-it/justOS/issues).
+
+- **Grafica AMD**: i monitor dalle Radeon HD 7700 alle RX 7000 e ai Ryzen AI 9, e il motore grafico per l'accelerazione dalle GCN 1 in poi.
+- **Grafica Intel**: i monitor da Broadwell a Lunar Lake, USB-C compreso, e il motore grafico di Meteor Lake e Arrow Lake.
+- **Grafica NVIDIA**: i monitor da Kepler ad Ampere e l'accelerazione delle GeForce GTX dalla serie 600 alla 10.
+- **Monitor**: più schermi su una sola presa DisplayPort (MST), schermi dietro Thunderbolt e USB4, audio via HDMI e DisplayPort.
+- **Wi-Fi**: 802.11n con aggregazione per le schede Intel, Realtek, MediaTek e Qualcomm; driver nuovi per Broadcom FullMAC e per QCA6390 e WCN6855.
+- **Rete via cavo**: Atheros e Killer, Marvell Yukon 2, Broadcom NetXtreme e NetLink, Aquantia AQtion, adattatori USB Realtek e ASIX.
+- **Hyper-V**: dischi, rete, tastiera e mouse.
+
+### Correzioni
+
+- L'orologio non guadagna più 13 secondi al giorno.
+- I programmi compilati con musl possono usare tutte le richieste `ioctl` (prima la webcam non si apriva).
+- I certificati HTTPS vengono controllati anche per l'uso a cui sono destinati.
+- I dispositivi PCI che il firmware lascia addormentati vengono svegliati prima di cercarne il driver.
+- Non c'è più il supporto ai pacchetti macOS (`.pkg`).
+
 ## Novità della 0.18.1
 
 - **In inglese e tedesco**: tutto il sistema è in italiano, inglese e tedesco; la lingua si sceglie al primo avvio e in Impostazioni. C'è anche la tastiera tedesca.
@@ -244,9 +275,8 @@ Questi driver sono provati in QEMU o con dispositivi simulati, non ancora (o qua
 ## Cosa non va ancora
 
 - Dall'archivio di Debian arrivano solo i pacchetti della release (trixie): gli aggiornamenti di sicurezza usciti dopo non ancora, perché quegli archivi sono compressi in xz.
-- La fotocamera non è ancora disponibile per i programmi Linux.
 - Molti programmi Windows a 32 bit e quelli grandi (Steam, per esempio) si fermano: la compatibilità è agli inizi.
-- Il Wi-Fi non funziona ancora su una scheda vera (il driver RTL8852BE non è finito), il Bluetooth è provato solo su un controller emulato, l'audio Bluetooth manca. Manca anche l'accelerazione grafica: sulle schede video vere (Intel, AMD, nVidia) si usa il framebuffer del firmware, alla risoluzione scelta dal firmware, con un solo monitor.
+- I driver di Wi-Fi, Bluetooth e schede video sono scritti in gran parte senza hardware: quali sono stati provati, e come, è in [docs/driver.md](https://github.com/justapps-it/justOS/blob/main/docs/driver.md#hardware-supportato).
 - La sospensione s2idle è provata in QEMU, non ancora su portatili veri; la retroilluminazione resta accesa (lo schermo diventa nero).
 - L'installazione su disco è provata in QEMU, non ancora su hardware vero; niente Secure Boot, dischi con settori da 4K o più grandi di 2 TiB.
 - Lo stato di ogni driver è in [docs/driver.md](https://github.com/justapps-it/justOS/blob/main/docs/driver.md#hardware-supportato), cosa manca e in che ordine nella [roadmap](https://github.com/justapps-it/justOS/blob/main/docs/roadmap.md).
@@ -256,8 +286,7 @@ Questi driver sono provati in QEMU o con dispositivi simulati, non ancora (o qua
 | File | Cosa farne |
 |---|---|
 | `justos-img.zip` | **Immagine di disco** (scompattata 5 GiB, BIOS e UEFI), con Firefox e Wine: si scrive su una chiavetta USB da almeno 8 GB (balenaEtcher, Rufus in modalità DD, `dd`) per avviare un PC vero, o si usa come disco di una macchina virtuale. Secure Boot va disattivato. |
-| `justos.iso` | **CD live**: si avvia in una macchina virtuale o da un CD, con BIOS o UEFI, senza disco rigido. Il sistema gira in memoria: le modifiche si perdono allo spegnimento. Non ha Firefox né Wine. |
-| `justos-connect.apk` | **JustOS Connect** per Android 8 o più recente: si installa sul telefono (consentendo l'installazione da fonti sconosciute). |
+| `justos.iso` | **CD live**: si avvia in una macchina virtuale o da un CD, con BIOS o UEFI, senza disco rigido. Il sistema gira in memoria: le modifiche si perdono allo spegnimento. Ha Firefox, che si usa dopo aver installato justOS da una chiavetta; non ha Wine. |
 | `SHA256SUMS` | le impronte dei file |
 
 ## Provarlo

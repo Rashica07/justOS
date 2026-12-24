@@ -11,7 +11,7 @@
 use alloc::vec::Vec;
 use justdrv::usb::{Setup, UsbInterface, DIR_IN, SPEED_HIGH, SPEED_SUPER, TYPE_VENDOR};
 use justdrv::{Dma, Mmio, Status};
-use rtw88_hw::{self as hw, reg, Chip, Efuse, Fifo, Op, Pwr, Rx};
+use rtw88_hw::{self as hw, reg, Chip, Efuse, Fifo, Op, Peer, Pwr, Rx};
 
 /// What went wrong, and a number that says more.
 #[derive(Debug, Clone, Copy)]
@@ -45,7 +45,7 @@ pub(crate) const RCR_INIT_11N: u32 = 0x7000_60CE;
 
 const TX_BUF: usize = 2560;
 const RX_BUF: usize = 11478;
-const RX_SLOTS: usize = 64;
+const RX_SLOTS: usize = 256;
 const DATA_SLOTS: usize = 64;
 
 /// A transmit ring: one 16-byte buffer descriptor per slot, each slot with
@@ -231,6 +231,14 @@ pub struct Dev {
     /// TXDMA_PQ_MAP: the DMA queue of each traffic queue.
     pq_map: u16,
     h2c_seq: u16,
+    /// The next mailbox.
+    mailbox: u8,
+    /// The access point, when it does 802.11n.
+    peer: Option<Peer>,
+    /// Aggregation of what we send ([`hw::TxInfo::agg`]).
+    agg: Option<(u8, u8)>,
+    /// The last signal measured.
+    last_rssi: i8,
     ch_param: [u32; 3],
     /// RTL8822C: the CCK gain range (low, high) for the signal strength.
     pub(crate) cck_bnd: (u8, u8),
@@ -620,6 +628,10 @@ impl Dev {
             pci,
             pq_map,
             h2c_seq: 0,
+            mailbox: 0,
+            peer: None,
+            agg: None,
+            last_rssi: -100,
             ch_param: [0; 3],
             cck_bnd: (0, 0),
             efuse_phys: Vec::new(),
@@ -798,6 +810,47 @@ impl Dev {
         let wp = Self::ring_put(ring, &desc[..hw::TX_DESC], &p, false).map_err(|e| Fail(e, sub as u32))?;
         self.w16(reg::H2CQ_IDX, wp);
         Ok(())
+    }
+
+    /// A command through the next of the four mailboxes
+    /// (rtw_fw_send_h2c_command).
+    fn mail(&mut self, c: [u8; 8]) -> Res<()> {
+        let n = self.mailbox;
+        if !self.poll8(reg::HMETFR, 1 << n, 0, 30, 100) {
+            return Err(Fail("the firmware does not read its mailbox", c[0] as u32));
+        }
+        let word = |i: usize| u32::from_le_bytes([c[i], c[i + 1], c[i + 2], c[i + 3]]);
+        self.w32(reg::HMEBOX0_EX + n as u16 * 4, word(4));
+        self.w32(reg::HMEBOX0 + n as u16 * 4, word(0));
+        self.mailbox = (n + 1) % 4;
+        Ok(())
+    }
+
+    /// The access point we joined, or none. With 802.11n the firmware
+    /// chooses the rates; if it cannot be told, the fixed one stays.
+    pub fn set_peer(&mut self, peer: Option<Peer>) -> Res<()> {
+        self.agg = None;
+        let had = self.peer.take().is_some();
+        if let Some(p) = &peer {
+            self.mail(hw::ra_info(p))?;
+        }
+        if had || peer.is_some() {
+            self.mail(hw::media_status(peer.is_some()))?;
+        }
+        self.peer = peer;
+        Ok(())
+    }
+
+    /// Aggregates what is sent, or no more.
+    pub fn set_agg(&mut self, agg: Option<(u8, u8)>) {
+        self.agg = agg;
+    }
+
+    /// The access point's signal, for the firmware's choice of the rate.
+    pub fn report_rssi(&mut self, dbm: i8) {
+        if self.peer.is_some() {
+            let _ = self.mail(hw::rssi_info(dbm));
+        }
     }
 
     // -- Firmware -------------------------------------------------------------
@@ -1437,7 +1490,15 @@ impl Dev {
         let group = frame[4] & 1 != 0;
         let q = if data { hw::qsel::BE } else { hw::qsel::MGMT };
         let dsz = self.chip.tx_desc_size();
-        let mut t = hw::TxInfo::frame(frame.len() as u16, q, self.channel, group, data);
+        let mut t = match &self.peer {
+            // Not the frames without data (type bit 6): those keep to the
+            // lowest rates, and to the card's own numbers.
+            Some(p) if data && !group && frame[0] & 0x40 == 0 => {
+                let seq = u16::from_le_bytes([frame[22], frame[23]]) >> 4;
+                hw::TxInfo::frame_11n(frame.len() as u16, q, p, seq, self.agg)
+            }
+            _ => hw::TxInfo::frame(frame.len() as u16, q, self.channel, group, data),
+        };
         t.offset = dsz as u8;
         let desc = hw::tx_desc(&t);
         if self.usb() {
@@ -1493,7 +1554,9 @@ impl Dev {
             self.rx_bad += 1;
             return None;
         }
-        let rssi = rx.phy.map(|p| self.rssi(&b[p..(p + 32).min(b.len())])).unwrap_or(-100);
+        let rssi = rx.phy.map(|p| self.rssi(&b[p..(p + 32).min(b.len())])).unwrap_or(self.last_rssi);
+        // (Of an aggregate only one frame says it.)
+        self.last_rssi = rssi;
         // The card leaves the FCS on.
         Some(Frame { data: b[rx.start..rx.start + rx.len - 4].to_vec(), rssi })
     }

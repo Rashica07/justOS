@@ -1159,9 +1159,19 @@ sorgenti di ATL prima di compilarli) e in `atl.sh`:
   dell'app), `takePicture` in JPEG, `YuvImage.compressToJpeg`. Il codice
   è in `tools/linux/atl/camera.patch` (Java, con un codificatore JPEG) e
   `tools/linux/atl/atl-camera.c` (`libatl_camera.so`). Il sistema chiede
-  il permesso la prima volta che l'app apre la fotocamera. La nuova API
-  (`camera2`, usata da CameraX) non c'è ancora. `scripts/uvcemu.py
+  il permesso la prima volta che l'app apre la fotocamera. `scripts/uvcemu.py
   --ean13` fa vedere un codice a barre alla webcam emulata.
+- **Fotocamera, API nuova.** `android.hardware.camera2` (quella che usa
+  anche CameraX) con `ImageReader` (YUV e JPEG), `SurfaceView` e
+  `TextureView`: richieste singole, a raffica e ripetute, zoom, qualità e
+  orientamento del JPEG, avvisi di fotocamera libera o occupata. È in
+  `tools/linux/atl/camera2.patch`. Provata in QEMU con una webcam USB emulata
+  e l'app `tools/linux/atl/camera2-test`: permesso, anteprima insieme su
+  `SurfaceView` e `TextureView`, fotogrammi YUV con i colori giusti, foto
+  JPEG e anteprima che continua dopo lo scatto. Mai provata con una webcam
+  vera, né con app che usano CameraX. Mancano le
+  `SurfaceTexture` per OpenGL, la registrazione con `MediaRecorder`, il
+  reprocessing, le sessioni ad alta velocità e la torcia.
 - `atl-run --exec programma` esegue un programma qualsiasi nel contenitore
   (per le diagnosi); `busybox --install` ci mette i comandi di base.
 
@@ -1284,8 +1294,8 @@ deb remove hello           lo toglie (dpkg --purge), con i pacchetti arrivati so
 install hello.deb          come deb install
 ```
 
-Nell'app File un `.deb` ha la sua icona (una scatola con la fascia «DEB»,
-`application-x-deb.png` nel tema ticly-sequoia) e il tipo «Pacchetto
+Nell'app File un `.deb` ha la sua icona (una scatola,
+`justos-file-deb.png` in `tools/assets/src/ticly-sequoia`) e il tipo «Pacchetto
 Debian»; la finestra d'installazione usa la stessa icona. Il giornale
 intero dell'ultimo `dpkg` è in `/home/.cache/debinst/dpkg.log`.
 

@@ -11,9 +11,12 @@
 use crate::sync::IrqLock;
 use alloc::collections::VecDeque;
 use alloc::vec::Vec;
-use justdk::{Status, WifiDesc, WifiKey, WifiLink, E_INVAL, E_UNSUPPORTED, OK, WIFI_FULLMAC};
+use justdk::{
+    Status, WifiAgreement, WifiDesc, WifiKey, WifiLink, E_INVAL, E_UNSUPPORTED, OK, WIFI_FULLMAC, WIFI_ONE_STREAM, WIFI_RX_AGG, WIFI_TX_AGG,
+};
+use justwifi::agg::Agreement;
 use justwifi::sim;
-use justwifi::sta::{CardKey, Link, RxInfo};
+use justwifi::sta::{Card, CardKey, Link, RxInfo};
 
 type Mac = [u8; 6];
 
@@ -158,11 +161,42 @@ pub fn set_link(radio: u32, link: Option<&Link>) -> Status {
         let mut ssid = [0u8; 32];
         let n = l.ssid.len().min(32);
         ssid[..n].copy_from_slice(&l.ssid[..n]);
-        WifiLink { bssid: l.bssid, channel: l.channel, ssid_len: n as u8, ssid, aid: l.aid, _pad: [0; 6] }
+        let ht = l.ht.unwrap_or_default();
+        WifiLink {
+            bssid: l.bssid,
+            channel: l.channel,
+            ssid_len: n as u8,
+            ssid,
+            aid: l.aid,
+            ht: l.ht.is_some() as u8,
+            ht_ampdu: ht.ampdu,
+            _pad: [0; 2],
+            ht_info: ht.info,
+            ht_mcs: ht.mcs,
+            _pad2: [0; 12],
+        }
     });
     let p = l.as_ref().map_or(core::ptr::null(), |l| l as *const WifiLink);
     // SAFETY: as in `send`; `p` lives for the call.
     unsafe { ((*d).set_link)((*d).ctx, p) }
+}
+
+/// An agreement for aggregation begins or ends.
+pub fn set_agreement(radio: u32, a: &Agreement) -> Status {
+    let backend = match RADIOS.lock().get(radio as usize) {
+        Some(Some(r)) => r.backend,
+        _ => return E_INVAL,
+    };
+    let Backend::Driver(d) = backend else { return OK };
+    if flags(&backend) & if a.tx { WIFI_TX_AGG } else { WIFI_RX_AGG } == 0 {
+        return E_UNSUPPORTED;
+    }
+    let a = WifiAgreement { tx: a.tx as u8, on: a.on as u8, tid: a.tid, _pad: 0, ssn: a.ssn, size: a.size };
+    // SAFETY: as in `send`; the field exists with these flags.
+    match unsafe { (*d).set_agreement } {
+        Some(f) => unsafe { f((*d).ctx, &a) },
+        None => E_UNSUPPORTED,
+    }
 }
 
 /// A key for a card that encrypts by itself.
@@ -195,13 +229,19 @@ pub fn set_key(radio: u32, key: &CardKey) -> Status {
     }
 }
 
-/// Does the card associate and encrypt by itself?
-fn fullmac(b: &Backend) -> bool {
+/// What the driver says the card does (`WIFI_*`). The test radio's medium
+/// loses nothing: it needs no help from a card to aggregate.
+fn flags(b: &Backend) -> u32 {
     match b {
         // SAFETY: the descriptor stays valid while the radio exists.
-        Backend::Driver(d) => unsafe { (**d).flags & WIFI_FULLMAC != 0 },
-        Backend::Sim(_) => false,
+        Backend::Driver(d) => unsafe { (**d).flags },
+        Backend::Sim(_) => WIFI_RX_AGG | WIFI_TX_AGG,
     }
+}
+
+/// Does the card associate and encrypt by itself?
+fn fullmac(b: &Backend) -> bool {
+    flags(b) & WIFI_FULLMAC != 0
 }
 
 pub struct RadioInfo {
@@ -210,6 +250,7 @@ pub struct RadioInfo {
     pub mac: Mac,
     pub channels: Vec<u8>,
     pub fullmac: bool,
+    pub card: Card,
     /// The test radio's Ethernet interface.
     pub sim: Option<u32>,
     pub rx: u64,
@@ -228,6 +269,10 @@ pub fn list() -> Vec<RadioInfo> {
             mac: r.mac,
             channels: r.channels.clone(),
             fullmac: fullmac(&r.backend),
+            card: {
+                let f = flags(&r.backend);
+                Card { one_stream: f & WIFI_ONE_STREAM != 0, rx_agg: f & WIFI_RX_AGG != 0, tx_agg: f & WIFI_TX_AGG != 0 }
+            },
             sim: match r.backend {
                 Backend::Sim(i) => Some(i),
                 Backend::Driver(_) => None,

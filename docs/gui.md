@@ -937,10 +937,9 @@ servono.
   Allo va anche in `/usr/share/fonts/truetype/justos` per i programmi Linux
   (il tema GTK e Wine lo usano).
 - `gen_pixicons.py` → `rootfs/system/gui/icons.qoi`: le icone di app,
-  cartelle e file, da `tools/assets/src/ticly-sequoia`: quelle del tema
-  **Ticly Sequoia** (il tema icone di ArcBase desktop; quelle che il tema
-  ha solo in SVG disegnate a 256 pixel con Chromium) e quelle di justOS in
-  plastica satinata (le app e i giochi del Negozio). Lo script le
+  cartelle e file che il sistema mostra, da `tools/assets/src/ticly-sequoia`:
+  sono di justOS, in plastica satinata, quasi tutte disegnate da
+  `tools/assets/icone-satinate/icone.py` (vedi il README lì). Lo script le
   ingrandisce un poco perché il corpo (l'80 % dell'immagine) riempia la
   cella come le altre. Con `--store` le icone dei giochi del Negozio. I
   simboli dell'interfaccia non sono qui: sono quelli di Lucide, le icone di

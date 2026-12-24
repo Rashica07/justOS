@@ -23,8 +23,8 @@ use alloc::boxed::Box;
 use alloc::vec::Vec;
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicU32, AtomicU8, Ordering};
-use justdrv::{Event, Mmio, Mutex, Status, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, OK};
-use mt76_fw::{self as fw, c3, cmd, reg, Packet};
+use justdrv::{Event, Mmio, Mutex, Status, WifiAgreement, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, OK, WIFI_ONE_STREAM, WIFI_RX_AGG, WIFI_TX_AGG};
+use mt76_fw::{self as fw, c3, cmd, reg, Ht, Packet};
 
 /// 2.4 GHz 1-13 and the 5 GHz channels without radar detection rules.
 static CHANNELS: [u8; 22] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 36, 40, 44, 48, 149, 153, 157, 161, 165];
@@ -89,7 +89,7 @@ impl State {
             }
             return self.roc(ch);
         }
-        self.d.mcu(cmd::CHANNEL_SWITCH, &fw::chan_info(ch, false), true).map(|_| ())
+        self.d.mcu(cmd::CHANNEL_SWITCH, &fw::chan_info(ch, false, self.d.streams), true).map(|_| ())
     }
 
     /// MT7925: gives the last channel request back.
@@ -131,15 +131,15 @@ impl State {
     /// The access point's BSS and station.
     fn add_peer(&mut self, bssid: [u8; 6], ch: u8) -> Result<(), Fail> {
         if self.d.c3() {
-            self.d.mcu(cmd::BSS_INFO_UPDATE, &c3::bss_info(&self.mac, &bssid, ch, false), true)?;
-            self.d.mcu(cmd::STA_REC_UPDATE, &c3::sta_rec(Some(&bssid), ch, 0, true, fw::STA_NONE), true)?;
+            self.d.mcu(cmd::BSS_INFO_UPDATE, &c3::bss_info(&self.mac, &bssid, ch, None), true)?;
+            self.d.mcu(cmd::STA_REC_UPDATE, &c3::sta_rec(Some(&bssid), ch, 0, true, fw::STA_NONE, None), true)?;
             self.peer = Some(bssid);
             justdrv::info!("peer {}: station {}", crate::mac_text(&bssid), fw::WCID_PEER);
             return Ok(());
         }
         self.d.mcu(cmd::BSS_INFO_UPDATE, &fw::bss_basic(&bssid, ch, false), true)?;
-        ok("BSS RLM", self.d.mcu(cmd::BSS_INFO_UPDATE, &fw::bss_rlm(ch), true));
-        self.d.mcu(cmd::STA_REC_UPDATE, &fw::sta_rec(Some(&bssid), &bssid, ch, 0, true, fw::STA_NONE, true), true)?;
+        ok("BSS RLM", self.d.mcu(cmd::BSS_INFO_UPDATE, &fw::bss_rlm(ch, self.d.streams), true));
+        self.d.mcu(cmd::STA_REC_UPDATE, &fw::sta_rec(Some(&bssid), &bssid, ch, 0, true, fw::STA_NONE, None), true)?;
         self.peer = Some(bssid);
         justdrv::info!("peer {}: station {}", crate::mac_text(&bssid), fw::WCID_PEER);
         Ok(())
@@ -148,8 +148,8 @@ impl State {
     fn remove_peer(&mut self, ch: u8) {
         let Some(bssid) = self.peer.take() else { return };
         if self.d.c3() {
-            ok("STA_REC (remove)", self.d.mcu(cmd::STA_REC_UPDATE, &c3::sta_rec(Some(&bssid), ch, 0, false, fw::STA_NONE), true));
-            ok("BSS_INFO (disconnected)", self.d.mcu(cmd::BSS_INFO_UPDATE, &c3::bss_info(&self.mac, &bssid, ch, false), true));
+            ok("STA_REC (remove)", self.d.mcu(cmd::STA_REC_UPDATE, &c3::sta_rec(Some(&bssid), ch, 0, false, fw::STA_NONE, None), true));
+            ok("BSS_INFO (disconnected)", self.d.mcu(cmd::BSS_INFO_UPDATE, &c3::bss_info(&self.mac, &bssid, ch, None), true));
             if self.linked {
                 self.linked = false;
                 if let Err(Fail(w, v)) = self.roc(ch) {
@@ -158,7 +158,7 @@ impl State {
             }
             return;
         }
-        ok("STA_REC (remove)", self.d.mcu(cmd::STA_REC_UPDATE, &fw::sta_rec(Some(&bssid), &bssid, ch, 0, false, fw::STA_NONE, false), true));
+        ok("STA_REC (remove)", self.d.mcu(cmd::STA_REC_UPDATE, &fw::sta_rec(Some(&bssid), &bssid, ch, 0, false, fw::STA_NONE, None), true));
         ok("BSS_INFO (disconnected)", self.d.mcu(cmd::BSS_INFO_UPDATE, &fw::bss_basic(&bssid, ch, false), true));
     }
 }
@@ -181,12 +181,12 @@ fn init(d: &mut Dev, mac: &[u8; 6]) -> Result<(), Fail> {
     }
     d.mcu(cmd::MAC_INIT_CTRL, &[1, 0, 0, 0], true)?;
     d.mcu(cmd::SET_CHAN_DOMAIN, &fw::chan_domain(&CHANNELS), false)?;
-    d.mcu(cmd::SET_RX_PATH, &fw::chan_info(1, true), true)?;
+    d.mcu(cmd::SET_RX_PATH, &fw::chan_info(1, true, d.streams), true)?;
     d.mcu(cmd::RADIO_ON_OFF_CTRL, &[LED_CTRL_ENABLE, 0, 0, 0], false)?;
     d.mcu(cmd::RADIO_ON_OFF_CTRL, &[LED_RADIO_ON, 0, 0, 0], false)?;
     d.mcu(cmd::DEV_INFO_UPDATE, &fw::dev_info(mac, true), true)?;
     d.mcu(cmd::SET_RX_FILTER, &fw::rx_filter(), false)?;
-    d.mcu(cmd::CHANNEL_SWITCH, &fw::chan_info(1, false), true)?;
+    d.mcu(cmd::CHANNEL_SWITCH, &fw::chan_info(1, false, d.streams), true)?;
     Ok(())
 }
 
@@ -261,12 +261,12 @@ impl Radio {
             }
             fw::WCID_PEER
         };
-        let rate = if st.d.c3() {
-            // Unicast data at the firmware's rate, the rest at the lowest
-            // basic rate.
-            if ftype == 2 && !group { None } else { Some(c3::basic_rate_idx(ch) as u16) }
-        } else if ftype == 2 {
-            Some(fw::RATE_OFDM_24M)
+        // Unicast data at the firmware's rate, the rest at the lowest basic
+        // rate.
+        let rate = if ftype == 2 && !group {
+            None
+        } else if st.d.c3() {
+            Some(c3::basic_rate_idx(ch) as u16)
         } else if ch > 14 {
             Some(fw::RATE_OFDM_6M)
         } else {
@@ -327,11 +327,14 @@ impl Radio {
             }
         }
         let b = l.bssid;
+        let streams = st.d.streams;
+        let ht = (l.ht != 0).then(|| Ht::new(l.ht_info, l.ht_ampdu, l.ht_mcs, streams));
         if st.d.c3() {
             let mac = st.mac;
-            let bss_ok = ok("BSS_INFO (connected)", st.d.mcu(cmd::BSS_INFO_UPDATE, &c3::bss_info(&mac, &b, ch, true), true));
-            let sta_ok = ok("STA_REC (associated)", st.d.mcu(cmd::STA_REC_UPDATE, &c3::sta_rec(Some(&b), ch, l.aid, true, fw::STA_ASSOC), true));
-            ok("STA_REC (own)", st.d.mcu(cmd::STA_REC_UPDATE, &c3::sta_rec(None, ch, l.aid, true, fw::STA_ASSOC), true));
+            let bss_ok = ok("BSS_INFO (connected)", st.d.mcu(cmd::BSS_INFO_UPDATE, &c3::bss_info(&mac, &b, ch, Some(streams)), true));
+            let sta_ok =
+                ok("STA_REC (associated)", st.d.mcu(cmd::STA_REC_UPDATE, &c3::sta_rec(Some(&b), ch, l.aid, true, fw::STA_ASSOC, ht), true));
+            ok("STA_REC (own)", st.d.mcu(cmd::STA_REC_UPDATE, &c3::sta_rec(None, ch, l.aid, true, fw::STA_ASSOC, None), true));
             if bss_ok {
                 // The BSS's channel holds the radio now.
                 st.linked = true;
@@ -341,13 +344,34 @@ impl Radio {
             return if bss_ok && sta_ok { OK } else { E_IO };
         }
         let bss_ok = ok("BSS_INFO (connected)", st.d.mcu(cmd::BSS_INFO_UPDATE, &fw::bss_basic(&b, ch, true), true));
-        let sta_ok = ok(
-            "STA_REC (associated)",
-            st.d.mcu(cmd::STA_REC_UPDATE, &fw::sta_rec(Some(&b), &b, ch, l.aid, true, fw::STA_ASSOC, false), true),
-        );
-        ok("STA_REC (own, associated)", st.d.mcu(cmd::STA_REC_UPDATE, &fw::sta_rec(None, &b, ch, l.aid, true, fw::STA_ASSOC, false), true));
+        let sta_ok =
+            ok("STA_REC (associated)", st.d.mcu(cmd::STA_REC_UPDATE, &fw::sta_rec(Some(&b), &b, ch, l.aid, true, fw::STA_ASSOC, ht), true));
+        ok("STA_REC (own, associated)", st.d.mcu(cmd::STA_REC_UPDATE, &fw::sta_rec(None, &b, ch, l.aid, true, fw::STA_ASSOC, None), true));
         justdrv::info!("link: joined {} on channel {ch}, AID {}, firmware told: {}", crate::mac_text(&b), l.aid, bss_ok && sta_ok);
         if bss_ok && sta_ok {
+            OK
+        } else {
+            E_IO
+        }
+    }
+
+    /// A block ack agreement began or ended.
+    fn agree(&self, a: &WifiAgreement) -> Status {
+        let a = fw::Agreement { tx: a.tx != 0, on: a.on != 0, tid: a.tid, ssn: a.ssn, size: a.size };
+        let mut st = self.state.lock();
+        let Some(bssid) = st.peer else { return E_BUSY };
+        let done = if st.d.c3() {
+            ok("block ack", st.d.mcu(cmd::STA_REC_UPDATE, &c3::agreement(&a), true))
+        } else {
+            fw::agreement(&a, &bssid).iter().all(|m| ok("block ack", st.d.mcu(cmd::STA_REC_UPDATE, m, true)))
+        };
+        justdrv::info!(
+            "block ack {}, class {}: {}, firmware told: {done}",
+            if a.tx { "to send" } else { "to receive" },
+            a.tid,
+            if a.on { "on" } else { "off" }
+        );
+        if done {
             OK
         } else {
             E_IO
@@ -377,6 +401,12 @@ unsafe extern "C" fn c_set_link(ctx: *mut c_void, link: *const WifiLink) -> Stat
     // SAFETY: ctx is the leaked Radio; link is null or valid for the call.
     let r = unsafe { &*(ctx as *const Radio) };
     r.link(unsafe { link.as_ref() })
+}
+
+unsafe extern "C" fn c_set_agreement(ctx: *mut c_void, a: *const WifiAgreement) -> Status {
+    // SAFETY: ctx is the leaked Radio; a is valid for the call.
+    let r = unsafe { &*(ctx as *const Radio) };
+    unsafe { a.as_ref() }.map_or(E_INVAL, |a| r.agree(a))
 }
 
 unsafe extern "C" fn c_irq(ctx: *mut c_void) {
@@ -440,12 +470,24 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, mut d: Dev, mac: [u8; 6]) -> Stat
     }
     let is_c3 = d.c3();
     let usb = d.is_usb();
+    let one = d.streams == 1;
     let irq = match (d.r.mmio(), d.r.offset(crate::dev::int_ena(is_c3))) {
         (Some(bar), Some(ena)) => Some(Irq { bar, ena, dis: if is_c3 { d.r.offset(reg::HOST_INT_DIS_7925) } else { None } }),
         _ => None,
     };
-    let mut st =
-        State { d, mac, peer: None, rx_frames: 0, tx_frames: 0, tx_done: 0, rx_other: 0, rssi: -100, roc_token: 0, roc_until: 0, linked: false };
+    let mut st = State {
+        d,
+        mac,
+        peer: None,
+        rx_frames: 0,
+        tx_frames: 0,
+        tx_done: 0,
+        rx_other: 0,
+        rssi: -100,
+        roc_token: 0,
+        roc_until: 0,
+        linked: false,
+    };
     if is_c3 {
         if let Err(Fail(w, v)) = st.roc(1) {
             justdrv::warn!("stage 7: channel 1: {w} ({v:#010x}), asked again later");
@@ -481,8 +523,9 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, mut d: Dev, mac: [u8; 6]) -> Stat
         _pad: [0; 2],
         channels: CHANNELS.as_ptr(),
         channel_count: CHANNELS.len() as u32,
-        flags: 0,
+        flags: WIFI_RX_AGG | WIFI_TX_AGG | if one { WIFI_ONE_STREAM } else { 0 },
         set_key: None,
+        set_agreement: Some(c_set_agreement),
         send: c_send,
         set_channel: c_set_channel,
         set_link: c_set_link,

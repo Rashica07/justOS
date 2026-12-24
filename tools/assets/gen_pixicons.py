@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Puts the justOS icons into one atlas image.
 
-The icons are pictures of 256 px in tools/assets/src/ticly-sequoia: Ticly
-Sequoia's (the icon theme of ArcBase desktop; those the theme has only as
-SVG drawn at 256 px) and justOS's own, in satin plastic (see the README
-there). Each is made a little larger so that its body (80 % of the
-picture) fills the cell as the others do. The symbols of the interface are
-not here: they are Lucide's, just UI's icons (tools/assets/gen_symbols.py).
+The icons are pictures of 256 px in tools/assets/src/ticly-sequoia, in satin
+plastic, most of them drawn by tools/assets/icone-satinate/icone.py (see the
+README there). Each is made a little larger so that its body (80 % of the
+picture) fills the cell. The symbols of the interface are not here: they are
+Lucide's, just UI's icons (tools/assets/gen_symbols.py).
 
 Output: rootfs/system/gui/icons.qoi (a grid of 128 px cells, 8 per row) and
 rootfs/system/gui/icons.idx (the icon names, one per line, in grid order).
@@ -48,23 +47,17 @@ def reduce(img):
 
 
 ICONS = [
-    ("folder", ticly("folder")),
-    ("folder-documents", ticly("folder-documents")),
-    ("folder-downloads", ticly("folder-download")),
-    ("folder-pictures", ticly("folder-pictures")),
-    ("folder-music", ticly("folder-music")),
-    ("folder-videos", ticly("folder-videos")),
-    ("folder-home", ticly("folder-home")),
-    ("folder-desktop", ticly("user-desktop")),
+    ("folder", ticly("justos-folder")),
+    ("folder-documents", ticly("justos-folder-documents")),
+    ("folder-downloads", ticly("justos-folder-downloads")),
+    ("folder-pictures", ticly("justos-folder-pictures")),
+    ("folder-music", ticly("justos-folder-music")),
+    ("folder-videos", ticly("justos-folder-videos")),
+    ("folder-home", ticly("justos-folder-home")),
+    ("folder-desktop", ticly("justos-folder-desktop")),
     ("trash", ticly("justos-trash")),
-    ("lock", ticly("system-lock-screen")),
-    ("wifi", ticly("network-wireless")),
-    ("computer", ticly("computer")),
     ("calendar", ticly("justos-calendar")),
     ("activity", ticly("justos-activity")),
-    ("screenshot", ticly("applets-screenshooter")),
-    ("search", ticly("system-search")),
-    ("mail", ticly("internet-mail")),
     ("calculator", ticly("justos-calculator")),
     ("music", ticly("justos-music")),
     ("photos", ticly("justos-photos")),
@@ -73,32 +66,22 @@ ICONS = [
     ("settings", ticly("justos-settings")),
     ("terminal", ticly("justos-terminal")),
     ("files", ticly("justos-files")),
-    ("messages", ticly("internet-group-chat")),
-    ("camera", ticly("org.kde.kamoso")),
+    ("camera", ticly("justos-camera")),
     ("info", ticly("justos-info")),
-    ("code", ticly("applications-development")),
-    ("help", ticly("help-browser")),
-    ("power", ticly("system-shutdown")),
-    ("refresh", ticly("system-reboot")),
-    ("image-viewer", ticly("org.kde.gwenview")),
+    ("code", ticly("justos-code")),
+    ("image-viewer", ticly("justos-image-viewer")),
     ("clock", ticly("justos-clock")),
-    ("download", ticly("org.kde.kget")),
-    ("games", ticly("applications-games")),
-    ("archive", ticly("utilities-file-archiver")),
-    ("apps", ticly("arc-launchpad")),
-    ("usb", ticly("drive-removable-media-usb")),
-    ("window", ticly("system-run")),
-    ("user", ticly("preferences-desktop-user")),
-    ("keyboard", ticly("preferences-desktop-keyboard")),
-    ("file", ticly("text-x-generic")),
-    ("file-text", ticly("text-plain")),
-    ("file-pdf", ticly("application-pdf")),
-    ("file-image", ticly("image-png")),
-    ("file-archive", ticly("application-zip")),
-    ("file-code", ticly("text-x-python")),
-    ("file-audio", ticly("audio-x-generic")),
-    ("file-exe", ticly("application-x-executable")),
-    ("file-deb", ticly("application-x-deb")),
+    ("window", ticly("justos-window")),
+    ("keyboard", ticly("justos-keyboard")),
+    ("file", ticly("justos-file")),
+    ("file-text", ticly("justos-file-text")),
+    ("file-pdf", ticly("justos-file-pdf")),
+    ("file-image", ticly("justos-file-image")),
+    ("file-archive", ticly("justos-file-archive")),
+    ("file-code", ticly("justos-file-code")),
+    ("file-audio", ticly("justos-file-audio")),
+    ("file-exe", ticly("justos-file-exe")),
+    ("file-deb", ticly("justos-file-deb")),
     ("notes", ticly("justos-notes")),
     ("reminders", ticly("justos-reminders")),
     ("connect", ticly("justos-link")),
@@ -111,6 +94,7 @@ ICONS = [
     ("recorder", ticly("justos-recorder")),
     ("emoji", ticly("justos-emoji")),
     ("disks", ticly("justos-disks")),
+    ("update", ticly("justos-update")),
 ]
 
 STORE_ICONS = [

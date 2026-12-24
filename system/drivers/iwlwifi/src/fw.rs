@@ -18,6 +18,7 @@ extern crate alloc;
 pub mod cmd;
 pub mod ctxt;
 pub mod legacy;
+pub mod rate;
 pub mod rx;
 pub mod tx;
 
@@ -561,5 +562,20 @@ mod tests {
         assert!(trans_cfg(0x2723).is_some_and(|c| !c.gen1));
         assert!(trans_cfg(0x1234).is_none());
         assert!(firmware_for(0x370, 0x10A << 12).is_none());
+    }
+
+    /// The aggregation and rate commands, in the versions the radio encodes.
+    #[test]
+    fn ht_commands() {
+        let cards = [
+            (0x331, 0x105), (0x332, 0x108), (0x350, 0x105), (0x370, 0x105), (0x332, 0x10A), (0x331, 0x10B), (0x350, 0x10A),
+            (0x340, 0x10A), (0x370, 0x10D), (0x420, 0x10D), (0x472, 0x112),
+        ];
+        for (mac, rf) in cards {
+            let (_, name, _) = firmware_for(mac, rf << 12).unwrap();
+            let data = file(name);
+            let u = Ucode::parse(&data).unwrap();
+            assert!(u.cmd_version(5, 0x0F, 0) == 4 && u.cmd_version(5, 0x16, 0) == 2 && u.has_capa(63), "{name}");
+        }
     }
 }

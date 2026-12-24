@@ -320,6 +320,37 @@ pub type WifiSetKey = unsafe extern "C" fn(ctx: *mut c_void, key: *const WifiKey
 /// hands the keys to [`WifiDesc::set_key`] and leaves the beacons to the
 /// card (the driver passes a deauthentication when the network is lost).
 pub const WIFI_FULLMAC: u32 = 1;
+/// [`WifiDesc::flags`]: one antenna, a single stream of 802.11n data.
+pub const WIFI_ONE_STREAM: u32 = 2;
+/// [`WifiDesc::flags`]: the card receives aggregated frames, after
+/// [`WifiDesc::set_agreement`] told it from whom. The kernel puts them back
+/// in order.
+pub const WIFI_RX_AGG: u32 = 4;
+/// [`WifiDesc::flags`]: the card aggregates what it sends, after
+/// [`WifiDesc::set_agreement`].
+pub const WIFI_TX_AGG: u32 = 8;
+
+/// An agreement with the access point for 802.11n aggregation (block
+/// acknowledgement) begins or ends. If the card cannot take one for
+/// receiving, the access point is told no. All end with the link, without
+/// a call.
+pub type WifiSetAgreement = unsafe extern "C" fn(ctx: *mut c_void, agreement: *const WifiAgreement) -> Status;
+
+/// For [`WifiSetAgreement`].
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct WifiAgreement {
+    /// 1: for what we send; 0: for what we receive.
+    pub tx: u8,
+    /// 1: it begins; 0: it ended.
+    pub on: u8,
+    /// Traffic class, 0 to 7.
+    pub tid: u8,
+    pub _pad: u8,
+    /// The first sequence number, and how many frames at once.
+    pub ssn: u16,
+    pub size: u16,
+}
 
 /// A key for [`WifiSetKey`].
 #[repr(C)]
@@ -346,7 +377,16 @@ pub struct WifiLink {
     pub ssid_len: u8,
     pub ssid: [u8; 32],
     pub aid: u16,
-    pub _pad: [u8; 6],
+    /// 1: the access point does 802.11n, as the `ht` fields say.
+    pub ht: u8,
+    /// The A-MPDU parameters (longest: bits 0-1, spacing: bits 2-4).
+    pub ht_ampdu: u8,
+    pub _pad: [u8; 2],
+    /// The capability information of its HT element.
+    pub ht_info: u16,
+    /// The MCS it receives, a bit each (0-31).
+    pub ht_mcs: [u8; 4],
+    pub _pad2: [u8; 12],
 }
 
 /// A Wi-Fi radio a driver hands to the kernel: it sends and receives raw
@@ -368,6 +408,8 @@ pub struct WifiDesc {
     pub set_link: WifiSetLink,
     /// Read only with [`WIFI_FULLMAC`].
     pub set_key: Option<WifiSetKey>,
+    /// Read only with [`WIFI_RX_AGG`] or [`WIFI_TX_AGG`].
+    pub set_agreement: Option<WifiSetAgreement>,
 }
 
 // ----------------------------------------------------------------------------

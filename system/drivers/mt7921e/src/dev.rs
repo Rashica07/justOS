@@ -387,6 +387,8 @@ pub struct Dev {
     pub pending: Vec<Vec<u8>>,
     /// Channel grants (MT7925) that came on their own.
     pub grants: Vec<Vec<u8>>,
+    /// The antennas in use, each a stream: one or two.
+    pub streams: u8,
     /// When each data slot was sent and whether the card still holds it.
     busy: [u64; DATA_RING],
     pub unsolicited: u32,
@@ -445,7 +447,7 @@ impl Dev {
 
     fn with(r: Regs, chip: fw::Chip, rev: u32, rings: Option<Rings>) -> Dev {
         let rxbuf = if rings.is_none() { alloc::vec![0u8; USB_RX_BUF] } else { Vec::new() };
-        Dev { r, chip, rev, rings, rxbuf, seq: 0, pending: Vec::new(), grants: Vec::new(), busy: [0; DATA_RING], unsolicited: 0 }
+        Dev { r, chip, rev, rings, rxbuf, seq: 0, pending: Vec::new(), grants: Vec::new(), streams: 2, busy: [0; DATA_RING], unsolicited: 0 }
     }
 
     /// A USB dongle up to its DMA engine running (Linux mt7921u_probe,
@@ -929,7 +931,7 @@ impl Dev {
             if self.r.c3 {
                 fw::c3::txwi(&mut t, frame, 0, wcid, rate.map(|r| r as u8), 0);
             } else {
-                fw::txwi(&mut t, frame, 0, wcid, rate.unwrap_or(fw::RATE_OFDM_24M), 0);
+                fw::txwi(&mut t, frame, 0, wcid, rate, 0);
             }
             let mut pkt = Vec::with_capacity(u::TXD + frame.len());
             pkt.extend_from_slice(&u::txd_from_pcie(&t, frame.len()));
@@ -955,7 +957,7 @@ impl Dev {
         if self.r.c3 {
             fw::c3::txwi(&mut b[..fw::TXWI_LEN], frame, fphys, wcid, rate.map(|r| r as u8), i as u16);
         } else {
-            fw::txwi(&mut b[..fw::TXWI_LEN], frame, fphys, wcid, rate.unwrap_or(fw::RATE_OFDM_24M), i as u16);
+            fw::txwi(&mut b[..fw::TXWI_LEN], frame, fphys, wcid, rate, i as u16);
         }
         self.busy[i] = now.max(1);
         ring.kick(&mut self.r, fw::TXWI_LEN);

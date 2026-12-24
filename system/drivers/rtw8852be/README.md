@@ -45,14 +45,17 @@ I passi:
     un giro ogni 10 ms; i frame 802.11 vanno al kernel con `wifi_receive`,
     lo stato PPDU dà il segnale, i messaggi C2H vanno nel registro;
 19. la trasmissione: frame di gestione su CH8 (CCK 1M a 2,4 GHz, OFDM 6M a
-    5 GHz) e dati su ACH0 (OFDM 12M), una pagina WD per frame;
+    5 GHz) e dati su ACH0, una pagina WD per frame: OFDM 12M, o con un
+    access point 802.11n la velocità scelta dal firmware (20 MHz, fino a
+    144 Mb/s nominali) e a gruppi (A-MPDU), che la scheda accetta anche in
+    ricezione;
 20. registra la radio con `wifi_register` (canali 1-13 e i canali a 5 GHz
     senza DFS: 36-48, 149-165). La ricerca delle reti, WPA2/WPA3 e DHCP
     sono la stazione del kernel (`justwifi`), provata con `make test-wifi`.
 
 Mancano ancora le calibrazioni della radio e la potenza di trasmissione
-(senza, la radio può sentire male e trasmettere debole), il controllo della
-velocità del firmware, la coesistenza con il Bluetooth, il risparmio
+(senza, la radio può sentire male e trasmettere debole), i 40 e 80 MHz e le
+velocità 802.11ac/ax, la coesistenza con il Bluetooth, il risparmio
 energetico e i canali DFS.
 
 Il codice è diviso così: `fw.rs` (il file del firmware), `desc.rs` (i
