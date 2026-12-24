@@ -171,8 +171,9 @@ pub fn rx_descriptor(buffer: u32, size: usize) -> Desc {
 pub struct RxStatus {
     /// Bytes in the buffer, FCS included.
     pub len: usize,
-    /// Signal above the noise floor, in dB.
-    pub rssi: u8,
+    /// Signal above the noise floor, in dB; below zero for the weakest
+    /// frames, -128 when the hardware has no value.
+    pub rssi: i8,
     /// The frame passed its CRC (decryption errors are the software's
     /// business).
     pub good: bool,
@@ -189,7 +190,7 @@ pub fn rx_status(d: &Desc) -> Option<RxStatus> {
     let len = ms(d[RX_STATUS + 1], r::AR_DataLen) as usize;
     // Hardware key errors mean nothing with an empty key cache.
     let good = last & r::AR_RxFrameOK != 0 || last & (r::AR_CRCErr | r::AR_PHYErr) == 0;
-    Some(RxStatus { len, rssi: ms(d[RX_STATUS + 4], r::AR_RxRSSICombined) as u8, good, more: d[RX_STATUS + 1] & r::AR_RxMore != 0 })
+    Some(RxStatus { len, rssi: ms(d[RX_STATUS + 4], r::AR_RxRSSICombined) as u8 as i8, good, more: d[RX_STATUS + 1] & r::AR_RxMore != 0 })
 }
 
 // ----------------------------------------------------------------------------
@@ -249,9 +250,10 @@ pub fn start_rx(io: &impl Io, descriptor: u32) {
     io.write(r::AR_CR, r::AR_CR_RXE);
 }
 
-/// Whether the receive DMA is running.
-pub fn rx_running(io: &impl Io) -> bool {
-    io.read(r::AR_CR) & r::AR_CR_RXE != 0
+/// Goes on after descriptors were added to the chain: at its end the DMA
+/// reads the last link again (`ath9k_hw_rxena`).
+pub fn resume_rx(io: &impl Io) {
+    io.write(r::AR_CR, r::AR_CR_RXE);
 }
 
 /// Sets the filters and lets the MAC take frames (`ath_opmode_init`,

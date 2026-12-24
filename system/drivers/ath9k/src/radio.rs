@@ -309,11 +309,9 @@ impl State {
                 frames.push((f, rssi));
             }
         }
-        if !mac::rx_running(&self.ath.io) {
-            // The chain ran out: go on from the first one not yet done.
-            fence(Ordering::SeqCst);
-            mac::start_rx(&self.ath.io, self.rx.ring.desc_phys(self.rx.head));
-        }
+        // The chain may have run out before the descriptors went back.
+        fence(Ordering::SeqCst);
+        mac::resume_rx(&self.ath.io);
         self.reap();
         if self.tx.since.is_some_and(|t| justdrv::time_ms().saturating_sub(t) > TX_TIMEOUT_MS) {
             self.reset("a frame was not sent");

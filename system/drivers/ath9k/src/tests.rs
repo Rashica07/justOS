@@ -359,6 +359,9 @@ fn receive_descriptor() {
     d[8] = 40 << 24;
     let s = rx_status(&d).unwrap();
     assert_eq!((s.len, s.rssi, s.good, s.more), (128, 40, true, false));
+    // Weaker than the noise floor: negative, not 253.
+    d[8] = 253 << 24;
+    assert_eq!(rx_status(&d).unwrap().rssi, -3);
     // CRC error.
     d[12] = 1 | 4;
     assert!(!rx_status(&d).unwrap().good);
