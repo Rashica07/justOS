@@ -275,9 +275,8 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> boo
     }
     justdrv::info!("stage 9: {} messages from the firmware so far", count_c2h(chip, rings));
 
-    // 10-12. Baseband and radio (rtw89_chip_reset_bb_rf first).
-    chip.disable_bb_rf();
-    chip.enable_bb_rf();
+    // 10-12. Baseband and radio. rtw89_chip_reset_bb_rf does nothing on
+    // this generation.
     match chip.bb_tables(rfe) {
         Ok(n) => justdrv::info!("stage 10: {n} baseband table entries written to both PHYs"),
         Err(e) => {

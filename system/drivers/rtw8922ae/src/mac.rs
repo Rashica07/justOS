@@ -210,14 +210,10 @@ impl Chip {
         Ok(())
     }
 
-    /// rtw8922a_mac_enable_bb_rf and _disable_bb_rf.
+    /// rtw8922a_mac_enable_bb_rf.
     pub fn enable_bb_rf(&self) {
         self.set8(R_BE_FEN_RST_ENABLE, B_BE_FEN_BBPLAT_RSTB | B_BE_FEN_BB_IP_RSTN);
         self.w32(R_BE_DMAC_SYS_CR32B, 0x7FF9_7FF9);
-    }
-
-    pub fn disable_bb_rf(&self) {
-        self.clr8(R_BE_FEN_RST_ENABLE, B_BE_FEN_BBPLAT_RSTB | B_BE_FEN_BB_IP_RSTN);
     }
 
     /// rtw89_mac_dle_init: the pages of the WD and payload buffers, then
@@ -237,6 +233,15 @@ impl Chip {
         self.mask32(R_BE_PLE_PKTBUF_CFG, B_BE_PLE_PAGE_SEL_MASK, S_AX_PLE_PAGE_SEL_128);
         self.mask32(R_BE_PLE_PKTBUF_CFG, B_BE_PLE_START_BOUND_MASK, d.ple.start / DLE_BOUND_UNIT);
         self.mask32(R_BE_PLE_PKTBUF_CFG, B_BE_PLE_FREE_PAGE_NUM_MASK, d.ple.linked);
+        self.dle_quota_cfg(d, wcpu);
+        self.set32(R_BE_DMAC_FUNC_EN, B_BE_DLE_WDE_EN | B_BE_DLE_PLE_EN);
+        self.poll(R_AX_WDE_INI_STATUS, 2, |v| v & WDE_MGN_INI_RDY == WDE_MGN_INI_RDY)?;
+        self.poll(R_AX_PLE_INI_STATUS, 2, |v| v & PLE_MGN_INI_RDY == PLE_MGN_INI_RDY)?;
+        Ok(())
+    }
+
+    /// dle_quota_cfg: wde_quota_cfg_be and ple_quota_cfg_be.
+    fn dle_quota_cfg(&self, d: &Dle, wcpu: Option<u32>) {
         // wde_quota_cfg_be: hif, wcpu, 0, packet in, CPU I/O.
         let q = d.wde_quota;
         let wmin = wcpu.unwrap_or(q[1]);
@@ -252,10 +257,6 @@ impl Chip {
             let v = pair(d.ple_min[i], d.ple_max[i], B_BE_PLE_Q0_MIN_SIZE_MASK, B_BE_PLE_Q0_MAX_SIZE_MASK);
             self.w32(R_BE_PLE_QTA0_CFG + 4 * i as u32, v);
         }
-        self.set32(R_BE_DMAC_FUNC_EN, B_BE_DLE_WDE_EN | B_BE_DLE_PLE_EN);
-        self.poll(R_AX_WDE_INI_STATUS, 2, |v| v & WDE_MGN_INI_RDY == WDE_MGN_INI_RDY)?;
-        self.poll(R_AX_PLE_INI_STATUS, 2, |v| v & PLE_MGN_INI_RDY == PLE_MGN_INI_RDY)?;
-        Ok(())
     }
 
     /// rtw89_mac_hfc_init with reset, for the firmware command channel only
@@ -553,7 +554,9 @@ impl Chip {
     fn band1_enable(&self) -> Result<(), Fail> {
         // tx_idle_poll_band_be on band 0.
         self.poll8(R_BE_PTCL_TX_CTN_SEL, 66, |v| v & B_BE_PTCL_BUSY == 0)?;
-        // dle_quota_change_be: take up the quotas of band 1.
+        // rtw89_mac_dle_quota_change: the quotas written again, then
+        // dle_quota_change_be takes up those of band 1.
+        self.dle_quota_cfg(&quota::RUN, None);
         for id in [PLE_QTAID_B0_TXPL, PLE_QTAID_CMAC0_RX] {
             self.mask32(R_BE_PLE_BUFMGN_CTL, B_BE_PLE_AVAL_UPD_QTAID_MASK, id);
             self.set32(R_BE_PLE_BUFMGN_CTL, B_BE_PLE_AVAL_UPD_REQ);

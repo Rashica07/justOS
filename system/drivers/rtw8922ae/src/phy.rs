@@ -184,25 +184,33 @@ impl Chip {
         Ok(total)
     }
 
-    /// rtw8922a_bb_sethw with rtw8922a_ctrl_mlo for one link on both radios
-    /// (MLO_2_PLUS_0_1RF, what Linux picks for a single station link), then
-    /// rtw89_phy_init_rf_nctl.
+    /// rtw8922a_ctrl_mlo at 20 MHz: MLO_2_PLUS_0_1RF (`one_link`: both radios
+    /// on PHY0) or MLO_1_PLUS_1_1RF.
+    pub fn ctrl_mlo(&self, one_link: bool) {
+        self.phy_mask(R_DBCC, B_DBCC_EN, !one_link as u32);
+        self.phy_mask(R_DBCC_FA, B_DBCC_FA, one_link as u32);
+        // rtw8922a_ctrl_afe_dac, both paths.
+        for ofst in [0, 0x100] {
+            self.phy_mask(R_AFEDAC0 + ofst, B_AFEDAC0, 0xE);
+            self.phy_mask(R_AFEDAC1 + ofst, B_AFEDAC1, 0x7);
+        }
+        self.phy_mask(R_EMLSR, B_EMLSR_PARM, 0x6180);
+        let steps: &[u32] = if one_link { &[0xBBAB, 0xABA9, 0xEBA9, 0xEAA9] } else { &[0x7BAB, 0x3BAB, 0x3AAB] };
+        for &v in steps {
+            self.phy_mask(R_EMLSR, B_EMLSR_PARM, v);
+        }
+    }
+
+    /// rtw8922a_bb_sethw, then rtw89_phy_init_rf_nctl.
     pub fn bb_sethw_and_nctl(&self, rfe: u8) -> Result<(), Fail> {
         for reg in [R_EN_SND_WO_NDP, R_EN_SND_WO_NDP_C1] {
             self.phy_write(reg, self.phy_read(reg) & !B_EN_SND_WO_NDP);
         }
         self.mask32(R_BE_PWR_BOOST, B_BE_PWR_CTRL_SEL, 0);
         self.mask32(self.idx(R_BE_PWR_BOOST, 1), B_BE_PWR_CTRL_SEL, 0);
-        self.phy_mask(R_DBCC, B_DBCC_EN, 0);
-        self.phy_mask(R_DBCC_FA, B_DBCC_FA, 1);
-        // rtw8922a_ctrl_afe_dac, 20 MHz, both paths.
-        for ofst in [0, 0x100] {
-            self.phy_mask(R_AFEDAC0 + ofst, B_AFEDAC0, 0xE);
-            self.phy_mask(R_AFEDAC1 + ofst, B_AFEDAC1, 0x7);
-        }
-        for v in [0x6180, 0xBBAB, 0xABA9, 0xEBA9, 0xEAA9] {
-            self.phy_mask(R_EMLSR, B_EMLSR_PARM, v);
-        }
+        // MLO_1_PLUS_1_1RF: the mode rtw89 starts in (both MAC bands), until
+        // a channel context selects one link.
+        self.ctrl_mlo(false);
         // rtw89_phy_preinit_rf_nctl_be.
         for (reg, mask, v) in [
             (R_GOTX_IQKDPK_C0, B_GOTX_IQKDPK, 0x3),

@@ -267,14 +267,14 @@ impl Chip {
     }
 
     /// rtw89_pci_ops_mac_post_init_be. The LTR programming is skipped when
-    /// its registers read as errors; the interrupt mitigation is left (no
-    /// interrupt is used).
+    /// its registers read as errors.
     pub fn pci_post_init(&self) {
         let c = self;
         c.ltr_set();
         c.trxdma(None, Some(true));
         c.clr32(R_BE_HAXI_DMA_STOP1, B_BE_STOP_WPDMA);
         c.tx_channels(true);
+        c.configure_mit();
     }
 
     /// rtw89_pci_ltr_set_v2 (enable).
@@ -294,20 +294,32 @@ impl Chip {
             justdrv::warn!("PCIe latency reporting registers not readable: not set");
             return;
         }
-        let dec = c.r32(R_BE_LTR_DECISION_CTRL_V1) | B_BE_ENABLE_LTR_CTL_DECISION | B_BE_LTR_HW_DEC_EN_V1;
+        let field = |v: u32, mask: u32, x: u32| v & !mask | x << mask.trailing_zeros() & mask;
+        let mut dec = c.r32(R_BE_LTR_DECISION_CTRL_V1) | B_BE_ENABLE_LTR_CTL_DECISION | B_BE_LTR_HW_DEC_EN_V1;
+        dec = field(dec, B_BE_LTR_SPACE_IDX_MASK, PCI_LTR_SPC_500US);
+        dec = field(dec, B_BE_LTR_IDX_DISABLE_V1_MASK, 0);
+        let mut cfg0 = field(c.r32(R_BE_LTR_CFG_0), B_BE_LTR_IDLE_TIMER_IDX_MASK, PCI_LTR_IDLE_TIMER_3_2MS);
+        cfg0 = field(cfg0, B_BE_LTR_IDX_ACTIVE_MASK, 1);
+        cfg0 = field(cfg0, B_BE_LTR_IDX_IDLE_MASK, 3);
+        let mut cfg1 = field(c.r32(R_BE_LTR_CFG_1), B_BE_LTR_CMAC0_RX_USE_PG_TH_MASK, 0xC0);
+        cfg1 = field(cfg1, B_BE_LTR_CMAC1_RX_USE_PG_TH_MASK, 0xC0);
         let ctrl0 = c.r32(R_BE_LTR_CTRL_0) | B_BE_LTR_HW_EN;
-        c.w32(R_BE_LTR_DECISION_CTRL_V1, dec);
-        c.mask32(R_BE_LTR_DECISION_CTRL_V1, B_BE_LTR_SPACE_IDX_MASK, PCI_LTR_SPC_500US);
-        c.mask32(R_BE_LTR_DECISION_CTRL_V1, B_BE_LTR_IDX_DISABLE_V1_MASK, 0);
-        c.mask32(R_BE_LTR_CFG_0, B_BE_LTR_IDLE_TIMER_IDX_MASK, PCI_LTR_IDLE_TIMER_3_2MS);
-        c.mask32(R_BE_LTR_CFG_0, B_BE_LTR_IDX_ACTIVE_MASK, 1);
-        c.mask32(R_BE_LTR_CFG_0, B_BE_LTR_IDX_IDLE_MASK, 3);
-        c.mask32(R_BE_LTR_CFG_1, B_BE_LTR_CMAC0_RX_USE_PG_TH_MASK, 0xC0);
-        c.mask32(R_BE_LTR_CFG_1, B_BE_LTR_CMAC1_RX_USE_PG_TH_MASK, 0xC0);
+        // The order of rtw89_pci_ltr_set_v2: latencies, then the control.
         c.w32(R_BE_LTR_LATENCY_IDX3_V1, 0x9003_9003);
         c.w32(R_BE_LTR_LATENCY_IDX1_V1, 0x880b_880b);
         c.w32(R_BE_LTR_LATENCY_IDX0_V1, 0);
+        c.w32(R_BE_LTR_DECISION_CTRL_V1, dec);
+        c.w32(R_BE_LTR_CFG_0, cfg0);
+        c.w32(R_BE_LTR_CFG_1, cfg1);
         c.w32(R_BE_LTR_CTRL_0, ctrl0);
+    }
+
+    /// rtw89_pci_configure_mit_be: receive interrupt moderation.
+    fn configure_mit(&self) {
+        self.mask32(R_BE_PCIE_MIT0_TMR, B_BE_PCIE_MIT0_RX_TMR_MASK, BE_MIT0_TMR_UNIT_1MS);
+        let cnt = 0xFF.min(RTW89_PCI_RXBD_NUM_MAX / 2);
+        self.mask32(R_BE_PCIE_MIT0_CNT, B_BE_PCIE_RX_MIT0_CNT_MASK, cnt);
+        self.mask32(R_BE_PCIE_MIT0_CNT, B_BE_PCIE_RX_MIT0_TMR_CNT_MASK, 2);
     }
 
     /// The DMA stopped before the power goes (mac_pre_deinit_be).
