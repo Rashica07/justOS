@@ -39,14 +39,14 @@ impl Chip {
     }
 
     /// rtw89_mac_stop_sch_tx_v2 (all queues): returns what was enabled.
-    fn stop_tx(&self, mac: u32) -> u32 {
+    pub(crate) fn stop_tx(&self, mac: u32) -> u32 {
         let reg = self.idx(R_BE_CTN_DRV_TXEN, mac);
         let en = self.r32(reg);
         self.w32(reg, en & !B_BE_CTN_TXEN_ALL_MASK);
         en
     }
 
-    fn resume_tx(&self, mac: u32, en: u32) {
+    pub(crate) fn resume_tx(&self, mac: u32, en: u32) {
         let reg = self.idx(R_BE_CTN_DRV_TXEN, mac);
         self.w32(reg, self.r32(reg) & !B_BE_CTN_TXEN_ALL_MASK | en & B_BE_CTN_TXEN_ALL_MASK);
     }

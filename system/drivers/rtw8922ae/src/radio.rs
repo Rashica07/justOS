@@ -19,6 +19,7 @@ use rtw8922a::channel::{BbGain, Chan};
 use rtw8922a::desc::{self, TxDesc};
 use rtw8922a::h2c::{self, Cmd};
 use rtw8922a::regs::*;
+use rtw8922a::rfk::{self, PathTssi};
 
 /// The station's MAC id and port (rtw89 gives the first interface 0/0).
 const MAC_ID: u8 = 0;
@@ -32,6 +33,7 @@ pub struct Up {
     pub seq: h2c::Seq,
     pub gain: BbGain,
     pub rfe: u8,
+    pub tssi: [PathTssi; 2],
     pub mac: [u8; 6],
 }
 
@@ -56,9 +58,12 @@ pub struct Radio {
     wake: Event,
     gain: BbGain,
     rfe: u8,
+    tssi: [PathTssi; 2],
     mac: [u8; 6],
     radio: AtomicU32,
     channel: AtomicU8,
+    /// The state the last calibration report gave (0: none yet).
+    rfk: AtomicU8,
 }
 
 impl State {
@@ -128,6 +133,21 @@ impl Chip {
     }
 }
 
+impl Chip {
+    /// _wait_rx_mode: both radios out of transmission.
+    fn leave_transmit(&self) {
+        const RR_MOD: u32 = 0;
+        const RR_MOD_MASK: u32 = 0xF_0000;
+        const TX: u32 = 2 << 16;
+        for path in 0..2 {
+            let busy = |_: &u32| self.rf_read(path, RR_MOD).is_ok_and(|v| v & RR_MOD_MASK == TX);
+            if (0..5).take_while(busy).inspect(|_| justdrv::sleep_ms(1)).count() == 5 {
+                justdrv::warn!("radio {path} still transmits before its calibration");
+            }
+        }
+    }
+}
+
 impl Radio {
     pub fn new(chip: Chip, rings: Rings, up: Up) -> Radio {
         Radio {
@@ -146,9 +166,11 @@ impl Radio {
             wake: Event::new(),
             gain: up.gain,
             rfe: up.rfe,
+            tssi: up.tssi,
             mac: up.mac,
             radio: AtomicU32::new(u32::MAX),
             channel: AtomicU8::new(1),
+            rfk: AtomicU8::new(0),
         }
     }
 
@@ -174,7 +196,12 @@ impl Radio {
                     justdrv::wifi_receive(radio, &b[..b.len() - 4], ch, *rssi);
                 }
             }
-            desc::RX_C2H => *rx_c2h += 1,
+            desc::RX_C2H => {
+                *rx_c2h += 1;
+                if let Some(s) = rfk::report(b) {
+                    self.rfk.store(s, Ordering::Relaxed);
+                }
+            }
             _ => {}
         });
     }
@@ -214,13 +241,76 @@ impl Radio {
 
     fn tune(&self, ch: u8) -> Status {
         let Some(c) = CHANNELS.contains(&ch).then(|| Chan::new(ch)).flatten() else { return E_INVAL };
-        let _st = self.state.lock();
-        if let Err(Fail(w, v)) = self.chip.set_channel(c, &self.gain).and_then(|()| self.chip.set_txpwr(c, self.rfe)) {
-            justdrv::warn!("channel {ch}: {w} ({v:#010x})");
-            return E_IO;
+        {
+            let _st = self.state.lock();
+            if let Err(Fail(w, v)) = self.chip.set_channel(c, &self.gain).and_then(|()| self.chip.set_txpwr(c, self.rfe)) {
+                justdrv::warn!("channel {ch}: {w} ({v:#010x})");
+                return E_IO;
+            }
         }
-        self.channel.store(ch, Ordering::Relaxed);
+        let old = self.channel.swap(ch, Ordering::Relaxed);
+        if (old > 14) != c.five_ghz {
+            // rtw8922a_rfk_band_changed.
+            self.power_loop(c, true, 6);
+        }
         OK
+    }
+
+    /// Asks the firmware for one calibration and waits for its report, `ms`
+    /// at most. One that fails is only told, as in rtw89.
+    fn calibrate(&self, name: &str, cmd: &Cmd, ms: u64) -> bool {
+        self.rfk.store(0, Ordering::Relaxed);
+        if !self.state.lock().h2c(&self.chip, cmd) {
+            return false;
+        }
+        let start = justdrv::time_ms();
+        loop {
+            justdrv::sleep_ms(1);
+            // Without the lock between two looks: the worker may read the
+            // report as well.
+            self.service();
+            match self.rfk.load(Ordering::Relaxed) {
+                rfk::STATE_OK => return true,
+                0 if justdrv::time_ms() - start <= ms => {}
+                0 => {
+                    justdrv::warn!("calibration {name}: no answer in {ms} ms");
+                    return false;
+                }
+                s => {
+                    justdrv::warn!("calibration {name}: state {s}");
+                    return false;
+                }
+            }
+        }
+    }
+
+    fn power_loop(&self, c: Chan, scan: bool, ms: u64) -> bool {
+        match rfk::tssi(crate::fwdl::FIRMWARE, c, self.chip.cv, self.rfe, &self.tssi, scan) {
+            Some(cmd) => self.calibrate("TSSI", &cmd, ms),
+            None => {
+                justdrv::warn!("calibration TSSI: no temperature table in the firmware file");
+                false
+            }
+        }
+    }
+
+    /// rtw8922a_rfk_channel: the calibrations of the channel the station
+    /// joins on, with the transmit queues stopped.
+    fn calibrate_channel(&self, c: Chan) {
+        let (chip, cv) = (&self.chip, self.chip.cv);
+        let en = chip.stop_tx(0);
+        chip.leave_transmit();
+        let good = [
+            self.calibrate("notice", &rfk::pre_notify(0, Some(c)), 5),
+            self.calibrate("TXGAPK", &rfk::txgapk(c, cv), 54),
+            self.calibrate("IQK", &rfk::iqk(c, cv), 84),
+            self.power_loop(c, false, 20),
+            self.calibrate("DPK", &rfk::dpk(c), 34),
+            self.calibrate("RX DCK", &rfk::rxdck(0, c, true), 32),
+        ];
+        chip.resume_tx(0, en);
+        let good = good.iter().filter(|&&g| g).count();
+        justdrv::info!("channel {}: {good} of 6 calibration steps went well", c.num);
     }
 
     fn link(&self, link: Option<&WifiLink>) -> Status {
@@ -231,6 +321,9 @@ impl Radio {
             let r = self.tune(l.channel);
             if r != OK {
                 return r;
+            }
+            if let Some(c) = Chan::new(l.channel) {
+                self.calibrate_channel(c);
             }
         }
         let mut st = self.state.lock();
@@ -340,7 +433,7 @@ impl Radio {
             return E_IO;
         }
         justdrv::info!("stage 16: receive worker running (10 ms poll, no interrupts)");
-        justdrv::warn!("stage 17: the radio is NOT calibrated (IQK, DPK, TSSI, RX DCK missing): expect a weak or bad signal");
+        justdrv::info!("stage 17: the firmware calibrates each channel the station joins on (never tried on a card)");
         let desc: &'static WifiDesc = Box::leak(Box::new(WifiDesc {
             ctx,
             mac: r.mac,

@@ -2,8 +2,9 @@
 
 Driver per le schede PCIe `10ec:8922` e `10ec:892b`. **Non è provato su
 hardware reale.** Registra una radio Wi-Fi con i canali a 20 MHz di 2,4 e
-5 GHz e le velocità 802.11n, ma **mancano le calibrazioni della radio**:
-segnale e portata possono essere scarsi, o il collegamento non riuscire.
+5 GHz e le velocità 802.11n. Le calibrazioni della radio le esegue il
+firmware su richiesta del driver: i comandi seguono Linux ma, come il resto,
+nessuno li ha visti funzionare.
 
 È un driver a parte da `rtw8852be` perché la generazione del MAC ("BE") ha
 registri, caricamento del firmware, buffer, anelli PCIe e descrittori diversi.
@@ -26,7 +27,8 @@ registri, caricamento del firmware, buffer, anelli PCIe e descrittori diversi.
 11. tabelle delle due radio e copia dei registri al firmware;
 12. `bb_sethw` (modalità MLO 1+1, quella di partenza di rtw89), PLL e
     sintetizzatori (`rtw8922a_rfk_hw_init`) e tabella di controllo IQK/DPK;
-13. percorsi TX/RX (`rtw8922a_bb_cfg_txrx_path`) e canale 1 in modalità
+13. percorsi TX/RX (`rtw8922a_bb_cfg_txrx_path`), calibrazioni di avvio sui
+    due PHY (DACK e RX DCK; il registro dice quante riescono) e canale 1 in modalità
     MLO 2+0 (`rtw8922a_set_channel_help`, MAC, baseband con i guadagni del
     file del firmware, RF). Il codice accetta i canali a 20 MHz di 2,4 e
     5 GHz. Poi le tabelle della potenza di trasmissione
@@ -36,13 +38,15 @@ registri, caricamento del firmware, buffer, anelli PCIe e descrittori diversi.
 15. filtro di ricezione aperto e ascolto sui canali 1, 6 e 11 (200 ms
     l'uno), con il conto dei frame sentiti;
 16. thread che interroga le code ogni 10 ms;
-17. calibrazioni: mancano, lo dice il registro;
+17. da qui, a ogni collegamento, le calibrazioni del canale
+    (`rtw8922a_rfk_channel`: TXGAPK, IQK, TSSI, DPK, RX DCK), a code di
+    trasmissione ferme; una che fallisce si scrive nel registro e si va
+    avanti, come in Linux;
 18. radio registrata nel kernel.
 
 ## Cosa manca
 
-- le calibrazioni (DACK, RX DCK, IQK, DPK, TSSI, TXGAPK) e i trim di fabbrica
-  (`phycap`, 0x1700);
+- i trim di fabbrica (`phycap`, 0x1700: temperatura, PA e PAD);
 - i limiti di potenza per paese: valgono sempre quelli mondiali (`RTW89_WW`)
   del file del firmware (`src/txpwr.rs`); SAR e guadagno d'antenna;
 - gli algoritmi di `rtw89_phy_dm_init` (DIG, CFO, EDCCA, diversità
@@ -64,7 +68,7 @@ registri, caricamento del firmware, buffer, anelli PCIe e descrittori diversi.
 `cargo test --target x86_64-unknown-linux-gnu -p rtw8922ae --lib` (da
 `system/`): intestazioni del firmware distribuito (immagine principale, BB,
 tabelle), firma per il secure boot, mappa dell'efuse, descrittori, quote dei
-buffer, comandi H2C. Le sequenze dei registri **non** sono provate da niente.
+buffer, comandi H2C, calibrazioni compresa la tabella delle temperature. Le sequenze dei registri **non** sono provate da niente.
 
 ## Fonti
 

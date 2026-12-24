@@ -1,6 +1,6 @@
 //! Realtek RTL8922AE (802.11be, Wi-Fi 7) PCIe driver, not tried on the
 //! card. It registers a radio of 20 MHz channels at 2.4 and 5 GHz (802.11n
-//! rates); the calibrations of the radio are not there yet.
+//! rates); the firmware calibrates it when asked.
 //!
 //! Stages, each logged, so that a run on the card tells how far it got:
 //!
@@ -17,11 +17,11 @@
 //!  10. baseband tables;
 //!  11. radio tables;
 //!  12. baseband settings and the IQK/DPK control table;
-//!  13. channel 1 and the transmit power;
+//!  13. the calibrations of the start, channel 1 and the transmit power;
 //!  14. the station's role, port 0;
 //!  15. listen on channels 1, 6 and 11;
 //!  16. the receive worker;
-//!  17. the calibrations (missing);
+//!  17. says that each channel joined on is calibrated;
 //!  18. the radio registered with the kernel.
 //!
 //! The sequences follow the Linux v6.18 rtw89 driver; see ../README.md.
@@ -38,6 +38,7 @@ use rtw8922a::fw::Secure;
 use rtw8922a::h2c;
 use rtw8922a::quota;
 use rtw8922a::regs::*;
+use rtw8922a::rfk;
 
 mod chan;
 mod fwdl;
@@ -236,7 +237,7 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> Opt
 
     // 7. The efuse.
     let autoload = chip.r32(R_BE_SYS_WL_EFUSE_CTRL) & B_BE_AUTOLOAD_SUS != 0;
-    let (rfe, factory) = match chip.efuse_dump(0, efuse::PHYSICAL_SIZE) {
+    let (rfe, factory, tssi) = match chip.efuse_dump(0, efuse::PHYSICAL_SIZE) {
         Ok(phys) => {
             let rf = efuse::logical(&phys, efuse::RF_BLOCK);
             justdrv::info!(
@@ -248,7 +249,7 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> Opt
             );
             let factory = efuse::rx_gain(&rf);
             justdrv::info!("stage 7: factory receive gain {factory:?}");
-            (rf[efuse::RF_RFE_TYPE], factory)
+            (rf[efuse::RF_RFE_TYPE], factory, efuse::tssi(&rf))
         }
         Err(e) => {
             warn(7, "efuse read", e);
@@ -310,9 +311,11 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> Opt
     }
     justdrv::info!("stage 12: baseband set up; {} messages from the firmware", count_c2h(chip, rings));
 
-    // 13. Both radio paths, then channel 1 in the single link mode.
+    // 13. Both radio paths, the calibrations of the start, then channel 1 in
+    // the single link mode.
     chip.cfg_txrx_path(false);
     let chan = Chan::new(1)?;
+    start_calibrations(chip, rings, &mut seq, chan);
     if let Err(e) = chip.set_channel(chan, &gain) {
         warn(13, "channel setting", e);
         return None;
@@ -322,11 +325,43 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> Opt
         return None;
     }
     justdrv::info!("stage 13: tuned to channel {} ({} MHz)", chan.num, chan.freq);
-    Some(radio::Up { seq, gain, rfe, mac: m })
+    Some(radio::Up { seq, gain, rfe, tssi, mac: m })
 }
 
 /// Waits a moment and empties the receive queues; the count of the
 /// firmware's messages.
+/// __rtw8922a_rfk_init_late on both PHYs. One that fails is only told, as in
+/// rtw89.
+fn start_calibrations(chip: &Chip, rings: &mut pci::Rings, seq: &mut h2c::Seq, chan: Chan) {
+    let mut good = 0;
+    for phy in 0..2 {
+        for (name, cmd, ms) in
+            [("notice", rfk::pre_notify(phy, None), 5), ("DACK", rfk::dack(phy), 58), ("RX DCK", rfk::rxdck(phy, chan, false), 128)]
+        {
+            if let Err(Fail(w, v)) = rings.send(chip, &seq.next(&cmd), false) {
+                justdrv::warn!("calibration {name}, PHY {phy}: {w} ({v:#010x})");
+                continue;
+            }
+            let start = justdrv::time_ms();
+            let mut state = None;
+            while state.is_none() && justdrv::time_ms() - start <= ms {
+                justdrv::sleep_ms(1);
+                rings.receive(chip, |p, m| {
+                    if p.kind == rtw8922a::desc::RX_C2H {
+                        state = rfk::report(m).or(state);
+                    }
+                });
+            }
+            match state {
+                Some(rfk::STATE_OK) => good += 1,
+                Some(s) => justdrv::warn!("calibration {name}, PHY {phy}: state {s}"),
+                None => justdrv::warn!("calibration {name}, PHY {phy}: no answer in {ms} ms"),
+            }
+        }
+    }
+    justdrv::info!("stage 13: {good} of 6 calibration steps of the start went well");
+}
+
 fn count_c2h(chip: &Chip, rings: &mut pci::Rings) -> u32 {
     justdrv::sleep_ms(20);
     let mut n = 0;

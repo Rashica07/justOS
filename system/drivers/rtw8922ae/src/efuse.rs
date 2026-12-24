@@ -5,6 +5,7 @@
 
 use crate::channel::RxGain;
 use crate::fw::{Secure, MSS_DEV_FWSEC_DEF};
+use crate::rfk::PathTssi;
 use alloc::vec::Vec;
 
 /// rtw8922a: physical_efuse_size and sec_ctrl_efuse_size.
@@ -38,6 +39,24 @@ pub fn rx_gain(rf: &[u8]) -> Option<RxGain> {
             t => t as i8,
         })
     })))
+}
+
+/// struct rtw8922a_tssi_offset of the two paths, and their temperatures at
+/// the factory.
+const RF_TSSI: [usize; 2] = [0x10, 0x3A];
+const RF_THERM: usize = 0xD0;
+
+/// rtw8922a_efuse_parsing_tssi, without 6 GHz.
+pub fn tssi(rf: &[u8]) -> [PathTssi; 2] {
+    core::array::from_fn(|path| {
+        let b = &rf[RF_TSSI[path]..];
+        PathTssi {
+            cck: core::array::from_fn(|i| b[i] as i8),
+            // Seven bytes between the 2.4 and the 5 GHz groups.
+            ofdm: core::array::from_fn(|i| b[if i < 5 { 6 + i } else { 13 + i }] as i8),
+            thermal: rf[RF_THERM + path],
+        }
+    })
 }
 
 /// The logical block `(offset, size)` out of the physical map; bytes no
@@ -124,6 +143,16 @@ fn crypto_index(sel: u16) -> Option<usize> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn power_offsets() {
+        let mut rf = [0u8; 0x240];
+        rf[0x10..0x3A].copy_from_slice(&core::array::from_fn::<u8, 42, _>(|i| i as u8));
+        (rf[0x3A], rf[0xD1]) = (0xFE, 0x2A);
+        let [a, b] = tssi(&rf);
+        assert_eq!((a.cck, a.ofdm[0], a.ofdm[4], a.ofdm[5], a.ofdm[18]), ([0, 1, 2, 3, 4, 5], 6, 10, 18, 31));
+        assert_eq!((b.cck[0], b.ofdm[18], b.thermal, a.thermal), (-2, 0, 0x2A, 0));
+    }
 
     #[test]
     fn logical_block() {
