@@ -34,13 +34,13 @@ use justdrv::{
     AudioDesc, CaptureDesc, DeviceInfo, Dma, Mmio, Mutex, Pci, Status, AUDIO_SECONDARY, AUDIO_UNPLUGGED, E_IO, E_NODEV, E_NOMEM, OK, RES_MEMORY,
 };
 use hda_codec::jack::{self, Jacks};
-use hda_codec::{Bus, Hdmi};
+use hda_codec::{skylake, Bus, Hdmi};
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicBool, AtomicPtr, Ordering};
 
 justdrv::driver! {
     name: "hda",
-    version: "1.5.0",
+    version: "1.6.0",
     probe: probe,
 }
 
@@ -74,6 +74,18 @@ const SD_LVI: usize = 0x0C;
 const SD_FMT: usize = 0x12;
 const SD_BDPL: usize = 0x18;
 const SD_BDPU: usize = 0x1C;
+
+/// How much of the controller's registers is used.
+const REGISTERS: usize = 0x4000;
+
+// Intel's from Skylake on: in the configuration space, whether a clock stops
+// when it is not needed; in a link's control register, its clock, the power
+// asked for and the power there is.
+const CGCTL: u16 = 0x48;
+const CGCTL_MISCBDCGE: u32 = 1 << 6;
+const LCTL_CLOCK: u32 = 0xF;
+const LCTL_ON: u32 = 1 << 16;
+const LCTL_IS_ON: u32 = 1 << 23;
 
 /// GCTL: the controller takes the responses the codecs send by themselves.
 const GCTL_UNSOL: u32 = 1 << 8;
@@ -694,6 +706,8 @@ struct Device {
     vendor: u16,
     /// Broadwell's controller for the monitors, inside the graphics.
     broadwell: bool,
+    /// One of Intel's from Skylake on.
+    skylake: bool,
     /// The codec and audio function group playing.
     codec: (u32, u32),
     inputs: u16,
@@ -735,7 +749,7 @@ impl Device {
         if self.broadwell {
             set_link_clock(regs);
         }
-        if !reset(regs) {
+        if !reset(self.pci, regs, self.skylake) {
             return false;
         }
         start_rings(regs, &self.hda.corb, &self.hda.rirb);
@@ -1045,7 +1059,44 @@ unsafe extern "C" fn irq(ctx: *mut c_void) {
     }
 }
 
-fn reset(regs: &Mmio) -> bool {
+/// Resets the controller. Intel's from Skylake on must not stop a clock of
+/// theirs meanwhile, and their link to the codecs may start at 6 MHz, too
+/// slow for some.
+fn reset(pci: Pci, regs: &Mmio, skylake: bool) -> bool {
+    if !skylake {
+        return reset_controller(regs);
+    }
+    pci.write32(CGCTL, pci.read32(CGCTL) & !CGCTL_MISCBDCGE);
+    let ok = reset_controller(regs);
+    pci.write32(CGCTL, pci.read32(CGCTL) | CGCTL_MISCBDCGE);
+    if let Some(link) = skylake::first_link(REGISTERS, |at| regs.read32(at)).filter(|_| ok) {
+        speed_up_link(regs, link);
+    }
+    ok
+}
+
+/// Takes the link whose registers are at `link` from 6 MHz to 24, or to
+/// what it can do. One that is already faster stays as it is.
+fn speed_up_link(regs: &Mmio, link: usize) {
+    let lctl = link + 4;
+    let control = regs.read32(lctl);
+    // The power asked for and the one there is must agree before a change.
+    if control & LCTL_CLOCK != 0 || (control & LCTL_ON != 0) != (control & LCTL_IS_ON != 0) {
+        return;
+    }
+    let power = |on: bool| {
+        regs.write32(lctl, regs.read32(lctl) & !LCTL_ON | if on { LCTL_ON } else { 0 });
+        let done = justdrv::wait_until(2, || (regs.read32(lctl) & LCTL_IS_ON != 0) == on);
+        justdrv::sleep_ms(1);
+        done
+    };
+    if power(false) {
+        regs.write32(lctl, regs.read32(lctl) & !LCTL_CLOCK | skylake::link_clock(regs.read32(link)));
+    }
+    power(true);
+}
+
+fn reset_controller(regs: &Mmio) -> bool {
     regs.write32(GCTL, regs.read32(GCTL) & !1);
     if !justdrv::wait_until(100, || regs.read32(GCTL) & 1 == 0) {
         return false;
@@ -1087,7 +1138,7 @@ fn start_rings(regs: &Mmio, corb: &Dma, rirb: &Dma) {
 unsafe extern "C" fn wait_for_power(ctx: *mut c_void) {
     // SAFETY: ctx is the leaked DeviceInfo.
     let dev = unsafe { &*(ctx as *const DeviceInfo) };
-    let Some(regs) = Mmio::map(dev.resources[0].base, 0x4000) else { return };
+    let Some(regs) = Mmio::map(dev.resources[0].base, REGISTERS) else { return };
     while regs.read16(GCAP) == 0xFFFF {
         justdrv::sleep_ms(1000);
     }
@@ -1100,7 +1151,7 @@ fn probe(dev: &DeviceInfo) -> Status {
         return E_NODEV;
     }
     Pci(dev.id).enable(false, true, true);
-    let Some(regs) = Mmio::map(bar.base, 0x4000) else { return E_NOMEM };
+    let Some(regs) = Mmio::map(bar.base, REGISTERS) else { return E_NOMEM };
     if is_broadwell(dev) && regs.read16(GCAP) == 0xFFFF {
         let dev: &'static DeviceInfo = Box::leak(Box::new(*dev));
         return justdrv::spawn("hda", wait_for_power, dev as *const DeviceInfo as *mut c_void);
@@ -1119,7 +1170,8 @@ fn start(dev: &DeviceInfo, regs: Mmio) -> Status {
     if broadwell {
         set_link_clock(&regs);
     }
-    if !reset(&regs) {
+    let skylake = dev.vendor == 0x8086 && skylake::is_skylake(dev.device);
+    if !reset(pci, &regs, skylake) {
         justdrv::warn!("the controller does not come out of reset");
         return E_IO;
     }
@@ -1199,6 +1251,7 @@ fn start(dev: &DeviceInfo, regs: Mmio) -> Status {
         pci,
         vendor: dev.vendor,
         broadwell,
+        skylake,
         codec,
         inputs,
         spare,

@@ -181,6 +181,10 @@ sua interruzione: segnala ritardi e consumo di batteria.
          sound` e poi `hda: sound through` col nome del monitor; scegliendo
          l'uscita `Monitor` nelle Impostazioni il suono esce da lì, per
          almeno dieci minuti senza salti; staccando il monitor torna alle casse
+   - [ ] su un portatile Intel dal 2016 in poi le casse suonano; annota la
+         classe del controller audio (`04:01` o `04:03`) e la riga `hda:
+         codec` del registro. I microfoni digitali del portatile non ci
+         sono ancora: quello di una cuffia con filo sì
    - [ ] un computer senza immagine del firmware (monitor acceso dopo
          l'avvio) mostra il desktop
    - [ ] lo schermo del portatile non cambia mai luminosità, colori o misura
