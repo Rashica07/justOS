@@ -42,6 +42,15 @@ def ink():
 # ------------------------------------------------------------------ apps
 
 
+@icon("files")
+def _():
+    # The tile is a folder: a sheet looks out of its pocket.
+    tile("#4a8ffb", "#3f82f6")
+    sign(rr(6.5, 6, .7, 0, -.2), white(), 0, "Foglio")
+    edge = [(-FAR, 1.75), (-1.2, 1.75)] + bez((-1.2, 1.75), (-.3, 1.75), (-.3, .75), (.6, .75)) + [(FAR, .75)]
+    part(Polygon([(-FAR, -FAR)] + edge + [(FAR, -FAR)]), satin("#8bd0ff", "#58a4ff", (1.7, -4.2)), .22, "Tasca")
+
+
 @icon("image-viewer")
 def _():
     # The tile is the picture.
