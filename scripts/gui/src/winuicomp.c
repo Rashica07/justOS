@@ -322,6 +322,19 @@ done:
     steps = -1;
     printf( "wc: %d bad\nwc: shown\n", bad );
     fflush( stdout );
-    pump( 45000 );
+    pump( 28000 );
+    /* What was made is drawn by itself; if it is not, is it when asked for? */
+    if (compositor && (statics = query( compositor, L"{bb52d644-a030-5c19-b883-577ded739ae7}", "ICompositor5" )))
+    {
+        void *action = NULL, *info;
+        int status = -1;
+
+        said( "RequestCommitAsync", CALL( statics, 25, &action ) );
+        pump( 3000 );
+        if ((info = query( action, L"{00000036-0000-0000-c000-000000000046}", "IAsyncInfo" ))) CALL( info, 7, &status );
+        printf( "wc: commit %s\n", status == 1 ? "drawn" : status == 0 ? "still waiting" : "failed" );
+        fflush( stdout );
+    }
+    pump( 14000 );
     return bad != 0;
 }

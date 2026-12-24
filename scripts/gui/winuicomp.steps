@@ -33,10 +33,15 @@ serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme+all,+dcomp,+relay,+t
 until 100 relay-ended
 serial ./sh -c "grep -a -v -E 'CriticalSection|SRWLock|Heap|LastError|LastWin32|mem(set|cpy|move|cmp)|TlsGet|FlsGet|QueryPerf|GetCurrentThreadId|GetCurrentProcess|EventWrite|EtwEvent|SList|Interlocked|__|malloc|free|InitOnce|RunOnce|GetProcAddress|GetTickCount|SystemTime|wcs|str|find_builtin|purecall|TlsSet|FlsSet|onexit|EncodePointer|ActivationContext|InitAnsi|InitUnicode|NtStatusTo|PebLock|ReleasePath|GetDllPath|VirtualProtect|ProtectVirtual' /home/relay.log >/home/relay2.log; echo missing; grep -a -n -i -E '80004001|c0000002|:fixme:|retval=c0' /home/relay2.log | sed 's/:fixme:/:fxm:/' | cut -c1-190 | tail -n 60; echo ends; t=$(grep -a -m 1 relay:Call /home/relay2.log | cut -c1-4); grep -a DesktopChildSiteBridge -B 330 -A 160 -m 1 /home/relay2.log | sed 's/:fixme:/:fxm:/; s/ ret=[0-9a-f]*$//' | cut -c1-180; echo missing-ended"
 until 200 missing-ended
-# What the compositor's own thread does, by the clock.
-serial ./sh -c "grep -a -m1 'Call .*DCompositionCreateDevice2' /home/relay.log | cut -d: -f2 | sed 's/.*/:&:/' > /home/tid; cat /home/tid; grep -a -c . /home/relay.log"
+# What wakes the compositor's own thread, and what the program's does once it has
+# made what is to be seen.
+serial ./sh -c "grep -a -m1 'Call .*DCompositionCreateDevice2' /home/relay.log | cut -d: -f2 | sed 's/.*/:&:/' > /home/tid; grep -a -m1 'Call .*DCompositionCreateDevice3' /home/relay.log | cut -d: -f2 | sed 's/.*/:&:/' > /home/tid2; cat /home/tid /home/tid2; sed -n '/OpenSharedDComp\|open_shared.*-2/,//p' /home/relay.log > /home/after.log; grep -a -c . /home/after.log"
+wait 15
+serial ./sh -c "echo engine; grep -a -f /home/tid /home/after.log | sed 's/:fixme:/:fxm:/' | grep -a -v -E 'CriticalSection|SRWLock|Heap|LastError|LastWin32|mem(set|cpy|move|cmp)|TlsGet|FlsGet|QueryPerf|GetCurrentThreadId|GetCurrentProcess|EventWrite|EtwEvent|SList|malloc|calloc|free|InitOnce|GetProcAddress|GetTickCount|SystemTime|visual_more|trace_argument|IsBad|RtlNtStatus|RtlPcTo|GetModule|LdrGetDll|wcs|strcmp|InitUnicode|MsgWaitFor|NtUserMsgWait|PeekMessage|NtUserPeek|NtWaitForMultiple|Preallocate|StringRawBuffer' | cut -c1-170 | head -n 90"
 wait 10
-serial ./sh -c "echo engine; grep -a -f /home/tid /home/relay.log | sed 's/:fixme:/:fxm:/' | grep -a -v -E 'CriticalSection|SRWLock|Heap|LastError|LastWin32|mem(set|cpy|move|cmp)|TlsGet|FlsGet|QueryPerf|GetCurrentThreadId|GetCurrentProcess|EventWrite|EtwEvent|SList|malloc|free|InitOnce|GetProcAddress|GetTickCount|SystemTime|visual_more|trace_argument' > /home/engine.log; sed -n '/DCompositionCreateDevice2/,//p' /home/engine.log | cut -c1-170 | head -n 260; echo ....; tail -n 160 /home/engine.log | cut -c1-170; echo engine-ended"
+serial ./sh -c "echo program; grep -a -f /home/tid2 /home/after.log | sed 's/:fixme:/:fxm:/' | grep -a -v -E 'CriticalSection|SRWLock|Heap|LastError|LastWin32|mem(set|cpy|move|cmp)|TlsGet|FlsGet|QueryPerf|GetCurrentThreadId|GetCurrentProcess|EventWrite|EtwEvent|SList|malloc|calloc|free|InitOnce|GetProcAddress|GetTickCount|SystemTime|visual_more|trace_argument|IsBad|RtlNtStatus|RtlPcTo|GetModule|LdrGetDll|wcs|strcmp|InitUnicode|MsgWaitFor|NtUserMsgWait|PeekMessage|NtUserPeek|NtWaitForMultiple|Preallocate|StringRawBuffer' | cut -c1-170 | head -n 330"
+wait 15
+serial ./sh -c "echo wakes; grep -a -E 'Call .*(NtSetEvent|NtAlpcSend|NtAlpcConnect|PostMessage|PostThreadMessage|SendMessageCallback|SetTimer|NtSetTimer|NtSetIoCompletion|NtAssociateWait|2582|CoreUICallSend|DCompPrivates)' /home/after.log | cut -c1-170 | head -n 200; echo engine-ended"
 until 100 engine-ended
 wait 5
 serial shutdown
