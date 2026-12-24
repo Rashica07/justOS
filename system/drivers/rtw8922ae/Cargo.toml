@@ -1,6 +1,6 @@
 [package]
 name = "rtw8922ae"
-description = "justOS driver: Realtek RTL8922AE Wi-Fi 7 cards (bring-up only)"
+description = "justOS driver: Realtek RTL8922AE Wi-Fi 7 cards (not tried on hardware)"
 version = "0.1.0"
 edition.workspace = true
 publish.workspace = true

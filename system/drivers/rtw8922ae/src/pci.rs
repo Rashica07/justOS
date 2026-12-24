@@ -182,9 +182,7 @@ impl Rings {
     }
 
     /// Queues a frame (rtw89_pci_tx_write); false when the ring is full or
-    /// the frame does not fit a buffer. Not called yet: nothing may go on
-    /// the air before the transmit power is set.
-    #[allow(dead_code)]
+    /// the frame does not fit a buffer.
     pub fn send_frame(&mut self, chip: &Chip, d: &desc::TxDesc, frame: &[u8]) -> bool {
         let r = if d.ch_dma == desc::CH_B0MG { &mut self.mgmt } else { &mut self.data };
         let slot = r.wp as usize;

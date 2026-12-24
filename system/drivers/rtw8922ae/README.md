@@ -1,10 +1,9 @@
 # rtw8922ae: Realtek RTL8922AE (Wi-Fi 7)
 
 Driver per le schede PCIe `10ec:8922` e `10ec:892b`. **Non è provato su
-hardware reale** e **non registra una radio Wi-Fi**: porta la scheda fino al
-impostazione del canale 1 (20 MHz), poi si ferma, lo scrive nel registro,
-spegne la scheda e il probe restituisce un errore. Trasmissione e ricezione
-dei frame non sono scritte, quindi non ci sono scansione né collegamento.
+hardware reale.** Registra una radio Wi-Fi con i canali a 20 MHz di 2,4 e
+5 GHz e le velocità 802.11n, ma **mancano le calibrazioni della radio**:
+segnale e portata possono essere scarsi, o il collegamento non riuscire.
 
 È un driver a parte da `rtw8852be` perché la generazione del MAC ("BE") ha
 registri, caricamento del firmware, buffer, anelli PCIe e descrittori diversi.
@@ -30,8 +29,15 @@ registri, caricamento del firmware, buffer, anelli PCIe e descrittori diversi.
 13. percorsi TX/RX (`rtw8922a_bb_cfg_txrx_path`) e canale 1 in modalità
     MLO 2+0 (`rtw8922a_set_channel_help`, MAC, baseband con i guadagni del
     file del firmware, RF). Il codice accetta i canali a 20 MHz di 2,4 e
-    5 GHz, ma il driver imposta solo il canale 1. Poi le tabelle della
-    potenza di trasmissione (`rtw8922a_set_txpwr`).
+    5 GHz. Poi le tabelle della potenza di trasmissione
+    (`rtw8922a_set_txpwr`), riscritte a ogni cambio di canale;
+14. rapporto del PHY davanti ai frame (potenza del segnale), porta 0 e
+    comandi della stazione (`rtw89_mac_vif_init`);
+15. filtro di ricezione aperto e ascolto sui canali 1, 6 e 11 (200 ms
+    l'uno), con il conto dei frame sentiti;
+16. thread che interroga le code ogni 10 ms;
+17. calibrazioni: mancano, lo dice il registro;
+18. radio registrata nel kernel.
 
 ## Cosa manca
 
@@ -41,13 +47,8 @@ registri, caricamento del firmware, buffer, anelli PCIe e descrittori diversi.
   del file del firmware (`src/txpwr.rs`); SAR e guadagno d'antenna;
 - gli algoritmi di `rtw89_phy_dm_init` (DIG, CFO, EDCCA, diversità
   d'antenna);
-- l'uso degli anelli di trasmissione: descrittori (WD v2), anelli dei dati e
-  della gestione, rapporti di rilascio e controllo del tag dei buffer ci sono
-  (`src/desc.rs`, `src/pci.rs`), ma nessun frame viene ancora mandato; gli
-  interrupt;
-- l'uso dei comandi H2C di una stazione (ci sono tutti in `src/h2c.rs`, con
-  i test, ma nessuno viene ancora mandato; manca la security CAM: cifra il
-  kernel)
+- gli interrupt; la security CAM (cifra il kernel); l'esito della
+  trasmissione nei rapporti di rilascio non è usato;
 - 6 GHz, 40/80/160/320 MHz, MLO, Bluetooth coexistence, risparmio energetico.
 
 ## Differenze da Linux

@@ -1,7 +1,6 @@
 //! Realtek RTL8922AE (802.11be, Wi-Fi 7) PCIe driver, not tried on the
-//! card. It brings the card up as far as the baseband and radio tables and
-//! stops there: it does not set a channel, so it registers no Wi-Fi radio,
-//! and the probe returns an error saying so.
+//! card. It registers a radio of 20 MHz channels at 2.4 and 5 GHz (802.11n
+//! rates); the calibrations of the radio are not there yet.
 //!
 //! Stages, each logged, so that a run on the card tells how far it got:
 //!
@@ -17,7 +16,13 @@
 //!   9. PCIe after the MAC, the firmware's first commands;
 //!  10. baseband tables;
 //!  11. radio tables;
-//!  12. baseband settings and the IQK/DPK control table.
+//!  12. baseband settings and the IQK/DPK control table;
+//!  13. channel 1 and the transmit power;
+//!  14. the station's role, port 0;
+//!  15. listen on channels 1, 6 and 11;
+//!  16. the receive worker;
+//!  17. the calibrations (missing);
+//!  18. the radio registered with the kernel.
 //!
 //! The sequences follow the Linux v6.18 rtw89 driver; see ../README.md.
 
@@ -41,6 +46,7 @@ mod mac;
 mod pci;
 mod phy;
 mod power;
+mod radio;
 
 justdrv::driver! {
     name: "rtw8922ae",
@@ -197,8 +203,8 @@ fn warn(stage: u32, what: &str, e: Fail) {
     justdrv::warn!("stage {stage} failed: {what}: {} ({:#010x})", e.0, e.1);
 }
 
-/// Stages 4 to 12, with the card powered on and the rings allocated.
-fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> bool {
+/// Stages 5 to 13, with the card powered on and the rings allocated.
+fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> Option<radio::Up> {
     // 5. Buffers and DMA for the download.
     chip.set32(R_BE_HCI_FUNC_EN, B_BE_HCI_TXDMA_EN | B_BE_HCI_RXDMA_EN);
     chip.bb_preinit(0);
@@ -206,12 +212,12 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> boo
     chip.dmac_func_pre_en();
     if let Err(e) = chip.dle_init(&quota::DLFW, Some(quota::RUN.wde_quota[1])) {
         warn(5, "packet buffers for the download", e);
-        return false;
+        return None;
     }
     chip.hfc_init(false, true);
     if let Err(e) = chip.pci_pre_init(rings) {
         warn(5, "PCIe set-up", e);
-        return false;
+        return None;
     }
     justdrv::info!("stage 5: rings and download buffers ready");
 
@@ -220,11 +226,11 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> boo
         Ok(v) => justdrv::info!("stage 6: firmware {}.{}.{}.{} running (and the baseband processor's)", v[0], v[1], v[2], v[3]),
         Err(fwdl::Error::File(why)) => {
             justdrv::warn!("stage 6 failed: firmware file: {why}");
-            return false;
+            return None;
         }
         Err(fwdl::Error::Card(e)) => {
             justdrv::warn!("stage 6 failed: {} ({:#010x}), download status {}", e.0, e.1, chip.download_status());
-            return false;
+            return None;
         }
     }
 
@@ -246,7 +252,7 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> boo
         }
         Err(e) => {
             warn(7, "efuse read", e);
-            return false;
+            return None;
         }
     };
     let m = chip.mac_address();
@@ -264,7 +270,7 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> boo
     let r = chip.trx_init().and_then(|()| send(rings, &mut seq, &[h2c::notify_dbcc(true)]));
     if let Err(e) = r {
         warn(8, "MAC set-up", e);
-        return false;
+        return None;
     }
     chip.trx_init_late();
     justdrv::info!("stage 8: packet buffers, flow control, DMAC and both CMAC set up");
@@ -272,12 +278,12 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> boo
     // 9. PCIe after the MAC, the first commands.
     if let Err(e) = send(rings, &mut seq, &chip.feature_commands()) {
         warn(9, "block ack CAM command", e);
-        return false;
+        return None;
     }
     chip.pci_post_init();
     if let Err(e) = send(rings, &mut seq, &[h2c::ofld_cfg()]) {
         warn(9, "offload command", e);
-        return false;
+        return None;
     }
     justdrv::info!("stage 9: {} messages from the firmware so far", count_c2h(chip, rings));
 
@@ -288,35 +294,35 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> boo
         Ok(n) => justdrv::info!("stage 10: {n} baseband table entries written to both PHYs"),
         Err(e) => {
             warn(10, "baseband tables", e);
-            return false;
+            return None;
         }
     }
     match chip.rf_tables(rings, &mut seq, rfe) {
         Ok(n) => justdrv::info!("stage 11: {n} radio table entries written to both radios"),
         Err(e) => {
             warn(11, "radio tables", e);
-            return false;
+            return None;
         }
     }
     if let Err(e) = chip.bb_sethw_and_nctl(rfe) {
         warn(12, "IQK/DPK control table", e);
-        return false;
+        return None;
     }
     justdrv::info!("stage 12: baseband set up; {} messages from the firmware", count_c2h(chip, rings));
 
     // 13. Both radio paths, then channel 1 in the single link mode.
     chip.cfg_txrx_path(false);
-    let Some(chan) = Chan::new(1) else { return false };
+    let chan = Chan::new(1)?;
     if let Err(e) = chip.set_channel(chan, &gain) {
         warn(13, "channel setting", e);
-        return false;
+        return None;
     }
     if let Err(e) = chip.set_txpwr(chan, rfe) {
         warn(13, "transmit power", e);
-        return false;
+        return None;
     }
     justdrv::info!("stage 13: tuned to channel {} ({} MHz)", chan.num, chan.freq);
-    true
+    Some(radio::Up { seq, gain, rfe, mac: m })
 }
 
 /// Waits a moment and empties the receive queues; the count of the
@@ -398,18 +404,24 @@ fn probe(dev: &DeviceInfo) -> Status {
         power_off(&chip);
         return E_NOMEM;
     };
-    let up = bring_up(&chip, &mut rings, secure.as_ref());
-    if up {
-        justdrv::warn!(
-            "stopping here: frames are not sent or received, so no Wi-Fi radio is registered for this card (see the driver's README)"
-        );
+    let Some(up) = bring_up(&chip, &mut rings, secure.as_ref()) else {
+        stop(&chip);
+        return E_IO;
+    };
+    let radio = radio::Radio::new(chip, rings, up);
+    if !radio.prepare() {
+        stop(radio.chip());
+        return E_IO;
     }
-    // The DMA stopped before the rings are freed.
+    radio.start(dev)
+}
+
+/// Stops the DMA, which has to come before the rings are freed, and switches
+/// the card off.
+fn stop(chip: &Chip) {
     chip.disable_cpu();
     chip.pci_stop();
-    power_off(&chip);
-    drop(rings);
-    E_IO
+    power_off(chip);
 }
 
 fn power_off(chip: &Chip) {

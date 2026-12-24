@@ -50,6 +50,7 @@ pub const QSEL_B0_MGMT: u32 = 0x12;
 /// Hardware rates (enum rtw89_hw_rate).
 pub const RATE_CCK1: u32 = 0x0;
 pub const RATE_OFDM6: u32 = 0x4;
+pub const RATE_OFDM12: u32 = 0x6;
 
 /// struct rtw89_txwd_body_v2 and rtw89_txwd_info_v2.
 const WD_WORDS: usize = 16;
@@ -184,6 +185,8 @@ pub struct RxPacket {
     pub a1_match: bool,
     pub rate: u32,
     pub ppdu_cnt: u32,
+    /// The signal in dBm, when the PHY's report says one.
+    pub rssi: Option<i8>,
 }
 
 /// struct rtw89_rxdesc_short_v2 and _long_v2.
@@ -208,6 +211,10 @@ pub fn rx(buf: &[u8]) -> Option<RxPacket> {
     }
     let w3 = le32(buf, 16)?;
     let w4 = le32(buf, 20)?;
+    // rtw89_core_update_rx_status_by_ppdu's short form: quarters of a dB
+    // above -110 dBm, in the eight bytes in front of the shift.
+    let rssi = (phy_rpt == 8).then(|| le32(buf, 4 + rxd)).flatten().map(|w| (w & 0xFFF) as u16);
+    let rssi = rssi.filter(|&r| r > 1 && r >> 2 <= 110).map(|r| ((r >> 2) as i16 - 110) as i8);
     Some(RxPacket {
         kind: (w0 >> 24) & 0x3F,
         at,
@@ -218,6 +225,7 @@ pub fn rx(buf: &[u8]) -> Option<RxPacket> {
         a1_match: w3 & 1 << 10 != 0,
         rate: w4 >> 20,
         ppdu_cnt: (w4 >> 8) & 0x7,
+        rssi,
     })
 }
 
@@ -287,6 +295,12 @@ mod tests {
         let p = rx(&b).unwrap();
         assert_eq!((p.kind, p.at, p.len, p.rate, p.ppdu_cnt), (RX_WIFI, 52, 30, 0x10F, 5));
         assert!(p.hw_dec && p.a1_match && !p.crc_err && !p.icv_err);
+        assert_eq!(p.rssi, None);
+        // 60 dB and a half above -110 dBm; the other bits are not ours.
+        b[44..48].copy_from_slice(&(242u32 | 0xF000).to_le_bytes());
+        assert_eq!(rx(&b).unwrap().rssi, Some(-50));
+        b[44..48].copy_from_slice(&(444u32).to_le_bytes());
+        assert_eq!(rx(&b).unwrap().rssi, None);
         assert_eq!(rx_tag(&b), 7);
         assert_eq!((next_tag(0), next_tag(7), next_tag(0x1FFF)), (1, 8, 1));
     }
