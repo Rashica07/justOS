@@ -27,17 +27,20 @@ diff --git a/dlls/dcomp/dcomp.spec b/dlls/dcomp/dcomp.spec
 diff --git a/dlls/dcomp/dcomp_private.h b/dlls/dcomp/dcomp_private.h
 --- a/dlls/dcomp/dcomp_private.h
 +++ b/dlls/dcomp/dcomp_private.h
-@@ -96,6 +96,16 @@
+@@ -96,6 +96,19 @@
  void compose_device(IUnknown *device);
  void layout_window(HWND hwnd);
  
 +DEFINE_GUID(IID_shared_device, 0x28d6ad3d, 0xee2a, 0x4bcd, 0x94,0x19, 0x7d,0x54,0x80,0x04,0x35,0xb1);
 +/* a documented one: Device2 with thirteen effects */
 +DEFINE_GUID(IID_composition_device3, 0x0987cb06, 0xf916, 0x48bf, 0x8d,0x35, 0xce,0x76,0x41,0x78,0x1b,0xd9);
++DEFINE_GUID(IID_shared_commits, 0x6b556968, 0x2d25, 0x11e2, 0x99,0xf6, 0x8b,0xc3,0x60,0x88,0x70,0x9b);
 +DEFINE_GUID(IID_shared_visuals, 0xd14b6158, 0xc3fa, 0x4bce, 0x9c,0x1f, 0xb6,0x1d,0x86,0x65,0xea,0xb0);
 +DEFINE_GUID(IID_shared_visual, 0x2c4eef28, 0x1bc0, 0x4736, 0xb7,0xdd, 0xb6,0x26,0x92,0xf9,0xbd,0x67);
 +HRESULT shared_visual_open(const WCHAR *name, IDCompositionVisual3 **out);
 +HRESULT shared_target_open(IUnknown *device, const WCHAR *name, IDCompositionTarget **out);
++void shared_device_committed(IUnknown *device);
++void shared_device_gone(IUnknown *device);
 +HRESULT shared_device_create(IUnknown *device, REFIID iid, void **out);
 +void trace_argument(unsigned int index, ULONG_PTR arg);
 +
@@ -52,12 +55,36 @@ diff --git a/dlls/dcomp/device.c b/dlls/dcomp/device.c
              || IsEqualGUID(iid, &IID_IDCompositionDesktopDevice)))
          *out = &device->IDCompositionDesktopDevice_iface;
 +    else if (IsEqualGUID(iid, &IID_shared_device) || IsEqualGUID(iid, &IID_shared_visuals)
-+            || (!device->first && IsEqualGUID(iid, &IID_composition_device3)))
++            || IsEqualGUID(iid, &IID_shared_commits) || (!device->first && IsEqualGUID(iid, &IID_composition_device3)))
 +        return shared_device_create((IUnknown *)&device->IDCompositionDesktopDevice_iface, iid, out);
      else
      {
          FIXME("%s not implemented.\n", debugstr_guid(iid));
-@@ -599,6 +602,10 @@
+@@ -138,6 +141,7 @@
+ 
+     if (!refcount)
+     {
++        shared_device_gone((IUnknown *)device);
+         if (device->rendering_device) IUnknown_Release(device->rendering_device);
+         free(device);
+     }
+@@ -198,6 +202,7 @@
+ {
+     TRACE("iface %p.\n", iface);
+     compose_device((IUnknown *)impl_from_IDCompositionDevice(iface));
++    shared_device_committed((IUnknown *)impl_from_IDCompositionDevice(iface));
+     return S_OK;
+ }
+ 
+@@ -377,6 +382,7 @@
+ {
+     TRACE("iface %p.\n", iface);
+     compose_device((IUnknown *)impl_from_IDCompositionDesktopDevice(iface));
++    shared_device_committed((IUnknown *)impl_from_IDCompositionDesktopDevice(iface));
+     return S_OK;
+ }
+ 
+@@ -599,6 +605,10 @@
  HRESULT WINAPI dcomp_undocumented(void *p1, void *p2, void *p3, void *p4)
  {
      FIXME("%p, %p, %p, %p.\n", p1, p2, p3, p4);
@@ -336,7 +363,7 @@ diff --git a/dlls/dcomp/shared.c b/dlls/dcomp/shared.c
 new file mode 100644
 --- /dev/null
 +++ b/dlls/dcomp/shared.c
-@@ -0,0 +1,258 @@
+@@ -0,0 +1,325 @@
 +/*
 + * What the Windows App SDK's own compositor shares with this one
 + *
@@ -477,6 +504,16 @@ new file mode 100644
 +
 +static HRESULT probe_create(IUnknown *device, const GUID *iid, unsigned int known, const char *name, void **out);
 +
++/* The pointer a device's commits come with. */
++static IUnknown *commit_device(IUnknown *device)
++{
++    IUnknown *first;
++
++    if (FAILED(IUnknown_QueryInterface(device, &IID_IDCompositionDevice, (void **)&first))) return device;
++    IUnknown_Release(first);
++    return first;
++}
++
 +/* The object that a shared handle stands for. */
 +static HRESULT open_shared(IUnknown *device, const WCHAR *name, REFIID iid, void **out)
 +{
@@ -484,11 +521,61 @@ new file mode 100644
 +    HRESULT hr;
 +
 +    TRACE("%s, %s.\n", debugstr_w(name), debugstr_guid(iid));
-+    if (IsEqualGUID(iid, &IID_IDCompositionTarget)) return shared_target_open(device, name, (IDCompositionTarget **)out);
++    if (IsEqualGUID(iid, &IID_IDCompositionTarget))
++        return shared_target_open(commit_device(device), name, (IDCompositionTarget **)out);
 +    if (FAILED(hr = shared_visual_open(name, &visual))) return hr;
 +    if (FAILED(hr = IDCompositionVisual3_QueryInterface(visual, iid, out))) FIXME("No %s.\n", debugstr_guid(iid));
 +    IDCompositionVisual3_Release(visual);
 +    return hr;
++}
++
++/* The events that say that what a device committed is drawn. */
++struct commit_event
++{
++    struct list entry;
++    IUnknown *device;
++    HANDLE event;
++};
++
++static struct list commit_events = LIST_INIT(commit_events);
++
++void shared_device_committed(IUnknown *device)
++{
++    struct commit_event *e;
++
++    EnterCriticalSection(&dcomp_cs);
++    LIST_FOR_EACH_ENTRY(e, &commit_events, struct commit_event, entry) if (e->device == device) SetEvent(e->event);
++    LeaveCriticalSection(&dcomp_cs);
++}
++
++static void set_commit_event(IUnknown *device, HANDLE event)
++{
++    struct commit_event *e, *next;
++    HANDLE copy = NULL;
++
++    if (event && !DuplicateHandle(GetCurrentProcess(), event, GetCurrentProcess(), &copy, 0, FALSE, DUPLICATE_SAME_ACCESS))
++        return;
++    EnterCriticalSection(&dcomp_cs);
++    LIST_FOR_EACH_ENTRY_SAFE(e, next, &commit_events, struct commit_event, entry)
++    {
++        if (e->device != device) continue;
++        list_remove(&e->entry);
++        CloseHandle(e->event);
++        free(e);
++    }
++    if (copy && (e = calloc(1, sizeof(*e))))
++    {
++        e->device = device;
++        e->event = copy;
++        list_add_tail(&commit_events, &e->entry);
++    }
++    else if (copy) CloseHandle(copy);
++    LeaveCriticalSection(&dcomp_cs);
++}
++
++void shared_device_gone(IUnknown *device)
++{
++    set_commit_event(device, NULL);
 +}
 +
 +static BOOL is_out(ULONG_PTR arg)
@@ -522,6 +609,12 @@ new file mode 100644
 +    if (!strcmp(shared->name, "device") && method == 46 && is_out(args[0]))
 +        return probe_create(device, &IID_IUnknown, 0, "batch query", (void **)args[0]);
 +    if (!strcmp(shared->name, "batch query")) return S_OK;
++
++    if (!strcmp(shared->name, "commits") && args[0] && args[0] < 0x10000 && !(args[0] & 3))
++    {
++        set_commit_event(commit_device(device), (HANDLE)args[0]);
++        return S_OK;
++    }
 +
 +    /* A handle, what is wanted of it, and where it goes. */
 +    if (args[0] && args[0] < 0x10000 && shared_handle_name((HANDLE)args[0], name))
@@ -591,6 +684,7 @@ new file mode 100644
 +HRESULT shared_device_create(IUnknown *device, REFIID iid, void **out)
 +{
 +    if (IsEqualGUID(iid, &IID_shared_visuals)) return probe_create(device, iid, 0, "shared visuals", out);
++    if (IsEqualGUID(iid, &IID_shared_commits)) return probe_create(device, iid, 0, "commits", out);
 +    if (IsEqualGUID(iid, &IID_composition_device3))
 +        return probe_create(device, iid, sizeof(IDCompositionDevice2Vtbl) / sizeof(void *), "device 3, effect", out);
 +    return probe_create(device, iid, sizeof(IDCompositionDesktopDeviceVtbl) / sizeof(void *), "device", out);
