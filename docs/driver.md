@@ -228,6 +228,7 @@ funzioni sicure:
 | interruzioni | `irq_attach`, `irq_detach` per la linea classica; `irq_attach_msi` per MSI-X o MSI; `irq_attach_any` prova MSI e ripiega sulla linea |
 | attese | `Event`: un thread aspetta (con un limite di tempo) che un altro thread o un gestore di interruzione lo svegli |
 | dispositivi figli | `device_add`, `device_remove` (per i driver di bus, come quelli USB) |
+| domini PCI | `pci_domain_add` con un `PciDomain`: per un driver di bus che ha dietro di sé uno spazio di configurazione PCI proprio (Intel VMD). Il driver dà la lettura e la scrittura di un dword; le funzioni aggiunte con `device_add` (`BUS_PCI`, `location = dominio << 16 \| bus/dispositivo/funzione`) sono poi dispositivi PCI come gli altri, con `pci_read`, `pci_write` e `irq_attach_msi` |
 | tempo e thread | `time_ms`, `sleep_ms`, `yield_now`, `wait_until`, `spawn` |
 | sincronizzazione | `IrqLock` (spinlock con interruzioni spente), `Mutex` |
 | dischi | `block_register` con un `BlockDesc` (lettura, scrittura, flush) |
@@ -291,6 +292,29 @@ c'è), toglie il muto e mette il guadagno a 0 dB lungo il percorso, e usa
 il primo stream d'ingresso del controller a 48 kHz, 16 bit, stereo. In
 QEMU lo provano `hda-duplex` e `hda-micro`, che hanno un ingresso;
 `hda-output` no, e la scheda resta solo d'uscita.
+
+Dalla 1.5.0 `hda` guarda le prese del codec analogico (`src/jack.rs`).
+La configurazione predefinita di ogni pin dice cos'è (altoparlante,
+cuffie, linea, microfono) e come è collegato (presa, saldato dentro,
+niente); una presa il cui pin sa sentire la presenza, senza il bit «non
+rilevare», viene sorvegliata. Il codec avvisa con le risposte non
+richieste (SET_UNSOLICITED_ENABLE, voci del RIRB marcate, GCTL.UNSOL) e
+il driver guarda comunque ogni secondo, ogni cinque quando ha visto che
+il codec avvisa. Con le cuffie inserite tacciono gli altoparlanti e
+l'uscita di linea, con la linea inserita gli altoparlanti; il microfono
+nella presa vince su quello interno. Si cambia senza schiocchi: prima si
+ammutolisce l'amplificatore di ogni pin che cambia, poi si spegne quello
+che va e si accende quello che viene, poi si toglie il muto. Lo stesso
+controllo si fa all'avvio e al risveglio. La scelta è dentro la scheda:
+le uscite viste dal mixer restano le stesse, quindi delle cuffie
+Bluetooth che hanno preso il suono lo tengono, e il suono sui monitor non
+cambia. Le regole sono quelle di Linux (`hda_generic.c`, `hda_jack.c`,
+i verbi da `include/sound/hda_verbs.h`), la logica è provata sul computer
+di sviluppo con le configurazioni dei pin di `patch_realtek.c`; **non
+provato su hardware vero**, e l'`hda` di QEMU non ha prese da inserire.
+Mancano: le correzioni per singolo portatile (le prese combinate che il
+firmware dichiara senza rilevamento o non collegate, gli amplificatori
+comandati da GPIO o da coefficienti del codec), più codec analogici.
 
 Dalla 1.3.0 `hda` suona anche dai monitor HDMI e DisplayPort
 (`src/hdmi.rs`). Il codec della scheda grafica ha un pin per presa e dice,
@@ -778,8 +802,15 @@ Lo stack del kernel tiene un controller alla volta e offre:
   dai loro tasti (la notifica VOLUME_CHANGED) il volume di sistema le segue;
 - il microfono delle cuffie (HFP 1.8, noi siamo l'audio gateway): il record
   SDP sul canale RFCOMM 1, RFCOMM sul PSM 3, i comandi AT della service
-  level connection (BRSF, CIND, CMER, CHLD; gli altri ricevono OK), poi un link SCO
-  (CVSD a 8 kHz, pacchetti HV1-HV3 ed EV3) quando un programma registra:
+  level connection (BRSF, BAC, CIND, CMER, CHLD; gli altri ricevono OK), poi un link
+  SCO quando un programma registra. La voce è a banda larga (mSBC, 16 kHz)
+  se il controller ha eSCO e porta dati trasparenti (Read Local Supported
+  Features) e le cuffie negoziano i codec e lo elencano: prima del link si
+  propone (+BCS), si aspetta AT+BCS e si apre un eSCO trasparente (T2, poi
+  T1); il codec (`justsbc::msbc`) è nel kernel, con l'intestazione H2 e il
+  numero di sequenza, frame da 57 byte in pacchetti da 60, e i frame persi
+  o rovinati sono coperti ripetendo l'ultimo buono sempre più piano.
+  Altrimenti, o se qualcosa va storto, CVSD a 8 kHz (pacchetti HV1-HV3).
   `btusb` lo passa sull'interfaccia isocrona del controller (`voice.rs`) e
   le cuffie diventano l'ingresso "Bluetooth headset";
 - il controllo di flusso ACL: i pacchetti aspettano in una coda e partono
@@ -791,8 +822,15 @@ Il servizio `just.bluetooth` lo apre alle app (con il permesso
 *Bluetooth*), il comando `bt` alla shell, *Impostazioni → Bluetooth* e il
 riquadro del centro di controllo all'utente.
 
-Manca: altri codec (AAC, aptX, mSBC per la voce a 16 kHz), più controller
+Manca: altri codec (AAC, aptX, LC3 per la voce a 32 kHz), più controller
 insieme, più cuffie insieme.
+
+mSBC è provato solo per il codec, sul computer di sviluppo (andata e
+ritorno, perdite, e nei due sensi con quello di FFmpeg): la negoziazione e
+il link non sono mai stati eseguiti, né con l'emulatore (le sue cuffie sono
+ancora solo CVSD) né con hardware vero. Con un adattatore che ha
+l'impostazione isocrona 6 `btusb` la usa, se no la 1; l'impostazione 3 che
+Linux preferisce su alcuni Realtek non è usata.
 
 `make test-bt` lo prova senza Bluetooth: `scripts/btemu.py` è un
 RTL8852BU finto che QEMU collega al suo xHCI con `usb-redir` (il
@@ -1009,6 +1047,7 @@ della scheda non funzionano.
 | `ata` | controller IDE/PATA | provato |
 | `ahci` | controller SATA AHCI (qualunque marca, per classe PCI) | provato; trova anche i dischi che il firmware non ha avviato (provato in QEMU) |
 | `nvme` | dischi NVMe (per classe PCI) | provato |
+| `vmd` | Intel VMD (`8086:9a0b`, `467f`, `4c3d`, `a77f`, `7d0b`, `ad0b`, `201d`, `28c0`): l'SSD NVMe che molti portatili tengono dietro questa funzione | scritto, provato contro uno spazio di configurazione finto (`cargo test -p vmd --lib`); non provato su hardware vero |
 | `ufs` | memorie UFS saldate di portatili e tablet economici (per classe PCI) | provato solo in QEMU: due unità con settori da 4 KiB, lettura, scrittura e sospensione, sempre alla velocità lenta del collegamento (QEMU non emula quella alta); mai su un chip vero. L'installazione riesce, ma l'avvio da UFS non è provato: il firmware UEFI di QEMU non lo sa fare |
 | `virtioblk` | dischi virtio (interfaccia legacy e moderna) | provato |
 | `virtioscsi` | dischi di macchine virtuali dietro un controller virtio SCSI (il predefinito di Proxmox), interfaccia vecchia e moderna | provato: avvio da BIOS e UEFI, più dischi, settori da 4 KiB, un disco da 3 TB, sospensione; non usa i lettori CD né i dischi collegati a macchina accesa |
@@ -1055,7 +1094,7 @@ della scheda non funzionano.
 | `i2chid` | touchpad, touchscreen, tastiere e mouse HID su I²C (`PNP0C50`): touchpad di precisione di Windows con i gesti | provato su un touchpad simulato; sull'hardware vero non verificato |
 | `sdhci` | lettori di schede SD/MMC standard (per classe PCI): Intel, O2 Micro, Ricoh, AMD, Genesys GL9750/GL9755/GL9763E/GL9767 | provato con ADMA2, SDMA e senza DMA, schede SD e SDHC; i Genesys usano la stessa interfaccia (25 MHz, l'ultimo descrittore ADMA chiude), non provati su hardware |
 | `rtsx` | lettori di schede Realtek su PCIe: RTS5209, RTS5227, RTS522A, RTS5229, RTS5249, RTS524A, RTS525A, RTS5260, RTS5261, RTS5228, RTS5264, RTL8411, RTL8411B, RTL8402 (SD, SDHC/SDXC, MMC) | scritto per intero (buffer dei comandi del chip, PLL a spettro espanso, alimentazione della scheda per ogni famiglia, DMA con tabella scatter-gather, bus a 4 bit a 25 MHz, sospensione); niente interruzioni, il driver interroga lo stato. Non provato su hardware |
-| `hda` | audio HD Intel (per classe PCI), codec Realtek, Conexant, IDT, VIA, Cirrus | provato con uscita di linea e altoparlante, e la registrazione da microfono e ingresso di linea (`hda-duplex`); sui codec veri non verificato. Suono dai monitor HDMI e DisplayPort: provato con un codec finto, mai su una scheda vera |
+| `hda` | audio HD Intel (per classe PCI), codec Realtek, Conexant, IDT, VIA, Cirrus | provato con uscita di linea e altoparlante, e la registrazione da microfono e ingresso di linea (`hda-duplex`); sui codec veri non verificato. Rilevamento delle prese (cuffie, linea, microfono): provato solo con un codec finto. Suono dai monitor HDMI e DisplayPort: provato con un codec finto, mai su una scheda vera |
 | `ac97` | audio AC'97 Intel ICH, SiS, nVidia, AMD | provato (82801AA) |
 | `virtiosound` | audio virtio delle macchine virtuali (`1af4:1059`) | provato in QEMU: riproduzione, microfono, sospensione; usa la prima uscita e il primo ingresso a 16 bit |
 | `bochsvga` | schermo di QEMU (VGA standard, bochs-display), Bochs, VirtualBox VBoxVGA, QXL | provato in QEMU |

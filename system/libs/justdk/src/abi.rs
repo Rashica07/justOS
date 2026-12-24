@@ -777,6 +777,11 @@ pub struct KernelApi {
     /// see it as a Linux nouveau render node. The descriptor lives as long as
     /// the driver.
     pub nouveau_register: unsafe extern "C" fn(device: u32, desc: *const NouveauDesc) -> Status,
+    // PCI domains
+    /// Makes the PCI domain behind bus driver `device`'s hardware known (see
+    /// [`PciDomain`]); returns its number, from 1. The kernel copies
+    /// `domain`, whose functions must stay loaded for good.
+    pub pci_domain_add: unsafe extern "C" fn(device: u32, domain: *const PciDomain) -> Status,
 }
 
 // ----------------------------------------------------------------------------
@@ -1174,6 +1179,39 @@ pub struct PowerHooks {
 // SAFETY: the context belongs to the driver, which only uses it from its
 // own hooks.
 unsafe impl Send for PowerHooks {}
+
+// ----------------------------------------------------------------------------
+// PCI domains behind a bus driver
+
+/// [`PciDomain::msi_entry`]: the devices' message interrupts go to the
+/// processor like those of any other PCI device.
+pub const PCI_MSI_DIRECT: u32 = u32::MAX;
+
+/// Reads or writes the dword at `offset` (below 256) of the configuration
+/// space of the function at `bdf` (bus << 8 | slot << 3 | function). May be
+/// called with interrupts off.
+pub type PciDomainRead = unsafe extern "C" fn(ctx: *mut c_void, bdf: u32, offset: u16) -> u32;
+pub type PciDomainWrite = unsafe extern "C" fn(ctx: *mut c_void, bdf: u32, offset: u16, value: u32);
+
+/// A PCI domain the kernel cannot reach by itself (behind an Intel VMD). Its
+/// functions are added with `KernelApi::device_add` as `BUS_PCI` devices
+/// with `location = domain << 16 | bdf` and then are PCI devices like any
+/// other: `pci_read`, `pci_write` and `irq_attach_msi` work on them.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct PciDomain {
+    pub ctx: *mut c_void,
+    pub read: PciDomainRead,
+    pub write: PciDomainWrite,
+    /// [`PCI_MSI_DIRECT`], or the entry of the bus driver's own MSI-X table
+    /// that the hardware raises for every message of the domain's devices
+    /// (they are addressed to that entry); the kernel then runs the
+    /// handlers.
+    pub msi_entry: u32,
+}
+
+// SAFETY: the context belongs to the driver, whose functions lock it.
+unsafe impl Send for PciDomain {}
 
 /// What a module tells the kernel about itself.
 #[repr(C)]

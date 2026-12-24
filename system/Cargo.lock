@@ -187,7 +187,7 @@ dependencies = [
 
 [[package]]
 name = "hda"
-version = "1.4.0"
+version = "1.5.0"
 dependencies = [
  "justdrv",
 ]
@@ -743,6 +743,13 @@ version = "1.0.0"
 dependencies = [
  "justdrv",
  "justvirtio",
+]
+
+[[package]]
+name = "vmd"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
 ]
 
 [[package]]

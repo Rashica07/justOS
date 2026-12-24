@@ -219,7 +219,16 @@ impl Manager {
     /// devices got a driver.
     fn configure(&mut self) -> usize {
         let mut bound = 0;
-        for d in dev::list() {
+        // In id order, also the devices a probe adds meanwhile: a disk behind
+        // a bus driver (Intel VMD) is found in the same pass.
+        let mut queue = alloc::collections::VecDeque::new();
+        let mut last = 0;
+        loop {
+            if queue.is_empty() {
+                queue.extend(dev::list().into_iter().filter(|n| n.info.id > last));
+                last = queue.back().map_or(last, |d| d.info.id);
+            }
+            let Some(d) = queue.pop_front() else { break };
             if d.has_driver() || !d.needs_driver() {
                 continue;
             }
