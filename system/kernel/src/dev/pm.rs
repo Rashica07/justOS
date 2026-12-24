@@ -92,6 +92,10 @@ pub fn resume_devices() {
         } else if crate::time::uptime_ms() - started > 500 {
             crate::debug!("sleep", "{} took {} ms to wake up", describe(e.device), crate::time::uptime_ms() - started);
         }
+        // The devices behind a bus driver can be reached again.
+        for domain in super::pci::domains_of(e.device) {
+            super::irq::restore_msi_of(domain);
+        }
     }
 }
 

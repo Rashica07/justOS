@@ -323,6 +323,14 @@ unsafe extern "C" fn api_nouveau_register(device: u32, desc: *const justdk::Nouv
     }
 }
 
+unsafe extern "C" fn api_pci_domain_add(device: u32, domain: *const PciDomain) -> Status {
+    if domain.is_null() || pci_location(device).is_none() {
+        return E_INVAL;
+    }
+    // SAFETY: the module passes a valid description for the call's duration.
+    dev::pci::add_domain(device, unsafe { *domain }) as Status
+}
+
 unsafe extern "C" fn api_gpu_register(device: u32, desc: *const GpuDesc) -> Status {
     if desc.is_null() {
         return E_INVAL;
@@ -502,4 +510,5 @@ pub static KERNEL_API: KernelApi = KernelApi {
     audio_state: api_audio_state,
     i915_hwconfig: api_i915_hwconfig,
     nouveau_register: api_nouveau_register,
+    pci_domain_add: api_pci_domain_add,
 };

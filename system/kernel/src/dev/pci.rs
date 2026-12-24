@@ -3,7 +3,7 @@
 use crate::arch::cpu::{inl, outl};
 use crate::sync::IrqLock;
 use alloc::vec::Vec;
-use justdk::{DeviceInfo, Resource, BUS_PCI, IRQ_NONE, RES_64BIT, RES_IO, RES_MEMORY, RES_PREFETCH};
+use justdk::{DeviceInfo, PciDomain, Resource, BUS_PCI, IRQ_NONE, RES_64BIT, RES_IO, RES_MEMORY, RES_PREFETCH};
 
 static CONFIG: IrqLock<()> = IrqLock::new(());
 /// BARs already sized, by location and vendor/device id. Sizing turns the
@@ -15,14 +15,48 @@ fn address(loc: u32, off: u16) -> u32 {
     0x8000_0000 | loc << 8 | (off as u32 & 0xFC)
 }
 
-/// `loc` is bus << 8 | slot << 3 | function.
+/// PCI domains that bus drivers reach (domain 1 first), with the device that
+/// owns each.
+static DOMAINS: IrqLock<Vec<(u32, PciDomain)>> = IrqLock::new(Vec::new());
+
+/// Adds the domain behind `device`; returns its number (from 1), which is
+/// bits 16 and up of its functions' locations.
+pub fn add_domain(device: u32, domain: PciDomain) -> u32 {
+    let mut d = DOMAINS.lock();
+    d.push((device, domain));
+    d.len() as u32
+}
+
+/// The owner and access functions of the domain of `loc`, unless it is 0.
+pub fn domain(number: u32) -> Option<(u32, PciDomain)> {
+    DOMAINS.lock().get(number.checked_sub(1)? as usize).copied()
+}
+
+/// The domains a device owns.
+pub fn domains_of(device: u32) -> Vec<u32> {
+    DOMAINS.lock().iter().enumerate().filter(|(_, d)| d.0 == device).map(|(i, _)| i as u32 + 1).collect()
+}
+
+/// `loc` is bus << 8 | slot << 3 | function, plus domain << 16 for a
+/// function a bus driver reaches.
 pub fn read32(loc: u32, off: u16) -> u32 {
+    if loc >> 16 != 0 {
+        // SAFETY: the driver's own function with its own context.
+        return domain(loc >> 16).map_or(u32::MAX, |(_, d)| unsafe { (d.read)(d.ctx, loc & 0xFFFF, off & 0xFC) });
+    }
     let _g = CONFIG.lock();
     outl(0xCF8, address(loc, off));
     inl(0xCFC)
 }
 
 pub fn write32(loc: u32, off: u16, v: u32) {
+    if loc >> 16 != 0 {
+        if let Some((_, d)) = domain(loc >> 16) {
+            // SAFETY: the driver's own function with its own context.
+            unsafe { (d.write)(d.ctx, loc & 0xFFFF, off & 0xFC, v) };
+        }
+        return;
+    }
     let _g = CONFIG.lock();
     outl(0xCF8, address(loc, off));
     outl(0xCFC, v);
