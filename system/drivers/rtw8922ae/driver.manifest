@@ -1,0 +1,11 @@
+# Realtek RTL8922AE (802.11be, Wi-Fi 7) PCIe cards. The driver brings the
+# card up as far as loading the radio tables and then stops: it does not
+# register a Wi-Fi radio. Not tried on real hardware; see
+# system/drivers/rtw8922ae/README.md.
+name        = rtw8922ae
+version     = 0.1.0
+class       = network
+description = Realtek RTL8922AE Wi-Fi 7 card (bring-up only)
+author      = justOS
+match       = pci 10ec:8922
+match       = pci 10ec:892b
