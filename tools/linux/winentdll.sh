@@ -169,7 +169,7 @@
 #    under a finger (there are none), which Paint.NET calls for each window;
 #  - winui3-windows-zz-own-message.patch: a message sent to a window of the
 #    same thread, as WinUI's queues wake themselves, waits its turn;
-#    after function 2582 of user32, for a timer;
+#    ScheduleDispatchNotification (user32's 2582) answers as on Windows;
 #  - winui3-windows-zz-start.patch: what WinUI asks for as a program starts:
 #    CoreApplication, the program's languages, whether there is a keyboard
 #    (twinapi.appcore, windows.globalization, windows.ui);
@@ -190,6 +190,8 @@
 #    (the buttons of WinUI's title bar);
 #  - d3d11-zz-creation-flags.patch: a graphics device says how it was made (WinUI
 #    asks before it draws);
+#  - winui3-windows-zz-point-dpi.patch: a point of the screen in another DPI
+#    awareness (WinUI's title bar);
 #  - winui3-windows-zz-ports.patch: the context sent with an ALPC request comes
 #    back with its reply; WINEDEBUG=+alpc shows the messages;
 #  - winui3-windows-waits.patch: a wait completion packet lets its object go
