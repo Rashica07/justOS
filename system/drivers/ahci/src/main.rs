@@ -18,7 +18,7 @@ use core::ffi::c_void;
 
 justdrv::driver! {
     name: "ahci",
-    version: "1.1.0",
+    version: "1.1.1",
     probe: probe,
 }
 
@@ -194,24 +194,23 @@ impl Port {
         self.write(P_IS, u32::MAX);
         self.write(P_CI, 1);
         let mut failed = false;
-        let done = justdrv::wait_until(10_000, || {
+        // A flush after a long copy can need many seconds (Linux allows 30 too).
+        let done = justdrv::wait_until(30_000, || {
             if self.read(P_IS) & (1 << 30) != 0 {
                 failed = true; // task file error
                 return true;
             }
             self.read(P_CI) & 1 == 0
         });
-        if failed || self.read(P_TFD) & 1 != 0 {
-            justdrv::warn!("command {cmd:#x} failed (TFD {:#x})", self.read(P_TFD));
+        if failed || !done || self.read(P_TFD) & 1 != 0 {
+            let how = if done { "failed" } else { "did not complete" };
+            justdrv::warn!("command {cmd:#x} {how} (TFD {:#x})", self.read(P_TFD));
             // Recover the port for the next command.
             self.stop();
             self.write(P_SERR, u32::MAX);
             self.write(P_IS, u32::MAX);
             self.start();
-            return E_IO;
-        }
-        if !done {
-            return E_TIMEOUT;
+            return if done { E_IO } else { E_TIMEOUT };
         }
         OK
     }

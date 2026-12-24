@@ -18,7 +18,7 @@ use core::ffi::c_void;
 
 justdrv::driver! {
     name: "nvme",
-    version: "1.1.0",
+    version: "1.1.1",
     probe: probe,
 }
 
@@ -33,6 +33,9 @@ const REG_ACQ: usize = 0x30;
 const QUEUE_DEPTH: u16 = 32;
 const PAGE: usize = 4096;
 const BOUNCE_PAGES: usize = 16; // 64 KiB per transfer
+/// How long a command may take, in ms: a flush after a long copy can need
+/// many seconds (Linux allows 30 too).
+const COMMAND_MS: u64 = 30_000;
 
 struct Queue {
     sq: Dma,
@@ -42,6 +45,9 @@ struct Queue {
     phase: bool,
     id: u16,
     cid: u16,
+    /// A command never completed: its completion may still arrive and its
+    /// transfer still touch the buffer, so nothing more is sent before a reset.
+    stuck: bool,
 }
 
 struct Controller {
@@ -83,6 +89,7 @@ impl Queue {
             phase: true,
             id,
             cid: 0,
+            stuck: false,
         })
     }
 
@@ -93,6 +100,7 @@ impl Queue {
         self.sq_tail = 0;
         self.cq_head = 0;
         self.phase = true;
+        self.stuck = false;
     }
 }
 
@@ -134,6 +142,9 @@ impl Controller {
 
     /// Submits a command and polls for its completion.
     fn run(regs: &Mmio, stride: usize, q: &mut Queue, c: Command) -> Result<u32, Status> {
+        if q.stuck {
+            return Err(E_IO);
+        }
         q.cid = q.cid.wrapping_add(1);
         let at = q.sq_tail as usize * 64;
         for i in 0..16 {
@@ -151,7 +162,9 @@ impl Controller {
 
         let entry = q.cq_head as usize * 16;
         let phase = q.phase;
-        if !justdrv::wait_until(5000, || (q.cq.read::<u16>(entry + 14) & 1 != 0) == phase) {
+        if !justdrv::wait_until(COMMAND_MS, || (q.cq.read::<u16>(entry + 14) & 1 != 0) == phase) {
+            justdrv::warn!("command {:#x} did not complete", c.opcode);
+            q.stuck = true;
             return Err(E_TIMEOUT);
         }
         let result = q.cq.read::<u32>(entry);

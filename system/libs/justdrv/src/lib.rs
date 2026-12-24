@@ -892,6 +892,18 @@ pub fn nouveau_register(device: u32, desc: &'static NouveauDesc) -> Status {
     unsafe { (api().nouveau_register)(device, desc) }
 }
 
+/// Makes the PCI domain behind `device` known to the kernel (see
+/// [`PciDomain`]); returns its number (from 1) or an error. The module must
+/// stay loaded from then on.
+pub fn pci_domain_add(device: u32, domain: &PciDomain) -> Status {
+    // An older kernel's table ends before this entry.
+    if (api().size as usize) < core::mem::offset_of!(KernelApi, pci_domain_add) + core::mem::size_of::<usize>() {
+        return E_UNSUPPORTED;
+    }
+    // SAFETY: kernel call; the kernel copies the description.
+    unsafe { (api().pci_domain_add)(device, domain) }
+}
+
 /// Registers a camera; returns its number or an error.
 pub fn camera_register(device: u32, desc: &'static CameraDesc) -> Status {
     // SAFETY: kernel call with a valid descriptor.

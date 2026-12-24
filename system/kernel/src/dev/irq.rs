@@ -18,6 +18,10 @@ enum Handler {
 struct Entry {
     owner: u32,
     handler: Handler,
+    /// The owner's PCI domain (0 for the processor's own buses).
+    domain: u32,
+    /// The entry of the owner's MSI-X table that is used.
+    slot: u16,
 }
 
 // SAFETY: driver contexts are only used by their own handler.
@@ -30,14 +34,14 @@ static COUNTS: IrqLock<[u64; 16]> = IrqLock::new([0; 16]);
 pub const KERNEL: u32 = 0;
 
 pub fn attach_kernel(irq: u8, handler: fn()) {
-    attach(irq, Entry { owner: KERNEL, handler: Handler::Kernel(handler) });
+    attach(irq, Entry { owner: KERNEL, handler: Handler::Kernel(handler), domain: 0, slot: 0 });
 }
 
 pub fn attach_driver(device: u32, irq: u8, handler: IrqHandler, ctx: *mut c_void) -> bool {
     if irq >= 16 || irq == 2 {
         return false;
     }
-    attach(irq, Entry { owner: device, handler: Handler::Driver(handler, ctx) });
+    attach(irq, Entry { owner: device, handler: Handler::Driver(handler, ctx), domain: 0, slot: 0 });
     true
 }
 
@@ -60,6 +64,11 @@ const CAP_MSIX: u8 = 0x11;
 /// Points a device's MSI-X (preferred) or MSI at a free vector that runs
 /// `handler`. Returns the vector, always on the first processor.
 pub fn attach_msi(device: u32, handler: IrqHandler, ctx: *mut c_void) -> Result<u8, justdk::Status> {
+    attach_entry(device, 0, handler, ctx)
+}
+
+/// [`attach_msi`] on entry `slot` of the device's MSI-X table.
+fn attach_entry(device: u32, slot: u16, handler: IrqHandler, ctx: *mut c_void) -> Result<u8, justdk::Status> {
     let info = super::info(device).ok_or(justdk::E_INVAL)?;
     let pci = match info.bus {
         justdk::BUS_PCI => true,
@@ -72,30 +81,69 @@ pub fn attach_msi(device: u32, handler: IrqHandler, ctx: *mut c_void) -> Result<
         return Err(justdk::E_UNSUPPORTED);
     }
     apic::enable().ok_or(justdk::E_UNSUPPORTED)?;
+    let domain = if pci { loc >> 16 } else { 0 };
+    if let Some((parent, d)) = super::pci::domain(domain) {
+        if d.msi_entry != justdk::PCI_MSI_DIRECT {
+            listen_domain(domain, parent, d.msi_entry as u16)?;
+        }
+    }
     let vector = {
         let mut table = MSI.lock();
         let free = table.iter().position(|e| e.is_none()).ok_or(justdk::E_BUSY)?;
-        table[free] = Some(Entry { owner: device, handler: Handler::Driver(handler, ctx) });
+        table[free] = Some(Entry { owner: device, handler: Handler::Driver(handler, ctx), domain, slot });
         MSI_COUNTS.lock()[free] = 0;
         MSI_FIRST + free as u8
     };
-    if pci && !program(&info, vector) {
+    if pci && !program(&info, vector, slot) {
         MSI.lock()[(vector - MSI_FIRST) as usize] = None;
         return Err(justdk::E_IO);
     }
     Ok(vector)
 }
 
+/// Takes the bus driver's interrupt for a domain whose devices' messages all
+/// arrive there, once.
+fn listen_domain(domain: u32, parent: u32, slot: u16) -> Result<(), justdk::Status> {
+    static TAKE: crate::sync::Mutex<()> = crate::sync::Mutex::new(());
+    let _one = TAKE.lock();
+    if MSI.lock().iter().flatten().any(|e| e.owner == parent && e.slot == slot) {
+        return Ok(());
+    }
+    attach_entry(parent, slot, domain_interrupt, domain as usize as *mut c_void).map(|_| ())
+}
+
+/// The bus driver's interrupt: any device of the domain may have raised it,
+/// so every handler of the domain runs.
+unsafe extern "C" fn domain_interrupt(ctx: *mut c_void) {
+    let domain = ctx as usize as u32;
+    let handlers: Vec<Entry> = MSI.lock().iter().flatten().filter(|e| e.domain == domain).copied().collect();
+    for e in handlers {
+        if let Handler::Driver(f, ctx) = e.handler {
+            // SAFETY: the driver registered this handler with this context.
+            unsafe { f(ctx) };
+        }
+    }
+}
+
 /// Points the device's MSI-X (preferred) or MSI at `vector` on the first
-/// processor, and turns its legacy line off.
-fn program(info: &justdk::DeviceInfo, vector: u8) -> bool {
+/// processor (or, in a domain that collects them, at its bus driver), and
+/// turns its legacy line off.
+fn program(info: &justdk::DeviceInfo, vector: u8, slot: u16) -> bool {
     let loc = info.location;
     let Some(apic_id) = apic::enable() else { return false };
-    let address = 0xFEE0_0000u32 | (apic_id & 0xFF) << 12;
+    let mut address = 0xFEE0_0000u32 | (apic_id & 0xFF) << 12;
+    let mut data = vector as u32;
+    if let Some((_, d)) = super::pci::domain(loc >> 16) {
+        if d.msi_entry != justdk::PCI_MSI_DIRECT {
+            // The destination is the entry of the bus driver's table.
+            address = 0xFEE0_0000 | (d.msi_entry & 0xFF) << 12;
+            data = 0;
+        }
+    }
     let ok = match (super::pci::find_capability(loc, CAP_MSIX), super::pci::find_capability(loc, CAP_MSI)) {
-        (Some(cap), _) => program_msix(info, cap, address, vector as u32),
+        (Some(cap), _) => program_msix(info, cap, slot, address, data),
         (None, Some(cap)) => {
-            program_msi(loc, cap, address, vector as u32);
+            program_msi(loc, cap, address, data);
             true
         }
         (None, None) => false,
@@ -111,11 +159,21 @@ fn program(info: &justdk::DeviceInfo, vector: u8) -> bool {
 /// After sleep: the devices forgot where their message interrupts go (an
 /// MSI-X table lives in the device); tells them again.
 pub fn restore_msi() {
-    let owners: Vec<(u32, u8)> =
-        MSI.lock().iter().enumerate().filter_map(|(i, e)| e.map(|e| (e.owner, MSI_FIRST + i as u8))).collect();
-    for (device, vector) in owners {
+    restore_msi_of(0);
+}
+
+/// [`restore_msi`] for the devices of one PCI domain (a bus driver's domain
+/// is reachable only once that driver woke up).
+pub fn restore_msi_of(domain: u32) {
+    let owners: Vec<(u32, u8, u16)> = MSI
+        .lock()
+        .iter()
+        .enumerate()
+        .filter_map(|(i, e)| e.filter(|e| e.domain == domain).map(|e| (e.owner, MSI_FIRST + i as u8, e.slot)))
+        .collect();
+    for (device, vector, slot) in owners {
         match super::info(device) {
-            Some(info) if info.bus != justdk::BUS_PCI || program(&info, vector) => {}
+            Some(info) if info.bus != justdk::BUS_PCI || program(&info, vector, slot) => {}
             _ => crate::warn!("sleep", "device {device}: its message interrupt is lost"),
         }
     }
@@ -136,7 +194,7 @@ fn program_msi(loc: u32, cap: u16, address: u32, vector: u32) {
     write(loc, cap + 2, 2, (control & !(7 << 4)) | 1);
 }
 
-fn program_msix(info: &justdk::DeviceInfo, cap: u16, address: u32, vector: u32) -> bool {
+fn program_msix(info: &justdk::DeviceInfo, cap: u16, slot: u16, address: u32, data: u32) -> bool {
     use super::pci::{read, write};
     let loc = info.location;
     let control = read(loc, cap + 2, 2);
@@ -146,21 +204,25 @@ fn program_msix(info: &justdk::DeviceInfo, cap: u16, address: u32, vector: u32) 
         return false;
     }
     let entries = (control & 0x7FF) as u64 + 1;
+    if slot as u64 >= entries {
+        return false;
+    }
     let Some(t) = crate::mem::region::map_device(bar.base + (table & !7) as u64, entries * 16, crate::mem::paging::NO_CACHE) else {
         return false;
     };
-    // Enabled with every vector masked, then entry 0 set and unmasked.
+    // Enabled with every vector masked, then one entry set and unmasked.
     write(loc, cap + 2, 2, control | (1 << 15) | (1 << 14));
     for i in 0..entries {
         // SAFETY: inside the mapped vector table.
         unsafe { core::ptr::write_volatile((t + i * 16 + 12) as *mut u32, 1) };
     }
-    // SAFETY: entry 0 of the mapped table: address, upper address, data,
-    // control.
+    let t = t + slot as u64 * 16;
+    // SAFETY: entry `slot` of the mapped table (checked above): address,
+    // upper address, data, control.
     unsafe {
         core::ptr::write_volatile(t as *mut u32, address);
         core::ptr::write_volatile((t + 4) as *mut u32, 0);
-        core::ptr::write_volatile((t + 8) as *mut u32, vector);
+        core::ptr::write_volatile((t + 8) as *mut u32, data);
         core::ptr::write_volatile((t + 12) as *mut u32, 0);
     }
     write(loc, cap + 2, 2, (control | (1 << 15)) & !(1 << 14));

@@ -129,7 +129,7 @@ fn next_id(handle: u16) -> u8 {
     let mut st = ST.lock();
     let Some(c) = st.conns.iter_mut().find(|c| c.handle == handle) else { return 1 };
     let id = c.next_id;
-    c.next_id = if c.next_id >= 0xFF { 1 } else { c.next_id + 1 };
+    c.next_id = if c.next_id == 0xFF { 1 } else { c.next_id + 1 };
     id
 }
 

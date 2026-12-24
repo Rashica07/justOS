@@ -1,0 +1,8 @@
+From linux-firmware (gitlab.com/kernel-firmware/linux-firmware), WHENCE:
+
+Driver: rtw89 - Realtek 802.11ax/be WiFi driver
+File: rtw89/rtw8922a_fw-3.bin
+Version: 0.35.71.0
+
+Licence: Redistributable. See LICENCE.rtlwifi-firmware.txt for details.
+(Here: LICENCE.rtlwifi_firmware.txt, unchanged file.)

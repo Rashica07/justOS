@@ -1,0 +1,16 @@
+# Intel Volume Management Device: many laptops keep their NVMe drive behind
+# it. The driver finds the drive; the nvme driver then takes it.
+name        = vmd
+version     = 0.1.0
+class       = bus
+description = Intel VMD (NVMe drives behind it)
+author      = justOS
+boot        = yes
+match       = pci 8086:201d     # Xeon
+match       = pci 8086:28c0     # Ice Lake servers
+match       = pci 8086:467f     # Alder Lake
+match       = pci 8086:4c3d     # Rocket Lake
+match       = pci 8086:7d0b     # Meteor Lake
+match       = pci 8086:9a0b     # Tiger Lake
+match       = pci 8086:a77f     # Raptor Lake
+match       = pci 8086:ad0b     # Arrow Lake

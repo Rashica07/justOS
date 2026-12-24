@@ -228,6 +228,7 @@ funzioni sicure:
 | interruzioni | `irq_attach`, `irq_detach` per la linea classica; `irq_attach_msi` per MSI-X o MSI; `irq_attach_any` prova MSI e ripiega sulla linea |
 | attese | `Event`: un thread aspetta (con un limite di tempo) che un altro thread o un gestore di interruzione lo svegli |
 | dispositivi figli | `device_add`, `device_remove` (per i driver di bus, come quelli USB) |
+| domini PCI | `pci_domain_add` con un `PciDomain`: per un driver di bus che ha dietro di sé uno spazio di configurazione PCI proprio (Intel VMD). Il driver dà la lettura e la scrittura di un dword; le funzioni aggiunte con `device_add` (`BUS_PCI`, `location = dominio << 16 \| bus/dispositivo/funzione`) sono poi dispositivi PCI come gli altri, con `pci_read`, `pci_write` e `irq_attach_msi` |
 | tempo e thread | `time_ms`, `sleep_ms`, `yield_now`, `wait_until`, `spawn` |
 | sincronizzazione | `IrqLock` (spinlock con interruzioni spente), `Mutex` |
 | dischi | `block_register` con un `BlockDesc` (lettura, scrittura, flush) |
@@ -291,6 +292,29 @@ c'è), toglie il muto e mette il guadagno a 0 dB lungo il percorso, e usa
 il primo stream d'ingresso del controller a 48 kHz, 16 bit, stereo. In
 QEMU lo provano `hda-duplex` e `hda-micro`, che hanno un ingresso;
 `hda-output` no, e la scheda resta solo d'uscita.
+
+Dalla 1.5.0 `hda` guarda le prese del codec analogico (`src/jack.rs`).
+La configurazione predefinita di ogni pin dice cos'è (altoparlante,
+cuffie, linea, microfono) e come è collegato (presa, saldato dentro,
+niente); una presa il cui pin sa sentire la presenza, senza il bit «non
+rilevare», viene sorvegliata. Il codec avvisa con le risposte non
+richieste (SET_UNSOLICITED_ENABLE, voci del RIRB marcate, GCTL.UNSOL) e
+il driver guarda comunque ogni secondo, ogni cinque quando ha visto che
+il codec avvisa. Con le cuffie inserite tacciono gli altoparlanti e
+l'uscita di linea, con la linea inserita gli altoparlanti; il microfono
+nella presa vince su quello interno. Si cambia senza schiocchi: prima si
+ammutolisce l'amplificatore di ogni pin che cambia, poi si spegne quello
+che va e si accende quello che viene, poi si toglie il muto. Lo stesso
+controllo si fa all'avvio e al risveglio. La scelta è dentro la scheda:
+le uscite viste dal mixer restano le stesse, quindi delle cuffie
+Bluetooth che hanno preso il suono lo tengono, e il suono sui monitor non
+cambia. Le regole sono quelle di Linux (`hda_generic.c`, `hda_jack.c`,
+i verbi da `include/sound/hda_verbs.h`), la logica è provata sul computer
+di sviluppo con le configurazioni dei pin di `patch_realtek.c`; **non
+provato su hardware vero**, e l'`hda` di QEMU non ha prese da inserire.
+Mancano: le correzioni per singolo portatile (le prese combinate che il
+firmware dichiara senza rilevamento o non collegate, gli amplificatori
+comandati da GPIO o da coefficienti del codec), più codec analogici.
 
 Dalla 1.3.0 `hda` suona anche dai monitor HDMI e DisplayPort
 (`src/hdmi.rs`). Il codec della scheda grafica ha un pin per presa e dice,
@@ -778,8 +802,15 @@ Lo stack del kernel tiene un controller alla volta e offre:
   dai loro tasti (la notifica VOLUME_CHANGED) il volume di sistema le segue;
 - il microfono delle cuffie (HFP 1.8, noi siamo l'audio gateway): il record
   SDP sul canale RFCOMM 1, RFCOMM sul PSM 3, i comandi AT della service
-  level connection (BRSF, CIND, CMER, CHLD; gli altri ricevono OK), poi un link SCO
-  (CVSD a 8 kHz, pacchetti HV1-HV3 ed EV3) quando un programma registra:
+  level connection (BRSF, BAC, CIND, CMER, CHLD; gli altri ricevono OK), poi un link
+  SCO quando un programma registra. La voce è a banda larga (mSBC, 16 kHz)
+  se il controller ha eSCO e porta dati trasparenti (Read Local Supported
+  Features) e le cuffie negoziano i codec e lo elencano: prima del link si
+  propone (+BCS), si aspetta AT+BCS e si apre un eSCO trasparente (T2, poi
+  T1); il codec (`justsbc::msbc`) è nel kernel, con l'intestazione H2 e il
+  numero di sequenza, frame da 57 byte in pacchetti da 60, e i frame persi
+  o rovinati sono coperti ripetendo l'ultimo buono sempre più piano.
+  Altrimenti, o se qualcosa va storto, CVSD a 8 kHz (pacchetti HV1-HV3).
   `btusb` lo passa sull'interfaccia isocrona del controller (`voice.rs`) e
   le cuffie diventano l'ingresso "Bluetooth headset";
 - il controllo di flusso ACL: i pacchetti aspettano in una coda e partono
@@ -791,8 +822,15 @@ Il servizio `just.bluetooth` lo apre alle app (con il permesso
 *Bluetooth*), il comando `bt` alla shell, *Impostazioni → Bluetooth* e il
 riquadro del centro di controllo all'utente.
 
-Manca: altri codec (AAC, aptX, mSBC per la voce a 16 kHz), più controller
+Manca: altri codec (AAC, aptX, LC3 per la voce a 32 kHz), più controller
 insieme, più cuffie insieme.
+
+mSBC è provato solo per il codec, sul computer di sviluppo (andata e
+ritorno, perdite, e nei due sensi con quello di FFmpeg): la negoziazione e
+il link non sono mai stati eseguiti, né con l'emulatore (le sue cuffie sono
+ancora solo CVSD) né con hardware vero. Con un adattatore che ha
+l'impostazione isocrona 6 `btusb` la usa, se no la 1; l'impostazione 3 che
+Linux preferisce su alcuni Realtek non è usata.
 
 `make test-bt` lo prova senza Bluetooth: `scripts/btemu.py` è un
 RTL8852BU finto che QEMU collega al suo xHCI con `usb-redir` (il
@@ -1009,6 +1047,7 @@ della scheda non funzionano.
 | `ata` | controller IDE/PATA | provato |
 | `ahci` | controller SATA AHCI (qualunque marca, per classe PCI) | provato; trova anche i dischi che il firmware non ha avviato (provato in QEMU) |
 | `nvme` | dischi NVMe (per classe PCI) | provato |
+| `vmd` | Intel VMD (`8086:9a0b`, `467f`, `4c3d`, `a77f`, `7d0b`, `ad0b`, `201d`, `28c0`): l'SSD NVMe che molti portatili tengono dietro questa funzione | scritto, provato contro uno spazio di configurazione finto (`cargo test -p vmd --lib`); non provato su hardware vero |
 | `ufs` | memorie UFS saldate di portatili e tablet economici (per classe PCI) | provato solo in QEMU: due unità con settori da 4 KiB, lettura, scrittura e sospensione, sempre alla velocità lenta del collegamento (QEMU non emula quella alta); mai su un chip vero. L'installazione riesce, ma l'avvio da UFS non è provato: il firmware UEFI di QEMU non lo sa fare |
 | `virtioblk` | dischi virtio (interfaccia legacy e moderna) | provato |
 | `virtioscsi` | dischi di macchine virtuali dietro un controller virtio SCSI (il predefinito di Proxmox), interfaccia vecchia e moderna | provato: avvio da BIOS e UEFI, più dischi, settori da 4 KiB, un disco da 3 TB, sospensione; non usa i lettori CD né i dischi collegati a macchina accesa |
@@ -1043,18 +1082,21 @@ della scheda non funzionano.
 | `hyperv` | macchine virtuali Hyper-V (generazione 1 e 2): bus VMBus, dischi SCSI, scheda di rete, tastiera e mouse sintetici; i dischi IDE della generazione 1 restano ad `ata`, lo schermo al framebuffer del firmware. Mancano i servizi di spegnimento, ora e battito, più code per dispositivo e il cambio di risoluzione | provato su modello (dischi anche di sistema, DHCP, ping, tastiera, mouse, due processori, sospensione, versioni vecchie dei protocolli); mai provato su un Hyper-V vero |
 | `iwlwifi` | Wi-Fi Intel AX200, AX201, AX210, AX211, BE200 (e le CNVi Killer) | scritto per intero (accensione, firmware e PNVM da `system/firmware/iwlwifi`, comandi di inizio, contesti, stazioni e code, ricezione, trasmissione, `wifi_register`); 802.11n a 20 MHz con aggregazione (A-MPDU) nei due sensi; ricerca e cifratura le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `mt7921e` | Wi-Fi MediaTek MT7921, MT7922, MT7920 e MT7925 (AMD RZ608/RZ616/RZ717, Wi-Fi 6/6E/7) e chiavette USB MT7921U/MT7925U (richieste vendor ed endpoint bulk) | scritto per intero (proprietà della scheda, anelli DMA, patch della ROM e codice RAM da `system/firmware/mediatek`, messaggi MCU, indirizzo MAC, record BSS e stazione, ricezione, trasmissione, `wifi_register`); per l'MT7925 la mappa dei registri, i comandi unificati, i descrittori connac3 e il canale chiesto con `ROC`; 802.11n a 20 MHz con aggregazione; ricerca e cifratura le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
+| `ath9k` | Wi-Fi Atheros AR9285 (`168c:002b`) e AR9287 (`168c:002e`), Wi-Fi 4 a 2,4 GHz, senza firmware | scritto per la famiglia AR9002 (accensione, EEPROM, tabelle di inizializzazione, canali 1-13 a 20 MHz, calibrazioni, potenza, anelli DMA, velocità, `wifi_register`); A-MPDU solo in ricezione; AR9380, AR9485, AR9462 e AR9565 non sono scritti. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `ath10k` | Wi-Fi Qualcomm Atheros QCA6174 e QCA6164 (`168c:003e`, `168c:0041`) e QCA9377 (`168c:0042`), Wi-Fi 5 | scritto per intero (reset della scheda, copy engine, BMI con OTP, dati della scheda e firmware da `system/firmware/ath10k`, HTC, WMI con la memoria chiesta dal firmware, anello di ricezione HTT, vdev da stazione, ascolto con scansioni passive, peer e collegamento, ricezione da HTT e `MGMT_RX`, trasmissione HTT, `wifi_register`); 802.11n a 20 MHz con aggregazione; ricerca e cifratura le fa il kernel, ma senza la modalità raw del firmware i dati cifrati potrebbero non passare (vedi il README). Ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `brcmfmac` | Wi-Fi Broadcom con la stazione nel firmware: BCM43602, 4350, 4356, 4358, 43570, 4366, 4371 | scritto per intero; prova con una scheda simulata (`tools/qemu/brcm.c`): rete aperta, WPA2, nascosta, riconnessione. **Mai provato su hardware**. Niente WPA3, niente sospensione. Limiti in [`system/drivers/brcmfmac`](../system/drivers/brcmfmac/README.md) |
 | `ath11k` | Wi-Fi Qualcomm QCA6390 (`17cb:1101`) e WCN6855 (`17cb:1103`), Wi-Fi 6 | scritto per intero (reset, firmware via MHI da `system/firmware/ath11k`, QMI con memoria, dati della scheda e M3, copy engine, HTC, WMI, anelli dei dati, `wifi_register`); 802.11n a 20 MHz con aggregazione; ricerca e cifratura le fa il kernel. Provati sul PC di build solo i messaggi: **mai provato su una scheda né su un modello**. QCN9074 (`17cb:1104`) è riconosciuta e rifiutata; niente sospensione |
+| `ath12k` | Wi-Fi Qualcomm WCN7850 (`17cb:1107`), Wi-Fi 7 | scritto (reset, firmware via MHI da `system/firmware/ath12k`, QMI, copy engine, HTC, WMI, anelli dei dati, `wifi_register`), con le parti in comune prese da `ath11k`; 802.11n a 20 MHz, un solo collegamento; cifratura nel kernel. Provati sul PC di build solo i messaggi: **mai provato su una scheda né su un modello** |
 | `rtw88` | Wi-Fi Realtek RTL8821CE (`10ec:b821`, `10ec:c821`), RTL8822BE (`10ec:b822`) e RTL8822CE (`10ec:c822`, `10ec:c82f`, due antenne), Wi-Fi 5; RTL8723DE (`10ec:d723`), Wi-Fi 4 a 2,4 GHz; le chiavette USB con gli stessi chip: RTL8821CU/RTL8811CU (`0bda:c811`, …), RTL8822BU (`0bda:b812`, …), RTL8822CU (`0bda:c82c`, …), RTL8723DU (`0bda:d723`, `7392:d611`) | scritto per intero (accensione ed eFuse, firmware da `system/firmware/rtw88` caricato con le pagine riservate e il DDMA, MAC, tabelle di BB e RF, canali e potenza, calibrazione I/Q dal firmware, sull'RTL8822CE calibrazione dei DAC e correzioni dell'eFuse, sull'RTL8822BE soglie CCA e front-end per tipo di RFE, sull'RTL8723DE firmware a pagine, calibrazione LC, calibrazione I/Q fatta dal driver e antenna al Wi-Fi con la coesistenza Bluetooth in modo solo Wi-Fi, ricezione, trasmissione, `wifi_register`; su USB registri con richieste di controllo, pacchetti sugli endpoint bulk con la somma del descrittore, code secondo gli endpoint OUT, thread sull'endpoint bulk IN); 802.11n a 20 MHz con aggregazione (A-MPDU) nei due sensi; ricerca e cifratura le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
-| `rtw8852be` | Wi-Fi Realtek RTL8852BE (`10ec:b852`, `10ec:b85b`), RTL8852CE (`10ec:c852`) e RTL8852AE (`10ec:8852`, `10ec:a85a`) | scritto per intero (firmware, MAC, tabelle di BB e RF, canali, ricezione, trasmissione, `wifi_register`); 802.11n a 20 MHz con aggregazione (A-MPDU) nei due sensi, ma senza calibrazioni della radio né tabelle della potenza; ogni passo scrive `stage N` nel registro. Non provato su hardware |
+| `rtw8852be` | Wi-Fi Realtek RTL8851BE (`10ec:b851`, una antenna), RTL8852BE (`10ec:b852`, `10ec:b85b`), RTL8852BE-VT/RTL8852BT (`10ec:b520`), RTL8852CE (`10ec:c852`) e RTL8852AE (`10ec:8852`, `10ec:a85a`) | scritto per intero (firmware, MAC, tabelle di BB e RF, canali, ricezione, trasmissione, `wifi_register`); 802.11n a 20 MHz con aggregazione (A-MPDU) nei due sensi, ma senza calibrazioni della radio né tabelle della potenza; ogni passo scrive `stage N` nel registro. Non provato su hardware |
+| `rtw8922ae` | Realtek RTL8922AE, Wi-Fi 7 (`10ec:8922`, `10ec:892b`): canali a 20 MHz di 2,4 e 5 GHz, velocità 802.11n. Calibrazioni della radio fatte dal firmware. **Non provato su hardware**; vedi `system/drivers/rtw8922ae/README.md` |
 | `ps2kbd`, `ps2mouse` | tastiera e mouse PS/2 | provati |
 | `thunderbolt` | Thunderbolt 3 e 4, USB4 (classe PCI `0c0340` e gli id Intel): tunnel DisplayPort e USB 3 dove non li fa il firmware | provato contro router finti (`cargo test -p thunderbolt --lib`); sull'hardware vero non verificato |
 | `i2cdw` | controller I²C DesignWare: Intel LPSS (Skylake e successivi, Apollo/Gemini Lake, per classe PCI) e AMD (`AMDI0010`, `AMD0010`) | provato su un controller simulato (`cargo test -p justi2c`); sull'hardware vero non verificato |
 | `i2chid` | touchpad, touchscreen, tastiere e mouse HID su I²C (`PNP0C50`): touchpad di precisione di Windows con i gesti | provato su un touchpad simulato; sull'hardware vero non verificato |
 | `sdhci` | lettori di schede SD/MMC standard (per classe PCI): Intel, O2 Micro, Ricoh, AMD, Genesys GL9750/GL9755/GL9763E/GL9767 | provato con ADMA2, SDMA e senza DMA, schede SD e SDHC; i Genesys usano la stessa interfaccia (25 MHz, l'ultimo descrittore ADMA chiude), non provati su hardware |
 | `rtsx` | lettori di schede Realtek su PCIe: RTS5209, RTS5227, RTS522A, RTS5229, RTS5249, RTS524A, RTS525A, RTS5260, RTS5261, RTS5228, RTS5264, RTL8411, RTL8411B, RTL8402 (SD, SDHC/SDXC, MMC) | scritto per intero (buffer dei comandi del chip, PLL a spettro espanso, alimentazione della scheda per ogni famiglia, DMA con tabella scatter-gather, bus a 4 bit a 25 MHz, sospensione); niente interruzioni, il driver interroga lo stato. Non provato su hardware |
-| `hda` | audio HD Intel (per classe PCI), codec Realtek, Conexant, IDT, VIA, Cirrus | provato con uscita di linea e altoparlante, e la registrazione da microfono e ingresso di linea (`hda-duplex`); sui codec veri non verificato. Suono dai monitor HDMI e DisplayPort: provato con un codec finto, mai su una scheda vera |
+| `hda` | audio HD Intel (per classe PCI), codec Realtek, Conexant, IDT, VIA, Cirrus | provato con uscita di linea e altoparlante, e la registrazione da microfono e ingresso di linea (`hda-duplex`); sui codec veri non verificato. Rilevamento delle prese (cuffie, linea, microfono): provato solo con un codec finto. Suono dai monitor HDMI e DisplayPort: provato con un codec finto, mai su una scheda vera |
 | `ac97` | audio AC'97 Intel ICH, SiS, nVidia, AMD | provato (82801AA) |
 | `virtiosound` | audio virtio delle macchine virtuali (`1af4:1059`) | provato in QEMU: riproduzione, microfono, sospensione; usa la prima uscita e il primo ingresso a 16 bit |
 | `bochsvga` | schermo di QEMU (VGA standard, bochs-display), Bochs, VirtualBox VBoxVGA, QXL | provato in QEMU |
@@ -1079,7 +1121,7 @@ Il Wi-Fi c'è sopra il driver: la stazione del kernel (`justwifi`: reti
 aperte, WPA2-PSK, WPA3-SAE con PMF, CCMP) è provata con `make test-wifi`,
 dove una scheda virtio porta i frame 802.11 fino a un simulatore di access
 point (`scripts/wifi/apsim.py`). I driver per le schede vere, `iwlwifi`
-(Intel), `rtw88` e `rtw8852be` (Realtek), `mt7921e` (MediaTek), `ath10k` e `ath11k` (Qualcomm), `brcmfmac` (Broadcom), sono scritti ma non ancora provati su
+(Intel), `ath9k` (Atheros), `rtw88` e `rtw8852be` (Realtek), `mt7921e` (MediaTek), `ath10k`, `ath11k` e `ath12k` (Qualcomm), `brcmfmac` (Broadcom), sono scritti ma non ancora provati su
 hardware.
 
 Per una prova ripetibile su una scheda fisica, vedere [Prova del Wi-Fi su
@@ -1094,7 +1136,7 @@ mai provato su una scheda vera).
 
 ### Provare un driver sul computer vero
 
-I driver scritti senza la scheda (`iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e`, `ath10k`, `ath11k`, `brcmfmac`, `intelgpu`, `amdgpu`, `nvgpu`, `rtsx`)
+I driver scritti senza la scheda (`iwlwifi`, `ath9k`, `rtw88`, `rtw8852be`, `mt7921e`, `ath10k`, `ath11k`, `ath12k`, `brcmfmac`, `intelgpu`, `amdgpu`, `nvgpu`, `rtsx`)
 scrivono ogni passo nel registro di sistema. Per mandarlo a chi sviluppa:
 si avvia justOS dalla chiavetta, si inserisce una seconda chiavetta (FAT32) e
 nel Terminale si scrive `log save`: il registro finisce in

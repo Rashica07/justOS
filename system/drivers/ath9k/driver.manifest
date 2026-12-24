@@ -1,0 +1,10 @@
+# Atheros 802.11n PCIe Wi-Fi: AR9285 and AR9287 (AR9002 family). No firmware
+# file is needed. The AR9003 cards (AR9380, AR9485, AR9462, AR9565) are not
+# listed: their part is not written. Not yet tried on hardware. See README.md.
+name        = ath9k
+version     = 0.1.0
+class       = network
+description = Atheros Wi-Fi 4 card (AR9285, AR9287)
+author      = justOS
+match       = pci 168c:002b
+match       = pci 168c:002e

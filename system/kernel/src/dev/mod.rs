@@ -75,7 +75,12 @@ impl Device {
         match self.info.bus {
             BUS_PCI => {
                 let l = self.info.location;
-                alloc::format!("pci {:02x}:{:02x}.{}", l >> 8, (l >> 3) & 0x1F, l & 7)
+                let at = alloc::format!("{:02x}:{:02x}.{}", (l >> 8) & 0xFF, (l >> 3) & 0x1F, l & 7);
+                match l >> 16 {
+                    0 => alloc::format!("pci {at}"),
+                    // Behind a bus driver (Intel VMD), numbered as Linux does.
+                    d => alloc::format!("pci {:04x}:{at}", 0xFFFF + d),
+                }
             }
             BUS_USB => alloc::format!("usb {}", self.info.name()),
             justdk::BUS_SD => alloc::format!("sd {}", self.info.name()),

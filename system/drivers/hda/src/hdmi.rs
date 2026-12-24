@@ -11,10 +11,6 @@
 //! and NVIDIA do their own way follows Linux's patch_hdmi.c, read as a
 //! description of the hardware. Never tried on a real card.
 
-#![cfg_attr(not(test), no_std)]
-
-extern crate alloc;
-
 use alloc::string::String;
 use alloc::vec::Vec;
 

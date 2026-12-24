@@ -16,7 +16,7 @@ use crate::Chip;
 use alloc::boxed::Box;
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicU32, AtomicU8, Ordering};
-use justdrv::{Event, Mutex, Status, WifiAgreement, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, OK, WIFI_RX_AGG, WIFI_TX_AGG};
+use justdrv::{Event, Mutex, Status, WifiAgreement, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, OK, WIFI_ONE_STREAM, WIFI_RX_AGG, WIFI_TX_AGG};
 use rtw8852b_fw::desc::{self, RxDesc, TxDesc};
 use rtw8852b_fw::h2c::{self, Cmd};
 
@@ -254,9 +254,14 @@ impl Radio {
             st.h2c(chip, &h2c::addr_cam(&self.mac, &bssid, linked, MAC_ID, PORT)) && st.h2c(chip, &h2c::join_info(MAC_ID, PORT, linked));
         if let Some(l) = link.filter(|l| ok && l.ht != 0) {
             let rssi = st.rssi;
+            // One antenna sends one stream, whatever the access point takes.
+            let mut mcs = l.ht_mcs;
+            if chip.b1 {
+                mcs[1] = 0;
+            }
             st.ht_ampdu = l.ht_ampdu;
             st.ht = st.h2c(chip, &h2c::assoc_cmac_tbl(MAC_ID, PORT, l.channel, chip.c))
-                && st.h2c(chip, &h2c::ra_ht(MAC_ID, l.ht_mcs, l.ht_info, l.channel, rssi));
+                && st.h2c(chip, &h2c::ra_ht(MAC_ID, mcs, l.ht_info, l.channel, rssi));
         }
         justdrv::info!(
             "link: {}{} (BSSID {}), firmware told: {}",
@@ -370,7 +375,7 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, radio: Radio) -> Status {
         _pad: [0; 2],
         channels: CHANNELS.as_ptr(),
         channel_count: CHANNELS.len() as u32,
-        flags: WIFI_RX_AGG | WIFI_TX_AGG,
+        flags: WIFI_RX_AGG | WIFI_TX_AGG | if r.chip.b1 { WIFI_ONE_STREAM } else { 0 },
         set_key: None,
         set_agreement: Some(c_set_agreement),
         send: c_send,
