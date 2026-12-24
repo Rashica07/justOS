@@ -936,7 +936,7 @@ impl Desktop {
                     } else {
                         (c.data.title.clone(), String::from("Non si può espellere: qualcosa la sta usando."))
                     };
-                    self.notify(l, title, body, String::from("usb"));
+                    self.notify(l, title, body, String::from("disks"));
                     if !ok {
                         return;
                     }

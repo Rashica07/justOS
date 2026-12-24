@@ -12,7 +12,7 @@
 
 use crate::dev::input::{Key, KeyEvent};
 use crate::gui::gfx::{Canvas, Rect};
-use crate::gui::splash::draw_mark;
+use crate::gui::res;
 use crate::gui::text::{self, Font};
 use crate::gui::ui;
 use crate::gui::wm::{self, Action, App};
@@ -324,11 +324,8 @@ impl About {
     fn draw_overview(&self, c: &mut Canvas, area: Rect) {
         let k = ui::kit();
         let m = Self::main(area);
-        // The mark and the name.
-        let cx = m.x + 92;
-        let cy = m.y + 96;
-        c.fill_circle(cx, cy, 56, 0xFF14_1414);
-        draw_mark(c, cx, cy, 42, 0xFFF2_EFE6);
+        // This version's icon and the name.
+        res::draw_icon(c, "update", 128, m.x + 28, m.y + 32);
         let x = m.x + 172;
         text::draw(c, Font::Title, x, m.y + 52, "justOS", ui::text());
         k.text_mid(c, Font::Body, x, m.y + 104, &format!("Versione {}", crate::VERSION), ui::text_dim());
@@ -677,7 +674,7 @@ impl App for About {
                     None => return Action::None,
                 };
                 if let Err(e) = done {
-                    crate::gui::notify("Sistema", &e, "about");
+                    crate::gui::notify("Sistema", &e, "info");
                 }
             }
             None => return Action::None,

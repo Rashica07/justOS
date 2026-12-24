@@ -1294,8 +1294,8 @@ deb remove hello           lo toglie (dpkg --purge), con i pacchetti arrivati so
 install hello.deb          come deb install
 ```
 
-Nell'app File un `.deb` ha la sua icona (una scatola con la fascia «DEB»,
-`application-x-deb.png` nel tema ticly-sequoia) e il tipo «Pacchetto
+Nell'app File un `.deb` ha la sua icona (una scatola,
+`justos-file-deb.png` in `tools/assets/src/ticly-sequoia`) e il tipo «Pacchetto
 Debian»; la finestra d'installazione usa la stessa icona. Il giornale
 intero dell'ultimo `dpkg` è in `/home/.cache/debinst/dpkg.log`.
 
