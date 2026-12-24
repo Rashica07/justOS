@@ -593,6 +593,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "rtw8922ae"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "sandbox"
 version = "1.0.0"
 dependencies = [

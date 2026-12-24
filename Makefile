@@ -526,6 +526,7 @@ check:
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p brcmfmac --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p rtw88 --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p ath9k --lib
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p rtw8922ae --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p intelgpu --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p thunderbolt --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p vmd --lib
