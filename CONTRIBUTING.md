@@ -83,7 +83,7 @@ make check    # unit tests: libraries, driver crates, tools/
   shared libraries, `system/apps/` the apps, `tools/` the host tools.
 - The technical docs are in Italian, in [`docs/`](docs): start from
   [architettura.md](docs/architettura.md), then `driver.md`, `gui.md`,
-  `programmi.md`.
+  `programmi.md`; for the look of the system and its apps, `design.md`.
 
 ## Send a pull request
 
