@@ -27,11 +27,13 @@ diff --git a/dlls/dcomp/dcomp.spec b/dlls/dcomp/dcomp.spec
 diff --git a/dlls/dcomp/dcomp_private.h b/dlls/dcomp/dcomp_private.h
 --- a/dlls/dcomp/dcomp_private.h
 +++ b/dlls/dcomp/dcomp_private.h
-@@ -96,6 +96,14 @@
+@@ -96,6 +96,16 @@
  void compose_device(IUnknown *device);
  void layout_window(HWND hwnd);
  
 +DEFINE_GUID(IID_shared_device, 0x28d6ad3d, 0xee2a, 0x4bcd, 0x94,0x19, 0x7d,0x54,0x80,0x04,0x35,0xb1);
++/* a documented one: Device2 with thirteen effects */
++DEFINE_GUID(IID_composition_device3, 0x0987cb06, 0xf916, 0x48bf, 0x8d,0x35, 0xce,0x76,0x41,0x78,0x1b,0xd9);
 +DEFINE_GUID(IID_shared_visuals, 0xd14b6158, 0xc3fa, 0x4bce, 0x9c,0x1f, 0xb6,0x1d,0x86,0x65,0xea,0xb0);
 +DEFINE_GUID(IID_shared_visual, 0x2c4eef28, 0x1bc0, 0x4736, 0xb7,0xdd, 0xb6,0x26,0x92,0xf9,0xbd,0x67);
 +HRESULT shared_visual_open(const WCHAR *name, IDCompositionVisual3 **out);
@@ -45,16 +47,17 @@ diff --git a/dlls/dcomp/dcomp_private.h b/dlls/dcomp/dcomp_private.h
 diff --git a/dlls/dcomp/device.c b/dlls/dcomp/device.c
 --- a/dlls/dcomp/device.c
 +++ b/dlls/dcomp/device.c
-@@ -122,6 +122,8 @@
+@@ -122,6 +122,9 @@
      else if (!device->first && (IsEqualGUID(iid, &IID_IUnknown) || IsEqualGUID(iid, &IID_IDCompositionDevice2)
              || IsEqualGUID(iid, &IID_IDCompositionDesktopDevice)))
          *out = &device->IDCompositionDesktopDevice_iface;
-+    else if (IsEqualGUID(iid, &IID_shared_device) || IsEqualGUID(iid, &IID_shared_visuals))
++    else if (IsEqualGUID(iid, &IID_shared_device) || IsEqualGUID(iid, &IID_shared_visuals)
++            || (!device->first && IsEqualGUID(iid, &IID_composition_device3)))
 +        return shared_device_create((IUnknown *)&device->IDCompositionDesktopDevice_iface, iid, out);
      else
      {
          FIXME("%s not implemented.\n", debugstr_guid(iid));
-@@ -599,6 +601,10 @@
+@@ -599,6 +602,10 @@
  HRESULT WINAPI dcomp_undocumented(void *p1, void *p2, void *p3, void *p4)
  {
      FIXME("%p, %p, %p, %p.\n", p1, p2, p3, p4);
@@ -333,7 +336,7 @@ diff --git a/dlls/dcomp/shared.c b/dlls/dcomp/shared.c
 new file mode 100644
 --- /dev/null
 +++ b/dlls/dcomp/shared.c
-@@ -0,0 +1,256 @@
+@@ -0,0 +1,258 @@
 +/*
 + * What the Windows App SDK's own compositor shares with this one
 + *
@@ -588,5 +591,7 @@ new file mode 100644
 +HRESULT shared_device_create(IUnknown *device, REFIID iid, void **out)
 +{
 +    if (IsEqualGUID(iid, &IID_shared_visuals)) return probe_create(device, iid, 0, "shared visuals", out);
++    if (IsEqualGUID(iid, &IID_composition_device3))
++        return probe_create(device, iid, sizeof(IDCompositionDevice2Vtbl) / sizeof(void *), "device 3, effect", out);
 +    return probe_create(device, iid, sizeof(IDCompositionDesktopDeviceVtbl) / sizeof(void *), "device", out);
 +}
