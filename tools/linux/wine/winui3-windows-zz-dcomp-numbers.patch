@@ -1,0 +1,43 @@
+dcomp's functions without a name say what they are given: WinUI needs number 1038 to
+put its content in a window (Microsoft.UI.Input).
+
+diff --git a/dlls/dcomp/device.c b/dlls/dcomp/device.c
+--- a/dlls/dcomp/device.c
++++ b/dlls/dcomp/device.c
+@@ -595,10 +595,36 @@
+     return S_FALSE;
+ }
+ 
++static void trace_data(const char *name, const void *data)
++{
++    const ULONG_PTR *words = data;
++    WCHAR path[MAX_PATH], *file;
++    unsigned int i, count;
++    HMODULE module;
++
++    if ((ULONG_PTR)data < 0x10000 || (ULONG_PTR)data & 3) return;
++    for (count = 0; count < 8; ++count)
++        if (IsBadReadPtr(words + count, sizeof(*words))) break;
++    for (i = 0; i < count; ++i)
++    {
++        if (GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
++                (const WCHAR *)words[i], &module) && GetModuleFileNameW(module, path, ARRAY_SIZE(path)))
++        {
++            file = wcsrchr(path, '\\');
++            FIXME("    %s[%u]: %s+%#Ix.\n", name, i, debugstr_w(file ? file + 1 : path), words[i] - (ULONG_PTR)module);
++        }
++        else FIXME("    %s[%u]: %#Ix.\n", name, i, words[i]);
++    }
++}
++
+ /* What the numbers without a name do is not known; the Windows App SDK calls two. */
+ HRESULT WINAPI dcomp_undocumented(void *p1, void *p2, void *p3, void *p4)
+ {
+     FIXME("%p, %p, %p, %p.\n", p1, p2, p3, p4);
++    trace_data("1", p1);
++    trace_data("2", p2);
++    trace_data("3", p3);
++    trace_data("4", p4);
+ 
+     return E_NOTIMPL;
+ }
