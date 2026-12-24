@@ -932,11 +932,13 @@ impl Prefs {
     /// The cards of Wi-Fi.
     fn wifi_cards(&self) -> Vec<Card> {
         let Some(st) = &self.wifi else {
-            return vec![card(vec![row(
-                "Nessuna scheda Wi-Fi trovata.",
-                "justOS ha il driver delle Realtek RTL8852BE; le altre schede non ancora.",
-                Ctl::Text,
-            )])];
+            // Which card it is, if one waits for a driver.
+            let idle = crate::dev::network_without_driver();
+            let desc = match idle.first() {
+                Some(d) => format!("La scheda di rete {:04x}:{:04x} non ha un driver che la fa funzionare.", d.info.vendor, d.info.device),
+                None => String::from("Il computer non ne ha una, o justOS non la vede."),
+            };
+            return vec![card(vec![row("Nessuna scheda Wi-Fi in funzione.", &desc, Ctl::Text)])];
         };
         let addr = crate::net::config(st.iface).filter(|c| c.1).map(|c| format!("{}", c.0.ip));
         let state = match (st.state, addr) {

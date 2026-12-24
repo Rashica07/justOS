@@ -3249,8 +3249,11 @@ Denied
 Non ancora chiesto: lo chiederà quando serve
 Not asked yet: it will ask when needed
 
-justOS ha il driver delle Realtek RTL8852BE; le altre schede non ancora.
-justOS has a driver for the Realtek RTL8852BE; other adapters not yet.
+La scheda di rete {}:{} non ha un driver che la fa funzionare.
+The network adapter {}:{} has no driver that makes it work.
+
+Il computer non ne ha una, o justOS non la vede.
+The computer has none, or justOS can't see it.
 
 {} a {} · in attesa di un indirizzo
 {} at {} · waiting for an address
@@ -5733,8 +5736,8 @@ IP address
 Rete e Wi-Fi
 Network & Wi-Fi
 
-Nessuna scheda Wi-Fi trovata.
-No Wi-Fi adapter found.
+Nessuna scheda Wi-Fi in funzione.
+No Wi-Fi adapter is working.
 
 Connessa · {}
 Connected · {}
