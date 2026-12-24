@@ -20,3 +20,4 @@ pub mod phytbl;
 pub mod quota;
 #[allow(dead_code)]
 pub mod regs;
+pub mod txpwr;

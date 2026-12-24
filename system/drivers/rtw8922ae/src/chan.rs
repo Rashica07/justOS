@@ -2,7 +2,7 @@
 //! the path set-up of rtw8922a_bb_cfg_txrx_path), in the single link mode
 //! MLO_2_PLUS_0_1RF: PHY0 and MAC band 0 drive both radios.
 //!
-//! Not done: the calibrations and the transmit power tables (the baseband table's values stay).
+//! Not done: the calibrations. The transmit power is in power.rs.
 
 use crate::gainreg;
 use crate::{Chip, Fail};

@@ -30,16 +30,17 @@ registri, caricamento del firmware, buffer, anelli PCIe e descrittori diversi.
 13. percorsi TX/RX (`rtw8922a_bb_cfg_txrx_path`) e canale 1 in modalità
     MLO 2+0 (`rtw8922a_set_channel_help`, MAC, baseband con i guadagni del
     file del firmware, RF). Il codice accetta i canali a 20 MHz di 2,4 e
-    5 GHz, ma il driver imposta solo il canale 1.
+    5 GHz, ma il driver imposta solo il canale 1. Poi le tabelle della
+    potenza di trasmissione (`rtw8922a_set_txpwr`).
 
 ## Cosa manca
 
 - le calibrazioni (DACK, RX DCK, IQK, DPK, TSSI, TXGAPK) e i trim di fabbrica
   (`phycap`, 0x1700);
-- la potenza di trasmissione (tabelle del firmware e impostazioni per
-  regione): senza, non va fatta trasmettere;
-- `bb_wrap_init`, `ch_info_init` e gli algoritmi di `rtw89_phy_dm_init` (DIG,
-  CFO, EDCCA, diversità d'antenna);
+- i limiti di potenza per paese: valgono sempre quelli mondiali (`RTW89_WW`)
+  del file del firmware (`src/txpwr.rs`); SAR e guadagno d'antenna;
+- gli algoritmi di `rtw89_phy_dm_init` (DIG, CFO, EDCCA, diversità
+  d'antenna);
 - l'uso degli anelli di trasmissione: descrittori (WD v2), anelli dei dati e
   della gestione, rapporti di rilascio e controllo del tag dei buffer ci sono
   (`src/desc.rs`, `src/pci.rs`), ma nessun frame viene ancora mandato; gli

@@ -60,7 +60,7 @@ impl Chip {
     }
 
     /// rtw89_phy_set_phy_regs: both PHYs.
-    fn phy_both(&self, addr: u32, mask: u32, v: u32) {
+    pub(crate) fn phy_both(&self, addr: u32, mask: u32, v: u32) {
         self.phy_mask_at(addr, mask, v, 0);
         self.phy_mask_at(addr, mask, v, 1);
     }
@@ -222,6 +222,8 @@ impl Chip {
         // MLO_1_PLUS_1_1RF: the mode rtw89 starts in (both MAC bands), until
         // a channel context selects one link.
         self.ctrl_mlo(false);
+        self.bb_wrap_init();
+        self.ch_info_init();
         self.rfk_hw_init()?;
         // rtw89_phy_preinit_rf_nctl_be.
         for (reg, mask, v) in [

@@ -313,6 +313,12 @@ pub const ELEMENT_BB_GAIN: u32 = 3;
 pub const ELEMENT_RADIO_A: u32 = 4;
 pub const ELEMENT_RADIO_B: u32 = 5;
 pub const ELEMENT_RF_NCTL: u32 = 8;
+pub const ELEMENT_TXPWR_BYRATE: u32 = 9;
+pub const ELEMENT_TXPWR_LMT_2GHZ: u32 = 10;
+pub const ELEMENT_TXPWR_LMT_5GHZ: u32 = 11;
+pub const ELEMENT_TXPWR_LMT_RU_2GHZ: u32 = 13;
+pub const ELEMENT_TXPWR_LMT_RU_5GHZ: u32 = 14;
+pub const ELEMENT_TX_SHAPE_LMT: u32 = 16;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Element {

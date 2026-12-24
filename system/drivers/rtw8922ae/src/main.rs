@@ -40,6 +40,7 @@ mod gainreg;
 mod mac;
 mod pci;
 mod phy;
+mod power;
 
 justdrv::driver! {
     name: "rtw8922ae",
@@ -308,6 +309,10 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> boo
     let Some(chan) = Chan::new(1) else { return false };
     if let Err(e) = chip.set_channel(chan, &gain) {
         warn(13, "channel setting", e);
+        return false;
+    }
+    if let Err(e) = chip.set_txpwr(chan, rfe) {
+        warn(13, "transmit power", e);
         return false;
     }
     justdrv::info!("stage 13: tuned to channel {} ({} MHz)", chan.num, chan.freq);
