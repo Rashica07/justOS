@@ -788,6 +788,9 @@ pub fn sys_openat(dirfd: i32, path_ptr: u64, flags: u32, mode: u32) -> i64 {
 }
 
 fn dir_join(dir: &Path, rel: &str) -> Path {
+    if let Some(p) = super::rooted_at(dir, rel).and_then(|t| linux_path(&t).ok()) {
+        return p;
+    }
     Path::parse(&super::no_volume(rel), dir).unwrap_or_else(|_| dir.clone())
 }
 
@@ -1794,7 +1797,7 @@ pub fn sys_readlinkat(dirfd: i32, path_ptr: u64, buf: u64, cap: u64) -> i64 {
         Some((pid, fd)) if pid == me && fd.starts_with("fd/") => {
             let n: i32 = fd[3..].parse().unwrap_or(-1);
             match get(n).map(|d| match &d.kind {
-                Kind::File { path, .. } | Kind::Dir { path, .. } => show_path(path),
+                Kind::File { path, .. } | Kind::Dir { path, .. } => super::seen_path(path),
                 Kind::Memfd { shm, .. } => shm.name.clone(),
                 Kind::Ashmem(_) => String::from("/dev/ashmem"),
                 Kind::Drm(_) => String::from(super::drm::NODE),

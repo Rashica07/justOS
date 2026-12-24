@@ -441,8 +441,45 @@ pub fn rooted(text: &str) -> alloc::borrow::Cow<'_, str> {
     if text.is_empty() || (root.is_none() && binds.is_empty()) {
         return alloc::borrow::Cow::Borrowed(text);
     }
-    let path = resolve_under(root.as_deref().unwrap_or(""), &binds, text);
+    let path = from_cwd(root.as_deref().unwrap_or(""), &binds, text);
     alloc::borrow::Cow::Owned(through_binds(&binds, path))
+}
+
+/// [`resolve_under`] from the current folder; one outside the root counts
+/// as the root.
+fn from_cwd(root: &str, binds: &[(String, String)], text: &str) -> String {
+    let cwd = if text.starts_with('/') { None } else { user::cwd().ok().and_then(|c| as_seen(binds, root, &show_path(&c))) };
+    resolve_under(root, cwd.as_deref().unwrap_or(""), text)
+}
+
+/// Like [`rooted`], for `rel` looked up from the open folder `dir`. None if
+/// the process has the plain view of the tree, or `dir` is outside its root
+/// (one opened before the chroot: nothing holds it in, as on Linux).
+pub fn rooted_at(dir: &Path, rel: &str) -> Option<String> {
+    let root = user::root();
+    let binds = user::binds();
+    if root.is_none() && binds.is_empty() {
+        return None;
+    }
+    let root = root.as_deref().unwrap_or("");
+    let from = as_seen(&binds, root, &show_path(dir))?;
+    Some(through_binds(&binds, resolve_under(root, &from, rel)))
+}
+
+/// An open file's Linux path as the process sees it; one out of its reach
+/// is shown whole, as the kernel's d_path does.
+pub fn seen_path(path: &Path) -> String {
+    let text = show_path(path);
+    let root = user::root();
+    let binds = user::binds();
+    if root.is_none() && binds.is_empty() {
+        return text;
+    }
+    match as_seen(&binds, root.as_deref().unwrap_or(""), &text) {
+        Some(inside) if inside.is_empty() => String::from("/"),
+        Some(inside) => inside,
+        None => text,
+    }
 }
 
 /// `path` (of the whole tree) with the longest bind mount it is in followed.
@@ -466,8 +503,9 @@ fn as_seen(binds: &[(String, String)], root: &str, path: &str) -> Option<String>
 }
 
 /// `text` as an absolute Linux path under `root` ("" for the whole tree),
-/// with "." and ".." resolved.
-fn resolve_under(root: &str, binds: &[(String, String)], text: &str) -> String {
+/// with "." and ".." resolved; a relative one starts at `from`, a folder as
+/// seen from the root.
+fn resolve_under(root: &str, from: &str, text: &str) -> String {
     let mut parts: Vec<String> = Vec::new();
     let mut add = |part: &str| match part {
         "" | "." => {}
@@ -477,11 +515,7 @@ fn resolve_under(root: &str, binds: &[(String, String)], text: &str) -> String {
         p => parts.push(String::from(p)),
     };
     if !text.starts_with('/') {
-        let cwd = user::cwd().map(|c| show_path(&c)).unwrap_or_default();
-        // A current folder outside the root counts as the root.
-        if let Some(inside) = as_seen(binds, root, &cwd) {
-            inside.split('/').for_each(&mut add);
-        }
+        from.split('/').for_each(&mut add);
     }
     text.split('/').for_each(&mut add);
     let mut out = String::from(root);
@@ -1862,7 +1896,7 @@ fn sys_chdir(path_ptr: u64) -> i64 {
 fn mount_point(ptr: u64) -> Result<String, i64> {
     let text = user::user_cstr(ptr, 4096).map_err(|e| -errno(e))?;
     let binds = user::binds();
-    let path = resolve_under(user::root().as_deref().unwrap_or(""), &binds, &text);
+    let path = from_cwd(user::root().as_deref().unwrap_or(""), &binds, &text);
     let p = linux_path(&path)?;
     // The kernel's own folders (/dev, /proc) need not be on the disk.
     if !crate::fs::exists(&p) && !fd::is_dir(&show_path(&p)) {

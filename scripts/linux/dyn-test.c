@@ -1163,6 +1163,8 @@ int main(int argc, char **argv) {
 
         pid_t a = fork();
         if (a == 0) {
+            int before = open(".", O_RDONLY | O_DIRECTORY);
+            int fds = open("/proc/self/fd", O_RDONLY | O_DIRECTORY);
             long h = syscall(SYS_clone, CLONE_FS | SIGCHLD, 0, 0, 0, 0);
             if (h == 0)
                 syscall(SYS_exit, chroot("nsroot") == 0 && chdir("/") == 0 ? 0 : 1);
@@ -1175,6 +1177,15 @@ int main(int argc, char **argv) {
             int up = access("/../../inside", F_OK);
             int nested = unshare(CLONE_NEWUSER) == 0 ? 0 : errno;
             printf("dt: chroot helper=%d cwd=%s inside=%d up=%d nested=%d\n", WIFEXITED(hs) ? WEXITSTATUS(hs) : -1, cwd, in, up, nested);
+            /* From an open folder: one inside the root holds in too, one
+               opened before does not, and a link shows the path inside. */
+            int root = open("/", O_RDONLY | O_DIRECTORY);
+            int file = openat(root, "../../inside", O_RDONLY);
+            char n[16], link[128] = "";
+            snprintf(n, sizeof n, "%d", file);
+            if (readlinkat(fds, n, link, sizeof link - 1) < 0)
+                strcpy(link, "?");
+            printf("dt: chroot dirfd file=%d up=%d before=%d link=%s\n", file >= 0, faccessat(root, "../nsroot", F_OK, 0), faccessat(before, "nsroot", F_OK, 0), link);
             fflush(stdout);
             _exit(0);
         }
