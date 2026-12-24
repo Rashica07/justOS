@@ -102,15 +102,11 @@ def _():
 
 @icon("code")
 def _():
-    tile("#8f8bff", "#5a4bf5")
-
-    def brace(s):
-        p = bez((-1.35, 2.35), (-2.35, 2.35), (-2.3, 1.75), (-2.3, 1.1)) + bez((-2.3, 1.1), (-2.3, .35), (-2.5, 0), (-3.05, 0))[1:]
-        p += [(x, -y) for x, y in reversed(p)][1:]
-        return line([(x * s, y) for x, y in p], .78)
+    tile("#5b5c62", "#2f3035")
+    m = satin("#ffffff", "#e3e7f0", (2, -2))
     for s in (1, -1):
-        sign(brace(s), white(), 0, "Graffa")
-    sign(circ(.68), satin("#ffb14a"), 0, "Punto")
+        sign(line([(-1.6 * s, 1.6), (-3.0 * s, 0), (-1.6 * s, -1.6)], .88), m, 0, "Parentesi")
+    sign(line([(-.55, -2.25), (.55, 2.25)], .88), satin("#a4a6b0", "#8f919b", (2, -2)), .05, "Barra")
 
 
 @icon("disks")
