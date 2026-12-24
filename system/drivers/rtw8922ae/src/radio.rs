@@ -62,6 +62,8 @@ pub struct Radio {
     mac: [u8; 6],
     radio: AtomicU32,
     channel: AtomicU8,
+    /// The band the power loop was last set for: no value before the first.
+    five_ghz: AtomicU8,
     /// The state the last calibration report gave (0: none yet).
     rfk: AtomicU8,
 }
@@ -170,6 +172,7 @@ impl Radio {
             mac: up.mac,
             radio: AtomicU32::new(u32::MAX),
             channel: AtomicU8::new(1),
+            five_ghz: AtomicU8::new(u8::MAX),
             rfk: AtomicU8::new(0),
         }
     }
@@ -248,8 +251,8 @@ impl Radio {
                 return E_IO;
             }
         }
-        let old = self.channel.swap(ch, Ordering::Relaxed);
-        if (old > 14) != c.five_ghz {
+        self.channel.store(ch, Ordering::Relaxed);
+        if self.five_ghz.swap(c.five_ghz as u8, Ordering::Relaxed) != c.five_ghz as u8 {
             // rtw8922a_rfk_band_changed.
             self.power_loop(c, true, 6);
         }
