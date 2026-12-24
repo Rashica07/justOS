@@ -2,7 +2,7 @@
 # system/firmware/ath11k). QCN9074 is recognised and refused. Not yet tried
 # on a card. See README.md.
 name        = ath11k
-version     = 0.2.0
+version     = 0.3.0
 class       = network
 description = Qualcomm Wi-Fi 6 card (QCA6390, WCN6855)
 author      = justOS

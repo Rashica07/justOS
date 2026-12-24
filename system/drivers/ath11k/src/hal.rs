@@ -217,11 +217,22 @@ pub fn tx_done_id(e: &[u32]) -> u32 {
 }
 
 pub const REO_QUEUE: usize = 512;
+/// The frames the card puts back in order on a TID: the most an 802.11n
+/// agreement has (none without QoS). The queues have it from the start, as
+/// changing one takes the REO's command ring, not used here; the card
+/// takes the start of the window from the first frame.
+pub fn window(tid: u32) -> u32 {
+    if tid == 16 {
+        1
+    } else {
+        64
+    }
+}
 /// The queue descriptor of one TID (16 = the frames without QoS).
 pub fn reo_queue(tid: u32) -> [u32; 128] {
     let hdr = |kind: u32, magic: u32| 4 | kind << 4 | magic << 8;
     let mut w = [0u32; 128];
-    let window = if tid == 16 { 1 } else { 2 };
+    let window = window(tid);
     let ac = match tid {
         1 | 2 => 1,
         4 | 5 => 2,
@@ -494,7 +505,8 @@ mod tests {
         let t = tcl_data(0x1000, 77, 100, 6, 0);
         assert_eq!(tx_done_id(&t[1..3]), 77);
         let q = reo_queue(5);
-        assert_eq!((q[0] & 0xf, q[0] >> 4 & 0xf, q[2] >> 11 & 0xff), (4, 8, 1));
+        assert_eq!((q[0] & 0xf, q[0] >> 4 & 0xf, q[2] >> 11 & 0xff), (4, 8, 63));
+        assert_eq!(reo_queue(16)[2] >> 11 & 0xff, 0);
     }
 
     #[test]

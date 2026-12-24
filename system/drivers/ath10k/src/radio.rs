@@ -32,7 +32,9 @@ use alloc::vec::Vec;
 use ath10k_fw::{self as fw, htt, reg, svc, wmi};
 use core::ffi::c_void;
 use core::sync::atomic::{fence, AtomicU32, AtomicU8, Ordering};
-use justdrv::{Dma, Event, Mmio, Mutex, Status, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, E_NOMEM, OK};
+use justdrv::{Dma, Event, Mmio, Mutex, Status, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, E_NOMEM, OK, WIFI_ONE_STREAM};
+use justwifi::agg::{Reorder, WINDOW};
+use justwifi::frame;
 
 /// 2.4 GHz 1-13 and the 5 GHz channels without radar detection rules.
 static CHANNELS: [u8; 22] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 36, 40, 44, 48, 149, 153, 157, 161, 165];
@@ -156,12 +158,27 @@ pub(crate) struct State {
     started: Option<u8>,
     peer: Option<[u8; 6]>,
     linked: bool,
+    agg: [Agg; 8],
+    /// The streams of the card.
+    streams: u32,
     rx_frames: u32,
     rx_mgmt: u32,
     rx_dropped: u32,
     tx_frames: u32,
     tx_done: u32,
     rssi: i8,
+}
+
+/// The frames of one traffic class the access point sends in aggregates.
+/// The firmware makes the agreement itself, but the frames come as they
+/// were received: lost ones, sent again, after the ones that followed.
+#[derive(Default)]
+enum Agg {
+    #[default]
+    Off,
+    /// Agreed: the first frame says where the window starts.
+    Agreed,
+    On(Reorder),
 }
 
 /// Logs a failed step; true if it went through.
@@ -220,6 +237,9 @@ impl State {
                 let rssi = (m.snr as i32 - 95).clamp(-127, 0) as i8;
                 self.rx_mgmt += 1;
                 self.rssi = rssi;
+                if m.frame[0] == 0xD0 && m.frame.get(24) == Some(&3) {
+                    return; // block ack: the firmware answers it itself
+                }
                 self.rx_out.push((m.frame.to_vec(), ch, rssi));
             }
             wmi::ev::SCAN => {
@@ -250,6 +270,14 @@ impl State {
         match ty {
             htt::T2H_VERSION_CONF => self.htt_version = htt::parse_version(m),
             htt::T2H_RX_IND => self.rx_ind(m),
+            htt::T2H_RX_ADDBA | htt::T2H_RX_DELBA => {
+                if let Some(tid) = htt::parse_ba(m) {
+                    self.end_agg(tid);
+                    if ty == htt::T2H_RX_ADDBA {
+                        self.agg[tid] = Agg::Agreed;
+                    }
+                }
+            }
             htt::T2H_TX_COMPL_IND => {
                 let (_status, ids) = htt::parse_tx_compl(m);
                 for id in ids {
@@ -260,6 +288,47 @@ impl State {
             }
             htt::T2H_MGMT_TX_COMPL if m.len() >= 8 && self.tx.free(fw::le32(m, 4) as usize) => self.tx_done += 1,
             _ => {}
+        }
+    }
+
+    /// The aggregates of a traffic class end: what waited goes on.
+    fn end_agg(&mut self, tid: usize) {
+        if let Agg::On(r) = core::mem::take(&mut self.agg[tid]) {
+            self.pass(r.end());
+        }
+    }
+
+    fn pass(&mut self, frames: Vec<(frame::Header, Vec<u8>)>) {
+        for (_, f) in frames {
+            self.rx_out.push((f, self.channel, self.rssi));
+        }
+    }
+
+    /// A data frame for the kernel, in its place.
+    fn data(&mut self, f: Vec<u8>) {
+        if let Some(h) = frame::parse(&f) {
+            let tid = h.qos.map_or(16, |q| q as usize & 0xf);
+            if let (Some(a), 0) = (self.agg.get_mut(tid), h.addr1[0] & 1) {
+                if let Agg::Agreed = a {
+                    *a = Agg::On(Reorder::new(h.seq, WINDOW));
+                }
+                if let Agg::On(r) = a {
+                    let out = r.push(&h, &f, justdrv::time_ms());
+                    return self.pass(out);
+                }
+            }
+        }
+        self.rx_out.push((f, self.channel, self.rssi));
+    }
+
+    /// Goes on without the frames that did not come.
+    fn late(&mut self) {
+        let now = justdrv::time_ms();
+        for tid in 0..self.agg.len() {
+            if let Agg::On(r) = &mut self.agg[tid] {
+                let out = r.late(now);
+                self.pass(out);
+            }
         }
     }
 
@@ -286,16 +355,14 @@ impl State {
                     self.rx_dropped += 1;
                     continue;
                 }
-                for (first, rest) in msdus {
-                    match fw::rx_frame(&first, &rest, self.decap_pad) {
-                        // Management comes through MGMT_RX.
-                        Some(f) if f.len() >= 24 && (f[0] >> 2) & 3 != 0 => {
-                            self.rx_frames += 1;
-                            self.rssi = rssi;
-                            self.rx_out.push((f, self.channel, rssi));
-                        }
-                        _ => self.rx_dropped += 1,
+                match fw::rx_mpdu(&msdus, self.decap_pad) {
+                    // Management comes through MGMT_RX.
+                    Some(f) if f.len() >= 24 && (f[0] >> 2) & 3 != 0 => {
+                        self.rx_frames += 1;
+                        self.rssi = rssi;
+                        self.data(f);
                     }
+                    _ => self.rx_dropped += 1,
                 }
             }
         }
@@ -390,6 +457,7 @@ impl State {
 
     /// Back to no vdev and no peer.
     fn remove_peer(&mut self) {
+        self.agg = [const { Agg::Off }; 8];
         if self.linked {
             ok("vdev down", self.wmi(&wmi::vdev_down(VDEV)));
             self.linked = false;
@@ -477,6 +545,8 @@ fn init(st: &mut State) -> Result<(), Fail> {
         mem.push(m);
     }
     st._mem = mem;
+    // QCA9377 has one antenna, QCA6174 one or two.
+    st.streams = sr.num_rf_chains.clamp(1, 2);
     justdrv::info!(
         "stage 7: firmware build {:#x}, {} RF chains, regulatory domain {:#x}, {} memory chunks ({} KiB)",
         sr.fw_build,
@@ -508,6 +578,7 @@ fn init(st: &mut State) -> Result<(), Fail> {
     }
     let cfg = htt::rx_ring_cfg(st.rx.idx.phys() as u32, st.rx.ring.phys() as u32, RX_RING as u16, htt::RX_BUF as u16);
     st.htt(&cfg)?;
+    st.htt(&htt::aggr_cfg())?;
 
     st.wmi(&wmi::scan_chan_list(&CHANNELS))?;
     let mac = st.mac;
@@ -538,6 +609,7 @@ impl Radio {
         let out = {
             let mut st = self.state.lock();
             st.pump();
+            st.late();
             // The listening scan ended: started again.
             let now = justdrv::time_ms();
             if st.scan.is_none() && st.started.is_none() && now >= st.scan_retry {
@@ -638,11 +710,23 @@ impl Radio {
         }
         self.channel.store(ch, Ordering::Relaxed);
         let b = l.bssid;
-        let assoc = ok("peer assoc", st.wmi(&wmi::peer_assoc(VDEV, &b, l.aid, ch)));
+        let ht = (l.ht != 0).then(|| wmi::Ht { caps: l.ht_info, ampdu: l.ht_ampdu, mcs: l.ht_mcs, streams: st.streams });
+        let assoc = ok("peer assoc", st.wmi(&wmi::peer_assoc(VDEV, &b, l.aid, ch, ht.as_ref())));
+        if let Some(h) = &ht {
+            // Its SM power save: 0 static, 1 dynamic, 3 none.
+            let smps = [1, 2, 0, 0][h.caps as usize >> 2 & 3];
+            ok("peer SM power save", st.wmi(&wmi::peer_set_param(VDEV, &b, wmi::PEER_SMPS_STATE, smps)));
+        }
         let auth = ok("peer authorize", st.wmi(&wmi::peer_set_param(VDEV, &b, wmi::PEER_AUTHORIZE, 1)));
         let up = ok("vdev up", st.wmi(&wmi::vdev_up(VDEV, l.aid, &b)));
         st.linked = up;
-        justdrv::info!("link: joined {} on channel {ch}, AID {}, firmware told: {}", crate::mac_text(&b), l.aid, assoc && auth && up);
+        justdrv::info!(
+            "link: joined {} on channel {ch}, AID {}{}, firmware told: {}",
+            crate::mac_text(&b),
+            l.aid,
+            if ht.is_some() { ", 802.11n" } else { "" },
+            assoc && auth && up
+        );
         if assoc && auth && up {
             OK
         } else {
@@ -759,6 +843,8 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, d: Dev, decap_pad: bool) -> Statu
         started: None,
         peer: None,
         linked: false,
+        agg: [const { Agg::Off }; 8],
+        streams: 1,
         rx_frames: 0,
         rx_mgmt: 0,
         rx_dropped: 0,
@@ -773,7 +859,7 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, d: Dev, decap_pad: bool) -> Statu
         justdrv::warn!("stage 7 failed: {w} ({v:#010x})");
         return E_IO;
     }
-    let mac = st.mac;
+    let (mac, one_stream) = (st.mac, st.streams == 1);
     justdrv::info!("stage 7: listening on channel 1");
     let r: &'static Radio = Box::leak(Box::new(Radio {
         state: Mutex::new(st),
@@ -797,7 +883,8 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, d: Dev, decap_pad: bool) -> Statu
         _pad: [0; 2],
         channels: CHANNELS.as_ptr(),
         channel_count: CHANNELS.len() as u32,
-        flags: 0,
+        // No aggregation flags: the firmware makes the agreements itself.
+        flags: if one_stream { WIFI_ONE_STREAM } else { 0 },
         set_key: None,
         set_agreement: None,
         send: c_send,

@@ -43,7 +43,10 @@ e avvia il vdev. La gestione passa da WMI, i dati dagli anelli, sempre
 ## Limiti
 
 - **Mai provato**: niente è stato confermato su una scheda.
-- Solo velocità 802.11a/g, niente aggregazione, canali DFS né 6 GHz.
+- Al più il Wi-Fi 4 (802.11n) a 20 MHz, 144 Mb/s nominali con due antenne:
+  niente canali larghi, velocità Wi-Fi 5/6, canali DFS né 6 GHz.
+  L'aggregazione in trasmissione la fa il firmware; in ricezione la scheda
+  riordina con una finestra fissa di 64 frame per classe di traffico.
 - La sospensione non è seguita: dopo un risveglio la radio non funziona
   fino al riavvio.
 - Se il firmware si ferma, il driver lo dice e non lo riavvia.
