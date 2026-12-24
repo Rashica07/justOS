@@ -4,8 +4,8 @@ and is not handled inside the call. The Windows App SDK wakes its own queues so
 (CoreMessaging, message 0x60), and gives up when it is called back at once:
 PowerToys' settings. For the messages that hold no pointers.
 Function 2582 of user32, which it calls first when it wakes itself from within that
-message: this one then waits with the posted messages, as PeekMessage would
-handle the sent ones for ever.
+message: it does so every time the message is handled, so this one comes from a timer, a
+few times a second, or the thread would never be done with its messages.
 
 diff --git a/dlls/user32/message.c b/dlls/user32/message.c
 --- a/dlls/user32/message.c
@@ -18,7 +18,7 @@ diff --git a/dlls/user32/message.c b/dlls/user32/message.c
  #include "wine/debug.h"
  #include "wine/exception.h"
  
-@@ -646,6 +647,78 @@
+@@ -646,6 +647,94 @@
  }
  
  
@@ -50,13 +50,29 @@ diff --git a/dlls/user32/message.c b/dlls/user32/message.c
 +    return ret;
 +}
 +
++/* Such a message is sent again each time it is handled. If it were always there
++ * the thread would find messages without end, and never go on to its other work:
++ * it comes a few times a second, from a timer whose id holds its parameter. */
++#define YIELDING_TIMER   0x25820000
++#define YIELDING_DELAY   100
++
++static void CALLBACK yielding_timer( HWND hwnd, UINT msg, UINT_PTR id, DWORD time )
++{
++    NtUserKillTimer( hwnd, id );
++    SendMessageW( hwnd, 0x60, LOWORD( id ), 0 );
++}
++
++static BOOL yield_own_message( HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam )
++{
++    if (msg != 0x60 || wparam > 0xffff || lparam) return NtUserPostMessage( hwnd, msg, wparam, lparam );
++    return !!NtUserSetTimer( hwnd, YIELDING_TIMER | wparam, YIELDING_DELAY, yielding_timer, TIMERV_DEFAULT_COALESCING );
++}
++
 +/***********************************************************************
 + *		@  (USER32.2582)
 + *
 + * WinUI's message queue (CoreMessaging) calls it just before it wakes its own
-+ * window from within that window's message, and gives up if it fails. That
-+ * message must not be handled by the same look for messages, which would never
-+ * end: it waits with the posted ones.
++ * window from within that window's message, and gives up if it fails.
 + */
 +BOOL WINAPI user32_2582( HWND hwnd )
 +{
@@ -97,14 +113,14 @@ diff --git a/dlls/user32/message.c b/dlls/user32/message.c
  /***********************************************************************
   *		SendMessageCallbackW  (USER32.@)
   */
-@@ -653,6 +726,13 @@
+@@ -653,6 +742,13 @@
                                    SENDASYNCPROC callback, ULONG_PTR data )
  {
      struct send_message_callback_params params = { .callback = callback, .data = data };
 +
 +    if (!callback && data == 1 && (msg == 0x60 || msg >= WM_USER) && hwnd != HWND_BROADCAST && WIN_IsCurrentThread( hwnd ))
 +    {
-+        if (is_yielding_window( hwnd )) return NtUserPostMessage( hwnd, msg, wparam, lparam );
++        if (is_yielding_window( hwnd )) return yield_own_message( hwnd, msg, wparam, lparam );
 +        return queue_own_message( hwnd, msg, wparam, lparam );
 +    }
 +

@@ -214,11 +214,11 @@ static void ports(HANDLE packet, assoc_t assoc, cancel_t cancel)
     CloseHandle(named);
 }
 
-static int arrived;
+static int arrived, yielded;
 
 static LRESULT CALLBACK proc(HWND hwnd, UINT msg, WPARAM w, LPARAM l)
 {
-    if (msg == 0x60) { arrived += w == 5 && l == 6; return 0; }
+    if (msg == 0x60) { arrived += w == 5 && l == 6; yielded += w == 7 && !l; return 0; }
     return DefWindowProcA(hwnd, msg, w, l);
 }
 
@@ -239,11 +239,12 @@ static void own_messages(void)
     ok(!PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE) && arrived == 3, "handled when it looks for messages");
     ok(SendMessageCallbackW(hwnd, 0x60, 5, 6, NULL, 0) && arrived == 4, "without the 1, at once");
     ok(yields && yields(hwnd) && !yields(GetDesktopWindow()), "a window of this thread gives way");
-    ok(SendMessageCallbackW(hwnd, 0x60, 5, 6, NULL, 1) && arrived == 4, "its next message waits");
-    ok(PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE) && msg.message == 0x60 && arrived == 4, "with the posted ones");
-    DispatchMessageW(&msg);
-    ok(arrived == 5, "and comes when dispatched");
-    ok(SendMessageCallbackW(hwnd, 0x60, 5, 6, NULL, 1) && !PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE) && arrived == 6, "only that one");
+    ok(SendMessageCallbackW(hwnd, 0x60, 7, 0, NULL, 1) && !yielded, "its next message waits");
+    ok(!PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE) && !yielded, "and does not keep the thread busy");
+    ok(MsgWaitForMultipleObjects(0, NULL, FALSE, 2000, QS_ALLINPUT) == WAIT_OBJECT_0, "it wakes the thread later");
+    while (PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE)) DispatchMessageW(&msg);
+    ok(yielded == 1, "and comes once");
+    ok(SendMessageCallbackW(hwnd, 0x60, 5, 6, NULL, 1) && !PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE) && arrived == 5, "only that one");
     DestroyWindow(hwnd);
 }
 
