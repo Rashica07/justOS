@@ -212,6 +212,53 @@ static void imports(void)
     ok(well_formed != NULL, "IsWellFormedTag");
 }
 
+/* What WinUI asks of the application itself as it starts. */
+static void application(void)
+{
+    static const GUID iid_final = {0x17b0e613,0x942a,0x422d,{0x90,0x4c,0xf9,0x0d,0xc7,0x1a,0x7d,0xae}};
+    static const GUID iid_languages = {0x75b40847,0x0a4c,0x4a92,{0x95,0x65,0xfd,0x63,0xc9,0x5f,0x7a,0xed}};
+    static const GUID iid_language = {0x9b0252ac,0x0c27,0x44f8,{0xb7,0x92,0x97,0x93,0xfb,0x66,0xc6,0x3e}};
+    static const GUID iid_language2 = {0x6a47e5b5,0xd94d,0x4886,{0xa4,0x04,0xa5,0xa5,0xb9,0xd5,0xb4,0x94}};
+    static const GUID iid_keyboard = {0x3a3f9b56,0x6798,0x4bbc,{0x83,0x3e,0x0f,0x34,0xb1,0x7c,0x65,0xff}};
+    HRESULT (WINAPI *activate)(hstring, IUnknown **) = (void *)GetProcAddress(GetModuleHandleA("combase.dll"), "RoActivateInstance");
+    static const GUID iid_agile = {0x94ea2b94,0xe9cc,0x49e0,{0xc0,0xff,0xee,0x64,0xca,0x8f,0x5b,0x90}};
+    IUnknown *marshaler = NULL, *agile = NULL;
+    IUnknown *app, *languages, *list = NULL, *maker, *language = NULL, *two = NULL, *caps = NULL, *keys = NULL;
+    INT64 token = 0;
+    hstring s = NULL, first = NULL;
+    INT32 there = -1, direction = -1;
+    UINT32 n = 0;
+
+    ok(SUCCEEDED(factory(L"Windows.ApplicationModel.Core.CoreApplication", &iid_final, (void **)&app)) && app, "CoreApplication");
+    if (app)
+    {
+        ok(((HRESULT (WINAPI *)(void *, void *, INT64 *))VTBL(app)[11])(app, app, &token) == S_OK && token, "told of the last errors");
+        ok(((HRESULT (WINAPI *)(void *, INT64))VTBL(app)[12])(app, token) == S_OK, "and no more");
+    }
+    ok(CoCreateFreeThreadedMarshaler(NULL, &marshaler) == S_OK && marshaler &&
+       IUnknown_QueryInterface(marshaler, &iid_agile, (void **)&agile) == S_OK && agile, "a marshaler of any apartment");
+    ok(SUCCEEDED(factory(L"Windows.Globalization.ApplicationLanguages", &iid_languages, (void **)&languages)) && languages, "ApplicationLanguages");
+    if (languages)
+    {
+        ok(((HRESULT (WINAPI *)(void *, hstring *))VTBL(languages)[6])(languages, &s) == S_OK && !*string_buffer(s, NULL), "no other language");
+        ok(((HRESULT (WINAPI *)(void *, void *))VTBL(languages)[8])(languages, &list) == S_OK && list, "the user's");
+        if (list) ok(((HRESULT (WINAPI *)(void *, UINT32 *))VTBL(list)[7])(list, &n) == S_OK && n &&
+                     ((HRESULT (WINAPI *)(void *, UINT32, hstring *))VTBL(list)[6])(list, 0, &first) == S_OK && *string_buffer(first, NULL), "by name");
+        create_string(L"ar-SA", 5, &s);
+        ok(((HRESULT (WINAPI *)(void *, hstring))VTBL(languages)[7])(languages, s) == S_OK, "another");
+        ok(((HRESULT (WINAPI *)(void *, void *))VTBL(languages)[8])(languages, &list) == S_OK && list &&
+           ((HRESULT (WINAPI *)(void *, UINT32, hstring *))VTBL(list)[6])(list, 0, &first) == S_OK && !lstrcmpW(string_buffer(first, NULL), L"ar-SA"), "which is given");
+        ((HRESULT (WINAPI *)(void *, hstring))VTBL(languages)[7])(languages, NULL);
+    }
+    ok(SUCCEEDED(factory(L"Windows.Globalization.Language", &iid_language, (void **)&maker)) && maker, "Language");
+    if (maker && first && ((HRESULT (WINAPI *)(void *, hstring, void *))VTBL(maker)[6])(maker, first, &language) == S_OK)
+        IUnknown_QueryInterface(language, &iid_language2, (void **)&two);
+    ok(two && ((HRESULT (WINAPI *)(void *, INT32 *))VTBL(two)[6])(two, &direction) == S_OK && direction == 1, "written from the right");
+    create_string(L"Windows.Devices.Input.KeyboardCapabilities", 42, &s);
+    ok(SUCCEEDED(activate(s, &caps)) && caps && IUnknown_QueryInterface(caps, &iid_keyboard, (void **)&keys) == S_OK, "KeyboardCapabilities");
+    ok(keys && ((HRESULT (WINAPI *)(void *, INT32 *))VTBL(keys)[6])(keys, &there) == S_OK && there == 1, "a keyboard");
+}
+
 int main(void)
 {
     HMODULE rt = LoadLibraryA("combase.dll");
@@ -266,6 +313,7 @@ int main(void)
         ok(is(color(c, 140), 255, 154, 205, 50), "YellowGreen, the last");
     }
     ui_settings();
+    application();
     active_context();
     tables();
     errors();

@@ -214,6 +214,32 @@ static void ports(HANDLE packet, assoc_t assoc, cancel_t cancel)
     CloseHandle(named);
 }
 
+static int arrived;
+
+static LRESULT CALLBACK proc(HWND hwnd, UINT msg, WPARAM w, LPARAM l)
+{
+    if (msg == 0x60) { arrived += w == 5 && l == 6; return 0; }
+    return DefWindowProcA(hwnd, msg, w, l);
+}
+
+/* A message to a window of one's own that waits, as WinUI's queues send it. */
+static void own_messages(void)
+{
+    WNDCLASSA wc = {.lpfnWndProc = proc, .lpszClassName = "wp-own"};
+    HWND hwnd;
+    MSG msg;
+
+    RegisterClassA(&wc);
+    hwnd = CreateWindowA("wp-own", NULL, 0, 0, 0, 0, 0, HWND_MESSAGE, NULL, NULL, NULL);
+    ok(hwnd && SendMessageW(hwnd, 0x60, 5, 6) == 0 && arrived == 1, "a sent message");
+    ok(SendNotifyMessageW(hwnd, 0x60, 5, 6) && arrived == 2, "a notification, at once");
+    ok(SendMessageCallbackW(hwnd, 0x60, 5, 6, NULL, 1) && arrived == 2, "one that waits");
+    ok(MsgWaitForMultipleObjects(0, NULL, FALSE, 1000, QS_SENDMESSAGE) == WAIT_OBJECT_0, "and wakes its thread");
+    ok(!PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE) && arrived == 3, "handled when it looks for messages");
+    ok(SendMessageCallbackW(hwnd, 0x60, 5, 6, NULL, 0) && arrived == 4, "without the 1, at once");
+    DestroyWindow(hwnd);
+}
+
 int main(void)
 {
     HMODULE nt = GetModuleHandleA("ntdll");
@@ -295,6 +321,7 @@ int main(void)
     ok(i == 300, "three hundred made and closed");
     ok(ASSOC(a, manual, 13) == 0 && next(13, 0), "the first one still works");
     ports(a, assoc, cancel);
+    own_messages();
     printf("wp: %d checks, %d bad\n", checks, bad);
     return bad != 0;
 }

@@ -1,0 +1,203 @@
+CoreUICreate, with which WinUI opens the port Visual Studio looks at its windows
+through, and cannot do without. Its interfaces are not public: they have the
+methods it calls. And user32's function 2582, which gives nothing.
+
+diff --git a/dlls/coremessaging/Makefile.in b/dlls/coremessaging/Makefile.in
+--- a/dlls/coremessaging/Makefile.in
++++ b/dlls/coremessaging/Makefile.in
+@@ -3,4 +3,5 @@
+ 
+ SOURCES = \
+ 	classes.idl \
++	coreui.c \
+ 	main.c
+diff --git a/dlls/coremessaging/coremessaging.spec b/dlls/coremessaging/coremessaging.spec
+--- a/dlls/coremessaging/coremessaging.spec
++++ b/dlls/coremessaging/coremessaging.spec
+@@ -8,7 +8,7 @@
+ @ stub CoreUICallSendVaList
+ @ stub CoreUIConfigureTestHost
+ @ stub CoreUIConfigureUserIntegration
+-@ stub CoreUICreate
++@ stdcall CoreUICreate(ptr)
+ @ stub CoreUICreateAnonymousStream
+ @ stub CoreUICreateEx
+ @ stub CoreUIInitializeTestService
+diff --git a/dlls/user32/user32.spec b/dlls/user32/user32.spec
+--- a/dlls/user32/user32.spec
++++ b/dlls/user32/user32.spec
+@@ -93,7 +93,7 @@
+ 2579 stub @
+ 
+ 2581 stub @
+-2582 stub @
++2582 stdcall @(ptr ptr ptr ptr) user32_undocumented
+ 
+ 2584 stub @
+ 2585 stub @
+diff --git a/dlls/coremessaging/coreui.c b/dlls/coremessaging/coreui.c
+new file mode 100644
+--- /dev/null
++++ b/dlls/coremessaging/coreui.c
+@@ -0,0 +1,161 @@
++/* CoreMessaging's own messages (CoreUICreate)
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Lesser General Public
++ * License as published by the Free Software Foundation; either
++ * version 2.1 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Lesser General Public License for more details.
++ *
++ * You should have received a copy of the GNU Lesser General Public
++ * License along with this library; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
++ */
++
++#include <stdarg.h>
++#include <stdlib.h>
++
++#define COBJMACROS
++#include "windef.h"
++#include "winbase.h"
++#include "objbase.h"
++
++#include "wine/debug.h"
++
++WINE_DEFAULT_DEBUG_CHANNEL(messaging);
++
++/* WinUI opens a port by name when it starts, for Visual Studio to look into its
++ * windows, and gives up without. Nothing of these interfaces is public: they
++ * have the methods it calls, by their places. No program comes to the port, so
++ * what is told of who does is never called. */
++
++enum kind { SESSION, SECURITY, PORT };
++
++static const GUID iids[] =
++{
++    {0x4b2edab9, 0x129b, 0x4733, {0xbe, 0x15, 0x35, 0x68, 0x53, 0xd5, 0x5a, 0xce}},
++    {0xfcd9d50d, 0x0902, 0x4a2d, {0xac, 0x94, 0xb9, 0x5c, 0x33, 0x16, 0xf6, 0xa0}},
++    {0x37a94c05, 0x1aa6, 0x4cea, {0x90, 0x49, 0x08, 0x3b, 0xba, 0x05, 0x5c, 0xec}},
++};
++
++struct object
++{
++    const void *const *vtbl;
++    LONG ref;
++    enum kind kind;
++};
++
++static const void *const object_vtbl[];
++
++static HRESULT object_create( enum kind kind, void **out )
++{
++    struct object *object;
++
++    if (!out) return E_POINTER;
++    *out = NULL;
++    if (!(object = calloc( 1, sizeof(*object) ))) return E_OUTOFMEMORY;
++    object->vtbl = object_vtbl;
++    object->ref = 1;
++    object->kind = kind;
++    TRACE( "object %p, kind %d\n", object, kind );
++    *out = object;
++    return S_OK;
++}
++
++static HRESULT WINAPI object_QueryInterface( struct object *object, REFIID iid, void **out )
++{
++    TRACE( "object %p, iid %s, out %p\n", object, debugstr_guid( iid ), out );
++
++    if (IsEqualGUID( iid, &IID_IUnknown ) || IsEqualGUID( iid, &iids[object->kind] ))
++    {
++        InterlockedIncrement( &object->ref );
++        *out = object;
++        return S_OK;
++    }
++
++    FIXME( "%s not implemented, returning E_NOINTERFACE.\n", debugstr_guid( iid ) );
++    *out = NULL;
++    return E_NOINTERFACE;
++}
++
++static ULONG WINAPI object_AddRef( struct object *object )
++{
++    return InterlockedIncrement( &object->ref );
++}
++
++static ULONG WINAPI object_Release( struct object *object )
++{
++    ULONG ref = InterlockedDecrement( &object->ref );
++    TRACE( "object %p, ref %lu\n", object, ref );
++    if (!ref) free( object );
++    return ref;
++}
++
++static HRESULT object_call( struct object *object, int method, void *a, void *b, void *c, void *d )
++{
++    TRACE( "object %p, kind %d, method %d: %p, %p, %p, %p\n", object, object->kind, method, a, b, c, d );
++
++    switch (object->kind)
++    {
++    case SESSION:
++        if (method == 3) return object_create( PORT, a );
++        /* who may come, by a security descriptor */
++        if (method == 8) return object_create( SECURITY, b );
++        /* a function to call when one does, its context, and who may */
++        if (method == 12)
++        {
++            if (!d) return E_POINTER;
++            *(void **)d = NULL;
++            return S_OK;
++        }
++        break;
++    case PORT:
++        /* the port's name */
++        if (method == 5)
++        {
++            TRACE( "port %s\n", debugstr_w( a ) );
++            return S_OK;
++        }
++        break;
++    case SECURITY:
++        break;
++    }
++    FIXME( "kind %d, method %d: %p, %p, %p, %p stub!\n", object->kind, method, a, b, c, d );
++    return E_NOTIMPL;
++}
++
++#define METHOD(n) \
++static HRESULT WINAPI method_##n( struct object *object, void *a, void *b, void *c, void *d ) \
++{ \
++    return object_call( object, n, a, b, c, d ); \
++}
++METHOD(3) METHOD(4) METHOD(5) METHOD(6) METHOD(7) METHOD(8)
++METHOD(9) METHOD(10) METHOD(11) METHOD(12) METHOD(13) METHOD(14)
++METHOD(15) METHOD(16) METHOD(17) METHOD(18) METHOD(19) METHOD(20)
++METHOD(21) METHOD(22) METHOD(23) METHOD(24) METHOD(25) METHOD(26)
++METHOD(27) METHOD(28) METHOD(29) METHOD(30) METHOD(31)
++#undef METHOD
++
++static const void *const object_vtbl[] =
++{
++    object_QueryInterface,
++    object_AddRef,
++    object_Release,
++    method_3, method_4, method_5, method_6, method_7, method_8,
++    method_9, method_10, method_11, method_12, method_13, method_14,
++    method_15, method_16, method_17, method_18, method_19, method_20,
++    method_21, method_22, method_23, method_24, method_25, method_26,
++    method_27, method_28, method_29, method_30, method_31,
++};
++
++/***********************************************************************
++ *          CoreUICreate (COREMESSAGING.@)
++ */
++HRESULT WINAPI CoreUICreate( void **session )
++{
++    TRACE( "session %p\n", session );
++    return object_create( SESSION, session );
++}

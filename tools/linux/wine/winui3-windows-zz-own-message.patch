@@ -1,0 +1,59 @@
+SendMessageCallback without a callback and with 1 as its data: a message for a
+window of the same thread waits with the sent ones, as one from another thread,
+and is not handled inside the call. The Windows App SDK wakes its own queues so
+(CoreMessaging, message 0x60), and gives up when it is called back at once:
+PowerToys' settings. For the messages that hold no pointers.
+
+diff --git a/dlls/user32/message.c b/dlls/user32/message.c
+--- a/dlls/user32/message.c
++++ b/dlls/user32/message.c
+@@ -24,6 +24,7 @@
+ #include "user_private.h"
+ #include "controls.h"
+ #include "dde.h"
++#include "wine/server.h"
+ #include "wine/debug.h"
+ #include "wine/exception.h"
+ 
+@@ -646,6 +647,30 @@
+ }
+ 
+ 
++/* Without a callback, and with 1 as its data, a message for a window of this
++ * thread is not handled in the call: it waits with the sent ones, as one from
++ * another thread. Only the messages that hold no pointers. */
++static BOOL queue_own_message( HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam )
++{
++    NTSTATUS status;
++
++    SERVER_START_REQ( send_message )
++    {
++        req->id      = GetCurrentThreadId();
++        req->type    = MSG_NOTIFY;
++        req->flags   = 0;
++        req->win     = wine_server_user_handle( hwnd );
++        req->msg     = msg;
++        req->wparam  = wparam;
++        req->lparam  = lparam;
++        req->timeout = TIMEOUT_INFINITE;
++        status = wine_server_call( req );
++    }
++    SERVER_END_REQ;
++    if (status) SetLastError( RtlNtStatusToDosError( status ));
++    return !status;
++}
++
+ /***********************************************************************
+  *		SendMessageCallbackW  (USER32.@)
+  */
+@@ -653,6 +678,10 @@
+                                   SENDASYNCPROC callback, ULONG_PTR data )
+ {
+     struct send_message_callback_params params = { .callback = callback, .data = data };
++
++    if (!callback && data == 1 && (msg == 0x60 || msg >= WM_USER) && hwnd != HWND_BROADCAST && WIN_IsCurrentThread( hwnd ))
++        return queue_own_message( hwnd, msg, wparam, lparam );
++
+     return NtUserMessageCall( hwnd, msg, wparam, lparam, &params, NtUserSendMessageCallback, FALSE );
+ }
+ 

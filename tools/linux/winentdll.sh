@@ -64,6 +64,8 @@
 #    authentication, as the server's registration does, instead of failing
 #    with 1747: Microsoft 365's installer (OfficeClickToRun) talks so
 #    between its own processes;
+#  - failfast-says-why-zz-delayed.patch: which library or function a delayed
+#    import did not find (ntdll);
 #  - failfast-says-why.patch: a program that ends by RaiseFailFastException
 #    leaves in the log the code, its parameters and where it was called from;
 #  - riched20-readable-text.patch: a document's text colour that its
@@ -165,6 +167,17 @@
 #    the Windows App SDK asks its containers for, and ICompositor5;
 #  - winui3-windows-zz-feedback.patch: user32 has the settings of the marks
 #    under a finger (there are none), which Paint.NET calls for each window;
+#  - winui3-windows-zz-own-message.patch: a message sent to a window of the
+#    same thread, as WinUI's queues wake themselves, waits its turn;
+#  - winui3-windows-zz-start.patch: what WinUI asks for as a program starts:
+#    CoreApplication, the program's languages, whether there is a keyboard
+#    (twinapi.appcore, windows.globalization, windows.ui);
+#  - winui3-windows-zz-agile.patch: the free-threaded marshaler is an
+#    IAgileObject (combase): .NET's WinRT asked for one without end;
+#  - winui3-windows-zz-coreui.patch: CoreUICreate, which WinUI opens a port for
+#    Visual Studio with (coremessaging), and user32's function 2582;
+#  - winui3-windows-zz-input-window.patch: user32's function 2582, for the
+#    window WinUI takes its input with;
 #  - winui3-windows-zz-ports.patch: the context sent with an ALPC request comes
 #    back with its reply; WINEDEBUG=+alpc shows the messages;
 #  - winui3-windows-waits.patch: a wait completion packet lets its object go
@@ -314,7 +327,7 @@ NEWER=11.23
 NEWER_SUM=b3eeee8837383b3eefb65e5b95851a2568d1dc54702cb100207dd0082b1a227f
 KHRONOS=khronos-api_4.6+git20220505-1_all.deb
 KHRONOS_SUM=8564a5c60381df8b5dd789429e1fcac88901401ec4da40acdf6d64ded227ca81
-DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32 uianimation windows.web uxtheme shcore powrprof windows.ui windowscodecs d3dcompiler_47 ninput dcomp profapi bcp47mrm elscore wintypes dwmapi apisetschema"
+DLLS="ntdll coremessaging gdi32 cryptnet shell32 ieframe user32 advapi32 userenv uiautomationcore wintrust kernelbase rpcrt4 riched20 msxml3 sppc appxdeploymentclient combase ole32 kernel32 msvcp140_atomic_wait dxgi d3d11 mspatcha msi windows.storage.applicationdata dwrite bcp47langs d2d1 comctl32 uianimation windows.web uxtheme shcore powrprof windows.ui windows.globalization twinapi.appcore windowscodecs d3dcompiler_47 ninput dcomp profapi bcp47mrm elscore wintypes dwmapi apisetschema"
 DLLS32="ntdll shell32 dwrite riched20 d2d1 comctl32 uianimation"
 PROGRAMS="cmd taskkill winemenubuilder services bcdboot"
 WIN32=$OUT/usr/lib/x86_64-linux-gnu/wine/i386-windows
