@@ -26,13 +26,18 @@ serial ./sh -c "echo wclog; grep -a -v -E 'winediag|init_peb|find_builtin|AlpcGe
 wait 20
 # The same with every call of its window parts: what comes before each "not implemented".
 serial cd sys:/usr/lib/wine
-serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayFromInclude /d "Microsoft.UI.Input.dll;Microsoft.UI.Windowing.Core.dll;Microsoft.InputStateManager.dll;dcompi.dll;marshal.dll" /f
+serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayFromInclude /d "dwmcorei.dll;dcompi.dll;Microsoft.Internal.FrameworkUdk.dll" /f
 wait 5
 serial cd sys:/usr/bin
-serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme+all,+relay ./wine64 'Z:\home\winuicomp.exe' 'Z:\home\wsdk\runtimes-framework\win-x64\native' 2>&1 >/home/wc2.txt | head -c 60000000 >/home/relay.log; echo relay-ended"
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme+all,+dcomp,+relay,+timestamp ./wine64 'Z:\home\winuicomp.exe' 'Z:\home\wsdk\runtimes-framework\win-x64\native' 2>&1 >/home/wc2.txt | head -c 60000000 >/home/relay.log; echo relay-ended"
 until 100 relay-ended
 serial ./sh -c "grep -a -v -E 'CriticalSection|SRWLock|Heap|LastError|LastWin32|mem(set|cpy|move|cmp)|TlsGet|FlsGet|QueryPerf|GetCurrentThreadId|GetCurrentProcess|EventWrite|EtwEvent|SList|Interlocked|__|malloc|free|InitOnce|RunOnce|GetProcAddress|GetTickCount|SystemTime|wcs|str|find_builtin|purecall|TlsSet|FlsSet|onexit|EncodePointer|ActivationContext|InitAnsi|InitUnicode|NtStatusTo|PebLock|ReleasePath|GetDllPath|VirtualProtect|ProtectVirtual' /home/relay.log >/home/relay2.log; echo missing; grep -a -n -i -E '80004001|c0000002|:fixme:|retval=c0' /home/relay2.log | sed 's/:fixme:/:fxm:/' | cut -c1-190 | tail -n 60; echo ends; t=$(grep -a -m 1 relay:Call /home/relay2.log | cut -c1-4); grep -a DesktopChildSiteBridge -B 330 -A 160 -m 1 /home/relay2.log | sed 's/:fixme:/:fxm:/; s/ ret=[0-9a-f]*$//' | cut -c1-180; echo missing-ended"
 until 200 missing-ended
+# What the compositor's own thread does, by the clock.
+serial ./sh -c "grep -a -m1 'Call .*DCompositionCreateDevice2' /home/relay.log | cut -d: -f2 | sed 's/.*/:&:/' > /home/tid; cat /home/tid; grep -a -c . /home/relay.log"
+wait 10
+serial ./sh -c "echo engine; grep -a -f /home/tid /home/relay.log | sed 's/:fixme:/:fxm:/' | grep -a -v -E 'CriticalSection|SRWLock|Heap|LastError|LastWin32|mem(set|cpy|move|cmp)|TlsGet|FlsGet|QueryPerf|GetCurrentThreadId|GetCurrentProcess|EventWrite|EtwEvent|SList|malloc|free|InitOnce|GetProcAddress|GetTickCount|SystemTime|visual_more|trace_argument' > /home/engine.log; sed -n '/DCompositionCreateDevice2/,//p' /home/engine.log | cut -c1-170 | head -n 260; echo ....; tail -n 160 /home/engine.log | cut -c1-170; echo engine-ended"
+until 100 engine-ended
 wait 5
 serial shutdown
 wait 20
