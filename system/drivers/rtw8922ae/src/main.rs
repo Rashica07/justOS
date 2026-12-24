@@ -229,7 +229,7 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> boo
 
     // 7. The efuse.
     let autoload = chip.r32(R_BE_SYS_WL_EFUSE_CTRL) & B_BE_AUTOLOAD_SUS != 0;
-    let rfe = match chip.efuse_dump(0, efuse::PHYSICAL_SIZE) {
+    let (rfe, factory) = match chip.efuse_dump(0, efuse::PHYSICAL_SIZE) {
         Ok(phys) => {
             let rf = efuse::logical(&phys, efuse::RF_BLOCK);
             justdrv::info!(
@@ -239,7 +239,9 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> boo
                 rf[efuse::RF_XTAL_K],
                 &rf[efuse::RF_COUNTRY..efuse::RF_COUNTRY + 2]
             );
-            rf[efuse::RF_RFE_TYPE]
+            let factory = efuse::rx_gain(&rf);
+            justdrv::info!("stage 7: factory receive gain {factory:?}");
+            (rf[efuse::RF_RFE_TYPE], factory)
         }
         Err(e) => {
             warn(7, "efuse read", e);
@@ -280,7 +282,7 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> boo
 
     // 10-12. Baseband and radio. rtw89_chip_reset_bb_rf does nothing on
     // this generation.
-    let mut gain = BbGain::default();
+    let mut gain = BbGain { factory, ..Default::default() };
     match chip.bb_tables(rfe, &mut gain) {
         Ok(n) => justdrv::info!("stage 10: {n} baseband table entries written to both PHYs"),
         Err(e) => {

@@ -82,6 +82,41 @@ pub struct BbGain {
     pub rpl_40: [[[u8; 2]; 2]; BANDS],
     pub rpl_80: [[[u8; 4]; 2]; BANDS],
     pub rpl_160: [[[u8; 8]; 2]; BANDS],
+    /// What the factory measured on this card, when it did.
+    pub factory: Option<RxGain>,
+}
+
+/// The receive gain error of each path measured at the factory, in quarters
+/// of a dB: 2.4 GHz CCK, 2.4 GHz OFDM, 5 GHz low, middle and high.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RxGain(pub [[i8; 5]; 2]);
+
+impl RxGain {
+    /// rtw8922a_set_rx_gain_normal_cck: the bias of 20 and 40 MHz, and the
+    /// offset of the received power level.
+    pub fn cck(&self, path: usize) -> (u32, u32) {
+        let v = self.0[path][0].wrapping_neg();
+        let fraction = (v & 3) as u32;
+        let whole = (v >> 2) as i32 + 0xDC;
+        if fraction == 0 {
+            (0, whole as u32 & 0xFF)
+        } else {
+            ((4 - fraction) << 1, (whole + 1) as u32 & 0xFF)
+        }
+    }
+
+    /// rtw8922a_set_rx_gain_normal_ofdm: the RSSI offset, and the
+    /// compensation spread over three signed bytes.
+    pub fn ofdm(&self, path: usize, gain_band: usize) -> (u32, [u32; 3]) {
+        let v = self.0[path][gain_band + 1] as i32;
+        let mut left = v * -4;
+        let parts = [(); 3].map(|()| {
+            let part = left.clamp(i8::MIN as i32, i8::MAX as i32);
+            left -= part;
+            part as u32 & 0xFF
+        });
+        ((v + 0xF8) as u32 & 0xFF, parts)
+    }
 }
 
 fn bytes(to: &mut [u8], data: u32) {
@@ -129,6 +164,19 @@ impl BbGain {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn factory_gain() {
+        let g = RxGain([[4, -8, 0, 0, 100], [-3, 0, 0, 0, -128]]);
+        // -4 is one whole dB down; 3 is a dB up less a quarter (bias 1 << 1).
+        assert_eq!(g.cck(0), (0, 0xDB));
+        assert_eq!(g.cck(1), (2, 0xDD));
+        assert_eq!(g.ofdm(0, 0), (0xF0, [32, 0, 0]));
+        assert_eq!(g.ofdm(0, 1), (0xF8, [0, 0, 0]));
+        // -400 = -128 - 128 - 144, the last one cut to -128.
+        assert_eq!(g.ofdm(0, 3), (0x5C, [0x80, 0x80, 0x80]));
+        assert_eq!(g.ofdm(1, 3), (0x78, [127, 127, 127]));
+    }
 
     #[test]
     fn channels() {

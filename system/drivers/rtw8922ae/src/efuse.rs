@@ -3,6 +3,7 @@
 //! the RF block holds the board type, a separate secure block says which
 //! firmware signature the chip accepts (rtw89_efuse_read_fw_secure_be).
 
+use crate::channel::RxGain;
 use crate::fw::{Secure, MSS_DEV_FWSEC_DEF};
 use alloc::vec::Vec;
 
@@ -17,6 +18,27 @@ pub const SECURE_AT: u32 = 0x1580;
 pub const RF_COUNTRY: usize = 0x00;
 pub const RF_XTAL_K: usize = 0xB9;
 pub const RF_RFE_TYPE: usize = 0xCA;
+/// struct rtw8922a_rx_gain of the two paths: 2.4 GHz OFDM, 2.4 GHz CCK, 5 GHz
+/// low, middle, high. Then, further on, eight bytes per path for 6 GHz.
+const RF_RX_GAIN: [usize; 2] = [0xD4, 0xD9];
+const RF_RX_GAIN_6G: usize = 0x1A8;
+
+/// rtw8922a_efuse_parsing_gain_offset: None when the card holds none (all
+/// the bytes blank, or all zero).
+pub fn rx_gain(rf: &[u8]) -> Option<RxGain> {
+    let near = &rf[RF_RX_GAIN[0]..RF_RX_GAIN[0] + 10];
+    let far = &rf[RF_RX_GAIN_6G..RF_RX_GAIN_6G + 16];
+    if [0xFF, 0].iter().any(|&blank| near.iter().chain(far).all(|&b| b == blank)) {
+        return None;
+    }
+    Some(RxGain(RF_RX_GAIN.map(|at| {
+        // Sign and size to two's complement.
+        [1, 0, 2, 3, 4].map(|i| match rf[at + i] {
+            t if t & 0x80 != 0 => (t ^ 0x7F).wrapping_add(1) as i8,
+            t => t as i8,
+        })
+    })))
+}
 
 /// The logical block `(offset, size)` out of the physical map; bytes no
 /// entry writes stay 0xFF.
@@ -119,6 +141,15 @@ mod tests {
         assert_eq!(log[RF_RFE_TYPE], 0x11);
         assert_eq!(&log[0xC8..0xD0], &[0xFF, 0xFF, 0x11, 0x22, 0x33, 0x44, 0xFF, 0xFF]);
         assert!(logical(&[0xFF; 64], RF_BLOCK).iter().all(|&b| b == 0xFF));
+    }
+
+    #[test]
+    fn factory_gain() {
+        assert_eq!(rx_gain(&[0xFF; 0x240]), None);
+        assert_eq!(rx_gain(&[0; 0x240]), None);
+        let mut rf = [0u8; 0x240];
+        rf[0xD4..0xDE].copy_from_slice(&[1, 2, 3, 4, 5, 0x81, 0x82, 0x83, 0x80, 0x7F]);
+        assert_eq!(rx_gain(&rf), Some(RxGain([[2, 1, 3, 4, 5], [-2, -1, -3, 0, 127]])));
     }
 
     #[test]

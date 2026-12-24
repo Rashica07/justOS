@@ -102,10 +102,7 @@ impl TxDesc {
         let mut w = [0u32; WD_WORDS];
         w[0] = 1 << 7 | (self.ch_dma & 0xF) << 16 | 1 << 22;
         w[1] = pieces << 26;
-        w[2] = len as u32 & 0x3FFF
-            | (self.agg.is_some() as u32) << 14
-            | (self.qsel & 0x3F) << 17
-            | (self.mac_id & 0xFF) << 24;
+        w[2] = len as u32 & 0x3FFF | (self.agg.is_some() as u32) << 14 | (self.qsel & 0x3F) << 17 | (self.mac_id & 0xFF) << 24;
         w[3] = self.seq & 0xFFF;
         if self.fixed {
             w[7] = 1 << 31 | (self.rate & 0xFFF) << 16;

@@ -308,11 +308,7 @@ pub fn ra_ht(mac_id: u8, mcs: [u8; 4], info: u16, ch: u8, rssi: i8) -> Cmd {
 pub fn ba_cam(mac_id: u8, tid: u8, ssn: Option<u16>) -> Cmd {
     const DYNAMIC: u32 = 8;
     let tid = field(tid as u32, 2, 0);
-    let w0 = ssn.is_some() as u32
-        | 1 << 1
-        | tid << 4
-        | field(mac_id as u32, 15, 8)
-        | field(ssn.unwrap_or(0) as u32, 31, 20);
+    let w0 = ssn.is_some() as u32 | 1 << 1 | tid << 4 | field(mac_id as u32, 15, 8) | field(ssn.unwrap_or(0) as u32, 31, 20);
     words_cmd(H2C_CAT_MAC, H2C_CL_BA_CAM, H2C_FUNC_MAC_BA_CAM_V1, true, &[w0, 1 << 8 | (DYNAMIC + tid) << 24])
 }
 

@@ -2,12 +2,11 @@
 //! the path set-up of rtw8922a_bb_cfg_txrx_path), in the single link mode
 //! MLO_2_PLUS_0_1RF: PHY0 and MAC band 0 drive both radios.
 //!
-//! Not done: the factory gain offsets of the efuse, the calibrations and the
-//! transmit power tables (the baseband table's values stay).
+//! Not done: the calibrations and the transmit power tables (the baseband table's values stay).
 
 use crate::gainreg;
 use crate::{Chip, Fail};
-use rtw8922a::channel::{BbGain, Chan, CCK_FILTER, CCK_FILTER_14, PWR_COMP_2SS, SCO_BARKER, SCO_CCK};
+use rtw8922a::channel::{BbGain, Chan, RxGain, CCK_FILTER, CCK_FILTER_14, PWR_COMP_2SS, SCO_BARKER, SCO_CCK};
 use rtw8922a::regs::*;
 
 impl Chip {
@@ -217,6 +216,26 @@ impl Chip {
         }
     }
 
+    /// rtw8922a_set_rx_gain_normal for one path.
+    fn set_factory_gain(&self, c: Chan, g: &RxGain, path: usize) {
+        if !c.five_ghz {
+            // One register for both paths, as in rtw89: path B's stays.
+            let (bias, level) = g.cck(path);
+            self.bb(R_MGAIN_BIAS, B_MGAIN_BIAS_BW20, bias);
+            self.bb(R_MGAIN_BIAS, B_MGAIN_BIAS_BW40, bias);
+            self.bb(R_CCK_RPL_OFST, B_CCK_RPL_OFST, level);
+        }
+        let ofst = 0x400 * path as u32;
+        let (rssi, [v1, v2, v3]) = g.ofdm(path, c.gain_band());
+        self.bb(0x40C8 + ofst, 0xFF00_0000, rssi);
+        self.bb(0x41E8 + ofst, 0xFF, v1);
+        self.bb(0x41F8 + ofst, 0xFF, v2);
+        self.bb(0x41F8 + ofst, 0xFF00, v3);
+        self.bb(0x41F8 + ofst, 0xFF_0000, v1);
+        self.bb(0x4208 + ofst, 0xFF_0000, v2);
+        self.bb(0x4208 + ofst, 0xFF00_0000, v3);
+    }
+
     /// rtw8922a_set_channel_bb at 20 MHz (no spur to notch out).
     fn set_channel_bb(&self, c: Chan, g: &BbGain) {
         if !c.five_ghz {
@@ -229,6 +248,10 @@ impl Chip {
         self.set_gain(c, g, 1);
         for reg in [0x4160, 0x4560] {
             self.bb(reg, 1 << 26, !c.five_ghz as u32);
+        }
+        if let Some(f) = &g.factory {
+            self.set_factory_gain(c, f, 0);
+            self.set_factory_gain(c, f, 1);
         }
         self.bb(R_FC0, B_FC0, c.freq as u32);
         self.bb(R_FC0INV_SBW, B_FC0_INV, c.sco());

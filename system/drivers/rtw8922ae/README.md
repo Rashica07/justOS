@@ -34,8 +34,6 @@ registri, caricamento del firmware, buffer, anelli PCIe e descrittori diversi.
 
 ## Cosa manca
 
-- le correzioni di guadagno di fabbrica dell'efuse
-  (`rtw8922a_set_rx_gain_normal`);
 - le calibrazioni (DACK, RX DCK, IQK, DPK, TSSI, TXGAPK) e i trim di fabbrica
   (`phycap`, 0x1700);
 - la potenza di trasmissione (tabelle del firmware e impostazioni per
@@ -46,9 +44,9 @@ registri, caricamento del firmware, buffer, anelli PCIe e descrittori diversi.
   della gestione, rapporti di rilascio e controllo del tag dei buffer ci sono
   (`src/desc.rs`, `src/pci.rs`), ma nessun frame viene ancora mandato; gli
   interrupt;
-- i comandi H2C di una stazione (tabella CMAC G7, tabella DMAC v2, CAM degli
-  indirizzi, join info, pausa dei MAC-id, adattamento di velocità, BA e
-  security CAM), la registrazione della radio, scansione e collegamento;
+- l'uso dei comandi H2C di una stazione (ci sono tutti in `src/h2c.rs`, con
+  i test, ma nessuno viene ancora mandato; manca la security CAM: cifra il
+  kernel)
 - 6 GHz, 40/80/160/320 MHz, MLO, Bluetooth coexistence, risparmio energetico.
 
 ## Differenze da Linux
