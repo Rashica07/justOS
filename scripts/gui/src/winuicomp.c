@@ -329,6 +329,7 @@ done:
         void *action = NULL, *info;
         int status = -1;
 
+        SetWindowTextW( hwnd, L"asked for a picture" );
         said( "RequestCommitAsync", CALL( statics, 25, &action ) );
         pump( 3000 );
         if ((info = query( action, L"{00000036-0000-0000-c000-000000000046}", "IAsyncInfo" ))) CALL( info, 7, &status );

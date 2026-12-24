@@ -26,22 +26,20 @@ serial ./sh -c "echo wclog; grep -a -v -E 'winediag|init_peb|find_builtin|AlpcGe
 wait 20
 # The same with every call of its window parts: what comes before each "not implemented".
 serial cd sys:/usr/lib/wine
-serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayFromInclude /d "dwmcorei.dll;dcompi.dll;Microsoft.Internal.FrameworkUdk.dll" /f
+serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayFromInclude /d "dwmcorei.dll;dcompi.dll;CoreMessagingXP.dll;Microsoft.Internal.FrameworkUdk.dll;winuicomp.exe" /f
+serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayExclude /d "RtlEnterCriticalSection;RtlTryEnterCriticalSection;RtlLeaveCriticalSection;EnterCriticalSection;LeaveCriticalSection;RtlAllocateHeap;RtlFreeHeap;RtlReAllocateHeap;RtlSizeHeap;HeapAlloc;HeapFree;HeapReAlloc;HeapSize;GetProcessHeap;AcquireSRWLockExclusive;AcquireSRWLockShared;ReleaseSRWLockExclusive;ReleaseSRWLockShared;RtlAcquireSRWLockExclusive;RtlAcquireSRWLockShared;RtlReleaseSRWLockExclusive;RtlReleaseSRWLockShared;GetLastError;SetLastError;RtlGetLastWin32Error;RtlSetLastWin32Error;TlsGetValue;TlsSetValue;FlsGetValue;FlsSetValue;QueryPerformanceCounter;RtlQueryPerformanceCounter;QueryPerformanceFrequency;GetCurrentThreadId;GetCurrentProcessId;GetCurrentProcess;memcpy;memmove;memset;memcmp;malloc;free;calloc;strlen;strcmp;wcslen;wcscmp;_wcsicmp;wcsrchr;IsBadReadPtr;IsBadWritePtr;IsBadStringPtrW;RtlInitUnicodeString;RtlNtStatusToDosError;RtlRunOnceBeginInitialize;RtlRunOnceExecuteOnce;GetProcAddress;LdrGetProcedureAddress" /f
 wait 5
 serial cd sys:/usr/bin
-serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme+all,+dcomp,+relay,+timestamp ./wine64 'Z:\home\winuicomp.exe' 'Z:\home\wsdk\runtimes-framework\win-x64\native' 2>&1 >/home/wc2.txt | head -c 60000000 >/home/relay.log; echo relay-ended"
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme+all,+dcomp,+relay,+timestamp ./wine64 'Z:\home\winuicomp.exe' 'Z:\home\wsdk\runtimes-framework\win-x64\native' 2>&1 >/home/wc2.txt | head -c 250000000 >/home/relay.log; echo relay-ended"
 until 100 relay-ended
 serial ./sh -c "grep -a -v -E 'CriticalSection|SRWLock|Heap|LastError|LastWin32|mem(set|cpy|move|cmp)|TlsGet|FlsGet|QueryPerf|GetCurrentThreadId|GetCurrentProcess|EventWrite|EtwEvent|SList|Interlocked|__|malloc|free|InitOnce|RunOnce|GetProcAddress|GetTickCount|SystemTime|wcs|str|find_builtin|purecall|TlsSet|FlsSet|onexit|EncodePointer|ActivationContext|InitAnsi|InitUnicode|NtStatusTo|PebLock|ReleasePath|GetDllPath|VirtualProtect|ProtectVirtual' /home/relay.log >/home/relay2.log; echo missing; grep -a -n -i -E '80004001|c0000002|:fixme:|retval=c0' /home/relay2.log | sed 's/:fixme:/:fxm:/' | cut -c1-190 | tail -n 60; echo ends; t=$(grep -a -m 1 relay:Call /home/relay2.log | cut -c1-4); grep -a DesktopChildSiteBridge -B 330 -A 160 -m 1 /home/relay2.log | sed 's/:fixme:/:fxm:/; s/ ret=[0-9a-f]*$//' | cut -c1-180; echo missing-ended"
 until 200 missing-ended
-# What wakes the compositor's own thread, and what the program's does once it has
-# made what is to be seen.
-serial ./sh -c "grep -a -m1 'Call .*DCompositionCreateDevice2' /home/relay.log | cut -d: -f2 | sed 's/.*/:&:/' > /home/tid; grep -a -m1 'Call .*DCompositionCreateDevice3' /home/relay.log | cut -d: -f2 | sed 's/.*/:&:/' > /home/tid2; cat /home/tid /home/tid2; sed -n '/OpenSharedDComp\|open_shared.*-2/,//p' /home/relay.log > /home/after.log; grep -a -c . /home/after.log"
-wait 15
-serial ./sh -c "echo engine; grep -a -f /home/tid /home/after.log | sed 's/:fixme:/:fxm:/' | grep -a -v -E 'CriticalSection|SRWLock|Heap|LastError|LastWin32|mem(set|cpy|move|cmp)|TlsGet|FlsGet|QueryPerf|GetCurrentThreadId|GetCurrentProcess|EventWrite|EtwEvent|SList|malloc|calloc|free|InitOnce|GetProcAddress|GetTickCount|SystemTime|visual_more|trace_argument|IsBad|RtlNtStatus|RtlPcTo|GetModule|LdrGetDll|wcs|strcmp|InitUnicode|MsgWaitFor|NtUserMsgWait|PeekMessage|NtUserPeek|NtWaitForMultiple|Preallocate|StringRawBuffer' | cut -c1-170 | head -n 90"
+# What wakes the compositor's own thread once it is asked for a picture.
+serial ./sh -c "echo threads; grep -a -m1 'Call .*DCompositionCreateDevice2' /home/relay.log | cut -c1-90; grep -a -m1 'Call .*DCompositionCreateDevice3' /home/relay.log | cut -c1-90; sed -n '/SetWindowTextW.*asked for/,//p' /home/relay.log | sed 's/:fixme:/:fxm:/' | grep -a -v -E 'CriticalSection|SRW|Heap|LastError|LastWin32|TlsGet|FlsGet|QueryPerf|GetCurrentThreadId|GetCurrentProcess|EventWrite|EtwEvent|SList|InitOnce|RunOnce|GetProcAddress|GetTickCount|SystemTime|visual_more|trace_argument|IsBad|RtlNtStatus|RtlPcTo|GetModule|LdrGetDll|InitUnicode|StringRawBuffer|Global|wined3d|calloc|NtCallback|NtClose|CloseHandle' > /home/after.log; ls -l /home/relay.log /home/after.log; tail -n 1 /home/relay.log | cut -c1-90"
+wait 20
+serial ./sh -c "echo handles; grep -a -E 'NtCreateEvent|NtCreateWaitCompletionPacket|NtCreateTimer|NtCreateIoCompletion|NtDuplicateObject|NtAssociateWait' /home/relay.log | cut -c1-150 | tail -n 130"
 wait 10
-serial ./sh -c "echo program; grep -a -f /home/tid2 /home/after.log | sed 's/:fixme:/:fxm:/' | grep -a -v -E 'CriticalSection|SRWLock|Heap|LastError|LastWin32|mem(set|cpy|move|cmp)|TlsGet|FlsGet|QueryPerf|GetCurrentThreadId|GetCurrentProcess|EventWrite|EtwEvent|SList|malloc|calloc|free|InitOnce|GetProcAddress|GetTickCount|SystemTime|visual_more|trace_argument|IsBad|RtlNtStatus|RtlPcTo|GetModule|LdrGetDll|wcs|strcmp|InitUnicode|MsgWaitFor|NtUserMsgWait|PeekMessage|NtUserPeek|NtWaitForMultiple|Preallocate|StringRawBuffer' | cut -c1-170 | head -n 330"
-wait 15
-serial ./sh -c "echo wakes; grep -a -E 'Call .*(NtSetEvent|NtAlpcSend|NtAlpcConnect|PostMessage|PostThreadMessage|SendMessageCallback|SetTimer|NtSetTimer|NtSetIoCompletion|NtAssociateWait|2582|CoreUICallSend|DCompPrivates)' /home/after.log | cut -c1-170 | head -n 200; echo engine-ended"
+serial ./sh -c "echo wakes; grep -a -v -E 'PeekMessage|MsgWaitFor|Ret .*retval=00000000 ' /home/after.log | cut -c1-170 | head -n 330; echo engine-ended"
 until 100 engine-ended
 wait 5
 serial shutdown
