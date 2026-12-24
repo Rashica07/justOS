@@ -1046,6 +1046,7 @@ della scheda non funzionano.
 | `ath10k` | Wi-Fi Qualcomm Atheros QCA6174 e QCA6164 (`168c:003e`, `168c:0041`) e QCA9377 (`168c:0042`), Wi-Fi 5 | scritto per intero (reset della scheda, copy engine, BMI con OTP, dati della scheda e firmware da `system/firmware/ath10k`, HTC, WMI con la memoria chiesta dal firmware, anello di ricezione HTT, vdev da stazione, ascolto con scansioni passive, peer e collegamento, ricezione da HTT e `MGMT_RX`, trasmissione HTT, `wifi_register`); 802.11n a 20 MHz con aggregazione; ricerca e cifratura le fa il kernel, ma senza la modalità raw del firmware i dati cifrati potrebbero non passare (vedi il README). Ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `brcmfmac` | Wi-Fi Broadcom con la stazione nel firmware: BCM43602, 4350, 4356, 4358, 43570, 4366, 4371 | scritto per intero; prova con una scheda simulata (`tools/qemu/brcm.c`): rete aperta, WPA2, nascosta, riconnessione. **Mai provato su hardware**. Niente WPA3, niente sospensione. Limiti in [`system/drivers/brcmfmac`](../system/drivers/brcmfmac/README.md) |
 | `ath11k` | Wi-Fi Qualcomm QCA6390 (`17cb:1101`) e WCN6855 (`17cb:1103`), Wi-Fi 6 | scritto per intero (reset, firmware via MHI da `system/firmware/ath11k`, QMI con memoria, dati della scheda e M3, copy engine, HTC, WMI, anelli dei dati, `wifi_register`); 802.11n a 20 MHz con aggregazione; ricerca e cifratura le fa il kernel. Provati sul PC di build solo i messaggi: **mai provato su una scheda né su un modello**. QCN9074 (`17cb:1104`) è riconosciuta e rifiutata; niente sospensione |
+| `ath12k` | Wi-Fi Qualcomm WCN7850 (`17cb:1107`), Wi-Fi 7 | scritto (reset, firmware via MHI da `system/firmware/ath12k`, QMI, copy engine, HTC, WMI, anelli dei dati, `wifi_register`), con le parti in comune prese da `ath11k`; 802.11n a 20 MHz, un solo collegamento; cifratura nel kernel. Provati sul PC di build solo i messaggi: **mai provato su una scheda né su un modello** |
 | `rtw88` | Wi-Fi Realtek RTL8821CE (`10ec:b821`, `10ec:c821`), RTL8822BE (`10ec:b822`) e RTL8822CE (`10ec:c822`, `10ec:c82f`, due antenne), Wi-Fi 5; RTL8723DE (`10ec:d723`), Wi-Fi 4 a 2,4 GHz; le chiavette USB con gli stessi chip: RTL8821CU/RTL8811CU (`0bda:c811`, …), RTL8822BU (`0bda:b812`, …), RTL8822CU (`0bda:c82c`, …), RTL8723DU (`0bda:d723`, `7392:d611`) | scritto per intero (accensione ed eFuse, firmware da `system/firmware/rtw88` caricato con le pagine riservate e il DDMA, MAC, tabelle di BB e RF, canali e potenza, calibrazione I/Q dal firmware, sull'RTL8822CE calibrazione dei DAC e correzioni dell'eFuse, sull'RTL8822BE soglie CCA e front-end per tipo di RFE, sull'RTL8723DE firmware a pagine, calibrazione LC, calibrazione I/Q fatta dal driver e antenna al Wi-Fi con la coesistenza Bluetooth in modo solo Wi-Fi, ricezione, trasmissione, `wifi_register`; su USB registri con richieste di controllo, pacchetti sugli endpoint bulk con la somma del descrittore, code secondo gli endpoint OUT, thread sull'endpoint bulk IN); 802.11n a 20 MHz con aggregazione (A-MPDU) nei due sensi; ricerca e cifratura le fa il kernel. Ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `rtw8852be` | Wi-Fi Realtek RTL8852BE (`10ec:b852`, `10ec:b85b`), RTL8852CE (`10ec:c852`) e RTL8852AE (`10ec:8852`, `10ec:a85a`) | scritto per intero (firmware, MAC, tabelle di BB e RF, canali, ricezione, trasmissione, `wifi_register`); 802.11n a 20 MHz con aggregazione (A-MPDU) nei due sensi, ma senza calibrazioni della radio né tabelle della potenza; ogni passo scrive `stage N` nel registro. Non provato su hardware |
 | `ps2kbd`, `ps2mouse` | tastiera e mouse PS/2 | provati |
@@ -1079,7 +1080,7 @@ Il Wi-Fi c'è sopra il driver: la stazione del kernel (`justwifi`: reti
 aperte, WPA2-PSK, WPA3-SAE con PMF, CCMP) è provata con `make test-wifi`,
 dove una scheda virtio porta i frame 802.11 fino a un simulatore di access
 point (`scripts/wifi/apsim.py`). I driver per le schede vere, `iwlwifi`
-(Intel), `rtw88` e `rtw8852be` (Realtek), `mt7921e` (MediaTek), `ath10k` e `ath11k` (Qualcomm), `brcmfmac` (Broadcom), sono scritti ma non ancora provati su
+(Intel), `rtw88` e `rtw8852be` (Realtek), `mt7921e` (MediaTek), `ath10k`, `ath11k` e `ath12k` (Qualcomm), `brcmfmac` (Broadcom), sono scritti ma non ancora provati su
 hardware.
 
 Per una prova ripetibile su una scheda fisica, vedere [Prova del Wi-Fi su
@@ -1094,7 +1095,7 @@ mai provato su una scheda vera).
 
 ### Provare un driver sul computer vero
 
-I driver scritti senza la scheda (`iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e`, `ath10k`, `ath11k`, `brcmfmac`, `intelgpu`, `amdgpu`, `nvgpu`, `rtsx`)
+I driver scritti senza la scheda (`iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e`, `ath10k`, `ath11k`, `ath12k`, `brcmfmac`, `intelgpu`, `amdgpu`, `nvgpu`, `rtsx`)
 scrivono ogni passo nel registro di sistema. Per mandarlo a chi sviluppa:
 si avvia justOS dalla chiavetta, si inserisce una seconda chiavetta (FAT32) e
 nel Terminale si scrive `log save`: il registro finisce in
