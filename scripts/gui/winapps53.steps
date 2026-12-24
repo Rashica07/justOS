@@ -53,6 +53,8 @@ wait 5
 # The library a delayed import does not find.
 serial ./sh -c "echo absent; grep -a 'delayed import' /home/ptrun.log | cut -c1-200 | sort | uniq -c"
 wait 5
+serial ./sh -c "echo fails; grep -a -v -E 'trace_argument|method 46|AdaptersChanged|warn:module|TextScale|surface_Query|GetCurrentPackage|AppPolicy|semi-stub|stub: |wbemprox' /home/ptrun.log | sed 's/:fixme:/:fxm:/' | grep -a -B 16 -A 9 -E 'RaiseFailFastException code|unimplemented function' | cut -c1-200 | tail -n 200"
+wait 10
 serial ./sh -c "echo rest; grep -a -v -E 'winediag|init_peb|warn:module|AlpcGetHeaderSize|AlpcGetMessageAttribute|AlpcInitializeMess|GetCurrentProcessorNumberEx|ThreadIsIoPending|PROCESSOR_PERFORMANCE|EtwEventSetInformation|Windows.Data.Json|trace:|CreateFile2 Ign|IsApiContract|ftmarshaler_inner|:(Call|Ret) ' /home/ptrun.log | sed 's/fixme/fxm/' | cut -c1-240 | tail -n 420"
 wait 30
 serial ./sh -c "echo logs; find /usr/lib/wine /home /root -path '*PowerToys*' -name 'runner-log*' -exec tail -n 12 {} \; 2>/dev/null | cut -c1-240"

@@ -182,6 +182,8 @@
 #  - winui3-windows-zz-input-sink.patch: win32u makes what the input over a
 #    WinUI content goes to (only its Windows side: the system calls and their
 #    numbers stay those of Debian's win32u.so);
+#  - dxgi-zz-adapters-changed.patch: a program can ask to hear of new graphics
+#    cards (WinUI's compositor, before every picture);
 #  - winui3-windows-zz-ports.patch: the context sent with an ALPC request comes
 #    back with its reply; WINEDEBUG=+alpc shows the messages;
 #  - winui3-windows-waits.patch: a wait completion packet lets its object go
