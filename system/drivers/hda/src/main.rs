@@ -14,6 +14,9 @@
 //! stream, in the same format, into a ring of its own while a program
 //! records.
 //!
+//! What is plugged into the jacks decides which of the outputs play and which
+//! microphone records (see `jack.rs`).
+//!
 //! The monitors are a second output with a stream of its own, offered while
 //! one that plays sound is plugged in. A graphics card has a controller for
 //! them alone; Intel's graphics put their codec next to the analog one.
@@ -30,13 +33,14 @@ use justdrv::pcm::{CaptureRing, Hardware, PcmRing};
 use justdrv::{
     AudioDesc, CaptureDesc, DeviceInfo, Dma, Mmio, Mutex, Pci, Status, AUDIO_SECONDARY, AUDIO_UNPLUGGED, E_IO, E_NODEV, E_NOMEM, OK, RES_MEMORY,
 };
-use hda_hdmi::{Bus, Hdmi};
+use hda_codec::jack::{self, Jacks};
+use hda_codec::{Bus, Hdmi};
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicBool, AtomicPtr, Ordering};
 
 justdrv::driver! {
     name: "hda",
-    version: "1.4.0",
+    version: "1.5.0",
     probe: probe,
 }
 
@@ -70,6 +74,11 @@ const SD_LVI: usize = 0x0C;
 const SD_FMT: usize = 0x12;
 const SD_BDPL: usize = 0x18;
 const SD_BDPU: usize = 0x1C;
+
+/// GCTL: the controller takes the responses the codecs send by themselves.
+const GCTL_UNSOL: u32 = 1 << 8;
+/// In the second word of a RIRB entry: the codec sent it by itself.
+const RIRB_UNSOL: u32 = 1 << 4;
 
 const CTL_RESET: u32 = 1 << 0;
 const CTL_RUN: u32 = 1 << 1;
@@ -125,6 +134,8 @@ struct Controller {
     rirb: Dma,
     rirb_read: core::cell::Cell<u16>,
     immediate: core::cell::Cell<bool>,
+    /// The codecs (a bit for each) that sent an unsolicited response.
+    unsolicited: core::cell::Cell<u16>,
     /// The device does not look in the processor's caches.
     flush: bool,
 }
@@ -164,21 +175,61 @@ impl Controller {
             flush_cache(&self.corb.as_slice()[wp * 4..wp * 4 + 4]);
         }
         self.regs.write16(CORBWP, wp as u16);
-        let want = (self.rirb_read.get() + 1) % 256;
-        if !justdrv::wait_until(100, || self.regs.read16(RIRBWP) & 0xFF == want) {
+        let mut answer = None;
+        justdrv::wait_until(100, || {
+            while answer.is_none() && self.answered() {
+                answer = self.next_response();
+            }
+            answer.is_some()
+        });
+        if answer.is_none() {
             // The rings do not work on this controller: use the immediate
             // command registers from now on.
             justdrv::warn!("command rings do not answer; using immediate commands");
             self.immediate.set(true);
             return self.command_immediate(word);
         }
-        self.rirb_read.set(want);
+        answer
+    }
+
+    /// Whether the response ring has something not read.
+    fn answered(&self) -> bool {
+        self.regs.read16(RIRBWP) & 0xFF != self.rirb_read.get()
+    }
+
+    /// Reads the next entry of the response ring: the answer to a command,
+    /// or `None` for one that a codec sent by itself, which is noted.
+    fn next_response(&self) -> Option<u32> {
+        let at = (self.rirb_read.get() + 1) % 256;
+        self.rirb_read.set(at);
         // Some controllers hold further answers until the status is cleared.
         self.regs.write8(RIRBSTS, 0x05);
+        let at = at as usize * 8;
         if self.flush {
-            flush_cache(&self.rirb.as_slice()[want as usize * 8..want as usize * 8 + 8]);
+            flush_cache(&self.rirb.as_slice()[at..at + 8]);
         }
-        Some(self.rirb.read::<u32>(want as usize * 8))
+        let extra = self.rirb.read::<u32>(at + 4);
+        if extra & RIRB_UNSOL != 0 {
+            self.unsolicited.set(self.unsolicited.get() | 1 << (extra & 15));
+            return None;
+        }
+        Some(self.rirb.read::<u32>(at))
+    }
+
+    /// Whether codec `addr` sent something by itself since the last time.
+    fn heard(&self, addr: u32) -> bool {
+        if !self.immediate.get() {
+            // No command is waiting: whatever is there came by itself.
+            for _ in 0..256 {
+                if !self.answered() {
+                    break;
+                }
+                self.next_response();
+            }
+        }
+        let seen = self.unsolicited.get();
+        self.unsolicited.set(seen & !(1 << addr));
+        seen & 1 << addr != 0
     }
 
     fn command_immediate(&self, word: u32) -> Option<u32> {
@@ -300,20 +351,31 @@ impl<'a> Codec<'a> {
         None
     }
 
-    /// Sets up every analog output pin. Returns the pins' kinds and the
-    /// converters used.
-    fn setup_outputs(&self) -> (Vec<&'static str>, Vec<u32>) {
+    /// What the codec says of a pin.
+    fn pin(&self, node: u32) -> jack::Pin {
+        jack::Pin {
+            node,
+            wcaps: self.caps(node),
+            caps: self.hda.param(self.addr, node, P_PIN_CAPS),
+            config: self.hda.command(self.addr, node, GET_CONFIG_DEFAULT << 8).unwrap_or(0),
+        }
+    }
+
+    /// Sets up every analog output pin. Returns the pins' kinds, the
+    /// converters used and the pins, for the jacks.
+    fn setup_outputs(&self) -> (Vec<&'static str>, Vec<u32>, Vec<jack::Output>) {
+        let mut outputs = Vec::new();
         let mut kinds = Vec::new();
         let mut dacs: Vec<u32> = Vec::new();
         for node in self.first..self.first + self.count {
             if self.kind(node) != W_PIN || self.caps(node) & (1 << 9) != 0 {
                 continue;
             }
-            let pin_caps = self.hda.param(self.addr, node, P_PIN_CAPS);
+            let pin = self.pin(node);
+            let (pin_caps, config) = (pin.caps, pin.config);
             if pin_caps & (1 << 4) == 0 {
                 continue; // cannot output
             }
-            let config = self.hda.command(self.addr, node, GET_CONFIG_DEFAULT << 8).unwrap_or(0);
             if config >> 30 == 1 {
                 continue; // nothing is connected to it
             }
@@ -345,6 +407,9 @@ impl<'a> Codec<'a> {
             if pin_caps & (1 << 16) != 0 {
                 self.verb(node, SET_EAPD, 2);
             }
+            if let Some(role) = jack::role(&pin) {
+                outputs.push(jack::Output { pin, role, gain: self.out_gain(node) });
+            }
             if !dacs.contains(&dac) {
                 dacs.push(dac);
             }
@@ -356,13 +421,22 @@ impl<'a> Codec<'a> {
             self.verb(dac, SET_STREAM, STREAM_TAG << 4);
             self.hda.command(self.addr, dac, SET_FORMAT << 16 | FORMAT as u32);
         }
-        (kinds, dacs)
+        (kinds, dacs, outputs)
+    }
+
+    /// The 0 dB step of a widget's output amplifier, if it has one.
+    fn out_gain(&self, node: u32) -> Option<u8> {
+        let caps = self.caps(node);
+        if caps & (1 << 2) == 0 {
+            return None;
+        }
+        let from = if caps & (1 << 3) != 0 { node } else { self.afg };
+        Some((self.hda.param(self.addr, from, P_OUT_AMP) & 0x7F) as u8)
     }
 
     /// What an input pin records, if it is an analog one connected to
-    /// something: a microphone, the line in or the auxiliary input, with
-    /// a rank (the lower, the better to record from).
-    fn input_kind(&self, pin: u32) -> Option<(u32, &'static str)> {
+    /// something: a microphone, the line in or the auxiliary input.
+    fn input_kind(&self, pin: u32) -> Option<&'static str> {
         if self.caps(pin) & (1 << 9) != 0 || self.hda.param(self.addr, pin, P_PIN_CAPS) & (1 << 5) == 0 {
             return None; // digital, or cannot input
         }
@@ -371,76 +445,101 @@ impl<'a> Codec<'a> {
             return None; // nothing is connected to it
         }
         match (config >> 20) & 0xF {
-            0xA => Some((0, "mic")),
-            8 => Some((1, "line in")),
-            9 => Some((2, "aux in")),
+            0xA => Some("mic"),
+            8 => Some("line in"),
+            9 => Some("aux in"),
             _ => None,
         }
     }
 
     /// Finds a path from `node` (a converter, or a mixer or selector on the
-    /// way) to an input pin of rank `want`: the nodes on the way, each with
-    /// the index of the input taken, and the pin.
-    fn path_to_pin(&self, node: u32, want: u32, depth: u32, path: &mut Vec<(u32, u32)>) -> Option<u32> {
+    /// way) to the input pin `want`: the nodes on the way, each with the
+    /// index of the input taken.
+    fn path_to_pin(&self, node: u32, want: u32, depth: u32, path: &mut Vec<(u32, u32)>) -> bool {
         if depth > 6 {
-            return None;
+            return false;
         }
         for (i, c) in self.hda.connections(self.addr, node).into_iter().enumerate() {
             if c < self.first || c >= self.first + self.count || path.iter().any(|&(n, _)| n == c) {
                 continue;
             }
             path.push((node, i as u32));
-            match self.kind(c) {
-                W_PIN if self.input_kind(c).is_some_and(|(rank, _)| rank == want) => return Some(c),
-                W_MIXER | W_SELECTOR => {
-                    if let Some(pin) = self.path_to_pin(c, want, depth + 1, path) {
-                        return Some(pin);
-                    }
-                }
-                _ => {}
+            if c == want || matches!(self.kind(c), W_MIXER | W_SELECTOR) && self.path_to_pin(c, want, depth + 1, path) {
+                return true;
             }
             path.pop();
         }
-        None
+        false
     }
 
-    /// Sets up the best input to record from, on the first analog
-    /// converter that reaches it. Returns its kind.
-    fn setup_input(&self) -> Option<&'static str> {
+    /// Every input that can be recorded from: each on the first analog
+    /// converter that reaches it.
+    fn inputs(&self) -> Vec<InputRoute> {
         let adcs: Vec<u32> =
             (self.first..self.first + self.count).filter(|&n| self.kind(n) == W_INPUT && self.caps(n) & (1 << 9) == 0).collect();
-        for want in 0..3 {
+        let mut routes = Vec::new();
+        for node in self.first..self.first + self.count {
+            if self.kind(node) != W_PIN {
+                continue;
+            }
+            let Some(kind) = self.input_kind(node) else { continue };
             for &adc in &adcs {
                 let mut path = Vec::new();
-                let Some(pin) = self.path_to_pin(adc, want, 0, &mut path) else { continue };
-                // Power, route and unmute everything from the pin to the
-                // converter; a converter's amplifier is on its inputs, like
-                // a mixer's.
-                for &(n, input) in &path {
-                    self.verb(n, SET_POWER, 0);
-                    if self.hda.connections(self.addr, n).len() > 1 && self.kind(n) != W_MIXER {
-                        self.verb(n, SET_SELECT, input);
-                    }
-                    if self.kind(n) == W_MIXER || n == adc {
-                        self.unmute(n, Some(input));
-                    }
-                    self.unmute(n, None);
+                if self.path_to_pin(adc, node, 0, &mut path) {
+                    routes.push(InputRoute { adc, pin: self.pin(node), kind, path });
+                    break;
                 }
-                // Input on, with a microphone's bias voltage at 80 % where
-                // the pin has one, and the pin's boost at 0 dB.
-                let pin_caps = self.hda.param(self.addr, pin, P_PIN_CAPS);
-                let vref = if want == 0 && pin_caps & (1 << 12) != 0 { 4 } else { 0 };
-                self.verb(pin, SET_POWER, 0);
-                self.verb(pin, SET_PIN_CONTROL, 0x20 | vref);
-                self.unmute(pin, Some(0));
-                self.verb(adc, SET_STREAM, CAPTURE_TAG << 4);
-                self.hda.command(self.addr, adc, SET_FORMAT << 16 | FORMAT as u32);
-                return self.input_kind(pin).map(|(_, kind)| kind);
             }
         }
-        None
+        routes
     }
 
+    /// Records from `r`.
+    fn route_input(&self, r: &InputRoute) {
+        // Power, route and unmute everything from the pin to the converter;
+        // a converter's amplifier is on its inputs, like a mixer's.
+        for &(n, input) in &r.path {
+            self.verb(n, SET_POWER, 0);
+            if self.hda.connections(self.addr, n).len() > 1 && self.kind(n) != W_MIXER {
+                self.verb(n, SET_SELECT, input);
+            }
+            if self.kind(n) == W_MIXER || n == r.adc {
+                self.unmute(n, Some(input));
+            }
+            self.unmute(n, None);
+        }
+        // Input on, with a microphone's bias voltage at 80 % where the pin
+        // has one, and the pin's boost at 0 dB.
+        let pin = r.pin.node;
+        let vref = if r.kind == "mic" && r.pin.caps & (1 << 12) != 0 { 4 } else { 0 };
+        self.verb(pin, SET_POWER, 0);
+        self.verb(pin, SET_PIN_CONTROL, 0x20 | vref);
+        self.unmute(pin, Some(0));
+        self.verb(r.adc, SET_STREAM, CAPTURE_TAG << 4);
+        self.hda.command(self.addr, r.adc, SET_FORMAT << 16 | FORMAT as u32);
+    }
+
+    /// Stops recording from `r`, before another input is routed: its pin off,
+    /// its way into the mixers muted (they would add it to the new one) and
+    /// its converter off the stream.
+    fn unroute_input(&self, r: &InputRoute) {
+        for &(n, input) in &r.path {
+            if self.kind(n) == W_MIXER && self.caps(n) & (1 << 1) != 0 {
+                // Input amplifier, both channels, muted.
+                self.hda.command(self.addr, n, SET_AMP << 16 | 0x7080 | input << 8);
+            }
+        }
+        self.verb(r.pin.node, SET_PIN_CONTROL, 0);
+        self.verb(r.adc, SET_STREAM, 0);
+    }
+}
+
+/// The way from an input pin to a converter.
+struct InputRoute {
+    adc: u32,
+    pin: jack::Pin,
+    kind: &'static str,
+    path: Vec<(u32, u32)>,
 }
 
 /// A stream, for its PCM ring.
@@ -512,8 +611,66 @@ impl Card {
     }
 }
 
-/// The codecs of the monitors' connectors.
+/// The analog codec's jacks and inputs.
+struct Analog {
+    jacks: Jacks,
+    /// The inputs, in the order [`Jacks`] knows them.
+    routes: Vec<InputRoute>,
+    /// The input recorded from.
+    routed: Option<usize>,
+    /// A jack said something changed: look once it has settled.
+    due: bool,
+    /// The codec does send unsolicited responses.
+    told: bool,
+}
+
+impl Analog {
+    /// `record`: the controller has an input stream.
+    fn new(codec: &Codec<'_>, addr: u32, outputs: Vec<jack::Output>, record: bool) -> Analog {
+        let routes = if record { codec.inputs() } else { Vec::new() };
+        let jacks = Jacks::new(addr, outputs, routes.iter().map(|r| r.pin).collect());
+        Analog { jacks, routes, routed: None, due: false, told: false }
+    }
+
+    /// Looks at the jacks and does what they ask for.
+    fn check(&mut self, codec: &Codec<'_>) {
+        let change = self.jacks.update(codec.hda);
+        if change.outputs {
+            let mut names: Vec<&str> = self
+                .jacks
+                .playing()
+                .map(|o| match o.role {
+                    jack::Role::Speaker => "speaker",
+                    jack::Role::Headphones => "headphones",
+                    jack::Role::LineOut => "line out",
+                })
+                .collect();
+            names.dedup();
+            justdrv::info!("jacks: playing through {}", names.join(", "));
+        }
+        let Some(i) = change.input.filter(|&i| self.routed != Some(i)) else { return };
+        if let Some(old) = self.routed.replace(i) {
+            codec.unroute_input(&self.routes[old]);
+            let pin = self.routes[i].pin;
+            justdrv::info!("jacks: recording from the {}{}", self.routes[i].kind, if pin.detectable() { " in the jack" } else { "" });
+        }
+        codec.route_input(&self.routes[i]);
+    }
+
+    /// The codec was set up (at start, or after sleep).
+    fn start(&mut self, codec: &Codec<'_>) {
+        self.jacks.start(codec.hda);
+        (self.routed, self.due) = (None, false);
+        self.check(codec);
+    }
+}
+
+/// What is watched: the jacks and the monitors' connectors. Its lock is
+/// also the one for talking to the codecs.
 struct Monitors {
+    analog: Option<Analog>,
+    /// Whether the monitors are looked for.
+    look: bool,
     codecs: Vec<Hdmi>,
     /// The codecs looked at (STATESTS): others may show up once the
     /// graphics driver has powered them.
@@ -589,8 +746,10 @@ impl Device {
             self.hda.command(addr, afg, SET_POWER << 8);
             let codec = Codec::new(&self.hda, addr, afg);
             ok = !codec.setup_outputs().1.is_empty();
+            if let Some(a) = &mut m.analog {
+                a.start(&codec);
+            }
             if let Some(c) = &self.capture {
-                codec.setup_input();
                 setup_stream(&c.hw, self.capture_bdl, CAPTURE_TAG, CAPTURE_PERIODS * CAPTURE_PERIOD_BYTES, CAPTURE_PERIODS);
             }
         }
@@ -633,6 +792,25 @@ impl Device {
         }
     }
 
+    /// Looks at the jacks when the codec says so, and by the clock: every
+    /// second, or every five once the codec has shown that it does say so.
+    /// `tick` counts tenths of a second.
+    fn watch_jacks(&self, m: &mut Monitors, tick: u32) {
+        let Some(a) = m.analog.as_mut().filter(|a| a.jacks.watched()) else { return };
+        if self.hda.heard(a.jacks.codec) {
+            a.told = true;
+            // A plug bounces: look at the next turn.
+            if !a.due {
+                a.due = true;
+                return;
+            }
+        }
+        if core::mem::take(&mut a.due) || tick.is_multiple_of(if a.told { 50 } else { 10 }) {
+            let (addr, afg) = self.codec;
+            a.check(&Codec::new(&self.hda, addr, afg));
+        }
+    }
+
     /// The monitors' output, when the first of them comes.
     fn add_output(&self) -> Option<Status> {
         let regs = self.hda.regs;
@@ -656,18 +834,23 @@ fn add_card(device: u32, card: &'static Card, name: &str) -> Status {
     n
 }
 
-/// Watches the monitors' connectors.
+/// Watches the jacks and the monitors' connectors.
 unsafe extern "C" fn watch(ctx: *mut c_void) {
     // SAFETY: ctx is the leaked Device.
     let d = unsafe { &*(ctx as *const Device) };
+    let mut tick = 0u32;
     loop {
         {
             let mut m = d.monitors.lock();
             if !m.asleep {
-                d.look(&mut m);
+                d.watch_jacks(&mut m, tick);
+                if m.look && tick.is_multiple_of(10) {
+                    d.look(&mut m);
+                }
             }
         }
-        justdrv::sleep_ms(1000);
+        tick = tick.wrapping_add(1);
+        justdrv::sleep_ms(100);
     }
 }
 
@@ -881,6 +1064,7 @@ fn start_rings(regs: &Mmio, corb: &Dma, rirb: &Dma) {
     regs.write8(CORBCTL, 0);
     regs.write8(RIRBCTL, 0);
     justdrv::wait_until(10, || regs.read8(CORBCTL) & 2 == 0 && regs.read8(RIRBCTL) & 2 == 0);
+    regs.write32(GCTL, regs.read32(GCTL) | GCTL_UNSOL);
     regs.write8(CORBSIZE, 2); // 256 entries
     regs.write32(CORBLBASE, corb.phys() as u32);
     regs.write32(CORBLBASE + 4, (corb.phys() >> 32) as u32);
@@ -949,16 +1133,18 @@ fn start(dev: &DeviceInfo, regs: Mmio) -> Status {
     start_rings(&regs, &corb, &rirb);
     // AMD's graphics cards read memory without asking the processor's caches.
     let flush = dev.vendor == 0x1002;
-    let hda = Controller { regs, corb, rirb, rirb_read: core::cell::Cell::new(0), immediate: core::cell::Cell::new(false), flush };
+    let hda = Controller { regs, corb, rirb, rirb_read: core::cell::Cell::new(0), immediate: core::cell::Cell::new(false), unsolicited: core::cell::Cell::new(0), flush };
 
     let present = regs.read16(STATESTS);
     let mut chosen = None;
+    let mut output_pins = Vec::new();
     let mut codecs = Vec::new();
     for addr in (0..15u32).filter(|a| present & (1 << a) != 0) {
         for fg in function_groups(&hda, addr) {
             if chosen.is_none() {
-                let (kinds, dacs) = Codec::new(&hda, addr, fg).setup_outputs();
+                let (kinds, dacs, pins) = Codec::new(&hda, addr, fg).setup_outputs();
                 if !dacs.is_empty() {
+                    output_pins = pins;
                     let vendor = hda.param(addr, 0, P_VENDOR);
                     justdrv::info!("codec {:04x}:{:04x}: {}", vendor >> 16, vendor & 0xFFFF, kinds.join(", "));
                     chosen = Some((kinds, (addr, fg)));
@@ -983,9 +1169,14 @@ fn start(dev: &DeviceInfo, regs: Mmio) -> Status {
     }
     let spare = Some(analog.is_some() as u32).filter(|&n| n < outputs as u32);
 
-    // The first input stream, if there is one and an input to record from.
+    // The jacks decide what plays and records; the first input stream, if
+    // there is one and an input to record from.
     let codec = chosen.as_ref().map_or((0, 0), |c| c.1);
-    let input = if inputs > 0 && analog.is_some() { Codec::new(&hda, codec.0, codec.1).setup_input() } else { None };
+    let mut jacks = chosen.as_ref().map(|_| Analog::new(&Codec::new(&hda, codec.0, codec.1), codec.0, output_pins, inputs > 0));
+    if let Some(a) = &mut jacks {
+        a.start(&Codec::new(&hda, codec.0, codec.1));
+    }
+    let input = jacks.as_ref().and_then(|a| a.routed.map(|i| a.routes[i].kind));
     let mut capture_bdl = 0;
     let capture = match input.and_then(|_| buffers(CAPTURE_PERIODS, CAPTURE_PERIOD_BYTES)) {
         Some((buf, bdl)) => {
@@ -997,7 +1188,8 @@ fn start(dev: &DeviceInfo, regs: Mmio) -> Status {
         None => None,
     };
 
-    let watched = spare.is_some() && (dev.vendor == 0x8086 || !codecs.is_empty());
+    let look = spare.is_some() && (dev.vendor == 0x8086 || !codecs.is_empty());
+    let watched = look || jacks.as_ref().is_some_and(|a| a.jacks.watched());
     let d: &'static Device = Box::leak(Box::new(Device {
         id: dev.id,
         analog,
@@ -1010,7 +1202,7 @@ fn start(dev: &DeviceInfo, regs: Mmio) -> Status {
         codec,
         inputs,
         spare,
-        monitors: Mutex::new(Monitors { codecs, seen: present, output: None, asleep: false }),
+        monitors: Mutex::new(Monitors { analog: jacks, look, codecs, seen: present, output: None, asleep: false }),
         monitor_card: AtomicPtr::new(core::ptr::null_mut()),
         has_irq: AtomicBool::new(false),
     }));

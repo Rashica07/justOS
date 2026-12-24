@@ -292,6 +292,29 @@ il primo stream d'ingresso del controller a 48 kHz, 16 bit, stereo. In
 QEMU lo provano `hda-duplex` e `hda-micro`, che hanno un ingresso;
 `hda-output` no, e la scheda resta solo d'uscita.
 
+Dalla 1.5.0 `hda` guarda le prese del codec analogico (`src/jack.rs`).
+La configurazione predefinita di ogni pin dice cos'è (altoparlante,
+cuffie, linea, microfono) e come è collegato (presa, saldato dentro,
+niente); una presa il cui pin sa sentire la presenza, senza il bit «non
+rilevare», viene sorvegliata. Il codec avvisa con le risposte non
+richieste (SET_UNSOLICITED_ENABLE, voci del RIRB marcate, GCTL.UNSOL) e
+il driver guarda comunque ogni secondo, ogni cinque quando ha visto che
+il codec avvisa. Con le cuffie inserite tacciono gli altoparlanti e
+l'uscita di linea, con la linea inserita gli altoparlanti; il microfono
+nella presa vince su quello interno. Si cambia senza schiocchi: prima si
+ammutolisce l'amplificatore di ogni pin che cambia, poi si spegne quello
+che va e si accende quello che viene, poi si toglie il muto. Lo stesso
+controllo si fa all'avvio e al risveglio. La scelta è dentro la scheda:
+le uscite viste dal mixer restano le stesse, quindi delle cuffie
+Bluetooth che hanno preso il suono lo tengono, e il suono sui monitor non
+cambia. Le regole sono quelle di Linux (`hda_generic.c`, `hda_jack.c`,
+i verbi da `include/sound/hda_verbs.h`), la logica è provata sul computer
+di sviluppo con le configurazioni dei pin di `patch_realtek.c`; **non
+provato su hardware vero**, e l'`hda` di QEMU non ha prese da inserire.
+Mancano: le correzioni per singolo portatile (le prese combinate che il
+firmware dichiara senza rilevamento o non collegate, gli amplificatori
+comandati da GPIO o da coefficienti del codec), più codec analogici.
+
 Dalla 1.3.0 `hda` suona anche dai monitor HDMI e DisplayPort
 (`src/hdmi.rs`). Il codec della scheda grafica ha un pin per presa e dice,
 quando il driver video gliel'ha scritto, che monitor c'è e se ha
@@ -1054,7 +1077,7 @@ della scheda non funzionano.
 | `i2chid` | touchpad, touchscreen, tastiere e mouse HID su I²C (`PNP0C50`): touchpad di precisione di Windows con i gesti | provato su un touchpad simulato; sull'hardware vero non verificato |
 | `sdhci` | lettori di schede SD/MMC standard (per classe PCI): Intel, O2 Micro, Ricoh, AMD, Genesys GL9750/GL9755/GL9763E/GL9767 | provato con ADMA2, SDMA e senza DMA, schede SD e SDHC; i Genesys usano la stessa interfaccia (25 MHz, l'ultimo descrittore ADMA chiude), non provati su hardware |
 | `rtsx` | lettori di schede Realtek su PCIe: RTS5209, RTS5227, RTS522A, RTS5229, RTS5249, RTS524A, RTS525A, RTS5260, RTS5261, RTS5228, RTS5264, RTL8411, RTL8411B, RTL8402 (SD, SDHC/SDXC, MMC) | scritto per intero (buffer dei comandi del chip, PLL a spettro espanso, alimentazione della scheda per ogni famiglia, DMA con tabella scatter-gather, bus a 4 bit a 25 MHz, sospensione); niente interruzioni, il driver interroga lo stato. Non provato su hardware |
-| `hda` | audio HD Intel (per classe PCI), codec Realtek, Conexant, IDT, VIA, Cirrus | provato con uscita di linea e altoparlante, e la registrazione da microfono e ingresso di linea (`hda-duplex`); sui codec veri non verificato. Suono dai monitor HDMI e DisplayPort: provato con un codec finto, mai su una scheda vera |
+| `hda` | audio HD Intel (per classe PCI), codec Realtek, Conexant, IDT, VIA, Cirrus | provato con uscita di linea e altoparlante, e la registrazione da microfono e ingresso di linea (`hda-duplex`); sui codec veri non verificato. Rilevamento delle prese (cuffie, linea, microfono): provato solo con un codec finto. Suono dai monitor HDMI e DisplayPort: provato con un codec finto, mai su una scheda vera |
 | `ac97` | audio AC'97 Intel ICH, SiS, nVidia, AMD | provato (82801AA) |
 | `virtiosound` | audio virtio delle macchine virtuali (`1af4:1059`) | provato in QEMU: riproduzione, microfono, sospensione; usa la prima uscita e il primo ingresso a 16 bit |
 | `bochsvga` | schermo di QEMU (VGA standard, bochs-display), Bochs, VirtualBox VBoxVGA, QXL | provato in QEMU |
