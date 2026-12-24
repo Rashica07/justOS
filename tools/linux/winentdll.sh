@@ -177,8 +177,8 @@
 #    IAgileObject (combase): .NET's WinRT asked for one without end;
 #  - winui3-windows-zz-coreui.patch: CoreUICreate, which WinUI opens a port for
 #    Visual Studio with (coremessaging), and user32's function 2582;
-#  - winui3-windows-zz-dcomp-numbers.patch: what dcomp's functions without a
-#    name are given, in the log;
+#  - winui3-windows-zz-dcomp-shared.patch: the handle of a visual that WinUI's own
+#    compositor shares with dcomp;
 #  - winui3-windows-zz-ports.patch: the context sent with an ALPC request comes
 #    back with its reply; WINEDEBUG=+alpc shows the messages;
 #  - winui3-windows-waits.patch: a wait completion packet lets its object go

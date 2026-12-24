@@ -1,0 +1,226 @@
+dcomp: the handle of a visual shared between WinUI's own compositor and this one
+(function 1040), and the interface of a device for it, which says what it is called with.
+
+diff --git a/dlls/dcomp/Makefile.in b/dlls/dcomp/Makefile.in
+--- a/dlls/dcomp/Makefile.in
++++ b/dlls/dcomp/Makefile.in
+@@ -8,6 +8,7 @@
+ 	compositor.c \
+ 	device.c \
+ 	prop.c \
++	shared.c \
+ 	surface.c \
+ 	visual.c \
+ 	version.rc
+diff --git a/dlls/dcomp/dcomp.spec b/dlls/dcomp/dcomp.spec
+--- a/dlls/dcomp/dcomp.spec
++++ b/dlls/dcomp/dcomp.spec
+@@ -5,7 +5,7 @@
+ 1033 stub @
+ 1038 stdcall @(ptr ptr ptr ptr) dcomp_undocumented
+ 1039 stub @
+-1040 stdcall @(ptr ptr ptr ptr) dcomp_undocumented
++1040 stdcall @(ptr) dcomp_create_shared_handle
+ 1041 stub @
+ 1042 stub @
+ 
+diff --git a/dlls/dcomp/dcomp_private.h b/dlls/dcomp/dcomp_private.h
+--- a/dlls/dcomp/dcomp_private.h
++++ b/dlls/dcomp/dcomp_private.h
+@@ -96,6 +96,10 @@
+ void compose_device(IUnknown *device);
+ void layout_window(HWND hwnd);
+ 
++DEFINE_GUID(IID_shared_device, 0x28d6ad3d, 0xee2a, 0x4bcd, 0x94,0x19, 0x7d,0x54,0x80,0x04,0x35,0xb1);
++HRESULT shared_device_create(IUnknown *device, void **out);
++void trace_argument(unsigned int index, ULONG_PTR arg);
++
+ static inline D2D_MATRIX_3X2_F make_matrix(float a, float b, float c, float d, float x, float y)
+ {
+     D2D_MATRIX_3X2_F m;
+diff --git a/dlls/dcomp/device.c b/dlls/dcomp/device.c
+--- a/dlls/dcomp/device.c
++++ b/dlls/dcomp/device.c
+@@ -122,6 +122,9 @@
+     else if (!device->first && (IsEqualGUID(iid, &IID_IUnknown) || IsEqualGUID(iid, &IID_IDCompositionDevice2)
+             || IsEqualGUID(iid, &IID_IDCompositionDesktopDevice)))
+         *out = &device->IDCompositionDesktopDevice_iface;
++    else if (IsEqualGUID(iid, &IID_shared_device))
++        return shared_device_create(device->first ? (IUnknown *)&device->IDCompositionDevice_iface
++                : (IUnknown *)&device->IDCompositionDesktopDevice_iface, out);
+     else
+     {
+         FIXME("%s not implemented.\n", debugstr_guid(iid));
+@@ -599,6 +602,10 @@
+ HRESULT WINAPI dcomp_undocumented(void *p1, void *p2, void *p3, void *p4)
+ {
+     FIXME("%p, %p, %p, %p.\n", p1, p2, p3, p4);
++    trace_argument(1, (ULONG_PTR)p1);
++    trace_argument(2, (ULONG_PTR)p2);
++    trace_argument(3, (ULONG_PTR)p3);
++    trace_argument(4, (ULONG_PTR)p4);
+ 
+     return E_NOTIMPL;
+ }
+diff --git a/dlls/dcomp/shared.c b/dlls/dcomp/shared.c
+new file mode 100644
+--- /dev/null
++++ b/dlls/dcomp/shared.c
+@@ -0,0 +1,157 @@
++/*
++ * What the Windows App SDK's own compositor shares with this one
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Lesser General Public
++ * License as published by the Free Software Foundation; either
++ * version 2.1 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Lesser General Public License for more details.
++ *
++ * You should have received a copy of the GNU Lesser General Public
++ * License along with this library; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
++ */
++
++#include "dcomp_private.h"
++
++WINE_DEFAULT_DEBUG_CHANNEL(dcomp);
++
++/* WinUI draws with a compositor of its own (dwmcorei.dll), which gives what it
++ * drew to this one. Both sides know the visual between them by a handle. */
++
++void trace_argument(unsigned int index, ULONG_PTR arg)
++{
++    const ULONG_PTR *words = (const ULONG_PTR *)arg;
++    WCHAR path[MAX_PATH], *file;
++    unsigned int i;
++    HMODULE module;
++
++    if (arg < 0x10000 || (arg & 3)) return;
++    for (i = 0; i < 6 && !IsBadReadPtr(words + i, sizeof(*words)); ++i)
++    {
++        if (words[i] && GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS
++                | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (const WCHAR *)words[i], &module)
++                && GetModuleFileNameW(module, path, ARRAY_SIZE(path)))
++        {
++            file = wcsrchr(path, '\\');
++            FIXME("    %u[%u]: %s+%#Ix.\n", index, i, debugstr_w(file ? file + 1 : path), words[i] - (ULONG_PTR)module);
++        }
++        else FIXME("    %u[%u]: %#Ix.\n", index, i, words[i]);
++    }
++}
++
++/***********************************************************************
++ *		@  (DCOMP.1040)
++ *
++ * Makes the handle of a shared visual. The handle can be duplicated and closed
++ * as any other: its name tells which visual it is.
++ */
++HRESULT WINAPI dcomp_create_shared_handle(HANDLE *handle)
++{
++    static LONG count;
++    WCHAR name[64];
++
++    TRACE("%p.\n", handle);
++
++    if (!handle) return E_INVALIDARG;
++    swprintf(name, ARRAY_SIZE(name), L"dcomp-shared-visual-%x-%x", GetCurrentProcessId(), InterlockedIncrement(&count));
++    if (!(*handle = CreateEventW(NULL, TRUE, FALSE, name))) return HRESULT_FROM_WIN32(GetLastError());
++    return S_OK;
++}
++
++/* The interface of a device for it. Nothing describes it: each method says what
++ * it was called with. */
++struct shared_device
++{
++    IUnknown IUnknown_iface;
++    IUnknown *device;
++    LONG refcount;
++};
++
++static struct shared_device *impl_from_IUnknown(IUnknown *iface)
++{
++    return CONTAINING_RECORD(iface, struct shared_device, IUnknown_iface);
++}
++
++static HRESULT STDMETHODCALLTYPE shared_device_QueryInterface(IUnknown *iface, REFIID iid, void **out)
++{
++    if (IsEqualGUID(iid, &IID_shared_device))
++    {
++        IUnknown_AddRef(iface);
++        *out = iface;
++        return S_OK;
++    }
++    return IUnknown_QueryInterface(impl_from_IUnknown(iface)->device, iid, out);
++}
++
++static ULONG STDMETHODCALLTYPE shared_device_AddRef(IUnknown *iface)
++{
++    return InterlockedIncrement(&impl_from_IUnknown(iface)->refcount);
++}
++
++static ULONG STDMETHODCALLTYPE shared_device_Release(IUnknown *iface)
++{
++    struct shared_device *shared = impl_from_IUnknown(iface);
++    ULONG refcount = InterlockedDecrement(&shared->refcount);
++
++    if (!refcount)
++    {
++        IUnknown_Release(shared->device);
++        free(shared);
++    }
++    return refcount;
++}
++
++static HRESULT shared_device_unknown(unsigned int method, const ULONG_PTR *args)
++{
++    unsigned int i;
++
++    FIXME("method %u (%#Ix, %#Ix, %#Ix, %#Ix, %#Ix, %#Ix).\n", method, args[0], args[1], args[2], args[3], args[4], args[5]);
++    for (i = 0; i < 6; ++i) trace_argument(i, args[i]);
++    return E_NOTIMPL;
++}
++
++#define METHODS \
++    METHOD(3) METHOD(4) METHOD(5) METHOD(6) METHOD(7) METHOD(8) METHOD(9) METHOD(10) \
++    METHOD(11) METHOD(12) METHOD(13) METHOD(14) METHOD(15) METHOD(16) METHOD(17) METHOD(18) \
++    METHOD(19) METHOD(20) METHOD(21) METHOD(22) METHOD(23) METHOD(24) METHOD(25) METHOD(26) \
++    METHOD(27) METHOD(28) METHOD(29) METHOD(30) METHOD(31) METHOD(32) METHOD(33) METHOD(34) \
++    METHOD(35) METHOD(36) METHOD(37) METHOD(38) METHOD(39) METHOD(40)
++
++#define METHOD(n) \
++static HRESULT STDMETHODCALLTYPE shared_device_method_##n(IUnknown *iface, ULONG_PTR a, ULONG_PTR b, \
++        ULONG_PTR c, ULONG_PTR d, ULONG_PTR e, ULONG_PTR f) \
++{ \
++    const ULONG_PTR args[] = {a, b, c, d, e, f}; \
++    return shared_device_unknown(n, args); \
++}
++METHODS
++#undef METHOD
++
++static const void *shared_device_vtbl[] =
++{
++    shared_device_QueryInterface,
++    shared_device_AddRef,
++    shared_device_Release,
++#define METHOD(n) shared_device_method_##n,
++    METHODS
++#undef METHOD
++};
++
++HRESULT shared_device_create(IUnknown *device, void **out)
++{
++    struct shared_device *shared;
++
++    *out = NULL;
++    if (!(shared = calloc(1, sizeof(*shared)))) return E_OUTOFMEMORY;
++    shared->IUnknown_iface.lpVtbl = (const IUnknownVtbl *)shared_device_vtbl;
++    shared->refcount = 1;
++    shared->device = device;
++    IUnknown_AddRef(device);
++    *out = &shared->IUnknown_iface;
++    return S_OK;
++}
