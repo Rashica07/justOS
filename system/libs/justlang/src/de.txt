@@ -1595,8 +1595,8 @@ Kopiert
 Copia le informazioni
 Informationen kopieren
 
-Scritto da zero, in Rust · © Matthias Peterlini
-Von Grund auf in Rust geschrieben · © Matthias Peterlini
+Scritto da zero, in Rust · © just
+Von Grund auf in Rust geschrieben · © just
 
 {} in tutto
 {} insgesamt

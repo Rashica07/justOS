@@ -1592,8 +1592,8 @@ Copied
 Copia le informazioni
 Copy Information
 
-Scritto da zero, in Rust · © Matthias Peterlini
-Written from scratch, in Rust · © Matthias Peterlini
+Scritto da zero, in Rust · © just
+Written from scratch, in Rust · © just
 
 {} in tutto
 {} total

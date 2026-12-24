@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Draws the icon of this version of justOS (Info sistema, the updates): the
 system's wallpaper (Enrosadira, the Dolomites at sunset) on a tile, and the
-version's number (from system/Cargo.toml) over it in dark glass, as just
-UI's panels are: what is behind blurred and more saturated, a dark tint, a
-thin light edge. To run again when the version changes, with
-gen_pixicons.py after it.
+version's number (from system/Cargo.toml, without a last .0: 0.19, 0.19.1)
+over it in dark glass, as just UI's panels are: what is behind blurred and
+more saturated, a dark tint, a thin light edge. To run again when the version
+changes, with gen_pixicons.py after it.
 
 Output: tools/assets/src/ticly-sequoia/justos-update.png, 256 px as the
 others there. Usage: tools/assets/gen_update_icon.py [output]
@@ -50,6 +50,7 @@ def squircle(side):
 def number():
     """The version in Allo, centred."""
     version = re.search(r'^version = "(.+?)"', open(os.path.join(HERE, "..", "..", "system", "Cargo.toml")).read(), re.M)[1]
+    version = re.sub(r"^(\d+\.\d+)\.0$", r"\1", version)
     m = Image.new("L", (N * 3, N))
     font = ImageFont.truetype(os.path.join(HERE, "fonts", "Allo.ttf"), 100 * K)
     axes = font.get_variation_axes()
