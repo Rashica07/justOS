@@ -145,6 +145,19 @@ def _():
     sign(soften(Polygon([(x * w, y * h) for x, y in label]), .06), satin("#ff8a35"), .1, "Etichetta")
 
 
+@icon("camera")
+def _():
+    # The tile is an instant camera: its lens, the button, the slot.
+    tile("#ffffff", "#eceff5")
+    y = .85
+    sign(circ(2.0, 0, y), satin("#6d6f79", "#4b4c51", (2.9, -1.2)), .06, "Ghiera")
+    sign(circ(1.56, 0, y), satin("#3a3b41", "#232429", (y + 2, y - 2)), .14, "Obiettivo")
+    sign(circ(1.0, 0, y), satin("#5f9dff", "#3358d8", (y + 1, y - 1)), .22, "Vetro")
+    sign(circ(.3, -.4, y + .4), white(), .30, "Riflesso")
+    sign(circ(.42, 2.8, 2.75), satin("#ff8a35"), 0, "Pulsante")
+    sign(rr(5.0, .62, .31, 0, -2.6), ink(), 0, "Fessura")
+
+
 @icon("disks")
 def _():
     # An external drive, from the front.
@@ -294,18 +307,6 @@ def _():
     sign(rr(6.1, 4.3, .75, 0, .75), white(), 0, "Schermo")
     sign(rr(5.0, 3.2, .35, 0, .75), satin("#66bdff", "#4a7dff", (2.4, -.9)), .1, "Immagine")
     sign(rr(3.0, .78, .39, 0, -2.45), white(), 0, "Piede")
-
-
-@icon("usb")
-def _():
-    # The USB trident.
-    tile("#6fdde2", "#27a9c4")
-    w = .56
-    s = union(line([(0, -2.3), (0, 2.2)], w), circ(.82, 0, -2.6),
-              Polygon([(-.95, 1.95), (.95, 1.95), (0, 3.6)]).buffer(-.12, join_style="mitre").buffer(.18),
-              line([(0, -1.35), (-1.7, -.2), (-1.7, .7)], w), circ(.62, -1.7, .95),
-              line([(0, -.75), (1.7, .4), (1.7, 1.2)], w), rr(1.15, 1.15, .18, 1.7, 1.6))
-    sign(soften(s, .05), white(), 0, "Tridente")
 
 
 @icon("wifi")
@@ -459,33 +460,81 @@ def page():
     return s
 
 
+icon("file")(page)
+
+
+@icon("file-text")
+def _():
+    page()
+    for i, w in enumerate((3.7, 3.7, 3.7, 2.2)):
+        sign(rr(w, .52, .26, w / 2 - 1.85, 1.0 - i * 1.15), satin("#a9acb7"), 0, "Riga")
+
+
+@icon("file-pdf")
+def _():
+    page()
+    sign(text("PDF", 1.5, 0, -.8), satin("#ff6459", "#f0483e", (0, -1.6)), 0, "PDF")
+
+
 @icon("file-image")
 def _():
+    # The mountains and the sun of Photos.
     s = page()
-    m = satin("#4a8dff")
-    a = Polygon([(-FAR, -FAR), (-FAR, -1.9)] + bez((-FAR, -1.9), (-2.6, .5), (-1.4, .2), (.3, -2.0)) + [(FAR, -FAR)])
-    b = Polygon([(-2.2, -FAR)] + bez((-2.2, -4.2), (.2, -2.0), (1.2, -2.3), (FAR, .6)) + [(FAR, -FAR)])
-    solid(a & s, -1.0, 1.04, satin("#7cc4ff"), .1, "Collina lontana")
-    solid(b & s, -1.0, 1.1, m, .1, "Collina vicina")
-    sign(circ(.75, -.95, 1.45), satin("#ffc93d"), 0, "Sole")
+    a = soften(Polygon([(-8, -9), (-8, -4.3), (-1.0, .55), (3.6, -4.2), (3.6, -9)]), .35)
+    b = soften(Polygon([(-3.4, -9), (-3.0, -5.0), (1.45, -1.5), (8, -6.3), (8, -9)]), .35)
+    solid(a & s, -1.0, 1.05, satin("#a9acb7", "#8d909c", (.6, -4)), .1, "Monte")
+    solid(b & s, -1.0, 1.12, satin("#6d6f79", "#4b4c51", (-1.5, -4)), .1, "Monte davanti")
+    sign(circ(.72, 1.05, .75), satin("#ff9a45", "#ff7a2b", (1.5, 0)), 0, "Sole")
 
 
 @icon("file-audio")
 def _():
+    # The wave of Music.
     page()
-    for i, h in enumerate((1.3, 3.0, 2.0, 3.6, 1.6)):
-        sign(rr(.56, h, .28, (i - 2) * .92, -.95), satin("#ff6fae"), 0, "Onda")
+    for i, h in enumerate((1.2, 2.7, 4.0, 2.2, 1.2)):
+        sign(rr(.56, h, .28, (i - 2) * .92, -.8), satin("#a574ff", "#7d52f5", (1.2, -2.8)), 0, "Onda")
+
+
+@icon("file-archive")
+def _():
+    # A zip down the middle, half open.
+    page()
+    for i in range(6):
+        sign(rr(.62, .4, .12, -.31 if i % 2 else .31, 3.35 - i * .56), satin("#8d909c"), 0, "Dente")
+    pull = rr(1.5, 2.3, .5, 0, -1.25) - rr(.62, .95, .25, 0, -1.6)
+    sign(pull, satin("#ffb84a", "#ff9a2e", (0, -2.4)), .04, "Cursore")
+
+
+@icon("file-code")
+def _():
+    # The sign of justScript's programs.
+    page()
+    for k in (1, -1):
+        sign(line([(-1.0 * k, .25), (-1.95 * k, -.8), (-1.0 * k, -1.85)], .58), ink(), 0, "Parentesi")
+    sign(line([(-.35, -2.25), (.35, .65)], .58), satin("#a4a6b0"), .05, "Barra")
 
 
 @icon("file-exe")
 def _():
     # A window: something that runs.
     page()
-    w = rr(3.9, 3.3, .6, 0, -1.05)
-    sign(w, satin("#c9d6ee"), 0, "Finestra")
-    solid(w & box(-FAR, -.45, FAR, FAR), -.02, .2, satin("#5a8dfb"), .07, "Barra")
-    for i in range(3):
-        sign(circ(.19, -1.3 + i * .58, .08), white(), .06, "Tasto")
+    w = rr(4.1, 3.3, .55, 0, -.9)
+    sign(w, satin("#d3d6df", "#c3c6d0", (.7, -2.5)), 0, "Finestra")
+    solid(w & box(-FAR, -.2, FAR, FAR), -.02, .2, ink(), .07, "Barra")
+    for i, c in enumerate(("#ff8a35", "#c9ccd5", "#c9ccd5")):
+        sign(circ(.19, -1.45 + i * .58, .28), satin(c), .14, "Tasto")
+
+
+@icon("file-deb")
+def _():
+    # A package.
+    page()
+    w, h = 2.05 * math.cos(math.radians(30)), 2.05
+    for pts, top, bottom in (([(0, 1.05), (1, .55), (0, .05), (-1, .55)], "#ffd79a", "#ffcd85"),
+                             ([(-1, .55), (0, .05), (0, -1.05), (-1, -.55)], "#f2ab55", "#e79a40"),
+                             ([(1, .55), (0, .05), (0, -1.05), (1, -.55)], "#cf8232", "#bd7226")):
+        q = Polygon([(x * w, y * h - .8) for x, y in pts])
+        sign(soften(q.buffer(-.06), .1), satin(top, bottom, (1, -3)), 0, "Faccia")
 
 
 # -------------------------------------------------------- apps in the store
