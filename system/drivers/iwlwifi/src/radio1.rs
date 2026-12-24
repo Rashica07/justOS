@@ -21,15 +21,16 @@
 
 use crate::radio::Features;
 use crate::trans::{Fail, Irq, Pkt};
-use crate::trans1::{Trans1, AUX_QUEUE, DATA_QUEUE, MGMT_QUEUE};
+use crate::trans1::{Trans1, AUX_QUEUE, DATA_QUEUE, MGMT_QUEUE, VOICE_QUEUE};
 use alloc::boxed::Box;
 use alloc::vec::Vec;
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicU32, AtomicU8, Ordering};
 use iwl_fw::cmd::{self, Id};
 use iwl_fw::legacy::{self, Mac, Sta, TxParams};
+use iwl_fw::rate::{Rates, LQ_CMD};
 use iwl_fw::{rx, tx, Old, Ucode};
-use justdrv::{Event, Mutex, Status, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, OK};
+use justdrv::{Event, Mutex, Status, WifiAgreement, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, OK, WIFI_ONE_STREAM, WIFI_RX_AGG, WIFI_TX_AGG};
 
 /// The channels tuned to here: 2.4 GHz 1-13 and the 5 GHz channels
 /// without radar detection rules (DFS is not written yet).
@@ -38,7 +39,12 @@ static CHANNELS: [u8; 22] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 36, 40, 
 const MAC_ID: u32 = 0;
 const PHY_ID: u32 = 0;
 const STA_PEER: u8 = 0;
+/// The TID of the kernel's QoS data, and of its handshake frames.
+const TID_DATA: u8 = 0;
+const TID_VOICE: u8 = 7;
 const STA_AUX: u8 = 1;
+/// The access point's queues, a bit each.
+const QUEUES: u32 = 1 << MGMT_QUEUE | 1 << DATA_QUEUE;
 /// How long the firmware stays on the channel for an association (TU).
 const TE_TU: u32 = 900;
 /// The 9560 integrated in some SoCs (device 0x31DC) wants this flag in
@@ -52,12 +58,14 @@ pub(crate) struct Gen1Fw {
     pub paging_size: u32,
     pub sta_type: bool,
     pub old: Old,
+    /// The 3160, 3165 and 3168 have one antenna, whatever the firmware says.
+    pub one_antenna: bool,
 }
 
 impl Gen1Fw {
     pub(crate) fn of(uc: &Ucode<'_>, device: u16, old: Old) -> Gen1Fw {
         let shared = if device == 0x31DC { PHY_CFG_SHARED_CLK } else { 0 };
-        Gen1Fw { phy_config: uc.phy_config | shared, calib: uc.calib, paging_size: uc.paging_size, sta_type: uc.has_api(legacy::API_STA_TYPE), old }
+        Gen1Fw { phy_config: uc.phy_config | shared, calib: uc.calib, paging_size: uc.paging_size, sta_type: uc.has_api(legacy::API_STA_TYPE), old, one_antenna: matches!(device, 0x08B3 | 0x08B4 | 0x3165 | 0x3166 | 0x24FB) }
     }
 }
 
@@ -83,6 +91,36 @@ fn nvm_mac(t: &mut Trans1, old: Old) -> Option<[u8; 6]> {
     }
 }
 
+/// The antennas the card really has, and whether it may use two streams.
+fn nvm_antennas(t: &mut Trans1, fw: &Gen1Fw, mut f: Features) -> (Features, bool) {
+    let old = matches!(fw.old, Old::F7000 { .. });
+    let section = if old { legacy::NVM_SW } else { legacy::NVM_PHY_SKU };
+    let mut two = !fw.one_antenna;
+    if fw.one_antenna {
+        (f.tx_ant, f.rx_ant) = (1, 1);
+    }
+    let said = match send0(t, legacy::NVM_ACCESS, &legacy::nvm_read(section, 0, 8)) {
+        Ok(r) => legacy::nvm_data(&r).and_then(|d| legacy::nvm_antennas(d, old)),
+        Err(Fail(w, v)) => {
+            justdrv::warn!("NVM section {section}: {w} ({v:#010x})");
+            None
+        }
+    };
+    match said {
+        Some((tx, rx, mimo)) => {
+            if f.tx_ant & tx != 0 && f.rx_ant & rx != 0 {
+                f.tx_ant &= tx;
+                f.rx_ant &= rx;
+            }
+            two &= mimo;
+        }
+        None => justdrv::warn!("antennas not said by the NVM: the firmware's"),
+    }
+    two &= f.tx_ant & 3 == 3 && f.rx_ant & 3 == 3;
+    justdrv::info!("antennas: transmit {:#x}, receive {:#x}, {} stream(s)", f.tx_ant, f.rx_ant, 1 + two as u8);
+    (f, two)
+}
+
 fn send(t: &mut Trans1, id: Id, payload: &[u8]) -> Result<Vec<u8>, Fail> {
     t.send_cmd(id.0, id.1, id.2, payload)
 }
@@ -101,8 +139,9 @@ fn ok(what: &str, r: Result<Vec<u8>, Fail>) -> bool {
     }
 }
 
-/// The INIT image's calibration: the results to give the RT image.
-pub(crate) fn calibrate(t: &mut Trans1, uc: &Ucode<'_>, fw: &Gen1Fw, f: &Features) -> Result<(legacy::PhyDb, Option<[u8; 6]>), Fail> {
+/// The INIT image's calibration: the results to give the RT image, the MAC
+/// address, the antennas and whether two streams fit.
+pub(crate) fn calibrate(t: &mut Trans1, uc: &Ucode<'_>, fw: &Gen1Fw, f: Features) -> Result<(legacy::PhyDb, Option<[u8; 6]>, Features, bool), Fail> {
     t.start_fw(&uc.init_sections, fw.phy_config)?;
     justdrv::info!("stage 5: INIT image alive");
     if let Old::F7000 { .. } = fw.old {
@@ -110,6 +149,7 @@ pub(crate) fn calibrate(t: &mut Trans1, uc: &Ucode<'_>, fw: &Gen1Fw, f: &Feature
         send(t, cmd::BT_CONFIG, &cmd::bt_config())?;
     }
     let mac = nvm_mac(t, fw.old);
+    let (f, two) = nvm_antennas(t, fw, f);
     send(t, cmd::TX_ANT_CONFIG, &cmd::tx_ant(f.tx_ant))?;
     send0(t, legacy::PHY_CONFIGURATION, &legacy::phy_configuration(fw.phy_config, fw.calib[1]))?;
     let mut db = legacy::PhyDb::default();
@@ -134,7 +174,7 @@ pub(crate) fn calibrate(t: &mut Trans1, uc: &Ucode<'_>, fw: &Gen1Fw, f: &Feature
         }
     }
     justdrv::info!("stage 5: calibration done ({} results)", db.len());
-    Ok((db, mac))
+    Ok((db, mac, f, two))
 }
 
 fn fw_code(p: &Pkt) -> u32 {
@@ -155,6 +195,24 @@ pub(crate) fn run(t: &mut Trans1, uc: &Ucode<'_>, fw: &Gen1Fw) -> Result<legacy:
 /// The access point's station while it exists.
 struct Peer {
     bssid: [u8; 6],
+    aid: u16,
+    ht: Option<Ht>,
+}
+
+/// An 802.11n link: the rate, and the data queue, whose places are the
+/// frames' sequence numbers (the scheduler wants them to agree). The
+/// kernel's own numbers skip those of the frames refused here, so the data
+/// frames are numbered again.
+struct Ht {
+    rates: Rates,
+    /// The next frame's number.
+    next: u16,
+    /// The queue must start again from here, once empty.
+    jump: Option<u16>,
+    /// Frames per aggregate; 0 without the access point's agreement.
+    agg: u8,
+    /// The rate of the aggregate whose BA notification is awaited.
+    agg_rate: u32,
 }
 
 pub(crate) struct State {
@@ -181,13 +239,19 @@ pub(crate) struct Radio {
     wake: Event,
     mac: [u8; 6],
     feats: Features,
+    /// Two streams.
+    two: bool,
     radio: AtomicU32,
     channel: AtomicU8,
 }
 
 impl State {
     fn sta(&mut self, s: &Sta<'_>, modify: bool, mask: u8) -> Result<(), Fail> {
-        let r = send0(&mut self.t, legacy::ADD_STA, &legacy::add_sta(s, modify, mask, self.sta_type))?;
+        self.add_sta(&legacy::add_sta(s, modify, mask, self.sta_type))
+    }
+
+    fn add_sta(&mut self, c: &[u8]) -> Result<(), Fail> {
+        let r = send0(&mut self.t, legacy::ADD_STA, c)?;
         if !legacy::add_sta_ok(&r) {
             return Err(Fail("ADD_STA refused (status)", r.first().copied().unwrap_or(0) as u32));
         }
@@ -199,6 +263,77 @@ impl State {
             self.t.enable_queue(q, 0)?;
         }
         send0(&mut self.t, legacy::SCD_QUEUE_CFG, &legacy::scd_queue_cfg(q as u8, sta, tid, fifo, enable, 0)).map(|_| ())
+    }
+
+    /// The data queue of an 802.11n link, whose next frame is `ssn`.
+    fn data_queue(&mut self, ssn: u16) -> Result<(), Fail> {
+        self.queue(DATA_QUEUE, STA_PEER, TID_DATA, legacy::FIFO_BE, false)?;
+        self.t.enable_queue(DATA_QUEUE, ssn)?;
+        let c = legacy::scd_queue_agg(DATA_QUEUE as u8, STA_PEER, TID_DATA, legacy::FIFO_BE, 64, ssn);
+        send0(&mut self.t, legacy::SCD_QUEUE_CFG, &c).map(|_| ())
+    }
+
+    /// Gives the firmware the rates of the moment.
+    fn send_rates(&mut self, tx_ant: u8) -> bool {
+        let Some(h) = self.peer.as_ref().and_then(|p| p.ht.as_ref()) else { return false };
+        let c = h.rates.command(STA_PEER, tx_ant, h.agg);
+        ok("LQ_CMD", send0(&mut self.t, LQ_CMD, &c))
+    }
+
+    /// The 802.11n part of a new link; without it the link goes on at the
+    /// old rates.
+    fn join_ht(&mut self, l: &WifiLink, two: bool, tx_ant: u8) -> bool {
+        let mcs = [l.ht_mcs[0], if two { l.ht_mcs[1] } else { 0 }];
+        let Some(rates) = Rates::new(tx_ant, l.ht_info, mcs) else { return false };
+        let queues = QUEUES | 1 << VOICE_QUEUE;
+        let s = Sta { id: STA_PEER, mac: MAC_ID, addr: &l.bssid, kind: legacy::STA_LINK, queues, aid: l.aid };
+        let c = legacy::add_sta_ht(&s, mcs[1] != 0, l.ht_ampdu, self.sta_type);
+        let r = self
+            .add_sta(&c)
+            .and_then(|()| self.queue(VOICE_QUEUE, STA_PEER, TID_VOICE, legacy::FIFO_VO, true))
+            .and_then(|()| self.sta(&s, true, legacy::STA_MODIFY_QUEUES))
+            .and_then(|()| self.data_queue(1));
+        if !ok("802.11n link", r.map(|()| Vec::new())) {
+            return false;
+        }
+        if let Some(p) = &mut self.peer {
+            p.ht = Some(Ht { rates, next: 1, jump: None, agg: 0, agg_rate: 0 });
+        }
+        self.send_rates(tx_ant)
+    }
+
+    /// Where the frame of `tid` goes on an 802.11n link and its number;
+    /// None while the data queue must drain.
+    fn place(&mut self, tid: u8) -> Option<(u16, Option<u16>)> {
+        let Some(h) = self.peer.as_mut().and_then(|p| p.ht.as_mut()) else { return Some((DATA_QUEUE, None)) };
+        if tid != TID_DATA {
+            return Some((VOICE_QUEUE, None));
+        }
+        if let Some(ssn) = h.jump {
+            if self.t.used(DATA_QUEUE) != 0 {
+                return None;
+            }
+            if !ok("data queue", self.data_queue(ssn).map(|()| Vec::new())) {
+                return None;
+            }
+            if let Some(h) = self.peer.as_mut().and_then(|p| p.ht.as_mut()) {
+                (h.next, h.jump) = (ssn, None);
+            }
+            return Some((DATA_QUEUE, Some(ssn)));
+        }
+        Some((DATA_QUEUE, Some(h.next)))
+    }
+
+    /// A frame of the aggregates was given up: the access point must not
+    /// wait for it.
+    fn skip_lost(&mut self, mac: &[u8; 6], rate: u32) {
+        let used = self.t.used(DATA_QUEUE) as u16;
+        let Some(p) = &self.peer else { return };
+        let Some(h) = p.ht.as_ref().filter(|h| h.agg != 0) else { return };
+        let bar = legacy::block_ack_request(&p.bssid, mac, TID_DATA, h.next.wrapping_sub(used) & 0xFFF);
+        let p = TxParams { rate, sta: STA_PEER, tid: TID_DATA, data: false, assoc: false, unicast: true, scratch: 0 };
+        // With the queue full, the next lost frame asks again.
+        let _ = self.t.tx(MGMT_QUEUE, &bar, p);
     }
 
     fn te_stop(&mut self) {
@@ -220,19 +355,19 @@ impl State {
         }
     }
 
-    fn mac_ctx(&mut self, mac: &[u8; 6], bssid: &[u8; 6], ch: u8, action: u32, aid: u16) -> Result<(), Fail> {
-        let m = Mac { id: MAC_ID, addr: mac, bssid, channel: ch, assoc: aid != 0, aid, beacon_int: 100 };
+    fn mac_ctx(&mut self, mac: &[u8; 6], bssid: &[u8; 6], ch: u8, action: u32, aid: u16, ht: bool) -> Result<(), Fail> {
+        let m = Mac { id: MAC_ID, addr: mac, bssid, channel: ch, assoc: aid != 0, aid, ht, beacon_int: 100 };
         send0(&mut self.t, legacy::MAC_CONTEXT, &legacy::mac_context(&m, action)).map(|_| ())
     }
 
     fn add_peer(&mut self, mac: &[u8; 6], bssid: [u8; 6], ch: u8) -> Result<(), Fail> {
-        self.mac_ctx(mac, &bssid, ch, legacy::MODIFY, 0)?;
+        self.mac_ctx(mac, &bssid, ch, legacy::MODIFY, 0, false)?;
         let s = Sta { id: STA_PEER, mac: MAC_ID, addr: &bssid, kind: legacy::STA_LINK, queues: 0, aid: 0 };
         self.sta(&s, false, 0)?;
-        self.peer = Some(Peer { bssid });
+        self.peer = Some(Peer { bssid, aid: 0, ht: None });
         self.queue(MGMT_QUEUE, STA_PEER, legacy::TID_NON_QOS, legacy::FIFO_VO, true)?;
         self.queue(DATA_QUEUE, STA_PEER, 0, legacy::FIFO_BE, true)?;
-        let s = Sta { queues: 1 << MGMT_QUEUE | 1 << DATA_QUEUE, ..s };
+        let s = Sta { queues: QUEUES, ..s };
         self.sta(&s, true, legacy::STA_MODIFY_QUEUES)?;
         self.te_start();
         justdrv::info!("peer {}: station {STA_PEER}, queues {MGMT_QUEUE} and {DATA_QUEUE}", crate::mac_text(&bssid));
@@ -240,15 +375,16 @@ impl State {
     }
 
     fn remove_peer(&mut self, mac: &[u8; 6], ch: u8) {
-        if self.peer.take().is_none() {
-            return;
-        }
+        let Some(p) = self.peer.take() else { return };
         self.te_stop();
         self.assoc = false;
         ok("queue removal", self.queue(MGMT_QUEUE, STA_PEER, legacy::TID_NON_QOS, legacy::FIFO_VO, false).map(|()| Vec::new()));
         ok("queue removal", self.queue(DATA_QUEUE, STA_PEER, 0, legacy::FIFO_BE, false).map(|()| Vec::new()));
+        if p.ht.is_some() {
+            ok("queue removal", self.queue(VOICE_QUEUE, STA_PEER, TID_VOICE, legacy::FIFO_VO, false).map(|()| Vec::new()));
+        }
         ok("REMOVE_STA", send0(&mut self.t, legacy::REMOVE_STA, &legacy::remove_sta(STA_PEER)));
-        ok("MAC_CONTEXT", self.mac_ctx(mac, &[0; 6], ch, legacy::MODIFY, 0).map(|()| Vec::new()));
+        ok("MAC_CONTEXT", self.mac_ctx(mac, &[0; 6], ch, legacy::MODIFY, 0, false).map(|()| Vec::new()));
     }
 }
 
@@ -287,7 +423,7 @@ fn contexts(st: &mut State, mac: &[u8; 6], f: &Features) -> Result<(), Fail> {
         },
         Err(Fail(w, v)) => justdrv::warn!("stage 9: MCC_UPDATE: {w} ({v:#010x}); going on"),
     }
-    st.mac_ctx(mac, &zero, 1, legacy::ADD, 0)?;
+    st.mac_ctx(mac, &zero, 1, legacy::ADD, 0, false)?;
     send0(&mut st.t, legacy::PHY_CONTEXT, &legacy::phy_context(PHY_ID, legacy::ADD, 1, f.tx_ant, f.rx_ant, f.wide_channel))?;
     send0(&mut st.t, legacy::BINDING, &legacy::binding(PHY_ID, legacy::ADD, MAC_ID))?;
     Ok(())
@@ -302,6 +438,8 @@ impl Radio {
         {
             let mut st = self.state.lock();
             st.t.rx_poll();
+            let now = justdrv::time_ms();
+            let mut new_rate = false;
             while let Some(p) = st.t.next() {
                 match p.id() {
                     legacy::RX_PHY if st.old_rx => {
@@ -329,7 +467,28 @@ impl Radio {
                             if !good {
                                 st.tx_failed += 1;
                             }
-                            st.t.reclaim((p.seq >> 8) & 0x1F, ssn);
+                            let q = (p.seq >> 8) & 0x1F;
+                            st.t.reclaim(q, ssn);
+                            if q == DATA_QUEUE {
+                                if let (Some(h), Some((rate, n, lost))) = (st.peer.as_mut().and_then(|p| p.ht.as_mut()), legacy::tx_tries(&p.data)) {
+                                    if n > 1 {
+                                        h.agg_rate = rate;
+                                    } else {
+                                        new_rate |= h.rates.report(rate, lost as u32 + 1, good as u32, now);
+                                    }
+                                }
+                                if !good && ssn != u16::MAX {
+                                    st.skip_lost(&self.mac, self.slow_rate(ch));
+                                }
+                            }
+                        }
+                    }
+                    rx::BA_NOTIF => {
+                        if let Some((q, ssn, sent, acked)) = legacy::ba_notif(&p.data) {
+                            st.t.reclaim(q, ssn);
+                            if let Some(h) = st.peer.as_mut().and_then(|p| p.ht.as_mut()) {
+                                new_rate |= h.rates.report(h.agg_rate, sent as u32, acked as u32, now);
+                            }
                         }
                     }
                     rx::FW_ERROR => {
@@ -344,6 +503,9 @@ impl Radio {
                     }
                 }
             }
+            if new_rate {
+                st.send_rates(self.feats.tx_ant);
+            }
         }
         if radio != u32::MAX {
             for f in frames {
@@ -351,6 +513,42 @@ impl Radio {
                 justdrv::wifi_receive(radio, &f.data, c, f.rssi);
             }
         }
+    }
+
+    /// The rate of the frames that must arrive everywhere.
+    fn slow_rate(&self, ch: u8) -> u32 {
+        let ant = tx::first_antenna(self.feats.tx_ant);
+        if ch > 14 { legacy::rate_ofdm(0, ant) } else { legacy::rate_cck(0, ant) }
+    }
+
+    /// An agreement on aggregates began or ended: the firmware answers for
+    /// those received, the queue makes those sent.
+    fn agree(&self, a: &WifiAgreement) -> Status {
+        let mut st = self.state.lock();
+        let st = &mut *st;
+        let Some(p) = st.peer.as_mut() else { return if a.on != 0 { E_BUSY } else { OK } };
+        let (bssid, aid) = (p.bssid, p.aid);
+        let queues = QUEUES | if p.ht.is_some() { 1 << VOICE_QUEUE } else { 0 };
+        let s = Sta { id: STA_PEER, mac: MAC_ID, addr: &bssid, kind: legacy::STA_LINK, queues, aid };
+        if a.tx == 0 {
+            let on = (a.on != 0).then_some((a.ssn, a.size));
+            let r = st.add_sta(&legacy::add_sta_rx_agg(&s, a.tid, on, st.sta_type));
+            return if ok("ADD_STA (aggregates received)", r.map(|()| Vec::new())) { OK } else { E_IO };
+        }
+        let Some(h) = p.ht.as_mut().filter(|_| a.tid == TID_DATA) else { return E_INVAL };
+        h.agg = if a.on != 0 { a.size.clamp(1, 64) as u8 } else { 0 };
+        // The agreement begins at the kernel's number.
+        if a.on != 0 && a.ssn & 0xFFF != h.next {
+            h.jump = Some(a.ssn & 0xFFF);
+        }
+        let r = st.add_sta(&legacy::add_sta_tx_agg(&s, a.tid, a.on != 0, st.sta_type));
+        if ok("ADD_STA (aggregates sent)", r.map(|()| Vec::new())) && st.send_rates(self.feats.tx_ant) {
+            return OK;
+        }
+        if let Some(h) = st.peer.as_mut().and_then(|p| p.ht.as_mut()) {
+            h.agg = 0;
+        }
+        E_IO
     }
 
     fn send(&self, frame: &[u8]) -> Status {
@@ -362,16 +560,22 @@ impl Radio {
         let mut addr1 = [0u8; 6];
         addr1.copy_from_slice(&frame[4..10]);
         let group = addr1[0] & 1 != 0;
-        let ant = tx::first_antenna(self.feats.tx_ant);
         let mut st = self.state.lock();
         if st.t.dead {
             return E_IO;
         }
+        // QoS data (subtype bit 3) carries its TID.
+        let qos = ftype == 2 && frame[0] & 0x80 != 0;
+        let hdr = tx::hdr_len(frame);
+        let tid = if qos && hdr >= 26 { frame[hdr - 2] & 0xF } else { legacy::TID_NON_QOS };
+        let mut number = None;
         let (q, sta) = if ftype == 2 {
             if st.peer.is_none() {
                 return E_BUSY;
             }
-            (DATA_QUEUE, STA_PEER)
+            let Some((q, n)) = st.place(tid) else { return E_BUSY };
+            number = n;
+            (q, STA_PEER)
         } else if group {
             if !st.aux {
                 return E_BUSY;
@@ -390,21 +594,27 @@ impl Radio {
             }
             (MGMT_QUEUE, STA_PEER)
         };
-        let rate = if ftype == 2 {
-            legacy::rate_ofdm(2, ant)
-        } else if ch > 14 {
-            legacy::rate_ofdm(0, ant)
-        } else {
-            legacy::rate_cck(0, ant)
+        let mut numbered = Vec::new();
+        let frame = match number {
+            Some(n) => {
+                numbered.extend_from_slice(frame);
+                legacy::set_sequence(&mut numbered, n);
+                &numbered[..]
+            }
+            None => frame,
         };
-        // QoS data (subtype bit 3) carries its TID.
-        let qos = ftype == 2 && frame[0] & 0x80 != 0;
-        let hdr = tx::hdr_len(frame);
-        let tid = if qos && hdr >= 26 { frame[hdr - 2] & 0xF } else { legacy::TID_NON_QOS };
+        let rate = match (ftype, number) {
+            (2, Some(_)) => 0,
+            (2, None) => legacy::rate_ofdm(2, tx::first_antenna(self.feats.tx_ant)),
+            _ => self.slow_rate(ch),
+        };
         let p = TxParams { rate, sta, tid, data: ftype == 2, assoc: frame[0] == 0x00, unicast: !group, scratch: 0 };
         match st.t.tx(q, frame, p) {
             Ok(()) => {
                 st.tx_frames += 1;
+                if let (Some(_), Some(h)) = (number, st.peer.as_mut().and_then(|p| p.ht.as_mut())) {
+                    h.next = (h.next + 1) & 0xFFF;
+                }
                 OK
             }
             Err("queue full") => E_BUSY,
@@ -461,18 +671,28 @@ impl Radio {
                 return E_IO;
             }
         }
-        let mac_ok = ok("MAC_CONTEXT (associated)", st.mac_ctx(&self.mac, &l.bssid, ch, legacy::MODIFY, l.aid).map(|()| Vec::new()));
-        let s = Sta { id: STA_PEER, mac: MAC_ID, addr: &l.bssid, kind: legacy::STA_LINK, queues: 1 << MGMT_QUEUE | 1 << DATA_QUEUE, aid: l.aid };
+        let mac_ok = ok("MAC_CONTEXT (associated)", st.mac_ctx(&self.mac, &l.bssid, ch, legacy::MODIFY, l.aid, l.ht != 0).map(|()| Vec::new()));
+        let s = Sta { id: STA_PEER, mac: MAC_ID, addr: &l.bssid, kind: legacy::STA_LINK, queues: QUEUES, aid: l.aid };
         let sta_ok = ok("ADD_STA (associated)", st.sta(&s, true, 0).map(|()| Vec::new()));
         st.assoc = true;
         st.te_stop();
-        justdrv::info!("link: joined {} on channel {ch}, AID {}, firmware told: {}", crate::mac_text(&l.bssid), l.aid, mac_ok && sta_ok);
+        let ht = l.ht != 0 && mac_ok && sta_ok && st.join_ht(l, self.two, self.feats.tx_ant);
+        if let Some(p) = &mut st.peer {
+            p.aid = l.aid;
+        }
+        justdrv::info!("link: joined {} on channel {ch}, AID {}, 802.11n: {ht}, firmware told: {}", crate::mac_text(&l.bssid), l.aid, mac_ok && sta_ok);
         if mac_ok && sta_ok {
             OK
         } else {
             E_IO
         }
     }
+}
+
+unsafe extern "C" fn c_set_agreement(ctx: *mut c_void, a: *const WifiAgreement) -> Status {
+    // SAFETY: ctx is the leaked Radio; a is null or valid for the call.
+    let r = unsafe { &*(ctx as *const Radio) };
+    unsafe { a.as_ref() }.map_or(E_INVAL, |a| r.agree(a))
 }
 
 unsafe extern "C" fn c_send(ctx: *mut c_void, frame: *const u8, len: usize) -> Status {
@@ -542,7 +762,7 @@ unsafe extern "C" fn c_worker(ctx: *mut c_void) {
 }
 
 /// Stages 8-10 on a running RT image. Returns the radio number.
-pub(crate) fn start(dev: &justdrv::DeviceInfo, mut t: Trans1, mac: [u8; 6], feats: Features, fw: &Gen1Fw, db: &legacy::PhyDb) -> Status {
+pub(crate) fn start(dev: &justdrv::DeviceInfo, mut t: Trans1, mac: [u8; 6], feats: Features, two: bool, fw: &Gen1Fw, db: &legacy::PhyDb) -> Status {
     if let Err(Fail(w, v)) = init(&mut t, fw, db, &feats) {
         justdrv::warn!("stage 8 failed: {w} ({v:#010x})");
         return E_IO;
@@ -576,6 +796,7 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, mut t: Trans1, mac: [u8; 6], feat
         wake: Event::new(),
         mac,
         feats,
+        two,
         radio: AtomicU32::new(u32::MAX),
         channel: AtomicU8::new(1),
     }));
@@ -593,8 +814,9 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, mut t: Trans1, mac: [u8; 6], feat
         _pad: [0; 2],
         channels: CHANNELS.as_ptr(),
         channel_count: CHANNELS.len() as u32,
-        flags: 0,
+        flags: WIFI_RX_AGG | WIFI_TX_AGG | if two { 0 } else { WIFI_ONE_STREAM },
         set_key: None,
+        set_agreement: Some(c_set_agreement),
         send: c_send,
         set_channel: c_set_channel,
         set_link: c_set_link,

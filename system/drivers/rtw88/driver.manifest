@@ -3,7 +3,7 @@
 # (RTL8821CU/RTL8811CU, RTL8822BU, RTL8822CU, RTL8723DU). Firmware from
 # system/firmware/rtw88. Not yet tried on hardware. See README.md.
 name        = rtw88
-version     = 0.1.0
+version     = 0.2.0
 class       = network
 description = Realtek Wi-Fi 5 and Wi-Fi 4 card or USB dongle (RTL8821C, RTL8822B, RTL8822C, RTL8723D)
 author      = justOS

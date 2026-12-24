@@ -65,7 +65,7 @@ wifi connect justOS-wpa2 sbagliata1
 @sleep 14
 wifi connect justOS-wpa2 password-wpa2
 @sleep 15
-ping 192.168.11.1 3
+ping 192.168.11.1 8
 @sleep 6
 wifi status
 wifi connect justOS-wpa3 password-wpa3
@@ -133,9 +133,12 @@ check out1.txt 'justOS-h2e'
 check out1.txt '"justOS-wpa2": wrong password'
 check ap.txt 'message 2 from 52:54:00'
 check out1.txt 'connected to "justOS-wpa2", address 192.168.11.100'
-check out1.txt '3 of 3 replies'
+check out1.txt '8 of 8 replies'
 check ap.txt 'DHCP renewal: 192.168.11.100'
 check ap.txt 'group key handshake done'
+check ap.txt 'aggregation to the station: status 0, 32 frames'
+check ap.txt 'two aggregated frames swapped'
+check ap.txt 'aggregation asked by the station'
 check ap.txt 'the group key works'
 check out1.txt 'connected to "justOS-wpa3", address 192.168.13.100'
 check ap.txt 'SAE authenticated'

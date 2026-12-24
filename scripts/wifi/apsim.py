@@ -421,6 +421,12 @@ class Sta:
         self.up_at = None
         self.pmf = False
         self.eap = None
+        # 802.11n: the numbers of the frames without priority, whether they
+        # are aggregated, and the frames held back.
+        self.ht = False
+        self.tid_seq = 0
+        self.agg = False
+        self.held = None
 
 class Bss:
     def __init__(self, sim, index, ssid, channel, security, password, rssi):
@@ -522,6 +528,8 @@ class Bss:
             self.auth(sa, body)
         elif sub == 0 and sta:
             self.assoc(sta, body)
+        elif sub == 13 and sta and sta.ht and len(body) >= 9 and body[0] == 3:
+            self.block_ack(sta, body)
         elif sub in (10, 12) and sta:
             if f[1] & 0x40:
                 r = ccmp_decrypt(sta.tk, f[:24], body) if sta.tk else None
@@ -530,6 +538,21 @@ class Bss:
                 body = r[1]
             self.log("deauthenticated by %s, reason %d" % (mac_str(sa), struct.unpack("<H", body[:2])[0]))
             del self.stas[sa]
+
+    def block_ack(self, sta, b):
+        """The agreements for aggregation (802.11n), both ways."""
+        if b[1] == 0:  # the station asks to send aggregates
+            params, _, ssc = struct.unpack("<HHH", b[3:9])
+            self.log("aggregation asked by the station, from frame %d" % (ssc >> 4))
+            self.tx(mgmt_hdr(13, sta.mac, self.bssid, self.bssid, self.next_seq()) + b"\x03\x01" + b[2:3] + struct.pack("<HHH", 0, params, 0))
+        elif b[1] == 1:  # its answer to ours
+            status, params = struct.unpack("<HH", b[3:7])
+            sta.agg = status == 0
+            self.log("aggregation to the station: status %d, %d frames" % (status, params >> 6))
+
+    def ask_block_ack(self, sta):
+        body = b"\x03\x00\x09" + struct.pack("<HHH", 2 | 32 << 6, 0, ((sta.tid_seq + 1) & 0xFFF) << 4)
+        self.tx(mgmt_hdr(13, sta.mac, self.bssid, self.bssid, self.next_seq()) + body)
 
     def auth_frame(self, da, alg, tseq, status, rest=b""):
         return mgmt_hdr(11, da, self.bssid, self.bssid, self.next_seq()) + struct.pack("<HHH", alg, tseq, status) + rest
@@ -612,6 +635,11 @@ class Bss:
                     status = 30 if False else 1
         resp = mgmt_hdr(1, sta.mac, self.bssid, self.bssid, self.next_seq()) + struct.pack("<HHH", self.capability(), status, 0xC001)
         resp += ie(1, b"\x82\x84\x8b\x96\x0c\x12\x18\x24")
+        # 802.11n on the WPA2 network: 40 MHz no, short guard interval yes.
+        sta.ht = self.security == "wpa2" and 45 in ies
+        sta.agg, sta.tid_seq = False, 0
+        if sta.ht:
+            resp += ie(45, b"\x2c\x00\x17\xff\xff" + b"\x00" * 21)
         self.tx(resp)
         if status:
             self.log("association of %s refused (%d)" % (mac_str(sta.mac), status))
@@ -800,7 +828,11 @@ class Bss:
         da = BROADCAST if broadcast else sta.mac
         qos = sta.wmm
         fc0 = 0x88 if qos else 0x08
-        hdr = bytes([fc0, 0x02, 0, 0]) + da + self.bssid + src + struct.pack("<H", self.next_seq() << 4)
+        if qos and not broadcast and ethertype != 0x888E:
+            sta.tid_seq = seq = (sta.tid_seq + 1) & 0xFFF
+        else:
+            seq = self.next_seq()
+        hdr = bytes([fc0, 0x02, 0, 0]) + da + self.bssid + src + struct.pack("<H", seq << 4)
         body = LLC + struct.pack("!H", ethertype) + payload
         if qos:
             tid = 7 if ethertype == 0x888E else 0
@@ -820,7 +852,10 @@ class Bss:
             else:
                 sta.pn += 1
                 body = ccmp_encrypt(sta.tk, hdr, sta.pn, 0, body)
-        self.tx(hdr + body)
+        if sta.held is not None:
+            sta.held.append(hdr + body)
+        else:
+            self.tx(hdr + body)
 
     def data(self, f, body):
         sa = f[10:16]
@@ -886,8 +921,21 @@ class Bss:
             reply = b"\x00\x00\x00\x00" + body[4:]
             reply = reply[:2] + struct.pack("!H", checksum(reply)) + reply[4:]
             self.log("ping %d from %s" % (sta.pings, socket.inet_ntoa(src)))
+            if sta.agg:
+                # Aggregated frames that arrive in the wrong order, one of
+                # them twice: the station puts them right, or its check for
+                # replays drops the answer.
+                sta.held = []
             # Every other answer in an A-MSDU (when the station has WMM).
             self.send_data(sta, self.gw_mac, 0x0800, ipv4(self.gw_ip, src, 1, reply), amsdu=sta.wmm and sta.pings % 2 == 0)
+            if sta.agg:
+                self.send_data(sta, self.gw_mac, 0x0806, struct.pack("!HHBBH", 1, 0x0800, 6, 4, 1) + self.gw_mac + self.gw_ip + b"\x00" * 6 + src)
+                (first, second), sta.held = sta.held, None
+                for f in (second, second, first):
+                    self.tx(f)
+                self.log("two aggregated frames swapped")
+            elif sta.ht and sta.pings == 1:
+                self.ask_block_ack(sta)
 
     def dhcp(self, sta, d):
         if len(d) < 240 or d[0] != 1:

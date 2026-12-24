@@ -250,7 +250,10 @@ tabelle del file del firmware, cambia canale, riceve e trasmette e
 registra la radio; non è ancora provato sulla scheda vera. Il driver
 `iwlwifi` (Intel) accende la scheda, carica il firmware (con il PNVM sulle
 AX210/AX211), imposta i contesti MAC, PHY e link, aggiunge le stazioni e
-le code e registra la radio; anche lui da provare sulla scheda. Da fare: le
+le code e registra la radio; anche lui da provare sulla scheda. Questi due e
+`rtw88` usano l'802.11n a 20 MHz con l'aggregazione nei due sensi
+(`justwifi/src/agg.rs`), provata solo con il simulatore. Da fare: gli altri
+driver oltre i 54 Mb/s, i canali larghi, le velocità Wi-Fi 5 e 6, le
 calibrazioni della radio, le tabelle della potenza di trasmissione, il
 controllo della velocità del firmware, la coesistenza con il Bluetooth e
 il risparmio energetico. Le password delle reti

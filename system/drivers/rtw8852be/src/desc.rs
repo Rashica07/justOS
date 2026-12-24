@@ -120,6 +120,9 @@ pub struct TxDesc {
     pub retry_lowest_rate: u32,
     /// Broadcast or multicast: no RTS (info4).
     pub bmc: bool,
+    /// Aggregation: how many frames at most, less one, and the spacing the
+    /// receiver needs.
+    pub agg: Option<(u8, u8)>,
 }
 
 impl TxDesc {
@@ -168,6 +171,17 @@ impl TxDesc {
         }
     }
 
+    /// A data frame for an 802.11n access point: the firmware picks the
+    /// rate (rtw89_core_tx_update_data_info and _ampdu_info).
+    pub fn data_11n(len: usize, lowest: u32, seq: u32, agg: Option<(u8, u8)>) -> TxDesc {
+        TxDesc { use_rate: false, dis_data_fb: false, data_rate: 0, agg, ..TxDesc::data(len, lowest, seq, false) }
+    }
+
+    /// The aggregation fields: body 3, info 1, info 2.
+    fn agg_words(&self) -> (u32, u32, u32) {
+        self.agg.map_or((0, 0, 0), |(num, density)| (1 << 12, num as u32, field(density as u32, 20, 18)))
+    }
+
     /// The WD body, and the WD info when enabled (rtw89_core_fill_txdesc):
     /// 24 or 48 bytes.
     pub fn fill(&self, out: &mut [u8]) -> usize {
@@ -179,7 +193,8 @@ impl TxDesc {
             | field(self.hw_ssn_sel, 3, 2)
             | field(self.hw_seq_mode, 1, 0);
         let body2 = field(self.qsel, 22, 17) | field(self.pkt_size as u32, 13, 0) | field(self.mac_id, 30, 24);
-        let body3 = field(self.seq, 11, 0);
+        let agg = self.agg_words();
+        let body3 = field(self.seq, 11, 0) | agg.0;
         let mut w = [0u32; 12];
         w[0] = body0;
         w[2] = body2;
@@ -190,7 +205,8 @@ impl TxDesc {
                 | field(self.gi_ltf, 27, 25)
                 | field(self.data_rate, 24, 16)
                 | (self.dis_data_fb as u32) << 10;
-            w[7] = field(self.retry_lowest_rate, 24, 16);
+            w[7] = field(self.retry_lowest_rate, 24, 16) | agg.1;
+            w[8] = agg.2;
             // info4: RTS for unicast frames, as rtw89 (RTS_EN = !bmc,
             // HW_RTS_EN = 1).
             w[10] = (!self.bmc as u32) << 27 | 1 << 31;
@@ -218,14 +234,13 @@ impl TxDesc {
             | (self.fw_dl as u32) << 20;
         w[1] = field(addr_info_nr, 31, 26);
         w[2] = field(self.qsel, 22, 17) | field(self.pkt_size as u32, 13, 0) | field(self.mac_id, 30, 24);
-        w[3] = field(self.seq, 11, 0);
-        w[7] = (self.use_rate as u32) << 31
-            | field(self.data_bw, 29, 28)
-            | field(self.gi_ltf, 27, 25)
-            | field(self.data_rate, 24, 16);
+        let agg = self.agg_words();
+        w[3] = field(self.seq, 11, 0) | agg.0;
+        w[7] = (self.use_rate as u32) << 31 | field(self.data_bw, 29, 28) | field(self.gi_ltf, 27, 25) | field(self.data_rate, 24, 16);
         let n = if self.en_wd_info {
             w[8] = (self.dis_data_fb as u32) << 10;
-            w[9] = field(self.retry_lowest_rate, 24, 16);
+            w[9] = field(self.retry_lowest_rate, 24, 16) | agg.1;
+            w[10] = agg.2;
             w[12] = (!self.bmc as u32) << 27 | 1 << 31;
             14
         } else {
@@ -527,6 +542,20 @@ mod tests {
         assert_eq!(u16::from_le_bytes([b[68], b[69]]), 0x2345);
         assert_eq!(u16::from_le_bytes([b[70], b[71]]), 956 | 1 << 11 | 1 << 15);
         assert_eq!(u16::from_le_bytes([b[72], b[73]]), 0x67FC);
+    }
+
+    #[test]
+    fn aggregated() {
+        let t = TxDesc::data_11n(1500, RATE_OFDM6, 9, Some((63, 5)));
+        let mut b = [0u8; 56];
+        assert_eq!(t.fill(&mut b), 48);
+        assert_eq!((w(&b, 3), w(&b, 6)), (9 | 1 << 12, 0));
+        assert_eq!((w(&b, 7), w(&b, 8)), (4 << 16 | 63, 5 << 18));
+        assert_eq!(t.fill_v1(&mut b, 1), 56);
+        assert_eq!((w(&b, 3), w(&b, 7), w(&b, 8)), (9 | 1 << 12, 0, 0));
+        assert_eq!((w(&b, 9), w(&b, 10)), (4 << 16 | 63, 5 << 18));
+        TxDesc::data_11n(1500, RATE_OFDM6, 9, None).fill(&mut b);
+        assert_eq!((w(&b, 3), w(&b, 7), w(&b, 8)), (9, 4 << 16, 0));
     }
 
     #[test]

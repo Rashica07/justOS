@@ -36,6 +36,8 @@ pub const FIRST_TB: usize = 20;
 
 /// TX command flags.
 pub const TX_FLG_ACK: u32 = 1 << 3;
+pub const TX_FLG_STA_RATE: u32 = 1 << 4;
+pub const TX_FLG_BAR: u32 = 1 << 6;
 pub const TX_FLG_SEQ_CTL: u32 = 1 << 13;
 pub const TX_FLG_MH_PAD: u32 = 1 << 20;
 /// The TID of frames that are not QoS data.
@@ -77,6 +79,9 @@ pub const STA_LINK: u8 = 0;
 pub const STA_AUX: u8 = 4;
 /// ADD_STA modify mask: the queues changed.
 pub const STA_MODIFY_QUEUES: u8 = 1 << 7;
+pub const STA_MODIFY_TID_DISABLE_TX: u8 = 1 << 1;
+const STA_MODIFY_ADD_BA_TID: u8 = 1 << 3;
+const STA_MODIFY_REMOVE_BA_TID: u8 = 1 << 4;
 /// The API flag that says ADD_STA has the station type (version 10).
 pub const API_STA_TYPE: u32 = 30;
 
@@ -156,6 +161,7 @@ pub fn rate_ofdm(index: usize, ant: u8) -> u32 {
 /// What goes into a TX command besides the frame.
 #[derive(Clone, Copy, Debug)]
 pub struct TxParams {
+    /// 0: the station's rate table.
     pub rate: u32,
     pub sta: u8,
     /// The frame's TID (TID_NON_QOS for all but QoS data).
@@ -178,7 +184,13 @@ pub fn tx_cmd(frame_len: usize, hdr: &[u8], p: &TxParams) -> Vec<u8> {
     if p.unicast {
         flags |= TX_FLG_ACK;
     }
-    if p.tid == TID_NON_QOS {
+    if p.rate == 0 {
+        flags |= TX_FLG_STA_RATE;
+    }
+    // A block-ack request carries the number of another frame.
+    if hdr.first() == Some(&BAR) {
+        flags |= TX_FLG_BAR;
+    } else if p.tid == TID_NON_QOS {
         flags |= TX_FLG_SEQ_CTL;
     }
     if pad {
@@ -256,8 +268,43 @@ pub fn tx_response(data: &[u8]) -> Option<(bool, u16)> {
     let frames = data[0].max(1) as usize;
     let status = le16(data, 36) & 0xFF;
     let at = 36 + frames * 4;
-    let ssn = if data.len() >= at + 4 { (le32(data, at) & 0xFFF) as u16 } else { u16::MAX };
+    // An aggregate's frames are done when the BA notification says so.
+    let ssn = if frames == 1 && data.len() >= at + 4 { (le32(data, at) & 0xFFF) as u16 } else { u16::MAX };
     Some((status == 1 || status == 2, ssn))
+}
+
+/// The first rate of a TX response, its frames and how many tries failed.
+pub fn tx_tries(data: &[u8]) -> Option<(u32, u8, u8)> {
+    (data.len() >= 8).then(|| (le32(data, 4), data[0], data[3]))
+}
+
+/// What happened to an aggregate: its queue, the queue's next index to
+/// reclaim, the frames sent and those acknowledged.
+pub fn ba_notif(data: &[u8]) -> Option<(u16, u16, u8, u8)> {
+    (data.len() >= 28).then(|| (le16(data, 20), le16(data, 22), data[24], data[25]))
+}
+
+/// The first byte of a block-ack request.
+pub const BAR: u8 = 0x84;
+
+/// A block-ack request: the receiver of `tid` must not wait for the frames
+/// before `ssn`.
+pub fn block_ack_request(to: &[u8; 6], from: &[u8; 6], tid: u8, ssn: u16) -> [u8; 20] {
+    let mut f = [0; 20];
+    f[0] = BAR;
+    f[4..10].copy_from_slice(to);
+    f[10..16].copy_from_slice(from);
+    // A compressed bitmap, answered at once.
+    f[16..18].copy_from_slice(&((tid as u16) << 12 | 1 << 2 | 1).to_le_bytes());
+    f[18..20].copy_from_slice(&(ssn << 4).to_le_bytes());
+    f
+}
+
+/// Bytes 22-23 of a QoS data header with sequence number `seq` (the
+/// fragment number stays).
+pub fn set_sequence(frame: &mut [u8], seq: u16) {
+    let sc = seq << 4 | (frame[22] & 0xF) as u16;
+    frame[22..24].copy_from_slice(&sc.to_le_bytes());
 }
 
 /// PHY_CONFIGURATION (versions 1 and 2): the radio's configuration and
@@ -374,6 +421,7 @@ pub struct Mac<'a> {
     pub channel: u8,
     pub assoc: bool,
     pub aid: u16,
+    pub ht: bool,
     pub beacon_int: u32,
 }
 
@@ -395,7 +443,7 @@ pub fn mac_context(m: &Mac<'_>, action: u32) -> Vec<u8> {
         .u32(36, 0x15)
         .u32(48, if five { 1 << 4 } else { 0 })
         .u32(52, filter)
-        .u32(56, 1);
+        .u32(56, if m.ht { 3 } else { 1 });
     for (i, &(cmin, cmax, aifs, txop, fifo)) in EDCA.iter().enumerate() {
         let at = 60 + i * 8;
         b = b.u16(at, cmin).u16(at + 2, cmax).u8(at + 4, aifs).u8(at + 5, 1 << fifo).u16(at + 6, txop);
@@ -436,6 +484,43 @@ pub fn add_sta(s: &Sta<'_>, modify: bool, modify_mask: u8, with_type: bool) -> V
     v
 }
 
+/// ADD_STA for an associated 802.11n access point: `two_streams`, and its
+/// aggregates (`ampdu`: longest in bits 0-1, density in bits 2-4).
+pub fn add_sta_ht(s: &Sta<'_>, two_streams: bool, ampdu: u8, with_type: bool) -> Vec<u8> {
+    let mut v = add_sta(s, true, 0, with_type);
+    let flags = (ampdu as u32 & 3) << 19 | (ampdu as u32 >> 2 & 7) << 23 | (two_streams as u32) << 28;
+    v[20..24].copy_from_slice(&flags.to_le_bytes());
+    v[24..28].copy_from_slice(&(0xFu32 << 19 | 7 << 23 | 3 << 26 | 3 << 28).to_le_bytes());
+    v
+}
+
+/// ADD_STA: whether the frames to the station in `tid` may be aggregated.
+pub fn add_sta_tx_agg(s: &Sta<'_>, tid: u8, on: bool, with_type: bool) -> Vec<u8> {
+    let mut v = add_sta(s, true, STA_MODIFY_QUEUES | STA_MODIFY_TID_DISABLE_TX, with_type);
+    let off = if on { !(1u16 << tid) } else { 0xFFFF };
+    v[2..4].copy_from_slice(&off.to_le_bytes());
+    v
+}
+
+/// ADD_STA: the frames of `tid` arrive aggregated from now on (first
+/// number, window), or no longer.
+pub fn add_sta_rx_agg(s: &Sta<'_>, tid: u8, on: Option<(u16, u16)>, with_type: bool) -> Vec<u8> {
+    let mask = if on.is_some() { STA_MODIFY_ADD_BA_TID } else { STA_MODIFY_REMOVE_BA_TID };
+    let mut v = add_sta(s, true, mask, with_type);
+    match on {
+        Some((ssn, window)) => {
+            v[28] = tid;
+            v[30..32].copy_from_slice(&ssn.to_le_bytes());
+            // The older firmwares have no such field.
+            if with_type {
+                v[44..46].copy_from_slice(&window.to_le_bytes());
+            }
+        }
+        None => v[29] = tid,
+    }
+    v
+}
+
 /// ADD_STA's response says success (ADD_STA_SUCCESS).
 pub fn add_sta_ok(resp: &[u8]) -> bool {
     resp.len() >= 4 && le32(resp, 0) & 0xFF == 1
@@ -444,6 +529,14 @@ pub fn add_sta_ok(resp: &[u8]) -> bool {
 /// REMOVE_STA.
 pub fn remove_sta(id: u8) -> Vec<u8> {
     vec![id, 0, 0, 0]
+}
+
+/// SCD_QUEUE_CFG for a queue whose frames may be aggregated, `window` at a
+/// time.
+pub fn scd_queue_agg(queue: u8, sta: u8, tid: u8, fifo: u8, window: u8, ssn: u16) -> Vec<u8> {
+    let mut v = scd_queue_cfg(queue, sta, tid, fifo, true, ssn);
+    (v[5], v[7]) = (1, window);
+    v
 }
 
 /// SCD_QUEUE_CFG (version 1): enable or disable `queue` for `tid` of
@@ -518,6 +611,21 @@ pub const NVM_ACCESS: u8 = 0x88;
 /// the 8000 family's MAC address override.
 pub const NVM_HW_7000: u16 = 0;
 pub const NVM_MAC_OVERRIDE: u16 = 11;
+pub const NVM_SW: u16 = 1;
+pub const NVM_PHY_SKU: u16 = 12;
+
+/// Whether the card has two antennas for two streams, from the first 8
+/// bytes of its NVM's section NVM_SW (7000 family) or NVM_PHY_SKU (8000,
+/// 9000); the latter names the antennas too.
+pub fn nvm_antennas(sec: &[u8], old: bool) -> Option<(u8, u8, bool)> {
+    const MIMO_DISABLE: u8 = 1 << 5;
+    let s = sec.get(..8)?;
+    if old {
+        return Some((3, 3, s[4] & MIMO_DISABLE == 0));
+    }
+    let (tx, rx) = (s[3] & 3, s[3] >> 4 & 3);
+    (tx != 0 && rx != 0).then_some((tx, rx, s[4] & MIMO_DISABLE == 0))
+}
 
 /// REPLY_RX_PHY_CMD: (channel, signal in dBm) of the frames that follow.
 pub fn rx_phy(data: &[u8]) -> Option<(u8, i8)> {
@@ -675,6 +783,69 @@ mod tests {
         assert_eq!(tx_response(&t), Some((true, 5)));
         t[36] = 0x83;
         assert_eq!(tx_response(&t), Some((false, 5)));
+        t[3] = 4;
+        t[4..8].copy_from_slice(&0x4103u32.to_le_bytes());
+        assert_eq!(tx_tries(&t), Some((0x4103, 1, 4)));
+        assert_eq!(tx_tries(&t[..7]), None);
+        // An aggregate is over only with its BA notification.
+        t[0] = 2;
+        let mut two = [0u8; 48];
+        two[..44].copy_from_slice(&t);
+        two[44] = 9;
+        assert_eq!(tx_response(&two).map(|r| r.1), Some(u16::MAX));
+        let mut b = [0u8; 28];
+        b[20] = 10;
+        b[22..24].copy_from_slice(&0x123u16.to_le_bytes());
+        (b[24], b[25]) = (32, 30);
+        assert_eq!(ba_notif(&b), Some((10, 0x123, 32, 30)));
+        assert_eq!(ba_notif(&b[..27]), None);
+    }
+
+    #[test]
+    fn ht_stations() {
+        let a = [2, 0, 0, 0, 0, 1];
+        let s = Sta { id: 0, mac: 0, addr: &a, kind: STA_LINK, queues: 0xC20, aid: 5 };
+        // Aggregates of 64 KiB, 8 us between frames.
+        let v = add_sta_ht(&s, true, 6 << 2 | 3, true);
+        assert_eq!((v.len(), v[0], v[17], w32(&v, 20), w32(&v, 24)), (48, 1, 0, 3 << 19 | 6 << 23 | 1 << 28, 0x3FF8_0000 & !(1 << 30)));
+        assert_eq!(w32(&add_sta_ht(&s, false, 0, true), 20), 0);
+        let v = add_sta_tx_agg(&s, 0, true, true);
+        assert_eq!((&v[2..4], v[17], w32(&v, 40)), (&[0xFE, 0xFF][..], 1 << 7 | 1 << 1, 0xC20));
+        assert_eq!(&add_sta_tx_agg(&s, 0, false, true)[2..4], &[0xFF, 0xFF]);
+        let v = add_sta_rx_agg(&s, 6, Some((0x234, 64)), true);
+        assert_eq!((v[17], v[28], &v[30..32], &v[44..46]), (1 << 3, 6, &[0x34, 2][..], &[64, 0][..]));
+        assert_eq!(add_sta_rx_agg(&s, 6, Some((1, 64)), false).len(), 44);
+        let v = add_sta_rx_agg(&s, 6, None, true);
+        assert_eq!((v[17], v[28], v[29]), (1 << 4, 0, 6));
+        let q = scd_queue_agg(10, 0, 0, 1, 64, 0x155);
+        assert_eq!((q[3], q[4], q[5], q[7], &q[8..10]), (10, 1, 1, 64, &[0x55, 1][..]));
+        assert_eq!(scd_queue_cfg(10, 0, 0, 1, true, 0)[5], 0);
+    }
+
+    #[test]
+    fn block_ack_requests() {
+        let f = block_ack_request(&[1; 6], &[2; 6], 6, 0xABC);
+        assert_eq!((f[0], &f[4..10], &f[10..16]), (0x84, &[1u8; 6][..], &[2u8; 6][..]));
+        assert_eq!(&f[16..], &[5, 0x60, 0xC0, 0xAB]);
+        let p = TxParams { rate: rate_ofdm(0, 1), sta: 0, tid: 6, data: false, assoc: false, unicast: true, scratch: 0 };
+        assert_eq!(w32(&tx_cmd(20, &f, &p), 4) & (TX_FLG_BAR | TX_FLG_SEQ_CTL | TX_FLG_STA_RATE | TX_FLG_ACK), TX_FLG_BAR | TX_FLG_ACK);
+        let mut q = [0u8; 26];
+        (q[0], q[22], q[23]) = (0x88, 0x51, 0x77);
+        set_sequence(&mut q, 0xABC);
+        assert_eq!(&q[22..24], &[0xC1, 0xAB]);
+        let c = tx_cmd(100, &q, &TxParams { rate: 0, data: true, ..p });
+        assert_eq!((w32(&c, 4) & (TX_FLG_BAR | TX_FLG_SEQ_CTL | TX_FLG_STA_RATE), w32(&c, 12)), (TX_FLG_STA_RATE, 0));
+    }
+
+    #[test]
+    fn antennas_in_the_nvm() {
+        // 8000 family: two of each; then one, then no MIMO.
+        assert_eq!(nvm_antennas(&[0, 0, 0, 0x33, 0, 0, 0, 0], false), Some((3, 3, true)));
+        assert_eq!(nvm_antennas(&[0, 0, 0, 0x21, 0, 0, 0, 0], false), Some((1, 2, true)));
+        assert_eq!(nvm_antennas(&[0, 0, 0, 0x33, 0x20, 0, 0, 0], false), Some((3, 3, false)));
+        assert_eq!(nvm_antennas(&[0; 8], false), None);
+        assert_eq!(nvm_antennas(&[0, 0, 0, 0, 0x20, 0, 0, 0], true), Some((3, 3, false)));
+        assert_eq!(nvm_antennas(&[0; 7], true), None);
     }
 
     #[test]
@@ -708,7 +879,7 @@ mod tests {
         assert_eq!((p.len(), &p[16..20], w32(&p, 20)), (36, &[1u8, 6, 0, 0][..], 1));
         let b = binding(0, ADD, 0);
         assert_eq!((b.len(), w32(&b, 8), w32(&b, 12), w32(&b, 20)), (24, 0, INVALID, 0));
-        let m = Mac { id: 0, addr: &a, bssid: &bss, channel: 1, assoc: false, aid: 0, beacon_int: 100 };
+        let m = Mac { id: 0, addr: &a, bssid: &bss, channel: 1, assoc: false, aid: 0, ht: false, beacon_int: 100 };
         let c = mac_context(&m, ADD);
         assert_eq!((c.len(), w32(&c, 8), w32(&c, 32), w32(&c, 52), w32(&c, 100)), (148, 5, 0xF, 0x44, 0));
         assert_eq!(&c[16..22], &a);
@@ -716,6 +887,8 @@ mod tests {
         assert_eq!(&c[68..76], &[15, 0, 0xFF, 3, 3, 2, 0, 0]);
         let c = mac_context(&Mac { assoc: true, aid: 3, channel: 36, ..m }, MODIFY);
         assert_eq!((w32(&c, 32), w32(&c, 52), w32(&c, 100), w32(&c, 116), w32(&c, 136)), (0, 4, 1, 100, 3));
+        assert_eq!(w32(&c, 56), 1);
+        assert_eq!(w32(&mac_context(&Mac { ht: true, ..m }, MODIFY), 56), 3);
         let s = Sta { id: 1, mac: MAC_INDEX_AUX, addr: &[0; 6], kind: STA_AUX, queues: 1 << 1, aid: 0 };
         let v = add_sta(&s, false, 0, true);
         assert_eq!((v.len(), v[0], w32(&v, 4), v[16], v[35], w32(&v, 40)), (48, 0, 4, 1, 4, 2));

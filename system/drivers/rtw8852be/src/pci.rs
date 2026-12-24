@@ -288,7 +288,7 @@ impl Rings {
                 mgmt: TxRing::new(&CH8_A, 64, 64)?,
                 fwcmd: TxRing::new(&CH12_A, 32, 32)?,
                 idle,
-                rxq: RxRing::new(&RXQ, 128)?,
+                rxq: RxRing::new(&RXQ, 256)?,
                 rpq: RxRing::new(&RPQ, 64)?,
                 c,
             });
@@ -304,7 +304,7 @@ impl Rings {
                 mgmt: TxRing::new(&CH8_C, 64, 64)?,
                 fwcmd: TxRing::new(&CH12_C, 32, 32)?,
                 idle,
-                rxq: RxRing::new(&RXQ_C, 128)?,
+                rxq: RxRing::new(&RXQ_C, 256)?,
                 rpq: RxRing::new(&RPQ_C, 64)?,
                 c,
             });
@@ -317,7 +317,7 @@ impl Rings {
             mgmt: TxRing::new(&CH8, 64, 64)?,
             fwcmd: TxRing::new(&CH12, 32, 32)?,
             idle,
-            rxq: RxRing::new(&RXQ, 128)?,
+            rxq: RxRing::new(&RXQ, 256)?,
             rpq: RxRing::new(&RPQ, 64)?,
             c,
         })

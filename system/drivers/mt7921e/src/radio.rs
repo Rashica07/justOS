@@ -483,6 +483,7 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, mut d: Dev, mac: [u8; 6]) -> Stat
         channel_count: CHANNELS.len() as u32,
         flags: 0,
         set_key: None,
+        set_agreement: None,
         send: c_send,
         set_channel: c_set_channel,
         set_link: c_set_link,

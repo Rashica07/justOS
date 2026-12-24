@@ -20,7 +20,10 @@ pub const MCC_UPDATE: Id = Id(0, 0xC8, 0);
 pub const PHY_CONTEXT: Id = Id(0, 0x08, 0);
 pub const DQA_ENABLE: Id = Id(5, 0x00, 0);
 pub const RLC_CONFIG: Id = Id(5, 0x08, 2);
+pub const TLC_CONFIG: Id = Id(5, 0x0F, 0);
+pub const BAID_CONFIG: Id = Id(5, 0x16, 0);
 pub const SCD_QUEUE_CONFIG: Id = Id(5, 0x17, 0);
+pub const NVM_GET_INFO: Id = Id(0xC, 0x02, 0);
 pub const SESSION_PROTECTION: Id = Id(3, 0x05, 0);
 pub const MAC_CONFIG: Id = Id(3, 0x08, 0);
 pub const LINK_CONFIG: Id = Id(3, 0x09, 0);
@@ -205,6 +208,53 @@ pub fn sta_config(sta: u32, link: u32, addr: &[u8; 6], kind: u32) -> Vec<u8> {
     B::new(96).u32(0, sta).u32(4, link).bytes(8, addr).bytes(16, addr).u32(24, kind).0
 }
 
+/// STA_CONFIG again for the access point once the association stands: its
+/// number, and what it takes in 802.11n (`ampdu`: longest aggregate in bits
+/// 0-1, density in bits 2-4).
+pub fn sta_config_joined(sta: u32, link: u32, addr: &[u8; 6], aid: u16, two_streams: bool, ampdu: u8) -> Vec<u8> {
+    B(sta_config(sta, link, addr, STA_PEER))
+        .u32(28, aid as u32)
+        .u32(40, two_streams as u32)
+        .u32(56, (ampdu >> 2 & 7) as u32)
+        .u32(60, (ampdu & 3) as u32)
+        .0
+}
+
+/// TLC_MNG_CONFIG version 4 for an 802.11n access point on a 20 MHz
+/// channel: the firmware picks the rates among these and makes the
+/// aggregates. `ht_info` is the capability field of the access point, `mcs`
+/// the rates it receives.
+pub fn tlc_config(sta: u8, tx_ant: u8, channel: u8, ht_info: u16, mcs: [u8; 2]) -> Vec<u8> {
+    let two = tx_ant & 3 == 3;
+    let stbc = two && ht_info & 0x0300 != 0;
+    let ldpc = ht_info & 1 != 0;
+    // Bits 0-3 are the CCK rates, 4-11 the OFDM ones.
+    let legacy = if channel > 14 { 0x0FF0 } else { 0x0FFF };
+    B::new(28)
+        .bytes(0, &[sta])
+        .bytes(5, &[1, tx_ant & 3, (ht_info >> 5 & 1) as u8])
+        .u16(8, stbc as u16 | (ldpc as u16) << 1)
+        .u16(10, legacy)
+        .u16(12, mcs[0] as u16)
+        .u16(18, if two { mcs[1] as u16 } else { 0 })
+        .0
+}
+
+/// RX_BAID_ALLOCATION_CONFIG version 2: the frames of `tid` arrive
+/// aggregated from now on (first number, window), or no longer.
+pub fn baid(sta_mask: u32, tid: u8, on: Option<(u16, u16)>) -> Vec<u8> {
+    let b = B::new(16).u32(4, sta_mask).bytes(8, &[tid]);
+    match on {
+        Some((ssn, window)) => b.u16(12, ssn).u16(14, window).0,
+        None => b.u32(0, 2).0,
+    }
+}
+
+/// The antennas (sending, receiving) in the NVM_GET_INFO response.
+pub fn nvm_antennas(r: &[u8]) -> Option<(u8, u8)> {
+    (r.len() >= 20).then(|| (r[12] & 3, r[16] & 3))
+}
+
 /// STA_REMOVE.
 pub fn sta_remove(sta: u32) -> Vec<u8> {
     B::new(4).u32(0, sta).0
@@ -280,6 +330,22 @@ mod tests {
         assert_eq!((q.len(), w32(&q, 4), q[8], w32(&q, 16)), (36, 2, 15, 5));
         assert_eq!(u64::from_le_bytes(q[28..36].try_into().unwrap()), 0x2000);
         assert_eq!(queue_add_response(&[5, 0, 0, 0]), Some(5));
+        let j = sta_config_joined(0, 0, &[2; 6], 5, true, 3 | 6 << 2);
+        assert_eq!((j.len(), w32(&j, 24), w32(&j, 28), w32(&j, 40), w32(&j, 56), w32(&j, 60)), (96, 0, 5, 1, 6, 3));
+        // LDPC, short guard interval on 20 MHz, one STBC stream.
+        let t = tlc_config(0, 3, 6, 0x0121, [0xFF, 0xFF]);
+        assert_eq!((t.len(), &t[4..8]), (28, &[0, 1, 3, 1][..]));
+        assert_eq!((w32(&t, 8), w32(&t, 12), w32(&t, 16), w32(&t, 20), w32(&t, 24)), (0x0FFF_0003, 0xFF, 0xFF << 16, 0, 0));
+        // One antenna: neither STBC nor a second stream.
+        let t = tlc_config(0, 2, 36, 0x0100, [0xFF, 0xFF]);
+        assert_eq!((t[6], w32(&t, 8), w32(&t, 12), w32(&t, 16)), (2, 0x0FF0_0000, 0xFF, 0));
+        let b = baid(1, 5, Some((0x123, 64)));
+        assert_eq!((b.len(), w32(&b, 0), w32(&b, 4), w32(&b, 8), w32(&b, 12)), (16, 0, 1, 5, 64 << 16 | 0x123));
+        let b = baid(1, 5, None);
+        assert_eq!((w32(&b, 0), w32(&b, 4), w32(&b, 8), w32(&b, 12)), (2, 1, 5, 0));
+        let mut n = [0u8; 24];
+        (n[12], n[16]) = (1, 3);
+        assert_eq!((nvm_antennas(&n), nvm_antennas(&n[..19])), (Some((1, 3)), None));
         let m = mcc_get_current();
         assert_eq!((m.len(), m[0], m[1], m[2]), (28, b'Z', b'Z', 0x10));
         assert_eq!(mcc_response(&[0, 0, 0, 0, b'T', b'I']), Some((0, *b"IT")));

@@ -12,9 +12,11 @@
 //! the supplicant's handshakes, but data frames go to and come from the
 //! driver in clear, and the keys are handed over with [`Out::Key`].
 
+use crate::agg::{self, Action, Agreement, Reorder, WINDOW};
 use crate::crypto::{bip_check, ccmp_decrypt, ccmp_encrypt, psk};
 use crate::eap::{EapConfig, EapError, Peer};
 use crate::eapol::{self, Akm, GroupKey, Key, Ptk};
+use crate::frame::Ht;
 use crate::frame::{self, Bss, Header, Mac, Rsn, Security};
 use crate::sae::{self, Sae};
 use alloc::collections::BTreeMap;
@@ -40,6 +42,19 @@ pub struct Link {
     pub ssid: Vec<u8>,
     pub channel: u8,
     pub aid: u16,
+    /// What the access point does of 802.11n; none: 802.11a/b/g only.
+    pub ht: Option<Ht>,
+}
+
+/// What a card can do, for the station.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Card {
+    /// One antenna: a single stream of data.
+    pub one_stream: bool,
+    /// It can receive under an agreement for aggregation, once told.
+    pub rx_agg: bool,
+    /// It aggregates what it sends, once told.
+    pub tx_agg: bool,
 }
 
 /// What the station asks of the card and of the system.
@@ -55,6 +70,9 @@ pub enum Out {
     Link(Option<Link>),
     /// A key for a card that encrypts by itself (full MAC only).
     Key(CardKey),
+    /// An agreement for aggregation begins or ends. The answer to one for
+    /// receiving goes to [`Station::agreed`].
+    Agree(Agreement),
     /// A line for the system log.
     Log(String),
 }
@@ -199,11 +217,39 @@ struct Conn {
     got_msg1: bool,
     last_beacon: u64,
     last_seq: Option<(u8, u16)>,
+    /// 802.11n of the access point, from its association response.
+    ht: Option<Ht>,
+    /// Sequence number of the last data frame sent (traffic class 0): on
+    /// their own, or the other side would wait for the missing ones.
+    data_seq: u16,
+    /// Agreements to receive, by traffic class.
+    reorder: [Option<Reorder>; 8],
+    /// A request being shown to the card: (token, class, window, A-MSDU).
+    asked: Option<(u8, u8, u16, bool)>,
+    tx_agg: TxAgg,
     /// 802.1X: the EAP peer, and the last request answered (repeated by
     /// the access point when our answer was lost).
     eap: Option<Peer>,
     eap_last: Option<(u8, Vec<u8>)>,
 }
+
+/// The agreement for what we send (traffic class 0).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum TxAgg {
+    /// Not asked yet: this many frames were sent.
+    Sent(u32),
+    /// Asked this many times, the last at this time.
+    Asked(u32, u64),
+    On,
+    /// Refused, or not something the two can do.
+    Off,
+}
+
+/// Frames sent before aggregation is worth asking for.
+const TX_AGG_AFTER: u32 = 8;
+/// How long the access point has to answer, and how often it is asked.
+const TX_AGG_WAIT: u64 = 1000;
+const TX_AGG_TRIES: u32 = 3;
 
 /// How long to listen on a channel while scanning (ms).
 const DWELL_ACTIVE: u64 = 60;
@@ -221,8 +267,8 @@ const BSS_AGE_MS: u64 = 60_000;
 
 /// 2.4 GHz channels 1-13 and the 5 GHz channels of Europe and the US.
 pub const CHANNELS: [u8; 38] = [
-    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 36, 40, 44, 48, 52, 56, 60, 64, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140,
-    144, 149, 153, 157, 161, 165,
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 36, 40, 44, 48, 52, 56, 60, 64, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140, 144,
+    149, 153, 157, 161, 165,
 ];
 
 /// Channels where a station must not transmit before it heard the network
@@ -264,6 +310,7 @@ pub struct Station {
     eap_pin: Option<[u8; 32]>,
     /// The card associates and encrypts by itself.
     fullmac: bool,
+    card: Card,
 }
 
 /// Randomness for TLS until [`Station::set_tls`] gives the system's:
@@ -318,6 +365,7 @@ impl Station {
             wall: 0,
             eap_pin: None,
             fullmac: false,
+            card: Card::default(),
         }
     }
 
@@ -326,6 +374,10 @@ impl Station {
     /// protected management frames.
     pub fn set_fullmac(&mut self, on: bool) {
         self.fullmac = on;
+    }
+
+    pub fn set_card(&mut self, card: Card) {
+        self.card = card;
     }
 
     /// What 802.1X's TLS needs: the trusted roots, the system's random
@@ -448,12 +500,12 @@ impl Station {
         self.tune(ch);
         if probe {
             let seq = self.next_seq();
-            let f = frame::probe_request(&self.mac, seq, &[], ch);
+            let f = frame::probe_request(&self.mac, seq, &[], ch, self.card.one_stream);
             self.out.push(Out::Tx(f));
             // Hidden networks answer only to their name.
             if let Some(ssid) = target {
                 let seq = self.next_seq();
-                self.out.push(Out::Tx(frame::probe_request(&self.mac, seq, &ssid, ch)));
+                self.out.push(Out::Tx(frame::probe_request(&self.mac, seq, &ssid, ch, self.card.one_stream)));
             }
         }
         let s = self.scan.as_mut().unwrap();
@@ -691,6 +743,11 @@ impl Station {
             got_msg1: false,
             last_beacon: now,
             last_seq: None,
+            ht: None,
+            data_seq: 0,
+            reorder: [const { None }; 8],
+            asked: None,
+            tx_agg: TxAgg::Sent(0),
             eap: None,
             eap_last: None,
         });
@@ -755,7 +812,7 @@ impl Station {
         c.step = Step::Assoc;
         c.deadline = now + wait;
         let rsn = (!c.rsn_ie.is_empty()).then(|| c.rsn_ie[2..].to_vec());
-        let f = frame::assoc_request(&c.bss, &mac, seq, rsn.as_deref(), c.rsnx);
+        let f = frame::assoc_request(&c.bss, &mac, seq, rsn.as_deref(), c.rsnx, self.card.one_stream);
         self.state = State::Associating;
         self.out.push(Out::Tx(f));
     }
@@ -770,6 +827,11 @@ impl Station {
             if c.step != Step::Up || !self.fullmac {
                 let t = if c.step == Step::Up { c.last_beacon + BEACON_LOSS_MS } else { c.deadline };
                 d = Some(d.map_or(t, |x| x.min(t)));
+            }
+            if self.scan.is_none() {
+                for t in c.reorder.iter().flatten().filter_map(|r| r.deadline()) {
+                    d = Some(d.map_or(t, |x| x.min(t)));
+                }
             }
         }
         if let Some(r) = self.reconnect_at {
@@ -803,7 +865,11 @@ impl Station {
             // (A full MAC card tells when the beacons stop.)
             if !self.fullmac && now > c.last_beacon + BEACON_LOSS_MS {
                 self.fail(Failure::Lost);
+                return;
             }
+            let late: Vec<_> = c.reorder.iter_mut().flatten().flat_map(|r| r.late(now)).collect();
+            self.deliver(late, now);
+            self.ask_tx_agg(now);
             return;
         }
         if now < c.deadline {
@@ -941,6 +1007,10 @@ impl Station {
             return self.fail(Failure::Rejected(status));
         }
         c.aid = u16::from_le_bytes([body[4], body[5]]) & 0x3FFF;
+        c.ht = None;
+        if c.bss.ht.is_some() && c.bss.wmm {
+            c.ht = frame::elements(&body[6..]).find(|(id, _)| *id == frame::IE_HT_CAP).and_then(|(_, d)| Ht::parse(d));
+        }
         c.tries = 0;
         let (aid, open) = (c.aid, c.akm.is_none());
         let dot1x = matches!(c.akm, Some(Akm::Eap | Akm::EapSha256));
@@ -966,7 +1036,7 @@ impl Station {
     fn up(&mut self) {
         let c = self.conn.as_mut().unwrap();
         c.step = Step::Up;
-        let link = Link { bssid: c.bss.bssid, ssid: c.bss.ssid.clone(), channel: c.bss.channel, aid: c.aid };
+        let link = Link { bssid: c.bss.bssid, ssid: c.bss.ssid.clone(), channel: c.bss.channel, aid: c.aid, ht: c.ht };
         self.state = State::Connected;
         self.failure = None;
         self.reconnects = 0;
@@ -1020,17 +1090,124 @@ impl Station {
             return;
         }
         let Some(body) = self.robust_body(h, f) else { return };
+        if let Some(a) = agg::parse(&body) {
+            return self.on_agreement(a);
+        }
         // SA Query request (category 8, action 0): answer it.
         if body.len() >= 4 && body[0] == 8 && body[1] == 0 {
-            let seq = self.next_seq();
-            let c = self.conn.as_mut().unwrap();
+            self.send_action(&[8, 1, body[2], body[3]], true);
+        }
+    }
+
+    /// Sends an action frame, encrypted if management frames are protected
+    /// or `protect` insists.
+    fn send_action(&mut self, body: &[u8], protect: bool) {
+        let seq = self.next_seq();
+        let mac = self.mac;
+        let Some(c) = self.conn.as_mut() else { return };
+        let mut out = frame::mgmt_header(frame::ACTION, &c.bss.bssid, &mac, &c.bss.bssid, seq);
+        if c.pmf || protect {
             let Some(ptk) = &c.ptk else { return };
-            let mut out = frame::mgmt_header(frame::ACTION, &c.bss.bssid, &self.mac, &c.bss.bssid, seq);
             out[1] |= frame::FLAG_PROTECTED;
             c.tx_pn += 1;
-            let enc = ccmp_encrypt(&ptk.tk, &out, c.tx_pn, 0, &[8, 1, body[2], body[3]]);
+            let enc = ccmp_encrypt(&ptk.tk, &out, c.tx_pn, 0, body);
             out.extend(enc);
-            self.out.push(Out::Tx(out));
+        } else {
+            out.extend_from_slice(body);
+        }
+        self.out.push(Out::Tx(out));
+    }
+
+    // ------------------------------------------------------------------------
+    // Aggregation (802.11n)
+
+    fn on_agreement(&mut self, a: Action) {
+        let rx_agg = self.card.rx_agg;
+        let c = self.conn.as_mut().unwrap();
+        match a {
+            Action::Request { token, tid, size, ssn, amsdu, immediate } => {
+                let size = if size == 0 { WINDOW } else { size.min(WINDOW) };
+                if !rx_agg || c.step != Step::Up || c.ht.is_none() || tid > 7 || !immediate {
+                    return self.send_action(&agg::response(token, agg::REFUSED, tid, size, amsdu), false);
+                }
+                // A new request replaces the agreement there was.
+                self.end_receiving(tid);
+                let c = self.conn.as_mut().unwrap();
+                c.reorder[tid as usize] = Some(Reorder::new(ssn, size));
+                c.asked = Some((token, tid, size, amsdu));
+                self.out.push(Out::Agree(Agreement { tx: false, on: true, tid, ssn, size }));
+            }
+            Action::Response { token, status, tid, size } => {
+                let TxAgg::Asked(n, _) = c.tx_agg else { return };
+                if tid != 0 || token as u32 != n {
+                    return;
+                }
+                if status != 0 {
+                    c.tx_agg = TxAgg::Off;
+                    return;
+                }
+                c.tx_agg = TxAgg::On;
+                let size = if size == 0 { WINDOW } else { size.min(WINDOW) };
+                let ssn = (c.data_seq + 1) & 0x0FFF;
+                self.out.push(Out::Agree(Agreement { tx: true, on: true, tid, ssn, size }));
+            }
+            Action::End { tid, initiator: true } => self.end_receiving(tid),
+            Action::End { tid, initiator: false } => {
+                if tid == 0 && c.tx_agg == TxAgg::On {
+                    c.tx_agg = TxAgg::Off;
+                    self.out.push(Out::Agree(Agreement { tx: true, on: false, tid, ssn: 0, size: 0 }));
+                }
+            }
+        }
+    }
+
+    /// The card's answer to [`Out::Agree`] for receiving: only now the
+    /// access point is told, and starts to aggregate.
+    pub fn agreed(&mut self, ok: bool) {
+        let Some(c) = &mut self.conn else { return };
+        let Some((token, tid, size, amsdu)) = c.asked.take() else { return };
+        if !ok {
+            c.reorder[tid as usize] = None;
+        }
+        self.send_action(&agg::response(token, if ok { 0 } else { agg::REFUSED }, tid, size, amsdu), false);
+    }
+
+    fn end_receiving(&mut self, tid: u8) {
+        let Some(c) = &mut self.conn else { return };
+        let Some(r) = c.reorder.get_mut(tid as usize).and_then(|r| r.take()) else { return };
+        let left = r.end();
+        let now = c.last_beacon;
+        self.out.push(Out::Agree(Agreement { tx: false, on: false, tid, ssn: 0, size: 0 }));
+        self.deliver(left, now);
+    }
+
+    /// Asks the access point to take aggregated frames, once there is
+    /// something to send.
+    fn ask_tx_agg(&mut self, now: u64) {
+        if !self.card.tx_agg {
+            return;
+        }
+        let Some(c) = &mut self.conn else { return };
+        if c.step != Step::Up || c.ht.is_none() {
+            return;
+        }
+        let n = match c.tx_agg {
+            TxAgg::Sent(n) if n >= TX_AGG_AFTER => 1,
+            TxAgg::Asked(n, at) if now >= at + TX_AGG_WAIT => n + 1,
+            _ => return,
+        };
+        if n > TX_AGG_TRIES {
+            c.tx_agg = TxAgg::Off;
+            return;
+        }
+        c.tx_agg = TxAgg::Asked(n, now);
+        let ssn = (c.data_seq + 1) & 0x0FFF;
+        self.send_action(&agg::request(n as u8, 0, WINDOW, ssn), false);
+    }
+
+    fn deliver(&mut self, frames: Vec<(Header, Vec<u8>)>, now: u64) {
+        for (h, f) in frames {
+            self.on_msdu(&h, &f, now);
         }
     }
 
@@ -1042,12 +1219,25 @@ impl Station {
         if c.step == Step::Up {
             c.last_beacon = c.last_beacon.max(now);
         }
-        // Retransmissions of a frame we already have.
         let tid = h.qos.map_or(16, |q| (q & 0x0F) as u8);
+        if agg::covers(h) {
+            if let Some(r) = c.reorder.get_mut(tid as usize).and_then(|r| r.as_mut()) {
+                let ready = r.push(h, f, now);
+                return self.deliver(ready, now);
+            }
+        }
+        // Retransmissions of a frame we already have.
         if h.flags & frame::FLAG_RETRY != 0 && c.last_seq == Some((tid, h.seq)) {
             return;
         }
         c.last_seq = Some((tid, h.seq));
+        self.on_msdu(h, f, now);
+    }
+
+    /// A data frame, in its order and once.
+    fn on_msdu(&mut self, h: &Header, f: &[u8], now: u64) {
+        let Some(c) = &mut self.conn else { return };
+        let tid = h.qos.map_or(16, |q| (q & 0x0F) as u8);
         let group = h.addr1[0] & 1 == 1;
         if group && h.addr3 == self.mac {
             return; // our own broadcast, sent back by the access point
@@ -1228,8 +1418,12 @@ impl Station {
                 self.log(String::from("4-way: the access point's RSN element differs from its beacon"));
                 return self.fail(Failure::Rejected(0));
             }
-            let mut m4 =
-                Key { eapol_version: k.eapol_version, info: version | eapol::KI_PAIRWISE | eapol::KI_MIC | eapol::KI_SECURE, replay: k.replay, ..Key::default() };
+            let mut m4 = Key {
+                eapol_version: k.eapol_version,
+                info: version | eapol::KI_PAIRWISE | eapol::KI_MIC | eapol::KI_SECURE,
+                replay: k.replay,
+                ..Key::default()
+            };
             let frame = m4.build_signed(akm, &ptk.kck);
             self.send_eapol(frame);
             let c = self.conn.as_mut().unwrap();
@@ -1263,7 +1457,12 @@ impl Station {
             if let Some(id) = kd.gtk.as_ref().map(|g| g.id) {
                 self.log(format!("group key {id} installed"));
             }
-            let mut m2 = Key { eapol_version: k.eapol_version, info: version | eapol::KI_MIC | eapol::KI_SECURE, replay: k.replay, ..Key::default() };
+            let mut m2 = Key {
+                eapol_version: k.eapol_version,
+                info: version | eapol::KI_MIC | eapol::KI_SECURE,
+                replay: k.replay,
+                ..Key::default()
+            };
             let frame = m2.build_signed(akm, &ptk.kck);
             self.send_eapol(frame);
             self.group_keys(kd, &k.rsc);
@@ -1278,7 +1477,13 @@ impl Station {
             if c.gtk.as_ref().is_none_or(|o| o.id != g.id || o.key != g.key) {
                 c.gtk_pn = u64::from_le_bytes([rsc[0], rsc[1], rsc[2], rsc[3], rsc[4], rsc[5], 0, 0]);
                 if self.fullmac {
-                    self.out.push(Out::Key(CardKey { pairwise: false, index: g.id, tkip: c.group_tkip, key: g.key.to_vec(), rsc: c.gtk_pn }));
+                    self.out.push(Out::Key(CardKey {
+                        pairwise: false,
+                        index: g.id,
+                        tkip: c.group_tkip,
+                        key: g.key.to_vec(),
+                        rsc: c.gtk_pn,
+                    }));
                 }
                 c.gtk = Some(g);
             }
@@ -1310,6 +1515,15 @@ impl Station {
         let seq = self.next_seq();
         let mac = self.mac;
         let Some(c) = &mut self.conn else { return };
+        let seq = if c.bss.wmm && !eapol {
+            c.data_seq = (c.data_seq + 1) & 0x0FFF;
+            if let TxAgg::Sent(n) = &mut c.tx_agg {
+                *n = n.saturating_add(1);
+            }
+            c.data_seq
+        } else {
+            seq
+        };
         let da: Mac = eth[..6].try_into().unwrap();
         let ethertype = u16::from_be_bytes([eth[12], eth[13]]);
         let mut h = frame::data_header(&c.bss.bssid, &mac, &da, seq, c.bss.wmm);

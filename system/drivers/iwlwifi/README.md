@@ -114,16 +114,28 @@ access point aggiunge la sua stazione (id 0) con una coda per la gestione
 (TID 15) e una per i dati (TID 0), e chiede al firmware di restare sul
 canale (`SESSION_PROTECTION`); all'associazione dà l'AID al contesto MAC;
 quando il collegamento finisce toglie stazione e code. I frame partono con
-la cifratura del firmware spenta (CCMP lo fa il kernel) e a velocità fisse:
-CCK 1M (2,4 GHz) o OFDM 6M (5 GHz) per la gestione, OFDM 12M per i dati.
+la cifratura del firmware spenta (CCMP lo fa il kernel). La gestione va a
+velocità fissa: CCK 1M (2,4 GHz) o OFDM 6M (5 GHz); i dati a OFDM 12M se
+l'access point non è 802.11n.
 
-Mancano: la ricerca fatta dal firmware, la cifratura in hardware, il
-controllo della velocità, il risparmio energetico, i canali DFS, i 6 GHz,
-le tabelle della potenza ridotta (SAR), il debug del firmware.
+Con un access point 802.11n i dati vanno fino a 144 Mb/s nominali (20 MHz,
+due flussi) e a gruppi (A-MPDU) nei due sensi. Dall'AX200 in poi velocità e
+gruppi in trasmissione li sceglie il firmware (`TLC_MNG_CONFIG`), e il
+driver gli dice solo quali accordi valgono in ricezione. Fino alla famiglia
+9000 li sceglie il driver: `rate.rs` sale di un gradino quando arriva quasi
+tutto, scende quando si perde troppo e dà la tabella al firmware con
+`LQ_CMD`; la coda dei dati usa i numeri di sequenza come posizioni, e per
+un frame perso l'access point riceve una richiesta di block ack. Le 3160,
+3165 e 3168 hanno un'antenna sola; le altre dicono nella NVM quante ne
+hanno. Anche questa parte non è mai stata provata su una scheda vera.
+
+Mancano: la ricerca fatta dal firmware, la cifratura in hardware, i 40 e 80
+MHz e le velocità 802.11ac/ax, il risparmio energetico, i canali DFS, i 6
+GHz, le tabelle della potenza ridotta (SAR), il debug del firmware.
 
 Il codice è diviso così: `fw.rs` (il file del firmware, il PNVM, i chip),
 `ctxt.rs` (le informazioni di contesto), `cmd.rs` (i comandi al firmware),
-`rx.rs` e `tx.rs` (pacchetti ricevuti, comandi di trasmissione, TFD)
+`rate.rs` (la velocità 802.11n), `rx.rs` e `tx.rs` (pacchetti ricevuti, comandi di trasmissione, TFD)
 formano una libreria provata con `make check`, anche sui file del firmware
 veri; `trans.rs` (registri, accensione, anelli, code, interruzioni),
 `radio.rs` (passi 8-10) e `main.rs` sono il driver.

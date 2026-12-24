@@ -57,7 +57,7 @@ mod trans1;
 
 justdrv::driver! {
     name: "iwlwifi",
-    version: "0.1.0",
+    version: "0.2.0",
     probe: probe,
 }
 
@@ -260,7 +260,7 @@ fn probe_gen1(dev: &DeviceInfo, r: Mmio, cfg: fw::TransCfg, msix: bool, hw_rev: 
         Ok(t) => t,
         Err(f) => return failed(5, f),
     };
-    let (db, nvm_mac) = match radio1::calibrate(&mut t, uc, &g, &feats) {
+    let (db, nvm_mac, feats, two) = match radio1::calibrate(&mut t, uc, &g, feats) {
         Ok(v) => v,
         Err(f) => return failed(5, f),
     };
@@ -292,5 +292,5 @@ fn probe_gen1(dev: &DeviceInfo, r: Mmio, cfg: fw::TransCfg, msix: bool, hw_rev: 
         return E_IO;
     }
     justdrv::info!("stage 7: MAC address {}", mac_text(&mac));
-    radio1::start(dev, t, mac, feats, &g, &db)
+    radio1::start(dev, t, mac, feats, two, &g, &db)
 }
