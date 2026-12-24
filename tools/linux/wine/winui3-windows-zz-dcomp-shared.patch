@@ -333,7 +333,7 @@ diff --git a/dlls/dcomp/shared.c b/dlls/dcomp/shared.c
 new file mode 100644
 --- /dev/null
 +++ b/dlls/dcomp/shared.c
-@@ -0,0 +1,247 @@
+@@ -0,0 +1,256 @@
 +/*
 + * What the Windows App SDK's own compositor shares with this one
 + *
@@ -392,7 +392,7 @@ new file mode 100644
 +        return;
 +    }
 +    if (arg < 0x10000 || (arg & 3)) return;
-+    for (i = 0; i < 6 && !IsBadReadPtr(words + i, sizeof(*words)); ++i)
++    for (i = 0; i < 4 && !IsBadReadPtr(words + i, sizeof(*words)); ++i)
 +    {
 +        if (words[i] && GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS
 +                | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (const WCHAR *)words[i], &module)
@@ -472,6 +472,8 @@ new file mode 100644
 +    return refcount;
 +}
 +
++static HRESULT probe_create(IUnknown *device, const GUID *iid, unsigned int known, const char *name, void **out);
++
 +/* The object that a shared handle stands for. */
 +static HRESULT open_shared(IUnknown *device, const WCHAR *name, REFIID iid, void **out)
 +{
@@ -497,6 +499,7 @@ new file mode 100644
 +{
 +    struct shared_device *shared = impl_from_IUnknown(iface);
 +    IUnknown *device = shared->device;
++    static LONG said;
 +    WCHAR name[64];
 +    unsigned int i;
 +
@@ -509,8 +512,14 @@ new file mode 100644
 +        TRACE("method %u returns %#lx.\n", method, hr);
 +        return hr;
 +    }
-+    FIXME("%s method %u (%#Ix, %#Ix, %#Ix, %#Ix, %#Ix, %#Ix).\n", shared->name, method, args[0], args[1], args[2], args[3], args[4], args[5]);
-+    for (i = 0; i < 4; ++i) trace_argument(i, args[i]);
++    if (said < 300 && InterlockedIncrement(&said)) FIXME("%s method %u (%#Ix, %#Ix, %#Ix, %#Ix, %#Ix, %#Ix).\n", shared->name, method, args[0], args[1], args[2], args[3], args[4], args[5]);
++    for (i = 0; i < 4 && said < 300; ++i) trace_argument(i, args[i]);
++    /* Batches of commits, asked for as WinUI's compositor starts: whether they
++     * are over. A commit here is over when it returns. */
++    if (!strcmp(shared->name, "device") && method == 46 && is_out(args[0]))
++        return probe_create(device, &IID_IUnknown, 0, "batch query", (void **)args[0]);
++    if (!strcmp(shared->name, "batch query")) return S_OK;
++
 +    /* A handle, what is wanted of it, and where it goes. */
 +    if (args[0] && args[0] < 0x10000 && shared_handle_name((HANDLE)args[0], name))
 +    {
