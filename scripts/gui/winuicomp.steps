@@ -22,7 +22,7 @@ shot winuicomp
 wait 20
 shot winuicomp2
 wait 35
-serial ./sh -c "echo wclog; grep -a -v -E 'winediag|init_peb|find_builtin|AlpcGetHeaderSize|AlpcGetMessageAttribute|AlpcInitializeMess|GetCurrentProcessorNumberEx|EtwEventSetInformation' /home/wc.log | sed 's/:fixme:/:fxm:/' | uniq | tail -n 330 | cut -c1-210"
+serial ./sh -c "echo wclog; grep -a -v -E 'winediag|init_peb|find_builtin|AlpcGetHeaderSize|AlpcGetMessageAttribute|AlpcInitializeMess|GetCurrentProcessorNumberEx|EtwEventSetInformation' /home/wc.log | sed 's/:fixme:/:fxm:/' | uniq | grep -v trace_argument | tail -n 330 | cut -c1-210"
 wait 20
 # The same with every call of its window parts: what comes before each "not implemented".
 serial cd sys:/usr/lib/wine

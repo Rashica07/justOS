@@ -363,7 +363,7 @@ diff --git a/dlls/dcomp/shared.c b/dlls/dcomp/shared.c
 new file mode 100644
 --- /dev/null
 +++ b/dlls/dcomp/shared.c
-@@ -0,0 +1,325 @@
+@@ -0,0 +1,326 @@
 +/*
 + * What the Windows App SDK's own compositor shares with this one
 + *
@@ -602,11 +602,12 @@ new file mode 100644
 +        TRACE("method %u returns %#lx.\n", method, hr);
 +        return hr;
 +    }
-+    if (said < 300 && InterlockedIncrement(&said)) FIXME("%s method %u (%#Ix, %#Ix, %#Ix, %#Ix, %#Ix, %#Ix).\n", shared->name, method, args[0], args[1], args[2], args[3], args[4], args[5]);
-+    for (i = 0; i < 4 && said < 300; ++i) trace_argument(i, args[i]);
++    if (said < 600 && InterlockedIncrement(&said)) FIXME("%s method %u (%#Ix, %#Ix, %#Ix, %#Ix, %#Ix, %#Ix).\n", shared->name, method, args[0], args[1], args[2], args[3], args[4], args[5]);
++    for (i = 0; i < 4 && said < 600; ++i) trace_argument(i, args[i]);
 +    /* Batches of commits, asked for as WinUI's compositor starts: whether they
 +     * are over. A commit here is over when it returns. */
-+    if (!strcmp(shared->name, "device") && method == 46 && is_out(args[0]))
++    if (!strcmp(shared->name, "device") && method == 46 && args[0] >= 0x10000
++            && !IsBadWritePtr((void *)args[0], sizeof(void *)))
 +        return probe_create(device, &IID_IUnknown, 0, "batch query", (void **)args[0]);
 +    if (!strcmp(shared->name, "batch query")) return S_OK;
 +
