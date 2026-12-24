@@ -87,7 +87,7 @@ sessions working for an outside contributor, not for the owners.
    - The tests of the crates you touched. `make check` runs, on Linux, the
      shared libraries' tests, the driver crates' library tests (iwlwifi,
      rtw8852be, mt7921e, ath10k, ath11k, brcmfmac, rtw88, intelgpu, amdgpu,
-     nvgpu, btusb, usblan, justnic) and the release tests in `tools/`. On an
+     nvgpu, ath9k, ath12k, btusb, usblan, justnic) and the release tests in `tools/`. On an
      Apple Silicon Mac use
      `cargo test --target aarch64-apple-darwin -p <crate>` from `system/`.
    - `cargo build --release -p just-kernel` from `system/` if you touched

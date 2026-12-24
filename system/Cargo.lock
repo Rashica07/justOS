@@ -81,6 +81,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "ath9k"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "bge"
 version = "1.0.0"
 dependencies = [
