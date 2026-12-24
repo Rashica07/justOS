@@ -41,17 +41,16 @@ diff --git a/dlls/dcomp/dcomp_private.h b/dlls/dcomp/dcomp_private.h
 diff --git a/dlls/dcomp/device.c b/dlls/dcomp/device.c
 --- a/dlls/dcomp/device.c
 +++ b/dlls/dcomp/device.c
-@@ -122,6 +122,9 @@
+@@ -122,6 +122,8 @@
      else if (!device->first && (IsEqualGUID(iid, &IID_IUnknown) || IsEqualGUID(iid, &IID_IDCompositionDevice2)
              || IsEqualGUID(iid, &IID_IDCompositionDesktopDevice)))
          *out = &device->IDCompositionDesktopDevice_iface;
 +    else if (IsEqualGUID(iid, &IID_shared_device))
-+        return shared_device_create(device->first ? (IUnknown *)&device->IDCompositionDevice_iface
-+                : (IUnknown *)&device->IDCompositionDesktopDevice_iface, out);
++        return shared_device_create((IUnknown *)&device->IDCompositionDesktopDevice_iface, out);
      else
      {
          FIXME("%s not implemented.\n", debugstr_guid(iid));
-@@ -599,6 +602,10 @@
+@@ -599,6 +601,10 @@
  HRESULT WINAPI dcomp_undocumented(void *p1, void *p2, void *p3, void *p4)
  {
      FIXME("%p, %p, %p, %p.\n", p1, p2, p3, p4);
@@ -66,7 +65,7 @@ diff --git a/dlls/dcomp/shared.c b/dlls/dcomp/shared.c
 new file mode 100644
 --- /dev/null
 +++ b/dlls/dcomp/shared.c
-@@ -0,0 +1,157 @@
+@@ -0,0 +1,182 @@
 +/*
 + * What the Windows App SDK's own compositor shares with this one
 + *
@@ -132,8 +131,8 @@ new file mode 100644
 +    return S_OK;
 +}
 +
-+/* The interface of a device for it. Nothing describes it: each method says what
-+ * it was called with. */
++/* The interface of a device for it. Nothing describes it: each method of its
++ * own says what it was called with. */
 +struct shared_device
 +{
 +    IUnknown IUnknown_iface;
@@ -175,10 +174,24 @@ new file mode 100644
 +    return refcount;
 +}
 +
-+static HRESULT shared_device_unknown(unsigned int method, const ULONG_PTR *args)
++/* It has more than forty methods, and starts as the devices everybody knows:
++ * those go to the device itself. */
++#define FIRST_PRIVATE   (sizeof(IDCompositionDesktopDeviceVtbl) / sizeof(void *))
++
++static HRESULT shared_device_call(IUnknown *iface, unsigned int method, const ULONG_PTR *args)
 +{
++    IUnknown *device = impl_from_IUnknown(iface)->device;
 +    unsigned int i;
 +
++    if (method < FIRST_PRIVATE)
++    {
++        HRESULT (STDMETHODCALLTYPE *function)(IUnknown *, ULONG_PTR, ULONG_PTR, ULONG_PTR, ULONG_PTR,
++                ULONG_PTR, ULONG_PTR, ULONG_PTR) = ((void **)device->lpVtbl)[method];
++        HRESULT hr = function(device, args[0], args[1], args[2], args[3], args[4], args[5], args[6]);
++
++        TRACE("method %u returns %#lx.\n", method, hr);
++        return hr;
++    }
 +    FIXME("method %u (%#Ix, %#Ix, %#Ix, %#Ix, %#Ix, %#Ix).\n", method, args[0], args[1], args[2], args[3], args[4], args[5]);
 +    for (i = 0; i < 6; ++i) trace_argument(i, args[i]);
 +    return E_NOTIMPL;
@@ -189,14 +202,25 @@ new file mode 100644
 +    METHOD(11) METHOD(12) METHOD(13) METHOD(14) METHOD(15) METHOD(16) METHOD(17) METHOD(18) \
 +    METHOD(19) METHOD(20) METHOD(21) METHOD(22) METHOD(23) METHOD(24) METHOD(25) METHOD(26) \
 +    METHOD(27) METHOD(28) METHOD(29) METHOD(30) METHOD(31) METHOD(32) METHOD(33) METHOD(34) \
-+    METHOD(35) METHOD(36) METHOD(37) METHOD(38) METHOD(39) METHOD(40)
++    METHOD(35) METHOD(36) METHOD(37) METHOD(38) METHOD(39) METHOD(40) METHOD(41) METHOD(42) \
++    METHOD(43) METHOD(44) METHOD(45) METHOD(46) METHOD(47) METHOD(48) METHOD(49) METHOD(50) \
++    METHOD(51) METHOD(52) METHOD(53) METHOD(54) METHOD(55) METHOD(56) METHOD(57) METHOD(58) \
++    METHOD(59) METHOD(60) METHOD(61) METHOD(62) METHOD(63) METHOD(64) METHOD(65) METHOD(66) \
++    METHOD(67) METHOD(68) METHOD(69) METHOD(70) METHOD(71) METHOD(72) METHOD(73) METHOD(74) \
++    METHOD(75) METHOD(76) METHOD(77) METHOD(78) METHOD(79) METHOD(80) METHOD(81) METHOD(82) \
++    METHOD(83) METHOD(84) METHOD(85) METHOD(86) METHOD(87) METHOD(88) METHOD(89) METHOD(90) \
++    METHOD(91) METHOD(92) METHOD(93) METHOD(94) METHOD(95) METHOD(96) METHOD(97) METHOD(98) \
++    METHOD(99) METHOD(100) METHOD(101) METHOD(102) METHOD(103) METHOD(104) METHOD(105) METHOD(106) \
++    METHOD(107) METHOD(108) METHOD(109) METHOD(110) METHOD(111) METHOD(112) METHOD(113) METHOD(114) \
++    METHOD(115) METHOD(116) METHOD(117) METHOD(118) METHOD(119) METHOD(120) METHOD(121) METHOD(122) \
++    METHOD(123) METHOD(124) METHOD(125) METHOD(126) METHOD(127) METHOD(128) METHOD(129) METHOD(130)
 +
 +#define METHOD(n) \
 +static HRESULT STDMETHODCALLTYPE shared_device_method_##n(IUnknown *iface, ULONG_PTR a, ULONG_PTR b, \
-+        ULONG_PTR c, ULONG_PTR d, ULONG_PTR e, ULONG_PTR f) \
++        ULONG_PTR c, ULONG_PTR d, ULONG_PTR e, ULONG_PTR f, ULONG_PTR g) \
 +{ \
-+    const ULONG_PTR args[] = {a, b, c, d, e, f}; \
-+    return shared_device_unknown(n, args); \
++    const ULONG_PTR args[] = {a, b, c, d, e, f, g}; \
++    return shared_device_call(iface, n, args); \
 +}
 +METHODS
 +#undef METHOD

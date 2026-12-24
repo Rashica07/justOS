@@ -16,7 +16,7 @@ serial cd sys:/usr/bin
 serial ./sh -c "ls /home/wsdk/runtimes-framework/win-x64/native | tr '\n' ' '; cd /usr/lib/wine && WINEDEBUG=err+all,warn+module,+d2d ./wine64 'Z:\home\loadone.exe' 'Z:\home\wsdk\runtimes-framework\win-x64\native\dwmcorei.dll' 2>/home/one.log; echo onelog; grep -a -E 'd2d|Initialization of' /home/one.log | tail -n 40 | cut -c1-220; echo one-ended"
 until 100 one-ended
 wait 3
-serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme+all,warn+module,warn+d2d,warn+dcomp,warn+dxgi,warn+d3d11,warn+combase ./wine64 'Z:\home\winuicomp.exe' 'Z:\home\wsdk\runtimes-framework\win-x64\native' 2>/home/wc.log >/home/wc.txt; cat /home/wc.txt; echo comp-ended=$?" &
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme+all,warn+module,warn+d2d,+dcomp,warn+dxgi,warn+d3d11,warn+combase ./wine64 'Z:\home\winuicomp.exe' 'Z:\home\wsdk\runtimes-framework\win-x64\native' 2>/home/wc.log >/home/wc.txt; cat /home/wc.txt; echo comp-ended=$?" &
 wait 25
 shot winuicomp
 wait 20
