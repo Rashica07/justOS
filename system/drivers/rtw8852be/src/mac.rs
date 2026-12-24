@@ -227,6 +227,9 @@ impl Chip {
         let v = self.r32(SEC_ENG_CTRL) | bit(10) | bit(9) | bit(8) | bit(3) | bit(2) | bit(1) | bit(0);
         if self.c {
             self.w32(SEC_ENG_CTRL, v | bit(4));
+        } else if self.bt {
+            // The 8852BT keeps the partial transmit mode as it is.
+            self.w32(SEC_ENG_CTRL, v);
         } else {
             self.w32(SEC_ENG_CTRL, v & !bit(11));
         }
