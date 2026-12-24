@@ -169,6 +169,7 @@
 #    under a finger (there are none), which Paint.NET calls for each window;
 #  - winui3-windows-zz-own-message.patch: a message sent to a window of the
 #    same thread, as WinUI's queues wake themselves, waits its turn;
+#    after function 2582 of user32, behind the posted ones;
 #  - winui3-windows-zz-start.patch: what WinUI asks for as a program starts:
 #    CoreApplication, the program's languages, whether there is a keyboard
 #    (twinapi.appcore, windows.globalization, windows.ui);
@@ -176,8 +177,6 @@
 #    IAgileObject (combase): .NET's WinRT asked for one without end;
 #  - winui3-windows-zz-coreui.patch: CoreUICreate, which WinUI opens a port for
 #    Visual Studio with (coremessaging), and user32's function 2582;
-#  - winui3-windows-zz-input-window.patch: user32's function 2582, which
-#    WinUI's message queue asks before it does its work;
 #  - winui3-windows-zz-ports.patch: the context sent with an ALPC request comes
 #    back with its reply; WINEDEBUG=+alpc shows the messages;
 #  - winui3-windows-waits.patch: a wait completion packet lets its object go

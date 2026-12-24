@@ -3,6 +3,9 @@ window of the same thread waits with the sent ones, as one from another thread,
 and is not handled inside the call. The Windows App SDK wakes its own queues so
 (CoreMessaging, message 0x60), and gives up when it is called back at once:
 PowerToys' settings. For the messages that hold no pointers.
+Function 2582 of user32, which it calls first when it wakes itself from within that
+message: this one then waits with the posted messages, as PeekMessage would
+handle the sent ones for ever.
 
 diff --git a/dlls/user32/message.c b/dlls/user32/message.c
 --- a/dlls/user32/message.c
@@ -15,10 +18,58 @@ diff --git a/dlls/user32/message.c b/dlls/user32/message.c
  #include "wine/debug.h"
  #include "wine/exception.h"
  
-@@ -646,6 +647,30 @@
+@@ -646,6 +647,78 @@
  }
  
  
++/* The window whose thread asked that its next message to itself gives way
++ * (function 2582), for each thread. */
++static DWORD yielding_index = TLS_OUT_OF_INDEXES;
++
++static BOOL set_yielding_window( HWND hwnd )
++{
++    if (yielding_index == TLS_OUT_OF_INDEXES)
++    {
++        DWORD index = TlsAlloc();
++
++        if (index == TLS_OUT_OF_INDEXES) return FALSE;
++        if (InterlockedCompareExchange( (LONG *)&yielding_index, index, TLS_OUT_OF_INDEXES ) != TLS_OUT_OF_INDEXES)
++            TlsFree( index );
++    }
++    return TlsSetValue( yielding_index, hwnd );
++}
++
++static BOOL is_yielding_window( HWND hwnd )
++{
++    DWORD error = GetLastError();
++    BOOL ret;
++
++    if (yielding_index == TLS_OUT_OF_INDEXES) return FALSE;
++    if ((ret = TlsGetValue( yielding_index ) == hwnd)) TlsSetValue( yielding_index, NULL );
++    SetLastError( error );
++    return ret;
++}
++
++/***********************************************************************
++ *		@  (USER32.2582)
++ *
++ * WinUI's message queue (CoreMessaging) calls it just before it wakes its own
++ * window from within that window's message, and gives up if it fails. That
++ * message must not be handled by the same look for messages, which would never
++ * end: it waits with the posted ones.
++ */
++BOOL WINAPI user32_2582( HWND hwnd )
++{
++    TRACE( "%p\n", hwnd );
++
++    if (!WIN_IsCurrentThread( hwnd ))
++    {
++        SetLastError( ERROR_INVALID_WINDOW_HANDLE );
++        return FALSE;
++    }
++    return set_yielding_window( hwnd );
++}
++
 +/* Without a callback, and with 1 as its data, a message for a window of this
 + * thread is not handled in the call: it waits with the sent ones, as one from
 + * another thread. Only the messages that hold no pointers. */
@@ -46,14 +97,29 @@ diff --git a/dlls/user32/message.c b/dlls/user32/message.c
  /***********************************************************************
   *		SendMessageCallbackW  (USER32.@)
   */
-@@ -653,6 +678,10 @@
+@@ -653,6 +726,13 @@
                                    SENDASYNCPROC callback, ULONG_PTR data )
  {
      struct send_message_callback_params params = { .callback = callback, .data = data };
 +
 +    if (!callback && data == 1 && (msg == 0x60 || msg >= WM_USER) && hwnd != HWND_BROADCAST && WIN_IsCurrentThread( hwnd ))
++    {
++        if (is_yielding_window( hwnd )) return NtUserPostMessage( hwnd, msg, wparam, lparam );
 +        return queue_own_message( hwnd, msg, wparam, lparam );
++    }
 +
      return NtUserMessageCall( hwnd, msg, wparam, lparam, &params, NtUserSendMessageCallback, FALSE );
  }
  
+diff --git a/dlls/user32/user32.spec b/dlls/user32/user32.spec
+--- a/dlls/user32/user32.spec
++++ b/dlls/user32/user32.spec
+@@ -93,7 +93,7 @@
+ 2579 stub @
+ 
+ 2581 stub @
+-2582 stdcall @(ptr ptr ptr ptr) user32_undocumented
++2582 stdcall @(long) user32_2582
+ 
+ 2584 stub @
+ 2585 stub @

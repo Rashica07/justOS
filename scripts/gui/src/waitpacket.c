@@ -226,6 +226,7 @@ static LRESULT CALLBACK proc(HWND hwnd, UINT msg, WPARAM w, LPARAM l)
 static void own_messages(void)
 {
     WNDCLASSA wc = {.lpfnWndProc = proc, .lpszClassName = "wp-own"};
+    BOOL (WINAPI *yields)(HWND) = (void *)GetProcAddress(GetModuleHandleA("user32"), (char *)2582);
     HWND hwnd;
     MSG msg;
 
@@ -237,6 +238,12 @@ static void own_messages(void)
     ok(MsgWaitForMultipleObjects(0, NULL, FALSE, 1000, QS_SENDMESSAGE) == WAIT_OBJECT_0, "and wakes its thread");
     ok(!PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE) && arrived == 3, "handled when it looks for messages");
     ok(SendMessageCallbackW(hwnd, 0x60, 5, 6, NULL, 0) && arrived == 4, "without the 1, at once");
+    ok(yields && yields(hwnd) && !yields(GetDesktopWindow()), "a window of this thread gives way");
+    ok(SendMessageCallbackW(hwnd, 0x60, 5, 6, NULL, 1) && arrived == 4, "its next message waits");
+    ok(PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE) && msg.message == 0x60 && arrived == 4, "with the posted ones");
+    DispatchMessageW(&msg);
+    ok(arrived == 5, "and comes when dispatched");
+    ok(SendMessageCallbackW(hwnd, 0x60, 5, 6, NULL, 1) && !PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE) && arrived == 6, "only that one");
     DestroyWindow(hwnd);
 }
 
