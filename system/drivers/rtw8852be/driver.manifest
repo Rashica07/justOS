@@ -4,7 +4,7 @@
 # physical cards; see system/drivers/rtw8852be/README.md and
 # docs/wifi-hardware-test.md.
 name        = rtw8852be
-version     = 0.1.0
+version     = 0.2.0
 class       = network
 description = Realtek RTL8852BE/RTL8852CE/RTL8852AE Wi-Fi card
 author      = justOS

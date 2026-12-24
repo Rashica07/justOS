@@ -57,7 +57,7 @@ mod radio;
 
 justdrv::driver! {
     name: "rtw88",
-    version: "0.1.0",
+    version: "0.2.0",
     probe: probe,
 }
 

@@ -32,7 +32,7 @@ use ath11k_fw::hal::{self, htt, svc};
 use ath11k_fw::wmi;
 use core::ffi::c_void;
 use core::sync::atomic::{fence, AtomicU32, AtomicU8, Ordering};
-use justdrv::{Dma, Mutex, Status, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, E_NOMEM, OK};
+use justdrv::{Dma, Mutex, Status, WifiAgreement, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, E_NOMEM, OK, WIFI_ONE_STREAM, WIFI_RX_AGG};
 
 /// 2.4 GHz 1-13 and the 5 GHz channels without radar detection rules.
 static CHANNELS: [u8; 22] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 36, 40, 44, 48, 149, 153, 157, 161, 165];
@@ -304,7 +304,7 @@ impl State {
         self.wmi(&wmi::peer_set_param(VDEV, &bssid, wmi::PEER_DEFAULT_ROUTING, 1 | 1 << 1))?;
         let queues = self.dp.peer_queues();
         for tid in 0..TIDS {
-            self.wmi(&wmi::reorder_queue_setup(VDEV, &bssid, tid, queues + tid * hal::REO_QUEUE as u32))?;
+            self.wmi(&wmi::reorder_queue_setup(VDEV, &bssid, tid, queues + tid * hal::REO_QUEUE as u32, hal::window(tid)))?;
         }
         self.events.retain(|(e, _)| *e != wmi::ev::VDEV_START_RESP);
         self.wmi(&wmi::vdev_start(VDEV, ch, &[], self.streams))?;
@@ -549,11 +549,18 @@ impl Radio {
         }
         self.channel.store(ch, Ordering::Relaxed);
         let b = l.bssid;
-        let assoc = ok("peer assoc", st.wmi(&wmi::peer_assoc(VDEV, &b, l.aid, ch)));
+        let ht = (l.ht != 0).then(|| wmi::Ht { caps: l.ht_info, ampdu: l.ht_ampdu, mcs: l.ht_mcs, streams: st.streams });
+        let assoc = ok("peer assoc", st.wmi(&wmi::peer_assoc(VDEV, &b, l.aid, ch, ht.as_ref())));
         let auth = ok("peer authorize", st.wmi(&wmi::peer_set_param(VDEV, &b, wmi::PEER_AUTHORIZE, 1)));
         let up = ok("vdev up", st.wmi(&wmi::vdev_up(VDEV, l.aid, &b)));
         st.linked = up;
-        justdrv::info!("link: joined {} on channel {ch}, AID {}, firmware told: {}", crate::mac_text(&b), l.aid, assoc && auth && up);
+        justdrv::info!(
+            "link: joined {} on channel {ch}, AID {}{}, firmware told: {}",
+            crate::mac_text(&b),
+            l.aid,
+            if ht.is_some() { ", 802.11n" } else { "" },
+            assoc && auth && up
+        );
         if assoc && auth && up {
             OK
         } else {
@@ -569,6 +576,16 @@ unsafe extern "C" fn c_send(ctx: *mut c_void, frame: *const u8, len: usize) -> S
         return E_INVAL;
     }
     r.send(unsafe { core::slice::from_raw_parts(frame, len) })
+}
+
+unsafe extern "C" fn c_set_agreement(_ctx: *mut c_void, a: *const WifiAgreement) -> Status {
+    // Nothing to do: the queues have the largest window from the start, and
+    // the firmware makes the agreements to send itself.
+    if a.is_null() {
+        E_INVAL
+    } else {
+        OK
+    }
 }
 
 unsafe extern "C" fn c_set_channel(ctx: *mut c_void, ch: u32) -> Status {
@@ -670,7 +687,7 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, irq: &'static crate::Irq, hif: Hi
         st.hif.h.d.stop();
         return E_IO;
     }
-    let mac = st.mac;
+    let (mac, one_stream) = (st.mac, st.streams == 1);
     justdrv::info!("stage 6: listening on channel 1");
     let r: &'static Radio = Box::leak(Box::new(Radio {
         state: Mutex::new(st),
@@ -691,8 +708,9 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, irq: &'static crate::Irq, hif: Hi
         _pad: [0; 2],
         channels: CHANNELS.as_ptr(),
         channel_count: CHANNELS.len() as u32,
-        flags: 0,
+        flags: WIFI_RX_AGG | if one_stream { WIFI_ONE_STREAM } else { 0 },
         set_key: None,
+        set_agreement: Some(c_set_agreement),
         send: c_send,
         set_channel: c_set_channel,
         set_link: c_set_link,

@@ -30,7 +30,7 @@ use core::sync::atomic::{AtomicBool, Ordering};
 use dev::{Dev, Fail};
 use justdrv::{DeviceInfo, Event, Mmio, Pci, Status, E_IO, E_NODEV, RES_MEMORY};
 
-justdrv::driver! { name: "ath11k", version: "0.2.0", probe: probe, }
+justdrv::driver! { name: "ath11k", version: "0.3.0", probe: probe, }
 
 /// What the interrupt handler touches: nothing of the card.
 pub(crate) struct Irq {

@@ -14,7 +14,7 @@
 
 Gli altri modelli non sono coperti. QCN9074 (`17cb:1104`) è riconosciuta e rifiutata.
 
-Limiti noti, da non segnalare come guasti: i driver trasmettono solo alle velocità 802.11a/b/g, al più 54 Mb/s nominali (niente velocità Wi-Fi 4/5/6), niente canali DFS né 6 GHz; `rtw8852be` non fa le calibrazioni della radio e non carica le tabelle della potenza, quindi portata e segnale possono essere scarsi; `ath10k` può non far passare i dati cifrati se il firmware non ha la modalità raw. Nessun driver Wi-Fi segue la sospensione: `suspend check` lo dice e il computer non si sospende.
+Limiti noti, da non segnalare come guasti: tutti i driver tranne `brcmfmac` usano al più il Wi-Fi 4 (802.11n) a 20 MHz con l'aggregazione, 144 Mb/s nominali (niente velocità Wi-Fi 5/6 né canali larghi; con `brcmfmac` velocità e canali li sceglie il firmware della scheda), niente canali DFS né 6 GHz; `rtw8852be` non fa le calibrazioni della radio e non carica le tabelle della potenza, quindi portata e segnale possono essere scarsi; `ath10k` può non far passare i dati cifrati se il firmware non ha la modalità raw. Nessun driver Wi-Fi segue la sospensione: `suspend check` lo dice e il computer non si sospende.
 
 ## 1. Avvio e identificazione
 

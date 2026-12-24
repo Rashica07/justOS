@@ -107,7 +107,12 @@ velocità fisse: CCK 1M (2,4 GHz) o OFDM 6M (5 GHz) per la gestione, OFDM
 24M per i dati; la cifratura CCMP la fa il kernel. Al collegamento
 l'indirizzo dell'access point va in BSSID.
 
-Mancano: i 40 e 80 MHz, il controllo della velocità, la cifratura in
+Con un access point 802.11n il firmware sceglie la velocità dei dati tra
+quelle in comune (`RA_INFO`, fino a 72 Mb/s nominali per flusso a 20 MHz) e
+i dati viaggiano a gruppi (A-MPDU) nei due sensi. Mai provato su una scheda
+vera.
+
+Mancano: i 40 e 80 MHz e le velocità 802.11ac, la cifratura in
 hardware, la coesistenza col Bluetooth, il controllo della potenza con la
 temperatura, le tabelle dei limiti di potenza, il risparmio energetico,
 la DPK dell'RTL8822CE, la coesistenza a tempo col Bluetooth

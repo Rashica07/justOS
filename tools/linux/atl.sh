@@ -75,10 +75,12 @@ atl_api_impl() {
     # rather than gdk-pixbuf, which has no PNG loader here; TextClock showing
     # the time), then stubs for missing members. atl/camera.patch adds
     # the camera (android.hardware.Camera on /dev/videoN, YuvImage and a
-    # JPEG encoder), with libatl_camera.so below.
+    # JPEG encoder), with libatl_camera.so below; atl/camera2.patch, made
+    # on top of the stubs, adds android.hardware.camera2 and ImageReader.
     git -C "$src" apply "$HERE/atl/api-impl.patch"
     git -C "$src" apply "$HERE/atl/camera.patch"
     python3 "$HERE/atl/apistubs.py" "$HERE/atl/api-stubs.java" "$src/src/api-impl"
+    git -C "$src" apply "$HERE/atl/camera2.patch"
 
     dev=$OUT/dev
     rm -rf "$dev"; mkdir -p "$dev"

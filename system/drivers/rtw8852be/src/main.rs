@@ -59,7 +59,7 @@ mod radio;
 
 justdrv::driver! {
     name: "rtw8852be",
-    version: "0.1.0",
+    version: "0.2.0",
     probe: probe,
 }
 
@@ -810,6 +810,9 @@ fn probe(dev: &DeviceInfo) -> Status {
             rx_c2h: 0,
             tx_frames: 0,
             tx_failed: 0,
+            ht: false,
+            ht_ampdu: 0,
+            agg: None,
         }),
         wake: justdrv::Event::new(),
         mac: mac_addr,
@@ -879,9 +882,14 @@ fn probe(dev: &DeviceInfo) -> Status {
             fw::h2c::role_maintain(radio::MAC_ID, radio::PORT),
             fw::h2c::join_info(radio::MAC_ID, radio::PORT, false),
             fw::h2c::addr_cam(&mac_addr, &[0; 6], false, radio::MAC_ID, radio::PORT),
-            fw::h2c::default_cmac_tbl(radio::MAC_ID),
+            fw::h2c::default_cmac_tbl(radio::MAC_ID, r.chip.c),
         ];
         let n = cmds.iter().filter(|c| st.h2c(&r.chip, c)).count();
+        if r.chip.c {
+            for c in fw::h2c::ba_cam_dynamic() {
+                st.h2c(&r.chip, &c);
+            }
+        }
         let flushed = st.rings.h2c_flush(&r.chip, 200);
         (n, flushed)
     };

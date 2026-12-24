@@ -90,6 +90,8 @@ pub const CMD_QUEUE: u16 = 0;
 pub const AUX_QUEUE: u16 = 1;
 pub const MGMT_QUEUE: u16 = 5;
 pub const DATA_QUEUE: u16 = 10;
+/// The handshake's frames (QoS TID 7), apart from the aggregates.
+pub const VOICE_QUEUE: u16 = 11;
 
 fn queue_rdptr(q: u16) -> u32 {
     if q < 20 { 0xA02C68 + 4 * q as u32 } else { 0xA02EB4 + 4 * q as u32 }
@@ -186,7 +188,7 @@ impl Trans1 {
         }
         let cmd = Queue1::new(CMD_QUEUE, 32).ok_or(mem(4))?;
         let mut queues = Vec::new();
-        for id in [AUX_QUEUE, MGMT_QUEUE, DATA_QUEUE] {
+        for id in [AUX_QUEUE, MGMT_QUEUE, DATA_QUEUE, VOICE_QUEUE] {
             queues.push(Queue1::new(id, 64).ok_or(mem(5))?);
         }
         let kw = Dma::new(4096).ok_or(mem(6))?;
@@ -783,6 +785,11 @@ impl Trans1 {
         q.wp = (idx + 1) & (legacy::RING - 1);
         csr.w32(TARG_WRPTR, q.wp | (id as u32) << 8);
         Ok(())
+    }
+
+    /// Frames in `id` not yet reported.
+    pub fn used(&self, id: u16) -> u32 {
+        self.queues.iter().find(|q| q.id == id).map_or(0, |q| q.used())
     }
 
     /// A TX response: the firmware is done with the queue's TFDs before

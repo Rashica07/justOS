@@ -429,6 +429,7 @@ pub(crate) fn start(dev: &DeviceInfo, irq: &'static crate::Irq, mut r: Rings, cl
         channel_count: CHANNELS.len() as u32,
         flags: justdrv::WIFI_FULLMAC,
         set_key: Some(c_set_key),
+        set_agreement: None,
         send: c_send,
         set_channel: c_set_channel,
         set_link: c_set_link,

@@ -1406,6 +1406,11 @@ pub mod rate {
     pub const CCK1M: u8 = 0x00;
     pub const OFDM6M: u8 = 0x04;
     pub const OFDM24M: u8 = 0x08;
+    pub const MCS0: u8 = 0x0c;
+    pub const RATEID_BGN_20M_2SS: u8 = 2;
+    pub const RATEID_BGN_20M_1SS: u8 = 3;
+    pub const RATEID_GN_N2SS: u8 = 4;
+    pub const RATEID_GN_N1SS: u8 = 5;
     pub const RATEID_G: u8 = 7;
     pub const RATEID_B_20M: u8 = 8;
     pub const RATEID_BG: u8 = 6;
@@ -1423,6 +1428,41 @@ pub struct TxInfo {
     pub bmc: bool,
     pub fixed_rate: bool,
     pub hw_seq: bool,
+    /// The sequence number, without `hw_seq`.
+    pub seq: u16,
+    /// Aggregation: how many frames at most (halved), and the spacing the
+    /// receiver needs.
+    pub agg: Option<(u8, u8)>,
+}
+
+/// An 802.11n access point: the firmware picks the rate of each frame
+/// among those of [`Peer::mask`] (main.c, rtw_update_sta_info, at 20 MHz).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Peer {
+    /// A bit per rate, as the descriptors number them.
+    pub mask: u32,
+    pub rate_id: u8,
+    /// The highest rate.
+    pub rate: u8,
+    pub short_gi: bool,
+}
+
+impl Peer {
+    /// `mcs`: what the access point receives; `info`: its HT capabilities;
+    /// `paths`: our antennas.
+    pub fn new(mcs: [u8; 4], info: u16, paths: u8, ch: u8) -> Peer {
+        let two = if paths > 1 { mcs[1] } else { 0 };
+        // The lowest rates as a last resort: 1 and 5.5 Mbit/s and 6 on
+        // 2.4 GHz, 6 and 9 on 5 GHz.
+        let mask = (mcs[0] as u32) << 12 | (two as u32) << 20 | if ch > 14 { 0x30 } else { 0x15 };
+        let rate_id = match (ch > 14, two != 0) {
+            (true, true) => rate::RATEID_GN_N2SS,
+            (true, false) => rate::RATEID_GN_N1SS,
+            (false, true) => rate::RATEID_BGN_20M_2SS,
+            (false, false) => rate::RATEID_BGN_20M_1SS,
+        };
+        Peer { mask, rate_id, rate: if two != 0 { rate::MCS0 + 15 } else { rate::MCS0 + 7 }, short_gi: info & 1 << 5 != 0 }
+    }
 }
 
 impl TxInfo {
@@ -1436,7 +1476,14 @@ impl TxInfo {
         } else {
             (rate::CCK1M, rate::RATEID_B_20M)
         };
-        TxInfo { size, offset: TX_DESC as u8, qsel, macid: 0, rate_id, rate, bmc: group, fixed_rate: true, hw_seq: true }
+        TxInfo { size, offset: TX_DESC as u8, qsel, macid: 0, rate_id, rate, bmc: group, fixed_rate: true, hw_seq: true, seq: 0, agg: None }
+    }
+
+    /// A data frame for an 802.11n access point. `seq` is the number in
+    /// the frame: the station counts, as the agreement for aggregation
+    /// names the first.
+    pub fn frame_11n(size: u16, qsel: u8, p: &Peer, seq: u16, agg: Option<(u8, u8)>) -> TxInfo {
+        TxInfo { size, offset: TX_DESC as u8, qsel, rate_id: p.rate_id, rate: p.rate, seq, agg, ..Default::default() }
     }
 }
 
@@ -1452,9 +1499,15 @@ pub fn tx_desc(t: &TxInfo) -> [u8; TX_DESC] {
     if t.fixed_rate {
         w[3] = 1 << 8 | 1 << 10;
     }
+    if let Some((num, density)) = t.agg {
+        w[2] = 1 << 12 | (density as u32 & 7) << 20;
+        w[3] |= (num as u32 & 0x1f) << 17;
+    }
     w[4] = t.rate as u32 & 0x7f;
     if t.hw_seq {
         w[8] = 1 << 15;
+    } else {
+        w[9] = (t.seq as u32 & 0xfff) << 12;
     }
     let mut b = [0u8; TX_DESC];
     for (i, v) in w.iter().enumerate() {
@@ -1669,6 +1722,26 @@ pub fn h2c_packet(sub: u8, payload: &[u8], seq: u16) -> [u8; H2C_PKT] {
     p[6..8].copy_from_slice(&seq.to_le_bytes());
     p[8..8 + payload.len()].copy_from_slice(payload);
     p
+}
+
+// The commands of the four mailboxes (fw.h), for station 0: the access
+// point. All chips have these, also without the H2C queue.
+
+/// The access point is there, or gone.
+pub fn media_status(on: bool) -> [u8; 8] {
+    [0x01, on as u8, 0, 0, 0, 0, 0, 0]
+}
+
+/// The rates the firmware may choose from, starting over; no power
+/// training.
+pub fn ra_info(p: &Peer) -> [u8; 8] {
+    let m = p.mask.to_le_bytes();
+    [0x40, 0, p.rate_id | 1 << 5 | (p.short_gi as u8) << 7, 1 << 6, m[0], m[1], m[2], m[3]]
+}
+
+/// The access point's signal, by which the firmware chooses.
+pub fn rssi_info(dbm: i8) -> [u8; 8] {
+    [0x42, 0, 0, (dbm as i16 + 100).clamp(0, 100) as u8, 0, 0, 0, 0]
 }
 
 pub const H2C_GENERAL_INFO: u8 = 0x0D;
@@ -2035,6 +2108,24 @@ mod tests {
         p[1] = 60;
         p[2] = 10; // gain below the low bound 14: 8 dB more
         assert_eq!(rx_rssi_8822c(&p, 1, (14, 40)), 60 + 8 - 110);
+    }
+
+    /// The bits are those of the Linux macros (tx.h, fw.h).
+    #[test]
+    fn eleven_n() {
+        let p = Peer::new([0xFF, 0xFF, 0, 0], 0x2C, 2, 6);
+        assert_eq!(p, Peer { mask: 0x0FFF_F015, rate_id: 2, rate: 0x1b, short_gi: true });
+        assert_eq!(Peer::new([0xFF, 0xFF, 0, 0], 0x0C, 1, 6), Peer { mask: 0xF_F015, rate_id: 3, rate: 0x13, short_gi: false });
+        assert_eq!(Peer::new([0xFF, 0xFF, 0xFF, 0], 0, 2, 36), Peer { mask: 0x0FFF_F030, rate_id: 4, rate: 0x1b, short_gi: false });
+        assert_eq!(Peer::new([0xFF, 0, 0, 0], 0, 2, 36), Peer { mask: 0xF_F030, rate_id: 5, rate: 0x13, short_gi: false });
+        let d = tx_desc(&TxInfo::frame_11n(1500, qsel::BE, &p, 0xABC, Some((31, 5))));
+        let w: Vec<u32> = (0..12).map(|i| le32(&d, i * 4)).collect();
+        assert_eq!(w, [1500 | 48 << 16 | 1 << 26, 2 << 16, 1 << 12 | 5 << 20, 31 << 17, 0x1b, 0, 0, 0, 0, 0xABC << 12, 0, 0]);
+        let d = tx_desc(&TxInfo::frame_11n(1500, qsel::BE, &p, 1, None));
+        assert_eq!((le32(&d, 8), le32(&d, 12), le32(&d, 36)), (0, 0, 1 << 12));
+        assert_eq!(ra_info(&p), [0x40, 0, 0xA2, 0x40, 0x15, 0xF0, 0xFF, 0x0F]);
+        assert_eq!(media_status(true), [1, 1, 0, 0, 0, 0, 0, 0]);
+        assert_eq!((rssi_info(-60)[3], rssi_info(-110)[3], rssi_info(5)[3]), (40, 0, 100));
     }
 
     #[test]

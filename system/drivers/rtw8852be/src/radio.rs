@@ -16,7 +16,7 @@ use crate::Chip;
 use alloc::boxed::Box;
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicU32, AtomicU8, Ordering};
-use justdrv::{Event, Mutex, Status, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, OK};
+use justdrv::{Event, Mutex, Status, WifiAgreement, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, OK, WIFI_RX_AGG, WIFI_TX_AGG};
 use rtw8852b_fw::desc::{self, RxDesc, TxDesc};
 use rtw8852b_fw::h2c::{self, Cmd};
 
@@ -36,6 +36,11 @@ pub(crate) struct State {
     pub rx_c2h: u32,
     pub tx_frames: u32,
     pub tx_failed: u32,
+    /// Joined to an 802.11n access point; what it said of aggregates
+    /// (`WifiLink::ht_ampdu`), and whether to send them.
+    pub ht: bool,
+    pub ht_ampdu: u8,
+    pub agg: Option<(u8, u8)>,
 }
 
 pub(crate) struct Radio {
@@ -178,7 +183,15 @@ impl Radio {
         let (ring, d) = if ftype == 2 {
             let seq = (u16::from_le_bytes([frame[22], frame[23]]) >> 4) as u32;
             let bmc = frame[4] & 1 != 0;
-            (&mut st.rings.ach0, TxDesc::data(frame.len(), desc::RATE_OFDM12, seq, bmc))
+            // Not the frames without data (type bit 6): those keep to the
+            // fixed rate.
+            let d = if st.ht && !bmc && frame[0] & 0x40 == 0 {
+                let lowest = if ch > 14 { desc::RATE_OFDM6 } else { desc::RATE_CCK1 };
+                TxDesc::data_11n(frame.len(), lowest, seq, st.agg)
+            } else {
+                TxDesc::data(frame.len(), desc::RATE_OFDM12, seq, bmc)
+            };
+            (&mut st.rings.ach0, d)
         } else {
             let rate = if ch > 14 { desc::RATE_OFDM6 } else { desc::RATE_CCK1 };
             (&mut st.rings.mgmt, TxDesc::mgmt(frame.len(), rate))
@@ -198,11 +211,8 @@ impl Radio {
         b[pci::TX_FRAME_AT..pci::TX_FRAME_AT + frame.len()].copy_from_slice(frame);
         let phys = buf.phys();
         let at = phys + pci::TX_FRAME_AT as u64;
-        let n = if chip.c {
-            desc::wd_page_v1(b, &d, slot as u16, frame.len(), at)
-        } else {
-            desc::wd_page(b, &d, slot as u16, frame.len(), at)
-        };
+        let n =
+            if chip.c { desc::wd_page_v1(b, &d, slot as u16, frame.len(), at) } else { desc::wd_page(b, &d, slot as u16, frame.len(), at) };
         ring.busy[slot] = true;
         ring.push(chip, n, phys);
         st.tx_frames += 1;
@@ -231,11 +241,27 @@ impl Radio {
         }
         let mut st = self.state.lock();
         chip.port0(linked);
+        if st.ht {
+            // The agreements ended with the link.
+            for tid in [0, 5] {
+                if let Some(c) = h2c::ba_cam(MAC_ID, tid, None, chip.c) {
+                    st.h2c(chip, &c);
+                }
+            }
+        }
+        (st.ht, st.agg) = (false, None);
         let ok =
             st.h2c(chip, &h2c::addr_cam(&self.mac, &bssid, linked, MAC_ID, PORT)) && st.h2c(chip, &h2c::join_info(MAC_ID, PORT, linked));
+        if let Some(l) = link.filter(|l| ok && l.ht != 0) {
+            let rssi = st.rssi;
+            st.ht_ampdu = l.ht_ampdu;
+            st.ht = st.h2c(chip, &h2c::assoc_cmac_tbl(MAC_ID, PORT, l.channel, chip.c))
+                && st.h2c(chip, &h2c::ra_ht(MAC_ID, l.ht_mcs, l.ht_info, l.channel, rssi));
+        }
         justdrv::info!(
-            "link: {} (BSSID {}), firmware told: {}",
+            "link: {}{} (BSSID {}), firmware told: {}",
             if linked { "joined" } else { "left" },
+            if st.ht { ", 802.11n" } else { "" },
             crate::mac_text(&bssid),
             if ok { "yes" } else { "no" }
         );
@@ -245,6 +271,25 @@ impl Radio {
             E_IO
         }
     }
+
+    fn agree(&self, a: &WifiAgreement) -> Status {
+        let mut st = self.state.lock();
+        if a.tx != 0 {
+            // As many frames as the access point takes at a time.
+            st.agg = (a.on != 0 && a.size >= 2).then(|| (a.size.min(64) as u8 - 1, st.ht_ampdu >> 2 & 7));
+            return OK;
+        }
+        match h2c::ba_cam(MAC_ID, a.tid, (a.on != 0).then_some(a.ssn), self.chip.c) {
+            Some(c) if !st.h2c(&self.chip, &c) => E_IO,
+            _ => OK,
+        }
+    }
+}
+
+unsafe extern "C" fn c_set_agreement(ctx: *mut c_void, a: *const WifiAgreement) -> Status {
+    // SAFETY: ctx is the leaked Radio; a is valid for the call.
+    let r = unsafe { &*(ctx as *const Radio) };
+    unsafe { a.as_ref() }.map_or(E_INVAL, |a| r.agree(a))
 }
 
 unsafe extern "C" fn c_send(ctx: *mut c_void, frame: *const u8, len: usize) -> Status {
@@ -325,8 +370,9 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, radio: Radio) -> Status {
         _pad: [0; 2],
         channels: CHANNELS.as_ptr(),
         channel_count: CHANNELS.len() as u32,
-        flags: 0,
+        flags: WIFI_RX_AGG | WIFI_TX_AGG,
         set_key: None,
+        set_agreement: Some(c_set_agreement),
         send: c_send,
         set_channel: c_set_channel,
         set_link: c_set_link,

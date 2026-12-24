@@ -18,10 +18,7 @@ fn hex(s: &str) -> Vec<u8> {
 #[test]
 fn sha1_and_hmac() {
     assert_eq!(sha1(b"abc").to_vec(), hex("a9993e364706816aba3e25717850c26c9cd0d89d"));
-    assert_eq!(
-        sha1(b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq").to_vec(),
-        hex("84983e441c3bd26ebaae4aa1f95129e5e54670f1")
-    );
+    assert_eq!(sha1(b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq").to_vec(), hex("84983e441c3bd26ebaae4aa1f95129e5e54670f1"));
     // RFC 2202 cases 1 and 2.
     assert_eq!(hmac_sha1(&[0x0b; 20], &[b"Hi There"]).to_vec(), hex("b617318655057264e28bc0b6fb378c8ef146be00"));
     assert_eq!(hmac_sha1(b"Jefe", &[b"what do ya ", b"want for nothing?"]).to_vec(), hex("effcdf6ae5eb2fa2d27416d5f184df9c259a7c79"));
@@ -37,10 +34,7 @@ fn pbkdf2_and_psk() {
     assert_eq!(out.to_vec(), hex("4b007901b765489abead49d926f721d065a429c1"));
     // IEEE 802.11-2020 J.4.2.
     assert_eq!(psk(b"password", b"IEEE").to_vec(), hex("f42c6fc52df0ebef9ebb4b90b38a5f902e83fe1b135a70e23aed762e9710a12e"));
-    assert_eq!(
-        psk(b"ThisIsAPassword", b"ThisIsASSID").to_vec(),
-        hex("0dc0d6eb90555ed6419756b9a15ec3e3209b63df707dd508d14581f8982721af")
-    );
+    assert_eq!(psk(b"ThisIsAPassword", b"ThisIsASSID").to_vec(), hex("0dc0d6eb90555ed6419756b9a15ec3e3209b63df707dd508d14581f8982721af"));
 }
 
 #[test]
@@ -73,7 +67,9 @@ fn aes_decrypt() {
 fn aes_cmac() {
     // RFC 4493.
     let k = hex("2b7e151628aed2a6abf7158809cf4f3c");
-    let m = hex("6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e5130c81c46a35ce411e5fbc1191a0a52eff69f2445df4f9b17ad2b417be66c3710");
+    let m = hex(
+        "6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e5130c81c46a35ce411e5fbc1191a0a52eff69f2445df4f9b17ad2b417be66c3710",
+    );
     assert_eq!(cmac(&k, &[]).to_vec(), hex("bb1d6929e95937287fa37d129b756746"));
     assert_eq!(cmac(&k, &[&m[..16]]).to_vec(), hex("070a16b46b4d4144f79bdd9dd04a287c"));
     assert_eq!(cmac(&k, &[&m[..20], &m[20..40]]).to_vec(), hex("dfa66747de9ae63030ca32611497c827"));
@@ -104,9 +100,7 @@ fn ccmp_vector() {
     let frame = hex("08 48 c3 2c 0f d2 e1 28 a5 7c 50 30 f1 84 44 08 ab ae a5 b8 fc ba 80 33 f8 ba 1a 55 d0 2f 85 ae 96 7b b6 2f b6 cd a8 eb 7e 78 a0 50");
     let pn = 0xB5039776E70C;
     let enc = ccmp_encrypt(&tk, &frame[..24], pn, 0, &frame[24..]);
-    let want = hex(
-        "0c e7 00 20 76 97 03 b5 f3 d0 a2 fe 9a 3d bf 23 42 a6 43 e4 32 46 e8 0c 3c 04 d0 19 78 45 ce 0b 16 f9 76 23",
-    );
+    let want = hex("0c e7 00 20 76 97 03 b5 f3 d0 a2 fe 9a 3d bf 23 42 a6 43 e4 32 46 e8 0c 3c 04 d0 19 78 45 ce 0b 16 f9 76 23");
     assert_eq!(enc, want);
     let (got_pn, plain) = ccmp_decrypt(&tk, &frame[..24], &enc).unwrap();
     assert_eq!(got_pn, pn);
@@ -236,7 +230,13 @@ fn four_way_keys() {
         kde.extend_from_slice(&gtk);
         let mut m3 = Key {
             eapol_version: 2,
-            info: akm.version() | eapol::KI_PAIRWISE | eapol::KI_ACK | eapol::KI_MIC | eapol::KI_INSTALL | eapol::KI_SECURE | eapol::KI_ENCRYPTED,
+            info: akm.version()
+                | eapol::KI_PAIRWISE
+                | eapol::KI_ACK
+                | eapol::KI_MIC
+                | eapol::KI_INSTALL
+                | eapol::KI_SECURE
+                | eapol::KI_ENCRYPTED,
             key_len: 16,
             replay: 2,
             nonce: anonce,
@@ -295,7 +295,8 @@ fn damaged_frames() {
         f.extend_from_slice(&llc(0x888E, payload));
         f
     };
-    let key = Key { eapol_version: 2, info: 0x008A, key_len: 16, replay: 1, nonce: [9; 32], rsc: [0; 8], mic: [0; 16], data: Vec::new() }.build();
+    let key =
+        Key { eapol_version: 2, info: 0x008A, key_len: 16, replay: 1, nonce: [9; 32], rsc: [0; 8], mic: [0; 16], data: Vec::new() }.build();
     // Open, WPA2 (PSK), WPA3 (SAE), Enterprise.
     for akm in [0u8, 2, 8, 1] {
         let mut asked = 0;
@@ -305,7 +306,11 @@ fn damaged_frames() {
             s.input(&beacon(akm), info, now);
             match akm {
                 0 => s.connect(b"rete", None, now),
-                1 => s.connect_enterprise(b"rete", crate::eap::EapConfig { identity: b"io@x".to_vec(), password: b"p".to_vec(), ..Default::default() }, now),
+                1 => s.connect_enterprise(
+                    b"rete",
+                    crate::eap::EapConfig { identity: b"io@x".to_vec(), password: b"p".to_vec(), ..Default::default() },
+                    now,
+                ),
                 _ => s.connect(b"rete", Some(b"password"), now),
             }
             let good = [
@@ -506,4 +511,221 @@ fn fullmac_station() {
     // The driver says the network is gone.
     s.input(&frame::deauth(frame::DEAUTH, &ME, &AP, &AP, 9, 4), info, 1_000_100);
     assert!(s.take().iter().any(|o| matches!(o, Out::Link(None))));
+}
+
+/// Frames that arrive out of order within a window go on in order and once,
+/// also where the numbers start again and with a window that does not
+/// divide them.
+#[test]
+fn reordering() {
+    use crate::agg::{Reorder, PATIENCE};
+    let mut x = 1u32;
+    let mut rnd = |n: usize| {
+        x ^= x << 13;
+        x ^= x >> 17;
+        x ^= x << 5;
+        x as usize % n
+    };
+    let frame = |seq: u16| {
+        let mut f = frame::data_header(&[2; 6], &[4; 6], &[6; 6], seq & 0xFFF, true);
+        f.push(1);
+        (frame::parse(&f).unwrap(), f)
+    };
+    let seqs = |v: Vec<(frame::Header, Vec<u8>)>| v.iter().map(|(h, _)| h.seq).collect::<Vec<_>>();
+    for size in [1u16, 5, 60, 64] {
+        let mut r = Reorder::new(4000, size);
+        let mut got = Vec::new();
+        let mut todo: Vec<u16> = Vec::new();
+        for n in 0..6000u16 {
+            todo.push(4000 + n);
+            // The sender never goes beyond its window.
+            while 4001 + n - todo[0] >= size || n == 5999 {
+                let s = todo.remove(rnd(todo.len()));
+                let (h, f) = frame(s);
+                got.extend(seqs(r.push(&h, &f, 0)));
+                got.extend(seqs(r.push(&h, &f, 0))); // sent again
+                if todo.is_empty() {
+                    break;
+                }
+            }
+        }
+        assert_eq!(got, (0..6000).map(|n| (4000 + n) & 0xFFF).collect::<Vec<u16>>(), "window {size}");
+        assert_eq!(r.deadline(), None);
+    }
+
+    let mut r = Reorder::new(10, 8);
+    let push = |r: &mut Reorder, s: u16, now: u64| {
+        let (h, f) = frame(s);
+        seqs(r.push(&h, &f, now))
+    };
+    // 10 and 13 are lost: each is waited for, then done without.
+    for s in [11, 12, 14] {
+        assert!(push(&mut r, s, 5).is_empty());
+    }
+    assert_eq!(r.deadline(), Some(5 + PATIENCE));
+    assert!(r.late(4 + PATIENCE).is_empty());
+    assert_eq!(seqs(r.late(5 + PATIENCE)), [11, 12]);
+    assert_eq!(r.deadline(), Some(5 + 2 * PATIENCE));
+    assert!(push(&mut r, 10, 200).is_empty());
+    assert_eq!(push(&mut r, 13, 200), [13, 14]);
+    assert_eq!(r.deadline(), None);
+    // The sender moves on: 24 makes 17 the first of the window.
+    assert!(push(&mut r, 16, 300).is_empty());
+    assert!(push(&mut r, 18, 300).is_empty());
+    assert_eq!(push(&mut r, 24, 300), [16]);
+    assert!(push(&mut r, 16, 300).is_empty());
+    assert_eq!(push(&mut r, 17, 300), [17, 18]);
+    // Far ahead: nothing of the old window is lost.
+    assert_eq!(push(&mut r, 1000, 300), [24]);
+    assert_eq!(seqs(r.end()), [1000]);
+}
+
+/// 802.11n: what is offered, and the agreements for aggregation both ways.
+#[test]
+fn aggregation() {
+    use crate::agg::{self, Action, Agreement};
+    use crate::frame::Ht;
+    use crate::sta::{Card, Out, RxInfo, State, Station};
+
+    const ME: [u8; 6] = [2, 0, 0, 0, 0, 1];
+    const AP: [u8; 6] = [2, 0, 0, 0, 0, 2];
+    let info = RxInfo { channel: 6, rssi: -40 };
+    let ht = frame::ht_capabilities(false).to_vec();
+    let txs = |out: &[Out]| out.iter().filter_map(|o| if let Out::Tx(f) = o { Some(f.clone()) } else { None }).collect::<Vec<_>>();
+    let agreements = |out: &[Out]| out.iter().filter_map(|o| if let Out::Agree(a) = o { Some(*a) } else { None }).collect::<Vec<_>>();
+    let join = |card: Card, wmm: bool, ap_ht: bool| {
+        let mut s = Station::new(ME, &[7; 32], &[6]);
+        s.set_card(card);
+        let mut b = frame::mgmt_header(frame::BEACON, &[0xFF; 6], &AP, &AP, 1);
+        b.extend_from_slice(&[0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 1, 0]);
+        frame::push_element(&mut b, frame::IE_SSID, b"casa");
+        frame::push_element(&mut b, frame::IE_HT_CAP, &ht);
+        if wmm {
+            frame::push_element(&mut b, frame::IE_VENDOR, &[0x00, 0x50, 0xF2, 0x02, 0x01, 0x01, 0x00]);
+        }
+        s.input(&b, info, 0);
+        s.connect(b"casa", None, 0);
+        s.take();
+        s.input(&frame::auth(&ME, &AP, 1, 0, 2, 0, &[]), info, 10);
+        let assoc = txs(&s.take())[0].clone();
+        let offered = frame::elements(&assoc[28..]).find(|(id, _)| *id == frame::IE_HT_CAP).map(|(_, d)| Ht::parse(d).unwrap());
+        let mut f = frame::mgmt_header(frame::ASSOC_RESP, &ME, &AP, &AP, 2);
+        f.extend_from_slice(&[1, 0, 0, 0, 1, 0xC0]);
+        if ap_ht {
+            frame::push_element(&mut f, frame::IE_HT_CAP, &ht);
+        }
+        s.input(&f, info, 20);
+        assert_eq!(s.status().state, State::Connected);
+        let link = s.take().into_iter().find_map(|o| if let Out::Link(l) = o { l } else { None }).unwrap();
+        (s, offered, link.ht)
+    };
+    let all = Card { one_stream: false, rx_agg: true, tx_agg: true };
+    let theirs = Some(Ht { info: 0x12C, ampdu: 0x17, mcs: [0xFF, 0xFF, 0, 0] });
+    let action = |b: &[u8]| [frame::mgmt_header(frame::ACTION, &ME, &AP, &AP, 3), b.to_vec()].concat();
+    let said = |out: &[Out]| txs(out).iter().filter(|f| f[0] == 0xD0).map(|f| agg::parse(&f[24..]).unwrap()).collect::<Vec<_>>();
+
+    let (_, offered, link) = join(Card { one_stream: true, ..all }, true, true);
+    assert_eq!((offered.unwrap().mcs, link), ([0xFF, 0, 0, 0], theirs));
+    // Without WMM there is no 802.11n; nor if the answer does not say so.
+    let (_, offered, link) = join(all, false, true);
+    assert_eq!((offered, link), (None, None));
+    let (mut s, offered, link) = join(all, true, false);
+    assert_eq!((offered.unwrap().mcs, link), ([0xFF, 0xFF, 0, 0], None));
+    let ask = [3, 0, 9, 0x03 | 32 << 6 & 0xFF, (32 << 6 >> 8) as u8, 0, 0, 0x50, 0];
+    let refusal = Action::Response { token: 9, status: 37, tid: 0, size: 32 };
+    s.input(&action(&ask), info, 30);
+    assert_eq!(said(&s.take()), [refusal]);
+    // A card that cannot, or that fails when told.
+    let (mut s, ..) = join(Card { rx_agg: false, ..all }, true, true);
+    s.input(&action(&ask), info, 30);
+    assert_eq!(said(&s.take()), [refusal]);
+    let (mut s, ..) = join(all, true, true);
+    s.input(&action(&ask), info, 30);
+    let o = s.take();
+    assert_eq!((agreements(&o), said(&o)), (vec![Agreement { tx: false, on: true, tid: 0, ssn: 5, size: 32 }], vec![]));
+    s.agreed(false);
+    assert_eq!(said(&s.take()), [refusal]);
+
+    let data = |seq: u16, flags: u8| {
+        let mut f = vec![0x88, frame::FLAG_FROM_DS | flags, 0, 0];
+        for a in [ME, AP, AP] {
+            f.extend_from_slice(&a);
+        }
+        f.extend_from_slice(&(seq << 4).to_le_bytes());
+        f.extend_from_slice(&[0, 0]);
+        f.extend_from_slice(&frame::llc(0x0800, &[seq as u8; 4]));
+        f
+    };
+    let ethers =
+        |s: &mut Station| s.take().iter().filter_map(|o| if let Out::Ether(e) = o { Some(e[14]) } else { None }).collect::<Vec<u8>>();
+    // Not agreed: as they come.
+    s.input(&data(7, 0), info, 40);
+    s.input(&data(6, 0), info, 40);
+    assert_eq!(ethers(&mut s), [7, 6]);
+    s.input(&action(&ask), info, 50);
+    s.take();
+    s.agreed(true);
+    let o = s.take();
+    assert_eq!(said(&o), [Action::Response { token: 9, status: 0, tid: 0, size: 32 }]);
+    assert_eq!(txs(&o)[0][24 + 5] & 1, 1); // A-MSDU too, as asked
+    s.agreed(true);
+    assert!(s.take().is_empty());
+    for (n, f) in [(6, 0), (5, 0), (8, 0), (9, 0), (8, frame::FLAG_RETRY)] {
+        s.input(&data(n, f), info, 60);
+    }
+    assert_eq!(ethers(&mut s), [5, 6]);
+    assert_eq!(s.deadline(), Some(160));
+    s.poll(160);
+    assert_eq!(ethers(&mut s), [8, 9]);
+    s.input(&data(11, 0), info, 170);
+    // The other side ends it: what waited is not lost.
+    s.input(&action(&[3, 2, 0, 0x08, 1, 0]), info, 171);
+    let o = s.take();
+    assert_eq!(agreements(&o), [Agreement { tx: false, on: false, tid: 0, ssn: 0, size: 0 }]);
+    assert!(o.iter().any(|o| matches!(o, Out::Ether(e) if e[14] == 11)));
+
+    // What we send: numbers of its own without gaps, then the request.
+    let eth = [&AP[..], &ME[..], &[8, 0, 1, 2, 3]].concat();
+    let send = |s: &mut Station| {
+        s.send(&eth);
+        frame::parse(&txs(&s.take())[0]).unwrap().seq
+    };
+    for n in 1..8 {
+        assert_eq!(send(&mut s), n);
+    }
+    s.poll(180);
+    assert!(s.take().is_empty());
+    assert_eq!(send(&mut s), 8);
+    s.poll(190);
+    assert_eq!(said(&s.take()), [Action::Request { token: 1, tid: 0, size: 64, ssn: 9, amsdu: false, immediate: true }]);
+    assert_eq!(send(&mut s), 9);
+    s.poll(1189);
+    assert!(s.take().is_empty());
+    s.poll(1190);
+    assert_eq!(said(&s.take()), [Action::Request { token: 2, tid: 0, size: 64, ssn: 10, amsdu: false, immediate: true }]);
+    s.input(&action(&agg::response(1, 0, 0, 16, false)), info, 1191); // too late
+    assert!(s.take().is_empty());
+    s.input(&action(&agg::response(2, 0, 0, 16, false)), info, 1192);
+    assert_eq!(agreements(&s.take()), [Agreement { tx: true, on: true, tid: 0, ssn: 10, size: 16 }]);
+    s.poll(3000);
+    assert!(s.take().is_empty());
+    s.input(&action(&[3, 2, 0, 0, 1, 0]), info, 3001);
+    assert_eq!(agreements(&s.take()), [Agreement { tx: true, on: false, tid: 0, ssn: 0, size: 0 }]);
+    // Never answered, or refused: not asked for ever.
+    for refuse in [false, true] {
+        let (mut s, ..) = join(all, true, true);
+        for _ in 0..8 {
+            send(&mut s);
+        }
+        let mut asked = 0;
+        for t in 0..7u64 {
+            s.poll(100 + t * 1000);
+            asked += said(&s.take()).len();
+            if refuse {
+                s.input(&action(&agg::response(1, 37, 0, 64, false)), info, 100 + t * 1000);
+            }
+        }
+        assert_eq!(asked, if refuse { 1 } else { 3 });
+        assert!(agreements(&s.take()).is_empty());
+    }
 }

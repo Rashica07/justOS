@@ -51,7 +51,7 @@ mod radio;
 
 justdrv::driver! {
     name: "mt7921e",
-    version: "0.1.0",
+    version: "0.2.0",
     probe: probe,
 }
 
@@ -194,12 +194,13 @@ fn bring_up(dev: &DeviceInfo, mut d: Dev) -> Status {
         Ok(c) => c,
         Err(f) => return failed(5, f),
     };
-    let mac = if c3 { fw::c3::nic_mac(&caps) } else { fw::nic_mac(&caps) };
+    let (mac, streams) = if c3 { fw::c3::nic(&caps) } else { fw::nic(&caps) };
+    d.streams = streams;
     let Some(mac) = mac else {
         justdrv::warn!("stage 5 failed: no MAC address in the NIC capability ({} bytes)", caps.len());
         return E_IO;
     };
-    justdrv::info!("stage 5: MAC address {}", mac_text(&mac));
+    justdrv::info!("stage 5: MAC address {}, streams: {streams}", mac_text(&mac));
 
     // 6. Calibration from the eFuse, the MAC's settings.
     let efuse = if c3 { d.mcu(fw::c3::EFUSE_CTRL, &fw::c3::eeprom(), false) } else { d.mcu(cmd::EFUSE_BUFFER_MODE, &[0, 1, 0, 0], true) };

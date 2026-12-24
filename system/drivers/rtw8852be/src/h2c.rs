@@ -32,6 +32,12 @@ pub const CL_MAC_ADDR_CAM_UPDATE: u32 = 6;
 pub const FUNC_MAC_ADDR_CAM_UPD: u32 = 0;
 pub const CL_MAC_FR_EXCHG: u32 = 5;
 pub const FUNC_MAC_CCTLINFO_UD: u32 = 2;
+/// The same table on the 8852C (h2c_cctl_func_id).
+pub const FUNC_MAC_CCTLINFO_UD_V1: u32 = 0xA;
+pub const CL_BA_CAM: u32 = 0xC;
+pub const FUNC_MAC_BA_CAM: u32 = 0;
+pub const CL_OUTSRC_RA: u32 = 1;
+pub const FUNC_OUTSRC_RA_MACIDCFG: u32 = 0;
 pub const CL_MAC_MEDIA_RPT: u32 = 8;
 pub const FUNC_MAC_JOININFO: u32 = 0;
 pub const FUNC_MAC_FWROLE_MAINTAIN: u32 = 4;
@@ -122,20 +128,123 @@ pub fn addr_cam(own: &[u8; 6], bssid: &[u8; 6], linked: bool, mac_id: u8, port: 
 
 /// The default CMAC control table of a MAC id (rtw89_fw_h2c_default_cmac_tbl,
 /// two transmit paths as the 8852B has): eight data words, each followed
-/// eight words later by the mask of the fields set.
-pub fn default_cmac_tbl(mac_id: u8) -> Cmd {
+/// eight words later by the mask of the fields set. `c`: the 8852C, whose
+/// table has another number and no transmit paths here.
+pub fn default_cmac_tbl(mac_id: u8, c: bool) -> Cmd {
     let mut w = [0u32; 17];
     w[0] = field(mac_id as u32, 6, 0) | 1 << 7;
     // w1: MGQ_RPT_EN off.
     w[9] |= 1 << 21;
-    // w5: TXPWR_MODE 0.
-    w[13] |= field(0x7, 11, 9);
-    // w6: both paths on, path A -> 0, path B -> 1, no antenna select.
-    w[6] = field(3, 19, 16) | field(0, 21, 20) | field(1, 23, 22);
-    w[14] |= field(0xF, 19, 16) | field(0xFF, 27, 20) | field(0xF, 31, 28);
+    if !c {
+        // w5: TXPWR_MODE 0.
+        w[13] |= field(0x7, 11, 9);
+        // w6: both paths on, path A -> 0, path B -> 1, no antenna select.
+        w[6] = field(3, 19, 16) | field(0, 21, 20) | field(1, 23, 22);
+        w[14] |= field(0xF, 19, 16) | field(0xFF, 27, 20) | field(0xF, 31, 28);
+    }
     // w7: Doppler and power tolerance 0.
     w[15] |= field(0x3, 19, 18) | field(0xF, 27, 24);
-    Cmd { cat: CAT_MAC, class: CL_MAC_FR_EXCHG, func: FUNC_MAC_CCTLINFO_UD, dack: true, body: words(&w) }
+    cmac_cmd(&w, c)
+}
+
+fn cmac_cmd(w: &[u32; 17], c: bool) -> Cmd {
+    let func = if c { FUNC_MAC_CCTLINFO_UD_V1 } else { FUNC_MAC_CCTLINFO_UD };
+    Cmd { cat: CAT_MAC, class: CL_MAC_FR_EXCHG, func, dack: true, body: words(w) }
+}
+
+/// The CMAC control table once joined (rtw89_fw_h2c_assoc_cmac_tbl, without
+/// the 802.11ax fields): the retries' lowest rates, the limits of the
+/// descriptors, frames towards an access point, the port.
+pub fn assoc_cmac_tbl(mac_id: u8, port: u8, ch: u8, c: bool) -> Cmd {
+    let lowest = if ch > 14 { crate::desc::RATE_OFDM6 } else { crate::desc::RATE_CCK1 };
+    let mut w = [0u32; 17];
+    w[0] = field(mac_id as u32, 6, 0) | 1 << 7;
+    // w1: DISRTSFB, DISDATAFB.
+    w[1] = 1 << 25 | 1 << 26;
+    w[9] = w[1];
+    // w2: RTS_RTY_LOWEST_RATE, RTS_TXCNT_LMT_SEL 0.
+    w[2] = field(lowest, 31, 28);
+    w[10] = field(0xF, 31, 28) | 1 << 11;
+    // w3: DATA_TXCNT_LMT_SEL 0.
+    w[11] = 1 << 6;
+    // w5: MULTI_PORT_ID.
+    w[5] = field(port as u32, 2, 0);
+    w[13] = field(7, 2, 0);
+    // w6: BSR_QUEUE_SIZE_FORMAT, of 802.11ax only.
+    w[14] = 1 << 13;
+    // w7: ULDL.
+    w[7] = 1 << 17;
+    w[15] = 1 << 17;
+    cmac_cmd(&w, c)
+}
+
+/// What the firmware's rate adaptation may use with an 802.11n access point
+/// at 20 MHz (rtw89_phy_ra_sta_update, rtw89_phy_ra_assoc, rtw89_fw_h2c_ra).
+/// `mcs` and `info`: what the access point receives and its HT
+/// capabilities; `rssi` in dBm.
+pub fn ra_ht(mac_id: u8, mcs: [u8; 4], info: u16, ch: u8, rssi: i8) -> Cmd {
+    // RTW89_RA_MODE_*: CCK 1, OFDM 2, HT 4.
+    let mode = if ch > 14 { 6 } else { 7 };
+    let two = mcs[1] != 0;
+    // The rates from bit 0 up: CCK, OFDM (from 4), MCS 0-7 (from 12) and
+    // 8-15 (from 24). Of the old ones only 1 and 5.5 Mbit/s and 6 Mbit/s,
+    // as a last resort.
+    let mask = (mcs[0] as u64) << 12 | (mcs[1] as u64) << 24 | if ch > 14 { 0x10 } else { 0x15 };
+    // Where to begin: from the top with a strong signal.
+    let level = match rssi as i32 + 110 {
+        41.. => 1,
+        21..=40 => 2,
+        2..=20 => 3,
+        _ => 0,
+    };
+    let w0 = field(mode, 5, 1)
+        | field(mac_id as u32, 15, 8)
+        | field(level, 19, 18)
+        | 1 << 20
+        | ((info >> 5 & 1) as u32) << 21
+        | ((info & 1) as u32) << 22
+        | ((info & 0x300 != 0) as u32) << 23
+        | field(two as u32, 26, 24);
+    let w = [w0, mask as u32, (mask >> 32) as u32, 0];
+    Cmd { cat: CAT_OUTSRC, class: CL_OUTSRC_RA, func: FUNC_OUTSRC_RA_MACIDCFG, dack: false, body: words(&w) }
+}
+
+/// The entry of the block acknowledgement table kept for a TID: 0 and 5
+/// have one, for the others the hardware makes its own
+/// (rtw89_core_acquire_sta_ba_entry).
+fn ba_entry(tid: u8) -> Option<u32> {
+    match tid {
+        0 => Some(0),
+        5 => Some(1),
+        _ => None,
+    }
+}
+
+/// An agreement to receive aggregated frames, of at most 64
+/// (rtw89_fw_h2c_ba_cam): `ssn` is the first number, `None` ends it.
+pub fn ba_cam(mac_id: u8, tid: u8, ssn: Option<u16>, c: bool) -> Option<Cmd> {
+    let entry = ba_entry(tid)?;
+    let mut w = [field(mac_id as u32, 15, 8), 0];
+    if c {
+        w[1] = field(entry, 31, 28);
+    } else {
+        w[0] |= field(entry, 3, 2);
+    }
+    if let Some(ssn) = ssn {
+        // Valid, and the window starts at `ssn`.
+        w[0] |= 3 | field(tid as u32, 7, 4) | field(ssn as u32, 31, 20);
+        w[1] |= (c as u32) << 8;
+    }
+    Some(Cmd { cat: CAT_MAC, class: CL_BA_CAM, func: FUNC_MAC_BA_CAM, dack: true, body: words(&w) })
+}
+
+/// The 8852C's entries for the agreements the hardware handles by itself
+/// (rtw89_fw_h2c_init_dynamic_ba_cam_v0_ext): eight, after the eight fixed.
+pub fn ba_cam_dynamic() -> impl Iterator<Item = Cmd> {
+    (0..8u32).map(|uid| {
+        let w = [1, field(uid, 7, 0) | field(8 + uid, 31, 28)];
+        Cmd { cat: CAT_MAC, class: CL_BA_CAM, func: FUNC_MAC_BA_CAM, dack: true, body: words(&w) }
+    })
 }
 
 /// What the firmware sent (the C2H header, 8 bytes).
@@ -212,11 +321,48 @@ mod tests {
 
     #[test]
     fn cmac() {
-        let c = default_cmac_tbl(0);
+        let c = default_cmac_tbl(0, true);
+        assert_eq!((c.func, w(&c, 6), w(&c, 13), w(&c, 14)), (10, 0, 0, 0));
+        assert_eq!(w(&c, 15), 3 << 18 | 0xF << 24);
+        let c = assoc_cmac_tbl(1, 0, 36, false);
+        assert_eq!((c.func, c.body.len()), (2, 68));
+        assert_eq!((w(&c, 0), w(&c, 1), w(&c, 2), w(&c, 7)), (0x81, 3 << 25, 4 << 28, 1 << 17));
+        assert_eq!(w(&c, 10), 0xF000_0800);
+        assert_eq!(w(&assoc_cmac_tbl(0, 0, 6, true), 2), 0);
+        let c = default_cmac_tbl(0, false);
+        assert_eq!(c.func, 2);
         assert_eq!(c.body.len(), 68);
         assert_eq!(w(&c, 0), 1 << 7);
         assert_eq!(w(&c, 6), 3 << 16 | 1 << 22);
         assert_eq!(w(&c, 14), 0xFFFF_0000);
+    }
+
+    #[test]
+    fn rates_11n() {
+        let c = ra_ht(0, [0xFF, 0xFF, 0, 0], 1 << 5, 36, -50);
+        assert_eq!((c.cat, c.class, c.func, c.dack, c.body.len()), (CAT_OUTSRC, 1, 0, false, 16));
+        // OFDM and HT, level 1, all new, short guard interval, two streams.
+        assert_eq!(w(&c, 0), 6 << 1 | 1 << 18 | 1 << 20 | 1 << 21 | 1 << 24);
+        assert_eq!((w(&c, 1), w(&c, 2), w(&c, 3)), (0xFF0F_F010, 0, 0));
+        let c = ra_ht(0, [0xFF, 0, 0, 0], 0x101, 6, -85);
+        assert_eq!(w(&c, 0), 7 << 1 | 2 << 18 | 1 << 20 | 1 << 22 | 1 << 23);
+        assert_eq!(w(&c, 1), 0x000F_F015);
+        assert_eq!(get(w(&ra_ht(0, [0xFF; 4], 0, 6, -100), 0), 19, 18), 3);
+        assert_eq!(get(w(&ra_ht(0, [0xFF; 4], 0, 6, -128), 0), 19, 18), 0);
+    }
+
+    #[test]
+    fn agreements() {
+        let c = ba_cam(2, 5, Some(0x123), false).unwrap();
+        assert_eq!((c.cat, c.class, c.func, c.dack), (CAT_MAC, 12, 0, true));
+        assert_eq!((w(&c, 0), w(&c, 1)), (3 | 1 << 2 | 5 << 4 | 2 << 8 | 0x123 << 20, 0));
+        let c = ba_cam(0, 5, Some(1), true).unwrap();
+        assert_eq!((w(&c, 0), w(&c, 1)), (3 | 5 << 4 | 1 << 20, 1 << 8 | 1 << 28));
+        let c = ba_cam(0, 5, None, false).unwrap();
+        assert_eq!((w(&c, 0), w(&c, 1)), (1 << 2, 0));
+        assert!(ba_cam(0, 3, Some(1), false).is_none());
+        let v: Vec<_> = ba_cam_dynamic().map(|c| (w(&c, 0), w(&c, 1))).collect();
+        assert_eq!((v.len(), v[0], v[7]), (8, (1, 8 << 28), (1, 7 | 15 << 28)));
     }
 
     #[test]

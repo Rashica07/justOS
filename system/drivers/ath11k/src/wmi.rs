@@ -111,8 +111,18 @@ pub const DECAP_RAW: u32 = 0;
 pub const START_SW_CRYPTO: u32 = 1 << 4;
 pub const PEER_FLAG_AUTH: u32 = 0x1;
 pub const PEER_FLAG_QOS: u32 = 0x2;
+pub const PEER_FLAG_HT: u32 = 0x1000;
+pub const PEER_FLAG_DYNAMIC_SMPS: u32 = 0x2_0000;
+pub const PEER_FLAG_STATIC_SMPS: u32 = 0x4_0000;
+pub const PEER_FLAG_SPATIAL_MUX: u32 = 0x20_0000;
 pub const MODE_11A: u32 = 0;
 pub const MODE_11G: u32 = 1;
+pub const MODE_11NA_HT20: u32 = 4;
+pub const MODE_11NG_HT20: u32 = 5;
+/// `wmi_channel`: HT may be used on it.
+pub const CHAN_ALLOW_HT: u32 = 1 << 11;
+/// The short guard interval at 20 MHz, in an HT capability information.
+pub const CAP_SGI20: u16 = 1 << 5;
 
 pub const SCAN_ID_BASE: u32 = 0xA000;
 pub const SCAN_FLAG_PASSIVE: u32 = 0x1;
@@ -351,9 +361,27 @@ pub fn passive(ch: u8) -> bool {
 
 /// A `wmi_channel`: 6 words.
 pub fn channel(ch: u8) -> [u32; 6] {
+    channel_mode(ch, legacy_mode(ch) | CHAN_ALLOW_HT)
+}
+
+fn legacy_mode(ch: u8) -> u32 {
+    if ch > 14 {
+        MODE_11A
+    } else {
+        MODE_11G
+    }
+}
+
+fn ht_mode(ch: u8) -> u32 {
+    if ch > 14 {
+        MODE_11NA_HT20
+    } else {
+        MODE_11NG_HT20
+    }
+}
+
+fn channel_mode(ch: u8, mut flags: u32) -> [u32; 6] {
     let f = freq(ch);
-    let mode = if ch > 14 { MODE_11A } else { MODE_11G };
-    let mut flags = mode;
     if passive(ch) {
         flags |= 1 << 7;
     }
@@ -476,7 +504,11 @@ pub fn vdev_start(vdev: u32, ch: u8, ssid: &[u8], streams: u32) -> Vec<u8> {
     // Beacon rate and power, NoA descriptors, hardware ACK, streams (tx,
     // rx), HE, CAC time, regulatory domain, minimum rate, multi-BSSID.
     w.extend_from_slice(&[0, 0, 0, 0, streams, streams, 0, 0, 0, 0, 0, 0]);
-    Cmd::new(cmd::VDEV_START).words(tag::VDEV_START, &w).words(tag::CHANNEL, &channel(ch)).array_header(tag::ARRAY_STRUCT, 0).done()
+    Cmd::new(cmd::VDEV_START)
+        .words(tag::VDEV_START, &w)
+        .words(tag::CHANNEL, &channel_mode(ch, ht_mode(ch)))
+        .array_header(tag::ARRAY_STRUCT, 0)
+        .done()
 }
 
 /// VDEV_START_RESP: vdev, status (0 = started).
@@ -523,10 +555,61 @@ pub fn legacy_rates(ch: u8) -> Vec<u8> {
     v
 }
 
-pub fn peer_assoc(vdev: u32, mac: &[u8; 6], aid: u16, ch: u8) -> Vec<u8> {
+/// What an access point does of 802.11n, on 20 MHz.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Ht {
+    /// The capability information of its HT element.
+    pub caps: u16,
+    /// Its A-MPDU parameters (longest: bits 0-1, spacing: bits 2-4).
+    pub ampdu: u8,
+    /// The MCS it receives, a bit each.
+    pub mcs: [u8; 4],
+    /// The streams we send, 1 or 2.
+    pub streams: u32,
+}
+
+impl Ht {
+    /// The MCS to use: 0-7 for a peer that names none (the firmware stops
+    /// at an empty list).
+    fn rates(&self) -> Vec<u8> {
+        let v: Vec<u8> = (0..8 * self.streams.clamp(1, 2) as u8).filter(|&i| self.mcs[i as usize / 8] & 1 << (i % 8) != 0).collect();
+        if v.is_empty() {
+            (0..8).collect()
+        } else {
+            v
+        }
+    }
+
+    /// The peer flags. LDPC and STBC stay off: whether the card does them
+    /// is not read.
+    fn flags(&self) -> u32 {
+        PEER_FLAG_HT
+            | match self.caps >> 2 & 3 {
+                0 => PEER_FLAG_STATIC_SMPS,
+                1 => PEER_FLAG_DYNAMIC_SMPS,
+                3 => PEER_FLAG_SPATIAL_MUX,
+                _ => 0,
+            }
+    }
+
+    /// The least time between two frames of an aggregate, in us.
+    fn density(&self) -> u32 {
+        [0, 1, 1, 1, 2, 4, 8, 16][self.ampdu as usize >> 2 & 7]
+    }
+
+    /// The rate capabilities: HT, the short guard interval, two streams.
+    fn rate_caps(&self, rates: &[u8]) -> u32 {
+        let two = rates.iter().any(|&r| r > 7);
+        1 << 3 | u32::from(self.caps & CAP_SGI20 != 0) << 2 | u32::from(two)
+    }
+}
+
+/// The access point joined: `ht` if it does 802.11n.
+pub fn peer_assoc(vdev: u32, mac: &[u8; 6], aid: u16, ch: u8, ht: Option<&Ht>) -> Vec<u8> {
     let m = mac_words(mac);
     let rates = legacy_rates(ch);
-    let mode = if ch > 14 { MODE_11A } else { MODE_11G };
+    let mcs = ht.map_or(Vec::new(), |h| h.rates());
+    let mode = if ht.is_some() { ht_mode(ch) } else { legacy_mode(ch) };
     let mut w = [0u32; 40];
     let head = [
         m[0],
@@ -534,36 +617,36 @@ pub fn peer_assoc(vdev: u32, mac: &[u8; 6], aid: u16, ch: u8) -> Vec<u8> {
         vdev,
         1, // a new association
         aid as u32,
-        PEER_FLAG_AUTH | PEER_FLAG_QOS,
+        PEER_FLAG_AUTH | PEER_FLAG_QOS | ht.map_or(0, |h| h.flags()),
         0,
         1, // listen interval
-        0,
-        0,
-        0,
-        0,
-        1, // one stream
+        ht.map_or(0, |h| u32::from(h.caps & !(CAP_SGI20 | 1 << 6))),
+        ht.map_or(0, |h| (1 << (13 + (h.ampdu & 3))) - 1),
+        ht.map_or(0, |h| h.density()),
+        ht.map_or(0, |h| h.rate_caps(&mcs)),
+        if mcs.iter().any(|&r| r > 7) { 2 } else { 1 }, // streams
         0,
         mode,
         0,
         0,
         rates.len() as u32,
-        0,
+        mcs.len() as u32,
     ];
     w[..head.len()].copy_from_slice(&head);
     Cmd::new(cmd::PEER_ASSOC)
         .words(tag::PEER_ASSOC, &w)
         .bytes(tag::ARRAY_BYTE, &rates)
-        .bytes(tag::ARRAY_BYTE, &[])
+        .bytes(tag::ARRAY_BYTE, &mcs)
         .words(tag::VHT_RATE_SET, &[0; 5])
         .array_header(tag::ARRAY_STRUCT, 0)
         .done()
 }
 
 /// The queue the card reorders one TID of a peer in (`paddr`: its
-/// descriptor), with a window of one frame.
-pub fn reorder_queue_setup(vdev: u32, mac: &[u8; 6], tid: u32, paddr: u32) -> Vec<u8> {
+/// descriptor), with a window of `window` frames.
+pub fn reorder_queue_setup(vdev: u32, mac: &[u8; 6], tid: u32, paddr: u32, window: u32) -> Vec<u8> {
     let m = mac_words(mac);
-    Cmd::new(cmd::REORDER_QUEUE_SETUP).words(tag::REORDER_QUEUE_SETUP, &[vdev, m[0], m[1], tid, paddr, 0, tid, 1, 1]).done()
+    Cmd::new(cmd::REORDER_QUEUE_SETUP).words(tag::REORDER_QUEUE_SETUP, &[vdev, m[0], m[1], tid, paddr, 0, tid, 1, window]).done()
 }
 
 /// A management frame to send on the vdev's channel: where it is, and its
@@ -613,10 +696,41 @@ mod tests {
         assert_eq!(len(&init(&[(1, 0x1000, 64)], 2)), 7);
         assert_eq!(len(&vdev_start(0, 36, b"x", 2)), 26);
         assert_eq!(len(&vdev_up(0, 1, &[0; 6])), 8);
-        assert_eq!(len(&peer_assoc(0, &[0; 6], 1, 1)), 40);
+        assert_eq!(len(&peer_assoc(0, &[0; 6], 1, 1, None)), 40);
         let s = Scan { id: 1, vdev: 0, ch: 1, dwell: 100, active: true, ssid: b"abc" };
         assert_eq!(len(&start_scan(&s)), 39);
-        assert_eq!(len(&reorder_queue_setup(0, &[0; 6], 3, 0x80)), 9);
+        assert_eq!(len(&reorder_queue_setup(0, &[0; 6], 3, 0x80, 64)), 9);
+        assert_eq!(le32(&reorder_queue_setup(0, &[0; 6], 3, 0x80, 64), 8 + 8 * 4), 64);
+    }
+
+    #[test]
+    fn peers() {
+        // An access point without 802.11n.
+        let p = peer_assoc(0, &[2; 6], 5, 1, None);
+        let t = tlvs(&p[4..]);
+        let w = |i: usize| le32(t[0].1, i * 4);
+        assert_eq!((w(4), w(5), w(8), w(9), w(11), w(12), w(14), w(18)), (5, 3, 0, 0, 0, 1, MODE_11G, 0));
+        assert_eq!(t[2], (tag::ARRAY_BYTE, &[][..]));
+        // Two streams, short guard interval, 64 KiB, 8 us, no SM power save.
+        let h = Ht { caps: 0x11 << 8 | 0x6F, ampdu: 0x1B, mcs: [0xFF, 0xFF, 0, 0], streams: 2 };
+        let p = peer_assoc(0, &[2; 6], 5, 36, Some(&h));
+        let t = tlvs(&p[4..]);
+        let w = |i: usize| le32(t[0].1, i * 4);
+        assert_eq!((w(5), w(8), w(9), w(10)), (0x20_1003, 0x110F, 65535, 8));
+        assert_eq!((w(11), w(12), w(14), w(17), w(18)), (0xD, 2, MODE_11NA_HT20, 8, 16));
+        assert_eq!(t[2].1, (0..16).collect::<Vec<u8>>());
+        // The same with one antenna of ours, on 2.4 GHz.
+        let p = peer_assoc(0, &[2; 6], 5, 1, Some(&Ht { streams: 1, caps: 0, ampdu: 0, ..h }));
+        let t = tlvs(&p[4..]);
+        let w = |i: usize| le32(t[0].1, i * 4);
+        assert_eq!((w(5), w(9), w(10), w(11), w(12), w(14), w(18)), (0x4_1003, 8191, 0, 8, 1, MODE_11NG_HT20, 8));
+        // No MCS named: 0-7, never an empty list.
+        let p = peer_assoc(0, &[2; 6], 5, 1, Some(&Ht { mcs: [0; 4], ..h }));
+        assert_eq!(tlvs(&p[4..])[2].1, (0..8).collect::<Vec<u8>>());
+        // The channel: 802.11n on the vdev, allowed in the list.
+        assert_eq!(channel(1)[3], MODE_11G | CHAN_ALLOW_HT);
+        let v = vdev_start(0, 36, b"", 2);
+        assert_eq!(le32(tlvs(&v[4..])[1].1, 12), MODE_11NA_HT20 | 1 << 7);
     }
 
     #[test]

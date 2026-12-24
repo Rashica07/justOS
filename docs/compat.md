@@ -1159,9 +1159,17 @@ sorgenti di ATL prima di compilarli) e in `atl.sh`:
   dell'app), `takePicture` in JPEG, `YuvImage.compressToJpeg`. Il codice
   è in `tools/linux/atl/camera.patch` (Java, con un codificatore JPEG) e
   `tools/linux/atl/atl-camera.c` (`libatl_camera.so`). Il sistema chiede
-  il permesso la prima volta che l'app apre la fotocamera. La nuova API
-  (`camera2`, usata da CameraX) non c'è ancora. `scripts/uvcemu.py
+  il permesso la prima volta che l'app apre la fotocamera. `scripts/uvcemu.py
   --ean13` fa vedere un codice a barre alla webcam emulata.
+- **Fotocamera, API nuova.** `android.hardware.camera2` (quella che usa
+  anche CameraX) con `ImageReader` (YUV e JPEG), `SurfaceView` e
+  `TextureView`: richieste singole, a raffica e ripetute, zoom, qualità e
+  orientamento del JPEG, avvisi di fotocamera libera o occupata. È in
+  `tools/linux/atl/camera2.patch`. Provata sulla JVM con una webcam finta
+  (`ImageReader` e l'ordine delle risposte); non ancora in un'app dentro
+  justOS, né il disegno su `SurfaceView` e `TextureView`. Mancano le
+  `SurfaceTexture` per OpenGL, la registrazione con `MediaRecorder`, il
+  reprocessing, le sessioni ad alta velocità e la torcia.
 - `atl-run --exec programma` esegue un programma qualsiasi nel contenitore
   (per le diagnosi); `busybox --install` ci mette i comandi di base.
 
