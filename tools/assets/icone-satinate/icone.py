@@ -106,38 +106,73 @@ def _():
 
 @icon("disks")
 def _():
-    # A disk in its partitions.
-    tile("#a3a9b5", "#7a808d")
+    # An external drive, from the front.
+    tile("#ffffff")
+    top = union(poly([(-2.1, 2.3), (2.1, 2.3), (3.05, -.6), (-3.05, -.6)], .35), box(-2.9, -1.2, 2.9, -.5))
+    sign(soften(top, .1), satin("#e3e8f1", "#c3cad8", (2.3, -.6)), 0, "Coperchio")
+    sign(rr(6.1, 2.1, .6, 0, -1.4), satin("#686a73", "#4b4c51", (-.4, -2.4)), .08, "Fronte")
+    sign(circ(.34, 2.1, -1.4), satin("#3fe07f"), .2, "Spia")
+    sign(rr(2.2, .42, .21, -1.35, -1.4), satin("#9a9ca6"), .2, "Fessura")
 
-    def piece(a0, a1):
-        wedge = Polygon([(0, 0)] + arc_pts(6, a0, a1))
-        return soften((circ(2.95) - circ(1.05)) & wedge.buffer(-.13), .12)
-    sign(piece(-40, 90), satin("#ff9a3d"), 0, "Partizione")
-    sign(piece(90, 210), white(), 0, "Partizione")
-    sign(piece(210, 320), satin("#5a5e69"), 0, "Partizione")
+
+def scissors(k, x, y, a):
+    """The two halves of a pair of scissors (blade, handle), their pivot at
+    (x, y), and the pivot."""
+    def at(q):
+        return move(rot(scale(q, k), a), x, y)
+    halves = []
+    for m in (-1, 1):
+        blade = Polygon([(-.34, -.5)] + bez((-.4, .2), (-.42, 1.6), (-.2, 2.9), (.22, 3.6), 20) + [(.34, .3), (.34, -.5)])
+        blade = rot(affinity.scale(soften(blade, .07), m, 1, origin=(0, 0)), -15 * m)
+        hole = rot(move(affinity.scale(circ(.56), .84, 1.18), 0, -2.35), -24 * m)
+        loop = rot(move(affinity.scale(circ(1.0), .88, 1.12), 0, -2.35), -24 * m)
+        stem = rot(line([(0, 0), (0, -1.45)], .56), -24 * m)
+        halves.append((at(blade), at(soften(union(loop, stem) - hole, .05))))
+    return halves, at(circ(.2))
+
+
+def dashes(w, h, r, x, y, n, t):
+    """The outline of a round rectangle in `n` dashes."""
+    ring = rr(w, h, r, x, y).exterior
+    step, start = ring.length / n, ring.project(Point(x, y + h / 2))
+    for i in range(n):
+        pts = [ring.interpolate((start + (i - .29 + .58 * j / 12) * step) % ring.length) for j in range(13)]
+        yield LineString(pts).buffer(t / 2, cap_style="flat").buffer(-.06).buffer(.06)
 
 
 @icon("snipping")
 def _():
-    tile("#ff86a6", "#f8446e")
-    for s in (1, -1):
-        blade = LineString([(-.98 * s, -1.35), (.95 * s, 2.55)]).buffer(.33)
-        loop = circ(1.02, -1.35 * s, -2.05) - circ(.46, -1.35 * s, -2.05)
-        sign(soften(union(blade, loop), .06), white() if s > 0 else satin("#ffe3ea"), 0 if s < 0 else .1, "Lama")
-    sign(circ(.24, 0, .6 - .02), satin("#f8446e"), .2, "Perno")
+    # Scissors that cut along the dashes.
+    tile("#ffffff")
+    halves, pivot = scissors(.74, 1.05, -.95, 45)
+    around = union(*(q for half in halves for q in half)).buffer(.32)
+    for d in dashes(5.2, 4.6, .9, -.35, .55, 18, .44):
+        left = d - around
+        for g in getattr(left, "geoms", [left]):
+            if g.area > .12:
+                sign(soften(g, .05) if g.area > .2 else g, satin("#a9aebb"), 0, "Tratto")
+    for i, (blade, handle) in enumerate(halves):
+        sign(blade, satin("#6b6d76" if i else "#8d8f99"), .04 + .1 * i, "Lama")
+        sign(handle, satin("#ff5f86"), .06 + .1 * i, "Manico")
+    sign(pivot, white(), .3, "Perno")
 
 
 @icon("paint")
 def _():
-    tile("#ffd95c", "#ffb02e")
+    # A brush that draws a loop.
+    tile("#ffffff")
+    red = satin("#ff6459")
+    loop = bez((-3.0, -1.5), (-1.2, -1.6), (-.2, .4), (-.6, 1.6), 40) + bez((-.6, 1.6), (-.95, 2.5), (-2.1, 2.2), (-2.1, .8), 40)[1:]
+    loop += bez((-2.1, .8), (-2.1, -1.0), (-1.5, -2.5), (.25, -2.0), 40)[1:]
+    sign(line(loop, .7), red, 0, "Tratto")
 
-    def b(s):
-        return move(rot(s, -45), .25, .25)
-    handle = Polygon([(-.62, -.1)] + bez((-.62, -.1), (-.7, 1.6), (-.55, 3.45), (0, 3.45)) + bez((0, 3.45), (.55, 3.45), (.7, 1.6), (.62, -.1)))
-    sign(b(soften(handle, .1)), white(), 0, "Manico")
-    sign(b(rr(1.5, .95, .16, 0, -.62)), ink(), .04, "Ghiera")
-    tip = Polygon(bez((-.75, -1.2), (-1.35, -2.3), (-.7, -3.0), (.15, -3.75)) + bez((.15, -3.75), (.2, -2.9), (1.3, -2.4), (.75, -1.2)))
-    sign(b(soften(tip, .12)), satin("#4a86ff"), 0, "Setole")
+    def at(q):
+        return move(rot(scale(q, .88), -40), .2, -2.0)
+    handle = bez((-.34, 2.5), (-.5, 3.9), (-.36, 6.1), (0, 6.1)) + bez((0, 6.1), (.36, 6.1), (.5, 3.9), (.34, 2.5))[1:]
+    tip = bez((-.49, 1.75), (-1.05, .9), (-.6, .35), (0, -.25)) + bez((0, -.25), (.6, .35), (1.05, .9), (.49, 1.75))
+    sign(at(Polygon(handle)), satin("#ffc64d", "#ffa52e", (3, 0)), .1, "Manico")
+    sign(at(rr(.98, .95, .12, 0, 2.15)), satin("#c3cad8"), .14, "Ghiera")
+    sign(at(soften(Polygon(tip), .07)), red, .1, "Setole")
 
 
 @icon("recorder")
