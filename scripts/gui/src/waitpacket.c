@@ -6,6 +6,7 @@
 #include <windows.h>
 #include <winternl.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 typedef NTSTATUS (NTAPI *create_t)(HANDLE *, ACCESS_MASK, OBJECT_ATTRIBUTES *);
 typedef NTSTATUS (NTAPI *assoc_t)(HANDLE, HANDLE, HANDLE, void *, void *, NTSTATUS, ULONG_PTR, BOOLEAN *);
@@ -214,11 +215,11 @@ static void ports(HANDLE packet, assoc_t assoc, cancel_t cancel)
     CloseHandle(named);
 }
 
-static int arrived;
+static int arrived, completed;
 
 static LRESULT CALLBACK proc(HWND hwnd, UINT msg, WPARAM w, LPARAM l)
 {
-    if (msg == 0x60) { arrived += w == 5 && l == 6; return 0; }
+    if (msg == 0x60) { arrived += w == 5 && l == 6; completed += w == 7 && !l; return 0; }
     return DefWindowProcA(hwnd, msg, w, l);
 }
 
@@ -226,6 +227,7 @@ static LRESULT CALLBACK proc(HWND hwnd, UINT msg, WPARAM w, LPARAM l)
 static void own_messages(void)
 {
     WNDCLASSA wc = {.lpfnWndProc = proc, .lpszClassName = "wp-own"};
+    INT (WINAPI *schedule)(HWND) = (void *)GetProcAddress(GetModuleHandleA("user32"), (char *)2582);
     HWND hwnd;
     MSG msg;
 
@@ -237,7 +239,67 @@ static void own_messages(void)
     ok(MsgWaitForMultipleObjects(0, NULL, FALSE, 1000, QS_SENDMESSAGE) == WAIT_OBJECT_0, "and wakes its thread");
     ok(!PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE) && arrived == 3, "handled when it looks for messages");
     ok(SendMessageCallbackW(hwnd, 0x60, 5, 6, NULL, 0) && arrived == 4, "without the 1, at once");
+    ok(schedule && schedule(hwnd) == 2 && !schedule(NULL), "a window may ask when its thread is done");
+    ok(SendMessageCallbackW(hwnd, 0x60, 7, 0, NULL, 1) && !completed, "its next message waits too");
+    while (PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE)) DispatchMessageW(&msg);
+    ok(completed == 1, "and comes once");
+    ok(SendMessageCallbackW(hwnd, 0x60, 5, 6, NULL, 1) && !PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE) && arrived == 5, "only that one");
     DestroyWindow(hwnd);
+}
+
+/* A window that is being destroyed says so to its procedure, and to its parent's. */
+static BOOL (WINAPI *in_destroy)(HWND);
+static HWND ending_child;
+static int ending_seen;
+
+static LRESULT CALLBACK ending_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
+{
+    if (msg == WM_DESTROY && in_destroy(hwnd)) ending_seen |= hwnd == ending_child ? 1 : 2;
+    if (msg == WM_NCDESTROY && in_destroy(hwnd)) ending_seen |= hwnd == ending_child ? 4 : 8;
+    if (msg == WM_PARENTNOTIFY && LOWORD(wp) == WM_DESTROY && in_destroy((HWND)lp) && !in_destroy(hwnd)) ending_seen |= 16;
+    if (msg == WM_USER && in_destroy(hwnd)) ending_seen |= 32;
+    return DefWindowProcW(hwnd, msg, wp, lp);
+}
+
+static void ending_windows(void)
+{
+    WNDCLASSW cls = {0};
+    HWND parent;
+
+    in_destroy = (void *)GetProcAddress(GetModuleHandleW(L"user32.dll"), "IsWindowInDestroy");
+    ok(!!in_destroy, "IsWindowInDestroy is there");
+    if (!in_destroy) return;
+    cls.lpfnWndProc = ending_proc;
+    cls.hInstance = GetModuleHandleW(NULL);
+    cls.lpszClassName = L"ending";
+    RegisterClassW(&cls);
+    parent = CreateWindowW(L"ending", L"", WS_POPUP, 0, 0, 10, 10, 0, 0, cls.hInstance, 0);
+    ending_child = CreateWindowW(L"ending", L"", WS_CHILD, 0, 0, 5, 5, parent, 0, cls.hInstance, 0);
+    SendMessageW(parent, WM_USER, 0, 0);
+    ok(!in_destroy(parent) && !in_destroy(ending_child) && !ending_seen, "nothing is being destroyed");
+    DestroyWindow(ending_child);
+    ok(ending_seen == (1 | 4 | 16), "a child is destroyed");
+    ok(in_destroy(ending_child) && !in_destroy(parent), "the child is gone, its parent is not");
+    ending_seen = 0;
+    SendMessageW(parent, WM_CLOSE, 0, 0);
+    ok(ending_seen == (2 | 8), "a window is closed");
+}
+
+/* A point of the screen, as threads of another DPI awareness see it. */
+static void points(void)
+{
+    BOOL (WINAPI *convert)(POINT *, HANDLE, HANDLE, HMONITOR);
+    HANDLE unaware = (HANDLE)-1, monitor2 = (HANDLE)-4;
+    HMONITOR monitor = MonitorFromPoint((POINT){0, 0}, MONITOR_DEFAULTTOPRIMARY);
+    POINT pt = {120, 240};
+
+    convert = (void *)GetProcAddress(GetModuleHandleW(L"user32.dll"), (char *)2557);
+    ok(!!convert, "function 2557 is there");
+    if (!convert) return;
+    ok(convert(&pt, monitor2, monitor2, NULL) && pt.x == 120 && pt.y == 240, "the same awareness: the same point");
+    ok(convert(&pt, unaware, monitor2, monitor) && convert(&pt, monitor2, unaware, monitor)
+            && abs(pt.x - 120) <= 1 && abs(pt.y - 240) <= 1, "there and back");
+    ok(!convert(NULL, unaware, monitor2, NULL) && !convert(&pt, (HANDLE)0x7777, monitor2, NULL), "no point, no awareness");
 }
 
 int main(void)
@@ -322,6 +384,8 @@ int main(void)
     ok(ASSOC(a, manual, 13) == 0 && next(13, 0), "the first one still works");
     ports(a, assoc, cancel);
     own_messages();
+    ending_windows();
+    points();
     printf("wp: %d checks, %d bad\n", checks, bad);
     return bad != 0;
 }

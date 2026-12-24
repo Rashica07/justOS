@@ -1,0 +1,48 @@
+# The Windows App SDK's compositor without XAML (scripts/gui/src/winuicomp.c):
+# what every WinUI 3 program's window is drawn with. Microsoft's libraries come
+# from NuGet, the version PowerToys has.
+# download winuicomp.exe cc:scripts/gui/src/winuicomp.c
+# download loadone.exe cc:scripts/gui/src/loadone.c
+# download wsdk/ https://api.nuget.org/v3-flatcontainer/microsoft.windowsappsdk.interactiveexperiences/2.7.0/microsoft.windowsappsdk.interactiveexperiences.2.7.0.nupkg
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial cd sys:/usr/bin
+serial ./sh -c "ls /home/wsdk/runtimes-framework/win-x64/native | tr '\n' ' '; cd /usr/lib/wine && WINEDEBUG=err+all,warn+module,+d2d ./wine64 'Z:\home\loadone.exe' 'Z:\home\wsdk\runtimes-framework\win-x64\native\dwmcorei.dll' 2>/home/one.log; echo onelog; grep -a -E 'd2d|Initialization of' /home/one.log | tail -n 40 | cut -c1-220; echo one-ended"
+until 100 one-ended
+wait 3
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme+all,warn+module,warn+d2d,+dcomp,warn+dxgi,warn+d3d11,warn+combase ./wine64 'Z:\home\winuicomp.exe' 'Z:\home\wsdk\runtimes-framework\win-x64\native' 2>/home/wc.log >/home/wc.txt; cat /home/wc.txt; echo comp-ended=$?" &
+wait 25
+shot winuicomp
+wait 20
+shot winuicomp2
+wait 35
+serial ./sh -c "echo wclog; grep -a -v -E 'winediag|init_peb|find_builtin|AlpcGetHeaderSize|AlpcGetMessageAttribute|AlpcInitializeMess|GetCurrentProcessorNumberEx|EtwEventSetInformation' /home/wc.log | sed 's/:fixme:/:fxm:/' | uniq | grep -v trace_argument | tail -n 330 | cut -c1-210"
+wait 20
+# The same with every call of its window parts: what comes before each "not implemented".
+serial cd sys:/usr/lib/wine
+serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayFromInclude /d "dwmcorei.dll;dcompi.dll;CoreMessagingXP.dll;Microsoft.Internal.FrameworkUdk.dll;winuicomp.exe" /f
+serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayExclude /d "RtlEnterCriticalSection;RtlTryEnterCriticalSection;RtlLeaveCriticalSection;EnterCriticalSection;LeaveCriticalSection;RtlAllocateHeap;RtlFreeHeap;RtlReAllocateHeap;RtlSizeHeap;HeapAlloc;HeapFree;HeapReAlloc;HeapSize;GetProcessHeap;AcquireSRWLockExclusive;AcquireSRWLockShared;ReleaseSRWLockExclusive;ReleaseSRWLockShared;RtlAcquireSRWLockExclusive;RtlAcquireSRWLockShared;RtlReleaseSRWLockExclusive;RtlReleaseSRWLockShared;GetLastError;SetLastError;RtlGetLastWin32Error;RtlSetLastWin32Error;TlsGetValue;TlsSetValue;FlsGetValue;FlsSetValue;QueryPerformanceCounter;RtlQueryPerformanceCounter;QueryPerformanceFrequency;GetCurrentThreadId;GetCurrentProcessId;GetCurrentProcess;memcpy;memmove;memset;memcmp;malloc;free;calloc;strlen;strcmp;wcslen;wcscmp;_wcsicmp;wcsrchr;IsBadReadPtr;IsBadWritePtr;IsBadStringPtrW;RtlInitUnicodeString;RtlNtStatusToDosError;RtlRunOnceBeginInitialize;RtlRunOnceExecuteOnce;GetProcAddress;LdrGetProcedureAddress" /f
+wait 5
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme+all,+dcomp,+relay,+timestamp ./wine64 'Z:\home\winuicomp.exe' 'Z:\home\wsdk\runtimes-framework\win-x64\native' 2>&1 >/home/wc2.txt | head -c 250000000 >/home/relay.log; echo relay-ended"
+until 100 relay-ended
+serial ./sh -c "grep -a -v -E 'CriticalSection|SRWLock|Heap|LastError|LastWin32|mem(set|cpy|move|cmp)|TlsGet|FlsGet|QueryPerf|GetCurrentThreadId|GetCurrentProcess|EventWrite|EtwEvent|SList|Interlocked|__|malloc|free|InitOnce|RunOnce|GetProcAddress|GetTickCount|SystemTime|wcs|str|find_builtin|purecall|TlsSet|FlsSet|onexit|EncodePointer|ActivationContext|InitAnsi|InitUnicode|NtStatusTo|PebLock|ReleasePath|GetDllPath|VirtualProtect|ProtectVirtual' /home/relay.log >/home/relay2.log; echo missing; grep -a -n -i -E '80004001|c0000002|:fixme:|retval=c0' /home/relay2.log | sed 's/:fixme:/:fxm:/' | cut -c1-190 | tail -n 60; echo ends; t=$(grep -a -m 1 relay:Call /home/relay2.log | cut -c1-4); grep -a DesktopChildSiteBridge -B 330 -A 160 -m 1 /home/relay2.log | sed 's/:fixme:/:fxm:/; s/ ret=[0-9a-f]*$//' | cut -c1-180; echo missing-ended"
+until 200 missing-ended
+# What wakes the compositor's own thread once it is asked for a picture.
+serial ./sh -c "echo threads; grep -a -m1 'Call .*DCompositionCreateDevice2' /home/relay.log | cut -c1-90; grep -a -m1 'Call .*DCompositionCreateDevice3' /home/relay.log | cut -c1-90; sed -n '/SetWindowTextW.*asked for/,//p' /home/relay.log | sed 's/:fixme:/:fxm:/' | grep -a -v -E 'CriticalSection|SRW|Heap|LastError|LastWin32|TlsGet|FlsGet|QueryPerf|GetCurrentThreadId|GetCurrentProcess|EventWrite|EtwEvent|SList|InitOnce|RunOnce|GetProcAddress|GetTickCount|SystemTime|visual_more|trace_argument|IsBad|RtlNtStatus|RtlPcTo|GetModule|LdrGetDll|InitUnicode|StringRawBuffer|Global|wined3d|calloc|NtCallback|NtClose|CloseHandle' > /home/after.log; ls -l /home/relay.log /home/after.log; tail -n 1 /home/relay.log | cut -c1-90"
+wait 20
+serial ./sh -c "echo first; grep -a -m1 -B 160 'Call user32.SendMessageCallbackW' /home/relay.log | cut -c1-170; echo ...; grep -a -A 45 'Call user32.SendMessageCallbackW' /home/relay.log | head -n 150 | cut -c1-170"
+wait 15
+serial ./sh -c "echo adapter; grep -a -E 'msg=0060|SendMessageCallback|user32.2582|PostMessageW|GetQueueStatus|SetTimer|KillTimer|NtSetIoCompletionEx|NtRemoveIoCompletionEx|WaitCompletionPacket|MsgWaitForMultipleObjectsEx' /home/relay.log | grep -a -v 'Ret  user32' | cut -c1-160 | head -n 330"
+wait 15
+serial ./sh -c "echo loop; tail -n 6000 /home/relay.log | grep -a ':0[0-9a-f]*:' | grep -a -A 30 'window proc.*wp=2582' | cut -c1-170 | head -n 70; echo engine-ended"
+until 100 engine-ended
+wait 5
+serial shutdown
+wait 20

@@ -3,6 +3,9 @@ window of the same thread waits with the sent ones, as one from another thread,
 and is not handled inside the call. The Windows App SDK wakes its own queues so
 (CoreMessaging, message 0x60), and gives up when it is called back at once:
 PowerToys' settings. For the messages that hold no pointers.
+Function 2582 of user32, ScheduleDispatchNotification, answers 2 for a window, as on
+Windows (Wine's own tests, 11.x): with 1 CoreMessaging wakes itself without end, and
+never goes on to the work it left for when the thread is idle.
 
 diff --git a/dlls/user32/message.c b/dlls/user32/message.c
 --- a/dlls/user32/message.c
@@ -15,10 +18,23 @@ diff --git a/dlls/user32/message.c b/dlls/user32/message.c
  #include "wine/debug.h"
  #include "wine/exception.h"
  
-@@ -646,6 +647,30 @@
+@@ -645,6 +646,42 @@
+     return NtUserMessageCall( hwnd, msg, wparam, lparam, &params, NtUserSendMessageCallback, TRUE );
  }
  
- 
++/***********************************************************************
++ *		ScheduleDispatchNotification  (USER32.2582)
++ *
++ * WinUI's message queue (CoreMessaging) calls it to be told when the thread is
++ * done with its messages. On Windows it answers 2 for a window.
++ */
++INT WINAPI ScheduleDispatchNotification( HWND hwnd )
++{
++    TRACE( "%p\n", hwnd );
++
++    return IsWindow( hwnd ) ? 2 : 0;
++}
++
 +/* Without a callback, and with 1 as its data, a message for a window of this
 + * thread is not handled in the call: it waits with the sent ones, as one from
 + * another thread. Only the messages that hold no pointers. */
@@ -42,11 +58,10 @@ diff --git a/dlls/user32/message.c b/dlls/user32/message.c
 +    if (status) SetLastError( RtlNtStatusToDosError( status ));
 +    return !status;
 +}
-+
+ 
  /***********************************************************************
   *		SendMessageCallbackW  (USER32.@)
-  */
-@@ -653,6 +678,10 @@
+@@ -653,6 +690,10 @@
                                    SENDASYNCPROC callback, ULONG_PTR data )
  {
      struct send_message_callback_params params = { .callback = callback, .data = data };
@@ -57,3 +72,15 @@ diff --git a/dlls/user32/message.c b/dlls/user32/message.c
      return NtUserMessageCall( hwnd, msg, wparam, lparam, &params, NtUserSendMessageCallback, FALSE );
  }
  
+diff --git a/dlls/user32/user32.spec b/dlls/user32/user32.spec
+--- a/dlls/user32/user32.spec
++++ b/dlls/user32/user32.spec
+@@ -93,7 +93,7 @@
+ 2579 stub @
+ 
+ 2581 stub @
+-2582 stdcall @(ptr ptr ptr ptr) user32_undocumented
++2582 stdcall -noname ScheduleDispatchNotification(ptr)
+ 
+ 2584 stub @
+ 2585 stub @
