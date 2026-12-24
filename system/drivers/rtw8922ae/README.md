@@ -42,9 +42,10 @@ registri, caricamento del firmware, buffer, anelli PCIe e descrittori diversi.
   regione): senza, non va fatta trasmettere;
 - `bb_wrap_init`, `ch_info_init` e gli algoritmi di `rtw89_phy_dm_init` (DIG,
   CFO, EDCCA, diversità d'antenna);
-- trasmissione (WD, `rtw89_core_fill_txdesc_v2`) e ricezione dei frame
-  (`rtw89_core_query_rxdesc_v2`), controllo del tag dei buffer, gli anelli TX
-  dei dati, interrupt;
+- l'uso degli anelli di trasmissione: descrittori (WD v2), anelli dei dati e
+  della gestione, rapporti di rilascio e controllo del tag dei buffer ci sono
+  (`src/desc.rs`, `src/pci.rs`), ma nessun frame viene ancora mandato; gli
+  interrupt;
 - i comandi H2C di una stazione (tabella CMAC G7, tabella DMAC v2, CAM degli
   indirizzi, join info, pausa dei MAC-id, adattamento di velocità, BA e
   security CAM), la registrazione della radio, scansione e collegamento;
@@ -56,7 +57,6 @@ registri, caricamento del firmware, buffer, anelli PCIe e descrittori diversi.
   l'efuse, spegne e lo ricarica all'avvio dell'interfaccia;
 - le code di ricezione hanno meno voci, niente interrupt (si interrogano), e
   la mitigazione degli interrupt non è impostata;
-- il tag dei buffer ricevuti non è controllato;
 - con la scheda lasciata accesa si spegne prima di riaccendere.
 
 ## Test sul PC di sviluppo

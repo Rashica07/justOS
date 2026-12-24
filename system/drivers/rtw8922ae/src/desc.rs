@@ -136,7 +136,7 @@ pub fn wd_page(out: &mut [u8], desc: &TxDesc, seq: u16, len: usize, dma: u64) ->
     }
     out[at - WP_INFO_LEN..at].fill(0);
     out[at - WP_INFO_LEN..at - WP_INFO_LEN + 2].copy_from_slice(&(seq | 1 << 15).to_le_bytes());
-    for (i, e) in out[at..end].chunks_exact_mut(ADDR_INFO_LEN).enumerate() {
+    for (i, e) in out[at..end].as_chunks_mut::<ADDR_INFO_LEN>().0.iter_mut().enumerate() {
         let from = i * ADDR_INFO_MAX;
         let part = (len - from).min(ADDR_INFO_MAX);
         let dma = dma + from as u64;
@@ -239,7 +239,7 @@ pub struct Rpp {
 pub fn rpps(buf: &[u8]) -> impl Iterator<Item = Rpp> + '_ {
     let end = le32(buf, 0).map_or(0, |w| (w & 0x3FFF) as usize).min(buf.len());
     let body = rx(buf).and_then(|p| buf.get(p.at..end)).unwrap_or(&[]);
-    body.chunks_exact(4).filter_map(|c| le32(c, 0)).map(|w| Rpp {
+    body.as_chunks::<4>().0.iter().map(|c| u32::from_le_bytes(*c)).map(|w| Rpp {
         seq: (w >> 16) & 0x7FFF,
         qsel: (w >> 8) & 0x1F,
         status: (w >> 13) & 0x7,

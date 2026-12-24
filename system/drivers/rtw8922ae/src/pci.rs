@@ -1,7 +1,6 @@
-//! The PCIe side (pci_be.c, pci.c): the rings the bring-up needs (the
-//! firmware command channel 12, the receive queue for the firmware's
-//! messages and the release report queue), the set-up before the firmware
-//! download and after the MAC.
+//! The PCIe side (pci_be.c, pci.c): the rings (data, management and the
+//! firmware commands to send, the receive queue and the release reports),
+//! the set-up before the firmware download and after the MAC.
 
 use crate::{Chip, Fail};
 use alloc::vec::Vec;
@@ -11,9 +10,70 @@ use rtw8922a::regs::*;
 
 const H2C_ENTRIES: u32 = 32;
 const H2C_BUF: usize = 4096;
-const RXQ_ENTRIES: u32 = 32;
-const RPQ_ENTRIES: u32 = 8;
+const FRAME_ENTRIES: u32 = 64;
+const IDLE_ENTRIES: u32 = 16;
+/// A frame's buffer: its WD page, then the frame.
+const FRAME_BUF: usize = 4096;
+const FRAME_AT: usize = desc::WD_PAGE_LEN;
+const RXQ_ENTRIES: u32 = 256;
+const RPQ_ENTRIES: u32 = 64;
 const RX_BUF: usize = 11454 + 40 + 4;
+
+/// A transmit ring: the buffer descriptors, and a buffer for each. A
+/// firmware command is over when the card read its descriptor; a frame's
+/// buffer stays busy until its release report.
+struct TxRing {
+    ch: u32,
+    bd: Dma,
+    len: u32,
+    wp: u32,
+    bufs: Vec<Dma>,
+    busy: Vec<bool>,
+}
+
+impl TxRing {
+    /// Channel `ch`; `buf` 0 for a channel that is never used.
+    fn new(ch: u32, len: u32, buf: usize) -> Option<TxRing> {
+        let mut bufs = Vec::new();
+        for _ in 0..if buf == 0 { 0 } else { len } {
+            bufs.push(Dma::new(buf)?);
+        }
+        let busy = alloc::vec![false; bufs.len()];
+        Some(TxRing { ch, bd: Dma::new(len as usize * 8)?, len, wp: 0, bufs, busy })
+    }
+
+    /// The channel's index register: the card's index in bits 27:16.
+    fn idx(&self) -> u32 {
+        R_BE_CH0_TXBD_IDX_V1 + self.ch * 4
+    }
+
+    fn free(&self, chip: &Chip) -> u32 {
+        let hw = (chip.r32(self.idx()) & TXBD_HW_IDX_MASK) >> 16;
+        if hw < self.len {
+            desc::ring_free(self.len, self.wp, hw)
+        } else {
+            0
+        }
+    }
+
+    /// Gives the card the first `len` bytes of the next buffer.
+    fn push(&mut self, chip: &Chip, len: usize) {
+        let at = self.wp as usize * 8;
+        let bd = desc::txbd(len, self.bufs[self.wp as usize].phys());
+        self.bd.as_mut_slice()[at..at + 8].copy_from_slice(&bd);
+        self.wp = (self.wp + 1) % self.len;
+        core::sync::atomic::fence(core::sync::atomic::Ordering::SeqCst);
+        chip.w16(self.idx(), self.wp);
+    }
+
+    fn program(&mut self, chip: &Chip) {
+        self.wp = 0;
+        self.busy.fill(false);
+        chip.w16(R_BE_CH0_TXBD_NUM_V1 + self.ch * 2, self.len);
+        chip.w32(R_BE_CH0_TXBD_DESA_L_V1 + self.ch * 8, self.bd.phys() as u32);
+        chip.w32(R_BE_CH0_TXBD_DESA_H_V1 + self.ch * 8, (self.bd.phys() >> 32) as u32);
+    }
+}
 
 struct RxRing {
     num: u32,
@@ -23,6 +83,8 @@ struct RxRing {
     bd: Dma,
     bufs: Vec<Dma>,
     wp: u32,
+    /// The tag of the buffer taken last (0: none since the reset).
+    tag: u32,
 }
 
 impl RxRing {
@@ -34,32 +96,54 @@ impl RxRing {
             bd.as_mut_slice()[i * 8..i * 8 + 8].copy_from_slice(&desc::rxbd(RX_BUF, b.phys()));
             bufs.push(b);
         }
-        Some(RxRing { num: regs.0, idx: regs.1, desa_l: regs.2, desa_h: regs.3, bd, bufs, wp: len - 1 })
+        Some(RxRing { num: regs.0, idx: regs.1, desa_l: regs.2, desa_h: regs.3, bd, bufs, wp: len - 1, tag: 0 })
     }
 
     fn len(&self) -> u32 {
         self.bufs.len() as u32
     }
+
+    /// The card moves its index before the buffer's first word may be seen:
+    /// waits for the word with the next tag (rtw89_pci_sync_skb_for_cpu,
+    /// rtw89_pci_validate_rx_tag, as many tries).
+    fn ready(&mut self, slot: usize) -> bool {
+        let want = desc::next_tag(self.tag);
+        for _ in 0..1000 {
+            self.tag = desc::rx_tag(&self.bufs[slot].read::<[u8; 4]>(0));
+            if self.tag == want {
+                core::sync::atomic::fence(core::sync::atomic::Ordering::SeqCst);
+                return true;
+            }
+            core::hint::spin_loop();
+        }
+        // The next one is expected after the tag seen, as rtw89 does.
+        false
+    }
 }
 
 pub struct Rings {
-    bd: Dma,
-    bufs: Vec<Dma>,
-    wp: u32,
+    data: TxRing,
+    mgmt: TxRing,
+    fwcmd: TxRing,
+    /// The channels rtw89 sets up and this driver leaves empty.
+    idle: Vec<TxRing>,
     rxq: RxRing,
     rpq: RxRing,
+    /// Buffers whose tag never came.
+    pub bad_tags: u32,
 }
 
 impl Rings {
     pub fn new() -> Option<Rings> {
-        let mut bufs = Vec::new();
-        for _ in 0..H2C_ENTRIES {
-            bufs.push(Dma::new(H2C_BUF)?);
+        let mut idle = Vec::new();
+        for ch in (1..12).filter(|&ch| ch != desc::CH_B0MG) {
+            idle.push(TxRing::new(ch, IDLE_ENTRIES, 0)?);
         }
         Some(Rings {
-            bd: Dma::new(H2C_ENTRIES as usize * 8)?,
-            bufs,
-            wp: 0,
+            data: TxRing::new(desc::CH_ACH0, FRAME_ENTRIES, FRAME_BUF)?,
+            mgmt: TxRing::new(desc::CH_B0MG, FRAME_ENTRIES, FRAME_BUF)?,
+            fwcmd: TxRing::new(12, H2C_ENTRIES, H2C_BUF)?,
+            idle,
             rxq: RxRing::new(
                 RXQ_ENTRIES,
                 (R_BE_RXQ0_RXBD_NUM_V1, R_BE_RXQ0_RXBD_IDX_V1, R_BE_RXQ0_RXBD_DESA_L_V1, R_BE_RXQ0_RXBD_DESA_H_V1),
@@ -68,51 +152,84 @@ impl Rings {
                 RPQ_ENTRIES,
                 (R_BE_RPQ0_RXBD_NUM_V1, R_BE_RPQ0_RXBD_IDX_V1, R_BE_RPQ0_RXBD_DESA_L_V1, R_BE_RPQ0_RXBD_DESA_H_V1),
             )?,
+            bad_tags: 0,
         })
     }
 
     /// Sends a firmware command (`fwdl` false, `data` starting with the H2C
     /// header) or a piece of firmware on channel 12.
     pub fn send(&mut self, chip: &Chip, data: &[u8], fwdl: bool) -> Result<(), Fail> {
-        if desc::FWCMD_DESC_LEN + data.len() > H2C_BUF {
+        let r = &mut self.fwcmd;
+        let len = desc::FWCMD_DESC_LEN + data.len();
+        if len > H2C_BUF {
             return Err(Fail("command too long", data.len() as u32));
         }
-        let next = (self.wp + 1) % H2C_ENTRIES;
-        // The card's index is in bits 27:16; a full ring would reuse a
-        // buffer the card still reads.
-        chip.poll(R_BE_CH12_TXBD_IDX_V1, 500, |v| (v & TXBD_HW_IDX_MASK) >> 16 != next)?;
-        let buf = &self.bufs[self.wp as usize];
-        let b = buf.as_mut_slice();
+        // A full ring would reuse a buffer the card still reads.
+        let next = (r.wp + 1) % r.len;
+        chip.poll(r.idx(), 500, |v| (v & TXBD_HW_IDX_MASK) >> 16 != next)?;
+        let b = r.bufs[r.wp as usize].as_mut_slice();
         b[..desc::FWCMD_DESC_LEN].copy_from_slice(&desc::fwcmd(data.len(), fwdl));
-        b[desc::FWCMD_DESC_LEN..desc::FWCMD_DESC_LEN + data.len()].copy_from_slice(data);
-        let at = self.wp as usize * 8;
-        let bd = desc::txbd(desc::FWCMD_DESC_LEN + data.len(), buf.phys());
-        self.bd.as_mut_slice()[at..at + 8].copy_from_slice(&bd);
-        self.wp = next;
-        core::sync::atomic::fence(core::sync::atomic::Ordering::SeqCst);
-        chip.w16(R_BE_CH12_TXBD_IDX_V1, self.wp);
+        b[desc::FWCMD_DESC_LEN..len].copy_from_slice(data);
+        r.push(chip, len);
         Ok(())
     }
 
     /// Waits until the card has read every command.
     pub fn flush(&self, chip: &Chip) -> Result<(), Fail> {
-        let wp = self.wp;
-        chip.poll(R_BE_CH12_TXBD_IDX_V1, 500, |v| (v & TXBD_HW_IDX_MASK) >> 16 == wp)?;
+        let wp = self.fwcmd.wp;
+        chip.poll(self.fwcmd.idx(), 500, |v| (v & TXBD_HW_IDX_MASK) >> 16 == wp)?;
         Ok(())
     }
 
-    /// Takes what the card put in the receive queue and calls `c2h` for the
-    /// firmware's messages; empties the release report queue.
-    pub fn receive(&mut self, chip: &Chip, mut c2h: impl FnMut(&[u8])) {
-        for (which, r) in [&mut self.rxq, &mut self.rpq].into_iter().enumerate() {
+    /// Queues a frame (rtw89_pci_tx_write); false when the ring is full or
+    /// the frame does not fit a buffer. Not called yet: nothing may go on
+    /// the air before the transmit power is set.
+    #[allow(dead_code)]
+    pub fn send_frame(&mut self, chip: &Chip, d: &desc::TxDesc, frame: &[u8]) -> bool {
+        let r = if d.ch_dma == desc::CH_B0MG { &mut self.mgmt } else { &mut self.data };
+        let slot = r.wp as usize;
+        if frame.len() > FRAME_BUF - FRAME_AT || r.busy[slot] || r.free(chip) == 0 {
+            return false;
+        }
+        let at = r.bufs[slot].phys() + FRAME_AT as u64;
+        let b = r.bufs[slot].as_mut_slice();
+        b[FRAME_AT..FRAME_AT + frame.len()].copy_from_slice(frame);
+        let Some(n) = desc::wd_page(&mut b[..FRAME_AT], d, slot as u16, frame.len(), at) else {
+            return false;
+        };
+        r.busy[slot] = true;
+        r.push(chip, n);
+        true
+    }
+
+    /// Takes what the card put in the receive queue and calls `f` with each
+    /// packet and its payload; frees the buffers of the frames sent.
+    pub fn receive(&mut self, chip: &Chip, mut f: impl FnMut(&desc::RxPacket, &[u8])) {
+        let Rings { data, mgmt, rxq, rpq, bad_tags, .. } = self;
+        for (which, r) in [rxq, rpq].into_iter().enumerate() {
             let hw = (chip.r32(r.idx) & TXBD_HW_IDX_MASK) >> 16;
             let n = desc::rx_filled(hw, r.wp, r.len());
             for i in 1..=n {
                 let slot = ((r.wp + i) % r.len()) as usize;
+                if !r.ready(slot) {
+                    *bad_tags += 1;
+                    continue;
+                }
+                let buf = r.bufs[slot].as_slice();
                 if which == 0 {
-                    let buf = r.bufs[slot].as_mut_slice();
-                    if let Some(p) = desc::rx(buf).filter(|p| p.kind == desc::RX_C2H) {
-                        c2h(&buf[p.at..p.at + p.len]);
+                    if let Some(p) = desc::rx(buf) {
+                        f(&p, &buf[p.at..p.at + p.len]);
+                    }
+                    continue;
+                }
+                for p in desc::rpps(buf) {
+                    let ring = match p.qsel {
+                        desc::QSEL_B0_MGMT => &mut *mgmt,
+                        desc::QSEL_BE => &mut *data,
+                        _ => continue,
+                    };
+                    if let Some(b) = ring.busy.get_mut(p.seq as usize) {
+                        *b = false;
                     }
                 }
             }
@@ -123,18 +240,22 @@ impl Rings {
         }
     }
 
-    /// rtw89_pci_ops_reset: the rings' size and address.
+    /// rtw89_pci_reset_trx_rings: the rings' size and address, and the
+    /// selectors of the frames' high address bits (rtw89_pci_init_wp_16sel).
     fn program(&mut self, chip: &Chip) {
-        self.wp = 0;
-        chip.w16(R_BE_CH12_TXBD_NUM_V1, H2C_ENTRIES);
-        chip.w32(R_BE_CH12_TXBD_DESA_L_V1, self.bd.phys() as u32);
-        chip.w32(R_BE_CH12_TXBD_DESA_H_V1, (self.bd.phys() >> 32) as u32);
+        for r in [&mut self.data, &mut self.mgmt, &mut self.fwcmd].into_iter().chain(&mut self.idle) {
+            r.program(chip);
+        }
         for r in [&mut self.rxq, &mut self.rpq] {
             r.wp = r.len() - 1;
+            r.tag = 0;
             chip.w16(r.num, r.len());
             chip.w32(r.desa_l, r.bd.phys() as u32);
             chip.w32(r.desa_h, (r.bd.phys() >> 32) as u32);
             chip.w16(r.idx, r.wp);
+        }
+        for i in (0..16).step_by(4) {
+            chip.w32(R_BE_WP_ADDR_H_SEL0_3_V1 + i, u32::from_le_bytes([0, 1, 2, 3]) + i * 0x0101_0101);
         }
     }
 }

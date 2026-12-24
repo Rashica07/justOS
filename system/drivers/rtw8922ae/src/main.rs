@@ -317,12 +317,18 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> boo
 fn count_c2h(chip: &Chip, rings: &mut pci::Rings) -> u32 {
     justdrv::sleep_ms(20);
     let mut n = 0;
-    rings.receive(chip, |m| {
+    rings.receive(chip, |p, m| {
+        if p.kind != rtw8922a::desc::RX_C2H {
+            return;
+        }
         n += 1;
         if n <= 4 {
             justdrv::info!("C2H: {:02x?}", &m[..m.len().min(12)]);
         }
     });
+    if rings.bad_tags > 0 {
+        justdrv::warn!("{} receive buffers with an unexpected tag", rings.bad_tags);
+    }
     n
 }
 
