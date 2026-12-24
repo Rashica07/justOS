@@ -14,6 +14,7 @@
 extern crate alloc;
 
 pub mod b8851;
+pub mod b8852bt;
 pub mod desc;
 pub mod h2c;
 pub mod phytbl;
@@ -390,6 +391,24 @@ mod tests {
         }
         // No tables in the file: they come from rtw8851b_tables.bin.
         assert!(elements(&f).is_empty());
+    }
+
+    #[test]
+    fn shipped_firmware_8852bt() {
+        let f = file("firmware/rtw8852bt_fw.bin").expect("firmware/rtw8852bt_fw.bin");
+        assert_eq!(f.len(), 1_078_650);
+        let (e, data) = select_kind(&f, 1, true).unwrap();
+        assert_eq!((e.cv, e.kind), (0, TYPE_NORMAL_CE));
+        let img = parse(data).unwrap();
+        std::println!("v{:?}, {} sections", img.version, img.sections.len());
+        for s in &img.sections {
+            assert_eq!(parts(s).map(|(_, n)| n).sum::<usize>(), s.len);
+        }
+        // The tables the driver reads are elements of the file.
+        let ids: Vec<u32> = elements(&f).iter().map(|e| e.id).collect();
+        for id in [phytbl::ELM_BB_REG, phytbl::ELM_RADIO_A, phytbl::ELM_RADIO_B, phytbl::ELM_RF_NCTL] {
+            assert_eq!(ids.iter().filter(|&&i| i == id).count(), 1, "element {id}");
+        }
     }
 
     #[test]

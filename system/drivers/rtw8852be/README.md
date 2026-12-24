@@ -2,7 +2,8 @@
 
 Il driver delle schede Wi-Fi Realtek RTL8852BE (PCI `10ec:b852`,
 `10ec:b85b`), RTL8852CE (Wi-Fi 6E, PCI `10ec:c852`), RTL8852AE (PCI
-`10ec:8852`, `10ec:a85a`) e RTL8851BE (una sola antenna, PCI `10ec:b851`).
+`10ec:8852`, `10ec:a85a`), RTL8851BE (una sola antenna, PCI `10ec:b851`) e
+RTL8852BE-VT, cioè RTL8852BT (PCI `10ec:b520`).
 **Non è provato su hardware.** Tutti i passi sono scritti; ognuno scrive nel
 registro cosa ha fatto, così un avvio sulla scheda vera dice dove si ferma.
 
@@ -89,7 +90,9 @@ minuto, una riga `radio:` con i frame ricevuti e mandati.
   Il codice è riscritto in Rust, nessuna riga copiata. Per l'RTL8851BE
   anche `rtw8851b.c`, `rtw8851b_rfk.c`, `rtw8851b_table.c`, `rtw8851be.c` e
   `util.h` del tag v6.18, Copyright(c) 2022-2023 Realtek Corporation, stessa
-  doppia licenza (usati con la BSD-3-Clause).
+  doppia licenza (usati con la BSD-3-Clause); per l'RTL8852BT
+  `rtw8852bt.c`, `rtw8852bt_rfk.c` e `rtw8852bte.c`, Copyright(c) 2024
+  Realtek Corporation, idem.
 - **Firmware.** `firmware/rtw8852b_fw-2.bin` è il file di linux-firmware
   (`rtw89/rtw8852b_fw-2.bin`, sha256 `0b8b054e…87aaba`), non modificato.
   Licenza: `firmware/LICENCE.rtlwifi_firmware.txt` (ridistribuibile solo in
@@ -100,6 +103,9 @@ minuto, una riga `radio:` con i frame ricevuti e mandati.
   `945c854d…4eee170b`), con la stessa licenza.
   `firmware/rtw8851b_tables.bin` (23612 byte) contiene i dati di
   `rtw8851b_table.c`, riordinati in binario da uno script.
+- **RTL8852BT.** `firmware/rtw8852bt_fw.bin` è `rtw89/rtw8852bt_fw.bin` di
+  linux-firmware, non modificato (1078650 byte, sha256 `74aa34f5…f044a331`), con la
+  stessa licenza.
 - **RTL8852AE.** `firmware/rtw8852a_fw.bin` è `rtw89/rtw8852a_fw.bin` di
   linux-firmware (sha256 `7eb1fe45…d04b0159`), non modificato, con la
   stessa licenza. `firmware/rtw8852a_tables.bin` contiene i dati delle
@@ -134,6 +140,23 @@ Mancano, come per gli altri chip, le calibrazioni e le tabelle della
 potenza, e anche le correzioni di guadagno (tabella `bb_reg_gain` ed
 efuse). Il passo 3 e le righe di registro sono gli stessi degli altri chip
 (al passo 14 il percorso B risulta zero). **Non è provata su hardware.**
+
+## RTL8852BE-VT (RTL8852BT)
+
+La `10ec:b520` è quasi un'8852B; le differenze vengono da `rtw8852bt.c`,
+`rtw8852bt_rfk.c`, `rtw8852bte.c`, `rtw8852b_common.c` e `mac.c` di rtw89,
+Linux **v6.18**:
+
+- accensione e spegnimento propri (regolatore always-on, nessun valore del
+  regolatore analogico);
+- buffer di 458752 byte con le sue quote DLE e il suo controllo di flusso,
+  clock dell'AXI DMA, reset del blocco di ricezione;
+- firmware `rtw8852bt_fw.bin` (immagine "CE"), con le tabelle di BB, radio
+  A/B e NCTL al suo interno;
+- canale a 20 MHz: ADC e banda stretta propri, spuria a 5760 MHz, aggancio
+  del sintetizzatore con il suo trigger.
+
+Mancano le stesse cose degli altri chip. **Non è provata su hardware.**
 
 ## RTL8852CE
 

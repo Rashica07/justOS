@@ -14,8 +14,8 @@ use crate::{
     XTAL_SI_WL_RFC_S0, XTAL_SI_WL_RFC_S1,
 };
 use rtw8852b_fw::quota::{
-    hfc_ch_reg, hfc_ch_unused, hfc_ctrl_mix, Dle, HFC_CH, HFC_CH_51B, HFC_CH_A, HFC_CH_C, HFC_PREC, HFC_PUB, HFC_PUB_51B, HFC_PUB_A,
-    HFC_PUB_C, SCC, SCC_51B, SCC_A, SCC_C,
+    hfc_ch_reg, hfc_ch_unused, hfc_ctrl_mix, Dle, HFC_CH, HFC_CH_51B, HFC_CH_A, HFC_CH_BT, HFC_CH_C, HFC_PREC, HFC_PUB, HFC_PUB_51B, HFC_PUB_A,
+    HFC_PUB_BT, HFC_PUB_C, SCC, SCC_51B, SCC_A, SCC_BT, SCC_C,
 };
 
 const DMAC_CLK_EN: usize = 0x8404;
@@ -106,6 +106,8 @@ impl Chip {
             &SCC_C
         } else if self.b1 {
             &SCC_51B
+        } else if self.bt {
+            &SCC_BT
         } else {
             &SCC
         }
@@ -130,6 +132,11 @@ impl Chip {
         self.set32(WLRF_CTRL, AFC_AFEDIG);
         self.clr32(WLRF_CTRL, AFC_AFEDIG);
         self.set32(WLRF_CTRL, AFC_AFEDIG);
+        if self.bt {
+            // AFE_OFF_CTRL1: both LDOs' voltage.
+            self.mask32(0x0444, 0x3 << 21, 1);
+            self.mask32(0x0444, 0x3 << 24, 1);
+        }
         self.xtal_write(XTAL_SI_WL_RFC_S0, 0xC7, 0xFF)?;
         self.xtal_write(XTAL_SI_WL_RFC_S1, 0xC7, 0xFF)?;
         self.r.write8(PHYREG_SET, 0xE);
@@ -156,7 +163,9 @@ impl Chip {
         let dmac = [30, 29, 16, 18, 19, 20, 21, 22, 24, 25, 27, 28, 31].iter().fold(crprt, |a, &b| a | bit(b));
         let dclk = [16, 18, 19, 20, 24, 25, 27, 17].iter().fold(0, |a, &b| a | bit(b));
         self.w32(DMAC_FUNC_EN, dmac);
-        self.w32(DMAC_CLK_EN, dclk);
+        // The 8852BT's AXI DMA clock too.
+        let axidma = if self.bt { bit(9) } else { 0 };
+        self.w32(DMAC_CLK_EN, dclk | axidma);
         self.set32(CK_EN, bit(30) | 0x3F);
         self.set32(CMAC_FUNC_EN, bit(31) | bit(30) | bit(29) | bit(28) | 0x3F);
         if !self.c {
@@ -176,6 +185,8 @@ impl Chip {
             (&HFC_CH_C, HFC_PUB_C)
         } else if self.b1 {
             (&HFC_CH_51B, HFC_PUB_51B)
+        } else if self.bt {
+            (&HFC_CH_BT, HFC_PUB_BT)
         } else {
             (&HFC_CH, HFC_PUB)
         };
@@ -288,7 +299,9 @@ impl Chip {
         self.poll("the BA CAM to reset", RESPBA_CAM_CTRL, 50, |v| v & 0x3 == 0)?;
         self.set8(RESPBA_CAM_CTRL, 1 << 2);
         let d = self.r.read16(DLK_PROTECT_CTL) & !(0xF << 4 | 0xFF << 8);
-        self.r.write16(DLK_PROTECT_CTL, d | 15 << 4 | 32 << 8);
+        // And on the 8852BT the receive deadlock's reset.
+        let rst = if self.bt { 1 << 1 } else { 0 };
+        self.r.write16(DLK_PROTECT_CTL, d | 15 << 4 | 32 << 8 | rst);
         let r = self.r.read8(RCR) & !0xF;
         self.r.write8(RCR, r | 1);
         if self.a && self.cv == 2 {

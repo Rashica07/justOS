@@ -220,6 +220,49 @@ pub const HFC_CH_51B: [HfcCh; 12] = {
 pub const HFC_PUB_51B: (u32, u32, u32, u32) = (448, 0, 448, 0);
 
 // ---------------------------------------------------------------------------
+// RTL8852BT (rtw8852bt_dle_mem_pcie): a buffer of 458752 bytes, of which
+// SCC leaves 98304 to the firmware; DLFW: wde_size4, ple_size4, wde_qt4,
+// ple_qt13; SCC: wde_size23, ple_size9, wde_qt23, ple_qt57 and ple_qt59.
+
+pub const FIFO_SIZE_BT: u32 = 458752;
+
+pub const DLFW_BT: Dle = Dle {
+    wde: DleSize { page: 64, lnk: 0, unlnk: 4096 },
+    ple: DleSize { page: 128, lnk: 64, unlnk: 1472 },
+    wde_min: DLFW.wde_min,
+    wde_max: DLFW.wde_max,
+    ple_min: DLFW.ple_min,
+    ple_max: DLFW.ple_max,
+};
+
+const WDE_QT23: WdeQuota = WdeQuota { hif: 958, wcpu: 48, pkt_in: 0, cpu_io: 16 };
+
+pub const SCC_BT: Dle = Dle {
+    wde: DleSize { page: 64, lnk: 1022, unlnk: 2 },
+    ple: DleSize { page: 128, lnk: 2288, unlnk: 16 },
+    wde_min: WDE_QT23,
+    wde_max: WDE_QT23,
+    ple_min: ple12([147, 0, 16, 20, 13, 13, 178, 0, 32, 14, 8, 0]),
+    ple_max: ple12([147, 0, 32, 20, 1860, 13, 2025, 0, 1879, 14, 24, 0]),
+};
+
+/// rtw8852bt_hfc_chcfg_pcie.
+pub const HFC_CH_BT: [HfcCh; 12] = {
+    let mut c = [HfcCh { min: 0, max: 0, grp: 0 }; 12];
+    let mut i = 0;
+    while i < 4 {
+        c[i] = HfcCh { min: 16, max: 742, grp: 0 };
+        i += 1;
+    }
+    c[8] = HfcCh { min: 15, max: 743, grp: 0 };
+    c[9] = c[8];
+    c
+};
+
+/// rtw8852bt_hfc_pubcfg_pcie.
+pub const HFC_PUB_BT: (u32, u32, u32, u32) = (958, 0, 958, 0);
+
+// ---------------------------------------------------------------------------
 // RTL8852C (rtw8852c_dle_mem_pcie: wde_size19/ple_size19/ple_qt46/ple_qt47
 // for the download, wde_size4/ple_size3/wde_qt4/ple_qt44/ple_qt45 for SCC).
 
@@ -437,6 +480,19 @@ mod tests {
         assert_eq!(hfc_ch_reg(HFC_CH_51B[3]), 5 | 343 << 16);
         assert_eq!(hfc_ch_reg(HFC_CH_51B[9]), 4 | 344 << 16);
         assert_eq!(HFC_CH_51B[10].max, 0);
+    }
+
+    #[test]
+    fn rtl8852bt() {
+        assert_eq!(DLFW_BT.used(), FIFO_SIZE_BT);
+        assert_eq!(SCC_BT.used(), FIFO_SIZE_BT - SCC_RSVD);
+        assert_eq!(SCC_BT.pktbuf(), [(0, 0, 1022), (1, 8, 2288)]);
+        let (wde, ple) = SCC_BT.quota_regs(None);
+        assert_eq!(wde, [958 | 958 << 16, 48 | 48 << 16, 0, 16 | 16 << 16]);
+        assert_eq!((ple[4], ple[6], ple[8]), (13 | 1860 << 16, 178 | 2025 << 16, 32 | 1879 << 16));
+        assert_eq!(hfc_ch_reg(HFC_CH_BT[0]), 16 | 742 << 16);
+        assert_eq!(hfc_ch_reg(HFC_CH_BT[8]), 15 | 743 << 16);
+        assert_eq!(HFC_CH_BT[4].max, 0);
     }
 
     #[test]
