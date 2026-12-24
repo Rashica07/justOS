@@ -24,5 +24,16 @@ shot winuicomp2
 wait 35
 serial ./sh -c "echo wclog; grep -a -v -E 'winediag|init_peb|find_builtin|AlpcGetHeaderSize|AlpcGetMessageAttribute|AlpcInitializeMess|GetCurrentProcessorNumberEx|EtwEventSetInformation' /home/wc.log | uniq | tail -n 230 | cut -c1-210"
 wait 20
+# The same with every call of its input and message threads: what the thread that
+# wakes itself (function 2582) does before the first time, and after.
+serial cd sys:/usr/lib/wine
+serial ./wine64 reg add "HKCU\Software\Wine\Debug" /v RelayFromInclude /d "CoreMessagingXP.dll;Microsoft.InputStateManager.dll;dwmcorei.dll" /f
+wait 5
+serial cd sys:/usr/bin
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,+relay ./wine64 'Z:\home\winuicomp.exe' 'Z:\home\wsdk\runtimes-framework\win-x64\native' 2>&1 >/home/wc2.txt | head -c 60000000 >/home/relay.log; echo relay-ended"
+until 100 relay-ended
+serial ./sh -c "t=$(grep -a -m 1 user32.2582 /home/relay.log | cut -c1-4); grep -a ^$t /home/relay.log | grep -a -v -E 'CriticalSection|SRWLock|Heap|LastError|LastWin32|mem(set|cpy|move|cmp)|TlsGet|FlsGet|QueryPerf|GetCurrentThreadId|GetCurrentProcess|EventWrite|EtwEvent|SList|Interlocked|__|malloc|free|InitOnce|RunOnce|GetProcAddress|GetTickCount|SystemTime|wcs|str|find_builtin|purecall|TlsSet|FlsSet|onexit|EncodePointer|ActivationContext' >/home/relay2.log; n=$(grep -a -n -m 1 user32.2582 /home/relay2.log | cut -d: -f1); echo wakes $t at $n of $(wc -l </home/relay2.log); head -n $((n+170)) /home/relay2.log | tail -n 420 | cut -c1-190; echo ...; tail -n 60 /home/relay2.log | cut -c1-190; echo wakes-ended"
+until 200 wakes-ended
+wait 5
 serial shutdown
 wait 20
