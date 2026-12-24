@@ -248,6 +248,44 @@ static void own_messages(void)
     DestroyWindow(hwnd);
 }
 
+/* A window that is being destroyed says so to its procedure, and to its parent's. */
+static BOOL (WINAPI *in_destroy)(HWND);
+static HWND ending_child;
+static int ending_seen;
+
+static LRESULT CALLBACK ending_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
+{
+    if (msg == WM_DESTROY && in_destroy(hwnd)) ending_seen |= hwnd == ending_child ? 1 : 2;
+    if (msg == WM_NCDESTROY && in_destroy(hwnd)) ending_seen |= hwnd == ending_child ? 4 : 8;
+    if (msg == WM_PARENTNOTIFY && LOWORD(wp) == WM_DESTROY && in_destroy((HWND)lp) && !in_destroy(hwnd)) ending_seen |= 16;
+    if (msg == WM_USER && in_destroy(hwnd)) ending_seen |= 32;
+    return DefWindowProcW(hwnd, msg, wp, lp);
+}
+
+static void ending_windows(void)
+{
+    WNDCLASSW cls = {0};
+    HWND parent;
+
+    in_destroy = (void *)GetProcAddress(GetModuleHandleW(L"user32.dll"), "IsWindowInDestroy");
+    ok(!!in_destroy, "IsWindowInDestroy is there");
+    if (!in_destroy) return;
+    cls.lpfnWndProc = ending_proc;
+    cls.hInstance = GetModuleHandleW(NULL);
+    cls.lpszClassName = L"ending";
+    RegisterClassW(&cls);
+    parent = CreateWindowW(L"ending", L"", WS_POPUP, 0, 0, 10, 10, 0, 0, cls.hInstance, 0);
+    ending_child = CreateWindowW(L"ending", L"", WS_CHILD, 0, 0, 5, 5, parent, 0, cls.hInstance, 0);
+    SendMessageW(parent, WM_USER, 0, 0);
+    ok(!in_destroy(parent) && !in_destroy(ending_child) && !ending_seen, "nothing is being destroyed");
+    DestroyWindow(ending_child);
+    ok(ending_seen == (1 | 4 | 16), "a child is destroyed");
+    ok(in_destroy(ending_child) && !in_destroy(parent), "the child is gone, its parent is not");
+    ending_seen = 0;
+    SendMessageW(parent, WM_CLOSE, 0, 0);
+    ok(ending_seen == (2 | 8), "a window is closed");
+}
+
 int main(void)
 {
     HMODULE nt = GetModuleHandleA("ntdll");
@@ -330,6 +368,7 @@ int main(void)
     ok(ASSOC(a, manual, 13) == 0 && next(13, 0), "the first one still works");
     ports(a, assoc, cancel);
     own_messages();
+    ending_windows();
     printf("wp: %d checks, %d bad\n", checks, bad);
     return bad != 0;
 }

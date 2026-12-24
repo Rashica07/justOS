@@ -186,6 +186,8 @@
 #    cards (WinUI's compositor, before every picture);
 #  - dxgi-zz-frames.patch: a program can wait for the screen's next picture, and
 #    ask to hear when its window is covered (WinUI's compositor does both);
+#  - winui3-windows-zz-in-destroy.patch: a window that is being destroyed says so
+#    (the buttons of WinUI's title bar);
 #  - winui3-windows-zz-ports.patch: the context sent with an ALPC request comes
 #    back with its reply; WINEDEBUG=+alpc shows the messages;
 #  - winui3-windows-waits.patch: a wait completion packet lets its object go
