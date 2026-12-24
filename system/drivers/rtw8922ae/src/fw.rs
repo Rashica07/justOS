@@ -309,6 +309,7 @@ pub fn packets<'a>(img: &'a Image<'_>, s: &'a Section) -> impl Iterator<Item = V
 /// Elements (enum rtw89_fw_element_id).
 pub const ELEMENT_BBMCU0: u32 = 0;
 pub const ELEMENT_BB_REG: u32 = 2;
+pub const ELEMENT_BB_GAIN: u32 = 3;
 pub const ELEMENT_RADIO_A: u32 = 4;
 pub const ELEMENT_RADIO_B: u32 = 5;
 pub const ELEMENT_RF_NCTL: u32 = 8;

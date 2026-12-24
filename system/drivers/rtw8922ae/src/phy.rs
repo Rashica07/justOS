@@ -5,6 +5,7 @@
 
 use crate::pci::Rings;
 use crate::{Chip, Fail};
+use rtw8922a::channel::BbGain;
 use rtw8922a::fw;
 use rtw8922a::h2c;
 use rtw8922a::phytbl::{self, BbOp};
@@ -40,20 +41,20 @@ fn phy1_offset(addr: u32) -> u32 {
 }
 
 impl Chip {
-    fn phy_read(&self, addr: u32) -> u32 {
+    pub(crate) fn phy_read(&self, addr: u32) -> u32 {
         self.r32(CR_BASE + addr)
     }
 
-    fn phy_write(&self, addr: u32, v: u32) {
+    pub(crate) fn phy_write(&self, addr: u32, v: u32) {
         self.w32(CR_BASE + addr, v)
     }
 
-    fn phy_mask(&self, addr: u32, mask: u32, v: u32) {
+    pub(crate) fn phy_mask(&self, addr: u32, mask: u32, v: u32) {
         self.mask32(CR_BASE + addr, mask, v)
     }
 
     /// rtw89_phy_write32_idx with DBCC on.
-    fn phy_mask_at(&self, addr: u32, mask: u32, v: u32, phy: u32) {
+    pub(crate) fn phy_mask_at(&self, addr: u32, mask: u32, v: u32, phy: u32) {
         let addr = if phy == 1 { addr + phy1_offset(addr) } else { addr };
         self.phy_mask(addr, mask, v)
     }
@@ -108,10 +109,11 @@ impl Chip {
     /// The baseband table on both PHYs (rtw89_phy_init_bb_reg; the gain
     /// table only matters once a channel is set and is not read), then
     /// rtw8922a_bb_postinit. Returns the number of entries.
-    pub fn bb_tables(&self, rfe: u8) -> Result<usize, Fail> {
+    pub fn bb_tables(&self, rfe: u8, gain: &mut BbGain) -> Result<usize, Fail> {
         let t = self.table(fw::ELEMENT_BB_REG, rfe)?;
         self.config_bb(&t, 0);
         self.config_bb(&t, 1);
+        gain.parse(&self.table(fw::ELEMENT_BB_GAIN, rfe)?);
         self.bb_postinit(0);
         self.bb_postinit(1);
         Ok(t.len())
@@ -151,10 +153,19 @@ impl Chip {
         self.phy_mask_at(R_UDP_COEEF, B_UDP_COEEF, 1, phy);
     }
 
+    pub(crate) fn rf_direct(&self, path: usize, addr: u32) -> u32 {
+        RF_BASE[path] + ((addr & 0xFF) << 2)
+    }
+
+    /// A wait on a baseband register.
+    pub(crate) fn phy_poll(&self, addr: u32, ms: u64, done: impl FnMut(u32) -> bool) -> Result<u32, Fail> {
+        self.poll(CR_BASE + addr, ms, done)
+    }
+
     /// rtw89_phy_write_rf_v2 with the whole register.
-    fn rf_write(&self, path: usize, addr: u32, data: u32) -> Result<(), Fail> {
+    pub(crate) fn rf_write(&self, path: usize, addr: u32, data: u32) -> Result<(), Fail> {
         if addr & RTW89_RF_ADDR_ADSEL_MASK != 0 {
-            self.phy_mask(RF_BASE[path] + ((addr & 0xFF) << 2), RFREG_MASK, data);
+            self.phy_mask(self.rf_direct(path, addr), RFREG_MASK, data);
             self.udelay(1);
             return Ok(());
         }
@@ -211,6 +222,7 @@ impl Chip {
         // MLO_1_PLUS_1_1RF: the mode rtw89 starts in (both MAC bands), until
         // a channel context selects one link.
         self.ctrl_mlo(false);
+        self.rfk_hw_init()?;
         // rtw89_phy_preinit_rf_nctl_be.
         for (reg, mask, v) in [
             (R_GOTX_IQKDPK_C0, B_GOTX_IQKDPK, 0x3),

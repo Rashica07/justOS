@@ -62,6 +62,16 @@ impl Chip {
         Ok(())
     }
 
+    /// rtw89_mac_read_xtal_si_be.
+    pub fn xtal_si_r(&self, addr: u32) -> Result<u32, Fail> {
+        let v = addr << B_BE_WL_XTAL_SI_ADDR_MASK.trailing_zeros()
+            | XTAL_SI_NORMAL_READ << B_BE_WL_XTAL_SI_MODE_MASK.trailing_zeros()
+            | B_BE_WL_XTAL_SI_CMD_POLL;
+        self.w32(R_BE_WLAN_XTAL_SI_CTRL, v);
+        self.poll(R_BE_WLAN_XTAL_SI_CTRL, 50, |v| v & B_BE_WL_XTAL_SI_CMD_POLL == 0)?;
+        Ok(self.r8(R_BE_WLAN_XTAL_SI_CTRL + 1) as u32)
+    }
+
     /// rtw8922a_pwr_on_func.
     pub fn pwr_on_func(&self, cv: u8) -> Result<(), Fail> {
         let c = self;

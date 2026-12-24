@@ -27,13 +27,16 @@
 extern crate alloc;
 
 use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, E_NOMEM, RES_MEMORY};
+use rtw8922a::channel::{BbGain, Chan};
 use rtw8922a::efuse;
 use rtw8922a::fw::Secure;
 use rtw8922a::h2c;
 use rtw8922a::quota;
 use rtw8922a::regs::*;
 
+mod chan;
 mod fwdl;
+mod gainreg;
 mod mac;
 mod pci;
 mod phy;
@@ -277,7 +280,8 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> boo
 
     // 10-12. Baseband and radio. rtw89_chip_reset_bb_rf does nothing on
     // this generation.
-    match chip.bb_tables(rfe) {
+    let mut gain = BbGain::default();
+    match chip.bb_tables(rfe, &mut gain) {
         Ok(n) => justdrv::info!("stage 10: {n} baseband table entries written to both PHYs"),
         Err(e) => {
             warn(10, "baseband tables", e);
@@ -296,6 +300,15 @@ fn bring_up(chip: &Chip, rings: &mut pci::Rings, secure: Option<&Secure>) -> boo
         return false;
     }
     justdrv::info!("stage 12: baseband set up; {} messages from the firmware", count_c2h(chip, rings));
+
+    // 13. Both radio paths, then channel 1 in the single link mode.
+    chip.cfg_txrx_path(false);
+    let Some(chan) = Chan::new(1) else { return false };
+    if let Err(e) = chip.set_channel(chan, &gain) {
+        warn(13, "channel setting", e);
+        return false;
+    }
+    justdrv::info!("stage 13: tuned to channel {} ({} MHz)", chan.num, chan.freq);
     true
 }
 
@@ -375,7 +388,7 @@ fn probe(dev: &DeviceInfo) -> Status {
     let up = bring_up(&chip, &mut rings, secure.as_ref());
     if up {
         justdrv::warn!(
-            "stopping here: setting a channel is not written, so no Wi-Fi radio is registered for this card (see the driver's README)"
+            "stopping here: frames are not sent or received, so no Wi-Fi radio is registered for this card (see the driver's README)"
         );
     }
     // The DMA stopped before the rings are freed.

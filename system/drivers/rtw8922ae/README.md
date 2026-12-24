@@ -2,9 +2,9 @@
 
 Driver per le schede PCIe `10ec:8922` e `10ec:892b`. **Non è provato su
 hardware reale** e **non registra una radio Wi-Fi**: porta la scheda fino al
-caricamento delle tabelle del baseband e della radio, poi si ferma, lo scrive
-nel registro, spegne la scheda e il probe restituisce un errore. Impostare un
-canale non è scritto, quindi non ci sono scansione né collegamento.
+impostazione del canale 1 (20 MHz), poi si ferma, lo scrive nel registro,
+spegne la scheda e il probe restituisce un errore. Trasmissione e ricezione
+dei frame non sono scritte, quindi non ci sono scansione né collegamento.
 
 È un driver a parte da `rtw8852be` perché la generazione del MAC ("BE") ha
 registri, caricamento del firmware, buffer, anelli PCIe e descrittori diversi.
@@ -25,20 +25,29 @@ registri, caricamento del firmware, buffer, anelli PCIe e descrittori diversi.
 9. PCIe dopo il MAC e primi comandi H2C;
 10. tabelle del baseband sui due PHY e `bb_postinit`;
 11. tabelle delle due radio e copia dei registri al firmware;
-12. `bb_sethw` (modalità MLO 2+0) e tabella di controllo IQK/DPK (NCTL).
+12. `bb_sethw` (modalità MLO 1+1, quella di partenza di rtw89), PLL e
+    sintetizzatori (`rtw8922a_rfk_hw_init`) e tabella di controllo IQK/DPK;
+13. percorsi TX/RX (`rtw8922a_bb_cfg_txrx_path`) e canale 1 in modalità
+    MLO 2+0 (`rtw8922a_set_channel_help`, MAC, baseband con i guadagni del
+    file del firmware, RF). Il codice accetta i canali a 20 MHz di 2,4 e
+    5 GHz, ma il driver imposta solo il canale 1.
 
 ## Cosa manca
 
-- il cambio di canale (`rtw8922a_set_channel`, `rtw8922a_set_channel_help`,
-  la parte RF di `rtw8922a_rfk.c`) e la tabella dei guadagni del BB;
+- le correzioni di guadagno di fabbrica dell'efuse
+  (`rtw8922a_set_rx_gain_normal`);
 - le calibrazioni (DACK, RX DCK, IQK, DPK, TSSI, TXGAPK) e i trim di fabbrica
   (`phycap`, 0x1700);
 - la potenza di trasmissione (tabelle del firmware e impostazioni per
   regione): senza, non va fatta trasmettere;
 - `bb_wrap_init`, `ch_info_init` e gli algoritmi di `rtw89_phy_dm_init` (DIG,
   CFO, EDCCA, diversità d'antenna);
-- scansione, stazione, trasmissione (descrittori v2, comandi H2C "G7"),
-  ricezione dei frame, interrupt;
+- trasmissione (WD, `rtw89_core_fill_txdesc_v2`) e ricezione dei frame
+  (`rtw89_core_query_rxdesc_v2`), controllo del tag dei buffer, gli anelli TX
+  dei dati, interrupt;
+- i comandi H2C di una stazione (tabella CMAC G7, tabella DMAC v2, CAM degli
+  indirizzi, join info, pausa dei MAC-id, adattamento di velocità, BA e
+  security CAM), la registrazione della radio, scansione e collegamento;
 - 6 GHz, 40/80/160/320 MHz, MLO, Bluetooth coexistence, risparmio energetico.
 
 ## Differenze da Linux

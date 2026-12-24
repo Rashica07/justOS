@@ -11,6 +11,7 @@
 
 extern crate alloc;
 
+pub mod channel;
 pub mod desc;
 pub mod efuse;
 pub mod fw;
