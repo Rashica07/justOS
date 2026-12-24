@@ -1,0 +1,42 @@
+d3d11: ID3D11Device::GetCreationFlags says how the device was made. WinUI draws only
+with one that was made for BGRA pictures.
+
+diff --git a/dlls/d3d11/d3d11_main.c b/dlls/d3d11/d3d11_main.c
+--- a/dlls/d3d11/d3d11_main.c
++++ b/dlls/d3d11/d3d11_main.c
+@@ -137,6 +137,7 @@
+         return E_FAIL;
+     }
+     d3d_device->d3d11_only = TRUE;
++    d3d_device->creation_flags = flags;
+ 
+     return S_OK;
+ }
+diff --git a/dlls/d3d11/d3d11_private.h b/dlls/d3d11/d3d11_private.h
+--- a/dlls/d3d11/d3d11_private.h
++++ b/dlls/d3d11/d3d11_private.h
+@@ -572,6 +572,7 @@
+     LONG refcount;
+ 
+     BOOL d3d11_only;
++    UINT creation_flags;
+ 
+     struct d3d_device_context_state *state;
+     struct d3d11_device_context immediate_context;
+diff --git a/dlls/d3d11/device.c b/dlls/d3d11/device.c
+--- a/dlls/d3d11/device.c
++++ b/dlls/d3d11/device.c
+@@ -5050,9 +5050,11 @@
+ 
+ static UINT STDMETHODCALLTYPE d3d11_device_GetCreationFlags(ID3D11Device5 *iface)
+ {
+-    FIXME("iface %p stub!\n", iface);
++    struct d3d_device *device = impl_from_ID3D11Device5(iface);
+ 
+-    return 0;
++    TRACE("iface %p.\n", iface);
++
++    return device->creation_flags;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE d3d11_device_GetDeviceRemovedReason(ID3D11Device5 *iface)

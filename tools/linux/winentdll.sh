@@ -188,6 +188,8 @@
 #    ask to hear when its window is covered (WinUI's compositor does both);
 #  - winui3-windows-zz-in-destroy.patch: a window that is being destroyed says so
 #    (the buttons of WinUI's title bar);
+#  - d3d11-zz-creation-flags.patch: a graphics device says how it was made (WinUI
+#    asks before it draws);
 #  - winui3-windows-zz-ports.patch: the context sent with an ALPC request comes
 #    back with its reply; WINEDEBUG=+alpc shows the messages;
 #  - winui3-windows-waits.patch: a wait completion packet lets its object go

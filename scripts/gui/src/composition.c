@@ -325,6 +325,7 @@ int main(void)
             100, 60, rect.right - rect.left, rect.bottom - rect.top, NULL, NULL, class.hInstance, NULL);
     hr_ok(D3D11CreateDevice(NULL, D3D_DRIVER_TYPE_HARDWARE, NULL, D3D11_CREATE_DEVICE_BGRA_SUPPORT, NULL, 0,
             D3D11_SDK_VERSION, &device, &level, &context), "Direct3D");
+    if (device) hr_ok(ID3D11Device_GetCreationFlags(device) == D3D11_CREATE_DEVICE_BGRA_SUPPORT ? S_OK : E_FAIL, "how it was made");
     hr_ok(CreateDXGIFactory1(&IID_IDXGIFactory2, (void **)&factory), "DXGI");
     if (!device || !factory || !(red = chain(100, 100, 1.0f, 0.0f, 0.0f))) goto done;
 
