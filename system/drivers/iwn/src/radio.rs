@@ -10,7 +10,7 @@ use iwn_hw::hw::{self, Association, Card, Memory};
 use iwn_hw::reg::{INT, INT_MASK};
 use iwn_hw::{Fail, Io, Mem};
 use justdrv::{
-    DeviceInfo, Dma, Event, Mmio, Mutex, Status, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, E_NOMEM, IRQ_NONE, OK,
+    DeviceInfo, Dma, Event, Mmio, Mutex, Pci, Status, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, E_NOMEM, IRQ_NONE, OK,
     WIFI_ONE_STREAM,
 };
 
@@ -47,6 +47,8 @@ struct State {
     /// Not before this time (ms) is a start tried again.
     retry_at: u64,
     kill_switch: bool,
+    /// The computer sleeps: the card stays off.
+    asleep: bool,
     /// The last network and channel the kernel asked for.
     channel: u8,
 }
@@ -90,6 +92,7 @@ struct Radio {
     irq: Regs,
     wake: Event,
     number: AtomicU32,
+    pci: Pci,
 }
 
 impl Radio {
@@ -99,6 +102,9 @@ impl Radio {
         loop {
             self.wake.wait(10);
             let mut st = self.state.lock();
+            if st.asleep {
+                continue;
+            }
             let now = justdrv::time_ms();
             let elapsed = (now - last) as u32;
             last = now;
@@ -213,6 +219,28 @@ unsafe extern "C" fn c_irq(ctx: *mut c_void) {
     }
 }
 
+unsafe extern "C" fn c_suspend(ctx: *mut c_void) -> Status {
+    // SAFETY: ctx is the leaked Radio.
+    let mut st = unsafe { radio(ctx) }.state.lock();
+    st.asleep = true;
+    st.card.stop();
+    OK
+}
+
+/// The worker starts the card again and the kernel, that hears no beacons,
+/// connects again.
+unsafe extern "C" fn c_resume(ctx: *mut c_void) -> Status {
+    // SAFETY: ctx is the leaked Radio.
+    let r = unsafe { radio(ctx) };
+    crate::no_retry_timeout(&r.pci);
+    let mut st = r.state.lock();
+    st.asleep = false;
+    st.card.forget_calibration();
+    st.left = RESTARTS;
+    st.retry_at = 0;
+    OK
+}
+
 unsafe extern "C" fn c_worker(ctx: *mut c_void) {
     // SAFETY: ctx is the leaked Radio.
     unsafe { radio(ctx) }.run();
@@ -253,7 +281,7 @@ pub fn start(dev: &DeviceInfo, regs: Regs, fw: Firmware, aspm: u8, is_5100: bool
         justdrv::warn!("the Wi-Fi switch is off: turn it on (key or switch of the computer) to use the radio");
     }
     let Some(irq) = Mmio::map(dev.resources[0].base, BAR) else { return E_NOMEM };
-    let mut state = State { card, left: RESTARTS, retry_at: 0, kill_switch, channel: 1 };
+    let mut state = State { card, left: RESTARTS, retry_at: 0, kill_switch, asleep: false, channel: 1 };
     if !kill_switch {
         state.bring_up();
     }
@@ -262,6 +290,7 @@ pub fn start(dev: &DeviceInfo, regs: Regs, fw: Firmware, aspm: u8, is_5100: bool
         irq: Regs(irq),
         wake: Event::new(),
         number: AtomicU32::new(u32::MAX),
+        pci: Pci(dev.id),
     }));
     let ctx = r as *const Radio as *mut c_void;
     let irq = dev.irq != IRQ_NONE && justdrv::irq_attach(dev.id, dev.irq, c_irq, ctx) == OK;
@@ -296,6 +325,7 @@ pub fn start(dev: &DeviceInfo, regs: Regs, fw: Firmware, aspm: u8, is_5100: bool
         return n;
     }
     r.number.store(n as u32, Ordering::Relaxed);
+    justdrv::power_hooks(dev.id, ctx, Some(c_suspend), c_resume);
     justdrv::info!("stage 5: Wi-Fi radio {n} registered, MAC {}, {} channels", mac_text(&rom.mac), channels.len());
     n
 }

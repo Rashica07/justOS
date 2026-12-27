@@ -19,7 +19,7 @@ use justdrv::{DisplayHead, DisplayMode, DisplayOutput, Dma, Framebuffer, Mmio, M
 /// monitors side by side fit.
 pub const WINDOW: u64 = 96 << 20;
 
-struct Regs(Mmio);
+pub struct Regs(pub Mmio);
 
 impl Io for Regs {
     fn rd(&self, r: usize) -> u32 {

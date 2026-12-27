@@ -17,6 +17,7 @@ pub mod clocks;
 pub mod display;
 #[cfg(test)]
 mod fake;
+pub mod gm45;
 pub mod guc;
 #[cfg(test)]
 mod guc_fake;
@@ -204,6 +205,7 @@ pub fn other_name(device: u16) -> &'static str {
         0xe202..=0xe2ff => "Arc B-series (Battlemage)",
         0x0402..=0x0d2f => "HD Graphics (Haswell)",
         0x0152..=0x016a => "HD Graphics (Ivy Bridge)",
+        gm45::DEVICE => "GMA 4500MHD (GM45)",
         0x0f30..=0x0f33 | 0x22b0..=0x22b3 => "HD Graphics (Bay Trail, Cherry Trail)",
         _ => "graphics",
     }
@@ -989,6 +991,7 @@ mod tests {
         assert_eq!(other_name(0x56a0), "Arc A-series (Alchemist)");
         assert_eq!(other_name(0xe20b), "Arc B-series (Battlemage)");
         assert_eq!(other_name(0x0416), "HD Graphics (Haswell)");
+        assert_eq!(other_name(0x2a42), "GMA 4500MHD (GM45)");
         assert_eq!(other_name(0x1234), "graphics");
     }
 

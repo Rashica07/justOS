@@ -16,7 +16,7 @@ use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, E_NOMEM, RES_MEMORY}
 
 justdrv::driver! {
     name: "iwn",
-    version: "0.1.0",
+    version: "0.2.0",
     probe: probe,
 }
 
@@ -49,6 +49,12 @@ pub(crate) fn mac_text(m: &[u8]) -> String {
     m.iter().map(|b| format!("{b:02x}")).collect::<alloc::vec::Vec<_>>().join(":")
 }
 
+/// The card's own retry timeout (configuration byte 0x41) gets in the way
+/// of the processor's idle states.
+pub fn no_retry_timeout(pci: &Pci) {
+    pci.write32(0x40, pci.read32(0x40) & !0xff00);
+}
+
 fn probe(dev: &DeviceInfo) -> Status {
     let is_5100 = match (dev.vendor, dev.device) {
         (0x8086, 0x4232 | 0x4237) => true,
@@ -67,7 +73,7 @@ fn probe(dev: &DeviceInfo) -> Status {
     let pci = Pci(dev.id);
     pci.enable(false, true, true);
     // The retry timeout disturbs the card's sleep states.
-    pci.write32(0x40, pci.read32(0x40) & !0xff00);
+    no_retry_timeout(&pci);
     let aspm = pci.find_capability(0x10, 0).map_or(0, |cap| pci.read16(cap + 0x10) & 3) as u8;
     let Some(regs) = Mmio::map(bar.base, BAR) else { return E_NOMEM };
     let regs = Regs(regs);

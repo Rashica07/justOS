@@ -15,6 +15,8 @@
 //!   ring context, maps them in the global GTT and submits them through the
 //!   execlists or, on Meteor Lake and Arrow Lake, through the GuC firmware
 //!   (see `micro`), then checks the engine wrote what the commands said;
+//! * brings the firmware's screen of GM45 laptops back after sleep (see
+//!   `laptop`);
 //! * offers the render engine to programs through the kernel's i915
 //!   interface, so that Mesa's iris (OpenGL) and anv (Vulkan) run on it
 //!   (see `run`).
@@ -30,6 +32,7 @@
 extern crate alloc;
 
 mod heads;
+mod laptop;
 mod micro;
 mod run;
 
@@ -45,7 +48,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Dma, Framebuffer, Mmio, Pci,
 
 justdrv::driver! {
     name: "intelgpu",
-    version: "0.12.0",
+    version: "0.13.0",
     probe: probe,
 }
 
@@ -133,11 +136,13 @@ fn probe_other(dev: &DeviceInfo) -> Status {
         dev.device,
         if shown { "kept" } else { "not on this card" }
     );
-    if shown {
-        OK
-    } else {
-        E_NODEV
+    if !shown {
+        return E_NODEV;
     }
+    if dev.device == intel_gt::gm45::DEVICE {
+        laptop::follow_sleep(dev);
+    }
+    OK
 }
 
 fn probe(dev: &DeviceInfo) -> Status {

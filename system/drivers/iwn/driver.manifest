@@ -2,7 +2,7 @@
 # system/firmware/iwn. The 5150 and 5350 (WiMAX) are not listed: their
 # calibration differs. Not yet tried on hardware. See README.md.
 name        = iwn
-version     = 0.1.0
+version     = 0.2.0
 class       = network
 description = Intel Wi-Fi card (WiFi Link 5100, 5300)
 author      = justOS

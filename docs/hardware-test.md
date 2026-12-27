@@ -33,7 +33,7 @@ schermo o riferito da chi l'ha provato:
 | Touchpad (`ps2mouse`) | funziona; durante l'installazione non andava, causa non accertata |
 | Due processori, temperatura, stato della batteria | rilevati |
 | Schermo (GM45, `8086:2a42`) | funziona, con l'immagine del firmware (1024x768 nella 0.19.0); `intelgpu` non pilota questa generazione |
-| Sospensione | non disponibile: i driver video non la gestiscono |
+| Sospensione | non disponibile nella 0.20.0; scritta dopo per questa scheda grafica e per il Wi-Fi, **da provare** (vedi sotto) |
 | Wi-Fi (Intel, `0c:00.0`) | funziona con il driver `iwn` (WiFi Link 5100, `8086:4232`), assente nella 0.19.0. Velocità, durata del collegamento e tipo di rete non annotati |
 | Firefox (`deb get firefox-esr`) | funziona |
 | Audio (`hda`), webcam (`uvc`) | funzionano; microfono e cuffie non annotati |
@@ -44,6 +44,26 @@ FreeDOS; una da 4 GB sì.
 
 La seconda funzione della scheda grafica (`8086:2a43`) risultava un secondo
 schermo: corretto in `fbgeneric` 1.0.1, da riprovare su questo PC.
+
+### Sospensione sul GM45: da provare
+
+`intelgpu` 0.13.0 spegne lo schermo prima della sospensione e al risveglio
+riscrive il modo del firmware; `iwn` 0.2.0 ferma e riavvia la scheda. Provato
+solo su un modello dei registri, mai su un PC. Salva il lavoro, poi, in
+quest'ordine:
+
+1. `suspend check`: deve dire che il computer può sospendersi. Se dice quale
+   dispositivo lo impedisce, fermati e riporta la riga.
+2. `suspend idle 10`: lo schermo si spegne e dopo 10 secondi torna. La
+   corrente resta, quindi prova solo spegnimento e riaccensione dello schermo.
+3. `suspend ram 20`: il computer si spegne (spia lampeggiante) e dopo 20
+   secondi riparte. È la sospensione vera.
+4. Poi: lo schermo è giusto e luminoso? Tastiera, touchpad, audio, Wi-Fi
+   (si ricollega da solo entro un minuto)? Infine chiudi e riapri il coperchio.
+
+Se lo schermo resta nero aspetta 30 secondi, tieni premuto il tasto di
+accensione finché si spegne, riaccendi e riporta `log previous 200`: le righe
+`intelgpu:` dicono che cosa non è ripartito.
 
 ## Risultati: ASUS X53S (dicembre 2026)
 
