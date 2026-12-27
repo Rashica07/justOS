@@ -31,7 +31,7 @@ use core::sync::atomic::{fence, AtomicBool, AtomicI32, Ordering};
 
 justdrv::driver! {
     name: "rtl8169",
-    version: "1.2.0",
+    version: "1.2.1",
     probe: probe,
 }
 
@@ -131,7 +131,7 @@ impl Chip {
             0x2C8 | 0x2C9 => ("RTL8168E-VL", false),
             0x480 | 0x481 => ("RTL8168F", false),
             0x488 => ("RTL8411", false),
-            0x2C1 | 0x2C2 => ("RTL8168E", false),
+            0x2C0..=0x2C7 => ("RTL8168E", false),
             0x280..=0x28B => ("RTL8168D", false),
             0x3C0..=0x3CB => ("RTL8168C", false),
             0x340..=0x349 | 0x240..=0x249 | 0x440..=0x44F => ("RTL810x", false),
@@ -145,7 +145,14 @@ impl Chip {
             auto_fifo: new || matches!(xid, 0x2C8 | 0x2C9 | 0x480 | 0x481 | 0x488),
             // Linux sets both bits from the RTL8411B on, but none on the
             // RTL8168G/GU.
-            pll: if new && !matches!(xid, 0x4C0 | 0x4C1 | 0x509) { 0xC0 } else { 0 },
+            // The RTL8168D and E and the later RTL810x have bit 7 alone;
+            // Windows clears it on its way out.
+            pll: match xid {
+                0x4C0 | 0x4C1 | 0x509 => 0,
+                _ if new => 0xC0,
+                0x280..=0x28B | 0x2C0..=0x2C7 | 0x440..=0x44F => 0x80,
+                _ => 0,
+            },
             gigabit: device != 0x8136 && !matches!(name, "RTL810x" | "RTL8107E"),
             name,
             xid,
@@ -386,8 +393,13 @@ impl Nic {
     /// speed the chip has, with pause) starts over.
     fn phy_up(&self) {
         let regs = &self.regs;
-        if self.chip.pll != 0 {
+        if regs.read8(PMCH) & self.chip.pll != self.chip.pll {
+            justdrv::info!("the PLL was off: turned on");
             regs.write8(PMCH, regs.read8(PMCH) | self.chip.pll);
+            justdrv::sleep_ms(20);
+        }
+        if !self.chip.new {
+            self.mdio_write(0x1F, 0); // the standard page, whatever was left
         }
         let Some(bmcr) = self.mdio_read(0) else {
             justdrv::warn!("the PHY does not answer");

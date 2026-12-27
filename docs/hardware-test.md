@@ -45,6 +45,13 @@ FreeDOS; una da 4 GB sì.
 La seconda funzione della scheda grafica (`8086:2a43`) risultava un secondo
 schermo: corretto in `fbgeneric` 1.0.1, da riprovare su questo PC.
 
+## Risultati: ASUS X53S (dicembre 2026)
+
+Riferito da chi l'ha provato, senza registro: tutto funziona tranne la rete
+via cavo. Non si sa ancora quale scheda di rete, Wi-Fi e video abbia. `rtl8169`
+1.2.1 riaccende il PLL degli RTL8168D/E, che Windows può lasciare spento: è una
+causa possibile, da confermare su questo PC.
+
 ## Bluetooth (`btusb`)
 
 1. `log 200` mostra `btusb:` con il chip giusto e il firmware: su Intel
