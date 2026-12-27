@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="color-scheme" content="light dark">
+<title>JustOS Link</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 98 98'%3E%3Cpath d='M0 46A46 46 0 0 1 46 0v46z' fill='%23888'/%3E%3Crect x='52' width='46' height='46' rx='5' fill='%23888'/%3E%3Crect y='52' width='46' height='46' rx='5' fill='%23888'/%3E%3Ccircle cx='75' cy='75' r='23' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f2efe6;--ink:#141414;--muted:#6b675e;--card:#fffdf6;--o:#ff5a1f}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--ink:#f2efe6;--muted:#a39e91;--card:#1f1f1e}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;font-weight:700;font-size:1.15rem}
+header svg{width:28px;height:28px;fill:var(--ink)}
+#who{margin-left:auto;font-weight:400;font-size:.9rem;color:var(--muted);text-align:right}
+main{flex:1;display:flex;flex-direction:column;width:100%;max-width:900px;margin:0 auto;padding:0 12px 12px;gap:12px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px}
+button,.btn{font:inherit;font-weight:600;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;touch-action:manipulation}
+button.main,button[aria-pressed=true]{background:var(--o);color:#141414;border-color:var(--o)}
+input,textarea{font:inherit;width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:10px}
+#code{font-size:2rem;letter-spacing:.3em;text-align:center;margin:12px 0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+nav button{padding:10px 4px;font-size:.9rem}
+section{display:flex;flex-direction:column;gap:10px;flex:1}
+#pad{flex:1;min-height:260px;border:2px dashed var(--muted);border-radius:14px;touch-action:none;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:16px;user-select:none;-webkit-user-select:none}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.row>button{flex:1;min-width:52px;padding:9px 6px}
+#screen{width:100%;border:2px solid var(--ink);border-radius:10px;background:#000;touch-action:none;display:block;margin:0 auto}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+a{color:inherit;font-weight:600}
+.muted{color:var(--muted);font-size:.9rem;margin:0}
+progress{width:100%;accent-color:var(--o)}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 98 98" aria-hidden="true"><path d="M0 46A46 46 0 0 1 46 0v46z"/><rect x="52" width="46" height="46" rx="5"/><rect y="52" width="46" height="46" rx="5"/><circle cx="75" cy="75" r="23" fill="#ff5a1f"/></svg>
+JustOS Link <span id="who"></span>
+</header>
+<main>
+<div class="card" id="status"><p id="msg" style="margin:0"></p><button id="retry" hidden style="margin-top:12px" data-t="retry"></button></div>
+
+<form class="card" id="pair" hidden>
+<p style="margin:0" data-t="pairHelp"></p>
+<input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+<button class="main" data-t="pairBtn"></button>
+</form>
+
+<div id="app" hidden style="display:flex;flex-direction:column;gap:12px;flex:1">
+<nav>
+<button data-tab="trackpad" data-t="tTrack" aria-pressed="true"></button>
+<button data-tab="screenTab" data-t="tScreen"></button>
+<button data-tab="files" data-t="tFiles"></button>
+<button data-tab="clip" data-t="tClip"></button>
+</nav>
+
+<section id="trackpad">
+<div id="pad" data-t="padHelp"></div>
+<div class="row"><button data-click="0" data-t="left"></button><button data-click="1" data-t="right"></button></div>
+<input id="type" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+<div class="row" id="keys"></div>
+</section>
+
+<section id="screenTab" hidden>
+<canvas id="screen" width="16" height="9"></canvas>
+<p class="muted" data-t="screenHelp"></p>
+</section>
+
+<section id="files" hidden>
+<label class="card" style="cursor:pointer"><b data-t="sendFile"></b><br><span class="muted" data-t="sendFileHelp"></span><input type="file" id="file" multiple hidden></label>
+<progress id="progress" max="1" value="0" hidden></progress>
+<ul id="list"></ul>
+<p class="muted" data-t="recvHelp"></p>
+</section>
+
+<section id="clip" hidden>
+<textarea id="text" rows="6"></textarea>
+<div class="row"><button class="main" id="sendText" data-t="sendText"></button><button id="copyText" data-t="copy"></button></div>
+<p class="muted" data-t="clipHelp"></p>
+</section>
+</div>
+</main>
+<script>
+'use strict';
+// ---- words
+const T = {
+  en: {
+    connecting: 'Connecting to the computer…', lost: 'Not connected. Is the computer on, with Link turned on?', retry: 'Try again',
+    pairHelp: 'Type the six-digit code the computer is showing.', pairBtn: 'Pair', denied: 'The computer said no: wrong code, or pairing refused.',
+    tTrack: 'Trackpad', tScreen: 'Screen', tFiles: 'Files', tClip: 'Clipboard',
+    padHelp: 'Drag to move. Tap to click, two fingers to scroll, two-finger tap for a right click. With a mouse, drag here.',
+    left: 'Left click', right: 'Right click', type: 'Type here to write on the computer',
+    screenHelp: 'Tap or click the picture to click there. Right click or hold for the right button.',
+    sendFile: 'Send files to the computer', sendFileHelp: 'They land in Scaricati (Downloads).',
+    recvHelp: 'Files sent from the computer appear here.', sendText: 'Send to the computer', copy: 'Copy', clipHelp: 'What you copy on the computer appears here. A web address you send is opened there.',
+    sent: 'sent', failed: 'not sent', ring: 'The computer is looking for this device', phone: 'Browser'
+  },
+  it: {
+    connecting: 'Mi collego al computer…', lost: 'Non connesso. Il computer è acceso, con Link attivo?', retry: 'Riprova',
+    pairHelp: 'Scrivi il codice di sei cifre che mostra il computer.', pairBtn: 'Abbina', denied: 'Il computer ha detto no: codice sbagliato o abbinamento rifiutato.',
+    tTrack: 'Trackpad', tScreen: 'Schermo', tFiles: 'File', tClip: 'Appunti',
+    padHelp: 'Trascina per muovere. Tocca per cliccare, due dita per scorrere, tocco con due dita per il destro. Con il mouse, trascina qui.',
+    left: 'Clic', right: 'Clic destro', type: 'Scrivi qui per scrivere sul computer',
+    screenHelp: 'Tocca o clicca l\'immagine per cliccare lì. Clic destro o tieni premuto per il tasto destro.',
+    sendFile: 'Invia file al computer', sendFileHelp: 'Arrivano in Scaricati.',
+    recvHelp: 'I file inviati dal computer compaiono qui.', sendText: 'Invia al computer', copy: 'Copia', clipHelp: 'Quello che copi sul computer compare qui. Un indirizzo web che invii si apre lì.',
+    sent: 'inviato', failed: 'non inviato', ring: 'Il computer sta cercando questo dispositivo', phone: 'Browser'
+  }
+};
+const t = T[(navigator.language || 'en').startsWith('it') ? 'it' : 'en'];
+const $ = (id) => document.getElementById(id);
+document.documentElement.lang = t === T.it ? 'it' : 'en';
+document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = t[e.dataset.t]; });
+$('type').placeholder = t.type;
+
+// ---- crypto (the page comes over plain HTTP, where browsers offer none)
+const utf8 = (s) => new TextEncoder().encode(s);
+const str = (b) => new TextDecoder().decode(b);
+const hex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+const unhex = (s) => Uint8Array.from((s.match(/../g) || []), (x) => parseInt(x, 16));
+const cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
+const same = (a, b) => a.length === b.length && a.reduce((d, x, i) => d | (x ^ b[i]), 0) === 0;
+
+const K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+function sha256(data) {
+  const n = (data.length + 72) >> 6 << 6;
+  const m = new Uint8Array(n); m.set(data); m[data.length] = 0x80;
+  const v = new DataView(m.buffer);
+  v.setUint32(n - 4, data.length * 8 >>> 0); v.setUint32(n - 8, Math.floor(data.length / 0x20000000));
+  const h = new Int32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+  const w = new Int32Array(64);
+  const r = (x, k) => (x >>> k) | (x << (32 - k));
+  for (let off = 0; off < n; off += 64) {
+    for (let i = 0; i < 16; i++) w[i] = v.getInt32(off + i * 4);
+    for (let i = 16; i < 64; i++) w[i] = (w[i - 16] + (r(w[i - 15], 7) ^ r(w[i - 15], 18) ^ (w[i - 15] >>> 3)) + w[i - 7] + (r(w[i - 2], 17) ^ r(w[i - 2], 19) ^ (w[i - 2] >>> 10))) | 0;
+    let [a, b, c, d, e, f, g, x] = h;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (x + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+      const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      x = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    h[0] += a; h[1] += b; h[2] += c; h[3] += d; h[4] += e; h[5] += f; h[6] += g; h[7] += x;
+  }
+  const out = new Uint8Array(32), o = new DataView(out.buffer);
+  h.forEach((x, i) => o.setInt32(i * 4, x));
+  return out;
+}
+function hmac(key, data) {
+  if (key.length > 64) key = sha256(key);
+  const i = new Uint8Array(64).fill(0x36), o = new Uint8Array(64).fill(0x5c);
+  key.forEach((x, n) => { i[n] ^= x; o[n] ^= x; });
+  return sha256(cat(o, sha256(cat(i, data))));
+}
+
+// P-256, affine, with BigInt.
+const P = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn;
+const N = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
+const B = 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604bn;
+const G = [0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296n, 0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5n];
+const mod = (a) => { a %= P; return a < 0n ? a + P : a; };
+function inv(a) { let [r0, r1, s0, s1] = [P, mod(a), 0n, 1n]; while (r1) { const q = r0 / r1; [r0, r1] = [r1, r0 - q * r1]; [s0, s1] = [s1, s0 - q * s1]; } return mod(s0); }
+function add(p, q) {
+  if (!p) return q;
+  if (!q) return p;
+  let l;
+  if (p[0] === q[0]) {
+    if (mod(p[1] + q[1]) === 0n) return null;
+    l = mod((3n * p[0] * p[0] - 3n) * inv(2n * p[1]));
+  } else l = mod((q[1] - p[1]) * inv(q[0] - p[0]));
+  const x = mod(l * l - p[0] - q[0]);
+  return [x, mod(l * (p[0] - x) - p[1])];
+}
+function mul(k, p) { let r = null; for (let i = 255; i >= 0; i--) { r = add(r, r); if ((k >> BigInt(i)) & 1n) r = add(r, p); } return r; }
+const num = (b) => BigInt('0x' + hex(b));
+const bytes32 = (n) => unhex(n.toString(16).padStart(64, '0'));
+const encode = (p) => cat([4], bytes32(p[0]), bytes32(p[1]));
+function decode(b) {
+  if (b.length !== 65 || b[0] !== 4) throw new Error('bad key');
+  const x = num(b.subarray(1, 33)), y = num(b.subarray(33));
+  if (x >= P || y >= P || mod(y * y - x * x * x + 3n * x - B) !== 0n) throw new Error('bad key');
+  return [x, y];
+}
+const random = (n) => crypto.getRandomValues(new Uint8Array(n));
+
+// AES-256-GCM.
+const S = new Uint8Array(256), Te = [new Uint32Array(256), new Uint32Array(256), new Uint32Array(256), new Uint32Array(256)];
+(() => {
+  const x2 = (a) => ((a << 1) ^ (a & 0x80 ? 0x1b : 0)) & 0xff;
+  let p = 1, q = 1;
+  do {
+    p = p ^ x2(p);
+    q ^= q << 1; q ^= q << 2; q ^= q << 4; q &= 0xff; if (q & 0x80) q ^= 0x09;
+    const rot = (k) => ((q << k) | (q >> (8 - k))) & 0xff;
+    S[p] = q ^ rot(1) ^ rot(2) ^ rot(3) ^ rot(4) ^ 0x63;
+  } while (p !== 1);
+  S[0] = 0x63;
+  for (let i = 0; i < 256; i++) {
+    const s = S[i], d = x2(s), w = ((d << 24) | (s << 16) | (s << 8) | (d ^ s)) >>> 0;
+    for (let k = 0; k < 4; k++) Te[k][i] = k ? ((w >>> (8 * k)) | (w << (32 - 8 * k))) >>> 0 : w;
+  }
+})();
+// Remainders of the four bits shifted out in GHASH.
+const R4 = [0x0000, 0x1c20, 0x3840, 0x2460, 0x7080, 0x6ca0, 0x48c0, 0x54e0, 0xe100, 0xfd20, 0xd940, 0xc560, 0x9180, 0x8da0, 0xa9c0, 0xb5e0];
+class Gcm {
+  constructor(key) {
+    const sub = (w) => ((S[w >>> 24] << 24) | (S[(w >>> 16) & 255] << 16) | (S[(w >>> 8) & 255] << 8) | S[w & 255]) >>> 0;
+    const rk = new Uint32Array(60), v = new DataView(key.buffer, key.byteOffset);
+    for (let i = 0; i < 8; i++) rk[i] = v.getUint32(i * 4);
+    for (let i = 8, rc = 1; i < 60; i++) {
+      let w = rk[i - 1];
+      if (i % 8 === 0) { w = (sub(((w << 8) | (w >>> 24)) >>> 0) ^ (rc << 24)) >>> 0; rc <<= 1; }
+      else if (i % 8 === 4) w = sub(w);
+      rk[i] = rk[i - 8] ^ w;
+    }
+    this.rk = rk;
+    // M[i] = (the four bits of i) * H
+    const M = Array.from({ length: 16 }, () => [0, 0, 0, 0]);
+    M[8] = Array.from(this.block(0, 0, 0, 0));
+    for (let i = 4; i; i >>= 1) {
+      const [a, b, c, d] = M[i * 2];
+      M[i] = [((a >>> 1) ^ (d & 1 ? 0xe1000000 : 0)) >>> 0, ((b >>> 1) | (a << 31)) >>> 0, ((c >>> 1) | (b << 31)) >>> 0, ((d >>> 1) | (c << 31)) >>> 0];
+    }
+    for (let i = 2; i < 16; i <<= 1) for (let j = 1; j < i; j++) M[i + j] = M[i].map((x, k) => (x ^ M[j][k]) >>> 0);
+    this.M = M;
+  }
+  block(a, b, c, d) {
+    const rk = this.rk, [T0, T1, T2, T3] = Te;
+    a ^= rk[0]; b ^= rk[1]; c ^= rk[2]; d ^= rk[3];
+    let i = 4;
+    for (let r = 1; r < 14; r++, i += 4) {
+      const e = T0[a >>> 24] ^ T1[(b >>> 16) & 255] ^ T2[(c >>> 8) & 255] ^ T3[d & 255] ^ rk[i];
+      const f = T0[b >>> 24] ^ T1[(c >>> 16) & 255] ^ T2[(d >>> 8) & 255] ^ T3[a & 255] ^ rk[i + 1];
+      const g = T0[c >>> 24] ^ T1[(d >>> 16) & 255] ^ T2[(a >>> 8) & 255] ^ T3[b & 255] ^ rk[i + 2];
+      const h = T0[d >>> 24] ^ T1[(a >>> 16) & 255] ^ T2[(b >>> 8) & 255] ^ T3[c & 255] ^ rk[i + 3];
+      a = e; b = f; c = g; d = h;
+    }
+    const last = (w, x, y, z, k) => (((S[w >>> 24] << 24) | (S[(x >>> 16) & 255] << 16) | (S[(y >>> 8) & 255] << 8) | S[z & 255]) ^ rk[k]) >>> 0;
+    return [last(a, b, c, d, i), last(b, c, d, a, i + 1), last(c, d, a, b, i + 2), last(d, a, b, c, i + 3)];
+  }
+  // y = y * H
+  times(y) {
+    let z0 = 0, z1 = 0, z2 = 0, z3 = 0;
+    for (let i = 31; i >= 0; i--) {
+      const n = (y[i >> 3] >>> (28 - 4 * (i & 7))) & 15;
+      if (i !== 31) {
+        const r = z3 & 15;
+        z3 = (z3 >>> 4) | (z2 << 28); z2 = (z2 >>> 4) | (z1 << 28); z1 = (z1 >>> 4) | (z0 << 28);
+        z0 = (z0 >>> 4) ^ (R4[r] << 16);
+      }
+      const m = this.M[n];
+      z0 ^= m[0]; z1 ^= m[1]; z2 ^= m[2]; z3 ^= m[3];
+    }
+    y[0] = z0; y[1] = z1; y[2] = z2; y[3] = z3;
+  }
+  // The counter mode, and the tag of the sealed bytes.
+  run(iv, data, sealing) {
+    const v = new DataView(iv.buffer, iv.byteOffset);
+    const j = [v.getUint32(0), v.getUint32(4), v.getUint32(8)];
+    const out = new Uint8Array(data.length), y = [0, 0, 0, 0];
+    for (let off = 0, ctr = 2; off < data.length; off += 16, ctr++) {
+      const ks = this.block(j[0], j[1], j[2], ctr);
+      const n = Math.min(16, data.length - off);
+      for (let i = 0; i < n; i++) out[off + i] = data[off + i] ^ (ks[i >> 2] >>> (24 - 8 * (i & 3)));
+      const c = sealing ? out : data;
+      for (let i = 0; i < n; i++) y[i >> 2] ^= c[off + i] << (24 - 8 * (i & 3));
+      this.times(y);
+    }
+    y[3] ^= data.length * 8;
+    this.times(y);
+    const e = this.block(j[0], j[1], j[2], 1);
+    const tag = new Uint8Array(16), o = new DataView(tag.buffer);
+    for (let i = 0; i < 4; i++) o.setUint32(i * 4, (y[i] ^ e[i]) >>> 0);
+    return [out, tag];
+  }
+  seal(iv, data) { return cat(...this.run(iv, data, true)); }
+  open(iv, data) {
+    if (data.length < 16) throw new Error('bad seal');
+    const [out, tag] = this.run(iv, data.subarray(0, data.length - 16), false);
+    if (!same(tag, data.subarray(data.length - 16))) throw new Error('bad seal');
+    return out;
+  }
+}
+
+// ---- the protocol (system/kernel/src/connect/mod.rs)
+let ws, seal, open, sent, received, buf, th, key, pub, pcId, ready, pinger, pairing, incoming, waiting;
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+let ident = store.get('link:id');
+if (!ident) { ident = hex(random(8)); store.set('link:id', ident); }
+const deviceName = `${t.phone} ${(/Android|iPhone|iPad|Windows|Mac|Linux/.exec(navigator.userAgent) || [''])[0]}`.trim();
+const nonce = (n) => { const b = new Uint8Array(12); new DataView(b.buffer).setUint32(8, n); return b; };
+
+function send(type, payload = new Uint8Array(0)) {
+  if (!ws || ws.readyState !== 1) return;
+  let body = cat([type], payload);
+  if (seal) body = seal.seal(nonce(sent++), body);
+  const head = new Uint8Array(4);
+  new DataView(head.buffer).setUint32(0, body.length);
+  ws.send(cat(head, body));
+}
+const json = (type, v) => send(type, utf8(JSON.stringify(v)));
+const mac = (k, label) => hex(hmac(k, cat(utf8(label), th)));
+
+function show(what, text) {
+  $('status').hidden = what !== 'status';
+  $('pair').hidden = what !== 'pair';
+  $('app').hidden = what !== 'app';
+  if (text) $('msg').textContent = text;
+}
+
+function connect() {
+  if (ws) ws.onclose = null, ws.close();
+  seal = open = null; sent = received = 0; buf = new Uint8Array(0); ready = false; pairing = false; incoming = null;
+  clearInterval(pinger);
+  $('retry').hidden = true;
+  show('status', t.connecting);
+  ws = new WebSocket(`ws://${location.host}/ws`);
+  ws.binaryType = 'arraybuffer';
+  ws.onopen = () => {
+    do { key = num(random(32)); } while (key === 0n || key >= N);
+    pub = encode(mul(key, G));
+    json(0x01, { id: ident, name: deviceName, key: hex(pub) });
+  };
+  ws.onmessage = (e) => {
+    buf = cat(buf, new Uint8Array(e.data));
+    try {
+      while (buf.length >= 4) {
+        const n = new DataView(buf.buffer, buf.byteOffset).getUint32(0);
+        if (buf.length < 4 + n) break;
+        let body = buf.slice(4, 4 + n);
+        buf = buf.slice(4 + n);
+        if (open) body = open.open(nonce(received++), body);
+        frame(body[0], body.subarray(1));
+      }
+    } catch (err) { console.error(err); ws.close(); }
+  };
+  ws.onclose = () => {
+    clearInterval(pinger);
+    ready = false;
+    $('who').textContent = '';
+    if ($('msg').textContent !== t.denied || $('status').hidden) show('status', t.lost);
+    $('retry').hidden = false;
+  };
+}
+
+function frame(type, p) {
+  const value = () => JSON.parse(str(p));
+  if (type === 0x02) { // CHALLENGE
+    const c = value(), theirs = unhex(c.key);
+    const shared = bytes32(mul(key, decode(theirs))[0]);
+    th = sha256(cat(pub, theirs));
+    const prk = hmac(utf8('justos-connect 1'), shared);
+    const k1 = hmac(prk, cat(th, [1])), k2 = hmac(prk, cat(k1, th, [2]));
+    seal = new Gcm(k1); open = new Gcm(k2);
+    pcId = c.id;
+    const token = store.get('link:' + pcId);
+    if (c.known && token) json(0x03, { mac: mac(unhex(token), 'auth') });
+    else {
+      pairing = true;
+      send(0x04);
+      show('pair');
+      $('code').value = ''; $('code').focus();
+    }
+  } else if (type === 0x06) { // WELCOME
+    const w = value();
+    const token = w.token || store.get('link:' + pcId) || '';
+    if (!same(utf8(w.mac), utf8(mac(unhex(token), 'pc')))) { ws.close(); return; }
+    store.set('link:' + pcId, token);
+    ready = true; pairing = false;
+    $('who').textContent = w.name;
+    show('app');
+    pinger = setInterval(() => send(0x50), 10000);
+    if (!$('screenTab').hidden) watch(true);
+  } else if (type === 0x07) { // DENIED
+    const why = value().reason;
+    if (why === 'auth') { store.set('link:' + pcId, ''); ws.onclose = null; connect(); }
+    else { pairing = false; show('status', t.denied); }
+  } else if (type === 0x20) { const v = value(); incoming = { name: v.name, parts: [] }; }
+  else if (type === 0x21) { if (incoming) incoming.parts.push(p.slice()); }
+  else if (type === 0x22) {
+    if (!incoming) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(incoming.parts));
+    a.download = a.textContent = incoming.name;
+    item(a);
+    json(0x23, { name: incoming.name, ok: true });
+    incoming = null;
+    tab('files');
+  } else if (type === 0x23) {
+    const v = value();
+    item(document.createTextNode(`${v.name}: ${v.ok ? t.sent : t.failed}`));
+    if (waiting) waiting();
+  } else if (type === 0x24) incoming = null;
+  else if (type === 0x31) picture(p);
+  else if (type === 0x42) $('text').value = str(p);
+  else if (type === 0x52) ring();
+}
+
+function item(node) { const li = document.createElement('li'); li.className = 'card'; li.append(node); $('list').prepend(li); }
+
+function ring() {
+  try {
+    const a = new AudioContext(), o = a.createOscillator();
+    o.frequency.value = 880; o.connect(a.destination); o.start(); o.stop(a.currentTime + 1.5);
+  } catch (e) {}
+  if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+  setTimeout(() => alert(t.ring), 100);
+}
+
+$('pair').onsubmit = (e) => {
+  e.preventDefault();
+  if (pairing) json(0x05, { mac: mac(utf8($('code').value.trim()), 'pair') });
+};
+$('retry').onclick = () => { $('msg').textContent = ''; connect(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ws.readyState > 1 && $('msg').textContent !== t.denied) connect(); });
+
+// ---- tabs
+function tab(id) {
+  document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === id));
+  for (const s of ['trackpad', 'screenTab', 'files', 'clip']) $(s).hidden = s !== id;
+  watch(id === 'screenTab');
+}
+document.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => tab(b.dataset.tab); });
+
+// ---- pointer
+const i16 = (...v) => { const b = new Uint8Array(v.length * 2), d = new DataView(b.buffer); v.forEach((x, i) => d.setInt16(i * 2, Math.max(-32768, Math.min(32767, x)))); return b; };
+const click = (b) => { send(0x11, Uint8Array.of(b, 1)); send(0x11, Uint8Array.of(b, 0)); };
+const wheel = (n) => send(0x12, i16(n));
+document.querySelectorAll('[data-click]').forEach((b) => { b.onclick = () => click(+b.dataset.click); });
+
+const fingers = new Map();
+let moved = 0, most = 0, since = 0, scroll = 0, rest = [0, 0];
+const pad = $('pad');
+pad.oncontextmenu = (e) => e.preventDefault();
+pad.onpointerdown = (e) => {
+  e.preventDefault();
+  pad.setPointerCapture(e.pointerId);
+  if (!fingers.size) { moved = most = scroll = 0; since = Date.now(); }
+  fingers.set(e.pointerId, [e.clientX, e.clientY]);
+  most = Math.max(most, e.button === 2 ? 2 : fingers.size);
+};
+pad.onpointermove = (e) => {
+  const last = fingers.get(e.pointerId);
+  if (!last) return;
+  const dx = e.clientX - last[0], dy = e.clientY - last[1];
+  fingers.set(e.pointerId, [e.clientX, e.clientY]);
+  moved += Math.abs(dx) + Math.abs(dy);
+  if (fingers.size > 1) {
+    scroll -= dy / fingers.size / 24;
+    const n = Math.trunc(scroll);
+    if (n) { scroll -= n; wheel(n); }
+    return;
+  }
+  const k = 1.2 + Math.min(Math.hypot(dx, dy) / 12, 1.5);
+  rest[0] += dx * k; rest[1] += dy * k;
+  const x = Math.trunc(rest[0]), y = Math.trunc(rest[1]);
+  if (x || y) { rest[0] -= x; rest[1] -= y; send(0x10, i16(x, y)); }
+};
+pad.onpointerup = (e) => {
+  if (!fingers.delete(e.pointerId) || fingers.size) return;
+  if (moved < 8 && Date.now() - since < 300) click(most > 1 ? 1 : 0);
+};
+pad.onpointercancel = (e) => fingers.delete(e.pointerId);
+pad.onwheel = (e) => { e.preventDefault(); wheel(Math.sign(e.deltaY)); };
+
+// ---- keyboard
+const KEYS = { Enter: 1, Backspace: 2, Delete: 3, Tab: 4, Escape: 5, ArrowUp: 6, ArrowDown: 7, ArrowLeft: 8, ArrowRight: 9, Home: 10, End: 11, PageUp: 12, PageDown: 13 };
+let mods = 0;
+const pressKey = (code, ch = '') => {
+  send(0x14, cat([code, mods], utf8(ch)));
+  mods = 0;
+  document.querySelectorAll('[data-mod]').forEach((b) => b.setAttribute('aria-pressed', false));
+};
+for (const [label, what] of [['Esc', 5], ['Tab', 4], ['Ctrl', 'm1'], ['Alt', 'm2'], ['Shift', 'm4'], ['←', 8], ['↑', 6], ['↓', 7], ['→', 9], ['⌫', 2], ['⏎', 1]]) {
+  const b = document.createElement('button');
+  b.textContent = label;
+  if (typeof what === 'string') {
+    b.dataset.mod = what;
+    b.onclick = () => { mods ^= +what[1]; b.setAttribute('aria-pressed', !!(mods & +what[1])); $('type').focus(); };
+  } else b.onclick = () => pressKey(what);
+  $('keys').append(b);
+}
+const field = $('type');
+let composing = false;
+function typed() {
+  const s = field.value;
+  field.value = '';
+  if (!s) return;
+  if (mods) for (const ch of s) pressKey(0, ch);
+  else send(0x13, utf8(s));
+}
+field.addEventListener('compositionstart', () => { composing = true; });
+field.addEventListener('compositionend', () => { composing = false; typed(); });
+field.addEventListener('input', () => { if (!composing) typed(); });
+field.addEventListener('keydown', (e) => {
+  if (e.isComposing) return;
+  if (KEYS[e.key]) {
+    e.preventDefault();
+    mods |= (e.ctrlKey ? 1 : 0) | (e.altKey ? 2 : 0) | (e.shiftKey ? 4 : 0);
+    pressKey(KEYS[e.key]);
+  } else if (e.key.length === 1 && (e.ctrlKey || e.altKey)) {
+    e.preventDefault();
+    mods |= (e.ctrlKey ? 1 : 0) | (e.altKey ? 2 : 0) | (e.shiftKey ? 4 : 0);
+    pressKey(0, e.key);
+  }
+});
+
+// ---- the screen
+let watching = false;
+function watch(on) {
+  if (!ready || (!on && !watching)) return;
+  watching = on;
+  json(0x30, { on, w: Math.round(Math.min(1920, Math.max(640, innerWidth * devicePixelRatio))), q: 70 });
+}
+const canvas = $('screen');
+function picture(p) {
+  const d = new DataView(p.buffer, p.byteOffset);
+  const w = d.getUint16(0), h = d.getUint16(2);
+  createImageBitmap(new Blob([p.slice(8)], { type: 'image/jpeg' })).then((img) => {
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w; canvas.height = h;
+      canvas.style.maxWidth = `calc((100dvh - 170px) * ${w / h})`; // all of it in view
+    }
+    canvas.getContext('2d').drawImage(img, 0, 0);
+    send(0x32);
+  }, () => send(0x32));
+}
+let down = null, hold = 0;
+function tapAt(e, button) {
+  const r = canvas.getBoundingClientRect();
+  const f = (v, size) => Math.max(0, Math.min(65535, Math.round(v / size * 65535)));
+  const b = new Uint8Array(4), d = new DataView(b.buffer);
+  d.setUint16(0, f(e.clientX - r.left - 2, r.width - 4)); d.setUint16(2, f(e.clientY - r.top - 2, r.height - 4));
+  send(0x15, b);
+  click(button);
+}
+canvas.oncontextmenu = (e) => e.preventDefault();
+canvas.onpointerdown = (e) => {
+  e.preventDefault();
+  down = e;
+  clearTimeout(hold);
+  if (e.button === 2) { tapAt(e, 1); down = null; }
+  else hold = setTimeout(() => { if (down) { tapAt(down, 1); down = null; } }, 600);
+};
+canvas.onpointerup = (e) => {
+  clearTimeout(hold);
+  if (down && Math.hypot(e.clientX - down.clientX, e.clientY - down.clientY) < 16) tapAt(e, 0);
+  down = null;
+};
+canvas.onpointercancel = () => { clearTimeout(hold); down = null; };
+canvas.onwheel = (e) => { e.preventDefault(); wheel(Math.sign(e.deltaY)); };
+
+// ---- files and clipboard
+$('file').onchange = async (e) => {
+  const files = Array.from(e.target.files);
+  e.target.value = '';
+  const bar = $('progress');
+  for (const f of files) {
+    if (!ready) break;
+    bar.hidden = false; bar.value = 0;
+    const finished = new Promise((r) => { waiting = r; });
+    json(0x20, { name: f.name, size: f.size });
+    for (let off = 0; off < f.size && ready; off += 65536) {
+      send(0x21, new Uint8Array(await f.slice(off, off + 65536).arrayBuffer()));
+      bar.value = Math.min(1, (off + 65536) / f.size);
+      // Let the connection drain, and the page breathe.
+      do { await new Promise((r) => setTimeout(r)); } while (ws.bufferedAmount > 1 << 20);
+    }
+    send(0x22);
+    await Promise.race([finished, new Promise((r) => setTimeout(r, 30000))]);
+  }
+  bar.hidden = true;
+};
+$('sendText').onclick = () => {
+  const s = $('text').value.trim();
+  if (!s || utf8(s).length >= 65536) return;
+  send(0x42, utf8(s));
+  if (/^https?:\/\/\S+$/.test(s)) send(0x43, utf8(s));
+};
+$('copyText').onclick = () => { $('text').select(); document.execCommand('copy'); };
+
+connect();
+</script>
+</body>
+</html>
