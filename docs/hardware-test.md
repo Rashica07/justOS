@@ -49,7 +49,9 @@ schermo: corretto in `fbgeneric` 1.0.1, da riprovare su questo PC.
 
 `intelgpu` 0.13.0 spegne lo schermo prima della sospensione e al risveglio
 riscrive il modo del firmware; `iwn` 0.2.0 ferma e riavvia la scheda. Provato
-solo su un modello dei registri, mai su un PC. Salva il lavoro, poi, in
+solo su un modello dei registri, mai su un PC. Prova con justOS installato sul
+disco e senza chiavetta: la sospensione scollega i dispositivi USB, quindi
+anche una chiavetta da cui il sistema è avviato. Salva il lavoro, poi, in
 quest'ordine:
 
 1. `suspend check`: deve dire che il computer può sospendersi. Se dice quale
