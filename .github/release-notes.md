@@ -5,6 +5,7 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 ## Novità della 0.20.0
 
 - **Wi-Fi su un PC vero**: il primo driver Wi-Fi confermato su una scheda vera è quello nuovo per **Intel WiFi Link 5100**, su un Dell Inspiron 1750 del 2009. Sullo stesso portatile vanno installazione, tastiera, touchpad, schermo, audio, webcam e Firefox. È solo a 2,4 GHz, in 802.11b/g. Mancano la sospensione e l'accelerazione grafica.
+- **JustOS Link dal browser**: Connect ora si chiama Link, e si usa anche senza installare niente, da un iPhone o da un altro computer sulla stessa rete. La finestra di Link mostra l'indirizzo da aprire; l'abbinamento è sempre con il codice a sei cifre. Ci sono trackpad, tastiera, schermo, file e appunti; batteria e notifiche restano all'app Android. La pagina viaggia in HTTP: usala solo su una rete di cui ti fidi.
 - **Foto**: le foto si modificano e si spostano nel Cestino, e quelle scattate col telefono si vedono dritte. Catture, ritagli e disegni sono file PNG, le foto della Fotocamera JPEG.
 - **Persiano e arabo** si leggono da destra a sinistra, con le lettere unite; c'è la tastiera persiana, e Alt+Maiusc passa alle lettere latine e torna indietro. Il testo mostra anche il cirillico, il greco e tutte le lettere latine accentate.
 - **Dock**: le app si spostano trascinandole.
