@@ -503,6 +503,16 @@ impl BootTable {
     }
 }
 
+/// The cylinder/head/sector form of `lba` on 255 heads and 63 sectors, as MBR
+/// entries store it: old BIOSes check it. FE FF FF beyond its reach.
+fn chs(lba: u64) -> [u8; 3] {
+    let (c, h, s) = (lba / (255 * 63), lba / 63 % 255, lba % 63 + 1);
+    if c > 1023 {
+        return [0xFE, 0xFF, 0xFF];
+    }
+    [h as u8, (s | (c >> 8) << 6) as u8, c as u8]
+}
+
 /// A disk: MBR and stage 2, the EFI system partition (FAT16) with the UEFI
 /// loader, BOOT.CTL and the two system slots, then the system volume.
 fn cmd_image(args: &[String]) -> Result<()> {
@@ -570,9 +580,9 @@ fn cmd_image(args: &[String]) -> Result<()> {
         let entry = &mut mbr[0x1BE + slot * 16..0x1CE + slot * 16];
         entry.fill(0);
         entry[0] = if active { 0x80 } else { 0 };
-        entry[1..4].copy_from_slice(&[0xFE, 0xFF, 0xFF]);
+        entry[1..4].copy_from_slice(&chs(lba));
         entry[4] = kind;
-        entry[5..8].copy_from_slice(&[0xFE, 0xFF, 0xFF]);
+        entry[5..8].copy_from_slice(&chs(lba + sectors - 1));
         entry[8..12].copy_from_slice(&(lba as u32).to_le_bytes());
         entry[12..16].copy_from_slice(&(sectors as u32).to_le_bytes());
     };

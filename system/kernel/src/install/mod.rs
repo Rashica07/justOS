@@ -987,6 +987,16 @@ fn run(name: &str, code: &str, report: &mut dyn FnMut(&Progress)) -> Result<Stri
     }
 }
 
+/// The cylinder/head/sector form of `lba` on 255 heads and 63 sectors, as MBR
+/// entries store it: old BIOSes check it. FE FF FF beyond its reach.
+fn chs(lba: u64) -> [u8; 3] {
+    let (c, h, s) = (lba / (255 * 63), lba / 63 % 255, lba % 63 + 1);
+    if c > 1023 {
+        return [0xFE, 0xFF, 0xFF];
+    }
+    [h as u8, (s | (c >> 8) << 6) as u8, c as u8]
+}
+
 /// The installation proper, once everything is checked and read.
 fn write(disk: &Arc<Disk>, boot: &BootFiles, mut items: Vec<Item>, m: &mut Meter<'_>) -> Result<(), String> {
     let sys_bytes: u64 = items.iter().filter(|i| i.kind == Kind::File && !i.apps).map(|i| i.size).sum();
@@ -1150,9 +1160,9 @@ fn write(disk: &Arc<Disk>, boot: &BootFiles, mut items: Vec<Item>, m: &mut Meter
         e.fill(0);
         if kind != 0 {
             e[0] = if active { 0x80 } else { 0 };
-            e[1..4].copy_from_slice(&[0xFE, 0xFF, 0xFF]);
+            e[1..4].copy_from_slice(&chs(lba / per));
             e[4] = kind;
-            e[5..8].copy_from_slice(&[0xFE, 0xFF, 0xFF]);
+            e[5..8].copy_from_slice(&chs((lba + sectors) / per - 1));
             e[8..12].copy_from_slice(&((lba / per) as u32).to_le_bytes());
             e[12..16].copy_from_slice(&((sectors / per) as u32).to_le_bytes());
         }
