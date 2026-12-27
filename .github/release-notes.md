@@ -2,6 +2,39 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
 
+## Novità della 0.20.0
+
+- **Wi-Fi su un PC vero**: il primo driver Wi-Fi confermato su una scheda vera è quello nuovo per **Intel WiFi Link 5100**, su un Dell Inspiron 1750 del 2009. Sullo stesso portatile vanno installazione, tastiera, touchpad, schermo, audio, webcam e Firefox. È solo a 2,4 GHz, in 802.11b/g. Mancano la sospensione e l'accelerazione grafica.
+- **Foto**: le foto si modificano e si spostano nel Cestino, e quelle scattate col telefono si vedono dritte. Catture, ritagli e disegni sono file PNG, le foto della Fotocamera JPEG.
+- **Persiano e arabo** si leggono da destra a sinistra, con le lettere unite; c'è la tastiera persiana, e Alt+Maiusc passa alle lettere latine e torna indietro. Il testo mostra anche il cirillico, il greco e tutte le lettere latine accentate.
+- **Dock**: le app si spostano trascinandole.
+- **Ricerca**: un'impostazione trovata dal launchpad si apre alla sua pagina.
+- **Accessibilità**: *Riduci movimento*, nelle Impostazioni.
+- **Meno spazio**: aggiornamenti, copie di riserva e driver del sistema sono compressi.
+- **Bluetooth**: voce a banda larga (mSBC) per le cuffie con microfono.
+- **Audio**: il sistema si accorge di cuffie, linea e microfono collegati.
+
+### Driver nuovi, da provare
+
+**Tranne la Intel 5100, nessuno di questi è mai stato provato su una scheda vera da chi lo ha scritto.** Possono non funzionare: tieni a portata di mano una chiavetta con la versione precedente e raccontaci com'è andata in una [issue](https://github.com/justapps-it/justOS/issues).
+
+- **Wi-Fi Intel**: WiFi Link 5300.
+- **Wi-Fi Atheros e Qualcomm**: AR9285, AR9287, AR9485, AR9462 e AR9565 (solo 2,4 GHz), WCN7850.
+- **Wi-Fi Realtek**: RTL8851BE, RTL8852BE-VT e RTL8922AE; chiavette RTL8811AU, RTL8821AU, RTL8812AU, RTL8814AU, RTL8188EU, RTL8188CUS e RTL8192CU.
+- **Wi-Fi MediaTek**: MT7612, MT7632 e MT7662, chiavette e schede.
+- **Dischi**: NVMe dietro Intel VMD.
+- **Microfoni digitali** dei portatili Intel da Cannon Lake a Raptor Lake.
+
+### Correzioni
+
+- Tastiera e touchpad PS/2: le porte non vengono più spente dopo averle accese, e il mouse viene reimpostato all'avvio.
+- Una scheda grafica Intel con due funzioni non risulta più come due schermi.
+- Un disco NVMe o SATA che non risponde a un comando non blocca più il sistema: il comando scade e il disco riparte.
+- Una nota eliminata non si perde più se nel Cestino ce n'è un'altra con lo stesso nome.
+- Lo spazio che sveglia la schermata di blocco non finisce nella password.
+- Quando un programma chiede di scrivere davvero sul disco e la scrittura fallisce, ora lo viene a sapere.
+- L'installatore dice che cosa resta sul disco.
+
 ## Novità della 0.19.0
 
 - **Fotocamera nelle app Android**: le app vedono le webcam USB sia con la vecchia API sia con `camera2`: anteprima, fotogrammi e foto JPEG, dopo aver chiesto il permesso. Serve il nuovo archivio di *App Android* dal Negozio. Provata in QEMU con una webcam emulata; mancano la registrazione video, la fotocamera come texture OpenGL e la torcia.
