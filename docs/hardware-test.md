@@ -1,7 +1,7 @@
 # Prove sull'hardware vero: Bluetooth, webcam, touchpad, grafica
 
-I driver di questa pagina sono provati solo su dispositivi emulati o
-simulati (vedi le tabelle di [driver.md](driver.md)): finché qualcuno non
+Salvo i risultati riportati qui sotto, i driver di questa pagina sono provati
+solo su dispositivi emulati o simulati (vedi le tabelle di [driver.md](driver.md)): finché qualcuno non
 completa questi passi su un PC vero, nessuno di loro si può dire
 funzionante sull'hardware. Per il Wi-Fi c'è
 [wifi-hardware-test.md](wifi-hardware-test.md).
@@ -19,6 +19,28 @@ Riporta in un issue modello del computer, id del dispositivo (`dev <id>`),
 versione di justOS, le righe del registro del driver e il primo passo che
 non riesce. Un passo non provato va detto «non provato». Oscura indirizzi
 MAC e nomi dei dispositivi di altri.
+
+## Risultati: Dell Inspiron 1750 (dicembre 2026)
+
+Core 2 Duo T6600, 4 GB di RAM, BIOS, justOS 0.19.0. Visto nelle foto dello
+schermo o riferito da chi l'ha provato:
+
+| Parte | Esito |
+|---|---|
+| Avvio da chiavetta via BIOS, installazione e avvio da disco SATA (`ahci`, ST9320325AS) | funziona |
+| Tastiera (`ps2kbd`) | funziona |
+| Touchpad (`ps2mouse`) | funziona; durante l'installazione non andava, causa non accertata |
+| Due processori, temperatura, stato della batteria | rilevati |
+| Schermo (GM45, `8086:2a42`) | immagine del firmware a 1024x768; `intelgpu` non pilota questa generazione |
+| Sospensione | non disponibile: i driver video non la gestiscono |
+| Wi-Fi (Intel, `0c:00.0`) | nessun driver |
+| Audio (`hda`), rete via cavo (`msk`), webcam (`uvc`), lettore di schede (`usbstorage`), rete dal telefono (`usbnet`) | driver avviato, uso non provato |
+
+Una chiavetta da 8 GB non compariva nel menu di avvio del BIOS, nemmeno con
+FreeDOS; una da 4 GB sì.
+
+La seconda funzione della scheda grafica (`8086:2a43`) risultava un secondo
+schermo: corretto in `fbgeneric` 1.0.1, da riprovare su questo PC.
 
 ## Bluetooth (`btusb`)
 
