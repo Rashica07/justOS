@@ -10,8 +10,12 @@
 //! with AES-256-GCM, a key for each direction. A new phone pairs with a
 //! six-digit code the computer shows; it gets a token, and proves it knows
 //! it at every later connection (an HMAC of the keys exchanged).
+//!
+//! A browser does the same over a WebSocket, with a page the computer
+//! serves on that port ([`web`]).
 
 pub mod screen;
+mod web;
 
 use crate::dev::input::{self, Key, KeyEvent};
 use crate::net::{self, tcp};
@@ -331,6 +335,8 @@ struct Link {
     open: Option<Gcm>,
     sent: u64,
     received: u64,
+    /// For a browser: what came and is not yet a whole WebSocket frame.
+    ws: Option<Vec<u8>>,
 }
 
 fn nonce(n: u64) -> [u8; 12] {
@@ -351,7 +357,32 @@ impl Link {
         let mut out = Vec::with_capacity(body.len() + 4);
         out.extend_from_slice(&(body.len() as u32).to_be_bytes());
         out.extend_from_slice(&body);
+        if self.ws.is_some() {
+            out = web::frame(2, &out);
+        }
         tcp::send(self.conn, &out, 15_000).map(|_| ())
+    }
+
+    /// Takes in bytes from the connection.
+    fn feed(&mut self, data: &[u8]) -> Result<(), &'static str> {
+        let Some(raw) = self.ws.as_mut() else {
+            self.buf.extend_from_slice(data);
+            return Ok(());
+        };
+        raw.extend_from_slice(data);
+        while let Some(event) = web::take(raw, MAX_FRAME)? {
+            match event {
+                web::Event::Data(d) => self.buf.extend_from_slice(&d),
+                web::Event::Ping(d) => {
+                    tcp::send(self.conn, &web::frame(10, &d), 5_000)?;
+                }
+                web::Event::Close => self.eof = true,
+            }
+            if self.buf.len() > 2 * MAX_FRAME {
+                return Err("bad frame");
+            }
+        }
+        Ok(())
     }
 
     fn send_json(&mut self, ty: u8, v: Value) -> Result<(), &'static str> {
@@ -370,7 +401,7 @@ impl Link {
         // Everything already there, then wait if nothing was.
         loop {
             match tcp::try_recv(self.conn, &mut tmp)? {
-                tcp::Read::Data(n) => self.buf.extend_from_slice(&tmp[..n]),
+                tcp::Read::Data(n) => self.feed(&tmp[..n])?,
                 tcp::Read::Eof => {
                     self.eof = true;
                     break;
@@ -390,7 +421,7 @@ impl Link {
         if wait_ms > 0 {
             match tcp::recv(self.conn, &mut tmp, wait_ms) {
                 Ok(0) => self.eof = true,
-                Ok(n) => self.buf.extend_from_slice(&tmp[..n]),
+                Ok(n) => self.feed(&tmp[..n])?,
                 Err("timed out") => {}
                 Err(e) => return Err(e),
             }
@@ -445,7 +476,29 @@ impl Link {
 
 fn session(sid: u32, conn: tcp::Conn) {
     let addr = tcp::endpoints(conn).map(|(_, ip, _)| format!("{ip}")).unwrap_or_default();
-    let mut link = Link { conn, buf: Vec::new(), eof: false, seal: None, open: None, sent: 0, received: 0 };
+    let mut link = Link { conn, buf: Vec::new(), eof: false, seal: None, open: None, sent: 0, received: 0, ws: None };
+    // The app speaks frames; a browser starts with a request.
+    let mut head = Vec::new();
+    let mut tmp = [0u8; 2048];
+    let end = crate::time::uptime_ms() + 10_000;
+    while head.len() < 4 && crate::time::uptime_ms() < end {
+        match tcp::recv(conn, &mut tmp, 500) {
+            Ok(n) if n > 0 => head.extend_from_slice(&tmp[..n]),
+            Err("timed out") => {}
+            _ => break,
+        }
+    }
+    if head.starts_with(b"GET ") {
+        if !web::accept(conn, &mut head) {
+            tcp::close(conn);
+            return;
+        }
+        link.ws = Some(Vec::new());
+    }
+    if link.feed(&head).is_err() {
+        tcp::close(conn);
+        return;
+    }
     let mut s = Session::new(sid);
     match handshake(&mut link, sid, &addr) {
         Ok((id, name)) => {

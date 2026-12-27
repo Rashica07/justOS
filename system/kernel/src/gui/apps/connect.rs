@@ -115,9 +115,9 @@ impl App for Connect {
         y += 22;
         if phones.is_empty() {
             let hint = if on {
-                "Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer."
+                "Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer."
             } else {
-                "Accendi Connect per collegare un telefono."
+                "Accendi Link per collegare un telefono."
             };
             for line in text::wrap(Font::Body, hint, w) {
                 text::draw(c, Font::Body, x, y, &line, ui::text_dim());
@@ -177,7 +177,11 @@ impl App for Connect {
             }
         }
 
-        let foot = if self.note.is_empty() { "L'app per Android: justos.dev/connect" } else { &self.note };
+        let browser = match crate::net::address() {
+            Some(ip) if on => format!("Dal browser: http://{ip}:{} · app: justos.dev/link", crate::connect::PORT),
+            _ => String::from("L'app per Android: justos.dev/link"),
+        };
+        let foot = if self.note.is_empty() { &browser } else { &self.note };
         text::draw(c, Font::Small, x, area.bottom() - 28, foot, ui::text_faint());
 
         if let Some(p) = &mut self.picker {

@@ -60,6 +60,20 @@ lo toglie; per riaverlo serve di nuovo il codice.
 | Link verso il telefono | «Invia appunti» nella finestra: manda il testo copiato; se è un indirizzo web, sul telefono arriva una notifica che lo apre con un tocco. |
 | Squillo | «Squilla» nella finestra, o `connect ring`: il telefono suona anche in silenzioso. |
 
+## Dal browser (Link)
+
+Senza installare niente, da un telefono (anche iPhone) o da un altro
+computer sulla stessa rete: nel browser si apre
+`http://<indirizzo del computer>:47801/`. La pagina la serve justOS stesso;
+l'abbinamento è quello dell'app (codice a sei cifre, poi ci si ricollega
+da soli) e così la cifratura. Ci sono trackpad e tastiera, lo schermo, i
+file nei due versi, gli appunti. Batteria e notifiche restano all'app.
+
+La pagina viaggia in HTTP: chi controlla la rete potrebbe cambiarla mentre
+arriva. Vale quanto detto sotto: **solo su una rete di cui ci si fida**.
+Il computer risponde solo a richieste rivolte al suo indirizzo IP, e apre
+il WebSocket solo alla propria pagina.
+
 ## La shell
 
 ```
@@ -145,6 +159,9 @@ giù, muto (16), vista d'insieme (17), `0x21`–`0x2C` F1–F12.
 Il computer tiene la sua configurazione in `sys:/system/connect`: una riga
 `id <hex>`, `off` se spento, e una riga `device <id> <token> <nome>` per
 ogni telefono abbinato.
+
+Il browser parla sulla stessa porta: `GET /` dà la pagina, `GET /ws` apre un
+WebSocket i cui messaggi binari portano gli stessi byte della sessione TCP.
 
 ## Provarlo
 

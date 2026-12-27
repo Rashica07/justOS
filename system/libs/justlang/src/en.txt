@@ -2147,11 +2147,11 @@ Off: phones can't find this computer
 Codice per abbinare {}
 Code to pair {}
 
-Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
-Open JustOS Connect on your phone, on the same Wi-Fi network, and tap this computer.
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Open JustOS Link on your phone, on the same Wi-Fi network, and tap this computer.
 
-Accendi Connect per collegare un telefono.
-Turn on Connect to link a phone.
+Accendi Link per collegare un telefono.
+Turn on Link to link a phone.
 
  · guarda lo schermo
  · look at the screen
@@ -2174,8 +2174,11 @@ Receiving
 Dimentica
 Forget
 
-L'app per Android: justos.dev/connect
-The Android app: justos.dev/connect
+L'app per Android: justos.dev/link
+The Android app: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+In a browser: http://{}:{} · app: justos.dev/link
 
 telefono non connesso
 phone not connected

@@ -2150,11 +2150,11 @@ Aus: Handys finden diesen Computer nicht
 Codice per abbinare {}
 Code zum Koppeln von {}
 
-Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
-Öffne JustOS Connect auf dem Handy, im selben WLAN, und tippe auf diesen Computer.
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Öffne JustOS Link auf dem Handy, im selben WLAN, und tippe auf diesen Computer.
 
-Accendi Connect per collegare un telefono.
-Schalte Connect ein, um ein Handy zu verbinden.
+Accendi Link per collegare un telefono.
+Schalte Link ein, um ein Handy zu verbinden.
 
  · guarda lo schermo
  · schau auf den Bildschirm
@@ -2177,8 +2177,11 @@ Empfangen
 Dimentica
 Vergessen
 
-L'app per Android: justos.dev/connect
-Die Android-App: justos.dev/connect
+L'app per Android: justos.dev/link
+Die Android-App: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+Im Browser: http://{}:{} · App: justos.dev/link
 
 telefono non connesso
 Handy nicht verbunden
