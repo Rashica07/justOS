@@ -3,8 +3,9 @@
 Driver per le schede Wi-Fi PCI Express Intel WiFi Link 5100 (`8086:4232`,
 `8086:4237`) e Ultimate N WiFi Link 5300 (`8086:4235`, `8086:4236`), del 2008.
 
-**Mai provato su hardware.** I test usano una scheda simulata scritta insieme
-al driver: mostrano che il codice è coerente, non che una scheda vera risponda.
+Provato su una scheda vera: la 5100 `8086:4232` di un Dell Inspiron 1750 (dicembre
+2026) si collega e naviga. Le altre tre non sono provate. I test usano una scheda
+simulata scritta insieme al driver: mostrano solo che il codice è coerente.
 
 ## Da dove viene
 

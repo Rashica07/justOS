@@ -22,7 +22,8 @@ MAC e nomi dei dispositivi di altri.
 
 ## Risultati: Dell Inspiron 1750 (dicembre 2026)
 
-Core 2 Duo T6600, 4 GB di RAM, BIOS, justOS 0.19.0. Visto nelle foto dello
+Core 2 Duo T6600, 4 GB di RAM, BIOS, justOS 0.19.0 e poi un'immagine di prova
+del 27 dicembre (`0573ec39`). Visto nelle foto dello
 schermo o riferito da chi l'ha provato:
 
 | Parte | Esito |
@@ -31,10 +32,12 @@ schermo o riferito da chi l'ha provato:
 | Tastiera (`ps2kbd`) | funziona |
 | Touchpad (`ps2mouse`) | funziona; durante l'installazione non andava, causa non accertata |
 | Due processori, temperatura, stato della batteria | rilevati |
-| Schermo (GM45, `8086:2a42`) | immagine del firmware a 1024x768; `intelgpu` non pilota questa generazione |
+| Schermo (GM45, `8086:2a42`) | funziona, con l'immagine del firmware (1024x768 nella 0.19.0); `intelgpu` non pilota questa generazione |
 | Sospensione | non disponibile: i driver video non la gestiscono |
-| Wi-Fi (Intel, `0c:00.0`) | nessun driver nella versione provata. La scheda è una WiFi Link 5100 (`8086:4232`): il driver `iwn` è stato scritto dopo e non è ancora stato provato qui |
-| Audio (`hda`), rete via cavo (`msk`), webcam (`uvc`), lettore di schede (`usbstorage`), rete dal telefono (`usbnet`) | driver avviato, uso non provato |
+| Wi-Fi (Intel, `0c:00.0`) | funziona con il driver `iwn` (WiFi Link 5100, `8086:4232`), assente nella 0.19.0. Velocità, durata del collegamento e tipo di rete non annotati |
+| Firefox (`deb get firefox-esr`) | funziona |
+| Audio (`hda`), webcam (`uvc`) | funzionano; microfono e cuffie non annotati |
+| Rete via cavo (`msk`), lettore di schede (`usbstorage`), rete dal telefono (`usbnet`) | driver avviato, uso non provato |
 
 Una chiavetta da 8 GB non compariva nel menu di avvio del BIOS, nemmeno con
 FreeDOS; una da 4 GB sì.
