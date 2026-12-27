@@ -10,7 +10,7 @@ use core::ffi::c_void;
 
 justdrv::driver! {
     name: "ps2mouse",
-    version: "1.2.0",
+    version: "1.2.1",
     probe: probe,
     remove: remove,
 }
@@ -49,11 +49,32 @@ fn write_mouse(byte: u8) -> Option<u8> {
     port::outb(STATUS, 0xD4); // next data byte goes to the second port
     justdrv::wait_until(50, || port::inb(STATUS) & 2 == 0);
     port::outb(DATA, byte);
-    justdrv::wait_until(100, || port::inb(STATUS) & 1 != 0).then(|| port::inb(DATA))
+    read_byte(100)
 }
 
-fn read_byte() -> Option<u8> {
-    justdrv::wait_until(100, || port::inb(STATUS) & 1 != 0).then(|| port::inb(DATA))
+/// The next byte from the mouse; the keyboard's meanwhile are dropped.
+fn read_byte(timeout_ms: u64) -> Option<u8> {
+    let mut got = None;
+    justdrv::wait_until(timeout_ms, || {
+        let status = port::inb(STATUS);
+        if status & 1 != 0 {
+            let byte = port::inb(DATA);
+            if status & 0x20 != 0 {
+                got = Some(byte);
+            }
+        }
+        got.is_some()
+    });
+    got
+}
+
+/// Resets the mouse: a touchpad the firmware left in its own protocol goes
+/// back to being a plain mouse. It answers 0xFA, then after its self-test
+/// (up to a second or two on touchpads) 0xAA and its id.
+fn reset() {
+    if write_mouse(0xFF) == Some(0xFA) && read_byte(2500) == Some(0xAA) {
+        read_byte(100);
+    }
 }
 
 fn packet(s: &mut State) {
@@ -115,10 +136,17 @@ unsafe extern "C" fn irq(_: *mut c_void) {
     }
 }
 
+/// A byte that came before the interrupt was attached holds its line up,
+/// and no new edge would ever come: it is read here.
+fn drain() {
+    // SAFETY: the handler does not use its context.
+    unsafe { irq(core::ptr::null_mut()) };
+}
+
 /// Sample rates `rates`, then the id the mouse gives.
 fn knock(rates: [u8; 3]) -> Option<u8> {
     if rates.iter().all(|&r| write_mouse(0xF3) == Some(0xFA) && write_mouse(r) == Some(0xFA)) && write_mouse(0xF2) == Some(0xFA) {
-        read_byte()
+        read_byte(100)
     } else {
         None
     }
@@ -128,6 +156,10 @@ fn knock(rates: [u8; 3]) -> Option<u8> {
 /// size and whether it is an IntelliMouse Explorer, or None if no mouse
 /// answers.
 fn setup() -> Option<(usize, bool)> {
+    while port::inb(STATUS) & 1 != 0 {
+        port::inb(DATA);
+    }
+    reset();
     if write_mouse(0xF6) != Some(0xFA) {
         return None;
     }
@@ -160,6 +192,7 @@ fn probe(dev: &DeviceInfo) -> Status {
     if st != OK {
         return st;
     }
+    drain();
     justdrv::power_hooks(dev.id, core::ptr::null_mut(), None, resume);
     let wheels = match (size, explorer) {
         (4, true) => ", with two wheels",
@@ -176,9 +209,6 @@ fn probe(dev: &DeviceInfo) -> Status {
 unsafe extern "C" fn resume(_: *mut c_void) -> Status {
     let device = STATE.lock().device;
     justdrv::irq_detach(device, 12);
-    while port::inb(STATUS) & 1 != 0 {
-        port::inb(DATA);
-    }
     let size = setup();
     {
         let mut s = STATE.lock();
@@ -197,6 +227,7 @@ unsafe extern "C" fn resume(_: *mut c_void) -> Status {
         }
     }
     justdrv::irq_attach(device, 12, irq, core::ptr::null_mut());
+    drain();
     if size.is_some() {
         OK
     } else {

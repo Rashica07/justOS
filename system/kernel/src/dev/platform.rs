@@ -107,14 +107,19 @@ fn init_8042() -> Ps2 {
     let dual = command_read(0x20).is_some_and(|c| c & 0x20 == 0);
     command(0xA7);
     let keyboard = command_read(0xAB) == Some(0);
-    let mouse = dual && command_read(0xA9) == Some(0);
+    // Some controllers answer the second port's test with 0xFA or 0xFF
+    // though it works; whether a mouse is there, its driver finds out.
+    let mouse = dual && matches!(command_read(0xA9), Some(0 | 0xFA | 0xFF));
+    // `config` was read with both ports off: their "clock off" bits (0x10
+    // and 0x20) must go, or writing it back turns the ports off again. QEMU
+    // does not mind; real controllers do.
     if keyboard {
         command(0xAE);
-        config |= 1;
+        config = config & !0x10 | 1;
     }
     if mouse {
         command(0xA8);
-        config |= 2;
+        config = config & !0x20 | 2;
     }
     config |= 0x40; // translate to scan code set 1
     write_config(config);
