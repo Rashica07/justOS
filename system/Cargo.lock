@@ -273,6 +273,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "iwn"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "just-kernel"
 version = "0.19.0"
 dependencies = [

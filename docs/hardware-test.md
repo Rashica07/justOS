@@ -33,7 +33,7 @@ schermo o riferito da chi l'ha provato:
 | Due processori, temperatura, stato della batteria | rilevati |
 | Schermo (GM45, `8086:2a42`) | immagine del firmware a 1024x768; `intelgpu` non pilota questa generazione |
 | Sospensione | non disponibile: i driver video non la gestiscono |
-| Wi-Fi (Intel, `0c:00.0`) | nessun driver |
+| Wi-Fi (Intel, `0c:00.0`) | nessun driver nella versione provata. La scheda è una WiFi Link 5100 (`8086:4232`): il driver `iwn` è stato scritto dopo e non è ancora stato provato qui |
 | Audio (`hda`), rete via cavo (`msk`), webcam (`uvc`), lettore di schede (`usbstorage`), rete dal telefono (`usbnet`) | driver avviato, uso non provato |
 
 Una chiavetta da 8 GB non compariva nel menu di avvio del BIOS, nemmeno con
