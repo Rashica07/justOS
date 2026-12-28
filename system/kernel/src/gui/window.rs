@@ -393,7 +393,6 @@ impl App for UserWindow {
 
     fn draw(&mut self, c: &mut Canvas, area: Rect, _blur: &Canvas, _focused: bool) {
         let mut s = self.shared.lock();
-        self.seen = s.generation;
         let (w, h) = (area.w, area.h);
         let k = c.scale();
         if s.area != (w, h) || s.scale != k {
@@ -503,6 +502,17 @@ impl App for UserWindow {
     }
 
     fn frame(&mut self) -> bool {
+        true
+    }
+
+    // Seen here and not when drawn: a part drawn for another reason (a
+    // widget under the window) would leave the rest on the frame before.
+    fn frame_part(&mut self, area: Rect) -> Rect {
+        self.seen = self.shared.lock().generation;
+        area
+    }
+
+    fn drawn_in_parts(&self) -> bool {
         true
     }
 
