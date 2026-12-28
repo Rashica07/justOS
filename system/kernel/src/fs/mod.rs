@@ -459,13 +459,26 @@ pub fn trim_caches(keep: usize) -> u64 {
 
 /// Watches the free memory: when programs are about to run short of it
 /// (under a sixteenth of it, at least 24 MiB, is left), the disks' caches
-/// give theirs back, half first, all of it if that was not enough.
+/// give theirs back, half first, all of it if that was not enough. Every
+/// two seconds, what the kernel's heap has free beyond `SPARE` goes back.
 pub fn start_reclaim() {
-    crate::task::spawn("mem-reclaim", || loop {
+    /// Kept for the next window or picture, so that memory does not go back
+    /// and forth.
+    const SPARE: u64 = 16 << 20;
+    let mut turn = 0u32;
+    crate::task::spawn("mem-reclaim", move || loop {
         crate::task::sleep_ms(250);
+        turn = turn.wrapping_add(1);
+        if turn.is_multiple_of(8) {
+            crate::mem::heap::trim(SPARE);
+        }
         let (free, total) = crate::mem::frame::stats();
         let low = (total / 16).max(24 << 20);
-        if free >= low || crate::dev::block::cached() == 0 {
+        if free >= low {
+            continue;
+        }
+        crate::mem::heap::trim(0);
+        if crate::dev::block::cached() == 0 {
             continue;
         }
         let mut freed = trim_caches(2);

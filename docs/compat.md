@@ -336,7 +336,7 @@ Ai siti Firefox si presenta come Firefox su Windows 10 a 64 bit
 `general.oscpu.override` in `/etc/firefox-esr/justos.js`): le pagine di
 download propongono così la versione per Windows di programmi, driver e
 giochi, che qui gira con Wine, invece di quella per Linux, che di rado si
-installa. Il numero di versione nella stringa segue quello di Firefox (140)
+installa. Il numero di versione nella stringa segue quello di Firefox (153)
 e va cambiato con lui.
 
 Alla chiusura Firefox ferma il thread che raccoglie i rapporti della sandbox
