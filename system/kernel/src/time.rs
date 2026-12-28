@@ -254,6 +254,16 @@ pub fn set_alarm(secs: u64) {
     write_cmos(0x01, enc(s));
     write_cmos(0x03, enc(m));
     write_cmos(0x05, hour);
+    // Left as the firmware set them, they may be another day's.
+    let (day, month) = crate::acpi::alarm_date();
+    let date = from_epoch(at);
+    if (0x0D..0x80).contains(&day) {
+        // Register D's top bits say the clock is valid.
+        write_cmos(day, cmos(day) & 0xC0 | enc(date.day));
+        if (0x0D..0x80).contains(&month) {
+            write_cmos(month, enc(date.month));
+        }
+    }
     let _ = cmos(0x0C); // clears pending flags
     write_cmos(0x0B, cmos(0x0B) | 0x20);
 }

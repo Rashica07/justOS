@@ -45,11 +45,36 @@ FreeDOS; una da 4 GB sì.
 La seconda funzione della scheda grafica (`8086:2a43`) risultava un secondo
 schermo: corretto in `fbgeneric` 1.0.1, da riprovare su questo PC.
 
-### Sospensione sul GM45: da provare
+### Risoluzione, Wi-Fi e sveglia sul GM45: da provare
+
+Provati solo su modelli dei registri, mai su un PC. Ogni punto dice cosa
+riportare se non va (sempre con `log 200`).
+
+1. **Schermo.** Il BIOS dà 1024x768 e la scheda lo stira sul pannello.
+   `intelgpu` 0.13.1 legge i tempi del pannello e offre la sua misura vera.
+   `log 200` ha la riga `intelgpu: the panel is …`; `display` elenca le
+   risoluzioni. `display try 1600x900` (la misura della riga sopra) la mostra
+   per 15 secondi e torna indietro da solo: se è giusta e ferma,
+   `display 1600x900` la tiene. Non è scelta da sola all'avvio finché non è
+   confermata su un PC.
+2. **Wi-Fi.** Con `iwn` 0.2.0 e nessuna rete salvata il firmware si fermava
+   circa 200 ms dopo l'avvio (`the firmware stopped`, `NMI_INTERRUPT_WDG`), e
+   dopo cinque volte la radio restava spenta. `iwn` 0.2.1 riscrive la
+   configurazione del ricevitore ogni 100 ms finché non è collegato. La causa è
+   dedotta dal registro, non confermata.
+3. **Sveglia.** `suspend ram 20` deve ripartire da solo: la sveglia
+   dell'orologio ora scrive anche giorno e mese.
+
+### Sospensione sul GM45
+
+**Confermato sul Dell il 28 dicembre 2026:** `suspend ram` sospende (S3) e il
+tasto di accensione risveglia con lo schermo giusto; `suspend idle` torna con
+un tasto. In entrambi la sveglia a tempo non è scattata. Audio, touchpad e
+coperchio dopo il risveglio: non ancora riferiti.
 
 `intelgpu` 0.13.0 spegne lo schermo prima della sospensione e al risveglio
-riscrive il modo del firmware; `iwn` 0.2.0 ferma e riavvia la scheda. Provato
-solo su un modello dei registri, mai su un PC. Prova con justOS installato sul
+riscrive il modo del firmware; `iwn` 0.2.0 ferma e riavvia la scheda. Prova
+con justOS installato sul
 disco e senza chiavetta: la sospensione scollega i dispositivi USB, quindi
 anche una chiavetta da cui il sistema è avviato. Salva il lavoro, poi, in
 quest'ordine:

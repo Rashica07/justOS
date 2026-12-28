@@ -114,6 +114,10 @@ impl Saved {
         self.regs.iter().find(|&&(a, _)| a == r).map_or(0, |&(_, v)| v)
     }
 
+    fn set(&mut self, r: usize, v: u32) {
+        self.regs.iter_mut().filter(|(a, _)| *a == r).for_each(|x| x.1 = v);
+    }
+
     fn put(&self, io: &impl Io, r: usize) {
         io.wr(r, self.get(r));
     }
@@ -145,6 +149,96 @@ pub fn save(io: &impl Io) -> Saved {
         (0..256).map(|i| io.rd(PALETTE + p * PALETTE_STEP + i * 4)).collect()
     });
     Saved { regs, palettes }
+}
+
+/// The laptop's panel, when the firmware stretches a smaller picture on it:
+/// the pipe runs at the panel's own timings and the scaler does the rest, so
+/// a picture as large as the panel needs no other clock.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Panel {
+    /// The offset of the pipe's registers, and of its plane's.
+    pipe: usize,
+    pub width: u32,
+    pub height: u32,
+    /// What the firmware set: PIPESRC, scaler, stride, position, size,
+    /// surface, linear offset.
+    firmware: [u32; 7],
+}
+
+const PIPESRC: usize = TIMINGS[6];
+const DSPCNTR_FORMAT: u32 = 0xF << 26;
+const DSPCNTR_XRGB: u32 = 6 << 26;
+const DSPCNTR_TILED: u32 = 1 << 10;
+const PLANE_PIPE: u32 = 3 << 24;
+
+/// The registers a picture's size is in, in the order of `Panel::firmware`.
+fn picture(pipe: usize) -> [usize; 7] {
+    [PIPESRC + pipe, PFIT_CONTROL, PLANE[1] + pipe, PLANE[2] + pipe, PLANE[3] + pipe, DSPSURF + pipe, PLANE[0] + pipe]
+}
+
+pub fn panel(io: &impl Io) -> Option<Panel> {
+    let lvds = io.rd(LVDS);
+    let p = (lvds >> 30 & 1) as usize;
+    let pipe = p * STEP;
+    let (plane, pfit) = (io.rd(DSPCNTR + pipe), io.rd(PFIT_CONTROL));
+    let fits = lvds & ON != 0
+        && io.rd(PIPECONF + pipe) & ON != 0
+        && pfit & ON != 0
+        && (pfit >> 29 & 3) as usize == p
+        && plane & ON != 0
+        && (plane & PLANE_PIPE) >> 24 == p as u32
+        && plane & DSPCNTR_FORMAT == DSPCNTR_XRGB
+        && plane & DSPCNTR_TILED == 0;
+    if !fits {
+        return None;
+    }
+    // Active pixels less one, in the lower half of HTOTAL and VTOTAL.
+    let (width, height) = ((io.rd(TIMINGS[0] + pipe) & 0xFFF) + 1, (io.rd(TIMINGS[3] + pipe) & 0xFFF) + 1);
+    let source = io.rd(PIPESRC + pipe);
+    let shown = ((source >> 16 & 0xFFF) + 1, (source & 0xFFF) + 1);
+    let larger = width >= shown.0 && height >= shown.1 && (width, height) != shown;
+    (larger && width <= 2048 && height <= 1536).then(|| Panel { pipe, width, height, firmware: picture(pipe).map(|r| io.rd(r)) })
+}
+
+impl Panel {
+    /// Bytes in a row of a picture as large as the panel.
+    pub fn pitch(&self) -> u32 {
+        (self.width * 4).next_multiple_of(64)
+    }
+
+    /// Whether the picture is as large as the panel now.
+    pub fn is_native(&self, io: &impl Io) -> bool {
+        io.rd(PIPESRC + self.pipe) == self.source()
+    }
+
+    /// Where the picture starts in the graphics memory.
+    pub fn start(&self) -> u64 {
+        u64::from(self.firmware[5]) + u64::from(self.firmware[6])
+    }
+
+    fn source(&self) -> u32 {
+        (self.width - 1) << 16 | (self.height - 1)
+    }
+
+    /// Shows a picture as large as the panel, from the start of the surface
+    /// the firmware chose, or the firmware's. The scaler changes only with
+    /// the pipe off: the screen goes dark and comes back. On failure the
+    /// picture there was is put back.
+    pub fn show(&self, io: &impl Io, native: bool) -> Result<(), &'static str> {
+        let before = save(io);
+        let mut s = save(io);
+        let values = if native {
+            [self.source(), 0, self.pitch(), 0, (self.height - 1) << 16 | (self.width - 1), self.firmware[5], self.firmware[6]]
+        } else {
+            self.firmware
+        };
+        for (r, v) in picture(self.pipe).into_iter().zip(values) {
+            s.set(r, v);
+        }
+        restore(io, &s).inspect_err(|_| {
+            let _ = restore(io, &before);
+        })
+    }
 }
 
 /// Turns the panel, the planes, the pipes and their clocks off, in order.
@@ -394,6 +488,34 @@ mod tests {
 
     fn quiet(c: &Chip) {
         assert_eq!(c.wrong.borrow().as_slice(), &[] as &[String]);
+    }
+
+    #[test]
+    fn a_picture_as_large_as_the_panel() {
+        let c = laptop();
+        assert_eq!(panel(&c), None);
+        for (r, v) in [
+            (TIMINGS[0], 1999 << 16 | 1599), (TIMINGS[3], 911 << 16 | 899), (PIPESRC, 1023 << 16 | 767),
+            (PLANE[3], 767 << 16 | 1023),
+        ] {
+            c.set(r + STEP, v);
+        }
+        let before = state(&c);
+        let p = panel(&c).unwrap();
+        assert_eq!((p.width, p.height, p.pitch(), p.is_native(&c)), (1600, 900, 6400, false));
+        p.show(&c, true).unwrap();
+        assert!(p.is_native(&c));
+        assert_eq!((c.get(PFIT_CONTROL), c.get(PLANE[1] + STEP)), (0, 6400));
+        assert_eq!(c.get(PLANE[3] + STEP), 899 << 16 | 1599);
+        // Sleep brings it back as it is.
+        let s = save(&c);
+        off(&c);
+        c.cut_power();
+        restore(&c, &s).unwrap();
+        assert!(p.is_native(&c));
+        p.show(&c, false).unwrap();
+        same(&c, &before);
+        quiet(&c);
     }
 
     #[test]

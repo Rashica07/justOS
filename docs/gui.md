@@ -821,7 +821,8 @@ Con un driver video (`bochsvga`, `vmsvga`, `virtiogpu`: le schede delle
 macchine virtuali) *Impostazioni → Schermo* elenca le risoluzioni comuni
 che lo schermo offre; un clic la cambia subito, e justOS la riprende a ogni
 avvio. Senza driver resta la risoluzione scelta dal firmware. Dal
-Terminale: `display` elenca, `display 1920x1080` cambia.
+Terminale: `display` elenca, `display 1920x1080` cambia,
+`display try 1920x1080` la mostra per 15 secondi e poi torna indietro.
 
 Sugli schermi ad alta densità l'interfaccia raddoppia: tutto è misurato in
 *unità*, e da 2560×1440 in su (se restano almeno 800×600 unità) ogni unità

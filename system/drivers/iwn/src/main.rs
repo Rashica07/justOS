@@ -16,7 +16,7 @@ use justdrv::{DeviceInfo, Mmio, Pci, Status, E_IO, E_NODEV, E_NOMEM, RES_MEMORY}
 
 justdrv::driver! {
     name: "iwn",
-    version: "0.2.0",
+    version: "0.2.1",
     probe: probe,
 }
 

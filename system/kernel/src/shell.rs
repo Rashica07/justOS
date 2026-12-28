@@ -2255,11 +2255,25 @@ impl Shell {
         if matches!(arg, "primary" | "mirror" | "order") {
             return self.arrange(arg, value);
         }
+        // A mode to look at first: a screen that stays dark comes back alone.
+        let (arg, try_out) = if arg == "try" { (value.unwrap_or(""), true) } else { (arg, false) };
         let mode = arg.split_once('x').and_then(|(w, h)| Some(justdk::DisplayMode { width: w.parse().ok()?, height: h.parse().ok()? }));
         let Some(mode) = mode else {
-            println!("{ERR}usage: display [WxH | scale auto|100|125|150|175|200 | theme dark|light|auto | accent RRGGBB|none | primary N | mirror on|off | order N,N... | size N WxH|auto]{RESET}");
+            println!("{ERR}usage: display [WxH | try WxH | scale auto|100|125|150|175|200 | theme dark|light|auto | accent RRGGBB|none | primary N | mirror on|off | order N,N... | size N WxH|auto]{RESET}");
             return;
         };
+        if try_out {
+            let before = crate::dev::display::monitor_size().map(|(w, h)| justdk::DisplayMode { width: w as u32, height: h as u32 });
+            let (true, Some(before), true) = (crate::gui::active(), before, crate::dev::display::modes().contains(&mode)) else {
+                println!("{ERR}the display does not offer this resolution{RESET}");
+                return;
+            };
+            println!("{}x{} for 15 seconds; to keep it: display {}x{}", mode.width, mode.height, mode.width, mode.height);
+            crate::gui::request_mode(mode);
+            task::sleep_ms(15_000);
+            crate::gui::request_mode(before);
+            return;
+        }
         match crate::gui::change_resolution(mode) {
             Ok(()) => println!("screen {}x{}", mode.width, mode.height),
             Err(e) => println!("{ERR}{e}{RESET}"),

@@ -193,6 +193,10 @@ unsafe extern "C" fn c_set_channel(ctx: *mut c_void, channel: u32) -> Status {
         return E_INVAL;
     };
     st.channel = channel;
+    // Someone looks for networks: a radio that was given up gets a try.
+    if st.left == 0 && justdrv::time_ms() > st.retry_at + 5000 {
+        st.left = 1;
+    }
     let out = st.card.set_channel(channel);
     st.done(out)
 }

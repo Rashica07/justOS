@@ -246,7 +246,26 @@ fn starts() {
     assert_eq!(s.images, [0x33, 0x11]);
     assert_eq!(s.data, 0x22);
     let results: Vec<u8> = s.commands.iter().filter(|c| c.0 == 176).map(|c| c.1[0]).collect();
-    assert_eq!(results, [15, 15, 9, 11, 17, 16, 18]);
+    assert_eq!(results, [15, 15, 9, 11, 17, 16]);
+}
+
+#[test]
+fn the_receiver_is_set_again_while_no_network_is_joined() {
+    let (mut c, h) = card();
+    c.start().unwrap();
+    let sets = |h: &Handle| h.0.borrow().commands.iter().filter(|c| c.0 == 16).count();
+    let before = sets(&h);
+    for _ in 0..30 {
+        c.service(10).unwrap();
+    }
+    assert_eq!(sets(&h), before + 3);
+    c.set_link(Some(Association { bssid: AP, channel: 3, aid: 1 })).unwrap();
+    let before = sets(&h);
+    for _ in 0..30 {
+        c.service(10).unwrap();
+    }
+    assert_eq!(sets(&h), before);
+    assert_eq!(last(&h, 176)[0], 18);
 }
 
 #[test]

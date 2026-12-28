@@ -48,7 +48,7 @@ use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Dma, Framebuffer, Mmio, Pci,
 
 justdrv::driver! {
     name: "intelgpu",
-    version: "0.13.0",
+    version: "0.13.1",
     probe: probe,
 }
 
@@ -95,6 +95,11 @@ fn register(id: u32, fb: Framebuffer, name: &str) -> Option<u32> {
 /// Registers the firmware's framebuffer if it is on this card; returns the
 /// display's number.
 fn take_screen(dev: &DeviceInfo, name: &str) -> Option<u32> {
+    register(dev.id, screen_of(dev)?, name)
+}
+
+/// The firmware's framebuffer, if it is on this card.
+fn screen_of(dev: &DeviceInfo) -> Option<Framebuffer> {
     let fb = justdrv::boot_framebuffer()?;
     let size = fb.pitch as u64 * fb.height as u64;
     let holds = dev.resources.iter().any(|r| r.kind == RES_MEMORY && fb.phys >= r.base && fb.phys + size <= r.base + r.size);
@@ -102,7 +107,7 @@ fn take_screen(dev: &DeviceInfo, name: &str) -> Option<u32> {
         justdrv::info!("intelgpu: the screen is on another card (framebuffer at {:#x})", fb.phys);
         return None;
     }
-    register(dev.id, fb, name)
+    Some(fb)
 }
 
 // ----------------------------------------------------------------------------
@@ -129,7 +134,8 @@ struct Gpu {
 /// Atom): the screen under the right name.
 fn probe_other(dev: &DeviceInfo) -> Status {
     let name = format!("Intel {}", intel_gt::other_name(dev.device));
-    let shown = take_screen(dev, &name).is_some();
+    let laptop = dev.device == intel_gt::gm45::DEVICE && screen_of(dev).is_some_and(|fb| laptop::start(dev, fb, &name));
+    let shown = laptop || take_screen(dev, &name).is_some();
     justdrv::info!(
         "intelgpu stage 1: {:04x}:{:04x}, {name}: screen {}; not started (only Broadwell to Arrow Lake for now)",
         dev.vendor,
@@ -138,9 +144,6 @@ fn probe_other(dev: &DeviceInfo) -> Status {
     );
     if !shown {
         return E_NODEV;
-    }
-    if dev.device == intel_gt::gm45::DEVICE {
-        laptop::follow_sleep(dev);
     }
     OK
 }

@@ -2,14 +2,15 @@
 //! screen: `intel_gt::gm45` turns the mode off and writes it back; here are
 //! the hooks, the global GTT's entries behind the framebuffer (their memory
 //! survives, but the firmware may set it up again) and the brightness byte
-//! in configuration space.
+//! in configuration space. The firmware offers no mode of the panel's own
+//! shape: a picture as large as the panel is offered next to its own.
 
 use crate::heads::Regs;
 use alloc::boxed::Box;
 use alloc::vec::Vec;
 use core::ffi::c_void;
-use intel_gt::gm45::{self, Saved};
-use justdrv::{DeviceInfo, Mmio, Mutex, Pci, Status, E_IO, OK, RES_MEMORY};
+use intel_gt::gm45::{self, Panel, Saved};
+use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Mutex, Pci, Status, E_INVAL, E_IO, OK, RES_MEMORY};
 
 /// The legacy brightness, a byte the firmware and the panel's PWM use.
 const LBB: u16 = 0xF4;
@@ -20,6 +21,8 @@ struct Laptop {
     gtt: Mmio,
     entries: usize,
     asleep: Mutex<Option<Asleep>>,
+    screen: Framebuffer,
+    panel: Option<Panel>,
 }
 
 struct Asleep {
@@ -28,27 +31,81 @@ struct Asleep {
     brightness: u32,
 }
 
-/// Lets the computer sleep, if the mode on the screen can be brought back.
-pub fn follow_sleep(dev: &DeviceInfo) {
+/// Whether the global GTT's entries map `bytes` from `offset` on to memory
+/// in one piece, as the firmware's framebuffer is.
+fn one_piece(gtt: &Mmio, entries: usize, offset: u64, bytes: u64) -> bool {
+    let (first, count) = ((offset / 4096) as usize, bytes.div_ceil(4096) as usize);
+    if first + count > entries {
+        return false;
+    }
+    let start = gtt.read32(first * 4);
+    start & 1 != 0 && (0..count).all(|i| gtt.read32((first + i) * 4) == start.wrapping_add(i as u32 * 4096))
+}
+
+unsafe extern "C" fn modes(ctx: *mut c_void, out: *mut DisplayMode, max: usize) -> usize {
+    // SAFETY: ctx is the leaked Laptop.
+    let l = unsafe { &*(ctx as *const Laptop) };
+    let own = DisplayMode { width: l.screen.width, height: l.screen.height };
+    let list = l.panel.map(|p| DisplayMode { width: p.width, height: p.height }).into_iter().chain([own]);
+    list.take(max).enumerate().map(|(i, m)| unsafe { out.add(i).write(m) }).count() // SAFETY: out holds max modes.
+}
+
+unsafe extern "C" fn set_mode(ctx: *mut c_void, mode: DisplayMode, out: *mut Framebuffer) -> Status {
+    // SAFETY: ctx is the leaked Laptop.
+    let l = unsafe { &*(ctx as *const Laptop) };
+    let native = l.panel.filter(|p| (p.width, p.height) == (mode.width, mode.height));
+    if native.is_none() && (mode.width, mode.height) != (l.screen.width, l.screen.height) {
+        return E_INVAL;
+    }
+    if let Some(p) = l.panel.filter(|p| p.is_native(&l.regs) != native.is_some()) {
+        let r = p.show(&l.regs, native.is_some());
+        justdrv::info!("intelgpu: {}x{}: {r:?}, the screen now: {:08x?}", mode.width, mode.height, gm45::save(&l.regs).summary());
+        if r.is_err() {
+            return E_IO;
+        }
+    }
+    let fb = native.map_or(l.screen, |p| Framebuffer { width: p.width, height: p.height, pitch: p.pitch(), virt: 0, ..l.screen });
+    // SAFETY: out is valid for the call.
+    unsafe { *out = fb };
+    OK
+}
+
+/// Registers the screen, and lets the computer sleep if the mode on it can
+/// be brought back. False: the registers are not reached or show something
+/// else, nothing was registered.
+pub fn start(dev: &DeviceInfo, screen: Framebuffer, name: &str) -> bool {
     let (bar0, aperture) = (dev.resources[0], dev.resources[2]);
     if bar0.kind != RES_MEMORY || bar0.base == 0 || bar0.size < 2 * gm45::GTT || aperture.kind != RES_MEMORY {
         justdrv::warn!("intelgpu: no register BAR: the computer stays awake");
-        return;
+        return false;
     }
     let entries = (aperture.size / 4096).min(gm45::GTT / 4) as usize;
     let maps = (Mmio::map(bar0.base, gm45::GTT as usize), Mmio::map(bar0.base + gm45::GTT, entries * 4));
     let (Some(regs), Some(gtt)) = maps else {
         justdrv::warn!("intelgpu: cannot map the registers: the computer stays awake");
-        return;
+        return false;
     };
     let regs = Regs(regs);
     if let Err(e) = gm45::check(&regs) {
         justdrv::warn!("intelgpu: {e}: it would not come back after sleep, the computer stays awake");
-        return;
+        return false;
     }
     justdrv::info!("intelgpu: the screen can be brought back after sleep: {:08x?}", gm45::save(&regs).summary());
-    let l: &'static Laptop = Box::leak(Box::new(Laptop { pci: Pci(dev.id), regs, gtt, entries, asleep: Mutex::new(None) }));
-    justdrv::power_hooks(dev.id, l as *const Laptop as *mut c_void, Some(suspend), resume);
+    let panel = gm45::panel(&regs).filter(|p| {
+        let bytes = u64::from(p.pitch()) * u64::from(p.height);
+        let start = screen.phys - aperture.base;
+        let whole = p.start() == start && start + bytes <= aperture.size && one_piece(&gtt, entries, start, bytes);
+        justdrv::info!("intelgpu: the panel is {}x{}{}", p.width, p.height, if whole { "" } else { ", without memory for it" });
+        whole
+    });
+    let l: &'static Laptop =
+        Box::leak(Box::new(Laptop { pci: Pci(dev.id), regs, gtt, entries, asleep: Mutex::new(None), screen, panel }));
+    let ctx = l as *const Laptop as *mut c_void;
+    let desc: &'static DisplayDesc =
+        Box::leak(Box::new(DisplayDesc { ctx, modes, set_mode, flush: None, name: justdrv::model_name(name) }));
+    justdrv::display_register(dev.id, desc);
+    justdrv::power_hooks(dev.id, ctx, Some(suspend), resume);
+    true
 }
 
 unsafe extern "C" fn suspend(ctx: *mut c_void) -> Status {

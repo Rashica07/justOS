@@ -26,6 +26,10 @@ pub const BUFFER: usize = 4096;
 /// Frames the card may hold at a time.
 pub const TX_COUNT: usize = 32;
 const TX_TIMEOUT_MS: u32 = 3000;
+/// The firmware's watchdog stops it (NMI_INTERRUPT_WDG) 200 ms after the
+/// receiver was set, if no network is joined (seen on a 5100): the receiver
+/// is set again before that, as scanning does by changing channel.
+const IDLE_MS: u32 = 100;
 
 // Bytes of each piece of DMA memory.
 pub const RINGS_BYTES: usize = 3 * RING * DESC;
@@ -111,6 +115,8 @@ pub struct Card<I, M> {
     tx_busy: u32,
     /// Time since the data queue last moved.
     tx_still_ms: u32,
+    /// Since the receiver was last set.
+    unset_ms: u32,
     phy: Option<[u8; PHY_BYTES]>,
     alive: Option<(u8, u32, bool)>,
     answered: Option<u8>,
@@ -154,6 +160,7 @@ impl<I: Io, M: Mem> Card<I, M> {
             tx_next: 0,
             tx_busy: 0,
             tx_still_ms: 0,
+            unset_ms: 0,
             phy: None,
             alive: None,
             answered: None,
@@ -531,8 +538,7 @@ impl<I: Io, M: Mem> Card<I, M> {
         self.io.write(UCODE_GP1_CLR, GP1_CTEMP_STOP_RF);
         self.command(cmd::SET_CRITICAL_TEMP, &cmd::critical_temperature(110))?;
         self.command(cmd::SET_POWER_MODE, &cmd::power_mode(self.aspm & 1 != 0))?;
-        self.command(cmd::SET_SENSITIVITY, &cmd::sensitivity(self.fw.enhanced_sensitivity))?;
-        self.command(cmd::PHY_CALIB, &cmd::initial_gains())
+        self.command(cmd::SET_SENSITIVITY, &cmd::sensitivity(self.fw.enhanced_sensitivity))
     }
 
     /// The firmware failed or the radio was switched off: the next start
@@ -729,6 +735,7 @@ impl<I: Io, M: Mem> Card<I, M> {
     /// Tells the firmware channel, network and association.
     fn configure(&mut self) -> Res<()> {
         self.joined = false;
+        self.unset_ms = 0;
         let join = self.association.filter(|a| a.channel == self.channel && a.bssid == self.bssid);
         let mut r = Receiver {
             mac: self.rom.mac,
@@ -749,6 +756,7 @@ impl<I: Io, M: Mem> Card<I, M> {
         self.command(cmd::TXPOWER_DBM, &cmd::tx_power(32))?;
         self.command(cmd::ADD_NODE, &cmd::add_node(cmd::ID_BSS, &a.bssid))?;
         self.command(cmd::LINK_QUALITY, &cmd::link_quality(cmd::ID_BSS, self.rate.index(), antenna))?;
+        self.command(cmd::PHY_CALIB, &cmd::initial_gains())?;
         self.joined = true;
         Ok(())
     }
@@ -856,6 +864,11 @@ impl<I: Io, M: Mem> Card<I, M> {
         self.tx_still_ms = if self.tx_busy == 0 { 0 } else { self.tx_still_ms + elapsed_ms };
         if self.tx_still_ms > TX_TIMEOUT_MS {
             return Err(Fail("frames are not sent", self.tx_busy));
+        }
+        self.unset_ms += elapsed_ms;
+        if !self.joined && self.unset_ms >= IDLE_MS {
+            self.drain();
+            self.configure()?;
         }
         self.io.write(INT_MASK, INT_DEFAULT);
         Ok(core::mem::take(&mut self.received))

@@ -50,6 +50,9 @@ struct Fadt {
     gpe0_len: u8,
     gpe1_len: u8,
     gpe1_base: u8,
+    /// The CMOS registers of the alarm's day and month (0: none).
+    alarm_day: u8,
+    alarm_month: u8,
 }
 
 struct Acpi {
@@ -169,6 +172,8 @@ pub fn init(rsdp_hint: u64, memory: &'static [MemoryRegion]) {
             f.gpe0_len = t[92];
             f.gpe1_len = t[93];
             f.gpe1_base = t[94];
+            f.alarm_day = t[106];
+            f.alarm_month = t[107];
             f.fixed_power_button = le32(t, 112) & (1 << 4) == 0;
             f.fixed_sleep_button = le32(t, 112) & (1 << 5) == 0;
             f.low_power_idle = le32(t, 112) & (1 << 21) != 0;
@@ -283,6 +288,11 @@ const WAK: u16 = 1 << 15;
 /// The PM1 events the kernel listens to: the fixed buttons.
 fn pm1_events(f: &Fadt) -> u16 {
     (if f.fixed_power_button { PWRBTN } else { 0 }) | (if f.fixed_sleep_button { SLPBTN } else { 0 })
+}
+
+/// The CMOS registers of the alarm's day and month (0: the clock has none).
+pub fn alarm_date() -> (u8, u8) {
+    ACPI.lock().fadt.map_or((0, 0), |f| (f.alarm_day, f.alarm_month))
 }
 
 /// Set when the computer should turn itself off: the power button, or the
