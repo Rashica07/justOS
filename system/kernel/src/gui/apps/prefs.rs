@@ -903,7 +903,7 @@ impl Prefs {
             }
         }
         if rows.is_empty() {
-            rows.push(row(if st.scanning { "Ricerca delle reti…" } else { "Nessuna rete trovata." }, "", Ctl::Text));
+            rows.push(row(if st.scanning { "Ricerca delle reti…" } else { crate::net::wifi::nothing_heard() }, "", Ctl::Text));
         }
         cards.push(card(rows));
         if !self.known.is_empty() {

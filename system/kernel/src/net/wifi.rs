@@ -173,6 +173,17 @@ fn send_from_ip(iface: u32, frame: &[u8]) -> justdk::Status {
     justdk::OK
 }
 
+/// Tells the station whether the card works, from its driver's answer: a
+/// router is not to blame for a card that stopped or is switched off.
+fn card_answers(d: &mut Dev, s: justdk::Status) {
+    match s {
+        justdk::OK => d.sta.card_answers(None),
+        justdk::E_NODEV => d.sta.card_answers(Some(Failure::SwitchedOff)),
+        justdk::E_IO => d.sta.card_answers(Some(Failure::Card)),
+        _ => {}
+    }
+}
+
 /// Does what the station asked.
 fn carry_out(d: &mut Dev) {
     let mut todo: VecDeque<Out> = d.sta.take().into();
@@ -197,10 +208,10 @@ fn carry_out(d: &mut Dev) {
                 }
             }
             Out::Tx(f) => {
-                radio::send(d.radio, &f);
+                card_answers(d, radio::send(d.radio, &f));
             }
             Out::Channel(c) => {
-                radio::set_channel(d.radio, c);
+                card_answers(d, radio::set_channel(d.radio, c));
             }
             Out::Key(k) => {
                 let s = radio::set_key(d.radio, &k);
@@ -447,6 +458,15 @@ impl Status {
             State::Handshake => String::from("Verifica della password…"),
             State::Connected => String::from("Connessa"),
         }
+    }
+}
+
+/// What the lists say when they have no network, in Italian.
+pub fn nothing_heard() -> &'static str {
+    match status().and_then(|s| s.failure) {
+        Some(Failure::SwitchedOff) => "Wi-Fi spento dal tasto del computer",
+        Some(Failure::Card) => "la scheda Wi-Fi si è fermata",
+        _ => "Nessuna rete trovata",
     }
 }
 

@@ -10,7 +10,7 @@ use iwn_hw::hw::{self, Association, Card, Memory};
 use iwn_hw::reg::{INT, INT_MASK};
 use iwn_hw::{Fail, Io, Mem};
 use justdrv::{
-    DeviceInfo, Dma, Event, Mmio, Mutex, Pci, Status, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, E_NOMEM, IRQ_NONE, OK,
+    DeviceInfo, Dma, Event, Mmio, Mutex, Pci, Status, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, E_NODEV, E_NOMEM, IRQ_NONE, OK,
     WIFI_ONE_STREAM,
 };
 
@@ -56,7 +56,7 @@ struct State {
 impl State {
     /// Notes a failure and stops the card; the worker starts it again.
     fn failed(&mut self, e: Fail) {
-        justdrv::warn!("{} ({:#010x})", e.0, e.1);
+        justdrv::warn!("{} ({:#010x}), last commands {:?}", e.0, e.1, self.card.history());
         if let Some(log) = self.card.error_log() {
             justdrv::warn!("firmware error log: {log:08x?}");
         }
@@ -198,7 +198,11 @@ unsafe extern "C" fn c_set_channel(ctx: *mut c_void, channel: u32) -> Status {
         st.left = 1;
     }
     let out = st.card.set_channel(channel);
-    st.done(out)
+    match st.done(out) {
+        OK if st.kill_switch => E_NODEV,
+        OK if !st.card.running => E_IO,
+        s => s,
+    }
 }
 
 unsafe extern "C" fn c_set_link(ctx: *mut c_void, link: *const WifiLink) -> Status {

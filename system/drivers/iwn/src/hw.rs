@@ -26,9 +26,10 @@ pub const BUFFER: usize = 4096;
 /// Frames the card may hold at a time.
 pub const TX_COUNT: usize = 32;
 const TX_TIMEOUT_MS: u32 = 3000;
-/// The firmware's watchdog stops it (NMI_INTERRUPT_WDG) 200 ms after the
-/// receiver was set, if no network is joined (seen on a 5100): the receiver
-/// is set again before that, as scanning does by changing channel.
+/// A 5100 stopped (NMI_INTERRUPT_WDG) about 200 ms after the command that
+/// resets the noise gains, unless the receiver was set meanwhile. That
+/// command is not sent any more; setting the receiver again while no network
+/// is joined stays, as the state seen to work.
 const IDLE_MS: u32 = 100;
 
 // Bytes of each piece of DMA memory.
@@ -120,6 +121,10 @@ pub struct Card<I, M> {
     phy: Option<[u8; PHY_BYTES]>,
     alive: Option<(u8, u32, bool)>,
     answered: Option<u8>,
+    /// The last commands given, newest last.
+    history: [u8; 8],
+    /// The error log of a start that failed, read before the power went.
+    failed_start: Option<[u32; 10]>,
     calibration_done: bool,
     received: Vec<Received>,
 
@@ -164,6 +169,8 @@ impl<I: Io, M: Mem> Card<I, M> {
             phy: None,
             alive: None,
             answered: None,
+            history: [0; 8],
+            failed_start: None,
             calibration_done: false,
             received: Vec::new(),
             running: false,
@@ -516,6 +523,7 @@ impl<I: Io, M: Mem> Card<I, M> {
     pub fn start(&mut self) -> Res<()> {
         let out = self.try_start();
         if out.is_err() {
+            self.failed_start = self.error_log();
             self.stop();
         }
         out
@@ -533,7 +541,18 @@ impl<I: Io, M: Mem> Card<I, M> {
         self.command(cmd::TX_ANT_CONFIG, &u32::from(self.rom.tx_antennas).to_le_bytes())?;
         self.command(cmd::BT_COEX, &cmd::bt_coex())?;
         self.running = true;
-        self.configure()?;
+        // The association after the rest, as when joining the first time.
+        let association = self.association.take();
+        let set = self.configure().and_then(|()| self.finish_start());
+        self.association = association;
+        set?;
+        if association.is_some() {
+            self.configure()?;
+        }
+        Ok(())
+    }
+
+    fn finish_start(&mut self) -> Res<()> {
         self.command(cmd::EDCA, &cmd::edca())?;
         self.io.write(UCODE_GP1_CLR, GP1_CTEMP_STOP_RF);
         self.command(cmd::SET_CRITICAL_TEMP, &cmd::critical_temperature(110))?;
@@ -548,12 +567,20 @@ impl<I: Io, M: Mem> Card<I, M> {
     }
 
     /// The first words of the firmware's error log.
-    pub fn error_log(&self) -> Option<[u32; 10]> {
+    pub fn error_log(&mut self) -> Option<[u32; 10]> {
+        if let Some(log) = self.failed_start.take() {
+            return Some(log);
+        }
         let at = self.alive?.1;
         if !(0x0080_0000..0x0080_0000 + crate::fw::DATA_MAX as u32).contains(&at) {
             return None;
         }
         self.awake(|c| core::array::from_fn(|i| c.mem_read(at + i as u32 * 4))).ok()
+    }
+
+    /// The last commands given, newest last.
+    pub fn history(&self) -> [u8; 8] {
+        self.history
     }
 
     // ---- commands
@@ -606,6 +633,8 @@ impl<I: Io, M: Mem> Card<I, M> {
         self.mem.command.put(0, &[code, 0, index as u8, CMD_QUEUE as u8]);
         self.descriptor(CMD_QUEUE, index, &[(self.mem.command.phys(), total)], 8);
         self.answered = None;
+        self.history.rotate_left(1);
+        self.history[7] = code;
         self.cmd_next = (index + 1) % RING;
         self.io.write(HBUS_TARG_WRPTR, CMD_QUEUE << 8 | self.cmd_next as u32);
         match self.wait(1000, "a command is not answered", |c| c.answered == Some(index as u8)) {
@@ -756,7 +785,6 @@ impl<I: Io, M: Mem> Card<I, M> {
         self.command(cmd::TXPOWER_DBM, &cmd::tx_power(32))?;
         self.command(cmd::ADD_NODE, &cmd::add_node(cmd::ID_BSS, &a.bssid))?;
         self.command(cmd::LINK_QUALITY, &cmd::link_quality(cmd::ID_BSS, self.rate.index(), antenna))?;
-        self.command(cmd::PHY_CALIB, &cmd::initial_gains())?;
         self.joined = true;
         Ok(())
     }

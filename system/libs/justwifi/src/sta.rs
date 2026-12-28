@@ -123,6 +123,10 @@ pub enum Failure {
     Certificate,
     /// 802.1X: the authentication server broke off (or is not genuine).
     AuthServer,
+    /// This computer's Wi-Fi card stopped working.
+    Card,
+    /// The computer's Wi-Fi switch or key is off.
+    SwitchedOff,
 }
 
 impl Failure {
@@ -138,6 +142,8 @@ impl Failure {
             Failure::Lost => String::from("segnale perso"),
             Failure::Certificate => String::from("il certificato del server non è quello atteso"),
             Failure::AuthServer => String::from("il server di autenticazione non risponde come dovrebbe"),
+            Failure::Card => String::from("la scheda Wi-Fi si è fermata"),
+            Failure::SwitchedOff => String::from("Wi-Fi spento dal tasto del computer"),
         }
     }
 
@@ -154,6 +160,8 @@ impl Failure {
             Failure::Lost => String::from("signal lost"),
             Failure::Certificate => String::from("the server's certificate is not the expected one"),
             Failure::AuthServer => String::from("the authentication server broke off"),
+            Failure::Card => String::from("the Wi-Fi card stopped"),
+            Failure::SwitchedOff => String::from("the computer's Wi-Fi switch is off"),
         }
     }
 }
@@ -297,6 +305,8 @@ pub struct Station {
     conn: Option<Conn>,
     state: State,
     failure: Option<Failure>,
+    /// What is wrong with the card itself, as its driver last said.
+    card_failure: Option<Failure>,
     reconnects: u32,
     reconnect_at: Option<u64>,
     out: Vec<Out>,
@@ -357,6 +367,7 @@ impl Station {
             conn: None,
             state: State::Idle,
             failure: None,
+            card_failure: None,
             reconnects: 0,
             reconnect_at: None,
             out: Vec::new(),
@@ -423,6 +434,11 @@ impl Station {
         }
     }
 
+    /// What the driver answers: the card works (`None`) or why it does not.
+    pub fn card_answers(&mut self, failure: Option<Failure>) {
+        self.card_failure = failure;
+    }
+
     pub fn status(&self) -> Status {
         let c = self.conn.as_ref();
         Status {
@@ -432,7 +448,7 @@ impl Station {
             channel: c.map(|c| c.bss.channel).unwrap_or(self.channel),
             rssi: c.and_then(|c| self.bss.get(&c.bss.bssid).map(|b| b.rssi)).unwrap_or(0),
             security: c.map(|c| c.bss.security()),
-            failure: self.failure,
+            failure: self.card_failure.or(self.failure),
             scanning: self.scan.is_some(),
         }
     }

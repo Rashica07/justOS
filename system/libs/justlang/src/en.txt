@@ -5228,6 +5228,12 @@ network type not supported
 rifiutato dal router (stato {})
 refused by the router (status {})
 
+la scheda Wi-Fi si è fermata
+the Wi-Fi card stopped working
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi is off: use the computer's Wi-Fi key or switch
+
 il router non risponde
 the router isn't responding
 
@@ -5731,9 +5737,6 @@ Connected · {}
 
 {} · conosciuta
 {} · known
-
-Nessuna rete trovata.
-No networks found.
 
 Nessuna scheda audio trovata.
 No sound card found.

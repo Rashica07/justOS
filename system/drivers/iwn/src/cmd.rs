@@ -151,10 +151,6 @@ pub fn crystal(word: u32) -> [u8; 8] {
     [15, 0, 1, 1, word as u8, (word >> 16) as u8, 0, 0]
 }
 
-pub fn initial_gains() -> [u8; 8] {
-    [18, 0, 1, 1, 0, 0, 0, 0]
-}
-
 /// Detection thresholds at their starting values.
 pub fn sensitivity(enhanced: bool) -> Vec<u8> {
     let base = [1u16, 95, 95, 120, 240, 170, 90, 170, 190, 390, 125, 62];

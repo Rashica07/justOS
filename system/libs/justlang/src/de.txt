@@ -5231,6 +5231,12 @@ Netzwerktyp nicht unterstützt
 rifiutato dal router (stato {})
 vom Router abgelehnt (Status {})
 
+la scheda Wi-Fi si è fermata
+die WLAN-Karte arbeitet nicht mehr
+
+Wi-Fi spento dal tasto del computer
+WLAN ist aus: WLAN-Taste oder -Schalter des Computers benutzen
+
 il router non risponde
 der Router antwortet nicht
 
@@ -5734,9 +5740,6 @@ Verbunden · {}
 
 {} · conosciuta
 {} · bekannt
-
-Nessuna rete trovata.
-Keine Netzwerke gefunden.
 
 Nessuna scheda audio trovata.
 Keine Soundkarte gefunden.

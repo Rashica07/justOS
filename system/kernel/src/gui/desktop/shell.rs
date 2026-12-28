@@ -4619,7 +4619,7 @@ impl Desktop {
                     "Nessun adattatore Bluetooth"
                 }
             } else if wifi {
-                "Nessuna rete trovata"
+                crate::net::wifi::nothing_heard()
             } else if !on {
                 "Il Bluetooth è disattivato"
             } else {

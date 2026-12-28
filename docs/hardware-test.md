@@ -58,12 +58,15 @@ riportare se non va (sempre con `log 200`).
    dicembre 2026.** Da provare: ora è scelta da sola all'avvio, salvo dopo una
    sessione non finita con lo spegnimento (se lo schermo restasse nero basta
    tenere premuto il tasto di accensione e riavviare).
-2. **Wi-Fi.** Con `iwn` 0.2.0 e nessuna rete salvata il firmware si fermava
-   circa 200 ms dopo l'avvio (`the firmware stopped`, `NMI_INTERRUPT_WDG`), e
-   dopo cinque volte la radio restava spenta. `iwn` 0.2.1 (ora 0.2.2) riscrive la
-   configurazione del ricevitore ogni 100 ms finché non è collegato. La causa è
-   dedotta dal registro, ma sul Dell con la 0.2.1 la radio resta accesa e
-   l'elenco delle reti c'è. Il collegamento a una rete non è ancora riuscito.
+2. **Wi-Fi.** Con `iwn` fino alla 0.2.2 il firmware si fermava (`the firmware
+   stopped`, `NMI_INTERRUPT_WDG`) circa 200 ms dopo l'avvio o, dalla 0.2.1,
+   dopo l'associazione: il router accettava il Dell (`associated`), poi la
+   scheda si spegneva e anche i riavvii fallivano. In tutti i casi 200 ms prima
+   era partito il comando che azzera i guadagni del rumore: la 0.2.3 non lo
+   manda più. Causa **supposta**, da confermare: collegati a una rete, poi
+   `log 50`. Se si ferma ancora, la riga ora dice anche gli ultimi comandi
+   (`last commands`). Con l'interruttore Wi-Fi spento l'elenco delle reti ora
+   lo dice, invece di restare vuoto: da provare anche questo.
 3. **Sveglia.** `suspend ram 20` deve ripartire da solo: la sveglia
    dell'orologio ora scrive anche giorno e mese.
 4. **Chiavetta Spaceloop da 16 GB.** Con `usbstorage` 1.0.0 è un disco ma le

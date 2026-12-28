@@ -265,7 +265,6 @@ fn the_receiver_is_set_again_while_no_network_is_joined() {
         c.service(10).unwrap();
     }
     assert_eq!(sets(&h), before);
-    assert_eq!(last(&h, 176)[0], 18);
 }
 
 #[test]
@@ -342,4 +341,20 @@ fn failures_are_reported() {
     assert!(c.can_send());
     h.0.borrow_mut().regs.insert(INT, INT_SW_ERR);
     assert_eq!(c.service(1).unwrap_err().0, "the firmware stopped");
+}
+
+#[test]
+fn a_restart_joins_after_the_rest() {
+    let (mut c, h) = card();
+    c.start().unwrap();
+    c.set_link(Some(Association { bssid: AP, channel: 3, aid: 1 })).unwrap();
+    c.stop();
+    c.forget_calibration();
+    h.0.borrow_mut().commands.clear();
+    c.start().unwrap();
+    let s = h.0.borrow();
+    let sensitivity = s.commands.iter().position(|c| c.0 == 168).unwrap();
+    let timing = s.commands.iter().position(|c| c.0 == 20).unwrap();
+    assert!(sensitivity < timing);
+    assert_eq!(last(&h, 16)[30], 1);
 }
