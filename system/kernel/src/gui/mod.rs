@@ -787,10 +787,17 @@ fn take_scale_request() -> bool {
 }
 
 /// The resolution saved in the settings, if a driver can set it and the
-/// screen is not in it already.
+/// screen is not in it already; with none saved, a laptop panel's own.
 fn apply_saved_mode(d: &mut Display) {
-    let Some((w, h)) = settings::get().resolution else { return };
-    let mode = justdk::DisplayMode { width: w, height: h };
+    let saved = settings::get().resolution.map(|(width, height)| justdk::DisplayMode { width, height });
+    let Some(mode) = saved.or_else(crate::dev::display::panel_mode) else { return };
+    if saved.is_none() && crate::syslog::last_unclean() {
+        // If the panel stayed black, the user could only hold the power
+        // button: this start keeps the firmware's picture.
+        crate::info!("gui", "the last session did not end by turning off: the panel's own resolution is not set by itself");
+        return;
+    }
+    let (w, h) = (mode.width, mode.height);
     if crate::dev::display::controller().is_some() && d.mode() != mode {
         if let Err(e) = d.set_mode(mode) {
             crate::warn!("gui", "{w}x{h}: {e}");

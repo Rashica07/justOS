@@ -25,6 +25,8 @@ const EVERY_MS: u64 = 2000;
 
 /// The thread writes the log of this session.
 static KEPT: AtomicBool = AtomicBool::new(false);
+/// The last session did not end by turning off.
+static UNCLEAN: AtomicBool = AtomicBool::new(false);
 /// Bytes of the journal on the disk.
 static SAVED: AtomicU64 = AtomicU64::new(0);
 
@@ -83,6 +85,12 @@ impl Plain {
     }
 }
 
+/// Whether the last session did not end by turning off (the power went, the
+/// system stopped, or the user saw nothing and held the button).
+pub fn last_unclean() -> bool {
+    UNCLEAN.load(Ordering::Acquire)
+}
+
 /// Starts keeping the journal, if the system is on a disk that can be
 /// written (not on a live CD).
 pub fn start() {
@@ -97,6 +105,7 @@ pub fn start() {
         }
     };
     if let Some(c) = &crash {
+        UNCLEAN.store(true, Ordering::Release);
         crate::warn!(
             "log",
             "the last session {}: its log is {DIR}/crash.log",

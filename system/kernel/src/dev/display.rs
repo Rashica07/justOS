@@ -280,6 +280,16 @@ pub fn modes() -> Vec<DisplayMode> {
     out
 }
 
+/// The own size of a laptop's panel that shows the firmware's picture
+/// stretched. Its driver (intelgpu on old chips) offers just two sizes, that
+/// one and the firmware's, and does not drive several monitors.
+pub fn panel_mode() -> Option<DisplayMode> {
+    match modes()[..] {
+        [own, _] if first_heads().is_none() => Some(own),
+        _ => None,
+    }
+}
+
 /// `mode` if the controller offers it, else the largest that fits in it,
 /// else the smallest.
 pub fn nearest(mode: DisplayMode) -> Option<DisplayMode> {

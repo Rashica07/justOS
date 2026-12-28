@@ -54,9 +54,10 @@ riportare se non va (sempre con `log 200`).
    `intelgpu` 0.13.1 legge i tempi del pannello e offre la sua misura vera.
    `log 200` ha la riga `intelgpu: the panel is …`; `display` elenca le
    risoluzioni. `display try 1600x900` (la misura della riga sopra) la mostra
-   per 15 secondi e torna indietro da solo: se è giusta e ferma,
-   `display 1600x900` la tiene. Non è scelta da sola all'avvio finché non è
-   confermata su un PC.
+   per 15 secondi e torna indietro da solo. **Confermato sul Dell il 28
+   dicembre 2026.** Da provare: ora è scelta da sola all'avvio, salvo dopo una
+   sessione non finita con lo spegnimento (se lo schermo restasse nero basta
+   tenere premuto il tasto di accensione e riavviare).
 2. **Wi-Fi.** Con `iwn` 0.2.0 e nessuna rete salvata il firmware si fermava
    circa 200 ms dopo l'avvio (`the firmware stopped`, `NMI_INTERRUPT_WDG`), e
    dopo cinque volte la radio restava spenta. `iwn` 0.2.1 (ora 0.2.2) riscrive la

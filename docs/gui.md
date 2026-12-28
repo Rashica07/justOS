@@ -820,7 +820,9 @@ i programmi per il Terminale, restano una tessera con le iniziali.
 Con un driver video (`bochsvga`, `vmsvga`, `virtiogpu`: le schede delle
 macchine virtuali) *Impostazioni → Schermo* elenca le risoluzioni comuni
 che lo schermo offre; un clic la cambia subito, e justOS la riprende a ogni
-avvio. Senza driver resta la risoluzione scelta dal firmware. Dal
+avvio. Senza driver resta la risoluzione scelta dal firmware. Sui portatili
+con Intel GM45 la misura vera del pannello è scelta da sola all'avvio, salvo
+dopo una sessione non finita con lo spegnimento. Dal
 Terminale: `display` elenca, `display 1920x1080` cambia,
 `display try 1920x1080` la mostra per 15 secondi e poi torna indietro.
 
