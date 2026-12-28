@@ -3812,7 +3812,8 @@ impl Desktop {
                 let space = self.space;
                 for w in self.windows.iter_mut() {
                     if w.shown(space) && w.app.animating() && w.app.frame() {
-                        l.damage(w.body());
+                        let part = w.app.frame_part(w.body());
+                        l.damage(part);
                     }
                 }
                 if let Some(o) = &mut self.overview {

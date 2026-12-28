@@ -395,7 +395,9 @@ fn create(b: &Arc<Bridge>, w: &[u64; 8]) -> i64 {
         size: (cw, ch),
         resizable: true,
         frame: Canvas::new_layer(cw, ch),
+        solid: Vec::new(),
         generation: 0,
+        pending: Rect::EMPTY,
         area: (cw, ch),
         focused: false,
         ended: false,
@@ -462,7 +464,9 @@ fn present(b: &Arc<Bridge>, w: &[u64; 8]) -> i64 {
     let mut win = win.lock();
     if win.frame.w != cw || win.frame.h != ch || win.frame.scale() != k {
         win.frame = Canvas::new_layer_at(cw, ch, k);
+        win.solid.clear();
     }
+    win.solid.resize(ph as usize, false);
     win.size = (cw, ch);
     if win.refit && !iconic(win.size) {
         win.refit = false;
@@ -473,6 +477,11 @@ fn present(b: &Arc<Bridge>, w: &[u64; 8]) -> i64 {
     for (i, row) in px.chunks_exact(r.w.max(1) as usize).enumerate() {
         let at = ((r.y + i as i32) * stride + r.x) as usize;
         win.frame.px[at..at + row.len()].copy_from_slice(row);
+        // A row is known by a look at all of it, and then by its parts.
+        let solid = row.iter().fold(u32::MAX, |all, p| all & p) >> 24 == 255;
+        if let Some(s) = win.solid.get_mut(r.y as usize + i) {
+            *s = solid && (*s || r.w == stride);
+        }
     }
     let inset = if win.own_title { window::margins(&win.frame) } else { (0, 0, 0, 0) };
     // New margins count once the program has drawn them in a few frames
@@ -485,7 +494,11 @@ fn present(b: &Arc<Bridge>, w: &[u64; 8]) -> i64 {
     if inset != win.inset && (seen >= window::MARGIN_FRAMES || !win.own_title) {
         crate::debug!("wayland", "window {}: margins {inset:?}", win.handle);
         win.inset = inset;
+        win.pending = Rect::new(0, 0, cw, ch);
     }
+    // In whole units.
+    let part = Rect::new(r.x / k, r.y / k, (r.right() + k - 1) / k - r.x / k, (r.bottom() + k - 1) / k - r.y / k);
+    win.pending = win.pending.union(&part);
     win.generation += 1;
     // The desktop shows it at its next frame, not at its next look.
     crate::dev::input::wake_gui_soon();

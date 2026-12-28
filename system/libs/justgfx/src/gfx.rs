@@ -1053,12 +1053,25 @@ impl Canvas {
         }
         let (x, y) = (x * self.scale, y * self.scale);
         let d = Rect::new(x, y, img.pw, img.ph).intersect(&self.clip);
+        if d.is_empty() {
+            return;
+        }
+        let n = d.w as usize;
         for yy in d.y..d.bottom() {
-            for xx in d.x..d.right() {
-                let s = img.pixel(xx - x, yy - y);
-                let a = (s >> 24) * opacity / 255;
-                if a != 0 {
-                    self.put(xx, yy, s, a);
+            let (to, from) = ((yy * self.pw + d.x) as usize, ((yy - y) * img.pw + d.x - x) as usize);
+            let (dst, src) = (&mut self.px[to..to + n], &img.px[from..from + n]);
+            // Whole blocks of solid pixels (most of a program's window) are
+            // copied as they are.
+            for (dst, src) in dst.chunks_mut(16).zip(src.chunks(16)) {
+                if opacity == 255 && src.iter().fold(u32::MAX, |all, p| all & p) >> 24 == 255 {
+                    dst.copy_from_slice(src);
+                    continue;
+                }
+                for (p, &s) in dst.iter_mut().zip(src) {
+                    let a = (s >> 24) * opacity / 255;
+                    if a != 0 {
+                        *p = if self.layer { over(*p, s, a) } else { blend(*p, s, a) };
+                    }
                 }
             }
         }
@@ -1610,6 +1623,26 @@ mod tests {
         let mut o = Canvas::new(10, 10, 0xFF20_4060);
         o.blur(2);
         assert_eq!(o.get(5, 5), 0xFF20_4060, "an opaque canvas as before");
+    }
+
+    #[test]
+    fn solid_blocks_of_an_image_are_drawn_like_the_rest() {
+        // Solid runs of every length beside see-through pixels, clipped.
+        let (w, h) = (61, 9);
+        let px = |i: i32| if i % 37 < i / 9 % 37 { 0xFF00_0000 } else { (i as u32 % 256) << 24 } | (i as u32 * 7919 & 0xFF_FFFF);
+        let img = Canvas::from_pixels(w, h, (0..w * h).map(px).collect());
+        for opacity in [255, 90] {
+            let mut fast = Canvas::new(50, 12, 0xFF20_4060);
+            let mut slow = Canvas::new(50, 12, 0xFF20_4060);
+            fast.set_clip(Rect::new(3, 1, 44, 9));
+            slow.set_clip(Rect::new(3, 1, 44, 9));
+            fast.draw_image(&img, -5, -1, opacity);
+            for i in 0..w * h {
+                let s = px(i);
+                slow.blend_pixel(i % w - 5, i / w - 1, s & 0xFF_FFFF | ((s >> 24) * opacity / 255) << 24);
+            }
+            assert!(fast.px == slow.px);
+        }
     }
 
     #[test]

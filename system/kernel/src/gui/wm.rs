@@ -319,6 +319,18 @@ impl Flick {
     }
 }
 
+/// `r` without `hole`, a part of it: above, below, left, right.
+fn around(r: Rect, hole: Rect) -> impl Iterator<Item = Rect> {
+    [
+        Rect::new(r.x, r.y, r.w, hole.y - r.y),
+        Rect::new(r.x, hole.bottom(), r.w, r.bottom() - hole.bottom()),
+        Rect::new(r.x, hole.y, hole.x - r.x, hole.h),
+        Rect::new(hole.right(), hole.y, r.right() - hole.right(), hole.h),
+    ]
+    .into_iter()
+    .filter(|p| !p.is_empty())
+}
+
 pub trait App {
     fn title(&self) -> String;
     fn icon(&self) -> &str;
@@ -371,6 +383,20 @@ pub trait App {
     }
     /// A frame while [`animating`](Self::animating); true to redraw.
     fn frame(&mut self) -> bool {
+        false
+    }
+    /// After a [`frame`](Self::frame) that returned true: the part of the
+    /// content that changed (on the screen; `area` is the content area).
+    fn frame_part(&mut self, area: Rect) -> Rect {
+        area
+    }
+    /// Whether the content (in `area`) hides all that is under `part` of it.
+    fn covers(&self, _area: Rect, _part: Rect) -> bool {
+        false
+    }
+    /// Whether [`frame_part`](Self::frame_part) names all that changed, so
+    /// that any part of the window may be drawn without the rest.
+    fn drawn_in_parts(&self) -> bool {
         false
     }
     /// A short name, to find an open window of the same kind.
@@ -803,7 +829,15 @@ impl Window {
         justkit::color::themed(was);
     }
 
-    fn draw_themed(&mut self, c: &mut Canvas, blur: &Canvas, focused: bool, clip: Rect) {
+    /// The part of the content, `body`, away from its round corners.
+    fn content_only(&self, body: Rect, full: bool) -> Rect {
+        let rad = if full { 0 } else { PANE_RAD.max(PANE_TOP) };
+        Rect::new(body.x, body.y + rad, body.w, (body.h - 2 * rad).max(0))
+    }
+
+    /// The window without its title and its content: the shadow, the frame,
+    /// the panes.
+    fn draw_glass(&self, c: &mut Canvas, blur: &Canvas, focused: bool, clip: Rect) {
         let body = self.body();
         let full = self.full();
         let frame = self.rect;
@@ -811,7 +845,6 @@ impl Window {
         let side = self.app.sidebar().min(body.w / 2);
         let split = (side > 0 && !full).then(|| self.split_panels(side));
         let own = self.app.own_title();
-        self.note_title(c, clip);
         if clip.overlaps(&self.bounds()) {
             // Dark glass: the blurred wallpaper under the tint, a white
             // line inside the edge and a lighter one along the top; for a
@@ -849,6 +882,45 @@ impl Window {
                 }
             }
         }
+        if clip.overlaps(&body) {
+            if split.is_some() {
+                // The panels are the panes.
+            } else if side > 0 {
+                let sb = Rect::new(body.x, body.y, side, body.h);
+                let main = Rect::new(body.x + side + GAP, body.y, body.w - side - GAP, body.h);
+                pane(c, sb, true, false);
+                pane(c, main, false, true);
+            } else if full {
+                c.fill(body, th(PANE_FILL, 0x73FF_FFFF));
+            } else if own && self.app.title_colour().is_some() {
+                // The frame is of the program's title colour already: a
+                // pane under the content would show at its corners, which
+                // are rounder than the pane's top ones, as a grey arc.
+            } else {
+                pane(c, body, true, true);
+            }
+        }
+    }
+
+    fn draw_themed(&mut self, c: &mut Canvas, blur: &Canvas, focused: bool, clip: Rect) {
+        let body = self.body();
+        let full = self.full();
+        let side = self.app.sidebar().min(body.w / 2);
+        let split = (side > 0 && !full).then(|| self.split_panels(side));
+        let own = self.app.own_title();
+        self.note_title(c, clip);
+        // The glass, but not under content that hides it.
+        let shown = clip.intersect(&self.content_only(body, full));
+        let saved = c.clip();
+        if side == 0 && !shown.is_empty() && self.app.covers(body, shown) {
+            for part in around(clip, shown) {
+                c.set_clip(saved.intersect(&part));
+                self.draw_glass(c, blur, focused, part);
+            }
+        } else {
+            self.draw_glass(c, blur, focused, clip);
+        }
+        c.set_clip(saved);
         if clip.overlaps(&self.bounds()) && !own {
             let t = self.title_rect();
             let (lh, _) = text::metrics(Font::Strong15);
@@ -884,22 +956,6 @@ impl Window {
             }
         }
         if clip.overlaps(&body) {
-            if split.is_some() {
-                // The panels are the panes.
-            } else if side > 0 {
-                let sb = Rect::new(body.x, body.y, side, body.h);
-                let main = Rect::new(body.x + side + GAP, body.y, body.w - side - GAP, body.h);
-                pane(c, sb, true, false);
-                pane(c, main, false, true);
-            } else if full {
-                c.fill(body, th(PANE_FILL, 0x73FF_FFFF));
-            } else if own && self.app.title_colour().is_some() {
-                // The frame is of the program's title colour already: a
-                // pane under the content would show at its corners, which
-                // are rounder than the pane's top ones, as a grey arc.
-            } else {
-                pane(c, body, true, true);
-            }
             let saved = c.clip();
             c.set_clip(saved.intersect(&body));
             crate::gui::ui::drawing_window(Some(focused));

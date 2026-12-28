@@ -133,15 +133,16 @@ impl Desktop {
     /// frame counts as seen once any of its window is drawn, so a part alone
     /// would leave the rest of the picture on the frame before. A window with
     /// a new frame, in the part `r` being drawn, is out of date as well.
+    /// Programs that name what changed ([`App::drawn_in_parts`]) need neither.
     fn whole_programs(&self, mut stale: Rect, r: Rect, lifted: Option<u32>) -> Rect {
         let at_rest = || self.windows.iter().filter(|w| self.at_rest(w, lifted));
-        for w in at_rest().filter(|w| w.app.animating() && w.bounds().overlaps(&r)) {
+        for w in at_rest().filter(|w| !w.app.drawn_in_parts() && w.app.animating() && w.bounds().overlaps(&r)) {
             stale = stale.union(&w.bounds());
         }
         // A larger part may touch one more window.
         loop {
             let was = stale;
-            for w in at_rest().filter(|w| w.app.ident() != 0 && w.bounds().overlaps(&was)) {
+            for w in at_rest().filter(|w| !w.app.drawn_in_parts() && w.app.ident() != 0 && w.bounds().overlaps(&was)) {
                 stale = stale.union(&w.bounds());
             }
             if stale == was {

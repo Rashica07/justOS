@@ -1682,6 +1682,7 @@ impl Client {
         let old_size = s.size();
         let old_scale = s.scale;
         let was_mapped = s.mapped;
+        let view = (s.source_px(), s.viewported());
         if let Some(k) = pend.scale {
             s.scale = k;
         }
@@ -1708,10 +1709,16 @@ impl Client {
             match buf {
                 Some(buf) => {
                     let k = s.scale;
-                    let damage = pend.bdamage.union(&Rect::new(pend.damage.x * k, pend.damage.y * k, pend.damage.w * k, pend.damage.h * k));
-                    let full = import(s, &buf, damage);
+                    let units = pend.damage;
+                    let damage = if s.viewported() && !units.is_empty() {
+                        // Units of a cropped or scaled surface: all of it.
+                        Rect::new(0, 0, buf.w, buf.h)
+                    } else {
+                        pend.bdamage.union(&Rect::new(units.x * k, units.y * k, units.w * k, units.h * k))
+                    };
+                    let changed = import(s, &buf, damage);
                     s.mapped = true;
-                    dirty = Some(if full { Rect::new(0, 0, MAX_W * 4, MAX_H * 4) } else { damage });
+                    dirty = Some(changed.unwrap_or(Rect::new(0, 0, MAX_W * 4, MAX_H * 4)));
                     self.out.event(b, 0); // released: we have our copy
                 }
                 None => {
@@ -1736,10 +1743,12 @@ impl Client {
             }
         }
         let s = self.surfs.get(&id).unwrap();
-        // Damage on a cropped or scaled surface is not mapped: all of it.
-        let changed = framed || s.size() != old_size || s.scale != old_scale || s.mapped != was_mapped || (dirty.is_some() && s.viewported());
+        let changed = framed || s.size() != old_size || s.scale != old_scale || s.mapped != was_mapped || view != (s.source_px(), s.viewported());
         // What changed, in units of the surface.
         let dirty_units = dirty.map(|d| {
+            if s.viewported() {
+                return through_view(d, s.source_px(), s.size());
+            }
             let k = s.scale.max(1);
             Rect::new(d.x / k, d.y / k, (d.right() + k - 1) / k - d.x / k, (d.bottom() + k - 1) / k - d.y / k)
         });
@@ -2518,10 +2527,25 @@ impl Client {
     }
 }
 
+/// The part of a surface of `size` units, showing the pixels `src` (x, y, w,
+/// h) of its buffer, that the buffer's pixels `d` are in: a unit more on
+/// each side, for the rounding.
+fn through_view(d: Rect, src: (i32, i32, i32, i32), size: (i32, i32)) -> Rect {
+    let along = |a: i32, b: i32, from: i32, n: i32, units: i32| {
+        let at = |v: i32| (v - from) as i64 * units as i64 / n.max(1) as i64;
+        ((at(a) - 1).clamp(0, units as i64) as i32, (at(b) + 2).clamp(0, units as i64) as i32)
+    };
+    let (x0, x1) = along(d.x, d.right(), src.0, src.2, size.0);
+    let (y0, y1) = along(d.y, d.bottom(), src.1, src.3, size.1);
+    if d.is_empty() || x1 <= x0 || y1 <= y0 { Rect::EMPTY } else { Rect::new(x0, y0, x1 - x0, y1 - y0) }
+}
+
 /// Copies a buffer into a surface's content: what `damage` covers (buffer
-/// pixels), or all of it when its size changed. True when it was all.
-fn import(s: &mut Surface, b: &Buf, damage: Rect) -> bool {
-    let Some(shm) = &b.shm else { return false };
+/// pixels), or all of it when its size changed. Returns the part that is not
+/// as it was (programs tell of more than they changed: Firefox, of the whole
+/// page for a few letters), or None for all of it.
+fn import(s: &mut Surface, b: &Buf, damage: Rect) -> Option<Rect> {
+    let Some(shm) = &b.shm else { return Some(damage) };
     let size = shm.remap();
     let full = s.pw != b.w || s.ph != b.h || s.px.len() != (b.w * b.h) as usize;
     if full {
@@ -2531,8 +2555,9 @@ fn import(s: &mut Surface, b: &Buf, damage: Rect) -> bool {
     let all = Rect::new(0, 0, b.w, b.h);
     let r = if full { all } else { damage.intersect(&all) };
     if r.is_empty() {
-        return full;
+        return if full { None } else { Some(Rect::EMPTY) };
     }
+    let mut changed = Rect::EMPTY;
     // The damaged rows in one read (one syscall, not one per row): from the
     // first damaged pixel to the last, as far as the pool goes.
     let stride = b.stride as u64;
@@ -2562,18 +2587,34 @@ fn import(s: &mut Surface, b: &Buf, damage: Rect) -> bool {
         row[..have.len()].copy_from_slice(have);
         row[have.len()..].fill(0);
         let dst = &mut s.px[(y * b.w + r.x) as usize..(y * b.w + r.right()) as usize];
+        // The first and last pixels that are another colour now.
+        let (mut from, mut to) = (i32::MAX, 0);
+        let mut set = |i: usize, d: &mut u32, v: u32| {
+            if *d != v {
+                *d = v;
+                from = from.min(i as i32);
+                to = i as i32 + 1;
+            }
+        };
         for (i, (d, p)) in dst.iter_mut().zip(row.as_chunks::<4>().0).enumerate() {
             let v = u32::from_le_bytes(*p);
+            if v >> 24 == 255 {
+                set(i, d, v);
+                continue;
+            }
             let solid = b.format == FORMAT_XRGB
                 || opaque.as_ref().is_some_and(|o| {
                     let (ux, uy) = unit(r.x + i as i32, y);
                     o.contains(ux as i32, uy as i32)
                 });
-            *d = if solid { v | 0xff00_0000 } else { unpremultiply(v) };
+            set(i, d, if solid { v | 0xff00_0000 } else { unpremultiply(v) });
+        }
+        if to > 0 {
+            changed = changed.union(&Rect::new(r.x + from, y, to - from, 1));
         }
     }
     s.opaque = opaque;
-    full
+    if full { None } else { Some(changed) }
 }
 
 /// Whether a window that was `was` big and is `now` got that size from its
@@ -3101,6 +3142,19 @@ mod tests {
         let moved: Vec<_> = calls.iter().filter(|c| c.0 == wb::PLACE).map(|c| (c.1[0], c.1[1], c.1[2])).collect();
         assert_eq!(moved, [(2, 1, 300 | 250 << 32)]);
         assert!(calls.iter().all(|c| c.0 != wb::PARENT), "still its owner's");
+    }
+
+    #[test]
+    fn damage_through_a_view() {
+        let r = Rect::new;
+        // As it is: the pixels, and a unit more all round.
+        assert_eq!(through_view(r(10, 20, 5, 5), (0, 0, 100, 100), (100, 100)), r(9, 19, 8, 8));
+        // Two pixels a unit, cropped; what is outside the part shown.
+        assert_eq!(through_view(r(40, 40, 20, 20), (20, 20, 100, 100), (50, 50)), r(9, 9, 13, 13));
+        assert_eq!(through_view(r(0, 0, 5, 5), (50, 50, 50, 50), (50, 50)), Rect::EMPTY);
+        assert_eq!(through_view(Rect::EMPTY, (0, 0, 100, 100), (100, 100)), Rect::EMPTY);
+        // Drawn again whole, whatever the size.
+        assert_eq!(through_view(r(0, 0, 99_999, 99_999), (0, 0, 100, 100), (30, 40)), r(0, 0, 30, 40));
     }
 
     #[test]

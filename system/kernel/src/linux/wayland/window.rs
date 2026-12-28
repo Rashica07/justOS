@@ -23,8 +23,13 @@ pub struct Win {
     pub resizable: bool,
     /// The last frame.
     pub frame: Canvas,
+    /// The frame's pixel rows known to have no see-through pixel.
+    pub solid: Vec<bool>,
     /// Changes with each new frame.
     pub generation: u64,
+    /// The part of the frame (units) that changed since the desktop last
+    /// asked ([`App::frame_part`]).
+    pub pending: Rect,
     /// The size the desktop shows it at, and whether it has the focus.
     pub area: (i32, i32),
     pub focused: bool,
@@ -142,6 +147,7 @@ struct WlWindow {
     icon: String,
     win: Arc<Mutex<Win>>,
     bridge: Weak<Bridge>,
+    /// The last frame whose changes the desktop asked for.
     seen: u64,
     inside: bool,
     /// The button held since a press on the content.
@@ -200,10 +206,6 @@ impl App for WlWindow {
             if w.focused != focused {
                 w.focused = focused;
                 evs.push((wb::EV_FOCUS, focused as u64, held()));
-            }
-            if self.seen != w.generation {
-                self.seen = w.generation;
-                evs.push((wb::EV_DRAWN, 0, 0));
             }
             let old = c.clip();
             c.set_clip(old.intersect(&area));
@@ -296,6 +298,37 @@ impl App for WlWindow {
     }
 
     fn frame(&mut self) -> bool {
+        true
+    }
+
+    fn frame_part(&mut self, area: Rect) -> Rect {
+        // The program may make its next picture while this one is drawn.
+        self.push(wb::EV_DRAWN, 0, 0);
+        let mut w = self.win.lock();
+        self.seen = w.generation;
+        let part = core::mem::replace(&mut w.pending, Rect::EMPTY);
+        let (l, t, _, _) = w.inset;
+        let part = part.offset(area.x - l, area.y - t).intersect(&area);
+        // The sides and the title row a program draws by itself are touched
+        // up from what is beside them ([`hide_edge`], [`cover_buttons`]).
+        let inside = Rect::new(area.x + 8, area.y + 80, area.w - 16, area.h - 88);
+        let whole = w.own_title && part.intersect(&inside) != part;
+        if whole { area } else { part }
+    }
+
+    fn covers(&self, area: Rect, part: Rect) -> bool {
+        let w = self.win.lock();
+        let k = w.frame.scale();
+        let (l, t, _, _) = w.inset;
+        let p = part.offset(l - area.x, t - area.y);
+        let inside = p.x >= 0 && p.y >= 0 && p.right() * k <= w.frame.pixel_width() && p.bottom() * k <= w.frame.pixel_height();
+        // At another scale than the screen's, the edges are blended.
+        k == crate::gui::scale()
+            && inside
+            && w.solid.get((p.y * k) as usize..(p.bottom() * k) as usize).is_some_and(|rows| rows.iter().all(|&s| s))
+    }
+
+    fn drawn_in_parts(&self) -> bool {
         true
     }
 
