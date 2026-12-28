@@ -76,7 +76,9 @@ riportare se non va (sempre con `log 200`).
    in memoria. Causa **supposta**: il caricatore copiava con gli interrupt
    accesi e il BIOS cambiava i registri a metà. Ora copia con gli interrupt
    spenti. Nello stesso avvio mancava `ps2-mouse`: una porta PS/2 che sembra
-   assente viene ora chiesta fino a tre volte. Da provare: avvio con due
+   assente viene ora chiesta fino a tre volte. Lo stesso sistema, riavviato
+   senza chiavette, ha di nuovo touchpad, webcam e lettore di schede: la copia
+   sul disco è sana. Da provare: avvio con due
    chiavette, `log 200` senza righe `skipping`, touchpad e webcam presenti.
 
 ### Sospensione sul GM45
