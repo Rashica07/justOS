@@ -199,6 +199,8 @@ struct State {
     /// The device on each root port, by port - 1.
     root: Vec<Option<Handle>>,
     addresses: [bool; 128],
+    /// Devices whose driver asked for a new start.
+    restart: Vec<Handle>,
 }
 
 /// The bus of one controller.
@@ -244,6 +246,11 @@ impl<H: Host> BusOps for Bus<H> {
     }
 
     fn clear_halt(&self, dev: Handle, endpoint: u8) -> Status {
+        if endpoint == 0 {
+            self.state.lock().restart.push(dev);
+            self.wake.signal();
+            return OK;
+        }
         let st = self.host.reset_endpoint(dev, endpoint);
         if st != OK {
             return st;
@@ -288,7 +295,12 @@ pub fn start<H: Host>(host: &'static H, controller: u32, name: &str) -> &'static
     let bus: &'static Bus<H> = Box::leak(Box::new(Bus {
         host,
         controller,
-        state: Mutex::new(State { devices: Vec::new(), root: vec![None; host.ports() as usize], addresses: [false; 128] }),
+        state: Mutex::new(State {
+            devices: Vec::new(),
+            root: vec![None; host.ports() as usize],
+            addresses: [false; 128],
+            restart: Vec::new(),
+        }),
         wake: Event::new(),
         busy: Mutex::new(()),
         paused: AtomicBool::new(false),
@@ -338,6 +350,11 @@ impl<H: Host> Bus<H> {
             if !self.paused.load(Ordering::Acquire) {
                 let _busy = self.busy.lock();
                 if !self.paused.load(Ordering::Acquire) {
+                    let restart = core::mem::take(&mut self.state.lock().restart);
+                    for h in restart {
+                        // Its port is reset when the checks below find it.
+                        self.unplug(h);
+                    }
                     self.check_root_ports();
                     self.check_hubs();
                 }

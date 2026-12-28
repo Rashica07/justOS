@@ -30,7 +30,7 @@ use core::sync::atomic::{AtomicBool, AtomicU16, AtomicU32, AtomicU8, Ordering};
 
 justdrv::driver! {
     name: "uhci",
-    version: "1.1.0",
+    version: "1.1.1",
     probe: probe,
 }
 

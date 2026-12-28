@@ -791,14 +791,12 @@ fn take_scale_request() -> bool {
 fn apply_saved_mode(d: &mut Display) {
     let saved = settings::get().resolution.map(|(width, height)| justdk::DisplayMode { width, height });
     let Some(mode) = saved.or_else(crate::dev::display::panel_mode) else { return };
-    if saved.is_none() && crate::syslog::last_unclean() {
-        // If the panel stayed black, the user could only hold the power
-        // button: this start keeps the firmware's picture.
-        crate::info!("gui", "the last session did not end by turning off: the panel's own resolution is not set by itself");
-        return;
-    }
     let (w, h) = (mode.width, mode.height);
     if crate::dev::display::controller().is_some() && d.mode() != mode {
+        if saved.is_none() && !crate::syslog::try_panel() {
+            crate::info!("gui", "{w}x{h} was not followed by half a minute of use: not set by itself, choose it in Settings");
+            return;
+        }
         if let Err(e) = d.set_mode(mode) {
             crate::warn!("gui", "{w}x{h}: {e}");
         }

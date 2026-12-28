@@ -333,7 +333,10 @@ pub struct UsbInterface {
     pub transfer: UsbTransfer,
     pub poll_start: UsbPollStart,
     pub poll_stop: UsbEndpointOp,
-    /// Clears a halted (stalled) endpoint on both sides.
+    /// Clears a halted (stalled) endpoint on both sides. With endpoint 0:
+    /// starts a device that no longer answers over, as if it had been
+    /// unplugged and plugged in again (it goes away soon after the call and
+    /// its drivers are probed again).
     pub clear_halt: UsbEndpointOp,
     /// Switches alternate settings (see [`UsbSetAlternate`]).
     pub set_alternate: UsbSetAlternate,

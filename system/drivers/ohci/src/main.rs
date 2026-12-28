@@ -29,7 +29,7 @@ use core::sync::atomic::{fence, AtomicBool, AtomicU16, AtomicU32, AtomicU8, Orde
 
 justdrv::driver! {
     name: "ohci",
-    version: "1.1.0",
+    version: "1.1.1",
     probe: probe,
 }
 

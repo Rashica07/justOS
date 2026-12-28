@@ -55,9 +55,11 @@ riportare se non va (sempre con `log 200`).
    `log 200` ha la riga `intelgpu: the panel is …`; `display` elenca le
    risoluzioni. `display try 1600x900` (la misura della riga sopra) la mostra
    per 15 secondi e torna indietro da solo. **Confermato sul Dell il 28
-   dicembre 2026.** Da provare: ora è scelta da sola all'avvio, salvo dopo una
-   sessione non finita con lo spegnimento (se lo schermo restasse nero basta
-   tenere premuto il tasto di accensione e riavviare).
+   dicembre 2026**, anche scelta da sola all'avvio dalla chiavetta. Sul disco
+   appena installato no: l'installatore copiava il registro della chiavetta e
+   il primo avvio credeva di seguire una sessione interrotta. Corretto, da
+   provare: ora non è scelta da sola solo se la volta prima non è seguito
+   mezzo minuto d'uso (schermo rimasto nero, computer spento a forza).
 2. **Wi-Fi.** Con `iwn` fino alla 0.2.2 il firmware si fermava (`the firmware
    stopped`, `NMI_INTERRUPT_WDG`) circa 200 ms dopo l'avvio o, dalla 0.2.1,
    dopo l'associazione: il router accettava il Dell (`associated`), poi la
@@ -69,9 +71,14 @@ riportare se non va (sempre con `log 200`).
    lo dice, invece di restare vuoto: da provare anche questo.
 3. **Sveglia.** `suspend ram 20` deve ripartire da solo: la sveglia
    dell'orologio ora scrive anche giorno e mese.
-4. **Chiavetta Spaceloop da 16 GB.** Con `usbstorage` 1.0.0 è un disco ma le
-   letture scadono e nessun volume compare. La 1.0.1 aspetta dopo un reset,
-   riprova e scrive nel registro il comando che non riceve risposta.
+4. **Chiavetta Spaceloop da 16 GB.** Con `usbstorage` 1.0.0 e 1.0.1 è un disco
+   (nome e capacità giusti) ma le letture (`command 0x28`) scadono e nessun
+   volume compare. La 1.0.2 fa ripartire dalla porta, come staccandola e
+   riattaccandola, una chiavetta che smette di rispondere prima della prima
+   lettura (`starting it over`), fino a tre volte e con più prudenza: prima
+   senza chiedere la protezione da scrittura, poi a richieste di 4 KiB.
+   Provata in QEMU con blocchi finti, **non** sulla chiavetta. Se non basta,
+   servono tutte le righe del registro da quando la si inserisce.
 5. **Tethering USB** (telefono Samsung): `usbnet` ottiene l'indirizzo e l'ora,
    poi il DNS spesso non risponde. Causa non ancora trovata.
 6. **Driver mancanti con due chiavette inserite.** Un avvio dal disco interno

@@ -93,8 +93,8 @@ const PAYLOAD: &str = "sys:/system/install";
 const SKIP: &[&str] =
     &["/system/settings", "/system/permissions.json", "/system/proxy", "/system/updates-test", "/system/install", MARKER, "/home/.dnd-test"];
 /// Folders copied empty: what is in them belongs to the session that runs
-/// (temporary files, downloads of updates, programs' caches).
-const EMPTY: &[&str] = &["/tmp", "/system/updates", "/home/.cache"];
+/// (temporary files, its log, downloads of updates, programs' caches).
+const EMPTY: &[&str] = &["/tmp", "/system/log", "/system/updates", "/home/.cache"];
 /// Top folders copied in the second step, "le applicazioni".
 const APPS: &[&str] = &["/apps", "/store", "/usr", "/opt"];
 

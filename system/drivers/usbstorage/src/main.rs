@@ -4,7 +4,9 @@
 //! Every logical unit with a medium becomes a removable disk. Errors are
 //! handled the way the specification asks: a stalled endpoint is cleared,
 //! a failed command is followed by REQUEST SENSE (and retried once after a
-//! "unit attention"), and a confused device gets a bulk-only reset.
+//! "unit attention"), and a confused device gets a bulk-only reset. One that
+//! goes silent before it was ever read is started over, more carefully each
+//! time (see [`TROUBLE`]).
 //!
 //! Many USB Wi-Fi adapters first show up as a CD drive with their Windows
 //! driver on it, and become a Wi-Fi adapter once that "CD" is ejected (what
@@ -27,7 +29,7 @@ use core::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 justdrv::driver! {
     name: "usbstorage",
-    version: "1.0.1",
+    version: "1.0.2",
     probe: probe,
     remove: remove,
 }
@@ -61,6 +63,8 @@ const MODESWITCH: &[(u16, u16, &str)] = &[
 ];
 
 const IO_TIMEOUT: u32 = 20_000;
+/// The same until a device was read once: a silent one is started over.
+const FIRST_IO_TIMEOUT: u32 = 8_000;
 /// Some flash drives need a while after a reset before they answer again.
 const SETTLE_MS: u64 = 500;
 
@@ -72,6 +76,12 @@ struct Msd {
     /// One command at a time; holds the next tag.
     lock: Mutex<u32>,
     gone: AtomicBool,
+    /// (vendor, product).
+    id: (u16, u16),
+    /// How often it was started over (see [`TROUBLE`]).
+    care: u8,
+    /// Data was read from its medium.
+    proven: AtomicBool,
     /// Calls from the kernel in progress.
     busy: AtomicU32,
 }
@@ -118,6 +128,24 @@ impl Msd {
         justdrv::sleep_ms(SETTLE_MS);
     }
 
+    /// The device stopped answering. Before it was ever read it is started
+    /// over; a disk in use only gets the reset, or its volumes would go.
+    fn silent(&self) {
+        if self.proven.load(Ordering::Acquire) || self.care >= CAREFUL_MAX {
+            self.reset_recovery();
+            return;
+        }
+        {
+            let mut t = TROUBLE.lock();
+            t.retain(|(id, _)| *id != self.id);
+            t.push((self.id, self.care + 1));
+        }
+        justdrv::warn!("{:04x}:{:04x} does not answer: starting it over ({} of {CAREFUL_MAX})", self.id.0, self.id.1, self.care + 1);
+        self.gone.store(true, Ordering::Release);
+        // Endpoint 0: a new start of the whole device.
+        self.clear_halt(0);
+    }
+
     /// Whether `b` is the status of the command with tag `t`.
     fn is_status(b: &[u8], t: u32) -> bool {
         b.len() == 13 && b[0..4] == CSW_SIGNATURE.to_le_bytes() && b[4..8] == t.to_le_bytes()
@@ -145,7 +173,7 @@ impl Msd {
             Err(E_GONE) => return Err(Fail::Error(E_GONE)),
             Err(e) => {
                 justdrv::warn!("command {:#04x} not taken ({})", cb[0], justdrv::status_name(e));
-                self.reset_recovery();
+                self.silent();
                 return Err(Fail::Error(e));
             }
         }
@@ -167,7 +195,7 @@ impl Msd {
                 Err(e) => {
                     if e != E_GONE {
                         justdrv::warn!("command {:#04x}: no data ({})", cb[0], justdrv::status_name(e));
-                        self.reset_recovery();
+                        self.silent();
                     }
                     return Err(Fail::Error(e));
                 }
@@ -182,7 +210,7 @@ impl Msd {
         if got != Ok(13) || !Self::is_status(&csw, t) {
             if got != Err(E_GONE) {
                 justdrv::warn!("command {:#04x}: no status ({got:?})", cb[0]);
-                self.reset_recovery();
+                self.silent();
             }
             return Err(Fail::Error(if got == Err(E_GONE) { E_GONE } else { E_IO }));
         }
@@ -211,8 +239,12 @@ impl Msd {
     /// the failure turned into a status.
     fn run(&self, lun: u8, cb: &[u8], data: &mut [u8], input: bool) -> Status {
         for attempt in 0..2 {
-            match self.command(lun, cb, data, input, IO_TIMEOUT) {
-                Ok(_) => return OK,
+            let timeout = if self.proven.load(Ordering::Acquire) { IO_TIMEOUT } else { FIRST_IO_TIMEOUT };
+            match self.command(lun, cb, data, input, timeout) {
+                Ok(_) => {
+                    self.proven.store(true, Ordering::Release);
+                    return OK;
+                }
                 Err(Fail::Check) => {
                     let (key, asc) = self.sense(lun);
                     if key == 6 && attempt == 0 {
@@ -240,24 +272,37 @@ impl Lun {
         } else {
             // SAFETY: the kernel passes a buffer of `count` blocks.
             let data = unsafe { core::slice::from_raw_parts_mut(buf, count as usize * self.block_size as usize) };
-            let cb: Vec<u8> = if count > u16::MAX as u32 || lba + count as u64 > u32::MAX as u64 {
-                let mut c = alloc::vec![if write { WRITE_16 } else { READ_16 }, 0];
-                c.extend_from_slice(&lba.to_be_bytes());
-                c.extend_from_slice(&count.to_be_bytes());
-                c.extend_from_slice(&[0, 0]);
-                c
-            } else {
-                let mut c = alloc::vec![if write { WRITE_10 } else { READ_10 }, 0];
-                c.extend_from_slice(&(lba as u32).to_be_bytes());
-                c.push(0);
-                c.extend_from_slice(&(count as u16).to_be_bytes());
-                c.push(0);
-                c
-            };
-            m.run(self.lun, &cb, data, !write)
+            // A device that went silent twice gets small requests.
+            let step = if m.care >= 2 { (4096 / self.block_size).max(1) } else { count };
+            let mut st = OK;
+            for (i, part) in data.chunks_mut(step as usize * self.block_size as usize).enumerate() {
+                st = self.piece(lba + i as u64 * step as u64, part.len() as u32 / self.block_size, part, write);
+                if st != OK {
+                    break;
+                }
+            }
+            st
         };
         m.busy.fetch_sub(1, Ordering::AcqRel);
         st
+    }
+
+    fn piece(&self, lba: u64, count: u32, data: &mut [u8], write: bool) -> Status {
+        let cb: Vec<u8> = if count > u16::MAX as u32 || lba + count as u64 > u32::MAX as u64 {
+            let mut c = alloc::vec![if write { WRITE_16 } else { READ_16 }, 0];
+            c.extend_from_slice(&lba.to_be_bytes());
+            c.extend_from_slice(&count.to_be_bytes());
+            c.extend_from_slice(&[0, 0]);
+            c
+        } else {
+            let mut c = alloc::vec![if write { WRITE_10 } else { READ_10 }, 0];
+            c.extend_from_slice(&(lba as u32).to_be_bytes());
+            c.push(0);
+            c.extend_from_slice(&(count as u16).to_be_bytes());
+            c.push(0);
+            c
+        };
+        self.msd.run(self.lun, &cb, data, !write)
     }
 }
 
@@ -292,9 +337,12 @@ fn text(b: &[u8]) -> String {
     String::from(s.trim())
 }
 
-/// Devices (vendor, product) that stopped answering when asked about write
-/// protection: not asked again when they are plugged in again.
-static SILENT: IrqLock<Vec<(u16, u16)>> = IrqLock::new(Vec::new());
+/// Devices that went silent and were started over, and how often: from the
+/// first time they are given a pause and not asked about write protection,
+/// from the second they are read and written 4 KiB at a time.
+static TROUBLE: IrqLock<Vec<((u16, u16), u8)>> = IrqLock::new(Vec::new());
+/// New starts given to one device.
+const CAREFUL_MAX: u8 = 3;
 
 /// Brings up one logical unit; returns whether it became a disk.
 fn start_lun(dev: &DeviceInfo, m: &'static Msd, lun: u8) -> bool {
@@ -368,23 +416,11 @@ fn start_lun(dev: &DeviceInfo, m: &'static Msd, lun: u8) -> bool {
     }
     // Write protection: MODE SENSE header, byte 2 bit 7. Optional.
     let mut mode = [0u8; 192];
-    let id = (dev.vendor, dev.device);
-    let skip = SILENT.lock().contains(&id);
-    let answer = if skip { Ok(0) } else { m.command(lun, &[MODE_SENSE_6, 0, 0x3F, 0, 192, 0], &mut mode, true, 5000) };
+    let answer = if m.care > 0 { Ok(0) } else { m.command(lun, &[MODE_SENSE_6, 0, 0x3F, 0, 192, 0], &mut mode, true, 5000) };
     let protected = match answer {
         Ok(n) if n >= 4 => mode[2] & 0x80 != 0,
-        Err(Fail::Error(E_GONE)) => return false,
-        Err(Fail::Error(_)) => {
-            // It lost track of the question: ready again before it is read.
-            justdrv::warn!("{model}: does not say whether it is write protected; if it stays silent, plug it in again");
-            SILENT.lock().push(id);
-            for _ in 0..5 {
-                if m.command(lun, &[TEST_UNIT_READY, 0, 0, 0, 0, 0], &mut [], false, 5000).is_ok() {
-                    break;
-                }
-            }
-            false
-        }
+        // Gone, or about to be started over.
+        Err(Fail::Error(_)) if m.gone.load(Ordering::Acquire) => return false,
         _ => false,
     };
     let readonly = protected || kind == 0x05 || kind == 0x07;
@@ -415,8 +451,23 @@ fn probe(dev: &DeviceInfo) -> Status {
     let config = unsafe { iface.config() };
     let bulk = |input: bool| endpoints(config, iface.number, 0).find(|e| e.kind() == EP_BULK && e.is_in() == input).map(|e| e.address);
     let (Some(bulk_in), Some(bulk_out)) = (bulk(true), bulk(false)) else { return E_NODEV };
-    let m: &'static Msd =
-        Box::leak(Box::new(Msd { iface, bulk_in, bulk_out, lock: Mutex::new(0), gone: AtomicBool::new(false), busy: AtomicU32::new(0) }));
+    let id = (dev.vendor, dev.device);
+    let care = TROUBLE.lock().iter().find(|t| t.0 == id).map_or(0, |t| t.1);
+    let m: &'static Msd = Box::leak(Box::new(Msd {
+        iface,
+        bulk_in,
+        bulk_out,
+        lock: Mutex::new(0),
+        gone: AtomicBool::new(false),
+        id,
+        care,
+        // One that only waits for its eject is not started over.
+        proven: AtomicBool::new(MODESWITCH.iter().any(|&(v, p, _)| (v, p) == id)),
+        busy: AtomicU32::new(0),
+    }));
+    if care > 0 {
+        justdrv::sleep_ms(1000);
+    }
     if let Some(&(_, _, what)) = MODESWITCH.iter().find(|&&(v, p, _)| v == dev.vendor && p == dev.device) {
         // Allow the removal, then eject (start/stop unit, LoEj): the
         // device answers, drops off the bus and comes back as Wi-Fi.

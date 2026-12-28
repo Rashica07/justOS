@@ -29,7 +29,7 @@ use core::sync::atomic::{fence, AtomicBool, Ordering};
 
 justdrv::driver! {
     name: "xhci",
-    version: "1.1.0",
+    version: "1.1.1",
     probe: probe,
 }
 
