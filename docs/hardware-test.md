@@ -70,6 +70,14 @@ riportare se non va (sempre con `log 200`).
    riprova e scrive nel registro il comando che non riceve risposta.
 5. **Tethering USB** (telefono Samsung): `usbnet` ottiene l'indirizzo e l'ora,
    poi il DNS spesso non risponde. Causa non ancora trovata.
+6. **Driver mancanti con due chiavette inserite.** Un avvio dal disco interno
+   ha dato `skipping boot:/system/usbnet.jdp: not a driver package` (e tutti
+   quelli dopo, in ordine alfabetico): la coda del pacchetto di avvio non era
+   in memoria. Causa **supposta**: il caricatore copiava con gli interrupt
+   accesi e il BIOS cambiava i registri a metà. Ora copia con gli interrupt
+   spenti. Nello stesso avvio mancava `ps2-mouse`: una porta PS/2 che sembra
+   assente viene ora chiesta fino a tre volte. Da provare: avvio con due
+   chiavette, `log 200` senza righe `skipping`, touchpad e webcam presenti.
 
 ### Sospensione sul GM45
 

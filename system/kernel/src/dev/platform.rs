@@ -64,7 +64,18 @@ fn ps2() -> Ps2 {
     if v != 0 {
         return Ps2 { keyboard: v & 1 != 0, mouse: v & 2 != 0 };
     }
-    let r = init_8042();
+    let mut r = init_8042();
+    // A byte that comes at the wrong moment (a touchpad moved, the firmware's
+    // own USB keyboard emulation) can pass for the answer of a test: a port
+    // that seems missing is asked again.
+    for _ in 0..2 {
+        if r.keyboard == r.mouse {
+            break;
+        }
+        crate::debug!("ps2", "keyboard port {}, mouse port {}: asking again", r.keyboard, r.mouse);
+        let again = init_8042();
+        r = Ps2 { keyboard: r.keyboard || again.keyboard, mouse: r.mouse || again.mouse };
+    }
     PS2.store(0x80 | (r.mouse as u8) << 1 | r.keyboard as u8, Ordering::Relaxed);
     r
 }

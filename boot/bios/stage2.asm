@@ -143,6 +143,7 @@ stage2:
     call enable_a20
     call check_long_mode
     call enter_unreal
+    sti
     call choose_slot
 
     ; --- Kernel ----------------------------------------------------------
@@ -314,7 +315,8 @@ check_long_mode:
 
 ; Load DS and ES with 4 GiB-limit descriptors, then return to real mode: the
 ; cached limits stay, so 32-bit addresses work with a 0x67 prefix. BIOS calls
-; may reload the segments, so this runs again before every copy.
+; may reload the segments, so this runs again before every copy. Returns with
+; interrupts off: the caller turns them on once it has copied.
 enter_unreal:
     cli
     push ds
@@ -331,7 +333,6 @@ enter_unreal:
     mov cr0, eax
     pop es
     pop ds
-    sti
     ret
 
 ; choose_slot: on a disk with BOOT.CTL, picks the system slot and points the
@@ -535,8 +536,17 @@ load_image:
     mov ecx, eax
     mov esi, BOUNCE
     mov edi, [load_dest]
+    ; With interrupts off: some BIOS handlers (USB keyboards and disks) do not
+    ; keep the high half of the registers or the 4 GiB limit, and what is left
+    ; of the image would land somewhere else.
+    cld
     a32 rep movsd
-    mov [load_dest], edi
+    sti
+    movzx eax, word [dap_count]
+    mov cl, [dword_shift]
+    shl eax, cl
+    shl eax, 2                      ; dwords -> bytes
+    add [load_dest], eax
 
     movzx eax, word [dap_count]
     add [load_lba], eax
