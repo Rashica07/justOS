@@ -59,11 +59,17 @@ riportare se non va (sempre con `log 200`).
    confermata su un PC.
 2. **Wi-Fi.** Con `iwn` 0.2.0 e nessuna rete salvata il firmware si fermava
    circa 200 ms dopo l'avvio (`the firmware stopped`, `NMI_INTERRUPT_WDG`), e
-   dopo cinque volte la radio restava spenta. `iwn` 0.2.1 riscrive la
+   dopo cinque volte la radio restava spenta. `iwn` 0.2.1 (ora 0.2.2) riscrive la
    configurazione del ricevitore ogni 100 ms finché non è collegato. La causa è
-   dedotta dal registro, non confermata.
+   dedotta dal registro, ma sul Dell con la 0.2.1 la radio resta accesa e
+   l'elenco delle reti c'è. Il collegamento a una rete non è ancora riuscito.
 3. **Sveglia.** `suspend ram 20` deve ripartire da solo: la sveglia
    dell'orologio ora scrive anche giorno e mese.
+4. **Chiavetta Spaceloop da 16 GB.** Con `usbstorage` 1.0.0 è un disco ma le
+   letture scadono e nessun volume compare. La 1.0.1 aspetta dopo un reset,
+   riprova e scrive nel registro il comando che non riceve risposta.
+5. **Tethering USB** (telefono Samsung): `usbnet` ottiene l'indirizzo e l'ora,
+   poi il DNS spesso non risponde. Causa non ancora trovata.
 
 ### Sospensione sul GM45
 

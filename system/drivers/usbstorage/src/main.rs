@@ -292,8 +292,12 @@ fn text(b: &[u8]) -> String {
     String::from(s.trim())
 }
 
+/// Devices (vendor, product) that stopped answering when asked about write
+/// protection: not asked again when they are plugged in again.
+static SILENT: IrqLock<Vec<(u16, u16)>> = IrqLock::new(Vec::new());
+
 /// Brings up one logical unit; returns whether it became a disk.
-fn start_lun(dev: u32, m: &'static Msd, lun: u8) -> bool {
+fn start_lun(dev: &DeviceInfo, m: &'static Msd, lun: u8) -> bool {
     let mut inq = [0u8; 36];
     if m.command(lun, &[INQUIRY, 0, 0, 0, 36, 0], &mut inq, true, 5000).is_err() {
         return false;
@@ -364,11 +368,16 @@ fn start_lun(dev: u32, m: &'static Msd, lun: u8) -> bool {
     }
     // Write protection: MODE SENSE header, byte 2 bit 7. Optional.
     let mut mode = [0u8; 192];
-    let protected = match m.command(lun, &[MODE_SENSE_6, 0, 0x3F, 0, 192, 0], &mut mode, true, 5000) {
+    let id = (dev.vendor, dev.device);
+    let skip = SILENT.lock().contains(&id);
+    let answer = if skip { Ok(0) } else { m.command(lun, &[MODE_SENSE_6, 0, 0x3F, 0, 192, 0], &mut mode, true, 5000) };
+    let protected = match answer {
         Ok(n) if n >= 4 => mode[2] & 0x80 != 0,
         Err(Fail::Error(E_GONE)) => return false,
         Err(Fail::Error(_)) => {
             // It lost track of the question: ready again before it is read.
+            justdrv::warn!("{model}: does not say whether it is write protected; if it stays silent, plug it in again");
+            SILENT.lock().push(id);
             for _ in 0..5 {
                 if m.command(lun, &[TEST_UNIT_READY, 0, 0, 0, 0, 0], &mut [], false, 5000).is_ok() {
                     break;
@@ -390,7 +399,7 @@ fn start_lun(dev: u32, m: &'static Msd, lun: u8) -> bool {
         flush: Some(flush),
         model: justdrv::model_name(&model),
     }));
-    justdrv::block_register(dev, desc) >= 0
+    justdrv::block_register(dev.id, desc) >= 0
 }
 
 static DEVICES: IrqLock<Vec<(u32, usize)>> = IrqLock::new(Vec::new());
@@ -431,7 +440,7 @@ fn probe(dev: &DeviceInfo) -> Status {
     };
     let mut disks = 0;
     for lun in 0..luns.min(8) {
-        if start_lun(dev.id, m, lun) {
+        if start_lun(dev, m, lun) {
             disks += 1;
         }
     }
