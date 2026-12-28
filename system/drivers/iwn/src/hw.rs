@@ -820,6 +820,12 @@ impl<I: Io, M: Mem> Card<I, M> {
                 self.configure()?;
             }
         }
+        // Not joined, `service` sets the receiver again and again, which
+        // loses what arrives meanwhile: the answer gets a whole IDLE_MS.
+        if !self.joined && self.unset_ms >= IDLE_MS / 4 {
+            self.drain();
+            self.configure()?;
+        }
         let index = self.tx_next;
         let slot = index % TX_COUNT;
         let phys = self.mem.tx.phys() + (slot * BUFFER) as u64;

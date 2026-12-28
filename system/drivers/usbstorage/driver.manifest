@@ -1,7 +1,7 @@
 # USB flash drives, card readers and external disks (bulk-only transport,
 # SCSI commands): nearly every USB storage device.
 name        = usbstorage
-version     = 1.0.0
+version     = 1.0.1
 class       = storage
 description = USB flash drive and disk (mass storage)
 author      = justOS

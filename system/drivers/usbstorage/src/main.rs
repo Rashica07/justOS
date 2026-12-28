@@ -27,7 +27,7 @@ use core::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 justdrv::driver! {
     name: "usbstorage",
-    version: "1.0.0",
+    version: "1.0.1",
     probe: probe,
     remove: remove,
 }
@@ -61,6 +61,8 @@ const MODESWITCH: &[(u16, u16, &str)] = &[
 ];
 
 const IO_TIMEOUT: u32 = 20_000;
+/// Some flash drives need a while after a reset before they answer again.
+const SETTLE_MS: u64 = 500;
 
 /// One mass storage interface.
 struct Msd {
@@ -113,6 +115,12 @@ impl Msd {
         unsafe { (self.iface.control)(self.iface.ctx, &setup, core::ptr::null_mut(), 2000) };
         self.clear_halt(self.bulk_in);
         self.clear_halt(self.bulk_out);
+        justdrv::sleep_ms(SETTLE_MS);
+    }
+
+    /// Whether `b` is the status of the command with tag `t`.
+    fn is_status(b: &[u8], t: u32) -> bool {
+        b.len() == 13 && b[0..4] == CSW_SIGNATURE.to_le_bytes() && b[4..8] == t.to_le_bytes()
     }
 
     /// Runs one SCSI command; returns the bytes of data moved.
@@ -136,36 +144,44 @@ impl Msd {
             Ok(_) => return Err(Fail::Error(E_IO)),
             Err(E_GONE) => return Err(Fail::Error(E_GONE)),
             Err(e) => {
+                justdrv::warn!("command {:#04x} not taken ({})", cb[0], justdrv::status_name(e));
                 self.reset_recovery();
                 return Err(Fail::Error(e));
             }
         }
         let mut moved = 0;
+        let mut early = None;
         if !data.is_empty() {
             let ep = if input { self.bulk_in } else { self.bulk_out };
             match self.transfer(ep, data, timeout) {
+                // Some devices skip the data and send the status at once.
+                Ok(13) if input && data.len() > 13 && Self::is_status(&data[..13], t) => {
+                    let mut csw = [0u8; 13];
+                    csw.copy_from_slice(&data[..13]);
+                    data[..13].fill(0);
+                    early = Some(csw);
+                }
                 Ok(n) => moved = n,
                 // A stalled data stage still ends with a status.
                 Err(E_STALL) => self.clear_halt(ep),
                 Err(e) => {
                     if e != E_GONE {
+                        justdrv::warn!("command {:#04x}: no data ({})", cb[0], justdrv::status_name(e));
                         self.reset_recovery();
                     }
                     return Err(Fail::Error(e));
                 }
             }
         }
-        let mut csw = [0u8; 13];
-        let mut got = self.transfer(self.bulk_in, &mut csw, 5000);
+        let mut csw = early.unwrap_or_default();
+        let mut got = if early.is_some() { Ok(13) } else { self.transfer(self.bulk_in, &mut csw, 5000) };
         if got == Err(E_STALL) {
             self.clear_halt(self.bulk_in);
             got = self.transfer(self.bulk_in, &mut csw, 5000);
         }
-        let ok = matches!(got, Ok(13))
-            && u32::from_le_bytes(csw[0..4].try_into().unwrap()) == CSW_SIGNATURE
-            && u32::from_le_bytes(csw[4..8].try_into().unwrap()) == t;
-        if !ok {
+        if got != Ok(13) || !Self::is_status(&csw, t) {
             if got != Err(E_GONE) {
+                justdrv::warn!("command {:#04x}: no status ({got:?})", cb[0]);
                 self.reset_recovery();
             }
             return Err(Fail::Error(if got == Err(E_GONE) { E_GONE } else { E_IO }));
@@ -191,7 +207,8 @@ impl Msd {
     }
 
     /// A command, retried once after a "unit attention" (medium changed,
-    /// power-on reset), with the failure turned into a status.
+    /// power-on reset) or a reset of a device that stopped answering, with
+    /// the failure turned into a status.
     fn run(&self, lun: u8, cb: &[u8], data: &mut [u8], input: bool) -> Status {
         for attempt in 0..2 {
             match self.command(lun, cb, data, input, IO_TIMEOUT) {
@@ -204,7 +221,8 @@ impl Msd {
                     justdrv::warn!("command {:#04x} failed: sense key {key:#x}, code {asc:#04x}", cb[0]);
                     return E_IO;
                 }
-                Err(Fail::Error(e)) => return e,
+                Err(Fail::Error(e)) if e == E_GONE || attempt == 1 => return e,
+                Err(Fail::Error(_)) => {}
             }
         }
         E_IO
@@ -348,6 +366,16 @@ fn start_lun(dev: u32, m: &'static Msd, lun: u8) -> bool {
     let mut mode = [0u8; 192];
     let protected = match m.command(lun, &[MODE_SENSE_6, 0, 0x3F, 0, 192, 0], &mut mode, true, 5000) {
         Ok(n) if n >= 4 => mode[2] & 0x80 != 0,
+        Err(Fail::Error(E_GONE)) => return false,
+        Err(Fail::Error(_)) => {
+            // It lost track of the question: ready again before it is read.
+            for _ in 0..5 {
+                if m.command(lun, &[TEST_UNIT_READY, 0, 0, 0, 0, 0], &mut [], false, 5000).is_ok() {
+                    break;
+                }
+            }
+            false
+        }
         _ => false,
     };
     let readonly = protected || kind == 0x05 || kind == 0x07;
