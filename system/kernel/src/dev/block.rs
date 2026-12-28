@@ -6,6 +6,7 @@
 //! layer right away, so volumes mount by themselves.
 
 use crate::sync::{IrqLock, Mutex};
+use alloc::collections::BTreeSet;
 use alloc::string::String;
 use alloc::sync::Arc;
 use alloc::vec;
@@ -503,6 +504,12 @@ fn write_clipped(disk: &Disk, lba: u64, buf: &[u8]) -> bool {
 /// a block can only be in the set its number picks.
 struct BlockCache {
     sets: Vec<Vec<Entry>>,
+    /// The dirty blocks: a flush need not look through the whole cache.
+    changed: BTreeSet<u64>,
+    /// Where the last miss stopped reading, and how many blocks it read:
+    /// a miss right there is a file read forward, and reads twice as many.
+    next: u64,
+    ahead: u64,
 }
 
 struct Entry {
@@ -522,8 +529,7 @@ pub fn cached() -> u64 {
 }
 
 /// A block in a page frame of its own: what the cache lets go is free
-/// memory again, for programs too (the kernel heap never gives back what
-/// it grew by).
+/// memory again at once, for programs too.
 struct Page(u64);
 
 impl Page {
@@ -562,14 +568,19 @@ const WAYS: usize = 4;
 const FLUSH_RUN: usize = 16;
 /// Blocks a miss reads with one command: the block and those after it that
 /// are not here either (files are mostly runs of blocks, read forward).
-const READ_AHEAD: u64 = 8;
+const READ_AHEAD: u64 = 16;
+/// The same for a file read forward, at most.
+const READ_AHEAD_MAX: u64 = 64;
 
 impl BlockCache {
-    /// A thirty-second of the memory, between 1 and 64 MiB.
+    /// Up to a quarter of the memory, between 1 MiB and 1 GiB: memory
+    /// nobody uses is worth more as files that need not be read again. It
+    /// grows only while an eighth of the memory is free (see `put`), and
+    /// `fs::start_reclaim` takes it back when programs need it.
     fn new() -> BlockCache {
         let (_, total) = crate::mem::frame::stats();
-        let blocks = (total / 32 / justfs::BLOCK_SIZE as u64).clamp(256, 16384) as usize;
-        BlockCache { sets: (0..blocks / WAYS).map(|_| Vec::new()).collect() }
+        let blocks = (total / 4 / justfs::BLOCK_SIZE as u64).clamp(256, 262144) as usize;
+        BlockCache { sets: (0..blocks / WAYS).map(|_| Vec::new()).collect(), changed: BTreeSet::new(), next: u64::MAX, ahead: READ_AHEAD }
     }
 
     fn set(&mut self, block: u64) -> &mut Vec<Entry> {
@@ -603,13 +614,14 @@ impl BlockCache {
     /// pushes out must be clean ([`dirty_victim`](Self::dirty_victim)).
     /// False when there was no memory for it (and the block is not here).
     fn put(&mut self, block: u64, data: &justfs::Block, dirty: bool) -> bool {
+        let (free, total) = crate::mem::frame::stats();
         let set = self.set(block);
         let mut entry = match set.iter().position(|e| e.block == block) {
             Some(i) => {
                 let e = set.remove(i);
                 Entry { dirty: e.dirty || dirty, ..e }
             }
-            None if set.len() == WAYS => Entry { block, dirty, ..set.pop().unwrap() },
+            None if set.len() == WAYS || free < total / 8 && set.last().is_some_and(|e| !e.dirty) => Entry { block, dirty, ..set.pop().unwrap() },
             None => match Page::new() {
                 Some(data) => Entry { block, data, dirty },
                 None => return false,
@@ -617,7 +629,17 @@ impl BlockCache {
         };
         entry.data.copy_from_slice(data);
         set.insert(0, entry);
+        if dirty {
+            self.changed.insert(block);
+        }
         true
+    }
+
+    /// How many blocks a miss at `block` should read.
+    fn plan(&mut self, block: u64) -> u64 {
+        let most = READ_AHEAD_MAX.min(self.sets.len() as u64 / 2);
+        self.ahead = if block == self.next { (self.ahead * 2).min(most) } else { READ_AHEAD };
+        self.ahead
     }
 
     /// Lets go of the oldest blocks that are on the disk already, until at
@@ -636,14 +658,14 @@ impl BlockCache {
 
     /// Where the dirty blocks are (set, way), in block order.
     fn dirty(&self) -> Vec<(u64, usize, usize)> {
-        let mut v: Vec<_> = self
-            .sets
+        let n = self.sets.len() as u64;
+        self.changed
             .iter()
-            .enumerate()
-            .flat_map(|(s, set)| set.iter().enumerate().filter(|(_, e)| e.dirty).map(move |(w, e)| (e.block, s, w)))
-            .collect();
-        v.sort_unstable();
-        v
+            .filter_map(|&b| {
+                let s = (b % n) as usize;
+                self.sets[s].iter().position(|e| e.block == b && e.dirty).map(|w| (b, s, w))
+            })
+            .collect()
     }
 }
 
@@ -662,6 +684,8 @@ impl DiskBlocks {
                 return Err(justfs::Error::Io);
             }
             e.dirty = false;
+            let written = e.block;
+            self.cache.changed.remove(&written);
         }
         Ok(())
     }
@@ -683,8 +707,9 @@ impl DiskBlocks {
                 buf.extend_from_slice(&self.cache.sets[s][w].data[..]);
             }
             if write_clipped(&self.disk, dirty[i].0 * per, &buf) {
-                for &(_, s, w) in &dirty[i..i + n] {
+                for &(b, s, w) in &dirty[i..i + n] {
                     self.cache.sets[s][w].dirty = false;
+                    self.cache.changed.remove(&b);
                 }
             } else {
                 failed = true;
@@ -709,11 +734,12 @@ impl justfs::BlockDevice for DiskBlocks {
         }
         self.make_room(block)?;
         let per = self.sectors_per_block();
-        let max = READ_AHEAD.min(self.block_count().saturating_sub(block)).max(1);
+        let max = self.cache.plan(block).min(self.block_count().saturating_sub(block)).max(1);
         let mut n = 1;
         while n < max && !self.cache.contains(block + n) {
             n += 1;
         }
+        self.cache.next = block + n;
         let bs = justfs::BLOCK_SIZE;
         let mut run = alloc::vec![0u8; n as usize * bs];
         if !read_clipped(&self.disk, block * per, &mut run) {

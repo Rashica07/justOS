@@ -1022,7 +1022,11 @@ fn fault_in(pid: u32, cr3: u64, addr: u64, write: bool) -> bool {
         },
         Backing::File(file) => match file.frame(at / PAGE_SIZE) {
             Some(f) if write => (None, Some(f)),
-            Some(f) => (Some((f, 0)), None),
+            Some(f) => {
+                let done = paging::map_vacant_in(cr3, page, f, paging::USER | paging::SHARED).is_some();
+                map_around(pid, cr3, page, file);
+                return done;
+            }
             None => return false,
         },
         Backing::Device(_) => return false,
@@ -1048,6 +1052,31 @@ fn fault_in(pid: u32, cr3: u64, addr: u64, write: bool) -> bool {
             false
         }
     }
+}
+
+/// After a program read page `page` of a mapped file: the pages after it
+/// that are in memory already are mapped too (read-only, as a read of each
+/// would), which saves it a fault for every one.
+fn map_around(pid: u32, cr3: u64, page: u64, file: &Arc<FileData>) {
+    const AROUND: u64 = 15;
+    // With the areas held: a thread unmapping the file meanwhile takes the
+    // area away first, then the pages, these included.
+    super::with_state_of(pid, |st| {
+        let Some((&start, v)) = st.vmas.range(..=page).next_back() else { return };
+        if !matches!(&v.backing, Backing::File(f) if Arc::ptr_eq(f, file)) || v.prot == 0 {
+            return;
+        }
+        let first = (v.off + (page - start)) / PAGE_SIZE;
+        let count = (v.end.saturating_sub(page) / PAGE_SIZE).saturating_sub(1).min(AROUND);
+        let pages = file.pages.lock();
+        for (&n, &frame) in pages.range(first + 1..first + 1 + count) {
+            let virt = page + (n - first) * PAGE_SIZE;
+            // A page that is there under a different right stays as it is.
+            if paging::entry_in(cr3, virt).is_none_or(|e| e == 0) {
+                let _ = paging::map_vacant_in(cr3, virt, frame, paging::USER | paging::SHARED);
+            }
+        }
+    });
 }
 
 /// A write to a page that maps a file's shared frame (read-only), or one
