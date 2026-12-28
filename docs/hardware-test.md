@@ -65,8 +65,9 @@ riportare se non va (sempre con `log 200`).
    dopo l'associazione: il router accettava il Dell (`associated`), poi la
    scheda si spegneva e anche i riavvii fallivano. In tutti i casi 200 ms prima
    era partito il comando che azzera i guadagni del rumore: la 0.2.3 non lo
-   manda più. Causa **supposta**, da confermare: collegati a una rete, poi
-   `log 50`. Se si ferma ancora, la riga ora dice anche gli ultimi comandi
+   manda più. **Confermato sul Dell il 28 dicembre 2026:** con la 0.2.3 si
+   collega alla rete. Da vedere: se regge per ore, dopo la sospensione e dopo
+   un riavvio. Se si ferma, `log 50` dice anche gli ultimi comandi
    (`last commands`). Con l'interruttore Wi-Fi spento l'elenco delle reti ora
    lo dice, invece di restare vuoto: da provare anche questo.
 3. **Sveglia.** `suspend ram 20` deve ripartire da solo: la sveglia
