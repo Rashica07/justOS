@@ -3,6 +3,7 @@
 //! with `TCSETS` as full-screen programs do; window size from the console.
 
 use super::{err, user_bytes, user_bytes_mut};
+use crate::console::session;
 use crate::dev::input::{self, Key, KeyEvent};
 use crate::sync::IrqLock;
 use crate::task;
@@ -22,7 +23,8 @@ struct Term {
     peeked: VecDeque<KeyEvent>,
 }
 
-static TERM: IrqLock<Option<Term>> = IrqLock::new(None);
+/// One for each terminal, once a program uses it.
+static TERM: IrqLock<[Option<Term>; session::MAX]> = IrqLock::new([const { None }; session::MAX]);
 
 fn default_termios() -> [u8; 36] {
     let mut t = [0u8; 36];
@@ -36,8 +38,15 @@ fn default_termios() -> [u8; 36] {
 }
 
 fn with<T>(f: impl FnOnce(&mut Term) -> T) -> T {
+    // (Programs whose tab was closed have the first's state: they read
+    // nothing from it, `in_front` is false.)
+    let t = session::here();
     let mut g = TERM.lock();
-    f(g.get_or_insert_with(|| Term { termios: default_termios(), pending: VecDeque::new(), peeked: VecDeque::new() }))
+    f(g[if t < session::MAX { t } else { 0 }].get_or_insert_with(|| Term {
+        termios: default_termios(),
+        pending: VecDeque::new(),
+        peeked: VecDeque::new(),
+    }))
 }
 
 fn lflag() -> u32 {
@@ -46,6 +55,11 @@ fn lflag() -> u32 {
 
 fn iflag() -> u32 {
     with(|t| u32::from_le_bytes(t.termios[0..4].try_into().unwrap()))
+}
+
+/// Terminal `t` is a new one: nothing is left of the one before.
+pub fn forget(t: usize) {
+    TERM.lock()[t] = None;
 }
 
 /// A program started: the terminal is back to its usual (cooked) state.

@@ -6510,3 +6510,9 @@ Make a copy
 
 ora
 now
+
+Troppe schede aperte
+Too many tabs open
+
+Un programma è in corso: chiudi ancora per fermarlo
+A program is running: close again to stop it

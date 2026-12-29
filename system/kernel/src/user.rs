@@ -16,6 +16,7 @@
 //! `picked`.
 
 use crate::arch::{cpu, gdt, idt::TrapFrame};
+use crate::console::session;
 use crate::fs::{self, Path};
 use crate::mem::{self, frame, paging, PAGE_SIZE};
 use crate::sync::IrqLock;
@@ -157,12 +158,26 @@ static CHROOTED: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool
 
 static PROCS: IrqLock<BTreeMap<u32, Process>> = IrqLock::new(BTreeMap::new());
 static NEXT_PID: IrqLock<u32> = IrqLock::new(1);
-static FOREGROUND: IrqLock<Option<u32>> = IrqLock::new(None);
-/// The terminal's foreground process group inside the foreground job, once
+/// The program in front in each terminal.
+static FOREGROUND: IrqLock<[Option<u32>; session::MAX]> = IrqLock::new([None; session::MAX]);
+/// Each terminal's foreground process group inside the foreground job, once
 /// a program picked one with tcsetpgrp (None: the group of the job's first
 /// program).
-static TTY_PGRP: IrqLock<Option<u32>> = IrqLock::new(None);
+static TTY_PGRP: IrqLock<[Option<u32>; session::MAX]> = IrqLock::new([None; session::MAX]);
 static EXITED: WaitQueue = WaitQueue::new();
+
+/// The program in front in terminal `t`, and the group picked in it.
+fn front(t: usize) -> (Option<u32>, Option<u32>) {
+    let fg = FOREGROUND.lock().get(t).copied().flatten();
+    (fg, TTY_PGRP.lock().get(t).copied().flatten())
+}
+
+fn set_front(t: usize, fg: Option<u32>) {
+    if t < session::MAX {
+        TTY_PGRP.lock()[t] = None;
+        FOREGROUND.lock()[t] = fg;
+    }
+}
 
 /// Programs whose console output is kept (`SPAWN_CAPTURE`): each process
 /// to the program that was started that way, its own or an ancestor.
@@ -200,6 +215,7 @@ fn capturing() -> bool {
 /// A new process `child` of the current one: its output goes where its
 /// parent's goes.
 fn inherit_capture(child: u32) {
+    session::inherit(child);
     let me = task::current_pid();
     if CAPTURING.lock().contains(&me) {
         CAPTURED.lock().insert(child, (me, Vec::new()));
@@ -215,6 +231,7 @@ fn inherit_capture(child: u32) {
 /// Process `pid` has ended: it no longer writes, and what was kept for it
 /// of the programs it started is dropped.
 fn drop_capture(pid: u32) {
+    session::forget(pid);
     CAPTURE.lock().remove(&pid);
     CAPTURED.lock().retain(|_, (owner, _)| *owner != pid);
 }
@@ -1238,8 +1255,12 @@ pub enum Ran {
 /// Waits for program `pid` in the foreground (it reads the keyboard, Ctrl+C
 /// and Ctrl+Z reach it) until it ends or stops.
 pub fn wait_foreground(pid: u32) -> Ran {
-    *TTY_PGRP.lock() = None;
-    *FOREGROUND.lock() = Some(pid);
+    let t = session::here();
+    set_front(t, Some(pid));
+    // The tab was closed just before: no one will see it.
+    if session::closing(t) {
+        kill(pid);
+    }
     let ran = EXITED.wait_for(|| match PROCS.lock().get(&pid) {
         Some(p) => match p.state {
             State::Exited(c) => Some(Ran::Ended(c)),
@@ -1248,8 +1269,7 @@ pub fn wait_foreground(pid: u32) -> Ran {
         },
         None => Some(Ran::Ended(-1)),
     });
-    *FOREGROUND.lock() = None;
-    *TTY_PGRP.lock() = None;
+    set_front(t, None);
     if let Ran::Ended(_) = ran {
         PROCS.lock().remove(&pid);
         crate::linux::released(pid);
@@ -1291,14 +1311,14 @@ pub fn run_applet_foreground(path: &Path, argv0: &str, args: &str, cwd: Path) ->
 /// background jobs, as the processes a program left behind are once it
 /// ended, and must not take the keys typed for the shell.
 pub fn in_foreground(pid: u32) -> bool {
-    let Some(fg) = *FOREGROUND.lock() else { return false };
-    let group = TTY_PGRP.lock().unwrap_or(fg);
+    let (Some(fg), group) = front(session::of(pid)) else { return false };
+    let group = group.unwrap_or(fg);
     PROCS.lock().get(&pid).is_some_and(|p| p.job == fg && p.pgid == group)
 }
 
 /// In the foreground job (in any of its groups).
 pub fn in_job(pid: u32) -> bool {
-    let Some(fg) = *FOREGROUND.lock() else { return false };
+    let (Some(fg), _) = front(session::of(pid)) else { return false };
     PROCS.lock().get(&pid).is_some_and(|p| p.job == fg)
 }
 
@@ -1306,8 +1326,8 @@ pub fn in_job(pid: u32) -> bool {
 /// group: a job a shell put in the background, which gets SIGTTIN when it
 /// reads the terminal.
 pub fn in_background_group(pid: u32) -> bool {
-    let Some(fg) = *FOREGROUND.lock() else { return false };
-    let group = TTY_PGRP.lock().unwrap_or(fg);
+    let (Some(fg), group) = front(session::of(pid)) else { return false };
+    let group = group.unwrap_or(fg);
     PROCS.lock().get(&pid).is_some_and(|p| p.job == fg && p.pgid != group)
 }
 
@@ -1367,13 +1387,14 @@ pub fn set_group(pid: u32, pgid: u32) -> Result<(), bool> {
 /// not in its session.
 pub fn set_tty_group(pgid: u32) -> bool {
     let me = task::current_pid();
-    let Some(fg) = *FOREGROUND.lock() else { return false };
+    let t = session::of(me);
+    let (Some(fg), _) = front(t) else { return false };
     let ok = {
         let procs = PROCS.lock();
         procs.get(&me).is_some_and(|p| p.job == fg && procs.values().any(|q| q.pgid == pgid && q.sid == p.sid && q.job == p.job))
     };
     if ok {
-        *TTY_PGRP.lock() = Some(pgid);
+        TTY_PGRP.lock()[t] = Some(pgid);
     }
     ok
 }
@@ -1382,15 +1403,16 @@ pub fn set_tty_group(pgid: u32) -> bool {
 /// until one is picked), or the caller's own with no foreground job.
 pub fn tty_group() -> u32 {
     let me = task::current_pid();
-    let group = TTY_PGRP.lock().or(*FOREGROUND.lock());
+    let (fg, group) = front(session::of(me));
+    let group = group.or(fg);
     group.or_else(|| group_of(me).map(|(g, _)| g)).unwrap_or(me)
 }
 
 /// Ctrl+Z: SIGTSTP for the foreground program and the processes it made,
 /// if it is a Linux program (justOS's own cannot be suspended: the key goes
 /// to them). Returns whether it was sent.
-pub fn suspend_foreground() -> bool {
-    let Some(pid) = *FOREGROUND.lock() else { return false };
+pub fn suspend_foreground(t: usize) -> bool {
+    let (Some(pid), group) = front(t) else { return false };
     let tree = {
         let procs = PROCS.lock();
         let mut tree = Vec::new();
@@ -1402,12 +1424,12 @@ pub fn suspend_foreground() -> bool {
             todo.extend(procs.iter().filter(|(_, c)| c.parent == Some(id)).map(|(&c, _)| c));
         }
         // Once a shell picked the terminal's group, the keys are for it.
-        if let Some(g) = *TTY_PGRP.lock() {
+        if let Some(g) = group {
             tree.retain(|id| procs.get(id).is_some_and(|p| p.pgid == g));
         }
         tree
     };
-    if TTY_PGRP.lock().is_some() {
+    if group.is_some() {
         let mut any = false;
         for id in tree {
             any |= crate::linux::signal::terminal_stop(id);
@@ -1426,8 +1448,8 @@ pub fn suspend_foreground() -> bool {
 /// Ctrl+C: the foreground program and the processes it made stop, except
 /// Linux programs that handle SIGINT (they get it) or ignore it. Returns
 /// whether there was a foreground program.
-pub fn interrupt_foreground() -> bool {
-    let Some(pid) = *FOREGROUND.lock() else { return false };
+pub fn interrupt_foreground(t: usize) -> bool {
+    let (Some(pid), group) = front(t) else { return false };
     let tree = {
         let procs = PROCS.lock();
         let mut tree = Vec::new();
@@ -1439,7 +1461,7 @@ pub fn interrupt_foreground() -> bool {
             todo.extend(procs.iter().filter(|(_, c)| c.parent == Some(id)).map(|(&c, _)| c));
         }
         // Once a shell picked the terminal's group, the keys are for it.
-        if let Some(g) = *TTY_PGRP.lock() {
+        if let Some(g) = group {
             tree.retain(|id| procs.get(id).is_some_and(|p| p.pgid == g));
         }
         tree
@@ -1461,6 +1483,13 @@ pub fn interrupt_foreground() -> bool {
     }
     EXITED.notify_all();
     true
+}
+
+/// Terminal `t` was closed: the program in front of it stops.
+pub fn kill_foreground(t: usize) {
+    if let (Some(pid), _) = front(t) {
+        kill(pid);
+    }
 }
 
 /// Asks a process to stop, with the processes it made (fork) and theirs.

@@ -1326,8 +1326,10 @@ fn stat_info(path: &Path, st: Result<fs::Stat, justfs::Error>) -> Result<StatInf
     let st = st.map_err(|e| -errno(user::fs_error(e)))?;
     // The permissions a program gave; without them, names without an
     // extension are programs (Linux ones are), and the shared libraries'
-    // names (libc.so.6) look like programs too.
-    let given = (st.mode & justfs::MODE_SET != 0).then_some((st.mode & 0o7777) as u32);
+    // names (libc.so.6) look like programs too. No bits at all count as not
+    // given: a copied system may have them on every file, and dpkg then
+    // finds none of its tools (programs run as root, whom they never stop).
+    let given = (st.mode & justfs::MODE_SET != 0).then_some((st.mode & 0o7777) as u32).filter(|&bits| bits != 0);
     let mode = if st.kind == justfs::Kind::Dir {
         0o040000 | given.unwrap_or(0o755)
     } else if st.kind == justfs::Kind::Link {

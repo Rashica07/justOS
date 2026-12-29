@@ -1,5 +1,6 @@
 //! The justOS shell: the system console's command interpreter.
 
+use crate::console::session;
 use crate::dev::input::{self, Key};
 use crate::fs::{self, Path};
 use crate::util::Size;
@@ -10,8 +11,8 @@ use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
 /// Programs suspended with Ctrl+Z (or sent on with `bg`): pid and name,
-/// the latest last.
-static JOBS: crate::sync::IrqLock<Vec<(u32, String)>> = crate::sync::IrqLock::new(Vec::new());
+/// the latest last, with the terminal they were suspended in.
+static JOBS: crate::sync::IrqLock<Vec<(u32, String, usize)>> = crate::sync::IrqLock::new(Vec::new());
 
 const ACCENT: &str = "\x1b[95m";
 const DIM: &str = "\x1b[90m";
@@ -228,18 +229,17 @@ pub fn run() -> ! {
         }
     }
     loop {
-        let line = sh.read_line();
-        let line = line.trim();
-        if line.is_empty() {
-            continue;
-        }
-        if sh.history.last().map(|s| s.as_str()) != Some(line) {
-            sh.history.push(line.to_string());
-            if sh.history.len() > 100 {
-                sh.history.remove(0);
-            }
-        }
-        sh.execute(line);
+        sh.step();
+    }
+}
+
+/// The shell of another terminal, in `cwd`, until its tab is closed.
+pub fn run_tab(t: usize, cwd: &str) {
+    let first = Path::root(if fs::volume("sys").is_some() { "sys" } else { "ram" });
+    let cwd = Path::parse(cwd, &first).ok().filter(fs::is_dir).unwrap_or(first);
+    let mut sh = Shell { cwd, history: Vec::new() };
+    while !session::closing(t) {
+        sh.step();
     }
 }
 
@@ -276,6 +276,25 @@ fn fmt_time(secs: u64) -> String {
 }
 
 impl Shell {
+    /// Reads a line and runs it.
+    fn step(&mut self) {
+        session::set_label(alloc::format!("{}", self.cwd), None);
+        let line = self.read_line();
+        let line = line.trim();
+        if line.is_empty() || session::closing(session::here()) {
+            return;
+        }
+        if self.history.last().map(|s| s.as_str()) != Some(line) {
+            self.history.push(line.to_string());
+            if self.history.len() > 100 {
+                self.history.remove(0);
+            }
+        }
+        let name = line.split_whitespace().next().unwrap_or(line).rsplit('/').next().unwrap_or(line);
+        session::set_label(alloc::format!("{}", self.cwd), Some(name.to_string()));
+        self.execute(line);
+    }
+
     fn prompt(&self) -> String {
         alloc::format!("{ACCENT}{}{RESET} {DIM}›{RESET} ", self.cwd)
     }
@@ -708,17 +727,21 @@ impl Shell {
                 }
             }
             "jobs" => {
+                let here = session::here();
                 let mut jobs = JOBS.lock();
                 // The ones that ended meanwhile are reported once, and go.
                 let mut gone = Vec::new();
-                jobs.retain(|(pid, name)| {
+                jobs.retain(|(pid, name, t)| {
+                    if *t != here {
+                        return true;
+                    }
                     if crate::user::exit_code(*pid).is_some() || !crate::user::is_running(*pid) {
                         gone.push((*pid, name.clone()));
                         return false;
                     }
                     true
                 });
-                let list = jobs.clone();
+                let list: Vec<(u32, String)> = jobs.iter().filter(|j| j.2 == here).map(|(p, n, _)| (*p, n.clone())).collect();
                 drop(jobs);
                 for (pid, name) in list {
                     let state = if crate::linux::signal::is_stopped(pid) { "stopped" } else { "running" };
@@ -737,7 +760,7 @@ impl Shell {
                 crate::linux::signal::resume(pid);
                 if cmd == "bg" {
                     println!("{DIM}[{pid}]{RESET} {name} &");
-                    JOBS.lock().push((pid, name));
+                    JOBS.lock().push((pid, name, session::here()));
                 } else {
                     println!("{name}");
                     self.report(&name, Ok(crate::user::wait_foreground(pid)));
@@ -1887,7 +1910,7 @@ impl Shell {
             Ok(Ran::Ended(code)) => println!("{DIM}{name} ended with code {code}{RESET}"),
             Ok(Ran::Stopped(pid)) => {
                 println!("{DIM}^Z [{pid}] {name} suspended (fg brings it back, bg lets it go on){RESET}");
-                JOBS.lock().push((pid, String::from(name)));
+                JOBS.lock().push((pid, String::from(name), session::here()));
             }
             Err(e) => println!("{ERR}{name}: {}{RESET}", e.as_str()),
         }
@@ -3124,13 +3147,30 @@ fn wifi_command(rest: &[&str]) {
 
 /// The job `fg` or `bg` means: the one with that pid, or the latest.
 fn take_job(arg: Option<&str>) -> Option<(u32, String)> {
+    let here = session::here();
     let mut jobs = JOBS.lock();
     let i = match arg {
         Some(a) => {
             let pid: u32 = a.trim_start_matches('%').parse().ok()?;
-            jobs.iter().position(|(p, _)| *p == pid)?
+            jobs.iter().position(|(p, _, t)| *p == pid && *t == here)?
         }
-        None => jobs.len().checked_sub(1)?,
+        None => jobs.iter().rposition(|j| j.2 == here)?,
     };
-    Some(jobs.remove(i))
+    let (pid, name, _) = jobs.remove(i);
+    Some((pid, name))
+}
+
+/// Terminal `t` was closed: the programs suspended in it (or sent on with
+/// `bg`) stop.
+pub fn kill_jobs(t: usize) {
+    let mut gone = Vec::new();
+    JOBS.lock().retain(|(pid, _, of)| {
+        if *of == t {
+            gone.push(*pid);
+        }
+        *of != t
+    });
+    for pid in gone {
+        crate::user::kill(pid);
+    }
 }

@@ -6,6 +6,7 @@ mod cp437;
 pub mod fb;
 mod font;
 pub mod serial;
+pub mod session;
 mod vga;
 
 use crate::boot::{BootInfo, FB_RGB, FB_TEXT};
@@ -139,25 +140,30 @@ struct Terminal {
     cursor: bool,
 }
 
-static TERM: IrqLock<Terminal> = IrqLock::new(Terminal {
-    surface: None,
-    cells: Vec::new(),
-    scrollback: Vec::new(),
-    scrollback_start: 0,
-    scrollback_len: 0,
-    scroll_count: 0,
-    cols: 0,
-    rows: 0,
-    col: 0,
-    row: 0,
-    fg: DEFAULT_FG,
-    bg: DEFAULT_BG,
-    bright: false,
-    esc: Esc::None,
-    cursor: false,
-});
+/// The system's console: the first terminal ([`session`] has the others).
+static TERM: IrqLock<Terminal> = IrqLock::new(Terminal::empty());
 
 impl Terminal {
+    const fn empty() -> Terminal {
+        Terminal {
+            surface: None,
+            cells: Vec::new(),
+            scrollback: Vec::new(),
+            scrollback_start: 0,
+            scrollback_len: 0,
+            scroll_count: 0,
+            cols: 0,
+            rows: 0,
+            col: 0,
+            row: 0,
+            fg: DEFAULT_FG,
+            bg: DEFAULT_BG,
+            bright: false,
+            esc: Esc::None,
+            cursor: false,
+        }
+    }
+
     fn cell(&mut self, col: usize, row: usize) -> &mut Cell {
         &mut self.cells[row * self.cols + col]
     }
@@ -464,13 +470,17 @@ fn journal_panic(args: fmt::Arguments<'_>) {
 // ----------------------------------------------------------------------------
 // Output
 
-/// Where text goes: screen + serial; `journal` also records it.
+/// Where text goes: the terminal of who prints; the first one's is copied
+/// to the serial port. `journal` also records it.
 fn emit(s: &str, journal: bool) {
-    serial::write(s.as_bytes());
+    let t = session::here();
+    if t == 0 {
+        serial::write(s.as_bytes());
+    }
     if journal {
         JOURNAL.lock().push(s.as_bytes());
     }
-    TERM.lock().write_str(s);
+    session::with(t, |x| x.write_str(s));
 }
 
 struct Out {
@@ -691,37 +701,42 @@ pub fn framebuffer() -> Option<FbInfo> {
     *FB_INFO.lock()
 }
 
-/// Copies the screen at `rows_back` rows above the live view into `out`.
-/// The cursor is shown only when the live screen is in view.
-pub fn snapshot_scrollback(out: &mut Vec<Cell>, rows_back: usize) -> (usize, usize, usize, usize, bool) {
-    let t = TERM.lock();
-    out.clear();
-    let offset = rows_back.min(t.scrollback_len);
-    let start = t.scrollback_len - offset;
-    for row in 0..t.rows {
-        let line = start + row;
-        if line < t.scrollback_len {
-            let slot = (t.scrollback_start + line) % SCROLLBACK_LINES;
-            let at = slot * t.cols;
-            out.extend_from_slice(&t.scrollback[at..at + t.cols]);
-        } else {
-            let screen_row = line - t.scrollback_len;
-            let at = screen_row * t.cols;
-            if screen_row < t.rows {
-                out.extend_from_slice(&t.cells[at..at + t.cols]);
-            } else {
-                out.extend(core::iter::repeat_n(BLANK, t.cols));
-            }
-        }
-    }
-    let cursor = offset == 0 && t.cursor;
-    (t.cols, t.rows, if cursor { t.col } else { 0 }, if cursor { t.row } else { 0 }, cursor)
+/// Copies the screen of a terminal, at `rows_back` rows above the live view,
+/// into `out`. The cursor is shown only when the live screen is in view.
+pub fn snapshot_scrollback(terminal: usize, out: &mut Vec<Cell>, rows_back: usize) -> (usize, usize, usize, usize, bool) {
+    session::with(terminal, |t| t.snapshot(out, rows_back)).unwrap_or_default()
 }
 
-/// The available history and total rows scrolled since initialization.
-pub fn scrollback_state() -> (usize, u64) {
-    let t = TERM.lock();
-    (t.scrollback_len, t.scroll_count)
+impl Terminal {
+    fn snapshot(&self, out: &mut Vec<Cell>, rows_back: usize) -> (usize, usize, usize, usize, bool) {
+        let t = self;
+        out.clear();
+        let offset = rows_back.min(t.scrollback_len);
+        let start = t.scrollback_len - offset;
+        for row in 0..t.rows {
+            let line = start + row;
+            if line < t.scrollback_len {
+                let slot = (t.scrollback_start + line) % SCROLLBACK_LINES;
+                let at = slot * t.cols;
+                out.extend_from_slice(&t.scrollback[at..at + t.cols]);
+            } else {
+                let screen_row = line - t.scrollback_len;
+                let at = screen_row * t.cols;
+                if screen_row < t.rows {
+                    out.extend_from_slice(&t.cells[at..at + t.cols]);
+                } else {
+                    out.extend(core::iter::repeat_n(BLANK, t.cols));
+                }
+            }
+        }
+        let cursor = offset == 0 && t.cursor;
+        (t.cols, t.rows, if cursor { t.col } else { 0 }, if cursor { t.row } else { 0 }, cursor)
+    }
+}
+
+/// The available history of a terminal and the rows it scrolled in all.
+pub fn scrollback_state(terminal: usize) -> (usize, u64) {
+    session::with(terminal, |t| (t.scrollback_len, t.scroll_count)).unwrap_or_default()
 }
 
 /// Changes whenever the terminal does.
@@ -757,29 +772,31 @@ pub fn pixel_size() -> Option<(usize, usize)> {
 
 /// Size of the text screen in cells (0, 0 without a screen).
 pub fn size() -> (usize, usize) {
-    let t = TERM.lock();
-    (t.cols, t.rows)
+    session::with(session::here(), |t| (t.cols, t.rows)).unwrap_or((HEADLESS_COLS, HEADLESS_ROWS))
 }
 
 pub fn clear() {
-    serial::write(b"\x1b[2J\x1b[H");
-    let mut t = TERM.lock();
-    t.clear();
-    t.show_cursor();
-    t.flush();
-    drop(t);
+    let here = session::here();
+    if here == 0 {
+        serial::write(b"\x1b[2J\x1b[H");
+    }
+    session::with(here, |t| {
+        t.clear();
+        t.show_cursor();
+        t.flush();
+    });
     touched();
 }
 
 pub fn set_cursor_visible(on: bool) {
-    let mut t = TERM.lock();
-    if !on {
-        t.hide_cursor();
-    }
-    t.cursor = on;
-    t.show_cursor();
-    t.flush();
-    drop(t);
+    session::with(session::here(), |t| {
+        if !on {
+            t.hide_cursor();
+        }
+        t.cursor = on;
+        t.show_cursor();
+        t.flush();
+    });
     touched();
 }
 

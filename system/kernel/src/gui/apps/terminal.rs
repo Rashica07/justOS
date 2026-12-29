@@ -8,10 +8,15 @@
 //! it at the prompt, a double click runs it (when it needs nothing more).
 //! Under them "Pulisci" and "Copia tutto".
 //!
+//! Above the cells the tabs, one for each terminal open: each has its own
+//! shell, its programs and its keys, and goes on while another is shown.
+//! Ctrl+Maiusc+T opens one, Ctrl+Maiusc+W closes it (its programs stop),
+//! Ctrl+Tab goes to the next. Closing the window closes none of them.
+//!
 //! On the cells the mouse selects text; Ctrl+Maiusc+C copies it,
 //! Ctrl+Maiusc+V pastes; Ctrl+Maiusc+F goes to the commands' field.
 
-use crate::console;
+use crate::console::{self, session};
 use crate::dev::input::{self, Key, KeyEvent};
 use crate::gui::gfx::{Canvas, Rect};
 use crate::gui::text::{self, Font};
@@ -27,6 +32,9 @@ const PAD: i32 = 14;
 const SIDEBAR: i32 = 260;
 const CMD_ROW: i32 = 46;
 const GROUP_H: i32 = 30;
+const TABS_H: i32 = 38;
+/// How long a second click closes a tab with a program running.
+const SURE_MS: u64 = 4000;
 
 /// A cell the console never has: rows not drawn yet.
 const UNSEEN: console::Cell = console::Cell { glyph: 0, fg: u8::MAX, bg: u8::MAX };
@@ -53,9 +61,17 @@ enum Hot {
     Clear,
     Copy,
     Cells,
+    Tab(usize),
+    NewTab,
 }
 
 pub struct Terminal {
+    /// The terminal shown.
+    tab: usize,
+    /// The tabs' names and number, as last looked at.
+    tabs_seen: u64,
+    /// A tab whose program would stop: closed at the second request.
+    sure: Option<(usize, u64)>,
     cells: Vec<console::Cell>,
     seen: u64,
     /// Rows above the live screen currently shown in the output pane.
@@ -87,7 +103,14 @@ pub struct Terminal {
 
 impl Terminal {
     pub fn new() -> Terminal {
+        let open = session::list();
+        let last = session::active();
+        let tab = if open.contains(&last) { last } else { open[0] };
+        session::set_active(tab);
         Terminal {
+            tab,
+            tabs_seen: 0,
+            sure: None,
             cells: Vec::new(),
             seen: u64::MAX,
             output_back: 0,
@@ -115,10 +138,113 @@ impl Terminal {
         Rect::new(area.x + SIDEBAR + wm::GAP, area.y, area.w - SIDEBAR - wm::GAP, area.h)
     }
 
+    /// The dark panel of the cells, under the tabs.
+    fn panel(area: Rect) -> Rect {
+        let m = Self::main(area);
+        Rect::new(m.x, m.y + TABS_H, m.w, m.h - TABS_H).grow(-6)
+    }
+
     /// Where the cells start.
     fn origin(area: Rect) -> (i32, i32) {
-        let panel = Self::main(area).grow(-6);
+        let panel = Self::panel(area);
         (panel.x + PAD, panel.y + PAD)
+    }
+
+    /// The tabs and the button that adds one, above the cells.
+    fn tab_rects(area: Rect, n: usize) -> (Vec<Rect>, Rect) {
+        let m = Self::main(area);
+        let bar = Rect::new(m.x + 6, m.y + 8, m.w - 12, TABS_H - 8);
+        let plus = Rect::new(bar.right() - bar.h, bar.y, bar.h, bar.h);
+        let n = n as i32;
+        let w = ((bar.w - bar.h - 8 - (n - 1) * 3) / n.max(1)).min(200);
+        ((0..n).map(|i| Rect::new(bar.x + i * (w + 3), bar.y, w, bar.h)).collect(), plus)
+    }
+
+    /// Shows terminal `t`.
+    fn show(&mut self, t: usize) {
+        self.tab = t;
+        session::set_active(t);
+        self.output_back = 0;
+        self.seen_scrolls = console::scrollback_state(t).1;
+        self.sel = None;
+        self.selecting = false;
+        self.searching = false;
+        self.sure = None;
+        self.blink = true;
+        self.full = true;
+    }
+
+    fn new_tab(&mut self) {
+        match session::open(self.tab) {
+            Some(t) => self.show(t),
+            None => self.note = Some(("Troppe schede aperte", crate::time::uptime_ms())),
+        }
+    }
+
+    /// Closes terminal `t`; with a program running, at the second request.
+    fn close_tab(&mut self, t: usize) {
+        let open = session::list();
+        let Some(i) = open.iter().position(|&x| x == t).filter(|_| open.len() > 1) else { return };
+        let now = crate::time::uptime_ms();
+        if session::busy(t) && !self.sure.is_some_and(|(s, at)| s == t && now - at < SURE_MS) {
+            self.sure = Some((t, now));
+            self.note = Some(("Un programma è in corso: chiudi ancora per fermarlo", now));
+            return;
+        }
+        session::close(t);
+        if t == self.tab {
+            self.show(open[if i + 1 < open.len() { i + 1 } else { i - 1 }]);
+        }
+    }
+
+    /// The tab after the one shown, or before it.
+    fn next_tab(&mut self, back: bool) {
+        let open = session::list();
+        let i = open.iter().position(|&x| x == self.tab).unwrap_or(0);
+        self.show(open[(i + if back { open.len() - 1 } else { 1 }) % open.len()]);
+    }
+
+    /// Looks at the tabs again: another window may have closed the one
+    /// shown. True if they changed.
+    fn follow_tabs(&mut self) -> bool {
+        let now = session::changes();
+        if now == self.tabs_seen {
+            return false;
+        }
+        self.tabs_seen = now;
+        let open = session::list();
+        if !open.contains(&self.tab) {
+            self.show(open[0]);
+        }
+        self.full = true;
+        true
+    }
+
+    fn draw_tabs(&self, c: &mut Canvas, area: Rect) {
+        let k = ui::kit();
+        let open = session::list();
+        let (rects, plus) = Self::tab_rects(area, open.len());
+        let shown = open.iter().position(|&t| t == self.tab);
+        for (i, (r, &t)) in rects.iter().zip(&open).enumerate() {
+            let on = t == self.tab;
+            let radii = justkit::group_corners(i, open.len(), shown, 20, 6, true);
+            k.segment(c, *r, radii, "", None, on, self.hot == Some(Hot::Tab(i)), false, true);
+            let ink = if on { ui::text() } else { ui::text_dim() };
+            let mid = r.y + r.h / 2;
+            // Many tabs: the names matter more than the icons.
+            let left = if r.w < 130 { 14 } else { 38 };
+            if left > 14 {
+                k.icon(c, if session::busy(t) { "play" } else { "terminal" }, 16, r.x + 14, mid - 8, ink);
+            }
+            let name = session::name(t);
+            let room = r.w - left - if open.len() > 1 { 34 } else { 10 };
+            justlang::raw(|| k.text_fit(c, if on { Font::Strong } else { Font::Body }, r.x + left, mid, room, &name, ink));
+            if open.len() > 1 {
+                let x = tab_close(*r);
+                k.icon_mid(c, "x", 14, x.x + x.w / 2, x.y + x.h / 2, ui::text_dim());
+            }
+        }
+        ui::icon_button(c, plus, "plus", self.hot == Some(Hot::NewTab));
     }
 
     fn search_rect(area: Rect) -> Rect {
@@ -215,6 +341,13 @@ impl Terminal {
                 Line::Group(_) => None,
             });
         }
+        let (tabs, plus) = Self::tab_rects(area, session::list().len());
+        if plus.contains(ax, ay) {
+            return Some(Hot::NewTab);
+        }
+        if let Some(i) = tabs.iter().position(|r| r.contains(ax, ay)) {
+            return Some(Hot::Tab(i));
+        }
         Self::main(area).contains(ax, ay).then_some(Hot::Cells)
     }
 
@@ -254,6 +387,15 @@ impl Terminal {
         out
     }
 
+    /// How long the note stays.
+    fn note_ms(&self) -> u64 {
+        if self.sure.is_some() {
+            SURE_MS
+        } else {
+            1500
+        }
+    }
+
     fn copy_selection(&mut self) {
         if let Some((a, b)) = self.sel_range() {
             ui::copy(&self.text_of(a, b));
@@ -273,7 +415,7 @@ impl Terminal {
 
     /// Keep a scrolled-back view anchored when new rows arrive.
     fn follow_output(&mut self) -> bool {
-        let (available, total) = console::scrollback_state();
+        let (available, total) = console::scrollback_state(self.tab);
         let mut changed = false;
         if total < self.seen_scrolls {
             if self.output_back != 0 {
@@ -336,6 +478,11 @@ impl Terminal {
     }
 }
 
+/// The button that closes a tab, at its right end.
+fn tab_close(tab: Rect) -> Rect {
+    Rect::new(tab.right() - 28, tab.y + (tab.h - 20) / 2, 20, 20)
+}
+
 impl App for Terminal {
     fn menus(&self) -> alloc::vec::Vec<crate::gui::wm::Menu> {
         use crate::dev::input::Key as K;
@@ -344,6 +491,9 @@ impl App for Terminal {
             m::Menu::new(
                 "Shell",
                 alloc::vec![
+                    m::item("Nuova scheda", "plus", m::ctrl_shift(K::Char('t'))),
+                    m::item("Chiudi la scheda", "x", m::ctrl_shift(K::Char('w'))),
+                    m::line(),
                     m::item("Pulisci lo schermo", "eraser", m::ctrl(K::Char('l'))),
                     m::item("Interrompi il comando", "circle-x", m::ctrl(K::Char('c')))
                 ]
@@ -373,7 +523,7 @@ impl App for Terminal {
     }
 
     fn size(&self) -> (i32, i32) {
-        (SIDEBAR + wm::GAP + console::HEADLESS_COLS as i32 * CW + 2 * PAD + 12, console::HEADLESS_ROWS as i32 * CH + 2 * PAD + 12)
+        (SIDEBAR + wm::GAP + console::HEADLESS_COLS as i32 * CW + 2 * PAD + 12, console::HEADLESS_ROWS as i32 * CH + 2 * PAD + 12 + TABS_H)
     }
 
     fn sidebar(&self) -> i32 {
@@ -381,21 +531,29 @@ impl App for Terminal {
     }
 
     fn draw(&mut self, c: &mut Canvas, area: Rect, _blur: &Canvas, focused: bool) {
+        self.follow_tabs();
         self.follow_output();
         self.last = area;
         self.full = false;
         let max = (self.content_h() - Self::list_rect(area).h).max(0);
         self.scroll = self.scroll.clamp(0, max);
         self.focused = focused;
+        if focused {
+            session::set_active(self.tab);
+        }
         // A terminal always takes keys: a touch on it wants the keyboard.
         crate::gui::ui::caret_shown(focused);
         let clip = c.clip();
         if clip.intersect(&Rect::new(area.x, area.y, SIDEBAR, area.h)).w > 0 {
             self.draw_sidebar(c, area);
         }
-        let panel = Self::main(area).grow(-6);
+        let bar = Rect::new(area.x + SIDEBAR, area.y, area.w - SIDEBAR, TABS_H);
+        if clip.intersect(&bar).w > 0 && clip.intersect(&bar).h > 0 {
+            self.draw_tabs(c, area);
+        }
+        let panel = Self::panel(area);
         c.fill_round(panel, 16, 0xF214_1019);
-        let (cols, rows, ccol, crow, cursor) = console::snapshot_scrollback(&mut self.cells, self.output_back);
+        let (cols, rows, ccol, crow, cursor) = console::snapshot_scrollback(self.tab, &mut self.cells, self.output_back);
         self.seen = console::generation();
         if self.shown_size != (cols, rows) {
             self.shown_size = (cols, rows);
@@ -453,7 +611,7 @@ impl App for Terminal {
         }
         // A note: "Copiato".
         if let Some((t, at)) = self.note {
-            if crate::time::uptime_ms() - at < 1500 {
+            if crate::time::uptime_ms() - at < self.note_ms() {
                 let w = text::width(Font::Strong, t) + 32;
                 let r = Rect::new(panel.right() - 14 - w, panel.y + 12, w, 34);
                 ui::panel(c, r, 17);
@@ -469,7 +627,19 @@ impl App for Terminal {
             self.searching = false;
         }
         self.full = true;
+        session::set_active(self.tab);
         match hot {
+            Some(Hot::NewTab) => self.new_tab(),
+            Some(Hot::Tab(i)) => {
+                let open = session::list();
+                let Some(&t) = open.get(i) else { return Action::Redraw };
+                let r = Self::tab_rects(area, open.len()).0[i];
+                if open.len() > 1 && tab_close(r).grow(3).contains(ax, ay) {
+                    self.close_tab(t);
+                } else if t != self.tab {
+                    self.show(t);
+                }
+            }
             Some(Hot::Search) => {
                 self.searching = true;
                 self.search.press(Self::search_rect(area), ax, double);
@@ -557,8 +727,8 @@ impl App for Terminal {
     fn hover(&mut self, at: Option<(i32, i32)>, area: Rect) -> bool {
         self.pointer = at.map(|(x, y)| (area.x + x, area.y + y));
         let h = at.and_then(|(x, y)| self.hot_at(area, area.x + x, area.y + y));
-        let changed = h != self.hot
-            && (matches!(h, Some(Hot::Cmd(_) | Hot::Clear | Hot::Copy)) || matches!(self.hot, Some(Hot::Cmd(_) | Hot::Clear | Hot::Copy)));
+        let lit = |h: Option<Hot>| !matches!(h, None | Some(Hot::Search | Hot::Cells));
+        let changed = h != self.hot && (lit(h) || lit(self.hot));
         self.hot = h;
         if changed {
             self.full = true;
@@ -570,7 +740,7 @@ impl App for Terminal {
         let over_output = self.pointer.is_some_and(|(x, y)| Self::main(self.last).contains(x, y));
         if over_output {
             let followed = self.follow_output();
-            let (available, _) = console::scrollback_state();
+            let (available, _) = console::scrollback_state(self.tab);
             let old = self.output_back;
             let amount = lines.unsigned_abs() as usize;
             self.output_back = if lines > 0 { old.saturating_sub(amount) } else { old.saturating_add(amount).min(available) };
@@ -591,9 +761,17 @@ impl App for Terminal {
     }
 
     fn key(&mut self, ev: KeyEvent) -> Action {
-        // The window's own: copy, paste, the commands' field.
+        session::set_active(self.tab);
+        if ev.ctrl && !ev.shift && ev.key == Key::Tab {
+            self.next_tab(false);
+            return Action::Redraw;
+        }
+        // The window's own: the tabs, copy, paste, the commands' field.
         if ev.ctrl && ev.shift {
             match ev.key {
+                Key::Tab => self.next_tab(true),
+                Key::Char('t' | 'T') => self.new_tab(),
+                Key::Char('w' | 'W') => self.close_tab(self.tab),
                 Key::Char('c' | 'C') => self.copy_selection(),
                 Key::Char('v' | 'V') => {
                     let t = ui::paste();
@@ -637,7 +815,7 @@ impl App for Terminal {
         }
         if ev.shift && !ev.ctrl && !ev.alt && matches!(ev.key, Key::PageUp | Key::PageDown) {
             self.follow_output();
-            let (available, _) = console::scrollback_state();
+            let (available, _) = console::scrollback_state(self.tab);
             let old = self.output_back;
             let step = self.shown_size.1.saturating_sub(1).max(1);
             self.output_back = if ev.key == Key::PageUp { old.saturating_add(step).min(available) } else { old.saturating_sub(step) };
@@ -668,6 +846,7 @@ impl App for Terminal {
     /// Files dropped on the terminal: their paths are typed at the prompt
     /// (quoted when they have spaces), for the command being written.
     fn drop_files(&mut self, paths: &[String], _x: i32, _y: i32, _area: Rect) -> Option<Action> {
+        session::set_active(self.tab);
         let line = crate::gui::dnd::as_words(paths);
         for ch in line.chars().chain(core::iter::once(' ')) {
             input::inject(KeyEvent { key: input::Key::Char(ch), ctrl: false, alt: false, shift: false });
@@ -677,7 +856,7 @@ impl App for Terminal {
     }
 
     fn tick(&mut self) -> bool {
-        let followed = self.follow_output();
+        let followed = self.follow_tabs() | self.follow_output();
         if followed {
             self.full = true;
         }
@@ -687,7 +866,7 @@ impl App for Terminal {
             self.blink = !self.blink;
         }
         if let Some((_, at)) = self.note {
-            if crate::time::uptime_ms() - at >= 1500 {
+            if crate::time::uptime_ms() - at >= self.note_ms() {
                 self.note = None;
                 self.full = true;
                 return true;
@@ -700,11 +879,11 @@ impl App for Terminal {
     /// at the next frame, not at the next tick: the console wakes the
     /// interface when it changes.
     fn animating(&self) -> bool {
-        console::generation() != self.seen
+        console::generation() != self.seen || session::changes() != self.tabs_seen
     }
 
     fn frame(&mut self) -> bool {
-        if self.follow_output() {
+        if self.follow_tabs() | self.follow_output() {
             self.full = true;
         }
         self.seen = console::generation();
@@ -713,14 +892,14 @@ impl App for Terminal {
 
     /// The rows whose cells or caret differ from the screen.
     fn changed(&mut self, area: Rect) -> Option<Rect> {
-        if self.follow_output() {
+        if self.follow_tabs() | self.follow_output() {
             self.full = true;
             return None;
         }
         if self.full {
             return None;
         }
-        let (cols, rows, ccol, crow, cursor) = console::snapshot_scrollback(&mut self.cells, self.output_back);
+        let (cols, rows, ccol, crow, cursor) = console::snapshot_scrollback(self.tab, &mut self.cells, self.output_back);
         if self.shown_size != (cols, rows) {
             return None;
         }

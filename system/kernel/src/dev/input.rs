@@ -2,6 +2,7 @@
 //! serial console, turned into a queue of [`Key`]s for the console.
 
 use super::keymap::{self, Layout};
+use crate::console::session;
 use crate::sync::IrqLock;
 use crate::task::WaitQueue;
 use alloc::collections::VecDeque;
@@ -123,6 +124,8 @@ struct State {
     tapped: (u8, u64),
     caps: bool,
     queue: VecDeque<KeyEvent>,
+    /// The same for the other terminals (the first's place stays empty).
+    queues: [VecDeque<KeyEvent>; session::MAX],
     /// While the graphical interface runs, keyboard keys go here; it passes
     /// them on (with [`inject`]) to the focused terminal.
     capture: bool,
@@ -164,6 +167,7 @@ static STATE: IrqLock<State> = IrqLock::new(State {
     tapped: (0, 0),
     caps: false,
     queue: VecDeque::new(),
+    queues: [const { VecDeque::new() }; session::MAX],
     capture: false,
     gui_queue: VecDeque::new(),
     logo_since: 0,
@@ -341,10 +345,10 @@ fn key(usage: u32, value: i32) {
             }
             return;
         }
-        if key == Some(Key::Char('c')) && ctrl && crate::user::interrupt_foreground() {
+        if key == Some(Key::Char('c')) && ctrl && crate::user::interrupt_foreground(0) {
             return; // Ctrl+C stops the running program
         }
-        if key == Some(Key::Char('z')) && ctrl && crate::user::suspend_foreground() {
+        if key == Some(Key::Char('z')) && ctrl && crate::user::suspend_foreground(0) {
             return; // Ctrl+Z suspends it (a Linux program)
         }
         if let Some(key) = key {
@@ -508,8 +512,8 @@ pub fn serial_byte(b: u8) {
                 b'\r' | b'\n' => plain(Key::Enter),
                 0x7F | 0x08 => plain(Key::Backspace),
                 b'\t' => plain(Key::Tab),
-                0x03 if crate::user::interrupt_foreground() => return,
-                0x1A if crate::user::suspend_foreground() => return,
+                0x03 if crate::user::interrupt_foreground(0) => return,
+                0x1A if crate::user::suspend_foreground(0) => return,
                 0x01..=0x1A => KeyEvent { key: Key::Char((b'a' + b - 1) as char), ctrl: true, alt: false, shift: false },
                 0x20..=0x7E => plain(Key::Char(b as char)),
                 _ => return,
@@ -520,14 +524,41 @@ pub fn serial_byte(b: u8) {
     WAITERS.notify_all();
 }
 
-/// Waits for the next key.
+/// The next key typed in terminal `t`.
+fn pop_of(t: usize) -> Option<KeyEvent> {
+    let mut s = STATE.lock();
+    if t == 0 {
+        return pop(&mut s);
+    }
+    s.queues.get_mut(t)?.pop_front()
+}
+
+/// Waits for the next key typed in this terminal. One that was closed says
+/// Enter: whoever asks something there gets no answer, and goes on.
 pub fn read_key() -> KeyEvent {
-    WAITERS.wait_for(|| pop(&mut STATE.lock()))
+    let t = session::here();
+    let enter = KeyEvent { key: Key::Enter, ctrl: false, alt: false, shift: false };
+    WAITERS.wait_for(|| if session::closing(t) { Some(enter) } else { pop_of(t) })
 }
 
 /// The next key if one is queued.
 pub fn try_read_key() -> Option<KeyEvent> {
-    pop(&mut STATE.lock())
+    pop_of(session::here())
+}
+
+/// Drops the keys typed in terminal `t` and not read yet.
+pub fn clear_keys(t: usize) {
+    let mut s = STATE.lock();
+    if t == 0 {
+        s.queue.clear();
+    } else if let Some(q) = s.queues.get_mut(t) {
+        q.clear();
+    }
+}
+
+/// Whoever waits for a key looks again (its terminal was closed).
+pub fn wake_readers() {
+    WAITERS.notify_all();
 }
 
 pub fn layout() -> Layout {
@@ -574,15 +605,33 @@ pub fn logo_held() -> Option<u64> {
     (s.logo && !s.logo_used && s.logo_since != 0).then(|| crate::time::uptime_ms().saturating_sub(s.logo_since))
 }
 
-/// Gives a key to the terminal (and the program in it), as if typed there.
+/// Gives a key to the terminal shown (and the program in it), as if typed
+/// there.
 pub fn inject(ev: KeyEvent) {
-    if ev.key == Key::Char('c') && ev.ctrl && crate::user::interrupt_foreground() {
+    let t = session::active();
+    if ev.key == Key::Char('c') && ev.ctrl && crate::user::interrupt_foreground(t) {
         return;
     }
-    if ev.key == Key::Char('z') && ev.ctrl && crate::user::suspend_foreground() {
+    if ev.key == Key::Char('z') && ev.ctrl && crate::user::suspend_foreground(t) {
         return;
     }
-    push(&mut STATE.lock(), ev);
+    queue_key(t, ev);
+}
+
+/// Puts a key in terminal `t`'s queue, for its shell.
+pub fn type_key(t: usize, c: char, ctrl: bool) {
+    queue_key(t, KeyEvent { key: Key::Char(c), ctrl, alt: false, shift: false });
+}
+
+fn queue_key(t: usize, ev: KeyEvent) {
+    {
+        let mut s = STATE.lock();
+        if t == 0 {
+            push(&mut s, ev);
+        } else if let Some(q) = s.queues.get_mut(t).filter(|q| q.len() < QUEUE_MAX) {
+            q.push_back(ev);
+        }
+    }
     WAITERS.notify_all();
 }
 

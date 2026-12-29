@@ -418,7 +418,7 @@ fn prepare(info: Info, deb: String, planned: (Plan, Vec<Source>)) -> Result<Prep
     }
     let existing = installed_version(&info.name);
     if plan.packages.len() > 1 {
-        crate::println!("debinst: {} needs {} more packages, {} KiB to download", info.name, plan.packages.len() - 1, plan.download_size() / 1024);
+        crate::info!("debinst", "{} needs {} more packages, {} KiB to download", info.name, plan.packages.len() - 1, plan.download_size() / 1024);
     }
     Ok(Prepared { info, deb, plan, sources, existing })
 }
@@ -547,7 +547,7 @@ fn dpkg_batch(files: &[String], report: Report<'_>, from: u32, to: u32) -> Resul
         let _ = fs::write_file(&p, log.as_bytes());
     }
     if code != 0 {
-        crate::println!("debinst: dpkg -i ended with {code}: {}", last_lines(&log, 4));
+        crate::warn!("debinst", "dpkg -i ended with {code}: {}", last_lines(&log, 4));
         // The errors in full, for the system log.
         for l in log.lines().filter(|l| l.contains("rror") || l.contains("not found") || l.contains("warning") || l.contains("depends on")).take(40) {
             crate::debug!("debinst", "{l}");
@@ -577,7 +577,7 @@ fn install_locked(p: &Prepared, report: Report<'_>) -> Result<String, (String, S
     let path_of = |pkg: &Pkg| if pkg.source == LOCAL { Some(p.deb.clone()) } else { files.iter().find(|(n, _)| *n == pkg.name).map(|(_, f)| f.clone()) };
     let before = apt::installed();
     let new: Vec<String> = p.plan.packages.iter().filter(|q| !before.iter().any(|b| b.name == q.name)).map(|q| q.name.clone()).collect();
-    crate::println!("debinst: installing {} {} with {} packages in {} runs", p.info.name, p.info.version, p.plan.packages.len(), p.plan.batches.len());
+    crate::info!("debinst", "installing {} {} with {} packages in {} runs", p.info.name, p.info.version, p.plan.packages.len(), p.plan.batches.len());
     let mut log = String::new();
     let batches = p.plan.batches.len() as u32;
     for (b, batch) in p.plan.batches.iter().enumerate() {
@@ -714,9 +714,9 @@ fn linux_path(path: &str) -> Result<String, String> {
 
 fn fail(h: &Handle, why: &str, detail: &str) {
     if detail.is_empty() {
-        crate::println!("debinst: {why}");
+        crate::info!("debinst", "{why}");
     } else {
-        crate::println!("debinst: {why} ({detail})");
+        crate::info!("debinst", "{why} ({detail})");
     }
     let mut s = h.lock();
     s.phase = Phase::Failed;
@@ -759,7 +759,7 @@ fn read_package(h: Handle, path: String) {
     });
     match r {
         Ok(p) => {
-            crate::println!("debinst: {} {} can be installed", p.info.name, p.info.version);
+            crate::info!("debinst", "{} {} can be installed", p.info.name, p.info.version);
             let mut s = h.lock();
             s.prepared = Some(p);
             s.phase = Phase::Ready;
@@ -879,7 +879,7 @@ fn install(h: Handle, p: Prepared) {
     let name = &p.info.name;
     let program = program_of(name);
     let command = if program.is_none() { command_of(name) } else { None };
-    crate::println!("debinst: {name} installed in {} s", (crate::time::uptime_ms() - began) / 1000);
+    crate::info!("debinst", "{name} installed in {} s", (crate::time::uptime_ms() - began) / 1000);
     match &program {
         Some(pr) => crate::gui::notify(&format!("«{}» è installato", pr.name), "Lo trovi nel launcher.", &pr.icon),
         None => crate::gui::notify(&format!("«{name}» è installato"), &done_text(command.as_deref()), "file-deb"),

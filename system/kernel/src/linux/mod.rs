@@ -48,7 +48,7 @@ pub mod signal;
 mod sock;
 pub(crate) mod thread;
 mod timerfd;
-mod tty;
+pub(crate) mod tty;
 mod unix;
 mod v4l2;
 pub mod wayland;
