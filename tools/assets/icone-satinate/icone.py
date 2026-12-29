@@ -412,6 +412,20 @@ def _():
         sign(soften(q.buffer(-.06), .1), satin(top, bottom, (1, -3)), 0, "Faccia")
 
 
+@icon("justbrowse")
+def _():
+    # The Just Browse app's (rootfs/apps, the Store): a pointer and the waves
+    # it sends out, the last one running off the tile.
+    tile("#4fb2ff", "#2565ee")
+    a = rot(scale(soften(Polygon([(0, 3.0), (2.5, -2.5), (0, -1.35), (-2.5, -2.5)]), .5), .9), 45)
+    # Centred between its box and its weight, which is towards the tip.
+    x0, y0, x1, y1 = a.bounds
+    a = move(a, -(a.centroid.x * .3 + (x0 + x1) * .35), -(a.centroid.y * .3 + (y0 + y1) * .35))
+    cut_part(a.buffer(2.4, quad_segs=48), satin("#6cc3ff", "#3a7bf6"), 0, "Onda larga")
+    part(a.buffer(1.2, quad_segs=48), satin("#93d6ff", "#5b98fb"), .05, "Onda")
+    solid(a, .08, .26, satin("#ffffff", "#e9f3ff", (2.5, -2.5)), .09, "Puntatore")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("names", nargs="*")
