@@ -1,0 +1,18 @@
+[package]
+name = "justconv"
+description = "What the wheel over dragged files does for justOS: conversions of pictures, sound, PDF, tables and archives (no_std)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[dependencies]
+justgfx = { workspace = true }
+justimage = { workspace = true }
+justzip = { workspace = true }
+
+[dev-dependencies]
+justaudio = { workspace = true }
+
+[lints]
+workspace = true

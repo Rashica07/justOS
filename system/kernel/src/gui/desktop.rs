@@ -34,6 +34,7 @@ mod backdrop;
 mod keys;
 mod snip;
 mod shell;
+mod wheel;
 use backdrop::Backdrop;
 use keys::{draw_cheat, Cheat};
 pub(super) mod widgets;
@@ -440,6 +441,8 @@ struct Carry {
     dock: Option<usize>,
     /// Ctrl or Alt held: they will be copied (a "+" on the icon).
     copy: bool,
+    /// The wheel opened over them.
+    wheel: Option<wheel::Open>,
 }
 
 /// What a carried icon may cover around the pointer.
@@ -2422,6 +2425,9 @@ impl Desktop {
             self.dock_drop(l, false);
             return;
         }
+        if self.carry_key(l, k.key) {
+            return;
+        }
         if self.cheat.is_some() && !self.sh.locked {
             self.close_cheat(l);
             if matches!(k.key, Key::Escape | Key::Super) {
@@ -2582,7 +2588,11 @@ impl Desktop {
             return;
         }
         if held && self.carry.is_some() {
-            self.carry_move(l, was, x, y);
+            if self.carry.as_ref().is_some_and(|c| c.wheel.is_some()) {
+                self.wheel_move(l, x, y);
+            } else {
+                self.carry_move(l, was, x, y);
+            }
             return;
         }
         if let Some(o) = &mut self.overview {
@@ -2681,7 +2691,9 @@ impl Desktop {
                     }
                     if let Some(paths) = out {
                         let icon = fs::abs(&paths[0]).map_or("file", |p| apps::icon_for(p.name(), fs::is_dir(&p)));
-                        self.carry = Some(Carry { paths, icon, from: id, over: None, dock: None, copy: false });
+                        self.carry = Some(Carry { paths, icon, from: id, over: None, dock: None, copy: false, wheel: None });
+                        input::set_taps(true);
+                        l.damage_over(ui::with_shadow(self.wheel_hint()));
                         self.carry_move(l, (x, y), x, y);
                     }
                     return;
@@ -2783,17 +2795,28 @@ impl Desktop {
         self.carry = Some(carry);
     }
 
-    /// The button went up while carrying files: they go to the window or
-    /// the dock icon under the pointer, or back where they were.
-    fn carry_drop(&mut self, l: &mut Looper, carry: Carry) {
-        let (x, y) = self.mouse;
-        l.damage_over(carry_rect(x, y));
+    /// Files are carried no more (dropped, or let go with Esc): what was
+    /// drawn over the windows goes, and theirs forget them.
+    fn carry_end(&mut self, l: &mut Looper, carry: &Carry) {
+        input::set_taps(false);
+        l.damage_over(carry_rect(self.mouse.0, self.mouse.1));
+        l.damage_over(ui::with_shadow(self.wheel_hint()));
+        if let Some(w) = &carry.wheel {
+            l.damage_over(w.area());
+        }
         // The window they came from forgets the press.
         if let Some(win) = self.window_mut(carry.from) {
             let body = win.body();
             let _ = win.app.release(body);
             l.damage(win.bounds());
         }
+    }
+
+    /// The button went up while carrying files: they go to the window or
+    /// the dock icon under the pointer, or back where they were.
+    fn carry_drop(&mut self, l: &mut Looper, carry: Carry) {
+        let (x, y) = self.mouse;
+        self.carry_end(l, &carry);
         if let Some(i) = carry.dock {
             let items = self.bar_items();
             let Some(item) = items.get(i) else { return };
@@ -2895,7 +2918,11 @@ impl Desktop {
         }
         if let Some(carry) = self.carry.take() {
             self.drag = None;
-            self.carry_drop(l, carry);
+            if carry.wheel.is_some() {
+                self.wheel_drop(l, carry);
+            } else {
+                self.carry_drop(l, carry);
+            }
             return;
         }
         if self.shell_release(l) {
@@ -3756,6 +3783,9 @@ impl Desktop {
                 if settings::changes() != self.settings_seen {
                     self.reload_pinned(l);
                 }
+                if wheel::take_done() {
+                    self.refresh_all(l);
+                }
                 while let Some((title, body, icon)) = super::take_notification() {
                     self.notify(l, title, body, icon);
                 }
@@ -3952,7 +3982,14 @@ impl Desktop {
             }
         }
         if let Some(carry) = &self.carry {
-            if r.overlaps(&carry_rect(self.mouse.0, self.mouse.1)) {
+            if carry.wheel.is_none() && r.overlaps(&ui::with_shadow(self.wheel_hint())) {
+                self.draw_wheel_hint(c);
+            }
+            if let Some(w) = &carry.wheel {
+                if r.overlaps(&w.area()) {
+                    w.draw(c, carry);
+                }
+            } else if r.overlaps(&carry_rect(self.mouse.0, self.mouse.1)) {
                 self.draw_carry(c, carry);
             }
         }

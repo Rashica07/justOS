@@ -109,8 +109,14 @@ const DEXT: [u8; 30] = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8,
 
 /// Raw DEFLATE; returns the data and how many input bytes it used.
 pub fn inflate_raw(data: &[u8]) -> Option<(Vec<u8>, usize)> {
+    inflate_up_to(data, usize::MAX)
+}
+
+/// [`inflate_raw`] for a file from anywhere: None once it grows beyond
+/// `max` bytes (a few kilobytes can be made to unpack to gigabytes).
+pub fn inflate_up_to(data: &[u8], max: usize) -> Option<(Vec<u8>, usize)> {
     let mut b = Bits { data, pos: 0, bit: 0, nbits: 0 };
-    let mut out: Vec<u8> = Vec::with_capacity(data.len() * 3);
+    let mut out: Vec<u8> = Vec::with_capacity((data.len() * 3).min(max));
     loop {
         let last = b.get(1)?;
         match b.get(2)? {
@@ -168,6 +174,9 @@ pub fn inflate_raw(data: &[u8]) -> Option<(Vec<u8>, usize)> {
                     (Huff::new(&lens[..hlit])?, Huff::new(&lens[hlit..])?)
                 };
                 loop {
+                    if out.len() > max {
+                        return None;
+                    }
                     let sym = lit.decode(&mut b)?;
                     if sym < 256 {
                         out.push(sym as u8);
@@ -191,6 +200,9 @@ pub fn inflate_raw(data: &[u8]) -> Option<(Vec<u8>, usize)> {
             }
             _ => return None,
         }
+        if out.len() > max {
+            return None;
+        }
         if last == 1 {
             break;
         }
@@ -212,6 +224,11 @@ pub fn crc32(data: &[u8]) -> u32 {
 
 /// A gzip file (one or more members), checked with its CRC.
 pub fn gunzip(data: &[u8]) -> Option<Vec<u8>> {
+    gunzip_up_to(data, usize::MAX)
+}
+
+/// [`gunzip`], None beyond `max` bytes.
+pub fn gunzip_up_to(data: &[u8], max: usize) -> Option<Vec<u8>> {
     let mut out = Vec::new();
     let mut d = data;
     while d.len() >= 18 && d[0] == 0x1f && d[1] == 0x8b {
@@ -235,7 +252,7 @@ pub fn gunzip(data: &[u8]) -> Option<Vec<u8>> {
         if flags & 2 != 0 {
             i += 2;
         }
-        let (member, used) = inflate_raw(d.get(i..)?)?;
+        let (member, used) = inflate_up_to(d.get(i..)?, max - out.len())?;
         let t = i + used;
         let crc = u32::from_le_bytes(d.get(t..t + 4)?.try_into().ok()?);
         if crc != crc32(&member) {
@@ -329,6 +346,12 @@ pub fn untar(data: &[u8]) -> Option<Vec<Entry>> {
 
 /// The files of a zip archive (stored or deflated).
 pub fn unzip(data: &[u8]) -> Option<Vec<Entry>> {
+    unzip_up_to(data, usize::MAX)
+}
+
+/// [`unzip`], None when the files take more than `max` bytes together.
+pub fn unzip_up_to(data: &[u8], max: usize) -> Option<Vec<Entry>> {
+    let mut left = max;
     let le16 = |o: usize| -> Option<usize> { Some(u16::from_le_bytes(data.get(o..o + 2)?.try_into().ok()?) as usize) };
     let le32 = |o: usize| -> Option<usize> { Some(u32::from_le_bytes(data.get(o..o + 4)?.try_into().ok()?) as usize) };
     // The end of central directory record, near the end.
@@ -356,10 +379,11 @@ pub fn unzip(data: &[u8]) -> Option<Vec<Entry>> {
         let raw = data.get(start..start + csize)?;
         let dir = name.ends_with('/');
         let body = match method {
-            0 => raw.to_vec(),
-            8 => inflate_raw(raw)?.0,
+            0 if raw.len() <= left => raw.to_vec(),
+            8 => inflate_up_to(raw, left)?.0,
             _ => return None,
         };
+        left = left.checked_sub(body.len())?;
         let mode = (attrs >> 16) as u32 & 0o7777;
         let link = ((attrs >> 16) as u32 & 0o170000 == 0o120000).then(|| String::from_utf8_lossy(&body).into());
         out.push(Entry { name, data: if link.is_some() { Vec::new() } else { body }, dir, mode, link });

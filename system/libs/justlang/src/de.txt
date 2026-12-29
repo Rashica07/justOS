@@ -6394,3 +6394,122 @@ Linux (mit LUKS verschlüsselt)
 
 FreeBSD o Linux (ZFS)
 FreeBSD oder Linux (ZFS)
+
+# The wheel over dragged files (gui/desktop/wheel.rs, justconv).
+
+Converti
+Umwandeln
+
+Azioni
+Aktionen
+
+Dimezza
+Halbieren
+
+Specchia
+Spiegeln
+
+Bianco e nero
+Schwarzweiß
+
+Quadrata
+Quadratisch
+
+Estrai
+Entpacken
+
+Comprimi
+Komprimieren
+
+Copia percorso
+Pfad kopieren
+
+compressa
+komprimiert
+
+ruotata
+gedreht
+
+specchiata
+gespiegelt
+
+quadrata
+quadratisch
+
+bianco e nero
+schwarzweiß
+
+dimezzata
+halbiert
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Umschalt antippen zum Umwandeln, Strg für Werkzeuge, Alt für Aktionen
+
+Niente per questi file
+Nichts für diese Dateien
+
+Percorso copiato
+Pfad kopiert
+
+Non c'è abbastanza memoria.
+Es ist nicht genug Speicher frei.
+
+il file non c'è più
+die Datei ist nicht mehr da
+
+{} è nel cestino.
+{} ist im Papierkorb.
+
+{} elementi sono nel cestino.
+{} Objekte sind im Papierkorb.
+
+{} ha una copia accanto.
+{} hat eine Kopie daneben.
+
+{} copie accanto agli originali.
+{} Kopien neben den Originalen.
+
+Fatto: {}
+Fertig: {}
+
+Fatti {} file.
+{} Dateien erstellt.
+
+l'audio non si legge
+der Ton ist nicht lesbar
+
+è troppo lungo per la memoria libera
+es ist zu lang für den freien Speicher
+
+il volume è già al massimo
+es ist schon so laut wie möglich
+
+non c'è testo da leggere
+es gibt keinen lesbaren Text
+
+è già compatta così
+es ist schon so klein wie möglich
+
+la foto è troppo grande
+das Foto ist zu groß
+
+la foto non si legge, o è troppo grande
+das Foto ist nicht lesbar oder zu groß
+
+è troppo grande per la memoria libera
+es ist zu groß für den freien Speicher
+
+ci sono troppe cartelle una dentro l'altra
+zu viele Ordner ineinander
+
+non è un archivio che si legge, o è troppo grande
+kein lesbares Archiv oder zu groß
+
+Volume al massimo
+Volle Lautstärke
+
+Crea una copia
+Kopie erstellen
+
+ora
+jetzt

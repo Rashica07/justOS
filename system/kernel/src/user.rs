@@ -1874,7 +1874,8 @@ pub(crate) fn key_code(ev: crate::dev::input::KeyEvent) -> u64 {
         | Key::PlayPause
         | Key::NextTrack
         | Key::PrevTrack
-        | Key::Super => 0,
+        | Key::Super
+        | Key::Tap(_) => 0,
     };
     let mut v = code as u64;
     if ev.ctrl {

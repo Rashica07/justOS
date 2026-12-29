@@ -25,6 +25,7 @@ justvirtio = { path = "libs/justvirtio" }
 justscsi = { path = "libs/justscsi" }
 justdex = { path = "libs/justdex" }
 justaudio = { path = "libs/justaudio" }
+justconv = { path = "libs/justconv" }
 justaml = { path = "libs/justaml" }
 justdeb = { path = "libs/justdeb" }
 justwifi = { path = "libs/justwifi" }

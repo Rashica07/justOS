@@ -47,6 +47,27 @@ pub enum Key {
     /// The logo key pressed and released alone (no other key or click in
     /// between): the bar comes up over a full-screen window.
     Super,
+    /// Shift, Ctrl or Alt pressed and released alone within a moment, while
+    /// the interface asks for it ([`set_taps`]).
+    Tap(Modifier),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Modifier {
+    Shift,
+    Ctrl,
+    Alt,
+}
+
+/// Longer than this a modifier was held, not tapped.
+const TAP_MS: u64 = 400;
+
+/// Whether taps of the modifiers are told to the interface.
+static TAPS: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+/// Files are carried, or no more: [`Key::Tap`] comes only meanwhile.
+pub fn set_taps(on: bool) {
+    TAPS.store(on, core::sync::atomic::Ordering::Release);
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -98,6 +119,8 @@ struct State {
     logo: bool,
     /// Whether the logo key went down and up alone.
     super_key: justshell::wm::SuperKey,
+    /// The modifier pressed last, with nothing after it, and when.
+    tapped: (u8, u64),
     caps: bool,
     queue: VecDeque<KeyEvent>,
     /// While the graphical interface runs, keyboard keys go here; it passes
@@ -138,6 +161,7 @@ static STATE: IrqLock<State> = IrqLock::new(State {
     altgr: false,
     logo: false,
     super_key: justshell::wm::SuperKey::new(),
+    tapped: (0, 0),
     caps: false,
     queue: VecDeque::new(),
     capture: false,
@@ -248,6 +272,21 @@ fn key(usage: u32, value: i32) {
         if alone && s.capture && s.gui_queue.len() < QUEUE_MAX {
             let ev = KeyEvent { key: Key::Super, ctrl: false, alt: false, shift: false };
             s.gui_queue.push_back((ev, false));
+        }
+        if value == justdk::KEY_PRESSED {
+            s.tapped = (usage, crate::time::uptime_ms());
+        } else if !pressed && s.tapped.0 == usage && TAPS.load(core::sync::atomic::Ordering::Acquire) {
+            let which = match usage {
+                0xE0 | 0xE4 => Some(Modifier::Ctrl),
+                0xE1 | 0xE5 => Some(Modifier::Shift),
+                0xE2 | 0xE6 => Some(Modifier::Alt),
+                _ => None,
+            };
+            let quick = crate::time::uptime_ms().saturating_sub(s.tapped.1) < TAP_MS;
+            if let Some(m) = which.filter(|_| quick && s.gui_queue.len() < QUEUE_MAX) {
+                s.gui_queue.push_back((KeyEvent { key: Key::Tap(m), ctrl: false, alt: false, shift: false }, false));
+            }
+            s.tapped.0 = 0;
         }
         if pressed && s.logo && !matches!(usage, 0xE3 | 0xE7) {
             s.logo_used = true;

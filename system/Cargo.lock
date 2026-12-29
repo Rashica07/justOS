@@ -285,6 +285,7 @@ version = "0.20.0"
 dependencies = [
  "justaml",
  "justaudio",
+ "justconv",
  "justdeb",
  "justdk",
  "justfat",
@@ -311,6 +312,16 @@ version = "0.20.0"
 [[package]]
 name = "justaudio"
 version = "0.20.0"
+
+[[package]]
+name = "justconv"
+version = "0.20.0"
+dependencies = [
+ "justaudio",
+ "justgfx",
+ "justimage",
+ "justzip",
+]
 
 [[package]]
 name = "justdeb"

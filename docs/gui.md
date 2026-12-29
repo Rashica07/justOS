@@ -270,6 +270,32 @@ Presa a modello da macOS:
   un'app (Editor, Foto, Musica, File) si aprono lì; sul
   Terminale ne scrivono il percorso; nell'Editor si aprono. Le app del
   Negozio che lo chiedono (Disegno) ricevono i file, solo in lettura.
+  **Esc** lascia i file dove sono.
+- **La ruota sui file trascinati** (`gui/desktop/wheel.rs`, `libs/justconv`):
+  mentre si trascinano dei file, un *tocco* di **Maiusc**, **Ctrl** o **Alt**
+  (tenerli premuti vuol dire ancora spostare o copiare) apre una ruota
+  attorno al puntatore; si rilascia su uno spicchio. Un altro dei tre tasti
+  cambia ruota, lo stesso o Esc la chiude, rilasciare nel mezzo o fuori
+  annulla. Si vedono solo le voci adatte a tutti i file presi.
+  - *Converti* (Maiusc): foto (PNG, JPEG, QOI, GIF, di cui conta il primo
+    fotogramma) in PNG, JPG, PDF (più foto, un PDF solo), BMP, ICO e QOI;
+    MP3, FLAC e WAV in WAV; PDF in testo; CSV e TSV l'uno nell'altro;
+    tutto, cartelle comprese, in un archivio ZIP.
+  - *Strumenti* (Ctrl): foto compressa, ruotata, specchiata, quadrata, in
+    bianco e nero, dimezzata; audio portato al volume massimo senza
+    distorcere (un WAV).
+  - *Azioni* (Alt): estrai (ZIP, TAR, GZ), copia il percorso, crea una
+    copia, cestino.
+
+  Gli originali non si toccano: il risultato va accanto, con un nome libero,
+  e una notifica dice com'è andata. Il lavoro lo fa un thread, uno alla
+  volta. Limiti: foto fino a 20 MiB e 16 megapixel, il resto secondo la
+  memoria libera; i metadati delle foto (data, luogo) non passano nella
+  copia. **Non** ci sono MP3, video, HEIC, WebP e documenti Office: justOS
+  non ha chi li scriva. Dagli archivi non si estraggono i collegamenti né i
+  nomi che uscirebbero dalla cartella. L'idea è di
+  [Miko](https://github.com/AndreaZero/miko) di AndreaZero (MIT), un
+  programma per Windows; il codice è di justOS.
 - **Schermata**: il tasto **Stamp** (o *Schermata* nel menu del logo) salva
   lo schermo in `sys:/home/Immagini` come `Schermata <data> alle <ora>.png`,
   che Foto apre subito.

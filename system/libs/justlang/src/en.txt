@@ -6391,3 +6391,122 @@ Linux (encrypted with LUKS)
 
 FreeBSD o Linux (ZFS)
 FreeBSD or Linux (ZFS)
+
+# The wheel over dragged files (gui/desktop/wheel.rs, justconv).
+
+Converti
+Convert
+
+Azioni
+Actions
+
+Dimezza
+Halve
+
+Specchia
+Mirror
+
+Bianco e nero
+Black and white
+
+Quadrata
+Square
+
+Estrai
+Extract
+
+Comprimi
+Compress
+
+Copia percorso
+Copy path
+
+compressa
+compressed
+
+ruotata
+rotated
+
+specchiata
+mirrored
+
+quadrata
+square
+
+bianco e nero
+black and white
+
+dimezzata
+halved
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Tap Shift to convert, Ctrl for tools, Alt for actions
+
+Niente per questi file
+Nothing for these files
+
+Percorso copiato
+Path copied
+
+Non c'è abbastanza memoria.
+There is not enough memory.
+
+il file non c'è più
+the file is gone
+
+{} è nel cestino.
+{} is in the bin.
+
+{} elementi sono nel cestino.
+{} items are in the bin.
+
+{} ha una copia accanto.
+{} has a copy beside it.
+
+{} copie accanto agli originali.
+{} copies beside the originals.
+
+Fatto: {}
+Done: {}
+
+Fatti {} file.
+{} files made.
+
+l'audio non si legge
+the sound cannot be read
+
+è troppo lungo per la memoria libera
+it is too long for the free memory
+
+il volume è già al massimo
+it is as loud as it goes already
+
+non c'è testo da leggere
+there is no text to read
+
+è già compatta così
+it is as small as it gets already
+
+la foto è troppo grande
+the photo is too large
+
+la foto non si legge, o è troppo grande
+the photo cannot be read, or is too large
+
+è troppo grande per la memoria libera
+it is too large for the free memory
+
+ci sono troppe cartelle una dentro l'altra
+there are too many folders inside each other
+
+non è un archivio che si legge, o è troppo grande
+it is not an archive that can be read, or is too large
+
+Volume al massimo
+Full volume
+
+Crea una copia
+Make a copy
+
+ora
+now
