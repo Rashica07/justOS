@@ -40,8 +40,8 @@ It is meant for everyday use, so it also runs the programs you already know:
   Word and Excel from Microsoft 365 work; OBS Studio, Discord and iTunes open too.
 - **Debian packages**: double-click a `.deb` and justOS brings what it needs
   from Debian's archive.
-- **In English, Italian and German**, chosen at the first start or in
-  Settings, with the matching keyboard.
+- **In English, Italian, German and Portuguese**, chosen at the first start or
+  in Settings (Portuguese starts with the US keyboard).
 - **JustShare** built in, like AirDrop: files and text to the computers and
   phones nearby, from Files' *Share* menu.
 - **Just Apps** written in [justScript](https://github.com/justapps-it/justScript), our own language.

@@ -109,8 +109,9 @@ make check    # unit tests: libraries, driver crates, tools/
 - **Every `unsafe` block** has a `// SAFETY:` comment saying why it holds.
 - **Code comments** in English; **docs** in `docs/` in Italian.
 - **UI text** is written in Italian in the code and translated from
-  `system/libs/justlang/src/en.txt` and `de.txt`: add the English and German
-  line for every new text (`tools/lang/check.py` lists the missing ones).
+  `system/libs/justlang/src/en.txt`, `de.txt` and `pt.txt`: add the English,
+  German and Portuguese line for every new text (`tools/lang/check.py` lists
+  the missing ones).
 - **Commit messages** in English, one line that says what changed for the
   user (look at `git log`), then the details.
 - **AI is welcome**, as the owners use it too. Say so in the pull request,
