@@ -122,6 +122,7 @@ enum Do {
     ToBin,
     Delete,
     NewFolder,
+    NewFile,
     EmptyBin,
     OpenTab,
     /// A thing found: its folder, with it selected.
@@ -671,6 +672,23 @@ impl Files {
                     self.renaming = Some((i, name));
                 }
             }
+            Do::NewFile => {
+                let base = justlang::tr("Nuovo file").into_owned();
+                let mut name = base.clone();
+                let mut n = 2;
+                while fs::exists(&self.dir.join(&name)) {
+                    name = format!("{base} {n}");
+                    n += 1;
+                }
+                if let Err(e) = fs::write_file(&self.dir.join(&name), &[]) {
+                    return Action::Notify(String::from("Nuovo file"), format!("Non si può creare: {e}"), "file");
+                }
+                self.reload();
+                if let Some(i) = self.items.iter().position(|it| it.name == name) {
+                    self.select_only(i);
+                    self.renaming = Some((i, name));
+                }
+            }
             Do::EmptyBin => {
                 for it in &self.items {
                     let p = self.dir.join(&it.name);
@@ -985,6 +1003,7 @@ impl Files {
                     Do::ToBin => "trash-2",
                     Do::Delete => "trash-2",
                     Do::NewFolder => "folder-plus",
+                    Do::NewFile => "file-plus",
                     Do::EmptyBin => "trash-2",
                     Do::OpenTab => "panels-top-left",
                     Do::Reveal => "folder-search",
@@ -1475,6 +1494,7 @@ impl App for Files {
                     m::item("Chiudi la scheda", "x", m::ctrl(K::Char('w'))),
                     m::line(),
                     m::command("Nuova cartella", "folder-plus"),
+                    m::command("Nuovo file", "file-plus"),
                     m::item("Rinomina", "pencil", m::key(K::F(2))),
                     m::item("Sposta nel cestino", "trash-2", m::key(K::Delete))
                 ]
@@ -1499,6 +1519,9 @@ impl App for Files {
     fn command(&mut self, menu: usize, item: usize) -> Action {
         if (menu, item) == (0, 3) {
             return self.do_action(Do::NewFolder);
+        }
+        if (menu, item) == (0, 4) {
+            return self.do_action(Do::NewFile);
         }
         Action::None
     }

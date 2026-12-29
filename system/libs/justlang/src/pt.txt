@@ -1,0 +1,3803 @@
+# Portuguese (Brazil) catalog for justOS: Italian text, then its translation.
+
+# system/kernel/src/appupdate.rs
+
+la firma dell'indice è illeggibile
+a assinatura do índice é ilegível
+la firma dell'indice non è valida
+a assinatura do índice não é válida
+l'indice è illeggibile
+o índice é ilegível
+l'indice ({}) è più vecchio di uno già visto ({})
+o índice ({}) é mais antigo que um já visto ({})
+il file scaricato non corrisponde all'indice
+o arquivo baixado não corresponde ao índice
+l'aggiornamento non è scaricato
+a atualização não foi baixada
+sto già controllando
+já estou verificando
+È disponibile una nuova versione di {}.
+Uma nova versão de {} está disponível.
+{} app hanno una nuova versione.
+{} apps têm uma nova versão.
+Aggiornamenti disponibili
+Atualizações disponíveis
+{} Aprile dal Negozio.
+{} de abril da Loja.
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Pacotes Debian com uma nova versão: {}. No terminal: deb upgrade.
+Pacchetti aggiornati
+Pacotes atualizados
+nessun aggiornamento per questa app
+nenhuma atualização para este aplicativo
+{} è aggiornata
+{} está atualizada
+Ora c'è la versione {}.
+Agora está na versão {}.
+Aggiornamento non riuscito
+Atualização falhou
+solo il sistema può farlo
+só o sistema pode fazer isso
+scaricato, aspetta il tuo consenso
+baixado, aguarda seu consentimento
+scaricato, si installa alla chiusura
+baixado, instala ao fechar
+non riuscito: {}
+falhou: {}
+
+# system/kernel/src/apt.rs
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+o índice de {} não tem uma assinatura válida da sua chave: não o uso
+l'indice di {} non ha una firma valida di Debian: non lo uso
+o índice de {} não tem uma assinatura válida do Debian: não o uso
+l'indice di {} non è firmato: non lo uso
+o índice de {} não está assinado: não o uso
+l'indice di {} è scaduto (o l'orologio è avanti)
+o índice de {} expirou (ou o relógio está adiantado)
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+o índice dos pacotes de {} não corresponde ao assinado
+l'indice di {} è danneggiato
+o índice de {} está danificado
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+faltam as chaves do arquivo do Debian (debian-archive-keyring): não posso verificar o que baixo
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+«{}» precisa de «{}», que não está no sistema nem no arquivo do Debian.
+, che è installato
+, que está instalado
+non va d'accordo con
+não é compatível com
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+«{}» {} «{}»{}: não removo pacotes para dar lugar.
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+Seria necessária uma versão mais nova de «{}», mas «{}» precisa da que existe ({}).
+«{}» è per un altro tipo di processore ({}).
+«{}» é para outro tipo de processador ({}).
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+«{}» é um pacote virtual: vários pacotes o fornecem, escolha um
+«{}» non c'è nell'archivio di Debian
+«{}» não está no arquivo do Debian
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+o índice não fornece a soma SHA-256 de «{}»: não baixo
+«{}» scaricato non corrisponde all'indice firmato
+«{}» baixado não corresponde ao índice assinado
+non riesco a salvare i pacchetti scaricati (spazio?)
+não consigo salvar os pacotes baixados (espaço?)
+
+# system/kernel/src/bt/a2dp.rs
+
+un altro dispositivo audio è già collegato
+outro dispositivo de áudio já está conectado
+il dispositivo non riceve audio (A2DP)
+o dispositivo não recebe áudio (A2DP)
+il dispositivo non apre lo stream audio
+o dispositivo não abre o stream de áudio
+il dispositivo non elenca i suoi stream (codice {})
+o dispositivo não lista seus streams (código {})
+il dispositivo non apre lo stream (codice {})
+o dispositivo não abre o stream (código {})
+
+# system/kernel/src/bt/classic.rs
+
+il controller non si collega (codice {})
+o controlador não se conecta (código {})
+il dispositivo non risponde: è acceso e vicino?
+o dispositivo não responde: está ligado e por perto?
+collegamento non riuscito (codice {})
+conexão falhou (código {})
+chiave rifiutata: il dispositivo va associato di nuovo
+chave recusada: o dispositivo precisa ser pareado de novo
+associazione non riuscita (codice {})
+pareamento falhou (código {})
+il dispositivo si è scollegato
+o dispositivo se desconectou
+cifratura non riuscita
+criptografia falhou
+
+# system/kernel/src/bt/gatt.rs
+
+il dispositivo non ha il servizio HID
+o dispositivo não tem o serviço HID
+manca la mappa dei report HID
+falta o mapa de reports HID
+mappa dei report illeggibile (codice {})
+mapa de reports ilegível (código {})
+il dispositivo non manda input
+o dispositivo não envia entrada
+
+# system/kernel/src/bt/l2cap.rs
+
+il dispositivo non apre il canale
+o dispositivo não abre o canal
+il dispositivo rifiuta il canale
+o dispositivo recusa o canal
+il dispositivo non configura il canale
+o dispositivo não configura o canal
+configurazione del canale rifiutata
+configuração do canal recusada
+
+# system/kernel/src/bt/mod.rs
+
+il controller non accetta la ricerca
+o controlador não aceita a busca
+Bluetooth è occupato con un'altra operazione
+o Bluetooth está ocupado com outra operação
+Bluetooth è spento
+o Bluetooth está desligado
+indirizzo non valido
+endereço inválido
+dispositivo non trovato: cercalo prima
+dispositivo não encontrado: procure antes
+dispositivo non associato
+dispositivo não pareado
+
+# system/kernel/src/bt/smp.rs
+
+il dispositivo non risponde
+o dispositivo não responde
+il dispositivo non vuole associarsi
+o dispositivo não quer se parear
+conferma non valida
+confirmação inválida
+il dispositivo non regge la sicurezza richiesta
+o dispositivo não suporta a segurança exigida
+il dispositivo ha già troppe associazioni
+o dispositivo já tem muitos pareamentos
+i numeri non coincidono
+os números não coincidem
+la crittografia non funziona su questo sistema
+a criptografia não funciona neste sistema
+chiave pubblica non valida
+chave pública inválida
+verifica della chiave non riuscita
+verificação da chave falhou
+il dispositivo non dà una chiave
+o dispositivo não fornece uma chave
+cifratura non riuscita (codice {})
+criptografia falhou (código {})
+nessuna chiave: il dispositivo va associato di nuovo
+nenhuma chave: o dispositivo precisa ser pareado de novo
+
+# system/kernel/src/connect/mod.rs
+
+telefono non connesso
+telefone não conectado
+percorso non valido
+caminho inválido
+file non trovato
+arquivo não encontrado
+gli appunti sono vuoti
+a área de transferência está vazia
+{} è connesso
+{} está conectado
+Codice per {}: {}
+Código para {}: {}
+{} non inviato
+{} não enviado
+Appunti ricevuti da {}
+Área de transferência recebida de {}
+Link aperto da {}
+Link aberto por {}
+{} non trovato
+{} não encontrado
+
+# system/kernel/src/gui/apps/about.rs
+
+Panoramica
+Visão geral
+Memoria
+Memória
+Archiviazione
+Armazenamento
+Dispositivi
+Dispositivos
+Aggiornamenti
+Atualizações
+Sistema
+Sistema
+Processore
+Processador
+Schermo
+Tela
+Grafica
+Gráficos
+Framebuffer del firmware
+Framebuffer do firmware
+Audio
+Áudio
+Nessuno
+Nenhum
+Energia
+Energia
+Avvio sicuro
+Inicialização segura
+Spento
+Desligado
+Acceso da
+Ligado desde
+  {}: {} liberi su {} ({})\n
+  {}: {} livres de {} ({})\n
+Copiate
+Copiadas
+Copia le informazioni
+Copiar informações
+Scritto da zero, in Rust · © just
+Escrito do zero, em Rust · © just
+{} in tutto
+{} no total
+In uso
+Em uso
+Quello che il sistema e le app tengono.
+O que o sistema e os apps mantêm.
+Cache dei dischi
+Cache de discos
+File letti di recente: si libera da sola quando serve.
+Arquivos lidos recentemente: se libera sozinha quando necessário.
+Libera
+Livre
+Pronta per le app.
+Pronto para os apps.
+{} volumi · {} liberi su {}
+{} volumes · {} livres de {}
+{} liberi su {}{}
+{} livres de {}{}
+In memoria: si svuota allo spegnimento
+Na memória: se esvazia ao desligar
+{} dispositivi, tutti con un driver
+{} dispositivos, todos com um driver
+Tutti
+Todos
+Senza driver
+Sem driver
+Tutti hanno un driver
+Todos têm um driver
+Ogni dispositivo di questo computer funziona con justOS.
+Todo dispositivo deste computador funciona com o justOS.
+Bus
+Barramento
+Classe
+Classe
+Revisione
+Revisão
+Nessun driver per questo dispositivo.
+Nenhum driver para este dispositivo.
+gestito dal sistema
+gerenciado pelo sistema
+Non ancora controllato
+Ainda não verificado
+Cerca se c'è una versione nuova di justOS.
+Verifica se há uma nova versão do justOS.
+justOS è aggiornato
+justOS está atualizado
+La {} è l'ultima versione.
+A {} é a última versão.
+C'è una versione nuova
+Há uma nova versão
+justOS {} è pronto da installare.
+justOS {} está pronto para instalar.
+justOS {} è nelle release su GitHub.
+justOS {} está nas releases no GitHub.
+Scarico
+Baixando
+justOS {}: {} di {} ({}%)
+justOS {}: {} de {} ({}%)
+Installo
+Instalando
+Scrivo justOS {} accanto a questo sistema… {}%
+Escrevendo justOS {} ao lado deste sistema… {}%
+Pronto al riavvio
+Pronto para reiniciar
+justOS {} parte al prossimo riavvio.
+justOS {} inicia no próximo reinício.
+Non riuscito
+Falhou
+Riavvia ora
+Reiniciar agora
+Cerca aggiornamenti
+Buscar atualizações
+Annulla
+Cancelar
+Passa a
+Mudar para
+Torna a
+Voltar para
+Le due copie di justOS
+As duas cópias do justOS
+ (in prova: se non parte, si torna indietro)
+ (em teste: se não iniciar, volta atrás)
+L'altra
+A outra
+Al riavvio
+Ao reiniciar
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+Uma atualização é escrita na outra cópia: a em uso fica como está.
+Modifica
+Editar
+Vista
+Visualizar
+Info sistema
+Informações do sistema
+
+# system/kernel/src/gui/apps/btpair.rs
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Pareie somente se o dispositivo mostrar o mesmo código.
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Digite o código no dispositivo, depois pressione Enter lá. A janela se fecha sozinha.
+Scrivi il codice che mostra il dispositivo.
+Digite o código que o dispositivo mostra.
+Associa
+Parear
+
+# system/kernel/src/gui/apps/calculator.rs
+
+Errore
+Erro
+Troppo grande
+Muito grande
+Non si divide per zero
+Não se divide por zero
+Solo interi da 0 a 40
+Somente inteiros de 0 a 40
+Base
+Básico
+Scientifica
+Científica
+Cronologia
+Histórico
+un clic riprende il risultato.
+um clique retoma o resultado.
+Cancella la cronologia
+Limpar histórico
+Calcolatrice
+Calculadora
+Copia il risultato
+Copiar resultado
+Incolla
+Colar
+Cancella
+Limpar
+
+# system/kernel/src/gui/apps/calendar.rs
+
+Lunedì
+Segunda-feira
+Martedì
+Terça-feira
+Mercoledì
+Quarta-feira
+Giovedì
+Quinta-feira
+Venerdì
+Sexta-feira
+Sabato
+Sábado
+Domenica
+Domingo
+Blu
+Azul
+Verde
+Verde
+Arancio
+Laranja
+Viola
+Roxo
+Rosso
+Vermelho
+Giallo
+Amarelo
+Tutto il giorno
+O dia todo
+Capodanno
+Ano Novo
+Epifania
+Epifania
+Festa della Liberazione
+Festa da Libertação
+Festa del Lavoro
+Dia do Trabalho
+Festa della Repubblica
+Festa da República
+Ferragosto
+Ferragosto
+Ognissanti
+Todos os Santos
+Immacolata
+Imaculada Conceição
+Natale
+Natal
+Pasqua
+Páscoa
+Lunedì dell'Angelo
+Segunda-feira de Páscoa
+Oggi
+Hoje
+Domani
+Amanhã
+Scrivi un titolo
+Escreva um título
+L'ora d'inizio non va (es. 9:30)
+A hora de início não é válida (ex.: 9:30)
+Nessun evento
+Nenhum evento
+Invio per aggiungerne uno
+Enter para adicionar um
+Nuovo evento
+Novo evento
+Mese
+Mês
+Settimana
+Semana
+Modifica evento
+Editar evento
+Titolo
+Título
+Giorno
+Dia
+A un'ora
+A uma hora
+Dura tutto il giorno, senza un orario.
+Dura o dia todo, sem horário.
+Dalle
+Das
+Colore
+Cor
+Elimina
+Excluir
+Salva
+Salvar
+Evento
+Evento
+Vai a oggi
+Ir para hoje
+Calendario
+Calendário
+
+# system/kernel/src/gui/apps/camera.rs
+
+Fotocamera
+Câmera
+Non salvata: {}
+Não salva: {}
+Usare la fotocamera?
+Usar a câmera?
+Fotocamera la usa solo mentre la finestra è aperta.
+A câmera a usa só enquanto a janela está aberta.
+Consenti
+Permitir
+Non consentire
+Não permitir
+La fotocamera non è consentita
+A câmera não é permitida
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Você pode mudar em Configurações › Privacidade › Câmera.
+Nessuna fotocamera trovata
+Nenhuma câmera encontrada
+La fotocamera si sta avviando…
+A câmera está iniciando…
+Collega una webcam USB: si accende da sola.
+Conecte uma webcam USB: ela liga sozinha.
+
+# system/kernel/src/gui/apps/clock.rs
+
+Sono le {}.
+São {}.
+Sveglia
+Despertador
+Ora del mondo
+Hora mundial
+Sveglie
+Despertadores
+Cronometro
+Cronômetro
+Timer
+Temporizador
+lunedì
+segunda-feira
+martedì
+terça-feira
+mercoledì
+quarta-feira
+giovedì
+quinta-feira
+venerdì
+sexta-feira
+Una volta
+Uma vez
+Ogni giorno
+Todo dia
+Giorni feriali
+Dias úteis
+Fine settimana
+Fim de semana
+tra meno di un minuto
+em menos de um minuto
+Il tempo è scaduto.
+O tempo acabou.
+Nessuna città
+Nenhuma cidade
+1 città
+1 cidade
+{} città
+{} cidades
+Aggiungi una città con il tasto + (o Ctrl+N).
+Adicione uma cidade com o botão + (ou Ctrl+N).
+Ieri
+Ontem
+Aggiungi una città
+Adicionar uma cidade
+Cerca una città
+Buscar uma cidade
+Nessuna città trovata
+Nenhuma cidade encontrada
+La prossima suona alle {}, {}
+A próxima toca às {}, {}
+Nessuna sveglia
+Nenhum despertador
+Nessuna sveglia attiva
+Nenhum despertador ativo
+Aggiungine una con il tasto + (o Ctrl+N).
+Adicione uma com o botão + (ou Ctrl+N).
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Os despertadores tocam com o Relógio aberto, mesmo minimizado.
+Modifica sveglia
+Editar despertador
+Nuova sveglia
+Novo despertador
+Ora non valida
+Hora inválida
+Ora
+Hora
+Nome
+Nome
+Ripeti
+Repetir
+Ferma
+Parar
+In corso
+Em andamento
+Premi Spazio per partire
+Pressione Espaço para iniciar
+Fermo
+Parado
+Giro
+Volta
+Azzera
+Zerar
+Stop
+Parar
+Avvia
+Iniciar
+Tempo del giro
+Tempo da volta
+Totale
+Total
+Il tempo è scaduto
+O tempo acabou
+In pausa
+Em pausa
+Pausa
+Pausar
+Riprendi
+Retomar
+Non valido: prova 7:30 o 90
+Inválido: tente 7:30 ou 90
+File
+Arquivo
+Aggiungi una città o una sveglia
+Adicione uma cidade ou um despertador
+Orologio
+Relógio
+
+# system/kernel/src/gui/apps/connect.rs
+
+Spento: i telefoni non trovano questo computer
+Desligado: os telefones não encontram este computador
+Codice per abbinare {}
+Código para parear {}
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Abra o JustOS Connect no telefone, na mesma rede Wi-Fi, e toque neste computador.
+Accendi Connect per collegare un telefono.
+Ligue o Connect para conectar um telefone.
+guarda lo schermo
+veja a tela
+Invia appunti
+Enviar área de transferência
+Invia file
+Enviar arquivo
+Squilla
+Fazer tocar
+{} {} · {} di {}
+{} {} · {} de {}
+Invio
+Envio
+Ricezione
+Recebimento
+Dimentica
+Esquecer
+L'app per Android: justos.dev/connect
+O app para Android: justos.dev/connect
+Appunti inviati al telefono
+Área de transferência enviada ao telefone
+vuole collegarsi a questo computer
+quer se conectar a este computador
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Digite este código no telefone. Se não foi você, recuse.
+Rifiuta
+Recusar
+
+# system/kernel/src/gui/apps/debinst.rs
+
+ci mette troppo
+demora demais
+non riesco a preparare la cartella di lavoro
+não consigo preparar a pasta de trabalho
+dpkg non c'è in questo sistema
+dpkg não está neste sistema
+dpkg non parte: {}
+dpkg não inicia: {}
+{}: non è una cartella dello store
+{}: não é uma pasta da loja
+non riesco a estrarre l'archivio: {}
+não consigo extrair o arquivo: {}
+non riesco a togliere {}: {}
+não consigo remover {}: {}
+Non riesco a leggere il pacchetto: {}.
+Não consigo ler o pacote: {}.
+Il file non è un pacchetto Debian valido, o è danneggiato.
+O arquivo não é um pacote Debian válido, ou está danificado.
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Este pacote é para programas de 32 bits (i386): o justOS instala apenas pacotes amd64 ou «all».
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Este pacote é para outro tipo de processador ({}): o justOS instala apenas pacotes amd64 ou «all».
+nome di pacchetto non valido
+nome de pacote inválido
+«{}» fa parte del sistema: non si toglie
+«{}» faz parte do sistema: não se remove
+«{}» non è installato
+«{}» não está instalado
+un'altra installazione è in corso
+outra instalação está em andamento
+dpkg è finito con {}: {}
+dpkg terminou com {}: {}
+Si scarica dall'archivio di Debian: {}
+Baixa do arquivo do Debian: {}
+Serve anche 1 pacchetto, {} da scaricare
+Precisa também de 1 pacote, {} para baixar
+Servono anche {} pacchetti, {} da scaricare
+Precisa também de {} pacotes, {} para baixar
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+O CD de teste não tem espaço suficiente (precisa de cerca de {} livres): instale o justOS em um disco para adicionar programas.
+Non c'è abbastanza spazio: servono circa {} liberi.
+Não há espaço suficiente: precisa de cerca de {} livres.
+«{}» è già installato, nella versione più recente ({})
+«{}» já está instalado, na versão mais recente ({})
+non riesco a creare la cartella dei pacchetti
+não consigo criar a pasta dos pacotes
+Scarico {} ({} di {})…
+Baixando {} ({} de {})…
+Non riesco ad avviare l'installazione: {}.
+Não consigo iniciar a instalação: {}.
+Copio i file…
+Copiando os arquivos…
+Un'altra installazione è in corso: aspetta che finisca.
+Outra instalação está em andamento: aguarde terminar.
+Lo scaricamento non è riuscito: {}.
+O download falhou: {}.
+«{}» non risulta installato dopo dpkg.
+«{}» não aparece instalado após o dpkg.
+Fatto
+Feito
+non trovo il file
+não encontro o arquivo
+non riesco a copiare il pacchetto nel sistema (spazio?)
+não consigo copiar o pacote para o sistema (espaço?)
+Scarico l'indice di {}: {} di {}
+Baixando o índice de {}: {} de {}
+Leggo l'indice dei pacchetti…
+Lendo o índice dos pacotes…
+un altro pacchetto
+outro pacote
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+Um arquivo deste pacote ({}) já pertence a «{}»: não o sobrescrevo.
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Não posso instalá-lo: depende de {}, que não funcionam neste sistema.
+Non va d'accordo con «{}», che è già installato.
+Não é compatível com «{}», que já está instalado.
+Lo spazio è finito durante l'installazione.
+O espaço acabou durante a instalação.
+Il pacchetto è per un altro tipo di processore.
+O pacote é para outro tipo de processador.
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Uma etapa da instalação (um script do pacote) falhou.
+L'installazione non è riuscita.
+A instalação falhou.
+«{}» è installato
+«{}» está instalado
+Lo trovi nel launcher.
+Você o encontra no launcher.
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Não tem uma janela: usa-se pelo Terminal, com o comando «{}».
+Non ha una finestra né un comando da avviare.
+Não tem uma janela nem um comando para iniciar.
+«{}» è installato: lo trovi nel launcher.
+«{}» está instalado: você o encontra no launcher.
+«{}» è installato. {}
+«{}» está instalado. {}
+Reinstalla
+Reinstalar
+Aggiorna
+Atualizar
+Installa
+Instalar
+Chiudi
+Fechar
+Apri
+Abrir
+È già installato, nella stessa versione.
+Já está instalado, na mesma versão.
+Ora c'è la versione {}: verrà sostituita.
+Agora há a versão {}: será substituída.
+Dall'archivio di Debian: indice firmato, file controllati.
+Do arquivo do Debian: índice assinado, arquivos verificados.
+Installazione di «{}»
+Instalação de «{}»
+Installazione
+Instalação
+Leggo il pacchetto…
+Lendo o pacote…
+Cerco quello che gli serve…
+Procurando o que ele precisa…
+«{}» non si installa
+«{}» não instala
+Non posso aprire il pacchetto
+Não posso abrir o pacote
+Un momento.
+Um momento.
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Faltam pacotes de que ele precisa: procuro no arquivo do Debian.
+
+# system/kernel/src/gui/apps/defaults.rs
+
+Immagini
+Imagens
+Anteprima
+Visualização
+Pagine web
+Páginas web
+Editor di testo
+Editor de texto
+Apri con Anteprima
+Abrir com Visualização
+Apri con Paint
+Abrir com Paint
+Apri con Editor di testo
+Abrir com Editor de texto
+
+# system/kernel/src/gui/apps/disks.rs
+
+Virtuale
+Virtual
+Nessuna
+Nenhuma
+Gestione disco
+Gerenciamento de disco
+Dischi
+Discos
+Nessun disco
+Nenhum disco
+{} · {} · liberi {} su {}
+{} · {} · livres {} de {}
+Espelli
+Ejetar
+Sconosciuta
+Desconhecida
+{} · non montata
+{} · não montada
+{}: non espulso ({})
+{}: não ejetado ({})
+
+# system/kernel/src/gui/apps/emojis.rs
+
+Faccine
+Carinhas
+Persone
+Pessoas
+Cuori
+Corações
+Natura
+Natureza
+Cibo
+Comida
+Attività
+Atividades
+Viaggi
+Viagens
+Oggetti
+Objetos
+Simboli
+Símbolos
+Le emoji che scegli compaiono qui
+As emojis que você escolhe aparecem aqui
+Niente negli appunti
+Nada na área de transferência
+Quello che copi resta qui finché non spegni
+O que você copia fica aqui até desligar
+Emoji e appunti
+Emojis e área de transferência
+Emoji
+Emojis
+Appunti
+Área de transferência
+Cancella tutto
+Limpar tudo
+
+# system/kernel/src/gui/apps/filefind.rs
+
+Home
+Home
+Home
+# system/kernel/src/gui/apps/files.rs
+
+Scrivania
+Área de trabalho
+Documenti
+Documentos
+Scaricati
+Downloads
+Musica
+Música
+Video
+Vídeos
+Cestino
+Lixeira
+Immagine
+Imagem
+Documento di testo
+Documento de texto
+Archivio
+Arquivo
+Codice sorgente
+Código-fonte
+Applicazione
+Aplicativo
+Cartella
+Pasta
+Non si può spostare nel Cestino: {}
+Não se pode mover para a Lixeira: {}
+Non si può eliminare: {}
+Não se pode excluir: {}
+Nuova cartella
+Nova pasta
+Non si può creare: {}
+Não se pode criar: {}
+Il file è vuoto
+O arquivo está vazio
+Ovunque
+Em toda parte
+Nessun risultato
+Nenhum resultado
+Cerca nei file
+Buscar nos arquivos
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+Por nome, mesmo só com as iniciais ou com uma letra errada. Entre aspas, as palavras exatas. Os arquivos de texto também pelo que dizem.
+Nulla si chiama così o lo dice, in nessun disco.
+Nada se chama assim ou o diz, em nenhum disco.
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+Nada em «{}» se chama assim ou o diz. Tente buscar Em toda parte.
+Invia al telefono
+Enviar ao telefone
+Progetti
+Projetos
+Nuova scheda
+Nova aba
+Chiudi la scheda
+Fechar a aba
+Rinomina
+Renomear
+Sposta nel cestino
+Mover para a lixeira
+Seleziona tutto
+Selecionar tudo
+Cerca
+Buscar
+Vai
+Ir
+Cartella superiore
+Pasta superior
+Scheda successiva
+Próxima aba
+Risorse
+Recursos
+Ciò che elimini resta qui finché non svuoti il cestino.
+O que você exclui fica aqui até esvaziar a lixeira.
+Il cestino è vuoto
+A lixeira está vazia
+Trascina qui i file da copiare.
+Arraste aqui os arquivos para copiar.
+La cartella è vuota
+A pasta está vazia
+Elimina definitivamente
+Excluir definitivamente
+Condividi
+Compartilhar
+Sposta nel Cestino
+Mover para a Lixeira
+Apri in una nuova scheda
+Abrir em uma nova aba
+Mostra nella cartella
+Mostrar na pasta
+Svuota il Cestino
+Esvaziar a Lixeira
+
+# system/kernel/src/gui/apps/mod.rs
+
+Note
+Notas
+Promemoria
+Lembretes
+Foto
+Fotos
+Negozio
+Loja
+Impostazioni
+Configurações
+Gestione attività
+Gerenciador de tarefas
+Terminale
+Terminal
+Tastiera su schermo
+Teclado na tela
+Lente d'ingrandimento
+Lupa
+Strumento di cattura
+Ferramenta de captura
+Registratore di suoni
+Gravador de som
+Da Windows a justOS
+Do Windows ao justOS
+Produttività
+Produtividade
+Multimedia
+Multimídia
+Giochi
+Jogos
+Sviluppatori
+Desenvolvedores
+Ufficio
+Escritório
+Creatività
+Criatividade
+Internet
+Internet
+Strumenti
+Ferramentas
+Altre
+Outras
+Le app per macOS non funzionano su justOS.
+Os apps para macOS não funcionam no justOS.
+Si sta avviando: la finestra arriva tra poco.
+Está iniciando: a janela chega em breve.
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+O Firefox já está aberto: abra o endereço a partir dele, ou feche-o e tente de novo.
+Serve Firefox per aprire le pagine web.
+É preciso o Firefox para abrir as páginas web.
+Si avvia con Wine…
+Inicia com o Wine…
+Wine non è riuscito ad avviarlo.
+O Wine não conseguiu iniciá-lo.
+Un'altra installazione è ancora in corso.
+Outra instalação ainda está em andamento.
+L'installazione non è riuscita (codice {}).
+A instalação falhou (código {}).
+L'installazione non è partita.
+A instalação não iniciou.
+Installo «{}»…
+Instalando «{}»…
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+Para abrir este arquivo do Windows é preciso o Wine, que não está neste sistema.
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Este tipo de AppImage (o primeiro, já superado) não abre no justOS.
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+Para abrir uma AppImage, copie-a antes para uma pasta de Início.
+Si estrae, ci vuole un po'…
+Extrai-se, demora um pouco…
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+Esta AppImage não iniciou: no justOS são necessários os programas para Wayland, sem FUSE.
+Questo file .desktop non dice quale programma avviare.
+Este arquivo .desktop não diz qual programa iniciar.
+Il programma «{}» non è in questo sistema.
+O programa «{}» não está neste sistema.
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+O Firefox já está aberto: abra a página a partir dele (Ctrl+O), ou feche-o e tente de novo.
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+Os patches .msp não funcionam no justOS: é preciso o programa a atualizar, com seu instalador.
+I pacchetti .msix non funzionano su justOS.
+Os pacotes .msix não funcionam no justOS.
+
+# system/kernel/src/gui/apps/monitor.rs
+
+Processi
+Processos
+Rete
+Rede
+Disco
+Disco
+App
+Apps
+Programmi
+Programas
+Termina
+Encerrar
+Thread
+Threads
+ (nel dock)
+ (no dock)
+Niente si chiama «{}».
+Nada se chama «{}».
+Nessun processo
+Nenhum processo
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · Memória {} de {} · Rede {}/s · Disco {}/s · ligado há {} h {} min
+Utilizzo
+Uso
+Del sistema
+Do sistema
+Cambi di contesto
+Trocas de contexto
+Dei programmi
+Dos programas
+Di justOS
+Do justOS
+Ne usa di più
+Usa mais
+Nessuna scheda di rete
+Nenhuma placa de rede
+1 scheda di rete
+1 placa de rede
+{} schede di rete
+{} placas de rede
+Ricevuti
+Recebidos
+Inviati
+Enviados
+Stato
+Status
+Connessa
+Conectada
+Non connessa
+Não conectada
+Indirizzo fisico
+Endereço físico
+Letti
+Lidos
+Scritti
+Escritos
+Lettura
+Leitura
+Scrittura
+Escrita
+Cache
+Cache
+Spazio in tutto
+Espaço total
+Il programma si chiude subito: quello che non ha salvato va perso.
+O programa fecha imediatamente: o que não salvou se perde.
+Processo
+Processo
+Passa all'app
+Ir para o app
+Chiudi la finestra
+Fechar a janela
+Termina il programma
+Encerrar o programa
+Nascondi i thread
+Ocultar threads
+Mostra i thread
+Mostrar threads
+
+# system/kernel/src/gui/apps/music.rs
+
+La mia musica
+Minha música
+Suoni di justOS
+Sons do justOS
+Tutti i brani
+Todas as faixas
+Preferiti
+Favoritos
+Nessuna scheda audio: collegane una per ascoltare
+Nenhuma placa de áudio: conecte uma para ouvir
+Libreria
+Biblioteca
+In riproduzione
+Em reprodução
+Riproduci
+Reproduzir
+Casuale
+Aleatório
+Cerca un brano
+Buscar uma faixa
+Nessun brano
+Nenhuma faixa
+Nessun preferito
+Nenhum favorito
+Premi il cuore accanto a un brano (o L).
+Pressione o coração ao lado de uma faixa (ou L).
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Coloque seus MP3, FLAC ou WAV na pasta Música.
+Scegli un brano
+Escolha uma faixa
+Controlli
+Controles
+Riproduci o metti in pausa
+Reproduzir ou pausar
+Brano successivo
+Próxima faixa
+Brano precedente
+Faixa anterior
+Avanti di 10 secondi
+Avançar 10 segundos
+Indietro di 10 secondi
+Retroceder 10 segundos
+Alza il volume
+Aumentar volume
+Abbassa il volume
+Diminuir volume
+Brano
+Faixa
+Aggiungi ai preferiti
+Adicionar aos favoritos
+
+# system/kernel/src/gui/apps/notes.rs
+
+Nuova nota
+Nova nota
+Nessun altro testo
+Nenhum outro texto
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Bem-vindo ao Notas\n\nEscreva suas ideias aqui: a primeira linha vira o título e tudo se salva sozinho.\n\nAlguns atalhos:\n• Ctrl+N uma nota nova\n• Ctrl+F buscar em todas as notas\n• Ctrl+L uma lista com marcadores\n• Ctrl+P fixar a nota no topo\n
+Bem-vindo ao Notas\n\nEscreva suas ideias aqui: a primeira linha vira o título e tudo se salva sozinho.\n\nAlguns atalhos:\n• Ctrl+N uma nota nova\n• Ctrl+F buscar em todas as notas\n• Ctrl+L uma lista com marcadores\n• Ctrl+P fixar a nota no topo\n
+Bem-vindo ao Notas\n\nEscreva suas ideias aqui: a primeira linha vira o título e tudo se salva sozinho.\n\nAlguns atalhos:\n• Ctrl+N uma nota nova\n• Ctrl+F buscar em todas as notas\n• Ctrl+L uma lista com marcadores\n• Ctrl+P fixar a nota no topo\n
+Scrivi una nota…
+Escreva uma nota…
+Fissate
+Fixadas
+Prima
+Primeira
+Nota
+Nota
+Cerca nelle note
+Buscar nas notas
+Nessuna nota
+Nenhuma nota
+Premi Nuova nota per cominciare.
+Pressione Nova nota para começar.
+Nessuna nota aperta
+Nenhuma nota aberta
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Escolha uma à esquerda, ou escreva: a nota nasce sozinha.
+Nota fissata
+Nota fixada
+Ultima modifica
+Última modificação
+Salvata
+Salva
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+A nota vai para a Lixeira: de lá ainda se pode restaurar.
+Fissa in alto
+Fixar no topo
+Elimina la nota
+Excluir a nota
+Taglia
+Recortar
+Copia
+Copiar
+Elenco puntato
+Lista com marcadores
+
+# system/kernel/src/gui/apps/osk.rs
+
+Canc
+Del
+
+# system/kernel/src/gui/apps/paint.rs
+
+Matita
+Lápis
+Pennello
+Pincel
+Evidenziatore
+Marcador
+Gomma
+Borracha
+Riempimento
+Preenchimento
+Linea
+Linha
+Rettangolo
+Retângulo
+Ellisse
+Elipse
+Contagocce
+Conta-gotas
+Impossibile aprire l'immagine
+Impossível abrir a imagem
+Non salvato: {}
+Não salvo: {}
+Senza titolo
+Sem título
+Nuovo
+Novo
+Apri…
+Abrir…
+Salva con nome…
+Salvar como…
+
+# system/kernel/src/gui/apps/photos.rs
+
+Tutte le foto
+Todas as fotos
+Preferite
+Favoritas
+Le mie immagini
+Minhas imagens
+Sfondi
+Planos de fundo
+È lo sfondo ora
+É o plano de fundo agora
+Sfondo
+Plano de fundo
+Piccole
+Pequenas
+Medie
+Médias
+Grandi
+Grandes
+Nessuna preferita
+Nenhuma favorita
+Apri una foto e premi il cuore (o F).
+Abra uma foto e pressione o coração (ou F).
+Nessuno sfondo
+Nenhum plano de fundo
+Gli sfondi di sistema non ci sono.
+Os planos de fundo do sistema não estão aqui.
+Nessuna foto
+Nenhuma foto
+{} di {}
+{} de {}
+Immagine non leggibile
+Imagem ilegível
+Il file è rovinato o è troppo grande.
+O arquivo está corrompido ou é muito grande.
+Tipo
+Tipo
+Pixel
+Pixels
+Dimensione
+Tamanho
+Modificata
+Modificada
+Dove
+Onde
+Dettagli
+Detalhes
+Miniature più grandi
+Miniaturas maiores
+Miniature più piccole
+Miniaturas menores
+Aggiungi alle preferite
+Adicionar às favoritas
+Informazioni
+Informações
+Chiudi la foto
+Fechar a foto
+
+# system/kernel/src/gui/apps/picker.rs
+
+Salva come
+Salvar como
+Nome del file
+Nome do arquivo
+Nessun file
+Nenhum arquivo
+
+# system/kernel/src/gui/apps/prefs.rs
+
+Mai
+Nunca
+Auto
+Auto
+Automatica
+Automática
+Non riuscito: {}
+Falhou: {}
+Il tuo nome
+Seu nome
+Nome del dispositivo
+Nome do dispositivo
+Configurazione iniziale
+Configuração inicial
+Risoluzione
+Resolução
+Fuso orario
+Fuso horário
+Indirizzo automatico
+Endereço automático
+Router
+Roteador
+Monitor
+Monitor
+Disposizione
+Disposição
+Duplica
+Duplicar
+Dimensione interfaccia
+Tamanho da interface
+Disposizione dei tasti
+Disposição das teclas
+Lingua
+Idioma
+Password
+Senha
+Generale
+Geral
+Aspetto
+Aparência
+Suono
+Som
+Tastiera
+Teclado
+Data e ora
+Data e hora
+Blocco e password
+Bloqueio e senha
+Privacy
+Privacidade
+Accessibilità
+Acessibilidade
+App predefinite
+Apps padrão
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Teclados e mouses sem fio. Procure o dispositivo após colocá-lo em pareamento (geralmente segurando uma tecla).
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Os apps não têm nenhuma permissão até você permitir: na primeira vez que precisar de uma, pedem. Aqui você muda de ideia.
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+A hora se mantém certa sozinha quando há rede, mesmo na mudança do horário de verão.
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+Para ver melhor a tela e usar o justOS sem teclado físico.
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+Uma atualização é escrita na outra cópia do justOS: a em uso fica como está até reiniciar, e se a nova não iniciar volta sozinha.
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+O app que abre cada tipo de arquivo com um duplo clique. Para uma vez só: em Arquivos, clique direito › Abrir com.
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+As senhas das redes a que você se conecta ficam neste computador, onde os apps não chegam. Sem conexão, o justOS se conecta sozinho à rede conhecida mais forte.
+Collega
+Conectar
+Scollega
+Desconectar
+Neutro
+Neutro
+Turchese
+Turquesa
+Arancione
+Laranja
+Rosa
+Rosa
+Consentito
+Permitido
+Negato una volta: lo chiederà ancora una volta
+Negado uma vez: pedirá de novo uma vez
+Negato
+Negado
+Non ancora chiesto: lo chiederà quando serve
+Ainda não pedido: pedirá quando precisar
+justOS ha il driver delle Realtek RTL8852BE; le altre schede non ancora.
+O justOS tem o driver das Realtek RTL8852BE; as outras placas ainda não.
+{} a {} · in attesa di un indirizzo
+{} a {} · aguardando um endereço
+Ricerca delle reti…
+Buscando redes…
+Rete conosciuta
+Rede conhecida
+Dal router: {}/{}
+Do roteador: {}/{}
+Lo chiede al router appena c'è la rete
+Pede ao roteador assim que há rede
+Scritto a mano qui sotto
+Escrito à mão abaixo
+Con il prefisso: 192.168.1.50/24
+Com o prefixo: 192.168.1.50/24
+Il router della rete
+O roteador da rede
+Vuoto: il router
+Vazio: o roteador
+Indirizzo non valido: per esempio 192.168.1.50/24
+Endereço inválido: por exemplo 192.168.1.50/24
+Non va con l'indirizzo scritto
+Não funciona com o endereço escrito
+Indirizzo salvato
+Endereço salvo
+Menu, finestre e app di justOS
+Menu, janelas e apps do justOS
+Come ti saluta justOS
+Como o justOS o cumprimenta
+La rifai al prossimo avvio
+Refaça no próximo início
+Versione
+Versão
+Tema
+Tema
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+As janelas, o dock e a barra. Automático: claro das 7 às 19
+Colore d'accento
+Cor de destaque
+Pulsanti, interruttori e ciò che è selezionato
+Botões, interruptores e o que está selecionado
+Barra
+Barra
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Se esconde: sob uma janela se afasta; volta com o ponteiro embaixo
+Dietro le finestre e nella schermata di blocco
+Atrás das janelas e na tela de bloqueio
+Scelta dal firmware: nessun driver video la può cambiare.
+Escolha do firmware: nenhum driver de vídeo pode mudá-la.
+Del monitor principale: gli altri usano la loro
+Do monitor principal: os outros usam o deles
+Testo e finestre più grandi
+Texto e janelas maiores
+Il 125% vuole uno schermo di almeno 1000 × 750
+O 125% exige uma tela de pelo menos 1000 × 750
+Fluidità
+Fluidez
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Quadros por segundo no máximo (Automática: {} Hz)
+Tutti mostrano la stessa scrivania
+Todos mostram a mesma área de trabalho
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Toque um monitor para torná-lo principal: lá ficam relógio e dock
+Il monitor a sinistra passa a destra
+O monitor à esquerda passa para a direita
+Tutti i monitor mostrano la stessa cosa
+Todos os monitores mostram a mesma coisa
+Volume
+Volume
+Suono di prova
+Som de teste
+Un breve tono al volume scelto
+Um tom breve no volume escolhido
+Suono all'avvio
+Som ao iniciar
+Quando compare la scrivania
+Quando aparece a área de trabalho
+Scheda audio
+Placa de áudio
+Volume e suoni compaiono quando ce n'è una.
+Volume e sons aparecem quando há uma.
+Contrasto elevato
+Contraste alto
+Finestre opache, testo e bordi più netti
+Janelas opacas, texto e bordas mais nítidos
+Riduci movimento
+Reduzir movimento
+Segue il puntatore. Anche con Just + e Just -
+Segue o ponteiro. Também com Just + e Just -
+Scrivi con il mouse o con il tocco
+Escreva com o mouse ou com o toque
+Cerca se c'è una versione nuova di justOS
+Buscar se há uma versão nova do justOS
+Chiedo l'ultima versione
+Buscando a última versão
+La {} è l'ultima versione
+A {} é a última versão
+justOS {} è pronto da installare
+justOS {} está pronto para instalar
+justOS {} è nelle release su GitHub
+justOS {} está nas releases no GitHub
+{}%, accanto a questo sistema
+{}%, ao lado deste sistema
+justOS {} parte al prossimo riavvio
+justOS {} inicia no próximo reinício
+Le app del Negozio sono aggiornate
+Os apps da Loja estão atualizados
+1 app da aggiornare
+1 app para atualizar
+{} app da aggiornare
+{} apps para atualizar
+Copia in uso
+Cópia em uso
+Quella che parte adesso
+A que inicia agora
+L'altra copia
+A outra cópia
+Per tornare indietro: Info sistema › Aggiornamenti
+Para voltar: Informações do sistema › Atualizações
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Para ter o Firefox de volta: deb get firefox-esr no Terminal
+Si aprono con un doppio clic in File
+Abrem com um duplo clique em Arquivos
+Le lettere e i simboli dei tasti
+As letras e os símbolos das teclas
+Presa dalla rete
+Obtida da rede
+Dalla rete, appena c'è la connessione
+Da rede, assim que houver conexão
+Dall'orologio del computer
+Do relógio do computador
+Ora automatica
+Hora automática
+Con l'ora legale dove c'è
+Com horário de verão onde houver
+Orologio del computer in UTC
+Relógio do computador em UTC
+Lascialo spento se sul computer c'è anche Windows
+Deixe desligado se houver também Windows no computador
+Chiesta per sbloccare il computer
+Pedida para desbloquear o computador
+Nessuna: il computer si sblocca senza
+Nenhuma: o computador desbloqueia sem
+Blocca dopo
+Bloquear após
+Senza usare il computer
+Sem usar o computador
+Compare qui quando ce n'è uno: per ora i Realtek USB (come l'RTL8852BE) e gli adattatori USB standard.
+Aparece aqui quando houver um: por ora os Realtek USB (como o RTL8852BE) e os adaptadores USB padrão.
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+Por alguns segundos: teclados, mouses e outros dispositivos próximos
+Cerca dispositivi
+Buscar dispositivos
+non associato
+não pareado
+Nessuna app ha ancora chiesto qualcosa.
+Nenhum app pediu nada ainda.
+Quando un'app lo chiederà, la troverai qui.
+Quando um app pedir, você o encontra aqui.
+Tutti i permessi
+Todas as permissões
+Nessuna app l'ha chiesto
+Nenhum app pediu
+{} app, non ancora chiesto
+{} apps, ainda não pedido
+Scuro
+Escuro
+Chiaro
+Claro
+Automatico
+Automático
+Sempre visibile
+Sempre visível
+Si nasconde
+Se esconde
+Spenta
+Desligada
+Prova
+Testar
+Chiedi di nuovo
+Pedir de novo
+Indietro
+Voltar
+Apri il Negozio
+Abrir a Loja
+Scambia
+Trocar
+Disconnetti
+Desconectar
+Connetti
+Conectar
+Risultati per “{}”
+Resultados para “{}”
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Os apps que podem pedir {}. Desligado: negado, sem mais perguntas.
+Imposta
+Definir
+Nuova password
+Nova senha
+Togli
+Remover
+Usa
+Usar
+Password della rete
+Senha da rede
+Principale
+Principal
+Non si può cambiare ora
+Não se pode mudar agora
+Password tolta
+Senha removida
+Password impostata
+Senha definida
+Nome salvato
+Nome salvo
+Al prossimo avvio
+No próximo início
+Monitor principale cambiato
+Monitor principal alterado
+Monitor scambiati
+Monitores trocados
+Monitor affiancati
+Monitores lado a lado
+Monitor duplicati
+Monitores duplicados
+Risoluzione non disponibile
+Resolução não disponível
+Dimensione non disponibile
+Tamanho não disponível
+Di nuovo dal router
+De novo do roteador
+Fuso orario cambiato
+Fuso horário alterado
+Lingua cambiata
+Idioma alterado
+Tastiera cambiata
+Teclado alterado
+Bluetooth spento
+Bluetooth desligado
+Bluetooth acceso
+Bluetooth ligado
+Nessun dispositivo trovato
+Nenhum dispositivo encontrado
+Trovato un dispositivo
+Encontrado um dispositivo
+Associato e collegato
+Pareado e conectado
+Collegato
+Conectado
+Scollegato
+Desconectado
+Dimenticato: per usarlo di nuovo va associato
+Esquecido: para usá-lo de novo precisa parear
+Sezione precedente
+Seção anterior
+Sezione successiva
+Próxima seção
+
+# system/kernel/src/gui/apps/prompt.rs
+
+{}: salva
+{}: salvar
+{}: apri
+{}: abrir
+
+# system/kernel/src/gui/apps/recorder.rs
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+O microfone não é permitido: mude em Configurações › Privacidade
+Nessun microfono collegato: si registra silenzio
+Nenhum microfone conectado: grava-se silêncio
+Registrazione
+Gravação
+Non si sente: {}
+Não se ouve: {}
+Impossibile leggere la registrazione
+Impossível ler a gravação
+Registrazioni
+Gravações
+Nessuna registrazione
+Nenhuma gravação
+Premi il tasto rosso per cominciare.
+Pressione o botão vermelho para começar.
+Usare il microfono?
+Usar o microfone?
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+O gravador de som grava do microfone só enquanto você pressiona o botão.
+Interrompi
+Interromper
+Registra
+Gravar
+Senza il microfono non si registra
+Sem o microfone não se grava
+
+# system/kernel/src/gui/apps/reminders.rs
+
+Programmati
+Programados
+Contrassegnati
+Marcados
+Completati
+Concluídos
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Experimente os apps do justOS\nEscolha um plano de fundo em Configurações\n[x] Iniciar justOS\n
+Le mie liste
+Minhas listas
+Nome della lista
+Nome da lista
+Nuova lista
+Nova lista
+Niente da fare
+Nada a fazer
+1 da fare
+1 a fazer
+{} da fare
+{} a fazer
+Nuovo promemoria (Invio per aggiungerlo)
+Novo lembrete (Enter para adicionar)
+Nessuno completato
+Nenhum concluído
+Quello che spunti finisce qui.
+O que você marca termina aqui.
+Niente per oggi
+Nada para hoje
+I promemoria con il giorno di oggi (o passato) sono qui.
+Os lembretes com o dia de hoje (ou passado) estão aqui.
+Niente in programma
+Nada programado
+Dai un giorno a un promemoria: compare qui.
+Dê um dia a um lembrete: aparece aqui.
+Nessun contrassegno
+Nenhum marcado
+Contrassegna un promemoria con F.
+Marque um lembrete com F.
+Niente da fare. Ottimo!
+Nada a fazer. Ótimo!
+Scrivi sopra per aggiungere un promemoria.
+Escreva acima para adicionar um lembrete.
+Nuovo promemoria
+Novo lembrete
+Contrassegna
+Marcar
+Scadenza
+Prazo
+Tra una settimana
+Em uma semana
+
+# system/kernel/src/gui/apps/search.rs
+
+Risoluzione dello schermo
+Resolução da tela
+Blocco automatico
+Bloqueio automático
+Processi e uso del processore
+Processos e uso do processador
+App e aggiornamenti
+Apps e atualizações
+File eliminati
+Arquivos excluídos
+Calcolo
+Cálculo
+Invio per copiarlo
+Enter para copiá-lo
+App di justOS
+Apps do justOS
+Inizio
+Início
+Contenuto
+Conteúdo
+
+# system/kernel/src/gui/apps/share.rs
+
+Da accettare
+A aceitar
+Inviato
+Enviado
+Ricevuto
+Recebido
+Rifiutato
+Recusado
+Nessuna rete: collegati a una rete per condividere
+Sem rede: conecte-se a uma rede para compartilhar
+Visibile come
+Visível como
+Nascosto: gli altri non vedono questo computer
+Oculto: os outros não veem este computador
+Scegli un file, poi un dispositivo. O il contrario.
+Escolha um arquivo, depois um dispositivo. Ou o contrário.
+Scegli file
+Escolher arquivos
+Cambia
+Mudar
+{} file pronti da inviare
+{} arquivos prontos para enviar
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Buscando dispositivos próximos… Abra o JustShare no telefone ou em outro computador com justOS, na mesma rede.
+Telefono
+Telefone
+Computer
+Computador
+Testo
+Texto
+JustShare per Android e per il browser: share.justapps.it
+JustShare para Android e para o navegador: share.justapps.it
+vuole condividere un testo
+quer compartilhar um texto
+vuole condividere un file
+quer compartilhar um arquivo
+vuole condividere {} file
+quer compartilhar {} arquivos
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Aceite somente se o outro dispositivo mostrar o mesmo código. Os arquivos vão para Downloads.
+Accetta
+Aceitar
+
+# system/kernel/src/gui/apps/store.rs
+
+Scopri
+Descobrir
+Installate
+Instaladas
+Tutte
+Todas
+Risultati
+Resultados
+In evidenza
+Em destaque
+Tutte le app
+Todas as apps
+Nessuna app installata dal Negozio
+Nenhum app instalado da Loja
+Nessuna app
+Nenhum app
+Cerca «{}» su GitHub
+Buscar «{}» no GitHub
+Aggiorno il catalogo…
+Atualizando o catálogo…
+Ottieni
+Obter
+La trovi tra le applicazioni.
+Você a encontra entre os aplicativos.
+Si usa nel Terminale.
+Usa-se no Terminal.
+Installazione non riuscita: {}
+Instalação falhou: {}
+Serve una connessione a internet.
+É preciso uma conexão com a internet.
+Controlla ora
+Verificar agora
+Aggiorna tutte
+Atualizar todas
+Aggiorna le app automaticamente
+Atualizar os apps automaticamente
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+A cada seis horas; um app aberto se atualiza quando você o fecha
+Le tue app sono aggiornate
+Seus apps estão atualizados
+Chiede anche: {}
+Pede também: {}
+Si installa quando chiudi l'app
+Instala-se quando você fecha o app
+Scaricato
+Baixado
+Aggiornata
+Atualizada
+Puoi installarla di nuovo quando vuoi.
+Você pode instalá-la de novo quando quiser.
+Non si è potuta rimuovere: {}
+Não foi possível remover: {}
+Cerco su GitHub…
+Buscando no GitHub…
+GitHub non risponde
+O GitHub não responde
+«{}» su GitHub
+«{}» no GitHub
+Nessun progetto trovato
+Nenhum projeto encontrado
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+Nenhuma versão para justOS (Linux estático, Windows x64 ou Android) nesta release.
+app per justOS
+app para justOS
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+Os apps do GitHub não são verificados pelo justOS: instale só projetos em que você confia.
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Cole o link de um projeto: o justOS encontra a versão certa e pergunta se instala.
+Incolla un link con Ctrl+V
+Cole um link com Ctrl+V
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+São necessários programas para Linux (estáticos), Windows x64 ou apps Android entre os arquivos das releases.
+Questo non sembra un link di GitHub
+Isto não parece um link do GitHub
+Un link è fatto così: github.com/autore/progetto
+Um link é assim: github.com/autor/projeto
+Cerco una versione di {} per justOS…
+Buscando uma versão de {} para o justOS…
+{} non ha ancora pubblicato release.
+{} ainda não publicou release.
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+Nenhuma release de {} (a última é {}) tem um programa para Linux estático, Windows x64 ou Android.
+Nessuna versione per justOS
+Nenhuma versão para justOS
+Nessuna descrizione
+Nenhuma descrição
+{} · app per justOS
+{} · app para justOS
+È installata.
+Está instalada.
+La sto installando…
+Estou instalando…
+Altri file di questa versione
+Outros arquivos desta versão
+Rimuovi
+Remover
+{} · {} di {}
+{} · {} de {}
+Ultima
+Última
+Provenienza
+Procedência
+Fonte
+Fonte
+Licenza
+Licença
+Novità
+Novidades
+Descrizione
+Descrição
+\n\nPermessi: può chiederti di usare {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nPermissões: pode pedir para usar {}. Você decide na primeira vez, e pode mudar em Configurações, na opção Privacidade dos apps.
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nEstá disponível a versão {} (você tem a {}).
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nUsa-se no Terminal com o comando «{}».
+ È un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+ É um programa para Windows: o justOS o inicia com o winrun, que conhece uma parte das funções do Windows.
+Controlla gli aggiornamenti
+Verificar atualizações
+Categorie
+Categorias
+Cerca app
+Buscar app
+
+# system/kernel/src/gui/apps/terminal.rs
+
+Altro
+Outros
+Copiato
+Copiado
+Schermo copiato
+Tela copiada
+Cerca un comando
+Buscar um comando
+Nessun comando trovato
+Nenhum comando encontrado
+Pulisci
+Limpar
+Copia tutto
+Copiar tudo
+Shell
+Shell
+Pulisci lo schermo
+Limpar a tela
+Interrompi il comando
+Interromper o comando
+
+# system/kernel/src/gui/apps/textedit.rs
+
+Non si può aprire: {}
+Não se pode abrir: {}
+File troppo grande (limite: 4 MiB)
+Arquivo muito grande (limite: 4 MiB)
+File non testuale (UTF-8 non valido o byte NUL)
+Arquivo não textual (UTF-8 inválido ou byte NUL)
+Niente da sostituire
+Nada a substituir
+Testo più grande
+Texto maior
+Testo più piccolo
+Texto menor
+Carattere monospaziato
+Fonte monoespaçada
+Numeri di riga
+Números de linha
+Recenti
+Recentes
+I file che apri o salvi compaiono qui.
+Os arquivos que você abre ou salva aparecem aqui.
+Apri un file…
+Abrir um arquivo…
+Non ancora salvato
+Ainda não salvo
+Vai alla riga (1–{})
+Ir para a linha (1–{})
+Trova
+Buscar
+Sostituisci con
+Substituir por
+Sostituisci
+Substituir
+Modificato
+Modificado
+Salvato
+Salvo
+Trova successivo
+Buscar próximo
+Vai alla riga…
+Ir para a linha…
+Ingrandisci il testo
+Aumentar texto
+Riduci il testo
+Diminuir texto
+Dimensione normale
+Tamanho normal
+Il file non c'è più
+O arquivo não existe mais
+Il testo è stato salvato in Documenti come «{}».
+O texto foi salvo em Documentos como «{}».
+
+# system/kernel/src/gui/apps/viewer.rs
+
+ · {} di {}
+ · {} de {}
+Adatta
+Ajustar
+Il file è rovinato o in un formato che justOS non legge.
+O arquivo está corrompido ou em um formato que o justOS não lê.
+Dimensioni
+Dimensões
+Sullo schermo
+Na tela
+girata di {}°
+girada {}°
+Peso
+Tamanho
+Adatta alla finestra
+Ajustar à janela
+Dimensioni reali
+Tamanho real
+Ingrandisci
+Aumentar
+Riduci
+Diminuir
+Ruota a destra
+Girar à direita
+Ruota a sinistra
+Girar à esquerda
+Immagine precedente
+Imagem anterior
+Immagine successiva
+Próxima imagem
+
+# system/kernel/src/gui/apps/welcome.rs
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Tecla Just, ou Just+Espaço para buscar e abrir
+Barra delle applicazioni
+Barra de aplicativos
+Il dock in basso: le app aperte e quelle che tieni
+O dock embaixo: os apps abertos e os que você mantém
+Esplora file (Win+E)
+Explorador de arquivos (Win+E)
+File, con Just+E
+Arquivos, com Just+E
+Pannello di controllo
+Painel de controle
+Impostazioni, con Just+,
+Configurações, com Just+,
+Gestione attività, con gli stessi tasti
+Gerenciador de tarefas, com as mesmas teclas
+Uguali: la finestra dopo, chiudi la finestra
+Iguais: a próxima janela, fechar a janela
+Just+D mostra la scrivania, Just+L blocca
+Just+D mostra a área de trabalho, Just+L bloqueia
+Visualizzazione attività (Win+Tab)
+Visualização de tarefas (Win+Tab)
+Just+Tab: le finestre e le scrivanie
+Just+Tab: as janelas e as áreas de trabalho
+Strumento di cattura (Win+Maiusc+S)
+Ferramenta de captura (Win+Shift+S)
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; Print para a tela toda
+Si aprono con un doppio clic (Wine è già dentro)
+Abrem com um duplo clique (o Wine já está dentro)
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32 e exFAT se leem e escrevem
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Configurações › Acessibilidade: lupa, contraste, teclado na tela
+Arrivi da Windows?
+Vem do Windows?
+Ecco dove trovi quello che usavi.
+Aqui está onde você encontra o que usava.
+Ho capito
+Entendi
+
+# system/kernel/src/gui/apps/winprep.rs
+
+non parte: {}
+não inicia: {}
+wineboot è finito con {}, prefisso completo: {}
+wineboot terminou com {}, prefixo completo: {}
+meno di un minuto
+menos de um minuto
+
+# system/kernel/src/gui/desktop.rs
+
+Applicazioni
+Aplicativos
+Non installato: {}
+Não instalado: {}
+Nessuna app può aprire questo tipo di file.
+Nenhum app pode abrir este tipo de arquivo.
+Non si è potuto avviare: {}
+Não foi possível iniciar: {}
+«{}» si è chiuso per un errore.
+«{}» fechou por um erro.
+Non si è avviato.
+Não iniciou.
+non trovo la voce di avvio di Windows
+não encontro a entrada de inicialização do Windows
+Non riesco a riavviare in Windows
+Não consigo reiniciar no Windows
+Schermata
+Tela
+Schermata salvata
+Tela salva
+Schermata non salvata
+Tela não salva
+Svuota cestino
+Esvaziar lixeira
+Mostra
+Mostrar
+Nuova finestra
+Nova janela
+Rimuovi dal dock
+Remover do dock
+Mantieni nel dock
+Manter no dock
+Impostazioni del dock…
+Configurações do dock…
+Il Cestino è già vuoto.
+A Lixeira já está vazia.
+Cestino svuotato
+Lixeira esvaziada
+Cestino non svuotato
+Lixeira não esvaziada
+Esci da schermo intero
+Sair da tela cheia
+Schermo intero
+Tela cheia
+Riduci nel dock\tJust+M
+Minimizar no dock\tJust+M
+Scorciatoie da tastiera\tJust+K
+Atalhos de teclado\tJust+K
+Chiudi la finestra\tJust+W
+Fechar a janela\tJust+W
+Chiudi l'app\tJust+Q
+Fechar o app\tJust+Q
+Non apre {}.
+Não abre {}.
+Nessuna finestra su questo desktop
+Nenhuma janela neste desktop
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Clique em uma janela para escolhê-la · arraste-a para um desktop para movê-la · Esc para sair
+Nascondi i widget
+Ocultar widgets
+Mostra i widget
+Mostrar widgets
+Cambia sfondo
+Mudar plano de fundo
+Impostazioni Schermo…
+Configurações de Tela…
+Info su justOS
+Informações sobre o justOS
+Apri «Da Windows a justOS» con Just+Spazio
+Abra «Do Windows ao justOS» com Just+Espaço
+
+# system/kernel/src/gui/desktop/keys.rs
+
+Finestra
+Janela
+Chiudi l'app
+Fechar o app
+Riduci nel dock
+Minimizar no dock
+Affianca
+Lado a lado
+Just+Su, Giù
+Just+↑, ↓
+Il primo menu
+O primeiro menu
+Cerca e apri
+Buscar e abrir
+Desktop e finestre
+Desktop e janelas
+Finestra successiva
+Próxima janela
+Queste scorciatoie
+Estes atalhos
+Blocca
+Bloquear
+Mostra la scrivania
+Mostrar a área de trabalho
+Emoji e simboli
+Emojis e símbolos
+Cronologia degli appunti
+Histórico da área de transferência
+Istantanea dello schermo
+Captura de tela
+Stamp
+Print
+Tieni premuto Just per vederle
+Mantenha Just pressionado para vê-las
+
+# system/kernel/src/gui/desktop/shell.rs
+
+Account di questo computer
+Conta deste computador
+Utente
+Usuário
+Togli dalla scrivania
+Remover da área de trabalho
+Aggiungi alla scrivania
+Adicionar à área de trabalho
+Impostazioni di sistema…
+Configurações do sistema…
+Blocca schermo
+Bloquear tela
+Sospendi
+Suspender
+Rilascia qui
+Solte aqui
+Con JustOS Link
+Com JustOS Link
+Zip accanto al file
+Zip ao lado do arquivo
+Negli appunti
+Na área de transferência
+Cerca negli appunti
+Buscar na área de transferência
+Quello che copi resta qui, anche dal telefono con Link.
+O que você copia fica aqui, também do telefone com Link.
+Prova con altre parole.
+Tente com outras palavras.
+Invio incolla · Canc toglie · in sync con Link
+Enter cola · Del remove · em sync com Link
+Sulla scrivania
+Na área de trabalho
+Suggerite
+Sugeridas
+Nessun risultato per “{}”
+Nenhum resultado para “{}”
+Notifiche
+Notificações
+Notifica silenziata
+Notificação silenciada
+Tastiera inglese
+Teclado inglês
+Tastiera persiana
+Teclado persa
+premi un tasto per sbloccare
+pressione uma tecla para desbloquear
+premi un tasto per entrare
+pressione uma tecla para entrar
+Bentornato
+Bem-vindo de volta
+Password errata
+Senha errada
+Scrivi la password
+Digite a senha
+Cavo scollegato
+Cabo desconectado
+Non connesso
+Não conectado
+Nessun adattatore
+Nenhum adaptador
+Disattivato
+Desativado
+Attivo
+Ativo
+Non disturbare
+Não perturbe
+Nessuna musica
+Nenhuma música
+Apri Musica
+Abrir Música
+Riavvia
+Reiniciar
+Spegni
+Desligar
+In carica
+Carregando
+Carica bassa
+Carga baixa
+Batteria
+Bateria
+Alimentazione
+Alimentação
+Corrente
+Corrente
+Nessuna batteria
+Nenhuma bateria
+Programmi aperti · metti in pausa quelli che non usi
+Programas abertos · pause os que não usa
+Nessun programma in esecuzione
+Nenhum programa em execução
+Le app di sistema non si mettono in pausa.
+Os apps do sistema não entram em pausa.
+Gestione attività…
+Gerenciador de tarefas…
+Nessuna notifica
+Nenhuma notificação
+Le notifiche che arrivano restano qui.
+As notificações que chegam ficam aqui.
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (roda para as outras)
+Reti disponibili
+Redes disponíveis
+Nessuna rete trovata
+Nenhuma rede encontrada
+Il Bluetooth è disattivato
+O Bluetooth está desativado
+Nessun dispositivo
+Nenhum dispositivo
+Impostazioni Wi-Fi…
+Configurações de Wi-Fi…
+Impostazioni Bluetooth…
+Configurações de Bluetooth…
+Spegnere il computer?
+Desligar o computador?
+Le app aperte verranno chiuse.
+Os apps abertos serão fechados.
+Windows non è pronto
+O Windows não está pronto
+{} si apre da solo
+{} abre sozinho
+Calcolo il tempo che manca…
+Calculando o tempo restante…
+Riprova
+Tentar de novo
+Da {}
+De {}
+Installata
+Instalada
+Download in corso
+Download em andamento
+Solo questa volta
+Só desta vez
+Ancora
+Ainda
+
+# system/kernel/src/gui/desktop/snip.rs
+
+Trascina per scegliere un'area · Esc per uscire
+Arraste para escolher uma área · Esc para sair
+Fai clic su una finestra · Esc per uscire
+Clique em uma janela · Esc para sair
+Fai clic per catturare lo schermo · Esc per uscire
+Clique para capturar a tela · Esc para sair
+Ritaglio salvato
+Recorte salvo
+Ritaglio non salvato
+Recorte não salvo
+
+# system/kernel/src/gui/desktop/widgets.rs
+
+Batteria al {}%
+Bateria a {}%
+Collega l'alimentatore
+Conecte o carregador
+Pronti da installare
+Prontos para instalar
+Disco quasi pieno
+Disco quase cheio
+Connesso
+Conectado
+Aggiungi widget
+Adicionar widget
+Fine
+Fim
+Widget
+Widget
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Não há mais espaço na área de trabalho: remova um widget ou diminua-o.
+Non si può espellere: qualcosa la sta usando.
+Não se pode ejetar: algo o está usando.
+Buongiorno
+Bom dia
+Buon pomeriggio
+Boa tarde
+Buonasera
+Boa noite
+Buonanotte
+Boa noite
+Prossimi eventi
+Próximos eventos
+Nessun evento questa settimana
+Nenhum evento esta semana
+Memoria {} su {}
+Memória {} de {}
+Acceso da {} h {} min
+Ligado há {} h {} min
+Con la batteria
+Na bateria
+Collegata all'alimentatore
+Conectada ao carregador
+Quasi scarica
+Quase descarregada
+Carica sufficiente
+Carga suficiente
+Alimentazione di rete
+Alimentação da rede
+Spazio
+Espaço
+Niente in riproduzione
+Nada em reprodução
+Aggiungi un widget
+Adicionar um widget
+Clic per aggiungerlo
+Clique para adicioná-lo
+Sulla scrivania ci sono già tutti.
+Já estão todos na área de trabalho.
+Widget di {}
+Widget de {}
+L'app non lo mostra più
+O app não o mostra mais
+
+# system/kernel/src/gui/dnd.rs
+
+{} non è una cartella
+{} não é uma pasta
+{}: non si può spostare un volume
+{}: não se pode mover um volume
+{} non c'è più
+{} não existe mais
+{} non può andare dentro sé stessa
+{} não pode entrar em si mesma
+
+# system/kernel/src/gui/installer.rs
+
+Ho capito, cancella questo disco
+Entendi, apague este disco
+la chiavetta
+o pendrive
+dal CD
+do CD
+il CD
+o CD
+dalla scheda di memoria
+do cartão de memória
+la scheda
+o cartão
+da un disco esterno
+de um disco externo
+il disco esterno
+o disco externo
+dal disco esterno
+do disco externo
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+O Firefox já está instalado: procure-o com Ctrl+Espaço, como todo app, arquivo ou configuração.
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Espaço busca apps, arquivos e configurações, e também faz contas.
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Os apps do Windows e do Linux abrem com um duplo clique: o Wine já está instalado.
+I programmi per Linux si aprono con un doppio clic.
+Os programas para Linux abrem com um duplo clique.
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+As atualizações do justOS vão para o segundo slot do sistema: se a nova versão não iniciar, o computador volta sozinho para a anterior.
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+Na Loja há jogos como 2048 e Sudoku, e ferramentas como BusyBox e Lua.
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+O tema claro ou escuro se escolhe em Configurações.
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 mostra todas as janelas e os desktops virtuais.
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L bloqueia a tela; Print salva uma captura em Imagens.
+Manca meno di un minuto
+Falta menos de um minuto
+Manca circa un minuto
+Falta cerca de um minuto
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+O disco «{}» mudou: verifique-o e escolha de novo.
+Il disco «{}» non c'è più.
+O disco «{}» não existe mais.
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+O disco «{}» mudou ou não existe mais: verifique e escolha de novo.
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+Agora o justOS funciona {}. Instale-o em um disco deste computador: partirá de lá, mais rápido, e {} não será mais necessário.
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Demora poucos minutos, depois remova {} e reinicie.
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+É preciso um disco de pelo menos {}. Antes de apagá-lo peço confirmação.
+Se scegli di provare soltanto, nessun disco viene toccato.
+Se você escolher só experimentar, nenhum disco é tocado.
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+Do CD instala-se o sistema do CD, sem Firefox e Wine.
+Scegli il disco
+Escolha o disco
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+Nos discos com espaço livre você pode instalá-lo ao lado do que há.
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Tudo o que há no disco que você escolher será apagado.
+Non trovo dischi su cui installare justOS
+Não encontro discos onde instalar o justOS
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+O disco de onde o justOS funciona ({}) não aparece aqui. Conecte outro disco: aparecerá sozinho.
+{} dischi: scorri per vederli tutti
+{} discos: role para ver todos
+Come installare justOS?
+Como instalar o justOS?
+Accanto a quello che c'è: non si può
+Ao lado do que há: não se pode
+Accanto a quello che c'è
+Ao lado do que há
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Nada se apaga: o justOS vai nos {} livres do disco. Ao ligar escolha qual sistema iniciar.
+Su tutto il disco
+Em todo o disco
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+O disco {}: tudo será apagado e haverá só justOS.
+Consigliato
+Recomendado
+Cancellare questo disco?
+Apagar este disco?
+Questo disco {}.
+Este disco {}.
+Resta com'è: {}
+Fica como está: {}
+justOS prende {} di spazio libero
+O justOS ocupa {} de espaço livre
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+O justOS vai nos {} de espaço livre do disco, em uma partição sua: o que há não se toca. Ao reiniciar abre-se o justOS; nas vezes seguintes o computador inicia como sempre, e o justOS se escolhe no menu de inicialização (F12, F11 ou Esc assim que ligar).
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Se você continuar, tudo o que há neste disco será apagado para sempre: arquivos, fotos, programas e outros sistemas operacionais. Não poderá ser recuperado.
+su «{}» · {}
+em «{}» · {}
+Passo {} di {}
+Passo {} de {}
+Lo sapevi?
+Você sabia?
+Non spegnere il computer e non togliere {}.
+Não desligue o computador e não remova {}.
+justOS è installato
+justOS está instalado
+il disco
+o disco
+Togli {} e riavvia: si aprirà justOS.
+Remova {} e reinicie: abrir-se-á o justOS.
+Togli {} e riavvia: il computer partirà da {}.
+Remova {} e reinicie: o computador partirá de {}.
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Nas vezes seguintes o computador inicia como sempre: para iniciar o justOS escolha-o no menu de inicialização, que geralmente se abre pressionando F12, F11 ou Esc assim que ligar.
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Se reiniciar {} ou não encontrar o justOS, escolha {} no menu de inicialização do computador: geralmente se abre pressionando F12, F11 ou Esc assim que ligar.
+L'installazione non è riuscita
+A instalação falhou
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+O que havia no disco não foi tocado. Você pode tentar de novo.
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+O disco {} foi escrito em parte: o que continha não existe mais e assim como está não inicia. Você pode tentar de novo.
+Sul disco non è stato scritto niente: è com'era prima.
+No disco não foi escrito nada: está como antes.
+Cancella e installa
+Apagar e instalar
+Avanti
+Avançar
+Prova senza installare
+Experimentar sem instalar
+Continua a provare
+Continuar a experimentar
+
+# system/kernel/src/gui/mod.rs
+
+justOS si è dovuto fermare
+O justOS teve que parar
+Si è verificato un problema che il sistema non può risolvere da solo.
+Ocorreu um problema que o sistema não pode resolver sozinho.
+Spegni e riaccendi il computer.
+Desligue e ligue de novo o computador.
+
+# system/kernel/src/gui/res.rs
+
+Tramonto
+Pôr do sol
+Notte
+Noite
+
+# system/kernel/src/gui/setup.rs
+
+Layout italiano
+Layout italiano
+Layout tedesco
+Layout alemão
+Layout persiano
+Layout persa
+Scegli la tastiera
+Escolha o teclado
+Potrai cambiarla dopo nelle Impostazioni.
+Você poderá mudá-lo depois em Configurações.
+justOS cerca da solo la rete.
+O justOS procura a rede sozinho.
+Il tuo account
+Sua conta
+Il nome compare sulla scrivania. La password è facoltativa.
+O nome aparece na área de trabalho. A senha é opcional.
+Così il computer si chiama in casa e in rete.
+Assim o computador se chama em casa e na rede.
+Controlla che l'orologio sia giusto.
+Verifique se o relógio está certo.
+Privacy e aggiornamenti
+Privacidade e atualizações
+Decidi che cosa può fare da solo.
+Decida o que ele pode fazer sozinho.
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Tema, tamanhos, barra e fundo: mudam também depois.
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Pareie o telefone: arquivos, notificações e chamadas no computador.
+Scegli i profili
+Escolha os perfis
+Anche più d'uno: i programmi si installano da soli.
+Mais de um: os programas se instalam sozinhos.
+Aggiornamenti automatici
+Atualizações automáticas
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Os apps se atualizam sozinhos, sem pedir cada vez.
+Un breve suono quando appare la scrivania.
+Um som breve quando aparece a área de trabalho.
+Widget sulla scrivania
+Widgets na área de trabalho
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Saudação, calendário e sistema; você os organiza no menu da área de trabalho.
+Password debole: più lunga è meglio
+Senha fraca: quanto mais longa, melhor
+Password discreta
+Senha razoável
+Password buona
+Senha boa
+Nessuna risposta: il cavo è collegato?
+Sem resposta: o cabo está conectado?
+Cerco la rete…
+Buscando a rede…
+Iniziamo
+Vamos começar
+Inizia
+Começar
+Continua senza rete
+Continuar sem rede
+Salta
+Pular
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Agora escreva em letras latinas: Alt+Shift volta ao persa
+Prepariamo il computer in pochi passi.
+Preparamos o computador em poucos passos.
+Ci vuole meno di un minuto.
+Demora menos de um minuto.
+Prova a scrivere qui
+Tente escrever aqui
+Scrivi qualcosa
+Escreva algo
+Ripeti la password
+Repita a senha
+Senza password: chiunque può aprire il computer.
+Sem senha: qualquer um pode abrir o computador.
+Le password non coincidono.
+As senhas não coincidem.
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Letras sem acentos, dígitos e hífens. Veem o roteador, os outros computadores e os programas Linux.
+Anno
+Ano
+Ore
+Horas
+Minuti
+Minutos
+justOS non ha ancora i fusi orari: l'orologio del computer è l'ora locale. Se è sbagliato, correggilo con + e -.
+O justOS ainda não tem fusos horários: o relógio do computador é a hora local. Se estiver errado, corrija com + e -.
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Os apps da Loja veem só a própria pasta: pedem permissão quando precisam de mais (Configurações, Privacidade).
+Tutto pronto, {}!
+Tudo pronto, {}!
+Dispositivo
+Dispositivo
+Impostata
+Definida
+Nessuna rete
+Sem rede
+Non abbinato
+Não pareado
+Profili
+Perfis
+Normali
+Normais
+Resta in basso; le finestre si fermano sopra di lei.
+Fica embaixo; as janelas param acima dela.
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Se afasta sob uma janela: volta com o ponteiro embaixo.
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+O telefone procura o computador na rede de casa: conecte o cabo, depois volte aqui.
+Scrivi questo codice su «{}»
+Digite este código em «{}»
+Così il telefono sa che è proprio questo computer.
+Assim o telefone sabe que é justamente este computador.
+File, notifiche e chiamate del telefono arrivano qui.
+Arquivos, notificações e chamadas do telefone chegam aqui.
+Apri JustOS Link sul telefono
+Abra o JustOS Link no telefone
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Toque «{}» na lista de computadores: aqui aparece um código.
+Puoi farlo anche dopo, dalle Impostazioni.
+Você pode fazer isso também depois, em Configurações.
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Não encontro os perfis no disco: há só o sistema básico.
+Sempre incluso
+Sempre incluído
+Niente da scaricare: è già tutto sul computer.
+Nada para baixar: já está tudo no computador.
+1 programma si installerà da solo, in sottofondo.
+1 programa se instalará sozinho, em segundo plano.
+{} programmi si installeranno da soli, in sottofondo.
+{} programas se instalarão sozinhos, em segundo plano.
+{} Appena c'è la rete.
+{} Assim que houver rede.
+Manca il driver, oppure il computer non ne ha una.
+Falta o driver, ou o computador não tem uma.
+Nessuna connessione
+Sem conexão
+Internet funziona
+A internet funciona
+Rete locale soltanto
+Só rede local
+Il Wi-Fi non è ancora supportato: collega un cavo di rete.
+O Wi-Fi ainda não é suportado: conecte um cabo de rede.
+Puoi continuare anche senza rete: la colleghi più tardi.
+Você pode continuar mesmo sem rede: conecta mais tarde.
+Configurazione
+Configuração
+
+# system/kernel/src/gui/wm.rs
+
+giù
+abaixo
+paggiù
+pág. abaixo
+Su
+Acima
+Giù
+Abaixo
+Sinistra
+Esquerda
+Destra
+Direita
+PagGiù
+Pág. abaixo
+
+# system/kernel/src/install/alongside.rs
+
+il disco di avvio non ha la partizione EFI
+o disco de inicialização não tem a partição EFI
+la partizione EFI esce dal disco
+a partição EFI sai do disco
+nella partizione EFI manca {}
+falta {} na partição EFI
+{} non è valido
+{} não é válido
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+a tabela de partições (GPT) do disco não está íntegra: não a toco
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+a cópia de reserva da GPT não corresponde: corrija antes com o Windows (ou com um programa de partições)
+la GPT riletta non corrisponde: il disco ha problemi
+a GPT relida não corresponde: o disco tem problemas
+il disco è protetto da scrittura
+o disco está protegido contra gravação
+il disco ha settori da {} byte
+o disco tem setores de {} bytes
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+o disco tem partições do tipo antigo (MBR), não GPT
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+agora o justOS iniciou em modo BIOS: reinicie e escolha a entrada UEFI do pendrive
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+o disco não tem uma partição EFI: o que há não inicia em modo UEFI
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+no disco não há espaço livre: crie reduzindo uma partição (no Windows: Gerenciamento de disco, «Reduzir volume»)
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+o espaço livre no disco é {}, são necessários pelo menos {}: crie reduzindo uma partição (no Windows: Gerenciamento de disco, «Reduzir volume»)
+{} non è un disco su cui installare justOS
+{} não é um disco onde instalar o justOS
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+o código de confirmação para {} não é {}: o disco mudou ou o código está errado
+la partizione EFI è sparita
+a partição EFI desapareceu
+la partizione EFI supera il limite LBA a 32 bit
+a partição EFI supera o limite LBA de 32 bits
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: a partição EFI tem {} livres, são necessários cerca de {}
+la GPT del disco non ha più posti per una partizione
+a GPT do disco não tem mais lugares para uma partição
+lo spazio libero esce dal disco
+o espaço livre sai do disco
+controllo della partizione EFI
+verificação da partição EFI
+{} non si ritrova nella partizione EFI
+{} não se encontra na partição EFI
+{}: la dimensione riletta non corrisponde
+{}: o tamanho relido não corresponde
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+o carregador UEFI relido não corresponde: o disco tem problemas
+{} riletto non corrisponde: il disco ha problemi
+{} relido não corresponde: o disco tem problemas
+i caricatori BIOS riletti non corrispondono
+os carregadores BIOS relidos não correspondem
+BOOT.CTL riletto non corrisponde
+BOOT.CTL relido não corresponde
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+um slot de sistema relido não corresponde: o disco tem problemas
+tabella delle partizioni
+tabela de partições
+l'MBR riletto non corrisponde: il disco ha problemi
+o MBR relido não corresponde: o disco tem problemas
+voce di avvio
+entrada de inicialização
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+o justOS está instalado, mas o firmware não aceitou a entrada de inicialização ({}): inicie-o no menu de inicialização do computador escolhendo o arquivo {}
+il disco «{}» è stato scollegato durante l'installazione
+o disco «{}» foi desconectado durante a instalação
+
+# system/kernel/src/install/extra.rs
+
+programmi Linux sul disco di installazione: {}
+programas Linux no disco de instalação: {}
+i programmi Linux non sono aperti
+os programas Linux não estão abertos
+
+# system/kernel/src/install/fat.rs
+
+{}: non è un nome 8.3
+{}: não é um nome 8.3
+la partizione di avvio è piena
+a partição de inicialização está cheia
+una partizione di avvio di {} MiB non può essere FAT16
+uma partição de inicialização de {} MiB não pode ser FAT16
+troppi file nella partizione di avvio
+muitos arquivos na partição de inicialização
+la partizione di avvio non è FAT
+a partição de inicialização não é FAT
+la partizione di avvio non è FAT16
+a partição de inicialização não é FAT16
+la FAT della partizione di avvio gira in tondo
+a FAT da partição de inicialização gira em círculo
+la FAT della partizione di avvio è danneggiata
+a FAT da partição de inicialização está danificada
+un file della partizione di avvio ha meno dati della sua dimensione
+um arquivo da partição de inicialização tem menos dados do que seu tamanho
+{} non c'è nella partizione di avvio
+{} não está na partição de inicialização
+{} è una cartella
+{} é uma pasta
+
+# system/kernel/src/install/fat32.rs
+
+{}: non è un nome breve FAT
+{}: não é um nome curto FAT
+la partizione EFI non è FAT32
+a partição EFI não é FAT32
+la partizione EFI ha settori da {} byte
+a partição EFI tem setores de {} bytes
+la partizione EFI ha un settore di avvio non valido
+a partição EFI tem um setor de inicialização inválido
+la partizione EFI ha una catena di cluster che gira in tondo
+a partição EFI tem uma cadeia de clusters que gira em círculo
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+na partição EFI não há espaço livre suficiente em sequência
+{} c'è già nella partizione EFI, ma non è una cartella
+{} já está na partição EFI, mas não é uma pasta
+{} c'è già nella partizione EFI
+{} já está na partição EFI
+la partizione EFI ha cartelle troppo annidate
+a partição EFI tem pastas aninhadas demais
+
+# system/kernel/src/install/mod.rs
+
+Preparo il disco
+Preparando o disco
+Copio il sistema
+Copiando o sistema
+Copio le applicazioni
+Copiando os aplicativos
+Verifico la copia
+Verificando a cópia
+Ultimi ritocchi
+Últimos ajustes
+{}: non riesco a leggere il settore {} (errore {})
+{}: não consigo ler o setor {} (erro {})
+{}: non riesco a scrivere il settore {} (errore {})
+{}: não consigo escrever o setor {} (erro {})
+{}: il disco non conferma la scrittura (errore {})
+{}: o disco não confirma a gravação (erro {})
+è vuoto
+está vazio
+contiene dati che justOS non riconosce
+contém dados que o justOS não reconhece
+Windows (cifrato con BitLocker)
+Windows (cifrado com BitLocker)
+Linux (cifrato con LUKS)
+Linux (cifrado com LUKS)
+dati di justOS («{}»)
+dados do justOS («{}»)
+dati che justOS non riconosce
+dados que o justOS não reconhece
+contiene solo una partizione di avvio
+contém só uma partição de inicialização
+protetto da scrittura
+protegido contra gravação
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+setores de {} bytes: o justOS vai em discos com setores de 512 ou 4096 bytes
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+setores de 4096 bytes: o computador pode iniciá-lo só em modo UEFI, e agora o justOS iniciou do BIOS
+justOS userà i primi {} dei {} del disco
+o justOS usará os primeiros {} dos {} do disco
+Disco senza nome
+Disco sem nome
+l'immagine del sistema non ha un'intestazione valida
+a imagem do sistema não tem um cabeçalho válido
+l'immagine del sistema è danneggiata
+a imagem do sistema está danificada
+manca {}, che serve all'avvio sicuro
+falta {}, que serve para a inicialização segura
+i caricatori del disco di avvio non sono validi
+os carregadores do disco de inicialização não são válidos
+il disco di avvio non ha il caricatore BIOS di justOS
+o disco de inicialização não tem o carregador BIOS do justOS
+la partizione di avvio finisce prima
+a partição de inicialização termina antes
+manca {}/{}: questa copia di justOS non sa installarsi
+falta {}/{}: esta cópia do justOS não sabe se instalar
+{}: i caricatori non sono validi
+{}: os carregadores não são válidos
+il caricatore UEFI non è valido
+o carregador UEFI não é válido
+un'installazione è già in corso
+uma instalação já está em andamento
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} não é um disco onde instalar o justOS (o disco do sistema em uso nunca é)
+{} non si può usare: {}
+{} não se pode usar: {}
+{}: il disco è troppo piccolo: servono almeno {}
+{}: o disco é muito pequeno: são necessários pelo menos {}
+la partizione di avvio non ha posto
+a partição de inicialização não tem lugar
+non riesco a staccare il volume {}: dal disco: {}
+não consigo desmontar o volume {}: do disco: {}
+inizio del disco
+início do disco
+il disco è troppo piccolo
+o disco é muito pequeno
+partizione di avvio
+partição de inicialização
+controllo della partizione di avvio
+verificação da partição de inicialização
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+o carregador BIOS relido não corresponde: o disco tem problemas
+volume di sistema
+volume do sistema
+il volume scritto non si rilegge
+o volume escrito não se relê
+{}: riletto non è una cartella
+{}: relido não é uma pasta
+{}: il collegamento riletto non corrisponde
+{}: o link relido não corresponde
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: o arquivo relido do disco não corresponde: o disco tem problemas
+controllo del volume
+verificação do volume
+il controllo del volume scritto ha trovato {} problemi
+a verificação do volume escrito encontrou {} problemas
+non riesco ad avviare l'installazione
+não consigo iniciar a instalação
+
+# system/kernel/src/net/wifi.rs
+
+Ricerca della rete…
+Buscando a rede…
+Verifica della password…
+Verificando a senha…
+nome di rete non valido
+nome de rede inválido
+
+# system/kernel/src/sandbox.rs
+
+usare la fotocamera
+usar a câmera
+Microfono
+Microfone
+usare il microfono
+usar o microfone
+Posizione
+Posição
+conoscere la tua posizione
+conhecer sua localização
+usare la rete
+usar a rede
+usare il Bluetooth
+usar o Bluetooth
+Cartella {}
+Pasta {}
+accedere al disco {}:
+acessar o disco {}:
+accedere alla cartella {}
+acessar a pasta {}:
+Consentire a {} di {}?
+Permitir que {} {}?
+Potrà scattare foto e registrare video.
+Poderá tirar fotos e gravar vídeos.
+Potrà registrare l'audio.
+Poderá gravar o áudio.
+Potrà sapere dove si trova il computer.
+Poderá saber onde está o computador.
+Potrà collegarsi a Internet.
+Poderá se conectar à Internet.
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Poderá buscar, parear e conectar dispositivos Bluetooth.
+Potrà mostrarti avvisi sulla scrivania.
+Poderá mostrar avisos na área de trabalho.
+Potrà leggere e cambiare i file che ci sono.
+Poderá ler e mudar os arquivos que há.
+
+# system/kernel/src/store.rs
+
+il catalogo non è disponibile ({})
+o catálogo não está disponível ({})
+il catalogo è danneggiato
+o catálogo está danificado
+il catalogo è vuoto
+o catálogo está vazio
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+O GitHub pede para esperar um pouco antes de buscar de novo
+GitHub ha mandato una risposta illeggibile
+O GitHub enviou uma resposta ilegível
+
+# system/kernel/src/sysupdate.rs
+
+{}: errore del disco ({})
+{}: erro do disco ({})
+non c'è il volume di sistema
+não há o volume do sistema
+il disco di sistema non c'è
+o disco do sistema não existe
+il disco di sistema non ha gli slot di justOS
+o disco do sistema não tem os slots do justOS
+BOOT.CTL è danneggiato
+BOOT.CTL está danificado
+BOOT.CTL non corrisponde al disco
+BOOT.CTL não corresponde ao disco
+questo sistema non è partito da uno slot
+este sistema não iniciou de um slot
+lo slot in uso non ha un'intestazione valida
+o slot em uso não tem um cabeçalho válido
+lo slot in uso è più grande del suo spazio
+o slot em uso é maior que seu espaço
+lo slot in uso è danneggiato sul disco
+o slot em uso está danificado no disco
+sto già cambiando gli slot di sistema
+já estou mudando os slots do sistema
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+este sistema não iniciou de um slot (um CD, ou um disco sem slots)
+questa versione è ancora in prova: riprova tra qualche secondo
+esta versão ainda está em teste: tente de novo em alguns segundos
+non è un'immagine di sistema di justOS
+não é uma imagem de sistema do justOS
+l'immagine di sistema è troncata
+a imagem do sistema está truncada
+l'immagine di sistema è danneggiata
+a imagem do sistema está danificada
+l'immagine ({}) non entra nello slot ({})
+a imagem ({}) não cabe no slot ({})
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+o slot relido do disco não corresponde: o disco tem problemas
+l'intestazione dello slot non si rilegge
+o cabeçalho do slot não se relê
+non c'è nessun cambio in attesa
+não há nenhuma mudança em espera
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+esta versão ainda está em teste: se não funcionar, o justOS volta sozinho
+nell'altro slot non c'è una versione che ha funzionato
+no outro slot não há uma versão que funcionou
+La nuova versione non è partita: justOS è tornato alla {}.
+A nova versão não iniciou: o justOS voltou para a {}.
+
+# system/libs/justsetup/src/manifest.rs
+
+manca il segno =
+falta o sinal =
+order non è un numero
+order não é um número
+nome di pacchetto non valido: {}
+nome de pacote inválido: {}
+id {} già usato
+id {} já usado
+serve un solo profilo con required=yes
+é preciso um único perfil com required=yes
+
+# system/libs/justsetup/src/oobe.rs
+
+Benvenuto
+Bem-vindo
+Account
+Conta
+Profilo
+Perfil
+Scrivi il tuo nome.
+Escreva seu nome.
+Le due password non sono uguali.
+As duas senhas não são iguais.
+Dai un nome al computer.
+Dê um nome ao computador.
+
+# system/libs/justsetup/src/plan.rs
+
+Profili pronti
+Perfis prontos
+Un programma non si è installato
+Um programa não se instalou
+{} programmi non si sono installati
+{} programas não se instalaram
+Installo {} di {}
+Instalando {} de {}
+In attesa: {} di {}
+Em espera: {} de {}
+
+# system/libs/justshell/src/filesearch.rs
+
+Tutti i tipi
+Todos os tipos
+Cartelle
+Pastas
+Archivi
+Arquivos
+Codice
+Código
+
+# system/libs/justshell/src/widgets.rs
+
+Saluto
+Saudação
+Eventi
+Eventos
+Il saluto e la data
+A saudação e a data
+Oggi, o tutto il mese
+Hoje, ou o mês todo
+Memoria, rete e da quanto è acceso
+Memória, rede e há quanto está ligado
+Il brano che suona, con i comandi
+A faixa que toca, com os controles
+L'ultima nota
+A última nota
+Le cose da fare
+As coisas a fazer
+La carica della batteria
+A carga da bateria
+Lo spazio libero dei dischi
+O espaço livre dos discos
+Le app di una cartella del launchpad
+Os apps de uma pasta do launchpad
+Il widget di un'app
+O widget de um app
+Piccolo
+Pequeno
+Medio
+Médio
+Grande
+Grande
+Grande
+# system/libs/justwifi/src/sta.rs
+
+rete non trovata
+rede não encontrada
+serve la password
+é preciso a senha
+tipo di rete non supportato
+tipo de rede não suportado
+rifiutato dal router (stato {})
+recusado pelo roteador (estado {})
+il router non risponde
+o roteador não responde
+disconnesso dal router (motivo {})
+desconectado do roteador (motivo {})
+il certificato del server non è quello atteso
+o certificado do servidor não é o esperado
+il server di autenticazione non risponde come dovrebbe
+o servidor de autenticação não responde como deveria
+
+# system/kernel/src/appupdate.rs
+
+Pacchetti Debian: {}.
+Pacotes Debian: {}.
+Pacchetti Debian: {} e altri {}.
+Pacotes Debian: {} e outros {}.
+richiesta sconosciuta
+requisição desconhecida
+scarico {}%
+baixando {}%
+
+# system/kernel/src/bt/a2dp.rs
+
+nessuno stream SBC libero sul dispositivo
+nenhum stream SBC livre no dispositivo
+configurazione audio rifiutata (codice {})
+configuração de áudio recusada (código {})
+collegamento audio perso
+conexão de áudio perdida
+
+# system/kernel/src/bt/classic.rs
+
+autenticazione rifiutata (codice {})
+autenticação recusada (código {})
+tempo scaduto
+tempo esgotado
+cifratura rifiutata (codice {})
+cifragem recusada (código {})
+
+# system/kernel/src/bt/l2cap.rs
+
+collegamento perso
+conexão perdida
+
+# system/kernel/src/bt/mod.rs
+
+tastiera e mouse
+teclado e mouse
+nessun adattatore Bluetooth
+nenhum adaptador Bluetooth
+
+# system/kernel/src/bt/smp.rs
+
+codice sbagliato
+código errado
+associazione rifiutata (codice {})
+pareamento recusado (código {})
+chiave troppo corta
+chave muito curta
+cifratura: tempo scaduto
+cifragem: tempo esgotado
+
+# system/kernel/src/connect/mod.rs
+
+nessun telefono connesso
+nenhum telefone conectado
+testo troppo lungo
+texto muito longo
+Ricevuto {} in Scaricati
+Recebido {} em Downloads
+
+# system/kernel/src/gui/apps/about.rs
+
+{} ({} libera)
+{} ({} livre)
+, collegata
+, conectada
+Attivo (UEFI Secure Boot)
+Ativo (UEFI Secure Boot)
+justOS {}\nDispositivo: {}\n
+justOS {}\nDispositivo: {}\n
+\nDischi:\n
+Discos:
+\nDispositivi:\n
+Dispositivos:
+senza driver
+sem driver
+Versione {}
+Versão {}
+Dispositivo: {}
+Dispositivo: {}
+ · sola lettura
+ · somente leitura
+{} dispositivi, 1 senza driver
+{} dispositivos, 1 sem driver
+{} dispositivi, {} senza driver
+{} dispositivos, {} sem driver
+Nessun driver: {}
+Nenhum driver: {}
+Driver: {}
+Driver: {}
+Controllo…
+Verificando…
+Chiedo a GitHub l'ultima versione.
+Perguntando ao GitHub a última versão.
+Installa {}
+Instalar {}
+Scarico… {}%
+Baixando… {}%
+Installo… {}%
+Instalando… {}%
+
+# system/kernel/src/gui/apps/btpair.rs
+
+Associare {}?
+Parear {}?
+
+# system/kernel/src/gui/apps/calculator.rs
+
+Aggiungi (M+)
+Adicionar (M+)
+
+# system/kernel/src/gui/apps/calendar.rs
+
+altri {}
+outros {}
+
+# system/kernel/src/gui/apps/camera.rs
+
+Salvata in Immagini › Rullino
+Salva em Imagens › Rolo
+
+# system/kernel/src/gui/apps/clock.rs
+
+stessa ora
+mesma hora
+tra {} min
+em {} min
+tra {} h
+em {} h
+tra {} h {} min
+em {} h {} min
+Qui · {}
+Aqui · {}
+I giri compaiono qui (L o Invio mentre corre).
+As voltas aparecem aqui (L ou Enter enquanto corre).
+Suona alle {}:{}
+Toca às {}:{}
+Scegli quanto e premi Avvia
+Escolha quanto e pressione Iniciar
+Altro: 7:30, 90 o 1:15:00
+Outro: 7:30, 90 ou 1:15:00
+
+# system/kernel/src/gui/apps/connect.rs
+
+nessuna rete
+sem rede
+batteria {}% in carica
+bateria {}% carregando
+batteria {}%
+bateria {}%
+
+# system/kernel/src/gui/apps/debinst.rs
+
+{} (aggiornato)
+{} (atualizado)
+Leggo i pacchetti…
+Lendo os pacotes…
+altri pacchetti
+outros pacotes
+Preparo…
+Preparando…
+
+# system/kernel/src/gui/apps/disks.rs
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · partições: {}
+
+# system/kernel/src/gui/apps/files.rs
+
+Programma Windows
+Programa Windows
+Pacchetto Debian
+Pacote Debian
+{} byte
+{} bytes
+Invio apre · Spazio chiude
+Enter abre · Espaço fecha
+Invia a {}
+Enviar para {}
+Cerco…
+Buscando…
+1 risultato
+1 resultado
+{} risultati
+{} resultados
+
+# system/kernel/src/gui/apps/monitor.rs
+
+{} app · {} programmi
+{} apps · {} programas
+{} app aperte · {} programmi · {} thread
+{} apps abertas · {} programas · {} threads
+1 disco
+1 disco
+{} dischi
+{} discos
+
+# system/kernel/src/gui/apps/music.rs
+
+1 minuto
+1 minuto
+{} ore e {} minuti
+{} horas e {} minutos
+{} minuti
+{} minutos
+Nessun brano contiene «{}».
+Nenhuma faixa contém «{}».
+
+# system/kernel/src/gui/apps/notes.rs
+
+Bem-vindo.txt
+Bem-vindo.txt
+Ultimi 7 giorni
+Últimos 7 dias
+Ultimi 30 giorni
+Últimos 30 dias
+Nessuna nota contiene «{}».
+Nenhuma nota contém «{}».
+Eliminare «{}»?
+Excluir «{}»?
+
+# system/kernel/src/gui/apps/osk.rs
+
+Alt Gr
+Alt Gr
+Alt Gr
+# system/kernel/src/gui/apps/paint.rs
+
+ — modificato
+ — modificado
+{} × {} pixel
+{} × {} pixels
+
+# system/kernel/src/gui/apps/photos.rs
+
+Aggiunta alle Preferite
+Adicionada aos Favoritos
+Tolta dalle Preferite
+Removida dos Favoritos
+1 foto
+1 foto
+{} foto
+{} fotos
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Coloque imagens (PNG, JPEG, GIF, QOI) em Imagens, Área de trabalho ou Downloads.
+
+# system/kernel/src/gui/apps/prefs.rs
+
+Indirizzo IP
+Endereço IP
+Rete e Wi-Fi
+Rede e Wi-Fi
+Nessuna scheda Wi-Fi trovata.
+Nenhuma placa Wi-Fi encontrada.
+Nessuna rete trovata.
+Nenhuma rede encontrada.
+In rete: {}
+Na rede: {}
+Nessuna scheda audio trovata.
+Nenhuma placa de áudio encontrada.
+Finestre e barra cambiano subito, senza animazioni
+Janelas e barra mudam imediatamente, sem animações
+Scarico justOS {}
+Baixando justOS {}
+Installo justOS {}
+Instalando justOS {}
+Nessun adattatore Bluetooth trovato.
+Nenhum adaptador Bluetooth encontrado.
+Nessun dispositivo.
+Nenhum dispositivo.
+Quelli associati e quelli trovati compaiono qui.
+Os pareados e os encontrados aparecem aqui.
+Nessuna app l'ha chiesto.
+Nenhum app pediu.
+Torna a Privacy
+Voltar para Privacidade
+Monitor {}
+Monitor {}
+Nessuna impostazione trovata.
+Nenhuma configuração encontrada.
+
+# system/kernel/src/gui/apps/recorder.rs
+
+Salvata in Musica › Registrazioni
+Salva em Música › Gravações
+
+# system/kernel/src/gui/apps/reminders.rs
+
+1 completato
+1 concluído
+{} completati
+{} concluídos
+Tra 7 giorni
+Em 7 dias
+
+# system/kernel/src/gui/apps/search.rs
+
+Processore, memoria, versione
+Processador, memória, versão
+
+# system/kernel/src/gui/apps/share.rs
+
+In attesa…
+Aguardando…
+Invio…
+Enviando…
+Codice {} {}
+Código {} {}
+e altri {}
+e outros {}
+
+# system/kernel/src/gui/apps/store.rs
+
+oggi alle {}:{}
+hoje às {}:{}
+{}/{} alle {}:{}
+{}/{} às {}:{}
+Programmi Linux e Windows dai progetti open source
+Programas Linux e Windows dos projetos de código aberto
+{} installata
+{} instalada
+Versione {} (prima {})
+Versão {} (antes {})
+Scarico…
+Baixando…
+Ultima versione {}
+Última versão {}
+Vuoi installarla?
+Quer instalá-la?
+
+# system/kernel/src/gui/apps/textedit.rs
+
+Scrivi qui…
+Escreva aqui…
+Senza titolo.txt
+Sem título.txt
+Trova…
+Buscar…
+Sostituisci…
+Substituir…
+{} — modificato
+{} — modificado
+
+# system/kernel/src/gui/apps/viewer.rs
+
+{} × {} pixel · 
+{} × {} pixels · 
+
+# system/kernel/src/gui/apps/welcome.rs
+
+Task Manager (Ctrl+Maiusc+Esc)
+Gerenciador de tarefas (Ctrl+Shift+Esc)
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+Cronologia appunti (Win+V)
+Histórico da área de transferência (Win+V)
+Dischi NTFS e chiavette
+Discos NTFS e pendrives
+
+# system/kernel/src/gui/apps/winprep.rs
+
+circa 1 minuto
+cerca de 1 minuto
+circa {} minuti
+cerca de {} minutos
+
+# system/kernel/src/gui/desktop.rs
+
+Installazione in corso…
+Instalação em andamento…
+Modifica i widget…
+Editar os widgets…
+
+# system/kernel/src/gui/desktop/keys.rs
+
+Just+Sinistra, Destra
+Just+Esquerda, Direita
+Just+Spazio
+Just+Espaço
+Alt+Tab
+Alt+Tab
+Alt+F4
+Alt+F4
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+Just+Maiusc+S
+Just+Shift+S
+
+# system/kernel/src/gui/desktop/shell.rs
+
+Negozio…
+Loja…
+Desktop e finestre (F3)
+Desktop e janelas (F3)
+Riavvia…
+Reiniciar…
+Riavvia in Windows
+Reiniciar no Windows
+Spegni…
+Desligar…
+Invio incolla · Canc toglie
+Enter cola · Del remove
+{} copiato negli appunti.
+{} copiado para a área de transferência.
+1 app
+1 app
+{} app
+{} apps
+Connessione…
+Conectando…
+1 in pausa
+1 em pausa
+In pausa · {}
+Em pausa · {}
+1 notifica
+1 notificação
+{} notifiche
+{} notificações
+Nessun adattatore Wi-Fi
+Nenhum adaptador Wi-Fi
+Nessun adattatore Bluetooth
+Nenhum adaptador Bluetooth
+Aggiorno i programmi Windows
+Atualizando os programas Windows
+Preparo i programmi Windows
+Preparando os programas Windows
+«{}» e altri {}
+«{}» e outros {}
+Puoi riprovare ({})
+Você pode tentar de novo ({})
+Ultimi ritocchi…
+Últimos ajustes…
+Sveglia · {}
+Despertador · {}
+
+# system/kernel/src/gui/desktop/widgets.rs
+
+Chiavetta · {}
+Pendrive · {}
+1 aggiornamento
+1 atualização
+{} aggiornamenti
+{} atualizações
+Liberi {}
+Livres {}
+Ora puoi scollegarla.
+Agora você pode desconectá-la.
+in carica
+carregando
+{} liberi
+{} livres
+Altre {}
+Outras {}
+
+# system/kernel/src/gui/installer.rs
+
+dalla chiavetta USB
+do pendrive USB
+dalla chiavetta
+do pendrive
+dalla scheda
+do cartão
+nessuna partizione
+nenhuma partição
+1 partizione
+1 partição
+{} partizioni
+{} partições
+Mancano circa {} minuti
+Faltam cerca de {} minutos
+scheda SD
+cartão SD
+Installa justOS sul computer
+Instalar o justOS no computador
+{} · {} · {} liberi
+{} · {} · {} livres
+Sul disco «{}» · {} · {}
+No disco «{}» · {} · {}
+Installare accanto?
+Instalar ao lado?
+Installo justOS
+Instalando o justOS
+Installa justOS
+Instalar o justOS
+
+# system/kernel/src/gui/setup.rs
+
+Connesso · indirizzo {} (DHCP)
+Conectado · endereço {} (DHCP)
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Agora escreva em persa: Alt+Shift passa para letras latinas
+Benvenuto in justOS
+Bem-vindo ao justOS
+Password (facoltativa)
+Senha (opcional)
+Nome in rete: {}
+Nome na rede: {}
+Sfondo · {}
+Plano de fundo · {}
+Controllo Internet…
+Verificando a Internet…
+
+# system/kernel/src/gui/wm.rs
+
+Alt+
+Alt+
+Maiusc+
+Shift+
+
+# system/kernel/src/install/alongside.rs
+
+partizione EFI
+partição EFI
+
+# system/kernel/src/install/extra.rs
+
+programmi Linux: {}: {}
+programas Linux: {}: {}
+
+# system/kernel/src/install/fat.rs
+
+{}: percorso vuoto
+{}: caminho vazio
+
+# system/kernel/src/install/mod.rs
+
+altri dati
+outros dados
+dati ({} «{}»)
+dados ({} «{}»)
+dati ({})
+dados ({})
+troppo piccolo: servono almeno {}
+muito pequeno: são necessários pelo menos {}
+caricatore BIOS
+carregador BIOS
+
+# system/kernel/src/sandbox.rs
+
+Disco {}:
+Disco {}:
+Disco {}:
+# system/libs/justsetup/src/manifest.rs
+
+riga {}: {}
+linha {}: {}
+required vale yes o no
+required vale yes ou no
+chiave sconosciuta: {}
+chave desconhecida: {}
+manca {}
+falta {}
+
+# system/libs/justshell/src/widgets.rs
+
+I prossimi eventi
+Os próximos eventos
+
+# system/libs/justwifi/src/sta.rs
+
+password errata
+senha errada
+
+# system/kernel/src/gui/apps/clock.rs
+
+In corso · {} giri
+Em andamento · {} voltas
+Fermo · {} giri
+Parado · {} voltas
+
+# system/kernel/src/gui/apps/files.rs
+
+{} trovati…
+{} encontrados…
+
+# system/kernel/src/gui/apps/prefs.rs
+
+Trovati {} dispositivi
+Encontrados {} dispositivos
+
+# system/kernel/src/gui/apps/textedit.rs
+
+{} trovati
+{} encontrados
+
+# system/kernel/src/gui/apps/viewer.rs
+
+Immagine PNG
+Imagem PNG
+Immagine JPEG
+Imagem JPEG
+Immagine GIF
+Imagem GIF
+Immagine QOI
+Imagem QOI
+
+Nuovo file
+Novo arquivo

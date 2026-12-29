@@ -516,6 +516,7 @@ impl Setup {
             justlang::Lang::It => Layout::It,
             justlang::Lang::En => Layout::Us,
             justlang::Lang::De => Layout::De,
+            justlang::Lang::Pt => Layout::Us,
         });
     }
 
@@ -1315,6 +1316,7 @@ fn welcome_in_language() {
         justlang::Lang::It => return,
         justlang::Lang::En => "en",
         justlang::Lang::De => "de",
+        justlang::Lang::Pt => "pt",
     };
     let (Ok(home), Ok(src)) = (fs::abs("sys:/home/welcome.txt"), fs::abs(&format!("sys:/system/welcome/{lang}.txt"))) else { return };
     let Ok(text) = fs::read_file(&src) else { return };

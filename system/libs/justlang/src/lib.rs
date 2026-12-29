@@ -39,10 +39,11 @@ pub enum Lang {
     It,
     En,
     De,
+    Pt,
 }
 
 impl Lang {
-    pub const ALL: [Lang; 3] = [Lang::En, Lang::It, Lang::De];
+    pub const ALL: [Lang; 4] = [Lang::En, Lang::It, Lang::De, Lang::Pt];
 
     /// Its code in the settings and in Linux's locale names ("en").
     pub fn code(self) -> &'static str {
@@ -50,6 +51,7 @@ impl Lang {
             Lang::It => "it",
             Lang::En => "en",
             Lang::De => "de",
+            Lang::Pt => "pt",
         }
     }
 
@@ -63,6 +65,7 @@ impl Lang {
             Lang::It => "Italiano",
             Lang::En => "English",
             Lang::De => "Deutsch",
+            Lang::Pt => "Português",
         }
     }
 
@@ -72,6 +75,7 @@ impl Lang {
             Lang::It => "it_IT.UTF-8",
             Lang::En => "en_US.UTF-8",
             Lang::De => "de_DE.UTF-8",
+            Lang::Pt => "pt_BR.UTF-8",
         }
     }
 
@@ -80,6 +84,7 @@ impl Lang {
             Lang::It => "",
             Lang::En => include_str!("en.txt"),
             Lang::De => include_str!("de.txt"),
+            Lang::Pt => include_str!("pt.txt"),
         }
     }
 
@@ -90,13 +95,14 @@ impl Lang {
 
 static CURRENT: AtomicU8 = AtomicU8::new(Lang::It as u8);
 static RAW: AtomicBool = AtomicBool::new(false);
-static CATALOGS: [AtomicPtr<Catalog>; 3] = [AtomicPtr::new(core::ptr::null_mut()), AtomicPtr::new(core::ptr::null_mut()), AtomicPtr::new(core::ptr::null_mut())];
+static CATALOGS: [AtomicPtr<Catalog>; 4] = [AtomicPtr::new(core::ptr::null_mut()), AtomicPtr::new(core::ptr::null_mut()), AtomicPtr::new(core::ptr::null_mut()), AtomicPtr::new(core::ptr::null_mut())];
 
 /// The language of the interface now.
 pub fn current() -> Lang {
     match CURRENT.load(Ordering::Relaxed) {
         1 => Lang::En,
         2 => Lang::De,
+        3 => Lang::Pt,
         _ => Lang::It,
     }
 }
@@ -286,6 +292,9 @@ const EN_MONTHS: [&str; 12] =
 const DE_DAYS: [&str; 7] = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 const DE_MONTHS: [&str; 12] =
     ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+const PT_DAYS: [&str; 7] = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"];
+const PT_MONTHS: [&str; 12] =
+    ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 
 /// The name of a day of the week (0 Monday) in the language of the
 /// interface, lower case in Italian as the sources write it.
@@ -294,6 +303,7 @@ pub fn weekday(i: usize) -> &'static str {
         Lang::It => IT_DAYS[i % 7],
         Lang::En => EN_DAYS[i % 7],
         Lang::De => DE_DAYS[i % 7],
+        Lang::Pt => PT_DAYS[i % 7],
     }
 }
 
@@ -314,6 +324,7 @@ pub fn at() -> &'static str {
         Lang::It => "alle",
         Lang::En => "at",
         Lang::De => "um",
+        Lang::Pt => "às",
     }
 }
 
@@ -323,12 +334,13 @@ pub fn month(i: usize) -> &'static str {
         Lang::It => IT_MONTHS[i % 12],
         Lang::En => EN_MONTHS[i % 12],
         Lang::De => DE_MONTHS[i % 12],
+        Lang::Pt => PT_MONTHS[i % 12],
     }
 }
 
 /// Apps whose Italian name is also a word the catalog translates otherwise:
 /// "File" is the app (Files, Dateien) and the File menu (File, Datei).
-const APP_NAMES: [(&str, &str, &str); 1] = [("File", "Files", "Dateien")];
+const APP_NAMES: [(&str, &str, &str, &str); 1] = [("File", "Files", "Dateien", "Arquivos")];
 
 /// The name of a built-in app in the language of the interface, for the
 /// few whose name the catalog would translate as another word; any other
@@ -339,6 +351,7 @@ pub fn app_name(it: &str) -> &str {
             Lang::It => a.0,
             Lang::En => a.1,
             Lang::De => a.2,
+            Lang::Pt => a.3,
         },
         None => it,
     }
@@ -359,6 +372,7 @@ fn dates(lang: Lang, s: &str) -> Option<String> {
         Lang::It => return None,
         Lang::En => (&EN_DAYS, &EN_MONTHS),
         Lang::De => (&DE_DAYS, &DE_MONTHS),
+        Lang::Pt => (&PT_DAYS, &PT_MONTHS),
     };
     // The words and what is between them.
     let mut tokens: Vec<(&str, bool)> = Vec::new();
@@ -556,7 +570,7 @@ mod tests {
 
     #[test]
     fn catalogs_parse() {
-        for lang in [Lang::En, Lang::De] {
+        for lang in [Lang::En, Lang::De, Lang::Pt] {
             let c = parse(lang.catalog_text());
             // Every translation keeps the parts of its text.
             for p in &c.patterns {

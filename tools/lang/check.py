@@ -194,7 +194,7 @@ def texts():
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("en", "de"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("en", "de", "pt"):
         sys.exit(__doc__)
     lang = sys.argv[1]
     path, done, listed = catalog(lang)

@@ -6516,3 +6516,6 @@ Too many tabs open
 
 Un programma è in corso: chiudi ancora per fermarlo
 A program is running: close again to stop it
+
+Nuovo file
+New file

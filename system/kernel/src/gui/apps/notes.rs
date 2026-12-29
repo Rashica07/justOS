@@ -156,6 +156,10 @@ impl Notes {
                         "Willkommen.txt",
                         "Willkommen in Notizen\n\nSchreib hier deine Ideen auf: Die erste Zeile wird zum Titel und alles speichert sich von selbst.\n\nEin paar Tastenkürzel:\n• Strg+N eine neue Notiz\n• Strg+F alle Notizen durchsuchen\n• Strg+L eine Aufzählung\n• Strg+P die Notiz oben anheften\n",
                     ),
+                    justlang::Lang::Pt => (
+                        "Bem-vindo.txt",
+                        "Bem-vindo ao Notas\n\nEscreva suas ideias aqui: a primeira linha vira o título e tudo se salva sozinho.\n\nAlguns atalhos:\n• Ctrl+N uma nota nova\n• Ctrl+F buscar em todas as notas\n• Ctrl+L uma lista com marcadores\n• Ctrl+P fixar a nota no topo\n",
+                    ),
                 };
                 let _ = fs::write_file(&p.join(name), text.as_bytes());
             }

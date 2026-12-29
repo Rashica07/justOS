@@ -6519,3 +6519,6 @@ Zu viele Tabs offen
 
 Un programma è in corso: chiudi ancora per fermarlo
 Ein Programm läuft: erneut schließen, um es zu beenden
+
+Nuovo file
+Neue Datei
