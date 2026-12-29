@@ -240,3 +240,4 @@ password pin sicurezza account
 privacy permessi permissions
 contrasto elevato lente ingrandimento interfaccia grande accessibility
 movimento animazioni reduce motion
+Bem-vindo ao Notas\n\nEscreva suas ideias aqui: a primeira linha vira o título e tudo se salva sozinho.\n\nAlguns atalhos:\n• Ctrl+N uma nota nova\n• Ctrl+F buscar em todas as notas\n• Ctrl+L uma lista com marcadores\n• Ctrl+P fixar a nota no topo\n

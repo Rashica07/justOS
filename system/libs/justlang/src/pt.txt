@@ -3801,3 +3801,1289 @@ Imagem QOI
 
 Nuovo file
 Novo arquivo
+
+# system/kernel/src/gui/apps/connect.rs
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Abra o JustOS Link no telefone, na mesma rede Wi-Fi, e toque neste computador.
+
+Accendi Link per collegare un telefono.
+Ligue o Link para conectar um telefone.
+
+Dal browser: http://{}:{} · app: justos.dev/link
+Pelo navegador: http://{}:{} · app: justos.dev/link
+
+L'app per Android: justos.dev/link
+O app para Android: justos.dev/link
+
+# system/kernel/src/gui/apps/photos.rs
+
+Questa foto non si può modificare
+Esta foto não pode ser editada
+
+Gli sfondi di sistema non si eliminano
+Os papéis de parede do sistema não podem ser excluídos
+
+Nel Cestino
+Movida para a Lixeira
+
+Copia salvata
+Cópia salva
+
+# system/kernel/src/gui/apps/photos/edit.rs
+
+Libero
+Livre
+
+Luce
+Luz
+
+Contrasto
+Contraste
+
+Calore
+Calor
+
+Salva una copia
+Salvar uma cópia
+
+manca la memoria
+falta memória
+
+Ruota e specchia
+Girar e espelhar
+
+Ritaglia
+Recortar
+
+Ripristina
+Redefinir
+
+la foto non si legge
+não foi possível ler a foto
+
+la foto è cambiata nel frattempo
+a foto mudou nesse meio-tempo
+
+# system/kernel/src/gui/apps/terminal.rs
+
+Troppe schede aperte
+Abas demais abertas
+
+Un programma è in corso: chiudi ancora per fermarlo
+Um programa está em execução: feche de novo para pará-lo
+
+# system/kernel/src/gui/desktop/wheel.rs
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Pressione Shift para converter, Ctrl para as ferramentas, Alt para as ações
+
+Niente per questi file
+Nada para estes arquivos
+
+Percorso copiato
+Caminho copiado
+
+Non c'è abbastanza memoria.
+Não há memória suficiente.
+
+il file non c'è più
+o arquivo não existe mais
+
+{} è nel cestino.
+{} está na lixeira.
+
+{} elementi sono nel cestino.
+{} itens estão na lixeira.
+
+{} ha una copia accanto.
+{} tem uma cópia ao lado.
+
+Fatti {} file.
+{} arquivos prontos.
+
+l'audio non si legge
+não foi possível ler o áudio
+
+è troppo lungo per la memoria libera
+é longo demais para a memória livre
+
+il volume è già al massimo
+o volume já está no máximo
+
+non c'è testo da leggere
+não há texto para ler
+
+è già compatta così
+já está compacta assim
+
+la foto è troppo grande
+a foto é grande demais
+
+la foto non si legge, o è troppo grande
+não foi possível ler a foto, ou ela é grande demais
+
+è troppo grande per la memoria libera
+é grande demais para a memória livre
+
+ci sono troppe cartelle una dentro l'altra
+há pastas demais uma dentro da outra
+
+non è un archivio che si legge, o è troppo grande
+não é um arquivo compactado legível, ou é grande demais
+
+# system/kernel/src/gui/shots.rs
+
+Manca la memoria
+Falta memória
+
+# system/kernel/src/net/wifi.rs
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi desligado pelo botão do computador
+
+la scheda Wi-Fi si è fermata
+a placa Wi-Fi parou
+
+I calcoli fatti compaiono qui:
+Os cálculos feitos aparecem aqui:
+
+{} elementi
+{} itens
+
+{} elementi eliminati.
+{} itens excluídos.
+
+Ingrandisci, ripristina
+Maximizar, restaurar
+
+Scrivi lettere, tesi e documenti Word.
+Escreva cartas, trabalhos e documentos do Word.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O processador de texto do LibreOffice: abre e salva documentos do Microsoft Word (.docx, .doc) e OpenDocument, com estilos, tabelas, imagens e PDF. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Ritocca foto e disegna, come Photoshop.
+Retoque fotos e desenhe, como no Photoshop.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O GIMP 3 edita fotos e imagens: camadas, máscaras, filtros, pincéis, texto; abre arquivos do Photoshop (.psd). Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Gráficos vetoriais: logotipos, ícones, ilustrações.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O Inkscape desenha em vetor e salva em SVG, PDF e PNG, como o Illustrator. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Modellazione, animazione e rendering in 3D.
+Modelagem, animação e renderização em 3D.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+O Blender 5.2 LTS modela, esculpe, anima e renderiza em 3D (EEVEE e Cycles), com nós, simulações e edição de vídeo. É a versão oficial de blender.org, verificada pela soma SHA-256; desenha com o processador (Mesa llvmpipe), por isso funciona mesmo sem placa de vídeo. Com o EEVEE são necessários pelo menos 4 GB de memória.
+
+Apre le app Android (.apk) con un doppio clic.
+Abre apps Android (.apk) com um duplo clique.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Instala o Android Translation Layer: o runtime do Android (ART) com o framework reescrito sobre o GTK 4, assim cada app Android abre em uma janela do justOS como os outros. Depois da instalação, um duplo clique em um arquivo .apk o abre. Vem dos pacotes do Alpine Linux, verificados pelas assinaturas deles. Muitos apps usam partes do Android que ainda não existem: esses fecham com uma mensagem.
+
+Cerca gli accordi, trasponili e suona.
+Busque cifras, transponha e toque.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+O app da JustApps para quem toca, no justOS: busca as cifras de uma música no Ultimate Guitar e no Accordi e Spartiti, mostra sobre a letra, transpõe (tom e capotraste), escreve em C D E ou em Dó Ré Mi e guarda as músicas em uma biblioteca. É escrito em justScript: a Loja o baixa da pasta justos/ do repositório dele.
+
+Le clip migliori di una live, dalla chat.
+Os melhores clipes de uma live, a partir do chat.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Cole o link de um vídeo da Twitch: o JustClip lê o chat, encontra os momentos em que ele explode (risadas, hype, emojis, maiúsculas) e faz clipes horizontais ou verticais com o FFmpeg, que a Loja instala. É escrito em justScript: a Loja o baixa da pasta justos/ do repositório dele.
+
+Converti video, audio, immagini e documenti.
+Converta vídeos, áudio, imagens e documentos.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Escolha um arquivo e o formato desejado: o JustConvert usa o FFmpeg para áudio e vídeo, o ImageMagick para imagens, o Pandoc e o LibreOffice para documentos, e converte JSON e CSV sozinho. Ele diz quais programas faltam e a Loja os instala. É escrito em justScript: a Loja o baixa da pasta justos/ do repositório dele.
+
+Un assistente AI che lavora nei tuoi progetti.
+Um assistente de IA que trabalha nos seus projetos.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Peça ao JustCode para ler, escrever ou corrigir os arquivos de um projeto: ele usa o modelo que você preferir (Gemini, Groq, OpenRouter, OpenAI ou um servidor compatível) com a sua chave, e cada alteração e comando passa por você antes. É escrito em justScript: a Loja o baixa da pasta justos/ do repositório dele.
+
+La posta elettronica, con calendario e rubrica.
+E-mail, com calendário e contatos.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O Thunderbird lê e escreve e-mails de qualquer conta (Gmail, Outlook, a sua), com filtros, calendário e contatos. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Legge PDF e documenti da stampare.
+Lê PDFs e documentos para imprimir.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O Evince abre PDF, PostScript, DjVu e quadrinhos (.cbz), com busca, marcadores e anotações. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Planilhas leves, abre arquivos do Excel.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O Gnumeric é uma planilha rápida: fórmulas, gráficos, abre e salva arquivos do Excel (.xlsx, .xls). Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Appunti a mano e firme sui PDF.
+Anotações à mão e assinaturas em PDFs.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O Xournal++ faz anotações à mão livre e escreve ou assina sobre PDFs. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Un editor di testo semplice e veloce.
+Um editor de texto simples e rápido.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O Mousepad abre e edita arquivos de texto, com abas, busca e cores para código. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Un ambiente per scrivere codice, leggero.
+Um ambiente leve para escrever código.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O Geany escreve código em dezenas de linguagens, com cores, autocompletar e compilação. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Trasferisce file con FTP e SFTP.
+Transfere arquivos por FTP e SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O FileZilla conecta o computador a um servidor FTP, FTPS ou SFTP e copia arquivos nos dois sentidos. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Controlla da qui un altro computer.
+Controle outro computador daqui.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O Remmina abre a área de trabalho de outro computador com RDP (Windows), VNC ou SSH. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Guarda le foto, veloce.
+Veja fotos, rápido.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O Ristretto mostra as imagens de uma pasta uma após a outra, em tela cheia ou em miniaturas. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Oltre ottanta solitari con le carte.
+Mais de oitenta jogos de paciência com cartas.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider e outros oitenta jogos de paciência. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Cerca testo in migliaia di file, velocissimo.
+Busque texto em milhares de arquivos, muito rápido.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+O ripgrep busca uma expressão regular em todos os arquivos de uma pasta, respeitando o .gitignore. Exemplo: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Encontre arquivos e pastas pelo nome.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+Uma alternativa simples e rápida ao find. Exemplo: fd .txt
+
+Mostra i file con i colori della sintassi.
+Mostra arquivos com as cores da sintaxe.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Como o cat, mas com destaque de sintaxe e números de linha. Exemplo: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Visualizador hexadecimal colorido.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Mostra o conteúdo binário de um arquivo em hexadecimal, com cores por tipo de byte.
+
+Trova e sostituisci, facile.
+Localizar e substituir, fácil.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Substitui texto em arquivos com uma sintaxe simples. Exemplo: sd velho novo arquivo.txt
+
+Ricerca approssimata interattiva.
+Busca aproximada interativa.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Filtra listas de texto enquanto você digita. Exemplo: fzf --filter nota < lista.txt
+
+Il coltellino svizzero per il JSON.
+O canivete suíço do JSON.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Lê, filtra e transforma dados JSON pela linha de comando.
+
+jq per YAML, JSON e XML.
+jq para YAML, JSON e XML.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Lê e edita arquivos YAML, JSON, XML e TOML.
+
+Richieste web dal terminale.
+Requisições web pelo terminal.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Um cliente HTTP amigável: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Leia Markdown no terminal.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Mostra arquivos Markdown com títulos, listas e cores. Exemplo: glow README.md
+
+Quanto spazio occupano le cartelle.
+Quanto espaço as pastas ocupam.
+
+Un du più chiaro, con barre: dust sys:/home
+Um du mais claro, com barras: dust sys:/home
+
+Conta le righe di codice.
+Conte linhas de código.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Estatísticas por linguagem de um projeto: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+Uma lista de arquivos moderna.
+
+Come ls, con colori, icone e albero: eza --tree
+Como o ls, com cores, ícones e árvore: eza --tree
+
+Differenze tra file, leggibili.
+Diferenças entre arquivos, legíveis.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Mostra as diferenças entre dois arquivos com cores e destaques.
+
+Esempi pratici dei comandi.
+Exemplos práticos de comandos.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+Páginas tldr: exemplos curtos para centenas de comandos. Exemplo: tldr tar
+
+Un editor di testo nel terminale.
+Um editor de texto no terminal.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Editor moderno com mouse e atalhos familiares (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+Gerenciador de arquivos no terminal.
+
+Sfoglia le cartelle con la tastiera.
+Navegue pelas pastas com o teclado.
+
+La versione Windows di jq.
+A versão para Windows do jq.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+O mesmo jq, compilado para Windows: o justOS o executa com winrun.
+
+ripgrep compilato per Windows.
+ripgrep compilado para Windows.
+
+La versione Windows (MinGW) di ripgrep.
+A versão para Windows (MinGW) do ripgrep.
+
+Registra e modifica l'audio, traccia per traccia.
+Grave e edite áudio, faixa por faixa.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O Audacity grava pelo microfone ou pela placa de som, corta, une e mistura várias faixas, remove ruído, muda velocidade e tom e salva em WAV, MP3, OGG e FLAC. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Scrivi spartiti e ascoltali.
+Escreva partituras e ouça.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O MuseScore escreve partituras para qualquer instrumento: notas, cifras, letras, tablaturas para violão; toca com os próprios sons, imprime e exporta em PDF, MusicXML e MIDI. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Converte e taglia audio e video.
+Converte e corta áudio e vídeo.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O FFmpeg converte quase qualquer formato de áudio e vídeo (MP4, MKV, WebM, MP3, WAV…), corta, redimensiona e baixa vídeos por streaming. Não tem janela: é usado pelos apps (como JustClip e JustConvert) e pelo Terminal. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Converte e ridimensiona le immagini.
+Converte e redimensiona imagens.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O ImageMagick converte imagens entre PNG, JPEG, WebP, GIF, TIFF e outros formatos, redimensiona, gira e comprime. Não tem janela: é usado pelos apps (como JustClip e JustConvert) e pelo Terminal. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Converte i documenti tra Markdown, Word e HTML.
+Converte documentos entre Markdown, Word e HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+O Pandoc transforma documentos entre Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e muitos outros formatos. Não tem janela: é usado pelos apps (como JustClip e JustConvert) e pelo Terminal. Do arquivo do Debian 13, com as assinaturas do Debian: a loja também baixa os pacotes necessários e os instala com dpkg.
+
+Scopri tutte le caselle senza far saltare una mina.
+Descubra todas as casas sem explodir uma mina.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Desenhe e pinte com o mouse: pincéis, formas, cores e balde de tinta.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+O famoso quebra-cabeça dos números: una peças iguais até chegar a 2048.
+
+Mangia le mele e cresci, senza morderti la coda.
+Coma as maçãs e cresça, sem morder a própria cauda.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Cada linha, coluna e quadro com os números de 1 a 9.
+
+Il gioco del tris contro il computer.
+O jogo da velha contra o computador.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} queria enviar {}, mas não há espaço suficiente
+
+Invio a {}
+Enviando para {}
+
+Roma
+Roma
+
+Londra
+Londres
+
+Lisbona
+Lisboa
+
+Parigi
+Paris
+
+Berlino
+Berlim
+
+Zurigo
+Zurique
+
+Atene
+Atenas
+
+Bucarest
+Bucareste
+
+Mosca
+Moscou
+
+Il Cairo
+Cairo
+
+Pechino
+Pequim
+
+San Paolo
+São Paulo
+
+parola
+palavra
+
+parole
+palavras
+
+carattere
+caractere
+
+caratteri
+caracteres
+
+riga
+linha
+
+righe
+linhas
+
+processore
+processador
+
+processori
+processadores
+
+volta
+vez
+
+volte
+vezes
+
+brano
+faixa
+
+brani
+faixas
+
+CONNESSI
+CONECTADOS
+
+ABBINATI
+PAREADOS
+
+elenca i comandi, o ne spiega uno
+lista os comandos, ou explica um
+
+elenca i file di una cartella (anche: dir)
+lista os arquivos de uma pasta (também: dir)
+
+cambia la cartella corrente
+muda a pasta atual
+
+mostra un file di testo (anche: type)
+mostra um arquivo de texto (também: type)
+
+mostra i byte di un file in esadecimale
+mostra os bytes de um arquivo em hexadecimal
+
+riscrive un file con un testo
+reescreve um arquivo com um texto
+
+aggiunge una riga di testo a un file
+acrescenta uma linha de texto a um arquivo
+
+crea una cartella (anche quelle intermedie)
+cria uma pasta (incluindo as intermediárias)
+
+elimina un file o una cartella (anche: del)
+exclui um arquivo ou uma pasta (também: del)
+
+rinomina o sposta dentro lo stesso volume
+renomeia ou move dentro do mesmo volume
+
+copia un file
+copia um arquivo
+
+elenca i volumi montati
+lista os volumes montados
+
+elenca dischi e partizioni
+lista discos e partições
+
+crea un volume JustFS su un disco
+cria um volume JustFS em um disco
+
+cerca errori in un volume
+procura erros em um volume
+
+smonta un volume (prima di togliere il disco)
+desmonta um volume (antes de remover o disco)
+
+elenca i dispositivi e i loro driver
+lista os dispositivos e seus drivers
+
+gestisce i driver
+gerencia os drivers
+
+mostra o cambia il layout della tastiera
+mostra ou muda o layout do teclado
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: o adaptador, os dispositivos, o pareamento
+
+quanta memoria è in uso
+quanta memória está em uso
+
+programmi e thread in esecuzione
+programas e threads em execução
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+sinais pendentes e máscaras das threads de um programa Linux (sem pid: os programas com sinais pendentes)
+
+termina un programma
+encerra um programa
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+os programas suspensos com Ctrl+Z ou continuados com bg
+
+riprende in primo piano un programma sospeso
+retoma em primeiro plano um programa suspenso
+
+fa ripartire un programma sospeso senza aspettarlo
+faz um programa suspenso voltar a rodar sem esperar por ele
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+o que cada processador está executando, e os esvaziamentos da TLB causados pelos programas
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+onde o kernel esperou por locks, e onde segurou seus mutexes por mais tempo
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+onde está uma thread de um programa Linux (biblioteca+offset), por amostragem; busy: as quatro mais ocupadas
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+em poucos segundos (2): quanto cada processador ficou ocioso, as threads mais ocupadas, as chamadas de sistema dos programas Linux
+
+le porte di messaggi con un nome, e di chi sono
+as portas de mensagens com nome, e de quem são
+
+cosa possono usare le app fuori dalla loro sandbox
+o que os apps podem usar fora da sandbox
+
+gli aggiornamenti delle app installate
+as atualizações dos apps instalados
+
+gli aggiornamenti di justOS: i due slot di sistema
+as atualizações do justOS: os dois slots de sistema
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+as entradas de inicialização do firmware UEFI; next: a da próxima inicialização, uma vez
+
+installa justOS su un disco di questo computer, cancellandolo
+instala o justOS em um disco deste computador, apagando-o
+
+prova a spostare e copiare file come quando li trascini
+tenta mover e copiar arquivos como quando você os arrasta
+
+avvia un programma (basta anche: <programma>)
+inicia um programa (basta também: <programa>)
+
+le linee di interrupt e gli interrupt a messaggio
+as linhas de interrupção e as interrupções por mensagem
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+interfaces de rede e endereços; o endereço manual ou por DHCP
+
+manda richieste ICMP echo
+envia requisições ICMP echo
+
+reti Wi-Fi: cerca, connetti, dimentica
+redes Wi-Fi: buscar, conectar, esquecer
+
+cerca l'indirizzo di un nome di host
+procura o endereço de um nome de host
+
+scarica dal web (http e https)
+baixa da web (http e https)
+
+la somma SHA-256 di un file
+a soma SHA-256 de um arquivo
+
+informazioni su questo computer
+informações sobre este computador
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+bateria, temperaturas e firmware (ACPI); sim: uma bateria falsa para testar a interface
+
+data e ora
+data e hora
+
+il fuso orario e l'ora dalla rete
+o fuso horário e a hora pela rede
+
+da quanto tempo il computer è acceso
+há quanto tempo o computador está ligado
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+o registro do sistema, também o da última sessão ou de um travamento; save o grava nos pendrives
+
+mostra sullo schermo i messaggi di debug
+mostra na tela as mensagens de depuração
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+grava no registro as chamadas de sistema dos programas Linux: só as que falharam, só algumas, só as de uma thread
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+o ambiente dos programas Linux iniciados a partir de agora
+
+scrive un testo
+escreve um texto
+
+mostra una notifica sulla scrivania
+mostra uma notificação na área de trabalho
+
+rallenta le animazioni della barra (per filmarle)
+desacelera as animações da barra (para filmá-las)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+um pendrive falso na área de trabalho (para as capturas de tela)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+como três dedos em um touchpad, movidos de dx e dy µm (direita e baixo positivos); end os levanta
+
+mostra il testo degli appunti, o ci mette quello dato
+mostra o texto da área de transferência, ou coloca nela o texto dado
+
+pulisce lo schermo (anche: cls)
+limpa a tela (também: cls)
+
+riavvia il computer (anche: reboot)
+reinicia o computador (também: reboot)
+
+spegne il computer (anche: off)
+desliga o computador (também: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+suspende com a memória ligada (também: sleep): na RAM (S3) ou com energia ligada (s2idle); acorda com uma tecla, com o botão ou após os segundos informados
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+instala um programa da Loja (também: pkg); um .deb é passado ao dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+os pacotes Debian: instala um .deb com o que ele precisa do arquivo do Debian (como o apt), ou um pacote pelo nome; o duplo clique em um .deb faz o mesmo, com uma janela
+
+rimuove un programma installato dal Negozio
+remove um programa instalado pela Loja
+
+riproduce un file audio
+reproduz um arquivo de áudio
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+toca uma nota (sem valores: 440 Hz por 500 ms)
+
+mostra o cambia il volume
+mostra ou muda o volume
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+as saídas de áudio (alto-falantes, fones Bluetooth): lista ou escolhe onde o sistema toca
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: os dispositivos próximos, envia arquivos e textos para eles, aceita ou recusa o que chega
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: os telefones conectados e pareados, o código para parear um, arquivos e toques para o telefone
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+o nome do computador: mostra, muda ou verifica o pacote DHCP que o envia
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+os textos desenhados que o catálogo do idioma da interface não tem (para o teste das traduções)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+a configuração do primeiro início: em que ponto está, ou a marca como concluída sem perguntar (para testes automáticos)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+os perfis (Base, Estudo, Dev Kit): quais existem e quais estão escolhidos, em que ponto está a instalação dos programas; adiciona um ou tenta de novo os que falharam
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+lista as resoluções da tela, muda para uma delas, muda o tamanho da interface ou a disposição dos monitores
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+quantos quadros a interface desenhou no último segundo; ou define o máximo por segundo
+
+<disco> <etichetta>
+<disco> <rótulo>
+
+<file> <testo>
+<arquivo> <texto>
+
+<host> [numero]
+<host> [número]
+
+<nome>
+<nome>
+
+<percorso>
+<caminho>
+
+<programma> [argomenti]
+<programa> [argumentos]
+
+<testo>
+<texto>
+
+<tid>|busy [campioni]
+<tid>|busy [amostras]
+
+<titolo> <testo> [icona]
+<título> <texto> [ícone]
+
+[-r] <percorso>
+[-r] <caminho>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[NOME=valor | NOME=]
+
+[add <profilo> | retry]
+[add <perfil> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permissão> | who <programa> | prompt <nome> <permissão>]
+
+[comando]
+[comando]
+
+[idle | ram] [secondi] | check
+[idle | ram] [segundos] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <disco> [--yes-erase <código>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+
+[list | set <zona> | sync | test]
+[list | set <zona> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <endereço>/<prefixo> <roteador> [dns] | auto | test]
+
+[next <voce>]
+[next <entrada>]
+
+[nome | check]
+[nome | check]
+
+[nome]
+[nome]
+
+[numero]
+[número]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <telefone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <dispositivo> <file> | text <dispositivo> <texto> | accept | decline]
+
+[percorso]
+[caminho]
+
+[righe]
+[linhas]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <rede> [senha] | disconnect | forget <rede> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+
+[secondi]
+[segundos]
+
+[testo]
+[texto]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [caminho] | eval <caminho> [n...] | sim <porcentagem> [charging] | off]
+
+slow <volte> | normal
+slow <vezes> | normal
+
+usb <nome> | usb off
+usb <nome> | usb off
+
+Menu Start
+Menu Iniciar
+
+troppi file
+arquivos demais
+
+troppi processi
+processos demais
+
+{} ({} file)
+{} ({} arquivos)
+
+{} file
+{} arquivos
+
+nessuna risposta
+sem resposta
+
+file cambiato
+arquivo alterado
+
+niente da inviare
+nada para enviar
+
+non ricevuto
+não recebido
+
+risposta strana
+resposta estranha
+
+spazio esaurito
+sem espaço
+
+Scaricati pieno
+Downloads cheio
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, os compiladores (C, C++, Rust, Go, Java, Python, JavaScript e outros: compila <file> compila e executa) e as ferramentas de terminal (ripgrep, fd, delta, jq). Em breve: terminal suspenso, inspetor da interface, status do Git nas pastas do Arquivos e chaves SSH nas Configurações.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+o logotipo do justOS e as informações do sistema (também: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+a retroiluminação do teclado, se o firmware permitir ajustá-la
+
+[livello | on | off | up | down]
+[nível | on | off | up | down]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+
+[previous | crash] [righe] | save
+[previous | crash] [linhas] | save
+
+justOS si era bloccato
+o justOS tinha travado
+
+justOS non è stato spento
+o justOS não foi desligado
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+O registro da última vez está em sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+Não é um arquivo de áudio que se possa ouvir
+
+Questo tipo di file audio non è supportato
+Este tipo de arquivo de áudio não é suportado
+
+Il file audio è rovinato
+O arquivo de áudio está danificado
+
+sabato
+sábado
+
+domenica
+domingo
+
+ · guarda lo schermo
+ · veja a tela
+
+Nuova cartella {}
+Nova pasta {}
+
+modificata
+modificada
+
+Firefox si installa dal Negozio
+O Firefox é instalado pela Loja
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Experimente os apps do justOS\nEscolha um papel de parede nas Configurações\n
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+setores de {} bytes: por enquanto o justOS só funciona em discos com setores de 512 bytes
+
+justOS userà i primi 2,2 TB dei {} del disco
+o justOS usará os primeiros 2,2 TB dos {} do disco
+
+il disco di sistema non ha settori da 512 byte
+o disco do sistema não tem setores de 512 bytes
+
+Link
+Link
+
+Scorciatoie da tastiera
+Atalhos de teclado
+
+{}: solo indirizzi http e https
+{}: somente endereços http e https
+
+archivio sconosciuto
+arquivo desconhecido
+
+Cuffie Bluetooth
+Fones Bluetooth
+
+cuffie o cassa
+fones ou caixa de som
+
+risposta inattesa ({})
+resposta inesperada ({})
+
+associazione annullata
+pareamento cancelado
+
+{} inviato
+{} enviado
+
+Batteria {}%{}
+Bateria {}%{}
+
+justOS {}, funzionante
+justOS {}, funcionando
+
+Sottrai (M−)
+Subtrair (M−)
+
+Richiama (MR)
+Recuperar (MR)
+
+Santo Stefano
+Dia de Santo Estêvão
+
+{} alle {}
+{} às {}
+
+Posticipa ({} min)
+Adiar ({} min)
+
+Giro {}
+Volta {}
+
+ · batteria {}%{}
+ · bateria {}%{}
+
+Configuro…
+Configurando…
+
+Memoria insufficiente.
+Memória insuficiente.
+
+Installare «{}»?
+Instalar «{}»?
+
+Versione {} · occupa {}
+Versão {} · ocupa {}
+
+Rimovibile (USB)
+Removível (USB)
+
+{}: espulso, puoi scollegarlo
+{}: ejetado, pode desconectar
+
+Documento PDF
+Documento PDF
+
+1 elemento
+1 item
+
+Installazione finita.
+Instalação concluída.
+
+Terminare «{}»?
+Encerrar «{}»?
+
+Salvataggio…
+Salvando…
+
+Salvato: {}
+Salvo: {}
+
+Immagine {}
+Imagem {}
+
+Connessa · {}
+Conectada · {}
+
+{} · conosciuta
+{} · conhecida
+
+Spengo…
+Desligando…
+
+Accendo…
+Ligando…
+
+Associo…
+Pareando…
+
+Collego…
+Conectando…
+
+Scollego…
+Desconectando…
+
+Dimentico…
+Esquecendo…
+
+Ultimo controllo: {}
+Última verificação: {}
+
+{} rimossa
+{} removida
+
+justOS e justScript
+justOS e justScript
+
+1 sostituzione
+1 substituição
+
+{} sostituzioni
+{} substituições
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Linha {}, coluna {} · {} {} · {} {} · {} {}
+
+Programmi .exe
+Programas .exe
+
+sito web
+site
+
+memoria insufficiente
+memória insuficiente
+
+1 elemento eliminato.
+1 item excluído.
+
+{} righe
+{} linhas
+
+1 notifica · {}
+1 notificação · {}
+
+{} notifiche · {}
+{} notificações · {}
+
+PIN errato
+PIN incorreto
+
+I miei dispositivi
+Meus dispositivos
+
+Annullo…
+Cancelando…
+
+{} rimasti
+{} restantes
+
+Verso {}
+Para {}
+
+Posticipa (9 min)
+Adiar (9 min)
+
+{} espulsa
+{} ejetada
+
+Rete {}
+Rede {}
+
+Rete cablata {}
+Rede cabeada {}
+
+Rete cablata · {}
+Rede cabeada · {}
+
+Lingua: Italiano
+Idioma: Italiano
+
+swap Linux
+swap do Linux
+
+contiene {}
+contém {}
+
+contiene {} e {}
+contém {} e {}
+
+atteso {}
+esperado {}
+
+inviarti notifiche
+enviar notificações a você
+
+GitHub ha risposto {}
+O GitHub respondeu {}
+
+{} senza valore
+{} sem valor
+
+{} ripetuto
+{} repetido
+
+order ripetuto
+order repetido
+
+required ripetuto
+required repetido
+
+funzione sconosciuta: {}
+função desconhecida: {}
+
+segnale perso
+sinal perdido
+
+ in carica
+ carregando
+
+connessa
+conectada
+
+assente
+ausente
+
+VICINI
+PRÓXIMOS
+
+TRASFERIMENTI
+TRANSFERÊNCIAS
+
+{} vuole inviarti {}
+{} quer enviar {} para você
+
+{} da {} è in Scaricati
+{} de {} está em Downloads
+
+{} file da {} sono in Scaricati
+{} arquivos de {} estão em Downloads
+
+Testo da {} copiato negli appunti
+Texto de {} copiado para a área de transferência
+
+annullato
+cancelado
+
+interrotto
+interrompido
+
+non raggiungibile
+inacessível
+
+FreeBSD o Linux (ZFS)
+FreeBSD ou Linux (ZFS)
+
+Converti
+Converter
+
+Azioni
+Ações
+
+Dimezza
+Reduzir à metade
+
+Specchia
+Espelhar
+
+Bianco e nero
+Preto e branco
+
+Quadrata
+Quadrada
+
+Estrai
+Extrair
+
+Comprimi
+Compactar
+
+Copia percorso
+Copiar caminho
+
+compressa
+compactada
+
+ruotata
+girada
+
+specchiata
+espelhada
+
+quadrata
+quadrada
+
+bianco e nero
+preto e branco
+
+dimezzata
+reduzida
+
+{} copie accanto agli originali.
+{} cópias ao lado dos originais.
+
+Fatto: {}
+Pronto: {}
+
+Volume al massimo
+Volume no máximo
+
+Crea una copia
+Criar uma cópia
+
+ora
+agora
