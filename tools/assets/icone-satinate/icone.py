@@ -98,7 +98,7 @@ def _():
     def peak(*pts):
         return soften(Polygon(pts), .45)
     tile("#ffffff", "#f1f3f7")
-    sign(circ(1.05, 1.35, 1.55), satin("#ff9a45", "#ff7a2b", (2.6, .5)), 0, "Sole")
+    sign(circ(1.05, 1.85, 1.85), satin("#ff9a45", "#ff7a2b", (2.9, .8)), 0, "Sole")
     part(peak((-8, -9), (-8, -3.4), (-1.45, 1.75), (4.2, -4.0), (4.2, -9)), satin("#a9acb7", "#8d909c", (1.6, -4)), .04, "Monte")
     part(peak((-3.6, -9), (-3.2, -5.2), (1.9, -.75), (8, -5.6), (8, -9)), satin("#6d6f79", "#4b4c51", (-.8, -4.2)), .12, "Monte davanti")
 
@@ -145,7 +145,8 @@ def _():
 def _():
     # An external drive, from the front.
     tile("#5b5c62", "#2f3035")
-    top = union(poly([(-2.1, 2.3), (2.1, 2.3), (3.05, -.6), (-3.05, -.6)], .35), box(-2.9, -1.2, 2.9, -.5))
+    # The lid's sides run straight into the front's: no round corners between them.
+    top = poly([(-2.1, 2.3), (2.1, 2.3), (3.05, -.95), (3.05, -1.6), (-3.05, -1.6), (-3.05, -.95)], .35)
     sign(soften(top, .1), satin("#b4bccb", "#8f98aa", (2.3, -.6)), 0, "Coperchio")
     sign(rr(6.1, 2.1, .6, 0, -1.4), satin("#ffffff", "#e3e7f0", (-.4, -2.4)), .08, "Fronte")
     sign(circ(.34, 2.1, -1.4), satin("#35d873"), .2, "Spia")
