@@ -163,6 +163,19 @@
       "folder": "justos"
     },
     {
+      "id": "justbrowse",
+      "name": "Just Browse",
+      "category": "Internet",
+      "developer": "JustApps",
+      "platform": "justscript",
+      "about": "Un browser leggerissimo per leggere il web.",
+      "details": "Apre le pagine web come testo: titoli, link, elenchi, tabelle e codice, senza pubblicità né script. Ha schede, segnalibri, cronologia, ricerca nella pagina e una vista di lettura che toglie i menu. Non esegue JavaScript e non mostra immagini: per i siti che ne hanno bisogno serve Firefox. È scritta in justScript: il Negozio la scarica dalla cartella app/ della sua repo.",
+      "color": "#2979FF",
+      "tags": ["browser", "internet", "web", "leggere", "leggero", "justscript"],
+      "github": "justapps-it/justBrowse",
+      "folder": "app"
+    },
+    {
       "id": "justconvert",
       "name": "JustConvert",
       "category": "Strumenti",

@@ -89,6 +89,8 @@ pub struct View {
     images: BTreeMap<String, Option<Canvas>>,
     /// Node address → id, for this frame.
     ids: BTreeMap<usize, Id>,
+    /// What Enter does in a field: the click of the button beside it.
+    enter: BTreeMap<Id, ActionId>,
     scroll: BTreeMap<Id, i32>,
     open: BTreeMap<Id, bool>,
     month: BTreeMap<Id, i32>,
@@ -108,6 +110,10 @@ pub struct View {
     /// Spinners and skeletons move: draw again soon.
     pub animating: bool,
     caret: bool,
+    /// The focused field's whole text is selected: typing replaces it.
+    all: bool,
+    /// Enter was the last key of the focused field: a click selects it again.
+    entered: bool,
     /// An error of the program, shown over its view.
     pub error: Option<String>,
     /// What closes the open panel (its handler), for Escape.
@@ -127,6 +133,7 @@ impl View {
             loader,
             images: BTreeMap::new(),
             ids: BTreeMap::new(),
+            enter: BTreeMap::new(),
             scroll: BTreeMap::new(),
             open: BTreeMap::new(),
             month: BTreeMap::new(),
@@ -143,6 +150,8 @@ impl View {
             scheme: Scheme::default(),
             animating: false,
             caret: true,
+            all: false,
+            entered: false,
             error: None,
             close_panel: None,
             sidebar: 0,
@@ -170,9 +179,13 @@ impl View {
     /// Draws `nodes` filling the canvas.
     pub fn frame(&mut self, c: &mut Canvas, nodes: &[UiNode]) {
         self.ids.clear();
+        self.enter.clear();
         let mut counters = [0u32; 64];
         for n in nodes {
             index(n, &mut counters, &mut self.ids);
+        }
+        for n in nodes {
+            enter_buttons(n, &self.ids, &mut self.enter);
         }
         self.hits.clear();
         self.glows.clear();
@@ -267,7 +280,12 @@ impl View {
                     self.focus = None;
                     out.redraw = true;
                 }
-                if let Some(Act::Field(id)) = hit.map(|h| h.act.clone()) {
+                let field = hit.map(|h| h.act.clone());
+                self.all = false;
+                if let Some(Act::Field(id)) = field {
+                    // An address or a search is replaced as a whole.
+                    self.all = (self.focus != Some(id) || self.entered) && self.enter.contains_key(&id);
+                    self.entered = false;
                     self.focus = Some(id);
                     self.caret = true;
                     out.redraw = true;
@@ -318,28 +336,41 @@ impl View {
     }
 
     fn key(&mut self, k: KeyEvent, out: &mut Outcome) {
+        // Also while typing: the page behind an address scrolls.
+        if matches!(k.key, Key::PageDown | Key::PageUp) {
+            let max = self.scrollers.iter().find(|s| s.id == MAIN).map_or(0, |s| s.max);
+            let at = self.scroll.entry(MAIN).or_insert(0);
+            *at = (*at + if k.key == Key::PageDown { 300 } else { -300 }).clamp(0, max);
+            out.redraw = true;
+            return;
+        }
         let Some(id) = self.focus else {
             if k.key == Key::Escape {
                 if let Some(a) = self.close_panel {
                     out.event = Some(UiEvent::Click(a));
                 }
-            } else if matches!(k.key, Key::PageDown | Key::PageUp | Key::Home | Key::End) {
+            } else if matches!(k.key, Key::Home | Key::End) {
                 let max = self.scrollers.iter().find(|s| s.id == MAIN).map_or(0, |s| s.max);
                 let at = self.scroll.entry(MAIN).or_insert(0);
-                *at = match k.key {
-                    Key::PageDown => *at + 300,
-                    Key::PageUp => *at - 300,
-                    Key::Home => 0,
-                    _ => max,
-                }
-                .clamp(0, max);
+                *at = if k.key == Key::Home { 0 } else { max };
                 out.redraw = true;
             }
             return;
         };
         let Some(f) = self.fields.iter().find(|f| f.id == id).cloned() else { return };
         let mut text = f.text.clone();
+        if k.ctrl && k.key == Key::Char('a') {
+            self.all = !f.multiline && f.digits.is_none() && !text.is_empty();
+            out.redraw = true;
+            return;
+        }
+        self.entered = k.key == Key::Enter;
+        let typed = matches!(k.key, Key::Char(_)) && !k.ctrl && !k.alt;
+        if core::mem::take(&mut self.all) && (typed || k.key == Key::Backspace || k.key == Key::Delete) {
+            text.clear();
+        }
         match k.key {
+            Key::Delete => {}
             Key::Escape => {
                 self.focus = None;
                 out.redraw = true;
@@ -363,6 +394,10 @@ impl View {
                 text.pop();
             }
             Key::Enter if f.multiline => text.push('\n'),
+            Key::Enter if self.enter.contains_key(&id) => {
+                out.event = self.enter.get(&id).map(|a| UiEvent::Click(*a));
+                return;
+            }
             Key::Enter => {
                 // To the next field, as a form does.
                 let i = self.fields.iter().position(|g| g.id == id).unwrap_or(0);
@@ -1605,7 +1640,8 @@ impl View {
             focused,
             hover: enabled && self.is_hot(id),
             disabled: !enabled,
-            caret: self.caret,
+            caret: self.caret && !(focused && self.all),
+            selected: self.all,
             lines: fixed(n, Attr::Lines).unwrap_or(1),
             fill: self.color(n, Attr::Fill),
             border: self.color(n, Attr::Border),
@@ -1940,6 +1976,24 @@ fn index(n: &UiNode, counters: &mut [u32; 64], ids: &mut BTreeMap<usize, Id>) {
     ids.insert(n as *const UiNode as usize, ((k as u64) << 40 | (counters[k] as u64)) << 8);
     for c in &n.children {
         index(c, counters, ids);
+    }
+}
+
+/// Finds, for every field in a row, the button Enter presses: the first
+/// one with words after it (not a `danger` one), when it is enabled.
+fn enter_buttons(n: &UiNode, ids: &BTreeMap<usize, Id>, out: &mut BTreeMap<Id, ActionId>) {
+    if n.kind == UiKind::Row {
+        for (i, f) in n.children.iter().enumerate().filter(|(_, c)| matches!(c.kind, UiKind::Input | UiKind::Search)) {
+            let mut beside = n.children[i + 1..].iter().take_while(|c| !matches!(c.kind, UiKind::Input | UiKind::Search));
+            let button = beside.find(|c| c.kind == UiKind::Button && !c.text.is_empty());
+            let Some(b) = button.filter(|b| b.flag(Attr::Enabled) != Some(false) && b.choice(Attr::Style) != Some("danger")) else { continue };
+            if let (Some(id), Some(a)) = (ids.get(&(f as *const UiNode as usize)), b.action) {
+                out.insert(*id, a);
+            }
+        }
+    }
+    for c in &n.children {
+        enter_buttons(c, ids, out);
     }
 }
 

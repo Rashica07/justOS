@@ -33,3 +33,6 @@ The Just Apps (`justchords.qoi`, `justclip.qoi`, `justconvert.qoi`,
 (`public/icons/icon-512.png`, for JustCode `desktop/build/icon.png`) and
 shrunk to 128 x 128. Their `justos/assets/icon.png` is the same picture,
 which the Store prefers when it installs the app.
+
+`justbrowse.qoi` is our own too: a white globe on a blue tile, drawn for
+justOS in the style of `tools/assets/icone-satinate`.

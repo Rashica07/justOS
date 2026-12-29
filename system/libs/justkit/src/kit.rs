@@ -188,6 +188,8 @@ pub struct Field<'s> {
     pub disabled: bool,
     /// Draw the caret (it blinks: the caller turns it on and off).
     pub caret: bool,
+    /// The whole text is selected (a field of one line).
+    pub selected: bool,
     /// Lines of a text area (1 or more).
     pub lines: i32,
     pub fill: Option<u32>,
@@ -823,6 +825,9 @@ impl<'a> Kit<'a> {
             if shown.is_empty() {
                 self.text(c, font, inner.x, top, f.placeholder, faint());
             } else {
+                if f.focused && f.selected {
+                    c.fill_round(Rect::new(x - 2, top, w + 4, line), 4, fg(25));
+                }
                 justlang::raw(|| self.text(c, font, x, top, shown, ink));
             }
             if f.focused && f.caret {

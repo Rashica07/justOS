@@ -1,0 +1,11 @@
+name=Just Browse
+category=Internet
+about=Un browser leggerissimo per leggere il web.
+version=0.1.0
+developer=JustApps
+type=justscript
+command=justbrowse
+program=sys:/apps/justbrowse.asp
+color=2979ff
+source=https://github.com/justapps-it/justBrowse/tree/HEAD/app
+gui=yes
