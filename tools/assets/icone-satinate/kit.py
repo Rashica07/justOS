@@ -235,24 +235,6 @@ def part(shape, mat, up=0.0, name="Parte"):
     return solid(shape & squircle(TILE), -1.0, 1.02 + up, mat, EDGE, name)
 
 
-def cut_part(shape, mat, up=0.0, name="Parte"):
-    """Like `part`, for a shape that runs off the tile: where it meets the
-    tile's edge its corners stay sharp, instead of being rounded short of it.
-    The two solids are cut as meshes, so it is not an editable curve."""
-    def mesh(o):
-        m = bpy.data.objects.new(o.name, bpy.data.meshes.new_from_object(o))
-        bpy.context.scene.collection.objects.link(m)
-        m.location = o.location
-        bpy.data.objects.remove(o)
-        return m
-    o = mesh(solid(shape, -1.0, 1.02 + up, mat, EDGE, name))
-    outline = mesh(solid(squircle(TILE), -1.001, 1.022 + up, mat, EDGE, name + " (bordo)"))
-    outline.hide_render = True
-    cut = o.modifiers.new("Bordo", "BOOLEAN")
-    cut.operation, cut.solver, cut.object = "INTERSECT", "EXACT", outline
-    return o
-
-
 def sign(shape, mat, up=0.0, name="Simbolo"):
     """A flat symbol on the tile, in low relief."""
     return solid(shape, -0.02 + up, 0.16, mat, 0.075, name)
