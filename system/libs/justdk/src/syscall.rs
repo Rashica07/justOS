@@ -171,6 +171,10 @@ pub const WIN_PANE_GAP: i32 = 9;
 /// only `cap` bytes are copied and the whole reply waits for `HTTP_READ`.
 /// `Denied` without the permission, `Io` when the server can't be reached.
 pub const HTTP: u64 = 44;
+/// A header of an `HTTP` request that is not sent: redirects are not
+/// followed, and the reply has the address one leads to in [`HTTP_NEXT`].
+pub const HTTP_NO_FOLLOW: &str = "justos-no-follow";
+pub const HTTP_NEXT: &str = "justos-next";
 /// (buf, cap) -> length: the whole reply of the last `HTTP` that did not
 /// fit, copied once into a buffer large enough (`TooLarge` if it still
 /// isn't, `NotFound` if there is none).

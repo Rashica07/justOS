@@ -291,7 +291,7 @@ pub fn catalog() -> Vec<Entry> {
 fn all_apps() -> Vec<Entry> {
     let mut v: Vec<Entry> = BUILT_IN
         .iter()
-        .filter(|(id, _, _)| *id != "viewer")
+        .filter(|(id, _, _)| *id != "viewer" && crate::store::part(id).is_none())
         .map(|&(id, name, icon)| Entry { name: justlang::app_name(name).to_string(), icon: icon.to_string(), launch: Launch::App(id), group: built_in_group(id).to_string() })
         .collect();
     for (dir, name, icon) in JUST_APPS {
@@ -302,7 +302,11 @@ fn all_apps() -> Vec<Entry> {
     // entries below are left out.
     let mut from_store = Vec::new();
     for p in crate::store::installed_all() {
-        let launch = if p.gui { Launch::Spawn(crate::store::program_path(&p)) } else { Launch::Run(p.open.clone()) };
+        let launch = match crate::store::part(&p.id) {
+            Some(id) => Launch::App(id),
+            None if p.gui => Launch::Spawn(crate::store::program_path(&p)),
+            None => Launch::Run(p.open.clone()),
+        };
         if p.removes_slowly() {
             from_store.push(crate::store::program_path(&p));
         }
@@ -1210,6 +1214,9 @@ pub fn for_file(path: &str) -> Opener {
         return open_in_firefox(url);
     }
     if torrents::is_link(path) || (lower.ends_with(".torrent") && !lower.starts_with("http")) {
+        if !crate::store::has("torrents") {
+            return Opener::Tell(String::from("Torrent"), String::from("Per aprirlo, installa Torrent dal Negozio."), String::from("store"));
+        }
         return Opener::App(Box::new(torrents::Torrents::with(path)));
     }
     if lower.starts_with("http://") || lower.starts_with("https://") {

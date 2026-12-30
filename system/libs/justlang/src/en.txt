@@ -6787,8 +6787,8 @@ Your computer on one screen.
 La pioggia di Matrix nel Terminale.
 The Matrix rain in the Terminal.
 
-Un browser leggerissimo per leggere il web.
-A very light browser to read the web.
+Il browser di justOS: leggero e senza pubblicità.
+justOS's browser: light and without ads.
 
 Crea
 Create
@@ -6930,3 +6930,9 @@ Confirm in the window that opened.
 
 Rimetti a posto
 Put Back
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Downloads with BitTorrent: magnet links and .torrent files.
+
+Per aprirlo, installa Torrent dal Negozio.
+Install Torrent from the Store to open this.

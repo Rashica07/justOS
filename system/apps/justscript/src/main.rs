@@ -84,7 +84,7 @@ fn main(args: &str) -> i32 {
             return 1;
         }
     };
-    vm.set_system(Box::new(JustSystem { base: loaded.base.clone() }));
+    vm.set_system(Box::new(JustSystem { base: loaded.base.clone(), cookies: justhttp::cookies::Jar::new() }));
     vm.set_args(words[1..].to_vec());
     vm.set_app(&loaded.title, &loaded.app_id);
     let result = vm.run_main();
@@ -197,6 +197,7 @@ fn show(mut vm: Vm, title: String, base: String, assets: Vec<(String, Vec<u8>)>)
     let mut fade: Option<(Vec<u32>, u64)> = None;
     // The window's `every` handler, and when it last ran.
     let mut last_tick = justrt::time::uptime_ms();
+    let mut tick_end = last_tick;
     loop {
         // The theme switched in Impostazioni: drawn again in the new one.
         justui::ui::refresh_theme();
@@ -226,8 +227,20 @@ fn show(mut vm: Vm, title: String, base: String, assets: Vec<(String, Vec<u8>)>)
         }
         let every = ticker(&nodes);
         let now = justrt::time::uptime_ms();
+        let mut waiting = None;
         if let Some((ms, action)) = every {
-            if now.saturating_sub(last_tick) >= ms {
+            let due = now.saturating_sub(last_tick) >= ms;
+            // A handler that takes longer than its interval is always due:
+            // what the person does goes first, for a while.
+            if due && now.saturating_sub(tick_end) < TICK_PATIENCE_MS {
+                waiting = win.event(0);
+            }
+            if due && waiting.is_none() {
+                // Not left halfway through a fade while the handler works.
+                if fade.take().is_some() {
+                    v.frame(&mut win.canvas, &nodes);
+                    win.present();
+                }
                 last_tick = now;
                 match vm.dispatch(arc_vm::ui::UiEvent::Click(action)) {
                     Ok(()) => v.error = None,
@@ -243,6 +256,7 @@ fn show(mut vm: Vm, title: String, base: String, assets: Vec<(String, Vec<u8>)>)
                     }
                     Err(e) => v.error = Some(e.to_string()),
                 }
+                tick_end = justrt::time::uptime_ms();
                 dirty = true;
                 continue;
             }
@@ -265,7 +279,7 @@ fn show(mut vm: Vm, title: String, base: String, assets: Vec<(String, Vec<u8>)>)
         // A picture of the web waits for the window to be quiet.
         let picture = v.next_picture();
         let wait = if picture.is_some() { 0 } else { wait };
-        let Some(ev) = win.event(wait.min(2_000)) else {
+        let Some(ev) = waiting.or_else(|| win.event(wait.min(2_000))) else {
             if let Some(name) = picture {
                 v.load_picture(name);
                 dirty = true;
@@ -322,6 +336,10 @@ fn show(mut vm: Vm, title: String, base: String, assets: Vec<(String, Vec<u8>)>)
         dirty |= out.redraw;
     }
 }
+
+/// How long after an `every` handler the events in the queue go before the
+/// next one.
+const TICK_PATIENCE_MS: u64 = 400;
 
 /// How long a change of the view takes to fade in.
 const FADE_MS: u64 = 180;

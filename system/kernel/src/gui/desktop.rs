@@ -125,7 +125,7 @@ fn pin_item(e: &str) -> Option<DockItem> {
         let kind = s.icon?;
         return Some(item("", kind.clone(), s.name, kind, Some(Launch::Spawn(path.into()))));
     }
-    let &(id, name, icon) = apps::BUILT_IN.iter().find(|(id, _, _)| *id == e && !matches!(*id, "trash" | "viewer"))?;
+    let &(id, name, icon) = apps::BUILT_IN.iter().find(|(id, _, _)| *id == e && !matches!(*id, "trash" | "viewer") && crate::store::has(id))?;
     Some(item(id, icon.into(), justlang::app_name(name).into(), apps::kind_of(id).into(), Some(Launch::App(id))))
 }
 

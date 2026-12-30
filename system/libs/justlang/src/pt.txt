@@ -5355,8 +5355,8 @@ O seu computador num ecrã.
 La pioggia di Matrix nel Terminale.
 A chuva do Matrix no Terminal.
 
-Un browser leggerissimo per leggere il web.
-Um navegador levíssimo para ler a web.
+Il browser di justOS: leggero e senza pubblicità.
+O navegador do justOS: leve e sem anúncios.
 
 Crea
 Criar
@@ -5522,3 +5522,9 @@ Confirme na janela que se abriu.
 
 Rimetti a posto
 Repor
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Baixa com BitTorrent: links magnet e arquivos .torrent.
+
+Per aprirlo, installa Torrent dal Negozio.
+Para abrir, instale o Torrent da Loja.

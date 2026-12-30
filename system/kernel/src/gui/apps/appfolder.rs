@@ -68,7 +68,7 @@ fn key_of(launch: &Launch) -> Option<String> {
 
 fn system(e: &Entry) -> bool {
     match &e.launch {
-        Launch::App(_) => true,
+        Launch::App(id) => store::part(id).is_none(),
         Launch::Spawn(p) => p.starts_with(super::JUST_DIR),
         _ => false,
     }
@@ -265,6 +265,9 @@ enum Target {
 
 impl Target {
     fn of(l: &Link) -> Target {
+        if let Some(p) = l.key.strip_prefix("app:").and_then(store::part).and_then(store::installed) {
+            return Target::Package(Box::new(p));
+        }
         let (path, command) = (l.key.strip_prefix("spawn:"), l.key.strip_prefix("run:"));
         let package = store::installed_all().into_iter().find(|p| match (path, command) {
             (Some(path), _) => p.gui && store::program_path(p) == path,
@@ -287,6 +290,7 @@ impl Target {
         let base = |p: &str| String::from(p.rsplit('/').next().unwrap_or(p));
         let home = format!("sys:{}", winapps::home());
         let names = match self {
+            Target::Package(p) if p.id == "torrents" => return there(alloc::vec![String::from("sys:/home/.torrent")]),
             Target::Package(p) => match p.platform {
                 Platform::Justos | Platform::Script => return there(alloc::vec![format!("sys:/home/.apps/{}", p.app_id)]),
                 // Where the Android Translation Layer keeps an app's data.

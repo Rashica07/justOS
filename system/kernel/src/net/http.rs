@@ -439,14 +439,30 @@ pub fn fetch(req: &Request<'_>, progress: Progress<'_>) -> Result<Response, Stri
                 continue;
             }
         }
-        let data = match headers.iter().find(|(k, _)| k.eq_ignore_ascii_case("content-encoding")).map(|(_, v)| v.to_ascii_lowercase()) {
-            Some(e) if e.contains("gzip") => justzip::gunzip(&data).ok_or("bad gzip data")?,
-            Some(e) if e.contains("deflate") => justzip::zlib(&data).ok_or("bad deflate data")?,
-            _ => data,
-        };
-        return Ok(Response { status, headers, body: data, url });
+        let body = unpacked(&headers, data)?;
+        return Ok(Response { status, headers, body, url });
     }
     Err("too many redirects".to_string())
+}
+
+/// [`fetch`], handing back a redirect instead of following it.
+pub fn fetch_one(req: &Request<'_>, progress: Progress<'_>) -> Result<Response, String> {
+    let url = Url::parse(req.url).ok_or_else(|| format!("not a web address: {}", req.url))?;
+    let (status, headers, data) = once(&url, req.method, req.headers, req.body, progress, None)?;
+    let body = unpacked(&headers, data)?;
+    Ok(Response { status, headers, body, url })
+}
+
+/// A body without the compression its headers name.
+fn unpacked(headers: &[(String, String)], data: Vec<u8>) -> Result<Vec<u8>, String> {
+    let encoding = headers.iter().find(|(k, _)| k.eq_ignore_ascii_case("content-encoding")).map(|(_, v)| v.to_ascii_lowercase());
+    Ok(match encoding {
+        // A redirect, or a HEAD, has the header without the body.
+        Some(_) if data.is_empty() => data,
+        Some(e) if e.contains("gzip") => justzip::gunzip(&data).ok_or("bad gzip data")?,
+        Some(e) if e.contains("deflate") => justzip::zlib(&data).ok_or("bad deflate data")?,
+        _ => data,
+    })
 }
 
 pub fn get(url: &str) -> Result<Response, String> {

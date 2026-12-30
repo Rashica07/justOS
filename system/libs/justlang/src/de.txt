@@ -6790,8 +6790,8 @@ Dein Computer auf einen Blick.
 La pioggia di Matrix nel Terminale.
 Der Matrix-Regen im Terminal.
 
-Un browser leggerissimo per leggere il web.
-Ein sehr leichter Browser zum Lesen im Web.
+Il browser di justOS: leggero e senza pubblicità.
+Der Browser von justOS: leicht und ohne Werbung.
 
 Crea
 Erstellen
@@ -6933,3 +6933,9 @@ Bestätige im geöffneten Fenster.
 
 Rimetti a posto
 Zurücklegen
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Lädt mit BitTorrent: Magnet-Links und .torrent-Dateien.
+
+Per aprirlo, installa Torrent dal Negozio.
+Installiere zum Öffnen Torrent aus dem Store.

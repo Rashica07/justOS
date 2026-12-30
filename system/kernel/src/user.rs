@@ -2808,11 +2808,18 @@ fn http_request(req: &[u8]) -> Result<Vec<u8>, Error> {
     {
         return Err(Error::InvalidName);
     }
-    let pairs: Vec<(&str, &str)> = lines.filter_map(|l| l.split_once(':')).map(|(k, v)| (k.trim(), v.trim())).collect();
+    let mut pairs: Vec<(&str, &str)> = lines.filter_map(|l| l.split_once(':')).map(|(k, v)| (k.trim(), v.trim())).collect();
+    let all = pairs.len();
+    pairs.retain(|(k, _)| !k.eq_ignore_ascii_case(sys::HTTP_NO_FOLLOW));
+    let follow = pairs.len() == all;
     let body = &req[split + 2..];
     let request = crate::net::http::Request { method, url, headers: &pairs, body: (!body.is_empty() || method != "GET").then_some(body) };
-    let res = crate::net::http::fetch(&request, &mut |_, _| !kill_requested()).map_err(|_| Error::Io)?;
+    let send = if follow { crate::net::http::fetch } else { crate::net::http::fetch_one };
+    let res = send(&request, &mut |_, _| !kill_requested()).map_err(|_| Error::Io)?;
     let mut out = alloc::format!("{}\n", res.status).into_bytes();
+    if let Some(to) = res.header("location").filter(|_| !follow).and_then(|l| res.url.join(l)) {
+        out.extend_from_slice(alloc::format!("{}: {to}\n", sys::HTTP_NEXT).as_bytes());
+    }
     for (k, v) in &res.headers {
         out.extend_from_slice(k.as_bytes());
         out.extend_from_slice(b": ");

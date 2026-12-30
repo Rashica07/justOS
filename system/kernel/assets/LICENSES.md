@@ -256,7 +256,7 @@ distribuito con licenza SIL Open Font License 1.1; i file e la licenza sono in
 
 `system/libs/justjs/quickjs/` è il motore JavaScript quickjs-ng
 (https://github.com/quickjs-ng/quickjs), licenza MIT: testo in `LICENSE`
-nella stessa cartella. Esegue gli script delle pagine di just web.
+nella stessa cartella. Esegue gli script delle pagine di Point.
 
 ## musl
 
