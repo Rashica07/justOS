@@ -86,7 +86,8 @@ fn with_firmware<R>(f: impl FnOnce(u64) -> R) -> Option<R> {
     unsafe {
         let k = &*(mem::phys_to_virt(paging::kernel_pml4()) as *const [u64; 512]);
         let t = &mut *(mem::phys_to_virt(pml4) as *mut [u64; 512]);
-        t[0] = k[256];
+        // The firmware's code runs from here.
+        t[0] = k[256] & !paging::NO_EXEC;
     }
     let flags = cpu::irq_save();
     let before = cpu::read_cr3();
