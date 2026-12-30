@@ -6,6 +6,7 @@
 //! in the folder gets a number ("foto 2.qoi"). A folder never goes inside
 //! itself.
 
+use super::apps::appfolder;
 use crate::fs::{self, Path};
 use alloc::format;
 use alloc::string::String;
@@ -53,8 +54,19 @@ pub fn transfer(paths: &[String], dir: &Path, copy: bool) -> Result<usize, Strin
     if !fs::is_dir(dir) {
         return Err(format!("{} non è una cartella", dir.name()));
     }
+    let bin = fs::abs(BIN).is_ok_and(|b| b == *dir);
+    // An app's file in Applicazioni: to the bin only once the user said so;
+    // elsewhere a copy goes, as the folder keeps its own.
+    if bin {
+        appfolder::ask_to_remove(paths);
+    }
     let mut done = 0;
     for p in paths {
+        let app = appfolder::inside(p, appfolder::DIR) && appfolder::link(p).is_some();
+        if app && bin {
+            continue;
+        }
+        let copy = copy || app;
         let from = fs::abs(p).map_err(|e| format!("{p}: {e}"))?;
         let name = String::from(from.name());
         if name.is_empty() {
@@ -86,6 +98,9 @@ pub fn transfer(paths: &[String], dir: &Path, copy: bool) -> Result<usize, Strin
             }
             return Err(format!("{name}: {e}"));
         }
+        if !bin && appfolder::inside(p, BIN) {
+            appfolder::restored(&format!("{to}"));
+        }
         done += 1;
     }
     Ok(done)
@@ -109,13 +124,25 @@ pub fn empty_bin() -> Result<usize, String> {
     }
     let list = fs::list_dir(&bin).map_err(|e| format!("{e}"))?;
     let mut done = 0;
+    let mut kept = None;
     for (e, st) in list {
         let p = bin.join(&e.name);
+        match appfolder::discard(&format!("{p}")) {
+            Ok(false) => {}
+            Ok(true) => {
+                done += 1;
+                continue;
+            }
+            Err(why) => {
+                kept = Some(why);
+                continue;
+            }
+        }
         let gone = if st.kind == justfs::Kind::Dir { fs::remove_all(&p) } else { fs::remove(&p) };
         gone.map_err(|e| format!("{e}"))?;
         done += 1;
     }
-    Ok(done)
+    kept.map_or(Ok(done), Err)
 }
 
 /// "foto.qoi" or "3 elementi": what is being carried, in words.

@@ -2,6 +2,7 @@
 //! opens which file.
 
 mod about;
+pub mod appfolder;
 pub mod btpair;
 mod calculator;
 pub(crate) mod calendar;
@@ -281,8 +282,13 @@ pub fn package_icon(id: &str) -> String {
 }
 
 /// Everything the launcher lists: the built-in apps and the installed
-/// packages.
+/// packages, without the apps in the bin.
 pub fn catalog() -> Vec<Entry> {
+    appfolder::without_hidden(all_apps())
+}
+
+/// Every app there is, those in the bin too.
+fn all_apps() -> Vec<Entry> {
     let mut v: Vec<Entry> = BUILT_IN
         .iter()
         .filter(|(id, _, _)| *id != "viewer")
@@ -758,6 +764,24 @@ pub fn wine_theme(turned: bool) {
     let home = fs::abs("sys:/home").unwrap_or_else(|_| fs::Path::root("sys"));
     if crate::user::spawn_env(&wine, &alloc::format!("regedit /S {}", quote(&dos)), home, env).is_ok() {
         WINE_THEME.store(want, Ordering::Relaxed);
+    }
+}
+
+/// A command line of Windows (the uninstaller of the program `name`, as
+/// Wine's registry has it), to start with Wine.
+fn wine_command(name: &str, args: String) -> Start {
+    Start {
+        program: String::from(WINE),
+        key: alloc::format!("wine:{args}"),
+        args,
+        cwd: String::from(HOME),
+        terminal: false,
+        name: String::from(name),
+        icon: Some(super::window::icon_for("wine64")),
+        note: None,
+        fail: Some(String::from("Wine non è riuscito ad avviarlo.")),
+        slow: false,
+        env: wine_env(),
     }
 }
 

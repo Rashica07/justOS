@@ -6876,3 +6876,54 @@ Made by you
 
 Non c'è un'app che si chiama {}
 There is no app called {}
+
+Fa parte di justOS: non si può eliminare.
+It is part of justOS: it cannot be removed.
+
+«{}» è aperta: chiudila e riprova.
+“{}” is open: close it and try again.
+
+Non disinstallata: {}
+Not uninstalled: {}
+
+Disinstallata, con {} di dati.
+Uninstalled, with {} of data.
+
+Disinstallata.
+Uninstalled.
+
+Si apre il suo programma di disinstallazione.
+Its own uninstaller is opening.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Shortcut removed: its files are still on Wine's C: drive.
+
+Elimina app
+Delete app
+
+Spostare «{}» nel Cestino?
+Move “{}” to the Trash?
+
+Spostare {} app nel Cestino?
+Move {} apps to the Trash?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+It is uninstalled when you empty the Trash. Until then you can restore it.
+
+Elimina anche i suoi dati
+Delete its data too
+
+Impostazioni, salvataggi e cache
+Settings, saves and caches
+
+Nessun dato trovato
+No data found
+
+Impostazioni, salvataggi e cache: {}
+Settings, saves and caches: {}
+
+Questa app non è più installata.
+This app is no longer installed.
+
+Conferma nella finestra che si è aperta.
+Confirm in the window that opened.
