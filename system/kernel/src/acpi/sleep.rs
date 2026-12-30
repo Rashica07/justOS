@@ -233,6 +233,7 @@ extern "C" fn wake_entry(_: u64) -> ! {
         cpu::write_cr3(SAVED_CR3.load(Ordering::Relaxed));
     }
     cpu::enable_sse();
+    cpu::enable_protections();
     paging::init_pat();
     gdt::init_cpu(0);
     idt::load();

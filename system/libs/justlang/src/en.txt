@@ -6877,6 +6877,9 @@ Made by you
 Non c'è un'app che si chiama {}
 There is no app called {}
 
+dice a un SSD quali blocchi sono liberi
+tells an SSD which blocks are free
+
 Fa parte di justOS: non si può eliminare.
 It is part of justOS: it cannot be removed.
 

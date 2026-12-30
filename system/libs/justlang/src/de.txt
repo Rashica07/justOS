@@ -6880,6 +6880,9 @@ Von dir erstellt
 Non c'è un'app che si chiama {}
 Es gibt keine App namens {}
 
+dice a un SSD quali blocchi sono liberi
+teilt einer SSD mit, welche Blöcke frei sind
+
 Fa parte di justOS: non si può eliminare.
 Gehört zu justOS und kann nicht gelöscht werden.
 
