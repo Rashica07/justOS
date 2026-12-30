@@ -18,7 +18,7 @@ use core::ffi::c_void;
 
 justdrv::driver! {
     name: "ahci",
-    version: "1.1.1",
+    version: "1.2.0",
     probe: probe,
 }
 
@@ -60,6 +60,7 @@ const ATA_READ_DMA_EXT: u8 = 0x25;
 const ATA_WRITE_DMA_EXT: u8 = 0x35;
 const ATA_FLUSH_EXT: u8 = 0xEA;
 const ATA_IDENTIFY: u8 = 0xEC;
+const ATA_DATA_SET_MANAGEMENT: u8 = 0x06;
 const ATA_STANDBY_IMMEDIATE: u8 = 0xE0;
 
 /// Sectors per transfer through the bounce buffer (the kernel never asks
@@ -174,6 +175,8 @@ impl Port {
         fis[0] = 0x27;
         fis[1] = 0x80;
         fis[2] = cmd;
+        // Features: what Data Set Management is to do (1: TRIM).
+        fis[3] = (cmd == ATA_DATA_SET_MANAGEMENT) as u8;
         fis[4] = lba as u8;
         fis[5] = (lba >> 8) as u8;
         fis[6] = (lba >> 16) as u8;
@@ -252,6 +255,34 @@ unsafe extern "C" fn read(ctx: *mut c_void, lba: u64, count: u32, buf: *mut u8) 
 unsafe extern "C" fn write(ctx: *mut c_void, lba: u64, count: u32, buf: *mut u8) -> Status {
     // SAFETY: as in read.
     unsafe { &*(ctx as *const Disk) }.transfer(lba, count, buf, true)
+}
+
+unsafe extern "C" fn discard(ctx: *mut c_void, lba: u64, count: u32) -> Status {
+    // SAFETY: as in read.
+    let disk = unsafe { &*(ctx as *const Disk) };
+    if lba + count as u64 > disk.sectors {
+        return E_INVAL;
+    }
+    let port = disk.port.lock();
+    let mut done = 0u32;
+    while done < count {
+        // One sector of 64 entries: 48 bits of sector, 16 of how many.
+        let data = &mut port.bounce.as_mut_slice()[..512];
+        data.fill(0);
+        for entry in data.chunks_exact_mut(8) {
+            let n = (count - done).min(0xFFFF);
+            if n == 0 {
+                break;
+            }
+            entry.copy_from_slice(&((lba + done as u64) | (n as u64) << 48).to_le_bytes());
+            done += n;
+        }
+        let st = port.command(ATA_DATA_SET_MANAGEMENT, 0, 1, 512, true);
+        if st != OK {
+            return st;
+        }
+    }
+    OK
 }
 
 unsafe extern "C" fn flush(ctx: *mut c_void) -> Status {
@@ -354,6 +385,8 @@ fn setup_port(dev: u32, hba: Mmio, index: usize) -> Result<Option<&'static Disk>
     let sectors =
         if word(83) & (1 << 10) != 0 { word(100) | word(101) << 16 | word(102) << 32 | word(103) << 48 } else { word(60) | word(61) << 16 };
     let name = model(id);
+    // Word 169, bit 0: the disk takes TRIM.
+    let trim = word(169) & 1 != 0;
     if sectors == 0 {
         return Err(E_IO);
     }
@@ -372,6 +405,9 @@ fn setup_port(dev: u32, hba: Mmio, index: usize) -> Result<Option<&'static Disk>
     if n < 0 {
         Err(n)
     } else {
+        if trim {
+            justdrv::block_discard(n as u32, discard);
+        }
         Ok(Some(disk))
     }
 }

@@ -12,7 +12,7 @@ use alloc::sync::Arc;
 use alloc::vec;
 use alloc::vec::Vec;
 use core::sync::atomic::{AtomicU64, Ordering};
-use justdk::{BlockDesc, Status, BLOCK_READONLY, BLOCK_REMOVABLE, E_INVAL, E_IO, OK};
+use justdk::{BlockDesc, BlockDiscard, Status, BLOCK_READONLY, BLOCK_REMOVABLE, E_INVAL, E_IO, OK};
 use justpart::{Copy, Kind, Table};
 
 /// See [`Disk::units_per_sector`].
@@ -31,6 +31,8 @@ pub struct Disk {
     /// Partition type ("JustFS", "FAT32", GUID...) for partitions.
     pub kind: String,
     desc: *const BlockDesc,
+    /// Set on the whole disk by a driver that can TRIM.
+    discard: IrqLock<Option<BlockDiscard>>,
     io: Mutex<()>,
     gone: IrqLock<bool>,
     /// Bytes read and written since it came (on the whole disk, for its
@@ -189,6 +191,42 @@ impl Disk {
         drop(self.whole().0.io.lock());
     }
 
+    pub fn can_discard(&self) -> bool {
+        !self.readonly && self.whole().0.discard.lock().is_some()
+    }
+
+    /// Tells the disk that `count` sectors from `lba` hold nothing any more.
+    pub fn discard(&self, lba: u64, count: u64) -> Status {
+        if self.readonly || lba.checked_add(count).is_none_or(|end| end > self.sectors) {
+            return E_INVAL;
+        }
+        let (disk, offset) = self.whole();
+        let Some(discard) = *disk.discard.lock() else {
+            return E_INVAL;
+        };
+        let Some(mut at) = offset.checked_add(lba) else {
+            return E_INVAL;
+        };
+        let mut left = count;
+        while left > 0 {
+            // At most 1 GiB of 512-byte sectors at a time, so that other
+            // reads and writes get the disk in between.
+            let n = left.min(1 << 21) as u32;
+            let _io = disk.lock_io();
+            if *disk.gone.lock() {
+                return E_IO;
+            }
+            // SAFETY: as in transfer.
+            let st = unsafe { discard((*disk.desc).ctx, at, n) };
+            if st != OK {
+                return st;
+            }
+            at += n as u64;
+            left -= n as u64;
+        }
+        OK
+    }
+
     pub fn flush(&self) -> Status {
         let (disk, _) = self.whole();
         let _io = disk.lock_io();
@@ -223,6 +261,17 @@ pub fn find(name: &str) -> Option<Arc<Disk>> {
 }
 
 /// Called by drivers (through the ABI) for every disk they find.
+/// A driver says that disk `number` takes TRIM.
+pub fn set_discard(number: u32, discard: BlockDiscard) -> Status {
+    let name = alloc::format!("disk{number}");
+    let Some(disk) = list().into_iter().find(|d| d.name == name) else {
+        return E_INVAL;
+    };
+    *disk.discard.lock() = Some(discard);
+    crate::debug!("disk", "{name}: takes TRIM");
+    OK
+}
+
 pub fn register(device: u32, desc: *const BlockDesc) -> Status {
     // SAFETY: the driver passes a descriptor that outlives the disk.
     let d = unsafe { &*desc };
@@ -248,6 +297,7 @@ pub fn register(device: u32, desc: *const BlockDesc) -> Status {
         parent: None,
         kind: String::new(),
         desc,
+        discard: IrqLock::new(None),
         io: Mutex::new(()),
         gone: IrqLock::new(false),
         read_bytes: AtomicU64::new(0),
@@ -324,6 +374,7 @@ fn add_partition(disk: &Arc<Disk>, index: usize, start: u64, sectors: u64, kind:
         parent: Some((disk.clone(), start)),
         kind,
         desc: disk.desc,
+        discard: IrqLock::new(None),
         io: Mutex::new(()),
         gone: IrqLock::new(false),
         read_bytes: AtomicU64::new(0),
@@ -375,6 +426,7 @@ pub fn view(disk: &Arc<Disk>, start: u64, sectors: u64) -> Option<Arc<Disk>> {
         parent: Some((disk.clone(), start)),
         kind: String::new(),
         desc: disk.desc,
+        discard: IrqLock::new(None),
         io: Mutex::new(()),
         gone: IrqLock::new(false),
         read_bytes: AtomicU64::new(0),
@@ -799,6 +851,24 @@ impl justfs::BlockDevice for DiskBlocks {
 
     fn read_only(&self) -> bool {
         self.disk.readonly
+    }
+
+    fn discard(&mut self, block: u64, count: u64) -> justfs::Result<bool> {
+        if !self.disk.can_discard() {
+            return Ok(false);
+        }
+        let per = self.sectors_per_block();
+        // A sector larger than a block could hold blocks still in use.
+        if per == 0 || block + count > self.block_count() {
+            return Err(justfs::Error::Io);
+        }
+        let start = block * per;
+        let sectors = (count * per).min(self.disk.sectors.saturating_sub(start));
+        if self.disk.discard(start, sectors) == OK {
+            Ok(true)
+        } else {
+            Err(justfs::Error::Io)
+        }
     }
 
     fn trim(&mut self, keep: usize) -> u64 {

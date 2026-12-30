@@ -222,6 +222,9 @@ pub const BLOCK_REMOVABLE: u32 = 2;
 
 pub type BlockIo = unsafe extern "C" fn(ctx: *mut c_void, lba: u64, count: u32, buf: *mut u8) -> Status;
 pub type BlockFlush = unsafe extern "C" fn(ctx: *mut c_void) -> Status;
+/// Tells the disk that `count` sectors from `lba` hold nothing any more
+/// (TRIM, deallocate, discard): what they read afterwards is not defined.
+pub type BlockDiscard = unsafe extern "C" fn(ctx: *mut c_void, lba: u64, count: u32) -> Status;
 
 /// A disk a driver hands to the kernel. The kernel serialises calls per disk.
 #[repr(C)]
@@ -792,6 +795,10 @@ pub struct KernelApi {
     /// `display_register` returned): it returns once the monitor is not
     /// reading them. It may sleep; it must return within a frame.
     pub display_wait: unsafe extern "C" fn(display: u32, ctx: *mut c_void, wait: DisplayWait) -> Status,
+    // TRIM
+    /// Says that disk `disk` (the number `block_register` returned) takes
+    /// [`BlockDiscard`], with the `ctx` of its [`BlockDesc`].
+    pub block_discard: unsafe extern "C" fn(disk: u32, discard: BlockDiscard) -> Status,
 }
 
 // ----------------------------------------------------------------------------

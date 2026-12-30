@@ -239,6 +239,14 @@ Spazio di indirizzi virtuale (metà alta, uguale in tutti i processi):
 
 La metà bassa appartiene al programma in esecuzione.
 
+Dove il processore lo permette, ciò che è dati non si può eseguire: la mappa
+diretta, lo heap, la memoria dei dispositivi e gli stack sono marcati
+no-execute (NX), e il kernel non può eseguire le pagine di un programma
+(SMEP). Restano eseguibili i moduli dei driver e l'immagine del kernel (anche
+i suoi dati); i servizi del firmware UEFI, che girano dalla mappa diretta,
+la ricevono senza NX. Le pagine dei programmi non sono ancora protette così,
+e SMAP non c'è.
+
 - **Pagine fisiche**: una bitmap, costruita dalla mappa della memoria.
 - **Heap del kernel**: lista libera ordinata per indirizzo, con fusione dei
   blocchi vicini. Cresce mappando nuove pagine.
@@ -452,6 +460,9 @@ dati                 contenuto di file e cartelle
   radice del volume se il percorso è assoluto, dalla sua cartella se è
   relativo.
 - `check` verifica la coerenza tra bitmap, nodi e cartelle.
+- `trim` dice a un SSD quali blocchi sono liberi (dopo aver scritto tutto sul
+  disco). Lo sanno fare i driver NVMe, AHCI e virtio-blk; va dato a mano, non
+  parte da solo.
 
 La stessa libreria (`system/libs/justfs`) serve al kernel e ad `justtool`,
 che così crea e modifica i volumi dal computer di sviluppo.

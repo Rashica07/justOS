@@ -6876,3 +6876,6 @@ Made by you
 
 Non c'è un'app che si chiama {}
 There is no app called {}
+
+dice a un SSD quali blocchi sono liberi
+tells an SSD which blocks are free

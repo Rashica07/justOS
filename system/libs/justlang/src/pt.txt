@@ -5468,3 +5468,6 @@ Criado por você
 
 Non c'è un'app che si chiama {}
 Não há um app chamado {}
+
+dice a un SSD quali blocchi sono liberi
+diz a um SSD quais blocos estão livres

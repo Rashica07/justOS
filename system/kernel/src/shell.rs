@@ -70,6 +70,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("disks", "", "elenca dischi e partizioni"),
     ("format", "<disco> <etichetta>", "crea un volume JustFS su un disco"),
     ("check", "<volume>", "cerca errori in un volume"),
+    ("trim", "<volume>", "dice a un SSD quali blocchi sono liberi"),
     ("unmount", "<volume>", "smonta un volume (prima di togliere il disco)"),
     ("dev", "[id | scan]", "elenca i dispositivi e i loro driver"),
     ("drv", "[list|info|add|remove|reload|inbox]", "gestisce i driver"),
@@ -605,6 +606,14 @@ impl Shell {
                 match fs::check(&v) {
                     Ok(0) => println!("{OK}{v}: no problems found{RESET}"),
                     Ok(n) => println!("{WARN}{v}: {n} problems found{RESET}"),
+                    Err(e) => println!("{ERR}{v}: {e}{RESET}"),
+                }
+            }
+            "trim" => {
+                let v = rest.first().copied().unwrap_or(&self.cwd.volume).trim_end_matches(':').to_string();
+                match fs::discard_free(&v) {
+                    Ok(Some(bytes)) => println!("{OK}{v}: {} trimmed{RESET}", crate::util::Size(bytes)),
+                    Ok(None) => println!("{WARN}{v}: this disk does not take TRIM{RESET}"),
                     Err(e) => println!("{ERR}{v}: {e}{RESET}"),
                 }
             }

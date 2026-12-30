@@ -25,6 +25,11 @@ pub trait FileSystem {
     fn sync(&mut self) -> Result<()>;
     /// Hands everything to the device without waiting for it to be durable.
     fn write_back(&mut self) -> Result<()>;
+    /// Tells the disk about the free blocks (TRIM): the bytes it was told
+    /// about, None when the disk or the file system does not do that.
+    fn discard_free(&mut self) -> Result<Option<u64>> {
+        Ok(None)
+    }
     /// Lets go of cached blocks (see [`BlockDevice::trim`]).
     fn trim(&mut self, keep: usize) -> u64;
 

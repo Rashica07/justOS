@@ -18,7 +18,7 @@ use core::ffi::c_void;
 
 justdrv::driver! {
     name: "nvme",
-    version: "1.1.1",
+    version: "1.2.0",
     probe: probe,
 }
 
@@ -242,6 +242,27 @@ impl Namespace {
     }
 }
 
+/// Dataset Management with "deallocate": the sectors hold nothing now.
+unsafe extern "C" fn discard(ctx: *mut c_void, lba: u64, count: u32) -> Status {
+    // SAFETY: as in read.
+    let ns = unsafe { &*(ctx as *const Namespace) };
+    if count == 0 || lba + count as u64 > ns.sectors {
+        return E_INVAL;
+    }
+    let mut c = ns.ctrl.lock();
+    // One range: context attributes, how many sectors, the first one.
+    let range = &mut c.bounce.as_mut_slice()[..16];
+    range[..4].fill(0);
+    range[4..8].copy_from_slice(&count.to_le_bytes());
+    range[8..].copy_from_slice(&lba.to_le_bytes());
+    let prp1 = c.bounce.phys();
+    // cdw10: ranges - 1. cdw11 bit 2: deallocate.
+    match c.io(Command { opcode: 0x09, nsid: ns.nsid, prp1, cdw10: 0, cdw11: 1 << 2, ..Command::default() }) {
+        Ok(_) => OK,
+        Err(e) => e,
+    }
+}
+
 unsafe extern "C" fn read(ctx: *mut c_void, lba: u64, count: u32, buf: *mut u8) -> Status {
     // SAFETY: ctx is the Namespace registered with this descriptor.
     unsafe { &*(ctx as *const Namespace) }.transfer(lba, count, buf, false)
@@ -331,6 +352,8 @@ fn probe(dev: &DeviceInfo) -> Status {
     let id = ctrl.bounce.as_slice();
     let model = text(&id[24..64]);
     let namespaces = u32::from_le_bytes(id[516..520].try_into().unwrap());
+    // Optional commands: bit 2 is Dataset Management.
+    let trim = id[520] & (1 << 2) != 0;
     justdrv::info!("{} (NVMe {}.{}), {} namespace(s)", model, vs >> 16, (vs >> 8) & 0xFF, namespaces);
 
     let Some(io) = Queue::new(1) else { return E_NOMEM };
@@ -366,7 +389,10 @@ fn probe(dev: &DeviceInfo) -> Status {
             flush: Some(flush),
             model: justdrv::model_name(&model),
         }));
-        justdrv::block_register(dev.id, desc);
+        let n = justdrv::block_register(dev.id, desc);
+        if n >= 0 && trim {
+            justdrv::block_discard(n as u32, discard);
+        }
     }
     OK
 }

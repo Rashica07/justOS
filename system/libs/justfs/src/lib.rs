@@ -131,6 +131,12 @@ pub trait BlockDevice {
     fn read_only(&self) -> bool {
         false
     }
+    /// Tells the device that `count` blocks from `block` hold nothing any
+    /// more (TRIM). Ok(false) when it has no use for that.
+    fn discard(&mut self, block: u64, count: u64) -> Result<bool> {
+        let _ = (block, count);
+        Ok(false)
+    }
     /// Gives back memory a cache of the device holds, when the system
     /// runs short of it: blocks the disk has already, the oldest first, so
     /// that at most `keep` of each kind stay. Returns the bytes let go.
@@ -158,6 +164,9 @@ impl<T: BlockDevice + ?Sized> BlockDevice for alloc::boxed::Box<T> {
     }
     fn read_only(&self) -> bool {
         (**self).read_only()
+    }
+    fn discard(&mut self, block: u64, count: u64) -> Result<bool> {
+        (**self).discard(block, count)
     }
     fn trim(&mut self, keep: usize) -> u64 {
         (**self).trim(keep)
@@ -549,6 +558,35 @@ impl<D: BlockDevice> Fs<D> {
         }
         self.write_superblock()?;
         self.dev.flush()
+    }
+
+    /// Tells the device about every free block (TRIM). Returns how many
+    /// bytes it was told about, or None when the device does not take it.
+    pub fn discard_free(&mut self) -> Result<Option<u64>> {
+        if self.read_only() {
+            return Err(Error::ReadOnly);
+        }
+        // What is free in memory must be free on the disk too before the
+        // blocks lose what they hold.
+        self.sync()?;
+        let (mut at, end) = (self.sb.data_start as u64, self.sb.block_count);
+        let mut told = 0;
+        while at < end {
+            if self.is_used(at) {
+                at += 1;
+                continue;
+            }
+            let start = at;
+            while at < end && !self.is_used(at) {
+                at += 1;
+            }
+            if !self.dev.discard(start, at - start)? {
+                return Ok(None);
+            }
+            told += (at - start) * BLOCK_SIZE as u64;
+        }
+        self.dev.flush()?;
+        Ok(Some(told))
     }
 
     /// Like [`Fs::sync`], but only hands everything to the device
@@ -1593,6 +1631,9 @@ impl<D: BlockDevice> FileSystem for Fs<D> {
     fn read_only(&self) -> bool {
         Fs::read_only(self)
     }
+    fn discard_free(&mut self) -> Result<Option<u64>> {
+        Fs::discard_free(self)
+    }
     fn space(&self) -> (u64, u64) {
         Fs::space(self)
     }
@@ -1838,6 +1879,56 @@ mod tests {
             fs.write(id, at + i * BLOCK_SIZE as u64, &[byte; BLOCK_SIZE])?;
         }
         Ok(())
+    }
+
+    /// A disk whose discarded blocks really lose what they held.
+    struct Trims(MemDisk, u64);
+
+    impl BlockDevice for Trims {
+        fn read_block(&mut self, block: u64, buf: &mut Block) -> Result<()> {
+            self.0.read_block(block, buf)
+        }
+        fn write_block(&mut self, block: u64, buf: &Block) -> Result<()> {
+            self.0.write_block(block, buf)
+        }
+        fn block_count(&self) -> u64 {
+            self.0.block_count()
+        }
+        fn discard(&mut self, block: u64, count: u64) -> Result<bool> {
+            for b in block..block + count {
+                self.0.write_block(b, &[0xAA; BLOCK_SIZE])?;
+            }
+            self.1 += count;
+            Ok(true)
+        }
+    }
+
+    #[test]
+    fn trim_takes_the_free_blocks_and_no_other() {
+        let mut fs = Fs::format(Trims(MemDisk::new(2048), 0), "Test", &NoClock).unwrap();
+        let data: Vec<u8> = (0..100_000u32).map(|i| (i * 7) as u8).collect();
+        fs.create_dirs("a/b").unwrap();
+        for i in 0..8 {
+            fs.write_file(&alloc::format!("a/b/{i}"), &data).unwrap();
+        }
+        // Holes, so that there are many free runs.
+        for i in [1, 3, 5] {
+            let dir = fs.lookup("a/b").unwrap();
+            fs.remove(dir, &alloc::format!("{i}")).unwrap();
+        }
+        let told = fs.discard_free().unwrap().unwrap();
+        assert_eq!(told, fs.space().1);
+        assert_eq!(fs.dev.1 * BLOCK_SIZE as u64, told);
+        for i in [0, 2, 4, 6, 7] {
+            assert_eq!(fs.read_file(&alloc::format!("a/b/{i}")).unwrap(), data);
+        }
+        assert_eq!(fs.check().unwrap(), 0);
+        // And as found on the disk, mounted again.
+        let mut again = Fs::mount(fs.dev, &NoClock).unwrap();
+        assert_eq!(again.read_file("a/b/7").unwrap(), data);
+        assert_eq!(again.check().unwrap(), 0);
+        // A disk that does not take TRIM says so.
+        assert_eq!(super::Fs::discard_free(&mut self::fs(512)).unwrap(), None);
     }
 
     #[test]
