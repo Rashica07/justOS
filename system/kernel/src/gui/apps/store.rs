@@ -692,6 +692,9 @@ impl Store {
             return self.update(it.id());
         }
         if let Some(p) = it.installed() {
+            if let Some(id) = store::part(&p.id) {
+                return Action::Open(id);
+            }
             return if p.gui { Action::Spawn(store::program_path(&p)) } else { Action::Run(p.open.clone()) };
         }
         match it {
@@ -703,7 +706,7 @@ impl Store {
                 Err(e) => Action::Notify(p.name.clone(), format!("Installazione non riuscita: {e}"), "store"),
             },
             Item::Remote(a) => {
-                if !crate::net::online() {
+                if store::part(&a.id).is_none() && !crate::net::online() {
                     return Action::Notify(a.name.clone(), String::from("Serve una connessione a internet."), "store");
                 }
                 store::start_install(a.clone());

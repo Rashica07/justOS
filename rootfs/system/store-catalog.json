@@ -211,19 +211,30 @@
       "category": "Internet",
       "developer": "JustApps",
       "platform": "justscript",
-      "about": "Un browser leggerissimo per leggere il web.",
-      "details": "Apre le pagine web come testo: titoli, link, elenchi, tabelle e codice, senza pubblicità né script. Ha schede, segnalibri, cronologia, ricerca nella pagina e una vista di lettura che toglie i menu. Non esegue JavaScript e non mostra immagini: per i siti che ne hanno bisogno serve Firefox. È scritta in justScript: il Negozio la scarica dalla cartella app/ della sua repo.",
+      "about": "Il browser di justOS: leggero e senza pubblicità.",
+      "details": "Mostra le pagine web con stili, immagini, moduli e JavaScript, e ferma la pubblicità prima che si carichi. Ha schede, segnalibri, cronologia, vista di lettura con ricerca nella pagina, download ed estensioni. Non riproduce video e alcune grandi app web non funzionano: il pulsante della modalità completa le apre in un altro browser, se è installato. È scritta in justScript.",
       "color": "#2979FF",
       "tags": [
         "browser",
         "internet",
         "web",
-        "leggere",
         "leggero",
+        "segnalibri",
         "justscript"
       ],
-      "github": "justapps-it/justBrowse",
-      "folder": "app"
+      "github": "justapps-it/justOS",
+      "folder": "apps/point"
+    },
+    {
+      "id": "torrents",
+      "name": "Torrent",
+      "category": "Internet",
+      "developer": "justOS",
+      "platform": "native",
+      "about": "Scarica con BitTorrent: link magnet e file .torrent.",
+      "details": "Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.",
+      "color": "#2FA84F",
+      "tags": ["torrent", "magnet", "download", "bittorrent"]
     },
     {
       "id": "justconvert",

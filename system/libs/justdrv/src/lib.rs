@@ -779,6 +779,13 @@ pub fn block_register(device: u32, desc: &'static BlockDesc) -> Status {
     unsafe { (api().block_register)(device, desc) }
 }
 
+/// Says that disk `disk`, as [`block_register`] returned it, can be told
+/// which sectors are free.
+pub fn block_discard(disk: u32, discard: BlockDiscard) -> Status {
+    // SAFETY: kernel call; the function stays loaded with its driver.
+    unsafe { (api().block_discard)(disk, discard) }
+}
+
 pub fn input_event(device: u32, kind: u32, code: u32, value: i32) {
     // SAFETY: kernel call.
     unsafe { (api().input_event)(device, kind, code, value) }

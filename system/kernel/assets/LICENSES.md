@@ -239,3 +239,33 @@ I glifi persiani e arabi (le lettere e le cifre che Allo non ha), in
 sono rasterizzati da Noto Sans Arabic (https://fonts.google.com/noto/specimen/Noto+Sans+Arabic)
 — Copyright The Noto Project Authors. SIL Open Font License 1.1 (testo
 completo nella sezione Allo qui sopra).
+
+## Caratteri delle pagine web
+
+`rootfs/system/gui/web.bin.gz` contiene i glifi di Allo (SIL Open Font License,
+in `tools/assets/fonts`), di DejaVu Sans Mono (per il codice, licenza nella
+sezione sopra) e di Liberation Serif (il carattere con le grazie, predefinito
+delle pagine) alle grandezze usate dalle pagine web, rasterizzati da
+`tools/assets/gen_webfonts.py`.
+
+Liberation Serif (https://github.com/liberationfonts/liberation-fonts) è
+distribuito con licenza SIL Open Font License 1.1; i file e la licenza sono in
+`tools/assets/fonts` (`LICENSE-LiberationSerif.txt`).
+
+## QuickJS
+
+`system/libs/justjs/quickjs/` è il motore JavaScript quickjs-ng
+(https://github.com/quickjs-ng/quickjs), licenza MIT: testo in `LICENSE`
+nella stessa cartella. Esegue gli script delle pagine di Point.
+
+## musl
+
+Il motore JavaScript prende dalla libreria C musl (https://musl.libc.org,
+licenza MIT, Copyright Rich Felker e altri) le funzioni di cui ha bisogno,
+collegate nel programma `justscript` da `system/libs/justjs/build.rs`.
+
+## image-webp
+
+`system/libs/justwebp/` è il decodificatore del crate image-webp
+(https://github.com/image-rs/image-webp), versione 0.2.5, adattato per justOS
+e usato con licenza MIT o Apache-2.0: i testi sono nella stessa cartella.

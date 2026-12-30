@@ -22,9 +22,10 @@ use crate::gui::thumbs::{self, Thumb};
 use crate::gui::ui;
 use crate::gui::wm::{Action, App};
 use alloc::format;
-use alloc::string::String;
+use alloc::string::{String, ToString};
 use alloc::sync::Arc;
 use alloc::vec::Vec;
+use justshell::appfiles::{self, Link};
 use justshell::filesearch::Kind;
 
 const SIDEBAR: i32 = 196;
@@ -56,8 +57,9 @@ const LIMIT: usize = 500;
 /// The search's share of a frame, in nanoseconds.
 const STEP_NS: u64 = 5_000_000;
 
-const PLACES: [(&str, &str); 9] = [
+const PLACES: [(&str, &str); 10] = [
     ("Home", "sys:/home"),
+    ("Applicazioni", super::appfolder::DIR),
     ("Scrivania", "sys:/home/Scrivania"),
     ("Documenti", "sys:/home/Documenti"),
     ("Scaricati", "sys:/home/Scaricati"),
@@ -80,6 +82,14 @@ struct Item {
     marks: Vec<(usize, usize)>,
     /// Found by what it says: the line, and the words in it.
     says: Option<(String, (usize, usize))>,
+    /// An app's file: what it says of the app.
+    app: Option<Link>,
+}
+
+impl Item {
+    fn icon(&self) -> &str {
+        self.app.as_ref().map_or_else(|| icon_for(&self.name, self.dir), |l| &l.icon)
+    }
 }
 
 /// Where the search looks.
@@ -124,6 +134,8 @@ enum Do {
     NewFolder,
     NewFile,
     EmptyBin,
+    /// An app of the bin, back in Applicazioni.
+    Restore,
     OpenTab,
     /// A thing found: its folder, with it selected.
     Reveal,
@@ -219,6 +231,7 @@ struct Quick {
     size: u64,
     modified: u64,
     look: Look,
+    icon: String,
     /// The picture fitted to the card, and the size it was fitted to.
     fitted: Option<(i32, i32, Canvas)>,
     /// The card and its close button at the last drawing.
@@ -306,6 +319,7 @@ pub fn icon_for(name: &str, dir: bool) -> &'static str {
     }
     let ext = name.rsplit_once('.').map(|(_, e)| e.to_ascii_lowercase()).unwrap_or_default();
     match ext.as_str() {
+        "applink" => "window",
         "pdf" => "file-pdf",
         "jpg" | "jpeg" | "png" | "qoi" | "bmp" | "gif" => "file-image",
         "txt" | "md" | "odt" | "doc" | "docx" | "rtf" => "file-text",
@@ -358,6 +372,9 @@ impl Files {
     fn reload(&mut self) {
         self.search = None;
         self.quick = None;
+        if fs::abs(super::appfolder::DIR).is_ok_and(|d| d == self.dir) {
+            super::appfolder::sync();
+        }
         self.items = fs::list_dir(&self.dir)
             .map(|list| list.into_iter().filter(|(_, st)| !st.hidden).map(|(e, st)| self.item(e.name, &st)).collect())
             .unwrap_or_default();
@@ -371,12 +388,15 @@ impl Files {
     /// at once, so listing the folder again does not flash its icon.
     fn item(&self, name: String, st: &fs::Stat) -> Item {
         let dir = st.kind == justfs::Kind::Dir;
-        let it = Item { name, dir, size: st.size, modified: st.modified, preview: Preview::None, at: None, marks: Vec::new(), says: None };
+        let it = Item { name, dir, size: st.size, modified: st.modified, preview: Preview::None, at: None, marks: Vec::new(), says: None, app: None };
         self.with_preview(it)
     }
 
-    /// A picture's thumbnail, at once if it was made before.
+    /// A picture's thumbnail, at once if it was made before; an app's link.
     fn with_preview(&self, mut it: Item) -> Item {
+        if !it.dir && appfiles::shown(&it.name).is_some() {
+            it.app = super::appfolder::link(&format!("{}", self.path_of(&it)));
+        }
         if !it.dir && it.size <= thumbs::MAX_FILE && thumbs::is_picture(&it.name) {
             it.preview = match thumbs::cached(&self.thumb_key(&it, crate::gui::scale())) {
                 Some(t) => Preview::Ready(t),
@@ -399,6 +419,11 @@ impl Files {
             Some(dir) => fs::abs(&filefind::join(dir, &it.name)).unwrap_or_else(|_| self.dir.join(&it.name)),
             None => self.dir.join(&it.name),
         }
+    }
+
+    /// Is the folder shown the bin (in its own window, or from the sidebar)?
+    fn in_bin(&self) -> bool {
+        self.trash || (!self.results() && fs::abs(dnd::BIN).is_ok_and(|b| b == self.dir))
     }
 
     /// Is the window showing what the search found (rows, not tiles)?
@@ -630,7 +655,8 @@ impl Files {
                 }
             }
             Do::Rename => {
-                if let Some((i, name)) = selected {
+                // An app is called what it is called.
+                if let Some((i, name)) = selected.filter(|(i, _)| self.items[*i].app.is_none()) {
                     self.renaming = Some((i, name));
                 }
             }
@@ -646,13 +672,27 @@ impl Files {
             }
             Do::Delete => {
                 let names = self.selected_names();
+                // What cannot go (an app still open) does not keep the rest.
+                let mut kept = None;
                 for name in names {
-                    if let Err(e) = fs::remove_all(&self.dir.join(&name)) {
+                    let p = self.dir.join(&name);
+                    match super::appfolder::discard(&format!("{p}")) {
+                        Ok(true) => continue,
+                        Ok(false) => {}
+                        Err(e) => {
+                            kept = Some(e);
+                            continue;
+                        }
+                    }
+                    if let Err(e) = fs::remove_all(&p) {
                         self.reload();
                         return Action::Notify(name, format!("Non si può eliminare: {e}"), "trash");
                     }
                 }
                 self.reload();
+                if let Some(e) = kept {
+                    return Action::Notify(String::from("Cestino"), e, "trash");
+                }
             }
             Do::NewFolder => {
                 // Named in the language of the interface: it is the user's name.
@@ -690,11 +730,23 @@ impl Files {
                 }
             }
             Do::EmptyBin => {
-                for it in &self.items {
-                    let p = self.dir.join(&it.name);
-                    let _ = if it.dir { fs::remove_all(&p) } else { fs::remove(&p) };
-                }
+                let r = dnd::empty_bin();
                 self.reload();
+                if let Err(e) = r {
+                    return Action::Notify(String::from("Cestino"), e, "trash");
+                }
+            }
+            Do::Restore => {
+                let r = fs::abs(super::appfolder::DIR).map_err(|e| e.to_string()).and_then(|to| {
+                    if !fs::exists(&to) {
+                        let _ = fs::make_dir(&to);
+                    }
+                    dnd::transfer(&self.selected_paths(), &to, false)
+                });
+                self.reload();
+                if let Err(e) = r {
+                    return Action::Notify(String::from("Cestino"), e, "trash");
+                }
             }
             Do::OpenTab => {
                 if let Some((i, _)) = selected {
@@ -848,7 +900,7 @@ impl Files {
         let it = &self.items[i];
         let path = self.path_of(it);
         let mut look = Look::Info;
-        if !it.dir && it.size > 0 {
+        if !it.dir && it.size > 0 && it.app.is_none() {
             if thumbs::is_picture(&it.name) && it.size <= thumbs::MAX_FILE {
                 if let Some(img) = thumbs::read(&path, it.size).and_then(|d| thumbs::decode(&d)) {
                     look = Look::Picture(img);
@@ -862,7 +914,7 @@ impl Files {
                 }
             }
         }
-        Quick { index: i, name: it.name.clone(), dir: it.dir, size: it.size, modified: it.modified, look, fitted: None, card: Rect::EMPTY, close: Rect::EMPTY }
+        Quick { index: i, name: it.name.clone(), dir: it.dir, size: it.size, modified: it.modified, look, icon: String::from(it.icon()), fitted: None, card: Rect::EMPTY, close: Rect::EMPTY }
     }
 
     /// Opens (or, on another item, moves) the quick look.
@@ -918,7 +970,7 @@ impl Files {
         ui::panel(c, card, 24);
         // The head: the item's icon and name, the close button.
         let mid = card.y + QUICK_HEAD / 2;
-        res::draw_icon(c, icon_for(&q.name, q.dir), 24, card.x + 18, mid - 12);
+        res::draw_icon(c, &q.icon, 24, card.x + 18, mid - 12);
         q.close = Rect::new(card.right() - 46, mid - 15, 30, 30);
         justlang::raw(|| k.text_fit(c, Font::Strong, card.x + 52, mid, q.close.x - card.x - 64, &q.name, ui::text()));
         ui::icon_button(c, q.close, "x", false);
@@ -959,7 +1011,7 @@ impl Files {
             }
             Look::Info => {
                 let cy = body.y + body.h / 2;
-                res::draw_icon(c, icon_for(&q.name, q.dir), 128, body.x + body.w / 2 - 64, cy - 92);
+                res::draw_icon(c, &q.icon, 128, body.x + body.w / 2 - 64, cy - 92);
                 justlang::raw(|| text::draw_centered(c, Font::Strong18, body.x + body.w / 2, cy + 48, &text::fit(Font::Strong18, &q.name, body.w - 40), ui::text()));
                 text::draw_centered(c, Font::Body, body.x + body.w / 2, cy + 78, kind_of(&q.name, q.dir), ui::text_dim());
             }
@@ -968,7 +1020,7 @@ impl Files {
         // The foot: kind, size, when it changed, and how to open it.
         let fmid = card.bottom() - QUICK_FOOT / 2;
         let mut line = String::from(kind_of(&q.name, q.dir));
-        if !q.dir {
+        if !q.dir && appfiles::shown(&q.name).is_none() {
             line.push_str(" · ");
             line.push_str(&size_text(q.size));
         }
@@ -1005,6 +1057,7 @@ impl Files {
                     Do::NewFolder => "folder-plus",
                     Do::NewFile => "file-plus",
                     Do::EmptyBin => "trash-2",
+                    Do::Restore => "undo-2",
                     Do::OpenTab => "panels-top-left",
                     Do::Reveal => "folder-search",
                     Do::Kind(kind) => kind.icon(),
@@ -1144,6 +1197,7 @@ impl Files {
                     at: Some(String::from(f.folder_of(h.entry))),
                     marks: h.marks.clone(),
                     says: h.says.clone(),
+                    app: None,
                 };
                 self.with_preview(it)
             })
@@ -1313,7 +1367,7 @@ impl Files {
             let (ix, mid) = (r.x + 12 + ROW_THUMB_W / 2, r.y + r.h / 2);
             match &it.preview {
                 Preview::Ready(th) if th.scale() == c.scale() => draw_thumb(c, th, ix, mid),
-                _ => res::draw_icon(c, icon_for(&it.name, it.dir), ROW_ICON, ix - ROW_ICON / 2, mid - ROW_ICON / 2),
+                _ => res::draw_icon(c, it.icon(), ROW_ICON, ix - ROW_ICON / 2, mid - ROW_ICON / 2),
             }
             // When and how big, on the right.
             let when = super::notes::when(it.modified);
@@ -1380,6 +1434,7 @@ pub fn shown_name(parent: &str, name: &str, dir: bool) -> String {
     if dir && parent == "sys:/home" && PLACES.iter().any(|(n, p)| *n == name && p.ends_with(&format!("/{name}"))) {
         return justlang::tr(name).into_owned();
     }
+    let name = if dir { name } else { appfiles::shown(name).unwrap_or(name) };
     String::from(name)
 }
 
@@ -1389,6 +1444,7 @@ fn place_tint(name: &str) -> u32 {
     use ui::tint::*;
     match name {
         "Home" => BLUE,
+        "Applicazioni" => PURPLE,
         "Scrivania" => INDIGO,
         "Scaricati" => GREEN,
         "Immagini" => TEAL,
@@ -1403,6 +1459,7 @@ fn place_tint(name: &str) -> u32 {
 fn place_symbol(name: &str) -> &'static str {
     match name {
         "Home" => "house",
+        "Applicazioni" => "layout-grid",
         "Scrivania" => "monitor",
         "Documenti" => "folder-open",
         "Scaricati" => "folder-down",
@@ -1555,7 +1612,7 @@ impl App for Files {
     }
 
     fn size(&self) -> (i32, i32) {
-        (SIDEBAR + 18 + 24 + TILE_W * 4 + 8, 440)
+        (SIDEBAR + 18 + 24 + TILE_W * 4 + 8, 480)
     }
 
     fn draw(&mut self, c: &mut Canvas, area: Rect, _blur: &Canvas, _focused: bool) {
@@ -1659,7 +1716,7 @@ impl App for Files {
                 // to be made again; the symbol meanwhile.
                 Preview::Ready(th) if th.scale() == c.scale() => draw_thumb(c, th, t.x + TILE_W / 2, t.y + ICON_MID),
                 // The icon theme's picture of the folder or the file.
-                _ => res::draw_icon(c, icon_for(&item.name, item.dir), ICON, t.x + (TILE_W - ICON) / 2, t.y + ICON_MID - ICON / 2),
+                _ => res::draw_icon(c, item.icon(), ICON, t.x + (TILE_W - ICON) / 2, t.y + ICON_MID - ICON / 2),
             }
             match &self.renaming {
                 Some((k2, name)) if *k2 == i => {
@@ -1704,7 +1761,7 @@ impl App for Files {
             }
             self.selected = Some(i);
             if self.selection.len() > 1 {
-                if self.trash {
+                if self.in_bin() {
                     alloc::vec![("Elimina definitivamente", Do::Delete)]
                 } else {
                     let mut v = alloc::vec![("Condividi", Do::Share)];
@@ -1712,8 +1769,21 @@ impl App for Files {
                     v.push(("Sposta nel Cestino", Do::ToBin));
                     v
                 }
-            } else if self.trash {
-                alloc::vec![("Elimina definitivamente", Do::Delete)]
+            } else if self.in_bin() {
+                let mut v = alloc::vec![("Elimina definitivamente", Do::Delete)];
+                if self.items[i].app.is_some() {
+                    v.insert(0, ("Rimetti a posto", Do::Restore));
+                }
+                v
+            } else if let Some(l) = &self.items[i].app {
+                let mut v = alloc::vec![("Apri", Do::Open)];
+                if self.results() {
+                    v.push(("Mostra nella cartella", Do::Reveal));
+                }
+                if !l.system || !super::appfolder::inside(&format!("{}", self.path_of(&self.items[i])), super::appfolder::DIR) {
+                    v.push(("Sposta nel Cestino", Do::ToBin));
+                }
+                v
             } else if self.results() {
                 // Found: where it is, instead of renaming it here.
                 if self.items[i].dir {
@@ -1745,7 +1815,7 @@ impl App for Files {
         } else if self.results() {
             self.select_none();
             return Action::Redraw;
-        } else if self.trash {
+        } else if self.in_bin() {
             if self.items.is_empty() {
                 return Action::Redraw;
             }
@@ -2110,7 +2180,7 @@ impl App for Files {
             return Action::Redraw;
         }
         match ev.key {
-            Key::Delete => self.do_action(if self.trash { Do::Delete } else { Do::ToBin }),
+            Key::Delete => self.do_action(if self.in_bin() { Do::Delete } else { Do::ToBin }),
             Key::F(2) => self.do_action(Do::Rename),
             Key::Enter => match self.selected {
                 Some(i) => self.open_item(i),

@@ -221,8 +221,26 @@ pub fn available() -> Vec<PackageInfo> {
     v
 }
 
+/// Apps of justOS that show only once installed from the Negozio: they are
+/// in the kernel already, so there is nothing to download and installing
+/// one writes its `<id>.info` alone.
+pub const PARTS: [&str; 1] = ["torrents"];
+
+/// `id` as one of [`PARTS`].
+pub fn part(id: &str) -> Option<&'static str> {
+    PARTS.into_iter().find(|p| *p == id)
+}
+
+/// Whether a built-in app is here: all are, but the [`PARTS`] not installed.
+pub fn has(id: &str) -> bool {
+    part(id).is_none() || installed(id).is_some()
+}
+
 /// Where an installed package's program is.
 pub fn program_path(p: &PackageInfo) -> String {
+    if part(&p.id).is_some() {
+        return format!("{APPS}/{}.info", p.id);
+    }
     if !p.program.is_empty() {
         return p.program.clone();
     }
@@ -253,6 +271,9 @@ pub fn installed_all() -> Vec<PackageInfo> {
 
 /// The icon of a package: "@<file>" if it has a picture of its own.
 pub fn icon(id: &str) -> Option<String> {
+    if let Some(id) = part(id) {
+        return Some(id.to_string());
+    }
     if let Some(p) = installed(id).filter(|p| !p.icon.is_empty()) {
         return Some(p.icon);
     }
@@ -281,11 +302,15 @@ pub fn install(id: &str) -> Result<PackageInfo, Error> {
             fs::copy_file(&icon, &path(&format!("{APPS}/{id}.qoi"))?)?;
         }
     }
+    crate::gui::appfolder::changed();
     Ok(p)
 }
 
 pub fn remove(id: &str) -> Result<(), Error> {
     let p = read_info(&format!("{APPS}/{id}.info"), id).ok_or(Error::NotFound)?;
+    if id == "torrents" {
+        crate::torrent::quit();
+    }
     if p.removes_slowly() {
         let _ = fs::remove(&path(&format!("{APPS}/{id}.info"))?);
         return Ok(());
@@ -297,6 +322,7 @@ pub fn remove(id: &str) -> Result<(), Error> {
             }
         }
     }
+    crate::gui::appfolder::changed();
     Ok(())
 }
 
@@ -733,6 +759,8 @@ impl Turn {
 impl Drop for Turn {
     fn drop(&mut self) {
         SERVING.fetch_add(1, core::sync::atomic::Ordering::SeqCst);
+        // The folder Applicazioni follows what was installed or removed.
+        crate::gui::appfolder::changed();
     }
 }
 
@@ -800,7 +828,29 @@ pub fn android_ready() -> bool {
     path(ATL_RUN).is_ok_and(|p| fs::exists(&p))
 }
 
+/// Installs one of the [`PARTS`].
+fn install_part(app: &CatalogApp) -> Result<(), String> {
+    let info = format!(
+        "name={}\ncategory={}\nabout={}\nversion={}\ndeveloper={}\ntype=native\ngui=yes\n",
+        app.name,
+        app.category,
+        app.about,
+        env!("CARGO_PKG_VERSION"),
+        app.developer
+    );
+    let file = path(&format!("{APPS}/{}.info", app.id)).map_err(|e| e.to_string())?;
+    fs::write_file(&file, info.as_bytes()).map_err(|e| e.to_string())?;
+    if app.id == "torrents" {
+        crate::torrent::start();
+    }
+    crate::gui::appfolder::changed();
+    Ok(())
+}
+
 fn install_remote(app: &CatalogApp) -> Result<(), String> {
+    if part(&app.id).is_some() {
+        return install_part(app);
+    }
     if !app.tarball.is_empty() {
         return install_tarball(app);
     }
@@ -1269,6 +1319,16 @@ fn install_tarball(app: &CatalogApp) -> Result<(), String> {
     Ok(())
 }
 
+/// Takes a package of any kind away, and returns when it is done.
+pub fn remove_now(id: &str) -> Result<(), String> {
+    let p = installed(id).ok_or("non è installato")?;
+    if !p.removes_slowly() {
+        return remove(id).map_err(|e| e.to_string());
+    }
+    let _turn = Turn::wait();
+    remove_deb(id, &p)
+}
+
 /// Takes a program of Debian's archive away in the background, with the
 /// packages that came with it and that nothing else needs any more.
 pub fn start_remove(id: &str) {
@@ -1341,6 +1401,7 @@ fn save(app: &CatalogApp, version: &str, url: &str, program: &[u8]) -> Result<()
     fs::write_file(&path(&format!("{APPS}/{}.info", app.id)).map_err(|e| e.to_string())?, info.as_bytes()).map_err(|e| e.to_string())?;
     let icon = own_icon(app, program).unwrap_or_else(|| crate::gui::res::make_icon(&app.name, app.color, app.platform));
     let _ = fs::write_file(&path(&format!("{APPS}/{}.qoi", app.id)).map_err(|e| e.to_string())?, &icon);
+    crate::gui::appfolder::changed();
     Ok(())
 }
 

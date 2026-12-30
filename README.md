@@ -34,8 +34,8 @@ code from Linux, BSD or Windows and no third-party libraries.
 
 It is meant for everyday use, so it also runs the programs you already know:
 
-- **Point**, a light browser of its own, preinstalled; **Firefox** is in the Store.
-- A **torrent** client, with a search in the Internet Archive.
+- **Point**, a light browser of its own (CSS, pictures, JavaScript, ad blocker), preinstalled; **Firefox** is in the Store.
+- A **torrent** client in the Store, with a search in the Internet Archive.
 - **Linux programs** such as LibreOffice, GIMP, Audacity and Blender, from the Store.
 - **Windows programs** through Wine, from the Store: double-click an `.exe` or `.msi`.
   Word and Excel from Microsoft 365 work; OBS Studio, Discord and iTunes open too.
@@ -113,7 +113,8 @@ the [roadmap](docs/roadmap.md).
 
 ## Build it
 
-You need Rust (`rustup`), `nasm` and `qemu-system-x86_64`.
+You need Rust (`rustup`), `nasm`, `clang`, musl's development files
+(Debian/Ubuntu: `musl-dev`) and `qemu-system-x86_64`.
 
 ```sh
 git clone https://github.com/justapps-it/justOS.git

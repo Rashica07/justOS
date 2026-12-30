@@ -1,6 +1,6 @@
 [package]
 name = "justimage"
-description = "Pictures for justOS: PNG, JPEG and GIF decoders (no_std)"
+description = "Pictures for justOS: PNG, JPEG, GIF, WebP and SVG decoders (no_std)"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
@@ -8,6 +8,8 @@ authors.workspace = true
 
 [dependencies]
 justgfx = { workspace = true }
+justmath = { workspace = true }
+justwebp = { workspace = true }
 justzip = { workspace = true }
 
 [lints]

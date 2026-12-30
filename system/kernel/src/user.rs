@@ -2330,6 +2330,35 @@ fn call(n: u64, a: [u64; 5]) -> Result<u64, Error> {
             }
             pid.map(u64::from)
         }
+        sys::SET_FS => {
+            if a[0] >= sys::USER_STACK_TOP {
+                return Err(Error::BadAddress);
+            }
+            let (_, gs) = crate::arch::syscall::user_bases();
+            crate::arch::syscall::set_user_bases(a[0], gs);
+            Ok(0)
+        }
+        sys::OPEN_WEB => {
+            if a[1] > 8 << 10 {
+                return Err(Error::TooLarge);
+            }
+            let url = user_str(a[0], a[1])?;
+            let web = url.starts_with("http://") || url.starts_with("https://");
+            if !web || url.chars().any(|c| c.is_control() || c.is_whitespace()) {
+                return Err(Error::InvalidName);
+            }
+            if !crate::sandbox::device_allowed(task::current_pid(), "network") {
+                return Err(Error::Denied);
+            }
+            // Without Firefox it would come back to the browser that asked.
+            if !crate::gui::firefox_installed() {
+                return Err(Error::NotFound);
+            }
+            // The desktop opens it as it does for Linux programs, in Firefox.
+            crate::linux::opener::full(url);
+            crate::dev::input::wake_gui_soon();
+            Ok(0)
+        }
         sys::ENV => {
             let name = user_str(a[0], a[1])?;
             let value = crate::linux::env_var(name).ok_or(Error::NotFound)?;
@@ -2779,11 +2808,18 @@ fn http_request(req: &[u8]) -> Result<Vec<u8>, Error> {
     {
         return Err(Error::InvalidName);
     }
-    let pairs: Vec<(&str, &str)> = lines.filter_map(|l| l.split_once(':')).map(|(k, v)| (k.trim(), v.trim())).collect();
+    let mut pairs: Vec<(&str, &str)> = lines.filter_map(|l| l.split_once(':')).map(|(k, v)| (k.trim(), v.trim())).collect();
+    let all = pairs.len();
+    pairs.retain(|(k, _)| !k.eq_ignore_ascii_case(sys::HTTP_NO_FOLLOW));
+    let follow = pairs.len() == all;
     let body = &req[split + 2..];
     let request = crate::net::http::Request { method, url, headers: &pairs, body: (!body.is_empty() || method != "GET").then_some(body) };
-    let res = crate::net::http::fetch(&request, &mut |_, _| !kill_requested()).map_err(|_| Error::Io)?;
+    let send = if follow { crate::net::http::fetch } else { crate::net::http::fetch_one };
+    let res = send(&request, &mut |_, _| !kill_requested()).map_err(|_| Error::Io)?;
     let mut out = alloc::format!("{}\n", res.status).into_bytes();
+    if let Some(to) = res.header("location").filter(|_| !follow).and_then(|l| res.url.join(l)) {
+        out.extend_from_slice(alloc::format!("{}: {to}\n", sys::HTTP_NEXT).as_bytes());
+    }
     for (k, v) in &res.headers {
         out.extend_from_slice(k.as_bytes());
         out.extend_from_slice(b": ");

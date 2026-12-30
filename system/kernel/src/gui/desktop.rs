@@ -125,7 +125,7 @@ fn pin_item(e: &str) -> Option<DockItem> {
         let kind = s.icon?;
         return Some(item("", kind.clone(), s.name, kind, Some(Launch::Spawn(path.into()))));
     }
-    let &(id, name, icon) = apps::BUILT_IN.iter().find(|(id, _, _)| *id == e && !matches!(*id, "trash" | "viewer"))?;
+    let &(id, name, icon) = apps::BUILT_IN.iter().find(|(id, _, _)| *id == e && !matches!(*id, "trash" | "viewer") && crate::store::has(id))?;
     Some(item(id, icon.into(), justlang::app_name(name).into(), apps::kind_of(id).into(), Some(Launch::App(id))))
 }
 
@@ -1714,6 +1714,14 @@ impl Desktop {
     }
 
     fn open_file(&mut self, l: &mut Looper, path: &str) {
+        // An app's file (the folder Applicazioni): the app.
+        if let Some(link) = apps::appfolder::link(path) {
+            match apps::appfolder::entry(&link) {
+                Some(e) => self.launch(l, e.launch),
+                None => self.notify(l, link.name, String::from("Questa app non è più installata."), String::from("window")),
+            }
+            return;
+        }
         match apps::for_file(path) {
             apps::Opener::App(app) => {
                 // The torrents have one window; the link waits for it.
@@ -3786,7 +3794,14 @@ impl Desktop {
                 if settings::changes() != self.settings_seen {
                     self.reload_pinned(l);
                 }
-                if wheel::take_done() {
+                // An app to take away: the question, its own uninstaller.
+                for app in apps::appfolder::take_new() {
+                    self.open(l, app, false);
+                }
+                for s in apps::appfolder::take_starts() {
+                    self.start(l, s);
+                }
+                if wheel::take_done() || apps::appfolder::take_changed() {
                     self.refresh_all(l);
                 }
                 while let Some((title, body, icon)) = super::take_notification() {

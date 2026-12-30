@@ -1019,6 +1019,14 @@ pub fn copy_all(from: &Path, to: &Path) -> Result<()> {
 }
 
 /// Runs the consistency check of a volume; returns the problems found.
+/// Tells a volume's disk which blocks are free (TRIM); see
+/// [`justfs::Volume::discard_free`].
+pub fn discard_free(name: &str) -> Result<Option<u64>> {
+    let v = volume(name).ok_or(Error::NotFound)?;
+    let mut fs = v.fs.lock();
+    fs.discard_free()
+}
+
 pub fn check(name: &str) -> Result<usize> {
     let v = volume(name).ok_or(Error::NotFound)?;
     let mut fs = v.fs.lock();

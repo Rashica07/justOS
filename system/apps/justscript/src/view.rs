@@ -21,13 +21,14 @@
 //! the box its parent gives it ([`View::draw`]).
 
 use alloc::boxed::Box;
-use alloc::collections::BTreeMap;
+use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
+use core::sync::atomic::{AtomicPtr, Ordering};
 use arc_vm::theme::Scheme;
 use arc_vm::ui::{ActionId, Attr, Color, UiEvent, UiKind, UiNode, UiValue};
-use justgfx::{Canvas, Font, Rect};
+use justgfx::{Canvas, Font, Fonts, Rect};
 use justkit::color::*;
 use justkit::kit::size::*;
 use justkit::{corners, group_corners, Button, Chevron, Day, Field, FieldKind, Kit, Row, Style};
@@ -87,6 +88,16 @@ pub struct View {
     kit: Kit<'static>,
     loader: Loader,
     images: BTreeMap<String, Option<Canvas>>,
+    /// Pictures on the web that showed up and are still to be fetched.
+    wanted: BTreeSet<String>,
+    /// Set while a page's own fields and buttons are drawn.
+    on_page: bool,
+    /// The faces of web pages (a `canvas`), read the first time one is drawn.
+    web: Option<Option<&'static Fonts>>,
+    /// What the last frame's canvas was, to start a new page from its top.
+    page: (String, i32),
+    /// The height a stretching canvas reaches at least (the view it is in).
+    page_min: i32,
     /// Node address → id, for this frame.
     ids: BTreeMap<usize, Id>,
     /// What Enter does in a field: the click of the button beside it.
@@ -132,6 +143,11 @@ impl View {
             kit,
             loader,
             images: BTreeMap::new(),
+            wanted: BTreeSet::new(),
+            on_page: false,
+            web: None,
+            page: (String::new(), 0),
+            page_min: 0,
             ids: BTreeMap::new(),
             enter: BTreeMap::new(),
             scroll: BTreeMap::new(),
@@ -186,6 +202,15 @@ impl View {
         }
         for n in nodes {
             enter_buttons(n, &self.ids, &mut self.enter);
+        }
+        // Another page on a canvas: from the top, not where the last one was.
+        let height = nodes.iter().flat_map(UiNode::iter).find(|n| n.kind == UiKind::Canvas).and_then(|n| fixed(n, Attr::Height));
+        if let Some(h) = height {
+            let title = UiNode::window_title(nodes).unwrap_or("");
+            if self.page.1 != h || self.page.0 != title {
+                self.page = (title.to_string(), h);
+                self.scroll.remove(&MAIN);
+            }
         }
         self.hits.clear();
         self.glows.clear();
@@ -504,7 +529,6 @@ impl View {
         let bare = !lone_split && docked.is_none() && fill.is_none();
         let m = if bare { 0 } else { PANEL_MARGIN };
         let inner = area.grow(-m);
-        let compact = area.w < COMPACT_WIDTH;
         let panel_w = docked.map(|p| fixed(p, Attr::Width).unwrap_or(SIDE_PANEL_WIDTH).min(inner.w * 3 / 5));
         let content_w = (inner.w - panel_w.map_or(0, |w| w + PANEL_GAP)).max(0);
         let content = Rect::new(inner.x, inner.y, content_w, inner.h);
@@ -519,6 +543,26 @@ impl View {
             }
             let pad = fixed(n, Attr::Padding).unwrap_or(24);
             let view = content.grow(-pad);
+            // A window that ends with a page keeps what is above it in place
+            // and scrolls the page alone, as a browser does.
+            if let Some((page, above)) = body.split_last() {
+                if page.kind == UiKind::Canvas && self.error.is_none() {
+                    let used = self.column(c, above, Rect::new(view.x, view.y, view.w, 0), gap, Align::Start, false);
+                    let top = view.y + used + if used > 0 { gap } else { 0 };
+                    let rest = Rect::new(view.x, top, view.w, (view.bottom() - top).max(0));
+                    let page = [*page];
+                    // Without padding: nothing of the page may show over
+                    // what stays. The bar of the scroll has a gutter.
+                    // A short page that stretches still covers what shows.
+                    self.page_min = rest.h;
+                    self.scrolling(c, MAIN, rest, 0, |v, c, r| {
+                        v.column(c, &page, Rect::new(r.x, r.y, r.w - 8, 0), gap, Align::Start, false)
+                    });
+                    self.page_min = 0;
+                    self.after_body(c, n, area, content, docked, panel, inner);
+                    return;
+                }
+            }
             self.scrolling(c, MAIN, view, pad, |v, c, r| {
                 let mut y = r.y;
                 if let Some(e) = v.error.clone() {
@@ -530,6 +574,16 @@ impl View {
                 y - r.y
             });
         }
+        self.after_body(c, n, area, content, docked, panel, inner);
+    }
+
+    /// What goes beside and over the window's content: the drawer, the
+    /// toast and the fab.
+    #[allow(clippy::too_many_arguments)]
+    fn after_body(&mut self, c: &mut Canvas, n: &UiNode, area: Rect, content: Rect, docked: Option<&UiNode>, panel: Option<&UiNode>, inner: Rect) {
+        let (outer, meet) = (PANEL_RADIUS, PANEL_INNER_RADIUS);
+        let compact = area.w < COMPACT_WIDTH;
+        let panel_w = docked.map(|p| fixed(p, Attr::Width).unwrap_or(SIDE_PANEL_WIDTH).min(inner.w * 3 / 5));
         if let (Some(p), Some(w)) = (docked, panel_w) {
             let r = Rect::new(content.right() + PANEL_GAP, inner.y, w, inner.h);
             self.kit.pane(c, r, [meet, outer, outer, meet], DRAWER, 0);
@@ -717,6 +771,12 @@ impl View {
         let max = max.max(0);
         let (w, h) = match n.kind {
             UiKind::Window => (max, 0),
+            UiKind::Canvas => {
+                let page = fixed(n, Attr::Width).unwrap_or(max).max(1);
+                let w = page.min(max);
+                let h = scaled(fixed(n, Attr::Height).unwrap_or(0), w, page);
+                (w, if n.flag(Attr::Stretch) == Some(true) { h.max(self.page_min) } else { h })
+            }
             UiKind::Column | UiKind::Row => self.measure_stack(n, max, in_row, n.kind == UiKind::Row),
             UiKind::Card => {
                 let pad = fixed(n, Attr::Padding).unwrap_or(24) + 1;
@@ -885,6 +945,7 @@ impl View {
         }
         match n.kind {
             UiKind::Window => {}
+            UiKind::Canvas => self.canvas(c, n, r),
             UiKind::Column | UiKind::Row => self.draw_stack(c, n, r, n.kind == UiKind::Row),
             UiKind::Card => self.card(c, n, r),
             UiKind::Label => self.label(c, n, r),
@@ -1622,7 +1683,8 @@ impl View {
                 y += self.kit.field_label(c, r.x, y, label) + 6;
             }
         }
-        let fh = self.field_height(n);
+        // On a page a field is as tall as the page made room for.
+        let fh = if self.on_page { r.h } else { self.field_height(n) };
         let field_rect = Rect::new(r.x, y, r.w, fh);
         let focused = self.focus == Some(id);
         let placeholder: String = match (n.text_attr(Attr::Placeholder), digits) {
@@ -1771,7 +1833,7 @@ impl View {
     pub fn load_images(&mut self, nodes: &[UiNode]) {
         for n in nodes {
             for e in n.iter() {
-                if e.kind == UiKind::Image && !self.images.contains_key(&e.text) {
+                if e.kind == UiKind::Image && !remote(&e.text) && !self.images.contains_key(&e.text) {
                     let img = (self.loader)(&e.text).and_then(|d| justimage::decode(&d));
                     self.images.insert(e.text.clone(), img);
                 }
@@ -1779,10 +1841,40 @@ impl View {
         }
     }
 
+    /// The next picture on the web to fetch.
+    pub fn next_picture(&mut self) -> Option<String> {
+        self.wanted.pop_first()
+    }
+
+    /// Fetches the picture `name`.
+    pub fn load_picture(&mut self, name: String) {
+        // A browser left open would keep every picture it has ever shown.
+        if self.images.len() >= 200 {
+            self.images.clear();
+        }
+        let img = (self.loader)(&name).and_then(|d| justimage::decode(&d));
+        self.images.insert(name, img);
+    }
+
     fn image(&mut self, c: &mut Canvas, n: &UiNode, r: Rect) {
+        if remote(&n.text) && !self.images.contains_key(&n.text) {
+            self.wanted.insert(n.text.clone());
+        }
         let rad = fixed(n, Attr::Radius).unwrap_or(0);
+        let tint = self.color(n, Attr::Tint);
+        let contain = n.choice(Attr::Fit) == Some("contain");
         match self.images.get(&n.text).and_then(|i| i.as_ref()) {
             Some(img) => {
+                let painted = tint.map(|t| tinted(img, t, n.text.ends_with("#mask")));
+                let img = painted.as_ref().unwrap_or(img);
+                // "contain" keeps the picture's shape, centered in its place.
+                let r = if contain && img.w > 0 && img.h > 0 {
+                    let w = r.w.min(r.h * img.w / img.h);
+                    let h = r.h.min(r.w * img.h / img.w);
+                    Rect::new(r.x + (r.w - w) / 2, r.y + (r.h - h) / 2, w, h)
+                } else {
+                    r
+                };
                 if rad > 0 {
                     let scaled = img.scaled_at(r.w, r.h, c.scale());
                     c.blit_round_from(&scaled, 0, 0, r, rad, 0);
@@ -1798,6 +1890,144 @@ impl View {
         if let Some(b) = self.color(n, Attr::Border) {
             c.stroke_round(r, rad, fixed(n, Attr::BorderWidth).unwrap_or(1), b);
         }
+    }
+
+    // --------------------------------------------------------------- canvas
+
+    /// Each child at its own `x`, `y`, as justScript's desktop renderer does:
+    /// a childless `column` is a rectangle, a `label` one line of text.
+    /// A page: its children at their `x`, `y`. A page wider than the room it
+    /// gets is drawn smaller, so none of it is cut off.
+    fn canvas(&mut self, c: &mut Canvas, n: &UiNode, r: Rect) {
+        let page = fixed(n, Attr::Width).unwrap_or(r.w).max(1);
+        let room = r.w.clamp(1, page);
+        let at = |v: i32| scaled(v, room, page);
+        let old = self.clip_to(c, r);
+        if let Some(fill) = self.color(n, Attr::Fill) {
+            c.fill(r, fill);
+        }
+        for ch in &n.children {
+            let x = r.x + at(fixed(ch, Attr::X).unwrap_or(0));
+            let y = r.y + at(fixed(ch, Attr::Y).unwrap_or(0));
+            let w = fixed(ch, Attr::Width).map(at);
+            let h = fixed(ch, Attr::Height).map(at);
+            // A long page is mostly out of sight.
+            let tall = h.unwrap_or_else(|| at(fixed(ch, Attr::Size).unwrap_or(14) * 2));
+            if y > self.clip.bottom() || y + tall < self.clip.y {
+                continue;
+            }
+            match ch.kind {
+                UiKind::Column if ch.children.is_empty() => {
+                    let area = Rect::new(x, y, w.unwrap_or(0), h.unwrap_or(0));
+                    let rad = at(fixed(ch, Attr::Radius).unwrap_or(0));
+                    if let Some(fill) = self.color(ch, Attr::Fill) {
+                        c.fill_round(area, rad, fill);
+                    }
+                    if let Some(border) = self.color(ch, Attr::Border) {
+                        c.stroke_round(area, rad, fixed(ch, Attr::BorderWidth).unwrap_or(1), border);
+                    }
+                }
+                UiKind::Label => {
+                    let size = at(fixed(ch, Attr::Size).unwrap_or(14)).max(1);
+                    self.page_text(c, ch, x, y, size, w);
+                }
+                UiKind::Image => {
+                    let area = Rect::new(x, y, w.unwrap_or(0), h.unwrap_or(0));
+                    self.page_image(c, ch, area);
+                }
+                // A page's fields and buttons are for a white sheet.
+                _ => {
+                    let (mw, mh) = self.measure(ch, r.w, true);
+                    let (light, before) = (light_chosen(), themed(true));
+                    set_light(true);
+                    self.on_page = true;
+                    self.draw(c, ch, Rect::new(x, y, w.unwrap_or(mw), h.unwrap_or(mh)), true);
+                    self.on_page = false;
+                    set_light(light);
+                    themed(before);
+                }
+            }
+        }
+        self.unclip(c, old);
+    }
+
+    fn web_fonts(&mut self) -> Option<&'static Fonts> {
+        *self.web.get_or_insert_with(web_fonts)
+    }
+
+    /// One line of a page's text, `size` high. With a `width`, the words are
+    /// placed to fill just it: the program laid the page out with its own
+    /// measures.
+    fn page_text(&mut self, c: &mut Canvas, n: &UiNode, x: i32, y: i32, size: i32, width: Option<i32>) {
+        let color = self.color(n, Attr::Color).unwrap_or(text());
+        let Some(fonts) = self.web_fonts() else {
+            let (f, _) = Self::label_font(n);
+            self.kit.text(c, f, x, y, &n.text, color);
+            return;
+        };
+        let face = page_face(fonts, size, page_style(n));
+        let top = y + (size * 5 / 4 - fonts.face_metrics(face).0) / 2;
+        let natural = fonts.face_width(face, &n.text);
+        let target = width.unwrap_or(natural);
+        let slant = n.flag(Attr::Italic) == Some(true);
+        let draw = |c: &mut Canvas, x: i32, s: &str| {
+            if slant {
+                fonts.face_draw_slanted(c, face, x, top, s, color);
+            } else {
+                fonts.face_draw(c, face, x, top, s, color);
+            }
+        };
+        // The page was laid out at another scale: each letter goes where its
+        // share of the line begins, so a line never runs into the next one.
+        // Right-to-left letters are ordered over the whole line, and accents
+        // go with their letters.
+        let joined = n.text.chars().any(|ch| matches!(ch, '\u{300}'..='\u{36F}' | '\u{590}'..='\u{8FF}'));
+        if natural <= 0 || target == natural || joined {
+            draw(c, x, &n.text);
+        } else {
+            let mut before = 0;
+            let mut one = [0; 4];
+            for ch in n.text.chars() {
+                let letter: &str = ch.encode_utf8(&mut one);
+                let at = x + (before as i64 * target as i64 / natural as i64) as i32;
+                draw(c, at, letter);
+                before += fonts.face_width(face, letter);
+            }
+        }
+        if let Some(a) = n.action {
+            let area = Rect::new(x, y, target, size * 5 / 4);
+            let id = self.id(n);
+            if self.is_hot(id) {
+                // Where a page draws its own underline, so the two never double.
+                c.fill(Rect::new(x, y + size * 11 / 10, target, (size / 16).max(1)), color);
+            }
+            self.hit(area, id, Act::Click(a));
+        }
+    }
+
+    /// A page's picture in `r`, fitted as `fit` says. One that can't be read
+    /// leaves its place empty.
+    fn page_image(&mut self, c: &mut Canvas, n: &UiNode, r: Rect) {
+        if remote(&n.text) && !self.images.contains_key(&n.text) {
+            self.wanted.insert(n.text.clone());
+        }
+        let old = self.clip_to(c, r);
+        self.fit_picture(c, n, r);
+        self.unclip(c, old);
+    }
+
+    fn fit_picture(&self, c: &mut Canvas, n: &UiNode, r: Rect) {
+        let Some(img) = self.images.get(&n.text).and_then(|i| i.as_ref()) else { return };
+        if r.w <= 0 || r.h <= 0 || img.w <= 0 || img.h <= 0 {
+            return;
+        }
+        let by_width = (img.h as i64 * r.w as i64 / img.w as i64) as i32;
+        let by_height = (img.w as i64 * r.h as i64 / img.h as i64) as i32;
+        let contain = n.choice(Attr::Fit) == Some("contain");
+        // `contain` shows it whole inside the box, `cover` fills the box.
+        let (w, h) = if (by_width <= r.h) == contain { (r.w, by_width) } else { (by_height, r.h) };
+        let painted = self.color(n, Attr::Tint).map(|t| tinted(img, t, n.text.ends_with("#mask")));
+        c.draw_scaled(painted.as_ref().unwrap_or(img), Rect::new(r.x + (r.w - w) / 2, r.y + (r.h - h) / 2, w, h), 255);
     }
 
     fn widget(&mut self, c: &mut Canvas, n: &UiNode, r: Rect) {
@@ -1952,6 +2182,15 @@ fn fixed(n: &UiNode, attr: Attr) -> Option<i32> {
     n.number(attr).map(|v| if v >= 0.0 { (v + 0.5) as i32 } else { (v - 0.5) as i32 })
 }
 
+/// `v` of a page `whole` wide shown `room` wide.
+fn scaled(v: i32, room: i32, whole: i32) -> i32 {
+    if room >= whole {
+        v
+    } else {
+        ((v as i64 * room as i64 + whole as i64 / 2) / whole as i64) as i32
+    }
+}
+
 /// Placement of children across a column.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Align {
@@ -1992,9 +2231,83 @@ fn enter_buttons(n: &UiNode, ids: &BTreeMap<usize, Id>, out: &mut BTreeMap<Id, A
             }
         }
     }
+    if n.kind == UiKind::Canvas {
+        for (i, f) in n.children.iter().enumerate().filter(|(_, c)| c.kind == UiKind::Input) {
+            let button = n.children[i + 1..].iter().find(|c| c.kind == UiKind::Button && c.flag(Attr::Enter) == Some(true));
+            if let (Some(id), Some(a)) = (ids.get(&(f as *const UiNode as usize)), button.and_then(|b| b.action)) {
+                out.insert(*id, a);
+            }
+        }
+    }
     for c in &n.children {
         enter_buttons(c, ids, out);
     }
+}
+
+/// The bytes written in a "data:" address: base64 or percent-encoded text.
+pub fn data_bytes(url: &str) -> Option<Vec<u8>> {
+    let (head, body) = url.strip_prefix("data:")?.split_once(',')?;
+    let mut out = Vec::with_capacity(body.len());
+    if head.ends_with(";base64") {
+        let (mut bits, mut n) = (0u32, 0);
+        for b in body.bytes() {
+            let v = match b {
+                b'A'..=b'Z' => b - b'A',
+                b'a'..=b'z' => b - b'a' + 26,
+                b'0'..=b'9' => b - b'0' + 52,
+                b'+' => 62,
+                b'/' => 63,
+                _ => continue,
+            };
+            bits = bits << 6 | u32::from(v);
+            n += 6;
+            if n >= 8 {
+                n -= 8;
+                out.push((bits >> n) as u8);
+            }
+        }
+    } else {
+        let hex = |b: Option<&u8>| b.and_then(|b| (*b as char).to_digit(16));
+        let body = body.as_bytes();
+        let mut i = 0;
+        while i < body.len() {
+            match (body[i], hex(body.get(i + 1)), hex(body.get(i + 2))) {
+                (b'%', Some(high), Some(low)) => {
+                    out.push((high * 16 + low) as u8);
+                    i += 3;
+                }
+                (b, _, _) => {
+                    out.push(b);
+                    i += 1;
+                }
+            }
+        }
+    }
+    Some(out)
+}
+
+/// `img` in the color `tint`: its shape filled with it when `mask`,
+/// otherwise its colors multiplied by it.
+fn tinted(img: &Canvas, tint: u32, mask: bool) -> Canvas {
+    let (w, h) = (img.pixel_width(), img.pixel_height());
+    let mut out = Canvas::new(w, h, 0);
+    let part = |v: u32, shift: u32| (v >> shift) & 0xFF;
+    for y in 0..h {
+        for x in 0..w {
+            let p = img.pixel(x, y);
+            let mut q = (part(p, 24) * part(tint, 24) / 255) << 24;
+            for shift in [0, 8, 16] {
+                let from = if mask { 255 } else { part(p, shift) };
+                q |= (from * part(tint, shift) / 255) << shift;
+            }
+            out.px[(y * w + x) as usize] = q;
+        }
+    }
+    out
+}
+
+fn remote(name: &str) -> bool {
+    name.starts_with("http://") || name.starts_with("https://")
 }
 
 /// The children but bare spacers.
@@ -2082,4 +2395,66 @@ fn add_months(y: i32, m: u32, offset: i32) -> (i32, u32) {
 /// SettingRow; without, the toggle alone.
 fn switch_label(n: &UiNode) -> &str {
     n.text_attr(Attr::Text).unwrap_or(&n.text)
+}
+
+/// The faces of web pages, read the first time they are asked for and kept
+/// for as long as the program runs.
+fn web_fonts() -> Option<&'static Fonts> {
+    static LOADED: AtomicPtr<Fonts> = AtomicPtr::new(core::ptr::null_mut());
+    let loaded = LOADED.load(Ordering::Acquire);
+    // SAFETY: the pointer is null or comes from `Box::leak` below.
+    if let Some(fonts) = unsafe { loaded.as_ref() } {
+        return Some(fonts);
+    }
+    // Registers who reads the letters of other languages, before the first
+    // text is measured: a page is laid out before its window opens.
+    let _ = justui::fonts();
+    let data = justzip::gunzip(&justrt::fs::read("sys:/system/gui/web.bin.gz").ok()?)?;
+    let data: &'static [u8] = Box::leak(data.into_boxed_slice());
+    let mut fonts = Fonts::parse(data)?;
+    fonts.double_sizes();
+    let fonts: &'static mut Fonts = Box::leak(Box::new(fonts));
+    LOADED.store(fonts, Ordering::Release);
+    Some(fonts)
+}
+
+/// The style bits of a face in the atlas of web pages.
+const BOLD: i32 = 0x1000;
+const MONO: i32 = 0x2000;
+const SERIF: i32 = 0x4000;
+
+/// The style a page's label is drawn in.
+fn page_style(n: &UiNode) -> i32 {
+    if n.flag(Attr::Mono) == Some(true) {
+        return MONO;
+    }
+    let weight = if n.choice(Attr::Weight) == Some("bold") { BOLD } else { 0 };
+    if n.flag(Attr::Serif) == Some(true) {
+        SERIF | weight
+    } else {
+        weight
+    }
+}
+
+/// The face nearest to `size` for a page's text in `style`.
+fn page_face(fonts: &Fonts, size: i32, style: i32) -> usize {
+    (0..fonts.face_count())
+        .filter(|&f| fonts.face_size(f) & 0xF000 == style)
+        .min_by_key(|&f| ((fonts.face_size(f) & 0x0FFF) - size).abs())
+        .unwrap_or(0)
+}
+
+/// How wide `page_text` draws `text` when it is not told a width.
+pub fn page_text_width(text: &str, size: i32, weight: &str) -> Option<f64> {
+    let style = match weight {
+        "bold" => BOLD,
+        "mono" => MONO,
+        "serif" => SERIF,
+        "serif-bold" => SERIF | BOLD,
+        _ => 0,
+    };
+    let fonts = web_fonts()?;
+    let face = page_face(fonts, size, style);
+    let drawn = fonts.face_size(face) & 0x0FFF;
+    Some(fonts.face_width(face, text) as f64 * size as f64 / drawn.max(1) as f64)
 }

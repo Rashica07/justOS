@@ -507,6 +507,7 @@ assets:
 	tools/assets/gen_fonts.py --sharp --persian rootfs/system/gui/persian@2x.bin
 	tools/assets/gen_fonts.py --world rootfs/system/gui/world.bin
 	tools/assets/gen_fonts.py --sharp --world rootfs/system/gui/world@2x.bin
+	tools/assets/gen_webfonts.py rootfs/system/gui/web.bin.gz
 	tools/assets/gen_certs.py rootfs
 	tools/assets/gen_update_icon.py
 	tools/assets/gen_pixicons.py rootfs/system/gui
@@ -524,7 +525,8 @@ photos:
 	tools/assets/gen_thumbs.py rootfs/system/gui/wallpapers
 
 check:
-	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p justdk -p justfs -p justfat -p justntfs -p justi2c -p justpart -p justaudio -p justconv -p justgfx -p justimage -p justmath -p justtls -p justzip -p justjson -p justdex -p justaml -p justdeb -p justsbc -p justwifi -p justshell -p justsetup
+	python3 scripts/pack-point.py --check
+	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p justdk -p justfs -p justfat -p justntfs -p justi2c -p justpart -p justaudio -p justconv -p justgfx -p justimage -p justmath -p justtls -p justzip -p justhttp -p justjson -p justdex -p justaml -p justdeb -p justsbc -p justwifi -p justshell -p justsetup
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p rtw8852be --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p iwlwifi --lib
 	cd system && $(CARGO) test --target x86_64-unknown-linux-gnu -p mt7921e --lib

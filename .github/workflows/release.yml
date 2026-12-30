@@ -11,7 +11,7 @@ on:
       tag:
         description: "Tag of the release (made on the chosen branch if it does not exist)"
         required: true
-        default: "v0.21.0"
+        default: "v0.22.0"
 
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
           sudo apt-get update
           # MinGW, flex and bison build Wine's ntdll.dll with justOS's
           # changes (tools/linux/winentdll.sh).
-          sudo apt-get install -y nasm gcc-mingw-w64-x86-64 gcc-mingw-w64-i686 flex bison libwayland-dev libxkbcommon-dev libxkbregistry-dev libvulkan-dev libegl-dev libxml-libxml-perl ninja-build python3-venv libdrm-dev libzstd-dev zlib1g-dev
+          sudo apt-get install -y nasm clang musl-tools gcc-mingw-w64-x86-64 gcc-mingw-w64-i686 flex bison libwayland-dev libxkbcommon-dev libxkbregistry-dev libvulkan-dev libegl-dev libxml-libxml-perl ninja-build python3-venv libdrm-dev libzstd-dev zlib1g-dev
           # rust-toolchain.toml picks the toolchain, targets and rust-src.
           rustup show
 

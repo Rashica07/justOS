@@ -446,6 +446,7 @@ fn setup_here(index: usize) {
     // SAFETY: the kernel's tables map everything the kernel needs.
     unsafe { cpu::write_cr3(paging::kernel_pml4()) };
     cpu::enable_sse();
+    cpu::enable_protections();
     paging::init_pat();
     gdt::init_cpu(index);
     idt::load();

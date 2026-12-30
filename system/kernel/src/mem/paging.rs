@@ -30,6 +30,9 @@ pub const COPY: u64 = 1 << 10;
 /// segments, which are no areas, in a process made by fork).
 pub const READ_ONLY: u64 = 1 << 11;
 pub const ADDR_MASK: u64 = 0x000F_FFFF_FFFF_F000;
+/// Code cannot run from what is mapped below this entry. Only where
+/// [`cpu::has_nx`]: elsewhere the bit is reserved and faults.
+pub const NO_EXEC: u64 = 1 << 63;
 
 static KERNEL_PML4: AtomicU64 = AtomicU64::new(0);
 
@@ -244,6 +247,17 @@ pub fn init() {
     while base + off < align_up(end, HUGE_SIZE) {
         map_huge(pml4, KERNEL_BASE + off, base + off, WRITE);
         off += HUGE_SIZE;
+    }
+    // Each part of the kernel half has PML4 entries of its own, and only the
+    // driver modules and the kernel image hold code: nothing runs from the
+    // direct map, the heap, device memory or a stack.
+    if cpu::has_nx() {
+        let code = [index(super::MODULE_BASE, 3), index(KERNEL_BASE, 3)];
+        for (i, e) in table(pml4).iter_mut().enumerate().skip(256) {
+            if !code.contains(&i) {
+                *e |= NO_EXEC;
+            }
+        }
     }
     KERNEL_PML4.store(pml4, Ordering::Relaxed);
     // SAFETY: the new tables map the kernel image, its stack and the direct map.

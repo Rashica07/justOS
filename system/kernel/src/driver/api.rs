@@ -135,6 +135,10 @@ unsafe extern "C" fn api_block_register(device: u32, desc: *const BlockDesc) -> 
     dev::block::register(device, desc)
 }
 
+unsafe extern "C" fn api_block_discard(disk: u32, discard: BlockDiscard) -> Status {
+    dev::block::set_discard(disk, discard)
+}
+
 unsafe extern "C" fn api_input_event(device: u32, kind: u32, code: u32, value: i32) {
     dev::input::driver_event(device, kind, code, value);
 }
@@ -516,4 +520,5 @@ pub static KERNEL_API: KernelApi = KernelApi {
     nouveau_register: api_nouveau_register,
     pci_domain_add: api_pci_domain_add,
     display_wait: api_display_wait,
+    block_discard: api_block_discard,
 };

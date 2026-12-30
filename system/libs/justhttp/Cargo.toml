@@ -1,0 +1,10 @@
+[package]
+name = "justhttp"
+description = "What a web client keeps between requests: cookies, and the text encoding of pages (no_std)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true

@@ -2,6 +2,22 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
 
+## Novità della 0.22.0
+
+- **Point, un solo browser**: ora mostra le pagine come sono, con stili, immagini, moduli e JavaScript, e ferma la pubblicità prima che si carichi. Ha schede, segnalibri, cronologia, accesso ai siti con i cookie (finché resta aperto), download ed estensioni; la vista di lettura mostra solo il testo, con la ricerca nella pagina. Non riproduce video e molte grandi app web non funzionano: per quelle c'è Firefox, nel Negozio.
+- **Applicazioni**: una cartella in File con tutte le app e le loro icone. Si aprono da lì; spostandone una nel Cestino, e poi svuotandolo, si disinstalla, volendo con i suoi dati. Quelle di justOS restano.
+- **Torrent si installa dal Negozio**: non è più preinstallato, e la ricerca è nella sua app. Chi lo usava lo ritrova installandolo: i download messi in pausa o a metà riprendono da dove erano.
+- **Negozio**: 100 app.
+
+### Da sapere
+
+Queste novità sono state provate in QEMU, non ancora su un PC vero. Point è stato provato con justos.dev, pypi.org e nodejs.org e con pagine di prova: altri siti possono vedersi male.
+
+### Correzioni
+
+- Eliminando più app dal Cestino, una ancora aperta non trattiene più le altre.
+- Le app justScript rispondono a tasti e clic anche quando hanno un timer sempre in corso.
+
 ## Novità della 0.21.0
 
 - **Widget**: si spostano trascinandoli sulla scrivania. In *Impostazioni › Widget* se ne creano di propri: un testo, l'ora, la data, un conto alla rovescia, un file di testo, memoria, batteria o disco, e cosa si apre con un clic. Funzionano anche i widget delle app Android, con il nuovo archivio di *App Android* dal Negozio: si aggiornano mentre l'app è aperta, uno per app, senza immagini né liste. Sono stati provati con un'app di prova.

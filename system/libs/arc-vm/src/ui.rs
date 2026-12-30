@@ -240,6 +240,7 @@ impl UiNode {
                 | UiKind::Split
                 | UiKind::List
                 | UiKind::Tabs
+                | UiKind::Canvas
                 | UiKind::Checkbox
                 | UiKind::Slider => {
                     writeln!(out, "{pad}{}", n.kind.name())

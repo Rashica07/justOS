@@ -250,6 +250,10 @@ pub(crate) fn run(op: Op, paths: &[String]) -> Result<String, String> {
     let made = match op {
         Op::Bin => {
             let n = dnd::to_bin(paths)?;
+            // Apps: the window that asks says the rest.
+            if n == 0 {
+                return Ok(String::from("Conferma nella finestra che si è aperta."));
+            }
             return Ok(if n == 1 { format!("{} è nel cestino.", first.name()) } else { format!("{n} elementi sono nel cestino.") });
         }
         Op::Duplicate => {

@@ -161,7 +161,7 @@ chiamate `WIN_CREATE`/`WIN_PRESENT`/`WIN_EVENT`.
 
 | Cosa | Stato |
 |---|---|
-| Browser | ✅ Point (testo, leggero) di serie; Firefox ESR dal Negozio, sullo strato Linux |
+| Browser | ✅ Point (CSS, immagini, JavaScript) di serie; Firefox ESR dal Negozio, sullo strato Linux |
 | WebGL, DRM (Widevine) | 🟡 / ⛔ WebGL in Firefox con llvmpipe, cioè disegnato dal processore |
 | Negozio grafico con installazione in un clic | ✅ (`sys:/store`, pacchetti `.app`) |
 | Aggiornamenti delle app in background | ✅ indice firmato Ed25519, servizio `just.updates`, sezione Aggiornamenti del Negozio |
@@ -171,8 +171,9 @@ chiamate `WIN_CREATE`/`WIN_PRESENT`/`WIN_EVENT`.
 | Programmi Windows (PE) | 🟡 Wine 10 per i programmi a 64 e a 32 bit, console e finestre, dal Negozio (quello di Debian, a 64 bit) o con `make WINE=1` (con le modifiche di justOS e i programmi a 32 bit); OpenGL, Direct3D 9/10/11/12 e Vulkan disegnati dal processore (Mesa llvmpipe e lavapipe, `make test-win3d`); .NET con Wine Mono e HTML con Wine Gecko; caratteri con le misure di quelli di Windows; provati 7-Zip, PuTTY, Notepad++. AVX e AVX-512 attivi nel kernel (XSAVE); manca l'accelerazione vera, che vuole una scheda video con driver 3D; `winrun` per i programmi semplici e nel CD live |
 | Android (DEX/APK) | 🟡 `dalvik`, programmi semplici anche con layout XML e risorse (`resources.arsc`); l'Android Translation Layer per le altre; driver binder e `/dev/ashmem` per il sistema Android vero (`kernel/src/linux/binder.rs`, `ashmem.rs`) |
 
-**Il browser.** justOS non ha un motore web suo: Point, di serie, mostra il testo
-delle pagine; per il resto c'è Firefox ESR di Debian, dal Negozio, che gira senza modifiche sullo strato Linux (librerie
+**Il browser.** Point, di serie, ha un motore web suo, scritto in justScript
+(`apps/point`): CSS, immagini, moduli e gli script delle pagine con QuickJS.
+Non ha video, moduli ES né WebGL, e molte grandi app web non funzionano; per quelle c'è Firefox ESR di Debian, dal Negozio, che gira senza modifiche sullo strato Linux (librerie
 condivise, thread, `mmap`, socket, finestre Wayland). Senza accelerazione
 grafica disegna in software; WebGL funziona con Mesa llvmpipe, anche lui
 nel processore, quindi va bene per le pagine, non per i giochi 3D.

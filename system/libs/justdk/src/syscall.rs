@@ -171,6 +171,10 @@ pub const WIN_PANE_GAP: i32 = 9;
 /// only `cap` bytes are copied and the whole reply waits for `HTTP_READ`.
 /// `Denied` without the permission, `Io` when the server can't be reached.
 pub const HTTP: u64 = 44;
+/// A header of an `HTTP` request that is not sent: redirects are not
+/// followed, and the reply has the address one leads to in [`HTTP_NEXT`].
+pub const HTTP_NO_FOLLOW: &str = "justos-no-follow";
+pub const HTTP_NEXT: &str = "justos-next";
 /// (buf, cap) -> length: the whole reply of the last `HTTP` that did not
 /// fit, copied once into a buffer large enough (`TooLarge` if it still
 /// isn't, `NotFound` if there is none).
@@ -184,6 +188,14 @@ pub const PROC_OUTPUT: u64 = 47;
 /// (`HOME`, `LANG`, `PATH`, the Terminal's `export`s…); `NotFound` if unset.
 /// Paths in it are Linux paths, on the system volume.
 pub const ENV: u64 = 48;
+/// (url, len) -> 0: asks the desktop to open a web address, as a link does
+/// (in Firefox when the system has it). Takes the permission to use the
+/// network; `InvalidName` for anything but an `http` or `https` address.
+pub const OPEN_WEB: u64 = 49;
+/// (address) -> 0: sets the running thread's FS base, the thread pointer C
+/// code reads its stack canary and thread data through. `BadAddress` for an
+/// address outside the program's half.
+pub const SET_FS: u64 = 50;
 
 pub const PORT_MSG_MAX: u64 = 64 << 10;
 pub const PORT_QUEUE_MAX: usize = 64;

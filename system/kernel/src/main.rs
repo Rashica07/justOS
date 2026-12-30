@@ -129,6 +129,7 @@ extern "C" fn kmain(boot_phys: u64) -> ! {
     }
 
     cpu::enable_sse();
+    cpu::enable_protections();
     cpu::detect_emulation();
     gdt::init();
     arch::smp::init_bsp();
@@ -152,6 +153,7 @@ extern "C" fn kmain(boot_phys: u64) -> ! {
 
     let (free, usable) = mem::frame::stats();
     info!("kernel", "{} of memory, {} free", util::Size(usable), util::Size(free));
+    info!("kernel", "processor protections: NX {}, SMEP {}", if cpu::has_nx() { "on" } else { "no" }, if cpu::has_smep() { "on" } else { "no" });
     if let Some(on) = efi::secure_boot() {
         info!("kernel", "Secure Boot: {}", if on { "on" } else { "off" });
     }

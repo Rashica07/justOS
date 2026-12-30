@@ -112,6 +112,9 @@ fn by_hash(hash: &Hash) -> Option<Arc<Torrent>> {
 
 /// Brings back the torrents of before, once, and goes on with them.
 pub fn start() {
+    if !crate::store::has("torrents") || !ALL.lock().is_empty() {
+        return;
+    }
     task::spawn("torrent", || {
         if !net::wait_configured(120_000) && fs::abs(KEPT).map_or(true, |d| !fs::is_dir(&d)) {
             return;
@@ -263,6 +266,14 @@ pub fn pause(hash: &Hash) {
         };
         save(&t, if whole { "done" } else { "off" });
     }
+}
+
+/// The app is uninstalled: everything stops. The list stays on disk.
+pub fn quit() {
+    for r in rows() {
+        pause(&r.hash);
+    }
+    ALL.lock().clear();
 }
 
 /// Takes it off the list; with `files`, what it downloaded goes to the
@@ -885,6 +896,10 @@ fn web_range(web: &str, m: &Meta, at: u64, len: u64, on: &dyn Fn() -> bool) -> R
 
 /// The `torrent` command.
 pub fn command(args: &[&str]) {
+    if !crate::store::has("torrents") {
+        println!("Torrent is not installed: get it from the Negozio, or with `install torrents`");
+        return;
+    }
     let rows = rows();
     let pick = |n: Option<&&str>| n.and_then(|n| n.parse::<usize>().ok()).and_then(|n| rows.get(n.wrapping_sub(1)));
     match args {

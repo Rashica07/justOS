@@ -85,18 +85,31 @@ Le Just Apps (JustChords, JustClip, JustConvert, JustCode) si installano dal
 Negozio: sono progetti justScript nella cartella `justos/` delle loro repo
 (`Arc.toml` e `src/`), che il Negozio scarica e salva come un unico file
 `sys:/apps/<id>.asp` (uno zip del progetto) e apre con `justscript`.
-Una è già installata: **Point**, il browser di solo testo della repo
-[justBrowse](https://github.com/justapps-it/justBrowse) (cartella `app/`), in
-`rootfs/apps/justbrowse.{asp,info,qoi}`: in justOS si chiama Point, ma il suo
+Una è già installata: **Point**, il browser di justOS. Unisce i due progetti
+della repo [justBrowse](https://github.com/justapps-it/justBrowse); i sorgenti
+sono in `apps/point`, e `scripts/pack-point.py` ne fa
+`rootfs/apps/justbrowse.asp`: in justOS si chiama Point, ma il suo
 identificativo resta `justbrowse`, così aggiornamenti e segnalibri continuano. Si può disinstallare e aggiornare
 dal Negozio come le altre. I link del sistema si aprono con Point, o con
 Firefox se c'è e lo si sceglie in *App predefinite*: Point riceve l'indirizzo come argomento
 (`justscript /apps/justbrowse.asp https://justos.dev`).
-Il pulsante con la calamita (`about:torrent`) cerca nell'Internet Archive; un
-link `magnet:` o un `.torrent` passa all'app Torrent con
+Un link `magnet:` o un `.torrent` passa al sistema con
 `os.run("open", [indirizzo])`, che nelle app justScript apre un indirizzo
-`http`, `https` o `magnet` con il programma del sistema (servizio
-`just.open`).
+`http`, `https` o `magnet` con il suo programma (servizio `just.open`).
+
+Point disegna le pagine con CSS, immagini, moduli e JavaScript (`src/dom.as`,
+`css.as`, `style.as`, `layout.as`, `pagejs.as`) e le mostra anche come testo
+(`html.as`, il pulsante con il libro). La pagina appare prima dei suoi script,
+che partono subito dopo e hanno 5 secondi in tutto. C'è un solo motore
+JavaScript: gli script di una scheda ripartono al primo clic, se intanto ne ha
+usati un'altra. Il pulsante a finestra apre la pagina con Firefox, se è
+installato. Non ci sono video, moduli ES, `<canvas>` e WebGL.
+
+Le richieste `http` delle app justScript tengono i cookie finché il programma
+è aperto (`system/libs/justhttp`): per non usarli basta mandare un'intestazione
+`Cookie` vuota. `os.run("download", [indirizzo, file])` salva un file
+qualunque così com'è.
+
 Nelle finestre justScript Invio in un campo preme il pulsante con il testo
 che gli sta accanto nella stessa `row` (se è attivo e non `danger`), Ctrl+A
 seleziona tutto il campo e PagSu/PagGiù scorrono la pagina anche mentre si
@@ -498,7 +511,9 @@ tools/target/release/justtool fs build/justos.img put \
 
 ## Torrent
 
-L'app **Torrent** (`kernel/src/gui/apps/torrents.rs`) scarica link `magnet:` e
+L'app **Torrent** (`kernel/src/gui/apps/torrents.rs`) si installa dal Negozio:
+è già nel kernel, e l'installazione scrive solo `sys:/apps/torrents.info`
+(`store::PARTS`). Senza, non appare e non parte. L'app scarica link `magnet:` e
 file `.torrent`, anche con un doppio clic o da Point; nel Terminale: `torrent`,
 `torrent add <link>`, `torrent off|on|remove <n>`. Il protocollo è in
 `libs/justtorrent`, il motore in `kernel/src/torrent.rs`. I file finiscono in

@@ -1,0 +1,15 @@
+[package]
+name = "justwebp"
+description = "WebP decoding (image-webp without the standard library)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors = ["The image-rs Developers"]
+license = "MIT OR Apache-2.0"
+
+[lib]
+test = false
+bench = false
+
+[lints.rust]
+unsafe_code = "forbid"
