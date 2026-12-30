@@ -6930,3 +6930,6 @@ Diese App ist nicht mehr installiert.
 
 Conferma nella finestra che si è aperta.
 Bestätige im geöffneten Fenster.
+
+Rimetti a posto
+Zurücklegen

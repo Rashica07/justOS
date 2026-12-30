@@ -6927,3 +6927,6 @@ This app is no longer installed.
 
 Conferma nella finestra che si è aperta.
 Confirm in the window that opened.
+
+Rimetti a posto
+Put Back

@@ -1767,7 +1767,7 @@ impl App for Files {
             } else if self.in_bin() {
                 let mut v = alloc::vec![("Elimina definitivamente", Do::Delete)];
                 if self.items[i].app.is_some() {
-                    v.insert(0, ("Ripristina", Do::Restore));
+                    v.insert(0, ("Rimetti a posto", Do::Restore));
                 }
                 v
             } else if let Some(l) = &self.items[i].app {

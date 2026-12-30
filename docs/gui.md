@@ -781,7 +781,7 @@ un collegamento.
   Una finestra chiede conferma, con l'interruttore *Elimina anche i suoi dati*
   già acceso e quanto occupano. Da quel momento l'app sparisce dal launcher; si
   disinstalla davvero quando si svuota il Cestino. Prima si può riavere con
-  *Ripristina* o trascinandola fuori.
+  *Rimetti a posto* o trascinandola fuori.
 - **Le app di justOS** si vedono e si aprono da lì, ma non si eliminano.
 - **Un'app aperta** non si disinstalla: resta nel Cestino e un avviso lo dice.
 

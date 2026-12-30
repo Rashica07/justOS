@@ -5519,3 +5519,6 @@ Esta aplicação já não está instalada.
 
 Conferma nella finestra che si è aperta.
 Confirme na janela que se abriu.
+
+Rimetti a posto
+Repor
