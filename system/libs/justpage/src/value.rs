@@ -13,6 +13,8 @@ pub struct Units {
     pub rem: f32,
     pub vw: f32,
     pub vh: f32,
+    /// How large a pixel of CSS is: the page's zoom.
+    pub px: f32,
 }
 
 /// A length, perhaps relative to a size known only during layout.
@@ -162,7 +164,7 @@ fn dimension(n: f32, unit: &str, u: &Units) -> Option<(f32, f32)> {
     let small = u.vw.min(u.vh);
     let px = match unit {
         "" if n == 0.0 => 0.0,
-        "px" => n,
+        "px" => n * u.px,
         "%" => return Some((0.0, n)),
         "em" => n * u.em,
         "rem" | "rlh" => n * u.rem,
@@ -175,12 +177,12 @@ fn dimension(n: f32, unit: &str, u: &Units) -> Option<(f32, f32)> {
         "lh" => n * u.em * 1.3,
         "cap" => n * u.em * 0.7,
         "ic" => n * u.em,
-        "pt" => n * 4.0 / 3.0,
-        "pc" => n * 16.0,
-        "in" => n * 96.0,
-        "cm" => n * 96.0 / 2.54,
-        "mm" => n * 96.0 / 25.4,
-        "q" => n * 96.0 / 101.6,
+        "pt" => n * 4.0 / 3.0 * u.px,
+        "pc" => n * 16.0 * u.px,
+        "in" => n * 96.0 * u.px,
+        "cm" => n * 96.0 / 2.54 * u.px,
+        "mm" => n * 96.0 / 25.4 * u.px,
+        "q" => n * 96.0 / 101.6 * u.px,
         _ => return None,
     };
     Some((px, 0.0))
@@ -221,7 +223,7 @@ pub fn num(s: &str) -> Option<f32> {
             _ => None,
         };
     }
-    let u = Units { em: 16.0, rem: 16.0, vw: 10.0, vh: 7.0 };
+    let u = Units { em: 16.0, rem: 16.0, vw: 10.0, vh: 7.0, px: 1.0 };
     s.contains('(').then(|| calc(s, &u)).flatten().filter(Calc::number).map(|c| c.at(0.0))
 }
 

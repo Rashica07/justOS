@@ -18,6 +18,8 @@ struct Cookie {
     secure: bool,
     /// Seconds since 1970; `None` lasts as long as the program.
     expires: Option<i64>,
+    /// Kept from the page's scripts.
+    http_only: bool,
 }
 
 #[derive(Default)]
@@ -124,6 +126,7 @@ impl Jar {
             path: folder.to_string(),
             secure: false,
             expires: None,
+            http_only: false,
         };
         let mut age = None;
         for f in fields {
@@ -145,6 +148,8 @@ impl Jar {
                 }
             } else if key.eq_ignore_ascii_case("secure") {
                 c.secure = true;
+            } else if key.eq_ignore_ascii_case("httponly") {
+                c.http_only = true;
             } else if key.eq_ignore_ascii_case("max-age") {
                 age = value.parse::<i64>().ok();
             } else if key.eq_ignore_ascii_case("expires") {
@@ -182,6 +187,61 @@ impl Jar {
 
     /// The `Cookie` header of a request to `url`.
     pub fn get(&self, url: &str, now: i64) -> Option<String> {
+        let list: Vec<String> = self.found(url, now)?.iter().map(|c| alloc::format!("{}={}", c.name, c.value)).collect();
+        (!list.is_empty()).then(|| list.join("; "))
+    }
+
+    /// The names and values the scripts of the page at `url` may see.
+    pub fn seen(&self, url: &str, now: i64) -> Vec<(&str, &str)> {
+        self.found(url, now).unwrap_or_default().iter().filter(|c| !c.http_only).map(|c| (c.name.as_str(), c.value.as_str())).collect()
+    }
+
+    /// Keeps what a page's script sets: never one the server keeps from it.
+    pub fn set_seen(&mut self, url: &str, line: &str, now: i64) {
+        let name = line.split(['=', ';']).next().unwrap_or("").trim();
+        if !self.found(url, now).unwrap_or_default().iter().any(|c| c.http_only && c.name == name) {
+            self.set(url, line, now);
+        }
+    }
+
+    /// Those that outlive the program, a line each, for [`Jar::load`].
+    pub fn save(&self, now: i64) -> String {
+        let mut out = String::new();
+        for c in &self.cookies {
+            let Some(e) = c.expires.filter(|e| *e > now) else { continue };
+            let bit = |b: bool| if b { '1' } else { '0' };
+            out.push_str(&alloc::format!("{e}\t{}{}{}\t{}\t{}\t{}\t{}\n", bit(c.host_only), bit(c.secure), bit(c.http_only), c.domain, c.path, c.name, c.value));
+        }
+        out
+    }
+
+    /// Puts back what [`Jar::save`] wrote.
+    pub fn load(&mut self, text: &str, now: i64) {
+        for line in text.lines() {
+            let f: Vec<&str> = line.splitn(6, '\t').collect();
+            let [e, bits, domain, path, name, value] = f[..] else { continue };
+            let (Ok(e), [h, s, o]) = (e.parse::<i64>(), bits.as_bytes()) else { continue };
+            if e > now && self.cookies.len() < MAX_ALL {
+                self.cookies.push(Cookie {
+                    name: name.to_string(),
+                    value: value.to_string(),
+                    domain: domain.to_string(),
+                    host_only: *h == b'1',
+                    path: path.to_string(),
+                    secure: *s == b'1',
+                    expires: Some(e),
+                    http_only: *o == b'1',
+                });
+            }
+        }
+    }
+
+    pub fn clear(&mut self) {
+        self.cookies.clear();
+    }
+
+    /// Those that go with a request, the most specific path first.
+    fn found(&self, url: &str, now: i64) -> Option<Vec<&Cookie>> {
         let (https, host, path) = parts(url)?;
         let mut found: Vec<&Cookie> = self
             .cookies
@@ -193,8 +253,7 @@ impl Jar {
             .collect();
         // The most specific path first; the sort keeps the order of the rest.
         found.sort_by_key(|c| core::cmp::Reverse(c.path.len()));
-        let list: Vec<String> = found.iter().map(|c| alloc::format!("{}={}", c.name, c.value)).collect();
-        (!list.is_empty()).then(|| list.join("; "))
+        Some(found)
     }
 }
 
@@ -210,6 +269,21 @@ mod tests {
             j.set(url, h, NOW);
         }
         j
+    }
+
+    #[test]
+    fn kept_on_disk_and_hidden_from_scripts() {
+        let mut j = Jar::new();
+        j.set("https://a.test/", "id=1; Max-Age=100; HttpOnly; Secure", 0);
+        j.set("https://a.test/", "theme=dark; Max-Age=100", 0);
+        j.set("https://a.test/", "now=1", 0);
+        assert_eq!(j.seen("https://a.test/x", 1), [("theme", "dark"), ("now", "1")]);
+        j.set_seen("https://a.test/", "id=2", 1);
+        let mut k = Jar::new();
+        k.load(&j.save(1), 1);
+        assert_eq!(k.get("https://a.test/", 2).as_deref(), Some("id=1; theme=dark"));
+        assert_eq!(k.get("https://a.test/", 200), None);
+        assert_eq!(k.seen("https://a.test/", 2), [("theme", "dark")]);
     }
 
     #[test]

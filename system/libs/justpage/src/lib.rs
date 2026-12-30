@@ -27,7 +27,7 @@ use css::{Atom, Atoms, Decl, Env, Match, Part, Sheets};
 use justgfx::{Canvas, Fonts};
 use justjson::Value;
 use layout::Boxes;
-pub use paint::{Hit, Look};
+pub use paint::{Hit, Look, field_text};
 use style::{Ctx, Prop, Style};
 use text::Meter;
 
@@ -315,6 +315,8 @@ pub struct Page {
     /// Its address, or what `<base>` says.
     pub base: String,
     pub env: Env,
+    /// The zoom it was laid out for.
+    zoomed: f32,
     /// Stylesheets the program brought: empty when they could not be had.
     files: BTreeMap<String, String>,
     /// CSS of the program's own: what it hides.
@@ -342,7 +344,8 @@ impl Page {
             dom: Dom::default(),
             root: None,
             base: String::new(),
-            env: Env { w: 1000.0, h: 700.0, dark: false },
+            env: Env { w: 1000.0, h: 700.0, dark: false, zoom: 1.0 },
+            zoomed: 1.0,
             files: BTreeMap::new(),
             extra: String::new(),
             sheets: Sheets::default(),
@@ -548,7 +551,7 @@ impl Page {
     fn restyle(&mut self, n: NodeId) {
         let n = if self.sheets.has { self.root.unwrap_or(n) } else { n };
         let above = self.dom.parent(n).and_then(|p| self.dom.node(p).looks.as_ref().map(|l| l.own.clone()));
-        let above = above.unwrap_or_else(|| Rc::new(Style { family: style::Family::Serif, ..Style::default() }));
+        let above = above.unwrap_or_else(|| Rc::new(Style { family: style::Family::Serif, size: 16.0 * self.env.zoom, ..Style::default() }));
         let mut found = Vec::new();
         self.style(n, &above, &mut found);
     }
@@ -635,7 +638,7 @@ impl Page {
         let initial = &self.sheets.initial;
         style::define(&mut s, list, initial, atoms);
         let ua = s.clone();
-        let cx = Ctx { parent, ua: &ua, root, vw: self.env.w / 100.0, vh: self.env.h / 100.0 };
+        let cx = Ctx { parent, ua: &ua, root, vw: self.env.w / 100.0, vh: self.env.h / 100.0, px: self.env.zoom };
         // The size of the text first: other lengths follow it.
         let first = |p: Prop| matches!(p, Prop::FontSize | Prop::Font);
         for pass in [true, false] {
@@ -771,11 +774,17 @@ impl Page {
         }
     }
 
+    /// The `<html>` element.
+    pub fn root(&self) -> Option<NodeId> {
+        self.root
+    }
+
     /// Styles and lays the page out for a window `w` by `h`, if something
     /// changed. True when it did.
     pub fn refresh(&mut self, w: f32, h: f32, dark: bool, pictures: &dyn Pictures) -> bool {
-        let env = Env { w, h, dark };
-        if env != self.env {
+        let env = Env { w, h, dark, zoom: self.env.zoom };
+        if env != self.env || self.zoomed != env.zoom {
+            self.zoomed = env.zoom;
             self.env = env;
             self.sheets_of.clear();
             self.styled = false;

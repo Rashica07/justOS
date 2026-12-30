@@ -211,6 +211,7 @@ pub struct Lay<'a> {
     dom: &'a Dom,
     pub meter: &'a Meter,
     pics: &'a dyn Pictures,
+    zoom: f32,
     base: &'a str,
     counters: BTreeMap<String, Vec<i32>>,
     /// The boxes absolute ones may hang from, outermost first, with the
@@ -232,7 +233,7 @@ impl Page {
         let boxes = core::mem::take(&mut self.boxes.all);
         drop(boxes);
         let (w, h) = (self.env.w, self.env.h);
-        let mut l = Lay { b: Vec::new(), dom: &self.dom, meter: &self.meter, pics, base: &self.base, counters: BTreeMap::new(), holders: Vec::new() };
+        let mut l = Lay { b: Vec::new(), dom: &self.dom, meter: &self.meter, pics, zoom: self.env.zoom, base: &self.base, counters: BTreeMap::new(), holders: Vec::new() };
         // The window: what is fixed hangs from it.
         let window = Style { display: Display::FlowRoot, pos: Pos::Relative, ..Style::default() };
         let top = l.new_box(None, Rc::new(window), 0);
@@ -261,6 +262,11 @@ fn block_level(d: Display) -> bool {
 }
 
 impl Lay<'_> {
+    /// How large a picture is on this page.
+    fn size_of(&self, name: &str) -> Option<(f32, f32)> {
+        self.pics.size(name).map(|s| (s.0 * self.zoom, s.1 * self.zoom))
+    }
+
     fn new_box(&mut self, node: Option<NodeId>, style: Rc<Style>, parent: Id) -> Id {
         let kind = match style.display {
             Display::Flex | Display::InlineFlex => Kind::Flex,
@@ -547,7 +553,7 @@ impl Lay<'_> {
         }
         let id = self.new_box(Some(n), s.clone(), to.id);
         if let Some(u) = url {
-            let size = self.pics.size(&u);
+            let size = self.size_of(&u);
             self.b[id].kind = Kind::Picture(u, size.map(|s| s.0), size.map(|s| s.1), size.map(|s| s.0 / s.1.max(1.0)));
         } else {
             let mut sink = Sink { id, kids: Vec::new(), run: None, laid: matches!(self.b[id].kind, Kind::Flex | Kind::Grid) };
@@ -618,7 +624,7 @@ impl Lay<'_> {
             "img" => {
                 let src = d.get(n, "src").filter(|s| !s.is_empty());
                 let name = src.map(|u| if u.starts_with("data:") { String::from(u) } else { crate::absolute(self.base, u) }).unwrap_or_default();
-                let size = self.pics.size(&name);
+                let size = self.size_of(&name);
                 return picture(name, size);
             }
             "input" => match d.get(n, "type").unwrap_or("text").to_ascii_lowercase().as_str() {
@@ -628,7 +634,7 @@ impl Lay<'_> {
                 "range" => Kind::Control(Control::Range),
                 "image" => {
                     let name = crate::absolute(self.base, d.get(n, "src").unwrap_or(""));
-                    let size = self.pics.size(&name);
+                    let size = self.size_of(&name);
                     return picture(name, size);
                 }
                 t @ ("submit" | "reset" | "button" | "file") => {
@@ -673,7 +679,7 @@ impl Lay<'_> {
             }
             "video" | "canvas" | "iframe" | "embed" | "object" | "audio" => {
                 let poster = d.get(n, if tag == "canvas" { "data-picture" } else { "poster" }).filter(|p| !p.is_empty()).map(|p| if p.starts_with("data:") { String::from(p) } else { crate::absolute(self.base, p) }).unwrap_or_default();
-                let size = if tag == "video" { self.pics.size(&poster) } else { None };
+                let size = if tag == "video" { self.size_of(&poster) } else { None };
                 let (w, h) = (attr("width").or(size.map(|s| s.0)).unwrap_or(300.0), attr("height").or(size.map(|s| s.1)).unwrap_or(if tag == "audio" { 40.0 } else { 150.0 }));
                 if tag == "audio" && !d.has(n, "controls") {
                     return Some(Kind::Picture(Rc::from(""), Some(0.0), Some(0.0), None));

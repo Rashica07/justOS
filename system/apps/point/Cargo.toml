@@ -1,0 +1,28 @@
+[package]
+name = "point"
+description = "justOS program: Point, the browser of justOS"
+version = "0.4.0"
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "point"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+justrt.workspace = true
+justui.workspace = true
+justgfx.workspace = true
+justkit.workspace = true
+justjs.workspace = true
+justpage.workspace = true
+justjson.workspace = true
+justhttp.workspace = true
+justzip.workspace = true
+justlang.workspace = true
+
+[lints]
+workspace = true

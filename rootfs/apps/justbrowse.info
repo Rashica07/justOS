@@ -1,11 +1,11 @@
 name=Point
 category=Internet
-about=Il browser di justOS: leggero e senza pubblicità.
-version=0.2.0
-developer=JustApps
-type=justscript
+about=Il browser di justOS: leggero, veloce e senza pubblicità.
+version=0.4.0
+developer=justOS
+type=native
 command=justbrowse
-program=sys:/apps/justbrowse.asp
+program=sys:/apps/point.app
 color=2979ff
-source=https://github.com/justapps-it/justOS/tree/HEAD/apps/point
+source=https://github.com/justapps-it/justOS/tree/HEAD/system/apps/point
 gui=yes

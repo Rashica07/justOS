@@ -1,7 +1,6 @@
 // What a page's scripts see: the document, its events, requests, storage.
-// Point (src/main.as) evaluates it in the JavaScript sandbox, then talks to it
-// through `__page`, always with text. scripts/pack-point.py turns this file
-// into src/pagejs.as.
+// Point (tab.rs) evaluates it in the JavaScript sandbox, then talks to it
+// through `__page`, always with text.
 'use strict';
 (function (global) {
   const AGENT_NAME = 'AGENT';
@@ -2035,7 +2034,7 @@
       const id = nextFetch++;
       pending.set(id, { done, fail });
       r.signal.addEventListener('abort', () => { if (pending.delete(id)) { fetches = fetches.filter(f => f.id !== id); fail(r.signal.reason); } });
-      fetches.push({ id, url: r.url, method: r.method, body: r._text, headers: r.headers.map });
+      fetches.push({ id, url: r.url, method: r.method, body: r._text, headers: r.headers.map, all: r.credentials === 'include' });
     });
   }
   function answer(id, status, body, headers, url) {

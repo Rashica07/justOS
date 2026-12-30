@@ -20,7 +20,7 @@ fn system(key: &str) -> &'static str {
 
 /// Point's `User-Agent`: the system chosen, and no other browser's name.
 pub fn point(key: &str) -> String {
-    format!("Mozilla/5.0 ({}) Point/0.2{}", system(key), if key == "android" { " Mobile" } else { "" })
+    format!("Mozilla/5.0 ({}) Point/0.4{}", system(key), if key == "android" { " Mobile" } else { "" })
 }
 
 /// The preferences this module writes for Firefox.
@@ -101,7 +101,7 @@ mod tests {
         assert_eq!(firefox_version("Version=\n"), None);
         assert_eq!(index("mac"), 1);
         assert_eq!(index("?"), 0);
-        assert_eq!(point("linux"), "Mozilla/5.0 (X11; Linux x86_64) Point/0.2");
+        assert_eq!(point("linux"), "Mozilla/5.0 (X11; Linux x86_64) Point/0.4");
         assert!(chromium("mac").contains("Mac OS X 10_15_7) AppleWebKit"));
     }
 }

@@ -12,7 +12,7 @@ use core::ffi::c_void;
 use core::ptr::null_mut;
 
 /// How long one `eval`, with the promises it settles, may run.
-const TIME_MS: u64 = 2000;
+const TIME_MS: u64 = 4000;
 const MEMORY: usize = 192 * 1024 * 1024;
 /// The stack QuickJS runs on (a program's own is small), and how much of it
 /// JavaScript may use.

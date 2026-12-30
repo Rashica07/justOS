@@ -148,6 +148,8 @@ pub struct Env {
     pub w: f32,
     pub h: f32,
     pub dark: bool,
+    /// How large a pixel of CSS is.
+    pub zoom: f32,
 }
 
 /// Every stylesheet of a page.
@@ -596,7 +598,8 @@ fn container(query: &str, env: &Env) -> bool {
 }
 
 fn feature(f: &str, env: &Env) -> bool {
-    let u = Units { em: 16.0, rem: 16.0, vw: env.w / 100.0, vh: env.h / 100.0 };
+    let env = &Env { w: env.w / env.zoom, h: env.h / env.zoom, ..*env };
+    let u = Units { em: 16.0, rem: 16.0, vw: env.w / 100.0, vh: env.h / 100.0, px: 1.0 };
     let size = |s: &str| value::len(s, &u).and_then(|l| l.at(0.0)).or_else(|| value::num(s));
     let actual = |name: &str| match name {
         "width" | "device-width" | "inline-size" => Some(env.w),

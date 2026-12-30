@@ -702,6 +702,13 @@ pub fn env_var(name: &str) -> Option<String> {
     if matches!(name, "USER" | "LOGNAME") {
         return Some(String::from("user"));
     }
+    match name {
+        // The interface's language, whether or not Linux programs have it.
+        "JUST_LANG" => return Some(String::from(justlang::current().code())),
+        // What Point calls itself to the scripts of its pages.
+        "WEB_AGENT" => return Some(crate::gui::settings::point_agent()),
+        _ => {}
+    }
     default_env(&[]).into_iter().find_map(|v| v.split_once('=').filter(|(n, _)| *n == name).map(|(_, v)| v.to_string()))
 }
 

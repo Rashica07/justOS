@@ -543,6 +543,7 @@ pub struct Ctx<'a> {
     pub root: f32,
     pub vw: f32,
     pub vh: f32,
+    pub px: f32,
 }
 
 impl Style {
@@ -619,7 +620,7 @@ impl Style {
     }
 
     pub fn units(&self, cx: &Ctx<'_>) -> Units {
-        Units { em: self.size, rem: cx.root, vw: cx.vw, vh: cx.vh }
+        Units { em: self.size, rem: cx.root, vw: cx.vw, vh: cx.vh, px: cx.px }
     }
 
     pub fn out_of_flow(&self) -> bool {
@@ -1196,17 +1197,17 @@ impl Style {
     fn font_size(&mut self, v: &str, cx: &Ctx<'_>) {
         let p = cx.parent.size;
         let size = match v {
-            "xx-small" => 9.0,
-            "x-small" => 10.0,
-            "small" => 13.0,
-            "medium" => 16.0,
-            "large" => 18.0,
-            "x-large" => 24.0,
-            "xx-large" => 32.0,
-            "xxx-large" => 48.0,
+            "xx-small" => 9.0 * cx.px,
+            "x-small" => 10.0 * cx.px,
+            "small" => 13.0 * cx.px,
+            "medium" => 16.0 * cx.px,
+            "large" => 18.0 * cx.px,
+            "x-large" => 24.0 * cx.px,
+            "xx-large" => 32.0 * cx.px,
+            "xxx-large" => 48.0 * cx.px,
             "smaller" => p / 1.2,
             "larger" => p * 1.2,
-            v => match len(v, &Units { em: p, rem: cx.root, vw: cx.vw, vh: cx.vh }) {
+            v => match len(v, &Units { em: p, rem: cx.root, vw: cx.vw, vh: cx.vh, px: cx.px }) {
                 Some(l) => l.at(p).unwrap_or(p),
                 None => return,
             },
@@ -1222,7 +1223,7 @@ impl Style {
         for (i, w) in all.iter().enumerate() {
             let (size, line) = w.split_once('/').map_or((*w, None), |(a, b)| (a, Some(b)));
             let is_size = !num(size).is_some_and(|n| n >= 1.0 && size.len() == 3)
-                && (len(size, &Units { em: 1.0, rem: 1.0, vw: 1.0, vh: 1.0 }).is_some_and(|l| !l.auto()) || matches!(size, "medium" | "small" | "large" | "smaller" | "larger" | "x-large" | "xx-large" | "x-small" | "xx-small"));
+                && (len(size, &Units { em: 1.0, rem: 1.0, vw: 1.0, vh: 1.0, px: 1.0 }).is_some_and(|l| !l.auto()) || matches!(size, "medium" | "small" | "large" | "smaller" | "larger" | "x-large" | "xx-large" | "x-small" | "xx-small"));
             if is_size {
                 self.font_size(size, cx);
                 let mut rest = i + 1;

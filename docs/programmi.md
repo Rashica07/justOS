@@ -85,25 +85,32 @@ Le Just Apps (JustChords, JustClip, JustConvert, JustCode) si installano dal
 Negozio: sono progetti justScript nella cartella `justos/` delle loro repo
 (`Arc.toml` e `src/`), che il Negozio scarica e salva come un unico file
 `sys:/apps/<id>.asp` (uno zip del progetto) e apre con `justscript`.
-Una è già installata: **Point**, il browser di justOS. Unisce i due progetti
-della repo [justBrowse](https://github.com/justapps-it/justBrowse); i sorgenti
-sono in `apps/point`, e `scripts/pack-point.py` ne fa
-`rootfs/apps/justbrowse.asp`: in justOS si chiama Point, ma il suo
-identificativo resta `justbrowse`, così aggiornamenti e segnalibri continuano. Si può disinstallare e aggiornare
-dal Negozio come le altre. I link del sistema si aprono con Point, o con
-Firefox se c'è e lo si sceglie in *App predefinite*: Point riceve l'indirizzo come argomento
-(`justscript /apps/justbrowse.asp https://justos.dev`).
-Un link `magnet:` o un `.torrent` passa al sistema con
-`os.run("open", [indirizzo])`, che nelle app justScript apre un indirizzo
-`http`, `https` o `magnet` con il suo programma (servizio `just.open`).
 
-Point disegna le pagine con CSS, immagini, moduli e JavaScript (`src/dom.as`,
-`css.as`, `style.as`, `layout.as`, `pagejs.as`) e le mostra anche come testo
-(`html.as`, il pulsante con il libro). La pagina appare prima dei suoi script,
-che partono subito dopo e hanno 5 secondi in tutto. C'è un solo motore
-JavaScript: gli script di una scheda ripartono al primo clic, se intanto ne ha
-usati un'altra. Il pulsante a finestra apre la pagina con Firefox, se è
-installato. Non ci sono video, moduli ES, `<canvas>` e WebGL.
+**Point**, il browser di justOS, è invece un programma nativo
+(`system/apps/point`, `sys:/apps/point.app`). Il suo identificativo resta
+`justbrowse`, quello di quando era in justScript, così segnalibri e
+impostazioni (`~/.justbrowse`) continuano. Disinstallarlo toglie solo
+`justbrowse.info`: il programma resta sul disco e il Negozio lo rimette senza
+scaricare niente. I link del sistema si aprono con Point, o con Firefox se
+c'è e lo si sceglie in *App predefinite*: Point riceve l'indirizzo come
+argomento (`point https://justos.dev`). Un link `magnet:` o un `.torrent`
+passa al sistema con il servizio `just.open`.
+
+Come è fatto:
+
+| Dove | Cosa fa |
+|---|---|
+| `libs/justpage` | il motore: CSS (cascata, variabili, `@media`, `@layer`), impaginazione (blocchi, flex, griglie, tabelle), disegno |
+| `libs/justjs` | QuickJS; un motore per scheda, con al massimo 192 MB |
+| `src/page.js` | quello che gli script trovano nella pagina: DOM, eventi, `fetch`, `localStorage`, moduli ES |
+| `src/tab.rs` | una scheda: carica la pagina, esegue gli script a piccoli passi, tiene la cronologia |
+| `src/net.rs` | fino a 10 richieste insieme (`HTTP_START`), cookie, CORS, cache in memoria e su disco |
+| `src/main.rs` | la finestra: schede, barra dell'indirizzo, menu, ricerca nella pagina |
+
+La pagina appare appena ci sono gli stili, prima dei suoi script. Scorrendo
+si disegna solo la striscia nuova. Non ci sono video e audio nella pagina (un
+clic li scarica), WebGL, caratteri scaricati dai siti
+né invio di file.
 
 Le richieste `http` delle app justScript tengono i cookie finché il programma
 è aperto (`system/libs/justhttp`): per non usarli basta mandare un'intestazione
@@ -283,6 +290,9 @@ File e cartelle aperti sono **handle** numerici, non descrittori Unix.
 | 44 | `HTTP` | una richiesta HTTP o HTTPS (`METODO URL`, le intestazioni, una riga vuota, il corpo) e la risposta nella stessa forma; serve il permesso «Rete» |
 | 45 | `HTTP_READ` | la risposta intera dell'ultima `HTTP` che non stava nel buffer |
 | 46 | `WIN_MENU` | i menu della riga del titolo: `# Titolo` apre un menu, `-` è una riga, ogni altra riga una voce (nome, poi dopo un tab la scorciatoia come «Ctrl+S» e dopo un altro il simbolo); una voce con la scorciatoia manda quei tasti, una senza l'evento `WIN_EV_MENU` (10) con il menu e la voce. In justui `Window::set_menus` ed `Event::Command` |
+| 51 | `HTTP_START` | come `HTTP`, ma torna subito con il numero della richiesta |
+| 52 | `HTTP_POLL` | come va una richiesta di `HTTP_START`: se è finita, la sua risposta; anche per lasciarla perdere |
+| 53 | `CLIPBOARD` | mette un testo negli appunti (1) o lo legge (0); si legge solo se l'utente ha appena usato la finestra del programma |
 
 Due errori riguardano la sandbox: `Denied` (permesso negato) e `Cancelled`
 (l'utente ha chiuso il selettore).

@@ -231,6 +231,14 @@ pub fn part(id: &str) -> Option<&'static str> {
     PARTS.into_iter().find(|p| *p == id)
 }
 
+/// Programs that come with the system and stay on its volume when they are
+/// taken away: only their `<id>.info` goes, and the Negozio writes it again.
+const KEPT: [(&str, &str); 1] = [("justbrowse", "sys:/apps/point.app")];
+
+fn kept(id: &str) -> Option<&'static str> {
+    KEPT.iter().find(|k| k.0 == id && path(k.1).is_ok_and(|p| fs::exists(&p))).map(|k| k.1)
+}
+
 /// Whether a built-in app is here: all are, but the [`PARTS`] not installed.
 pub fn has(id: &str) -> bool {
     part(id).is_none() || installed(id).is_some()
@@ -271,6 +279,8 @@ pub fn installed_all() -> Vec<PackageInfo> {
 
 /// The icon of a package: "@<file>" if it has a picture of its own.
 pub fn icon(id: &str) -> Option<String> {
+    // A program that is not named after its package.
+    let id = KEPT.iter().find(|k| k.1.strip_prefix("sys:/apps/").and_then(|f| f.strip_suffix(".app")) == Some(id)).map_or(id, |k| k.0);
     if let Some(id) = part(id) {
         return Some(id.to_string());
     }
@@ -315,8 +325,10 @@ pub fn remove(id: &str) -> Result<(), Error> {
         let _ = fs::remove(&path(&format!("{APPS}/{id}.info"))?);
         return Ok(());
     }
-    for f in [program_path(&p), format!("{APPS}/{id}.info"), format!("{APPS}/{id}.qoi")] {
-        if let Ok(f) = path(&f) {
+    let kept = kept(id).is_some_and(|k| k.eq_ignore_ascii_case(&p.program));
+    let all = [format!("{APPS}/{id}.info"), program_path(&p), format!("{APPS}/{id}.qoi")];
+    for f in all.iter().take(if kept { 1 } else { 3 }) {
+        if let Ok(f) = path(f) {
             if fs::exists(&f) {
                 fs::remove(&f)?;
             }
@@ -828,9 +840,9 @@ pub fn android_ready() -> bool {
     path(ATL_RUN).is_ok_and(|p| fs::exists(&p))
 }
 
-/// Installs one of the [`PARTS`].
+/// Installs one of the [`PARTS`] or of the [`KEPT`].
 fn install_part(app: &CatalogApp) -> Result<(), String> {
-    let info = format!(
+    let mut info = format!(
         "name={}\ncategory={}\nabout={}\nversion={}\ndeveloper={}\ntype=native\ngui=yes\n",
         app.name,
         app.category,
@@ -838,6 +850,9 @@ fn install_part(app: &CatalogApp) -> Result<(), String> {
         env!("CARGO_PKG_VERSION"),
         app.developer
     );
+    if let Some(program) = kept(&app.id) {
+        info.push_str(&format!("program={program}\ncommand={}\n", app.id));
+    }
     let file = path(&format!("{APPS}/{}.info", app.id)).map_err(|e| e.to_string())?;
     fs::write_file(&file, info.as_bytes()).map_err(|e| e.to_string())?;
     if app.id == "torrents" {
@@ -848,7 +863,7 @@ fn install_part(app: &CatalogApp) -> Result<(), String> {
 }
 
 fn install_remote(app: &CatalogApp) -> Result<(), String> {
-    if part(&app.id).is_some() {
+    if part(&app.id).is_some() || kept(&app.id).is_some() {
         return install_part(app);
     }
     if !app.tarball.is_empty() {

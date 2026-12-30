@@ -209,21 +209,18 @@
       "id": "justbrowse",
       "name": "Point",
       "category": "Internet",
-      "developer": "JustApps",
-      "platform": "justscript",
-      "about": "Il browser di justOS: leggero e senza pubblicità.",
-      "details": "Mostra le pagine web con stili, immagini, moduli e JavaScript, e ferma la pubblicità prima che si carichi. Ha schede, segnalibri, cronologia, vista di lettura con ricerca nella pagina, download ed estensioni. Non riproduce video e alcune grandi app web non funzionano: il pulsante della modalità completa le apre in un altro browser, se è installato. È scritta in justScript.",
+      "developer": "justOS",
+      "platform": "native",
+      "about": "Il browser di justOS: leggero, veloce e senza pubblicità.",
+      "details": "Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.",
       "color": "#2979FF",
       "tags": [
         "browser",
         "internet",
         "web",
         "leggero",
-        "segnalibri",
-        "justscript"
-      ],
-      "github": "justapps-it/justOS",
-      "folder": "apps/point"
+        "segnalibri"
+      ]
     },
     {
       "id": "torrents",

@@ -119,6 +119,21 @@ impl Page {
         all
     }
 
+    /// What can be pointed at, as [`Page::paint`] finds it, without painting.
+    pub fn hits(&self, pics: &dyn Pictures, look: Look) -> Vec<Hit> {
+        let mut p = self.painter(pics, look);
+        p.ghost = true;
+        if !p.b.is_empty() {
+            p.window(&mut Canvas::new(1, 1, 0));
+        }
+        p.hits
+    }
+
+    /// Whether something stays at the top while the page scrolls.
+    pub fn has_bar(&self) -> bool {
+        self.stuck.borrow().iter().any(|r| r.y <= 0 && r.w as f32 > self.env.w / 2.0 && r.h > 20)
+    }
+
     /// One that goes over a piece of the page without painting it.
     fn over<'a>(&'a self, pics: &'a dyn Pictures, y0: f32, y1: f32) -> Painter<'a> {
         let area = Rect::new(0, 0, near(self.env.w), near(y1 - y0));
