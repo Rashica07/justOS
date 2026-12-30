@@ -1114,7 +1114,7 @@ impl Prefs {
                     .map(|i| {
                         let k = &super::defaults::KINDS[i];
                         let sub = if k.key == "web" && !super::firefox_installed() {
-                            "Per riavere Firefox: deb get firefox-esr nel Terminale"
+                            "Firefox si installa dal Negozio"
                         } else {
                             "Si aprono con un doppio clic in File"
                         };

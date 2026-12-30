@@ -122,6 +122,13 @@ impl System for JustSystem {
     }
 
     fn run(&mut self, program: &str, args: &[String]) -> Result<Output, String> {
+        // `os.run("open", [address])`: the desktop opens it.
+        if let ("open", [address]) = (program, args) {
+            let port = justrt::ipc::Port::lookup("just.open").map_err(|e| format!("open: {}", err(e)))?;
+            let answer = port.call(address.as_bytes()).map_err(|e| format!("open: {}", err(e)))?;
+            let ok = answer.starts_with(b"{\"ok\":true");
+            return if ok { Ok(Output { code: 0, stdout: String::new(), stderr: String::new() }) } else { Err(format!("open: not an address: {address}")) };
+        }
         let quoted: Vec<String> = args.iter().map(|a| if a.contains(' ') { format!("\"{a}\"") } else { a.clone() }).collect();
         let pid = justrt::process::spawn_captured(program, &quoted.join(" ")).map_err(|e| match e {
             justrt::Error::NotFound => format!("{program}: program not found"),

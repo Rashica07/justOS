@@ -126,8 +126,8 @@ pub fn open() -> Result<bool, String> {
         }
     }
     // A CD drive the system cannot read yet (no ATAPI driver), or a disc
-    // taken out: justOS goes on without them; `deb get firefox-esr` and
-    // the Store bring them later.
+    // taken out: justOS goes on without them; the Store brings
+    // them later.
     crate::warn!("install", "the Linux programs are not readable on the installation medium: installing without them");
     Ok(false)
 }

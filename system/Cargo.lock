@@ -301,6 +301,7 @@ dependencies = [
  "justsetup",
  "justshell",
  "justtls",
+ "justtorrent",
  "justwifi",
  "justzip",
 ]
@@ -473,6 +474,14 @@ dependencies = [
 [[package]]
 name = "justtls"
 version = "0.20.0"
+
+[[package]]
+name = "justtorrent"
+version = "0.20.0"
+dependencies = [
+ "justjson",
+ "justwifi",
+]
 
 [[package]]
 name = "justui"

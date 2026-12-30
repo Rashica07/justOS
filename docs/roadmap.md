@@ -161,18 +161,18 @@ chiamate `WIN_CREATE`/`WIN_PRESENT`/`WIN_EVENT`.
 
 | Cosa | Stato |
 |---|---|
-| Browser | ✅ Firefox ESR, di serie e in italiano, sullo strato Linux |
+| Browser | ✅ Point (testo, leggero) di serie; Firefox ESR dal Negozio, sullo strato Linux |
 | WebGL, DRM (Widevine) | 🟡 / ⛔ WebGL in Firefox con llvmpipe, cioè disegnato dal processore |
 | Negozio grafico con installazione in un clic | ✅ (`sys:/store`, pacchetti `.app`) |
 | Aggiornamenti delle app in background | ✅ indice firmato Ed25519, servizio `just.updates`, sezione Aggiornamenti del Negozio |
 | Permessi in stile mobile | ✅ nessuno di base; cartelle, dischi, fotocamera, microfono, posizione, rete, notifiche (`just.permissions`) |
 | Pacchetti Debian (`.deb`) | ✅ con le dipendenze dall'archivio di Debian, come `apt install ./file.deb`: indice firmato (RSA ed Ed25519, chiavi di `debian-archive-keyring`), file controllati con SHA-256; `deb get <nome>` nel Terminale (`kernel/src/apt.rs`, `libs/justdeb`) |
 | Programmi Linux (ELF) | ✅ statici e dinamici con la glibc di Debian, finestre Wayland, GTK 3, Firefox ESR; in italiano, con la localizzazione `it_IT.UTF-8` e le traduzioni (`kernel/src/linux`, `make test-linux`, `make test-gtk`) |
-| Programmi Windows (PE) | 🟡 Wine 10 per i programmi a 64 e a 32 bit, console e finestre, di serie nell'immagine di disco (doppio clic su un `.exe`); OpenGL, Direct3D 9/10/11/12 e Vulkan disegnati dal processore (Mesa llvmpipe e lavapipe, `make test-win3d`); .NET con Wine Mono e HTML con Wine Gecko; caratteri con le misure di quelli di Windows; provati 7-Zip, PuTTY, Notepad++. AVX e AVX-512 attivi nel kernel (XSAVE); manca l'accelerazione vera, che vuole una scheda video con driver 3D; `winrun` per i programmi semplici e nel CD live |
+| Programmi Windows (PE) | 🟡 Wine 10 per i programmi a 64 e a 32 bit, console e finestre, dal Negozio (quello di Debian, a 64 bit) o con `make WINE=1` (con le modifiche di justOS e i programmi a 32 bit); OpenGL, Direct3D 9/10/11/12 e Vulkan disegnati dal processore (Mesa llvmpipe e lavapipe, `make test-win3d`); .NET con Wine Mono e HTML con Wine Gecko; caratteri con le misure di quelli di Windows; provati 7-Zip, PuTTY, Notepad++. AVX e AVX-512 attivi nel kernel (XSAVE); manca l'accelerazione vera, che vuole una scheda video con driver 3D; `winrun` per i programmi semplici e nel CD live |
 | Android (DEX/APK) | 🟡 `dalvik`, programmi semplici anche con layout XML e risorse (`resources.arsc`); l'Android Translation Layer per le altre; driver binder e `/dev/ashmem` per il sistema Android vero (`kernel/src/linux/binder.rs`, `ashmem.rs`) |
 
-**Il browser.** justOS non ha un motore web suo: il browser è Firefox ESR,
-quello di Debian, che gira senza modifiche sullo strato Linux (librerie
+**Il browser.** justOS non ha un motore web suo: Point, di serie, mostra il testo
+delle pagine; per il resto c'è Firefox ESR di Debian, dal Negozio, che gira senza modifiche sullo strato Linux (librerie
 condivise, thread, `mmap`, socket, finestre Wayland). Senza accelerazione
 grafica disegna in software; WebGL funziona con Mesa llvmpipe, anche lui
 nel processore, quindi va bene per le pagine, non per i giochi 3D.

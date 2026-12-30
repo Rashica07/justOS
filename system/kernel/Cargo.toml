@@ -22,6 +22,7 @@ justtls.workspace = true
 justpart.workspace = true
 justzip.workspace = true
 justjson.workspace = true
+justtorrent.workspace = true
 justconv.workspace = true
 justimage.workspace = true
 justaml.workspace = true

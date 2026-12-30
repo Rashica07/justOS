@@ -46,6 +46,7 @@ mod syslog;
 mod sysupdate;
 mod task;
 mod time;
+mod torrent;
 mod tz;
 mod update;
 mod user;
@@ -198,6 +199,7 @@ extern "C" fn kmain(boot_phys: u64) -> ! {
     ipc::start_services();
     connect::start();
     share::start();
+    torrent::start();
     appupdate::start();
     profiles::resume();
     gui::boot_progress(82);

@@ -808,6 +808,11 @@ pub fn desktop_program(file: &str) -> Option<(String, String)> {
     }
 }
 
+/// The program with a window of the installed package `name`, and its icon.
+pub fn package_program(name: &str) -> Option<(String, String)> {
+    program_of(name).map(|p| (p.path, p.icon))
+}
+
 fn program_of(name: &str) -> Option<Program> {
     let list = file_list(name);
     for line in list.lines() {

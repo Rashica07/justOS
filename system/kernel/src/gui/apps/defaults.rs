@@ -1,15 +1,15 @@
 //! Which app opens which kind of file: Windows's "Apri con" (a file opened
 //! once with another app) and "App predefinite" (the app chosen for a
 //! kind, from the Impostazioni). Only the kinds with a real choice are
-//! here: pictures (Anteprima or Paint) and web pages (Firefox, when the
-//! system has it, or the text editor).
+//! here: pictures (Anteprima or Paint) and web pages (Point, Firefox when
+//! the system has it, or the text editor).
 
 use alloc::string::String;
 use alloc::vec::Vec;
 
 /// A kind of file with a choice: its key in the settings, its name, its
 /// extensions and the apps that open it (the first is justOS's own
-/// choice; "firefox" stands for the program, not a built-in app).
+/// choice; "point" and "firefox" stand for programs, not built-in apps).
 pub struct Kind {
     pub key: &'static str,
     pub name: &'static str,
@@ -24,7 +24,7 @@ pub const KINDS: [Kind; 2] = [
         exts: &["png", "jpg", "jpeg", "gif", "qoi"],
         apps: &[("viewer", "Anteprima"), ("paint", "Paint")],
     },
-    Kind { key: "web", name: "Pagine web", exts: &["html", "htm", "xhtml"], apps: &[("firefox", "Firefox"), ("textedit", "Editor di testo")] },
+    Kind { key: "web", name: "Pagine web", exts: &["html", "htm", "xhtml"], apps: &[("point", "Point"), ("firefox", "Firefox"), ("textedit", "Editor di testo")] },
 ];
 
 fn ext(path: &str) -> String {
@@ -70,7 +70,7 @@ pub fn open_with(path: &str) -> Vec<(&'static str, &'static str)> {
     let now = kind_of(path).map(chosen);
     if let Some(k) = kind_of(path) {
         for (id, _) in k.apps {
-            if Some(*id) != now && *id != "firefox" {
+            if Some(*id) != now && !matches!(*id, "firefox" | "point") {
                 out.push((*id, label(id)));
             }
         }

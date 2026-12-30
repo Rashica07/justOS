@@ -97,6 +97,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("irq", "", "le linee di interrupt e gli interrupt a messaggio"),
     ("net", "[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]", "interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP"),
     ("ping", "<host> [numero]", "manda richieste ICMP echo"),
+    ("torrent", "[list | add <magnet, indirizzo o file> | off <n> | on <n> | remove <n>]", "download torrent"),
     ("wifi", "[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]", "reti Wi-Fi: cerca, connetti, dimentica"),
     ("host", "<nome>", "cerca l'indirizzo di un nome di host"),
     ("fetch", "<url> [file]", "scarica dal web (http e https)"),
@@ -868,6 +869,7 @@ impl Shell {
                 }
             }
             "wifi" => wifi_command(&rest),
+            "torrent" => crate::torrent::command(&rest),
             "ping" => {
                 if need(1, "<host> [count]") {
                     let count: u16 = rest.get(1).and_then(|c| c.parse().ok()).unwrap_or(4);

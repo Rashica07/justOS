@@ -52,8 +52,8 @@ pub const MONTHS: [&str; 12] =
 const MONTHS_SHORT: [&str; 12] = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 
 /// The apps kept in the dock, in order, until the user changes them (the
-/// settings' `dock`): app ids, and the launcher.
-const PINNED: [&str; 10] = ["files", "launcher", "textedit", "notes", "calendar", "photos", "music", "calculator", "store", "settings"];
+/// settings' `dock`): app ids, the launcher and Point, the browser.
+const PINNED: [&str; 11] = ["files", "launcher", "point", "textedit", "notes", "calendar", "photos", "music", "calculator", "store", "settings"];
 
 /// Light or dark overlays straight on the wallpaper (the clock under the
 /// pointer, the launcher, the overview), where the theme does not reach:
@@ -115,7 +115,8 @@ fn pin_item(e: &str) -> Option<DockItem> {
     if e == "launcher" {
         return Some(item("launcher", "launcher".into(), "Applicazioni".into(), "launcher".into(), None));
     }
-    if let Some(path) = e.strip_prefix("spawn:") {
+    let point = (e == "point").then(|| crate::store::installed("justbrowse")).flatten().map(|p| crate::store::program_path(&p));
+    if let Some(path) = point.as_deref().or_else(|| e.strip_prefix("spawn:")) {
         if !fs::abs(path).is_ok_and(|p| fs::exists(&p)) {
             return None;
         }
@@ -1715,7 +1716,9 @@ impl Desktop {
     fn open_file(&mut self, l: &mut Looper, path: &str) {
         match apps::for_file(path) {
             apps::Opener::App(app) => {
-                self.open(l, app, false);
+                // The torrents have one window; the link waits for it.
+                let single = app.kind() == "torrents";
+                self.open(l, app, single);
             }
             apps::Opener::Spawn(p) => self.spawn(l, &p),
             apps::Opener::Start(s) => self.start(l, s),

@@ -95,6 +95,7 @@ ICONS = [
     ("emoji", ticly("justos-emoji")),
     ("disks", ticly("justos-disks")),
     ("update", ticly("justos-update")),
+    ("torrents", ticly("justos-torrents")),
 ]
 
 STORE_ICONS = [

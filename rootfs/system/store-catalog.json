@@ -1,7 +1,50 @@
 {
   "version": 2,
-  "updated": "2026-12-13",
+  "updated": "2026-12-30",
   "apps": [
+    {
+      "id": "firefox",
+      "name": "Firefox",
+      "category": "Internet",
+      "developer": "Mozilla",
+      "license": "MPL-2.0",
+      "about": "Il browser completo, per i siti che chiedono JavaScript.",
+      "details": "Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.",
+      "color": "#FF7139",
+      "tags": [
+        "browser",
+        "web",
+        "internet",
+        "siti"
+      ],
+      "deb": "firefox-esr firefox-esr-l10n-it hunspell-it",
+      "desktop": "firefox-esr.desktop",
+      "size": "circa 270 MB",
+      "featured": true,
+      "platform": "linux"
+    },
+    {
+      "id": "wine",
+      "name": "Wine",
+      "category": "Windows",
+      "developer": "WineHQ",
+      "license": "LGPL-2.1",
+      "about": "Apre i programmi per Windows (.exe e .msi).",
+      "details": "Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.",
+      "color": "#8B1A1A",
+      "tags": [
+        "windows",
+        "exe",
+        "msi",
+        "programmi"
+      ],
+      "deb": "wine wine64 fonts-wine libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libwayland-egl1 mesa-vulkan-drivers libvulkan1 fonts-liberation fonts-crosextra-carlito fonts-crosextra-caladea",
+      "command": "wine",
+      "open": "wine --version",
+      "size": "circa 1000 MB",
+      "featured": true,
+      "platform": "linux"
+    },
     {
       "id": "libreoffice",
       "name": "LibreOffice Writer",
@@ -171,7 +214,14 @@
       "about": "Un browser leggerissimo per leggere il web.",
       "details": "Apre le pagine web come testo: titoli, link, elenchi, tabelle e codice, senza pubblicità né script. Ha schede, segnalibri, cronologia, ricerca nella pagina e una vista di lettura che toglie i menu. Non esegue JavaScript e non mostra immagini: per i siti che ne hanno bisogno serve Firefox. È scritta in justScript: il Negozio la scarica dalla cartella app/ della sua repo.",
       "color": "#2979FF",
-      "tags": ["browser", "internet", "web", "leggere", "leggero", "justscript"],
+      "tags": [
+        "browser",
+        "internet",
+        "web",
+        "leggere",
+        "leggero",
+        "justscript"
+      ],
       "github": "justapps-it/justBrowse",
       "folder": "app"
     },
@@ -891,6 +941,988 @@
       "command": "pandoc",
       "open": "pandoc --version",
       "size": "circa 200 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "drawing",
+      "name": "Drawing",
+      "category": "Creatività",
+      "developer": "Romain F. T.",
+      "license": "GPL-3.0",
+      "about": "Un disegno al volo, o due frecce su una schermata.",
+      "color": "#3584E4",
+      "tags": [
+        "disegno",
+        "immagini",
+        "paint",
+        "schermate"
+      ],
+      "deb": "drawing",
+      "desktop": "com.github.maoschanz.drawing.desktop",
+      "size": "circa 30 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "gthumb",
+      "name": "gThumb",
+      "category": "Creatività",
+      "developer": "Paolo Bacchilega",
+      "license": "GPL-2.0",
+      "about": "Sfoglia, ordina e ritocca le foto.",
+      "color": "#E5A50A",
+      "tags": [
+        "foto",
+        "immagini",
+        "album",
+        "galleria"
+      ],
+      "deb": "gthumb",
+      "desktop": "org.gnome.gThumb.desktop",
+      "size": "circa 270 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "darktable",
+      "name": "darktable",
+      "category": "Creatività",
+      "developer": "darktable",
+      "license": "GPL-3.0",
+      "about": "Sviluppa le foto RAW, come Lightroom.",
+      "details": "darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.",
+      "color": "#3A3A3A",
+      "tags": [
+        "foto",
+        "raw",
+        "fotografia",
+        "lightroom"
+      ],
+      "deb": "darktable",
+      "desktop": "org.darktable.darktable.desktop",
+      "size": "circa 320 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "rawtherapee",
+      "name": "RawTherapee",
+      "category": "Creatività",
+      "developer": "RawTherapee",
+      "license": "GPL-3.0",
+      "about": "Lo sviluppo dei RAW, nei dettagli.",
+      "color": "#2B5B84",
+      "tags": [
+        "foto",
+        "raw",
+        "fotografia"
+      ],
+      "deb": "rawtherapee",
+      "desktop": "rawtherapee.desktop",
+      "size": "circa 150 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "gcolor3",
+      "name": "Gcolor3",
+      "category": "Creatività",
+      "developer": "Jente Hidskes",
+      "license": "GPL-2.0",
+      "about": "Sceglie un colore e ne dà il codice.",
+      "color": "#C061CB",
+      "tags": [
+        "colori",
+        "contagocce",
+        "esadecimale"
+      ],
+      "deb": "gcolor3",
+      "desktop": "nl.hjdskes.gcolor3.desktop",
+      "size": "circa 1 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "fontmanager",
+      "name": "Font Manager",
+      "category": "Creatività",
+      "developer": "Jerry Casiano",
+      "license": "GPL-3.0",
+      "about": "Guarda, confronta e gestisce i caratteri.",
+      "color": "#613583",
+      "tags": [
+        "caratteri",
+        "font",
+        "testo"
+      ],
+      "deb": "font-manager",
+      "desktop": "com.github.FontManager.FontManager.desktop",
+      "size": "circa 460 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "abiword",
+      "name": "AbiWord",
+      "category": "Ufficio",
+      "developer": "AbiSource",
+      "license": "GPL-2.0",
+      "about": "Scrive documenti, leggerissimo.",
+      "details": "AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.",
+      "color": "#1C71D8",
+      "tags": [
+        "scrivere",
+        "documenti",
+        "word",
+        "testo"
+      ],
+      "deb": "abiword",
+      "desktop": "abiword.desktop",
+      "size": "circa 130 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "gnucash",
+      "name": "GnuCash",
+      "category": "Ufficio",
+      "developer": "GnuCash",
+      "license": "GPL-2.0",
+      "about": "La contabilità di casa o di una piccola impresa.",
+      "color": "#2E7D32",
+      "tags": [
+        "conti",
+        "contabilità",
+        "soldi",
+        "banca"
+      ],
+      "deb": "gnucash",
+      "desktop": "gnucash.desktop",
+      "size": "circa 700 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "homebank",
+      "name": "HomeBank",
+      "category": "Ufficio",
+      "developer": "Maxime Doyen",
+      "license": "GPL-2.0",
+      "about": "Le spese di casa, con grafici chiari.",
+      "details": "HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).",
+      "color": "#43A047",
+      "tags": [
+        "conti",
+        "spese",
+        "soldi",
+        "budget"
+      ],
+      "deb": "homebank",
+      "desktop": "homebank.desktop",
+      "size": "circa 15 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "zim",
+      "name": "Zim",
+      "category": "Ufficio",
+      "developer": "Jaap Karssenberg",
+      "license": "GPL-2.0",
+      "about": "Appunti collegati tra loro, come un wiki.",
+      "color": "#F6D32D",
+      "tags": [
+        "appunti",
+        "wiki",
+        "note"
+      ],
+      "deb": "zim",
+      "desktop": "org.zim_wiki.Zim.desktop",
+      "size": "circa 30 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "pdfarranger",
+      "name": "PDF Arranger",
+      "category": "Ufficio",
+      "developer": "PDF Arranger",
+      "license": "GPL-3.0",
+      "about": "Unisce, divide e riordina i PDF.",
+      "color": "#D32F2F",
+      "tags": [
+        "pdf",
+        "unire",
+        "dividere",
+        "pagine"
+      ],
+      "deb": "pdfarranger",
+      "desktop": "com.github.jeromerobert.pdfarranger.desktop",
+      "size": "circa 60 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "gramps",
+      "name": "Gramps",
+      "category": "Ufficio",
+      "developer": "Gramps",
+      "license": "GPL-2.0",
+      "about": "L'albero genealogico di famiglia.",
+      "color": "#795548",
+      "tags": [
+        "famiglia",
+        "genealogia",
+        "albero"
+      ],
+      "deb": "gramps",
+      "desktop": "org.gramps_project.Gramps.desktop",
+      "size": "circa 80 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "clawsmail",
+      "name": "Claws Mail",
+      "category": "Internet",
+      "developer": "Claws Mail",
+      "license": "GPL-3.0",
+      "about": "La posta elettronica, veloce e leggera.",
+      "details": "Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.",
+      "color": "#0277BD",
+      "tags": [
+        "posta",
+        "email",
+        "mail"
+      ],
+      "deb": "claws-mail claws-mail-i18n",
+      "desktop": "claws-mail.desktop",
+      "size": "circa 20 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "liferea",
+      "name": "Liferea",
+      "category": "Internet",
+      "developer": "Lars Windolf",
+      "license": "GPL-2.0",
+      "about": "Le notizie dei siti che segui (RSS).",
+      "color": "#EF6C00",
+      "tags": [
+        "notizie",
+        "rss",
+        "feed"
+      ],
+      "deb": "liferea",
+      "desktop": "net.sourceforge.liferea.desktop",
+      "size": "circa 450 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "easytag",
+      "name": "EasyTAG",
+      "category": "Multimedia",
+      "developer": "EasyTAG",
+      "license": "GPL-2.0",
+      "about": "Sistema titoli e copertine della musica.",
+      "color": "#6A1B9A",
+      "tags": [
+        "musica",
+        "tag",
+        "mp3",
+        "titoli"
+      ],
+      "deb": "easytag",
+      "desktop": "easytag.desktop",
+      "size": "circa 6 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "soundconverter",
+      "name": "Sound Converter",
+      "category": "Multimedia",
+      "developer": "GNOME",
+      "license": "GPL-3.0",
+      "about": "Converte la musica in un altro formato.",
+      "color": "#00838F",
+      "tags": [
+        "audio",
+        "mp3",
+        "converti",
+        "flac"
+      ],
+      "deb": "soundconverter",
+      "desktop": "soundconverter.desktop",
+      "size": "circa 270 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "meld",
+      "name": "Meld",
+      "category": "Sviluppatori",
+      "developer": "Kai Willadsen",
+      "license": "GPL-2.0",
+      "about": "Confronta file e cartelle, fianco a fianco.",
+      "color": "#33691E",
+      "tags": [
+        "differenze",
+        "confronta",
+        "diff",
+        "git"
+      ],
+      "deb": "meld",
+      "desktop": "org.gnome.Meld.desktop",
+      "size": "circa 40 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "ghex",
+      "name": "GHex",
+      "category": "Sviluppatori",
+      "developer": "GNOME",
+      "license": "GPL-2.0",
+      "about": "Guarda e cambia i byte di un file.",
+      "color": "#455A64",
+      "tags": [
+        "esadecimale",
+        "byte",
+        "binario"
+      ],
+      "deb": "ghex",
+      "desktop": "org.gnome.GHex.desktop",
+      "size": "circa 250 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "gitg",
+      "name": "gitg",
+      "category": "Sviluppatori",
+      "developer": "GNOME",
+      "license": "GPL-2.0",
+      "about": "La storia di un progetto Git, a colori.",
+      "color": "#F4511E",
+      "tags": [
+        "git",
+        "storia",
+        "commit"
+      ],
+      "deb": "gitg",
+      "desktop": "org.gnome.gitg.desktop",
+      "size": "circa 170 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "sqlitebrowser",
+      "name": "DB Browser for SQLite",
+      "category": "Sviluppatori",
+      "developer": "DB4S",
+      "license": "GPL-3.0",
+      "about": "Apre e modifica i database SQLite.",
+      "color": "#546E7A",
+      "tags": [
+        "database",
+        "sqlite",
+        "tabelle"
+      ],
+      "deb": "sqlitebrowser",
+      "desktop": "sqlitebrowser.desktop",
+      "size": "circa 270 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "sudokug",
+      "name": "GNOME Sudoku",
+      "category": "Giochi",
+      "developer": "GNOME",
+      "license": "GPL-3.0",
+      "about": "Il sudoku, da facile a molto difficile.",
+      "color": "#F57C00",
+      "tags": [
+        "sudoku",
+        "numeri",
+        "rompicapo"
+      ],
+      "deb": "gnome-sudoku",
+      "desktop": "org.gnome.Sudoku.desktop",
+      "size": "circa 250 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "mines",
+      "name": "GNOME Mines",
+      "category": "Giochi",
+      "developer": "GNOME",
+      "license": "GPL-3.0",
+      "about": "Il campo minato.",
+      "color": "#78909C",
+      "tags": [
+        "campo minato",
+        "mine",
+        "rompicapo"
+      ],
+      "deb": "gnome-mines",
+      "desktop": "org.gnome.Mines.desktop",
+      "size": "circa 250 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "mahjongg",
+      "name": "GNOME Mahjongg",
+      "category": "Giochi",
+      "developer": "GNOME",
+      "license": "GPL-2.0",
+      "about": "Il solitario con le tessere del mahjong.",
+      "color": "#00897B",
+      "tags": [
+        "mahjong",
+        "tessere",
+        "rompicapo"
+      ],
+      "deb": "gnome-mahjongg",
+      "desktop": "org.gnome.Mahjongg.desktop",
+      "size": "circa 250 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "chess",
+      "name": "GNOME Chess",
+      "category": "Giochi",
+      "developer": "GNOME",
+      "license": "GPL-3.0",
+      "about": "Gli scacchi, contro il computer o un amico.",
+      "color": "#5D4037",
+      "tags": [
+        "scacchi",
+        "strategia"
+      ],
+      "deb": "gnome-chess stockfish",
+      "desktop": "org.gnome.Chess.desktop",
+      "size": "circa 330 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "quadrapassel",
+      "name": "Quadrapassel",
+      "category": "Giochi",
+      "developer": "GNOME",
+      "license": "GPL-2.0",
+      "about": "I blocchi che cadono.",
+      "color": "#7B1FA2",
+      "tags": [
+        "tetris",
+        "blocchi"
+      ],
+      "deb": "quadrapassel",
+      "desktop": "org.gnome.Quadrapassel.desktop",
+      "size": "circa 190 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "nibbles",
+      "name": "Nibbles",
+      "category": "Giochi",
+      "developer": "GNOME",
+      "license": "GPL-3.0",
+      "about": "Il serpente che mangia e cresce.",
+      "color": "#558B2F",
+      "tags": [
+        "serpente",
+        "snake"
+      ],
+      "deb": "gnome-nibbles",
+      "desktop": "org.gnome.Nibbles.desktop",
+      "size": "circa 260 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "fourinarow",
+      "name": "Four-in-a-row",
+      "category": "Giochi",
+      "developer": "GNOME",
+      "license": "GPL-3.0",
+      "about": "Forza quattro.",
+      "color": "#1976D2",
+      "tags": [
+        "forza quattro",
+        "strategia"
+      ],
+      "deb": "four-in-a-row",
+      "desktop": "org.gnome.Four-in-a-row.desktop",
+      "size": "circa 5 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "iagno",
+      "name": "Reversi",
+      "category": "Giochi",
+      "developer": "GNOME",
+      "license": "GPL-3.0",
+      "about": "Il Reversi (Othello).",
+      "color": "#37474F",
+      "tags": [
+        "othello",
+        "reversi",
+        "strategia"
+      ],
+      "deb": "iagno",
+      "desktop": "org.gnome.Reversi.desktop",
+      "size": "circa 16 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "klotski",
+      "name": "Klotski",
+      "category": "Giochi",
+      "developer": "GNOME",
+      "license": "GPL-3.0",
+      "about": "Sposta i blocchi e libera quello giusto.",
+      "color": "#A1887F",
+      "tags": [
+        "rompicapo",
+        "blocchi"
+      ],
+      "deb": "gnome-klotski",
+      "desktop": "org.gnome.Klotski.desktop",
+      "size": "circa 3 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "swellfoop",
+      "name": "Swell Foop",
+      "category": "Giochi",
+      "developer": "GNOME",
+      "license": "GPL-2.0",
+      "about": "Svuota la tavola a gruppi di colore.",
+      "color": "#C2185B",
+      "tags": [
+        "colori",
+        "rompicapo"
+      ],
+      "deb": "swell-foop",
+      "desktop": "org.gnome.SwellFoop.desktop",
+      "size": "circa 250 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "Sviluppatori",
+      "developer": "Git",
+      "license": "GPL-2.0",
+      "about": "Le versioni del tuo codice.",
+      "color": "#F05133",
+      "tags": [
+        "versioni",
+        "codice",
+        "github"
+      ],
+      "deb": "git",
+      "command": "git",
+      "open": "git --version",
+      "size": "circa 80 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "Sviluppatori",
+      "developer": "Python Software Foundation",
+      "license": "PSF-2.0",
+      "about": "Il linguaggio Python 3.",
+      "color": "#3776AB",
+      "tags": [
+        "linguaggio",
+        "script",
+        "programmare"
+      ],
+      "deb": "python3 python3-venv python3-pip",
+      "command": "python3",
+      "size": "circa 40 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "node",
+      "name": "Node.js",
+      "category": "Sviluppatori",
+      "developer": "OpenJS Foundation",
+      "license": "MIT",
+      "about": "JavaScript fuori dal browser, con npm.",
+      "color": "#5FA04E",
+      "tags": [
+        "javascript",
+        "linguaggio",
+        "server"
+      ],
+      "deb": "nodejs npm",
+      "command": "node",
+      "size": "circa 240 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "gcc",
+      "name": "GCC",
+      "category": "Sviluppatori",
+      "developer": "GNU",
+      "license": "GPL-3.0",
+      "about": "I compilatori C e C++.",
+      "color": "#A42E2B",
+      "tags": [
+        "compilatore",
+        "c",
+        "c++"
+      ],
+      "deb": "gcc g++ make",
+      "command": "gcc",
+      "open": "gcc --version",
+      "size": "circa 260 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "golang",
+      "name": "Go",
+      "category": "Sviluppatori",
+      "developer": "Google",
+      "license": "BSD-3-Clause",
+      "about": "Il linguaggio Go.",
+      "color": "#00ADD8",
+      "tags": [
+        "linguaggio",
+        "go",
+        "compilatore"
+      ],
+      "deb": "golang-go",
+      "command": "go",
+      "open": "go version",
+      "size": "circa 250 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "category": "Sviluppatori",
+      "developer": "Rust",
+      "license": "MIT / Apache-2.0",
+      "about": "Il linguaggio Rust, lo stesso di justOS.",
+      "color": "#B7410E",
+      "tags": [
+        "linguaggio",
+        "compilatore",
+        "cargo"
+      ],
+      "deb": "rustc cargo",
+      "command": "cargo",
+      "open": "cargo --version",
+      "size": "circa 630 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "category": "Sviluppatori",
+      "developer": "Ruby",
+      "license": "BSD-2-Clause",
+      "about": "Il linguaggio Ruby.",
+      "color": "#CC342D",
+      "tags": [
+        "linguaggio",
+        "script"
+      ],
+      "deb": "ruby",
+      "command": "irb",
+      "size": "circa 30 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "category": "Sviluppatori",
+      "developer": "PHP Group",
+      "license": "PHP-3.01",
+      "about": "Il linguaggio PHP, con un piccolo server.",
+      "color": "#777BB4",
+      "tags": [
+        "linguaggio",
+        "web",
+        "server"
+      ],
+      "deb": "php-cli",
+      "command": "php",
+      "open": "php -v",
+      "size": "circa 19 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "category": "Sviluppatori",
+      "developer": "SQLite",
+      "license": "Pubblico dominio",
+      "about": "Un database in un solo file.",
+      "color": "#0F80CC",
+      "tags": [
+        "database",
+        "sql"
+      ],
+      "deb": "sqlite3",
+      "command": "sqlite3",
+      "size": "circa 1 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "neovim",
+      "name": "Neovim",
+      "category": "Sviluppatori",
+      "developer": "Neovim",
+      "license": "Apache-2.0",
+      "about": "L'editor Vim, rifatto.",
+      "color": "#57A143",
+      "tags": [
+        "editor",
+        "vim",
+        "codice"
+      ],
+      "deb": "neovim",
+      "command": "nvim",
+      "size": "circa 30 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "htop",
+      "name": "htop",
+      "category": "Strumenti",
+      "developer": "htop",
+      "license": "GPL-2.0",
+      "about": "Processi e memoria, nel Terminale.",
+      "color": "#388E3C",
+      "tags": [
+        "processi",
+        "memoria",
+        "cpu"
+      ],
+      "deb": "htop",
+      "command": "htop",
+      "size": "circa 1 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "tmux",
+      "name": "tmux",
+      "category": "Strumenti",
+      "developer": "tmux",
+      "license": "ISC",
+      "about": "Più terminali in uno.",
+      "color": "#1BB91F",
+      "tags": [
+        "terminale",
+        "finestre"
+      ],
+      "deb": "tmux",
+      "command": "tmux",
+      "size": "circa 2 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "mc",
+      "name": "Midnight Commander",
+      "category": "Strumenti",
+      "developer": "Midnight Commander",
+      "license": "GPL-3.0",
+      "about": "Due cartelle affiancate, nel Terminale.",
+      "color": "#1565C0",
+      "tags": [
+        "file",
+        "cartelle",
+        "terminale"
+      ],
+      "deb": "mc",
+      "command": "mc",
+      "size": "circa 11 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "sevenzip",
+      "name": "7-Zip",
+      "category": "Strumenti",
+      "developer": "Igor Pavlov",
+      "license": "LGPL-2.1",
+      "about": "Apre e crea archivi 7z, zip e molti altri.",
+      "details": "Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.",
+      "color": "#424242",
+      "tags": [
+        "archivi",
+        "zip",
+        "7z",
+        "rar"
+      ],
+      "deb": "7zip",
+      "command": "7z",
+      "open": "7z",
+      "size": "circa 7 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "rsync",
+      "name": "rsync",
+      "category": "Strumenti",
+      "developer": "Samba",
+      "license": "GPL-3.0",
+      "about": "Copia solo ciò che è cambiato.",
+      "color": "#5E35B1",
+      "tags": [
+        "copia",
+        "backup",
+        "sincronizza"
+      ],
+      "deb": "rsync",
+      "command": "rsync",
+      "open": "rsync --version",
+      "size": "circa 1 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "qpdf",
+      "name": "qpdf",
+      "category": "Ufficio",
+      "developer": "Jay Berkenbilt",
+      "license": "Apache-2.0",
+      "about": "PDF dal Terminale: unire, dividere, togliere la password.",
+      "details": "Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf",
+      "color": "#C62828",
+      "tags": [
+        "pdf",
+        "password",
+        "unire"
+      ],
+      "deb": "qpdf",
+      "command": "qpdf",
+      "open": "qpdf --version",
+      "size": "circa 3 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "tesseract",
+      "name": "Tesseract",
+      "category": "Ufficio",
+      "developer": "Tesseract OCR",
+      "license": "Apache-2.0",
+      "about": "Legge il testo dalle immagini (OCR).",
+      "details": "Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.",
+      "color": "#0D47A1",
+      "tags": [
+        "ocr",
+        "testo",
+        "scansione",
+        "immagini"
+      ],
+      "deb": "tesseract-ocr tesseract-ocr-ita",
+      "command": "tesseract",
+      "open": "tesseract --version",
+      "size": "circa 70 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "exiftool",
+      "name": "ExifTool",
+      "category": "Creatività",
+      "developer": "Phil Harvey",
+      "license": "Artistic / GPL",
+      "about": "I dati nascosti nelle foto.",
+      "details": "exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.",
+      "color": "#6D4C41",
+      "tags": [
+        "foto",
+        "metadati",
+        "exif",
+        "gps"
+      ],
+      "deb": "libimage-exiftool-perl",
+      "command": "exiftool",
+      "open": "exiftool -ver",
+      "size": "circa 80 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "ytdlp",
+      "name": "yt-dlp",
+      "category": "Multimedia",
+      "developer": "yt-dlp",
+      "license": "Unlicense",
+      "about": "Scarica video e audio da molti siti.",
+      "details": "Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.",
+      "color": "#D50000",
+      "tags": [
+        "video",
+        "scarica",
+        "audio"
+      ],
+      "deb": "yt-dlp",
+      "command": "yt-dlp",
+      "open": "yt-dlp --version",
+      "size": "circa 40 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "nmap",
+      "name": "Nmap",
+      "category": "Internet",
+      "developer": "Nmap Project",
+      "license": "NPSL",
+      "about": "Cosa c'è sulla tua rete.",
+      "details": "nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.",
+      "color": "#00695C",
+      "tags": [
+        "rete",
+        "porte",
+        "sicurezza"
+      ],
+      "deb": "nmap",
+      "command": "nmap",
+      "open": "nmap --version",
+      "size": "circa 30 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "openssh",
+      "name": "OpenSSH",
+      "category": "Internet",
+      "developer": "OpenBSD",
+      "license": "BSD",
+      "about": "Entra in un altro computer (SSH).",
+      "details": "ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.",
+      "color": "#F9A825",
+      "tags": [
+        "ssh",
+        "server",
+        "remoto"
+      ],
+      "deb": "openssh-client",
+      "command": "ssh",
+      "open": "ssh -V",
+      "size": "circa 4 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "fastfetch",
+      "name": "fastfetch",
+      "category": "Strumenti",
+      "developer": "Carter Li",
+      "license": "MIT",
+      "about": "Il tuo computer in una schermata.",
+      "color": "#00ACC1",
+      "tags": [
+        "sistema",
+        "informazioni",
+        "logo"
+      ],
+      "deb": "fastfetch",
+      "command": "fastfetch",
+      "size": "circa 2 MB",
+      "platform": "linux"
+    },
+    {
+      "id": "cmatrix",
+      "name": "cmatrix",
+      "category": "Giochi",
+      "developer": "Chris Allegretta",
+      "license": "GPL-3.0",
+      "about": "La pioggia di Matrix nel Terminale.",
+      "color": "#00C853",
+      "tags": [
+        "matrix",
+        "terminale",
+        "effetti"
+      ],
+      "deb": "cmatrix",
+      "command": "cmatrix",
+      "size": "circa 1 MB",
       "platform": "linux"
     }
   ]

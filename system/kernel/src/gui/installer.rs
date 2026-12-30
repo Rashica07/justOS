@@ -215,11 +215,8 @@ fn exists(path: &str) -> bool {
 /// installs.
 fn tips() -> Vec<&'static str> {
     let mut v = Vec::new();
-    if exists("sys:/usr/bin/firefox-esr") {
-        v.push("Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.");
-    } else {
-        v.push("Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.");
-    }
+    v.push("Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.");
+    v.push("Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.");
     if exists("sys:/usr/lib/wine/wine64") {
         v.push("Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.");
     } else {
@@ -770,14 +767,11 @@ impl Installer {
             w.from, w.item
         );
         let y = paragraph(c, Font::Body, cx, card.y + 196, card.w - 150, &intro, ui::text_dim(), 21, true);
-        let mut points = alloc::vec![
+        let points = alloc::vec![
             format!("Ci vogliono pochi minuti, poi togli {} e riavvii.", w.item),
             format!("Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.", install::size_text(self.need)),
             String::from("Se scegli di provare soltanto, nessun disco viene toccato."),
         ];
-        if self.medium == Medium::Cd && !exists("sys:/usr/bin/firefox-esr") {
-            points.push(String::from("Dal CD si installa il sistema del CD, senza Firefox e Wine."));
-        }
         let panel = Rect::new(card.x + 70, y + 16, card.w - 140, points.len() as i32 * 32 + 20);
         ui::well_pane(c, panel, 16);
         let (lh, _) = text::metrics(Font::Body);

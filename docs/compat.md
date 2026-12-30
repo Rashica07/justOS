@@ -27,18 +27,18 @@ condivise con `mmap`.
 Il caricatore, la glibc e le altre librerie vengono dai **pacchetti di
 Debian**, non sono ricompilati: `tools/linux/debroot.py` scarica i pacchetti
 indicati (controllando le somme SHA-256 dell'archivio), segue le loro
-dipendenze e li scompatta in `build/winelinux` (con Wine) o in `build/linux`
-(senza, `make WINE=0` e i test). L'immagine li porta nel volume di
+dipendenze e li scompatta in `build/linux`
+(o in `build/winelinux`, con `make WINE=1`). L'immagine li porta nel volume di
 sistema con la disposizione di Debian: tutto in `/usr`, con `/bin`, `/sbin`,
 `/lib` e `/lib64` come collegamenti simbolici dentro `/usr` (JustFS ha i
 collegamenti simbolici). L'app File non mostra queste cartelle. Quali
 pacchetti, lo dice `LINUX_PKGS` nel `Makefile` (per ora `libc6`, la glibc
 2.41 di Debian 13 con la sua localizzazione C.UTF-8 e quella italiana (vedi
 *La lingua* sotto), `libwayland-client0` con `libxkbcommon0` per i programmi
-con finestre, GTK 3, Firefox con il pacchetto della lingua italiana, e `dpkg`
+con finestre, GTK 3 e `dpkg`
 con gli strumenti che usa, `tar`, `coreutils`, `diffutils`, `grep`, `sed`:
 vedi "Pacchetti Debian"), più
-`WINE_PKGS` (Wine) se non c'è `WINE=0`; `make linux-root` rifà l'albero. Il
+`WINE_PKGS` (Wine) con `make WINE=1`; `make linux-root` rifà l'albero. Il
 CD live non le porta: il suo volume di
 sistema viene letto in memoria all'avvio, e l'albero di Debian è più
 grande di tutto il resto.
@@ -303,8 +303,9 @@ blu di Adwaita.
 
 ### Firefox
 
-**Firefox ESR** di Debian è nel sistema (`firefox-esr` in `LINUX_PKGS`;
-per questo anche l'immagine senza Wine è di 1 GiB) e gira con i suoi processi figli e le
+**Firefox ESR** di Debian si installa dal Negozio (o con `deb get
+firefox-esr`): non è più nell'immagine, dove c'è Point; l'immagine dei test
+lo ha (`TEST_PKGS`). Gira con i suoi processi figli e le
 pagine web dalla rete. Sotto emulazione, senza accelerazione, la prima
 finestra arriva dopo una quarantina di secondi.
 
@@ -459,7 +460,7 @@ e con finestre:
 Un `.exe` con finestre (sottosistema GUI) si apre con un doppio clic senza
 Terminale: le sue finestre sono finestre di justOS. Nell'immagine di disco,
 che ha Wine, il doppio clic passa invece da Wine (vedi "Aprire con un doppio
-clic"); `winrun` resta dove Wine non c'è (il CD live, `make WINE=0`) e dalla
+clic"); `winrun` resta dove Wine non c'è ancora e dalla
 shell. Una funzione importata che
 `winrun` non conosce non ferma più il programma: lo stub lo dice una volta e
 restituisce 0.
@@ -475,12 +476,13 @@ Com'è fatto: `system/apps/winrun/src/pe.rs` (il caricatore),
 
 `winrun` basta ai programmi piccoli. I programmi Windows veri (controlli
 comuni, registro, processi, installatori) li esegue **Wine 10** di Debian,
-senza modifiche, sopra lo strato Linux. Wine è **nell'immagine di disco di
-serie** (`make`, e `justos-img.zip` delle release), a 64 bit e con le DLL per
-i programmi a 32 bit: un doppio clic su un `.exe` nell'app File lo avvia
-senza installare nulla. Per questo l'immagine è da 5 GiB (vedi sotto).
-`make WINE=0` costruisce l'immagine di prima, senza Wine, da 1 GiB; i test
-usano quella (`build/justos-test.img`). Il **CD live non ha Wine**: il suo
+senza modifiche, sopra lo strato Linux. Wine **non è più di serie**:
+si installa dal Negozio (quello di Debian, solo per i programmi a 64 bit e
+senza le modifiche di `tools/linux/wine/`), oppure `make WINE=1` lo mette
+nell'immagine come fino alla 0.20.0, a 64 bit, con le DLL per i programmi a
+32 bit e con le modifiche; quell'immagine è da 5 GiB (vedi sotto). Quanto
+segue è provato con quella. Il Wine del Negozio non è ancora stato provato.
+I test usano un'immagine senza Wine (`build/justos-test.img`). Il **CD live non ha Wine**: il suo
 volume di sistema sta in memoria e non porta le librerie di Debian, quindi i
 programmi Windows (con Wine) girano solo dall'immagine di disco, installata
 su una chiavetta o in una macchina virtuale.
@@ -1422,11 +1424,11 @@ parte, la sua icona salta nel dock finché non arriva la finestra.
 
 | File | Cosa succede | Stato |
 |---|---|---|
-| `.exe` con finestre, con Wine (nell'immagine di disco di serie; non nel CD live né con `make WINE=0`) | parte con Wine, senza Terminale; la prima volta si apre la finestra «Programmi Windows» con la barra (circa 110 secondi nell'emulatore), poi il programma parte; altri programmi aperti nell'attesa vanno in coda | verificato con screenshot: barra 0-100%, nessuna finestra di Wine, poi il Blocco note a 64 bit; non verificati coda, annulla, tema chiaro, errore |
+| `.exe` con finestre, con Wine (dal Negozio, o con `make WINE=1`) | parte con Wine, senza Terminale; la prima volta si apre la finestra «Programmi Windows» con la barra (circa 110 secondi nell'emulatore), poi il programma parte; altri programmi aperti nell'attesa vanno in coda | verificato con screenshot: barra 0-100%, nessuna finestra di Wine, poi il Blocco note a 64 bit; non verificati coda, annulla, tema chiaro, errore |
 | `.msi`, con Wine | `msiexec /i` in un thread; il programma installato compare nel launcher con una notifica, e parte con un clic | verificato con un MSI di prova costruito con wixl (`Prova MSI`): installato, notifica, avvio con la finestra del Blocco note; nessun installer di terze parti provato |
 | `.msp`, `.msix`, `.appx` | una notifica dice che non sono supportati | non verificato |
 | `.exe` a 32 bit, `.bat`, con Wine | stessa strada (i `.bat` e i programmi da console girano nel Terminale) | non verificato con un doppio clic (a 32 bit funziona dalla shell) |
-| `.exe` senza Wine (CD live, `make WINE=0`) | il piccolo `winrun`, come prima; `.msi` e `.bat` dicono che serve Wine | non verificato con un doppio clic |
+| `.exe` senza Wine | il piccolo `winrun`, come prima; `.msi` e `.bat` dicono che serve Wine | non verificato con un doppio clic |
 | programma Linux con finestra (collegato a GTK, Qt, SDL, Wayland o X11) | parte senza Terminale | verificato |
 | programma Linux da riga di comando | si apre nel Terminale | come prima |
 | `.desktop` | parte il programma del suo `Exec` | verificato |

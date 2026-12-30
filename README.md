@@ -34,9 +34,10 @@ code from Linux, BSD or Windows and no third-party libraries.
 
 It is meant for everyday use, so it also runs the programs you already know:
 
-- **Firefox**, preinstalled.
+- **Point**, a light browser of its own, preinstalled; **Firefox** is in the Store.
+- A **torrent** client, with a search in the Internet Archive.
 - **Linux programs** such as LibreOffice, GIMP, Audacity and Blender, from the Store.
-- **Windows programs** through Wine: double-click an `.exe` or `.msi`.
+- **Windows programs** through Wine, from the Store: double-click an `.exe` or `.msi`.
   Word and Excel from Microsoft 365 work; OBS Studio, Discord and iTunes open too.
 - **Debian packages**: double-click a `.deb` and justOS brings what it needs
   from Debian's archive.
@@ -82,7 +83,7 @@ curl -LO https://github.com/justapps-it/justOS/releases/latest/download/justos.i
 qemu-system-x86_64 -m 2G -cdrom justos.iso
 ```
 
-- **Full system** (with Firefox and Wine): unzip `justos-img.zip` and run
+- **Full system** (with the Linux libraries, for the Store's programs): unzip `justos-img.zip` and run
   `qemu-system-x86_64 -m 2G -smp 2 -drive file=justos.img,format=raw`.
 - **On a real PC:** write `justos.img` to a USB stick of 8 GB or more
   (balenaEtcher, Rufus in DD mode, or `dd`). From the stick you can install

@@ -38,15 +38,11 @@ jobs:
       - name: Build
         run: make image iso
 
-      # The disk image has Wine and room for the C: drive it makes at its
-      # first start: 5 GiB, of which about 1.8 GiB are data; xz makes it
-      # about 325 MiB. The tests build and boot an image without Wine
-      # (build/justos-test.img), so the trees with Wine go, to keep the
-      # runner's disk free.
+      # The disk image is 3 GiB, mostly free. The tests build and boot an
+      # image with the programs they drive (build/justos-test.img).
       - name: Compress the image
         run: |
           xz -T0 -6 build/justos.img
-          rm -rf build/winelinux build/wineroot
           ls -l build/justos.img.xz
           df -h .
 

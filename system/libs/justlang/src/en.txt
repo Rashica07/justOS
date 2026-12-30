@@ -6519,3 +6519,273 @@ A program is running: close again to stop it
 
 Nuovo file
 New file
+
+Serve un browser: Point è nel Negozio.
+A browser is needed: Point is in the Store.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Paste a magnet link, or search free films, music and books
+
+La ricerca non risponde.
+The search does not answer.
+
+La ricerca risponde con l'errore {}.
+The search answers with error {}.
+
+La ricerca non risponde: {}
+The search does not answer: {}
+
+Cerco chi ce l'ha… · {} connessi
+Looking for who has it… · {} connected
+
+Controllo i file · {}
+Checking the files · {}
+
+ · {} min
+ · {} min
+
+ · {} ore
+ · {} hours
+
+Finito · {}
+Finished · {}
+
+Nessun download
+No downloads
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Paste a magnet link or open a .torrent file: the files go to Downloads.
+
+Libro
+Book
+
+Programma
+Program
+
+Scarica
+Download
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+The search looks in the Internet Archive, a library of free works.
+
+Apri Scaricati
+Open Downloads
+
+Torna ai download
+Back to the downloads
+
+Dall'Internet Archive: materiale libero, per nome.
+From the Internet Archive: free works, by name.
+
+Scarica solo ciò che hai il diritto di avere.
+Download only what you have the right to have.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point is justOS's browser: light and without ads. Firefox is in the Store.
+
+Il browser completo, per i siti che chiedono JavaScript.
+The full browser, for the sites that need JavaScript.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR opens any site: video, mail, banking. It is heavier than Point, justOS's browser: use it for the sites Point cannot show. To open links with Firefox too: Settings › Default apps.
+
+Apre i programmi per Windows (.exe e .msi).
+Opens Windows programs (.exe and .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+With Wine a double click on an .exe or .msi file opens the program or its setup. This is Debian's Wine, for 64-bit programs only: some large programs do not start, and 3D games are slow.
+
+Un disegno al volo, o due frecce su una schermata.
+A quick drawing, or two arrows on a screenshot.
+
+Sfoglia, ordina e ritocca le foto.
+Browse, sort and touch up photos.
+
+Sviluppa le foto RAW, come Lightroom.
+Develop RAW photos, like Lightroom.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable catalogues and develops RAW photos without touching the originals. It wants a computer with at least 4 GB of memory.
+
+Lo sviluppo dei RAW, nei dettagli.
+RAW development, down to the details.
+
+Sceglie un colore e ne dà il codice.
+Pick a colour and get its code.
+
+Guarda, confronta e gestisce i caratteri.
+Look at, compare and manage fonts.
+
+Scrive documenti, leggerissimo.
+Write documents, very light.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord writes letters and documents and opens .doc and .odt files, on computers where LibreOffice is too heavy.
+
+La contabilità di casa o di una piccola impresa.
+The accounts of a home or a small business.
+
+Le spese di casa, con grafici chiari.
+Home spending, with clear charts.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank records income and spending and shows where the money goes. It imports the bank's files (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Notes linked to each other, like a wiki.
+
+Unisce, divide e riordina i PDF.
+Join, split and reorder PDFs.
+
+L'albero genealogico di famiglia.
+The family tree.
+
+La posta elettronica, veloce e leggera.
+E-mail, fast and light.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail reads IMAP and POP mailboxes and starts in a moment, even on old computers.
+
+Le notizie dei siti che segui (RSS).
+News from the sites you follow (RSS).
+
+Sistema titoli e copertine della musica.
+Fix the titles and covers of music.
+
+Converte la musica in un altro formato.
+Convert music to another format.
+
+Confronta file e cartelle, fianco a fianco.
+Compare files and folders, side by side.
+
+Guarda e cambia i byte di un file.
+Look at and change the bytes of a file.
+
+La storia di un progetto Git, a colori.
+The history of a Git project, in colour.
+
+Apre e modifica i database SQLite.
+Open and edit SQLite databases.
+
+Il sudoku, da facile a molto difficile.
+Sudoku, from easy to very hard.
+
+Il campo minato.
+The minefield.
+
+Il solitario con le tessere del mahjong.
+The solitaire with mahjong tiles.
+
+Gli scacchi, contro il computer o un amico.
+Chess, against the computer or a friend.
+
+I blocchi che cadono.
+The falling blocks.
+
+Il serpente che mangia e cresce.
+The snake that eats and grows.
+
+Forza quattro.
+Four in a row.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Move the blocks and free the right one.
+
+Svuota la tavola a gruppi di colore.
+Clear the board by groups of colour.
+
+Le versioni del tuo codice.
+The versions of your code.
+
+Il linguaggio Python 3.
+The Python 3 language.
+
+JavaScript fuori dal browser, con npm.
+JavaScript outside the browser, with npm.
+
+I compilatori C e C++.
+The C and C++ compilers.
+
+Il linguaggio Go.
+The Go language.
+
+Il linguaggio Rust, lo stesso di justOS.
+The Rust language, the same as justOS's.
+
+Il linguaggio Ruby.
+The Ruby language.
+
+Il linguaggio PHP, con un piccolo server.
+The PHP language, with a small server.
+
+Un database in un solo file.
+A database in a single file.
+
+L'editor Vim, rifatto.
+The Vim editor, remade.
+
+Processi e memoria, nel Terminale.
+Processes and memory, in the Terminal.
+
+Più terminali in uno.
+More terminals in one.
+
+Due cartelle affiancate, nel Terminale.
+Two folders side by side, in the Terminal.
+
+Apre e crea archivi 7z, zip e molti altri.
+Open and make 7z, zip and many other archives.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+In the Terminal: 7z x archive.7z opens it, 7z a new.7z folder makes it.
+
+Copia solo ciò che è cambiato.
+Copy only what changed.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDFs from the Terminal: join, split, remove the password.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Example: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Read the text in images (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Example: tesseract photo.png text -l ita writes in text.txt what the photo says.
+
+I dati nascosti nelle foto.
+The data hidden in photos.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg tells the camera, date and place; exiftool -all= photo.jpg removes them.
+
+Scarica video e audio da molti siti.
+Download video and audio from many sites.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Example: yt-dlp address. Download only what you have the right to have.
+
+Cosa c'è sulla tua rete.
+What is on your network.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap lists computers and open ports. Use it only on your own networks or with permission.
+
+Entra in un altro computer (SSH).
+Enter another computer (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computer opens a terminal on another computer; scp copies files there.
+
+Il tuo computer in una schermata.
+Your computer on one screen.
+
+La pioggia di Matrix nel Terminale.
+The Matrix rain in the Terminal.
+
+Un browser leggerissimo per leggere il web.
+A very light browser to read the web.

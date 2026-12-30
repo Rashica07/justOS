@@ -32,6 +32,7 @@ pub mod search;
 pub mod store;
 mod terminal;
 mod textedit;
+mod torrents;
 mod viewer;
 pub mod winapps;
 pub mod winprep;
@@ -67,7 +68,7 @@ pub fn open_with(kind: &str, path: &str) -> Option<Box<dyn App>> {
 }
 
 /// The built-in apps: id, name, icon, window kind.
-pub const BUILT_IN: [(&str, &str, &str); 26] = [
+pub const BUILT_IN: [(&str, &str, &str); 27] = [
     ("files", "File", "files"),
     ("textedit", "Editor di testo", "text-editor"),
     ("notes", "Note", "notes"),
@@ -83,6 +84,7 @@ pub const BUILT_IN: [(&str, &str, &str); 26] = [
     ("about", "Info sistema", "info"),
     ("connect", "Link", "connect"),
     ("share", "JustShare", "share"),
+    ("torrents", "Torrent", "torrents"),
     ("terminal", "Terminale", "terminal"),
     ("trash", "Cestino", "trash"),
     ("viewer", "Anteprima", "image-viewer"),
@@ -113,6 +115,7 @@ const KEYWORDS: &[(&str, &str)] = &[
     ("trash", "bin recycle papierkorb"),
     ("connect", "phone telefono android telefon handy connect"),
     ("share", "airdrop send invia senden"),
+    ("torrents", "magnet download scarica bittorrent transmission utorrent herunterladen baixar"),
     ("viewer", "preview viewer vorschau"),
     ("disks", "disk partitions partizioni datenträger"),
 ];
@@ -157,6 +160,7 @@ pub fn open(id: &str) -> Option<Box<dyn App>> {
         "monitor" => Box::new(monitor::Monitor::new()),
         "connect" => Box::new(connect::Connect::new()),
         "share" => Box::new(share::Share::new()),
+        "torrents" => Box::new(torrents::Torrents::new()),
         "osk" => Box::new(osk::Osk::new()),
         "paint" => Box::new(paint::Paint::new()),
         "disks" => Box::new(disks::Disks::new()),
@@ -457,9 +461,7 @@ pub struct Start {
 
 /// Where programs started from the desktop run, unless they say otherwise.
 const HOME: &str = "sys:/home";
-/// Wine (in the disk image unless it was built with `make WINE=0`; not on
-/// the live CD), and its C: drive (the
-/// prefix: `$HOME/.wine`, or what `export WINEPREFIX=` set).
+/// Wine (from the Store, or in the image built with `make WINE=1`), and its C: drive (the prefix: `$HOME/.wine`, or what `export WINEPREFIX=` set).
 pub const WINE: &str = "sys:/usr/lib/wine/wine64";
 const FIREFOX: &str = "sys:/usr/bin/firefox-esr";
 /// What a Linux program with a window links: a toolkit or a display
@@ -619,28 +621,34 @@ fn firefox_open() -> bool {
     fs::abs(&real_path(FIREFOX)).is_ok_and(|p| crate::user::running(&p))
 }
 
-/// Point, the text browser that comes with justOS (the user may have
-/// taken it away), opening `url`.
+/// Point, justOS's browser (the user may have taken it away), opening
+/// `url`.
 fn point(url: &str) -> Option<Start> {
     let mut s = start_for(&crate::store::program_path(&crate::store::installed("justbrowse")?));
     s.args = quote(url);
     Some(s)
 }
 
-/// A web address: in Firefox when the system has it and it is not open
-/// already (a second one could not hand it the page); without Firefox in
-/// Point; else a notification says why it does not open.
+/// Whether pages go to Firefox: chosen in Impostazioni, or without Point.
+fn prefers_firefox() -> bool {
+    let web = defaults::KINDS.iter().find(|k| k.key == "web");
+    web.is_some_and(|k| defaults::chosen(k) == "firefox") || crate::store::installed("justbrowse").is_none()
+}
+
+/// A web address: in Point, or in Firefox when the user chose it (not when
+/// it is open already: a second one could not hand it the page); without
+/// either a notification says why it does not open.
 pub fn open_url(url: &str) -> Opener {
     // The notification's title: the site.
     let site = url.split_once("://").map_or(url, |(_, rest)| rest).split('/').next().unwrap_or(url);
-    match firefox(url) {
+    match firefox(url).filter(|_| prefers_firefox()) {
         Some(s) if firefox_open() => {
             let icon = s.icon.unwrap_or_else(|| String::from("window"));
             Opener::Tell(String::from(site), String::from("Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova."), icon)
         }
         Some(s) => Opener::Start(s),
         None => point(url).map_or_else(
-            || Opener::Tell(String::from(site), String::from("Serve Firefox per aprire le pagine web."), String::from("window")),
+            || Opener::Tell(String::from(site), String::from("Serve un browser: Point è nel Negozio."), String::from("window")),
             Opener::Start,
         ),
     }
@@ -1074,7 +1082,7 @@ fn desktop_file(path: &str) -> Opener {
     let shown = String::from(name_it.or(name).unwrap_or(""));
     if kind == "Link" {
         return match url {
-            Some(u) if u.starts_with("http://") || u.starts_with("https://") => open_url(u),
+            Some(u) if ["http://", "https://", "magnet:"].iter().any(|s| u.starts_with(s)) => for_file(u),
             Some(u) => for_file(&alloc::format!("sys:{}", u.strip_prefix("file://").unwrap_or(u))),
             None => Opener::None,
         };
@@ -1158,6 +1166,9 @@ fn windowed_exe(path: &str) -> bool {
 /// How a file (or a web address) opens.
 pub fn for_file(path: &str) -> Opener {
     let lower = path.to_ascii_lowercase();
+    if torrents::is_link(path) || (lower.ends_with(".torrent") && !lower.starts_with("http")) {
+        return Opener::App(Box::new(torrents::Torrents::with(path)));
+    }
     if lower.starts_with("http://") || lower.starts_with("https://") {
         return open_url(path);
     }

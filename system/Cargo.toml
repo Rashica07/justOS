@@ -17,6 +17,7 @@ justmath = { path = "libs/justmath" }
 justtls = { path = "libs/justtls" }
 justzip = { path = "libs/justzip" }
 justjson = { path = "libs/justjson" }
+justtorrent = { path = "libs/justtorrent" }
 justui = { path = "libs/justui" }
 justdrv = { path = "libs/justdrv" }
 justrt = { path = "libs/justrt" }

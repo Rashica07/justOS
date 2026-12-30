@@ -1,6 +1,6 @@
 #!/bin/sh
 # Checks a GTK 3 program on the desktop: Debian's gtk3-widget-factory (in
-# the image, from LINUX_PKGS) is started from the serial console; its window
+# the tests' image, from TEST_PKGS) is started from the serial console; its window
 # has to appear, drawn with the justOS theme (just UI: the body colour of
 # justOS's windows, none of Adwaita's blue), and go away with Ctrl+Q.
 # The GUI is driven with scripts/gui-shots.py, through the eleven-step setup (keys) as in

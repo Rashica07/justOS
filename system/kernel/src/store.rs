@@ -1107,7 +1107,10 @@ fn install_deb(app: &CatalogApp) -> Result<(), String> {
         let program = crate::user::find_linux_program(command).ok_or_else(|| format!("{} non ha installato il comando {command}", app.name))?;
         (program.to_string(), String::new())
     } else {
-        debinst::desktop_program(&app.desktop).ok_or_else(|| format!("{} non ha una finestra da aprire", app.name))?
+        // The catalog's file, else the one the package has now.
+        debinst::desktop_program(&app.desktop)
+            .or_else(|| names.first().and_then(|n| debinst::package_program(n)))
+            .ok_or_else(|| format!("{} non ha una finestra da aprire", app.name))?
     };
     let extra: Vec<String> = deb_names().into_iter().filter(|n| !before.contains(n) && !names.contains(&n.as_str())).collect();
     let version = crate::apt::installed()

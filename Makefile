@@ -1,7 +1,7 @@
 # justOS build.
 #
-#   make            build the bootable disk image (build/justos.img), with
-#                   Wine for Windows programs; WINE=0: without it, 1 GiB
+#   make            build the bootable disk image (build/justos.img); with
+#                   WINE=1 it has Wine for Windows programs in it already
 #   make iso        build a live CD (build/justos.iso), BIOS and UEFI
 #   make run-iso    start the live CD in QEMU, with no hard disk
 #   make run        start it in QEMU (PC with IDE disk)
@@ -73,9 +73,10 @@ QEMU     ?= qemu-system-x86_64
 MEMORY   ?= 1G
 # Processors of the virtual machine of `make run`.
 CPUS     ?= 1
-# Wine 10 runs Windows programs (a double click on a .exe): it is in the
-# disk image unless WINE=0.
-WINE     ?= 1
+# Only justOS's own programs come with the system: Firefox, Wine and the
+# others are in the Store. WINE=1 puts Wine 10, which runs Windows programs
+# (a double click on a .exe), in the image, with justOS's patches for it.
+WINE     ?= 0
 # The disk image's size (SIZE, below, after WINE): the EFI partition holds
 # two system slots of SLOT_SIZE.
 SLOT_SIZE ?= 24M
@@ -96,12 +97,10 @@ STORE    := $(notdir $(wildcard system/store/*))
 # (tools/linux/debroot.py): the dynamic loader and glibc (with its C.UTF-8
 # locale, in libc-bin, and the translations of its messages, libc-l10n),
 # what programs with windows link to talk to the Wayland compositor, and
-# GTK 3 (with the SVG loader for its icons, its demo programs
-# gtk3-widget-factory and gtk3-demo, and the translations of GLib's
-# messages, libglib2.0-data: "661 byte"), and Firefox, which comes with the
-# system (it is in the launcher, from its .desktop file), with its Italian
-# language pack and spelling dictionary.
-LINUX_PKGS ?= dash dpkg tar coreutils diffutils grep sed desktop-file-utils libc6 libc-bin libc-l10n libwayland-client0 libxkbcommon0 libgtk-3-0t64 libglib2.0-data librsvg2-common gtk-3-examples firefox-esr firefox-esr-l10n-it firefox-esr-l10n-de hunspell-it hunspell-de-de hunspell-en-us
+# GTK 3 (with the SVG loader for its icons and the translations of GLib's
+# messages, libglib2.0-data: "661 byte"), on which most programs of the
+# Store are drawn. No program with a window: those are in the Store.
+LINUX_PKGS ?= dash dpkg tar coreutils diffutils grep sed desktop-file-utils libc6 libc-bin libc-l10n libwayland-client0 libxkbcommon0 libgtk-3-0t64 libglib2.0-data librsvg2-common
 # Sound: libpulse, through which programs (Firefox, Wine) play on the
 # kernel's PulseAudio server, and its paplay and pactl.
 LINUX_PKGS += libpulse0 pulseaudio-utils
@@ -127,6 +126,8 @@ LINUX_PKGS += dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-commo
 # More packages in the tree, for trying a program of the store without
 # installing it (make image EXTRA_PKGS="vlc audacity" LINUX=... ROOT=...).
 LINUX_PKGS += $(EXTRA_PKGS)
+# Programs the tests drive, in their image only: GTK's demo, Firefox.
+TEST_PKGS ?= gtk-3-examples firefox-esr firefox-esr-l10n-it
 LINUX_DIST ?= trixie
 # Linux programs speak the language of the interface (English, Italian or
 # German, Settings): debroot.py compiles these glibc locales into the tree
@@ -140,7 +141,7 @@ LINUX_LOCALES ?= en_US.UTF-8,it_IT.UTF-8,de_DE.UTF-8
 # scripts register the spelling dictionaries for other programs (Firefox
 # reads them from their folder).
 LINUX_SKIP ?= dictionaries-common
-# Wine 10 for Windows programs (unless WINE=0), 64-bit; debroot.py adds
+# Wine 10 for Windows programs (with WINE=1), 64-bit; debroot.py adds
 # the DLLs for 32-bit programs (WoW64) from libwine's i386 package. It
 # runs without the multimedia, camera, scanner, smart card and OpenCL
 # libraries its packages pull in (sound goes through libpulse, above).
@@ -170,9 +171,10 @@ comma    := ,
 # them Wine's DLLs, without their debugging sections: tools/linux/pestrip.py)
 # and for the C: drive Wine makes at its first start, which copies the DLLs
 # again (335 MiB more, measured): 5 GiB leaves about 3.9 GiB for the user's
-# files and the programs of the store after that.
+# files and the programs of the store after that. Without Wine 3 GiB, of
+# which 2.5 are free: it fits a 4 GB stick.
 ifeq ($(WINE),0)
-SIZE     ?= 1G
+SIZE     ?= 3G
 LINUX    := $(BUILD)/linux
 ROOT     := $(BUILD)/root
 LIVE_ROOT := $(BUILD)/liveroot-nowine
@@ -353,12 +355,14 @@ image: $(BUILD)/stage1.bin $(BUILD)/stage2.bin uefi system tools $(PACKAGES) roo
 		--stage1 $(BUILD)/stage1.bin --stage2 $(BUILD)/stage2.bin --efi $(EFI_APP) $(SB_ARGS) \
 		--kernel $(TARGET)/just-kernel --drivers $(BUILD)/drivers --files $(ROOT)
 
-# Wine is in the usual image now; the old name still builds it.
-wine-image: image
+# The image with Wine already in it.
+wine-image:
+	$(MAKE) image WINE=1
 
-# The image the tests boot: without Wine, 1 GiB.
+# The image the tests boot: without Wine, with TEST_PKGS, 1 GiB.
 test-image:
-	$(MAKE) image WINE=0 IMAGE=$(TEST_IMAGE)
+	$(MAKE) image WINE=0 SIZE=1G IMAGE=$(TEST_IMAGE) EXTRA_PKGS="$(TEST_PKGS)" \
+		LINUX=$(BUILD)/testlinux ROOT=$(BUILD)/testroot
 
 # This justOS as a system update (a slot image).
 $(BUILD)/justos-$(VERSION).slot: system tools $(PACKAGES)
@@ -366,7 +370,7 @@ $(BUILD)/justos-$(VERSION).slot: system tools $(PACKAGES)
 		$(if $(filter 1,$(SECURE_BOOT)),--kernel-key $(SB_KEYS)/kernel.key)
 
 # The live CD carries, for the installer only, the Linux programs without
-# Wine (Firefox, GTK, dpkg: $(BUILD)/root of WINE=0) as a second volume at
+# Wine (GTK, dpkg: $(BUILD)/root of WINE=0) as a second volume at
 # its end: the live system runs without them. ISO_LINUX=0 leaves them out.
 ISO_LINUX ?= 1
 iso: $(BUILD)/stage1.bin $(BUILD)/stage2.bin uefi system tools $(PACKAGES) live-root
@@ -466,16 +470,16 @@ test-wayland: test-image
 	scripts/test-wayland.sh $(TEST_IMAGE)
 
 # Needs the image with Wine (about 5 minutes under emulation), so it is not part of `test`.
-test-winprep: image
+test-winprep: wine-image
 	scripts/test-winprep.sh $(BUILD)/justos.img
 
 # The same: Wine's sound (winepulse.drv), playing and recording.
-test-wine-audio: image
+test-wine-audio: wine-image
 	scripts/test-wine-audio.sh $(BUILD)/justos.img
 
 # The same: Windows programs' 3D (OpenGL, Direct3D 9, 11 and 12, Vulkan)
 # drawn with the processor; the pixels read back and on the screen.
-test-win3d: image
+test-win3d: wine-image
 	scripts/test-win3d.sh $(BUILD)/justos.img
 
 test-gtk: test-image

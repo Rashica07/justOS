@@ -89,9 +89,14 @@ Una è già installata: **Point**, il browser di solo testo della repo
 [justBrowse](https://github.com/justapps-it/justBrowse) (cartella `app/`), in
 `rootfs/apps/justbrowse.{asp,info,qoi}`: in justOS si chiama Point, ma il suo
 identificativo resta `justbrowse`, così aggiornamenti e segnalibri continuano. Si può disinstallare e aggiornare
-dal Negozio come le altre. I link del sistema si aprono con Firefox, o con
-Point quando Firefox non c'è: riceve l'indirizzo come argomento
+dal Negozio come le altre. I link del sistema si aprono con Point, o con
+Firefox se c'è e lo si sceglie in *App predefinite*: Point riceve l'indirizzo come argomento
 (`justscript /apps/justbrowse.asp https://justos.dev`).
+Il pulsante con la calamita (`about:torrent`) cerca nell'Internet Archive; un
+link `magnet:` o un `.torrent` passa all'app Torrent con
+`os.run("open", [indirizzo])`, che nelle app justScript apre un indirizzo
+`http`, `https` o `magnet` con il programma del sistema (servizio
+`just.open`).
 Nelle finestre justScript Invio in un campo preme il pulsante con il testo
 che gli sta accanto nella stessa `row` (se è attivo e non `danger`), Ctrl+A
 seleziona tutto il campo e PagSu/PagGiù scorrono la pagina anche mentre si
@@ -490,3 +495,20 @@ cd system && cargo build --release -p saluto && cd ..
 tools/target/release/justtool fs build/justos.img put \
     system/target/x86_64-unknown-none/release/saluto /apps/saluto.app
 ```
+
+## Torrent
+
+L'app **Torrent** (`kernel/src/gui/apps/torrents.rs`) scarica link `magnet:` e
+file `.torrent`, anche con un doppio clic o da Point; nel Terminale: `torrent`,
+`torrent add <link>`, `torrent off|on|remove <n>`. Il protocollo è in
+`libs/justtorrent`, il motore in `kernel/src/torrent.rs`. I file finiscono in
+Scaricati; quelli a metà riprendono al riavvio (`~/.torrent`).
+
+- C'è: tracker HTTP e UDP, DHT, scambio di indirizzi (PEX), metadati dai
+  magnet, indirizzi web (web seed), file grandi e sparsi, pausa, condivisione
+  mentre si scarica e dopo.
+- Manca: cifratura (MSE), uTP, torrent solo v2, IPv6 e connessioni in
+  ingresso: justOS condivide con chi contatta lui.
+- Provato in QEMU contro Transmission: un magnet da 37 MB (SHA-256 uguale) e un
+  `.torrent` con più file attraverso un tracker HTTP. DHT, tracker UDP e la
+  ricerca nell'Internet Archive non sono ancora provati in rete vera.

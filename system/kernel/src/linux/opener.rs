@@ -3,7 +3,7 @@
 //! `justos-open` does, for GLib's default application and for xdg-open),
 //! and the desktop opens the file as a double click in the Files app would,
 //! or shows its folder. The path is the Linux one (or a `file://` address,
-//! or an http(s) one); here it becomes a justOS path.
+//! an http(s) one or a magnet link); here it becomes a justOS path.
 
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -48,7 +48,7 @@ fn translate(target: &str) -> Option<String> {
     if target.is_empty() {
         return None;
     }
-    if target.starts_with("http://") || target.starts_with("https://") {
+    if ["http://", "https://", "magnet:"].iter().any(|s| target.starts_with(s)) {
         return Some(String::from(target));
     }
     let text = match target.strip_prefix("file://") {

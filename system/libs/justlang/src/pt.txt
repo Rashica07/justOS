@@ -5087,3 +5087,273 @@ Criar uma cópia
 
 ora
 agora
+
+Serve un browser: Point è nel Negozio.
+É preciso um navegador: o Point está na Loja.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Cole um link magnet ou procure filmes, música e livros livres
+
+La ricerca non risponde.
+A pesquisa não responde.
+
+La ricerca risponde con l'errore {}.
+A pesquisa responde com o erro {}.
+
+La ricerca non risponde: {}
+A pesquisa não responde: {}
+
+Cerco chi ce l'ha… · {} connessi
+À procura de quem o tem… · {} ligados
+
+Controllo i file · {}
+A verificar os ficheiros · {}
+
+ · {} min
+ · {} min
+
+ · {} ore
+ · {} horas
+
+Finito · {}
+Concluído · {}
+
+Nessun download
+Nenhuma transferência
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Cole um link magnet ou abra um ficheiro .torrent: os ficheiros vão para Transferências.
+
+Libro
+Livro
+
+Programma
+Programa
+
+Scarica
+Transferir
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+A pesquisa procura no Internet Archive, uma biblioteca de obras livres.
+
+Apri Scaricati
+Abrir Transferências
+
+Torna ai download
+Voltar às transferências
+
+Dall'Internet Archive: materiale libero, per nome.
+Do Internet Archive: obras livres, por nome.
+
+Scarica solo ciò che hai il diritto di avere.
+Transfira só aquilo a que tem direito.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+O Point é o navegador do justOS: leve e sem publicidade. O Firefox está na Loja.
+
+Il browser completo, per i siti che chiedono JavaScript.
+O navegador completo, para os sites que precisam de JavaScript.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+O Firefox ESR abre qualquer site: vídeo, correio, banco. É mais pesado do que o Point, o navegador do justOS: use-o para os sites que o Point não mostra. Para abrir também as ligações com o Firefox: Definições › Aplicações predefinidas.
+
+Apre i programmi per Windows (.exe e .msi).
+Abre programas do Windows (.exe e .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Com o Wine, um duplo clique num ficheiro .exe ou .msi abre o programa ou a sua instalação. É o Wine do Debian, só para programas de 64 bits: alguns programas grandes não arrancam e os jogos 3D são lentos.
+
+Un disegno al volo, o due frecce su una schermata.
+Um desenho rápido, ou duas setas numa captura de ecrã.
+
+Sfoglia, ordina e ritocca le foto.
+Veja, ordene e retoque fotografias.
+
+Sviluppa le foto RAW, come Lightroom.
+Revele fotografias RAW, como o Lightroom.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+O darktable cataloga e revela fotografias RAW sem tocar nos originais. Pede um computador com pelo menos 4 GB de memória.
+
+Lo sviluppo dei RAW, nei dettagli.
+A revelação de RAW, ao pormenor.
+
+Sceglie un colore e ne dà il codice.
+Escolha uma cor e obtenha o seu código.
+
+Guarda, confronta e gestisce i caratteri.
+Veja, compare e faça a gestão dos tipos de letra.
+
+Scrive documenti, leggerissimo.
+Escreva documentos, levíssimo.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+O AbiWord escreve cartas e documentos e abre ficheiros .doc e .odt, em computadores onde o LibreOffice pesa demasiado.
+
+La contabilità di casa o di una piccola impresa.
+As contas da casa ou de uma pequena empresa.
+
+Le spese di casa, con grafici chiari.
+As despesas da casa, com gráficos claros.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+O HomeBank regista entradas e saídas e mostra para onde vai o dinheiro. Importa os ficheiros do banco (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Notas ligadas entre si, como um wiki.
+
+Unisce, divide e riordina i PDF.
+Junte, divida e reordene PDF.
+
+L'albero genealogico di famiglia.
+A árvore genealógica da família.
+
+La posta elettronica, veloce e leggera.
+O correio eletrónico, rápido e leve.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+O Claws Mail lê caixas IMAP e POP e arranca num instante, mesmo em computadores antigos.
+
+Le notizie dei siti che segui (RSS).
+As notícias dos sites que segue (RSS).
+
+Sistema titoli e copertine della musica.
+Corrija os títulos e as capas da música.
+
+Converte la musica in un altro formato.
+Converta música para outro formato.
+
+Confronta file e cartelle, fianco a fianco.
+Compare ficheiros e pastas, lado a lado.
+
+Guarda e cambia i byte di un file.
+Veja e altere os bytes de um ficheiro.
+
+La storia di un progetto Git, a colori.
+A história de um projeto Git, a cores.
+
+Apre e modifica i database SQLite.
+Abra e edite bases de dados SQLite.
+
+Il sudoku, da facile a molto difficile.
+O sudoku, do fácil ao muito difícil.
+
+Il campo minato.
+O campo de minas.
+
+Il solitario con le tessere del mahjong.
+O solitário com as peças do mahjong.
+
+Gli scacchi, contro il computer o un amico.
+O xadrez, contra o computador ou um amigo.
+
+I blocchi che cadono.
+Os blocos que caem.
+
+Il serpente che mangia e cresce.
+A serpente que come e cresce.
+
+Forza quattro.
+Quatro em linha.
+
+Il Reversi (Othello).
+O Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Mova os blocos e liberte o certo.
+
+Svuota la tavola a gruppi di colore.
+Esvazie o tabuleiro por grupos de cor.
+
+Le versioni del tuo codice.
+As versões do seu código.
+
+Il linguaggio Python 3.
+A linguagem Python 3.
+
+JavaScript fuori dal browser, con npm.
+JavaScript fora do navegador, com npm.
+
+I compilatori C e C++.
+Os compiladores de C e C++.
+
+Il linguaggio Go.
+A linguagem Go.
+
+Il linguaggio Rust, lo stesso di justOS.
+A linguagem Rust, a mesma do justOS.
+
+Il linguaggio Ruby.
+A linguagem Ruby.
+
+Il linguaggio PHP, con un piccolo server.
+A linguagem PHP, com um pequeno servidor.
+
+Un database in un solo file.
+Uma base de dados num só ficheiro.
+
+L'editor Vim, rifatto.
+O editor Vim, refeito.
+
+Processi e memoria, nel Terminale.
+Processos e memória, no Terminal.
+
+Più terminali in uno.
+Vários terminais num só.
+
+Due cartelle affiancate, nel Terminale.
+Duas pastas lado a lado, no Terminal.
+
+Apre e crea archivi 7z, zip e molti altri.
+Abra e crie arquivos 7z, zip e muitos outros.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+No Terminal: 7z x arquivo.7z abre-o, 7z a novo.7z pasta cria-o.
+
+Copia solo ciò che è cambiato.
+Copie só o que mudou.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF no Terminal: juntar, dividir, tirar a palavra-passe.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Exemplo: qpdf --empty --pages um.pdf dois.pdf -- juntos.pdf
+
+Legge il testo dalle immagini (OCR).
+Leia o texto das imagens (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Exemplo: tesseract foto.png texto -l ita escreve em texto.txt o que está escrito na fotografia.
+
+I dati nascosti nelle foto.
+Os dados escondidos nas fotografias.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool foto.jpg diz a câmara, a data e o lugar; exiftool -all= foto.jpg remove-os.
+
+Scarica video e audio da molti siti.
+Transfira vídeo e áudio de muitos sites.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Exemplo: yt-dlp endereço. Transfira só aquilo a que tem direito.
+
+Cosa c'è sulla tua rete.
+O que há na sua rede.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+O nmap lista computadores e portas abertas. Use-o só nas suas redes ou com autorização.
+
+Entra in un altro computer (SSH).
+Entre noutro computador (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh nome@computador abre um terminal noutro computador; o scp copia para lá os ficheiros.
+
+Il tuo computer in una schermata.
+O seu computador num ecrã.
+
+La pioggia di Matrix nel Terminale.
+A chuva do Matrix no Terminal.
+
+Un browser leggerissimo per leggere il web.
+Um navegador levíssimo para ler a web.
