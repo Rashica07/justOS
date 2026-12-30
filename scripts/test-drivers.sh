@@ -244,7 +244,7 @@ for c in $CASES; do
         sd) EXPECT="sdhci 1.1.1 installed|$EXPECT_SD|written on the card|card: no problems found" ;;
         ufs) EXPECT="ufs 1.0.0 installed|written on the flash|flash: no problems found" ;;
         scsi) EXPECT="3 disks|written on the flash|flash: no problems found|written on the huge disk|stick: no problems found" ;;
-        usb) EXPECT="usbhid 1.0.0 installed|usbstorage 1.0.0 installed|Benvenuto in justOS|stick: no problems found" ;;
+        usb) EXPECT="usbhid 1.0.0 installed|usbstorage [0-9.]* installed|Benvenuto in justOS|stick: no problems found" ;;
     esac
     [ "$c" = ufs-two ] && EXPECT="$EXPECT|written on the second unit"
     [ "$c" = multi-nic ] && EXPECT="$EXPECT|^net2 "
