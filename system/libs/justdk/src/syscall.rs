@@ -212,6 +212,26 @@ pub const HTTP_ALONGSIDE: usize = 12;
 /// there; 0 copies it as far as it fits, only for a program in whose window
 /// the user has just clicked or typed (`Denied`).
 pub const CLIPBOARD: u64 = 53;
+/// (what, stream, a, b): sound the program makes itself, mixed with that of
+/// the others. A stream is of stereo frames, two signed 16-bit samples each;
+/// a program has at most [`SOUND_STREAMS`] (`Full`).
+pub const SOUND: u64 = 54;
+pub const SOUND_STREAMS: usize = 16;
+/// a: frames per second -> the stream, stopped.
+pub const SOUND_OPEN: u64 = 0;
+/// a: frames, b: how many -> how many it took (it holds two seconds).
+pub const SOUND_WRITE: u64 = 1;
+/// -> frames heard so far.
+pub const SOUND_HEARD: u64 = 2;
+/// a: 1 plays, 0 stops where it is.
+pub const SOUND_PLAY: u64 = 3;
+/// a: 65536 is as it was written.
+pub const SOUND_VOLUME: u64 = 4;
+/// Forgets what is not heard yet -> how many frames that was.
+pub const SOUND_FLUSH: u64 = 5;
+pub const SOUND_CLOSE: u64 = 6;
+/// a: the frames per second change (what plays faster or slower).
+pub const SOUND_RATE: u64 = 7;
 
 pub const PORT_MSG_MAX: u64 = 64 << 10;
 pub const PORT_QUEUE_MAX: usize = 64;

@@ -428,6 +428,13 @@ name = "justmath"
 version = "0.22.0"
 
 [[package]]
+name = "justmedia"
+version = "0.22.0"
+dependencies = [
+ "justmath",
+]
+
+[[package]]
 name = "justnic"
 version = "0.22.0"
 dependencies = [

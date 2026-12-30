@@ -1103,6 +1103,7 @@ fn teardown(pid: u32, cr3: u64) -> ! {
     cpu::enable_irq();
     HTTP_LEFT.lock().retain(|(p, _)| *p != pid);
     ALONGSIDE.lock().retain(|r| r.pid != pid);
+    sound_end(pid);
     crate::linux::forget(pid);
     crate::linux::signal::forget_stopped(pid);
     cpu::disable_irq();
@@ -2555,6 +2556,7 @@ fn call(n: u64, a: [u64; 5]) -> Result<u64, Error> {
             }
             Ok(reply.len() as u64)
         }
+        sys::SOUND => sound(task::current_pid(), &a),
         sys::CLIPBOARD => {
             if a[0] == 1 {
                 if a[2] > 4 << 20 {
@@ -2886,6 +2888,66 @@ struct Alongside {
 
 static ALONGSIDE: IrqLock<Vec<Alongside>> = IrqLock::new(Vec::new());
 static NEXT_ALONGSIDE: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(1);
+
+/// The streams of `SOUND`: whose, its number, the stream, its rate.
+type Sound = (u32, u64, alloc::sync::Arc<crate::dev::audio::Stream>, u32);
+static SOUNDS: IrqLock<Vec<Sound>> = IrqLock::new(Vec::new());
+
+fn sound_end(pid: u32) {
+    let ended: Vec<Sound> = {
+        let mut all = SOUNDS.lock();
+        let (ended, kept) = core::mem::take(&mut *all).into_iter().partition(|s| s.0 == pid);
+        *all = kept;
+        ended
+    };
+    ended.iter().for_each(|s| s.2.close());
+}
+
+fn sound(pid: u32, a: &[u64]) -> Result<u64, Error> {
+    use crate::dev::audio;
+    if a[0] == sys::SOUND_OPEN {
+        let rate = (a[2].min(384_000) as u32).max(1000);
+        if SOUNDS.lock().iter().filter(|s| s.0 == pid).count() >= sys::SOUND_STREAMS {
+            return Err(Error::Full);
+        }
+        let stream = audio::open_stream(rate, 0, true);
+        let id = NEXT_ALONGSIDE.fetch_add(1, core::sync::atomic::Ordering::Relaxed);
+        SOUNDS.lock().push((pid, id, stream, rate));
+        return Ok(id);
+    }
+    let (stream, rate) = SOUNDS.lock().iter().find(|s| s.0 == pid && s.1 == a[1]).map(|s| (s.2.clone(), s.3)).ok_or(Error::NotFound)?;
+    match a[0] {
+        sys::SOUND_WRITE => {
+            let room = (rate as usize * 2).saturating_sub(stream.queued()).min(a[3] as usize);
+            let frames: Vec<[i16; 2]> = user_slice(a[2], room as u64 * 4)?
+                .chunks_exact(4)
+                .map(|f| [i16::from_le_bytes([f[0], f[1]]), i16::from_le_bytes([f[2], f[3]])])
+                .collect();
+            stream.push(&frames);
+            return Ok(room as u64);
+        }
+        sys::SOUND_HEARD => {
+            let t = stream.timing();
+            return Ok(t.taken.saturating_sub(if t.playing { t.latency_us * rate as u64 / 1_000_000 } else { 0 }));
+        }
+        sys::SOUND_PLAY => stream.cork(a[2] == 0),
+        sys::SOUND_VOLUME => stream.set_gain(a[2].min(65536) as u32),
+        sys::SOUND_FLUSH => return Ok(stream.flush() as u64),
+        sys::SOUND_RATE => {
+            let rate = (a[2].min(384_000) as u32).max(1000);
+            stream.set_rate(rate);
+            if let Some(s) = SOUNDS.lock().iter_mut().find(|s| s.0 == pid && s.1 == a[1]) {
+                s.3 = rate;
+            }
+        }
+        sys::SOUND_CLOSE => {
+            SOUNDS.lock().retain(|s| s.0 != pid || s.1 != a[1]);
+            stream.close();
+        }
+        _ => return Err(Error::InvalidName),
+    }
+    Ok(0)
+}
 
 /// Sends a request in `HTTP`'s text form and gives the reply in the same
 /// form (status line, headers, empty line, body).
