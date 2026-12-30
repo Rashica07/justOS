@@ -285,6 +285,22 @@ impl Decoder {
         Ok(Some(self.finish()))
     }
 
+    /// Whether no other picture needs that of this sample.
+    pub fn alone(&self, sample: &[u8]) -> bool {
+        let (mut at, mut any) = (0, false);
+        while let Some(l) = sample.get(at..at + self.prefix.max(1)).filter(|_| self.prefix > 0) {
+            let len = l.iter().fold(0usize, |n, b| n << 8 | *b as usize);
+            at += self.prefix;
+            match sample.get(at) {
+                Some(h) if h & 0x60 != 0 && matches!(h & 31, 1 | 5) => return false,
+                Some(h) => any |= h & 31 == 1,
+                None => break,
+            }
+            at += len;
+        }
+        any
+    }
+
     /// Forgets the pictures kept: the next sample is one that stands alone.
     pub fn restart(&mut self) {
         self.kept.clear();

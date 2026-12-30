@@ -9,9 +9,13 @@
 
 extern crate alloc;
 
+pub mod aac;
 mod bits;
+mod fft;
 pub mod h264;
 pub mod mp4;
+pub mod play;
+mod show;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error {

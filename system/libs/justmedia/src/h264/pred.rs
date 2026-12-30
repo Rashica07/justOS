@@ -277,7 +277,7 @@ fn slope<const N: usize>(p: &mut Plane<'_>, at: usize) {
 }
 
 pub fn intra16(p: &mut Plane<'_>, at: usize, mode: u8, near: Around) {
-    if mode == 3 {
+    if mode == 3 && near.a && near.b && near.d {
         return slope::<16>(p, at);
     }
     let (mut t, mut l) = ([128i32; 17], [128i32; 16]);
@@ -295,7 +295,7 @@ pub fn intra16(p: &mut Plane<'_>, at: usize, mode: u8, near: Around) {
 }
 
 pub fn chroma(p: &mut Plane<'_>, at: usize, mode: u8, near: Around) {
-    if mode == 3 {
+    if mode == 3 && near.a && near.b && near.d {
         return slope::<8>(p, at);
     }
     let (mut t, mut l) = ([128i32; 8], [128i32; 8]);
@@ -371,24 +371,36 @@ fn six(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32) -> i32 {
 }
 
 #[inline(always)]
+fn row<const W: usize>(d: &[u8]) -> &[u8; W] {
+    d[..W].try_into().unwrap()
+}
+
+/// The same in 16 bits, which hold it when the samples are whole.
+#[inline(always)]
+fn half(a: u8, b: u8, c: u8, d: u8, e: u8, f: u8) -> i16 {
+    (a as i16 + f as i16) + 20 * (c as i16 + d as i16) - 5 * (b as i16 + e as i16)
+}
+
+#[inline(always)]
 fn luma_w<const W: usize>(s: &[u8], st: usize, h: usize, fx: usize, fy: usize, out: &mut [u8], os: usize) {
     // `s` starts two up and two left of the block.
     let at = 2 * st + 2;
     // The halfway samples across (of the row `dy` down) and down (`dx` on).
     let across = |tmp: &mut [[u8; W]; 16], dy: usize| {
         for (y, o) in tmp.iter_mut().enumerate().take(h) {
-            let r: &[u8] = &s[at - 2 + (y + dy) * st..][..W + 5];
+            let r = &s[at - 2 + (y + dy) * st..][..W + 5];
+            let (a, b, c, d, e, f) = (row::<W>(r), row::<W>(&r[1..]), row::<W>(&r[2..]), row::<W>(&r[3..]), row::<W>(&r[4..]), row::<W>(&r[5..]));
             for x in 0..W {
-                o[x] = clip((six(r[x] as i32, r[x + 1] as i32, r[x + 2] as i32, r[x + 3] as i32, r[x + 4] as i32, r[x + 5] as i32) + 16) >> 5);
+                o[x] = ((half(a[x], b[x], c[x], d[x], e[x], f[x]) + 16) >> 5).clamp(0, 255) as u8;
             }
         }
     };
     let down = |tmp: &mut [[u8; W]; 16], dx: usize| {
         for (y, o) in tmp.iter_mut().enumerate().take(h) {
-            let r = |k: usize| -> &[u8] { &s[2 + dx + (y + k) * st..][..W] };
+            let r = |k: usize| row::<W>(&s[2 + dx + (y + k) * st..]);
             let (a, b, c, d, e, f) = (r(0), r(1), r(2), r(3), r(4), r(5));
             for x in 0..W {
-                o[x] = clip((six(a[x] as i32, b[x] as i32, c[x] as i32, d[x] as i32, e[x] as i32, f[x] as i32) + 16) >> 5);
+                o[x] = ((half(a[x], b[x], c[x], d[x], e[x], f[x]) + 16) >> 5).clamp(0, 255) as u8;
             }
         }
     };
@@ -401,8 +413,9 @@ fn luma_w<const W: usize>(s: &[u8], st: usize, h: usize, fx: usize, fy: usize, o
         let mut m = [[0i16; 24]; 21];
         for (y, o) in m.iter_mut().enumerate().take(h + 5) {
             let r = &s[y * st..][..W + 5];
+            let (a, b, c, d, e, f) = (row::<W>(r), row::<W>(&r[1..]), row::<W>(&r[2..]), row::<W>(&r[3..]), row::<W>(&r[4..]), row::<W>(&r[5..]));
             for x in 0..W {
-                o[x] = six(r[x] as i32, r[x + 1] as i32, r[x + 2] as i32, r[x + 3] as i32, r[x + 4] as i32, r[x + 5] as i32) as i16;
+                o[x] = half(a[x], b[x], c[x], d[x], e[x], f[x]);
             }
         }
         for (y, o) in tmp.iter_mut().enumerate().take(h) {
@@ -412,12 +425,14 @@ fn luma_w<const W: usize>(s: &[u8], st: usize, h: usize, fx: usize, fy: usize, o
             }
         }
     };
+    if fx | fy == 0 {
+        for y in 0..h {
+            out[y * os..][..W].copy_from_slice(row::<W>(&s[at + y * st..]));
+        }
+        return;
+    }
     let (mut a, mut b) = ([[0u8; W]; 16], [[0u8; W]; 16]);
     let both = match (fx, fy) {
-        (0, 0) => {
-            whole(&mut a, 0, 0);
-            false
-        }
         (_, 0) => {
             across(&mut a, 0);
             if fx != 2 {
@@ -453,14 +468,13 @@ fn luma_w<const W: usize>(s: &[u8], st: usize, h: usize, fx: usize, fy: usize, o
         }
     };
     for (y, (a, b)) in a.iter().zip(&b).enumerate().take(h) {
-        let o = &mut out[y * os..][..W];
+        let mut o = *a;
         if both {
             for x in 0..W {
                 o[x] = ((a[x] as u16 + b[x] as u16 + 1) >> 1) as u8;
             }
-        } else {
-            o.copy_from_slice(a);
         }
+        out[y * os..][..W].copy_from_slice(&o);
     }
 }
 
@@ -483,12 +497,30 @@ pub fn colour(f: From<'_>, p: &Part, mv: [i16; 2], out: &mut [u8], os: usize) {
     let (x, y) = (p.x as i32 + (mv[0] >> 3) as i32, p.y as i32 + (mv[1] >> 3) as i32);
     let mut buf = [0u8; 21 * 24];
     let (s, st) = reach(f.d, f.stride, f.size, x, y, p.w + 1, p.h + 1, &mut buf);
-    let (a, b, c, d) = ((8 - fx) * (8 - fy), fx * (8 - fy), (8 - fx) * fy, fx * fy);
-    for y in 0..p.h {
-        let (r, q) = (&s[y * st..][..p.w + 1], &s[(y + 1) * st..][..p.w + 1]);
-        for (x, o) in out[y * os..][..p.w].iter_mut().enumerate() {
-            *o = ((a * r[x] as u16 + b * r[x + 1] as u16 + c * q[x] as u16 + d * q[x + 1] as u16 + 32) >> 6) as u8;
+    match p.w {
+        8 => colour_w::<8>(s, st, p.h, fx, fy, out, os),
+        4 => colour_w::<4>(s, st, p.h, fx, fy, out, os),
+        _ => colour_w::<2>(s, st, p.h, fx, fy, out, os),
+    }
+}
+
+#[inline(always)]
+fn colour_w<const W: usize>(s: &[u8], st: usize, h: usize, fx: u16, fy: u16, out: &mut [u8], os: usize) {
+    if fx | fy == 0 {
+        for y in 0..h {
+            out[y * os..][..W].copy_from_slice(row::<W>(&s[y * st..]));
         }
+        return;
+    }
+    let (a, b, c, d) = ((8 - fx) * (8 - fy), fx * (8 - fy), (8 - fx) * fy, fx * fy);
+    for y in 0..h {
+        let (r, q) = (&s[y * st..][..W + 1], &s[(y + 1) * st..][..W + 1]);
+        let (r0, r1, q0, q1) = (row::<W>(r), row::<W>(&r[1..]), row::<W>(q), row::<W>(&q[1..]));
+        let mut o = [0u8; W];
+        for x in 0..W {
+            o[x] = ((a * r0[x] as u16 + b * r1[x] as u16 + c * q0[x] as u16 + d * q1[x] as u16 + 32) >> 6) as u8;
+        }
+        out[y * os..][..W].copy_from_slice(&o);
     }
 }
 

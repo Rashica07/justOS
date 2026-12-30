@@ -38,6 +38,9 @@ impl Edge {
         // Everything it can touch, so the checks are made once.
         let Some(d) = d.get_mut(at - 4 * across..=at + 3 * across + 15 * step) else { return };
         let at = 4 * across;
+        if strength[0] < 4 {
+            return self.soft(d, at, across, step, strength);
+        }
         for i in 0..16 {
             let s = strength[i / 4];
             if s == 0 {
@@ -51,21 +54,6 @@ impl Edge {
             }
             let (p2, q2) = (g(q - 3 * across), g(q + 2 * across));
             let (ap, aq) = ((p2 - p0).abs() < self.beta, (q2 - q0).abs() < self.beta);
-            if s < 4 {
-                let t0 = TC0[self.index][s as usize - 1] as i32;
-                let t = t0 + ap as i32 + aq as i32;
-                let v = (((q0 - p0) * 4 + p1 - q1 + 4) >> 3).clamp(-t, t);
-                d[q - across] = (p0 + v).clamp(0, 255) as u8;
-                d[q] = (q0 - v).clamp(0, 255) as u8;
-                let mid = (p0 + q0 + 1) >> 1;
-                if ap {
-                    d[q - 2 * across] = (p1 + ((p2 + mid - 2 * p1) >> 1).clamp(-t0, t0)) as u8;
-                }
-                if aq {
-                    d[q + across] = (q1 + ((q2 + mid - 2 * q1) >> 1).clamp(-t0, t0)) as u8;
-                }
-                continue;
-            }
             let strong = (p0 - q0).abs() < (self.alpha >> 2) + 2;
             if ap && strong {
                 let p3 = g(q - 4 * across);
@@ -82,6 +70,59 @@ impl Edge {
                 d[q + 2 * across] = ((2 * q3 + 3 * q2 + q1 + q0 + p0 + 4) >> 3) as u8;
             } else {
                 d[q] = ((2 * q1 + q0 + p1 + 2) >> 2) as u8;
+            }
+        }
+    }
+
+    /// The common case, 16 samples at once.
+    fn soft(&self, d: &mut [u8], at: usize, across: usize, step: usize, strength: &[u8; 4]) {
+        let mut v = [[0i16; 16]; 6];
+        if step == 1 {
+            for (k, v) in v.iter_mut().enumerate() {
+                let r: &[u8; 16] = d[at + k * across - 3 * across..][..16].try_into().unwrap();
+                *v = r.map(|b| b as i16);
+            }
+        } else {
+            for i in 0..16 {
+                let r: &[u8; 6] = d[at - 3 + i * step..][..6].try_into().unwrap();
+                for k in 0..6 {
+                    v[k][i] = r[k] as i16;
+                }
+            }
+        }
+        let (alpha, beta) = (self.alpha as i16, self.beta as i16);
+        let t = strength.map(|s| if s == 0 { -1 } else { TC0[self.index][s as usize - 1] as i16 });
+        let [p2, p1, p0, q0, q1, q2] = v;
+        let mut on = [0i16; 16];
+        let mut any = 0;
+        for i in 0..16 {
+            let far = |a: i16, b: i16, l: i16| -(((a - b).abs() < l) as i16);
+            on[i] = far(p0[i], q0[i], alpha) & far(p1[i], p0[i], beta) & far(q1[i], q0[i], beta) & -((t[i / 4] >= 0) as i16);
+            any |= on[i];
+        }
+        if any == 0 {
+            return;
+        }
+        let mut o = [p1, p0, q0, q1];
+        for i in 0..16 {
+            let t0 = t[i / 4];
+            let ap = -(((p2[i] - p0[i]).abs() < beta) as i16) & on[i];
+            let aq = -(((q2[i] - q0[i]).abs() < beta) as i16) & on[i];
+            let t = t0 - ap - aq;
+            let k = (((q0[i] - p0[i]) * 4 + p1[i] - q1[i] + 4) >> 3).min(t).max(-t) & on[i];
+            o[1][i] = (p0[i] + k).clamp(0, 255);
+            o[2][i] = (q0[i] - k).clamp(0, 255);
+            let mid = (p0[i] + q0[i] + 1) >> 1;
+            o[0][i] = p1[i] + (((p2[i] + mid - 2 * p1[i]) >> 1).min(t0).max(-t0) & ap);
+            o[3][i] = q1[i] + (((q2[i] + mid - 2 * q1[i]) >> 1).min(t0).max(-t0) & aq);
+        }
+        if step == 1 {
+            for (k, o) in o.iter().enumerate() {
+                d[at + k * across - 2 * across..][..16].copy_from_slice(&o.map(|v| v as u8));
+            }
+        } else {
+            for i in 0..16 {
+                d[at - 2 + i * step..][..4].copy_from_slice(&[o[0][i] as u8, o[1][i] as u8, o[2][i] as u8, o[3][i] as u8]);
             }
         }
     }
