@@ -6942,3 +6942,116 @@ Lädt mit BitTorrent: Magnet-Links und .torrent-Dateien.
 
 Per aprirlo, installa Torrent dal Negozio.
 Installiere zum Öffnen Torrent aus dem Store.
+
+# Point, the browser
+
+Cerca o indirizzo
+Suche oder Adresse
+
+Ricarica
+Neu laden
+
+Segnalibro
+Lesezeichen
+
+Segnalibri
+Lesezeichen
+
+Apri con un altro browser
+In anderem Browser öffnen
+
+Schede
+Tabs
+
+Chiudi scheda
+Tab schließen
+
+Elementi bloccati: {}
+Blockierte Elemente: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Das Web, leicht: Werbung wird blockiert, bevor sie lädt.
+
+Nessun segnalibro
+Noch keine Lesezeichen
+
+Apri una pagina e premi la stella.
+Öffne eine Seite und drücke den Stern.
+
+Nessuna pagina visitata
+Noch keine Seiten besucht
+
+Cancella cronologia
+Verlauf löschen
+
+Mostra altro
+Mehr anzeigen
+
+Mostra tutto
+Alle anzeigen
+
+Esegue gli script delle pagine
+Führt die Skripte der Seiten aus
+
+JavaScript non è disponibile su questo sistema.
+JavaScript ist auf diesem System nicht verfügbar.
+
+Estensioni
+Erweiterungen
+
+Blocco pubblicità
+Werbeblocker
+
+Pubblicità, tracciamento e avvisi sui cookie
+Werbung, Tracker und Cookie-Hinweise
+
+Aggiungi le tue in {}
+Füge deine hinzu in {}
+
+Caricamento…
+Laden…
+
+Impossibile aprire la pagina
+Die Seite konnte nicht geöffnet werden
+
+È un file, non una pagina.
+Das ist eine Datei, keine Seite.
+
+Salva in Scaricati
+In Downloads speichern
+
+Salvato in Scaricati: {}
+In Downloads gespeichert: {}
+
+Cerca nella pagina
+Auf der Seite suchen
+
+Solo il testo
+Nur Text
+
+Tutta la pagina
+Ganze Seite
+
+Risultati: {}
+Ergebnisse: {}
+
+Niente da leggere
+Nichts zu lesen
+
+Questa pagina non ha testo da leggere.
+Diese Seite hat keinen lesbaren Text.
+
+Il server ha risposto con l'errore {}.
+Der Server hat mit Fehler {} geantwortet.
+
+Point non apre i link {}:
+Point öffnet keine {}:-Links
+
+Schede in alto
+Tabs oben
+
+Schede di lato
+Tabs an der Seite
+
+In una riga sopra la pagina, non nella barra laterale
+In einer Zeile über der Seite, nicht in der Seitenleiste

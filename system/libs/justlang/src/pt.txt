@@ -5531,3 +5531,116 @@ Baixa com BitTorrent: links magnet e arquivos .torrent.
 
 Per aprirlo, installa Torrent dal Negozio.
 Para abrir, instale o Torrent da Loja.
+
+# Point, the browser
+
+Cerca o indirizzo
+Pesquisa ou endereço
+
+Ricarica
+Recarregar
+
+Segnalibro
+Favorito
+
+Segnalibri
+Favoritos
+
+Apri con un altro browser
+Abrir em outro navegador
+
+Schede
+Abas
+
+Chiudi scheda
+Fechar aba
+
+Elementi bloccati: {}
+Itens bloqueados: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+A web, leve: os anúncios são bloqueados antes de chegar.
+
+Nessun segnalibro
+Nenhum favorito
+
+Apri una pagina e premi la stella.
+Abra uma página e toque na estrela.
+
+Nessuna pagina visitata
+Nenhuma página visitada
+
+Cancella cronologia
+Limpar histórico
+
+Mostra altro
+Mostrar mais
+
+Mostra tutto
+Mostrar tudo
+
+Esegue gli script delle pagine
+Executa os scripts das páginas
+
+JavaScript non è disponibile su questo sistema.
+JavaScript não está disponível neste sistema.
+
+Estensioni
+Extensões
+
+Blocco pubblicità
+Bloqueador de anúncios
+
+Pubblicità, tracciamento e avvisi sui cookie
+Anúncios, rastreadores e avisos de cookies
+
+Aggiungi le tue in {}
+Adicione as suas em {}
+
+Caricamento…
+Carregando…
+
+Impossibile aprire la pagina
+Não foi possível abrir a página
+
+È un file, non una pagina.
+É um arquivo, não uma página.
+
+Salva in Scaricati
+Salvar em Downloads
+
+Salvato in Scaricati: {}
+Salvo em Downloads: {}
+
+Cerca nella pagina
+Buscar na página
+
+Solo il testo
+Só o texto
+
+Tutta la pagina
+Página inteira
+
+Risultati: {}
+Resultados: {}
+
+Niente da leggere
+Nada para ler
+
+Questa pagina non ha testo da leggere.
+Esta página não tem texto para ler.
+
+Il server ha risposto con l'errore {}.
+O servidor respondeu com o erro {}.
+
+Point non apre i link {}:
+O Point não abre links {}:
+
+Schede in alto
+Abas no topo
+
+Schede di lato
+Abas na lateral
+
+In una riga sopra la pagina, non nella barra laterale
+Em uma linha acima da página, não na barra lateral
