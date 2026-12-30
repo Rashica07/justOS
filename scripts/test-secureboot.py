@@ -142,7 +142,7 @@ def iso(name, efi, key, shim):
     out = os.path.join(WORK, name)
     args = [JUSTTOOL, "iso", out, "--size", LIVE_SIZE, "--stage1", f"{BUILD}/stage1.bin", "--stage2", f"{BUILD}/stage2.bin",
             "--efi", efi, "--kernel-key", key, "--kernel", os.path.join(ROOT, "system/target/x86_64-unknown-none/release/just-kernel"),
-            "--drivers", f"{BUILD}/drivers", "--files", f"{BUILD}/liveroot"]
+            "--drivers", f"{BUILD}/drivers", "--files", os.environ.get("LIVE_ROOT", f"{BUILD}/liveroot-nowine")]
     if shim:
         args += ["--shim", f"{BUILD}/shim", "--cert", f"{KEYS}/secureboot.cer"]
     subprocess.run(args, check=True, stdout=subprocess.DEVNULL)

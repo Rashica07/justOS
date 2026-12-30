@@ -492,7 +492,7 @@ test-install: test-image iso
 	OVMF_CODE=$(OVMF_CODE) OVMF_VARS=$(OVMF_VARS) scripts/test-install.sh $(TEST_IMAGE) $(ISO)
 
 test-secureboot: iso
-	LIVE_SIZE=$(LIVE_SIZE) scripts/test-secureboot.py $(ISO) $(BUILD)/secureboot
+	LIVE_ROOT=$(LIVE_ROOT) LIVE_SIZE=$(LIVE_SIZE) scripts/test-secureboot.py $(ISO) $(BUILD)/secureboot
 
 shots: test-image
 	scripts/gui-shots.py $(TEST_IMAGE) scripts/gui/tour.txt $(BUILD)/shots

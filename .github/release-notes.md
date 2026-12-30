@@ -1,6 +1,35 @@
-justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui girano Firefox, i programmi Linux e quelli Windows.
+justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui girano le app Android, i programmi Linux e molti di quelli Windows.
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
+
+## Novità della 0.21.0
+
+- **Widget**: si spostano trascinandoli sulla scrivania. In *Impostazioni › Widget* se ne creano di propri: un testo, l'ora, la data, un conto alla rovescia, un file di testo, memoria, batteria o disco, e cosa si apre con un clic. Funzionano anche i widget delle app Android, con il nuovo archivio di *App Android* dal Negozio: si aggiornano mentre l'app è aperta, uno per app, senza immagini né liste. Sono stati provati con un'app di prova.
+- **Point, il browser di justOS**: è leggero, fatto per leggere, ed è quello che apre i link. Non esegue JavaScript: per i siti che lo chiedono c'è Firefox, nel Negozio.
+- **Torrent**: un client di justOS, con ricerca su Internet Archive. Apre file `.torrent` e link magnet e riprende dopo un riavvio. Non accetta ancora connessioni in arrivo e non cifra il traffico.
+- **Immagine più piccola**: Firefox e Wine non sono più preinstallati, e l'immagine passa da 5 a 3 GiB. Chi aggiorna tiene quello che ha già.
+- **Negozio**: 99 app.
+- **Terminale a schede**: più terminali nella stessa finestra.
+- **File**: *Nuovo file*, e una ruota sopra i file trascinati per convertirli, modificarli o aprirli rilasciandoli.
+- **Portoghese**: è la quarta lingua, dopo italiano, inglese e tedesco.
+- **Più veloce**: i programmi Linux ridisegnano solo ciò che cambia, i file si leggono in anticipo, e la memoria usata dal sistema torna libera quando non serve più.
+
+### Sui PC veri
+
+Provato sul Dell Inspiron 1750 (Core 2 Duo, grafica GM45, Wi-Fi Intel 5100):
+
+- **Wi-Fi** più stabile: si collega alle reti WPA2.
+- **Schermo** alla sua risoluzione, 1600x900, già dall'avvio.
+- **Sospensione**: il portatile si addormenta e si sveglia con il tasto di accensione. Il Wi-Fi dopo il risveglio è ancora da confermare.
+- **Chiavette USB** che smettevano di rispondere: ora vengono riavviate.
+
+Le novità di questa versione su widget, Point e Torrent sono state provate in QEMU, non ancora su un PC vero.
+
+### Correzioni
+
+- Le icone della barra non spariscono e non finiscono dietro le altre passandoci sopra in fretta (da confermare su un PC vero).
+- `dpkg` lavora anche sui file senza permessi salvati.
+- Rete Realtek RTL8168D/E e RTL810x: il circuito dell'orologio viene riacceso all'avvio (non confermato su una scheda vera).
 
 ## Novità della 0.20.0
 
@@ -308,19 +337,19 @@ Questi driver sono provati in QEMU o con dispositivi simulati, non ancora (o qua
 
 ## Cosa non va ancora
 
-- Dall'archivio di Debian arrivano solo i pacchetti della release (trixie): gli aggiornamenti di sicurezza usciti dopo non ancora, perché quegli archivi sono compressi in xz.
+- I programmi Windows chiedono Wine, che ora si prende dal Negozio: è quello di Debian, solo a 64 bit, e su justOS non è ancora stato provato.
 - Molti programmi Windows a 32 bit e quelli grandi (Steam, per esempio) si fermano: la compatibilità è agli inizi.
 - I driver di Wi-Fi, Bluetooth e schede video sono scritti in gran parte senza hardware: quali sono stati provati, e come, è in [docs/driver.md](https://github.com/justapps-it/justOS/blob/main/docs/driver.md#hardware-supportato).
-- La sospensione s2idle è provata in QEMU, non ancora su portatili veri; la retroilluminazione resta accesa (lo schermo diventa nero).
-- L'installazione su disco è provata in QEMU, non ancora su hardware vero; niente Secure Boot, dischi con settori da 4K o più grandi di 2 TiB.
+- La sospensione è confermata su un solo portatile, il Dell qui sopra; altrove è provata solo in QEMU.
+- L'installazione su disco è confermata su un solo PC vero, il Dell qui sopra.
 - Lo stato di ogni driver è in [docs/driver.md](https://github.com/justapps-it/justOS/blob/main/docs/driver.md#hardware-supportato), cosa manca e in che ordine nella [roadmap](https://github.com/justapps-it/justOS/blob/main/docs/roadmap.md).
 
 ## File
 
 | File | Cosa farne |
 |---|---|
-| `justos-img.zip` | **Immagine di disco** (scompattata 5 GiB, BIOS e UEFI), con Firefox e Wine: si scrive su una chiavetta USB da almeno 8 GB (balenaEtcher, Rufus in modalità DD, `dd`) per avviare un PC vero, o si usa come disco di una macchina virtuale. Secure Boot va disattivato. |
-| `justos.iso` | **CD live**: si avvia in una macchina virtuale o da un CD, con BIOS o UEFI, senza disco rigido. Il sistema gira in memoria: le modifiche si perdono allo spegnimento. Ha Firefox, che si usa dopo aver installato justOS da una chiavetta; non ha Wine. |
+| `justos-img.zip` | **Immagine di disco** (scompattata 3 GiB, BIOS e UEFI): si scrive su una chiavetta USB da almeno 4 GB (balenaEtcher, Rufus in modalità DD, `dd`) per avviare un PC vero, o si usa come disco di una macchina virtuale. Con Secure Boot acceso, la prima volta si registra la chiave di justOS: [come si fa](https://github.com/justapps-it/justOS/blob/main/docs/avvio-sicuro.md). |
+| `justos.iso` | **CD live**: si avvia in una macchina virtuale o da un CD, con BIOS o UEFI, senza disco rigido. Il sistema gira in memoria: le modifiche si perdono allo spegnimento. |
 | `SHA256SUMS` | le impronte dei file |
 
 ## Provarlo

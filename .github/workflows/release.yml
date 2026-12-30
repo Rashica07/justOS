@@ -11,7 +11,7 @@ on:
       tag:
         description: "Tag of the release (made on the chosen branch if it does not exist)"
         required: true
-        default: "v0.20.0"
+        default: "v0.21.0"
 
 permissions:
   contents: write
@@ -63,8 +63,8 @@ jobs:
         run: |
           mkdir -p dist
           cp build/justos.iso dist/justos.iso
-          # The disk image (5 GiB, with Wine) is mostly empty: zipped it is
-          # about 570 MiB, under GitHub's 2 GiB limit for a release file.
+          # The disk image (3 GiB) is mostly empty: zipped it is well
+          # under GitHub's 2 GiB limit for a release file.
           (cd build && zip -9 ../dist/justos-img.zip justos.img)
           size=$(stat -c %s dist/justos-img.zip)
           if [ "$size" -ge 2147483648 ]; then
@@ -81,7 +81,7 @@ jobs:
         run: |
           make "build/justos-$(sed -n 's/^version = "\(.*\)"/\1/p' system/Cargo.toml | head -1).slot"
           mkdir -p upd/live-root
-          cp -r build/liveroot/store upd/live-root/store
+          cp -r build/liveroot-nowine/store upd/live-root/store
           cp build/justos-*.slot upd/
           tar -C upd -cf updates-input.tar .
           ls -l updates-input.tar

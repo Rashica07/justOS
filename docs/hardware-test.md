@@ -33,7 +33,7 @@ schermo o riferito da chi l'ha provato:
 | Touchpad (`ps2mouse`) | funziona; durante l'installazione non andava, causa non accertata |
 | Due processori, temperatura, stato della batteria | rilevati |
 | Schermo (GM45, `8086:2a42`) | funziona, con l'immagine del firmware (1024x768 nella 0.19.0); `intelgpu` non pilota questa generazione |
-| Sospensione | non disponibile nella 0.20.0; scritta dopo per questa scheda grafica e per il Wi-Fi, **da provare** (vedi sotto) |
+| Sospensione | dalla 0.21.0: si addormenta (S3) e si sveglia con il tasto di accensione, **confermato**; il Wi-Fi dopo il risveglio è **da provare** (vedi sotto) |
 | Wi-Fi (Intel, `0c:00.0`) | funziona con il driver `iwn` (WiFi Link 5100, `8086:4232`), assente nella 0.19.0. Velocità, durata del collegamento e tipo di rete non annotati |
 | Firefox (`deb get firefox-esr`) | funziona |
 | Audio (`hda`), webcam (`uvc`) | funzionano; microfono e cuffie non annotati |
