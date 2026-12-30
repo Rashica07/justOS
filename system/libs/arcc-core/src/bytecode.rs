@@ -370,11 +370,16 @@ pub const BUILTINS: &[BuiltinSpec] = &[
     builtin("http.request", 2, Some(4), "http.request(method, url, body?, headers?) — Ok({status, body, headers}) or Err(message)"),
     // ---- 0.5 (the index is the bytecode encoding: new builtins go last)
     builtin("os.notify", 1, Some(2), "os.notify(title, body?) — show a desktop notification; Ok(id) or Err(message)"),
+    // ---- import js
+    builtin("js.eval", 1, Some(1), "js.eval(source) — run JavaScript in a sandbox; Ok(result as text) or Err(message)"),
+    builtin("js.reset", 0, Some(0), "js.reset() — forget everything the JavaScript sandbox holds"),
+    builtin("os.text_width", 3, Some(3), "os.text_width(text, size, weight) — how wide a label draws this text, in points; `weight` is \"regular\", \"medium\", \"bold\" or \"mono\" (a label with `mono: true`). None where nothing is drawn"),
+    builtin("os.webview", 1, Some(1), "os.webview(url) — open a page in a window with the system's web engine; Ok or Err(message)"),
 ];
 
 /// Standard library modules, used after `import name`. Their functions are
 /// the builtins named `name.function`.
-pub const STD_MODULES: &[&str] = &["math", "random", "time", "fs", "path", "json", "os", "http"];
+pub const STD_MODULES: &[&str] = &["math", "random", "time", "fs", "path", "json", "os", "http", "js"];
 
 /// Builtins without arguments read like values (`os.name`): they are
 /// evaluated at runtime, on the system running the program.

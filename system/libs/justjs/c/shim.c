@@ -1,0 +1,177 @@
+// What QuickJS needs from a C library that justOS programs do not have, and
+// the narrow interface the Rust side calls. Only integers and pointers cross
+// that boundary: this code uses SSE, the rest of the program soft floats.
+#include <pthread.h>
+#include <stdarg.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/time.h>
+#include <time.h>
+#include <unistd.h>
+
+#include "quickjs.h"
+
+// Provided by the Rust side.
+void *jh_alloc(size_t size);
+void jh_free(void *ptr);
+void *jh_realloc(void *ptr, size_t size);
+size_t jh_size(const void *ptr);
+unsigned long long jh_now_ms(void);
+_Noreturn void jh_abort(void);
+
+void *malloc(size_t n) { return jh_alloc(n); }
+void free(void *p) { jh_free(p); }
+void *realloc(void *p, size_t n) { return jh_realloc(p, n); }
+void *calloc(size_t n, size_t each) {
+    if (each && n > (size_t)-1 / each) return 0;
+    void *p = jh_alloc(n * each);
+    if (p) memset(p, 0, n * each);
+    return p;
+}
+size_t malloc_usable_size(void *p) { return p ? jh_size(p) : 0; }
+
+_Noreturn void abort(void) { jh_abort(); }
+_Noreturn void __assert_fail(const char *e, const char *f, int l, const char *fn) { jh_abort(); }
+
+static int the_errno;
+int *__errno_location(void) { return &the_errno; }
+int *___errno_location(void) { return &the_errno; }
+
+int gettimeofday(struct timeval *restrict tv, void *restrict tz) {
+    unsigned long long ms = jh_now_ms();
+    tv->tv_sec = ms / 1000;
+    tv->tv_usec = ms % 1000 * 1000;
+    return 0;
+}
+int clock_gettime(clockid_t id, struct timespec *ts) {
+    unsigned long long ms = jh_now_ms();
+    ts->tv_sec = ms / 1000;
+    ts->tv_nsec = ms % 1000 * 1000000;
+    return 0;
+}
+// The clock justOS gives is already local time.
+struct tm *localtime_r(const time_t *restrict t, struct tm *restrict tm) {
+    memset(tm, 0, sizeof *tm);
+    tm->tm_mday = 1;
+    return tm;
+}
+
+// Nothing is written anywhere: there is no console to debug on.
+FILE *const stdout = 0;
+FILE *const stderr = 0;
+int printf(const char *restrict f, ...) { return 0; }
+int fprintf(FILE *restrict s, const char *restrict f, ...) { return 0; }
+int putchar(int c) { return c; }
+int fputc(int c, FILE *s) { return c; }
+int putc(int c, FILE *s) { return c; }
+int puts(const char *s) { return 0; }
+int fputs(const char *restrict s, FILE *restrict f) { return 0; }
+int fflush(FILE *f) { return 0; }
+
+// QuickJS's helpers for threads are never used: a program has one thread.
+int pthread_attr_init(pthread_attr_t *a) { return 1; }
+int pthread_attr_destroy(pthread_attr_t *a) { return 0; }
+int pthread_attr_setdetachstate(pthread_attr_t *a, int s) { return 0; }
+int pthread_attr_setstacksize(pthread_attr_t *a, size_t s) { return 0; }
+int pthread_create(pthread_t *restrict t, const pthread_attr_t *restrict a, void *(*f)(void *), void *restrict arg) { return 1; }
+int pthread_join(pthread_t t, void **r) { return 1; }
+int pthread_mutex_init(pthread_mutex_t *restrict m, const pthread_mutexattr_t *restrict a) { return 0; }
+int pthread_mutex_destroy(pthread_mutex_t *m) { return 0; }
+int pthread_mutex_lock(pthread_mutex_t *m) { return 0; }
+int pthread_mutex_unlock(pthread_mutex_t *m) { return 0; }
+int pthread_condattr_init(pthread_condattr_t *a) { return 0; }
+int pthread_condattr_destroy(pthread_condattr_t *a) { return 0; }
+int pthread_condattr_setclock(pthread_condattr_t *a, clockid_t c) { return 0; }
+int pthread_cond_init(pthread_cond_t *restrict c, const pthread_condattr_t *restrict a) { return 0; }
+int pthread_cond_destroy(pthread_cond_t *c) { return 0; }
+int pthread_cond_signal(pthread_cond_t *c) { return 0; }
+int pthread_cond_broadcast(pthread_cond_t *c) { return 0; }
+int pthread_cond_wait(pthread_cond_t *restrict c, pthread_mutex_t *restrict m) { jh_abort(); }
+int pthread_cond_timedwait(pthread_cond_t *restrict c, pthread_mutex_t *restrict m, const struct timespec *restrict t) { jh_abort(); }
+int pthread_once(pthread_once_t *once, void (*f)(void)) {
+    if (!*once) {
+        *once = 1;
+        f();
+    }
+    return 0;
+}
+ssize_t readlink(const char *restrict path, char *restrict buf, size_t n) { return -1; }
+_Noreturn void exit(int status) { jh_abort(); }
+
+typedef struct {
+    JSRuntime *runtime;
+    JSContext *context;
+    unsigned long long deadline;
+    char *result;
+    size_t result_len;
+} justjs;
+
+static int interrupted(JSRuntime *rt, void *opaque) {
+    return jh_now_ms() > ((justjs *)opaque)->deadline;
+}
+
+void justjs_free(justjs *js) {
+    if (!js) return;
+    if (js->context) JS_FreeContext(js->context);
+    if (js->runtime) JS_FreeRuntime(js->runtime);
+    jh_free(js->result);
+    jh_free(js);
+}
+
+justjs *justjs_new(size_t memory_limit, size_t stack_limit) {
+    justjs *js = calloc(1, sizeof *js);
+    if (!js) return 0;
+    js->runtime = JS_NewRuntime();
+    if (js->runtime) {
+        JS_SetMemoryLimit(js->runtime, memory_limit);
+        JS_SetMaxStackSize(js->runtime, stack_limit);
+        JS_SetInterruptHandler(js->runtime, interrupted, js);
+        js->context = JS_NewContext(js->runtime);
+    }
+    if (!js->context) {
+        justjs_free(js);
+        return 0;
+    }
+    return js;
+}
+
+static void keep(justjs *js, JSValueConst value) {
+    size_t len = 0;
+    const char *text = JS_ToCStringLen(js->context, &len, value);
+    jh_free(js->result);
+    js->result = text ? jh_alloc(len ? len : 1) : 0;
+    js->result_len = js->result ? len : 0;
+    if (js->result) memcpy(js->result, text, len);
+    if (text) JS_FreeCString(js->context, text);
+}
+
+// Runs `source`, which must end with a NUL at `source[len]`, and the promise
+// reactions it leaves, for at most `ms`. 0: the result is the value as text;
+// 1: it is the error.
+int justjs_eval(justjs *js, const char *source, size_t len, unsigned long long ms) {
+    JS_UpdateStackTop(js->runtime);
+    js->deadline = jh_now_ms() + ms;
+    JSValue value = JS_Eval(js->context, source, len, "page", JS_EVAL_TYPE_GLOBAL);
+    int failed = JS_IsException(value);
+    if (failed) {
+        JSValue error = JS_GetException(js->context);
+        keep(js, error);
+        JS_FreeValue(js->context, error);
+    } else if (JS_IsUndefined(value) || JS_IsNull(value)) {
+        js->result_len = 0;
+    } else {
+        keep(js, value);
+    }
+    JS_FreeValue(js->context, value);
+    JSContext *of;
+    while (jh_now_ms() <= js->deadline && JS_ExecutePendingJob(js->runtime, &of) > 0) {
+    }
+    return failed;
+}
+
+const char *justjs_result(const justjs *js, size_t *len) {
+    *len = js->result_len;
+    return js->result;
+}

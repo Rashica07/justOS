@@ -771,6 +771,35 @@ puntatore quasi niente.
 | Info sistema | barra laterale con Panoramica (versione, nome del dispositivo, processore, memoria, schermo, grafica, audio, energia, avvio sicuro, da quanto è acceso), Memoria (in uso, cache dei dischi, libera), Archiviazione (i volumi con lo spazio), Dispositivi (con il driver o senza; filtro «Senza driver»; un clic mostra bus, ID, classe e revisione) e Aggiornamenti (stato, cerca e installa, le due copie di justOS e il ritorno a quella prima); «Copia le informazioni» mette tutto negli appunti; Ctrl+1..5, Su e Giù, Ctrl+C |
 | Terminale | la shell di justOS: l'unico posto dove si vedono le righe di comando; nella barra laterale i comandi divisi per tipo (File, Sistema, Rete, App, Altro) con cosa fanno e un campo per cercarli: un clic scrive il comando, un doppio clic lo esegue; «Pulisci» e «Copia tutto»; il mouse seleziona il testo (doppio clic: una parola), Ctrl+Maiusc+C copia, Ctrl+Maiusc+V incolla, Ctrl+Maiusc+F cerca un comando; più terminali in schede, come in File, fino a otto: ognuna ha la sua shell, i suoi programmi e la sua cartella e va avanti mentre se ne guarda un'altra (Ctrl+Maiusc+T o «+» ne apre una nella stessa cartella, Ctrl+Maiusc+W o la × la chiude e ferma quello che ci gira, chiedendo conferma, Ctrl+Tab passa alla prossima; chiudere la finestra non ne chiude nessuna); la prima è la console del sistema, copiata sulla porta seriale; `help` elenca i comandi e `help <comando>` ne spiega uno, in italiano; i nomi dei comandi e le loro parole chiave (`drv list`, `sysupdate check`) restano in inglese |
 
+### La cartella Applicazioni
+
+In File c'è **Applicazioni** (`sys:/home/Applicazioni`): ogni app è un file con
+la sua icona, come su macOS. Il doppio clic la apre; trascinata altrove ne lascia
+un collegamento.
+
+- **Eliminare un'app**: *Sposta nel Cestino* (o Canc, o trascinarla sul Cestino).
+  Una finestra chiede conferma, con l'interruttore *Elimina anche i suoi dati*
+  già acceso e quanto occupano. Da quel momento l'app sparisce dal launcher; si
+  disinstalla davvero quando si svuota il Cestino. Prima si può riavere con
+  *Rimetti a posto* o trascinandola fuori.
+- **Le app di justOS** si vedono e si aprono da lì, ma non si eliminano.
+- **Un'app aperta** non si disinstalla: resta nel Cestino e un avviso lo dice.
+
+I file sono collegamenti `.applink` (testo: la chiave dell'app, il nome,
+l'icona) che scrive `gui/apps/appfolder.rs`; la cartella segue da sola ciò che
+si installa e si toglie dal Negozio, e si aggiorna ogni volta che la si apre.
+Ogni app se ne va per la sua strada: i pacchetti del Negozio come da lì, i
+`.deb` con `dpkg` (e ciò che era arrivato con loro), i programmi Windows con il
+loro disinstallatore, cercato nel registro di Wine; senza, si cancellano la
+loro cartella in *Programmi* e il collegamento.
+
+I **dati** cancellati sono solo quelli con il nome esatto dell'app in `/home`:
+`.nome`, `.config`, `.cache`, `.local/share`, `.local/state`; `/home/.apps/<id>`
+per le app native, la cartella dell'app per quelle Android. Nomi comuni a più
+programmi (`fonts`, `gtk-3.0`, `.wine`…) e i documenti non si toccano mai; se
+c'è un dubbio il file resta (`justshell::appfiles`, con i test). Dei programmi
+Windows i dati li toglie il loro disinstallatore, se lo fa.
+
 ### La ricerca in File
 
 Ctrl+F, la lente accanto al **+** o una lettera scritta mentre si guarda

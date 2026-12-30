@@ -1,0 +1,17 @@
+[package]
+name = "justjs"
+description = "JavaScript for justOS programs: QuickJS, built with clang against musl's C library into one isolated object"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[lib]
+test = false
+bench = false
+
+[lints]
+workspace = true
+
+[dependencies]
+justrt.workspace = true

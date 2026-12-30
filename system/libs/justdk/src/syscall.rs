@@ -184,6 +184,14 @@ pub const PROC_OUTPUT: u64 = 47;
 /// (`HOME`, `LANG`, `PATH`, the Terminal's `export`s…); `NotFound` if unset.
 /// Paths in it are Linux paths, on the system volume.
 pub const ENV: u64 = 48;
+/// (url, len) -> 0: asks the desktop to open a web address, as a link does
+/// (in Firefox when the system has it). Takes the permission to use the
+/// network; `InvalidName` for anything but an `http` or `https` address.
+pub const OPEN_WEB: u64 = 49;
+/// (address) -> 0: sets the running thread's FS base, the thread pointer C
+/// code reads its stack canary and thread data through. `BadAddress` for an
+/// address outside the program's half.
+pub const SET_FS: u64 = 50;
 
 pub const PORT_MSG_MAX: u64 = 64 << 10;
 pub const PORT_QUEUE_MAX: usize = 64;

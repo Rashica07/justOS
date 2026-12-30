@@ -53,6 +53,10 @@ impl System for JustSystem {
         "justos"
     }
 
+    fn text_width(&mut self, text: &str, size: f64, weight: &str) -> Option<f64> {
+        crate::view::page_text_width(text, (size + 0.5) as i32, weight)
+    }
+
     fn read(&mut self, path: &str) -> Result<Vec<u8>, String> {
         fs::read(&self.path(path)).map_err(|e| format!("{path}: {}", err(e)))
     }
@@ -109,6 +113,10 @@ impl System for JustSystem {
     }
 
     fn env(&mut self, name: &str) -> Option<String> {
+        // The font text is drawn with, for programs that lay text out.
+        if name == "TEXT_FONT" {
+            return Some(String::from("Allo"));
+        }
         let value = justrt::process::env(name)?;
         // A path (HOME, TMPDIR…) as the program's own paths are written.
         if matches!(name, "HOME" | "TMPDIR" | "PWD" | "XDG_RUNTIME_DIR") && value.starts_with('/') {
@@ -139,6 +147,14 @@ impl System for JustSystem {
         // justOS keeps one stream: standard error is in `stdout` too.
         let out = justrt::process::output(pid).unwrap_or_default();
         Ok(Output { code, stdout: String::from_utf8_lossy(&out).into_owned(), stderr: String::new() })
+    }
+
+    fn webview(&mut self, url: &str) -> Result<(), String> {
+        justrt::process::open_web(url).map_err(|e| match e {
+            justrt::Error::Denied => format!("{url}: not allowed to use the network"),
+            justrt::Error::NotFound => String::from("Full mode needs Firefox: install it from the Store."),
+            e => format!("{url}: {}", err(e)),
+        })
     }
 
     fn notify(&mut self, app_title: &str, _app_id: &str, summary: &str, body: &str) -> Result<u32, String> {

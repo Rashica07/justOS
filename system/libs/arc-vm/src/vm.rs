@@ -34,6 +34,16 @@ pub trait Host {
         let _ = prompt;
         None
     }
+
+    /// `js.eval` in a runtime built without the `js` feature: the host's own
+    /// JavaScript sandbox, if it has one. `None`: it has not.
+    fn js_eval(&mut self, source: &str) -> Option<Result<String, String>> {
+        let _ = source;
+        None
+    }
+
+    /// `js.reset`: drops what `js_eval` keeps between calls.
+    fn js_reset(&mut self) {}
 }
 
 /// Writes to the process' standard output and reads standard input.
@@ -147,6 +157,9 @@ pub struct Vm {
     /// The app's display name and app id, used by `os.notify`.
     pub(crate) app_title: String,
     pub(crate) app_id: String,
+    /// The sandbox of `js.eval`, made on first use.
+    #[cfg(feature = "js")]
+    pub(crate) js: Option<crate::stdlib::js::Sandbox>,
 }
 
 impl Vm {
@@ -192,6 +205,8 @@ impl Vm {
             exit_code: None,
             app_title: "ArcScript".into(),
             app_id: arcc_core::package::app_id("arcscript"),
+            #[cfg(feature = "js")]
+            js: None,
         })
     }
 

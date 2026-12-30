@@ -226,6 +226,19 @@
       "folder": "app"
     },
     {
+      "id": "justweb",
+      "name": "just web",
+      "category": "Internet",
+      "developer": "JustApps",
+      "platform": "justscript",
+      "about": "Un browser leggero con CSS, immagini e moduli.",
+      "details": "Un browser sperimentale. Disegna le pagine web con il CSS, mostra immagini PNG, JPEG, GIF, WebP e SVG, esegue una parte del JavaScript delle pagine, compila i moduli, blocca la pubblicità e ha le estensioni. Non è Chrome: molti siti grandi non funzionano; il pulsante della modalità completa li apre in Firefox, se c’è. È scritta in justScript.",
+      "color": "#2979FF",
+      "tags": ["browser", "internet", "web", "css", "leggero", "justscript"],
+      "github": "justapps-it/justBrowse",
+      "folder": "web"
+    },
+    {
       "id": "justconvert",
       "name": "JustConvert",
       "category": "Strumenti",

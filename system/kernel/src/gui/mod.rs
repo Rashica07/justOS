@@ -30,7 +30,9 @@ pub use justgfx::qoi;
 pub mod text;
 
 mod apps;
+pub use apps::appfolder;
 pub use apps::debinst;
+pub use apps::firefox_installed;
 mod cursor;
 mod desktop;
 pub mod dnd;

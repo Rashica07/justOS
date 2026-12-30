@@ -52,11 +52,11 @@ const NOISE: [&str; 14] = [
     "guida",
 ];
 
-fn home() -> String {
+pub(super) fn home() -> String {
     crate::linux::extra_env().iter().find_map(|v| v.strip_prefix("HOME=").map(String::from)).unwrap_or_else(|| String::from("/home"))
 }
 
-fn prefix() -> String {
+pub(super) fn prefix() -> String {
     let dir = crate::linux::extra_env().iter().find_map(|v| v.strip_prefix("WINEPREFIX=").map(String::from));
     format!("sys:{}", dir.unwrap_or_else(|| format!("{}/.wine", home())))
 }

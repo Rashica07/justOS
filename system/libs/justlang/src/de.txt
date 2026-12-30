@@ -6882,3 +6882,57 @@ Es gibt keine App namens {}
 
 dice a un SSD quali blocchi sono liberi
 teilt einer SSD mit, welche Blöcke frei sind
+
+Fa parte di justOS: non si può eliminare.
+Gehört zu justOS und kann nicht gelöscht werden.
+
+«{}» è aperta: chiudila e riprova.
+„{}“ ist geöffnet: Schließe die App und versuche es erneut.
+
+Non disinstallata: {}
+Nicht deinstalliert: {}
+
+Disinstallata, con {} di dati.
+Deinstalliert, mit {} an Daten.
+
+Disinstallata.
+Deinstalliert.
+
+Si apre il suo programma di disinstallazione.
+Das eigene Deinstallationsprogramm wird geöffnet.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Verknüpfung entfernt: Die Dateien liegen noch auf dem Laufwerk C: von Wine.
+
+Elimina app
+App löschen
+
+Spostare «{}» nel Cestino?
+„{}“ in den Papierkorb legen?
+
+Spostare {} app nel Cestino?
+{} Apps in den Papierkorb legen?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+Deinstalliert wird beim Leeren des Papierkorbs. Bis dahin kannst du sie wiederherstellen.
+
+Elimina anche i suoi dati
+Auch die Daten löschen
+
+Impostazioni, salvataggi e cache
+Einstellungen, Spielstände und Caches
+
+Nessun dato trovato
+Keine Daten gefunden
+
+Impostazioni, salvataggi e cache: {}
+Einstellungen, Spielstände und Caches: {}
+
+Questa app non è più installata.
+Diese App ist nicht mehr installiert.
+
+Conferma nella finestra che si è aperta.
+Bestätige im geöffneten Fenster.
+
+Rimetti a posto
+Zurücklegen

@@ -2,6 +2,7 @@
 //! opens which file.
 
 mod about;
+pub mod appfolder;
 pub mod btpair;
 mod calculator;
 pub(crate) mod calendar;
@@ -281,8 +282,13 @@ pub fn package_icon(id: &str) -> String {
 }
 
 /// Everything the launcher lists: the built-in apps and the installed
-/// packages.
+/// packages, without the apps in the bin.
 pub fn catalog() -> Vec<Entry> {
+    appfolder::without_hidden(all_apps())
+}
+
+/// Every app there is, those in the bin too.
+fn all_apps() -> Vec<Entry> {
     let mut v: Vec<Entry> = BUILT_IN
         .iter()
         .filter(|(id, _, _)| *id != "viewer")
@@ -597,6 +603,8 @@ pub fn start_for(path: &str) -> Start {
     }
 }
 
+const FIREFOX_BUSY: &str = "Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.";
+
 /// Whether the system has Firefox.
 pub fn firefox_installed() -> bool {
     is_file(FIREFOX)
@@ -629,6 +637,19 @@ fn point(url: &str) -> Option<Start> {
     Some(s)
 }
 
+/// A web address in Firefox (the OPEN_WEB system call).
+fn open_in_firefox(url: &str) -> Opener {
+    let site = url.split_once("://").map_or(url, |(_, rest)| rest).split('/').next().unwrap_or(url);
+    match firefox(url) {
+        Some(s) if firefox_open() => {
+            let icon = s.icon.unwrap_or_else(|| String::from("window"));
+            Opener::Tell(String::from(site), String::from(FIREFOX_BUSY), icon)
+        }
+        Some(s) => Opener::Start(s),
+        None => Opener::None,
+    }
+}
+
 /// Whether pages go to Firefox: chosen in Impostazioni, or without Point.
 fn prefers_firefox() -> bool {
     let web = defaults::KINDS.iter().find(|k| k.key == "web");
@@ -644,7 +665,7 @@ pub fn open_url(url: &str) -> Opener {
     match firefox(url).filter(|_| prefers_firefox()) {
         Some(s) if firefox_open() => {
             let icon = s.icon.unwrap_or_else(|| String::from("window"));
-            Opener::Tell(String::from(site), String::from("Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova."), icon)
+            Opener::Tell(String::from(site), String::from(FIREFOX_BUSY), icon)
         }
         Some(s) => Opener::Start(s),
         None => point(url).map_or_else(
@@ -758,6 +779,24 @@ pub fn wine_theme(turned: bool) {
     let home = fs::abs("sys:/home").unwrap_or_else(|_| fs::Path::root("sys"));
     if crate::user::spawn_env(&wine, &alloc::format!("regedit /S {}", quote(&dos)), home, env).is_ok() {
         WINE_THEME.store(want, Ordering::Relaxed);
+    }
+}
+
+/// A command line of Windows (the uninstaller of the program `name`, as
+/// Wine's registry has it), to start with Wine.
+fn wine_command(name: &str, args: String) -> Start {
+    Start {
+        program: String::from(WINE),
+        key: alloc::format!("wine:{args}"),
+        args,
+        cwd: String::from(HOME),
+        terminal: false,
+        name: String::from(name),
+        icon: Some(super::window::icon_for("wine64")),
+        note: None,
+        fail: Some(String::from("Wine non è riuscito ad avviarlo.")),
+        slow: false,
+        env: wine_env(),
     }
 }
 
@@ -1166,6 +1205,10 @@ fn windowed_exe(path: &str) -> bool {
 /// How a file (or a web address) opens.
 pub fn for_file(path: &str) -> Opener {
     let lower = path.to_ascii_lowercase();
+    // A page a program wants in Firefox whatever the default browser is.
+    if let Some(url) = path.strip_prefix(crate::linux::opener::FULL) {
+        return open_in_firefox(url);
+    }
     if torrents::is_link(path) || (lower.ends_with(".torrent") && !lower.starts_with("http")) {
         return Opener::App(Box::new(torrents::Torrents::with(path)));
     }

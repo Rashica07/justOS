@@ -77,7 +77,7 @@ fn main(args: &str) -> i32 {
         }
     };
     out.borrow_mut().title = loaded.title.clone();
-    let mut vm = match Vm::with_host(loaded.program, Box::new(Output(out.clone()))) {
+    let mut vm = match Vm::with_host(loaded.program, Box::new(Output(out.clone(), None))) {
         Ok(vm) => vm,
         Err(e) => {
             out.borrow_mut().finish(Status::Failed(alloc::format!("il programma non è valido: {e:?}")));
@@ -172,6 +172,14 @@ fn show(mut vm: Vm, title: String, base: String, assets: Vec<(String, Vec<u8>)>)
         if let Some((_, data)) = assets.iter().find(|(n, _)| n == name || n.rsplit('/').next() == Some(name)) {
             return Some(data.clone());
         }
+        // "#mask" asks the view for the shape alone; it is not part of the address.
+        let name = name.strip_suffix("#mask").unwrap_or(name);
+        if name.starts_with("data:") {
+            return view::data_bytes(name);
+        }
+        if name.starts_with("http://") || name.starts_with("https://") {
+            return justrt::net::get(name).ok().filter(|r| r.status < 400).map(|r| r.body);
+        }
         justrt::fs::read(&absolute(&base, name)).ok()
     });
     let mut v = view::View::new(Kit::new(win.fonts, symbols), loader);
@@ -254,12 +262,21 @@ fn show(mut vm: Vm, title: String, base: String, assets: Vec<(String, Vec<u8>)>)
             Some((ms, _)) => wait.min((last_tick + ms).saturating_sub(now).max(1)),
             None => wait,
         };
+        // A picture of the web waits for the window to be quiet.
+        let picture = v.next_picture();
+        let wait = if picture.is_some() { 0 } else { wait };
         let Some(ev) = win.event(wait.min(2_000)) else {
+            if let Some(name) = picture {
+                v.load_picture(name);
+                dirty = true;
+                continue;
+            }
             if fade.is_some() || v.animating || v.blink() {
                 dirty = true;
             }
             continue;
         };
+        dirty |= picture.is_some();
         if let justui::Event::Resize { .. } = ev {
             v.set_kit(Kit::new(win.fonts, symbols));
         }
@@ -340,11 +357,25 @@ fn ticker(nodes: &[UiNode]) -> Option<(u64, arc_vm::ui::ActionId)> {
 }
 
 /// The program's `print` and `input`.
-struct Output(Rc<RefCell<Console>>);
+struct Output(Rc<RefCell<Console>>, Option<justjs::Sandbox>);
 
 impl Host for Output {
     fn print(&mut self, text: &str) {
         self.0.borrow_mut().print(text);
+    }
+
+    fn js_eval(&mut self, source: &str) -> Option<Result<String, String>> {
+        if self.1.is_none() {
+            match justjs::Sandbox::new() {
+                Ok(sandbox) => self.1 = Some(sandbox),
+                Err(e) => return Some(Err(e)),
+            }
+        }
+        self.1.as_mut().map(|sandbox| sandbox.eval(source))
+    }
+
+    fn js_reset(&mut self) {
+        self.1 = None;
     }
 
     fn read_line(&mut self, prompt: Option<&str>) -> Option<String> {

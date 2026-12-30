@@ -382,7 +382,16 @@ name = "justimage"
 version = "0.21.0"
 dependencies = [
  "justgfx",
+ "justmath",
+ "justwebp",
  "justzip",
+]
+
+[[package]]
+name = "justjs"
+version = "0.21.0"
+dependencies = [
+ "justrt",
 ]
 
 [[package]]
@@ -447,6 +456,7 @@ dependencies = [
  "arcc-core",
  "justgfx",
  "justimage",
+ "justjs",
  "justkit",
  "justrt",
  "justui",
@@ -506,6 +516,10 @@ version = "0.21.0"
 dependencies = [
  "justdrv",
 ]
+
+[[package]]
+name = "justwebp"
+version = "0.21.0"
 
 [[package]]
 name = "justwifi"

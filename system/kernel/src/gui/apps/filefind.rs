@@ -98,6 +98,11 @@ impl Finder {
         if !roots.iter().any(|r| r.starts_with(&bin)) {
             f.skip.push(bin);
         }
+        // The apps are the launcher's to find.
+        let apps = super::appfolder::DIR;
+        if !roots.iter().any(|r| r.starts_with(apps)) {
+            f.skip.push(String::from(apps));
+        }
         for r in roots {
             f.folders.push(String::from(r.trim_end_matches('/')));
             f.queue.push_back((f.folders.len() as u32 - 1, 0));

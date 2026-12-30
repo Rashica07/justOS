@@ -33,6 +33,17 @@ pub fn write(data: &[u8]) -> i64 {
     data.len() as i64
 }
 
+/// Marks an address that must open in Firefox (see [`full`]).
+pub const FULL: &str = "firefox:";
+
+/// Asks the desktop for `url` in Firefox, not in the default browser.
+pub fn full(url: &str) {
+    let mut q = QUEUE.lock();
+    if q.len() < 16 {
+        q.push((false, alloc::format!("{FULL}{url}")));
+    }
+}
+
 /// Requests for the desktop to carry out.
 pub fn take() -> Vec<(bool, String)> {
     let mut q = QUEUE.lock();

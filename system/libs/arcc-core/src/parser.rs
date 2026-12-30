@@ -1301,7 +1301,7 @@ view
         has("button \"x\" -> f() size: 3\n", "before the event handler");
         has("label \"x\" size: 3 color: \"red\"\n", "expected `,` between attributes");
         has("row \"title\"\n", "`row` does not take an argument");
-        has("label \"x\" -> f()\n", "does not accept an event handler");
+        has("divider -> f()\n", "does not accept an event handler");
         has("image\n", "`image` requires an argument (a string)");
     }
 
