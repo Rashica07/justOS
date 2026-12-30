@@ -281,6 +281,7 @@ pub fn install(id: &str) -> Result<PackageInfo, Error> {
             fs::copy_file(&icon, &path(&format!("{APPS}/{id}.qoi"))?)?;
         }
     }
+    crate::gui::appfolder::changed();
     Ok(p)
 }
 

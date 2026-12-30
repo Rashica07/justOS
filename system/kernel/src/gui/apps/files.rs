@@ -672,14 +672,16 @@ impl Files {
             }
             Do::Delete => {
                 let names = self.selected_names();
+                // What cannot go (an app still open) does not keep the rest.
+                let mut kept = None;
                 for name in names {
                     let p = self.dir.join(&name);
                     match super::appfolder::discard(&format!("{p}")) {
                         Ok(true) => continue,
                         Ok(false) => {}
                         Err(e) => {
-                            self.reload();
-                            return Action::Notify(String::from("Cestino"), e, "trash");
+                            kept = Some(e);
+                            continue;
                         }
                     }
                     if let Err(e) = fs::remove_all(&p) {
@@ -688,6 +690,9 @@ impl Files {
                     }
                 }
                 self.reload();
+                if let Some(e) = kept {
+                    return Action::Notify(String::from("Cestino"), e, "trash");
+                }
             }
             Do::NewFolder => {
                 // Named in the language of the interface: it is the user's name.
