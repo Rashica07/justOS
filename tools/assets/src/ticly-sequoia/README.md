@@ -20,8 +20,8 @@ con le sue forme e i suoi colori; `icone.py calendar` rifà
 Blender. Sono: `files` (File), `image-viewer` (Anteprima), `emoji`,
 `calendar`, `clock`, `disks`, `snipping`, `paint`, `recorder`, `keyboard`
 (Tastiera su schermo), `code` (i programmi justScript), `photos`, `camera`,
-`activity`, `window` (i programmi senza un'icona loro), `justbrowse` (Just
-Browse: va in `rootfs/apps` e nel Negozio, non nell'atlante), le otto cartelle
+`activity`, `window` (i programmi senza un'icona loro), `justbrowse`
+(Point, il browser: va in `rootfs/apps` e nel Negozio, non nell'atlante), le otto cartelle
 (`folder`, `folder-home`...) e i nove tipi di file (`file`, `file-pdf`...).
 
 `justos-update.png` (la versione di justOS: Info sistema e gli aggiornamenti)

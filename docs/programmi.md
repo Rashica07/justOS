@@ -85,11 +85,12 @@ Le Just Apps (JustChords, JustClip, JustConvert, JustCode) si installano dal
 Negozio: sono progetti justScript nella cartella `justos/` delle loro repo
 (`Arc.toml` e `src/`), che il Negozio scarica e salva come un unico file
 `sys:/apps/<id>.asp` (uno zip del progetto) e apre con `justscript`.
-Una è già installata: **Just Browse**, il browser di solo testo della repo
+Una è già installata: **Point**, il browser di solo testo della repo
 [justBrowse](https://github.com/justapps-it/justBrowse) (cartella `app/`), in
-`rootfs/apps/justbrowse.{asp,info,qoi}`. Si può disinstallare e aggiornare
+`rootfs/apps/justbrowse.{asp,info,qoi}`: in justOS si chiama Point, ma il suo
+identificativo resta `justbrowse`, così aggiornamenti e segnalibri continuano. Si può disinstallare e aggiornare
 dal Negozio come le altre. I link del sistema si aprono con Firefox, o con
-Just Browse quando Firefox non c'è: riceve l'indirizzo come argomento
+Point quando Firefox non c'è: riceve l'indirizzo come argomento
 (`justscript /apps/justbrowse.asp https://justos.dev`).
 Nelle finestre justScript Invio in un campo preme il pulsante con il testo
 che gli sta accanto nella stessa `row` (se è attivo e non `danger`), Ctrl+A

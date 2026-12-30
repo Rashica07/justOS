@@ -414,7 +414,7 @@ def _():
 
 @icon("justbrowse")
 def _():
-    # The Just Browse app's (rootfs/apps, the Store): a pointer and the waves
+    # Point's, the browser (rootfs/apps, the Store): a pointer and the waves
     # it sends out, the last one running off the tile.
     tile("#4fb2ff", "#2565ee")
     a = rot(scale(soften(Polygon([(0, 3.0), (2.5, -2.5), (0, -1.35), (-2.5, -2.5)]), .5), .9), 45)

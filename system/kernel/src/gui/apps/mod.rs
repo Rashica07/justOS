@@ -619,9 +619,9 @@ fn firefox_open() -> bool {
     fs::abs(&real_path(FIREFOX)).is_ok_and(|p| crate::user::running(&p))
 }
 
-/// just browse, the text browser that comes with justOS (the user may have
+/// Point, the text browser that comes with justOS (the user may have
 /// taken it away), opening `url`.
-fn just_browse(url: &str) -> Option<Start> {
+fn point(url: &str) -> Option<Start> {
     let mut s = start_for(&crate::store::program_path(&crate::store::installed("justbrowse")?));
     s.args = quote(url);
     Some(s)
@@ -629,7 +629,7 @@ fn just_browse(url: &str) -> Option<Start> {
 
 /// A web address: in Firefox when the system has it and it is not open
 /// already (a second one could not hand it the page); without Firefox in
-/// just browse; else a notification says why it does not open.
+/// Point; else a notification says why it does not open.
 pub fn open_url(url: &str) -> Opener {
     // The notification's title: the site.
     let site = url.split_once("://").map_or(url, |(_, rest)| rest).split('/').next().unwrap_or(url);
@@ -639,7 +639,7 @@ pub fn open_url(url: &str) -> Opener {
             Opener::Tell(String::from(site), String::from("Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova."), icon)
         }
         Some(s) => Opener::Start(s),
-        None => just_browse(url).map_or_else(
+        None => point(url).map_or_else(
             || Opener::Tell(String::from(site), String::from("Serve Firefox per aprire le pagine web."), String::from("window")),
             Opener::Start,
         ),
