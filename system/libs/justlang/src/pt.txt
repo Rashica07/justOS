@@ -5635,3 +5635,12 @@ O servidor respondeu com o erro {}.
 
 Point non apre i link {}:
 O Point não abre links {}:
+
+Schede in alto
+Abas no topo
+
+Schede di lato
+Abas na lateral
+
+In una riga sopra la pagina, non nella barra laterale
+Em uma linha acima da página, não na barra lateral

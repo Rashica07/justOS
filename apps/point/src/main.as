@@ -98,6 +98,7 @@ let saving = ""          # a download does the same
 let status = ""
 let good = ""            # good news, for the same place
 let extensions = ext.load()
+let on_top = store.setting("tabs_on_top", false)   # the tabs: a row over the page, or in the sidebar
 let can_script = is_ok(js.eval("1"))   # not every system's runtime has it
 let javascript = can_script and store.setting("javascript", true)
 let css_files = {}       # stylesheets already downloaded, by address
@@ -843,6 +844,10 @@ fn toggle(i, on)
     extensions[i].on = on
     ext.save(extensions)
 
+fn set_on_top(on)
+    on_top = on
+    store.set("tabs_on_top", on)
+
 fn set_javascript(on)
     javascript = on
     store.set("javascript", on)
@@ -1058,6 +1063,23 @@ fn short(text, n)
         return text
     return slice(text, 0, n - 1) + "…"
 
+fn tab_name(i)
+    if i == current
+        return title
+    return tabs[i].title
+
+# The tabs in a row over the page.
+fn tab_bar()
+    row gap: 6
+        group direction: "row", width: 200 * len(tabs)
+            for i in 0..len(tabs)
+                button short(tab_name(i), 40) icon: "globe", height: 38, selected: i == current -> select(i)
+        if len(tabs) < MAX_TABS
+            button "" icon: "plus", height: 34, tooltip: "Nuova scheda" -> new_tab()
+        if len(tabs) > 1
+            button "" icon: "x", height: 34, tooltip: "Chiudi scheda" -> close_tab()
+        button "" icon: "panel-left", height: 34, tooltip: "Schede di lato" -> set_on_top(false)
+
 # The sidebar, as the system's apps have it: the address, what to do with
 # the page, the places and the tabs.
 fn sidebar()
@@ -1077,18 +1099,17 @@ fn sidebar()
         button "Inizio" icon: "house", height: 40, selected: shown == HOME -> navigate(HOME)
         button "Cronologia" icon: "history", height: 40, selected: shown == HISTORY -> navigate(HISTORY)
         button "Impostazioni" icon: "shield", height: 40, selected: shown == SETTINGS -> navigate(SETTINGS)
-    section "Schede"
-    group
-        for i in 0..len(tabs)
-            let name = tabs[i].title
-            if i == current
-                name = title
-            button short(name, 22) icon: "globe", height: 40, selected: i == current -> select(i)
-    row gap: 4
-        if len(tabs) < MAX_TABS
-            button "Nuova scheda" icon: "plus", size: 12, height: 34 -> new_tab()
-        if len(tabs) > 1
-            button "" icon: "x", height: 34, tooltip: "Chiudi scheda" -> close_tab()
+    if not on_top
+        section "Schede"
+        group
+            for i in 0..len(tabs)
+                button short(tab_name(i), 22) icon: "globe", height: 40, selected: i == current -> select(i)
+        row gap: 4
+            if len(tabs) < MAX_TABS
+                button "Nuova scheda" icon: "plus", size: 12, height: 34 -> new_tab()
+            if len(tabs) > 1
+                button "" icon: "x", height: 34, tooltip: "Chiudi scheda" -> close_tab()
+            button "" icon: "panel-top", height: 34, tooltip: "Schede in alto" -> set_on_top(true)
     if web and len(stops) > 0
         label "Elementi bloccati: {len(stops)}" icon: "shield", size: 12, color: "muted"
 
@@ -1177,6 +1198,7 @@ fn history_page()
 
 fn settings_page()
     header "Impostazioni"
+    switch on_top text: "Schede in alto", description: "In una riga sopra la pagina, non nella barra laterale" -> set_on_top()
     if can_script
         switch javascript text: "JavaScript", description: "Esegue gli script delle pagine" -> set_javascript()
     else
@@ -1223,6 +1245,8 @@ view
             column width: SIDE, gap: 12
                 sidebar()
             column gap: 10
+                if on_top
+                    tab_bar()
                 if status != ""
                     alert status tone: "danger"
                 if good != ""
@@ -1232,7 +1256,8 @@ view
                         for op in ops
                             draw(op)
                 else
-                    row gap: 0, align: "start"
-                        spacer 12
-                        column width: 760, gap: 14
-                            sheet_of_text()
+                    scroll
+                        row gap: 0, align: "start"
+                            spacer 12
+                            column width: 760, gap: 14
+                                sheet_of_text()

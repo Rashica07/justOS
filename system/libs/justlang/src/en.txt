@@ -7043,3 +7043,12 @@ The server answered with error {}.
 
 Point non apre i link {}:
 Point does not open {}: links
+
+Schede in alto
+Tabs on top
+
+Schede di lato
+Tabs on the side
+
+In una riga sopra la pagina, non nella barra laterale
+In a row over the page, not in the sidebar

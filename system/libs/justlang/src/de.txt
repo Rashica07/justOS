@@ -7046,3 +7046,12 @@ Der Server hat mit Fehler {} geantwortet.
 
 Point non apre i link {}:
 Point öffnet keine {}:-Links
+
+Schede in alto
+Tabs oben
+
+Schede di lato
+Tabs an der Seite
+
+In una riga sopra la pagina, non nella barra laterale
+In einer Zeile über der Seite, nicht in der Seitenleiste
