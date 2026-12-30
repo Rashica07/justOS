@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -28,10 +29,14 @@ public class MainActivity extends Activity {
         count.setGravity(Gravity.CENTER);
         Button button = new Button(this);
         button.setText("Premi");
-        button.setOnClickListener(v -> {
-            presses++;
-            count.setText("Premuto " + presses + (presses == 1 ? " volta" : " volte"));
-            Log.i("justos-hello", "pressed " + presses);
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                presses++;
+                HelloWidget.show(MainActivity.this, presses);
+                count.setText("Premuto " + presses + (presses == 1 ? " volta" : " volte"));
+                Log.i("justos-hello", "pressed " + presses);
+            }
         });
         box.addView(title);
         box.addView(count);

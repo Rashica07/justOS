@@ -6792,3 +6792,90 @@ Der Matrix-Regen im Terminal.
 
 Un browser leggerissimo per leggere il web.
 Ein sehr leichter Browser zum Lesen im Web.
+
+Crea
+Erstellen
+
+Metti
+Platzieren
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Zieh ein Widget, um es auf dem Schreibtisch zu verschieben. Hier erstellst du eigene: einen Text, einen Countdown, eine Datei, die Uhrzeit.
+
+Calendario, sistema, note e i tuoi
+Kalender, System, Notizen und deine
+
+Nuovo widget
+Neues Widget
+
+Cosa mostra
+Was es zeigt
+
+Il testo in grande
+Der große Text
+
+Il giorno: 30/6/2027
+Der Tag: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+Die Datei: /home/Documenti/lista.txt
+
+Simbolo
+Symbol
+
+Un clic apre
+Ein Klick öffnet
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Eine App, eine Adresse oder eine Datei. Leer: nichts
+
+Il widget non si può scrivere sul disco
+Das Widget lässt sich nicht auf die Platte schreiben
+
+Vacanze
+Urlaub
+
+calendario
+kalender
+
+Data
+Datum
+
+Conto alla rovescia
+Countdown
+
+File di testo
+Textdatei
+
+Scrivi il testo da mostrare
+Schreib den Text, der erscheinen soll
+
+Scrivi una data, per esempio 30/6/2027
+Schreib ein Datum, zum Beispiel 30/6/2027
+
+Questo file non c'è
+Diese Datei gibt es nicht
+
+giorno che manca
+Tag noch
+
+giorni che mancano
+Tage noch
+
+giorno passato
+Tag her
+
+giorni passati
+Tage her
+
+di memoria in uso
+des Speichers belegt
+
+liberi
+frei
+
+Creato da te
+Von dir erstellt
+
+Non c'è un'app che si chiama {}
+Es gibt keine App namens {}

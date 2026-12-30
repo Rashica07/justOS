@@ -38,7 +38,7 @@ mod wheel;
 use backdrop::Backdrop;
 use keys::{draw_cheat, Cheat};
 pub(super) mod widgets;
-mod appwidget;
+pub mod appwidget;
 use justshell::anim::{EASE, SPRING};
 use justshell::bar::BarState;
 use justshell::round;

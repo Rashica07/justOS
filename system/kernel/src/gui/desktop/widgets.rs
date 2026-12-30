@@ -49,6 +49,9 @@ const TOOL_H: i32 = 38;
 /// How long a chip that came under a full-screen app stays by the clock.
 const PEEK_MS: u64 = 4000;
 
+/// How far the pointer goes with a widget before it is dragged.
+const DRAG_FROM: i32 = 6;
+
 /// Around a chip, room for its shadow.
 pub(super) const CHIP_ROOM: i32 = 40;
 
@@ -119,6 +122,9 @@ pub(super) struct Desk {
     born: Vec<(Kind, u64)>,
     gone: Vec<(Placed, Rect, u64)>,
     edit: Option<Edit>,
+    /// A widget pressed outside of the arranging, and where: moved it is
+    /// dragged, let go it opens.
+    pressed: Option<(Hot, (i32, i32))>,
     chips: Chips<ChipInfo>,
     /// The chip shown by the clock under a full-screen app, since then.
     peek: Option<(String, u64)>,
@@ -142,6 +148,7 @@ impl Desk {
             born: Vec::new(),
             gone: Vec::new(),
             edit: None,
+            pressed: None,
             chips: Chips::new(),
             peek: None,
             hot: None,
@@ -424,9 +431,29 @@ impl Desktop {
             // Apps' widgets: their files, written again when they change.
             if second % 2 == 0 && appwidget::refresh() {
                 self.damage_widgets(l);
+                // One the user deleted goes from the desktop too.
+                let lost = |k: &Kind| k.app_id().is_some_and(|id| appwidget::is_own(id) && appwidget::get(id).is_none());
+                let n = self.desk.layout.items.len();
+                self.desk.layout.items.retain(|p| !lost(&p.kind));
+                if self.desk.layout.items.len() != n {
+                    self.desk_retarget(now, false);
+                    self.save_layout();
+                }
                 if self.gallery_open() {
                     self.damage_edit(l);
                 }
+            }
+            // One just made in Impostazioni.
+            if let Some(kind) = appwidget::take_place().and_then(|id| Kind::app(&id)) {
+                appwidget::refresh();
+                let grid = self.desk.grid.clone();
+                if self.desk.layout.add(&grid, kind) {
+                    self.desk_retarget(now, true);
+                    self.save_layout();
+                } else if !self.desk.layout.has(kind) {
+                    self.no_room(l);
+                }
+                self.damage_widgets(l);
             }
             let playing = self.playing().is_some_and(|p| p.2);
             for p in self.desk.layout.items.clone() {
@@ -840,6 +867,10 @@ impl Desktop {
     /// widget's or a chip's.
     pub(super) fn desk_press_under(&mut self, l: &mut Looper, x: i32, y: i32) -> bool {
         match self.desk_hit_under(x, y) {
+            Some(h @ (Hot::Widget(_) | Hot::FolderApp(..))) if !self.editing() => {
+                self.desk.pressed = Some((h, (x, y)));
+                true
+            }
             Some(h) => {
                 self.desk_act(l, h, x, y);
                 true
@@ -965,7 +996,9 @@ impl Desktop {
                 None => self.open_id(l, "music"),
             },
             Kind::App(id) => {
-                if let Some(p) = appwidget::app_of(id.as_str()) {
+                if let Some(own) = appwidget::get(id.as_str()).and_then(|w| w.own) {
+                    self.open_named(l, &own.open);
+                } else if let Some(p) = appwidget::app_of(id.as_str()) {
                     let launch = if p.gui { apps::Launch::Spawn(crate::store::program_path(&p)) } else { apps::Launch::Run(p.open.clone()) };
                     let e = apps::Entry { icon: apps::package_icon(&p.id), name: p.name.clone(), launch, group: String::new() };
                     self.launch_entry(l, &e);
@@ -979,9 +1012,38 @@ impl Desktop {
         }
     }
 
+    /// What a widget of the user's opens: an address, a file, or an app by
+    /// its name.
+    fn open_named(&mut self, l: &mut Looper, what: &str) {
+        let what = what.trim();
+        if what.is_empty() {
+            return;
+        }
+        if what.contains("://") || what.starts_with("magnet:") || what.contains('/') {
+            self.open_file(l, what);
+            return;
+        }
+        let name = what.to_lowercase();
+        let all = apps::catalog();
+        let is = |e: &&apps::Entry| e.name.to_lowercase() == name || matches!(e.launch, apps::Launch::App(id) if id == name);
+        match all.iter().find(is).or_else(|| all.iter().find(|e| e.name.to_lowercase().starts_with(&name))) {
+            Some(e) => self.launch_entry(l, e),
+            None => self.notify(l, String::from("Widget"), format!("Non c'è un'app che si chiama {what}"), String::from("settings")),
+        }
+    }
+
     /// The pointer moved: a widget held follows it; what is lit changes.
     /// True if the move was the desk's.
     pub(super) fn desk_move(&mut self, l: &mut Looper, x: i32, y: i32) -> bool {
+        if let Some((what, from)) = self.desk.pressed {
+            if (x - from.0).abs() + (y - from.1).abs() < DRAG_FROM {
+                return true;
+            }
+            self.desk.pressed = None;
+            if let Hot::Widget(k) | Hot::FolderApp(k, _) = what {
+                self.desk_pick_up(l, k, from);
+            }
+        }
         let held = self.desk.edit.as_ref().and_then(|e| e.held);
         if let Some(mut h) = held {
             if !h.moved && (x - h.from.0).abs() + (y - h.from.1).abs() < 4 {
@@ -1043,8 +1105,24 @@ impl Desktop {
         false
     }
 
+    /// A widget dragged straight from the desktop: the arranging, until it
+    /// is let go.
+    fn desk_pick_up(&mut self, l: &mut Looper, kind: Kind, from: (i32, i32)) {
+        let Some(p) = self.desk.layout.items.iter().find(|p| p.kind == kind).copied() else { return };
+        let r = self.place_rect(&p);
+        let held = Held { kind, grab: (from.0 - r.x, from.1 - r.y), from, resize: false, moved: true };
+        self.desk.hot = None;
+        self.desk.edit = Some(Edit { at: ms(), closing: None, held: Some(held), gallery: None, auto: true });
+        l.damage(self.clock_zone());
+        self.damage_edit(l);
+    }
+
     /// The button went up: a widget held goes to the free place nearest.
     pub(super) fn desk_release(&mut self, l: &mut Looper) -> bool {
+        if let Some((h, (x, y))) = self.desk.pressed.take() {
+            self.desk_act(l, h, x, y);
+            return true;
+        }
         let Some(h) = self.desk.edit.as_mut().and_then(|e| e.held.take()) else { return false };
         let now = ms();
         if h.moved && !h.resize {
@@ -1642,7 +1720,7 @@ impl Desktop {
                     let from = appwidget::app_of(&w.app_id).map(|p| p.name).unwrap_or_else(|| w.app_id.clone());
                     drop(_raw);
                     // "Widget di {}" is translated, the app's name stays.
-                    let sub = format!("Widget di {from}");
+                    let sub = if w.own.is_some() { String::from("Creato da te") } else { format!("Widget di {from}") };
                     text::draw(&mut layer, Font::Label13, tile.right() + 14, r.y + 32, &text::fit(Font::Label13, &sub, r.w - 120), th::t2());
                 }
                 None => {
@@ -1805,8 +1883,11 @@ fn app_body(c: &mut Canvas, p: &Placed, g: Rect, app_id: &str) {
     // the right (medium) or under (large).
     let left_w = if p.size == WSize::Medium && !w.lines.is_empty() { inner.w / 2 - 8 } else { inner.w };
     if !w.value.is_empty() {
-        let f = if p.size == WSize::Small { Font::Title } else { Font::LockClock };
-        let f = if text::width(f, &w.value) > left_w { Font::Title } else { f };
+        // The largest that leaves room for what is under it.
+        let under = if w.caption.is_empty() { 0 } else { 28 } + if w.progress.is_some() { 14 } else { 0 };
+        let room = inner.bottom() + 4 - y - under;
+        let fits = |f: &Font| p.size != WSize::Small && text::width(*f, &w.value) <= left_w && text::metrics(*f).0 <= room;
+        let f = [Font::LockClock, Font::Display].into_iter().find(fits).unwrap_or(Font::Title);
         text::draw(c, f, inner.x, y, &text::fit(f, &w.value, left_w), th::white());
         y += text::metrics(f).0 + 4;
     }

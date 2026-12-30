@@ -6789,3 +6789,90 @@ The Matrix rain in the Terminal.
 
 Un browser leggerissimo per leggere il web.
 A very light browser to read the web.
+
+Crea
+Create
+
+Metti
+Place
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Drag a widget to move it on the desktop. Here you make your own: a text, a countdown, a file, the time.
+
+Calendario, sistema, note e i tuoi
+Calendar, system, notes and yours
+
+Nuovo widget
+New widget
+
+Cosa mostra
+What it shows
+
+Il testo in grande
+The large text
+
+Il giorno: 30/6/2027
+The day: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+The file: /home/Documenti/lista.txt
+
+Simbolo
+Symbol
+
+Un clic apre
+A click opens
+
+Un'app, un indirizzo o un file. Vuoto: niente
+An app, an address or a file. Empty: nothing
+
+Il widget non si può scrivere sul disco
+The widget cannot be written to the disk
+
+Vacanze
+Holidays
+
+calendario
+calendar
+
+Data
+Date
+
+Conto alla rovescia
+Countdown
+
+File di testo
+Text file
+
+Scrivi il testo da mostrare
+Write the text to show
+
+Scrivi una data, per esempio 30/6/2027
+Write a date, for example 30/6/2027
+
+Questo file non c'è
+This file does not exist
+
+giorno che manca
+day to go
+
+giorni che mancano
+days to go
+
+giorno passato
+day ago
+
+giorni passati
+days ago
+
+di memoria in uso
+of memory in use
+
+liberi
+free
+
+Creato da te
+Made by you
+
+Non c'è un'app che si chiama {}
+There is no app called {}

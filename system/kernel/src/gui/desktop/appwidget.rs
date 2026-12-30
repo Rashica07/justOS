@@ -12,6 +12,11 @@
 //! ```
 //!
 //! justrt has `justrt::widget` to write it.
+//!
+//! The widgets the user makes in Impostazioni are the same file, in folders
+//! of their own (`custom.1`, `custom.2`…), with two fields more, which only
+//! count there: `live`, what the desktop itself keeps up to date
+//! ([`LIVE`]), and `open`, what a click opens.
 
 use crate::fs;
 use crate::sync::Mutex;
@@ -39,6 +44,181 @@ pub struct AppWidget {
     pub progress: Option<f32>,
     /// (text, detail on the right).
     pub lines: Vec<(String, String)>,
+    /// Of the user's own widgets only.
+    pub own: Option<Own>,
+}
+
+/// What a widget made in Impostazioni has more.
+#[derive(Clone, PartialEq, Debug, Default)]
+pub struct Own {
+    /// One of [`LIVE`]'s ids, and what it needs: the text, the date, the
+    /// file.
+    pub live: String,
+    pub arg: String,
+    /// An app's name, an address or a path, opened by a click.
+    pub open: String,
+}
+
+/// What the user's own widgets can show: the id in the file, the name in
+/// Impostazioni.
+pub const LIVE: [(&str, &str); 8] = [
+    ("text", "Testo"),
+    ("clock", "Ora"),
+    ("date", "Data"),
+    ("countdown", "Conto alla rovescia"),
+    ("file", "File di testo"),
+    ("memory", "Memoria"),
+    ("battery", "Batteria"),
+    ("disk", "Spazio"),
+];
+
+/// The folders of the user's own widgets begin like this.
+const OWN: &str = "custom.";
+const MAX_OWN: u32 = 99;
+
+pub fn is_own(app_id: &str) -> bool {
+    app_id.starts_with(OWN)
+}
+
+/// A widget to put on the desktop, for its next tick.
+static PLACE: Mutex<Option<String>> = Mutex::new(None);
+
+pub fn take_place() -> Option<String> {
+    PLACE.lock().take()
+}
+
+pub fn place(app_id: &str) {
+    *PLACE.lock() = Some(app_id.to_string());
+    crate::dev::input::wake_gui_soon();
+}
+
+/// A free id for a new one.
+pub fn new_id() -> Option<String> {
+    let used: Vec<String> = fs::abs(APPS_HOME).ok().and_then(|d| fs::list_dir(&d).ok()).unwrap_or_default().into_iter().map(|(e, _)| e.name).collect();
+    (1..=MAX_OWN).map(|n| alloc::format!("{OWN}{n}")).find(|id| !used.contains(id))
+}
+
+/// Writes one of the user's own widgets.
+pub fn save(w: &AppWidget) -> bool {
+    let own = w.own.clone().unwrap_or_default();
+    let accent = alloc::format!("#{:06X}", w.accent & 0xFF_FFFF);
+    let v = Value::object(alloc::vec![
+        ("title", Value::string(&w.title)),
+        ("icon", Value::string(&w.icon)),
+        ("accent", Value::string(&accent)),
+        ("live", Value::string(&own.live)),
+        ("arg", Value::string(&own.arg)),
+        ("open", Value::string(&own.open)),
+    ]);
+    let done = || -> fs::Result<()> {
+        let _ = fs::make_dir(&fs::abs(APPS_HOME)?);
+        let _ = fs::make_dir(&fs::abs(&alloc::format!("{APPS_HOME}/{}", w.app_id))?);
+        fs::write_file(&fs::abs(&alloc::format!("{APPS_HOME}/{}/{FILE}", w.app_id))?, alloc::format!("{v}").as_bytes())
+    };
+    let ok = done().is_ok();
+    // Seen at once by who lists them; no time, so that the next look reads
+    // the file (two saves in one second leave its time as it was).
+    let mut found = FOUND.lock();
+    found.retain(|(_, o)| o.app_id != w.app_id);
+    if ok {
+        found.push((0, w.clone()));
+    }
+    drop(found);
+    ok
+}
+
+/// Deletes one of the user's own widgets.
+pub fn delete(app_id: &str) {
+    if !is_own(app_id) {
+        return;
+    }
+    if let Ok(p) = fs::abs(&alloc::format!("{APPS_HOME}/{app_id}")) {
+        let _ = fs::remove_all(&p);
+    }
+}
+
+/// The days from `today` to `date` ("2027-06-30" or "30/6/2027").
+fn days_to(date: &str, today: u64) -> Option<i64> {
+    let n: Vec<u64> = date.trim().split(['-', '/', '.']).map(|x| x.trim().parse().ok()).collect::<Option<_>>()?;
+    let [a, b, c] = n[..] else { return None };
+    let (y, m, d) = if a > 31 { (a, b, c) } else { (c, b, a) };
+    if !(2000..=2199).contains(&y) || !(1..=12).contains(&m) || d == 0 || d > crate::time::days_in_month(y, m) {
+        return None;
+    }
+    Some((crate::time::to_epoch(y, m, d, 0, 0, 0) / 86_400) as i64 - (today / 86_400) as i64)
+}
+
+/// What is wrong with a widget's argument, if anything.
+pub fn problem(live: &str, arg: &str) -> Option<&'static str> {
+    match live {
+        "text" if arg.trim().is_empty() => Some("Scrivi il testo da mostrare"),
+        "countdown" if days_to(arg, 0).is_none() => Some("Scrivi una data, per esempio 30/6/2027"),
+        "file" if fs::abs(arg.trim()).and_then(|p| fs::stat(&p)).is_err() => Some("Questo file non c'è"),
+        _ => None,
+    }
+}
+
+/// Fills in what a widget of the user's shows now.
+fn fill(w: &mut AppWidget) {
+    let Some(own) = w.own.clone() else { return };
+    let tr = |s: &str| justlang::tr_string(s);
+    let now = crate::time::now();
+    let share = |used: u64, total: u64| (total > 0).then(|| (used as f32 / total as f32).clamp(0.0, 1.0));
+    w.progress = None;
+    w.lines.clear();
+    (w.value, w.caption) = match own.live.as_str() {
+        "clock" => {
+            let t = crate::time::from_epoch(now);
+            (alloc::format!("{:02}:{:02}", t.hour, t.min), String::new())
+        }
+        "date" => {
+            let t = crate::time::from_epoch(now);
+            (alloc::format!("{} {}", t.day, justlang::month((t.month as usize + 11) % 12)), justlang::weekday(t.weekday as usize % 7).to_string())
+        }
+        "countdown" => match days_to(&own.arg, now) {
+            Some(0) => (tr("Oggi"), String::new()),
+            Some(n) => {
+                let what = match (n > 0, n.abs() == 1) {
+                    (true, true) => "giorno che manca",
+                    (true, false) => "giorni che mancano",
+                    (false, true) => "giorno passato",
+                    (false, false) => "giorni passati",
+                };
+                (n.abs().to_string(), tr(what))
+            }
+            None => (String::from("?"), String::new()),
+        },
+        "memory" => {
+            let (used, _, total) = crate::mem::usage();
+            w.progress = share(used as u64, total as u64);
+            (alloc::format!("{}%", (used as u64 * 100).checked_div(total as u64).unwrap_or(0)), tr("di memoria in uso"))
+        }
+        "battery" => match crate::acpi::power::battery() {
+            Some((pct, charging)) => {
+                w.progress = share(pct as u64, 100);
+                (alloc::format!("{pct}%"), tr(if charging { "In carica" } else { "Con la batteria" }))
+            }
+            None => (String::from("—"), tr("Alimentazione di rete")),
+        },
+        "disk" => match fs::volumes().iter().filter(|v| v.source != "memory").map(|v| v.space()).find(|s| s.0 > 0) {
+            Some((total, free)) => {
+                w.progress = share(total - free, total);
+                (alloc::format!("{} GB", free / 1_000_000_000), tr("liberi"))
+            }
+            None => (String::from("—"), String::new()),
+        },
+        // The first line large, the second under it, the others in the list.
+        "file" => {
+            let mut buf = [0u8; 2048];
+            let n = fs::abs(own.arg.trim()).and_then(|p| fs::read_at(&p, 0, &mut buf)).unwrap_or(0);
+            let text = String::from_utf8_lossy(&buf[..n]).into_owned();
+            let mut lines = text.lines().map(short).filter(|l| !l.is_empty());
+            let first = (lines.next().unwrap_or_else(|| String::from("—")), lines.next().unwrap_or_default());
+            w.lines = lines.take(MAX_LINES).map(|l| (l, String::new())).collect();
+            first
+        }
+        _ => (own.arg.clone(), String::new()),
+    };
 }
 
 /// The widgets found, with the time their file changed.
@@ -94,6 +274,7 @@ pub fn parse(app_id: &str, text: &str) -> Option<AppWidget> {
         caption: short(v.get("caption").str()),
         progress: v.get("progress").as_f64().map(|p| p.clamp(0.0, 1.0) as f32),
         lines,
+        own: is_own(app_id).then(|| Own { live: short(v.get("live").str()), arg: v.get("arg").str().trim().to_string(), open: v.get("open").str().trim().to_string() }),
     })
 }
 
@@ -123,6 +304,7 @@ pub fn refresh() -> bool {
             }
         }
     }
+    now.iter_mut().for_each(|(_, w)| fill(w));
     now.sort_by(|a, b| a.1.title.cmp(&b.1.title));
     let changed = now.iter().map(|(_, w)| w).ne(old.iter().map(|(_, w)| w));
     *FOUND.lock() = now;
@@ -141,6 +323,23 @@ pub fn get(app_id: &str) -> Option<AppWidget> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn days_from_a_date() {
+        let today = crate::time::to_epoch(2026, 12, 30, 23, 0, 0);
+        assert_eq!(days_to("2027-01-01", today), Some(2));
+        assert_eq!(days_to("29/12/2026", today), Some(-1));
+        assert_eq!(days_to("31/2/2027", today), None);
+        assert_eq!(days_to("domani", today), None);
+    }
+
+    #[test]
+    fn a_widget_of_the_users() {
+        let w = parse("custom.1", r#"{"title":"Vacanze","live":"countdown","arg":"2027-08-01","open":"calendar"}"#).unwrap();
+        assert_eq!(w.own.unwrap().arg, "2027-08-01");
+        // An app cannot ask for it.
+        assert!(parse("dev.x", r#"{"live":"file","arg":"/home/a"}"#).unwrap().own.is_none());
+    }
 
     #[test]
     fn a_widget_from_its_file() {

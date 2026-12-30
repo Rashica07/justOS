@@ -5357,3 +5357,114 @@ A chuva do Matrix no Terminal.
 
 Un browser leggerissimo per leggere il web.
 Um navegador levíssimo para ler a web.
+
+Crea
+Criar
+
+Metti
+Colocar
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Arraste um widget para movê-lo na área de trabalho. Aqui você cria os seus: um texto, uma contagem regressiva, um arquivo, a hora.
+
+Widget sulla scrivania
+Widgets na área de trabalho
+
+Calendario, sistema, note e i tuoi
+Calendário, sistema, notas e os seus
+
+Nuovo widget
+Novo widget
+
+Cosa mostra
+O que mostra
+
+Contenuto
+Conteúdo
+
+Il testo in grande
+O texto grande
+
+Il giorno: 30/6/2027
+O dia: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+O arquivo: /home/Documenti/lista.txt
+
+Simbolo
+Símbolo
+
+Un clic apre
+Um clique abre
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Um app, um endereço ou um arquivo. Vazio: nada
+
+Il widget non si può scrivere sul disco
+O widget não pode ser gravado no disco
+
+Vacanze
+Férias
+
+calendario
+calendário
+
+Testo
+Texto
+
+Data
+Data
+
+Conto alla rovescia
+Contagem regressiva
+
+File di testo
+Arquivo de texto
+
+Batteria
+Bateria
+
+Spazio
+Espaço
+
+Scrivi il testo da mostrare
+Escreva o texto a mostrar
+
+Scrivi una data, per esempio 30/6/2027
+Escreva uma data, por exemplo 30/6/2027
+
+Questo file non c'è
+Este arquivo não existe
+
+giorno che manca
+dia restante
+
+giorni che mancano
+dias restantes
+
+giorno passato
+dia atrás
+
+giorni passati
+dias atrás
+
+di memoria in uso
+da memória em uso
+
+In carica
+Carregando
+
+Con la batteria
+Na bateria
+
+Alimentazione di rete
+Energia da rede
+
+liberi
+livres
+
+Creato da te
+Criado por você
+
+Non c'è un'app che si chiama {}
+Não há um app chamado {}

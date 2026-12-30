@@ -1,4 +1,21 @@
-# Widget delle app
+# Widget
+
+I widget stanno sulla scrivania: si trascinano per spostarli, si aggiungono
+con tasto destro › **Modifica i widget**, e lì si tolgono e cambiano misura.
+
+## I tuoi
+
+**Impostazioni › Widget › Nuovo widget**: titolo, colore, simbolo e cosa
+mostra (un testo, l'ora, la data, un conto alla rovescia, un file di testo,
+memoria, batteria, spazio). «Un clic apre» prende il nome di un'app, un
+indirizzo o un percorso. Il file di testo si rilegge ogni due secondi: la
+prima riga è in grande, la seconda sotto, le altre nella lista; così anche
+uno script può avere il suo widget.
+
+Sono salvati come quelli delle app, in `sys:/home/.apps/custom.<n>/widget.json`,
+con in più `live`, `arg` e `open`, che per le app non contano.
+
+## Quelli delle app
 
 Un'app di justOS può avere un widget sulla scrivania, accanto a Calendario,
 Sistema e agli altri. L'app non disegna niente: scrive cosa mostrare in un
@@ -36,6 +53,23 @@ justrt::widget::remove()?;
 
 Un esempio che funziona: `hello --widget` (`system/apps/hello`) scrive un
 widget con la data e quanto manca alla fine dell'anno.
+
+## Da un'app Android
+
+Un'app installata dallo Store che ha un widget Android (`AppWidgetProvider`)
+lo mostra qui senza cambiare niente: `tools/linux/atl/widget.patch` legge il
+layout e le modifiche dell'app (`RemoteViews`) e scrive il file. Il testo più
+grande diventa `value`, il primo degli altri `caption`, i successivi le
+righe, una barra `progress`; il desktop lo disegna nel suo stile.
+
+Limiti: si aggiorna solo mentre l'app è aperta, poi resta com'era; uno per
+app, il primo che dichiara; niente immagini, liste (`RemoteViewsService`) o
+clic sulle singole parti (un clic apre l'app). Non c'è la schermata di
+configurazione.
+
+Prova: l'app `tools/linux/atl/hello` conta le pressioni nel suo widget.
+Provata con ATL ricompilato in un container Linux; con l'archivio dello
+Store solo dopo che *App Android* (`atl.yml`) ne avrà fatto uno nuovo.
 
 ## Il file
 

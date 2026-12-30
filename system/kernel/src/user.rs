@@ -384,6 +384,13 @@ fn spawn_file(path: &Path, args: &str, cwd: Path, env: Vec<String>, as_user: boo
             let shown = name.rsplit_once('.').map_or(name, |(stem, _)| stem);
             let file = crate::linux::show_path(path);
             let file = if file.contains(char::is_whitespace) { alloc::format!("\"{file}\"") } else { file };
+            // An installed app's widget goes where the desktop looks for it
+            // (tools/linux/atl/widget.patch writes it).
+            let mut env = env;
+            let own = |p: &crate::store::PackageInfo| fs::abs(&crate::store::program_path(p)).is_ok_and(|f| f == *path);
+            if let Some(p) = crate::store::installed_all().iter().find(|p| own(p)) {
+                env.push(alloc::format!("JUSTOS_WIDGET=/home/.apps/{}/widget.json", p.app_id));
+            }
             return start(image, String::from(shown), &alloc::format!("{file} {args}"), cwd, Kind::Linux, &atl, app, env, as_user);
         }
     }

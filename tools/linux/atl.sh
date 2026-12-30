@@ -78,11 +78,14 @@ atl_api_impl() {
     # the time), then stubs for missing members. atl/camera.patch adds
     # the camera (android.hardware.Camera on /dev/videoN, YuvImage and a
     # JPEG encoder), with libatl_camera.so below; atl/camera2.patch, made
-    # on top of the stubs, adds android.hardware.camera2 and ImageReader.
+    # on top of the stubs, adds android.hardware.camera2 and ImageReader;
+    # atl/widget.patch gives the app's widget to justOS's desktop
+    # (RemoteViews, AppWidgetManager, AppWidgetProvider).
     git -C "$src" apply "$HERE/atl/api-impl.patch"
     git -C "$src" apply "$HERE/atl/camera.patch"
     python3 "$HERE/atl/apistubs.py" "$HERE/atl/api-stubs.java" "$src/src/api-impl"
     git -C "$src" apply "$HERE/atl/camera2.patch"
+    git -C "$src" apply "$HERE/atl/widget.patch"
 
     dev=$OUT/dev
     rm -rf "$dev"; mkdir -p "$dev"
