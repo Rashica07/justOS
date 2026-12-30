@@ -352,6 +352,24 @@ impl Canvas {
         c
     }
 
+    /// Rounds the corners of what is drawn in `r` on a layer: outside them
+    /// it becomes transparent.
+    pub fn round_off(&mut self, r: Rect, rad: i32) {
+        let r = self.up(r);
+        let shape = squircle::Shape::new(r, [rad * self.scale; 4]);
+        let seen = r.intersect(&Rect::new(0, 0, self.pw, self.ph));
+        let (top, bottom) = (r.y + shape.top_rows(), r.bottom() - shape.bottom_rows());
+        for y in (seen.y..seen.bottom()).filter(|&y| y < top || y >= bottom) {
+            for x in seen.x..seen.right() {
+                let cover = shape.cover(x, y);
+                if cover < 16 {
+                    let p = &mut self.px[(y * self.pw + x) as usize];
+                    *p = [0, 8, 16, 24].iter().fold(0, |out, sh| out | (((*p >> sh) & 0xFF) * cover / 16) << sh);
+                }
+            }
+        }
+    }
+
     /// Pixels per unit.
     pub fn scale(&self) -> i32 {
         self.scale
@@ -1610,6 +1628,22 @@ fn box_blur_v(c: &mut Canvas, rad: i32) {
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn round_off_clears_the_corners_alone() {
+        for scale in [1, 2] {
+            let mut c = Canvas::new_layer_at(40, 30, scale);
+            c.px.fill(0xFF20_4060);
+            c.round_off(Rect::new(5, 5, 30, 20), 8);
+            let at = |x: i32, y: i32| c.px[(y * scale * c.pixel_width() + x * scale) as usize];
+            assert_eq!(at(5, 5), 0);
+            assert_eq!(at(20, 5), 0xFF20_4060);
+            assert_eq!(at(20, 15), 0xFF20_4060);
+            assert_eq!(at(4, 4), 0xFF20_4060);
+            // A picture that hangs out of the canvas is no trouble.
+            c.round_off(Rect::new(-10, -10, 100, 100), 8);
+        }
+    }
 
     #[test]
     fn a_blurred_layer_stays_transparent() {

@@ -634,10 +634,16 @@ impl View {
         let cells = [(Rect::new(area.x, area.y, side, area.h), pad.unwrap_or(12)), (content, pad.unwrap_or(24))];
         for (i, (ch, (cell, pad))) in children.iter().zip(cells).enumerate() {
             let view = cell.grow(-pad);
-            let id = self.id(ch) ^ 0x55;
+            // The content's scroll is the window's: the keys move it, and
+            // another page on a canvas starts from the top.
+            let id = if i == 1 { MAIN } else { self.id(ch) ^ 0x55 };
             let node: &UiNode = ch;
             let error = if i == 1 { self.error.clone() } else { None };
+            let page = i == 1 && ch.children.last().is_some_and(|n| n.kind == UiKind::Canvas);
+            self.page_min = if page { view.h } else { 0 };
             self.scrolling(c, id, view, pad.min(12), |v, c, rr| {
+                // A page ends where its box does, not at the pane's edge.
+                let old = page.then(|| v.clip_to(c, view));
                 let mut y = rr.y;
                 if let Some(e) = &error {
                     let h = v.kit.alert_height(rr.w, "danger", None, "Errore nel programma", Some(e));
@@ -646,8 +652,15 @@ impl View {
                 }
                 let (_, h) = v.measure(node, rr.w, false);
                 v.draw(c, node, Rect::new(rr.x, y, rr.w, h), false);
+                if let Some(old) = old {
+                    v.unclip(c, old);
+                }
                 y + h - rr.y
             });
+            self.page_min = 0;
+            if page {
+                c.round_off(view, PANEL_RADIUS - pad);
+            }
         }
         if let Some((p, r)) = drawer {
             self.kit.pane(c, r, [meet, outer, outer, meet], DRAWER, 0);

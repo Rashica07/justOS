@@ -97,6 +97,12 @@ Un link `magnet:` o un `.torrent` passa al sistema con
 `os.run("open", [indirizzo])`, che nelle app justScript apre un indirizzo
 `http`, `https` o `magnet` con il suo programma (servizio `just.open`).
 
+La finestra di Point è uno `split`, quindi ha i due pannelli delle app di
+sistema: nella barra laterale il campo dell'indirizzo, i comandi della pagina,
+*Inizio*, *Cronologia*, *Impostazioni* e le schede; il pannello del contenuto è
+tutto della pagina, che ha gli angoli tondi e scorre da sola. I testi sono in
+italiano nel codice e si traducono dai cataloghi di `justlang`.
+
 Point disegna le pagine con CSS, immagini, moduli e JavaScript (`src/dom.as`,
 `css.as`, `style.as`, `layout.as`, `pagejs.as`) e le mostra anche come testo
 (`html.as`, il pulsante con il libro). La pagina appare prima dei suoi script,

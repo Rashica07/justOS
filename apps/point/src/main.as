@@ -30,8 +30,9 @@ let AGENT = "Mozilla/5.0 (compatible) Point/0.2 (justOS)"
 let HOME = "about:home"
 let HISTORY = "about:history"
 let SETTINGS = "about:settings"
-let NAMES = {"about:home": "Home", "about:history": "History", "about:settings": "Settings"}
+let NAMES = {"about:home": "Inizio", "about:history": "Cronologia", "about:settings": "Impostazioni"}
 let PAGE_STEP = 150      # rows shown at a time in lists and in the reader view
+let SIDE = 252           # the sidebar's width
 let MAX_TABS = 8
 let MAX_CACHE = 10
 let MAX_HISTORY = 200
@@ -40,7 +41,7 @@ let MAX_HISTORY = 200
 struct Tab
     id = 0
     shown = "about:home"
-    title = "Home"
+    title = "Inizio"
     address = ""
     base = ""
     source = ""
@@ -64,7 +65,7 @@ struct Tab
 
 # What is on screen: the current tab's page.
 let shown = HOME         # its address
-let title = "Home"
+let title = "Inizio"
 let address = ""         # what the address field holds
 let base = ""            # what its links are relative to
 let source = ""          # its HTML, for the reader view
@@ -245,8 +246,7 @@ fn begin(target, sent, how)
         blank()
         shown = target
         title = NAMES[target]
-        if target == HOME
-            address = ""
+        address = ""
         return
     pending = {"target": target, "sent": sent, "how": how}
 
@@ -350,7 +350,7 @@ fn load_pending()
         return
     # The page of an error is worth showing, when there is one.
     if reply["status"] >= 400 and trim(body) == ""
-        error = "The server answered with error {reply["status"]}."
+        error = "Il server ha risposto con l'errore {reply["status"]}."
         return
     if what["sent"] == nil and reply["status"] < 400
         remember(reply["url"], [body, reply["url"]])
@@ -775,7 +775,7 @@ fn visit(href)
             target = trim(href)
         navigate(target)
     elif kind != "javascript"
-        status = "Point does not open {kind}: links"
+        status = "Point non apre i link {kind}:"
 
 fn follow(link)
     if starts_with(link, "jw:")
@@ -882,7 +882,7 @@ fn keep_file()
         file = path.join(folder, "{n}-{name}")
     fs.mkdir(folder)
     match os.run("download", [target, file])
-        Ok(_) => good = "Saved in Downloads: " + path.name(file)
+        Ok(_) => good = "Salvato in Scaricati: " + path.name(file)
         Err(message) => status = message
 
 # Whether an address is a torrent: the system opens it, it is not a page.
@@ -1058,31 +1058,39 @@ fn short(text, n)
         return text
     return slice(text, 0, n - 1) + "…"
 
-fn toolbar()
-    let letters = max(4, 80 / len(tabs) - 4)
+# The sidebar, as the system's apps have it: the address, what to do with
+# the page, the places and the tabs.
+fn sidebar()
+    let web = not is_about(shown)
+    row gap: 0
+        search address placeholder: "Cerca o indirizzo", width: SIDE - 24
+        # What Enter presses: unseen, and too blank for the menu "Vai".
+        button " " enter: true, width: 0, height: 0, color: "#00000000" -> go()
     row gap: 4
+        button "" icon: "arrow-left", height: 34, tooltip: "Indietro", enabled: len(back) > 0 -> go_back()
+        button "" icon: "arrow-right", height: 34, tooltip: "Avanti", enabled: len(forward) > 0 -> go_forward()
+        button "" icon: "rotate-cw", height: 34, tooltip: "Ricarica", enabled: web -> reload()
+        button "" icon: "star", height: 34, tooltip: "Segnalibro", selected: marked(shown), enabled: root != nil -> toggle_bookmark()
+        button "" icon: "book-open", height: 34, tooltip: "Lettura", selected: reading, enabled: root != nil -> toggle_reader()
+        button "" icon: "app-window", height: 34, tooltip: "Apri con un altro browser", enabled: web -> full_mode()
+    group
+        button "Inizio" icon: "house", height: 40, selected: shown == HOME -> navigate(HOME)
+        button "Cronologia" icon: "history", height: 40, selected: shown == HISTORY -> navigate(HISTORY)
+        button "Impostazioni" icon: "shield", height: 40, selected: shown == SETTINGS -> navigate(SETTINGS)
+    section "Schede"
+    group
         for i in 0..len(tabs)
             let name = tabs[i].title
             if i == current
                 name = title
-            button short(name, letters) selected: i == current, size: 12, tooltip: name -> select(i)
-        if len(tabs) > 1
-            button "" icon: "x", tooltip: "Close tab" -> close_tab()
-        if len(tabs) < MAX_TABS
-            button "" icon: "plus", tooltip: "New tab" -> new_tab()
-    let web = not is_about(shown)
+            button short(name, 22) icon: "globe", height: 40, selected: i == current -> select(i)
     row gap: 4
-        button "" icon: "arrow-left", tooltip: "Back", enabled: len(back) > 0 -> go_back()
-        button "" icon: "arrow-right", tooltip: "Forward", enabled: len(forward) > 0 -> go_forward()
-        button "" icon: "rotate-cw", tooltip: "Reload", enabled: web -> reload()
-        button "" icon: "house", tooltip: "Home" -> navigate(HOME)
-        input address placeholder: "Address or search", width: 420
-        button "Go" enter: true, style: "primary" -> go()
-        button "" icon: "star", tooltip: "Bookmark", selected: marked(shown), enabled: root != nil -> toggle_bookmark()
-        button "" icon: "book-open", tooltip: "Reader view, with search in the page", selected: reading, enabled: root != nil -> toggle_reader()
-        button "" icon: "app-window", tooltip: "Full mode: open in the system's web browser", enabled: web -> full_mode()
-        button "" icon: "history", tooltip: "History", selected: shown == HISTORY -> navigate(HISTORY)
-        button "{len(stops)}" icon: "shield", tooltip: "Blocked on this page; settings", selected: shown == SETTINGS -> navigate(SETTINGS)
+        if len(tabs) < MAX_TABS
+            button "Nuova scheda" icon: "plus", size: 12, height: 34 -> new_tab()
+        if len(tabs) > 1
+            button "" icon: "x", height: 34, tooltip: "Chiudi scheda" -> close_tab()
+    if web and len(stops) > 0
+        label "Elementi bloccati: {len(stops)}" icon: "shield", size: 12, color: "muted"
 
 fn link_rows(b)
     for line in b.rows
@@ -1124,77 +1132,77 @@ fn reader()
     row gap: 6
         if len(page.all) != len(page.reader)
             if whole
-                button "Reader view" icon: "book-open", size: 12 -> toggle_whole()
+                button "Solo il testo" icon: "book-open", size: 12 -> toggle_whole()
             else
-                button "Show full page" icon: "panels-top-left", size: 12 -> toggle_whole()
-        input needle placeholder: "Find in page", width: 220
-        button "Find" size: 12, enter: true -> find()
-        button "A−" size: 12, tooltip: "Smaller text" -> resize_text(-2)
-        button "A+" size: 12, tooltip: "Larger text" -> resize_text(2)
+                button "Tutta la pagina" icon: "panels-top-left", size: 12 -> toggle_whole()
+        input needle placeholder: "Cerca nella pagina", width: 220
+        button "Cerca" size: 12, enter: true -> find()
+        button "A−" size: 12, tooltip: "Testo più piccolo" -> resize_text(-2)
+        button "A+" size: 12, tooltip: "Testo più grande" -> resize_text(2)
     if found != nil
         blocks = found
         row gap: 8
-            label "{len(blocks)} matching blocks" color: "muted"
-            button "Show all" size: 12 -> clear_find()
+            label "Risultati: {len(blocks)}" color: "muted"
+            button "Mostra tutto" size: 12 -> clear_find()
     if len(page.all) == 0
-        empty "Nothing to read" icon: "file-x", description: "This page has no readable text: it may need JavaScript."
+        empty "Niente da leggere" icon: "file-x", description: "Questa pagina non ha testo da leggere."
     for b in slice(blocks, 0, limit)
         block(b)
     if len(blocks) > limit
         row
-            button "Show more" icon: "chevron-down" -> more()
+            button "Mostra altro" icon: "chevron-down" -> more()
 
 fn home_page()
-    header "Point" description: "The web, light: ads are blocked before they load."
-    section "Bookmarks"
+    header "Inizio" description: "Il web, leggero: la pubblicità è bloccata prima di arrivare."
+    section "Segnalibri"
     if len(bookmarks) == 0
-        empty "No bookmarks yet" icon: "star", description: "Open a page and press the star."
+        empty "Nessun segnalibro" icon: "star", description: "Apri una pagina e premi la stella."
     list
         for b in bookmarks
             item short(b["title"], 80) icon: "star", description: short(b["url"], 90) -> navigate(b["url"])
 
 fn history_page()
-    header "History"
+    header "Cronologia"
     if len(history) == 0
-        empty "No history yet" icon: "history"
+        empty "Nessuna pagina visitata" icon: "history"
     else
         row
-            button "Clear history" icon: "trash-2", size: 12 -> clear_history()
+            button "Cancella cronologia" icon: "trash-2", size: 12 -> clear_history()
     list
         for e in slice(history, 0, limit)
             item short(e["title"], 80) description: short(e["url"], 90) -> navigate(e["url"])
     if len(history) > limit
         row
-            button "Show more" icon: "chevron-down" -> more()
+            button "Mostra altro" icon: "chevron-down" -> more()
 
 fn settings_page()
-    header "Settings"
+    header "Impostazioni"
     if can_script
-        switch javascript text: "JavaScript", description: "Run the scripts of the pages" -> set_javascript()
+        switch javascript text: "JavaScript", description: "Esegue gli script delle pagine" -> set_javascript()
     else
-        label "JavaScript is not available on this system: pages that need it open in full mode." size: 12, color: "muted"
-    label "Extensions" size: 20, weight: "bold"
+        label "JavaScript non è disponibile su questo sistema." size: 12, color: "muted"
+    section "Estensioni"
     for i in 0..len(extensions)
         switch extensions[i].on text: extensions[i].name, description: extensions[i].about -> toggle(i)
-    label "Add yours in " + ext.FOLDER + "/extensions" size: 12, color: "muted"
+    label "Aggiungi le tue in " + ext.FOLDER + "/extensions" size: 12, color: "muted"
 
 # Everything but a drawn page: one column in the middle.
 fn sheet_of_text()
     if pending != nil
-        spinner "Loading…"
+        spinner "Caricamento…"
         label pending["target"] color: "muted"
     elif error != ""
-        alert "Could not open the page" description: error
+        alert "Impossibile aprire la pagina" description: error
         label shown color: "muted"
         row
-            button "Retry" icon: "rotate-cw", style: "primary" -> reload()
+            button "Riprova" icon: "rotate-cw", style: "primary" -> reload()
     elif offer != ""
-        header file_name(offer) description: "This is a file, not a page."
+        header file_name(offer) description: "È un file, non una pagina."
         if saving != ""
-            spinner "Saving…"
+            spinner "Salvataggio…"
         else
             row
-                button "Save to Downloads" icon: "download", style: "primary" -> save_file()
+                button "Salva in Scaricati" icon: "download", style: "primary" -> save_file()
     elif shown == HOME
         home_page()
     elif shown == HISTORY
@@ -1210,18 +1218,21 @@ if len(os.args()) > 0
     go()
 
 view
-    window "Point" width: 1040, height: 760, gap: 8, padding: 12, every: period() -> tick()
-        toolbar()
-        if status != ""
-            alert status tone: "danger"
-        if good != ""
-            alert good tone: "success"
-        if root != nil and not reading and pending == nil
-            canvas width: WIDTH, height: page_height, fill: background, stretch: true
-                for op in ops
-                    draw(op)
-        else
-            row gap: 0, align: "start"
-                spacer 96
-                column width: 760, gap: 10
-                    sheet_of_text()
+    window "Point" width: 1285, height: 760, every: period() -> tick()
+        split padding: 12
+            column width: SIDE, gap: 12
+                sidebar()
+            column gap: 10
+                if status != ""
+                    alert status tone: "danger"
+                if good != ""
+                    alert good tone: "success"
+                if root != nil and not reading and pending == nil
+                    canvas width: WIDTH, height: page_height, fill: background, stretch: true
+                        for op in ops
+                            draw(op)
+                else
+                    row gap: 0, align: "start"
+                        spacer 12
+                        column width: 760, gap: 14
+                            sheet_of_text()

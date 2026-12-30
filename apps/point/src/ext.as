@@ -27,7 +27,7 @@ let AD_PARTS = ["/ads/", "/adserver/", "/advert", "/banners/", "-ad-banner", "/p
 let AD_HIDE = [".ad", ".ads", ".advert", ".advertisement", ".ad-banner", ".ad-container", ".ad-slot", ".adsbygoogle", ".sponsored", ".sponsored-content", "#ad", "#ads", ".taboola", ".outbrain", ".cookie-banner", ".cookie-consent", "#cookie-banner", "#onetrust-banner-sdk", ".newsletter-popup"]
 
 fn built_in()
-    let ads = Extension("Ad blocker", "Ad and tracker hosts, ad boxes and cookie banners")
+    let ads = Extension("Blocco pubblicità", "Pubblicità, tracciamento e avvisi sui cookie")
     for h in AD_HOSTS
         ads.hosts[h] = true
     ads.parts = AD_PARTS
@@ -88,7 +88,7 @@ fn load()
         if let Ok(off) = json.parse(text)
             if type_of(off) == "list"
                 for ext in found
-                    ext.on = not contains(off, ext.name)
+                    ext.on = not contains(off, ext.name) and not (ext.name == "Blocco pubblicità" and contains(off, "Ad blocker"))
     return found
 
 fn save(extensions)
