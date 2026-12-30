@@ -97,6 +97,11 @@ link `magnet:` o un `.torrent` passa all'app Torrent con
 `os.run("open", [indirizzo])`, che nelle app justScript apre un indirizzo
 `http`, `https` o `magnet` con il programma del sistema (servizio
 `just.open`).
+
+È installata anche **just web** (cartella `web/` della stessa repo, in
+`rootfs/apps/justweb.{asp,info,qoi}`), un browser che disegna le pagine con
+CSS e JavaScript. È un esperimento: i link del sistema restano a Point. Il suo
+pulsante a finestra apre la pagina con Firefox, se è installato.
 Nelle finestre justScript Invio in un campo preme il pulsante con il testo
 che gli sta accanto nella stessa `row` (se è attivo e non `danger`), Ctrl+A
 seleziona tutto il campo e PagSu/PagGiù scorrono la pagina anche mentre si

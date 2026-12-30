@@ -82,6 +82,7 @@ pub enum UiKind {
     Toast = 39,
     Tabs = 40,
     Calendar = 41,
+    Canvas = 42,
 }
 
 /// Type of an element's positional argument.
@@ -154,11 +155,11 @@ const fn retired(kind: UiKind, name: &'static str, arg: Arg, event: Event, inste
 use Arg::{None as NoArg, Optional, Required};
 
 /// Indexed by `UiKind as usize`.
-pub const KINDS: [KindSpec; 42] = [
+pub const KINDS: [KindSpec; 43] = [
     kind(UiKind::Window, "window", true, Optional(ArgType::Text), Event::Press, "the app's window (just UI AppWindow): the content on a glass panel; its handler runs every `every` milliseconds"),
     kind(UiKind::Column, "column", true, NoArg, Event::None, "stacks children vertically"),
     kind(UiKind::Row, "row", true, NoArg, Event::None, "places children side by side"),
-    kind(UiKind::Label, "label", false, Required(ArgType::Text), Event::None, "a piece of text"),
+    kind(UiKind::Label, "label", false, Required(ArgType::Text), Event::Press, "a piece of text"),
     kind(
         UiKind::Button,
         "button",
@@ -309,11 +310,12 @@ pub const KINDS: [KindSpec; 42] = [
         Event::Change,
         "a month to pick a day from: the value is the day, \"2026-12-07\" (just UI CalendarHeader and MonthGrid)",
     ),
+    kind(UiKind::Canvas, "canvas", true, NoArg, Event::None, "a surface where each child is placed at its own `x`, `y` (a `column` with `fill` is a rectangle)"),
 ];
 
 impl UiKind {
-    pub const ALL: [UiKind; 42] = {
-        let mut all = [UiKind::Window; 42];
+    pub const ALL: [UiKind; 43] = {
+        let mut all = [UiKind::Window; 43];
         let mut i = 0;
         while i < KINDS.len() {
             all[i] = KINDS[i].kind;
@@ -438,6 +440,11 @@ pub enum Attr {
     Tone = 38,
     Digits = 39,
     Every = 40,
+    Enter = 41,
+    X = 42,
+    Y = 43,
+    Fit = 44,
+    Serif = 45,
 }
 
 /// Value type of an attribute.
@@ -498,6 +505,7 @@ const fn retired_attr(attr: Attr, name: &'static str, ty: AttrType, why: &'stati
 use UiKind as K;
 
 const CONTAINERS: u64 = kinds(&[
+    K::Canvas,
     K::Window,
     K::Column,
     K::Row,
@@ -561,13 +569,26 @@ pub fn styles_of(kind: UiKind) -> &'static [&'static str] {
 }
 
 /// Indexed by `Attr as usize`.
-pub const ATTRS: [AttrSpec; 41] = [
+pub const ATTRS: [AttrSpec; 46] = [
     attr(Attr::Width, "width", LENGTH, CONTAINERS | BOXES, "fixed width in points (initial width for `window`)"),
     attr(
         Attr::Height,
         "height",
         LENGTH,
-        kinds(&[K::Window, K::Column, K::Row, K::Card, K::Scroll, K::Button, K::Image, K::Input, K::Progress, K::Split, K::Widget]),
+        kinds(&[
+            K::Window,
+            K::Canvas,
+            K::Column,
+            K::Row,
+            K::Card,
+            K::Scroll,
+            K::Button,
+            K::Image,
+            K::Input,
+            K::Progress,
+            K::Split,
+            K::Widget,
+        ]),
         "fixed height in points (maximum height for `scroll`, initial height for `window`)",
     ),
     attr(Attr::Padding, "padding", SPACING, CONTAINERS | kinds(&[K::Button]), "space between the border and the content"),
@@ -614,7 +635,13 @@ pub const ATTRS: [AttrSpec; 41] = [
     attr(Attr::Weight, "weight", AttrType::Choice(WEIGHTS), kinds(&[K::Label, K::Button]), "font weight"),
     attr(Attr::Italic, "italic", AttrType::Bool, kinds(&[K::Label]), "italic text"),
     attr(Attr::Mono, "mono", AttrType::Bool, kinds(&[K::Label, K::Input]), "monospaced font"),
-    attr(Attr::Wrap, "wrap", AttrType::Bool, kinds(&[K::Label]), "wrap long text (true by default)"),
+    attr(
+        Attr::Wrap,
+        "wrap",
+        AttrType::Bool,
+        kinds(&[K::Row, K::Label]),
+        "wrap long text (on by default on a label); on a row, continue on the next line (off by default)",
+    ),
     attr(
         Attr::Icon,
         "icon",
@@ -694,6 +721,7 @@ pub const ATTRS: [AttrSpec; 41] = [
         "stretch",
         AttrType::Bool,
         kinds(&[
+            K::Canvas,
             K::Column,
             K::Row,
             K::Card,
@@ -708,7 +736,7 @@ pub const ATTRS: [AttrSpec; 41] = [
             K::List,
             K::Tabs,
         ]),
-        "fill the available width",
+        "fill the available width (a `canvas`: at least the visible height)",
     ),
     attr(
         Attr::Open,
@@ -766,6 +794,23 @@ pub const ATTRS: [AttrSpec; 41] = [
         kinds(&[K::Window]),
         "calls the window's `->` handler every this many milliseconds (0: never): a clock, a metronome, a timer",
     ),
+    attr(
+        Attr::Enter,
+        "enter",
+        AttrType::Bool,
+        kinds(&[K::Button]),
+        "pressing Enter in a field of the same row, or of the nearest container around both, clicks this button",
+    ),
+    attr(Attr::X, "x", LENGTH, kinds(&[K::Label, K::Column, K::Image, K::Button, K::Input]), "distance from the left of the `canvas`"),
+    attr(Attr::Y, "y", LENGTH, kinds(&[K::Label, K::Column, K::Image, K::Button, K::Input]), "distance from the top of the `canvas`"),
+    attr(
+        Attr::Fit,
+        "fit",
+        AttrType::Choice(&["cover", "contain"]),
+        kinds(&[K::Image]),
+        "with width and height: crop to fill the box (default) or show the whole picture inside it",
+    ),
+    attr(Attr::Serif, "serif", AttrType::Bool, kinds(&[K::Label]), "serif font, regular or bold"),
 ];
 
 /// A value about to be assigned to an attribute, independent of the VM's
@@ -804,8 +849,8 @@ pub enum AttrValue {
 }
 
 impl Attr {
-    pub const ALL: [Attr; 41] = {
-        let mut all = [Attr::Width; 41];
+    pub const ALL: [Attr; 46] = {
+        let mut all = [Attr::Width; 46];
         let mut i = 0;
         while i < ATTRS.len() {
             all[i] = ATTRS[i].attr;

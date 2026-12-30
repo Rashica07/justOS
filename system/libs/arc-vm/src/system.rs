@@ -110,6 +110,20 @@ pub trait System {
         Err(self.missing("running programs"))
     }
 
+    /// Opens a web address in a window of the system's web engine, without
+    /// waiting for it to close.
+    fn webview(&mut self, url: &str) -> Result<(), String> {
+        let _ = url;
+        Err(self.missing("web windows"))
+    }
+
+    /// How wide a label draws `text` at `size` points; `None` when this
+    /// system does not know its fonts.
+    fn text_width(&mut self, text: &str, size: f64, weight: &str) -> Option<f64> {
+        let _ = (text, size, weight);
+        None
+    }
+
     /// Shows a notification; returns its id.
     fn notify(&mut self, app_title: &str, app_id: &str, summary: &str, body: &str) -> Result<u32, String> {
         let _ = (app_title, app_id, summary, body);
@@ -236,6 +250,37 @@ impl System for StdSystem {
             stdout: String::from_utf8_lossy(&out.stdout).into_owned(),
             stderr: String::from_utf8_lossy(&out.stderr).into_owned(),
         })
+    }
+
+    #[cfg(feature = "gui")]
+    fn text_width(&mut self, text: &str, size: f64, weight: &str) -> Option<f64> {
+        Some(crate::gui::text_width(text, size as f32, weight) as f64)
+    }
+
+    fn webview(&mut self, url: &str) -> Result<(), String> {
+        if !(url.starts_with("https://") || url.starts_with("http://")) {
+            return Err(format!("{url}: not a web address"));
+        }
+        // The helper named by ARC_WEBVIEW, or the one next to this program, or
+        // on PATH (`cargo install` puts it there).
+        let name = if cfg!(windows) { "arc-webview.exe" } else { "arc-webview" };
+        let helper = std::env::var_os("ARC_WEBVIEW")
+            .map(std::path::PathBuf::from)
+            .or_else(|| {
+                let beside = std::env::current_exe().ok().map(|e| e.with_file_name(name));
+                let path = std::env::var_os("PATH").unwrap_or_default();
+                beside.into_iter().chain(std::env::split_paths(&path).map(|dir| dir.join(name))).find(|p| p.is_file())
+            })
+            .filter(|p| p.is_file())
+            .ok_or_else(|| format!("{name} is not installed (see tools/arc-webview)"))?;
+        let mut child = std::process::Command::new(&helper)
+            .arg(url)
+            .stdin(std::process::Stdio::null())
+            .spawn()
+            .map_err(|e| format!("{}: {e}", helper.display()))?;
+        // Reap it when its window is closed.
+        std::thread::spawn(move || child.wait());
+        Ok(())
     }
 
     fn notify(&mut self, app_title: &str, app_id: &str, summary: &str, body: &str) -> Result<u32, String> {

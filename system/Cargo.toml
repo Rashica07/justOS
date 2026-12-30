@@ -21,6 +21,8 @@ justtorrent = { path = "libs/justtorrent" }
 justui = { path = "libs/justui" }
 justdrv = { path = "libs/justdrv" }
 justrt = { path = "libs/justrt" }
+justjs = { path = "libs/justjs" }
+justwebp = { path = "libs/justwebp" }
 justusb = { path = "libs/justusb" }
 justvirtio = { path = "libs/justvirtio" }
 justscsi = { path = "libs/justscsi" }

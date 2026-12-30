@@ -40,9 +40,18 @@ pub(super) fn call(vm: &mut Vm, name: &str, args: &[Value]) -> Result<Value, Str
         Some(other) => Some(other.to_string()),
     };
     Ok(match vm.system.http(&method, url, body.as_deref(), &header_list) {
-        Ok((status, body, headers)) => {
+        Ok((status, body, mut headers)) => {
+            let end = match headers.iter().position(|(k, _)| k == ":url") {
+                Some(at) => headers.remove(at).1,
+                None => url.to_string(),
+            };
             let headers = headers.into_iter().map(|(k, v)| (crate::value::MapKey::Str(k.into()), Value::str(&v))).collect();
-            vm.ok(super::record([("status", Value::Int(status)), ("body", Value::str(&body)), ("headers", Value::map(headers))]))
+            vm.ok(super::record([
+                ("status", Value::Int(status)),
+                ("body", Value::str(&body)),
+                ("headers", Value::map(headers)),
+                ("url", Value::str(&end)),
+            ]))
         }
         Err(e) => vm.err(e),
     })
@@ -54,20 +63,56 @@ use crate::system::Response;
 /// The request through `ureq` ([`StdSystem`](crate::system::StdSystem)).
 #[cfg(feature = "net")]
 pub(crate) fn send(method: &str, url: &str, body: Option<&str>, headers: &[(String, String)]) -> Result<Response, String> {
-    use std::io::Read;
+    let (status, bytes, headers) = send_bytes(method, url, body, headers)?;
+    Ok((status, String::from_utf8_lossy(&bytes).into_owned(), headers))
+}
+
+/// The agent for `url`'s proxy. One per proxy, kept for the life of the
+/// program: its cookie jar (in memory only) is what keeps a login.
+#[cfg(feature = "net")]
+fn agent_for(url: &str) -> Result<ureq::Agent, String> {
+    use std::sync::Mutex;
+    static AGENTS: Mutex<Vec<(Option<String>, ureq::Agent)>> = Mutex::new(Vec::new());
+    let proxy = proxy_for(url, |name| std::env::var(name).ok());
+    let mut agents = AGENTS.lock().map_err(|_| "the HTTP client is unusable".to_owned())?;
+    if let Some((_, agent)) = agents.iter().find(|(p, _)| *p == proxy) {
+        return Ok(agent.clone());
+    }
+    let agent = new_agent(proxy.as_deref())?;
+    agents.push((proxy, agent.clone()));
+    Ok(agent)
+}
+
+#[cfg(feature = "net")]
+fn new_agent(proxy: Option<&str>) -> Result<ureq::Agent, String> {
     use std::time::Duration;
-    /// Larger responses are an error rather than exhausting memory.
-    const MAX_BODY: u64 = 64 << 20;
-    let mut agent = ureq::AgentBuilder::new()
+    let mut builder = ureq::AgentBuilder::new()
         .timeout_connect(Duration::from_secs(15))
         .timeout(Duration::from_secs(60))
         .user_agent(concat!("ArcScript/", env!("CARGO_PKG_VERSION")));
-    if let Some(proxy) = proxy_for(url, |name| std::env::var(name).ok()) {
-        agent = agent.proxy(ureq::Proxy::new(&proxy).map_err(|e| format!("proxy {proxy}: {e}"))?);
+    if let Some(proxy) = proxy {
+        builder = builder.proxy(ureq::Proxy::new(proxy).map_err(|e| format!("proxy {proxy}: {e}"))?);
     }
-    let agent = agent.build();
+    Ok(builder.build())
+}
+
+/// Like [`send`], with the body as received: pictures are not text.
+#[cfg(feature = "net")]
+#[allow(clippy::type_complexity)]
+pub(crate) fn send_bytes(
+    method: &str,
+    url: &str,
+    body: Option<&str>,
+    headers: &[(String, String)],
+) -> Result<(i64, Vec<u8>, Vec<(String, String)>), String> {
+    use std::io::Read;
+    /// Larger responses are an error rather than exhausting memory.
+    const MAX_BODY: u64 = 64 << 20;
+    // An empty `Cookie` header: none is sent, and none that comes back is kept.
+    let anonymous = headers.iter().any(|(k, v)| k.eq_ignore_ascii_case("cookie") && v.is_empty());
+    let agent = if anonymous { new_agent(proxy_for(url, |name| std::env::var(name).ok()).as_deref())? } else { agent_for(url)? };
     let mut request = agent.request(method, url);
-    for (k, v) in headers {
+    for (k, v) in headers.iter().filter(|(k, v)| !(k.eq_ignore_ascii_case("cookie") && v.is_empty())) {
         request = request.set(k, v);
     }
     let result = match body {
@@ -79,14 +124,16 @@ pub(crate) fn send(method: &str, url: &str, body: Option<&str>, headers: &[(Stri
         Err(ureq::Error::Transport(t)) => return Err(t.to_string()),
     };
     let status = i64::from(response.status());
-    let headers =
+    let mut headers: Vec<(String, String)> =
         response.headers_names().into_iter().filter_map(|n| response.header(&n).map(|v| (n.to_ascii_lowercase(), v.to_owned()))).collect();
+    // Where the redirects ended; not a real header name.
+    headers.push((":url".into(), response.get_url().to_owned()));
     let mut bytes = Vec::new();
     response.into_reader().take(MAX_BODY + 1).read_to_end(&mut bytes).map_err(|e| format!("{url}: {e}"))?;
     if bytes.len() as u64 > MAX_BODY {
         return Err(format!("{url}: response larger than 64 MB"));
     }
-    Ok((status, String::from_utf8_lossy(&bytes).into_owned(), headers))
+    Ok((status, bytes, headers))
 }
 
 #[cfg(all(feature = "std", not(feature = "net")))]

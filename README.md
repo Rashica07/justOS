@@ -113,7 +113,8 @@ the [roadmap](docs/roadmap.md).
 
 ## Build it
 
-You need Rust (`rustup`), `nasm` and `qemu-system-x86_64`.
+You need Rust (`rustup`), `nasm`, `clang`, musl's development files
+(Debian/Ubuntu: `musl-dev`) and `qemu-system-x86_64`.
 
 ```sh
 git clone https://github.com/justapps-it/justOS.git

@@ -36,6 +36,11 @@ import os
 
 SANS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Allo.ttf")
 DEJAVU = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+# The signs that font lacks too.
+DEJAVU_SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+# Web pages only: the serif that stands for Times (gen_webfonts.py).
+SERIF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "LiberationSerif-Regular.ttf")
+SERIF_BOLD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "LiberationSerif-Bold.ttf")
 # Allo has no Arabic letters: they come from Noto Sans Arabic (Debian's
 # fonts-noto-core). The terminal's font has its own.
 NOTO_ARABIC = "/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf"
@@ -64,8 +69,9 @@ VOWELS = {chr(c) for c in range(0x064B, 0x0657)} | {"\u0670"}
 # signs. (`world` in system/libs/justgfx/src/extra.rs.)
 WORLD = [chr(c) for r in (
     (0x00A1, 0x017F), (0x018F, 0x018F), (0x01A0, 0x01A1), (0x01AF, 0x01B0),
-    (0x01CD, 0x01DC), (0x01E6, 0x01E7), (0x01FC, 0x01FF), (0x0218, 0x021B), (0x0259, 0x0259),
-    (0x02BB, 0x02BC), (0x02C6, 0x02C7), (0x02D8, 0x02DD),
+    (0x01CD, 0x01DC), (0x01E6, 0x01E7), (0x01FC, 0x01FF), (0x0218, 0x021B),
+    (0x0250, 0x02AF),                                       # phonetic letters
+    (0x02BB, 0x02BC), (0x02C6, 0x02CC), (0x02D0, 0x02D1), (0x02D8, 0x02DD),
     (0x0300, 0x0304), (0x0306, 0x030C), (0x031B, 0x031B), (0x0323, 0x0323), (0x0326, 0x0328),
     (0x0370, 0x03FF), (0x0400, 0x045F), (0x0490, 0x052F), (0x1E02, 0x1E03), (0x1E9E, 0x1EF9),
     (0x2010, 0x2015), (0x2018, 0x2022), (0x2026, 0x2026), (0x2030, 0x2033), (0x2039, 0x203A), (0x2044, 0x2044),
@@ -75,6 +81,10 @@ WORLD = [chr(c) for r in (
     (0x25A0, 0x25A1), (0x25AA, 0x25AB), (0x25B2, 0x25B2), (0x25B6, 0x25B6), (0x25BC, 0x25BC), (0x25C0, 0x25C0),
     (0x25C6, 0x25C7), (0x25CB, 0x25CB), (0x25CF, 0x25CF), (0x2605, 0x2606), (0x2660, 0x2667), (0x266A, 0x266F),
     (0x2713, 0x2717),
+    # Signs web pages use for menus, arrows and notes.
+    (0x2139, 0x2139), (0x2196, 0x2199), (0x21A9, 0x21AA), (0x22EE, 0x22EF), (0x2318, 0x2318), (0x24D8, 0x24D8),
+    (0x25B8, 0x25B8), (0x25BE, 0x25BE), (0x25C2, 0x25C2), (0x2630, 0x2630), (0x2665, 0x2665), (0x2699, 0x2699),
+    (0x26A0, 0x26A0), (0x2709, 0x2709), (0x2794, 0x2794),
 ) for c in range(r[0], r[1] + 1)]
 ACCENTS = {chr(c) for c in range(0x0300, 0x0370)}
 
@@ -134,7 +144,7 @@ def render(path, size, chars, weight=None, optical=None):
     own = chars is WORLD
     font = load(path, size, weight, optical, ImageFont.Layout.BASIC if own else None)
     others = [ImageFont.truetype(p, size, layout_engine=ImageFont.Layout.BASIC)
-              for p in (NOTO_BOLD if (weight or 400) >= 560 else NOTO, DEJAVU)]
+              for p in (NOTO_BOLD if (weight or 400) >= 560 else NOTO, DEJAVU, DEJAVU_SANS)]
     noto = ImageFont.truetype(NOTO_ARABIC_BOLD if (weight or 400) >= 560 else NOTO_ARABIC, size, layout_engine=ImageFont.Layout.BASIC)
     ascent, descent = font.getmetrics()
     glyphs = []

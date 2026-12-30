@@ -269,10 +269,20 @@ impl Fonts {
         if face >= self.faces.len() {
             return 0;
         }
-        self.draw_face(c, face, x, y, s, color)
+        self.draw_face(c, face, x, y, s, color, false)
     }
 
-    fn draw_face(&self, c: &mut Canvas, index: usize, x: i32, y: i32, s: &str, color: u32) -> i32 {
+    /// [`Fonts::face_draw`] leaning to the right: the italic of faces that
+    /// have none of their own. Advances stay as they are.
+    pub fn face_draw_slanted(&self, c: &mut Canvas, face: usize, x: i32, y: i32, s: &str, color: u32) -> i32 {
+        if face >= self.faces.len() {
+            return 0;
+        }
+        self.draw_face(c, face, x, y, s, color, true)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn draw_face(&self, c: &mut Canvas, index: usize, x: i32, y: i32, s: &str, color: u32, slant: bool) -> i32 {
         let face = &self.faces[index];
         let base = y + face.ascent as i32;
         let sharp = self.sharp_face(index, c.scale());
@@ -287,10 +297,10 @@ impl Fonts {
             if let Some((f, i)) = place {
                 let sharp = f.sharp_face(i, c.scale());
                 if rtl::mark(ch) || extra::accent(ch) {
-                    f.glyph(c, sharp, ch, &g, (pen - last / 2 - g.x as i32 - g.w as i32 / 2, base), color);
+                    f.glyph(c, sharp, ch, &g, (pen - last / 2 - g.x as i32 - g.w as i32 / 2, base), color, slant);
                     return;
                 }
-                f.glyph(c, sharp, ch, &g, (pen, base), color);
+                f.glyph(c, sharp, ch, &g, (pen, base), color, slant);
                 last = g.advance as i32;
                 pen += last;
                 return;
@@ -301,7 +311,7 @@ impl Fonts {
                     e.draw(c, ch, pen + 1, y + (face.line as i32 - size) / 2, size);
                 }
             } else {
-                self.glyph(c, sharp, ch, &g, (pen, base), color);
+                self.glyph(c, sharp, ch, &g, (pen, base), color, slant);
             }
             last = g.advance as i32;
             pen += last;
@@ -316,14 +326,23 @@ impl Fonts {
 
     /// Draws one letter with its origin at `at` (in units): from the sharp
     /// face if there is one, else `g`.
-    fn glyph(&self, c: &mut Canvas, sharp: Option<(&Fonts, &Face)>, ch: char, g: &Glyph, at: (i32, i32), color: u32) {
+    #[allow(clippy::too_many_arguments)]
+    fn glyph(&self, c: &mut Canvas, sharp: Option<(&Fonts, &Face)>, ch: char, g: &Glyph, at: (i32, i32), color: u32, slant: bool) {
         let (pen, base) = at;
         if let Some((atlas, hi)) = sharp {
             if let Some(h) = Self::find(hi, ch) {
                 if h.w > 0 {
                     if let Some(mask) = atlas.mask(&h) {
                         let k = c.scale();
-                        c.draw_mask_px(mask, h.w as i32, h.h as i32, pen * k + h.x as i32, base * k + h.y as i32, color);
+                        let (x, top) = (pen * k + h.x as i32, base * k + h.y as i32);
+                        if slant {
+                            for (row, line) in mask.chunks_exact(h.w as usize).enumerate() {
+                                let y = top + row as i32;
+                                c.draw_mask_px(line, h.w as i32, 1, x + (base * k - y) / 5, y, color);
+                            }
+                        } else {
+                            c.draw_mask_px(mask, h.w as i32, h.h as i32, x, top, color);
+                        }
                     }
                 }
                 return;
@@ -331,7 +350,15 @@ impl Fonts {
         }
         if g.w > 0 {
             if let Some(mask) = self.mask(g) {
-                c.draw_mask(mask, g.w as i32, g.h as i32, pen + g.x as i32, base + g.y as i32, color);
+                let (x, top) = (pen + g.x as i32, base + g.y as i32);
+                if slant {
+                    for (row, line) in mask.chunks_exact(g.w as usize).enumerate() {
+                        let y = top + row as i32;
+                        c.draw_mask(line, g.w as i32, 1, x + (base - y) / 5, y, color);
+                    }
+                } else {
+                    c.draw_mask(mask, g.w as i32, g.h as i32, x, top, color);
+                }
             }
         }
     }
@@ -435,7 +462,7 @@ impl Fonts {
     /// Draws `s` with its top-left corner at (`x`, `y`). Returns the width.
     pub fn draw(&self, c: &mut Canvas, font: Font, x: i32, y: i32, s: &str, color: u32) -> i32 {
         let s = &*justlang::tr(s);
-        self.draw_face(c, self.index(font), x, y, s, color)
+        self.draw_face(c, self.index(font), x, y, s, color, false)
     }
 
     /// Draws `s` centred horizontally on `cx`.
@@ -520,7 +547,7 @@ impl Fonts {
         let (from, index): (&Fonts, usize) = place.unwrap_or((self, index));
         let ch = if rtl::ours(ch) { rtl::alone(ch) } else { ch };
         let Some(g) = Self::exact(&from.faces[index], ch) else { return false };
-        from.glyph(c, from.sharp_face(index, c.scale()), ch, &g, (x, base), color);
+        from.glyph(c, from.sharp_face(index, c.scale()), ch, &g, (x, base), color, false);
         true
     }
 }
