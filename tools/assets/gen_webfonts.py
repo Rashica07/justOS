@@ -7,9 +7,11 @@ when a window draws one. The format is that of fonts.bin; each face's size
 field is the pixel size, plus 0x1000 for bold (Fonts::double_sizes: text on a
 screen with two pixels per unit comes from the face of twice the size, when
 the atlas has it).
+The file is compressed with gzip: a quarter of the size.
 
 Usage: tools/assets/gen_webfonts.py [output]
 """
+import gzip
 import os
 import struct
 import sys
@@ -52,7 +54,7 @@ def render(path, size, weight, text=TEXT):
 
 
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join("rootfs", "system", "gui", "web.bin")
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join("rootfs", "system", "gui", "web.bin.gz")
     faces = [(size, bit, path, weight) for bit, path, weight in WEIGHTS for size in SIZES]
     header = b"JFNT" + struct.pack("<HH", 1, len(faces))
     tables, data = bytearray(), bytearray()
@@ -66,7 +68,7 @@ def main():
             data += mask
     blob = header + bytes(tables) + bytes(data)
     with open(out, "wb") as f:
-        f.write(blob)
+        f.write(gzip.compress(blob, 9, mtime=0))
     print(f"{out}: {len(faces)} faces, {len(blob)} bytes")
 
 

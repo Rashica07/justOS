@@ -2409,7 +2409,7 @@ fn web_fonts() -> Option<&'static Fonts> {
     // Registers who reads the letters of other languages, before the first
     // text is measured: a page is laid out before its window opens.
     let _ = justui::fonts();
-    let data = justrt::fs::read("sys:/system/gui/web.bin").ok()?;
+    let data = justzip::gunzip(&justrt::fs::read("sys:/system/gui/web.bin.gz").ok()?)?;
     let data: &'static [u8] = Box::leak(data.into_boxed_slice());
     let mut fonts = Fonts::parse(data)?;
     fonts.double_sizes();

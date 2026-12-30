@@ -242,7 +242,7 @@ completo nella sezione Allo qui sopra).
 
 ## Caratteri delle pagine web
 
-`rootfs/system/gui/web.bin` contiene i glifi di Allo (SIL Open Font License,
+`rootfs/system/gui/web.bin.gz` contiene i glifi di Allo (SIL Open Font License,
 in `tools/assets/fonts`), di DejaVu Sans Mono (per il codice, licenza nella
 sezione sopra) e di Liberation Serif (il carattere con le grazie, predefinito
 delle pagine) alle grandezze usate dalle pagine web, rasterizzati da
