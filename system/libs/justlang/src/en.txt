@@ -6939,3 +6939,9 @@ Downloads with BitTorrent: magnet links and .torrent files.
 
 Per aprirlo, installa Torrent dal Negozio.
 Install Torrent from the Store to open this.
+
+I siti vedono questo PC come
+Websites see this PC as
+
+Dal prossimo avvio del browser
+From the browser's next start

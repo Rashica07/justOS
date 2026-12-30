@@ -1007,6 +1007,12 @@ pub(crate) fn current_is_script() -> bool {
     PROCS.lock().get(&pid).is_some_and(|p| is_script(p.exe.name()))
 }
 
+/// Whether the calling process is Point, the browser.
+fn current_is_point() -> bool {
+    let pid = task::current_pid();
+    PROCS.lock().get(&pid).is_some_and(|p| p.exe.name().eq_ignore_ascii_case("justbrowse.asp"))
+}
+
 /// Ends the calling process. With other threads still running, they are
 /// told to stop; the last one out frees the address space.
 pub(crate) fn terminate(code: i64) -> ! {
@@ -2812,6 +2818,12 @@ fn http_request(req: &[u8]) -> Result<Vec<u8>, Error> {
     let all = pairs.len();
     pairs.retain(|(k, _)| !k.eq_ignore_ascii_case(sys::HTTP_NO_FOLLOW));
     let follow = pairs.len() == all;
+    // Point names the system chosen in Impostazioni, not itself.
+    let agent = current_is_point().then(crate::gui::settings::point_agent);
+    if let Some(a) = &agent {
+        pairs.retain(|(k, _)| !k.eq_ignore_ascii_case("user-agent"));
+        pairs.push(("User-Agent", a));
+    }
     let body = &req[split + 2..];
     let request = crate::net::http::Request { method, url, headers: &pairs, body: (!body.is_empty() || method != "GET").then_some(body) };
     let send = if follow { crate::net::http::fetch } else { crate::net::http::fetch_one };
@@ -2820,7 +2832,11 @@ fn http_request(req: &[u8]) -> Result<Vec<u8>, Error> {
     if let Some(to) = res.header("location").filter(|_| !follow).and_then(|l| res.url.join(l)) {
         out.extend_from_slice(alloc::format!("{}: {to}\n", sys::HTTP_NEXT).as_bytes());
     }
-    for (k, v) in &res.headers {
+    if let Some(a) = &agent {
+        out.extend_from_slice(alloc::format!("{}: {a}\n", sys::HTTP_AGENT).as_bytes());
+    }
+    // `justos-…` is what this system says, never the server.
+    for (k, v) in res.headers.iter().filter(|(k, _)| !k.to_ascii_lowercase().starts_with("justos-")) {
         out.extend_from_slice(k.as_bytes());
         out.extend_from_slice(b": ");
         out.extend_from_slice(v.as_bytes());

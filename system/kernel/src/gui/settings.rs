@@ -97,6 +97,8 @@ pub struct Settings {
     pub features: String,
     /// The language of the interface (and of the programs that follow it).
     pub language: justlang::Lang,
+    /// What websites take this computer for ([`justshell::webid::NAMES`]).
+    pub web_as: usize,
 }
 
 impl Default for Settings {
@@ -139,6 +141,7 @@ impl Default for Settings {
             profiles: Vec::new(),
             features: String::new(),
             language: justlang::Lang::En,
+            web_as: 0,
         }
     }
 }
@@ -263,6 +266,7 @@ fn load() -> Settings {
             "welcomed" => s.welcomed = v == "yes",
             "bar" => s.bar_autohide = v == "autohide",
             "profiles" => s.profiles = v.split(',').map(str::trim).filter(|p| !p.is_empty()).map(String::from).collect(),
+            "web-as" => s.web_as = justshell::webid::index(v),
             "features" => s.features = String::from(v),
             "language" => language = justlang::Lang::from_code(v),
             k if k.starts_with("open-") => s.open_with.push((String::from(&k[5..]), String::from(v.trim()))),
@@ -293,17 +297,57 @@ pub fn get() -> Settings {
             input::set_layout(s.layout);
         }
         crate::dev::audio::set_volume(s.volume);
+        // Files that an update of the system may have put back.
+        if s.web_as != 0 {
+            tell_browsers(s.web_as);
+        }
         apply(&s);
         *cur = Some(s);
     }
     cur.clone().unwrap()
 }
 
+/// The name of a choice of `web_as`.
+fn web_key(i: usize) -> &'static str {
+    justshell::webid::NAMES.get(i).unwrap_or(&justshell::webid::NAMES[0]).0
+}
+
+/// Point's `User-Agent`.
+pub fn point_agent() -> String {
+    justshell::webid::point(web_key(get().web_as))
+}
+
+/// Writes what the Linux browsers read when they start: Firefox its
+/// preferences, Chromium one more argument.
+fn tell_browsers(web_as: usize) {
+    let key = web_key(web_as);
+    let read = |p: &str| fs::abs(p).and_then(|p| fs::read_file(&p)).ok().and_then(|b| String::from_utf8(b).ok()).unwrap_or_default();
+    let write = |p: &str, text: String| {
+        if read(p) != text {
+            if let Err(e) = fs::abs(p).and_then(|p| fs::write_file(&p, text.as_bytes())) {
+                crate::warn!("gui", "cannot write {p}: {e}");
+            }
+        }
+    };
+    let ini = read("sys:/usr/lib/firefox-esr/application.ini");
+    let version = justshell::webid::firefox_version(&ini).unwrap_or("153");
+    const FIREFOX: &str = "sys:/etc/firefox-esr/justos.js";
+    write(FIREFOX, justshell::webid::firefox(&read(FIREFOX), key, version));
+    if let Ok(dir) = fs::abs("sys:/etc/chromium.d") {
+        let _ = fs::make_dir(&dir);
+    }
+    write("sys:/etc/chromium.d/justos", justshell::webid::chromium(key));
+}
+
 /// Changes the settings, applies them and writes them to disk.
 pub fn update(f: impl FnOnce(&mut Settings)) {
     let _guard = UPDATE_LOCK.lock();
     let mut s = get();
+    let web_as = s.web_as;
     f(&mut s);
+    if s.web_as != web_as {
+        tell_browsers(s.web_as);
+    }
     // Only when it changes: else any setting would undo Alt+Shift.
     if input::chosen_layout() != s.layout {
         input::set_layout(s.layout);
@@ -378,6 +422,9 @@ pub fn update(f: impl FnOnce(&mut Settings)) {
     }
     if !s.profiles.is_empty() {
         text.push_str(&format!("profiles={}\n", clean(&s.profiles.join(","))));
+    }
+    if s.web_as != 0 {
+        text.push_str(&format!("web-as={}\n", web_key(s.web_as)));
     }
     if !s.features.is_empty() {
         text.push_str(&format!("features={}\n", clean(&s.features)));

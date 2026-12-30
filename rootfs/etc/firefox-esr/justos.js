@@ -8,7 +8,8 @@ pref("browser.download.useDownloadDir", true);
 pref("browser.download.folderList", 2);
 pref("browser.download.dir", "/home/Scaricati");
 
-// Websites see a Windows PC: download pages (programs, drivers, games)
+// Websites see a Windows PC, unless Impostazioni says another system
+// (justOS then rewrites these four lines): download pages (programs, drivers, games)
 // then offer their Windows version, which runs here with Wine, instead of
 // a Linux one that would rarely install. The version in it must follow
 // Firefox's own (rootfs/../LINUX_PKGS: firefox-esr 153), so that sites

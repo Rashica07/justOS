@@ -26,7 +26,8 @@ import store
 let WIDTH = 1000.0
 let HEIGHT = 640.0
 let TALLEST = 100000.0   # the runtime's limit for a length; longer pages are cut
-let AGENT = "Mozilla/5.0 (compatible) Point/0.2 (justOS)"
+# justOS puts the system chosen in its Settings here, and says so in the reply.
+let AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Point/0.2"
 let HOME = "about:home"
 let HISTORY = "about:history"
 let SETTINGS = "about:settings"
@@ -337,6 +338,7 @@ fn load_pending()
             error = message
             return
         Ok(r) => reply = r
+    AGENT = get(reply["headers"], "justos-agent").unwrap_or(AGENT)
     let kind = trim(split(header_of(reply, "content-type") + ";", ";")[0])
     let body = reply["body"]
     if starts_with(header_of(reply, "content-disposition"), "attachment")
@@ -594,7 +596,7 @@ fn run_script(code, name)
 
 # Runs the page's scripts, in order, on a copy of the page in the sandbox.
 fn run_page()
-    match js.eval(pagejs.CODE)
+    match js.eval(replace(pagejs.CODE, "'AGENT'", quote(AGENT)))
         Ok(_) => scripted = true
         Err(e) =>
             status = "JavaScript: " + e

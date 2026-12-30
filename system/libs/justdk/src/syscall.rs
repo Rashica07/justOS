@@ -175,6 +175,9 @@ pub const HTTP: u64 = 44;
 /// followed, and the reply has the address one leads to in [`HTTP_NEXT`].
 pub const HTTP_NO_FOLLOW: &str = "justos-no-follow";
 pub const HTTP_NEXT: &str = "justos-next";
+/// A header of the replies to Point: the `User-Agent` its request had, which
+/// is the one chosen in Impostazioni, for the scripts of the page.
+pub const HTTP_AGENT: &str = "justos-agent";
 /// (buf, cap) -> length: the whole reply of the last `HTTP` that did not
 /// fit, copied once into a buffer large enough (`TooLarge` if it still
 /// isn't, `NotFound` if there is none).

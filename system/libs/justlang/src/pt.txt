@@ -5531,3 +5531,9 @@ Baixa com BitTorrent: links magnet e arquivos .torrent.
 
 Per aprirlo, installa Torrent dal Negozio.
 Para abrir, instale o Torrent da Loja.
+
+I siti vedono questo PC come
+Os sites veem este PC como
+
+Dal prossimo avvio del browser
+A partir do próximo início do navegador

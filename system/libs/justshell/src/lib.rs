@@ -20,6 +20,7 @@ pub mod filesearch;
 pub mod launchpad;
 pub mod layers;
 pub mod vector;
+pub mod webid;
 pub mod widgets;
 pub mod wm;
 

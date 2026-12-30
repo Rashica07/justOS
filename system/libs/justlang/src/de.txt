@@ -6942,3 +6942,9 @@ Lädt mit BitTorrent: Magnet-Links und .torrent-Dateien.
 
 Per aprirlo, installa Torrent dal Negozio.
 Installiere zum Öffnen Torrent aus dem Store.
+
+I siti vedono questo PC come
+Websites sehen diesen PC als
+
+Dal prossimo avvio del browser
+Ab dem nächsten Browserstart

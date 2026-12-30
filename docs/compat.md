@@ -332,13 +332,20 @@ usa il dizionario di `hunspell-it` (`/usr/share/hunspell`, dove lo cerca il
 Firefox di Debian); `dictionaries-common`, che lo registrerebbe per altri
 programmi con script Perl, resta fuori (`LINUX_SKIP`).
 
-Ai siti Firefox si presenta come Firefox su Windows 10 a 64 bit
-(`general.useragent.override`, `general.platform.override` e
-`general.oscpu.override` in `/etc/firefox-esr/justos.js`): le pagine di
-download propongono così la versione per Windows di programmi, driver e
-giochi, che qui gira con Wine, invece di quella per Linux, che di rado si
-installa. Il numero di versione nella stringa segue quello di Firefox (153)
-e va cambiato con lui.
+Ai siti Point, Firefox e Chromium si presentano come il sistema scelto in
+*Impostazioni → App predefinite → I siti vedono questo PC come*: Windows (all'inizio),
+Mac, Linux o Android (`web-as=` nelle impostazioni, testi in
+`libs/justshell/src/webid.rs`). Con Windows le pagine di download propongono
+la versione per Windows di programmi, driver e giochi, che qui può girare con
+Wine; con Android le pagine sono quelle per telefono. Il cambio scrive
+`general.useragent.override`, `general.platform.override`,
+`general.oscpu.override` e `general.appversion.override` in
+`/etc/firefox-esr/justos.js`, col numero di versione del Firefox installato, e
+`--user-agent` in `/etc/chromium.d/justos`, letto dallo script
+`/usr/bin/chromium`; valgono dal prossimo avvio del browser. Point lo segue
+subito (l'intestazione la mette `http_request` in `user.rs`). È una
+presentazione, non un nascondiglio: caratteri, schermo e altri dettagli dicono
+ancora a un sito attento che il sistema è un altro.
 
 Alla chiusura Firefox ferma il thread che raccoglie i rapporti della sandbox
 (`SandboxReporter`): fa `shutdown(SHUT_RD)` sul socket `AF_UNIX` seqpacket

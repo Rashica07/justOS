@@ -740,7 +740,7 @@ let LINES = [
     "    fetch, Headers, XMLHttpRequest, URL, URLSearchParams,",
     "    localStorage: storage(), sessionStorage: storage(),",
     "    IntersectionObserver, MutationObserver: Observer, ResizeObserver: Observer,",
-    "    navigator: \{ userAgent: 'Mozilla/5.0 (compatible) Point/0.2 (justOS)', language: 'it', languages: ['it', 'en'], onLine: true, cookieEnabled: true, platform: '', sendBeacon: () => false \},",
+    "    navigator: \{ userAgent: 'AGENT', appVersion: 'AGENT'.slice(8), language: 'it', languages: ['it', 'en'], onLine: true, cookieEnabled: true, platform: /Windows/.test('AGENT') ? 'Win32' : /Mac/.test('AGENT') ? 'MacIntel' : /Android/.test('AGENT') ? 'Linux armv8l' : 'Linux x86_64', sendBeacon: () => false \},",
     "    history: \{ length: 1, state: null, pushState(s, t, u) \{ this.state = s; if (u) pageURL = resolve(String(u)); \}, replaceState(s, t, u) \{ this.pushState(s, t, u); \}, back() \{\}, forward() \{\}, go() \{\} \},",
     "    matchMedia: q => (\{ media: q, matches: /prefers-reduced-motion:\\s*reduce/.test(q), addEventListener() \{\}, removeEventListener() \{\}, addListener() \{\}, removeListener() \{\} \}),",
     "    getComputedStyle: el => el.style,",
