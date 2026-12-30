@@ -112,6 +112,50 @@ static int interrupted(JSRuntime *rt, void *opaque) {
     return jh_now_ms() > ((justjs *)opaque)->deadline;
 }
 
+// ---- Modules: the page names them and has their source ready, in the
+// functions `__moduleURL`, `__moduleSource` and `__moduleMeta`.
+
+static JSValue ask(JSContext *ctx, const char *name, int argc, JSValue *argv) {
+    JSValue global = JS_GetGlobalObject(ctx);
+    JSValue f = JS_GetPropertyStr(ctx, global, name);
+    JSValue out = JS_Call(ctx, f, global, argc, argv);
+    JS_FreeValue(ctx, f);
+    JS_FreeValue(ctx, global);
+    for (int i = 0; i < argc; i++) JS_FreeValue(ctx, argv[i]);
+    return out;
+}
+
+static char *module_name(JSContext *ctx, const char *base, const char *name, void *opaque) {
+    JSValue args[] = {JS_NewString(ctx, base), JS_NewString(ctx, name)};
+    JSValue url = ask(ctx, "__moduleURL", 2, args);
+    const char *text = JS_IsException(url) ? 0 : JS_ToCString(ctx, url);
+    JS_FreeValue(ctx, url);
+    if (!text) return 0;
+    char *out = js_strdup(ctx, text);
+    JS_FreeCString(ctx, text);
+    return out;
+}
+
+static JSModuleDef *module_load(JSContext *ctx, const char *name, void *opaque) {
+    JSValue args[] = {JS_NewString(ctx, name)};
+    JSValue source = ask(ctx, "__moduleSource", 1, args);
+    size_t len;
+    const char *text = JS_IsException(source) ? 0 : JS_ToCStringLen(ctx, &len, source);
+    JS_FreeValue(ctx, source);
+    if (!text) return 0;
+    JSValue code = JS_Eval(ctx, text, len, name, JS_EVAL_TYPE_MODULE | JS_EVAL_FLAG_COMPILE_ONLY);
+    JS_FreeCString(ctx, text);
+    if (JS_IsException(code)) return 0;
+    JSModuleDef *module = JS_VALUE_GET_PTR(code);
+    // The runtime keeps the module: this was only another reference to it.
+    JS_FreeValue(ctx, code);
+    JSValue about[] = {JS_GetImportMeta(ctx, module), JS_NewString(ctx, name)};
+    JSValue done = ask(ctx, "__moduleMeta", 2, about);
+    if (JS_IsException(done)) JS_FreeValue(ctx, JS_GetException(ctx));
+    JS_FreeValue(ctx, done);
+    return module;
+}
+
 void justjs_free(justjs *js) {
     if (!js) return;
     if (js->context) JS_FreeContext(js->context);
@@ -128,6 +172,7 @@ justjs *justjs_new(size_t memory_limit, size_t stack_limit) {
         JS_SetMemoryLimit(js->runtime, memory_limit);
         JS_SetMaxStackSize(js->runtime, stack_limit);
         JS_SetInterruptHandler(js->runtime, interrupted, js);
+        JS_SetModuleLoaderFunc(js->runtime, module_name, module_load, 0);
         js->context = JS_NewContext(js->runtime);
     }
     if (!js->context) {
@@ -146,6 +191,27 @@ static void keep(justjs *js, JSValueConst value) {
     if (js->result) memcpy(js->result, text, len);
     if (text) JS_FreeCString(js->context, text);
 }
+
+// Lets the page do the next thing it had put off (a timer that is due), if it
+// has a function for that. Whether there was one.
+static int turn(JSContext *ctx) {
+    JSValue global = JS_GetGlobalObject(ctx);
+    JSValue f = JS_GetPropertyStr(ctx, global, "__turn");
+    int more = 0;
+    if (JS_IsFunction(ctx, f)) {
+        JSValue out = JS_Call(ctx, f, global, 0, 0);
+        if (JS_IsException(out)) JS_FreeValue(ctx, JS_GetException(ctx));
+        else more = JS_ToBool(ctx, out);
+        JS_FreeValue(ctx, out);
+    }
+    JS_FreeValue(ctx, f);
+    JS_FreeValue(ctx, global);
+    return more;
+}
+
+// How long the things put off may take after each call: the page has to be
+// drawn, too.
+#define TURNS_MS 100
 
 // Runs `source`, which must end with a NUL at `source[len]`, and the promise
 // reactions it leaves, for at most `ms`. 0: the result is the value as text;
@@ -166,7 +232,13 @@ int justjs_eval(justjs *js, const char *source, size_t len, unsigned long long m
     }
     JS_FreeValue(js->context, value);
     JSContext *of;
-    while (jh_now_ms() <= js->deadline && JS_ExecutePendingJob(js->runtime, &of) > 0) {
+    unsigned long long enough = jh_now_ms() + TURNS_MS;
+    for (;;) {
+        int left;
+        while (jh_now_ms() <= js->deadline && (left = JS_ExecutePendingJob(js->runtime, &of)) != 0) {
+            if (left < 0) JS_FreeValue(js->context, JS_GetException(js->context));
+        }
+        if (jh_now_ms() > enough || jh_now_ms() > js->deadline || !turn(js->context)) break;
     }
     return failed;
 }

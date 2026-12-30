@@ -13,7 +13,7 @@ mod gif;
 mod jpeg;
 mod jpeg_enc;
 mod png;
-mod svg;
+pub mod svg;
 mod webp;
 pub mod yuv;
 

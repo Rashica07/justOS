@@ -1228,6 +1228,7 @@ impl Canvas {
     /// unit (an icon from the atlas, sharp on a high-density screen).
     pub fn scaled_at(&self, w: i32, h: i32, scale: i32) -> Canvas {
         let mut out = Canvas::new_at(w, h, 0, scale);
+        out.layer = self.layer;
         let (w, h) = (out.pw, out.ph);
         let (sw, sh) = (self.pw, self.ph);
         if w <= 0 || h <= 0 || sw <= 0 || sh <= 0 {

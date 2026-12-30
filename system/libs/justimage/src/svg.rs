@@ -692,6 +692,18 @@ enum Paint {
     Gradient(Gradient),
 }
 
+/// `p` over `to`, neither multiplied by its alpha.
+fn lay_over(to: u32, p: u32) -> u32 {
+    let (a, b) = (p >> 24, to >> 24);
+    if a == 0 {
+        return to;
+    }
+    let under = b * (255 - a) / 255;
+    let all = a + under;
+    let part = |i: u32| ((p >> i & 255) * a + (to >> i & 255) * under) / all;
+    all << 24 | part(16) << 16 | part(8) << 8 | part(0)
+}
+
 /// Fills the polygons (already in pixels) with `paint` at `opacity`.
 fn fill(px: &mut [u32], w: usize, h: usize, polygons: &[Vec<Point>], even_odd: bool, paint: &Paint, opacity: f64) {
     // Every edge, going down: its top, bottom, x at the top, slope, direction.
@@ -826,6 +838,7 @@ struct Doc {
     view: Point,
     drawn: usize,
     visited: usize,
+    masks: usize,
 }
 
 impl Doc {
@@ -1020,7 +1033,57 @@ impl Doc {
         }
     }
 
+    /// Draws a node through its mask and its clip path, if it has them.
     fn draw(&mut self, node: usize, above: &Style, m: Matrix, depth: usize) {
+        let cut = |name: &str| {
+            let v = self.property(node, name)?;
+            self.by_id(v.trim().strip_prefix("url(")?.trim_end_matches(')').trim_matches(['"', '\'']))
+        };
+        let cuts = [cut("clip-path"), cut("mask")];
+        if cuts == [None, None] || depth > 32 || self.masks >= 40 {
+            return self.draw_whole(node, above, m, depth);
+        }
+        self.masks += 1;
+        let m2 = self.nodes[node].attr("transform").map_or(m, |t| m.then(transform(t)));
+        let blank = || alloc::vec![0; self.px.len()];
+        let (mut under, blank2) = (blank(), blank());
+        core::mem::swap(&mut self.px, &mut under);
+        self.draw_whole(node, above, m, depth);
+        let mut above_px = core::mem::replace(&mut self.px, blank2);
+        for (i, id) in cuts.into_iter().enumerate() {
+            let Some(id) = id else { continue };
+            let plain = Style { fill: "black".into(), stroke: "none".into(), stroke_width: 1.0, cap: Cap::Butt, even_odd: false, fill_opacity: 1.0, stroke_opacity: 1.0, opacity: 1.0, color: BLACK, hidden: false };
+            let style = self.style(id, &plain);
+            let whole = self.property(id, if i == 0 { "clipPathUnits" } else { "maskContentUnits" }).as_deref() != Some("objectBoundingBox");
+            let light = i == 1 && self.property(id, "mask-type").as_deref() != Some("alpha");
+            if whole {
+                let kids = self.nodes[id].children.clone();
+                for k in kids {
+                    if i == 0 {
+                        // Only the shape counts.
+                        let solid = Style { even_odd: self.property(k, "clip-rule").as_deref() == Some("evenodd"), ..style.clone() };
+                        self.draw(k, &solid, m2, depth + 1);
+                    } else {
+                        self.draw(k, &style, m2, depth + 1);
+                    }
+                }
+                for (p, c) in above_px.iter_mut().zip(&mut self.px) {
+                    let mut a = *c >> 24;
+                    if light {
+                        a = a * ((*c >> 16 & 255) * 54 + (*c >> 8 & 255) * 183 + (*c & 255) * 19) / (255 * 256);
+                    }
+                    *p = *p & 0xFF_FFFF | ((*p >> 24) * a / 255) << 24;
+                    *c = 0;
+                }
+            }
+        }
+        self.px = under;
+        for (to, p) in self.px.iter_mut().zip(above_px) {
+            *to = lay_over(*to, p);
+        }
+    }
+
+    fn draw_whole(&mut self, node: usize, above: &Style, m: Matrix, depth: usize) {
         self.visited += 1;
         if depth > 32 || self.visited > MAX_NODES {
             return;
@@ -1102,21 +1165,45 @@ impl Doc {
 /// Draws an SVG file at twice its own size (its longer side kept between 64
 /// and 1024 pixels), so that it stays sharp when a page enlarges it.
 pub fn decode(data: &[u8]) -> Option<Canvas> {
-    let text = core::str::from_utf8(data).ok()?;
-    let nodes = parse(text);
-    let root = *nodes[0].children.iter().find(|&&c| nodes[c].name == "svg")?;
-    let view_box = nodes[root].attr("viewBox").map(numbers).filter(|v| v.len() == 4 && v[2] > 0.0 && v[3] > 0.0);
-    let side = |name: &str, i: usize| nodes[root].attr(name).filter(|v| !v.trim().ends_with('%')).and_then(|v| length(v, 0.0)).filter(|&v| v > 0.0).map(|v| (v, i));
-    let (vb_w, vb_h) = view_box.as_ref().map_or((300.0, 150.0), |v| (v[2], v[3]));
-    let (w, h) = match (side("width", 0), side("height", 1)) {
-        (Some(w), Some(h)) => (w.0, h.0),
-        (Some(w), None) => (w.0, w.0 * vb_h / vb_w),
-        (None, Some(h)) => (h.0 * vb_w / vb_h, h.0),
-        (None, None) => (vb_w, vb_h),
-    };
+    let nodes = parse(core::str::from_utf8(data).ok()?);
+    let (w, h) = natural(&nodes)?;
     let long = w.max(h);
     let scale = (long * 2.0).clamp(64.0, 1024.0) / long;
-    let (pw, ph) = ((ceil(w * scale - 1e-6) as usize).clamp(1, 1024), (ceil(h * scale - 1e-6) as usize).clamp(1, 1024));
+    render(nodes, w, h, scale)
+}
+
+/// Draws an SVG file to fill `w` by `h` pixels.
+pub fn decode_at(data: &[u8], w: i32, h: i32) -> Option<Canvas> {
+    let nodes = parse(core::str::from_utf8(data).ok()?);
+    natural(&nodes)?;
+    render(nodes, w.clamp(1, 4096) as f64, h.clamp(1, 4096) as f64, 1.0)
+}
+
+/// The size an SVG file asks for.
+pub fn size(data: &[u8]) -> Option<(f64, f64)> {
+    natural(&parse(core::str::from_utf8(data).ok()?))
+}
+
+fn natural(nodes: &[Node]) -> Option<(f64, f64)> {
+    let root = *nodes[0].children.iter().find(|&&c| nodes[c].name == "svg")?;
+    let side = |name: &str| nodes[root].attr(name).filter(|v| !v.trim().ends_with('%')).and_then(|v| length(v, 0.0)).filter(|&v| v > 0.0);
+    let (vb_w, vb_h) = view_of(&nodes[root]).map_or((300.0, 150.0), |v| (v[2], v[3]));
+    Some(match (side("width"), side("height")) {
+        (Some(w), Some(h)) => (w, h),
+        (Some(w), None) => (w, w * vb_h / vb_w),
+        (None, Some(h)) => (h * vb_w / vb_h, h),
+        (None, None) => (vb_w, vb_h),
+    })
+}
+
+fn view_of(root: &Node) -> Option<Vec<f64>> {
+    root.attr("viewBox").map(numbers).filter(|v| v.len() == 4 && v[2] > 0.0 && v[3] > 0.0)
+}
+
+fn render(nodes: Vec<Node>, w: f64, h: f64, scale: f64) -> Option<Canvas> {
+    let root = *nodes[0].children.iter().find(|&&c| nodes[c].name == "svg")?;
+    let view_box = view_of(&nodes[root]);
+    let (pw, ph) = ((ceil(w * scale - 1e-6) as usize).clamp(1, 4096), (ceil(h * scale - 1e-6) as usize).clamp(1, 4096));
 
     // The view box, fitted into the picture and centred.
     let mut m = Matrix { a: scale, d: scale, ..IDENTITY };
@@ -1149,7 +1236,7 @@ pub fn decode(data: &[u8]) -> Option<Canvas> {
         }
     }
 
-    let mut doc = Doc { nodes, rules, px: alloc::vec![0; pw * ph], w: pw, h: ph, view, drawn: 0, visited: 0 };
+    let mut doc = Doc { nodes, rules, px: alloc::vec![0; pw * ph], w: pw, h: ph, view, drawn: 0, visited: 0, masks: 0 };
     let style = Style {
         fill: "black".into(),
         stroke: "none".into(),

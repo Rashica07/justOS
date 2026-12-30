@@ -12,6 +12,7 @@ authors = ["Matthias Peterlini"]
 justdk = { path = "libs/justdk" }
 justfs = { path = "libs/justfs" }
 justgfx = { path = "libs/justgfx" }
+justpage = { path = "libs/justpage" }
 justimage = { path = "libs/justimage" }
 justmath = { path = "libs/justmath" }
 justtls = { path = "libs/justtls" }

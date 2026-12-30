@@ -435,6 +435,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "justpage"
+version = "0.22.0"
+dependencies = [
+ "justgfx",
+ "justimage",
+ "justjson",
+ "justmath",
+]
+
+[[package]]
 name = "justpart"
 version = "0.22.0"
 dependencies = [
