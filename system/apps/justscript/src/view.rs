@@ -640,9 +640,9 @@ impl View {
             let id = if i == 1 { MAIN } else { self.id(ch) ^ 0x55 };
             let node: &UiNode = ch;
             let error = if i == 1 { self.error.clone() } else { None };
-            // Content that ends with a page or a `scroll` keeps what is
-            // above it in place, as a browser its tabs.
-            let last = ch.children.last().filter(|n| i == 1 && error.is_none() && ch.kind == UiKind::Column && moves(n));
+            // A side that ends with a page or a `scroll` keeps what is
+            // above it in place, as a browser its address and its tabs.
+            let last = ch.children.last().filter(|n| error.is_none() && ch.kind == UiKind::Column && moves(n));
             if let Some(last) = last {
                 let gap = fixed(ch, Attr::Gap).unwrap_or(8);
                 let above: Vec<&UiNode> = ch.children[..ch.children.len() - 1].iter().collect();
@@ -2368,7 +2368,7 @@ fn skeleton_rows(n: &UiNode) -> i32 {
     n.value.as_ref().and_then(UiValue::as_f64).map_or(5, |v| v.clamp(1.0, 50.0) as i32)
 }
 
-/// Whether `n` at the end of a window's content scrolls by itself, under
+/// Whether `n` at the end of a side of a split scrolls by itself, under
 /// what is above it: a page, or a `scroll` with no height of its own.
 fn moves(n: &UiNode) -> bool {
     n.kind == UiKind::Canvas || (n.kind == UiKind::Scroll && n.attr(Attr::Height).is_none())

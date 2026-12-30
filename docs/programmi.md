@@ -99,7 +99,8 @@ Un link `magnet:` o un `.torrent` passa al sistema con
 
 La finestra di Point è uno `split`, quindi ha i due pannelli delle app di
 sistema: nella barra laterale il campo dell'indirizzo, i comandi della pagina,
-*Inizio*, *Cronologia*, *Impostazioni* e le schede; il pannello del contenuto è
+*Inizio*, *Cronologia*, *Impostazioni*, le schede, i segnalibri e le pagine
+recenti, che scorrono sotto l'indirizzo; il pannello del contenuto è
 tutto della pagina, che ha gli angoli tondi e scorre da sola. Le schede possono
 stare anche in alto, in una riga sopra la pagina che resta ferma (*Impostazioni*
 › *Schede in alto*, o il pulsante accanto alle schede). I testi sono in

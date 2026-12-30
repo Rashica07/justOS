@@ -911,6 +911,17 @@ fn add_history(target, name)
         pop(history)
     store.write("history.json", history)
 
+# The last `n` pages visited, once each, but the bookmarks and this one.
+fn recent(n)
+    let out = []
+    for e in history
+        if len(out) == n
+            break
+        let url = e["url"]
+        if url != shown and not marked(url) and not any(out, |o| o["url"] == url)
+            push(out, e)
+    return out
+
 fn clear_history()
     history = []
     store.write("history.json", history)
@@ -1095,23 +1106,36 @@ fn sidebar()
         button "" icon: "star", height: 34, tooltip: "Segnalibro", selected: marked(shown), enabled: root != nil -> toggle_bookmark()
         button "" icon: "book-open", height: 34, tooltip: "Lettura", selected: reading, enabled: root != nil -> toggle_reader()
         button "" icon: "app-window", height: 34, tooltip: "Apri con un altro browser", enabled: web -> full_mode()
-    group
-        button "Inizio" icon: "house", height: 40, selected: shown == HOME -> navigate(HOME)
-        button "Cronologia" icon: "history", height: 40, selected: shown == HISTORY -> navigate(HISTORY)
-        button "Impostazioni" icon: "shield", height: 40, selected: shown == SETTINGS -> navigate(SETTINGS)
-    if not on_top
-        section "Schede"
+    # The address stays; the rest scrolls under it.
+    scroll
         group
-            for i in 0..len(tabs)
-                button short(tab_name(i), 22) icon: "globe", height: 40, selected: i == current -> select(i)
-        row gap: 4
-            if len(tabs) < MAX_TABS
-                button "Nuova scheda" icon: "plus", size: 12, height: 34 -> new_tab()
-            if len(tabs) > 1
-                button "" icon: "x", height: 34, tooltip: "Chiudi scheda" -> close_tab()
-            button "" icon: "panel-top", height: 34, tooltip: "Schede in alto" -> set_on_top(true)
-    if web and len(stops) > 0
-        label "Elementi bloccati: {len(stops)}" icon: "shield", size: 12, color: "muted"
+            button "Inizio" icon: "house", height: 40, selected: shown == HOME -> navigate(HOME)
+            button "Cronologia" icon: "history", height: 40, selected: shown == HISTORY -> navigate(HISTORY)
+            button "Impostazioni" icon: "shield", height: 40, selected: shown == SETTINGS -> navigate(SETTINGS)
+        if not on_top
+            section "Schede"
+            group
+                for i in 0..len(tabs)
+                    button short(tab_name(i), 22) icon: "globe", height: 40, selected: i == current -> select(i)
+            row gap: 4
+                if len(tabs) < MAX_TABS
+                    button "Nuova scheda" icon: "plus", size: 12, height: 34 -> new_tab()
+                if len(tabs) > 1
+                    button "" icon: "x", height: 34, tooltip: "Chiudi scheda" -> close_tab()
+                button "" icon: "panel-top", height: 34, tooltip: "Schede in alto" -> set_on_top(true)
+        if len(bookmarks) > 0
+            section "Segnalibri"
+            group
+                for b in slice(bookmarks, 0, 6)
+                    button short(b["title"], 22) icon: "star", height: 40, tooltip: b["url"], selected: on_top and b["url"] == shown -> navigate(b["url"])
+        let pages = recent(12)
+        if len(pages) > 0
+            section "Recenti"
+            group
+                for e in pages
+                    button short(e["title"], 22) icon: "history", height: 40, tooltip: e["url"] -> navigate(e["url"])
+        if web and len(stops) > 0
+            label "Elementi bloccati: {len(stops)}" icon: "shield", size: 12, color: "muted"
 
 fn link_rows(b)
     for line in b.rows
