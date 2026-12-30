@@ -378,6 +378,12 @@ justdrv::display_heads(n as u32, ctx, outputs, set_heads);
   Il kernel non richiama il driver da lì: è la scrivania, dal suo thread,
   a rileggere le uscite e a chiedere di nuovo `set_heads`.
 
+`display_wait(n, ctx, wait)` evita le immagini tagliate a metà: il kernel
+chiama `wait(ctx, y, altezza)` prima di copiare quelle righe, e il driver
+torna quando il monitor non le sta leggendo (non per rettangoli più alti di
+mezzo schermo, dove l'attesa costerebbe troppo). La usa `intelgpu` sui
+portatili GM45, che dicono a che riga sono (`PIPEDSL`).
+
 `display_heads` e `display_changed` sono in fondo alla `KernelApi`
 (l'ABI resta la 2): un driver che le usa chiede un kernel che le abbia, e
 `justdrv::init` lo rifiuta su uno più vecchio, come per gli altri servizi

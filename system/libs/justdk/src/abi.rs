@@ -559,6 +559,10 @@ pub type DisplayOutputs = unsafe extern "C" fn(ctx: *mut c_void, out: *mut Displ
 pub type DisplaySetHeads =
     unsafe extern "C" fn(ctx: *mut c_void, size: DisplayMode, heads: *const DisplayHead, count: usize, fb: *mut Framebuffer) -> Status;
 
+/// Waits until the monitor is not reading rows `y` to `y + height` of the
+/// framebuffer (see `KernelApi::display_wait`).
+pub type DisplayWait = unsafe extern "C" fn(ctx: *mut c_void, y: u32, height: u32);
+
 /// A display controller that drives several monitors (see
 /// `KernelApi::display_heads`). Without it a controller has one monitor,
 /// which shows all of the framebuffer of `DisplayDesc::set_mode`.
@@ -782,6 +786,12 @@ pub struct KernelApi {
     /// [`PciDomain`]); returns its number, from 1. The kernel copies
     /// `domain`, whose functions must stay loaded for good.
     pub pci_domain_add: unsafe extern "C" fn(device: u32, domain: *const PciDomain) -> Status,
+    // Displays without tearing
+    /// Calls `wait` (with `ctx`) before the kernel copies rows `y` to
+    /// `y + height` of a new picture to display `display` (the number
+    /// `display_register` returned): it returns once the monitor is not
+    /// reading them. It may sleep; it must return within a frame.
+    pub display_wait: unsafe extern "C" fn(display: u32, ctx: *mut c_void, wait: DisplayWait) -> Status,
 }
 
 // ----------------------------------------------------------------------------

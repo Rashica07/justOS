@@ -986,6 +986,13 @@ pub fn display_heads(display: u32, ctx: *mut c_void, outputs: DisplayOutputs, se
     unsafe { (api().display_heads)(display, &heads) }
 }
 
+/// `wait` runs before new rows are copied to display `display`: it returns
+/// once the monitor is not reading them (see `KernelApi::display_wait`).
+pub fn display_wait(display: u32, ctx: *mut c_void, wait: DisplayWait) -> Status {
+    // SAFETY: kernel call.
+    unsafe { (api().display_wait)(display, ctx, wait) }
+}
+
 /// A monitor was attached to display `display` or taken away.
 pub fn display_changed(display: u32) {
     // SAFETY: kernel call.

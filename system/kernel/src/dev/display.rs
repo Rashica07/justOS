@@ -20,8 +20,9 @@ use crate::console::FbInfo;
 use crate::sync::IrqLock;
 use alloc::string::String;
 use alloc::vec::Vec;
+use core::ffi::c_void;
 use core::sync::atomic::{AtomicBool, Ordering};
-use justdk::{DisplayDesc, DisplayHead, DisplayHeads, DisplayMode, DisplayOutput, Framebuffer, Status, E_INVAL, OK, OUTPUT_CONNECTED};
+use justdk::{DisplayDesc, DisplayHead, DisplayHeads, DisplayMode, DisplayOutput, DisplayWait, Framebuffer, Status, E_INVAL, OK, OUTPUT_CONNECTED};
 
 struct Controller {
     device: u32,
@@ -29,6 +30,8 @@ struct Controller {
     desc: *const DisplayDesc,
     /// How it drives several monitors, if it can.
     heads: Option<DisplayHeads>,
+    /// Waits for the monitor to be elsewhere, if it can.
+    wait: Option<(*mut c_void, DisplayWait)>,
 }
 
 /// A monitor: an output of the controller and the rectangle of the screen
@@ -91,7 +94,7 @@ pub fn register(device: u32, desc: *const DisplayDesc) -> Status {
     let mut c = CONTROLLERS.lock();
     let n = c.len();
     crate::info!("display", "display{n}: {name}");
-    c.push(Some(Controller { device, name, desc, heads: None }));
+    c.push(Some(Controller { device, name, desc, heads: None, wait: None }));
     n as Status
 }
 
@@ -102,6 +105,30 @@ pub fn register_heads(display: u32, heads: DisplayHeads) -> Status {
     ctl.heads = Some(heads);
     crate::info!("display", "display{display}: several monitors");
     OK
+}
+
+/// Display `display` can tell when the monitor is not reading some rows.
+pub fn register_wait(display: u32, ctx: *mut c_void, wait: DisplayWait) -> Status {
+    let mut c = CONTROLLERS.lock();
+    let Some(ctl) = c.get_mut(display as usize).and_then(|s| s.as_mut()) else { return E_INVAL };
+    ctl.wait = Some((ctx, wait));
+    crate::info!("display", "display{display}: new pictures wait for the monitor's reading");
+    OK
+}
+
+/// Before rows `y` to `y + h` of the screen are written: waits until the
+/// monitor is not reading them, or it would show the old picture above and
+/// the new one below. Not for more than half the screen: the wait would
+/// cost more than it gives.
+pub fn wait(y: i32, h: i32, screen: i32) {
+    if h <= 0 || h > screen / 2 || !super::pm::awake() {
+        return;
+    }
+    let found = CONTROLLERS.lock().iter().flatten().next().and_then(|c| c.wait);
+    if let Some((ctx, f)) = found {
+        // SAFETY: the driver's own function, while it is registered.
+        unsafe { f(ctx, y.max(0) as u32, h as u32) };
+    }
 }
 
 /// A monitor came or went on display `display`: the interface lays the

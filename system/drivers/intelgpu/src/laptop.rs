@@ -9,6 +9,7 @@ use crate::heads::Regs;
 use alloc::boxed::Box;
 use alloc::vec::Vec;
 use core::ffi::c_void;
+use intel_gt::display::Io;
 use intel_gt::gm45::{self, Panel, Saved};
 use justdrv::{DeviceInfo, DisplayDesc, DisplayMode, Framebuffer, Mmio, Mutex, Pci, Status, E_INVAL, E_IO, OK, RES_MEMORY};
 
@@ -70,6 +71,27 @@ unsafe extern "C" fn set_mode(ctx: *mut c_void, mode: DisplayMode, out: *mut Fra
     OK
 }
 
+/// Waits until the panel is past rows `y` to `y + height`.
+unsafe extern "C" fn wait(ctx: *mut c_void, y: u32, height: u32) {
+    // SAFETY: ctx is the leaked Laptop.
+    let l = unsafe { &*(ctx as *const Laptop) };
+    let mut last = u32::MAX;
+    loop {
+        let left = gm45::beam_left(&l.regs, y, height);
+        // Not going down: a new frame, or a pipe that stands still.
+        if left == 0 || left >= last {
+            return;
+        }
+        last = left;
+        // Some 18 us a line: sleep over 2 ms, else look again soon.
+        if left > 120 {
+            justdrv::sleep_ms(1);
+        } else {
+            l.regs.us(50);
+        }
+    }
+}
+
 /// Registers the screen, and lets the computer sleep if the mode on it can
 /// be brought back. False: the registers are not reached or show something
 /// else, nothing was registered.
@@ -103,7 +125,10 @@ pub fn start(dev: &DeviceInfo, screen: Framebuffer, name: &str) -> bool {
     let ctx = l as *const Laptop as *mut c_void;
     let desc: &'static DisplayDesc =
         Box::leak(Box::new(DisplayDesc { ctx, modes, set_mode, flush: None, name: justdrv::model_name(name) }));
-    justdrv::display_register(dev.id, desc);
+    let n = justdrv::display_register(dev.id, desc);
+    if n >= 0 {
+        justdrv::display_wait(n as u32, ctx, wait);
+    }
     justdrv::power_hooks(dev.id, ctx, Some(suspend), resume);
     true
 }

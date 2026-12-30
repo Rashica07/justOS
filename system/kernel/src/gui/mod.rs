@@ -254,6 +254,7 @@ impl Display {
         if self.shrunk() {
             let s = self.screen_rect(r);
             let mut line = Vec::with_capacity(s.w as usize);
+            crate::dev::display::wait(s.y, s.h, self.fb.height as i32);
             for y in s.y..s.bottom() {
                 self.shrunk_row(y, s.x, s.right(), &mut line);
                 self.write_row(s.x, y, &line);
@@ -264,6 +265,7 @@ impl Display {
         let k = self.scene.scale();
         let r = Rect::new(r.x * k, r.y * k, r.w * k, r.h * k);
         let stride = self.scene.pixel_width();
+        crate::dev::display::wait(r.y, r.h, self.fb.height as i32);
         for y in r.y..r.bottom() {
             self.write_row(r.x, y, &self.scene.px[(y * stride + r.x) as usize..(y * stride + r.right()) as usize]);
         }

@@ -58,6 +58,8 @@ const PFIT_RATIOS: usize = 0x61234;
 const BLC_CTL2: usize = 0x61250;
 const BLC_CTL: usize = 0x61254;
 const BLC_HIST: usize = 0x61260;
+/// The line of the frame the pipe is sending to the monitor.
+const PIPEDSL: usize = 0x70000;
 const PIPECONF: usize = 0x70008;
 const DSPARB: usize = 0x70030;
 const WATERMARKS: [usize; 3] = [0x70034, 0x70038, 0x7003C];
@@ -198,6 +200,22 @@ pub fn panel(io: &impl Io) -> Option<Panel> {
     let shown = ((source >> 16 & 0xFFF) + 1, (source & 0xFFF) + 1);
     let larger = width >= shown.0 && height >= shown.1 && (width, height) != shown;
     (larger && width <= 2048 && height <= 1536).then(|| Panel { pipe, width, height, firmware: picture(pipe).map(|r| io.rd(r)) })
+}
+
+/// How many lines the panel still has to read before it is past rows `y` to
+/// `y + height` of the picture; 0 when it is not reading them (or there is
+/// no panel). A line lasts about 18 microseconds.
+pub fn beam_left(io: &impl Io, y: u32, height: u32) -> u32 {
+    let lvds = io.rd(LVDS);
+    let pipe = (lvds >> 30 & 1) as usize * STEP;
+    if lvds & ON == 0 || io.rd(PIPECONF + pipe) & ON == 0 {
+        return 0;
+    }
+    // The scaler may stretch the picture over the panel's lines.
+    let (lines, rows) = ((io.rd(TIMINGS[3] + pipe) & 0xFFF) + 1, (io.rd(PIPESRC + pipe) & 0xFFF) + 1);
+    let line = |row: u32| row.min(rows) * lines / rows;
+    let now = io.rd(PIPEDSL + pipe) & 0x1FFF;
+    if (line(y)..line(y.saturating_add(height))).contains(&now) { line(y.saturating_add(height)) - now } else { 0 }
 }
 
 impl Panel {
@@ -575,5 +593,22 @@ mod tests {
         off(&c);
         c.dead_pipe = true;
         assert_eq!(restore(&c, &s), Err("the pipe did not start"));
+    }
+
+    #[test]
+    fn copies_wait_for_the_panel_to_pass() {
+        let c = laptop();
+        c.set(TIMINGS[3] + STEP, 911 << 16 | 899);
+        c.set(PIPESRC + STEP, 1599 << 16 | 899);
+        let left = |line: u32, y, h| {
+            c.set(PIPEDSL + STEP, line);
+            beam_left(&c, y, h)
+        };
+        assert_eq!([left(99, 700, 200), left(700, 700, 200), left(890, 700, 200), left(905, 700, 200)], [0, 200, 10, 0]);
+        // 768 rows stretched over the 900 lines.
+        c.set(PIPESRC + STEP, 1023 << 16 | 767);
+        assert_eq!([left(449, 384, 384), left(450, 384, 384), left(899, 384, 9999)], [0, 450, 1]);
+        c.set(LVDS, 0);
+        assert_eq!(left(700, 0, 768), 0);
     }
 }

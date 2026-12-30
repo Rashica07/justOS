@@ -60,6 +60,9 @@ riportare se non va (sempre con `log 200`).
    il primo avvio credeva di seguire una sessione interrotta. Corretto, da
    provare: ora non è scelta da sola solo se la volta prima non è seguito
    mezzo minuto d'uso (schermo rimasto nero, computer spento a forza).
+   `intelgpu` 0.13.2 fa aspettare le copie finché il pannello non ha finito di
+   leggere quelle righe. Da provare: passare in fretta sulla barra, le icone
+   non devono più apparire tagliate, e `log` deve dire «new pictures wait».
 2. **Wi-Fi.** Con `iwn` fino alla 0.2.2 il firmware si fermava (`the firmware
    stopped`, `NMI_INTERRUPT_WDG`) circa 200 ms dopo l'avvio o, dalla 0.2.1,
    dopo l'associazione: il router accettava il Dell (`associated`), poi la

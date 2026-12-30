@@ -388,6 +388,10 @@ unsafe extern "C" fn api_display_heads(display: u32, heads: *const DisplayHeads)
     dev::display::register_heads(display, unsafe { *heads })
 }
 
+unsafe extern "C" fn api_display_wait(display: u32, ctx: *mut c_void, wait: justdk::DisplayWait) -> Status {
+    dev::display::register_wait(display, ctx, wait)
+}
+
 unsafe extern "C" fn api_acpi_table(signature: *const u8, len: *mut usize) -> *const u8 {
     if signature.is_null() || len.is_null() {
         return core::ptr::null();
@@ -511,4 +515,5 @@ pub static KERNEL_API: KernelApi = KernelApi {
     i915_hwconfig: api_i915_hwconfig,
     nouveau_register: api_nouveau_register,
     pci_domain_add: api_pci_domain_add,
+    display_wait: api_display_wait,
 };
