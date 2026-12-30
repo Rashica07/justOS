@@ -139,12 +139,7 @@ pub fn delete(app_id: &str) {
 
 /// The days from `today` to `date` ("2027-06-30" or "30/6/2027").
 fn days_to(date: &str, today: u64) -> Option<i64> {
-    let n: Vec<u64> = date.trim().split(['-', '/', '.']).map(|x| x.trim().parse().ok()).collect::<Option<_>>()?;
-    let [a, b, c] = n[..] else { return None };
-    let (y, m, d) = if a > 31 { (a, b, c) } else { (c, b, a) };
-    if !(2000..=2199).contains(&y) || !(1..=12).contains(&m) || d == 0 || d > crate::time::days_in_month(y, m) {
-        return None;
-    }
+    let (y, m, d) = justshell::widgets::day(date)?;
     Some((crate::time::to_epoch(y, m, d, 0, 0, 0) / 86_400) as i64 - (today / 86_400) as i64)
 }
 
@@ -323,15 +318,6 @@ pub fn get(app_id: &str) -> Option<AppWidget> {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn days_from_a_date() {
-        let today = crate::time::to_epoch(2026, 12, 30, 23, 0, 0);
-        assert_eq!(days_to("2027-01-01", today), Some(2));
-        assert_eq!(days_to("29/12/2026", today), Some(-1));
-        assert_eq!(days_to("31/2/2027", today), None);
-        assert_eq!(days_to("domani", today), None);
-    }
 
     #[test]
     fn a_widget_of_the_users() {

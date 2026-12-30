@@ -626,6 +626,23 @@ impl<T: Clone + PartialEq> Chips<T> {
     }
 }
 
+/// A day written "2027-06-30" or "30/6/2027": its year, month and day.
+pub fn day(date: &str) -> Option<(u64, u64, u64)> {
+    let mut n = date.trim().split(['-', '/', '.']).map(|x| x.trim().parse::<u64>().ok());
+    let (a, m, c) = (n.next()??, n.next()??, n.next()??);
+    if n.next().is_some() {
+        return None;
+    }
+    let (y, d) = if a > 31 { (a, c) } else { (c, a) };
+    let last = match m {
+        2 if y % 4 == 0 && (y % 100 != 0 || y % 400 == 0) => 29,
+        2 => 28,
+        4 | 6 | 9 | 11 => 30,
+        _ => 31,
+    };
+    ((2000..=2199).contains(&y) && (1..=12).contains(&m) && (1..=last).contains(&d)).then_some((y, m, d))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -778,5 +795,15 @@ mod tests {
         c.sync(4000, alloc::vec![]);
         c.sync(5000, alloc::vec![(String::from("battery"), 8)]);
         assert_eq!(c.list.len(), 1);
+    }
+
+    #[test]
+    fn a_day_as_people_write_it() {
+        assert_eq!(day("2027-01-01"), Some((2027, 1, 1)));
+        assert_eq!(day(" 29/2/2028 "), Some((2028, 2, 29)));
+        assert_eq!(day("30-6-2027"), Some((2027, 6, 30)));
+        for wrong in ["29/2/2027", "31/4/2027", "0/1/2027", "1/13/2027", "domani", "1/2", "1/2/2027/3", ""] {
+            assert_eq!(day(wrong), None, "{wrong}");
+        }
     }
 }
