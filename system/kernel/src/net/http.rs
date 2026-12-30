@@ -21,7 +21,7 @@ const CONNECT_MS: u64 = 15_000;
 const READ_MS: u64 = 30_000;
 /// How long an unused connection is kept open, and how many are.
 const IDLE_MS: u64 = 10_000;
-const IDLE_MAX: usize = 6;
+const IDLE_MAX: usize = 16;
 pub const USER_AGENT: &str = "Mozilla/5.0 (justOS; x86_64)";
 
 static ROOTS: IrqLock<Option<&'static [Root]>> = IrqLock::new(None);

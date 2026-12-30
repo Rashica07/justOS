@@ -32,6 +32,8 @@ pub struct Look {
     /// In the focused field: where the caret is and where the selection
     /// started, in letters. `None` when the caret blinks off.
     pub caret: Option<(usize, usize)>,
+    /// The text chosen with the pointer, from a point of the page to another.
+    pub chosen: Option<[f32; 4]>,
 }
 
 const NO_CLIP: Rect = Rect { x: 0, y: 0, w: 0, h: 0 };
@@ -46,6 +48,15 @@ struct Painter<'a> {
     hits: Vec<Hit>,
     /// What can be seen, in units of the canvas painted on.
     clip: Rect,
+    /// Where what stays in place while the page scrolls is.
+    stuck: Vec<Rect>,
+    /// What is looked for in the page, in small letters.
+    needle: &'a str,
+    /// The text that is chosen, when it is that which is wanted.
+    copy: Option<String>,
+    copied: (Id, f32),
+    /// How far down the page the text looked for is.
+    found: Option<Vec<f32>>,
     /// Painted without a trace: only its hits count.
     ghost: bool,
     /// Where the canvas painted on starts, in the window.
@@ -71,7 +82,53 @@ fn thick(c: u32) -> bool {
 impl Page {
     /// Paints the page and says what can be pointed at.
     pub fn paint(&self, c: &mut Canvas, pics: &dyn Pictures, look: Look) -> Vec<Hit> {
-        let mut p = Painter {
+        let mut p = self.painter(pics, look);
+        p.clip = look.area.intersect(&c.clip());
+        let old = c.clip();
+        c.set_clip(look.area.intersect(&old));
+        c.fill(look.area, 0xFFFF_FFFF);
+        if !p.b.is_empty() {
+            p.window(c);
+        }
+        c.set_clip(old);
+        *self.stuck.borrow_mut() = p.stuck;
+        p.hits
+    }
+
+    /// The text of the page from a point of it to another.
+    pub fn copy(&self, pics: &dyn Pictures, chosen: [f32; 4]) -> String {
+        let (y0, y1) = (chosen[1].min(chosen[3]) - 100.0, chosen[1].max(chosen[3]) + 100.0);
+        let mut p = self.over(pics, y0, y1);
+        p.look.chosen = Some(chosen);
+        p.copy = Some(String::new());
+        p.context(&mut Canvas::new(1, 1, 0), 0, 0.0, -y0);
+        p.copy.unwrap_or_default()
+    }
+
+    /// How far down the page the text of [`Page::needle`] is, each time.
+    pub fn seek(&self, pics: &dyn Pictures) -> Vec<f32> {
+        if self.needle.is_empty() || self.boxes.all.is_empty() {
+            return Vec::new();
+        }
+        let mut p = self.over(pics, 0.0, self.height);
+        p.found = Some(Vec::new());
+        p.context(&mut Canvas::new(1, 1, 0), 0, 0.0, 0.0);
+        let mut all = p.found.unwrap_or_default();
+        all.sort_by(f32::total_cmp);
+        all.dedup();
+        all
+    }
+
+    /// One that goes over a piece of the page without painting it.
+    fn over<'a>(&'a self, pics: &'a dyn Pictures, y0: f32, y1: f32) -> Painter<'a> {
+        let area = Rect::new(0, 0, near(self.env.w), near(y1 - y0));
+        let mut p = self.painter(pics, Look { area, scroll: (0.0, y0), caret: None, chosen: None });
+        p.ghost = true;
+        p
+    }
+
+    fn painter<'a>(&'a self, pics: &'a dyn Pictures, look: Look) -> Painter<'a> {
+        Painter {
             b: &self.boxes.all,
             dom: &self.dom,
             meter: &self.meter,
@@ -80,19 +137,58 @@ impl Page {
             look,
             hits: Vec::new(),
             clip: look.area,
+            stuck: Vec::new(),
+            needle: &self.needle,
+            copy: None,
+            copied: (0, 0.0),
+            found: None,
             ghost: false,
             off: (0, 0),
             ink: None,
             base: &self.base,
-        };
+        }
+    }
+
+    /// Paints what comes into view when the page goes from the scroll `from`
+    /// to that of `look`, on a canvas that shows it as it was: what is still
+    /// seen is moved. False when it is all to be painted anew.
+    pub fn paint_scrolled(&self, c: &mut Canvas, pics: &dyn Pictures, look: Look, from: (f32, f32)) -> bool {
+        let area = look.area;
+        let dy = near(from.1) - near(look.scroll.1);
+        if from.0 != look.scroll.0 || dy.abs() >= area.h * 2 / 3 || area != Rect::new(0, 0, c.w, c.h) {
+            return false;
+        }
+        let strip = if dy > 0 { Rect::new(0, 0, area.w, dy) } else { Rect::new(0, area.h + dy, area.w, -dy) };
+        // What does not go along with the page leaves its place to it.
+        let mut again = alloc::vec![strip];
+        for s in self.stuck.borrow().iter() {
+            let r = s.union(&s.offset(0, dy)).union(&s.offset(0, -dy)).grow(2).intersect(&area);
+            if r.is_empty() {
+                continue;
+            }
+            match again.iter_mut().find(|a| a.overlaps(&r)) {
+                Some(a) => *a = a.union(&r),
+                None => again.push(r),
+            }
+        }
+        if again.iter().map(|r| r.w as i64 * r.h as i64).sum::<i64>() > area.w as i64 * area.h as i64 * 2 / 3 {
+            return false;
+        }
+        let row = c.pixel_width() as usize;
+        let by = dy.unsigned_abs() as usize * c.scale() as usize * row;
+        let len = c.px.len();
+        if dy > 0 {
+            c.px.copy_within(..len - by, by);
+        } else {
+            c.px.copy_within(by.., 0);
+        }
         let old = c.clip();
-        c.set_clip(look.area.intersect(&old));
-        c.fill(look.area, 0xFFFF_FFFF);
-        if !p.b.is_empty() {
-            p.window(c);
+        for r in again {
+            c.set_clip(r);
+            self.paint(c, pics, look);
         }
         c.set_clip(old);
-        p.hits
+        true
     }
 
     /// The element at a point of the canvas.
@@ -495,6 +591,11 @@ impl Painter<'_> {
                 }
                 from = k;
             }
+        }
+        let shown = !self.ghost && b[i].style.opacity * b[i].fade >= 0.004 && (b[i].style.visible || !b[i].kids.is_empty() || !b[i].layers.is_empty());
+        if shown && way.iter().any(|&k| matches!(b[k].style.pos, Pos::Fixed | Pos::Sticky)) {
+            let (r, k) = (b[i].reach, b[i].spill);
+            self.stuck.push(rect(px + r[0] - k, py + r[1] - k, r[2] - r[0] + 2.0 * k, r[3] - r[1] + 2.0 * k).offset(self.off.0, self.off.1));
         }
         let moved = b[i].style.moved();
         if !self.clip.is_empty() && (moved || self.seen(i, px, py) || !b[i].layers.is_empty()) {
@@ -1049,6 +1150,9 @@ impl Painter<'_> {
                         let text = &run.text[from as usize..to as usize];
                         let base = top + f.base;
                         let color = self.ink.unwrap_or(s.color);
+                        if self.look.chosen.is_some() || !self.needle.is_empty() {
+                            self.mark(c, id, s, &face, text, (x + f.x, top, l.h));
+                        }
                         if let Some(sh) = s.text_shadow.filter(|sh| sh.blur < 4.0 && self.ink.is_none()) {
                             self.word(c, s, &face, text, x + f.x + sh.x, base + sh.y, f.w, value::fade(s.shade(sh.color), 0.6));
                         }
@@ -1083,6 +1187,65 @@ impl Painter<'_> {
             }
         }
         let _ = id;
+    }
+
+    /// Colors what is chosen, or found, of a piece of text at `at` (its line
+    /// is as tall as the third number).
+    fn mark(&mut self, c: &mut Canvas, id: Id, s: &Style, f: &Face, text: &str, at: (f32, f32, f32)) {
+        let (x, y, h) = at;
+        let mut lay = |p: &Self, from: usize, to: usize, color: u32| {
+            if from < to && !p.ghost {
+                let a = x + p.meter.width(f, s, &text[..from]);
+                c.fill(rect(a, y, p.meter.width(f, s, &text[from..to]), h), color);
+            }
+        };
+        // Where it is in the page.
+        let (area, scroll) = (self.look.area, self.look.scroll);
+        let (px, py) = (x + (self.off.0 - area.x) as f32 + scroll.0, y + (self.off.1 - area.y) as f32 + scroll.1);
+        if !self.needle.is_empty() {
+            let low = text.to_lowercase();
+            if low.len() == text.len() {
+                for (i, w) in low.match_indices(self.needle) {
+                    lay(self, i, i + w.len(), 0xFFFF_E066);
+                    if let Some(all) = &mut self.found {
+                        all.push(py);
+                    }
+                }
+            }
+        }
+        let Some([ax, ay, bx, by]) = self.look.chosen else { return };
+        // The byte of the text a point is at: before or after the line, all.
+        let place = |qx: f32, qy: f32| {
+            if qy < py {
+                return 0;
+            }
+            if qy >= py + h {
+                return text.len();
+            }
+            let mut w = px;
+            for (i, ch) in text.char_indices() {
+                let one = self.meter.letter(f, ch) + s.letter;
+                if qx < w + one / 2.0 {
+                    return i;
+                }
+                w += one;
+            }
+            text.len()
+        };
+        let (a, b) = (place(ax, ay), place(bx, by));
+        let (from, to) = (a.min(b), a.max(b));
+        if from == to {
+            return;
+        }
+        lay(self, from, to, 0x6633_99FF);
+        if let Some(out) = &mut self.copy {
+            if !out.is_empty() && self.copied != (id, py) {
+                let line = (self.copied.1 - py).abs() < 2.0;
+                out.push(if self.copied.0 == id || line { ' ' } else { '\n' });
+            }
+            out.push_str(&text[from..to]);
+            self.copied = (id, py);
+        }
     }
 
     /// Draws `text` with its baseline at `y`, `w` wide.

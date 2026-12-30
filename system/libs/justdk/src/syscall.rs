@@ -199,6 +199,19 @@ pub const OPEN_WEB: u64 = 49;
 /// code reads its stack canary and thread data through. `BadAddress` for an
 /// address outside the program's half.
 pub const SET_FS: u64 = 50;
+/// (request, len) -> number: starts a request written as for `HTTP`, without
+/// waiting for the reply; up to [`HTTP_ALONGSIDE`] together (`Full`).
+pub const HTTP_START: u64 = 51;
+/// (number, buf, cap) -> length of the reply, `Timeout` while it has not come,
+/// `Io` when the server can't be reached. A reply longer than `cap` is not
+/// copied and waits for a larger buffer. With a `cap` of 0 and a `buf` of 0
+/// the request is given up.
+pub const HTTP_POLL: u64 = 52;
+pub const HTTP_ALONGSIDE: usize = 12;
+/// (write, ptr, len) -> length: the text on the clipboard. `write` 1 puts it
+/// there; 0 copies it as far as it fits, only for a program in whose window
+/// the user has just clicked or typed (`Denied`).
+pub const CLIPBOARD: u64 = 53;
 
 pub const PORT_MSG_MAX: u64 = 64 << 10;
 pub const PORT_QUEUE_MAX: usize = 64;

@@ -19,6 +19,10 @@
   let baseURL = '';
   let view = { width: 1000, height: 700 };
   let boxes = null;                // element id -> [x, y, w, h], once Point tells
+  let scroll = null;                // where the page asked to be scrolled: [element, x, y]
+  let windows = [];                // addresses to open in tabs of their own
+  let said = [];                   // what alert() said
+  const tops = new Map();          // element id -> [left, top], when scrolled
   let measured = false;            // whether the page ever asked for a place
   const started = Date.now();
   const now = () => Date.now() - started;
@@ -649,10 +653,10 @@
     getBoundingClientRect() { const [x, y, w, h] = this._box(); return new DOMRect(x, y - (view.scroll || 0), w, h); }
     getClientRects() { const r = this.getBoundingClientRect(); return list(r.width || r.height ? [r] : []); }
     checkVisibility() { return this.isConnected; }
-    scrollIntoView() { }
-    scrollBy() { }
-    scrollTo() { }
-    scroll() { }
+    scrollIntoView() { scroll = [this._id, 0, 0]; }
+    scrollTo(x, y) { const o = typeof x === 'object' && x ? x : { left: x, top: y }; scrollElement(this, o.left, o.top); }
+    scroll(x, y) { this.scrollTo(x, y); }
+    scrollBy(x, y) { const o = typeof x === 'object' && x ? x : { left: x, top: y }; scrollElement(this, this.scrollLeft + (+o.left || 0), this.scrollTop + (+o.top || 0)); }
     setPointerCapture() { }
     releasePointerCapture() { }
     hasPointerCapture() { return false; }
@@ -678,7 +682,21 @@
   }
   for (const [n, get] of [['offsetWidth', b => b[2]], ['offsetHeight', b => b[3]], ['clientWidth', b => b[2]], ['clientHeight', b => b[3]], ['scrollWidth', b => b[2]], ['scrollHeight', b => b[3]], ['offsetTop', b => b[1]], ['offsetLeft', b => b[0]]])
     Object.defineProperty(Element.prototype, n, { get() { return Math.round(get(this._box())); }, set() { }, configurable: true, enumerable: true });
-  for (const n of ['clientTop', 'clientLeft', 'scrollTop', 'scrollLeft'])
+  const rootOf = el => el.localName === 'html' || el.localName === 'body';
+  function scrollElement(el, x, y) {
+    if (rootOf(el)) return window.scrollTo(x, y);
+    const at = tops.get(el._id) || [0, 0];
+    const to = [x === undefined ? at[0] : Math.max(0, +x || 0), y === undefined ? at[1] : Math.max(0, +y || 0)];
+    if (to[0] === at[0] && to[1] === at[1]) return;
+    tops.set(el._id, to);
+    scroll = [el._id, ...to, 1];
+  }
+  for (const [n, i] of [['scrollLeft', 0], ['scrollTop', 1]])
+    Object.defineProperty(Element.prototype, n, {
+      get() { return rootOf(this) ? (i ? view.scroll || 0 : 0) : (tops.get(this._id) || [0, 0])[i]; },
+      set(v) { if (i) scrollElement(this, undefined, v); else scrollElement(this, v, undefined); }, configurable: true,
+    });
+  for (const n of ['clientTop', 'clientLeft'])
     Object.defineProperty(Element.prototype, n, { get() { return this['_' + n] || 0; }, set(v) { this['_' + n] = +v || 0; }, configurable: true, enumerable: true });
   Object.defineProperty(Element.prototype, 'offsetParent', { get() { return this.isConnected && this.localName !== 'body' ? document.body : null; }, configurable: true });
 
@@ -2315,6 +2333,9 @@
   const history = Object.assign(new History(), { scrollRestoration: 'auto' });
   function setHash(v) {
     const old = pageURL, url = old.split('#')[0] + (String(v).startsWith('#') ? v : '#' + v);
+    const name = decodeURIComponent(url.split('#').slice(1).join('#').replace(/%(?![0-9a-f]{2})/gi, '%25'));
+    const to = name && (document.getElementById(name) || gather(document, e => e.localName === 'a' && e.attrs.name === name, true)[0]);
+    scroll = to ? [to._id, 0, 0] : name && name !== 'top' ? scroll : [0, 0, 0];
     if (url === old) return;
     pageURL = url; visits.splice(++visit, visits.length, { url, state: null }); moved = true;
     timer(() => { window.dispatchEvent(new PopStateEvent('popstate', { state: null })); window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL: old, newURL: url })); }, 0, false, []);
@@ -2322,7 +2343,7 @@
   // Leaves for another address; the same page with another #place stays.
   function leave(where) {
     where = resolve(String(where));
-    if (/^javascript:/i.test(where)) { (0, eval)(decodeURIComponent(where.slice(11))); return; }
+    if (/^javascript:/i.test(where)) { if (quiet) return; (0, eval)(decodeURIComponent(where.slice(11))); return; }
     if (where.includes('#') && where.split('#')[0] === pageURL.split('#')[0]) setHash('#' + where.split('#').slice(1).join('#'));
     else go = where;
   }
@@ -2448,7 +2469,9 @@
     else if (s.childNodes.length) runCode(s.textContent, 'inline', s);
     else s._ran = false;
   }
+  let quiet = false;               // the user wants no scripts
   function planScripts() {
+    if (quiet) { for (const e of gather(document, () => true)) for (const k of Object.keys(e.attrs)) if (k.startsWith('on')) delete e.attrs[k]; return; }
     const late = [], last = [];
     for (const s of document.scripts) {
       const kind = kindOf(s);
@@ -2465,8 +2488,10 @@
 
   // ---- Clicks, keys and what they do by themselves ----
 
-  const mouse = (type, more) => new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, Object.assign({ bubbles: true, cancelable: true, composed: true, isTrusted: true, view: window, detail: type === 'click' ? 1 : 0 }, more));
+  const mouse = (type, more) => new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, Object.assign({ bubbles: true, cancelable: true, composed: true, isTrusted: true, view: window, detail: type === 'click' ? 1 : 0 }, spot, more));
   let edited = null;               // the field typed in since its last "change"
+  let under = null;                // what the pointer is over
+  const spot = {};                 // where the pointer is
   function settleEdit(next) {
     const e = edited;
     if (!e || e === next) return;
@@ -2515,8 +2540,10 @@
     if (target) { if (target.localName === 'dialog') { if (target.open) target.close(); else target.showModal(); } else target.toggleAttribute('data-popover-open'); return true; }
     return false;
   }
-  function key(el, name) {
-    const o = { key: name, code: name, keyCode: name === 'Enter' ? 13 : name.length === 1 ? name.toUpperCase().charCodeAt(0) : 0, bubbles: true, cancelable: true, composed: true, isTrusted: true, view: window };
+  const CODES = { Enter: 13, Escape: 27, Tab: 9, Backspace: 8, Delete: 46, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, PageUp: 33, PageDown: 34, End: 35, Home: 36, ' ': 32 };
+  function key(el, name, more) {
+    const o = { key: name, code: name, keyCode: CODES[name] ? CODES[name] : name.length === 1 ? name.toUpperCase().charCodeAt(0) : 0, bubbles: true, cancelable: true, composed: true, isTrusted: true, view: window };
+    Object.assign(o, more);
     o.which = o.keyCode;
     let on = el.dispatchEvent(new KeyboardEvent('keydown', o));
     if (on) on = el.dispatchEvent(new KeyboardEvent('keypress', o));
@@ -2543,7 +2570,7 @@
     const attrs = {};
     for (const k in node.attrs) if (!(k[0] === 'o' && k[1] === 'n') && k !== 'data-jc' && k !== 'srcdoc') attrs[k] = node.attrs[k];
     const id = node._id;
-    sent.add(id);
+    sent.add(id); byId.set(id, node);
     const own = clickable(node);
     if (own || inside || node instanceof Control || tag === 'summary' || ((everywhere || tag === 'a' || tag === 'label') && (tag === 'a' || tag === 'label' || attrs.role === 'button' || attrs.tabindex !== undefined || attrs['data-action'] !== undefined)))
       { attrs['data-jc'] = String(id); byId.set(id, node); }
@@ -2620,6 +2647,9 @@
     const out = { fetch: fetches, errors: errors.splice(0), go, next: 0, title: document.title };
     fetches = []; go = null;
     if (post) { out.post = post; post = null; }
+    if (scroll) { out.scroll = scroll; scroll = null; }
+    if (windows.length) { out.open = windows; windows = []; }
+    if (said.length) { out.say = said; said = []; }
     if (moved) { out.url = pageURL; out.at = visit; out.of = visits.length; moved = false; }
     if (cookies.length) { out.cookies = cookies; cookies = []; }
     if (local.changed) { out.local = Object.fromEntries(local.map); local.changed = false; }
@@ -2901,7 +2931,7 @@
   // Called without the window before them, too.
   for (const n of ['addEventListener', 'removeEventListener', 'dispatchEvent']) window[n] = EventTarget.prototype[n].bind(window);
   Object.defineProperty(window, 'location', { get: () => loc, set: leave, configurable: true });
-  for (const [n, get] of Object.entries({ localStorage: () => local.proxy, sessionStorage: () => session.proxy, innerWidth: () => view.width, innerHeight: () => view.height, outerWidth: () => view.width, outerHeight: () => view.height, scrollX: () => 0, pageXOffset: () => 0, scrollY: () => view.scroll || 0, pageYOffset: () => view.scroll || 0, screen: () => ({ width: view.width, height: view.height, availWidth: view.width, availHeight: view.height, colorDepth: 24, pixelDepth: 24, orientation: { type: 'landscape-primary', angle: 0, addEventListener() { } } }) }))
+  for (const [n, get] of Object.entries({ localStorage: () => local.proxy, sessionStorage: () => session.proxy, innerWidth: () => view.width, innerHeight: () => view.height, outerWidth: () => view.width, outerHeight: () => view.height, scrollX: () => 0, scrollY: () => view.scroll || 0, pageYOffset: () => view.scroll || 0, pageXOffset: () => 0, scrollY: () => view.scroll || 0, pageYOffset: () => view.scroll || 0, screen: () => ({ width: view.width, height: view.height, availWidth: view.width, availHeight: view.height, colorDepth: 24, pixelDepth: 24, orientation: { type: 'landscape-primary', angle: 0, addEventListener() { } } }) }))
     Object.defineProperty(window, n, { get, set() { }, configurable: true, enumerable: true });
   class Navigator { }
   const phone = /Android/.test(AGENT_NAME);
@@ -2945,8 +2975,11 @@
     fetch, Headers, Request, Response, AbortController, AbortSignal, XMLHttpRequest, XMLHttpRequestEventTarget: EventTarget, WebSocket, EventSource, FormData, URL, URLSearchParams, Blob, File, FileReader, FileList: class FileList { }, DataTransfer: class DataTransfer { constructor() { this.items = []; this.files = list([]); this.types = []; } setData() { } getData() { return ''; } },
     TextEncoder, TextDecoder, TextEncoderStream, TextDecoderStream, ReadableStream, WritableStream, TransformStream, btoa, atob, structuredClone: v => structuredClone(v), MessageChannel, MessagePort, BroadcastChannel,
     Storage, History, Location, Navigator, navigator, history, performance, crypto, matchMedia, getComputedStyle, getSelection: () => selection,
-    scrollTo() { }, scrollBy() { }, scroll() { }, focus() { }, blur() { }, close() { }, stop() { }, print() { }, moveTo() { }, resizeTo() { }, postMessage(data) { timer(() => window.dispatchEvent(new MessageEvent('message', { data, origin: parseURL(pageURL).origin, source: window })), 0, false, []); },
-    open(url) { if (url) leave(url); return null; }, alert() { }, confirm: () => false, prompt: () => null,
+    scrollTo(x, y) { const o = typeof x === 'object' && x ? x : { left: x, top: y }; if (o.top !== undefined) scroll = [0, +o.left || 0, Math.max(0, +o.top || 0)]; },
+    scroll(x, y) { window.scrollTo(x, y); },
+    scrollBy(x, y) { const o = typeof x === 'object' && x ? x : { left: x, top: y }; window.scrollTo(0, (view.scroll || 0) + (+o.top || 0)); },
+    focus() { }, blur() { }, close() { }, stop() { }, print() { }, moveTo() { }, resizeTo() { }, postMessage(data) { timer(() => window.dispatchEvent(new MessageEvent('message', { data, origin: parseURL(pageURL).origin, source: window })), 0, false, []); },
+    open(url, name) { if (url) { if (name === '_self') leave(url); else windows.push(resolve(String(url))); } return null; }, alert(t) { said.push(String(t === undefined ? '' : t)); }, confirm: () => false, prompt: () => null,
     console: Object.fromEntries(words('log info debug warn trace group groupCollapsed groupEnd table dir dirxml time timeEnd timeLog count countReset assert clear').map(n => [n, () => { }])),
   });
   window.console.error = (...a) => report(a.map(x => x instanceof Error ? x.name + ': ' + x.message : typeof x === 'object' ? '[object]' : x).join(' '));
@@ -2968,6 +3001,7 @@
       pageURL = url; visits = [{ url, state: null }];
       Object.assign(view, o.view);
       if (o.language) { language = o.language; navigator.language = language; navigator.languages = [language, language.slice(0, 2)]; }
+      quiet = !!o.quiet;
       local = storage(o.local); session = storage(o.session); jar = o.cookies || {};
       window.origin = parseURL(url).origin;
       parseInto(document, html);
@@ -3043,6 +3077,68 @@
       }
       return JSON.stringify({ proceed });
     },
+    // A click and all that follows from it: links, forms, boxes to tick.
+    press(id, x, y, apart) {
+      const el = byId.get(id);
+      if (!el) return '';
+      Object.assign(spot, { clientX: x, clientY: y, pageX: x, pageY: y + (view.scroll || 0) });
+      if (!JSON.parse(this.click(id)).proceed) return '';
+      const near = el.closest('a[href],button,input');
+      if (!near) return '';
+      if (near.localName === 'a') {
+        const to = resolve(near.attrs.href.trim());
+        if (apart || near.attrs.target === '_blank') windows.push(to); else go = to;
+      } else if (near.form && (near.type === 'submit' || near.type === 'image')) {
+        if (near.form.hasAttribute('novalidate') || near.form.checkValidity()) near.form._send(near);
+      }
+      return '';
+    },
+    // Enter in a field sends its form, unless the page has other plans.
+    submit(id) {
+      const el = byId.get(id);
+      if (!el || !JSON.parse(this.enter(id)).proceed) return '';
+      const f = el.form;
+      if (!f || !(el instanceof HTMLInputElement)) return '';
+      const by = f.elements.find(e => (e.localName === 'button' || e.localName === 'input') && e.type === 'submit' && !e.disabled);
+      if (by) this.press(by._id, 0, 0); else f.requestSubmit();
+      return '';
+    },
+    // The pointer is over another element (0: none).
+    over(id, x, y) {
+      Object.assign(spot, { clientX: x, clientY: y, pageX: x, pageY: y + (view.scroll || 0) });
+      const to = byId.get(id) || null, from = under && under.isConnected ? under : null;
+      if (to !== from) {
+        const path = e => { const p = []; for (; e; e = e.parentNode || (e instanceof ShadowRoot ? e.host : null)) if (e instanceof Element) p.push(e); return p; };
+        const a = path(from), b = path(to);
+        const one = (e, t, more) => { e.dispatchEvent(mouse('pointer' + t, more)); e.dispatchEvent(mouse('mouse' + t, more)); };
+        if (from) one(from, 'out', { relatedTarget: to });
+        for (const e of a) if (!b.includes(e)) one(e, 'leave', { relatedTarget: to, bubbles: false });
+        if (to) one(to, 'over', { relatedTarget: from });
+        for (const e of b.reverse()) if (!a.includes(e)) one(e, 'enter', { relatedTarget: from, bubbles: false });
+        under = to;
+      }
+      if (to) { to.dispatchEvent(mouse('pointermove')); to.dispatchEvent(mouse('mousemove')); }
+      return '';
+    },
+    // A key that no field takes. False when the page used it.
+    key(name, code, mods) {
+      const el = document._focus && document._focus.isConnected ? document._focus : document.body || document.documentElement;
+      frames = 0;
+      if (!el) return 'true';
+      const [on, up] = key(el, name, Object.assign({ code }, mods));
+      up();
+      return String(on);
+    },
+    // How far the page, or an element of it, was scrolled.
+    scrolled(id, x, y) {
+      frames = 0;
+      if (id) { tops.set(id, [x, y]); const el = byId.get(id); if (el) el.dispatchEvent(new Event('scroll')); return ''; }
+      view.scroll = y;
+      document.dispatchEvent(new Event('scroll', { bubbles: true }));
+      return '';
+    },
+    blur() { frames = 0; focus(null); return ''; },
+    focused() { const e = document._focus; return String(e && e.isConnected ? e._id : 0); },
     // Enter in a field.
     enter(id) {
       const el = byId.get(id);

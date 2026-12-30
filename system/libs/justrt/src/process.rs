@@ -95,3 +95,21 @@ pub fn sysinfo() -> SysInfo {
         disks: w[7],
     }
 }
+
+/// Puts text on the clipboard.
+pub fn copy(text: &str) -> Result<()> {
+    sys::check(sys::call(sys::CLIPBOARD, 1, text.as_ptr() as u64, text.len() as u64, 0, 0)).map(|_| ())
+}
+
+/// The text on the clipboard, for a window the user has just used.
+pub fn paste() -> Result<alloc::string::String> {
+    let mut buf = alloc::vec![0u8; 64 << 10];
+    loop {
+        let n = sys::check(sys::call(sys::CLIPBOARD, 0, buf.as_mut_ptr() as u64, buf.len() as u64, 0, 0))? as usize;
+        if n <= buf.len() {
+            buf.truncate(n);
+            return Ok(alloc::string::String::from_utf8_lossy(&buf).into_owned());
+        }
+        buf = alloc::vec![0u8; n];
+    }
+}

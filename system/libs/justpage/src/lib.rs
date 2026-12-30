@@ -327,6 +327,10 @@ pub struct Page {
     pub(crate) meter: Meter,
     /// How far the insides of elements that scroll are.
     pub scrolls: BTreeMap<u32, (f32, f32)>,
+    /// What is looked for in the page, in small letters: shown marked.
+    pub needle: String,
+    /// What stayed in place on the screen when the page was last painted.
+    pub(crate) stuck: core::cell::RefCell<Vec<justgfx::Rect>>,
     /// How tall the page is.
     pub height: f32,
     pub width: f32,
@@ -348,6 +352,8 @@ impl Page {
             boxes: Boxes::default(),
             meter: Meter::new(fonts),
             scrolls: BTreeMap::new(),
+            needle: String::new(),
+            stuck: Default::default(),
             height: 0.0,
             width: 0.0,
         }

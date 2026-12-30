@@ -16,6 +16,55 @@ pub struct Reply {
 /// Sends `method` to `url` with `headers` and `body`, and waits for the
 /// reply.
 pub fn request(method: &str, url: &str, headers: &[(&str, &str)], body: &[u8]) -> crate::Result<Reply> {
+    let req = write(method, url, headers, body);
+    let mut buf = vec![0u8; 256 << 10];
+    let n = sys::check(sys::call(sys::HTTP, req.as_ptr() as u64, req.len() as u64, buf.as_mut_ptr() as u64, buf.len() as u64, 0))? as usize;
+    if n > buf.len() {
+        buf = vec![0u8; n];
+        sys::check(sys::call(sys::HTTP_READ, buf.as_mut_ptr() as u64, buf.len() as u64, 0, 0, 0))?;
+    }
+    buf.truncate(n);
+    parse(&buf)
+}
+
+/// A request under way, given up when dropped.
+pub struct Pending(u64);
+
+/// As [`request`], without waiting for the reply: ask [`Pending::poll`].
+pub fn start(method: &str, url: &str, headers: &[(&str, &str)], body: &[u8]) -> crate::Result<Pending> {
+    let req = write(method, url, headers, body);
+    sys::check(sys::call(sys::HTTP_START, req.as_ptr() as u64, req.len() as u64, 0, 0, 0)).map(Pending)
+}
+
+impl Pending {
+    /// The reply, once it has come.
+    pub fn poll(&mut self) -> Option<crate::Result<Reply>> {
+        let got = |buf: &mut [u8]| sys::check(sys::call(sys::HTTP_POLL, self.0, buf.as_mut_ptr() as u64, buf.len() as u64, 0, 0));
+        // Its length first; a real buffer, as an empty one gives it up.
+        let n = match got(&mut [0]) {
+            Err(crate::Error::Timeout) => return None,
+            Err(e) => {
+                self.0 = 0;
+                return Some(Err(e));
+            }
+            Ok(n) => n as usize,
+        };
+        let mut buf = vec![0u8; n.max(1)];
+        let r = got(&mut buf);
+        self.0 = 0;
+        Some(r.and_then(|_| parse(&buf)))
+    }
+}
+
+impl Drop for Pending {
+    fn drop(&mut self) {
+        if self.0 != 0 {
+            sys::call(sys::HTTP_POLL, self.0, 0, 0, 0, 0);
+        }
+    }
+}
+
+fn write(method: &str, url: &str, headers: &[(&str, &str)], body: &[u8]) -> Vec<u8> {
     let mut req = Vec::with_capacity(url.len() + body.len() + 64);
     req.extend_from_slice(method.as_bytes());
     req.push(b' ');
@@ -29,14 +78,7 @@ pub fn request(method: &str, url: &str, headers: &[(&str, &str)], body: &[u8]) -
     }
     req.push(b'\n');
     req.extend_from_slice(body);
-    let mut buf = vec![0u8; 256 << 10];
-    let n = sys::check(sys::call(sys::HTTP, req.as_ptr() as u64, req.len() as u64, buf.as_mut_ptr() as u64, buf.len() as u64, 0))? as usize;
-    if n > buf.len() {
-        buf = vec![0u8; n];
-        sys::check(sys::call(sys::HTTP_READ, buf.as_mut_ptr() as u64, buf.len() as u64, 0, 0, 0))?;
-    }
-    buf.truncate(n);
-    parse(&buf)
+    req
 }
 
 /// A GET of `url`.

@@ -119,13 +119,22 @@ pub fn mix(a: u32, b: u32, t: u32) -> u32 {
 /// Linear mix of two straight-alpha colours, ignoring RGB under transparent pixels.
 #[inline]
 fn mix_alpha_weighted(a: u32, b: u32, t: u32) -> u32 {
-    if t == 0 {
+    if t == 0 || a == b {
         return a;
     }
     if t >= 255 {
         return b;
     }
     let (aa, ab) = (a >> 24, b >> 24);
+    if aa == ab {
+        // As transparent as each other: two channels at a time, rounded as
+        // below.
+        let two = |m: u32, x: u32, y: u32| {
+            let v = (x & m) * (255 - t) + (y & m) * t + (0x007F_007F & m) + (0x0001_0001 & m);
+            ((v + ((v >> 8) & m)) >> 8) & m
+        };
+        return aa << 24 | two(0x00FF_00FF, a & 0xFF_FFFF, b & 0xFF_FFFF) | two(0x00FF_00FF, (a >> 8) & 0xFF, (b >> 8) & 0xFF) << 8;
+    }
     let (wa, wb) = (aa * (255 - t), ab * t);
     let alpha_weight = wa + wb;
     if alpha_weight == 0 {

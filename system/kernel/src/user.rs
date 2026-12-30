@@ -1010,7 +1010,7 @@ pub(crate) fn current_is_script() -> bool {
 /// Whether the calling process is Point, the browser.
 fn current_is_point() -> bool {
     let pid = task::current_pid();
-    PROCS.lock().get(&pid).is_some_and(|p| p.exe.name().eq_ignore_ascii_case("justbrowse.asp"))
+    PROCS.lock().get(&pid).is_some_and(|p| p.exe.to_string().eq_ignore_ascii_case("sys:/apps/point.app"))
 }
 
 /// Ends the calling process. With other threads still running, they are
@@ -1102,6 +1102,7 @@ fn teardown(pid: u32, cr3: u64) -> ! {
     // Descriptors (sockets, pipes) are closed before the memory goes.
     cpu::enable_irq();
     HTTP_LEFT.lock().retain(|(p, _)| *p != pid);
+    ALONGSIDE.lock().retain(|r| r.pid != pid);
     crate::linux::forget(pid);
     crate::linux::signal::forget_stopped(pid);
     cpu::disable_irq();
@@ -2499,6 +2500,79 @@ fn call(n: u64, a: [u64; 5]) -> Result<u64, Error> {
             let text = user_str(a[1], a[2].min(16 << 10))?.to_string();
             crate::gui::window::set_menus(task::current_pid(), a[0], &text).map(|_| 0)
         }
+        sys::HTTP_START => {
+            if a[1] > 16 << 20 {
+                return Err(Error::TooLarge);
+            }
+            let req = user_slice(a[0], a[1])?.to_vec();
+            let pid = task::current_pid();
+            if !crate::sandbox::device_allowed(pid, "network") {
+                return Err(Error::Denied);
+            }
+            let agent = current_is_point().then(crate::gui::settings::point_agent);
+            let id = NEXT_ALONGSIDE.fetch_add(1, core::sync::atomic::Ordering::Relaxed);
+            {
+                let mut all = ALONGSIDE.lock();
+                if all.iter().filter(|r| r.pid == pid).count() >= sys::HTTP_ALONGSIDE {
+                    return Err(Error::Full);
+                }
+                all.push(Alongside { pid, id, reply: None });
+            }
+            let run = move || {
+                let wanted = || ALONGSIDE.lock().iter().any(|r| r.id == id);
+                let reply = http_request(&req, agent, &mut || wanted());
+                if let Some(r) = ALONGSIDE.lock().iter_mut().find(|r| r.id == id) {
+                    r.reply = Some(reply);
+                }
+            };
+            if task::spawn_big("http", 256 << 10, run).is_none() {
+                ALONGSIDE.lock().retain(|r| r.id != id);
+                return Err(Error::NoMemory);
+            }
+            Ok(id)
+        }
+        sys::HTTP_POLL => {
+            let pid = task::current_pid();
+            let buf = if a[2] == 0 { &mut [] } else { user_slice_mut(a[1], a[2])? };
+            let reply = {
+                let mut all = ALONGSIDE.lock();
+                let i = all.iter().position(|r| r.pid == pid && r.id == a[0]).ok_or(Error::NotFound)?;
+                let given_up = a[1] == 0 && a[2] == 0;
+                match &all[i].reply {
+                    _ if given_up => {}
+                    None => return Err(Error::Timeout),
+                    Some(Ok(r)) if r.len() > buf.len() => return Ok(r.len() as u64),
+                    Some(_) => {}
+                }
+                all.swap_remove(i).reply
+            };
+            // Copied (and freed) outside the lock: the buffer may not be
+            // in memory yet.
+            let Some(reply) = reply else { return Ok(0) };
+            let reply = reply?;
+            if let Some(to) = buf.get_mut(..reply.len()) {
+                to.copy_from_slice(&reply);
+            }
+            Ok(reply.len() as u64)
+        }
+        sys::CLIPBOARD => {
+            if a[0] == 1 {
+                if a[2] > 4 << 20 {
+                    return Err(Error::TooLarge);
+                }
+                let text = core::str::from_utf8(user_slice(a[1], a[2])?).map_err(|_| Error::InvalidName)?;
+                crate::gui::set_clipboard(text);
+                return Ok(a[2]);
+            }
+            if !crate::gui::window::just_used(task::current_pid()) {
+                return Err(Error::Denied);
+            }
+            let text = crate::gui::clipboard();
+            let buf = user_slice_mut(a[1], a[2])?;
+            let n = text.len().min(buf.len());
+            buf[..n].copy_from_slice(&text.as_bytes()[..n]);
+            Ok(text.len() as u64)
+        }
         sys::HTTP => {
             if a[1] > 16 << 20 {
                 return Err(Error::TooLarge);
@@ -2508,7 +2582,8 @@ fn call(n: u64, a: [u64; 5]) -> Result<u64, Error> {
             if !crate::sandbox::device_allowed(task::current_pid(), "network") {
                 return Err(Error::Denied);
             }
-            let reply = http_request(&req)?;
+            let agent = current_is_point().then(crate::gui::settings::point_agent);
+            let reply = http_request(&req, agent, &mut || !kill_requested())?;
             let buf = user_slice_mut(a[2], a[3])?;
             let n = reply.len().min(buf.len());
             buf[..n].copy_from_slice(&reply[..n]);
@@ -2802,9 +2877,19 @@ pub fn processes_with_memory() -> Vec<ProcInfo> {
 /// Replies of `HTTP` too long for the program's buffer, until `HTTP_READ`.
 static HTTP_LEFT: IrqLock<Vec<(u32, Vec<u8>)>> = IrqLock::new(Vec::new());
 
+/// A request of `HTTP_START`, and its reply once it has come.
+struct Alongside {
+    pid: u32,
+    id: u64,
+    reply: Option<Result<Vec<u8>, Error>>,
+}
+
+static ALONGSIDE: IrqLock<Vec<Alongside>> = IrqLock::new(Vec::new());
+static NEXT_ALONGSIDE: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(1);
+
 /// Sends a request in `HTTP`'s text form and gives the reply in the same
 /// form (status line, headers, empty line, body).
-fn http_request(req: &[u8]) -> Result<Vec<u8>, Error> {
+fn http_request(req: &[u8], agent: Option<String>, going: &mut dyn FnMut() -> bool) -> Result<Vec<u8>, Error> {
     let split = req.windows(2).position(|w| w == b"\n\n").ok_or(Error::InvalidName)?;
     let head = core::str::from_utf8(&req[..split]).map_err(|_| Error::InvalidName)?;
     let mut lines = head.split('\n');
@@ -2819,7 +2904,6 @@ fn http_request(req: &[u8]) -> Result<Vec<u8>, Error> {
     pairs.retain(|(k, _)| !k.eq_ignore_ascii_case(sys::HTTP_NO_FOLLOW));
     let follow = pairs.len() == all;
     // Point names the system chosen in Impostazioni, not itself.
-    let agent = current_is_point().then(crate::gui::settings::point_agent);
     if let Some(a) = &agent {
         pairs.retain(|(k, _)| !k.eq_ignore_ascii_case("user-agent"));
         pairs.push(("User-Agent", a));
@@ -2827,7 +2911,7 @@ fn http_request(req: &[u8]) -> Result<Vec<u8>, Error> {
     let body = &req[split + 2..];
     let request = crate::net::http::Request { method, url, headers: &pairs, body: (!body.is_empty() || method != "GET").then_some(body) };
     let send = if follow { crate::net::http::fetch } else { crate::net::http::fetch_one };
-    let res = send(&request, &mut |_, _| !kill_requested()).map_err(|_| Error::Io)?;
+    let res = send(&request, &mut |_, _| going()).map_err(|_| Error::Io)?;
     let mut out = alloc::format!("{}\n", res.status).into_bytes();
     if let Some(to) = res.header("location").filter(|_| !follow).and_then(|l| res.url.join(l)) {
         out.extend_from_slice(alloc::format!("{}: {to}\n", sys::HTTP_NEXT).as_bytes());

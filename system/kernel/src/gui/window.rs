@@ -56,6 +56,8 @@ pub struct Shared {
     /// Files may be dropped on it; the last ones dropped.
     drops: bool,
     dropped: Vec<String>,
+    /// When the user last clicked or typed in it, in milliseconds.
+    used: u64,
 }
 
 type Handle = Arc<Mutex<Shared>>;
@@ -119,6 +121,7 @@ pub fn create(pid: u32, title: &str, w: i32, h: i32, flags: u64) -> Result<u64, 
         ended: false,
         drops: flags & sys::WIN_DROPS != 0,
         dropped: Vec::new(),
+        used: 0,
     };
     let arc = Arc::new(Mutex::new(shared));
     WINDOWS.lock().push((handle, arc.clone()));
@@ -282,6 +285,16 @@ pub fn process_ended(pid: u32) -> bool {
     any
 }
 
+/// Whether the user has just clicked or typed in a window of a process: what
+/// it then asks for (the clipboard) is the user's doing.
+pub fn just_used(pid: u32) -> bool {
+    let now = crate::time::uptime_ms();
+    WINDOWS.lock().iter().any(|(_, w)| {
+        let w = w.lock();
+        w.pid == pid && w.used > 0 && now - w.used.min(now) < 5000
+    })
+}
+
 /// The title of a process's first window (to name it in messages).
 pub fn title_of(pid: u32) -> Option<String> {
     WINDOWS.lock().iter().find(|(_, w)| w.lock().pid == pid).map(|(_, w)| w.lock().title.clone())
@@ -353,6 +366,9 @@ impl UserWindow {
                         return;
                     }
                 }
+            }
+            if matches!(ev[0], sys::WIN_EV_KEY | sys::WIN_EV_PRESS | sys::WIN_EV_MENU) {
+                s.used = crate::time::uptime_ms();
             }
             s.events.push_back(ev);
         }
