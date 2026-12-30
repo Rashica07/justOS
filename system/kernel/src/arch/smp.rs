@@ -30,7 +30,7 @@ use crate::mem::{self, paging, region};
 use core::arch::global_asm;
 use core::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicUsize, Ordering};
 
-pub const MAX_CPUS: usize = 16;
+pub const MAX_CPUS: usize = 64;
 /// The APIC timer of the other processors.
 pub const VEC_TIMER: u8 = 0xF0;
 /// "Flush your TLB."
