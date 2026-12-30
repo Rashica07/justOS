@@ -1102,7 +1102,7 @@ impl Painter<'_> {
         let base = self.first_line(id).unwrap_or(b.edge[0] + f.ascent);
         if s.family != Family::Icons {
             let w = self.meter.width(&f, &s, m);
-            self.word(c, &s, &f, m, x - w - if m.len() > 3 || m.ends_with('.') { 5.0 } else { 9.0 }, y + base, w, s.color);
+            self.word(c, &s, &f, m, x - w - if m.len() > 3 || m.ends_with('.') { 5.0 } else { 9.0 }, y + base, s.color);
         }
     }
 
@@ -1169,11 +1169,11 @@ impl Painter<'_> {
                             self.mark(c, id, s, &face, text, (x + f.x, top, l.h));
                         }
                         if let Some(sh) = s.text_shadow.filter(|sh| sh.blur < 4.0 && self.ink.is_none()) {
-                            self.word(c, s, &face, text, x + f.x + sh.x, base + sh.y, f.w, value::fade(s.shade(sh.color), 0.6));
+                            self.word(c, s, &face, text, x + f.x + sh.x, base + sh.y, value::fade(s.shade(sh.color), 0.6));
                         }
-                        self.word(c, s, &face, text, x + f.x, base, f.w, color);
+                        self.word(c, s, &face, text, x + f.x, base, color);
                         if f.dots {
-                            self.word(c, s, &face, "…", x + f.x + f.w, base, 0.0, color);
+                            self.word(c, s, &face, "…", x + f.x + f.w, base, color);
                         }
                         if s.lines != 0 && thick(color) {
                             let line = if s.line_color == CURRENT { color } else { s.line_color };
@@ -1263,35 +1263,11 @@ impl Painter<'_> {
         }
     }
 
-    /// Draws `text` with its baseline at `y`, `w` wide.
+    /// Draws `text` with its baseline at `y`.
     #[allow(clippy::too_many_arguments)]
-    fn word(&mut self, c: &mut Canvas, s: &Style, f: &Face, text: &str, x: f32, y: f32, w: f32, color: u32) {
-        let Some(fonts) = self.meter.fonts.filter(|_| !self.ghost && thick(color)) else { return };
-        let (_, up) = fonts.face_metrics(f.index);
-        let top = near(y) - up;
-        let mut draw = |at: i32, t: &str| {
-            if s.italic {
-                fonts.face_draw_slanted(c, f.index, at, top, t, color);
-            } else {
-                fonts.face_draw(c, f.index, at, top, t, color);
-            }
-        };
-        let joined = text.chars().any(|ch| matches!(ch, '\u{300}'..='\u{36F}' | '\u{590}'..='\u{8FF}' | '\u{200D}' | '\u{FE0F}'));
-        if joined || f.scale == 1.0 && s.letter == 0.0 && s.word == 0.0 {
-            draw(near(x), text);
-            return;
-        }
-        let _ = w;
-        // Laid out at another size than the face has: each letter apart.
-        let mut at = x;
-        let mut one = [0; 4];
-        for ch in text.chars() {
-            if ch != ' ' {
-                draw(near(at), ch.encode_utf8(&mut one));
-            } else {
-                at += s.word;
-            }
-            at += self.meter.letter(f, ch) + s.letter;
+    fn word(&mut self, c: &mut Canvas, s: &Style, f: &Face, text: &str, x: f32, y: f32, color: u32) {
+        if !self.ghost && thick(color) {
+            self.meter.draw(c, s, f, text, (x, y), color);
         }
     }
 
@@ -1336,8 +1312,7 @@ impl Painter<'_> {
             // What it shows, in words.
             if let Some(alt) = b.node.and_then(|n| self.dom.get(n, "alt")).filter(|a| !a.is_empty()) {
                 let f = self.meter.face(&s);
-                let w = self.meter.width(&f, &s, alt);
-                self.word(c, &s, &f, alt, r.x as f32 + 2.0, r.y as f32 + f.ascent, w, value::fade(s.color, 0.7));
+                self.word(c, &s, &f, alt, r.x as f32 + 2.0, r.y as f32 + f.ascent, value::fade(s.color, 0.7));
             }
         }
         match tag {
@@ -1358,7 +1333,7 @@ impl Painter<'_> {
                 if r.h > 30 && !link.is_empty() {
                     let f = self.meter.face(&s);
                     let text = format!("▸ {link}");
-                    self.word(c, &s, &f, &text, r.x as f32 + 10.0, r.y as f32 + 10.0 + f.ascent, 0.0, 0xFF55_5B66);
+                    self.word(c, &s, &f, &text, r.x as f32 + 10.0, r.y as f32 + 10.0 + f.ascent, 0xFF55_5B66);
                 }
             }
             _ => {}
@@ -1392,7 +1367,7 @@ impl Painter<'_> {
                 if text.is_empty() {
                     if let Some(p) = d.get(n, "placeholder") {
                         let tone = d.node(n).looks.as_ref().and_then(|l| l.placeholder).unwrap_or(value::fade(s.color, 0.55));
-                        self.word(c, &s, &f, p, left, top + base, 0.0, tone);
+                        self.word(c, &s, &f, p, left, top + base, tone);
                     }
                 }
                 let shown = hidden(d, n, &text);
@@ -1425,7 +1400,7 @@ impl Painter<'_> {
                             c.fill(Rect::new(near(x0), near(ly + base - f.ascent), 1, near(f.ascent + f.descent)), s.color);
                         }
                     }
-                    self.word(c, &s, &f, &part(*from, *to), left + center, ly + base, 0.0, if off { value::fade(s.color, 0.5) } else { s.color });
+                    self.word(c, &s, &f, &part(*from, *to), left + center, ly + base, if off { value::fade(s.color, 0.5) } else { s.color });
                 }
                 self.unclip(c, old);
             }
@@ -1446,7 +1421,7 @@ impl Painter<'_> {
                 let text = text.or(first).unwrap_or_default();
                 let old = self.clip_to(c, Rect::new(r.x, r.y, r.w - if s.plain { 0 } else { 18 }, r.h));
                 let words: Vec<&str> = text.split_whitespace().collect();
-                self.word(c, &s, &f, &words.join(" "), x + e[3], y + (b.h - f.ascent - f.descent) / 2.0 + f.ascent, 0.0, s.color);
+                self.word(c, &s, &f, &words.join(" "), x + e[3], y + (b.h - f.ascent - f.descent) / 2.0 + f.ascent, s.color);
                 self.unclip(c, old);
                 if !s.plain {
                     let (cx, cy) = (r.right() - 11, r.y + r.h / 2);

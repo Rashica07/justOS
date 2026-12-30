@@ -152,6 +152,71 @@ pub struct Env {
     pub zoom: f32,
 }
 
+/// A typeface the page brings.
+#[derive(Clone, Debug, PartialEq)]
+pub struct FontFace {
+    /// In small letters.
+    pub name: String,
+    pub urls: Vec<Rc<str>>,
+    /// The weights it has, from and to.
+    pub weight: (u16, u16),
+    pub italic: bool,
+    /// The letters it is for; none for all.
+    pub ranges: Rc<[(u32, u32)]>,
+}
+
+fn font_face(body: &str) -> Option<FontFace> {
+    let mut f = FontFace { name: String::new(), urls: Vec::new(), weight: (400, 400), italic: false, ranges: Rc::from([]) };
+    for d in split(body, b';') {
+        let Some((name, v)) = d.split_once(':') else { continue };
+        let v = v.trim();
+        match name.trim().to_ascii_lowercase().as_str() {
+            "font-family" => f.name = value::unquote(v).to_ascii_lowercase(),
+            "font-style" => f.italic = v.starts_with("italic") || v.starts_with("oblique"),
+            "font-weight" => {
+                let mut w = v.split_whitespace().map(|w| match w {
+                    "bold" => 700,
+                    w => value::num(w).map_or(400, |n| n as u16),
+                });
+                let a = w.next()?;
+                f.weight = (a, w.next().unwrap_or(a));
+            }
+            "src" => {
+                // The last one counts, unless there is nothing in it for us.
+                let mut urls = Vec::new();
+                for s in split(v, b',') {
+                    // Nothing has to come between the address and `format`.
+                    let Some(rest) = s.trim().strip_prefix("url(").map(str::trim_start) else { continue };
+                    let quote = rest.chars().next().filter(|c| matches!(c, '"' | '\''));
+                    let Some((u, kind)) = (match quote {
+                        Some(q) => rest[1..].split_once(q),
+                        None => rest.split_once(')'),
+                    }) else {
+                        continue;
+                    };
+                    let old = ["embedded-opentype", "svg", "collection"].iter().any(|k| kind.contains(k));
+                    if !old && !u.split(['?', '#']).next().unwrap_or("").ends_with(".eot") {
+                        urls.push(Rc::from(u.trim()));
+                    }
+                }
+                if !urls.is_empty() {
+                    f.urls = urls;
+                }
+            }
+            "unicode-range" => {
+                let one = |r: &str| {
+                    let r = r.trim().strip_prefix("U+").or_else(|| r.trim().strip_prefix("u+"))?;
+                    let (a, b) = r.split_once('-').unwrap_or((r, r));
+                    Some((u32::from_str_radix(&a.replace('?', "0"), 16).ok()?, u32::from_str_radix(&b.replace('?', "F"), 16).ok()?))
+                };
+                f.ranges = v.split(',').filter_map(one).collect();
+            }
+            _ => {}
+        }
+    }
+    (!f.name.is_empty() && !f.urls.is_empty()).then_some(f)
+}
+
 /// Every stylesheet of a page.
 #[derive(Default)]
 pub struct Sheets {
@@ -161,6 +226,8 @@ pub struct Sheets {
     pub frames: BTreeMap<String, Rc<Vec<Decl>>>,
     /// The initial values of `@property`.
     pub initial: BTreeMap<Atom, Rc<str>>,
+    /// The typefaces the page brings.
+    pub typefaces: Vec<FontFace>,
     pub hover: bool,
     pub has: bool,
     index: Index,
@@ -404,6 +471,12 @@ impl Sheets {
                 }
                 // Without an end it is the element as it is styled.
                 self.frames.insert(value::unquote(what), Rc::new(last.unwrap_or_default()));
+                return;
+            }
+            "font-face" => {
+                if let Some(f) = font_face(body).filter(|_| !at.conds.iter().any(|c| matches!(c, Cond::Off))) {
+                    self.typefaces.push(f);
+                }
                 return;
             }
             "property" => {

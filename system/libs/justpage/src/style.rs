@@ -31,9 +31,9 @@ pub enum Fx {
 
 props! {
     All "all";
-    Color "color"; FontSize "font-size"; FontWeight "font-weight"; FontStyle "font-style"; FontFamily "font-family"; Font "font";
+    Color "color"; FontSize "font-size"; FontWeight "font-weight"; FontStyle "font-style"; FontFamily "font-family"; Font "font"; FontVariations "font-variation-settings";
     LineHeight "line-height"; TextAlign "text-align"; TextIndent "text-indent"; TextTransform "text-transform";
-    WhiteSpace "white-space"; TextWrap "text-wrap", "text-wrap-mode"; LetterSpacing "letter-spacing"; WordSpacing "word-spacing";
+    WhiteSpace "white-space"; TextWrap "text-wrap", "text-wrap-mode", "text-wrap-style"; LetterSpacing "letter-spacing"; WordSpacing "word-spacing";
     OverflowWrap "overflow-wrap", "word-wrap"; WordBreak "word-break"; Hyphens "hyphens", "line-break"; ListStyle "list-style"; ListStyleType "list-style-type"; ListStylePosition "list-style-position";
     Visibility "visibility"; Cursor "cursor"; TextShadow "text-shadow"; BorderCollapse "border-collapse"; BorderSpacing "border-spacing";
     Direction "direction"; PointerEvents "pointer-events"; TextDecoration "text-decoration"; TextDecorationLine "text-decoration-line";
@@ -307,8 +307,14 @@ pub struct Style {
     pub color: u32,
     pub size: f32,
     pub bold: bool,
+    pub weight: u16,
     pub italic: bool,
     pub family: Family,
+    /// The names of its typefaces, as the page says them.
+    pub fonts: Rc<str>,
+    pub variations: Rc<str>,
+    /// Its lines should be about as long as each other.
+    pub balance: bool,
     pub line: Line,
     pub text_align: Align,
     pub indent: Len,
@@ -427,8 +433,12 @@ impl Default for Style {
             color: 0xFF00_0000,
             size: 16.0,
             bold: false,
+            weight: 400,
             italic: false,
             family: Family::Serif,
+            fonts: Rc::default(),
+            variations: Rc::default(),
+            balance: false,
             line: Line::Normal,
             text_align: Align::Start,
             indent: ZERO,
@@ -558,8 +568,12 @@ impl Style {
         self.color = p.color;
         self.size = p.size;
         self.bold = p.bold;
+        self.weight = p.weight;
         self.italic = p.italic;
         self.family = p.family;
+        self.fonts = p.fonts.clone();
+        self.variations = p.variations.clone();
+        self.balance = p.balance;
         self.line = p.line;
         self.text_align = p.text_align;
         self.indent = p.indent.clone();
@@ -718,15 +732,16 @@ impl Style {
         match prop {
             P::Color | P::TextFillColor => take!(color),
             P::FontSize => take!(size),
-            P::FontWeight => take!(bold),
+            P::FontWeight => take!(bold, weight),
             P::FontStyle => take!(italic),
-            P::FontFamily => take!(family),
-            P::Font => take!(size, bold, italic, family, line),
+            P::FontFamily => take!(family, fonts),
+            P::FontVariations => take!(variations),
+            P::Font => take!(size, bold, weight, italic, family, fonts, line),
             P::LineHeight => take!(line),
             P::TextAlign => take!(text_align),
             P::TextIndent => take!(indent),
             P::TextTransform => take!(transform_text),
-            P::WhiteSpace | P::TextWrap => take!(space),
+            P::WhiteSpace | P::TextWrap => take!(space, balance),
             P::LetterSpacing => take!(letter),
             P::ListStyle | P::ListStyleType => take!(list, list_inside),
             P::Visibility => take!(visible),
@@ -820,14 +835,13 @@ impl Style {
             }
             P::FontSize => self.font_size(v, cx),
             P::FontWeight => {
-                self.bold = match v {
-                    "bold" | "bolder" => true,
-                    "normal" | "lighter" => false,
-                    v => num(v).map_or(self.bold, |n| n >= 600.0),
+                if let Some(w) = self.weight_of(v) {
+                    self.heavy(w);
                 }
             }
             P::FontStyle => self.italic = v.starts_with("italic") || v.starts_with("oblique"),
-            P::FontFamily => self.family = family(v),
+            P::FontFamily => self.named(v),
+            P::FontVariations => self.variations = if v == "normal" { Rc::default() } else { Rc::from(v) },
             P::Font => self.font(v, cx),
             P::LineHeight => {
                 if v == "normal" {
@@ -858,6 +872,7 @@ impl Style {
                 }
             }
             P::TextWrap => {
+                self.balance = v == "balance";
                 self.space = match (v, self.space) {
                     ("nowrap", Space::Normal) => Space::NoWrap,
                     ("nowrap", s) => s,
@@ -1215,8 +1230,38 @@ impl Style {
         self.size = size.clamp(0.0, 500.0);
     }
 
+    fn heavy(&mut self, weight: u16) {
+        self.weight = weight;
+        self.bold = weight >= 600;
+    }
+
+    fn weight_of(&self, v: &str) -> Option<u16> {
+        Some(match v {
+            "bold" => 700,
+            "normal" => 400,
+            "bolder" => match self.weight {
+                0..=349 => 400,
+                350..=549 => 700,
+                _ => 900,
+            },
+            "lighter" => match self.weight {
+                0..=549 => 100,
+                550..=749 => 400,
+                _ => 700,
+            },
+            v => num(v).filter(|n| (1.0..=1000.0).contains(n))? as u16,
+        })
+    }
+
+    fn named(&mut self, v: &str) {
+        self.family = family(v);
+        if *self.fonts != *v {
+            self.fonts = Rc::from(v);
+        }
+    }
+
     fn font(&mut self, v: &str, cx: &Ctx<'_>) {
-        self.bold = false;
+        self.heavy(400);
         self.italic = false;
         self.line = Line::Normal;
         let all = words(v);
@@ -1236,15 +1281,14 @@ impl Style {
                 if let Some(l) = line {
                     self.set(Prop::LineHeight, l, &u, cx);
                 }
-                self.family = family(&all.get(rest..).unwrap_or(&[]).join(" "));
+                self.named(&all.get(rest..).unwrap_or(&[]).join(" "));
                 return;
             }
             match *w {
                 "italic" | "oblique" => self.italic = true,
-                "bold" | "bolder" => self.bold = true,
                 w => {
-                    if let Some(n) = num(w) {
-                        self.bold = n >= 600.0;
+                    if let Some(w) = self.weight_of(w) {
+                        self.heavy(w);
                     }
                 }
             }
@@ -2036,7 +2080,7 @@ pub fn ua(tag: &str, s: &mut Style) {
             };
             s.display = Display::Block;
             s.size *= k;
-            s.bold = true;
+            s.heavy(700);
             s.margin[0] = em(s, m);
             s.margin[2] = em(s, m);
         }
@@ -2051,7 +2095,7 @@ pub fn ua(tag: &str, s: &mut Style) {
             s.display = Display::Block;
             s.text_align = Align::Center;
         }
-        "b" | "strong" => s.bold = true,
+        "b" | "strong" => s.heavy(700),
         "i" | "em" | "cite" | "var" | "dfn" => s.italic = true,
         "u" | "ins" => s.lines |= 1,
         "s" | "del" | "strike" => s.lines |= 4,
@@ -2090,7 +2134,7 @@ pub fn ua(tag: &str, s: &mut Style) {
             s.padding = [px(1.0), px(1.0), px(1.0), px(1.0)];
             s.valign = VAlign::Middle;
             if tag == "th" {
-                s.bold = true;
+                s.heavy(700);
                 s.text_align = Align::Center;
             }
         }
@@ -2100,7 +2144,7 @@ pub fn ua(tag: &str, s: &mut Style) {
             s.border_box = true;
             s.size = 13.333;
             s.family = Family::Sans;
-            s.bold = false;
+            s.heavy(400);
             s.italic = false;
             s.line = Line::Normal;
             s.color = 0xFF00_0000;

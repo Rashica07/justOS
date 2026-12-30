@@ -35,6 +35,7 @@ pub enum Want {
     /// A request of the page's scripts, by its number there.
     Fetch(i64),
     Picture,
+    Font,
     Icon,
     Save,
 }
@@ -47,6 +48,7 @@ impl Want {
             Want::Css => 1,
             Want::Script | Want::Added(_) => 2,
             Want::Fetch(_) | Want::Save => 3,
+            Want::Font => 3,
             Want::Picture => 4,
             Want::Icon => 5,
         }

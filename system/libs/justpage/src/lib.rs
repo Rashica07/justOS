@@ -542,6 +542,24 @@ impl Page {
             self.read_sheet(u.as_deref(), &t, &m, s, 0, &mut done);
         }
         self.sheets.index(&self.env);
+        let web = core::mem::take(&mut self.sheets.typefaces);
+        self.meter.typefaces(web);
+    }
+
+    /// The system's typefaces, better than the atlas.
+    pub fn own_fonts(&mut self, own: Option<Rc<text::Own>>) {
+        self.meter.own = own;
+    }
+
+    /// The typefaces text needed when it was last laid out, not here yet.
+    pub fn wanted_fonts(&self) -> Vec<String> {
+        self.meter.wanted()
+    }
+
+    /// Brings a typeface: nothing for one that could not be had.
+    pub fn bring_font(&mut self, url: &str, data: &[u8]) {
+        self.meter.put(url, data);
+        self.boxed = false;
     }
 
     fn root_size(&self) -> f32 {

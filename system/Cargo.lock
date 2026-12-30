@@ -359,6 +359,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "justfont"
+version = "0.22.0"
+dependencies = [
+ "justmath",
+ "justzip",
+]
+
+[[package]]
 name = "justfs"
 version = "0.22.0"
 
@@ -438,6 +446,7 @@ dependencies = [
 name = "justpage"
 version = "0.22.0"
 dependencies = [
+ "justfont",
  "justgfx",
  "justimage",
  "justjson",

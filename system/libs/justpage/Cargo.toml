@@ -10,6 +10,7 @@ authors.workspace = true
 workspace = true
 
 [dependencies]
+justfont.workspace = true
 justgfx.workspace = true
 justimage.workspace = true
 justjson.workspace = true

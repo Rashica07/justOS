@@ -14,14 +14,16 @@ mod tab;
 
 use alloc::boxed::Box;
 use alloc::format;
+use alloc::rc::Rc;
 use alloc::string::{String, ToString};
 use alloc::vec;
 use alloc::vec::Vec;
-use justgfx::{Canvas, Font, Fonts, Rect};
+use justgfx::{Canvas, Font, Rect};
 use justkit::color::{accent, dim, faint, fg, light_chosen, muted, text};
 use justkit::kit::{Field, FieldKind, Kit};
 use justkit::symbols::{Symbols, icon};
 use justlang::tr;
+use justpage::{Page, text::Own};
 use justrt::console::{Key, KeyEvent};
 use justui::{Event, Window, now_ms};
 use line::{Did, Line};
@@ -46,20 +48,16 @@ pub fn view() -> (i32, i32) {
     unsafe { VIEW }
 }
 
-/// The faces of web pages, read once.
-pub fn web_fonts() -> Option<&'static Fonts> {
-    static mut LOADED: Option<&'static Fonts> = None;
+/// An empty page, with the system's typefaces.
+pub fn blank_page() -> Page {
+    static mut OWN: Option<Rc<Own>> = None;
+    let read = |name: &str| justrt::fs::read(&format!("sys:/system/gui/page/{name}.woff2")).ok();
     // SAFETY: programs have a single thread.
-    if let Some(f) = unsafe { LOADED } {
-        return Some(f);
-    }
-    let data = justzip::gunzip(&justrt::fs::read("sys:/system/gui/web.bin.gz").ok()?)?;
-    let mut fonts = Fonts::parse(Box::leak(data.into_boxed_slice()))?;
-    fonts.double_sizes();
-    let fonts: &'static Fonts = Box::leak(Box::new(fonts));
-    // SAFETY: as above.
-    unsafe { LOADED = Some(fonts) };
-    Some(fonts)
+    let own = unsafe { (*core::ptr::addr_of_mut!(OWN)).get_or_insert_with(|| Rc::new(Own::new(read))).clone() };
+    // The atlas has the emoji and the letters of far languages.
+    let mut page = Page::new(justui::fonts().ok());
+    page.own_fonts(Some(own));
+    page
 }
 
 /// What was typed, as an address: a search when it is not one.

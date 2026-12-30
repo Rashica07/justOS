@@ -143,10 +143,10 @@ impl Run {
     /// Adds text to `span`, cut into words.
     pub fn push(&mut self, span: usize, text: &str, meter: &Meter) {
         let style = self.spans[span].style.clone();
-        if style.family == Family::Icons && text.chars().any(|c| c.is_alphabetic() || ('\u{E000}'..='\u{F8FF}').contains(&c)) {
+        let face = meter.face(&style);
+        if style.family == Family::Icons && !face.brought && text.chars().any(|c| c.is_alphabetic() || ('\u{E000}'..='\u{F8FF}').contains(&c)) {
             return;
         }
-        let face = meter.face(&style);
         let (wrap, keep) = (wraps(&style), keeps(&style));
         let lines = keep || style.space == Space::PreLine;
         let mut from = self.text.len();
@@ -295,6 +295,51 @@ pub fn widths(l: &mut Lay<'_>, run: &Run) -> (f32, f32) {
     (least.max(chunk), most.max(line))
 }
 
+/// How narrow the lines may be for the text to take no more of them than it
+/// has to: they come out about as long as each other.
+fn balanced(run: &Run, width: f32) -> f32 {
+    // What stays together, and the space before it.
+    let mut words: Vec<(f32, f32)> = Vec::new();
+    let mut space = 0.0;
+    for i in &run.items {
+        match *i {
+            Item::Text { w, space: true, .. } => space += w,
+            Item::Text { w, brk, .. } => match words.last_mut() {
+                Some(l) if !brk && space == 0.0 => l.1 += w,
+                _ => words.push((core::mem::take(&mut space), w)),
+            },
+            Item::Open(_) | Item::Close(_) | Item::Abs(_) => {}
+            _ => return width,
+        }
+    }
+    let rows = |room: f32| {
+        let (mut n, mut x) = (1, 0.0);
+        for (s, w) in &words {
+            if x > 0.0 && x + s + w > room {
+                n += 1;
+                x = *w;
+            } else {
+                x += s + w;
+            }
+        }
+        n
+    };
+    let n = rows(width);
+    if !(2..=6).contains(&n) {
+        return width;
+    }
+    let (mut lo, mut hi) = (width / n as f32 * 0.8, width);
+    while hi - lo > 1.0 {
+        let m = (lo + hi) / 2.0;
+        if rows(m) == n {
+            hi = m;
+        } else {
+            lo = m;
+        }
+    }
+    hi
+}
+
 /// Sets `run` in lines `width` wide; returns how tall they are. `ox`, `oy`
 /// is where the run is among the floats.
 #[allow(clippy::too_many_arguments)]
@@ -304,6 +349,7 @@ pub fn lines(l: &mut Lay<'_>, me: Id, run: &mut Run, width: f32, base_h: Option<
     // The ellipsis and the clamp may come from the element around.
     let owner = l.b[me].style.clone();
     let clamp = owner.clamp as usize;
+    let narrow = if owner.balance || root.balance { balanced(run, width) } else { width };
     let mut y = 0.0;
     let mut i = 0;
     // The spans open at the start of the line.
@@ -351,7 +397,7 @@ pub fn lines(l: &mut Lay<'_>, me: Id, run: &mut Run, width: f32, base_h: Option<
                     }
                 }
                 let some = frags.iter().any(|f| !f.space);
-                if x + need > right - left + 0.01 {
+                if x + need > (right - left).min(narrow) + 0.01 {
                     if some {
                         break;
                     }

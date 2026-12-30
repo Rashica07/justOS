@@ -11,6 +11,7 @@ authors = ["Matthias Peterlini"]
 [workspace.dependencies]
 justdk = { path = "libs/justdk" }
 justfs = { path = "libs/justfs" }
+justfont = { path = "libs/justfont" }
 justgfx = { path = "libs/justgfx" }
 justpage = { path = "libs/justpage" }
 justimage = { path = "libs/justimage" }

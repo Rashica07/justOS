@@ -182,14 +182,13 @@ fn is_text_field(d: &justpage::Dom, n: NodeId) -> bool {
 
 impl Tab {
     pub fn new(id: u32) -> Tab {
-        let fonts = crate::web_fonts();
         Tab {
             id,
             title: String::new(),
             url: String::new(),
             own: true,
             icon: String::new(),
-            page: Page::new(fonts),
+            page: crate::blank_page(),
             shelf: Shelf::default(),
             scroll: (0.0, 0.0),
             aim: 0.0,
@@ -415,7 +414,7 @@ impl Tab {
         self.shelf.clear();
         // The old one first: two would take twice the memory.
         self.js = None;
-        self.page = Page::new(crate::web_fonts());
+        self.page = crate::blank_page();
         if !own {
             self.page.extra = store.css();
         }
@@ -490,6 +489,19 @@ impl Tab {
         }
     }
 
+    fn typefaces(&mut self, net: &mut Net, store: &Store) {
+        for url in self.page.wanted_fonts() {
+            if !self.asked.insert(url.clone()) {
+                continue;
+            }
+            if store.blocked(&url, &self.url) {
+                self.page.bring_font(&url, &[]);
+            } else {
+                self.ask(Want::Font, &url, net);
+            }
+        }
+    }
+
     /// Fetches a script, unless it is here or on its way.
     fn source(&mut self, url: &str, net: &mut Net, store: &Store) {
         if url.is_empty() || self.sources.contains_key(url) {
@@ -552,6 +564,11 @@ impl Tab {
                     }
                     self.painted = None;
                 }
+            }
+            Want::Font => {
+                let data = d.got.ok().filter(|g| g.status < 400).map_or_else(|| Rc::new(Vec::new()), |g| g.body);
+                self.page.bring_font(&d.url, &data);
+                self.painted = None;
             }
             Want::Icon => {
                 if let Ok(g) = d.got {
@@ -935,6 +952,7 @@ impl Tab {
         }
         self.painted = Some(self.scroll);
         self.canvas = Some(c);
+        self.typefaces(net, store);
         self.pictures(net, store);
         self.canvas.as_ref()
     }
@@ -1379,7 +1397,7 @@ impl Tab {
                 self.acts.push(Act::Say(String::from("In questa pagina non c'è un testo da leggere.")));
                 return;
             };
-            let mut p = Page::new(crate::web_fonts());
+            let mut p = crate::blank_page();
             p.load(&v, &self.url);
             self.reader = Some(p);
         }

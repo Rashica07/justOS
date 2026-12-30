@@ -1405,7 +1405,44 @@
   }
   const ids = new Map();
   Object.assign(Document.prototype, { compatMode: 'CSS1Compat', characterSet: 'UTF-8', charset: 'UTF-8', contentType: 'text/html', visibilityState: 'visible', hidden: false, designMode: 'off', fullscreenElement: null, pictureInPictureElement: null, currentScript: null, readyState: 'complete', dir: '', prerendering: false, wasDiscarded: false });
-  Object.defineProperty(Document.prototype, 'fonts', { get() { return { ready: Promise.resolve(this), status: 'loaded', load: () => Promise.resolve([]), check: () => true, add() { }, delete() { }, forEach() { }, addEventListener() { }, removeEventListener() { }, size: 0 }; }, configurable: true });
+  // Typefaces scripts make: they become rules of the page.
+  const DESCR = { style: 'font-style', weight: 'font-weight', stretch: 'font-stretch', unicodeRange: 'unicode-range', display: 'font-display' };
+  class FontFace {
+    constructor(family, source, d) {
+      this.family = String(family); this.status = 'unloaded'; this._d = d || {};
+      for (const k in DESCR) this[k] = this._d[k] || (k == 'unicodeRange' ? 'U+0-10FFFF' : 'normal');
+      if (typeof source != 'string') {
+        const b = new Uint8Array(source.buffer || source, source.byteOffset || 0, source.byteLength);
+        let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192));
+        source = 'url(data:font/ttf;base64,' + btoa(s) + ')';
+      }
+      this._src = source; this.loaded = new Promise(done => { this._done = done; });
+    }
+    load() { this.status = 'loaded'; this._done(this); return this.loaded; }
+    _rule() { let r = '@font-face{font-family:"' + this.family.replace(/^["']|["']$/g, '') + '";src:' + this._src; for (const k in DESCR) if (this._d[k]) r += ';' + DESCR[k] + ':' + this._d[k]; return r + '}'; }
+  }
+  globalThis.FontFace = FontFace;
+  class FontFaceSet extends EventTarget {
+    constructor() { super(); this._all = new Map(); this.status = 'loaded'; this.ready = Promise.resolve(this); }
+    get size() { return this._all.size; }
+    add(f) {
+      if (this._all.has(f)) return this;
+      const st = document.createElement('style'); st.textContent = f._rule();
+      this._all.set(f, st); (document.head || document.documentElement).appendChild(st); f.load();
+      return this;
+    }
+    delete(f) { const st = this._all.get(f); if (st) st.remove(); return this._all.delete(f); }
+    clear() { for (const f of [...this._all.keys()]) this.delete(f); }
+    has(f) { return this._all.has(f); }
+    load() { return Promise.resolve([...this._all.keys()]); }
+    check() { return true; }
+    forEach(g) { this._all.forEach((_, f) => g(f, f, this)); }
+    values() { return this._all.keys(); }
+    [Symbol.iterator]() { return this._all.keys(); }
+  }
+  globalThis.FontFaceSet = FontFaceSet;
+  let faces;
+  Object.defineProperty(Document.prototype, 'fonts', { get() { return faces = faces || new FontFaceSet(); }, configurable: true });
 
   // Walks the elements under `root` in order, without a call for each.
   function gather(root, test, first) {
