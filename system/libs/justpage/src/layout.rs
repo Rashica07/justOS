@@ -1876,10 +1876,17 @@ impl Lay<'_> {
         let mut wide = places.clone();
         wide.sort_by_key(|p| p.1[3]);
         for (k, p) in wide {
-            let (a, b) = self.outer(k);
-            for (v, want) in [(&mut least, a), (&mut most, b)] {
+            let (mut a, b) = self.outer(k);
+            // What scrolls does not hold its column open.
+            let ks = &self.b[k].style;
+            if ks.clips() && ks.min_w.auto() && ks.w.auto() {
+                a = 0.0;
+            }
+            for (v, want, small) in [(&mut least, a, true), (&mut most, b, false)] {
                 let r = p[1]..p[1] + p[3];
-                let open: Vec<usize> = r.clone().filter(|i| !matches!(&tracks[*i], Track::Size(l) if !l.relative() && !l.auto())).collect();
+                // A settled `minmax()` side does not grow with what it holds.
+                let set = |l: &Len| !l.relative() && !l.auto() && l.at_opt(None).is_some();
+                let open: Vec<usize> = r.clone().filter(|i| !matches!(&tracks[*i], Track::Size(l) if !l.relative() && !l.auto()) && !matches!(&tracks[*i], Track::Range(l, m, f) if if small { set(l) } else { *f == 0.0 && set(m) })).collect();
                 let have: f32 = v[r].iter().sum::<f32>() + gap * (p[3] - 1) as f32;
                 if want > have && !open.is_empty() {
                     let each = (want - have) / open.len() as f32;
