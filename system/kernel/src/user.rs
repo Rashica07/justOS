@@ -2501,7 +2501,7 @@ fn call(n: u64, a: [u64; 5]) -> Result<u64, Error> {
             crate::gui::window::set_menus(task::current_pid(), a[0], &text).map(|_| 0)
         }
         sys::HTTP_START => {
-            if a[1] > 16 << 20 {
+            if a[1] > 64 << 20 {
                 return Err(Error::TooLarge);
             }
             let req = user_slice(a[0], a[1])?.to_vec();

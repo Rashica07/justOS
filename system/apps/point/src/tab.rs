@@ -1,7 +1,7 @@
 //! A tab: the page in it, its scripts, and what both are waiting for.
 
 use crate::line::{Did, Line};
-use crate::net::{self, Ask, Done, Got, Net, Want};
+use crate::net::{self, is_text, Ask, Done, Got, Net, Want};
 use crate::pages::{self, OWN};
 use crate::store::{Place, Store};
 use alloc::collections::{BTreeMap, BTreeSet};
@@ -24,6 +24,8 @@ const PAGE_JS: &str = include_str!("page.js");
 const STYLES_MS: u64 = 4000;
 /// Pages that move by themselves (`go` before anything was clicked).
 const JUMPS: u8 = 8;
+/// The largest file sent to a site.
+const FILE_MAX: usize = 40 << 20;
 
 /// `s` as JavaScript takes it.
 pub fn quote(s: &str) -> String {
@@ -72,6 +74,8 @@ pub struct Edit {
 
 /// What a tab wants of the window around it.
 pub enum Act {
+    /// The page wants a file of the user's.
+    Choose,
     Open(String),
     Say(String),
     /// A link of Point's own pages.
@@ -274,7 +278,7 @@ impl Tab {
     }
 
     /// Goes to an address, with the data of a form if there is some.
-    pub fn send(&mut self, url: &str, data: Option<String>, how: How, net: &mut Net, store: &Store) {
+    pub fn send(&mut self, url: &str, data: Option<(Vec<u8>, String)>, how: How, net: &mut Net, store: &Store) {
         let url = store.redirected(url);
         if url.starts_with("magnet:") || url.split(['?', '#']).next().is_some_and(|u| u.ends_with(".torrent")) {
             self.acts.push(Act::Magnet(url));
@@ -304,17 +308,19 @@ impl Tab {
             return self.show(&pages::error(&url, "Point non apre questo tipo di indirizzo."), &url, true, net, store);
         }
         let mut headers = Vec::new();
-        if data.is_some() {
-            headers.push((String::from("Content-Type"), String::from("application/x-www-form-urlencoded")));
+        let post = data.is_some();
+        let (body, kind) = data.unwrap_or_default();
+        if post {
+            headers.push((String::from("Content-Type"), kind));
         }
         let page = if self.own || how != How::Visit { String::new() } else { self.url.clone() };
         net.ask(Ask {
             tab: self.id,
             want: Want::Doc,
-            method: String::from(if data.is_some() { "POST" } else { "GET" }),
+            method: String::from(if post { "POST" } else { "GET" }),
             url,
             headers,
-            body: data.unwrap_or_default(),
+            body,
             origin: String::new(),
             page,
             credentials: false,
@@ -456,7 +462,7 @@ impl Tab {
             method: String::from("GET"),
             url: String::from(url),
             headers: Vec::new(),
-            body: String::new(),
+            body: Vec::new(),
             origin: String::new(),
             page: if self.own { String::new() } else { self.url.clone() },
             credentials: false,
@@ -527,7 +533,10 @@ impl Tab {
                 let code = match d.got {
                     Ok(g) => {
                         let headers = Value::Obj(g.headers.iter().filter(|(k, _)| !k.eq_ignore_ascii_case("set-cookie")).map(|(k, v)| (k.to_ascii_lowercase(), Value::string(v))).collect());
-                        format!("__page.answer({id},{},{},{headers},{})", g.status, quote(&g.text()), quote(&g.url))
+                        // What is not text goes as it is.
+                        let text = is_text(g.header("content-type")) || (g.header("content-type").is_empty() && core::str::from_utf8(&g.body).is_ok());
+                        let body = if text || !self.js.as_mut().is_some_and(|js| js.put(&g.body)) { quote(&g.text()) } else { String::from("null") };
+                        format!("__page.answer({id},{},{body},{headers},{})", g.status, quote(&g.url))
                     }
                     Err(why) => format!("__page.answer({id},0,{},{{}},\"\")", quote(&why)),
                 };
@@ -718,6 +727,9 @@ impl Tab {
         for u in v.get("open").as_array() {
             self.acts.push(Act::Open(String::from(u.str())));
         }
+        if !v.get("choose").is_null() {
+            self.acts.push(Act::Choose);
+        }
         if let Some(u) = v.get("url").as_str() {
             self.moved(u, v.get("at").as_i64().unwrap_or(0) as usize);
         }
@@ -748,7 +760,11 @@ impl Tab {
         self.next = if wait > 0.0 { now_ms() + (wait as u64).max(took * 2) } else { u64::MAX };
         let post = v.get("post");
         if !post.is_null() {
-            let (url, data) = (String::from(post.at(0).str()), String::from(post.at(1).str()));
+            let url = String::from(post.at(0).str());
+            let data = match post.at(2).as_str() {
+                Some(kind) => (self.body(0), String::from(kind)),
+                None => (post.at(1).str().as_bytes().to_vec(), String::from("application/x-www-form-urlencoded")),
+            };
             self.send(&url, Some(data), How::Visit, net, store);
         } else if let Some(go) = v.get("go").as_str() {
             let go = String::from(go);
@@ -761,6 +777,30 @@ impl Tab {
                 self.go(&go, how, net, store);
             }
         }
+    }
+
+    /// The bytes that request `id` of the scripts sends (0: a form).
+    fn body(&mut self, id: i64) -> Vec<u8> {
+        self.call(&format!("__page.body({id})"));
+        self.js.as_mut().map_or_else(Vec::new, |js| js.take().to_vec())
+    }
+
+    /// The files chosen for the field that wanted them.
+    pub fn chosen(&mut self, paths: &[String], net: &mut Net, store: &Store) {
+        for p in paths {
+            let name = p.rsplit('/').next().unwrap_or(p);
+            let Ok(data) = justrt::fs::read(p) else {
+                self.acts.push(Act::Say(String::from("Il file non si legge.")));
+                continue;
+            };
+            if data.len() > FILE_MAX || !self.js.as_mut().is_some_and(|js| js.put(&data)) {
+                self.acts.push(Act::Say(String::from("Il file è troppo grande per questa pagina.")));
+                continue;
+            }
+            self.call(&format!("__page.file({},{},{})", quote(name), quote(crate::net::kind_of(name)), crate::net::now() * 1000));
+        }
+        self.call("__page.chosen()");
+        self.settle(net, store);
     }
 
     fn fetch(&mut self, f: &Value, net: &mut Net, store: &Store) {
@@ -787,6 +827,7 @@ impl Tab {
             Value::Arr(all) => all.iter().map(|p| (String::from(p.at(0).str()), String::from(p.at(1).str()))).collect(),
             _ => Vec::new(),
         };
+        let body = if f.get("raw").as_bool() == Some(true) { self.body(id) } else { f.get("body").str().as_bytes().to_vec() };
         self.asked_count += 1;
         net.ask(Ask {
             tab: self.id,
@@ -794,7 +835,7 @@ impl Tab {
             method: String::from(method),
             url: String::from(url),
             headers,
-            body: String::from(f.get("body").str()),
+            body,
             origin: self.origin.clone(),
             page: self.url.clone(),
             credentials: f.get("all").as_bool() == Some(true),
@@ -1199,10 +1240,6 @@ impl Tab {
                 self.acts.push(Act::Open(absolute(&self.page.base, s)));
                 return;
             }
-        }
-        if d.tag(n) == "input" && d.get(n, "type") == Some("file") {
-            self.acts.push(Act::Say(String::from("Point non invia ancora file ai siti.")));
-            return;
         }
         if d.tag(n) == "input" && d.get(n, "type") == Some("range") {
             if let Some(h) = Page::hit(&self.hits, x, y) {

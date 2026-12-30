@@ -164,6 +164,115 @@ void justjs_free(justjs *js) {
     jh_free(js);
 }
 
+// ---- Bytes. What the page would do one character at a time.
+
+static JSValue bytes_copy(JSContext *ctx, const uint8_t *data, size_t len) {
+    JSValue buffer = JS_NewArrayBufferCopy(ctx, data, len);
+    if (JS_IsException(buffer)) return buffer;
+    // From where and how long: it reads them even when they are not given.
+    JSValueConst args[] = {buffer, JS_UNDEFINED, JS_UNDEFINED};
+    JSValue out = JS_NewTypedArray(ctx, 3, args, JS_TYPED_ARRAY_UINT8);
+    JS_FreeValue(ctx, buffer);
+    return out;
+}
+
+// `__utf8(text)`: its bytes.
+static JSValue to_utf8(JSContext *ctx, JSValueConst self, int argc, JSValueConst *argv) {
+    size_t len;
+    const char *text = JS_ToCStringLen(ctx, &len, argv[0]);
+    if (!text) return JS_EXCEPTION;
+    JSValue out = bytes_copy(ctx, (const uint8_t *)text, len);
+    JS_FreeCString(ctx, text);
+    return out;
+}
+
+// `__text(bytes)`: the text they are; what is not UTF-8 becomes U+FFFD.
+static JSValue from_utf8(JSContext *ctx, JSValueConst self, int argc, JSValueConst *argv) {
+    size_t len;
+    const uint8_t *data = JS_GetUint8Array(ctx, &len, argv[0]);
+    if (!data) return JS_EXCEPTION;
+    // At most three bytes for each.
+    uint8_t *out = js_malloc(ctx, len * 3 + 1);
+    if (!out) return JS_EXCEPTION;
+    size_t n = 0;
+    for (size_t i = 0; i < len;) {
+        uint8_t c = data[i];
+        int more = c < 0x80 ? 0 : c >= 0xC2 && c < 0xE0 ? 1 : c >= 0xE0 && c < 0xF0 ? 2 : c >= 0xF0 && c < 0xF5 ? 3 : -1;
+        int good = 0;
+        while (good < more && i + good + 1 < len) {
+            uint8_t d = data[i + good + 1];
+            uint8_t low = good == 0 ? (c == 0xE0 ? 0xA0 : c == 0xF0 ? 0x90 : 0x80) : 0x80;
+            uint8_t high = good == 0 ? (c == 0xED ? 0x9F : c == 0xF4 ? 0x8F : 0xBF) : 0xBF;
+            if (d < low || d > high) break;
+            good++;
+        }
+        if (more >= 0 && good == more) {
+            memcpy(out + n, data + i, more + 1);
+            n += more + 1;
+        } else {
+            memcpy(out + n, "\xEF\xBF\xBD", 3);
+            n += 3;
+        }
+        i += good + 1;
+    }
+    JSValue text = JS_NewStringLen(ctx, (char *)out, n);
+    js_free(ctx, out);
+    return text;
+}
+
+// `__latin(bytes)`: one character for each byte.
+static JSValue to_latin(JSContext *ctx, JSValueConst self, int argc, JSValueConst *argv) {
+    size_t len;
+    const uint8_t *data = JS_GetUint8Array(ctx, &len, argv[0]);
+    if (!data) return JS_EXCEPTION;
+    uint8_t *out = js_malloc(ctx, len * 2 + 1);
+    if (!out) return JS_EXCEPTION;
+    size_t n = 0;
+    for (size_t i = 0; i < len; i++) {
+        if (data[i] >= 0x80) out[n++] = 0xC0 | data[i] >> 6;
+        out[n++] = data[i] < 0x80 ? data[i] : 0x80 | (data[i] & 63);
+    }
+    JSValue text = JS_NewStringLen(ctx, (char *)out, n);
+    js_free(ctx, out);
+    return text;
+}
+
+static void helpers(JSContext *ctx) {
+    JSValue global = JS_GetGlobalObject(ctx);
+    JS_DefinePropertyValueStr(ctx, global, "__utf8", JS_NewCFunction(ctx, to_utf8, "encode", 1), JS_PROP_CONFIGURABLE);
+    JS_DefinePropertyValueStr(ctx, global, "__text", JS_NewCFunction(ctx, from_utf8, "decode", 1), JS_PROP_CONFIGURABLE);
+    JS_DefinePropertyValueStr(ctx, global, "__latin", JS_NewCFunction(ctx, to_latin, "latin", 1), JS_PROP_CONFIGURABLE);
+    JS_FreeValue(ctx, global);
+}
+
+// Gives the page bytes, as the global `name`. Whether there was room.
+int justjs_put(justjs *js, const char *name, const uint8_t *data, size_t len) {
+    JSValue bytes = bytes_copy(js->context, data, len);
+    if (JS_IsException(bytes)) {
+        JS_FreeValue(js->context, JS_GetException(js->context));
+        return 0;
+    }
+    JSValue global = JS_GetGlobalObject(js->context);
+    JS_DefinePropertyValueStr(js->context, global, name, bytes, JS_PROP_CONFIGURABLE | JS_PROP_WRITABLE);
+    JS_FreeValue(js->context, global);
+    return 1;
+}
+
+// The bytes in the global `name`: a Uint8Array, good until the page runs.
+const uint8_t *justjs_take(justjs *js, const char *name, size_t *len) {
+    JSValue global = JS_GetGlobalObject(js->context);
+    JSValue value = JS_GetPropertyStr(js->context, global, name);
+    *len = 0;
+    const uint8_t *data = JS_IsObject(value) ? JS_GetUint8Array(js->context, len, value) : 0;
+    if (!data) {
+        *len = 0;
+        JS_FreeValue(js->context, JS_GetException(js->context));
+    }
+    JS_FreeValue(js->context, value);
+    JS_FreeValue(js->context, global);
+    return data;
+}
+
 justjs *justjs_new(size_t memory_limit, size_t stack_limit) {
     justjs *js = calloc(1, sizeof *js);
     if (!js) return 0;
@@ -179,6 +288,7 @@ justjs *justjs_new(size_t memory_limit, size_t stack_limit) {
         justjs_free(js);
         return 0;
     }
+    helpers(js->context);
     return js;
 }
 

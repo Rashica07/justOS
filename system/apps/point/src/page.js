@@ -927,16 +927,20 @@
     set selectionEnd(v) { this._range = [this.selectionStart, v]; }
   }
   props(Control, text('name', 'name'), flag('disabled'), flag('required'), flag('readOnly', 'readonly'), text('placeholder', 'placeholder'), text('autocomplete', 'autocomplete'), text('pattern', 'pattern'), text('min', 'min'), text('max', 'max'), text('step', 'step'), text('inputMode', 'inputmode'), text('formAction', 'formaction'), text('formMethod', 'formmethod'), text('enterKeyHint', 'enterkeyhint'), number('maxLength', -1), number('minLength', -1), number('size', 20));
+  let choosing = null, chooser = null; // the field a file is wanted for, and being chosen for
+  let chosen = [];
   class HTMLInputElement extends Control {
     get type() { return (this.attrs.type || 'text').toLowerCase(); }
     set type(v) { this.setAttribute('type', v); }
     get value() {
+      if (this.type === 'file') return this._files && this._files[0] ? 'C:\\fakepath\\' + this._files[0].name : '';
       if (this._value !== undefined) return this._value;
       const v = this.attrs.value;
       return v !== undefined ? v : this.type === 'checkbox' || this.type === 'radio' ? 'on' : '';
     }
     set value(v) {
       v = v === null || v === undefined ? '' : String(v);
+      if (this.type === 'file') { if (v === '') { this._files = null; touch(this); } return; }
       if (/^(checkbox|radio|submit|button|reset|hidden|image)$/.test(this.type)) { this.setAttribute('value', v); return; }
       if (this._value !== v) { this._value = v; touch(this); }
     }
@@ -949,9 +953,10 @@
     get valueAsNumber() { return parseFloat(this.value); }
     set valueAsNumber(v) { this.value = v; }
     get valueAsDate() { return this.value ? new Date(this.value) : null; }
-    get files() { return this.type === 'file' ? list([]) : null; }
+    get files() { return this.type === 'file' ? this._files || (this._files = list([])) : null; }
+    set files(v) { this._files = list([...v]); this._value = undefined; touch(this); }
     get list() { return this.attrs.list ? document.getElementById(this.attrs.list) : null; }
-    showPicker() { }
+    showPicker() { if (this.type === 'file') choosing = this; }
     stepUp(n) { this.value = (parseFloat(this.value) || 0) + (n || 1); }
     stepDown(n) { this.value = (parseFloat(this.value) || 0) - (n || 1); }
   }
@@ -1043,10 +1048,14 @@
     }
     submit() { this._send(null); }
     _send(by) {
-      const data = new URLSearchParams([...new FormData(this, by)].map(([k, v]) => [k, typeof v === 'string' ? v : v.name || ''])).toString();
+      const full = new FormData(this, by);
+      const data = new URLSearchParams([...full].map(([k, v]) => [k, typeof v === 'string' ? v : v.name || ''])).toString();
+      const how = String(by && by.attrs.formenctype || this.attrs.enctype || '').toLowerCase();
       const to = by && by.attrs.formaction ? resolve(by.attrs.formaction) : this.action;
       if (this.method === 'dialog') { const d = this.closest('dialog'); if (d) d.close(by && by.value); }
-      else if (this.method === 'post') post = [to, data];
+      else if ((by && by.attrs.formmethod || this.method).toLowerCase() === 'post') {
+        if (how === 'multipart/form-data') { const [h, type] = bodyOf(full); bodies.set(0, h.bytes); post = [to, null, type]; } else post = [to, data];
+      }
       else go = to.split('#')[0].split('?')[0] + '?' + data;
     }
   }
@@ -1813,64 +1822,86 @@
 
   // ---- Bytes ----
 
+  const { __utf8: toUtf8, __text: fromUtf8, __latin: toLatin } = globalThis;
+  for (const n of ['__utf8', '__text', '__latin']) delete globalThis[n];
   class TextEncoder {
     get encoding() { return 'utf-8'; }
-    encode(s) {
-      const out = [];
-      for (const c of String(s === undefined ? '' : s)) {
-        const n = c.codePointAt(0);
-        if (n < 0x80) out.push(n);
-        else if (n < 0x800) out.push(0xc0 | n >> 6, 0x80 | n & 63);
-        else if (n < 0x10000) out.push(0xe0 | n >> 12, 0x80 | n >> 6 & 63, 0x80 | n & 63);
-        else out.push(0xf0 | n >> 18, 0x80 | n >> 12 & 63, 0x80 | n >> 6 & 63, 0x80 | n & 63);
-      }
-      return new Uint8Array(out);
-    }
+    encode(s) { return toUtf8(s === undefined ? '' : String(s)); }
     encodeInto(s, to) { const b = this.encode(s).subarray(0, to.length); to.set(b); return { read: s.length, written: b.length }; }
   }
   const bytesOf = b => b instanceof Uint8Array ? b : b instanceof ArrayBuffer ? new Uint8Array(b) : ArrayBuffer.isView(b) ? new Uint8Array(b.buffer, b.byteOffset, b.byteLength) : new Uint8Array(0);
+  function joined(all) {
+    const out = new Uint8Array(all.reduce((n, b) => n + b.length, 0));
+    let at = 0;
+    for (const b of all) { out.set(b, at); at += b.length; }
+    return out;
+  }
   class TextDecoder {
-    constructor(label) { this.encoding = String(label || 'utf-8').toLowerCase(); this._rest = []; }
+    constructor(label, o) { this.encoding = String(label || 'utf-8').toLowerCase(); this.fatal = !!(o && o.fatal); this.ignoreBOM = !!(o && o.ignoreBOM); this._rest = []; }
     decode(input, o) {
-      const b = this._rest.length ? [...this._rest, ...bytesOf(input)] : bytesOf(input);
+      const b = this._rest.length ? joined([this._rest, bytesOf(input)]) : bytesOf(input);
       this._rest = [];
-      if (/1252|8859|latin|ascii/.test(this.encoding)) { let s = ''; for (const c of b) s += String.fromCharCode(c); return s; }
+      if (/1252|8859|latin|ascii/.test(this.encoding)) return toLatin(b);
       if (/utf-?16/.test(this.encoding)) { let s = ''; for (let i = 0; i + 1 < b.length; i += 2) s += String.fromCharCode(b[i] | b[i + 1] << 8); return s; }
-      let s = '', part = [];
-      for (let i = 0; i < b.length;) {
-        const c = b[i];
-        const n = c < 0x80 ? 1 : c >= 0xf0 && c < 0xf8 ? 4 : c >= 0xe0 ? 3 : c >= 0xc0 ? 2 : 0;
-        if (n && i + n > b.length && o && o.stream) { this._rest = [...b.slice(i)]; break; }
-        let v = n === 1 ? c : n ? c & (0xff >> n + 1) : 0xfffd;
-        for (let k = 1; k < n; k++) v = v << 6 | (b[i + k] || 0) & 63;
-        i += n || 1;
-        if (v > 0xffff) { v -= 0x10000; part.push(0xd800 | v >> 10, 0xdc00 | v & 1023); } else if (v !== 0xfeff || s || part.length) part.push(v);
-        if (part.length > 4000) { s += String.fromCharCode(...part); part = []; }
+      // A character cut in two waits for its other half.
+      let end = b.length;
+      if (o && o.stream) {
+        for (let k = 1; k <= 3 && k <= b.length; k++) {
+          const c = b[b.length - k];
+          if ((c & 0xc0) === 0x80) continue;
+          if (c >= 0xc0 && (c >= 0xf0 ? 4 : c >= 0xe0 ? 3 : 2) > k) { end = b.length - k; this._rest = [...b.subarray(end)]; }
+          break;
+        }
       }
-      return s + String.fromCharCode(...part);
+      const s = fromUtf8(end < b.length ? b.subarray(0, end) : b);
+      const first = !this._begun;
+      this._begun = !!(o && o.stream);
+      return first && !this.ignoreBOM && s.charCodeAt(0) === 0xfeff ? s.slice(1) : s;
     }
   }
-  const utf8 = s => new TextEncoder().encode(s);
+  const utf8 = toUtf8;
+  // What a body or a file holds: text or bytes, each made from the other when asked for.
+  class Held {
+    constructor(v) { if (typeof v === 'string') this._s = v; else this._b = v; }
+    get text() { if (this._s === undefined) this._s = new TextDecoder().decode(this._b); return this._s; }
+    get bytes() { return this._b || (this._b = toUtf8(this._s)); }
+    get plain() { return this._s !== undefined; }
+  }
+  // The same, of several parts.
+  function gathered(parts) {
+    const all = parts.map(p => p instanceof Blob ? p._held : new Held(p instanceof ArrayBuffer || ArrayBuffer.isView(p) ? bytesOf(p) : String(p)));
+    if (all.length === 1) return all[0].plain ? all[0] : new Held(all[0].bytes.slice());
+    return new Held(all.every(h => h.plain) ? all.map(h => h.text).join('') : joined(all.map(h => h.bytes)));
+  }
   class Blob {
-    constructor(parts, o) {
-      this.type = o && o.type || '';
-      this._text = (parts || []).map(p => typeof p === 'string' ? p : p instanceof Blob ? p._text : p instanceof ArrayBuffer || ArrayBuffer.isView(p) ? new TextDecoder().decode(p) : String(p)).join('');
-    }
-    get size() { return utf8(this._text).length; }
-    text() { return Promise.resolve(this._text); }
-    arrayBuffer() { return Promise.resolve(utf8(this._text).buffer); }
-    bytes() { return Promise.resolve(utf8(this._text)); }
-    slice(a, b, type) { return new Blob([utf8(this._text).slice(a, b)], { type }); }
-    stream() { return streamOf(this._text); }
+    constructor(parts, o) { this.type = String(o && o.type || '').toLowerCase(); this._held = gathered([...parts || []]); }
+    get size() { return this._held.bytes.length; }
+    text() { return Promise.resolve(this._held.text); }
+    arrayBuffer() { return this.bytes().then(b => b.buffer); }
+    bytes() { return Promise.resolve(this._held.bytes.slice()); }
+    slice(a, b, type) { return new Blob([this._held.bytes.subarray(...sliced(this.size, a, b))], { type }); }
+    stream() { return streamOf(this._held); }
   }
-  class File extends Blob { constructor(parts, name, o) { super(parts, o); this.name = name; this.lastModified = o && o.lastModified || Date.now(); } }
+  const sliced = (n, a, b) => { const at = v => Math.max(0, Math.min(n, v < 0 ? n + v : v)); a = at(a || 0); return [a, Math.max(a, at(b === undefined ? n : b))]; };
+  class File extends Blob { constructor(parts, name, o) { super(parts, o); this.name = String(name); this.webkitRelativePath = ''; this.lastModified = o && o.lastModified || Date.now(); } get lastModifiedDate() { return new Date(this.lastModified); } }
   class FileReader extends EventTarget {
-    _done(result) { timer(() => { this.result = result; this.readyState = 2; this.dispatchEvent(new ProgressEvent('load')); this.dispatchEvent(new ProgressEvent('loadend')); }, 1, false, []); }
-    readAsText(b) { this._done(b._text); }
-    readAsDataURL(b) { this._done('data:' + (b.type || 'application/octet-stream') + ';base64,' + btoa(String.fromCharCode(...utf8(b._text)))); }
-    readAsArrayBuffer(b) { this._done(utf8(b._text).buffer); }
-    abort() { }
+    constructor() { super(); this.readyState = 0; this.result = null; this.error = null; }
+    _done(b, make) {
+      this.readyState = 1; const turn = this._turn = {};
+      timer(() => {
+        if (this._turn !== turn) return;
+        this.result = make(b._held); this.readyState = 2;
+        const o = { loaded: b.size, total: b.size, lengthComputable: true };
+        for (const n of ['loadstart', 'progress', 'load', 'loadend']) this.dispatchEvent(new ProgressEvent(n, o));
+      }, 1, false, []);
+    }
+    readAsText(b) { this._done(b, h => h.text); }
+    readAsDataURL(b) { this._done(b, h => 'data:' + (b.type || 'application/octet-stream') + ';base64,' + btoa(toLatin(h.bytes))); }
+    readAsArrayBuffer(b) { this._done(b, h => h.bytes.slice().buffer); }
+    readAsBinaryString(b) { this._done(b, h => toLatin(h.bytes)); }
+    abort() { this._turn = null; this.readyState = 2; this.dispatchEvent(new ProgressEvent('abort')); }
   }
+  Object.assign(FileReader, { EMPTY: 0, LOADING: 1, DONE: 2 });
   const blobs = new Map();
 
   class ReadableStream {
@@ -1927,12 +1958,13 @@
   }
   class TextDecoderStream extends TransformStream { constructor() { const d = new TextDecoder(); super({ transform: (v, c) => { const s = d.decode(v, { stream: true }); if (s) c.enqueue(s); } }); } }
   class TextEncoderStream extends TransformStream { constructor() { super({ transform: (v, c) => c.enqueue(utf8(v)) }); } }
-  const streamOf = s => new ReadableStream({ start(c) { if (s) c.enqueue(utf8(s)); c.close(); } });
+  const streamOf = h => new ReadableStream({ start(c) { if (h.bytes.length) c.enqueue(h.bytes.slice()); c.close(); } });
 
   // ---- Requests ----
 
   let fetches = [];
   let nextFetch = 1;
+  const bodies = new Map(); // those of bytes, until Point takes them
   const MOST_FETCHES = 400;
   const pending = new Map();
 
@@ -1960,28 +1992,52 @@
     entries() { return Object.entries(this.map).values(); }
     [Symbol.iterator]() { return this.entries(); }
   }
-  // The text of a request's body, and the kind it says it is.
+  // What a request's body holds, and the kind it says it is.
   function bodyOf(b) {
-    if (b === null || b === undefined) return ['', ''];
-    if (typeof b === 'string') return [b, 'text/plain;charset=UTF-8'];
-    if (b instanceof URLSearchParams) return [b.toString(), 'application/x-www-form-urlencoded;charset=UTF-8'];
-    if (b instanceof Blob) return [b._text, b.type];
+    if (b === null || b === undefined) return [null, ''];
+    if (b instanceof URLSearchParams) return [new Held(b.toString()), 'application/x-www-form-urlencoded;charset=UTF-8'];
+    if (b instanceof Blob) return [b._held, b.type];
     if (b instanceof FormData) {
-      const mark = '----Point' + Math.random().toString(36).slice(2);
-      return [b.list.map(([k, v]) => '--' + mark + '\r\nContent-Disposition: form-data; name="' + k + '"' + (v instanceof Blob ? '; filename="' + (v.name || 'blob') + '"\r\nContent-Type: ' + (v.type || 'application/octet-stream') : '') + '\r\n\r\n' + (v instanceof Blob ? v._text : v) + '\r\n').join('') + '--' + mark + '--\r\n', 'multipart/form-data; boundary=' + mark];
+      const mark = '----Point' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+      const quoted = s => s.replace(/\r\n?|\n/g, '%0D%0A').replace(/"/g, '%22');
+      const parts = [];
+      for (const [k, v] of b.list) parts.push('--' + mark + '\r\nContent-Disposition: form-data; name="' + quoted(k) + '"' + (v instanceof Blob ? '; filename="' + quoted(v.name) + '"\r\nContent-Type: ' + (v.type || 'application/octet-stream') : '') + '\r\n\r\n', v, '\r\n');
+      return [gathered([...parts, '--' + mark + '--\r\n']), 'multipart/form-data; boundary=' + mark];
     }
-    if (b instanceof ArrayBuffer || ArrayBuffer.isView(b)) return [new TextDecoder().decode(b), ''];
-    return [String(b), 'text/plain;charset=UTF-8'];
+    if (b instanceof ArrayBuffer || ArrayBuffer.isView(b)) return [new Held(bytesOf(b).slice()), ''];
+    return [new Held(String(b)), 'text/plain;charset=UTF-8'];
   }
+  const nothing = new Held('');
   class Body {
-    _take() { if (this.bodyUsed) return Promise.reject(new TypeError('body stream already read')); this.bodyUsed = true; return Promise.resolve(this._text); }
-    text() { return this._take(); }
-    json() { return this._take().then(JSON.parse); }
-    arrayBuffer() { return this._take().then(t => utf8(t).buffer); }
-    bytes() { return this._take().then(utf8); }
-    blob() { return this._take().then(t => new Blob([t], { type: this.headers.get('content-type') || '' })); }
-    formData() { return this._take().then(t => { const f = new FormData(); for (const [k, v] of new URLSearchParams(t)) f.append(k, v); return f; }); }
-    get body() { return this._text === '' ? null : this._stream || (this._stream = streamOf(this._text)); }
+    async _take() {
+      if (this.bodyUsed || this._stream && this._stream.locked) throw new TypeError('body stream already read');
+      if (this._held || !this._stream) { this.bodyUsed = !!this._held; return this._held || nothing; }
+      this.bodyUsed = true;
+      const all = [];
+      for await (const c of this._stream) all.push(c);
+      return gathered(all);
+    }
+    text() { return this._take().then(h => h.text); }
+    json() { return this._take().then(h => JSON.parse(h.text)); }
+    bytes() { return this._take().then(h => h.bytes.slice()); }
+    arrayBuffer() { return this.bytes().then(b => b.buffer); }
+    blob() { return this._take().then(h => { const b = new Blob([], { type: this.headers.get('content-type') || '' }); b._held = h; return b; }); }
+    formData() {
+      const type = this.headers.get('content-type') || '';
+      return this._take().then(h => {
+        const f = new FormData();
+        const mark = /boundary="?([^";]+)/.exec(type);
+        if (!mark) { for (const [k, v] of new URLSearchParams(h.text)) f.append(k, v); return f; }
+        for (const part of toLatin(h.bytes).split('--' + mark[1]).slice(1, -1)) {
+          const cut = part.indexOf('\r\n\r\n'), head = part.slice(0, cut), data = Uint8Array.from(part.slice(cut + 4, -2), c => c.charCodeAt(0));
+          const at = n => { const m = new RegExp('[ ;]' + n + '="([^"]*)"').exec(head); return m && fromUtf8(Uint8Array.from(m[1], c => c.charCodeAt(0))); };
+          const file = at('filename'), kind = /content-type: *([^\r]+)/i.exec(head);
+          f.append(at('name'), file === null ? fromUtf8(data) : new File([data], file, { type: kind ? kind[1] : '' }));
+        }
+        return f;
+      });
+    }
+    get body() { return this._stream || (this._held ? this._stream = streamOf(this._held) : null); }
   }
   class Request extends Body {
     constructor(input, init) {
@@ -1992,8 +2048,8 @@
       this.method = String(init.method || (from && from.method) || 'GET').toUpperCase();
       this.headers = new Headers(init.headers || (from && from.headers));
       this.signal = init.signal || (from && from.signal) || new AbortSignal();
-      const [t, type] = init.body !== undefined ? bodyOf(init.body) : from ? [from._text, ''] : ['', ''];
-      this._text = t; this.bodyUsed = false;
+      const [h, type] = init.body !== undefined ? bodyOf(init.body) : from ? [from._held, ''] : [null, ''];
+      this._held = h; this.bodyUsed = false;
       if (type && !this.headers.has('content-type')) this.headers.set('content-type', type);
       this.credentials = init.credentials || 'same-origin'; this.mode = init.mode || 'cors'; this.cache = init.cache || 'default'; this.redirect = init.redirect || 'follow'; this.referrer = 'about:client'; this.destination = ''; this.integrity = ''; this.keepalive = false; this.duplex = 'half';
     }
@@ -2005,17 +2061,9 @@
       init = init || {};
       this.status = init.status === undefined ? 200 : init.status; this.ok = this.status >= 200 && this.status < 300; this.statusText = init.statusText || '';
       this.headers = new Headers(init.headers); this.url = ''; this.redirected = false; this.type = 'basic'; this.bodyUsed = false;
-      if (body instanceof ReadableStream) { this._stream = body; this._text = null; } else { const [t, type] = bodyOf(body); this._text = t; if (type && !this.headers.has('content-type')) this.headers.set('content-type', type); }
+      if (body instanceof ReadableStream) { this._stream = body; this._held = null; } else { const [h, type] = body instanceof Held ? [body, ''] : bodyOf(body); this._held = h; if (type && !this.headers.has('content-type')) this.headers.set('content-type', type); }
     }
-    async _take() {
-      if (this._text !== null) return super._take();
-      this.bodyUsed = true;
-      let s = '';
-      const d = new TextDecoder();
-      for await (const c of this._stream) s += typeof c === 'string' ? c : d.decode(c, { stream: true });
-      return s;
-    }
-    clone() { let b = this._text; if (b === null) [this._stream, b] = this._stream.tee(); const r = new Response(b, this); r.url = this.url; return r; }
+    clone() { let b = this._held; if (!b && this._stream) [this._stream, b] = this._stream.tee(); const r = new Response(b, this); r.url = this.url; return r; }
     static json(v, init) { const r = new Response(JSON.stringify(v), init); r.headers.set('content-type', 'application/json'); return r; }
     static error() { const r = new Response(null); r.status = 0; r.ok = false; r.type = 'error'; return r; }
     static redirect(url, status) { return new Response(null, { status: status || 302, headers: { location: url } }); }
@@ -2026,15 +2074,17 @@
       if (r.signal.aborted) { fail(r.signal.reason); return; }
       if (r.url.startsWith('data:')) {
         const m = /^data:([^,]*?)(;base64)?,(.*)$/s.exec(r.url) || [, '', '', ''];
-        done(new Response(m[2] ? atob(m[3]) : decodeURIComponent(m[3]), { headers: { 'content-type': m[1] || 'text/plain' } }));
+        done(new Response(m[2] ? Uint8Array.from(atob(decodeURIComponent(m[3])), c => c.charCodeAt(0)) : decodeURIComponent(m[3]), { headers: { 'content-type': m[1] || 'text/plain' } }));
         return;
       }
       if (blobs.has(r.url)) { done(new Response(blobs.get(r.url))); return; }
-      if (nextFetch > MOST_FETCHES) { fail(new TypeError('too many requests from one page')); return; }
+      if (nextFetch > MOST_FETCHES + now() / 100) { fail(new TypeError('too many requests from one page')); return; }
       const id = nextFetch++;
       pending.set(id, { done, fail });
       r.signal.addEventListener('abort', () => { if (pending.delete(id)) { fetches = fetches.filter(f => f.id !== id); fail(r.signal.reason); } });
-      fetches.push({ id, url: r.url, method: r.method, body: r._text, headers: r.headers.map, all: r.credentials === 'include' });
+      const f = { id, url: r.url, method: r.method, headers: r.headers.map, all: r.credentials === 'include' };
+      if (r._held) { if (r._held.plain) f.body = r._held.text; else { f.raw = true; bodies.set(id, r._held.bytes); } }
+      fetches.push(f);
     });
   }
   function answer(id, status, body, headers, url) {
@@ -2042,7 +2092,7 @@
     if (!p) return;
     pending.delete(id);
     if (!status) { p.fail(new TypeError('Failed to fetch: ' + body)); return; }
-    const r = new Response(status === 204 || status === 304 ? null : body, { status });
+    const r = new Response(status === 204 || status === 304 ? null : new Held(body), { status });
     r.headers = new Headers(headers); r.url = url;
     p.done(r);
   }
@@ -2053,18 +2103,18 @@
     setRequestHeader(k, v) { this._sent.append(k, v); }
     getResponseHeader(k) { return this._got ? this._got.get(k) : null; }
     getAllResponseHeaders() { return this._got ? [...this._got].map(([k, v]) => k + ': ' + v + '\r\n').join('') : ''; }
-    overrideMimeType() { }
+    overrideMimeType(m) { this._mime = m; }
     send(body) {
       this._stop = new AbortController();
       const end = type => { this.dispatchEvent(new ProgressEvent(type, { loaded: this._size || 0, total: this._size || 0, lengthComputable: true })); this.dispatchEvent(new ProgressEvent('loadend')); };
       this.dispatchEvent(new ProgressEvent('loadstart'));
-      fetch(this._url, { method: this._method, body: /^(get|head)$/i.test(this._method) ? null : body, headers: this._sent, signal: this._stop.signal }).then(r => r.text().then(t => {
-        this.status = r.status; this.responseURL = r.url; this._got = r.headers; this._size = t.length;
-        this._step(2); this._step(3);
+      fetch(this._url, { method: this._method, body: /^(get|head)$/i.test(this._method) ? null : body, headers: this._sent, signal: this._stop.signal, credentials: this.withCredentials ? 'include' : 'same-origin' }).then(r => r._take().then(h => {
         const k = this.responseType;
-        if (k === '' || k === 'text') this.responseText = this.response = t;
-        else if (k === 'json') { try { this.response = JSON.parse(t); } catch (_) { this.response = null; } }
-        else this.response = k === 'arraybuffer' ? utf8(t).buffer : k === 'blob' ? new Blob([t]) : parseDocument(t);
+        this.status = r.status; this.responseURL = r.url; this._got = r.headers; this._size = h.plain ? h.text.length : h.bytes.length;
+        this._step(2); this._step(3);
+        if (k === '' || k === 'text') this.responseText = this.response = /x-user-defined/.test(this._mime) ? toLatin(h.bytes) : h.text;
+        else if (k === 'json') { try { this.response = JSON.parse(h.text); } catch (_) { this.response = null; } }
+        else this.response = k === 'arraybuffer' ? h.bytes.slice().buffer : k === 'blob' ? new Blob([h.bytes], { type: r.headers.get('content-type') || '' }) : parseDocument(h.text);
         this._step(4); end('load');
       })).catch(e => { this.status = 0; this._step(4); end(this._stop.signal.aborted ? 'abort' : 'error'); });
     }
@@ -2083,6 +2133,7 @@
   class EventSource extends Offline { }
   Object.assign(EventSource, { CONNECTING: 0, OPEN: 1, CLOSED: 2 });
 
+  const entry = (v, name) => !(v instanceof Blob) ? String(v) : v instanceof File && name === undefined ? v : Object.assign(new File([], name === undefined ? 'blob' : name, { type: v.type }), { _held: v._held });
   class FormData {
     constructor(form, by) {
       this.list = [];
@@ -2092,12 +2143,13 @@
         if (!n || e.disabled || e instanceof HTMLButtonElement || /^(submit|button|reset|image)$/.test(e.type)) continue;
         if (e instanceof HTMLSelectElement) for (const o of e.selectedOptions) this.append(n, o.value);
         else if (e.type === 'checkbox' || e.type === 'radio') { if (e.checked) this.append(n, e.value); }
-        else if (e.type !== 'file') this.append(n, e.value);
+        else if (e.type === 'file') { const all = [...e.files]; if (all.length) for (const f of all) this.append(n, f); else this.append(n, new File([], '', { type: 'application/octet-stream' })); }
+        else this.append(n, e.value);
       }
       if (by && by.name) this.append(by.name, by.value);
     }
-    append(k, v) { this.list.push([String(k), v instanceof Blob ? v : String(v)]); }
-    set(k, v) { const i = this.list.findIndex(p => p[0] === k); this.delete(k); this.list.splice(i < 0 ? this.list.length : i, 0, [String(k), v instanceof Blob ? v : String(v)]); }
+    append(k, v, name) { this.list.push([String(k), entry(v, name)]); }
+    set(k, v, name) { const i = this.list.findIndex(p => p[0] === k); this.delete(k); this.list.splice(i < 0 ? this.list.length : i, 0, [String(k), entry(v, name)]); }
     get(k) { const p = this.list.find(p => p[0] === k); return p ? p[1] : null; }
     getAll(k) { return this.list.filter(p => p[0] === k).map(p => p[1]); }
     has(k) { return this.list.some(p => p[0] === k); }
@@ -2525,8 +2577,9 @@
   function follow(el) {
     const near = el.closest('summary,label,a[href],button,input');
     if (!near) return false;
+    if (near.type === 'file' && near.localName === 'input') { near.showPicker(); return true; }
     if (near.localName === 'summary') { const d = near.parentNode; if (d.localName === 'details') { d.toggleAttribute('open'); d.dispatchEvent(new Event('toggle')); } return true; }
-    if (near.localName === 'label') { const c = near.control; if (c && c !== el && ticked(c)) { activate(c); return true; } if (c) focus(c); return false; }
+    if (near.localName === 'label') { const c = near.control; if (c && c !== el && (ticked(c) || c.type === 'file')) { activate(c); return true; } if (c) focus(c); return false; }
     if (near.localName === 'a') {
       const to = near.attrs.href.trim();
       if (/^javascript:/i.test(to)) { try { leave(to); } catch (e) { uncaught(e); } return true; }
@@ -2575,7 +2628,7 @@
       { attrs['data-jc'] = String(id); byId.set(id, node); }
     if (tag === 'svg') { return ['svg', attrs, [serialize(node)], id]; }
     if (tag === 'canvas') { const c = node._dump(attrs); c.push(id); return c; }
-    if (node instanceof HTMLInputElement) { if (ticked(node)) { if (node.checked) attrs.checked = ''; else delete attrs.checked; } else if (node._value !== undefined) attrs.value = node._value; }
+    if (node instanceof HTMLInputElement) { if (ticked(node)) { if (node.checked) attrs.checked = ''; else delete attrs.checked; } else if (node.type === 'file') { const f = node.files; attrs.value = f.length > 1 ? f[0].name + ' +' + (f.length - 1) : f.length ? f[0].name : ''; } else if (node._value !== undefined) attrs.value = node._value; }
     else if (tag === 'textarea') return [tag, attrs, [node.value], id];
     else if (tag === 'option') { if (node.selected) attrs.selected = ''; else delete attrs.selected; }
     else if (tag === 'style') return [tag, attrs, [node._sheet && node.sheet ? node._sheet.text : node.textContent], id];
@@ -2646,6 +2699,7 @@
     const out = { fetch: fetches, errors: errors.splice(0), go, next: 0, title: document.title };
     fetches = []; go = null;
     if (post) { out.post = post; post = null; }
+    if (choosing) { out.choose = [choosing.multiple, choosing.attrs.accept || '']; chooser = choosing; choosing = null; }
     if (scroll) { out.scroll = scroll; scroll = null; }
     if (windows.length) { out.open = windows; windows = []; }
     if (said.length) { out.say = said; said = []; }
@@ -3039,7 +3093,8 @@
     ready() { modules = modules.then(loaded); return ''; },
     run(code, name) { runCode(code, name); return ''; },
     state, tick() { runTimers(); return state(); },
-    answer(id, status, body, headers, url) { answer(id, status, body, headers, url); return ''; },
+    // Without `body`, its bytes are in `__in`.
+    answer(id, status, body, headers, url) { if (body === null) { body = __in; delete window.__in; } answer(id, status, body, headers, url); return ''; },
     // What was typed and ticked since the last time.
     values(texts, checks) {
       for (const [at, v] of texts) {
@@ -3147,6 +3202,19 @@
       return JSON.stringify({ proceed });
     },
     travel(n) { travel(n); return ''; },
+    // The files chosen: each with its bytes in `__in`, then that they are all.
+    file(name, type, lastModified) { chosen.push(new File([__in], name, { type, lastModified })); delete window.__in; return ''; },
+    chosen() {
+      const el = chooser, all = chosen;
+      chooser = null; chosen = [];
+      if (!el) return '';
+      if (!all.length) { el.dispatchEvent(new Event('cancel', { bubbles: true })); return ''; }
+      el.files = all;
+      changedByUser(el);
+      return '';
+    },
+    // The bytes request `id` sends, left in `__out`.
+    body(id) { window.__out = bodies.get(id); bodies.delete(id); return ''; },
     boxes(all, more) {
       boxes = new Map(Object.entries(all).map(([k, b]) => [+k, b]));
       Object.assign(view, more);

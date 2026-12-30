@@ -23,6 +23,8 @@ extern "C" {
     fn justjs_new(memory_limit: usize, stack_limit: usize) -> *mut c_void;
     fn justjs_eval(js: *mut c_void, source: *const u8, len: usize, ms: u64) -> i32;
     fn justjs_result(js: *const c_void, len: *mut usize) -> *const u8;
+    fn justjs_put(js: *mut c_void, name: *const u8, data: *const u8, len: usize) -> i32;
+    fn justjs_take(js: *mut c_void, name: *const u8, len: *mut usize) -> *const u8;
     fn justjs_free(js: *mut c_void);
 }
 
@@ -182,6 +184,24 @@ impl Sandbox {
         };
         let text = String::from_utf8_lossy(text).into_owned();
         if call.failed != 0 { Err(text) } else { Ok(text) }
+    }
+
+    /// Gives the page `data`, a `Uint8Array` in the global `__in`. False when
+    /// it has no room for it.
+    pub fn put(&mut self, data: &[u8]) -> bool {
+        // SAFETY: copied before the call returns.
+        unsafe { justjs_put(self.js, c"__in".as_ptr().cast(), data.as_ptr(), data.len()) != 0 }
+    }
+
+    /// The bytes the page left in the global `__out`, a `Uint8Array`.
+    pub fn take(&mut self) -> &[u8] {
+        let mut len = 0;
+        // SAFETY: they stay where they are until the page runs again, which
+        // borrows this mutably.
+        unsafe {
+            let ptr = justjs_take(self.js, c"__out".as_ptr().cast(), &mut len);
+            if ptr.is_null() { &[] } else { core::slice::from_raw_parts(ptr, len) }
+        }
     }
 }
 

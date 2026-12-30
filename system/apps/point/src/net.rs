@@ -57,13 +57,47 @@ impl Want {
     }
 }
 
+/// What kind of file `name` is, by its ending.
+pub fn kind_of(name: &str) -> &'static str {
+    match name.rsplit('.').next().unwrap_or("").to_ascii_lowercase().as_str() {
+        "png" => "image/png",
+        "jpg" | "jpeg" => "image/jpeg",
+        "gif" => "image/gif",
+        "webp" => "image/webp",
+        "svg" => "image/svg+xml",
+        "txt" | "log" => "text/plain",
+        "html" | "htm" => "text/html",
+        "css" => "text/css",
+        "csv" => "text/csv",
+        "js" => "text/javascript",
+        "json" => "application/json",
+        "pdf" => "application/pdf",
+        "zip" => "application/zip",
+        "mp3" => "audio/mpeg",
+        "wav" => "audio/wav",
+        "flac" => "audio/flac",
+        "mp4" => "video/mp4",
+        "webm" => "video/webm",
+        "docx" => "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "xlsx" => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "pptx" => "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        _ => "",
+    }
+}
+
+/// Whether what a server says it sent is text.
+pub fn is_text(kind: &str) -> bool {
+    let k = kind.split(';').next().unwrap_or("").trim().to_ascii_lowercase();
+    k.starts_with("text/") || ["json", "xml", "javascript", "ecmascript", "x-www-form-urlencoded", "mpegurl"].iter().any(|e| k.ends_with(e))
+}
+
 pub struct Ask {
     pub tab: u32,
     pub want: Want,
     pub method: String,
     pub url: String,
     pub headers: Vec<(String, String)>,
-    pub body: String,
+    pub body: Vec<u8>,
     /// The origin of the page whose script asks; empty when Point does.
     pub origin: String,
     /// The page it is for.
@@ -399,7 +433,7 @@ impl Net {
         let mut h: Vec<(&str, &str)> = Vec::new();
         let names;
         let mut method = a.method.as_str();
-        let mut body = a.body.as_str();
+        let mut body = a.body.as_slice();
         let cookies = self.jar.get(&j.url, now()).filter(|_| !j.probe && (!other || a.credentials));
         if j.probe {
             names = a.headers.iter().map(|(k, _)| k.to_ascii_lowercase()).collect::<Vec<_>>().join(",");
@@ -408,7 +442,7 @@ impl Net {
                 h.push(("Access-Control-Request-Headers", &names));
             }
             method = "OPTIONS";
-            body = "";
+            body = &[];
         } else {
             // What proves who the user is stays with the site it was for.
             let moved = origin(&j.url) != origin(&a.url);
@@ -439,7 +473,7 @@ impl Net {
             h.push(("Cookie", c));
         }
         h.push((sys::HTTP_NO_FOLLOW, "1"));
-        justrt::net::start(method, &j.url, &h, body.as_bytes())
+        justrt::net::start(method, &j.url, &h, body)
     }
 
     fn came(&mut self, mut j: Job, r: justrt::Result<Reply>) -> Option<Done> {

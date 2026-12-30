@@ -639,7 +639,7 @@ impl Lay<'_> {
                 }
                 t @ ("submit" | "reset" | "button" | "file") => {
                     // As a button: text in the middle.
-                    let text = d.get(n, "value").filter(|_| t != "file").unwrap_or(match t {
+                    let text = d.get(n, "value").filter(|v| t != "file" || !v.is_empty()).unwrap_or(match t {
                         "submit" => "Submit",
                         "reset" => "Reset",
                         "file" => "Choose file…",

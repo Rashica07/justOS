@@ -470,7 +470,7 @@ impl App {
     }
 
     fn save(&mut self, url: &str) {
-        self.net.ask(Ask { tab: 0, want: Want::Save, method: String::from("GET"), url: String::from(url), headers: Vec::new(), body: String::new(), origin: String::new(), page: self.tabs[self.at].url.clone(), credentials: false, fresh: false });
+        self.net.ask(Ask { tab: 0, want: Want::Save, method: String::from("GET"), url: String::from(url), headers: Vec::new(), body: Vec::new(), origin: String::new(), page: self.tabs[self.at].url.clone(), credentials: false, fresh: false });
         self.say("Sto scaricando…");
     }
 
@@ -1385,6 +1385,11 @@ impl App {
                     Act::Own(_) => {}
                     Act::Magnet(u) => self.desktop(&u),
                     Act::Save(u) => self.save(&u),
+                    Act::Choose => {
+                        let file = justrt::app::pick_open();
+                        let paths: Vec<String> = file.into_iter().collect();
+                        self.tabs[n].chosen(&paths, &mut self.net, &self.store);
+                    }
                 }
             }
         }
