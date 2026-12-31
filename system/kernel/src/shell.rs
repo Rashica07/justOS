@@ -69,6 +69,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("vol", "", "elenca i volumi montati"),
     ("disks", "", "elenca dischi e partizioni"),
     ("format", "<disco> <etichetta>", "crea un volume JustFS su un disco"),
+    ("part", "mbr|add <disco> [justfs|fat32|linux|empty]", "crea una tabella MBR o una partizione primaria"),
     ("check", "<volume>", "cerca errori in un volume"),
     ("trim", "<volume>", "dice a un SSD quali blocchi sono liberi"),
     ("unmount", "<volume>", "smonta un volume (prima di togliere il disco)"),
@@ -599,6 +600,41 @@ impl Shell {
                         },
                         None => println!("{ERR}no disk named {}{RESET}", rest[0]),
                     }
+                }
+            }
+            "part" => {
+                let kind_of = |s: &str| match s {
+                    "justfs" => Some(Some(justpart::MBR_JUSTFS)),
+                    "fat32" => Some(Some(justpart::MBR_FAT32_LBA)),
+                    "linux" => Some(Some(justpart::MBR_LINUX)),
+                    "empty" => Some(None),
+                    _ => None,
+                };
+                match (rest.first().copied(), rest.get(1).copied(), rest.get(2).copied()) {
+                    (Some("mbr"), Some(name), kind_arg) => {
+                        let kind = kind_arg.unwrap_or("justfs");
+                        match (dev::block::find(name), kind_of(kind)) {
+                            (Some(d), Some(k)) => match dev::block::mbr_init(&d, k) {
+                                Ok(Some(p)) => println!("{OK}{}: MBR created with {} ({kind}){RESET}", d.name, p.name),
+                                Ok(None) => println!("{OK}{}: empty MBR table created{RESET}", d.name),
+                                Err(e) => println!("{ERR}{}: {e}{RESET}", d.name),
+                            },
+                            (None, _) => println!("{ERR}no disk named {name}{RESET}"),
+                            (_, None) => println!("{ERR}unknown partition type {kind} (use justfs, fat32, linux, or empty){RESET}"),
+                        }
+                    }
+                    (Some("add"), Some(name), kind_arg) => {
+                        let kind = kind_arg.unwrap_or("justfs");
+                        match (dev::block::find(name), kind_of(kind)) {
+                            (Some(d), Some(Some(k))) => match dev::block::mbr_add_partition(&d, k) {
+                                Ok(p) => println!("{OK}{}: added partition {} ({kind}){RESET}", d.name, p.name),
+                                Err(e) => println!("{ERR}{}: {e}{RESET}", d.name),
+                            },
+                            (None, _) => println!("{ERR}no disk named {name}{RESET}"),
+                            _ => println!("{ERR}unknown partition type {kind} (use justfs, fat32, or linux){RESET}"),
+                        }
+                    }
+                    _ => println!("usage: part mbr <disk> [justfs|fat32|linux|empty] | part add <disk> [justfs|fat32|linux]"),
                 }
             }
             "check" => {

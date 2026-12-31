@@ -158,6 +158,10 @@ impl Volume {
         self.fs.lock().read_only()
     }
 
+    pub fn disk(&self) -> Option<&Arc<Disk>> {
+        self.disk.as_ref()
+    }
+
     /// (total, free) bytes.
     pub fn space(&self) -> (u64, u64) {
         self.fs.lock().space()

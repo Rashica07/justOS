@@ -7061,3 +7061,67 @@ Type an address or something to search for.
 
 È uscito justOS {}: si installa da Info sistema.
 justOS {} is out: install it from About This System.
+
+# system/kernel/src/gui/apps/disks.rs
+{}: in uso dal sistema
+{}: in use by the system
+
+Conferma MBR
+Confirm MBR
+
+Conferma
+Confirm
+
+Formatta
+Format
+
+Inizializza MBR
+Initialize MBR
+
+Verifica
+Verify
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Warning: all data on this disk will be erased (MBR table + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Warning: all data on this disk will be erased (new JustFS volume).
+
+Impossibile smontare: {}
+Could not unmount: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR created and formatted ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR created, formatting failed ({})
+
+{}: tabella MBR creata
+{}: MBR table created
+
+{}: disco azzerato e montato come {}:
+{}: disk erased and mounted as {}:
+
+{}: formattazione fallita ({})
+{}: formatting failed ({})
+
+{}: nessun problema trovato
+{}: no problems found
+
+{}: {} problemi trovati
+{}: {} problems found
+
+{}: verifica non riuscita ({})
+{}: check failed ({})
+
+{}: ottimizzati {}
+{}: trimmed {}
+
+{}: TRIM non supportato
+{}: TRIM not supported
+
+{}: TRIM non riuscito ({})
+{}: TRIM failed ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+The selected disk changed: operation cancelled.

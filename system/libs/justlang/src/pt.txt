@@ -5653,3 +5653,67 @@ Escreva um endereço ou algo para procurar.
 
 È uscito justOS {}: si installa da Info sistema.
 Saiu o justOS {}: instala-se em Informações do sistema.
+
+# system/kernel/src/gui/apps/disks.rs
+{}: in uso dal sistema
+{}: em uso pelo sistema
+
+Conferma MBR
+Confirmar MBR
+
+Conferma
+Confirmar
+
+Formatta
+Formatar
+
+Inizializza MBR
+Inicializar MBR
+
+Verifica
+Verificar
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Atenção: todos os dados neste disco serão apagados (tabela MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Atenção: todos os dados neste disco serão apagados (novo volume JustFS).
+
+Impossibile smontare: {}
+Não foi possível desmontar: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR criada e formatada ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR criada, formatação falhou ({})
+
+{}: tabella MBR creata
+{}: tabela MBR criada
+
+{}: disco azzerato e montato come {}:
+{}: disco apagado e montado como {}:
+
+{}: formattazione fallita ({})
+{}: formatação falhou ({})
+
+{}: nessun problema trovato
+{}: nenhum problema encontrado
+
+{}: {} problemi trovati
+{}: {} problemas encontrados
+
+{}: verifica non riuscita ({})
+{}: verificação falhou ({})
+
+{}: ottimizzati {}
+{}: {} otimizados
+
+{}: TRIM non supportato
+{}: TRIM não suportado
+
+{}: TRIM non riuscito ({})
+{}: TRIM falhou ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+O disco selecionado mudou: operação cancelada.
