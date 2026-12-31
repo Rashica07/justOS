@@ -162,6 +162,8 @@ pub(crate) struct Device {
     pub clock: u16,
     /// Seen in the last scan.
     pub seen: bool,
+    /// Battery percentage reported over GATT Battery Service (`0x180F`), if any.
+    pub battery: Option<u8>,
 }
 
 impl Device {
@@ -182,6 +184,7 @@ impl Device {
             psrm: 1,
             clock: 0,
             seen: false,
+            battery: None,
         }
     }
 }
@@ -223,6 +226,8 @@ pub(crate) struct Conn {
     pub hid: Option<hid::HidIn>,
     /// LE: report characteristic value handles and their report ids.
     pub reports: Vec<(u16, u8)>,
+    /// LE: GATT Battery Level (`0x2A19`) value handle, if present.
+    pub battery_handle: Option<u16>,
     /// IO capability of the other side (BR/EDR pairing).
     pub peer_io: u8,
     pub peer_auth: u8,
@@ -251,6 +256,7 @@ impl Conn {
             next_cid: 0x0040,
             hid: None,
             reports: Vec::new(),
+            battery_handle: None,
             peer_io: 3,
             peer_auth: 0,
             encrypt_asked: false,
@@ -855,6 +861,7 @@ pub struct DeviceView {
     pub paired: bool,
     pub connected: bool,
     pub rssi: i8,
+    pub battery: Option<u8>,
 }
 
 /// Paired devices first, then the ones of the last scan.
@@ -872,6 +879,7 @@ pub fn devices() -> Vec<DeviceView> {
             paired: d.paired,
             connected: st.conns.iter().any(|c| c.addr == d.addr && (c.hid.is_some() || c.audio)),
             rssi: d.rssi,
+            battery: d.battery,
         })
         .collect();
     v.sort_by_key(|d| (!d.paired, !d.connected));
