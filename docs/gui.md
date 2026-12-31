@@ -142,16 +142,18 @@ Presa a modello da macOS:
   (`folder=Giochi:m:2:0`). Le sue app si aggiornano ogni minuto, così una
   app installata compare da sola.
 - **Chip**: quello che va e viene compare in alto a destra come una
-  pillola: una chiavetta USB collegata (un clic la apre in File, il
-  pulsante la espelle dopo averci scritto tutto), la batteria sotto il
-  15 %, gli aggiornamenti pronti, il disco di sistema quasi pieno, un
-  dispositivo Bluetooth connesso. Arrivano come le notifiche (una bolla che
+  pillola: la batteria sotto il 15 %, gli aggiornamenti pronti, il disco di
+  sistema quasi pieno, un dispositivo Bluetooth connesso. Arrivano come le notifiche (una bolla che
   cade e si allarga in pillola, il testo si mette a fuoco) e se ne vanno
   quando la cosa finisce; la X ne chiude uno finché non torna. Se ne
   vedono tre, il più nuovo in alto. Con un'app a tutto schermo, dove
   l'orologio non c'è, il chip nuovo compare per quattro secondi in alto al
-  centro, al posto dell'orologio, poi rientra. `desk usb <nome>` nella
-  shell seriale ne fa comparire uno finto, per le prove.
+  centro, al posto dell'orologio, poi rientra.
+- **Chiavetta**: quando se ne collega una, la barra ne mostra nome e
+  dimensione per qualche secondo e poi torna dock (un clic la apre in
+  File). Si espelle da File, con il pulsante accanto al suo nome nella
+  colonna a sinistra: prima ci viene scritto tutto. `desk usb <nome>`
+  nella shell seriale ne fa comparire una finta, per le prove.
 - **Launchpad** (il logo o Ctrl+Spazio): la barra diventa un campo di
   ricerca e sopra compaiono le **cartelle**, come la Libreria app
   dell'iPhone ma rettangolari: una scheda di vetro larga per ogni tipo di

@@ -164,6 +164,8 @@ enum Up {
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Hot {
     Place(usize),
+    /// The button that takes a stick out (its place among the sticks).
+    Eject(usize),
     Tab(usize),
     Item(usize),
     Back,
@@ -540,6 +542,26 @@ impl Files {
         })
     }
 
+    /// The eject button in a stick's row.
+    fn eject_rect(row: Rect) -> Rect {
+        Rect::new(row.right() - 6 - 26, row.y + (row.h - 26) / 2, 26, 26)
+    }
+
+    /// The stick whose eject button is under a point of place `i`.
+    fn eject_at(&self, i: usize, ax: i32, ay: i32, area: Rect) -> Option<usize> {
+        i.checked_sub(PLACES.len()).filter(|_| Self::eject_rect(Self::place_rect(i, area)).contains(ax, ay))
+    }
+
+    /// Takes stick `s` out: what is not written yet goes to it first.
+    fn eject(&mut self, s: usize) -> Action {
+        let Some((vol, name)) = self.sticks.get(s).cloned() else { return Action::None };
+        let (title, body) = match fs::unmount(&vol) {
+            Ok(()) => (format!("{name} espulsa"), "Ora puoi scollegarla."),
+            Err(_) => (name, "Non si può espellere: qualcosa la sta usando."),
+        };
+        Action::Notify(title, String::from(body), "disks")
+    }
+
     /// The folder place `i` stands for, made if it is missing; a stick's is
     /// its root.
     fn place_dir(&self, i: usize) -> Option<Path> {
@@ -562,6 +584,9 @@ impl Files {
     /// What is under a point of the window (absolute coordinates).
     fn hot_at(&self, ax: i32, ay: i32, area: Rect) -> Option<Hot> {
         if let Some(i) = self.place_at(ax, ay, area) {
+            if let Some(s) = self.eject_at(i, ax, ay, area) {
+                return Some(Hot::Eject(s));
+            }
             return Some(Hot::Place(i));
         }
         if self.tabs.len() > 1 {
@@ -1667,7 +1692,13 @@ impl App for Files {
                 break;
             }
             let radii = justkit::group_corners(s, self.sticks.len(), on, 20, 6, false);
-            ui::nav_row(c, r, radii, "usb", ui::tint::GREEN, name, on == Some(s), self.hot == Some(Hot::Place(i)), 0);
+            ui::nav_row(c, r, radii, "usb", ui::tint::GREEN, name, on == Some(s), self.hot == Some(Hot::Place(i)), 24);
+            let e = Self::eject_rect(r);
+            let lit = self.hot == Some(Hot::Eject(s));
+            if lit {
+                c.fill_circle(e.x + e.w / 2, e.y + e.h / 2, e.h / 2, ui::fg(0x1F));
+            }
+            ui::kit().icon_mid(c, "eject", 15, e.x + e.w / 2, e.y + e.h / 2, if lit { ui::text() } else { ui::text_dim() });
             if self.drop_at == Some(Target::Place(i)) {
                 c.fill_round(r, PLACE_H / 2, DROP_FILL);
                 c.stroke_round(r, PLACE_H / 2, 2, DROP_EDGE);
@@ -1961,6 +1992,9 @@ impl App for Files {
             }
         }
         if let Some(i) = self.place_at(ax, ay, area) {
+            if let Some(s) = self.eject_at(i, ax, ay, area) {
+                return self.eject(s);
+            }
             if let Some(p) = self.place_dir(i) {
                 self.go(p);
             }

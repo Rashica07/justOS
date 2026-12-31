@@ -399,6 +399,8 @@ pub(super) enum Part {
     Row(usize),
     More,
     Hud,
+    /// The stick that came in.
+    Stick,
     Note,
     /// The full notification's countdown with its X.
     NoteClose,
@@ -651,6 +653,11 @@ pub(super) struct Shell {
     /// installations already shown starting (false) or ending (true).
     download: Option<(String, Option<u32>, bool)>,
     downloads_seen: Vec<(String, bool)>,
+    /// The sticks in that the bar has shown already (none before the first
+    /// look), when it looked last, and the one shown: volume, name, text.
+    sticks_seen: Option<Vec<String>>,
+    sticks_at: u64,
+    stick: Option<(String, String, String)>,
     /// The file moving over Link shown in the bar: the phone, the file,
     /// how far (thousandths) and whether it goes to the phone; and which
     /// transfer it is (the phone's session and the file), so that one sent
@@ -746,6 +753,9 @@ impl Shell {
             bell: None,
             download: None,
             downloads_seen: Vec::new(),
+            sticks_seen: None,
+            sticks_at: 0,
+            stick: None,
             link: None,
             link_key: None,
             bell_focus: 1,
@@ -1004,6 +1014,7 @@ impl Desktop {
                     v.push((Part::DropAct(i), Self::drop_tile(i)));
                 }
             }
+            BarState::Stick => v.push((Part::Stick, Rect::new(0, 0, 360, 68))),
             BarState::Hud => v.push((Part::Hud, Rect::new(52, 10, 288, 48))),
             BarState::Notify => {
                 v.push((Part::NoteClose, NOTE_CLOSE.grow(4)));
@@ -2401,6 +2412,14 @@ impl Desktop {
                 }
                 self.open_id(l, "settings");
             }
+            Part::Stick => {
+                self.go(l, BarState::Idle);
+                if let Some((vol, ..)) = self.sh.stick.clone() {
+                    if crate::fs::volume(&vol).is_some() {
+                        self.show_in_files(l, &format!("{vol}:/"));
+                    }
+                }
+            }
             Part::Hud => {
                 self.drag = Some(Drag::Hud);
                 self.slide(l, x, y);
@@ -3120,6 +3139,7 @@ impl Desktop {
         crate::gui::apps::clock::system_tick();
         self.bell_step(l);
         self.download_step(l);
+        self.stick_step(l);
         self.transfer_step(l);
         if self.wave_moving() || !self.sh.dock_slides.is_empty() {
             self.damage_bar(l);
@@ -3944,6 +3964,7 @@ impl Desktop {
             }
             BarState::Off => {}
             BarState::Charge => self.draw_charge(c, o),
+            BarState::Stick => self.draw_stick(c, o),
             BarState::Download => self.draw_download(c, o),
             BarState::Transfer => self.draw_transfer(c, o),
             BarState::Prep => self.draw_prep(c, o),
@@ -5066,6 +5087,42 @@ impl Desktop {
                 c.fill_round(Rect::new(x, bar.y, 24, 6), 3, 0xFF0A_84FF);
             }
         }
+    }
+
+    /// A stick or a card that came in shows in the bar for a moment, once
+    /// the bar is free; the ones in from the start do not. Taking it out is
+    /// in File, beside its name.
+    fn stick_step(&mut self, l: &mut Looper) {
+        if ms().saturating_sub(self.sh.sticks_at) < 500 {
+            return;
+        }
+        self.sh.sticks_at = ms();
+        let now = super::widgets::sticks();
+        let Some(seen) = &mut self.sh.sticks_seen else {
+            self.sh.sticks_seen = Some(now.into_iter().map(|s| s.0).collect());
+            return;
+        };
+        seen.retain(|v| now.iter().any(|s| s.0 == *v));
+        let gone = self.sh.stick.as_ref().is_some_and(|s| !now.iter().any(|n| n.0 == s.0));
+        let new = now.into_iter().find(|s| !seen.contains(&s.0));
+        if gone && self.sh.bar.state == BarState::Stick {
+            self.go(l, BarState::Idle);
+        }
+        let Some(new) = new.filter(|_| self.sh.bar.state == BarState::Idle && !self.sh.locked) else { return };
+        crate::info!("desk", "stick {} in the bar", new.0);
+        self.sh.sticks_seen.get_or_insert_with(Vec::new).push(new.0.clone());
+        self.sh.stick = Some(new);
+        self.transient(l, BarState::Stick, NOTIFY_MS);
+    }
+
+    fn draw_stick(&self, c: &mut Canvas, o: (i32, i32)) {
+        let Some((_, name, what)) = &self.sh.stick else { return };
+        let (h, _) = text::metrics(Font::Strong15);
+        c.fill_circle(o.0 + 16 + 18, o.1 + 34, 18, 0xFF0A_84FF);
+        ui::kit().icon_mid(c, "usb", 18, o.0 + 16 + 18, o.1 + 34, th::white());
+        let x = o.0 + 16 + 36 + 12;
+        text::draw(c, Font::Strong15, x, o.1 + 34 - h, &text::fit(Font::Strong15, name, 270), th::white());
+        text::draw(c, Font::Small, x, o.1 + 36, what, th::t2());
     }
 
     fn draw_charge(&self, c: &mut Canvas, o: (i32, i32)) {

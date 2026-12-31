@@ -66,8 +66,6 @@ pub(super) struct ChipInfo {
 
 #[derive(Clone, PartialEq)]
 enum ChipAct {
-    /// A volume that can be taken out: open it in File; its button ejects it.
-    Volume(String),
     Updates,
     Battery,
     Disk,
@@ -198,26 +196,19 @@ fn bytes(n: u64) -> String {
     format!("{}", Size(n))
 }
 
+/// The sticks and cards in: volume, name, what the bar says of them.
+pub(super) fn sticks() -> Vec<(String, String, String)> {
+    let fake = FAKE_STICK.lock().clone().map(|name| (String::from("fake"), name, String::from("Chiavetta · 16 GB")));
+    let real = fs::volumes().into_iter().filter(|v| v.removable() && v.name != "sys").map(|v| {
+        let name = if v.label.is_empty() { v.name.clone() } else { v.label.clone() };
+        (v.name.clone(), name, format!("Chiavetta · {}", bytes(v.space().0)))
+    });
+    real.chain(fake).collect()
+}
+
 /// What should show as chips now (key, chip).
 fn wanted_chips() -> Vec<(String, ChipInfo)> {
     let mut v = Vec::new();
-    for vol in fs::volumes() {
-        if !vol.removable() {
-            continue;
-        }
-        let name = if vol.label.is_empty() { vol.name.clone() } else { vol.label.clone() };
-        let (total, _) = vol.space();
-        v.push((
-            format!("vol:{}", vol.name),
-            ChipInfo { icon: "usb", title: name, text: format!("Chiavetta · {}", bytes(total)), act: ChipAct::Volume(vol.name.clone()) },
-        ));
-    }
-    if let Some(name) = FAKE_STICK.lock().clone() {
-        v.push((
-            String::from("vol:fake"),
-            ChipInfo { icon: "usb", title: name, text: String::from("Chiavetta · 16 GB"), act: ChipAct::Volume(String::from("fake")) },
-        ));
-    }
     if let Some((pct, false)) = crate::acpi::power::battery() {
         if pct <= 15 {
             v.push((
@@ -942,8 +933,6 @@ impl Desktop {
             Hot::Chip(i) => {
                 let Some(c) = self.desk.chips.list.get(i).cloned() else { return };
                 match &c.data.act {
-                    ChipAct::Volume(name) if name != "fake" => self.show_in_files(l, &format!("{name}:/")),
-                    ChipAct::Volume(_) => self.open_id(l, "files"),
                     ChipAct::Updates => self.open_id(l, "store"),
                     ChipAct::Battery | ChipAct::Bluetooth => {
                         apps::settings_at_look();
@@ -954,24 +943,6 @@ impl Desktop {
             }
             Hot::ChipBtn(i) => {
                 let Some(c) = self.desk.chips.list.get(i).cloned() else { return };
-                if let ChipAct::Volume(name) = &c.data.act {
-                    // Taken out: written to the stick first.
-                    let ok = if name == "fake" {
-                        simulate_stick(None);
-                        true
-                    } else {
-                        fs::unmount(name).is_ok()
-                    };
-                    let (title, body) = if ok {
-                        (format!("{} espulsa", c.data.title), String::from("Ora puoi scollegarla."))
-                    } else {
-                        (c.data.title.clone(), String::from("Non si può espellere: qualcosa la sta usando."))
-                    };
-                    self.notify(l, title, body, String::from("disks"));
-                    if !ok {
-                        return;
-                    }
-                }
                 self.desk.chips.close(now, &c.key);
                 self.damage_chips(l);
             }
@@ -1831,7 +1802,7 @@ fn chip_shape(anchor: i32, y: i32, d: Drop, right: bool) -> Rect {
     Rect::new(x, cy - h / 2, w.max(1), h.max(1))
 }
 
-/// A chip's button (open or eject; close).
+/// A chip's button (close).
 fn chip_btn(r: Rect) -> Rect {
     Rect::new(r.right() - 36, r.y + 4, 32, r.h - 8)
 }
@@ -1858,8 +1829,7 @@ fn chip_body(c: &mut Canvas, chip: &Chip<ChipInfo>, btn_lit: bool, lit: bool) {
     if btn_lit {
         c.fill_circle(b.x + b.w / 2, b.y + b.h / 2, b.h / 2, th::fill_h());
     }
-    let icon = if matches!(info.act, ChipAct::Volume(_)) { "eject" } else { "x" };
-    kit.icon_mid(c, icon, 15, b.x + b.w / 2, b.y + b.h / 2, th::t2());
+    kit.icon_mid(c, "x", 15, b.x + b.w / 2, b.y + b.h / 2, th::t2());
 }
 
 /// An app's widget, from its `widget.json`: the header (icon and title in
