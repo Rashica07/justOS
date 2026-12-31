@@ -189,6 +189,11 @@ impl Header {
     }
 }
 
+/// The version of the slot image that starts with `head`, if it is one.
+pub fn slot_version(head: &[u8]) -> Option<String> {
+    Header::parse(head).map(|h| h.version)
+}
+
 fn layout() -> Result<Layout, String> {
     let v = crate::fs::volume("sys").ok_or("non c'è il volume di sistema")?;
     let part = block::find(&v.source).ok_or("il disco di sistema non c'è")?;

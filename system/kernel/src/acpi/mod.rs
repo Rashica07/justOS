@@ -3,11 +3,13 @@
 //! the embedded controller of laptops.
 
 mod aml;
+pub mod backlight;
 pub mod ec;
 mod gpe;
 pub mod i2c;
 pub mod kbdlight;
 pub mod power;
+mod sbs;
 pub mod sleep;
 
 pub use aml::{ec_info, eval, ready as aml_ready, summary as aml_summary, tree};

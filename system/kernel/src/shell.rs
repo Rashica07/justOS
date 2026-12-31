@@ -92,6 +92,8 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("perms", "[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]", "cosa possono usare le app fuori dalla loro sandbox"),
     ("updates", "[check|install <app>|all|auto on|off]", "gli aggiornamenti delle app installate"),
     ("sysupdate", "[check|install [file]|rollback|cancel]", "gli aggiornamenti di justOS: i due slot di sistema"),
+    ("reset", "settings|all --yes", "le preferenze come all'inizio; all: cancella anche file, app installate e reti, al riavvio"),
+    ("grub-cfg", "", "la voce di justOS per il menu di GRUB, su un computer con Linux"),
     ("efi", "[next <voce>]", "le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta"),
     ("install-system", "[list | <disco> [--yes-erase <codice>]]", "installa justOS su un disco di questo computer, cancellandolo"),
     ("dnd", "test", "prova a spostare e copiare file come quando li trascini"),
@@ -1298,6 +1300,27 @@ impl Shell {
                 }
             }
             "install-system" => self.install_system(&rest),
+            "reset" => match rest[..] {
+                ["settings", "--yes"] => {
+                    crate::reset::settings();
+                    println!("the settings are the first ones again");
+                }
+                ["all", "--yes"] => match crate::reset::ask() {
+                    Ok(()) => crate::acpi::reboot(),
+                    Err(e) => println!("{ERR}reset: {e}{RESET}"),
+                },
+                _ => println!("usage: reset settings --yes | reset all --yes (erases your files, installed apps and settings)"),
+            },
+            "grub-cfg" => {
+                println!("# in /etc/grub.d/40_custom, then update-grub (UEFI)");
+                println!("menuentry \"justOS\" {{");
+                println!("    insmod part_gpt");
+                println!("    insmod fat");
+                println!("    insmod chain");
+                println!("    search --no-floppy --file --set=root /EFI/JUSTOS/BOOTX64.EFI");
+                println!("    chainloader /EFI/JUSTOS/BOOTX64.EFI");
+                println!("}}");
+            }
             "efi" => {
                 if !crate::efi::available() {
                     println!("{DIM}no UEFI runtime services (started by BIOS, or by an older loader){RESET}");

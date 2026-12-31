@@ -17,7 +17,7 @@
 //! on request from Info sistema.
 
 use crate::appupdate::SystemOffer;
-use crate::fs;
+use crate::fs::{self, Path};
 use crate::net::http;
 use crate::sync::IrqLock;
 use alloc::format;
@@ -58,6 +58,9 @@ impl State {
 
 static STATE: IrqLock<State> = IrqLock::new(State::NotChecked);
 static OFFER: IrqLock<Option<SystemOffer>> = IrqLock::new(None);
+/// The slot image of a newer version found on a stick: its file and its
+/// version. It installs only when the user asks.
+static STICK: IrqLock<Option<(Path, String)>> = IrqLock::new(None);
 
 pub fn state() -> State {
     let s = STATE.lock().clone();
@@ -94,8 +97,63 @@ fn notify(title: &str, text: &str) {
     crate::gui::notify(title, text, "update");
 }
 
+/// A newer justOS at the top of volume `name`: a `.slot` file, by whatever
+/// name.
+fn on_volume(name: &str) -> Option<(Path, String)> {
+    let root = Path::root(name);
+    let mut best: Option<(Path, String)> = None;
+    for (e, _) in fs::list_dir(&root).ok()? {
+        if !e.name.to_ascii_lowercase().ends_with(".slot") {
+            continue;
+        }
+        let file = root.join(&e.name);
+        let mut head = [0u8; 512];
+        if fs::read_at(&file, 0, &mut head) != Ok(head.len()) {
+            continue;
+        }
+        let Some(v) = crate::sysupdate::slot_version(&head) else { continue };
+        if newer(&v, best.as_ref().map_or(crate::VERSION, |b| b.1.as_str())) {
+            best = Some((file, v));
+        }
+    }
+    best
+}
+
+/// The newest justOS on the sticks that are in.
+fn on_sticks() -> Option<(Path, String)> {
+    let mut best: Option<(Path, String)> = None;
+    for v in fs::volumes().iter().filter(|v| v.disk().is_some() && v.name != "sys") {
+        if let Some(f) = on_volume(&v.name) {
+            if best.as_ref().is_none_or(|b| newer(&f.1, &b.1)) {
+                best = Some(f);
+            }
+        }
+    }
+    best
+}
+
+/// A stick or a disk came: if it brings a newer justOS, says so.
+pub fn plugged(volume: &str) {
+    let volume = String::from(volume);
+    crate::task::spawn("update-stick", move || {
+        let Some((file, v)) = on_volume(&volume) else { return };
+        crate::info!("update", "justOS {v} on {file}");
+        let known = match state() {
+            State::Staged(x) | State::Available(x) | State::Released(x) => !newer(&v, &x),
+            s => s.busy(),
+        };
+        if known {
+            return;
+        }
+        *STICK.lock() = Some((file, v.clone()));
+        set(State::Available(v.clone()));
+        notify("Aggiornamento sulla chiavetta", &format!("justOS {v} è pronto da installare: trovalo in Info sistema."));
+    });
+}
+
 /// Asks the index (and GitHub) in this thread; `announce` shows a
-/// notification for what is new.
+/// notification for what is new. A stick with a version as new as theirs
+/// comes first: nothing to download.
 pub fn check_now(announce: bool) -> State {
     {
         let mut s = STATE.lock();
@@ -104,8 +162,16 @@ pub fn check_now(announce: bool) -> State {
         }
         *s = State::Checking;
     }
+    let stick = on_sticks();
+    *STICK.lock() = stick.clone();
     let indexed = crate::appupdate::system_offer();
     if let Ok(Some(o)) = indexed {
+        // A stick at least as new comes first.
+        if let Some((_, v)) = stick.filter(|(_, v)| !newer(&o.version, v)) {
+            set(State::Available(v));
+            return state();
+        }
+        *STICK.lock() = None;
         set(State::NotChecked);
         offered(o, announce);
         return state();
@@ -118,6 +184,13 @@ pub fn check_now(announce: bool) -> State {
         Err(_) if indexed.is_ok() => State::UpToDate,
         Err(e) => State::Failed(indexed.err().unwrap_or(e)),
     };
+    if let Some((_, v)) = stick {
+        if !matches!(&result, State::Released(r) if newer(r, &v)) {
+            set(State::Available(v));
+            return state();
+        }
+        *STICK.lock() = None;
+    }
     if let (true, State::Released(v)) = (announce, &result) {
         notify("Aggiornamento disponibile", &format!("È uscito justOS {v}: si installa da Info sistema."));
     }
@@ -148,6 +221,7 @@ pub fn offered(o: SystemOffer, announce: bool) {
         s if s.busy() && s != State::Checking => return,
         _ => {}
     }
+    *STICK.lock() = None;
     *OFFER.lock() = Some(o);
     set(State::Available(v.clone()));
     if !crate::sysupdate::supported() {
@@ -169,6 +243,10 @@ pub fn offered(o: SystemOffer, announce: bool) {
 pub fn install() -> Result<String, String> {
     if let State::Released(v) = state() {
         return install_release(&v);
+    }
+    let stick = STICK.lock().clone();
+    if let Some((file, v)) = stick {
+        return install_stick(&file, &v);
     }
     let o = OFFER.lock().clone().ok_or_else(|| String::from("nessun aggiornamento di sistema"))?;
     let v = o.version.clone();
@@ -207,6 +285,37 @@ fn ended(v: &str, result: Result<String, String>) -> Result<String, String> {
     }
 }
 
+/// [`install`] from a file on a stick. The files that go with the version
+/// (`justos-<v>-files.tar.gz`) come from beside it, or else from GitHub; if
+/// neither has them the system installs all the same.
+fn install_stick(file: &Path, v: &str) -> Result<String, String> {
+    {
+        let mut s = STATE.lock();
+        if s.busy() {
+            return Err(String::from("sto già aggiornando"));
+        }
+        *s = State::Installing { version: v.into(), done: 0, total: 1 };
+    }
+    let result = (|| {
+        can_install()?;
+        let image = fs::read_file(file).map_err(|e| format!("{file}: {e}"))?;
+        if crate::sysupdate::slot_version(&image).as_deref() != Some(v) {
+            return Err(format!("{file} è cambiato"));
+        }
+        let name = format!("justos-{v}-files.tar.gz");
+        let packed = match fs::read_file(&file.parent().join(&name)) {
+            Ok(p) => Ok(p),
+            Err(_) => listed(v, core::slice::from_ref(&name)).and_then(|f| get(v, &name, &f[0], 0, f[0].1)),
+        };
+        if let Err(e) = packed.and_then(|p| put_aside(v, &p)) {
+            crate::warn!("update", "justOS {v} without its files: {e}");
+        }
+        crate::sysupdate::install(&image, &mut |done, total| set(State::Installing { version: v.into(), done, total }))
+    })();
+    *STICK.lock() = None;
+    ended(v, result)
+}
+
 /// [`install`] for a release of GitHub's.
 fn install_release(v: &str) -> Result<String, String> {
     {
@@ -225,7 +334,8 @@ fn install_release(v: &str) -> Result<String, String> {
     ended(v, result)
 }
 
-fn get_release(v: &str) -> Result<String, String> {
+/// Whether an image without the index's signature may go into a slot here.
+fn can_install() -> Result<(), String> {
     if !crate::sysupdate::supported() {
         return Err(String::from("questo computer non è partito da un disco con le due copie del sistema"));
     }
@@ -234,6 +344,11 @@ fn get_release(v: &str) -> Result<String, String> {
     if crate::efi::secure_boot() == Some(true) {
         return Err(String::from("con l'avvio sicuro attivo questa versione si installa da una chiavetta"));
     }
+    Ok(())
+}
+
+fn get_release(v: &str) -> Result<String, String> {
+    can_install()?;
     let names = [format!("justos-{v}.slot"), format!("justos-{v}-files.tar.gz")];
     let found = listed(v, &names)?;
     let total = found.iter().map(|f| f.1).sum();

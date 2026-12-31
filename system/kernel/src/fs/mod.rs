@@ -210,6 +210,9 @@ fn mount(name: &str, source: &str, disk: Option<Arc<Disk>>, fs: VolFs) -> Arc<Vo
         source,
         if v.read_only() { ", read only" } else { "" }
     );
+    if v.disk.is_some() && v.name != "sys" {
+        crate::update::plugged(&v.name);
+    }
     v
 }
 

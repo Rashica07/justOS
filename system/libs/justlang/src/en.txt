@@ -7211,3 +7211,45 @@ When idle on AC power
 
 Sospendi (corrente)
 Sleep (AC power)
+
+Ripristina le impostazioni
+Reset settings
+
+Inizializza justOS
+Erase justOS
+
+Cancella e riavvia
+Erase and restart
+
+Inizializza
+Erase
+
+File, app e reti restano
+Files, apps and networks stay
+
+Cancella file, app installate, reti e impostazioni
+Erases files, installed apps, networks and settings
+
+Non si può annullare: premi ancora
+This cannot be undone: press again
+
+Premi ancora per confermare
+Press again to confirm
+
+Aggiornamento sulla chiavetta
+Update on the stick
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} is ready to install: find it in About This Computer.
+
+justOS {} è pronto
+justOS {} is ready
+
+vuota
+empty
+
+Torna a {}
+Go back to {}
+
+Batteria {}%
+Battery {}%

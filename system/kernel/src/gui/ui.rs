@@ -764,15 +764,56 @@ pub fn text_field(c: &mut Canvas, r: Rect, value: &str, placeholder: &str, focus
     kit().field(c, r, &f);
 }
 
-/// Applies a key to a text value; returns whether it changed.
+/// Applies a key to a text value; returns whether it changed. Ctrl+V adds
+/// what was copied, Ctrl+C copies the whole value, Ctrl+X takes it away.
 pub fn edit_text(value: &mut alloc::string::String, ev: &KeyEvent, max: usize) -> bool {
+    edit_filtered(value, ev, max, Some)
+}
+
+/// As [`edit_text`] for a password: it can be pasted, never copied or cut.
+pub fn edit_secret(value: &mut alloc::string::String, ev: &KeyEvent, max: usize) -> bool {
     use crate::dev::input::Key;
-    match ev.key {
-        Key::Backspace => value.pop().is_some(),
-        Key::Char(ch) if !ev.ctrl && !ch.is_control() && value.chars().count() < max => {
+    if ev.ctrl && matches!(ev.key, Key::Char('c' | 'C' | 'x' | 'X')) {
+        return false;
+    }
+    edit_text(value, ev, max)
+}
+
+/// As [`edit_text`], each character through `keep` (None: left out).
+pub fn edit_filtered(value: &mut alloc::string::String, ev: &KeyEvent, max: usize, keep: impl Fn(char) -> Option<char>) -> bool {
+    use crate::dev::input::Key;
+    let mut room = max.saturating_sub(value.chars().count());
+    let mut add = |value: &mut alloc::string::String, ch: char| match keep(ch) {
+        Some(ch) if room > 0 && !ch.is_control() => {
+            room -= 1;
             value.push(ch);
             true
         }
+        _ => false,
+    };
+    match ev.key {
+        Key::Backspace => value.pop().is_some(),
+        Key::Char(ch) if ev.ctrl => match ch.to_ascii_lowercase() {
+            'c' | 'x' if value.is_empty() => false,
+            'c' => {
+                copy(value);
+                false
+            }
+            'x' => {
+                copy(value);
+                value.clear();
+                true
+            }
+            'v' => {
+                let mut changed = false;
+                for ch in paste().trim_start().lines().next().unwrap_or("").chars() {
+                    changed |= add(value, ch);
+                }
+                changed
+            }
+            _ => false,
+        },
+        Key::Char(ch) => add(value, ch),
         _ => false,
     }
 }

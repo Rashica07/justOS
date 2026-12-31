@@ -106,6 +106,34 @@ pub fn transfer(paths: &[String], dir: &Path, copy: bool) -> Result<usize, Strin
     Ok(done)
 }
 
+/// The files copied or cut, to be pasted: the clipboard's number when they
+/// were (a later copy takes their place), their paths, whether they move.
+static CLIP: crate::sync::IrqLock<Option<(u64, Vec<String>, bool)>> = crate::sync::IrqLock::new(None);
+
+/// Copies files, or cuts them (`cut`: pasting moves them). As text the
+/// clipboard holds their paths.
+pub fn clip(paths: Vec<String>, cut: bool) {
+    super::ui::copy(&as_words(&paths));
+    *CLIP.lock() = Some((super::ui::clip_serial(), paths, cut));
+}
+
+/// The files to paste and whether they move, if they are the last thing
+/// copied.
+pub fn clipped() -> Option<(Vec<String>, bool)> {
+    let now = super::ui::clip_serial();
+    CLIP.lock().as_ref().filter(|c| c.0 == now).map(|c| (c.1.clone(), c.2))
+}
+
+/// Pastes the files copied or cut into the folder `dir`. What was cut is
+/// pasted once.
+pub fn paste(dir: &Path) -> Result<usize, String> {
+    let Some((paths, cut)) = clipped() else { return Ok(0) };
+    if cut {
+        *CLIP.lock() = None;
+    }
+    transfer(&paths, dir, !cut)
+}
+
 /// Moves files to the bin.
 pub fn to_bin(paths: &[String]) -> Result<usize, String> {
     let bin = fs::abs(BIN).map_err(|e| format!("{e}"))?;
@@ -208,6 +236,17 @@ pub fn self_test() -> bool {
     let r = transfer(&[s("b/foto.qoi"), s("b/nessuno"), s("b/foto 2.qoi")], &base, false);
     check(r.is_err() && fs::exists(&p("foto.qoi")) && fs::exists(&p("b/foto 2.qoi")), "a missing file among several");
     check(transfer(&[], &p("foto.qoi"), false).is_err(), "a drop on a file");
+
+    // Copied and cut, then pasted.
+    let old = super::ui::paste();
+    clip(alloc::vec![s("foto.qoi")], false);
+    check(paste(&p("b")) == Ok(1) && fs::exists(&p("foto.qoi")) && clipped().is_some(), "paste a copied file");
+    clip(alloc::vec![s("foto.qoi")], true);
+    check(fs::make_dir(&p("c")).is_ok() && paste(&p("c")) == Ok(1), "paste a cut file");
+    check(!fs::exists(&p("foto.qoi")) && fs::exists(&p("c/foto.qoi")) && clipped().is_none(), "the cut file");
+    clip(alloc::vec![s("c/foto.qoi")], false);
+    super::ui::copy(&old);
+    check(clipped().is_none() && paste(&base) == Ok(0), "a text copied after the files");
 
     let _ = fs::remove_all(&base);
     if failed == 0 {

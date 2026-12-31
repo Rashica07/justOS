@@ -7214,3 +7214,45 @@ Bei Inaktivität im Netzbetrieb
 
 Sospendi (corrente)
 Ruhezustand (Netzbetrieb)
+
+Ripristina le impostazioni
+Einstellungen zurücksetzen
+
+Inizializza justOS
+justOS zurücksetzen
+
+Cancella e riavvia
+Löschen und neu starten
+
+Inizializza
+Zurücksetzen
+
+File, app e reti restano
+Dateien, Apps und Netzwerke bleiben
+
+Cancella file, app installate, reti e impostazioni
+Löscht Dateien, installierte Apps, Netzwerke und Einstellungen
+
+Non si può annullare: premi ancora
+Nicht rückgängig zu machen: noch einmal drücken
+
+Premi ancora per confermare
+Zum Bestätigen noch einmal drücken
+
+Aggiornamento sulla chiavetta
+Update auf dem Stick
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} kann installiert werden: unter „Über diesen Computer“.
+
+justOS {} è pronto
+justOS {} ist bereit
+
+vuota
+leer
+
+Torna a {}
+Zurück zu {}
+
+Batteria {}%
+Akku {} %

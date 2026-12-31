@@ -122,6 +122,15 @@ restart
 
 `sysupdate rollback` torna alla versione precedente.
 
+### Da una chiavetta
+
+Dalla 0.25, un file `.slot` di una versione più nuova nella cartella
+principale di una chiavetta viene riconosciuto quando la si collega (o con
+*Cerca aggiornamenti*): il pulsante *Installa* usa quello, senza scaricare
+nulla. Se accanto c'è `justos-<versione>-files.tar.gz` anche le app e i file
+di sistema vengono da lì; altrimenti si scaricano dalla release. Valgono le
+stesse regole: parte solo quando lo si chiede, e non con l'avvio sicuro.
+
 Comandi utili:
 
 ```sh

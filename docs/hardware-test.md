@@ -452,3 +452,12 @@ Installare cancella il disco: usane uno senza dati da tenere.
 3. `check sys` non trova problemi; un aggiornamento di sistema si installa,
    parte e dopo il riavvio risulta confermato (`sysupdate`).
 4. Accanto a Windows su un disco così: Windows parte ancora?
+
+## Luminosità e batteria (`acpi`)
+
+Provati solo in QEMU con un firmware finto.
+
+- [ ] su un portatile di prima di Windows 8 `log 200` mostra `screen backlight` e il cursore della luminosità cambia la luce vera dello schermo
+- [ ] dopo la sospensione la luminosità è quella di prima
+- [ ] i tasti della luminosità la cambiano di un livello
+- [ ] su un portatile con Smart Battery (`Smart Battery SMBus host` nel registro) la percentuale è vicina a quella di un altro sistema

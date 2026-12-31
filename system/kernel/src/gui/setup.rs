@@ -661,22 +661,14 @@ impl Setup {
                 Key::Tab | Key::Down => self.focus = (self.focus + 1) % 3,
                 Key::Up => self.focus = (self.focus + 2) % 3,
                 _ => {
+                    // The name is a text, the password twice a secret.
+                    let edit = if self.focus == 0 { ui::edit_text } else { ui::edit_secret };
                     let (f, max) = self.account_field();
-                    ui::edit_text(f, &k, max);
+                    edit(f, &k, max);
                 }
             },
             DEVICE => match k.key {
-                Key::Backspace => {
-                    self.device.pop();
-                    self.device_edited = true;
-                }
-                Key::Char(ch) if !k.ctrl && self.device.len() < host::MAX => {
-                    if let Some(ch) = host::name_char(ch) {
-                        self.device.push(ch);
-                        self.device_edited = true;
-                    }
-                }
-                _ => {}
+                _ => self.device_edited |= ui::edit_filtered(&mut self.device, &k, host::MAX, host::name_char),
             },
             CLOCK => match k.key {
                 Key::Left => self.clock_focus = (self.clock_focus + 4) % 5,

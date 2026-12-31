@@ -131,6 +131,9 @@ enum Do {
     Rename,
     ToBin,
     Delete,
+    Copy,
+    Cut,
+    Paste,
     NewFolder,
     NewFile,
     EmptyBin,
@@ -719,6 +722,33 @@ impl Files {
                     }
                 }
             }
+            Do::Copy | Do::Cut => {
+                let paths = self.selected_paths();
+                if paths.is_empty() {
+                    return Action::None;
+                }
+                dnd::clip(paths, act == Do::Cut);
+            }
+            Do::Paste => {
+                // What was found is in many folders, and into the bin things
+                // go by deleting them.
+                if self.results() || self.in_bin() || dnd::clipped().is_none() {
+                    return Action::None;
+                }
+                let had: Vec<String> = self.items.iter().map(|it| it.name.clone()).collect();
+                let r = dnd::paste(&self.dir);
+                self.refresh();
+                // What arrived is selected.
+                let new: Vec<usize> = (0..self.items.len()).filter(|&i| !had.contains(&self.items[i].name)).collect();
+                if let Some(&i) = new.first() {
+                    self.selected = Some(i);
+                    self.selection = new;
+                    self.show_item(i);
+                }
+                if let Err(e) = r {
+                    return Action::Notify(String::from(justlang::app_name("File")), e, "files");
+                }
+            }
             Do::Delete => {
                 let names = self.selected_names();
                 // What cannot go (an app still open) does not keep the rest.
@@ -1103,6 +1133,9 @@ impl Files {
                     Do::Rename => "pencil",
                     Do::ToBin => "trash-2",
                     Do::Delete => "trash-2",
+                    Do::Copy => "copy",
+                    Do::Cut => "scissors",
+                    Do::Paste => "clipboard-paste",
                     Do::NewFolder => "folder-plus",
                     Do::NewFile => "file-plus",
                     Do::EmptyBin => "trash-2",
@@ -1614,6 +1647,10 @@ impl App for Files {
             m::Menu::new(
                 "Modifica",
                 alloc::vec![
+                    m::item("Taglia", "scissors", m::ctrl(K::Char('x'))),
+                    m::item("Copia", "copy", m::ctrl(K::Char('c'))),
+                    m::item("Incolla", "clipboard-paste", m::ctrl(K::Char('v'))),
+                    m::line(),
                     m::item("Seleziona tutto", "text-select", m::ctrl(K::Char('a'))),
                     m::item("Cerca", "search", m::ctrl(K::Char('f')))
                 ]
@@ -1769,6 +1806,7 @@ impl App for Files {
             let r = Rect::new(grid.x + (grid.w - w) / 2, grid.y + 12, w, h);
             k.empty(c, r, ui::symbol(if self.trash { "trash-2" } else { "folder-open" }), title, Some(body));
         }
+        let cut = dnd::clipped().filter(|(_, cut)| *cut).map(|(paths, _)| paths).unwrap_or_default();
         for (i, item) in self.items.iter().enumerate() {
             let t = self.tile(grid, cols, i);
             if t.bottom() < grid.y || t.y > grid.bottom() {
@@ -1805,7 +1843,8 @@ impl App for Files {
                 _ => {
                     let parent = item.at.clone().unwrap_or_else(|| format!("{}", self.dir));
                     let shown = shown_name(&parent, &item.name, item.dir);
-                    let ink = ui::text();
+                    // What was cut waits, its name dimmed.
+                    let ink = if !cut.is_empty() && cut.contains(&format!("{}", self.path_of(item))) { ui::text_dim() } else { ui::text() };
                     justlang::raw(|| {
                         let label = text::fit(Font::Small, &shown, TILE_W - 12);
                         text::draw_centered(c, Font::Small, t.x + TILE_W / 2, t.y + 76, &label, ink);
@@ -1897,8 +1936,18 @@ impl App for Files {
             alloc::vec![("Svuota il Cestino", Do::EmptyBin)]
         } else {
             self.select_none();
-            alloc::vec![("Nuova cartella", Do::NewFolder)]
+            let mut v = alloc::vec![("Nuova cartella", Do::NewFolder)];
+            if dnd::clipped().is_some() {
+                v.push(("Incolla", Do::Paste));
+            }
+            v
         };
+        let mut items = items;
+        // On items, before what throws them away.
+        if !self.selection.is_empty() && self.item_at(ax, ay, area).is_some() {
+            let at = items.iter().position(|(_, d)| matches!(d, Do::ToBin | Do::Delete)).unwrap_or(items.len());
+            items.splice(at..at, [("Taglia", Do::Cut), ("Copia", Do::Copy)]);
+        }
         self.menu = Some((Self::menu_rect(ax, ay, items.len(), area), items));
         self.hover_menu = None;
         Action::Redraw
@@ -2236,7 +2285,9 @@ impl App for Files {
                     self.selected = n.checked_sub(1);
                 }
                 Key::Char('f' | 'F') if ev.ctrl => s.focus = true,
-                _ if ev.ctrl => return Action::None,
+                // The items chosen; without any, the text searched.
+                Key::Char('c' | 'C') if ev.ctrl && !self.selection.is_empty() => return self.do_action(Do::Copy),
+                Key::Char('x' | 'X') if ev.ctrl && !self.selection.is_empty() => return self.do_action(Do::Cut),
                 _ => {
                     s.focus = true;
                     if ui::edit_text(&mut s.text, &ev, 80) {
@@ -2259,6 +2310,14 @@ impl App for Files {
             self.selection = (0..n).collect();
             self.selected = n.checked_sub(1);
             return Action::Redraw;
+        }
+        if let Key::Char(ch) = ev.key {
+            match ch.to_ascii_lowercase() {
+                'c' if ev.ctrl => return self.do_action(Do::Copy),
+                'x' if ev.ctrl => return self.do_action(Do::Cut),
+                'v' if ev.ctrl => return self.do_action(Do::Paste),
+                _ => {}
+            }
         }
         if ev.ctrl && !self.trash {
             match ev.key {

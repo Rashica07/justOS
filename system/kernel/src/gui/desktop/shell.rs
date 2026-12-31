@@ -1751,6 +1751,8 @@ impl Desktop {
         }
         match k.key {
             Key::Enter => self.try_unlock(l),
+            // Nothing pasted from the desktop behind the lock.
+            _ if k.ctrl => {}
             _ => {
                 ui::edit_text(&mut self.sh.typed, &k, 64);
             }

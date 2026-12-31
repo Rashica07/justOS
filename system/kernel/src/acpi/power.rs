@@ -109,8 +109,10 @@ pub fn battery() -> Option<(u8, bool)> {
     let (mut rem, mut full) = (0u64, 0u64);
     for b in &present {
         if let (Some(r), Some(f)) = (b.remaining, b.full.or(b.design)) {
-            rem += r as u64;
-            full += f as u64;
+            // In energy: two batteries may count one in mWh, one in mAh.
+            let mv = if b.watts { 1000 } else { b.voltage.filter(|&v| v > 1000).unwrap_or(10_800) as u64 };
+            rem += r.min(f) as u64 * mv;
+            full += f as u64 * mv;
         }
     }
     let pct = if full > 0 { (rem * 100 / full).min(100) as u8 } else { present[0].percent()? };
@@ -130,6 +132,8 @@ pub(super) struct Devices {
     adapters: Vec<NodeId>,
     lids: Vec<NodeId>,
     zones: Vec<NodeId>,
+    /// A Smart Battery behind the embedded controller's SMBus.
+    smart: Option<super::sbs::SbsHost>,
     /// Static battery information, read again when a battery is inserted
     /// or the firmware says it changed.
     info: Vec<Option<Battery>>,
@@ -167,6 +171,9 @@ pub(super) fn discover(aml: &mut Aml) -> Devices {
         list.retain(|&n| aml.status(n) & 0x09 != 0);
     }
     d.zones = aml.nodes_of(ObjectType::ThermalZone).into_iter().filter(|&z| aml.child(z, "_TMP").is_some()).collect();
+    if d.batteries.is_empty() {
+        d.smart = super::sbs::discover(aml);
+    }
     d.info = alloc::vec![None; d.batteries.len()];
     refresh_all(aml, &mut d);
     d
@@ -233,7 +240,11 @@ pub(super) fn refresh_batteries(aml: &mut Aml, d: &mut Devices) {
         }
         out.push(b);
     }
-    let ac = d.adapters.first().map(|&a| aml.integer(a, "_PSR").unwrap_or(0) != 0);
+    let mut ac = d.adapters.first().map(|&a| aml.integer(a, "_PSR").unwrap_or(0) != 0);
+    if let Some((b, plugged)) = d.smart.and_then(super::sbs::poll_battery) {
+        out.push(b);
+        ac = ac.or(plugged);
+    }
     let mut s = STATE.lock();
     s.batteries = out;
     s.ac = ac;
@@ -280,7 +291,7 @@ pub(super) fn is_zone(d: &Devices, n: NodeId) -> bool {
 /// Every so often: batteries every 30 s, temperatures every 10 s. Acts on
 /// a critical battery or temperature.
 pub(super) fn poll(aml: &mut Aml, d: &mut Devices, now: u64) {
-    if !d.batteries.is_empty() || !d.adapters.is_empty() {
+    if !d.batteries.is_empty() || !d.adapters.is_empty() || d.smart.is_some() {
         if now >= d.last_batteries + 30_000 {
             d.last_batteries = now;
             refresh_batteries(aml, d);

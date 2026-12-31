@@ -221,6 +221,8 @@ impl Display {
             0
         } else if DIMMED.load(core::sync::atomic::Ordering::Acquire) {
             brightness().min(25)
+        } else if crate::acpi::backlight::active() {
+            100
         } else {
             brightness()
         };
@@ -627,6 +629,8 @@ pub fn after_sleep() {
     DIMMED.store(false, core::sync::atomic::Ordering::Release);
     DARK.store(false, core::sync::atomic::Ordering::Release);
     REDRAW.store(true, core::sync::atomic::Ordering::Release);
+    // The firmware may have put the backlight back to its own.
+    crate::acpi::backlight::set(brightness() as u8);
     crate::dev::input::wake_gui_soon();
 }
 
@@ -760,6 +764,12 @@ pub fn brightness() -> u32 {
 }
 
 pub fn set_brightness(level: u32) {
+    backlight_is(level);
+    crate::acpi::backlight::set(brightness() as u8);
+}
+
+/// The brightness the screen has already.
+pub fn backlight_is(level: u32) {
     BRIGHTNESS.store(level.clamp(20, 100), core::sync::atomic::Ordering::Relaxed);
 }
 

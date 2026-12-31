@@ -2,6 +2,28 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
 
+## Novità della 0.25.0
+
+- **Taglia, copia e incolla dappertutto**: Ctrl+X, Ctrl+C e Ctrl+V valgono in File, anche fra cartelle e chiavette, e nei campi di testo di Impostazioni, Negozio, Musica, Note, Monitor e della configurazione iniziale. Le password si incollano ma non si copiano.
+- **Chiavette**: quando se ne collega una, la barra lo dice per qualche secondo e un clic la apre. Si espelle da File, accanto al suo nome.
+- **Ripristino**: in *Impostazioni › Generale* si rimettono le impostazioni come all'inizio, oppure si cancella tutto quello che è tuo (file, app installate, reti). Point, il Negozio e le altre app di justOS restano, e anche i programmi Linux già installati.
+- **Aggiornarsi da una chiavetta**: una chiavetta con il file `justos-….slot` di una versione più nuova viene riconosciuta, e il pulsante *Installa* di *Info sistema* la usa.
+- **CD, DVD e Blu-ray** si leggono in File.
+- **Gestione disco** crea partizioni MBR, inizializza e formatta i dischi, controlla i volumi e fa il TRIM.
+- **Energia**: lo schermo si spegne e il computer si sospende dopo il tempo scelto. All'inizio sono spenti.
+- **Luminosità e batteria**: sui portatili fatti per Windows 7 o prima la luminosità è quella vera dello schermo, se il firmware la offre. Vengono lette anche le Smart Battery, e due batterie che contano in modo diverso danno la percentuale giusta.
+- **Avvio**: l'animazione si sceglie fra Classico, Notte, Minimale o un proprio logo.
+- **Scorrere senza rotella**: tenendo premuto il tasto centrale e trascinando.
+- **GRUB**: `grub-cfg` nel Terminale scrive la voce di justOS per chi ha anche Linux (UEFI).
+
+### Da sapere
+
+**Queste novità sono state provate in QEMU, non ancora su un PC vero.** Luminosità e Smart Battery dipendono dal firmware di ogni portatile. L'aggiornamento da chiavetta parte solo quando lo chiedi tu e non funziona con l'avvio sicuro attivo.
+
+Dalla 0.24 si aggiorna con *Installa* in *Info sistema*.
+
+Grazie a chi ha contribuito con le proprie pull request.
+
 ## Novità della 0.24.0
 
 - **justOS si aggiorna da solo, senza chiavetta**: quando esce una versione nuova, *Info sistema* la scarica da GitHub e la installa col pulsante *Installa*. Se non parte, al riavvio torna quella di prima.

@@ -211,6 +211,12 @@ const LAYOUTS: [(Layout, &str); 4] =
 const L_NAME: &str = "Il tuo nome";
 const L_DEVICE: &str = "Nome del dispositivo";
 const L_SETUP: &str = "Configurazione iniziale";
+const L_RESET: &str = "Ripristina le impostazioni";
+const L_ERASE: &str = "Inizializza justOS";
+/// A reset pressed once waits this long for the second press (ms), which
+/// counts only after a moment: a double click is one press.
+const ARMED_MS: u64 = 8000;
+const ARMED_FROM: u64 = 800;
 const L_MODES: &str = "Risoluzione";
 const L_ZONE: &str = "Fuso orario";
 const L_IP: &str = "Indirizzo automatico";
@@ -386,6 +392,9 @@ enum Ctl {
     Device,
     /// The first-start setup again, at the next start.
     Setup,
+    /// Back to new: the settings alone, or everything (`true`). It takes a
+    /// second press.
+    Reset(bool),
     /// The wallpapers, a grid of previews.
     Wallpapers,
     /// The resolutions the display offers.
@@ -623,6 +632,8 @@ pub struct Prefs {
     /// The computer's name being typed.
     device: String,
     editing_device: bool,
+    /// The reset pressed once, and when: the next press does it.
+    armed: Option<(bool, u64)>,
     /// A new password being typed.
     password: String,
     editing_password: bool,
@@ -860,6 +871,7 @@ impl Prefs {
             editing: false,
             device: crate::host::name(),
             editing_device: false,
+            armed: None,
             password: String::new(),
             editing_password: false,
             ip_fields: ip_fields_now(),
@@ -1098,6 +1110,21 @@ impl Prefs {
     // ------------------------------------------------------------------
     // What the sections hold
 
+    /// When the reset was pressed once, if the second press still counts.
+    fn armed(&self, all: bool) -> Option<u64> {
+        let (which, at) = self.armed?;
+        (which == all && crate::time::uptime_ms() < at + ARMED_MS).then_some(at)
+    }
+
+    fn reset_label(&self, all: bool) -> &'static str {
+        match (self.armed(all).is_some(), all) {
+            (true, true) => "Cancella e riavvia",
+            (true, false) => "Conferma",
+            (false, true) => "Inizializza",
+            (false, false) => "Ripristina",
+        }
+    }
+
     /// The cards of section `s`.
     fn cards(&self, s: Section) -> Vec<Card> {
         match s {
@@ -1109,6 +1136,8 @@ impl Prefs {
                 ]),
                 card(vec![
                     row(L_SETUP, "La rifai al prossimo avvio", Ctl::Setup),
+                    row(L_RESET, "File, app e reti restano", Ctl::Reset(false)),
+                    row(L_ERASE, "Cancella file, app installate, reti e impostazioni", Ctl::Reset(true)),
                     row("Versione", "", Ctl::Info(format!("justOS {}", crate::VERSION))),
                 ]),
             ],
@@ -1548,6 +1577,7 @@ impl Prefs {
                 (inner, rows * BUTTON_H + (rows - 1) * 8)
             }
             Ctl::Setup => (button_w("Ripeti"), BUTTON_H),
+            Ctl::Reset(all) => (button_w(self.reset_label(*all)), BUTTON_H),
             Ctl::Test => (button_w("Prova"), BUTTON_H),
             Ctl::Output(..) => (button_w("In uso"), BUTTON_H),
             Ctl::Forget(_) => (button_w("Chiedi di nuovo"), BUTTON_H),
@@ -1696,7 +1726,7 @@ impl Prefs {
                 let (f, b) = field_and_button(r, "Imposta");
                 vec![f, b]
             }
-            Ctl::Setup | Ctl::Test | Ctl::Output(..) | Ctl::Forget(_) | Ctl::Chime | Ctl::Perm(..) | Ctl::Back => vec![r],
+            Ctl::Setup | Ctl::Reset(_) | Ctl::Test | Ctl::Output(..) | Ctl::Forget(_) | Ctl::Chime | Ctl::Perm(..) | Ctl::Back => vec![r],
             Ctl::Contrast | Ctl::LessMotion | Ctl::Osk | Ctl::SysUpdate | Ctl::AppUpdates => vec![r],
             // The whole row opens the permission's page.
             Ctl::PermView(_) => vec![p.r],
@@ -1999,6 +2029,7 @@ impl Prefs {
                 ui::button(c, b, label, self.editing_password, hot(1));
             }
             Ctl::Setup => ui::button(c, r, "Ripeti", false, hot(0)),
+            Ctl::Reset(all) => ui::button(c, r, self.reset_label(*all), self.armed(*all).is_some(), hot(0)),
             Ctl::Test => ui::button(c, r, "Prova", false, hot(0)),
             Ctl::Output(_, used) => ui::button(c, r, if *used { "In uso" } else { "Usa" }, *used, hot(0) && !*used),
             Ctl::Forget(_) => ui::button(c, r, "Chiedi di nuovo", false, hot(0)),
@@ -2342,6 +2373,31 @@ impl Prefs {
             Ctl::Setup => {
                 settings::update(|s| s.setup_done = false);
                 self.note = (L_SETUP, "Al prossimo avvio");
+            }
+            Ctl::Reset(all) => {
+                let all = *all;
+                let label = if all { L_ERASE } else { L_RESET };
+                let now = crate::time::uptime_ms();
+                match self.armed(all) {
+                    None => {
+                        self.armed = Some((all, now));
+                        self.note = (label, if all { "Non si può annullare: premi ancora" } else { "Premi ancora per confermare" });
+                    }
+                    Some(at) if now < at + ARMED_FROM => {}
+                    Some(_) if all => {
+                        if let Err(e) = crate::reset::ask() {
+                            self.armed = None;
+                            return Action::Notify(String::from(L_ERASE), e, "settings");
+                        }
+                        crate::acpi::reboot();
+                    }
+                    Some(_) => {
+                        self.armed = None;
+                        crate::reset::settings();
+                        self.note = (label, "Fatto");
+                        return Action::Wallpaper;
+                    }
+                }
             }
             Ctl::Wallpapers => {
                 settings::update(|s| s.wallpaper = String::from(res::WALLPAPERS[k].0));
@@ -2779,6 +2835,7 @@ impl App for Prefs {
                     Ctl::WifiState | Ctl::Net(_) | Ctl::Known(_) => true,
                     Ctl::NewWidget | Ctl::OwnWidget(_) | Ctl::WSave | Ctl::WLive | Ctl::WIcon => true,
                     Ctl::Setup
+                    | Ctl::Reset(_)
                     | Ctl::Test
                     | Ctl::Output(..)
                     | Ctl::Forget(_)
@@ -2894,7 +2951,7 @@ impl App for Prefs {
                     self.asking = None;
                 }
                 _ => {
-                    ui::edit_text(&mut self.net_password, &ev, 63);
+                    ui::edit_secret(&mut self.net_password, &ev, 63);
                 }
             }
             return Action::Redraw;
@@ -2907,9 +2964,8 @@ impl App for Prefs {
                     self.editing_ip = None;
                 }
                 Key::Tab => self.editing_ip = Some((n + 1) % 3),
-                Key::Char(ch) if !ev.ctrl && !(ch.is_ascii_digit() || ch == '.' || ch == '/') => {}
                 _ => {
-                    ui::edit_text(&mut self.ip_fields[n], &ev, 31);
+                    ui::edit_filtered(&mut self.ip_fields[n], &ev, 31, |c| (c.is_ascii_digit() || c == '.' || c == '/').then_some(c));
                 }
             }
             return Action::Redraw;
@@ -2922,7 +2978,7 @@ impl App for Prefs {
                     self.editing_password = false;
                 }
                 _ => {
-                    ui::edit_text(&mut self.password, &ev, 64);
+                    ui::edit_secret(&mut self.password, &ev, 64);
                 }
             }
             return Action::Redraw;
@@ -2934,15 +2990,9 @@ impl App for Prefs {
                     self.device = crate::host::name();
                     self.editing_device = false;
                 }
-                Key::Backspace => {
-                    self.device.pop();
+                _ => {
+                    ui::edit_filtered(&mut self.device, &ev, crate::host::MAX, crate::host::name_char);
                 }
-                Key::Char(ch) if !ev.ctrl && self.device.len() < crate::host::MAX => {
-                    if let Some(ch) = crate::host::name_char(ch) {
-                        self.device.push(ch);
-                    }
-                }
-                _ => {}
             }
             return Action::Redraw;
         }
@@ -3043,15 +3093,9 @@ impl App for Prefs {
                     return Action::None;
                 }
             }
-            Key::Backspace if self.searching => {
-                self.query.pop();
-                self.pick = 0;
-                self.scroll = 0;
-            }
             // Typing with nothing else to type into searches.
-            Key::Char(ch) if !ev.ctrl && !ev.alt && !ch.is_control() && self.query.chars().count() < 40 => {
+            Key::Backspace | Key::Char(_) if !ev.alt && ui::edit_text(&mut self.query, &ev, 40) => {
                 self.searching = true;
-                self.query.push(ch);
                 self.pick = 0;
                 self.scroll = 0;
             }

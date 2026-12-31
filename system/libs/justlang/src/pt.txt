@@ -5803,3 +5803,45 @@ Sem atividade conectado à tomada
 
 Sospendi (corrente)
 Suspender (tomada)
+
+Ripristina le impostazioni
+Repor as definições
+
+Inizializza justOS
+Repor o justOS
+
+Cancella e riavvia
+Apagar e reiniciar
+
+Inizializza
+Repor
+
+File, app e reti restano
+Ficheiros, apps e redes ficam
+
+Cancella file, app installate, reti e impostazioni
+Apaga ficheiros, apps instaladas, redes e definições
+
+Non si può annullare: premi ancora
+Não se pode anular: prima outra vez
+
+Premi ancora per confermare
+Prima outra vez para confirmar
+
+Aggiornamento sulla chiavetta
+Atualização na pen
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+O justOS {} está pronto a instalar: está em Informações do sistema.
+
+justOS {} è pronto
+justOS {} está pronto
+
+vuota
+vazia
+
+Torna a {}
+Voltar para {}
+
+Batteria {}%
+Bateria {}%

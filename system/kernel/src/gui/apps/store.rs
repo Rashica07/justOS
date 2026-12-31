@@ -1226,7 +1226,7 @@ impl Store {
             return Some(Action::Redraw);
         }
         // Typing on the page writes in the field.
-        if !self.linking && !ev.ctrl && matches!(ev.key, Key::Char(c) if !c.is_control()) {
+        if !self.linking && matches!(ev.key, Key::Char(c) if !c.is_control() && (!ev.ctrl || matches!(c, 'v' | 'V'))) {
             self.linking = true;
         }
         if !self.linking {
@@ -1867,6 +1867,12 @@ impl App for Store {
                 }
                 Key::Up => self.go((self.section + SECTIONS.len() - 1) % SECTIONS.len()),
                 Key::Down => self.go((self.section + 1) % SECTIONS.len()),
+                _ if self.searching && ui::edit_text(&mut self.search, &ev, 40) => {
+                    self.scroll = 0;
+                    self.sel = None;
+                    self.view = View::List;
+                    Action::Redraw
+                }
                 _ => Action::None,
             };
         }

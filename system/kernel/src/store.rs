@@ -277,6 +277,14 @@ pub fn installed_all() -> Vec<PackageInfo> {
     fs::list_dir(&dir).unwrap_or_default().iter().filter_map(|(e, _)| e.name.strip_suffix(".info")).filter_map(installed).collect()
 }
 
+/// The ids of what was installed from the Negozio, Debian's programs that
+/// went away since included; not what comes with the system.
+pub fn added() -> Vec<String> {
+    let Ok(dir) = path(APPS) else { return Vec::new() };
+    let all = fs::list_dir(&dir).unwrap_or_default();
+    all.iter().filter_map(|(e, _)| e.name.strip_suffix(".info")).filter(|id| kept(id).is_none()).map(String::from).collect()
+}
+
 /// The icon of a package: "@<file>" if it has a picture of its own.
 pub fn icon(id: &str) -> Option<String> {
     // A program that is not named after its package.
