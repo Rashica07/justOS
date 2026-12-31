@@ -411,12 +411,12 @@ impl Paint {
 
     fn default_name(&self) -> String {
         let d = crate::time::from_epoch(crate::time::now());
-        format!("Disegno {}-{:02}-{:02} alle {:02}.{:02}.qoi", d.year, d.month, d.day, d.hour, d.min)
+        format!("Disegno {}-{:02}-{:02} alle {:02}.{:02}.png", d.year, d.month, d.day, d.hour, d.min)
     }
 
     fn save(&mut self) -> Action {
         match self.path.clone() {
-            Some(p) if p.to_ascii_lowercase().ends_with(".qoi") => self.save_to(&p),
+            Some(p) if encoder(&p).is_some() => self.save_to(&p),
             _ => {
                 let name = self.default_name();
                 ensure_dir(PICTURES);
@@ -427,8 +427,11 @@ impl Paint {
     }
 
     fn save_to(&mut self, path: &str) -> Action {
-        let path = if path.to_ascii_lowercase().ends_with(".qoi") { String::from(path) } else { format!("{path}.qoi") };
-        match fs::abs(&path).and_then(|p| fs::write_file(&p, &qoi::encode(&self.img))) {
+        let (path, encode) = match encoder(path) {
+            Some(e) => (String::from(path), e),
+            None => (format!("{path}.png"), png as Encoder),
+        };
+        match fs::abs(&path).and_then(|p| fs::write_file(&p, &encode(&self.img))) {
             Ok(()) => {
                 self.path = Some(path.clone());
                 self.dirty = false;
@@ -512,6 +515,27 @@ fn flat(shot: &Canvas) -> Canvas {
         }
     }
     Canvas::from_pixels(w, h, px)
+}
+
+type Encoder = fn(&Canvas) -> Vec<u8>;
+
+fn png(img: &Canvas) -> Vec<u8> {
+    justimage::encode_png(img, false)
+}
+
+fn jpeg(img: &Canvas) -> Vec<u8> {
+    let (w, h) = (img.pixel_width() as usize, img.pixel_height() as usize);
+    justimage::encode_jpeg(&img.px, w, h, w, 92)
+}
+
+/// What writes a file with the extension of `path`, if one it can write.
+fn encoder(path: &str) -> Option<Encoder> {
+    match path.rsplit_once('.')?.1.to_ascii_lowercase().as_str() {
+        "png" => Some(png),
+        "jpg" | "jpeg" => Some(jpeg),
+        "qoi" => Some(qoi::encode),
+        _ => None,
+    }
 }
 
 fn load(path: &str) -> Option<Canvas> {

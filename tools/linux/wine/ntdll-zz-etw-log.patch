@@ -1,0 +1,199 @@
+ntdll: with WINEDEBUG=+etw the programs' event providers are told that somebody listens,
+and what they write is in the log, with TraceLogging's own names. Microsoft's libraries
+say so what they do and what failed. Without it nothing changes.
+
+diff --git a/dlls/ntdll/misc.c b/dlls/ntdll/misc.c
+--- a/dlls/ntdll/misc.c
++++ b/dlls/ntdll/misc.c
+@@ -30,6 +30,7 @@
+ #include "evntprov.h"
+ 
+ WINE_DEFAULT_DEBUG_CHANNEL(ntdll);
++WINE_DECLARE_DEBUG_CHANNEL(etw);
+ 
+ LPCSTR debugstr_us( const UNICODE_STRING *us )
+ {
+@@ -292,13 +293,132 @@
+     return ERROR_SUCCESS;
+ }
+ 
++/* With WINEDEBUG=+etw the programs' event providers are told that somebody
++ * listens, and what they write is in the log. */
++
++static GUID event_providers[512];
++static LONG event_provider_count;
++
++#define EVENT_HANDLE_BASE 0xe7000000
++
++static BOOL is_quiet_provider( const GUID *guid )
++{
++    /* .NET's: each method compiled and each collection */
++    static const GUID quiet[] =
++    {
++        {0xe13c0d23,0xccbc,0x4e12,{0x93,0x1b,0xd9,0xcc,0x2e,0xee,0x27,0xe4}},
++        {0x763fd754,0x7086,0x4dfe,{0x95,0xeb,0xc0,0x1a,0x46,0xfa,0xf4,0xca}},
++        {0xa669021c,0xc450,0x4609,{0xa0,0x35,0x5a,0xf5,0x9a,0xf4,0xdf,0x18}},
++        {0xcc2bcbba,0x16b6,0x4cf3,{0x89,0x90,0xd7,0x4c,0x2e,0x8a,0xf5,0x00}},
++    };
++    unsigned int i;
++
++    for (i = 0; i < ARRAY_SIZE(quiet); i++) if (IsEqualGUID( guid, &quiet[i] )) return TRUE;
++    return FALSE;
++}
++
++static const GUID *get_event_provider( REGHANDLE handle )
++{
++    ULONGLONG index = handle - EVENT_HANDLE_BASE;
++    return index < ARRAY_SIZE(event_providers) ? &event_providers[index] : NULL;
++}
++
++static const char *debugstr_event_data( const EVENT_DATA_DESCRIPTOR *data, BYTE type )
++{
++    const void *ptr = (const void *)(ULONG_PTR)data->Ptr;
++    ULONG size = data->Size, i;
++    char buffer[100];
++
++    if (!ptr || !size) return "-";
++    switch (type)
++    {
++    case 1: case 22: return debugstr_wn( ptr, min( size / sizeof(WCHAR), 200 ));
++    case 2: case 23: return debugstr_an( ptr, min( size, 200 ));
++    case 7: if (size == 4) return wine_dbg_sprintf( "%ld", *(const LONG *)ptr ); break;
++    case 11: if (size == 4) return wine_dbg_sprintf( "%g", *(const float *)ptr ); break;
++    case 12: if (size == 8) return wine_dbg_sprintf( "%g", *(const double *)ptr ); break;
++    case 15: if (size == 16) return debugstr_guid( ptr ); break;
++    }
++    if (size == 1) return wine_dbg_sprintf( "%#x", *(const BYTE *)ptr );
++    if (size == 2) return wine_dbg_sprintf( "%#x", *(const WORD *)ptr );
++    if (size == 4) return wine_dbg_sprintf( "%#lx", *(const ULONG *)ptr );
++    if (size == 8) return wine_dbg_sprintf( "0x%s", wine_dbgstr_longlong( *(const ULONGLONG *)ptr ));
++    if (!type && size > 4 && !(size % 2) && !((const WCHAR *)ptr)[size / 2 - 1] && ((const WCHAR *)ptr)[0] < 0x100
++            && ((const WCHAR *)ptr)[1] < 0x100 && ((const WCHAR *)ptr)[0])
++        return debugstr_wn( ptr, min( size / sizeof(WCHAR) - 1, 200 ));
++    for (i = 0; i < size && i < 32; i++) sprintf( buffer + 2 * i, "%02x", ((const BYTE *)ptr)[i] );
++    return wine_dbg_sprintf( "%s", buffer );
++}
++
++/* TraceLogging describes its events in the events: a size, a tag, the name,
++ * then the name and the type of each field. */
++static void trace_event( REGHANDLE handle, const EVENT_DESCRIPTOR *descriptor, ULONG count, const EVENT_DATA_DESCRIPTOR *data )
++{
++    const char *meta = NULL, *end = NULL;
++    const GUID *provider = get_event_provider( handle );
++    char line[900];
++    int len;
++    ULONG i;
++
++    if (!TRACE_ON(etw)) return;
++    if (count >= 2 && LOBYTE(data[0].Reserved) == 2 && LOBYTE(data[1].Reserved) == 1 && data[0].Size > 2 && data[1].Size > 3)
++    {
++        const char *name = (const char *)(ULONG_PTR)data[0].Ptr + sizeof(WORD);
++
++        meta = (const char *)(ULONG_PTR)data[1].Ptr;
++        end = meta + data[1].Size;
++        meta += sizeof(WORD);
++        while (meta < end && *meta++ & 0x80);
++        len = _snprintf( line, sizeof(line) - 1, "%s: %s, level %u:", debugstr_a( name ),
++                         debugstr_an( meta, strnlen( meta, end - meta )), descriptor->Level );
++        meta += strnlen( meta, end - meta ) + 1;
++        data += 2;
++        count -= 2;
++    }
++    else len = _snprintf( line, sizeof(line) - 1, "%s: event %u, task %u, opcode %u, level %u:", debugstr_guid( provider ),
++                          descriptor->Id, descriptor->Task, descriptor->Opcode, descriptor->Level );
++
++    for (i = 0; i < count && i < 40; i++)
++    {
++        const char *name = "";
++        BYTE type = 0, flags;
++        int value;
++
++        if (len < 0 || len >= sizeof(line) - 1) break;
++        if (LOBYTE(data[i].Reserved) == 2) continue;  /* the provider's name */
++        while (meta && meta < end)
++        {
++            name = meta;
++            meta += strnlen( meta, end - meta ) + 1;
++            if (meta >= end) break;
++            flags = type = *meta++;
++            if (flags & 0x80)
++            {
++                flags = meta < end ? *meta++ : 0;
++                if (flags & 0x80) while (meta < end && *meta++ & 0x80);
++            }
++            flags = type & 0x60;
++            type &= 0x1f;
++            if (flags == 0x20) meta += sizeof(WORD);
++            if (type == 24) continue;
++            /* the length first, in a descriptor of its own */
++            if ((flags == 0x40 || type == 14 || type == 22 || type == 23) && data[i].Size == sizeof(WORD) && i + 1 < count) i++;
++            break;
++        }
++        value = _snprintf( line + len, sizeof(line) - 1 - len, *name ? " %s=%s" : " %s%s", name, debugstr_event_data( &data[i], type ));
++        len = value < 0 ? -1 : len + value;
++    }
++    line[sizeof(line) - 1] = 0;
++    TRACE_(etw)( "%s\n", line );
++}
++
+ /******************************************************************************
+  *                  EtwEventProviderEnabled (NTDLL.@)
+  */
+ BOOLEAN WINAPI EtwEventProviderEnabled( REGHANDLE handle, UCHAR level, ULONGLONG keyword )
+ {
+     WARN("%s, %u, %s: stub\n", wine_dbgstr_longlong(handle), level, wine_dbgstr_longlong(keyword));
+-    return FALSE;
++    return !!get_event_provider( handle );
+ }
+ 
+ /******************************************************************************
+@@ -312,6 +432,16 @@
+     if (!handle) return ERROR_INVALID_PARAMETER;
+ 
+     *handle = 0xdeadbeef;
++    if (TRACE_ON(etw) && provider && !is_quiet_provider( provider ))
++    {
++        LONG index = InterlockedIncrement( &event_provider_count ) - 1;
++
++        if (index >= ARRAY_SIZE(event_providers)) return ERROR_SUCCESS;
++        event_providers[index] = *provider;
++        *handle = EVENT_HANDLE_BASE + index;
++        TRACE_(etw)( "provider %s\n", debugstr_guid( provider ));
++        if (callback) callback( provider, 1 /* EVENT_CONTROL_CODE_ENABLE_PROVIDER */, TRACE_LEVEL_VERBOSE, ~(ULONGLONG)0, 0, NULL, context );
++    }
+     return ERROR_SUCCESS;
+ }
+ 
+@@ -350,6 +480,11 @@
+ ULONG WINAPI EtwEventWriteTransfer( REGHANDLE handle, PCEVENT_DESCRIPTOR descriptor, LPCGUID activity,
+                                     LPCGUID related, ULONG count, PEVENT_DATA_DESCRIPTOR data )
+ {
++    if (get_event_provider( handle ))
++    {
++        trace_event( handle, descriptor, count, data );
++        return ERROR_SUCCESS;
++    }
+     FIXME("%s, %p, %s, %s, %lu, %p: stub\n", wine_dbgstr_longlong(handle), descriptor,
+           debugstr_guid(activity), debugstr_guid(related), count, data);
+     return ERROR_SUCCESS;
+@@ -429,7 +564,7 @@
+ BOOLEAN WINAPI EtwEventEnabled( REGHANDLE handle, const EVENT_DESCRIPTOR *descriptor )
+ {
+     WARN("(%s, %p): stub\n", wine_dbgstr_longlong(handle), descriptor);
+-    return FALSE;
++    return !!get_event_provider( handle );
+ }
+ 
+ /******************************************************************************
+@@ -438,6 +573,11 @@
+ ULONG WINAPI EtwEventWrite( REGHANDLE handle, const EVENT_DESCRIPTOR *descriptor, ULONG count,
+     EVENT_DATA_DESCRIPTOR *data )
+ {
++    if (get_event_provider( handle ))
++    {
++        trace_event( handle, descriptor, count, data );
++        return ERROR_SUCCESS;
++    }
+     FIXME("(%s, %p, %lu, %p): stub\n", wine_dbgstr_longlong(handle), descriptor, count, data);
+     return ERROR_SUCCESS;
+ }

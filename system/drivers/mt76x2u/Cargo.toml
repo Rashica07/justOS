@@ -1,0 +1,28 @@
+[package]
+name = "mt76x2u"
+description = "justOS driver: MediaTek 802.11ac/n Wi-Fi, USB and PCI Express (MT7612, MT7632, MT7662)"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license = "BSD-3-Clause-Clear"
+
+# The register map, the EEPROM, the transmit powers, the firmware header,
+# the descriptors and the firmware messages: a library, so that they are
+# tested on the build machine.
+[lib]
+name = "mt76x2u_hw"
+path = "src/lib.rs"
+test = true
+
+[[bin]]
+name = "mt76x2u"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+justdrv.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,17 @@
+[package]
+name = "justpage"
+description = "Web pages for justOS: CSS, styles, layout and painting (no_std)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+justfont.workspace = true
+justgfx.workspace = true
+justimage.workspace = true
+justjson.workspace = true
+justmath.workspace = true

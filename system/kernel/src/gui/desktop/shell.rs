@@ -27,16 +27,27 @@ use justshell::wm::Fullscreen;
 use justwifi::frame::Security;
 use justwifi::sta::State as WifiState;
 
-// just UI's colours: text at full, .62 and .42 white; fills of .07 and
+// just UI's colours: text at full, .71 and .63 white; fills of .07 and
 // .11 white; lines of .12 white; the brand violet, its green and red;
-// glass of rgba(16,18,26,.68) over the blurred wallpaper.
+// glass of rgba(16,18,26,.82) over the blurred wallpaper (as clear as
+// the text on it allows: `justkit::color`).
 
 /// The bar's colours: just UI's dark ones, turned over where the light
 /// theme reaches (the dock and the bar, when it is chosen: see
 /// `justkit::color::themed`). The lock screen and the launchpad, over the
 /// wallpaper, stay dark.
 pub(super) mod th {
-    use justkit::color::light;
+    use justkit::color::{self, light};
+
+    /// One of a (dark, light) pair.
+    #[inline]
+    fn pick(c: (u32, u32)) -> u32 {
+        if light() {
+            c.1
+        } else {
+            c.0
+        }
+    }
 
     /// A white at alpha `a` in the dark theme; black (a little weaker) in
     /// the light.
@@ -77,12 +88,12 @@ pub(super) mod th {
     /// Secondary text.
     #[inline]
     pub fn t2() -> u32 {
-        fg(0x9EFF_FFFF)
+        pick(color::BAR_TEXT_2)
     }
     /// Faint text.
     #[inline]
     pub fn t3() -> u32 {
-        fg(0x6BFF_FFFF)
+        pick(color::BAR_TEXT_3)
     }
     /// A surface on the glass.
     #[inline]
@@ -121,11 +132,7 @@ pub(super) mod th {
     /// The bar's glass over the blurred wallpaper.
     #[inline]
     pub fn glass() -> u32 {
-        if light() {
-            0xB8F4_F4F7
-        } else {
-            0xAD10_121A
-        }
+        pick(color::BAR_GLASS)
     }
     /// The bar's glass over a window (no blur there).
     #[inline]
@@ -310,7 +317,8 @@ fn vol_icon(v: u32) -> &'static str {
     }
 }
 
-/// The Wi-Fi symbol for the connection, and whether there is one.
+/// The network's symbol (the Wi-Fi's strength, or a cable), and whether
+/// there is a connection.
 fn wifi_icon() -> (&'static str, bool) {
     match crate::net::wifi::status() {
         Some(s) if s.state == WifiState::Connected => {
@@ -323,8 +331,21 @@ fn wifi_icon() -> (&'static str, bool) {
             };
             (icon, true)
         }
-        _ => ("wifi", false),
+        s => match crate::net::wired() {
+            Some(w) if w.address.is_some() => ("ethernet", true),
+            Some(_) if s.is_none() => ("ethernet", false),
+            _ => ("wifi", false),
+        },
     }
+}
+
+/// What the short message of the bar says.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Said {
+    /// A notification came and "Non disturbare" kept it silent.
+    Silenced,
+    /// Alt+Shift changed the keyboard's alphabet.
+    Layout,
 }
 
 /// Which slider a drag moves.
@@ -332,6 +353,8 @@ fn wifi_icon() -> (&'static str, bool) {
 pub(super) enum Level {
     Volume,
     Brightness,
+    /// The keyboard's backlight (shown when a key changes it).
+    Keyboard,
 }
 
 /// What can be pressed on the bar (in its view's units) and round it.
@@ -480,8 +503,30 @@ struct Swell {
     shift: f32,
 }
 
+/// An icon of the dock held with the pointer.
+struct DockHeld {
+    item: DockItem,
+    /// Where it was pressed, on the screen.
+    from: (i32, i32),
+    /// The pointer from the icon's middle then, and the pointer now, in the
+    /// dock's units.
+    grab: (f32, f32),
+    at: (f32, f32),
+    /// It is being moved (else it is only pressed: let go, it opens).
+    moving: bool,
+    /// The entry of the app it would go before (None: after all of them).
+    before: Option<String>,
+}
+
+/// The icons that make room for a moved one slide there in this long.
+const DOCK_SLIDE_MS: u64 = 170;
+
 pub(super) struct Shell {
     pub bar: Bar,
+    dock_held: Option<DockHeld>,
+    /// The icons sliding to their new place: their window kind, how far it
+    /// was and when they left.
+    dock_slides: Vec<(String, f32, u64)>,
     /// The dock's wave (moved on as it is drawn).
     wave: Cell<Wave>,
     /// The dim over the desktop, the launchpad's veil, the dark screen of
@@ -514,6 +559,8 @@ pub(super) struct Shell {
     merge_at: u64,
     merge_from: Drop,
     level: Level,
+    /// What the bar's short message is about.
+    said: Said,
     /// The volume and the brightness last seen.
     pub levels: (u32, u32),
     pub battery: Option<(u8, bool)>,
@@ -637,6 +684,8 @@ impl Shell {
             folder_from: Rect::EMPTY,
             folder_top: 0,
             card_press: None,
+            dock_held: None,
+            dock_slides: Vec::new(),
             menu_folder: None,
             black: Tween::at(0.0, 500, LINEAR),
             painted: Cell::new(Rect::EMPTY),
@@ -650,6 +699,7 @@ impl Shell {
             merge_at: 0,
             merge_from: Drop::IN,
             level: Level::Volume,
+            said: Said::Silenced,
             levels: (crate::dev::audio::volume(), crate::gui::brightness()),
             battery: crate::acpi::power::battery(),
             battery_at: 0,
@@ -846,7 +896,7 @@ impl Desktop {
     }
 
     pub(super) fn damage_bar(&self, l: &mut Looper) {
-        l.damage(self.dock_zone());
+        l.damage_over(self.dock_zone());
         self.sh.painted.set(Rect::EMPTY);
     }
 
@@ -998,7 +1048,7 @@ impl Desktop {
     /// next to the gear.
     fn head_parts(&self, s: BarState, w: i32) -> Vec<(Part, Rect)> {
         let name = self.account_name();
-        let tw = text::width(Font::Strong16, &name).max(text::width(Font::Small, "Account di questo computer"));
+        let tw = justlang::raw(|| text::width(Font::Strong16, &name)).max(text::width(Font::Small, "Account di questo computer"));
         let mut v = alloc::vec![(Part::Account, Rect::new(0, 0, 6 + 44 + 12 + tw + 20, 56)), (Part::Gear, Rect::new(w - 56, 0, 56, 56))];
         if matches!(s, BarState::Control | BarState::Notes) {
             let g = Self::tabs_rect(w);
@@ -1110,13 +1160,13 @@ impl Desktop {
     fn after_go(&mut self, l: &mut Looper, was: BarState, now: u64) {
         let s = self.sh.bar.state;
         if self.sh.dim.set(now, if s.dims_desktop() { 1.0 } else { 0.0 }) {
-            l.damage(self.screen());
+            l.damage_over(self.screen());
         }
         if self.sh.lp.set(now, if s == BarState::Launch { 1.0 } else { 0.0 }) {
-            l.damage(self.screen());
+            l.damage_over(self.screen());
         }
         if s.hides_windows() != was.hides_windows() || s.is_cc() != was.is_cc() {
-            l.damage(self.screen());
+            l.damage_over(self.screen());
         }
         self.sh.hover = None;
         if s == BarState::Idle {
@@ -1232,7 +1282,7 @@ impl Desktop {
             MenuAct::FolderUnpin => self.unpin_folder(l, &name),
             _ => {}
         }
-        l.damage(self.screen());
+        l.damage_over(self.screen());
     }
 
     /// The system's menu, over the mark.
@@ -1481,7 +1531,7 @@ impl Desktop {
         } else {
             let q = text::fit(Font::Body, &self.sh.clip_query, f.right() - 14 - tx);
             text::draw(c, Font::Body, tx, ty, &q, th::white());
-            c.fill(Rect::new(tx + text::width(Font::Body, &q) + 1, f.y + 11, 2, f.h - 22), BRAND);
+            c.fill(Rect::new(tx + text::caret(Font::Body, &q, q.len()) + 1, f.y + 11, 2, f.h - 22), BRAND);
         }
         if self.sh.clips.is_empty() {
             let cy = f.bottom() + (CLIP_H - CLIP_FIELD.bottom() - 40) / 2;
@@ -1657,8 +1707,9 @@ impl Desktop {
                 return;
             }
             self.open_unlock(l);
-            // The key that woke it is the first of the PIN or the password.
-            if self.sh.bar.state != BarState::Unlock || !matches!(k.key, Key::Char(_)) {
+            // The key that woke it is the first of the PIN or the password;
+            // but the space bar, which many press only to wake it.
+            if self.sh.bar.state != BarState::Unlock || !matches!(k.key, Key::Char(c) if c != ' ') {
                 return;
             }
         }
@@ -1674,7 +1725,11 @@ impl Desktop {
         }
         if self.sh.pin_len > 0 {
             match k.key {
-                Key::Char(c) if c.is_ascii_digit() => self.pin_digit(l, Some(c as u8 - b'0')),
+                Key::Char(c) => {
+                    if let Some(d) = justgfx::rtl::latin_digit(c).to_digit(10) {
+                        self.pin_digit(l, Some(d as u8));
+                    }
+                }
                 Key::Backspace => self.pin_digit(l, None),
                 _ => {}
             }
@@ -1737,10 +1792,11 @@ impl Desktop {
     /// "Non disturbare" the bar only says that one came.
     pub(super) fn shell_notify(&mut self, l: &mut Looper, title: String, body: String, icon: String) {
         if self.quiet {
+            self.sh.said = Said::Silenced;
             self.transient(l, BarState::Silent, SILENT_MS);
             return;
         }
-        let app = apps::BUILT_IN.iter().find(|(_, _, i)| *i == icon).map_or("justOS", |(_, n, _)| n);
+        let app = apps::BUILT_IN.iter().find(|(_, _, i)| *i == icon).map_or("justOS", |(_, n, _)| justlang::app_name(n));
         if self.sh.queue.len() >= 5 {
             self.sh.queue.pop_front();
         }
@@ -1932,8 +1988,9 @@ impl Desktop {
             Level::Volume => crate::gui::change_volume(v.min(100)),
             Level::Brightness => {
                 crate::gui::set_brightness(v.clamp(20, 100));
-                l.damage(self.screen());
+                l.damage_over(self.screen());
             }
+            Level::Keyboard => crate::acpi::kbdlight::set_percent(v),
         }
         self.sh.levels = (crate::dev::audio::volume(), crate::gui::brightness());
         self.sh.level = lv;
@@ -1943,6 +2000,7 @@ impl Desktop {
     /// The pointer at (`x`, `y`) while dragging a slider of the bar.
     pub(super) fn slide(&mut self, l: &mut Looper, x: i32, y: i32) {
         match self.drag {
+            Some(Drag::Dock) => self.dock_drag(l, x, y),
             Some(Drag::Volume) | Some(Drag::Brightness) => {
                 let (p, lv) = if matches!(self.drag, Some(Drag::Volume)) {
                     (Part::Volume, Level::Volume)
@@ -2196,8 +2254,8 @@ impl Desktop {
             Part::Logo => self.toggle_launcher(l),
             Part::App(i) => {
                 if let Some(item) = self.bar_items().get(i).cloned() {
-                    self.bounce_icon(&item.kind);
-                    self.dock_press(l, &item);
+                    // It opens when it is let go, if it was not moved.
+                    self.dock_hold(i, item, x, y);
                 }
             }
             Part::NowPlaying => self.go(l, BarState::Music),
@@ -2212,6 +2270,12 @@ impl Desktop {
                 }
             }
             Part::Field => {}
+            // The cable has nothing to choose here: its page in Settings.
+            Part::Wifi | Part::WifiMore if crate::net::wifi::status().is_none() && crate::net::wired().is_some() => {
+                self.go(l, BarState::Idle);
+                apps::settings_at_wifi();
+                self.open_id(l, "settings");
+            }
             Part::Wifi => {
                 if Self::wifi_connected() {
                     crate::net::wifi::disconnect();
@@ -2381,7 +2445,7 @@ impl Desktop {
             Part::Found(i) => self.choose_found(l, i),
             Part::Dot(p) => {
                 self.sh.page = p;
-                l.damage(self.screen());
+                l.damage_over(self.screen());
             }
             // It opens when let go: dragged, it goes onto the desktop.
             Part::Folder(g) => self.sh.card_press = Some((g, x, y)),
@@ -2394,7 +2458,7 @@ impl Desktop {
                     } else {
                         self.pin_folder(l, &name);
                     }
-                    l.damage(self.screen());
+                    l.damage_over(self.screen());
                 }
             }
         }
@@ -2445,7 +2509,9 @@ impl Desktop {
                 self.go(l, back);
                 return true;
             }
-            if self.sh.fs.esc_exits(true) {
+            // A program that asked for the whole screen hears of it itself.
+            let bare = self.sh.fs.window.and_then(|id| self.window(id)).is_some_and(|w| w.app.bare());
+            if !bare && self.sh.fs.esc_exits(true) {
                 if let Some(id) = self.sh.fs.window {
                     self.full(l, id);
                 }
@@ -2484,7 +2550,7 @@ impl Desktop {
             }
         }
         self.clamp_page();
-        l.damage(self.screen());
+        l.damage_over(self.screen());
     }
 
     fn clamp_page(&mut self) {
@@ -2502,7 +2568,7 @@ impl Desktop {
                 let max = rows.div_ceil(f.cols).saturating_sub(f.rows);
                 let top = self.sh.folder_top as i32 + lines.signum();
                 self.sh.folder_top = (top.max(0) as usize).min(max);
-                l.damage(self.screen());
+                l.damage_over(self.screen());
                 true
             }
             BarState::Launch => {
@@ -2511,7 +2577,7 @@ impl Desktop {
                     self.sh.wheel_at = now;
                     self.sh.page = if lines > 0 { self.sh.page + 1 } else { self.sh.page.saturating_sub(1) };
                     self.clamp_page();
-                    l.damage(self.screen());
+                    l.damage_over(self.screen());
                 }
                 true
             }
@@ -2567,7 +2633,7 @@ impl Desktop {
             self.sh.hover = p;
             self.damage_bar(l);
             if self.sh.bar.state == BarState::Launch {
-                l.damage(self.screen());
+                l.damage_over(self.screen());
             }
         }
     }
@@ -2585,7 +2651,15 @@ impl Desktop {
     /// The apps the query matches (indices into the entries).
     fn lp_list(&self) -> Vec<usize> {
         let q = self.sh.query.trim();
-        (0..self.sh.entries.len()).filter(|&i| q.is_empty() || launchpad::matches(&self.sh.entries[i].name, q)).collect()
+        // The app's name as shown (in the system's language) or as it is.
+        let name = |i: usize| &self.sh.entries[i].name;
+        let by_name = |i: usize| q.is_empty() || launchpad::matches(name(i), q) || launchpad::matches(&justlang::tr(name(i)), q);
+        let by_word =
+            |i: usize| matches!(self.sh.entries[i].launch, Launch::App(id) if apps::keyword_matches(id, &q.to_lowercase()));
+        // Those found by their name first: Enter opens the first.
+        let mut out: Vec<usize> = (0..self.sh.entries.len()).filter(|&i| by_name(i)).collect();
+        out.extend((0..self.sh.entries.len()).filter(|&i| !by_name(i) && by_word(i)));
+        out
     }
 
     fn lp_open(&mut self, l: &mut Looper, i: usize) {
@@ -2776,7 +2850,7 @@ pub(super) fn library(entries: &[apps::Entry], recent: &[String]) -> Vec<(String
         }
         groups.sort_by(|a, b| launchpad::group_rank(&a.0).cmp(&launchpad::group_rank(&b.0)).then(a.0.cmp(&b.0)));
         let mut suggested: Vec<usize> = Vec::new();
-        let names = recent.iter().map(String::as_str).chain(["File", "Note", "Musica", "Foto", "Impostazioni"]);
+        let names = recent.iter().map(String::as_str).chain([justlang::app_name("File"), "Note", "Musica", "Foto", "Impostazioni"]);
         for n in names {
             if let Some(i) = entries.iter().position(|e| e.name == n) {
                 if !suggested.contains(&i) && suggested.len() < 4 {
@@ -2900,12 +2974,12 @@ impl Desktop {
         self.sh.folder_from = from;
         self.sh.folder_top = 0;
         self.sh.fold.set(ms(), 1.0);
-        l.damage(self.screen());
+        l.damage_over(self.screen());
     }
 
     fn close_folder(&mut self, l: &mut Looper) {
         self.sh.fold.set(ms(), 0.0);
-        l.damage(self.screen());
+        l.damage_over(self.screen());
     }
 
     fn launch_part(&self, x: i32, y: i32) -> Option<Part> {
@@ -2948,6 +3022,16 @@ impl Desktop {
 
     pub(super) fn shell_tick(&mut self, l: &mut Looper) {
         self.drop_watch(l);
+        if crate::acpi::kbdlight::take_changed() {
+            self.show_hud(l, Level::Keyboard);
+        }
+        if crate::dev::input::take_switched() {
+            self.sh.said = Said::Layout;
+            if !self.transient(l, BarState::Silent, SILENT_MS) {
+                // The password's field says it.
+                self.damage_bar(l);
+            }
+        }
         let now = ms();
         if self.sh.merge_at != 0 && self.merge_drop().is_none() {
             self.sh.merge_at = 0;
@@ -3037,8 +3121,10 @@ impl Desktop {
         self.bell_step(l);
         self.download_step(l);
         self.transfer_step(l);
-        if self.wave_moving() {
+        if self.wave_moving() || !self.sh.dock_slides.is_empty() {
             self.damage_bar(l);
+            let now = ms();
+            self.sh.dock_slides.retain(|s| now < s.2 + DOCK_SLIDE_MS);
         }
         self.pin_timers(l);
         self.ending_step(l);
@@ -3068,7 +3154,7 @@ impl Desktop {
         let now = ms();
         let busy = self.shell_moving();
         if self.sh.busy && !busy {
-            l.damage(self.screen());
+            l.damage_over(self.screen());
         }
         self.sh.busy = busy;
         if self.sh.bar.moving(now)
@@ -3086,18 +3172,18 @@ impl Desktop {
             || self.sh.veil.moving(now)
             || self.sh.fold.moving(now)
         {
-            l.damage(self.screen());
+            l.damage_over(self.screen());
         }
         // The folder shut: gone.
         if self.sh.folder.is_some() && self.sh.fold.target() <= 0.0 && !self.sh.fold.moving(now) {
             self.sh.folder = None;
-            l.damage(self.screen());
+            l.damage_over(self.screen());
         }
         if self.sh.bar.state == BarState::Launch && apps::search::searching(&self.sh.index) {
             let more = apps::search::step(&mut self.sh.index);
             if !more.is_empty() || !apps::search::searching(&self.sh.index) {
                 self.sh.found.extend(more);
-                l.damage(self.screen());
+                l.damage_over(self.screen());
             }
         }
         self.pin_timers(l);
@@ -3180,6 +3266,9 @@ impl Desktop {
         let (sh, _) = text::metrics(Font::Small);
         for (i, r) in self.lp_found_rows().into_iter().enumerate() {
             let f = &self.sh.found[i];
+            let section = justlang::tr(f.section).into_owned();
+            // Files: the user's names and words, drawn as they are.
+            let _raw = matches!(f.section, "File" | "Contenuto").then(justlang::Raw::begin);
             let bg = if hover == Some(Part::Found(i)) { 0x40FF_FFFF } else { 0x26FF_FFFF };
             c.fill_round(r, 14, fade(bg, a8));
             res::draw_icon_faded(c, f.icon, 26, r.x + 12, r.y + 9, a8);
@@ -3194,9 +3283,9 @@ impl Desktop {
                     text::draw(c, Font::Strong, x, ny, &name, fade(th::white(), a8));
                 }
             }
-            let detail = text::fit(Font::Small, &f.detail, r.right() - 14 - (x + nw + 12) - text::width(Font::Small, f.section) - 12);
+            let detail = text::fit(Font::Small, &f.detail, r.right() - 14 - (x + nw + 12) - text::width(Font::Small, &section) - 12);
             text::draw(c, Font::Small, x + nw + 12, r.y + (r.h - sh) / 2, &detail, fade(th::t2(), a8));
-            text::draw_right(c, Font::Small, r.right() - 14, r.y + (r.h - sh) / 2, f.section, fade(th::t3(), a8));
+            text::draw_right(c, Font::Small, r.right() - 14, r.y + (r.h - sh) / 2, &section, fade(th::t3(), a8));
         }
         let page = self.sh.page;
         for (i, d) in self.lp_dots().into_iter().enumerate() {
@@ -3755,7 +3844,7 @@ impl Desktop {
         layer.fill_circle(av.right() - 5, av.bottom() - 5, 8, 0xFF16_161A);
         layer.fill_circle(av.right() - 5, av.bottom() - 5, 6, GREEN);
         let tx = av.right() + 12;
-        text::draw(&mut layer, Font::Strong16, tx, 9, &name, th::white());
+        justlang::raw(|| text::draw(&mut layer, Font::Strong16, tx, 9, &name, th::white()));
         text::draw(&mut layer, Font::Small, tx, 31, "Account di questo computer", th::t2());
         let hot = |p: Part| self.sh.hover == Some(p);
         if hot(Part::Gear) {
@@ -3822,12 +3911,17 @@ impl Desktop {
             BarState::Hud => self.draw_hud(c, o),
             BarState::Notify => self.draw_note(c, o),
             BarState::Silent => {
+                let (icon, said) = match self.sh.said {
+                    Said::Silenced => ("moon", "Notifica silenziata"),
+                    Said::Layout if crate::dev::input::layout().latin() => ("keyboard", "Tastiera inglese"),
+                    Said::Layout => ("keyboard", "Tastiera persiana"),
+                };
                 let (h, _) = text::metrics(Font::Title15);
-                let w = 30 + 10 + text::width(Font::Title15, "Notifica silenziata");
+                let w = 30 + 10 + text::width(Font::Title15, said);
                 let x = o.0 + (300 - w) / 2;
                 c.fill_circle(x + 15, o.1 + 28, 15, th::white());
-                icons::centered(c, "moon", 16, x + 15, o.1 + 28, th::ink());
-                text::draw(c, Font::Title15, x + 40, o.1 + (56 - h) / 2, "Notifica silenziata", th::white());
+                icons::centered(c, icon, 16, x + 15, o.1 + 28, th::ink());
+                text::draw(c, Font::Title15, x + 40, o.1 + (56 - h) / 2, said, th::white());
             }
             BarState::Music => {
                 // On its own dark violet, whatever the theme.
@@ -3885,8 +3979,13 @@ impl Desktop {
             c.fill(Rect::new(o.0 + x + round(s), o.1 + 16, 1, 36), th::sep());
         }
         let items = self.bar_items();
+        let held = self.dock_held();
         for (i, r) in lay.apps.iter().enumerate() {
             let Some(item) = items.get(i) else { break };
+            if held.is_some_and(|h| h.item.kind == item.kind) {
+                continue;
+            }
+            let r = &r.offset(self.dock_slide(&item.kind), 0);
             let mut dy = 0;
             if let Some((kind, a)) = &self.bounce {
                 if *kind == item.kind {
@@ -3937,6 +4036,15 @@ impl Desktop {
             icons::draw(c, name, *size, x, sr.y + (sr.h - size) / 2, *col);
             x += size + 12;
         }
+        // The one held is over all the others, a little bigger, under the
+        // pointer (as far as the dock's drawing reaches).
+        if let Some(h) = held {
+            const SIZE: i32 = TILE + 8;
+            let half = SIZE as f32 / 2.0;
+            let x = (h.at.0 - h.grab.0).clamp(half, lay.status.right() as f32 - half) - half;
+            let y = (h.at.1 - h.grab.1 - half).clamp(-18.0, (DOCK_PAD + TILE - SIZE) as f32);
+            res::draw_icon_resampled(c, &h.item.icon, big, (x * 256.0) as i32 + o.0 * 256, (y * 256.0) as i32 + o.1 * 256, SIZE * 256);
+        }
     }
 
     /// Four bars going up and down while the song plays.
@@ -3966,8 +4074,12 @@ impl Desktop {
             text::draw(c, Font::Text17, x + 3, y, "Cerca app", th::t3());
             0
         } else {
-            let shown = text::fit(Font::Text17, q, max);
-            text::draw(c, Font::Text17, x, y, &shown, th::white())
+            // What was typed, as it is.
+            justlang::raw(|| {
+                let shown = text::fit(Font::Text17, q, max);
+                text::draw(c, Font::Text17, x, y, &shown, th::white());
+                text::caret(Font::Text17, &shown, shown.len())
+            })
         };
         c.fill(Rect::new(x + w + 1, o.1 + 20, 2, 20), th::white());
         let kr = Rect::new(o.0 + 540 - 18 - kw, o.1 + 18, kw, 24);
@@ -3982,10 +4094,12 @@ impl Desktop {
         let w = jbar::LOCK_W as i32;
         Self::avatar(c, Rect::new(o.0 + 10, o.1 + 10, 44, 44), &name, Font::Strong18);
         icons::draw(c, "lock", 18, o.0 + 68, o.1 + 23, th::white());
-        let hint = if settings::has_password() { "premi un tasto per sbloccare" } else { "premi un tasto per entrare" };
+        let hint = justlang::tr(if settings::has_password() { "premi un tasto per sbloccare" } else { "premi un tasto per entrare" });
         let sep = self.draw_lock_status(c, o, w);
         let (h, _) = text::metrics(Font::Text17);
         let line = format!("{name} · {hint}");
+        // The name as written, the hint already in the language.
+        let _raw = justlang::Raw::begin();
         let shown = text::fit(Font::Text17, &line, sep - 96 - 16);
         text::draw(c, Font::Text17, o.0 + 96, o.1 + (64 - h) / 2, &shown, th::white());
     }
@@ -3998,7 +4112,7 @@ impl Desktop {
         let pw = pct.as_ref().map_or(0, |p| 6 + text::width(Font::Label13, p));
         let right = w - 22;
         let x = right - 18 - pw;
-        icons::draw(c, if on { wifi } else { "wifi-off" }, 18, o.0 + x, o.1 + 23, if on { th::white() } else { th::t2() });
+        icons::draw(c, if on || wifi != "wifi" { wifi } else { "wifi-off" }, 18, o.0 + x, o.1 + 23, if on { th::white() } else { th::t2() });
         if let Some(p) = &pct {
             let (h, _) = text::metrics(Font::Label13);
             text::draw(c, Font::Label13, o.0 + x + 24, o.1 + (64 - h) / 2, p, th::t2());
@@ -4027,7 +4141,7 @@ impl Desktop {
         };
         let nx = o.0 + 66;
         let nw = UNLOCK_FIELD_X - 66 - 10;
-        text::draw(c, Font::Strong15, nx, o.1 + 13, &text::fit(Font::Strong15, &name, nw), th::white());
+        justlang::raw(|| text::draw(c, Font::Strong15, nx, o.1 + 13, &text::fit(Font::Strong15, &name, nw), th::white()));
         text::draw(c, Font::Label13, nx, o.1 + 34, &text::fit(Font::Label13, msg, nw), col);
         self.draw_lock_status(c, o, w);
         // The shake of a wrong PIN or password.
@@ -4077,11 +4191,18 @@ impl Desktop {
             text::draw(c, Font::Body, tx, f.y + (f.h - text::metrics(Font::Body).0) / 2, "Scrivi la password", th::t3());
             0
         } else {
-            let shown = text::fit(Font::Text17, &dots, f.w - 40);
+            let shown = text::fit(Font::Text17, &dots, f.w - 40 - 28);
             text::draw(c, Font::Text17, tx, f.y + (f.h - h) / 2, &shown, th::white())
         };
         if self.sh.ok_at == 0 {
             c.fill(Rect::new(tx + w + if w > 0 { 2 } else { -2 }, f.y + 12, 2, 20), th::white());
+        }
+        // Which alphabet the hidden letters are of, for who has two
+        // (Alt+Shift).
+        if !crate::dev::input::chosen_layout().latin() {
+            let now = if crate::dev::input::layout().latin() { "EN" } else { "فا" };
+            let y = f.y + (f.h - text::metrics(Font::Strong).0) / 2;
+            justlang::raw(|| text::draw_right(c, Font::Strong, f.right() - 16, y, now, th::t2()));
         }
         // The arrow.
         let a = Rect::new(o.0 + UNLOCK_FIELD_X + UNLOCK_FIELD_W + 8, o.1 + 10, 44, 44);
@@ -4104,13 +4225,25 @@ impl Desktop {
         let [r0, r1, r2] = CC_ROWS;
         // The three switches: a round badge, white with a dark symbol when on.
         let wifi = crate::net::wifi::status();
-        let wifi_on = wifi.as_ref().is_some_and(|s| s.state == WifiState::Connected);
+        // Without a Wi-Fi adapter the tile is the cable's, if there is one.
+        let wired = if wifi.is_none() { crate::net::wired() } else { None };
+        let wifi_on = match &wired {
+            Some(w) => w.address.is_some(),
+            None => wifi.as_ref().is_some_and(|s| s.state == WifiState::Connected),
+        };
+        let wired_sub = wired.as_ref().map(|w| match w.address {
+            Some(a) => format!("{a}"),
+            None if w.link => String::from("Connessione…"),
+            None => String::from("Cavo scollegato"),
+        });
+        let (net_icon, net_name) = if wired.is_some() { ("ethernet", "Ethernet") } else { ("wifi", "Wi-Fi") };
         let wifi_sub = match &wifi {
             Some(s) if s.state == WifiState::Connected => s.ssid.clone(),
             Some(s) if s.state != WifiState::Idle => s.text(),
             Some(_) => String::from("Non connesso"),
             None => String::from("Nessun adattatore"),
         };
+        let wifi_sub = wired_sub.unwrap_or(wifi_sub);
         let bt = crate::bt::adapter();
         let bt_on = bt.as_ref().is_some_and(|b| b.2);
         let bt_sub = match &bt {
@@ -4120,7 +4253,7 @@ impl Desktop {
         };
         let quiet_sub = String::from(if self.quiet { "Attivo" } else { "Spento" });
         let tiles = [
-            (Part::Wifi, Rect::new(c0.0, r0.0, c0.1, r0.1), [o_, i_, i_, i_], "wifi", "Wi-Fi", wifi_sub, wifi_on, Some(Part::WifiMore)),
+            (Part::Wifi, Rect::new(c0.0, r0.0, c0.1, r0.1), [o_, i_, i_, i_], net_icon, net_name, wifi_sub, wifi_on, Some(Part::WifiMore)),
             (Part::Bt, Rect::new(c0.0, r1.0, c0.1, r1.1), [i_; 4], "bt", "Bluetooth", bt_sub, bt_on, Some(Part::BtMore)),
             (Part::Quiet, Rect::new(c0.0, r2.0, c0.1, r2.1), [i_, i_, i_, o_], "moon", "Non disturbare", quiet_sub, self.quiet, None),
         ];
@@ -4488,7 +4621,7 @@ impl Desktop {
                     "Nessun adattatore Bluetooth"
                 }
             } else if wifi {
-                "Nessuna rete trovata"
+                crate::net::wifi::nothing_heard()
             } else if !on {
                 "Il Bluetooth è disattivato"
             } else {
@@ -4531,6 +4664,7 @@ impl Desktop {
         let (value, icon) = match self.sh.level {
             Level::Volume => (v, vol_icon(v)),
             Level::Brightness => (b, "sun"),
+            Level::Keyboard => (crate::acpi::kbdlight::percent(), "keyboard"),
         };
         icons::draw(c, icon, 20, o.0 + 24, o.1 + 24, th::white());
         // just UI's slider: white on a track of white at 10%.
@@ -5168,6 +5302,108 @@ impl Desktop {
         w
     }
 
+    /// Dock icon `i` pressed at (`x`, `y`).
+    fn dock_hold(&mut self, i: usize, item: DockItem, x: i32, y: i32) {
+        let at = self.dock_point(x, y);
+        let r = self.idle_layout().apps.get(i).copied().unwrap_or_default();
+        let grab = (at.0 - (r.x + r.w / 2) as f32, at.1 - (r.y + r.h / 2) as f32);
+        self.sh.dock_held = Some(DockHeld { item, from: (x, y), grab, at, moving: false, before: None });
+        self.sh.dock_slides.clear();
+        self.drag = Some(Drag::Dock);
+    }
+
+    /// A point of the screen in the dock's units.
+    fn dock_point(&self, x: i32, y: i32) -> (f32, f32) {
+        let (ox, oy, k) = self.view_place(BarState::Idle, self.sh.bar.final_geometry(), 1.0);
+        ((x as f32 - ox) / k, (y as f32 - oy) / k)
+    }
+
+    /// The icon being moved, if one is.
+    fn dock_held(&self) -> Option<&DockHeld> {
+        self.sh.dock_held.as_ref().filter(|h| h.moving && matches!(self.drag, Some(Drag::Dock)))
+    }
+
+    /// The app being moved in the dock and the entry it would go before.
+    pub(super) fn dock_moving(&self) -> Option<(&DockItem, Option<&str>)> {
+        self.dock_held().map(|h| (&h.item, h.before.as_deref()))
+    }
+
+    /// The pointer moved with an icon of the dock held.
+    fn dock_drag(&mut self, l: &mut Looper, x: i32, y: i32) {
+        let at = self.dock_point(x, y);
+        let Some(h) = &mut self.sh.dock_held else { return };
+        h.at = at;
+        if !h.moving {
+            if (x - h.from.0).abs() <= 6 && (y - h.from.1).abs() <= 6 {
+                return;
+            }
+            // What cannot be kept in the dock (the bin, a program without
+            // a file) has no other place: it stays pressed.
+            let item = h.item.clone();
+            let Some(pin) = self.pin_key(&item) else { return };
+            let old = self.pinned.iter().map(|d| d.pin.as_str()).skip_while(|p| *p != pin).nth(1).map(String::from);
+            if let Some(h) = &mut self.sh.dock_held {
+                h.item.pin = pin;
+                h.before = old;
+                h.moving = true;
+            }
+            self.wave_pointer(l, x, y);
+        }
+        // Its place among the others kept there.
+        let Some(h) = self.sh.dock_held.as_ref() else { return };
+        let others: Vec<String> = self.pinned.iter().filter(|d| d.id != "launcher" && d.pin != h.item.pin).map(|d| d.pin.clone()).collect();
+        let first = self.idle_layout().apps.first().map_or(0, |r| r.x + r.w / 2);
+        let to = justshell::dock::place(round(h.at.0 - h.grab.0), first, TILE + TILE_GAP, others.len());
+        let before = others.get(to).cloned();
+        if before != h.before {
+            let was = self.dock_places();
+            if let Some(h) = &mut self.sh.dock_held {
+                h.before = before;
+            }
+            let now = ms();
+            let slides = self.dock_places().into_iter().filter_map(|(kind, x)| {
+                let old = was.iter().find(|(k, _)| *k == kind)?.1;
+                (old != x).then_some((kind, (old - x) as f32, now))
+            });
+            self.sh.dock_slides = if justshell::anim::reduced() { Vec::new() } else { slides.collect() };
+        }
+        self.damage_bar(l);
+    }
+
+    /// Where each app's icon is seen now, by its window kind.
+    fn dock_places(&self) -> Vec<(String, i32)> {
+        let lay = self.idle_layout();
+        self.bar_items().into_iter().zip(&lay.apps).map(|(d, r)| (d.kind.clone(), r.x + self.dock_slide(&d.kind))).collect()
+    }
+
+    /// How far the icon of `kind` still is from its place.
+    fn dock_slide(&self, kind: &str) -> i32 {
+        let Some((_, from, at)) = self.sh.dock_slides.iter().find(|s| s.0 == kind) else { return 0 };
+        let left = 1.0 - (ms().saturating_sub(*at) as f32 / DOCK_SLIDE_MS as f32).min(1.0);
+        round(from * left * left)
+    }
+
+    /// The icon held was let go (`keep`), or Esc put it back: it opens if
+    /// it was only pressed, else it stays where it was brought.
+    pub(super) fn dock_drop(&mut self, l: &mut Looper, keep: bool) {
+        self.damage_bar(l);
+        self.sh.dock_slides.clear();
+        let Some(h) = self.sh.dock_held.take().filter(|_| keep && !self.sh.locked) else { return };
+        if !h.moving {
+            self.bounce_icon(&h.item.kind);
+            self.dock_press(l, &h.item);
+            return;
+        }
+        let list: Vec<String> = self.pinned.iter().map(|d| d.pin.clone()).collect();
+        let new = justshell::dock::reorder(&list, &h.item.pin, h.before.as_deref());
+        if new != list {
+            settings::update(|s| s.dock = Some(new));
+            self.reload_pinned(l);
+        }
+        let (x, y) = self.mouse;
+        self.wave_pointer(l, x, y);
+    }
+
     /// The wave still moving (to draw again).
     fn wave_moving(&self) -> bool {
         let w = self.sh.wave.get();
@@ -5179,7 +5415,12 @@ impl Desktop {
     /// the wave its place; elsewhere the wave sinks.
     fn wave_pointer(&mut self, l: &mut Looper, x: i32, y: i32) {
         let mut w = self.sh.wave.get();
-        let target = if self.sh.bar.state == BarState::Idle && !self.bar_hidden() && self.carry.is_none() {
+        let target = if self.sh.bar.state == BarState::Idle
+            && !self.bar_hidden()
+            && self.carry.is_none()
+            && self.dock_moving().is_none()
+            && !justshell::anim::reduced()
+        {
             let g = self.sh.bar.final_geometry();
             let bar = self.geom_rect(g);
             let grow = (TILE as f32 * (ZOOM - 1.0) * g.k) as i32;

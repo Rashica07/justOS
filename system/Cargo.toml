@@ -3,7 +3,7 @@ resolver = "2"
 members = ["kernel", "libs/*", "drivers/*", "apps/*", "store/*"]
 
 [workspace.package]
-version = "0.18.0"
+version = "0.23.0"
 edition = "2021"
 publish = false
 authors = ["Matthias Peterlini"]
@@ -11,31 +11,45 @@ authors = ["Matthias Peterlini"]
 [workspace.dependencies]
 justdk = { path = "libs/justdk" }
 justfs = { path = "libs/justfs" }
+justfont = { path = "libs/justfont" }
 justgfx = { path = "libs/justgfx" }
+justpage = { path = "libs/justpage" }
 justimage = { path = "libs/justimage" }
 justmath = { path = "libs/justmath" }
 justtls = { path = "libs/justtls" }
 justzip = { path = "libs/justzip" }
+justhttp = { path = "libs/justhttp" }
 justjson = { path = "libs/justjson" }
+justtorrent = { path = "libs/justtorrent" }
 justui = { path = "libs/justui" }
 justdrv = { path = "libs/justdrv" }
 justrt = { path = "libs/justrt" }
+justjs = { path = "libs/justjs" }
+justwebp = { path = "libs/justwebp" }
 justusb = { path = "libs/justusb" }
 justvirtio = { path = "libs/justvirtio" }
+justscsi = { path = "libs/justscsi" }
 justdex = { path = "libs/justdex" }
+justaudio = { path = "libs/justaudio" }
+justmedia = { path = "libs/justmedia" }
+justconv = { path = "libs/justconv" }
 justaml = { path = "libs/justaml" }
 justdeb = { path = "libs/justdeb" }
 justwifi = { path = "libs/justwifi" }
 justshell = { path = "libs/justshell" }
 justsbc = { path = "libs/justsbc" }
 justkit = { path = "libs/justkit" }
+justlang = { path = "libs/justlang" }
 justsetup = { path = "libs/justsetup" }
 # justScript (scripts/sync-justscript.sh).
 arcc-core = { path = "libs/arcc-core" }
 arc-vm = { path = "libs/arc-vm" }
 justfat = { path = "libs/justfat" }
+justext = { path = "libs/justext" }
 justntfs = { path = "libs/justntfs" }
 justi2c = { path = "libs/justi2c" }
+justnic = { path = "libs/justnic" }
+justpart = { path = "libs/justpart" }
 
 [workspace.lints.rust]
 rust_2018_idioms = { level = "warn", priority = -1 }

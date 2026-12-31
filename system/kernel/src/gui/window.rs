@@ -39,6 +39,10 @@ pub struct Shared {
     size: (i32, i32),
     /// The sidebar's pane, in units (0: one pane; `WIN_SIDEBAR`).
     sidebar: i32,
+    /// It asked for the whole screen (`WIN_FULL`), and the desktop is still
+    /// to do so.
+    full: bool,
+    full_asked: bool,
     /// The menus of its title row (`WIN_MENU`).
     menus: Vec<super::wm::Menu>,
     resizable: bool,
@@ -56,12 +60,14 @@ pub struct Shared {
     /// Files may be dropped on it; the last ones dropped.
     drops: bool,
     dropped: Vec<String>,
+    /// When the user last clicked or typed in it, in milliseconds.
+    used: u64,
 }
 
 type Handle = Arc<Mutex<Shared>>;
 
 /// Windows by handle (handles are global; each belongs to one process).
-static WINDOWS: IrqLock<Vec<(u64, Handle)>> = IrqLock::new(Vec::new());
+static WINDOWS: Mutex<Vec<(u64, Handle)>> = Mutex::new(Vec::new());
 static NEXT: IrqLock<u64> = IrqLock::new(1);
 /// Windows created since the desktop last looked.
 static NEW: IrqLock<Vec<Handle>> = IrqLock::new(Vec::new());
@@ -108,6 +114,8 @@ pub fn create(pid: u32, title: &str, w: i32, h: i32, flags: u64) -> Result<u64, 
         icon,
         size: (w, h),
         sidebar: 0,
+        full: false,
+        full_asked: false,
         menus: Vec::new(),
         resizable: flags & sys::WIN_RESIZABLE != 0,
         frame: Canvas::new_layer(w, h),
@@ -119,6 +127,7 @@ pub fn create(pid: u32, title: &str, w: i32, h: i32, flags: u64) -> Result<u64, 
         ended: false,
         drops: flags & sys::WIN_DROPS != 0,
         dropped: Vec::new(),
+        used: 0,
     };
     let arc = Arc::new(Mutex::new(shared));
     WINDOWS.lock().push((handle, arc.clone()));
@@ -225,6 +234,19 @@ pub fn set_sidebar(pid: u32, handle: u64, width: u64) -> Result<(), sys::Error> 
     Ok(())
 }
 
+/// `WIN_FULL`: the whole screen for the content, or back.
+pub fn set_full(pid: u32, handle: u64, on: bool) -> Result<(), sys::Error> {
+    let win = get(handle, pid).ok_or(sys::Error::BadHandle)?;
+    let mut s = win.lock();
+    if s.full != on {
+        (s.full, s.full_asked) = (on, true);
+        s.generation += 1;
+    }
+    drop(s);
+    crate::dev::input::wake_gui_soon();
+    Ok(())
+}
+
 /// `WIN_MENU`: the menus of the window's title row, from their text (see
 /// the call's description).
 pub fn set_menus(pid: u32, handle: u64, text: &str) -> Result<(), sys::Error> {
@@ -280,6 +302,16 @@ pub fn process_ended(pid: u32) -> bool {
         }
     });
     any
+}
+
+/// Whether the user has just clicked or typed in a window of a process: what
+/// it then asks for (the clipboard) is the user's doing.
+pub fn just_used(pid: u32) -> bool {
+    let now = crate::time::uptime_ms();
+    WINDOWS.lock().iter().any(|(_, w)| {
+        let w = w.lock();
+        w.pid == pid && w.used > 0 && now - w.used.min(now) < 5000
+    })
 }
 
 /// The title of a process's first window (to name it in messages).
@@ -354,6 +386,9 @@ impl UserWindow {
                     }
                 }
             }
+            if matches!(ev[0], sys::WIN_EV_KEY | sys::WIN_EV_PRESS | sys::WIN_EV_MENU) {
+                s.used = crate::time::uptime_ms();
+            }
             s.events.push_back(ev);
         }
         drop(s);
@@ -387,13 +422,21 @@ impl App for UserWindow {
         self.shared.lock().resizable
     }
 
+    fn bare(&self) -> bool {
+        self.shared.lock().full
+    }
+
+    fn take_full(&mut self) -> Option<bool> {
+        let mut s = self.shared.lock();
+        core::mem::take(&mut s.full_asked).then_some(s.full)
+    }
+
     fn sidebar(&self) -> i32 {
         self.shared.lock().sidebar
     }
 
     fn draw(&mut self, c: &mut Canvas, area: Rect, _blur: &Canvas, _focused: bool) {
         let mut s = self.shared.lock();
-        self.seen = s.generation;
         let (w, h) = (area.w, area.h);
         let k = c.scale();
         if s.area != (w, h) || s.scale != k {
@@ -464,6 +507,11 @@ impl App for UserWindow {
         false
     }
 
+    fn hscroll(&mut self, cols: i32) -> bool {
+        self.push([sys::WIN_EV_SCROLL, 0, cols as i64 as u64, 0]);
+        false
+    }
+
     /// Files dropped on a program that takes them: it may now read them
     /// (folders are left out), and hears of them with `WIN_EV_DROP`.
     fn drop_files(&mut self, paths: &[String], x: i32, y: i32, _area: Rect) -> Option<Action> {
@@ -501,6 +549,17 @@ impl App for UserWindow {
         true
     }
 
+    // Seen here and not when drawn: a part drawn for another reason (a
+    // widget under the window) would leave the rest on the frame before.
+    fn frame_part(&mut self, area: Rect) -> Rect {
+        self.seen = self.shared.lock().generation;
+        area
+    }
+
+    fn drawn_in_parts(&self) -> bool {
+        true
+    }
+
     fn close(&mut self) {
         let pid = {
             let mut s = self.shared.lock();
@@ -509,9 +568,22 @@ impl App for UserWindow {
         };
         EVENTS.notify_all();
         // A program that does not close by itself is stopped.
+        let shared = self.shared.clone();
         crate::task::spawn("close", move || {
             crate::task::sleep_ms(2000);
-            crate::user::kill(pid);
+            let kill = {
+                let wins = WINDOWS.lock();
+                !shared.lock().ended
+                    && !wins.iter().any(|(_, w)| {
+                        !Arc::ptr_eq(w, &shared) && {
+                            let s = w.lock();
+                            s.pid == pid && !s.ended
+                        }
+                    })
+            };
+            if kill {
+                crate::user::kill(pid);
+            }
         });
     }
 

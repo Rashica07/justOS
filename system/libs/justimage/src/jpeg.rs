@@ -169,8 +169,54 @@ struct Comp {
     ta: usize,
 }
 
-/// The size in a JPEG's frame header.
+/// How the camera was held, as the file's Exif data says (1 to 8, see
+/// [`edit::oriented`](crate::edit::oriented)): phones write the pixels as
+/// the sensor gives them and leave the turning to who shows them.
+fn orientation(d: &[u8]) -> u8 {
+    fn find(d: &[u8]) -> Option<u8> {
+        let mut i = 2;
+        while *d.get(i)? == 0xFF {
+            let m = *d.get(i + 1)?;
+            if matches!(m, 0xDA | 0xD9) {
+                return None;
+            }
+            let len = u16::from_be_bytes([*d.get(i + 2)?, *d.get(i + 3)?]) as usize;
+            let seg = d.get(i + 4..i + 2 + len)?;
+            if let (0xE1, Some(tiff)) = (m, seg.strip_prefix(b"Exif\0\0")) {
+                return tag(tiff);
+            }
+            i += 2 + len;
+        }
+        None
+    }
+    /// Tag 0x0112 of the first directory of a TIFF file.
+    fn tag(t: &[u8]) -> Option<u8> {
+        let little = t.starts_with(b"II");
+        let u16_at = |o: usize| {
+            let b = [*t.get(o)?, *t.get(o + 1)?];
+            Some(if little { u16::from_le_bytes(b) } else { u16::from_be_bytes(b) } as usize)
+        };
+        let (lo, hi) = if little { (4, 6) } else { (6, 4) };
+        let dir = u16_at(lo)? | u16_at(hi)? << 16;
+        let entry = (0..u16_at(dir)?).map(|k| dir + 2 + k * 12).find(|&e| u16_at(e) == Some(0x0112))?;
+        u16_at(entry + 8).filter(|v| (1..=8).contains(v)).map(|v| v as u8)
+    }
+    find(d).unwrap_or(1)
+}
+
+/// The size of the picture as it is shown.
 pub fn size(d: &[u8]) -> Option<(u32, u32)> {
+    let (w, h) = frame_size(d)?;
+    Some(if orientation(d) >= 5 { (h, w) } else { (w, h) })
+}
+
+/// The picture, turned upright.
+pub fn decode(d: &[u8]) -> Option<Canvas> {
+    decode_frame(d).map(|img| crate::edit::oriented(img, orientation(d)))
+}
+
+/// The size in a JPEG's frame header.
+fn frame_size(d: &[u8]) -> Option<(u32, u32)> {
     let mut i = 2;
     while i + 4 <= d.len() {
         if d[i] != 0xFF {
@@ -192,7 +238,7 @@ pub fn size(d: &[u8]) -> Option<(u32, u32)> {
     None
 }
 
-pub fn decode(d: &[u8]) -> Option<Canvas> {
+fn decode_frame(d: &[u8]) -> Option<Canvas> {
     let mut q = [[1u16; 64]; 4];
     // The tables of the standard (K.3) until the file brings its own:
     // Motion JPEG from webcams leaves them out.
@@ -635,5 +681,50 @@ fn idct(d: &[i32; 64], out: &mut [u8], stride: usize) {
         o[5] = c(x2 - t1);
         o[3] = c(x3 + t0);
         o[4] = c(x3 - t0);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A JPEG of 32 x 16, its left half white, with Exif data that says `o`.
+    fn held(o: u8, little: bool) -> Vec<u8> {
+        let px: Vec<u32> = (0..32 * 16).map(|i| if i % 32 < 16 { 0xFF_FFFF } else { 0 }).collect();
+        let plain = crate::encode_jpeg(&px, 32, 16, 32, 90);
+        let tiff: Vec<u8> = if little {
+            [&b"II*\0\x08\0\0\0\x02\0"[..], &[0, 1, 3, 0, 1, 0, 0, 0, 9, 0, 0, 0], &[0x12, 1, 3, 0, 1, 0, 0, 0, o, 0, 0, 0], &[0; 4]]
+                .concat()
+        } else {
+            [&b"MM\0*\0\0\0\x08\0\x01"[..], &[1, 0x12, 0, 3, 0, 0, 0, 1, 0, o, 0, 0], &[0; 4]].concat()
+        };
+        let len = (tiff.len() + 8) as u16;
+        [&plain[..2], &[0xFF, 0xE1], &len.to_be_bytes(), b"Exif\0\0", &tiff, &plain[2..]].concat()
+    }
+
+    #[test]
+    fn photos_are_turned_as_the_phone_was_held() {
+        for little in [true, false] {
+            // (orientation, size, is the first pixel white, is the last)
+            for (o, size_, first, last) in [
+                (1, (32, 16), true, false),
+                (3, (32, 16), false, true),
+                (6, (16, 32), true, false),
+                (8, (16, 32), false, true),
+                (0, (32, 16), true, false),
+            ] {
+                let file = held(o, little);
+                assert_eq!(size(&file), Some(size_), "{o}");
+                let c = decode(&file).expect("decodes");
+                assert_eq!((c.w as u32, c.h as u32), size_, "{o}");
+                let white = |p: u32| p & 0xFF > 128;
+                assert_eq!((white(c.px[0]), white(c.px[c.px.len() - 1])), (first, last), "{o}");
+            }
+        }
+        // Cut short anywhere, it is no reason to stop.
+        let file = held(6, true);
+        for n in 0..60 {
+            orientation(&file[..n]);
+        }
     }
 }

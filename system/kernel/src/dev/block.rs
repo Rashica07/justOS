@@ -6,12 +6,17 @@
 //! layer right away, so volumes mount by themselves.
 
 use crate::sync::{IrqLock, Mutex};
+use alloc::collections::BTreeSet;
 use alloc::string::String;
 use alloc::sync::Arc;
 use alloc::vec;
 use alloc::vec::Vec;
 use core::sync::atomic::{AtomicU64, Ordering};
-use justdk::{BlockDesc, Status, BLOCK_READONLY, BLOCK_REMOVABLE, E_INVAL, E_IO, OK};
+use justdk::{BlockDesc, BlockDiscard, Status, BLOCK_READONLY, BLOCK_REMOVABLE, E_INVAL, E_IO, OK};
+use justpart::{Copy, Kind, Table};
+
+/// See [`Disk::units_per_sector`].
+const UNIT: usize = 512;
 
 pub struct Disk {
     pub name: String,
@@ -26,6 +31,8 @@ pub struct Disk {
     /// Partition type ("JustFS", "FAT32", GUID...) for partitions.
     pub kind: String,
     desc: *const BlockDesc,
+    /// Set on the whole disk by a driver that can TRIM.
+    discard: IrqLock<Option<BlockDiscard>>,
     io: Mutex<()>,
     gone: IrqLock<bool>,
     /// Bytes read and written since it came (on the whole disk, for its
@@ -57,6 +64,13 @@ impl Disk {
         }
     }
 
+    /// Whether `self` and `other` share sectors: the same disk, a disk and
+    /// one of its partitions, or partitions that overlap.
+    pub fn overlaps(&self, other: &Disk) -> bool {
+        let ((a, a0), (b, b0)) = (self.whole(), other.whole());
+        core::ptr::eq(a, b) && a0 < b0.saturating_add(other.sectors) && b0 < a0.saturating_add(self.sectors)
+    }
+
     /// Reads `buf.len() / sector_size` sectors at `lba`.
     pub fn read(&self, lba: u64, buf: &mut [u8]) -> Status {
         self.transfer(lba, buf.as_mut_ptr(), buf.len(), false)
@@ -69,20 +83,73 @@ impl Disk {
         self.transfer(lba, buf.as_ptr() as *mut u8, buf.len(), true)
     }
 
+    /// Disk sectors are this many units of 512 bytes. justOS's own boot
+    /// structures (the boot table, BOOT.CTL, the slots) are placed and
+    /// counted in those units whatever the disk's sectors are.
+    pub fn units_per_sector(&self) -> u64 {
+        (self.sector_size as u64 / UNIT as u64).max(1)
+    }
+
+    /// The disk's size in units of 512 bytes.
+    pub fn units(&self) -> u64 {
+        self.sectors.saturating_mul(self.units_per_sector())
+    }
+
+    /// Reads `buf` (whole units) at unit `at`, whatever the sector size.
+    pub fn read_units(&self, at: u64, buf: &mut [u8]) -> Status {
+        let ss = self.sector_size as usize;
+        let per = self.units_per_sector();
+        if at.is_multiple_of(per) && buf.len().is_multiple_of(ss) {
+            return self.read(at / per, buf);
+        }
+        let skip = (at % per) as usize * UNIT;
+        let mut whole = vec![0u8; (skip + buf.len()).next_multiple_of(ss)];
+        let st = self.read(at / per, &mut whole);
+        if st == OK {
+            buf.copy_from_slice(&whole[skip..skip + buf.len()]);
+        }
+        st
+    }
+
+    /// Writes `buf` (whole units) at unit `at`; sectors it covers in part
+    /// are read first and keep the rest. Nothing else may be writing those.
+    pub fn write_units(&self, at: u64, buf: &[u8]) -> Status {
+        let ss = self.sector_size as usize;
+        let per = self.units_per_sector();
+        if at.is_multiple_of(per) && buf.len().is_multiple_of(ss) {
+            return self.write(at / per, buf);
+        }
+        let first = at / per;
+        let skip = (at % per) as usize * UNIT;
+        let mut whole = vec![0u8; (skip + buf.len()).next_multiple_of(ss)];
+        let last = whole.len() / ss - 1;
+        for s in [0, last] {
+            let st = self.read(first + s as u64, &mut whole[s * ss..(s + 1) * ss]);
+            if st != OK {
+                return st;
+            }
+        }
+        whole[skip..skip + buf.len()].copy_from_slice(buf);
+        self.write(first, &whole)
+    }
+
     fn transfer(&self, lba: u64, buf: *mut u8, len: usize, write: bool) -> Status {
         let ss = self.sector_size as usize;
         if !len.is_multiple_of(ss) {
             return E_INVAL;
         }
         let count = (len / ss) as u64;
-        if lba + count > self.sectors {
+        if lba.checked_add(count).is_none_or(|end| end > self.sectors) {
             return E_INVAL;
         }
         let (disk, offset) = self.whole();
+        let Some(base) = offset.checked_add(lba) else {
+            return E_INVAL;
+        };
+        let _io = disk.lock_io();
         if *disk.gone.lock() {
             return E_IO;
         }
-        let _io = disk.lock_io();
         // SAFETY: the descriptor stays valid while the disk is registered;
         // `buf` holds `count` sectors.
         unsafe {
@@ -92,7 +159,10 @@ impl Disk {
             while done < count {
                 let n = (count - done).min(128) as u32;
                 let p = buf.add(done as usize * ss);
-                let st = if write { (d.write)(d.ctx, offset + lba + done, n, p) } else { (d.read)(d.ctx, offset + lba + done, n, p) };
+                let Some(at) = base.checked_add(done) else {
+                    return E_INVAL;
+                };
+                let st = if write { (d.write)(d.ctx, at, n, p) } else { (d.read)(d.ctx, at, n, p) };
                 if st != OK {
                     return st;
                 }
@@ -121,9 +191,48 @@ impl Disk {
         drop(self.whole().0.io.lock());
     }
 
+    pub fn can_discard(&self) -> bool {
+        !self.readonly && self.whole().0.discard.lock().is_some()
+    }
+
+    /// Tells the disk that `count` sectors from `lba` hold nothing any more.
+    pub fn discard(&self, lba: u64, count: u64) -> Status {
+        if self.readonly || lba.checked_add(count).is_none_or(|end| end > self.sectors) {
+            return E_INVAL;
+        }
+        let (disk, offset) = self.whole();
+        let Some(discard) = *disk.discard.lock() else {
+            return E_INVAL;
+        };
+        let Some(mut at) = offset.checked_add(lba) else {
+            return E_INVAL;
+        };
+        let mut left = count;
+        while left > 0 {
+            // At most 1 GiB of 512-byte sectors at a time, so that other
+            // reads and writes get the disk in between.
+            let n = left.min(1 << 21) as u32;
+            let _io = disk.lock_io();
+            if *disk.gone.lock() {
+                return E_IO;
+            }
+            // SAFETY: as in transfer.
+            let st = unsafe { discard((*disk.desc).ctx, at, n) };
+            if st != OK {
+                return st;
+            }
+            at += n as u64;
+            left -= n as u64;
+        }
+        OK
+    }
+
     pub fn flush(&self) -> Status {
         let (disk, _) = self.whole();
         let _io = disk.lock_io();
+        if *disk.gone.lock() {
+            return E_IO;
+        }
         // SAFETY: as in transfer.
         unsafe {
             let d = &*disk.desc;
@@ -152,6 +261,17 @@ pub fn find(name: &str) -> Option<Arc<Disk>> {
 }
 
 /// Called by drivers (through the ABI) for every disk they find.
+/// A driver says that disk `number` takes TRIM.
+pub fn set_discard(number: u32, discard: BlockDiscard) -> Status {
+    let name = alloc::format!("disk{number}");
+    let Some(disk) = list().into_iter().find(|d| d.name == name) else {
+        return E_INVAL;
+    };
+    *disk.discard.lock() = Some(discard);
+    crate::debug!("disk", "{name}: takes TRIM");
+    OK
+}
+
 pub fn register(device: u32, desc: *const BlockDesc) -> Status {
     // SAFETY: the driver passes a descriptor that outlives the disk.
     let d = unsafe { &*desc };
@@ -177,6 +297,7 @@ pub fn register(device: u32, desc: *const BlockDesc) -> Status {
         parent: None,
         kind: String::new(),
         desc,
+        discard: IrqLock::new(None),
         io: Mutex::new(()),
         gone: IrqLock::new(false),
         read_bytes: AtomicU64::new(0),
@@ -197,7 +318,28 @@ pub fn register(device: u32, desc: *const BlockDesc) -> Status {
     for p in parts {
         crate::fs::offer(&p);
     }
+    if disk.removable && crate::time::uptime_ms() > 20_000 {
+        tell_if_unusable(&disk);
+    }
     n as Status
+}
+
+/// A stick just plugged in of which nothing can be opened: says why, rather
+/// than looking as if it had not been seen.
+fn tell_if_unusable(disk: &Arc<Disk>) {
+    let mine = |d: &Arc<Disk>| Arc::ptr_eq(d, disk) || d.parent.as_ref().is_some_and(|(p, _)| Arc::ptr_eq(p, disk));
+    if *disk.gone.lock() || list().iter().any(|d| mine(d) && crate::fs::is_mounted_on(&d.name)) {
+        return;
+    }
+    let mut first = alloc::vec![0u8; disk.sector_size as usize];
+    let text = if disk.read(0, &mut first) != OK {
+        "Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta."
+    } else {
+        "Il computer la vede, ma non contiene un formato che justOS conosce."
+    };
+    crate::warn!("disk", "{}: nothing on it can be opened", disk.name);
+    let name = if disk.model.is_empty() { "Chiavetta" } else { &disk.model };
+    crate::gui::notify(name, text, "usb");
 }
 
 /// Removes the disks of a device (driver unloaded). Fails while one of them
@@ -212,6 +354,9 @@ pub fn unregister_device(device: u32) -> Result<(), &'static str> {
     for d in &disks {
         *d.gone.lock() = true;
     }
+    for d in &disks {
+        d.wait_idle();
+    }
     DISKS.lock().retain(|d| d.whole().0.device != device);
     Ok(())
 }
@@ -225,6 +370,7 @@ pub fn device_gone(device: u32) {
     }
     for d in &disks {
         *d.gone.lock() = true;
+        d.wait_idle();
         crate::fs::disk_gone(&d.name);
     }
     DISKS.lock().retain(|d| d.whole().0.device != device);
@@ -234,7 +380,8 @@ pub fn device_gone(device: u32) {
 }
 
 fn add_partition(disk: &Arc<Disk>, index: usize, start: u64, sectors: u64, kind: String) -> Option<Arc<Disk>> {
-    if start == 0 || sectors == 0 || start + sectors > disk.sectors {
+    let end = start.checked_add(sectors)?;
+    if start == 0 || sectors == 0 || end > disk.sectors {
         return None;
     }
     let p = Arc::new(Disk {
@@ -248,23 +395,34 @@ fn add_partition(disk: &Arc<Disk>, index: usize, start: u64, sectors: u64, kind:
         parent: Some((disk.clone(), start)),
         kind,
         desc: disk.desc,
+        discard: IrqLock::new(None),
         io: Mutex::new(()),
         gone: IrqLock::new(false),
         read_bytes: AtomicU64::new(0),
         written_bytes: AtomicU64::new(0),
     });
+    {
+        let mut disks = DISKS.lock();
+        if disks.iter().any(|d| {
+            d.parent.as_ref().is_some_and(|(parent, pstart)| {
+                Arc::ptr_eq(parent, disk) && pstart.checked_add(d.sectors).is_some_and(|pend| start < pend && *pstart < end)
+            })
+        }) {
+            return None;
+        }
+        disks.push(p.clone());
+    }
     crate::debug!("disk", "{}: partition {} at sector {}, {}", p.name, p.kind, start, crate::util::Size(p.size_bytes()));
-    DISKS.lock().push(p.clone());
     Some(p)
 }
 
-/// The MBR disk signature of a whole disk with 512-byte sectors and an MBR
+/// The MBR disk signature of a whole disk with an MBR
 /// (justOS's loaders pass the one they started from).
 pub fn signature(disk: &Disk) -> Option<u32> {
-    if disk.parent.is_some() || disk.sector_size != 512 {
+    if disk.parent.is_some() || disk.sector_size < 512 {
         return None;
     }
-    let mut mbr = [0u8; 512];
+    let mut mbr = vec![0u8; disk.sector_size as usize];
     if disk.read(0, &mut mbr) != OK || mbr[510] != 0x55 || mbr[511] != 0xAA {
         return None;
     }
@@ -289,6 +447,7 @@ pub fn view(disk: &Arc<Disk>, start: u64, sectors: u64) -> Option<Arc<Disk>> {
         parent: Some((disk.clone(), start)),
         kind: String::new(),
         desc: disk.desc,
+        discard: IrqLock::new(None),
         io: Mutex::new(()),
         gone: IrqLock::new(false),
         read_bytes: AtomicU64::new(0),
@@ -339,111 +498,34 @@ fn guid_kind(g: &[u8]) -> String {
     }
 }
 
-fn scan_partitions(disk: &Arc<Disk>) -> Vec<Arc<Disk>> {
-    let ss = disk.sector_size as usize;
-    let mut out = Vec::new();
-    let mut mbr = vec![0u8; ss.max(512)];
-    if disk.read(0, &mut mbr[..ss]) != OK || mbr[510] != 0x55 || mbr[511] != 0xAA {
-        return out;
-    }
-    let entries: Vec<(u8, u64, u64)> = (0..4)
-        .map(|i| {
-            let e = &mbr[0x1BE + i * 16..0x1CE + i * 16];
-            (e[4], u32::from_le_bytes(e[8..12].try_into().unwrap()) as u64, u32::from_le_bytes(e[12..16].try_into().unwrap()) as u64)
-        })
-        .collect();
-    if entries.iter().any(|e| e.0 == 0xEE) {
-        return scan_gpt(disk);
-    }
-    for (i, &(t, start, len)) in entries.iter().enumerate() {
-        if t != 0 && t != 0x05 && t != 0x0F {
-            if let Some(p) = add_partition(disk, i + 1, start, len, String::from(mbr_type_name(t))) {
-                out.push(p);
-            }
-        }
-    }
-    out
+fn read_table(disk: &Arc<Disk>) -> Option<Table> {
+    justpart::read(disk.sector_size as usize, disk.sectors, |lba, buf| disk.read(lba, buf) == OK)
 }
 
-fn scan_gpt(disk: &Arc<Disk>) -> Vec<Arc<Disk>> {
-    let ss = disk.sector_size as usize;
-    let mut out = Vec::new();
-    let mut hdr = vec![0u8; ss];
-    if disk.read(1, &mut hdr) != OK || &hdr[..8] != b"EFI PART" {
-        return out;
+fn scan_partitions(disk: &Arc<Disk>) -> Vec<Arc<Disk>> {
+    let Some(table) = read_table(disk) else { return Vec::new() };
+    match &table {
+        Table::BadGpt => crate::warn!("disk", "{}: the GPT is damaged and so is its backup: no partition is used", disk.name),
+        Table::Gpt { copy: Copy::Backup, .. } => crate::warn!("disk", "{}: the GPT is damaged, its backup is used", disk.name),
+        _ => {}
     }
-    let le64 = |b: &[u8], o: usize| u64::from_le_bytes(b[o..o + 8].try_into().unwrap());
-    let le32 = |b: &[u8], o: usize| u32::from_le_bytes(b[o..o + 4].try_into().unwrap());
-    let entries_lba = le64(&hdr, 72);
-    let count = le32(&hdr, 80).min(256) as usize;
-    let esize = le32(&hdr, 84) as usize;
-    if !(128..=1024).contains(&esize) {
-        return out;
-    }
-    let bytes = (count * esize).div_ceil(ss) * ss;
-    let mut table = vec![0u8; bytes];
-    if disk.read(entries_lba, &mut table) != OK {
-        return out;
-    }
-    for i in 0..count {
-        let e = &table[i * esize..(i + 1) * esize];
-        if e[..16].iter().all(|&b| b == 0) {
-            continue;
-        }
-        let first = le64(e, 32);
-        let last = le64(e, 40);
-        if last < first {
-            continue;
-        }
-        if let Some(p) = add_partition(disk, i + 1, first, last - first + 1, guid_kind(&e[..16])) {
-            out.push(p);
-        }
-    }
-    out
+    let kind = |k: &Kind| match k {
+        Kind::Mbr(t) => String::from(mbr_type_name(*t)),
+        Kind::Gpt(g) => guid_kind(g),
+    };
+    table.parts().iter().filter_map(|p| add_partition(disk, p.index, p.start, p.sectors, kind(&p.kind))).collect()
 }
 
 /// The largest free run of a GPT disk, 1 MiB aligned: (first sector,
-/// sectors). None: not GPT, or no free run of at least 1 MiB.
+/// sectors). None: not GPT (or its first copy is damaged), or no free run
+/// of at least 1 MiB.
 pub fn gpt_free(disk: &Arc<Disk>) -> Option<(u64, u64)> {
-    let ss = disk.sector_size as usize;
-    let mut hdr = vec![0u8; ss];
-    if disk.read(1, &mut hdr) != OK || &hdr[..8] != b"EFI PART" {
-        return None;
-    }
-    let le64 = |b: &[u8], o: usize| u64::from_le_bytes(b[o..o + 8].try_into().unwrap());
-    let le32 = |b: &[u8], o: usize| u32::from_le_bytes(b[o..o + 4].try_into().unwrap());
-    let (first_usable, last_usable) = (le64(&hdr, 40), le64(&hdr, 48));
-    let entries_lba = le64(&hdr, 72);
-    let count = le32(&hdr, 80).min(256) as usize;
-    let esize = le32(&hdr, 84) as usize;
-    if !(128..=1024).contains(&esize) || last_usable <= first_usable || last_usable >= disk.sectors {
-        return None;
-    }
-    let mut table = vec![0u8; (count * esize).div_ceil(ss) * ss];
-    if disk.read(entries_lba, &mut table) != OK {
-        return None;
-    }
-    let mut used: Vec<(u64, u64)> = (0..count)
-        .map(|i| &table[i * esize..(i + 1) * esize])
-        .filter(|e| e[..16].iter().any(|&b| b != 0))
-        .map(|e| (le64(e, 32), le64(e, 40)))
-        .filter(|(a, b)| b >= a)
-        .collect();
-    used.sort();
-    let align = (1u64 << 20) / ss as u64;
-    let mut best: Option<(u64, u64)> = None;
-    let mut at = first_usable;
-    for (a, b) in used.iter().copied().chain([(last_usable + 1, last_usable + 1)]) {
-        let start = at.div_ceil(align) * align;
-        if a > start {
-            let len = (a - start) / align * align;
-            if len >= align && best.is_none_or(|(_, l)| len > l) {
-                best = Some((start, len));
-            }
-        }
-        at = at.max(b + 1);
-    }
-    best
+    read_table(disk)?.free(disk.sector_size as usize)
+}
+
+/// The disk's partition table is a GPT.
+pub fn is_gpt(disk: &Arc<Disk>) -> bool {
+    read_table(disk).is_some_and(|t| t.is_gpt())
 }
 
 /// JustFS on top of a disk or partition: 4 KiB blocks over its sectors,
@@ -475,14 +557,14 @@ fn read_clipped(disk: &Disk, lba: u64, buf: &mut [u8]) -> bool {
     let room = disk.sectors.saturating_sub(lba) * disk.sector_size as u64;
     let n = (buf.len() as u64).min(room) as usize;
     buf[n..].fill(0);
-    n == 0 || disk.read(lba, &mut buf[..n]) == OK
+    n != 0 && disk.read(lba, &mut buf[..n]) == OK
 }
 
 /// Writes at `lba` as much of `buf` as the disk holds.
 fn write_clipped(disk: &Disk, lba: u64, buf: &[u8]) -> bool {
     let room = disk.sectors.saturating_sub(lba) * disk.sector_size as u64;
     let n = (buf.len() as u64).min(room) as usize;
-    n == 0 || disk.write(lba, &buf[..n]) == OK
+    n != 0 && disk.write(lba, &buf[..n]) == OK
 }
 
 /// Blocks read or written last, so that walking a path or reading a file
@@ -495,6 +577,12 @@ fn write_clipped(disk: &Disk, lba: u64, buf: &[u8]) -> bool {
 /// a block can only be in the set its number picks.
 struct BlockCache {
     sets: Vec<Vec<Entry>>,
+    /// The dirty blocks: a flush need not look through the whole cache.
+    changed: BTreeSet<u64>,
+    /// Where the last miss stopped reading, and how many blocks it read:
+    /// a miss right there is a file read forward, and reads twice as many.
+    next: u64,
+    ahead: u64,
 }
 
 struct Entry {
@@ -514,8 +602,7 @@ pub fn cached() -> u64 {
 }
 
 /// A block in a page frame of its own: what the cache lets go is free
-/// memory again, for programs too (the kernel heap never gives back what
-/// it grew by).
+/// memory again at once, for programs too.
 struct Page(u64);
 
 impl Page {
@@ -554,14 +641,19 @@ const WAYS: usize = 4;
 const FLUSH_RUN: usize = 16;
 /// Blocks a miss reads with one command: the block and those after it that
 /// are not here either (files are mostly runs of blocks, read forward).
-const READ_AHEAD: u64 = 8;
+const READ_AHEAD: u64 = 16;
+/// The same for a file read forward, at most.
+const READ_AHEAD_MAX: u64 = 64;
 
 impl BlockCache {
-    /// A thirty-second of the memory, between 1 and 64 MiB.
+    /// Up to a quarter of the memory, between 1 MiB and 1 GiB: memory
+    /// nobody uses is worth more as files that need not be read again. It
+    /// grows only while an eighth of the memory is free (see `put`), and
+    /// `fs::start_reclaim` takes it back when programs need it.
     fn new() -> BlockCache {
         let (_, total) = crate::mem::frame::stats();
-        let blocks = (total / 32 / justfs::BLOCK_SIZE as u64).clamp(256, 16384) as usize;
-        BlockCache { sets: (0..blocks / WAYS).map(|_| Vec::new()).collect() }
+        let blocks = (total / 4 / justfs::BLOCK_SIZE as u64).clamp(256, 262144) as usize;
+        BlockCache { sets: (0..blocks / WAYS).map(|_| Vec::new()).collect(), changed: BTreeSet::new(), next: u64::MAX, ahead: READ_AHEAD }
     }
 
     fn set(&mut self, block: u64) -> &mut Vec<Entry> {
@@ -595,13 +687,14 @@ impl BlockCache {
     /// pushes out must be clean ([`dirty_victim`](Self::dirty_victim)).
     /// False when there was no memory for it (and the block is not here).
     fn put(&mut self, block: u64, data: &justfs::Block, dirty: bool) -> bool {
+        let (free, total) = crate::mem::frame::stats();
         let set = self.set(block);
         let mut entry = match set.iter().position(|e| e.block == block) {
             Some(i) => {
                 let e = set.remove(i);
                 Entry { dirty: e.dirty || dirty, ..e }
             }
-            None if set.len() == WAYS => Entry { block, dirty, ..set.pop().unwrap() },
+            None if set.len() == WAYS || free < total / 8 && set.last().is_some_and(|e| !e.dirty) => Entry { block, dirty, ..set.pop().unwrap() },
             None => match Page::new() {
                 Some(data) => Entry { block, data, dirty },
                 None => return false,
@@ -609,7 +702,17 @@ impl BlockCache {
         };
         entry.data.copy_from_slice(data);
         set.insert(0, entry);
+        if dirty {
+            self.changed.insert(block);
+        }
         true
+    }
+
+    /// How many blocks a miss at `block` should read.
+    fn plan(&mut self, block: u64) -> u64 {
+        let most = READ_AHEAD_MAX.min(self.sets.len() as u64 / 2);
+        self.ahead = if block == self.next { (self.ahead * 2).min(most) } else { READ_AHEAD };
+        self.ahead
     }
 
     /// Lets go of the oldest blocks that are on the disk already, until at
@@ -628,14 +731,14 @@ impl BlockCache {
 
     /// Where the dirty blocks are (set, way), in block order.
     fn dirty(&self) -> Vec<(u64, usize, usize)> {
-        let mut v: Vec<_> = self
-            .sets
+        let n = self.sets.len() as u64;
+        self.changed
             .iter()
-            .enumerate()
-            .flat_map(|(s, set)| set.iter().enumerate().filter(|(_, e)| e.dirty).map(move |(w, e)| (e.block, s, w)))
-            .collect();
-        v.sort_unstable();
-        v
+            .filter_map(|&b| {
+                let s = (b % n) as usize;
+                self.sets[s].iter().position(|e| e.block == b && e.dirty).map(|w| (b, s, w))
+            })
+            .collect()
     }
 }
 
@@ -654,6 +757,8 @@ impl DiskBlocks {
                 return Err(justfs::Error::Io);
             }
             e.dirty = false;
+            let written = e.block;
+            self.cache.changed.remove(&written);
         }
         Ok(())
     }
@@ -675,8 +780,9 @@ impl DiskBlocks {
                 buf.extend_from_slice(&self.cache.sets[s][w].data[..]);
             }
             if write_clipped(&self.disk, dirty[i].0 * per, &buf) {
-                for &(_, s, w) in &dirty[i..i + n] {
+                for &(b, s, w) in &dirty[i..i + n] {
                     self.cache.sets[s][w].dirty = false;
+                    self.cache.changed.remove(&b);
                 }
             } else {
                 failed = true;
@@ -693,16 +799,20 @@ impl DiskBlocks {
 
 impl justfs::BlockDevice for DiskBlocks {
     fn read_block(&mut self, block: u64, buf: &mut justfs::Block) -> justfs::Result<()> {
+        if block >= self.block_count() {
+            return Err(justfs::Error::Io);
+        }
         if self.cache.get(block, buf) {
             return Ok(());
         }
         self.make_room(block)?;
         let per = self.sectors_per_block();
-        let max = READ_AHEAD.min(self.block_count().saturating_sub(block)).max(1);
+        let max = self.cache.plan(block).min(self.block_count().saturating_sub(block)).max(1);
         let mut n = 1;
         while n < max && !self.cache.contains(block + n) {
             n += 1;
         }
+        self.cache.next = block + n;
         let bs = justfs::BLOCK_SIZE;
         let mut run = alloc::vec![0u8; n as usize * bs];
         if !read_clipped(&self.disk, block * per, &mut run) {
@@ -725,7 +835,7 @@ impl justfs::BlockDevice for DiskBlocks {
     }
 
     fn write_block(&mut self, block: u64, buf: &justfs::Block) -> justfs::Result<()> {
-        if self.disk.readonly {
+        if self.disk.readonly || block >= self.block_count() {
             return Err(justfs::Error::Io);
         }
         self.make_room(block)?;
@@ -762,6 +872,24 @@ impl justfs::BlockDevice for DiskBlocks {
 
     fn read_only(&self) -> bool {
         self.disk.readonly
+    }
+
+    fn discard(&mut self, block: u64, count: u64) -> justfs::Result<bool> {
+        if !self.disk.can_discard() {
+            return Ok(false);
+        }
+        let per = self.sectors_per_block();
+        // A sector larger than a block could hold blocks still in use.
+        if per == 0 || block + count > self.block_count() {
+            return Err(justfs::Error::Io);
+        }
+        let start = block * per;
+        let sectors = (count * per).min(self.disk.sectors.saturating_sub(start));
+        if self.disk.discard(start, sectors) == OK {
+            Ok(true)
+        } else {
+            Err(justfs::Error::Io)
+        }
     }
 
     fn trim(&mut self, keep: usize) -> u64 {

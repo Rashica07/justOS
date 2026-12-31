@@ -18,9 +18,11 @@ justui.workspace = true
 justgfx.workspace = true
 justkit.workspace = true
 justimage.workspace = true
+justjs.workspace = true
 arcc-core.workspace = true
 arc-vm.workspace = true
 justzip.workspace = true
+justhttp.workspace = true
 
 [lints]
 workspace = true

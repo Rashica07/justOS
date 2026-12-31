@@ -25,7 +25,14 @@ pub const SHARED: u64 = 1 << 9;
 /// without [`WRITE`], until one of them writes (see [`unshare_in`]). The
 /// frame's share count says how many others still map it.
 pub const COPY: u64 = 1 << 10;
+/// A third bit of our own: mprotect took writing away from the page, so a
+/// write is refused even where [`COPY`] would copy it (the program's own
+/// segments, which are no areas, in a process made by fork).
+pub const READ_ONLY: u64 = 1 << 11;
 pub const ADDR_MASK: u64 = 0x000F_FFFF_FFFF_F000;
+/// Code cannot run from what is mapped below this entry. Only where
+/// [`cpu::has_nx`]: elsewhere the bit is reserved and faults.
+pub const NO_EXEC: u64 = 1 << 63;
 
 static KERNEL_PML4: AtomicU64 = AtomicU64::new(0);
 
@@ -241,6 +248,17 @@ pub fn init() {
         map_huge(pml4, KERNEL_BASE + off, base + off, WRITE);
         off += HUGE_SIZE;
     }
+    // Each part of the kernel half has PML4 entries of its own, and only the
+    // driver modules and the kernel image hold code: nothing runs from the
+    // direct map, the heap, device memory or a stack.
+    if cpu::has_nx() {
+        let code = [index(super::MODULE_BASE, 3), index(KERNEL_BASE, 3)];
+        for (i, e) in table(pml4).iter_mut().enumerate().skip(256) {
+            if !code.contains(&i) {
+                *e |= NO_EXEC;
+            }
+        }
+    }
     KERNEL_PML4.store(pml4, Ordering::Relaxed);
     // SAFETY: the new tables map the kernel image, its stack and the direct map.
     unsafe { cpu::write_cr3(pml4) };
@@ -280,6 +298,10 @@ pub fn copy_address_space(src: u64) -> Option<u64> {
             if level == 0 {
                 if *e & SHARED == 0 {
                     frame::share(*e & ADDR_MASK);
+                    // Every private page is copy-on-write after fork, read-only
+                    // ones too: an mprotect that later makes it writable must
+                    // not hand the child the parent's frame. fault_in refuses
+                    // the copy while the vma itself is read-only.
                     *e = (*e & !WRITE) | COPY;
                 }
                 table(dst)[i] = *e;
@@ -398,6 +420,7 @@ pub fn free_address_space(pml4: u64) {
         }
         frame::free(t);
     }
+    let _guard = MAP_LOCK.lock();
     for i in 0..256 {
         let e = table(pml4)[i];
         if e & PRESENT != 0 {

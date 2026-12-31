@@ -12,6 +12,7 @@ extern crate alloc;
 #[cfg(test)]
 extern crate std;
 
+pub mod agg;
 pub mod crypto;
 pub mod eap;
 pub mod eapol;

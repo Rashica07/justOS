@@ -358,6 +358,7 @@ impl TextArea {
 
     /// Breaks the text into lines that fit `w` pixels.
     fn layout(&mut self, w: i32) {
+        let _raw = justlang::Raw::begin();
         if w == self.layout_w {
             return;
         }
@@ -426,8 +427,23 @@ impl TextArea {
         }
     }
 
+    /// The line as a string, if it has Persian or Arabic in it (without
+    /// tabs, which are drawn letter by letter).
+    fn rtl_line(&self, line: usize) -> Option<String> {
+        let (s, e) = self.lines[line];
+        let t = &self.text[s..e];
+        if t.iter().all(|&c| (c as u32) < 0x0600) || t.contains(&'\t') {
+            return None;
+        }
+        Some(t.iter().collect::<String>()).filter(|l| justgfx::rtl::has(l))
+    }
+
     fn x_of(&self, line: usize, pos: usize) -> i32 {
         let (s, e) = self.lines[line];
+        if let Some(l) = self.rtl_line(line) {
+            let at = self.text[s..pos.clamp(s, e)].iter().map(|c| c.len_utf8()).sum();
+            return text::caret(self.font, &l, at);
+        }
         let font = self.font;
         let text = &self.text;
         text::fonts(|f| text[s..pos.min(e)].iter().map(|&c| if c == '\t' { 4 * f.advance(font, ' ') } else { f.advance(font, c) }).sum())
@@ -436,6 +452,9 @@ impl TextArea {
     /// The position nearest `x` pixels into line `line`.
     fn pos_at(&self, line: usize, x: i32) -> usize {
         let (s, e) = self.lines[line];
+        if let Some(l) = self.rtl_line(line) {
+            return s + l[..text::nearest(self.font, &l, x)].chars().count();
+        }
         let font = self.font;
         let text = &self.text;
         text::fonts(|f| {
@@ -537,6 +556,8 @@ impl TextArea {
         if self.text.is_empty() && !self.placeholder.is_empty() {
             text::draw(c, self.font, inner.x, inner.y, self.placeholder, ui::text_faint());
         }
+        // What was written is drawn as it is, never translated.
+        let _raw = justlang::Raw::begin();
         let sel = self.selection();
         let first = (self.scroll / lh) as usize;
         let font = self.font;
@@ -556,15 +577,15 @@ impl TextArea {
             // Words found.
             for (k, &(a, b)) in self.marks.iter().enumerate() {
                 if a < e.max(s + 1) && b > s {
-                    let x0 = inner.x + self.x_of(li, a.max(s));
-                    let x1 = inner.x + self.x_of(li, b.min(e));
+                    let (x0, x1) = (inner.x + self.x_of(li, a.max(s)), inner.x + self.x_of(li, b.min(e)));
+                    let (x0, x1) = (x0.min(x1), x0.max(x1));
                     c.fill_round(Rect::new(x0 - 1, y, (x1 - x0 + 2).max(3), lh), 3, if self.found == Some(k) { FOUND_NOW } else { FOUND });
                 }
             }
             if let Some((a, b)) = sel {
                 if a < e.max(s + 1) && b > s {
-                    let x0 = inner.x + self.x_of(li, a.max(s));
-                    let mut x1 = inner.x + self.x_of(li, b.min(e));
+                    let (x0, x1) = (inner.x + self.x_of(li, a.max(s)), inner.x + self.x_of(li, b.min(e)));
+                    let (x0, mut x1) = (x0.min(x1), x0.max(x1));
                     if b > e {
                         x1 += 6; // the line break is selected too
                     }
@@ -685,6 +706,13 @@ impl TextArea {
         let lh = self.line_h();
         let shift = ev.shift;
         let moving = matches!(ev.key, Key::Left | Key::Right | Key::Up | Key::Down | Key::Home | Key::End | Key::PageUp | Key::PageDown);
+        // In a line from right to left the letter after is on the left.
+        let mut ev = ev;
+        if matches!(ev.key, Key::Left | Key::Right)
+            && self.rtl_line(self.line_of(self.cursor)).is_some_and(|l| justgfx::rtl::starts_rtl(&l))
+        {
+            ev.key = if ev.key == Key::Left { Key::Right } else { Key::Left };
+        }
         if moving {
             if shift {
                 self.anchor.get_or_insert(self.cursor);

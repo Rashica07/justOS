@@ -2,7 +2,8 @@
 //! and raw mode (every key at once, arrows as escape sequences), switched
 //! with `TCSETS` as full-screen programs do; window size from the console.
 
-use super::{err, user_bytes};
+use super::{err, user_bytes, user_bytes_mut};
+use crate::console::session;
 use crate::dev::input::{self, Key, KeyEvent};
 use crate::sync::IrqLock;
 use crate::task;
@@ -22,7 +23,8 @@ struct Term {
     peeked: VecDeque<KeyEvent>,
 }
 
-static TERM: IrqLock<Option<Term>> = IrqLock::new(None);
+/// One for each terminal, once a program uses it.
+static TERM: IrqLock<[Option<Term>; session::MAX]> = IrqLock::new([const { None }; session::MAX]);
 
 fn default_termios() -> [u8; 36] {
     let mut t = [0u8; 36];
@@ -36,8 +38,15 @@ fn default_termios() -> [u8; 36] {
 }
 
 fn with<T>(f: impl FnOnce(&mut Term) -> T) -> T {
+    // (Programs whose tab was closed have the first's state: they read
+    // nothing from it, `in_front` is false.)
+    let t = session::here();
     let mut g = TERM.lock();
-    f(g.get_or_insert_with(|| Term { termios: default_termios(), pending: VecDeque::new(), peeked: VecDeque::new() }))
+    f(g[if t < session::MAX { t } else { 0 }].get_or_insert_with(|| Term {
+        termios: default_termios(),
+        pending: VecDeque::new(),
+        peeked: VecDeque::new(),
+    }))
 }
 
 fn lflag() -> u32 {
@@ -46,6 +55,11 @@ fn lflag() -> u32 {
 
 fn iflag() -> u32 {
     with(|t| u32::from_le_bytes(t.termios[0..4].try_into().unwrap()))
+}
+
+/// Terminal `t` is a new one: nothing is left of the one before.
+pub fn forget(t: usize) {
+    TERM.lock()[t] = None;
 }
 
 /// A program started: the terminal is back to its usual (cooked) state.
@@ -102,7 +116,7 @@ fn key_bytes(ev: KeyEvent, raw: bool) -> Vec<u8> {
             };
         }
         // Taken by the interface, never typed.
-        Key::PrintScreen | Key::Lock | Key::Overview | Key::PrevDesktop | Key::NextDesktop | Key::VolumeUp | Key::VolumeDown | Key::Mute | Key::Super => b"",
+        Key::PrintScreen | Key::Lock | Key::Overview | Key::PrevDesktop | Key::NextDesktop | Key::VolumeUp | Key::VolumeDown | Key::Mute | Key::PlayPause | Key::NextTrack | Key::PrevTrack | Key::Super | Key::Tap(_) => b"",
     };
     s.to_vec()
 }
@@ -295,7 +309,7 @@ pub fn ioctl(req: u64, arg: u64) -> i64 {
     const TIOCSCTTY: u64 = 0x540E;
     const TIOCGSID: u64 = 0x5429;
     match req {
-        TCGETS => match user_bytes(arg, 36) {
+        TCGETS => match user_bytes_mut(arg, 36) {
             Ok(b) => {
                 with(|t| b.copy_from_slice(&t.termios));
                 0
@@ -316,7 +330,7 @@ pub fn ioctl(req: u64, arg: u64) -> i64 {
         },
         TIOCGWINSZ => {
             let (cols, rows) = crate::console::size();
-            match user_bytes(arg, 8) {
+            match user_bytes_mut(arg, 8) {
                 Ok(b) => {
                     b[0..2].copy_from_slice(&(rows as u16).to_le_bytes());
                     b[2..4].copy_from_slice(&(cols as u16).to_le_bytes());
@@ -340,7 +354,7 @@ pub fn ioctl(req: u64, arg: u64) -> i64 {
             }
             Err(e) => e,
         },
-        TIOCGPGRP | TIOCGSID => match user_bytes(arg, 4) {
+        TIOCGPGRP | TIOCGSID => match user_bytes_mut(arg, 4) {
             Ok(b) => {
                 let me = task::current_pid();
                 let g = if req == TIOCGSID {

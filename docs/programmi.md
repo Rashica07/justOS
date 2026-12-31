@@ -85,6 +85,42 @@ Le Just Apps (JustChords, JustClip, JustConvert, JustCode) si installano dal
 Negozio: sono progetti justScript nella cartella `justos/` delle loro repo
 (`Arc.toml` e `src/`), che il Negozio scarica e salva come un unico file
 `sys:/apps/<id>.asp` (uno zip del progetto) e apre con `justscript`.
+
+**Point**, il browser di justOS, è invece un programma nativo
+(`system/apps/point`, `sys:/apps/point.app`). Il suo identificativo resta
+`justbrowse`, quello di quando era in justScript, così segnalibri e
+impostazioni (`~/.justbrowse`) continuano. Disinstallarlo toglie solo
+`justbrowse.info`: il programma resta sul disco e il Negozio lo rimette senza
+scaricare niente. I link del sistema si aprono con Point, o con Firefox se
+c'è e lo si sceglie in *App predefinite*: Point riceve l'indirizzo come
+argomento (`point https://justos.dev`). Un link `magnet:` o un `.torrent`
+passa al sistema con il servizio `just.open`.
+
+Come è fatto:
+
+| Dove | Cosa fa |
+|---|---|
+| `libs/justpage` | il motore: CSS (cascata, variabili, `@media`, `@layer`), impaginazione (blocchi, flex, griglie, tabelle), disegno |
+| `libs/justjs` | QuickJS; un motore per scheda, con al massimo 192 MB |
+| `src/page.js` | quello che gli script trovano nella pagina: DOM, eventi, `fetch`, `localStorage`, moduli ES |
+| `src/tab.rs` | una scheda: carica la pagina, esegue gli script a piccoli passi, tiene la cronologia |
+| `src/net.rs` | fino a 10 richieste insieme (`HTTP_START`), cookie, CORS, cache in memoria e su disco |
+| `src/main.rs` | la finestra: schede, barra dell'indirizzo, menu, ricerca nella pagina |
+
+La pagina appare appena ci sono gli stili, prima dei suoi script. Scorrendo
+si disegna solo la striscia nuova. Non ci sono video e audio nella pagina (un
+clic li scarica), WebGL, caratteri scaricati dai siti
+né invio di file.
+
+Le richieste `http` delle app justScript tengono i cookie finché il programma
+è aperto (`system/libs/justhttp`): per non usarli basta mandare un'intestazione
+`Cookie` vuota. `os.run("download", [indirizzo, file])` salva un file
+qualunque così com'è.
+
+Nelle finestre justScript Invio in un campo preme il pulsante con il testo
+che gli sta accanto nella stessa `row` (se è attivo e non `danger`), Ctrl+A
+seleziona tutto il campo e PagSu/PagGiù scorrono la pagina anche mentre si
+scrive.
 `JUST_APPS` in `system/kernel/src/gui/apps/mod.rs` resta per le app da
 preinstallare in `sys:/system/just/<nome>`; per ora è vuoto.
 
@@ -92,6 +128,24 @@ Nella home del sistema la cartella `justScript` ha alcuni esempi
 (`ricette.as` è fatto come un'app di sistema, con la barra laterale).
 `scripts/sync-justscript.sh` aggiorna il compilatore e la macchina virtuale
 (`system/libs/arcc-core`, `system/libs/arc-vm`) da una copia di justScript.
+
+### Compilare in altri linguaggi: `compila`
+
+Con il profilo JustOS Dev Kit arrivano i compilatori di Debian (gcc e g++,
+clang, Rust, Go, Java, Python, Node.js, Ruby, PHP, Lua, Fortran, NASM) e il
+comando `compila` (`rootfs/usr/bin/compila`, anche `compile`), che dal
+nome del file sceglie il linguaggio, compila in una cartella temporanea ed
+esegue:
+
+```
+compila hello.cpp argomenti     compila ed esegue
+compila -o hello hello.c        solo compila, il programma va in "hello"
+compila --list                  i linguaggi (25) e quali ci sono
+```
+
+Un linguaggio che manca è indicato con il pacchetto da installare
+(`deb get <pacchetto>`): Pascal, Haskell, C#, D, Zig, Nim, R, Scheme,
+Common Lisp, OCaml e TypeScript non sono nel profilo, perché pesano.
 
 ## Scriverne uno
 
@@ -236,6 +290,13 @@ File e cartelle aperti sono **handle** numerici, non descrittori Unix.
 | 44 | `HTTP` | una richiesta HTTP o HTTPS (`METODO URL`, le intestazioni, una riga vuota, il corpo) e la risposta nella stessa forma; serve il permesso «Rete» |
 | 45 | `HTTP_READ` | la risposta intera dell'ultima `HTTP` che non stava nel buffer |
 | 46 | `WIN_MENU` | i menu della riga del titolo: `# Titolo` apre un menu, `-` è una riga, ogni altra riga una voce (nome, poi dopo un tab la scorciatoia come «Ctrl+S» e dopo un altro il simbolo); una voce con la scorciatoia manda quei tasti, una senza l'evento `WIN_EV_MENU` (10) con il menu e la voce. In justui `Window::set_menus` ed `Event::Command` |
+| 51 | `HTTP_START` | come `HTTP`, ma torna subito con il numero della richiesta |
+| 52 | `HTTP_POLL` | come va una richiesta di `HTTP_START`: se è finita, la sua risposta; anche per lasciarla perdere |
+| 53 | `CLIPBOARD` | mette un testo negli appunti (1) o lo legge (0); si legge solo se l'utente ha appena usato la finestra del programma |
+| 54 | `SOUND` | il suono che fa il programma: apre un flusso, ci scrive i campioni, dice quanto se n'è sentito, lo ferma, ne cambia il volume, lo chiude |
+| 55 | `WIN_FULL` | la finestra prende tutto lo schermo senza la riga del titolo (1), o torna com'era (0) |
+| 56 | `LINE` | una connessione che resta aperta, anche con TLS: la apre, legge e scrive senza aspettare, la chiude |
+| 57 | `RANDOM` | riempie un buffer (fino a 4096 byte) di numeri casuali adatti alle chiavi |
 
 Due errori riguardano la sandbox: `Denied` (permesso negato) e `Cancelled`
 (l'utente ha chiuso il selettore).
@@ -328,9 +389,9 @@ I programmi Linux e Windows non sono (ancora) nella sandbox per i file, ma
 fotocamera e microfono valgono anche per loro: hanno l'identità
 `linux.<programma>` o `windows.<programma>`, con il nome e l'icona del loro
 file `.desktop` (Firefox è «Firefox»), e `sandbox::device_allowed(pid,
-permesso)` chiede per loro. Oggi però justOS non dà ancora a Linux né un
-microfono (PulseAudio non registra) né una fotocamera (non c'è V4L): `perms
-who <pid|programma>` mostra con che nome chiederebbe.
+permesso)` chiede per loro: il server PulseAudio prima di registrare dal
+microfono, `/dev/video0` (V4L2) quando un programma apre la webcam. `perms
+who <pid|programma>` mostra con che nome chiede.
 
 ## Programmi con una finestra
 
@@ -461,3 +522,22 @@ cd system && cargo build --release -p saluto && cd ..
 tools/target/release/justtool fs build/justos.img put \
     system/target/x86_64-unknown-none/release/saluto /apps/saluto.app
 ```
+
+## Torrent
+
+L'app **Torrent** (`kernel/src/gui/apps/torrents.rs`) si installa dal Negozio:
+è già nel kernel, e l'installazione scrive solo `sys:/apps/torrents.info`
+(`store::PARTS`). Senza, non appare e non parte. L'app scarica link `magnet:` e
+file `.torrent`, anche con un doppio clic o da Point; nel Terminale: `torrent`,
+`torrent add <link>`, `torrent off|on|remove <n>`. Il protocollo è in
+`libs/justtorrent`, il motore in `kernel/src/torrent.rs`. I file finiscono in
+Scaricati; quelli a metà riprendono al riavvio (`~/.torrent`).
+
+- C'è: tracker HTTP e UDP, DHT, scambio di indirizzi (PEX), metadati dai
+  magnet, indirizzi web (web seed), file grandi e sparsi, pausa, condivisione
+  mentre si scarica e dopo.
+- Manca: cifratura (MSE), uTP, torrent solo v2, IPv6 e connessioni in
+  ingresso: justOS condivide con chi contatta lui.
+- Provato in QEMU contro Transmission: un magnet da 37 MB (SHA-256 uguale) e un
+  `.torrent` con più file attraverso un tracker HTTP. DHT, tracker UDP e la
+  ricerca nell'Internet Archive non sono ancora provati in rete vera.

@@ -443,6 +443,27 @@ def main():
         serial("connect")
         time.sleep(2)
         check("abbinato: Pixel di prova" not in log()[mark:], "forgotten")
+        # The browser's way in: the page, and the WebSocket.
+        def http(request):
+            with socket.create_connection(("127.0.0.1", tcp_port), timeout=10) as c:
+                c.sendall(request.encode())
+                data = b""
+                while b"\r\n\r\n" not in data or not data.startswith(b"HTTP/1.1 101"):
+                    part = c.recv(65536)
+                    if not part:
+                        break
+                    data += part
+                return data.decode(errors="replace")
+
+        here = f"Host: 127.0.0.1:{tcp_port}\r\n"
+        page = http(f"GET / HTTP/1.1\r\n{here}\r\n")
+        check(page.startswith("HTTP/1.1 200") and page.rstrip().endswith("</html>"), "the browser gets the page")
+        ws = (f"GET /ws HTTP/1.1\r\n{here}Upgrade: websocket\r\nConnection: Upgrade\r\n"
+              "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n")
+        # RFC 6455's example key and answer.
+        check("s3pPLMBiTxaQ9kYGzzhZRbK+xOo=" in http(ws + f"Origin: http://127.0.0.1:{tcp_port}\r\n\r\n"), "websocket opened")
+        check(http(ws + "Origin: http://evil.example\r\n\r\n").startswith("HTTP/1.1 403"), "another page is refused")
+        check(http("GET / HTTP/1.1\r\nHost: evil.example\r\n\r\n").startswith("HTTP/1.1 403"), "a domain name is refused")
         check("justOS stopped" not in log(), "justOS still running")
     finally:
         proc.kill()

@@ -22,9 +22,10 @@ use crate::gui::thumbs::{self, Thumb};
 use crate::gui::ui;
 use crate::gui::wm::{Action, App};
 use alloc::format;
-use alloc::string::String;
+use alloc::string::{String, ToString};
 use alloc::sync::Arc;
 use alloc::vec::Vec;
+use justshell::appfiles::{self, Link};
 use justshell::filesearch::Kind;
 
 const SIDEBAR: i32 = 196;
@@ -56,8 +57,9 @@ const LIMIT: usize = 500;
 /// The search's share of a frame, in nanoseconds.
 const STEP_NS: u64 = 5_000_000;
 
-const PLACES: [(&str, &str); 9] = [
+const PLACES: [(&str, &str); 10] = [
     ("Home", "sys:/home"),
+    ("Applicazioni", super::appfolder::DIR),
     ("Scrivania", "sys:/home/Scrivania"),
     ("Documenti", "sys:/home/Documenti"),
     ("Scaricati", "sys:/home/Scaricati"),
@@ -80,6 +82,14 @@ struct Item {
     marks: Vec<(usize, usize)>,
     /// Found by what it says: the line, and the words in it.
     says: Option<(String, (usize, usize))>,
+    /// An app's file: what it says of the app.
+    app: Option<Link>,
+}
+
+impl Item {
+    fn icon(&self) -> &str {
+        self.app.as_ref().map_or_else(|| icon_for(&self.name, self.dir), |l| &l.icon)
+    }
 }
 
 /// Where the search looks.
@@ -122,7 +132,10 @@ enum Do {
     ToBin,
     Delete,
     NewFolder,
+    NewFile,
     EmptyBin,
+    /// An app of the bin, back in Applicazioni.
+    Restore,
     OpenTab,
     /// A thing found: its folder, with it selected.
     Reveal,
@@ -130,6 +143,10 @@ enum Do {
     Kind(Kind),
     /// "Apri con": a built-in app other than the file's usual one.
     OpenWith(&'static str),
+    /// To the devices nearby, with JustShare.
+    Share,
+    /// To a phone connected with Link (by its session; None: the only one).
+    ToPhone(Option<u32>),
 }
 
 /// What a click on a selected item does once the button goes up without a
@@ -214,6 +231,7 @@ struct Quick {
     size: u64,
     modified: u64,
     look: Look,
+    icon: String,
     /// The picture fitted to the card, and the size it was fitted to.
     fitted: Option<(i32, i32, Canvas)>,
     /// The card and its close button at the last drawing.
@@ -249,6 +267,7 @@ fn kind_of(name: &str, dir: bool) -> &'static str {
         "file-code" => "Codice sorgente",
         "file-audio" => "Audio",
         "file-exe" => "Programma Windows",
+        "file-deb" => "Pacchetto Debian",
         "window" => "Applicazione",
         "file" => "File",
         "trash" => "Cestino",
@@ -300,6 +319,7 @@ pub fn icon_for(name: &str, dir: bool) -> &'static str {
     }
     let ext = name.rsplit_once('.').map(|(_, e)| e.to_ascii_lowercase()).unwrap_or_default();
     match ext.as_str() {
+        "applink" => "window",
         "pdf" => "file-pdf",
         "jpg" | "jpeg" | "png" | "qoi" | "bmp" | "gif" => "file-image",
         "txt" | "md" | "odt" | "doc" | "docx" | "rtf" => "file-text",
@@ -307,6 +327,7 @@ pub fn icon_for(name: &str, dir: bool) -> &'static str {
         "as" | "arcs" | "arc" | "py" | "rs" | "c" | "h" | "js" | "sh" | "toml" | "json" | "html" | "css" => "file-code",
         "mp3" | "wav" | "ogg" | "flac" => "file-audio",
         "exe" => "file-exe",
+        "deb" => "file-deb",
         "app" => "window",
         _ => "file",
     }
@@ -351,6 +372,9 @@ impl Files {
     fn reload(&mut self) {
         self.search = None;
         self.quick = None;
+        if fs::abs(super::appfolder::DIR).is_ok_and(|d| d == self.dir) {
+            super::appfolder::sync();
+        }
         self.items = fs::list_dir(&self.dir)
             .map(|list| list.into_iter().filter(|(_, st)| !st.hidden).map(|(e, st)| self.item(e.name, &st)).collect())
             .unwrap_or_default();
@@ -364,12 +388,15 @@ impl Files {
     /// at once, so listing the folder again does not flash its icon.
     fn item(&self, name: String, st: &fs::Stat) -> Item {
         let dir = st.kind == justfs::Kind::Dir;
-        let it = Item { name, dir, size: st.size, modified: st.modified, preview: Preview::None, at: None, marks: Vec::new(), says: None };
+        let it = Item { name, dir, size: st.size, modified: st.modified, preview: Preview::None, at: None, marks: Vec::new(), says: None, app: None };
         self.with_preview(it)
     }
 
-    /// A picture's thumbnail, at once if it was made before.
+    /// A picture's thumbnail, at once if it was made before; an app's link.
     fn with_preview(&self, mut it: Item) -> Item {
+        if !it.dir && appfiles::shown(&it.name).is_some() {
+            it.app = super::appfolder::link(&format!("{}", self.path_of(&it)));
+        }
         if !it.dir && it.size <= thumbs::MAX_FILE && thumbs::is_picture(&it.name) {
             it.preview = match thumbs::cached(&self.thumb_key(&it, crate::gui::scale())) {
                 Some(t) => Preview::Ready(t),
@@ -392,6 +419,11 @@ impl Files {
             Some(dir) => fs::abs(&filefind::join(dir, &it.name)).unwrap_or_else(|_| self.dir.join(&it.name)),
             None => self.dir.join(&it.name),
         }
+    }
+
+    /// Is the folder shown the bin (in its own window, or from the sidebar)?
+    fn in_bin(&self) -> bool {
+        self.trash || (!self.results() && fs::abs(dnd::BIN).is_ok_and(|b| b == self.dir))
     }
 
     /// Is the window showing what the search found (rows, not tiles)?
@@ -595,8 +627,36 @@ impl Files {
                     return Action::OpenWith(id, format!("{}", self.path_of(&self.items[i])));
                 }
             }
+            Do::Share => {
+                let paths: Vec<String> = self
+                    .selected_paths()
+                    .into_iter()
+                    .filter(|p| crate::fs::abs(p).is_ok_and(|a| !crate::fs::is_dir(&a)))
+                    .collect();
+                if !paths.is_empty() {
+                    crate::share::stage(paths);
+                    return Action::Open("share");
+                }
+            }
+            Do::ToPhone(sid) => {
+                let mut sent = 0;
+                for p in self.selected_paths() {
+                    if crate::fs::abs(&p).is_ok_and(|a| !crate::fs::is_dir(&a)) {
+                        if let Err(e) = crate::connect::send_file(sid, &p) {
+                            return Action::Notify(String::from("Link"), String::from(e), "connect");
+                        }
+                        sent += 1;
+                    }
+                }
+                if sent > 0 {
+                    let phones = crate::connect::phones();
+                    let phone = phones.iter().find(|p| sid.is_none_or(|s| s == p.sid)).map(|p| p.name.clone()).unwrap_or_default();
+                    return Action::Notify(String::from("Link"), format!("Invio a {phone}"), "connect");
+                }
+            }
             Do::Rename => {
-                if let Some((i, name)) = selected {
+                // An app is called what it is called.
+                if let Some((i, name)) = selected.filter(|(i, _)| self.items[*i].app.is_none()) {
                     self.renaming = Some((i, name));
                 }
             }
@@ -612,19 +672,35 @@ impl Files {
             }
             Do::Delete => {
                 let names = self.selected_names();
+                // What cannot go (an app still open) does not keep the rest.
+                let mut kept = None;
                 for name in names {
-                    if let Err(e) = fs::remove_all(&self.dir.join(&name)) {
+                    let p = self.dir.join(&name);
+                    match super::appfolder::discard(&format!("{p}")) {
+                        Ok(true) => continue,
+                        Ok(false) => {}
+                        Err(e) => {
+                            kept = Some(e);
+                            continue;
+                        }
+                    }
+                    if let Err(e) = fs::remove_all(&p) {
                         self.reload();
                         return Action::Notify(name, format!("Non si può eliminare: {e}"), "trash");
                     }
                 }
                 self.reload();
+                if let Some(e) = kept {
+                    return Action::Notify(String::from("Cestino"), e, "trash");
+                }
             }
             Do::NewFolder => {
-                let mut name = String::from("Nuova cartella");
+                // Named in the language of the interface: it is the user's name.
+                let base = justlang::tr("Nuova cartella").into_owned();
+                let mut name = base.clone();
                 let mut n = 2;
                 while fs::exists(&self.dir.join(&name)) {
-                    name = format!("Nuova cartella {n}");
+                    name = format!("{base} {n}");
                     n += 1;
                 }
                 if let Err(e) = fs::make_dir(&self.dir.join(&name)) {
@@ -636,12 +712,41 @@ impl Files {
                     self.renaming = Some((i, name));
                 }
             }
-            Do::EmptyBin => {
-                for it in &self.items {
-                    let p = self.dir.join(&it.name);
-                    let _ = if it.dir { fs::remove_all(&p) } else { fs::remove(&p) };
+            Do::NewFile => {
+                let base = justlang::tr("Nuovo file").into_owned();
+                let mut name = base.clone();
+                let mut n = 2;
+                while fs::exists(&self.dir.join(&name)) {
+                    name = format!("{base} {n}");
+                    n += 1;
+                }
+                if let Err(e) = fs::write_file(&self.dir.join(&name), &[]) {
+                    return Action::Notify(String::from("Nuovo file"), format!("Non si può creare: {e}"), "file");
                 }
                 self.reload();
+                if let Some(i) = self.items.iter().position(|it| it.name == name) {
+                    self.select_only(i);
+                    self.renaming = Some((i, name));
+                }
+            }
+            Do::EmptyBin => {
+                let r = dnd::empty_bin();
+                self.reload();
+                if let Err(e) = r {
+                    return Action::Notify(String::from("Cestino"), e, "trash");
+                }
+            }
+            Do::Restore => {
+                let r = fs::abs(super::appfolder::DIR).map_err(|e| e.to_string()).and_then(|to| {
+                    if !fs::exists(&to) {
+                        let _ = fs::make_dir(&to);
+                    }
+                    dnd::transfer(&self.selected_paths(), &to, false)
+                });
+                self.reload();
+                if let Err(e) = r {
+                    return Action::Notify(String::from("Cestino"), e, "trash");
+                }
             }
             Do::OpenTab => {
                 if let Some((i, _)) = selected {
@@ -795,7 +900,7 @@ impl Files {
         let it = &self.items[i];
         let path = self.path_of(it);
         let mut look = Look::Info;
-        if !it.dir && it.size > 0 {
+        if !it.dir && it.size > 0 && it.app.is_none() {
             if thumbs::is_picture(&it.name) && it.size <= thumbs::MAX_FILE {
                 if let Some(img) = thumbs::read(&path, it.size).and_then(|d| thumbs::decode(&d)) {
                     look = Look::Picture(img);
@@ -809,7 +914,7 @@ impl Files {
                 }
             }
         }
-        Quick { index: i, name: it.name.clone(), dir: it.dir, size: it.size, modified: it.modified, look, fitted: None, card: Rect::EMPTY, close: Rect::EMPTY }
+        Quick { index: i, name: it.name.clone(), dir: it.dir, size: it.size, modified: it.modified, look, icon: String::from(it.icon()), fitted: None, card: Rect::EMPTY, close: Rect::EMPTY }
     }
 
     /// Opens (or, on another item, moves) the quick look.
@@ -865,9 +970,9 @@ impl Files {
         ui::panel(c, card, 24);
         // The head: the item's icon and name, the close button.
         let mid = card.y + QUICK_HEAD / 2;
-        res::draw_icon(c, icon_for(&q.name, q.dir), 24, card.x + 18, mid - 12);
+        res::draw_icon(c, &q.icon, 24, card.x + 18, mid - 12);
         q.close = Rect::new(card.right() - 46, mid - 15, 30, 30);
-        k.text_fit(c, Font::Strong, card.x + 52, mid, q.close.x - card.x - 64, &q.name, ui::text());
+        justlang::raw(|| k.text_fit(c, Font::Strong, card.x + 52, mid, q.close.x - card.x - 64, &q.name, ui::text()));
         ui::icon_button(c, q.close, "x", false);
         c.fill(Rect::new(card.x + 1, card.y + QUICK_HEAD, card.w - 2, 1), ui::line());
         // What it holds.
@@ -906,8 +1011,8 @@ impl Files {
             }
             Look::Info => {
                 let cy = body.y + body.h / 2;
-                res::draw_icon(c, icon_for(&q.name, q.dir), 128, body.x + body.w / 2 - 64, cy - 92);
-                text::draw_centered(c, Font::Strong18, body.x + body.w / 2, cy + 48, &text::fit(Font::Strong18, &q.name, body.w - 40), ui::text());
+                res::draw_icon(c, &q.icon, 128, body.x + body.w / 2 - 64, cy - 92);
+                justlang::raw(|| text::draw_centered(c, Font::Strong18, body.x + body.w / 2, cy + 48, &text::fit(Font::Strong18, &q.name, body.w - 40), ui::text()));
                 text::draw_centered(c, Font::Body, body.x + body.w / 2, cy + 78, kind_of(&q.name, q.dir), ui::text_dim());
             }
         }
@@ -915,7 +1020,7 @@ impl Files {
         // The foot: kind, size, when it changed, and how to open it.
         let fmid = card.bottom() - QUICK_FOOT / 2;
         let mut line = String::from(kind_of(&q.name, q.dir));
-        if !q.dir {
+        if !q.dir && appfiles::shown(&q.name).is_none() {
             line.push_str(" · ");
             line.push_str(&size_text(q.size));
         }
@@ -950,15 +1055,27 @@ impl Files {
                     Do::ToBin => "trash-2",
                     Do::Delete => "trash-2",
                     Do::NewFolder => "folder-plus",
+                    Do::NewFile => "file-plus",
                     Do::EmptyBin => "trash-2",
+                    Do::Restore => "undo-2",
                     Do::OpenTab => "panels-top-left",
                     Do::Reveal => "folder-search",
                     Do::Kind(kind) => kind.icon(),
                     Do::OpenWith(_) => "app-window",
+                    Do::Share => "share",
+                    Do::ToPhone(_) => "smartphone",
                 };
                 let mid = row.y + row.h / 2;
                 k.icon(c, icon, 16, row.x + 12, mid - 8, if danger { ui::DANGER_TEXT } else { ui::text_dim() });
-                k.text_mid(c, Font::Body, row.x + 38, mid, label, ink);
+                // One row a phone when there are more: its name.
+                let label = match act {
+                    Do::ToPhone(Some(sid)) => match crate::connect::phones().into_iter().find(|p| p.sid == *sid) {
+                        Some(p) => format!("Invia a {}", p.name),
+                        None => String::from(*label),
+                    },
+                    _ => String::from(*label),
+                };
+                k.text_mid(c, Font::Body, row.x + 38, mid, &label, ink);
                 // The kind searched now.
                 if matches!(act, Do::Kind(kind) if self.search.as_ref().is_some_and(|s| s.kind == *kind)) {
                     k.icon(c, "check", 16, row.right() - 28, mid - 8, ui::text());
@@ -1080,6 +1197,7 @@ impl Files {
                     at: Some(String::from(f.folder_of(h.entry))),
                     marks: h.marks.clone(),
                     says: h.says.clone(),
+                    app: None,
                 };
                 self.with_preview(it)
             })
@@ -1249,7 +1367,7 @@ impl Files {
             let (ix, mid) = (r.x + 12 + ROW_THUMB_W / 2, r.y + r.h / 2);
             match &it.preview {
                 Preview::Ready(th) if th.scale() == c.scale() => draw_thumb(c, th, ix, mid),
-                _ => res::draw_icon(c, icon_for(&it.name, it.dir), ROW_ICON, ix - ROW_ICON / 2, mid - ROW_ICON / 2),
+                _ => res::draw_icon(c, it.icon(), ROW_ICON, ix - ROW_ICON / 2, mid - ROW_ICON / 2),
             }
             // When and how big, on the right.
             let when = super::notes::when(it.modified);
@@ -1262,8 +1380,11 @@ impl Files {
             // the line where the file says what was asked.
             let x = r.x + 12 + ROW_THUMB_W + 12;
             let max = right - side - 16 - x;
-            let ink = if selected { ui::text() } else { 0xFFDD_DDDD };
-            draw_marked(c, Font::Body, x, r.y + 18, max, &it.name, &it.marks, ink, ui::text());
+            let ink = ui::text();
+            let parent = it.at.clone().unwrap_or_else(|| format!("{}", self.dir));
+            let shown = shown_name(&parent, &it.name, it.dir);
+            let marks: &[(usize, usize)] = if shown == it.name { &it.marks } else { &[] };
+            justlang::raw(|| draw_marked(c, Font::Body, x, r.y + 18, max, &shown, marks, ink, ui::text()));
             match &it.says {
                 Some((line, mark)) => {
                     draw_marked(c, Font::Small, x, r.y + 37, max, line, &[*mark], ui::text_dim(), ui::text());
@@ -1281,7 +1402,7 @@ impl Files {
     /// A folder's name as shown: the place's name for the places.
     fn name_of(dir: &Path) -> String {
         match PLACES.iter().find(|(_, p)| fs::abs(p).is_ok_and(|q| q == *dir)) {
-            Some((n, _)) => String::from(*n),
+            Some((n, _)) => justlang::tr(n).into_owned(),
             None => {
                 let n = dir.name();
                 if n.is_empty() {
@@ -1294,12 +1415,36 @@ impl Files {
     }
 }
 
+/// The menu's rows for sending to the phones connected with Link: one if
+/// there is one, one a phone (named when drawn) if there are more.
+fn to_phones() -> Vec<(&'static str, Do)> {
+    let phones = crate::connect::phones();
+    match phones.len() {
+        0 => Vec::new(),
+        1 => alloc::vec![("Invia al telefono", Do::ToPhone(None))],
+        _ => phones.iter().map(|p| ("Invia al telefono", Do::ToPhone(Some(p.sid)))).collect(),
+    }
+}
+
+/// The name of an item as shown: the folders of the home the system makes
+/// (Scaricati, Musica...) in the language of the interface, anything else
+/// as it is. `parent` is the folder it is in.
+pub fn shown_name(parent: &str, name: &str, dir: bool) -> String {
+    let parent = parent.trim_end_matches('/');
+    if dir && parent == "sys:/home" && PLACES.iter().any(|(n, p)| *n == name && p.ends_with(&format!("/{name}"))) {
+        return justlang::tr(name).into_owned();
+    }
+    let name = if dir { name } else { appfiles::shown(name).unwrap_or(name) };
+    String::from(name)
+}
+
 /// Lucide's symbol for a place in the sidebar, by its name.
 /// The colour of a place's badge in the sidebar.
 fn place_tint(name: &str) -> u32 {
     use ui::tint::*;
     match name {
         "Home" => BLUE,
+        "Applicazioni" => PURPLE,
         "Scrivania" => INDIGO,
         "Scaricati" => GREEN,
         "Immagini" => TEAL,
@@ -1314,6 +1459,7 @@ fn place_tint(name: &str) -> u32 {
 fn place_symbol(name: &str) -> &'static str {
     match name {
         "Home" => "house",
+        "Applicazioni" => "layout-grid",
         "Scrivania" => "monitor",
         "Documenti" => "folder-open",
         "Scaricati" => "folder-down",
@@ -1405,6 +1551,7 @@ impl App for Files {
                     m::item("Chiudi la scheda", "x", m::ctrl(K::Char('w'))),
                     m::line(),
                     m::command("Nuova cartella", "folder-plus"),
+                    m::command("Nuovo file", "file-plus"),
                     m::item("Rinomina", "pencil", m::key(K::F(2))),
                     m::item("Sposta nel cestino", "trash-2", m::key(K::Delete))
                 ]
@@ -1429,6 +1576,9 @@ impl App for Files {
     fn command(&mut self, menu: usize, item: usize) -> Action {
         if (menu, item) == (0, 3) {
             return self.do_action(Do::NewFolder);
+        }
+        if (menu, item) == (0, 4) {
+            return self.do_action(Do::NewFile);
         }
         Action::None
     }
@@ -1462,7 +1612,7 @@ impl App for Files {
     }
 
     fn size(&self) -> (i32, i32) {
-        (SIDEBAR + 18 + 24 + TILE_W * 4 + 8, 440)
+        (SIDEBAR + 18 + 24 + TILE_W * 4 + 8, 480)
     }
 
     fn draw(&mut self, c: &mut Canvas, area: Rect, _blur: &Canvas, _focused: bool) {
@@ -1522,7 +1672,8 @@ impl App for Files {
         let tag_x = if self.trash { content.right() - 16 - tw } else { self.find_btn(area).x - 10 - tw };
         let title_x = back.right() + 14;
         let mid = back.y + back.h / 2;
-        k.text_fit(c, Font::Strong20, title_x, mid, tag_x - title_x - 12, &self.title_of(), ui::text());
+        let title = self.title_of();
+        justlang::raw(|| k.text_fit(c, Font::Strong20, title_x, mid, tag_x - title_x - 12, &title, ui::text()));
         k.tag(c, tag_x, mid - th / 2, &count, None, "");
         if !self.trash {
             ui::icon_button(c, nt, "plus", self.hot == Some(Hot::NewTab) && self.tabs.len() <= 1);
@@ -1565,7 +1716,7 @@ impl App for Files {
                 // to be made again; the symbol meanwhile.
                 Preview::Ready(th) if th.scale() == c.scale() => draw_thumb(c, th, t.x + TILE_W / 2, t.y + ICON_MID),
                 // The icon theme's picture of the folder or the file.
-                _ => res::draw_icon(c, icon_for(&item.name, item.dir), ICON, t.x + (TILE_W - ICON) / 2, t.y + ICON_MID - ICON / 2),
+                _ => res::draw_icon(c, item.icon(), ICON, t.x + (TILE_W - ICON) / 2, t.y + ICON_MID - ICON / 2),
             }
             match &self.renaming {
                 Some((k2, name)) if *k2 == i => {
@@ -1573,13 +1724,17 @@ impl App for Files {
                     let f = Rect::new(t.x + TILE_W / 2 - w / 2, t.y + 74, w, 24);
                     c.fill_round(f, 8, ui::field());
                     c.stroke_round(f, 8, 1, ui::fg(0x66));
-                    let tw = text::draw(c, Font::Small, f.x + 8, f.y + 3, &text::fit(Font::Small, name, f.w - 14), ui::text());
+                    let tw = justlang::raw(|| text::draw(c, Font::Small, f.x + 8, f.y + 3, &text::fit(Font::Small, name, f.w - 14), ui::text()));
                     c.fill(Rect::new(f.x + 9 + tw, f.y + 5, 1, 14), ui::accent());
                 }
                 _ => {
-                    let label = text::fit(Font::Small, &item.name, TILE_W - 12);
-                    let ink = if selected { ui::text() } else { 0xFFDD_DDDD };
-                    text::draw_centered(c, Font::Small, t.x + TILE_W / 2, t.y + 76, &label, ink);
+                    let parent = item.at.clone().unwrap_or_else(|| format!("{}", self.dir));
+                    let shown = shown_name(&parent, &item.name, item.dir);
+                    let ink = ui::text();
+                    justlang::raw(|| {
+                        let label = text::fit(Font::Small, &shown, TILE_W - 12);
+                        text::draw_centered(c, Font::Small, t.x + TILE_W / 2, t.y + 76, &label, ink);
+                    });
                 }
             }
         }
@@ -1606,13 +1761,29 @@ impl App for Files {
             }
             self.selected = Some(i);
             if self.selection.len() > 1 {
-                if self.trash {
+                if self.in_bin() {
                     alloc::vec![("Elimina definitivamente", Do::Delete)]
                 } else {
-                    alloc::vec![("Sposta nel Cestino", Do::ToBin)]
+                    let mut v = alloc::vec![("Condividi", Do::Share)];
+                    v.extend(to_phones());
+                    v.push(("Sposta nel Cestino", Do::ToBin));
+                    v
                 }
-            } else if self.trash {
-                alloc::vec![("Elimina definitivamente", Do::Delete)]
+            } else if self.in_bin() {
+                let mut v = alloc::vec![("Elimina definitivamente", Do::Delete)];
+                if self.items[i].app.is_some() {
+                    v.insert(0, ("Rimetti a posto", Do::Restore));
+                }
+                v
+            } else if let Some(l) = &self.items[i].app {
+                let mut v = alloc::vec![("Apri", Do::Open)];
+                if self.results() {
+                    v.push(("Mostra nella cartella", Do::Reveal));
+                }
+                if !l.system || !super::appfolder::inside(&format!("{}", self.path_of(&self.items[i])), super::appfolder::DIR) {
+                    v.push(("Sposta nel Cestino", Do::ToBin));
+                }
+                v
             } else if self.results() {
                 // Found: where it is, instead of renaming it here.
                 if self.items[i].dir {
@@ -1636,13 +1807,15 @@ impl App for Files {
                 let path = format!("{}", self.path_of(&self.items[i]));
                 let mut v = alloc::vec![("Apri", Do::Open)];
                 v.extend(super::defaults::open_with(&path).into_iter().map(|(id, label)| (label, Do::OpenWith(id))));
+                v.push(("Condividi", Do::Share));
+                v.extend(to_phones());
                 v.extend([("Rinomina", Do::Rename), ("Sposta nel Cestino", Do::ToBin)]);
                 v
             }
         } else if self.results() {
             self.select_none();
             return Action::Redraw;
-        } else if self.trash {
+        } else if self.in_bin() {
             if self.items.is_empty() {
                 return Action::Redraw;
             }
@@ -1851,7 +2024,7 @@ impl App for Files {
         let r = if self.trash { dnd::to_bin(paths) } else { dnd::transfer(paths, &dir, dnd::copying(paths, &dir)) };
         Some(match r {
             Ok(_) => Action::Redraw,
-            Err(e) => Action::Notify(String::from("File"), e, "files"),
+            Err(e) => Action::Notify(String::from(justlang::app_name("File")), e, "files"),
         })
     }
 
@@ -2007,7 +2180,7 @@ impl App for Files {
             return Action::Redraw;
         }
         match ev.key {
-            Key::Delete => self.do_action(if self.trash { Do::Delete } else { Do::ToBin }),
+            Key::Delete => self.do_action(if self.in_bin() { Do::Delete } else { Do::ToBin }),
             Key::F(2) => self.do_action(Do::Rename),
             Key::Enter => match self.selected {
                 Some(i) => self.open_item(i),

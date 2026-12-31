@@ -1,0 +1,4662 @@
+diff --git a/src/api-impl/android/atl/CameraFrame.java b/src/api-impl/android/atl/CameraFrame.java
+new file mode 100644
+index 00000000..df462077
+--- /dev/null
++++ b/src/api-impl/android/atl/CameraFrame.java
+@@ -0,0 +1,104 @@
++package android.atl;
++
++import android.graphics.Rect;
++
++/** One picture of the camera, as NV21 and as ARGB, and the part of it that
++ * the app asked for (the zoom). The arrays are the camera's: whoever wants
++ * to keep the picture copies it. */
++public final class CameraFrame {
++	public final byte[] nv21;
++	public final int[] argb;
++	public final int width;
++	public final int height;
++	public final long timestamp;
++	public final Rect crop;
++	public final int jpegQuality;
++	public final int jpegOrientation;
++
++	public CameraFrame(byte[] nv21, int[] argb, int width, int height, long timestamp, Rect crop, int jpegQuality, int jpegOrientation) {
++		this.nv21 = nv21;
++		this.argb = argb;
++		this.width = width;
++		this.height = height;
++		this.timestamp = timestamp;
++		this.crop = crop;
++		this.jpegQuality = jpegQuality;
++		this.jpegOrientation = jpegOrientation;
++	}
++
++	/** The part shown in a w x h picture: the middle of the crop, in w x h's
++	 * proportions, as {left, top, width, height}. */
++	public int[] source(int w, int h) {
++		int cw = crop.right - crop.left, ch = crop.bottom - crop.top;
++		int sw = cw, sh = ch;
++		if ((long)cw * h > (long)ch * w)
++			sw = Math.max(1, (int)((long)ch * w / h));
++		else
++			sh = Math.max(1, (int)((long)cw * h / w));
++		return new int[] {crop.left + (cw - sw) / 2, crop.top + (ch - sh) / 2, sw, sh};
++	}
++
++	/** The picture at w x h, in Android's ARGB order. */
++	public int[] argb(int w, int h) {
++		int[] out = new int[w * h];
++		int[] s = source(w, h);
++		if (s[2] == w && s[3] == h) {
++			for (int y = 0; y < h; y++)
++				System.arraycopy(argb, (s[1] + y) * width + s[0], out, y * w, w);
++			return out;
++		}
++		int[] xs = columns(s[0], s[2], w);
++		for (int y = 0; y < h; y++) {
++			int row = (s[1] + (int)((long)y * s[3] / h)) * width;
++			for (int x = 0; x < w; x++)
++				out[y * w + x] = argb[row + xs[x]];
++		}
++		return out;
++	}
++
++	/** The picture at w x h (even), as NV21. */
++	public byte[] nv21(int w, int h) {
++		byte[] out = new byte[w * h * 3 / 2];
++		int[] s = source(w, h);
++		if (s[2] == width && s[3] == height && w == width && h == height) {
++			System.arraycopy(nv21, 0, out, 0, out.length);
++			return out;
++		}
++		int[] xs = columns(s[0], s[2], w);
++		for (int y = 0; y < h; y++) {
++			int row = (s[1] + (int)((long)y * s[3] / h)) * width;
++			for (int x = 0; x < w; x++)
++				out[y * w + x] = nv21[row + xs[x]];
++		}
++		int from = width * height, to = w * h;
++		for (int y = 0; y < h / 2; y++) {
++			int row = from + (s[1] + (int)(2L * y * s[3] / h)) / 2 * width;
++			for (int x = 0; x < w / 2; x++) {
++				int c = row + xs[2 * x] / 2 * 2;
++				out[to + y * w + 2 * x] = nv21[c];
++				out[to + y * w + 2 * x + 1] = nv21[c + 1];
++			}
++		}
++		return out;
++	}
++
++	private static int[] columns(int left, int span, int w) {
++		int[] xs = new int[w];
++		for (int x = 0; x < w; x++)
++			xs[x] = left + (int)((long)x * span / w);
++		return xs;
++	}
++
++	/** w x h pixels turned clockwise by 90, 180 or 270 degrees. */
++	public static int[] rotate(int[] px, int w, int h, int degrees) {
++		int[] out = new int[px.length];
++		for (int y = 0; y < h; y++)
++			for (int x = 0; x < w; x++) {
++				int to = degrees == 90 ? x * h + (h - 1 - y)
++				    : degrees == 180   ? (h - 1 - y) * w + (w - 1 - x)
++						       : (w - 1 - x) * h + y;
++				out[to] = px[y * w + x];
++			}
++		return out;
++	}
++}
+diff --git a/src/api-impl/android/atl/CameraSink.java b/src/api-impl/android/atl/CameraSink.java
+new file mode 100644
+index 00000000..94564fc6
+--- /dev/null
++++ b/src/api-impl/android/atl/CameraSink.java
+@@ -0,0 +1,11 @@
++package android.atl;
++
++/** Where the camera's pictures go: what is behind a Surface that a
++ * camera2 session gets (an ImageReader, a SurfaceView, a TextureView). */
++public interface CameraSink {
++	/** The size it asks for, or 0 when any will do. */
++	int sinkWidth();
++	int sinkHeight();
++	/** Takes a picture; false when it has no room for it yet. */
++	boolean picture(CameraFrame frame);
++}
+diff --git a/src/api-impl/android/graphics/Bitmap.java b/src/api-impl/android/graphics/Bitmap.java
+index 6a5d4481..903e0c26 100644
+--- a/src/api-impl/android/graphics/Bitmap.java
++++ b/src/api-impl/android/graphics/Bitmap.java
+@@ -92,7 +92,9 @@ public final class Bitmap implements Parcelable {
+ 	}
+ 
+ 	public static Bitmap createBitmap(int[] colors, int width, int height, Config config) {
+-		return createBitmap(width, height, config);
++		Bitmap bitmap = createBitmap(width, height, config);
++		bitmap.setPixels(colors, 0, width, 0, 0, width, height);
++		return bitmap;
+ 	}
+ 
+ 	public static Bitmap createBitmap(Bitmap src) {
+diff --git a/src/api-impl/android/graphics/SurfaceTexture.java b/src/api-impl/android/graphics/SurfaceTexture.java
+index 1be3b780..8f96bc48 100644
+--- a/src/api-impl/android/graphics/SurfaceTexture.java
++++ b/src/api-impl/android/graphics/SurfaceTexture.java
+@@ -1,12 +1,81 @@
+ package android.graphics;
+ 
+-public class SurfaceTexture {
++import android.atl.CameraFrame;
++import android.atl.CameraSink;
++import android.os.Handler;
+ 
+-	public static interface OnFrameAvailableListener {}
++/** The camera's pictures reach a TextureView through one of these. A
++ * texture of the app's own OpenGL (texName) stays empty: its pictures are
++ * dropped, and the app is not told about them. */
++public class SurfaceTexture implements CameraSink {
++	/** The TextureView that shows it. */
++	public volatile CameraSink view;
++	private int width;
++	private int height;
++	private volatile long timestamp;
++	private volatile boolean released;
++
++	public static interface OnFrameAvailableListener {
++		void onFrameAvailable(SurfaceTexture surfaceTexture);
++	}
+ 
+ 	public SurfaceTexture(int texName) {}
+ 
++	public SurfaceTexture(int texName, boolean singleBufferMode) {}
++
++	public SurfaceTexture(boolean singleBufferMode) {}
++
+ 	public void setOnFrameAvailableListener(OnFrameAvailableListener listener) {}
+ 
+-	public void release() {}
++	public void setOnFrameAvailableListener(OnFrameAvailableListener listener, Handler handler) {}
++
++	public void setDefaultBufferSize(int width, int height) {
++		this.width = width;
++		this.height = height;
++	}
++
++	public void updateTexImage() {}
++
++	public void releaseTexImage() {}
++
++	public void attachToGLContext(int texName) {}
++
++	public void detachFromGLContext() {}
++
++	public void getTransformMatrix(float[] mtx) {
++		for (int i = 0; i < 16; i++)
++			mtx[i] = i % 5 == 0 ? 1 : 0;
++	}
++
++	public long getTimestamp() {
++		return timestamp;
++	}
++
++	public void release() {
++		released = true;
++		view = null;
++	}
++
++	public boolean isReleased() {
++		return released;
++	}
++
++	@Override
++	public int sinkWidth() {
++		return width;
++	}
++
++	@Override
++	public int sinkHeight() {
++		return height;
++	}
++
++	@Override
++	public boolean picture(CameraFrame frame) {
++		CameraSink v = view;
++		if (v == null)
++			return true;
++		timestamp = frame.timestamp;
++		return v.picture(frame);
++	}
+ }
+diff --git a/src/api-impl/android/hardware/Camera.java b/src/api-impl/android/hardware/Camera.java
+index 53cbaed9..b9115399 100644
+--- a/src/api-impl/android/hardware/Camera.java
++++ b/src/api-impl/android/hardware/Camera.java
+@@ -33,16 +33,17 @@ public class Camera {
+ 		}
+ 	}
+ 
++	/* The native methods are camera2's too (CameraDeviceImpl), so public. */
+ 	/* The descriptor of /dev/video<id>, or -errno. */
+-	private static native int native_open(int id);
++	public static native int native_open(int id);
+ 	/* The sizes the camera offers, as width, height pairs. */
+-	private static native int[] native_sizes(int fd);
++	public static native int[] native_sizes(int fd);
+ 	/* Pictures of about this size from now on: (width << 16) | height, or -errno. */
+-	private static native int native_format(int fd, int width, int height);
++	public static native int native_format(int fd, int width, int height);
+ 	/* The next picture: `frame` as NV21, `argb` (width * height) in Android's
+ 	 * ARGB order; 0, or -errno. Waits for the camera. */
+-	private static native int native_read(int fd, byte[] frame, int[] argb, int width, int height);
+-	private static native void native_close(int fd);
++	public static native int native_read(int fd, byte[] frame, int[] argb, int width, int height);
++	public static native void native_close(int fd);
+ 
+ 	public static final String ACTION_NEW_PICTURE = "android.hardware.action.NEW_PICTURE";
+ 	public static final String ACTION_NEW_VIDEO = "android.hardware.action.NEW_VIDEO";
+diff --git a/src/api-impl/android/hardware/camera2/CameraAccessException.java b/src/api-impl/android/hardware/camera2/CameraAccessException.java
+index ebe9aed1..d8d36f01 100644
+--- a/src/api-impl/android/hardware/camera2/CameraAccessException.java
++++ b/src/api-impl/android/hardware/camera2/CameraAccessException.java
+@@ -2,4 +2,53 @@ package android.hardware.camera2;
+ 
+ import android.util.AndroidException;
+ 
+-public class CameraAccessException extends AndroidException {}
++public class CameraAccessException extends AndroidException {
++	public static final int CAMERA_DISABLED = 1;
++	public static final int CAMERA_DISCONNECTED = 2;
++	public static final int CAMERA_ERROR = 3;
++	public static final int CAMERA_IN_USE = 4;
++	public static final int MAX_CAMERAS_IN_USE = 5;
++
++	private final int reason;
++
++	public CameraAccessException(int problem) {
++		super(text(problem));
++		reason = problem;
++	}
++
++	public CameraAccessException(int problem, String message) {
++		super(text(problem) + ": " + message);
++		reason = problem;
++	}
++
++	public CameraAccessException(int problem, String message, Throwable cause) {
++		super(text(problem) + ": " + message, cause);
++		reason = problem;
++	}
++
++	public CameraAccessException(int problem, Throwable cause) {
++		super(text(problem), cause);
++		reason = problem;
++	}
++
++	public final int getReason() {
++		return reason;
++	}
++
++	private static String text(int problem) {
++		switch (problem) {
++			case CAMERA_DISABLED:
++				return "CAMERA_DISABLED (1)";
++			case CAMERA_DISCONNECTED:
++				return "CAMERA_DISCONNECTED (2)";
++			case CAMERA_ERROR:
++				return "CAMERA_ERROR (3)";
++			case CAMERA_IN_USE:
++				return "CAMERA_IN_USE (4)";
++			case MAX_CAMERAS_IN_USE:
++				return "MAX_CAMERAS_IN_USE (5)";
++			default:
++				return "<UNKNOWN ERROR> (" + problem + ")";
++		}
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/CameraCaptureSession.java b/src/api-impl/android/hardware/camera2/CameraCaptureSession.java
+new file mode 100644
+index 00000000..2de52d00
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/CameraCaptureSession.java
+@@ -0,0 +1,102 @@
++package android.hardware.camera2;
++
++import android.hardware.camera2.params.OutputConfiguration;
++import android.os.Handler;
++import android.view.Surface;
++import java.util.Collection;
++import java.util.List;
++import java.util.concurrent.Executor;
++
++/** The surfaces an open camera works for; see CameraDeviceImpl.Session. */
++public abstract class CameraCaptureSession implements AutoCloseable {
++	public CameraCaptureSession() {}
++
++	public abstract CameraDevice getDevice();
++
++	public abstract void prepare(Surface surface) throws CameraAccessException;
++
++	public abstract void finalizeOutputConfigurations(List<OutputConfiguration> outputs) throws CameraAccessException;
++
++	public abstract int capture(CaptureRequest request, CaptureCallback listener, Handler handler) throws CameraAccessException;
++
++	public int captureSingleRequest(CaptureRequest request, Executor executor, CaptureCallback listener) throws CameraAccessException {
++		throw new UnsupportedOperationException("Subclasses must override this method");
++	}
++
++	public abstract int captureBurst(List<CaptureRequest> requests, CaptureCallback listener, Handler handler) throws CameraAccessException;
++
++	public int captureBurstRequests(List<CaptureRequest> requests, Executor executor, CaptureCallback listener) throws CameraAccessException {
++		throw new UnsupportedOperationException("Subclasses must override this method");
++	}
++
++	public abstract int setRepeatingRequest(CaptureRequest request, CaptureCallback listener, Handler handler) throws CameraAccessException;
++
++	public int setSingleRepeatingRequest(CaptureRequest request, Executor executor, CaptureCallback listener) throws CameraAccessException {
++		throw new UnsupportedOperationException("Subclasses must override this method");
++	}
++
++	public abstract int setRepeatingBurst(List<CaptureRequest> requests, CaptureCallback listener, Handler handler) throws CameraAccessException;
++
++	public int setRepeatingBurstRequests(List<CaptureRequest> requests, Executor executor, CaptureCallback listener) throws CameraAccessException {
++		throw new UnsupportedOperationException("Subclasses must override this method");
++	}
++
++	public abstract void stopRepeating() throws CameraAccessException;
++
++	public abstract void abortCaptures() throws CameraAccessException;
++
++	public abstract boolean isReprocessable();
++
++	public abstract Surface getInputSurface();
++
++	public void updateOutputConfiguration(OutputConfiguration config) throws CameraAccessException {
++		throw new UnsupportedOperationException("Subclasses must override this method");
++	}
++
++	public CameraOfflineSession switchToOffline(Collection<Surface> offlineSurfaces, Executor executor, CameraOfflineSession.CameraOfflineSessionCallback listener) throws CameraAccessException {
++		throw new UnsupportedOperationException("Subclasses must override this method");
++	}
++
++	public boolean supportsOfflineProcessing(Surface surface) {
++		return false;
++	}
++
++	@Override
++	public abstract void close();
++
++	public static abstract class StateCallback {
++		public StateCallback() {}
++
++		public abstract void onConfigured(CameraCaptureSession session);
++
++		public abstract void onConfigureFailed(CameraCaptureSession session);
++
++		public void onReady(CameraCaptureSession session) {}
++
++		public void onActive(CameraCaptureSession session) {}
++
++		public void onCaptureQueueEmpty(CameraCaptureSession session) {}
++
++		public void onClosed(CameraCaptureSession session) {}
++
++		public void onSurfacePrepared(CameraCaptureSession session, Surface surface) {}
++	}
++
++	public static abstract class CaptureCallback {
++		public CaptureCallback() {}
++
++		public void onCaptureStarted(CameraCaptureSession session, CaptureRequest request, long timestamp, long frameNumber) {}
++
++		public void onCaptureProgressed(CameraCaptureSession session, CaptureRequest request, CaptureResult partialResult) {}
++
++		public void onCaptureCompleted(CameraCaptureSession session, CaptureRequest request, TotalCaptureResult result) {}
++
++		public void onCaptureFailed(CameraCaptureSession session, CaptureRequest request, CaptureFailure failure) {}
++
++		public void onCaptureSequenceCompleted(CameraCaptureSession session, int sequenceId, long frameNumber) {}
++
++		public void onCaptureSequenceAborted(CameraCaptureSession session, int sequenceId) {}
++
++		public void onCaptureBufferLost(CameraCaptureSession session, CaptureRequest request, Surface target, long frameNumber) {}
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/CameraCharacteristics.java b/src/api-impl/android/hardware/camera2/CameraCharacteristics.java
+new file mode 100644
+index 00000000..647d4d32
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/CameraCharacteristics.java
+@@ -0,0 +1,235 @@
++package android.hardware.camera2;
++
++import android.graphics.Rect;
++import android.hardware.camera2.params.BlackLevelPattern;
++import android.hardware.camera2.params.Capability;
++import android.hardware.camera2.params.ColorSpaceTransform;
++import android.hardware.camera2.params.DynamicRangeProfiles;
++import android.hardware.camera2.params.MandatoryStreamCombination;
++import android.hardware.camera2.params.MultiResolutionStreamConfigurationMap;
++import android.hardware.camera2.params.StreamConfigurationMap;
++import android.util.Range;
++import android.util.Rational;
++import android.util.Size;
++import android.util.SizeF;
++
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.Set;
++
++/** What a camera can do; CameraManager fills it from the webcam's sizes. */
++public final class CameraCharacteristics extends CameraMetadata<CameraCharacteristics.Key<?>> {
++	public static final Key<int[]> COLOR_CORRECTION_AVAILABLE_ABERRATION_MODES = new Key<int[]>("android.colorCorrection.availableAberrationModes", int[].class);
++	public static final Key<int[]> CONTROL_AE_AVAILABLE_ANTIBANDING_MODES = new Key<int[]>("android.control.aeAvailableAntibandingModes", int[].class);
++	public static final Key<int[]> CONTROL_AE_AVAILABLE_MODES = new Key<int[]>("android.control.aeAvailableModes", int[].class);
++	public static final Key<Range<Integer>[]> CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES = new Key<Range<Integer>[]>("android.control.aeAvailableTargetFpsRanges", (Class)Range[].class);
++	public static final Key<Range<Integer>> CONTROL_AE_COMPENSATION_RANGE = new Key<Range<Integer>>("android.control.aeCompensationRange", (Class)Range.class);
++	public static final Key<Rational> CONTROL_AE_COMPENSATION_STEP = new Key<Rational>("android.control.aeCompensationStep", Rational.class);
++	public static final Key<int[]> CONTROL_AF_AVAILABLE_MODES = new Key<int[]>("android.control.afAvailableModes", int[].class);
++	public static final Key<int[]> CONTROL_AVAILABLE_EFFECTS = new Key<int[]>("android.control.availableEffects", int[].class);
++	public static final Key<int[]> CONTROL_AVAILABLE_SCENE_MODES = new Key<int[]>("android.control.availableSceneModes", int[].class);
++	public static final Key<int[]> CONTROL_AVAILABLE_VIDEO_STABILIZATION_MODES = new Key<int[]>("android.control.availableVideoStabilizationModes", int[].class);
++	public static final Key<int[]> CONTROL_AWB_AVAILABLE_MODES = new Key<int[]>("android.control.awbAvailableModes", int[].class);
++	public static final Key<int[]> CONTROL_MAX_REGIONS = new Key<int[]>("android.control.maxRegions", int[].class);
++	public static final Key<Integer> CONTROL_MAX_REGIONS_AE = new Key<Integer>("android.control.maxRegionsAe", Integer.class);
++	public static final Key<Integer> CONTROL_MAX_REGIONS_AWB = new Key<Integer>("android.control.maxRegionsAwb", Integer.class);
++	public static final Key<Integer> CONTROL_MAX_REGIONS_AF = new Key<Integer>("android.control.maxRegionsAf", Integer.class);
++	public static final Key<Boolean> CONTROL_AE_LOCK_AVAILABLE = new Key<Boolean>("android.control.aeLockAvailable", Boolean.class);
++	public static final Key<Boolean> CONTROL_AWB_LOCK_AVAILABLE = new Key<Boolean>("android.control.awbLockAvailable", Boolean.class);
++	public static final Key<int[]> CONTROL_AVAILABLE_MODES = new Key<int[]>("android.control.availableModes", int[].class);
++	public static final Key<Range<Integer>> CONTROL_POST_RAW_SENSITIVITY_BOOST_RANGE = new Key<Range<Integer>>("android.control.postRawSensitivityBoostRange", (Class)Range.class);
++	public static final Key<int[]> CONTROL_AVAILABLE_EXTENDED_SCENE_MODE_MAX_SIZES = new Key<int[]>("android.control.availableExtendedSceneModeMaxSizes", int[].class);
++	public static final Key<float[]> CONTROL_AVAILABLE_EXTENDED_SCENE_MODE_ZOOM_RATIO_RANGES = new Key<float[]>("android.control.availableExtendedSceneModeZoomRatioRanges", float[].class);
++	public static final Key<Capability[]> CONTROL_AVAILABLE_EXTENDED_SCENE_MODE_CAPABILITIES = new Key<Capability[]>("android.control.availableExtendedSceneModeCapabilities", Capability[].class);
++	public static final Key<Range<Float>> CONTROL_ZOOM_RATIO_RANGE = new Key<Range<Float>>("android.control.zoomRatioRange", (Class)Range.class);
++	public static final Key<int[]> EDGE_AVAILABLE_EDGE_MODES = new Key<int[]>("android.edge.availableEdgeModes", int[].class);
++	public static final Key<Boolean> FLASH_INFO_AVAILABLE = new Key<Boolean>("android.flash.info.available", Boolean.class);
++	public static final Key<Integer> FLASH_INFO_STRENGTH_MAXIMUM_LEVEL = new Key<Integer>("android.flash.info.strengthMaximumLevel", Integer.class);
++	public static final Key<Integer> FLASH_INFO_STRENGTH_DEFAULT_LEVEL = new Key<Integer>("android.flash.info.strengthDefaultLevel", Integer.class);
++	public static final Key<int[]> HOT_PIXEL_AVAILABLE_HOT_PIXEL_MODES = new Key<int[]>("android.hotPixel.availableHotPixelModes", int[].class);
++	public static final Key<Size[]> JPEG_AVAILABLE_THUMBNAIL_SIZES = new Key<Size[]>("android.jpeg.availableThumbnailSizes", Size[].class);
++	public static final Key<float[]> LENS_INFO_AVAILABLE_APERTURES = new Key<float[]>("android.lens.info.availableApertures", float[].class);
++	public static final Key<float[]> LENS_INFO_AVAILABLE_FILTER_DENSITIES = new Key<float[]>("android.lens.info.availableFilterDensities", float[].class);
++	public static final Key<float[]> LENS_INFO_AVAILABLE_FOCAL_LENGTHS = new Key<float[]>("android.lens.info.availableFocalLengths", float[].class);
++	public static final Key<int[]> LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION = new Key<int[]>("android.lens.info.availableOpticalStabilization", int[].class);
++	public static final Key<Float> LENS_INFO_HYPERFOCAL_DISTANCE = new Key<Float>("android.lens.info.hyperfocalDistance", Float.class);
++	public static final Key<Float> LENS_INFO_MINIMUM_FOCUS_DISTANCE = new Key<Float>("android.lens.info.minimumFocusDistance", Float.class);
++	public static final Key<Size> LENS_INFO_SHADING_MAP_SIZE = new Key<Size>("android.lens.info.shadingMapSize", Size.class);
++	public static final Key<Integer> LENS_INFO_FOCUS_DISTANCE_CALIBRATION = new Key<Integer>("android.lens.info.focusDistanceCalibration", Integer.class);
++	public static final Key<Integer> LENS_FACING = new Key<Integer>("android.lens.facing", Integer.class);
++	public static final Key<float[]> LENS_POSE_ROTATION = new Key<float[]>("android.lens.poseRotation", float[].class);
++	public static final Key<float[]> LENS_POSE_TRANSLATION = new Key<float[]>("android.lens.poseTranslation", float[].class);
++	public static final Key<float[]> LENS_INTRINSIC_CALIBRATION = new Key<float[]>("android.lens.intrinsicCalibration", float[].class);
++	public static final Key<float[]> LENS_RADIAL_DISTORTION = new Key<float[]>("android.lens.radialDistortion", float[].class);
++	public static final Key<Integer> LENS_POSE_REFERENCE = new Key<Integer>("android.lens.poseReference", Integer.class);
++	public static final Key<float[]> LENS_DISTORTION = new Key<float[]>("android.lens.distortion", float[].class);
++	public static final Key<float[]> LENS_DISTORTION_MAXIMUM_RESOLUTION = new Key<float[]>("android.lens.distortionMaximumResolution", float[].class);
++	public static final Key<float[]> LENS_INTRINSIC_CALIBRATION_MAXIMUM_RESOLUTION = new Key<float[]>("android.lens.intrinsicCalibrationMaximumResolution", float[].class);
++	public static final Key<int[]> NOISE_REDUCTION_AVAILABLE_NOISE_REDUCTION_MODES = new Key<int[]>("android.noiseReduction.availableNoiseReductionModes", int[].class);
++	public static final Key<Byte> QUIRKS_USE_PARTIAL_RESULT = new Key<Byte>("android.quirks.usePartialResult", Byte.class);
++	public static final Key<int[]> REQUEST_MAX_NUM_OUTPUT_STREAMS = new Key<int[]>("android.request.maxNumOutputStreams", int[].class);
++	public static final Key<Integer> REQUEST_MAX_NUM_OUTPUT_RAW = new Key<Integer>("android.request.maxNumOutputRaw", Integer.class);
++	public static final Key<Integer> REQUEST_MAX_NUM_OUTPUT_PROC = new Key<Integer>("android.request.maxNumOutputProc", Integer.class);
++	public static final Key<Integer> REQUEST_MAX_NUM_OUTPUT_PROC_STALLING = new Key<Integer>("android.request.maxNumOutputProcStalling", Integer.class);
++	public static final Key<Integer> REQUEST_MAX_NUM_INPUT_STREAMS = new Key<Integer>("android.request.maxNumInputStreams", Integer.class);
++	public static final Key<Byte> REQUEST_PIPELINE_MAX_DEPTH = new Key<Byte>("android.request.pipelineMaxDepth", Byte.class);
++	public static final Key<Integer> REQUEST_PARTIAL_RESULT_COUNT = new Key<Integer>("android.request.partialResultCount", Integer.class);
++	public static final Key<int[]> REQUEST_AVAILABLE_CAPABILITIES = new Key<int[]>("android.request.availableCapabilities", int[].class);
++	public static final Key<int[]> REQUEST_AVAILABLE_REQUEST_KEYS = new Key<int[]>("android.request.availableRequestKeys", int[].class);
++	public static final Key<int[]> REQUEST_AVAILABLE_RESULT_KEYS = new Key<int[]>("android.request.availableResultKeys", int[].class);
++	public static final Key<int[]> REQUEST_AVAILABLE_CHARACTERISTICS_KEYS = new Key<int[]>("android.request.availableCharacteristicsKeys", int[].class);
++	public static final Key<int[]> REQUEST_AVAILABLE_SESSION_KEYS = new Key<int[]>("android.request.availableSessionKeys", int[].class);
++	public static final Key<int[]> REQUEST_AVAILABLE_PHYSICAL_CAMERA_REQUEST_KEYS = new Key<int[]>("android.request.availablePhysicalCameraRequestKeys", int[].class);
++	public static final Key<int[]> REQUEST_CHARACTERISTIC_KEYS_NEEDING_PERMISSION = new Key<int[]>("android.request.characteristicKeysNeedingPermission", int[].class);
++	public static final Key<DynamicRangeProfiles> REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES = new Key<DynamicRangeProfiles>("android.request.availableDynamicRangeProfiles", DynamicRangeProfiles.class);
++	public static final Key<long[]> REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES_MAP = new Key<long[]>("android.request.availableDynamicRangeProfilesMap", long[].class);
++	public static final Key<Long> REQUEST_RECOMMENDED_TEN_BIT_DYNAMIC_RANGE_PROFILE = new Key<Long>("android.request.recommendedTenBitDynamicRangeProfile", Long.class);
++	public static final Key<int[]> SCALER_AVAILABLE_FORMATS = new Key<int[]>("android.scaler.availableFormats", int[].class);
++	public static final Key<long[]> SCALER_AVAILABLE_JPEG_MIN_DURATIONS = new Key<long[]>("android.scaler.availableJpegMinDurations", long[].class);
++	public static final Key<Size[]> SCALER_AVAILABLE_JPEG_SIZES = new Key<Size[]>("android.scaler.availableJpegSizes", Size[].class);
++	public static final Key<Float> SCALER_AVAILABLE_MAX_DIGITAL_ZOOM = new Key<Float>("android.scaler.availableMaxDigitalZoom", Float.class);
++	public static final Key<long[]> SCALER_AVAILABLE_PROCESSED_MIN_DURATIONS = new Key<long[]>("android.scaler.availableProcessedMinDurations", long[].class);
++	public static final Key<Size[]> SCALER_AVAILABLE_PROCESSED_SIZES = new Key<Size[]>("android.scaler.availableProcessedSizes", Size[].class);
++	public static final Key<StreamConfigurationMap> SCALER_STREAM_CONFIGURATION_MAP = new Key<StreamConfigurationMap>("android.scaler.streamConfigurationMap", StreamConfigurationMap.class);
++	public static final Key<Integer> SCALER_CROPPING_TYPE = new Key<Integer>("android.scaler.croppingType", Integer.class);
++	public static final Key<MandatoryStreamCombination[]> SCALER_MANDATORY_STREAM_COMBINATIONS = new Key<MandatoryStreamCombination[]>("android.scaler.mandatoryStreamCombinations", MandatoryStreamCombination[].class);
++	public static final Key<MandatoryStreamCombination[]> SCALER_MANDATORY_CONCURRENT_STREAM_COMBINATIONS = new Key<MandatoryStreamCombination[]>("android.scaler.mandatoryConcurrentStreamCombinations", MandatoryStreamCombination[].class);
++	public static final Key<int[]> SCALER_AVAILABLE_ROTATE_AND_CROP_MODES = new Key<int[]>("android.scaler.availableRotateAndCropModes", int[].class);
++	public static final Key<Size> SCALER_DEFAULT_SECURE_IMAGE_SIZE = new Key<Size>("android.scaler.defaultSecureImageSize", Size.class);
++	public static final Key<MultiResolutionStreamConfigurationMap> SCALER_MULTI_RESOLUTION_STREAM_CONFIGURATION_MAP = new Key<MultiResolutionStreamConfigurationMap>("android.scaler.multiResolutionStreamConfigurationMap", MultiResolutionStreamConfigurationMap.class);
++	public static final Key<StreamConfigurationMap> SCALER_STREAM_CONFIGURATION_MAP_MAXIMUM_RESOLUTION = new Key<StreamConfigurationMap>("android.scaler.streamConfigurationMapMaximumResolution", StreamConfigurationMap.class);
++	public static final Key<MandatoryStreamCombination[]> SCALER_MANDATORY_MAXIMUM_RESOLUTION_STREAM_COMBINATIONS = new Key<MandatoryStreamCombination[]>("android.scaler.mandatoryMaximumResolutionStreamCombinations", MandatoryStreamCombination[].class);
++	public static final Key<MandatoryStreamCombination[]> SCALER_MANDATORY_TEN_BIT_OUTPUT_STREAM_COMBINATIONS = new Key<MandatoryStreamCombination[]>("android.scaler.mandatoryTenBitOutputStreamCombinations", MandatoryStreamCombination[].class);
++	public static final Key<MandatoryStreamCombination[]> SCALER_MANDATORY_PREVIEW_STABILIZATION_OUTPUT_STREAM_COMBINATIONS = new Key<MandatoryStreamCombination[]>("android.scaler.mandatoryPreviewStabilizationOutputStreamCombinations", MandatoryStreamCombination[].class);
++	public static final Key<Boolean> SCALER_MULTI_RESOLUTION_STREAM_SUPPORTED = new Key<Boolean>("android.scaler.multiResolutionStreamSupported", Boolean.class);
++	public static final Key<long[]> SCALER_AVAILABLE_STREAM_USE_CASES = new Key<long[]>("android.scaler.availableStreamUseCases", long[].class);
++	public static final Key<MandatoryStreamCombination[]> SCALER_MANDATORY_USE_CASE_STREAM_COMBINATIONS = new Key<MandatoryStreamCombination[]>("android.scaler.mandatoryUseCaseStreamCombinations", MandatoryStreamCombination[].class);
++	public static final Key<Rect> SENSOR_INFO_ACTIVE_ARRAY_SIZE = new Key<Rect>("android.sensor.info.activeArraySize", Rect.class);
++	public static final Key<Range<Integer>> SENSOR_INFO_SENSITIVITY_RANGE = new Key<Range<Integer>>("android.sensor.info.sensitivityRange", (Class)Range.class);
++	public static final Key<Integer> SENSOR_INFO_COLOR_FILTER_ARRANGEMENT = new Key<Integer>("android.sensor.info.colorFilterArrangement", Integer.class);
++	public static final Key<Range<Long>> SENSOR_INFO_EXPOSURE_TIME_RANGE = new Key<Range<Long>>("android.sensor.info.exposureTimeRange", (Class)Range.class);
++	public static final Key<Long> SENSOR_INFO_MAX_FRAME_DURATION = new Key<Long>("android.sensor.info.maxFrameDuration", Long.class);
++	public static final Key<SizeF> SENSOR_INFO_PHYSICAL_SIZE = new Key<SizeF>("android.sensor.info.physicalSize", SizeF.class);
++	public static final Key<Size> SENSOR_INFO_PIXEL_ARRAY_SIZE = new Key<Size>("android.sensor.info.pixelArraySize", Size.class);
++	public static final Key<Integer> SENSOR_INFO_WHITE_LEVEL = new Key<Integer>("android.sensor.info.whiteLevel", Integer.class);
++	public static final Key<Integer> SENSOR_INFO_TIMESTAMP_SOURCE = new Key<Integer>("android.sensor.info.timestampSource", Integer.class);
++	public static final Key<Boolean> SENSOR_INFO_LENS_SHADING_APPLIED = new Key<Boolean>("android.sensor.info.lensShadingApplied", Boolean.class);
++	public static final Key<Rect> SENSOR_INFO_PRE_CORRECTION_ACTIVE_ARRAY_SIZE = new Key<Rect>("android.sensor.info.preCorrectionActiveArraySize", Rect.class);
++	public static final Key<Rect> SENSOR_INFO_ACTIVE_ARRAY_SIZE_MAXIMUM_RESOLUTION = new Key<Rect>("android.sensor.info.activeArraySizeMaximumResolution", Rect.class);
++	public static final Key<Size> SENSOR_INFO_PIXEL_ARRAY_SIZE_MAXIMUM_RESOLUTION = new Key<Size>("android.sensor.info.pixelArraySizeMaximumResolution", Size.class);
++	public static final Key<Rect> SENSOR_INFO_PRE_CORRECTION_ACTIVE_ARRAY_SIZE_MAXIMUM_RESOLUTION = new Key<Rect>("android.sensor.info.preCorrectionActiveArraySizeMaximumResolution", Rect.class);
++	public static final Key<Size> SENSOR_INFO_BINNING_FACTOR = new Key<Size>("android.sensor.info.binningFactor", Size.class);
++	public static final Key<Integer> SENSOR_REFERENCE_ILLUMINANT1 = new Key<Integer>("android.sensor.referenceIlluminant1", Integer.class);
++	public static final Key<Byte> SENSOR_REFERENCE_ILLUMINANT2 = new Key<Byte>("android.sensor.referenceIlluminant2", Byte.class);
++	public static final Key<ColorSpaceTransform> SENSOR_CALIBRATION_TRANSFORM1 = new Key<ColorSpaceTransform>("android.sensor.calibrationTransform1", ColorSpaceTransform.class);
++	public static final Key<ColorSpaceTransform> SENSOR_CALIBRATION_TRANSFORM2 = new Key<ColorSpaceTransform>("android.sensor.calibrationTransform2", ColorSpaceTransform.class);
++	public static final Key<ColorSpaceTransform> SENSOR_COLOR_TRANSFORM1 = new Key<ColorSpaceTransform>("android.sensor.colorTransform1", ColorSpaceTransform.class);
++	public static final Key<ColorSpaceTransform> SENSOR_COLOR_TRANSFORM2 = new Key<ColorSpaceTransform>("android.sensor.colorTransform2", ColorSpaceTransform.class);
++	public static final Key<ColorSpaceTransform> SENSOR_FORWARD_MATRIX1 = new Key<ColorSpaceTransform>("android.sensor.forwardMatrix1", ColorSpaceTransform.class);
++	public static final Key<ColorSpaceTransform> SENSOR_FORWARD_MATRIX2 = new Key<ColorSpaceTransform>("android.sensor.forwardMatrix2", ColorSpaceTransform.class);
++	public static final Key<BlackLevelPattern> SENSOR_BLACK_LEVEL_PATTERN = new Key<BlackLevelPattern>("android.sensor.blackLevelPattern", BlackLevelPattern.class);
++	public static final Key<Integer> SENSOR_MAX_ANALOG_SENSITIVITY = new Key<Integer>("android.sensor.maxAnalogSensitivity", Integer.class);
++	public static final Key<Integer> SENSOR_ORIENTATION = new Key<Integer>("android.sensor.orientation", Integer.class);
++	public static final Key<int[]> SENSOR_AVAILABLE_TEST_PATTERN_MODES = new Key<int[]>("android.sensor.availableTestPatternModes", int[].class);
++	public static final Key<Rect[]> SENSOR_OPTICAL_BLACK_REGIONS = new Key<Rect[]>("android.sensor.opticalBlackRegions", Rect[].class);
++	public static final Key<int[]> SHADING_AVAILABLE_MODES = new Key<int[]>("android.shading.availableModes", int[].class);
++	public static final Key<int[]> STATISTICS_INFO_AVAILABLE_FACE_DETECT_MODES = new Key<int[]>("android.statistics.info.availableFaceDetectModes", int[].class);
++	public static final Key<Integer> STATISTICS_INFO_MAX_FACE_COUNT = new Key<Integer>("android.statistics.info.maxFaceCount", Integer.class);
++	public static final Key<boolean[]> STATISTICS_INFO_AVAILABLE_HOT_PIXEL_MAP_MODES = new Key<boolean[]>("android.statistics.info.availableHotPixelMapModes", boolean[].class);
++	public static final Key<int[]> STATISTICS_INFO_AVAILABLE_LENS_SHADING_MAP_MODES = new Key<int[]>("android.statistics.info.availableLensShadingMapModes", int[].class);
++	public static final Key<int[]> STATISTICS_INFO_AVAILABLE_OIS_DATA_MODES = new Key<int[]>("android.statistics.info.availableOisDataModes", int[].class);
++	public static final Key<Integer> TONEMAP_MAX_CURVE_POINTS = new Key<Integer>("android.tonemap.maxCurvePoints", Integer.class);
++	public static final Key<int[]> TONEMAP_AVAILABLE_TONE_MAP_MODES = new Key<int[]>("android.tonemap.availableToneMapModes", int[].class);
++	public static final Key<int[]> LED_AVAILABLE_LEDS = new Key<int[]>("android.led.availableLeds", int[].class);
++	public static final Key<Integer> INFO_SUPPORTED_HARDWARE_LEVEL = new Key<Integer>("android.info.supportedHardwareLevel", Integer.class);
++	public static final Key<String> INFO_VERSION = new Key<String>("android.info.version", String.class);
++	public static final Key<long[]> INFO_DEVICE_STATE_ORIENTATIONS = new Key<long[]>("android.info.deviceStateOrientations", long[].class);
++	public static final Key<Integer> SYNC_MAX_LATENCY = new Key<Integer>("android.sync.maxLatency", Integer.class);
++	public static final Key<Integer> REPROCESS_MAX_CAPTURE_STALL = new Key<Integer>("android.reprocess.maxCaptureStall", Integer.class);
++	public static final Key<Boolean> DEPTH_DEPTH_IS_EXCLUSIVE = new Key<Boolean>("android.depth.depthIsExclusive", Boolean.class);
++	public static final Key<byte[]> LOGICAL_MULTI_CAMERA_PHYSICAL_IDS = new Key<byte[]>("android.logicalMultiCamera.physicalIds", byte[].class);
++	public static final Key<Integer> LOGICAL_MULTI_CAMERA_SENSOR_SYNC_TYPE = new Key<Integer>("android.logicalMultiCamera.sensorSyncType", Integer.class);
++	public static final Key<int[]> DISTORTION_CORRECTION_AVAILABLE_MODES = new Key<int[]>("android.distortionCorrection.availableModes", int[].class);
++	public static final Key<int[]> AUTOMOTIVE_LENS_FACING = new Key<int[]>("android.automotive.lens.facing", int[].class);
++	public static final Key<Integer> AUTOMOTIVE_LOCATION = new Key<Integer>("android.automotive.location", Integer.class);
++
++	private final Map<Key<?>, Object> values = new HashMap<Key<?>, Object>();
++	List<CaptureRequest.Key<?>> requestKeys = Collections.emptyList();
++	List<CaptureResult.Key<?>> resultKeys = Collections.emptyList();
++
++	CameraCharacteristics() {}
++
++	<T> void put(Key<T> key, T value) {
++		values.put(key, value);
++	}
++
++	@SuppressWarnings("unchecked")
++	public <T> T get(Key<T> key) {
++		return (T)values.get(key);
++	}
++
++	@Override
++	public List<Key<?>> getKeys() {
++		return Collections.unmodifiableList(new ArrayList<Key<?>>(values.keySet()));
++	}
++
++	public List<Key<?>> getKeysNeedingPermission() {
++		return Collections.emptyList();
++	}
++
++	public List<CaptureRequest.Key<?>> getAvailableCaptureRequestKeys() {
++		return requestKeys;
++	}
++
++	public List<CaptureResult.Key<?>> getAvailableCaptureResultKeys() {
++		return resultKeys;
++	}
++
++	public List<CaptureRequest.Key<?>> getAvailableSessionKeys() {
++		return Collections.emptyList();
++	}
++
++	public List<CaptureRequest.Key<?>> getAvailablePhysicalCameraRequestKeys() {
++		return null;
++	}
++
++	public Set<String> getPhysicalCameraIds() {
++		return Collections.emptySet();
++	}
++
++	public static final class Key<T> {
++		private final String name;
++
++		public Key(String name, Class<T> type) {
++			if (name == null)
++				throw new NullPointerException("Key needs a valid name");
++			this.name = name;
++		}
++
++		public Key(String name, Class<T> type, long vendorId) {
++			this(name, type);
++		}
++
++		public String getName() {
++			return name;
++		}
++
++		@Override
++		public final int hashCode() {
++			return name.hashCode();
++		}
++
++		@Override
++		public final boolean equals(Object o) {
++			return o instanceof Key && ((Key<?>)o).name.equals(name);
++		}
++
++		@Override
++		public String toString() {
++			return "CameraCharacteristics.Key(" + name + ")";
++		}
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/CameraConstrainedHighSpeedCaptureSession.java b/src/api-impl/android/hardware/camera2/CameraConstrainedHighSpeedCaptureSession.java
+new file mode 100644
+index 00000000..dacbd955
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/CameraConstrainedHighSpeedCaptureSession.java
+@@ -0,0 +1,10 @@
++package android.hardware.camera2;
++
++import java.util.List;
++
++/** Slow motion: no webcam offers it, so no session of this type exists. */
++public abstract class CameraConstrainedHighSpeedCaptureSession extends CameraCaptureSession {
++	public CameraConstrainedHighSpeedCaptureSession() {}
++
++	public abstract List<CaptureRequest> createHighSpeedRequestList(CaptureRequest request) throws CameraAccessException;
++}
+diff --git a/src/api-impl/android/hardware/camera2/CameraDevice.java b/src/api-impl/android/hardware/camera2/CameraDevice.java
+new file mode 100644
+index 00000000..e60afeb0
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/CameraDevice.java
+@@ -0,0 +1,79 @@
++package android.hardware.camera2;
++
++import android.hardware.camera2.params.InputConfiguration;
++import android.hardware.camera2.params.OutputConfiguration;
++import android.hardware.camera2.params.SessionConfiguration;
++import android.os.Handler;
++import android.view.Surface;
++import java.util.List;
++import java.util.Set;
++
++/** An open camera; the implementation is CameraDeviceImpl. */
++public abstract class CameraDevice implements AutoCloseable {
++	public static final int TEMPLATE_PREVIEW = 1;
++	public static final int TEMPLATE_STILL_CAPTURE = 2;
++	public static final int TEMPLATE_RECORD = 3;
++	public static final int TEMPLATE_VIDEO_SNAPSHOT = 4;
++	public static final int TEMPLATE_ZERO_SHUTTER_LAG = 5;
++	public static final int TEMPLATE_MANUAL = 6;
++	public static final int AUDIO_RESTRICTION_NONE = 0;
++	public static final int AUDIO_RESTRICTION_VIBRATION = 1;
++	public static final int AUDIO_RESTRICTION_VIBRATION_SOUND = 3;
++
++	public CameraDevice() {}
++
++	public abstract String getId();
++
++	public abstract void createCaptureSession(List<Surface> outputs, CameraCaptureSession.StateCallback callback, Handler handler) throws CameraAccessException;
++
++	public abstract void createCaptureSessionByOutputConfigurations(List<OutputConfiguration> outputs, CameraCaptureSession.StateCallback callback, Handler handler) throws CameraAccessException;
++
++	public abstract void createReprocessableCaptureSession(InputConfiguration input, List<Surface> outputs, CameraCaptureSession.StateCallback callback, Handler handler) throws CameraAccessException;
++
++	public abstract void createReprocessableCaptureSessionByConfigurations(InputConfiguration input, List<OutputConfiguration> outputs, CameraCaptureSession.StateCallback callback, Handler handler) throws CameraAccessException;
++
++	public abstract void createConstrainedHighSpeedCaptureSession(List<Surface> outputs, CameraCaptureSession.StateCallback callback, Handler handler) throws CameraAccessException;
++
++	public void createCaptureSession(SessionConfiguration config) throws CameraAccessException {
++		throw new UnsupportedOperationException("No default implementation");
++	}
++
++	public abstract CaptureRequest.Builder createCaptureRequest(int templateType) throws CameraAccessException;
++
++	public CaptureRequest.Builder createCaptureRequest(int templateType, Set<String> physicalCameraIdSet) throws CameraAccessException {
++		throw new UnsupportedOperationException("Subclasses must override this method");
++	}
++
++	public abstract CaptureRequest.Builder createReprocessCaptureRequest(TotalCaptureResult inputResult) throws CameraAccessException;
++
++	@Override
++	public abstract void close();
++
++	public boolean isSessionConfigurationSupported(SessionConfiguration config) throws CameraAccessException {
++		throw new UnsupportedOperationException("Subclasses must override this method");
++	}
++
++	public void setCameraAudioRestriction(int mode) throws CameraAccessException {}
++
++	public int getCameraAudioRestriction() throws CameraAccessException {
++		return AUDIO_RESTRICTION_NONE;
++	}
++
++	public static abstract class StateCallback {
++		public static final int ERROR_CAMERA_IN_USE = 1;
++		public static final int ERROR_MAX_CAMERAS_IN_USE = 2;
++		public static final int ERROR_CAMERA_DISABLED = 3;
++		public static final int ERROR_CAMERA_DEVICE = 4;
++		public static final int ERROR_CAMERA_SERVICE = 5;
++
++		public StateCallback() {}
++
++		public abstract void onOpened(CameraDevice camera);
++
++		public void onClosed(CameraDevice camera) {}
++
++		public abstract void onDisconnected(CameraDevice camera);
++
++		public abstract void onError(CameraDevice camera, int error);
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/CameraDeviceImpl.java b/src/api-impl/android/hardware/camera2/CameraDeviceImpl.java
+new file mode 100644
+index 00000000..b5f14e79
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/CameraDeviceImpl.java
+@@ -0,0 +1,878 @@
++package android.hardware.camera2;
++
++import android.atl.CameraFrame;
++import android.atl.CameraSink;
++import android.graphics.Rect;
++import android.hardware.Camera;
++import android.hardware.camera2.params.InputConfiguration;
++import android.hardware.camera2.params.OutputConfiguration;
++import android.hardware.camera2.params.SessionConfiguration;
++import android.os.Handler;
++import android.os.Looper;
++import android.util.Log;
++import android.util.Range;
++import android.util.Size;
++import android.view.Surface;
++import java.util.ArrayDeque;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.HashMap;
++import java.util.LinkedHashSet;
++import java.util.List;
++import java.util.Map;
++import java.util.Set;
++import java.util.concurrent.Executor;
++import java.util.concurrent.RejectedExecutionException;
++
++/** An open webcam. One thread opens it, then reads one picture for each
++ * request (the queued ones first, then the repeating one), gives it to the
++ * request's surfaces and tells the app. The webcam has one size at a time:
++ * the smallest that holds the largest surface; the others get it scaled. */
++final class CameraDeviceImpl extends CameraDevice {
++	private static final String TAG = "CameraDevice";
++	private static final int EINTR = 4;
++	private static final int EBUSY = 16;
++	private static final int ENODEV = 19;
++
++	/** The cameras open in this app: opening one again takes it away from
++	 * who had it. */
++	private static final Map<Integer, CameraDeviceImpl> open = new HashMap<Integer, CameraDeviceImpl>();
++
++	private final int id;
++	private final Size[] sizes;
++	private final StateCallback callback;
++	private final Executor executor;
++	private final Thread thread;
++
++	/* All of this under the lock on `this`. */
++	private boolean closed; // by the app, or because it broke
++	private boolean released; // the thread is done with the camera
++	private boolean finished; // the app closed it, so it wants onClosed
++	private int failed; // the CameraAccessException reason, once it broke
++	private Session session;
++	private Sequence repeating;
++	private Sequence current; // what the thread is reading a picture for
++	private final ArrayDeque<Sequence> queue = new ArrayDeque<Sequence>();
++	private int sequences;
++
++	/* Of the thread alone. */
++	private int fd = -1;
++	private int width, height;
++	private byte[] nv21;
++	private int[] argb;
++	private long frames;
++	private boolean focusLocked;
++
++	CameraDeviceImpl(int id, CameraCharacteristics characteristics, StateCallback callback, Executor executor) {
++		this.id = id;
++		this.sizes = characteristics.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP).getOutputSizes(android.media.ImageReader.class);
++		this.callback = callback;
++		this.executor = executor;
++		thread = new Thread("camera2-" + id) {
++			@Override
++			public void run() {
++				work();
++			}
++		};
++		thread.setDaemon(true);
++	}
++
++	void start() {
++		thread.start();
++	}
++
++	/** The handler's thread as an executor, or this thread's when it is null. */
++	static Executor executor(Handler handler) {
++		if (handler == null) {
++			if (Looper.myLooper() == null)
++				throw new IllegalArgumentException("No handler given, and current thread has no looper!");
++			handler = new Handler();
++		}
++		final Handler to = handler;
++		return new Executor() {
++			@Override
++			public void execute(Runnable r) {
++				to.post(r);
++			}
++		};
++	}
++
++	/** Runs an app's callback; an app that is closing may refuse it. */
++	static void post(Executor executor, Runnable r) {
++		try {
++			executor.execute(r);
++		} catch (RejectedExecutionException e) {
++			Log.w(TAG, "a callback was refused: " + e);
++		}
++	}
++
++	private void work() {
++		CameraDeviceImpl old;
++		synchronized (open) {
++			old = open.put(id, this);
++		}
++		if (old != null)
++			old.takenAway();
++		int r = openCamera();
++		if (r < 0) {
++			forget();
++			breakDown(-r, r == -EBUSY ? StateCallback.ERROR_CAMERA_IN_USE : StateCallback.ERROR_CAMERA_DEVICE);
++			release();
++			return;
++		}
++		CameraManager.available(getId(), false);
++		post(executor, new Runnable() {
++			@Override
++			public void run() {
++				synchronized (CameraDeviceImpl.this) {
++					if (closed)
++						return;
++				}
++				callback.onOpened(CameraDeviceImpl.this);
++			}
++		});
++		int error = 0;
++		while (error == 0) {
++			CaptureRequest request;
++			synchronized (this) {
++				if (!next())
++					break;
++				request = current.requests.get(current.next);
++			}
++			error = capture(current, request);
++			synchronized (this) {
++				Sequence s = current;
++				current = null;
++				s.next++;
++				if (s == repeating)
++					s.next %= s.requests.size();
++				else if (s.stopped || s.next >= s.requests.size()) {
++					queue.remove(s);
++					finish(s);
++				}
++			}
++		}
++		Camera.native_close(fd);
++		forget();
++		CameraManager.available(getId(), true);
++		if (error != 0)
++			breakDown(error, StateCallback.ERROR_CAMERA_DEVICE);
++		release();
++	}
++
++	private synchronized void release() {
++		released = true;
++		if (finished)
++			sayClosed();
++	}
++
++	private void sayClosed() {
++		post(executor, new Runnable() {
++			@Override
++			public void run() {
++				callback.onClosed(CameraDeviceImpl.this);
++			}
++		});
++	}
++
++	/** The one who had the camera before may still be letting it go. */
++	private int openCamera() {
++		for (int tries = 0;; tries++) {
++			fd = Camera.native_open(id);
++			if (fd != -EBUSY || tries == 10)
++				return fd;
++			try {
++				Thread.sleep(50);
++			} catch (InterruptedException e) {
++				return fd;
++			}
++		}
++	}
++
++	private void forget() {
++		synchronized (open) {
++			if (open.get(id) == this)
++				open.remove(id);
++		}
++	}
++
++	/** Waits for something to do and puts it in `current`; false on close. */
++	private boolean next() {
++		while (!closed) {
++			current = queue.isEmpty() ? repeating : queue.peek();
++			if (current != null) {
++				current.session.active(true);
++				return true;
++			}
++			if (session != null)
++				session.active(false);
++			try {
++				wait();
++			} catch (InterruptedException e) {
++				return false;
++			}
++		}
++		return false;
++	}
++
++	/** Takes one picture: 0, or the error that ends the camera's work. */
++	private int capture(final Sequence s, final CaptureRequest request) {
++		final long frame = frames++;
++		int error = read(request);
++		if (error != 0) {
++			s.tell(new Runnable() {
++				@Override
++				public void run() {
++					s.callback.onCaptureFailed(s.session, request, new CaptureFailure(request, CaptureFailure.REASON_ERROR, s.id, frame));
++				}
++			});
++			synchronized (this) {
++				return closed ? 0 : error;
++			}
++		}
++		final long timestamp = System.nanoTime();
++		synchronized (this) {
++			s.lastFrame = frame;
++		}
++		s.tell(new Runnable() {
++			@Override
++			public void run() {
++				s.callback.onCaptureStarted(s.session, request, timestamp, frame);
++			}
++		});
++		Integer quality = value(request.get(CaptureRequest.JPEG_QUALITY));
++		Integer turn = request.get(CaptureRequest.JPEG_ORIENTATION);
++		CameraFrame picture = new CameraFrame(nv21, argb, width, height, timestamp, crop(request), quality, turn != null ? turn : 0);
++		for (final Surface surface : request.targets) {
++			CameraSink sink = surface.sink;
++			if (sink == null || !surface.isValid() || !sink.picture(picture))
++				s.tell(new Runnable() {
++					@Override
++					public void run() {
++						s.callback.onCaptureBufferLost(s.session, request, surface, frame);
++					}
++				});
++		}
++		final TotalCaptureResult result = result(request, s.id, frame, timestamp);
++		s.tell(new Runnable() {
++			@Override
++			public void run() {
++				s.callback.onCaptureCompleted(s.session, request, result);
++			}
++		});
++		return 0;
++	}
++
++	private static int value(Byte quality) {
++		return quality != null ? quality : 95;
++	}
++
++	/** Reads a picture large enough for the request and for the repeating one,
++	 * so that a single request does not change size needlessly. */
++	private int read(CaptureRequest request) {
++		Set<Surface> all = new LinkedHashSet<Surface>(request.targets);
++		synchronized (this) {
++			if (repeating != null)
++				for (CaptureRequest r : repeating.requests)
++					all.addAll(r.targets);
++		}
++		int w = 0, h = 0;
++		for (Surface surface : all) {
++			CameraSink sink = surface.sink;
++			if (sink == null)
++				continue;
++			w = Math.max(w, sink.sinkWidth());
++			h = Math.max(h, sink.sinkHeight());
++		}
++		Size best = choose(sizes, w, h);
++		if (best.getWidth() != width || best.getHeight() != height) {
++			int r = Camera.native_format(fd, best.getWidth(), best.getHeight());
++			if (r < 0)
++				return -r;
++			width = r >>> 16;
++			height = r & 0xFFFF;
++			nv21 = new byte[width * height * 3 / 2];
++			argb = new int[width * height];
++			Log.i(TAG, "camera " + id + ": " + width + "x" + height);
++		}
++		while (true) {
++			int r = Camera.native_read(fd, nv21, argb, width, height);
++			if (r >= 0)
++				return 0;
++			if (r != -EINTR)
++				return -r;
++			synchronized (this) {
++				if (closed)
++					return EINTR;
++			}
++		}
++	}
++
++	/** The smallest size (they are sorted, the largest first) that holds w x h;
++	 * the largest if none does, and VGA for a surface that takes any. */
++	static Size choose(Size[] sizes, int w, int h) {
++		if (w <= 0 || h <= 0) {
++			w = 640;
++			h = 480;
++		}
++		Size best = sizes[0];
++		for (Size s : sizes)
++			if (s.getWidth() >= w && s.getHeight() >= h)
++				best = s;
++		return best;
++	}
++
++	/** The part of the picture that the request's zoom keeps. */
++	private Rect crop(CaptureRequest request) {
++		return crop(request.get(CaptureRequest.SCALER_CROP_REGION), request.get(CaptureRequest.CONTROL_ZOOM_RATIO), sizes[0], width, height);
++	}
++
++	static Rect crop(Rect region, Float zoom, Size array, int width, int height) {
++		int l = 0, t = 0, r = width, b = height;
++		if (region != null) {
++			l = scale(region.left, width, array.getWidth());
++			t = scale(region.top, height, array.getHeight());
++			r = scale(region.right, width, array.getWidth());
++			b = scale(region.bottom, height, array.getHeight());
++		}
++		if (zoom != null && zoom > 1f) {
++			// the crop is of the picture already zoomed around its middle
++			l = Math.round(width / 2f + (l - width / 2f) / zoom);
++			r = Math.round(width / 2f + (r - width / 2f) / zoom);
++			t = Math.round(height / 2f + (t - height / 2f) / zoom);
++			b = Math.round(height / 2f + (b - height / 2f) / zoom);
++		}
++		l = Math.min(l, width - 2);
++		t = Math.min(t, height - 2);
++		return new Rect(l, t, Math.max(r, l + 2), Math.max(b, t + 2));
++	}
++
++	private static int scale(int v, int to, int from) {
++		return Math.max(0, Math.min(to, (int)((long)v * to / from)));
++	}
++
++	private TotalCaptureResult result(CaptureRequest request, int sequence, long frame, long timestamp) {
++		TotalCaptureResult r = new TotalCaptureResult(getId(), request, sequence, frame);
++		r.put(CaptureResult.SENSOR_TIMESTAMP, timestamp);
++		r.put(CaptureResult.CONTROL_AE_STATE, CameraMetadata.CONTROL_AE_STATE_CONVERGED);
++		r.put(CaptureResult.CONTROL_AWB_STATE, CameraMetadata.CONTROL_AWB_STATE_CONVERGED);
++		r.put(CaptureResult.CONTROL_AF_STATE, focus(request));
++		r.put(CaptureResult.FLASH_STATE, CameraMetadata.FLASH_STATE_UNAVAILABLE);
++		r.put(CaptureResult.LENS_STATE, CameraMetadata.LENS_STATE_STATIONARY);
++		r.put(CaptureResult.LENS_FOCAL_LENGTH, 4f);
++		r.put(CaptureResult.REQUEST_PIPELINE_DEPTH, (byte)1);
++		return r;
++	}
++
++	/** The focus is fixed. An app that asks for autofocus all the same, without
++	 * looking at the modes, waits for it to lock: it is in focus at once. */
++	private int focus(CaptureRequest request) {
++		Integer mode = request.get(CaptureRequest.CONTROL_AF_MODE);
++		Integer trigger = request.get(CaptureRequest.CONTROL_AF_TRIGGER);
++		if (mode == null || mode == CameraMetadata.CONTROL_AF_MODE_OFF) {
++			focusLocked = false;
++			return CameraMetadata.CONTROL_AF_STATE_INACTIVE;
++		}
++		if (trigger != null && trigger == CameraMetadata.CONTROL_AF_TRIGGER_START)
++			focusLocked = true;
++		else if (trigger != null && trigger == CameraMetadata.CONTROL_AF_TRIGGER_CANCEL)
++			focusLocked = false;
++		if (focusLocked)
++			return CameraMetadata.CONTROL_AF_STATE_FOCUSED_LOCKED;
++		boolean continuous = mode == CameraMetadata.CONTROL_AF_MODE_CONTINUOUS_PICTURE || mode == CameraMetadata.CONTROL_AF_MODE_CONTINUOUS_VIDEO;
++		return continuous ? CameraMetadata.CONTROL_AF_STATE_PASSIVE_FOCUSED : CameraMetadata.CONTROL_AF_STATE_INACTIVE;
++	}
++
++	/** Another opening of the same camera in this app. */
++	private void takenAway() {
++		synchronized (this) {
++			if (closed)
++				return;
++			failed = CameraAccessException.CAMERA_DISCONNECTED;
++			shut();
++		}
++		post(executor, new Runnable() {
++			@Override
++			public void run() {
++				callback.onDisconnected(CameraDeviceImpl.this);
++			}
++		});
++	}
++
++	private void breakDown(int errno, final int error) {
++		Log.e(TAG, "camera " + id + ": error " + errno);
++		final boolean gone = errno == ENODEV;
++		synchronized (this) {
++			if (closed)
++				return;
++			failed = gone ? CameraAccessException.CAMERA_DISCONNECTED : CameraAccessException.CAMERA_ERROR;
++			shut();
++		}
++		post(executor, new Runnable() {
++			@Override
++			public void run() {
++				if (gone)
++					callback.onDisconnected(CameraDeviceImpl.this);
++				else
++					callback.onError(CameraDeviceImpl.this, error);
++			}
++		});
++	}
++
++	/** Under the lock: no more pictures, and the thread ends. */
++	private void shut() {
++		closed = true;
++		if (session != null)
++			session.end();
++		session = null;
++		notifyAll();
++	}
++
++	@Override
++	public synchronized void close() {
++		if (!closed)
++			shut();
++		if (finished)
++			return;
++		finished = true;
++		if (released)
++			sayClosed();
++	}
++
++	@Override
++	public String getId() {
++		return Integer.toString(id);
++	}
++
++	/** Under the lock: drops the queue and the repeating request. */
++	private void drop() {
++		stop();
++		for (Sequence s : new ArrayList<Sequence>(queue)) {
++			s.stopped = true;
++			if (s == current)
++				continue; // its picture is being read: the thread ends it
++			queue.remove(s);
++			finish(s);
++		}
++	}
++
++	private void stop() {
++		Sequence s = repeating;
++		repeating = null;
++		if (s == null)
++			return;
++		s.stopped = true;
++		if (s != current)
++			finish(s);
++	}
++
++	private static void finish(final Sequence s) {
++		final long last = s.lastFrame;
++		s.tell(new Runnable() {
++			@Override
++			public void run() {
++				if (last < 0)
++					s.callback.onCaptureSequenceAborted(s.session, s.id);
++				else
++					s.callback.onCaptureSequenceCompleted(s.session, s.id, last);
++			}
++		});
++	}
++
++	private void check() throws CameraAccessException {
++		if (failed != 0)
++			throw new CameraAccessException(failed);
++		if (closed)
++			throw new IllegalStateException("CameraDevice was already closed");
++	}
++
++	private synchronized void configure(int type, InputConfiguration input, List<OutputConfiguration> outputs, final CameraCaptureSession.StateCallback cb, Executor ex) throws CameraAccessException {
++		check();
++		if (cb == null || ex == null || outputs == null)
++			throw new IllegalArgumentException("outputs, callback and executor must not be null");
++		if (session != null)
++			session.end();
++		final Session s = new Session(outputs, cb, ex);
++		session = s;
++		if (!supported(type, input, outputs)) {
++			s.ended = true;
++			session = null;
++			post(ex, new Runnable() {
++				@Override
++				public void run() {
++					cb.onConfigureFailed(s);
++				}
++			});
++			return;
++		}
++		post(ex, new Runnable() {
++			@Override
++			public void run() {
++				cb.onConfigured(s);
++			}
++		});
++		post(ex, new Runnable() {
++			@Override
++			public void run() {
++				cb.onReady(s);
++			}
++		});
++	}
++
++	private boolean supported(int type, InputConfiguration input, List<OutputConfiguration> outputs) {
++		if (type != SessionConfiguration.SESSION_REGULAR || input != null) {
++			Log.w(TAG, "high speed and reprocessing sessions are not supported");
++			return false;
++		}
++		for (OutputConfiguration o : outputs) {
++			if (o.isForPhysicalCamera())
++				return false;
++			if (o.getSurfaces().isEmpty() && !o.isDeferredConfiguration())
++				return false;
++			for (Surface surface : o.getSurfaces())
++				if (surface.sink == null) {
++					Log.w(TAG, "a surface that cannot take the camera's pictures: " + surface);
++					return false;
++				}
++		}
++		return true;
++	}
++
++	private static List<OutputConfiguration> configurations(List<Surface> surfaces) {
++		List<OutputConfiguration> out = new ArrayList<OutputConfiguration>();
++		for (Surface s : surfaces)
++			out.add(new OutputConfiguration(s));
++		return out;
++	}
++
++	@Override
++	public void createCaptureSession(List<Surface> outputs, CameraCaptureSession.StateCallback cb, Handler handler) throws CameraAccessException {
++		configure(SessionConfiguration.SESSION_REGULAR, null, configurations(outputs), cb, executor(handler));
++	}
++
++	@Override
++	public void createCaptureSessionByOutputConfigurations(List<OutputConfiguration> outputs, CameraCaptureSession.StateCallback cb, Handler handler) throws CameraAccessException {
++		configure(SessionConfiguration.SESSION_REGULAR, null, outputs, cb, executor(handler));
++	}
++
++	@Override
++	public void createCaptureSession(SessionConfiguration config) throws CameraAccessException {
++		if (config == null)
++			throw new IllegalArgumentException("Invalid session configuration");
++		configure(config.getSessionType(), config.getInputConfiguration(), config.getOutputConfigurations(), config.getStateCallback(), config.getExecutor());
++	}
++
++	@Override
++	public void createReprocessableCaptureSession(InputConfiguration input, List<Surface> outputs, CameraCaptureSession.StateCallback cb, Handler handler) throws CameraAccessException {
++		configure(SessionConfiguration.SESSION_REGULAR, input, configurations(outputs), cb, executor(handler));
++	}
++
++	@Override
++	public void createReprocessableCaptureSessionByConfigurations(InputConfiguration input, List<OutputConfiguration> outputs, CameraCaptureSession.StateCallback cb, Handler handler) throws CameraAccessException {
++		configure(SessionConfiguration.SESSION_REGULAR, input, outputs, cb, executor(handler));
++	}
++
++	@Override
++	public void createConstrainedHighSpeedCaptureSession(List<Surface> outputs, CameraCaptureSession.StateCallback cb, Handler handler) throws CameraAccessException {
++		configure(SessionConfiguration.SESSION_HIGH_SPEED, null, configurations(outputs), cb, executor(handler));
++	}
++
++	@Override
++	public synchronized boolean isSessionConfigurationSupported(SessionConfiguration config) throws CameraAccessException {
++		check();
++		return supported(config.getSessionType(), config.getInputConfiguration(), config.getOutputConfigurations());
++	}
++
++	@Override
++	public CaptureRequest.Builder createCaptureRequest(int template) throws CameraAccessException {
++		synchronized (this) {
++			check();
++		}
++		if (template < TEMPLATE_PREVIEW || template >= TEMPLATE_MANUAL)
++			throw new IllegalArgumentException("template " + template + " is not supported");
++		return template(sizes[0], template);
++	}
++
++	@Override
++	public CaptureRequest.Builder createCaptureRequest(int template, Set<String> physicalCameraIds) throws CameraAccessException {
++		return createCaptureRequest(template);
++	}
++
++	@Override
++	public CaptureRequest.Builder createReprocessCaptureRequest(TotalCaptureResult input) throws CameraAccessException {
++		throw new IllegalArgumentException("reprocessing is not supported");
++	}
++
++	/** The settings that a new request of the type starts with. */
++	private static CaptureRequest.Builder template(Size array, int template) {
++		CaptureRequest.Builder b = new CaptureRequest.Builder();
++		b.set(CaptureRequest.CONTROL_CAPTURE_INTENT, template); // the same numbers
++		b.set(CaptureRequest.CONTROL_MODE, CameraMetadata.CONTROL_MODE_AUTO);
++		b.set(CaptureRequest.CONTROL_AE_MODE, CameraMetadata.CONTROL_AE_MODE_ON);
++		b.set(CaptureRequest.CONTROL_AE_ANTIBANDING_MODE, CameraMetadata.CONTROL_AE_ANTIBANDING_MODE_AUTO);
++		b.set(CaptureRequest.CONTROL_AE_EXPOSURE_COMPENSATION, 0);
++		b.set(CaptureRequest.CONTROL_AE_LOCK, false);
++		b.set(CaptureRequest.CONTROL_AE_PRECAPTURE_TRIGGER, CameraMetadata.CONTROL_AE_PRECAPTURE_TRIGGER_IDLE);
++		b.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, new Range<Integer>(15, 30));
++		b.set(CaptureRequest.CONTROL_AF_MODE, CameraMetadata.CONTROL_AF_MODE_OFF);
++		b.set(CaptureRequest.CONTROL_AF_TRIGGER, CameraMetadata.CONTROL_AF_TRIGGER_IDLE);
++		b.set(CaptureRequest.CONTROL_AWB_MODE, CameraMetadata.CONTROL_AWB_MODE_AUTO);
++		b.set(CaptureRequest.CONTROL_AWB_LOCK, false);
++		b.set(CaptureRequest.CONTROL_EFFECT_MODE, CameraMetadata.CONTROL_EFFECT_MODE_OFF);
++		b.set(CaptureRequest.CONTROL_SCENE_MODE, CameraMetadata.CONTROL_SCENE_MODE_DISABLED);
++		b.set(CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE, CameraMetadata.CONTROL_VIDEO_STABILIZATION_MODE_OFF);
++		b.set(CaptureRequest.CONTROL_ZOOM_RATIO, 1f);
++		b.set(CaptureRequest.FLASH_MODE, CameraMetadata.FLASH_MODE_OFF);
++		b.set(CaptureRequest.JPEG_ORIENTATION, 0);
++		b.set(CaptureRequest.JPEG_QUALITY, (byte)95);
++		b.set(CaptureRequest.SCALER_CROP_REGION, new Rect(0, 0, array.getWidth(), array.getHeight()));
++		b.set(CaptureRequest.STATISTICS_FACE_DETECT_MODE, CameraMetadata.STATISTICS_FACE_DETECT_MODE_OFF);
++		return b;
++	}
++
++	static List<CaptureRequest.Key<?>> requestKeys(Size array) {
++		return template(array, TEMPLATE_PREVIEW).build().getKeys();
++	}
++
++	static List<CaptureResult.Key<?>> resultKeys(List<CaptureRequest.Key<?>> request) {
++		List<CaptureResult.Key<?>> out = new ArrayList<CaptureResult.Key<?>>();
++		for (CaptureRequest.Key<?> k : request)
++			out.add(new CaptureResult.Key<Object>(k.getName(), Object.class));
++		out.add(CaptureResult.SENSOR_TIMESTAMP);
++		out.add(CaptureResult.CONTROL_AE_STATE);
++		out.add(CaptureResult.CONTROL_AWB_STATE);
++		out.add(CaptureResult.CONTROL_AF_STATE);
++		out.add(CaptureResult.FLASH_STATE);
++		out.add(CaptureResult.LENS_STATE);
++		out.add(CaptureResult.LENS_FOCAL_LENGTH);
++		out.add(CaptureResult.REQUEST_PIPELINE_DEPTH);
++		return Collections.unmodifiableList(out);
++	}
++
++	/** One call to capture or setRepeating: some requests, one callback. */
++	private static final class Sequence {
++		final int id;
++		final Session session;
++		final List<CaptureRequest> requests;
++		final CameraCaptureSession.CaptureCallback callback;
++		final Executor executor;
++		int next;
++		long lastFrame = -1;
++		boolean stopped;
++
++		Sequence(int id, Session session, List<CaptureRequest> requests, CameraCaptureSession.CaptureCallback callback, Executor executor) {
++			this.id = id;
++			this.session = session;
++			this.requests = requests;
++			this.callback = callback;
++			this.executor = executor;
++		}
++
++		void tell(Runnable r) {
++			if (callback != null)
++				post(executor, r);
++		}
++	}
++
++	/** The surfaces in use; its state is under the device's lock. */
++	private final class Session extends CameraCaptureSession {
++		private final List<OutputConfiguration> outputs;
++		private final StateCallback callback;
++		private final Executor executor;
++		private boolean ended;
++		private boolean active;
++
++		Session(List<OutputConfiguration> outputs, StateCallback callback, Executor executor) {
++			this.outputs = new ArrayList<OutputConfiguration>(outputs);
++			this.callback = callback;
++			this.executor = executor;
++		}
++
++		void active(final boolean now) {
++			if (active == now || ended)
++				return;
++			active = now;
++			post(executor, new Runnable() {
++				@Override
++				public void run() {
++					if (now)
++						callback.onActive(Session.this);
++					else
++						callback.onReady(Session.this);
++				}
++			});
++		}
++
++		void end() {
++			if (ended)
++				return;
++			drop();
++			active(false);
++			ended = true;
++			post(executor, new Runnable() {
++				@Override
++				public void run() {
++					callback.onClosed(Session.this);
++				}
++			});
++		}
++
++		private void usable() throws CameraAccessException {
++			if (failed != 0)
++				throw new CameraAccessException(failed);
++			if (ended)
++				throw new IllegalStateException("Session has been closed; further changes are illegal.");
++		}
++
++		private int submit(List<CaptureRequest> requests, CaptureCallback listener, Executor ex, boolean repeat) throws CameraAccessException {
++			synchronized (CameraDeviceImpl.this) {
++				if (requests == null || requests.isEmpty())
++					throw new IllegalArgumentException("Requests must have at least one element");
++				usable();
++				for (CaptureRequest r : requests) {
++					if (r.targets.isEmpty())
++						throw new IllegalArgumentException("Each request must have at least one Surface target");
++					for (Surface surface : r.targets)
++						if (!has(surface))
++							throw new IllegalArgumentException("CaptureRequest contains unconfigured Input/Output Surface!");
++				}
++				Sequence s = new Sequence(sequences++, this, new ArrayList<CaptureRequest>(requests), listener, ex);
++				if (repeat) {
++					stop();
++					repeating = s;
++				} else
++					queue.add(s);
++				CameraDeviceImpl.this.notifyAll();
++				return s.id;
++			}
++		}
++
++		private boolean has(Surface surface) {
++			for (OutputConfiguration o : outputs)
++				if (o.getSurfaces().contains(surface))
++					return true;
++			return false;
++		}
++
++		private Executor of(CaptureCallback listener, Handler handler) {
++			return listener == null ? null : executor(handler);
++		}
++
++		private Executor of(CaptureCallback listener, Executor executor) {
++			if (executor == null || listener == null)
++				throw new IllegalArgumentException("executor and callback must not be null");
++			return executor;
++		}
++
++		@Override
++		public CameraDevice getDevice() {
++			return CameraDeviceImpl.this;
++		}
++
++		@Override
++		public int capture(CaptureRequest request, CaptureCallback listener, Handler handler) throws CameraAccessException {
++			return submit(Collections.singletonList(request), listener, of(listener, handler), false);
++		}
++
++		@Override
++		public int captureSingleRequest(CaptureRequest request, Executor executor, CaptureCallback listener) throws CameraAccessException {
++			return submit(Collections.singletonList(request), listener, of(listener, executor), false);
++		}
++
++		@Override
++		public int captureBurst(List<CaptureRequest> requests, CaptureCallback listener, Handler handler) throws CameraAccessException {
++			return submit(requests, listener, of(listener, handler), false);
++		}
++
++		@Override
++		public int captureBurstRequests(List<CaptureRequest> requests, Executor executor, CaptureCallback listener) throws CameraAccessException {
++			return submit(requests, listener, of(listener, executor), false);
++		}
++
++		@Override
++		public int setRepeatingRequest(CaptureRequest request, CaptureCallback listener, Handler handler) throws CameraAccessException {
++			return submit(Collections.singletonList(request), listener, of(listener, handler), true);
++		}
++
++		@Override
++		public int setSingleRepeatingRequest(CaptureRequest request, Executor executor, CaptureCallback listener) throws CameraAccessException {
++			return submit(Collections.singletonList(request), listener, of(listener, executor), true);
++		}
++
++		@Override
++		public int setRepeatingBurst(List<CaptureRequest> requests, CaptureCallback listener, Handler handler) throws CameraAccessException {
++			return submit(requests, listener, of(listener, handler), true);
++		}
++
++		@Override
++		public int setRepeatingBurstRequests(List<CaptureRequest> requests, Executor executor, CaptureCallback listener) throws CameraAccessException {
++			return submit(requests, listener, of(listener, executor), true);
++		}
++
++		@Override
++		public void stopRepeating() throws CameraAccessException {
++			synchronized (CameraDeviceImpl.this) {
++				usable();
++				stop();
++			}
++		}
++
++		@Override
++		public void abortCaptures() throws CameraAccessException {
++			synchronized (CameraDeviceImpl.this) {
++				usable();
++				drop();
++			}
++		}
++
++		@Override
++		public void finalizeOutputConfigurations(List<OutputConfiguration> changed) throws CameraAccessException {
++			synchronized (CameraDeviceImpl.this) {
++				usable();
++				for (OutputConfiguration o : changed) {
++					if (o.getSurfaces().isEmpty())
++						throw new IllegalArgumentException("the output has no surface yet");
++					for (Surface surface : o.getSurfaces())
++						if (surface.sink == null)
++							throw new IllegalArgumentException("a surface that cannot take the camera's pictures");
++					if (!outputs.contains(o))
++						outputs.add(o);
++				}
++			}
++		}
++
++		@Override
++		public void updateOutputConfiguration(OutputConfiguration config) throws CameraAccessException {
++			finalizeOutputConfigurations(Collections.singletonList(config));
++		}
++
++		@Override
++		public void prepare(final Surface surface) throws CameraAccessException {
++			post(executor, new Runnable() {
++				@Override
++				public void run() {
++					callback.onSurfacePrepared(Session.this, surface);
++				}
++			});
++		}
++
++		@Override
++		public boolean isReprocessable() {
++			return false;
++		}
++
++		@Override
++		public Surface getInputSurface() {
++			return null;
++		}
++
++		@Override
++		public void close() {
++			synchronized (CameraDeviceImpl.this) {
++				end();
++				if (session == this)
++					session = null;
++			}
++		}
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/CameraExtensionCharacteristics.java b/src/api-impl/android/hardware/camera2/CameraExtensionCharacteristics.java
+new file mode 100644
+index 00000000..6bb7110a
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/CameraExtensionCharacteristics.java
+@@ -0,0 +1,34 @@
++package android.hardware.camera2;
++
++import android.util.Range;
++import android.util.Size;
++import java.util.Collections;
++import java.util.List;
++
++/** Bokeh, night mode and the like: the camera has none of them. */
++public final class CameraExtensionCharacteristics {
++	public static final int EXTENSION_AUTOMATIC = 0;
++	public static final int EXTENSION_FACE_RETOUCH = 1;
++	public static final int EXTENSION_BEAUTY = 1;
++	public static final int EXTENSION_BOKEH = 2;
++	public static final int EXTENSION_HDR = 3;
++	public static final int EXTENSION_NIGHT = 4;
++
++	CameraExtensionCharacteristics() {}
++
++	public List<Integer> getSupportedExtensions() {
++		return Collections.emptyList();
++	}
++
++	public <T> List<Size> getExtensionSupportedSizes(int extension, Class<T> klass) {
++		throw new IllegalArgumentException("Unsupported extension");
++	}
++
++	public List<Size> getExtensionSupportedSizes(int extension, int format) {
++		throw new IllegalArgumentException("Unsupported extension");
++	}
++
++	public Range<Long> getEstimatedCaptureLatencyRangeMillis(int extension, Size captureOutputSize, int format) {
++		throw new IllegalArgumentException("Unsupported extension");
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/CameraManager.java b/src/api-impl/android/hardware/camera2/CameraManager.java
+index 27ae929c..e7d054f4 100644
+--- a/src/api-impl/android/hardware/camera2/CameraManager.java
++++ b/src/api-impl/android/hardware/camera2/CameraManager.java
+@@ -1,5 +1,252 @@
+ package android.hardware.camera2;
+ 
+-public class CameraManager {
+-	public String[] getCameraIdList() { return new String[] {}; }
++import android.graphics.Rect;
++import android.hardware.Camera;
++import android.hardware.camera2.params.StreamConfigurationMap;
++import android.os.Handler;
++import android.util.Log;
++import android.util.Range;
++import android.util.Rational;
++import android.util.Size;
++import android.util.SizeF;
++import java.util.ArrayList;
++import java.util.Arrays;
++import java.util.Collections;
++import java.util.Comparator;
++import java.util.HashMap;
++import java.util.HashSet;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.Set;
++import java.util.concurrent.Executor;
++
++/** The webcams (/dev/video0, 1...) for camera2, which CameraX uses too. */
++public final class CameraManager {
++	/** Whether the app uses this API: SurfaceView then lets the holder choose
++	 * the size of the picture, as camera2 apps do. */
++	public static volatile boolean used;
++
++	private static final float MAX_ZOOM = 4f;
++
++	private static final Map<String, CameraCharacteristics> known = new HashMap<String, CameraCharacteristics>();
++	private static final Map<AvailabilityCallback, Executor> watchers = new LinkedHashMap<AvailabilityCallback, Executor>();
++	private static final Set<String> busy = new HashSet<String>();
++
++	public CameraManager() {}
++
++	public String[] getCameraIdList() throws CameraAccessException {
++		String[] ids = new String[Camera.getNumberOfCameras()];
++		for (int i = 0; i < ids.length; i++)
++			ids[i] = Integer.toString(i);
++		return ids;
++	}
++
++	public Set<Set<String>> getConcurrentCameraIds() throws CameraAccessException {
++		return Collections.emptySet();
++	}
++
++	public CameraCharacteristics getCameraCharacteristics(String cameraId) throws CameraAccessException {
++		int id = number(cameraId);
++		used = true;
++		synchronized (known) {
++			CameraCharacteristics c = known.get(cameraId);
++			if (c == null) {
++				c = describe(id);
++				known.put(cameraId, c);
++			}
++			return c;
++		}
++	}
++
++	public CameraExtensionCharacteristics getCameraExtensionCharacteristics(String cameraId) throws CameraAccessException {
++		number(cameraId);
++		return new CameraExtensionCharacteristics();
++	}
++
++	public void openCamera(String cameraId, CameraDevice.StateCallback callback, Handler handler) throws CameraAccessException {
++		openCamera(cameraId, CameraDeviceImpl.executor(handler), callback);
++	}
++
++	public void openCamera(String cameraId, Executor executor, CameraDevice.StateCallback callback) throws CameraAccessException {
++		if (callback == null || executor == null)
++			throw new IllegalArgumentException("callback and executor must not be null");
++		new CameraDeviceImpl(number(cameraId), getCameraCharacteristics(cameraId), callback, executor).start();
++	}
++
++	public void registerAvailabilityCallback(AvailabilityCallback callback, Handler handler) {
++		registerAvailabilityCallback(CameraDeviceImpl.executor(handler), callback);
++	}
++
++	public void registerAvailabilityCallback(Executor executor, AvailabilityCallback callback) {
++		if (executor == null || callback == null)
++			throw new IllegalArgumentException("executor and callback must not be null");
++		synchronized (watchers) {
++			watchers.put(callback, executor);
++			for (int i = 0; i < Camera.getNumberOfCameras(); i++)
++				tell(callback, executor, Integer.toString(i), !busy.contains(Integer.toString(i)));
++		}
++	}
++
++	public void unregisterAvailabilityCallback(AvailabilityCallback callback) {
++		synchronized (watchers) {
++			watchers.remove(callback);
++		}
++	}
++
++	/** Says to the apps' callbacks that a camera was opened or closed here. */
++	static void available(String id, boolean free) {
++		synchronized (watchers) {
++			if (free ? !busy.remove(id) : !busy.add(id))
++				return;
++			for (Map.Entry<AvailabilityCallback, Executor> w : watchers.entrySet())
++				tell(w.getKey(), w.getValue(), id, free);
++		}
++	}
++
++	private static void tell(final AvailabilityCallback callback, Executor executor, final String id, final boolean free) {
++		CameraDeviceImpl.post(executor, new Runnable() {
++			@Override
++			public void run() {
++				if (free)
++					callback.onCameraAvailable(id);
++				else
++					callback.onCameraUnavailable(id);
++			}
++		});
++	}
++
++	public void registerTorchCallback(TorchCallback callback, Handler handler) {
++		registerTorchCallback(CameraDeviceImpl.executor(handler), callback);
++	}
++
++	/** There is no torch, so there is never anything to say. */
++	public void registerTorchCallback(Executor executor, TorchCallback callback) {}
++
++	public void unregisterTorchCallback(TorchCallback callback) {}
++
++	public void setTorchMode(String cameraId, boolean enabled) throws CameraAccessException {
++		number(cameraId);
++		throw new IllegalArgumentException("Camera " + cameraId + " does not have a flash unit");
++	}
++
++	public void turnOnTorchWithStrengthLevel(String cameraId, int torchStrength) throws CameraAccessException {
++		setTorchMode(cameraId, true);
++	}
++
++	public int getTorchStrengthLevel(String cameraId) throws CameraAccessException {
++		setTorchMode(cameraId, true);
++		return 0;
++	}
++
++	private static int number(String id) {
++		for (int i = 0; i < Camera.getNumberOfCameras(); i++)
++			if (Integer.toString(i).equals(id))
++				return i;
++		throw new IllegalArgumentException("Camera ID " + id + " is unknown");
++	}
++
++	private static CameraCharacteristics describe(int id) throws CameraAccessException {
++		int fd = Camera.native_open(id);
++		if (fd < 0)
++			throw new CameraAccessException(CameraAccessException.CAMERA_ERROR, "camera " + id + ": error " + -fd);
++		int[] pairs = Camera.native_sizes(fd);
++		Camera.native_close(fd);
++		List<Size> list = new ArrayList<Size>();
++		for (int i = 0; pairs != null && i + 1 < pairs.length; i += 2) {
++			Size s = new Size(pairs[i], pairs[i + 1]);
++			if (s.getWidth() > 0 && s.getHeight() > 0 && s.getWidth() % 2 == 0 && s.getHeight() % 2 == 0 && !list.contains(s))
++				list.add(s);
++		}
++		if (list.isEmpty())
++			throw new CameraAccessException(CameraAccessException.CAMERA_ERROR, "camera " + id + " has no usable size");
++		Collections.sort(list, new Comparator<Size>() {
++			@Override
++			public int compare(Size a, Size b) {
++				return b.getWidth() * b.getHeight() - a.getWidth() * a.getHeight();
++			}
++		});
++		Size[] sizes = list.toArray(new Size[0]);
++		Log.i("CameraManager", "camera " + id + ": " + Arrays.toString(sizes));
++		return describe(sizes);
++	}
++
++	/** A webcam: fixed focus, no flash, exposure and colours all its own. The
++	 * lens and the sensor in millimetres are not known: they are those of the
++	 * 60 x 45 degree view that android.hardware.Camera declares. */
++	@SuppressWarnings("unchecked")
++	private static CameraCharacteristics describe(Size[] sizes) {
++		CameraCharacteristics c = new CameraCharacteristics();
++		Size full = sizes[0];
++		Rect array = new Rect(0, 0, full.getWidth(), full.getHeight());
++		c.put(CameraCharacteristics.LENS_FACING, CameraMetadata.LENS_FACING_BACK);
++		c.put(CameraCharacteristics.SENSOR_ORIENTATION, 0);
++		c.put(CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL, CameraMetadata.INFO_SUPPORTED_HARDWARE_LEVEL_LIMITED);
++		c.put(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES, new int[] {CameraMetadata.REQUEST_AVAILABLE_CAPABILITIES_BACKWARD_COMPATIBLE});
++		c.put(CameraCharacteristics.REQUEST_MAX_NUM_OUTPUT_PROC, 3);
++		c.put(CameraCharacteristics.REQUEST_MAX_NUM_OUTPUT_PROC_STALLING, 1);
++		c.put(CameraCharacteristics.REQUEST_MAX_NUM_OUTPUT_RAW, 0);
++		c.put(CameraCharacteristics.REQUEST_PARTIAL_RESULT_COUNT, 1);
++		c.put(CameraCharacteristics.REQUEST_PIPELINE_MAX_DEPTH, (byte)1);
++		c.put(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP, new StreamConfigurationMap(sizes));
++		c.put(CameraCharacteristics.SCALER_AVAILABLE_MAX_DIGITAL_ZOOM, MAX_ZOOM);
++		c.put(CameraCharacteristics.SCALER_CROPPING_TYPE, CameraMetadata.SCALER_CROPPING_TYPE_FREEFORM);
++		c.put(CameraCharacteristics.CONTROL_ZOOM_RATIO_RANGE, new Range<Float>(1f, MAX_ZOOM));
++		c.put(CameraCharacteristics.SENSOR_INFO_ACTIVE_ARRAY_SIZE, array);
++		c.put(CameraCharacteristics.SENSOR_INFO_PRE_CORRECTION_ACTIVE_ARRAY_SIZE, array);
++		c.put(CameraCharacteristics.SENSOR_INFO_PIXEL_ARRAY_SIZE, full);
++		c.put(CameraCharacteristics.SENSOR_INFO_PHYSICAL_SIZE, new SizeF(4.62f, 3.31f));
++		c.put(CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE, CameraMetadata.SENSOR_INFO_TIMESTAMP_SOURCE_UNKNOWN);
++		c.put(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS, new float[] {4f});
++		c.put(CameraCharacteristics.LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION, new int[] {CameraMetadata.LENS_OPTICAL_STABILIZATION_MODE_OFF});
++		c.put(CameraCharacteristics.LENS_INFO_MINIMUM_FOCUS_DISTANCE, 0f);
++		c.put(CameraCharacteristics.FLASH_INFO_AVAILABLE, false);
++		c.put(CameraCharacteristics.CONTROL_AVAILABLE_MODES, new int[] {CameraMetadata.CONTROL_MODE_AUTO});
++		c.put(CameraCharacteristics.CONTROL_AVAILABLE_SCENE_MODES, new int[] {CameraMetadata.CONTROL_SCENE_MODE_DISABLED});
++		c.put(CameraCharacteristics.CONTROL_AVAILABLE_EFFECTS, new int[] {CameraMetadata.CONTROL_EFFECT_MODE_OFF});
++		c.put(CameraCharacteristics.CONTROL_AVAILABLE_VIDEO_STABILIZATION_MODES, new int[] {CameraMetadata.CONTROL_VIDEO_STABILIZATION_MODE_OFF});
++		c.put(CameraCharacteristics.CONTROL_AF_AVAILABLE_MODES, new int[] {CameraMetadata.CONTROL_AF_MODE_OFF});
++		c.put(CameraCharacteristics.CONTROL_AE_AVAILABLE_MODES, new int[] {CameraMetadata.CONTROL_AE_MODE_ON});
++		c.put(CameraCharacteristics.CONTROL_AE_AVAILABLE_ANTIBANDING_MODES, new int[] {CameraMetadata.CONTROL_AE_ANTIBANDING_MODE_AUTO});
++		c.put(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES, (Range<Integer>[])new Range<?>[] {new Range<Integer>(15, 30), new Range<Integer>(30, 30)});
++		c.put(CameraCharacteristics.CONTROL_AE_COMPENSATION_RANGE, new Range<Integer>(0, 0));
++		c.put(CameraCharacteristics.CONTROL_AE_COMPENSATION_STEP, new Rational(0, 1));
++		c.put(CameraCharacteristics.CONTROL_AE_LOCK_AVAILABLE, false);
++		c.put(CameraCharacteristics.CONTROL_AWB_LOCK_AVAILABLE, false);
++		c.put(CameraCharacteristics.CONTROL_AWB_AVAILABLE_MODES, new int[] {CameraMetadata.CONTROL_AWB_MODE_AUTO});
++		c.put(CameraCharacteristics.CONTROL_MAX_REGIONS_AE, 0);
++		c.put(CameraCharacteristics.CONTROL_MAX_REGIONS_AF, 0);
++		c.put(CameraCharacteristics.CONTROL_MAX_REGIONS_AWB, 0);
++		c.put(CameraCharacteristics.STATISTICS_INFO_AVAILABLE_FACE_DETECT_MODES, new int[] {CameraMetadata.STATISTICS_FACE_DETECT_MODE_OFF});
++		c.put(CameraCharacteristics.STATISTICS_INFO_MAX_FACE_COUNT, 0);
++		c.put(CameraCharacteristics.SYNC_MAX_LATENCY, CameraMetadata.SYNC_MAX_LATENCY_PER_FRAME_CONTROL);
++		c.put(CameraCharacteristics.JPEG_AVAILABLE_THUMBNAIL_SIZES, new Size[] {new Size(0, 0)});
++		c.requestKeys = CameraDeviceImpl.requestKeys(full);
++		c.resultKeys = CameraDeviceImpl.resultKeys(c.requestKeys);
++		return c;
++	}
++
++	public static abstract class AvailabilityCallback {
++		public AvailabilityCallback() {}
++
++		public void onCameraAvailable(String cameraId) {}
++
++		public void onCameraUnavailable(String cameraId) {}
++
++		public void onCameraAccessPrioritiesChanged() {}
++
++		public void onPhysicalCameraAvailable(String cameraId, String physicalCameraId) {}
++
++		public void onPhysicalCameraUnavailable(String cameraId, String physicalCameraId) {}
++	}
++
++	public static abstract class TorchCallback {
++		public TorchCallback() {}
++
++		public void onTorchModeUnavailable(String cameraId) {}
++
++		public void onTorchModeChanged(String cameraId, boolean enabled) {}
++
++		public void onTorchStrengthLevelChanged(String cameraId, int newStrengthLevel) {}
++	}
+ }
+diff --git a/src/api-impl/android/hardware/camera2/CameraMetadata.java b/src/api-impl/android/hardware/camera2/CameraMetadata.java
+new file mode 100644
+index 00000000..94877682
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/CameraMetadata.java
+@@ -0,0 +1,298 @@
++package android.hardware.camera2;
++
++import java.util.List;
++
++/** The values of the camera's characteristics, requests and results. */
++public abstract class CameraMetadata<TKey> {
++	public static final int LENS_INFO_FOCUS_DISTANCE_CALIBRATION_UNCALIBRATED = 0;
++	public static final int LENS_INFO_FOCUS_DISTANCE_CALIBRATION_APPROXIMATE = 1;
++	public static final int LENS_INFO_FOCUS_DISTANCE_CALIBRATION_CALIBRATED = 2;
++	public static final int LENS_FACING_FRONT = 0;
++	public static final int LENS_FACING_BACK = 1;
++	public static final int LENS_FACING_EXTERNAL = 2;
++	public static final int LENS_POSE_REFERENCE_PRIMARY_CAMERA = 0;
++	public static final int LENS_POSE_REFERENCE_GYROSCOPE = 1;
++	public static final int LENS_POSE_REFERENCE_UNDEFINED = 2;
++	public static final int LENS_POSE_REFERENCE_AUTOMOTIVE = 3;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_BACKWARD_COMPATIBLE = 0;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_MANUAL_SENSOR = 1;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_MANUAL_POST_PROCESSING = 2;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_RAW = 3;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_PRIVATE_REPROCESSING = 4;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_READ_SENSOR_SETTINGS = 5;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_BURST_CAPTURE = 6;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_YUV_REPROCESSING = 7;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_DEPTH_OUTPUT = 8;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_CONSTRAINED_HIGH_SPEED_VIDEO = 9;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_MOTION_TRACKING = 10;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_LOGICAL_MULTI_CAMERA = 11;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_MONOCHROME = 12;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_SECURE_IMAGE_DATA = 13;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_SYSTEM_CAMERA = 14;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_OFFLINE_PROCESSING = 15;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_ULTRA_HIGH_RESOLUTION_SENSOR = 16;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_REMOSAIC_REPROCESSING = 17;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_DYNAMIC_RANGE_TEN_BIT = 18;
++	public static final int REQUEST_AVAILABLE_CAPABILITIES_STREAM_USE_CASE = 19;
++	public static final int REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES_MAP_STANDARD = 1;
++	public static final int REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES_MAP_HLG10 = 2;
++	public static final int REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES_MAP_HDR10 = 4;
++	public static final int REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES_MAP_HDR10_PLUS = 8;
++	public static final int REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES_MAP_DOLBY_VISION_10B_HDR_REF = 16;
++	public static final int REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES_MAP_DOLBY_VISION_10B_HDR_REF_PO = 32;
++	public static final int REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES_MAP_DOLBY_VISION_10B_HDR_OEM = 64;
++	public static final int REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES_MAP_DOLBY_VISION_10B_HDR_OEM_PO = 128;
++	public static final int REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES_MAP_DOLBY_VISION_8B_HDR_REF = 256;
++	public static final int REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES_MAP_DOLBY_VISION_8B_HDR_REF_PO = 512;
++	public static final int REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES_MAP_DOLBY_VISION_8B_HDR_OEM = 1024;
++	public static final int REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES_MAP_DOLBY_VISION_8B_HDR_OEM_PO = 2048;
++	public static final int REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES_MAP_MAX = 4096;
++	public static final int SCALER_CROPPING_TYPE_CENTER_ONLY = 0;
++	public static final int SCALER_CROPPING_TYPE_FREEFORM = 1;
++	public static final int SCALER_AVAILABLE_STREAM_USE_CASES_DEFAULT = 0;
++	public static final int SCALER_AVAILABLE_STREAM_USE_CASES_PREVIEW = 1;
++	public static final int SCALER_AVAILABLE_STREAM_USE_CASES_STILL_CAPTURE = 2;
++	public static final int SCALER_AVAILABLE_STREAM_USE_CASES_VIDEO_RECORD = 3;
++	public static final int SCALER_AVAILABLE_STREAM_USE_CASES_PREVIEW_VIDEO_STILL = 4;
++	public static final int SCALER_AVAILABLE_STREAM_USE_CASES_VIDEO_CALL = 5;
++	public static final int SCALER_AVAILABLE_STREAM_USE_CASES_VENDOR_START = 65536;
++	public static final int SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_RGGB = 0;
++	public static final int SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_GRBG = 1;
++	public static final int SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_GBRG = 2;
++	public static final int SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_BGGR = 3;
++	public static final int SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_RGB = 4;
++	public static final int SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_MONO = 5;
++	public static final int SENSOR_INFO_COLOR_FILTER_ARRANGEMENT_NIR = 6;
++	public static final int SENSOR_INFO_TIMESTAMP_SOURCE_UNKNOWN = 0;
++	public static final int SENSOR_INFO_TIMESTAMP_SOURCE_REALTIME = 1;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_DAYLIGHT = 1;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_FLUORESCENT = 2;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_TUNGSTEN = 3;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_FLASH = 4;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_FINE_WEATHER = 9;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_CLOUDY_WEATHER = 10;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_SHADE = 11;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_DAYLIGHT_FLUORESCENT = 12;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_DAY_WHITE_FLUORESCENT = 13;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_COOL_WHITE_FLUORESCENT = 14;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_WHITE_FLUORESCENT = 15;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_STANDARD_A = 17;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_STANDARD_B = 18;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_STANDARD_C = 19;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_D55 = 20;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_D65 = 21;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_D75 = 22;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_D50 = 23;
++	public static final int SENSOR_REFERENCE_ILLUMINANT1_ISO_STUDIO_TUNGSTEN = 24;
++	public static final int LED_AVAILABLE_LEDS_TRANSMIT = 0;
++	public static final int INFO_SUPPORTED_HARDWARE_LEVEL_LIMITED = 0;
++	public static final int INFO_SUPPORTED_HARDWARE_LEVEL_FULL = 1;
++	public static final int INFO_SUPPORTED_HARDWARE_LEVEL_LEGACY = 2;
++	public static final int INFO_SUPPORTED_HARDWARE_LEVEL_3 = 3;
++	public static final int INFO_SUPPORTED_HARDWARE_LEVEL_EXTERNAL = 4;
++	public static final int SYNC_MAX_LATENCY_PER_FRAME_CONTROL = 0;
++	public static final int SYNC_MAX_LATENCY_UNKNOWN = -1;
++	public static final int LOGICAL_MULTI_CAMERA_SENSOR_SYNC_TYPE_APPROXIMATE = 0;
++	public static final int LOGICAL_MULTI_CAMERA_SENSOR_SYNC_TYPE_CALIBRATED = 1;
++	public static final int AUTOMOTIVE_LENS_FACING_EXTERIOR_OTHER = 0;
++	public static final int AUTOMOTIVE_LENS_FACING_EXTERIOR_FRONT = 1;
++	public static final int AUTOMOTIVE_LENS_FACING_EXTERIOR_REAR = 2;
++	public static final int AUTOMOTIVE_LENS_FACING_EXTERIOR_LEFT = 3;
++	public static final int AUTOMOTIVE_LENS_FACING_EXTERIOR_RIGHT = 4;
++	public static final int AUTOMOTIVE_LENS_FACING_INTERIOR_OTHER = 5;
++	public static final int AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_1_LEFT = 6;
++	public static final int AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_1_CENTER = 7;
++	public static final int AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_1_RIGHT = 8;
++	public static final int AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_2_LEFT = 9;
++	public static final int AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_2_CENTER = 10;
++	public static final int AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_2_RIGHT = 11;
++	public static final int AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_3_LEFT = 12;
++	public static final int AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_3_CENTER = 13;
++	public static final int AUTOMOTIVE_LENS_FACING_INTERIOR_SEAT_ROW_3_RIGHT = 14;
++	public static final int AUTOMOTIVE_LOCATION_INTERIOR = 0;
++	public static final int AUTOMOTIVE_LOCATION_EXTERIOR_OTHER = 1;
++	public static final int AUTOMOTIVE_LOCATION_EXTERIOR_FRONT = 2;
++	public static final int AUTOMOTIVE_LOCATION_EXTERIOR_REAR = 3;
++	public static final int AUTOMOTIVE_LOCATION_EXTERIOR_LEFT = 4;
++	public static final int AUTOMOTIVE_LOCATION_EXTERIOR_RIGHT = 5;
++	public static final int AUTOMOTIVE_LOCATION_EXTRA_OTHER = 6;
++	public static final int AUTOMOTIVE_LOCATION_EXTRA_FRONT = 7;
++	public static final int AUTOMOTIVE_LOCATION_EXTRA_REAR = 8;
++	public static final int AUTOMOTIVE_LOCATION_EXTRA_LEFT = 9;
++	public static final int AUTOMOTIVE_LOCATION_EXTRA_RIGHT = 10;
++	public static final int COLOR_CORRECTION_MODE_TRANSFORM_MATRIX = 0;
++	public static final int COLOR_CORRECTION_MODE_FAST = 1;
++	public static final int COLOR_CORRECTION_MODE_HIGH_QUALITY = 2;
++	public static final int COLOR_CORRECTION_ABERRATION_MODE_OFF = 0;
++	public static final int COLOR_CORRECTION_ABERRATION_MODE_FAST = 1;
++	public static final int COLOR_CORRECTION_ABERRATION_MODE_HIGH_QUALITY = 2;
++	public static final int CONTROL_AE_ANTIBANDING_MODE_OFF = 0;
++	public static final int CONTROL_AE_ANTIBANDING_MODE_50HZ = 1;
++	public static final int CONTROL_AE_ANTIBANDING_MODE_60HZ = 2;
++	public static final int CONTROL_AE_ANTIBANDING_MODE_AUTO = 3;
++	public static final int CONTROL_AE_MODE_OFF = 0;
++	public static final int CONTROL_AE_MODE_ON = 1;
++	public static final int CONTROL_AE_MODE_ON_AUTO_FLASH = 2;
++	public static final int CONTROL_AE_MODE_ON_ALWAYS_FLASH = 3;
++	public static final int CONTROL_AE_MODE_ON_AUTO_FLASH_REDEYE = 4;
++	public static final int CONTROL_AE_MODE_ON_EXTERNAL_FLASH = 5;
++	public static final int CONTROL_AE_PRECAPTURE_TRIGGER_IDLE = 0;
++	public static final int CONTROL_AE_PRECAPTURE_TRIGGER_START = 1;
++	public static final int CONTROL_AE_PRECAPTURE_TRIGGER_CANCEL = 2;
++	public static final int CONTROL_AF_MODE_OFF = 0;
++	public static final int CONTROL_AF_MODE_AUTO = 1;
++	public static final int CONTROL_AF_MODE_MACRO = 2;
++	public static final int CONTROL_AF_MODE_CONTINUOUS_VIDEO = 3;
++	public static final int CONTROL_AF_MODE_CONTINUOUS_PICTURE = 4;
++	public static final int CONTROL_AF_MODE_EDOF = 5;
++	public static final int CONTROL_AF_TRIGGER_IDLE = 0;
++	public static final int CONTROL_AF_TRIGGER_START = 1;
++	public static final int CONTROL_AF_TRIGGER_CANCEL = 2;
++	public static final int CONTROL_AWB_MODE_OFF = 0;
++	public static final int CONTROL_AWB_MODE_AUTO = 1;
++	public static final int CONTROL_AWB_MODE_INCANDESCENT = 2;
++	public static final int CONTROL_AWB_MODE_FLUORESCENT = 3;
++	public static final int CONTROL_AWB_MODE_WARM_FLUORESCENT = 4;
++	public static final int CONTROL_AWB_MODE_DAYLIGHT = 5;
++	public static final int CONTROL_AWB_MODE_CLOUDY_DAYLIGHT = 6;
++	public static final int CONTROL_AWB_MODE_TWILIGHT = 7;
++	public static final int CONTROL_AWB_MODE_SHADE = 8;
++	public static final int CONTROL_CAPTURE_INTENT_CUSTOM = 0;
++	public static final int CONTROL_CAPTURE_INTENT_PREVIEW = 1;
++	public static final int CONTROL_CAPTURE_INTENT_STILL_CAPTURE = 2;
++	public static final int CONTROL_CAPTURE_INTENT_VIDEO_RECORD = 3;
++	public static final int CONTROL_CAPTURE_INTENT_VIDEO_SNAPSHOT = 4;
++	public static final int CONTROL_CAPTURE_INTENT_ZERO_SHUTTER_LAG = 5;
++	public static final int CONTROL_CAPTURE_INTENT_MANUAL = 6;
++	public static final int CONTROL_CAPTURE_INTENT_MOTION_TRACKING = 7;
++	public static final int CONTROL_EFFECT_MODE_OFF = 0;
++	public static final int CONTROL_EFFECT_MODE_MONO = 1;
++	public static final int CONTROL_EFFECT_MODE_NEGATIVE = 2;
++	public static final int CONTROL_EFFECT_MODE_SOLARIZE = 3;
++	public static final int CONTROL_EFFECT_MODE_SEPIA = 4;
++	public static final int CONTROL_EFFECT_MODE_POSTERIZE = 5;
++	public static final int CONTROL_EFFECT_MODE_WHITEBOARD = 6;
++	public static final int CONTROL_EFFECT_MODE_BLACKBOARD = 7;
++	public static final int CONTROL_EFFECT_MODE_AQUA = 8;
++	public static final int CONTROL_MODE_OFF = 0;
++	public static final int CONTROL_MODE_AUTO = 1;
++	public static final int CONTROL_MODE_USE_SCENE_MODE = 2;
++	public static final int CONTROL_MODE_OFF_KEEP_STATE = 3;
++	public static final int CONTROL_MODE_USE_EXTENDED_SCENE_MODE = 4;
++	public static final int CONTROL_SCENE_MODE_DISABLED = 0;
++	public static final int CONTROL_SCENE_MODE_FACE_PRIORITY = 1;
++	public static final int CONTROL_SCENE_MODE_ACTION = 2;
++	public static final int CONTROL_SCENE_MODE_PORTRAIT = 3;
++	public static final int CONTROL_SCENE_MODE_LANDSCAPE = 4;
++	public static final int CONTROL_SCENE_MODE_NIGHT = 5;
++	public static final int CONTROL_SCENE_MODE_NIGHT_PORTRAIT = 6;
++	public static final int CONTROL_SCENE_MODE_THEATRE = 7;
++	public static final int CONTROL_SCENE_MODE_BEACH = 8;
++	public static final int CONTROL_SCENE_MODE_SNOW = 9;
++	public static final int CONTROL_SCENE_MODE_SUNSET = 10;
++	public static final int CONTROL_SCENE_MODE_STEADYPHOTO = 11;
++	public static final int CONTROL_SCENE_MODE_FIREWORKS = 12;
++	public static final int CONTROL_SCENE_MODE_SPORTS = 13;
++	public static final int CONTROL_SCENE_MODE_PARTY = 14;
++	public static final int CONTROL_SCENE_MODE_CANDLELIGHT = 15;
++	public static final int CONTROL_SCENE_MODE_BARCODE = 16;
++	public static final int CONTROL_SCENE_MODE_HIGH_SPEED_VIDEO = 17;
++	public static final int CONTROL_SCENE_MODE_HDR = 18;
++	public static final int CONTROL_SCENE_MODE_FACE_PRIORITY_LOW_LIGHT = 19;
++	public static final int CONTROL_SCENE_MODE_DEVICE_CUSTOM_START = 100;
++	public static final int CONTROL_SCENE_MODE_DEVICE_CUSTOM_END = 127;
++	public static final int CONTROL_VIDEO_STABILIZATION_MODE_OFF = 0;
++	public static final int CONTROL_VIDEO_STABILIZATION_MODE_ON = 1;
++	public static final int CONTROL_VIDEO_STABILIZATION_MODE_PREVIEW_STABILIZATION = 2;
++	public static final int CONTROL_EXTENDED_SCENE_MODE_DISABLED = 0;
++	public static final int CONTROL_EXTENDED_SCENE_MODE_BOKEH_STILL_CAPTURE = 1;
++	public static final int CONTROL_EXTENDED_SCENE_MODE_BOKEH_CONTINUOUS = 2;
++	public static final int CONTROL_EXTENDED_SCENE_MODE_VENDOR_START = 64;
++	public static final int EDGE_MODE_OFF = 0;
++	public static final int EDGE_MODE_FAST = 1;
++	public static final int EDGE_MODE_HIGH_QUALITY = 2;
++	public static final int EDGE_MODE_ZERO_SHUTTER_LAG = 3;
++	public static final int FLASH_MODE_OFF = 0;
++	public static final int FLASH_MODE_SINGLE = 1;
++	public static final int FLASH_MODE_TORCH = 2;
++	public static final int HOT_PIXEL_MODE_OFF = 0;
++	public static final int HOT_PIXEL_MODE_FAST = 1;
++	public static final int HOT_PIXEL_MODE_HIGH_QUALITY = 2;
++	public static final int LENS_OPTICAL_STABILIZATION_MODE_OFF = 0;
++	public static final int LENS_OPTICAL_STABILIZATION_MODE_ON = 1;
++	public static final int NOISE_REDUCTION_MODE_OFF = 0;
++	public static final int NOISE_REDUCTION_MODE_FAST = 1;
++	public static final int NOISE_REDUCTION_MODE_HIGH_QUALITY = 2;
++	public static final int NOISE_REDUCTION_MODE_MINIMAL = 3;
++	public static final int NOISE_REDUCTION_MODE_ZERO_SHUTTER_LAG = 4;
++	public static final int SCALER_ROTATE_AND_CROP_NONE = 0;
++	public static final int SCALER_ROTATE_AND_CROP_90 = 1;
++	public static final int SCALER_ROTATE_AND_CROP_180 = 2;
++	public static final int SCALER_ROTATE_AND_CROP_270 = 3;
++	public static final int SCALER_ROTATE_AND_CROP_AUTO = 4;
++	public static final int SENSOR_TEST_PATTERN_MODE_OFF = 0;
++	public static final int SENSOR_TEST_PATTERN_MODE_SOLID_COLOR = 1;
++	public static final int SENSOR_TEST_PATTERN_MODE_COLOR_BARS = 2;
++	public static final int SENSOR_TEST_PATTERN_MODE_COLOR_BARS_FADE_TO_GRAY = 3;
++	public static final int SENSOR_TEST_PATTERN_MODE_PN9 = 4;
++	public static final int SENSOR_TEST_PATTERN_MODE_BLACK = 5;
++	public static final int SENSOR_TEST_PATTERN_MODE_CUSTOM1 = 256;
++	public static final int SENSOR_PIXEL_MODE_DEFAULT = 0;
++	public static final int SENSOR_PIXEL_MODE_MAXIMUM_RESOLUTION = 1;
++	public static final int SHADING_MODE_OFF = 0;
++	public static final int SHADING_MODE_FAST = 1;
++	public static final int SHADING_MODE_HIGH_QUALITY = 2;
++	public static final int STATISTICS_FACE_DETECT_MODE_OFF = 0;
++	public static final int STATISTICS_FACE_DETECT_MODE_SIMPLE = 1;
++	public static final int STATISTICS_FACE_DETECT_MODE_FULL = 2;
++	public static final int STATISTICS_LENS_SHADING_MAP_MODE_OFF = 0;
++	public static final int STATISTICS_LENS_SHADING_MAP_MODE_ON = 1;
++	public static final int STATISTICS_OIS_DATA_MODE_OFF = 0;
++	public static final int STATISTICS_OIS_DATA_MODE_ON = 1;
++	public static final int TONEMAP_MODE_CONTRAST_CURVE = 0;
++	public static final int TONEMAP_MODE_FAST = 1;
++	public static final int TONEMAP_MODE_HIGH_QUALITY = 2;
++	public static final int TONEMAP_MODE_GAMMA_VALUE = 3;
++	public static final int TONEMAP_MODE_PRESET_CURVE = 4;
++	public static final int TONEMAP_PRESET_CURVE_SRGB = 0;
++	public static final int TONEMAP_PRESET_CURVE_REC709 = 1;
++	public static final int DISTORTION_CORRECTION_MODE_OFF = 0;
++	public static final int DISTORTION_CORRECTION_MODE_FAST = 1;
++	public static final int DISTORTION_CORRECTION_MODE_HIGH_QUALITY = 2;
++	public static final int CONTROL_AE_STATE_INACTIVE = 0;
++	public static final int CONTROL_AE_STATE_SEARCHING = 1;
++	public static final int CONTROL_AE_STATE_CONVERGED = 2;
++	public static final int CONTROL_AE_STATE_LOCKED = 3;
++	public static final int CONTROL_AE_STATE_FLASH_REQUIRED = 4;
++	public static final int CONTROL_AE_STATE_PRECAPTURE = 5;
++	public static final int CONTROL_AF_STATE_INACTIVE = 0;
++	public static final int CONTROL_AF_STATE_PASSIVE_SCAN = 1;
++	public static final int CONTROL_AF_STATE_PASSIVE_FOCUSED = 2;
++	public static final int CONTROL_AF_STATE_ACTIVE_SCAN = 3;
++	public static final int CONTROL_AF_STATE_FOCUSED_LOCKED = 4;
++	public static final int CONTROL_AF_STATE_NOT_FOCUSED_LOCKED = 5;
++	public static final int CONTROL_AF_STATE_PASSIVE_UNFOCUSED = 6;
++	public static final int CONTROL_AWB_STATE_INACTIVE = 0;
++	public static final int CONTROL_AWB_STATE_SEARCHING = 1;
++	public static final int CONTROL_AWB_STATE_CONVERGED = 2;
++	public static final int CONTROL_AWB_STATE_LOCKED = 3;
++	public static final int CONTROL_AF_SCENE_CHANGE_NOT_DETECTED = 0;
++	public static final int CONTROL_AF_SCENE_CHANGE_DETECTED = 1;
++	public static final int FLASH_STATE_UNAVAILABLE = 0;
++	public static final int FLASH_STATE_CHARGING = 1;
++	public static final int FLASH_STATE_READY = 2;
++	public static final int FLASH_STATE_FIRED = 3;
++	public static final int FLASH_STATE_PARTIAL = 4;
++	public static final int LENS_STATE_STATIONARY = 0;
++	public static final int LENS_STATE_MOVING = 1;
++	public static final int STATISTICS_SCENE_FLICKER_NONE = 0;
++	public static final int STATISTICS_SCENE_FLICKER_50HZ = 1;
++	public static final int STATISTICS_SCENE_FLICKER_60HZ = 2;
++	public static final int SYNC_FRAME_NUMBER_CONVERGING = -1;
++	public static final int SYNC_FRAME_NUMBER_UNKNOWN = -2;
++
++	CameraMetadata() {}
++
++	/** The keys that have a value here. */
++	public abstract List<TKey> getKeys();
++}
+diff --git a/src/api-impl/android/hardware/camera2/CameraOfflineSession.java b/src/api-impl/android/hardware/camera2/CameraOfflineSession.java
+new file mode 100644
+index 00000000..2aa9925e
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/CameraOfflineSession.java
+@@ -0,0 +1,22 @@
++package android.hardware.camera2;
++
++/** Captures that outlive the camera: not supported, so none exists. */
++public abstract class CameraOfflineSession extends CameraCaptureSession {
++	public CameraOfflineSession() {}
++
++	public static abstract class CameraOfflineSessionCallback {
++		public static final int STATUS_INTERNAL_ERROR = 0;
++
++		public CameraOfflineSessionCallback() {}
++
++		public abstract void onReady(CameraOfflineSession session);
++
++		public abstract void onSwitchFailed(CameraOfflineSession session);
++
++		public abstract void onIdle(CameraOfflineSession session);
++
++		public abstract void onError(CameraOfflineSession session, int status);
++
++		public abstract void onClosed(CameraOfflineSession session);
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/CaptureFailure.java b/src/api-impl/android/hardware/camera2/CaptureFailure.java
+new file mode 100644
+index 00000000..613b00e2
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/CaptureFailure.java
+@@ -0,0 +1,43 @@
++package android.hardware.camera2;
++
++/** A picture that was not taken, and why. */
++public class CaptureFailure {
++	public static final int REASON_ERROR = 0;
++	public static final int REASON_FLUSHED = 1;
++
++	private final CaptureRequest request;
++	private final int reason;
++	private final int sequence;
++	private final long frame;
++
++	CaptureFailure(CaptureRequest request, int reason, int sequence, long frame) {
++		this.request = request;
++		this.reason = reason;
++		this.sequence = sequence;
++		this.frame = frame;
++	}
++
++	public CaptureRequest getRequest() {
++		return request;
++	}
++
++	public long getFrameNumber() {
++		return frame;
++	}
++
++	public int getReason() {
++		return reason;
++	}
++
++	public boolean wasImageCaptured() {
++		return false;
++	}
++
++	public int getSequenceId() {
++		return sequence;
++	}
++
++	public String getPhysicalCameraId() {
++		return null;
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/CaptureRequest.java b/src/api-impl/android/hardware/camera2/CaptureRequest.java
+new file mode 100644
+index 00000000..2c9db1de
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/CaptureRequest.java
+@@ -0,0 +1,235 @@
++package android.hardware.camera2;
++
++import android.graphics.Rect;
++import android.hardware.camera2.params.ColorSpaceTransform;
++import android.hardware.camera2.params.MeteringRectangle;
++import android.hardware.camera2.params.RggbChannelVector;
++import android.hardware.camera2.params.TonemapCurve;
++import android.location.Location;
++import android.os.Parcel;
++import android.os.Parcelable;
++import android.util.Range;
++import android.util.Size;
++import android.view.Surface;
++
++import java.util.ArrayList;
++import java.util.Collection;
++import java.util.Collections;
++import java.util.HashMap;
++import java.util.LinkedHashSet;
++import java.util.List;
++import java.util.Map;
++import java.util.Set;
++
++/** What to do with one picture: its settings and the surfaces that get it. */
++public final class CaptureRequest extends CameraMetadata<CaptureRequest.Key<?>> implements Parcelable {
++	public static final Key<Integer> COLOR_CORRECTION_MODE = new Key<Integer>("android.colorCorrection.mode", Integer.class);
++	public static final Key<ColorSpaceTransform> COLOR_CORRECTION_TRANSFORM = new Key<ColorSpaceTransform>("android.colorCorrection.transform", ColorSpaceTransform.class);
++	public static final Key<RggbChannelVector> COLOR_CORRECTION_GAINS = new Key<RggbChannelVector>("android.colorCorrection.gains", RggbChannelVector.class);
++	public static final Key<Integer> COLOR_CORRECTION_ABERRATION_MODE = new Key<Integer>("android.colorCorrection.aberrationMode", Integer.class);
++	public static final Key<Integer> CONTROL_AE_ANTIBANDING_MODE = new Key<Integer>("android.control.aeAntibandingMode", Integer.class);
++	public static final Key<Integer> CONTROL_AE_EXPOSURE_COMPENSATION = new Key<Integer>("android.control.aeExposureCompensation", Integer.class);
++	public static final Key<Boolean> CONTROL_AE_LOCK = new Key<Boolean>("android.control.aeLock", Boolean.class);
++	public static final Key<Integer> CONTROL_AE_MODE = new Key<Integer>("android.control.aeMode", Integer.class);
++	public static final Key<MeteringRectangle[]> CONTROL_AE_REGIONS = new Key<MeteringRectangle[]>("android.control.aeRegions", MeteringRectangle[].class);
++	public static final Key<Range<Integer>> CONTROL_AE_TARGET_FPS_RANGE = new Key<Range<Integer>>("android.control.aeTargetFpsRange", (Class)Range.class);
++	public static final Key<Integer> CONTROL_AE_PRECAPTURE_TRIGGER = new Key<Integer>("android.control.aePrecaptureTrigger", Integer.class);
++	public static final Key<Integer> CONTROL_AF_MODE = new Key<Integer>("android.control.afMode", Integer.class);
++	public static final Key<MeteringRectangle[]> CONTROL_AF_REGIONS = new Key<MeteringRectangle[]>("android.control.afRegions", MeteringRectangle[].class);
++	public static final Key<Integer> CONTROL_AF_TRIGGER = new Key<Integer>("android.control.afTrigger", Integer.class);
++	public static final Key<Boolean> CONTROL_AWB_LOCK = new Key<Boolean>("android.control.awbLock", Boolean.class);
++	public static final Key<Integer> CONTROL_AWB_MODE = new Key<Integer>("android.control.awbMode", Integer.class);
++	public static final Key<MeteringRectangle[]> CONTROL_AWB_REGIONS = new Key<MeteringRectangle[]>("android.control.awbRegions", MeteringRectangle[].class);
++	public static final Key<Integer> CONTROL_CAPTURE_INTENT = new Key<Integer>("android.control.captureIntent", Integer.class);
++	public static final Key<Integer> CONTROL_EFFECT_MODE = new Key<Integer>("android.control.effectMode", Integer.class);
++	public static final Key<Integer> CONTROL_MODE = new Key<Integer>("android.control.mode", Integer.class);
++	public static final Key<Integer> CONTROL_SCENE_MODE = new Key<Integer>("android.control.sceneMode", Integer.class);
++	public static final Key<Integer> CONTROL_VIDEO_STABILIZATION_MODE = new Key<Integer>("android.control.videoStabilizationMode", Integer.class);
++	public static final Key<Integer> CONTROL_POST_RAW_SENSITIVITY_BOOST = new Key<Integer>("android.control.postRawSensitivityBoost", Integer.class);
++	public static final Key<Boolean> CONTROL_ENABLE_ZSL = new Key<Boolean>("android.control.enableZsl", Boolean.class);
++	public static final Key<Integer> CONTROL_EXTENDED_SCENE_MODE = new Key<Integer>("android.control.extendedSceneMode", Integer.class);
++	public static final Key<Float> CONTROL_ZOOM_RATIO = new Key<Float>("android.control.zoomRatio", Float.class);
++	public static final Key<Boolean> CONTROL_AF_REGIONS_SET = new Key<Boolean>("android.control.afRegionsSet", Boolean.class);
++	public static final Key<Boolean> CONTROL_AE_REGIONS_SET = new Key<Boolean>("android.control.aeRegionsSet", Boolean.class);
++	public static final Key<Boolean> CONTROL_AWB_REGIONS_SET = new Key<Boolean>("android.control.awbRegionsSet", Boolean.class);
++	public static final Key<Integer> EDGE_MODE = new Key<Integer>("android.edge.mode", Integer.class);
++	public static final Key<Integer> FLASH_MODE = new Key<Integer>("android.flash.mode", Integer.class);
++	public static final Key<Integer> HOT_PIXEL_MODE = new Key<Integer>("android.hotPixel.mode", Integer.class);
++	public static final Key<Location> JPEG_GPS_LOCATION = new Key<Location>("android.jpeg.gpsLocation", Location.class);
++	public static final Key<double[]> JPEG_GPS_COORDINATES = new Key<double[]>("android.jpeg.gpsCoordinates", double[].class);
++	public static final Key<String> JPEG_GPS_PROCESSING_METHOD = new Key<String>("android.jpeg.gpsProcessingMethod", String.class);
++	public static final Key<Long> JPEG_GPS_TIMESTAMP = new Key<Long>("android.jpeg.gpsTimestamp", Long.class);
++	public static final Key<Integer> JPEG_ORIENTATION = new Key<Integer>("android.jpeg.orientation", Integer.class);
++	public static final Key<Byte> JPEG_QUALITY = new Key<Byte>("android.jpeg.quality", Byte.class);
++	public static final Key<Byte> JPEG_THUMBNAIL_QUALITY = new Key<Byte>("android.jpeg.thumbnailQuality", Byte.class);
++	public static final Key<Size> JPEG_THUMBNAIL_SIZE = new Key<Size>("android.jpeg.thumbnailSize", Size.class);
++	public static final Key<Float> LENS_APERTURE = new Key<Float>("android.lens.aperture", Float.class);
++	public static final Key<Float> LENS_FILTER_DENSITY = new Key<Float>("android.lens.filterDensity", Float.class);
++	public static final Key<Float> LENS_FOCAL_LENGTH = new Key<Float>("android.lens.focalLength", Float.class);
++	public static final Key<Float> LENS_FOCUS_DISTANCE = new Key<Float>("android.lens.focusDistance", Float.class);
++	public static final Key<Integer> LENS_OPTICAL_STABILIZATION_MODE = new Key<Integer>("android.lens.opticalStabilizationMode", Integer.class);
++	public static final Key<Integer> NOISE_REDUCTION_MODE = new Key<Integer>("android.noiseReduction.mode", Integer.class);
++	public static final Key<Integer> REQUEST_ID = new Key<Integer>("android.request.id", Integer.class);
++	public static final Key<Rect> SCALER_CROP_REGION = new Key<Rect>("android.scaler.cropRegion", Rect.class);
++	public static final Key<Integer> SCALER_ROTATE_AND_CROP = new Key<Integer>("android.scaler.rotateAndCrop", Integer.class);
++	public static final Key<Boolean> SCALER_CROP_REGION_SET = new Key<Boolean>("android.scaler.cropRegionSet", Boolean.class);
++	public static final Key<Long> SENSOR_EXPOSURE_TIME = new Key<Long>("android.sensor.exposureTime", Long.class);
++	public static final Key<Long> SENSOR_FRAME_DURATION = new Key<Long>("android.sensor.frameDuration", Long.class);
++	public static final Key<Integer> SENSOR_SENSITIVITY = new Key<Integer>("android.sensor.sensitivity", Integer.class);
++	public static final Key<int[]> SENSOR_TEST_PATTERN_DATA = new Key<int[]>("android.sensor.testPatternData", int[].class);
++	public static final Key<Integer> SENSOR_TEST_PATTERN_MODE = new Key<Integer>("android.sensor.testPatternMode", Integer.class);
++	public static final Key<Integer> SENSOR_PIXEL_MODE = new Key<Integer>("android.sensor.pixelMode", Integer.class);
++	public static final Key<Integer> SHADING_MODE = new Key<Integer>("android.shading.mode", Integer.class);
++	public static final Key<Integer> STATISTICS_FACE_DETECT_MODE = new Key<Integer>("android.statistics.faceDetectMode", Integer.class);
++	public static final Key<Boolean> STATISTICS_HOT_PIXEL_MAP_MODE = new Key<Boolean>("android.statistics.hotPixelMapMode", Boolean.class);
++	public static final Key<Integer> STATISTICS_LENS_SHADING_MAP_MODE = new Key<Integer>("android.statistics.lensShadingMapMode", Integer.class);
++	public static final Key<Integer> STATISTICS_OIS_DATA_MODE = new Key<Integer>("android.statistics.oisDataMode", Integer.class);
++	public static final Key<float[]> TONEMAP_CURVE_BLUE = new Key<float[]>("android.tonemap.curveBlue", float[].class);
++	public static final Key<float[]> TONEMAP_CURVE_GREEN = new Key<float[]>("android.tonemap.curveGreen", float[].class);
++	public static final Key<float[]> TONEMAP_CURVE_RED = new Key<float[]>("android.tonemap.curveRed", float[].class);
++	public static final Key<TonemapCurve> TONEMAP_CURVE = new Key<TonemapCurve>("android.tonemap.curve", TonemapCurve.class);
++	public static final Key<Integer> TONEMAP_MODE = new Key<Integer>("android.tonemap.mode", Integer.class);
++	public static final Key<Float> TONEMAP_GAMMA = new Key<Float>("android.tonemap.gamma", Float.class);
++	public static final Key<Integer> TONEMAP_PRESET_CURVE = new Key<Integer>("android.tonemap.presetCurve", Integer.class);
++	public static final Key<Boolean> LED_TRANSMIT = new Key<Boolean>("android.led.transmit", Boolean.class);
++	public static final Key<Boolean> BLACK_LEVEL_LOCK = new Key<Boolean>("android.blackLevel.lock", Boolean.class);
++	public static final Key<Float> REPROCESS_EFFECTIVE_EXPOSURE_FACTOR = new Key<Float>("android.reprocess.effectiveExposureFactor", Float.class);
++	public static final Key<Integer> DISTORTION_CORRECTION_MODE = new Key<Integer>("android.distortionCorrection.mode", Integer.class);
++
++	final Map<Key<?>, Object> values;
++	final Set<Surface> targets;
++	private final Object tag;
++
++	private CaptureRequest(Map<Key<?>, Object> values, Set<Surface> targets, Object tag) {
++		this.values = new HashMap<Key<?>, Object>(values);
++		this.targets = Collections.unmodifiableSet(new LinkedHashSet<Surface>(targets));
++		this.tag = tag;
++	}
++
++	@SuppressWarnings("unchecked")
++	public <T> T get(Key<T> key) {
++		return (T)values.get(key);
++	}
++
++	@Override
++	public List<Key<?>> getKeys() {
++		return Collections.unmodifiableList(new ArrayList<Key<?>>(values.keySet()));
++	}
++
++	public Object getTag() {
++		return tag;
++	}
++
++	public boolean isReprocess() {
++		return false;
++	}
++
++	public Collection<Surface> getTargets() {
++		return targets;
++	}
++
++	public boolean containsTarget(Surface surface) {
++		return targets.contains(surface);
++	}
++
++	@Override
++	public boolean equals(Object o) {
++		if (!(o instanceof CaptureRequest))
++			return false;
++		CaptureRequest r = (CaptureRequest)o;
++		return values.equals(r.values) && targets.equals(r.targets) && (tag == null ? r.tag == null : tag.equals(r.tag));
++	}
++
++	@Override
++	public int hashCode() {
++		return values.hashCode() * 31 + targets.hashCode();
++	}
++
++	@Override
++	public int describeContents() {
++		return 0;
++	}
++
++	@Override
++	public void writeToParcel(Parcel dest, int flags) {
++		throw new UnsupportedOperationException("a CaptureRequest does not leave the app here");
++	}
++
++	public static final class Builder {
++		private final Map<Key<?>, Object> values = new HashMap<Key<?>, Object>();
++		private final Set<Surface> targets = new LinkedHashSet<Surface>();
++		private Object tag;
++
++		Builder() {}
++
++		public void addTarget(Surface surface) {
++			targets.add(surface);
++		}
++
++		public void removeTarget(Surface surface) {
++			targets.remove(surface);
++		}
++
++		/** Null takes the setting away. */
++		public <T> void set(Key<T> key, T value) {
++			if (value == null)
++				values.remove(key);
++			else
++				values.put(key, value);
++		}
++
++		@SuppressWarnings("unchecked")
++		public <T> T get(Key<T> key) {
++			return (T)values.get(key);
++		}
++
++		public <T> Builder setPhysicalCameraKey(Key<T> key, T value, String physicalCameraId) {
++			throw new IllegalArgumentException("Physical camera id: " + physicalCameraId + " is not valid!");
++		}
++
++		public <T> T getPhysicalCameraKey(Key<T> key, String physicalCameraId) {
++			throw new IllegalArgumentException("Physical camera id: " + physicalCameraId + " is not valid!");
++		}
++
++		public void setTag(Object tag) {
++			this.tag = tag;
++		}
++
++		public CaptureRequest build() {
++			return new CaptureRequest(values, targets, tag);
++		}
++	}
++
++	public static final class Key<T> {
++		private final String name;
++
++		public Key(String name, Class<T> type) {
++			if (name == null)
++				throw new NullPointerException("Key needs a valid name");
++			this.name = name;
++		}
++
++		public Key(String name, Class<T> type, long vendorId) {
++			this(name, type);
++		}
++
++		public String getName() {
++			return name;
++		}
++
++		@Override
++		public final int hashCode() {
++			return name.hashCode();
++		}
++
++		@Override
++		public final boolean equals(Object o) {
++			return o instanceof Key && ((Key<?>)o).name.equals(name);
++		}
++
++		@Override
++		public String toString() {
++			return "CaptureRequest.Key(" + name + ")";
++		}
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/CaptureResult.java b/src/api-impl/android/hardware/camera2/CaptureResult.java
+new file mode 100644
+index 00000000..0fff14f8
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/CaptureResult.java
+@@ -0,0 +1,213 @@
++package android.hardware.camera2;
++
++import android.graphics.Point;
++import android.graphics.Rect;
++import android.hardware.camera2.params.ColorSpaceTransform;
++import android.hardware.camera2.params.Face;
++import android.hardware.camera2.params.LensShadingMap;
++import android.hardware.camera2.params.MeteringRectangle;
++import android.hardware.camera2.params.OisSample;
++import android.hardware.camera2.params.RggbChannelVector;
++import android.hardware.camera2.params.TonemapCurve;
++import android.location.Location;
++import android.util.Pair;
++import android.util.Range;
++import android.util.Rational;
++import android.util.Size;
++
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++
++/** How one picture was taken: the settings of its request, then what the
++ * camera says of it. */
++public class CaptureResult extends CameraMetadata<CaptureResult.Key<?>> {
++	public static final Key<Integer> COLOR_CORRECTION_MODE = new Key<Integer>("android.colorCorrection.mode", Integer.class);
++	public static final Key<ColorSpaceTransform> COLOR_CORRECTION_TRANSFORM = new Key<ColorSpaceTransform>("android.colorCorrection.transform", ColorSpaceTransform.class);
++	public static final Key<RggbChannelVector> COLOR_CORRECTION_GAINS = new Key<RggbChannelVector>("android.colorCorrection.gains", RggbChannelVector.class);
++	public static final Key<Integer> COLOR_CORRECTION_ABERRATION_MODE = new Key<Integer>("android.colorCorrection.aberrationMode", Integer.class);
++	public static final Key<Integer> CONTROL_AE_ANTIBANDING_MODE = new Key<Integer>("android.control.aeAntibandingMode", Integer.class);
++	public static final Key<Integer> CONTROL_AE_EXPOSURE_COMPENSATION = new Key<Integer>("android.control.aeExposureCompensation", Integer.class);
++	public static final Key<Boolean> CONTROL_AE_LOCK = new Key<Boolean>("android.control.aeLock", Boolean.class);
++	public static final Key<Integer> CONTROL_AE_MODE = new Key<Integer>("android.control.aeMode", Integer.class);
++	public static final Key<MeteringRectangle[]> CONTROL_AE_REGIONS = new Key<MeteringRectangle[]>("android.control.aeRegions", MeteringRectangle[].class);
++	public static final Key<Range<Integer>> CONTROL_AE_TARGET_FPS_RANGE = new Key<Range<Integer>>("android.control.aeTargetFpsRange", (Class)Range.class);
++	public static final Key<Integer> CONTROL_AE_PRECAPTURE_TRIGGER = new Key<Integer>("android.control.aePrecaptureTrigger", Integer.class);
++	public static final Key<Integer> CONTROL_AE_STATE = new Key<Integer>("android.control.aeState", Integer.class);
++	public static final Key<Integer> CONTROL_AF_MODE = new Key<Integer>("android.control.afMode", Integer.class);
++	public static final Key<MeteringRectangle[]> CONTROL_AF_REGIONS = new Key<MeteringRectangle[]>("android.control.afRegions", MeteringRectangle[].class);
++	public static final Key<Integer> CONTROL_AF_TRIGGER = new Key<Integer>("android.control.afTrigger", Integer.class);
++	public static final Key<Integer> CONTROL_AF_STATE = new Key<Integer>("android.control.afState", Integer.class);
++	public static final Key<Boolean> CONTROL_AWB_LOCK = new Key<Boolean>("android.control.awbLock", Boolean.class);
++	public static final Key<Integer> CONTROL_AWB_MODE = new Key<Integer>("android.control.awbMode", Integer.class);
++	public static final Key<MeteringRectangle[]> CONTROL_AWB_REGIONS = new Key<MeteringRectangle[]>("android.control.awbRegions", MeteringRectangle[].class);
++	public static final Key<Integer> CONTROL_CAPTURE_INTENT = new Key<Integer>("android.control.captureIntent", Integer.class);
++	public static final Key<Integer> CONTROL_AWB_STATE = new Key<Integer>("android.control.awbState", Integer.class);
++	public static final Key<Integer> CONTROL_EFFECT_MODE = new Key<Integer>("android.control.effectMode", Integer.class);
++	public static final Key<Integer> CONTROL_MODE = new Key<Integer>("android.control.mode", Integer.class);
++	public static final Key<Integer> CONTROL_SCENE_MODE = new Key<Integer>("android.control.sceneMode", Integer.class);
++	public static final Key<Integer> CONTROL_VIDEO_STABILIZATION_MODE = new Key<Integer>("android.control.videoStabilizationMode", Integer.class);
++	public static final Key<Integer> CONTROL_POST_RAW_SENSITIVITY_BOOST = new Key<Integer>("android.control.postRawSensitivityBoost", Integer.class);
++	public static final Key<Boolean> CONTROL_ENABLE_ZSL = new Key<Boolean>("android.control.enableZsl", Boolean.class);
++	public static final Key<Integer> CONTROL_AF_SCENE_CHANGE = new Key<Integer>("android.control.afSceneChange", Integer.class);
++	public static final Key<Integer> CONTROL_EXTENDED_SCENE_MODE = new Key<Integer>("android.control.extendedSceneMode", Integer.class);
++	public static final Key<Float> CONTROL_ZOOM_RATIO = new Key<Float>("android.control.zoomRatio", Float.class);
++	public static final Key<Integer> EDGE_MODE = new Key<Integer>("android.edge.mode", Integer.class);
++	public static final Key<Integer> FLASH_MODE = new Key<Integer>("android.flash.mode", Integer.class);
++	public static final Key<Integer> FLASH_STATE = new Key<Integer>("android.flash.state", Integer.class);
++	public static final Key<Integer> HOT_PIXEL_MODE = new Key<Integer>("android.hotPixel.mode", Integer.class);
++	public static final Key<Location> JPEG_GPS_LOCATION = new Key<Location>("android.jpeg.gpsLocation", Location.class);
++	public static final Key<double[]> JPEG_GPS_COORDINATES = new Key<double[]>("android.jpeg.gpsCoordinates", double[].class);
++	public static final Key<String> JPEG_GPS_PROCESSING_METHOD = new Key<String>("android.jpeg.gpsProcessingMethod", String.class);
++	public static final Key<Long> JPEG_GPS_TIMESTAMP = new Key<Long>("android.jpeg.gpsTimestamp", Long.class);
++	public static final Key<Integer> JPEG_ORIENTATION = new Key<Integer>("android.jpeg.orientation", Integer.class);
++	public static final Key<Byte> JPEG_QUALITY = new Key<Byte>("android.jpeg.quality", Byte.class);
++	public static final Key<Byte> JPEG_THUMBNAIL_QUALITY = new Key<Byte>("android.jpeg.thumbnailQuality", Byte.class);
++	public static final Key<Size> JPEG_THUMBNAIL_SIZE = new Key<Size>("android.jpeg.thumbnailSize", Size.class);
++	public static final Key<Float> LENS_APERTURE = new Key<Float>("android.lens.aperture", Float.class);
++	public static final Key<Float> LENS_FILTER_DENSITY = new Key<Float>("android.lens.filterDensity", Float.class);
++	public static final Key<Float> LENS_FOCAL_LENGTH = new Key<Float>("android.lens.focalLength", Float.class);
++	public static final Key<Float> LENS_FOCUS_DISTANCE = new Key<Float>("android.lens.focusDistance", Float.class);
++	public static final Key<Pair<Float, Float>> LENS_FOCUS_RANGE = new Key<Pair<Float, Float>>("android.lens.focusRange", (Class)Pair.class);
++	public static final Key<Integer> LENS_OPTICAL_STABILIZATION_MODE = new Key<Integer>("android.lens.opticalStabilizationMode", Integer.class);
++	public static final Key<Integer> LENS_STATE = new Key<Integer>("android.lens.state", Integer.class);
++	public static final Key<float[]> LENS_POSE_ROTATION = new Key<float[]>("android.lens.poseRotation", float[].class);
++	public static final Key<float[]> LENS_POSE_TRANSLATION = new Key<float[]>("android.lens.poseTranslation", float[].class);
++	public static final Key<float[]> LENS_INTRINSIC_CALIBRATION = new Key<float[]>("android.lens.intrinsicCalibration", float[].class);
++	public static final Key<float[]> LENS_RADIAL_DISTORTION = new Key<float[]>("android.lens.radialDistortion", float[].class);
++	public static final Key<float[]> LENS_DISTORTION = new Key<float[]>("android.lens.distortion", float[].class);
++	public static final Key<Integer> NOISE_REDUCTION_MODE = new Key<Integer>("android.noiseReduction.mode", Integer.class);
++	public static final Key<Boolean> QUIRKS_PARTIAL_RESULT = new Key<Boolean>("android.quirks.partialResult", Boolean.class);
++	public static final Key<Integer> REQUEST_FRAME_COUNT = new Key<Integer>("android.request.frameCount", Integer.class);
++	public static final Key<Integer> REQUEST_ID = new Key<Integer>("android.request.id", Integer.class);
++	public static final Key<Byte> REQUEST_PIPELINE_DEPTH = new Key<Byte>("android.request.pipelineDepth", Byte.class);
++	public static final Key<Rect> SCALER_CROP_REGION = new Key<Rect>("android.scaler.cropRegion", Rect.class);
++	public static final Key<Integer> SCALER_ROTATE_AND_CROP = new Key<Integer>("android.scaler.rotateAndCrop", Integer.class);
++	public static final Key<Long> SENSOR_EXPOSURE_TIME = new Key<Long>("android.sensor.exposureTime", Long.class);
++	public static final Key<Long> SENSOR_FRAME_DURATION = new Key<Long>("android.sensor.frameDuration", Long.class);
++	public static final Key<Integer> SENSOR_SENSITIVITY = new Key<Integer>("android.sensor.sensitivity", Integer.class);
++	public static final Key<Long> SENSOR_TIMESTAMP = new Key<Long>("android.sensor.timestamp", Long.class);
++	public static final Key<Rational[]> SENSOR_NEUTRAL_COLOR_POINT = new Key<Rational[]>("android.sensor.neutralColorPoint", Rational[].class);
++	public static final Key<Pair<Double, Double>[]> SENSOR_NOISE_PROFILE = new Key<Pair<Double, Double>[]>("android.sensor.noiseProfile", (Class)Pair[].class);
++	public static final Key<Float> SENSOR_GREEN_SPLIT = new Key<Float>("android.sensor.greenSplit", Float.class);
++	public static final Key<int[]> SENSOR_TEST_PATTERN_DATA = new Key<int[]>("android.sensor.testPatternData", int[].class);
++	public static final Key<Integer> SENSOR_TEST_PATTERN_MODE = new Key<Integer>("android.sensor.testPatternMode", Integer.class);
++	public static final Key<Long> SENSOR_ROLLING_SHUTTER_SKEW = new Key<Long>("android.sensor.rollingShutterSkew", Long.class);
++	public static final Key<float[]> SENSOR_DYNAMIC_BLACK_LEVEL = new Key<float[]>("android.sensor.dynamicBlackLevel", float[].class);
++	public static final Key<Integer> SENSOR_DYNAMIC_WHITE_LEVEL = new Key<Integer>("android.sensor.dynamicWhiteLevel", Integer.class);
++	public static final Key<Integer> SENSOR_PIXEL_MODE = new Key<Integer>("android.sensor.pixelMode", Integer.class);
++	public static final Key<Boolean> SENSOR_RAW_BINNING_FACTOR_USED = new Key<Boolean>("android.sensor.rawBinningFactorUsed", Boolean.class);
++	public static final Key<Integer> SHADING_MODE = new Key<Integer>("android.shading.mode", Integer.class);
++	public static final Key<Integer> STATISTICS_FACE_DETECT_MODE = new Key<Integer>("android.statistics.faceDetectMode", Integer.class);
++	public static final Key<int[]> STATISTICS_FACE_IDS = new Key<int[]>("android.statistics.faceIds", int[].class);
++	public static final Key<int[]> STATISTICS_FACE_LANDMARKS = new Key<int[]>("android.statistics.faceLandmarks", int[].class);
++	public static final Key<Rect[]> STATISTICS_FACE_RECTANGLES = new Key<Rect[]>("android.statistics.faceRectangles", Rect[].class);
++	public static final Key<byte[]> STATISTICS_FACE_SCORES = new Key<byte[]>("android.statistics.faceScores", byte[].class);
++	public static final Key<Face[]> STATISTICS_FACES = new Key<Face[]>("android.statistics.faces", Face[].class);
++	public static final Key<LensShadingMap> STATISTICS_LENS_SHADING_CORRECTION_MAP = new Key<LensShadingMap>("android.statistics.lensShadingCorrectionMap", LensShadingMap.class);
++	public static final Key<float[]> STATISTICS_LENS_SHADING_MAP = new Key<float[]>("android.statistics.lensShadingMap", float[].class);
++	public static final Key<float[]> STATISTICS_PREDICTED_COLOR_GAINS = new Key<float[]>("android.statistics.predictedColorGains", float[].class);
++	public static final Key<Rational[]> STATISTICS_PREDICTED_COLOR_TRANSFORM = new Key<Rational[]>("android.statistics.predictedColorTransform", Rational[].class);
++	public static final Key<Integer> STATISTICS_SCENE_FLICKER = new Key<Integer>("android.statistics.sceneFlicker", Integer.class);
++	public static final Key<Boolean> STATISTICS_HOT_PIXEL_MAP_MODE = new Key<Boolean>("android.statistics.hotPixelMapMode", Boolean.class);
++	public static final Key<Point[]> STATISTICS_HOT_PIXEL_MAP = new Key<Point[]>("android.statistics.hotPixelMap", Point[].class);
++	public static final Key<Integer> STATISTICS_LENS_SHADING_MAP_MODE = new Key<Integer>("android.statistics.lensShadingMapMode", Integer.class);
++	public static final Key<Integer> STATISTICS_OIS_DATA_MODE = new Key<Integer>("android.statistics.oisDataMode", Integer.class);
++	public static final Key<long[]> STATISTICS_OIS_TIMESTAMPS = new Key<long[]>("android.statistics.oisTimestamps", long[].class);
++	public static final Key<float[]> STATISTICS_OIS_X_SHIFTS = new Key<float[]>("android.statistics.oisXShifts", float[].class);
++	public static final Key<float[]> STATISTICS_OIS_Y_SHIFTS = new Key<float[]>("android.statistics.oisYShifts", float[].class);
++	public static final Key<OisSample[]> STATISTICS_OIS_SAMPLES = new Key<OisSample[]>("android.statistics.oisSamples", OisSample[].class);
++	public static final Key<float[]> TONEMAP_CURVE_BLUE = new Key<float[]>("android.tonemap.curveBlue", float[].class);
++	public static final Key<float[]> TONEMAP_CURVE_GREEN = new Key<float[]>("android.tonemap.curveGreen", float[].class);
++	public static final Key<float[]> TONEMAP_CURVE_RED = new Key<float[]>("android.tonemap.curveRed", float[].class);
++	public static final Key<TonemapCurve> TONEMAP_CURVE = new Key<TonemapCurve>("android.tonemap.curve", TonemapCurve.class);
++	public static final Key<Integer> TONEMAP_MODE = new Key<Integer>("android.tonemap.mode", Integer.class);
++	public static final Key<Float> TONEMAP_GAMMA = new Key<Float>("android.tonemap.gamma", Float.class);
++	public static final Key<Integer> TONEMAP_PRESET_CURVE = new Key<Integer>("android.tonemap.presetCurve", Integer.class);
++	public static final Key<Boolean> LED_TRANSMIT = new Key<Boolean>("android.led.transmit", Boolean.class);
++	public static final Key<Boolean> BLACK_LEVEL_LOCK = new Key<Boolean>("android.blackLevel.lock", Boolean.class);
++	public static final Key<Long> SYNC_FRAME_NUMBER = new Key<Long>("android.sync.frameNumber", Long.class);
++	public static final Key<Float> REPROCESS_EFFECTIVE_EXPOSURE_FACTOR = new Key<Float>("android.reprocess.effectiveExposureFactor", Float.class);
++	public static final Key<String> LOGICAL_MULTI_CAMERA_ACTIVE_PHYSICAL_ID = new Key<String>("android.logicalMultiCamera.activePhysicalId", String.class);
++	public static final Key<Integer> DISTORTION_CORRECTION_MODE = new Key<Integer>("android.distortionCorrection.mode", Integer.class);
++
++	private final Map<Key<?>, Object> values = new HashMap<Key<?>, Object>();
++	private final String cameraId;
++	private final CaptureRequest request;
++	private final int sequence;
++	private final long frame;
++
++	CaptureResult(String cameraId, CaptureRequest request, int sequence, long frame) {
++		this.cameraId = cameraId;
++		this.request = request;
++		this.sequence = sequence;
++		this.frame = frame;
++		for (Map.Entry<CaptureRequest.Key<?>, Object> e : request.values.entrySet())
++			values.put(new Key<Object>(e.getKey().getName(), Object.class), e.getValue());
++	}
++
++	<T> void put(Key<T> key, T value) {
++		values.put(key, value);
++	}
++
++	@SuppressWarnings("unchecked")
++	public <T> T get(Key<T> key) {
++		return (T)values.get(key);
++	}
++
++	@Override
++	public List<Key<?>> getKeys() {
++		return Collections.unmodifiableList(new ArrayList<Key<?>>(values.keySet()));
++	}
++
++	public String getCameraId() {
++		return cameraId;
++	}
++
++	public CaptureRequest getRequest() {
++		return request;
++	}
++
++	public long getFrameNumber() {
++		return frame;
++	}
++
++	public int getSequenceId() {
++		return sequence;
++	}
++
++	public static final class Key<T> {
++		private final String name;
++
++		public Key(String name, Class<T> type) {
++			if (name == null)
++				throw new NullPointerException("Key needs a valid name");
++			this.name = name;
++		}
++
++		public Key(String name, Class<T> type, long vendorId) {
++			this(name, type);
++		}
++
++		public String getName() {
++			return name;
++		}
++
++		@Override
++		public final int hashCode() {
++			return name.hashCode();
++		}
++
++		@Override
++		public final boolean equals(Object o) {
++			return o instanceof Key && ((Key<?>)o).name.equals(name);
++		}
++
++		@Override
++		public String toString() {
++			return "CaptureResult.Key(" + name + ")";
++		}
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/TotalCaptureResult.java b/src/api-impl/android/hardware/camera2/TotalCaptureResult.java
+new file mode 100644
+index 00000000..c885db05
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/TotalCaptureResult.java
+@@ -0,0 +1,24 @@
++package android.hardware.camera2;
++
++import java.util.Collections;
++import java.util.List;
++import java.util.Map;
++
++/** Everything about a picture; the camera has no partial results. */
++public final class TotalCaptureResult extends CaptureResult {
++	TotalCaptureResult(String cameraId, CaptureRequest request, int sequence, long frame) {
++		super(cameraId, request, sequence, frame);
++	}
++
++	public List<CaptureResult> getPartialResults() {
++		return Collections.emptyList();
++	}
++
++	public Map<String, CaptureResult> getPhysicalCameraResults() {
++		return Collections.emptyMap();
++	}
++
++	public Map<String, TotalCaptureResult> getPhysicalCameraTotalResults() {
++		return Collections.emptyMap();
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/BlackLevelPattern.java b/src/api-impl/android/hardware/camera2/params/BlackLevelPattern.java
+new file mode 100644
+index 00000000..2f4a1502
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/BlackLevelPattern.java
+@@ -0,0 +1,6 @@
++package android.hardware.camera2.params;
++
++/** The black level of a raw sensor: no webcam reports it, so the keys of this type never have a value. */
++public final class BlackLevelPattern {
++	private BlackLevelPattern() {}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/Capability.java b/src/api-impl/android/hardware/camera2/params/Capability.java
+new file mode 100644
+index 00000000..ab6ba0be
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/Capability.java
+@@ -0,0 +1,6 @@
++package android.hardware.camera2.params;
++
++/** An extended scene mode: no webcam reports it, so the keys of this type never have a value. */
++public final class Capability {
++	private Capability() {}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/ColorSpaceTransform.java b/src/api-impl/android/hardware/camera2/params/ColorSpaceTransform.java
+new file mode 100644
+index 00000000..9432cd56
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/ColorSpaceTransform.java
+@@ -0,0 +1,53 @@
++package android.hardware.camera2.params;
++
++import android.util.Rational;
++import java.util.Arrays;
++
++/** A 3 x 3 matrix of rationals, in row order. */
++public final class ColorSpaceTransform {
++	private static final int COUNT = 9;
++
++	private final int[] elements;
++
++	public ColorSpaceTransform(Rational[] elements) {
++		if (elements.length != COUNT)
++			throw new IllegalArgumentException("elements must have 9 entries");
++		this.elements = new int[2 * COUNT];
++		for (int i = 0; i < COUNT; i++) {
++			this.elements[2 * i] = elements[i].getNumerator();
++			this.elements[2 * i + 1] = elements[i].getDenominator();
++		}
++	}
++
++	public ColorSpaceTransform(int[] elements) {
++		if (elements.length != 2 * COUNT)
++			throw new IllegalArgumentException("elements must have 18 entries");
++		this.elements = elements.clone();
++	}
++
++	public Rational getElement(int column, int row) {
++		if (column < 0 || column > 2 || row < 0 || row > 2)
++			throw new IllegalArgumentException("column or row out of range");
++		int i = 2 * (row * 3 + column);
++		return new Rational(elements[i], elements[i + 1]);
++	}
++
++	public void copyElements(Rational[] destination, int offset) {
++		for (int i = 0; i < COUNT; i++)
++			destination[offset + i] = new Rational(elements[2 * i], elements[2 * i + 1]);
++	}
++
++	public void copyElements(int[] destination, int offset) {
++		System.arraycopy(elements, 0, destination, offset, elements.length);
++	}
++
++	@Override
++	public boolean equals(Object o) {
++		return o instanceof ColorSpaceTransform && Arrays.equals(elements, ((ColorSpaceTransform)o).elements);
++	}
++
++	@Override
++	public int hashCode() {
++		return Arrays.hashCode(elements);
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/DynamicRangeProfiles.java b/src/api-impl/android/hardware/camera2/params/DynamicRangeProfiles.java
+new file mode 100644
+index 00000000..58842b55
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/DynamicRangeProfiles.java
+@@ -0,0 +1,6 @@
++package android.hardware.camera2.params;
++
++/** The HDR profiles of a camera: no webcam reports it, so the keys of this type never have a value. */
++public final class DynamicRangeProfiles {
++	private DynamicRangeProfiles() {}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/Face.java b/src/api-impl/android/hardware/camera2/params/Face.java
+new file mode 100644
+index 00000000..7205536a
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/Face.java
+@@ -0,0 +1,43 @@
++package android.hardware.camera2.params;
++
++import android.graphics.Point;
++import android.graphics.Rect;
++
++/** A face in a picture; the camera looks for none. */
++public final class Face {
++	public static final int ID_UNSUPPORTED = -1;
++	public static final int SCORE_MIN = 1;
++	public static final int SCORE_MAX = 100;
++
++	private final Rect bounds;
++	private final int score;
++
++	public Face(Rect bounds, int score) {
++		this.bounds = bounds;
++		this.score = score;
++	}
++
++	public Rect getBounds() {
++		return bounds;
++	}
++
++	public int getScore() {
++		return score;
++	}
++
++	public int getId() {
++		return ID_UNSUPPORTED;
++	}
++
++	public Point getLeftEyePosition() {
++		return null;
++	}
++
++	public Point getRightEyePosition() {
++		return null;
++	}
++
++	public Point getMouthPosition() {
++		return null;
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/InputConfiguration.java b/src/api-impl/android/hardware/camera2/params/InputConfiguration.java
+new file mode 100644
+index 00000000..fcd06548
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/InputConfiguration.java
+@@ -0,0 +1,47 @@
++package android.hardware.camera2.params;
++
++public final class InputConfiguration {
++	private final int width;
++	private final int height;
++	private final int format;
++
++	public InputConfiguration(int width, int height, int format) {
++		this.width = width;
++		this.height = height;
++		this.format = format;
++	}
++
++	public int getWidth() {
++		return width;
++	}
++
++	public int getHeight() {
++		return height;
++	}
++
++	public int getFormat() {
++		return format;
++	}
++
++	public boolean isMultiResolution() {
++		return false;
++	}
++
++	@Override
++	public boolean equals(Object o) {
++		if (!(o instanceof InputConfiguration))
++			return false;
++		InputConfiguration c = (InputConfiguration)o;
++		return width == c.width && height == c.height && format == c.format;
++	}
++
++	@Override
++	public int hashCode() {
++		return (width * 31 + height) * 31 + format;
++	}
++
++	@Override
++	public String toString() {
++		return "InputConfiguration(w:" + width + ", h:" + height + ", format:" + format + ")";
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/LensShadingMap.java b/src/api-impl/android/hardware/camera2/params/LensShadingMap.java
+new file mode 100644
+index 00000000..39053c5d
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/LensShadingMap.java
+@@ -0,0 +1,6 @@
++package android.hardware.camera2.params;
++
++/** The lens shading correction: no webcam reports it, so the keys of this type never have a value. */
++public final class LensShadingMap {
++	private LensShadingMap() {}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/MandatoryStreamCombination.java b/src/api-impl/android/hardware/camera2/params/MandatoryStreamCombination.java
+new file mode 100644
+index 00000000..0a14a101
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/MandatoryStreamCombination.java
+@@ -0,0 +1,6 @@
++package android.hardware.camera2.params;
++
++/** A set of streams that a camera must take together: no webcam reports it, so the keys of this type never have a value. */
++public final class MandatoryStreamCombination {
++	private MandatoryStreamCombination() {}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/MeteringRectangle.java b/src/api-impl/android/hardware/camera2/params/MeteringRectangle.java
+new file mode 100644
+index 00000000..022edc3a
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/MeteringRectangle.java
+@@ -0,0 +1,88 @@
++package android.hardware.camera2.params;
++
++import android.graphics.Point;
++import android.graphics.Rect;
++import android.util.Size;
++
++public final class MeteringRectangle {
++	public static final int METERING_WEIGHT_MIN = 0;
++	public static final int METERING_WEIGHT_MAX = 1000;
++	public static final int METERING_WEIGHT_DONT_CARE = 0;
++
++	private final int x;
++	private final int y;
++	private final int width;
++	private final int height;
++	private final int weight;
++
++	public MeteringRectangle(int x, int y, int width, int height, int meteringWeight) {
++		if (x < 0 || y < 0 || width < 0 || height < 0)
++			throw new IllegalArgumentException("a metering rectangle must not be negative");
++		if (meteringWeight < METERING_WEIGHT_MIN || meteringWeight > METERING_WEIGHT_MAX)
++			throw new IllegalArgumentException("meteringWeight is out of range of [0, 1000]");
++		this.x = x;
++		this.y = y;
++		this.width = width;
++		this.height = height;
++		this.weight = meteringWeight;
++	}
++
++	public MeteringRectangle(Point xy, Size dimensions, int meteringWeight) {
++		this(xy.x, xy.y, dimensions.getWidth(), dimensions.getHeight(), meteringWeight);
++	}
++
++	public MeteringRectangle(Rect rect, int meteringWeight) {
++		this(rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top, meteringWeight);
++	}
++
++	public int getX() {
++		return x;
++	}
++
++	public int getY() {
++		return y;
++	}
++
++	public int getWidth() {
++		return width;
++	}
++
++	public int getHeight() {
++		return height;
++	}
++
++	public int getMeteringWeight() {
++		return weight;
++	}
++
++	public Point getUpperLeftPoint() {
++		return new Point(x, y);
++	}
++
++	public Size getSize() {
++		return new Size(width, height);
++	}
++
++	public Rect getRect() {
++		return new Rect(x, y, x + width, y + height);
++	}
++
++	@Override
++	public boolean equals(Object other) {
++		return other instanceof MeteringRectangle && equals((MeteringRectangle)other);
++	}
++
++	public boolean equals(MeteringRectangle o) {
++		return o != null && x == o.x && y == o.y && width == o.width && height == o.height && weight == o.weight;
++	}
++
++	@Override
++	public int hashCode() {
++		return (((x * 31 + y) * 31 + width) * 31 + height) * 31 + weight;
++	}
++
++	@Override
++	public String toString() {
++		return "(x:" + x + ", y:" + y + ", w:" + width + ", h:" + height + ", wt:" + weight + ")";
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/MultiResolutionStreamConfigurationMap.java b/src/api-impl/android/hardware/camera2/params/MultiResolutionStreamConfigurationMap.java
+new file mode 100644
+index 00000000..fc8b2fef
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/MultiResolutionStreamConfigurationMap.java
+@@ -0,0 +1,6 @@
++package android.hardware.camera2.params;
++
++/** The streams of a camera of several sizes: no webcam reports it, so the keys of this type never have a value. */
++public final class MultiResolutionStreamConfigurationMap {
++	private MultiResolutionStreamConfigurationMap() {}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/OisSample.java b/src/api-impl/android/hardware/camera2/params/OisSample.java
+new file mode 100644
+index 00000000..24ff3058
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/OisSample.java
+@@ -0,0 +1,6 @@
++package android.hardware.camera2.params;
++
++/** A movement of the lens stabiliser: no webcam reports it, so the keys of this type never have a value. */
++public final class OisSample {
++	private OisSample() {}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/OutputConfiguration.java b/src/api-impl/android/hardware/camera2/params/OutputConfiguration.java
+new file mode 100644
+index 00000000..75ccbcdc
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/OutputConfiguration.java
+@@ -0,0 +1,170 @@
++package android.hardware.camera2.params;
++
++import android.os.Parcel;
++import android.os.Parcelable;
++import android.util.Size;
++import android.view.Surface;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.List;
++
++/** One output of a session: a surface, or the promise of one. */
++public final class OutputConfiguration implements Parcelable {
++	public static final int ROTATION_0 = 0;
++	public static final int ROTATION_90 = 1;
++	public static final int ROTATION_180 = 2;
++	public static final int ROTATION_270 = 3;
++	public static final int SURFACE_GROUP_ID_NONE = -1;
++	public static final int TIMESTAMP_BASE_DEFAULT = 0;
++	public static final int TIMESTAMP_BASE_SENSOR = 1;
++	public static final int TIMESTAMP_BASE_MONOTONIC = 2;
++	public static final int TIMESTAMP_BASE_REALTIME = 3;
++	public static final int TIMESTAMP_BASE_CHOREOGRAPHER_SYNCED = 4;
++	public static final int MIRROR_MODE_AUTO = 0;
++	public static final int MIRROR_MODE_NONE = 1;
++	public static final int MIRROR_MODE_H = 2;
++	public static final int MIRROR_MODE_V = 3;
++
++	private static final int MAX_SURFACES = 4;
++
++	private final int group;
++	private final Size size;
++	private final List<Surface> surfaces = new ArrayList<Surface>();
++	private boolean shared;
++	private String physicalId;
++	private long useCase;
++	private long dynamicRange = 1; // DynamicRangeProfiles.STANDARD
++	private int timestampBase;
++	private int mirrorMode;
++
++	public OutputConfiguration(Surface surface) {
++		this(SURFACE_GROUP_ID_NONE, surface);
++	}
++
++	public OutputConfiguration(int surfaceGroupId, Surface surface) {
++		if (surface == null)
++			throw new NullPointerException("Surface must not be null");
++		group = surfaceGroupId;
++		size = null;
++		surfaces.add(surface);
++	}
++
++	/** The surface comes later, with addSurface. */
++	public <T> OutputConfiguration(Size surfaceSize, Class<T> klass) {
++		if (surfaceSize == null || klass == null)
++			throw new NullPointerException("surfaceSize and klass must not be null");
++		group = SURFACE_GROUP_ID_NONE;
++		size = surfaceSize;
++	}
++
++	public void enableSurfaceSharing() {
++		shared = true;
++	}
++
++	public void setPhysicalCameraId(String physicalCameraId) {
++		physicalId = physicalCameraId;
++	}
++
++	public void addSensorPixelModeUsed(int sensorPixelModeUsed) {}
++
++	public void removeSensorPixelModeUsed(int sensorPixelModeUsed) {}
++
++	/** Whether it asks for one of the lenses of a multiple camera. */
++	public boolean isForPhysicalCamera() {
++		return physicalId != null && !physicalId.isEmpty();
++	}
++
++	public boolean isDeferredConfiguration() {
++		return size != null;
++	}
++
++	public void addSurface(Surface surface) {
++		if (surface == null)
++			throw new NullPointerException("Surface must not be null");
++		if (surfaces.contains(surface))
++			throw new IllegalStateException("Surface is already added!");
++		if (surfaces.size() == 1 && !shared)
++			throw new IllegalStateException("Cannot have 2 surfaces for a non-sharing configuration");
++		if (surfaces.size() + 1 > MAX_SURFACES)
++			throw new IllegalArgumentException("Exceeds maximum number of surfaces");
++		surfaces.add(surface);
++	}
++
++	public void removeSurface(Surface surface) {
++		if (getSurface() == surface)
++			throw new IllegalArgumentException("Cannot remove surface associated with this output configuration");
++		if (!surfaces.remove(surface))
++			throw new IllegalArgumentException("Surface is not part of this output configuration");
++	}
++
++	public void setDynamicRangeProfile(long profile) {
++		dynamicRange = profile;
++	}
++
++	public long getDynamicRangeProfile() {
++		return dynamicRange;
++	}
++
++	public void setStreamUseCase(long streamUseCase) {
++		useCase = streamUseCase;
++	}
++
++	public long getStreamUseCase() {
++		return useCase;
++	}
++
++	public void setTimestampBase(int timestampBase) {
++		this.timestampBase = timestampBase;
++	}
++
++	public int getTimestampBase() {
++		return timestampBase;
++	}
++
++	public void setMirrorMode(int mirrorMode) {
++		this.mirrorMode = mirrorMode;
++	}
++
++	public int getMirrorMode() {
++		return mirrorMode;
++	}
++
++	public int getMaxSharedSurfaceCount() {
++		return MAX_SURFACES;
++	}
++
++	public Surface getSurface() {
++		return surfaces.isEmpty() ? null : surfaces.get(0);
++	}
++
++	public List<Surface> getSurfaces() {
++		return Collections.unmodifiableList(surfaces);
++	}
++
++	public int getSurfaceGroupId() {
++		return group;
++	}
++
++	@Override
++	public boolean equals(Object o) {
++		if (!(o instanceof OutputConfiguration))
++			return false;
++		OutputConfiguration c = (OutputConfiguration)o;
++		return group == c.group && shared == c.shared && surfaces.equals(c.surfaces) && (size == null ? c.size == null : size.equals(c.size));
++	}
++
++	@Override
++	public int hashCode() {
++		return surfaces.hashCode() * 31 + group;
++	}
++
++	@Override
++	public int describeContents() {
++		return 0;
++	}
++
++	@Override
++	public void writeToParcel(Parcel dest, int flags) {
++		throw new UnsupportedOperationException("an OutputConfiguration does not leave the app here");
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/RggbChannelVector.java b/src/api-impl/android/hardware/camera2/params/RggbChannelVector.java
+new file mode 100644
+index 00000000..03bc81d7
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/RggbChannelVector.java
+@@ -0,0 +1,58 @@
++package android.hardware.camera2.params;
++
++import java.util.Arrays;
++
++public final class RggbChannelVector {
++	public static final int COUNT = 4;
++	public static final int RED = 0;
++	public static final int GREEN_EVEN = 1;
++	public static final int GREEN_ODD = 2;
++	public static final int BLUE = 3;
++
++	private final float[] gains;
++
++	public RggbChannelVector(float red, float greenEven, float greenOdd, float blue) {
++		gains = new float[] {red, greenEven, greenOdd, blue};
++	}
++
++	public final float getRed() {
++		return gains[RED];
++	}
++
++	public float getGreenEven() {
++		return gains[GREEN_EVEN];
++	}
++
++	public float getGreenOdd() {
++		return gains[GREEN_ODD];
++	}
++
++	public float getBlue() {
++		return gains[BLUE];
++	}
++
++	public float getComponent(int colorChannel) {
++		if (colorChannel < 0 || colorChannel >= COUNT)
++			throw new IllegalArgumentException("colorChannel out of range");
++		return gains[colorChannel];
++	}
++
++	public void copyTo(float[] destination, int offset) {
++		System.arraycopy(gains, 0, destination, offset, COUNT);
++	}
++
++	@Override
++	public boolean equals(Object o) {
++		return o instanceof RggbChannelVector && Arrays.equals(gains, ((RggbChannelVector)o).gains);
++	}
++
++	@Override
++	public int hashCode() {
++		return Arrays.hashCode(gains);
++	}
++
++	@Override
++	public String toString() {
++		return "RggbChannelVector" + Arrays.toString(gains);
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/SessionConfiguration.java b/src/api-impl/android/hardware/camera2/params/SessionConfiguration.java
+new file mode 100644
+index 00000000..c288e529
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/SessionConfiguration.java
+@@ -0,0 +1,86 @@
++package android.hardware.camera2.params;
++
++import android.hardware.camera2.CameraCaptureSession;
++import android.hardware.camera2.CaptureRequest;
++import android.os.Parcel;
++import android.os.Parcelable;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.List;
++import java.util.concurrent.Executor;
++
++public final class SessionConfiguration implements Parcelable {
++	public static final int SESSION_REGULAR = 0;
++	public static final int SESSION_HIGH_SPEED = 1;
++
++	private final int type;
++	private final List<OutputConfiguration> outputs;
++	private final Executor executor;
++	private final CameraCaptureSession.StateCallback callback;
++	private InputConfiguration input;
++	private CaptureRequest parameters;
++
++	public SessionConfiguration(int sessionType, List<OutputConfiguration> outputs, Executor executor, CameraCaptureSession.StateCallback cb) {
++		this.type = sessionType;
++		this.outputs = Collections.unmodifiableList(new ArrayList<OutputConfiguration>(outputs));
++		this.executor = executor;
++		this.callback = cb;
++	}
++
++	public int getSessionType() {
++		return type;
++	}
++
++	public List<OutputConfiguration> getOutputConfigurations() {
++		return outputs;
++	}
++
++	public CameraCaptureSession.StateCallback getStateCallback() {
++		return callback;
++	}
++
++	public Executor getExecutor() {
++		return executor;
++	}
++
++	public void setInputConfiguration(InputConfiguration input) {
++		if (type == SESSION_HIGH_SPEED)
++			throw new UnsupportedOperationException("Method not supported for high speed session types");
++		this.input = input;
++	}
++
++	public InputConfiguration getInputConfiguration() {
++		return input;
++	}
++
++	public void setSessionParameters(CaptureRequest params) {
++		parameters = params;
++	}
++
++	public CaptureRequest getSessionParameters() {
++		return parameters;
++	}
++
++	@Override
++	public boolean equals(Object o) {
++		if (!(o instanceof SessionConfiguration))
++			return false;
++		SessionConfiguration s = (SessionConfiguration)o;
++		return type == s.type && outputs.equals(s.outputs) && (input == null ? s.input == null : input.equals(s.input));
++	}
++
++	@Override
++	public int hashCode() {
++		return outputs.hashCode() * 31 + type;
++	}
++
++	@Override
++	public int describeContents() {
++		return 0;
++	}
++
++	@Override
++	public void writeToParcel(Parcel dest, int flags) {
++		throw new UnsupportedOperationException("a SessionConfiguration does not leave the app here");
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/StreamConfigurationMap.java b/src/api-impl/android/hardware/camera2/params/StreamConfigurationMap.java
+new file mode 100644
+index 00000000..883bfa7b
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/StreamConfigurationMap.java
+@@ -0,0 +1,131 @@
++package android.hardware.camera2.params;
++
++import android.graphics.ImageFormat;
++import android.graphics.SurfaceTexture;
++import android.media.ImageReader;
++import android.util.Range;
++import android.util.Size;
++import android.view.Surface;
++import android.view.SurfaceHolder;
++import java.util.Arrays;
++
++/** The formats and sizes of a camera. The webcam gives its pictures in one
++ * format, converted here, so every format has the same sizes. */
++public final class StreamConfigurationMap {
++	private static final int PRIVATE = 0x22;
++	private static final long FRAME = 33333333; // 30 pictures a second
++
++	private final Size[] sizes;
++
++	/** The sizes, the largest first. */
++	public StreamConfigurationMap(Size[] sizes) {
++		this.sizes = sizes.clone();
++	}
++
++	public int[] getOutputFormats() {
++		return new int[] {PRIVATE, ImageFormat.YUV_420_888, ImageFormat.JPEG};
++	}
++
++	public int[] getValidOutputFormatsForInput(int inputFormat) {
++		return new int[0];
++	}
++
++	public int[] getInputFormats() {
++		return new int[0];
++	}
++
++	public Size[] getInputSizes(int format) {
++		return null;
++	}
++
++	public boolean isOutputSupportedFor(int format) {
++		return format == PRIVATE || format == ImageFormat.YUV_420_888 || format == ImageFormat.JPEG;
++	}
++
++	public static <T> boolean isOutputSupportedFor(Class<T> klass) {
++		if (klass == null)
++			throw new NullPointerException("klass must not be null");
++		return klass == ImageReader.class || klass == SurfaceHolder.class || klass == SurfaceTexture.class;
++	}
++
++	public boolean isOutputSupportedFor(Surface surface) {
++		return surface.sink != null;
++	}
++
++	public <T> Size[] getOutputSizes(Class<T> klass) {
++		return isOutputSupportedFor(klass) ? sizes.clone() : null;
++	}
++
++	public Size[] getOutputSizes(int format) {
++		return isOutputSupportedFor(format) ? sizes.clone() : null;
++	}
++
++	public Size[] getHighSpeedVideoSizes() {
++		return new Size[0];
++	}
++
++	@SuppressWarnings("unchecked")
++	public Range<Integer>[] getHighSpeedVideoFpsRangesFor(Size size) {
++		throw new IllegalArgumentException("Size " + size + " does not support high speed video recording");
++	}
++
++	@SuppressWarnings("unchecked")
++	public Range<Integer>[] getHighSpeedVideoFpsRanges() {
++		return (Range<Integer>[])new Range<?>[0];
++	}
++
++	public Size[] getHighSpeedVideoSizesFor(Range<Integer> fpsRange) {
++		throw new IllegalArgumentException("FpsRange " + fpsRange + " does not support high speed video recording");
++	}
++
++	public Size[] getHighResolutionOutputSizes(int format) {
++		return isOutputSupportedFor(format) ? new Size[0] : null;
++	}
++
++	public long getOutputMinFrameDuration(int format, Size size) {
++		if (!isOutputSupportedFor(format))
++			throw new IllegalArgumentException("format was not valid");
++		return check(size, FRAME);
++	}
++
++	public <T> long getOutputMinFrameDuration(Class<T> klass, Size size) {
++		if (!isOutputSupportedFor(klass))
++			throw new IllegalArgumentException("klass was not supported");
++		return check(size, FRAME);
++	}
++
++	public long getOutputStallDuration(int format, Size size) {
++		if (!isOutputSupportedFor(format))
++			throw new IllegalArgumentException("format was not valid");
++		return check(size, format == ImageFormat.JPEG ? 6 * FRAME : 0); // the webcam changes size
++	}
++
++	public <T> long getOutputStallDuration(Class<T> klass, Size size) {
++		if (!isOutputSupportedFor(klass))
++			throw new IllegalArgumentException("klass was not supported");
++		return check(size, 0);
++	}
++
++	private long check(Size size, long value) {
++		if (size == null)
++			throw new NullPointerException("size must not be null");
++		if (!Arrays.asList(sizes).contains(size))
++			throw new IllegalArgumentException("size was not valid");
++		return value;
++	}
++
++	@Override
++	public boolean equals(Object o) {
++		return o instanceof StreamConfigurationMap && Arrays.equals(sizes, ((StreamConfigurationMap)o).sizes);
++	}
++
++	@Override
++	public int hashCode() {
++		return Arrays.hashCode(sizes);
++	}
++
++	@Override
++	public String toString() {
++		return "StreamConfigurationMap(" + Arrays.toString(sizes) + ")";
++	}
++}
+diff --git a/src/api-impl/android/hardware/camera2/params/TonemapCurve.java b/src/api-impl/android/hardware/camera2/params/TonemapCurve.java
+new file mode 100644
+index 00000000..2b04a8f1
+--- /dev/null
++++ b/src/api-impl/android/hardware/camera2/params/TonemapCurve.java
+@@ -0,0 +1,55 @@
++package android.hardware.camera2.params;
++
++import android.graphics.PointF;
++import java.util.Arrays;
++
++/** Three curves of (in, out) points, one per colour. */
++public final class TonemapCurve {
++	public static final float LEVEL_BLACK = 0.0f;
++	public static final float LEVEL_WHITE = 1.0f;
++	public static final int POINT_SIZE = 2;
++	public static final int CHANNEL_RED = 0;
++	public static final int CHANNEL_GREEN = 1;
++	public static final int CHANNEL_BLUE = 2;
++
++	private final float[][] curves;
++
++	public TonemapCurve(float[] red, float[] green, float[] blue) {
++		curves = new float[][] {red.clone(), green.clone(), blue.clone()};
++		for (float[] c : curves)
++			if (c.length < 2 * POINT_SIZE || c.length % POINT_SIZE != 0)
++				throw new IllegalArgumentException("a curve must have at least 2 whole points");
++	}
++
++	public int getPointCount(int colorChannel) {
++		return curve(colorChannel).length / POINT_SIZE;
++	}
++
++	public PointF getPoint(int colorChannel, int index) {
++		float[] c = curve(colorChannel);
++		if (index < 0 || index >= c.length / POINT_SIZE)
++			throw new IllegalArgumentException("index out of range");
++		return new PointF(c[index * POINT_SIZE], c[index * POINT_SIZE + 1]);
++	}
++
++	public void copyColorCurve(int colorChannel, float[] destination, int offset) {
++		float[] c = curve(colorChannel);
++		System.arraycopy(c, 0, destination, offset, c.length);
++	}
++
++	private float[] curve(int channel) {
++		if (channel < 0 || channel >= curves.length)
++			throw new IllegalArgumentException("colorChannel out of range");
++		return curves[channel];
++	}
++
++	@Override
++	public boolean equals(Object o) {
++		return o instanceof TonemapCurve && Arrays.deepEquals(curves, ((TonemapCurve)o).curves);
++	}
++
++	@Override
++	public int hashCode() {
++		return Arrays.deepHashCode(curves);
++	}
++}
+diff --git a/src/api-impl/android/media/Image.java b/src/api-impl/android/media/Image.java
+new file mode 100644
+index 00000000..d045f134
+--- /dev/null
++++ b/src/api-impl/android/media/Image.java
+@@ -0,0 +1,36 @@
++package android.media;
++
++import android.graphics.Rect;
++import java.nio.ByteBuffer;
++
++public abstract class Image implements AutoCloseable {
++	private Rect crop;
++
++	public static abstract class Plane {
++		protected Plane() {}
++
++		public abstract int getRowStride();
++		public abstract int getPixelStride();
++		public abstract ByteBuffer getBuffer();
++	}
++
++	protected Image() {}
++
++	public abstract int getFormat();
++	public abstract int getWidth();
++	public abstract int getHeight();
++	public abstract long getTimestamp();
++	public abstract Plane[] getPlanes();
++	@Override
++	public abstract void close();
++
++	public void setTimestamp(long timestamp) {}
++
++	public Rect getCropRect() {
++		return crop == null ? new Rect(0, 0, getWidth(), getHeight()) : new Rect(crop);
++	}
++
++	public void setCropRect(Rect cropRect) {
++		crop = cropRect == null ? null : new Rect(cropRect);
++	}
++}
+diff --git a/src/api-impl/android/media/ImageReader.java b/src/api-impl/android/media/ImageReader.java
+new file mode 100644
+index 00000000..f006925c
+--- /dev/null
++++ b/src/api-impl/android/media/ImageReader.java
+@@ -0,0 +1,315 @@
++package android.media;
++
++import android.atl.CameraFrame;
++import android.atl.CameraSink;
++import android.atl.JpegEncoder;
++import android.graphics.ImageFormat;
++import android.graphics.PixelFormat;
++import android.os.Handler;
++import android.os.Looper;
++import android.view.Surface;
++import java.nio.ByteBuffer;
++import java.util.ArrayDeque;
++import java.util.HashSet;
++import java.util.concurrent.Executor;
++
++/** Pictures for the app's own code. Only the camera (camera2) fills a
++ * reader's surface: as YUV_420_888 (laid out as NV21), JPEG or RGBA_8888. */
++public class ImageReader implements AutoCloseable {
++	public interface OnImageAvailableListener {
++		void onImageAvailable(ImageReader reader);
++	}
++
++	private final int width;
++	private final int height;
++	private final int format;
++	private final int maxImages;
++	private final Surface surface;
++	private final ArrayDeque<Picture> ready = new ArrayDeque<Picture>();
++	private final HashSet<Picture> held = new HashSet<Picture>();
++	private OnImageAvailableListener listener;
++	private Executor executor;
++	private boolean closed;
++
++	public static ImageReader newInstance(int width, int height, int format, int maxImages) {
++		return new ImageReader(width, height, format, maxImages);
++	}
++
++	public static ImageReader newInstance(int width, int height, int format, int maxImages, long usage) {
++		return new ImageReader(width, height, format, maxImages);
++	}
++
++	protected ImageReader(int width, int height, int format, int maxImages) {
++		if (width < 1 || height < 1)
++			throw new IllegalArgumentException("The image dimensions must be positive");
++		if (maxImages < 1)
++			throw new IllegalArgumentException("Maximum outstanding image count must be at least 1");
++		if (format == ImageFormat.NV21)
++			throw new IllegalArgumentException("NV21 format is not supported");
++		this.width = width;
++		this.height = height;
++		this.format = format;
++		this.maxImages = maxImages;
++		surface = new Surface(new CameraSink() {
++			@Override
++			public int sinkWidth() {
++				return ImageReader.this.width;
++			}
++			@Override
++			public int sinkHeight() {
++				return ImageReader.this.height;
++			}
++			@Override
++			public boolean picture(CameraFrame frame) {
++				return add(frame);
++			}
++		});
++	}
++
++	public int getWidth() {
++		return width;
++	}
++
++	public int getHeight() {
++		return height;
++	}
++
++	public int getImageFormat() {
++		return format;
++	}
++
++	public int getMaxImages() {
++		return maxImages;
++	}
++
++	public Surface getSurface() {
++		return surface;
++	}
++
++	private synchronized boolean full() {
++		return closed || ready.size() + held.size() >= maxImages;
++	}
++
++	private boolean add(CameraFrame frame) {
++		if (full())
++			return false;
++		Picture p = new Picture(frame);
++		final OnImageAvailableListener l;
++		Executor e;
++		synchronized (this) {
++			if (closed)
++				return false;
++			ready.add(p);
++			l = listener;
++			e = executor;
++		}
++		if (l != null)
++			e.execute(new Runnable() {
++				@Override
++				public void run() {
++					synchronized (ImageReader.this) {
++						if (closed || listener != l)
++							return;
++					}
++					l.onImageAvailable(ImageReader.this);
++				}
++			});
++		return true;
++	}
++
++	/** The oldest picture not taken yet, or null. */
++	public synchronized Image acquireNextImage() {
++		if (closed || ready.isEmpty())
++			return null;
++		if (held.size() >= maxImages)
++			throw new IllegalStateException("maxImages (" + maxImages + ") has already been acquired, call #close before acquiring more.");
++		Picture p = ready.poll();
++		held.add(p);
++		return p;
++	}
++
++	/** The newest picture, or null; older ones are thrown away. */
++	public synchronized Image acquireLatestImage() {
++		while (ready.size() > 1)
++			ready.poll();
++		return acquireNextImage();
++	}
++
++	public void setOnImageAvailableListener(OnImageAvailableListener listener, Handler handler) {
++		if (listener == null) {
++			setOnImageAvailableListenerWithExecutor(null, null);
++			return;
++		}
++		if (handler == null) {
++			Looper looper = Looper.myLooper();
++			if (looper == null)
++				throw new IllegalArgumentException("handler is null but the current thread is not a looper");
++			handler = new Handler(looper);
++		}
++		final Handler h = handler;
++		setOnImageAvailableListenerWithExecutor(listener, new Executor() {
++			@Override
++			public void execute(Runnable r) {
++				h.post(r);
++			}
++		});
++	}
++
++	public synchronized void setOnImageAvailableListenerWithExecutor(OnImageAvailableListener listener, Executor executor) {
++		this.listener = listener;
++		this.executor = executor;
++	}
++
++	public synchronized void discardFreeBuffers() {}
++
++	@Override
++	public void close() {
++		Picture[] taken;
++		synchronized (this) {
++			closed = true;
++			listener = null;
++			ready.clear();
++			taken = held.toArray(new Picture[0]);
++		}
++		for (Picture p : taken)
++			p.close();
++		surface.release();
++	}
++
++	private static final class Bytes extends Image.Plane {
++		private final ByteBuffer buffer;
++		private final int rowStride;
++		private final int pixelStride;
++
++		Bytes(ByteBuffer buffer, int rowStride, int pixelStride) {
++			this.buffer = buffer;
++			this.rowStride = rowStride;
++			this.pixelStride = pixelStride;
++		}
++
++		@Override
++		public int getRowStride() {
++			if (format() == ImageFormat.JPEG)
++				throw new UnsupportedOperationException("getRowStride is not supported for JPEG plane");
++			return rowStride;
++		}
++
++		@Override
++		public int getPixelStride() {
++			if (format() == ImageFormat.JPEG)
++				throw new UnsupportedOperationException("getPixelStride is not supported for JPEG plane");
++			return pixelStride;
++		}
++
++		private int format() {
++			return pixelStride == 0 ? ImageFormat.JPEG : 0;
++		}
++
++		@Override
++		public ByteBuffer getBuffer() {
++			return buffer;
++		}
++	}
++
++	private final class Picture extends Image {
++		private long timestamp;
++		private Plane[] planes;
++
++		Picture(CameraFrame f) {
++			timestamp = f.timestamp;
++			int w = width, h = height;
++			if (format == ImageFormat.YUV_420_888) {
++				int ew = w + 1 & ~1, eh = h + 1 & ~1;
++				ByteBuffer all = direct(f.nv21(ew, eh));
++				int luma = ew * eh, end = all.capacity();
++				// U and V of NV21: every other byte, V first
++				planes = new Plane[] {
++				    new Bytes(slice(all, 0, luma), ew, 1),
++				    new Bytes(slice(all, luma + 1, end), ew, 2),
++				    new Bytes(slice(all, luma, end - 1), ew, 2)};
++			} else if (format == ImageFormat.JPEG) {
++				int[] px = f.argb(w, h);
++				int turn = ((f.jpegOrientation % 360) + 360) % 360;
++				if (turn == 90 || turn == 180 || turn == 270)
++					px = CameraFrame.rotate(px, w, h, turn);
++				boolean side = turn == 90 || turn == 270;
++				planes = new Plane[] {new Bytes(direct(JpegEncoder.encode(px, side ? h : w, side ? w : h, f.jpegQuality)), 0, 0)};
++			} else if (format == PixelFormat.RGBA_8888) {
++				int[] px = f.argb(w, h);
++				byte[] out = new byte[px.length * 4];
++				for (int i = 0; i < px.length; i++) {
++					out[i * 4] = (byte)(px[i] >> 16);
++					out[i * 4 + 1] = (byte)(px[i] >> 8);
++					out[i * 4 + 2] = (byte)px[i];
++					out[i * 4 + 3] = (byte)255;
++				}
++				planes = new Plane[] {new Bytes(direct(out), w * 4, 4)};
++			} else {
++				planes = new Plane[0]; // PRIVATE: nothing the app may read
++			}
++		}
++
++		private ByteBuffer direct(byte[] data) {
++			ByteBuffer b = ByteBuffer.allocateDirect(data.length);
++			b.put(data);
++			b.rewind();
++			return b;
++		}
++
++		private ByteBuffer slice(ByteBuffer all, int from, int to) {
++			ByteBuffer b = all.duplicate();
++			b.position(from);
++			b.limit(to);
++			return b.slice();
++		}
++
++		private void check() {
++			if (planes == null)
++				throw new IllegalStateException("Image is already closed");
++		}
++
++		@Override
++		public int getFormat() {
++			check();
++			return format;
++		}
++
++		@Override
++		public int getWidth() {
++			check();
++			return width;
++		}
++
++		@Override
++		public int getHeight() {
++			check();
++			return height;
++		}
++
++		@Override
++		public long getTimestamp() {
++			check();
++			return timestamp;
++		}
++
++		@Override
++		public void setTimestamp(long timestamp) {
++			check();
++			this.timestamp = timestamp;
++		}
++
++		@Override
++		public Plane[] getPlanes() {
++			check();
++			return planes.clone();
++		}
++
++		@Override
++		public void close() {
++			synchronized (ImageReader.this) {
++				held.remove(this);
++			}
++			planes = null;
++		}
++	}
++}
+diff --git a/src/api-impl/android/util/Range.java b/src/api-impl/android/util/Range.java
+new file mode 100644
+index 00000000..9e055eb3
+--- /dev/null
++++ b/src/api-impl/android/util/Range.java
+@@ -0,0 +1,76 @@
++package android.util;
++
++/** Two values and all those between them, both ends included. */
++public final class Range<T extends Comparable<? super T>> {
++	private final T lower;
++	private final T upper;
++
++	public Range(final T lower, final T upper) {
++		if (lower == null || upper == null)
++			throw new NullPointerException("a range needs both ends");
++		if (lower.compareTo(upper) > 0)
++			throw new IllegalArgumentException("lower must be less than or equal to upper");
++		this.lower = lower;
++		this.upper = upper;
++	}
++
++	public static <T extends Comparable<? super T>> Range<T> create(final T lower, final T upper) {
++		return new Range<T>(lower, upper);
++	}
++
++	public T getLower() {
++		return lower;
++	}
++
++	public T getUpper() {
++		return upper;
++	}
++
++	public boolean contains(T value) {
++		return value.compareTo(lower) >= 0 && value.compareTo(upper) <= 0;
++	}
++
++	public boolean contains(Range<T> range) {
++		return range.lower.compareTo(lower) >= 0 && range.upper.compareTo(upper) <= 0;
++	}
++
++	public T clamp(T value) {
++		return value.compareTo(lower) < 0 ? lower : value.compareTo(upper) > 0 ? upper : value;
++	}
++
++	public Range<T> intersect(Range<T> range) {
++		return intersect(range.lower, range.upper);
++	}
++
++	/** Throws IllegalArgumentException when they have nothing in common. */
++	public Range<T> intersect(T lower, T upper) {
++		return new Range<T>(lower.compareTo(this.lower) > 0 ? lower : this.lower, upper.compareTo(this.upper) < 0 ? upper : this.upper);
++	}
++
++	public Range<T> extend(Range<T> range) {
++		return extend(range.lower, range.upper);
++	}
++
++	public Range<T> extend(T lower, T upper) {
++		return new Range<T>(lower.compareTo(this.lower) < 0 ? lower : this.lower, upper.compareTo(this.upper) > 0 ? upper : this.upper);
++	}
++
++	public Range<T> extend(T value) {
++		return extend(value, value);
++	}
++
++	@Override
++	public boolean equals(Object obj) {
++		return obj instanceof Range && lower.equals(((Range<?>)obj).lower) && upper.equals(((Range<?>)obj).upper);
++	}
++
++	@Override
++	public int hashCode() {
++		return lower.hashCode() * 31 + upper.hashCode();
++	}
++
++	@Override
++	public String toString() {
++		return "[" + lower + ", " + upper + "]";
++	}
++}
+diff --git a/src/api-impl/android/util/Size.java b/src/api-impl/android/util/Size.java
+index 9af341dc..dd374593 100644
+--- a/src/api-impl/android/util/Size.java
++++ b/src/api-impl/android/util/Size.java
+@@ -1,9 +1,9 @@
+ package android.util;
+ 
+-public class Size {
++public final class Size {
+ 
+-	private int width;
+-	private int height;
++	private final int width;
++	private final int height;
+ 
+ 	public Size(int width, int height) {
+ 		this.width = width;
+@@ -17,4 +17,28 @@ public class Size {
+ 	public int getHeight() {
+ 		return height;
+ 	}
++
++	@Override
++	public boolean equals(Object obj) {
++		return obj instanceof Size && width == ((Size)obj).width && height == ((Size)obj).height;
++	}
++
++	@Override
++	public int hashCode() {
++		return height ^ ((width << 16) | (width >>> 16));
++	}
++
++	@Override
++	public String toString() {
++		return width + "x" + height;
++	}
++
++	public static Size parseSize(String string) throws NumberFormatException {
++		int x = string.indexOf('*');
++		if (x < 0)
++			x = string.indexOf('x');
++		if (x < 0)
++			throw new NumberFormatException("Invalid Size: \"" + string + "\"");
++		return new Size(Integer.parseInt(string.substring(0, x)), Integer.parseInt(string.substring(x + 1)));
++	}
+ }
+diff --git a/src/api-impl/android/view/Surface.java b/src/api-impl/android/view/Surface.java
+index 5f96c6aa..c477c197 100644
+--- a/src/api-impl/android/view/Surface.java
++++ b/src/api-impl/android/view/Surface.java
+@@ -1,17 +1,34 @@
+ package android.view;
+ 
++import android.atl.CameraSink;
+ import android.graphics.SurfaceTexture;
+ 
+ public class Surface {
++	public static final int ROTATION_0 = 0;
++	public static final int ROTATION_90 = 1;
++	public static final int ROTATION_180 = 2;
++	public static final int ROTATION_270 = 3;
++
+ 	public long widget;
++	/** Who takes the camera's pictures for this surface (camera2), if anyone. */
++	public CameraSink sink;
++	private volatile boolean released;
+ 
+ 	public Surface() {}
+ 
+-	public Surface(SurfaceTexture surfaceTexture) {}
++	public Surface(SurfaceTexture surfaceTexture) {
++		sink = surfaceTexture;
++	}
++
++	public Surface(CameraSink sink) {
++		this.sink = sink;
++	}
+ 
+ 	public boolean isValid() {
+-		return widget != 0;
++		return widget != 0 || (sink != null && !released);
+ 	}
+ 
+-	public void release() {}
++	public void release() {
++		released = true;
++	}
+ }
+diff --git a/src/api-impl/android/view/SurfaceView.java b/src/api-impl/android/view/SurfaceView.java
+index c551c8a9..61d7d6fc 100644
+--- a/src/api-impl/android/view/SurfaceView.java
++++ b/src/api-impl/android/view/SurfaceView.java
+@@ -1,9 +1,13 @@
+ package android.view;
+ 
++import android.atl.CameraFrame;
++import android.atl.CameraSink;
+ import android.atl.GskCanvas;
+ import android.content.Context;
++import android.graphics.Bitmap;
+ import android.graphics.Canvas;
+ import android.graphics.Rect;
++import android.hardware.camera2.CameraManager;
+ import android.util.AttributeSet;
+ import java.util.ArrayList;
+ 
+@@ -36,7 +40,27 @@ public class SurfaceView extends View {
+ 	private int mSurfaceWidth = 0;
+ 	private int mSurfaceHeight = 0;
+ 
++	private volatile int fixedWidth;
++	private volatile int fixedHeight;
++
++	private void fix(int width, int height) {
++		fixedWidth = width;
++		fixedHeight = height;
++		if (getWidth() == 0 || getHeight() == 0)
++			return; // surfaceChanged comes with the layout
++		getHandler().post(new Runnable() {
++			@Override
++			public void run() {
++				surfaceChanged(1 /*RGBA_8888*/, getWidth(), getHeight());
++			}
++		});
++	}
++
+ 	private void surfaceChanged(int format, int width, int height) {
++		if (fixedWidth > 0) {
++			width = fixedWidth;
++			height = fixedHeight;
++		}
+ 		mSurfaceWidth = width;
+ 		mSurfaceHeight = height;
+ 		for (SurfaceHolder.Callback c : mCallbacks) {
+@@ -60,7 +84,56 @@ public class SurfaceView extends View {
+ 		return mSurfaceHolder;
+ 	}
+ 
+-	final Surface mSurface = new Surface();
++	/* The camera's pictures (camera2), drawn on the main thread. */
++	private final CameraSink camera = new CameraSink() {
++		private boolean pending;
++
++		@Override
++		public int sinkWidth() {
++			return fixedWidth > 0 ? fixedWidth : getWidth();
++		}
++
++		@Override
++		public int sinkHeight() {
++			return fixedWidth > 0 ? fixedHeight : getHeight();
++		}
++
++		@Override
++		public boolean picture(CameraFrame f) {
++			int w = sinkWidth(), h = sinkHeight();
++			if (w <= 0 || h <= 0)
++				return true;
++			synchronized (this) {
++				if (pending)
++					return true; // the last one is not on the screen yet: skip this
++				pending = true;
++			}
++			final int[] s = f.source(w, h);
++			final int[] pixels = f.argb(s[2], s[3]);
++			getHandler().post(new Runnable() {
++				@Override
++				public void run() {
++					try {
++						Canvas canvas = mSurfaceHolder.lockCanvas();
++						if (canvas == null)
++							return;
++						Bitmap bitmap = Bitmap.createBitmap(pixels, s[2], s[3], Bitmap.Config.ARGB_8888);
++						canvas.drawBitmap(bitmap, null, new Rect(0, 0, getWidth(), getHeight()), null);
++						mSurfaceHolder.unlockCanvasAndPost(canvas);
++					} finally {
++						done();
++					}
++				}
++			});
++			return true;
++		}
++
++		private synchronized void done() {
++			pending = false;
++		}
++	};
++
++	final Surface mSurface = new Surface(camera);
+ 
+ 	private final SurfaceHolder mSurfaceHolder = new SurfaceHolder() {
+ 		private static final String LOG_TAG = "SurfaceHolder";
+@@ -87,21 +160,19 @@ public class SurfaceView extends View {
+ 					}*/
+ 		}
+ 
++		/** Only for an app that uses the camera (camera2, CameraX), which waits
++		 * for a surface of the size it asked: the camera's pictures are then
++		 * scaled to the view. OpenGL's surfaces always have the view's size. */
+ 		@Override
+ 		public void setFixedSize(int width, int height) {
+-			/*		if (mRequestedWidth != width || mRequestedHeight != height) {
+-					mRequestedWidth = width;
+-					mRequestedHeight = height;
+-					requestLayout();
+-					}*/
++			if (CameraManager.used && (fixedWidth != width || fixedHeight != height))
++				fix(width, height);
+ 		}
+ 
+ 		@Override
+ 		public void setSizeFromLayout() {
+-			/*		if (mRequestedWidth != -1 || mRequestedHeight != -1) {
+-					mRequestedWidth = mRequestedHeight = -1;
+-					requestLayout();
+-					}*/
++			if (fixedWidth > 0)
++				fix(0, 0);
+ 		}
+ 
+ 		@Override
+diff --git a/src/api-impl/android/view/TextureView.java b/src/api-impl/android/view/TextureView.java
+index 4e73b28c..6e2d9897 100644
+--- a/src/api-impl/android/view/TextureView.java
++++ b/src/api-impl/android/view/TextureView.java
+@@ -1,11 +1,31 @@
+ package android.view;
+ 
++import android.atl.CameraFrame;
++import android.atl.CameraSink;
+ import android.content.Context;
++import android.content.pm.PackageInfo;
++import android.content.pm.PackageManager;
++import android.graphics.Bitmap;
++import android.graphics.Canvas;
++import android.graphics.Matrix;
++import android.graphics.SurfaceTexture;
+ import android.util.AttributeSet;
+ 
++/** Shows the camera's pictures (camera2). Only for apps that ask for the
++ * camera's permission does its surface ever become available: OpenGL and
++ * video cannot draw on it yet, and those apps would find out by failing. */
+ public class TextureView extends View {
+ 
+ 	private SurfaceTextureListener surfaceTextureListener;
++	private SurfaceTexture surfaceTexture;
++	private boolean told;
++	private Matrix transform = new Matrix();
++	private int[] pixels;
++	private int pictureWidth;
++	private int pictureHeight;
++	private boolean pending;
++	private Bitmap bitmap;
++	private static Boolean cameraApp;
+ 
+ 	public TextureView(Context context) {
+ 		super(context);
+@@ -23,10 +43,153 @@ public class TextureView extends View {
+ 		this(context, attrs);
+ 	}
+ 
+-	public interface SurfaceTextureListener {}
++	public interface SurfaceTextureListener {
++		void onSurfaceTextureAvailable(SurfaceTexture surface, int width, int height);
++		void onSurfaceTextureSizeChanged(SurfaceTexture surface, int width, int height);
++		boolean onSurfaceTextureDestroyed(SurfaceTexture surface);
++		void onSurfaceTextureUpdated(SurfaceTexture surface);
++	}
++
++	private boolean forCamera() {
++		if (cameraApp == null) {
++			boolean asks = false;
++			try {
++				PackageInfo info = getContext().getPackageManager().getPackageInfo(getContext().getPackageName(), PackageManager.GET_PERMISSIONS);
++				if (info != null && info.requestedPermissions != null)
++					for (String p : info.requestedPermissions)
++						asks |= "android.permission.CAMERA".equals(p);
++			} catch (Exception e) {
++				System.err.println("TextureView: " + e);
++			}
++			cameraApp = asks;
++		}
++		return cameraApp;
++	}
++
++	/* The texture, once the view has a size. */
++	private SurfaceTexture texture() {
++		if (surfaceTexture == null && getWidth() > 0 && getHeight() > 0 && forCamera()) {
++			SurfaceTexture t = new SurfaceTexture(false);
++			t.setDefaultBufferSize(getWidth(), getHeight());
++			attach(t);
++		}
++		return surfaceTexture;
++	}
++
++	private void attach(SurfaceTexture t) {
++		if (surfaceTexture != null)
++			surfaceTexture.view = null;
++		surfaceTexture = t;
++		if (t == null)
++			return;
++		t.view = new CameraSink() {
++			@Override
++			public int sinkWidth() {
++				return 0;
++			}
++			@Override
++			public int sinkHeight() {
++				return 0;
++			}
++			@Override
++			public boolean picture(CameraFrame frame) {
++				return show(frame);
++			}
++		};
++	}
++
++	private void announce() {
++		if (told || surfaceTextureListener == null || texture() == null)
++			return;
++		told = true;
++		getHandler().post(new Runnable() {
++			@Override
++			public void run() {
++				SurfaceTextureListener l = surfaceTextureListener;
++				if (told && l != null && surfaceTexture != null)
++					l.onSurfaceTextureAvailable(surfaceTexture, getWidth(), getHeight());
++			}
++		});
++	}
++
++	@Override
++	protected void onSizeChanged(int w, int h, int oldw, int oldh) {
++		super.onSizeChanged(w, h, oldw, oldh);
++		if (!told) {
++			announce();
++		} else if (surfaceTexture != null && surfaceTextureListener != null) {
++			surfaceTexture.setDefaultBufferSize(w, h);
++			surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, w, h);
++		}
++	}
++
++	@Override
++	protected void onAttachedToWindow() {
++		super.onAttachedToWindow();
++		announce();
++	}
++
++	@Override
++	protected void onDetachedFromWindow() {
++		super.onDetachedFromWindow();
++		SurfaceTexture t = surfaceTexture;
++		boolean release = true;
++		if (told && t != null && surfaceTextureListener != null)
++			release = surfaceTextureListener.onSurfaceTextureDestroyed(t);
++		attach(null);
++		if (t != null && release)
++			t.release();
++		told = false;
++	}
++
++	/* A picture from the camera's thread, for the main one to draw. */
++	private boolean show(CameraFrame f) {
++		SurfaceTexture t = surfaceTexture;
++		if (t == null)
++			return true;
++		synchronized (this) {
++			if (pending)
++				return true; // the last one is not on the screen yet: skip this
++			int w = t.sinkWidth() > 0 ? t.sinkWidth() : f.width;
++			int h = t.sinkHeight() > 0 ? t.sinkHeight() : f.height;
++			int[] s = f.source(w, h);
++			pixels = f.argb(s[2], s[3]);
++			pictureWidth = s[2];
++			pictureHeight = s[3];
++			pending = true;
++		}
++		getHandler().post(new Runnable() {
++			@Override
++			public void run() {
++				synchronized (TextureView.this) {
++					bitmap = Bitmap.createBitmap(pixels, pictureWidth, pictureHeight, Bitmap.Config.ARGB_8888);
++					pending = false;
++				}
++				invalidate();
++				if (surfaceTexture != null && surfaceTextureListener != null)
++					surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
++			}
++		});
++		return true;
++	}
++
++	@Override
++	public void onDraw(Canvas canvas) {
++		super.onDraw(canvas);
++		Bitmap b = bitmap;
++		if (b == null)
++			return;
++		Matrix m = new Matrix();
++		m.setScale((float)getWidth() / b.getWidth(), (float)getHeight() / b.getHeight());
++		m.postConcat(transform);
++		canvas.drawBitmap(b, m, null);
++	}
+ 
+ 	public void setSurfaceTextureListener(SurfaceTextureListener surfaceTextureListener) {
+ 		this.surfaceTextureListener = surfaceTextureListener;
++		// as Android, a listener set late is not told: the app asks isAvailable()
++		if (surfaceTexture == null)
++			announce();
+ 	}
+ 
+ 	public void setOpaque(boolean opaque) {}
+@@ -36,6 +199,47 @@ public class TextureView extends View {
+ 	}
+ 
+ 	public boolean isAvailable() {
+-		return false;
++		return texture() != null;
++	}
++
++	public SurfaceTexture getSurfaceTexture() {
++		return texture();
++	}
++
++	public void setSurfaceTexture(SurfaceTexture surfaceTexture) {
++		if (surfaceTexture == null)
++			throw new NullPointerException("surfaceTexture must not be null");
++		if (surfaceTexture == this.surfaceTexture)
++			throw new IllegalArgumentException("Trying to setSurfaceTexture to the same SurfaceTexture that's already set.");
++		if (surfaceTexture.isReleased())
++			throw new IllegalArgumentException("Cannot setSurfaceTexture to a released SurfaceTexture");
++		SurfaceTexture old = this.surfaceTexture;
++		attach(surfaceTexture);
++		if (old != null)
++			old.release();
++	}
++
++	public void setTransform(Matrix transform) {
++		this.transform = transform == null ? new Matrix() : new Matrix(transform);
++		invalidate();
++	}
++
++	public Matrix getTransform(Matrix transform) {
++		if (transform == null)
++			transform = new Matrix();
++		transform.set(this.transform);
++		return transform;
++	}
++
++	/** What the camera shows, at the view's size. */
++	public Bitmap getBitmap() {
++		return getBitmap(getWidth(), getHeight());
++	}
++
++	public Bitmap getBitmap(int width, int height) {
++		Bitmap b = bitmap;
++		if (b == null || width <= 0 || height <= 0)
++			return null;
++		return Bitmap.createScaledBitmap(b, width, height, true);
+ 	}
+ }
+diff --git a/src/api-impl/meson.build b/src/api-impl/meson.build
+index c8adb096..b4fbe7e4 100644
+--- a/src/api-impl/meson.build
++++ b/src/api-impl/meson.build
+@@ -97,6 +97,8 @@ srcs = [
+ 	'android/atl/JpegEncoder.java',
+ 	'android/atl/ATLSigHelper.java',
+ 	'android/atl/ATLToggles.java',
++	'android/atl/CameraFrame.java',
++	'android/atl/CameraSink.java',
+ 	'android/atl/EarlyPackageParser.java',
+ 	'android/atl/GskCanvas.java',
+ 	'android/atl/GVariantBuilderParcel.java',
+@@ -323,7 +325,35 @@ srcs = [
+ 	'android/hardware/SensorEventListener.java',
+ 	'android/hardware/SensorManager.java',
+ 	'android/hardware/camera2/CameraAccessException.java',
++	'android/hardware/camera2/CameraCaptureSession.java',
++	'android/hardware/camera2/CameraCharacteristics.java',
++	'android/hardware/camera2/CameraConstrainedHighSpeedCaptureSession.java',
++	'android/hardware/camera2/CameraDevice.java',
++	'android/hardware/camera2/CameraDeviceImpl.java',
++	'android/hardware/camera2/CameraExtensionCharacteristics.java',
+ 	'android/hardware/camera2/CameraManager.java',
++	'android/hardware/camera2/CameraMetadata.java',
++	'android/hardware/camera2/CameraOfflineSession.java',
++	'android/hardware/camera2/CaptureFailure.java',
++	'android/hardware/camera2/CaptureRequest.java',
++	'android/hardware/camera2/CaptureResult.java',
++	'android/hardware/camera2/TotalCaptureResult.java',
++	'android/hardware/camera2/params/BlackLevelPattern.java',
++	'android/hardware/camera2/params/Capability.java',
++	'android/hardware/camera2/params/ColorSpaceTransform.java',
++	'android/hardware/camera2/params/DynamicRangeProfiles.java',
++	'android/hardware/camera2/params/Face.java',
++	'android/hardware/camera2/params/InputConfiguration.java',
++	'android/hardware/camera2/params/LensShadingMap.java',
++	'android/hardware/camera2/params/MandatoryStreamCombination.java',
++	'android/hardware/camera2/params/MeteringRectangle.java',
++	'android/hardware/camera2/params/MultiResolutionStreamConfigurationMap.java',
++	'android/hardware/camera2/params/OisSample.java',
++	'android/hardware/camera2/params/OutputConfiguration.java',
++	'android/hardware/camera2/params/RggbChannelVector.java',
++	'android/hardware/camera2/params/SessionConfiguration.java',
++	'android/hardware/camera2/params/StreamConfigurationMap.java',
++	'android/hardware/camera2/params/TonemapCurve.java',
+ 	'android/hardware/display/ColorDisplayManager.java',
+ 	'android/hardware/display/DisplayManager.java',
+ 	'android/hardware/fingerprint/FingerprintManager.java',
+@@ -350,6 +380,8 @@ srcs = [
+ 	'android/media/AudioTimestamp.java',
+ 	'android/media/AudioTrack.java',
+ 	'android/media/ExifInterface.java',
++	'android/media/Image.java',
++	'android/media/ImageReader.java',
+ 	'android/media/MediaCodec.java',
+ 	'android/media/MediaCodecInfo.java',
+ 	'android/media/MediaCodecList.java',
+@@ -595,6 +627,7 @@ srcs = [
+ 	'android/util/PrefixPrinter.java',
+ 	'android/util/Printer.java',
+ 	'android/util/Property.java',
++	'android/util/Range.java',
+ 	'android/util/Rational.java',
+ 	'android/util/Size.java',
+ 	'android/util/SizeF.java',

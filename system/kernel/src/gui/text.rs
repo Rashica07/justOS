@@ -112,3 +112,13 @@ pub fn advance(font: Font, c: char) -> i32 {
 pub fn draw_cell_glyph(c: &mut Canvas, x: i32, y: i32, ch: char, color: u32) -> bool {
     with(|f| f.draw_cell_glyph(c, x, y, ch, color))
 }
+
+/// Where the caret before the byte `at` of `s` is, from its left edge.
+pub fn caret(font: Font, s: &str, at: usize) -> i32 {
+    with(|f| f.caret(font, s, at))
+}
+
+/// The byte of `s` whose caret is nearest to `x`.
+pub fn nearest(font: Font, s: &str, x: i32) -> usize {
+    with(|f| f.nearest(font, s, x))
+}

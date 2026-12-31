@@ -1,0 +1,14 @@
+[package]
+name = "justmedia"
+description = "Films and their sound for justOS: MP4, H.264 and AAC, decoded a piece at a time (no_std)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[dependencies]
+justmath = { workspace = true }
+justaudio = { workspace = true }
+
+[lints]
+workspace = true

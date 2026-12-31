@@ -81,9 +81,9 @@ tengono il record nella propria cartella.
 Limiti onesti: i programmi Linux e Windows non sono nella sandbox per i
 file (girano come programmi di sistema); per fotocamera e microfono hanno
 un'identità (`linux.firefox-esr`, con nome e icona dal `.desktop`) e
-`sandbox::device_allowed`, ma justOS non dà ancora a Linux un microfono
-(PulseAudio non registra) né una fotocamera (niente V4L); per fotocamera,
-microfono e posizione c'è il permesso ma non ancora i driver; il file
+`sandbox::device_allowed`, che vale per il microfono (PulseAudio) e la
+webcam (`/dev/video0`, V4L2); per la posizione c'è il permesso ma non
+ancora un driver; il file
 scelto nel selettore vale solo finché l'app resta aperta.
 
 ### 3. Grafica accelerata
@@ -104,9 +104,9 @@ llvmpipe lavora a 128 bit.
 | Cosa | Stato |
 |---|---|
 | Compositore con rettangoli sporchi, sfocatura, ombre, animazioni a tempo | ✅ (via processore) |
-| 60 fps nelle animazioni | 🟡 sì a risoluzioni normali; non garantito in 4K |
+| 60 fps nelle animazioni | 🟡 sì a risoluzioni normali; non garantito in 4K e 5K (in QEMU senza KVM, a 5120×2880: 20-24 ms in media per fotogramma, fino a 66) |
 | 120 Hz, VRR | ⬜ |
-| HiDPI (scala 2×) | ✅ automatica da 2560×1440, o scelta nelle Impostazioni |
+| HiDPI (scala 2×) | ✅ automatica da 2560×1440, o scelta nelle Impostazioni; provata fino a 5120×2880 in QEMU (VGA con `vgamem_mb=128`, `virtio-vga`), non su un monitor 5K vero |
 | Più monitor | ✅ con `virtiogpu`: principale, disposizione, *Duplica*, collegamento a caldo |
 | Barra dinamica (dock, launchpad, centro di controllo con Wi-Fi e Bluetooth, blocco con PIN, volume, notifiche, musica, spegnimento) | ✅ vetro sfocato solo sopra lo sfondo; sopra le finestre è scuro opaco |
 | Finestre: cornice chiara, 8 maniglie, genio nella barra, doppio clic per ingrandire, schermo intero con la barra nascosta | ✅ |
@@ -114,7 +114,7 @@ llvmpipe lavora a 128 bit.
 | Ricerca globale (app, file, impostazioni, calcoli) con Ctrl+Spazio | ✅ |
 | Snap delle finestre (metà, quarti, tutto schermo) da mouse e tastiera | ✅ |
 | Desktop virtuali e vista d'insieme (F3) | ✅ fino a sei, con trascinamento delle finestre |
-| Gesti del touchpad | 🟡 touchpad I²C di precisione (`i2chid`): tocco, due e tre dita, scorrimento, trascinamento; mancano tre dita per desktop e vista d'insieme, scorrimento orizzontale |
+| Gesti del touchpad | 🟡 touchpad I²C di precisione (`i2chid`): tocco, due e tre dita, scorrimento anche orizzontale, trascinamento; mancano tre dita per desktop e vista d'insieme |
 
 **Librerie e interfacce.** `justgfx` (disegno), `gui/wm.rs` (`App`,
 `Window`), `gui/desktop.rs` (compositore e shell); per i programmi le
@@ -144,27 +144,37 @@ chiamate `WIN_CREATE`/`WIN_PRESENT`/`WIN_EVENT`.
    Su hardware vero l'unica strada realistica è portare i driver DRM di
    Linux (i915/amdgpu: milioni di righe) dietro uno strato di compatibilità,
    oppure Mesa con un backend per justOS. È il lavoro più grande della lista.
+   Scritti, da provare su schede vere: `intelgpu` (Broadwell–Raptor Lake) e
+   `amdgpu` (da HD 7700 a R9 390 e Fury, da RX 400 a RX 7000), con le interfacce i915 e amdgpu per Mesa;
+   `nvgpu` da GTX 600 a GTX 10 (interfaccia nouveau).
+   Fermi per mancanza di fonti: i sorgenti pubblici usati (Linux 6.8) non
+   descrivono Intel Arc B (Battlemage), il motore di disegno di Lunar Lake
+   (Xe2), i Ryzen AI (GC 11.5.1 e 11.5.2, DCN 3.5.1 e 3.6) e le RX 9000
+   (GC 12, DCN 4). Le NVIDIA da Turing in poi disegnano solo attraverso il firmware
+   GSP di NVIDIA, e Ada e Blackwell ne hanno bisogno anche per i monitor: è un lavoro a parte.
 5. **Gesti**: ~~driver I²C-HID multi-touch~~ fatto (`i2cdw`, `i2chid`,
    `libs/justi2c`), con tocchi, due dita per scorrere e clickpad. Restano
-   tre dita per la vista d'insieme e per cambiare desktop, e lo
-   scorrimento orizzontale.
+   tre dita per la vista d'insieme e per cambiare desktop
+   (~~scorrimento orizzontale~~ fatto).
 
 ## 2. Compatibilità con le app
 
 | Cosa | Stato |
 |---|---|
-| Browser | ✅ Firefox ESR, di serie e in italiano, sullo strato Linux |
+| Browser | ✅ Point (CSS, immagini, JavaScript) di serie; Firefox ESR dal Negozio, sullo strato Linux |
 | WebGL, DRM (Widevine) | 🟡 / ⛔ WebGL in Firefox con llvmpipe, cioè disegnato dal processore |
 | Negozio grafico con installazione in un clic | ✅ (`sys:/store`, pacchetti `.app`) |
 | Aggiornamenti delle app in background | ✅ indice firmato Ed25519, servizio `just.updates`, sezione Aggiornamenti del Negozio |
 | Permessi in stile mobile | ✅ nessuno di base; cartelle, dischi, fotocamera, microfono, posizione, rete, notifiche (`just.permissions`) |
 | Pacchetti Debian (`.deb`) | ✅ con le dipendenze dall'archivio di Debian, come `apt install ./file.deb`: indice firmato (RSA ed Ed25519, chiavi di `debian-archive-keyring`), file controllati con SHA-256; `deb get <nome>` nel Terminale (`kernel/src/apt.rs`, `libs/justdeb`) |
 | Programmi Linux (ELF) | ✅ statici e dinamici con la glibc di Debian, finestre Wayland, GTK 3, Firefox ESR; in italiano, con la localizzazione `it_IT.UTF-8` e le traduzioni (`kernel/src/linux`, `make test-linux`, `make test-gtk`) |
-| Programmi Windows (PE) | 🟡 Wine 10 per i programmi a 64 e a 32 bit, console e finestre, di serie nell'immagine di disco (doppio clic su un `.exe`); OpenGL, Direct3D 9/10/11/12 e Vulkan disegnati dal processore (Mesa llvmpipe e lavapipe, `make test-win3d`); .NET con Wine Mono e HTML con Wine Gecko; caratteri con le misure di quelli di Windows; provati 7-Zip, PuTTY, Notepad++. AVX e AVX-512 attivi nel kernel (XSAVE); manca l'accelerazione vera, che vuole una scheda video con driver 3D; `winrun` per i programmi semplici e nel CD live |
+| Programmi Windows (PE) | 🟡 Wine 10 per i programmi a 64 e a 32 bit, console e finestre, dal Negozio (quello di Debian, a 64 bit) o con `make WINE=1` (con le modifiche di justOS e i programmi a 32 bit); OpenGL, Direct3D 9/10/11/12 e Vulkan disegnati dal processore (Mesa llvmpipe e lavapipe, `make test-win3d`); .NET con Wine Mono e HTML con Wine Gecko; caratteri con le misure di quelli di Windows; provati 7-Zip, PuTTY, Notepad++. AVX e AVX-512 attivi nel kernel (XSAVE); manca l'accelerazione vera, che vuole una scheda video con driver 3D; `winrun` per i programmi semplici e nel CD live |
 | Android (DEX/APK) | 🟡 `dalvik`, programmi semplici anche con layout XML e risorse (`resources.arsc`); l'Android Translation Layer per le altre; driver binder e `/dev/ashmem` per il sistema Android vero (`kernel/src/linux/binder.rs`, `ashmem.rs`) |
 
-**Il browser.** justOS non ha un motore web suo: il browser è Firefox ESR,
-quello di Debian, che gira senza modifiche sullo strato Linux (librerie
+**Il browser.** Point, di serie, ha un motore web suo, scritto in Rust
+(`system/apps/point`, con `libs/justpage` e `libs/justjs`): CSS moderno,
+immagini, moduli, script delle pagine e moduli ES con QuickJS. Non ha video
+nella pagina né WebGL, e qualche grande app web non funziona; per quelle c'è Firefox ESR di Debian, dal Negozio, che gira senza modifiche sullo strato Linux (librerie
 condivise, thread, `mmap`, socket, finestre Wayland). Senza accelerazione
 grafica disegna in software; WebGL funziona con Mesa llvmpipe, anche lui
 nel processore, quindi va bene per le pagine, non per i giochi 3D.
@@ -211,9 +221,12 @@ avida porta a un vicolo cieco.
 | Ethernet (e1000, igb, rtl8139/8169, pcnet, virtio-net) con DHCP | ✅ |
 | Audio (AC'97, HD Audio) | ✅ riproduzione, con un mixer per suoni di sistema e programmi; registrazione dall'ingresso HD Audio |
 | Audio dei programmi Linux e Windows (PulseAudio) | ✅ riproduzione e registrazione (Firefox, Wine, `paplay`, `parec`), microfono con il suo permesso; mancano la memoria condivisa e gli eventi |
-| Collegamento a caldo dell'audio (cuffie) | 🟡 le cuffie Bluetooth prendono il suono quando si collegano e lo ridanno alle casse quando vanno; il jack delle cuffie no |
+| Collegamento a caldo dell'audio (cuffie) | 🟡 le cuffie Bluetooth prendono il suono quando si collegano e lo ridanno alle casse quando vanno; con le prese HD Audio le casse tacciono quando si inseriscono cuffie o linea e il microfono nella presa sostituisce quello interno: scritto e provato sul computer di sviluppo, mai su hardware vero |
+| Adattatori USB-Ethernet | 🟡 CDC-ECM/NCM e RNDIS (`usbnet`), Realtek RTL8152/8153/8156 e ASIX AX88179 (`usblan`): provati su dispositivi emulati, da provare sui veri |
+| Ethernet Atheros/Killer (`alc`), Marvell Yukon 2 (`msk`), Broadcom NetXtreme (`bge`), Aquantia AQtion (`aq`) | 🟡 provato su modelli emulati dei chip, da provare sulle schede vere |
+| Macchine virtuali Hyper-V (`hyperv`): dischi, rete, tastiera e mouse | 🟡 provato su un modello in QEMU, da provare su Hyper-V |
 | Wi-Fi | 🟡 stazione, WPA2/WPA3 (anche miste WPA/WPA2), WPA2/WPA3-Enterprise (PEAP, TTLS), servizio e interfaccia provati con un simulatore; i driver di Intel AX200/AX201/AX210/AX211 e della Realtek RTL8852BE sono scritti, da provare sulle schede |
-| Bluetooth | 🟡 driver `btusb` (Realtek RTL8852BU con il firmware), tastiere e mouse BR/EDR e LE, cuffie e casse (A2DP con SBC); provato su un controller emulato, mancano AVRCP e il microfono delle cuffie |
+| Bluetooth | 🟡 driver `btusb` (Realtek RTL8852BU con il firmware), tastiere e mouse BR/EDR e LE, cuffie e casse (A2DP con SBC); tasti e volume (AVRCP), microfono (HFP con SCO, CVSD; voce a banda larga mSBC scritta, col solo codec provato sul computer di sviluppo); provato su un controller emulato |
 | Sospensione in RAM | ✅ S3, con tutti i driver inclusi; s2idle per i portatili senza S3 (Modern Standby) |
 | Batteria e temperatura | ✅ interprete AML `justaml`, embedded controller, GPE |
 
@@ -239,7 +252,11 @@ tabelle del file del firmware, cambia canale, riceve e trasmette e
 registra la radio; non è ancora provato sulla scheda vera. Il driver
 `iwlwifi` (Intel) accende la scheda, carica il firmware (con il PNVM sulle
 AX210/AX211), imposta i contesti MAC, PHY e link, aggiunge le stazioni e
-le code e registra la radio; anche lui da provare sulla scheda. Da fare: le
+le code e registra la radio; anche lui da provare sulla scheda. Questi due,
+`rtw88`, `mt7921e`, `ath10k` e `ath11k` usano l'802.11n a 20 MHz con
+l'aggregazione nei due sensi (`justwifi/src/agg.rs`; con le schede Qualcomm
+gli accordi li fa il firmware), provata solo con il simulatore. Da fare: i
+canali larghi, le velocità Wi-Fi 5 e 6, le
 calibrazioni della radio, le tabelle della potenza di trasmissione, il
 controllo della velocità del firmware, la coesistenza con il Bluetooth e
 il risparmio energetico. Le password delle reti
@@ -253,12 +270,13 @@ password dell'utente non c'è ancora.
 standard e i Realtek, con la patch del firmware caricata come fa `btrtl`),
 nel kernel HCI, L2CAP, l'associazione (SSP, SMP Secure Connections), SDP,
 GATT, HID classico e HID su GATT, l'audio A2DP (AVDTP, il codec SBC in
-`justsbc`, le cuffie come uscita del mixer); il servizio `just.bluetooth`, il comando
+`justsbc`, le cuffie come uscita del mixer), AVRCP (tasti e volume
+assoluto) e HFP (il microfono delle cuffie su RFCOMM e SCO); il servizio `just.bluetooth`, il comando
 `bt`, *Impostazioni → Bluetooth* e il riquadro del centro di controllo.
 Provato con `make test-bt` su un RTL8852BU emulato (vedi
 [driver](driver.md#bluetooth)); sul chip vero e con cuffie vere va
-ancora provato. Mancano AVRCP (volume e tasti delle cuffie) e HFP (il
-loro microfono).
+ancora provato. La voce a banda larga (mSBC) c'è, ma ne è provato solo il
+codec; mancano altri codec (AAC, aptX, LC3).
 
 **Batteria e temperatura.** Fatto: justOS esegue l'AML del firmware con il
 suo interprete, `justaml` (scritto da zero, provato con le tabelle di sette
@@ -393,6 +411,13 @@ in `scripts/test-install.sh`, fase 7.
    accanto a quello che c'è (consigliato) o su tutto il disco. Accanto,
    la conferma non chiede la casella perché non si cancella niente;
    finita l'installazione `BootNext` fa partire justOS al riavvio.
+   La conferma dice che cosa resta com'è («Windows 180 GB») e quanto prende
+   justOS. Se accanto non si può (disco MBR, avvio dal BIOS, niente spazio
+   libero, nessuna partizione EFI) la scelta resta, spenta, con il perché. I
+   file system degli altri sistemi si riconoscono dal contenuto
+   (`justpart::volume`: APFS, HFS+, btrfs, XFS, F2FS, LUKS, LVM, UFS, ZFS,
+   RedSea) e non si toccano mai. Restringere una partizione da qui non si
+   può: manca un modo provato di farlo senza rischiare i file.
 7. *Tornare a Windows.* Se il firmware ha una voce «Windows», il menu del
    logo ha «Riavvia in Windows» (con `BootNext`, una volta sola).
 

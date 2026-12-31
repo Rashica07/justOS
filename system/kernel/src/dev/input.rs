@@ -2,10 +2,12 @@
 //! serial console, turned into a queue of [`Key`]s for the console.
 
 use super::keymap::{self, Layout};
+use crate::console::session;
 use crate::sync::IrqLock;
 use crate::task::WaitQueue;
 use alloc::collections::VecDeque;
 use justdk::{INPUT_BUTTON, INPUT_KEY, INPUT_REL, KEY_RELEASED};
+use justshell::wm::{SwitchKey, SwitchKeys};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Key {
@@ -38,9 +40,35 @@ pub enum Key {
     VolumeUp,
     VolumeDown,
     Mute,
+    /// The media keys (and the buttons of Bluetooth headphones): play or
+    /// pause, the next song, the one before.
+    PlayPause,
+    NextTrack,
+    PrevTrack,
     /// The logo key pressed and released alone (no other key or click in
     /// between): the bar comes up over a full-screen window.
     Super,
+    /// Shift, Ctrl or Alt pressed and released alone within a moment, while
+    /// the interface asks for it ([`set_taps`]).
+    Tap(Modifier),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Modifier {
+    Shift,
+    Ctrl,
+    Alt,
+}
+
+/// Longer than this a modifier was held, not tapped.
+const TAP_MS: u64 = 400;
+
+/// Whether taps of the modifiers are told to the interface.
+static TAPS: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+/// Files are carried, or no more: [`Key::Tap`] comes only meanwhile.
+pub fn set_taps(on: bool) {
+    TAPS.store(on, core::sync::atomic::Ordering::Release);
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -67,6 +95,8 @@ pub struct Pointer {
     pub y: i32,
     pub buttons: u8,
     pub wheel: i32,
+    /// The horizontal wheel, counting up to the right.
+    pub hwheel: i32,
     /// The position is absolute (a tablet), not a sum of movements.
     pub absolute: bool,
     /// The last touch came from a finger or a pen on the screen (not a
@@ -75,7 +105,11 @@ pub struct Pointer {
 }
 
 struct State {
+    /// The layout in use, and the one chosen in the settings: they differ
+    /// after Alt+Shift, for who writes with two alphabets.
     layout: Layout,
+    chosen: Layout,
+    switch_keys: SwitchKeys,
     lshift: bool,
     rshift: bool,
     lctrl: bool,
@@ -86,8 +120,12 @@ struct State {
     logo: bool,
     /// Whether the logo key went down and up alone.
     super_key: justshell::wm::SuperKey,
+    /// The modifier pressed last, with nothing after it, and when.
+    tapped: (u8, u64),
     caps: bool,
     queue: VecDeque<KeyEvent>,
+    /// The same for the other terminals (the first's place stays empty).
+    queues: [VecDeque<KeyEvent>; session::MAX],
     /// While the graphical interface runs, keyboard keys go here; it passes
     /// them on (with [`inject`]) to the focused terminal.
     capture: bool,
@@ -116,6 +154,8 @@ struct State {
 
 static STATE: IrqLock<State> = IrqLock::new(State {
     layout: Layout::Us,
+    chosen: Layout::Us,
+    switch_keys: SwitchKeys::new(),
     lshift: false,
     rshift: false,
     lctrl: false,
@@ -124,13 +164,15 @@ static STATE: IrqLock<State> = IrqLock::new(State {
     altgr: false,
     logo: false,
     super_key: justshell::wm::SuperKey::new(),
+    tapped: (0, 0),
     caps: false,
     queue: VecDeque::new(),
+    queues: [const { VecDeque::new() }; session::MAX],
     capture: false,
     gui_queue: VecDeque::new(),
     logo_since: 0,
     logo_used: false,
-    pointer: Pointer { x: 0, y: 0, buttons: 0, wheel: 0, absolute: false, touch: false },
+    pointer: Pointer { x: 0, y: 0, buttons: 0, wheel: 0, hwheel: 0, absolute: false, touch: false },
     pointer_seen: false,
     clicks: VecDeque::new(),
     swipe: (0, 0),
@@ -139,6 +181,9 @@ static STATE: IrqLock<State> = IrqLock::new(State {
     serial_len: 0,
     serial_held: false,
 });
+
+/// See [`take_switched`].
+static SWITCHED: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 
 static WAITERS: WaitQueue = WaitQueue::new();
 
@@ -214,10 +259,38 @@ fn key(usage: u32, value: i32) {
             0x39 if value == justdk::KEY_PRESSED => s.caps = !s.caps,
             _ => {}
         }
+        // For who chose a layout without Latin letters, Alt+Shift goes to
+        // the US one and back. It lives here, below the interface's queue,
+        // so that it also works in the first setup and on the lock screen.
+        // The left Alt only: AltGr+Shift types symbols.
+        let which = match usage {
+            0xE2 => SwitchKey::Alt,
+            0xE1 | 0xE5 => SwitchKey::Shift,
+            _ => SwitchKey::Other,
+        };
+        if s.switch_keys.key(which, pressed) && !s.chosen.latin() {
+            s.layout = if s.layout == s.chosen { Layout::Us } else { s.chosen };
+            SWITCHED.store(true, core::sync::atomic::Ordering::Release);
+        }
         let alone = s.super_key.key(matches!(usage, 0xE3 | 0xE7), pressed);
         if alone && s.capture && s.gui_queue.len() < QUEUE_MAX {
             let ev = KeyEvent { key: Key::Super, ctrl: false, alt: false, shift: false };
             s.gui_queue.push_back((ev, false));
+        }
+        if value == justdk::KEY_PRESSED {
+            s.tapped = (usage, crate::time::uptime_ms());
+        } else if !pressed && s.tapped.0 == usage && TAPS.load(core::sync::atomic::Ordering::Acquire) {
+            let which = match usage {
+                0xE0 | 0xE4 => Some(Modifier::Ctrl),
+                0xE1 | 0xE5 => Some(Modifier::Shift),
+                0xE2 | 0xE6 => Some(Modifier::Alt),
+                _ => None,
+            };
+            let quick = crate::time::uptime_ms().saturating_sub(s.tapped.1) < TAP_MS;
+            if let Some(m) = which.filter(|_| quick && s.gui_queue.len() < QUEUE_MAX) {
+                s.gui_queue.push_back((KeyEvent { key: Key::Tap(m), ctrl: false, alt: false, shift: false }, false));
+            }
+            s.tapped.0 = 0;
         }
         if pressed && s.logo && !matches!(usage, 0xE3 | 0xE7) {
             s.logo_used = true;
@@ -255,7 +328,12 @@ fn key(usage: u32, value: i32) {
             0x7F => Some(Key::Mute),
             0x80 => Some(Key::VolumeUp),
             0x81 => Some(Key::VolumeDown),
-            _ => keymap::translate(s.layout, usage, shift, s.altgr, s.caps).map(Key::Char),
+            _ => {
+                // Ctrl+C is Ctrl+C whatever alphabet the letters are of.
+                let shortcut = ctrl || s.alt || s.logo;
+                let layout = if shortcut && !s.layout.latin() { Layout::Us } else { s.layout };
+                keymap::translate(layout, usage, shift, s.altgr, s.caps).map(Key::Char)
+            }
         };
         if s.capture {
             if let Some(key) = key {
@@ -267,10 +345,10 @@ fn key(usage: u32, value: i32) {
             }
             return;
         }
-        if key == Some(Key::Char('c')) && ctrl && crate::user::interrupt_foreground() {
+        if key == Some(Key::Char('c')) && ctrl && crate::user::interrupt_foreground(0) {
             return; // Ctrl+C stops the running program
         }
-        if key == Some(Key::Char('z')) && ctrl && crate::user::suspend_foreground() {
+        if key == Some(Key::Char('z')) && ctrl && crate::user::suspend_foreground(0) {
             return; // Ctrl+Z suspends it (a Linux program)
         }
         if let Some(key) = key {
@@ -311,6 +389,7 @@ pub fn driver_event(_device: u32, kind: u32, code: u32, value: i32) {
                 justdk::AXIS_X => s.pointer.x = s.pointer.x.saturating_add(value),
                 justdk::AXIS_Y => s.pointer.y = s.pointer.y.saturating_add(value),
                 justdk::AXIS_WHEEL => s.pointer.wheel = s.pointer.wheel.saturating_add(value),
+                justdk::AXIS_HWHEEL => s.pointer.hwheel = s.pointer.hwheel.saturating_add(value),
                 _ => {}
             }
         }
@@ -433,8 +512,8 @@ pub fn serial_byte(b: u8) {
                 b'\r' | b'\n' => plain(Key::Enter),
                 0x7F | 0x08 => plain(Key::Backspace),
                 b'\t' => plain(Key::Tab),
-                0x03 if crate::user::interrupt_foreground() => return,
-                0x1A if crate::user::suspend_foreground() => return,
+                0x03 if crate::user::interrupt_foreground(0) => return,
+                0x1A if crate::user::suspend_foreground(0) => return,
                 0x01..=0x1A => KeyEvent { key: Key::Char((b'a' + b - 1) as char), ctrl: true, alt: false, shift: false },
                 0x20..=0x7E => plain(Key::Char(b as char)),
                 _ => return,
@@ -445,22 +524,61 @@ pub fn serial_byte(b: u8) {
     WAITERS.notify_all();
 }
 
-/// Waits for the next key.
+/// The next key typed in terminal `t`.
+fn pop_of(t: usize) -> Option<KeyEvent> {
+    let mut s = STATE.lock();
+    if t == 0 {
+        return pop(&mut s);
+    }
+    s.queues.get_mut(t)?.pop_front()
+}
+
+/// Waits for the next key typed in this terminal. One that was closed says
+/// Enter: whoever asks something there gets no answer, and goes on.
 pub fn read_key() -> KeyEvent {
-    WAITERS.wait_for(|| pop(&mut STATE.lock()))
+    let t = session::here();
+    let enter = KeyEvent { key: Key::Enter, ctrl: false, alt: false, shift: false };
+    WAITERS.wait_for(|| if session::closing(t) { Some(enter) } else { pop_of(t) })
 }
 
 /// The next key if one is queued.
 pub fn try_read_key() -> Option<KeyEvent> {
-    pop(&mut STATE.lock())
+    pop_of(session::here())
+}
+
+/// Drops the keys typed in terminal `t` and not read yet.
+pub fn clear_keys(t: usize) {
+    let mut s = STATE.lock();
+    if t == 0 {
+        s.queue.clear();
+    } else if let Some(q) = s.queues.get_mut(t) {
+        q.clear();
+    }
+}
+
+/// Whoever waits for a key looks again (its terminal was closed).
+pub fn wake_readers() {
+    WAITERS.notify_all();
 }
 
 pub fn layout() -> Layout {
     STATE.lock().layout
 }
 
+/// The layout chosen, which Alt+Shift comes back to.
+pub fn chosen_layout() -> Layout {
+    STATE.lock().chosen
+}
+
 pub fn set_layout(layout: Layout) {
-    STATE.lock().layout = layout;
+    let mut s = STATE.lock();
+    s.layout = layout;
+    s.chosen = layout;
+}
+
+/// Alt+Shift changed the layout since the last look.
+pub fn take_switched() -> bool {
+    SWITCHED.swap(false, core::sync::atomic::Ordering::AcqRel)
 }
 
 /// Sends keyboard keys to the graphical interface instead of the terminal.
@@ -487,15 +605,33 @@ pub fn logo_held() -> Option<u64> {
     (s.logo && !s.logo_used && s.logo_since != 0).then(|| crate::time::uptime_ms().saturating_sub(s.logo_since))
 }
 
-/// Gives a key to the terminal (and the program in it), as if typed there.
+/// Gives a key to the terminal shown (and the program in it), as if typed
+/// there.
 pub fn inject(ev: KeyEvent) {
-    if ev.key == Key::Char('c') && ev.ctrl && crate::user::interrupt_foreground() {
+    let t = session::active();
+    if ev.key == Key::Char('c') && ev.ctrl && crate::user::interrupt_foreground(t) {
         return;
     }
-    if ev.key == Key::Char('z') && ev.ctrl && crate::user::suspend_foreground() {
+    if ev.key == Key::Char('z') && ev.ctrl && crate::user::suspend_foreground(t) {
         return;
     }
-    push(&mut STATE.lock(), ev);
+    queue_key(t, ev);
+}
+
+/// Puts a key in terminal `t`'s queue, for its shell.
+pub fn type_key(t: usize, c: char, ctrl: bool) {
+    queue_key(t, KeyEvent { key: Key::Char(c), ctrl, alt: false, shift: false });
+}
+
+fn queue_key(t: usize, ev: KeyEvent) {
+    {
+        let mut s = STATE.lock();
+        if t == 0 {
+            push(&mut s, ev);
+        } else if let Some(q) = s.queues.get_mut(t).filter(|q| q.len() < QUEUE_MAX) {
+            q.push_back(ev);
+        }
+    }
     WAITERS.notify_all();
 }
 

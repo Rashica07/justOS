@@ -1,0 +1,33 @@
+dxgi: IDXGIFactory7::RegisterAdaptersChangedEvent works. WinUI's compositor makes its
+devices again before every picture when it fails.
+
+diff --git a/dlls/dxgi/factory.c b/dlls/dxgi/factory.c
+--- a/dlls/dxgi/factory.c
++++ b/dlls/dxgi/factory.c
+@@ -505,17 +505,22 @@
+ static HRESULT STDMETHODCALLTYPE dxgi_factory_RegisterAdaptersChangedEvent(IWineDXGIFactory *iface,
+         HANDLE event, DWORD *cookie)
+ {
+-    FIXME("iface %p, event %p, cookie %p stub!\n", iface, event, cookie);
++    static LONG next_cookie;
+ 
+-    return E_NOTIMPL;
++    TRACE("iface %p, event %p, cookie %p.\n", iface, event, cookie);
++
++    /* The adapters stay the same while a program runs, as IsCurrent() says. */
++    if (!event || !cookie) return DXGI_ERROR_INVALID_CALL;
++    *cookie = InterlockedIncrement(&next_cookie);
++    return S_OK;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE dxgi_factory_UnregisterAdaptersChangedEvent(IWineDXGIFactory *iface,
+         DWORD cookie)
+ {
+-    FIXME("iface %p, cookie %#lx stub!\n", iface, cookie);
++    TRACE("iface %p, cookie %#lx.\n", iface, cookie);
+ 
+-    return E_NOTIMPL;
++    return S_OK;
+ }
+ 
+ static const struct IWineDXGIFactoryVtbl dxgi_factory_vtbl =

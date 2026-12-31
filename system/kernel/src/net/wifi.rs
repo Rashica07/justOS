@@ -17,6 +17,7 @@ use crate::fs;
 use crate::sync::Mutex;
 use crate::task;
 use crate::time;
+use alloc::collections::VecDeque;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 use justjson::Value;
@@ -145,19 +146,12 @@ fn adopt() {
         let mut seed = [0u8; 32];
         crate::rand::fill(&mut seed);
         let mut sta = Station::new(r.mac, &seed, &r.channels);
+        sta.set_fullmac(r.fullmac);
+        sta.set_card(r.card);
         sta.set_tls(crate::net::http::roots(), rng, time::unix_now());
         let iface = nic::register_kernel(r.device, r.mac, 1500, send_from_ip);
         crate::info!("wifi", "wifi{}: station on net{iface}", r.index);
-        DEVS.lock().push(Dev {
-            radio: r.index,
-            iface,
-            sta,
-            auto: true,
-            next_scan: 0,
-            auto_scan: false,
-            asked: None,
-            refused: Vec::new(),
-        });
+        DEVS.lock().push(Dev { radio: r.index, iface, sta, auto: true, next_scan: 0, auto_scan: false, asked: None, refused: Vec::new() });
     }
 }
 
@@ -179,15 +173,51 @@ fn send_from_ip(iface: u32, frame: &[u8]) -> justdk::Status {
     justdk::OK
 }
 
+/// Tells the station whether the card works, from its driver's answer: a
+/// router is not to blame for a card that stopped or is switched off.
+fn card_answers(d: &mut Dev, s: justdk::Status) {
+    match s {
+        justdk::OK => d.sta.card_answers(None),
+        justdk::E_NODEV => d.sta.card_answers(Some(Failure::SwitchedOff)),
+        justdk::E_IO => d.sta.card_answers(Some(Failure::Card)),
+        _ => {}
+    }
+}
+
 /// Does what the station asked.
 fn carry_out(d: &mut Dev) {
-    for o in d.sta.take() {
+    let mut todo: VecDeque<Out> = d.sta.take().into();
+    while let Some(o) = todo.pop_front() {
         match o {
+            Out::Agree(a) => {
+                let s = radio::set_agreement(d.radio, &a);
+                if a.on {
+                    crate::info!(
+                        "wifi",
+                        "wifi{}: aggregation {} (class {}, {} frames){}",
+                        d.radio,
+                        if a.tx { "of what is sent" } else { "of what is received" },
+                        a.tid,
+                        a.size,
+                        if s == justdk::OK { "" } else { ": the card refused" }
+                    );
+                }
+                if a.on && !a.tx {
+                    d.sta.agreed(s == justdk::OK);
+                    todo.extend(d.sta.take());
+                }
+            }
             Out::Tx(f) => {
-                radio::send(d.radio, &f);
+                card_answers(d, radio::send(d.radio, &f));
             }
             Out::Channel(c) => {
-                radio::set_channel(d.radio, c);
+                card_answers(d, radio::set_channel(d.radio, c));
+            }
+            Out::Key(k) => {
+                let s = radio::set_key(d.radio, &k);
+                if s != justdk::OK {
+                    crate::warn!("wifi", "wifi{}: the card refused a key ({s})", d.radio);
+                }
             }
             Out::Ether(e) => nic::receive(d.iface, &e),
             Out::Link(l) => {
@@ -195,7 +225,13 @@ fn carry_out(d: &mut Dev) {
                 nic::set_link(d.iface, l.is_some());
                 if let Some(l) = &l {
                     let name = String::from_utf8_lossy(&l.ssid).into_owned();
-                    crate::info!("wifi", "wifi{}: connected to \"{name}\" ({}), channel {}", d.radio, justwifi::sta::mac_text(&l.bssid), l.channel);
+                    crate::info!(
+                        "wifi",
+                        "wifi{}: connected to \"{name}\" ({}), channel {}",
+                        d.radio,
+                        justwifi::sta::mac_text(&l.bssid),
+                        l.channel
+                    );
                     // Joined: remember it (with the password the user gave).
                     if let Some(mut k) = d.asked.take() {
                         if k.ssid == l.ssid {
@@ -425,6 +461,15 @@ impl Status {
     }
 }
 
+/// What the lists say when they have no network, in Italian.
+pub fn nothing_heard() -> &'static str {
+    match status().and_then(|s| s.failure) {
+        Some(Failure::SwitchedOff) => "Wi-Fi spento dal tasto del computer",
+        Some(Failure::Card) => "la scheda Wi-Fi si è fermata",
+        _ => "Nessuna rete trovata",
+    }
+}
+
 /// Is there any Wi-Fi radio?
 pub fn present() -> bool {
     !DEVS.lock().is_empty() || !radio::list().is_empty()
@@ -598,10 +643,13 @@ pub fn request(v: &Value) -> Value {
                 ("ssid", Value::string(&s.ssid)),
                 ("channel", Value::Num(s.channel as f64)),
                 ("rssi", Value::Num(s.rssi as f64)),
-                ("address", match crate::net::config(s.iface) {
-                    Some((c, true)) => Value::string(&c.ip.to_string()),
-                    _ => Value::Null,
-                }),
+                (
+                    "address",
+                    match crate::net::config(s.iface) {
+                        Some((c, true)) => Value::string(&c.ip.to_string()),
+                        _ => Value::Null,
+                    }
+                ),
             ]),
         },
         "scan" => {

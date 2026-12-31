@@ -1,0 +1,26 @@
+# MediaTek 802.11ac/n, USB dongles MT7612U, MT7632U, MT7662U and PCI Express
+# cards MT7612E, MT7662E, MT7602E (firmware from
+# system/firmware/mediatek). Not yet tried on hardware. See README.md.
+name        = mt76x2u
+version     = 0.1.0
+class       = network
+description = MediaTek 802.11ac/n Wi-Fi (MT7612, MT7632, MT7662; USB and PCI Express)
+author      = justOS
+match       = pci 14c3:7612
+match       = pci 14c3:7662
+match       = pci 14c3:7602
+match       = usb 0b05:1833
+match       = usb 0b05:17eb
+match       = usb 0b05:180b
+match       = usb 0e8d:7612
+match       = usb 057c:8503
+match       = usb 7392:b711
+match       = usb 0e8d:7632
+match       = usb 0471:2126
+match       = usb 0471:7600
+match       = usb 2c4e:0103
+match       = usb 0846:9014
+match       = usb 0846:9053
+match       = usb 045e:02e6
+match       = usb 045e:02fe
+match       = usb 2357:0137

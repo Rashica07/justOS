@@ -3,6 +3,21 @@
 //! the old target.
 
 use crate::fabs;
+use core::sync::atomic::{AtomicBool, Ordering};
+
+/// Less motion, as the user chose: see [`set_reduced`].
+static REDUCED: AtomicBool = AtomicBool::new(false);
+
+/// With less motion, what moves or changes shape is there at once; only the
+/// fades ([`LINEAR`]) take their time.
+pub fn set_reduced(on: bool) {
+    REDUCED.store(on, Ordering::Relaxed);
+}
+
+/// Is less motion chosen?
+pub fn reduced() -> bool {
+    REDUCED.load(Ordering::Relaxed)
+}
 
 /// A timing curve: a CSS `cubic-bezier(x1, y1, x2, y2)`, or a spring that
 /// goes past its target and settles on it, as glass that is liquid would.
@@ -69,10 +84,14 @@ impl Curve {
     /// Time progress 0..1 to value 0..1 (above 1 for a curve that
     /// overshoots).
     pub fn eval(&self, x: f32) -> f32 {
+        self.eval_for(x, reduced())
+    }
+
+    fn eval_for(&self, x: f32, reduced: bool) -> f32 {
         if x <= 0.0 {
             return 0.0;
         }
-        if x >= 1.0 {
+        if x >= 1.0 || (reduced && *self != LINEAR) {
             return 1.0;
         }
         if self.omega > 0.0 {
@@ -264,6 +283,14 @@ mod tests {
             assert_eq!(c.eval(-1.0), 0.0);
             assert_eq!(c.eval(2.0), 1.0);
         }
+    }
+
+    #[test]
+    fn less_motion_leaves_only_the_fades() {
+        for c in [EASE, MORPH, SPRING, SETTLE] {
+            assert_eq!((c.eval_for(0.0, true), c.eval_for(0.01, true)), (0.0, 1.0));
+        }
+        assert_eq!(LINEAR.eval_for(0.25, true), LINEAR.eval_for(0.25, false));
     }
 
     #[test]

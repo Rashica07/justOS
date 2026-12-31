@@ -1,0 +1,12 @@
+# Intel WiFi Link 5100 and Ultimate N WiFi Link 5300. The firmware is in
+# system/firmware/iwn. The 5150 and 5350 (WiMAX) are not listed: their
+# calibration differs. Not yet tried on hardware. See README.md.
+name        = iwn
+version     = 0.2.3
+class       = network
+description = Intel Wi-Fi card (WiFi Link 5100, 5300)
+author      = justOS
+match       = pci 8086:4232
+match       = pci 8086:4237
+match       = pci 8086:4235
+match       = pci 8086:4236

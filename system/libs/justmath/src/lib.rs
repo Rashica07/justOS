@@ -108,6 +108,7 @@ fn decompose(x: f64) -> (u64, i32) {
     }
 }
 
+#[cfg(any(test, not(all(target_arch = "x86_64", target_feature = "sse2"))))]
 fn isqrt(n: u128) -> u128 {
     if n < 2 {
         return n;
@@ -123,7 +124,27 @@ fn isqrt(n: u128) -> u128 {
 }
 
 /// Correctly rounded.
+#[cfg(all(target_arch = "x86_64", target_feature = "sse2"))]
+#[inline]
 pub fn sqrt(x: f64) -> f64 {
+    use core::arch::x86_64::{_mm_cvtsd_f64, _mm_set_sd, _mm_sqrt_sd};
+    // SAFETY: the processor these programs are built for has SSE2.
+    unsafe {
+        let v = _mm_set_sd(x);
+        _mm_cvtsd_f64(_mm_sqrt_sd(v, v))
+    }
+}
+
+/// Correctly rounded.
+#[cfg(not(all(target_arch = "x86_64", target_feature = "sse2")))]
+pub fn sqrt(x: f64) -> f64 {
+    sqrt_whole(x)
+}
+
+/// [`sqrt`] in whole numbers, for the kernel, which leaves the processor's
+/// numbers with a point to the programs.
+#[cfg(any(test, not(all(target_arch = "x86_64", target_feature = "sse2"))))]
+fn sqrt_whole(x: f64) -> f64 {
     if x.is_nan() || x < 0.0 {
         return f64::NAN;
     }
@@ -635,6 +656,7 @@ mod tests {
             assert_eq!(ceil(x), x.ceil(), "ceil {x}");
             assert_eq!(round(x), x.round(), "round {x}");
             assert_eq!(sqrt(x.abs()), x.abs().sqrt(), "sqrt {x}");
+            assert_eq!(sqrt_whole(x.abs()), x.abs().sqrt(), "sqrt {x}");
             if x > 0.0 {
                 assert!(close(ln(x), x.ln()), "ln {x}: {} {}", ln(x), x.ln());
                 assert!(close(log2(x), x.log2()), "log2 {x}");

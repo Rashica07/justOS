@@ -1,6 +1,6 @@
 # The README's demo (docs/screenshots/demo.gif, made by scripts/demo-gif.py):
 # a new image from power on, the setup assistant, the desktop, the Terminal
-# running a justScript program, the control centre and Firefox. Run with
+# running a justScript program, the control centre and Point. Run with
 # setup=empty and the default 1600x900 screen; one shot a second at boot.
 # No "/" typed: with the Italian keyboard QEMU's slash key is "-".
 shot b00
@@ -127,7 +127,7 @@ key esc
 wait 1
 key ctrl-spc
 wait 1
-type Firefox
+type Point
 key ret
 wait 12
 shot f1

@@ -6,6 +6,9 @@
 //! bit allocation. [`Encoder::encode`] takes one frame's samples,
 //! interleaved, and appends the frame.
 //!
+//! [`msbc`] is the same codec as headsets speak it (HFP's wideband speech),
+//! both ways: the only case that needs a decoder.
+//!
 //! The tests decode what the encoder makes with the decoder the
 //! specification describes and check that the sound comes back.
 
@@ -17,6 +20,8 @@ extern crate alloc;
 extern crate std;
 
 use alloc::vec::Vec;
+
+pub mod msbc;
 
 pub const SYNCWORD: u8 = 0x9C;
 pub const SUBBANDS: usize = 8;
@@ -308,6 +313,8 @@ pub struct Encoder {
     cfg: Config,
     /// The last 80 input samples of each channel, newest first.
     x: [[i32; 80]; 2],
+    /// mSBC's header instead of SBC's.
+    msbc: bool,
 }
 
 impl Encoder {
@@ -320,7 +327,13 @@ impl Encoder {
             _ => 16,
         };
         cfg.bitpool = cfg.bitpool.clamp(2, cfg.max_bitpool());
-        Encoder { cfg, x: [[0; 80]; 2] }
+        Encoder { cfg, x: [[0; 80]; 2], msbc: false }
+    }
+
+    /// The encoder of mSBC: [`msbc::CONFIG`], with its own sync word and
+    /// an empty header.
+    pub fn msbc() -> Encoder {
+        Encoder { cfg: msbc::CONFIG, x: [[0; 80]; 2], msbc: true }
     }
 
     pub fn config(&self) -> &Config {
@@ -406,7 +419,7 @@ impl Encoder {
         allocate(&cfg, &sf, &mut bits);
 
         let start = out.len();
-        out.extend_from_slice(&cfg.header());
+        out.extend_from_slice(&if self.msbc { [msbc::SYNCWORD, 0, 0] } else { cfg.header() });
         out.push(0); // the CRC, below
         let mut w = BitWriter { out, acc: 0, n: 0 };
         if cfg.mode == Mode::JointStereo {

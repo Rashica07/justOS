@@ -278,11 +278,32 @@ pub struct Bss {
     /// Hash-to-element is offered (RSNXE), or required for SAE.
     pub h2e: bool,
     pub wpa1: bool,
-    pub ht: bool,
+    /// What it does of 802.11n, if anything.
+    pub ht: Option<Ht>,
     pub wmm: bool,
     pub rates: Vec<u8>,
     /// When it was last heard (ms).
     pub seen: u64,
+}
+
+/// The 802.11n capabilities of an access point.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Ht {
+    /// The capability information field.
+    pub info: u16,
+    /// The A-MPDU parameters: the longest it takes (bits 0-1, 8 KiB and
+    /// up), the room it needs between frames (bits 2-4).
+    pub ampdu: u8,
+    /// The MCS it receives: 0-7 with one stream, 8-15 with two...
+    pub mcs: [u8; 4],
+}
+
+impl Ht {
+    /// From an HT capabilities element.
+    pub fn parse(d: &[u8]) -> Option<Ht> {
+        let d = d.get(..7)?;
+        Some(Ht { info: u16::from_le_bytes([d[0], d[1]]), ampdu: d[2], mcs: [d[3], d[4], d[5], d[6]] })
+    }
 }
 
 impl Bss {
@@ -346,7 +367,7 @@ pub fn parse_bss(h: &Header, body: &[u8], channel: u8, rssi: i8, now: u64) -> Op
         rsn: None,
         h2e: false,
         wpa1: false,
-        ht: false,
+        ht: None,
         wmm: false,
         rates: Vec::new(),
         seen: now,
@@ -357,12 +378,14 @@ pub fn parse_bss(h: &Header, body: &[u8], channel: u8, rssi: i8, now: u64) -> Op
             IE_RATES | IE_EXT_RATES => b.rates.extend_from_slice(d),
             IE_DS if !d.is_empty() => b.channel = d[0],
             IE_HT_OP if !d.is_empty() => b.channel = d[0],
-            IE_HT_CAP => b.ht = true,
+            IE_HT_CAP => b.ht = Ht::parse(d),
             IE_RSN => b.rsn = Rsn::parse(d),
             // Extended RSN capabilities: bit 5, SAE hash-to-element.
             IE_RSNX if !d.is_empty() => b.h2e = d[0] & 0x20 != 0,
             IE_VENDOR if d.len() >= 4 && d[..4] == [0x00, 0x50, 0xF2, 0x01] => b.wpa1 = true,
-            IE_VENDOR if d.len() >= 5 && d[..5] == [0x00, 0x50, 0xF2, 0x02, 0x00] => b.wmm = true,
+            // WMM: the information element (0) or, as beacons carry it, the
+            // parameter element (1).
+            IE_VENDOR if d.len() >= 5 && d[..4] == [0x00, 0x50, 0xF2, 0x02] && d[4] <= 1 => b.wmm = true,
             _ => {}
         }
     }
@@ -381,22 +404,25 @@ pub fn rates(channel: u8) -> (&'static [u8], &'static [u8]) {
     }
 }
 
-/// HT capabilities: 20 MHz, short guard interval, MCS 0-15 (two streams).
-pub fn ht_capabilities() -> [u8; 26] {
+/// HT capabilities: 20 MHz, short guard interval, MCS 0-15 (two streams) or
+/// 0-7 for a card with one antenna.
+pub fn ht_capabilities(one_stream: bool) -> [u8; 26] {
     let mut d = [0u8; 26];
     // Capability info: SM power save disabled (bits 2-3 = 3), short GI 20
     // MHz (bit 5), RX STBC one stream (bit 8).
     d[0..2].copy_from_slice(&(0x000C_u16 | 1 << 5 | 1 << 8).to_le_bytes());
     d[2] = 0x17; // A-MPDU: 64 KiB, 8 us spacing
     d[3] = 0xFF; // MCS 0-7
-    d[4] = 0xFF; // MCS 8-15
+    if !one_stream {
+        d[4] = 0xFF; // MCS 8-15
+    }
     d
 }
 
 /// The WMM information element of a station (no U-APSD).
 pub const WMM_INFO: [u8; 7] = [0x00, 0x50, 0xF2, 0x02, 0x00, 0x01, 0x00];
 
-pub fn probe_request(sa: &Mac, seq: u16, ssid: &[u8], channel: u8) -> Vec<u8> {
+pub fn probe_request(sa: &Mac, seq: u16, ssid: &[u8], channel: u8, one_stream: bool) -> Vec<u8> {
     let mut f = mgmt_header(PROBE_REQ, &BROADCAST, sa, &BROADCAST, seq);
     push_element(&mut f, IE_SSID, ssid);
     let (r, x) = rates(channel);
@@ -404,7 +430,7 @@ pub fn probe_request(sa: &Mac, seq: u16, ssid: &[u8], channel: u8) -> Vec<u8> {
     if !x.is_empty() {
         push_element(&mut f, IE_EXT_RATES, x);
     }
-    push_element(&mut f, IE_HT_CAP, &ht_capabilities());
+    push_element(&mut f, IE_HT_CAP, &ht_capabilities(one_stream));
     f
 }
 
@@ -420,7 +446,7 @@ pub fn auth(da: &Mac, sa: &Mac, seq: u16, alg: u16, tseq: u16, status: u16, rest
 }
 
 /// An association request for `bss`, with our RSN element if secured.
-pub fn assoc_request(bss: &Bss, sa: &Mac, seq: u16, rsn: Option<&[u8]>, rsnx: bool) -> Vec<u8> {
+pub fn assoc_request(bss: &Bss, sa: &Mac, seq: u16, rsn: Option<&[u8]>, rsnx: bool, one_stream: bool) -> Vec<u8> {
     let mut f = mgmt_header(ASSOC_REQ, &bss.bssid, sa, &bss.bssid, seq);
     // Capability: ESS, short preamble, short slot time (and privacy).
     let mut cap: u16 = 0x0001 | 0x0020 | 0x0400;
@@ -438,8 +464,8 @@ pub fn assoc_request(bss: &Bss, sa: &Mac, seq: u16, rsn: Option<&[u8]>, rsnx: bo
     if let Some(rsn) = rsn {
         push_element(&mut f, IE_RSN, rsn);
     }
-    if bss.ht {
-        push_element(&mut f, IE_HT_CAP, &ht_capabilities());
+    if bss.ht.is_some() && bss.wmm {
+        push_element(&mut f, IE_HT_CAP, &ht_capabilities(one_stream));
     }
     if rsnx {
         push_element(&mut f, IE_RSNX, &[0x20]);

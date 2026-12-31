@@ -1,4 +1,5 @@
-//! Pictures: PNG, JPEG (baseline and progressive) and GIF into canvases.
+//! Pictures: PNG, JPEG (baseline and progressive), GIF, WebP and SVG into
+//! canvases.
 //! The desktop draws the icons of Linux programs (PNG files named by their
 //! .desktop files) with them. Cameras send YUV pictures ([`yuv`]) and
 //! Motion JPEG (JPEG frames without Huffman tables, which [`decode`] fills
@@ -12,11 +13,16 @@ mod gif;
 mod jpeg;
 mod jpeg_enc;
 mod png;
+pub mod svg;
+mod webp;
 pub mod yuv;
 
 pub use jpeg_enc::encode as encode_jpeg;
+pub use png::encode as encode_png;
 
 use justgfx::Canvas;
+
+pub mod edit;
 
 /// The largest picture we decode, in pixels (larger ones would take too
 /// much memory for what a window shows).
@@ -30,6 +36,10 @@ pub fn decode(data: &[u8]) -> Option<Canvas> {
         jpeg::decode(data)
     } else if data.starts_with(b"GIF8") {
         gif::decode(data)
+    } else if data.starts_with(b"RIFF") && data.get(8..12) == Some(b"WEBP") {
+        webp::decode(data)
+    } else if svg::sniff(data) {
+        svg::decode(data)
     } else {
         None
     }

@@ -1,0 +1,16 @@
+[package]
+name = "justext"
+description = "ext2, ext3 and ext4 for justOS, read only: the disks of Linux computers (no_std)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+[dependencies]
+justfs.workspace = true
+
+[dev-dependencies]
+justzip.workspace = true
+
+[lints]
+workspace = true

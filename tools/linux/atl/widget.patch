@@ -1,0 +1,664 @@
+diff --git a/src/api-impl/android/appwidget/AppWidgetManager.java b/src/api-impl/android/appwidget/AppWidgetManager.java
+index 782f6dc..52e1543 100644
+--- a/src/api-impl/android/appwidget/AppWidgetManager.java
++++ b/src/api-impl/android/appwidget/AppWidgetManager.java
+@@ -1,19 +1,277 @@
+ package android.appwidget;
+ 
++import android.app.PendingIntent;
++import android.atl.ATLLoadedApp;
++import android.content.BroadcastReceiver;
+ import android.content.ComponentName;
+ import android.content.Context;
++import android.content.Intent;
++import android.content.pm.PackageParser;
++import android.content.res.XmlResourceParser;
++import android.os.Bundle;
++import android.os.Handler;
++import android.os.Looper;
++import android.util.Slog;
++import android.widget.RemoteViews;
++import java.io.File;
++import java.io.FileOutputStream;
++import java.util.ArrayList;
++import java.util.Collections;
++import java.util.List;
++import org.xmlpull.v1.XmlPullParser;
+ 
++/**
++ * The widget of an app on justOS's desktop: the first the app declares.
++ * What the app gives with updateAppWidget is written, as text, to the file
++ * the desktop draws widgets from (its name in $JUSTOS_WIDGET, docs/widget.md
++ * in justOS). It is updated while the app is open; after that the file, and
++ * the widget, stay as they were.
++ */
+ public class AppWidgetManager {
++	private static final String TAG = "AppWidgetManager";
++
++	public static final String ACTION_APPWIDGET_UPDATE = "android.appwidget.action.APPWIDGET_UPDATE";
++	public static final String ACTION_APPWIDGET_ENABLED = "android.appwidget.action.APPWIDGET_ENABLED";
++	public static final String ACTION_APPWIDGET_DISABLED = "android.appwidget.action.APPWIDGET_DISABLED";
++	public static final String ACTION_APPWIDGET_DELETED = "android.appwidget.action.APPWIDGET_DELETED";
++	public static final String ACTION_APPWIDGET_OPTIONS_CHANGED = "android.appwidget.action.APPWIDGET_UPDATE_OPTIONS";
++	public static final String ACTION_APPWIDGET_CONFIGURE = "android.appwidget.action.APPWIDGET_CONFIGURE";
++	public static final String ACTION_APPWIDGET_PICK = "android.appwidget.action.APPWIDGET_PICK";
++	public static final String EXTRA_APPWIDGET_ID = "appWidgetId";
++	public static final String EXTRA_APPWIDGET_IDS = "appWidgetIds";
++	public static final String EXTRA_APPWIDGET_OPTIONS = "appWidgetOptions";
++	public static final String EXTRA_APPWIDGET_PROVIDER = "appWidgetProvider";
++	public static final String META_DATA_APPWIDGET_PROVIDER = "android.appwidget.provider";
++	public static final String OPTION_APPWIDGET_MIN_WIDTH = "appWidgetMinWidth";
++	public static final String OPTION_APPWIDGET_MIN_HEIGHT = "appWidgetMinHeight";
++	public static final String OPTION_APPWIDGET_MAX_WIDTH = "appWidgetMaxWidth";
++	public static final String OPTION_APPWIDGET_MAX_HEIGHT = "appWidgetMaxHeight";
++	public static final int INVALID_APPWIDGET_ID = 0;
++
++	/** The only widget there is. */
++	private static final int ID = 1;
++	private static final int MAX_LINES = 6;
++	private static final long HALF_HOUR = 30 * 60 * 1000;
++
++	private static final AppWidgetManager instance = new AppWidgetManager();
++	private static AppWidgetProviderInfo info;
++	private static RemoteViews shown;
++	private static Handler handler;
++	private static boolean ticking;
+ 
+ 	public static AppWidgetManager getInstance(Context context) {
+-		return new AppWidgetManager();
++		return instance;
++	}
++
++	/** Called as the app is made: its widget starts once the app has. */
++	public static void start() {
++		if (System.getenv("JUSTOS_WIDGET") == null)
++			return;
++		handler = new Handler(Looper.getMainLooper());
++		handler.post(new Runnable() {
++			@Override
++			public void run() {
++				try {
++					begin();
++				} catch (Throwable e) {
++					Slog.e(TAG, "the app's widget did not start", e);
++				}
++			}
++		});
++	}
++
++	private static Context app() {
++		return ATLLoadedApp.getPrimaryApplication().getApplication();
++	}
++
++	private static void begin() throws Exception {
++		for (PackageParser.Activity receiver : ATLLoadedApp.getPrimaryApplication().pkg.receivers) {
++			int xml = receiver.metaData == null ? 0 : receiver.metaData.getInt(META_DATA_APPWIDGET_PROVIDER, 0);
++			if (xml == 0)
++				continue;
++			info = read(xml, receiver.className);
++			break;
++		}
++		if (info == null)
++			return;
++		if (info.initialLayout != 0) {
++			shown = new RemoteViews(app().getPackageName(), info.initialLayout);
++			publish();
++		}
++		send(ACTION_APPWIDGET_ENABLED);
++		update();
++	}
++
++	private static AppWidgetProviderInfo read(int xml, String className) throws Exception {
++		AppWidgetProviderInfo i = new AppWidgetProviderInfo();
++		i.provider = new ComponentName(app().getPackageName(), className);
++		XmlResourceParser p = app().getResources().getXml(xml);
++		String ns = "http://schemas.android.com/apk/res/android";
++		for (int type = p.next(); type != XmlPullParser.END_DOCUMENT; type = p.next()) {
++			if (type == XmlPullParser.START_TAG && "appwidget-provider".equals(p.getName())) {
++				i.initialLayout = p.getAttributeResourceValue(ns, "initialLayout", 0);
++				int period = p.getAttributeResourceValue(ns, "updatePeriodMillis", 0);
++				i.updatePeriodMillis = period != 0 ? app().getResources().getInteger(period) : p.getAttributeIntValue(ns, "updatePeriodMillis", 0);
++			}
++		}
++		p.close();
++		return i;
++	}
++
++	private static void update() {
++		send(ACTION_APPWIDGET_UPDATE);
++		if (info.updatePeriodMillis > 0) {
++			handler.postDelayed(new Runnable() {
++				@Override
++				public void run() {
++					update();
++				}
++			}, Math.max(info.updatePeriodMillis, HALF_HOUR));
++		}
++	}
++
++	private static void send(String action) {
++		try {
++			Class<?> cls = ATLLoadedApp.getPrimaryApplication().loadClass(info.provider.getClassName());
++			Intent intent = new Intent(action);
++			intent.setComponent(info.provider);
++			intent.putExtra(EXTRA_APPWIDGET_IDS, new int[] {ID});
++			((BroadcastReceiver)cls.newInstance()).onReceive(app(), intent);
++		} catch (Throwable e) {
++			Slog.e(TAG, "the app's widget failed", e);
++		}
++	}
++
++	private static boolean mine(int[] ids) {
++		for (int id : ids) {
++			if (id == ID)
++				return info != null;
++		}
++		return false;
+ 	}
+ 
+ 	public int[] getAppWidgetIds(ComponentName provider) {
+-		return new int[0];
++		boolean is = info != null && provider != null && info.provider.getClassName().equals(provider.getClassName());
++		return is ? new int[] {ID} : new int[0];
++	}
++
++	public void updateAppWidget(int[] appWidgetIds, RemoteViews views) {
++		if (views != null && mine(appWidgetIds)) {
++			shown = new RemoteViews(views);
++			publish();
++		}
++	}
++
++	public void updateAppWidget(int appWidgetId, RemoteViews views) {
++		updateAppWidget(new int[] {appWidgetId}, views);
++	}
++
++	public void updateAppWidget(ComponentName provider, RemoteViews views) {
++		updateAppWidget(getAppWidgetIds(provider), views);
++	}
++
++	public void partiallyUpdateAppWidget(int[] appWidgetIds, RemoteViews views) {
++		if (views == null || !mine(appWidgetIds) || shown == null)
++			return;
++		shown.merge(views);
++		publish();
++	}
++
++	public void partiallyUpdateAppWidget(int appWidgetId, RemoteViews views) {
++		partiallyUpdateAppWidget(new int[] {appWidgetId}, views);
++	}
++
++	/** Writes the widget as the desktop reads it. */
++	private static synchronized void publish() {
++		RemoteViews.Description d = new RemoteViews.Description();
++		shown.describe(app(), d);
++		// The largest text is the value; the first other one its caption.
++		int big = -1;
++		for (int i = 0; i < d.texts.size(); i++) {
++			if (big < 0 || d.sizes.get(i) > d.sizes.get(big))
++				big = i;
++		}
++		StringBuilder s = new StringBuilder("{\"icon\":\"smartphone\",\"accent\":\"#3DDC84\"");
++		s.append(",\"title\":").append(quote(app().getPackageManager().getApplicationLabel(app().getApplicationInfo())));
++		if (big >= 0)
++			s.append(",\"value\":").append(quote(d.texts.get(big)));
++		if (d.progress >= 0)
++			s.append(",\"progress\":").append(d.progress);
++		int n = 0;
++		for (int i = 0; i < d.texts.size() && n <= MAX_LINES; i++) {
++			if (i == big)
++				continue;
++			s.append(n == 0 ? ",\"caption\":" : n == 1 ? ",\"lines\":[" : ",").append(quote(d.texts.get(i)));
++			n++;
++		}
++		s.append(n > 1 ? "]}" : "}");
++		File file = new File(System.getenv("JUSTOS_WIDGET"));
++		File part = new File(file.getPath() + ".part");
++		file.getParentFile().mkdirs();
++		try (FileOutputStream out = new FileOutputStream(part)) {
++			out.write(s.toString().getBytes("UTF-8"));
++		} catch (Exception e) {
++			Slog.e(TAG, "cannot write " + part, e);
++			return;
++		}
++		part.renameTo(file);
++		if (d.clock && !ticking) {
++			ticking = true;
++			handler.postDelayed(new Runnable() {
++				@Override
++				public void run() {
++					ticking = false;
++					publish();
++				}
++			}, 60000 - System.currentTimeMillis() % 60000);
++		}
++	}
++
++	private static String quote(CharSequence text) {
++		StringBuilder s = new StringBuilder("\"");
++		String t = text == null ? "" : text.toString();
++		for (int i = 0; i < t.length(); i++) {
++			char c = t.charAt(i);
++			if (c == '"' || c == '\\')
++				s.append('\\').append(c);
++			else
++				s.append(c < ' ' ? ' ' : c);
++		}
++		return s.append('"').toString();
+ 	}
+ 
+ 	public void notifyAppWidgetViewDataChanged(int appWidgetId, int viewId) {}
+ 
+ 	public void notifyAppWidgetViewDataChanged(int[] appWidgetIds, int viewId) {}
++
++	public AppWidgetProviderInfo getAppWidgetInfo(int appWidgetId) {
++		return appWidgetId == ID ? info : null;
++	}
++
++	public List<AppWidgetProviderInfo> getInstalledProviders() {
++		return info == null ? Collections.<AppWidgetProviderInfo>emptyList() : new ArrayList<>(Collections.singletonList(info));
++	}
++
++	public Bundle getAppWidgetOptions(int appWidgetId) {
++		Bundle b = new Bundle();
++		b.putInt(OPTION_APPWIDGET_MIN_WIDTH, 312);
++		b.putInt(OPTION_APPWIDGET_MAX_WIDTH, 312);
++		b.putInt(OPTION_APPWIDGET_MIN_HEIGHT, 148);
++		b.putInt(OPTION_APPWIDGET_MAX_HEIGHT, 312);
++		return b;
++	}
++
++	public void updateAppWidgetOptions(int appWidgetId, Bundle options) {}
++
++	public boolean bindAppWidgetIdIfAllowed(int appWidgetId, ComponentName provider) {
++		return false;
++	}
++
++	public boolean isRequestPinAppWidgetSupported() {
++		return false;
++	}
++
++	public boolean requestPinAppWidget(ComponentName provider, Bundle extras, PendingIntent successCallback) {
++		return false;
++	}
+ }
+diff --git a/src/api-impl/android/appwidget/AppWidgetProvider.java b/src/api-impl/android/appwidget/AppWidgetProvider.java
+index 00d9451..b698414 100644
+--- a/src/api-impl/android/appwidget/AppWidgetProvider.java
++++ b/src/api-impl/android/appwidget/AppWidgetProvider.java
+@@ -3,12 +3,29 @@ package android.appwidget;
+ import android.content.BroadcastReceiver;
+ import android.content.Context;
+ import android.content.Intent;
+-import android.util.Slog;
++import android.os.Bundle;
+ 
+ public class AppWidgetProvider extends BroadcastReceiver {
+ 
+ 	@Override
+ 	public void onReceive(Context context, Intent intent) {
+-		Slog.i("AppWidgetProvider", "onReceive(" + intent + ") called");
++		String action = intent.getAction();
++		int[] ids = intent.getIntArrayExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS);
++		if (AppWidgetManager.ACTION_APPWIDGET_ENABLED.equals(action))
++			onEnabled(context);
++		else if (AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(action) && ids != null && ids.length > 0)
++			onUpdate(context, AppWidgetManager.getInstance(context), ids);
+ 	}
++
++	public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {}
++
++	public void onAppWidgetOptionsChanged(Context context, AppWidgetManager appWidgetManager, int appWidgetId, Bundle newOptions) {}
++
++	public void onDeleted(Context context, int[] appWidgetIds) {}
++
++	public void onEnabled(Context context) {}
++
++	public void onDisabled(Context context) {}
++
++	public void onRestored(Context context, int[] oldWidgetIds, int[] newWidgetIds) {}
+ }
+diff --git a/src/api-impl/android/appwidget/AppWidgetProviderInfo.java b/src/api-impl/android/appwidget/AppWidgetProviderInfo.java
+new file mode 100644
+index 0000000..a87481e
+--- /dev/null
++++ b/src/api-impl/android/appwidget/AppWidgetProviderInfo.java
+@@ -0,0 +1,14 @@
++package android.appwidget;
++
++import android.content.ComponentName;
++
++/** What an app declares of a widget of its own (res/xml, appwidget-provider). */
++public class AppWidgetProviderInfo {
++	public ComponentName provider;
++	public int minWidth, minHeight, minResizeWidth, minResizeHeight;
++	public int updatePeriodMillis;
++	public int initialLayout, initialKeyguardLayout;
++	public ComponentName configure;
++	public String label;
++	public int icon, previewImage, autoAdvanceViewId, resizeMode, widgetCategory = 1, widgetFeatures;
++}
+diff --git a/src/api-impl/android/content/Context.java b/src/api-impl/android/content/Context.java
+index f6fdcc2..7fc710e 100644
+--- a/src/api-impl/android/content/Context.java
++++ b/src/api-impl/android/content/Context.java
+@@ -149,6 +149,7 @@ public abstract class Context {
+ 		Application application = ATLLoadedApp.getPrimaryApplication().getApplication();
+ 		application.native_window = native_window;
+ 		this_application = application;
++		android.appwidget.AppWidgetManager.start();
+ 		return application;
+ 	}
+ 
+diff --git a/src/api-impl/android/widget/RemoteViews.java b/src/api-impl/android/widget/RemoteViews.java
+index e507511..0ce48ff 100644
+--- a/src/api-impl/android/widget/RemoteViews.java
++++ b/src/api-impl/android/widget/RemoteViews.java
+@@ -2,39 +2,282 @@ package android.widget;
+ 
+ import android.app.PendingIntent;
+ import android.content.Context;
++import android.content.Intent;
++import android.content.res.ColorStateList;
++import android.content.res.Resources;
++import android.content.res.TypedArray;
++import android.content.res.XmlResourceParser;
+ import android.graphics.Bitmap;
++import android.graphics.drawable.Icon;
++import android.net.Uri;
++import android.os.Bundle;
++import android.os.Parcelable;
++import android.util.SizeF;
++import android.util.TypedValue;
+ import android.view.View;
+ import android.view.ViewGroup;
++import java.util.ArrayList;
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++import org.xmlpull.v1.XmlPullParser;
+ 
+-public class RemoteViews {
++/**
++ * What an app wants its widget to show. The changes are kept by view, and
++ * {@link #describe} reads the layout with them: its texts and progress, for
++ * the desktop, which draws the widget in its own style.
++ */
++public class RemoteViews implements Parcelable {
+ 
+-	public RemoteViews(String packageName, int layoutId) {}
++	/** What a widget says: its texts in order, with their sizes. */
++	public static class Description {
++		public final List<String> texts = new ArrayList<>();
++		public final List<Float> sizes = new ArrayList<>();
++		/** 0 to 1; less than 0 when there is no bar. */
++		public float progress = -1;
++		/** It has a clock: it changes every minute by itself. */
++		public boolean clock;
++	}
++
++	private static final String TEXT = "text", MAX = "max", PROGRESS = "progress", VISIBILITY = "visibility", TEXT_SIZE = "textSize", CLEARED = "cleared";
++	// Sorted, as obtainStyledAttributes wants them.
++	private static final int[] ATTRS = {
++	    android.R.attr.textSize, android.R.attr.id, android.R.attr.visibility,
++	    android.R.attr.max, android.R.attr.progress, android.R.attr.text};
++
++	private final String packageName;
++	private final int layoutId;
++	private final Map<Integer, Map<String, Object>> changes = new HashMap<>();
++	private final Map<Integer, List<RemoteViews>> children = new HashMap<>();
++
++	public RemoteViews(String packageName, int layoutId) {
++		this.packageName = packageName;
++		this.layoutId = layoutId;
++	}
++
++	public RemoteViews(String packageName, int layoutId, int viewId) {
++		this(packageName, layoutId);
++	}
++
++	public RemoteViews(RemoteViews src) {
++		this(src.packageName, src.layoutId);
++		merge(src);
++	}
++
++	public RemoteViews(RemoteViews landscape, RemoteViews portrait) {
++		this(landscape);
++	}
++
++	/** One for each size: the largest, which says the most. */
++	public RemoteViews(Map<SizeF, RemoteViews> remoteViews) {
++		this(largest(remoteViews));
++	}
++
++	private static RemoteViews largest(Map<SizeF, RemoteViews> all) {
++		RemoteViews best = null;
++		float area = -1;
++		for (Map.Entry<SizeF, RemoteViews> e : all.entrySet()) {
++			float a = e.getKey().getWidth() * e.getKey().getHeight();
++			if (a > area) {
++				area = a;
++				best = e.getValue();
++			}
++		}
++		return best;
++	}
++
++	/** The changes of `other` over these (a partial update). */
++	public void merge(RemoteViews other) {
++		for (Map.Entry<Integer, Map<String, Object>> e : other.changes.entrySet())
++			of(e.getKey()).putAll(e.getValue());
++		for (Map.Entry<Integer, List<RemoteViews>> e : other.children.entrySet()) {
++			if (Boolean.TRUE.equals(other.of(e.getKey()).get(CLEARED)) || !children.containsKey(e.getKey()))
++				children.put(e.getKey(), new ArrayList<RemoteViews>());
++			children.get(e.getKey()).addAll(e.getValue());
++		}
++	}
++
++	private Map<String, Object> of(int viewId) {
++		Map<String, Object> m = changes.get(viewId);
++		if (m == null) {
++			m = new HashMap<>();
++			changes.put(viewId, m);
++		}
++		return m;
++	}
++
++	public void describe(Context context, Description out) {
++		try {
++			Resources res = context.getResources();
++			Resources.Theme theme = res.newTheme();
++			read(context, res, theme, layoutId, out, 0);
++		} catch (Exception e) {
++			e.printStackTrace();
++		}
++	}
++
++	private void read(Context context, Resources res, Resources.Theme theme, int layout, Description out, int nested) throws Exception {
++		XmlResourceParser parser = res.getLayout(layout);
++		try {
++			int gone = -1; // the depth of the view not shown we are in
++			for (int type = parser.next(); type != XmlPullParser.END_DOCUMENT; type = parser.next()) {
++				if (type == XmlPullParser.END_TAG && parser.getDepth() == gone)
++					gone = -1;
++				if (type != XmlPullParser.START_TAG || gone >= 0)
++					continue;
++				String tag = parser.getName();
++				if ("include".equals(tag)) {
++					int other = parser.getAttributeResourceValue(null, "layout", 0);
++					if (other != 0 && nested < 8)
++						read(context, res, theme, other, out, nested + 1);
++					continue;
++				}
++				TypedArray a = theme.obtainStyledAttributes(parser, ATTRS, 0, 0);
++				float size = a.getDimension(0, 14 * res.getDisplayMetrics().scaledDensity);
++				int id = a.getResourceId(1, 0);
++				int visibility = a.getInt(2, 0) == 0 ? View.VISIBLE : View.GONE;
++				int max = a.getInt(3, 100), progress = a.getInt(4, 0);
++				CharSequence text = a.getText(5);
++				a.recycle();
++				Map<String, Object> m = changes.get(id);
++				if (id == 0 || m == null)
++					m = new HashMap<>();
++				if (m.containsKey(VISIBILITY))
++					visibility = (Integer)m.get(VISIBILITY);
++				if (visibility != View.VISIBLE) {
++					gone = parser.getDepth();
++					continue;
++				}
++				if (m.containsKey(TEXT))
++					text = (CharSequence)m.get(TEXT);
++				if (m.containsKey(TEXT_SIZE))
++					size = (Float)m.get(TEXT_SIZE);
++				if ("TextClock".equals(tag) || "AnalogClock".equals(tag) || "DigitalClock".equals(tag)) {
++					text = android.text.format.DateFormat.format("HH:mm", new java.util.Date());
++					out.clock = true;
++				}
++				if ("ProgressBar".equals(tag) && (m.containsKey(PROGRESS) || progress > 0)) {
++					if (m.containsKey(MAX))
++						max = (Integer)m.get(MAX);
++					if (m.containsKey(PROGRESS))
++						progress = (Integer)m.get(PROGRESS);
++					if (max > 0)
++						out.progress = Math.max(0, Math.min(1, (float)progress / max));
++				} else if (text != null && text.toString().trim().length() > 0) {
++					out.texts.add(text.toString().trim());
++					out.sizes.add(size);
++				}
++				if (id != 0 && children.containsKey(id) && nested < 8) {
++					for (RemoteViews child : children.get(id))
++						child.read(context, res, theme, child.layoutId, out, nested + 1);
++				}
++			}
++		} finally {
++			parser.close();
++		}
++	}
++
++	public String getPackage() {
++		return packageName;
++	}
++
++	public int getLayoutId() {
++		return layoutId;
++	}
+ 
+ 	public View apply(Context context, ViewGroup parent) {
+ 		return null;
+ 	}
+ 
+-	public void setProgressBar(int viewId, int max, int progress, boolean indeterminate) {}
++	public void reapply(Context context, View v) {}
+ 
+-	public void setTextViewText(int viewId, CharSequence text) {}
++	public void setProgressBar(int viewId, int max, int progress, boolean indeterminate) {
++		if (!indeterminate) {
++			of(viewId).put(MAX, max);
++			of(viewId).put(PROGRESS, progress);
++		}
++	}
+ 
+-	public void setImageViewResource(int viewId, int resId) {}
++	public void setTextViewText(int viewId, CharSequence text) {
++		of(viewId).put(TEXT, text);
++	}
+ 
+-	public void setContentDescription(int viewId, CharSequence text) {}
++	public void setTextViewTextSize(int viewId, int units, float size) {
++		of(viewId).put(TEXT_SIZE, TypedValue.applyDimension(units, size, Resources.getSystem().getDisplayMetrics()));
++	}
+ 
+-	public void setOnClickPendingIntent(int viewId, PendingIntent pendingIntent) {}
++	public void setViewVisibility(int viewId, int visibility) {
++		of(viewId).put(VISIBILITY, visibility);
++	}
+ 
+-	public void setViewVisibility(int viewId, int visibility) {}
++	public void setCharSequence(int viewId, String methodName, CharSequence value) {
++		if ("setText".equals(methodName))
++			setTextViewText(viewId, value);
++	}
+ 
+-	public void setImageViewBitmap(int viewId, Bitmap bitmap) {}
++	public void setString(int viewId, String methodName, String value) {
++		setCharSequence(viewId, methodName, value);
++	}
+ 
+-	public void removeAllViews(int viewId) {}
++	public void setInt(int viewId, String methodName, int value) {
++		if ("setMax".equals(methodName))
++			of(viewId).put(MAX, value);
++		else if ("setProgress".equals(methodName))
++			of(viewId).put(PROGRESS, value);
++		else if ("setVisibility".equals(methodName))
++			setViewVisibility(viewId, value);
++	}
+ 
+-	public RemoteViews clone() {
+-		return new RemoteViews(null, 0);
++	public void addView(int viewId, RemoteViews child) {
++		if (!children.containsKey(viewId))
++			children.put(viewId, new ArrayList<RemoteViews>());
++		children.get(viewId).add(child);
+ 	}
+ 
+-	public void addView(int viewId, RemoteViews child) {}
++	public void removeAllViews(int viewId) {
++		children.put(viewId, new ArrayList<RemoteViews>());
++		of(viewId).put(CLEARED, true);
++	}
+ 
++	public RemoteViews clone() {
++		return new RemoteViews(this);
++	}
++
++	// What the desktop does not show: pictures, colours, places, lists and
++	// the clicks on single views (a click opens the app).
++	public void setImageViewResource(int viewId, int resId) {}
++	public void setImageViewBitmap(int viewId, Bitmap bitmap) {}
++	public void setImageViewUri(int viewId, Uri uri) {}
++	public void setImageViewIcon(int viewId, Icon icon) {}
++	public void setContentDescription(int viewId, CharSequence text) {}
++	public void setOnClickPendingIntent(int viewId, PendingIntent pendingIntent) {}
++	public void setPendingIntentTemplate(int viewId, PendingIntent pendingIntent) {}
++	public void setOnClickFillInIntent(int viewId, Intent intent) {}
+ 	public void setViewPadding(int viewId, int left, int top, int right, int bottom) {}
++	public void setTextColor(int viewId, int color) {}
++	public void setTextViewCompoundDrawables(int viewId, int left, int top, int right, int bottom) {}
++	public void setTextViewCompoundDrawablesRelative(int viewId, int start, int top, int end, int bottom) {}
++	public void setChronometer(int viewId, long base, String format, boolean started) {}
++	public void setRemoteAdapter(int viewId, Intent intent) {}
++	public void setRemoteAdapter(int appWidgetId, int viewId, Intent intent) {}
++	public void setEmptyView(int viewId, int emptyViewId) {}
++	public void setScrollPosition(int viewId, int position) {}
++	public void setDisplayedChild(int viewId, int childIndex) {}
++	public void showNext(int viewId) {}
++	public void showPrevious(int viewId) {}
++	public void setBoolean(int viewId, String methodName, boolean value) {}
++	public void setFloat(int viewId, String methodName, float value) {}
++	public void setLong(int viewId, String methodName, long value) {}
++	public void setUri(int viewId, String methodName, Uri value) {}
++	public void setBitmap(int viewId, String methodName, Bitmap value) {}
++	public void setBundle(int viewId, String methodName, Bundle value) {}
++	public void setIntent(int viewId, String methodName, Intent value) {}
++	public void setIcon(int viewId, String methodName, Icon value) {}
++	public void setColorInt(int viewId, String methodName, int notNight, int night) {}
++	public void setColorStateList(int viewId, String methodName, ColorStateList value) {}
++	public void setViewLayoutWidth(int viewId, float width, int units) {}
++	public void setViewLayoutHeight(int viewId, float height, int units) {}
++	public void setViewLayoutMargin(int viewId, int type, float value, int units) {}
++	public void setViewOutlinePreferredRadius(int viewId, float radius, int units) {}
++	public void setLightBackgroundLayoutId(int layoutId) {}
+ }
+diff --git a/src/api-impl/meson.build b/src/api-impl/meson.build
+index b4fbe7e..e294ed3 100644
+--- a/src/api-impl/meson.build
++++ b/src/api-impl/meson.build
+@@ -86,6 +86,7 @@ srcs = [
+ 	'android/app/usage/UsageStatsManager.java',
+ 	'android/appwidget/AppWidgetManager.java',
+ 	'android/appwidget/AppWidgetProvider.java',
++	'android/appwidget/AppWidgetProviderInfo.java',
+ 	'android/atl/ATLGStub.java',
+ 	'android/atl/ATLKeyboardDialog.java',
+ 	'android/atl/ATLKeyboardViewer.java',

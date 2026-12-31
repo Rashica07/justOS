@@ -287,6 +287,32 @@ pub fn brand(out: &mut [u8; 48]) -> &str {
     core::str::from_utf8(&out[..len]).unwrap_or("unknown CPU").trim()
 }
 
+/// Whether pages can be marked not executable ([`crate::mem::paging::NO_EXEC`]).
+pub fn has_nx() -> bool {
+    cpuid(0x8000_0000, 0).eax >= 0x8000_0001 && cpuid(0x8000_0001, 0).edx & (1 << 20) != 0
+}
+
+/// Whether ring 0 can be kept from running programs' pages (SMEP).
+pub fn has_smep() -> bool {
+    cpuid(0, 0).eax >= 7 && cpuid(7, 0).ebx & (1 << 7) != 0
+}
+
+/// Turns on what keeps a bug in the kernel from running as code what is
+/// only data, or what a program wrote: no-execute pages (EFER.NXE) and SMEP
+/// (CR4.SMEP). Every processor, before it loads the kernel's page tables.
+pub fn enable_protections() {
+    if has_nx() {
+        // SAFETY: ring 0; EFER.NXE exists as CPUID said and only gives bit
+        // 63 of page table entries its meaning.
+        unsafe { wrmsr(0xC000_0080, rdmsr(0xC000_0080) | (1 << 11)) };
+    }
+    if has_smep() {
+        // SAFETY: ring 0; CR4.SMEP exists as CPUID said, and the kernel
+        // never runs code from a page mapped for user access.
+        unsafe { write_cr4(read_cr4() | (1 << 20)) };
+    }
+}
+
 /// Enables the SSE unit so SSE/SSE2 instructions work. Programs built for a
 /// standard x86-64 target (every Linux or Windows program, and much C code)
 /// use them from the first instructions; without this they fault with an

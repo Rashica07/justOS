@@ -65,6 +65,8 @@ pub enum Event {
     Key(KeyEvent),
     /// The wheel: positive is down.
     Scroll(i32),
+    /// The horizontal wheel: positive is right.
+    HScroll(i32),
     /// The window got a new size (the canvas already has it).
     Resize {
         w: i32,
@@ -120,6 +122,15 @@ pub fn fonts() -> justrt::Result<&'static Fonts> {
         ATLAS = Some(data);
         FONTS = Some(f);
     }
+    fn file(path: &str) -> Option<alloc::vec::Vec<u8>> {
+        justrt::fs::read(&alloc::format!("sys:{path}")).ok()
+    }
+    justkit::letters::PERSIAN.extra.on_need(|| {
+        justkit::letters::PERSIAN.load(file);
+    });
+    justkit::letters::OTHERS.extra.on_need(|| {
+        justkit::letters::OTHERS.load(file);
+    });
     Ok(f)
 }
 
@@ -232,6 +243,12 @@ impl Window {
         call(sys::WIN_MENU, self.handle, text.as_ptr() as u64, text.len() as u64, 0, 0);
     }
 
+    /// The whole screen for the content, without the title row, or back. An
+    /// older system ignores it.
+    pub fn set_full(&self, on: bool) {
+        call(sys::WIN_FULL, self.handle, on as u64, 0, 0, 0);
+    }
+
     /// The content in two panes, as the system's apps with a sidebar: the
     /// sidebar `width` units wide at the left, the content from `width +
     /// WIN_PANE_GAP` (0: one pane). The panes are the window's; the program
@@ -258,6 +275,7 @@ impl Window {
             sys::WIN_EV_MOVE => Event::Move { x: raw[1] as i32, y: raw[2] as i32, held: raw[3] != 0 },
             sys::WIN_EV_LEAVE => Event::Leave,
             sys::WIN_EV_KEY => Event::Key(justrt::console::decode(raw[1])?),
+            sys::WIN_EV_SCROLL if raw[1] == 0 && raw[2] != 0 => Event::HScroll(raw[2] as i64 as i32),
             sys::WIN_EV_SCROLL => Event::Scroll(raw[1] as i64 as i32),
             sys::WIN_EV_CLOSE => Event::Close,
             sys::WIN_EV_RESIZE => {

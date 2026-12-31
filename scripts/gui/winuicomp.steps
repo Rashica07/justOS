@@ -1,0 +1,40 @@
+# The Windows App SDK's compositor without XAML (scripts/gui/src/winuicomp.c):
+# what every WinUI 3 program's window is drawn with. Microsoft's libraries come
+# from NuGet, the version PowerToys has.
+# download winuicomp.exe cc:scripts/gui/src/winuicomp.c
+# download loadone.exe cc:scripts/gui/src/loadone.c
+# download wsdk/ https://api.nuget.org/v3-flatcontainer/microsoft.windowsappsdk.interactiveexperiences/2.7.0/microsoft.windowsappsdk.interactiveexperiences.2.7.0.nupkg
+serial export WAYLAND_DISPLAY=
+serial export XDG_RUNTIME_DIR=
+serial export WINEDEBUG=-all
+serial cd sys:/usr/lib/wine
+serial ./wine64 wineboot --init
+wait 120
+serial export WAYLAND_DISPLAY=wayland-0
+serial export XDG_RUNTIME_DIR=/home/tmp
+serial cd sys:/usr/bin
+serial ./sh -c "ls /home/wsdk/runtimes-framework/win-x64/native | tr '\n' ' '; cd /usr/lib/wine && WINEDEBUG=err+all,warn+module,+d2d ./wine64 'Z:\home\loadone.exe' 'Z:\home\wsdk\runtimes-framework\win-x64\native\dwmcorei.dll' 2>/home/one.log; echo onelog; grep -a -E 'd2d|Initialization of' /home/one.log | tail -n 40 | cut -c1-220; echo one-ended"
+until 100 one-ended
+wait 3
+serial ./sh -c "cd /usr/lib/wine && WINEDEBUG=err+all,fixme+all,+dcomp,+dxgi,+d3d11,+d2d,+d3dcompiler,+etw ./wine64 'Z:\home\winuicomp.exe' 'Z:\home\wsdk\runtimes-framework\win-x64\native' 2>/home/wc.log >/home/wc.txt; cat /home/wc.txt; echo comp-ended=$?" &
+wait 25
+shot winuicomp
+wait 20
+shot winuicomp2
+wait 35
+# What Microsoft's libraries say of themselves: each kind of event once, then the errors, then the start.
+serial ./sh -c "echo etwkinds; grep -a ':etw:' /home/wc.log | grep -a 'level' | grep -a -v 922cdcf3 | sed 's/^.*:etw:[a-z_]* //; s/, level.*//' | sort | uniq -c | sort -rn | head -n 150 | cut -c1-160"
+wait 6
+serial ./sh -c "echo etwerrors; grep -a -i -E ':etw:.*(error|fail|warn)' /home/wc.log | cut -c1-600 | head -n 120"
+wait 10
+serial ./sh -c "echo etwlast; grep -a -E ':(etw|dcomp|dxgi):' /home/wc.log | sed 's/:fixme:/:fxm:/' | cut -c1-290 | grep -a -v -E 'IsCurrent|AddRef|Release|QueryInterface|922cdcf3|EnumAdapters|GetDesc|trace_argument|InputCoreLifted' | tail -n 60"
+wait 20
+# The first frame, from the surface it is drawn on to the end.
+serial ./sh -c "echo frame; sed -n '/surface_create /,/surface_EndDraw/p' /home/wc.log | grep -a -v -E 'IsCurrent|AddRef|Release|QueryInterface|922cdcf3|EnumAdapters|GetDesc|trace_argument|InputCoreLifted|:d3dcompiler:|CheckFormatS|GetImmediate|GetPrivateData|SetPrivateData' | sed 's/:fixme:/:fxm:/' | cut -c1-260 | uniq | tail -n 420; echo frame-ended"
+wait 25
+serial ./sh -c "echo graphics; grep -a -E ':(d3d11|d2d|dxgi|d3dcompiler):' /home/wc.log | grep -a -E ':d3dcompiler:.*(Link |err|fxm|fixme)|D3D11C|CreateDevice|warn|err|fixme|:d2d:' | sed 's/:fixme:/:fxm:/' | grep -a -v -E 'IsCurrent|AddRef|Release|CheckFormatS|DXGID3D10|D3D11Core|context_inner_Query' | cut -c1-230 | uniq | head -n 120"
+wait 12
+serial ./sh -c "echo wclog; grep -a -v -E 'winediag|init_peb|find_builtin|AlpcGetHeaderSize|AlpcGetMessageAttribute|AlpcInitializeMess|GetCurrentProcessorNumberEx|EtwEventSetInformation' /home/wc.log | sed 's/:fixme:/:fxm:/' | uniq | grep -v trace_argument | tail -n 60 | cut -c1-210"
+wait 20
+serial shutdown
+wait 30

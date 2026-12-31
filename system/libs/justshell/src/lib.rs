@@ -13,10 +13,14 @@
 extern crate alloc;
 
 pub mod anim;
+pub mod appfiles;
 pub mod bar;
+pub mod dock;
 pub mod filesearch;
 pub mod launchpad;
+pub mod layers;
 pub mod vector;
+pub mod webid;
 pub mod widgets;
 pub mod wm;
 

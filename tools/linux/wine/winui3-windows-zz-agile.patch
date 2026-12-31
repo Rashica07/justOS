@@ -1,0 +1,16 @@
+The free-threaded marshaler is an IAgileObject, as is an object that has it.
+.NET's WinRT asks it, and otherwise makes another to know, without end.
+
+diff --git a/dlls/combase/marshal.c b/dlls/combase/marshal.c
+--- a/dlls/combase/marshal.c
++++ b/dlls/combase/marshal.c
+@@ -185,7 +185,8 @@
+ 
+     *obj = NULL;
+ 
+-    if (IsEqualIID(&IID_IUnknown, riid))
++    /* what it is for: an object that has it is of any apartment */
++    if (IsEqualIID(&IID_IUnknown, riid) || IsEqualIID(&IID_IAgileObject, riid))
+         *obj = &marshaler->IUnknown_inner;
+     else if (IsEqualIID(&IID_IMarshal, riid))
+         *obj = &marshaler->IMarshal_iface;

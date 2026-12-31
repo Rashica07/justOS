@@ -1,5 +1,5 @@
 //! PNG: every colour type and bit depth, palettes with transparency, and
-//! Adam7 interlacing.
+//! Adam7 interlacing. And written, for the pictures the user keeps.
 
 use super::MAX_PIXELS;
 use alloc::vec::Vec;
@@ -154,5 +154,107 @@ fn pixel(line: &[u8], x: usize, ctype: u8, depth: u8, palette: &[u32], trns: &[u
             let (r, g, b, a) = (sample(line, x * 4, depth), sample(line, x * 4 + 1, depth), sample(line, x * 4 + 2, depth), sample(line, x * 4 + 3, depth));
             a << 24 | r << 16 | g << 8 | b
         }
+    }
+}
+
+/// `img` as a PNG file, pixel for pixel; without `alpha` its pixels count as
+/// opaque (those of the screen say nothing of it).
+pub fn encode(img: &Canvas, alpha: bool) -> Vec<u8> {
+    let (w, h) = (img.pixel_width() as usize, img.pixel_height() as usize);
+    let bpp = if alpha { 4 } else { 3 };
+    let stride = w * bpp;
+    let mut raw = Vec::with_capacity((stride + 1) * h);
+    let (mut above, mut row) = (alloc::vec![0u8; stride], alloc::vec![0u8; stride]);
+    let mut tried = alloc::vec![0u8; stride];
+    let mut best = alloc::vec![0u8; stride];
+    for line in img.px.chunks_exact(w.max(1)).take(h) {
+        for (o, &p) in row.chunks_exact_mut(bpp).zip(line) {
+            let [a, r, g, b] = p.to_be_bytes();
+            o[..3].copy_from_slice(&[r, g, b]);
+            if alpha {
+                o[3] = a;
+            }
+        }
+        // The filter that leaves the smallest numbers, as the PNG
+        // specification suggests: they compress best.
+        let (mut least, mut filter) = (u32::MAX, 0);
+        for f in [2u8, 1, 4] {
+            let mut sum = 0u32;
+            for i in 0..stride {
+                let left = if i < bpp { 0 } else { row[i - bpp] };
+                let guess = match f {
+                    1 => left,
+                    2 => above[i],
+                    _ => paeth(left, above[i], if i < bpp { 0 } else { above[i - bpp] }),
+                };
+                tried[i] = row[i].wrapping_sub(guess);
+                sum += (tried[i] as i8).unsigned_abs() as u32;
+            }
+            if sum < least {
+                (least, filter) = (sum, f);
+                core::mem::swap(&mut best, &mut tried);
+            }
+            if sum == 0 {
+                break;
+            }
+        }
+        raw.push(filter);
+        raw.extend_from_slice(&best);
+        core::mem::swap(&mut above, &mut row);
+    }
+    let data = justzip::deflate_zlib(&raw);
+    drop(raw);
+    let mut out = Vec::with_capacity(data.len() + 64);
+    out.extend_from_slice(b"\x89PNG\r\n\x1a\n");
+    let mut chunk = |kind: &[u8; 4], body: &[u8]| {
+        out.extend_from_slice(&(body.len() as u32).to_be_bytes());
+        let at = out.len();
+        out.extend_from_slice(kind);
+        out.extend_from_slice(body);
+        let crc = justzip::crc32(&out[at..]);
+        out.extend_from_slice(&crc.to_be_bytes());
+    };
+    let mut head = [0u8; 13];
+    head[..4].copy_from_slice(&(w as u32).to_be_bytes());
+    head[4..8].copy_from_slice(&(h as u32).to_be_bytes());
+    head[8..10].copy_from_slice(&[8, if alpha { 6 } else { 2 }]);
+    chunk(b"IHDR", &head);
+    chunk(b"IDAT", &data);
+    chunk(b"IEND", &[]);
+    out
+}
+
+/// The one of the three neighbours nearest to left + above - corner.
+fn paeth(left: u8, above: u8, corner: u8) -> u8 {
+    let p = left as i32 + above as i32 - corner as i32;
+    let d = |x: u8| (p - x as i32).abs();
+    if d(left) <= d(above) && d(left) <= d(corner) {
+        left
+    } else if d(above) <= d(corner) {
+        above
+    } else {
+        corner
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn written_pictures_read_back() {
+        let (w, h) = (61, 43);
+        let mut img = Canvas::new(w, h, 0);
+        for (i, p) in img.px.iter_mut().enumerate() {
+            let (x, y) = (i as u32 % w as u32, i as u32 / w as u32);
+            *p = if y < 9 { 0x80FF_FFFF } else { (x * 4) << 24 | (x * y * 3) << 8 & 0xFF_FF00 | (x ^ y) };
+        }
+        let back = decode(&encode(&img, true)).expect("with alpha");
+        assert_eq!((back.w, back.h), (w, h));
+        assert!(back.px.iter().zip(&img.px).all(|(a, b)| a == b));
+        let back = decode(&encode(&img, false)).expect("without alpha");
+        assert!(back.px.iter().zip(&img.px).all(|(a, b)| *a == b | 0xFF00_0000));
+        // One colour takes almost nothing.
+        assert!(encode(&Canvas::new(800, 600, 0xFF20_4060), false).len() < 6000);
     }
 }

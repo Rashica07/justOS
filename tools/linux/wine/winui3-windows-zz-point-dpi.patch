@@ -1,0 +1,66 @@
+user32: function 2557 gives a point of the screen as threads of another DPI awareness
+see it. WinUI's title bar and input use it.
+
+diff --git a/dlls/user32/misc.c b/dlls/user32/misc.c
+--- a/dlls/user32/misc.c
++++ b/dlls/user32/misc.c
+@@ -644,6 +644,47 @@
+     return FALSE;
+ }
+ 
++/* The DPI that a thread of this awareness measures the screen in. */
++static UINT get_context_dpi( DPI_AWARENESS_CONTEXT context, POINT pt, HMONITOR monitor )
++{
++    DPI_AWARENESS_CONTEXT old;
++    UINT dpi, y;
++
++    if ((dpi = GetDpiFromDpiAwarenessContext( context ))) return dpi;
++    old = SetThreadDpiAwarenessContext( context );
++    if (!monitor) monitor = MonitorFromPoint( pt, MONITOR_DEFAULTTONEAREST );
++    if (!NtUserGetDpiForMonitor( monitor, 0, &dpi, &y )) dpi = 0;
++    if (old) SetThreadDpiAwarenessContext( old );
++    return dpi;
++}
++
++/***********************************************************************
++ *		(USER32.2557)
++ *
++ * A point of the screen, as threads of another DPI awareness see it. It has no
++ * public name: the Windows App SDK turns a window's points into its own with it.
++ */
++BOOL WINAPI user32_2557( POINT *pt, DPI_AWARENESS_CONTEXT to, DPI_AWARENESS_CONTEXT from, HMONITOR monitor )
++{
++    UINT dpi_to, dpi_from;
++
++    TRACE( "%p, %p, %p, %p\n", pt, to, from, monitor );
++
++    if (!pt || !IsValidDpiAwarenessContext( to ) || !IsValidDpiAwarenessContext( from ))
++    {
++        SetLastError( ERROR_INVALID_PARAMETER );
++        return FALSE;
++    }
++    if (!(dpi_from = get_context_dpi( from, *pt, monitor )) || !(dpi_to = get_context_dpi( to, *pt, monitor )))
++        return FALSE;
++    if (dpi_from != dpi_to)
++    {
++        pt->x = MulDiv( pt->x, dpi_to, dpi_from );
++        pt->y = MulDiv( pt->y, dpi_to, dpi_from );
++    }
++    return TRUE;
++}
++
+ UINT_PTR WINAPI user32_undocumented( void *p1, void *p2, void *p3, void *p4 )
+ {
+     FIXME( "%p, %p, %p, %p: stub\n", p1, p2, p3, p4 );
+diff --git a/dlls/user32/user32.spec b/dlls/user32/user32.spec
+--- a/dlls/user32/user32.spec
++++ b/dlls/user32/user32.spec
+@@ -68,7 +68,7 @@
+ 2554 stub @
+ 2555 stub @
+ 2556 stub @
+-2557 stdcall @(ptr ptr ptr ptr) user32_undocumented
++2557 stdcall @(ptr ptr ptr ptr) user32_2557
+ 2558 stub @
+ 2559 stub @
+ 2560 stub @

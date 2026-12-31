@@ -1,0 +1,8 @@
+# Qualcomm Wi-Fi 7 card WCN7850 on PCIe (firmware from
+# system/firmware/ath12k). Not yet tried on a card. See README.md.
+name        = ath12k
+version     = 0.1.0
+class       = network
+description = Qualcomm Wi-Fi 7 card (WCN7850)
+author      = justOS
+match       = pci 17cb:1107

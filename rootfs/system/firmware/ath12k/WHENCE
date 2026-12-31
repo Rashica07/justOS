@@ -1,0 +1,17 @@
+Firmware for the Qualcomm Wi-Fi 7 card WCN7850, loaded by the ath12k driver
+(system/drivers/ath12k).
+
+Source: linux-firmware, https://gitlab.com/kernel-firmware/linux-firmware
+Branch: main, fetched 2026-12-24. Files not modified.
+Firmware version: WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
+Licence: redistributable, LICENSE.QualcommAtheros-ath10k (its notices are in
+WCN7850/hw2.0/Notice.txt)
+
+File: ath12k/WCN7850/hw2.0/amss.bin
+  sha256 43aadfd3df887f27de74020273aee484bac6a31dd53068f91baf2a9b094d6a68
+File: ath12k/WCN7850/hw2.0/board-2.bin
+  sha256 1480382c72a15c07bfd49881e50260150418f40459955662921e42198ec0d3ee
+File: ath12k/WCN7850/hw2.0/m3.bin
+  sha256 0e72f44df7defc269fe92dcea25d4d409046c04b77d41c510c52879b3dfc1055
+File: ath12k/WCN7850/hw2.0/Notice.txt
+  sha256 515bf4c9d620a87458e4447fe01a0e9bc384d1c3e0037cc4c3d2037b1ff25525

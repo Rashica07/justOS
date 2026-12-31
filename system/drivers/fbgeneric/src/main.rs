@@ -23,7 +23,7 @@ use core::ffi::c_void;
 
 justdrv::driver! {
     name: "fbgeneric",
-    version: "1.0.0",
+    version: "1.0.1",
     probe: probe,
 }
 
@@ -85,7 +85,10 @@ fn probe(dev: &DeviceInfo) -> Status {
     let size = fb.pitch as u64 * fb.height as u64;
     let holds = dev.resources.iter().any(|r| r.kind == RES_MEMORY && fb.phys >= r.base && fb.phys + size <= r.base + r.size);
     let has_memory = dev.resources.iter().any(|r| r.kind == RES_MEMORY && r.size >= size);
-    if !holds && has_memory {
+    // "Other display controller": the second function of old Intel graphics
+    // (GM45's 8086:2a43), whose only region is too small for a framebuffer.
+    let second = dev.subclass == 0x80;
+    if !holds && (has_memory || second) {
         justdrv::info!("{:04x}:{:04x} is not the card on the screen", dev.vendor, dev.device);
         return E_NODEV;
     }

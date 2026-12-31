@@ -75,7 +75,7 @@ pub fn newer(tag: &str, current: &str) -> bool {
 }
 
 fn notify(title: &str, text: &str) {
-    crate::gui::notify(title, text, "about");
+    crate::gui::notify(title, text, "update");
 }
 
 /// Asks the index (and GitHub) in this thread; `announce` shows a

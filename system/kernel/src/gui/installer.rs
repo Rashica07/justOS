@@ -175,8 +175,8 @@ struct Installer {
     /// The disk confirmed, then installed on.
     target: Option<Target>,
     /// For each disk, the free space justOS can go in next to what is
-    /// there (bytes), as the disks were last looked at.
-    side: Vec<Option<u64>>,
+    /// there (bytes), or why it cannot, as the disks were last looked at.
+    side: Vec<Result<u64, String>>,
     /// Installing next to what the disk holds.
     alongside: bool,
     understood: bool,
@@ -215,11 +215,8 @@ fn exists(path: &str) -> bool {
 /// installs.
 fn tips() -> Vec<&'static str> {
     let mut v = Vec::new();
-    if exists("sys:/usr/bin/firefox-esr") {
-        v.push("Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.");
-    } else {
-        v.push("Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.");
-    }
+    v.push("Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.");
+    v.push("Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.");
     if exists("sys:/usr/lib/wine/wine64") {
         v.push("Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.");
     } else {
@@ -235,15 +232,19 @@ fn tips() -> Vec<&'static str> {
 
 /// "1 partizione", "3 partizioni".
 fn parts_count(n: usize) -> String {
-    match n {
+    let text = match n {
         0 => String::from("nessuna partizione"),
         1 => String::from("1 partizione"),
         n => format!("{n} partizioni"),
-    }
+    };
+    // It goes inside a longer line, which the catalog does not have.
+    justlang::tr(&text).into_owned()
 }
 
 /// A message as a sentence: capital first letter, full stop.
 fn sentence(s: &str) -> String {
+    // The catalog has it without the capital.
+    let s = justlang::tr(s);
     let mut out = String::new();
     let mut chars = s.chars();
     if let Some(first) = chars.next() {
@@ -395,6 +396,7 @@ impl Installer {
             Control::Next => self.chosen.and_then(|i| self.disks.get(i)).is_some_and(Target::usable),
             Control::Erase => (self.understood || self.alongside) && self.target.is_some(),
             Control::Disk(i) => self.disks.get(i).is_some_and(Target::usable),
+            Control::Alongside => self.why_not().is_none(),
             _ => true,
         }
     }
@@ -430,10 +432,7 @@ impl Installer {
     fn look(&mut self) {
         let was = self.chosen.and_then(|i| self.disks.get(i)).map(|t| (t.disk.name.clone(), t.code.clone(), t.name.clone()));
         self.disks = install::targets();
-        // Only started through UEFI can justOS add itself to the firmware's
-        // boot menu.
-        let uefi = crate::efi::available();
-        self.side = self.disks.iter().map(|t| uefi.then(|| install::alongside_check(t).ok()).flatten().map(|(_, s)| s * install::SECTOR_BYTES)).collect();
+        self.side = self.disks.iter().map(|t| install::alongside_check(t).map(|(_, s)| s * install::SECTOR_BYTES)).collect();
         self.need = install::needed();
         self.looked = now_ms();
         self.chosen = None;
@@ -513,11 +512,16 @@ impl Installer {
             Control::Next => {
                 if let Some(i) = self.chosen {
                     let Some(t) = self.disks.get(i).cloned() else { return };
-                    let free = self.side.get(i).copied().flatten();
+                    let free = self.free(i);
                     self.target = Some(t.clone());
-                    if free.is_some() {
-                        crate::info!("install", "mode offered for {} ({} free)", t.disk.name, install::size_text(free.unwrap_or(0)));
-                        self.alongside = true;
+                    if self.asks_mode(i) {
+                        match self.why_not() {
+                            None => {
+                                crate::info!("install", "mode offered for {} ({} free)", t.disk.name, install::size_text(free.unwrap_or(0)))
+                            }
+                            Some(why) => crate::info!("install", "mode offered for {}: not next to what is there: {why}", t.disk.name),
+                        }
+                        self.alongside = free.is_some();
                         self.go(Screen::Mode);
                     } else {
                         crate::info!("install", "confirmation shown for {} ({}, {})", t.disk.name, t.name, install::size_text(t.size));
@@ -545,7 +549,7 @@ impl Installer {
     fn back(&mut self) {
         match self.screen {
             Screen::Disks => self.go(Screen::Welcome),
-            Screen::Confirm if self.chosen.and_then(|i| self.side.get(i).copied().flatten()).is_some() => self.go(Screen::Mode),
+            Screen::Confirm if self.chosen.is_some_and(|i| self.asks_mode(i)) => self.go(Screen::Mode),
             Screen::Confirm | Screen::Mode => {
                 self.target = None;
                 self.go(Screen::Disks);
@@ -554,9 +558,25 @@ impl Installer {
         }
     }
 
+    /// The free space of disk `i`, if justOS can go next to what it holds.
+    fn free(&self, i: usize) -> Option<u64> {
+        self.side.get(i).and_then(|s| s.as_ref().ok()).copied()
+    }
+
+    /// Whether to ask how to install on disk `i`: there is something on it
+    /// to go next to, even when that is not possible (the screen says why).
+    fn asks_mode(&self, i: usize) -> bool {
+        self.free(i).is_some() || self.disks.get(i).is_some_and(|t| !t.parts.is_empty())
+    }
+
+    /// Why justOS cannot go next to what the chosen disk holds.
+    fn why_not(&self) -> Option<&str> {
+        self.chosen.and_then(|i| self.side.get(i)).and_then(|s| s.as_ref().err()).map(String::as_str)
+    }
+
     /// The free space next to what the chosen disk holds.
     fn free_text(&self) -> String {
-        install::size_text(self.chosen.and_then(|i| self.side.get(i).copied().flatten()).unwrap_or(0))
+        install::size_text(self.chosen.and_then(|i| self.free(i)).unwrap_or(0))
     }
 
     fn erase(&mut self) {
@@ -692,7 +712,7 @@ impl Installer {
             }
             Key::Up | Key::Down if self.screen == Screen::Disks => self.step_disk(lay, k.key == Key::Down),
             Key::Up | Key::Down if self.screen == Screen::Mode => {
-                self.alongside = k.key == Key::Up;
+                self.alongside = k.key == Key::Up && self.enabled(Control::Alongside);
                 self.focus = if self.alongside { Control::Alongside } else { Control::WholeDisk };
             }
             Key::Enter | Key::Char(' ') => {
@@ -747,14 +767,11 @@ impl Installer {
             w.from, w.item
         );
         let y = paragraph(c, Font::Body, cx, card.y + 196, card.w - 150, &intro, ui::text_dim(), 21, true);
-        let mut points = alloc::vec![
+        let points = alloc::vec![
             format!("Ci vogliono pochi minuti, poi togli {} e riavvii.", w.item),
             format!("Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.", install::size_text(self.need)),
             String::from("Se scegli di provare soltanto, nessun disco viene toccato."),
         ];
-        if self.medium == Medium::Cd && !exists("sys:/usr/bin/firefox-esr") {
-            points.push(String::from("Dal CD si installa il sistema del CD, senza Firefox e Wine."));
-        }
         let panel = Rect::new(card.x + 70, y + 16, card.w - 140, points.len() as i32 * 32 + 20);
         ui::well_pane(c, panel, 16);
         let (lh, _) = text::metrics(Font::Body);
@@ -786,7 +803,7 @@ impl Installer {
         text::draw_right(c, Font::Heading, right, r.y + 14, &size, main);
         let room = right - text::width(Font::Heading, &size) - 16 - x;
         text::draw(c, Font::Heading, x, r.y + 14, &text::fit(Font::Heading, &t.name, room), main);
-        let sub = match (&t.problem, self.side.get(i).copied().flatten()) {
+        let sub = match (&t.problem, self.free(i)) {
             (Some(p), _) => format!("{} · {p}", t.bus),
             (None, Some(free)) => format!("{} · {} · {} liberi", t.bus, t.contents, install::size_text(free)),
             (None, None) => format!("{} · {}", t.bus, t.contents),
@@ -808,7 +825,7 @@ impl Installer {
         let card = lay.card;
         let cx = card.x + card.w / 2;
         text::draw_centered(c, Font::Title, cx, card.y + 40, "Scegli il disco", ui::text());
-        let sub = if self.side.iter().any(Option::is_some) {
+        let sub = if self.side.iter().any(Result::is_ok) {
             "Sui dischi con spazio libero puoi installarlo accanto a quello che c'è."
         } else {
             "Tutto quello che c'è sul disco che scegli verrà cancellato."
@@ -844,7 +861,7 @@ impl Installer {
         let card = lay.card;
         let cx = card.x + card.w / 2;
         text::draw_centered(c, Font::Title, cx, card.y + 40, "Come installare justOS?", ui::text());
-        let on = format!("Su «{}» · {} · {}", t.name, install::size_text(t.size), t.bus);
+        let on = format!("Sul disco «{}» · {} · {}", t.name, install::size_text(t.size), t.bus);
         text::draw_centered(c, Font::Body, cx, card.y + 92, &text::fit(Font::Body, &on, card.w - 80), ui::text_dim());
     }
 
@@ -853,7 +870,7 @@ impl Installer {
         let chosen = (ctl == Control::Alongside) == self.alongside;
         let bg = if chosen {
             ui::sel()
-        } else if hover {
+        } else if hover && self.enabled(ctl) {
             ui::hover()
         } else {
             ui::pane()
@@ -861,7 +878,10 @@ impl Installer {
         c.fill_round(r, 18, bg);
         c.stroke_round(r, 18, if chosen { 2 } else { 1 }, if chosen { ui::ACCENT } else { ui::line() });
         let contents = self.target.as_ref().map_or(String::new(), |t| t.contents.clone());
-        let (title, body) = if ctl == Control::Alongside {
+        let why_not = self.why_not().filter(|_| ctl == Control::Alongside);
+        let (title, body) = if let Some(why) = why_not {
+            (String::from("Accanto a quello che c'è: non si può"), sentence(why))
+        } else if ctl == Control::Alongside {
             (
                 String::from("Accanto a quello che c'è"),
                 format!("Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.", self.free_text()),
@@ -871,8 +891,8 @@ impl Installer {
         };
         let x = r.x + 24;
         let right = r.right() - 58;
-        text::draw(c, Font::Heading, x, r.y + 16, &title, ui::text());
-        if ctl == Control::Alongside {
+        text::draw(c, Font::Heading, x, r.y + 16, &title, if why_not.is_some() { ui::text_faint() } else { ui::text() });
+        if ctl == Control::Alongside && why_not.is_none() {
             let tag = "Consigliato";
             let tx = x + text::width(Font::Heading, &title) + 12;
             let tw = text::width(Font::Small, tag) + 16;
@@ -880,6 +900,9 @@ impl Installer {
             text::draw(c, Font::Small, tx + 8, r.y + 20, tag, ui::ACCENT);
         }
         paragraph(c, Font::Small, x, r.y + 48, right - x, &body, ui::text_dim(), 18, false);
+        if why_not.is_some() {
+            return;
+        }
         let (rx, ry) = (r.right() - 30, r.y + r.h / 2);
         if chosen {
             c.fill_circle(rx, ry, 11, ui::ACCENT);
@@ -899,9 +922,11 @@ impl Installer {
             ui::soft_pixels_keyed(c, &WARNING, Rect::new(cx - 30, card.y + 28, 60, 48), 4400, &|k| if k == b'o' { ui::WHITE } else { ui::ACCENT });
             text::draw_centered(c, Font::Title, cx, card.y + 86, "Cancellare questo disco?", ui::text());
         }
+        let kept = t.kept_text();
+        let plan = self.alongside && !kept.is_empty();
         let parts = t.parts_text();
         let part_lines = if t.parts.is_empty() { Vec::new() } else { text::wrap(Font::Small, &parts, card.w - 120) };
-        let extra = (part_lines.len().clamp(1, 2) as i32 - 1) * 16;
+        let extra = if plan { 16 } else { (part_lines.len().clamp(1, 2) as i32 - 1) * 16 };
         let p = Rect::new(card.x + 40, card.y + 142, card.w - 80, 128 + extra);
         c.fill_round(p, 18, ui::pane());
         c.stroke_round(p, 18, 1, ui::line());
@@ -913,7 +938,14 @@ impl Installer {
         text::draw(c, Font::Body, p.x + 84, p.y + 46, &format!("{} · {}", t.bus, parts_count(t.parts.len())), ui::text_dim());
         let what = format!("Questo disco {}.", t.contents);
         text::draw(c, Font::Strong, p.x + 20, p.y + 82, &text::fit(Font::Strong, &what, p.w - 40), ui::text());
-        for (i, l) in part_lines.iter().take(2).enumerate() {
+        if plan {
+            // Before and after, in two lines.
+            let stays = text::fit(Font::Small, &format!("Resta com'è: {kept}"), p.w - 40);
+            text::draw(c, Font::Small, p.x + 20, p.y + 104, &stays, ui::text_dim());
+            let takes = format!("justOS prende {} di spazio libero", self.free_text());
+            text::draw(c, Font::Small, p.x + 20, p.y + 120, &takes, ui::text_dim());
+        }
+        for (i, l) in part_lines.iter().take(if plan { 0 } else { 2 }).enumerate() {
             let l = if i == 1 && part_lines.len() > 2 { text::fit(Font::Small, &format!("{l} …"), p.w - 40) } else { l.clone() };
             text::draw(c, Font::Small, p.x + 20, p.y + 104 + i as i32 * 16, &l, ui::text_dim());
         }

@@ -11,3 +11,4 @@ justdk = { path = "../../system/libs/justdk" }
 justfs = { path = "../../system/libs/justfs" }
 justjson = { path = "../../system/libs/justjson" }
 justtls = { path = "../../system/libs/justtls" }
+justzip = { path = "../../system/libs/justzip" }

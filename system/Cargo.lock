@@ -11,9 +11,32 @@ dependencies = [
 
 [[package]]
 name = "ahci"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "justdrv",
+]
+
+[[package]]
+name = "alc"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justnic",
+]
+
+[[package]]
+name = "amdgpu"
+version = "0.21.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "aq"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justnic",
 ]
 
 [[package]]
@@ -35,8 +58,53 @@ dependencies = [
 ]
 
 [[package]]
+name = "ath10k"
+version = "0.2.0"
+dependencies = [
+ "justdrv",
+ "justwifi",
+]
+
+[[package]]
+name = "ath11k"
+version = "0.3.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "ath12k"
+version = "0.1.0"
+dependencies = [
+ "ath11k",
+ "justdrv",
+]
+
+[[package]]
+name = "ath9k"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "bge"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justnic",
+]
+
+[[package]]
 name = "bochsvga"
 version = "1.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "brcmfmac"
+version = "0.2.0"
 dependencies = [
  "justdrv",
 ]
@@ -103,7 +171,7 @@ dependencies = [
 
 [[package]]
 name = "ehci"
-version = "1.1.0"
+version = "1.1.2"
 dependencies = [
  "justdrv",
  "justusb",
@@ -111,7 +179,7 @@ dependencies = [
 
 [[package]]
 name = "fbgeneric"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "justdrv",
 ]
@@ -126,7 +194,7 @@ dependencies = [
 
 [[package]]
 name = "hda"
-version = "1.2.0"
+version = "1.7.0"
 dependencies = [
  "justdrv",
 ]
@@ -139,6 +207,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "hyperv"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justscsi",
+]
+
+[[package]]
 name = "i2cdw"
 version = "1.0.0"
 dependencies = [
@@ -148,10 +224,17 @@ dependencies = [
 
 [[package]]
 name = "i2chid"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "justdrv",
  "justi2c",
+]
+
+[[package]]
+name = "i2csim"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
 ]
 
 [[package]]
@@ -169,6 +252,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "intelgpu"
+version = "0.13.2"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "ipc"
 version = "1.0.0"
 dependencies = [
@@ -177,40 +267,67 @@ dependencies = [
 
 [[package]]
 name = "iwlwifi"
-version = "0.1.0"
+version = "0.2.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "iwn"
+version = "0.2.3"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
 name = "just-kernel"
-version = "0.18.0"
+version = "0.23.0"
 dependencies = [
  "justaml",
+ "justaudio",
+ "justconv",
  "justdeb",
  "justdk",
+ "justext",
  "justfat",
  "justfs",
  "justgfx",
  "justimage",
  "justjson",
  "justkit",
+ "justlang",
  "justntfs",
+ "justpart",
  "justsbc",
  "justsetup",
  "justshell",
  "justtls",
+ "justtorrent",
  "justwifi",
  "justzip",
 ]
 
 [[package]]
 name = "justaml"
-version = "0.18.0"
+version = "0.23.0"
+
+[[package]]
+name = "justaudio"
+version = "0.23.0"
+
+[[package]]
+name = "justconv"
+version = "0.23.0"
+dependencies = [
+ "justaudio",
+ "justgfx",
+ "justimage",
+ "justzip",
+]
 
 [[package]]
 name = "justdeb"
-version = "0.18.0"
+version = "0.23.0"
 dependencies = [
  "justtls",
 ]
@@ -225,83 +342,151 @@ dependencies = [
 
 [[package]]
 name = "justdk"
-version = "0.18.0"
+version = "0.23.0"
 
 [[package]]
 name = "justdrv"
-version = "0.18.0"
+version = "0.23.0"
 dependencies = [
  "justdk",
 ]
 
 [[package]]
-name = "justfat"
-version = "0.18.0"
+name = "justext"
+version = "0.23.0"
 dependencies = [
  "justfs",
  "justzip",
 ]
 
 [[package]]
+name = "justfat"
+version = "0.23.0"
+dependencies = [
+ "justfs",
+ "justzip",
+]
+
+[[package]]
+name = "justfont"
+version = "0.23.0"
+dependencies = [
+ "justmath",
+ "justzip",
+]
+
+[[package]]
 name = "justfs"
-version = "0.18.0"
+version = "0.23.0"
 
 [[package]]
 name = "justgfx"
-version = "0.18.0"
+version = "0.23.0"
 dependencies = [
+ "justlang",
  "justmath",
 ]
 
 [[package]]
+name = "justhttp"
+version = "0.23.0"
+
+[[package]]
 name = "justi2c"
-version = "0.18.0"
+version = "0.23.0"
 dependencies = [
  "justdk",
 ]
 
 [[package]]
 name = "justimage"
-version = "0.18.0"
+version = "0.23.0"
 dependencies = [
  "justgfx",
+ "justmath",
+ "justwebp",
  "justzip",
+]
+
+[[package]]
+name = "justjs"
+version = "0.23.0"
+dependencies = [
+ "justrt",
 ]
 
 [[package]]
 name = "justjson"
-version = "0.18.0"
+version = "0.23.0"
 
 [[package]]
 name = "justkit"
-version = "0.18.0"
+version = "0.23.0"
 dependencies = [
  "justgfx",
+ "justlang",
  "justzip",
 ]
 
 [[package]]
+name = "justlang"
+version = "0.23.0"
+
+[[package]]
 name = "justmath"
-version = "0.18.0"
+version = "0.23.0"
+
+[[package]]
+name = "justmedia"
+version = "0.23.0"
+dependencies = [
+ "justaudio",
+ "justmath",
+]
+
+[[package]]
+name = "justnic"
+version = "0.23.0"
+dependencies = [
+ "justdrv",
+]
 
 [[package]]
 name = "justntfs"
-version = "0.18.0"
+version = "0.23.0"
 dependencies = [
  "justfs",
  "justzip",
 ]
 
 [[package]]
+name = "justpage"
+version = "0.23.0"
+dependencies = [
+ "justfont",
+ "justgfx",
+ "justimage",
+ "justjson",
+ "justmath",
+]
+
+[[package]]
+name = "justpart"
+version = "0.23.0"
+dependencies = [
+ "justzip",
+]
+
+[[package]]
 name = "justrt"
-version = "0.18.0"
+version = "0.23.0"
 dependencies = [
  "justdk",
 ]
 
 [[package]]
 name = "justsbc"
-version = "0.18.0"
+version = "0.23.0"
 
 [[package]]
 name = "justscript"
@@ -310,7 +495,9 @@ dependencies = [
  "arc-vm",
  "arcc-core",
  "justgfx",
+ "justhttp",
  "justimage",
+ "justjs",
  "justkit",
  "justrt",
  "justui",
@@ -318,23 +505,38 @@ dependencies = [
 ]
 
 [[package]]
+name = "justscsi"
+version = "0.23.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "justsetup"
-version = "0.18.0"
+version = "0.23.0"
 
 [[package]]
 name = "justshell"
-version = "0.18.0"
+version = "0.23.0"
 dependencies = [
  "justmath",
 ]
 
 [[package]]
 name = "justtls"
-version = "0.18.0"
+version = "0.23.0"
+
+[[package]]
+name = "justtorrent"
+version = "0.23.0"
+dependencies = [
+ "justjson",
+ "justwifi",
+]
 
 [[package]]
 name = "justui"
-version = "0.18.0"
+version = "0.23.0"
 dependencies = [
  "justdk",
  "justgfx",
@@ -344,39 +546,72 @@ dependencies = [
 
 [[package]]
 name = "justusb"
-version = "0.18.0"
+version = "0.23.0"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
 name = "justvirtio"
-version = "0.18.0"
+version = "0.23.0"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
+name = "justwebp"
+version = "0.23.0"
+
+[[package]]
 name = "justwifi"
-version = "0.18.0"
+version = "0.23.0"
 dependencies = [
  "justtls",
 ]
 
 [[package]]
 name = "justzip"
-version = "0.18.0"
+version = "0.23.0"
+
+[[package]]
+name = "msk"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justnic",
+]
+
+[[package]]
+name = "mt76x2u"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "mt7921e"
+version = "0.2.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "nvgpu"
+version = "0.8.0"
+dependencies = [
+ "justdrv",
+]
 
 [[package]]
 name = "nvme"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
 name = "ohci"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "justdrv",
  "justusb",
@@ -390,6 +625,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "point"
+version = "0.4.0"
+dependencies = [
+ "justgfx",
+ "justhttp",
+ "justimage",
+ "justjs",
+ "justjson",
+ "justkit",
+ "justlang",
+ "justmedia",
+ "justpage",
+ "justrt",
+ "justtls",
+ "justui",
+ "justzip",
+]
+
+[[package]]
 name = "ps2kbd"
 version = "1.1.0"
 dependencies = [
@@ -398,9 +652,17 @@ dependencies = [
 
 [[package]]
 name = "ps2mouse"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "justdrv",
+]
+
+[[package]]
+name = "pvscsi"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justscsi",
 ]
 
 [[package]]
@@ -412,13 +674,34 @@ dependencies = [
 
 [[package]]
 name = "rtl8169"
+version = "1.2.1"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "rtsx"
 version = "1.1.0"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
+name = "rtw88"
+version = "0.7.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "rtw8852be"
+version = "0.2.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "rtw8922ae"
 version = "0.1.0"
 dependencies = [
  "justdrv",
@@ -463,6 +746,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "thunderbolt"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "tris"
 version = "1.0.0"
 dependencies = [
@@ -471,15 +761,44 @@ dependencies = [
 ]
 
 [[package]]
+name = "ufs"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "uhci"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "justdrv",
  "justusb",
 ]
 
 [[package]]
+name = "usbaudio"
+version = "1.0.0"
+dependencies = [
+ "justdk",
+ "justdrv",
+]
+
+[[package]]
 name = "usbhid"
+version = "1.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "usblan"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "usbnet"
 version = "1.0.0"
 dependencies = [
  "justdrv",
@@ -487,7 +806,7 @@ dependencies = [
 
 [[package]]
 name = "usbstorage"
-version = "1.0.0"
+version = "1.0.3"
 dependencies = [
  "justdrv",
 ]
@@ -517,7 +836,7 @@ dependencies = [
 
 [[package]]
 name = "virtioinput"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "justdrv",
  "justvirtio",
@@ -532,8 +851,39 @@ dependencies = [
 ]
 
 [[package]]
+name = "virtioscsi"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justscsi",
+ "justvirtio",
+]
+
+[[package]]
+name = "virtiosound"
+version = "1.0.0"
+dependencies = [
+ "justdrv",
+ "justvirtio",
+]
+
+[[package]]
+name = "vmd"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "vmsvga"
 version = "1.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
+name = "vmxnet3"
+version = "1.0.0"
 dependencies = [
  "justdrv",
 ]
@@ -549,7 +899,7 @@ dependencies = [
 
 [[package]]
 name = "xhci"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "justdrv",
  "justusb",

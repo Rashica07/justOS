@@ -1,0 +1,43 @@
+kernelbase: RaiseFailFastException says where an access violation was and who had
+called that, from the context the program gives with it: what it calls itself says
+only where the program reports the error.
+
+diff --git a/dlls/kernelbase/debug.c b/dlls/kernelbase/debug.c
+--- a/dlls/kernelbase/debug.c
++++ b/dlls/kernelbase/debug.c
+@@ -428,6 +428,35 @@
+         for (i = 0; i < min( record->NumberParameters, EXCEPTION_MAXIMUM_PARAMETERS ); i++)
+             ERR( " parameter %lu: %#Ix\n", i, record->ExceptionInformation[i] );
+     }
++#ifdef __x86_64__
++    /* where the error was, and who had called that */
++    if (context && record && record->ExceptionCode == EXCEPTION_ACCESS_VIOLATION)
++    {
++        CONTEXT walk = *context;
++
++        for (i = 0; i < 32 && walk.Rip; i++)
++        {
++            RUNTIME_FUNCTION *function;
++            void *handler_data;
++            ULONG64 frame, base;
++
++            if (GetModuleHandleExW( GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
++                                    (void *)walk.Rip, &module ) && GetModuleFileNameW( module, name, ARRAY_SIZE(name) ))
++                ERR( " at %s+%#Ix\n", debugstr_w( name ), (char *)walk.Rip - (char *)module );
++            else
++                ERR( " at %p\n", (void *)walk.Rip );
++            if (walk.Rsp < (ULONG64)NtCurrentTeb()->Tib.StackLimit
++                    || walk.Rsp >= (ULONG64)NtCurrentTeb()->Tib.StackBase - sizeof(ULONG64)) break;
++            if (!(function = RtlLookupFunctionEntry( walk.Rip, &base, NULL )))
++            {
++                walk.Rip = *(ULONG64 *)walk.Rsp;
++                walk.Rsp += sizeof(ULONG64);
++                continue;
++            }
++            RtlVirtualUnwind( UNW_FLAG_NHANDLER, base, walk.Rip, function, &walk, &handler_data, &frame, NULL );
++        }
++    }
++#endif
+     /* where it was called from: the program's own report of it goes nowhere */
+     count = RtlCaptureStackBackTrace( 1, ARRAY_SIZE(frames), frames, NULL );
+     for (i = 0; i < count; i++)

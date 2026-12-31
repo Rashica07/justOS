@@ -4,6 +4,7 @@
 #[allow(unused_imports)]
 use crate::prelude::*;
 pub(crate) mod http;
+pub(crate) mod js;
 pub(crate) mod json;
 #[cfg(feature = "std")]
 pub(crate) mod notify;
@@ -26,6 +27,7 @@ pub(crate) fn call(vm: &mut Vm, name: &str, args: Vec<Value>) -> Result<Value, S
         "json" => json::call(vm, name, &args),
         "os" => os(vm, name, &args),
         "http" => http::call(vm, name, &args),
+        "js" => js::call(vm, name, &args),
         _ => Err(format!("builtin `{name}` is not implemented by this runtime")),
     }
 }
@@ -375,6 +377,18 @@ fn os(vm: &mut Vm, name: &str, args: &[Value]) -> Result<Value, String> {
                 Err(e) => vm.err(e),
             }
         }
+        "os.text_width" => {
+            let size = num(&args[1], name)?;
+            let weight = text(&args[2], name)?;
+            match vm.system.text_width(text(&args[0], name)?, size, weight) {
+                Some(width) => vm.some(Value::Float(width)),
+                None => vm.none(),
+            }
+        }
+        "os.webview" => match vm.system.webview(text(&args[0], name)?) {
+            Ok(()) => vm.ok(Value::Nil),
+            Err(e) => vm.err(e),
+        },
         "os.notify" => {
             let summary = args[0].to_string();
             let body = args.get(1).map(Value::to_string).unwrap_or_default();

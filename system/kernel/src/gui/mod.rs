@@ -30,7 +30,9 @@ pub use justgfx::qoi;
 pub mod text;
 
 mod apps;
+pub use apps::appfolder;
 pub use apps::debinst;
+pub use apps::firefox_installed;
 mod cursor;
 mod desktop;
 pub mod dnd;
@@ -41,6 +43,7 @@ pub mod pace;
 pub(crate) mod res;
 pub mod settings;
 mod setup;
+mod shots;
 pub use setup::{device_name as set_device_name, done as setup_done, skip as setup_skip};
 mod splash;
 mod textarea;
@@ -217,15 +220,20 @@ impl Display {
         let level = if DARK.load(core::sync::atomic::Ordering::Acquire) { 0 } else { brightness() };
         let dst = (self.fb.virt + y as u64 * self.fb.pitch as u64 + x as u64 * 4) as *mut u32;
         if level < 100 {
-            // Software brightness: every channel scaled down.
+            // Software brightness: every channel scaled down, a chunk at a
+            // time into a buffer that is then copied whole (the framebuffer
+            // takes long writes best).
             let k = level * 256 / 100;
-            for (i, &p) in src.iter().enumerate() {
-                let (r, g, b) = ((p >> 16) & 0xFF, (p >> 8) & 0xFF, p & 0xFF);
-                let p = ((r * k) >> 8) << 16 | ((g * k) >> 8) << 8 | (b * k) >> 8;
-                let v = self.convert(p);
+            let plain = self.fb.shift == (16, 8, 0);
+            let mut chunk = [0u32; 256];
+            for (n, part) in src.chunks(chunk.len()).enumerate() {
+                for (out, &p) in chunk.iter_mut().zip(part) {
+                    let p = justgfx::gfx::dim(p, k);
+                    *out = if plain { p } else { self.convert(p) };
+                }
                 // SAFETY: the caller keeps row y, columns x..x + len, on
-                // the mapped framebuffer.
-                unsafe { dst.add(i).write_volatile(v) };
+                // the mapped framebuffer; `part` is within that row.
+                unsafe { core::ptr::copy_nonoverlapping(chunk.as_ptr(), dst.add(n * chunk.len()), part.len()) };
             }
         } else if self.fb.shift == (16, 8, 0) {
             // SAFETY: as above.
@@ -248,6 +256,7 @@ impl Display {
         if self.shrunk() {
             let s = self.screen_rect(r);
             let mut line = Vec::with_capacity(s.w as usize);
+            crate::dev::display::wait(s.y, s.h, self.fb.height as i32);
             for y in s.y..s.bottom() {
                 self.shrunk_row(y, s.x, s.right(), &mut line);
                 self.write_row(s.x, y, &line);
@@ -258,6 +267,7 @@ impl Display {
         let k = self.scene.scale();
         let r = Rect::new(r.x * k, r.y * k, r.w * k, r.h * k);
         let stride = self.scene.pixel_width();
+        crate::dev::display::wait(r.y, r.h, self.fb.height as i32);
         for y in r.y..r.bottom() {
             self.write_row(r.x, y, &self.scene.px[(y * stride + r.x) as usize..(y * stride + r.right()) as usize]);
         }
@@ -615,9 +625,62 @@ pub fn change_resolution(mode: justdk::DisplayMode) -> Result<(), &'static str> 
     if !crate::dev::display::modes().contains(&mode) {
         return Err("the display does not offer this resolution");
     }
-    settings::update(|s| s.resolution = Some((mode.width, mode.height)));
+    // Side by side, it is the primary's: remembered for its output too, for
+    // when another monitor becomes the primary.
+    let side = !settings::get().mirror && crate::dev::display::outputs().len() > 1;
+    let main = monitors().get(primary()).map(|m| m.0);
+    settings::update(|s| {
+        s.resolution = Some((mode.width, mode.height));
+        if let (true, Some(o)) = (side, main) {
+            s.sizes.retain(|e| e.0 != o);
+            s.sizes.push((o, mode.width, mode.height));
+        }
+    });
     request_mode(mode);
     Ok(())
+}
+
+/// Side by side, the monitor on `output` shows the screen at `mode` (None:
+/// the one it prefers); for the primary, as [`change_resolution`].
+pub fn change_monitor_size(output: u32, mode: Option<justdk::DisplayMode>) -> Result<(), &'static str> {
+    if !active() {
+        return Err("monitors can be arranged only with the graphical interface");
+    }
+    if !crate::dev::display::outputs().iter().any(|o| o.0 == output) {
+        return Err("no monitor on that output");
+    }
+    if settings::get().mirror {
+        return Err("mirrored monitors all show one resolution");
+    }
+    let main = monitors().get(primary()).map(|m| m.0);
+    if let Some(m) = mode {
+        if !crate::dev::display::modes().contains(&m) {
+            return Err("the display does not offer this resolution");
+        }
+        if main == Some(output) {
+            return change_resolution(m);
+        }
+    }
+    settings::update(|s| {
+        s.sizes.retain(|e| e.0 != output);
+        if let Some(m) = mode {
+            s.sizes.push((output, m.width, m.height));
+        }
+    });
+    crate::dev::display::arrange(arrangement_of(&settings::get()));
+    let Some((w, h)) = crate::dev::display::monitor_size() else { return Err("no screen") };
+    request_mode(justdk::DisplayMode { width: w as u32, height: h as u32 });
+    Ok(())
+}
+
+/// The monitors as the settings arrange them.
+fn arrangement_of(s: &settings::Settings) -> crate::dev::display::Arrangement {
+    crate::dev::display::Arrangement {
+        order: s.monitors.clone().unwrap_or_default(),
+        mirror: s.mirror,
+        primary: s.primary,
+        sizes: s.sizes.iter().map(|&(o, width, height)| (o, justdk::DisplayMode { width, height })).collect(),
+    }
 }
 
 /// Arranges several monitors: `order` the outputs from left to right,
@@ -628,13 +691,23 @@ pub fn change_monitors(order: Vec<u32>, primary: u32, mirror: bool) -> Result<()
         return Err("monitors can be arranged only with the graphical interface");
     }
     let Some((w, h)) = crate::dev::display::monitor_size() else { return Err("no screen") };
+    // The new primary keeps its own resolution: the one chosen for it, or
+    // the one it shows now.
+    let chosen = settings::get().sizes.iter().find(|e| e.0 == primary).map(|e| (e.1, e.2));
+    let now = crate::dev::display::monitors().iter().find(|m| m.output == primary).map(|m| (m.w as u32, m.h as u32));
+    let (mw, mh) = if mirror { (w as u32, h as u32) } else { chosen.or(now).unwrap_or((w as u32, h as u32)) };
+    let mode = justdk::DisplayMode { width: mw, height: mh };
+    let mode = if crate::dev::display::modes().contains(&mode) { mode } else { justdk::DisplayMode { width: w as u32, height: h as u32 } };
     settings::update(|s| {
         s.monitors = Some(order.clone());
         s.primary = Some(primary);
         s.mirror = mirror;
+        if s.resolution.is_some() || (mode.width, mode.height) != (w as u32, h as u32) {
+            s.resolution = Some((mode.width, mode.height));
+        }
     });
-    crate::dev::display::arrange(crate::dev::display::Arrangement { order, mirror });
-    request_mode(justdk::DisplayMode { width: w as u32, height: h as u32 });
+    crate::dev::display::arrange(arrangement_of(&settings::get()));
+    request_mode(mode);
     Ok(())
 }
 
@@ -718,11 +791,16 @@ fn take_scale_request() -> bool {
 }
 
 /// The resolution saved in the settings, if a driver can set it and the
-/// screen is not in it already.
+/// screen is not in it already; with none saved, a laptop panel's own.
 fn apply_saved_mode(d: &mut Display) {
-    let Some((w, h)) = settings::get().resolution else { return };
-    let mode = justdk::DisplayMode { width: w, height: h };
+    let saved = settings::get().resolution.map(|(width, height)| justdk::DisplayMode { width, height });
+    let Some(mode) = saved.or_else(crate::dev::display::panel_mode) else { return };
+    let (w, h) = (mode.width, mode.height);
     if crate::dev::display::controller().is_some() && d.mode() != mode {
+        if saved.is_none() && !crate::syslog::try_panel() {
+            crate::info!("gui", "{w}x{h} was not followed by half a minute of use: not set by itself, choose it in Settings");
+            return;
+        }
         if let Err(e) = d.set_mode(mode) {
             crate::warn!("gui", "{w}x{h}: {e}");
         }
@@ -733,7 +811,7 @@ fn apply_saved_mode(d: &mut Display) {
 /// then, the splash and the setup showed the same picture on all).
 fn arrange_monitors(d: &mut Display) {
     let s = settings::get();
-    let a = crate::dev::display::Arrangement { order: s.monitors.clone().unwrap_or_default(), mirror: s.mirror };
+    let a = arrangement_of(&s);
     if crate::dev::display::arrangement() == a {
         return;
     }

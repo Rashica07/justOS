@@ -14,6 +14,13 @@ org 0x7C00
 STAGE2_ADDR     equ 0x7E00
 BOOT_CD         equ 1               ; boot_flags: 2048-byte sectors
 
+; Some BIOSes take the start of a USB stick for a FAT volume: they look for the
+; jump, and a few write the drive's geometry over the parameter block after it.
+; No code or data of ours lives there.
+    jmp short start
+    nop
+    times 0x5A - ($ - $$) db 0
+
 start:
     cli
     xor ax, ax
@@ -26,6 +33,8 @@ start:
     sti
     cld
     mov [boot_drive], dl
+    mov si, msg_start               ; proof that the BIOS got here
+    call print
 
     cmp dword [boot_magic], 0x42435241   ; "ARCB"
     jne fail_table
@@ -87,6 +96,7 @@ print:
 .done:
     ret
 
+msg_start   db "justOS ", 0
 msg_disk    db "disk error", 0
 msg_table   db "no boot table", 0
 

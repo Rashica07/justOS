@@ -1,0 +1,8 @@
+Firmware for the Intel WiFi Link 5100 and 5300 cards, loaded by the iwn driver
+(system/drivers/iwn).
+
+Source: linux-firmware, https://gitlab.com/kernel-firmware/linux-firmware
+Branch main, fetched 2026-12-27
+
+File: intel/iwlwifi/iwlwifi-5000-5.ucode
+  sha256 da259ae4b436f4d166aad2139f23694c2737e25288095140a1809d60fe676247

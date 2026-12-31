@@ -179,8 +179,15 @@ impl Manager {
         }
         let path = fs::abs(&pkg.path).map_err(|e| e.to_string())?;
         let (bytes, _) = read_package(&path)?;
-        let module = Package::parse(&bytes).map_err(String::from)?.module;
-        let image = elf::load(module).map_err(|e| alloc::format!("{name}: {e}"))?;
+        let package = Package::parse(&bytes).map_err(String::from)?;
+        let inflated = match package.inflated {
+            Some(len) => match justzip::inflate_raw(package.module) {
+                Some((m, _)) if m.len() == len => Some(m),
+                _ => return Err(alloc::format!("{name}: the compressed module is damaged")),
+            },
+            None => None,
+        };
+        let image = elf::load(inflated.as_deref().unwrap_or(package.module)).map_err(|e| alloc::format!("{name}: {e}"))?;
         // SAFETY: the entry point of a verified module; it only stores the
         // table pointer and returns its static DriverInfo.
         let info = unsafe {
@@ -219,7 +226,16 @@ impl Manager {
     /// devices got a driver.
     fn configure(&mut self) -> usize {
         let mut bound = 0;
-        for d in dev::list() {
+        // In id order, also the devices a probe adds meanwhile: a disk behind
+        // a bus driver (Intel VMD) is found in the same pass.
+        let mut queue = alloc::collections::VecDeque::new();
+        let mut last = 0;
+        loop {
+            if queue.is_empty() {
+                queue.extend(dev::list().into_iter().filter(|n| n.info.id > last));
+                last = queue.back().map_or(last, |d| d.info.id);
+            }
+            let Some(d) = queue.pop_front() else { break };
             if d.has_driver() || !d.needs_driver() {
                 continue;
             }
@@ -227,6 +243,9 @@ impl Manager {
             if candidates.is_empty() {
                 dev::set_problem(d.info.id, Some(String::from("no driver available")));
                 continue;
+            }
+            if d.info.bus == justdk::BUS_PCI && dev::pci::power_up(d.info.location) {
+                crate::info!("drivers", "{} ({}) was asleep: woken", d.description(), d.location());
             }
             let mut last_error = None;
             for (_, pkg) in candidates {
@@ -239,8 +258,10 @@ impl Manager {
                     }
                 };
                 // SAFETY: probe of a loaded module, with a valid device.
+                // Above zero is a success too: network drivers return the
+                // number of what they registered.
                 let status = unsafe { (self.loaded[idx].info.probe)(&d.info) };
-                if status == OK {
+                if status >= OK {
                     let l = &mut self.loaded[idx];
                     l.devices.push(d.info.id);
                     l.used = true;
@@ -250,6 +271,7 @@ impl Manager {
                     last_error = None;
                     break;
                 } else if status != E_NODEV {
+                    quiet(&d.info);
                     let e = alloc::format!("{} could not start the device: {}", self.loaded[idx].name, justdk::status_name(status));
                     crate::warn!("drivers", "{e} ({})", d.location());
                     last_error = Some(e);
@@ -283,8 +305,6 @@ impl Manager {
         let i = self.loaded_index(name).expect("still loaded");
         let l = self.loaded.remove(i);
         for &d in &l.devices {
-            // As in `remove_device`: the kernel lets go of the device first,
-            // so that nothing calls into the module while it tears down.
             dev::pm::forget(d);
             dev::irq::detach(d, None);
             let _ = dev::block::unregister_device(d);
@@ -340,6 +360,23 @@ fn detach_services(id: u32) {
     dev::camera::remove_device(id);
     dev::display::remove_device(id);
     crate::bt::remove_device(id);
+}
+
+/// After a probe that failed half-way: nothing the driver left behind may
+/// call into its module, which is unloaded, and a network card stops writing
+/// into memory that was freed. (Not other cards: a screen may still be
+/// shown from memory.)
+fn quiet(info: &justdk::DeviceInfo) {
+    const NETWORK: u8 = 0x02;
+    const COMMAND: u16 = 0x04;
+    const BUS_MASTER: u32 = 1 << 2;
+    dev::pm::forget(info.id);
+    dev::irq::detach(info.id, None);
+    detach_services(info.id);
+    if info.bus == justdk::BUS_PCI && info.class == NETWORK {
+        let c = dev::pci::read(info.location, COMMAND, 2);
+        dev::pci::write(info.location, COMMAND, 2, c & !BUS_MASTER);
+    }
 }
 
 /// First pass at boot: drivers from the boot pack.

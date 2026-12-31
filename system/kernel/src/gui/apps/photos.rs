@@ -5,15 +5,19 @@
 //! wallpapers, each with how many. On the right the grid, in three sizes;
 //! a photo opens large, with the ones beside it in a strip under it and
 //! buttons for the favourites, the details (size, pixels, when, where),
-//! the wallpaper and the folder.
+//! the wallpaper, the folder, the bin and the changes ([`edit`]).
 //!
 //! - The arrows move in the grid, Invio or Spazio opens, Esc goes back.
 //! - Open: the arrows (or Spazio) go through them, Inizio and Fine to the
-//!   first and the last, F a favourite, I the details.
+//!   first and the last, F a favourite, I the details, E changes it, Canc
+//!   moves it to the bin.
 //! - Ctrl+1..4 the albums, Ctrl+più and Ctrl+meno the size.
+
+mod edit;
 
 use crate::dev::input::{Key, KeyEvent};
 use crate::fs;
+use crate::gui::dnd;
 use crate::gui::gfx::{Canvas, Rect};
 use crate::gui::settings;
 use crate::gui::text::{self, Font};
@@ -105,6 +109,8 @@ enum Btn {
     Info,
     Wall,
     Folder,
+    Edit,
+    Bin,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -114,6 +120,7 @@ enum Hot {
     Tile(usize),
     Btn(Btn),
     Strip(usize),
+    Editor(edit::Hot),
 }
 
 pub struct Photos {
@@ -122,7 +129,10 @@ pub struct Photos {
     size: usize,
     /// The photo chosen in the grid (by the keyboard or a click).
     sel: Option<usize>,
+    flick: wm::Flick,
     open: Option<Open>,
+    /// The open photo is being changed.
+    editor: Option<edit::Editor>,
     info: bool,
     scroll: i32,
     hot: Option<Hot>,
@@ -172,7 +182,9 @@ impl Photos {
             album: 0,
             size: 1,
             sel: None,
+            flick: wm::Flick::default(),
             open: None,
+            editor: None,
             info: false,
             scroll: 0,
             hot: None,
@@ -217,6 +229,7 @@ impl Photos {
         self.scroll = 0;
         self.sel = None;
         self.open = None;
+        self.editor = None;
     }
 
     fn toggle_fav(&mut self, i: usize) {
@@ -280,6 +293,8 @@ impl Photos {
             Btn::Wall => at(1),
             Btn::Info => at(2),
             Btn::Fav => at(3),
+            Btn::Edit => at(4),
+            Btn::Bin => at(5),
         }
     }
 
@@ -293,6 +308,15 @@ impl Photos {
     fn info_rect(area: Rect) -> Rect {
         let m = Self::main(area);
         Rect::new(m.right() - 16 - INFO_W, m.y + HEADER, INFO_W, m.h - HEADER - STRIP_H - 16)
+    }
+
+    /// While a photo is changed: the title row (less its margins), where the
+    /// photo is and the panel beside it.
+    fn editing(area: Rect) -> (Rect, Rect, Rect) {
+        let m = Self::main(area);
+        let head = Rect::new(m.x + 22, m.y + 18, m.w - 40, 36);
+        let body = Rect::new(m.x + 28, m.y + HEADER + 12, m.w - 56 - INFO_W - 12, m.h - HEADER - 36);
+        (head, body, Rect::new(m.right() - 16 - INFO_W, m.y + HEADER, INFO_W, m.h - HEADER - 16))
     }
 
     /// The strip: the photos around the open one, as (position in the
@@ -315,8 +339,15 @@ impl Photos {
         if let Some(a) = (0..ALBUMS.len()).find(|&a| Self::album_rect(area, a).contains(ax, ay)) {
             return Some(Hot::Album(a));
         }
-        if self.open.is_some() {
-            for b in [Btn::Back, Btn::Fav, Btn::Info, Btn::Wall, Btn::Folder] {
+        if let Some(e) = &self.editor {
+            let (head, stage, panel) = Self::editing(area);
+            return e.hot_at(head, stage, panel, ax, ay).map(Hot::Editor);
+        }
+        if let Some(o) = &self.open {
+            for b in [Btn::Back, Btn::Fav, Btn::Info, Btn::Wall, Btn::Folder, Btn::Edit, Btn::Bin] {
+                if b == Btn::Bin && self.photos[o.i].wallpaper {
+                    continue;
+                }
                 if self.btn(area, b).contains(ax, ay) {
                     return Some(Hot::Btn(b));
                 }
@@ -341,7 +372,7 @@ impl Photos {
             self.photos[i].dims = Some((img.w, img.h));
             fit(&img, st.w, st.h)
         });
-        self.open = Some(Open { i, img, stage: (st.w, st.h), anim: Anim::new(220) });
+        self.open = Some(Open { i, img, stage: (st.w, st.h), anim: Anim::motion(220) });
         self.sel = self.shown().iter().position(|&n| n == i);
     }
 
@@ -355,6 +386,51 @@ impl Photos {
             let area = self.last;
             self.open_at(shown[k], area);
         }
+    }
+
+    /// Starts changing the open photo.
+    fn start_edit(&mut self) {
+        let Some(i) = self.open.as_ref().map(|o| o.i) else { return };
+        let path = &self.photos[i].path;
+        match decode(path) {
+            Some(img) => self.editor = Some(edit::Editor::new(i, path, &img, Self::editing(self.last).1)),
+            None => self.say("Questa foto non si può modificare"),
+        }
+    }
+
+    /// Opens the photo at `path`, in its album or among all of them.
+    fn open_path(&mut self, path: &str) {
+        let Some(i) = self.photos.iter().position(|p| p.path == path) else { return };
+        if !self.in_album(self.album, &self.photos[i]) {
+            self.album = 0;
+        }
+        self.open_at(i, self.last);
+    }
+
+    /// Moves photo `i` to the bin; the one after it takes its place.
+    fn bin(&mut self, i: usize) -> Action {
+        if self.photos[i].wallpaper {
+            self.say("Gli sfondi di sistema non si eliminano");
+            return Action::Redraw;
+        }
+        let k = self.shown().iter().position(|&n| n == i).unwrap_or(0);
+        let open = self.open.is_some();
+        if let Err(e) = dnd::to_bin(&[self.photos[i].path.clone()]) {
+            return Action::Notify(String::from("Cestino"), format!("Non si può spostare nel Cestino: {e}"), "trash");
+        }
+        let scroll = self.scroll;
+        self.refresh();
+        self.scroll = scroll;
+        let shown = self.shown();
+        if let Some(&next) = shown.get(k).or(shown.last()) {
+            if open {
+                self.open_at(next, self.last);
+            } else {
+                self.sel = Some(k.min(shown.len() - 1));
+            }
+        }
+        self.say("Nel Cestino");
+        Action::Redraw
     }
 
     fn set_wallpaper(&mut self, i: usize) -> Action {
@@ -505,14 +581,24 @@ impl Photos {
         let shown = self.shown();
         let at = shown.iter().position(|&n| n == i).unwrap_or(0);
         let x = m.x + 66;
-        let fav = self.btn(area, Btn::Fav);
-        k.text_fit(c, Font::Strong18, x, m.y + 28, fav.x - 16 - x, &p.name, ui::text());
+        let first = self.btn(area, if p.wallpaper { Btn::Edit } else { Btn::Bin });
+        k.text_fit(c, Font::Strong18, x, m.y + 28, first.x - 16 - x, &p.name, ui::text());
         let mut sub = format!("{} di {}", at + 1, shown.len());
         if let Some((w, h)) = p.dims {
             sub.push_str(&format!(" · {w} × {h}"));
         }
-        k.text_fit(c, Font::Small, x, m.y + 48, fav.x - 16 - x, &sub, ui::text_dim());
-        for (b, icon) in [(Btn::Fav, "heart"), (Btn::Info, "info"), (Btn::Wall, "monitor"), (Btn::Folder, "folder-open")] {
+        k.text_fit(c, Font::Small, x, m.y + 48, first.x - 16 - x, &sub, ui::text_dim());
+        for (b, icon) in [
+            (Btn::Bin, "trash-2"),
+            (Btn::Edit, "sliders-horizontal"),
+            (Btn::Fav, "heart"),
+            (Btn::Info, "info"),
+            (Btn::Wall, "monitor"),
+            (Btn::Folder, "folder-open"),
+        ] {
+            if b == Btn::Bin && p.wallpaper {
+                continue;
+            }
             let r = self.btn(area, b);
             let on = (b == Btn::Fav && p.favorite) || (b == Btn::Info && self.info);
             if on {
@@ -634,6 +720,8 @@ impl App for Photos {
                     m::item("Apri", "maximize", m::key(K::Enter)),
                     m::item("Aggiungi alle preferite", "heart", m::key(K::Char('f'))),
                     m::item("Informazioni", "info", m::key(K::Char('i'))),
+                    m::item("Modifica", "sliders-horizontal", m::key(K::Char('e'))),
+                    m::item("Sposta nel cestino", "trash-2", m::key(K::Delete)),
                     m::line(),
                     m::item("Chiudi la foto", "x", m::key(K::Escape))
                 ]
@@ -672,7 +760,14 @@ impl App for Photos {
         self.last = area;
         self.scroll = self.scroll.clamp(0, self.max_scroll(area));
         self.draw_sidebar(c, area);
-        if self.open.is_some() {
+        if let Some(e) = &mut self.editor {
+            let (head, stage, panel) = Self::editing(area);
+            let hot = match self.hot {
+                Some(Hot::Editor(h)) => Some(h),
+                _ => None,
+            };
+            e.draw(c, head, stage, panel, &self.photos[e.i].name, hot);
+        } else if self.open.is_some() {
             self.draw_open(c, area);
         } else {
             self.draw_grid(c, area);
@@ -697,12 +792,20 @@ impl App for Photos {
                     self.open_at(i, area);
                 }
             }
+            Some(Hot::Editor(h)) => {
+                let Some(e) = &mut self.editor else { return Action::None };
+                if e.press(h, Self::editing(area).2, ax, ay) == edit::Did::Leave {
+                    self.editor = None;
+                }
+            }
             Some(Hot::Btn(b)) => {
                 let Some(i) = self.open.as_ref().map(|o| o.i) else { return Action::None };
                 match b {
                     Btn::Back => self.open = None,
                     Btn::Fav => self.toggle_fav(i),
                     Btn::Info => self.info = !self.info,
+                    Btn::Edit => self.start_edit(),
+                    Btn::Bin => return self.bin(i),
                     Btn::Wall => return self.set_wallpaper(i),
                     Btn::Folder => {
                         let dir = self.photos[i].path.rsplit_once('/').map_or(String::new(), |(d, _)| String::from(d));
@@ -715,6 +818,21 @@ impl App for Photos {
         Action::Redraw
     }
 
+    fn drag(&mut self, x: i32, y: i32, area: Rect) -> bool {
+        let (_, stage, panel) = Self::editing(area);
+        self.editor.as_mut().is_some_and(|e| e.drag(stage, panel, area.x + x, area.y + y))
+    }
+
+    fn release(&mut self, _area: Rect) -> Action {
+        match &mut self.editor {
+            Some(e) => {
+                e.release();
+                Action::Redraw
+            }
+            None => Action::None,
+        }
+    }
+
     fn hover(&mut self, at: Option<(i32, i32)>, area: Rect) -> bool {
         let h = at.and_then(|(x, y)| self.hot_at(area, area.x + x, area.y + y));
         let changed = h != self.hot;
@@ -724,6 +842,14 @@ impl App for Photos {
 
     fn key(&mut self, ev: KeyEvent) -> Action {
         let area = self.last;
+        if let Some(e) = &mut self.editor {
+            match e.key(ev) {
+                edit::Did::Nothing => return Action::None,
+                edit::Did::Changed => {}
+                edit::Did::Leave => self.editor = None,
+            }
+            return Action::Redraw;
+        }
         if ev.ctrl {
             match ev.key {
                 Key::Char(c @ '1'..='4') => self.set_album(c as usize - '1' as usize),
@@ -742,6 +868,8 @@ impl App for Photos {
                 Key::End => self.step(100_000),
                 Key::Char('f' | 'F') => self.toggle_fav(i),
                 Key::Char('i' | 'I') => self.info = !self.info,
+                Key::Char('e' | 'E') => self.start_edit(),
+                Key::Delete => return self.bin(i),
                 _ => return Action::None,
             }
             return Action::Redraw;
@@ -778,6 +906,18 @@ impl App for Photos {
                     self.toggle_fav(i);
                 }
             }
+            Key::Char('e' | 'E') => {
+                if let Some(i) = cur.and_then(|k| self.shown().get(k).copied()) {
+                    self.open_at(i, area);
+                    self.start_edit();
+                }
+                return Action::Redraw;
+            }
+            Key::Delete => {
+                if let Some(i) = cur.and_then(|k| self.shown().get(k).copied()) {
+                    return self.bin(i);
+                }
+            }
             Key::Escape if cur.is_some() => self.sel = None,
             _ => return Action::None,
         }
@@ -786,6 +926,9 @@ impl App for Photos {
     }
 
     fn scroll(&mut self, lines: i32) -> bool {
+        if self.editor.is_some() {
+            return false;
+        }
         if self.open.is_some() {
             self.step(lines.signum() as i64);
             return true;
@@ -795,7 +938,29 @@ impl App for Photos {
         old != self.scroll
     }
 
+    /// Sideways: the next or the previous photo, when one is open.
+    fn hscroll(&mut self, cols: i32) -> bool {
+        if self.open.is_none() || self.editor.is_some() {
+            return false;
+        }
+        let d = self.flick.step(cols, time::uptime_ms());
+        self.step(d);
+        d != 0
+    }
+
     fn tick(&mut self) -> bool {
+        if let Some(r) = self.editor.as_mut().and_then(|e| e.saved()) {
+            match r {
+                Ok(path) => {
+                    self.editor = None;
+                    self.refresh();
+                    self.open_path(&path);
+                    self.say("Copia salvata");
+                }
+                Err(e) => self.note = Some((format!("Non salvata: {e}"), time::uptime_ms())),
+            }
+            return true;
+        }
         if self.note.as_ref().is_some_and(|(_, t)| time::uptime_ms() - t > 1800) {
             self.note = None;
             return true;
@@ -812,6 +977,10 @@ impl App for Photos {
     }
 
     fn refresh(&mut self) {
+        // Not under a photo being changed.
+        if self.editor.is_some() {
+            return;
+        }
         let (album, size) = (self.album, self.size);
         *self = Photos::new();
         self.album = album;

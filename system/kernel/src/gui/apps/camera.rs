@@ -6,7 +6,6 @@
 use crate::dev::camera;
 use crate::fs;
 use crate::gui::gfx::{Canvas, Rect};
-use crate::gui::qoi;
 use crate::gui::text::{self, Font};
 use crate::gui::ui;
 use crate::gui::wm::{Action, App};
@@ -89,7 +88,7 @@ impl Camera {
     fn shoot(&mut self) {
         let Some(p) = &self.picture else { return };
         let d = crate::time::from_epoch(crate::time::now());
-        let name = format!("Foto {}-{:02}-{:02} alle {:02}.{:02}.{:02}.qoi", d.year, d.month, d.day, d.hour, d.min, d.sec);
+        let name = format!("Foto {}-{:02}-{:02} alle {:02}.{:02}.{:02}.jpg", d.year, d.month, d.day, d.hour, d.min, d.sec);
         let saved = fs::abs(DIR).and_then(|dir| {
             let parent = dir.parent();
             if !fs::exists(&parent) {
@@ -98,7 +97,10 @@ impl Camera {
             if !fs::exists(&dir) {
                 fs::make_dir(&dir)?;
             }
-            fs::write_file(&dir.join(&name), &qoi::encode(p))
+            fs::write_file(
+                &dir.join(&name),
+                &justimage::encode_jpeg(&p.px, p.pixel_width() as usize, p.pixel_height() as usize, p.pixel_width() as usize, 92),
+            )
         });
         self.note = match saved {
             Ok(()) => String::from("Salvata in Immagini › Rullino"),

@@ -221,8 +221,34 @@ pub fn available() -> Vec<PackageInfo> {
     v
 }
 
+/// Apps of justOS that show only once installed from the Negozio: they are
+/// in the kernel already, so there is nothing to download and installing
+/// one writes its `<id>.info` alone.
+pub const PARTS: [&str; 1] = ["torrents"];
+
+/// `id` as one of [`PARTS`].
+pub fn part(id: &str) -> Option<&'static str> {
+    PARTS.into_iter().find(|p| *p == id)
+}
+
+/// Programs that come with the system and stay on its volume when they are
+/// taken away: only their `<id>.info` goes, and the Negozio writes it again.
+const KEPT: [(&str, &str); 1] = [("justbrowse", "sys:/apps/point.app")];
+
+fn kept(id: &str) -> Option<&'static str> {
+    KEPT.iter().find(|k| k.0 == id && path(k.1).is_ok_and(|p| fs::exists(&p))).map(|k| k.1)
+}
+
+/// Whether a built-in app is here: all are, but the [`PARTS`] not installed.
+pub fn has(id: &str) -> bool {
+    part(id).is_none() || installed(id).is_some()
+}
+
 /// Where an installed package's program is.
 pub fn program_path(p: &PackageInfo) -> String {
+    if part(&p.id).is_some() {
+        return format!("{APPS}/{}.info", p.id);
+    }
     if !p.program.is_empty() {
         return p.program.clone();
     }
@@ -253,6 +279,11 @@ pub fn installed_all() -> Vec<PackageInfo> {
 
 /// The icon of a package: "@<file>" if it has a picture of its own.
 pub fn icon(id: &str) -> Option<String> {
+    // A program that is not named after its package.
+    let id = KEPT.iter().find(|k| k.1.strip_prefix("sys:/apps/").and_then(|f| f.strip_suffix(".app")) == Some(id)).map_or(id, |k| k.0);
+    if let Some(id) = part(id) {
+        return Some(id.to_string());
+    }
     if let Some(p) = installed(id).filter(|p| !p.icon.is_empty()) {
         return Some(p.icon);
     }
@@ -281,22 +312,29 @@ pub fn install(id: &str) -> Result<PackageInfo, Error> {
             fs::copy_file(&icon, &path(&format!("{APPS}/{id}.qoi"))?)?;
         }
     }
+    crate::gui::appfolder::changed();
     Ok(p)
 }
 
 pub fn remove(id: &str) -> Result<(), Error> {
     let p = read_info(&format!("{APPS}/{id}.info"), id).ok_or(Error::NotFound)?;
+    if id == "torrents" {
+        crate::torrent::quit();
+    }
     if p.removes_slowly() {
         let _ = fs::remove(&path(&format!("{APPS}/{id}.info"))?);
         return Ok(());
     }
-    for f in [program_path(&p), format!("{APPS}/{id}.info"), format!("{APPS}/{id}.qoi")] {
-        if let Ok(f) = path(&f) {
+    let kept = kept(id).is_some_and(|k| k.eq_ignore_ascii_case(&p.program));
+    let all = [format!("{APPS}/{id}.info"), program_path(&p), format!("{APPS}/{id}.qoi")];
+    for f in all.iter().take(if kept { 1 } else { 3 }) {
+        if let Ok(f) = path(f) {
             if fs::exists(&f) {
                 fs::remove(&f)?;
             }
         }
     }
+    crate::gui::appfolder::changed();
     Ok(())
 }
 
@@ -520,7 +558,6 @@ pub fn asset_platform(name: &str) -> Option<Platform> {
         ".sbom",
         ".txt",
         ".json",
-        ".tar.xz",
         ".tar.bz2",
         ".7z",
         ".appimage",
@@ -542,6 +579,16 @@ pub fn asset_platform(name: &str) -> Option<Platform> {
         return Some(Platform::Linux);
     }
     None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn accepts_linux_x86_64_tar_xz_assets() {
+        assert_eq!(asset_platform("tool-x86_64-linux.tar.xz"), Some(Platform::Linux));
+    }
 }
 
 /// The latest release of `repo`: its tag and the files justOS could use,
@@ -724,6 +771,8 @@ impl Turn {
 impl Drop for Turn {
     fn drop(&mut self) {
         SERVING.fetch_add(1, core::sync::atomic::Ordering::SeqCst);
+        // The folder Applicazioni follows what was installed or removed.
+        crate::gui::appfolder::changed();
     }
 }
 
@@ -791,7 +840,32 @@ pub fn android_ready() -> bool {
     path(ATL_RUN).is_ok_and(|p| fs::exists(&p))
 }
 
+/// Installs one of the [`PARTS`] or of the [`KEPT`].
+fn install_part(app: &CatalogApp) -> Result<(), String> {
+    let mut info = format!(
+        "name={}\ncategory={}\nabout={}\nversion={}\ndeveloper={}\ntype=native\ngui=yes\n",
+        app.name,
+        app.category,
+        app.about,
+        env!("CARGO_PKG_VERSION"),
+        app.developer
+    );
+    if let Some(program) = kept(&app.id) {
+        info.push_str(&format!("program={program}\ncommand={}\n", app.id));
+    }
+    let file = path(&format!("{APPS}/{}.info", app.id)).map_err(|e| e.to_string())?;
+    fs::write_file(&file, info.as_bytes()).map_err(|e| e.to_string())?;
+    if app.id == "torrents" {
+        crate::torrent::start();
+    }
+    crate::gui::appfolder::changed();
+    Ok(())
+}
+
 fn install_remote(app: &CatalogApp) -> Result<(), String> {
+    if part(&app.id).is_some() || kept(&app.id).is_some() {
+        return install_part(app);
+    }
     if !app.tarball.is_empty() {
         return install_tarball(app);
     }
@@ -1098,7 +1172,10 @@ fn install_deb(app: &CatalogApp) -> Result<(), String> {
         let program = crate::user::find_linux_program(command).ok_or_else(|| format!("{} non ha installato il comando {command}", app.name))?;
         (program.to_string(), String::new())
     } else {
-        debinst::desktop_program(&app.desktop).ok_or_else(|| format!("{} non ha una finestra da aprire", app.name))?
+        // The catalog's file, else the one the package has now.
+        debinst::desktop_program(&app.desktop)
+            .or_else(|| names.first().and_then(|n| debinst::package_program(n)))
+            .ok_or_else(|| format!("{} non ha una finestra da aprire", app.name))?
     };
     let extra: Vec<String> = deb_names().into_iter().filter(|n| !before.contains(n) && !names.contains(&n.as_str())).collect();
     let version = crate::apt::installed()
@@ -1257,6 +1334,16 @@ fn install_tarball(app: &CatalogApp) -> Result<(), String> {
     Ok(())
 }
 
+/// Takes a package of any kind away, and returns when it is done.
+pub fn remove_now(id: &str) -> Result<(), String> {
+    let p = installed(id).ok_or("non è installato")?;
+    if !p.removes_slowly() {
+        return remove(id).map_err(|e| e.to_string());
+    }
+    let _turn = Turn::wait();
+    remove_deb(id, &p)
+}
+
 /// Takes a program of Debian's archive away in the background, with the
 /// packages that came with it and that nothing else needs any more.
 pub fn start_remove(id: &str) {
@@ -1329,6 +1416,7 @@ fn save(app: &CatalogApp, version: &str, url: &str, program: &[u8]) -> Result<()
     fs::write_file(&path(&format!("{APPS}/{}.info", app.id)).map_err(|e| e.to_string())?, info.as_bytes()).map_err(|e| e.to_string())?;
     let icon = own_icon(app, program).unwrap_or_else(|| crate::gui::res::make_icon(&app.name, app.color, app.platform));
     let _ = fs::write_file(&path(&format!("{APPS}/{}.qoi", app.id)).map_err(|e| e.to_string())?, &icon);
+    crate::gui::appfolder::changed();
     Ok(())
 }
 
@@ -1374,26 +1462,19 @@ fn color_for(name: &str) -> u32 {
 /// Whether a file is a package `install_file` understands (by its name).
 pub fn is_package(name: &str) -> bool {
     let l = name.to_ascii_lowercase();
-    [".deb", ".pkg", ".mpkg", ".zip", ".tar.gz", ".tgz", ".tar.xz", ".txz", ".tar", ".gz"].iter().any(|e| l.ends_with(e))
+    [".deb", ".zip", ".tar.gz", ".tgz", ".tar.xz", ".txz", ".tar", ".gz"].iter().any(|e| l.ends_with(e))
 }
 
 /// Installs a package file from this computer (double-clicked in Files):
 ///
-/// - a Debian `.deb` or a `.tar.gz`/`.tgz`/`.tar.xz`/`.tar`/`.zip`/`.gz` with a static
-///   x86-64 Linux program or a 64-bit Windows program in it: installed into
-///   `sys:/apps` like a store program;
-/// - a macOS installer `.pkg`: its payload is unpacked into
-///   `sys:/home/Applicazioni macOS/<name>`. macOS programs themselves (Mach-O)
-///   cannot run on justOS; Linux or Windows programs inside are installed.
+/// a Debian `.deb` or a `.tar.gz`/`.tgz`/`.tar.xz`/`.tar`/`.zip`/`.gz` with a static
+/// x86-64 Linux program or a 64-bit Windows program in it, installed into
+/// `sys:/apps` like a store program.
 ///
 /// Returns what to tell the user.
 pub fn install_file(file: &str) -> Result<String, String> {
     let data = fs::read_file(&path(file).map_err(|e| e.to_string())?).map_err(|e| format!("{file}: {e}"))?;
     let name = file.rsplit('/').next().unwrap_or(file);
-    let lower = name.to_ascii_lowercase();
-    if lower.ends_with(".pkg") || lower.ends_with(".mpkg") {
-        return install_mac(&data, name);
-    }
     let entries = entries(&data, name)?;
     let platform = if entries.iter().any(|(_, d)| d.starts_with(b"\x7fELF")) {
         Platform::Linux
@@ -1410,7 +1491,7 @@ pub fn install_file(file: &str) -> Result<String, String> {
 /// "ripgrep_14.1.0-1_amd64.deb" → "ripgrep"; "tool-1.2-x86_64.tar.gz" → "tool-1.2-x86_64".
 fn package_stem(name: &str) -> String {
     let mut s = name;
-    for ext in [".deb", ".pkg", ".mpkg", ".zip", ".tgz", ".txz", ".gz", ".xz", ".tar"] {
+    for ext in [".deb", ".zip", ".tgz", ".txz", ".gz", ".xz", ".tar"] {
         if s.to_ascii_lowercase().ends_with(ext) {
             s = &s[..s.len() - ext.len()];
         }
@@ -1438,52 +1519,6 @@ fn install_program(program_name: &str, program: &[u8], id: &str, platform: Platf
     };
     save(&app, "", source, program)?;
     Ok(format!("{command} ({}) è installato: scrivi \"{command}\" nel terminale", platform.name()))
-}
-
-fn install_mac(data: &[u8], name: &str) -> Result<String, String> {
-    let xar = justzip::unxar(data).ok_or("il pacchetto macOS è danneggiato")?;
-    let stem = package_stem(name);
-    let dest = format!("sys:/home/Applicazioni macOS/{stem}");
-    let mut files = 0;
-    let mut native = None;
-    for payload in xar.iter().filter(|e| e.name == "Payload" || e.name.ends_with("/Payload")) {
-        let cpio = if payload.data.starts_with(b"\x1f\x8b") {
-            justzip::gunzip(&payload.data).ok_or("il pacchetto macOS è danneggiato")?
-        } else if payload.data.starts_with(b"pbzx") {
-            justzip::unpbzx(&payload.data).ok_or("il pacchetto macOS è danneggiato (o usa una compressione che justOS non legge)")?
-        } else {
-            payload.data.clone()
-        };
-        for e in justzip::uncpio(&cpio).ok_or("il contenuto del pacchetto macOS è danneggiato")? {
-            if e.link.is_some() {
-                continue;
-            }
-            let target = format!("{dest}/{}", e.name);
-            if e.dir {
-                make_dirs(&target);
-                continue;
-            }
-            if let Some((parent, _)) = target.rsplit_once('/') {
-                make_dirs(parent);
-            }
-            let p = path(&target).map_err(|e| e.to_string())?;
-            fs::write_file(&p, &e.data).map_err(|err| format!("{target}: {err}"))?;
-            files += 1;
-            if native.is_none() && (e.data.starts_with(b"\x7fELF") || e.data.starts_with(b"MZ")) {
-                native = Some((e.name.clone(), e.data));
-            }
-        }
-    }
-    if files == 0 {
-        return Err("il pacchetto macOS non contiene file".to_string());
-    }
-    if let Some((n, d)) = native {
-        let platform = if d.starts_with(b"MZ") { Platform::Windows } else { Platform::Linux };
-        if let Ok((n, d)) = pick(&[(n, d)], "", "", platform) {
-            return install_program(&n, &d, &stem, platform, name);
-        }
-    }
-    Ok(format!("{files} file estratti in {dest}. I programmi macOS non possono girare su justOS"))
 }
 
 /// Makes a directory and those above it (those that exist are kept).

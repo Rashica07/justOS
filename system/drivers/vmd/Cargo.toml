@@ -1,0 +1,26 @@
+[package]
+name = "vmd"
+description = "justOS driver: Intel Volume Management Device"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+
+# Config space, bus numbers and addresses: a library, so that it is tested on
+# the build machine against a made-up domain.
+[lib]
+name = "vmd_core"
+path = "src/lib.rs"
+test = true
+
+[[bin]]
+name = "vmd"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+justdrv.workspace = true
+
+[lints]
+workspace = true

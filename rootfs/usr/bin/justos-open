@@ -11,7 +11,7 @@ if [ "$1" = "--show" ]; then
 fi
 for f in "$@"; do
     case "$f" in
-        file://* | http://* | https://* | /*) t=$f ;;
+        file://* | http://* | https://* | magnet:* | /*) t=$f ;;
         mailto:* | tel:* | ftp://* ) continue ;;
         *) t=$PWD/$f ;;
     esac

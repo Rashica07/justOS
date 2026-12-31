@@ -1,0 +1,39 @@
+Which library or function a delayed import (MSVC's) did not find: the exception's
+code does not say.
+
+diff --git a/dlls/ntdll/exception.c b/dlls/ntdll/exception.c
+--- a/dlls/ntdll/exception.c
++++ b/dlls/ntdll/exception.c
+@@ -221,6 +221,32 @@
+         }
+         break;
+ 
++    case 0xc06d007e:  /* MSVC's delayed import: no such library */
++    case 0xc06d007f:  /* or no such function */
++        if (rec->NumberParameters == 1)
++        {
++            const struct
++            {
++                DWORD       size;
++                const void *descr;
++                void      **func;
++                const char *dll;
++                BOOL        by_name;
++                const char *name;
++                HMODULE     module;
++                void       *found;
++                DWORD       error;
++            } *info = (const void *)rec->ExceptionInformation[0];
++
++            if (info->size < sizeof(*info)) break;
++            if (info->by_name)
++                ERR( "delayed import %s: %s, error %lu\n", debugstr_a(info->dll), debugstr_a(info->name), info->error );
++            else
++                ERR( "delayed import %s: function %Iu, error %lu\n", debugstr_a(info->dll),
++                     (ULONG_PTR)info->name & 0xffff, info->error );
++        }
++        break;
++
+     case DBG_PRINTEXCEPTION_C:
+         WARN( "%s\n", debugstr_an((char *)rec->ExceptionInformation[1], rec->ExceptionInformation[0] - 1) );
+         break;

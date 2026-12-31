@@ -6,9 +6,12 @@
 //! controller and describes the new framebuffer, which replaces the old one.
 //!
 //! A controller with several outputs (its driver called `display_heads`)
-//! shows the screen on every monitor attached. They all get the same
-//! resolution: side by side they make one framebuffer as wide as all of
-//! them, each monitor showing its part; mirrored, each shows all of it.
+//! shows the screen on every monitor attached. Side by side they make one
+//! framebuffer as wide as all of them and as tall as the tallest, each
+//! monitor showing its part at its own resolution: the primary at the one
+//! [`set_mode`] is given, the others at the one chosen for them or else the
+//! one the monitor prefers. Mirrored, each shows all of it, at one
+//! resolution.
 //! [`monitors`] tells the interface where each one is. Until the desktop
 //! arranges them ([`arrange`]) they mirror, so the splash and the
 //! first-start setup show the same on all of them.
@@ -17,8 +20,9 @@ use crate::console::FbInfo;
 use crate::sync::IrqLock;
 use alloc::string::String;
 use alloc::vec::Vec;
+use core::ffi::c_void;
 use core::sync::atomic::{AtomicBool, Ordering};
-use justdk::{DisplayDesc, DisplayHead, DisplayHeads, DisplayMode, DisplayOutput, Framebuffer, Status, E_INVAL, OK, OUTPUT_CONNECTED};
+use justdk::{DisplayDesc, DisplayHead, DisplayHeads, DisplayMode, DisplayOutput, DisplayWait, Framebuffer, Status, E_INVAL, OK, OUTPUT_CONNECTED};
 
 struct Controller {
     device: u32,
@@ -26,6 +30,8 @@ struct Controller {
     desc: *const DisplayDesc,
     /// How it drives several monitors, if it can.
     heads: Option<DisplayHeads>,
+    /// Waits for the monitor to be elsewhere, if it can.
+    wait: Option<(*mut c_void, DisplayWait)>,
 }
 
 /// A monitor: an output of the controller and the rectangle of the screen
@@ -47,6 +53,11 @@ pub struct Arrangement {
     pub order: Vec<u32>,
     /// Every monitor shows the same picture.
     pub mirror: bool,
+    /// The primary's output: side by side it gets the resolution
+    /// [`set_mode`] is given (None: output 0, or the first).
+    pub primary: Option<u32>,
+    /// Resolutions chosen for single monitors, side by side.
+    pub sizes: Vec<(u32, DisplayMode)>,
 }
 
 /// What the screen is now: the resolution of each monitor and what each
@@ -57,7 +68,7 @@ struct Layout {
 }
 
 static LAYOUT: IrqLock<Option<Layout>> = IrqLock::new(None);
-static ARRANGEMENT: IrqLock<Arrangement> = IrqLock::new(Arrangement { order: Vec::new(), mirror: true });
+static ARRANGEMENT: IrqLock<Arrangement> = IrqLock::new(Arrangement { order: Vec::new(), mirror: true, primary: None, sizes: Vec::new() });
 /// A driver said a monitor came or went.
 static CHANGED: AtomicBool = AtomicBool::new(false);
 
@@ -83,7 +94,7 @@ pub fn register(device: u32, desc: *const DisplayDesc) -> Status {
     let mut c = CONTROLLERS.lock();
     let n = c.len();
     crate::info!("display", "display{n}: {name}");
-    c.push(Some(Controller { device, name, desc, heads: None }));
+    c.push(Some(Controller { device, name, desc, heads: None, wait: None }));
     n as Status
 }
 
@@ -94,6 +105,30 @@ pub fn register_heads(display: u32, heads: DisplayHeads) -> Status {
     ctl.heads = Some(heads);
     crate::info!("display", "display{display}: several monitors");
     OK
+}
+
+/// Display `display` can tell when the monitor is not reading some rows.
+pub fn register_wait(display: u32, ctx: *mut c_void, wait: DisplayWait) -> Status {
+    let mut c = CONTROLLERS.lock();
+    let Some(ctl) = c.get_mut(display as usize).and_then(|s| s.as_mut()) else { return E_INVAL };
+    ctl.wait = Some((ctx, wait));
+    crate::info!("display", "display{display}: new pictures wait for the monitor's reading");
+    OK
+}
+
+/// Before rows `y` to `y + h` of the screen are written: waits until the
+/// monitor is not reading them, or it would show the old picture above and
+/// the new one below. Not for more than half the screen: the wait would
+/// cost more than it gives.
+pub fn wait(y: i32, h: i32, screen: i32) {
+    if h <= 0 || h > screen / 2 || !super::pm::awake() {
+        return;
+    }
+    let found = CONTROLLERS.lock().iter().flatten().next().and_then(|c| c.wait);
+    if let Some((ctx, f)) = found {
+        // SAFETY: the driver's own function, while it is registered.
+        unsafe { f(ctx, y.max(0) as u32, h as u32) };
+    }
 }
 
 /// A monitor came or went on display `display`: the interface lays the
@@ -218,17 +253,45 @@ fn ordered(a: &Arrangement, connected: &[u32]) -> Vec<u32> {
     v
 }
 
-/// The screen for monitors of `mode` on `outputs`, left to right: side by
-/// side, or each showing all of it.
-fn layout(mode: DisplayMode, outputs: &[u32], mirror: bool) -> (DisplayMode, Vec<DisplayHead>) {
-    let (w, h) = (mode.width, mode.height);
-    let heads: Vec<DisplayHead> = outputs
+/// The resolution of the monitor on `output`, one of `outputs` arranged
+/// as `a` says, when the primary's is `mode`; `preferred` has the size each
+/// monitor asks for.
+fn size_of(output: u32, mode: DisplayMode, outputs: &[u32], a: &Arrangement, preferred: &[(u32, DisplayOutput)]) -> DisplayMode {
+    if a.mirror || outputs.len() < 2 {
+        return mode;
+    }
+    let primary = a.primary.filter(|p| outputs.contains(p)).or(outputs.contains(&0).then_some(0)).unwrap_or(outputs[0]);
+    if output == primary {
+        return mode;
+    }
+    if let Some(&(_, m)) = a.sizes.iter().find(|s| s.0 == output) {
+        return m;
+    }
+    preferred
         .iter()
-        .enumerate()
-        .map(|(i, &output)| DisplayHead { output, x: if mirror { 0 } else { i as u32 * w }, y: 0, width: w, height: h })
-        .collect();
-    let across = if mirror { 1 } else { heads.len().max(1) as u32 };
-    (DisplayMode { width: across * w, height: h }, heads)
+        .find(|p| p.0 == output)
+        .map(|p| DisplayMode { width: p.1.width, height: p.1.height })
+        .filter(|m| m.width >= 640 && m.height >= 480)
+        .unwrap_or(mode)
+}
+
+/// The screen for the monitors on `outputs`, left to right, the primary's
+/// at `mode`: side by side, their tops in a line, or each showing all of it.
+fn layout(mode: DisplayMode, outputs: &[u32], a: &Arrangement, preferred: &[(u32, DisplayOutput)]) -> (DisplayMode, Vec<DisplayHead>) {
+    let (mut x, mut h) = (0, 0);
+    let mut heads: Vec<DisplayHead> = Vec::new();
+    for &output in outputs {
+        let m = if a.mirror { mode } else { size_of(output, mode, outputs, a, preferred) };
+        heads.push(DisplayHead { output, x: if a.mirror { 0 } else { x }, y: 0, width: m.width, height: m.height });
+        if !a.mirror {
+            x += m.width;
+        }
+        h = h.max(m.height);
+    }
+    if heads.is_empty() {
+        return (mode, heads);
+    }
+    (DisplayMode { width: if a.mirror { mode.width } else { x }, height: h }, heads)
 }
 
 /// The modes the controller offers, largest first.
@@ -244,6 +307,24 @@ pub fn modes() -> Vec<DisplayMode> {
     out
 }
 
+/// The own size of a laptop's panel that shows the firmware's picture
+/// stretched. Its driver (intelgpu on old chips) offers just two sizes, that
+/// one and the firmware's, and does not drive several monitors.
+pub fn panel_mode() -> Option<DisplayMode> {
+    match modes()[..] {
+        [own, _] if first_heads().is_none() => Some(own),
+        _ => None,
+    }
+}
+
+/// `mode` if the controller offers it, else the largest that fits in it,
+/// else the smallest.
+pub fn nearest(mode: DisplayMode) -> Option<DisplayMode> {
+    let all = modes();
+    let fits = |m: &&DisplayMode| m.width <= mode.width && m.height <= mode.height;
+    all.iter().find(|m| **m == mode).or_else(|| all.iter().find(fits)).or(all.last()).copied()
+}
+
 /// Switches every monitor to `mode`, arranged as [`arrange`] said. Returns
 /// the new framebuffer, already installed for the console.
 pub fn set_mode(mode: DisplayMode) -> Result<FbInfo, &'static str> {
@@ -256,17 +337,31 @@ pub fn set_mode(mode: DisplayMode) -> Result<FbInfo, &'static str> {
     let mut heads = alloc::vec![one];
     let mut status = -1;
     if let Some(dh) = first_heads() {
-        let connected: Vec<u32> = outputs().iter().map(|o| o.0).collect();
+        let preferred = outputs();
+        let connected: Vec<u32> = preferred.iter().map(|o| o.0).collect();
         if !connected.is_empty() {
             let a = arrangement();
-            let (size, list) = layout(mode, &ordered(&a, &connected), a.mirror);
+            let order = ordered(&a, &connected);
+            let (size, list) = layout(mode, &order, &a, &preferred);
             // SAFETY: the driver's own function with valid heads and out
             // pointer.
             status = unsafe { (dh.set_heads)(dh.ctx, size, list.as_ptr(), list.len(), &mut fb) };
             if status >= 0 {
                 heads = list;
-            } else {
-                crate::warn!("display", "{} monitors of {}x{}: refused", list.len(), mode.width, mode.height);
+            } else if list.iter().any(|h| (h.width, h.height) != (mode.width, mode.height)) {
+                // Monitors of several sizes refused: all of them at the
+                // primary's.
+                crate::warn!("display", "{} monitors of their own sizes: refused, all at {}x{}", list.len(), mode.width, mode.height);
+                let same = Arrangement { primary: None, sizes: Vec::new(), ..a };
+                let (size, list) = layout(mode, &order, &same, &[]);
+                // SAFETY: as above.
+                status = unsafe { (dh.set_heads)(dh.ctx, size, list.as_ptr(), list.len(), &mut fb) };
+                if status >= 0 {
+                    heads = list;
+                }
+            }
+            if status < 0 {
+                crate::warn!("display", "{} monitors of {}x{}: refused", order.len(), mode.width, mode.height);
             }
         }
     }
@@ -292,7 +387,7 @@ pub fn set_mode(mode: DisplayMode) -> Result<FbInfo, &'static str> {
     crate::console::set_framebuffer(info);
     DRIVER_MODE.store(true, core::sync::atomic::Ordering::Release);
     if heads.len() > 1 {
-        let outs: Vec<String> = heads.iter().map(|h| alloc::format!("{}@{},{}", h.output, h.x, h.y)).collect();
+        let outs: Vec<String> = heads.iter().map(|h| alloc::format!("{}@{},{} {}x{}", h.output, h.x, h.y, h.width, h.height)).collect();
         crate::info!("display", "{}x{} on {} monitors ({})", fb.width, fb.height, heads.len(), outs.join(" "));
     } else {
         crate::info!("display", "{}x{}", fb.width, fb.height);

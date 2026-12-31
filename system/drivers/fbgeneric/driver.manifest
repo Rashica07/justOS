@@ -2,7 +2,7 @@
 # Hyper-V, server chips): keeps the firmware's framebuffer at the resolution
 # the loader picked. The lowest score, so a specific driver always wins.
 name        = fbgeneric
-version     = 1.0.0
+version     = 1.0.1
 class       = display
 description = Any graphics card (firmware framebuffer)
 author      = justOS

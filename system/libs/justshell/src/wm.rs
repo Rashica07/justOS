@@ -432,9 +432,76 @@ impl SuperKey {
     }
 }
 
+/// Alt and Shift pressed together and released, with no other key in
+/// between: the keys that change alphabet, for who writes with two. Shift
+/// and Alt held for a shortcut (Alt+Shift+Tab) are not.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub struct SwitchKeys {
+    alt: bool,
+    shift: bool,
+    /// Both are down, and nothing else was pressed since the first.
+    armed: bool,
+    used: bool,
+}
+
+/// Which key [`SwitchKeys::key`] is told about.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum SwitchKey {
+    Alt,
+    Shift,
+    Other,
+}
+
+impl SwitchKeys {
+    pub const fn new() -> SwitchKeys {
+        SwitchKeys { alt: false, shift: false, armed: false, used: false }
+    }
+
+    /// A key went down or up; true when the two were pressed alone and one
+    /// is released.
+    pub fn key(&mut self, key: SwitchKey, pressed: bool) -> bool {
+        match key {
+            SwitchKey::Alt => self.alt = pressed,
+            SwitchKey::Shift => self.shift = pressed,
+            SwitchKey::Other => {
+                self.used |= pressed && (self.alt || self.shift);
+                return false;
+            }
+        }
+        let done = !pressed && self.armed && !self.used;
+        self.armed = self.alt && self.shift;
+        if !pressed {
+            // One of the two is still down: it takes both again.
+            self.used = self.alt || self.shift;
+        }
+        done
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn alt_and_shift_alone_switch_once() {
+        use SwitchKey::*;
+        let run = |keys: &[(SwitchKey, bool)]| {
+            let mut k = SwitchKeys::new();
+            keys.iter().filter(|&&(key, down)| k.key(key, down)).count()
+        };
+        assert_eq!(run(&[(Alt, true), (Shift, true), (Shift, false), (Alt, false)]), 1);
+        assert_eq!(run(&[(Shift, true), (Alt, true), (Shift, false), (Alt, false)]), 1);
+        // Held: the repeats of a key are presses.
+        assert_eq!(run(&[(Alt, true), (Shift, true), (Shift, true), (Shift, false), (Alt, false)]), 1);
+        assert_eq!(run(&[(Alt, true), (Alt, false), (Shift, true), (Shift, false)]), 0);
+        // A capital letter, then Alt while Shift is still down.
+        assert_eq!(run(&[(Shift, true), (Other, true), (Other, false), (Alt, true), (Alt, false), (Shift, false)]), 0);
+        // Alt+Shift+Tab.
+        assert_eq!(run(&[(Alt, true), (Shift, true), (Other, true), (Other, false), (Shift, false), (Alt, false)]), 0);
+        // Twice.
+        let twice = [(Alt, true), (Shift, true), (Shift, false), (Alt, false)].repeat(2);
+        assert_eq!(run(&twice), 2);
+    }
 
     const START: R = R::new(300, 200, 700, 500);
 

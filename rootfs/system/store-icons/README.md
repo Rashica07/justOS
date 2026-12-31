@@ -33,3 +33,8 @@ The Just Apps (`justchords.qoi`, `justclip.qoi`, `justconvert.qoi`,
 (`public/icons/icon-512.png`, for JustCode `desktop/build/icon.png`) and
 shrunk to 128 x 128. Their `justos/assets/icon.png` is the same picture,
 which the Store prefers when it installs the app.
+
+`justbrowse.qoi` (Point) is our own too: a white pointer and its waves on a blue
+tile, drawn by `tools/assets/icone-satinate/icone.py` (`justbrowse`) and
+shrunk to 128 x 128. `rootfs/apps/justbrowse.qoi` is the same file, and
+`app/assets/icon.png` in justBrowse's repository the same picture.

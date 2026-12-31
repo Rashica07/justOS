@@ -201,7 +201,10 @@ impl App for Pair {
             Key::Backspace => {
                 self.typed.pop();
             }
-            Key::Char(ch) if self.kind == PromptKind::Enter && ch.is_ascii_digit() && self.typed.len() < 6 => self.typed.push(ch),
+            Key::Char(ch) if self.kind == PromptKind::Enter && self.typed.len() < 6 => match justgfx::rtl::latin_digit(ch) {
+                d if d.is_ascii_digit() => self.typed.push(d),
+                _ => return Action::None,
+            },
             _ => return Action::None,
         }
         Action::Redraw

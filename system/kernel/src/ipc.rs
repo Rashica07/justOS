@@ -206,6 +206,9 @@ pub fn start_services() {
     if crate::task::spawn("just.permissions", permissions_service).is_none() {
         crate::warn!("ipc", "could not start just.permissions");
     }
+    if crate::task::spawn("just.open", open_service).is_none() {
+        crate::warn!("ipc", "could not start just.open");
+    }
     if crate::task::spawn("just.bluetooth", bluetooth_service).is_none() {
         crate::warn!("ipc", "could not start just.bluetooth");
     }
@@ -522,6 +525,22 @@ fn permissions_answer(v: &justjson::Value, sender: u32) -> Result<justjson::Valu
         return Ok(Value::object(alloc::vec![("ok", Value::Bool(crate::gui::answer_permission(choice)))]));
     }
     Ok(error("atteso {\"request\": …} o {\"check\": …}"))
+}
+
+/// `just.open`: a web address or a magnet link, opened as a click on it in
+/// the desktop would: the browser, or the torrents, which ask first. Files
+/// are not opened, as an app may not see them. Answers as `just.notify`.
+fn open_service() {
+    let Ok(port) = create(0, Some("just.open")) else { return };
+    loop {
+        let Ok(m) = recv(port, 0, None, &|| false) else { continue };
+        let what = core::str::from_utf8(&m.data).unwrap_or("").trim();
+        let ok = ["http://", "https://", "magnet:"].iter().any(|s| what.starts_with(s)) && !what.contains(char::is_control);
+        if ok {
+            crate::linux::opener::write(what.as_bytes());
+        }
+        send_text(m.reply, if ok { "{\"ok\":true}" } else { "{\"ok\":false,\"error\":\"not an address\"}" });
+    }
 }
 
 /// `just.notify`: `{"title": "…", "text": "…"}` shows a notification on the

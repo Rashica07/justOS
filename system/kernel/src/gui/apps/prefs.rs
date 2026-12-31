@@ -19,6 +19,7 @@
 
 use crate::dev::input::{Key, KeyEvent};
 use crate::dev::keymap::Layout;
+use crate::gui::desktop::appwidget::{self, AppWidget};
 use crate::gui::gfx::{Canvas, Rect};
 use crate::gui::res;
 use crate::gui::settings;
@@ -47,6 +48,7 @@ const COMMON_MODES: &[(u32, u32)] = &[
     (2560, 1440),
     (2560, 1600),
     (3840, 2160),
+    (5120, 2880),
 ];
 
 /// The sidebar's width.
@@ -59,6 +61,8 @@ const SIDE_STEP: i32 = 39;
 /// The margin round the content, and its widest column.
 const MARGIN: i32 = 28;
 const COLUMN: i32 = 720;
+/// The icon of the row with justOS's update.
+const UPDATE_ICON: i32 = 44;
 /// The margin inside a row, left and right (just UI's).
 const INSET: i32 = justkit::kit::size::ROW_PAD_X;
 /// A group of rows: its outer corners, the corners where two rows meet and
@@ -112,6 +116,13 @@ fn request(s: Section) {
     let n = SECTIONS.iter().position(|x| *x == s).unwrap_or(0) + 1;
     REQUESTED.store(n as u8, Ordering::Relaxed);
     crate::dev::input::wake_gui_soon();
+}
+
+/// The settings open at the page called `name` (what the search found).
+pub fn request_page(name: &str) {
+    if let Some(s) = SECTIONS.into_iter().find(|s| s.name() == name) {
+        request(s);
+    }
 }
 
 /// The settings open at Aspetto (the dock's menu).
@@ -191,7 +202,8 @@ fn take_requested() -> Option<Section> {
 }
 
 /// The keyboard layouts.
-const LAYOUTS: [(Layout, &str); 2] = [(Layout::It, "Italiano"), (Layout::Us, "English (US)")];
+const LAYOUTS: [(Layout, &str); 4] =
+    [(Layout::It, "Italiano"), (Layout::Us, "English (US)"), (Layout::De, "Deutsch"), (Layout::Fa, "فارسی")];
 
 // The labels of the rows a note can appear under.
 const L_NAME: &str = "Il tuo nome";
@@ -224,6 +236,7 @@ const L_MIRROR: &str = "Duplica";
 const MON_H: i32 = 96;
 const L_SCALE: &str = "Dimensione interfaccia";
 const L_LAYOUT: &str = "Disposizione dei tasti";
+const L_LANG: &str = "Lingua";
 const L_PASSWORD: &str = "Password";
 
 /// The sections, in the order of the sidebar.
@@ -232,6 +245,7 @@ enum Section {
     General,
     Wifi,
     Look,
+    Widgets,
     Screen,
     Sound,
     Bluetooth,
@@ -244,10 +258,11 @@ enum Section {
     Updates,
 }
 
-const SECTIONS: [Section; 13] = [
+const SECTIONS: [Section; 14] = [
     Section::General,
     Section::Wifi,
     Section::Look,
+    Section::Widgets,
     Section::Screen,
     Section::Sound,
     Section::Bluetooth,
@@ -266,6 +281,7 @@ impl Section {
             Section::General => "Generale",
             Section::Wifi => "Rete e Wi-Fi",
             Section::Look => "Aspetto",
+            Section::Widgets => "Widget",
             Section::Screen => "Schermo",
             Section::Sound => "Suono",
             Section::Bluetooth => "Bluetooth",
@@ -285,6 +301,7 @@ impl Section {
             Section::General => "settings",
             Section::Wifi => "wifi",
             Section::Look => "palette",
+            Section::Widgets => "layout-grid",
             Section::Screen => "monitor",
             Section::Sound => "volume-2",
             Section::Bluetooth => "bluetooth",
@@ -305,6 +322,7 @@ impl Section {
             Section::General => GREY,
             Section::Wifi => BLUE,
             Section::Look => PINK,
+            Section::Widgets => GREEN,
             Section::Screen => INDIGO,
             Section::Sound => RED,
             Section::Bluetooth => BLUE,
@@ -322,6 +340,7 @@ impl Section {
     fn intro(self) -> &'static str {
         match self {
             Section::Bluetooth => "Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).",
+            Section::Widgets => "Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.",
             Section::Privacy => "Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.",
             Section::Time => "L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.",
             Section::Access => "Per vedere meglio lo schermo e usare justOS senza tastiera fisica.",
@@ -336,6 +355,19 @@ impl Section {
 /// The control of a row: what it shows and what it changes.
 #[derive(Clone, PartialEq)]
 enum Ctl {
+    /// The widgets on the desktop, on or off.
+    Widgets,
+    /// One of the user's widgets (its id): "Metti", "Modifica", "Elimina".
+    OwnWidget(String),
+    /// A new one: "Crea".
+    NewWidget,
+    /// Of the widget being written: field `i`, what it shows, its colour,
+    /// its symbol, "Salva" and "Annulla".
+    WField(usize),
+    WLive,
+    WAccent,
+    WIcon,
+    WSave,
     /// A value to read, at the right.
     Info(String),
     /// Nothing: the row is a line of text.
@@ -372,6 +404,8 @@ enum Ctl {
     Fluidity,
     /// The keyboard layout.
     Layout,
+    /// The language of the interface.
+    Language,
     /// The password field and its button.
     Password,
     /// When the screen locks by itself.
@@ -382,6 +416,8 @@ enum Ctl {
     Accent,
     /// The dynamic bar: always there, or aside under a window.
     Bar,
+    /// What websites take this computer for.
+    WebAs,
     /// The address from DHCP (on) or by hand.
     IpAuto,
     /// Field `i` of the address by hand and "Salva".
@@ -413,6 +449,8 @@ enum Ctl {
     WifiState,
     /// High contrast, on or off.
     Contrast,
+    /// Less motion, on or off.
+    LessMotion,
     /// The magnifier: off, 2×, 3×, 4×.
     Lens,
     /// Open the on-screen keyboard.
@@ -469,10 +507,24 @@ const ACCENTS: [(u32, &str); 8] = [
 const DOT: i32 = 22;
 const DOT_GAP: i32 = 12;
 
+/// The buttons of a widget of the user's.
+const OWN_BUTTONS: [&str; 3] = ["Metti", "Modifica", "Elimina"];
+const SAVE_BUTTONS: [&str; 2] = ["Salva", "Annulla"];
+
+/// The symbols a widget of the user's can have (names of lucide.dev).
+const W_ICONS: [&str; 10] = ["star", "heart", "clock", "calendar", "flag", "gift", "plane", "book-open", "file-text", "house"];
+const W_ICON: i32 = 32;
+
+fn w_icon_rects(r: Rect) -> Vec<Rect> {
+    (0..W_ICONS.len() as i32).map(|i| Rect::new(r.x + i * (W_ICON + 2), r.y, W_ICON, W_ICON)).collect()
+}
+
+const L_W_ARG: &str = "Contenuto";
+
 impl Ctl {
     /// Laid out under its label, the whole width of the card.
     fn block(&self) -> bool {
-        matches!(self, Ctl::Wallpapers | Ctl::Modes | Ctl::Monitors | Ctl::Zones)
+        matches!(self, Ctl::Wallpapers | Ctl::Modes | Ctl::Monitors | Ctl::Zones | Ctl::WLive)
     }
 }
 
@@ -605,6 +657,12 @@ pub struct Prefs {
     /// The user name typed for an Enterprise network.
     net_user: String,
     editing_user: bool,
+    /// The widget being written (its three fields: title, content, what a
+    /// click opens), and the field being typed in.
+    draft: Option<AppWidget>,
+    editing_w: Option<usize>,
+    /// One deleted a moment ago, not listed any more.
+    gone_w: Option<String>,
 }
 
 /// An app as Privacy shows it: its permissions with what the user said
@@ -733,21 +791,33 @@ fn mode_grid(inner: i32) -> (i32, i32) {
 }
 
 /// The pictures of the monitors in a control at `r`, left to right as they
-/// stand: each one's output and place. Same-sized monitors, in their shape,
-/// as big as fits.
+/// stand: each one's output and place. In their shapes and to scale with
+/// each other, tops in a line, as big as fits.
 fn monitor_tiles(r: Rect) -> Vec<(u32, Rect)> {
     let order = crate::dev::display::order();
     let (mw, mh) = crate::dev::display::monitor_size().unwrap_or((16, 10));
+    let shown = crate::dev::display::monitors();
+    let size = |o: u32| shown.iter().find(|m| m.output == o).map_or((mw as i32, mh as i32), |m| (m.w, m.h));
+    let sizes: Vec<(i32, i32)> = order.iter().map(|&o| size(o)).collect();
     let n = order.len().max(1) as i32;
     let gap = 16;
-    let (mut tw, mut th) = (MON_H * mw as i32 / (mh as i32).max(1), MON_H);
-    let room = (r.w - (n - 1) * gap) / n;
-    if tw > room {
-        th = th * room / tw.max(1);
-        tw = room;
-    }
-    let x0 = r.x + (r.w - n * tw - (n - 1) * gap) / 2;
-    order.iter().enumerate().map(|(i, &o)| (o, Rect::new(x0 + i as i32 * (tw + gap), r.y, tw, th))).collect()
+    let tall = sizes.iter().map(|s| s.1).max().unwrap_or(1).max(1);
+    let wide: i32 = sizes.iter().map(|s| s.0).sum::<i32>().max(1);
+    // Pixels of the tiles per 1000 of the monitors': the tallest MON_H
+    // high, less if they do not fit across.
+    let k = (MON_H * 1000 / tall).min(((r.w - (n - 1) * gap).max(n) * 1000 / wide).max(1));
+    let tw: Vec<(i32, i32)> = sizes.iter().map(|s| ((s.0 * k / 1000).max(8), (s.1 * k / 1000).max(6))).collect();
+    let total: i32 = tw.iter().map(|t| t.0).sum::<i32>() + (n - 1) * gap;
+    let mut x = r.x + (r.w - total) / 2;
+    order
+        .iter()
+        .zip(tw)
+        .map(|(&o, (w, h))| {
+            let t = (o, Rect::new(x, r.y, w, h));
+            x += w + gap;
+            t
+        })
+        .collect()
 }
 
 /// A text field with its button at the right.
@@ -806,6 +876,9 @@ impl Prefs {
             editing_net: false,
             net_user: String::new(),
             editing_user: false,
+            draft: None,
+            editing_w: None,
+            gone_w: None,
         }
     }
 
@@ -875,7 +948,7 @@ impl Prefs {
             }
         }
         if rows.is_empty() {
-            rows.push(row(if st.scanning { "Ricerca delle reti…" } else { "Nessuna rete trovata." }, "", Ctl::Text));
+            rows.push(row(if st.scanning { "Ricerca delle reti…" } else { crate::net::wifi::nothing_heard() }, "", Ctl::Text));
         }
         cards.push(card(rows));
         if !self.known.is_empty() {
@@ -908,6 +981,68 @@ impl Prefs {
     }
 
     /// The address: from DHCP, or written by hand.
+    /// The user's widgets, or the one being written.
+    fn widget_cards(&self) -> Vec<Card> {
+        let Some(w) = &self.draft else {
+            let mut rows: Vec<Row> = appwidget::all()
+                .into_iter()
+                .filter(|w| self.gone_w.as_deref() != Some(w.app_id.as_str()))
+                .filter_map(|w| {
+                    let live = w.own?.live;
+                    let what = appwidget::LIVE.iter().find(|(id, _)| *id == live).map_or("", |(_, n)| *n);
+                    Some(row(&w.title, what, Ctl::OwnWidget(w.app_id)))
+                })
+                .collect();
+            rows.push(row("Nuovo widget", "", Ctl::NewWidget));
+            return vec![card(vec![row("Widget sulla scrivania", "Calendario, sistema, note e i tuoi", Ctl::Widgets)]), card(rows)];
+        };
+        let live = w.own.as_ref().map_or("", |o| o.live.as_str());
+        let mut first = vec![row("Titolo", "", Ctl::WField(0)), row("Cosa mostra", "", Ctl::WLive)];
+        match live {
+            "text" => first.push(row(L_W_ARG, "Il testo in grande", Ctl::WField(1))),
+            "countdown" => first.push(row(L_W_ARG, "Il giorno: 30/6/2027", Ctl::WField(1))),
+            "file" => first.push(row(L_W_ARG, "Il file: /home/Documenti/lista.txt", Ctl::WField(1))),
+            _ => {}
+        }
+        vec![
+            card(first),
+            card(vec![row("Colore", "", Ctl::WAccent), row("Simbolo", "", Ctl::WIcon)]),
+            card(vec![row("Un clic apre", "Un'app, un indirizzo o un file. Vuoto: niente", Ctl::WField(2)), row("", "", Ctl::WSave)]),
+        ]
+    }
+
+    fn w_field(&mut self, i: usize) -> Option<&mut String> {
+        let w = self.draft.as_mut()?;
+        match i {
+            0 => Some(&mut w.title),
+            1 => w.own.as_mut().map(|o| &mut o.arg),
+            _ => w.own.as_mut().map(|o| &mut o.open),
+        }
+    }
+
+    /// Saves the widget being written, and puts it on the desktop.
+    fn save_widget(&mut self) {
+        let Some(mut w) = self.draft.clone() else { return };
+        let own = w.own.clone().unwrap_or_default();
+        if let Some(p) = appwidget::problem(&own.live, &own.arg) {
+            self.note = (L_W_ARG, p);
+            self.editing_w = Some(1);
+            return;
+        }
+        if w.title.trim().is_empty() {
+            let name = appwidget::LIVE.iter().find(|(id, _)| *id == own.live).map_or("Widget", |(_, n)| *n);
+            w.title = justlang::tr_string(name);
+        }
+        self.editing_w = None;
+        if appwidget::save(&w) {
+            appwidget::place(&w.app_id);
+            self.gone_w = None;
+            self.draft = None;
+        } else {
+            self.note = ("Titolo", "Il widget non si può scrivere sul disco");
+        }
+    }
+
     fn ip_card(&self) -> Card {
         let s = settings::get();
         let now = crate::net::interfaces().into_iter().find_map(|(_, c)| c);
@@ -953,6 +1088,7 @@ impl Prefs {
         match s {
             Section::General => vec![
                 card(vec![
+                    row(L_LANG, "Menu, finestre e app di justOS", Ctl::Language),
                     row(L_NAME, "Come ti saluta justOS", Ctl::Name),
                     row(L_DEVICE, &format!("In rete: {}", crate::host::hostname()), Ctl::Device),
                 ]),
@@ -969,12 +1105,19 @@ impl Prefs {
                 card(vec![row("Barra", "Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso", Ctl::Bar)]),
                 card(vec![row("Sfondo", "Dietro le finestre e nella schermata di blocco", Ctl::Wallpapers)]),
             ],
+            Section::Widgets => self.widget_cards(),
             Section::Screen => {
                 let modes = if self.modes.is_empty() {
                     let (w, h) = crate::dev::display::monitor_size().unwrap_or((0, 0));
                     row(L_MODES, "Scelta dal firmware: nessun driver video la può cambiare.", Ctl::Info(format!("{w} × {h}")))
                 } else {
-                    row(L_MODES, &crate::dev::display::controller().unwrap_or_default(), Ctl::Modes)
+                    let side = crate::dev::display::monitors().len() > 1;
+                    let what = if side {
+                        String::from("Del monitor principale: gli altri usano la loro")
+                    } else {
+                        crate::dev::display::controller().unwrap_or_default()
+                    };
+                    row(L_MODES, &what, Ctl::Modes)
                 };
                 let scale = if sizes().len() > 2 {
                     row(L_SCALE, "Testo e finestre più grandi", Ctl::Scale)
@@ -1033,6 +1176,7 @@ impl Prefs {
                 vec![
                     card(vec![
                         row("Contrasto elevato", "Finestre opache, testo e bordi più netti", Ctl::Contrast),
+                        row("Riduci movimento", "Finestre e barra cambiano subito, senza animazioni", Ctl::LessMotion),
                         scale,
                     ]),
                     card(vec![row("Lente d'ingrandimento", "Segue il puntatore. Anche con Just + e Just -", Ctl::Lens)]),
@@ -1085,7 +1229,8 @@ impl Prefs {
                         row(k.name, sub, Ctl::OpenKind(i))
                     })
                     .collect();
-                vec![card(rows)]
+                let web = row("I siti vedono questo PC come", "Dal prossimo avvio del browser", Ctl::WebAs);
+                vec![card(rows), card(vec![web])]
             }
             Section::Bluetooth => self.bt_cards(),
             Section::Keyboard => vec![card(vec![row(L_LAYOUT, "Le lettere e i simboli dei tasti", Ctl::Layout)])],
@@ -1280,10 +1425,13 @@ impl Prefs {
                 (v.iter().map(|&c| size_label(c)).collect(), v.iter().position(|&c| c == s.scale).unwrap_or(0))
             }
             Ctl::Layout => (LAYOUTS.iter().map(|(_, l)| *l).collect(), LAYOUTS.iter().position(|(k, _)| *k == s.layout).unwrap_or(0)),
+            // Each language by its own name.
+            Ctl::Language => (justlang::Lang::ALL.iter().map(|l| l.name()).collect(), justlang::Lang::ALL.iter().position(|l| *l == s.language).unwrap_or(0)),
             Ctl::LockAfter => {
                 (LOCK_AFTER.iter().map(|(_, l)| *l).collect(), LOCK_AFTER.iter().position(|(m, _)| *m == s.lock_after).unwrap_or(2))
             }
             Ctl::Theme => (vec!["Scuro", "Chiaro", "Automatico"], if s.auto_theme { 2 } else { s.light as usize }),
+            Ctl::WebAs => (justshell::webid::NAMES.iter().map(|n| n.1).collect(), s.web_as),
             Ctl::Bar => (vec!["Sempre visibile", "Si nasconde"], usize::from(s.bar_autohide)),
             Ctl::OpenKind(i) => {
                 let k = &super::defaults::KINDS[*i];
@@ -1311,13 +1459,27 @@ impl Prefs {
             Ctl::Info(s) => (text::width(Font::Body, s).min(inner), bh),
             Ctl::Text => (0, 0),
             Ctl::Name | Ctl::Device | Ctl::Password | Ctl::IpField(_) => (inner.min(340), 40),
+            Ctl::Widgets => (tw, th),
+            Ctl::OwnWidget(_) => (OWN_BUTTONS.iter().map(|l| button_w(l)).sum::<i32>() + 16, BUTTON_H),
+            Ctl::NewWidget => (button_w("Crea"), BUTTON_H),
+            Ctl::WSave => (SAVE_BUTTONS.iter().map(|l| button_w(l)).sum::<i32>() + 8, BUTTON_H),
+            Ctl::WField(_) => (inner.min(340), 40),
+            Ctl::WAccent => ((ACCENTS.len() as i32 - 1) * (DOT + DOT_GAP) - DOT_GAP, DOT + 8),
+            Ctl::WIcon => (W_ICONS.len() as i32 * (W_ICON + 2) - 2, W_ICON),
+            Ctl::WLive => {
+                let (cols, _) = zone_grid(inner);
+                let rows = (appwidget::LIVE.len() as i32 + cols - 1) / cols;
+                (inner, rows * BUTTON_H + (rows - 1) * 8)
+            }
             Ctl::Setup => (button_w("Ripeti"), BUTTON_H),
             Ctl::Test => (button_w("Prova"), BUTTON_H),
             Ctl::Output(..) => (button_w("In uso"), BUTTON_H),
             Ctl::Forget(_) => (button_w("Chiedi di nuovo"), BUTTON_H),
             Ctl::Back => (button_w("Indietro"), BUTTON_H),
             Ctl::PermView(_) => (CHEVRON, CHEVRON),
-            Ctl::Chime | Ctl::Contrast | Ctl::Perm(..) | Ctl::Mirror | Ctl::AutoTime | Ctl::RtcUtc | Ctl::IpAuto => (tw, th),
+            Ctl::Chime | Ctl::Contrast | Ctl::LessMotion | Ctl::Perm(..) | Ctl::Mirror | Ctl::AutoTime | Ctl::RtcUtc | Ctl::IpAuto => {
+                (tw, th)
+            }
             Ctl::Osk => (button_w("Apri"), BUTTON_H),
             Ctl::SysUpdate => (button_w(&update_label()), BUTTON_H),
             Ctl::AppUpdates => (button_w("Apri il Negozio"), BUTTON_H),
@@ -1334,7 +1496,7 @@ impl Prefs {
             }
             Ctl::Volume => (inner.min(300), 26),
             Ctl::Accent => (ACCENTS.len() as i32 * (DOT + DOT_GAP) - DOT_GAP, DOT + 8),
-            Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::Fluidity | Ctl::Theme | Ctl::Bar | Ctl::Lens | Ctl::OpenKind(_) => (segmented_w(&Self::choices(ctl).0).min(inner), 36),
+            Ctl::Scale | Ctl::Layout | Ctl::Language | Ctl::LockAfter | Ctl::Fluidity | Ctl::Theme | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => (segmented_w(&Self::choices(ctl).0).min(inner), 36),
             Ctl::Go(..) => (CHEVRON, CHEVRON),
             Ctl::WifiState => {
                 let connected = self.wifi.as_ref().is_some_and(|s| s.state != justwifi::sta::State::Idle);
@@ -1374,12 +1536,14 @@ impl Prefs {
             (false, false) => bh + 2 + sh,
         };
         let (cw, ch) = self.ctl_size(&row.ctl, inner);
-        let tx = x + INSET;
-        let label_w = text::width(LABEL, &row.label).max(text::width(Font::Small, &row.desc).min(150));
+        // justOS's update has its icon before the text.
+        let lead = if row.ctl == Ctl::SysUpdate { UPDATE_ICON + 14 } else { 0 };
+        let tx = x + INSET + lead;
+        let label_w = lead + text::width(LABEL, &row.label).max(text::width(Font::Small, &row.desc).min(150));
         if !row.ctl.block() && (cw == 0 || label_w + 24 + cw <= inner) {
             let h = (text_h.max(ch) + 36).max(ROW_MIN);
             let ctl_r = Rect::new(x + w - INSET - cw, y + (h - ch) / 2, cw, ch);
-            let text_w = if cw > 0 { ctl_r.x - 16 - tx } else { inner };
+            let text_w = if cw > 0 { ctl_r.x - 16 - tx } else { inner - lead };
             // Beside a tall control the label stays at the top.
             let text_y = if ch > 48 { ctl_r.y + 4 } else { y + (h - text_h) / 2 };
             return Placed { r: Rect::new(x, y, w, h), ctl_r, text_x: tx, text_y, text_w, radii, row };
@@ -1387,8 +1551,8 @@ impl Prefs {
         let pad = justkit::kit::size::ROW_PAD_Y;
         let gap = if text_h > 0 { 14 } else { 0 };
         let h = pad + text_h + gap + ch + pad;
-        let ctl_r = Rect::new(tx, y + pad + text_h + gap, cw.min(inner), ch);
-        Placed { r: Rect::new(x, y, w, h), ctl_r, text_x: tx, text_y: y + pad, text_w: inner, radii, row }
+        let ctl_r = Rect::new(x + INSET, y + pad + text_h + gap, cw.min(inner), ch);
+        Placed { r: Rect::new(x, y, w, h), ctl_r, text_x: tx, text_y: y + pad, text_w: inner - lead, radii, row }
     }
 
     /// The content pane laid out: the section, or the search results.
@@ -1457,7 +1621,7 @@ impl Prefs {
                 vec![f, b]
             }
             Ctl::Setup | Ctl::Test | Ctl::Output(..) | Ctl::Forget(_) | Ctl::Chime | Ctl::Perm(..) | Ctl::Back => vec![r],
-            Ctl::Contrast | Ctl::Osk | Ctl::SysUpdate | Ctl::AppUpdates => vec![r],
+            Ctl::Contrast | Ctl::LessMotion | Ctl::Osk | Ctl::SysUpdate | Ctl::AppUpdates => vec![r],
             // The whole row opens the permission's page.
             Ctl::PermView(_) => vec![p.r],
             Ctl::Swap | Ctl::Mirror | Ctl::BtPower | Ctl::BtScan | Ctl::AutoTime | Ctl::RtcUtc | Ctl::IpAuto => vec![r],
@@ -1467,7 +1631,7 @@ impl Prefs {
             Ctl::Monitors => monitor_tiles(r).iter().map(|t| t.1).collect(),
             Ctl::Volume => vec![volume_bar(r).grow(8)],
             Ctl::Accent => (0..ACCENTS.len() as i32).map(|i| Rect::new(r.x + i * (DOT + DOT_GAP), r.y + (r.h - DOT) / 2, DOT, DOT)).collect(),
-            Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::Fluidity | Ctl::Theme | Ctl::Bar | Ctl::Lens | Ctl::OpenKind(_) => ui::segments(r, Self::choices(&p.row.ctl).0.len()),
+            Ctl::Scale | Ctl::Layout | Ctl::Language | Ctl::LockAfter | Ctl::Fluidity | Ctl::Theme | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => ui::segments(r, Self::choices(&p.row.ctl).0.len()),
             Ctl::Wallpapers => {
                 let (sh, _) = text::metrics(Font::Small);
                 let (cols, tw, th) = thumb_grid(r.w);
@@ -1484,6 +1648,17 @@ impl Prefs {
             Ctl::Zones => {
                 let (cols, bw) = zone_grid(r.w);
                 (0..crate::tz::ZONES.len() as i32)
+                    .map(|i| Rect::new(r.x + (i % cols) * (bw + 8), r.y + (i / cols) * (BUTTON_H + 8), bw, BUTTON_H))
+                    .collect()
+            }
+            Ctl::Widgets | Ctl::NewWidget | Ctl::WField(_) => vec![r],
+            Ctl::OwnWidget(_) => bt_button_rects(r, &OWN_BUTTONS),
+            Ctl::WSave => bt_button_rects(r, &SAVE_BUTTONS),
+            Ctl::WAccent => (0..ACCENTS.len() as i32 - 1).map(|i| Rect::new(r.x + i * (DOT + DOT_GAP), r.y + (r.h - DOT) / 2, DOT, DOT)).collect(),
+            Ctl::WIcon => w_icon_rects(r),
+            Ctl::WLive => {
+                let (cols, bw) = zone_grid(r.w);
+                (0..appwidget::LIVE.len() as i32)
                     .map(|i| Rect::new(r.x + (i % cols) * (bw + 8), r.y + (i / cols) * (BUTTON_H + 8), bw, BUTTON_H))
                     .collect()
             }
@@ -1649,6 +1824,11 @@ impl Prefs {
     fn draw_label(&self, c: &mut Canvas, p: &Placed) {
         let (bh, _) = text::metrics(LABEL);
         let fg = if p.row.ctl == Ctl::Text { ui::text_dim() } else { ui::text() };
+        if p.row.ctl == Ctl::SysUpdate {
+            let (sh, _) = text::metrics(Font::Small);
+            let mid = p.text_y + (bh + 2 + sh) / 2;
+            res::draw_icon(c, "update", UPDATE_ICON, p.r.x + INSET, mid - UPDATE_ICON / 2);
+        }
         let label = text::fit(LABEL, &p.row.label, p.text_w);
         text::draw(c, LABEL, p.text_x, p.text_y, &label, fg);
         let (desc, color) = if !self.note.0.is_empty() && self.note.0 == p.row.label {
@@ -1678,6 +1858,52 @@ impl Prefs {
                 ui::kit().icon(c, "chevron-right", CHEVRON, r.x + dx, r.y, if on { ui::text() } else { ui::text_faint() });
             }
             Ctl::Text => {}
+            Ctl::Widgets => ui::toggle(c, r, settings::get().widgets),
+            Ctl::NewWidget => ui::button(c, r, "Crea", true, hot(0)),
+            Ctl::OwnWidget(_) => {
+                for (k, b) in self.parts(p).iter().enumerate() {
+                    ui::button(c, *b, OWN_BUTTONS[k], false, hot(k));
+                }
+            }
+            Ctl::WSave => {
+                for (k, b) in self.parts(p).iter().enumerate() {
+                    ui::button(c, *b, SAVE_BUTTONS[k], k == 0, hot(k));
+                }
+            }
+            Ctl::WField(n) => {
+                let n = *n;
+                let hint = ["Vacanze", "", "calendario"][n];
+                let value = self.w_field(n).cloned().unwrap_or_default();
+                ui::text_field(c, r, &value, hint, self.editing_w == Some(n));
+            }
+            Ctl::WLive => {
+                let now = self.draft.as_ref().and_then(|w| w.own.as_ref()).map(|o| o.live.clone()).unwrap_or_default();
+                for (k, b) in self.parts(p).iter().enumerate() {
+                    let (id, name) = appwidget::LIVE[k];
+                    ui::button(c, *b, name, id == now, hot(k));
+                }
+            }
+            Ctl::WAccent => {
+                let now = self.draft.as_ref().map_or(0, |w| w.accent);
+                for (k, d) in self.parts(p).iter().enumerate() {
+                    let col = 0xFF00_0000 | ACCENTS[k + 1].0;
+                    let m = d.w / 2;
+                    if col == now {
+                        c.stroke_round(d.grow(4), m + 4, 2, col);
+                    }
+                    c.fill_circle(d.x + m, d.y + m, m, col);
+                }
+            }
+            Ctl::WIcon => {
+                let now = self.draft.as_ref().map(|w| w.icon.clone()).unwrap_or_default();
+                for (k, b) in self.parts(p).iter().enumerate() {
+                    let on = W_ICONS[k] == now;
+                    if on || hot(k) {
+                        c.fill_round(*b, 8, ui::fg(if on { 0x3D } else { 0x1F }));
+                    }
+                    ui::kit().icon_mid(c, W_ICONS[k], 18, b.x + b.w / 2, b.y + b.h / 2, if on { ui::text() } else { ui::text_dim() });
+                }
+            }
             Ctl::Name => {
                 let (f, b) = field_and_button(r, "Salva");
                 ui::text_field(c, f, &self.name, "Nome", self.editing);
@@ -1730,6 +1956,7 @@ impl Prefs {
             }
             Ctl::Chime => ui::toggle(c, r, settings::get().startup_sound),
             Ctl::Contrast => ui::toggle(c, r, settings::get().contrast),
+            Ctl::LessMotion => ui::toggle(c, r, settings::get().less_motion),
             Ctl::Osk => ui::button(c, r, "Apri", false, hot(0)),
             Ctl::SysUpdate => {
                 use crate::update::State;
@@ -1758,7 +1985,7 @@ impl Prefs {
                 ui::kit().icon(c, icon, 18, r.x, r.y + (r.h - 18) / 2, ui::text_dim());
                 ui::slider(c, volume_bar(r), v * 10);
             }
-            Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::Fluidity | Ctl::Theme | Ctl::Bar | Ctl::Lens | Ctl::OpenKind(_) => {
+            Ctl::Scale | Ctl::Layout | Ctl::Language | Ctl::LockAfter | Ctl::Fluidity | Ctl::Theme | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => {
                 let (labels, sel) = Self::choices(&p.row.ctl);
                 ui::segmented(c, r, &labels, sel);
             }
@@ -1902,6 +2129,8 @@ impl Prefs {
         self.scroll = 0;
         self.hot = None;
         self.focus = None;
+        self.draft = None;
+        self.editing_w = None;
         if s == Section::Privacy {
             self.privacy = privacy_apps();
             self.privacy_view = None;
@@ -1965,6 +2194,53 @@ impl Prefs {
     /// A click on part `k` of the control of placed row `p`, at `ax`.
     fn act(&mut self, p: &Placed, k: usize, ax: i32) -> Action {
         match &p.row.ctl {
+            Ctl::Widgets => settings::update(|s| s.widgets = !s.widgets),
+            Ctl::NewWidget => {
+                let own = appwidget::Own { live: String::from("text"), ..Default::default() };
+                self.draft = appwidget::new_id().map(|app_id| AppWidget {
+                    app_id,
+                    title: String::new(),
+                    icon: String::from("star"),
+                    accent: 0xFF0A_84FF,
+                    value: String::new(),
+                    caption: String::new(),
+                    progress: None,
+                    lines: Vec::new(),
+                    own: Some(own),
+                });
+                self.editing_w = Some(0);
+                self.scroll = 0;
+            }
+            Ctl::OwnWidget(id) => match k {
+                0 => appwidget::place(id),
+                1 => {
+                    self.draft = appwidget::get(id);
+                    self.scroll = 0;
+                }
+                _ => {
+                    appwidget::delete(id);
+                    // The desktop sees it go at its next look; here at once.
+                    self.gone_w = Some(id.clone());
+                }
+            },
+            Ctl::WField(n) => self.editing_w = Some(*n),
+            Ctl::WLive => {
+                if let Some(o) = self.draft.as_mut().and_then(|w| w.own.as_mut()) {
+                    o.live = String::from(appwidget::LIVE[k.min(appwidget::LIVE.len() - 1)].0);
+                }
+            }
+            Ctl::WAccent => {
+                if let Some(w) = self.draft.as_mut() {
+                    w.accent = 0xFF00_0000 | ACCENTS[(k + 1).min(ACCENTS.len() - 1)].0;
+                }
+            }
+            Ctl::WIcon => {
+                if let Some(w) = self.draft.as_mut() {
+                    w.icon = String::from(W_ICONS[k.min(W_ICONS.len() - 1)]);
+                }
+            }
+            Ctl::WSave if k == 0 => self.save_widget(),
+            Ctl::WSave => self.draft = None,
             Ctl::Name => {
                 if k == 0 {
                     self.editing = true;
@@ -2036,6 +2312,9 @@ impl Prefs {
             }
             Ctl::Chime => settings::update(|s| s.startup_sound = !s.startup_sound),
             // Every window is drawn again in the new colours.
+            Ctl::LessMotion => {
+                settings::update(|s| s.less_motion = !s.less_motion);
+            }
             Ctl::Contrast => {
                 settings::update(|s| s.contrast = !s.contrast);
                 return Action::Wallpaper;
@@ -2094,11 +2373,18 @@ impl Prefs {
             Ctl::Fluidity => {
                 let _ = crate::gui::set_fluidity(crate::gui::pace::CHOICES[k.min(crate::gui::pace::CHOICES.len() - 1)]);
             }
+            // Every window is drawn again in the new language.
+            Ctl::Language => {
+                settings::update(|s| s.language = justlang::Lang::ALL[k.min(justlang::Lang::ALL.len() - 1)]);
+                self.note = (L_LANG, "Lingua cambiata");
+                return Action::Wallpaper;
+            }
             Ctl::Layout => {
                 settings::update(|s| s.layout = LAYOUTS[k].0);
                 self.note = (L_LAYOUT, "Tastiera cambiata");
             }
             Ctl::LockAfter => settings::update(|s| s.lock_after = LOCK_AFTER[k].0),
+            Ctl::WebAs => settings::update(|s| s.web_as = k),
             Ctl::Bar => settings::update(|s| s.bar_autohide = k == 1),
             // Every window is drawn again in the new theme.
             Ctl::Theme => {
@@ -2363,6 +2649,7 @@ impl App for Prefs {
         self.editing_net = false;
         self.editing_user = false;
         self.editing_ip = None;
+        self.editing_w = None;
         self.searching = false;
         match target {
             None => Action::Redraw,
@@ -2409,6 +2696,7 @@ impl App for Prefs {
                 Target::Ctl(i, k) => match page.rows[i].row.ctl {
                     Ctl::Name | Ctl::Device | Ctl::Password | Ctl::NetPassword | Ctl::IpField(_) => k == 1,
                     Ctl::WifiState | Ctl::Net(_) | Ctl::Known(_) => true,
+                    Ctl::NewWidget | Ctl::OwnWidget(_) | Ctl::WSave | Ctl::WLive | Ctl::WIcon => true,
                     Ctl::Setup
                     | Ctl::Test
                     | Ctl::Output(..)
@@ -2477,6 +2765,22 @@ impl App for Prefs {
     }
 
     fn key(&mut self, ev: KeyEvent) -> Action {
+        if let Some(n) = self.editing_w.filter(|_| self.draft.is_some()) {
+            match ev.key {
+                Key::Enter => self.save_widget(),
+                Key::Escape => self.editing_w = None,
+                Key::Tab => {
+                    let arg = self.draft.as_ref().and_then(|w| w.own.as_ref()).is_some_and(|o| matches!(o.live.as_str(), "text" | "countdown" | "file"));
+                    self.editing_w = Some(if n == 0 && !arg { 2 } else { (n + 1) % 3 });
+                }
+                _ => {
+                    if let Some(f) = self.w_field(n) {
+                        ui::edit_text(f, &ev, 200);
+                    }
+                }
+            }
+            return Action::Redraw;
+        }
         if self.editing_user {
             match ev.key {
                 Key::Enter | Key::Tab => {

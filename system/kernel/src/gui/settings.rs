@@ -3,13 +3,14 @@
 use crate::dev::input;
 use crate::dev::keymap::Layout;
 use crate::fs;
-use crate::sync::IrqLock;
+use crate::sync::Mutex;
 use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
 use core::sync::atomic::{AtomicU32, Ordering};
 
 const FILE: &str = "sys:/system/settings";
+const FILE_TMP: &str = "sys:/system/settings.tmp";
 
 #[derive(Clone)]
 pub struct Settings {
@@ -55,6 +56,10 @@ pub struct Settings {
     pub primary: Option<u32>,
     /// Every monitor shows the same picture ("Duplica").
     pub mirror: bool,
+    /// The resolution chosen for each monitor side by side: (output,
+    /// width, height). One not named shows its own (the primary
+    /// [`Settings::resolution`]).
+    pub sizes: alloc::vec::Vec<(u32, u32, u32)>,
     /// The time zone, an IANA name of [`crate::tz::ZONES`].
     pub timezone: String,
     /// Take the time from the network (SNTP) when there is one.
@@ -75,6 +80,8 @@ pub struct Settings {
     pub auto_theme: bool,
     /// High contrast: opaque window backgrounds, stronger text and lines.
     pub contrast: bool,
+    /// Less motion: windows and the bar change at once.
+    pub less_motion: bool,
     /// The first start's notification about "Da Windows a justOS" was shown.
     pub welcomed: bool,
     /// The app chosen for a kind of file ([`super::apps::defaults`]): the
@@ -88,6 +95,10 @@ pub struct Settings {
     /// What the profiles turn on: `justsetup`'s feature keys, comma
     /// separated.
     pub features: String,
+    /// The language of the interface (and of the programs that follow it).
+    pub language: justlang::Lang,
+    /// What websites take this computer for ([`justshell::webid::NAMES`]).
+    pub web_as: usize,
 }
 
 impl Default for Settings {
@@ -112,6 +123,7 @@ impl Default for Settings {
             monitors: None,
             primary: None,
             mirror: false,
+            sizes: alloc::vec::Vec::new(),
             timezone: String::from(crate::tz::DEFAULT),
             auto_time: true,
             rtc_utc: false,
@@ -122,16 +134,20 @@ impl Default for Settings {
             accent: 0,
             auto_theme: false,
             contrast: false,
+            less_motion: false,
             welcomed: false,
             open_with: Vec::new(),
             bar_autohide: false,
             profiles: Vec::new(),
             features: String::new(),
+            language: justlang::Lang::En,
+            web_as: 0,
         }
     }
 }
 
-static CURRENT: IrqLock<Option<Settings>> = IrqLock::new(None);
+static CURRENT: Mutex<Option<Settings>> = Mutex::new(None);
+static UPDATE_LOCK: Mutex<()> = Mutex::new(());
 
 // What the desktop reads on every frame, without a copy of the settings: a
 // count of the changes (it looks again at the rest when it moves).
@@ -167,10 +183,12 @@ pub fn turn_theme() -> bool {
 
 /// What takes effect at once outside the settings.
 fn apply(s: &Settings) {
+    justlang::set(s.language);
     justkit::color::set_light(light_now(s));
     justkit::color::set_accent(s.accent);
     super::apps::wine_theme(true);
     super::ui::set_contrast(s.contrast);
+    justshell::anim::set_reduced(s.less_motion);
     super::pace::set_choice(s.fluidity);
     crate::host::set(&s.device_name);
     crate::time::set_zone(&s.timezone, s.rtc_utc);
@@ -192,18 +210,22 @@ pub fn manual_config(s: &Settings) -> Option<crate::net::Config> {
         return None;
     }
     let dns = if s.ip_dns.trim().is_empty() { gateway } else { Ip::parse(s.ip_dns.trim())? };
-    Some(crate::net::Config { ip, mask, gateway, dns, lease_s: 0 })
+    Some(crate::net::Config { ip, mask, gateway, dns, dns2: Ip::ANY, lease_s: 0 })
 }
 
 fn load() -> Settings {
     let mut s = Settings::default();
-    let Ok(bytes) = fs::abs(FILE).and_then(|p| fs::read_file(&p)) else { return s };
+    let bytes = fs::abs(FILE)
+        .and_then(|p| fs::read_file(&p))
+        .or_else(|_| fs::abs(FILE_TMP).and_then(|p| fs::read_file(&p)));
+    let Ok(bytes) = bytes else { return s };
+    let mut language = None;
     for line in String::from_utf8_lossy(&bytes).lines() {
         let Some((k, v)) = line.split_once('=') else { continue };
         let v = v.trim();
         match k.trim() {
             "name" => s.name = String::from(v),
-            "layout" => s.layout = if v == "us" { Layout::Us } else { Layout::It },
+            "layout" => s.layout = Layout::from_name(v).unwrap_or(Layout::It),
             "wallpaper" => s.wallpaper = String::from(v),
             "setup" => s.setup_done = v == "done",
             "resolution" => {
@@ -223,6 +245,16 @@ fn load() -> Settings {
             "monitors" => s.monitors = Some(v.split(',').filter_map(|o| o.trim().parse().ok()).collect()),
             "primary" => s.primary = v.parse().ok(),
             "mirror" => s.mirror = v == "on",
+            "monitor-sizes" => {
+                s.sizes = v
+                    .split(',')
+                    .filter_map(|e| {
+                        let (o, m) = e.split_once(':')?;
+                        let (w, h) = m.split_once('x')?;
+                        Some((o.trim().parse().ok()?, w.parse().ok()?, h.parse().ok()?))
+                    })
+                    .collect()
+            }
             "timezone" if crate::tz::rule_of(v).is_some() => s.timezone = String::from(v),
             "auto-time" => s.auto_time = v != "off",
             "rtc" => s.rtc_utc = v == "utc",
@@ -230,10 +262,13 @@ fn load() -> Settings {
             "ip-gateway" => s.ip_gateway = String::from(v),
             "ip-dns" => s.ip_dns = String::from(v),
             "contrast" => s.contrast = v == "on",
+            "less-motion" => s.less_motion = v == "on",
             "welcomed" => s.welcomed = v == "yes",
             "bar" => s.bar_autohide = v == "autohide",
             "profiles" => s.profiles = v.split(',').map(str::trim).filter(|p| !p.is_empty()).map(String::from).collect(),
+            "web-as" => s.web_as = justshell::webid::index(v),
             "features" => s.features = String::from(v),
+            "language" => language = justlang::Lang::from_code(v),
             k if k.starts_with("open-") => s.open_with.push((String::from(&k[5..]), String::from(v.trim()))),
             "accent" => s.accent = u32::from_str_radix(v.trim_start_matches('#'), 16).unwrap_or(0) & 0x00FF_FFFF,
             "theme" => {
@@ -243,7 +278,14 @@ fn load() -> Settings {
             _ => {}
         }
     }
+    // A computer set up before there was a choice speaks Italian, as it did.
+    s.language = language.unwrap_or(if s.setup_done { justlang::Lang::It } else { justlang::Lang::En });
     s
+}
+
+/// Strips line breaks from a setting value so it cannot inject another key.
+fn clean(s: &str) -> String {
+    s.chars().filter(|&c| c != '\r' && c != '\n').collect()
 }
 
 /// The current settings (read from disk the first time).
@@ -255,30 +297,78 @@ pub fn get() -> Settings {
             input::set_layout(s.layout);
         }
         crate::dev::audio::set_volume(s.volume);
+        // Files that an update of the system may have put back.
+        if s.web_as != 0 {
+            tell_browsers(s.web_as);
+        }
         apply(&s);
         *cur = Some(s);
     }
     cur.clone().unwrap()
 }
 
+/// The name of a choice of `web_as`.
+fn web_key(i: usize) -> &'static str {
+    justshell::webid::NAMES.get(i).unwrap_or(&justshell::webid::NAMES[0]).0
+}
+
+/// Point's `User-Agent`.
+pub fn point_agent() -> String {
+    justshell::webid::point(web_key(get().web_as))
+}
+
+/// Writes what the Linux browsers read when they start: Firefox its
+/// preferences, Chromium one more argument.
+fn tell_browsers(web_as: usize) {
+    let key = web_key(web_as);
+    let read = |p: &str| fs::abs(p).and_then(|p| fs::read_file(&p)).ok().and_then(|b| String::from_utf8(b).ok()).unwrap_or_default();
+    let write = |p: &str, text: String| {
+        if read(p) != text {
+            if let Err(e) = fs::abs(p).and_then(|p| fs::write_file(&p, text.as_bytes())) {
+                crate::warn!("gui", "cannot write {p}: {e}");
+            }
+        }
+    };
+    let ini = read("sys:/usr/lib/firefox-esr/application.ini");
+    let version = justshell::webid::firefox_version(&ini).unwrap_or("153");
+    const FIREFOX: &str = "sys:/etc/firefox-esr/justos.js";
+    write(FIREFOX, justshell::webid::firefox(&read(FIREFOX), key, version));
+    if let Ok(dir) = fs::abs("sys:/etc/chromium.d") {
+        let _ = fs::make_dir(&dir);
+    }
+    write("sys:/etc/chromium.d/justos", justshell::webid::chromium(key));
+}
+
 /// Changes the settings, applies them and writes them to disk.
 pub fn update(f: impl FnOnce(&mut Settings)) {
+    let _guard = UPDATE_LOCK.lock();
     let mut s = get();
+    let web_as = s.web_as;
     f(&mut s);
-    input::set_layout(s.layout);
+    if s.web_as != web_as {
+        tell_browsers(s.web_as);
+    }
+    // Only when it changes: else any setting would undo Alt+Shift.
+    if input::chosen_layout() != s.layout {
+        input::set_layout(s.layout);
+    }
     crate::dev::audio::set_volume(s.volume);
     let mut text = format!(
-        "name={}\nlayout={}\nwallpaper={}\nsetup={}\nvolume={}\nstartup-sound={}\nlock-after={}\n",
-        s.name,
-        if s.layout == Layout::Us { "us" } else { "it" },
-        s.wallpaper,
+        "name={}\nlanguage={}\nlayout={}\nwallpaper={}\nsetup={}\nvolume={}\nstartup-sound={}\nlock-after={}\n",
+        clean(&s.name),
+        s.language.code(),
+        s.layout.name(),
+        clean(&s.wallpaper),
         if s.setup_done { "done" } else { "no" },
         s.volume,
         if s.startup_sound { "on" } else { "off" },
         s.lock_after
     );
     if !s.password.is_empty() {
-        text.push_str(&format!("password={}\n", s.password));
+        text.push_str(&format!("password={}\n", clean(&s.password)));
+    }
+    if s.pin != 0 {
+        text.push_str(&format!("pin={}\n", s.pin));
     }
     if let Some((w, h)) = s.resolution {
         text.push_str(&format!("resolution={w}x{h}\n"));
@@ -288,16 +378,16 @@ pub fn update(f: impl FnOnce(&mut Settings)) {
     }
     text.push_str(if s.widgets { "widgets=on\n" } else { "widgets=off\n" });
     if let Some(desk) = &s.desk {
-        text.push_str(&format!("desk={desk}\n"));
+        text.push_str(&format!("desk={}\n", clean(desk)));
     }
     if let Some(dock) = &s.dock {
-        text.push_str(&format!("dock={}\n", dock.join(";")));
+        text.push_str(&format!("dock={}\n", clean(&dock.join(";"))));
     }
     if s.fluidity != 0 {
         text.push_str(&format!("fluidity={}\n", s.fluidity));
     }
     if !s.device_name.is_empty() {
-        text.push_str(&format!("device-name={}\n", s.device_name));
+        text.push_str(&format!("device-name={}\n", clean(&s.device_name)));
     }
     if let Some(order) = &s.monitors {
         let list: alloc::vec::Vec<String> = order.iter().map(|o| format!("{o}")).collect();
@@ -306,6 +396,10 @@ pub fn update(f: impl FnOnce(&mut Settings)) {
     if let Some(p) = s.primary {
         text.push_str(&format!("primary={p}\n"));
     }
+    if !s.sizes.is_empty() {
+        let list: alloc::vec::Vec<String> = s.sizes.iter().map(|(o, w, h)| format!("{o}:{w}x{h}")).collect();
+        text.push_str(&format!("monitor-sizes={}\n", list.join(",")));
+    }
     if s.auto_theme {
         text.push_str("theme=auto\n");
     } else if s.light {
@@ -313,6 +407,9 @@ pub fn update(f: impl FnOnce(&mut Settings)) {
     }
     if s.accent != 0 {
         text.push_str(&format!("accent=#{:06X}\n", s.accent));
+    }
+    if s.less_motion {
+        text.push_str("less-motion=on\n");
     }
     if s.contrast {
         text.push_str("contrast=on\n");
@@ -324,18 +421,21 @@ pub fn update(f: impl FnOnce(&mut Settings)) {
         text.push_str("bar=autohide\n");
     }
     if !s.profiles.is_empty() {
-        text.push_str(&format!("profiles={}\n", s.profiles.join(",")));
+        text.push_str(&format!("profiles={}\n", clean(&s.profiles.join(","))));
+    }
+    if s.web_as != 0 {
+        text.push_str(&format!("web-as={}\n", web_key(s.web_as)));
     }
     if !s.features.is_empty() {
-        text.push_str(&format!("features={}\n", s.features));
+        text.push_str(&format!("features={}\n", clean(&s.features)));
     }
     for (k, v) in &s.open_with {
-        text.push_str(&format!("open-{k}={v}\n"));
+        text.push_str(&format!("open-{}={}\n", clean(k), clean(v)));
     }
     if s.mirror {
         text.push_str("mirror=on\n");
     }
-    text.push_str(&format!("timezone={}\n", s.timezone));
+    text.push_str(&format!("timezone={}\n", clean(&s.timezone)));
     if !s.auto_time {
         text.push_str("auto-time=off\n");
     }
@@ -344,12 +444,23 @@ pub fn update(f: impl FnOnce(&mut Settings)) {
     }
     for (k, v) in [("ip", &s.ip_manual), ("ip-gateway", &s.ip_gateway), ("ip-dns", &s.ip_dns)] {
         if !v.is_empty() {
-            text.push_str(&format!("{k}={v}\n"));
+            text.push_str(&format!("{k}={}\n", clean(v)));
         }
     }
-    if let Ok(p) = fs::abs(FILE) {
-        if let Err(e) = fs::write_file(&p, text.as_bytes()) {
-            crate::warn!("gui", "cannot save the settings: {e}");
+    if let (Ok(p), Ok(tmp)) = (fs::abs(FILE), fs::abs(FILE_TMP)) {
+        let saved = fs::write_file(&tmp, text.as_bytes()).and_then(|()| match fs::rename(&tmp, &p) {
+            Ok(()) => Ok(()),
+            Err(fs::Error::Exists) => {
+                let _ = fs::remove(&p);
+                fs::rename(&tmp, &p)
+            }
+            Err(e) => Err(e),
+        });
+        if let Err(e) = saved {
+            let _ = fs::remove(&tmp);
+            if let Err(e2) = fs::write_file(&p, text.as_bytes()) {
+                crate::warn!("gui", "cannot save the settings: {e} ({e2})");
+            }
         }
     }
     // Kept before the count of changes moves: whoever sees it sees these.
@@ -365,7 +476,14 @@ fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
+/// `password` with Latin digits: a PIN is the same whichever keyboard
+/// layout it is typed with.
+fn latin_digits(password: &str) -> String {
+    password.chars().map(justgfx::rtl::latin_digit).collect()
+}
+
 fn stretch(salt: &str, password: &str) -> String {
+    let password = latin_digits(password);
     let mut h = justtls::sha2::Sha256::new();
     h.update(salt.as_bytes());
     h.update(password.as_bytes());
@@ -405,6 +523,7 @@ pub fn set_password(password: &str) {
 
 /// The digits of a password that is a PIN (four to eight digits), else 0.
 pub fn pin_len(password: &str) -> u32 {
+    let password = latin_digits(password);
     let n = password.len();
     if (4..=8).contains(&n) && password.bytes().all(|b| b.is_ascii_digit()) {
         n as u32

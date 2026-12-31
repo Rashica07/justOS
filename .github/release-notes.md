@@ -1,11 +1,169 @@
-justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui girano Firefox, i programmi Linux e quelli Windows.
+justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui girano le app Android, i programmi Linux e molti di quelli Windows.
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
 
+## Novità della 0.23.0
+
+- **Point ha un motore nuovo**, scritto per justOS, e l'aspetto delle altre app, con segnalibri, schede e pagine recenti in una barra di lato. I siti usano i propri caratteri, le animazioni, i disegni e i riquadri con altre pagine; si scrive testo formattato, si inviano file e ci sono `WebSocket`, `Worker` e `indexedDB`.
+- **Video e audio nelle pagine**: MP4 con H.264 e AAC, anche a tutto schermo.
+- **Riconoscimento del PC**: in *Impostazioni* si sceglie se i siti vedono justOS come Windows, Mac, Linux o Android.
+- **Chiavette USB**: il driver aspetta la chiavetta e la legge in un altro modo; se non si può aprire, un avviso dice perché.
+- **Dischi Linux**: i volumi ext2, ext3 ed ext4 compaiono in File, in sola lettura.
+- **Processori**: justOS ne usa fino a 64, prima 16.
+
+### Da sapere
+
+**Queste novità sono state provate in QEMU, non ancora su un PC vero.** Sul Dell Inspiron 1750 le chiavette USB non comparivano con la 0.22.0: la correzione è da confermare lì. Se qualcosa va storto, `sysupdate rollback` nel Terminale rimette la versione precedente del sistema.
+
+In Point mancano WebGL, WebAssembly, i video WebM e l'audio creato dalle pagine: i siti che li usano possono non funzionare. La parte alta di justos.dev, nodejs.org, pypi.org e ubuntu.com si vede quasi come in Chromium; altri siti possono vedersi male. Per quelli ci sono altri browser nel Negozio.
+
+## Novità della 0.22.0
+
+- **Point, un solo browser**: ora mostra le pagine come sono, con stili, immagini, moduli e JavaScript, e ferma la pubblicità prima che si carichi. Ha schede, segnalibri, cronologia, accesso ai siti con i cookie (finché resta aperto), download ed estensioni; la vista di lettura mostra solo il testo, con la ricerca nella pagina. Non riproduce video e molte grandi app web non funzionano: per quelle c'è Firefox, nel Negozio.
+- **Applicazioni**: una cartella in File con tutte le app e le loro icone. Si aprono da lì; spostandone una nel Cestino, e poi svuotandolo, si disinstalla, volendo con i suoi dati. Quelle di justOS restano.
+- **Torrent si installa dal Negozio**: non è più preinstallato, e la ricerca è nella sua app. Chi lo usava lo ritrova installandolo: i download messi in pausa o a metà riprendono da dove erano.
+- **Negozio**: 100 app.
+
+### Da sapere
+
+Queste novità sono state provate in QEMU, non ancora su un PC vero. Point è stato provato con justos.dev, pypi.org e nodejs.org e con pagine di prova: altri siti possono vedersi male.
+
+### Correzioni
+
+- Eliminando più app dal Cestino, una ancora aperta non trattiene più le altre.
+- Le app justScript rispondono a tasti e clic anche quando hanno un timer sempre in corso.
+
+## Novità della 0.21.0
+
+- **Widget**: si spostano trascinandoli sulla scrivania. In *Impostazioni › Widget* se ne creano di propri: un testo, l'ora, la data, un conto alla rovescia, un file di testo, memoria, batteria o disco, e cosa si apre con un clic. Funzionano anche i widget delle app Android, con il nuovo archivio di *App Android* dal Negozio: si aggiornano mentre l'app è aperta, uno per app, senza immagini né liste. Sono stati provati con un'app di prova.
+- **Point, il browser di justOS**: è leggero, fatto per leggere, ed è quello che apre i link. Non esegue JavaScript: per i siti che lo chiedono c'è Firefox, nel Negozio.
+- **Torrent**: un client di justOS, con ricerca su Internet Archive. Apre file `.torrent` e link magnet e riprende dopo un riavvio. Non accetta ancora connessioni in arrivo e non cifra il traffico.
+- **Immagine più piccola**: Firefox e Wine non sono più preinstallati, e l'immagine passa da 5 a 3 GiB. Chi aggiorna tiene quello che ha già.
+- **Negozio**: 99 app.
+- **Terminale a schede**: più terminali nella stessa finestra.
+- **File**: *Nuovo file*, e una ruota sopra i file trascinati per convertirli, modificarli o aprirli rilasciandoli.
+- **Portoghese**: è la quarta lingua, dopo italiano, inglese e tedesco.
+- **Più veloce**: i programmi Linux ridisegnano solo ciò che cambia, i file si leggono in anticipo, e la memoria usata dal sistema torna libera quando non serve più.
+
+### Sui PC veri
+
+Provato sul Dell Inspiron 1750 (Core 2 Duo, grafica GM45, Wi-Fi Intel 5100):
+
+- **Wi-Fi** più stabile: si collega alle reti WPA2.
+- **Schermo** alla sua risoluzione, 1600x900, già dall'avvio.
+- **Sospensione**: il portatile si addormenta e si sveglia con il tasto di accensione. Il Wi-Fi dopo il risveglio è ancora da confermare.
+- **Chiavette USB** che smettevano di rispondere: ora vengono riavviate.
+
+Le novità di questa versione su widget, Point e Torrent sono state provate in QEMU, non ancora su un PC vero.
+
+### Correzioni
+
+- Le icone della barra non spariscono e non finiscono dietro le altre passandoci sopra in fretta (da confermare su un PC vero).
+- `dpkg` lavora anche sui file senza permessi salvati.
+- Rete Realtek RTL8168D/E e RTL810x: il circuito dell'orologio viene riacceso all'avvio (non confermato su una scheda vera).
+
+## Novità della 0.20.0
+
+- **Wi-Fi su un PC vero**: il primo driver Wi-Fi confermato su una scheda vera è quello nuovo per **Intel WiFi Link 5100**, su un Dell Inspiron 1750 del 2009. Sullo stesso portatile vanno installazione, tastiera, touchpad, schermo, audio, webcam e Firefox. È solo a 2,4 GHz, in 802.11b/g. Mancano la sospensione e l'accelerazione grafica.
+- **JustOS Link dal browser**: Connect ora si chiama Link, e si usa anche senza installare niente, da un iPhone o da un altro computer sulla stessa rete. La finestra di Link mostra l'indirizzo da aprire; l'abbinamento è sempre con il codice a sei cifre. Ci sono trackpad, tastiera, schermo, file e appunti; batteria e notifiche restano all'app Android. La pagina viaggia in HTTP: usala solo su una rete di cui ti fidi.
+- **Foto**: le foto si modificano e si spostano nel Cestino, e quelle scattate col telefono si vedono dritte. Catture, ritagli e disegni sono file PNG, le foto della Fotocamera JPEG.
+- **Persiano e arabo** si leggono da destra a sinistra, con le lettere unite; c'è la tastiera persiana, e Alt+Maiusc passa alle lettere latine e torna indietro. Il testo mostra anche il cirillico, il greco e tutte le lettere latine accentate.
+- **Dock**: le app si spostano trascinandole.
+- **Ricerca**: un'impostazione trovata dal launchpad si apre alla sua pagina.
+- **Accessibilità**: *Riduci movimento*, nelle Impostazioni.
+- **Meno spazio**: aggiornamenti, copie di riserva e driver del sistema sono compressi.
+- **Bluetooth**: voce a banda larga (mSBC) per le cuffie con microfono.
+- **Audio**: il sistema si accorge di cuffie, linea e microfono collegati.
+
+### Driver nuovi, da provare
+
+**Tranne la Intel 5100, nessuno di questi è mai stato provato su una scheda vera da chi lo ha scritto.** Possono non funzionare: tieni a portata di mano una chiavetta con la versione precedente e raccontaci com'è andata in una [issue](https://github.com/justapps-it/justOS/issues).
+
+- **Wi-Fi Intel**: WiFi Link 5300.
+- **Wi-Fi Atheros e Qualcomm**: AR9285, AR9287, AR9485, AR9462 e AR9565 (solo 2,4 GHz), WCN7850.
+- **Wi-Fi Realtek**: RTL8851BE, RTL8852BE-VT e RTL8922AE; chiavette RTL8811AU, RTL8821AU, RTL8812AU, RTL8814AU, RTL8188EU, RTL8188CUS e RTL8192CU.
+- **Wi-Fi MediaTek**: MT7612, MT7632 e MT7662, chiavette e schede.
+- **Dischi**: NVMe dietro Intel VMD.
+- **Microfoni digitali** dei portatili Intel da Cannon Lake a Raptor Lake.
+
+### Correzioni
+
+- Tastiera e touchpad PS/2: le porte non vengono più spente dopo averle accese, e il mouse viene reimpostato all'avvio.
+- Una scheda grafica Intel con due funzioni non risulta più come due schermi.
+- Un disco NVMe o SATA che non risponde a un comando non blocca più il sistema: il comando scade e il disco riparte.
+- Una nota eliminata non si perde più se nel Cestino ce n'è un'altra con lo stesso nome.
+- Lo spazio che sveglia la schermata di blocco non finisce nella password.
+- Quando un programma chiede di scrivere davvero sul disco e la scrittura fallisce, ora lo viene a sapere.
+- L'installatore dice che cosa resta sul disco.
+
 ## Novità della 0.19.0
 
+- **Fotocamera nelle app Android**: le app vedono le webcam USB sia con la vecchia API sia con `camera2`: anteprima, fotogrammi e foto JPEG, dopo aver chiesto il permesso. Serve il nuovo archivio di *App Android* dal Negozio. Provata in QEMU con una webcam emulata; mancano la registrazione video, la fotocamera come texture OpenGL e la torcia.
+- **Immagini nelle app Android**: le JPEG che un'app apre dalla memoria ora si vedono.
+- **Icone nuove** in tutto il sistema: cartelle, dischi, tipi di file e le app di justOS.
+- **Interfaccia più veloce**: ombre, vetro e riquadri si disegnano in molto meno tempo, e le animazioni ridisegnano solo ciò che si muove. I testi grigi e i pannelli di vetro si leggono sopra qualsiasi sfondo.
+- **Terminale**: si scorre indietro nell'output già passato.
+- **Programmi Windows**: Direct2D disegna effetti, livelli, sfumature e metodi di fusione; ci sono DirectComposition e le animazioni di Windows. Paint.NET si apre con la tela e le sue finestre di strumenti. PowerToys si installa, ma non funziona ancora del tutto.
+- **Programmi Linux**: i blocchi sui file bloccano davvero; `pidfd` e semafori con nome.
+- **CD live**: contiene le chiavi dell'archivio di Debian, e dice quando un programma richiede di installare justOS.
+
+### Driver nuovi, da provare
+
+**Nessuno di questi è mai stato provato su una scheda vera da chi lo ha scritto**: sono verificati con modelli simulati, o soltanto compilati sulla base di documentazione e sorgenti pubblici. Su un PC vero possono non funzionare o lasciare lo schermo nero. Tieni a portata di mano una chiavetta con la versione precedente e raccontaci com'è andata in una [issue](https://github.com/justapps-it/justOS/issues).
+
+- **Grafica AMD**: i monitor dalle Radeon HD 7700 alle RX 7000 e ai Ryzen AI 9, e il motore grafico per l'accelerazione dalle GCN 1 in poi.
+- **Grafica Intel**: i monitor da Broadwell a Lunar Lake, USB-C compreso, e il motore grafico di Meteor Lake e Arrow Lake.
+- **Grafica NVIDIA**: i monitor da Kepler ad Ampere e l'accelerazione delle GeForce GTX dalla serie 600 alla 10.
+- **Monitor**: più schermi su una sola presa DisplayPort (MST), schermi dietro Thunderbolt e USB4, audio via HDMI e DisplayPort.
+- **Wi-Fi**: 802.11n con aggregazione per le schede Intel, Realtek, MediaTek e Qualcomm; driver nuovi per Broadcom FullMAC e per QCA6390 e WCN6855.
+- **Rete via cavo**: Atheros e Killer, Marvell Yukon 2, Broadcom NetXtreme e NetLink, Aquantia AQtion, adattatori USB Realtek e ASIX.
+- **Hyper-V**: dischi, rete, tastiera e mouse.
+
+### Correzioni
+
+- L'orologio non guadagna più 13 secondi al giorno.
+- I programmi compilati con musl possono usare tutte le richieste `ioctl` (prima la webcam non si apriva).
+- I certificati HTTPS vengono controllati anche per l'uso a cui sono destinati.
+- I dispositivi PCI che il firmware lascia addormentati vengono svegliati prima di cercarne il driver.
+- Non c'è più il supporto ai pacchetti macOS (`.pkg`).
+
+## Novità della 0.18.1
+
+- **In inglese e tedesco**: tutto il sistema è in italiano, inglese e tedesco; la lingua si sceglie al primo avvio e in Impostazioni. C'è anche la tastiera tedesca.
+- **JustShare dentro il sistema**: file, cartelle e testi ai computer con justOS e ai telefoni con l'app JustShare sulla stessa rete, come AirDrop. Chi riceve vede chi manda e un codice, e accetta o rifiuta. Se la connessione cade, si riparte da dove era arrivata.
+- **Firefox dal live CD**: chi installa justOS da `justos.iso` scritta su una chiavetta trova già Firefox e i programmi Linux. Da un CD vero l'installazione va, ma senza Firefox. Wine è in `justos-img.zip`.
+- **Pacchetti Debian**: i `.deb` hanno la loro icona e il loro installatore; `deb upgrade` li aggiorna, le dipendenze che non servono più se ne vanno e i pacchetti possono portare il proprio archivio. Google Chrome si apre dal suo `.deb`, con la sua sandbox.
+- **Aggiornamenti da soli**: ogni sei ore justOS cerca le versioni nuove delle app, pacchetti Debian compresi; un'app aperta si aggiorna quando la chiudi.
+- **Musica legge MP3 e FLAC**, oltre ai WAV, con titolo, artista e album presi dai file.
+- **Widget delle app**: un'app può avere i propri widget sulla scrivania (`docs/widget.md`).
+- **`compila`** nel Terminale compila ed esegue programmi in 25 linguaggi (C, C++, Python e altri), e **`fastfetch`** mostra le informazioni del sistema con il logo.
+- **Giornale dopo un blocco**: se il sistema si ferma, al riavvio una notifica lo dice e `log crash` mostra cos'è successo; `log save` scrive il giornale sulle chiavette USB.
+- **Console all'avvio**: Esc o D all'accensione salta la scrivania e lascia sullo schermo il giornale e la shell, per capire cosa non va.
+- **Programmi Windows**: Wine disegna con Vulkan (DXVK e vkd3d) dove c'è una GPU che lo permette. Le finestre di Word sono sistemate ai bordi e si riducono sulla scrivania; chiudere la finestra di un programma lo ferma davvero.
+- **Dischi**: si vedono anche le partizioni logiche dei dischi MBR, e una GPT rovinata si legge dalla sua copia di riserva. Dopo un taglio di corrente JustFS si ricostruisce da solo.
+- **Rete**: se il primo server DNS tace risponde il secondo; l'indirizzo DHCP si rinnova; un cavo si vede come Ethernet nel centro di controllo.
+- **Più monitor**, ognuno alla sua risoluzione, e scorrimento orizzontale con due dita.
+- **Tastiere retroilluminate** dei portatili ThinkPad, ASUS e IdeaPad.
 - **Wi-Fi delle università e delle aziende**: le reti WPA2/WPA3-Enterprise (802.1X), eduroam compresa. Si scrivono nome utente e password in Impostazioni › Wi-Fi (o `wifi connect <rete> <password> <utente>` nel terminale). Metodi EAP-PEAP con MSCHAPv2 ed EAP-TTLS con MSCHAPv2 o PAP, dentro un tunnel TLS 1.2; l'identità esterna è anonima (`anonymous@dominio`). Il certificato del server viene ricordato al primo accesso e un server diverso, dopo, viene rifiutato, come fanno Windows e Android. Le credenziali restano cifrate con la chiave della macchina.
 - **Router vecchi**: le reti miste WPA/WPA2, con la chiave di gruppo TKIP, ora si collegano (prima: «non supportata»).
+
+### Driver nuovi, da provare
+
+Questi driver sono provati in QEMU o con dispositivi simulati, non ancora (o quasi) su hardware vero: se ne hai uno, raccontaci com'è andata in una [issue](https://github.com/justapps-it/justOS/issues).
+
+- **Wi-Fi**: Intel dalla 7260 alla BE200, Realtek (RTL8821CE, 8822BE, 8822CE, 8723DE, 8852AE, 8852CE e le chiavette USB), MediaTek (MT7921, MT7922, MT7925) e Qualcomm Atheros (QCA6174, QCA9377); i primi passi per il Wi-Fi 6 di Qualcomm.
+- **Grafica**: Intel integrata, AMD Radeon e NVIDIA.
+- **Bluetooth**: i firmware di Intel, MediaTek e Qualcomm, i tasti e il microfono delle cuffie.
+- **USB**: schede audio, adattatori di rete, webcam (anche per i programmi Linux, Windows e Android) e schermi touch.
+- **Archiviazione**: lettori di schede Realtek, memorie UFS e dischi con settori da 4096 byte (solo con UEFI).
+- **Macchine virtuali**: i dischi PVSCSI e la rete VMXNET3 di VMware, i dischi virtio SCSI e l'audio virtio.
+
+### Correzioni
+
+- Il testo dei riquadri nella prima configurazione non finisce più sotto il pallino della scelta.
+- Il banner del Negozio scorre insieme alle schede.
+- Le icone delle barre laterali non hanno più lo sfondo colorato.
+- Molte correzioni di sicurezza e stabilità nel kernel, nella rete e nei driver.
 
 ## Novità della 0.18.0
 
@@ -210,21 +368,19 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 ## Cosa non va ancora
 
-- Dall'archivio di Debian arrivano solo i pacchetti della release (trixie): gli aggiornamenti di sicurezza usciti dopo non ancora, perché quegli archivi sono compressi in xz.
-- La fotocamera non è ancora disponibile per i programmi Linux.
+- I programmi Windows chiedono Wine, che ora si prende dal Negozio: è quello di Debian, solo a 64 bit, e su justOS non è ancora stato provato.
 - Molti programmi Windows a 32 bit e quelli grandi (Steam, per esempio) si fermano: la compatibilità è agli inizi.
-- Il Wi-Fi non funziona ancora su una scheda vera (il driver RTL8852BE non è finito), il Bluetooth è provato solo su un controller emulato, l'audio Bluetooth manca. Manca anche l'accelerazione grafica: sulle schede video vere (Intel, AMD, nVidia) si usa il framebuffer del firmware, alla risoluzione scelta dal firmware, con un solo monitor.
-- La sospensione s2idle è provata in QEMU, non ancora su portatili veri; la retroilluminazione resta accesa (lo schermo diventa nero).
-- L'installazione su disco è provata in QEMU, non ancora su hardware vero; niente Secure Boot, dischi con settori da 4K o più grandi di 2 TiB.
+- I driver di Wi-Fi, Bluetooth e schede video sono scritti in gran parte senza hardware: quali sono stati provati, e come, è in [docs/driver.md](https://github.com/justapps-it/justOS/blob/main/docs/driver.md#hardware-supportato).
+- La sospensione è confermata su un solo portatile, il Dell qui sopra; altrove è provata solo in QEMU.
+- L'installazione su disco è confermata su un solo PC vero, il Dell qui sopra.
 - Lo stato di ogni driver è in [docs/driver.md](https://github.com/justapps-it/justOS/blob/main/docs/driver.md#hardware-supportato), cosa manca e in che ordine nella [roadmap](https://github.com/justapps-it/justOS/blob/main/docs/roadmap.md).
 
 ## File
 
 | File | Cosa farne |
 |---|---|
-| `justos-img.zip` | **Immagine di disco** (scompattata 5 GiB, BIOS e UEFI), con Firefox e Wine: si scrive su una chiavetta USB da almeno 8 GB (balenaEtcher, Rufus in modalità DD, `dd`) per avviare un PC vero, o si usa come disco di una macchina virtuale. Secure Boot va disattivato. |
-| `justos.iso` | **CD live**: si avvia in una macchina virtuale o da un CD, con BIOS o UEFI, senza disco rigido. Il sistema gira in memoria: le modifiche si perdono allo spegnimento. Non ha Firefox né Wine. |
-| `justos-connect.apk` | **JustOS Connect** per Android 8 o più recente: si installa sul telefono (consentendo l'installazione da fonti sconosciute). |
+| `justos-img.zip` | **Immagine di disco** (scompattata 3 GiB, BIOS e UEFI): si scrive su una chiavetta USB da almeno 4 GB (balenaEtcher, Rufus in modalità DD, `dd`) per avviare un PC vero, o si usa come disco di una macchina virtuale. Con Secure Boot acceso, la prima volta si registra la chiave di justOS: [come si fa](https://github.com/justapps-it/justOS/blob/main/docs/avvio-sicuro.md). |
+| `justos.iso` | **CD live**: si avvia in una macchina virtuale o da un CD, con BIOS o UEFI, senza disco rigido. Il sistema gira in memoria: le modifiche si perdono allo spegnimento. |
 | `SHA256SUMS` | le impronte dei file |
 
 ## Provarlo

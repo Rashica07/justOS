@@ -29,7 +29,7 @@ use core::sync::atomic::{fence, AtomicBool, AtomicU16, AtomicU32, AtomicU8, Orde
 
 justdrv::driver! {
     name: "ehci",
-    version: "1.1.0",
+    version: "1.1.2",
     probe: probe,
 }
 
@@ -245,6 +245,10 @@ impl Pipe {
 
     /// Hands qTD `first` to the controller (the overlay must be idle).
     fn start(&self, first: usize) {
+        // After a short packet the overlay still counts bytes to come, and the
+        // controller would follow its alternate pointer (the stop qTD) for
+        // ever instead of this one: take that away first.
+        self.mem.write::<u32>(20, LINK_T);
         fence(Ordering::SeqCst);
         self.mem.write::<u32>(16, self.qtd_phys(first));
     }
@@ -502,7 +506,12 @@ impl Ehci {
             pipe.start(1);
             let deadline = justdrv::time_ms() + timeout_ms as u64;
             if let Err(e) = self.wait_qtds(&pipe, 1, count, deadline) {
-                return Err(self.fail(&pipe, e, e == E_TIMEOUT));
+                let e = self.fail(&pipe, e, e == E_TIMEOUT);
+                // The last packet may have come while the queue was being
+                // unlinked: its data is not sent again.
+                if e != E_TIMEOUT || self.wait_qtds(&pipe, 1, count, 0).is_err() {
+                    return Err(e);
+                }
             }
             let mut got = 0;
             for k in 0..count {

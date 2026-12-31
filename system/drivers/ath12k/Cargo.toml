@@ -1,0 +1,29 @@
+[package]
+name = "ath12k"
+description = "justOS driver: Qualcomm Wi-Fi 7 card (WCN7850)"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+authors.workspace = true
+license = "BSD-3-Clause-Clear"
+
+# The protocol encoders are plain Rust, tested on the build machine.
+[lib]
+name = "ath12k_fw"
+path = "src/fw.rs"
+test = true
+
+[[bin]]
+name = "ath12k"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+justdrv.workspace = true
+# The parts both Qualcomm families speak: QRTR, QMI, MHI elements, HTC,
+# most of WMI (its library, ath11k_fw).
+ath11k = { path = "../ath11k" }
+
+[lints]
+workspace = true

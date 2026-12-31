@@ -1,0 +1,11 @@
+# Realtek RTL8922AE (802.11be, Wi-Fi 7) PCIe cards. 20 MHz channels at
+# 2.4 and 5 GHz, 802.11n rates; the firmware calibrates the radio. Not tried
+# on real hardware; see
+# system/drivers/rtw8922ae/README.md.
+name        = rtw8922ae
+version     = 0.1.0
+class       = network
+description = Realtek RTL8922AE Wi-Fi 7 card (not tried on hardware)
+author      = justOS
+match       = pci 10ec:8922
+match       = pci 10ec:892b

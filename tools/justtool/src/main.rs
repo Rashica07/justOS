@@ -103,7 +103,7 @@ fn cmd_inspect(args: &[String]) -> Result<()> {
     let [file] = args else { return Err("usage: justtool inspect <file.jdp>".into()) };
     let bytes = read(file)?;
     let p = Package::parse(&bytes).map_err(|e| format!("{file}: {e}"))?;
-    println!("driver ABI {}, module {} bytes", p.abi_version, p.module.len());
+    println!("driver ABI {}, module {} bytes", p.abi_version, p.inflated.unwrap_or(p.module.len()));
     print!("{}", p.manifest.text());
     Ok(())
 }
@@ -144,9 +144,29 @@ fn load_drivers(dir: &Path) -> Result<Vec<DriverFile>> {
             name: p.manifest.name().to_string(),
             file_name: path.file_name().unwrap().to_string_lossy().to_lowercase(),
             boot: p.manifest.is_boot(),
-            bytes: bytes.clone(),
+            bytes: deflate_package(&bytes).map_err(|e| format!("{}: {e}", path.display()))?,
         });
     }
+    Ok(out)
+}
+
+/// The package `bytes` with its module compressed, or as it is where that
+/// saves nothing.
+fn deflate_package(bytes: &[u8]) -> Result<Vec<u8>> {
+    let p = Package::parse(bytes)?;
+    if p.inflated.is_some() {
+        return Ok(bytes.to_vec());
+    }
+    let module = justzip::deflate_raw(p.module);
+    if module.len() >= p.module.len() {
+        return Ok(bytes.to_vec());
+    }
+    // What the system will read must be what was built.
+    if justzip::inflate_raw(&module).is_none_or(|(m, _)| m != p.module) {
+        return Err(format!("{}: the compressed module does not read back", p.manifest.name()));
+    }
+    let mut out = vec![0u8; package::packed_size(p.manifest.text(), &module)];
+    package::write_deflated(&mut out, p.abi_version, p.manifest.text(), &module, p.module.len());
     Ok(out)
 }
 
@@ -191,6 +211,44 @@ fn copy_tree<D: BlockDevice>(fs: &mut Fs<D>, host: &Path, inner: &str) -> Result
     Ok(())
 }
 
+/// The live CD's second volume ("Linux"): the tree at `dir`, flagged as
+/// the system volume flags it, in a JustFS image just big enough, in whole
+/// CD sectors.
+fn extra_volume(dir: &Path) -> Result<Vec<u8>> {
+    fn need(p: &Path, bytes: &mut u64, nodes: &mut u64) -> Result<()> {
+        *nodes += 1;
+        let m = fs::symlink_metadata(p).map_err(|e| format!("{}: {e}", p.display()))?;
+        if m.is_dir() {
+            *bytes += BLOCK_SIZE as u64;
+            for e in fs::read_dir(p).map_err(|e| format!("{}: {e}", p.display()))? {
+                need(&e.map_err(|e| e.to_string())?.path(), bytes, nodes)?;
+            }
+        } else {
+            *bytes += m.len().next_multiple_of(BLOCK_SIZE as u64);
+        }
+        Ok(())
+    }
+    let (mut bytes, mut nodes) = (0, 0);
+    need(dir, &mut bytes, &mut nodes)?;
+    // Room for the node table, the bitmap, the folders' and big files'
+    // index blocks: a twentieth and 2 KiB a node, plus 16 MiB.
+    let size = (bytes + bytes / 20 + nodes * 2048 + (16 << 20)).next_multiple_of(1 << 20);
+    let fserr = |e: justfs::Error| format!("extra volume: {e}");
+    let mut fs = Fs::format(MemDisk::new(size as usize / BLOCK_SIZE), "Linux", &CLOCK).map_err(fserr)?;
+    copy_tree(&mut fs, dir, "")?;
+    for name in ["bin", "sbin", "lib", "lib64", "usr", "home/.config"] {
+        if let Ok(id) = fs.lookup_link(name) {
+            fs.set_flags(id, justfs::FLAG_HIDDEN).map_err(fserr)?;
+        }
+    }
+    fs.sync().map_err(fserr)?;
+    Ok(fs.into_device().data)
+}
+
+fn hex(b: &[u8]) -> String {
+    b.iter().map(|x| format!("{x:02x}")).collect()
+}
+
 /// What both `image` and `iso` are built from.
 struct Inputs {
     out: String,
@@ -210,6 +268,9 @@ struct Inputs {
     slot_size: u64,
     /// Signs slots and LIVE.SIG for Secure Boot (Ed25519 seed).
     kernel_key: Option<[u8; 32]>,
+    /// A live CD's second volume, which the installer copies and the live
+    /// system does not read (`iso --extra`): the Linux programs.
+    extra: Option<String>,
     /// shim and MokManager (`shimx64.efi`, `mmx64.efi`), which start the loader
     /// with Secure Boot on; `--efi` is then the signed loader.
     shim: Option<(Vec<u8>, Vec<u8>)>,
@@ -224,6 +285,7 @@ fn parse_inputs(args: &[String], stages: bool) -> Result<Inputs> {
     let (mut stage1, mut stage2, mut kernel, mut drivers, mut files, mut efi) = (None, None, None, None, None, None);
     let (mut version, mut slot_size) = (None, SLOT_SIZE);
     let (mut kernel_key, mut shim, mut cert) = (None, None, None);
+    let mut extra = None;
     let mut i = 0;
     while i < args.len() {
         let next = || args.get(i + 1).cloned().ok_or(format!("{} needs a value", args[i]));
@@ -240,6 +302,7 @@ fn parse_inputs(args: &[String], stages: bool) -> Result<Inputs> {
             "--kernel-key" => kernel_key = Some(updates::read_key(&next()?)?),
             "--shim" => shim = Some(next()?),
             "--cert" => cert = Some(secureboot::read_cert(&read(next()?)?)?),
+            "--extra" => extra = Some(next()?),
             a if a.starts_with("--") => return Err(format!("unknown option {a}")),
             a => {
                 out = Some(a.to_string());
@@ -310,6 +373,7 @@ fn parse_inputs(args: &[String], stages: bool) -> Result<Inputs> {
         kernel_key,
         shim,
         cert,
+        extra,
     })
 }
 
@@ -439,6 +503,16 @@ impl BootTable {
     }
 }
 
+/// The cylinder/head/sector form of `lba` on 255 heads and 63 sectors, as MBR
+/// entries store it: old BIOSes check it. FE FF FF beyond its reach.
+fn chs(lba: u64) -> [u8; 3] {
+    let (c, h, s) = (lba / (255 * 63), lba / 63 % 255, lba % 63 + 1);
+    if c > 1023 {
+        return [0xFE, 0xFF, 0xFF];
+    }
+    [h as u8, (s | (c >> 8) << 6) as u8, c as u8]
+}
+
 /// A disk: MBR and stage 2, the EFI system partition (FAT16) with the UEFI
 /// loader, BOOT.CTL and the two system slots, then the system volume.
 fn cmd_image(args: &[String]) -> Result<()> {
@@ -506,9 +580,9 @@ fn cmd_image(args: &[String]) -> Result<()> {
         let entry = &mut mbr[0x1BE + slot * 16..0x1CE + slot * 16];
         entry.fill(0);
         entry[0] = if active { 0x80 } else { 0 };
-        entry[1..4].copy_from_slice(&[0xFE, 0xFF, 0xFF]);
+        entry[1..4].copy_from_slice(&chs(lba));
         entry[4] = kind;
-        entry[5..8].copy_from_slice(&[0xFE, 0xFF, 0xFF]);
+        entry[5..8].copy_from_slice(&chs(lba + sectors - 1));
         entry[8..12].copy_from_slice(&(lba as u32).to_le_bytes());
         entry[12..16].copy_from_slice(&(sectors as u32).to_le_bytes());
     };
@@ -578,6 +652,18 @@ fn cmd_iso(args: &[String]) -> Result<()> {
     for (name, data) in install {
         fs.write_file(&format!("system/install/{name}"), &data).map_err(fserr)?;
     }
+    // The second volume goes at the end of the CD; the system volume (and
+    // so LIVE.SIG) says how long it is and its SHA-256, which the installer
+    // checks before copying from it (kernel/src/install/extra.rs).
+    let extra = match &inputs.extra {
+        Some(dir) => {
+            let image = extra_volume(Path::new(dir))?;
+            let line = format!("size={}\nsha256={}\n", image.len(), hex(&Sha256::digest(&image)));
+            fs.write_file("system/install/extra", line.as_bytes()).map_err(fserr)?;
+            Some(image)
+        }
+        None => None,
+    };
     fs.sync().map_err(fserr)?;
     let system = fs.into_device().data;
 
@@ -628,13 +714,20 @@ fn cmd_iso(args: &[String]) -> Result<()> {
     iso.put(fat_at, &fat_image);
     iso.boot_bios(stage1_at, 4);
     iso.boot_efi(fat_at, fat_image.len() as u64);
+    // Last: the installer finds it from the CD's end (its volume size).
+    let extra_mib = extra.as_ref().map_or(0, |e| e.len() >> 20);
+    if let Some(e) = extra {
+        let at = iso.reserve(e.len() as u64);
+        iso.put(at, &e);
+    }
     let image = iso.finish();
     fs::write(&inputs.out, &image).map_err(|e| format!("{}: {e}", inputs.out))?;
     println!(
-        "{}: {} MiB live CD, BIOS and UEFI, system volume {} MiB — {}",
+        "{}: {} MiB live CD, BIOS and UEFI, system volume {} MiB, for the installer {} MiB — {}",
         inputs.out,
         image.len() >> 20,
         system_size >> 20,
+        extra_mib,
         inputs.summary()
     );
     Ok(())

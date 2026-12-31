@@ -163,6 +163,11 @@ impl Volume {
         self.fs.lock().space()
     }
 
+    /// It is on a disk, not in memory.
+    pub fn on_disk(&self) -> bool {
+        self.disk.is_some()
+    }
+
     /// It is on a disk that can be taken out (a USB stick, a card).
     pub fn removable(&self) -> bool {
         self.disk.as_ref().is_some_and(|d| d.removable || d.parent.as_ref().is_some_and(|(p, _)| p.removable))
@@ -228,15 +233,26 @@ fn name_for(label: &str, fallback: &str, may_be_sys: bool) -> String {
     name
 }
 
+/// A volume the boot loader read, used where it is: a copy would take its
+/// size once more, which a live CD's cannot afford on a small computer.
+///
+/// # Safety
+/// Only once for the same memory, which nothing else uses.
+unsafe fn loaded_disk(phys: u64, size: u64, read_only: bool) -> MemDisk<&'static mut [u8]> {
+    // SAFETY: the frame allocator keeps what the loader read reserved
+    // forever, and the caller asks for it once.
+    let data = unsafe { core::slice::from_raw_parts_mut(crate::mem::phys_to_virt(phys) as *mut u8, size as usize) };
+    MemDisk { data, read_only }
+}
+
 /// Mounts the boot pack (a JustFS image the loader put in memory).
 pub fn mount_boot_pack(phys: u64, size: u64) {
     if size == 0 {
         crate::warn!("fs", "the boot loader passed no boot pack");
         return;
     }
-    // SAFETY: the frame allocator keeps the pack's memory reserved forever.
-    let bytes = unsafe { core::slice::from_raw_parts(crate::mem::phys_to_virt(phys) as *const u8, size as usize) };
-    let disk = MemDisk { data: bytes.to_vec(), read_only: true };
+    // SAFETY: called once, as the kernel starts.
+    let disk = unsafe { loaded_disk(phys, size, true) };
     match Fs::mount(Box::new(disk) as Box<dyn BlockDevice + Send>, &CLOCK) {
         Ok(fs) => {
             mount("boot", "memory", None, Box::new(fs));
@@ -248,9 +264,8 @@ pub fn mount_boot_pack(phys: u64, size: u64) {
 /// Mounts the system volume the boot loader read from a live CD as `sys:`.
 /// It lives in memory: changes last until the computer is turned off.
 pub fn mount_live_system(phys: u64, size: u64) {
-    // SAFETY: the frame allocator keeps the volume's memory reserved.
-    let bytes = unsafe { core::slice::from_raw_parts(crate::mem::phys_to_virt(phys) as *const u8, size as usize) };
-    let disk = MemDisk { data: bytes.to_vec(), read_only: false };
+    // SAFETY: called once, as the kernel starts.
+    let disk = unsafe { loaded_disk(phys, size, false) };
     match Fs::mount(Box::new(disk) as Box<dyn BlockDevice + Send>, &CLOCK) {
         Ok(fs) => {
             mount("sys", "memory (live CD)", None, Box::new(fs));
@@ -271,8 +286,9 @@ pub fn mount_ram(bytes: usize) {
 }
 
 /// Mounts the disk if it holds a file system justOS knows (called for
-/// every new disk and partition): JustFS, or the FAT, exFAT and NTFS of
-/// USB sticks, memory cards and the disks of Windows computers.
+/// every new disk and partition): JustFS, the FAT, exFAT and NTFS of USB
+/// sticks, memory cards and the disks of Windows computers, or the ext2 to
+/// ext4 of Linux's (read only).
 pub fn offer(disk: &Arc<Disk>) {
     if disk.sector_size as usize > justfs::BLOCK_SIZE || is_mounted_on(&disk.name) {
         return;
@@ -314,6 +330,17 @@ pub fn offer(disk: &Arc<Disk>) {
             .map(|f| Box::new(f) as VolFs)
             .inspect_err(|_| {
                 crate::warn!("fs", "{}: NTFS volume not mounted", disk.name);
+            })
+    } else if justext::probe(&block0) {
+        justext::ExtFs::mount(dev)
+            .inspect(|f| {
+                if f.needs_recovery() {
+                    crate::warn!("fs", "{}: Linux did not close this volume: its newest changes may be missing", disk.name);
+                }
+            })
+            .map(|f| Box::new(f) as VolFs)
+            .inspect_err(|_| {
+                crate::warn!("fs", "{}: ext volume not mounted", disk.name);
             })
     } else {
         return;
@@ -357,9 +384,16 @@ pub fn is_mounted_on(disk: &str) -> bool {
 
 /// Unmounts a volume (flushing it first).
 pub fn unmount(name: &str) -> Result<()> {
-    let v = volume(name).ok_or(Error::NotFound)?;
-    v.fs.lock().sync()?;
-    VOLUMES.lock().retain(|x| !Arc::ptr_eq(x, &v));
+    let v = {
+        let mut vols = VOLUMES.lock();
+        let i = vols.iter().position(|v| v.name.eq_ignore_ascii_case(name)).ok_or(Error::NotFound)?;
+        vols.remove(i)
+    };
+    let res = v.fs.lock().sync();
+    if let Err(e) = res {
+        VOLUMES.lock().push(v);
+        return Err(e);
+    }
     Ok(())
 }
 
@@ -375,7 +409,10 @@ pub fn disk_gone(disk: &str) {
 
 /// Formats a disk or partition with JustFS and mounts it.
 pub fn format(disk: &Arc<Disk>, label: &str) -> Result<String> {
-    if is_mounted_on(&disk.name) {
+    // Not a disk with a volume in use on it, nor a partition of one: the
+    // whole disk under the system (disk0, its volumes on disk0p1...) is in
+    // use too.
+    if is_mounted_on(&disk.name) || VOLUMES.lock().iter().any(|v| v.disk.as_ref().is_some_and(|d| d.overlaps(disk))) {
         return Err(Error::Exists);
     }
     let dev = DiskBlocks::new(disk.clone());
@@ -407,7 +444,7 @@ fn changed(v: &Volume) -> Result<()> {
         crate::task::spawn("fs-flush", || loop {
             crate::task::sleep_ms(1000);
             for v in volumes() {
-                flush_volume(&v);
+                let _ = flush_volume(&v); // It has said so.
             }
         });
     }
@@ -434,13 +471,26 @@ pub fn trim_caches(keep: usize) -> u64 {
 
 /// Watches the free memory: when programs are about to run short of it
 /// (under a sixteenth of it, at least 24 MiB, is left), the disks' caches
-/// give theirs back, half first, all of it if that was not enough.
+/// give theirs back, half first, all of it if that was not enough. Every
+/// two seconds, what the kernel's heap has free beyond `SPARE` goes back.
 pub fn start_reclaim() {
-    crate::task::spawn("mem-reclaim", || loop {
+    /// Kept for the next window or picture, so that memory does not go back
+    /// and forth.
+    const SPARE: u64 = 16 << 20;
+    let mut turn = 0u32;
+    crate::task::spawn("mem-reclaim", move || loop {
         crate::task::sleep_ms(250);
+        turn = turn.wrapping_add(1);
+        if turn.is_multiple_of(8) {
+            crate::mem::heap::trim(SPARE);
+        }
         let (free, total) = crate::mem::frame::stats();
         let low = (total / 16).max(24 << 20);
-        if free >= low || crate::dev::block::cached() == 0 {
+        if free >= low {
+            continue;
+        }
+        crate::mem::heap::trim(0);
+        if crate::dev::block::cached() == 0 {
             continue;
         }
         let mut freed = trim_caches(2);
@@ -454,7 +504,7 @@ pub fn start_reclaim() {
 /// Writes out what changed on the volume and has its disk make it durable.
 /// Only the writing holds the volume: a disk takes a while to empty its
 /// cache, and programs like Firefox fsync many times a second.
-fn flush_volume(v: &Volume) {
+fn flush_volume(v: &Volume) -> Result<()> {
     if v.dirty.swap(false, Ordering::SeqCst) {
         let written = v.fs.lock().write_back();
         let flushed = match (&written, &v.disk) {
@@ -463,8 +513,10 @@ fn flush_volume(v: &Volume) {
         };
         if let Err(e) = flushed {
             crate::warn!("fs", "{}: {e}", v.name);
+            return Err(e);
         }
     }
+    Ok(())
 }
 
 // ----------------------------------------------------------------------------
@@ -559,10 +611,8 @@ pub fn touched(path: &Path, mask: u32) {
 }
 
 /// Makes what was written to the volume of `path` reach the disk (fsync).
-pub fn flush(path: &Path) {
-    if let Ok(v) = vol(path) {
-        flush_volume(&v);
-    }
+pub fn flush(path: &Path) -> Result<()> {
+    vol(path).map_or(Ok(()), |v| flush_volume(&v))
 }
 
 // ----------------------------------------------------------------------------
@@ -875,13 +925,22 @@ pub fn list_dir(path: &Path) -> Result<Vec<(DirEntry, Stat)>> {
     for e in fs.read_dir(id)? {
         // A link is listed as what it points to (a dangling one as a link),
         // hidden if the link itself is.
-        let hidden = fs.node(e.node)?.flags & justfs::FLAG_HIDDEN != 0;
+        // An entry whose node cannot be read (left by a removal cut short
+        // by a power cut) is skipped: the rest of the folder still lists.
+        let own = match fs.node(e.node) {
+            Err(Error::NotFound) => continue,
+            r => r?,
+        };
+        let hidden = own.flags & justfs::FLAG_HIDDEN != 0;
         let mut node = e.node;
         if e.kind == Kind::Link {
             let full = alloc::format!("{}/{}", path.inner.trim_end_matches('/'), e.name);
             node = find(&v, &mut fs, &full, Follow::Yes).unwrap_or(e.node);
         }
-        let n = fs.node(node)?;
+        let n = match fs.node(node) {
+            Err(Error::NotFound) => continue,
+            r => r?,
+        };
         out.push((e, Stat { kind: n.kind, size: n.size, modified: n.modified, node, hidden, mode: n.mode }));
     }
     out.sort_by(|a, b| (a.1.kind != Kind::Dir).cmp(&(b.1.kind != Kind::Dir)).then(a.0.name.to_lowercase().cmp(&b.0.name.to_lowercase())));
@@ -972,6 +1031,14 @@ pub fn copy_all(from: &Path, to: &Path) -> Result<()> {
 }
 
 /// Runs the consistency check of a volume; returns the problems found.
+/// Tells a volume's disk which blocks are free (TRIM); see
+/// [`justfs::Volume::discard_free`].
+pub fn discard_free(name: &str) -> Result<Option<u64>> {
+    let v = volume(name).ok_or(Error::NotFound)?;
+    let mut fs = v.fs.lock();
+    fs.discard_free()
+}
+
 pub fn check(name: &str) -> Result<usize> {
     let v = volume(name).ok_or(Error::NotFound)?;
     let mut fs = v.fs.lock();

@@ -1,0 +1,60 @@
+gdi32: D3DKMTQueryAdapterInfo answers which driver model the display driver has and
+whether it is being replaced. win32u has no answer for any question; WinUI's compositor
+asks both each time it is about to draw, and Windows always knows them.
+
+diff --git a/dlls/gdi32/gdi32.spec b/dlls/gdi32/gdi32.spec
+--- a/dlls/gdi32/gdi32.spec
++++ b/dlls/gdi32/gdi32.spec
+@@ -133,7 +133,7 @@
+ @ stdcall D3DKMTOpenSyncObjectFromNtHandle2(ptr) win32u.NtGdiDdDDIOpenSyncObjectFromNtHandle2
+ @ stdcall D3DKMTOpenSyncObjectNtHandleFromName(ptr) win32u.NtGdiDdDDIOpenSyncObjectNtHandleFromName
+ @ stdcall D3DKMTOpenSynchronizationObject(ptr) win32u.NtGdiDdDDIOpenSynchronizationObject
+-@ stdcall D3DKMTQueryAdapterInfo(ptr) win32u.NtGdiDdDDIQueryAdapterInfo
++@ stdcall D3DKMTQueryAdapterInfo(ptr)
+ @ stdcall D3DKMTQueryResourceInfo(ptr) win32u.NtGdiDdDDIQueryResourceInfo
+ @ stdcall D3DKMTQueryResourceInfoFromNtHandle(ptr) win32u.NtGdiDdDDIQueryResourceInfoFromNtHandle
+ @ stdcall D3DKMTQueryStatistics(ptr) win32u.NtGdiDdDDIQueryStatistics
+diff --git a/dlls/gdi32/objects.c b/dlls/gdi32/objects.c
+--- a/dlls/gdi32/objects.c
++++ b/dlls/gdi32/objects.c
+@@ -897,6 +897,40 @@
+     return NtUserD3DKMTOpenAdapterFromGdiDisplayName( desc );
+ }
+ 
++/***********************************************************************
++ *           D3DKMTQueryAdapterInfo    (GDI32.@)
++ *
++ * What a program asks about the display driver before it draws with it: the
++ * driver model, WDDM 1.3 here (no overlays or GPU scheduler are promised with
++ * it), and whether the driver is being replaced right now.
++ */
++NTSTATUS WINAPI D3DKMTQueryAdapterInfo( D3DKMT_QUERYADAPTERINFO *desc )
++{
++    INT value;
++
++    if (!desc) return STATUS_INVALID_PARAMETER;
++
++    switch (desc->Type)
++    {
++    case KMTQAITYPE_DRIVERVERSION:
++    case KMTQAITYPE_DRIVERVERSION_RENDER:
++        value = 1300; /* KMT_DRIVERVERSION_WDDM_1_3 */
++        break;
++    case KMTQAITYPE_CHECKDRIVERUPDATESTATUS:
++    case KMTQAITYPE_CHECKDRIVERUPDATESTATUS_RENDER:
++        value = FALSE;
++        break;
++    default:
++        return NtGdiDdDDIQueryAdapterInfo( desc );
++    }
++
++    TRACE( "adapter %#x, type %d: %d\n", desc->hAdapter, desc->Type, value );
++    if (!desc->hAdapter || !desc->pPrivateDriverData || desc->PrivateDriverDataSize < sizeof(value))
++        return STATUS_INVALID_PARAMETER;
++    memcpy( desc->pPrivateDriverData, &value, sizeof(value) );
++    return STATUS_SUCCESS;
++}
++
+ /* The GPU scheduling class of each process: there is no GPU scheduler to
+  * pass it to, so it is only remembered for the current process. */
+ static INT scheduling_priority_class = 2; /* D3DKMT_SCHEDULINGPRIORITYCLASS_NORMAL */

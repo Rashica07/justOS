@@ -6,6 +6,7 @@ mod aml;
 pub mod ec;
 mod gpe;
 pub mod i2c;
+pub mod kbdlight;
 pub mod power;
 pub mod sleep;
 
@@ -49,6 +50,9 @@ struct Fadt {
     gpe0_len: u8,
     gpe1_len: u8,
     gpe1_base: u8,
+    /// The CMOS registers of the alarm's day and month (0: none).
+    alarm_day: u8,
+    alarm_month: u8,
 }
 
 struct Acpi {
@@ -121,6 +125,12 @@ fn table(phys: u64) -> Option<&'static [u8]> {
     checksum_ok(t).then_some(t)
 }
 
+/// The first table with this signature.
+pub fn named(signature: &[u8; 4]) -> Option<&'static [u8]> {
+    let phys = ACPI.lock().tables.iter().find(|(s, _)| s == signature).map(|&(_, p)| p);
+    phys.and_then(table)
+}
+
 pub fn init(rsdp_hint: u64, memory: &'static [MemoryRegion]) {
     ACPI.lock().memory = memory;
     let Some(rsdp) = (if rsdp_hint != 0 { Some(rsdp_hint) } else { find_rsdp() }) else {
@@ -162,6 +172,8 @@ pub fn init(rsdp_hint: u64, memory: &'static [MemoryRegion]) {
             f.gpe0_len = t[92];
             f.gpe1_len = t[93];
             f.gpe1_base = t[94];
+            f.alarm_day = t[106];
+            f.alarm_month = t[107];
             f.fixed_power_button = le32(t, 112) & (1 << 4) == 0;
             f.fixed_sleep_button = le32(t, 112) & (1 << 5) == 0;
             f.low_power_idle = le32(t, 112) & (1 << 21) != 0;
@@ -278,6 +290,11 @@ fn pm1_events(f: &Fadt) -> u16 {
     (if f.fixed_power_button { PWRBTN } else { 0 }) | (if f.fixed_sleep_button { SLPBTN } else { 0 })
 }
 
+/// The CMOS registers of the alarm's day and month (0: the clock has none).
+pub fn alarm_date() -> (u8, u8) {
+    ACPI.lock().fadt.map_or((0, 0), |f| (f.alarm_day, f.alarm_month))
+}
+
 /// Set when the computer should turn itself off: the power button, or the
 /// AML task (battery empty, too hot).
 static POWER_BUTTON: crate::task::Event = crate::task::Event::new();
@@ -379,6 +396,7 @@ fn write_sleep_type(f: &Fadt, (a, b): (u16, u16), go: bool) {
 
 /// Turns the machine off. Returns only if every method failed.
 pub fn power_off() {
+    crate::syslog::stop();
     crate::fs::sync_all();
     // The firmware prepares (_PTS: lights, fans, the embedded controller)
     // and says which sleep type S5 is.
@@ -410,6 +428,7 @@ pub fn power_off() {
 
 /// Restarts the machine.
 pub fn reboot() -> ! {
+    crate::syslog::stop();
     crate::fs::sync_all();
     cpu::disable_irq();
     restart(true)

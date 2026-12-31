@@ -7,6 +7,10 @@ on:
     branches: ["**"]
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     # Not ubuntu-latest: on 26.04 the packages are built for x86-64-v3, and
@@ -24,7 +28,7 @@ jobs:
           # musl and MinGW build the Linux and Windows programs of test-compat.
           # OVMF is the UEFI firmware of the UEFI, live CD and update tests;
           # python3-cryptography does the emulated Bluetooth devices' pairing.
-          sudo apt-get install -y nasm qemu-system-x86 musl-tools gcc-mingw-w64-x86-64 gcc-mingw-w64-i686 ovmf flex bison python3-cryptography libwayland-dev libxkbcommon-dev libxkbregistry-dev libvulkan-dev libegl-dev libxml-libxml-perl ninja-build python3-venv libdrm-dev libzstd-dev zlib1g-dev
+          sudo apt-get install -y nasm qemu-system-x86 clang musl-tools gcc-mingw-w64-x86-64 gcc-mingw-w64-i686 ovmf flex bison python3-cryptography libwayland-dev libxkbcommon-dev libxkbregistry-dev libvulkan-dev libegl-dev libxml-libxml-perl ninja-build python3-venv libdrm-dev libzstd-dev zlib1g-dev
           # rust-toolchain.toml picks the toolchain, targets and rust-src.
           rustup show
 
@@ -34,15 +38,11 @@ jobs:
       - name: Build
         run: make image iso
 
-      # The disk image has Wine and room for the C: drive it makes at its
-      # first start: 5 GiB, of which about 1.8 GiB are data; xz makes it
-      # about 325 MiB. The tests build and boot an image without Wine
-      # (build/justos-test.img), so the trees with Wine go, to keep the
-      # runner's disk free.
+      # The disk image is 3 GiB, mostly free. The tests build and boot an
+      # image with the programs they drive (build/justos-test.img).
       - name: Compress the image
         run: |
           xz -T0 -6 build/justos.img
-          rm -rf build/winelinux build/wineroot
           ls -l build/justos.img.xz
           df -h .
 

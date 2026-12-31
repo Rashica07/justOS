@@ -176,6 +176,11 @@ int main(int argc, char **argv) {
     if (chdir(cwd) != 0 && chdir("/") != 0)
         die("chdir");
 
+    /* The archive has no /tmp, and gdk-pixbuf puts there the images it gets
+     * as bytes (BitmapFactory's JPEGs): without it none was decoded. */
+    if (mkdir("/tmp", 01777) == 0)
+        chmod("/tmp", 01777);
+
     /* ATL keeps the apps' data in ANDROID_APP_DATA_DIR, by default
      * ~/.local/share/android_translation_layer, which it makes without the
      * folders above it: on a new system ~/.local/share is not there yet. */

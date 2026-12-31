@@ -131,6 +131,12 @@ pub trait BlockDevice {
     fn read_only(&self) -> bool {
         false
     }
+    /// Tells the device that `count` blocks from `block` hold nothing any
+    /// more (TRIM). Ok(false) when it has no use for that.
+    fn discard(&mut self, block: u64, count: u64) -> Result<bool> {
+        let _ = (block, count);
+        Ok(false)
+    }
     /// Gives back memory a cache of the device holds, when the system
     /// runs short of it: blocks the disk has already, the oldest first, so
     /// that at most `keep` of each kind stay. Returns the bytes let go.
@@ -158,6 +164,9 @@ impl<T: BlockDevice + ?Sized> BlockDevice for alloc::boxed::Box<T> {
     }
     fn read_only(&self) -> bool {
         (**self).read_only()
+    }
+    fn discard(&mut self, block: u64, count: u64) -> Result<bool> {
+        (**self).discard(block, count)
     }
     fn trim(&mut self, keep: usize) -> u64 {
         (**self).trim(keep)
@@ -319,6 +328,36 @@ pub struct Superblock {
 }
 
 impl Superblock {
+    /// Where everything goes on an empty volume of `blocks` blocks.
+    fn plan(blocks: u64, label: &str, now: u64) -> Result<Superblock> {
+        // A file's extents number the blocks with 32 bits: what is past
+        // 16 TiB is left out, or its files would land on others.
+        let block_count = blocks.min(u32::MAX as u64);
+        // One node per 16 KiB of disk, at least 256.
+        let node_count = ((block_count / 4).clamp(256, u32::MAX as u64 / 2) as u32).next_multiple_of(NODES_PER_BLOCK as u32);
+        let bitmap_blocks = block_count.div_ceil(BLOCK_SIZE as u64 * 8) as u32;
+        let nodes_blocks = node_count / NODES_PER_BLOCK as u32;
+        let bitmap_start = 1;
+        let nodes_start = bitmap_start + bitmap_blocks;
+        let data_start = nodes_start + nodes_blocks;
+        if data_start as u64 + 8 > block_count {
+            return Err(Error::NoSpace);
+        }
+        Ok(Superblock {
+            block_count,
+            node_count,
+            bitmap_start,
+            bitmap_blocks,
+            nodes_start,
+            nodes_blocks,
+            data_start,
+            free_blocks: block_count - data_start as u64,
+            free_nodes: node_count - 2,
+            label: String::from(label),
+            created: now,
+        })
+    }
+
     fn decode(b: &Block) -> Result<Superblock> {
         if &b[..8] != MAGIC || le32(b, 8) != VERSION || le32(b, 12) as usize != BLOCK_SIZE {
             return Err(Error::Corrupt);
@@ -392,43 +431,23 @@ pub struct Fs<D: BlockDevice> {
     /// The superblock on the disk says the volume was closed cleanly: the
     /// bitmap can be trusted, and nothing was changed since.
     clean: bool,
+    /// The in-memory bitmap was rebuilt after an unclean mount and has not
+    /// been written back to the disk yet.
+    bitmap_dirty: bool,
     clock: &'static dyn Clock,
 }
 
 impl<D: BlockDevice> Fs<D> {
     /// Creates an empty file system covering the whole device.
     pub fn format(mut dev: D, label: &str, clock: &'static dyn Clock) -> Result<Fs<D>> {
-        let block_count = dev.block_count();
-        if block_count < 64 {
+        if dev.block_count() < 64 {
             return Err(Error::NoSpace);
         }
         if dev.read_only() {
             return Err(Error::ReadOnly);
         }
-        // One node per 16 KiB of disk, at least 256.
-        let node_count = ((block_count / 4).clamp(256, u32::MAX as u64 / 2) as u32).next_multiple_of(NODES_PER_BLOCK as u32);
-        let bitmap_blocks = block_count.div_ceil(BLOCK_SIZE as u64 * 8) as u32;
-        let nodes_blocks = node_count / NODES_PER_BLOCK as u32;
-        let bitmap_start = 1;
-        let nodes_start = bitmap_start + bitmap_blocks;
-        let data_start = nodes_start + nodes_blocks;
-        if data_start as u64 + 8 > block_count {
-            return Err(Error::NoSpace);
-        }
-        let now = clock.now();
-        let sb = Superblock {
-            block_count,
-            node_count,
-            bitmap_start,
-            bitmap_blocks,
-            nodes_start,
-            nodes_blocks,
-            data_start,
-            free_blocks: block_count - data_start as u64,
-            free_nodes: node_count - 2,
-            label: String::from(label),
-            created: now,
-        };
+        let sb = Superblock::plan(dev.block_count(), label, clock.now())?;
+        let Superblock { block_count, bitmap_blocks, nodes_start, data_start, created: now, .. } = sb;
         let zero = [0u8; BLOCK_SIZE];
         for b in nodes_start..data_start {
             dev.write_block(b as u64, &zero)?;
@@ -441,7 +460,7 @@ impl<D: BlockDevice> Fs<D> {
         for b in block_count..(bitmap.len() as u64 * 8) {
             bitmap[(b / 8) as usize] |= 1 << (b % 8);
         }
-        let mut fs = Fs { dev, sb, bitmap, alloc_hint: data_start as u64, node_hint: 2, clean: true, clock };
+        let mut fs = Fs { dev, sb, bitmap, alloc_hint: data_start as u64, node_hint: 2, clean: true, bitmap_dirty: false, clock };
         for i in 0..bitmap_blocks as u64 {
             fs.write_bitmap_block(i)?;
         }
@@ -459,7 +478,14 @@ impl<D: BlockDevice> Fs<D> {
         dev.read_block(0, &mut b)?;
         let sb = Superblock::decode(&b)?;
         let state = b[STATE_AT];
-        if sb.block_count > dev.block_count() || sb.data_start as u64 >= sb.block_count {
+        if sb.block_count > dev.block_count()
+            || sb.data_start as u64 >= sb.block_count
+            || (sb.bitmap_blocks as u64) < sb.block_count.div_ceil(BLOCK_SIZE as u64 * 8)
+            || !sb.bitmap_start.checked_add(sb.bitmap_blocks).is_some_and(|e| e <= sb.data_start)
+            || !sb.nodes_start.checked_add(sb.nodes_blocks).is_some_and(|e| e <= sb.data_start)
+            || sb.node_count < 2
+            || sb.node_count.div_ceil(NODES_PER_BLOCK as u32) > sb.nodes_blocks
+        {
             return Err(Error::Corrupt);
         }
         let mut bitmap = vec![0u8; sb.bitmap_blocks as usize * BLOCK_SIZE];
@@ -473,7 +499,7 @@ impl<D: BlockDevice> Fs<D> {
         let used: u64 = bitmap.iter().map(|b| b.count_ones() as u64).sum();
         sb.free_blocks = (bitmap.len() as u64 * 8).saturating_sub(used);
         let clean = state == CLEAN;
-        let mut fs = Fs { dev, sb, bitmap, alloc_hint, node_hint: 2, clean, clock };
+        let mut fs = Fs { dev, sb, bitmap, alloc_hint, node_hint: 2, clean, bitmap_dirty: false, clock };
         if !clean {
             // Not closed cleanly: the bitmap may not agree with the nodes.
             fs.rebuild_bitmap()?;
@@ -518,6 +544,7 @@ impl<D: BlockDevice> Fs<D> {
         if self.read_only() {
             return self.dev.flush();
         }
+        self.flush_bitmap()?;
         if !self.clean {
             // The volume is closed cleanly only once everything written is
             // on the disk: the mark goes after a flush, not with the rest.
@@ -533,11 +560,41 @@ impl<D: BlockDevice> Fs<D> {
         self.dev.flush()
     }
 
+    /// Tells the device about every free block (TRIM). Returns how many
+    /// bytes it was told about, or None when the device does not take it.
+    pub fn discard_free(&mut self) -> Result<Option<u64>> {
+        if self.read_only() {
+            return Err(Error::ReadOnly);
+        }
+        // What is free in memory must be free on the disk too before the
+        // blocks lose what they hold.
+        self.sync()?;
+        let (mut at, end) = (self.sb.data_start as u64, self.sb.block_count);
+        let mut told = 0;
+        while at < end {
+            if self.is_used(at) {
+                at += 1;
+                continue;
+            }
+            let start = at;
+            while at < end && !self.is_used(at) {
+                at += 1;
+            }
+            if !self.dev.discard(start, at - start)? {
+                return Ok(None);
+            }
+            told += (at - start) * BLOCK_SIZE as u64;
+        }
+        self.dev.flush()?;
+        Ok(Some(told))
+    }
+
     /// Like [`Fs::sync`], but only hands everything to the device
     /// ([`BlockDevice::write_back`]): the caller then has the device make it
     /// durable, without holding the file system meanwhile.
     pub fn write_back(&mut self) -> Result<()> {
         if !self.read_only() {
+            self.flush_bitmap()?;
             self.write_superblock()?;
         }
         self.dev.write_back()
@@ -750,6 +807,9 @@ impl<D: BlockDevice> Fs<D> {
 
     fn load_extents(&mut self, node: &Node) -> Result<Vec<Extent>> {
         let n = node.extent_count as usize;
+        if n > MAX_EXTENTS {
+            return Err(Error::Corrupt);
+        }
         let mut out = Vec::with_capacity(n);
         out.extend_from_slice(&node.extents[..n.min(DIRECT_EXTENTS)]);
         if n > DIRECT_EXTENTS {
@@ -835,7 +895,7 @@ impl<D: BlockDevice> Fs<D> {
                         // ones, if the free space allows, and goes on.
                         self.set_used(run.start as u64, run.len as u64, false)?;
                         have -= run.len as u64;
-                        if self.compact(extents)? {
+                        if self.compact(id, node, extents)? {
                             continue;
                         }
                         failed = Some(Error::TooFragmented);
@@ -870,7 +930,7 @@ impl<D: BlockDevice> Fs<D> {
     /// Copies the blocks of a file that has run out of extents into new
     /// ones, half as many at most, and frees the old ones. False (nothing
     /// changed) if the free space is too scattered or too small for that.
-    fn compact(&mut self, extents: &mut Vec<Extent>) -> Result<bool> {
+    fn compact(&mut self, id: NodeId, node: &mut Node, extents: &mut Vec<Extent>) -> Result<bool> {
         let blocks = Self::blocks_of(extents);
         let mut runs: Vec<Extent> = Vec::new();
         let mut got = 0;
@@ -917,10 +977,16 @@ impl<D: BlockDevice> Fs<D> {
             self.dev.read_block(from, &mut b)?;
             self.dev.write_block(to, &b)?;
         }
-        for e in extents.iter() {
+        let old = core::mem::replace(extents, runs);
+        let old_indirect = if extents.len() <= DIRECT_EXTENTS { core::mem::take(&mut node.indirect) } else { 0 };
+        self.store_extents(node, extents)?;
+        self.write_node(id, node)?;
+        if old_indirect != 0 {
+            self.set_used(old_indirect as u64, 1, false)?;
+        }
+        for e in &old {
             self.set_used(e.start as u64, e.len as u64, false)?;
         }
-        *extents = runs;
         Ok(true)
     }
 
@@ -976,7 +1042,7 @@ impl<D: BlockDevice> Fs<D> {
     }
 
     fn write_node_data(&mut self, id: NodeId, node: &mut Node, offset: u64, data: &[u8]) -> Result<()> {
-        let end = offset + data.len() as u64;
+        let end = offset.checked_add(data.len() as u64).ok_or(Error::NoSpace)?;
         let mut extents = self.load_extents(node)?;
         let need = end.div_ceil(BLOCK_SIZE as u64);
         if need > Self::blocks_of(&extents) {
@@ -1045,7 +1111,7 @@ impl<D: BlockDevice> Fs<D> {
             self.resize_blocks(id, &mut node, &mut extents, blocks)?;
             // Clear the tail of the last block so a later grow reads zeros.
             if !size.is_multiple_of(BLOCK_SIZE as u64) {
-                let end = blocks * BLOCK_SIZE as u64;
+                let end = blocks.checked_mul(BLOCK_SIZE as u64).ok_or(Error::NoSpace)?;
                 self.zero_range(&extents, size, end)?;
             }
         }
@@ -1253,8 +1319,7 @@ impl<D: BlockDevice> Fs<D> {
         Ok((self.lookup(dir)?, name))
     }
 
-    fn dir_insert(&mut self, dir: NodeId, name: &str, id: NodeId, kind: Kind) -> Result<()> {
-        let mut node = self.node(dir)?;
+    fn dir_entry_bytes(name: &str, id: NodeId, kind: Kind) -> Result<Vec<u8>> {
         let name = name.as_bytes();
         if name.len() > MAX_NAME {
             return Err(Error::NameTooLong);
@@ -1271,6 +1336,13 @@ impl<D: BlockDevice> Fs<D> {
             put32(&mut entry, at, CONT);
             entry[at + 4..at + 4 + part.len()].copy_from_slice(part);
         }
+        Ok(entry)
+    }
+
+    fn dir_insert(&mut self, dir: NodeId, name: &str, id: NodeId, kind: Kind) -> Result<usize> {
+        let mut node = self.node(dir)?;
+        let entry = Self::dir_entry_bytes(name, id, kind)?;
+        let need = entry.len() / DIRENT_SIZE;
         // The first run of free slots long enough, else the end (with the
         // free slots there).
         let mut run = 0;
@@ -1282,11 +1354,12 @@ impl<D: BlockDevice> Fs<D> {
             Some(last) => last + 1 - need,
             None => node.size as usize / DIRENT_SIZE - run,
         };
-        self.write_node_data(dir, &mut node, (slot * DIRENT_SIZE) as u64, &entry)
+        self.write_node_data(dir, &mut node, (slot * DIRENT_SIZE) as u64, &entry)?;
+        Ok(slot)
     }
 
-    fn dir_remove(&mut self, dir: NodeId, id: NodeId) -> Result<()> {
-        let mut node = self.node(dir)?;
+    fn dir_slot(&mut self, dir: NodeId, id: NodeId) -> Result<(usize, usize)> {
+        let node = self.node(dir)?;
         let mut len = 0;
         let slot = self
             .scan_dir(&node, |e| {
@@ -1297,8 +1370,18 @@ impl<D: BlockDevice> Fs<D> {
                 hit
             })?
             .ok_or(Error::NotFound)?;
+        Ok((slot, len))
+    }
+
+    fn dir_clear(&mut self, dir: NodeId, slot: usize, len: usize) -> Result<()> {
+        let mut node = self.node(dir)?;
         let zero = vec![0u8; slots_for(len) * DIRENT_SIZE];
         self.write_node_data(dir, &mut node, (slot * DIRENT_SIZE) as u64, &zero)
+    }
+
+    fn dir_remove(&mut self, dir: NodeId, id: NodeId) -> Result<()> {
+        let (slot, len) = self.dir_slot(dir, id)?;
+        self.dir_clear(dir, slot, len)
     }
 
     /// Creates an empty file or directory in `dir`.
@@ -1366,12 +1449,21 @@ impl<D: BlockDevice> Fs<D> {
         if node.is_dir() && !self.dir_empty(id)? {
             return Err(Error::NotEmpty);
         }
-        let mut extents = self.load_extents(&node)?;
-        self.resize_blocks(id, &mut node, &mut extents, 0)?;
+        let extents = self.load_extents(&node)?;
+        let indirect = node.indirect;
         self.dir_remove(dir, id)?;
         node.kind = Kind::Free;
         node.size = 0;
+        node.extent_count = 0;
+        node.indirect = 0;
+        node.extents = [Extent::default(); DIRECT_EXTENTS];
         self.write_node(id, &node)?;
+        if indirect != 0 {
+            self.set_used(indirect as u64, 1, false)?;
+        }
+        for e in &extents {
+            self.set_used(e.start as u64, e.len as u64, false)?;
+        }
         self.freed_node(id);
         Ok(())
     }
@@ -1398,10 +1490,22 @@ impl<D: BlockDevice> Fs<D> {
             up = self.node(up)?.parent;
         }
         let mut node = self.node(id)?;
-        self.dir_remove(dir, id)?;
-        self.dir_insert(new_dir, new_name, id, node.kind)?;
+        let (old_slot, old_len) = self.dir_slot(dir, id)?;
+        if dir == new_dir && same_name(name, new_name) {
+            if name == new_name {
+                return Ok(());
+            }
+            let entry = Self::dir_entry_bytes(new_name, id, node.kind)?;
+            let mut dnode = self.node(dir)?;
+            return self.write_node_data(dir, &mut dnode, (old_slot * DIRENT_SIZE) as u64, &entry);
+        }
+        let new_slot = self.dir_insert(new_dir, new_name, id, node.kind)?;
         node.parent = new_dir;
-        self.write_node(id, &node)
+        if let Err(e) = self.write_node(id, &node) {
+            let _ = self.dir_clear(new_dir, new_slot, new_name.len());
+            return Err(e);
+        }
+        self.dir_clear(dir, old_slot, old_len)
     }
 
     pub fn set_flags(&mut self, id: NodeId, flags: u8) -> Result<()> {
@@ -1527,6 +1631,9 @@ impl<D: BlockDevice> FileSystem for Fs<D> {
     fn read_only(&self) -> bool {
         Fs::read_only(self)
     }
+    fn discard_free(&mut self) -> Result<Option<u64>> {
+        Fs::discard_free(self)
+    }
     fn space(&self) -> (u64, u64) {
         Fs::space(self)
     }
@@ -1598,9 +1705,10 @@ impl<D: BlockDevice> FileSystem for Fs<D> {
     }
 }
 
-/// A block device backed by a byte vector (boot packs, tests).
-pub struct MemDisk {
-    pub data: Vec<u8>,
+/// A block device in memory: a byte vector (the RAM disk, tests), or bytes
+/// that are somewhere already (what the boot loader read).
+pub struct MemDisk<T = Vec<u8>> {
+    pub data: T,
     pub read_only: bool,
 }
 
@@ -1610,10 +1718,10 @@ impl MemDisk {
     }
 }
 
-impl BlockDevice for MemDisk {
+impl<T: AsRef<[u8]> + AsMut<[u8]>> BlockDevice for MemDisk<T> {
     fn read_block(&mut self, block: u64, buf: &mut Block) -> Result<()> {
         let at = block as usize * BLOCK_SIZE;
-        buf.copy_from_slice(self.data.get(at..at + BLOCK_SIZE).ok_or(Error::Io)?);
+        buf.copy_from_slice(self.data.as_ref().get(at..at + BLOCK_SIZE).ok_or(Error::Io)?);
         Ok(())
     }
     fn write_block(&mut self, block: u64, buf: &Block) -> Result<()> {
@@ -1621,11 +1729,11 @@ impl BlockDevice for MemDisk {
             return Err(Error::ReadOnly);
         }
         let at = block as usize * BLOCK_SIZE;
-        self.data.get_mut(at..at + BLOCK_SIZE).ok_or(Error::Io)?.copy_from_slice(buf);
+        self.data.as_mut().get_mut(at..at + BLOCK_SIZE).ok_or(Error::Io)?.copy_from_slice(buf);
         Ok(())
     }
     fn block_count(&self) -> u64 {
-        (self.data.len() / BLOCK_SIZE) as u64
+        (self.data.as_ref().len() / BLOCK_SIZE) as u64
     }
     fn read_only(&self) -> bool {
         self.read_only
@@ -1773,6 +1881,56 @@ mod tests {
         Ok(())
     }
 
+    /// A disk whose discarded blocks really lose what they held.
+    struct Trims(MemDisk, u64);
+
+    impl BlockDevice for Trims {
+        fn read_block(&mut self, block: u64, buf: &mut Block) -> Result<()> {
+            self.0.read_block(block, buf)
+        }
+        fn write_block(&mut self, block: u64, buf: &Block) -> Result<()> {
+            self.0.write_block(block, buf)
+        }
+        fn block_count(&self) -> u64 {
+            self.0.block_count()
+        }
+        fn discard(&mut self, block: u64, count: u64) -> Result<bool> {
+            for b in block..block + count {
+                self.0.write_block(b, &[0xAA; BLOCK_SIZE])?;
+            }
+            self.1 += count;
+            Ok(true)
+        }
+    }
+
+    #[test]
+    fn trim_takes_the_free_blocks_and_no_other() {
+        let mut fs = Fs::format(Trims(MemDisk::new(2048), 0), "Test", &NoClock).unwrap();
+        let data: Vec<u8> = (0..100_000u32).map(|i| (i * 7) as u8).collect();
+        fs.create_dirs("a/b").unwrap();
+        for i in 0..8 {
+            fs.write_file(&alloc::format!("a/b/{i}"), &data).unwrap();
+        }
+        // Holes, so that there are many free runs.
+        for i in [1, 3, 5] {
+            let dir = fs.lookup("a/b").unwrap();
+            fs.remove(dir, &alloc::format!("{i}")).unwrap();
+        }
+        let told = fs.discard_free().unwrap().unwrap();
+        assert_eq!(told, fs.space().1);
+        assert_eq!(fs.dev.1 * BLOCK_SIZE as u64, told);
+        for i in [0, 2, 4, 6, 7] {
+            assert_eq!(fs.read_file(&alloc::format!("a/b/{i}")).unwrap(), data);
+        }
+        assert_eq!(fs.check().unwrap(), 0);
+        // And as found on the disk, mounted again.
+        let mut again = Fs::mount(fs.dev, &NoClock).unwrap();
+        assert_eq!(again.read_file("a/b/7").unwrap(), data);
+        assert_eq!(again.check().unwrap(), 0);
+        // A disk that does not take TRIM says so.
+        assert_eq!(super::Fs::discard_free(&mut self::fs(512)).unwrap(), None);
+    }
+
     #[test]
     fn fragmentation_uses_indirect_extents() {
         let mut fs = fs(8192);
@@ -1884,5 +2042,41 @@ mod tests {
         assert_eq!(fs.read_file("x/y/g").unwrap(), b"data");
         assert_eq!(fs.lookup("x/f"), Err(Error::NotFound));
         assert_eq!(fs.superblock().label, "Test");
+    }
+
+    #[test]
+    fn failed_rename_preserves_source_and_case_only_rename() {
+        let mut fs = fs(64);
+        fs.create_dirs("a/b").unwrap();
+        fs.write_file("a/keep", b"precious").unwrap();
+        let a = fs.lookup("a").unwrap();
+        let b = fs.lookup("a/b").unwrap();
+        // Same-directory case-only rename does not duplicate or fail.
+        fs.rename(a, "keep", a, "KEEP").unwrap();
+        let entries: Vec<String> = fs.read_dir(a).unwrap().into_iter().map(|e| e.name).collect();
+        assert_eq!(entries.iter().filter(|n| n.eq_ignore_ascii_case("keep")).count(), 1);
+        assert!(entries.contains(&String::from("KEEP")));
+        // Fill all remaining free blocks so moving into an empty directory `b`
+        // (which has 0 allocated blocks) fails with NoSpace.
+        let free_blocks = fs.superblock().free_blocks as usize;
+        fs.write_file("filler", &vec![1u8; free_blocks * BLOCK_SIZE]).unwrap();
+        assert_eq!(fs.superblock().free_blocks, 0);
+        assert_eq!(fs.rename(a, "KEEP", b, "moved"), Err(Error::NoSpace));
+        // Source entry and its data are still intact.
+        assert_eq!(fs.read_file("a/KEEP").unwrap(), b"precious");
+        assert_eq!(fs.lookup("a/b/moved"), Err(Error::NotFound));
+        assert_eq!(fs.check().unwrap(), 0);
+    }
+
+    #[test]
+    fn a_volume_ends_where_block_numbers_do() {
+        // 20 TiB: the rest is left out, and nothing overflows.
+        let sb = Superblock::plan(5 << 30, "big", 0).unwrap();
+        assert_eq!(sb.block_count, u32::MAX as u64);
+        assert!((sb.data_start as u64) < sb.block_count);
+        assert_eq!(sb.free_blocks, sb.block_count - sb.data_start as u64);
+        // A smaller one is used whole.
+        assert_eq!(Superblock::plan(1 << 20, "small", 0).unwrap().block_count, 1 << 20);
+        assert!(Superblock::plan(16, "tiny", 0).is_err());
     }
 }

@@ -1,0 +1,90 @@
+win32u: NtCreateCompositionInputSink and NtCloseCompositionInputSink, which the Windows
+App SDK calls for each content it shows. They are functions of the library, not
+system calls: win32u.so stays as it is.
+
+diff --git a/dlls/win32u/main.c b/dlls/win32u/main.c
+--- a/dlls/win32u/main.c
++++ b/dlls/win32u/main.c
+@@ -29,8 +29,11 @@
+ #include "rtlsupportapi.h"
+ #include "wine/unixlib.h"
+ #include "wine/asm.h"
++#include "wine/debug.h"
+ #include "win32syscalls.h"
+ 
++WINE_DEFAULT_DEBUG_CHANNEL(win32u);
++
+ void *__wine_syscall_dispatcher = NULL;
+ 
+ /*******************************************************************
+@@ -2335,6 +2338,50 @@
+     for (;;) RtlRaiseException( &record );
+ }
+ 
++/* Whether a pointer to a handle that is not set yet can be written. */
++static BOOL is_out_handle( ULONG_PTR arg )
++{
++    MEMORY_BASIC_INFORMATION info;
++    SIZE_T size;
++
++    if (arg < 0x10000 || (arg & (sizeof(HANDLE) - 1))) return FALSE;
++    if (NtQueryVirtualMemory( GetCurrentProcess(), (void *)arg, MemoryBasicInformation, &info, sizeof(info), &size )) return FALSE;
++    return info.State == MEM_COMMIT && (info.Protect & (PAGE_READWRITE | PAGE_WRITECOPY | PAGE_EXECUTE_READWRITE))
++            && !*(HANDLE *)arg;
++}
++
++/***********************************************************************
++ *           NtCreateCompositionInputSink   (win32u.@)
++ *
++ * What the input over a part of a picture goes to: the Windows App SDK makes
++ * one for each content it shows. The messages of the window have the same
++ * input, so there is only a handle here, which can be duplicated and closed.
++ */
++NTSTATUS WINAPI NtCreateCompositionInputSink( void *a, void *b, void *c, void *d, void *e, void *f, void *g, void *h )
++{
++    ULONG_PTR args[] = { (ULONG_PTR)a, (ULONG_PTR)b, (ULONG_PTR)c, (ULONG_PTR)d,
++                         (ULONG_PTR)e, (ULONG_PTR)f, (ULONG_PTR)g, (ULONG_PTR)h };
++    unsigned int i;
++
++    FIXME( "%p %p %p %p %p %p %p %p\n", a, b, c, d, e, f, g, h );
++    for (i = 0; i < ARRAY_SIZE(args); i++)
++    {
++        if (!is_out_handle( args[i] )) continue;
++        FIXME( "the handle goes in argument %u\n", i );
++        return NtCreateEvent( (HANDLE *)args[i], EVENT_ALL_ACCESS, NULL, NotificationEvent, FALSE );
++    }
++    return STATUS_INVALID_PARAMETER;
++}
++
++/***********************************************************************
++ *           NtCloseCompositionInputSink   (win32u.@)
++ */
++NTSTATUS WINAPI NtCloseCompositionInputSink( HANDLE handle )
++{
++    TRACE( "%p\n", handle );
++    return NtClose( handle );
++}
++
+ void *dummy = NtQueryVirtualMemory;  /* forced import to avoid link error with winecrt0 */
+ 
+ BOOL WINAPI DllMain( HINSTANCE inst, DWORD reason, void *reserved )
+diff --git a/dlls/win32u/win32u.spec b/dlls/win32u/win32u.spec
+--- a/dlls/win32u/win32u.spec
++++ b/dlls/win32u/win32u.spec
+@@ -1,6 +1,6 @@
+ @ extern -arch=win32 Wow64Transition __wine_syscall_dispatcher
+ @ stub NtBindCompositionSurface
+-@ stub NtCloseCompositionInputSink
++@ stdcall NtCloseCompositionInputSink(ptr)
+ @ stub NtCompositionInputThread
+ @ stub NtCompositionSetDropTarget
+ @ stub NtCompositorNotifyExitWindows
+@@ -8,7 +8,7 @@
+ @ stub NtCompositorUpdateLastInputTime
+ @ stub NtConfigureInputSpace
+ @ stub NtConfirmCompositionSurfaceIndependentFlipEntry
+-@ stub NtCreateCompositionInputSink
++@ stdcall NtCreateCompositionInputSink(ptr ptr ptr ptr ptr ptr ptr ptr)
+ @ stub NtCreateCompositionSurfaceHandle
+ @ stub NtCreateImplicitCompositionInputSink
+ @ stub NtDCompositionAddCrossDeviceVisualChild

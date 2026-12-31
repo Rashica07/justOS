@@ -18,7 +18,7 @@ use core::ffi::c_void;
 
 justdrv::driver! {
     name: "ahci",
-    version: "1.1.0",
+    version: "1.2.0",
     probe: probe,
 }
 
@@ -50,11 +50,17 @@ const CMD_FR: u32 = 1 << 14;
 const CMD_CR: u32 = 1 << 15;
 
 const SIG_ATA: u32 = 0x0000_0101;
+/// The disk's signature has not been received yet.
+const SIG_NONE: u32 = u32::MAX;
+
+/// PxTFD: the device is busy, or wants data.
+const TFD_BUSY: u32 = 0x88;
 
 const ATA_READ_DMA_EXT: u8 = 0x25;
 const ATA_WRITE_DMA_EXT: u8 = 0x35;
 const ATA_FLUSH_EXT: u8 = 0xEA;
 const ATA_IDENTIFY: u8 = 0xEC;
+const ATA_DATA_SET_MANAGEMENT: u8 = 0x06;
 const ATA_STANDBY_IMMEDIATE: u8 = 0xE0;
 
 /// Sectors per transfer through the bounce buffer (the kernel never asks
@@ -100,8 +106,18 @@ impl Port {
         self.write(P_CMD, self.read(P_CMD) | CMD_ST);
     }
 
-    /// Stops the port and gives it its command list and FIS area.
+    /// Sets the port up and starts it.
     fn setup(&self) -> bool {
+        let ok = self.receive();
+        if ok {
+            self.start();
+        }
+        ok
+    }
+
+    /// Stops the port, gives it its command list and FIS area and lets it
+    /// receive what the device sends: first of all its signature.
+    fn receive(&self) -> bool {
         if !self.stop() {
             return false;
         }
@@ -113,7 +129,7 @@ impl Port {
         self.write(P_SERR, u32::MAX);
         self.write(P_IS, u32::MAX);
         self.write(P_IE, 0);
-        self.start();
+        self.write(P_CMD, self.read(P_CMD) | CMD_FRE);
         true
     }
 
@@ -135,7 +151,7 @@ impl Port {
             return E_IO;
         }
         // A hard disk takes seconds to spin up.
-        if justdrv::wait_until(15_000, || self.read(P_TFD) & 0x88 == 0) {
+        if justdrv::wait_until(15_000, || self.read(P_TFD) & TFD_BUSY == 0) {
             OK
         } else {
             E_TIMEOUT
@@ -145,7 +161,7 @@ impl Port {
     /// Runs one ATA command on slot 0. `bytes` of data move through the
     /// bounce buffer; `write` is the direction.
     fn command(&self, cmd: u8, lba: u64, count: u32, bytes: usize, write: bool) -> Status {
-        if !justdrv::wait_until(1000, || self.read(P_TFD) & 0x88 == 0) {
+        if !justdrv::wait_until(1000, || self.read(P_TFD) & TFD_BUSY == 0) {
             return E_TIMEOUT;
         }
         let m = &self.mem;
@@ -159,6 +175,8 @@ impl Port {
         fis[0] = 0x27;
         fis[1] = 0x80;
         fis[2] = cmd;
+        // Features: what Data Set Management is to do (1: TRIM).
+        fis[3] = (cmd == ATA_DATA_SET_MANAGEMENT) as u8;
         fis[4] = lba as u8;
         fis[5] = (lba >> 8) as u8;
         fis[6] = (lba >> 16) as u8;
@@ -179,24 +197,23 @@ impl Port {
         self.write(P_IS, u32::MAX);
         self.write(P_CI, 1);
         let mut failed = false;
-        let done = justdrv::wait_until(10_000, || {
+        // A flush after a long copy can need many seconds (Linux allows 30 too).
+        let done = justdrv::wait_until(30_000, || {
             if self.read(P_IS) & (1 << 30) != 0 {
                 failed = true; // task file error
                 return true;
             }
             self.read(P_CI) & 1 == 0
         });
-        if failed || self.read(P_TFD) & 1 != 0 {
-            justdrv::warn!("command {cmd:#x} failed (TFD {:#x})", self.read(P_TFD));
+        if failed || !done || self.read(P_TFD) & 1 != 0 {
+            let how = if done { "failed" } else { "did not complete" };
+            justdrv::warn!("command {cmd:#x} {how} (TFD {:#x})", self.read(P_TFD));
             // Recover the port for the next command.
             self.stop();
             self.write(P_SERR, u32::MAX);
             self.write(P_IS, u32::MAX);
             self.start();
-            return E_IO;
-        }
-        if !done {
-            return E_TIMEOUT;
+            return if done { E_IO } else { E_TIMEOUT };
         }
         OK
     }
@@ -238,6 +255,34 @@ unsafe extern "C" fn read(ctx: *mut c_void, lba: u64, count: u32, buf: *mut u8) 
 unsafe extern "C" fn write(ctx: *mut c_void, lba: u64, count: u32, buf: *mut u8) -> Status {
     // SAFETY: as in read.
     unsafe { &*(ctx as *const Disk) }.transfer(lba, count, buf, true)
+}
+
+unsafe extern "C" fn discard(ctx: *mut c_void, lba: u64, count: u32) -> Status {
+    // SAFETY: as in read.
+    let disk = unsafe { &*(ctx as *const Disk) };
+    if lba + count as u64 > disk.sectors {
+        return E_INVAL;
+    }
+    let port = disk.port.lock();
+    let mut done = 0u32;
+    while done < count {
+        // One sector of 64 entries: 48 bits of sector, 16 of how many.
+        let data = &mut port.bounce.as_mut_slice()[..512];
+        data.fill(0);
+        for entry in data.chunks_exact_mut(8) {
+            let n = (count - done).min(0xFFFF);
+            if n == 0 {
+                break;
+            }
+            entry.copy_from_slice(&((lba + done as u64) | (n as u64) << 48).to_le_bytes());
+            done += n;
+        }
+        let st = port.command(ATA_DATA_SET_MANAGEMENT, 0, 1, 512, true);
+        if st != OK {
+            return st;
+        }
+    }
+    OK
 }
 
 unsafe extern "C" fn flush(ctx: *mut c_void) -> Status {
@@ -310,14 +355,26 @@ unsafe extern "C" fn resume(ctx: *mut c_void) -> Status {
     result
 }
 
-fn setup_port(dev: u32, hba: Mmio, index: usize) -> Result<&'static Disk, Status> {
+/// The disk on a port, None if the device there is not a disk.
+fn setup_port(dev: u32, hba: Mmio, index: usize) -> Result<Option<&'static Disk>, Status> {
     let base = 0x100 + index * 0x80;
     let (Some(mem), Some(bounce)) = (Dma::new(4096), Dma::new(MAX_SECTORS as usize * 512)) else { return Err(E_NOMEM) };
     let port = Port { hba, base, mem, bounce };
-    if !port.setup() {
+    if !port.receive() {
         justdrv::warn!("port {index} does not stop");
         return Err(E_IO);
     }
+    // A disk the firmware never started sends its signature only now, and a
+    // hard disk takes seconds to spin up.
+    if !justdrv::wait_until(15_000, || port.read(P_TFD) & TFD_BUSY == 0) {
+        port.stop();
+        return Err(E_TIMEOUT);
+    }
+    if port.read(P_SIG) != SIG_ATA {
+        port.stop();
+        return Ok(None);
+    }
+    port.start();
 
     let st = port.command(ATA_IDENTIFY, 0, 0, 512, false);
     if st != OK {
@@ -328,6 +385,8 @@ fn setup_port(dev: u32, hba: Mmio, index: usize) -> Result<&'static Disk, Status
     let sectors =
         if word(83) & (1 << 10) != 0 { word(100) | word(101) << 16 | word(102) << 32 | word(103) << 48 } else { word(60) | word(61) << 16 };
     let name = model(id);
+    // Word 169, bit 0: the disk takes TRIM.
+    let trim = word(169) & 1 != 0;
     if sectors == 0 {
         return Err(E_IO);
     }
@@ -346,7 +405,10 @@ fn setup_port(dev: u32, hba: Mmio, index: usize) -> Result<&'static Disk, Status
     if n < 0 {
         Err(n)
     } else {
-        Ok(disk)
+        if trim {
+            justdrv::block_discard(n as u32, discard);
+        }
+        Ok(Some(disk))
     }
 }
 
@@ -368,6 +430,19 @@ fn probe(dev: &DeviceInfo) -> Status {
     let ports = hba.read32(PI);
     let slots = (hba.read32(CAP) >> 8 & 0x1F) + 1;
     justdrv::debug!("{} ports implemented, {slots} command slots", ports.count_ones());
+    // Firmware that starts only the disk it boots from can leave the others
+    // without power or spin-up.
+    let mut woken = false;
+    for base in (0..32).filter(|i| ports & (1 << i) != 0).map(|i| 0x100 + i * 0x80) {
+        let cmd = hba.read32(base + P_CMD);
+        if cmd & CMD_SUD == 0 {
+            hba.write32(base + P_CMD, cmd | CMD_POD | CMD_SUD);
+            woken |= hba.read32(base + P_CMD) & CMD_SUD != 0;
+        }
+    }
+    if woken {
+        justdrv::sleep_ms(200); // for the links to come up
+    }
     let mut disks = Vec::new();
     for i in 0..32 {
         if ports & (1 << i) == 0 {
@@ -378,11 +453,12 @@ fn probe(dev: &DeviceInfo) -> Status {
         if ssts & 0xF != 3 || (ssts >> 8) & 0xF != 1 {
             continue; // no device, or not active
         }
-        if hba.read32(base + P_SIG) != SIG_ATA {
+        if !matches!(hba.read32(base + P_SIG), SIG_ATA | SIG_NONE) {
             continue; // ATAPI, port multiplier, enclosure...
         }
         match setup_port(dev.id, hba, i) {
-            Ok(d) => disks.push(d),
+            Ok(Some(d)) => disks.push(d),
+            Ok(None) => {}
             Err(e) => justdrv::warn!("port {i}: {}", justdrv::status_name(e)),
         }
     }

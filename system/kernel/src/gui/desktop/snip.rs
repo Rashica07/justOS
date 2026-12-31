@@ -4,9 +4,9 @@
 //! The snip is saved in Immagini/Ritagli and opens in Paint, to mark up.
 
 use super::{Desktop, Looper};
-use crate::fs;
 use crate::gui::apps::paint::Paint;
 use crate::gui::gfx::{Canvas, Rect};
+use crate::gui::shots::{self, Says};
 use crate::gui::text::{self, Font};
 use crate::gui::ui;
 use alloc::boxed::Box;
@@ -276,23 +276,15 @@ impl Desktop {
         l.damage(self.screen());
         let shot = s.frozen.crop(r);
         let d = crate::time::from_epoch(crate::time::now());
-        let name = format!("Ritaglio {}-{:02}-{:02} alle {:02}.{:02}.{:02}.qoi", d.year, d.month, d.day, d.hour, d.min, d.sec);
-        let saved = fs::abs(FOLDER).and_then(|p| {
-            let parent = p.parent();
-            if !fs::exists(&parent) {
-                fs::make_dir(&parent)?;
-            }
-            if !fs::exists(&p) {
-                fs::make_dir(&p)?;
-            }
-            fs::write_file(&p.join(&name), &crate::gui::qoi::encode(&shot))
-        });
-        let path = saved.is_ok().then(|| format!("{FOLDER}/{name}"));
-        let app = Paint::snip(&shot, path);
+        let name = format!("Ritaglio {}-{:02}-{:02} alle {:02}.{:02}.{:02}.png", d.year, d.month, d.day, d.hour, d.min, d.sec);
+        let app = Paint::snip(&shot, Some(format!("{FOLDER}/{name}")));
         self.open(l, Box::new(app), false);
-        match saved {
-            Ok(()) => self.notify(l, String::from("Ritaglio salvato"), String::from("In Immagini › Ritagli"), String::from("snipping")),
-            Err(e) => self.notify(l, String::from("Ritaglio non salvato"), format!("{e}"), String::from("snipping")),
-        }
+        let says = Says {
+            saved: "Ritaglio salvato",
+            failed: "Ritaglio non salvato",
+            body: String::from("In Immagini › Ritagli"),
+            icon: "snipping",
+        };
+        shots::save(shot, FOLDER, name, says);
     }
 }

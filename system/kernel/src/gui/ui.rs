@@ -16,8 +16,8 @@ use crate::dev::input::{self, KeyEvent};
 // just UI is dark glass: panels of the blurred wallpaper under a dark tint,
 // with a thin white line all round and a lighter one along the top; white
 // text, grey secondary text; translucent white for rows, the selected
-// thing and the pointer's. There is one look (the light theme of earlier
-// versions is gone; old settings files that name it are read as just UI).
+// thing and the pointer's; or, with the light theme, the same on light
+// glass with black text.
 // The functions below ([`text`], [`well`], [`line`]...) are cheap.
 
 /// The colours of the interface (0xAARRGGBB).
@@ -57,8 +57,8 @@ pub const DARK: Palette = Palette {
     // The content of a window, on its glass (black 35 %).
     well: 0x5900_0000,
     text: 0xFFFF_FFFF,
-    text_dim: 0xFF88_8888,
-    text_faint: 0xFF66_6666,
+    text_dim: justkit::color::MUTED,
+    text_faint: justkit::color::FAINT,
     line: 0x1FFF_FFFF,
     sheen: 0x2EFF_FFFF,
     sel: 0x29FF_FFFF,
@@ -78,8 +78,8 @@ pub const LIGHT: Palette = Palette {
     panel_bottom: 0xF5EF_EFF3,
     well: 0x59FF_FFFF,
     text: 0xFF1D_1D1F,
-    text_dim: 0xFF6E_6E73,
-    text_faint: 0xFFA1_A1A6,
+    text_dim: justkit::color::MUTED_LIGHT,
+    text_faint: justkit::color::FAINT_LIGHT,
     line: 0x1A00_0000,
     sheen: 0x99FF_FFFF,
     sel: 0x1A00_0000,
@@ -486,6 +486,7 @@ pub fn with_shadow(r: Rect) -> Rect {
 
 /// A label in small spaced capitals ("OGGI", "CERCA NEL WEB").
 pub fn caps(c: &mut Canvas, x: i32, y: i32, label: &str, color: u32) -> i32 {
+    let label = &*justlang::tr(label);
     let mut cx = x;
     for ch in label.chars().flat_map(|ch| ch.to_uppercase()) {
         let mut buf = [0u8; 4];
@@ -496,7 +497,7 @@ pub fn caps(c: &mut Canvas, x: i32, y: i32, label: &str, color: u32) -> i32 {
 
 /// Width of [`caps`] text.
 pub fn caps_width(label: &str) -> i32 {
-    label.chars().flat_map(|ch| ch.to_uppercase()).map(|ch| text::advance(Font::Caps, ch) + 2).sum()
+    justlang::tr(label).chars().flat_map(|ch| ch.to_uppercase()).map(|ch| text::advance(Font::Caps, ch) + 2).sum()
 }
 
 /// A button, as just UI draws it: a pill; `primary` is white with black
@@ -525,14 +526,16 @@ pub fn button_color(c: &mut Canvas, r: Rect, label: &str, bg: u32, fg: u32) {
 
 /// A round button with a Lucide symbol (a name of lucide.dev, or of the
 /// old glyphs): just UI's toolbar button.
-/// The badge of a sidebar row: a tinted circle with a white icon, 22 units in
-/// from the row's left edge. Every app's sidebar uses it, so the rows of
-/// Impostazioni, Orologio, Musica and the rest look alike; the label starts
-/// at `r.x + NAV_TEXT`.
-pub fn nav_badge(c: &mut Canvas, r: Rect, icon: &str, tint: u32) {
-    let (cx, cy) = (r.x + 22, r.y + r.h / 2);
-    c.fill_circle(cx, cy, 12, tint);
-    kit().icon_mid(c, icon, 14, cx, cy, WHITE);
+/// The icon of a sidebar row, plain in the text's colour (no coloured
+/// badge), 22 units in from the row's left edge. Every app's sidebar uses
+/// it, so the rows of Impostazioni, Orologio, Musica and the rest look
+/// alike; the label starts at `r.x + NAV_TEXT`. `tint` is no longer drawn.
+pub fn nav_badge(c: &mut Canvas, r: Rect, icon: &str, _tint: u32) {
+    nav_icon(c, r, icon, text_dim());
+}
+
+fn nav_icon(c: &mut Canvas, r: Rect, icon: &str, ink: u32) {
+    kit().icon_mid(c, icon, 16, r.x + 22, r.y + r.h / 2, ink);
 }
 
 /// Where the label of a sidebar row starts, after its [`nav_badge`].
@@ -544,8 +547,9 @@ pub const NAV_TEXT: i32 = 44;
 pub fn nav_row(c: &mut Canvas, r: Rect, radii: [i32; 4], icon: &str, tint: u32, label: &str, on: bool, hover: bool, room: i32) {
     let k = kit();
     k.segment(c, r, radii, "", None, on, hover, false, false);
-    nav_badge(c, r, icon, tint);
+    let _ = tint;
     let ink = if on { text() } else { text_dim() };
+    nav_icon(c, r, icon, ink);
     let f = if on { Font::Strong } else { Font::Body };
     k.text_fit(c, f, r.x + NAV_TEXT, r.y + r.h / 2, r.w - NAV_TEXT - 12 - room, label, ink);
 }
@@ -862,7 +866,13 @@ impl LineEdit {
         use crate::dev::input::Key;
         let before = (self.caret, self.anchor);
         let (a, b) = self.range();
-        match ev.key {
+        // In text from right to left the letter after is on the left.
+        let key = match ev.key {
+            Key::Left if justgfx::rtl::starts_rtl(&self.text) => Key::Right,
+            Key::Right if justgfx::rtl::starts_rtl(&self.text) => Key::Left,
+            k => k,
+        };
+        match key {
             Key::Char(ch) if ev.ctrl => match ch.to_ascii_lowercase() {
                 'a' => self.select_all(),
                 'c' if a < b => copy(&self.text[a..b]),
@@ -922,7 +932,7 @@ impl LineEdit {
     /// Where the text starts in `r`: scrolled left when the caret would
     /// be past the end.
     fn origin(&self, r: Rect) -> i32 {
-        let cx = text::width(FIELD_FONT, &self.text[..self.caret]);
+        let cx = text::caret(FIELD_FONT, &self.text, self.caret);
         r.x + 16 - (cx - (r.w - 36)).max(0)
     }
 
@@ -934,14 +944,7 @@ impl LineEdit {
             return;
         }
         let x0 = self.origin(r);
-        let mut best = (i32::MAX, 0);
-        for i in self.text.char_indices().map(|(i, _)| i).chain(core::iter::once(self.text.len())) {
-            let d = (x0 + text::width(FIELD_FONT, &self.text[..i]) - x).abs();
-            if d < best.0 {
-                best = (d, i);
-            }
-        }
-        self.go(best.1, false);
+        self.go(text::nearest(FIELD_FONT, &self.text, x - x0), false);
     }
 
     /// Draws it as a [`text_field`], with the selection and the caret.
@@ -961,13 +964,13 @@ impl LineEdit {
         c.set_clip(saved.intersect(&Rect::new(r.x + 10, r.y, r.w - 20, r.h)));
         let (a, b) = self.range();
         if focused && a < b {
-            let xa = x0 + text::width(f, &self.text[..a]);
-            let xb = x0 + text::width(f, &self.text[..b]);
+            let (xa, xb) = (x0 + text::caret(f, &self.text, a), x0 + text::caret(f, &self.text, b));
+            let (xa, xb) = (xa.min(xb), xa.max(xb));
             c.fill_round(Rect::new(xa, ty, xb - xa + 2, lh), 4, TEXT_SELECTION);
         }
         text::draw(c, f, x0, ty, &self.text, text());
         if focused {
-            let cx = x0 + text::width(f, &self.text[..self.caret]);
+            let cx = x0 + text::caret(f, &self.text, self.caret);
             c.fill(Rect::new(cx + 1, ty + 2, 2, lh - 4), accent());
         }
         c.set_clip(saved);
@@ -1020,6 +1023,10 @@ pub enum Event {
     Wheel {
         lines: i32,
     },
+    /// The horizontal wheel turned (positive: scroll right).
+    HWheel {
+        cols: i32,
+    },
     /// Three fingers on a touchpad have gone this far (µm, right and down
     /// positive) since they began to swipe.
     Swipe {
@@ -1043,6 +1050,10 @@ pub trait View {
     fn event(&mut self, l: &mut Looper, ev: Event) -> bool;
     /// Draws everything inside `r` (the canvas is clipped to it).
     fn draw(&mut self, c: &mut Canvas, r: Rect);
+    /// Before [`draw`](Self::draw): what changed inside `r` (the rest of what
+    /// is drawn again only has something else over it now, see
+    /// [`Looper::damage_over`]).
+    fn changed(&mut self, _r: Rect) {}
     /// The screen changed size.
     fn resized(&mut self, _w: i32, _h: i32) {}
     /// Is something moving? The loop then sends [`Event::Frame`] for every
@@ -1078,6 +1089,12 @@ impl Anim {
         Anim { start: crate::time::uptime_ms(), ms: ms.max(1) }
     }
 
+    /// One of something that moves: over at once when less motion is
+    /// chosen.
+    pub fn motion(ms: u64) -> Anim {
+        Anim::new(if justshell::anim::reduced() { 1 } else { ms })
+    }
+
     /// Progress, 0..=1000.
     pub fn t(&self) -> u32 {
         let el = crate::time::uptime_ms().saturating_sub(self.start);
@@ -1096,7 +1113,7 @@ impl Anim {
     /// One of `ms` already at eased progress `out` (0..=1000): it goes on
     /// from where a finger left it.
     pub fn from_out(ms: u64, out: u32) -> Anim {
-        let ms = ms.max(1);
+        let ms = if justshell::anim::reduced() { 1 } else { ms.max(1) };
         // The inverse of the ease, by halves.
         let (mut lo, mut hi) = (0u32, 1000u32);
         while lo < hi {
@@ -1206,6 +1223,8 @@ pub fn paste() -> alloc::string::String {
 pub struct Looper {
     pub cursor: Cursor,
     dirty: Rect,
+    /// The part of `dirty` marked by [`damage`](Self::damage).
+    changed: Rect,
     last_click: (u64, i32, i32),
     last_tick: u64,
     /// Where the magnifier's lens was last drawn.
@@ -1230,12 +1249,25 @@ impl Looper {
         let (w, h) = (d.width(), d.height());
         input::set_capture(true);
         input::take_clicks();
-        Looper { cursor: Cursor::new(w, h, d.scale()), dirty: Rect::EMPTY, last_click: (0, -100, -100), last_tick: 0, lens: Rect::EMPTY, hold: None, long_touch: false, pressed_at: 0 }
+        Looper { cursor: Cursor::new(w, h, d.scale()), dirty: Rect::EMPTY, changed: Rect::EMPTY, last_click: (0, -100, -100), last_tick: 0, lens: Rect::EMPTY, hold: None, long_touch: false, pressed_at: 0 }
     }
 
     /// Marks part of the screen to be drawn again.
     pub fn damage(&mut self, r: Rect) {
         self.dirty = self.dirty.union(&r);
+        self.changed = self.changed.union(&r);
+    }
+
+    /// Marks part of the screen to be drawn again where only what is over
+    /// the windows moves (the dock, the launchpad, a menu, a window on its
+    /// way): what is under it is as it was.
+    pub fn damage_over(&mut self, r: Rect) {
+        self.dirty = self.dirty.union(&r);
+    }
+
+    /// What [`damage`](Self::damage) marked since the last frame.
+    pub fn changed(&self) -> Rect {
+        self.changed
     }
 
     pub fn damage_all(&mut self, d: &Display) {
@@ -1258,14 +1290,16 @@ impl Looper {
             pace::sleep_until(due);
             pace::woke();
             let start = crate::time::uptime_ns();
-            if super::take_redraw() {
+            if super::res::load_letters() || super::take_redraw() {
                 d.follow_framebuffer();
                 self.damage_all(d);
             }
             if crate::dev::display::take_changed() {
                 // A monitor came or went: the same resolution, laid out on
-                // the monitors there are now.
-                super::request_mode(d.mode());
+                // the monitors there are now, or the nearest they can show.
+                if let Some(mode) = crate::dev::display::nearest(d.mode()) {
+                    super::request_mode(mode);
+                }
             }
             if let Some(mode) = super::take_mode_request() {
                 self.cursor.hide(d);
@@ -1309,6 +1343,21 @@ impl Looper {
                 }
             } else {
                 moved |= self.cursor.poll(w, h);
+                // Monitors of several sizes leave parts of the screen that
+                // none shows: the arrow stays on the nearest one.
+                let mons = super::monitors();
+                let (cx, cy) = (self.cursor.x, self.cursor.y);
+                if mons.len() > 1 && !mons.iter().any(|m| m.1.contains(cx, cy)) {
+                    let near = |r: &Rect| (cx.clamp(r.x, r.right() - 1), cy.clamp(r.y, r.bottom() - 1));
+                    let far = |r: &Rect| {
+                        let (x, y) = near(r);
+                        (x - cx).abs() + (y - cy).abs()
+                    };
+                    if let Some(m) = mons.iter().map(|m| m.1).filter(|r| !r.is_empty()).min_by_key(far) {
+                        (self.cursor.x, self.cursor.y) = near(&m);
+                        moved = true;
+                    }
+                }
                 if let Some((m, r)) = hold {
                     if m == justdk::wlbridge::POINTER_CONFINED && r.contains(at.0, at.1) && !r.is_empty() {
                         self.cursor.x = self.cursor.x.clamp(r.x, r.right() - 1);
@@ -1368,6 +1417,9 @@ impl Looper {
             if self.cursor.scrolled != 0 {
                 events.push(Event::Wheel { lines: self.cursor.scrolled });
             }
+            if self.cursor.hscrolled != 0 {
+                events.push(Event::HWheel { cols: self.cursor.hscrolled });
+            }
             for s in input::take_swipes() {
                 events.push(match s {
                     input::Swipe::Move(dx, dy) => Event::Swipe { dx, dy },
@@ -1396,9 +1448,9 @@ impl Looper {
             // where it goes are drawn again.
             let lens_changed = super::magnifier::take_changed();
             if lens_changed || (moved && super::magnifier::on()) {
-                self.damage(self.lens);
+                self.damage_over(self.lens);
                 if super::magnifier::on() {
-                    self.damage(super::magnifier::lens_at(self.cursor.x, self.cursor.y, w, h));
+                    self.damage_over(super::magnifier::lens_at(self.cursor.x, self.cursor.y, w, h));
                 }
             }
             // The pointer took another shape (over a window's edge): drawn
@@ -1436,9 +1488,11 @@ impl Looper {
     fn flush(&mut self, d: &mut Display, view: &mut dyn View) -> bool {
         let mut r = self.dirty.intersect(&d.scene.bounds());
         self.dirty = Rect::EMPTY;
+        let changed = core::mem::take(&mut self.changed);
         if r.is_empty() {
             return false;
         }
+        view.changed(changed);
         // Under the lens, all of it is drawn: it shows what is under it.
         let lens = if super::magnifier::on() {
             let lens = super::magnifier::lens_at(self.cursor.x, self.cursor.y, d.width(), d.height());

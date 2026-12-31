@@ -71,10 +71,27 @@ pub fn load(progress: impl Fn(u32)) {
         None => crate::warn!("gui", "no emoji in {DIR}"),
     }
     // The common sizes now, so the first frames are quick.
-    for name in ["files", "terminal", "settings", "info", "apps", "trash", "text-editor", "store"] {
+    for name in ["files", "terminal", "settings", "info", "launcher", "trash", "text-editor", "store"] {
         with_icon(name, 52, |_| {});
     }
     progress(100);
+}
+
+/// Reads the letters of other languages that a text has asked for; true
+/// when some came, and what is on the screen must be drawn again.
+pub fn load_letters() -> bool {
+    let mut any = false;
+    for set in [&justkit::letters::PERSIAN, &justkit::letters::OTHERS] {
+        if !set.extra.wanted() {
+            continue;
+        }
+        if set.load(|path| read(&alloc::format!("sys:{path}"))) {
+            any = true;
+        } else {
+            crate::warn!("gui", "no letters in {}", set.path);
+        }
+    }
+    any
 }
 
 /// Runs `f` with icon `name` at `size` units (if there is such an icon), at
@@ -102,17 +119,71 @@ pub fn with_icon_at<T>(name: &str, size: i32, k: i32, f: impl FnOnce(&Canvas) ->
         let guard = ICONS.lock();
         return guard.as_ref()?.files.get(&key)?.as_ref().map(f);
     }
+    let today = (name == "calendar").then(|| crate::time::from_epoch(crate::time::now()));
     let mut guard = ICONS.lock();
     let icons = guard.as_mut()?;
     let id = icons.names.iter().position(|n| n == name)?;
+    if let Some(d) = &today {
+        // The day it was drawn for: a new day draws it again.
+        let stamp = d.year * 400 + d.month * 32 + d.day;
+        if CALENDAR_DAY.swap(stamp, core::sync::atomic::Ordering::Relaxed) != stamp {
+            icons.cache.retain(|key, _| key.0 != id);
+        }
+    }
     if !icons.cache.contains_key(&(id, size, k)) {
         let cols = icons.atlas.w / CELL;
+        if cols <= 0 {
+            return None;
+        }
         let cell = Rect::new((id as i32 % cols) * CELL, (id as i32 / cols) * CELL, CELL, CELL);
-        let img = icons.atlas.crop(cell);
+        let mut img = icons.atlas.crop(cell);
+        if let Some(d) = &today {
+            draw_today(&mut img, d);
+        }
         let img = if size == CELL && k == 1 { img } else { img.scaled_at(size, size, k) };
         icons.cache.insert((id, size, k), img);
     }
     Some(f(&icons.cache[&(id, size, k)]))
+}
+
+/// The day the calendar's icon shows (year * 400 + month * 32 + day).
+static CALENDAR_DAY: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+
+/// Writes today on the calendar's icon (128 px), over the day the picture
+/// was drawn with: the day of the week, white on the red band, and the day
+/// of the month below it.
+fn draw_today(img: &mut Canvas, d: &crate::time::DateTime) {
+    use super::text;
+    use justgfx::Font;
+    // The picture's own day goes: each row takes the colour it has beside
+    // the text (the band and the sheet are shaded from top to bottom).
+    for area in [Rect::new(34, 16, 60, 26), Rect::new(22, 54, 84, 56)] {
+        for y in area.y..area.bottom() {
+            let c = img.pixel(area.x - 1, y);
+            img.fill(Rect::new(area.x, y, area.w, 1), c);
+        }
+    }
+    // Three letters (LUN, MON), two in German as calendars there write them (SO).
+    let letters = if justlang::current() == justlang::Lang::De { 2 } else { 3 };
+    let day: String = justlang::weekday(d.weekday as usize).chars().take(letters).flat_map(char::to_uppercase).collect();
+    let num = alloc::format!("{}", d.day);
+    // Each text with the top of its capitals at `top`, centred on x 64, and
+    // drawn again up to `bold` pixels to the right (and half as many down):
+    // as heavy as the picture's.
+    let put = |img: &mut Canvas, font: Font, s: &str, size: i32, top: i32, color: u32, bold: i32| {
+        let (_, ascent) = text::metrics(font);
+        let w = text::width(font, s) + bold;
+        let (x, y) = (64 - w / 2, top - (ascent - size * 72 / 100));
+        justlang::raw(|| {
+            for dy in 0..=bold / 2 {
+                for dx in 0..=bold {
+                    text::draw(img, font, x + dx, y + dy, s, color);
+                }
+            }
+        });
+    };
+    put(img, Font::Strong22, &day, 22, 21, 0xFFFF_FFFF, 1);
+    put(img, Font::Clock, &num, 64, 58, 0xFF4B_4C51, 4);
 }
 
 /// The justOS logo (`logo.qoi`: the symbol and the wordmark, from the

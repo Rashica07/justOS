@@ -10,6 +10,9 @@ use alloc::vec::Vec;
 use justdk::{DeviceInfo, Resource, BUS_PLATFORM, IRQ_NONE, RES_IO};
 use core::sync::atomic::{AtomicU8, Ordering};
 
+/// The bus of Hyper-V's virtual devices.
+pub const VMBUS: &str = "vmbus";
+
 const DATA: u16 = 0x60;
 const STATUS: u16 = 0x64;
 
@@ -61,7 +64,18 @@ fn ps2() -> Ps2 {
     if v != 0 {
         return Ps2 { keyboard: v & 1 != 0, mouse: v & 2 != 0 };
     }
-    let r = init_8042();
+    let mut r = init_8042();
+    // A byte that comes at the wrong moment (a touchpad moved, the firmware's
+    // own USB keyboard emulation) can pass for the answer of a test: a port
+    // that seems missing is asked again.
+    for _ in 0..2 {
+        if r.keyboard == r.mouse {
+            break;
+        }
+        crate::debug!("ps2", "keyboard port {}, mouse port {}: asking again", r.keyboard, r.mouse);
+        let again = init_8042();
+        r = Ps2 { keyboard: r.keyboard || again.keyboard, mouse: r.mouse || again.mouse };
+    }
     PS2.store(0x80 | (r.mouse as u8) << 1 | r.keyboard as u8, Ordering::Relaxed);
     r
 }
@@ -104,14 +118,19 @@ fn init_8042() -> Ps2 {
     let dual = command_read(0x20).is_some_and(|c| c & 0x20 == 0);
     command(0xA7);
     let keyboard = command_read(0xAB) == Some(0);
-    let mouse = dual && command_read(0xA9) == Some(0);
+    // Some controllers answer the second port's test with 0xFA or 0xFF
+    // though it works; whether a mouse is there, its driver finds out.
+    let mouse = dual && matches!(command_read(0xA9), Some(0 | 0xFA | 0xFF));
+    // `config` was read with both ports off: their "clock off" bits (0x10
+    // and 0x20) must go, or writing it back turns the ports off again. QEMU
+    // does not mind; a real controller may.
     if keyboard {
         command(0xAE);
-        config |= 1;
+        config = config & !0x10 | 1;
     }
     if mouse {
         command(0xA8);
-        config |= 2;
+        config = config & !0x20 | 2;
     }
     config |= 0x40; // translate to scan code set 1
     write_config(config);
@@ -133,7 +152,11 @@ fn device(name: &str, ports: &[u16], irq: u8) -> DeviceInfo {
 pub fn detect() -> Vec<(DeviceInfo, Option<&'static str>)> {
     let mut out = Vec::new();
     out.push((device("pic", &[0x20, 0xA0], IRQ_NONE), Some("kernel: interrupts")));
-    out.push((device("pit", &[0x40, 0x43], 0), Some("kernel: timer")));
+    out.push(if crate::arch::tick::apic_per_ms().is_none() {
+        (device("pit", &[0x40, 0x43], 0), Some("kernel: timer"))
+    } else {
+        (device("apic-timer", &[], IRQ_NONE), Some("kernel: timer"))
+    });
     out.push((device("rtc", &[0x70, 0x71], IRQ_NONE), Some("kernel: clock")));
     if crate::console::serial::present() {
         out.push((device("com1", &[0x3F8], 4), Some("kernel: debug console")));
@@ -141,6 +164,9 @@ pub fn detect() -> Vec<(DeviceInfo, Option<&'static str>)> {
     out.push((device("display", &[], IRQ_NONE), Some("kernel: console")));
     if let Some(line) = crate::acpi::sci_line() {
         out.push((device("acpi", &[], line), Some("kernel: ACPI")));
+    }
+    if crate::arch::hyperv::vmbus() {
+        out.push((device(VMBUS, &[], IRQ_NONE), None));
     }
     let ps2 = ps2();
     if ps2.keyboard {
@@ -156,6 +182,8 @@ pub fn describe(name: &str) -> &'static str {
     match name {
         "pic" => "8259 interrupt controller",
         "pit" => "8254 system timer",
+        "apic-timer" => "timer of the local APIC",
+        VMBUS => "Hyper-V virtual machine bus",
         "rtc" => "real-time clock",
         "com1" => "serial port COM1",
         "display" => "boot display",

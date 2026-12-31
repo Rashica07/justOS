@@ -1,6 +1,7 @@
 //! An HTTP/1.1 client over TCP, with TLS for `https:` ([`justtls`]):
-//! redirects, chunked and sized bodies, gzip, progress reports and an
-//! optional proxy (`sys:/system/proxy`, "host:port", reached with CONNECT).
+//! redirects, chunked and sized bodies, gzip, connections kept open for the
+//! next request, progress reports and an optional proxy
+//! (`sys:/system/proxy`, "host:port", reached with CONNECT).
 //!
 //! Server certificates are checked against Mozilla's roots
 //! (`sys:/system/certs.bin`) and any extra ones the user trusts
@@ -18,6 +19,9 @@ use justtls::x509::{self, Root};
 
 const CONNECT_MS: u64 = 15_000;
 const READ_MS: u64 = 30_000;
+/// How long an unused connection is kept open, and how many are.
+const IDLE_MS: u64 = 10_000;
+const IDLE_MAX: usize = 16;
 pub const USER_AGENT: &str = "Mozilla/5.0 (justOS; x86_64)";
 
 static ROOTS: IrqLock<Option<&'static [Root]>> = IrqLock::new(None);
@@ -131,6 +135,72 @@ pub struct Stream {
     buf: Vec<u8>,
 }
 
+/// Who may reuse a connection: the same program, going to the same server the
+/// same way. Connections are not shared between programs: what one sends must
+/// not be able to disturb another's replies.
+#[derive(PartialEq)]
+struct Key {
+    pid: u32,
+    https: bool,
+    host: String,
+    port: u16,
+    proxy: Option<(String, u16)>,
+}
+
+impl Key {
+    fn of(url: &Url) -> Key {
+        Key { pid: crate::task::current_pid(), https: url.https, host: url.host.clone(), port: url.port, proxy: proxy() }
+    }
+}
+
+struct Idle {
+    key: Key,
+    stream: Stream,
+    since: u64,
+}
+
+static IDLE: IrqLock<Vec<Idle>> = IrqLock::new(Vec::new());
+
+/// The kept connections that are too old or too many, taken out of `idle`.
+fn expired(idle: &mut Vec<Idle>) -> Vec<Idle> {
+    let now = crate::time::uptime_ms();
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < idle.len() {
+        if now.saturating_sub(idle[i].since) >= IDLE_MS {
+            out.push(idle.remove(i));
+        } else {
+            i += 1;
+        }
+    }
+    while idle.len() > IDLE_MAX {
+        out.push(idle.remove(0));
+    }
+    out
+}
+
+/// A kept connection for `key`, the most recent first.
+fn take_idle(key: &Key) -> Option<Stream> {
+    let (old, found) = {
+        let mut idle = IDLE.lock();
+        let old = expired(&mut idle);
+        let found = idle.iter().rposition(|i| i.key == *key).map(|i| idle.remove(i).stream);
+        (old, found)
+    };
+    // Closed outside the lock: closing sends.
+    drop(old);
+    found
+}
+
+fn keep_idle(key: Key, stream: Stream) {
+    let old = {
+        let mut idle = IDLE.lock();
+        idle.push(Idle { key, stream, since: crate::time::uptime_ms() });
+        expired(&mut idle)
+    };
+    drop(old);
+}
+
 fn rng(out: &mut [u8]) {
     crate::rand::fill(out);
 }
@@ -150,7 +220,7 @@ impl Stream {
     /// Opens a connection to the URL's host (through the proxy if one is
     /// set), with TLS for https.
     pub fn open(url: &Url) -> Result<Stream, String> {
-        let conn = match proxy() {
+        let mut s = match proxy() {
             Some((ph, pp)) => {
                 let c = tcp::connect(resolve(&ph)?, pp, CONNECT_MS).map_err(|e| format!("proxy: {e}"))?;
                 let req = format!("CONNECT {0}:{1} HTTP/1.1\r\nHost: {0}:{1}\r\nUser-Agent: {USER_AGENT}\r\n\r\n", url.host, url.port);
@@ -159,21 +229,19 @@ impl Stream {
                 let head = s.read_head()?;
                 let ok = head.split_whitespace().nth(1).is_some_and(|code| code.starts_with('2'));
                 if !ok {
-                    tcp::close(c);
                     return Err(format!("the proxy refused: {}", head.lines().next().unwrap_or("")));
                 }
-                c
+                s
             }
-            None => tcp::connect(resolve(&url.host)?, url.port, CONNECT_MS).map_err(|e| format!("{}: {e}", url.host))?,
+            None => {
+                let conn = tcp::connect(resolve(&url.host)?, url.port, CONNECT_MS).map_err(|e| format!("{}: {e}", url.host))?;
+                Stream { conn, tls: None, buf: Vec::new() }
+            }
         };
-        let mut s = Stream { conn, tls: None, buf: Vec::new() };
         if url.https {
             let client = Client::new(&url.host, roots(), crate::time::unix_now(), rng, &["http/1.1"]);
             s.tls = Some(client);
-            if let Err(e) = s.handshake() {
-                tcp::close(conn);
-                return Err(e);
-            }
+            s.handshake()?;
         }
         Ok(s)
     }
@@ -248,6 +316,38 @@ impl Stream {
         }
     }
 
+    /// Reads what has come, without waiting: None when nothing has.
+    pub fn try_read(&mut self, out: &mut [u8]) -> Result<Option<usize>, String> {
+        if !self.buf.is_empty() || self.tls.as_ref().is_some_and(|t| t.pending() > 0) {
+            return self.read(out).map(Some);
+        }
+        if self.tls.is_none() {
+            return tcp::try_recv(self.conn, out).map_err(|e| e.to_string()).map(|r| match r {
+                tcp::Read::Data(n) => Some(n),
+                tcp::Read::Eof => Some(0),
+                tcp::Read::Empty => None,
+            });
+        }
+        let mut raw = alloc::vec![0u8; 16384];
+        loop {
+            let t = self.tls.as_mut().unwrap();
+            if t.pending() > 0 {
+                return Ok(Some(t.read(out)));
+            }
+            if t.peer_closed() {
+                return Ok(Some(0));
+            }
+            let n = match tcp::try_recv(self.conn, &mut raw).map_err(|e| e.to_string())? {
+                tcp::Read::Data(n) => n,
+                tcp::Read::Eof => return Ok(Some(0)),
+                tcp::Read::Empty => return Ok(None),
+            };
+            let r = t.feed(&raw[..n]);
+            self.flush_tls()?;
+            r.map_err(|e| e.describe().to_string())?;
+        }
+    }
+
     /// Reads up to the blank line after the headers; returns them.
     fn read_head(&mut self) -> Result<String, String> {
         let mut head = Vec::new();
@@ -269,7 +369,15 @@ impl Stream {
         }
     }
 
-    pub fn close(mut self) {
+    /// Nothing received is left unread and the other side has not closed:
+    /// the next reply can be read from here.
+    fn clean(&self) -> bool {
+        self.buf.is_empty() && self.tls.as_ref().is_none_or(|t| t.pending() == 0 && !t.peer_closed())
+    }
+}
+
+impl Drop for Stream {
+    fn drop(&mut self) {
         if let Some(t) = self.tls.as_mut() {
             t.close();
         }
@@ -363,14 +471,30 @@ pub fn fetch(req: &Request<'_>, progress: Progress<'_>) -> Result<Response, Stri
                 continue;
             }
         }
-        let data = match headers.iter().find(|(k, _)| k.eq_ignore_ascii_case("content-encoding")).map(|(_, v)| v.to_ascii_lowercase()) {
-            Some(e) if e.contains("gzip") => justzip::gunzip(&data).ok_or("bad gzip data")?,
-            Some(e) if e.contains("deflate") => justzip::zlib(&data).ok_or("bad deflate data")?,
-            _ => data,
-        };
-        return Ok(Response { status, headers, body: data, url });
+        let body = unpacked(&headers, data)?;
+        return Ok(Response { status, headers, body, url });
     }
     Err("too many redirects".to_string())
+}
+
+/// [`fetch`], handing back a redirect instead of following it.
+pub fn fetch_one(req: &Request<'_>, progress: Progress<'_>) -> Result<Response, String> {
+    let url = Url::parse(req.url).ok_or_else(|| format!("not a web address: {}", req.url))?;
+    let (status, headers, data) = once(&url, req.method, req.headers, req.body, progress, None)?;
+    let body = unpacked(&headers, data)?;
+    Ok(Response { status, headers, body, url })
+}
+
+/// A body without the compression its headers name.
+fn unpacked(headers: &[(String, String)], data: Vec<u8>) -> Result<Vec<u8>, String> {
+    let encoding = headers.iter().find(|(k, _)| k.eq_ignore_ascii_case("content-encoding")).map(|(_, v)| v.to_ascii_lowercase());
+    Ok(match encoding {
+        // A redirect, or a HEAD, has the header without the body.
+        Some(_) if data.is_empty() => data,
+        Some(e) if e.contains("gzip") => justzip::gunzip(&data).ok_or("bad gzip data")?,
+        Some(e) if e.contains("deflate") => justzip::zlib(&data).ok_or("bad deflate data")?,
+        _ => data,
+    })
 }
 
 pub fn get(url: &str) -> Result<Response, String> {
@@ -380,7 +504,6 @@ pub fn get(url: &str) -> Result<Response, String> {
 type Reply = (u16, Vec<(String, String)>, Vec<u8>);
 
 fn once(url: &Url, method: &str, extra: &[(&str, &str)], body: Option<&[u8]>, progress: Progress<'_>, mut sink: Option<Sink<'_>>) -> Result<Reply, String> {
-    let mut s = Stream::open(url)?;
     let host = if url.port == if url.https { 443 } else { 80 } { url.host.clone() } else { format!("{}:{}", url.host, url.port) };
     let mut req = format!("{method} {} HTTP/1.1\r\nHost: {host}\r\n", url.path);
     let has = |name: &str| extra.iter().any(|(k, _)| k.eq_ignore_ascii_case(name));
@@ -390,7 +513,7 @@ fn once(url: &Url, method: &str, extra: &[(&str, &str)], body: Option<&[u8]>, pr
     if !has("accept") {
         req.push_str("Accept: */*\r\n");
     }
-    req.push_str("Accept-Encoding: gzip\r\nConnection: close\r\n");
+    req.push_str("Accept-Encoding: gzip\r\n");
     for (k, v) in extra {
         req.push_str(&format!("{k}: {v}\r\n"));
     }
@@ -402,8 +525,24 @@ fn once(url: &Url, method: &str, extra: &[(&str, &str)], body: Option<&[u8]>, pr
     if let Some(b) = body {
         out.extend_from_slice(b);
     }
-    s.write(&out)?;
-    let head = s.read_head()?;
+    // A request that frames itself (or hides a line break) gets a connection
+    // of its own, closed afterwards.
+    let own = has("connection") || has("content-length") || has("transfer-encoding") || extra.iter().any(|(k, v)| k.contains('\r') || v.contains('\r'));
+    // Only a request that changes nothing may be sent twice, so only those
+    // go out on a kept connection, which the server may have closed.
+    let again = matches!(method, "GET" | "HEAD") && !own;
+    let key = Key::of(url);
+    let (mut s, head) = loop {
+        let (mut s, reused) = match again.then(|| take_idle(&key)).flatten() {
+            Some(s) => (s, true),
+            None => (Stream::open(url)?, false),
+        };
+        match s.write(&out).and_then(|()| s.read_head()) {
+            Ok(head) => break (s, head),
+            Err(e) if !reused => return Err(e),
+            Err(_) => {}
+        }
+    };
     let mut lines = head.split("\r\n");
     let status_line = lines.next().unwrap_or("");
     let status: u16 = status_line.split_whitespace().nth(1).and_then(|c| c.parse().ok()).ok_or("bad reply from the server")?;
@@ -417,45 +556,56 @@ fn once(url: &Url, method: &str, extra: &[(&str, &str)], body: Option<&[u8]>, pr
     if !(200..300).contains(&status) {
         sink = None;
     }
+    // Whether the reply was read to its end, and no further.
+    let mut whole = no_body;
     if !no_body {
         if chunked {
-            read_chunked(&mut s, &mut data, progress, &mut sink)?;
+            whole = read_chunked(&mut s, &mut data, progress, &mut sink)?;
         } else {
             let mut buf = alloc::vec![0u8; 32768];
             if let Some(len) = length {
                 data.reserve(len.min(256 << 20) as usize);
             }
+            let mut got = 0u64;
             loop {
-                if length.is_some_and(|l| data.len() as u64 >= l) {
+                if length.is_some_and(|l| got >= l) {
                     break;
                 }
                 let n = s.read(&mut buf)?;
                 if n == 0 {
                     break;
                 }
+                got += n as u64;
                 if let Some(f) = sink.as_mut() {
                     if !f(&buf[..n]) {
-                        s.close();
                         return Ok((status, headers, data));
                     }
                     continue;
                 }
                 data.extend_from_slice(&buf[..n]);
                 if !progress(data.len() as u64, length) {
-                    s.close();
                     return Err("cancelled".to_string());
                 }
             }
-            if let (Some(l), None) = (length, sink.as_ref()) {
-                if (data.len() as u64) < l {
-                    s.close();
-                    return Err("the download was cut short".to_string());
+            if let Some(l) = length {
+                if sink.is_none() {
+                    if got < l {
+                        return Err("the download was cut short".to_string());
+                    }
+                    data.truncate(l as usize);
                 }
-                data.truncate(l as usize);
+                whole = got == l;
             }
         }
     }
-    s.close();
+    let stays = match get("connection") {
+        Some(v) if v.eq_ignore_ascii_case("keep-alive") => true,
+        Some(v) if v.eq_ignore_ascii_case("close") => false,
+        _ => status_line.starts_with("HTTP/1.1"),
+    };
+    if whole && stays && !own && status >= 200 && s.clean() {
+        keep_idle(key, s);
+    }
     Ok((status, headers, data))
 }
 
@@ -479,7 +629,8 @@ fn read_line(s: &mut Stream) -> Result<String, String> {
     Ok(String::from_utf8_lossy(&line).into_owned())
 }
 
-fn read_chunked(s: &mut Stream, data: &mut Vec<u8>, progress: Progress<'_>, sink: &mut Option<Sink<'_>>) -> Result<(), String> {
+/// Reads a chunked body; false if the sink stopped it before the end.
+fn read_chunked(s: &mut Stream, data: &mut Vec<u8>, progress: Progress<'_>, sink: &mut Option<Sink<'_>>) -> Result<bool, String> {
     let mut buf = alloc::vec![0u8; 32768];
     loop {
         let line = read_line(s)?;
@@ -487,7 +638,7 @@ fn read_chunked(s: &mut Stream, data: &mut Vec<u8>, progress: Progress<'_>, sink
         if size == 0 {
             // Trailers until the blank line.
             while !read_line(s)?.is_empty() {}
-            return Ok(());
+            return Ok(true);
         }
         let mut left = size;
         while left > 0 {
@@ -498,7 +649,7 @@ fn read_chunked(s: &mut Stream, data: &mut Vec<u8>, progress: Progress<'_>, sink
             left -= n;
             if let Some(f) = sink.as_mut() {
                 if !f(&buf[..n]) {
-                    return Ok(());
+                    return Ok(false);
                 }
                 continue;
             }

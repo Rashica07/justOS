@@ -9,6 +9,7 @@
 //!
 //! - [`color`]: the palette, as `0xAARRGGBB`;
 //! - [`symbols`]: Lucide's icons by name, from the symbols atlas;
+//! - [`persian`]: the letters of Persian and Arabic, read when needed;
 //! - [`text`]: the system font at just UI's sizes and weights;
 //! - [`kit`]: the components (buttons, rows, toggles, fields, alerts...)
 //!   and their measures ([`kit::size`]).
@@ -24,6 +25,7 @@ extern crate alloc;
 
 pub mod color;
 pub mod kit;
+pub mod letters;
 pub mod symbols;
 pub mod text;
 

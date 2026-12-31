@@ -11,6 +11,7 @@ const FRAME_INVALID: u32 = 0x5555_0000;
 /// Notifications and responses the driver looks at: (group, command).
 pub const RX_MPDU: (u8, u8) = (0, 0xC1);
 pub const TX_RESPONSE: (u8, u8) = (0, 0x1C);
+pub const BA_NOTIF: (u8, u8) = (0, 0xC5);
 pub const ALIVE: (u8, u8) = (0, 0x01);
 pub const INIT_COMPLETE: (u8, u8) = (0, 0x04);
 pub const PNVM_INIT_COMPLETE: (u8, u8) = (0xC, 0xFE);
@@ -135,7 +136,8 @@ pub fn alive(data: &[u8]) -> Option<Alive> {
     Some(Alive { ok: u16::from_le_bytes([data[0], data[1]]) == 0xCAFE, lmac_major: w(4), lmac_minor: w(8), umac_major: w(100), sku })
 }
 
-/// A TX response: (success, the queue's next index to reclaim).
+/// A TX response: (success, the queue's next index to reclaim). Frames that
+/// went in an aggregate wait for the BA notification.
 pub fn tx_response(data: &[u8]) -> Option<(bool, u16, u16)> {
     if data.len() < 44 {
         return None;
@@ -144,8 +146,22 @@ pub fn tx_response(data: &[u8]) -> Option<(bool, u16, u16)> {
     let queue = u16::from_le_bytes([data[36], data[37]]);
     let status = u16::from_le_bytes([data[40], data[41]]) & 0xFF;
     let at = 40 + frames * 4;
-    let ssn = if data.len() >= at + 2 { u16::from_le_bytes([data[at], data[at + 1]]) } else { u16::MAX };
+    let ssn = if frames == 1 && data.len() >= at + 2 { u16::from_le_bytes([data[at], data[at + 1]]) } else { u16::MAX };
     Some((status == 1 || status == 2, queue, ssn))
+}
+
+/// What happened to an aggregate: (frames sent, frames acknowledged, the
+/// queues' next indexes to reclaim).
+pub fn ba_notif(data: &[u8]) -> Option<(u16, u16, Vec<(u16, u16)>)> {
+    let u16_at = |at: usize| u16::from_le_bytes([data[at], data[at + 1]]);
+    if data.len() < 32 {
+        return None;
+    }
+    let tfds = u16_at(28) as usize;
+    if data.len() < 32 + tfds * 8 {
+        return None;
+    }
+    Some((u16_at(14), u16_at(16), (0..tfds).map(|i| (u16_at(32 + i * 8), u16_at(34 + i * 8))).collect()))
 }
 
 #[cfg(test)]
@@ -208,5 +224,22 @@ mod tests {
         t[40] = 1;
         t[44] = 9;
         assert_eq!(tx_response(&t), Some((true, 4, 9)));
+    }
+
+    #[test]
+    fn aggregates() {
+        let mut d = [0u8; 48];
+        (d[14], d[16], d[28]) = (12, 11, 2);
+        d[32..36].copy_from_slice(&[5, 0, 0x34, 0x01]);
+        d[40..44].copy_from_slice(&[6, 0, 7, 0]);
+        assert_eq!(ba_notif(&d), Some((12, 11, vec![(5, 0x134), (6, 7)])));
+        assert_eq!(ba_notif(&d[..47]), None);
+        assert_eq!(ba_notif(&d[..31]), None);
+        // Two frames of an aggregate answer: nothing to reclaim yet.
+        let mut t = [0u8; 64];
+        (t[0], t[36], t[40], t[44]) = (1, 5, 1, 9);
+        assert_eq!(tx_response(&t), Some((true, 5, 9)));
+        t[0] = 2;
+        assert_eq!(tx_response(&t), Some((true, 5, u16::MAX)));
     }
 }

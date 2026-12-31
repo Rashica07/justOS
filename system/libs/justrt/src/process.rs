@@ -13,6 +13,16 @@ pub fn spawn(name: &str, args: &str) -> Result<u32> {
     sys::check(sys::call(sys::SPAWN, name.as_ptr() as u64, name.len() as u64, args.as_ptr() as u64, args.len() as u64, 0)).map(|p| p as u32)
 }
 
+/// Sets the running thread's FS base (the C thread pointer).
+pub fn set_fs(address: *const u8) -> Result<()> {
+    sys::check(sys::call(sys::SET_FS, address as u64, 0, 0, 0, 0)).map(|_| ())
+}
+
+/// Opens a web address in the desktop's browser, without waiting for it.
+pub fn open_web(url: &str) -> Result<()> {
+    sys::check(sys::call(sys::OPEN_WEB, url.as_ptr() as u64, url.len() as u64, 0, 0, 0)).map(|_| ())
+}
+
 /// Starts a program whose console output is kept: read it with [`output`].
 pub fn spawn_captured(name: &str, args: &str) -> Result<u32> {
     sys::check(sys::call(sys::SPAWN, name.as_ptr() as u64, name.len() as u64, args.as_ptr() as u64, args.len() as u64, sys::SPAWN_CAPTURE)).map(|p| p as u32)
@@ -83,5 +93,23 @@ pub fn sysinfo() -> SysInfo {
         devices: w[5],
         devices_with_driver: w[6],
         disks: w[7],
+    }
+}
+
+/// Puts text on the clipboard.
+pub fn copy(text: &str) -> Result<()> {
+    sys::check(sys::call(sys::CLIPBOARD, 1, text.as_ptr() as u64, text.len() as u64, 0, 0)).map(|_| ())
+}
+
+/// The text on the clipboard, for a window the user has just used.
+pub fn paste() -> Result<alloc::string::String> {
+    let mut buf = alloc::vec![0u8; 64 << 10];
+    loop {
+        let n = sys::check(sys::call(sys::CLIPBOARD, 0, buf.as_mut_ptr() as u64, buf.len() as u64, 0, 0))? as usize;
+        if n <= buf.len() {
+            buf.truncate(n);
+            return Ok(alloc::string::String::from_utf8_lossy(&buf).into_owned());
+        }
+        buf = alloc::vec![0u8; n];
     }
 }

@@ -12,12 +12,16 @@
 
 use crate::{bit, Chip, Fail};
 use alloc::vec::Vec;
+use rtw8852b_fw::b8851;
+use rtw8852b_fw::b8852bt;
 use rtw8852b_fw::phytbl::{self, BbOp};
 
 /// The baseband's base in the window (cr_base of 802.11ax chips).
 const BB: usize = 0x10000;
 /// Direct radio register windows of path A and B (rf_base_addr).
 const RF_BASE: [usize; 2] = [0xE000, 0xF000];
+/// The 8852A's (rtw8852a rf_base_addr), its only way to the radio.
+const RF_BASE_A: [usize; 2] = [0xC000, 0xD000];
 const RF_ADSEL: u32 = 1 << 16;
 pub const RFREG_MASK: u32 = 0xFFFFF;
 
@@ -39,6 +43,15 @@ const RR_LCKST: u32 = 0xCF;
 const RR_LUTWA: u32 = 0x33;
 const RR_LUTWD0: u32 = 0x3F;
 const RR_LUTWE2: u32 = 0xEE;
+// The 8851B's lock check and trims (reg.h).
+const RR_TM2: u32 = 0x43;
+const RR_BIASA: u32 = 0x60;
+const RR_POW: u32 = 0xA0;
+const RR_SX: u32 = 0xAF;
+const RR_SYNFB: u32 = 0xC5;
+const RR_LCK_TRG: u32 = 0xD3;
+const RR_MMD: u32 = 0xD5;
+const RR_SYNLUT: u32 = 0xDD;
 
 fn shift(mask: u32) -> u32 {
     mask.trailing_zeros()
@@ -46,6 +59,15 @@ fn shift(mask: u32) -> u32 {
 
 /// Microsecond pauses: the kernel's clock counts milliseconds, so short
 /// pauses spin on the bus (a register read takes about a microsecond).
+/// A channel's centre frequency in MHz (rtw89_get_freq for 20 MHz).
+fn chan_freq(ch: u8) -> u32 {
+    match ch {
+        14 => 2484,
+        1..=13 => 2407 + 5 * ch as u32,
+        _ => 5000 + 5 * ch as u32,
+    }
+}
+
 fn udelay(chip: &Chip, us: u32) {
     if us >= 1000 {
         justdrv::sleep_ms(us.div_ceil(1000) as u64);
@@ -82,6 +104,12 @@ impl Chip {
 
     /// rtw89_phy_read_rf_v1. u32::MAX when the serial interface is stuck.
     pub(crate) fn rf_r(&self, path: usize, addr: u32, mask: u32) -> u32 {
+        if self.a {
+            // rtw89_phy_read_rf: always direct.
+            let a = RF_BASE_A[path] + ((addr as usize & 0xFF) << 2);
+            let mask = mask & RFREG_MASK;
+            return (self.bb_r(a) & mask) >> shift(mask);
+        }
         if addr & RF_ADSEL != 0 {
             let a = RF_BASE[path] + ((addr as usize & 0xFF) << 2);
             return (self.bb_r(a) & mask) >> shift(mask);
@@ -106,6 +134,13 @@ impl Chip {
 
     /// rtw89_phy_write_rf_v1. False when the serial interface is stuck.
     pub(crate) fn rf_w(&self, path: usize, addr: u32, mask: u32, data: u32) -> bool {
+        if self.a {
+            // rtw89_phy_write_rf.
+            let a = RF_BASE_A[path] + ((addr as usize & 0xFF) << 2);
+            self.bb_mask(a, mask & RFREG_MASK, data);
+            udelay(self, 1);
+            return true;
+        }
         if addr & RF_ADSEL != 0 {
             let a = RF_BASE[path] + ((addr as usize & 0xFF) << 2);
             self.bb_mask(a, mask, data);
@@ -140,8 +175,14 @@ impl Chip {
         n
     }
 
-    /// __rtw8852bx_bb_reset_all.
+    /// __rtw8852bx_bb_reset_all; rtw8852a_bb_reset_all on the 8852A.
     pub(crate) fn bb_reset_all(&self) {
+        if self.a {
+            for v in [1, 0, 1] {
+                self.bb_mask(0x0704, bit(1), v);
+            }
+            return;
+        }
         self.bb_mask(0x1200, 0x7 << 28, 7);
         self.bb_mask(0x3200, 0x7 << 28, 7);
         udelay(self, 1);
@@ -158,8 +199,13 @@ impl Chip {
         self.bb_set(0x0C60, 0x3);
         self.bb_set(0x0C6C, 0x1);
         self.bb_set(0x58AC, 0x0800_0000);
-        self.bb_set(0x78AC, 0x0800_0000);
-        self.bb_set(0x0C60, 0x2);
+        if !self.b1 {
+            self.bb_set(0x78AC, 0x0800_0000);
+        }
+        // Only the 8852B has the extra clock bit (not the 8852A or 8851B).
+        if !self.a && !self.b1 {
+            self.bb_set(0x0C60, 0x2);
+        }
         self.bb_w(0x8000, 0x8);
         let start = justdrv::time_ms();
         loop {
@@ -185,21 +231,25 @@ pub(crate) struct PhyInit {
     pub rf_stuck: usize,
 }
 
+/// The tables in a firmware file's elements, with their element ids.
+pub(crate) fn file_tables(file: &[u8]) -> Vec<(u32, phytbl::Table)> {
+    rtw8852b_fw::elements(file).iter().filter_map(|e| Some((e.id, phytbl::table(file, e.offset, e.size)?))).collect()
+}
+
 /// Stage 15: the baseband, radio A/B and NCTL tables of the board
-/// (rfe, cv) out of the firmware file, in rtw89's order
-/// (rtw89_phy_init_bb_reg, rtw89_phy_init_rf_reg, rtw89_phy_init_rf_nctl).
-/// The gain table, the calibrations (DACK, RX DCK, IQK, DPK, TSSI) and the
-/// transmit power tables are left out.
-pub(crate) fn init(chip: &Chip, file: &[u8], rfe: u8, cv: u8) -> Result<PhyInit, &'static str> {
+/// (rfe, cv), in rtw89's order (rtw89_phy_init_bb_reg,
+/// rtw89_phy_init_rf_reg, rtw89_phy_init_rf_nctl). The gain table, the
+/// calibrations (DACK, RX DCK, IQK, DPK, TSSI) and the transmit power
+/// tables are left out.
+pub(crate) fn init(chip: &Chip, tables: &[(u32, phytbl::Table)], rfe: u8, cv: u8) -> Result<PhyInit, &'static str> {
     let mut bb = None;
     let mut rf: [Option<Vec<(u32, u32)>>; 2] = [None, None];
     let mut nctl = None;
-    for e in rtw8852b_fw::elements(file) {
-        let Some(t) = phytbl::table(file, e.offset, e.size) else { continue };
+    for (id, t) in tables {
         if t.aid != 0 {
             continue;
         }
-        let slot = match e.id {
+        let slot = match *id {
             phytbl::ELM_BB_REG => &mut bb,
             phytbl::ELM_RADIO_A | phytbl::ELM_RADIO_B if (t.path as usize) < 2 => &mut rf[t.path as usize],
             phytbl::ELM_RF_NCTL => &mut nctl,
@@ -211,32 +261,457 @@ pub(crate) fn init(chip: &Chip, file: &[u8], rfe: u8, cv: u8) -> Result<PhyInit,
     }
     let bb = bb.ok_or("no baseband table in the firmware file")?;
     let nctl = nctl.ok_or("no NCTL table in the firmware file")?;
-    let [Some(rf_a), Some(rf_b)] = rf else { return Err("no radio table in the firmware file") };
+    let [rf_a, rf_b] = rf;
+    // The 8851B has path A only.
+    if rf_a.is_none() || (rf_b.is_none() && !chip.b1) {
+        return Err("no radio table in the firmware file");
+    }
 
     let mut out = PhyInit { bb: chip.bb_table(&bb), rf: [0; 2], rf_h2c: [Vec::new(), Vec::new()], nctl: 0, rf_stuck: 0 };
-    chip.bb_reset_all();
-    for (path, t) in [rf_a, rf_b].iter().enumerate() {
+    if chip.b1 {
+        chip.bb_reset_b1();
+    } else {
+        chip.bb_reset_all();
+    }
+    for (path, t) in [rf_a, rf_b].iter().flatten().enumerate() {
         for &(a, d) in t {
+            if chip.a {
+                // rtw89_phy_config_rf_reg (v0): the delay codes, then
+                // every write kept for the firmware.
+                if let BbOp::Delay(us) = phytbl::bb_op(a, 0) {
+                    udelay(chip, us);
+                    continue;
+                }
+            }
             if !chip.rf_w(path, a, RFREG_MASK, d) {
                 out.rf_stuck += 1;
             }
             out.rf[path] += 1;
-            if a >= 0x100 {
+            if chip.a || a >= 0x100 {
                 out.rf_h2c[path].push((a, d));
             }
         }
+    }
+    if chip.b1 {
+        chip.bb_sethw_b1(rfe);
     }
     if let Err(Fail(w, v)) = chip.nctl_preinit() {
         justdrv::warn!("stage 15: {w} timed out ({v:#010x}); the NCTL table is written anyway");
     }
     out.nctl = chip.bb_table(&nctl);
+    if chip.b1 {
+        for (a, mask, v) in b8851::NCTL_POST {
+            chip.bb_mask(a as usize, mask, v);
+        }
+        chip.power_trim_b1();
+        chip.rx_path_b1();
+        return Ok(out);
+    }
     // __rtw8852bx_bb_sethw: no sounding without an NDP.
     chip.bb_mask(0x0D7C, bit(1), 0);
     chip.bb_mask(0x2D7C, bit(1), 0);
+    if chip.a {
+        chip.bb_sethw_a(cv);
+    }
     Ok(out)
 }
 
 impl Chip {
+    /// The rest of rtw8852a_bb_sethw (the per-MAC-id limits left out).
+    fn bb_sethw_a(&self, cv: u8) {
+        if cv <= 2 {
+            self.bb_set(0x000C, bit(0));
+            self.bb_w(0x0DC0, 0x864F_A000);
+            self.bb_w(0x0DC4, 0x43F);
+            self.bb_w(0x0DC8, 0x7FFF);
+            self.bb_set(0x0D84, bit(15));
+            self.bb_set(0x58DC, bit(30));
+            self.bb_set(0x78DC, bit(30));
+            self.bb_set(0x0738, 0xF << 16);
+        }
+        self.bb_mask(0x4404, 0x1F << 10, 0x1F);
+        self.bb_mask(0x440C, 0x1F << 10, 0x0C);
+        self.bb_mask(0x09A4, 0x7 << 2, 0);
+        self.bb_mask(0x0DA0, bit(0), 0);
+        self.bb_set(0x0DA4, bit(0));
+    }
+
+    /// RF 0x18 of one path for a channel (rtw8852a_ch_setting), then the
+    /// 20 MHz bandwidth (rtw8852a_bw_setting).
+    fn rf18_a(&self, path: usize, ch: u8) {
+        let v = self.rf_r(path, RR_CFGCH, RFREG_MASK) & !0x303FF;
+        let band5 = if ch > 14 { bit(16) | bit(8) } else { 0 };
+        self.rf_w(path, RR_CFGCH, RFREG_MASK, v | ch as u32 | band5);
+    }
+
+    /// rtw8852a_set_channel_bb for a 20 MHz channel on PHY 0; the 8852A
+    /// tunes the radio from here too (it has no set_channel_rf).
+    fn set_channel_bb_a(&self, ch: u8) {
+        let is_2g = ch <= 14;
+        let g = is_2g as u32;
+        if is_2g {
+            let i = (ch.clamp(1, 14) - 1) as usize;
+            self.bb_mask(0x23B0, 0x7FFFF, phytbl::SCO_BARKER[i]);
+            self.bb_mask(0x23B4, 0x7FFFF, phytbl::SCO_CCK[i]);
+        }
+        // ctrl_ch.
+        self.rf18_a(0, ch);
+        self.bb_mask(0x4644, 0x3 << 30, g);
+        self.rf18_a(1, ch);
+        self.bb_mask(0x4718, 0x3 << 30, g);
+        self.bb_mask(0x4974, 0x7F, phytbl::sco_mapping(ch));
+        self.bb_mask(0x4498, bit(30), g);
+        let fir: [u32; 8] = if ch == 14 {
+            [0x3b13ff, 0x1c42de, 0xfdb0ad, 0xf60f6e, 0xfd8f92, 0x2d011, 0x1c02c, 0xfff00a]
+        } else {
+            [0x3d23ff, 0x29b354, 0xfc1c8, 0xfdb053, 0xf86f9a, 0xfaef92, 0xfe5fcc, 0xffdff5]
+        };
+        for (i, v) in fir.iter().enumerate() {
+            self.bb_mask(0x2300 + i * 4, 0xFF_FFFF, *v);
+        }
+        // ctrl_bw, 20 MHz, and each path's ADC and RF bandwidth.
+        self.bb_mask(0x4974, 0x3 << 30, 0);
+        self.bb_mask(0x4978, 0x3 << 12, 0);
+        self.bb_mask(0x4978, 0xF << 8, 0);
+        for (path, (adc, wbadc)) in [(0x12D0, 0x12EC), (0x32D0, 0x32EC)].into_iter().enumerate() {
+            let v = self.rf_r(path, RR_CFGCH, RFREG_MASK);
+            self.bb_mask(adc, 0x6000, 0);
+            self.bb_mask(wbadc, 0x30, 2);
+            self.rf_w(path, RR_CFGCH, RFREG_MASK, v | bit(11) | bit(10));
+        }
+        // CCA of CCK; at 5 GHz the reset with TSSI tracking held.
+        self.bb_mask(0x2344, bit(31), 1 - g);
+        if !is_2g {
+            self.bb_set(0x5818, bit(30));
+            self.bb_set(0x7818, bit(30));
+            self.bb_reset_all();
+            self.bb_mask(0x5818, bit(30), 0);
+            self.bb_mask(0x7818, bit(30), 0);
+            udelay(self, 1);
+        }
+        // rtw8852a_spur_elimination.
+        let spur = match ch {
+            153 => Some((0x210, 0x7C0)),
+            151 => Some((0x210, 0x40)),
+            155 => Some((0x2D0, 0x740)),
+            _ => None,
+        };
+        if let Some((nbi, csi)) = spur {
+            self.bb_mask(0x469C, 0xFFF, nbi);
+            self.bb_mask(0x4770, 0xFFF, nbi);
+            self.bb_mask(0x42AC, 0x7FF, csi);
+        }
+        let on = spur.is_some() as u32;
+        self.bb_mask(0x469C, bit(12), on);
+        self.bb_mask(0x4770, bit(12), on);
+        self.bb_mask(0x42C4, bit(23), on);
+        self.bb_mask(0x0734, 0xFF << 16, ch as u32);
+        self.bb_reset_all();
+    }
+
+    /// rtw8851b_bb_reset_all.
+    fn bb_reset_all_b1(&self) {
+        self.bb_mask(0x1200, 0x7 << 28, 7);
+        udelay(self, 1);
+        self.bb_mask(0x0704, bit(1), 1);
+        self.bb_mask(0x0704, bit(1), 0);
+        self.bb_mask(0x1200, 0x7 << 28, 0);
+        self.bb_mask(0x0704, bit(1), 1);
+    }
+
+    /// rtw8851b_bb_reset, after the baseband table.
+    fn bb_reset_b1(&self) {
+        self.bb_mask(0x58DC, 0x3 << 30, 1);
+        self.bb_set(0x5818, bit(30));
+        self.bb_reset_all_b1();
+        self.bb_mask(0x58DC, 0x3 << 30, 3);
+        self.bb_mask(0x5818, bit(30), 0);
+    }
+
+    /// rtw8851b_bb_sethw and rtw8851b_rfe_gpio: no sounding without an
+    /// NDP, no per-MAC-id power limits, the transmit/receive switch
+    /// outputs, and on two-antenna boards GPIO 16/17 for the switch.
+    fn bb_sethw_b1(&self, rfe: u8) {
+        self.bb_mask(0x0D7C, bit(1), 0);
+        // The MAC's power registers (rtw89_mac_txpwr_write32).
+        for a in (0xD36C..=0xD568).step_by(4) {
+            self.w32(a, 0);
+        }
+        self.bb_set(0x5868, bit(1));
+        self.bb_mask(0x5868, bit(2), 0);
+        self.bb_mask(0x5868, 0x7 << 5, 0);
+        self.bb_w(0x5880, 0x7777_7777);
+        self.bb_w(0x5884, 0x7777_7777);
+        self.bb_w(0x0334, 0xFFFF_FFFF);
+        for a in [0x0338, 0x033C, 0x0340] {
+            self.bb_w(a, 0);
+        }
+        // (tx path on, TX, RX) and the two switch outputs for it.
+        for (en, tx, rx, a, b) in
+            [(0, 0, 0, 0, 1), (0, 0, 1, 1, 0), (0, 1, 0, 1, 0), (0, 1, 1, 1, 0), (1, 0, 0, 0, 1), (1, 0, 1, 1, 0), (1, 1, 0, 1, 0), (1, 1, 1, 1, 0)]
+        {
+            self.bb_mask(0x5868, 0x3 << b8851::trsw_shift(en, tx, rx), a << 1 | b);
+        }
+        self.clr32(0xD260, bit(5));
+        self.set32(0xD260, bit(6));
+        if b8851::rfe_has_antenna_switch(rfe) {
+            for (gpio, inv) in [(16u32, 1), (17, 0)] {
+                self.bb_mask(0x033C + (gpio as usize / 16) * 4, 0x3 << ((gpio % 16) * 2), 0);
+                self.bb_mask(0x5890, bit(gpio), inv);
+                self.bb_mask(0x5880 + (gpio as usize / 8) * 4, 0xF << ((gpio % 8) * 4), 8);
+            }
+            // The MAC pins' function: GPIO 16 and 17 (0x2D8).
+            let v = self.r.read8(0x02D8) & !0x0F | 0x08;
+            self.r.write8(0x02D8, v);
+            let v = self.r.read8(0x02D8) & !0xF0 | 0x80;
+            self.r.write8(0x02D8, v);
+        }
+    }
+
+    /// rtw8851b_power_trim: the factory's thermal and bias trims.
+    fn power_trim_b1(&self) {
+        if let Some(t) = self.cap.thermal {
+            self.rf_w(0, RR_TM2, 0xF << 16, b8851::thermal_setting(t));
+        }
+        if let Some(p) = self.cap.pa_bias {
+            let (g, a) = b8851::pa_bias_setting(p);
+            self.rf_w(0, RR_BIASA, 0xF << 12, g);
+            self.rf_w(0, RR_BIASA, 0xF << 16, a);
+        }
+    }
+
+    /// rtw8851b_bb_cfg_txrx_path: receive and transmit on path A, one
+    /// stream (the efuse's gain offsets are left out).
+    fn rx_path_b1(&self) {
+        self.bb_mask(0x49C4, 0xF, 1);
+        self.bb_mask(0x49C0, 0xF << 14, 1);
+        self.bb_mask(0x49C0, 0xF << 18, 1);
+        self.bb_mask(0x0D18, 0x3 << 8, 0);
+        self.bb_mask(0x0D18, 0x3 << 21, 0);
+        self.bb_mask(0x0D80, 0xFF << 6, 4);
+        self.bb_mask(0x0D80, 0x7 << 14, 0);
+        self.bb_mask(0x0D80, 0x7 << 23, 0);
+        self.bb_mask(0x58DC, 0x3 << 30, 1);
+        self.bb_mask(0x58DC, 0x3 << 30, 3);
+        self.bb_mask(0x09A4, 0x7 << 2, 0);
+    }
+
+    /// rtw8851b_set_channel_bb for a 20 MHz channel (the gain table, the
+    /// efuse's gain corrections and the receive power offsets left out).
+    fn set_channel_bb_b1(&self, ch: u8) {
+        let is_2g = ch <= 14;
+        let g = is_2g as u32;
+        if is_2g {
+            let i = (ch.clamp(1, 14) - 1) as usize;
+            self.bb_mask(0x23B0, 0x7FFFF, phytbl::SCO_BARKER[i]);
+            self.bb_mask(0x23B4, 0x7FFFF, phytbl::SCO_CCK[i]);
+        }
+        // ctrl_ch.
+        self.bb_mask(0x4738, bit(17), g);
+        self.bb_mask(0x49C0, 0x7F, phytbl::sco_mapping(ch));
+        let fir: [u32; 8] = if ch == 14 {
+            [0x3b13ff, 0x1c42de, 0xfdb0ad, 0xf60f6e, 0xfd8f92, 0x2d011, 0x1c02c, 0xfff00a]
+        } else {
+            [0x3d23ff, 0x29b354, 0xfc1c8, 0xfdb053, 0xf86f9a, 0xfaef92, 0xfe5fcc, 0xffdff5]
+        };
+        for (i, v) in fir.iter().enumerate() {
+            self.bb_mask(0x2300 + i * 4, 0xFF_FFFF, *v);
+        }
+        // ctrl_bw, 20 MHz, and the ADC (rtw8851b_bw_setting).
+        self.bb_mask(0x49C0, 0x3 << 30, 0);
+        self.bb_mask(0x49C4, 0x3 << 12, 0);
+        self.bb_mask(0x49C4, 0xF << 8, 0);
+        self.bb_mask(0xC0D8, 0xF << 5, b8851::adc_bw_sel(self.cap.adc_td));
+        self.bb_mask(0xC0C4, 0x1F << 17, 0xF);
+        self.bb_mask(0xC0E8, 0xFFFF << 16, 0xA);
+        self.bb_mask(0xC0EC, 0xFF << 16, 0x3);
+        self.bb_mask(0xC0D4, 0xF << 7, 0x8);
+        self.bb_mask(0xC0D4, 0xF << 11, 0x2);
+        self.bb_mask(0xC0D4, 0x3 << 26, 0x2);
+        self.bb_mask(0xC0EC, 0x3 << 13, 0x2);
+        self.bb_mask(0xC0E4, 0x3 << 4, 0x2);
+        self.bb_mask(0xC0F0, bit(16), 0);
+        self.bb_mask(0x12A0, 0x1FF << 23, 0x92);
+        // ctrl_cck_en.
+        self.bb_mask(0x2344, bit(31), 1 - g);
+        self.bb_mask(0x0C80, bit(31), 1 - g);
+        self.bb_mask(0x0700, bit(5), g);
+        // The spur's notch filter and left-out tone.
+        match b8851::nbi_tone(ch) {
+            Some((tone, frac)) => {
+                self.bb_mask(0x46E4, 0xFF, tone);
+                self.bb_mask(0x46E4, 0xC00, frac);
+                self.bb_mask(0x46E4, bit(12), 0);
+                self.bb_mask(0x46E4, bit(12), 1);
+                self.bb_mask(0x47A4, bit(12), 0);
+            }
+            None => {
+                self.bb_mask(0x46E4, bit(12), 0);
+                self.bb_mask(0x47A4, bit(12), 0);
+            }
+        }
+        match b8851::csi_tone(ch) {
+            Some(tone) => {
+                self.bb_mask(0x42B0, 0x7FF, tone);
+                self.bb_mask(0x42C8, bit(23), 1);
+            }
+            None => self.bb_mask(0x42C8, bit(23), 0),
+        }
+        if !is_2g {
+            // No Bluetooth sharing at 5 GHz.
+            self.bb_mask(0x4738, bit(19), 0);
+            self.bb_mask(0x4738, bit(22), 0);
+            self.bb_mask(0x49C4, bit(14), 0);
+            self.bb_mask(0x49C0, 0xF << 22, 0);
+            self.bb_mask(0x4420, bit(31), 0);
+            self.bb_mask(0x0C6C, bit(21), 0);
+        }
+        self.bb_mask(0x0734, 0xFF << 16, phytbl::chan_idx(ch));
+        // 5m_mask off at 20 MHz, then the crest factor reduction.
+        self.bb_mask(0x46F8, bit(12), 0);
+        self.bb_mask(0x4440, bit(31), 0);
+        let [c0, c1, p0, p1] = b8851::cfr(ch);
+        self.bb_mask(0x4B30, 0x3FF, c0);
+        self.bb_mask(0x4B30, 0x3FF << 10, c1);
+        self.bb_mask(0x4B3C, 0xF << 12, p0);
+        self.bb_mask(0x4B3C, 0xF << 16, p1);
+        self.bb_reset_all_b1();
+    }
+
+    /// _set_s0_arfc18: RF 0x18 with the LDO held, then up to 1 ms for the
+    /// synthesizer's busy bit. False on a timeout.
+    fn arfc18(&self, v: u32) -> bool {
+        // The 8852BT raises the lock trigger here and holds the LDO only
+        // around the first write (set_channel_rf_lck); the 8851B holds the
+        // LDO each time.
+        let bak = self.rf_r(0, RR_LDO, RFREG_MASK);
+        if self.bt {
+            self.rf_w(0, RR_LCK_TRG, bit(8), 1);
+        } else {
+            self.rf_w(0, RR_LDO, 0x7 << 6, 1);
+        }
+        self.rf_w(0, RR_CFGCH, RFREG_MASK, v);
+        let mut done = false;
+        for _ in 0..1000 {
+            if self.rf_r(0, RR_LPF, bit(8)) == 0 {
+                done = true;
+                break;
+            }
+            udelay(self, 1);
+        }
+        if self.bt {
+            self.rf_w(0, RR_LCK_TRG, bit(8), 0);
+        } else {
+            self.rf_w(0, RR_LDO, RFREG_MASK, bak);
+        }
+        done
+    }
+
+    /// _lck_check: while the synthesizer says it is not locked, reset its
+    /// divider, set the channel again, switch it off and on.
+    fn lck_check(&self) {
+        let unlocked = || self.rf_r(0, RR_SYNFB, bit(15)) == 0;
+        let again = || {
+            self.rf_w(0, RR_LCK_TRG, bit(8), 1);
+            let v = self.rf_r(0, RR_CFGCH, RFREG_MASK);
+            self.arfc18(v);
+            self.rf_w(0, RR_LCK_TRG, bit(8), 0);
+        };
+        if unlocked() {
+            self.rf_w(0, RR_MMD, bit(8), 1);
+            self.rf_w(0, RR_MMD, bit(6), 0);
+            self.rf_w(0, RR_MMD, bit(6), 1);
+            self.rf_w(0, RR_MMD, bit(8), 0);
+        }
+        udelay(self, 10);
+        if unlocked() {
+            again();
+        }
+        if unlocked() {
+            for r in [RR_POW, RR_SX] {
+                let v = self.rf_r(0, r, RFREG_MASK);
+                self.rf_w(0, r, RFREG_MASK, v);
+            }
+            self.rf_w(0, RR_SYNLUT, bit(4), 1);
+            self.rf_w(0, RR_POW, 0x3 << 2, 0);
+            self.rf_w(0, RR_POW, 0x3 << 2, 3);
+            self.rf_w(0, RR_SYNLUT, bit(4), 0);
+            again();
+        }
+    }
+
+    /// rtw8851b_set_channel_rf and rtw8852bt_set_channel_rf for a 20 MHz
+    /// channel: both copies of each path's RF 0x18, path A's with the lock
+    /// check, then the receive baseband filter.
+    fn set_channel_rf_lck(&self, ch: u8) -> bool {
+        let paths = if self.b1 { 1 } else { 2 };
+        let mut locked = true;
+        for reg in [RR_CFGCH, RR_CFGCH_V1] {
+            for path in 0..paths {
+                let v = b8851::rf18_channel(self.rf_r(path, reg, RFREG_MASK), ch);
+                if path == 0 && reg == RR_CFGCH {
+                    let bak = self.rf_r(0, RR_LDO, RFREG_MASK);
+                    if self.bt {
+                        self.rf_w(0, RR_LDO, 0x7 << 6, 1);
+                    }
+                    let done = self.arfc18(v);
+                    if self.bt {
+                        self.rf_w(0, RR_LDO, RFREG_MASK, bak);
+                    }
+                    if done {
+                        self.lck_check();
+                    }
+                    locked = done && self.rf_r(0, RR_SYNFB, bit(15)) != 0;
+                } else {
+                    self.rf_w(path, reg, RFREG_MASK, v);
+                }
+                self.rf_w(path, RR_LCKST, bit(0), 0);
+                self.rf_w(path, RR_LCKST, bit(0), 1);
+            }
+        }
+        for reg in [RR_CFGCH, RR_CFGCH_V1] {
+            for path in 0..paths {
+                let old = self.rf_r(path, reg, RFREG_MASK);
+                if old != u32::MAX {
+                    self.rf_w(path, reg, RFREG_MASK, b8851::rf18_20mhz(old));
+                }
+            }
+        }
+        for path in 0..paths {
+            self.rf_w(path, RR_LUTWE2, bit(2), 1);
+            self.rf_w(path, RR_LUTWA, 0x1F, 0x12);
+            self.rf_w(path, RR_LUTWD0, 0x3F, 0x1B);
+            self.rf_w(path, RR_LUTWE2, bit(2), 0);
+        }
+        locked
+    }
+
+    /// The 8851B's channel switch inside rtw8851b_set_channel_help: the
+    /// TSSI and the ADC held and the baseband in reset meanwhile.
+    fn set_channel_b1(&self, ch: u8) -> bool {
+        self.bb_mask(0x58DC, bit(30), 1);
+        self.bb_mask(0x5818, bit(30), 1);
+        self.bb_mask(0x20FC, 0xFF << 24, 0xF);
+        udelay(self, 40);
+        self.bb_mask(0x2344, bit(31), 1);
+        self.bb_mask(0x0C3C, bit(9), 1);
+        self.bb_mask(0x1200, 0x7 << 28, 7);
+        udelay(self, 1);
+        self.bb_mask(0x0704, bit(1), 0);
+        self.set_channel_bb_b1(ch);
+        let locked = self.set_channel_rf_lck(ch);
+        self.bb_mask(0x20FC, 0xFF << 24, 0);
+        self.bb_mask(0x58DC, bit(30), 0);
+        self.bb_mask(0x5818, bit(30), 0);
+        self.bb_mask(0x1200, 0x7 << 28, 0);
+        self.bb_mask(0x0704, bit(1), 1);
+        if ch <= 14 {
+            self.bb_mask(0x2344, bit(31), 0);
+        }
+        self.bb_mask(0x0C3C, bit(9), 0);
+        locked
+    }
+
     /// __rtw8852bx_set_channel_bb for a 20 MHz channel on PHY 0 (the gain
     /// error and offset corrections from the efuse are left out).
     fn set_channel_bb(&self, ch: u8) {
@@ -267,9 +742,20 @@ impl Chip {
         self.bb_mask(0x49C4, 0xF << 8, 0);
         self.bb_mask(0x12AC, 0xFFF << 12, 0x333);
         self.bb_mask(0x32AC, 0xFFF << 12, 0x333);
-        for (adc, wbadc) in [(0xC0EC, 0xC0E4), (0xC1EC, 0xC1E4)] {
-            self.bb_mask(adc, 0x6000, 0);
-            self.bb_mask(wbadc, 0x30, 2);
+        if self.bt {
+            // The 8852BT: narrow band on, and its own ADC set-up.
+            self.bb_mask(0x4738, bit(16), 1);
+            self.bb_mask(0x4AA4, bit(16), 1);
+            for path in 0..2 {
+                for (a, mask, v) in b8852bt::adc_cfg_20mhz(path, self.rfe) {
+                    self.bb_mask(a as usize, mask, v);
+                }
+            }
+        } else {
+            for (adc, wbadc) in [(0xC0EC, 0xC0E4), (0xC1EC, 0xC1E4)] {
+                self.bb_mask(adc, 0x6000, 0);
+                self.bb_mask(wbadc, 0x30, 2);
+            }
         }
         if rx_path == 1 {
             self.bb_mask(0x32AC, 0xFFF << 12, 0x111);
@@ -279,7 +765,16 @@ impl Chip {
         // ctrl_cck_en.
         self.bb_mask(0x0700, bit(5), is_2g as u32);
         self.bb_mask(0x2344, bit(31), !is_2g as u32);
-        if !is_2g {
+        if self.bt {
+            match b8852bt::csi_tone(ch) {
+                Some(tone) => {
+                    self.bb_mask(0x42B0, 0x7FF, tone);
+                    self.bb_mask(0x42C8, bit(23), 1);
+                }
+                None => self.bb_mask(0x42C8, bit(23), 0),
+            }
+        }
+        if !is_2g && !self.bt {
             // No Bluetooth sharing at 5 GHz (8852B).
             for r in [0x4738, 0x4AA4] {
                 self.bb_mask(r, bit(19), 0);
@@ -296,6 +791,134 @@ impl Chip {
         self.bb_mask(0x47B8, bit(12), 0);
         self.bb_mask(0x4440, bit(31), 0);
         self.bb_reset_all();
+    }
+
+    /// rtw8852c_set_channel_bb for a 20 MHz channel on PHY 0 without DBCC
+    /// (gain error and offset corrections, CSI and NBI spur masks left out).
+    fn set_channel_bb_c(&self, ch: u8) {
+        const BARKER: [u32; 14] = [
+            0x1fe4f, 0x1ff5e, 0x2006c, 0x2017b, 0x2028a, 0x20399, 0x204a8, 0x205b6, 0x206c5, 0x207d4, 0x208e3, 0x209f2,
+            0x20b00, 0x20d8a,
+        ];
+        const CCK: [u32; 14] = [
+            0x2bdac, 0x2bf21, 0x2c095, 0x2c209, 0x2c37e, 0x2c4f2, 0x2c666, 0x2c7db, 0x2c94f, 0x2cac3, 0x2cc38, 0x2cdac,
+            0x2cf21, 0x2d29e,
+        ];
+        let is_2g = ch <= 14;
+        let g = is_2g as u32;
+        if is_2g {
+            let i = (ch.clamp(1, 14) - 1) as usize;
+            self.bb_mask(0x4A1C, 0x7FFFF, BARKER[i]);
+            self.bb_mask(0x4A20, 0x7FFFF, CCK[i]);
+        }
+        // ctrl_ch: band of both paths, the centre frequency and its
+        // inverse, the CCK filter, the channel index.
+        self.bb_mask(0x4738, bit(17), g);
+        self.bb_mask(0x4AA4, bit(17), g);
+        self.bb_mask(0x4970, bit(1), 0);
+        let freq = chan_freq(ch);
+        self.bb_mask(0x4E30, 0x1FFF, freq);
+        self.bb_mask(0x4974, 0x7F, ((1 << 18) + freq / 2) / freq);
+        if is_2g {
+            let fir: [u32; 8] = if ch == 14 {
+                [0x3b13ff, 0x1c42de, 0xfdb0ad, 0xf60f6e, 0xfd8f92, 0x2d011, 0x1c02c, 0xfff00a]
+            } else {
+                [0x3d23ff, 0x29b354, 0xfc1c8, 0xfdb053, 0xf86f9a, 0xfaef92, 0xfe5fcc, 0xffdff5]
+            };
+            for (a, v) in [0x45BC, 0x45CC, 0x45D0, 0x45D4, 0x45D8, 0x45C0, 0x45C4, 0x45C8].into_iter().zip(fir) {
+                self.bb_mask(a, 0xFF_FFFF, v);
+            }
+        }
+        self.bb_mask(0x0734, 0xFF << 16, ch as u32);
+        // ctrl_bw: 20 MHz.
+        self.bb_mask(0x4974, 0x3 << 30, 0);
+        self.bb_mask(0x4978, 0x3 << 12, 0);
+        self.bb_mask(0x4978, 0xF << 8, 0);
+        for p in [0, 0x100] {
+            self.bb_mask(0xC0D4 + p, 0x3 << 26, 3);
+            self.bb_mask(0xC0D8 + p, 0xF << 5, 0xF);
+        }
+        self.bb_mask(0x4E30, bit(26), 0);
+        self.bb_mask(0x4424, bit(2), 0);
+        for p in [0, 0x100] {
+            self.bb_mask(0xC0EC + p, 0x6000, 0);
+            self.bb_mask(0xC0E4 + p, 0x30, 2);
+        }
+        // CCK on 2.4 GHz only.
+        self.bb_mask(0x0700, bit(5), g);
+        self.bb_mask(0x2320, bit(0), 1 - g);
+        self.bb_mask(0x0C80, bit(31), 1 - g);
+        self.bb_mask(0x49E8, bit(7), 1);
+        // btg_bt_rx: the shared Bluetooth receive path on 2.4 GHz.
+        if is_2g {
+            self.bb_mask(0x4738, bit(19), 1);
+            self.bb_mask(0x4738, bit(22), 0);
+            self.bb_mask(0x476C, 0xFF << 24, 0x20);
+            self.bb_mask(0x4778, 0xFF, 0x30);
+            self.bb_mask(0x4AA4, bit(19), 1);
+            self.bb_mask(0x4AA4, bit(22), 1);
+            self.bb_mask(0x0980, 0xF << 17, 0);
+            self.bb_mask(0x4978, bit(14), 1);
+            self.bb_mask(0x4974, 0xF << 22, 2);
+            self.bb_mask(0x441C, bit(31), 1);
+            self.bb_mask(0x0C6C, bit(21), 1);
+        } else {
+            self.bb_mask(0x4738, bit(19), 0);
+            self.bb_mask(0x4738, bit(22), 0);
+            self.bb_mask(0x476C, 0xFF << 24, 0x1A);
+            self.bb_mask(0x4778, 0xFF, 0x2A);
+            self.bb_mask(0x4AA4, bit(19), 0);
+            self.bb_mask(0x4AA4, bit(22), 0);
+            self.bb_mask(0x0980, 0xF << 17, 0xF);
+            self.bb_mask(0x0980, 0xF << 26, 4);
+            self.bb_mask(0x4978, bit(14), 0);
+            self.bb_mask(0x4974, 0xF << 22, 0);
+            self.bb_mask(0x441C, bit(31), 0);
+            self.bb_mask(0x0C6C, bit(21), 0);
+        }
+        // 5 MHz mask off, the PD hit, the ADC FIFO reset, then the reset.
+        self.bb_mask(0x4C4C, bit(12), 0);
+        self.bb_mask(0x4D10, bit(12), 0);
+        self.bb_mask(0x4450, bit(24), 0);
+        self.bb_mask(0x46C0, bit(0), 1);
+        for v in [1, 3] {
+            self.bb_mask(0x58DC, 0x3 << 30, v);
+            self.bb_mask(0x78DC, 0x3 << 30, v);
+        }
+        self.bb_mask(0x40F8, bit(0), 0);
+        self.bb_reset_all();
+    }
+
+    /// rtw8852c_set_channel_rf for a 20 MHz channel: RF 0x18 of both
+    /// paths, the bandwidth, the receive baseband filter (the 8852C has no
+    /// LDO lock sequence; cut A's path-B copy is left out).
+    fn set_channel_rf_c(&self, ch: u8) -> bool {
+        let band5 = (ch > 14) as u32;
+        for path in 0..2 {
+            for reg in [RR_CFGCH, RR_CFGCH_V1] {
+                let old = self.rf_r(path, reg, RFREG_MASK);
+                if old == u32::MAX {
+                    continue;
+                }
+                let v = old & !(0x3 << 16 | 0x3 << 8 | 0xFF) | ch as u32 | band5 << 16 | band5 << 8;
+                self.rf_w(path, reg, RFREG_MASK, v);
+                udelay(self, 100);
+            }
+        }
+        for path in 0..2 {
+            for reg in [RR_CFGCH, RR_CFGCH_V1] {
+                self.rf_w(path, reg, 0x3 << 10, 3);
+            }
+            self.bb_mask(0xC0D4 | (path << 8), 0x3 << 26, 3);
+            self.bb_mask(0xC0D8 | (path << 8), 0xF << 5, 0xF);
+        }
+        for path in 0..2 {
+            self.rf_w(path, RR_LUTWE2, bit(2), 1);
+            self.rf_w(path, RR_LUTWA, 0x1F, 0xA);
+            self.rf_w(path, RR_LUTWD0, 0x3F, 0x1B);
+            self.rf_w(path, RR_LUTWE2, bit(2), 0);
+        }
+        true
     }
 
     /// rtw8852b_set_channel_rf for a 20 MHz channel: RF 0x18 of both paths
@@ -347,8 +970,22 @@ impl Chip {
         let txen = self.r.read16(CTN_TXEN);
         self.r.write16(CTN_TXEN, 0);
         self.set_channel_mac(ch);
-        self.set_channel_bb(ch);
-        let locked = self.set_channel_rf(ch);
+        let locked = if self.a {
+            self.set_channel_bb_a(ch);
+            true
+        } else if self.b1 {
+            self.set_channel_b1(ch)
+        } else if self.c {
+            self.set_channel_bb_c(ch);
+            self.set_channel_rf_c(ch)
+        } else {
+            self.set_channel_bb(ch);
+            if self.bt {
+                self.set_channel_rf_lck(ch)
+            } else {
+                self.set_channel_rf(ch)
+            }
+        };
         self.r.write16(CTN_TXEN, txen);
         (self.rf_r(0, RR_CFGCH, RFREG_MASK), locked)
     }

@@ -1,0 +1,288 @@
+windows.ui: Windows.UI.Internal.Input.InputSite, where the input of a composition input
+sink arrives. The Windows App SDK's input manager asks for the site of its sink, and
+the program ends without one: PowerToys' settings. It then asks for the site's ActivationConfigurationInputObject. What it
+calls on them is in the log.
+
+diff --git a/dlls/windows.ui/Makefile.in b/dlls/windows.ui/Makefile.in
+--- a/dlls/windows.ui/Makefile.in
++++ b/dlls/windows.ui/Makefile.in
+@@ -7,6 +7,7 @@
+ 	color.c \
+ 	corewindow.c \
+ 	inputpane.c \
++	inputsite.c \
+ 	keyboardcapabilities.c \
+ 	main.c \
+ 	uisettings.c \
+diff --git a/dlls/windows.ui/classes.idl b/dlls/windows.ui/classes.idl
+--- a/dlls/windows.ui/classes.idl
++++ b/dlls/windows.ui/classes.idl
+@@ -38,3 +38,46 @@
+ #include "windows.ui.core.idl"
+ #include "windows.ui.input.idl"
+ #include "windows.ui.viewmanagement.idl"
++
++/* no public description */
++namespace Windows.UI.Internal.Input
++{
++    interface IActivationConfigurationInputObjectStatics;
++    interface IInputSiteStatics;
++    runtimeclass ActivationConfigurationInputObject;
++    runtimeclass InputSite;
++
++    [
++        exclusiveto(Windows.UI.Internal.Input.ActivationConfigurationInputObject),
++        uuid(4d239005-3c2a-41b1-9022-536bb9cf93b1)
++    ]
++    interface IActivationConfigurationInputObjectStatics : IInspectable
++    {
++    }
++
++    [
++        exclusiveto(Windows.UI.Internal.Input.InputSite),
++        uuid(3b3e3dcf-f20f-4a83-9bf2-7684cde07861)
++    ]
++    interface IInputSiteStatics : IInspectable
++    {
++    }
++
++    [
++        marshaling_behavior(agile),
++        static(Windows.UI.Internal.Input.IInputSiteStatics, Windows.Foundation.UniversalApiContract, 1.0),
++        threading(both)
++    ]
++    runtimeclass InputSite
++    {
++    }
++
++    [
++        marshaling_behavior(agile),
++        static(Windows.UI.Internal.Input.IActivationConfigurationInputObjectStatics, Windows.Foundation.UniversalApiContract, 1.0),
++        threading(both)
++    ]
++    runtimeclass ActivationConfigurationInputObject
++    {
++    }
++}
+diff --git a/dlls/windows.ui/inputsite.c b/dlls/windows.ui/inputsite.c
+new file mode 100644
+--- /dev/null
++++ b/dlls/windows.ui/inputsite.c
+@@ -0,0 +1,192 @@
++/* WinRT Windows.UI.Internal.Input.InputSite
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Lesser General Public
++ * License as published by the Free Software Foundation; either
++ * version 2.1 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Lesser General Public License for more details.
++ *
++ * You should have received a copy of the GNU Lesser General Public
++ * License along with this library; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
++ */
++
++#include "private.h"
++#include "wine/debug.h"
++
++WINE_DEFAULT_DEBUG_CHANNEL(ui);
++
++/* Where a composition input sink's input arrives. The class has no public
++ * description: Microsoft.InputStateManager asks for the site of the sink it made
++ * and gives up without one, and then for the object of that site that says when
++ * input activates its window. What it calls on them is said in the log, and works. */
++
++struct input_site
++{
++    IUnknown IUnknown_iface;
++    LONG refcount;
++    BOOL statics;
++    GUID iid;
++};
++
++static HRESULT input_site_create( BOOL statics, const GUID *iid, void **out );
++
++static struct input_site *impl_from_IUnknown( IUnknown *iface )
++{
++    return CONTAINING_RECORD( iface, struct input_site, IUnknown_iface );
++}
++
++static HRESULT STDMETHODCALLTYPE input_site_QueryInterface( IUnknown *iface, REFIID iid, void **out )
++{
++    struct input_site *site = impl_from_IUnknown( iface );
++
++    if (IsEqualGUID( iid, &IID_IUnknown ) || IsEqualGUID( iid, &IID_IInspectable ) || IsEqualGUID( iid, &IID_IAgileObject )
++            || IsEqualGUID( iid, &site->iid ))
++    {
++        IUnknown_AddRef( iface );
++        *out = iface;
++        return S_OK;
++    }
++    *out = NULL;
++    if (IsEqualGUID( iid, &IID_IMarshal ) || site->statics) return E_NOINTERFACE;
++
++    FIXME( "%s of the site.\n", debugstr_guid( iid ));
++    return input_site_create( FALSE, iid, out );
++}
++
++static ULONG STDMETHODCALLTYPE input_site_AddRef( IUnknown *iface )
++{
++    return InterlockedIncrement( &impl_from_IUnknown( iface )->refcount );
++}
++
++static ULONG STDMETHODCALLTYPE input_site_Release( IUnknown *iface )
++{
++    struct input_site *site = impl_from_IUnknown( iface );
++    ULONG refcount = InterlockedDecrement( &site->refcount );
++
++    if (!refcount) free( site );
++    return refcount;
++}
++
++static BOOL is_empty_out( ULONG_PTR arg )
++{
++    return arg >= 0x10000 && !(arg & 7) && !IsBadWritePtr( (void *)arg, sizeof(void *) ) && !*(void **)arg;
++}
++
++static HRESULT input_site_call( IUnknown *iface, unsigned int method, const ULONG_PTR *args )
++{
++    struct input_site *site = impl_from_IUnknown( iface );
++    unsigned int i;
++
++    FIXME( "%s %s method %u (%#Ix, %#Ix, %#Ix, %#Ix, %#Ix).\n", site->statics ? "statics" : "site",
++           debugstr_guid( &site->iid ), method, args[0], args[1], args[2], args[3], args[4] );
++
++    if (!site->statics) return S_OK;
++    /* the sink or the site, then where the object goes */
++    for (i = 1; i < 3; i++) if (is_empty_out( args[i] )) return input_site_create( FALSE, &IID_IUnknown, (void **)args[i] );
++    return E_NOTIMPL;
++}
++
++#define METHODS \
++    METHOD(3) METHOD(4) METHOD(5) METHOD(6) METHOD(7) METHOD(8) METHOD(9) METHOD(10) \
++    METHOD(11) METHOD(12) METHOD(13) METHOD(14) METHOD(15) METHOD(16) METHOD(17) METHOD(18) \
++    METHOD(19) METHOD(20) METHOD(21) METHOD(22) METHOD(23) METHOD(24) METHOD(25) METHOD(26) \
++    METHOD(27) METHOD(28) METHOD(29) METHOD(30) METHOD(31) METHOD(32) METHOD(33) METHOD(34) \
++    METHOD(35) METHOD(36) METHOD(37) METHOD(38) METHOD(39) METHOD(40)
++
++#define METHOD(n) \
++static HRESULT STDMETHODCALLTYPE input_site_method_##n( IUnknown *iface, ULONG_PTR a, ULONG_PTR b, \
++                                                        ULONG_PTR c, ULONG_PTR d, ULONG_PTR e ) \
++{ \
++    const ULONG_PTR args[] = {a, b, c, d, e}; \
++    return input_site_call( iface, n, args ); \
++}
++METHODS
++#undef METHOD
++
++static const void *input_site_vtbl[] =
++{
++    input_site_QueryInterface,
++    input_site_AddRef,
++    input_site_Release,
++#define METHOD(n) input_site_method_##n,
++    METHODS
++#undef METHOD
++};
++
++static HRESULT input_site_create( BOOL statics, const GUID *iid, void **out )
++{
++    struct input_site *site;
++
++    if (!(site = calloc( 1, sizeof(*site) ))) return E_OUTOFMEMORY;
++    site->IUnknown_iface.lpVtbl = (const IUnknownVtbl *)input_site_vtbl;
++    site->refcount = 1;
++    site->statics = statics;
++    site->iid = *iid;
++    *out = &site->IUnknown_iface;
++    return S_OK;
++}
++
++static HRESULT WINAPI factory_QueryInterface( IActivationFactory *iface, REFIID iid, void **out )
++{
++    TRACE( "iface %p, iid %s, out %p.\n", iface, debugstr_guid( iid ), out );
++
++    if (IsEqualGUID( iid, &IID_IUnknown ) || IsEqualGUID( iid, &IID_IInspectable )
++            || IsEqualGUID( iid, &IID_IAgileObject ) || IsEqualGUID( iid, &IID_IActivationFactory ))
++    {
++        *out = iface;
++        return S_OK;
++    }
++    *out = NULL;
++    if (IsEqualGUID( iid, &IID_IMarshal )) return E_NOINTERFACE;
++    FIXME( "%s of the class.\n", debugstr_guid( iid ));
++    return input_site_create( TRUE, iid, out );
++}
++
++static ULONG WINAPI factory_AddRef( IActivationFactory *iface )
++{
++    return 2;
++}
++
++static ULONG WINAPI factory_Release( IActivationFactory *iface )
++{
++    return 1;
++}
++
++static HRESULT WINAPI factory_GetIids( IActivationFactory *iface, ULONG *iid_count, IID **iids )
++{
++    return E_NOTIMPL;
++}
++
++static HRESULT WINAPI factory_GetRuntimeClassName( IActivationFactory *iface, HSTRING *class_name )
++{
++    return E_NOTIMPL;
++}
++
++static HRESULT WINAPI factory_GetTrustLevel( IActivationFactory *iface, TrustLevel *trust_level )
++{
++    return E_NOTIMPL;
++}
++
++static HRESULT WINAPI factory_ActivateInstance( IActivationFactory *iface, IInspectable **instance )
++{
++    return E_NOTIMPL;
++}
++
++static const struct IActivationFactoryVtbl factory_vtbl =
++{
++    factory_QueryInterface,
++    factory_AddRef,
++    factory_Release,
++    factory_GetIids,
++    factory_GetRuntimeClassName,
++    factory_GetTrustLevel,
++    factory_ActivateInstance,
++};
++
++static IActivationFactory inputsite_statics = {&factory_vtbl};
++IActivationFactory *inputsite_factory = &inputsite_statics;
+diff --git a/dlls/windows.ui/main.c b/dlls/windows.ui/main.c
+--- a/dlls/windows.ui/main.c
++++ b/dlls/windows.ui/main.c
+@@ -62,6 +62,10 @@
+     if (!wcscmp( buffer, RuntimeClass_Windows_Devices_Input_KeyboardCapabilities ))
+         IActivationFactory_QueryInterface( keyboardcapabilities_factory, &IID_IActivationFactory, (void **)factory );
+ 
++    if (!wcscmp( buffer, L"Windows.UI.Internal.Input.InputSite" )
++            || !wcscmp( buffer, L"Windows.UI.Internal.Input.ActivationConfigurationInputObject" ))
++        IActivationFactory_QueryInterface( inputsite_factory, &IID_IActivationFactory, (void **)factory );
++
+     if (*factory) return S_OK;
+     return CLASS_E_CLASSNOTAVAILABLE;
+ }
+diff --git a/dlls/windows.ui/private.h b/dlls/windows.ui/private.h
+--- a/dlls/windows.ui/private.h
++++ b/dlls/windows.ui/private.h
+@@ -46,6 +46,7 @@
+ extern IActivationFactory *uisettings_factory;
+ extern IActivationFactory *uiviewsettings_factory;
+ extern IActivationFactory *inputpane_factory;
++extern IActivationFactory *inputsite_factory;
+ extern IActivationFactory *corewindow_factory;
+ extern IActivationFactory *keyboardcapabilities_factory;
+ 

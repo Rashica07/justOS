@@ -1,0 +1,44 @@
+Firmware for Realtek PCIe cards (RTL8821CE, RTL8822BE, RTL8822CE,
+802.11ac; RTL8723DE, 802.11n; USB RTL8811AU/8821AU/8812AU/8814AU, RTL8188EU), loaded by the
+rtw88 driver (system/drivers/rtw88).
+
+Source: linux-firmware, https://gitlab.com/kernel-firmware/linux-firmware
+Branch: main, fetched 2026-12-16. Files not modified.
+Licence: LICENCE.rtlwifi-firmware.txt (LICENSES/ upstream)
+
+File: rtw88/rtw8821c_fw.bin
+  sha256 2ef409bc418549fcf294061dd0cae1fc22fd9da79b60524950b25de18732f3f0
+
+File: rtw88/rtw8822c_fw.bin
+  sha256 3deecb31210986d98cdbfb000391e08d602a6eee4ffc883969faa2b907ab03ba
+
+File: rtw88/rtw8822b_fw.bin
+  sha256 a72da690597bfa99d8eb6fc2ab090d18d8ad92ac2befd35db1c9e3662d8d8418
+
+File: rtw88/rtw8723d_fw.bin (version 48, added 2026-12-19)
+  sha256 9c64e079815a333a3f7b731be7cc0be65206ebc883891659dc8ff5ed36a5e2f5
+
+File: rtw88/rtw8821a_fw.bin (version 42, added 2026-12-24)
+  sha256 4693ece655044d96f81bd3f3e8db14dc352b493219c4fd0a75788a6fbd9eac3c
+
+File: rtw88/rtw8812a_fw.bin (version 52, added 2026-12-24)
+  sha256 abdcca4e8bf76ebfba23d433de310ffefebd0ff9d01990639d4cd9602b32b71a
+
+File: rtw88/rtw8814a_fw.bin (version 33, added 2026-12-24)
+  sha256 aa6bf9d62b2d2d8a37254fd6d917ba2839888cdedc21850d4481874cb1d3d7cb
+
+File: rtw88/rtl8188eufw.bin (upstream rtlwifi/rtl8188eufw.bin, version 28,
+added 2026-12-24)
+  sha256 2ff74315287529dec2e50eb57d6e0c97d2116f28ae166773ccdf93b6360000c4
+
+File: rtw88/rtl8192cufw_A.bin (upstream rtlwifi/rtl8192cufw_A.bin,
+added 2026-12-24)
+  sha256 32846065b017c8b1d2d448e8c0ea2f5e741424809be49f2c6a6261339cd0b0cf
+
+File: rtw88/rtl8192cufw_B.bin (upstream rtlwifi/rtl8192cufw_B.bin,
+added 2026-12-24)
+  sha256 479e5e6732b0e07cfcab4cc190b8c30465c0b7f8c0ed22d742bedd4412cbcf2a
+
+File: rtw88/rtl8192cufw_TMSC.bin (upstream rtlwifi/rtl8192cufw_TMSC.bin,
+added 2026-12-24)
+  sha256 c083f2db36ef33d0ffffc979aba1d40f55fa9dc38dce50f26e0108a21c080286

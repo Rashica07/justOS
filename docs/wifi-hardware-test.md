@@ -1,13 +1,24 @@
 # Prova del Wi-Fi su hardware reale
 
-`make test-wifi` verifica la stazione Wi-Fi del kernel con access point simulati; non inizializza la scheda PCIe vera. I driver `iwlwifi` e `rtw8852be` hanno log per ogni fase, ma non sono ancora stati verificati su schede reali. Questa procedura raccoglie i dati che servono per capire sia un avvio riuscito sia il primo passo che si ferma.
+`make test-wifi` verifica la stazione Wi-Fi del kernel con access point simulati; non inizializza la scheda PCIe vera. I driver `iwlwifi`, `rtw88`, `rtw8852be`, `mt7921e`, `ath10k`, `ath11k` e `brcmfmac` hanno log per ogni fase, ma non sono ancora stati verificati su schede reali. Questa procedura raccoglie i dati che servono per capire sia un avvio riuscito sia il primo passo che si ferma.
 
 ## Schede coperte dai driver
 
-- **Intel `iwlwifi`**: AX200, AX201, AX210 e AX211, incluse le varianti CNVi/Killer elencate in `system/drivers/iwlwifi/README.md`.
-- **Realtek `rtw8852be`**: RTL8852BE, PCI `10ec:b852` e `10ec:b85b`.
+- **Intel `iwlwifi`**: AX200, AX201, AX210, AX211 e BE200, incluse le varianti CNVi/Killer elencate in `system/drivers/iwlwifi/README.md`; e, con il firmware vecchio (`radio1.rs`), 7260, 3160, 7265, 3165, 3168, 8260, 8265, 9260 e 9560. Gli ID sono in `system/drivers/iwlwifi/driver.manifest`.
+- **Realtek `rtw8852be`**: RTL8852BE, PCI `10ec:b852` e `10ec:b85b`; RTL8852CE, `10ec:c852`; RTL8852AE, `10ec:8852` e `10ec:a85a`; RTL8851BE, `10ec:b851`; RTL8852BE-VT (RTL8852BT), `10ec:b520`.
+- **Realtek `rtw88`**: RTL8821CE (`10ec:b821`, `10ec:c821`), RTL8822BE (`10ec:b822`), RTL8822CE (`10ec:c822`, `10ec:c82f`) e RTL8723DE (`10ec:d723`); chiavette USB RTL8821CU/RTL8811CU, RTL8822BU, RTL8822CU, RTL8723DU, RTL8821AU/RTL8811AU, RTL8812AU, RTL8814AU, RTL8188EU e RTL8192CU/RTL8188CUS (queste due solo a 2,4 GHz), le ultime cinque famiglie con inizializzazione e calibrazione proprie (gli ID sono in `system/drivers/rtw88/driver.manifest`). Una chiavetta che si presenta come CD-ROM (`0bda:1a2b`) viene espulsa da `usbstorage` e dovrebbe tornare come scheda Wi-Fi (provato solo su una chiavetta emulata, `make test-modeswitch`): riporta se non succede.
+- **Realtek `rtw8922ae`**: RTL8922AE, `10ec:8922` e `10ec:892b`. Le calibrazioni della radio le fa il firmware e nessuno le ha viste riuscire: riporta le righe `calibration …` e `N of 6 calibration steps`. Interessano il registro (`rtw8922ae: stage N`: l'ultima riga dice fin dove è arrivato, `stage 15` quanti frame ha sentito) e se la scansione trova reti.
+- **MediaTek `mt7921e`**: MT7921 (`14c3:7961`, `14c3:0608`), MT7922 (`14c3:7922`, `14c3:0616`), MT7920 (`14c3:7920`) e MT7925 (`14c3:7925`, `14c3:0717`); chiavette USB MT7921U (`0e8d:7961`, `3574:6211`, `0846:9060`, `0846:9065`, `35bc:0107`) e MT7925U (`0e8d:7925`, `0846:9050`, `0846:9072`).
+- **MediaTek `mt76x2u`**: chiavette MT7612U, MT7632U e MT7662U (`0e8d:7612`, `0e8d:7632`, `0b05:1833`, `0846:9053`, `2357:0137`, gli altri in `system/drivers/mt76x2u/driver.manifest`) e schede PCI Express MT7612E, MT7662E e MT7602E (`14c3:7612`, `14c3:7662`, `14c3:7602`). Scritto senza l'hardware: interessano l'ultima riga `mt76x2u: stage N` e le righe `a calibration did not finish`.
+- **Intel `iwn`**: WiFi Link 5100 (`8086:4232`, `8086:4237`) e 5300 (`8086:4235`, `8086:4236`), solo 2,4 GHz; il completamento atteso è `stage 5`. Il firmware parte prima di `stage 4`: la riga da cercare è `the firmware runs`. Se il firmware si ferma compare `firmware error log`: riportala intera. La 5100 `8086:4232` funziona su un Dell Inspiron 1750; le altre non sono provate.
+- **Atheros `ath9k`**: AR9285 (`168c:002b`), AR9287 (`168c:002e`), AR9485 (`168c:0032`), AR9462 (`168c:0034`) e AR9565 (`168c:0036`), solo 2,4 GHz e senza firmware; il completamento atteso è `stage 5`.
+- **Qualcomm Atheros `ath10k`**: QCA6174 e QCA6164 (`168c:003e`, `168c:0041`) e QCA9377 (`168c:0042`).
+- **Qualcomm `ath11k`**: QCA6390 (`17cb:1101`) e WCN6855 (`17cb:1103`). A differenza degli altri non ha girato nemmeno su un modello: è probabile che si fermi a una delle prime fasi, e la riga con il motivo è il dato che serve.
+- **Broadcom `brcmfmac`**: BCM43602 (MacBook Pro 2015), 4350, 4356, 4358, 43570, 4366, 4371 (`14e4:`, id nel README del driver). Ha girato solo con una scheda simulata; il firmware vero non è mai stato avviato, quindi le fasi 2 e 3 sono le prime da guardare.
 
-Le schede Wi-Fi USB e gli altri modelli non sono coperti da questi due driver.
+Gli altri modelli non sono coperti. QCN9074 (`17cb:1104`) è riconosciuta e rifiutata.
+
+Limiti noti, da non segnalare come guasti: tutti i driver tranne `brcmfmac` usano al più il Wi-Fi 4 (802.11n) a 20 MHz con l'aggregazione, 144 Mb/s nominali (niente velocità Wi-Fi 5/6 né canali larghi; con `brcmfmac` velocità e canali li sceglie il firmware della scheda), niente canali DFS né 6 GHz; `rtw8852be` non fa le calibrazioni della radio e non carica le tabelle della potenza, quindi portata e segnale possono essere scarsi; `ath10k` può non far passare i dati cifrati se il firmware non ha la modalità raw. Tra i driver Wi-Fi solo `iwn` segue la sospensione (mai provata su hardware): con gli altri `suspend check` lo dice e il computer non si sospende.
 
 ## 1. Avvio e identificazione
 
@@ -31,7 +42,15 @@ Il dettaglio mostra vendor/device PCI, subsystem, revisione e driver associato. 
 log 200
 ```
 
-Cerca i prefissi `iwlwifi:` o `rtw8852be:`. Il completamento atteso è `stage 10: Wi-Fi radio ... registered` per Intel e `stage 20: Wi-Fi radio ... registered` per Realtek. Se il driver si ferma prima, conserva anche le righe `stage N failed` e quelle immediatamente precedenti. `wifi status` indica se è stata registrata una radio fisica; una radio simulata viene descritta come `test radio over net<N>`.
+Cerca i prefissi `iwlwifi:`, `iwn:`, `rtw88:`, `rtw8852be:`, `mt7921e:`, `mt76x2u:`, `ath9k:`, `ath10k:`, `ath11k:` o `brcmfmac:`. Il completamento atteso è `stage 6: Wi-Fi radio ... registered` per `brcmfmac`, `stage 10: Wi-Fi radio ... registered` per Intel e `stage 20: Wi-Fi radio ... registered` per `rtw8852be`, `stage 9: Wi-Fi radio ... registered` per `rtw88`, `mt7921e` e `ath10k`, `stage 8: Wi-Fi radio ... registered` per `ath11k`. Se il driver si ferma prima, conserva anche le righe `stage N failed` e quelle immediatamente precedenti. `wifi status` indica se è stata registrata una radio fisica; una radio simulata viene descritta come `test radio over net<N>`.
+
+Altre righe utili da riportare:
+
+- `the firmware or the card failed; the radio is off until the computer restarts` (Intel): il firmware si è fermato. Il driver non lo riavvia: riporta le righe precedenti e riavvia.
+- `could not start the device`: il driver ha rinunciato; la scheda viene fermata e non scrive più in memoria.
+- La riga `radio: … frames received, … sent (… reported failed)` esce ogni minuto: copiane due o tre durante la prova.
+
+Se il computer ha due radio (per esempio la scheda interna e una chiavetta), prova anche con entrambe: nel registro ognuna deve avere la sua riga `Wi-Fi radio … registered`. `wifi status` ne mostra una sola, quella in uso.
 
 ## 2. Prova di scansione e connessione
 
@@ -58,6 +77,8 @@ fetch https://example.com/
 ```
 
 Annota se ogni comando riesce, fallisce o non è stato provato. Se il test iniziale riesce, un secondo tentativo su 5 GHz può usare un canale non-DFS supportato (36–48 o 149–165). I canali DFS e i 6 GHz sono fuori dal supporto descritto dai driver.
+
+Per la stabilità, lascia la connessione attiva almeno 15 minuti e scarica un file di qualche decina di MB. Poi prova `wifi disconnect` e una nuova connessione, una password sbagliata seguita da quella giusta, e l'access point spento e riacceso.
 
 ## 3. Dati da riportare
 

@@ -304,7 +304,7 @@ impl TextEdit {
                 Some((d, n)) => (String::from(d), String::from(n)),
                 None => (String::from("sys:/home/Documenti"), p.clone()),
             },
-            None => (String::from("sys:/home/Documenti"), String::from("Senza titolo.txt")),
+            None => (String::from("sys:/home/Documenti"), justlang::tr("Senza titolo.txt").into_owned()),
         };
         self.picker = Some(Picker::save(&dir, &name));
     }
@@ -735,9 +735,9 @@ impl TextEdit {
         let lines = self.area.line_count();
         let left = format!(
             "Riga {line}, colonna {col} · {words} {} · {chars} {} · {lines} {}",
-            if words == 1 { "parola" } else { "parole" },
-            if chars == 1 { "carattere" } else { "caratteri" },
-            if lines == 1 { "riga" } else { "righe" }
+            justlang::tr(if words == 1 { "parola" } else { "parole" }),
+            justlang::tr(if chars == 1 { "carattere" } else { "caratteri" }),
+            justlang::tr(if lines == 1 { "riga" } else { "righe" })
         );
         let (right, color, attention) = if !self.note.is_empty() {
             (self.note.clone(), if self.note_warning { ui::WARNING } else { ui::text_dim() }, self.note_warning)
@@ -1132,7 +1132,7 @@ impl App for TextEdit {
                         let _ = fs::make_dir(&d);
                     }
                 }
-                let path = free_name(dir, "Senza titolo", "txt");
+                let path = free_name(dir, &justlang::tr("Senza titolo"), "txt");
                 self.save_to(&path);
                 super::super::notify(
                     "Editor di testo",

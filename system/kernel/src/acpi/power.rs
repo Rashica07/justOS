@@ -296,7 +296,7 @@ pub(super) fn poll(aml: &mut Aml, d: &mut Devices, now: u64) {
                 d.hot += 1;
                 crate::warn!("acpi", "{} is at {}.{} °C, above its critical {} °C", t.path, t.temp / 10, t.temp % 10, t.critical.unwrap_or(0) / 10);
                 if d.hot >= 3 {
-                    crate::gui::notify("Temperatura critica", "Il computer è troppo caldo: si spegne per proteggersi.", "monitor");
+                    crate::gui::notify("Temperatura critica", "Il computer è troppo caldo: si spegne per proteggersi.", "activity");
                     super::request_power_off("critical temperature");
                 }
             }
@@ -316,13 +316,13 @@ fn check_battery(d: &mut Devices) {
     if (critical || pct <= 2) && d.warned < 3 {
         d.warned = 3;
         crate::warn!("acpi", "battery critically low ({pct}%): turning off");
-        crate::gui::notify("Batteria scarica", "La batteria è quasi vuota: il computer si spegne.", "about");
+        crate::gui::notify("Batteria scarica", "La batteria è quasi vuota: il computer si spegne.", "info");
         super::request_power_off("battery empty");
     } else if pct <= 5 && d.warned < 2 {
         d.warned = 2;
-        crate::gui::notify("Batteria quasi scarica", &alloc::format!("Resta il {pct}%: collega l'alimentatore."), "about");
+        crate::gui::notify("Batteria quasi scarica", &alloc::format!("Resta il {pct}%: collega l'alimentatore."), "info");
     } else if pct <= 10 && d.warned < 1 {
         d.warned = 1;
-        crate::gui::notify("Batteria in esaurimento", &alloc::format!("Resta il {pct}% della carica."), "about");
+        crate::gui::notify("Batteria in esaurimento", &alloc::format!("Resta il {pct}% della carica."), "info");
     }
 }

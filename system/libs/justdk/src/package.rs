@@ -3,21 +3,25 @@
 //! ```text
 //! offset  size  field
 //!      0     8  magic "JUSTDRVP"
-//!      8     4  format version (1)
+//!      8     4  format version (1; 2 when the module is compressed)
 //!     12     4  driver ABI version the module was built for
 //!     16     4  manifest offset      20  4  manifest length
 //!     24     4  module offset        28  4  module length
 //!     32     4  CRC-32 of every byte after the header
-//!     36     4  reserved (0)
+//!     36     4  version 2: length of the module once inflated; version 1: 0
 //!     40        manifest (UTF-8), module (ELF64 position-independent image)
 //! ```
-//! All integers are little-endian.
+//! All integers are little-endian. In version 2 the module is a raw DEFLATE
+//! stream: `justtool image` packs the drivers that come with the system so,
+//! for the room they take next to the kernel. The manifest stays readable.
 
 use crate::crc32;
 use crate::manifest::Manifest;
 
 pub const MAGIC: &[u8; 8] = b"JUSTDRVP";
 pub const FORMAT_VERSION: u32 = 1;
+/// The module is compressed.
+pub const FORMAT_DEFLATED: u32 = 2;
 pub const HEADER_SIZE: usize = 40;
 
 /// A validated view over the bytes of a driver package.
@@ -25,7 +29,10 @@ pub const HEADER_SIZE: usize = 40;
 pub struct Package<'a> {
     pub abi_version: u32,
     pub manifest: Manifest<'a>,
+    /// The ELF image, or its DEFLATE stream when `inflated` is set.
     pub module: &'a [u8],
+    /// The length of the ELF image when `module` is compressed.
+    pub inflated: Option<usize>,
 }
 
 fn le32(b: &[u8], at: usize) -> u32 {
@@ -38,9 +45,11 @@ impl<'a> Package<'a> {
         if bytes.len() < HEADER_SIZE || &bytes[..8] != MAGIC {
             return Err("not a driver package");
         }
-        if le32(bytes, 8) != FORMAT_VERSION {
-            return Err("unsupported package format");
-        }
+        let inflated = match le32(bytes, 8) {
+            FORMAT_VERSION => None,
+            FORMAT_DEFLATED => Some(le32(bytes, 36) as usize),
+            _ => return Err("unsupported package format"),
+        };
         let abi_version = le32(bytes, 12);
         let range = |off: usize, len: usize| -> Result<&'a [u8], &'static str> {
             let end = off.checked_add(len).ok_or("corrupt package")?;
@@ -56,10 +65,10 @@ impl<'a> Package<'a> {
         }
         let text = core::str::from_utf8(manifest).map_err(|_| "manifest is not UTF-8")?;
         let manifest = Manifest::parse(text)?;
-        if module.len() < 4 || &module[..4] != b"\x7fELF" {
+        if inflated.is_none() && (module.len() < 4 || &module[..4] != b"\x7fELF") {
             return Err("package module is not an ELF image");
         }
-        Ok(Package { abi_version, manifest, module })
+        Ok(Package { abi_version, manifest, module, inflated })
     }
 }
 
@@ -70,15 +79,26 @@ pub fn packed_size(manifest: &str, module: &[u8]) -> usize {
 
 /// Builds a package into `out`, which must be exactly [`packed_size`] bytes.
 pub fn write(out: &mut [u8], abi_version: u32, manifest: &str, module: &[u8]) {
+    fill(out, abi_version, manifest, module, None);
+}
+
+/// Like [`write`], with `module` compressed already (raw DEFLATE) from
+/// `inflated` bytes.
+pub fn write_deflated(out: &mut [u8], abi_version: u32, manifest: &str, module: &[u8], inflated: usize) {
+    fill(out, abi_version, manifest, module, Some(inflated as u32));
+}
+
+fn fill(out: &mut [u8], abi_version: u32, manifest: &str, module: &[u8], inflated: Option<u32>) {
     assert_eq!(out.len(), packed_size(manifest, module));
     let m_off = HEADER_SIZE;
     let i_off = m_off + manifest.len();
     out[..8].copy_from_slice(MAGIC);
-    let fields = [FORMAT_VERSION, abi_version, m_off as u32, manifest.len() as u32, i_off as u32, module.len() as u32];
+    let format = if inflated.is_some() { FORMAT_DEFLATED } else { FORMAT_VERSION };
+    let fields = [format, abi_version, m_off as u32, manifest.len() as u32, i_off as u32, module.len() as u32];
     for (i, v) in fields.iter().enumerate() {
         out[8 + i * 4..12 + i * 4].copy_from_slice(&v.to_le_bytes());
     }
-    out[36..40].copy_from_slice(&0u32.to_le_bytes());
+    out[36..40].copy_from_slice(&inflated.unwrap_or(0).to_le_bytes());
     out[m_off..i_off].copy_from_slice(manifest.as_bytes());
     out[i_off..].copy_from_slice(module);
     let crc = crc32::crc32(&out[HEADER_SIZE..]);
@@ -100,6 +120,19 @@ mod tests {
         assert_eq!(p.manifest.name(), "test");
         assert_eq!(p.module, module);
         buf[n - 1] ^= 1;
+        assert!(Package::parse(&buf[..n]).is_err());
+    }
+
+    #[test]
+    fn a_compressed_module_says_its_length() {
+        let manifest = "name = test\nversion = 1.0.0\n";
+        let mut buf = [0u8; 128];
+        let n = packed_size(manifest, b"xyz");
+        write_deflated(&mut buf[..n], 1, manifest, b"xyz", 4000);
+        let p = Package::parse(&buf[..n]).unwrap();
+        assert_eq!((p.module, p.inflated, p.manifest.name()), (&b"xyz"[..], Some(4000), "test"));
+        // Marked as not compressed, those bytes are no ELF image.
+        buf[8] = 1;
         assert!(Package::parse(&buf[..n]).is_err());
     }
 }

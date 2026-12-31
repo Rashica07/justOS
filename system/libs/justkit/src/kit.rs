@@ -188,6 +188,8 @@ pub struct Field<'s> {
     pub disabled: bool,
     /// Draw the caret (it blinks: the caller turns it on and off).
     pub caret: bool,
+    /// The whole text is selected (a field of one line).
+    pub selected: bool,
     /// Lines of a text area (1 or more).
     pub lines: i32,
     pub fill: Option<u32>,
@@ -255,15 +257,17 @@ impl<'a> Kit<'a> {
     /// Uppercase with letter spacing (captions, section titles).
     #[allow(clippy::too_many_arguments)]
     pub fn caps(&self, c: &mut Canvas, f: Font, x: i32, y: i32, s: &str, spacing: i32, color: u32) -> i32 {
-        text::draw_spaced(self.fonts, c, f, x, y, &text::upper(s), spacing, color)
+        text::draw_spaced(self.fonts, c, f, x, y, &text::upper(&justlang::tr(s)), spacing, color)
     }
 
     pub fn caps_width(&self, f: Font, s: &str, spacing: i32) -> i32 {
-        text::spaced_width(self.fonts, f, &text::upper(s), spacing)
+        text::spaced_width(self.fonts, f, &text::upper(&justlang::tr(s)), spacing)
     }
 
     /// `s` in lines of at most `max` units (its own line breaks kept).
     pub fn wrap(&self, f: Font, s: &str, max: i32) -> Vec<String> {
+        // Translated whole: a catalog's text may have line breaks.
+        let s = &*justlang::tr(s);
         let mut out = Vec::new();
         for para in s.split('\n') {
             if para.is_empty() {
@@ -617,7 +621,7 @@ impl<'a> Kit<'a> {
         let mid = r.y + r.h / 2;
         let mut x = r.x + ROW_PAD_X;
         if let Some(ch) = row.icon {
-            self.glyph(c, ch, 20, x, mid - 10, ROW_ICON);
+            self.glyph(c, ch, 20, x, mid - 10, row_icon());
             x += 20 + 14;
         }
         let end = r.right() - ROW_PAD_X - reserve;
@@ -782,7 +786,9 @@ impl<'a> Kit<'a> {
         let old = c.clip();
         c.set_clip(inner.intersect(&old));
         if f.kind == FieldKind::Code {
-            let (s, color) = if shown.is_empty() { (f.placeholder, fg(40)) } else { (shown, ink) };
+            let (s, color) = if shown.is_empty() { (f.placeholder, faint()) } else { (shown, ink) };
+            // What was typed is drawn as it is, untranslated.
+            let _raw = (!shown.is_empty()).then(justlang::Raw::begin);
             let w = text::spaced_width(self.fonts, font, s, 7);
             let x = inner.x + (inner.w - w) / 2;
             text::draw_spaced(self.fonts, c, font, x, top, s, 7, color);
@@ -791,10 +797,11 @@ impl<'a> Kit<'a> {
                 c.fill(Rect::new(cx, top + 4, 2, line - 8), text());
             }
         } else if lines > 1 {
-            let wrapped = if shown.is_empty() { Vec::new() } else { self.wrap(font, shown, inner.w) };
+            let wrapped = if shown.is_empty() { Vec::new() } else { justlang::raw(|| self.wrap(font, shown, inner.w)) };
             if wrapped.is_empty() {
-                self.text(c, font, inner.x, top, f.placeholder, fg(40));
+                self.text(c, font, inner.x, top, f.placeholder, faint());
             }
+            let _raw = justlang::Raw::begin();
             // The last lines when there are more than fit.
             let skip = wrapped.len().saturating_sub(lines as usize);
             let mut y = top;
@@ -804,22 +811,27 @@ impl<'a> Kit<'a> {
             }
             if f.focused && f.caret {
                 let (cx, cy) = match wrapped.last() {
-                    Some(l) => (inner.x + self.width(font, l) + 1, y - line),
+                    Some(l) => (inner.x + self.fonts.caret(font, l, l.len()) + 1, y - line),
                     None => (inner.x, top),
                 };
                 c.fill(Rect::new(cx, cy + 2, 1, line - 4), text());
             }
         } else {
-            let w = self.width(font, shown);
-            // The end of a long text stays in sight while typing.
-            let x = if w > inner.w - 2 { inner.right() - 2 - w } else { inner.x };
+            let w = justlang::raw(|| self.width(font, shown));
+            // The end of a long text stays in sight while typing (the left
+            // end already, for one from right to left).
+            let end = justlang::raw(|| self.fonts.caret(font, shown, shown.len()));
+            let x = if w > inner.w - 2 && end > 0 { inner.right() - 2 - w } else { inner.x };
             if shown.is_empty() {
-                self.text(c, font, inner.x, top, f.placeholder, fg(40));
+                self.text(c, font, inner.x, top, f.placeholder, faint());
             } else {
-                self.text(c, font, x, top, shown, ink);
+                if f.focused && f.selected {
+                    c.fill_round(Rect::new(x - 2, top, w + 4, line), 4, fg(25));
+                }
+                justlang::raw(|| self.text(c, font, x, top, shown, ink));
             }
             if f.focused && f.caret {
-                c.fill(Rect::new(x + w + 1, top + 2, 1, line - 4), text());
+                c.fill(Rect::new(x + if end == w { w + 1 } else { end }, top + 2, 1, line - 4), text());
             }
         }
         c.set_clip(old);
@@ -973,7 +985,7 @@ impl<'a> Kit<'a> {
         let cx = x + w / 2;
         self.hline(c, x, mid, (cx - half - x).max(0), color);
         self.hline(c, cx + half, mid, (x + w - cx - half).max(0), color);
-        self.caps(c, f, cx - lw / 2, mid - self.line(f) / 2, label, 1, fg(40));
+        self.caps(c, f, cx - lw / 2, mid - self.line(f) / 2, label, 1, faint());
         h
     }
 
@@ -1098,7 +1110,7 @@ impl<'a> Kit<'a> {
         let top = mid - block / 2;
         self.text_fit(c, nf, x, top + self.line(nf) / 2, right - x, name, text());
         if let Some(m) = mail {
-            self.text_fit(c, mf, x, top + self.line(nf) + self.line(mf) / 2, right - x, m, fg(55));
+            self.text_fit(c, mf, x, top + self.line(nf) + self.line(mf) / 2, right - x, m, faint());
         }
     }
 
@@ -1159,7 +1171,7 @@ impl<'a> Kit<'a> {
         let y = mid - block / 2;
         let y = y + self.paragraph(c, Font::Title15, x, y, wrap, title, text(), Align::Start);
         if let Some(b) = body {
-            self.paragraph(c, Font::Small, x, y, wrap, b, fg(50), Align::Start);
+            self.paragraph(c, Font::Small, x, y, wrap, b, faint(), Align::Start);
         }
     }
 

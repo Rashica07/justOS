@@ -20,7 +20,7 @@ use core::ffi::c_void;
 use core::sync::atomic::{AtomicU32, AtomicU8, Ordering};
 use iwl_fw::cmd::{self, Id, Link};
 use iwl_fw::{rx, tx, Ucode};
-use justdrv::{Event, Mutex, Status, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, OK};
+use justdrv::{Event, Mutex, Status, WifiAgreement, WifiDesc, WifiLink, E_BUSY, E_INVAL, E_IO, OK, WIFI_ONE_STREAM, WIFI_RX_AGG};
 
 /// The channels tuned to here: 2.4 GHz 1-13 and the 5 GHz channels
 /// without radar detection rules (DFS is not written yet).
@@ -41,6 +41,9 @@ const STA_KIND_AUX: u32 = 3;
 /// The auxiliary station's queue TID (IWL_MAX_TID_COUNT).
 const TID_AUX: u8 = 8;
 const TID_DATA: u8 = 0;
+/// The keys' frames travel at the highest priority, on a queue of their own:
+/// a queue holds one TID.
+const TID_VOICE: u8 = 7;
 /// Index of the auxiliary queue in `Trans::data`.
 const AUX_Q: usize = 0;
 /// How long the firmware stays on the channel for an association (TU).
@@ -74,8 +77,10 @@ impl Features {
 /// The access point's station while it exists.
 struct Peer {
     bssid: [u8; 6],
-    mgmt_q: usize,
-    data_q: usize,
+    /// Indexes in `Trans::data`, once the firmware made the queues.
+    mgmt_q: Option<usize>,
+    data_q: Option<usize>,
+    voice_q: Option<usize>,
 }
 
 pub(crate) struct State {
@@ -83,6 +88,8 @@ pub(crate) struct State {
     peer: Option<Peer>,
     /// Whether the auxiliary queue exists (probe requests).
     aux: bool,
+    /// Whether the firmware picks the rates (802.11n).
+    ht: bool,
     rx_frames: u32,
     rx_other: u32,
     tx_frames: u32,
@@ -148,22 +155,29 @@ impl State {
         send(&mut self.t, cmd::LINK_CONFIG, &cmd::link_config(&l, cmd::MODIFY, mask))?;
         let _ = feats;
         send(&mut self.t, cmd::STA_CONFIG, &cmd::sta_config(STA_PEER, LINK_ID, &bssid, cmd::STA_PEER))?;
+        // Noted a step at a time: what exists goes again if a later one fails.
+        self.peer = Some(Peer { bssid, mgmt_q: None, data_q: None, voice_q: None });
         let mgmt_q = self.queue(1 << STA_PEER, cmd::TID_MGMT)?;
+        self.peer = Some(Peer { bssid, mgmt_q: Some(mgmt_q), data_q: None, voice_q: None });
         let data_q = self.queue(1 << STA_PEER, TID_DATA)?;
-        self.peer = Some(Peer { bssid, mgmt_q, data_q });
+        self.peer = Some(Peer { bssid, mgmt_q: Some(mgmt_q), data_q: Some(data_q), voice_q: None });
+        let voice_q = self.queue(1 << STA_PEER, TID_VOICE)?;
+        self.peer = Some(Peer { bssid, mgmt_q: Some(mgmt_q), data_q: Some(data_q), voice_q: Some(voice_q) });
         if let Err(Fail(w, v)) = send(&mut self.t, cmd::SESSION_PROTECTION, &cmd::session_protection(LINK_ID, cmd::ADD, PROTECT_TU)) {
             justdrv::warn!("session protection: {w} ({v:#010x})");
         }
-        justdrv::info!("peer {}: station {STA_PEER}, queues {} and {}", crate::mac_text(&bssid), self.t.data[mgmt_q].id, self.t.data[data_q].id);
+        justdrv::info!("peer {}: station {STA_PEER}, queues {}, {} and {}", crate::mac_text(&bssid), self.t.data[mgmt_q].id, self.t.data[data_q].id, self.t.data[voice_q].id);
         Ok(())
     }
 
     fn remove_peer(&mut self, mac: &[u8; 6]) {
-        if self.peer.take().is_none() {
-            return;
+        let Some(p) = self.peer.take() else { return };
+        self.ht = false;
+        for (q, tid) in [(p.mgmt_q, cmd::TID_MGMT), (p.data_q, TID_DATA), (p.voice_q, TID_VOICE)] {
+            if q.is_some() {
+                ok("queue removal", send(&mut self.t, cmd::SCD_QUEUE_CONFIG, &cmd::queue_remove(1 << STA_PEER, tid)));
+            }
         }
-        ok("queue removal", send(&mut self.t, cmd::SCD_QUEUE_CONFIG, &cmd::queue_remove(1 << STA_PEER, cmd::TID_MGMT)));
-        ok("queue removal", send(&mut self.t, cmd::SCD_QUEUE_CONFIG, &cmd::queue_remove(1 << STA_PEER, TID_DATA)));
         ok("STA_REMOVE", send(&mut self.t, cmd::STA_REMOVE, &cmd::sta_remove(STA_PEER)));
         ok("MAC_CONFIG", send(&mut self.t, cmd::MAC_CONFIG, &cmd::mac_config(MAC_ID, cmd::MODIFY, mac, false, 0)));
         self.t.drop_queues(AUX_Q + self.aux as usize);
@@ -171,11 +185,18 @@ impl State {
 }
 
 /// Stage 8: the init commands.
-fn init(t: &mut Trans, f: &Features) -> Result<(), Fail> {
+fn init(t: &mut Trans, f: &mut Features) -> Result<(), Fail> {
     send(t, cmd::INIT_EXTENDED_CFG, &cmd::init_extended_cfg())?;
     send(t, cmd::NVM_ACCESS_COMPLETE, &cmd::nvm_access_complete())?;
     if t.wait_for(rx::INIT_COMPLETE, 2000).is_none() {
         return Err(Fail("INIT_COMPLETE", 0));
+    }
+    // The firmware file names the antennas of the family, the card's memory
+    // those of this card.
+    match send(t, cmd::NVM_GET_INFO, &[0; 4]).map(|r| cmd::nvm_antennas(&r)) {
+        Ok(Some((tx, rx))) if tx & f.tx_ant != 0 && rx & f.rx_ant != 0 => (f.tx_ant, f.rx_ant) = (tx & f.tx_ant, rx & f.rx_ant),
+        Ok(a) => justdrv::warn!("stage 8: the card's memory names antennas {a:?}; using the firmware's"),
+        Err(Fail(w, v)) => justdrv::warn!("stage 8: NVM_GET_INFO: {w} ({v:#010x}); using the firmware's antennas"),
     }
     send(t, cmd::TX_ANT_CONFIG, &cmd::tx_ant(f.tx_ant))?;
     send(t, cmd::BT_CONFIG, &cmd::bt_config())?;
@@ -243,6 +264,14 @@ impl Radio {
                             st.t.reclaim(queue, ssn);
                         }
                     }
+                    rx::BA_NOTIF => {
+                        if let Some((sent, acked, queues)) = rx::ba_notif(&p.data) {
+                            st.tx_failed += sent.saturating_sub(acked) as u32;
+                            for (queue, next) in queues {
+                                st.t.reclaim(queue, next);
+                            }
+                        }
+                    }
                     rx::FW_ERROR => {
                         st.t.fw_errors += 1;
                         let code = p.data.get(..4).map(|w| u32::from_le_bytes([w[0], w[1], w[2], w[3]])).unwrap_or(0);
@@ -277,9 +306,14 @@ impl Radio {
         let group = addr1[0] & 1 != 0;
         let ant = tx::first_antenna(self.feats.tx_ant);
         let mut st = self.state.lock();
+        if st.t.dead {
+            return E_IO;
+        }
+        // QoS data carries its TID after the addresses.
+        let voice = ftype == 2 && frame[0] & 0x80 != 0 && frame.len() > 26 && frame[24] & 0xF != TID_DATA;
         let q = if ftype == 2 {
-            match &st.peer {
-                Some(p) => p.data_q,
+            match st.peer.as_ref().and_then(|p| if voice { p.voice_q } else { p.data_q }) {
+                Some(q) => q,
                 None => return E_BUSY,
             }
         } else if group {
@@ -299,7 +333,7 @@ impl Radio {
                     return E_IO;
                 }
             }
-            st.peer.as_ref().map(|p| p.mgmt_q).unwrap_or(AUX_Q)
+            st.peer.as_ref().and_then(|p| p.mgmt_q).unwrap_or(AUX_Q)
         };
         let rate = if ftype == 2 {
             tx::rate_ofdm(2, ant)
@@ -308,7 +342,10 @@ impl Radio {
         } else {
             tx::rate_cck(0, ant)
         };
-        match st.t.tx(q, frame, rate, tx::FLAG_CMD_RATE | tx::FLAG_ENCRYPT_DIS) {
+        // With 802.11n the firmware picks the rate of the data; the keys'
+        // frames keep the slow, sure one.
+        let (rate, flags) = if st.ht && ftype == 2 && !voice { (0, 0) } else { (rate, tx::FLAG_CMD_RATE) };
+        match st.t.tx(q, frame, rate, flags | tx::FLAG_ENCRYPT_DIS) {
             Ok(()) => {
                 st.tx_frames += 1;
                 OK
@@ -358,6 +395,7 @@ impl Radio {
             st.remove_peer(&self.mac);
             if let Err(Fail(w, v)) = st.add_peer(&self.feats, l.bssid, ch) {
                 justdrv::warn!("link: {w} ({v:#010x})");
+                st.remove_peer(&self.mac);
                 return E_IO;
             }
         }
@@ -366,13 +404,56 @@ impl Radio {
         let ln = Link { id: LINK_ID, mac: MAC_ID, phy: PHY_ID, addr: &l.bssid, active: true, channel: ch, beacon_int: 100 };
         let mask = cmd::LINK_MODIFY_RATES | cmd::LINK_MODIFY_PROTECT | cmd::LINK_MODIFY_QOS | cmd::LINK_MODIFY_BEACON;
         let link_ok = ok("LINK_CONFIG (associated)", send(t, cmd::LINK_CONFIG, &cmd::link_config(&ln, cmd::MODIFY, mask)));
-        justdrv::info!("link: joined {} on channel {ch}, AID {}, firmware told: {}", crate::mac_text(&l.bssid), l.aid, mac_ok && link_ok);
+        // 802.11n: without it (or if the firmware refuses) the data goes at
+        // the fixed rate.
+        let ant = self.feats.tx_ant;
+        let two = ant & 3 == 3 && l.ht_mcs[1] != 0;
+        let ht = l.ht != 0
+            && ok("STA_CONFIG (802.11n)", send(t, cmd::STA_CONFIG, &cmd::sta_config_joined(STA_PEER, LINK_ID, &l.bssid, l.aid, two, l.ht_ampdu)))
+            && ok("TLC_MNG_CONFIG", send(t, cmd::TLC_CONFIG, &cmd::tlc_config(STA_PEER as u8, ant, ch, l.ht_info, [l.ht_mcs[0], l.ht_mcs[1]])));
+        st.ht = ht;
+        justdrv::info!(
+            "link: joined {} on channel {ch}, AID {}, 802.11n {}, firmware told: {}",
+            crate::mac_text(&l.bssid),
+            l.aid,
+            if ht { "on" } else { "off" },
+            mac_ok && link_ok
+        );
         if mac_ok && link_ok {
             OK
         } else {
             E_IO
         }
     }
+
+    /// Aggregates from the access point; those to it are the firmware's
+    /// business.
+    fn agree(&self, a: &WifiAgreement) -> Status {
+        if a.tx != 0 {
+            return OK;
+        }
+        let mut st = self.state.lock();
+        if st.peer.is_none() {
+            return if a.on != 0 { E_BUSY } else { OK };
+        }
+        let on = (a.on != 0).then_some((a.ssn, a.size));
+        match send(&mut st.t, cmd::BAID_CONFIG, &cmd::baid(1 << STA_PEER, a.tid, on)) {
+            // The answer to a new agreement is its number, negative if the
+            // firmware has no room.
+            Ok(r) if on.is_none() || r.first_chunk().is_some_and(|n| i32::from_le_bytes(*n) >= 0) => OK,
+            Ok(_) => E_BUSY,
+            r => {
+                ok("RX_BAID_ALLOCATION_CONFIG", r);
+                E_IO
+            }
+        }
+    }
+}
+
+unsafe extern "C" fn c_set_agreement(ctx: *mut c_void, a: *const WifiAgreement) -> Status {
+    // SAFETY: ctx is the leaked Radio; a is null or valid for the call.
+    let r = unsafe { &*(ctx as *const Radio) };
+    unsafe { a.as_ref() }.map_or(E_INVAL, |a| r.agree(a))
 }
 
 unsafe extern "C" fn c_send(ctx: *mut c_void, frame: *const u8, len: usize) -> Status {
@@ -414,7 +495,11 @@ unsafe extern "C" fn c_worker(ctx: *mut c_void) {
         r.wake.wait(10);
         let causes = r.irq.irq_ack();
         if causes != 0 && r.irq.fatal(causes) {
-            justdrv::warn!("interrupt causes {causes:#010x}: the firmware or the card failed");
+            let mut st = r.state.lock();
+            if !st.t.dead {
+                st.t.dead = true;
+                justdrv::warn!("interrupt causes {causes:#010x}: the firmware or the card failed; the radio is off until the computer restarts");
+            }
         }
         r.service();
         r.irq.irq_unmask();
@@ -438,13 +523,13 @@ unsafe extern "C" fn c_worker(ctx: *mut c_void) {
 }
 
 /// Stages 8-10. Returns the radio number.
-pub(crate) fn start(dev: &justdrv::DeviceInfo, mut t: Trans, mac: [u8; 6], feats: Features) -> Status {
-    if let Err(Fail(w, v)) = init(&mut t, &feats) {
+pub(crate) fn start(dev: &justdrv::DeviceInfo, mut t: Trans, mac: [u8; 6], mut feats: Features) -> Status {
+    if let Err(Fail(w, v)) = init(&mut t, &mut feats) {
         justdrv::warn!("stage 8 failed: {w} ({v:#010x})");
         return E_IO;
     }
     justdrv::info!("stage 8: firmware initialised (antennas {:#x})", feats.tx_ant);
-    let mut st = State { t, peer: None, aux: false, rx_frames: 0, rx_other: 0, tx_frames: 0, tx_failed: 0, rssi: -100 };
+    let mut st = State { t, peer: None, aux: false, ht: false, rx_frames: 0, rx_other: 0, tx_frames: 0, tx_failed: 0, rssi: -100 };
     if let Err(Fail(w, v)) = contexts(&mut st, &mac, &feats) {
         justdrv::warn!("stage 9 failed: {w} ({v:#010x})");
         return E_IO;
@@ -475,7 +560,9 @@ pub(crate) fn start(dev: &justdrv::DeviceInfo, mut t: Trans, mac: [u8; 6], feats
         _pad: [0; 2],
         channels: CHANNELS.as_ptr(),
         channel_count: CHANNELS.len() as u32,
-        _pad2: 0,
+        flags: WIFI_RX_AGG | if feats.rx_ant & 3 == 3 { 0 } else { WIFI_ONE_STREAM },
+        set_key: None,
+        set_agreement: Some(c_set_agreement),
         send: c_send,
         set_channel: c_set_channel,
         set_link: c_set_link,

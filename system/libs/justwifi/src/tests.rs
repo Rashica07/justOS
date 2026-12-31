@@ -6,6 +6,7 @@ use crate::crypto::*;
 use crate::eapol::{self, Akm, Key};
 use crate::frame;
 use crate::sae::{self, Sae};
+use alloc::vec;
 use alloc::vec::Vec;
 use justtls::bigint;
 
@@ -17,10 +18,7 @@ fn hex(s: &str) -> Vec<u8> {
 #[test]
 fn sha1_and_hmac() {
     assert_eq!(sha1(b"abc").to_vec(), hex("a9993e364706816aba3e25717850c26c9cd0d89d"));
-    assert_eq!(
-        sha1(b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq").to_vec(),
-        hex("84983e441c3bd26ebaae4aa1f95129e5e54670f1")
-    );
+    assert_eq!(sha1(b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq").to_vec(), hex("84983e441c3bd26ebaae4aa1f95129e5e54670f1"));
     // RFC 2202 cases 1 and 2.
     assert_eq!(hmac_sha1(&[0x0b; 20], &[b"Hi There"]).to_vec(), hex("b617318655057264e28bc0b6fb378c8ef146be00"));
     assert_eq!(hmac_sha1(b"Jefe", &[b"what do ya ", b"want for nothing?"]).to_vec(), hex("effcdf6ae5eb2fa2d27416d5f184df9c259a7c79"));
@@ -36,10 +34,7 @@ fn pbkdf2_and_psk() {
     assert_eq!(out.to_vec(), hex("4b007901b765489abead49d926f721d065a429c1"));
     // IEEE 802.11-2020 J.4.2.
     assert_eq!(psk(b"password", b"IEEE").to_vec(), hex("f42c6fc52df0ebef9ebb4b90b38a5f902e83fe1b135a70e23aed762e9710a12e"));
-    assert_eq!(
-        psk(b"ThisIsAPassword", b"ThisIsASSID").to_vec(),
-        hex("0dc0d6eb90555ed6419756b9a15ec3e3209b63df707dd508d14581f8982721af")
-    );
+    assert_eq!(psk(b"ThisIsAPassword", b"ThisIsASSID").to_vec(), hex("0dc0d6eb90555ed6419756b9a15ec3e3209b63df707dd508d14581f8982721af"));
 }
 
 #[test]
@@ -72,7 +67,9 @@ fn aes_decrypt() {
 fn aes_cmac() {
     // RFC 4493.
     let k = hex("2b7e151628aed2a6abf7158809cf4f3c");
-    let m = hex("6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e5130c81c46a35ce411e5fbc1191a0a52eff69f2445df4f9b17ad2b417be66c3710");
+    let m = hex(
+        "6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e5130c81c46a35ce411e5fbc1191a0a52eff69f2445df4f9b17ad2b417be66c3710",
+    );
     assert_eq!(cmac(&k, &[]).to_vec(), hex("bb1d6929e95937287fa37d129b756746"));
     assert_eq!(cmac(&k, &[&m[..16]]).to_vec(), hex("070a16b46b4d4144f79bdd9dd04a287c"));
     assert_eq!(cmac(&k, &[&m[..20], &m[20..40]]).to_vec(), hex("dfa66747de9ae63030ca32611497c827"));
@@ -103,9 +100,7 @@ fn ccmp_vector() {
     let frame = hex("08 48 c3 2c 0f d2 e1 28 a5 7c 50 30 f1 84 44 08 ab ae a5 b8 fc ba 80 33 f8 ba 1a 55 d0 2f 85 ae 96 7b b6 2f b6 cd a8 eb 7e 78 a0 50");
     let pn = 0xB5039776E70C;
     let enc = ccmp_encrypt(&tk, &frame[..24], pn, 0, &frame[24..]);
-    let want = hex(
-        "0c e7 00 20 76 97 03 b5 f3 d0 a2 fe 9a 3d bf 23 42 a6 43 e4 32 46 e8 0c 3c 04 d0 19 78 45 ce 0b 16 f9 76 23",
-    );
+    let want = hex("0c e7 00 20 76 97 03 b5 f3 d0 a2 fe 9a 3d bf 23 42 a6 43 e4 32 46 e8 0c 3c 04 d0 19 78 45 ce 0b 16 f9 76 23");
     assert_eq!(enc, want);
     let (got_pn, plain) = ccmp_decrypt(&tk, &frame[..24], &enc).unwrap();
     assert_eq!(got_pn, pn);
@@ -235,7 +230,13 @@ fn four_way_keys() {
         kde.extend_from_slice(&gtk);
         let mut m3 = Key {
             eapol_version: 2,
-            info: akm.version() | eapol::KI_PAIRWISE | eapol::KI_ACK | eapol::KI_MIC | eapol::KI_INSTALL | eapol::KI_SECURE | eapol::KI_ENCRYPTED,
+            info: akm.version()
+                | eapol::KI_PAIRWISE
+                | eapol::KI_ACK
+                | eapol::KI_MIC
+                | eapol::KI_INSTALL
+                | eapol::KI_SECURE
+                | eapol::KI_ENCRYPTED,
             key_len: 16,
             replay: 2,
             nonce: anonce,
@@ -251,5 +252,480 @@ fn four_way_keys() {
         let mut bad = raw.clone();
         bad[20] ^= 1;
         assert!(!Key::check_mic(&bad, akm, &s.kck));
+    }
+}
+
+/// Anyone nearby can send anything: damaged frames, in every state the
+/// station goes through, must never make it panic (it runs in the kernel),
+/// nor grow its list of networks for ever.
+#[test]
+fn damaged_frames() {
+    use crate::frame::*;
+    use crate::sta::{Out, RxInfo, Station};
+
+    const ME: Mac = [0x52, 0x54, 0, 1, 2, 3];
+    const AP: Mac = [0x02, 0xAA, 0xBB, 0xCC, 0xDD, 0xEE];
+    let mut x = 0x9E37_79B9_7F4A_7C15u64;
+    let mut rnd = move |n: usize| {
+        x ^= x << 13;
+        x ^= x >> 7;
+        x ^= x << 17;
+        (x >> 11) as usize % n.max(1)
+    };
+    let info = RxInfo { channel: 6, rssi: -50 };
+    let beacon = |akm: u8| {
+        let mut f = mgmt_header(BEACON, &BROADCAST, &AP, &AP, 1);
+        f.extend_from_slice(&[0; 8]);
+        f.extend_from_slice(&[100, 0, if akm == 0 { 1 } else { 0x11 }, 0]);
+        push_element(&mut f, 0, b"rete");
+        push_element(&mut f, 1, &[0x82, 0x84, 0x8B, 0x96]);
+        push_element(&mut f, 3, &[6]);
+        if akm != 0 {
+            let caps = if akm == 8 { 0xC0 } else { 0 };
+            push_element(&mut f, 48, &[1, 0, 0, 0x0F, 0xAC, 4, 1, 0, 0, 0x0F, 0xAC, 4, 1, 0, 0, 0x0F, 0xAC, akm, caps, 0]);
+        }
+        f
+    };
+    let data = |payload: &[u8]| {
+        let mut f = vec![0x08, 0x02, 0, 0];
+        f.extend_from_slice(&ME);
+        f.extend_from_slice(&AP);
+        f.extend_from_slice(&AP);
+        f.extend_from_slice(&[0x10, 0]);
+        f.extend_from_slice(&llc(0x888E, payload));
+        f
+    };
+    let key =
+        Key { eapol_version: 2, info: 0x008A, key_len: 16, replay: 1, nonce: [9; 32], rsc: [0; 8], mic: [0; 16], data: Vec::new() }.build();
+    // Open, WPA2 (PSK), WPA3 (SAE), Enterprise.
+    for akm in [0u8, 2, 8, 1] {
+        let mut asked = 0;
+        for round in 0..60 {
+            let mut s = Station::new(ME, &[7; 32], &[1, 6, 11]);
+            let mut now = 1000;
+            s.input(&beacon(akm), info, now);
+            match akm {
+                0 => s.connect(b"rete", None, now),
+                1 => s.connect_enterprise(
+                    b"rete",
+                    crate::eap::EapConfig { identity: b"io@x".to_vec(), password: b"p".to_vec(), ..Default::default() },
+                    now,
+                ),
+                _ => s.connect(b"rete", Some(b"password"), now),
+            }
+            let good = [
+                beacon(akm),
+                auth(&ME, &AP, 2, if akm == 8 { 3 } else { 0 }, if akm == 8 { 1 } else { 2 }, 0, &[19; 98]),
+                [mgmt_header(ASSOC_RESP, &ME, &AP, &AP, 3), vec![1, 0, 0, 0, 1, 0xC0, 1, 2, 0x82, 0x84]].concat(),
+                data(&key),
+                data(&[1, 0, 0, 5, 1, 7, 0, 5, 1]),
+                data(&[1, 0, 0, 6, 1, 8, 0, 6, 25, 0x20]),
+                deauth(DEAUTH, &ME, &AP, &AP, 5, 3),
+                [mgmt_header(ACTION, &ME, &AP, &AP, 6), vec![8, 0, 1, 0]].concat(),
+            ];
+            for step in 0..200 {
+                now += 7;
+                // In order at first, so that every state is reached.
+                let at = if step < 10 && round % 2 == 0 { step / 2 } else { rnd(good.len()) };
+                let mut f = good[at.min(good.len() - 1)].clone();
+                if step >= 10 || step % 2 == 1 {
+                    for _ in 0..rnd(4) {
+                        let i = rnd(f.len());
+                        // The addresses mostly stay: others are ignored at once.
+                        if i >= 22 || rnd(8) == 0 {
+                            f[i] = [0, 0xFF, rnd(256) as u8, f[i] ^ 1 << rnd(8)][rnd(4)];
+                        }
+                    }
+                    match rnd(4) {
+                        0 => f.truncate(rnd(f.len() + 1)),
+                        1 => f.resize(f.len() + rnd(40), rnd(256) as u8),
+                        _ => {}
+                    }
+                }
+                s.input(&f, info, now);
+                s.poll(now);
+                s.send(&[&AP[..], &ME[..], &[8, 0, 1, 2, 3]].concat()[..rnd(18)]);
+                for o in s.take() {
+                    if let Out::Tx(f) = o {
+                        assert!(f.len() >= 24);
+                        asked += (f[0] == 0) as u32;
+                    }
+                }
+            }
+        }
+        // Association requests: the frames did get past authentication
+        // (SAE needs a real peer for that).
+        assert!(asked > 0 || akm == 8);
+    }
+    let mut s = Station::new(ME, &[7; 32], &[1, 6, 11]);
+    for i in 0..5000u32 {
+        let mut f = beacon(0);
+        f[12..16].copy_from_slice(&i.to_le_bytes());
+        f[18..22].copy_from_slice(&i.to_le_bytes());
+        s.input(&f, info, 1000 + i as u64);
+    }
+    assert!(s.networks().len() <= crate::sta::MAX_BSS, "{} networks", s.networks().len());
+}
+
+/// A card that associates and encrypts by itself: data frames in clear, the
+/// keys handed over once each, no SAE.
+#[test]
+fn fullmac_station() {
+    use crate::eapol::{self, Akm, Key};
+    use crate::frame::{self, Rsn};
+    use crate::sta::{Failure, Out, RxInfo, State, Station};
+    use alloc::vec::Vec;
+
+    const ME: [u8; 6] = [2, 0, 0, 0, 0, 1];
+    const AP: [u8; 6] = [2, 0, 0, 0, 0, 2];
+    let info = RxInfo { channel: 6, rssi: -40 };
+    let rsn = |akms: &[u8], caps| Rsn { group: 4, pairwise: vec![4], akms: akms.to_vec(), caps, group_mgmt: None }.build();
+    let beacon = |ssid: &[u8], ie: &[u8]| {
+        let mut f = frame::mgmt_header(frame::BEACON, &[0xFF; 6], &AP, &AP, 1);
+        f.extend_from_slice(&[0; 8]);
+        f.extend_from_slice(&[100, 0, 0x11, 0]);
+        frame::push_element(&mut f, frame::IE_SSID, ssid);
+        frame::push_element(&mut f, frame::IE_DS, &[6]);
+        frame::push_element(&mut f, frame::IE_RSN, ie);
+        f
+    };
+    // From DS, in clear: the driver built it from an Ethernet frame.
+    let data = |seq: u16, da: &[u8; 6], ty: u16, p: &[u8]| {
+        let mut f = vec![0x08, frame::FLAG_FROM_DS, 0, 0];
+        f.extend_from_slice(da);
+        f.extend_from_slice(&AP);
+        f.extend_from_slice(&AP);
+        f.extend_from_slice(&(seq << 4).to_le_bytes());
+        f.extend_from_slice(&frame::llc(ty, p));
+        f
+    };
+    let txs = |out: &[Out]| out.iter().filter_map(|o| if let Out::Tx(f) = o { Some(f.clone()) } else { None }).collect::<Vec<_>>();
+    let keys = |out: &[Out]| out.iter().filter_map(|o| if let Out::Key(k) = o { Some(k.clone()) } else { None }).collect::<Vec<_>>();
+
+    let mut s = Station::new(ME, &[7; 32], &[6]);
+    s.set_fullmac(true);
+
+    // WPA3 only, and protected management frames required: refused.
+    for ie in [rsn(&[8], 0x80), rsn(&[2], 0xC0)] {
+        s.input(&beacon(b"casa", &ie), info, 0);
+        s.connect(b"casa", Some(b"password1"), 0);
+        assert_eq!(s.status().failure, Some(Failure::Unsupported));
+        s.take();
+    }
+
+    // WPA2 and WPA3: WPA2 is chosen.
+    let ap_ie = rsn(&[2, 8], 0x80);
+    s.input(&beacon(b"casa", &ap_ie), info, 0);
+    s.connect(b"casa", Some(b"password1"), 0);
+    let o = s.take();
+    assert!(!o.iter().any(|o| matches!(o, Out::Channel(_))));
+    assert_eq!(txs(&o).len(), 1);
+    s.input(&frame::auth(&ME, &AP, 1, 0, 2, 0, &[]), info, 10);
+    let o = s.take();
+    let assoc = &txs(&o)[0];
+    let ours = frame::elements(&assoc[28..]).find(|(id, _)| *id == frame::IE_RSN).map(|(_, d)| Rsn::parse(d).unwrap()).unwrap();
+    assert_eq!((ours.akms.as_slice(), ours.caps), (&[2u8][..], 0));
+    // The firmware takes its time.
+    s.poll(3000);
+    assert!(txs(&s.take()).is_empty());
+    let mut f = frame::mgmt_header(frame::ASSOC_RESP, &ME, &AP, &AP, 2);
+    f.extend_from_slice(&[0x11, 0, 0, 0, 1, 0xC0]);
+    s.input(&f, info, 3100);
+    assert_eq!(s.status().state, State::Handshake);
+
+    // Data before the keys is not believed.
+    s.input(&data(3, &ME, 0x0800, &[1; 30]), info, 3100);
+    assert!(!s.take().iter().any(|o| matches!(o, Out::Ether(_))));
+
+    let pmk = crate::crypto::psk(b"password1", b"casa");
+    let ver = Akm::Psk.version();
+    let m1 = Key { eapol_version: 2, info: ver | eapol::KI_PAIRWISE | eapol::KI_ACK, replay: 1, nonce: [9; 32], ..Key::default() };
+    s.input(&data(4, &ME, eapol::ETHERTYPE, &m1.build()), info, 3200);
+    let o = s.take();
+    let m2 = txs(&o)[0].clone();
+    assert_eq!(m2[1] & frame::FLAG_PROTECTED, 0);
+    let h = frame::parse(&m2).unwrap();
+    let m2 = Key::parse(&m2[h.len + 8..]).unwrap();
+    let ptk = eapol::derive_ptk(Akm::Psk, &pmk, &AP, &ME, &[9; 32], &m2.nonce);
+
+    let gtk_kde = |id: u8, k: u8| {
+        let mut d = vec![0xDD, 22, 0x00, 0x0F, 0xAC, 1, id, 0];
+        d.extend_from_slice(&[k; 16]);
+        d
+    };
+    let m3 = |replay: u64| {
+        let mut d = vec![frame::IE_RSN, ap_ie.len() as u8];
+        d.extend_from_slice(&ap_ie);
+        d.extend(gtk_kde(1, 0x55));
+        let mut k = Key {
+            eapol_version: 2,
+            info: ver | eapol::KI_PAIRWISE | eapol::KI_ACK | eapol::KI_MIC | eapol::KI_INSTALL | eapol::KI_SECURE | eapol::KI_ENCRYPTED,
+            replay,
+            nonce: [9; 32],
+            data: eapol::encrypt_data(&ptk.kek, &d),
+            ..Key::default()
+        };
+        k.rsc[0] = 5;
+        k.build_signed(Akm::Psk, &ptk.kck)
+    };
+    s.input(&data(5, &ME, eapol::ETHERTYPE, &m3(2)), info, 3300);
+    let o = s.take();
+    assert_eq!(s.status().state, State::Connected);
+    // Message 4 goes out in clear, before the keys.
+    let at = |p: &dyn Fn(&Out) -> bool| o.iter().position(|o| p(o)).unwrap();
+    assert!(at(&|o| matches!(o, Out::Tx(_))) < at(&|o| matches!(o, Out::Key(_))));
+    let k = keys(&o);
+    assert_eq!(k.len(), 2);
+    assert!(k[0].pairwise && k[0].key == ptk.tk && k[0].rsc == 0);
+    assert!(!k[1].pairwise && k[1].index == 1 && k[1].key == [0x55; 16] && k[1].rsc == 5);
+
+    // Message 3 again: answered, the keys not installed again.
+    s.input(&data(6, &ME, eapol::ETHERTYPE, &m3(3)), info, 3400);
+    let o = s.take();
+    assert_eq!((txs(&o).len(), keys(&o).len()), (1, 0));
+
+    // A new group key.
+    let mut g = Key {
+        eapol_version: 2,
+        info: ver | eapol::KI_ACK | eapol::KI_MIC | eapol::KI_SECURE | eapol::KI_ENCRYPTED,
+        replay: 4,
+        data: eapol::encrypt_data(&ptk.kek, &gtk_kde(2, 0x66)),
+        ..Key::default()
+    };
+    s.input(&data(7, &ME, eapol::ETHERTYPE, &g.build_signed(Akm::Psk, &ptk.kck)), info, 3500);
+    let o = s.take();
+    assert_eq!((txs(&o).len(), keys(&o).len(), keys(&o)[0].index), (1, 1, 2));
+
+    // Data both ways in clear, and no beacons for a long time.
+    s.input(&data(8, &ME, 0x0800, &[1; 30]), info, 3600);
+    assert!(s.take().iter().any(|o| matches!(o, Out::Ether(_))));
+    let mut e = AP.to_vec();
+    e.extend_from_slice(&ME);
+    e.extend_from_slice(&[8, 0, 1, 2, 3, 4]);
+    s.send(&e);
+    let t = txs(&s.take());
+    assert!(t[0][1] & frame::FLAG_PROTECTED == 0 && t[0].ends_with(&[8, 0, 1, 2, 3, 4]));
+    s.poll(1_000_000);
+    assert_eq!(s.status().state, State::Connected);
+
+    // The driver says the network is gone.
+    s.input(&frame::deauth(frame::DEAUTH, &ME, &AP, &AP, 9, 4), info, 1_000_100);
+    assert!(s.take().iter().any(|o| matches!(o, Out::Link(None))));
+}
+
+/// Frames that arrive out of order within a window go on in order and once,
+/// also where the numbers start again and with a window that does not
+/// divide them.
+#[test]
+fn reordering() {
+    use crate::agg::{Reorder, PATIENCE};
+    let mut x = 1u32;
+    let mut rnd = |n: usize| {
+        x ^= x << 13;
+        x ^= x >> 17;
+        x ^= x << 5;
+        x as usize % n
+    };
+    let frame = |seq: u16| {
+        let mut f = frame::data_header(&[2; 6], &[4; 6], &[6; 6], seq & 0xFFF, true);
+        f.push(1);
+        (frame::parse(&f).unwrap(), f)
+    };
+    let seqs = |v: Vec<(frame::Header, Vec<u8>)>| v.iter().map(|(h, _)| h.seq).collect::<Vec<_>>();
+    for size in [1u16, 5, 60, 64] {
+        let mut r = Reorder::new(4000, size);
+        let mut got = Vec::new();
+        let mut todo: Vec<u16> = Vec::new();
+        for n in 0..6000u16 {
+            todo.push(4000 + n);
+            // The sender never goes beyond its window.
+            while 4001 + n - todo[0] >= size || n == 5999 {
+                let s = todo.remove(rnd(todo.len()));
+                let (h, f) = frame(s);
+                got.extend(seqs(r.push(&h, &f, 0)));
+                got.extend(seqs(r.push(&h, &f, 0))); // sent again
+                if todo.is_empty() {
+                    break;
+                }
+            }
+        }
+        assert_eq!(got, (0..6000).map(|n| (4000 + n) & 0xFFF).collect::<Vec<u16>>(), "window {size}");
+        assert_eq!(r.deadline(), None);
+    }
+
+    let mut r = Reorder::new(10, 8);
+    let push = |r: &mut Reorder, s: u16, now: u64| {
+        let (h, f) = frame(s);
+        seqs(r.push(&h, &f, now))
+    };
+    // 10 and 13 are lost: each is waited for, then done without.
+    for s in [11, 12, 14] {
+        assert!(push(&mut r, s, 5).is_empty());
+    }
+    assert_eq!(r.deadline(), Some(5 + PATIENCE));
+    assert!(r.late(4 + PATIENCE).is_empty());
+    assert_eq!(seqs(r.late(5 + PATIENCE)), [11, 12]);
+    assert_eq!(r.deadline(), Some(5 + 2 * PATIENCE));
+    assert!(push(&mut r, 10, 200).is_empty());
+    assert_eq!(push(&mut r, 13, 200), [13, 14]);
+    assert_eq!(r.deadline(), None);
+    // The sender moves on: 24 makes 17 the first of the window.
+    assert!(push(&mut r, 16, 300).is_empty());
+    assert!(push(&mut r, 18, 300).is_empty());
+    assert_eq!(push(&mut r, 24, 300), [16]);
+    assert!(push(&mut r, 16, 300).is_empty());
+    assert_eq!(push(&mut r, 17, 300), [17, 18]);
+    // Far ahead: nothing of the old window is lost.
+    assert_eq!(push(&mut r, 1000, 300), [24]);
+    assert_eq!(seqs(r.end()), [1000]);
+}
+
+/// 802.11n: what is offered, and the agreements for aggregation both ways.
+#[test]
+fn aggregation() {
+    use crate::agg::{self, Action, Agreement};
+    use crate::frame::Ht;
+    use crate::sta::{Card, Out, RxInfo, State, Station};
+
+    const ME: [u8; 6] = [2, 0, 0, 0, 0, 1];
+    const AP: [u8; 6] = [2, 0, 0, 0, 0, 2];
+    let info = RxInfo { channel: 6, rssi: -40 };
+    let ht = frame::ht_capabilities(false).to_vec();
+    let txs = |out: &[Out]| out.iter().filter_map(|o| if let Out::Tx(f) = o { Some(f.clone()) } else { None }).collect::<Vec<_>>();
+    let agreements = |out: &[Out]| out.iter().filter_map(|o| if let Out::Agree(a) = o { Some(*a) } else { None }).collect::<Vec<_>>();
+    let join = |card: Card, wmm: bool, ap_ht: bool| {
+        let mut s = Station::new(ME, &[7; 32], &[6]);
+        s.set_card(card);
+        let mut b = frame::mgmt_header(frame::BEACON, &[0xFF; 6], &AP, &AP, 1);
+        b.extend_from_slice(&[0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 1, 0]);
+        frame::push_element(&mut b, frame::IE_SSID, b"casa");
+        frame::push_element(&mut b, frame::IE_HT_CAP, &ht);
+        if wmm {
+            frame::push_element(&mut b, frame::IE_VENDOR, &[0x00, 0x50, 0xF2, 0x02, 0x01, 0x01, 0x00]);
+        }
+        s.input(&b, info, 0);
+        s.connect(b"casa", None, 0);
+        s.take();
+        s.input(&frame::auth(&ME, &AP, 1, 0, 2, 0, &[]), info, 10);
+        let assoc = txs(&s.take())[0].clone();
+        let offered = frame::elements(&assoc[28..]).find(|(id, _)| *id == frame::IE_HT_CAP).map(|(_, d)| Ht::parse(d).unwrap());
+        let mut f = frame::mgmt_header(frame::ASSOC_RESP, &ME, &AP, &AP, 2);
+        f.extend_from_slice(&[1, 0, 0, 0, 1, 0xC0]);
+        if ap_ht {
+            frame::push_element(&mut f, frame::IE_HT_CAP, &ht);
+        }
+        s.input(&f, info, 20);
+        assert_eq!(s.status().state, State::Connected);
+        let link = s.take().into_iter().find_map(|o| if let Out::Link(l) = o { l } else { None }).unwrap();
+        (s, offered, link.ht)
+    };
+    let all = Card { one_stream: false, rx_agg: true, tx_agg: true };
+    let theirs = Some(Ht { info: 0x12C, ampdu: 0x17, mcs: [0xFF, 0xFF, 0, 0] });
+    let action = |b: &[u8]| [frame::mgmt_header(frame::ACTION, &ME, &AP, &AP, 3), b.to_vec()].concat();
+    let said = |out: &[Out]| txs(out).iter().filter(|f| f[0] == 0xD0).map(|f| agg::parse(&f[24..]).unwrap()).collect::<Vec<_>>();
+
+    let (_, offered, link) = join(Card { one_stream: true, ..all }, true, true);
+    assert_eq!((offered.unwrap().mcs, link), ([0xFF, 0, 0, 0], theirs));
+    // Without WMM there is no 802.11n; nor if the answer does not say so.
+    let (_, offered, link) = join(all, false, true);
+    assert_eq!((offered, link), (None, None));
+    let (mut s, offered, link) = join(all, true, false);
+    assert_eq!((offered.unwrap().mcs, link), ([0xFF, 0xFF, 0, 0], None));
+    let ask = [3, 0, 9, 0x03 | 32 << 6 & 0xFF, (32 << 6 >> 8) as u8, 0, 0, 0x50, 0];
+    let refusal = Action::Response { token: 9, status: 37, tid: 0, size: 32 };
+    s.input(&action(&ask), info, 30);
+    assert_eq!(said(&s.take()), [refusal]);
+    // A card that cannot, or that fails when told.
+    let (mut s, ..) = join(Card { rx_agg: false, ..all }, true, true);
+    s.input(&action(&ask), info, 30);
+    assert_eq!(said(&s.take()), [refusal]);
+    let (mut s, ..) = join(all, true, true);
+    s.input(&action(&ask), info, 30);
+    let o = s.take();
+    assert_eq!((agreements(&o), said(&o)), (vec![Agreement { tx: false, on: true, tid: 0, ssn: 5, size: 32 }], vec![]));
+    s.agreed(false);
+    assert_eq!(said(&s.take()), [refusal]);
+
+    let data = |seq: u16, flags: u8| {
+        let mut f = vec![0x88, frame::FLAG_FROM_DS | flags, 0, 0];
+        for a in [ME, AP, AP] {
+            f.extend_from_slice(&a);
+        }
+        f.extend_from_slice(&(seq << 4).to_le_bytes());
+        f.extend_from_slice(&[0, 0]);
+        f.extend_from_slice(&frame::llc(0x0800, &[seq as u8; 4]));
+        f
+    };
+    let ethers =
+        |s: &mut Station| s.take().iter().filter_map(|o| if let Out::Ether(e) = o { Some(e[14]) } else { None }).collect::<Vec<u8>>();
+    // Not agreed: as they come.
+    s.input(&data(7, 0), info, 40);
+    s.input(&data(6, 0), info, 40);
+    assert_eq!(ethers(&mut s), [7, 6]);
+    s.input(&action(&ask), info, 50);
+    s.take();
+    s.agreed(true);
+    let o = s.take();
+    assert_eq!(said(&o), [Action::Response { token: 9, status: 0, tid: 0, size: 32 }]);
+    assert_eq!(txs(&o)[0][24 + 5] & 1, 1); // A-MSDU too, as asked
+    s.agreed(true);
+    assert!(s.take().is_empty());
+    for (n, f) in [(6, 0), (5, 0), (8, 0), (9, 0), (8, frame::FLAG_RETRY)] {
+        s.input(&data(n, f), info, 60);
+    }
+    assert_eq!(ethers(&mut s), [5, 6]);
+    assert_eq!(s.deadline(), Some(160));
+    s.poll(160);
+    assert_eq!(ethers(&mut s), [8, 9]);
+    s.input(&data(11, 0), info, 170);
+    // The other side ends it: what waited is not lost.
+    s.input(&action(&[3, 2, 0, 0x08, 1, 0]), info, 171);
+    let o = s.take();
+    assert_eq!(agreements(&o), [Agreement { tx: false, on: false, tid: 0, ssn: 0, size: 0 }]);
+    assert!(o.iter().any(|o| matches!(o, Out::Ether(e) if e[14] == 11)));
+
+    // What we send: numbers of its own without gaps, then the request.
+    let eth = [&AP[..], &ME[..], &[8, 0, 1, 2, 3]].concat();
+    let send = |s: &mut Station| {
+        s.send(&eth);
+        frame::parse(&txs(&s.take())[0]).unwrap().seq
+    };
+    for n in 1..8 {
+        assert_eq!(send(&mut s), n);
+    }
+    s.poll(180);
+    assert!(s.take().is_empty());
+    assert_eq!(send(&mut s), 8);
+    s.poll(190);
+    assert_eq!(said(&s.take()), [Action::Request { token: 1, tid: 0, size: 64, ssn: 9, amsdu: false, immediate: true }]);
+    assert_eq!(send(&mut s), 9);
+    s.poll(1189);
+    assert!(s.take().is_empty());
+    s.poll(1190);
+    assert_eq!(said(&s.take()), [Action::Request { token: 2, tid: 0, size: 64, ssn: 10, amsdu: false, immediate: true }]);
+    s.input(&action(&agg::response(1, 0, 0, 16, false)), info, 1191); // too late
+    assert!(s.take().is_empty());
+    s.input(&action(&agg::response(2, 0, 0, 16, false)), info, 1192);
+    assert_eq!(agreements(&s.take()), [Agreement { tx: true, on: true, tid: 0, ssn: 10, size: 16 }]);
+    s.poll(3000);
+    assert!(s.take().is_empty());
+    s.input(&action(&[3, 2, 0, 0, 1, 0]), info, 3001);
+    assert_eq!(agreements(&s.take()), [Agreement { tx: true, on: false, tid: 0, ssn: 0, size: 0 }]);
+    // Never answered, or refused: not asked for ever.
+    for refuse in [false, true] {
+        let (mut s, ..) = join(all, true, true);
+        for _ in 0..8 {
+            send(&mut s);
+        }
+        let mut asked = 0;
+        for t in 0..7u64 {
+            s.poll(100 + t * 1000);
+            asked += said(&s.take()).len();
+            if refuse {
+                s.input(&action(&agg::response(1, 37, 0, 64, false)), info, 100 + t * 1000);
+            }
+        }
+        assert_eq!(asked, if refuse { 1 } else { 3 });
+        assert!(agreements(&s.take()).is_empty());
     }
 }

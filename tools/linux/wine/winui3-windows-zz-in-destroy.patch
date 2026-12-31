@@ -1,0 +1,114 @@
+user32: IsWindowInDestroy says so while a window is told of its end. The buttons of
+WinUI's title bar destroy their window again, without end, when it does not.
+
+diff --git a/dlls/user32/user_private.h b/dlls/user32/user_private.h
+--- a/dlls/user32/user_private.h
++++ b/dlls/user32/user_private.h
+@@ -80,6 +80,7 @@
+ extern INT_PTR WINPROC_CallDlgProcW( HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam );
+ extern void winproc_init(void);
+ extern LRESULT dispatch_win_proc_params( struct win_proc_params *params );
++extern BOOL is_window_ending( HWND hwnd );
+ 
+ extern ATOM get_class_info( HINSTANCE instance, const WCHAR *name, WNDCLASSEXW *info,
+                             UNICODE_STRING *name_str, BOOL ansi );
+diff --git a/dlls/user32/win.c b/dlls/user32/win.c
+--- a/dlls/user32/win.c
++++ b/dlls/user32/win.c
+@@ -1707,7 +1707,7 @@
+ BOOL WINAPI IsWindowInDestroy( HWND hwnd )
+ {
+     TRACE( "(%p)\n", hwnd );
+-    return !IsWindow( hwnd );
++    return !IsWindow( hwnd ) || is_window_ending( hwnd );
+ }
+ 
+ /*****************************************************************************
+diff --git a/dlls/user32/winproc.c b/dlls/user32/winproc.c
+--- a/dlls/user32/winproc.c
++++ b/dlls/user32/winproc.c
+@@ -26,6 +26,7 @@
+ #include "dbt.h"
+ #include "wine/asm.h"
+ #include "wine/debug.h"
++#include "wine/exception.h"
+ 
+ WINE_DEFAULT_DEBUG_CHANNEL(msg);
+ WINE_DECLARE_DEBUG_CHANNEL(relay);
+@@ -100,6 +101,62 @@
+         return MAKEWPARAM( ch[0], HIWORD(wParam) );
+ }
+ 
++/* The windows whose end the procedures that run now are being told of, for each thread. */
++struct ending_window
++{
++    HWND hwnd;
++    struct ending_window *outer;
++};
++
++static DWORD ending_index = TLS_OUT_OF_INDEXES;
++
++static struct ending_window *get_ending_windows(void)
++{
++    DWORD error = GetLastError();
++    struct ending_window *ret = ending_index == TLS_OUT_OF_INDEXES ? NULL : TlsGetValue( ending_index );
++
++    SetLastError( error );
++    return ret;
++}
++
++static void CALLBACK restore_ending_windows( BOOL normal, void *arg )
++{
++    TlsSetValue( ending_index, ((struct ending_window *)arg)->outer );
++}
++
++BOOL is_window_ending( HWND hwnd )
++{
++    struct ending_window *window;
++
++    hwnd = WIN_GetFullHandle( hwnd );
++    for (window = get_ending_windows(); window; window = window->outer) if (window->hwnd == hwnd) return TRUE;
++    return FALSE;
++}
++
++static LRESULT call_ending_window_proc( WNDPROC proc, HWND ending, HWND hwnd, UINT msg, WPARAM wp, LPARAM lp )
++{
++    struct ending_window window;
++    LRESULT ret = 0;
++
++    if (ending_index == TLS_OUT_OF_INDEXES)
++    {
++        DWORD index = TlsAlloc();
++
++        if (index == TLS_OUT_OF_INDEXES) return WINPROC_wrapper( proc, hwnd, msg, wp, lp );
++        if (InterlockedCompareExchange( (LONG *)&ending_index, index, TLS_OUT_OF_INDEXES ) != TLS_OUT_OF_INDEXES)
++            TlsFree( index );
++    }
++    window.hwnd = WIN_GetFullHandle( ending );
++    window.outer = get_ending_windows();
++    TlsSetValue( ending_index, &window );
++    __TRY
++    {
++        ret = WINPROC_wrapper( proc, hwnd, msg, wp, lp );
++    }
++    __FINALLY_CTX( restore_ending_windows, &window )
++    return ret;
++}
++
+ /* call a 32-bit window procedure */
+ static LRESULT call_window_proc( HWND hwnd, UINT msg, WPARAM wp, LPARAM lp, LRESULT *result, void *arg )
+ {
+@@ -108,7 +165,12 @@
+     TRACE_(relay)( "\1Call window proc %p (hwnd=%p,msg=%s,wp=%08Ix,lp=%08Ix)\n",
+                    proc, hwnd, SPY_GetMsgName(msg, hwnd), wp, lp );
+ 
+-    *result = WINPROC_wrapper( proc, hwnd, msg, wp, lp );
++    if (msg == WM_DESTROY || msg == WM_NCDESTROY)
++        *result = call_ending_window_proc( proc, hwnd, hwnd, msg, wp, lp );
++    else if (msg == WM_PARENTNOTIFY && LOWORD(wp) == WM_DESTROY)
++        *result = call_ending_window_proc( proc, (HWND)lp, hwnd, msg, wp, lp );
++    else
++        *result = WINPROC_wrapper( proc, hwnd, msg, wp, lp );
+ 
+     TRACE_(relay)( "\1Ret  window proc %p (hwnd=%p,msg=%s,wp=%08Ix,lp=%08Ix) retval=%08Ix\n",
+                    proc, hwnd, SPY_GetMsgName(msg, hwnd), wp, lp, *result );

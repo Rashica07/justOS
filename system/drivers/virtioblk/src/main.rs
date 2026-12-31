@@ -16,16 +16,18 @@ use core::ffi::c_void;
 
 justdrv::driver! {
     name: "virtioblk",
-    version: "1.1.0",
+    version: "1.2.0",
     probe: probe,
 }
 
 const F_RO: u64 = 1 << 5;
 const F_FLUSH: u64 = 1 << 9;
+const F_DISCARD: u64 = 1 << 13;
 
 const T_IN: u32 = 0;
 const T_OUT: u32 = 1;
 const T_FLUSH: u32 = 4;
+const T_DISCARD: u32 = 11;
 
 const MAX_SECTORS: u32 = 128;
 
@@ -34,6 +36,8 @@ struct Device {
     req: Dma,
     bounce: Dma,
     flush: bool,
+    /// The most sectors one discard may name (0: none).
+    max_discard: u32,
 }
 
 struct Disk {
@@ -147,6 +151,30 @@ unsafe extern "C" fn irq(ctx: *mut c_void) {
     }
 }
 
+unsafe extern "C" fn discard(ctx: *mut c_void, lba: u64, count: u32) -> Status {
+    // SAFETY: as in read.
+    let disk = unsafe { &*(ctx as *const Disk) };
+    if lba + count as u64 > disk.sectors {
+        return E_INVAL;
+    }
+    let mut d = disk.dev.lock();
+    let mut done = 0;
+    while done < count {
+        let n = (count - done).min(d.max_discard);
+        // One range: sector, how many, flags.
+        let range = &mut d.bounce.as_mut_slice()[..16];
+        range[..8].copy_from_slice(&(lba + done as u64).to_le_bytes());
+        range[8..12].copy_from_slice(&n.to_le_bytes());
+        range[12..].fill(0);
+        let st = d.request(&disk.vio, T_DISCARD, 0, 16);
+        if st != OK {
+            return st;
+        }
+        done += n;
+    }
+    OK
+}
+
 unsafe extern "C" fn read(ctx: *mut c_void, lba: u64, count: u32, buf: *mut u8) -> Status {
     // SAFETY: ctx is the Disk registered with this descriptor.
     unsafe { &*(ctx as *const Disk) }.transfer(lba, count, buf, false)
@@ -175,7 +203,7 @@ fn probe(dev: &DeviceInfo) -> Status {
         justdrv::warn!("no usable virtio registers");
         return E_IO;
     };
-    let Some(accepted) = vio.negotiate(F_RO | F_FLUSH) else { return E_IO };
+    let Some(accepted) = vio.negotiate(F_RO | F_FLUSH | F_DISCARD) else { return E_IO };
     let Some(queue) = vio.queue(0, 16) else {
         vio.set_status(justvirtio::STATUS_FAILED);
         return E_IO;
@@ -186,7 +214,9 @@ fn probe(dev: &DeviceInfo) -> Status {
     queue.quiet();
 
     let sectors = vio.config32(0) as u64 | (vio.config32(4) as u64) << 32;
-    let device = Device { queue, req, bounce, flush: accepted & F_FLUSH != 0 };
+    // Offset 36 of the configuration: the most sectors of one discard.
+    let max_discard = if accepted & F_DISCARD != 0 { vio.config32(36) } else { 0 };
+    let device = Device { queue, req, bounce, flush: accepted & F_FLUSH != 0, max_discard };
     let disk: &'static Disk = Box::leak(Box::new(Disk { vio, dev: Mutex::new(device), sectors, features: accepted }));
     disk.vio.attach_irq(dev, irq, disk as *const Disk as *mut c_void);
     disk.vio.ready();
@@ -203,6 +233,9 @@ fn probe(dev: &DeviceInfo) -> Status {
     let n = justdrv::block_register(dev.id, desc);
     if n < 0 {
         return n;
+    }
+    if max_discard != 0 && accepted & F_RO == 0 {
+        justdrv::block_discard(n as u32, discard);
     }
     justdrv::power_hooks(dev.id, disk as *const Disk as *mut c_void, Some(suspend), resume);
     OK

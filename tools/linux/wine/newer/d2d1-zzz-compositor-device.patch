@@ -1,0 +1,213 @@
+d2d1: the compositor's own factory interface makes a device for a DXGI device. WinUI's
+compositor threw its Direct3D device away without one and tried again at each frame.
+The interfaces of its own that it wants of that device and of its
+contexts are there too, and what it calls on them is in the log.
+
+diff --git a/dlls/d2d1/d2d1_private.h b/dlls/d2d1/d2d1_private.h
+--- a/dlls/d2d1/d2d1_private.h
++++ b/dlls/d2d1/d2d1_private.h
+@@ -750,6 +750,7 @@
+     ID2D1Factory1 *factory;
+     IDXGIDevice *dxgi_device;
+     bool allow_get_dxgi_device;
++    bool compositor;    /* made for the Windows App SDK's compositor */
+     /* Kept for the program, there is no cache to limit. */
+     UINT64 texture_memory, glyph_memory;
+     D2D1_RENDERING_PRIORITY priority;
+@@ -763,6 +764,7 @@
+ };
+ 
+ struct d2d_device *unsafe_impl_from_ID2D1Device(ID2D1Device1 *iface);
++HRESULT d2d_compositor_object_create(IUnknown *object, const char *name, const GUID *iid, void **out);
+ HRESULT d2d_device_add_indexed_object(struct d2d_indexed_objects *objects, const GUID *id,
+         IUnknown *object);
+ BOOL d2d_device_get_indexed_object(struct d2d_indexed_objects *objects, const GUID *id,
+diff --git a/dlls/d2d1/device.c b/dlls/d2d1/device.c
+--- a/dlls/d2d1/device.c
++++ b/dlls/d2d1/device.c
+@@ -252,6 +252,9 @@
+         return S_OK;
+     }
+ 
++    if (context->device->compositor && !IsEqualGUID(iid, &IID_IMarshal))
++        return d2d_compositor_object_create((IUnknown *)&context->ID2D1DeviceContext6_iface, "context", iid, out);
++
+     WARN("%s not implemented, returning E_NOINTERFACE.\n", debugstr_guid(iid));
+ 
+     *out = NULL;
+@@ -5282,6 +5285,9 @@
+         return S_OK;
+     }
+ 
++    if (impl_from_ID2D1Device(iface)->compositor && !IsEqualGUID(iid, &IID_IMarshal))
++        return d2d_compositor_object_create((IUnknown *)iface, "device", iid, out);
++
+     WARN("%s not implemented, returning E_NOINTERFACE.\n", debugstr_guid(iid));
+ 
+     *out = NULL;
+diff --git a/dlls/d2d1/factory.c b/dlls/d2d1/factory.c
+--- a/dlls/d2d1/factory.c
++++ b/dlls/d2d1/factory.c
+@@ -123,11 +123,15 @@
+     return ID2D1Factory7_Release(&impl_from_compositor_iface(iface)->ID2D1Factory7_iface);
+ }
+ 
+-static HRESULT d2d_compositor_unknown(unsigned int method, const ULONG_PTR *args)
++static void d2d_compositor_log(const char *object, const GUID *iid, unsigned int method, const ULONG_PTR *args)
+ {
+     unsigned int i;
+ 
+-    FIXME("method %u (%#Ix, %#Ix, %#Ix, %#Ix, %#Ix, %#Ix).\n", method, args[0], args[1], args[2], args[3], args[4], args[5]);
++    static LONG said;
++
++    if (said >= 400 || InterlockedIncrement(&said) > 400) return;
++    FIXME("%s %s method %u (%#Ix, %#Ix, %#Ix, %#Ix, %#Ix, %#Ix).\n", object, debugstr_guid(iid), method,
++            args[0], args[1], args[2], args[3], args[4], args[5]);
+     for (i = 0; i < 6; ++i)
+     {
+         const UINT64 *data = (const UINT64 *)args[i];
+@@ -136,6 +140,135 @@
+             continue;
+         FIXME("    %u: %#I64x %#I64x %#I64x %#I64x.\n", i, data[0], data[1], data[2], data[3]);
+     }
++}
++
++/* An interface of the compositor's own on one of our objects. The interfaces that
++ * are described are the object's; what is called on this one is said in the log. */
++struct d2d_compositor_object
++{
++    IUnknown IUnknown_iface;
++    LONG refcount;
++    IUnknown *object;
++    const char *name;
++    GUID iid;
++};
++
++static struct d2d_compositor_object *compositor_object_from_IUnknown(IUnknown *iface)
++{
++    return CONTAINING_RECORD(iface, struct d2d_compositor_object, IUnknown_iface);
++}
++
++static HRESULT STDMETHODCALLTYPE d2d_compositor_object_QueryInterface(IUnknown *iface, REFIID iid, void **out)
++{
++    struct d2d_compositor_object *object = compositor_object_from_IUnknown(iface);
++    HRESULT hr;
++
++    if (IsEqualGUID(iid, &object->iid))
++    {
++        IUnknown_AddRef(iface);
++        *out = iface;
++        return S_OK;
++    }
++    hr = IUnknown_QueryInterface(object->object, iid, out);
++    FIXME("%s of the %s: %#lx.\n", debugstr_guid(iid), object->name, hr);
++    return hr;
++}
++
++static ULONG STDMETHODCALLTYPE d2d_compositor_object_AddRef(IUnknown *iface)
++{
++    return InterlockedIncrement(&compositor_object_from_IUnknown(iface)->refcount);
++}
++
++static ULONG STDMETHODCALLTYPE d2d_compositor_object_Release(IUnknown *iface)
++{
++    struct d2d_compositor_object *object = compositor_object_from_IUnknown(iface);
++    ULONG refcount = InterlockedDecrement(&object->refcount);
++
++    if (!refcount)
++    {
++        IUnknown_Release(object->object);
++        free(object);
++    }
++    return refcount;
++}
++
++/* A call that only sets something, like the rendering state that the compositor
++ * gives a new context, works; one that wants something back does not. */
++static HRESULT d2d_compositor_object_call(const struct d2d_compositor_object *object, unsigned int method,
++        const ULONG_PTR *args)
++{
++    unsigned int i;
++
++    d2d_compositor_log(object->name, &object->iid, method, args);
++    for (i = 0; i < 4; ++i)
++    {
++        if (args[i] >= 0x10000 && !(args[i] & 7) && !IsBadWritePtr((void *)args[i], sizeof(void *)))
++            return E_NOTIMPL;
++    }
++    return S_OK;
++}
++
++#define OBJECT_METHODS \
++    METHOD(3) METHOD(4) METHOD(5) METHOD(6) METHOD(7) METHOD(8) METHOD(9) METHOD(10) \
++    METHOD(11) METHOD(12) METHOD(13) METHOD(14) METHOD(15) METHOD(16) METHOD(17) METHOD(18) \
++    METHOD(19) METHOD(20) METHOD(21) METHOD(22) METHOD(23) METHOD(24) METHOD(25) METHOD(26) \
++    METHOD(27) METHOD(28) METHOD(29) METHOD(30) METHOD(31) METHOD(32) METHOD(33) METHOD(34) \
++    METHOD(35) METHOD(36) METHOD(37) METHOD(38) METHOD(39) METHOD(40) METHOD(41) METHOD(42)
++
++#define METHOD(n) \
++static HRESULT STDMETHODCALLTYPE d2d_compositor_object_method_##n(IUnknown *iface, ULONG_PTR a, ULONG_PTR b, \
++        ULONG_PTR c, ULONG_PTR d, ULONG_PTR e, ULONG_PTR f) \
++{ \
++    const struct d2d_compositor_object *object = compositor_object_from_IUnknown(iface); \
++    const ULONG_PTR args[] = {a, b, c, d, e, f}; \
++    return d2d_compositor_object_call(object, n, args); \
++}
++OBJECT_METHODS
++#undef METHOD
++
++static const void *d2d_compositor_object_vtbl[] =
++{
++    d2d_compositor_object_QueryInterface,
++    d2d_compositor_object_AddRef,
++    d2d_compositor_object_Release,
++#define METHOD(n) d2d_compositor_object_method_##n,
++    OBJECT_METHODS
++#undef METHOD
++};
++
++HRESULT d2d_compositor_object_create(IUnknown *inner, const char *name, const GUID *iid, void **out)
++{
++    struct d2d_compositor_object *object;
++
++    if (!(object = calloc(1, sizeof(*object)))) return E_OUTOFMEMORY;
++    object->IUnknown_iface.lpVtbl = (const IUnknownVtbl *)d2d_compositor_object_vtbl;
++    object->refcount = 1;
++    object->object = inner;
++    IUnknown_AddRef(inner);
++    object->name = name;
++    object->iid = *iid;
++    *out = &object->IUnknown_iface;
++    return S_OK;
++}
++
++static HRESULT d2d_compositor_call(IUnknown *iface, unsigned int method, const ULONG_PTR *args)
++{
++    ID2D1Factory7 *factory = &impl_from_compositor_iface(iface)->ID2D1Factory7_iface;
++    ID2D1Device *device;
++    HRESULT hr;
++
++    d2d_compositor_log("factory", &IID_d2d_compositor_factory, method, args);
++
++    /* A device for a DXGI device: options, the device, and where it goes. */
++    if (method == 15 && args[1] >= 0x10000 && args[2] >= 0x10000 && !IsBadWritePtr((void *)args[2], sizeof(void *)))
++    {
++        *(void **)args[2] = NULL;
++        if (FAILED(hr = ID2D1Factory1_CreateDevice((ID2D1Factory1 *)factory, (IDXGIDevice *)args[1], &device))) return hr;
++        unsafe_impl_from_ID2D1Device((ID2D1Device1 *)device)->compositor = true;
++        hr = d2d_compositor_object_create((IUnknown *)device, "device", &IID_IUnknown, (void **)args[2]);
++        ID2D1Device_Release(device);
++        return hr;
++    }
+     return E_NOTIMPL;
+ }
+ 
+@@ -144,7 +277,7 @@
+         ULONG_PTR c, ULONG_PTR d, ULONG_PTR e, ULONG_PTR f) \
+ { \
+     const ULONG_PTR args[] = {a, b, c, d, e, f}; \
+-    return d2d_compositor_unknown(n, args); \
++    return d2d_compositor_call(iface, n, args); \
+ }
+ METHOD(3) METHOD(4) METHOD(5) METHOD(6) METHOD(7) METHOD(8) METHOD(9) METHOD(10)
+ METHOD(11) METHOD(12) METHOD(13) METHOD(14) METHOD(15) METHOD(16) METHOD(17) METHOD(18)

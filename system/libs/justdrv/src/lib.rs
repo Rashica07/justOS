@@ -779,6 +779,13 @@ pub fn block_register(device: u32, desc: &'static BlockDesc) -> Status {
     unsafe { (api().block_register)(device, desc) }
 }
 
+/// Says that disk `disk`, as [`block_register`] returned it, can be told
+/// which sectors are free.
+pub fn block_discard(disk: u32, discard: BlockDiscard) -> Status {
+    // SAFETY: kernel call; the function stays loaded with its driver.
+    unsafe { (api().block_discard)(disk, discard) }
+}
+
 pub fn input_event(device: u32, kind: u32, code: u32, value: i32) {
     // SAFETY: kernel call.
     unsafe { (api().input_event)(device, kind, code, value) }
@@ -792,6 +799,12 @@ pub fn net_register(device: u32, desc: &'static NetDesc) -> Status {
 pub fn net_receive(iface: u32, frame: &[u8]) {
     // SAFETY: kernel call with a valid buffer.
     unsafe { (api().net_receive)(iface, frame.as_ptr(), frame.len()) }
+}
+
+/// Tells the kernel that an interface's cable was plugged in or taken out.
+pub fn net_link(iface: u32, up: bool) {
+    // SAFETY: kernel call.
+    unsafe { (api().net_link)(iface, up) }
 }
 
 /// Adds a device this driver found (a USB device) as a child of `parent`.
@@ -824,6 +837,16 @@ pub fn audio_queued(output: Status, queued: AudioQueued) -> Status {
     unsafe { (api().audio_queued)(output as u32, queued) }
 }
 
+/// Tells how sound output `output` is to be treated: `AUDIO_SECONDARY`,
+/// `AUDIO_UNPLUGGED`, both or 0.
+pub fn audio_state(output: Status, state: u32) -> Status {
+    if output < 0 {
+        return output;
+    }
+    // SAFETY: kernel call.
+    unsafe { (api().audio_state)(output as u32, state) }
+}
+
 /// Registers a Wi-Fi radio; returns its number or an error.
 pub fn wifi_register(device: u32, desc: &'static WifiDesc) -> Status {
     // SAFETY: kernel call with a valid descriptor.
@@ -847,6 +870,45 @@ pub fn capture_register(device: u32, desc: &'static CaptureDesc) -> Status {
 pub fn gpu_register(device: u32, desc: &'static GpuDesc) -> Status {
     // SAFETY: kernel call with a valid descriptor.
     unsafe { (api().gpu_register)(device, desc) }
+}
+
+/// Registers an Intel GPU for the i915 interface; returns OK or an error.
+pub fn i915_register(device: u32, desc: &'static I915Desc) -> Status {
+    // SAFETY: kernel call with a valid descriptor.
+    unsafe { (api().i915_register)(device, desc) }
+}
+
+/// Gives the kernel the table that describes an Intel GPU's hardware, for
+/// programs; before `i915_register`.
+pub fn i915_hwconfig(device: u32, table: &[u8]) -> Status {
+    // SAFETY: kernel call; the table is copied.
+    unsafe { (api().i915_hwconfig)(device, table.as_ptr(), table.len()) }
+}
+
+/// Registers an AMD GPU that runs programs' command buffers (see
+/// `AmdgpuDesc`); programs see it as a Linux amdgpu render node.
+pub fn amdgpu_register(device: u32, desc: &'static AmdgpuDesc) -> Status {
+    // SAFETY: kernel call with a valid descriptor.
+    unsafe { (api().amdgpu_register)(device, desc) }
+}
+
+/// Registers an NVIDIA GPU that runs programs' command buffers (see
+/// `NouveauDesc`); programs see it as a Linux nouveau render node.
+pub fn nouveau_register(device: u32, desc: &'static NouveauDesc) -> Status {
+    // SAFETY: kernel call with a valid descriptor.
+    unsafe { (api().nouveau_register)(device, desc) }
+}
+
+/// Makes the PCI domain behind `device` known to the kernel (see
+/// [`PciDomain`]); returns its number (from 1) or an error. The module must
+/// stay loaded from then on.
+pub fn pci_domain_add(device: u32, domain: &PciDomain) -> Status {
+    // An older kernel's table ends before this entry.
+    if (api().size as usize) < core::mem::offset_of!(KernelApi, pci_domain_add) + core::mem::size_of::<usize>() {
+        return E_UNSUPPORTED;
+    }
+    // SAFETY: kernel call; the kernel copies the description.
+    unsafe { (api().pci_domain_add)(device, domain) }
 }
 
 /// Registers a camera; returns its number or an error.
@@ -931,10 +993,27 @@ pub fn display_heads(display: u32, ctx: *mut c_void, outputs: DisplayOutputs, se
     unsafe { (api().display_heads)(display, &heads) }
 }
 
+/// `wait` runs before new rows are copied to display `display`: it returns
+/// once the monitor is not reading them (see `KernelApi::display_wait`).
+pub fn display_wait(display: u32, ctx: *mut c_void, wait: DisplayWait) -> Status {
+    // SAFETY: kernel call.
+    unsafe { (api().display_wait)(display, ctx, wait) }
+}
+
 /// A monitor was attached to display `display` or taken away.
 pub fn display_changed(display: u32) {
     // SAFETY: kernel call.
     unsafe { (api().display_changed)(display) }
+}
+
+/// The first ACPI table with this signature, header included.
+pub fn acpi_table(signature: &[u8; 4]) -> Option<&'static [u8]> {
+    let mut len = 0;
+    // SAFETY: kernel call; the tables stay mapped for good.
+    unsafe {
+        let p = (api().acpi_table)(signature.as_ptr(), &mut len);
+        (!p.is_null()).then(|| core::slice::from_raw_parts(p, len))
+    }
 }
 
 /// Copies an ASCII model name into the fixed field of [`BlockDesc`].
@@ -961,6 +1040,9 @@ pub mod pcm {
         /// Starts playing the ring from its beginning.
         fn start(&self);
         fn stop(&self);
+        /// `bytes` of the ring were just written: for a device that reads
+        /// memory without looking in the processor's caches.
+        fn wrote(&self, _bytes: &[u8]) {}
     }
 
     struct State {
@@ -1042,6 +1124,8 @@ pub mod pcm {
             let first = data.len().min(self.size - start);
             ring[start..start + first].copy_from_slice(&data[..first]);
             ring[..data.len() - first].copy_from_slice(&data[first..]);
+            self.hw.wrote(&ring[start..start + first]);
+            self.hw.wrote(&ring[..data.len() - first]);
         }
 
         fn zero(&self, at: u64, len: usize) {
@@ -1050,6 +1134,8 @@ pub mod pcm {
             let first = len.min(self.size - start);
             ring[start..start + first].fill(0);
             ring[..len - first].fill(0);
+            self.hw.wrote(&ring[start..start + first]);
+            self.hw.wrote(&ring[..len - first]);
         }
 
         /// Queues sound (bytes in the device's format), waiting for room.
@@ -1064,7 +1150,7 @@ pub mod pcm {
                 }
                 if !st.running {
                     // Fill the ring from the start, then let it play.
-                    self.buf.as_mut_slice().fill(0);
+                    self.zero(0, self.size);
                     let n = data.len().min(self.size);
                     self.copy_in(0, &data[..n]);
                     data = &data[n..];
