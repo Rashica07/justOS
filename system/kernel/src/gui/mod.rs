@@ -597,6 +597,9 @@ pub fn set_screen_off(off: bool) {
     if was != off {
         if off {
             DIMMED.store(false, core::sync::atomic::Ordering::Release);
+            crate::acpi::backlight::set_percent(0);
+        } else {
+            crate::acpi::backlight::set_percent(brightness() as u8);
         }
         REDRAW.store(true, core::sync::atomic::Ordering::Release);
         crate::dev::input::wake_gui_soon();
@@ -606,6 +609,8 @@ pub fn set_screen_off(off: bool) {
 pub fn set_dimmed(dim: bool) {
     let was = DIMMED.swap(dim, core::sync::atomic::Ordering::AcqRel);
     if was != dim {
+        let lvl = if dim { brightness().min(25) } else { brightness() };
+        crate::acpi::backlight::set_percent(lvl as u8);
         REDRAW.store(true, core::sync::atomic::Ordering::Release);
         crate::dev::input::wake_gui_soon();
     }
@@ -760,7 +765,11 @@ pub fn brightness() -> u32 {
 }
 
 pub fn set_brightness(level: u32) {
-    BRIGHTNESS.store(level.clamp(20, 100), core::sync::atomic::Ordering::Relaxed);
+    let clamped = level.clamp(20, 100);
+    BRIGHTNESS.store(clamped, core::sync::atomic::Ordering::Relaxed);
+    if !DARK.load(core::sync::atomic::Ordering::Acquire) {
+        crate::acpi::backlight::set_percent(clamped as u8);
+    }
 }
 
 /// Sets the volume and remembers it.

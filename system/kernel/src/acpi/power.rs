@@ -106,14 +106,24 @@ pub fn battery() -> Option<(u8, bool)> {
     if present.is_empty() {
         return None;
     }
-    let (mut rem, mut full) = (0u64, 0u64);
+    let (mut rem_mwh, mut full_mwh) = (0u64, 0u64);
     for b in &present {
-        if let (Some(r), Some(f)) = (b.remaining, b.full.or(b.design)) {
-            rem += r as u64;
-            full += f as u64;
+        if let (Some(r), Some(f)) = (b.remaining, b.full.or(b.design).filter(|&f| f > 0)) {
+            let clamped_r = r.min(f) as u64;
+            let full_v = f as u64;
+            if b.watts {
+                rem_mwh += clamped_r;
+                full_mwh += full_v;
+            } else {
+                // Convert mAh to mWh using reported voltage (fallback 10.8 V nominal)
+                // so dual batteries with mixed units are summed accurately.
+                let mv = b.voltage.filter(|&v| v > 1000).unwrap_or(10_800) as u64;
+                rem_mwh += clamped_r * mv / 1000;
+                full_mwh += full_v * mv / 1000;
+            }
         }
     }
-    let pct = if full > 0 { (rem * 100 / full).min(100) as u8 } else { present[0].percent()? };
+    let pct = if full_mwh > 0 { (rem_mwh * 100 / full_mwh).min(100) as u8 } else { present[0].percent()? };
     let plugged = s.ac == Some(true) || present.iter().any(|b| b.charging());
     Some((pct, plugged))
 }
@@ -130,6 +140,7 @@ pub(super) struct Devices {
     adapters: Vec<NodeId>,
     lids: Vec<NodeId>,
     zones: Vec<NodeId>,
+    sbs: Option<super::sbs::SbsHost>,
     /// Static battery information, read again when a battery is inserted
     /// or the firmware says it changed.
     info: Vec<Option<Battery>>,
@@ -167,6 +178,7 @@ pub(super) fn discover(aml: &mut Aml) -> Devices {
         list.retain(|&n| aml.status(n) & 0x09 != 0);
     }
     d.zones = aml.nodes_of(ObjectType::ThermalZone).into_iter().filter(|&z| aml.child(z, "_TMP").is_some()).collect();
+    d.sbs = super::sbs::discover(aml);
     d.info = alloc::vec![None; d.batteries.len()];
     refresh_all(aml, &mut d);
     d
@@ -233,7 +245,17 @@ pub(super) fn refresh_batteries(aml: &mut Aml, d: &mut Devices) {
         }
         out.push(b);
     }
-    let ac = d.adapters.first().map(|&a| aml.integer(a, "_PSR").unwrap_or(0) != 0);
+    let mut ac = d.adapters.first().map(|&a| aml.integer(a, "_PSR").unwrap_or(0) != 0);
+    if out.is_empty() {
+        if let Some(host) = d.sbs {
+            if let Some((bat, sbs_ac)) = super::sbs::poll_battery(host) {
+                out.push(bat);
+                if ac.is_none() {
+                    ac = sbs_ac;
+                }
+            }
+        }
+    }
     let mut s = STATE.lock();
     s.batteries = out;
     s.ac = ac;
@@ -280,7 +302,7 @@ pub(super) fn is_zone(d: &Devices, n: NodeId) -> bool {
 /// Every so often: batteries every 30 s, temperatures every 10 s. Acts on
 /// a critical battery or temperature.
 pub(super) fn poll(aml: &mut Aml, d: &mut Devices, now: u64) {
-    if !d.batteries.is_empty() || !d.adapters.is_empty() {
+    if !d.batteries.is_empty() || !d.adapters.is_empty() || d.sbs.is_some() {
         if now >= d.last_batteries + 30_000 {
             d.last_batteries = now;
             refresh_batteries(aml, d);

@@ -722,6 +722,8 @@ fn handle_notes(aml: &mut Aml, devs: &mut power::Devices) {
                 power::refresh_thermal(aml, devs);
             } else if super::kbdlight::notified(aml, n, v) {
                 // A keyboard backlight key, done.
+            } else if super::backlight::notified(aml, n, v) {
+                // A display backlight key, done.
             } else {
                 let ids = aml.ids(n);
                 if ids.iter().any(|i| i == "PNP0C0C") && v == 0x80 {
@@ -760,6 +762,7 @@ fn worker() {
     let mut devs = power::discover(&mut aml);
     i2c::discover(&mut aml);
     super::kbdlight::discover(&mut aml);
+    super::backlight::discover(&mut aml);
     let s = power::state();
     let text = format!(
         "{} names from {tables} tables ({errors} problems); {} devices, {} present, {} _INI; {} GPEs; EC {}; {} batteries, {} thermal zones",
