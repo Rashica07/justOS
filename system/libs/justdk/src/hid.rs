@@ -14,6 +14,17 @@ pub const PAGE_KEYBOARD: u16 = 0x07;
 pub const PAGE_BUTTON: u16 = 0x09;
 pub const PAGE_CONSUMER: u16 = 0x0C;
 pub const PAGE_DIGITIZER: u16 = 0x0D;
+/// USB HID Power Device (`0x84`) and Battery System (`0x85`) usage pages (UPS / HID batteries).
+pub const PAGE_POWER: u16 = 0x84;
+pub const PAGE_BATTERY: u16 = 0x85;
+
+/// Battery System usages (`PAGE_BATTERY = 0x85`).
+pub const USAGE_BAT_CHARGING: u16 = 0x44;
+pub const USAGE_BAT_DISCHARGING: u16 = 0x45;
+pub const USAGE_BAT_REMAINING_CAP: u16 = 0x66;
+pub const USAGE_BAT_RUNTIME_TO_EMPTY: u16 = 0x68;
+pub const USAGE_BAT_AC_PRESENT: u16 = 0xD0;
+pub const USAGE_BAT_PRESENT: u16 = 0xD1;
 /// The consumer page's horizontal wheel ("AC Pan").
 pub const USAGE_AC_PAN: u16 = 0x238;
 
@@ -445,6 +456,69 @@ pub fn decode(fields: &[Field], report: &[u8], scale: i32) -> Report {
     out
 }
 
+/// State decoded from a USB HID Power Device / Battery System report (UPS or HID battery).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct BatteryReport {
+    pub percent: Option<u8>,
+    pub runtime_sec: Option<u32>,
+    pub ac_present: Option<bool>,
+    pub charging: Option<bool>,
+    pub discharging: Option<bool>,
+    pub present: Option<bool>,
+}
+
+/// Whether `fields` describes a HID Power Device / Battery System (UPS or HID battery).
+pub fn is_battery(fields: &[Field]) -> bool {
+    fields.iter().any(|f| !f.constant && (f.page == PAGE_POWER || f.page == PAGE_BATTERY))
+}
+
+/// Decodes battery/UPS status fields from a HID input report.
+pub fn decode_battery(fields: &[Field], data: &[u8]) -> Option<BatteryReport> {
+    let uses_ids = uses_report_ids(fields);
+    let (id, body) = if uses_ids { (*data.first()?, &data[1..]) } else { (0, data) };
+    let mut out = BatteryReport::default();
+    let mut matched = false;
+    for f in fields.iter().filter(|f| f.report_id == id && !f.constant && f.variable) {
+        for i in 0..f.count as u32 {
+            let Some(v) = f.value(body, i) else { continue };
+            match f.usage(i) {
+                (PAGE_BATTERY, USAGE_BAT_REMAINING_CAP) => {
+                    let pct = if f.logical_max > 0 && f.logical_max != 100 {
+                        let range = (f.logical_max as i64 - f.logical_min as i64).max(1);
+                        (((v as i64 - f.logical_min as i64).clamp(0, range) * 100) / range) as u8
+                    } else {
+                        v.clamp(0, 100) as u8
+                    };
+                    out.percent = Some(pct);
+                    matched = true;
+                }
+                (PAGE_BATTERY, USAGE_BAT_RUNTIME_TO_EMPTY) => {
+                    out.runtime_sec = Some(v.max(0) as u32);
+                    matched = true;
+                }
+                (PAGE_BATTERY, USAGE_BAT_AC_PRESENT) => {
+                    out.ac_present = Some(v != 0);
+                    matched = true;
+                }
+                (PAGE_BATTERY, USAGE_BAT_CHARGING) => {
+                    out.charging = Some(v != 0);
+                    matched = true;
+                }
+                (PAGE_BATTERY, USAGE_BAT_DISCHARGING) => {
+                    out.discharging = Some(v != 0);
+                    matched = true;
+                }
+                (PAGE_BATTERY, USAGE_BAT_PRESENT) => {
+                    out.present = Some(v != 0);
+                    matched = true;
+                }
+                _ => {}
+            }
+        }
+    }
+    matched.then_some(out)
+}
+
 /// Scan code set 1 (make codes 0x00..0x58) to HID usage.
 const SCANCODES: [u8; 0x59] = [
     0x00, 0x29, 0x1E, 0x1F, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x2D, 0x2E, 0x2A, 0x2B, // 00
@@ -676,5 +750,32 @@ mod tests {
         assert_eq!(decode(&f, &[1, 1], 100).buttons, 1);
         assert_eq!(decode(&f, &[2, 0xFB], 100).dx, -5);
         assert_eq!(decode(&f, &[2, 0xFB], 100).buttons, 0);
+    }
+
+    #[test]
+    fn ups_battery_report() {
+        // Minimal HID Power Device / Battery System descriptor (Report ID 1:
+        // RemainingCapacity %, RunTimeToEmpty 16-bit s, AC/Charging/Discharging/Present flags).
+        let desc = [
+            0x05, 0x84, 0x09, 0x04, 0xA1, 0x01, // Usage Page (Power Device), Usage (UPS), Collection (App)
+            0x85, 0x01, // Report ID 1
+            0x05, 0x85, // Usage Page (Battery System)
+            0x09, 0x66, 0x15, 0x00, 0x25, 0x64, 0x75, 0x08, 0x95, 0x01, 0x81, 0x02, // RemainingCapacity 0..100
+            0x09, 0x68, 0x15, 0x00, 0x26, 0xFF, 0x7F, 0x75, 0x10, 0x95, 0x01, 0x81, 0x02, // RunTimeToEmpty
+            0x09, 0xD0, 0x09, 0x44, 0x09, 0x45, 0x09, 0xD1, // AC, Charging, Discharging, Present
+            0x15, 0x00, 0x25, 0x01, 0x75, 0x01, 0x95, 0x04, 0x81, 0x02, // 4 flag bits
+            0x75, 0x04, 0x95, 0x01, 0x81, 0x03, // 4 padding bits
+            0xC0,
+        ];
+        let fields = parse(&desc);
+        assert!(is_battery(&fields));
+        // Report ID 1: 87%, 1800s (0x0708), AC=1, Charging=1, Discharging=0, Present=1 => 0b1011 = 0x0B
+        let b = decode_battery(&fields, &[0x01, 87, 0x08, 0x07, 0x0B]).unwrap();
+        assert_eq!(b.percent, Some(87));
+        assert_eq!(b.runtime_sec, Some(1800));
+        assert_eq!(b.ac_present, Some(true));
+        assert_eq!(b.charging, Some(true));
+        assert_eq!(b.discharging, Some(false));
+        assert_eq!(b.present, Some(true));
     }
 }

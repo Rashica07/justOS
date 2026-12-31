@@ -59,7 +59,9 @@ struct Hid {
     endpoint: u8,
     fields: Vec<Field>,
     keys: IrqLock<Keys>,
+    battery_last: IrqLock<Option<hid::BatteryReport>>,
     keyboard: bool,
+    battery: bool,
     /// Set by `remove`; the repeat thread then ends and sets `stopped`.
     dead: AtomicBool,
     stopped: AtomicBool,
@@ -78,6 +80,22 @@ unsafe extern "C" fn report(ctx: *mut c_void, data: *const u8, len: u32) {
 
 impl Hid {
     fn handle(&self, data: &[u8]) {
+        if self.battery {
+            if let Some(b) = hid::decode_battery(&self.fields, data) {
+                let mut last = self.battery_last.lock();
+                if *last != Some(b) {
+                    *last = Some(b);
+                    justdrv::info!(
+                        "usbhid: UPS/battery {}% ac={:?} charging={:?} discharging={:?} runtime_s={:?}",
+                        b.percent.map_or(0, |p| p),
+                        b.ac_present,
+                        b.charging,
+                        b.discharging,
+                        b.runtime_sec
+                    );
+                }
+            }
+        }
         let r = hid::decode(&self.fields, data, ABS_MAX);
         let dev = self.device;
         if r.has_keys {
@@ -193,7 +211,9 @@ fn probe(dev: &DeviceInfo) -> Status {
         endpoint: ep.address,
         fields: Vec::new(),
         keys: IrqLock::new(Keys::default()),
+        battery_last: IrqLock::new(None),
         keyboard: false,
+        battery: false,
         dead: AtomicBool::new(false),
         stopped: AtomicBool::new(false),
     };
@@ -216,6 +236,7 @@ fn probe(dev: &DeviceInfo) -> Status {
     }
     let usable = |f: &[Field]| {
         f.iter().any(|x| x.page == hid::PAGE_KEYBOARD || x.page == hid::PAGE_BUTTON || (x.page == hid::PAGE_DESKTOP && x.variable))
+            || hid::is_battery(f)
     };
     if !usable(&hid.fields) {
         // Fall back to the boot protocol, whose reports are fixed.
@@ -227,6 +248,7 @@ fn probe(dev: &DeviceInfo) -> Status {
         hid.control(REQ_SET_PROTOCOL, 0);
     }
     hid.keyboard = hid.fields.iter().any(|f| f.page == hid::PAGE_KEYBOARD || f.usage(0).0 == hid::PAGE_KEYBOARD);
+    hid.battery = hid::is_battery(&hid.fields);
     let absolute = hid.fields.iter().any(|f| f.page == hid::PAGE_DESKTOP && !f.relative && f.usage(0).1 == hid::USAGE_X);
     let pointer = hid.fields.iter().any(|f| f.page == hid::PAGE_BUTTON || (f.page == hid::PAGE_DESKTOP && f.usage(0).1 == hid::USAGE_X));
 
@@ -247,12 +269,13 @@ fn probe(dev: &DeviceInfo) -> Status {
     DEVICES.lock().push((dev.id, ctx as usize));
     // A tip switch on the digitizer page: a finger or a pen on a screen.
     let touch = h.fields.iter().any(|f| f.page == hid::PAGE_DIGITIZER && f.usages.iter().any(|&u| u & 0xFFFF == hid::USAGE_TIP_SWITCH as u32));
-    let what = match (h.keyboard, pointer, absolute) {
-        (true, true, _) => "keyboard and pointer",
-        (true, false, _) => "keyboard",
-        (false, _, true) if touch => "touch screen",
-        (false, _, true) => "tablet",
-        (false, _, false) => "mouse",
+    let what = match (h.keyboard, pointer, absolute, h.battery) {
+        (true, true, _, _) => "keyboard and pointer",
+        (true, false, _, _) => "keyboard",
+        (false, _, true, _) if touch => "touch screen",
+        (false, _, true, _) => "tablet",
+        (false, false, false, true) => "UPS / battery",
+        (false, _, false, _) => "mouse",
     };
     justdrv::info!("{what} ready ({} report fields)", h.fields.len());
     OK
