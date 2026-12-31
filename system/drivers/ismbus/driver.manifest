@@ -1,0 +1,7 @@
+name        = ismbus
+version     = 0.1.0
+class       = other
+description = Intel ICH/PCH SMBus host controller
+author      = justOS
+boot        = no
+match       = pci-vendor 8086 0c:05
