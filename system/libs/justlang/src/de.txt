@@ -7064,3 +7064,22 @@ Gib eine Adresse oder einen Suchbegriff ein.
 
 È uscito justOS {}: si installa da Info sistema.
 justOS {} ist da: Installation über Systeminfo.
+
+# system/kernel/src/gui/apps/prefs.rs (Intro di avvio)
+Intro di avvio
+Start-Intro
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Startbildschirm von justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klassisch
+
+Notte
+Nacht
+
+Minimale
+Minimal
+
+Logo
+Logo

@@ -7061,3 +7061,22 @@ Type an address or something to search for.
 
 È uscito justOS {}: si installa da Info sistema.
 justOS {} is out: install it from About This System.
+
+# system/kernel/src/gui/apps/prefs.rs (Intro di avvio)
+Intro di avvio
+Boot intro
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOS startup screen (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Classic
+
+Notte
+Midnight
+
+Minimale
+Minimal
+
+Logo
+Logo

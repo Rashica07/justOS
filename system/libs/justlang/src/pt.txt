@@ -5653,3 +5653,22 @@ Escreva um endereço ou algo para procurar.
 
 È uscito justOS {}: si installa da Info sistema.
 Saiu o justOS {}: instala-se em Informações do sistema.
+
+# system/kernel/src/gui/apps/prefs.rs (Intro di avvio)
+Intro di avvio
+Intro de inicialização
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Tela inicial do justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Clássico
+
+Notte
+Noite
+
+Minimale
+Minimalista
+
+Logo
+Logo
