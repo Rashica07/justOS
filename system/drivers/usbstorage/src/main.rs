@@ -29,7 +29,7 @@ use core::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 justdrv::driver! {
     name: "usbstorage",
-    version: "1.0.2",
+    version: "1.0.3",
     probe: probe,
     remove: remove,
 }
@@ -64,9 +64,13 @@ const MODESWITCH: &[(u16, u16, &str)] = &[
 
 const IO_TIMEOUT: u32 = 20_000;
 /// The same until a device was read once: a silent one is started over.
-const FIRST_IO_TIMEOUT: u32 = 8_000;
+const FIRST_IO_TIMEOUT: u32 = 20_000;
 /// Some flash drives need a while after a reset before they answer again.
 const SETTLE_MS: u64 = 500;
+/// Pause for one just plugged in (Linux's `delay_use`); while the system
+/// starts, the drives have had power for long.
+const PLUGGED_MS: u64 = 1000;
+const BOOT_MS: u64 = 10_000;
 
 /// One mass storage interface.
 struct Msd {
@@ -167,7 +171,8 @@ impl Msd {
         cbw[13] = lun;
         cbw[14] = cb.len() as u8;
         cbw[15..15 + cb.len()].copy_from_slice(cb);
-        match self.transfer(self.bulk_out, &mut cbw, 5000) {
+        // One still busy with itself takes its time to listen.
+        match self.transfer(self.bulk_out, &mut cbw, timeout.max(5000)) {
             Ok(31) => {}
             Ok(_) => return Err(Fail::Error(E_IO)),
             Err(E_GONE) => return Err(Fail::Error(E_GONE)),
@@ -414,6 +419,24 @@ fn start_lun(dev: &DeviceInfo, m: &'static Msd, lun: u8) -> bool {
         justdrv::warn!("{model}: unsupported block size {block_size}");
         return false;
     }
+    // Its first blocks are read before anything it could do without is asked:
+    // questions a drive does not know silence some of them for good.
+    if kind != 0x05 {
+        let count = (4096 / block_size as u64).clamp(1, blocks) as u8;
+        let mut first = alloc::vec![0u8; count as usize * block_size as usize];
+        for attempt in 0..3 {
+            match m.command(lun, &[READ_10, 0, 0, 0, 0, 0, 0, 0, count, 0], &mut first, true, FIRST_IO_TIMEOUT) {
+                Ok(_) => break,
+                Err(Fail::Check) => {
+                    let (key, asc) = m.sense(lun);
+                    justdrv::warn!("{model}: first read failed (sense key {key:#x}, code {asc:#04x})");
+                }
+                // Being started over: it comes back by itself.
+                Err(Fail::Error(_)) if m.gone.load(Ordering::Acquire) => return false,
+                Err(Fail::Error(e)) => justdrv::warn!("{model}: first read failed ({}), attempt {}", justdrv::status_name(e), attempt + 1),
+            }
+        }
+    }
     // Write protection: MODE SENSE header, byte 2 bit 7. Optional.
     let mut mode = [0u8; 192];
     let answer = if m.care > 0 { Ok(0) } else { m.command(lun, &[MODE_SENSE_6, 0, 0x3F, 0, 192, 0], &mut mode, true, 5000) };
@@ -465,8 +488,8 @@ fn probe(dev: &DeviceInfo) -> Status {
         proven: AtomicBool::new(MODESWITCH.iter().any(|&(v, p, _)| (v, p) == id)),
         busy: AtomicU32::new(0),
     }));
-    if care > 0 {
-        justdrv::sleep_ms(1000);
+    if care > 0 || justdrv::time_ms() > BOOT_MS {
+        justdrv::sleep_ms(PLUGGED_MS);
     }
     if let Some(&(_, _, what)) = MODESWITCH.iter().find(|&&(v, p, _)| v == dev.vendor && p == dev.device) {
         // Allow the removal, then eject (start/stop unit, LoEj): the

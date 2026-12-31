@@ -29,7 +29,7 @@ use core::sync::atomic::{fence, AtomicBool, AtomicU16, AtomicU32, AtomicU8, Orde
 
 justdrv::driver! {
     name: "ehci",
-    version: "1.1.1",
+    version: "1.1.2",
     probe: probe,
 }
 
@@ -245,6 +245,10 @@ impl Pipe {
 
     /// Hands qTD `first` to the controller (the overlay must be idle).
     fn start(&self, first: usize) {
+        // After a short packet the overlay still counts bytes to come, and the
+        // controller would follow its alternate pointer (the stop qTD) for
+        // ever instead of this one: take that away first.
+        self.mem.write::<u32>(20, LINK_T);
         fence(Ordering::SeqCst);
         self.mem.write::<u32>(16, self.qtd_phys(first));
     }

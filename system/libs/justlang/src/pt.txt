@@ -5612,3 +5612,9 @@ Schede di lato
 Abas na lateral
 In una riga sopra la pagina, non nella barra laterale
 Em uma linha acima da página, não na barra lateral
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+O computador a vê, mas ela não responde quando é lida. Tente outra porta.
+Il computer la vede, ma non contiene un formato che justOS conosce.
+O computador a vê, mas ela não contém um formato que o justOS conheça.
+Barra laterale
+Barra lateral

@@ -7023,3 +7023,9 @@ Schede di lato
 Tabs an der Seite
 In una riga sopra la pagina, non nella barra laterale
 In einer Zeile über der Seite, nicht in der Seitenleiste
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+Der Computer sieht ihn, aber er antwortet beim Lesen nicht. Versuche einen anderen Anschluss.
+Il computer la vede, ma non contiene un formato che justOS conosce.
+Der Computer sieht ihn, aber er enthält kein Format, das justOS kennt.
+Barra laterale
+Seitenleiste

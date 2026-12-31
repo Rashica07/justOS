@@ -7020,3 +7020,9 @@ Schede di lato
 Tabs on the side
 In una riga sopra la pagina, non nella barra laterale
 In a row over the page, not in the sidebar
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+The computer sees it, but it does not answer when read. Try another port.
+Il computer la vede, ma non contiene un formato che justOS conosce.
+The computer sees it, but it holds no format justOS knows.
+Barra laterale
+Sidebar

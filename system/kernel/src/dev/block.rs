@@ -318,7 +318,28 @@ pub fn register(device: u32, desc: *const BlockDesc) -> Status {
     for p in parts {
         crate::fs::offer(&p);
     }
+    if disk.removable && crate::time::uptime_ms() > 20_000 {
+        tell_if_unusable(&disk);
+    }
     n as Status
+}
+
+/// A stick just plugged in of which nothing can be opened: says why, rather
+/// than looking as if it had not been seen.
+fn tell_if_unusable(disk: &Arc<Disk>) {
+    let mine = |d: &Arc<Disk>| Arc::ptr_eq(d, disk) || d.parent.as_ref().is_some_and(|(p, _)| Arc::ptr_eq(p, disk));
+    if *disk.gone.lock() || list().iter().any(|d| mine(d) && crate::fs::is_mounted_on(&d.name)) {
+        return;
+    }
+    let mut first = alloc::vec![0u8; disk.sector_size as usize];
+    let text = if disk.read(0, &mut first) != OK {
+        "Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta."
+    } else {
+        "Il computer la vede, ma non contiene un formato che justOS conosce."
+    };
+    crate::warn!("disk", "{}: nothing on it can be opened", disk.name);
+    let name = if disk.model.is_empty() { "Chiavetta" } else { &disk.model };
+    crate::gui::notify(name, text, "usb");
 }
 
 /// Removes the disks of a device (driver unloaded). Fails while one of them
