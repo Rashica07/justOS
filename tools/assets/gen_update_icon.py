@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Draws the icon of this version of justOS (Info sistema, the updates): the
 system's wallpaper (Enrosadira, the Dolomites at sunset) on a tile, and the
-version's number (from system/Cargo.toml, without a last .0: 0.19, 0.19.1)
+version's number (from system/Cargo.toml, without a last .0: 0.19, 0.19.1; "beta"
+under it when it is one)
 over it in dark glass, as just UI's panels are: what is behind blurred and
 more saturated, a dark tint, a thin light edge. To run again when the version
 changes, with gen_pixicons.py after it.
@@ -50,14 +51,19 @@ def squircle(side):
 def number():
     """The version in Allo, centred."""
     version = re.search(r'^version = "(.+?)"', open(os.path.join(HERE, "..", "..", "system", "Cargo.toml")).read(), re.M)[1]
+    version, _, pre = version.partition("-")
     version = re.sub(r"^(\d+\.\d+)\.0$", r"\1", version)
     m = Image.new("L", (N * 3, N))
     font = ImageFont.truetype(os.path.join(HERE, "fonts", "Allo.ttf"), 100 * K)
     axes = font.get_variation_axes()
     font.set_variation_by_axes([800 if a["maximum"] > 500 else a["maximum"] for a in axes])
     ImageDraw.Draw(m).text((N * 3 // 2, N // 2), version, font=font, fill=255, anchor="mm")
+    if pre:
+        small = font.font_variant(size=50 * K)
+        small.set_variation_by_axes([800 if a["maximum"] > 500 else a["maximum"] for a in axes])
+        ImageDraw.Draw(m).text((N * 3 // 2, N // 2 + 68 * K), pre.split(".")[0], font=small, fill=255, anchor="mm")
     m = m.crop(m.getbbox())
-    k = min(HEIGHT / m.height, WIDTH / m.width)
+    k = min(HEIGHT * (1.6 if pre else 1) / m.height, WIDTH / m.width)
     size = (round(m.width * k), round(m.height * k))
     out = Image.new("L", (N, N))
     out.paste(m.resize(size, Image.LANCZOS), ((N - size[0]) // 2, (N - size[1]) // 2))

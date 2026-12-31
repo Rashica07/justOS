@@ -36,7 +36,7 @@ use alloc::string::String;
 use alloc::sync::Arc;
 use alloc::vec::Vec;
 use core::cmp::Ordering;
-use core::sync::atomic::{AtomicBool, AtomicU32, Ordering as AtomicOrdering};
+use core::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering as AtomicOrdering};
 use justdeb::index::Pkg;
 use justdeb::release::Source;
 use justdeb::resolve::{Plan, LOCAL};
@@ -59,8 +59,39 @@ const SLACK: u64 = 24 << 20;
 const GIVE_UP_MS: u64 = 40 * 60 * 1000;
 const POLL_MS: u64 = 400;
 
-/// One installation at a time: dpkg's database is locked while it runs.
+/// dpkg runs once at a time: its database is locked while it does. The
+/// downloads of several installations go on side by side.
 static BUSY: AtomicBool = AtomicBool::new(false);
+/// The archive's index is read (and downloaded) once at a time.
+static INDEX: AtomicBool = AtomicBool::new(false);
+/// Installations downloading or installing now.
+static LIVE: AtomicU32 = AtomicU32::new(0);
+/// Packages of one installation downloaded at once.
+const LINES: usize = 4;
+/// What an installation the owner stopped ends with.
+pub const CANCELLED: &str = "annullata";
+
+/// Held until dropped: one of the flags above.
+struct Gate(&'static AtomicBool);
+
+impl Gate {
+    /// Waits its turn; None if `go_on` says to give up meanwhile.
+    fn wait(flag: &'static AtomicBool, go_on: &mut dyn FnMut() -> bool) -> Option<Gate> {
+        while flag.swap(true, AtomicOrdering::SeqCst) {
+            if !go_on() {
+                return None;
+            }
+            crate::task::sleep_ms(200);
+        }
+        Some(Gate(flag))
+    }
+}
+
+impl Drop for Gate {
+    fn drop(&mut self) {
+        self.0.store(false, AtomicOrdering::SeqCst);
+    }
+}
 
 // ----------------------------------------------------------------------------
 // dpkg's data
@@ -314,9 +345,7 @@ pub fn remove(name: &str) -> Result<String, String> {
     if installed_version(name).is_none() {
         return Err(format!("«{name}» non è installato"));
     }
-    if BUSY.swap(true, AtomicOrdering::SeqCst) {
-        return Err(String::from("un'altra installazione è in corso"));
-    }
+    let busy = Gate::wait(&BUSY, &mut || true);
     let base = base_names();
     // What stays (KEEP) keeps what it needs, as a package of the owner's.
     let mut auto = justdeb::auto::marked(&read_text(EXTENDED_STATES).unwrap_or_default());
@@ -324,7 +353,7 @@ pub fn remove(name: &str) -> Result<String, String> {
     let mut names = alloc::vec![String::from(name)];
     names.extend(justdeb::auto::orphans(&apt::installed(), &auto, &[name]).into_iter().filter(|n| !base.contains(n)));
     let r = run("remove", "", &names.join(" "));
-    BUSY.store(false, AtomicOrdering::SeqCst);
+    drop(busy);
     let gone: Vec<&str> = names.iter().map(String::as_str).filter(|n| installed_version(n).is_none()).collect();
     mark_auto(&gone, false);
     match r {
@@ -392,6 +421,11 @@ impl Prepared {
         names.join(", ")
     }
 
+    /// Every package it installs, by name.
+    pub fn packages(&self) -> impl Iterator<Item = &str> {
+        self.plan.packages.iter().map(|p| p.name.as_str())
+    }
+
     /// Whether anything comes from the archive.
     pub fn downloads(&self) -> bool {
         self.plan.downloads().next().is_some()
@@ -436,12 +470,15 @@ fn prepare_local(info: Info, deb: String, step: &mut dyn FnMut(apt::Step<'_>)) -
     if let Some(why) = arch_problem(&info) {
         return Err(why);
     }
+    let index = Gate::wait(&INDEX, &mut || true);
     let planned = apt::plan(alloc::vec![info.pkg.clone()], step)?;
+    drop(index);
     prepare(info, deb, planned)
 }
 
 /// Prepares the installation of a package of the archive (`deb get`).
 pub fn prepare_name(name: &str, step: &mut dyn FnMut(apt::Step<'_>)) -> Result<Prepared, String> {
+    let _index = Gate::wait(&INDEX, &mut || true);
     // The index read once, for the name and for the plan.
     let (index, sources) = apt::load(false, step)?;
     let pkg = apt::find(&index, name)?;
@@ -472,6 +509,7 @@ pub fn upgradable(index: &justdeb::index::Index) -> Vec<(Pkg, String)> {
 /// daily check): None if all are up to date; else the installation, and
 /// (name, installed version, new version) for each.
 pub fn prepare_upgrade(step: &mut dyn FnMut(apt::Step<'_>)) -> Result<Option<(Prepared, Vec<(String, String, String)>)>, String> {
+    let _index = Gate::wait(&INDEX, &mut || true);
     let (index, sources) = apt::load(true, step)?;
     let found = upgradable(&index);
     let Some((first, _)) = found.first().cloned() else { return Ok(None) };
@@ -483,38 +521,103 @@ pub fn prepare_upgrade(step: &mut dyn FnMut(apt::Step<'_>)) -> Result<Option<(Pr
 // ----------------------------------------------------------------------------
 // Installing what is prepared
 
-/// How far an installation is (0..=1000) and what it is doing.
-type Report<'a> = &'a mut dyn FnMut(u32, &str);
+/// How far an installation is (0..=1000) and what it is doing; false stops
+/// it (what it had installed goes away again).
+type Report<'a> = &'a mut dyn FnMut(u32, &str) -> bool;
 
-/// Downloads the plan's packages: their Linux paths, by package name.
-fn fetch_all(p: &Prepared, report: Report<'_>, share: u32) -> Result<Vec<(String, String)>, String> {
-    let downloads: Vec<&Pkg> = p.plan.downloads().collect();
-    let total = p.plan.download_size().max(1);
-    let mut done = 0u64;
-    let mut out = Vec::new();
-    // The first package ever is downloaded before dpkg has run once.
-    if !downloads.is_empty() && !make_work() {
-        return Err(String::from("non riesco a creare la cartella dei pacchetti"));
-    }
-    for (n, pkg) in downloads.iter().enumerate() {
-        let doing = format!("Scarico {} ({} di {})…", pkg.name, n + 1, downloads.len());
-        report((done * share as u64 / total) as u32, &doing);
-        let file = apt::download(pkg, &p.sources, ARCHIVES, &mut |got, _| {
-            report(((done + got).min(total) * share as u64 / total) as u32, &doing);
-            true
-        })?;
-        done += pkg.size;
-        out.push((pkg.name.clone(), format!("{ARCHIVES_LINUX}/{}", file.rsplit('/').next().unwrap_or(""))));
-    }
-    Ok(out)
+/// The downloads of one installation, shared by the threads that do them.
+struct Fetch {
+    pkgs: Vec<Pkg>,
+    sources: Vec<Source>,
+    dir: String,
+    next: AtomicU32,
+    done: AtomicU32,
+    /// Bytes so far, all together.
+    got: AtomicU64,
+    stop: AtomicBool,
+    live: AtomicU32,
+    error: IrqLock<Option<String>>,
 }
 
-/// Takes the downloaded packages away.
-fn clean_archives() {
-    if let Ok(dir) = fs::abs(ARCHIVES) {
-        for (e, _) in fs::list_dir(&dir).unwrap_or_default() {
-            let _ = fs::remove(&dir.join(&e.name));
+impl Fetch {
+    fn work(&self) {
+        while !self.stop.load(AtomicOrdering::SeqCst) {
+            let Some(pkg) = self.pkgs.get(self.next.fetch_add(1, AtomicOrdering::SeqCst) as usize) else { break };
+            let mut had = 0u64;
+            let r = apt::download(pkg, &self.sources, &self.dir, &mut |now, _| {
+                self.got.fetch_add(now.saturating_sub(had), AtomicOrdering::SeqCst);
+                had = had.max(now);
+                !self.stop.load(AtomicOrdering::SeqCst)
+            });
+            if let Err(e) = r {
+                self.error.lock().get_or_insert(e);
+                self.stop.store(true, AtomicOrdering::SeqCst);
+            }
+            self.done.fetch_add(1, AtomicOrdering::SeqCst);
         }
+        self.live.fetch_sub(1, AtomicOrdering::SeqCst);
+    }
+}
+
+/// Downloads the plan's packages into `dir` (of ARCHIVES), a few at once:
+/// their Linux paths, by package name.
+fn fetch_all(p: &Prepared, dir: &str, report: Report<'_>, share: u32) -> Result<Vec<(String, String)>, String> {
+    let pkgs: Vec<Pkg> = p.plan.downloads().cloned().collect();
+    if pkgs.is_empty() {
+        return Ok(Vec::new());
+    }
+    // The first package ever is downloaded before dpkg has run once.
+    let folder = format!("{ARCHIVES}/{dir}");
+    if !make_work() || !fs::abs(&folder).is_ok_and(|d| fs::exists(&d) || fs::make_dir(&d).is_ok()) {
+        return Err(String::from("non riesco a creare la cartella dei pacchetti"));
+    }
+    let total = p.plan.download_size().max(1);
+    let count = pkgs.len();
+    let out = pkgs.iter().map(|q| (q.name.clone(), format!("{ARCHIVES_LINUX}/{dir}/{}", apt::file_name(q)))).collect();
+    let f = Arc::new(Fetch {
+        pkgs,
+        sources: p.sources.clone(),
+        dir: folder,
+        next: AtomicU32::new(0),
+        done: AtomicU32::new(0),
+        got: AtomicU64::new(0),
+        stop: AtomicBool::new(false),
+        live: AtomicU32::new(0),
+        error: IrqLock::new(None),
+    });
+    for n in 0..LINES.min(count) {
+        f.live.fetch_add(1, AtomicOrdering::SeqCst);
+        let g = f.clone();
+        if crate::task::spawn("debfetch", move || g.work()).is_none() {
+            f.live.fetch_sub(1, AtomicOrdering::SeqCst);
+            if n == 0 {
+                return Err(String::from("memoria insufficiente"));
+            }
+            break;
+        }
+    }
+    let mut stopped = false;
+    while f.live.load(AtomicOrdering::SeqCst) > 0 {
+        let got = f.got.load(AtomicOrdering::SeqCst).min(total);
+        let n = (f.done.load(AtomicOrdering::SeqCst) as usize + 1).min(count);
+        if !report((got * share as u64 / total) as u32, &format!("Scarico {n} di {count}…")) {
+            stopped = true;
+            f.stop.store(true, AtomicOrdering::SeqCst);
+        }
+        crate::task::sleep_ms(150);
+    }
+    if stopped {
+        return Err(String::from(CANCELLED));
+    }
+    let failed = f.error.lock().take();
+    failed.map_or(Ok(out), Err)
+}
+
+/// Takes downloaded packages away: `dir`, a folder of ARCHIVES, or all of
+/// it ("").
+fn clean_archives(dir: &str) {
+    if let Ok(d) = fs::abs(ARCHIVES) {
+        let _ = if dir.is_empty() { fs::remove_all(&d) } else { fs::remove_all(&d.join(dir)) };
     }
 }
 
@@ -562,44 +665,66 @@ fn dpkg_batch(files: &[String], report: Report<'_>, from: u32, to: u32) -> Resul
 /// (an earlier version, if there was one, is dpkg's to keep). The log, or
 /// why it failed and dpkg's last words.
 pub fn install_prepared(p: &Prepared, report: Report<'_>) -> Result<String, (String, String)> {
-    if BUSY.swap(true, AtomicOrdering::SeqCst) {
-        return Err((String::from("Un'altra installazione è in corso: aspetta che finisca."), String::new()));
+    let first = Gate::wait(&INDEX, &mut || true);
+    if LIVE.fetch_add(1, AtomicOrdering::SeqCst) == 0 {
+        // Left by an installation the power cut short.
+        clean_archives("");
     }
-    let r = install_locked(p, report);
-    clean_archives();
-    BUSY.store(false, AtomicOrdering::SeqCst);
+    drop(first);
+    let dir = next_out("get");
+    let r = install_in(p, &dir, report);
+    clean_archives(&dir);
+    LIVE.fetch_sub(1, AtomicOrdering::SeqCst);
     r
 }
 
-fn install_locked(p: &Prepared, report: Report<'_>) -> Result<String, (String, String)> {
+fn install_in(p: &Prepared, dir: &str, report: Report<'_>) -> Result<String, (String, String)> {
+    let cancelled = || (String::from(CANCELLED), String::new());
     let share = if p.downloads() { 400 } else { 0 };
-    let files = fetch_all(p, report, share).map_err(|e| (format!("Lo scaricamento non è riuscito: {e}."), String::new()))?;
+    let files = fetch_all(p, dir, report, share)
+        .map_err(|e| if e == CANCELLED { cancelled() } else { (format!("Lo scaricamento non è riuscito: {e}."), String::new()) })?;
+    let _busy = Gate::wait(&BUSY, &mut || report(share, "Aspetto l'altra installazione…")).ok_or_else(cancelled)?;
     let path_of = |pkg: &Pkg| if pkg.source == LOCAL { Some(p.deb.clone()) } else { files.iter().find(|(n, _)| *n == pkg.name).map(|(_, f)| f.clone()) };
     let before = apt::installed();
+    // Another installation, meanwhile, may have brought some of them.
+    let there = |q: &Pkg| {
+        q.source != LOCAL && q.name != p.info.name && before.iter().any(|b| b.name == q.name && version_cmp(&b.version, &q.version) != Ordering::Less)
+    };
     let new: Vec<String> = p.plan.packages.iter().filter(|q| !before.iter().any(|b| b.name == q.name)).map(|q| q.name.clone()).collect();
+    let undo = || {
+        if !new.is_empty() {
+            let mut names = new.clone();
+            names.reverse();
+            let _ = run("undo", "", &names.join(" "));
+        }
+    };
     crate::info!("debinst", "installing {} {} with {} packages in {} runs", p.info.name, p.info.version, p.plan.packages.len(), p.plan.batches.len());
     let mut log = String::new();
     let batches = p.plan.batches.len() as u32;
     for (b, batch) in p.plan.batches.iter().enumerate() {
-        let list: Vec<String> = batch.iter().filter_map(|&i| path_of(&p.plan.packages[i])).collect();
+        let list: Vec<String> = batch.iter().map(|&i| &p.plan.packages[i]).filter(|q| !there(q)).filter_map(path_of).collect();
+        if list.is_empty() {
+            continue;
+        }
         let span = (985 - share) / batches.max(1);
         let from = share + b as u32 * span;
         match dpkg_batch(&list, report, from, from + span) {
             Ok(l) => log.push_str(&l),
             Err(e) => {
-                if !new.is_empty() {
-                    let mut names = new.clone();
-                    names.reverse();
-                    let _ = run("undo", "", &names.join(" "));
-                }
+                undo();
                 return Err(e);
             }
+        }
+        // Never in the middle of dpkg's work: between one run and the next.
+        if !report(from + span, "Configuro…") {
+            undo();
+            return Err(cancelled());
         }
     }
     // dpkg may have ended well without configuring everything (a trigger
     // left pending, say): what matters is that each package is there.
     let after = apt::installed();
-    if let Some(q) = p.plan.packages.iter().find(|q| !after.iter().any(|a| a.name == q.name && a.version == q.version)) {
+    if let Some(q) = p.plan.packages.iter().find(|q| !after.iter().any(|a| a.name == q.name && version_cmp(&a.version, &q.version) != Ordering::Less)) {
         return Err((format!("«{}» non risulta installato dopo dpkg.", q.name), last_lines(&log, 3)));
     }
     // The packages that came only for this one are apt's "automatically
@@ -877,6 +1002,7 @@ fn install(h: Handle, p: Prepared) {
         if s.step != doing {
             s.step = String::from(doing);
         }
+        true
     });
     if let Err((why, detail)) = r {
         return fail(&h, &why, &detail);
@@ -991,10 +1117,6 @@ impl DebInstall {
         };
         match (phase, label, prepared) {
             (Phase::Ready, "Installa" | "Reinstalla" | "Aggiorna", Some(p)) => {
-                if BUSY.load(AtomicOrdering::SeqCst) {
-                    fail(&self.h, "Un'altra installazione è in corso: aspetta che finisca.", "");
-                    return Action::Redraw;
-                }
                 {
                     let mut s = self.h.lock();
                     s.phase = Phase::Installing;

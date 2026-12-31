@@ -7871,3 +7871,239 @@ PgDn
 
 @notes welcome
 به «یادداشت‌ها» خوش آمدید\n\nایده‌هایتان را اینجا بنویسید: خط اول عنوان می‌شود و همه چیز خودبه‌خود ذخیره می‌شود.\n\nچند میانبر:\n• Ctrl+N یادداشت جدید\n• Ctrl+F جستجو در همهٔ یادداشت‌ها\n• Ctrl+L فهرست نشانه‌دار\n• Ctrl+P سنجاق کردن یادداشت به بالا\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} از همین‌جا و از انتشارهای GitHub نصب می‌شود.
+
+Scarico {} di {}…
+در حال دانلود {} از {}…
+
+Aspetto l'altra installazione…
+در انتظار نصب دیگر…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} از همین‌جا و از انتشارهای GitHub نصب می‌شود
+
+Chiavetta: formato non letto
+حافظهٔ USB: قالب ناشناخته
+
+La chiavetta non risponde
+حافظهٔ USB پاسخ نمی‌دهد
+
+Il computer non è collegato a internet.
+رایانه به اینترنت متصل نیست.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+شبکه به جست‌وجوی نشانی پاسخ نمی‌دهد (DNS).
+
+Non esiste un sito con questo indirizzo.
+در این نشانی هیچ وبگاهی وجود ندارد.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+اتصال امن ناموفق بود. تاریخ و ساعت را هم بررسی کنید.
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} منتشر شد: آن را از «دربارهٔ این رایانه» نصب کنید.
+
+{}: in uso dal sistema
+{}: در استفادهٔ سیستم
+
+Conferma MBR
+تأیید MBR
+
+Conferma
+تأیید
+
+Formatta
+قالب‌بندی
+
+Inizializza MBR
+راه‌اندازی اولیهٔ MBR
+
+Verifica
+بررسی
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+هشدار: همهٔ داده‌های این دیسک پاک می‌شود (جدول MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+هشدار: همهٔ داده‌های این دیسک پاک می‌شود (درایو تازهٔ JustFS).
+
+Impossibile smontare: {}
+جدا کردن ممکن نشد: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR ساخته و قالب‌بندی شد ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR ساخته شد، قالب‌بندی ناموفق بود ({})
+
+{}: tabella MBR creata
+{}: جدول MBR ساخته شد
+
+{}: disco azzerato e montato come {}:
+{}: دیسک پاک و به‌صورت {}: سوار شد
+
+{}: formattazione fallita ({})
+{}: قالب‌بندی ناموفق بود ({})
+
+{}: nessun problema trovato
+{}: مشکلی پیدا نشد
+
+{}: {} problemi trovati
+{}: {} مشکل پیدا شد
+
+{}: verifica non riuscita ({})
+{}: بررسی ناموفق بود ({})
+
+{}: ottimizzati {}
+{}: {} با TRIM بهینه شد
+
+{}: TRIM non supportato
+{}: TRIM پشتیبانی نمی‌شود
+
+{}: TRIM non riuscito ({})
+{}: TRIM ناموفق بود ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+دیسک انتخاب‌شده تغییر کرد: عملیات لغو شد.
+
+Intro di avvio
+پیش‌درآمد راه‌اندازی
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+صفحهٔ آغازین justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+کلاسیک
+
+Minimale
+ساده
+
+Logo
+نشان
+
+1 min
+۱ دقیقه
+
+3 min
+۳ دقیقه
+
+10 min
+۱۰ دقیقه
+
+30 min
+۳۰ دقیقه
+
+1 ora
+۱ ساعت
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+پس از مدتی بی‌فعالیتی نمایشگر را خاموش می‌کند و رایانه را به خواب می‌برد، با زمان‌های جداگانه برای باتری و برق.
+
+Alimentatore collegato
+آداپتور برق وصل است
+
+A batteria
+با باتری
+
+Rete elettrica
+برق شهری
+
+Stato attuale del computer
+وضعیت کنونی برق
+
+In scarica
+در حال خالی شدن
+
+Carica
+شارژ شده
+
+Batteria interna
+باتری داخلی
+
+Salute batteria
+سلامت باتری
+
+Capacità massima rispetto al nuovo
+بیشترین ظرفیت نسبت به باتری نو
+
+Spegni schermo (batteria)
+خاموش کردن نمایشگر (باتری)
+
+Senza attività a batteria
+هنگام بی‌فعالیتی با باتری
+
+Sospendi (batteria)
+خواب (باتری)
+
+Mette il computer in sospensione
+رایانه را به خواب می‌برد
+
+Spegni schermo (corrente)
+خاموش کردن نمایشگر (برق)
+
+Senza attività collegato alla rete
+هنگام بی‌فعالیتی با برق
+
+Sospendi (corrente)
+خواب (برق)
+
+Ripristina le impostazioni
+بازنشانی تنظیمات
+
+Inizializza justOS
+پاک کردن justOS
+
+Cancella e riavvia
+پاک کردن و راه‌اندازی مجدد
+
+Inizializza
+پاک کردن
+
+File, app e reti restano
+پرونده‌ها، برنامه‌ها و شبکه‌ها می‌مانند
+
+Cancella file, app installate, reti e impostazioni
+پرونده‌ها، برنامه‌های نصب‌شده، شبکه‌ها و تنظیمات را پاک می‌کند
+
+Non si può annullare: premi ancora
+این کار برگشت‌پذیر نیست: دوباره فشار دهید
+
+Premi ancora per confermare
+برای تأیید دوباره فشار دهید
+
+Aggiornamento sulla chiavetta
+به‌روزرسانی روی حافظهٔ USB
+
+Torna a {}
+بازگشت به {}
+
+Batteria {}%
+باتری {}%
+
+justOS {} è cambiato
+justOS {} تغییر کرده است
+
+questo computer non è partito da un disco con le due copie del sistema
+این رایانه از دیسکی با دو نسخهٔ سیستم راه‌اندازی نشده است
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+وقتی Secure Boot روشن است، این نسخه از حافظهٔ USB نصب می‌شود
+
+la release {} non ha i file per aggiornare da qui
+انتشار {} پرونده‌ای برای به‌روزرسانی از اینجا ندارد
+
+{}: il download non è riuscito ({})
+{}: دانلود ناموفق بود ({})
+
+{} non corrisponde alla somma della release
+{} با سرجمع انتشار مطابقت ندارد
+
+l'archivio dei file è danneggiato
+بایگانی پرونده‌ها آسیب دیده است
+
+non riesco a salvare {}: {}
+ذخیرهٔ {} ممکن نیست: {}

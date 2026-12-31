@@ -507,6 +507,7 @@ assets:
 	tools/assets/gen_fonts.py --sharp --persian rootfs/system/gui/persian@2x.bin
 	tools/assets/gen_fonts.py --world rootfs/system/gui/world.bin
 	tools/assets/gen_fonts.py --sharp --world rootfs/system/gui/world@2x.bin
+	tools/assets/gen_asia.py
 	tools/assets/gen_webfonts.py rootfs/system/gui/web.bin.gz
 	tools/assets/gen_pagefonts.py rootfs/system/gui/page
 	tools/assets/gen_certs.py rootfs

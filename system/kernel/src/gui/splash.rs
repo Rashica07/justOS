@@ -89,27 +89,69 @@ fn fill_cell(c: &mut Canvas, r: Rect, rads: [i32; 4], color: u32) {
     }
 }
 
-/// The splash with the bar at `percent`; the first call draws everything,
-/// later ones only the bar.
+/// Returns `(top_bg, bottom_bg, glow_color, glow_alpha)` for the active boot intro theme.
+fn theme_colors(theme: u32) -> (u32, u32, u32, u32) {
+    match theme {
+        1 => (0xFF0E_1628, 0xFF07_0B14, 0xFF1D_4ED8, 125), // Midnight Blue
+        2 => (0xFF05_0505, 0xFF00_0000, 0xFF00_0000, 0),   // Minimal Matte Black
+        _ => (BG_TOP, BG_BOTTOM, 0xFF8A_3014, 120),        // Classic justOS Glow
+    }
+}
+
+/// Attempts to load a user-supplied custom boot logo (`sys:/system/boot/logo.qoi`
+/// or `sys:/system/boot/logo.png`) once `sys:` is mounted.
+fn load_custom_logo() -> Option<Canvas> {
+    if crate::fs::volume("sys").is_none() {
+        return None;
+    }
+    for path in ["sys:/system/boot/logo.qoi", "sys:/system/boot/logo.png"] {
+        if let Ok(p) = crate::fs::abs(path) {
+            if let Ok(data) = crate::fs::read_file(&p) {
+                if let Some(img) = super::qoi::decode(&data).or_else(|| justimage::decode(&data)) {
+                    if img.w > 0 && img.h > 0 {
+                        return Some(img);
+                    }
+                }
+            }
+        }
+    }
+    None
+}
+
+/// The splash with the bar at `percent`; the first call clears any leftover
+/// firmware/OEM (BGRT) screen immediately and draws the selected justOS intro.
 pub fn show(percent: u32) {
+    // The settings are read at 85: until then the first picture stays, so
+    // that the bar never gets a background other than the one around it.
+    let theme = if percent >= 85 && crate::fs::volume("sys").is_some() { super::settings::get().boot_intro } else { 0 };
+    let (top, bot, glow_col, glow_alpha) = theme_colors(theme);
+    let custom = if theme == 3 && percent == 85 { load_custom_logo() } else { None };
     super::with_display(|d| {
         let (w, h) = (d.width(), d.height());
         let cx = w / 2;
         let logo_y = h / 2 - 40;
         let bar = Rect::new(cx - 110, h / 2 + 50, 220, 6);
         let first = d.scene.get(0, 0) & 0xFF_FFFF == 0;
-        let all = first || percent == 0;
+        let all = first || percent == 0 || (theme != 0 && percent == 85);
         let behind = Rect::new(bar.x - 2, bar.y - 2, bar.w + 4, bar.h + 4);
         let c = &mut d.scene;
-        // Everything the first time; later only the background behind the bar.
+        // Everything the first time (wiping any vendor splash); later only the bar.
         c.reset_clip();
         if !all {
             c.set_clip(behind);
         }
-        c.fill_round_grad(c.bounds(), 0, BG_TOP, BG_BOTTOM);
-        c.glow(cx, h, w.min(h) * 4 / 5, 0xFF8A_3014, 120);
+        c.fill_round_grad(c.bounds(), 0, top, bot);
+        if glow_alpha > 0 {
+            c.glow(cx, h, w.min(h) * 4 / 5, glow_col, glow_alpha);
+        }
         if all {
-            draw_mark(c, cx, logo_y, 64, 0xFFF2_EFE6);
+            if let Some(img) = &custom {
+                let mw = img.w.min(w / 2);
+                let mh = img.h.min(h / 3);
+                c.blit(img, 0, 0, Rect::new(cx - mw / 2, logo_y - mh / 2, mw, mh));
+            } else {
+                draw_mark(c, cx, logo_y, 64, 0xFFF2_EFE6);
+            }
         }
         c.reset_clip();
         // The bar: a faint track and a cream fill.

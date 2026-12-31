@@ -13,7 +13,7 @@ extern crate alloc;
 use alloc::boxed::Box;
 use alloc::string::String;
 use alloc::vec::Vec;
-use justdrv::{BlockDesc, DeviceInfo, Dma, Mmio, Mutex, Status, E_INVAL, E_IO, E_NODEV, E_NOMEM, E_TIMEOUT, OK, RES_MEMORY};
+use justdrv::{BlockDesc, DeviceInfo, Dma, Mmio, Mutex, Status, BLOCK_READONLY, E_INVAL, E_IO, E_NODEV, E_NOMEM, E_TIMEOUT, OK, RES_MEMORY};
 use core::ffi::c_void;
 
 justdrv::driver! {
@@ -50,6 +50,7 @@ const CMD_FR: u32 = 1 << 14;
 const CMD_CR: u32 = 1 << 15;
 
 const SIG_ATA: u32 = 0x0000_0101;
+const SIG_ATAPI: u32 = 0xEB14_0101;
 /// The disk's signature has not been received yet.
 const SIG_NONE: u32 = u32::MAX;
 
@@ -59,13 +60,16 @@ const TFD_BUSY: u32 = 0x88;
 const ATA_READ_DMA_EXT: u8 = 0x25;
 const ATA_WRITE_DMA_EXT: u8 = 0x35;
 const ATA_FLUSH_EXT: u8 = 0xEA;
+const ATA_PACKET: u8 = 0xA0;
+const ATA_IDENTIFY_PACKET: u8 = 0xA1;
 const ATA_IDENTIFY: u8 = 0xEC;
 const ATA_DATA_SET_MANAGEMENT: u8 = 0x06;
 const ATA_STANDBY_IMMEDIATE: u8 = 0xE0;
 
-/// Sectors per transfer through the bounce buffer (the kernel never asks
-/// for more than 128 at a time).
+/// Sectors per transfer through the bounce buffer (64 KiB).
 const MAX_SECTORS: u32 = 128;
+const ATAPI_SECTOR: usize = 2048;
+const MAX_ATAPI_SECTORS: u32 = (MAX_SECTORS * 512) / ATAPI_SECTOR as u32;
 
 /// Memory layout of the per-port DMA page.
 const CMD_LIST: usize = 0; // 32 headers x 32 bytes
@@ -82,6 +86,7 @@ struct Port {
 struct Disk {
     port: Mutex<Port>,
     sectors: u64,
+    atapi: bool,
 }
 
 impl Port {
@@ -217,12 +222,98 @@ impl Port {
         }
         OK
     }
+
+    /// Runs one 12-byte ATAPI PACKET (SCSI) command on slot 0.
+    fn packet(&self, cdb: &[u8; 12], bytes: usize) -> Status {
+        if !justdrv::wait_until(1000, || self.read(P_TFD) & TFD_BUSY == 0) {
+            return E_TIMEOUT;
+        }
+        let m = &self.mem;
+        // Command header 0: FIS length 5 dwords, bit 5 = ATAPI, one PRD if data.
+        let flags: u32 = 5 | (1 << 5) | (if bytes > 0 { 1u32 } else { 0 }) << 16;
+        m.write::<u32>(CMD_LIST, flags);
+        m.write::<u32>(CMD_LIST + 4, 0);
+        m.write::<u64>(CMD_LIST + 8, m.phys() + CMD_TABLE as u64);
+        let mut fis = [0u8; 20];
+        fis[0] = 0x27;
+        fis[1] = 0x80;
+        fis[2] = ATA_PACKET;
+        fis[3] = if bytes > 0 { 1 } else { 0 }; // DMA when transferring data
+        let limit = bytes.min(0xFFFF);
+        fis[5] = limit as u8;
+        fis[6] = (limit >> 8) as u8;
+        for (i, b) in fis.iter().enumerate() {
+            m.write::<u8>(CMD_TABLE + i, *b);
+        }
+        // ACMD sits at offset 0x40 in the command table.
+        for (i, b) in cdb.iter().enumerate() {
+            m.write::<u8>(CMD_TABLE + 0x40 + i, *b);
+        }
+        if bytes > 0 {
+            m.write::<u64>(CMD_TABLE + 0x80, self.bounce.phys());
+            m.write::<u32>(CMD_TABLE + 0x88, 0);
+            m.write::<u32>(CMD_TABLE + 0x8C, (bytes - 1) as u32);
+        }
+        self.write(P_IS, u32::MAX);
+        self.write(P_CI, 1);
+        let mut failed = false;
+        let done = justdrv::wait_until(15_000, || {
+            if self.read(P_IS) & (1 << 30) != 0 {
+                failed = true;
+                return true;
+            }
+            self.read(P_CI) & 1 == 0
+        });
+        if failed || !done || self.read(P_TFD) & 1 != 0 {
+            self.stop();
+            self.write(P_SERR, u32::MAX);
+            self.write(P_IS, u32::MAX);
+            self.start();
+            return if done { E_IO } else { E_TIMEOUT };
+        }
+        OK
+    }
 }
 
 impl Disk {
     fn transfer(&self, lba: u64, count: u32, buf: *mut u8, write: bool) -> Status {
         if count == 0 || lba + count as u64 > self.sectors {
             return E_INVAL;
+        }
+        if self.atapi {
+            if write {
+                return E_INVAL;
+            }
+            let port = self.port.lock();
+            let mut done = 0;
+            while done < count {
+                let n = (count - done).min(MAX_ATAPI_SECTORS);
+                let bytes = n as usize * ATAPI_SECTOR;
+                let blk = (lba + done as u64) as u32;
+                let cdb = [
+                    0x28, // READ(10)
+                    0,
+                    (blk >> 24) as u8,
+                    (blk >> 16) as u8,
+                    (blk >> 8) as u8,
+                    blk as u8,
+                    0,
+                    (n >> 8) as u8,
+                    n as u8,
+                    0,
+                    0,
+                    0,
+                ];
+                let st = port.packet(&cdb, bytes);
+                if st != OK {
+                    return st;
+                }
+                // SAFETY: the kernel passes a buffer of `count` 2048-byte sectors.
+                let chunk = unsafe { core::slice::from_raw_parts_mut(buf.add(done as usize * ATAPI_SECTOR), bytes) };
+                chunk.copy_from_slice(&port.bounce.as_slice()[..bytes]);
+                done += n;
+            }
+            return OK;
         }
         let port = self.port.lock();
         let mut done = 0;
@@ -326,7 +417,7 @@ unsafe extern "C" fn suspend(ctx: *mut c_void) -> Status {
     // SAFETY: ctx is the leaked Hba.
     let hba = unsafe { &*(ctx as *const Hba) };
     // First every flush, so a disk that refuses leaves all of them running.
-    for d in &hba.disks {
+    for d in hba.disks.iter().filter(|d| !d.atapi) {
         let st = d.port.lock().command(ATA_FLUSH_EXT, 0, 0, 0, false);
         if st != OK {
             return st;
@@ -334,7 +425,9 @@ unsafe extern "C" fn suspend(ctx: *mut c_void) -> Status {
     }
     for d in &hba.disks {
         let port = d.port.lock();
-        port.command(ATA_STANDBY_IMMEDIATE, 0, 0, 0, false);
+        if !d.atapi {
+            port.command(ATA_STANDBY_IMMEDIATE, 0, 0, 0, false);
+        }
         port.stop();
     }
     OK
@@ -370,7 +463,46 @@ fn setup_port(dev: u32, hba: Mmio, index: usize) -> Result<Option<&'static Disk>
         port.stop();
         return Err(E_TIMEOUT);
     }
-    if port.read(P_SIG) != SIG_ATA {
+    let sig = port.read(P_SIG);
+    if sig == SIG_ATAPI {
+        port.start();
+        if port.command(ATA_IDENTIFY_PACKET, 0, 0, 512, false) != OK {
+            return Err(E_IO);
+        }
+        let id = &port.bounce.as_slice()[..512];
+        let name = model(id);
+        // Probe disc capacity via SCSI READ CAPACITY(10); 0 if tray is empty.
+        let mut sectors = 0u64;
+        let cap_cdb = [0x25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        // The first command after a reset is refused to tell of the reset.
+        if (0..3).any(|_| port.packet(&cap_cdb, 8) == OK) {
+            let cap = &port.bounce.as_slice()[..8];
+            let last_lba = u32::from_be_bytes([cap[0], cap[1], cap[2], cap[3]]) as u64;
+            let blk_sz = u32::from_be_bytes([cap[4], cap[5], cap[6], cap[7]]);
+            if blk_sz == ATAPI_SECTOR as u32 {
+                sectors = last_lba + 1;
+            }
+        }
+        if sectors == 0 {
+            justdrv::info!("port {index}: {name}: no disc");
+            port.stop();
+            return Ok(None);
+        }
+        let disk: &'static Disk = Box::leak(Box::new(Disk { port: Mutex::new(port), sectors, atapi: true }));
+        let desc: &'static BlockDesc = Box::leak(Box::new(BlockDesc {
+            ctx: disk as *const Disk as *mut c_void,
+            sector_size: ATAPI_SECTOR as u32,
+            flags: BLOCK_READONLY,
+            sector_count: sectors,
+            read,
+            write,
+            flush: None,
+            model: justdrv::model_name(&name),
+        }));
+        let n = justdrv::block_register(dev, desc);
+        return if n < 0 { Err(n) } else { Ok(Some(disk)) };
+    }
+    if sig != SIG_ATA {
         port.stop();
         return Ok(None);
     }
@@ -390,7 +522,7 @@ fn setup_port(dev: u32, hba: Mmio, index: usize) -> Result<Option<&'static Disk>
     if sectors == 0 {
         return Err(E_IO);
     }
-    let disk: &'static Disk = Box::leak(Box::new(Disk { port: Mutex::new(port), sectors }));
+    let disk: &'static Disk = Box::leak(Box::new(Disk { port: Mutex::new(port), sectors, atapi: false }));
     let desc: &'static BlockDesc = Box::leak(Box::new(BlockDesc {
         ctx: disk as *const Disk as *mut c_void,
         sector_size: 512,
@@ -453,8 +585,8 @@ fn probe(dev: &DeviceInfo) -> Status {
         if ssts & 0xF != 3 || (ssts >> 8) & 0xF != 1 {
             continue; // no device, or not active
         }
-        if !matches!(hba.read32(base + P_SIG), SIG_ATA | SIG_NONE) {
-            continue; // ATAPI, port multiplier, enclosure...
+        if !matches!(hba.read32(base + P_SIG), SIG_ATA | SIG_ATAPI | SIG_NONE) {
+            continue; // port multiplier, enclosure...
         }
         match setup_port(dev.id, hba, i) {
             Ok(Some(d)) => disks.push(d),

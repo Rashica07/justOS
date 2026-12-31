@@ -217,7 +217,15 @@ impl Display {
     /// Writes `src` to screen row `y` from column `x` (brightness and the
     /// framebuffer's colour order applied).
     fn write_row(&self, x: i32, y: i32, src: &[u32]) {
-        let level = if DARK.load(core::sync::atomic::Ordering::Acquire) { 0 } else { brightness() };
+        let level = if DARK.load(core::sync::atomic::Ordering::Acquire) {
+            0
+        } else if DIMMED.load(core::sync::atomic::Ordering::Acquire) {
+            brightness().min(25)
+        } else if crate::acpi::backlight::active() {
+            100
+        } else {
+            brightness()
+        };
         let dst = (self.fb.virt + y as u64 * self.fb.pitch as u64 + x as u64 * 4) as *mut u32;
         if level < 100 {
             // Software brightness: every channel scaled down, a chunk at a
@@ -579,20 +587,50 @@ static SLEEP_LOCK: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBo
 /// drawn again.
 static REDRAW: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 
-/// The computer is going to sleep: the screen is drawn black (across
-/// s2idle the display keeps its power and would go on showing the desktop).
+/// The computer is going to sleep or the screen timed out: the screen is
+/// drawn black (across s2idle the display keeps its power and would go on
+/// showing the desktop).
 static DARK: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+/// Idle pre-dim state (shortly before turning off the screen).
+static DIMMED: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+
+pub fn set_screen_off(off: bool) {
+    let was = DARK.swap(off, core::sync::atomic::Ordering::AcqRel);
+    if was != off {
+        if off {
+            DIMMED.store(false, core::sync::atomic::Ordering::Release);
+        }
+        REDRAW.store(true, core::sync::atomic::Ordering::Release);
+        crate::dev::input::wake_gui_soon();
+    }
+}
+
+pub fn set_dimmed(dim: bool) {
+    let was = DIMMED.swap(dim, core::sync::atomic::Ordering::AcqRel);
+    if was != dim {
+        REDRAW.store(true, core::sync::atomic::Ordering::Release);
+        crate::dev::input::wake_gui_soon();
+    }
+}
 
 pub fn before_sleep() {
     SLEEP_LOCK.store(true, core::sync::atomic::Ordering::Release);
+    DIMMED.store(false, core::sync::atomic::Ordering::Release);
     DARK.store(true, core::sync::atomic::Ordering::Release);
     REDRAW.store(true, core::sync::atomic::Ordering::Release);
     crate::dev::input::wake_gui_soon();
 }
 
+/// When the computer last woke up (uptime, ms).
+pub static WOKEN: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(0);
+
 pub fn after_sleep() {
+    WOKEN.store(crate::time::uptime_ms(), core::sync::atomic::Ordering::Release);
+    DIMMED.store(false, core::sync::atomic::Ordering::Release);
     DARK.store(false, core::sync::atomic::Ordering::Release);
     REDRAW.store(true, core::sync::atomic::Ordering::Release);
+    // The firmware may have put the backlight back to its own.
+    crate::acpi::backlight::set(brightness() as u8);
     crate::dev::input::wake_gui_soon();
 }
 
@@ -726,6 +764,12 @@ pub fn brightness() -> u32 {
 }
 
 pub fn set_brightness(level: u32) {
+    backlight_is(level);
+    crate::acpi::backlight::set(brightness() as u8);
+}
+
+/// The brightness the screen has already.
+pub fn backlight_is(level: u32) {
     BRIGHTNESS.store(level.clamp(20, 100), core::sync::atomic::Ordering::Relaxed);
 }
 

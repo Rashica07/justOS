@@ -7871,3 +7871,239 @@ Prøv justOS-apps\nVælg en baggrund i Indstillinger\n[x] Start justOS\n
 
 @notes welcome
 Velkommen til Noter\n\nSkriv dine idéer her: Den første linje bliver titlen, og alt gemmes automatisk.\n\nNogle få genveje:\n• Ctrl+N en ny note\n• Ctrl+F søg i alle noter\n• Ctrl+L en punktliste\n• Ctrl+P fastgør noten øverst\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} installeres herfra, fra udgivelserne på GitHub.
+
+Scarico {} di {}…
+Henter {} af {}…
+
+Aspetto l'altra installazione…
+Venter på den anden installation…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} installeres herfra, fra udgivelserne på GitHub
+
+Chiavetta: formato non letto
+USB-nøgle: ukendt format
+
+La chiavetta non risponde
+USB-nøglen svarer ikke
+
+Il computer non è collegato a internet.
+Computeren har ikke forbindelse til internettet.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Netværket svarer ikke på adresseopslaget (DNS).
+
+Non esiste un sito con questo indirizzo.
+Der findes intet websted på denne adresse.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Den sikre forbindelse mislykkedes. Tjek også dato og klokkeslæt.
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} er ude: installer fra Om denne computer.
+
+{}: in uso dal sistema
+{}: bruges af systemet
+
+Conferma MBR
+Bekræft MBR
+
+Conferma
+Bekræft
+
+Formatta
+Formater
+
+Inizializza MBR
+Initialiser MBR
+
+Verifica
+Verificer
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Advarsel: alle data på disken slettes (MBR-tabel + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Advarsel: alle data på disken slettes (ny JustFS-diskenhed).
+
+Impossibile smontare: {}
+Kunne ikke afmontere: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR oprettet og formateret ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR oprettet, formatering mislykkedes ({})
+
+{}: tabella MBR creata
+{}: MBR-tabel oprettet
+
+{}: disco azzerato e montato come {}:
+{}: disken slettet og monteret som {}:
+
+{}: formattazione fallita ({})
+{}: formatering mislykkedes ({})
+
+{}: nessun problema trovato
+{}: ingen problemer fundet
+
+{}: {} problemi trovati
+{}: {} problemer fundet
+
+{}: verifica non riuscita ({})
+{}: kontrollen mislykkedes ({})
+
+{}: ottimizzati {}
+{}: trimmede {}
+
+{}: TRIM non supportato
+{}: TRIM understøttes ikke
+
+{}: TRIM non riuscito ({})
+{}: TRIM mislykkedes ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Den valgte disk er ændret: handlingen er annulleret.
+
+Intro di avvio
+Startintro
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOS' startskærm (logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klassisk
+
+Minimale
+Minimal
+
+Logo
+Logo
+
+1 min
+1 min.
+
+3 min
+3 min.
+
+10 min
+10 min.
+
+30 min
+30 min.
+
+1 ora
+1 time
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Slukker skærmen og sætter computeren i dvale efter inaktivitet, med separate tider på batteri og netstrøm.
+
+Alimentatore collegato
+Oplader tilsluttet
+
+A batteria
+På batteri
+
+Rete elettrica
+Elnettet
+
+Stato attuale del computer
+Aktuel strømtilstand
+
+In scarica
+Aflades
+
+Carica
+Opladet
+
+Batteria interna
+Internt batteri
+
+Salute batteria
+Batteritilstand
+
+Capacità massima rispetto al nuovo
+Maksimal kapacitet i forhold til nyt
+
+Spegni schermo (batteria)
+Sluk skærm (batteri)
+
+Senza attività a batteria
+Ved inaktivitet på batteri
+
+Sospendi (batteria)
+Dvale (batteri)
+
+Mette il computer in sospensione
+Sætter computeren i dvale
+
+Spegni schermo (corrente)
+Sluk skærm (netstrøm)
+
+Senza attività collegato alla rete
+Ved inaktivitet på netstrøm
+
+Sospendi (corrente)
+Dvale (netstrøm)
+
+Ripristina le impostazioni
+Nulstil indstillinger
+
+Inizializza justOS
+Slet justOS
+
+Cancella e riavvia
+Slet og genstart
+
+Inizializza
+Slet
+
+File, app e reti restano
+Filer, apps og netværk bevares
+
+Cancella file, app installate, reti e impostazioni
+Sletter filer, installerede apps, netværk og indstillinger
+
+Non si può annullare: premi ancora
+Kan ikke fortrydes: tryk igen
+
+Premi ancora per confermare
+Tryk igen for at bekræfte
+
+Aggiornamento sulla chiavetta
+Opdatering på USB-nøglen
+
+Torna a {}
+Gå tilbage til {}
+
+Batteria {}%
+Batteri {} %
+
+justOS {} è cambiato
+justOS {} er ændret
+
+questo computer non è partito da un disco con le due copie del sistema
+computeren er ikke startet fra en disk med to kopier af systemet
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+med Sikker start slået til installeres denne version fra en USB-nøgle
+
+la release {} non ha i file per aggiornare da qui
+udgivelsen {} har ingen filer til opdatering herfra
+
+{}: il download non è riuscito ({})
+{}: download mislykkedes ({})
+
+{} non corrisponde alla somma della release
+{} svarer ikke til udgivelsens kontrolsum
+
+l'archivio dei file è danneggiato
+filarkivet er beskadiget
+
+non riesco a salvare {}: {}
+kan ikke gemme {}: {}

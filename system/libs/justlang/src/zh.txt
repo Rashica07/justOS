@@ -1,0 +1,7939 @@
+# zh: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+此电脑的账户
+
+Utente
+用户
+
+Togli dalla scrivania
+从桌面移除
+
+Aggiungi alla scrivania
+添加到桌面
+
+Impostazioni di sistema…
+系统设置…
+
+Schermata
+屏幕截图
+
+Blocca schermo
+锁定屏幕
+
+Sospendi
+睡眠
+
+Rilascia qui
+拖放到此处
+
+Con JustOS Link
+使用 JustOS Link
+
+Zip accanto al file
+在文件旁生成 Zip
+
+Negli appunti
+到剪贴板
+
+Cerca negli appunti
+搜索剪贴板
+
+Quello che copi resta qui, anche dal telefono con Link.
+复制的内容保存在这里，通过 Link 从手机复制的也一样。
+
+Prova con altre parole.
+换个词试试。
+
+Invio incolla · Canc toglie · in sync con Link
+Enter 粘贴 · Del 删除 · 通过 Link 同步
+
+Sulla scrivania
+桌面上
+
+Suggerite
+推荐
+
+Nessun risultato per “{}”
+没有“{}”的结果
+
+Notifiche
+通知
+
+Notifica silenziata
+通知已静音
+
+premi un tasto per sbloccare
+按任意键解锁
+
+premi un tasto per entrare
+按任意键登录
+
+Bentornato
+欢迎回来
+
+Password errata
+密码错误
+
+Scrivi la password
+输入密码
+
+Non connesso
+未连接
+
+Nessun adattatore
+无适配器
+
+Disattivato
+关
+
+Attivo
+开
+
+Non disturbare
+勿扰模式
+
+Nessuna musica
+没有音乐
+
+Apri Musica
+打开“音乐”
+
+Riavvia
+重启
+
+Spegni
+关机
+
+In carica
+正在充电
+
+Carica bassa
+电量低
+
+Batteria
+电池
+
+Alimentazione
+电源
+
+Corrente
+已接通电源
+
+Nessuna batteria
+无电池
+
+Programmi aperti · metti in pausa quelli che non usi
+打开的程序 · 可暂停不用的程序
+
+Nessun programma in esecuzione
+没有正在运行的程序
+
+Le app di sistema non si mettono in pausa.
+系统应用无法暂停。
+
+Gestione attività…
+任务管理器…
+
+Nessuna notifica
+没有通知
+
+Le notifiche che arrivano restano qui.
+收到的通知会保留在这里。
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{}（滚动查看更多）
+
+Reti disponibili
+可用网络
+
+Nessuna rete trovata
+未找到网络
+
+Il Bluetooth è disattivato
+蓝牙已关闭
+
+Nessun dispositivo
+没有设备
+
+Impostazioni Wi-Fi…
+Wi-Fi 设置…
+
+Impostazioni Bluetooth…
+蓝牙设置…
+
+Spegnere il computer?
+要关闭电脑吗？
+
+Le app aperte verranno chiuse.
+打开的应用将被关闭。
+
+Windows non è pronto
+Windows 尚未就绪
+
+{} si apre da solo
+{} 将自动打开
+
+Calcolo il tempo che manca…
+正在估算剩余时间…
+
+Riprova
+重试
+
+Da {}
+来自 {}
+
+Installata
+已安装
+
+Download in corso
+正在下载
+
+Solo questa volta
+仅此一次
+
+Ancora
+再次
+
+Trascina per scegliere un'area · Esc per uscire
+拖动以选择区域 · 按 Esc 退出
+
+Fai clic su una finestra · Esc per uscire
+点击一个窗口 · 按 Esc 退出
+
+Fai clic per catturare lo schermo · Esc per uscire
+点击以截取屏幕 · 按 Esc 退出
+
+Ritaglio salvato
+截图已保存
+
+Ritaglio non salvato
+截图未保存
+
+Batteria al {}%
+电量 {}%
+
+Collega l'alimentatore
+请连接充电器
+
+Pronti da installare
+可以安装
+
+Disco quasi pieno
+磁盘空间即将用尽
+
+Connesso
+已连接
+
+Aggiungi widget
+添加小组件
+
+Fine
+完成
+
+Widget
+小组件
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+桌面上没有空间了：请移除一个小组件或将其缩小。
+
+Non si può espellere: qualcosa la sta usando.
+无法弹出：有程序正在使用它。
+
+Buongiorno
+早上好
+
+Buon pomeriggio
+下午好
+
+Buonasera
+晚上好
+
+Buonanotte
+晚安
+
+Prossimi eventi
+即将到来的日程
+
+Nessun evento questa settimana
+本周没有日程
+
+Memoria {} su {}
+内存 {}/{}
+
+Acceso da {} h {} min
+已运行 {} 小时 {} 分钟
+
+Con la batteria
+使用电池
+
+Collegata all'alimentatore
+已接通电源
+
+Quasi scarica
+电量即将耗尽
+
+Carica sufficiente
+电量充足
+
+Alimentazione di rete
+交流电源
+
+Spazio
+存储
+
+Niente in riproduzione
+未在播放
+
+Aggiungi un widget
+添加小组件
+
+Clic per aggiungerlo
+点击添加
+
+Sulla scrivania ci sono già tutti.
+所有小组件都已在桌面上。
+
+Applicazioni
+应用程序
+
+Non installato: {}
+未安装：{}
+
+Nessuna app può aprire questo tipo di file.
+没有应用可以打开此类型的文件。
+
+Non si è potuto avviare: {}
+无法启动：{}
+
+«{}» si è chiuso per un errore.
+“{}”因错误而退出。
+
+Non si è avviato.
+未能启动。
+
+non trovo la voce di avvio di Windows
+找不到 Windows 启动项
+
+Non riesco a riavviare in Windows
+无法重启到 Windows
+
+Schermata salvata
+屏幕截图已保存
+
+Schermata non salvata
+屏幕截图未保存
+
+Svuota cestino
+清空回收站
+
+Mostra
+显示
+
+Nuova finestra
+新建窗口
+
+Rimuovi dal dock
+从程序坞移除
+
+Mantieni nel dock
+保留在程序坞
+
+Impostazioni del dock…
+程序坞设置…
+
+Il Cestino è già vuoto.
+回收站已是空的。
+
+Cestino svuotato
+回收站已清空
+
+Cestino non svuotato
+回收站未清空
+
+Esci da schermo intero
+退出全屏
+
+Schermo intero
+全屏
+
+Riduci nel dock\tJust+M
+最小化到程序坞\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+键盘快捷键\tJust+K
+
+Chiudi la finestra\tJust+W
+关闭窗口\tJust+W
+
+Chiudi l'app\tJust+Q
+退出应用\tJust+Q
+
+Non apre {}.
+无法打开 {}。
+
+Nessuna finestra su questo desktop
+此桌面上没有窗口
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+点击窗口以选择 · 拖到桌面上以移动 · 按 Esc 退出
+
+Nascondi i widget
+隐藏小组件
+
+Mostra i widget
+显示小组件
+
+Cambia sfondo
+更换壁纸
+
+Impostazioni Schermo…
+显示设置…
+
+Info su justOS
+关于 justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+按 Just+Space 打开“从 Windows 到 justOS”
+
+Finestra
+窗口
+
+Chiudi l'app
+退出应用
+
+Riduci nel dock
+最小化到程序坞
+
+Affianca
+平铺
+
+Just+Su, Giù
+Just+上、下
+
+Il primo menu
+第一个菜单
+
+Cerca e apri
+搜索并打开
+
+Desktop e finestre
+桌面和窗口
+
+Finestra successiva
+下一个窗口
+
+Queste scorciatoie
+这些快捷键
+
+Blocca
+锁定
+
+Mostra la scrivania
+显示桌面
+
+Emoji e simboli
+表情符号和符号
+
+Cronologia degli appunti
+剪贴板历史记录
+
+Istantanea dello schermo
+屏幕截图
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+按住 Just 查看
+
+Saluto
+问候语
+
+Eventi
+日程
+
+Il saluto e la data
+问候语和日期
+
+Oggi, o tutto il mese
+今天或整月
+
+Memoria, rete e da quanto è acceso
+内存、网络和运行时间
+
+Il brano che suona, con i comandi
+正在播放的歌曲及控制按钮
+
+L'ultima nota
+最近的备忘录
+
+Le cose da fare
+待办事项
+
+La carica della batteria
+电池电量
+
+Lo spazio libero dei dischi
+磁盘的可用空间
+
+Le app di una cartella del launchpad
+启动台文件夹中的应用
+
+Piccolo
+小
+
+Medio
+中
+
+Grande
+大
+
+justOS si è dovuto fermare
+justOS 不得不停止运行
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+发生了系统无法自行修复的问题。
+
+Spegni e riaccendi il computer.
+请关闭电脑后重新开机。
+
+Tramonto
+日落
+
+Notte
+夜晚
+
+giù
+下
+
+paggiù
+pgdn
+
+Su
+上
+
+Giù
+下
+
+Sinistra
+左
+
+Destra
+右
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} 不是文件夹
+
+{}: non si può spostare un volume
+{}：无法移动卷
+
+{} non c'è più
+{} 已不存在
+
+{} non può andare dentro sé stessa
+{} 不能移到自身内部
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+备忘录
+
+Promemoria
+提醒事项
+
+Foto
+照片
+
+Negozio
+应用商店
+
+Impostazioni
+设置
+
+Gestione attività
+任务管理器
+
+Terminale
+终端
+
+Tastiera su schermo
+屏幕键盘
+
+Lente d'ingrandimento
+放大镜
+
+Strumento di cattura
+截图工具
+
+Registratore di suoni
+录音机
+
+Da Windows a justOS
+从 Windows 到 justOS
+
+Produttività
+效率
+
+Multimedia
+多媒体
+
+Giochi
+游戏
+
+Sviluppatori
+开发者
+
+Ufficio
+办公
+
+Creatività
+创作
+
+Internet
+互联网
+
+Strumenti
+工具
+
+Altre
+其他
+
+Le app per macOS non funzionano su justOS.
+macOS 应用无法在 justOS 上运行。
+
+Si sta avviando: la finestra arriva tra poco.
+正在启动：窗口即将出现。
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox 已打开：请在其中打开该地址，或将其关闭后重试。
+
+Serve Firefox per aprire le pagine web.
+打开网页需要 Firefox。
+
+Si avvia con Wine…
+正在用 Wine 启动…
+
+Wine non è riuscito ad avviarlo.
+Wine 无法启动它。
+
+Un'altra installazione è ancora in corso.
+另一项安装仍在进行。
+
+L'installazione non è riuscita (codice {}).
+安装失败（代码 {}）。
+
+L'installazione non è partita.
+安装未能启动。
+
+Installo «{}»…
+正在安装“{}”…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+打开此 Windows 文件需要 Wine，但本系统中没有。
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+这种 AppImage（第一代，现已过时）无法在 justOS 上打开。
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+要打开 AppImage，请先将其复制到“主目录”中的某个文件夹。
+
+Si estrae, ci vuole un po'…
+正在解压，需要一些时间…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+此 AppImage 未能启动：justOS 需要 Wayland 程序，且不支持 FUSE。
+
+Questo file .desktop non dice quale programma avviare.
+此 .desktop 文件未指明要启动哪个程序。
+
+Il programma «{}» non è in questo sistema.
+本系统中没有程序“{}”。
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox 已打开：请在其中打开该页面（Ctrl+O），或将其关闭后重试。
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+.msp 补丁在 justOS 上无法使用：需要用安装程序安装要更新的程序。
+
+I pacchetti .msix non funzionano su justOS.
+.msix 安装包在 justOS 上无法使用。
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+已收到来自 {} 的剪贴板内容
+
+Link aperto da {}
+已打开来自 {} 的链接
+
+vuole collegarsi a questo computer
+请求连接到此电脑
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+请在手机上输入此代码。如果不是您本人操作，请拒绝。
+
+Scrivi lettere, tesi e documenti Word.
+撰写信函、论文和 Word 文档。
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+LibreOffice 的文字处理软件：可打开和保存 Microsoft Word（.docx、.doc）及 OpenDocument 文件，支持样式、表格、图片和 PDF。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Ritocca foto e disegna, come Photoshop.
+像 Photoshop 一样修图和绘画。
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 可编辑照片和图片：图层、蒙版、滤镜、画笔、文字；可打开 Photoshop 文件（.psd）。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+矢量图形：徽标、图标、插画。
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape 可像 Illustrator 一样绘制矢量图形，并保存为 SVG、PDF 和 PNG。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Modellazione, animazione e rendering in 3D.
+3D 建模、动画和渲染。
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS 可进行 3D 建模、雕刻、动画和渲染（EEVEE 和 Cycles），支持节点、模拟和视频剪辑。这是 blender.org 的官方版本，已用 SHA-256 校验；它用处理器绘制图形（Mesa llvmpipe），因此没有显卡也能运行。EEVEE 至少需要 4 GB 内存。
+
+Apre le app Android (.apk) con un doppio clic.
+双击即可打开 Android 应用（.apk）。
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+安装 Android Translation Layer：Android 运行时（ART），框架基于 GTK 4 重写，使每个 Android 应用都像其他应用一样在 justOS 窗口中打开。安装后，双击 .apk 文件即可打开。它来自 Alpine Linux 的软件包，并经签名验证。许多应用会用到尚未实现的 Android 部分：这类应用会显示消息后关闭。
+
+Cerca gli accordi, trasponili e suona.
+查找和弦、移调并演奏。
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+JustApps 为音乐人打造的 justOS 应用：从 Ultimate Guitar 和 Accordi e Spartiti 查找歌曲和弦，显示在歌词上方，支持移调（调性和变调夹），可用 C D E 或 Do Re Mi 记谱，并将歌曲保存在曲库中。用 justScript 编写：应用商店从其仓库的 justos/ 文件夹下载。
+
+Le clip migliori di una live, dalla chat.
+根据聊天记录找出直播精彩片段。
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+粘贴 Twitch 视频链接：JustClip 读取聊天记录，找出气氛爆发的时刻（大笑、热度、表情、大写字母），并用应用商店安装的 FFmpeg 将其剪成横屏或竖屏短片。用 justScript 编写：应用商店从其仓库的 justos/ 文件夹下载。
+
+Converti video, audio, immagini e documenti.
+转换视频、音频、图片和文档。
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+选择文件和目标格式：JustConvert 用 FFmpeg 处理音频和视频，用 ImageMagick 处理图片，用 Pandoc 和 LibreOffice 处理文档，JSON 和 CSV 则自行转换。它会告诉您缺少哪些程序，由应用商店安装。用 justScript 编写：应用商店从其仓库的 justos/ 文件夹下载。
+
+Un assistente AI che lavora nei tuoi progetti.
+在您的项目中工作的 AI 助手。
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+让 JustCode 读取、编写或修复项目文件：它使用您喜欢的模型（Gemini、Groq、OpenRouter、OpenAI 或兼容服务器）和您的密钥，每项更改和命令都先经您确认。用 justScript 编写：应用商店从其仓库的 justos/ 文件夹下载。
+
+La posta elettronica, con calendario e rubrica.
+电子邮件，附带日历和联系人。
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird 可收发任何账户的邮件（Gmail、Outlook、自有邮箱），带有过滤器、日历和联系人。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Legge PDF e documenti da stampare.
+阅读 PDF 和可打印文档。
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince 可打开 PDF、PostScript、DjVu 和漫画（.cbz），支持搜索、书签和批注。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Fogli di calcolo leggeri, apre i file Excel.
+轻量电子表格，可打开 Excel 文件。
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric 是一款快速的电子表格软件：公式、图表；可打开和保存 Excel 文件（.xlsx、.xls）。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Appunti a mano e firme sui PDF.
+手写笔记和 PDF 签名。
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ 可手写笔记，并在 PDF 上书写或签名。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Un editor di testo semplice e veloce.
+简单快速的文本编辑器。
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad 可打开和编辑文本文件，支持标签页、搜索和代码高亮。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Un ambiente per scrivere codice, leggero.
+轻量级的代码编写环境。
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany 支持用数十种语言编写代码，具有高亮、补全和构建功能。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Trasferisce file con FTP e SFTP.
+通过 FTP 和 SFTP 传输文件。
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla 将电脑连接到 FTP、FTPS 或 SFTP 服务器，双向复制文件。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Controlla da qui un altro computer.
+从这里控制另一台电脑。
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina 通过 RDP（Windows）、VNC 或 SSH 打开另一台电脑的桌面。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Guarda le foto, veloce.
+快速查看照片。
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto 可依次显示文件夹中的图片，支持全屏或缩略图。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Oltre ottanta solitari con le carte.
+八十多种单人纸牌游戏。
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot：Klondike、FreeCell、Spider 及另外八十种单人纸牌游戏。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Cerca testo in migliaia di file, velocissimo.
+极速在数千个文件中搜索文本。
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep 在文件夹的每个文件中搜索正则表达式，并遵循 .gitignore。示例：rg TODO sys:/home
+
+Trova file e cartelle per nome.
+按名称查找文件和文件夹。
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+简单快速的 find 替代品。示例：fd .txt
+
+Mostra i file con i colori della sintassi.
+以语法高亮显示文件。
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+类似 cat，但带语法高亮和行号。示例：bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+彩色十六进制查看器。
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+以十六进制显示文件的二进制内容，按字节类型着色。
+
+Trova e sostituisci, facile.
+轻松查找和替换。
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+用简单的语法替换文件中的文本。示例：sd old new file.txt
+
+Ricerca approssimata interattiva.
+交互式模糊查找工具。
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+输入时即时过滤文本列表。示例：fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+处理 JSON 的瑞士军刀。
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+在命令行中读取、过滤和转换 JSON 数据。
+
+jq per YAML, JSON e XML.
+适用于 YAML、JSON 和 XML 的 jq。
+
+Legge e modifica file YAML, JSON, XML e TOML.
+读取和编辑 YAML、JSON、XML 和 TOML 文件。
+
+Richieste web dal terminale.
+在终端中发送网络请求。
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+友好的 HTTP 客户端：xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+在终端中阅读 Markdown。
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+显示带标题、列表和颜色的 Markdown 文件。示例：glow README.md
+
+Quanto spazio occupano le cartelle.
+文件夹占用了多少空间。
+
+Un du più chiaro, con barre: dust sys:/home
+更直观的 du，带条形图：dust sys:/home
+
+Conta le righe di codice.
+统计代码行数。
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+按语言统计项目：tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+现代化的文件列表。
+
+Come ls, con colori, icone e albero: eza --tree
+类似 ls，带颜色、图标和树状视图：eza --tree
+
+Differenze tra file, leggibili.
+易读的文件差异。
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+用颜色和高亮显示两个文件之间的差异。
+
+Esempi pratici dei comandi.
+命令的实用示例。
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+tldr 页面：数百条命令的简短示例。示例：tldr tar
+
+Un editor di testo nel terminale.
+终端中的文本编辑器。
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+支持鼠标和常用快捷键（Ctrl+S、Ctrl+Q）的现代编辑器。
+
+Gestore di file nel terminale.
+终端中的文件管理器。
+
+Sfoglia le cartelle con la tastiera.
+用键盘浏览文件夹。
+
+La versione Windows di jq.
+jq 的 Windows 版本。
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+同样的 jq，为 Windows 构建：justOS 用 winrun 运行它。
+
+ripgrep compilato per Windows.
+为 Windows 编译的 ripgrep。
+
+La versione Windows (MinGW) di ripgrep.
+ripgrep 的 Windows（MinGW）版本。
+
+Registra e modifica l'audio, traccia per traccia.
+逐轨录制和编辑音频。
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity 可从麦克风或声卡录音，剪切、拼接和混合音轨，去除噪音，改变速度和音高，并保存为 WAV、MP3、OGG 和 FLAC。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Scrivi spartiti e ascoltali.
+编写乐谱并试听。
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore 可为任何乐器编写乐谱：音符、和弦、歌词、吉他六线谱；用自带音色播放，可打印并导出 PDF、MusicXML 和 MIDI。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Converte e taglia audio e video.
+转换和剪切音频与视频。
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg 可转换几乎所有音频和视频格式（MP4、MKV、WebM、MP3、WAV…），可剪切、缩放和下载流媒体视频。它没有窗口：由应用（如 JustClip 和 JustConvert）和终端调用。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Converte e ridimensiona le immagini.
+转换和缩放图片。
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick 可在 PNG、JPEG、WebP、GIF、TIFF 等格式之间转换图片，并可缩放、旋转和压缩。它没有窗口：由应用（如 JustClip 和 JustConvert）和终端调用。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Converte i documenti tra Markdown, Word e HTML.
+在 Markdown、Word 和 HTML 之间转换文档。
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc 可在 Markdown、Word（.docx）、OpenDocument、HTML、EPUB、LaTeX 及许多其他格式之间转换文档。它没有窗口：由应用（如 JustClip 和 JustConvert）和终端调用。来自 Debian 13 软件源，由 Debian 签名：应用商店还会下载所需软件包并用 dpkg 安装。
+
+Scopri tutte le caselle senza far saltare una mina.
+翻开所有方格，别踩到地雷。
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+用鼠标绘画：画笔、形状、颜色和油漆桶。
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+著名的数字益智游戏：合并相同方块直到 2048。
+
+Mangia le mele e cresci, senza morderti la coda.
+吃苹果长大，别咬到自己的尾巴。
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+每一行、每一列、每一宫都填入数字 1 到 9。
+
+Il gioco del tris contro il computer.
+与电脑下井字棋。
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} 想向您发送 {}，但空间不足
+
+Registrazione
+正在录制
+
+Invia al telefono
+发送到手机
+
+Invio a {}
+正在发送到 {}
+
+Roma
+罗马
+
+Londra
+伦敦
+
+Lisbona
+里斯本
+
+Parigi
+巴黎
+
+Berlino
+柏林
+
+Zurigo
+苏黎世
+
+Atene
+雅典
+
+Bucarest
+布加勒斯特
+
+Mosca
+莫斯科
+
+Il Cairo
+开罗
+
+Pechino
+北京
+
+San Paolo
+圣保罗
+
+parola
+个词
+
+parole
+个词
+
+carattere
+个字符
+
+caratteri
+个字符
+
+riga
+行
+
+righe
+行
+
+processore
+个处理器
+
+processori
+个处理器
+
+volta
+处匹配
+
+volte
+处匹配
+
+brano
+首歌曲
+
+brani
+首歌曲
+
+Invia a {}
+发送到 {}
+
+Invia appunti
+发送剪贴板
+
+Appunti inviati al telefono
+剪贴板内容已发送到手机
+
+gli appunti sono vuoti
+剪贴板为空
+
+testo troppo lungo
+文本过长
+
+CONNESSI
+已连接
+
+ABBINATI
+已配对
+
+batteria {}% in carica
+电量 {}% 正在充电
+
+batteria {}%
+电量 {}%
+
+guarda lo schermo
+正在查看屏幕
+
+elenca i comandi, o ne spiega uno
+列出命令，或解释某个命令
+
+elenca i file di una cartella (anche: dir)
+列出文件夹中的文件（也可用：dir）
+
+cambia la cartella corrente
+更改当前文件夹
+
+mostra un file di testo (anche: type)
+显示文本文件（也可用：type）
+
+mostra i byte di un file in esadecimale
+以十六进制显示文件的字节
+
+riscrive un file con un testo
+用一段文本覆盖文件
+
+aggiunge una riga di testo a un file
+向文件添加一行文本
+
+crea una cartella (anche quelle intermedie)
+创建文件夹（包括中间各级）
+
+elimina un file o una cartella (anche: del)
+删除文件或文件夹（也可用：del）
+
+rinomina o sposta dentro lo stesso volume
+在同一卷内重命名或移动
+
+copia un file
+复制文件
+
+elenca i volumi montati
+列出已挂载的卷
+
+elenca dischi e partizioni
+列出磁盘和分区
+
+crea un volume JustFS su un disco
+在磁盘上创建 JustFS 卷
+
+cerca errori in un volume
+检查卷中的错误
+
+smonta un volume (prima di togliere il disco)
+卸载卷（取出磁盘前）
+
+elenca i dispositivi e i loro driver
+列出设备及其驱动程序
+
+gestisce i driver
+管理驱动程序
+
+mostra o cambia il layout della tastiera
+显示或更改键盘布局
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+蓝牙：适配器、设备、配对
+
+quanta memoria è in uso
+内存使用量
+
+programmi e thread in esecuzione
+正在运行的程序和线程
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+Linux 程序的待处理信号和线程掩码（不带 pid：列出有待处理信号的程序）
+
+termina un programma
+结束程序
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+用 Ctrl+Z 挂起或用 bg 继续运行的程序
+
+riprende in primo piano un programma sospeso
+将挂起的程序恢复到前台运行
+
+fa ripartire un programma sospeso senza aspettarlo
+恢复挂起的程序，不等待它结束
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+各处理器在运行什么，以及程序引起的 TLB 刷新
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+内核在哪里等待过锁，以及在哪里持有互斥锁时间最长
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+Linux 程序某个线程当前所在位置（库+偏移），采样；busy：最忙的四个线程
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+在几秒内（2）：每个处理器空闲多久、最忙的线程、Linux 程序的系统调用
+
+le porte di messaggi con un nome, e di chi sono
+命名的消息端口及其所有者
+
+cosa possono usare le app fuori dalla loro sandbox
+应用在沙盒外可使用的内容
+
+gli aggiornamenti delle app installate
+已安装应用的更新
+
+gli aggiornamenti di justOS: i due slot di sistema
+justOS 的更新：两个系统槽位
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+UEFI 固件的启动项；next：仅下次启动使用的启动项
+
+installa justOS su un disco di questo computer, cancellandolo
+将 justOS 安装到此电脑的某个磁盘上，并清除该磁盘
+
+prova a spostare e copiare file come quando li trascini
+像拖动文件一样尝试移动和复制文件
+
+avvia un programma (basta anche: <programma>)
+启动程序（直接输入 <程序> 也可以）
+
+le linee di interrupt e gli interrupt a messaggio
+中断线和消息信号中断
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+网络接口和地址；手动设置或从 DHCP 获取地址
+
+manda richieste ICMP echo
+发送 ICMP echo 请求
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fi 网络：扫描、连接、忘记
+
+cerca l'indirizzo di un nome di host
+查询主机名的地址
+
+scarica dal web (http e https)
+从网络下载（http 和 https）
+
+la somma SHA-256 di un file
+文件的 SHA-256 校验和
+
+informazioni su questo computer
+此电脑的信息
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+电池、温度和固件（ACPI）；sim：用于试用界面的模拟电池
+
+data e ora
+日期和时间
+
+il fuso orario e l'ora dalla rete
+时区和网络时间
+
+da quanto tempo il computer è acceso
+电脑已开机多久
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+系统日志，也可查看上次会话或崩溃的日志；save 将其写入 U 盘
+
+mostra sullo schermo i messaggi di debug
+在屏幕上显示调试消息
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+将 Linux 程序的系统调用写入日志：仅失败的、仅部分、仅某个线程的
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+此后启动的 Linux 程序的环境变量
+
+scrive un testo
+输出一段文本
+
+mostra una notifica sulla scrivania
+在桌面上显示通知
+
+rallenta le animazioni della barra (per filmarle)
+放慢栏的动画（用于录像）
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+在桌面上放一个模拟 U 盘（用于截图）
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+类似触控板上的三指操作，移动 dx 和 dy µm（向右、向下为正）；end 抬起手指
+
+mostra il testo degli appunti, o ci mette quello dato
+显示剪贴板的文本，或写入给定的文本
+
+pulisce lo schermo (anche: cls)
+清屏（也可用：cls）
+
+riavvia il computer (anche: reboot)
+重启电脑（也可用：reboot）
+
+spegne il computer (anche: off)
+关闭电脑（也可用：off）
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+挂起并保持内存供电（也可用：sleep）：挂起到内存（S3）或保持通电（s2idle）；按键、按电源按钮或经过指定秒数后唤醒
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+从应用商店安装程序（也可用：pkg）；.deb 交给 dpkg 处理
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debian 软件包：安装 .deb 及其从 Debian 软件源获取的依赖（类似 apt），或按名称安装软件包；双击 .deb 效果相同，但带窗口
+
+rimuove un programma installato dal Negozio
+删除从应用商店安装的程序
+
+riproduce un file audio
+播放音频文件
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+播放一个音符（不给数值时：440 Hz，500 毫秒）
+
+mostra o cambia il volume
+显示或更改音量
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+音频输出（扬声器、蓝牙耳机）：列出它们或选择系统的播放设备
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare：附近的设备，向其发送文件和文本，接受或拒绝收到的内容
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect：已连接和已配对的手机、配对码、向手机发送文件和响铃
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+电脑名称：显示、更改，或检查发送该名称的 DHCP 数据包
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+界面语言目录中缺少的已绘制文本（用于翻译测试）
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+首次启动设置：进行到哪一步，或不询问直接标记为完成（用于自动化测试）
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+配置方案（Base、Studio、Dev Kit）：有哪些、选了哪些、其程序安装进度；添加方案或重试安装失败的程序
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+列出屏幕分辨率、切换分辨率、更改界面大小或显示器排列
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+界面在上一秒绘制了多少帧；或设置每秒最大帧数
+
+<disco> <etichetta>
+<磁盘> <卷标>
+
+<file> <testo>
+<文件> <文本>
+
+<host> [numero]
+<主机> [次数]
+
+<nome>
+<名称>
+
+<percorso>
+<路径>
+
+<programma> [argomenti]
+<程序> [参数]
+
+<testo>
+<文本>
+
+<tid>|busy [campioni]
+<tid>|busy [采样数]
+
+<titolo> <testo> [icona]
+<标题> <文本> [图标]
+
+[-r] <percorso>
+[-r] <路径>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[名称=值 | 名称=]
+
+[add <profilo> | retry]
+[add <方案> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <应用> <权限> | who <程序> | prompt <名称> <权限>]
+
+[comando]
+[命令]
+
+[idle | ram] [secondi] | check
+[idle | ram] [秒数] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <磁盘> [--yes-erase <代码>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <名称> | update | remove <名称>]
+
+[list | set <zona> | sync | test]
+[list | set <时区> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <地址>/<前缀> <路由器> [dns] | auto | test]
+
+[next <voce>]
+[next <条目>]
+
+[nome | check]
+[名称 | check]
+
+[nome]
+[名称]
+
+[numero]
+[编号]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <文件> | ring | forget <手机>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <设备> <文件> | text <设备> <文本> | accept | decline]
+
+[percorso]
+[路径]
+
+[righe]
+[行数]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <网络> [密码] | disconnect | forget <网络> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <设备>|on|off]
+
+[secondi]
+[秒数]
+
+[testo]
+[文本]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [路径] | eval <路径> [n...] | sim <百分比> [charging] | off]
+
+slow <volte> | normal
+slow <倍数> | normal
+
+usb <nome> | usb off
+usb <名称> | usb off
+
+Menu Start
+“开始”菜单
+
+troppi file
+文件过多
+
+troppi processi
+进程过多
+
+{} ({} file)
+{}（{} 个文件）
+
+{} file
+{} 个文件
+
+nessuna risposta
+无响应
+
+file cambiato
+文件已更改
+
+niente da inviare
+没有可发送的内容
+
+non ricevuto
+未收到
+
+risposta strana
+意外的响应
+
+spazio esaurito
+空间不足
+
+Scaricati pieno
+“下载”已满
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git、SSH、Geany、编译器（C、C++、Rust、Go、Java、Python、JavaScript 等：compila <file> 可编译并运行）和终端工具（ripgrep、fd、delta、jq）。即将推出：下拉终端、界面检查器、“文件”中文件夹的 Git 状态，以及“设置”中的 SSH 密钥。
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+justOS 徽标和系统信息（也可用：neofetch）
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+键盘背光（如果固件允许设置）
+
+[livello | on | off | up | down]
+[级别 | on | off | up | down]
+
+Widget di {}
+{} 小组件
+
+Il widget di un'app
+应用的小组件
+
+L'app non lo mostra più
+该应用不再显示它
+
+Pacchetti Debian: {}.
+Debian 软件包：{}。
+
+Pacchetti Debian: {} e altri {}.
+Debian 软件包：{} 及另外 {} 个。
+
+Pacchetti aggiornati
+软件包已更新
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <名称> | update | upgrade [-y] | remove <名称>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+有新版本的 Debian 软件包：{}。在终端中执行：deb upgrade。
+
+Cavo scollegato
+网线已拔出
+
+[previous | crash] [righe] | save
+[previous | crash] [行数] | save
+
+justOS si era bloccato
+justOS 曾经崩溃
+
+justOS non è stato spento
+justOS 未正常关机
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+上次的日志位于 sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+不是可播放的声音文件
+
+Questo tipo di file audio non è supportato
+不支持这种声音文件
+
+Il file audio è rovinato
+声音文件已损坏
+
+programmi Linux sul disco di installazione: {}
+安装光盘上的 Linux 程序：{}
+
+i programmi Linux non sono aperti
+Linux 程序未打开
+
+programmi Linux: {}: {}
+Linux 程序：{}：{}
+
+Del monitor principale: gli altri usano la loro
+仅针对主显示器：其他显示器使用各自的设置
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+扇区大小为 {} 字节：justOS 只能安装在扇区为 512 或 4096 字节的磁盘上
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+扇区大小为 4096 字节：电脑只能以 UEFI 模式启动它，而 justOS 这次是从 BIOS 启动的
+
+justOS userà i primi {} dei {} del disco
+justOS 将使用磁盘 {2} 中的前 {1}
+
+Panoramica
+概览
+
+Memoria
+内存
+
+Archiviazione
+存储
+
+Dispositivi
+设备
+
+Aggiornamenti
+更新
+
+Sistema
+系统
+
+Processore
+处理器
+
+Schermo
+显示器
+
+Grafica
+显卡
+
+Framebuffer del firmware
+固件帧缓冲
+
+Nessuno
+无
+
+Energia
+能源
+
+Avvio sicuro
+安全启动
+
+Spento
+关
+
+Acceso da
+运行时间
+
+  {}: {} liberi su {} ({})\n
+  {}：{} 可用，共 {}（{}）\n
+
+Copiate
+已拷贝
+
+Copia le informazioni
+拷贝信息
+
+Scritto da zero, in Rust · © just
+用 Rust 从零编写 · © just
+
+{} in tutto
+共 {}
+
+In uso
+已使用
+
+Quello che il sistema e le app tengono.
+系统和应用占用的部分。
+
+Cache dei dischi
+磁盘缓存
+
+File letti di recente: si libera da sola quando serve.
+最近读取的文件：需要时自动释放。
+
+Libera
+可用
+
+Pronta per le app.
+可供应用使用。
+
+{} volumi · {} liberi su {}
+{} 个卷 · {} 可用，共 {}
+
+{} liberi su {}{}
+{} 可用，共 {}{}
+
+In memoria: si svuota allo spegnimento
+在内存中：关机时清空
+
+{} dispositivi, tutti con un driver
+{} 个设备，均有驱动程序
+
+Tutti
+全部
+
+Senza driver
+无驱动程序
+
+Tutti hanno un driver
+均有驱动程序
+
+Ogni dispositivo di questo computer funziona con justOS.
+此电脑中的所有设备都能在 justOS 上工作。
+
+Classe
+类别
+
+Revisione
+修订版本
+
+Nessun driver per questo dispositivo.
+此设备没有驱动程序。
+
+gestito dal sistema
+由系统管理
+
+Non ancora controllato
+尚未检查
+
+Cerca se c'è una versione nuova di justOS.
+检查 justOS 是否有新版本。
+
+justOS è aggiornato
+justOS 已是最新版本
+
+La {} è l'ultima versione.
+版本 {} 是最新版本。
+
+C'è una versione nuova
+有新版本可用
+
+justOS {} è pronto da installare.
+justOS {} 可以安装了。
+
+justOS {} è nelle release su GitHub.
+justOS {} 已在 GitHub 的发布页面上。
+
+Scarico
+正在下载
+
+justOS {}: {} di {} ({}%)
+justOS {}：{}/{}（{}%）
+
+Installo
+正在安装
+
+Scrivo justOS {} accanto a questo sistema… {}%
+正在将 justOS {} 写入本系统旁… {}%
+
+Pronto al riavvio
+可以重启了
+
+justOS {} parte al prossimo riavvio.
+justOS {} 将在下次重启时启动。
+
+Non riuscito
+失败
+
+Riavvia ora
+立即重启
+
+Cerca aggiornamenti
+检查更新
+
+Annulla
+取消
+
+Passa a
+切换到
+
+Torna a
+返回到
+
+Le due copie di justOS
+justOS 的两个副本
+
+ (in prova: se non parte, si torna indietro)
+ （试用中：如果无法启动，将自动回退）
+
+L'altra
+另一个
+
+Al riavvio
+重启后
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+更新会写入另一个副本：正在使用的副本保持不变。
+
+Modifica
+编辑
+
+Vista
+显示
+
+Info sistema
+关于本机
+
+Associa solo se il dispositivo mostra lo stesso codice.
+仅当设备显示相同的代码时才配对。
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+在设备上输入代码，然后在设备上按 Enter。此窗口会自动关闭。
+
+Scrivi il codice che mostra il dispositivo.
+输入设备显示的代码。
+
+Associa
+配对
+
+Errore
+错误
+
+Troppo grande
+过大
+
+Non si divide per zero
+不能除以零
+
+Solo interi da 0 a 40
+仅支持 0 到 40 的整数
+
+Base
+基本
+
+Scientifica
+科学
+
+Cronologia
+历史记录
+
+un clic riprende il risultato.
+点击可重新使用结果。
+
+Cancella la cronologia
+清除历史记录
+
+Calcolatrice
+计算器
+
+Copia il risultato
+复制结果
+
+Incolla
+粘贴
+
+Cancella
+清除
+
+Lunedì
+星期一
+
+Martedì
+星期二
+
+Mercoledì
+星期三
+
+Giovedì
+星期四
+
+Venerdì
+星期五
+
+Sabato
+星期六
+
+Domenica
+星期日
+
+Blu
+蓝色
+
+Verde
+绿色
+
+Arancio
+橙色
+
+Viola
+紫色
+
+Rosso
+红色
+
+Giallo
+黄色
+
+Tutto il giorno
+全天
+
+Capodanno
+元旦
+
+Epifania
+主显节
+
+Festa della Liberazione
+解放日
+
+Festa del Lavoro
+劳动节
+
+Festa della Repubblica
+共和国日
+
+Ferragosto
+圣母升天节
+
+Ognissanti
+诸圣节
+
+Immacolata
+圣母无染原罪节
+
+Natale
+圣诞节
+
+Pasqua
+复活节
+
+Lunedì dell'Angelo
+复活节星期一
+
+Oggi
+今天
+
+Domani
+明天
+
+Scrivi un titolo
+请输入标题
+
+L'ora d'inizio non va (es. 9:30)
+开始时间无效（例如 9:30）
+
+Nessun evento
+没有日程
+
+Invio per aggiungerne uno
+按 Enter 添加
+
+Nuovo evento
+新建日程
+
+Mese
+月
+
+Settimana
+周
+
+Modifica evento
+编辑日程
+
+Titolo
+标题
+
+Giorno
+日
+
+A un'ora
+指定时间
+
+Dura tutto il giorno, senza un orario.
+持续全天，没有具体时间。
+
+Dalle
+开始时间
+
+Colore
+颜色
+
+Elimina
+删除
+
+Salva
+保存
+
+Evento
+日程
+
+Vai a oggi
+回到今天
+
+Calendario
+日历
+
+Fotocamera
+相机
+
+Non salvata: {}
+未保存：{}
+
+Usare la fotocamera?
+要使用相机吗？
+
+Fotocamera la usa solo mentre la finestra è aperta.
+“相机”仅在其窗口打开时使用摄像头。
+
+Consenti
+允许
+
+Non consentire
+不允许
+
+La fotocamera non è consentita
+未获准使用相机
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+您可以在“设置 › 隐私 › 相机”中更改。
+
+Nessuna fotocamera trovata
+未找到摄像头
+
+La fotocamera si sta avviando…
+相机正在启动…
+
+Collega una webcam USB: si accende da sola.
+连接 USB 摄像头：它会自动开启。
+
+Sono le {}.
+现在是 {}。
+
+Sveglia
+闹钟
+
+Ora del mondo
+世界时钟
+
+Sveglie
+闹钟
+
+Cronometro
+秒表
+
+Timer
+计时器
+
+lunedì
+星期一
+
+martedì
+星期二
+
+mercoledì
+星期三
+
+giovedì
+星期四
+
+venerdì
+星期五
+
+sabato
+星期六
+
+domenica
+星期日
+
+Una volta
+一次
+
+Ogni giorno
+每天
+
+Giorni feriali
+工作日
+
+Fine settimana
+周末
+
+tra meno di un minuto
+不到一分钟后
+
+Il tempo è scaduto.
+时间到。
+
+Nessuna città
+没有城市
+
+1 città
+1 个城市
+
+{} città
+{} 个城市
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+按 + 按钮（或 Ctrl+N）添加城市。
+
+Ieri
+昨天
+
+Aggiungi una città
+添加城市
+
+Cerca una città
+搜索城市
+
+Nessuna città trovata
+未找到城市
+
+La prossima suona alle {}, {}
+下一个闹钟：{}，{}
+
+Nessuna sveglia
+没有闹钟
+
+Nessuna sveglia attiva
+没有开启的闹钟
+
+Aggiungine una con il tasto + (o Ctrl+N).
+按 + 按钮（或 Ctrl+N）添加。
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+“时钟”打开时（即使已最小化）闹钟才会响。
+
+Modifica sveglia
+编辑闹钟
+
+Nuova sveglia
+新建闹钟
+
+Ora non valida
+时间无效
+
+Ora
+时间
+
+Nome
+名称
+
+Ripeti
+重复
+
+Ferma
+停止
+
+In corso
+进行中
+
+Premi Spazio per partire
+按 Space 开始
+
+Fermo
+已停止
+
+Giro
+计次
+
+Azzera
+复位
+
+Stop
+停止
+
+Avvia
+开始
+
+Tempo del giro
+单次用时
+
+Totale
+总计
+
+Il tempo è scaduto
+时间到
+
+In pausa
+已暂停
+
+Pausa
+暂停
+
+Riprendi
+继续
+
+Non valido: prova 7:30 o 90
+无效：试试 7:30 或 90
+
+File
+文件
+
+Aggiungi una città o una sveglia
+添加城市或闹钟
+
+Orologio
+时钟
+
+Spento: i telefoni non trovano questo computer
+关：手机无法发现此电脑
+
+Codice per abbinare {}
+与 {} 配对的代码
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+在手机上打开 JustOS Link（连接同一 Wi-Fi 网络），然后轻点此电脑。
+
+Accendi Link per collegare un telefono.
+打开 Link 以连接手机。
+
+ · guarda lo schermo
+ · 请看屏幕
+
+Invia file
+发送文件
+
+Squilla
+响铃
+
+{} {} · {} di {}
+{} {} · {}/{}
+
+Invio
+正在发送
+
+Ricezione
+正在接收
+
+Dimentica
+忘记
+
+L'app per Android: justos.dev/link
+Android 应用：justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+浏览器访问：http://{}:{} · 应用：justos.dev/link
+
+telefono non connesso
+手机未连接
+
+percorso non valido
+路径无效
+
+file non trovato
+未找到文件
+
+{} è connesso
+{} 已连接
+
+Codice per {}: {}
+{} 的代码：{}
+
+{} non inviato
+{} 未发送
+
+{} non trovato
+未找到 {}
+
+ci mette troppo
+耗时过长
+
+non riesco a preparare la cartella di lavoro
+无法准备工作文件夹
+
+dpkg non c'è in questo sistema
+本系统中没有 dpkg
+
+dpkg non parte: {}
+dpkg 无法启动：{}
+
+{}: non è una cartella dello store
+{}：不是应用商店文件夹
+
+non riesco a estrarre l'archivio: {}
+无法解压归档：{}
+
+non riesco a togliere {}: {}
+无法删除 {}：{}
+
+Non riesco a leggere il pacchetto: {}.
+无法读取软件包：{}。
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+该文件不是有效的 Debian 软件包，或已损坏。
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+此软件包用于 32 位程序（i386）：justOS 只安装 amd64 或“all”软件包。
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+此软件包用于另一种处理器（{}）：justOS 只安装 amd64 或“all”软件包。
+
+nome di pacchetto non valido
+软件包名称无效
+
+«{}» fa parte del sistema: non si toglie
+“{}”是系统的一部分：无法删除
+
+«{}» non è installato
+“{}”未安装
+
+un'altra installazione è in corso
+另一项安装正在进行
+
+dpkg è finito con {}: {}
+dpkg 结束，返回 {}：{}
+
+Si scarica dall'archivio di Debian: {}
+从 Debian 软件源下载：{}
+
+Serve anche 1 pacchetto, {} da scaricare
+还需要 1 个软件包，需下载 {}
+
+Servono anche {} pacchetti, {} da scaricare
+还需要 {} 个软件包，需下载 {}
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+Live CD 空间不足（约需 {} 可用空间）：请将 justOS 安装到磁盘上以添加程序。
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+空间不足：约需 {} 可用空间。
+
+«{}» è già installato, nella versione più recente ({})
+“{}”已安装，且为最新版本（{}）
+
+non riesco a creare la cartella dei pacchetti
+无法创建软件包文件夹
+
+Scarico {} ({} di {})…
+正在下载 {}（{}/{}）…
+
+Non riesco ad avviare l'installazione: {}.
+无法开始安装：{}。
+
+Copio i file…
+正在复制文件…
+
+Un'altra installazione è in corso: aspetta che finisca.
+另一项安装正在进行：请等待其完成。
+
+Lo scaricamento non è riuscito: {}.
+下载失败：{}。
+
+«{}» non risulta installato dopo dpkg.
+dpkg 执行后“{}”未显示为已安装。
+
+Fatto
+完成
+
+non trovo il file
+找不到文件
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+无法将软件包复制到系统中（空间不足？）
+
+Scarico l'indice di {}: {} di {}
+正在下载 {} 的索引：{}/{}
+
+Leggo l'indice dei pacchetti…
+正在读取软件包索引…
+
+un altro pacchetto
+另一个软件包
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+此软件包中的某个文件（{}）已属于“{}”：不会覆盖它。
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+无法安装：它依赖 {}，而这些与本系统不兼容。
+
+Non va d'accordo con «{}», che è già installato.
+它与已安装的“{}”冲突。
+
+Lo spazio è finito durante l'installazione.
+安装过程中空间耗尽。
+
+Il pacchetto è per un altro tipo di processore.
+此软件包用于另一种处理器。
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+安装的某个步骤（软件包的脚本）失败。
+
+L'installazione non è riuscita.
+安装失败。
+
+«{}» è installato
+“{}”已安装
+
+Lo trovi nel launcher.
+可以在启动器中找到它。
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+它没有窗口：请在终端中用命令“{}”使用。
+
+Non ha una finestra né un comando da avviare.
+它没有窗口，也没有可启动的命令。
+
+«{}» è installato: lo trovi nel launcher.
+“{}”已安装：可以在启动器中找到它。
+
+«{}» è installato. {}
+“{}”已安装。{}
+
+Reinstalla
+重新安装
+
+Aggiorna
+更新
+
+Installa
+安装
+
+Chiudi
+关闭
+
+Apri
+打开
+
+È già installato, nella stessa versione.
+已安装相同版本。
+
+Ora c'è la versione {}: verrà sostituita.
+当前安装的是版本 {}：将被替换。
+
+Dall'archivio di Debian: indice firmato, file controllati.
+来自 Debian 软件源：索引已签名，文件已校验。
+
+Installazione di «{}»
+正在安装“{}”
+
+Installazione
+安装
+
+Leggo il pacchetto…
+正在读取软件包…
+
+Cerco quello che gli serve…
+正在查找所需内容…
+
+«{}» non si installa
+无法安装“{}”
+
+Non posso aprire il pacchetto
+无法打开软件包
+
+Un momento.
+请稍候。
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+缺少部分所需软件包：正在 Debian 软件源中查找。
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+{} 的索引没有其密钥的有效签名：不予使用
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+{} 的索引没有有效的 Debian 签名：不予使用
+
+l'indice di {} non è firmato: non lo uso
+{} 的索引未签名：不予使用
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+{} 的索引已过期（或时钟超前）
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+{} 的软件包索引与已签名的索引不符
+
+l'indice di {} è danneggiato
+{} 的索引已损坏
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+缺少 Debian 软件源密钥（debian-archive-keyring）：无法校验下载内容
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+“{}”需要“{}”，但系统和 Debian 软件源中都没有。
+
+, che è installato
+（已安装）
+
+non va d'accordo con
+冲突于
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+“{}”{}“{}”{}：不会为它腾位置而删除软件包。
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+需要更新版本的“{}”，但“{}”要求使用当前已安装的版本（{}）。
+
+«{}» è per un altro tipo di processore ({}).
+“{}”用于另一种处理器（{}）。
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+“{}”是虚拟软件包：有多个软件包提供它，请选择一个
+
+«{}» non c'è nell'archivio di Debian
+Debian 软件源中没有“{}”
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+索引未提供“{}”的 SHA-256 校验和：不下载
+
+«{}» scaricato non corrisponde all'indice firmato
+下载的“{}”与已签名的索引不符
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+无法保存下载的软件包（空间不足？）
+
+Immagini
+图片
+
+Anteprima
+预览
+
+Pagine web
+网页
+
+Editor di testo
+文本编辑器
+
+Apri con Anteprima
+用“预览”打开
+
+Apri con Paint
+用 Paint 打开
+
+Apri con Editor di testo
+用文本编辑器打开
+
+Virtuale
+虚拟
+
+Nessuna
+无
+
+Gestione disco
+磁盘管理
+
+Dischi
+磁盘
+
+Nessun disco
+没有磁盘
+
+{} · {} · liberi {} su {}
+{} · {} · {} 可用，共 {}
+
+Espelli
+弹出
+
+Sconosciuta
+未知
+
+{} · non montata
+{} · 未挂载
+
+{}: non espulso ({})
+{}：未弹出（{}）
+
+Faccine
+笑脸
+
+Persone
+人物
+
+Cuori
+爱心
+
+Natura
+自然
+
+Cibo
+食物
+
+Attività
+活动
+
+Viaggi
+旅行
+
+Oggetti
+物体
+
+Simboli
+符号
+
+Le emoji che scegli compaiono qui
+您选用的表情符号会显示在这里
+
+Niente negli appunti
+剪贴板为空
+
+Quello che copi resta qui finché non spegni
+复制的内容在关机前会保留在这里
+
+Emoji e appunti
+表情符号与剪贴板
+
+Appunti
+剪贴板
+
+Cancella tutto
+全部清除
+
+Home
+主目录
+
+Scrivania
+桌面
+
+Documenti
+文稿
+
+Scaricati
+下载
+
+Musica
+音乐
+
+Video
+视频
+
+Cestino
+回收站
+
+Immagine
+图像
+
+Documento di testo
+文本文档
+
+Archivio
+归档
+
+Codice sorgente
+源代码
+
+Applicazione
+应用程序
+
+Cartella
+文件夹
+
+Non si può spostare nel Cestino: {}
+无法移到回收站：{}
+
+Non si può eliminare: {}
+无法删除：{}
+
+Nuova cartella
+新建文件夹
+
+Nuova cartella {}
+新建文件夹 {}
+
+Non si può creare: {}
+无法创建：{}
+
+Il file è vuoto
+文件为空
+
+Ovunque
+所有位置
+
+Nessun risultato
+无结果
+
+Cerca nei file
+搜索文件
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+按名称搜索，首字母或有拼写错误也可以。加引号则精确匹配。文本文件还会按内容搜索。
+
+Nulla si chiama così o lo dice, in nessun disco.
+任何磁盘上都没有以此命名或包含此内容的项目。
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+“{}”中没有以此命名或包含此内容的项目。请尝试搜索所有位置。
+
+Progetti
+项目
+
+Nuova scheda
+新建标签页
+
+Chiudi la scheda
+关闭标签页
+
+Rinomina
+重命名
+
+Sposta nel cestino
+移到回收站
+
+Seleziona tutto
+全选
+
+Cerca
+搜索
+
+Vai
+前往
+
+Cartella superiore
+上层文件夹
+
+Scheda successiva
+下一个标签页
+
+Risorse
+位置
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+删除的内容会保留在这里，直到清空回收站。
+
+Il cestino è vuoto
+回收站是空的
+
+Trascina qui i file da copiare.
+将文件拖到这里即可复制。
+
+La cartella è vuota
+文件夹是空的
+
+Elimina definitivamente
+永久删除
+
+Sposta nel Cestino
+移到回收站
+
+Apri in una nuova scheda
+在新标签页中打开
+
+Mostra nella cartella
+在文件夹中显示
+
+Svuota il Cestino
+清空回收站
+
+Tutti i tipi
+所有类型
+
+Cartelle
+文件夹
+
+Archivi
+归档
+
+Codice
+代码
+
+Processi
+进程
+
+Rete
+网络
+
+Disco
+磁盘
+
+App
+应用
+
+Programmi
+程序
+
+Termina
+结束
+
+ (nel dock)
+ （程序坞中）
+
+Niente si chiama «{}».
+没有名为“{}”的项目。
+
+Nessun processo
+没有进程
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · 内存 {}/{} · 网络 {}/秒 · 磁盘 {}/秒 · 已运行 {} 小时 {} 分钟
+
+Utilizzo
+使用率
+
+Del sistema
+系统
+
+Cambi di contesto
+上下文切换
+
+Dei programmi
+程序
+
+Di justOS
+justOS
+
+Ne usa di più
+占用最多
+
+Nessuna scheda di rete
+没有网络适配器
+
+1 scheda di rete
+1 个网络适配器
+
+{} schede di rete
+{} 个网络适配器
+
+Ricevuti
+已接收
+
+Inviati
+已发送
+
+Stato
+状态
+
+Connessa
+已连接
+
+Non connessa
+未连接
+
+Indirizzo fisico
+物理地址
+
+Letti
+已读取
+
+Scritti
+已写入
+
+Lettura
+读取
+
+Scrittura
+写入
+
+Cache
+缓存
+
+Spazio in tutto
+总空间
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+程序会立即关闭：未保存的内容将丢失。
+
+Processo
+进程
+
+Passa all'app
+切换到应用
+
+Chiudi la finestra
+关闭窗口
+
+Termina il programma
+结束程序
+
+Nascondi i thread
+隐藏线程
+
+Mostra i thread
+显示线程
+
+La mia musica
+我的音乐
+
+Suoni di justOS
+justOS 声音
+
+Tutti i brani
+所有歌曲
+
+Preferiti
+收藏
+
+Nessuna scheda audio: collegane una per ascoltare
+没有声卡：请连接一个以收听
+
+Libreria
+资料库
+
+In riproduzione
+正在播放
+
+Riproduci
+播放
+
+Casuale
+随机播放
+
+Cerca un brano
+搜索歌曲
+
+Nessun brano
+没有歌曲
+
+Nessun preferito
+没有收藏
+
+Premi il cuore accanto a un brano (o L).
+点按歌曲旁的爱心（或按 L）。
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+将 MP3、FLAC 或 WAV 文件放入“音乐”文件夹。
+
+Scegli un brano
+选择一首歌曲
+
+Controlli
+控制
+
+Riproduci o metti in pausa
+播放或暂停
+
+Brano successivo
+下一首
+
+Brano precedente
+上一首
+
+Avanti di 10 secondi
+快进 10 秒
+
+Indietro di 10 secondi
+快退 10 秒
+
+Alza il volume
+调高音量
+
+Abbassa il volume
+调低音量
+
+Brano
+歌曲
+
+Aggiungi ai preferiti
+添加到收藏
+
+Nuova nota
+新建备忘录
+
+Nessun altro testo
+无其他文本
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+欢迎使用备忘录\n\n在这里写下您的想法：第一行会成为标题，所有内容自动保存。\n\n一些快捷键：\n• Ctrl+N 新建备忘录\n• Ctrl+F 搜索所有备忘录\n• Ctrl+L 生成项目符号列表\n• Ctrl+P 将备忘录置顶\n
+
+Scrivi una nota…
+写备忘录…
+
+Fissate
+已置顶
+
+Prima
+更早
+
+Nota
+备忘录
+
+Cerca nelle note
+搜索备忘录
+
+Nessuna nota
+没有备忘录
+
+Premi Nuova nota per cominciare.
+按“新建备忘录”开始。
+
+Nessuna nota aperta
+未打开备忘录
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+从左侧选择一个，或直接输入：备忘录会自动创建。
+
+Nota fissata
+置顶备忘录
+
+Ultima modifica
+上次编辑
+
+Salvata
+已保存
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+备忘录将移到回收站：仍可从那里恢复。
+
+Fissa in alto
+置顶
+
+Elimina la nota
+删除备忘录
+
+Taglia
+剪切
+
+Copia
+复制
+
+Elenco puntato
+项目符号列表
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+铅笔
+
+Pennello
+画笔
+
+Evidenziatore
+荧光笔
+
+Gomma
+橡皮擦
+
+Riempimento
+填充
+
+Linea
+直线
+
+Rettangolo
+矩形
+
+Ellisse
+椭圆
+
+Contagocce
+取色器
+
+Impossibile aprire l'immagine
+无法打开图像
+
+Non salvato: {}
+未保存：{}
+
+Senza titolo
+未命名
+
+Nuovo
+新建
+
+Apri…
+打开…
+
+Salva con nome…
+另存为…
+
+Tutte le foto
+所有照片
+
+Preferite
+收藏
+
+Le mie immagini
+我的图片
+
+Sfondi
+壁纸
+
+È lo sfondo ora
+已设为壁纸
+
+Sfondo
+壁纸
+
+Piccole
+小
+
+Medie
+中
+
+Grandi
+大
+
+Nessuna preferita
+没有收藏
+
+Apri una foto e premi il cuore (o F).
+打开照片后按爱心（或按 F）。
+
+Nessuno sfondo
+没有壁纸
+
+Gli sfondi di sistema non ci sono.
+缺少系统壁纸。
+
+Nessuna foto
+没有照片
+
+{} di {}
+{}/{}
+
+Immagine non leggibile
+无法读取的图像
+
+Il file è rovinato o è troppo grande.
+文件已损坏或过大。
+
+Tipo
+种类
+
+Pixel
+像素
+
+Dimensione
+大小
+
+Modificata
+修改时间
+
+Dove
+位置
+
+Dettagli
+详细信息
+
+Miniature più grandi
+放大缩略图
+
+Miniature più piccole
+缩小缩略图
+
+Aggiungi alle preferite
+添加到收藏
+
+Informazioni
+信息
+
+Chiudi la foto
+关闭照片
+
+Salva come
+另存为
+
+Nome del file
+文件名
+
+Nessun file
+没有文件
+
+{}: salva
+{}：保存
+
+{}: apri
+{}：打开
+
+Mai
+永不
+
+Auto
+自动
+
+Automatica
+自动
+
+Non riuscito: {}
+失败：{}
+
+Il tuo nome
+您的姓名
+
+Nome del dispositivo
+设备名称
+
+Configurazione iniziale
+初始设置
+
+Risoluzione
+分辨率
+
+Fuso orario
+时区
+
+Indirizzo automatico
+自动地址
+
+Disposizione
+排列方式
+
+Duplica
+镜像
+
+Dimensione interfaccia
+界面大小
+
+Disposizione dei tasti
+键盘布局
+
+Generale
+通用
+
+Aspetto
+外观
+
+Suono
+声音
+
+Tastiera
+键盘
+
+Data e ora
+日期与时间
+
+Blocco e password
+锁定与密码
+
+Accessibilità
+辅助功能
+
+App predefinite
+默认应用
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+无线键盘和鼠标。将设备设为配对模式（通常需按住某个按钮）后搜索。
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+应用在您允许之前没有任何权限：首次需要时会向您询问。您可以在这里更改决定。
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+有网络时时间会自动保持准确，夏令时切换时也一样。
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+便于看清屏幕，以及在没有实体键盘时使用 justOS。
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+更新会写入 justOS 的另一个副本：重启前，正在使用的副本保持不变；如果新版本无法启动，会自动回退。
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+双击时打开各类文件的应用。仅此一次：在“文件”中右键 › 打开方式。
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+您加入的网络的密码保存在此电脑上，应用无法访问。没有连接时，justOS 会自动加入信号最强的已知网络。
+
+Collega
+连接
+
+Scollega
+断开连接
+
+Neutro
+中性
+
+Turchese
+青绿色
+
+Arancione
+橙色
+
+Rosa
+粉色
+
+Consentito
+已允许
+
+Negato una volta: lo chiederà ancora una volta
+已拒绝一次：还会再询问一次
+
+Negato
+已拒绝
+
+Non ancora chiesto: lo chiederà quando serve
+尚未询问：需要时会询问
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+即使此电脑有，justOS 也还没有它的驱动程序。
+
+{} a {} · in attesa di un indirizzo
+{} 连接到 {} · 正在等待地址
+
+Ricerca delle reti…
+正在搜索网络…
+
+Rete conosciuta
+已知网络
+
+Dal router: {}/{}
+来自路由器：{}/{}
+
+Lo chiede al router appena c'è la rete
+有网络后立即向路由器请求
+
+Scritto a mano qui sotto
+已在下方手动输入
+
+Con il prefisso: 192.168.1.50/24
+带前缀：192.168.1.50/24
+
+Il router della rete
+网络的路由器
+
+Vuoto: il router
+留空：使用路由器
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+地址无效：例如 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+与输入的地址不匹配
+
+Indirizzo salvato
+地址已保存
+
+Come ti saluta justOS
+justOS 如何问候您
+
+La rifai al prossimo avvio
+下次启动时重新运行
+
+Versione
+版本
+
+Tema
+主题
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+窗口、程序坞和栏。自动：早 7 点到晚 7 点为浅色
+
+Colore d'accento
+强调色
+
+Pulsanti, interruttori e ciò che è selezionato
+按钮、开关和选中项
+
+Barra
+栏
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+隐藏：有窗口覆盖时移开；指针移到底部时返回
+
+Dietro le finestre e nella schermata di blocco
+窗口后方和锁定屏幕上
+
+Scelta dal firmware: nessun driver video la può cambiare.
+由固件决定：任何显卡驱动都无法更改。
+
+Testo e finestre più grandi
+更大的文字和窗口
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125% 需要至少 1000 × 750 的屏幕
+
+Fluidità
+流畅度
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+每秒最大帧数（自动：{} Hz）
+
+Tutti mostrano la stessa scrivania
+所有显示器显示同一个桌面
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+轻点某个显示器将其设为主显示器：时钟和程序坞在其上
+
+Il monitor a sinistra passa a destra
+左侧显示器移到右侧
+
+Tutti i monitor mostrano la stessa cosa
+所有显示器显示相同内容
+
+Volume
+音量
+
+Suono di prova
+测试声音
+
+Un breve tono al volume scelto
+以所选音量播放一声短音
+
+Suono all'avvio
+启动声音
+
+Quando compare la scrivania
+桌面出现时
+
+Scheda audio
+声卡
+
+Volume e suoni compaiono quando ce n'è una.
+有声卡时才会显示音量和声音设置。
+
+Questa foto non si può modificare
+无法编辑此照片
+
+Gli sfondi di sistema non si eliminano
+无法删除系统壁纸
+
+Nel Cestino
+已移到回收站
+
+Copia salvata
+已保存副本
+
+Libero
+自由
+
+Luce
+亮度
+
+Contrasto
+对比度
+
+Calore
+色温
+
+Salva una copia
+保存副本
+
+manca la memoria
+内存不足
+
+Manca la memoria
+内存不足
+
+Ruota e specchia
+旋转与翻转
+
+Ritaglia
+裁剪
+
+Ripristina
+还原
+
+la foto non si legge
+无法读取照片
+
+la foto è cambiata nel frattempo
+照片在此期间已更改
+
+modificata
+已编辑
+
+Riduci movimento
+减弱动态效果
+
+Finestre e barra cambiano subito, senza animazioni
+窗口和栏立即切换，没有动画
+
+Contrasto elevato
+高对比度
+
+Finestre opache, testo e bordi più netti
+不透明窗口，文字和边框更清晰
+
+Segue il puntatore. Anche con Just + e Just -
+跟随指针。也可用 Just + 和 Just -
+
+Scrivi con il mouse o con il tocco
+用鼠标或触摸输入
+
+Cerca se c'è una versione nuova di justOS
+检查 justOS 是否有新版本
+
+Chiedo l'ultima versione
+正在查询最新版本
+
+La {} è l'ultima versione
+版本 {} 是最新版本
+
+justOS {} è pronto da installare
+justOS {} 可以安装了
+
+justOS {} è nelle release su GitHub
+justOS {} 已在 GitHub 的发布页面上
+
+{}%, accanto a questo sistema
+{}%，写在本系统旁
+
+justOS {} parte al prossimo riavvio
+justOS {} 将在下次重启时启动
+
+Le app del Negozio sono aggiornate
+应用商店的应用均为最新
+
+1 app da aggiornare
+1 个应用可更新
+
+{} app da aggiornare
+{} 个应用可更新
+
+Copia in uso
+正在使用的副本
+
+Quella che parte adesso
+现在启动的副本
+
+L'altra copia
+另一个副本
+
+Per tornare indietro: Info sistema › Aggiornamenti
+要回退：关于本机 › 更新
+
+Firefox si installa dal Negozio
+Firefox 从应用商店安装
+
+Si aprono con un doppio clic in File
+在“文件”中双击即可打开
+
+Le lettere e i simboli dei tasti
+按键上的字母和符号
+
+Presa dalla rete
+从网络获取
+
+Dalla rete, appena c'è la connessione
+有连接后立即从网络获取
+
+Dall'orologio del computer
+取自电脑时钟
+
+Ora automatica
+自动设置时间
+
+Con l'ora legale dove c'è
+适用地区启用夏令时
+
+Orologio del computer in UTC
+电脑时钟使用 UTC
+
+Lascialo spento se sul computer c'è anche Windows
+如果此电脑上还装有 Windows，请保持关闭
+
+Chiesta per sbloccare il computer
+解锁电脑时需要
+
+Nessuna: il computer si sblocca senza
+无：解锁电脑无需密码
+
+Blocca dopo
+多久后锁定
+
+Senza usare il computer
+未使用电脑时
+
+Compare qui quando justOS ne trova uno.
+justOS 找到后会显示在这里。
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+持续几秒：键盘、鼠标和其他附近的设备
+
+Cerca dispositivi
+搜索设备
+
+non associato
+未配对
+
+Nessuna app ha ancora chiesto qualcosa.
+还没有应用请求过任何权限。
+
+Quando un'app lo chiederà, la troverai qui.
+当应用提出请求时，会显示在这里。
+
+Tutti i permessi
+所有权限
+
+Nessuna app l'ha chiesto
+没有应用请求过
+
+{} app, non ancora chiesto
+{} 个应用，尚未询问
+
+Scuro
+深色
+
+Chiaro
+浅色
+
+Automatico
+自动
+
+Sempre visibile
+始终显示
+
+Si nasconde
+隐藏
+
+Spenta
+关
+
+Prova
+测试
+
+Chiedi di nuovo
+再次询问
+
+Indietro
+返回
+
+Apri il Negozio
+打开应用商店
+
+Scambia
+交换
+
+Disconnetti
+断开连接
+
+Connetti
+连接
+
+Risultati per “{}”
+“{}”的结果
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+可以请求{}的应用。关闭：直接拒绝，不再询问。
+
+Imposta
+设置
+
+Nuova password
+新密码
+
+Togli
+移除
+
+Usa
+使用
+
+Password della rete
+网络密码
+
+Principale
+主显示器
+
+Non si può cambiare ora
+现在无法更改
+
+Password tolta
+密码已移除
+
+Password impostata
+密码已设置
+
+Nome salvato
+名称已保存
+
+Al prossimo avvio
+下次启动时
+
+Monitor principale cambiato
+主显示器已更改
+
+Monitor scambiati
+显示器已交换
+
+Monitor affiancati
+显示器并排
+
+Monitor duplicati
+显示器已镜像
+
+Risoluzione non disponibile
+分辨率不可用
+
+Dimensione non disponibile
+大小不可用
+
+Di nuovo dal router
+重新由路由器分配
+
+Fuso orario cambiato
+时区已更改
+
+Tastiera cambiata
+键盘已更改
+
+Bluetooth spento
+蓝牙已关闭
+
+Bluetooth acceso
+蓝牙已开启
+
+Nessun dispositivo trovato
+未找到设备
+
+Trovato un dispositivo
+找到一台设备
+
+Associato e collegato
+已配对并连接
+
+Collegato
+已连接
+
+Scollegato
+已断开连接
+
+Dimenticato: per usarlo di nuovo va associato
+已忘记：需重新配对才能使用
+
+Sezione precedente
+上一部分
+
+Sezione successiva
+下一部分
+
+Risoluzione dello schermo
+屏幕分辨率
+
+Blocco automatico
+自动锁定
+
+Processi e uso del processore
+进程和处理器使用情况
+
+App e aggiornamenti
+应用和更新
+
+File eliminati
+已删除的文件
+
+Calcolo
+计算
+
+Invio per copiarlo
+按 Enter 复制
+
+App di justOS
+justOS 应用
+
+Inizio
+首页
+
+Contenuto
+内容
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+未获准使用麦克风：请在“设置 › 隐私”中更改
+
+Nessun microfono collegato: si registra silenzio
+未连接麦克风：正在录制静音
+
+Non si sente: {}
+无法播放：{}
+
+Impossibile leggere la registrazione
+无法读取录音
+
+Registrazioni
+录音
+
+Nessuna registrazione
+没有录音
+
+Premi il tasto rosso per cominciare.
+按红色按钮开始。
+
+Usare il microfono?
+要使用麦克风吗？
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+“录音机”仅在您按下按钮时通过麦克风录音。
+
+Interrompi
+停止
+
+Registra
+录音
+
+Senza il microfono non si registra
+没有麦克风无法录音
+
+Programmati
+计划
+
+Contrassegnati
+旗标
+
+Completati
+已完成
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+试用 justOS 应用\n在“设置”中挑选壁纸\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+试用 justOS 应用\n在“设置”中挑选壁纸\n[x] 启动 justOS\n
+
+Le mie liste
+我的列表
+
+Nome della lista
+列表名称
+
+Nuova lista
+新建列表
+
+Niente da fare
+没有待办事项
+
+1 da fare
+1 项待办
+
+{} da fare
+{} 项待办
+
+Nuovo promemoria (Invio per aggiungerlo)
+新提醒事项（按 Enter 添加）
+
+Nessuno completato
+没有已完成项
+
+Quello che spunti finisce qui.
+勾选完成的项目会显示在这里。
+
+Niente per oggi
+今天没有事项
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+今天（或更早）到期的提醒事项显示在这里。
+
+Niente in programma
+没有计划事项
+
+Dai un giorno a un promemoria: compare qui.
+为提醒事项指定日期，它就会显示在这里。
+
+Nessun contrassegno
+没有旗标项
+
+Contrassegna un promemoria con F.
+按 F 为提醒事项添加旗标。
+
+Niente da fare. Ottimo!
+没有待办事项。太棒了！
+
+Scrivi sopra per aggiungere un promemoria.
+在上方输入以添加提醒事项。
+
+Nuovo promemoria
+新建提醒事项
+
+Contrassegna
+旗标
+
+Scadenza
+到期
+
+Tra una settimana
+一周后
+
+Scopri
+发现
+
+Installate
+已安装
+
+Tutte
+全部
+
+Risultati
+结果
+
+In evidenza
+精选
+
+Tutte le app
+所有应用
+
+Nessuna app installata dal Negozio
+没有从应用商店安装的应用
+
+Nessuna app
+没有应用
+
+Cerca «{}» su GitHub
+在 GitHub 上搜索“{}”
+
+Aggiorno il catalogo…
+正在更新目录…
+
+Ottieni
+获取
+
+La trovi tra le applicazioni.
+可以在应用程序中找到它。
+
+Si usa nel Terminale.
+在终端中使用。
+
+Installazione non riuscita: {}
+安装失败：{}
+
+Serve una connessione a internet.
+需要互联网连接。
+
+Controlla ora
+立即检查
+
+Aggiorna tutte
+全部更新
+
+Aggiorna le app automaticamente
+自动更新应用
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+每六小时一次；打开中的应用在关闭时更新
+
+Le tue app sono aggiornate
+您的应用均为最新
+
+Chiede anche: {}
+还请求：{}
+
+Si installa quando chiudi l'app
+关闭应用时安装
+
+Scaricato
+已下载
+
+Aggiornata
+已更新
+
+Puoi installarla di nuovo quando vuoi.
+您可以随时重新安装。
+
+Non si è potuta rimuovere: {}
+无法删除：{}
+
+Cerco su GitHub…
+正在搜索 GitHub…
+
+GitHub non risponde
+GitHub 无响应
+
+«{}» su GitHub
+GitHub 上的“{}”
+
+Nessun progetto trovato
+未找到项目
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+此版本中没有适用于 justOS 的版本（静态 Linux、Windows x64 或 Android）。
+
+app per justOS
+适用于 justOS 的应用
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+GitHub 应用未经 justOS 验证：请仅安装您信任的项目。
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+粘贴项目链接：justOS 会找到合适的版本并询问是否安装。
+
+Incolla un link con Ctrl+V
+按 Ctrl+V 粘贴链接
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+发布文件中需包含（静态）Linux 程序、Windows x64 程序或 Android 应用。
+
+Questo non sembra un link di GitHub
+这看起来不是 GitHub 链接
+
+Un link è fatto così: github.com/autore/progetto
+链接格式如下：github.com/作者/项目
+
+Cerco una versione di {} per justOS…
+正在查找适用于 justOS 的 {} 版本…
+
+{} non ha ancora pubblicato release.
+{} 尚未发布任何版本。
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+{} 的任何版本（最新版为 {}）都没有适用于静态 Linux、Windows x64 或 Android 的程序。
+
+Nessuna versione per justOS
+没有适用于 justOS 的版本
+
+Nessuna descrizione
+没有描述
+
+{} · app per justOS
+{} · 适用于 justOS 的应用
+
+È installata.
+已安装。
+
+La sto installando…
+正在安装…
+
+Altri file di questa versione
+此版本的其他文件
+
+Rimuovi
+删除
+
+{} · {} di {}
+{} · {}/{}
+
+Ultima
+最新版
+
+Provenienza
+来源
+
+Fonte
+来源
+
+Licenza
+许可证
+
+Novità
+新功能
+
+Descrizione
+描述
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\n权限：它可能会请求{}。首次由您决定，之后可在“设置”的“应用隐私”中更改。
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\n版本 {} 可用（当前版本为 {}）。
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\n在终端中用命令“{}”使用。
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\n这是 Windows 程序：justOS 用 winrun 启动它，winrun 支持部分 Windows 功能。
+
+Controlla gli aggiornamenti
+检查更新
+
+Categorie
+类别
+
+Cerca app
+搜索应用
+
+il catalogo non è disponibile ({})
+目录不可用（{}）
+
+il catalogo è danneggiato
+目录已损坏
+
+il catalogo è vuoto
+目录为空
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub 要求稍等片刻再搜索
+
+GitHub ha mandato una risposta illeggibile
+GitHub 返回了无法读取的响应
+
+la firma dell'indice è illeggibile
+索引签名无法读取
+
+la firma dell'indice non è valida
+索引签名无效
+
+l'indice è illeggibile
+索引无法读取
+
+l'indice ({}) è più vecchio di uno già visto ({})
+索引（{}）比已见过的索引（{}）旧
+
+il file scaricato non corrisponde all'indice
+下载的文件与索引不符
+
+l'aggiornamento non è scaricato
+更新尚未下载
+
+sto già controllando
+正在检查中
+
+È disponibile una nuova versione di {}.
+{} 有新版本可用。
+
+{} app hanno una nuova versione.
+{} 个应用有新版本。
+
+Aggiornamenti disponibili
+有可用更新
+
+{} Apri il Negozio.
+{}请打开应用商店。
+
+nessun aggiornamento per questa app
+此应用没有更新
+
+{} è aggiornata
+{} 已更新
+
+Ora c'è la versione {}.
+当前安装的是版本 {}。
+
+Aggiornamento non riuscito
+更新失败
+
+solo il sistema può farlo
+只有系统可以执行此操作
+
+scaricato, aspetta il tuo consenso
+已下载，等待您同意
+
+scaricato, si installa alla chiusura
+已下载，关闭时安装
+
+non riuscito: {}
+失败：{}
+
+Altro
+其他
+
+Copiato
+已复制
+
+Schermo copiato
+已复制屏幕
+
+Cerca un comando
+搜索命令
+
+Nessun comando trovato
+未找到命令
+
+Pulisci
+清除
+
+Copia tutto
+全部复制
+
+Pulisci lo schermo
+清屏
+
+Interrompi il comando
+中断命令
+
+Non si può aprire: {}
+无法打开：{}
+
+File troppo grande (limite: 4 MiB)
+文件过大（上限：4 MiB）
+
+File non testuale (UTF-8 non valido o byte NUL)
+不是文本文件（UTF-8 无效或含 NUL 字节）
+
+Niente da sostituire
+没有可替换的内容
+
+Testo più grande
+放大文字
+
+Testo più piccolo
+缩小文字
+
+Carattere monospaziato
+等宽字体
+
+Numeri di riga
+行号
+
+Recenti
+最近
+
+I file che apri o salvi compaiono qui.
+您打开或保存的文件会显示在这里。
+
+Apri un file…
+打开文件…
+
+Non ancora salvato
+尚未保存
+
+Vai alla riga (1–{})
+跳转到行（1–{}）
+
+Trova
+查找
+
+Sostituisci con
+替换为
+
+Sostituisci
+替换
+
+Modificato
+已编辑
+
+Salvato
+已保存
+
+Trova successivo
+查找下一个
+
+Vai alla riga…
+跳转到行…
+
+Ingrandisci il testo
+放大
+
+Riduci il testo
+缩小
+
+Dimensione normale
+实际大小
+
+Il file non c'è più
+文件已不存在
+
+Il testo è stato salvato in Documenti come «{}».
+文本已以“{}”为名保存在“文稿”中。
+
+ · {} di {}
+ · {}/{}
+
+Adatta
+适应
+
+Il file è rovinato o in un formato che justOS non legge.
+文件已损坏，或为 justOS 无法读取的格式。
+
+Dimensioni
+尺寸
+
+Sullo schermo
+屏幕上
+
+girata di {}°
+已旋转 {}°
+
+Peso
+文件大小
+
+Adatta alla finestra
+适应窗口
+
+Dimensioni reali
+实际大小
+
+Ingrandisci
+放大
+
+Riduci
+缩小
+
+Ruota a destra
+向右旋转
+
+Ruota a sinistra
+向左旋转
+
+Immagine precedente
+上一张图片
+
+Immagine successiva
+下一张图片
+
+Tasto Just, o Just+Spazio per cercare e aprire
+按 Just 键，或按 Just+Space 搜索并打开
+
+Barra delle applicazioni
+任务栏
+
+Il dock in basso: le app aperte e quelle che tieni
+底部的程序坞：打开的应用和固定保留的应用
+
+Esplora file (Win+E)
+文件资源管理器（Win+E）
+
+File, con Just+E
+“文件”，按 Just+E
+
+Pannello di controllo
+控制面板
+
+Impostazioni, con Just+,
+“设置”，按 Just+,
+
+Gestione attività, con gli stessi tasti
+任务管理器，快捷键相同
+
+Uguali: la finestra dopo, chiudi la finestra
+相同：下一个窗口、关闭窗口
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D 显示桌面，Just+L 锁定
+
+Visualizzazione attività (Win+Tab)
+任务视图（Win+Tab）
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab：窗口和桌面
+
+Strumento di cattura (Win+Maiusc+S)
+截图工具（Win+Shift+S）
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S；PrtSc 截取整个屏幕
+
+Si aprono con un doppio clic (Wine è già dentro)
+双击即可打开（Wine 已内置）
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+可读写 NTFS、FAT32 和 exFAT
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+设置 › 辅助功能：放大镜、对比度、屏幕键盘
+
+Arrivi da Windows?
+从 Windows 过来？
+
+Ecco dove trovi quello che usavi.
+以下是您常用功能的位置。
+
+Ho capito
+知道了
+
+non parte: {}
+无法启动：{}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot 结束，返回 {}，前缀完整：{}
+
+meno di un minuto
+不到一分钟
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+使用相机
+
+Microfono
+麦克风
+
+usare il microfono
+使用麦克风
+
+Posizione
+位置
+
+conoscere la tua posizione
+获取您的位置
+
+usare la rete
+使用网络
+
+usare il Bluetooth
+使用蓝牙
+
+Cartella {}
+文件夹 {}
+
+accedere al disco {}:
+访问磁盘 {}:
+
+accedere alla cartella {}
+访问文件夹 {}
+
+Consentire a {} di {}?
+允许 {} {}吗？
+
+Potrà scattare foto e registrare video.
+它将能够拍照和录像。
+
+Potrà registrare l'audio.
+它将能够录音。
+
+Potrà sapere dove si trova il computer.
+它将能够知道电脑所在位置。
+
+Potrà collegarsi a Internet.
+它将能够连接到互联网。
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+它将能够搜索、配对和连接蓝牙设备。
+
+Potrà mostrarti avvisi sulla scrivania.
+它将能够在桌面上向您显示提醒。
+
+Potrà leggere e cambiare i file che ci sono.
+它将能够读取和更改其中的文件。
+
+Ho capito, cancella questo disco
+我已知晓，清除此磁盘
+
+la chiavetta
+U 盘
+
+dal CD
+从光盘
+
+il CD
+光盘
+
+dalla scheda di memoria
+从存储卡
+
+la scheda
+存储卡
+
+da un disco esterno
+从外接磁盘
+
+il disco esterno
+外接磁盘
+
+dal disco esterno
+从外接磁盘
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox 已安装：像任何应用、文件或设置一样，按 Ctrl+Space 即可找到。
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space 可搜索应用、文件和设置，还能做计算。
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Windows 和 Linux 应用双击即可打开：Wine 已安装。
+
+I programmi per Linux si aprono con un doppio clic.
+Linux 程序双击即可打开。
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+justOS 更新写入系统的第二个槽位：如果新版本无法启动，电脑会自动回退到之前的版本。
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+应用商店提供 2048、数独等游戏，以及 BusyBox、Lua 等工具。
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+在“设置”中选择浅色或深色主题。
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 显示所有窗口和虚拟桌面。
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L 锁定屏幕；PrtSc 将屏幕截图保存到“图片”。
+
+Manca meno di un minuto
+剩余不到一分钟
+
+Manca circa un minuto
+剩余约一分钟
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+磁盘“{}”已发生变化：请检查后重新选择。
+
+Il disco «{}» non c'è più.
+磁盘“{}”已不存在。
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+磁盘“{}”已发生变化或不存在：请检查后重新选择。
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS 目前正{}运行。请将它安装到此电脑的磁盘上：之后从磁盘启动，速度更快，也不再需要{}。
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+只需几分钟，然后移除{}并重启。
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+需要至少 {} 的磁盘。清除前会先询问您。
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+如果选择仅试用，不会触碰任何磁盘。
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+从光盘安装的是光盘上的系统，不含 Firefox 和 Wine。
+
+Scegli il disco
+选择磁盘
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+在有可用空间的磁盘上，可以与现有内容并存安装。
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+所选磁盘上的所有内容都将被清除。
+
+Non trovo dischi su cui installare justOS
+找不到可安装 justOS 的磁盘
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+这里不显示 justOS 正在运行所在的磁盘（{}）。请连接另一块磁盘，它会自动出现。
+
+{} dischi: scorri per vederli tutti
+{} 块磁盘：滚动查看全部
+
+Come installare justOS?
+如何安装 justOS？
+
+Sul disco «{}» · {} · {}
+磁盘“{}”上 · {} · {}
+
+Accanto a quello che c'è
+与现有内容并存
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+不清除任何内容：justOS 安装到磁盘的 {} 可用空间中。开机时选择要启动的系统。
+
+Su tutto il disco
+使用整块磁盘
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+磁盘 {}：所有内容将被清除，只保留 justOS。
+
+Consigliato
+推荐
+
+Cancellare questo disco?
+要清除此磁盘吗？
+
+Questo disco {}.
+此磁盘{}。
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS 安装到磁盘的 {} 可用空间中，使用独立分区：现有内容保持不变。重启后打开 justOS；之后电脑照常启动，可从启动菜单中选择 justOS（开机后立即按 F12、F11 或 Esc）。
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+如果继续，此磁盘上的所有内容将永久清除：文件、照片、程序和其他操作系统。无法恢复。
+
+su «{}» · {}
+“{}”上 · {}
+
+Passo {} di {}
+第 {} 步，共 {} 步
+
+Lo sapevi?
+您知道吗？
+
+Non spegnere il computer e non togliere {}.
+请勿关闭电脑，也不要移除{}。
+
+justOS è installato
+justOS 已安装
+
+il disco
+磁盘
+
+Togli {} e riavvia: si aprirà justOS.
+移除{}并重启：将打开 justOS。
+
+Togli {} e riavvia: il computer partirà da {}.
+移除{}并重启：电脑将从 {} 启动。
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+之后电脑照常启动：要启动 justOS，请在启动菜单中选择它，通常在开机后立即按 F12、F11 或 Esc 打开。
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+如果又启动了 {} 或找不到 justOS，请在电脑的启动菜单中选择 {}：通常在开机后立即按 F12、F11 或 Esc 打开。
+
+L'installazione non è riuscita
+安装失败
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+磁盘上原有内容未被改动。您可以重试。
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+磁盘 {} 已部分写入：原有内容已丢失，目前无法启动。您可以重试。
+
+Sul disco non è stato scritto niente: è com'era prima.
+未向磁盘写入任何内容：与之前相同。
+
+Cancella e installa
+清除并安装
+
+Avanti
+下一步
+
+Prova senza installare
+试用而不安装
+
+Continua a provare
+继续试用
+
+Preparo il disco
+正在准备磁盘
+
+Copio il sistema
+正在复制系统
+
+Copio le applicazioni
+正在复制应用程序
+
+Verifico la copia
+正在校验副本
+
+Ultimi ritocchi
+收尾工作
+
+{}: non riesco a leggere il settore {} (errore {})
+{}：无法读取扇区 {}（错误 {}）
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}：无法写入扇区 {}（错误 {}）
+
+{}: il disco non conferma la scrittura (errore {})
+{}：磁盘未确认写入（错误 {}）
+
+è vuoto
+为空
+
+contiene dati che justOS non riconosce
+含有 justOS 无法识别的数据
+
+Windows (cifrato con BitLocker)
+Windows（已用 BitLocker 加密）
+
+dati di justOS («{}»)
+justOS 数据（“{}”）
+
+dati che justOS non riconosce
+justOS 无法识别的数据
+
+contiene solo una partizione di avvio
+仅含一个启动分区
+
+protetto da scrittura
+写保护
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+扇区大小为 {} 字节：justOS 目前只能安装在扇区为 512 字节的磁盘上
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS 将使用磁盘 {} 中的前 2.2 TB
+
+Disco senza nome
+未命名磁盘
+
+l'immagine del sistema non ha un'intestazione valida
+系统映像没有有效的文件头
+
+l'immagine del sistema è danneggiata
+系统映像已损坏
+
+manca {}, che serve all'avvio sicuro
+缺少安全启动所需的 {}
+
+i caricatori del disco di avvio non sono validi
+启动盘的引导加载程序无效
+
+il disco di avvio non ha il caricatore BIOS di justOS
+启动盘没有 justOS 的 BIOS 引导加载程序
+
+la partizione di avvio finisce prima
+启动分区提前结束
+
+manca {}/{}: questa copia di justOS non sa installarsi
+缺少 {}/{}：此 justOS 副本无法自行安装
+
+{}: i caricatori non sono validi
+{}：引导加载程序无效
+
+il caricatore UEFI non è valido
+UEFI 引导加载程序无效
+
+un'installazione è già in corso
+已有安装正在进行
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} 不是可安装 justOS 的磁盘（运行中系统所在的磁盘永远不是）
+
+{} non si può usare: {}
+无法使用 {}：{}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}：磁盘太小：至少需要 {}
+
+la partizione di avvio non ha posto
+启动分区没有空间
+
+non riesco a staccare il volume {}: dal disco: {}
+无法将卷 {}: 从磁盘分离：{}
+
+inizio del disco
+磁盘开头
+
+il disco è troppo piccolo
+磁盘太小
+
+partizione di avvio
+启动分区
+
+controllo della partizione di avvio
+正在检查启动分区
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+回读的 BIOS 引导加载程序不一致：磁盘有问题
+
+volume di sistema
+系统卷
+
+il volume scritto non si rilegge
+写入的卷无法回读
+
+{}: riletto non è una cartella
+{}：回读后不是文件夹
+
+{}: il collegamento riletto non corrisponde
+{}：回读的链接不一致
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}：从磁盘回读的文件不一致：磁盘有问题
+
+controllo del volume
+正在检查卷
+
+il controllo del volume scritto ha trovato {} problemi
+检查写入的卷时发现 {} 个问题
+
+non riesco ad avviare l'installazione
+无法开始安装
+
+il disco di avvio non ha la partizione EFI
+启动盘没有 EFI 分区
+
+la partizione EFI esce dal disco
+EFI 分区超出磁盘范围
+
+nella partizione EFI manca {}
+EFI 分区中缺少 {}
+
+{} non è valido
+{} 无效
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+磁盘的分区表（GPT）不完整：不会改动它
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+GPT 备份副本不一致：请先用 Windows（或分区工具）修复
+
+la GPT riletta non corrisponde: il disco ha problemi
+回读的 GPT 不一致：磁盘有问题
+
+il disco è protetto da scrittura
+磁盘处于写保护状态
+
+il disco ha settori da {} byte
+磁盘扇区大小为 {} 字节
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+磁盘没有 EFI 分区：其上的内容不以 UEFI 模式启动
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+磁盘上没有可用空间：请缩小某个分区以腾出空间（在 Windows 中：磁盘管理 >“压缩卷”）
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+磁盘可用空间为 {}，至少需要 {}：请缩小某个分区以腾出空间（在 Windows 中：磁盘管理 >“压缩卷”）
+
+{} non è un disco su cui installare justOS
+{} 不是可安装 justOS 的磁盘
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+{} 的确认代码不是 {}：磁盘已更改或代码有误
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS 以 BIOS 模式启动：请重启并选择 U 盘的 UEFI 启动项
+
+la partizione EFI è sparita
+EFI 分区已消失
+
+la partizione EFI supera il limite LBA a 32 bit
+EFI 分区超出 32 位 LBA 上限
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}：EFI 分区可用空间为 {}，约需 {}
+
+la GPT del disco non ha più posti per una partizione
+磁盘的 GPT 没有空间再添加分区
+
+lo spazio libero esce dal disco
+可用空间超出磁盘范围
+
+controllo della partizione EFI
+正在检查 EFI 分区
+
+{} non si ritrova nella partizione EFI
+在 EFI 分区中找不到 {}
+
+{}: la dimensione riletta non corrisponde
+{}：回读的大小不一致
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+回读的 UEFI 引导加载程序不一致：磁盘有问题
+
+{} riletto non corrisponde: il disco ha problemi
+{} 回读不一致：磁盘有问题
+
+i caricatori BIOS riletti non corrispondono
+回读的 BIOS 引导加载程序不一致
+
+BOOT.CTL riletto non corrisponde
+回读的 BOOT.CTL 不一致
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+某个系统槽位回读不一致：磁盘有问题
+
+tabella delle partizioni
+分区表
+
+l'MBR riletto non corrisponde: il disco ha problemi
+回读的 MBR 不一致：磁盘有问题
+
+voce di avvio
+启动项
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS 已安装，但固件不接受启动项（{}）：请在电脑的启动菜单中选择文件 {} 来启动
+
+il disco «{}» è stato scollegato durante l'installazione
+安装期间磁盘“{}”已断开连接
+
+{}: non è un nome 8.3
+{}：不是 8.3 文件名
+
+la partizione di avvio è piena
+启动分区已满
+
+una partizione di avvio di {} MiB non può essere FAT16
+{} MiB 的启动分区不能是 FAT16
+
+troppi file nella partizione di avvio
+启动分区中文件过多
+
+la partizione di avvio non è FAT
+启动分区不是 FAT
+
+la partizione di avvio non è FAT16
+启动分区不是 FAT16
+
+la FAT della partizione di avvio gira in tondo
+启动分区的 FAT 出现循环
+
+la FAT della partizione di avvio è danneggiata
+启动分区的 FAT 已损坏
+
+un file della partizione di avvio ha meno dati della sua dimensione
+启动分区中某个文件的数据少于其大小
+
+{} non c'è nella partizione di avvio
+启动分区中没有 {}
+
+{} è una cartella
+{} 是文件夹
+
+{}: non è un nome breve FAT
+{}：不是 FAT 短文件名
+
+la partizione EFI non è FAT32
+EFI 分区不是 FAT32
+
+la partizione EFI ha settori da {} byte
+EFI 分区的扇区大小为 {} 字节
+
+la partizione EFI ha un settore di avvio non valido
+EFI 分区的引导扇区无效
+
+la partizione EFI ha una catena di cluster che gira in tondo
+EFI 分区中有循环的簇链
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+EFI 分区没有足够的连续可用空间
+
+{} c'è già nella partizione EFI, ma non è una cartella
+EFI 分区中已有 {}，但它不是文件夹
+
+{} c'è già nella partizione EFI
+EFI 分区中已有 {}
+
+la partizione EFI ha cartelle troppo annidate
+EFI 分区中的文件夹嵌套过深
+
+{}: errore del disco ({})
+{}：磁盘错误（{}）
+
+non c'è il volume di sistema
+没有系统卷
+
+il disco di sistema non c'è
+缺少系统磁盘
+
+il disco di sistema non ha settori da 512 byte
+系统磁盘的扇区大小不是 512 字节
+
+il disco di sistema non ha gli slot di justOS
+系统磁盘没有 justOS 槽位
+
+BOOT.CTL è danneggiato
+BOOT.CTL 已损坏
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL 与磁盘不匹配
+
+questo sistema non è partito da uno slot
+本系统不是从槽位启动的
+
+lo slot in uso non ha un'intestazione valida
+正在使用的槽位没有有效的文件头
+
+lo slot in uso è più grande del suo spazio
+正在使用的槽位超出其空间
+
+lo slot in uso è danneggiato sul disco
+正在使用的槽位在磁盘上已损坏
+
+sto già cambiando gli slot di sistema
+正在更改系统槽位
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+本系统不是从槽位启动的（CD，或没有槽位的磁盘）
+
+questa versione è ancora in prova: riprova tra qualche secondo
+此版本仍在试用中：请几秒后重试
+
+non è un'immagine di sistema di justOS
+不是 justOS 系统映像
+
+l'immagine di sistema è troncata
+系统映像不完整
+
+l'immagine di sistema è danneggiata
+系统映像已损坏
+
+l'immagine ({}) non entra nello slot ({})
+映像（{}）放不进槽位（{}）
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+从磁盘回读的槽位不一致：磁盘有问题
+
+l'intestazione dello slot non si rilegge
+槽位文件头无法回读
+
+non c'è nessun cambio in attesa
+没有待处理的更改
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+此版本仍在试用中：如果无法正常工作，justOS 会自动回退
+
+nell'altro slot non c'è una versione che ha funzionato
+另一个槽位没有可正常运行过的版本
+
+La nuova versione non è partita: justOS è tornato alla {}.
+新版本未能启动：justOS 已回退到 {}。
+
+Scegli la tastiera
+选择键盘
+
+Potrai cambiarla dopo nelle Impostazioni.
+以后可在“设置”中更改。
+
+justOS cerca da solo la rete.
+justOS 会自行查找网络。
+
+Il tuo account
+您的账户
+
+Il nome compare sulla scrivania. La password è facoltativa.
+姓名会显示在桌面上。密码为可选项。
+
+Così il computer si chiama in casa e in rete.
+电脑在家中和网络上的名称。
+
+Controlla che l'orologio sia giusto.
+请确认时钟是否正确。
+
+Privacy e aggiornamenti
+隐私与更新
+
+Decidi che cosa può fare da solo.
+决定它可以自行做什么。
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+主题、大小、栏和壁纸：以后也可以更改。
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+配对手机：文件、通知和来电显示在电脑上。
+
+Scegli i profili
+选择配置方案
+
+Anche più d'uno: i programmi si installano da soli.
+可以多选：程序会自动安装。
+
+Aggiornamenti automatici
+自动更新
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+应用自动更新，无需每次询问。
+
+Un breve suono quando appare la scrivania.
+桌面出现时播放一声短音。
+
+Widget sulla scrivania
+桌面小组件
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+问候语、日历和系统信息；可从桌面菜单中排列。
+
+Password debole: più lunga è meglio
+密码强度弱：越长越好
+
+Password discreta
+密码强度一般
+
+Password buona
+密码强度良好
+
+Nessuna risposta: il cavo è collegato?
+无响应：网线插好了吗？
+
+Cerco la rete…
+正在查找网络…
+
+Iniziamo
+开始吧
+
+Inizia
+开始
+
+Continua senza rete
+不联网继续
+
+Salta
+跳过
+
+Prepariamo il computer in pochi passi.
+只需几步即可设置好电脑。
+
+Ci vuole meno di un minuto.
+不到一分钟。
+
+Layout italiano
+意大利语布局
+
+Prova a scrivere qui
+在此试着输入
+
+Scrivi qualcosa
+输入一些内容
+
+Ripeti la password
+再次输入密码
+
+Senza password: chiunque può aprire il computer.
+无密码：任何人都可以打开电脑。
+
+Le password non coincidono.
+两次密码不一致。
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+不带声调符号的字母、数字和连字符。路由器、其他电脑和 Linux 程序会看到它。
+
+Anno
+年
+
+Ore
+时
+
+Minuti
+分
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+检查时间：如果不对，用 + 和 - 调整。时区可在“设置”中更改。
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+应用商店的应用只能看到自己的文件夹：需要更多权限时会向您请求（设置 > 隐私）。
+
+Tutto pronto, {}!
+一切就绪，{}！
+
+Dispositivo
+设备
+
+Impostata
+已设置
+
+Nessuna rete
+无网络
+
+Telefono
+手机
+
+Non abbinato
+未配对
+
+Profili
+配置方案
+
+Normali
+普通
+
+Resta in basso; le finestre si fermano sopra di lei.
+固定在底部；窗口停在它上方。
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+有窗口覆盖时移开：指针移到底部时返回。
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+手机在家庭网络中查找电脑：请插好网线，然后回到这里。
+
+Scrivi questo codice su «{}»
+在“{}”上输入此代码
+
+Così il telefono sa che è proprio questo computer.
+这样手机就能确认确实是这台电脑。
+
+File, notifiche e chiamate del telefono arrivano qui.
+手机的文件、通知和来电会显示在这里。
+
+Apri JustOS Link sul telefono
+在手机上打开 JustOS Link
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+在电脑列表中轻点“{}”：这里会显示代码。
+
+Puoi farlo anche dopo, dalle Impostazioni.
+以后也可以在“设置”中进行。
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+磁盘上找不到配置方案：只有基础系统。
+
+Sempre incluso
+始终包含
+
+Niente da scaricare: è già tutto sul computer.
+无需下载：所有内容已在电脑上。
+
+1 programma si installerà da solo, in sottofondo.
+1 个程序将在后台自动安装。
+
+{} programmi si installeranno da soli, in sottofondo.
+{} 个程序将在后台自动安装。
+
+{} Appena c'è la rete.
+{}一有网络就开始。
+
+Manca il driver, oppure il computer non ne ha una.
+缺少驱动程序，或电脑没有此设备。
+
+Nessuna connessione
+无连接
+
+Internet funziona
+可访问互联网
+
+Rete locale soltanto
+仅本地网络
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+插入网线，或在“设置”中选择 Wi-Fi 网络。
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+也可以不联网继续：以后再连接。
+
+Configurazione
+设置
+
+Benvenuto
+欢迎
+
+Account
+账户
+
+Profilo
+配置
+
+Scrivi il tuo nome.
+请输入您的姓名。
+
+Le due password non sono uguali.
+两次密码不相同。
+
+Dai un nome al computer.
+请为电脑命名。
+
+Profili pronti
+配置方案已就绪
+
+Un programma non si è installato
+有一个程序未能安装
+
+{} programmi non si sono installati
+{} 个程序未能安装
+
+Installo {} di {}
+正在安装 {}/{}
+
+In attesa: {} di {}
+等待中：{}/{}
+
+manca il segno =
+缺少 = 号
+
+order non è un numero
+order 不是数字
+
+nome di pacchetto non valido: {}
+软件包名称无效：{}
+
+id {} già usato
+id {} 已被使用
+
+serve un solo profilo con required=yes
+必须有且仅有一个 required=yes 的配置方案
+
+Ricerca della rete…
+正在查找网络…
+
+Verifica della password…
+正在验证密码…
+
+nome di rete non valido
+网络名称无效
+
+rete non trovata
+未找到网络
+
+serve la password
+需要密码
+
+tipo di rete non supportato
+不支持的网络类型
+
+rifiutato dal router (stato {})
+路由器拒绝（状态 {}）
+
+la scheda Wi-Fi si è fermata
+Wi-Fi 网卡停止工作
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi 已通过电脑按键关闭
+
+il router non risponde
+路由器无响应
+
+disconnesso dal router (motivo {})
+被路由器断开（原因 {}）
+
+il certificato del server non è quello atteso
+服务器证书与预期不符
+
+il server di autenticazione non risponde come dovrebbe
+身份验证服务器响应异常
+
+un altro dispositivo audio è già collegato
+已连接另一个音频设备
+
+il dispositivo non riceve audio (A2DP)
+设备不接收音频（A2DP）
+
+il dispositivo non apre lo stream audio
+设备未打开音频流
+
+il dispositivo non elenca i suoi stream (codice {})
+设备未列出其流（代码 {}）
+
+il dispositivo non apre lo stream (codice {})
+设备未打开流（代码 {}）
+
+il controller non si collega (codice {})
+控制器无法连接（代码 {}）
+
+il dispositivo non risponde: è acceso e vicino?
+设备无响应：是否已开启并在附近？
+
+collegamento non riuscito (codice {})
+连接失败（代码 {}）
+
+chiave rifiutata: il dispositivo va associato di nuovo
+密钥被拒绝：设备需要重新配对
+
+associazione non riuscita (codice {})
+配对失败（代码 {}）
+
+il dispositivo si è scollegato
+设备已断开连接
+
+cifratura non riuscita
+加密失败
+
+il dispositivo non ha il servizio HID
+设备没有 HID 服务
+
+manca la mappa dei report HID
+缺少 HID 报告映射
+
+mappa dei report illeggibile (codice {})
+报告映射无法读取（代码 {}）
+
+il dispositivo non manda input
+设备不发送输入
+
+il dispositivo non apre il canale
+设备未打开通道
+
+il dispositivo rifiuta il canale
+设备拒绝通道
+
+il dispositivo non configura il canale
+设备未配置通道
+
+configurazione del canale rifiutata
+通道配置被拒绝
+
+il controller non accetta la ricerca
+控制器不接受搜索
+
+Bluetooth è occupato con un'altra operazione
+蓝牙正忙于另一项操作
+
+Bluetooth è spento
+蓝牙已关闭
+
+indirizzo non valido
+地址无效
+
+dispositivo non trovato: cercalo prima
+未找到设备：请先搜索
+
+dispositivo non associato
+设备未配对
+
+il dispositivo non risponde
+设备无响应
+
+il dispositivo non vuole associarsi
+设备不愿配对
+
+conferma non valida
+确认无效
+
+il dispositivo non regge la sicurezza richiesta
+设备不支持所需的安全级别
+
+il dispositivo ha già troppe associazioni
+设备的配对数量已达上限
+
+i numeri non coincidono
+数字不匹配
+
+la crittografia non funziona su questo sistema
+本系统上加密功能无法工作
+
+chiave pubblica non valida
+公钥无效
+
+verifica della chiave non riuscita
+密钥验证失败
+
+il dispositivo non dà una chiave
+设备未提供密钥
+
+cifratura non riuscita (codice {})
+加密失败（代码 {}）
+
+nessuna chiave: il dispositivo va associato di nuovo
+没有密钥：设备需要重新配对
+
+Password
+密码
+
+Router
+路由器
+
+Monitor
+显示器
+
+Privacy
+隐私
+
+Emoji
+表情符号
+
+Bus
+总线
+
+Audio
+音频
+
+Thread
+线程
+
+Shell
+Shell
+
+Link
+Link
+
+Scorciatoie da tastiera
+键盘快捷键
+
+Mac
+Mac
+
+richiesta sconosciuta
+未知请求
+
+scarico {}%
+正在下载 {}%
+
+{}: solo indirizzi http e https
+{}：仅支持 http 和 https 地址
+
+archivio sconosciuto
+未知归档
+
+nessuno stream SBC libero sul dispositivo
+设备上没有空闲的 SBC 流
+
+configurazione audio rifiutata (codice {})
+音频配置被拒绝（代码 {}）
+
+collegamento audio perso
+音频连接丢失
+
+Cuffie Bluetooth
+蓝牙耳机
+
+autenticazione rifiutata (codice {})
+身份验证被拒绝（代码 {}）
+
+tempo scaduto
+超时
+
+cifratura rifiutata (codice {})
+加密被拒绝（代码 {}）
+
+collegamento perso
+连接丢失
+
+tastiera e mouse
+键盘和鼠标
+
+cuffie o cassa
+耳机或音箱
+
+nessun adattatore Bluetooth
+没有蓝牙适配器
+
+risposta inattesa ({})
+意外的响应（{}）
+
+codice sbagliato
+代码错误
+
+associazione rifiutata (codice {})
+配对被拒绝（代码 {}）
+
+chiave troppo corta
+密钥过短
+
+associazione annullata
+配对已取消
+
+cifratura: tempo scaduto
+加密：超时
+
+nessun telefono connesso
+未连接手机
+
+{} inviato
+{} 已发送
+
+{} ({} libera)
+{}（{} 可用）
+
+Batteria {}%{}
+电量 {}%{}
+
+, collegata
+，已接通电源
+
+Attivo (UEFI Secure Boot)
+开启（UEFI 安全启动）
+
+justOS {}\nDispositivo: {}\n
+justOS {}\n设备：{}\n
+
+senza driver
+无驱动程序
+
+Versione {}
+版本 {}
+
+Dispositivo: {}
+设备：{}
+
+ · sola lettura
+ · 只读
+
+{} dispositivi, 1 senza driver
+{} 个设备，1 个无驱动程序
+
+{} dispositivi, {} senza driver
+{} 个设备，{} 个无驱动程序
+
+Nessun driver: {}
+无驱动程序：{}
+
+Driver: {}
+驱动程序：{}
+
+Controllo…
+正在检查…
+
+Installa {}
+安装 {}
+
+Scarico… {}%
+正在下载… {}%
+
+Installo… {}%
+正在安装… {}%
+
+justOS {}, funzionante
+justOS {}，运行正常
+
+Associare {}?
+要配对 {} 吗？
+
+I calcoli fatti compaiono qui:
+您的计算记录会显示在这里：
+
+Aggiungi (M+)
+加（M+）
+
+Sottrai (M−)
+减（M−）
+
+Richiama (MR)
+调出（MR）
+
+Santo Stefano
+圣斯德望日
+
+{} alle {}
+{} {}
+
+altri {}
+还有 {} 个
+
+stessa ora
+同一时间
+
+tra {} min
+{} 分钟后
+
+tra {} h
+{} 小时后
+
+tra {} h {} min
+{} 小时 {} 分钟后
+
+Qui · {}
+本地 · {}
+
+Posticipa ({} min)
+稍后提醒（{} 分钟）
+
+Fermo · {} giri
+已停止 · {} 次计次
+
+I giri compaiono qui (L o Invio mentre corre).
+计次会显示在这里（运行时按 L 或 Enter）。
+
+Giro {}
+第 {} 次
+
+Suona alle {}:{}
+{}:{} 响铃
+
+Scegli quanto e premi Avvia
+选择时长，然后按“开始”
+
+Altro: 7:30, 90 o 1:15:00
+其他：7:30、90 或 1:15:00
+
+nessuna rete
+无网络
+
+ · batteria {}%{}
+ · 电量 {}%{}
+
+{} (aggiornato)
+{}（已更新）
+
+Configuro…
+正在配置…
+
+Leggo i pacchetti…
+正在读取软件包…
+
+altri pacchetti
+其他软件包
+
+Memoria insufficiente.
+内存不足。
+
+Preparo…
+正在准备…
+
+Installare «{}»?
+要安装“{}”吗？
+
+Versione {} · occupa {}
+版本 {} · 占用 {}
+
+Rimovibile (USB)
+可移动（USB）
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · 分区：{}
+
+{}: espulso, puoi scollegarlo
+{}：已弹出，可以拔下
+
+Documento PDF
+PDF 文档
+
+Programma Windows
+Windows 程序
+
+Pacchetto Debian
+Debian 软件包
+
+Invio apre · Spazio chiude
+Enter 打开 · Space 关闭
+
+Cerco…
+正在搜索…
+
+{} trovati…
+已找到 {} 个…
+
+1 risultato
+1 个结果
+
+{} risultati
+{} 个结果
+
+1 elemento
+1 个项目
+
+{} elementi
+{} 个项目
+
+Installazione finita.
+安装完成。
+
+{} app · {} programmi
+{} 个应用 · {} 个程序
+
+{} app aperte · {} programmi · {} thread
+{} 个打开的应用 · {} 个程序 · {} 个线程
+
+1 disco
+1 个磁盘
+
+{} dischi
+{} 个磁盘
+
+Terminare «{}»?
+要结束“{}”吗？
+
+1 minuto
+1 分钟
+
+{} ore e {} minuti
+{} 小时 {} 分钟
+
+{} minuti
+{} 分钟
+
+Nessun brano contiene «{}».
+没有歌曲包含“{}”。
+
+Ultimi 7 giorni
+最近 7 天
+
+Ultimi 30 giorni
+最近 30 天
+
+Nessuna nota contiene «{}».
+没有备忘录包含“{}”。
+
+Salvataggio…
+正在保存…
+
+Eliminare «{}»?
+要删除“{}”吗？
+
+Salvato: {}
+已保存：{}
+
+ — modificato
+ — 已编辑
+
+{} × {} pixel
+{} × {} 像素
+
+Aggiunta alle Preferite
+已添加到收藏
+
+Tolta dalle Preferite
+已从收藏中移除
+
+1 foto
+1 张照片
+
+{} foto
+{} 张照片
+
+Immagine {}
+图像 {}
+
+Indirizzo IP
+IP 地址
+
+Rete e Wi-Fi
+网络与 Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+未找到 Wi-Fi 适配器。
+
+Connessa · {}
+已连接 · {}
+
+{} · conosciuta
+{} · 已知
+
+Nessuna scheda audio trovata.
+未找到声卡。
+
+Scarico justOS {}
+正在下载 justOS {}
+
+Installo justOS {}
+正在安装 justOS {}
+
+Nessun adattatore Bluetooth trovato.
+未找到蓝牙适配器。
+
+Nessun dispositivo.
+没有设备。
+
+Quelli associati e quelli trovati compaiono qui.
+已配对和发现的设备会显示在这里。
+
+Nessuna app l'ha chiesto.
+没有应用请求过。
+
+Monitor {}
+显示器 {}
+
+Spengo…
+正在关闭…
+
+Accendo…
+正在开启…
+
+Trovati {} dispositivi
+找到 {} 个设备
+
+Associo…
+正在配对…
+
+Collego…
+正在连接…
+
+Scollego…
+正在断开连接…
+
+Dimentico…
+正在忘记…
+
+Nessuna impostazione trovata.
+未找到任何设置。
+
+1 completato
+1 项已完成
+
+{} completati
+{} 项已完成
+
+Tra 7 giorni
+7 天后
+
+Processore, memoria, versione
+处理器、内存、版本
+
+oggi alle {}:{}
+今天 {}:{}
+
+{}/{} alle {}:{}
+{2}月{1}日 {3}:{4}
+
+{} installata
+{} 已安装
+
+Ultimo controllo: {}
+上次检查：{}
+
+Versione {} (prima {})
+版本 {}（之前为 {}）
+
+Scarico…
+正在下载…
+
+{} rimossa
+{} 已删除
+
+Ultima versione {}
+最新版本 {}
+
+Vuoi installarla?
+要安装吗？
+
+justOS e justScript
+justOS 和 justScript
+
+Scrivi qui…
+在此输入…
+
+Senza titolo.txt
+未命名.txt
+
+1 sostituzione
+替换了 1 处
+
+{} sostituzioni
+替换了 {} 处
+
+{} trovati
+找到 {} 处
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+第 {} 行，第 {} 列 · {} {} · {} {} · {} {}
+
+Trova…
+查找…
+
+Sostituisci…
+替换…
+
+{} — modificato
+{} — 已编辑
+
+Immagine PNG
+PNG 图像
+
+Immagine JPEG
+JPEG 图像
+
+Immagine GIF
+GIF 图像
+
+Immagine QOI
+QOI 图像
+
+{} × {} pixel · 
+{} × {} 像素 · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+任务管理器（Ctrl+Shift+Esc）
+
+Cronologia appunti (Win+V)
+剪贴板历史记录（Win+V）
+
+Programmi .exe
+.exe 程序
+
+Dischi NTFS e chiavette
+NTFS 磁盘和 U 盘
+
+sito web
+网站
+
+memoria insufficiente
+内存不足
+
+circa 1 minuto
+约 1 分钟
+
+circa {} minuti
+约 {} 分钟
+
+1 elemento eliminato.
+已删除 1 个项目。
+
+{} elementi eliminati.
+已删除 {} 个项目。
+
+Modifica i widget…
+编辑小组件…
+
+Just+Sinistra, Destra
+Just+左、右
+
+Ingrandisci, ripristina
+最大化、还原
+
+Negozio…
+应用商店…
+
+Desktop e finestre (F3)
+桌面和窗口（F3）
+
+Riavvia…
+重启…
+
+Spegni…
+关机…
+
+{} righe
+{} 行
+
+Invio incolla · Canc toglie
+Enter 粘贴 · Del 删除
+
+{} copiato negli appunti.
+已将 {} 复制到剪贴板。
+
+1 app
+1 个应用
+
+{} app
+{} 个应用
+
+1 notifica · {}
+1 条通知 · {}
+
+{} notifiche · {}
+{} 条通知 · {}
+
+PIN errato
+PIN 错误
+
+1 notifica
+1 条通知
+
+{} notifiche
+{} 条通知
+
+I miei dispositivi
+我的设备
+
+Nessun adattatore Wi-Fi
+没有 Wi-Fi 适配器
+
+Nessun adattatore Bluetooth
+没有蓝牙适配器
+
+Aggiorno i programmi Windows
+正在更新 Windows 程序
+
+Preparo i programmi Windows
+正在准备 Windows 程序
+
+«{}» e altri {}
+“{}”及另外 {} 个
+
+Puoi riprovare ({})
+可以重试（{}）
+
+Annullo…
+正在取消…
+
+Ultimi ritocchi…
+正在收尾…
+
+{} rimasti
+剩余 {}
+
+Verso {}
+发往 {}
+
+Sveglia · {}
+闹钟 · {}
+
+Posticipa (9 min)
+稍后提醒（9 分钟）
+
+Chiavetta · {}
+U 盘 · {}
+
+1 aggiornamento
+1 个更新
+
+{} aggiornamenti
+{} 个更新
+
+Liberi {}
+{} 可用
+
+{} espulsa
+{} 已弹出
+
+Ora puoi scollegarla.
+现在可以拔下了。
+
+Rete {}
+网络 {}
+
+{} liberi
+{} 可用
+
+Altre {}
+还有 {} 个
+
+I prossimi eventi
+即将到来的日程
+
+dalla chiavetta USB
+从 U 盘
+
+dalla chiavetta
+从 U 盘
+
+dalla scheda
+从存储卡
+
+nessuna partizione
+无分区
+
+1 partizione
+1 个分区
+
+{} partizioni
+{} 个分区
+
+Mancano circa {} minuti
+剩余约 {} 分钟
+
+scheda SD
+SD 卡
+
+Installa justOS sul computer
+将 justOS 安装到电脑上
+
+{} · {} · {} liberi
+{} · {} · {} 可用
+
+Installare accanto?
+要并存安装吗？
+
+Installo justOS
+正在安装 justOS
+
+Installa justOS
+安装 justOS
+
+Rete cablata {}
+有线网络 {}
+
+Rete cablata · {}
+有线网络 · {}
+
+Connesso · indirizzo {} (DHCP)
+已连接 · 地址 {}（DHCP）
+
+Lingua: Italiano
+语言：意大利语
+
+Password (facoltativa)
+密码（可选）
+
+Sfondo · {}
+壁纸 · {}
+
+Controllo Internet…
+正在检查互联网连接…
+
+partizione EFI
+EFI 分区
+
+{}: percorso vuoto
+{}：路径为空
+
+swap Linux
+Linux 交换分区
+
+dati ({} «{}»)
+数据（{}“{}”）
+
+dati ({})
+数据（{}）
+
+contiene {}
+包含 {}
+
+contiene {} e {}
+包含 {} 和 {}
+
+troppo piccolo: servono almeno {}
+太小：至少需要 {}
+
+caricatore BIOS
+BIOS 引导加载程序
+
+Connessione…
+正在连接…
+
+atteso {}
+应为 {}
+
+inviarti notifiche
+向您发送通知
+
+Disco {}:
+磁盘 {}:
+
+GitHub ha risposto {}
+GitHub 返回 {}
+
+riga {}: {}
+第 {} 行：{}
+
+{} senza valore
+{} 缺少值
+
+{} ripetuto
+{} 重复
+
+order ripetuto
+order 重复
+
+required ripetuto
+required 重复
+
+funzione sconosciuta: {}
+未知函数：{}
+
+chiave sconosciuta: {}
+未知键：{}
+
+manca {}
+缺少 {}
+
+password errata
+密码错误
+
+segnale perso
+信号丢失
+
+Lingua
+语言
+
+Menu, finestre e app di justOS
+justOS 的菜单、窗口和应用
+
+Lingua cambiata
+语言已更改
+
+\nDischi:\n
+\n磁盘：\n
+
+\nDispositivi:\n
+\n设备：\n
+
+Chiedo a GitHub l'ultima versione.
+正在向 GitHub 查询最新版本。
+
+Torna a Privacy
+返回“隐私”
+
+Programmi Linux e Windows dai progetti open source
+来自开源项目的 Linux 和 Windows 程序
+
+Just+Spazio
+Just+Space
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} 字节
+
+required vale yes o no
+required 只能是 yes 或 no
+
+Salvata in Immagini › Rullino
+已保存到“图片 › 相机胶卷”
+
+In corso · {} giri
+进行中 · {} 次计次
+
+ in carica
+ 正在充电
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+请将图片（PNG、JPEG、GIF、QOI）放入“图片”、“桌面”或“下载”。
+
+In rete: {}
+网络中：{}
+
+Salvata in Musica › Registrazioni
+已保存到“音乐 › 录音”
+
+Installazione in corso…
+正在安装…
+
+Riavvia in Windows
+重启到 Windows
+
+1 in pausa
+1 个已暂停
+
+In pausa · {}
+已暂停 · {}
+
+in carica
+正在充电
+
+Benvenuto in justOS
+欢迎使用 justOS
+
+Nome in rete: {}
+网络名称：{}
+
+connessa
+已连接
+
+assente
+无
+
+Layout tedesco
+德语布局
+
+Condividi
+共享
+
+In attesa…
+正在等待…
+
+Da accettare
+待接受
+
+Invio…
+正在发送…
+
+Inviato
+已发送
+
+Ricevuto
+已接收
+
+Rifiutato
+已拒绝
+
+Nessuna rete: collegati a una rete per condividere
+无网络：连接网络后才能共享
+
+Visibile come
+可见名称
+
+Nascosto: gli altri non vedono questo computer
+已隐藏：其他设备看不到此电脑
+
+Scegli un file, poi un dispositivo. O il contrario.
+先选文件再选设备，或反过来。
+
+Scegli file
+选择文件
+
+{} file pronti da inviare
+{} 个文件可发送
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+正在查找附近的设备…请在手机或另一台装有 justOS 的电脑上打开 JustShare，并连接同一网络。
+
+Computer
+电脑
+
+Testo
+文本
+
+Codice {} {}
+代码 {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+适用于 Android 和浏览器的 JustShare：share.justapps.it
+
+vuole condividere un testo
+想要共享一段文本
+
+vuole condividere un file
+想要共享一个文件
+
+vuole condividere {} file
+想要共享 {} 个文件
+
+e altri {}
+以及另外 {} 个
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+仅当对方设备显示相同代码时才接受。文件保存到“下载”。
+
+Rifiuta
+拒绝
+
+Accetta
+接受
+
+VICINI
+附近
+
+TRASFERIMENTI
+传输
+
+{} vuole inviarti {}
+{} 想向您发送 {}
+
+{} da {} è in Scaricati
+来自 {2} 的 {1} 在“下载”中
+
+{} file da {} sono in Scaricati
+来自 {2} 的 {1} 个文件在“下载”中
+
+Testo da {} copiato negli appunti
+来自 {} 的文本已复制到剪贴板
+
+annullato
+已取消
+
+interrotto
+已中断
+
+non raggiungibile
+无法访问
+
+Cambia
+更改
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+要找回 Firefox：在终端中执行 deb get firefox-esr
+
+Ricevuto {} in Scaricati
+已在“下载”中收到 {}
+
+Layout persiano
+波斯语布局
+
+Tastiera persiana
+波斯语键盘
+
+Tastiera inglese
+英语键盘
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+您正在输入拉丁字母：按 Alt+Shift 返回波斯语
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+您正在输入波斯语：按 Alt+Shift 切换到拉丁字母
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+磁盘使用旧式分区（MBR），而非 GPT
+
+altri dati
+其他数据
+
+Accanto a quello che c'è: non si può
+与现有内容并存：无法实现
+
+Resta com'è: {}
+保持原样：{}
+
+justOS prende {} di spazio libero
+justOS 占用 {} 可用空间
+
+Linux (cifrato con LUKS)
+Linux（已用 LUKS 加密）
+
+FreeBSD o Linux (ZFS)
+FreeBSD 或 Linux（ZFS）
+
+Converti
+转换
+
+Azioni
+操作
+
+Dimezza
+减半
+
+Specchia
+镜像
+
+Bianco e nero
+黑白
+
+Quadrata
+正方形
+
+Estrai
+提取
+
+Comprimi
+压缩
+
+Copia percorso
+拷贝路径
+
+compressa
+已压缩
+
+ruotata
+已旋转
+
+specchiata
+已镜像
+
+quadrata
+正方形
+
+bianco e nero
+黑白
+
+dimezzata
+已减半
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+轻按 Shift 转换，Ctrl 工具，Alt 操作
+
+Niente per questi file
+这些文件没有可用操作
+
+Percorso copiato
+已拷贝路径
+
+Non c'è abbastanza memoria.
+内存不足。
+
+il file non c'è più
+文件已不存在
+
+{} è nel cestino.
+{} 已在回收站中。
+
+{} elementi sono nel cestino.
+{} 个项目已在回收站中。
+
+{} ha una copia accanto.
+{} 旁边已生成一个副本。
+
+{} copie accanto agli originali.
+已在原文件旁生成 {} 个副本。
+
+Fatto: {}
+完成：{}
+
+Fatti {} file.
+已生成 {} 个文件。
+
+l'audio non si legge
+无法读取声音
+
+è troppo lungo per la memoria libera
+太长，超出可用内存
+
+il volume è già al massimo
+音量已是最大
+
+non c'è testo da leggere
+没有可读取的文本
+
+è già compatta così
+已是最小
+
+la foto è troppo grande
+照片过大
+
+la foto non si legge, o è troppo grande
+照片无法读取或过大
+
+è troppo grande per la memoria libera
+过大，超出可用内存
+
+ci sono troppe cartelle una dentro l'altra
+文件夹嵌套层数过多
+
+non è un archivio che si legge, o è troppo grande
+不是可读取的归档，或过大
+
+Volume al massimo
+最大音量
+
+Crea una copia
+制作副本
+
+ora
+现在
+
+Troppe schede aperte
+打开的标签页过多
+
+Un programma è in corso: chiudi ancora per fermarlo
+有程序正在运行：再次关闭以停止它
+
+Nuovo file
+新建文件
+
+Serve un browser: Point è nel Negozio.
+需要浏览器：应用商店中有 Point。
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+粘贴磁力链接，或搜索免费的电影、音乐和图书
+
+La ricerca non risponde.
+搜索无响应。
+
+La ricerca risponde con l'errore {}.
+搜索返回错误 {}。
+
+La ricerca non risponde: {}
+搜索无响应：{}
+
+Cerco chi ce l'ha… · {} connessi
+正在查找拥有者… · 已连接 {}
+
+Controllo i file · {}
+正在检查文件 · {}
+
+ · {} min
+ · {} 分钟
+
+ · {} ore
+ · {} 小时
+
+Finito · {}
+已完成 · {}
+
+Nessun download
+没有下载
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+粘贴磁力链接或打开 .torrent 文件：文件保存到“下载”。
+
+Libro
+图书
+
+Programma
+程序
+
+Scarica
+下载
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+搜索范围是互联网档案馆（Internet Archive），一个自由作品资料库。
+
+Apri Scaricati
+打开“下载”
+
+Torna ai download
+返回下载列表
+
+Dall'Internet Archive: materiale libero, per nome.
+来自互联网档案馆：按名称搜索自由作品。
+
+Scarica solo ciò che hai il diritto di avere.
+仅下载您有权拥有的内容。
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point 是 justOS 的浏览器：轻巧且无广告。应用商店中有 Firefox。
+
+Il browser completo, per i siti che chiedono JavaScript.
+完整的浏览器，适用于需要 JavaScript 的网站。
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR 可打开任何网站：视频、邮件、网银。它比 justOS 的浏览器 Point 更重：用于 Point 无法显示的网站。若要用 Firefox 打开链接：设置 › 默认应用。
+
+Apre i programmi per Windows (.exe e .msi).
+打开 Windows 程序（.exe 和 .msi）。
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+有了 Wine，双击 .exe 或 .msi 文件即可打开程序或其安装向导。这是 Debian 的 Wine，仅支持 64 位程序：一些大型程序无法启动，3D 游戏较慢。
+
+Un disegno al volo, o due frecce su una schermata.
+快速绘图，或在截图上画两个箭头。
+
+Sfoglia, ordina e ritocca le foto.
+浏览、整理和修饰照片。
+
+Sviluppa le foto RAW, come Lightroom.
+像 Lightroom 一样冲印 RAW 照片。
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable 可管理和处理 RAW 照片而不改动原文件。需要至少 4 GB 内存的电脑。
+
+Lo sviluppo dei RAW, nei dettagli.
+精细入微的 RAW 处理。
+
+Sceglie un colore e ne dà il codice.
+拾取颜色并获取其代码。
+
+Guarda, confronta e gestisce i caratteri.
+查看、比较和管理字体。
+
+Scrive documenti, leggerissimo.
+撰写文档，非常轻巧。
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord 可撰写信函和文档，打开 .doc 和 .odt 文件，适用于运行 LibreOffice 吃力的电脑。
+
+La contabilità di casa o di una piccola impresa.
+家庭或小型企业的账目。
+
+Le spese di casa, con grafici chiari.
+家庭开支，图表清晰。
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank 记录收支，显示钱花在哪里。可导入银行文件（QIF、OFX、CSV）。
+
+Appunti collegati tra loro, come un wiki.
+像维基一样相互链接的笔记。
+
+Unisce, divide e riordina i PDF.
+合并、拆分和重排 PDF。
+
+L'albero genealogico di famiglia.
+家族树。
+
+La posta elettronica, veloce e leggera.
+快速轻巧的电子邮件。
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail 可读取 IMAP 和 POP 邮箱，即使在旧电脑上也能瞬间启动。
+
+Le notizie dei siti che segui (RSS).
+您关注网站的资讯（RSS）。
+
+Sistema titoli e copertine della musica.
+整理音乐的标题和封面。
+
+Converte la musica in un altro formato.
+将音乐转换为其他格式。
+
+Confronta file e cartelle, fianco a fianco.
+并排比较文件和文件夹。
+
+Guarda e cambia i byte di un file.
+查看和修改文件的字节。
+
+La storia di un progetto Git, a colori.
+以彩色显示 Git 项目的历史。
+
+Apre e modifica i database SQLite.
+打开和编辑 SQLite 数据库。
+
+Il sudoku, da facile a molto difficile.
+数独，从简单到极难。
+
+Il campo minato.
+扫雷。
+
+Il solitario con le tessere del mahjong.
+麻将牌单人接龙。
+
+Gli scacchi, contro il computer o un amico.
+与电脑或朋友下国际象棋。
+
+I blocchi che cadono.
+俄罗斯方块。
+
+Il serpente che mangia e cresce.
+边吃边长大的贪吃蛇。
+
+Forza quattro.
+四子连珠。
+
+Il Reversi (Othello).
+黑白棋（Othello）。
+
+Sposta i blocchi e libera quello giusto.
+移动方块，让目标方块脱身。
+
+Svuota la tavola a gruppi di colore.
+按颜色成组消除，清空棋盘。
+
+Le versioni del tuo codice.
+管理代码的版本。
+
+Il linguaggio Python 3.
+Python 3 语言。
+
+JavaScript fuori dal browser, con npm.
+浏览器之外的 JavaScript，带 npm。
+
+I compilatori C e C++.
+C 和 C++ 编译器。
+
+Il linguaggio Go.
+Go 语言。
+
+Il linguaggio Rust, lo stesso di justOS.
+Rust 语言，与 justOS 使用的相同。
+
+Il linguaggio Ruby.
+Ruby 语言。
+
+Il linguaggio PHP, con un piccolo server.
+PHP 语言，附带小型服务器。
+
+Un database in un solo file.
+单文件数据库。
+
+L'editor Vim, rifatto.
+重新打造的 Vim 编辑器。
+
+Processi e memoria, nel Terminale.
+终端中查看进程和内存。
+
+Più terminali in uno.
+在一个终端中使用多个终端。
+
+Due cartelle affiancate, nel Terminale.
+终端中并排的两个文件夹。
+
+Apre e crea archivi 7z, zip e molti altri.
+打开和创建 7z、zip 及多种其他归档。
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+在终端中：7z x archive.7z 解压，7z a new.7z folder 压缩。
+
+Copia solo ciò che è cambiato.
+仅复制有变化的内容。
+
+PDF dal Terminale: unire, dividere, togliere la password.
+在终端中处理 PDF：合并、拆分、移除密码。
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+示例：qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+识别图片中的文字（OCR）。
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+示例：tesseract photo.png text -l ita 将照片中的文字写入 text.txt。
+
+I dati nascosti nelle foto.
+隐藏在照片中的数据。
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg 显示相机、日期和地点；exiftool -all= photo.jpg 将其删除。
+
+Scarica video e audio da molti siti.
+从许多网站下载视频和音频。
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+示例：yt-dlp 网址。仅下载您有权拥有的内容。
+
+Cosa c'è sulla tua rete.
+您网络中的设备。
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap 列出电脑和开放端口。仅在自己的网络或获得许可时使用。
+
+Entra in un altro computer (SSH).
+进入另一台电脑（SSH）。
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computer 在另一台电脑上打开终端；scp 向其复制文件。
+
+Il tuo computer in una schermata.
+一屏展示您的电脑。
+
+La pioggia di Matrix nel Terminale.
+终端中的《黑客帝国》数字雨。
+
+Il browser di justOS: leggero e senza pubblicità.
+justOS 的浏览器：轻巧且无广告。
+
+Crea
+创建
+
+Metti
+添加
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+拖动小组件即可在桌面上移动。在这里自制小组件：文字、倒计时、文件、时间。
+
+Calendario, sistema, note e i tuoi
+日历、系统、备忘录和您自制的
+
+Nuovo widget
+新建小组件
+
+Cosa mostra
+显示内容
+
+Il testo in grande
+大号文字
+
+Il giorno: 30/6/2027
+日期：30/6/2027
+
+Il file: /home/Documenti/lista.txt
+文件：/home/Documenti/lista.txt
+
+Simbolo
+符号
+
+Un clic apre
+点击打开
+
+Un'app, un indirizzo o un file. Vuoto: niente
+应用、网址或文件。留空：无操作
+
+Il widget non si può scrivere sul disco
+无法将小组件写入磁盘
+
+Vacanze
+假期
+
+calendario
+日历
+
+Data
+日期
+
+Conto alla rovescia
+倒计时
+
+File di testo
+文本文件
+
+Scrivi il testo da mostrare
+输入要显示的文字
+
+Scrivi una data, per esempio 30/6/2027
+输入日期，例如 30/6/2027
+
+Questo file non c'è
+此文件不存在
+
+giorno che manca
+天后
+
+giorni che mancano
+天后
+
+giorno passato
+天前
+
+giorni passati
+天前
+
+di memoria in uso
+内存使用中
+
+liberi
+可用
+
+Creato da te
+您创建的
+
+Non c'è un'app che si chiama {}
+没有名为 {} 的应用
+
+dice a un SSD quali blocchi sono liberi
+告知 SSD 哪些块是空闲的
+
+Fa parte di justOS: non si può eliminare.
+它是 justOS 的一部分：无法删除。
+
+«{}» è aperta: chiudila e riprova.
+“{}”已打开：请关闭后重试。
+
+Non disinstallata: {}
+未卸载：{}
+
+Disinstallata, con {} di dati.
+已卸载，含 {} 数据。
+
+Disinstallata.
+已卸载。
+
+Si apre il suo programma di disinstallazione.
+正在打开其自带的卸载程序。
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+已删除快捷方式：其文件仍在 Wine 的 C: 盘上。
+
+Elimina app
+删除应用
+
+Spostare «{}» nel Cestino?
+要将“{}”移到回收站吗？
+
+Spostare {} app nel Cestino?
+要将 {} 个应用移到回收站吗？
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+清空回收站时才会卸载。在此之前可以还原。
+
+Elimina anche i suoi dati
+同时删除其数据
+
+Impostazioni, salvataggi e cache
+设置、存档和缓存
+
+Nessun dato trovato
+未找到数据
+
+Impostazioni, salvataggi e cache: {}
+设置、存档和缓存：{}
+
+Questa app non è più installata.
+此应用已未安装。
+
+Conferma nella finestra che si è aperta.
+请在打开的窗口中确认。
+
+Rimetti a posto
+放回原处
+
+Scarica con BitTorrent: link magnet e file .torrent.
+用 BitTorrent 下载：磁力链接和 .torrent 文件。
+
+Per aprirlo, installa Torrent dal Negozio.
+要打开它，请从应用商店安装 Torrent。
+
+I siti vedono questo PC come
+网站将此电脑识别为
+
+Dal prossimo avvio del browser
+浏览器下次启动起生效
+
+Cerca o indirizzo
+搜索或输入网址
+
+Ricarica
+重新载入
+
+Segnalibro
+书签
+
+Segnalibri
+书签
+
+Apri con un altro browser
+用其他浏览器打开
+
+Schede
+标签页
+
+Chiudi scheda
+关闭标签页
+
+Elementi bloccati: {}
+已拦截项目：{}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+轻快的网页：广告在加载前即被拦截。
+
+Nessun segnalibro
+还没有书签
+
+Apri una pagina e premi la stella.
+打开网页后点按星标。
+
+Nessuna pagina visitata
+还没有访问过网页
+
+Cancella cronologia
+清除历史记录
+
+Mostra altro
+显示更多
+
+Mostra tutto
+显示全部
+
+Esegue gli script delle pagine
+运行网页脚本
+
+JavaScript non è disponibile su questo sistema.
+本系统上无法使用 JavaScript。
+
+Estensioni
+扩展
+
+Blocco pubblicità
+广告拦截器
+
+Pubblicità, tracciamento e avvisi sui cookie
+广告、跟踪器和 Cookie 横幅
+
+Aggiungi le tue in {}
+在 {} 中添加您自己的规则
+
+Caricamento…
+正在加载…
+
+Impossibile aprire la pagina
+无法打开网页
+
+È un file, non una pagina.
+这是文件，不是网页。
+
+Salva in Scaricati
+保存到“下载”
+
+Salvato in Scaricati: {}
+已保存到“下载”：{}
+
+Cerca nella pagina
+在页面中查找
+
+Solo il testo
+仅文字
+
+Tutta la pagina
+显示完整网页
+
+Risultati: {}
+结果：{}
+
+Niente da leggere
+没有可阅读内容
+
+Questa pagina non ha testo da leggere.
+此网页没有可读文字。
+
+Il server ha risposto con l'errore {}.
+服务器返回错误 {}。
+
+Point non apre i link {}:
+Point 无法打开 {}: 链接
+
+Schede in alto
+标签页在顶部
+
+Schede di lato
+标签页在侧边
+
+In una riga sopra la pagina, non nella barra laterale
+在网页上方排成一行，而不是在边栏中
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+电脑能识别它，但读取时无响应。请换一个端口。
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+电脑能识别它，但它不含 justOS 认识的任何格式。
+
+Barra laterale
+边栏
+
+Hello
+你好
+
+giorno {} di 365
+全年第 {} 天
+
+Mancano
+还剩
+
+{} giorni
+{} 天
+
+Messaggio
+消息
+
+Riapri la scheda chiusa
+重新打开关闭的标签页
+
+Salva la pagina
+保存网页
+
+Trova nella pagina
+在页面中查找
+
+Vista lettura
+阅读器视图
+
+Rimpicciolisci
+缩小
+
+Pagina iniziale
+主页
+
+Impostazioni di Point
+Point 设置
+
+Ci sono già 8 schede: chiudine una.
+已有 8 个标签页：请关闭一个。
+
+Aggiunta ai segnalibri
+已添加到书签
+
+Tolta dai segnalibri
+已从书签中移除
+
+Niente apre questo collegamento.
+没有应用可打开此链接。
+
+Sto scaricando…
+正在下载…
+
+Non scaricato: errore {}
+未下载：错误 {}
+
+Non scaricato: {}
+未下载：{}
+
+In Scaricati:
+在“下载”中：
+
+Dati dei siti cancellati
+已清除网站数据
+
+Copia l'indirizzo del collegamento
+复制链接地址
+
+Scarica il collegamento
+下载链接
+
+Apri l'immagine
+打开图片
+
+Salva l'immagine
+保存图片
+
+Cerca il testo sul web
+在网上搜索该文本
+
+Cerca o scrivi un indirizzo
+搜索或输入网址
+
+Point non ha il permesso di usare la rete.
+Point 未获准使用网络。
+
+Il server non ha risposto in tempo.
+服务器未及时响应。
+
+Il server non si raggiunge.
+无法连接到服务器。
+
+Il sito rimanda sempre a un altro indirizzo.
+网站不断重定向到其他地址。
+
+Riapri le schede dell'ultima volta
+重新打开上次会话的标签页
+
+Scrivi un indirizzo o qualcosa da cercare.
+输入网址或要搜索的内容。
+
+Nessuna pagina visitata.
+没有访问过网页。
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+没有书签：点按地址旁的星标即可添加。
+
+Pagine
+网页
+
+Senza, le pagine sono più leggere ma molte non funzionano
+不启用时网页更轻快，但很多网页无法正常工作
+
+Blocco della pubblicità
+广告拦截
+
+Dati
+数据
+
+Cancella cookie, dati dei siti e cache
+清除 Cookie、网站数据和缓存
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Point 向网站表明身份的方式（justOS、Windows、Mac、Linux 或 Android）在系统“设置”中选择。
+
+Pagina non aperta
+网页未打开
+
+La pagina non si apre
+网页无法打开
+
+Lista di filtri
+过滤列表
+
+Ad blocker
+广告拦截器
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+阻止广告、跟踪和 Cookie 横幅
+
+Point non apre questo tipo di indirizzo.
+Point 无法打开此类地址。
+
+Questo sito non si lascia mostrare dentro un altro.
+此网站不允许嵌入其他网站中显示。
+
+Il server ha risposto con l'errore
+服务器返回错误
+
+Non c'è abbastanza memoria per questa pagina.
+内存不足，无法显示此网页。
+
+La pagina continua a mandare altrove: fermata.
+网页不断重定向：已停止。
+
+Il file non si legge.
+无法读取该文件。
+
+Il file è troppo grande per questa pagina.
+文件过大，此页面无法处理。
+
+In questa pagina non c'è un testo da leggere.
+此页面没有可读取的文字。
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+justOS 的浏览器：轻巧、快速、无广告。
+
+Link è spento
+Link 已关闭
+
+Nessun telefono
+没有手机
+
+Solo file, non cartelle
+仅限文件，不支持文件夹
+
+Niente da comprimere
+没有可压缩的内容
+
+Niente da comprimere.
+没有可压缩的内容。
+
+Estrai testo
+提取文本
+
+Nessun testo
+没有文本
+
+Nessun file da inviare.
+没有可发送的文件。
+
+Non inviato: {}.
+未发送：{}。
+
+Il file va al telefono.
+文件正在发送到手机。
+
+{} file vanno al telefono.
+{} 个文件正在发送到手机。
+
+Troppi file per un archivio.
+文件过多，无法打成一个归档。
+
+Non si legge {}.
+无法读取 {}。
+
+Troppo grande per un archivio (oltre 512 MB).
+过大，无法归档（超过 512 MB）。
+
+Non si scrive l'archivio qui.
+无法在此写入归档。
+
+Nessun testo in questi file.
+这些文件中没有文本。
+
+Troppo grande (oltre 512 MB).
+过大（超过 512 MB）。
+
+Nessun testo leggibile (forse è una scansione).
+没有可读文本（可能是扫描件）。
+
+Testo copiato, ma non si salva qui.
+文本已复制，但无法保存在此处。
+
+{} parole copiate negli appunti e in {}.
+已将 {} 个词复制到剪贴板和 {}。
+
+{} parole copiate negli appunti.
+已将 {} 个词复制到剪贴板。
+
+il sistema non si mette in pausa
+系统无法暂停
+
+il programma non c'è più
+程序已不存在
+
+Scrivi un nome
+请输入名称
+
+Al massimo 63 caratteri
+最多 63 个字符
+
+Non può iniziare o finire con un trattino
+不能以连字符开头或结尾
+
+Solo lettere senza accenti, cifre e trattini
+仅限不带声调符号的字母、数字和连字符
+
+dispositivo non trovato
+未找到设备
+
+non si può scrivere in Scaricati
+无法写入“下载”
+
+disco pieno
+磁盘已满
+
+lettura non riuscita
+读取失败
+
+Sospensione non riuscita
+无法睡眠
+
+L'app si è chiusa per un errore.
+应用因错误而退出。
+
+Non è un file torrent valido.
+不是有效的种子文件。
+
+Il link magnet non è valido.
+磁力链接无效。
+
+Non si scarica: {}
+无法下载：{}
+
+Il server risponde con l'errore {}.
+服务器返回错误 {}。
+
+Un file scaricato è più corto di prima.
+某个已下载的文件比之前短。
+
+Non si scrive sul disco: {}
+无法写入磁盘：{}
+
+Questo torrent non si può leggere.
+无法读取此种子。
+
+Servono {} liberi sul disco, ce ne sono {}.
+磁盘需要 {} 可用空间，现有 {}。
+
+Il download è finito: è in Scaricati.
+下载完成：文件在“下载”中。
+
+{} · {} · {} connessi
+{} · {} · 已连接 {}
+
+{} · {} · {} connessi{}
+{} · {} · 已连接 {}{}
+
+Finito · {} · condivido a {}
+已完成 · {} · 做种速度 {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+justOS 的种子下载客户端。它可搜索互联网档案馆的自由作品，打开磁力链接和 .torrent 文件（也可从浏览器打开），重启后继续下载。文件保存到“下载”。它已是系统的一部分：安装只是启用它，无需下载任何内容。目前不加密流量，也不接受传入连接。
+
+Aggiornamento disponibile
+有可用更新
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} 已发布：可在 GitHub 的发布页面找到。
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} 已发布：此电脑不是从带槽位的磁盘启动的，请手动安装。
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} 可以安装了：请在“关于本机”中查看。
+
+nessun aggiornamento di sistema
+没有系统更新
+
+sto già aggiornando
+正在更新中
+
+justOS {} è pronto
+justOS {} 已就绪
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+下次重启时启动：您可随时重启。
+
+Aggiornamento di sistema non riuscito
+系统更新失败
+
+Campo minato
+扫雷
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+数字表示与该方格相邻的地雷数。点击翻开，右键（或 F）插旗。三个级别：简单、中等和困难。第一步永远不会踩雷。
+
+Partita
+游戏
+
+Livello
+级别
+
+Nuova partita
+新游戏
+
+Metti o togli la bandierina
+插旗或取消插旗
+
+Facile
+简单
+
+Difficile
+困难
+
+Hai vinto!
+您赢了！
+
+Boom!
+轰！
+
+In {} secondi
+用时 {} 秒
+
+Mancavano {} celle
+还剩 {} 个方格
+
+Clic per un'altra partita
+点击再玩一局
+
+Disegno
+绘图
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+三种粗细的铅笔、画笔和橡皮擦，直线、矩形和圆形，用于填充区域的油漆桶，以及十四色调色板。可撤销最近的步骤，将图画保存到“图片”文件夹，“照片”应用可从中打开。
+
+Cerchio
+圆形
+
+Riempi
+填充
+
+ in Immagini
+ 到“图片”
+
+Salvato come «{}»
+已保存为“{}”
+
+Salvato{} come «{}»
+已保存{}，名为“{}”
+
+Aperto «{}»
+已打开“{}”
+
+Non è un'immagine QOI
+不是 QOI 图像
+
+Disegno apre le immagini QOI
+“绘图”打开 QOI 图像
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+用方向键滑动所有方块：两个数字相同的方块相碰时，合并成数值翻倍的一个。每次移动都会出现一个新方块。您能达到 2048 吗？最高分会被保存。
+
+PUNTI
+得分
+
+RECORD
+最高分
+
+Unisci le tessere fino a 2048
+将方块合并到 2048
+
+Continua per un punteggio più alto
+继续挑战更高分
+
+Premi un tasto freccia
+按方向键
+
+Fine partita
+游戏结束
+
+{} punti
+{} 分
+
+Invio per ricominciare
+按 Enter 重新开始
+
+Serpente
+贪吃蛇
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+经典贪吃蛇游戏：用方向键控制方向，空格键暂停。吃的苹果越多，蛇就越长越快。
+
+Pronto?
+准备好了吗？
+
+Premi una freccia per partire
+按方向键开始
+
+Spazio per riprendere
+按 Space 继续
+
+{} mele
+{} 个苹果
+
+Invio o clic per ricominciare
+按 Enter 或点击重新开始
+
+Sudoku
+数独
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+每一局都是全新的，且只有一个解。三种难度、用于做笔记的铅笔、以红色标出的错误和计时器。
+
+TEMPO
+时间
+
+Errori: {}
+错误：{}
+
+Matita: sì
+铅笔：开
+
+Matita: no
+铅笔：关
+
+Risolto!
+已解开！
+
+In {}:{} con {} errori
+用时 {}:{}，错误 {} 次
+
+Clic per una nuova partita
+点击开始新游戏
+
+Tris
+井字棋
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+在 justOS 连成三个 O 之前，先连成三个 X。简单模式下电脑偶尔会出错；困难模式下它永远不会输。
+
+Pareggio
+平局
+
+Vince justOS
+justOS 获胜
+
+Tocca a te (X)
+轮到您了（X）
+
+justOS ci pensa…
+justOS 正在思考…
+
+vuota
+空
+
+gestito
+受管理
+
+alle
+于
+
+ieri
+昨天
+
+oggi
+今天
+
+collegato
+已连接
+
+associato
+已配对
+
+tastiera
+键盘
+
+mouse
+鼠标
+
+dispositivo
+设备
+
+cuffie
+耳机
+
+Mouse
+鼠标
+
+Tastiera e mouse
+键盘和鼠标
+
+Cuffie o cassa
+耳机或音箱
+
+aperta
+已打开
+
+disponibile
+可用
+
+installato
+已安装
+
+scaricato
+已下载
+
+scarico
+正在下载
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+苹果 {}   ·   最高 {}
+
+TEMPO DEL GIRO
+单次用时
+
+TOTALE
+总计
+
+Ho guardato in {} cartelle.
+已查找 {} 个文件夹。
+
+PIN
+PIN
+
+{} in pausa
+{} 个已暂停
+
+memoria
+内存
+
+batteria
+电池
+
+Abbinato a «{}»
+已与“{}”配对
+
+romperebbe
+将破坏
+
+disco
+磁盘
+
+altro
+其他
+
+formattazione
+格式化
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+纯净系统：Point、“文件”和“磁盘管理”。即将推出：磁盘空间分布图、文件的历史版本和彻底卸载。
+
+JustOS Music Kit
+JustOS 音乐套件
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+用于演奏的 JustChords（和弦、调音器、节拍器和舞台模式），用于录制和编辑音频的 Audacity，用于编写乐谱的 MuseScore。
+
+School Kit
+学习套件
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice、文档查看器、用于手写笔记的 Xournal++ 和用于识别图片文字的 Tesseract。即将推出：带番茄钟的专注模式、可保存为会话的桌面，以及截图批注。
+
+JustOS Dev Kit
+JustOS 开发套件
+
+Vai avanti
+前进
+
+India
+印度
+
+Mine {}
+地雷 {}
+
+Salvato in Immagini come «{}»
+已保存到“图片”，名为“{}”
+
+Tu {}  ·  Pari {}  ·  justOS {}
+您 {}  ·  平局 {}  ·  justOS {}
+
+mai
+从不
+
+consentita
+已允许
+
+consentite
+已允许
+
+negata
+已拒绝
+
+negate
+已拒绝
+
+telefono
+手机
+
+altri
+更多
+
+{} · {} core
+{} · {} 核
+
+{} × {} · {} monitor
+{} × {} · {} 台显示器
+
+{} min
+{} 分钟
+
+{} min {} s
+{} 分 {} 秒
+
+Aggiungo…
+正在添加…
+
+In Immagini: {}
+在“图片”中：{}
+
+In Immagini › Ritagli
+在“图片 › 截图”中
+
+l'id va scritto in minuscolo, senza spazi
+id 必须为小写且不含空格
+
+Alpe di Siusi
+休西高原
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+在手机上打开 JustOS Connect（连接同一 Wi-Fi 网络），然后轻点此电脑。
+
+Accendi Connect per collegare un telefono.
+打开 Connect 以连接手机。
+
+L'app per Android: justos.dev/connect
+Android 应用：justos.dev/connect
+
+Bem-vindo.txt
+欢迎.txt
+
+Nessuna rete trovata.
+未找到网络。
+
+chiavetta USB
+U 盘
+
+scheda di memoria
+存储卡
+
+un disco esterno
+外接磁盘
+
+{}/Disegno {}.qoi
+{}/绘图 {}.qoi
+
+Disegno.qoi
+绘图.qoi
+
+{} app consentita
+{} 个应用已允许
+
+{} app consentite
+{} 个应用已允许
+
+{} negata
+{} 个已拒绝
+
+{} negate
+{} 个已拒绝
+
+{} app consentita, {} negata
+{} 个应用已允许，{} 个已拒绝
+
+{} app consentita, {} negate
+{} 个应用已允许，{} 个已拒绝
+
+{} app consentite, {} negata
+{} 个应用已允许，{} 个已拒绝
+
+{} app consentite, {} negate
+{} 个应用已允许，{} 个已拒绝
+
+Visualizzatore di documenti
+文档查看器
+
+Solitario
+纸牌
+
+App Android
+Android 应用
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} 可从这里安装，来自 GitHub 的发布页面。
+
+Scarico {} di {}…
+正在下载 {}/{}…
+
+Aspetto l'altra installazione…
+正在等待另一项安装…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} 可从这里安装，来自 GitHub 的发布页面
+
+Chiavetta: formato non letto
+U 盘：无法识别的格式
+
+La chiavetta non risponde
+U 盘无响应
+
+Il computer non è collegato a internet.
+电脑未连接到互联网。
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+查询地址时网络无响应（DNS）。
+
+Non esiste un sito con questo indirizzo.
+此地址没有网站。
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+安全连接失败。请同时检查日期和时间。
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} 已发布：请在“关于本机”中安装。
+
+{}: in uso dal sistema
+{}：系统正在使用
+
+Conferma MBR
+确认 MBR
+
+Conferma
+确认
+
+Formatta
+格式化
+
+Inizializza MBR
+初始化 MBR
+
+Verifica
+验证
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+警告：此磁盘上的所有数据将被清除（MBR 分区表 + JustFS）。
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+警告：此磁盘上的所有数据将被清除（新建 JustFS 卷）。
+
+Impossibile smontare: {}
+无法卸载：{}
+
+{}: MBR creata e formattata ({}:)
+{}：已创建 MBR 并格式化（{}:）
+
+{}: MBR creata, formattazione fallita ({})
+{}：已创建 MBR，格式化失败（{}）
+
+{}: tabella MBR creata
+{}：已创建 MBR 分区表
+
+{}: disco azzerato e montato come {}:
+{}：磁盘已清除并挂载为 {}:
+
+{}: formattazione fallita ({})
+{}：格式化失败（{}）
+
+{}: nessun problema trovato
+{}：未发现问题
+
+{}: {} problemi trovati
+{}：发现 {} 个问题
+
+{}: verifica non riuscita ({})
+{}：检查失败（{}）
+
+{}: ottimizzati {}
+{}：已优化 {}
+
+{}: TRIM non supportato
+{}：不支持 TRIM
+
+{}: TRIM non riuscito ({})
+{}：TRIM 失败（{}）
+
+Il disco selezionato è cambiato: operazione annullata.
+所选磁盘已更改：操作已取消。
+
+Intro di avvio
+启动动画
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOS 启动画面（徽标：sys:/system/boot/logo.qoi）
+
+Classico
+经典
+
+Minimale
+简约
+
+Logo
+徽标
+
+1 min
+1 分钟
+
+3 min
+3 分钟
+
+10 min
+10 分钟
+
+30 min
+30 分钟
+
+1 ora
+1 小时
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+闲置一段时间后关闭显示器并使电脑睡眠，使用电池和接通电源时分别设置时间。
+
+Alimentatore collegato
+电源适配器已连接
+
+A batteria
+使用电池
+
+Rete elettrica
+交流电源
+
+Stato attuale del computer
+当前电源状态
+
+In scarica
+放电中
+
+Carica
+已充满
+
+Batteria interna
+内置电池
+
+Salute batteria
+电池健康度
+
+Capacità massima rispetto al nuovo
+相对于全新状态的最大容量
+
+Spegni schermo (batteria)
+关闭显示器（电池）
+
+Senza attività a batteria
+使用电池且闲置时
+
+Sospendi (batteria)
+睡眠（电池）
+
+Mette il computer in sospensione
+使电脑进入睡眠
+
+Spegni schermo (corrente)
+关闭显示器（电源）
+
+Senza attività collegato alla rete
+接通电源且闲置时
+
+Sospendi (corrente)
+睡眠（电源）
+
+Ripristina le impostazioni
+还原设置
+
+Inizializza justOS
+抹掉 justOS
+
+Cancella e riavvia
+清除并重启
+
+Inizializza
+抹掉
+
+File, app e reti restano
+保留文件、应用和网络
+
+Cancella file, app installate, reti e impostazioni
+清除文件、已安装应用、网络和设置
+
+Non si può annullare: premi ancora
+此操作无法撤销：请再按一次
+
+Premi ancora per confermare
+再按一次以确认
+
+Aggiornamento sulla chiavetta
+U 盘上的更新
+
+Torna a {}
+回退到 {}
+
+Batteria {}%
+电量 {}%
+
+justOS {} è cambiato
+justOS {} 已更改
+
+questo computer non è partito da un disco con le due copie del sistema
+此电脑不是从带两个系统副本的磁盘启动的
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+安全启动开启时，此版本需从 U 盘安装
+
+la release {} non ha i file per aggiornare da qui
+版本 {} 没有可在此处更新的文件
+
+{}: il download non è riuscito ({})
+{}：下载失败（{}）
+
+{} non corrisponde alla somma della release
+{} 与发布版本的校验和不符
+
+l'archivio dei file è danneggiato
+文件归档已损坏
+
+non riesco a salvare {}: {}
+无法保存 {}：{}

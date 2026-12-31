@@ -12,6 +12,7 @@ use crate::sync::IrqLock;
 use crate::task::{self, WaitQueue};
 use crate::time;
 use alloc::collections::BTreeMap;
+use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
 use core::fmt;
@@ -408,6 +409,7 @@ fn dhcp_receive(iface: u32, d: &[u8]) {
         (Dhcp::Requesting { xid: x, server: from, .. }, 5) if x == xid => {
             i.config = Config { ip: yiaddr, mask, gateway: router, dns, dns2, lease_s: lease };
             i.dhcp = Dhcp::Bound;
+            forget_names();
             i.server = if server != Ip::ANY { server } else { from };
             i.attempts = 0;
             i.renewing = None;
@@ -718,6 +720,7 @@ pub fn start() {
                     let i = s.ifaces.get_mut(&info.index).unwrap();
                     i.config = m;
                     i.dhcp = Dhcp::Bound;
+            forget_names();
                     i.server = Ip::ANY;
                     i.attempts = 0;
                     i.renewing = None;
@@ -1048,12 +1051,48 @@ pub fn ping(dst: Ip, seq: u16, timeout_ms: u64) -> Result<u64, &'static str> {
     result
 }
 
-/// Resolves a host name with the DNS servers from DHCP: the second one is
-/// asked in turn with the first when that does not answer.
+/// A name's addresses, and the uptime (ms) until which they hold.
+type Known = (String, Vec<Ip>, u64);
+
+/// Names resolved lately: a page asks for the same few again and again.
+static NAMES: IrqLock<Vec<Known>> = IrqLock::new(Vec::new());
+const NAMES_KEPT: usize = 128;
+
+/// The first address of a host name.
 pub fn resolve(name: &str) -> Result<Ip, &'static str> {
+    resolve_all(name)?.first().copied().ok_or("no address for this host")
+}
+
+/// Forgets the resolved names (another network may answer otherwise).
+fn forget_names() {
+    let old = core::mem::take(&mut *NAMES.lock());
+    drop(old);
+}
+
+/// Resolves a host name with the DNS servers from DHCP: the second one is
+/// asked in turn with the first when that does not answer, or could not
+/// find out. What it says is kept as long as it allows (a minute at least,
+/// an hour at most).
+pub fn resolve_all(name: &str) -> Result<Vec<Ip>, &'static str> {
     if let Some(ip) = Ip::parse(name) {
-        return Ok(ip);
+        return Ok(vec![ip]);
     }
+    let name = &name.to_ascii_lowercase();
+    if let Some(k) = NAMES.lock().iter().find(|k| k.0 == *name && time::uptime_ms() < k.2) {
+        return Ok(k.1.clone());
+    }
+    let (ips, ttl) = ask_dns(name)?;
+    let until = time::uptime_ms() + (ttl as u64).clamp(60, 3600) * 1000;
+    let mut all = NAMES.lock();
+    all.retain(|k| k.0 != *name);
+    if all.len() >= NAMES_KEPT {
+        all.remove(0);
+    }
+    all.push((name.clone(), ips.clone(), until));
+    Ok(ips)
+}
+
+fn ask_dns(name: &str) -> Result<(Vec<Ip>, u32), &'static str> {
     if !online() {
         return Err("the network is not configured");
     }
@@ -1077,6 +1116,7 @@ pub fn resolve(name: &str) -> Result<Ip, &'static str> {
     let result = (|| {
         // One server: three times. Two: twice each, in turn.
         let tries = if servers.len() > 1 { 4 } else { 3 };
+        let mut why = "no answer from the DNS server";
         for n in 0..tries {
             let dns = servers[n % servers.len()];
             if let Err(e) = send_udp(dns, port, 53, &q) {
@@ -1092,16 +1132,23 @@ pub fn resolve(name: &str) -> Result<Ip, &'static str> {
                 Some(queue.remove(i).2)
             });
             if let Some(r) = reply {
-                return parse_dns(&r);
+                // Only "there is no such name" is an answer; a server that
+                // failed or refused is asked again, or the other one.
+                if matches!(r[3] & 0xF, 0 | 3) {
+                    return parse_dns(&r);
+                }
+                why = "the DNS server could not find the host";
+                task::sleep_ms(200);
             }
         }
-        Err("no answer from the DNS server")
+        Err(why)
     })();
     STACK.lock().udp.remove(&port);
     result
 }
 
-fn parse_dns(r: &[u8]) -> Result<Ip, &'static str> {
+/// The addresses in a reply, and the seconds they hold.
+fn parse_dns(r: &[u8]) -> Result<(Vec<Ip>, u32), &'static str> {
     if r[3] & 0xF != 0 {
         return Err("host not found");
     }
@@ -1119,6 +1166,7 @@ fn parse_dns(r: &[u8]) -> Result<Ip, &'static str> {
         }
     };
     let mut i = skip_name(12).ok_or("bad DNS reply")? + 4;
+    let (mut ips, mut ttl) = (Vec::new(), u32::MAX);
     for _ in 0..answers {
         i = skip_name(i).ok_or("bad DNS reply")?;
         if i + 10 > r.len() {
@@ -1126,11 +1174,15 @@ fn parse_dns(r: &[u8]) -> Result<Ip, &'static str> {
         }
         let (kind, len) = (be16(r, i), be16(r, i + 8) as usize);
         if kind == 1 && len == 4 && i + 14 <= r.len() {
-            return Ok(ip_at(r, i + 10));
+            ips.push(ip_at(r, i + 10));
+            ttl = ttl.min((be16(r, i + 4) as u32) << 16 | be16(r, i + 6) as u32);
         }
         i += 10 + len;
     }
-    Err("no address for this host")
+    if ips.is_empty() {
+        return Err("no address for this host");
+    }
+    Ok((ips, ttl))
 }
 
 /// (ip, mac, age in s) of the ARP cache.

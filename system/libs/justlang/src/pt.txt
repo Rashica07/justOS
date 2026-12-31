@@ -6204,3 +6204,242 @@ Maçãs {}   ·   Recorde {}
 
 Vai avanti
 Avançar
+
+# from main
+
+justOS {} si installa da qui, dalle release su GitHub.
+O justOS {} instala-se daqui, a partir das versões no GitHub.
+
+Scarico {} di {}…
+A transferir {} de {}…
+
+Aspetto l'altra installazione…
+À espera da outra instalação…
+
+justOS {} si installa da qui, dalle release su GitHub
+O justOS {} instala-se daqui, a partir das versões no GitHub
+
+Chiavetta: formato non letto
+Pen USB: formato desconhecido
+
+La chiavetta non risponde
+A pen USB não responde
+
+Il computer non è collegato a internet.
+O computador não está ligado à internet.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+A rede não responde à procura do endereço (DNS).
+
+Non esiste un sito con questo indirizzo.
+Não existe um site com este endereço.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+A ligação segura falhou. Verifique também a data e a hora.
+
+È uscito justOS {}: si installa da Info sistema.
+Saiu o justOS {}: instala-se em Informações do sistema.
+
+{}: in uso dal sistema
+{}: em uso pelo sistema
+
+Conferma MBR
+Confirmar MBR
+
+Conferma
+Confirmar
+
+Formatta
+Formatar
+
+Inizializza MBR
+Inicializar MBR
+
+Verifica
+Verificar
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Atenção: todos os dados neste disco serão apagados (tabela MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Atenção: todos os dados neste disco serão apagados (novo volume JustFS).
+
+Impossibile smontare: {}
+Não foi possível desmontar: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR criada e formatada ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR criada, formatação falhou ({})
+
+{}: tabella MBR creata
+{}: tabela MBR criada
+
+{}: disco azzerato e montato come {}:
+{}: disco apagado e montado como {}:
+
+{}: formattazione fallita ({})
+{}: formatação falhou ({})
+
+{}: nessun problema trovato
+{}: nenhum problema encontrado
+
+{}: {} problemi trovati
+{}: {} problemas encontrados
+
+{}: verifica non riuscita ({})
+{}: verificação falhou ({})
+
+{}: ottimizzati {}
+{}: {} otimizados
+
+{}: TRIM non supportato
+{}: TRIM não suportado
+
+{}: TRIM non riuscito ({})
+{}: TRIM falhou ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+O disco selecionado mudou: operação cancelada.
+
+Intro di avvio
+Intro de inicialização
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Tela inicial do justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Clássico
+
+Minimale
+Minimalista
+
+Logo
+Logo
+
+1 min
+1 min
+
+3 min
+3 min
+
+10 min
+10 min
+
+30 min
+30 min
+
+1 ora
+1 hora
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Desliga a tela e coloca o computador em suspensão após inatividade, com tempos separados na bateria e na tomada.
+
+Alimentatore collegato
+Carregador conectado
+
+A batteria
+Na bateria
+
+Rete elettrica
+Energia elétrica
+
+Stato attuale del computer
+Estado atual de energia
+
+In scarica
+Descarregando
+
+Carica
+Carregada
+
+Batteria interna
+Bateria interna
+
+Salute batteria
+Saúde da bateria
+
+Capacità massima rispetto al nuovo
+Capacidade máxima em relação à nova
+
+Spegni schermo (batteria)
+Desligar tela (bateria)
+
+Senza attività a batteria
+Sem atividade na bateria
+
+Sospendi (batteria)
+Suspender (bateria)
+
+Mette il computer in sospensione
+Coloca o computador em suspensão
+
+Spegni schermo (corrente)
+Desligar tela (tomada)
+
+Senza attività collegato alla rete
+Sem atividade conectado à tomada
+
+Sospendi (corrente)
+Suspender (tomada)
+
+Ripristina le impostazioni
+Repor as definições
+
+Inizializza justOS
+Repor o justOS
+
+Cancella e riavvia
+Apagar e reiniciar
+
+Inizializza
+Repor
+
+File, app e reti restano
+Ficheiros, apps e redes ficam
+
+Cancella file, app installate, reti e impostazioni
+Apaga ficheiros, apps instaladas, redes e definições
+
+Non si può annullare: premi ancora
+Não se pode anular: prima outra vez
+
+Premi ancora per confermare
+Prima outra vez para confirmar
+
+Aggiornamento sulla chiavetta
+Atualização na pen
+
+Torna a {}
+Voltar para {}
+
+Batteria {}%
+Bateria {}%
+
+# updates
+
+justOS {} è cambiato
+o justOS {} mudou
+
+questo computer non è partito da un disco con le due copie del sistema
+este computador não arrancou de um disco com as duas cópias do sistema
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+com o arranque seguro ativo, esta versão instala-se a partir de uma pen
+
+la release {} non ha i file per aggiornare da qui
+a versão {} não tem os ficheiros para atualizar a partir daqui
+
+{}: il download non è riuscito ({})
+{}: a transferência falhou ({})
+
+{} non corrisponde alla somma della release
+{} não corresponde à soma de verificação da versão
+
+l'archivio dei file è danneggiato
+o arquivo de ficheiros está danificado
+
+non riesco a salvare {}: {}
+não é possível guardar {}: {}
+

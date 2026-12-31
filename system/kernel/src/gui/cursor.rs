@@ -609,6 +609,10 @@ impl Cursor {
     }
 
     pub fn show(&mut self, d: &Display) {
+        // On a screen that is off nothing is lit.
+        if super::DARK.load(core::sync::atomic::Ordering::Acquire) {
+            return self.hide(d);
+        }
         if self.hidden {
             return;
         }

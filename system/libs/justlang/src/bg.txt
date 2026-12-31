@@ -7871,3 +7871,239 @@ PgDn
 
 @notes welcome
 Добре дошли в „Бележки“\n\nЗапишете идеите си тук: първият ред става заглавие и всичко се запазва само.\n\nНякои комбинации:\n• Ctrl+N нова бележка\n• Ctrl+F търсене във всички бележки\n• Ctrl+L списък с водещи символи\n• Ctrl+P закачане на бележката най-горе\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} се инсталира оттук, от изданията в GitHub.
+
+Scarico {} di {}…
+Изтегляне на {} от {}…
+
+Aspetto l'altra installazione…
+Изчакване на другата инсталация…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} се инсталира оттук, от изданията в GitHub
+
+Chiavetta: formato non letto
+USB флашка: непознат формат
+
+La chiavetta non risponde
+USB флашката не отговаря
+
+Il computer non è collegato a internet.
+Компютърът не е свързан с интернет.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Мрежата не отговаря при търсенето на адреса (DNS).
+
+Non esiste un sito con questo indirizzo.
+На този адрес няма сайт.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Защитената връзка не бе установена. Проверете и датата и часа.
+
+È uscito justOS {}: si installa da Info sistema.
+Излезе justOS {}: инсталирайте от „За този компютър“.
+
+{}: in uso dal sistema
+{}: използва се от системата
+
+Conferma MBR
+Потвърждаване на MBR
+
+Conferma
+Потвърждаване
+
+Formatta
+Форматиране
+
+Inizializza MBR
+Инициализиране на MBR
+
+Verifica
+Проверка
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Внимание: всички данни на диска ще бъдат изтрити (таблица MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Внимание: всички данни на диска ще бъдат изтрити (нов том JustFS).
+
+Impossibile smontare: {}
+Неуспешно демонтиране: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR е създадена и форматирана ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR е създадена, форматирането е неуспешно ({})
+
+{}: tabella MBR creata
+{}: таблицата MBR е създадена
+
+{}: disco azzerato e montato come {}:
+{}: дискът е изтрит и монтиран като {}:
+
+{}: formattazione fallita ({})
+{}: неуспешно форматиране ({})
+
+{}: nessun problema trovato
+{}: не са открити проблеми
+
+{}: {} problemi trovati
+{}: открити проблеми: {}
+
+{}: verifica non riuscita ({})
+{}: неуспешна проверка ({})
+
+{}: ottimizzati {}
+{}: TRIM е изпълнен за {}
+
+{}: TRIM non supportato
+{}: TRIM не се поддържа
+
+{}: TRIM non riuscito ({})
+{}: неуспешен TRIM ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Избраният диск се промени: операцията е отменена.
+
+Intro di avvio
+Въведение при стартиране
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Начален екран на justOS (лого: sys:/system/boot/logo.qoi)
+
+Classico
+Класически
+
+Minimale
+Минимален
+
+Logo
+Лого
+
+1 min
+1 мин
+
+3 min
+3 мин
+
+10 min
+10 мин
+
+30 min
+30 мин
+
+1 ora
+1 час
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Изключва екрана и приспива компютъра при бездействие, с отделни времена на батерия и на захранване от мрежата.
+
+Alimentatore collegato
+Зарядното е включено
+
+A batteria
+На батерия
+
+Rete elettrica
+Електрическа мрежа
+
+Stato attuale del computer
+Текущо състояние на захранването
+
+In scarica
+Разрежда се
+
+Carica
+Заредена
+
+Batteria interna
+Вътрешна батерия
+
+Salute batteria
+Състояние на батерията
+
+Capacità massima rispetto al nuovo
+Максимален капацитет спрямо нова
+
+Spegni schermo (batteria)
+Изключване на екрана (батерия)
+
+Senza attività a batteria
+При бездействие на батерия
+
+Sospendi (batteria)
+Приспиване (батерия)
+
+Mette il computer in sospensione
+Приспива компютъра
+
+Spegni schermo (corrente)
+Изключване на екрана (мрежа)
+
+Senza attività collegato alla rete
+При бездействие на захранване от мрежата
+
+Sospendi (corrente)
+Приспиване (мрежа)
+
+Ripristina le impostazioni
+Нулиране на настройките
+
+Inizializza justOS
+Изтриване на justOS
+
+Cancella e riavvia
+Изтриване и рестартиране
+
+Inizializza
+Изтриване
+
+File, app e reti restano
+Файловете, приложенията и мрежите остават
+
+Cancella file, app installate, reti e impostazioni
+Изтрива файлове, инсталирани приложения, мрежи и настройки
+
+Non si può annullare: premi ancora
+Не може да се отмени: натиснете пак
+
+Premi ancora per confermare
+Натиснете пак за потвърждение
+
+Aggiornamento sulla chiavetta
+Обновяване на флашката
+
+Torna a {}
+Връщане към {}
+
+Batteria {}%
+Батерия {}%
+
+justOS {} è cambiato
+justOS {} е променен
+
+questo computer non è partito da un disco con le due copie del sistema
+компютърът не е стартиран от диск с двете копия на системата
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+при включен Secure Boot тази версия се инсталира от USB флашка
+
+la release {} non ha i file per aggiornare da qui
+изданието {} няма файлове за обновяване оттук
+
+{}: il download non è riuscito ({})
+{}: неуспешно изтегляне ({})
+
+{} non corrisponde alla somma della release
+{} не съвпада с контролната сума на изданието
+
+l'archivio dei file è danneggiato
+архивът с файлове е повреден
+
+non riesco a salvare {}: {}
+не може да се запише {}: {}

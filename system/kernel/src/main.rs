@@ -39,6 +39,7 @@ mod rand;
 mod sandbox;
 mod secret;
 mod shell;
+mod reset;
 mod sleep;
 mod store;
 mod sync;
@@ -194,6 +195,8 @@ extern "C" fn kmain(boot_phys: u64) -> ! {
     gui::boot_progress(75);
     driver::process_inbox();
     driver::start_monitor();
+    reset::finish();
+    update::settle();
     host::load();
     syslog::start();
     net::start();

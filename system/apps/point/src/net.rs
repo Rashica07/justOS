@@ -129,6 +129,24 @@ pub struct Got {
     pub url: String,
 }
 
+/// What the system says went wrong, in words; its own ones after them.
+fn explain(why: &str) -> String {
+    let what = if why.contains("network is not configured") {
+        "Il computer non è collegato a internet."
+    } else if why.contains("DNS") {
+        "La rete non risponde alla ricerca dell'indirizzo (DNS)."
+    } else if why.contains("host not found") || why.contains("no address") {
+        "Non esiste un sito con questo indirizzo."
+    } else if why.contains("secure connection") {
+        "La connessione sicura non è riuscita. Controlla anche data e ora."
+    } else if why.contains("timed out") {
+        "Il server non ha risposto in tempo."
+    } else {
+        "Il server non si raggiunge."
+    };
+    format!("{what}\n{why}")
+}
+
 impl Got {
     pub fn header(&self, name: &str) -> &str {
         self.headers.iter().find(|(k, _)| k.eq_ignore_ascii_case(name)).map_or("", |(_, v)| v)
@@ -571,6 +589,10 @@ impl Net {
                 return end(&j, Err(String::from(why)));
             }
         };
+        if r.status == 0 {
+            let why = r.headers.iter().find(|(k, _)| k == sys::HTTP_ERROR).map_or("", |(_, v)| v.as_str());
+            return end(&j, Err(explain(why)));
+        }
         let other = !j.ask.origin.is_empty() && origin(&j.url) != j.ask.origin;
         let of = |name: &str| r.headers.iter().find(|(k, _)| k.eq_ignore_ascii_case(name)).map_or("", |(_, v)| v.as_str());
         if other {

@@ -281,7 +281,7 @@ dependencies = [
 
 [[package]]
 name = "just-kernel"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justaml",
  "justaudio",
@@ -293,6 +293,7 @@ dependencies = [
  "justfs",
  "justgfx",
  "justimage",
+ "justiso",
  "justjson",
  "justkit",
  "justlang",
@@ -309,15 +310,15 @@ dependencies = [
 
 [[package]]
 name = "justaml"
-version = "0.23.0"
+version = "1.0.0-beta"
 
 [[package]]
 name = "justaudio"
-version = "0.23.0"
+version = "1.0.0-beta"
 
 [[package]]
 name = "justconv"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justaudio",
  "justgfx",
@@ -327,7 +328,7 @@ dependencies = [
 
 [[package]]
 name = "justdeb"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justtls",
 ]
@@ -342,18 +343,18 @@ dependencies = [
 
 [[package]]
 name = "justdk"
-version = "0.23.0"
+version = "1.0.0-beta"
 
 [[package]]
 name = "justdrv"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justdk",
 ]
 
 [[package]]
 name = "justext"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justfs",
  "justzip",
@@ -361,7 +362,7 @@ dependencies = [
 
 [[package]]
 name = "justfat"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justfs",
  "justzip",
@@ -369,7 +370,7 @@ dependencies = [
 
 [[package]]
 name = "justfont"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justmath",
  "justzip",
@@ -377,11 +378,11 @@ dependencies = [
 
 [[package]]
 name = "justfs"
-version = "0.23.0"
+version = "1.0.0-beta"
 
 [[package]]
 name = "justgfx"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justlang",
  "justmath",
@@ -389,18 +390,18 @@ dependencies = [
 
 [[package]]
 name = "justhttp"
-version = "0.23.0"
+version = "1.0.0-beta"
 
 [[package]]
 name = "justi2c"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justdk",
 ]
 
 [[package]]
 name = "justimage"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justgfx",
  "justmath",
@@ -409,19 +410,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "justiso"
+version = "1.0.0-beta"
+dependencies = [
+ "justfs",
+]
+
+[[package]]
 name = "justjs"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justrt",
 ]
 
 [[package]]
 name = "justjson"
-version = "0.23.0"
+version = "1.0.0-beta"
 
 [[package]]
 name = "justkit"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justgfx",
  "justlang",
@@ -430,15 +438,18 @@ dependencies = [
 
 [[package]]
 name = "justlang"
-version = "0.23.0"
+version = "1.0.0-beta"
+dependencies = [
+ "justzip",
+]
 
 [[package]]
 name = "justmath"
-version = "0.23.0"
+version = "1.0.0-beta"
 
 [[package]]
 name = "justmedia"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justaudio",
  "justmath",
@@ -446,14 +457,14 @@ dependencies = [
 
 [[package]]
 name = "justnic"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
 name = "justntfs"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justfs",
  "justzip",
@@ -461,7 +472,7 @@ dependencies = [
 
 [[package]]
 name = "justpage"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justfont",
  "justgfx",
@@ -472,21 +483,21 @@ dependencies = [
 
 [[package]]
 name = "justpart"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justzip",
 ]
 
 [[package]]
 name = "justrt"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justdk",
 ]
 
 [[package]]
 name = "justsbc"
-version = "0.23.0"
+version = "1.0.0-beta"
 
 [[package]]
 name = "justscript"
@@ -506,29 +517,29 @@ dependencies = [
 
 [[package]]
 name = "justscsi"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
 name = "justsetup"
-version = "0.23.0"
+version = "1.0.0-beta"
 
 [[package]]
 name = "justshell"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justmath",
 ]
 
 [[package]]
 name = "justtls"
-version = "0.23.0"
+version = "1.0.0-beta"
 
 [[package]]
 name = "justtorrent"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justjson",
  "justwifi",
@@ -536,7 +547,7 @@ dependencies = [
 
 [[package]]
 name = "justui"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justdk",
  "justgfx",
@@ -547,32 +558,32 @@ dependencies = [
 
 [[package]]
 name = "justusb"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
 name = "justvirtio"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
 name = "justwebp"
-version = "0.23.0"
+version = "1.0.0-beta"
 
 [[package]]
 name = "justwifi"
-version = "0.23.0"
+version = "1.0.0-beta"
 dependencies = [
  "justtls",
 ]
 
 [[package]]
 name = "justzip"
-version = "0.23.0"
+version = "1.0.0-beta"
 
 [[package]]
 name = "msk"
@@ -807,7 +818,7 @@ dependencies = [
 
 [[package]]
 name = "usbstorage"
-version = "1.0.3"
+version = "1.0.4"
 dependencies = [
  "justdrv",
 ]

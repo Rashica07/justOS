@@ -16,7 +16,7 @@ extern crate alloc;
 use alloc::boxed::Box;
 use alloc::string::String;
 use alloc::vec::Vec;
-use justdrv::{port, BlockDesc, DeviceInfo, Dma, Mutex, Status, E_INVAL, E_IO, E_NODEV, E_TIMEOUT, OK, RES_IO};
+use justdrv::{port, BlockDesc, DeviceInfo, Dma, Mutex, Status, BLOCK_READONLY, E_INVAL, E_IO, E_NODEV, E_TIMEOUT, OK, RES_IO};
 use core::ffi::c_void;
 use core::sync::atomic::{AtomicBool, Ordering};
 
@@ -48,7 +48,10 @@ const CMD_WRITE: u8 = 0x30;
 const CMD_WRITE_EXT: u8 = 0x34;
 const CMD_FLUSH: u8 = 0xE7;
 const CMD_FLUSH_EXT: u8 = 0xEA;
+const CMD_PACKET: u8 = 0xA0;
+const CMD_IDENTIFY_PACKET: u8 = 0xA1;
 const CMD_IDENTIFY: u8 = 0xEC;
+const ATAPI_SECTOR: usize = 2048;
 const CMD_STANDBY_IMMEDIATE: u8 = 0xE0;
 const CMD_READ_DMA: u8 = 0xC8;
 const CMD_READ_DMA_EXT: u8 = 0x25;
@@ -91,9 +94,15 @@ struct Disk {
     channel: &'static Mutex<Channel>,
     slave: bool,
     lba48: bool,
+    atapi: bool,
     sectors: u64,
     /// Transfers use the bus master (until one fails).
     dma: AtomicBool,
+}
+
+enum Identify {
+    Ata([u16; 256]),
+    Atapi([u16; 256]),
 }
 
 /// How long [`poll`] keeps the processor before letting other threads run.
@@ -267,8 +276,8 @@ impl Channel {
         matches!(self.wait_not_busy(2000), Ok(s) if s & (ERR | DF) == 0)
     }
 
-    /// IDENTIFY DEVICE: 256 words, or None for no (or a non-ATA) drive.
-    fn identify(&self, slave: bool) -> Option<[u16; 256]> {
+    /// IDENTIFY DEVICE or IDENTIFY PACKET DEVICE (ATAPI).
+    fn identify(&self, slave: bool) -> Option<Identify> {
         self.select(slave, 0);
         port::outb(self.base + COUNT, 0);
         port::outb(self.base + LBA0, 0);
@@ -279,15 +288,86 @@ impl Channel {
         if self.status() == 0 {
             return None; // no drive
         }
-        self.wait_not_busy(2000).ok()?;
-        // ATAPI and SATA signatures: not an ATA disk.
-        if port::inb(self.base + LBA1) != 0 || port::inb(self.base + LBA2) != 0 {
+        let _ = self.wait_not_busy(2000);
+        let lba1 = port::inb(self.base + LBA1);
+        let lba2 = port::inb(self.base + LBA2);
+        if lba1 == 0x14 && lba2 == 0xEB {
+            // ATAPI optical drive (CD/DVD/Blu-ray).
+            self.select(slave, 0);
+            port::outb(self.base + COMMAND, CMD_IDENTIFY_PACKET);
+            self.delay();
+            self.wait_not_busy(2000).ok()?;
+            self.wait_drq().ok()?;
+            let mut words = [0u16; 256];
+            port::insw(self.base + DATA, &mut words);
+            return Some(Identify::Atapi(words));
+        }
+        if lba1 != 0 || lba2 != 0 {
             return None;
         }
         self.wait_drq().ok()?;
         let mut words = [0u16; 256];
         port::insw(self.base + DATA, &mut words);
-        Some(words)
+        Some(Identify::Ata(words))
+    }
+
+    /// Sends a 12-byte ATAPI PACKET command in PIO mode and reads `out` bytes.
+    fn packet_read(&self, slave: bool, cdb: &[u8; 12], out: &mut [u8]) -> Status {
+        if let Err(e) = self.wait_not_busy(5000) {
+            return e;
+        }
+        self.select(slave, 0);
+        port::outb(self.base + ERROR, 0); // PIO
+        let limit = out.len().min(0xFFFE);
+        port::outb(self.base + LBA1, limit as u8);
+        port::outb(self.base + LBA2, (limit >> 8) as u8);
+        port::outb(self.base + COMMAND, CMD_PACKET);
+        self.delay();
+        if let Err(e) = self.wait_drq() {
+            return e;
+        }
+        let mut pkt = [0u16; 6];
+        for i in 0..6 {
+            pkt[i] = u16::from_le_bytes([cdb[i * 2], cdb[i * 2 + 1]]);
+        }
+        port::outsw(self.base + DATA, &pkt);
+
+        let mut done = 0usize;
+        while done < out.len() {
+            let st = match self.wait_not_busy(10_000) {
+                Ok(s) => s,
+                Err(e) => return e,
+            };
+            if st & (ERR | DF) != 0 {
+                return E_IO;
+            }
+            if st & DRQ == 0 {
+                break;
+            }
+            let chunk = ((port::inb(self.base + LBA2) as usize) << 8) | port::inb(self.base + LBA1) as usize;
+            if chunk == 0 {
+                return E_IO;
+            }
+            let words_n = chunk.div_ceil(2);
+            let mut tmp = [0u16; 1024];
+            let mut left = words_n;
+            while left > 0 {
+                let take = left.min(tmp.len());
+                port::insw(self.base + DATA, &mut tmp[..take]);
+                for &w in &tmp[..take] {
+                    if done < out.len() {
+                        out[done] = w as u8;
+                        done += 1;
+                    }
+                    if done < out.len() {
+                        out[done] = (w >> 8) as u8;
+                        done += 1;
+                    }
+                }
+                left -= take;
+            }
+        }
+        OK
     }
 }
 
@@ -297,6 +377,35 @@ impl Disk {
             return E_INVAL;
         }
         let ch = self.channel.lock();
+        if self.atapi {
+            if write {
+                return E_INVAL;
+            }
+            for i in 0..count {
+                let blk = (lba + i as u64) as u32;
+                let cdb = [
+                    0x28, // READ(10)
+                    0,
+                    (blk >> 24) as u8,
+                    (blk >> 16) as u8,
+                    (blk >> 8) as u8,
+                    blk as u8,
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                ];
+                // SAFETY: caller passes a buffer of `count` 2048-byte sectors.
+                let slice = unsafe { core::slice::from_raw_parts_mut(buf.add(i as usize * ATAPI_SECTOR), ATAPI_SECTOR) };
+                let st = ch.packet_read(self.slave, &cdb, slice);
+                if st != OK {
+                    return st;
+                }
+            }
+            return OK;
+        }
         if let Some(bm) = ch.bm.as_ref().filter(|_| self.dma.load(Ordering::Relaxed)) {
             let st = self.transfer_dma(&ch, bm, lba, count, buf, write);
             if st == OK {
@@ -438,7 +547,7 @@ struct Controller {
 unsafe extern "C" fn suspend(ctx: *mut c_void) -> Status {
     // SAFETY: ctx is the Controller registered with the hooks.
     let c = unsafe { &*(ctx as *const Controller) };
-    for d in &c.disks {
+    for d in c.disks.iter().filter(|d| !d.atapi) {
         let ch = d.channel.lock();
         let st = d.flush_locked(&ch);
         if st != OK {
@@ -522,35 +631,71 @@ fn probe(dev: &DeviceInfo) -> Status {
         let channel: &'static Mutex<Channel> = Box::leak(Box::new(Mutex::new(channel)));
         ctl.channels.push(channel);
         for slave in [false, true] {
-            let Some(id) = channel.lock().identify(slave) else { continue };
-            let lba48 = id[83] & (1 << 10) != 0;
-            let sectors = if lba48 {
-                id[100] as u64 | (id[101] as u64) << 16 | (id[102] as u64) << 32 | (id[103] as u64) << 48
-            } else {
-                id[60] as u64 | (id[61] as u64) << 16
-            };
-            if sectors == 0 {
-                continue;
-            }
-            let dma = {
-                let ch = channel.lock();
-                ch.bm.is_some() && ch.set_dma_mode(slave, &id)
-            };
-            justdrv::info!("{} {}: {} MiB, {}", if i == 0 { "primary" } else { "secondary" }, if slave { "slave" } else { "master" }, sectors / 2048, if dma { "DMA" } else { "programmed I/O" });
-            let disk: &'static Disk = Box::leak(Box::new(Disk { channel, slave, lba48, sectors, dma: AtomicBool::new(dma) }));
-            let desc: &'static BlockDesc = Box::leak(Box::new(BlockDesc {
-                ctx: disk as *const Disk as *mut c_void,
-                sector_size: 512,
-                flags: 0,
-                sector_count: sectors,
-                read,
-                write,
-                flush: Some(flush),
-                model: justdrv::model_name(&model(&id)),
-            }));
-            if justdrv::block_register(dev.id, desc) >= 0 {
-                found += 1;
-                ctl.disks.push(disk);
+            let Some(ident) = channel.lock().identify(slave) else { continue };
+            match ident {
+                Identify::Atapi(id) => {
+                    let mut cap = [0u8; 8];
+                    let cap_cdb = [0x25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+                    // The first command after a reset is refused to tell of the reset.
+                    let sectors = if (0..3).any(|_| channel.lock().packet_read(slave, &cap_cdb, &mut cap) == OK) {
+                        let last = u32::from_be_bytes([cap[0], cap[1], cap[2], cap[3]]) as u64;
+                        let blk = u32::from_be_bytes([cap[4], cap[5], cap[6], cap[7]]);
+                        if blk == ATAPI_SECTOR as u32 { last + 1 } else { 0 }
+                    } else {
+                        0
+                    };
+                    if sectors == 0 {
+                        justdrv::info!("{} {}: optical drive, no disc", if i == 0 { "primary" } else { "secondary" }, if slave { "slave" } else { "master" });
+                        continue;
+                    }
+                    justdrv::info!("{} {}: ATAPI optical ({} MiB)", if i == 0 { "primary" } else { "secondary" }, if slave { "slave" } else { "master" }, sectors * 2 / 1024);
+                    let disk: &'static Disk = Box::leak(Box::new(Disk { channel, slave, lba48: false, atapi: true, sectors, dma: AtomicBool::new(false) }));
+                    let desc: &'static BlockDesc = Box::leak(Box::new(BlockDesc {
+                        ctx: disk as *const Disk as *mut c_void,
+                        sector_size: ATAPI_SECTOR as u32,
+                        flags: BLOCK_READONLY,
+                        sector_count: sectors,
+                        read,
+                        write,
+                        flush: None,
+                        model: justdrv::model_name(&model(&id)),
+                    }));
+                    if justdrv::block_register(dev.id, desc) >= 0 {
+                        found += 1;
+                        ctl.disks.push(disk);
+                    }
+                }
+                Identify::Ata(id) => {
+                    let lba48 = id[83] & (1 << 10) != 0;
+                    let sectors = if lba48 {
+                        id[100] as u64 | (id[101] as u64) << 16 | (id[102] as u64) << 32 | (id[103] as u64) << 48
+                    } else {
+                        id[60] as u64 | (id[61] as u64) << 16
+                    };
+                    if sectors == 0 {
+                        continue;
+                    }
+                    let dma = {
+                        let ch = channel.lock();
+                        ch.bm.is_some() && ch.set_dma_mode(slave, &id)
+                    };
+                    justdrv::info!("{} {}: {} MiB, {}", if i == 0 { "primary" } else { "secondary" }, if slave { "slave" } else { "master" }, sectors / 2048, if dma { "DMA" } else { "programmed I/O" });
+                    let disk: &'static Disk = Box::leak(Box::new(Disk { channel, slave, lba48, atapi: false, sectors, dma: AtomicBool::new(dma) }));
+                    let desc: &'static BlockDesc = Box::leak(Box::new(BlockDesc {
+                        ctx: disk as *const Disk as *mut c_void,
+                        sector_size: 512,
+                        flags: 0,
+                        sector_count: sectors,
+                        read,
+                        write,
+                        flush: Some(flush),
+                        model: justdrv::model_name(&model(&id)),
+                    }));
+                    if justdrv::block_register(dev.id, desc) >= 0 {
+                        found += 1;
+                        ctl.disks.push(disk);
+                    }
+                }
             }
         }
     }

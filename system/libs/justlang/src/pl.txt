@@ -7909,3 +7909,239 @@ Listopad
 
 @month11
 Grudzień
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} instaluje się stąd, z wydań na GitHubie.
+
+Scarico {} di {}…
+Pobieranie {} z {}…
+
+Aspetto l'altra installazione…
+Czekam na inną instalację…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} instaluje się stąd, z wydań na GitHubie
+
+Chiavetta: formato non letto
+Pendrive: nieznany format
+
+La chiavetta non risponde
+Pendrive nie odpowiada
+
+Il computer non è collegato a internet.
+Komputer nie jest połączony z internetem.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Sieć nie odpowiada na wyszukiwanie adresu (DNS).
+
+Non esiste un sito con questo indirizzo.
+Pod tym adresem nie ma żadnej strony.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Bezpieczne połączenie nie powiodło się. Sprawdź też datę i godzinę.
+
+È uscito justOS {}: si installa da Info sistema.
+Wyszedł justOS {}: zainstaluj go w O tym komputerze.
+
+{}: in uso dal sistema
+{}: używany przez system
+
+Conferma MBR
+Potwierdź MBR
+
+Conferma
+Potwierdź
+
+Formatta
+Formatuj
+
+Inizializza MBR
+Zainicjuj MBR
+
+Verifica
+Sprawdź
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Uwaga: wszystkie dane na tym dysku zostaną usunięte (tablica MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Uwaga: wszystkie dane na tym dysku zostaną usunięte (nowy wolumin JustFS).
+
+Impossibile smontare: {}
+Nie można odmontować: {}
+
+{}: MBR creata e formattata ({}:)
+{}: utworzono MBR i sformatowano ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: utworzono MBR, formatowanie nieudane ({})
+
+{}: tabella MBR creata
+{}: utworzono tablicę MBR
+
+{}: disco azzerato e montato come {}:
+{}: dysk wyczyszczony i zamontowany jako {}:
+
+{}: formattazione fallita ({})
+{}: formatowanie nieudane ({})
+
+{}: nessun problema trovato
+{}: nie znaleziono problemów
+
+{}: {} problemi trovati
+{}: znalezione problemy: {}
+
+{}: verifica non riuscita ({})
+{}: sprawdzanie nieudane ({})
+
+{}: ottimizzati {}
+{}: zoptymalizowano {}
+
+{}: TRIM non supportato
+{}: TRIM nieobsługiwany
+
+{}: TRIM non riuscito ({})
+{}: TRIM nieudany ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Wybrany dysk się zmienił: operację anulowano.
+
+Intro di avvio
+Intro przy starcie
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Ekran startowy justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klasyczne
+
+Minimale
+Minimalne
+
+Logo
+Logo
+
+1 min
+1 min
+
+3 min
+3 min
+
+10 min
+10 min
+
+30 min
+30 min
+
+1 ora
+1 godz.
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Wyłącza ekran i usypia komputer po okresie bezczynności, z osobnymi czasami na baterii i na zasilaniu.
+
+Alimentatore collegato
+Ładowarka podłączona
+
+A batteria
+Na baterii
+
+Rete elettrica
+Zasilanie sieciowe
+
+Stato attuale del computer
+Bieżący stan zasilania
+
+In scarica
+Rozładowywanie
+
+Carica
+Naładowana
+
+Batteria interna
+Bateria wewnętrzna
+
+Salute batteria
+Kondycja baterii
+
+Capacità massima rispetto al nuovo
+Maksymalna pojemność w porównaniu z nową
+
+Spegni schermo (batteria)
+Wyłącz ekran (bateria)
+
+Senza attività a batteria
+Przy bezczynności na baterii
+
+Sospendi (batteria)
+Uśpij (bateria)
+
+Mette il computer in sospensione
+Usypia komputer
+
+Spegni schermo (corrente)
+Wyłącz ekran (zasilacz)
+
+Senza attività collegato alla rete
+Przy bezczynności na zasilaniu
+
+Sospendi (corrente)
+Uśpij (zasilacz)
+
+Ripristina le impostazioni
+Przywróć ustawienia
+
+Inizializza justOS
+Wymaż justOS
+
+Cancella e riavvia
+Wymaż i uruchom ponownie
+
+Inizializza
+Wymaż
+
+File, app e reti restano
+Pliki, aplikacje i sieci zostają
+
+Cancella file, app installate, reti e impostazioni
+Usuwa pliki, zainstalowane aplikacje, sieci i ustawienia
+
+Non si può annullare: premi ancora
+Tego nie można cofnąć: naciśnij ponownie
+
+Premi ancora per confermare
+Naciśnij ponownie, aby potwierdzić
+
+Aggiornamento sulla chiavetta
+Aktualizacja na pendrivie
+
+Torna a {}
+Wróć do {}
+
+Batteria {}%
+Bateria {}%
+
+justOS {} è cambiato
+justOS {} się zmienił
+
+questo computer non è partito da un disco con le due copie del sistema
+ten komputer nie uruchomił się z dysku z dwiema kopiami systemu
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+przy włączonym bezpiecznym rozruchu tę wersję instaluje się z pendrive'a
+
+la release {} non ha i file per aggiornare da qui
+wydanie {} nie ma plików do aktualizacji stąd
+
+{}: il download non è riuscito ({})
+{}: pobieranie nieudane ({})
+
+{} non corrisponde alla somma della release
+{} nie zgadza się z sumą kontrolną wydania
+
+l'archivio dei file è danneggiato
+archiwum plików jest uszkodzone
+
+non riesco a salvare {}: {}
+nie można zapisać {}: {}

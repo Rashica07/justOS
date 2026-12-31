@@ -283,6 +283,10 @@ impl App for WlWindow {
         Action::None
     }
 
+    fn takes_keys(&self) -> bool {
+        true
+    }
+
     fn scroll(&mut self, lines: i32) -> bool {
         self.push(wb::EV_SCROLL, lines as i64 as u64, 0);
         false

@@ -7909,3 +7909,239 @@ Listopad
 
 @month11
 Prosinec
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} se instaluje odsud, z vydání na GitHubu.
+
+Scarico {} di {}…
+Stahování {} z {}…
+
+Aspetto l'altra installazione…
+Čeká se na jinou instalaci…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} se instaluje odsud, z vydání na GitHubu
+
+Chiavetta: formato non letto
+USB flash disk: neznámý formát
+
+La chiavetta non risponde
+USB flash disk neodpovídá
+
+Il computer non è collegato a internet.
+Počítač není připojen k internetu.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Síť neodpovídá při hledání adresy (DNS).
+
+Non esiste un sito con questo indirizzo.
+Na této adrese žádný web není.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Zabezpečené připojení selhalo. Zkontrolujte i datum a čas.
+
+È uscito justOS {}: si installa da Info sistema.
+Vyšel justOS {}: nainstalujete ho v O tomto počítači.
+
+{}: in uso dal sistema
+{}: používá ho systém
+
+Conferma MBR
+Potvrdit MBR
+
+Conferma
+Potvrdit
+
+Formatta
+Formátovat
+
+Inizializza MBR
+Inicializovat MBR
+
+Verifica
+Zkontrolovat
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Upozornění: všechna data na tomto disku budou smazána (tabulka MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Upozornění: všechna data na tomto disku budou smazána (nový svazek JustFS).
+
+Impossibile smontare: {}
+Nelze odpojit: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR vytvořen a naformátován ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR vytvořen, formátování selhalo ({})
+
+{}: tabella MBR creata
+{}: tabulka MBR vytvořena
+
+{}: disco azzerato e montato come {}:
+{}: disk vymazán a připojen jako {}:
+
+{}: formattazione fallita ({})
+{}: formátování selhalo ({})
+
+{}: nessun problema trovato
+{}: nenalezeny žádné problémy
+
+{}: {} problemi trovati
+{}: nalezené problémy: {}
+
+{}: verifica non riuscita ({})
+{}: kontrola selhala ({})
+
+{}: ottimizzati {}
+{}: TRIM proveden: {}
+
+{}: TRIM non supportato
+{}: TRIM není podporován
+
+{}: TRIM non riuscito ({})
+{}: TRIM selhal ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Vybraný disk se změnil: operace zrušena.
+
+Intro di avvio
+Úvod při spuštění
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Úvodní obrazovka justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klasický
+
+Minimale
+Minimalistický
+
+Logo
+Logo
+
+1 min
+1 min
+
+3 min
+3 min
+
+10 min
+10 min
+
+30 min
+30 min
+
+1 ora
+1 hodina
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Po nečinnosti vypne obrazovku a uspí počítač, se samostatnými časy pro baterii a napájení ze sítě.
+
+Alimentatore collegato
+Napájecí adaptér připojen
+
+A batteria
+Na baterii
+
+Rete elettrica
+Elektrická síť
+
+Stato attuale del computer
+Aktuální stav napájení
+
+In scarica
+Vybíjí se
+
+Carica
+Nabitá
+
+Batteria interna
+Vnitřní baterie
+
+Salute batteria
+Kondice baterie
+
+Capacità massima rispetto al nuovo
+Maximální kapacita oproti nové
+
+Spegni schermo (batteria)
+Vypnout obrazovku (baterie)
+
+Senza attività a batteria
+Při nečinnosti na baterii
+
+Sospendi (batteria)
+Uspat (baterie)
+
+Mette il computer in sospensione
+Uspí počítač
+
+Spegni schermo (corrente)
+Vypnout obrazovku (síť)
+
+Senza attività collegato alla rete
+Při nečinnosti na napájení ze sítě
+
+Sospendi (corrente)
+Uspat (síť)
+
+Ripristina le impostazioni
+Obnovit výchozí nastavení
+
+Inizializza justOS
+Vymazat justOS
+
+Cancella e riavvia
+Vymazat a restartovat
+
+Inizializza
+Vymazat
+
+File, app e reti restano
+Soubory, aplikace a sítě zůstanou
+
+Cancella file, app installate, reti e impostazioni
+Smaže soubory, nainstalované aplikace, sítě a nastavení
+
+Non si può annullare: premi ancora
+Nelze vrátit zpět: stiskněte znovu
+
+Premi ancora per confermare
+Potvrďte dalším stisknutím
+
+Aggiornamento sulla chiavetta
+Aktualizace na flash disku
+
+Torna a {}
+Vrátit se na {}
+
+Batteria {}%
+Baterie {}%
+
+justOS {} è cambiato
+justOS {} se změnil
+
+questo computer non è partito da un disco con le due copie del sistema
+tento počítač nenastartoval z disku se dvěma kopiemi systému
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+se zapnutým Secure Boot se tato verze instaluje z USB flash disku
+
+la release {} non ha i file per aggiornare da qui
+vydání {} nemá soubory pro aktualizaci odsud
+
+{}: il download non è riuscito ({})
+{}: stahování selhalo ({})
+
+{} non corrisponde alla somma della release
+{} neodpovídá kontrolnímu součtu vydání
+
+l'archivio dei file è danneggiato
+archiv souborů je poškozený
+
+non riesco a salvare {}: {}
+nelze uložit {}: {}

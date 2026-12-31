@@ -11,7 +11,10 @@ on:
       tag:
         description: "Tag of the release (made on the chosen branch if it does not exist)"
         required: true
-        default: "v0.23.0"
+        default: "v1.0.0-beta"
+      at:
+        description: "When it comes out, within 5 hours and a half (2027-01-01T00:00:00+01:00); empty: at once"
+        default: ""
 
 permissions:
   contents: write
@@ -71,7 +74,11 @@ jobs:
             echo "::error::justos-img.zip is $size bytes: over the 2 GiB a release file may have"
             exit 1
           fi
-          (cd dist && sha256sum justos.iso justos-img.zip > SHA256SUMS)
+          # What an installed justOS updates itself from.
+          v=$(sed -n 's/^version = "\(.*\)"/\1/p' system/Cargo.toml | head -1)
+          make "build/justos-$v.slot"
+          scripts/pack-update.sh "$v" build/liveroot-nowine "build/justos-$v.slot" dist
+          (cd dist && sha256sum justos.iso justos-img.zip justos-*.slot justos-*-files.tar.gz > SHA256SUMS)
           ls -l dist
 
       # What the signed index of updates is made from: the system slot and
@@ -79,7 +86,6 @@ jobs:
       # published from a computer that has it (scripts/sign-updates.sh).
       - name: Updates (unsigned)
         run: |
-          make "build/justos-$(sed -n 's/^version = "\(.*\)"/\1/p' system/Cargo.toml | head -1).slot"
           mkdir -p upd/live-root
           cp -r build/liveroot-nowine/store upd/live-root/store
           cp build/justos-*.slot upd/
@@ -95,10 +101,35 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.inputs.tag || github.ref_name }}
+          AT: ${{ github.event.inputs.at }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/* --clobber
           else
-            gh release create "$TAG" dist/* --target "$GITHUB_SHA" \
+            # With a time, a draft: nobody sees it until the job below.
+            gh release create "$TAG" dist/* ${AT:+--draft} --target "$GITHUB_SHA" \
               --title "justOS $TAG" --notes-file .github/release-notes.md
           fi
+
+  # A release made ahead comes out by itself at its time.
+  publish:
+    needs: release
+    if: github.event.inputs.at != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - name: Wait, then publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.inputs.tag }}
+          AT: ${{ github.event.inputs.at }}
+        run: |
+          left=$(( $(date -d "$AT" +%s) - $(date +%s) ))
+          echo "$TAG comes out in $left seconds"
+          if [ "$left" -gt 0 ]; then sleep "$left"; fi
+          for i in 1 2 3 4 5; do
+            gh release edit "$TAG" --draft=false --latest && exit 0
+            sleep 10
+          done
+          exit 1

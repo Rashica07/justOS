@@ -7871,3 +7871,239 @@ Proveu les aplicacions de justOS\nTrieu un fons de pantalla a Paràmetres\n[x] E
 
 @notes welcome
 Us donem la benvinguda a Notes\n\nEscriviu aquí les vostres idees: la primera línia serà el títol i tot es desa sol.\n\nAlgunes dreceres:\n• Ctrl+N una nota nova\n• Ctrl+F cerca a totes les notes\n• Ctrl+L una llista amb pics\n• Ctrl+P fixa la nota a dalt\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} s'instal·la des d'aquí, des de les versions publicades a GitHub.
+
+Scarico {} di {}…
+S'està baixant {} de {}…
+
+Aspetto l'altra installazione…
+S'està esperant l'altra instal·lació…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} s'instal·la des d'aquí, des de les versions publicades a GitHub
+
+Chiavetta: formato non letto
+Memòria USB: format desconegut
+
+La chiavetta non risponde
+La memòria USB no respon
+
+Il computer non è collegato a internet.
+L'ordinador no està connectat a Internet.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+La xarxa no respon en cercar l'adreça (DNS).
+
+Non esiste un sito con questo indirizzo.
+No hi ha cap lloc web en aquesta adreça.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+La connexió segura ha fallat. Comproveu també la data i l'hora.
+
+È uscito justOS {}: si installa da Info sistema.
+Ja ha sortit justOS {}: instal·leu-lo des de Quant a aquest ordinador.
+
+{}: in uso dal sistema
+{}: en ús pel sistema
+
+Conferma MBR
+Confirma l'MBR
+
+Conferma
+Confirma
+
+Formatta
+Formata
+
+Inizializza MBR
+Inicialitza l'MBR
+
+Verifica
+Verifica
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Atenció: s'esborraran totes les dades del disc (taula MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Atenció: s'esborraran totes les dades del disc (volum JustFS nou).
+
+Impossibile smontare: {}
+No s'ha pogut desmuntar: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR creat i formatat ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR creat, el formatatge ha fallat ({})
+
+{}: tabella MBR creata
+{}: taula MBR creada
+
+{}: disco azzerato e montato come {}:
+{}: disc esborrat i muntat com a {}:
+
+{}: formattazione fallita ({})
+{}: el formatatge ha fallat ({})
+
+{}: nessun problema trovato
+{}: no s'ha trobat cap problema
+
+{}: {} problemi trovati
+{}: {} problemes trobats
+
+{}: verifica non riuscita ({})
+{}: la verificació ha fallat ({})
+
+{}: ottimizzati {}
+{}: {} optimitzats
+
+{}: TRIM non supportato
+{}: TRIM no compatible
+
+{}: TRIM non riuscito ({})
+{}: el TRIM ha fallat ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+El disc seleccionat ha canviat: operació cancel·lada.
+
+Intro di avvio
+Introducció d'arrencada
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Pantalla d'inici de justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Clàssica
+
+Minimale
+Minimalista
+
+Logo
+Logotip
+
+1 min
+1 min
+
+3 min
+3 min
+
+10 min
+10 min
+
+30 min
+30 min
+
+1 ora
+1 hora
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Apaga la pantalla i suspèn l'ordinador després d'un temps d'inactivitat, amb temps separats amb bateria i endollat.
+
+Alimentatore collegato
+Adaptador de corrent connectat
+
+A batteria
+Amb bateria
+
+Rete elettrica
+Xarxa elèctrica
+
+Stato attuale del computer
+Estat actual de l'alimentació
+
+In scarica
+S'està descarregant
+
+Carica
+Carregada
+
+Batteria interna
+Bateria interna
+
+Salute batteria
+Salut de la bateria
+
+Capacità massima rispetto al nuovo
+Capacitat màxima respecte a la nova
+
+Spegni schermo (batteria)
+Apaga la pantalla (bateria)
+
+Senza attività a batteria
+Sense activitat amb bateria
+
+Sospendi (batteria)
+Suspèn (bateria)
+
+Mette il computer in sospensione
+Suspèn l'ordinador
+
+Spegni schermo (corrente)
+Apaga la pantalla (corrent)
+
+Senza attività collegato alla rete
+Sense activitat endollat
+
+Sospendi (corrente)
+Suspèn (corrent)
+
+Ripristina le impostazioni
+Restableix els paràmetres
+
+Inizializza justOS
+Esborra justOS
+
+Cancella e riavvia
+Esborra i reinicia
+
+Inizializza
+Esborra
+
+File, app e reti restano
+Es conserven els fitxers, les aplicacions i les xarxes
+
+Cancella file, app installate, reti e impostazioni
+Esborra fitxers, aplicacions instal·lades, xarxes i paràmetres
+
+Non si può annullare: premi ancora
+Això no es pot desfer: premeu de nou
+
+Premi ancora per confermare
+Premeu de nou per confirmar
+
+Aggiornamento sulla chiavetta
+Actualització a la memòria USB
+
+Torna a {}
+Torna a {}
+
+Batteria {}%
+Bateria {}%
+
+justOS {} è cambiato
+justOS {} ha canviat
+
+questo computer non è partito da un disco con le due copie del sistema
+aquest ordinador no ha arrencat des d'un disc amb les dues còpies del sistema
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+amb l'arrencada segura activada, aquesta versió s'instal·la des d'una memòria USB
+
+la release {} non ha i file per aggiornare da qui
+la versió {} no té fitxers per actualitzar des d'aquí
+
+{}: il download non è riuscito ({})
+{}: la baixada ha fallat ({})
+
+{} non corrisponde alla somma della release
+{} no coincideix amb la suma de verificació de la versió
+
+l'archivio dei file è danneggiato
+l'arxiu de fitxers està malmès
+
+non riesco a salvare {}: {}
+no es pot desar {}: {}

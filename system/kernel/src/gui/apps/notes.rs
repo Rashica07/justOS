@@ -814,7 +814,10 @@ impl App for Notes {
                     return Action::None;
                 }
                 _ => {
-                    ui::edit_text(&mut self.search, &ev, 60);
+                    if ui::edit_text(&mut self.search, &ev, 60) {
+                        self.scroll = 0;
+                        self.light();
+                    }
                 }
             }
             return Action::Redraw;

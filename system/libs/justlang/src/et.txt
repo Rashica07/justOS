@@ -7871,3 +7871,239 @@ Proovi justOS-i rakendusi\nVali seadetes taustapilt\n[x] Käivita justOS\n
 
 @notes welcome
 Tere tulemast Märkmetesse\n\nKirjuta siia oma mõtted: esimene rida saab pealkirjaks ja kõik salvestub ise.\n\nMõned kiirklahvid:\n• Ctrl+N uus märge\n• Ctrl+F otsi kõigist märkmetest\n• Ctrl+L täpploend\n• Ctrl+P kinnita märge üles\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} installitakse siit, GitHubi väljalasetest.
+
+Scarico {} di {}…
+Allalaadimine: {} / {}…
+
+Aspetto l'altra installazione…
+Ootan teist installimist…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} installitakse siit, GitHubi väljalasetest
+
+Chiavetta: formato non letto
+USB-pulk: tundmatu vorming
+
+La chiavetta non risponde
+USB-pulk ei vasta
+
+Il computer non è collegato a internet.
+Arvuti pole internetiga ühendatud.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Võrk ei vasta aadressi otsimisel (DNS).
+
+Non esiste un sito con questo indirizzo.
+Sellel aadressil pole veebisaiti.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Turvaline ühendus nurjus. Kontrolli ka kuupäeva ja kellaaega.
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} on väljas: installi see jaotisest Arvuti teave.
+
+{}: in uso dal sistema
+{}: süsteem kasutab seda
+
+Conferma MBR
+Kinnita MBR
+
+Conferma
+Kinnita
+
+Formatta
+Vorminda
+
+Inizializza MBR
+Initsialiseeri MBR
+
+Verifica
+Kontrolli
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Hoiatus: kõik andmed sellel kettal kustutatakse (MBR-tabel + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Hoiatus: kõik andmed sellel kettal kustutatakse (uus JustFS-köide).
+
+Impossibile smontare: {}
+Lahutamine nurjus: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR loodud ja vormindatud ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR loodud, vormindamine nurjus ({})
+
+{}: tabella MBR creata
+{}: MBR-tabel loodud
+
+{}: disco azzerato e montato come {}:
+{}: ketas kustutatud ja ühendatud kui {}:
+
+{}: formattazione fallita ({})
+{}: vormindamine nurjus ({})
+
+{}: nessun problema trovato
+{}: probleeme ei leitud
+
+{}: {} problemi trovati
+{}: leitud probleeme: {}
+
+{}: verifica non riuscita ({})
+{}: kontroll nurjus ({})
+
+{}: ottimizzati {}
+{}: TRIM-iga vabastatud {}
+
+{}: TRIM non supportato
+{}: TRIM pole toetatud
+
+{}: TRIM non riuscito ({})
+{}: TRIM nurjus ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Valitud ketas muutus: toiming tühistati.
+
+Intro di avvio
+Käivituse intro
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOS-i avakuva (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klassikaline
+
+Minimale
+Minimaalne
+
+Logo
+Logo
+
+1 min
+1 min
+
+3 min
+3 min
+
+10 min
+10 min
+
+30 min
+30 min
+
+1 ora
+1 tund
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Lülitab jõudeoleku järel kuvari välja ja paneb arvuti unerežiimi, eraldi aegadega akutoitel ja vooluvõrgus.
+
+Alimentatore collegato
+Toiteadapter ühendatud
+
+A batteria
+Akutoitel
+
+Rete elettrica
+Võrgutoide
+
+Stato attuale del computer
+Praegune toiteolek
+
+In scarica
+Tühjeneb
+
+Carica
+Laetud
+
+Batteria interna
+Siseaku
+
+Salute batteria
+Aku seisukord
+
+Capacità massima rispetto al nuovo
+Maksimaalne mahtuvus võrreldes uuega
+
+Spegni schermo (batteria)
+Lülita kuvar välja (aku)
+
+Senza attività a batteria
+Jõudeolekus akutoitel
+
+Sospendi (batteria)
+Unerežiim (aku)
+
+Mette il computer in sospensione
+Paneb arvuti unerežiimi
+
+Spegni schermo (corrente)
+Lülita kuvar välja (võrgutoide)
+
+Senza attività collegato alla rete
+Jõudeolekus võrgutoitel
+
+Sospendi (corrente)
+Unerežiim (võrgutoide)
+
+Ripristina le impostazioni
+Lähtesta seaded
+
+Inizializza justOS
+Kustuta justOS
+
+Cancella e riavvia
+Kustuta ja taaskäivita
+
+Inizializza
+Kustuta
+
+File, app e reti restano
+Failid, rakendused ja võrgud jäävad alles
+
+Cancella file, app installate, reti e impostazioni
+Kustutab failid, installitud rakendused, võrgud ja seaded
+
+Non si può annullare: premi ancora
+Seda ei saa tagasi võtta: vajuta uuesti
+
+Premi ancora per confermare
+Kinnitamiseks vajuta uuesti
+
+Aggiornamento sulla chiavetta
+Uuendus USB-pulgal
+
+Torna a {}
+Tagasi: {}
+
+Batteria {}%
+Aku {}%
+
+justOS {} è cambiato
+justOS {} on muutunud
+
+questo computer non è partito da un disco con le due copie del sistema
+see arvuti ei käivitunud kahe süsteemikoopiaga kettalt
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+turvalise alglaadimise korral installitakse see versioon USB-pulgalt
+
+la release {} non ha i file per aggiornare da qui
+väljalaskel {} pole faile siit uuendamiseks
+
+{}: il download non è riuscito ({})
+{}: allalaadimine nurjus ({})
+
+{} non corrisponde alla somma della release
+{} ei vasta väljalaske kontrollsummale
+
+l'archivio dei file è danneggiato
+failiarhiiv on rikutud
+
+non riesco a salvare {}: {}
+ei saa salvestada {}: {}

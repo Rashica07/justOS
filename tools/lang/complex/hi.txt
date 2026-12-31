@@ -1,0 +1,7939 @@
+# hi: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+इस कंप्यूटर का खाता
+
+Utente
+उपयोगकर्ता
+
+Togli dalla scrivania
+डेस्कटॉप से हटाएँ
+
+Aggiungi alla scrivania
+डेस्कटॉप पर जोड़ें
+
+Impostazioni di sistema…
+सिस्टम सेटिंग्स…
+
+Schermata
+स्क्रीनशॉट
+
+Blocca schermo
+स्क्रीन लॉक करें
+
+Sospendi
+स्लीप
+
+Rilascia qui
+यहाँ छोड़ें
+
+Con JustOS Link
+JustOS Link के साथ
+
+Zip accanto al file
+फ़ाइल के पास Zip करें
+
+Negli appunti
+क्लिपबोर्ड पर
+
+Cerca negli appunti
+क्लिपबोर्ड खोजें
+
+Quello che copi resta qui, anche dal telefono con Link.
+आप जो कॉपी करते हैं वह यहाँ रहता है, Link से फ़ोन पर कॉपी किया हुआ भी।
+
+Prova con altre parole.
+दूसरे शब्द आज़माएँ।
+
+Invio incolla · Canc toglie · in sync con Link
+Enter से पेस्ट · Del से हटाएँ · Link से सिंक
+
+Sulla scrivania
+डेस्कटॉप पर
+
+Suggerite
+सुझाव
+
+Nessun risultato per “{}”
+“{}” के लिए कोई परिणाम नहीं
+
+Notifiche
+सूचनाएँ
+
+Notifica silenziata
+सूचना म्यूट की गई
+
+premi un tasto per sbloccare
+अनलॉक करने के लिए कोई कुंजी दबाएँ
+
+premi un tasto per entrare
+साइन इन करने के लिए कोई कुंजी दबाएँ
+
+Bentornato
+वापसी पर स्वागत है
+
+Password errata
+गलत पासवर्ड
+
+Scrivi la password
+अपना पासवर्ड डालें
+
+Non connesso
+कनेक्ट नहीं
+
+Nessun adattatore
+कोई अडैप्टर नहीं
+
+Disattivato
+बंद
+
+Attivo
+चालू
+
+Non disturbare
+परेशान न करें
+
+Nessuna musica
+कोई संगीत नहीं
+
+Apri Musica
+संगीत खोलें
+
+Riavvia
+रीस्टार्ट
+
+Spegni
+शट डाउन
+
+In carica
+चार्ज हो रही है
+
+Carica bassa
+बैटरी कम है
+
+Batteria
+बैटरी
+
+Alimentazione
+पावर
+
+Corrente
+प्लग लगा है
+
+Nessuna batteria
+कोई बैटरी नहीं
+
+Programmi aperti · metti in pausa quelli che non usi
+खुले प्रोग्राम · जो इस्तेमाल में नहीं उन्हें रोकें
+
+Nessun programma in esecuzione
+कोई प्रोग्राम नहीं चल रहा
+
+Le app di sistema non si mettono in pausa.
+सिस्टम ऐप्स रोके नहीं जा सकते।
+
+Gestione attività…
+टास्क मैनेजर…
+
+Nessuna notifica
+कोई सूचना नहीं
+
+Le notifiche che arrivano restano qui.
+आने वाली सूचनाएँ यहाँ रहती हैं।
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (और के लिए स्क्रॉल करें)
+
+Reti disponibili
+उपलब्ध नेटवर्क
+
+Nessuna rete trovata
+कोई नेटवर्क नहीं मिला
+
+Il Bluetooth è disattivato
+Bluetooth बंद है
+
+Nessun dispositivo
+कोई डिवाइस नहीं
+
+Impostazioni Wi-Fi…
+Wi-Fi सेटिंग्स…
+
+Impostazioni Bluetooth…
+Bluetooth सेटिंग्स…
+
+Spegnere il computer?
+कंप्यूटर बंद करें?
+
+Le app aperte verranno chiuse.
+खुले ऐप्स बंद हो जाएँगे।
+
+Windows non è pronto
+Windows तैयार नहीं है
+
+{} si apre da solo
+{} अपने आप खुलेगा
+
+Calcolo il tempo che manca…
+बचा समय आँका जा रहा है…
+
+Riprova
+फिर कोशिश करें
+
+Da {}
+{} से
+
+Installata
+इंस्टॉल हो चुका
+
+Download in corso
+डाउनलोड हो रहा है
+
+Solo questa volta
+सिर्फ़ इस बार
+
+Ancora
+दोबारा
+
+Trascina per scegliere un'area · Esc per uscire
+क्षेत्र चुनने के लिए खींचें · बाहर आने के लिए Esc
+
+Fai clic su una finestra · Esc per uscire
+किसी विंडो पर क्लिक करें · बाहर आने के लिए Esc
+
+Fai clic per catturare lo schermo · Esc per uscire
+स्क्रीन कैप्चर करने के लिए क्लिक करें · बाहर आने के लिए Esc
+
+Ritaglio salvato
+स्निप सहेजा गया
+
+Ritaglio non salvato
+स्निप सहेजा नहीं गया
+
+Batteria al {}%
+बैटरी {}% पर
+
+Collega l'alimentatore
+चार्जर लगाएँ
+
+Pronti da installare
+इंस्टॉल के लिए तैयार
+
+Disco quasi pieno
+डिस्क लगभग भर गई
+
+Connesso
+कनेक्टेड
+
+Aggiungi widget
+विजेट जोड़ें
+
+Fine
+हो गया
+
+Widget
+विजेट
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+डेस्कटॉप पर और जगह नहीं है: कोई विजेट हटाएँ या उसे छोटा करें।
+
+Non si può espellere: qualcosa la sta usando.
+निकाल नहीं सकते: कोई चीज़ इसका उपयोग कर रही है।
+
+Buongiorno
+सुप्रभात
+
+Buon pomeriggio
+नमस्कार
+
+Buonasera
+शुभ संध्या
+
+Buonanotte
+शुभ रात्रि
+
+Prossimi eventi
+आने वाले इवेंट
+
+Nessun evento questa settimana
+इस हफ़्ते कोई इवेंट नहीं
+
+Memoria {} su {}
+मेमोरी {} / {}
+
+Acceso da {} h {} min
+{} घं {} मि से चालू
+
+Con la batteria
+बैटरी पर
+
+Collegata all'alimentatore
+प्लग लगा है
+
+Quasi scarica
+लगभग खाली
+
+Carica sufficiente
+चार्ज ठीक है
+
+Alimentazione di rete
+मेन पावर
+
+Spazio
+स्टोरेज
+
+Niente in riproduzione
+कुछ नहीं बज रहा
+
+Aggiungi un widget
+विजेट जोड़ें
+
+Clic per aggiungerlo
+जोड़ने के लिए क्लिक करें
+
+Sulla scrivania ci sono già tutti.
+सभी पहले से डेस्कटॉप पर हैं।
+
+Applicazioni
+ऐप्लिकेशन
+
+Non installato: {}
+इंस्टॉल नहीं: {}
+
+Nessuna app può aprire questo tipo di file.
+इस तरह की फ़ाइल कोई ऐप नहीं खोल सकता।
+
+Non si è potuto avviare: {}
+शुरू नहीं हो सका: {}
+
+«{}» si è chiuso per un errore.
+“{}” एक त्रुटि के कारण बंद हो गया।
+
+Non si è avviato.
+यह शुरू नहीं हुआ।
+
+non trovo la voce di avvio di Windows
+Windows की बूट प्रविष्टि नहीं मिली
+
+Non riesco a riavviare in Windows
+Windows में रीस्टार्ट नहीं हो सकता
+
+Schermata salvata
+स्क्रीनशॉट सहेजा गया
+
+Schermata non salvata
+स्क्रीनशॉट सहेजा नहीं गया
+
+Svuota cestino
+रद्दी खाली करें
+
+Mostra
+दिखाएँ
+
+Nuova finestra
+नई विंडो
+
+Rimuovi dal dock
+डॉक से हटाएँ
+
+Mantieni nel dock
+डॉक में रखें
+
+Impostazioni del dock…
+डॉक सेटिंग्स…
+
+Il Cestino è già vuoto.
+रद्दी पहले से खाली है।
+
+Cestino svuotato
+रद्दी खाली की गई
+
+Cestino non svuotato
+रद्दी खाली नहीं हुई
+
+Esci da schermo intero
+पूर्ण स्क्रीन से बाहर आएँ
+
+Schermo intero
+पूर्ण स्क्रीन
+
+Riduci nel dock\tJust+M
+डॉक में छोटा करें\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+कीबोर्ड शॉर्टकट\tJust+K
+
+Chiudi la finestra\tJust+W
+विंडो बंद करें\tJust+W
+
+Chiudi l'app\tJust+Q
+ऐप बंद करें\tJust+Q
+
+Non apre {}.
+{} नहीं खुल सकता।
+
+Nessuna finestra su questo desktop
+इस डेस्कटॉप पर कोई विंडो नहीं
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+चुनने के लिए विंडो पर क्लिक करें · ले जाने के लिए किसी डेस्कटॉप पर खींचें · बाहर आने के लिए Esc
+
+Nascondi i widget
+विजेट छिपाएँ
+
+Mostra i widget
+विजेट दिखाएँ
+
+Cambia sfondo
+वॉलपेपर बदलें
+
+Impostazioni Schermo…
+डिस्प्ले सेटिंग्स…
+
+Info su justOS
+justOS के बारे में
+
+Apri «Da Windows a justOS» con Just+Spazio
+Just+Space से “Windows से justOS” खोलें
+
+Finestra
+विंडो
+
+Chiudi l'app
+ऐप बंद करें
+
+Riduci nel dock
+डॉक में छोटा करें
+
+Affianca
+टाइल करें
+
+Just+Su, Giù
+Just+ऊपर, नीचे
+
+Il primo menu
+पहला मेनू
+
+Cerca e apri
+खोजें और खोलें
+
+Desktop e finestre
+डेस्कटॉप और विंडो
+
+Finestra successiva
+अगली विंडो
+
+Queste scorciatoie
+ये शॉर्टकट
+
+Blocca
+लॉक करें
+
+Mostra la scrivania
+डेस्कटॉप दिखाएँ
+
+Emoji e simboli
+इमोजी और चिह्न
+
+Cronologia degli appunti
+क्लिपबोर्ड इतिहास
+
+Istantanea dello schermo
+स्क्रीनशॉट
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+देखने के लिए Just दबाए रखें
+
+Saluto
+अभिवादन
+
+Eventi
+इवेंट
+
+Il saluto e la data
+अभिवादन और तारीख
+
+Oggi, o tutto il mese
+आज, या पूरा महीना
+
+Memoria, rete e da quanto è acceso
+मेमोरी, नेटवर्क और चालू रहने का समय
+
+Il brano che suona, con i comandi
+बज रहा गाना, नियंत्रणों के साथ
+
+L'ultima nota
+नवीनतम नोट
+
+Le cose da fare
+आपके करने के काम
+
+La carica della batteria
+बैटरी चार्ज
+
+Lo spazio libero dei dischi
+आपकी डिस्क की खाली जगह
+
+Le app di una cartella del launchpad
+लॉन्चपैड के किसी फ़ोल्डर के ऐप्स
+
+Piccolo
+छोटा
+
+Medio
+मध्यम
+
+Grande
+बड़ा
+
+justOS si è dovuto fermare
+justOS को रुकना पड़ा
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+ऐसी समस्या आई जिसे सिस्टम खुद ठीक नहीं कर सकता।
+
+Spegni e riaccendi il computer.
+कंप्यूटर बंद करके दोबारा चालू करें।
+
+Tramonto
+सूर्यास्त
+
+Notte
+रात
+
+giù
+नीचे
+
+paggiù
+pgdn
+
+Su
+ऊपर
+
+Giù
+नीचे
+
+Sinistra
+बाएँ
+
+Destra
+दाएँ
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} फ़ोल्डर नहीं है
+
+{}: non si può spostare un volume
+{}: वॉल्यूम को स्थानांतरित नहीं किया जा सकता
+
+{} non c'è più
+{} अब नहीं है
+
+{} non può andare dentro sé stessa
+{} अपने ही अंदर नहीं जा सकता
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+नोट्स
+
+Promemoria
+रिमाइंडर
+
+Foto
+फ़ोटो
+
+Negozio
+स्टोर
+
+Impostazioni
+सेटिंग्स
+
+Gestione attività
+टास्क मैनेजर
+
+Terminale
+टर्मिनल
+
+Tastiera su schermo
+ऑन-स्क्रीन कीबोर्ड
+
+Lente d'ingrandimento
+आवर्धक
+
+Strumento di cattura
+स्निपिंग टूल
+
+Registratore di suoni
+साउंड रिकॉर्डर
+
+Da Windows a justOS
+Windows से justOS
+
+Produttività
+उत्पादकता
+
+Multimedia
+मल्टीमीडिया
+
+Giochi
+गेम
+
+Sviluppatori
+डेवलपर
+
+Ufficio
+ऑफ़िस
+
+Creatività
+रचनात्मकता
+
+Internet
+इंटरनेट
+
+Strumenti
+टूल
+
+Altre
+अन्य
+
+Le app per macOS non funzionano su justOS.
+macOS के ऐप justOS पर नहीं चलते।
+
+Si sta avviando: la finestra arriva tra poco.
+शुरू हो रहा है: विंडो जल्द दिखेगी।
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox पहले से खुला है: पता वहीं से खोलें, या उसे बंद करके फिर कोशिश करें।
+
+Serve Firefox per aprire le pagine web.
+वेब पेज खोलने के लिए Firefox चाहिए।
+
+Si avvia con Wine…
+Wine से शुरू हो रहा है…
+
+Wine non è riuscito ad avviarlo.
+Wine इसे शुरू नहीं कर सका।
+
+Un'altra installazione è ancora in corso.
+एक और इंस्टॉलेशन अभी चल रहा है।
+
+L'installazione non è riuscita (codice {}).
+इंस्टॉलेशन विफल रहा (कोड {})।
+
+L'installazione non è partita.
+इंस्टॉलेशन शुरू नहीं हुआ।
+
+Installo «{}»…
+“{}” इंस्टॉल हो रहा है…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+इस Windows फ़ाइल को खोलने के लिए Wine चाहिए, जो इस सिस्टम पर नहीं है।
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+इस तरह का AppImage (पहला, अब पुराना) justOS पर नहीं खुलता।
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+AppImage खोलने के लिए पहले उसे Home के किसी फ़ोल्डर में कॉपी करें।
+
+Si estrae, ci vuole un po'…
+निकाला जा रहा है, इसमें थोड़ा समय लगेगा…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+यह AppImage शुरू नहीं हुआ: justOS को FUSE के बिना Wayland प्रोग्राम चाहिए।
+
+Questo file .desktop non dice quale programma avviare.
+यह .desktop फ़ाइल नहीं बताती कि कौन सा प्रोग्राम शुरू करना है।
+
+Il programma «{}» non è in questo sistema.
+प्रोग्राम “{}” इस सिस्टम पर नहीं है।
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox पहले से खुला है: पेज वहीं से खोलें (Ctrl+O), या उसे बंद करके फिर कोशिश करें।
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+.msp पैच justOS पर काम नहीं करते: आपको अपडेट होने वाला प्रोग्राम उसके इंस्टॉलर के साथ चाहिए।
+
+I pacchetti .msix non funzionano su justOS.
+.msix पैकेज justOS पर काम नहीं करते।
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+{} से क्लिपबोर्ड मिला
+
+Link aperto da {}
+{} से लिंक खोला गया
+
+vuole collegarsi a questo computer
+इस कंप्यूटर से कनेक्ट होना चाहता है
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+यह कोड फ़ोन पर टाइप करें। अगर यह आप नहीं थे, तो अस्वीकार करें।
+
+Scrivi lettere, tesi e documenti Word.
+पत्र, शोध-प्रबंध और Word दस्तावेज़ लिखें।
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+LibreOffice का वर्ड प्रोसेसर: Microsoft Word (.docx, .doc) और OpenDocument फ़ाइलें खोलता और सहेजता है, शैलियों, तालिकाओं, चित्रों और PDF के साथ। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Ritocca foto e disegna, come Photoshop.
+Photoshop की तरह फ़ोटो सुधारें और चित्र बनाएँ।
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 फ़ोटो और चित्र संपादित करता है: लेयर, मास्क, फ़िल्टर, ब्रश, टेक्स्ट; यह Photoshop फ़ाइलें (.psd) खोलता है। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+वेक्टर ग्राफ़िक्स: लोगो, आइकन, चित्रण।
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape, Illustrator की तरह वेक्टर ग्राफ़िक्स बनाता है और SVG, PDF व PNG सहेजता है। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Modellazione, animazione e rendering in 3D.
+3D मॉडलिंग, एनिमेशन और रेंडरिंग।
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS 3D में मॉडल, स्कल्प्ट, एनिमेट और रेंडर करता है (EEVEE और Cycles), नोड, सिमुलेशन और वीडियो एडिटिंग के साथ। यह blender.org का आधिकारिक बिल्ड है, उसके SHA-256 योग से जाँचा गया; यह प्रोसेसर (Mesa llvmpipe) से ड्रॉ करता है, इसलिए ग्राफ़िक्स कार्ड के बिना भी चलता है। EEVEE को कम से कम 4 GB मेमोरी चाहिए।
+
+Apre le app Android (.apk) con un doppio clic.
+Android ऐप (.apk) डबल क्लिक से खोलता है।
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Android Translation Layer इंस्टॉल करता है: Android का रनटाइम (ART), GTK 4 के ऊपर दोबारा लिखे गए फ़्रेमवर्क के साथ, ताकि हर Android ऐप बाकी ऐप की तरह justOS विंडो में खुले। इंस्टॉल होने के बाद .apk फ़ाइल पर डबल क्लिक से वह खुलती है। यह Alpine Linux के पैकेजों से आता है, जिनके हस्ताक्षर जाँचे जाते हैं। कई ऐप Android के ऐसे हिस्से इस्तेमाल करते हैं जो अभी नहीं हैं: वे एक संदेश के साथ बंद हो जाते हैं।
+
+Cerca gli accordi, trasponili e suona.
+कॉर्ड खोजें, उनकी सुर बदलें और बजाएँ।
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+संगीतकारों के लिए JustApps का ऐप, justOS के लिए: यह Ultimate Guitar और Accordi e Spartiti पर गाने के कॉर्ड खोजता है, उन्हें बोल के ऊपर दिखाता है, ट्रांसपोज़ करता है (की और कैपो), C D E या Do Re Mi में लिखता है और गाने एक लाइब्रेरी में रखता है। justScript में लिखा गया: स्टोर इसे अपनी रिपॉज़िटरी के justos/ फ़ोल्डर से डाउनलोड करता है।
+
+Le clip migliori di una live, dalla chat.
+किसी स्ट्रीम की सबसे अच्छी क्लिप, उसकी चैट से।
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+किसी Twitch वीडियो का लिंक पेस्ट करें: JustClip चैट पढ़ता है, वे पल ढूँढता है जब चैट में धूम मचती है (हँसी, हाइप, इमोजी, बड़े अक्षर) और FFmpeg से उनकी आड़ी या खड़ी क्लिप बनाता है, जिसे स्टोर इंस्टॉल करता है। justScript में लिखा गया: स्टोर इसे अपनी रिपॉज़िटरी के justos/ फ़ोल्डर से डाउनलोड करता है।
+
+Converti video, audio, immagini e documenti.
+वीडियो, ऑडियो, चित्र और दस्तावेज़ बदलें।
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+फ़ाइल और मनचाहा फ़ॉर्मेट चुनें: JustConvert ऑडियो-वीडियो के लिए FFmpeg, चित्रों के लिए ImageMagick, दस्तावेज़ों के लिए Pandoc और LibreOffice इस्तेमाल करता है, और JSON व CSV खुद बदलता है। यह बताता है कि कौन से प्रोग्राम कम हैं और स्टोर उन्हें इंस्टॉल करता है। justScript में लिखा गया: स्टोर इसे अपनी रिपॉज़िटरी के justos/ फ़ोल्डर से डाउनलोड करता है।
+
+Un assistente AI che lavora nei tuoi progetti.
+आपके प्रोजेक्ट में काम करने वाला AI सहायक।
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+JustCode से किसी प्रोजेक्ट की फ़ाइलें पढ़ने, लिखने या ठीक करने को कहें: यह आपकी पसंद का मॉडल (Gemini, Groq, OpenRouter, OpenAI या कोई संगत सर्वर) आपकी कुंजी से इस्तेमाल करता है, और हर बदलाव व कमांड पहले आपसे होकर गुज़रती है। justScript में लिखा गया: स्टोर इसे अपनी रिपॉज़िटरी के justos/ फ़ोल्डर से डाउनलोड करता है।
+
+La posta elettronica, con calendario e rubrica.
+ईमेल, कैलेंडर और संपर्कों के साथ।
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird किसी भी खाते (Gmail, Outlook, आपका अपना) की मेल पढ़ता और लिखता है, फ़िल्टर, कैलेंडर और संपर्कों के साथ। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Legge PDF e documenti da stampare.
+PDF और छापने योग्य दस्तावेज़ पढ़ता है।
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince PDF, PostScript, DjVu और कॉमिक बुक (.cbz) खोलता है, खोज, बुकमार्क और एनोटेशन के साथ। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Fogli di calcolo leggeri, apre i file Excel.
+हल्की स्प्रेडशीट; Excel फ़ाइलें खोलती है।
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric एक तेज़ स्प्रेडशीट है: फ़ॉर्मूले, चार्ट; यह Excel फ़ाइलें (.xlsx, .xls) खोलती और सहेजती है। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Appunti a mano e firme sui PDF.
+हाथ से लिखे नोट्स और PDF पर हस्ताक्षर।
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ हाथ से नोट्स लेता है और PDF के ऊपर लिखता या हस्ताक्षर करता है। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Un editor di testo semplice e veloce.
+सरल और तेज़ टेक्स्ट एडिटर।
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad टेक्स्ट फ़ाइलें खोलता और संपादित करता है, टैब, खोज और कोड के रंगों के साथ। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Un ambiente per scrivere codice, leggero.
+कोड लिखने का एक हल्का परिवेश।
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany दर्जनों भाषाओं में कोड लिखता है, रंग, कंप्लीशन और बिल्डिंग के साथ। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Trasferisce file con FTP e SFTP.
+FTP और SFTP से फ़ाइलें भेजता है।
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla कंप्यूटर को FTP, FTPS या SFTP सर्वर से जोड़ता है और दोनों दिशाओं में फ़ाइलें कॉपी करता है। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Controlla da qui un altro computer.
+यहाँ से दूसरा कंप्यूटर नियंत्रित करें।
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina दूसरे कंप्यूटर का डेस्कटॉप RDP (Windows), VNC या SSH से खोलता है। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Guarda le foto, veloce.
+फ़ोटो देखें, तेज़ी से।
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto किसी फ़ोल्डर के चित्र एक के बाद एक, पूर्ण स्क्रीन या थंबनेल में दिखाता है। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Oltre ottanta solitari con le carte.
+अस्सी से ज़्यादा ताश के सॉलिटेयर खेल।
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider और अस्सी से ज़्यादा सॉलिटेयर खेल। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Cerca testo in migliaia di file, velocissimo.
+हज़ारों फ़ाइलों में बहुत तेज़ी से टेक्स्ट खोजता है।
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep किसी फ़ोल्डर की हर फ़ाइल में रेगुलर एक्सप्रेशन खोजता है, .gitignore का पालन करते हुए। उदाहरण: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+नाम से फ़ाइलें और फ़ोल्डर ढूँढता है।
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+find का सरल और तेज़ विकल्प। उदाहरण: fd .txt
+
+Mostra i file con i colori della sintassi.
+सिंटैक्स रंगों के साथ फ़ाइलें दिखाता है।
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+cat जैसा, पर सिंटैक्स हाइलाइटिंग और पंक्ति संख्याओं के साथ। उदाहरण: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+रंगीन हेक्स व्यूअर।
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+फ़ाइल की बाइनरी सामग्री हेक्साडेसिमल में दिखाता है, बाइट के प्रकार के अनुसार रंगीन।
+
+Trova e sostituisci, facile.
+खोजें और बदलें, आसानी से।
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+सरल सिंटैक्स से फ़ाइलों में टेक्स्ट बदलता है। उदाहरण: sd old new file.txt
+
+Ricerca approssimata interattiva.
+इंटरैक्टिव फ़ज़ी खोज।
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+टाइप करते-करते टेक्स्ट की सूचियाँ छाँटता है। उदाहरण: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+JSON का स्विस आर्मी चाकू।
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+कमांड लाइन से JSON डेटा पढ़ता, छाँटता और बदलता है।
+
+jq per YAML, JSON e XML.
+YAML, JSON और XML के लिए jq।
+
+Legge e modifica file YAML, JSON, XML e TOML.
+YAML, JSON, XML और TOML फ़ाइलें पढ़ता और संपादित करता है।
+
+Richieste web dal terminale.
+टर्मिनल से वेब अनुरोध।
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+उपयोग में आसान HTTP क्लाइंट: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+टर्मिनल में Markdown पढ़ें।
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Markdown फ़ाइलें शीर्षकों, सूचियों और रंगों के साथ दिखाता है। उदाहरण: glow README.md
+
+Quanto spazio occupano le cartelle.
+फ़ोल्डर कितनी जगह लेते हैं।
+
+Un du più chiaro, con barre: dust sys:/home
+पट्टियों वाला साफ़-सुथरा du: dust sys:/home
+
+Conta le righe di codice.
+कोड की पंक्तियाँ गिनता है।
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+भाषा के अनुसार प्रोजेक्ट के आँकड़े: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+आधुनिक फ़ाइल सूची।
+
+Come ls, con colori, icone e albero: eza --tree
+ls जैसा, रंगों, आइकन और ट्री के साथ: eza --tree
+
+Differenze tra file, leggibili.
+फ़ाइलों के बीच पढ़ने योग्य अंतर।
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+दो फ़ाइलों के अंतर रंगों और हाइलाइटिंग के साथ दिखाता है।
+
+Esempi pratici dei comandi.
+कमांड के व्यावहारिक उदाहरण।
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+tldr पेज: सैकड़ों कमांड के छोटे उदाहरण। उदाहरण: tldr tar
+
+Un editor di testo nel terminale.
+टर्मिनल में टेक्स्ट एडिटर।
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+माउस सपोर्ट और जाने-पहचाने शॉर्टकट (Ctrl+S, Ctrl+Q) वाला आधुनिक एडिटर।
+
+Gestore di file nel terminale.
+टर्मिनल में फ़ाइल मैनेजर।
+
+Sfoglia le cartelle con la tastiera.
+कीबोर्ड से फ़ोल्डर ब्राउज़ करें।
+
+La versione Windows di jq.
+jq का Windows संस्करण।
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+वही jq, Windows के लिए बना: justOS इसे winrun से चलाता है।
+
+ripgrep compilato per Windows.
+Windows के लिए बना ripgrep।
+
+La versione Windows (MinGW) di ripgrep.
+ripgrep का Windows (MinGW) संस्करण।
+
+Registra e modifica l'audio, traccia per traccia.
+ऑडियो रिकॉर्ड और संपादित करें, ट्रैक दर ट्रैक।
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity माइक्रोफ़ोन या साउंड कार्ड से रिकॉर्ड करता है, ट्रैक काटता, जोड़ता और मिलाता है, शोर हटाता है, गति और पिच बदलता है और WAV, MP3, OGG व FLAC सहेजता है। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Scrivi spartiti e ascoltali.
+शीट म्यूज़िक लिखें और सुनें।
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore किसी भी वाद्य के लिए स्कोर लिखता है: स्वर, कॉर्ड, बोल, गिटार टैब्लेचर; यह उन्हें अपनी ध्वनियों से बजाता है, छापता है और PDF, MusicXML व MIDI निर्यात करता है। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Converte e taglia audio e video.
+ऑडियो और वीडियो बदलता और काटता है।
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg लगभग हर ऑडियो और वीडियो फ़ॉर्मेट (MP4, MKV, WebM, MP3, WAV…) बदलता है, काटता है, आकार बदलता है और स्ट्रीम किए गए वीडियो डाउनलोड करता है। इसकी कोई विंडो नहीं है: ऐप (जैसे JustClip और JustConvert) और टर्मिनल इसका इस्तेमाल करते हैं। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Converte e ridimensiona le immagini.
+चित्र बदलता और उनका आकार बदलता है।
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick चित्रों को PNG, JPEG, WebP, GIF, TIFF और दूसरे फ़ॉर्मेट में बदलता है, उनका आकार बदलता, घुमाता और संपीड़ित करता है। इसकी कोई विंडो नहीं है: ऐप (जैसे JustClip और JustConvert) और टर्मिनल इसका इस्तेमाल करते हैं। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Converte i documenti tra Markdown, Word e HTML.
+दस्तावेज़ों को Markdown, Word और HTML के बीच बदलता है।
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc दस्तावेज़ों को Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX और कई अन्य फ़ॉर्मेट के बीच बदलता है। इसकी कोई विंडो नहीं है: ऐप (जैसे JustClip और JustConvert) और टर्मिनल इसका इस्तेमाल करते हैं। Debian 13 के संग्रह से, Debian द्वारा हस्ताक्षरित: स्टोर ज़रूरी पैकेज भी डाउनलोड करता है और dpkg से इंस्टॉल करता है।
+
+Scopri tutte le caselle senza far saltare una mina.
+बिना कोई माइन फोड़े हर खाना खोलें।
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+माउस से चित्र बनाएँ और रंग भरें: ब्रश, आकृतियाँ, रंग और पेंट बकेट।
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+मशहूर अंक पहेली: बराबर टाइलें 2048 तक मिलाएँ।
+
+Mangia le mele e cresci, senza morderti la coda.
+सेब खाएँ और बढ़ें, अपनी पूँछ काटे बिना।
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+हर पंक्ति, स्तंभ और खाने में 1 से 9 तक के अंक।
+
+Il gioco del tris contro il computer.
+कंप्यूटर के खिलाफ़ टिक-टैक-टो।
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} आपको {} भेजना चाहता था, पर पर्याप्त जगह नहीं है
+
+Registrazione
+रिकॉर्डिंग
+
+Invia al telefono
+फ़ोन पर भेजें
+
+Invio a {}
+{} को भेजा जा रहा है
+
+Roma
+रोम
+
+Londra
+लंदन
+
+Lisbona
+लिस्बन
+
+Parigi
+पेरिस
+
+Berlino
+बर्लिन
+
+Zurigo
+ज़्यूरिख
+
+Atene
+एथेंस
+
+Bucarest
+बुखारेस्ट
+
+Mosca
+मॉस्को
+
+Il Cairo
+काहिरा
+
+Pechino
+बीजिंग
+
+San Paolo
+साओ पाउलो
+
+parola
+शब्द
+
+parole
+शब्द
+
+carattere
+वर्ण
+
+caratteri
+वर्ण
+
+riga
+पंक्ति
+
+righe
+पंक्तियाँ
+
+processore
+प्रोसेसर
+
+processori
+प्रोसेसर
+
+volta
+बार
+
+volte
+बार
+
+brano
+गाना
+
+brani
+गाने
+
+Invia a {}
+{} को भेजें
+
+Invia appunti
+क्लिपबोर्ड भेजें
+
+Appunti inviati al telefono
+क्लिपबोर्ड फ़ोन पर भेजा गया
+
+gli appunti sono vuoti
+क्लिपबोर्ड खाली है
+
+testo troppo lungo
+टेक्स्ट बहुत लंबा है
+
+CONNESSI
+कनेक्टेड
+
+ABBINATI
+पेयर किए गए
+
+batteria {}% in carica
+बैटरी {}% चार्ज हो रही है
+
+batteria {}%
+बैटरी {}%
+
+guarda lo schermo
+स्क्रीन देख रहा है
+
+elenca i comandi, o ne spiega uno
+कमांड की सूची, या किसी एक की व्याख्या
+
+elenca i file di una cartella (anche: dir)
+किसी फ़ोल्डर की फ़ाइलें सूचीबद्ध करता है (यह भी: dir)
+
+cambia la cartella corrente
+मौजूदा फ़ोल्डर बदलता है
+
+mostra un file di testo (anche: type)
+टेक्स्ट फ़ाइल दिखाता है (यह भी: type)
+
+mostra i byte di un file in esadecimale
+फ़ाइल के बाइट हेक्साडेसिमल में दिखाता है
+
+riscrive un file con un testo
+फ़ाइल को टेक्स्ट से अधिलेखित करता है
+
+aggiunge una riga di testo a un file
+फ़ाइल में टेक्स्ट की एक पंक्ति जोड़ता है
+
+crea una cartella (anche quelle intermedie)
+फ़ोल्डर बनाता है (बीच वाले भी)
+
+elimina un file o una cartella (anche: del)
+फ़ाइल या फ़ोल्डर हटाता है (यह भी: del)
+
+rinomina o sposta dentro lo stesso volume
+उसी वॉल्यूम में नाम बदलता या स्थानांतरित करता है
+
+copia un file
+फ़ाइल कॉपी करता है
+
+elenca i volumi montati
+माउंट किए गए वॉल्यूम सूचीबद्ध करता है
+
+elenca dischi e partizioni
+डिस्क और पार्टीशन सूचीबद्ध करता है
+
+crea un volume JustFS su un disco
+डिस्क पर JustFS वॉल्यूम बनाता है
+
+cerca errori in un volume
+वॉल्यूम में त्रुटियाँ खोजता है
+
+smonta un volume (prima di togliere il disco)
+वॉल्यूम अनमाउंट करता है (डिस्क निकालने से पहले)
+
+elenca i dispositivi e i loro driver
+डिवाइस और उनके ड्राइवर सूचीबद्ध करता है
+
+gestisce i driver
+ड्राइवर प्रबंधित करता है
+
+mostra o cambia il layout della tastiera
+कीबोर्ड लेआउट दिखाता या बदलता है
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: अडैप्टर, डिवाइस, पेयरिंग
+
+quanta memoria è in uso
+कितनी मेमोरी उपयोग में है
+
+programmi e thread in esecuzione
+चल रहे प्रोग्राम और थ्रेड
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+किसी Linux प्रोग्राम के लंबित सिग्नल और थ्रेड मास्क (pid के बिना: लंबित सिग्नल वाले प्रोग्राम)
+
+termina un programma
+प्रोग्राम समाप्त करता है
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+Ctrl+Z से रोके गए या bg से जारी प्रोग्राम
+
+riprende in primo piano un programma sospeso
+रोके गए प्रोग्राम को अग्रभूमि में फिर शुरू करता है
+
+fa ripartire un programma sospeso senza aspettarlo
+रोके गए प्रोग्राम को फिर शुरू करता है, उसका इंतज़ार किए बिना
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+हर प्रोसेसर क्या चला रहा है, और प्रोग्रामों से होने वाले TLB फ़्लश
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+कर्नेल ने लॉक के लिए कहाँ इंतज़ार किया, और कहाँ म्यूटेक्स सबसे देर तक पकड़े रखे
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+किसी Linux प्रोग्राम का थ्रेड कहाँ है (लाइब्रेरी+ऑफ़सेट), नमूने से; busy: सबसे व्यस्त चार
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+कुछ सेकंड (2) में: हर प्रोसेसर कितनी देर खाली रहा, सबसे व्यस्त थ्रेड, Linux प्रोग्रामों के सिस्टम कॉल
+
+le porte di messaggi con un nome, e di chi sono
+नाम वाले मैसेज पोर्ट, और वे किसके हैं
+
+cosa possono usare le app fuori dalla loro sandbox
+ऐप अपने सैंडबॉक्स के बाहर क्या इस्तेमाल कर सकते हैं
+
+gli aggiornamenti delle app installate
+इंस्टॉल किए गए ऐप्स के अपडेट
+
+gli aggiornamenti di justOS: i due slot di sistema
+justOS के अपडेट: दो सिस्टम स्लॉट
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+UEFI फ़र्मवेयर की बूट प्रविष्टियाँ; next: अगली बार शुरू होने के लिए, एक बार
+
+installa justOS su un disco di questo computer, cancellandolo
+इस कंप्यूटर की किसी डिस्क पर justOS इंस्टॉल करता है, उसे मिटाकर
+
+prova a spostare e copiare file come quando li trascini
+फ़ाइलें वैसे ही स्थानांतरित और कॉपी करके देखता है जैसे खींचने पर होता है
+
+avvia un programma (basta anche: <programma>)
+प्रोग्राम शुरू करता है (सिर्फ़ <program> भी चलता है)
+
+le linee di interrupt e gli interrupt a messaggio
+इंटरप्ट लाइनें और मैसेज-सिग्नल वाले इंटरप्ट
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+नेटवर्क इंटरफ़ेस और पते; पता हाथ से या DHCP से
+
+manda richieste ICMP echo
+ICMP echo अनुरोध भेजता है
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fi नेटवर्क: स्कैन, कनेक्ट, भूलें
+
+cerca l'indirizzo di un nome di host
+होस्ट नाम का पता खोजता है
+
+scarica dal web (http e https)
+वेब से डाउनलोड करता है (http और https)
+
+la somma SHA-256 di un file
+फ़ाइल का SHA-256 योग
+
+informazioni su questo computer
+इस कंप्यूटर के बारे में जानकारी
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+बैटरी, तापमान और फ़र्मवेयर (ACPI); sim: इंटरफ़ेस आज़माने के लिए नकली बैटरी
+
+data e ora
+तारीख और समय
+
+il fuso orario e l'ora dalla rete
+समय क्षेत्र और नेटवर्क से समय
+
+da quanto tempo il computer è acceso
+कंप्यूटर कितनी देर से चालू है
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+सिस्टम लॉग, पिछले सत्र या क्रैश का भी; save इसे USB स्टिक पर लिखता है
+
+mostra sullo schermo i messaggi di debug
+स्क्रीन पर डिबग संदेश दिखाता है
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+Linux प्रोग्रामों के सिस्टम कॉल लॉग में लिखता है: सिर्फ़ विफल, सिर्फ़ कुछ, या सिर्फ़ किसी थ्रेड के
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+अब से शुरू होने वाले Linux प्रोग्रामों का परिवेश
+
+scrive un testo
+टेक्स्ट छापता है
+
+mostra una notifica sulla scrivania
+डेस्कटॉप पर सूचना दिखाता है
+
+rallenta le animazioni della barra (per filmarle)
+बार के एनिमेशन धीमे करता है (उन्हें फ़िल्माने के लिए)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+डेस्कटॉप पर नकली USB स्टिक (स्क्रीनशॉट के लिए)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+टचपैड पर तीन उँगलियों जैसा, dx और dy µm से खिसकाया (दाएँ और नीचे धनात्मक); end उन्हें उठाता है
+
+mostra il testo degli appunti, o ci mette quello dato
+क्लिपबोर्ड का टेक्स्ट दिखाता है, या वहाँ दिया हुआ रखता है
+
+pulisce lo schermo (anche: cls)
+स्क्रीन साफ़ करता है (यह भी: cls)
+
+riavvia il computer (anche: reboot)
+कंप्यूटर रीस्टार्ट करता है (यह भी: reboot)
+
+spegne il computer (anche: off)
+कंप्यूटर बंद करता है (यह भी: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+मेमोरी को पावर देते हुए निलंबित करता है (यह भी: sleep): RAM में (S3) या पावर चालू रखकर (s2idle); किसी कुंजी, पावर बटन या दिए गए सेकंड के बाद जागता है
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+स्टोर से प्रोग्राम इंस्टॉल करता है (यह भी: pkg); .deb फ़ाइल dpkg को जाती है
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debian पैकेज: .deb को Debian के संग्रह से ज़रूरी चीज़ों के साथ (apt की तरह), या नाम से पैकेज इंस्टॉल करता है; .deb पर डबल क्लिक भी यही करता है, विंडो के साथ
+
+rimuove un programma installato dal Negozio
+स्टोर से इंस्टॉल किया प्रोग्राम हटाता है
+
+riproduce un file audio
+ऑडियो फ़ाइल चलाता है
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+एक स्वर बजाता है (मान न देने पर: 440 Hz, 500 ms तक)
+
+mostra o cambia il volume
+वॉल्यूम दिखाता या बदलता है
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+ऑडियो आउटपुट (स्पीकर, Bluetooth हेडफ़ोन): उन्हें सूचीबद्ध करता है या चुनता है कि सिस्टम कहाँ बजाए
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: आस-पास के डिवाइस, उन्हें फ़ाइलें और टेक्स्ट, आने वाली चीज़ें स्वीकार या अस्वीकार करता है
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: कनेक्टेड और पेयर किए फ़ोन, पेयर करने का कोड, फ़ोन पर फ़ाइलें और रिंग
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+कंप्यूटर का नाम: दिखाता, बदलता या उसे भेजने वाले DHCP पैकेट की जाँच करता है
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+बनाए गए वे टेक्स्ट जो इंटरफ़ेस की भाषा की सूची में नहीं हैं (अनुवाद जाँच के लिए)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+पहली बार का सेटअप: कितना हुआ, या बिना पूछे पूरा चिह्नित करता है (स्वचालित जाँच के लिए)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+प्रोफ़ाइल (Base, Studio, Dev Kit): कौन सी हैं और कौन सी चुनी हैं, उनके प्रोग्रामों का इंस्टॉल कहाँ तक हुआ; एक जोड़ता है या विफल प्रोग्राम फिर आज़माता है
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+स्क्रीन रिज़ॉल्यूशन सूचीबद्ध करता है, किसी पर बदलता है, इंटरफ़ेस का आकार या मॉनिटर की व्यवस्था बदलता है
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+पिछले सेकंड में इंटरफ़ेस ने कितने फ़्रेम बनाए; या प्रति सेकंड अधिकतम तय करता है
+
+<disco> <etichetta>
+<disk> <label>
+
+<file> <testo>
+<file> <text>
+
+<host> [numero]
+<host> [count]
+
+<nome>
+<name>
+
+<percorso>
+<path>
+
+<programma> [argomenti]
+<program> [arguments]
+
+<testo>
+<text>
+
+<tid>|busy [campioni]
+<tid>|busy [samples]
+
+<titolo> <testo> [icona]
+<title> <text> [icon]
+
+[-r] <percorso>
+[-r] <path>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[NAME=value | NAME=]
+
+[add <profilo> | retry]
+[add <profile> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[command]
+
+[idle | ram] [secondi] | check
+[idle | ram] [seconds] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <disk> [--yes-erase <code>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <zone> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <entry>]
+
+[nome | check]
+[name | check]
+
+[nome]
+[name]
+
+[numero]
+[number]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[path]
+
+[righe]
+[lines]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[seconds]
+
+[testo]
+[text]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <times> | normal
+
+usb <nome> | usb off
+usb <name> | usb off
+
+Menu Start
+स्टार्ट मेनू
+
+troppi file
+बहुत ज़्यादा फ़ाइलें
+
+troppi processi
+बहुत ज़्यादा प्रोसेस
+
+{} ({} file)
+{} ({} फ़ाइलें)
+
+{} file
+{} फ़ाइलें
+
+nessuna risposta
+कोई जवाब नहीं
+
+file cambiato
+फ़ाइल बदल गई
+
+niente da inviare
+भेजने के लिए कुछ नहीं
+
+non ricevuto
+प्राप्त नहीं हुआ
+
+risposta strana
+अनपेक्षित जवाब
+
+spazio esaurito
+जगह खत्म
+
+Scaricati pieno
+डाउनलोड भर गया
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, कंपाइलर (C, C++, Rust, Go, Java, Python, JavaScript और अन्य: compila <file> उसे बनाकर चलाता है) और टर्मिनल टूल (ripgrep, fd, delta, jq)। आगे आएगा: ड्रॉप-डाउन टर्मिनल, इंटरफ़ेस इंस्पेक्टर, Files फ़ोल्डरों में Git स्थिति और सेटिंग्स में SSH कुंजियाँ।
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+justOS का लोगो और सिस्टम की जानकारी (यह भी: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+कीबोर्ड बैकलाइट, अगर फ़र्मवेयर उसे सेट करने दे
+
+[livello | on | off | up | down]
+[level | on | off | up | down]
+
+Widget di {}
+{} विजेट
+
+Il widget di un'app
+ऐप का विजेट
+
+L'app non lo mostra più
+ऐप अब इसे नहीं दिखाता
+
+Pacchetti Debian: {}.
+Debian पैकेज: {}।
+
+Pacchetti Debian: {} e altri {}.
+Debian पैकेज: {} और {} अन्य।
+
+Pacchetti aggiornati
+पैकेज अपडेट हो गए
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+नए संस्करण वाले Debian पैकेज: {}। टर्मिनल में: deb upgrade।
+
+Cavo scollegato
+केबल निकली हुई है
+
+[previous | crash] [righe] | save
+[previous | crash] [lines] | save
+
+justOS si era bloccato
+justOS क्रैश हो गया था
+
+justOS non è stato spento
+justOS को ठीक से बंद नहीं किया गया था
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+पिछली बार का लॉग sys:/system/log/crash.log में है
+
+Non è un file audio che si può ascoltare
+यह चलाने योग्य साउंड फ़ाइल नहीं है
+
+Questo tipo di file audio non è supportato
+इस तरह की साउंड फ़ाइल समर्थित नहीं है
+
+Il file audio è rovinato
+साउंड फ़ाइल खराब है
+
+programmi Linux sul disco di installazione: {}
+इंस्टॉलेशन डिस्क पर Linux प्रोग्राम: {}
+
+i programmi Linux non sono aperti
+Linux प्रोग्राम खुले नहीं हैं
+
+programmi Linux: {}: {}
+Linux प्रोग्राम: {}: {}
+
+Del monitor principale: gli altri usano la loro
+मुख्य मॉनिटर का: बाकी अपना इस्तेमाल करते हैं
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+{} बाइट के सेक्टर: justOS 512 या 4096 बाइट सेक्टर वाली डिस्क पर जाता है
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+4096 बाइट के सेक्टर: कंप्यूटर इसे सिर्फ़ UEFI मोड में शुरू कर सकता है, और justOS अभी BIOS से शुरू हुआ है
+
+justOS userà i primi {} dei {} del disco
+justOS डिस्क के {2} में से पहले {1} का उपयोग करेगा
+
+Panoramica
+अवलोकन
+
+Memoria
+मेमोरी
+
+Archiviazione
+स्टोरेज
+
+Dispositivi
+डिवाइस
+
+Aggiornamenti
+अपडेट
+
+Sistema
+सिस्टम
+
+Processore
+प्रोसेसर
+
+Schermo
+डिस्प्ले
+
+Grafica
+ग्राफ़िक्स
+
+Framebuffer del firmware
+फ़र्मवेयर फ़्रेमबफ़र
+
+Nessuno
+कोई नहीं
+
+Energia
+पावर
+
+Avvio sicuro
+सिक्योर बूट
+
+Spento
+बंद
+
+Acceso da
+चालू रहने का समय
+
+  {}: {} liberi su {} ({})\n
+  {}: {} खाली, कुल {} ({})\n
+
+Copiate
+कॉपी किया गया
+
+Copia le informazioni
+जानकारी कॉपी करें
+
+Scritto da zero, in Rust · © just
+Rust में शून्य से लिखा गया · © just
+
+{} in tutto
+कुल {}
+
+In uso
+उपयोग में
+
+Quello che il sistema e le app tengono.
+जो सिस्टम और ऐप ने घेरा है।
+
+Cache dei dischi
+डिस्क कैश
+
+File letti di recente: si libera da sola quando serve.
+हाल में पढ़ी फ़ाइलें: ज़रूरत होने पर अपने आप खाली होती है।
+
+Libera
+खाली
+
+Pronta per le app.
+ऐप के लिए तैयार।
+
+{} volumi · {} liberi su {}
+{} वॉल्यूम · {} खाली, कुल {}
+
+{} liberi su {}{}
+{} खाली, कुल {}{}
+
+In memoria: si svuota allo spegnimento
+मेमोरी में: बंद करने पर खाली हो जाता है
+
+{} dispositivi, tutti con un driver
+{} डिवाइस, सभी के पास ड्राइवर है
+
+Tutti
+सभी
+
+Senza driver
+बिना ड्राइवर
+
+Tutti hanno un driver
+सभी के पास ड्राइवर है
+
+Ogni dispositivo di questo computer funziona con justOS.
+इस कंप्यूटर का हर डिवाइस justOS के साथ काम करता है।
+
+Classe
+वर्ग
+
+Revisione
+संशोधन
+
+Nessun driver per questo dispositivo.
+इस डिवाइस के लिए कोई ड्राइवर नहीं।
+
+gestito dal sistema
+सिस्टम द्वारा प्रबंधित
+
+Non ancora controllato
+अभी जाँचा नहीं गया
+
+Cerca se c'è una versione nuova di justOS.
+justOS का नया संस्करण जाँचें।
+
+justOS è aggiornato
+justOS अद्यतित है
+
+La {} è l'ultima versione.
+संस्करण {} नवीनतम है।
+
+C'è una versione nuova
+नया संस्करण उपलब्ध है
+
+justOS {} è pronto da installare.
+justOS {} इंस्टॉल के लिए तैयार है।
+
+justOS {} è nelle release su GitHub.
+justOS {} GitHub की रिलीज़ में है।
+
+Scarico
+डाउनलोड हो रहा है
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} / {} ({}%)
+
+Installo
+इंस्टॉल हो रहा है
+
+Scrivo justOS {} accanto a questo sistema… {}%
+इस सिस्टम के बगल में justOS {} लिखा जा रहा है… {}%
+
+Pronto al riavvio
+रीस्टार्ट के लिए तैयार
+
+justOS {} parte al prossimo riavvio.
+justOS {} अगले रीस्टार्ट पर शुरू होगा।
+
+Non riuscito
+विफल
+
+Riavvia ora
+अभी रीस्टार्ट करें
+
+Cerca aggiornamenti
+अपडेट जाँचें
+
+Annulla
+रद्द करें
+
+Passa a
+इस पर जाएँ
+
+Torna a
+वापस जाएँ
+
+Le due copie di justOS
+justOS की दो प्रतियाँ
+
+ (in prova: se non parte, si torna indietro)
+ (परीक्षण पर: शुरू न हुआ तो वापस लौटेगा)
+
+L'altra
+दूसरी
+
+Al riavvio
+रीस्टार्ट पर
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+अपडेट दूसरी प्रति में लिखा जाता है: इस्तेमाल वाली वैसी ही रहती है।
+
+Modifica
+संपादन
+
+Vista
+देखें
+
+Info sistema
+इस कंप्यूटर के बारे में
+
+Associa solo se il dispositivo mostra lo stesso codice.
+तभी पेयर करें जब डिवाइस वही कोड दिखाए।
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+डिवाइस पर कोड टाइप करें, फिर वहाँ Enter दबाएँ। यह विंडो अपने आप बंद होती है।
+
+Scrivi il codice che mostra il dispositivo.
+डिवाइस पर दिख रहा कोड डालें।
+
+Associa
+पेयर करें
+
+Errore
+त्रुटि
+
+Troppo grande
+बहुत बड़ा
+
+Non si divide per zero
+शून्य से भाग नहीं दे सकते
+
+Solo interi da 0 a 40
+सिर्फ़ 0 से 40 तक की पूर्ण संख्याएँ
+
+Base
+साधारण
+
+Scientifica
+वैज्ञानिक
+
+Cronologia
+इतिहास
+
+un clic riprende il risultato.
+परिणाम दोबारा लेने के लिए क्लिक करें।
+
+Cancella la cronologia
+इतिहास साफ़ करें
+
+Calcolatrice
+कैलकुलेटर
+
+Copia il risultato
+परिणाम कॉपी करें
+
+Incolla
+पेस्ट करें
+
+Cancella
+साफ़ करें
+
+Lunedì
+सोमवार
+
+Martedì
+मंगलवार
+
+Mercoledì
+बुधवार
+
+Giovedì
+गुरुवार
+
+Venerdì
+शुक्रवार
+
+Sabato
+शनिवार
+
+Domenica
+रविवार
+
+Blu
+नीला
+
+Verde
+हरा
+
+Arancio
+नारंगी
+
+Viola
+बैंगनी
+
+Rosso
+लाल
+
+Giallo
+पीला
+
+Tutto il giorno
+पूरे दिन
+
+Capodanno
+नववर्ष का दिन
+
+Epifania
+एपिफ़नी
+
+Festa della Liberazione
+मुक्ति दिवस
+
+Festa del Lavoro
+मज़दूर दिवस
+
+Festa della Repubblica
+गणतंत्र दिवस
+
+Ferragosto
+असम्प्शन दिवस
+
+Ognissanti
+सर्व संत दिवस
+
+Immacolata
+निष्कलंक गर्भाधान
+
+Natale
+क्रिसमस
+
+Pasqua
+ईस्टर
+
+Lunedì dell'Angelo
+ईस्टर सोमवार
+
+Oggi
+आज
+
+Domani
+कल
+
+Scrivi un titolo
+शीर्षक डालें
+
+L'ora d'inizio non va (es. 9:30)
+शुरू होने का समय मान्य नहीं (जैसे 9:30)
+
+Nessun evento
+कोई इवेंट नहीं
+
+Invio per aggiungerne uno
+जोड़ने के लिए Enter
+
+Nuovo evento
+नया इवेंट
+
+Mese
+महीना
+
+Settimana
+सप्ताह
+
+Modifica evento
+इवेंट संपादित करें
+
+Titolo
+शीर्षक
+
+Giorno
+दिन
+
+A un'ora
+तय समय पर
+
+Dura tutto il giorno, senza un orario.
+पूरे दिन चलता है, बिना समय के।
+
+Dalle
+से
+
+Colore
+रंग
+
+Elimina
+हटाएँ
+
+Salva
+सहेजें
+
+Evento
+इवेंट
+
+Vai a oggi
+आज पर जाएँ
+
+Calendario
+कैलेंडर
+
+Fotocamera
+कैमरा
+
+Non salvata: {}
+सहेजा नहीं गया: {}
+
+Usare la fotocamera?
+कैमरा इस्तेमाल करें?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+कैमरा उसे सिर्फ़ तब इस्तेमाल करता है जब उसकी विंडो खुली हो।
+
+Consenti
+अनुमति दें
+
+Non consentire
+अनुमति न दें
+
+La fotocamera non è consentita
+कैमरे की अनुमति नहीं है
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+आप इसे सेटिंग्स › गोपनीयता › कैमरा में बदल सकते हैं।
+
+Nessuna fotocamera trovata
+कोई कैमरा नहीं मिला
+
+La fotocamera si sta avviando…
+कैमरा शुरू हो रहा है…
+
+Collega una webcam USB: si accende da sola.
+USB वेबकैम लगाएँ: वह अपने आप चालू हो जाएगा।
+
+Sono le {}.
+{} बजे हैं।
+
+Sveglia
+अलार्म
+
+Ora del mondo
+विश्व घड़ी
+
+Sveglie
+अलार्म
+
+Cronometro
+स्टॉपवॉच
+
+Timer
+टाइमर
+
+lunedì
+सोमवार
+
+martedì
+मंगलवार
+
+mercoledì
+बुधवार
+
+giovedì
+गुरुवार
+
+venerdì
+शुक्रवार
+
+sabato
+शनिवार
+
+domenica
+रविवार
+
+Una volta
+एक बार
+
+Ogni giorno
+हर दिन
+
+Giorni feriali
+कार्यदिवस
+
+Fine settimana
+सप्ताहांत
+
+tra meno di un minuto
+एक मिनट से भी कम में
+
+Il tempo è scaduto.
+समय पूरा हुआ।
+
+Nessuna città
+कोई शहर नहीं
+
+1 città
+1 शहर
+
+{} città
+{} शहर
+
+Aggiungi una città con il tasto + (o Ctrl+N).
++ बटन (या Ctrl+N) से शहर जोड़ें।
+
+Ieri
+बीता कल
+
+Aggiungi una città
+शहर जोड़ें
+
+Cerca una città
+शहर खोजें
+
+Nessuna città trovata
+कोई शहर नहीं मिला
+
+La prossima suona alle {}, {}
+अगला {}, {} पर बजेगा
+
+Nessuna sveglia
+कोई अलार्म नहीं
+
+Nessuna sveglia attiva
+कोई अलार्म चालू नहीं
+
+Aggiungine una con il tasto + (o Ctrl+N).
++ बटन (या Ctrl+N) से जोड़ें।
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+घड़ी खुली रहने पर अलार्म बजते हैं, छोटी की गई हो तब भी।
+
+Modifica sveglia
+अलार्म संपादित करें
+
+Nuova sveglia
+नया अलार्म
+
+Ora non valida
+अमान्य समय
+
+Ora
+समय
+
+Nome
+नाम
+
+Ripeti
+दोहराएँ
+
+Ferma
+रोकें
+
+In corso
+चल रहा है
+
+Premi Spazio per partire
+शुरू करने के लिए Space दबाएँ
+
+Fermo
+रुका हुआ
+
+Giro
+लैप
+
+Azzera
+रीसेट
+
+Stop
+रोकें
+
+Avvia
+शुरू करें
+
+Tempo del giro
+लैप समय
+
+Totale
+कुल
+
+Il tempo è scaduto
+समय पूरा हुआ
+
+In pausa
+रोका गया
+
+Pausa
+रोकें
+
+Riprendi
+जारी रखें
+
+Non valido: prova 7:30 o 90
+अमान्य: 7:30 या 90 आज़माएँ
+
+File
+फ़ाइल
+
+Aggiungi una città o una sveglia
+शहर या अलार्म जोड़ें
+
+Orologio
+घड़ी
+
+Spento: i telefoni non trovano questo computer
+बंद: फ़ोन इस कंप्यूटर को नहीं ढूँढ सकते
+
+Codice per abbinare {}
+{} को पेयर करने का कोड
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+उसी Wi-Fi नेटवर्क पर अपने फ़ोन में JustOS Link खोलें और इस कंप्यूटर पर टैप करें।
+
+Accendi Link per collegare un telefono.
+फ़ोन जोड़ने के लिए Link चालू करें।
+
+ · guarda lo schermo
+ · स्क्रीन देखें
+
+Invia file
+फ़ाइल भेजें
+
+Squilla
+रिंग करें
+
+{} {} · {} di {}
+{} {} · {} / {}
+
+Invio
+भेजा जा रहा है
+
+Ricezione
+प्राप्त हो रहा है
+
+Dimentica
+भूलें
+
+L'app per Android: justos.dev/link
+Android ऐप: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+ब्राउज़र में: http://{}:{} · ऐप: justos.dev/link
+
+telefono non connesso
+फ़ोन कनेक्ट नहीं
+
+percorso non valido
+अमान्य पथ
+
+file non trovato
+फ़ाइल नहीं मिली
+
+{} è connesso
+{} कनेक्ट है
+
+Codice per {}: {}
+{} के लिए कोड: {}
+
+{} non inviato
+{} नहीं भेजा गया
+
+{} non trovato
+{} नहीं मिला
+
+ci mette troppo
+बहुत समय लग रहा है
+
+non riesco a preparare la cartella di lavoro
+कार्य फ़ोल्डर तैयार नहीं हो सका
+
+dpkg non c'è in questo sistema
+इस सिस्टम पर dpkg नहीं है
+
+dpkg non parte: {}
+dpkg शुरू नहीं होता: {}
+
+{}: non è una cartella dello store
+{}: स्टोर फ़ोल्डर नहीं है
+
+non riesco a estrarre l'archivio: {}
+आर्काइव निकाल नहीं सके: {}
+
+non riesco a togliere {}: {}
+{} हटा नहीं सके: {}
+
+Non riesco a leggere il pacchetto: {}.
+पैकेज पढ़ नहीं सके: {}।
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+फ़ाइल वैध Debian पैकेज नहीं है, या खराब है।
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+यह पैकेज 32-बिट प्रोग्राम (i386) के लिए है: justOS सिर्फ़ amd64 या “all” पैकेज इंस्टॉल करता है।
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+यह पैकेज दूसरी तरह के प्रोसेसर ({}) के लिए है: justOS सिर्फ़ amd64 या “all” पैकेज इंस्टॉल करता है।
+
+nome di pacchetto non valido
+अमान्य पैकेज नाम
+
+«{}» fa parte del sistema: non si toglie
+“{}” सिस्टम का हिस्सा है: इसे हटाया नहीं जा सकता
+
+«{}» non è installato
+“{}” इंस्टॉल नहीं है
+
+un'altra installazione è in corso
+एक और इंस्टॉलेशन चल रहा है
+
+dpkg è finito con {}: {}
+dpkg {} के साथ समाप्त हुआ: {}
+
+Si scarica dall'archivio di Debian: {}
+Debian आर्काइव से डाउनलोड होता है: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+1 और पैकेज चाहिए, {} डाउनलोड करना होगा
+
+Servono anche {} pacchetti, {} da scaricare
+{} और पैकेज चाहिए, {} डाउनलोड करना होगा
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+लाइव CD में पर्याप्त जगह नहीं है (लगभग {} खाली चाहिए): प्रोग्राम जोड़ने के लिए justOS को डिस्क पर इंस्टॉल करें।
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+पर्याप्त जगह नहीं: लगभग {} खाली चाहिए।
+
+«{}» è già installato, nella versione più recente ({})
+“{}” पहले से इंस्टॉल है, नवीनतम संस्करण में ({})
+
+non riesco a creare la cartella dei pacchetti
+पैकेज फ़ोल्डर नहीं बना सके
+
+Scarico {} ({} di {})…
+{} डाउनलोड हो रहा है ({} / {})…
+
+Non riesco ad avviare l'installazione: {}.
+इंस्टॉलेशन शुरू नहीं हो सका: {}।
+
+Copio i file…
+फ़ाइलें कॉपी हो रही हैं…
+
+Un'altra installazione è in corso: aspetta che finisca.
+एक और इंस्टॉलेशन चल रहा है: उसके खत्म होने का इंतज़ार करें।
+
+Lo scaricamento non è riuscito: {}.
+डाउनलोड विफल रहा: {}।
+
+«{}» non risulta installato dopo dpkg.
+dpkg के बाद “{}” इंस्टॉल हुआ नहीं दिखता।
+
+Fatto
+हो गया
+
+non trovo il file
+फ़ाइल नहीं मिल रही
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+पैकेज को सिस्टम में कॉपी नहीं कर सके (जगह खत्म?)
+
+Scarico l'indice di {}: {} di {}
+{} का इंडेक्स डाउनलोड हो रहा है: {} / {}
+
+Leggo l'indice dei pacchetti…
+पैकेज इंडेक्स पढ़ा जा रहा है…
+
+un altro pacchetto
+कोई दूसरा पैकेज
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+इस पैकेज की एक फ़ाइल ({}) पहले से “{}” की है: मैं उसे अधिलेखित नहीं करूँगा।
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+इंस्टॉल नहीं हो सकता: यह {} पर निर्भर है, जो इस सिस्टम पर नहीं चलते।
+
+Non va d'accordo con «{}», che è già installato.
+यह पहले से इंस्टॉल “{}” से टकराता है।
+
+Lo spazio è finito durante l'installazione.
+इंस्टॉलेशन के दौरान जगह खत्म हो गई।
+
+Il pacchetto è per un altro tipo di processore.
+पैकेज दूसरी तरह के प्रोसेसर के लिए है।
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+इंस्टॉलेशन का एक चरण (पैकेज की स्क्रिप्ट) विफल रहा।
+
+L'installazione non è riuscita.
+इंस्टॉलेशन विफल रहा।
+
+«{}» è installato
+“{}” इंस्टॉल हो गया
+
+Lo trovi nel launcher.
+आप इसे लॉन्चर में पाएँगे।
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+इसकी कोई विंडो नहीं है: टर्मिनल से “{}” कमांड के साथ इस्तेमाल करें।
+
+Non ha una finestra né un comando da avviare.
+इसकी न कोई विंडो है, न शुरू करने की कमांड।
+
+«{}» è installato: lo trovi nel launcher.
+“{}” इंस्टॉल हो गया: आप इसे लॉन्चर में पाएँगे।
+
+«{}» è installato. {}
+“{}” इंस्टॉल हो गया। {}
+
+Reinstalla
+फिर इंस्टॉल करें
+
+Aggiorna
+अपडेट करें
+
+Installa
+इंस्टॉल करें
+
+Chiudi
+बंद करें
+
+Apri
+खोलें
+
+È già installato, nella stessa versione.
+यह इसी संस्करण में पहले से इंस्टॉल है।
+
+Ora c'è la versione {}: verrà sostituita.
+अभी संस्करण {} इंस्टॉल है: वह बदल दिया जाएगा।
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Debian आर्काइव से: हस्ताक्षरित इंडेक्स, जाँची गई फ़ाइलें।
+
+Installazione di «{}»
+“{}” का इंस्टॉलेशन
+
+Installazione
+इंस्टॉलेशन
+
+Leggo il pacchetto…
+पैकेज पढ़ा जा रहा है…
+
+Cerco quello che gli serve…
+इसकी ज़रूरत की चीज़ें खोजी जा रही हैं…
+
+«{}» non si installa
+“{}” इंस्टॉल नहीं हो सकता
+
+Non posso aprire il pacchetto
+पैकेज नहीं खुल सकता
+
+Un momento.
+एक पल।
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+कुछ ज़रूरी पैकेज नहीं हैं: उन्हें Debian आर्काइव में खोजा जा रहा है।
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+{} के इंडेक्स पर उसकी कुंजी का वैध हस्ताक्षर नहीं है: इसका उपयोग नहीं होगा
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+{} के इंडेक्स पर वैध Debian हस्ताक्षर नहीं है: इसका उपयोग नहीं होगा
+
+l'indice di {} non è firmato: non lo uso
+{} का इंडेक्स हस्ताक्षरित नहीं है: इसका उपयोग नहीं होगा
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+{} का इंडेक्स पुराना हो चुका है (या घड़ी आगे है)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+{} का पैकेज इंडेक्स हस्ताक्षरित इंडेक्स से मेल नहीं खाता
+
+l'indice di {} è danneggiato
+{} का इंडेक्स खराब है
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+Debian आर्काइव की कुंजियाँ नहीं हैं (debian-archive-keyring): डाउनलोड की जाँच नहीं हो सकती
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+“{}” को “{}” चाहिए, जो न सिस्टम पर है, न Debian आर्काइव में।
+
+, che è installato
+, जो इंस्टॉल है
+
+non va d'accordo con
+टकराता है
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+“{}” {} “{}”{}: इसके लिए जगह बनाने को मैं पैकेज नहीं हटाऊँगा।
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+“{}” का नया संस्करण चाहिए होगा, पर “{}” को इंस्टॉल वाला ({}) चाहिए।
+
+«{}» è per un altro tipo di processore ({}).
+“{}” दूसरी तरह के प्रोसेसर ({}) के लिए है।
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+“{}” एक वर्चुअल पैकेज है: कई पैकेज इसे देते हैं, कोई एक चुनें
+
+«{}» non c'è nell'archivio di Debian
+“{}” Debian आर्काइव में नहीं है
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+इंडेक्स “{}” के लिए कोई SHA-256 योग नहीं देता: डाउनलोड नहीं होगा
+
+«{}» scaricato non corrisponde all'indice firmato
+डाउनलोड किया गया “{}” हस्ताक्षरित इंडेक्स से मेल नहीं खाता
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+डाउनलोड किए गए पैकेज सहेज नहीं सके (जगह खत्म?)
+
+Immagini
+चित्र
+
+Anteprima
+प्रीव्यू
+
+Pagine web
+वेब पेज
+
+Editor di testo
+टेक्स्ट एडिटर
+
+Apri con Anteprima
+प्रीव्यू से खोलें
+
+Apri con Paint
+Paint से खोलें
+
+Apri con Editor di testo
+टेक्स्ट एडिटर से खोलें
+
+Virtuale
+वर्चुअल
+
+Nessuna
+कोई नहीं
+
+Gestione disco
+डिस्क प्रबंधन
+
+Dischi
+डिस्क
+
+Nessun disco
+कोई डिस्क नहीं
+
+{} · {} · liberi {} su {}
+{} · {} · {} खाली, कुल {}
+
+Espelli
+निकालें
+
+Sconosciuta
+अज्ञात
+
+{} · non montata
+{} · माउंट नहीं
+
+{}: non espulso ({})
+{}: नहीं निकला ({})
+
+Faccine
+स्माइली
+
+Persone
+लोग
+
+Cuori
+दिल
+
+Natura
+प्रकृति
+
+Cibo
+खाना
+
+Attività
+गतिविधियाँ
+
+Viaggi
+यात्रा
+
+Oggetti
+वस्तुएँ
+
+Simboli
+चिह्न
+
+Le emoji che scegli compaiono qui
+आप जो इमोजी चुनते हैं वे यहाँ दिखते हैं
+
+Niente negli appunti
+क्लिपबोर्ड पर कुछ नहीं
+
+Quello che copi resta qui finché non spegni
+आप जो कॉपी करते हैं वह बंद करने तक यहाँ रहता है
+
+Emoji e appunti
+इमोजी और क्लिपबोर्ड
+
+Appunti
+क्लिपबोर्ड
+
+Cancella tutto
+सब साफ़ करें
+
+Home
+होम
+
+Scrivania
+डेस्कटॉप
+
+Documenti
+दस्तावेज़
+
+Scaricati
+डाउनलोड
+
+Musica
+संगीत
+
+Video
+वीडियो
+
+Cestino
+रद्दी
+
+Immagine
+चित्र
+
+Documento di testo
+टेक्स्ट दस्तावेज़
+
+Archivio
+आर्काइव
+
+Codice sorgente
+सोर्स कोड
+
+Applicazione
+ऐप्लिकेशन
+
+Cartella
+फ़ोल्डर
+
+Non si può spostare nel Cestino: {}
+रद्दी में नहीं भेज सकते: {}
+
+Non si può eliminare: {}
+हटा नहीं सकते: {}
+
+Nuova cartella
+नया फ़ोल्डर
+
+Nuova cartella {}
+नया फ़ोल्डर {}
+
+Non si può creare: {}
+बना नहीं सकते: {}
+
+Il file è vuoto
+फ़ाइल खाली है
+
+Ovunque
+हर जगह
+
+Nessun risultato
+कोई परिणाम नहीं
+
+Cerca nei file
+फ़ाइलें खोजें
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+नाम से, सिर्फ़ पहले अक्षर या टाइपो के साथ भी। उद्धरण चिह्नों में, हूबहू शब्द। टेक्स्ट फ़ाइलें उनकी सामग्री से भी।
+
+Nulla si chiama così o lo dice, in nessun disco.
+किसी भी डिस्क पर कुछ भी इस नाम का नहीं, न इसमें ऐसा लिखा है।
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+“{}” में कुछ भी इस नाम का नहीं, न इसमें ऐसा लिखा है। हर जगह खोजकर देखें।
+
+Progetti
+प्रोजेक्ट
+
+Nuova scheda
+नया टैब
+
+Chiudi la scheda
+टैब बंद करें
+
+Rinomina
+नाम बदलें
+
+Sposta nel cestino
+रद्दी में भेजें
+
+Seleziona tutto
+सभी चुनें
+
+Cerca
+खोजें
+
+Vai
+जाएँ
+
+Cartella superiore
+ऊपरी फ़ोल्डर
+
+Scheda successiva
+अगला टैब
+
+Risorse
+स्थान
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+आप जो हटाते हैं वह रद्दी खाली करने तक यहाँ रहता है।
+
+Il cestino è vuoto
+रद्दी खाली है
+
+Trascina qui i file da copiare.
+कॉपी करने के लिए फ़ाइलें यहाँ खींचें।
+
+La cartella è vuota
+फ़ोल्डर खाली है
+
+Elimina definitivamente
+स्थायी रूप से हटाएँ
+
+Sposta nel Cestino
+रद्दी में भेजें
+
+Apri in una nuova scheda
+नए टैब में खोलें
+
+Mostra nella cartella
+फ़ोल्डर में दिखाएँ
+
+Svuota il Cestino
+रद्दी खाली करें
+
+Tutti i tipi
+सभी प्रकार
+
+Cartelle
+फ़ोल्डर
+
+Archivi
+आर्काइव
+
+Codice
+कोड
+
+Processi
+प्रोसेस
+
+Rete
+नेटवर्क
+
+Disco
+डिस्क
+
+App
+ऐप
+
+Programmi
+प्रोग्राम
+
+Termina
+समाप्त करें
+
+ (nel dock)
+ (डॉक में)
+
+Niente si chiama «{}».
+“{}” नाम का कुछ नहीं है।
+
+Nessun processo
+कोई प्रोसेस नहीं
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · मेमोरी {} / {} · नेटवर्क {}/s · डिस्क {}/s · {} घं {} मि से चालू
+
+Utilizzo
+उपयोग
+
+Del sistema
+सिस्टम के
+
+Cambi di contesto
+कॉन्टेक्स्ट स्विच
+
+Dei programmi
+प्रोग्रामों के
+
+Di justOS
+justOS के
+
+Ne usa di più
+सबसे ज़्यादा इस्तेमाल
+
+Nessuna scheda di rete
+कोई नेटवर्क अडैप्टर नहीं
+
+1 scheda di rete
+1 नेटवर्क अडैप्टर
+
+{} schede di rete
+{} नेटवर्क अडैप्टर
+
+Ricevuti
+प्राप्त
+
+Inviati
+भेजा गया
+
+Stato
+स्थिति
+
+Connessa
+कनेक्टेड
+
+Non connessa
+कनेक्ट नहीं
+
+Indirizzo fisico
+भौतिक पता
+
+Letti
+पढ़ा गया
+
+Scritti
+लिखा गया
+
+Lettura
+पढ़ा जा रहा है
+
+Scrittura
+लिखा जा रहा है
+
+Cache
+कैश
+
+Spazio in tutto
+कुल जगह
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+प्रोग्राम तुरंत बंद होता है: जो सहेजा नहीं गया वह खो जाएगा।
+
+Processo
+प्रोसेस
+
+Passa all'app
+ऐप पर जाएँ
+
+Chiudi la finestra
+विंडो बंद करें
+
+Termina il programma
+प्रोग्राम समाप्त करें
+
+Nascondi i thread
+थ्रेड छिपाएँ
+
+Mostra i thread
+थ्रेड दिखाएँ
+
+La mia musica
+मेरा संगीत
+
+Suoni di justOS
+justOS की ध्वनियाँ
+
+Tutti i brani
+सभी गाने
+
+Preferiti
+पसंदीदा
+
+Nessuna scheda audio: collegane una per ascoltare
+कोई साउंड कार्ड नहीं: सुनने के लिए एक लगाएँ
+
+Libreria
+लाइब्रेरी
+
+In riproduzione
+अभी बज रहा है
+
+Riproduci
+चलाएँ
+
+Casuale
+शफ़ल
+
+Cerca un brano
+गाना खोजें
+
+Nessun brano
+कोई गाना नहीं
+
+Nessun preferito
+कोई पसंदीदा नहीं
+
+Premi il cuore accanto a un brano (o L).
+गाने के बगल वाला दिल दबाएँ (या L)।
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+अपनी MP3, FLAC या WAV फ़ाइलें संगीत फ़ोल्डर में रखें।
+
+Scegli un brano
+कोई गाना चुनें
+
+Controlli
+नियंत्रण
+
+Riproduci o metti in pausa
+चलाएँ या रोकें
+
+Brano successivo
+अगला गाना
+
+Brano precedente
+पिछला गाना
+
+Avanti di 10 secondi
+10 सेकंड आगे
+
+Indietro di 10 secondi
+10 सेकंड पीछे
+
+Alza il volume
+आवाज़ बढ़ाएँ
+
+Abbassa il volume
+आवाज़ घटाएँ
+
+Brano
+गाना
+
+Aggiungi ai preferiti
+पसंदीदा में जोड़ें
+
+Nuova nota
+नया नोट
+
+Nessun altro testo
+कोई और टेक्स्ट नहीं
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+नोट्स में आपका स्वागत है\n\nअपने विचार यहाँ लिखें: पहली पंक्ति शीर्षक बन जाती है और सब कुछ अपने आप सहेजा जाता है।\n\nकुछ शॉर्टकट:\n• Ctrl+N नया नोट\n• Ctrl+F सभी नोट खोजें\n• Ctrl+L बुलेट सूची बनाता है\n• Ctrl+P नोट को ऊपर पिन करता है\n
+
+Scrivi una nota…
+नोट लिखें…
+
+Fissate
+पिन किए गए
+
+Prima
+पहले के
+
+Nota
+नोट
+
+Cerca nelle note
+नोट्स खोजें
+
+Nessuna nota
+कोई नोट नहीं
+
+Premi Nuova nota per cominciare.
+शुरू करने के लिए नया नोट दबाएँ।
+
+Nessuna nota aperta
+कोई नोट खुला नहीं
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+बाईं ओर से कोई चुनें, या बस टाइप करें: नोट अपने आप बन जाता है।
+
+Nota fissata
+पिन किया नोट
+
+Ultima modifica
+अंतिम संपादन
+
+Salvata
+सहेजा गया
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+नोट रद्दी में जाता है: वहाँ से अब भी बहाल हो सकता है।
+
+Fissa in alto
+ऊपर पिन करें
+
+Elimina la nota
+नोट हटाएँ
+
+Taglia
+काटें
+
+Copia
+कॉपी करें
+
+Elenco puntato
+बुलेट सूची
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+पेंसिल
+
+Pennello
+ब्रश
+
+Evidenziatore
+हाइलाइटर
+
+Gomma
+इरेज़र
+
+Riempimento
+भरें
+
+Linea
+रेखा
+
+Rettangolo
+आयत
+
+Ellisse
+दीर्घवृत्त
+
+Contagocce
+आईड्रॉपर
+
+Impossibile aprire l'immagine
+चित्र नहीं खुल सकता
+
+Non salvato: {}
+सहेजा नहीं गया: {}
+
+Senza titolo
+शीर्षकहीन
+
+Nuovo
+नया
+
+Apri…
+खोलें…
+
+Salva con nome…
+इस रूप में सहेजें…
+
+Tutte le foto
+सभी फ़ोटो
+
+Preferite
+पसंदीदा
+
+Le mie immagini
+मेरे चित्र
+
+Sfondi
+वॉलपेपर
+
+È lo sfondo ora
+अब यह वॉलपेपर है
+
+Sfondo
+वॉलपेपर
+
+Piccole
+छोटे
+
+Medie
+मध्यम
+
+Grandi
+बड़े
+
+Nessuna preferita
+कोई पसंदीदा नहीं
+
+Apri una foto e premi il cuore (o F).
+कोई फ़ोटो खोलें और दिल दबाएँ (या F)।
+
+Nessuno sfondo
+कोई वॉलपेपर नहीं
+
+Gli sfondi di sistema non ci sono.
+सिस्टम वॉलपेपर गायब हैं।
+
+Nessuna foto
+कोई फ़ोटो नहीं
+
+{} di {}
+{} / {}
+
+Immagine non leggibile
+अपठनीय चित्र
+
+Il file è rovinato o è troppo grande.
+फ़ाइल खराब है या बहुत बड़ी है।
+
+Tipo
+प्रकार
+
+Pixel
+पिक्सेल
+
+Dimensione
+आकार
+
+Modificata
+संशोधित
+
+Dove
+स्थान
+
+Dettagli
+विवरण
+
+Miniature più grandi
+बड़े थंबनेल
+
+Miniature più piccole
+छोटे थंबनेल
+
+Aggiungi alle preferite
+पसंदीदा में जोड़ें
+
+Informazioni
+जानकारी
+
+Chiudi la foto
+फ़ोटो बंद करें
+
+Salva come
+इस रूप में सहेजें
+
+Nome del file
+फ़ाइल का नाम
+
+Nessun file
+कोई फ़ाइल नहीं
+
+{}: salva
+{}: सहेजें
+
+{}: apri
+{}: खोलें
+
+Mai
+कभी नहीं
+
+Auto
+ऑटो
+
+Automatica
+स्वचालित
+
+Non riuscito: {}
+विफल: {}
+
+Il tuo nome
+आपका नाम
+
+Nome del dispositivo
+डिवाइस का नाम
+
+Configurazione iniziale
+शुरुआती सेटअप
+
+Risoluzione
+रिज़ॉल्यूशन
+
+Fuso orario
+समय क्षेत्र
+
+Indirizzo automatico
+स्वचालित पता
+
+Disposizione
+व्यवस्था
+
+Duplica
+मिरर
+
+Dimensione interfaccia
+इंटरफ़ेस का आकार
+
+Disposizione dei tasti
+कीबोर्ड लेआउट
+
+Generale
+सामान्य
+
+Aspetto
+रूप-रंग
+
+Suono
+ध्वनि
+
+Tastiera
+कीबोर्ड
+
+Data e ora
+तारीख और समय
+
+Blocco e password
+लॉक और पासवर्ड
+
+Accessibilità
+सुलभता
+
+App predefinite
+डिफ़ॉल्ट ऐप
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+वायरलेस कीबोर्ड और माउस। डिवाइस को पेयरिंग मोड में डालकर (आम तौर पर कोई बटन दबाए रखकर) खोजें।
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+जब तक आप अनुमति न दें, ऐप के पास कोई अनुमति नहीं होती: पहली बार ज़रूरत पड़ने पर वे आपसे पूछते हैं। यहाँ आप अपना फ़ैसला बदल सकते हैं।
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+नेटवर्क होने पर समय अपने आप सही रहता है, डेलाइट सेविंग टाइम बदलने पर भी।
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+स्क्रीन बेहतर देखने और बिना भौतिक कीबोर्ड के justOS इस्तेमाल करने के लिए।
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+अपडेट justOS की दूसरी प्रति में लिखा जाता है: इस्तेमाल वाली आपके रीस्टार्ट करने तक वैसी ही रहती है, और नई वाली शुरू न हो तो अपने आप वापस लौट जाती है।
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+वह ऐप जो हर प्रकार की फ़ाइल को डबल क्लिक से खोलता है। सिर्फ़ एक बार के लिए: Files में राइट-क्लिक › इससे खोलें।
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+जिन नेटवर्क से आप जुड़ते हैं उनके पासवर्ड इसी कंप्यूटर पर रहते हैं, जहाँ ऐप उन तक नहीं पहुँच सकते। कनेक्शन न हो तो justOS सबसे मज़बूत ज्ञात नेटवर्क से खुद जुड़ जाता है।
+
+Collega
+कनेक्ट करें
+
+Scollega
+डिस्कनेक्ट करें
+
+Neutro
+तटस्थ
+
+Turchese
+फ़िरोज़ी
+
+Arancione
+नारंगी
+
+Rosa
+गुलाबी
+
+Consentito
+अनुमति है
+
+Negato una volta: lo chiederà ancora una volta
+एक बार अस्वीकार: एक बार फिर पूछेगा
+
+Negato
+अस्वीकृत
+
+Non ancora chiesto: lo chiederà quando serve
+अभी नहीं पूछा: ज़रूरत पर पूछेगा
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+अगर इस कंप्यूटर में यह है, तो justOS के पास अभी इसका ड्राइवर नहीं है।
+
+{} a {} · in attesa di un indirizzo
+{} से {} · पते का इंतज़ार
+
+Ricerca delle reti…
+नेटवर्क खोजे जा रहे हैं…
+
+Rete conosciuta
+ज्ञात नेटवर्क
+
+Dal router: {}/{}
+राउटर से: {}/{}
+
+Lo chiede al router appena c'è la rete
+नेटवर्क मिलते ही राउटर से माँगता है
+
+Scritto a mano qui sotto
+नीचे हाथ से डाला गया
+
+Con il prefisso: 192.168.1.50/24
+प्रीफ़िक्स के साथ: 192.168.1.50/24
+
+Il router della rete
+नेटवर्क का राउटर
+
+Vuoto: il router
+खाली: राउटर
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+अमान्य पता: उदाहरण के लिए 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+डाले गए पते से मेल नहीं खाता
+
+Indirizzo salvato
+पता सहेजा गया
+
+Come ti saluta justOS
+justOS आपका अभिवादन कैसे करे
+
+La rifai al prossimo avvio
+अगली बार शुरू होने पर फिर चलाएँ
+
+Versione
+संस्करण
+
+Tema
+थीम
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+विंडो, डॉक और बार। स्वचालित: सुबह 7 से शाम 7 तक हल्की
+
+Colore d'accento
+एक्सेंट रंग
+
+Pulsanti, interruttori e ciò che è selezionato
+बटन, स्विच और चुनी हुई चीज़ें
+
+Barra
+बार
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+छिपता है: विंडो के नीचे हट जाता है; पॉइंटर नीचे ले जाने पर लौटता है
+
+Dietro le finestre e nella schermata di blocco
+विंडो के पीछे और लॉक स्क्रीन पर
+
+Scelta dal firmware: nessun driver video la può cambiare.
+फ़र्मवेयर ने चुना है: कोई वीडियो ड्राइवर इसे बदल नहीं सकता।
+
+Testo e finestre più grandi
+बड़ा टेक्स्ट और विंडो
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125% के लिए कम से कम 1000 × 750 की स्क्रीन चाहिए
+
+Fluidità
+सहजता
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+अधिकतम फ़्रेम प्रति सेकंड (स्वचालित: {} Hz)
+
+Tutti mostrano la stessa scrivania
+सभी एक ही डेस्कटॉप दिखाते हैं
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+किसी मॉनिटर को मुख्य बनाने के लिए उस पर टैप करें: घड़ी और डॉक वहीं रहते हैं
+
+Il monitor a sinistra passa a destra
+बायाँ मॉनिटर दाईं ओर जाता है
+
+Tutti i monitor mostrano la stessa cosa
+सभी मॉनिटर एक ही चीज़ दिखाते हैं
+
+Volume
+वॉल्यूम
+
+Suono di prova
+टेस्ट ध्वनि
+
+Un breve tono al volume scelto
+चुने हुए वॉल्यूम पर एक छोटी टोन
+
+Suono all'avvio
+शुरू होने की ध्वनि
+
+Quando compare la scrivania
+जब डेस्कटॉप दिखे
+
+Scheda audio
+साउंड कार्ड
+
+Volume e suoni compaiono quando ce n'è una.
+साउंड कार्ड होने पर वॉल्यूम और ध्वनियाँ दिखती हैं।
+
+Questa foto non si può modificare
+यह फ़ोटो संपादित नहीं हो सकती
+
+Gli sfondi di sistema non si eliminano
+सिस्टम वॉलपेपर हटाए नहीं जा सकते
+
+Nel Cestino
+रद्दी में भेजा गया
+
+Copia salvata
+प्रति सहेजी गई
+
+Libero
+मुक्त
+
+Luce
+रोशनी
+
+Contrasto
+कंट्रास्ट
+
+Calore
+गरमाहट
+
+Salva una copia
+एक प्रति सहेजें
+
+manca la memoria
+पर्याप्त मेमोरी नहीं
+
+Manca la memoria
+पर्याप्त मेमोरी नहीं
+
+Ruota e specchia
+घुमाएँ और पलटें
+
+Ritaglia
+क्रॉप करें
+
+Ripristina
+रीसेट करें
+
+la foto non si legge
+फ़ोटो पढ़ी नहीं जा सकती
+
+la foto è cambiata nel frattempo
+इस बीच फ़ोटो बदल गई है
+
+modificata
+संपादित
+
+Riduci movimento
+गति कम करें
+
+Finestre e barra cambiano subito, senza animazioni
+विंडो और बार बिना एनिमेशन के तुरंत बदलते हैं
+
+Contrasto elevato
+उच्च कंट्रास्ट
+
+Finestre opache, testo e bordi più netti
+अपारदर्शी विंडो, साफ़ टेक्स्ट और किनारे
+
+Segue il puntatore. Anche con Just + e Just -
+पॉइंटर के साथ चलता है। Just + और Just - से भी
+
+Scrivi con il mouse o con il tocco
+माउस या टच से टाइप करें
+
+Cerca se c'è una versione nuova di justOS
+justOS का नया संस्करण जाँचें
+
+Chiedo l'ultima versione
+नवीनतम संस्करण पूछा जा रहा है
+
+La {} è l'ultima versione
+संस्करण {} नवीनतम है
+
+justOS {} è pronto da installare
+justOS {} इंस्टॉल के लिए तैयार है
+
+justOS {} è nelle release su GitHub
+justOS {} GitHub की रिलीज़ में है
+
+{}%, accanto a questo sistema
+{}%, इस सिस्टम के बगल में
+
+justOS {} parte al prossimo riavvio
+justOS {} अगले रीस्टार्ट पर शुरू होगा
+
+Le app del Negozio sono aggiornate
+स्टोर के ऐप अद्यतित हैं
+
+1 app da aggiornare
+1 ऐप अपडेट करना है
+
+{} app da aggiornare
+{} ऐप अपडेट करने हैं
+
+Copia in uso
+इस्तेमाल वाली प्रति
+
+Quella che parte adesso
+जो अभी शुरू होती है
+
+L'altra copia
+दूसरी प्रति
+
+Per tornare indietro: Info sistema › Aggiornamenti
+वापस जाने के लिए: इस कंप्यूटर के बारे में › अपडेट
+
+Firefox si installa dal Negozio
+Firefox स्टोर से इंस्टॉल होता है
+
+Si aprono con un doppio clic in File
+Files में डबल क्लिक से खुलते हैं
+
+Le lettere e i simboli dei tasti
+कुंजियों के अक्षर और चिह्न
+
+Presa dalla rete
+नेटवर्क से
+
+Dalla rete, appena c'è la connessione
+कनेक्शन मिलते ही नेटवर्क से
+
+Dall'orologio del computer
+कंप्यूटर की घड़ी से
+
+Ora automatica
+समय अपने आप सेट करें
+
+Con l'ora legale dove c'è
+जहाँ लागू हो वहाँ डेलाइट सेविंग टाइम के साथ
+
+Orologio del computer in UTC
+कंप्यूटर की घड़ी UTC में
+
+Lascialo spento se sul computer c'è anche Windows
+अगर इस कंप्यूटर पर Windows भी है तो इसे बंद रखें
+
+Chiesta per sbloccare il computer
+कंप्यूटर अनलॉक करने के लिए पूछा जाता है
+
+Nessuna: il computer si sblocca senza
+कोई नहीं: कंप्यूटर बिना पासवर्ड के अनलॉक होता है
+
+Blocca dopo
+इसके बाद लॉक करें
+
+Senza usare il computer
+कंप्यूटर इस्तेमाल किए बिना
+
+Compare qui quando justOS ne trova uno.
+justOS को मिलने पर यहाँ दिखता है।
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+कुछ सेकंड के लिए: कीबोर्ड, माउस और आस-पास के अन्य डिवाइस
+
+Cerca dispositivi
+डिवाइस खोजें
+
+non associato
+पेयर नहीं
+
+Nessuna app ha ancora chiesto qualcosa.
+किसी ऐप ने अभी कुछ नहीं माँगा।
+
+Quando un'app lo chiederà, la troverai qui.
+कोई ऐप माँगेगा तो आपको यहाँ मिलेगा।
+
+Tutti i permessi
+सभी अनुमतियाँ
+
+Nessuna app l'ha chiesto
+किसी ऐप ने नहीं माँगा
+
+{} app, non ancora chiesto
+{} ऐप, अभी नहीं पूछा
+
+Scuro
+गहरा
+
+Chiaro
+हल्का
+
+Automatico
+स्वचालित
+
+Sempre visibile
+हमेशा दिखे
+
+Si nasconde
+छिपता है
+
+Spenta
+बंद
+
+Prova
+परखें
+
+Chiedi di nuovo
+दोबारा पूछें
+
+Indietro
+पीछे
+
+Apri il Negozio
+स्टोर खोलें
+
+Scambia
+अदला-बदली करें
+
+Disconnetti
+डिस्कनेक्ट करें
+
+Connetti
+कनेक्ट करें
+
+Risultati per “{}”
+“{}” के परिणाम
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+ऐप जो {} की अनुमति माँग सकते हैं। बंद: बिना और पूछे अस्वीकार।
+
+Imposta
+सेट करें
+
+Nuova password
+नया पासवर्ड
+
+Togli
+हटाएँ
+
+Usa
+इस्तेमाल करें
+
+Password della rete
+नेटवर्क पासवर्ड
+
+Principale
+मुख्य
+
+Non si può cambiare ora
+अभी बदला नहीं जा सकता
+
+Password tolta
+पासवर्ड हटाया गया
+
+Password impostata
+पासवर्ड सेट हुआ
+
+Nome salvato
+नाम सहेजा गया
+
+Al prossimo avvio
+अगली बार शुरू होने पर
+
+Monitor principale cambiato
+मुख्य मॉनिटर बदला गया
+
+Monitor scambiati
+मॉनिटर अदले गए
+
+Monitor affiancati
+मॉनिटर अगल-बगल
+
+Monitor duplicati
+मॉनिटर मिरर किए गए
+
+Risoluzione non disponibile
+रिज़ॉल्यूशन उपलब्ध नहीं
+
+Dimensione non disponibile
+आकार उपलब्ध नहीं
+
+Di nuovo dal router
+फिर राउटर से
+
+Fuso orario cambiato
+समय क्षेत्र बदला गया
+
+Tastiera cambiata
+कीबोर्ड बदला गया
+
+Bluetooth spento
+Bluetooth बंद
+
+Bluetooth acceso
+Bluetooth चालू
+
+Nessun dispositivo trovato
+कोई डिवाइस नहीं मिला
+
+Trovato un dispositivo
+एक डिवाइस मिला
+
+Associato e collegato
+पेयर और कनेक्ट हुआ
+
+Collegato
+कनेक्टेड
+
+Scollegato
+डिस्कनेक्ट हुआ
+
+Dimenticato: per usarlo di nuovo va associato
+भुला दिया गया: इस्तेमाल के लिए फिर पेयर करें
+
+Sezione precedente
+पिछला अनुभाग
+
+Sezione successiva
+अगला अनुभाग
+
+Risoluzione dello schermo
+स्क्रीन रिज़ॉल्यूशन
+
+Blocco automatico
+ऑटो-लॉक
+
+Processi e uso del processore
+प्रोसेस और प्रोसेसर का उपयोग
+
+App e aggiornamenti
+ऐप और अपडेट
+
+File eliminati
+हटाई गई फ़ाइलें
+
+Calcolo
+गणना
+
+Invio per copiarlo
+कॉपी करने के लिए Enter
+
+App di justOS
+justOS के ऐप
+
+Inizio
+होम
+
+Contenuto
+सामग्री
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+माइक्रोफ़ोन की अनुमति नहीं है: इसे सेटिंग्स › गोपनीयता में बदलें
+
+Nessun microfono collegato: si registra silenzio
+कोई माइक्रोफ़ोन नहीं: सन्नाटा रिकॉर्ड हो रहा है
+
+Non si sente: {}
+चला नहीं सकते: {}
+
+Impossibile leggere la registrazione
+रिकॉर्डिंग पढ़ नहीं सके
+
+Registrazioni
+रिकॉर्डिंग
+
+Nessuna registrazione
+कोई रिकॉर्डिंग नहीं
+
+Premi il tasto rosso per cominciare.
+शुरू करने के लिए लाल बटन दबाएँ।
+
+Usare il microfono?
+माइक्रोफ़ोन इस्तेमाल करें?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+साउंड रिकॉर्डर सिर्फ़ बटन दबाने के दौरान माइक्रोफ़ोन से रिकॉर्ड करता है।
+
+Interrompi
+रोकें
+
+Registra
+रिकॉर्ड करें
+
+Senza il microfono non si registra
+माइक्रोफ़ोन के बिना रिकॉर्ड नहीं कर सकते
+
+Programmati
+निर्धारित
+
+Contrassegnati
+फ़्लैग किए गए
+
+Completati
+पूरे हुए
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+justOS के ऐप आज़माएँ\nसेटिंग्स में वॉलपेपर चुनें\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+justOS के ऐप आज़माएँ\nसेटिंग्स में वॉलपेपर चुनें\n[x] justOS शुरू करें\n
+
+Le mie liste
+मेरी सूचियाँ
+
+Nome della lista
+सूची का नाम
+
+Nuova lista
+नई सूची
+
+Niente da fare
+करने को कुछ नहीं
+
+1 da fare
+1 काम बाकी
+
+{} da fare
+{} काम बाकी
+
+Nuovo promemoria (Invio per aggiungerlo)
+नया रिमाइंडर (जोड़ने के लिए Enter)
+
+Nessuno completato
+कोई पूरा नहीं
+
+Quello che spunti finisce qui.
+जिन्हें आप टिक करते हैं वे यहाँ आते हैं।
+
+Niente per oggi
+आज के लिए कुछ नहीं
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+आज (या पहले) देय रिमाइंडर यहाँ हैं।
+
+Niente in programma
+कुछ निर्धारित नहीं
+
+Dai un giorno a un promemoria: compare qui.
+रिमाइंडर को कोई दिन दें: वह यहाँ दिखेगा।
+
+Nessun contrassegno
+कुछ फ़्लैग नहीं
+
+Contrassegna un promemoria con F.
+F से रिमाइंडर फ़्लैग करें।
+
+Niente da fare. Ottimo!
+करने को कुछ नहीं। बढ़िया!
+
+Scrivi sopra per aggiungere un promemoria.
+रिमाइंडर जोड़ने के लिए ऊपर टाइप करें।
+
+Nuovo promemoria
+नया रिमाइंडर
+
+Contrassegna
+फ़्लैग करें
+
+Scadenza
+देय तारीख
+
+Tra una settimana
+एक हफ़्ते में
+
+Scopri
+खोजें-देखें
+
+Installate
+इंस्टॉल किए गए
+
+Tutte
+सभी
+
+Risultati
+परिणाम
+
+In evidenza
+विशेष रुप से प्रदर्शित
+
+Tutte le app
+सभी ऐप
+
+Nessuna app installata dal Negozio
+स्टोर से कोई ऐप इंस्टॉल नहीं
+
+Nessuna app
+कोई ऐप नहीं
+
+Cerca «{}» su GitHub
+GitHub पर “{}” खोजें
+
+Aggiorno il catalogo…
+कैटलॉग अपडेट हो रहा है…
+
+Ottieni
+पाएँ
+
+La trovi tra le applicazioni.
+आप इसे ऐप्लिकेशन में पाएँगे।
+
+Si usa nel Terminale.
+इसका उपयोग टर्मिनल में होता है।
+
+Installazione non riuscita: {}
+इंस्टॉलेशन विफल: {}
+
+Serve una connessione a internet.
+इंटरनेट कनेक्शन चाहिए।
+
+Controlla ora
+अभी जाँचें
+
+Aggiorna tutte
+सभी अपडेट करें
+
+Aggiorna le app automaticamente
+ऐप अपने आप अपडेट करें
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+हर छह घंटे में; खुला ऐप बंद करने पर अपडेट होता है
+
+Le tue app sono aggiornate
+आपके ऐप अद्यतित हैं
+
+Chiede anche: {}
+यह भी माँगता है: {}
+
+Si installa quando chiudi l'app
+ऐप बंद करने पर इंस्टॉल होगा
+
+Scaricato
+डाउनलोड हुआ
+
+Aggiornata
+अपडेट हुआ
+
+Puoi installarla di nuovo quando vuoi.
+आप इसे जब चाहें फिर इंस्टॉल कर सकते हैं।
+
+Non si è potuta rimuovere: {}
+हटा नहीं सके: {}
+
+Cerco su GitHub…
+GitHub पर खोजा जा रहा है…
+
+GitHub non risponde
+GitHub जवाब नहीं दे रहा
+
+«{}» su GitHub
+GitHub पर “{}”
+
+Nessun progetto trovato
+कोई प्रोजेक्ट नहीं मिला
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+इस रिलीज़ में justOS के लिए कोई संस्करण (static Linux, Windows x64 या Android) नहीं।
+
+app per justOS
+justOS के लिए ऐप
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+GitHub के ऐप justOS द्वारा सत्यापित नहीं होते: सिर्फ़ भरोसेमंद प्रोजेक्ट इंस्टॉल करें।
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+किसी प्रोजेक्ट का लिंक पेस्ट करें: justOS सही संस्करण ढूँढकर पूछता है कि इंस्टॉल करें या नहीं।
+
+Incolla un link con Ctrl+V
+Ctrl+V से लिंक पेस्ट करें
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+रिलीज़ की फ़ाइलों में (static) Linux प्रोग्राम, Windows x64 प्रोग्राम या Android ऐप होने चाहिए।
+
+Questo non sembra un link di GitHub
+यह GitHub लिंक जैसा नहीं लगता
+
+Un link è fatto così: github.com/autore/progetto
+लिंक ऐसा होता है: github.com/author/project
+
+Cerco una versione di {} per justOS…
+justOS के लिए {} का संस्करण खोजा जा रहा है…
+
+{} non ha ancora pubblicato release.
+{} ने अभी कोई रिलीज़ प्रकाशित नहीं की है।
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+{} की किसी रिलीज़ (नवीनतम {}) में static Linux, Windows x64 या Android का प्रोग्राम नहीं है।
+
+Nessuna versione per justOS
+justOS के लिए कोई संस्करण नहीं
+
+Nessuna descrizione
+कोई विवरण नहीं
+
+{} · app per justOS
+{} · justOS के लिए ऐप
+
+È installata.
+यह इंस्टॉल हो गया है।
+
+La sto installando…
+इंस्टॉल किया जा रहा है…
+
+Altri file di questa versione
+इस संस्करण की अन्य फ़ाइलें
+
+Rimuovi
+हटाएँ
+
+{} · {} di {}
+{} · {} / {}
+
+Ultima
+नवीनतम
+
+Provenienza
+स्रोत-स्थान
+
+Fonte
+स्रोत
+
+Licenza
+लाइसेंस
+
+Novità
+नया क्या है
+
+Descrizione
+विवरण
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nअनुमतियाँ: यह {} की अनुमति माँग सकता है। पहली बार आप तय करते हैं, और आप इसे सेटिंग्स में ऐप गोपनीयता के तहत बदल सकते हैं।
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nसंस्करण {} उपलब्ध है (आपके पास {} है)।
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nइसका उपयोग टर्मिनल में “{}” कमांड से होता है।
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nयह Windows प्रोग्राम है: justOS इसे winrun से शुरू करता है, जो Windows के कुछ फ़ंक्शन जानता है।
+
+Controlla gli aggiornamenti
+अपडेट जाँचें
+
+Categorie
+श्रेणियाँ
+
+Cerca app
+ऐप खोजें
+
+il catalogo non è disponibile ({})
+कैटलॉग उपलब्ध नहीं है ({})
+
+il catalogo è danneggiato
+कैटलॉग खराब है
+
+il catalogo è vuoto
+कैटलॉग खाली है
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub दोबारा खोजने से पहले थोड़ा इंतज़ार करने को कह रहा है
+
+GitHub ha mandato una risposta illeggibile
+GitHub ने अपठनीय जवाब भेजा
+
+la firma dell'indice è illeggibile
+इंडेक्स का हस्ताक्षर अपठनीय है
+
+la firma dell'indice non è valida
+इंडेक्स का हस्ताक्षर वैध नहीं है
+
+l'indice è illeggibile
+इंडेक्स अपठनीय है
+
+l'indice ({}) è più vecchio di uno già visto ({})
+इंडेक्स ({}) पहले देखे गए ({}) से पुराना है
+
+il file scaricato non corrisponde all'indice
+डाउनलोड की गई फ़ाइल इंडेक्स से मेल नहीं खाती
+
+l'aggiornamento non è scaricato
+अपडेट डाउनलोड नहीं हुआ है
+
+sto già controllando
+पहले से जाँच चल रही है
+
+È disponibile una nuova versione di {}.
+{} का नया संस्करण उपलब्ध है।
+
+{} app hanno una nuova versione.
+{} ऐप का नया संस्करण है।
+
+Aggiornamenti disponibili
+अपडेट उपलब्ध हैं
+
+{} Apri il Negozio.
+{} स्टोर खोलें।
+
+nessun aggiornamento per questa app
+इस ऐप के लिए कोई अपडेट नहीं
+
+{} è aggiornata
+{} अपडेट हो गया
+
+Ora c'è la versione {}.
+अभी संस्करण {} इंस्टॉल है।
+
+Aggiornamento non riuscito
+अपडेट विफल
+
+solo il sistema può farlo
+यह सिर्फ़ सिस्टम कर सकता है
+
+scaricato, aspetta il tuo consenso
+डाउनलोड हुआ, आपकी सहमति का इंतज़ार
+
+scaricato, si installa alla chiusura
+डाउनलोड हुआ, बंद करने पर इंस्टॉल होगा
+
+non riuscito: {}
+विफल: {}
+
+Altro
+अन्य
+
+Copiato
+कॉपी किया गया
+
+Schermo copiato
+स्क्रीन कॉपी की गई
+
+Cerca un comando
+कमांड खोजें
+
+Nessun comando trovato
+कोई कमांड नहीं मिली
+
+Pulisci
+साफ़ करें
+
+Copia tutto
+सब कॉपी करें
+
+Pulisci lo schermo
+स्क्रीन साफ़ करें
+
+Interrompi il comando
+कमांड रोकें
+
+Non si può aprire: {}
+खोल नहीं सकते: {}
+
+File troppo grande (limite: 4 MiB)
+फ़ाइल बहुत बड़ी (सीमा: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+टेक्स्ट फ़ाइल नहीं (अमान्य UTF-8 या NUL बाइट)
+
+Niente da sostituire
+बदलने के लिए कुछ नहीं
+
+Testo più grande
+बड़ा टेक्स्ट
+
+Testo più piccolo
+छोटा टेक्स्ट
+
+Carattere monospaziato
+मोनोस्पेस फ़ॉन्ट
+
+Numeri di riga
+पंक्ति संख्याएँ
+
+Recenti
+हाल के
+
+I file che apri o salvi compaiono qui.
+आप जो फ़ाइलें खोलते या सहेजते हैं वे यहाँ दिखती हैं।
+
+Apri un file…
+फ़ाइल खोलें…
+
+Non ancora salvato
+अभी सहेजा नहीं
+
+Vai alla riga (1–{})
+पंक्ति पर जाएँ (1–{})
+
+Trova
+ढूँढें
+
+Sostituisci con
+इससे बदलें
+
+Sostituisci
+बदलें
+
+Modificato
+संपादित
+
+Salvato
+सहेजा गया
+
+Trova successivo
+अगला ढूँढें
+
+Vai alla riga…
+पंक्ति पर जाएँ…
+
+Ingrandisci il testo
+ज़ूम इन
+
+Riduci il testo
+ज़ूम आउट
+
+Dimensione normale
+वास्तविक आकार
+
+Il file non c'è più
+फ़ाइल अब नहीं है
+
+Il testo è stato salvato in Documenti come «{}».
+टेक्स्ट दस्तावेज़ में “{}” के नाम से सहेजा गया।
+
+ · {} di {}
+ · {} / {}
+
+Adatta
+फ़िट करें
+
+Il file è rovinato o in un formato che justOS non legge.
+फ़ाइल खराब है या ऐसे फ़ॉर्मेट में है जिसे justOS नहीं पढ़ सकता।
+
+Dimensioni
+विमाएँ
+
+Sullo schermo
+स्क्रीन पर
+
+girata di {}°
+{}° घुमाया गया
+
+Peso
+फ़ाइल का आकार
+
+Adatta alla finestra
+विंडो में फ़िट करें
+
+Dimensioni reali
+वास्तविक आकार
+
+Ingrandisci
+ज़ूम इन
+
+Riduci
+ज़ूम आउट
+
+Ruota a destra
+दाएँ घुमाएँ
+
+Ruota a sinistra
+बाएँ घुमाएँ
+
+Immagine precedente
+पिछला चित्र
+
+Immagine successiva
+अगला चित्र
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Just कुंजी, या खोजने और खोलने के लिए Just+Space
+
+Barra delle applicazioni
+टास्कबार
+
+Il dock in basso: le app aperte e quelle che tieni
+नीचे का डॉक: खुले ऐप और जिन्हें आप रखते हैं
+
+Esplora file (Win+E)
+फ़ाइल एक्सप्लोरर (Win+E)
+
+File, con Just+E
+Files, Just+E से
+
+Pannello di controllo
+कंट्रोल पैनल
+
+Impostazioni, con Just+,
+सेटिंग्स, Just+, से
+
+Gestione attività, con gli stessi tasti
+टास्क मैनेजर, उन्हीं कुंजियों से
+
+Uguali: la finestra dopo, chiudi la finestra
+वही: अगली विंडो, विंडो बंद करें
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D डेस्कटॉप दिखाता है, Just+L लॉक करता है
+
+Visualizzazione attività (Win+Tab)
+टास्क व्यू (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: विंडो और डेस्कटॉप
+
+Strumento di cattura (Win+Maiusc+S)
+स्निपिंग टूल (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; पूरी स्क्रीन के लिए PrtSc
+
+Si aprono con un doppio clic (Wine è già dentro)
+वे डबल क्लिक से खुलते हैं (Wine पहले से शामिल है)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32 और exFAT पढ़े और लिखे जा सकते हैं
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+सेटिंग्स › सुलभता: आवर्धक, कंट्रास्ट, ऑन-स्क्रीन कीबोर्ड
+
+Arrivi da Windows?
+Windows से आ रहे हैं?
+
+Ecco dove trovi quello che usavi.
+आप जो इस्तेमाल करते थे वह यहाँ मिलेगा।
+
+Ho capito
+समझ गया
+
+non parte: {}
+शुरू नहीं होता: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot {} के साथ खत्म हुआ, प्रीफ़िक्स पूरा: {}
+
+meno di un minuto
+एक मिनट से कम
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+कैमरा इस्तेमाल करने
+
+Microfono
+माइक्रोफ़ोन
+
+usare il microfono
+माइक्रोफ़ोन इस्तेमाल करने
+
+Posizione
+लोकेशन
+
+conoscere la tua posizione
+आपकी लोकेशन जानने
+
+usare la rete
+नेटवर्क इस्तेमाल करने
+
+usare il Bluetooth
+Bluetooth इस्तेमाल करने
+
+Cartella {}
+फ़ोल्डर {}
+
+accedere al disco {}:
+डिस्क {}: तक पहुँचने
+
+accedere alla cartella {}
+फ़ोल्डर {} तक पहुँचने
+
+Consentire a {} di {}?
+{} को {} की अनुमति दें?
+
+Potrà scattare foto e registrare video.
+वह फ़ोटो ले और वीडियो रिकॉर्ड कर सकेगा।
+
+Potrà registrare l'audio.
+वह ऑडियो रिकॉर्ड कर सकेगा।
+
+Potrà sapere dove si trova il computer.
+उसे पता चल सकेगा कि कंप्यूटर कहाँ है।
+
+Potrà collegarsi a Internet.
+वह इंटरनेट से जुड़ सकेगा।
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+वह Bluetooth डिवाइस खोज, पेयर और कनेक्ट कर सकेगा।
+
+Potrà mostrarti avvisi sulla scrivania.
+वह आपको डेस्कटॉप पर अलर्ट दिखा सकेगा।
+
+Potrà leggere e cambiare i file che ci sono.
+वह वहाँ की फ़ाइलें पढ़ और बदल सकेगा।
+
+Ho capito, cancella questo disco
+मैं समझता हूँ, यह डिस्क मिटाएँ
+
+la chiavetta
+USB स्टिक
+
+dal CD
+CD से
+
+il CD
+CD
+
+dalla scheda di memoria
+मेमोरी कार्ड से
+
+la scheda
+कार्ड
+
+da un disco esterno
+किसी बाहरी डिस्क से
+
+il disco esterno
+बाहरी डिस्क
+
+dal disco esterno
+बाहरी डिस्क से
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox पहले से इंस्टॉल है: इसे हर ऐप, फ़ाइल या सेटिंग की तरह Ctrl+Space से खोजें।
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space ऐप, फ़ाइलें और सेटिंग्स खोजता है, और गणित भी करता है।
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Windows और Linux के ऐप डबल क्लिक से खुलते हैं: Wine पहले से इंस्टॉल है।
+
+I programmi per Linux si aprono con un doppio clic.
+Linux प्रोग्राम डबल क्लिक से खुलते हैं।
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+justOS के अपडेट सिस्टम के दूसरे स्लॉट में जाते हैं: नया संस्करण शुरू न हो तो कंप्यूटर अपने आप पिछले पर लौट आता है।
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+स्टोर में 2048 और Sudoku जैसे गेम, और BusyBox व Lua जैसे टूल हैं।
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+सेटिंग्स में हल्की या गहरी थीम चुनें।
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 सभी विंडो और वर्चुअल डेस्कटॉप दिखाता है।
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L स्क्रीन लॉक करता है; PrtSc चित्र फ़ोल्डर में स्क्रीनशॉट सहेजता है।
+
+Manca meno di un minuto
+एक मिनट से कम बचा
+
+Manca circa un minuto
+लगभग एक मिनट बचा
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+डिस्क “{}” बदल गई है: जाँचकर फिर चुनें।
+
+Il disco «{}» non c'è più.
+डिस्क “{}” अब नहीं है।
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+डिस्क “{}” बदल गई है या अब नहीं है: जाँचकर फिर चुनें।
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS अभी {} चल रहा है। इसे इस कंप्यूटर की किसी डिस्क पर इंस्टॉल करें: यह वहीं से तेज़ी से शुरू होगा, और {} की ज़रूरत नहीं रहेगी।
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+इसमें कुछ मिनट लगते हैं, फिर आप {} निकालकर रीस्टार्ट करें।
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+कम से कम {} की डिस्क चाहिए। मिटाने से पहले मैं पूछूँगा।
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+अगर आप सिर्फ़ आज़माना चुनते हैं, तो कोई डिस्क नहीं छुई जाती।
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+CD से CD का सिस्टम इंस्टॉल होता है, Firefox और Wine के बिना।
+
+Scegli il disco
+डिस्क चुनें
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+खाली जगह वाली डिस्क पर आप इसे मौजूदा चीज़ों के साथ इंस्टॉल कर सकते हैं।
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+आप जो डिस्क चुनेंगे उस पर सब कुछ मिट जाएगा।
+
+Non trovo dischi su cui installare justOS
+justOS इंस्टॉल करने के लिए कोई डिस्क नहीं मिली
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+जिस डिस्क से justOS चल रहा है ({}) वह यहाँ नहीं दिखाई गई। कोई दूसरी डिस्क लगाएँ: वह अपने आप दिखेगी।
+
+{} dischi: scorri per vederli tutti
+{} डिस्क: सब देखने के लिए स्क्रॉल करें
+
+Come installare justOS?
+justOS कैसे इंस्टॉल करें?
+
+Sul disco «{}» · {} · {}
+डिस्क “{}” पर · {} · {}
+
+Accanto a quello che c'è
+मौजूदा चीज़ों के साथ
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+कुछ नहीं मिटता: justOS डिस्क की {} खाली जगह में जाता है। चालू करते समय आप चुनते हैं कि कौन सा सिस्टम शुरू हो।
+
+Su tutto il disco
+पूरी डिस्क पर
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+डिस्क {}: सब कुछ मिट जाएगा और वहाँ सिर्फ़ justOS रहेगा।
+
+Consigliato
+अनुशंसित
+
+Cancellare questo disco?
+यह डिस्क मिटाएँ?
+
+Questo disco {}.
+यह डिस्क: {}।
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS डिस्क की {} खाली जगह में अपने अलग पार्टीशन में जाता है: वहाँ की चीज़ें नहीं छुई जातीं। रीस्टार्ट पर justOS खुलता है; उसके बाद कंप्यूटर हमेशा की तरह शुरू होता है, और justOS बूट मेनू से चुना जाता है (चालू करते ही F12, F11 या Esc)।
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+आगे बढ़ने पर इस डिस्क की हर चीज़ हमेशा के लिए मिट जाएगी: फ़ाइलें, फ़ोटो, प्रोग्राम और दूसरे ऑपरेटिंग सिस्टम। इसे वापस नहीं पाया जा सकता।
+
+su «{}» · {}
+“{}” पर · {}
+
+Passo {} di {}
+चरण {} / {}
+
+Lo sapevi?
+क्या आप जानते हैं?
+
+Non spegnere il computer e non togliere {}.
+कंप्यूटर बंद न करें और {} न निकालें।
+
+justOS è installato
+justOS इंस्टॉल हो गया
+
+il disco
+डिस्क
+
+Togli {} e riavvia: si aprirà justOS.
+{} निकालकर रीस्टार्ट करें: justOS खुलेगा।
+
+Togli {} e riavvia: il computer partirà da {}.
+{} निकालकर रीस्टार्ट करें: कंप्यूटर {} से शुरू होगा।
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+उसके बाद कंप्यूटर हमेशा की तरह शुरू होता है: justOS शुरू करने के लिए उसे बूट मेनू में चुनें, जो आम तौर पर चालू करते ही F12, F11 या Esc दबाने से खुलता है।
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+अगर {} फिर शुरू हो जाए या justOS न मिले, तो कंप्यूटर के बूट मेनू में {} चुनें: यह आम तौर पर चालू करते ही F12, F11 या Esc दबाने से खुलता है।
+
+L'installazione non è riuscita
+इंस्टॉलेशन विफल रहा
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+डिस्क पर जो था वह नहीं छुआ गया। आप फिर कोशिश कर सकते हैं।
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+डिस्क {} पर कुछ हिस्सा लिखा जा चुका था: उसमें जो था वह चला गया और ऐसे वह शुरू नहीं होगी। आप फिर कोशिश कर सकते हैं।
+
+Sul disco non è stato scritto niente: è com'era prima.
+डिस्क पर कुछ नहीं लिखा गया: वह पहले जैसी ही है।
+
+Cancella e installa
+मिटाएँ और इंस्टॉल करें
+
+Avanti
+आगे
+
+Prova senza installare
+इंस्टॉल किए बिना आज़माएँ
+
+Continua a provare
+आज़माते रहें
+
+Preparo il disco
+डिस्क तैयार की जा रही है
+
+Copio il sistema
+सिस्टम कॉपी हो रहा है
+
+Copio le applicazioni
+ऐप्लिकेशन कॉपी हो रहे हैं
+
+Verifico la copia
+कॉपी जाँची जा रही है
+
+Ultimi ritocchi
+अंतिम रूप दिया जा रहा है
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: सेक्टर {} नहीं पढ़ सके (त्रुटि {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: सेक्टर {} नहीं लिख सके (त्रुटि {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: डिस्क लिखने की पुष्टि नहीं करती (त्रुटि {})
+
+è vuoto
+खाली है
+
+contiene dati che justOS non riconosce
+इसमें ऐसा डेटा है जिसे justOS नहीं पहचानता
+
+Windows (cifrato con BitLocker)
+Windows (BitLocker से एन्क्रिप्टेड)
+
+dati di justOS («{}»)
+justOS डेटा (“{}”)
+
+dati che justOS non riconosce
+डेटा जिसे justOS नहीं पहचानता
+
+contiene solo una partizione di avvio
+इसमें सिर्फ़ बूट पार्टीशन है
+
+protetto da scrittura
+लिखने से सुरक्षित
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+{}-बाइट सेक्टर: अभी justOS सिर्फ़ 512-बाइट सेक्टर वाली डिस्क पर जाता है
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS डिस्क के {} में से पहले 2.2 TB का उपयोग करेगा
+
+Disco senza nome
+बेनाम डिस्क
+
+l'immagine del sistema non ha un'intestazione valida
+सिस्टम इमेज का हेडर वैध नहीं है
+
+l'immagine del sistema è danneggiata
+सिस्टम इमेज खराब है
+
+manca {}, che serve all'avvio sicuro
+{} नहीं है, जो सिक्योर बूट को चाहिए
+
+i caricatori del disco di avvio non sono validi
+बूट डिस्क के लोडर वैध नहीं हैं
+
+il disco di avvio non ha il caricatore BIOS di justOS
+बूट डिस्क पर justOS BIOS लोडर नहीं है
+
+la partizione di avvio finisce prima
+बूट पार्टीशन जल्दी खत्म हो जाता है
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{} नहीं है: justOS की यह प्रति खुद को इंस्टॉल नहीं कर सकती
+
+{}: i caricatori non sono validi
+{}: लोडर वैध नहीं हैं
+
+il caricatore UEFI non è valido
+UEFI लोडर वैध नहीं है
+
+un'installazione è già in corso
+एक इंस्टॉलेशन पहले से चल रहा है
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} ऐसी डिस्क नहीं है जिस पर justOS इंस्टॉल हो (चल रहे सिस्टम की डिस्क कभी नहीं होती)
+
+{} non si può usare: {}
+{} इस्तेमाल नहीं हो सकता: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: डिस्क बहुत छोटी है: कम से कम {} चाहिए
+
+la partizione di avvio non ha posto
+बूट पार्टीशन में जगह नहीं है
+
+non riesco a staccare il volume {}: dal disco: {}
+वॉल्यूम {}: डिस्क से अलग नहीं हो सका: {}
+
+inizio del disco
+डिस्क की शुरुआत
+
+il disco è troppo piccolo
+डिस्क बहुत छोटी है
+
+partizione di avvio
+बूट पार्टीशन
+
+controllo della partizione di avvio
+बूट पार्टीशन की जाँच
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+वापस पढ़ा गया BIOS लोडर मेल नहीं खाता: डिस्क में समस्या है
+
+volume di sistema
+सिस्टम वॉल्यूम
+
+il volume scritto non si rilegge
+लिखा गया वॉल्यूम वापस नहीं पढ़ा जा सकता
+
+{}: riletto non è una cartella
+{}: वापस पढ़ने पर यह फ़ोल्डर नहीं है
+
+{}: il collegamento riletto non corrisponde
+{}: वापस पढ़ा गया लिंक मेल नहीं खाता
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: डिस्क से वापस पढ़ी गई फ़ाइल मेल नहीं खाती: डिस्क में समस्या है
+
+controllo del volume
+वॉल्यूम की जाँच
+
+il controllo del volume scritto ha trovato {} problemi
+लिखे गए वॉल्यूम की जाँच में {} समस्याएँ मिलीं
+
+non riesco ad avviare l'installazione
+इंस्टॉलेशन शुरू नहीं हो सका
+
+il disco di avvio non ha la partizione EFI
+बूट डिस्क में EFI पार्टीशन नहीं है
+
+la partizione EFI esce dal disco
+EFI पार्टीशन डिस्क से बाहर तक जाता है
+
+nella partizione EFI manca {}
+EFI पार्टीशन में {} नहीं है
+
+{} non è valido
+{} वैध नहीं है
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+डिस्क की पार्टीशन तालिका (GPT) सही-सलामत नहीं है: मैं इसे नहीं छुऊँगा
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+GPT की बैकअप प्रति मेल नहीं खाती: पहले इसे Windows (या किसी पार्टीशन प्रोग्राम) से ठीक करें
+
+la GPT riletta non corrisponde: il disco ha problemi
+वापस पढ़ा गया GPT मेल नहीं खाता: डिस्क में समस्या है
+
+il disco è protetto da scrittura
+डिस्क लिखने से सुरक्षित है
+
+il disco ha settori da {} byte
+डिस्क के सेक्टर {} बाइट के हैं
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+डिस्क में EFI पार्टीशन नहीं है: उस पर जो है वह UEFI मोड में शुरू नहीं होता
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+डिस्क पर खाली जगह नहीं है: कोई पार्टीशन सिकोड़कर जगह बनाएँ (Windows में: डिस्क प्रबंधन, “Shrink Volume”)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+डिस्क पर खाली जगह {} है, कम से कम {} चाहिए: कोई पार्टीशन सिकोड़कर जगह बनाएँ (Windows में: डिस्क प्रबंधन, “Shrink Volume”)
+
+{} non è un disco su cui installare justOS
+{} ऐसी डिस्क नहीं है जिस पर justOS इंस्टॉल हो
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+{} का पुष्टि कोड {} नहीं है: डिस्क बदल गई है या कोड गलत है
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS BIOS मोड में शुरू हुआ है: रीस्टार्ट करें और USB स्टिक की UEFI प्रविष्टि चुनें
+
+la partizione EFI è sparita
+EFI पार्टीशन गायब हो गया
+
+la partizione EFI supera il limite LBA a 32 bit
+EFI पार्टीशन 32-बिट LBA सीमा से आगे है
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: EFI पार्टीशन में {} खाली है, लगभग {} चाहिए
+
+la GPT del disco non ha più posti per una partizione
+डिस्क के GPT में और पार्टीशन की जगह नहीं है
+
+lo spazio libero esce dal disco
+खाली जगह डिस्क से बाहर तक जाती है
+
+controllo della partizione EFI
+EFI पार्टीशन की जाँच
+
+{} non si ritrova nella partizione EFI
+{} EFI पार्टीशन में दोबारा नहीं मिला
+
+{}: la dimensione riletta non corrisponde
+{}: वापस पढ़ा गया आकार मेल नहीं खाता
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+वापस पढ़ा गया UEFI लोडर मेल नहीं खाता: डिस्क में समस्या है
+
+{} riletto non corrisponde: il disco ha problemi
+वापस पढ़ा गया {} मेल नहीं खाता: डिस्क में समस्या है
+
+i caricatori BIOS riletti non corrispondono
+वापस पढ़े गए BIOS लोडर मेल नहीं खाते
+
+BOOT.CTL riletto non corrisponde
+वापस पढ़ा गया BOOT.CTL मेल नहीं खाता
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+वापस पढ़ा गया एक सिस्टम स्लॉट मेल नहीं खाता: डिस्क में समस्या है
+
+tabella delle partizioni
+पार्टीशन तालिका
+
+l'MBR riletto non corrisponde: il disco ha problemi
+वापस पढ़ा गया MBR मेल नहीं खाता: डिस्क में समस्या है
+
+voce di avvio
+बूट प्रविष्टि
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS इंस्टॉल हो गया है, पर फ़र्मवेयर ने बूट प्रविष्टि नहीं मानी ({}): कंप्यूटर के बूट मेनू से {} फ़ाइल चुनकर इसे शुरू करें
+
+il disco «{}» è stato scollegato durante l'installazione
+इंस्टॉलेशन के दौरान डिस्क “{}” डिस्कनेक्ट हो गई
+
+{}: non è un nome 8.3
+{}: 8.3 नाम नहीं है
+
+la partizione di avvio è piena
+बूट पार्टीशन भर गया है
+
+una partizione di avvio di {} MiB non può essere FAT16
+{} MiB का बूट पार्टीशन FAT16 नहीं हो सकता
+
+troppi file nella partizione di avvio
+बूट पार्टीशन में बहुत ज़्यादा फ़ाइलें
+
+la partizione di avvio non è FAT
+बूट पार्टीशन FAT नहीं है
+
+la partizione di avvio non è FAT16
+बूट पार्टीशन FAT16 नहीं है
+
+la FAT della partizione di avvio gira in tondo
+बूट पार्टीशन का FAT लूप में है
+
+la FAT della partizione di avvio è danneggiata
+बूट पार्टीशन का FAT खराब है
+
+un file della partizione di avvio ha meno dati della sua dimensione
+बूट पार्टीशन की एक फ़ाइल में उसके आकार से कम डेटा है
+
+{} non c'è nella partizione di avvio
+{} बूट पार्टीशन में नहीं है
+
+{} è una cartella
+{} एक फ़ोल्डर है
+
+{}: non è un nome breve FAT
+{}: FAT छोटा नाम नहीं है
+
+la partizione EFI non è FAT32
+EFI पार्टीशन FAT32 नहीं है
+
+la partizione EFI ha settori da {} byte
+EFI पार्टीशन के सेक्टर {} बाइट के हैं
+
+la partizione EFI ha un settore di avvio non valido
+EFI पार्टीशन का बूट सेक्टर अमान्य है
+
+la partizione EFI ha una catena di cluster che gira in tondo
+EFI पार्टीशन में एक क्लस्टर चेन लूप में है
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+EFI पार्टीशन में पर्याप्त लगातार खाली जगह नहीं है
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} पहले से EFI पार्टीशन में है, पर फ़ोल्डर नहीं है
+
+{} c'è già nella partizione EFI
+{} पहले से EFI पार्टीशन में है
+
+la partizione EFI ha cartelle troppo annidate
+EFI पार्टीशन में फ़ोल्डर बहुत गहराई तक नेस्ट हैं
+
+{}: errore del disco ({})
+{}: डिस्क त्रुटि ({})
+
+non c'è il volume di sistema
+कोई सिस्टम वॉल्यूम नहीं है
+
+il disco di sistema non c'è
+सिस्टम डिस्क नहीं है
+
+il disco di sistema non ha settori da 512 byte
+सिस्टम डिस्क के सेक्टर 512 बाइट के नहीं हैं
+
+il disco di sistema non ha gli slot di justOS
+सिस्टम डिस्क पर justOS के स्लॉट नहीं हैं
+
+BOOT.CTL è danneggiato
+BOOT.CTL खराब है
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL डिस्क से मेल नहीं खाता
+
+questo sistema non è partito da uno slot
+यह सिस्टम किसी स्लॉट से शुरू नहीं हुआ
+
+lo slot in uso non ha un'intestazione valida
+इस्तेमाल वाले स्लॉट का हेडर वैध नहीं है
+
+lo slot in uso è più grande del suo spazio
+इस्तेमाल वाला स्लॉट अपनी जगह से बड़ा है
+
+lo slot in uso è danneggiato sul disco
+इस्तेमाल वाला स्लॉट डिस्क पर खराब है
+
+sto già cambiando gli slot di sistema
+सिस्टम स्लॉट पहले से बदले जा रहे हैं
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+यह सिस्टम किसी स्लॉट से शुरू नहीं हुआ (CD, या बिना स्लॉट वाली डिस्क)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+यह संस्करण अभी परीक्षण पर है: कुछ सेकंड में फिर कोशिश करें
+
+non è un'immagine di sistema di justOS
+justOS सिस्टम इमेज नहीं
+
+l'immagine di sistema è troncata
+सिस्टम इमेज अधूरी है
+
+l'immagine di sistema è danneggiata
+सिस्टम इमेज खराब है
+
+l'immagine ({}) non entra nello slot ({})
+इमेज ({}) स्लॉट ({}) में नहीं समाती
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+डिस्क से वापस पढ़ा गया स्लॉट मेल नहीं खाता: डिस्क में समस्या है
+
+l'intestazione dello slot non si rilegge
+स्लॉट का हेडर वापस नहीं पढ़ा जा सकता
+
+non c'è nessun cambio in attesa
+कोई लंबित बदलाव नहीं है
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+यह संस्करण अभी परीक्षण पर है: यह काम न करे तो justOS अपने आप वापस लौट जाएगा
+
+nell'altro slot non c'è una versione che ha funzionato
+दूसरे स्लॉट में कोई चलने वाला संस्करण नहीं है
+
+La nuova versione non è partita: justOS è tornato alla {}.
+नया संस्करण शुरू नहीं हुआ: justOS {} पर लौट आया।
+
+Scegli la tastiera
+अपना कीबोर्ड चुनें
+
+Potrai cambiarla dopo nelle Impostazioni.
+आप इसे बाद में सेटिंग्स में बदल सकते हैं।
+
+justOS cerca da solo la rete.
+justOS नेटवर्क खुद ढूँढता है।
+
+Il tuo account
+आपका खाता
+
+Il nome compare sulla scrivania. La password è facoltativa.
+नाम डेस्कटॉप पर दिखता है। पासवर्ड वैकल्पिक है।
+
+Così il computer si chiama in casa e in rete.
+घर और नेटवर्क पर कंप्यूटर किस नाम से जाना जाए।
+
+Controlla che l'orologio sia giusto.
+जाँचें कि घड़ी सही है।
+
+Privacy e aggiornamenti
+गोपनीयता और अपडेट
+
+Decidi che cosa può fare da solo.
+तय करें कि यह खुद क्या कर सकता है।
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+थीम, आकार, बार और वॉलपेपर: बाद में भी बदल सकते हैं।
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+अपना फ़ोन पेयर करें: फ़ाइलें, सूचनाएँ और कॉल कंप्यूटर पर।
+
+Scegli i profili
+प्रोफ़ाइल चुनें
+
+Anche più d'uno: i programmi si installano da soli.
+एक से ज़्यादा भी ठीक है: प्रोग्राम अपने आप इंस्टॉल होते हैं।
+
+Aggiornamenti automatici
+स्वचालित अपडेट
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+ऐप हर बार पूछे बिना अपने आप अपडेट होते हैं।
+
+Un breve suono quando appare la scrivania.
+डेस्कटॉप दिखने पर एक छोटी ध्वनि।
+
+Widget sulla scrivania
+डेस्कटॉप विजेट
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+अभिवादन, कैलेंडर और सिस्टम; डेस्कटॉप मेनू से व्यवस्थित करें।
+
+Password debole: più lunga è meglio
+कमज़ोर पासवर्ड: लंबा बेहतर है
+
+Password discreta
+ठीक-ठाक पासवर्ड
+
+Password buona
+अच्छा पासवर्ड
+
+Nessuna risposta: il cavo è collegato?
+कोई जवाब नहीं: क्या केबल लगी है?
+
+Cerco la rete…
+नेटवर्क खोजा जा रहा है…
+
+Iniziamo
+आइए शुरू करें
+
+Inizia
+शुरू करें
+
+Continua senza rete
+नेटवर्क के बिना जारी रखें
+
+Salta
+छोड़ें
+
+Prepariamo il computer in pochi passi.
+कुछ चरणों में कंप्यूटर सेट करें।
+
+Ci vuole meno di un minuto.
+इसमें एक मिनट से भी कम लगता है।
+
+Layout italiano
+इतालवी लेआउट
+
+Prova a scrivere qui
+यहाँ टाइप करके देखें
+
+Scrivi qualcosa
+कुछ टाइप करें
+
+Ripeti la password
+पासवर्ड दोहराएँ
+
+Senza password: chiunque può aprire il computer.
+बिना पासवर्ड: कोई भी कंप्यूटर खोल सकता है।
+
+Le password non coincidono.
+पासवर्ड मेल नहीं खाते।
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+बिना मात्रा वाले अक्षर, अंक और हाइफ़न। राउटर, दूसरे कंप्यूटर और Linux प्रोग्राम इसे देखते हैं।
+
+Anno
+वर्ष
+
+Ore
+घंटे
+
+Minuti
+मिनट
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+समय जाँचें: गलत हो तो + और - से ठीक करें। समय क्षेत्र सेटिंग्स में बदल सकते हैं।
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+स्टोर के ऐप सिर्फ़ अपना फ़ोल्डर देखते हैं: ज़्यादा चाहिए तो वे आपकी अनुमति माँगते हैं (सेटिंग्स, गोपनीयता)।
+
+Tutto pronto, {}!
+सब तैयार है, {}!
+
+Dispositivo
+डिवाइस
+
+Impostata
+सेट है
+
+Nessuna rete
+कोई नेटवर्क नहीं
+
+Telefono
+फ़ोन
+
+Non abbinato
+पेयर नहीं
+
+Profili
+प्रोफ़ाइल
+
+Normali
+सामान्य
+
+Resta in basso; le finestre si fermano sopra di lei.
+नीचे रहता है; विंडो इसके ऊपर रुकती हैं।
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+विंडो के नीचे हट जाता है: पॉइंटर नीचे ले जाने पर लौटता है।
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+फ़ोन घरेलू नेटवर्क पर कंप्यूटर खोजता है: केबल लगाएँ, फिर यहाँ लौटें।
+
+Scrivi questo codice su «{}»
+यह कोड “{}” पर डालें
+
+Così il telefono sa che è proprio questo computer.
+ताकि फ़ोन को पता चले कि यह सच में यही कंप्यूटर है।
+
+File, notifiche e chiamate del telefono arrivano qui.
+फ़ोन की फ़ाइलें, सूचनाएँ और कॉल यहाँ आती हैं।
+
+Apri JustOS Link sul telefono
+अपने फ़ोन में JustOS Link खोलें
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+कंप्यूटरों की सूची में “{}” पर टैप करें: यहाँ एक कोड दिखेगा।
+
+Puoi farlo anche dopo, dalle Impostazioni.
+आप यह बाद में सेटिंग्स से भी कर सकते हैं।
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+डिस्क पर प्रोफ़ाइल नहीं मिल रहीं: सिर्फ़ मूल सिस्टम है।
+
+Sempre incluso
+हमेशा शामिल
+
+Niente da scaricare: è già tutto sul computer.
+डाउनलोड करने को कुछ नहीं: सब कुछ पहले से कंप्यूटर पर है।
+
+1 programma si installerà da solo, in sottofondo.
+1 प्रोग्राम पृष्ठभूमि में अपने आप इंस्टॉल होगा।
+
+{} programmi si installeranno da soli, in sottofondo.
+{} प्रोग्राम पृष्ठभूमि में अपने आप इंस्टॉल होंगे।
+
+{} Appena c'è la rete.
+{} नेटवर्क मिलते ही।
+
+Manca il driver, oppure il computer non ne ha una.
+ड्राइवर नहीं है, या कंप्यूटर में यह नहीं है।
+
+Nessuna connessione
+कोई कनेक्शन नहीं
+
+Internet funziona
+इंटरनेट चल रहा है
+
+Rete locale soltanto
+सिर्फ़ लोकल नेटवर्क
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+नेटवर्क केबल लगाएँ, या सेटिंग्स में Wi-Fi नेटवर्क चुनें।
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+आप नेटवर्क के बिना भी जारी रख सकते हैं: बाद में जोड़ें।
+
+Configurazione
+सेटअप
+
+Benvenuto
+स्वागत है
+
+Account
+खाता
+
+Profilo
+प्रोफ़ाइल
+
+Scrivi il tuo nome.
+अपना नाम डालें।
+
+Le due password non sono uguali.
+दोनों पासवर्ड एक जैसे नहीं हैं।
+
+Dai un nome al computer.
+कंप्यूटर को नाम दें।
+
+Profili pronti
+प्रोफ़ाइल तैयार
+
+Un programma non si è installato
+एक प्रोग्राम इंस्टॉल नहीं हुआ
+
+{} programmi non si sono installati
+{} प्रोग्राम इंस्टॉल नहीं हुए
+
+Installo {} di {}
+इंस्टॉल हो रहा है {} / {}
+
+In attesa: {} di {}
+प्रतीक्षा: {} / {}
+
+manca il segno =
+= चिह्न नहीं है
+
+order non è un numero
+order कोई संख्या नहीं है
+
+nome di pacchetto non valido: {}
+अमान्य पैकेज नाम: {}
+
+id {} già usato
+id {} पहले से इस्तेमाल में
+
+serve un solo profilo con required=yes
+required=yes वाली ठीक एक प्रोफ़ाइल चाहिए
+
+Ricerca della rete…
+नेटवर्क खोजा जा रहा है…
+
+Verifica della password…
+पासवर्ड जाँचा जा रहा है…
+
+nome di rete non valido
+अमान्य नेटवर्क नाम
+
+rete non trovata
+नेटवर्क नहीं मिला
+
+serve la password
+पासवर्ड चाहिए
+
+tipo di rete non supportato
+नेटवर्क प्रकार समर्थित नहीं
+
+rifiutato dal router (stato {})
+राउटर ने अस्वीकार किया (स्थिति {})
+
+la scheda Wi-Fi si è fermata
+Wi-Fi कार्ड रुक गया
+
+Wi-Fi spento dal tasto del computer
+कंप्यूटर की कुंजी से Wi-Fi बंद हुआ
+
+il router non risponde
+राउटर जवाब नहीं दे रहा
+
+disconnesso dal router (motivo {})
+राउटर ने डिस्कनेक्ट किया (कारण {})
+
+il certificato del server non è quello atteso
+सर्वर प्रमाणपत्र अपेक्षित वाला नहीं है
+
+il server di autenticazione non risponde come dovrebbe
+प्रमाणीकरण सर्वर सही तरह जवाब नहीं देता
+
+un altro dispositivo audio è già collegato
+एक और ऑडियो डिवाइस पहले से कनेक्ट है
+
+il dispositivo non riceve audio (A2DP)
+डिवाइस ऑडियो नहीं लेता (A2DP)
+
+il dispositivo non apre lo stream audio
+डिवाइस ऑडियो स्ट्रीम नहीं खोलता
+
+il dispositivo non elenca i suoi stream (codice {})
+डिवाइस अपनी स्ट्रीम सूचीबद्ध नहीं करता (कोड {})
+
+il dispositivo non apre lo stream (codice {})
+डिवाइस स्ट्रीम नहीं खोलता (कोड {})
+
+il controller non si collega (codice {})
+कंट्रोलर कनेक्ट नहीं होता (कोड {})
+
+il dispositivo non risponde: è acceso e vicino?
+डिवाइस जवाब नहीं दे रहा: क्या वह चालू और पास में है?
+
+collegamento non riuscito (codice {})
+कनेक्शन विफल (कोड {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+कुंजी अस्वीकृत: डिवाइस को फिर पेयर करना होगा
+
+associazione non riuscita (codice {})
+पेयरिंग विफल (कोड {})
+
+il dispositivo si è scollegato
+डिवाइस डिस्कनेक्ट हो गया
+
+cifratura non riuscita
+एन्क्रिप्शन विफल
+
+il dispositivo non ha il servizio HID
+डिवाइस में HID सेवा नहीं है
+
+manca la mappa dei report HID
+HID रिपोर्ट मैप नहीं है
+
+mappa dei report illeggibile (codice {})
+अपठनीय रिपोर्ट मैप (कोड {})
+
+il dispositivo non manda input
+डिवाइस कोई इनपुट नहीं भेजता
+
+il dispositivo non apre il canale
+डिवाइस चैनल नहीं खोलता
+
+il dispositivo rifiuta il canale
+डिवाइस चैनल अस्वीकार करता है
+
+il dispositivo non configura il canale
+डिवाइस चैनल कॉन्फ़िगर नहीं करता
+
+configurazione del canale rifiutata
+चैनल कॉन्फ़िगरेशन अस्वीकृत
+
+il controller non accetta la ricerca
+कंट्रोलर खोज स्वीकार नहीं करता
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth किसी और काम में व्यस्त है
+
+Bluetooth è spento
+Bluetooth बंद है
+
+indirizzo non valido
+अमान्य पता
+
+dispositivo non trovato: cercalo prima
+डिवाइस नहीं मिला: पहले उसे खोजें
+
+dispositivo non associato
+डिवाइस पेयर नहीं है
+
+il dispositivo non risponde
+डिवाइस जवाब नहीं दे रहा
+
+il dispositivo non vuole associarsi
+डिवाइस पेयर नहीं होना चाहता
+
+conferma non valida
+अमान्य पुष्टि
+
+il dispositivo non regge la sicurezza richiesta
+डिवाइस ज़रूरी सुरक्षा का समर्थन नहीं करता
+
+il dispositivo ha già troppe associazioni
+डिवाइस में पहले से बहुत ज़्यादा पेयरिंग हैं
+
+i numeri non coincidono
+संख्याएँ मेल नहीं खातीं
+
+la crittografia non funziona su questo sistema
+इस सिस्टम पर क्रिप्टोग्राफ़ी काम नहीं करती
+
+chiave pubblica non valida
+अमान्य सार्वजनिक कुंजी
+
+verifica della chiave non riuscita
+कुंजी सत्यापन विफल
+
+il dispositivo non dà una chiave
+डिवाइस कुंजी नहीं देता
+
+cifratura non riuscita (codice {})
+एन्क्रिप्शन विफल (कोड {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+कोई कुंजी नहीं: डिवाइस को फिर पेयर करना होगा
+
+Password
+पासवर्ड
+
+Router
+राउटर
+
+Monitor
+मॉनिटर
+
+Privacy
+गोपनीयता
+
+Emoji
+इमोजी
+
+Bus
+बस
+
+Audio
+ऑडियो
+
+Thread
+थ्रेड
+
+Shell
+शेल
+
+Link
+लिंक
+
+Scorciatoie da tastiera
+कीबोर्ड शॉर्टकट
+
+Mac
+Mac
+
+richiesta sconosciuta
+अज्ञात अनुरोध
+
+scarico {}%
+{}% डाउनलोड हो रहा है
+
+{}: solo indirizzi http e https
+{}: सिर्फ़ http और https पते
+
+archivio sconosciuto
+अज्ञात आर्काइव
+
+nessuno stream SBC libero sul dispositivo
+डिवाइस पर कोई खाली SBC स्ट्रीम नहीं
+
+configurazione audio rifiutata (codice {})
+ऑडियो कॉन्फ़िगरेशन अस्वीकृत (कोड {})
+
+collegamento audio perso
+ऑडियो कनेक्शन टूट गया
+
+Cuffie Bluetooth
+Bluetooth हेडफ़ोन
+
+autenticazione rifiutata (codice {})
+प्रमाणीकरण अस्वीकृत (कोड {})
+
+tempo scaduto
+समय समाप्त
+
+cifratura rifiutata (codice {})
+एन्क्रिप्शन अस्वीकृत (कोड {})
+
+collegamento perso
+कनेक्शन टूट गया
+
+tastiera e mouse
+कीबोर्ड और माउस
+
+cuffie o cassa
+हेडफ़ोन या स्पीकर
+
+nessun adattatore Bluetooth
+कोई Bluetooth अडैप्टर नहीं
+
+risposta inattesa ({})
+अनपेक्षित जवाब ({})
+
+codice sbagliato
+गलत कोड
+
+associazione rifiutata (codice {})
+पेयरिंग अस्वीकृत (कोड {})
+
+chiave troppo corta
+कुंजी बहुत छोटी
+
+associazione annullata
+पेयरिंग रद्द हुई
+
+cifratura: tempo scaduto
+एन्क्रिप्शन: समय समाप्त
+
+nessun telefono connesso
+कोई फ़ोन कनेक्ट नहीं
+
+{} inviato
+{} भेजा गया
+
+{} ({} libera)
+{} ({} खाली)
+
+Batteria {}%{}
+बैटरी {}%{}
+
+, collegata
+, प्लग लगा है
+
+Attivo (UEFI Secure Boot)
+चालू (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nडिवाइस: {}\n
+
+senza driver
+बिना ड्राइवर
+
+Versione {}
+संस्करण {}
+
+Dispositivo: {}
+डिवाइस: {}
+
+ · sola lettura
+ · केवल पढ़ने के लिए
+
+{} dispositivi, 1 senza driver
+{} डिवाइस, 1 बिना ड्राइवर
+
+{} dispositivi, {} senza driver
+{} डिवाइस, {} बिना ड्राइवर
+
+Nessun driver: {}
+कोई ड्राइवर नहीं: {}
+
+Driver: {}
+ड्राइवर: {}
+
+Controllo…
+जाँच हो रही है…
+
+Installa {}
+{} इंस्टॉल करें
+
+Scarico… {}%
+डाउनलोड हो रहा है… {}%
+
+Installo… {}%
+इंस्टॉल हो रहा है… {}%
+
+justOS {}, funzionante
+justOS {}, ठीक चल रहा
+
+Associare {}?
+{} को पेयर करें?
+
+I calcoli fatti compaiono qui:
+आपकी गणनाएँ यहाँ दिखती हैं:
+
+Aggiungi (M+)
+जोड़ें (M+)
+
+Sottrai (M−)
+घटाएँ (M−)
+
+Richiama (MR)
+वापस लाएँ (MR)
+
+Santo Stefano
+सेंट स्टीफ़न दिवस
+
+{} alle {}
+{}, {} बजे
+
+altri {}
+{} और
+
+stessa ora
+वही समय
+
+tra {} min
+{} मि में
+
+tra {} h
+{} घं में
+
+tra {} h {} min
+{} घं {} मि में
+
+Qui · {}
+यहाँ · {}
+
+Posticipa ({} min)
+स्नूज़ ({} मि)
+
+Fermo · {} giri
+रुका · {} लैप
+
+I giri compaiono qui (L o Invio mentre corre).
+लैप यहाँ दिखते हैं (चलते समय L या Enter)।
+
+Giro {}
+लैप {}
+
+Suona alle {}:{}
+{}:{} पर बजेगा
+
+Scegli quanto e premi Avvia
+अवधि चुनें और शुरू करें दबाएँ
+
+Altro: 7:30, 90 o 1:15:00
+अन्य: 7:30, 90 या 1:15:00
+
+nessuna rete
+कोई नेटवर्क नहीं
+
+ · batteria {}%{}
+ · बैटरी {}%{}
+
+{} (aggiornato)
+{} (अपडेट हुआ)
+
+Configuro…
+कॉन्फ़िगर हो रहा है…
+
+Leggo i pacchetti…
+पैकेज पढ़े जा रहे हैं…
+
+altri pacchetti
+अन्य पैकेज
+
+Memoria insufficiente.
+पर्याप्त मेमोरी नहीं।
+
+Preparo…
+तैयारी हो रही है…
+
+Installare «{}»?
+“{}” इंस्टॉल करें?
+
+Versione {} · occupa {}
+संस्करण {} · {} लेता है
+
+Rimovibile (USB)
+निकालने योग्य (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · पार्टीशन: {}
+
+{}: espulso, puoi scollegarlo
+{}: निकाल दिया गया, अब निकाल सकते हैं
+
+Documento PDF
+PDF दस्तावेज़
+
+Programma Windows
+Windows प्रोग्राम
+
+Pacchetto Debian
+Debian पैकेज
+
+Invio apre · Spazio chiude
+Enter से खोलें · Space से बंद करें
+
+Cerco…
+खोज जारी है…
+
+{} trovati…
+{} मिले…
+
+1 risultato
+1 परिणाम
+
+{} risultati
+{} परिणाम
+
+1 elemento
+1 आइटम
+
+{} elementi
+{} आइटम
+
+Installazione finita.
+इंस्टॉलेशन पूरा हुआ।
+
+{} app · {} programmi
+{} ऐप · {} प्रोग्राम
+
+{} app aperte · {} programmi · {} thread
+{} खुले ऐप · {} प्रोग्राम · {} थ्रेड
+
+1 disco
+1 डिस्क
+
+{} dischi
+{} डिस्क
+
+Terminare «{}»?
+“{}” समाप्त करें?
+
+1 minuto
+1 मिनट
+
+{} ore e {} minuti
+{} घंटे और {} मिनट
+
+{} minuti
+{} मिनट
+
+Nessun brano contiene «{}».
+किसी गाने में “{}” नहीं है।
+
+Ultimi 7 giorni
+पिछले 7 दिन
+
+Ultimi 30 giorni
+पिछले 30 दिन
+
+Nessuna nota contiene «{}».
+किसी नोट में “{}” नहीं है।
+
+Salvataggio…
+सहेजा जा रहा है…
+
+Eliminare «{}»?
+“{}” हटाएँ?
+
+Salvato: {}
+सहेजा गया: {}
+
+ — modificato
+ — संपादित
+
+{} × {} pixel
+{} × {} पिक्सेल
+
+Aggiunta alle Preferite
+पसंदीदा में जोड़ा गया
+
+Tolta dalle Preferite
+पसंदीदा से हटाया गया
+
+1 foto
+1 फ़ोटो
+
+{} foto
+{} फ़ोटो
+
+Immagine {}
+चित्र {}
+
+Indirizzo IP
+IP पता
+
+Rete e Wi-Fi
+नेटवर्क और Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+कोई Wi-Fi अडैप्टर नहीं मिला।
+
+Connessa · {}
+कनेक्टेड · {}
+
+{} · conosciuta
+{} · ज्ञात
+
+Nessuna scheda audio trovata.
+कोई साउंड कार्ड नहीं मिला।
+
+Scarico justOS {}
+justOS {} डाउनलोड हो रहा है
+
+Installo justOS {}
+justOS {} इंस्टॉल हो रहा है
+
+Nessun adattatore Bluetooth trovato.
+कोई Bluetooth अडैप्टर नहीं मिला।
+
+Nessun dispositivo.
+कोई डिवाइस नहीं।
+
+Quelli associati e quelli trovati compaiono qui.
+पेयर किए और खोजे गए डिवाइस यहाँ दिखते हैं।
+
+Nessuna app l'ha chiesto.
+किसी ऐप ने नहीं माँगा।
+
+Monitor {}
+मॉनिटर {}
+
+Spengo…
+बंद हो रहा है…
+
+Accendo…
+चालू हो रहा है…
+
+Trovati {} dispositivi
+{} डिवाइस मिले
+
+Associo…
+पेयर हो रहा है…
+
+Collego…
+कनेक्ट हो रहा है…
+
+Scollego…
+डिस्कनेक्ट हो रहा है…
+
+Dimentico…
+भुलाया जा रहा है…
+
+Nessuna impostazione trovata.
+कोई सेटिंग नहीं मिली।
+
+1 completato
+1 पूरा
+
+{} completati
+{} पूरे
+
+Tra 7 giorni
+7 दिन में
+
+Processore, memoria, versione
+प्रोसेसर, मेमोरी, संस्करण
+
+oggi alle {}:{}
+आज {}:{} बजे
+
+{}/{} alle {}:{}
+{}/{} को {}:{} बजे
+
+{} installata
+{} इंस्टॉल हो गया
+
+Ultimo controllo: {}
+पिछली जाँच: {}
+
+Versione {} (prima {})
+संस्करण {} (पहले {})
+
+Scarico…
+डाउनलोड हो रहा है…
+
+{} rimossa
+{} हटाया गया
+
+Ultima versione {}
+नवीनतम संस्करण {}
+
+Vuoi installarla?
+क्या आप इसे इंस्टॉल करना चाहते हैं?
+
+justOS e justScript
+justOS और justScript
+
+Scrivi qui…
+यहाँ टाइप करें…
+
+Senza titolo.txt
+शीर्षकहीन.txt
+
+1 sostituzione
+1 बदलाव
+
+{} sostituzioni
+{} बदलाव
+
+{} trovati
+{} मिले
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+पंक्ति {}, स्तंभ {} · {} {} · {} {} · {} {}
+
+Trova…
+ढूँढें…
+
+Sostituisci…
+बदलें…
+
+{} — modificato
+{} — संपादित
+
+Immagine PNG
+PNG चित्र
+
+Immagine JPEG
+JPEG चित्र
+
+Immagine GIF
+GIF चित्र
+
+Immagine QOI
+QOI चित्र
+
+{} × {} pixel · 
+{} × {} पिक्सेल · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+टास्क मैनेजर (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+क्लिपबोर्ड इतिहास (Win+V)
+
+Programmi .exe
+.exe प्रोग्राम
+
+Dischi NTFS e chiavette
+NTFS डिस्क और USB स्टिक
+
+sito web
+वेबसाइट
+
+memoria insufficiente
+पर्याप्त मेमोरी नहीं
+
+circa 1 minuto
+लगभग 1 मिनट
+
+circa {} minuti
+लगभग {} मिनट
+
+1 elemento eliminato.
+1 आइटम हटाया गया।
+
+{} elementi eliminati.
+{} आइटम हटाए गए।
+
+Modifica i widget…
+विजेट संपादित करें…
+
+Just+Sinistra, Destra
+Just+बाएँ, दाएँ
+
+Ingrandisci, ripristina
+बड़ा करें, पहले जैसा करें
+
+Negozio…
+स्टोर…
+
+Desktop e finestre (F3)
+डेस्कटॉप और विंडो (F3)
+
+Riavvia…
+रीस्टार्ट…
+
+Spegni…
+शट डाउन…
+
+{} righe
+{} पंक्तियाँ
+
+Invio incolla · Canc toglie
+Enter से पेस्ट · Del से हटाएँ
+
+{} copiato negli appunti.
+{} क्लिपबोर्ड पर कॉपी किया गया।
+
+1 app
+1 ऐप
+
+{} app
+{} ऐप
+
+1 notifica · {}
+1 सूचना · {}
+
+{} notifiche · {}
+{} सूचनाएँ · {}
+
+PIN errato
+गलत PIN
+
+1 notifica
+1 सूचना
+
+{} notifiche
+{} सूचनाएँ
+
+I miei dispositivi
+मेरे डिवाइस
+
+Nessun adattatore Wi-Fi
+कोई Wi-Fi अडैप्टर नहीं
+
+Nessun adattatore Bluetooth
+कोई Bluetooth अडैप्टर नहीं
+
+Aggiorno i programmi Windows
+Windows प्रोग्राम अपडेट हो रहे हैं
+
+Preparo i programmi Windows
+Windows प्रोग्राम तैयार हो रहे हैं
+
+«{}» e altri {}
+“{}” और {} अन्य
+
+Puoi riprovare ({})
+आप फिर कोशिश कर सकते हैं ({})
+
+Annullo…
+रद्द हो रहा है…
+
+Ultimi ritocchi…
+अंतिम रूप दिया जा रहा है…
+
+{} rimasti
+{} बचे
+
+Verso {}
+{} को
+
+Sveglia · {}
+अलार्म · {}
+
+Posticipa (9 min)
+स्नूज़ (9 मि)
+
+Chiavetta · {}
+USB स्टिक · {}
+
+1 aggiornamento
+1 अपडेट
+
+{} aggiornamenti
+{} अपडेट
+
+Liberi {}
+{} खाली
+
+{} espulsa
+{} निकाल दिया गया
+
+Ora puoi scollegarla.
+अब आप इसे निकाल सकते हैं।
+
+Rete {}
+नेटवर्क {}
+
+{} liberi
+{} खाली
+
+Altre {}
+{} और
+
+I prossimi eventi
+आने वाले इवेंट
+
+dalla chiavetta USB
+USB स्टिक से
+
+dalla chiavetta
+USB स्टिक से
+
+dalla scheda
+कार्ड से
+
+nessuna partizione
+कोई पार्टीशन नहीं
+
+1 partizione
+1 पार्टीशन
+
+{} partizioni
+{} पार्टीशन
+
+Mancano circa {} minuti
+लगभग {} मिनट बचे
+
+scheda SD
+SD कार्ड
+
+Installa justOS sul computer
+कंप्यूटर पर justOS इंस्टॉल करें
+
+{} · {} · {} liberi
+{} · {} · {} खाली
+
+Installare accanto?
+साथ में इंस्टॉल करें?
+
+Installo justOS
+justOS इंस्टॉल हो रहा है
+
+Installa justOS
+justOS इंस्टॉल करें
+
+Rete cablata {}
+तार वाला नेटवर्क {}
+
+Rete cablata · {}
+तार वाला नेटवर्क · {}
+
+Connesso · indirizzo {} (DHCP)
+कनेक्टेड · पता {} (DHCP)
+
+Lingua: Italiano
+भाषा: इतालवी
+
+Password (facoltativa)
+पासवर्ड (वैकल्पिक)
+
+Sfondo · {}
+वॉलपेपर · {}
+
+Controllo Internet…
+इंटरनेट जाँचा जा रहा है…
+
+partizione EFI
+EFI पार्टीशन
+
+{}: percorso vuoto
+{}: खाली पथ
+
+swap Linux
+Linux स्वैप
+
+dati ({} «{}»)
+डेटा ({} “{}”)
+
+dati ({})
+डेटा ({})
+
+contiene {}
+इसमें {} है
+
+contiene {} e {}
+इसमें {} और {} हैं
+
+troppo piccolo: servono almeno {}
+बहुत छोटी: कम से कम {} चाहिए
+
+caricatore BIOS
+BIOS लोडर
+
+Connessione…
+कनेक्ट हो रहा है…
+
+atteso {}
+अपेक्षित {}
+
+inviarti notifiche
+आपको सूचनाएँ भेजने
+
+Disco {}:
+डिस्क {}:
+
+GitHub ha risposto {}
+GitHub का जवाब: {}
+
+riga {}: {}
+पंक्ति {}: {}
+
+{} senza valore
+{} बिना मान के
+
+{} ripetuto
+{} दोहराया गया
+
+order ripetuto
+order दोहराया गया
+
+required ripetuto
+required दोहराया गया
+
+funzione sconosciuta: {}
+अज्ञात फ़ंक्शन: {}
+
+chiave sconosciuta: {}
+अज्ञात कुंजी: {}
+
+manca {}
+{} नहीं है
+
+password errata
+गलत पासवर्ड
+
+segnale perso
+सिग्नल टूट गया
+
+Lingua
+भाषा
+
+Menu, finestre e app di justOS
+justOS के मेनू, विंडो और ऐप
+
+Lingua cambiata
+भाषा बदल गई
+
+\nDischi:\n
+\nडिस्क:\n
+
+\nDispositivi:\n
+\nडिवाइस:\n
+
+Chiedo a GitHub l'ultima versione.
+GitHub से नवीनतम संस्करण पूछा जा रहा है।
+
+Torna a Privacy
+गोपनीयता पर वापस
+
+Programmi Linux e Windows dai progetti open source
+ओपन-सोर्स प्रोजेक्ट के Linux और Windows प्रोग्राम
+
+Just+Spazio
+Just+Space
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} बाइट
+
+required vale yes o no
+required yes या no होना चाहिए
+
+Salvata in Immagini › Rullino
+चित्र › कैमरा रोल में सहेजा गया
+
+In corso · {} giri
+चल रहा · {} लैप
+
+ in carica
+ चार्ज हो रही है
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+चित्र, डेस्कटॉप या डाउनलोड में चित्र (PNG, JPEG, GIF, QOI) रखें।
+
+In rete: {}
+नेटवर्क पर: {}
+
+Salvata in Musica › Registrazioni
+संगीत › रिकॉर्डिंग में सहेजा गया
+
+Installazione in corso…
+इंस्टॉल हो रहा है…
+
+Riavvia in Windows
+Windows में रीस्टार्ट करें
+
+1 in pausa
+1 रोका गया
+
+In pausa · {}
+रोका गया · {}
+
+in carica
+चार्ज हो रही है
+
+Benvenuto in justOS
+justOS में आपका स्वागत है
+
+Nome in rete: {}
+नेटवर्क नाम: {}
+
+connessa
+कनेक्टेड
+
+assente
+कोई नहीं
+
+Layout tedesco
+जर्मन लेआउट
+
+Condividi
+शेयर करें
+
+In attesa…
+प्रतीक्षा में…
+
+Da accettare
+स्वीकार करना बाकी
+
+Invio…
+भेजा जा रहा है…
+
+Inviato
+भेजा गया
+
+Ricevuto
+प्राप्त हुआ
+
+Rifiutato
+अस्वीकार किया गया
+
+Nessuna rete: collegati a una rete per condividere
+कोई नेटवर्क नहीं: शेयर करने के लिए नेटवर्क से जुड़ें
+
+Visibile come
+इस नाम से दिखें
+
+Nascosto: gli altri non vedono questo computer
+छिपा हुआ: दूसरे इस कंप्यूटर को नहीं देख सकते
+
+Scegli un file, poi un dispositivo. O il contrario.
+कोई फ़ाइल चुनें, फिर डिवाइस। या इसका उलटा।
+
+Scegli file
+फ़ाइल चुनें
+
+{} file pronti da inviare
+{} फ़ाइलें भेजने को तैयार
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+आस-पास के डिवाइस खोजे जा रहे हैं… उसी नेटवर्क पर अपने फ़ोन या justOS वाले दूसरे कंप्यूटर पर JustShare खोलें।
+
+Computer
+कंप्यूटर
+
+Testo
+टेक्स्ट
+
+Codice {} {}
+कोड {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+Android और ब्राउज़र के लिए JustShare: share.justapps.it
+
+vuole condividere un testo
+एक टेक्स्ट शेयर करना चाहता है
+
+vuole condividere un file
+एक फ़ाइल शेयर करना चाहता है
+
+vuole condividere {} file
+{} फ़ाइलें शेयर करना चाहता है
+
+e altri {}
+और {} अन्य
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+तभी स्वीकार करें जब दूसरा डिवाइस वही कोड दिखाए। फ़ाइलें डाउनलोड में जाती हैं।
+
+Rifiuta
+अस्वीकार करें
+
+Accetta
+स्वीकार करें
+
+VICINI
+आस-पास
+
+TRASFERIMENTI
+ट्रांसफ़र
+
+{} vuole inviarti {}
+{} आपको {} भेजना चाहता है
+
+{} da {} è in Scaricati
+{2} से {1} डाउनलोड में है
+
+{} file da {} sono in Scaricati
+{2} से {1} फ़ाइलें डाउनलोड में हैं
+
+Testo da {} copiato negli appunti
+{} का टेक्स्ट क्लिपबोर्ड पर कॉपी किया गया
+
+annullato
+रद्द
+
+interrotto
+बाधित
+
+non raggiungibile
+पहुँच से बाहर
+
+Cambia
+बदलें
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Firefox वापस पाने के लिए: टर्मिनल में deb get firefox-esr
+
+Ricevuto {} in Scaricati
+{} डाउनलोड में प्राप्त हुआ
+
+Layout persiano
+फ़ारसी लेआउट
+
+Tastiera persiana
+फ़ारसी कीबोर्ड
+
+Tastiera inglese
+अंग्रेज़ी कीबोर्ड
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+आप लैटिन अक्षर टाइप कर रहे हैं: Alt+Shift से फ़ारसी पर लौटें
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+आप फ़ारसी टाइप कर रहे हैं: Alt+Shift से लैटिन अक्षर
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+डिस्क में पुराने तरह के पार्टीशन (MBR) हैं, GPT नहीं
+
+altri dati
+अन्य डेटा
+
+Accanto a quello che c'è: non si può
+मौजूदा चीज़ों के साथ: संभव नहीं
+
+Resta com'è: {}
+जैसा है वैसा रहेगा: {}
+
+justOS prende {} di spazio libero
+justOS {} खाली जगह लेता है
+
+Linux (cifrato con LUKS)
+Linux (LUKS से एन्क्रिप्टेड)
+
+FreeBSD o Linux (ZFS)
+FreeBSD या Linux (ZFS)
+
+Converti
+बदलें
+
+Azioni
+क्रियाएँ
+
+Dimezza
+आधा करें
+
+Specchia
+मिरर करें
+
+Bianco e nero
+श्वेत-श्याम
+
+Quadrata
+वर्गाकार
+
+Estrai
+निकालें
+
+Comprimi
+संपीड़ित करें
+
+Copia percorso
+पथ कॉपी करें
+
+compressa
+संपीड़ित
+
+ruotata
+घुमाया गया
+
+specchiata
+मिरर किया गया
+
+quadrata
+वर्गाकार
+
+bianco e nero
+श्वेत-श्याम
+
+dimezzata
+आधा किया गया
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+बदलने के लिए Shift, टूल के लिए Ctrl, क्रियाओं के लिए Alt दबाएँ
+
+Niente per questi file
+इन फ़ाइलों के लिए कुछ नहीं
+
+Percorso copiato
+पथ कॉपी किया गया
+
+Non c'è abbastanza memoria.
+पर्याप्त मेमोरी नहीं है।
+
+il file non c'è più
+फ़ाइल अब नहीं है
+
+{} è nel cestino.
+{} रद्दी में है।
+
+{} elementi sono nel cestino.
+{} आइटम रद्दी में हैं।
+
+{} ha una copia accanto.
+{} की एक प्रति उसके बगल में है।
+
+{} copie accanto agli originali.
+{} प्रतियाँ मूल के बगल में हैं।
+
+Fatto: {}
+हो गया: {}
+
+Fatti {} file.
+{} फ़ाइलें बनीं।
+
+l'audio non si legge
+आवाज़ पढ़ी नहीं जा सकती
+
+è troppo lungo per la memoria libera
+खाली मेमोरी के लिए यह बहुत लंबा है
+
+il volume è già al massimo
+आवाज़ पहले से अधिकतम पर है
+
+non c'è testo da leggere
+पढ़ने को कोई टेक्स्ट नहीं
+
+è già compatta così
+यह पहले से सबसे छोटा है
+
+la foto è troppo grande
+फ़ोटो बहुत बड़ी है
+
+la foto non si legge, o è troppo grande
+फ़ोटो पढ़ी नहीं जा सकती, या बहुत बड़ी है
+
+è troppo grande per la memoria libera
+खाली मेमोरी के लिए यह बहुत बड़ा है
+
+ci sono troppe cartelle una dentro l'altra
+एक के अंदर एक बहुत ज़्यादा फ़ोल्डर हैं
+
+non è un archivio che si legge, o è troppo grande
+यह पढ़ने योग्य आर्काइव नहीं है, या बहुत बड़ा है
+
+Volume al massimo
+पूरा वॉल्यूम
+
+Crea una copia
+प्रति बनाएँ
+
+ora
+अभी
+
+Troppe schede aperte
+बहुत ज़्यादा टैब खुले हैं
+
+Un programma è in corso: chiudi ancora per fermarlo
+प्रोग्राम चल रहा है: रोकने के लिए फिर बंद करें
+
+Nuovo file
+नई फ़ाइल
+
+Serve un browser: Point è nel Negozio.
+ब्राउज़र चाहिए: Point स्टोर में है।
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+मैग्नेट लिंक पेस्ट करें, या मुफ़्त फ़िल्में, संगीत और किताबें खोजें
+
+La ricerca non risponde.
+खोज जवाब नहीं दे रही।
+
+La ricerca risponde con l'errore {}.
+खोज ने त्रुटि {} दी।
+
+La ricerca non risponde: {}
+खोज जवाब नहीं दे रही: {}
+
+Cerco chi ce l'ha… · {} connessi
+जिनके पास यह है उन्हें खोज रहे हैं… · {} कनेक्टेड
+
+Controllo i file · {}
+फ़ाइलें जाँची जा रही हैं · {}
+
+ · {} min
+ · {} मि
+
+ · {} ore
+ · {} घंटे
+
+Finito · {}
+पूरा · {}
+
+Nessun download
+कोई डाउनलोड नहीं
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+मैग्नेट लिंक पेस्ट करें या .torrent फ़ाइल खोलें: फ़ाइलें डाउनलोड में जाती हैं।
+
+Libro
+किताब
+
+Programma
+प्रोग्राम
+
+Scarica
+डाउनलोड करें
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+खोज Internet Archive में होती है, मुफ़्त कृतियों की लाइब्रेरी।
+
+Apri Scaricati
+डाउनलोड खोलें
+
+Torna ai download
+डाउनलोड पर वापस
+
+Dall'Internet Archive: materiale libero, per nome.
+Internet Archive से: मुफ़्त कृतियाँ, नाम से।
+
+Scarica solo ciò che hai il diritto di avere.
+वही डाउनलोड करें जिसका आपको अधिकार है।
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point justOS का ब्राउज़र है: हल्का और विज्ञापन-रहित। Firefox स्टोर में है।
+
+Il browser completo, per i siti che chiedono JavaScript.
+पूरा ब्राउज़र, उन साइटों के लिए जिन्हें JavaScript चाहिए।
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR कोई भी साइट खोलता है: वीडियो, मेल, बैंकिंग। यह justOS के ब्राउज़र Point से भारी है: जो साइटें Point न दिखा पाए उनके लिए इस्तेमाल करें। लिंक भी Firefox से खोलने के लिए: सेटिंग्स › डिफ़ॉल्ट ऐप।
+
+Apre i programmi per Windows (.exe e .msi).
+Windows प्रोग्राम (.exe और .msi) खोलता है।
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Wine के साथ .exe या .msi फ़ाइल पर डबल क्लिक से प्रोग्राम या उसका सेटअप खुलता है। यह Debian का Wine है, सिर्फ़ 64-बिट प्रोग्रामों के लिए: कुछ बड़े प्रोग्राम शुरू नहीं होते, और 3D गेम धीमे होते हैं।
+
+Un disegno al volo, o due frecce su una schermata.
+झटपट चित्र, या स्क्रीनशॉट पर दो तीर।
+
+Sfoglia, ordina e ritocca le foto.
+फ़ोटो देखें, क्रम में लगाएँ और सुधारें।
+
+Sviluppa le foto RAW, come Lightroom.
+Lightroom की तरह RAW फ़ोटो डेवलप करें।
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable मूल फ़ोटो को छुए बिना RAW फ़ोटो की सूची बनाता और उन्हें डेवलप करता है। इसे कम से कम 4 GB मेमोरी वाला कंप्यूटर चाहिए।
+
+Lo sviluppo dei RAW, nei dettagli.
+बारीकियों तक RAW डेवलपमेंट।
+
+Sceglie un colore e ne dà il codice.
+रंग चुनें और उसका कोड पाएँ।
+
+Guarda, confronta e gestisce i caratteri.
+फ़ॉन्ट देखें, तुलना करें और प्रबंधित करें।
+
+Scrive documenti, leggerissimo.
+दस्तावेज़ लिखें, बेहद हल्का।
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord पत्र और दस्तावेज़ लिखता है और .doc व .odt फ़ाइलें खोलता है, उन कंप्यूटरों पर जहाँ LibreOffice बहुत भारी है।
+
+La contabilità di casa o di una piccola impresa.
+घर या छोटे कारोबार का हिसाब-किताब।
+
+Le spese di casa, con grafici chiari.
+घर का खर्च, साफ़ चार्ट के साथ।
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank आमदनी और खर्च दर्ज करता है और दिखाता है कि पैसा कहाँ जाता है। यह बैंक की फ़ाइलें (QIF, OFX, CSV) आयात करता है।
+
+Appunti collegati tra loro, come un wiki.
+विकी की तरह आपस में जुड़े नोट्स।
+
+Unisce, divide e riordina i PDF.
+PDF जोड़ें, बाँटें और क्रम बदलें।
+
+L'albero genealogico di famiglia.
+परिवार का वंश-वृक्ष।
+
+La posta elettronica, veloce e leggera.
+तेज़ और हल्का ईमेल।
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail IMAP और POP मेलबॉक्स पढ़ता है और पुराने कंप्यूटरों पर भी पल भर में शुरू होता है।
+
+Le notizie dei siti che segui (RSS).
+आपकी फ़ॉलो की हुई साइटों की खबरें (RSS)।
+
+Sistema titoli e copertine della musica.
+संगीत के शीर्षक और कवर ठीक करें।
+
+Converte la musica in un altro formato.
+संगीत को दूसरे फ़ॉर्मेट में बदलें।
+
+Confronta file e cartelle, fianco a fianco.
+फ़ाइलों और फ़ोल्डरों की अगल-बगल तुलना करें।
+
+Guarda e cambia i byte di un file.
+किसी फ़ाइल के बाइट देखें और बदलें।
+
+La storia di un progetto Git, a colori.
+Git प्रोजेक्ट का इतिहास, रंगों में।
+
+Apre e modifica i database SQLite.
+SQLite डेटाबेस खोलें और संपादित करें।
+
+Il sudoku, da facile a molto difficile.
+सुडोकू, आसान से बहुत कठिन तक।
+
+Il campo minato.
+माइनफ़ील्ड।
+
+Il solitario con le tessere del mahjong.
+माहजोंग टाइलों वाला सॉलिटेयर।
+
+Gli scacchi, contro il computer o un amico.
+शतरंज, कंप्यूटर या दोस्त के साथ।
+
+I blocchi che cadono.
+गिरते ब्लॉक।
+
+Il serpente che mangia e cresce.
+खाने और बढ़ने वाला साँप।
+
+Forza quattro.
+कनेक्ट फ़ोर।
+
+Il Reversi (Othello).
+रिवर्सी (Othello)।
+
+Sposta i blocchi e libera quello giusto.
+ब्लॉक खिसकाएँ और सही वाले को निकालें।
+
+Svuota la tavola a gruppi di colore.
+रंग के समूहों से बोर्ड साफ़ करें।
+
+Le versioni del tuo codice.
+आपके कोड के संस्करण।
+
+Il linguaggio Python 3.
+Python 3 भाषा।
+
+JavaScript fuori dal browser, con npm.
+ब्राउज़र के बाहर JavaScript, npm के साथ।
+
+I compilatori C e C++.
+C और C++ कंपाइलर।
+
+Il linguaggio Go.
+Go भाषा।
+
+Il linguaggio Rust, lo stesso di justOS.
+Rust भाषा, वही जिससे justOS बना है।
+
+Il linguaggio Ruby.
+Ruby भाषा।
+
+Il linguaggio PHP, con un piccolo server.
+PHP भाषा, एक छोटे सर्वर के साथ।
+
+Un database in un solo file.
+एक ही फ़ाइल में डेटाबेस।
+
+L'editor Vim, rifatto.
+Vim एडिटर, नए रूप में।
+
+Processi e memoria, nel Terminale.
+प्रोसेस और मेमोरी, टर्मिनल में।
+
+Più terminali in uno.
+एक में कई टर्मिनल।
+
+Due cartelle affiancate, nel Terminale.
+टर्मिनल में अगल-बगल दो फ़ोल्डर।
+
+Apre e crea archivi 7z, zip e molti altri.
+7z, zip और कई अन्य आर्काइव खोलें और बनाएँ।
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+टर्मिनल में: 7z x archive.7z उसे खोलता है, 7z a new.7z folder उसे बनाता है।
+
+Copia solo ciò che è cambiato.
+सिर्फ़ बदला हुआ कॉपी करें।
+
+PDF dal Terminale: unire, dividere, togliere la password.
+टर्मिनल से PDF: जोड़ें, बाँटें, पासवर्ड हटाएँ।
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+उदाहरण: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+चित्रों से टेक्स्ट पढ़ें (OCR)।
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+उदाहरण: tesseract photo.png text -l ita फ़ोटो का लिखा text.txt में लिखता है।
+
+I dati nascosti nelle foto.
+फ़ोटो में छिपा डेटा।
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg कैमरा, तारीख और जगह बताता है; exiftool -all= photo.jpg उन्हें हटाता है।
+
+Scarica video e audio da molti siti.
+कई साइटों से वीडियो और ऑडियो डाउनलोड करें।
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+उदाहरण: yt-dlp address. वही डाउनलोड करें जिसका आपको अधिकार है।
+
+Cosa c'è sulla tua rete.
+आपके नेटवर्क पर क्या है।
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap कंप्यूटर और खुले पोर्ट सूचीबद्ध करता है। इसे सिर्फ़ अपने नेटवर्क पर या अनुमति लेकर इस्तेमाल करें।
+
+Entra in un altro computer (SSH).
+दूसरे कंप्यूटर में प्रवेश करें (SSH)।
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computer दूसरे कंप्यूटर पर टर्मिनल खोलता है; scp वहाँ फ़ाइलें कॉपी करता है।
+
+Il tuo computer in una schermata.
+एक स्क्रीन पर आपका कंप्यूटर।
+
+La pioggia di Matrix nel Terminale.
+टर्मिनल में Matrix की बारिश।
+
+Il browser di justOS: leggero e senza pubblicità.
+justOS का ब्राउज़र: हल्का और विज्ञापन-रहित।
+
+Crea
+बनाएँ
+
+Metti
+जोड़ें
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+डेस्कटॉप पर विजेट को खिसकाने के लिए खींचें। यहाँ अपना विजेट बनाएँ: टेक्स्ट, उलटी गिनती, फ़ाइल, समय।
+
+Calendario, sistema, note e i tuoi
+कैलेंडर, सिस्टम, नोट्स और आपके
+
+Nuovo widget
+नया विजेट
+
+Cosa mostra
+क्या दिखाए
+
+Il testo in grande
+बड़ा टेक्स्ट
+
+Il giorno: 30/6/2027
+दिन: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+फ़ाइल: /home/Documenti/lista.txt
+
+Simbolo
+चिह्न
+
+Un clic apre
+एक क्लिक खोलता है
+
+Un'app, un indirizzo o un file. Vuoto: niente
+कोई ऐप, पता या फ़ाइल। खाली: कुछ नहीं
+
+Il widget non si può scrivere sul disco
+विजेट डिस्क पर नहीं लिखा जा सकता
+
+Vacanze
+छुट्टियाँ
+
+calendario
+कैलेंडर
+
+Data
+तारीख
+
+Conto alla rovescia
+उलटी गिनती
+
+File di testo
+टेक्स्ट फ़ाइल
+
+Scrivi il testo da mostrare
+दिखाने वाला टेक्स्ट लिखें
+
+Scrivi una data, per esempio 30/6/2027
+तारीख लिखें, जैसे 30/6/2027
+
+Questo file non c'è
+यह फ़ाइल मौजूद नहीं है
+
+giorno che manca
+दिन बाकी
+
+giorni che mancano
+दिन बाकी
+
+giorno passato
+दिन पहले
+
+giorni passati
+दिन पहले
+
+di memoria in uso
+मेमोरी उपयोग में
+
+liberi
+खाली
+
+Creato da te
+आपका बनाया
+
+Non c'è un'app che si chiama {}
+{} नाम का कोई ऐप नहीं
+
+dice a un SSD quali blocchi sono liberi
+SSD को बताता है कि कौन से ब्लॉक खाली हैं
+
+Fa parte di justOS: non si può eliminare.
+यह justOS का हिस्सा है: इसे हटाया नहीं जा सकता।
+
+«{}» è aperta: chiudila e riprova.
+“{}” खुला है: बंद करके फिर कोशिश करें।
+
+Non disinstallata: {}
+अनइंस्टॉल नहीं हुआ: {}
+
+Disinstallata, con {} di dati.
+अनइंस्टॉल हुआ, {} डेटा के साथ।
+
+Disinstallata.
+अनइंस्टॉल हुआ।
+
+Si apre il suo programma di disinstallazione.
+इसका अपना अनइंस्टॉलर खुल रहा है।
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+शॉर्टकट हटाया गया: इसकी फ़ाइलें अब भी Wine की C: ड्राइव पर हैं।
+
+Elimina app
+ऐप हटाएँ
+
+Spostare «{}» nel Cestino?
+“{}” को रद्दी में भेजें?
+
+Spostare {} app nel Cestino?
+{} ऐप रद्दी में भेजें?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+रद्दी खाली करने पर यह अनइंस्टॉल होगा। तब तक आप इसे बहाल कर सकते हैं।
+
+Elimina anche i suoi dati
+इसका डेटा भी हटाएँ
+
+Impostazioni, salvataggi e cache
+सेटिंग्स, सेव और कैश
+
+Nessun dato trovato
+कोई डेटा नहीं मिला
+
+Impostazioni, salvataggi e cache: {}
+सेटिंग्स, सेव और कैश: {}
+
+Questa app non è più installata.
+यह ऐप अब इंस्टॉल नहीं है।
+
+Conferma nella finestra che si è aperta.
+खुली विंडो में पुष्टि करें।
+
+Rimetti a posto
+वापस रखें
+
+Scarica con BitTorrent: link magnet e file .torrent.
+BitTorrent से डाउनलोड: मैग्नेट लिंक और .torrent फ़ाइलें।
+
+Per aprirlo, installa Torrent dal Negozio.
+इसे खोलने के लिए स्टोर से Torrent इंस्टॉल करें।
+
+I siti vedono questo PC come
+वेबसाइटें इस PC को यह मानती हैं
+
+Dal prossimo avvio del browser
+ब्राउज़र के अगली बार शुरू होने से
+
+Cerca o indirizzo
+खोजें या पता
+
+Ricarica
+रीलोड करें
+
+Segnalibro
+बुकमार्क
+
+Segnalibri
+बुकमार्क
+
+Apri con un altro browser
+दूसरे ब्राउज़र में खोलें
+
+Schede
+टैब
+
+Chiudi scheda
+टैब बंद करें
+
+Elementi bloccati: {}
+रोके गए आइटम: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+हल्का वेब: विज्ञापन लोड होने से पहले रोक दिए जाते हैं।
+
+Nessun segnalibro
+अभी कोई बुकमार्क नहीं
+
+Apri una pagina e premi la stella.
+कोई पेज खोलें और तारा दबाएँ।
+
+Nessuna pagina visitata
+अभी कोई पेज नहीं देखा गया
+
+Cancella cronologia
+इतिहास साफ़ करें
+
+Mostra altro
+और दिखाएँ
+
+Mostra tutto
+सब दिखाएँ
+
+Esegue gli script delle pagine
+पेजों की स्क्रिप्ट चलाता है
+
+JavaScript non è disponibile su questo sistema.
+इस सिस्टम पर JavaScript उपलब्ध नहीं है।
+
+Estensioni
+एक्सटेंशन
+
+Blocco pubblicità
+विज्ञापन अवरोधक
+
+Pubblicità, tracciamento e avvisi sui cookie
+विज्ञापन, ट्रैकर और कुकी बैनर
+
+Aggiungi le tue in {}
+अपने {} में जोड़ें
+
+Caricamento…
+लोड हो रहा है…
+
+Impossibile aprire la pagina
+पेज नहीं खुल सका
+
+È un file, non una pagina.
+यह फ़ाइल है, पेज नहीं।
+
+Salva in Scaricati
+डाउनलोड में सहेजें
+
+Salvato in Scaricati: {}
+डाउनलोड में सहेजा गया: {}
+
+Cerca nella pagina
+पेज में खोजें
+
+Solo il testo
+सिर्फ़ टेक्स्ट
+
+Tutta la pagina
+पूरा पेज दिखाएँ
+
+Risultati: {}
+परिणाम: {}
+
+Niente da leggere
+पढ़ने को कुछ नहीं
+
+Questa pagina non ha testo da leggere.
+इस पेज पर पढ़ने योग्य टेक्स्ट नहीं है।
+
+Il server ha risposto con l'errore {}.
+सर्वर ने त्रुटि {} के साथ जवाब दिया।
+
+Point non apre i link {}:
+Point {}: लिंक नहीं खोलता
+
+Schede in alto
+टैब ऊपर
+
+Schede di lato
+टैब बगल में
+
+In una riga sopra la pagina, non nella barra laterale
+साइडबार में नहीं, पेज के ऊपर एक पंक्ति में
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+कंप्यूटर इसे देखता है, पर पढ़ने पर यह जवाब नहीं देता। दूसरा पोर्ट आज़माएँ।
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+कंप्यूटर इसे देखता है, पर इसमें justOS का जाना कोई फ़ॉर्मेट नहीं है।
+
+Barra laterale
+साइडबार
+
+Hello
+नमस्ते
+
+giorno {} di 365
+365 में से दिन {}
+
+Mancano
+बाकी
+
+{} giorni
+{} दिन
+
+Messaggio
+संदेश
+
+Riapri la scheda chiusa
+बंद टैब फिर खोलें
+
+Salva la pagina
+पेज सहेजें
+
+Trova nella pagina
+पेज में ढूँढें
+
+Vista lettura
+रीडर दृश्य
+
+Rimpicciolisci
+ज़ूम आउट
+
+Pagina iniziale
+होम पेज
+
+Impostazioni di Point
+Point सेटिंग्स
+
+Ci sono già 8 schede: chiudine una.
+पहले से 8 टैब खुले हैं: कोई एक बंद करें।
+
+Aggiunta ai segnalibri
+बुकमार्क में जोड़ा गया
+
+Tolta dai segnalibri
+बुकमार्क से हटाया गया
+
+Niente apre questo collegamento.
+इस लिंक को कुछ नहीं खोलता।
+
+Sto scaricando…
+डाउनलोड हो रहा है…
+
+Non scaricato: errore {}
+डाउनलोड नहीं हुआ: त्रुटि {}
+
+Non scaricato: {}
+डाउनलोड नहीं हुआ: {}
+
+In Scaricati:
+डाउनलोड में:
+
+Dati dei siti cancellati
+साइट डेटा साफ़ किया गया
+
+Copia l'indirizzo del collegamento
+लिंक का पता कॉपी करें
+
+Scarica il collegamento
+लिंक डाउनलोड करें
+
+Apri l'immagine
+चित्र खोलें
+
+Salva l'immagine
+चित्र सहेजें
+
+Cerca il testo sul web
+टेक्स्ट वेब पर खोजें
+
+Cerca o scrivi un indirizzo
+खोजें या पता डालें
+
+Point non ha il permesso di usare la rete.
+Point को नेटवर्क इस्तेमाल करने की अनुमति नहीं है।
+
+Il server non ha risposto in tempo.
+सर्वर ने समय पर जवाब नहीं दिया।
+
+Il server non si raggiunge.
+सर्वर तक पहुँचा नहीं जा सकता।
+
+Il sito rimanda sempre a un altro indirizzo.
+साइट बार-बार दूसरे पते पर भेजती है।
+
+Riapri le schede dell'ultima volta
+पिछले सत्र के टैब फिर खोलें
+
+Scrivi un indirizzo o qualcosa da cercare.
+कोई पता या खोजने की चीज़ टाइप करें।
+
+Nessuna pagina visitata.
+कोई पेज नहीं देखा गया।
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+कोई बुकमार्क नहीं: पते के बगल वाला तारा जोड़ता है।
+
+Pagine
+पेज
+
+Senza, le pagine sono più leggere ma molte non funzionano
+इसके बिना पेज हल्के होते हैं, पर कई काम नहीं करते
+
+Blocco della pubblicità
+विज्ञापन रोकना
+
+Dati
+डेटा
+
+Cancella cookie, dati dei siti e cache
+कुकी, साइट डेटा और कैश साफ़ करें
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Point वेबसाइटों को अपनी पहचान कैसे बताए (justOS, Windows, Mac, Linux या Android), यह सिस्टम सेटिंग्स में चुना जाता है।
+
+Pagina non aperta
+पेज नहीं खुला
+
+La pagina non si apre
+पेज नहीं खुलता
+
+Lista di filtri
+फ़िल्टर सूची
+
+Ad blocker
+विज्ञापन अवरोधक
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+विज्ञापन, ट्रैकिंग और कुकी बैनर रोकता है
+
+Point non apre questo tipo di indirizzo.
+Point इस तरह का पता नहीं खोलता।
+
+Questo sito non si lascia mostrare dentro un altro.
+यह साइट किसी दूसरी साइट के अंदर दिखाए जाने की अनुमति नहीं देती।
+
+Il server ha risposto con l'errore
+सर्वर ने त्रुटि के साथ जवाब दिया
+
+Non c'è abbastanza memoria per questa pagina.
+इस पेज के लिए पर्याप्त मेमोरी नहीं है।
+
+La pagina continua a mandare altrove: fermata.
+पेज बार-बार कहीं और भेजता है: रोका गया।
+
+Il file non si legge.
+फ़ाइल पढ़ी नहीं जा सकती।
+
+Il file è troppo grande per questa pagina.
+फ़ाइल इस पेज के लिए बहुत बड़ी है।
+
+In questa pagina non c'è un testo da leggere.
+इस पेज पर पढ़ने को कोई टेक्स्ट नहीं है।
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+justOS का ब्राउज़र: हल्का, तेज़ और विज्ञापन-रहित।
+
+Link è spento
+Link बंद है
+
+Nessun telefono
+कोई फ़ोन नहीं
+
+Solo file, non cartelle
+सिर्फ़ फ़ाइलें, फ़ोल्डर नहीं
+
+Niente da comprimere
+संपीड़ित करने को कुछ नहीं
+
+Niente da comprimere.
+संपीड़ित करने को कुछ नहीं।
+
+Estrai testo
+टेक्स्ट निकालें
+
+Nessun testo
+कोई टेक्स्ट नहीं
+
+Nessun file da inviare.
+भेजने को कोई फ़ाइल नहीं।
+
+Non inviato: {}.
+नहीं भेजा गया: {}।
+
+Il file va al telefono.
+फ़ाइल फ़ोन पर भेजी जा रही है।
+
+{} file vanno al telefono.
+{} फ़ाइलें फ़ोन पर भेजी जा रही हैं।
+
+Troppi file per un archivio.
+एक आर्काइव के लिए बहुत ज़्यादा फ़ाइलें।
+
+Non si legge {}.
+{} पढ़ा नहीं जा सकता।
+
+Troppo grande per un archivio (oltre 512 MB).
+आर्काइव के लिए बहुत बड़ा (512 MB से ऊपर)।
+
+Non si scrive l'archivio qui.
+यहाँ आर्काइव नहीं लिखा जा सकता।
+
+Nessun testo in questi file.
+इन फ़ाइलों में कोई टेक्स्ट नहीं।
+
+Troppo grande (oltre 512 MB).
+बहुत बड़ा (512 MB से ऊपर)।
+
+Nessun testo leggibile (forse è una scansione).
+पढ़ने योग्य टेक्स्ट नहीं (शायद यह स्कैन है)।
+
+Testo copiato, ma non si salva qui.
+टेक्स्ट कॉपी हुआ, पर यहाँ सहेजा नहीं जा सकता।
+
+{} parole copiate negli appunti e in {}.
+{} शब्द क्लिपबोर्ड और {} में कॉपी किए गए।
+
+{} parole copiate negli appunti.
+{} शब्द क्लिपबोर्ड पर कॉपी किए गए।
+
+il sistema non si mette in pausa
+सिस्टम को रोका नहीं जा सकता
+
+il programma non c'è più
+प्रोग्राम अब नहीं है
+
+Scrivi un nome
+नाम डालें
+
+Al massimo 63 caratteri
+अधिकतम 63 वर्ण
+
+Non può iniziare o finire con un trattino
+हाइफ़न से शुरू या खत्म नहीं हो सकता
+
+Solo lettere senza accenti, cifre e trattini
+सिर्फ़ बिना मात्रा वाले अक्षर, अंक और हाइफ़न
+
+dispositivo non trovato
+डिवाइस नहीं मिला
+
+non si può scrivere in Scaricati
+डाउनलोड में लिख नहीं सकते
+
+disco pieno
+डिस्क भर गई
+
+lettura non riuscita
+पढ़ना विफल
+
+Sospensione non riuscita
+स्लीप नहीं हो सका
+
+L'app si è chiusa per un errore.
+ऐप एक त्रुटि के कारण बंद हो गया।
+
+Non è un file torrent valido.
+वैध torrent फ़ाइल नहीं है।
+
+Il link magnet non è valido.
+मैग्नेट लिंक वैध नहीं है।
+
+Non si scarica: {}
+डाउनलोड नहीं हो सकता: {}
+
+Il server risponde con l'errore {}.
+सर्वर ने त्रुटि {} दी।
+
+Un file scaricato è più corto di prima.
+डाउनलोड की गई एक फ़ाइल पहले से छोटी है।
+
+Non si scrive sul disco: {}
+डिस्क पर लिख नहीं सकते: {}
+
+Questo torrent non si può leggere.
+यह torrent पढ़ा नहीं जा सकता।
+
+Servono {} liberi sul disco, ce ne sono {}.
+डिस्क पर {} खाली चाहिए, {} है।
+
+Il download è finito: è in Scaricati.
+डाउनलोड पूरा हुआ: वह डाउनलोड में है।
+
+{} · {} · {} connessi
+{} · {} · {} कनेक्टेड
+
+{} · {} · {} connessi{}
+{} · {} · {} कनेक्टेड{}
+
+Finito · {} · condivido a {}
+पूरा · {} · {} पर साझा
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+justOS का torrent क्लाइंट। यह Internet Archive की मुफ़्त कृतियाँ खोजता है, मैग्नेट लिंक और .torrent फ़ाइलें खोलता है, ब्राउज़र से भी, और रीस्टार्ट के बाद डाउनलोड जारी रखता है। फ़ाइलें डाउनलोड में जाती हैं। यह पहले से सिस्टम का हिस्सा है: इंस्टॉल करने से बस चालू होता है, कुछ डाउनलोड किए बिना। यह अभी ट्रैफ़िक एन्क्रिप्ट नहीं करता और आने वाले कनेक्शन स्वीकार नहीं करता।
+
+Aggiornamento disponibile
+अपडेट उपलब्ध
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} आ गया है: इसे GitHub की रिलीज़ में पाएँ।
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} आ गया है: यह कंप्यूटर स्लॉट वाली डिस्क से शुरू नहीं हुआ, इसलिए इसे हाथ से इंस्टॉल करें।
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} इंस्टॉल के लिए तैयार है: इसे “इस कंप्यूटर के बारे में” में पाएँ।
+
+nessun aggiornamento di sistema
+कोई सिस्टम अपडेट नहीं
+
+sto già aggiornando
+पहले से अपडेट हो रहा है
+
+justOS {} è pronto
+justOS {} तैयार है
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+यह अगले रीस्टार्ट पर शुरू होगा: जब चाहें रीस्टार्ट करें।
+
+Aggiornamento di sistema non riuscito
+सिस्टम अपडेट विफल
+
+Campo minato
+माइनस्वीपर
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+संख्या बताती है कि कितनी माइन उस खाने को छूती हैं। खोलने के लिए क्लिक करें, झंडा लगाने के लिए राइट-क्लिक (या F)। तीन स्तर: आसान, मध्यम और कठिन। पहली चाल कभी माइन नहीं होती।
+
+Partita
+खेल
+
+Livello
+स्तर
+
+Nuova partita
+नया खेल
+
+Metti o togli la bandierina
+झंडा लगाएँ या हटाएँ
+
+Facile
+आसान
+
+Difficile
+कठिन
+
+Hai vinto!
+आप जीत गए!
+
+Boom!
+धमाका!
+
+In {} secondi
+{} सेकंड में
+
+Mancavano {} celle
+{} खाने बचे थे
+
+Clic per un'altra partita
+फिर खेलने के लिए क्लिक करें
+
+Disegno
+ड्रॉइंग
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+तीन आकार में पेंसिल, ब्रश और इरेज़र, रेखाएँ, आयत और वृत्त, क्षेत्र भरने के लिए पेंट बकेट और चौदह रंगों का पैलेट। पिछले कदम पूर्ववत करें और चित्र Pictures फ़ोल्डर में सहेजें, जहाँ Photos ऐप उन्हें खोलता है।
+
+Cerchio
+वृत्त
+
+Riempi
+भरें
+
+ in Immagini
+ चित्र में
+
+Salvato come «{}»
+“{}” के नाम से सहेजा गया
+
+Salvato{} come «{}»
+“{2}” के नाम से{1} सहेजा गया
+
+Aperto «{}»
+“{}” खोला गया
+
+Non è un'immagine QOI
+QOI चित्र नहीं है
+
+Disegno apre le immagini QOI
+ड्रॉइंग QOI चित्र खोलता है
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+तीर कुंजियों से सभी टाइलें खिसकाएँ: जब एक ही संख्या वाली दो टाइलें छूती हैं, तो वे दोगुने मान की एक टाइल बन जाती हैं। हर चाल पर एक नई टाइल आती है। क्या आप 2048 तक पहुँच सकते हैं? आपका सर्वश्रेष्ठ स्कोर सहेजा जाता है।
+
+PUNTI
+स्कोर
+
+RECORD
+सर्वश्रेष्ठ
+
+Unisci le tessere fino a 2048
+2048 तक टाइलें मिलाएँ
+
+Continua per un punteggio più alto
+ऊँचे स्कोर के लिए जारी रखें
+
+Premi un tasto freccia
+कोई तीर कुंजी दबाएँ
+
+Fine partita
+खेल खत्म
+
+{} punti
+{} अंक
+
+Invio per ricominciare
+फिर शुरू करने के लिए Enter
+
+Serpente
+साँप
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+क्लासिक साँप खेल: तीर कुंजियों से मोड़ें, स्पेस बार से रोकें। जितने ज़्यादा सेब खाएँगे, साँप उतना लंबा और तेज़ होगा।
+
+Pronto?
+तैयार?
+
+Premi una freccia per partire
+शुरू करने के लिए तीर कुंजी दबाएँ
+
+Spazio per riprendere
+जारी रखने के लिए Space
+
+{} mele
+{} सेब
+
+Invio o clic per ricominciare
+फिर शुरू करने के लिए Enter या क्लिक
+
+Sudoku
+सुडोकू
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+हर खेल नया है और उसका केवल एक हल है। तीन कठिनाई स्तर, नोट के लिए पेंसिल, गलतियाँ लाल में और चलता टाइमर।
+
+TEMPO
+समय
+
+Errori: {}
+गलतियाँ: {}
+
+Matita: sì
+पेंसिल: चालू
+
+Matita: no
+पेंसिल: बंद
+
+Risolto!
+हल हो गया!
+
+In {}:{} con {} errori
+{}:{} में, {} गलतियों के साथ
+
+Clic per una nuova partita
+नए खेल के लिए क्लिक करें
+
+Tris
+टिक-टैक-टो
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+justOS के तीन O बनने से पहले तीन X एक पंक्ति में लगाएँ। आसान में कंप्यूटर कभी-कभी गलती करता है; कठिन में वह कभी नहीं हारता।
+
+Pareggio
+बराबरी
+
+Vince justOS
+justOS जीता
+
+Tocca a te (X)
+आपकी बारी (X)
+
+justOS ci pensa…
+justOS सोच रहा है…
+
+vuota
+खाली
+
+gestito
+प्रबंधित
+
+alle
+·
+
+ieri
+बीता कल
+
+oggi
+आज
+
+collegato
+कनेक्टेड
+
+associato
+पेयर किया
+
+tastiera
+कीबोर्ड
+
+mouse
+माउस
+
+dispositivo
+डिवाइस
+
+cuffie
+हेडफ़ोन
+
+Mouse
+माउस
+
+Tastiera e mouse
+कीबोर्ड और माउस
+
+Cuffie o cassa
+हेडफ़ोन या स्पीकर
+
+aperta
+खुला
+
+disponibile
+उपलब्ध
+
+installato
+इंस्टॉल
+
+scaricato
+डाउनलोड हुआ
+
+scarico
+डाउनलोड हो रहा है
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+सेब {}   ·   सर्वश्रेष्ठ {}
+
+TEMPO DEL GIRO
+लैप समय
+
+TOTALE
+कुल
+
+Ho guardato in {} cartelle.
+{} फ़ोल्डरों में देखा।
+
+PIN
+PIN
+
+{} in pausa
+{} रोके गए
+
+memoria
+मेमोरी
+
+batteria
+बैटरी
+
+Abbinato a «{}»
+“{}” के साथ पेयर हुआ
+
+romperebbe
+खराब करेगा
+
+disco
+डिस्क
+
+altro
+अन्य
+
+formattazione
+फ़ॉर्मेटिंग
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+साफ़ सिस्टम: Point, Files और डिस्क प्रबंधन। आगे आएगा: डिस्क जगह का नक्शा, फ़ाइलों के पिछले संस्करण और पूरा अनइंस्टॉल।
+
+JustOS Music Kit
+JustOS म्यूज़िक किट
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+बजाने के लिए JustChords (कॉर्ड, ट्यूनर, मेट्रोनोम और स्टेज मोड), ऑडियो रिकॉर्ड और संपादित करने के लिए Audacity, शीट म्यूज़िक लिखने के लिए MuseScore।
+
+School Kit
+स्कूल किट
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, दस्तावेज़ व्यूअर, हाथ से नोट्स के लिए Xournal++ और चित्रों के टेक्स्ट के लिए Tesseract। आगे आएगा: Pomodoro टाइमर वाला फ़ोकस मोड, सत्र के रूप में सहेजे डेस्कटॉप और स्क्रीनशॉट पर एनोटेशन।
+
+JustOS Dev Kit
+JustOS डेव किट
+
+Vai avanti
+आगे
+
+India
+भारत
+
+Mine {}
+माइन {}
+
+Salvato in Immagini come «{}»
+चित्र में “{}” के नाम से सहेजा गया
+
+Tu {}  ·  Pari {}  ·  justOS {}
+आप {}  ·  बराबरी {}  ·  justOS {}
+
+mai
+कभी नहीं
+
+consentita
+अनुमति प्राप्त
+
+consentite
+अनुमति प्राप्त
+
+negata
+अस्वीकृत
+
+negate
+अस्वीकृत
+
+telefono
+फ़ोन
+
+altri
+और
+
+{} · {} core
+{} · {} कोर
+
+{} × {} · {} monitor
+{} × {} · {} मॉनिटर
+
+{} min
+{} मि
+
+{} min {} s
+{} मि {} से
+
+Aggiungo…
+जोड़ा जा रहा है…
+
+In Immagini: {}
+चित्र में: {}
+
+In Immagini › Ritagli
+चित्र › स्निप में
+
+l'id va scritto in minuscolo, senza spazi
+id छोटे अक्षरों में, बिना खाली स्थान के होना चाहिए
+
+Alpe di Siusi
+आल्पे दी सियूसी
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+उसी Wi-Fi नेटवर्क पर फ़ोन में JustOS Connect खोलें और इस कंप्यूटर पर टैप करें।
+
+Accendi Connect per collegare un telefono.
+फ़ोन जोड़ने के लिए Connect चालू करें।
+
+L'app per Android: justos.dev/connect
+Android के लिए ऐप: justos.dev/connect
+
+Bem-vindo.txt
+Welcome.txt
+
+Nessuna rete trovata.
+कोई नेटवर्क नहीं मिला।
+
+chiavetta USB
+USB स्टिक
+
+scheda di memoria
+मेमोरी कार्ड
+
+un disco esterno
+कोई बाहरी डिस्क
+
+{}/Disegno {}.qoi
+{}/Drawing {}.qoi
+
+Disegno.qoi
+Drawing.qoi
+
+{} app consentita
+{} ऐप को अनुमति
+
+{} app consentite
+{} ऐप को अनुमति
+
+{} negata
+{} अस्वीकृत
+
+{} negate
+{} अस्वीकृत
+
+{} app consentita, {} negata
+{} ऐप को अनुमति, {} अस्वीकृत
+
+{} app consentita, {} negate
+{} ऐप को अनुमति, {} अस्वीकृत
+
+{} app consentite, {} negata
+{} ऐप को अनुमति, {} अस्वीकृत
+
+{} app consentite, {} negate
+{} ऐप को अनुमति, {} अस्वीकृत
+
+Visualizzatore di documenti
+दस्तावेज़ व्यूअर
+
+Solitario
+सॉलिटेयर
+
+App Android
+Android ऐप
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} यहीं से, GitHub की रिलीज़ से इंस्टॉल होता है।
+
+Scarico {} di {}…
+{} / {} डाउनलोड हो रहा है…
+
+Aspetto l'altra installazione…
+दूसरे इंस्टॉलेशन का इंतज़ार…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} यहीं से, GitHub की रिलीज़ से इंस्टॉल होता है
+
+Chiavetta: formato non letto
+USB स्टिक: अज्ञात फ़ॉर्मेट
+
+La chiavetta non risponde
+USB स्टिक जवाब नहीं दे रही
+
+Il computer non è collegato a internet.
+कंप्यूटर इंटरनेट से जुड़ा नहीं है।
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+पता खोजने (DNS) पर नेटवर्क जवाब नहीं देता।
+
+Non esiste un sito con questo indirizzo.
+इस पते पर कोई साइट नहीं है।
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+सुरक्षित कनेक्शन विफल रहा। तारीख और समय भी जाँचें।
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} आ गया है: इसे “इस सिस्टम के बारे में” से इंस्टॉल करें।
+
+{}: in uso dal sistema
+{}: सिस्टम इस्तेमाल कर रहा है
+
+Conferma MBR
+MBR की पुष्टि करें
+
+Conferma
+पुष्टि करें
+
+Formatta
+फ़ॉर्मेट करें
+
+Inizializza MBR
+MBR प्रारंभ करें
+
+Verifica
+सत्यापित करें
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+चेतावनी: इस डिस्क का सारा डेटा मिट जाएगा (MBR तालिका + JustFS)।
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+चेतावनी: इस डिस्क का सारा डेटा मिट जाएगा (नया JustFS वॉल्यूम)।
+
+Impossibile smontare: {}
+अनमाउंट नहीं हो सका: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR बना और फ़ॉर्मेट हुआ ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR बना, फ़ॉर्मेट विफल ({})
+
+{}: tabella MBR creata
+{}: MBR तालिका बनी
+
+{}: disco azzerato e montato come {}:
+{}: डिस्क मिटाई और {}: के रूप में माउंट की गई
+
+{}: formattazione fallita ({})
+{}: फ़ॉर्मेट विफल ({})
+
+{}: nessun problema trovato
+{}: कोई समस्या नहीं मिली
+
+{}: {} problemi trovati
+{}: {} समस्याएँ मिलीं
+
+{}: verifica non riuscita ({})
+{}: जाँच विफल ({})
+
+{}: ottimizzati {}
+{}: {} ट्रिम किया गया
+
+{}: TRIM non supportato
+{}: TRIM समर्थित नहीं
+
+{}: TRIM non riuscito ({})
+{}: TRIM विफल ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+चुनी हुई डिस्क बदल गई: काम रद्द किया गया।
+
+Intro di avvio
+बूट इंट्रो
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOS की शुरुआती स्क्रीन (लोगो: sys:/system/boot/logo.qoi)
+
+Classico
+क्लासिक
+
+Minimale
+न्यूनतम
+
+Logo
+लोगो
+
+1 min
+1 मिनट
+
+3 min
+3 मिनट
+
+10 min
+10 मिनट
+
+30 min
+30 मिनट
+
+1 ora
+1 घंटा
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+निष्क्रियता के बाद स्क्रीन बंद करता है और कंप्यूटर को स्लीप में डालता है, बैटरी और AC पावर के लिए अलग टाइमर के साथ।
+
+Alimentatore collegato
+पावर अडैप्टर लगा है
+
+A batteria
+बैटरी पर
+
+Rete elettrica
+मेन पावर
+
+Stato attuale del computer
+मौजूदा पावर स्थिति
+
+In scarica
+डिस्चार्ज हो रही है
+
+Carica
+पूरी चार्ज
+
+Batteria interna
+आंतरिक बैटरी
+
+Salute batteria
+बैटरी की सेहत
+
+Capacità massima rispetto al nuovo
+नई की तुलना में अधिकतम क्षमता
+
+Spegni schermo (batteria)
+स्क्रीन बंद करें (बैटरी)
+
+Senza attività a batteria
+बैटरी पर निष्क्रिय होने पर
+
+Sospendi (batteria)
+स्लीप (बैटरी)
+
+Mette il computer in sospensione
+कंप्यूटर को स्लीप में डालता है
+
+Spegni schermo (corrente)
+स्क्रीन बंद करें (AC पावर)
+
+Senza attività collegato alla rete
+AC पावर पर निष्क्रिय होने पर
+
+Sospendi (corrente)
+स्लीप (AC पावर)
+
+Ripristina le impostazioni
+सेटिंग्स रीसेट करें
+
+Inizializza justOS
+justOS मिटाएँ
+
+Cancella e riavvia
+मिटाएँ और रीस्टार्ट करें
+
+Inizializza
+मिटाएँ
+
+File, app e reti restano
+फ़ाइलें, ऐप और नेटवर्क रहते हैं
+
+Cancella file, app installate, reti e impostazioni
+फ़ाइलें, इंस्टॉल ऐप, नेटवर्क और सेटिंग्स मिटाता है
+
+Non si può annullare: premi ancora
+इसे पूर्ववत नहीं किया जा सकता: फिर दबाएँ
+
+Premi ancora per confermare
+पुष्टि के लिए फिर दबाएँ
+
+Aggiornamento sulla chiavetta
+स्टिक पर अपडेट
+
+Torna a {}
+{} पर वापस जाएँ
+
+Batteria {}%
+बैटरी {}%
+
+justOS {} è cambiato
+justOS {} बदल गया है
+
+questo computer non è partito da un disco con le due copie del sistema
+यह कंप्यूटर सिस्टम की दो प्रतियों वाली डिस्क से शुरू नहीं हुआ
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+सिक्योर बूट चालू होने पर यह संस्करण USB स्टिक से इंस्टॉल होता है
+
+la release {} non ha i file per aggiornare da qui
+रिलीज़ {} में यहाँ से अपडेट करने की फ़ाइलें नहीं हैं
+
+{}: il download non è riuscito ({})
+{}: डाउनलोड विफल रहा ({})
+
+{} non corrisponde alla somma della release
+{} रिलीज़ के चेकसम से मेल नहीं खाता
+
+l'archivio dei file è danneggiato
+फ़ाइल आर्काइव खराब है
+
+non riesco a salvare {}: {}
+{} सहेज नहीं सके: {}

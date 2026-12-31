@@ -3,7 +3,7 @@ resolver = "2"
 members = ["kernel", "libs/*", "drivers/*", "apps/*", "store/*"]
 
 [workspace.package]
-version = "0.23.0"
+version = "1.0.0-beta"
 edition = "2021"
 publish = false
 authors = ["Matthias Peterlini"]
@@ -45,6 +45,7 @@ justsetup = { path = "libs/justsetup" }
 arcc-core = { path = "libs/arcc-core" }
 arc-vm = { path = "libs/arc-vm" }
 justfat = { path = "libs/justfat" }
+justiso = { path = "libs/justiso" }
 justext = { path = "libs/justext" }
 justntfs = { path = "libs/justntfs" }
 justi2c = { path = "libs/justi2c" }

@@ -7909,3 +7909,239 @@ Studeni
 
 @month11
 Prosinac
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} instalira se odavde, iz izdanja na GitHubu.
+
+Scarico {} di {}…
+Preuzimanje {} od {}…
+
+Aspetto l'altra installazione…
+Čekanje na drugu instalaciju…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} instalira se odavde, iz izdanja na GitHubu
+
+Chiavetta: formato non letto
+USB stick: nepoznat format
+
+La chiavetta non risponde
+USB stick ne odgovara
+
+Il computer non è collegato a internet.
+Računalo nije povezano s internetom.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Mreža ne odgovara na traženje adrese (DNS).
+
+Non esiste un sito con questo indirizzo.
+Na ovoj adresi nema web-mjesta.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Sigurna veza nije uspjela. Provjerite i datum i vrijeme.
+
+È uscito justOS {}: si installa da Info sistema.
+Izašao je justOS {}: instalirajte ga iz O ovom računalu.
+
+{}: in uso dal sistema
+{}: koristi ga sustav
+
+Conferma MBR
+Potvrdi MBR
+
+Conferma
+Potvrdi
+
+Formatta
+Formatiraj
+
+Inizializza MBR
+Inicijaliziraj MBR
+
+Verifica
+Provjeri
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Upozorenje: svi podaci na disku bit će izbrisani (MBR tablica + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Upozorenje: svi podaci na disku bit će izbrisani (novi JustFS volumen).
+
+Impossibile smontare: {}
+Demontiranje nije uspjelo: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR stvoren i formatiran ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR stvoren, formatiranje nije uspjelo ({})
+
+{}: tabella MBR creata
+{}: MBR tablica stvorena
+
+{}: disco azzerato e montato come {}:
+{}: disk je izbrisan i montiran kao {}:
+
+{}: formattazione fallita ({})
+{}: formatiranje nije uspjelo ({})
+
+{}: nessun problema trovato
+{}: nema pronađenih problema
+
+{}: {} problemi trovati
+{}: pronađeno problema: {}
+
+{}: verifica non riuscita ({})
+{}: provjera nije uspjela ({})
+
+{}: ottimizzati {}
+{}: TRIM izvršen za {}
+
+{}: TRIM non supportato
+{}: TRIM nije podržan
+
+{}: TRIM non riuscito ({})
+{}: TRIM nije uspio ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Odabrani disk se promijenio: radnja je otkazana.
+
+Intro di avvio
+Uvod pri pokretanju
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Početni zaslon sustava justOS (logotip: sys:/system/boot/logo.qoi)
+
+Classico
+Klasično
+
+Minimale
+Minimalno
+
+Logo
+Logotip
+
+1 min
+1 min
+
+3 min
+3 min
+
+10 min
+10 min
+
+30 min
+30 min
+
+1 ora
+1 sat
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Isključuje zaslon i stavlja računalo u mirovanje nakon neaktivnosti, s odvojenim vremenima za bateriju i mrežno napajanje.
+
+Alimentatore collegato
+Punjač priključen
+
+A batteria
+Na bateriji
+
+Rete elettrica
+Električna mreža
+
+Stato attuale del computer
+Trenutno stanje napajanja
+
+In scarica
+Prazni se
+
+Carica
+Napunjena
+
+Batteria interna
+Unutarnja baterija
+
+Salute batteria
+Stanje baterije
+
+Capacità massima rispetto al nuovo
+Najveći kapacitet u usporedbi s novom
+
+Spegni schermo (batteria)
+Isključi zaslon (baterija)
+
+Senza attività a batteria
+Bez aktivnosti na bateriji
+
+Sospendi (batteria)
+Mirovanje (baterija)
+
+Mette il computer in sospensione
+Stavlja računalo u mirovanje
+
+Spegni schermo (corrente)
+Isključi zaslon (mreža)
+
+Senza attività collegato alla rete
+Bez aktivnosti na mrežnom napajanju
+
+Sospendi (corrente)
+Mirovanje (mreža)
+
+Ripristina le impostazioni
+Ponovno postavi postavke
+
+Inizializza justOS
+Izbriši justOS
+
+Cancella e riavvia
+Izbriši i ponovno pokreni
+
+Inizializza
+Izbriši
+
+File, app e reti restano
+Datoteke, aplikacije i mreže ostaju
+
+Cancella file, app installate, reti e impostazioni
+Briše datoteke, instalirane aplikacije, mreže i postavke
+
+Non si può annullare: premi ancora
+Ne može se poništiti: pritisnite opet
+
+Premi ancora per confermare
+Pritisnite opet za potvrdu
+
+Aggiornamento sulla chiavetta
+Ažuriranje na USB sticku
+
+Torna a {}
+Vrati se na {}
+
+Batteria {}%
+Baterija {}%
+
+justOS {} è cambiato
+justOS {} je promijenjen
+
+questo computer non è partito da un disco con le due copie del sistema
+računalo nije pokrenuto s diska s dvije kopije sustava
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+uz uključen Secure Boot ova se verzija instalira s USB sticka
+
+la release {} non ha i file per aggiornare da qui
+izdanje {} nema datoteke za ažuriranje odavde
+
+{}: il download non è riuscito ({})
+{}: preuzimanje nije uspjelo ({})
+
+{} non corrisponde alla somma della release
+{} ne odgovara kontrolnom zbroju izdanja
+
+l'archivio dei file è danneggiato
+arhiva datoteka je oštećena
+
+non riesco a salvare {}: {}
+ne mogu spremiti {}: {}

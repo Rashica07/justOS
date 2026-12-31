@@ -686,7 +686,9 @@ impl Store {
     /// The button of an item was pressed.
     fn act(&mut self, it: &Item) -> Action {
         if store::job(it.id()).is_some_and(|j| j.result.is_none()) {
-            return Action::None;
+            // The square in the ring.
+            store::cancel(it.id());
+            return Action::Redraw;
         }
         if self.button_state(it).0 == "Aggiorna" {
             return self.update(it.id());
@@ -1224,7 +1226,7 @@ impl Store {
             return Some(Action::Redraw);
         }
         // Typing on the page writes in the field.
-        if !self.linking && !ev.ctrl && matches!(ev.key, Key::Char(c) if !c.is_control()) {
+        if !self.linking && matches!(ev.key, Key::Char(c) if !c.is_control() && (!ev.ctrl || matches!(c, 'v' | 'V'))) {
             self.linking = true;
         }
         if !self.linking {
@@ -1865,6 +1867,12 @@ impl App for Store {
                 }
                 Key::Up => self.go((self.section + SECTIONS.len() - 1) % SECTIONS.len()),
                 Key::Down => self.go((self.section + 1) % SECTIONS.len()),
+                _ if self.searching && ui::edit_text(&mut self.search, &ev, 40) => {
+                    self.scroll = 0;
+                    self.sel = None;
+                    self.view = View::List;
+                    Action::Redraw
+                }
                 _ => Action::None,
             };
         }
@@ -2030,6 +2038,7 @@ impl App for Store {
                 .unwrap_or_else(|| id.clone());
             let how = if installed.as_ref().is_some_and(|p| p.gui) { "La trovi tra le applicazioni." } else { "Si usa nel Terminale." };
             match (r, removing) {
+                (Err(e), false) if e == store::CANCELLED => {}
                 (Ok(()), false) => crate::gui::notify(&format!("{name} installata"), how, "store"),
                 (Ok(()), true) => crate::gui::notify(&format!("{name} rimossa"), "Puoi installarla di nuovo quando vuoi.", "store"),
                 (Err(e), false) => crate::gui::notify(&name, &format!("Installazione non riuscita: {e}"), "store"),

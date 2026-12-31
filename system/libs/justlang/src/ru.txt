@@ -7909,3 +7909,239 @@ PgDn
 
 @month11
 Декабрь
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} устанавливается отсюда, из релизов на GitHub.
+
+Scarico {} di {}…
+Загрузка {} из {}…
+
+Aspetto l'altra installazione…
+Ожидание другой установки…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} устанавливается отсюда, из релизов на GitHub
+
+Chiavetta: formato non letto
+USB-флешка: неизвестный формат
+
+La chiavetta non risponde
+USB-флешка не отвечает
+
+Il computer non è collegato a internet.
+Компьютер не подключён к интернету.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Сеть не отвечает при поиске адреса (DNS).
+
+Non esiste un sito con questo indirizzo.
+Сайта с таким адресом не существует.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Защищённое соединение не установлено. Проверьте также дату и время.
+
+È uscito justOS {}: si installa da Info sistema.
+Вышел justOS {}: установите его из раздела «Об этом компьютере».
+
+{}: in uso dal sistema
+{}: используется системой
+
+Conferma MBR
+Подтвердить MBR
+
+Conferma
+Подтвердить
+
+Formatta
+Форматировать
+
+Inizializza MBR
+Инициализировать MBR
+
+Verifica
+Проверить
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Внимание: все данные на этом диске будут стёрты (таблица MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Внимание: все данные на этом диске будут стёрты (новый том JustFS).
+
+Impossibile smontare: {}
+Не удалось отмонтировать: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR создана, диск отформатирован ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR создана, сбой форматирования ({})
+
+{}: tabella MBR creata
+{}: таблица MBR создана
+
+{}: disco azzerato e montato come {}:
+{}: диск стёрт и смонтирован как {}:
+
+{}: formattazione fallita ({})
+{}: сбой форматирования ({})
+
+{}: nessun problema trovato
+{}: проблем не найдено
+
+{}: {} problemi trovati
+{}: найдено проблем: {}
+
+{}: verifica non riuscita ({})
+{}: сбой проверки ({})
+
+{}: ottimizzati {}
+{}: оптимизировано {}
+
+{}: TRIM non supportato
+{}: TRIM не поддерживается
+
+{}: TRIM non riuscito ({})
+{}: сбой TRIM ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Выбранный диск изменился: операция отменена.
+
+Intro di avvio
+Заставка при запуске
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Начальный экран justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Классическая
+
+Minimale
+Минимальная
+
+Logo
+Logo
+
+1 min
+1 мин
+
+3 min
+3 мин
+
+10 min
+10 мин
+
+30 min
+30 мин
+
+1 ora
+1 час
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Выключает экран и переводит компьютер в сон после простоя, с отдельным временем для батареи и сети.
+
+Alimentatore collegato
+Зарядное устройство подключено
+
+A batteria
+От батареи
+
+Rete elettrica
+От сети
+
+Stato attuale del computer
+Текущее состояние питания
+
+In scarica
+Разряжается
+
+Carica
+Заряжена
+
+Batteria interna
+Встроенная батарея
+
+Salute batteria
+Состояние батареи
+
+Capacità massima rispetto al nuovo
+Максимальная ёмкость по сравнению с новой
+
+Spegni schermo (batteria)
+Выключать экран (батарея)
+
+Senza attività a batteria
+При простое от батареи
+
+Sospendi (batteria)
+Сон (батарея)
+
+Mette il computer in sospensione
+Переводит компьютер в сон
+
+Spegni schermo (corrente)
+Выключать экран (сеть)
+
+Senza attività collegato alla rete
+При простое от сети
+
+Sospendi (corrente)
+Сон (сеть)
+
+Ripristina le impostazioni
+Сбросить настройки
+
+Inizializza justOS
+Стереть justOS
+
+Cancella e riavvia
+Стереть и перезагрузить
+
+Inizializza
+Стереть
+
+File, app e reti restano
+Файлы, приложения и сети сохранятся
+
+Cancella file, app installate, reti e impostazioni
+Удаляет файлы, установленные приложения, сети и настройки
+
+Non si può annullare: premi ancora
+Это нельзя отменить: нажмите ещё раз
+
+Premi ancora per confermare
+Нажмите ещё раз для подтверждения
+
+Aggiornamento sulla chiavetta
+Обновление на флешке
+
+Torna a {}
+Вернуться к {}
+
+Batteria {}%
+Батарея {}%
+
+justOS {} è cambiato
+justOS {} изменился
+
+questo computer non è partito da un disco con le due copie del sistema
+этот компьютер запущен не с диска с двумя копиями системы
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+при включённой безопасной загрузке эта версия устанавливается с USB-флешки
+
+la release {} non ha i file per aggiornare da qui
+в релизе {} нет файлов для обновления отсюда
+
+{}: il download non è riuscito ({})
+{}: сбой загрузки ({})
+
+{} non corrisponde alla somma della release
+{} не совпадает с контрольной суммой релиза
+
+l'archivio dei file è danneggiato
+архив файлов повреждён
+
+non riesco a salvare {}: {}
+не удаётся сохранить {}: {}

@@ -772,15 +772,56 @@ pub fn text_field(c: &mut Canvas, r: Rect, value: &str, placeholder: &str, focus
     kit().field(c, r, &f);
 }
 
-/// Applies a key to a text value; returns whether it changed.
+/// Applies a key to a text value; returns whether it changed. Ctrl+V adds
+/// what was copied, Ctrl+C copies the whole value, Ctrl+X takes it away.
 pub fn edit_text(value: &mut alloc::string::String, ev: &KeyEvent, max: usize) -> bool {
+    edit_filtered(value, ev, max, Some)
+}
+
+/// As [`edit_text`] for a password: it can be pasted, never copied or cut.
+pub fn edit_secret(value: &mut alloc::string::String, ev: &KeyEvent, max: usize) -> bool {
     use crate::dev::input::Key;
-    match ev.key {
-        Key::Backspace => value.pop().is_some(),
-        Key::Char(ch) if !ev.ctrl && !ch.is_control() && value.chars().count() < max => {
+    if ev.ctrl && matches!(ev.key, Key::Char('c' | 'C' | 'x' | 'X')) {
+        return false;
+    }
+    edit_text(value, ev, max)
+}
+
+/// As [`edit_text`], each character through `keep` (None: left out).
+pub fn edit_filtered(value: &mut alloc::string::String, ev: &KeyEvent, max: usize, keep: impl Fn(char) -> Option<char>) -> bool {
+    use crate::dev::input::Key;
+    let mut room = max.saturating_sub(value.chars().count());
+    let mut add = |value: &mut alloc::string::String, ch: char| match keep(ch) {
+        Some(ch) if room > 0 && !ch.is_control() => {
+            room -= 1;
             value.push(ch);
             true
         }
+        _ => false,
+    };
+    match ev.key {
+        Key::Backspace => value.pop().is_some(),
+        Key::Char(ch) if ev.ctrl => match ch.to_ascii_lowercase() {
+            'c' | 'x' if value.is_empty() => false,
+            'c' => {
+                copy(value);
+                false
+            }
+            'x' => {
+                copy(value);
+                value.clear();
+                true
+            }
+            'v' => {
+                let mut changed = false;
+                for ch in paste().trim_start().lines().next().unwrap_or("").chars() {
+                    changed |= add(value, ch);
+                }
+                changed
+            }
+            _ => false,
+        },
+        Key::Char(ch) => add(value, ch),
         _ => false,
     }
 }
@@ -1245,19 +1286,37 @@ pub struct Looper {
     long_touch: bool,
     /// When the left button (a finger) last went down.
     pressed_at: u64,
+    /// Driver-free drag-to-scroll active (middle button).
+    scroll_drag: bool,
+    /// Sub-line pixel accumulator `(dx, dy)` while `scroll_drag` is active.
+    scroll_acc: (i32, i32),
 }
 
 /// A finger held still this long (ms) is the right button, as on Windows.
 const LONG_TOUCH_MS: u64 = 550;
 /// How far (pixels) a held finger may drift and still be held still.
 const TOUCH_SLOP: i32 = 12;
+/// Pointer pixels per scroll notch during driver-free drag-to-scroll.
+const SCROLL_STEP: i32 = 14;
 
 impl Looper {
     pub fn new(d: &Display) -> Looper {
         let (w, h) = (d.width(), d.height());
         input::set_capture(true);
         input::take_clicks();
-        Looper { cursor: Cursor::new(w, h, d.scale()), dirty: Rect::EMPTY, changed: Rect::EMPTY, last_click: (0, -100, -100), last_tick: 0, lens: Rect::EMPTY, hold: None, long_touch: false, pressed_at: 0 }
+        Looper {
+            cursor: Cursor::new(w, h, d.scale()),
+            dirty: Rect::EMPTY,
+            changed: Rect::EMPTY,
+            last_click: (0, -100, -100),
+            last_tick: 0,
+            lens: Rect::EMPTY,
+            hold: None,
+            long_touch: false,
+            pressed_at: 0,
+            scroll_drag: false,
+            scroll_acc: (0, 0),
+        }
     }
 
     /// Marks part of the screen to be drawn again.
@@ -1345,6 +1404,8 @@ impl Looper {
                 self.cursor.hidden = locked;
             }
             if locked {
+                self.scroll_drag = false;
+                self.scroll_acc = (0, 0);
                 let (dx, dy) = self.cursor.poll_still();
                 if (dx, dy) != (0, 0) {
                     events.push(Event::Relative { dx, dy });
@@ -1376,7 +1437,30 @@ impl Looper {
             }
             let (x, y) = (self.cursor.x, self.cursor.y);
             let b = self.cursor.buttons;
-            if moved {
+            // Safety reset if all mouse buttons were released.
+            if self.scroll_drag && (b & 7) == 0 {
+                self.scroll_drag = false;
+                self.scroll_acc = (0, 0);
+            }
+            if self.scroll_drag && moved {
+                let dx = x - at.0;
+                let dy = y - at.1;
+                // Keep pointer anchored over the scrollable target while drag-scrolling.
+                self.cursor.x = at.0;
+                self.cursor.y = at.1;
+                self.scroll_acc.0 += dx;
+                self.scroll_acc.1 += dy;
+                let cols = self.scroll_acc.0 / SCROLL_STEP;
+                let lines = self.scroll_acc.1 / SCROLL_STEP;
+                if lines != 0 {
+                    self.scroll_acc.1 -= lines * SCROLL_STEP;
+                    events.push(Event::Wheel { lines });
+                }
+                if cols != 0 {
+                    self.scroll_acc.0 -= cols * SCROLL_STEP;
+                    events.push(Event::HWheel { cols });
+                }
+            } else if moved {
                 events.push(Event::Move { x, y, held: b & 1 != 0 });
             }
             // Clicks in the order they happened, even if quicker than a frame.
@@ -1385,6 +1469,14 @@ impl Looper {
             for (button, down, rx, ry) in input::take_clicks() {
                 let (cx, cy) = self.cursor.click_at(rx, ry, w, h);
                 match (button, down) {
+                    (2, true) => {
+                        self.scroll_drag = true;
+                        self.scroll_acc = (0, 0);
+                    }
+                    (2, false) => {
+                        self.scroll_drag = false;
+                        self.scroll_acc = (0, 0);
+                    }
                     (0, true) => {
                         let now = crate::time::uptime_ms();
                         let (t, px, py) = self.last_click;

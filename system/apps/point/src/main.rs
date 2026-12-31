@@ -46,7 +46,7 @@ const STRIP: i32 = 36;
 const SIDE: i32 = 224;
 const LINE: i32 = 34;
 const ZOOMS: [i32; 11] = [50, 67, 80, 90, 100, 110, 125, 150, 175, 200, 250];
-const MENUS: &str = "# File\nNuova scheda\tCtrl+T\tplus\nChiudi la scheda\tCtrl+W\tx\nRiapri la scheda chiusa\tCtrl+Shift+T\trotate-ccw\n-\nSalva la pagina\tCtrl+S\tdownload\n# Modifica\nCopia\tCtrl+C\tcopy\nIncolla\tCtrl+V\tclipboard-paste\n-\nTrova nella pagina\tCtrl+F\tsearch\n# Vista\nRicarica\tCtrl+R\trotate-cw\nBarra laterale\t\tpanel-left\nVista lettura\tCtrl+Shift+R\tbook-open\n-\nIngrandisci\tCtrl++\tzoom-in\nRimpicciolisci\tCtrl+-\tzoom-out\nDimensione normale\tCtrl+0\tscan\n# Vai\nIndietro\tAlt+Left\tarrow-left\nVai avanti\tAlt+Right\tarrow-right\nPagina iniziale\tAlt+Home\thouse\n-\nSegnalibri\tCtrl+B\tbookmark\nCronologia\tCtrl+H\thistory\nImpostazioni di Point\tCtrl+,\tsettings\n";
+const MENUS: &str = "# File\nNuova scheda\tCtrl+T\tplus\nChiudi la scheda\tCtrl+W\tx\nRiapri la scheda chiusa\tCtrl+Shift+T\trotate-ccw\n-\nSalva la pagina\tCtrl+S\tdownload\n# Modifica\nTaglia\tCtrl+X\tscissors\nCopia\tCtrl+C\tcopy\nIncolla\tCtrl+V\tclipboard-paste\n-\nTrova nella pagina\tCtrl+F\tsearch\n# Vista\nRicarica\tCtrl+R\trotate-cw\nBarra laterale\t\tpanel-left\nVista lettura\tCtrl+Shift+R\tbook-open\n-\nIngrandisci\tCtrl++\tzoom-in\nRimpicciolisci\tCtrl+-\tzoom-out\nDimensione normale\tCtrl+0\tscan\n# Vai\nIndietro\tAlt+Left\tarrow-left\nVai avanti\tAlt+Right\tarrow-right\nPagina iniziale\tAlt+Home\thouse\n-\nSegnalibri\tCtrl+B\tbookmark\nCronologia\tCtrl+H\thistory\nImpostazioni di Point\tCtrl+,\tsettings\n";
 
 static mut VIEW: (i32, i32) = (1000, 600);
 
@@ -461,6 +461,7 @@ impl App {
                 }
             }
             "Copia" => self.copy(),
+            "Taglia" => self.key(KeyEvent { key: Key::Char('x'), ctrl: true, alt: false, shift: false }),
             "Incolla" => self.key(KeyEvent { key: Key::Char('v'), ctrl: true, alt: false, shift: false }),
             "Trova nella pagina" => {
                 self.typing = None;
@@ -632,6 +633,9 @@ impl App {
             items.push(one("Copia", "copy", Pick::Command("Copia")));
         }
         if t.editing() {
+            if t.has_marked() {
+                items.push(one("Taglia", "scissors", Pick::Command("Taglia")));
+            }
             items.push(one("Incolla", "clipboard-paste", Pick::Command("Incolla")));
         }
         if items.is_empty() {

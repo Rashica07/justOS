@@ -7871,3 +7871,239 @@ Dùng thử ứng dụng justOS\nChọn hình nền trong Cài đặt\n[x] Khở
 
 @notes welcome
 Chào mừng đến với Ghi chú\n\nViết ý tưởng của bạn ở đây: dòng đầu là tiêu đề và mọi thứ tự lưu.\n\nVài phím tắt:\n• Ctrl+N ghi chú mới\n• Ctrl+F tìm mọi ghi chú\n• Ctrl+L danh sách dấu đầu dòng\n• Ctrl+P ghim ghi chú lên đầu\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} được cài từ đây, từ mục releases trên GitHub.
+
+Scarico {} di {}…
+Đang tải {} trên {}…
+
+Aspetto l'altra installazione…
+Đang chờ quá trình cài đặt khác…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} được cài từ đây, từ mục releases trên GitHub
+
+Chiavetta: formato non letto
+USB: không đọc được định dạng
+
+La chiavetta non risponde
+USB không phản hồi
+
+Il computer non è collegato a internet.
+Máy tính chưa kết nối internet.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Mạng không phản hồi khi tra địa chỉ (DNS).
+
+Non esiste un sito con questo indirizzo.
+Không có trang web nào ở địa chỉ này.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Kết nối bảo mật thất bại. Hãy kiểm tra cả ngày giờ.
+
+È uscito justOS {}: si installa da Info sistema.
+Đã có justOS {}: cài từ Giới thiệu về máy tính này.
+
+{}: in uso dal sistema
+{}: hệ thống đang dùng
+
+Conferma MBR
+Xác nhận MBR
+
+Conferma
+Xác nhận
+
+Formatta
+Định dạng
+
+Inizializza MBR
+Khởi tạo MBR
+
+Verifica
+Kiểm tra
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Cảnh báo: mọi dữ liệu trên đĩa này sẽ bị xóa (bảng MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Cảnh báo: mọi dữ liệu trên đĩa này sẽ bị xóa (ổ đĩa JustFS mới).
+
+Impossibile smontare: {}
+Không tháo gắn được: {}
+
+{}: MBR creata e formattata ({}:)
+{}: đã tạo MBR và định dạng ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: đã tạo MBR, định dạng thất bại ({})
+
+{}: tabella MBR creata
+{}: đã tạo bảng MBR
+
+{}: disco azzerato e montato come {}:
+{}: đã xóa đĩa và gắn thành {}:
+
+{}: formattazione fallita ({})
+{}: định dạng thất bại ({})
+
+{}: nessun problema trovato
+{}: không có lỗi
+
+{}: {} problemi trovati
+{}: tìm thấy {} lỗi
+
+{}: verifica non riuscita ({})
+{}: kiểm tra thất bại ({})
+
+{}: ottimizzati {}
+{}: đã TRIM {}
+
+{}: TRIM non supportato
+{}: không hỗ trợ TRIM
+
+{}: TRIM non riuscito ({})
+{}: TRIM thất bại ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Đĩa đã chọn bị thay đổi: đã hủy thao tác.
+
+Intro di avvio
+Màn mở đầu khi khởi động
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Màn hình khởi động của justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Cổ điển
+
+Minimale
+Tối giản
+
+Logo
+Logo
+
+1 min
+1 phút
+
+3 min
+3 phút
+
+10 min
+10 phút
+
+30 min
+30 phút
+
+1 ora
+1 giờ
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Tắt màn hình và cho máy tính ngủ khi không hoạt động, với thời gian riêng cho khi dùng pin và khi cắm điện.
+
+Alimentatore collegato
+Đã cắm bộ sạc
+
+A batteria
+Đang dùng pin
+
+Rete elettrica
+Điện lưới
+
+Stato attuale del computer
+Trạng thái nguồn hiện tại
+
+In scarica
+Đang xả
+
+Carica
+Đã sạc đầy
+
+Batteria interna
+Pin trong
+
+Salute batteria
+Tình trạng pin
+
+Capacità massima rispetto al nuovo
+Dung lượng tối đa so với khi mới
+
+Spegni schermo (batteria)
+Tắt màn hình (pin)
+
+Senza attività a batteria
+Khi không hoạt động, dùng pin
+
+Sospendi (batteria)
+Ngủ (pin)
+
+Mette il computer in sospensione
+Cho máy tính ngủ
+
+Spegni schermo (corrente)
+Tắt màn hình (cắm điện)
+
+Senza attività collegato alla rete
+Khi không hoạt động, cắm điện
+
+Sospendi (corrente)
+Ngủ (cắm điện)
+
+Ripristina le impostazioni
+Đặt lại cài đặt
+
+Inizializza justOS
+Xóa trắng justOS
+
+Cancella e riavvia
+Xóa và khởi động lại
+
+Inizializza
+Xóa trắng
+
+File, app e reti restano
+Giữ lại tệp, ứng dụng và mạng
+
+Cancella file, app installate, reti e impostazioni
+Xóa tệp, ứng dụng đã cài, mạng và cài đặt
+
+Non si può annullare: premi ancora
+Không thể hoàn tác: nhấn lần nữa
+
+Premi ancora per confermare
+Nhấn lần nữa để xác nhận
+
+Aggiornamento sulla chiavetta
+Bản cập nhật trên USB
+
+Torna a {}
+Quay về {}
+
+Batteria {}%
+Pin {}%
+
+justOS {} è cambiato
+justOS {} đã thay đổi
+
+questo computer non è partito da un disco con le due copie del sistema
+máy tính này không khởi động từ đĩa có hai bản sao hệ thống
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+khi Secure Boot đang bật, phiên bản này phải cài từ USB
+
+la release {} non ha i file per aggiornare da qui
+bản phát hành {} không có tệp để cập nhật từ đây
+
+{}: il download non è riuscito ({})
+{}: tải xuống thất bại ({})
+
+{} non corrisponde alla somma della release
+{} không khớp mã kiểm tra của bản phát hành
+
+l'archivio dei file è danneggiato
+kho nén tệp bị hỏng
+
+non riesco a salvare {}: {}
+không lưu được {}: {}

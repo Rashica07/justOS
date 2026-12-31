@@ -7871,3 +7871,239 @@ justOS uygulamalarını deneyin\nAyarlar'dan bir duvar kağıdı seçin\n[x] jus
 
 @notes welcome
 Notlar'a hoş geldiniz\n\nFikirlerinizi buraya yazın: ilk satır başlık olur ve her şey kendiliğinden kaydedilir.\n\nBirkaç kısayol:\n• Ctrl+N yeni not\n• Ctrl+F tüm notlarda ara\n• Ctrl+L madde işaretli liste\n• Ctrl+P notu üste sabitle\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} buradan, GitHub'daki sürümlerden yüklenir.
+
+Scarico {} di {}…
+İndiriliyor: {} / {}…
+
+Aspetto l'altra installazione…
+Diğer yükleme bekleniyor…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} buradan, GitHub'daki sürümlerden yüklenir
+
+Chiavetta: formato non letto
+USB bellek: bilinmeyen biçim
+
+La chiavetta non risponde
+USB bellek yanıt vermiyor
+
+Il computer non è collegato a internet.
+Bilgisayar internete bağlı değil.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Adres aranırken ağ yanıt vermiyor (DNS).
+
+Non esiste un sito con questo indirizzo.
+Bu adreste bir site yok.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Güvenli bağlantı kurulamadı. Tarih ve saati de denetleyin.
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} çıktı: Bu Bilgisayar Hakkında bölümünden yükleyin.
+
+{}: in uso dal sistema
+{}: sistem tarafından kullanılıyor
+
+Conferma MBR
+MBR'yi Onayla
+
+Conferma
+Onayla
+
+Formatta
+Biçimlendir
+
+Inizializza MBR
+MBR'yi Başlat
+
+Verifica
+Doğrula
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Uyarı: bu diskteki tüm veriler silinecek (MBR tablosu + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Uyarı: bu diskteki tüm veriler silinecek (yeni JustFS birimi).
+
+Impossibile smontare: {}
+Ayırılamadı: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR oluşturuldu ve biçimlendirildi ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR oluşturuldu, biçimlendirme başarısız ({})
+
+{}: tabella MBR creata
+{}: MBR tablosu oluşturuldu
+
+{}: disco azzerato e montato come {}:
+{}: disk silindi ve {}: olarak bağlandı
+
+{}: formattazione fallita ({})
+{}: biçimlendirme başarısız ({})
+
+{}: nessun problema trovato
+{}: sorun bulunamadı
+
+{}: {} problemi trovati
+{}: {} sorun bulundu
+
+{}: verifica non riuscita ({})
+{}: denetim başarısız ({})
+
+{}: ottimizzati {}
+{}: {} iyileştirildi
+
+{}: TRIM non supportato
+{}: TRIM desteklenmiyor
+
+{}: TRIM non riuscito ({})
+{}: TRIM başarısız ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Seçili disk değişti: işlem iptal edildi.
+
+Intro di avvio
+Açılış introsu
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOS açılış ekranı (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klasik
+
+Minimale
+Sade
+
+Logo
+Logo
+
+1 min
+1 dk
+
+3 min
+3 dk
+
+10 min
+10 dk
+
+30 min
+30 dk
+
+1 ora
+1 saat
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Hareketsizlikten sonra ekranı kapatır ve bilgisayarı uyutur; pilde ve prizde ayrı süreler.
+
+Alimentatore collegato
+Şarj aleti bağlı
+
+A batteria
+Pilde
+
+Rete elettrica
+Şebeke elektriği
+
+Stato attuale del computer
+Geçerli güç durumu
+
+In scarica
+Boşalıyor
+
+Carica
+Dolu
+
+Batteria interna
+Dahili pil
+
+Salute batteria
+Pil sağlığı
+
+Capacità massima rispetto al nuovo
+Yeniye göre en yüksek kapasite
+
+Spegni schermo (batteria)
+Ekranı kapat (pil)
+
+Senza attività a batteria
+Pilde hareketsizken
+
+Sospendi (batteria)
+Uyku (pil)
+
+Mette il computer in sospensione
+Bilgisayarı uyku moduna alır
+
+Spegni schermo (corrente)
+Ekranı kapat (priz)
+
+Senza attività collegato alla rete
+Prizde hareketsizken
+
+Sospendi (corrente)
+Uyku (priz)
+
+Ripristina le impostazioni
+Ayarları sıfırla
+
+Inizializza justOS
+justOS'u Sil
+
+Cancella e riavvia
+Sil ve yeniden başlat
+
+Inizializza
+Sil
+
+File, app e reti restano
+Dosyalar, uygulamalar ve ağlar kalır
+
+Cancella file, app installate, reti e impostazioni
+Dosyaları, yüklü uygulamaları, ağları ve ayarları siler
+
+Non si può annullare: premi ancora
+Bu geri alınamaz: yeniden basın
+
+Premi ancora per confermare
+Onaylamak için yeniden basın
+
+Aggiornamento sulla chiavetta
+USB bellekte güncelleme
+
+Torna a {}
+{} sürümüne dön
+
+Batteria {}%
+Pil %{}
+
+justOS {} è cambiato
+justOS {} değişti
+
+questo computer non è partito da un disco con le due copie del sistema
+bu bilgisayar sistemin iki kopyasını içeren bir diskten başlamadı
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+Güvenli Önyükleme açıkken bu sürüm USB bellekten yüklenir
+
+la release {} non ha i file per aggiornare da qui
+{} sürümünde buradan güncellemek için dosya yok
+
+{}: il download non è riuscito ({})
+{}: indirme başarısız ({})
+
+{} non corrisponde alla somma della release
+{} sürümün sağlama toplamıyla eşleşmiyor
+
+l'archivio dei file è danneggiato
+dosya arşivi bozuk
+
+non riesco a salvare {}: {}
+{} kaydedilemiyor: {}

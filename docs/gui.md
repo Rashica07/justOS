@@ -56,6 +56,14 @@ Le scelte sono in `sys:/system/settings` (il nome del dispositivo come
 dispositivo*); *Impostazioni → Generale → Configurazione iniziale* la ripropone al prossimo avvio. Il CD live non
 conserva nulla, quindi mostra la configurazione ogni volta.
 
+Lì sotto ci sono anche *Ripristina le impostazioni* (tutte come all'inizio
+tranne nome, password, lingua, tastiera e fuso orario; file, app e reti
+restano) e *Inizializza justOS*, che al riavvio cancella i file, le app
+installate dal Negozio, le reti e le impostazioni (`reset.rs`). Entrambe
+chiedono una seconda pressione. Le app di justOS, Point compreso, i driver e
+i programmi Linux di `sys:/usr` restano. Dalla shell: `reset settings --yes`
+e `reset all --yes`.
+
 ## La scrivania
 
 Presa a modello da macOS:
@@ -142,16 +150,18 @@ Presa a modello da macOS:
   (`folder=Giochi:m:2:0`). Le sue app si aggiornano ogni minuto, così una
   app installata compare da sola.
 - **Chip**: quello che va e viene compare in alto a destra come una
-  pillola: una chiavetta USB collegata (un clic la apre in File, il
-  pulsante la espelle dopo averci scritto tutto), la batteria sotto il
-  15 %, gli aggiornamenti pronti, il disco di sistema quasi pieno, un
-  dispositivo Bluetooth connesso. Arrivano come le notifiche (una bolla che
+  pillola: la batteria sotto il 15 %, gli aggiornamenti pronti, il disco di
+  sistema quasi pieno, un dispositivo Bluetooth connesso. Arrivano come le notifiche (una bolla che
   cade e si allarga in pillola, il testo si mette a fuoco) e se ne vanno
   quando la cosa finisce; la X ne chiude uno finché non torna. Se ne
   vedono tre, il più nuovo in alto. Con un'app a tutto schermo, dove
   l'orologio non c'è, il chip nuovo compare per quattro secondi in alto al
-  centro, al posto dell'orologio, poi rientra. `desk usb <nome>` nella
-  shell seriale ne fa comparire uno finto, per le prove.
+  centro, al posto dell'orologio, poi rientra.
+- **Chiavetta**: quando se ne collega una, la barra ne mostra nome e
+  dimensione per qualche secondo e poi torna dock (un clic la apre in
+  File). Si espelle da File, con il pulsante accanto al suo nome nella
+  colonna a sinistra: prima ci viene scritto tutto. `desk usb <nome>`
+  nella shell seriale ne fa comparire una finta, per le prove.
 - **Launchpad** (il logo o Ctrl+Spazio): la barra diventa un campo di
   ricerca e sopra compaiono le **cartelle**, come la Libreria app
   dell'iPhone ma rettangolari: una scheda di vetro larga per ogni tipo di
@@ -318,7 +328,8 @@ Presa a modello da macOS:
   *Scarico…*, *Installo…* e *Riavvia*. Accanto ci sono *Annulla* e *Torna a
   <versione precedente>*. Se la versione nuova non parte, justOS torna da
   solo alla precedente e lo dice. Una release su GitHub che l'indice non ha
-  ancora è solo annunciata.
+  ancora è annunciata, e si installa solo col pulsante *Installa* (vedi
+  [avvio-sicuro.md](avvio-sicuro.md)).
 
 ### Lo stile: just UI
 
@@ -416,6 +427,17 @@ cirillico e i simboli più comuni stanno in `sys:/system/gui/world.bin`, letto
 come `persian.bin` solo quando un testo ne ha bisogno (`justgfx::extra`). Un
 accento scritto dopo la sua lettera, come nei nomi dei file fatti su un Mac,
 si disegna sopra quella lettera.
+
+Cinese, giapponese, coreano, ebraico, thai, hindi e bengalese stanno in
+`sys:/system/gui/asia.bin` (`tools/assets/gen_asia.py`). Di cinese,
+giapponese e coreano ci sono solo i caratteri dei cataloghi (più i kana):
+un nome di file con altri caratteri mostra «?». Thai, hindi e bengalese
+hanno bisogno di comporre le sillabe, che justOS non sa fare: i cataloghi
+si scrivono in `tools/lang/complex/` e lo script compone ogni sillaba in un
+glifo (codici privati da U+100000), scrivendo i file di
+`system/libs/justlang/src`. Dopo aver cambiato uno di quei cataloghi, o uno
+in cinese, giapponese, coreano o ebraico, va rieseguito. Il testo scritto da
+chi usa il computer in thai, hindi o bengalese non si compone.
 
 ### Le funzioni dei colori
 
@@ -746,7 +768,7 @@ puntatore quasi niente.
 
 | App | Cosa fa |
 |---|---|
-| File | sfoglia i volumi: risorse a sinistra, cartelle e file a destra; doppio clic apre una cartella o il file con l'app giusta; **schede** (Ctrl+T o il **+**, Ctrl+W chiude, Ctrl+Tab passa alla successiva, *Apri in una nuova scheda* sulle cartelle); tasto destro per aprire, **Apri con** (un'altra app del sistema, una volta sola), rinominare (anche F2), spostare nel Cestino (Canc), creare una cartella; nel Cestino eliminare o svuotare; **selezione multipla** (Ctrl+clic, Maiusc+clic, Ctrl+A) e **trascinamento** tra cartelle, schede e finestre; le immagini (QOI, PNG, JPEG, GIF) mostrano la loro **miniatura** al posto dell'icona, fatta da un thread a parte (`gui/thumbs.rs`) mentre si guarda: prima quelle in vista, l'icona finché non è pronta e per sempre per i file oltre 20 MiB, le foto oltre 16 megapixel e quelli che non si leggono; le miniature (fino a 8 MiB) si ricordano per percorso, dimensione e data di modifica; **ricerca** (Ctrl+F, la lente o basta scrivere in una cartella, vedi [La ricerca in File](#la-ricerca-in-file)); **anteprima rapida** come su macOS: Spazio su un file o una cartella apre una scheda sopra la cartella con la foto (adattata, mai ingrandita), le prime 200 righe di un file di testo (i primi 16 KiB, se sono UTF-8 senza byte nulli) o l'icona grande con il tipo; sotto tipo, dimensione e data. Le frecce passano all'elemento accanto, Invio lo apre, Spazio, Esc o un clic fuori la chiudono |
+| File | sfoglia i volumi: risorse a sinistra, cartelle e file a destra; doppio clic apre una cartella o il file con l'app giusta; **schede** (Ctrl+T o il **+**, Ctrl+W chiude, Ctrl+Tab passa alla successiva, *Apri in una nuova scheda* sulle cartelle); tasto destro per aprire, **Apri con** (un'altra app del sistema, una volta sola), rinominare (anche F2), **tagliare, copiare e incollare** (Ctrl+X, Ctrl+C, Ctrl+V, anche tra finestre e volumi), spostare nel Cestino (Canc), creare una cartella; nel Cestino eliminare o svuotare; **selezione multipla** (Ctrl+clic, Maiusc+clic, Ctrl+A) e **trascinamento** tra cartelle, schede e finestre; le immagini (QOI, PNG, JPEG, GIF) mostrano la loro **miniatura** al posto dell'icona, fatta da un thread a parte (`gui/thumbs.rs`) mentre si guarda: prima quelle in vista, l'icona finché non è pronta e per sempre per i file oltre 20 MiB, le foto oltre 16 megapixel e quelli che non si leggono; le miniature (fino a 8 MiB) si ricordano per percorso, dimensione e data di modifica; **ricerca** (Ctrl+F, la lente o basta scrivere in una cartella, vedi [La ricerca in File](#la-ricerca-in-file)); **anteprima rapida** come su macOS: Spazio su un file o una cartella apre una scheda sopra la cartella con la foto (adattata, mai ingrandita), le prime 200 righe di un file di testo (i primi 16 KiB, se sono UTF-8 senza byte nulli) o l'icona grande con il tipo; sotto tipo, dimensione e data. Le frecce passano all'elemento accanto, Invio lo apre, Spazio, Esc o un clic fuori la chiudono |
 | Editor di testo | a sinistra i file recenti (un clic li apre), a destra il file con nome e cartella, annulla e ripeti (Ctrl+Z, Ctrl+Y), trova (Ctrl+F, «1 di 3», le parole evidenziate, F3), sostituisci uno o tutti (Ctrl+H), vai alla riga (Ctrl+G), menu della vista (testo più grande o più piccolo, Ctrl+più e Ctrl+meno, carattere monospaziato, numeri di riga, da soli per il codice), rientro e elenchi che continuano con Invio; la barra di stato dice riga, colonna, parole, caratteri e se è salvato. Nuovo, Apri, Salva, Salva con nome (Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+Maiusc+S); alla chiusura salva da solo |
 | Note | note in `sys:/home/Note`, la prima riga è il titolo; a sinistra le fissate e poi Oggi, Ieri, Ultimi 7 giorni..., con la ricerca in tutto il testo (sotto il titolo la riga trovata, nella nota le parole evidenziate); elenchi puntati e numerati che continuano con Invio (Ctrl+L), fissa (Ctrl+P), nel Cestino dopo aver chiesto (Ctrl+Canc), Alt+Su e Alt+Giù per passare da una nota all'altra; si salvano mentre si scrive |
 | Promemoria | a sinistra le liste smart (Oggi, Programmati, Tutti, Contrassegnati, Completati) con i conteggi e le proprie liste, ognuna col suo colore (Nuova lista); a destra il campo per aggiungere e i promemoria: un clic sul cerchio li spunta, quello scelto ha sotto una striscia per il giorno (Nessuno, Oggi, Domani, Tra 7 giorni), il contrassegno e l'eliminazione. Tastiera: Ctrl+N o N scrive, Su e Giù scelgono, Spazio spunta, F contrassegna, O D W danno oggi, domani, tra una settimana, 0 nessun giorno, Canc elimina, Ctrl+1..5 le liste smart; in `sys:/home/Promemoria.txt`, leggibile ovunque |
@@ -769,7 +791,7 @@ puntatore quasi niente.
 | Fotocamera | l'immagine dal vivo e *Scatta*, che salva un JPEG in `Immagini/Rullino`; chiede il permesso. Le webcam USB (UVC) arrivano dal driver `uvc` (vedi [docs/driver.md](driver.md)): accese solo mentre la Fotocamera guarda, spente 2 secondi dopo; c'è anche la fotocamera di prova (`camera test` dalla console seriale); `camera grab <id>` accende una camera e stampa la misura e quattro colori della prima immagine |
 | Da Windows a justOS | la guida per chi arriva da Windows: Start, barra delle applicazioni, Esplora file, Pannello di controllo, Task Manager, Win+D/L/Tab/V/., Strumento di cattura, programmi .exe, dischi NTFS, accessibilità, ognuno con il posto e i tasti giusti in justOS |
 | Info sistema | barra laterale con Panoramica (versione, nome del dispositivo, processore, memoria, schermo, grafica, audio, energia, avvio sicuro, da quanto è acceso), Memoria (in uso, cache dei dischi, libera), Archiviazione (i volumi con lo spazio), Dispositivi (con il driver o senza; filtro «Senza driver»; un clic mostra bus, ID, classe e revisione) e Aggiornamenti (stato, cerca e installa, le due copie di justOS e il ritorno a quella prima); «Copia le informazioni» mette tutto negli appunti; Ctrl+1..5, Su e Giù, Ctrl+C |
-| Terminale | la shell di justOS: l'unico posto dove si vedono le righe di comando; nella barra laterale i comandi divisi per tipo (File, Sistema, Rete, App, Altro) con cosa fanno e un campo per cercarli: un clic scrive il comando, un doppio clic lo esegue; «Pulisci» e «Copia tutto»; il mouse seleziona il testo (doppio clic: una parola), Ctrl+Maiusc+C copia, Ctrl+Maiusc+V incolla, Ctrl+Maiusc+F cerca un comando; più terminali in schede, come in File, fino a otto: ognuna ha la sua shell, i suoi programmi e la sua cartella e va avanti mentre se ne guarda un'altra (Ctrl+Maiusc+T o «+» ne apre una nella stessa cartella, Ctrl+Maiusc+W o la × la chiude e ferma quello che ci gira, chiedendo conferma, Ctrl+Tab passa alla prossima; chiudere la finestra non ne chiude nessuna); la prima è la console del sistema, copiata sulla porta seriale; `help` elenca i comandi e `help <comando>` ne spiega uno, in italiano; i nomi dei comandi e le loro parole chiave (`drv list`, `sysupdate check`) restano in inglese |
+| Terminale | la shell di justOS: l'unico posto dove si vedono le righe di comando; nella barra laterale i comandi divisi per tipo (File, Sistema, Rete, App, Altro) con cosa fanno e un campo per cercarli: un clic scrive il comando, un doppio clic lo esegue; «Pulisci» e «Copia tutto»; il mouse seleziona il testo (doppio clic: una parola), Ctrl+C copia la selezione (senza, ferma il comando), Ctrl+V incolla, Ctrl+Maiusc+F cerca un comando; più terminali in schede, come in File, fino a otto: ognuna ha la sua shell, i suoi programmi e la sua cartella e va avanti mentre se ne guarda un'altra (Ctrl+Maiusc+T o «+» ne apre una nella stessa cartella, Ctrl+Maiusc+W o la × la chiude e ferma quello che ci gira, chiedendo conferma, Ctrl+Tab passa alla prossima; chiudere la finestra non ne chiude nessuna); la prima è la console del sistema, copiata sulla porta seriale; `help` elenca i comandi e `help <comando>` ne spiega uno, in italiano; i nomi dei comandi e le loro parole chiave (`drv list`, `sysupdate check`) restano in inglese |
 
 ### La cartella Applicazioni
 
@@ -944,14 +966,16 @@ nella barra è sbiadito e *Impostazioni → Suono* dice che manca la scheda.
 
 ## Le lingue
 
-L'interfaccia è scritta in italiano nei sorgenti e si mostra in inglese,
-italiano o tedesco: Impostazioni › Generale › Lingua, o il primo passo
-della configurazione iniziale (inglese di partenza), e cambia subito in
-ogni finestra. I testi si traducono dove si disegnano e si misurano: il
-font atlas di `justgfx` (e le maiuscole di `justkit` e di `gui/ui.rs`)
-chiama `justlang::tr`, che cerca il testo nel catalogo della lingua
-(`system/libs/justlang/src/en.txt`, `de.txt`). Così nessuna delle migliaia
-di chiamate ai testi va toccata.
+L'interfaccia è scritta in italiano nei sorgenti e si mostra in 40 lingue:
+Impostazioni › Generale › Lingua, o il primo passo della configurazione
+iniziale (inglese di partenza), e cambia subito in ogni finestra. In tutti e
+due i posti si cerca la lingua per il suo nome, per quello inglese o
+italiano, o per il codice. I testi si traducono dove si disegnano e si
+misurano: il font atlas di `justgfx` (e le maiuscole di `justkit` e di
+`gui/ui.rs`) chiama `justlang::tr`, che cerca il testo nel catalogo della
+lingua (`system/libs/justlang/src/<codice>.txt`, compresso nel kernel da
+`build.rs`). Così nessuna delle migliaia di chiamate ai testi va toccata.
+Le traduzioni sono fatte con l'AI e non sono state rilette da madrelingua.
 
 - Un catalogo è a coppie: il testo italiano su una riga, la traduzione
   sotto, una riga vuota tra le coppie. `{}` è una parte che cambia

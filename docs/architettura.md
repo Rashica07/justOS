@@ -269,7 +269,7 @@ e SMAP non c'è.
 | musica | `player.rs`, `libs/justaudio` | MP3, FLAC e WAV decodificati in virgola fissa mentre suonano, con un paio di secondi di anticipo |
 | programmi | `user.rs` | processi, spazi di indirizzi, caricatore, chiamate di sistema (anche le finestre, `WIN_*`) |
 | negozio | `store.rs` | i pacchetti di `sys:/store`: elenco, installazione, rimozione |
-| ACPI | `acpi/` | tabelle, spegnimento (`_PTS`, S5), riavvio, pulsante di accensione; l'AML del firmware: GPE, embedded controller, batteria, alimentatore, coperchio, temperature |
+| ACPI | `acpi/` | tabelle, spegnimento (`_PTS`, S5), riavvio, pulsante di accensione; l'AML del firmware: GPE, embedded controller, batteria, alimentatore, coperchio, temperature, luminosità dello schermo (`_BCM`, solo dove il firmware non è per Windows 8 o successivi), Smart Battery dietro l'embedded controller |
 | sospensione | `sleep.rs`, `acpi/sleep.rs`, `dev/pm.rs` | sospensione in RAM (S3) e a corrente accesa (s2idle): dispositivi, processori, firmware e risveglio |
 | shell | `shell.rs` | l'interfaccia a riga di comando |
 

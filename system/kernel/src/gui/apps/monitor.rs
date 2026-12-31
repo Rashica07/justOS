@@ -1371,6 +1371,11 @@ impl App for Monitor {
                 self.typing = true;
                 return Action::Redraw;
             }
+            if self.view == View::Processes && ui::edit_text(&mut self.query, &ev, 40) {
+                self.typing = true;
+                self.scroll = 0;
+                return Action::Redraw;
+            }
             return Action::None;
         }
         if self.view != View::Processes {

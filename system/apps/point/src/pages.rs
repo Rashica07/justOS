@@ -100,9 +100,10 @@ pub fn settings(store: &Store) -> String {
     whole("Impostazioni", &b)
 }
 
-/// Why a page is not there.
+/// Why a page is not there; after a new line, what the system said.
 pub fn error(url: &str, why: &str) -> String {
-    whole("Pagina non aperta", &format!("<h1>{}</h1><p>{}</p><p class=u>{}</p><p><a class=b href=\"{}\">{}</a></p>", tr("La pagina non si apre"), escape(&tr(why)), escape(url), escape(url), tr("Riprova")))
+    let (why, said) = why.split_once('\n').unwrap_or((why, ""));
+    whole("Pagina non aperta", &format!("<h1>{}</h1><p>{}</p><p class=u>{}</p><p class=u>{}</p><p><a class=b href=\"{}\">{}</a></p>", tr("La pagina non si apre"), escape(&tr(why)), escape(said), escape(url), escape(url), tr("Riprova")))
 }
 
 /// Something that is not a page.

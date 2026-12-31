@@ -3059,7 +3059,17 @@ fn http_request(req: &[u8], agent: Option<String>, going: &mut dyn FnMut() -> bo
     let body = &req[split + 2..];
     let request = crate::net::http::Request { method, url, headers: &pairs, body: (!body.is_empty() || method != "GET").then_some(body) };
     let send = if follow { crate::net::http::fetch } else { crate::net::http::fetch_one };
-    let res = send(&request, &mut |_, _| going()).map_err(|_| Error::Io)?;
+    let res = match send(&request, &mut |_, _| going()) {
+        Ok(r) => r,
+        Err(e) => {
+            crate::warn!("http", "{method}: {e}");
+            // Point tells the user why.
+            if agent.is_some() {
+                return Ok(alloc::format!("0\n{}: {}\n\n", sys::HTTP_ERROR, e.replace('\n', " ")).into_bytes());
+            }
+            return Err(Error::Io);
+        }
+    };
     let mut out = alloc::format!("{}\n", res.status).into_bytes();
     if let Some(to) = res.header("location").filter(|_| !follow).and_then(|l| res.url.join(l)) {
         out.extend_from_slice(alloc::format!("{}: {to}\n", sys::HTTP_NEXT).as_bytes());

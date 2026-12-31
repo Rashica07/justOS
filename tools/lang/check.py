@@ -208,7 +208,7 @@ def texts():
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("en", "de", "pt"):
+    if len(sys.argv) < 2 or not os.path.exists(os.path.join(CATALOGS, sys.argv[1] + ".txt")):
         sys.exit(__doc__)
     lang = sys.argv[1]
     path, done, listed = catalog(lang)

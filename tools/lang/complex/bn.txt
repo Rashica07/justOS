@@ -1,0 +1,7939 @@
+# bn: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+এই কম্পিউটারের অ্যাকাউন্ট
+
+Utente
+ব্যবহারকারী
+
+Togli dalla scrivania
+ডেস্কটপ থেকে সরান
+
+Aggiungi alla scrivania
+ডেস্কটপে যোগ করুন
+
+Impostazioni di sistema…
+সিস্টেম সেটিংস…
+
+Schermata
+স্ক্রিনশট
+
+Blocca schermo
+স্ক্রিন লক করুন
+
+Sospendi
+স্লিপ
+
+Rilascia qui
+এখানে ছাড়ুন
+
+Con JustOS Link
+JustOS Link দিয়ে
+
+Zip accanto al file
+ফাইলের পাশে Zip করুন
+
+Negli appunti
+ক্লিপবোর্ডে
+
+Cerca negli appunti
+ক্লিপবোর্ডে খুঁজুন
+
+Quello che copi resta qui, anche dal telefono con Link.
+আপনি যা কপি করেন তা এখানে থাকে, Link দিয়ে ফোন থেকেও।
+
+Prova con altre parole.
+অন্য শব্দ দিয়ে চেষ্টা করুন।
+
+Invio incolla · Canc toglie · in sync con Link
+Enter পেস্ট করে · Del সরায় · Link-এর সাথে সিঙ্ক
+
+Sulla scrivania
+ডেস্কটপে
+
+Suggerite
+প্রস্তাবিত
+
+Nessun risultato per “{}”
+“{}”-এর কোনো ফল নেই
+
+Notifiche
+বিজ্ঞপ্তি
+
+Notifica silenziata
+বিজ্ঞপ্তি নিঃশব্দ করা হয়েছে
+
+premi un tasto per sbloccare
+আনলক করতে একটি কী চাপুন
+
+premi un tasto per entrare
+সাইন ইন করতে একটি কী চাপুন
+
+Bentornato
+আবার স্বাগতম
+
+Password errata
+ভুল পাসওয়ার্ড
+
+Scrivi la password
+আপনার পাসওয়ার্ড লিখুন
+
+Non connesso
+সংযুক্ত নয়
+
+Nessun adattatore
+কোনো অ্যাডাপ্টার নেই
+
+Disattivato
+বন্ধ
+
+Attivo
+চালু
+
+Non disturbare
+বিরক্ত করবেন না
+
+Nessuna musica
+কোনো গান নেই
+
+Apri Musica
+মিউজিক খুলুন
+
+Riavvia
+রিস্টার্ট
+
+Spegni
+শাট ডাউন
+
+In carica
+চার্জ হচ্ছে
+
+Carica bassa
+ব্যাটারি কম
+
+Batteria
+ব্যাটারি
+
+Alimentazione
+পাওয়ার
+
+Corrente
+প্লাগ ইন করা
+
+Nessuna batteria
+ব্যাটারি নেই
+
+Programmi aperti · metti in pausa quelli che non usi
+খোলা প্রোগ্রাম · যেগুলো ব্যবহার করছেন না সেগুলো থামান
+
+Nessun programma in esecuzione
+কোনো প্রোগ্রাম চলছে না
+
+Le app di sistema non si mettono in pausa.
+সিস্টেম অ্যাপ থামানো যায় না।
+
+Gestione attività…
+টাস্ক ম্যানেজার…
+
+Nessuna notifica
+কোনো বিজ্ঞপ্তি নেই
+
+Le notifiche che arrivano restano qui.
+আপনার পাওয়া বিজ্ঞপ্তি এখানে থাকে।
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (আরও দেখতে স্ক্রল করুন)
+
+Reti disponibili
+উপলব্ধ নেটওয়ার্ক
+
+Nessuna rete trovata
+কোনো নেটওয়ার্ক পাওয়া যায়নি
+
+Il Bluetooth è disattivato
+ব্লুটুথ বন্ধ আছে
+
+Nessun dispositivo
+কোনো ডিভাইস নেই
+
+Impostazioni Wi-Fi…
+Wi-Fi সেটিংস…
+
+Impostazioni Bluetooth…
+ব্লুটুথ সেটিংস…
+
+Spegnere il computer?
+কম্পিউটার শাট ডাউন করবেন?
+
+Le app aperte verranno chiuse.
+খোলা অ্যাপগুলো বন্ধ হয়ে যাবে।
+
+Windows non è pronto
+Windows প্রস্তুত নয়
+
+{} si apre da solo
+{} নিজে থেকেই খুলবে
+
+Calcolo il tempo che manca…
+বাকি সময় হিসাব করা হচ্ছে…
+
+Riprova
+আবার চেষ্টা করুন
+
+Da {}
+{} থেকে
+
+Installata
+ইনস্টল করা
+
+Download in corso
+ডাউনলোড হচ্ছে
+
+Solo questa volta
+শুধু এবার
+
+Ancora
+আবার
+
+Trascina per scegliere un'area · Esc per uscire
+এলাকা বাছতে টেনে আনুন · বের হতে Esc
+
+Fai clic su una finestra · Esc per uscire
+একটি উইন্ডোতে ক্লিক করুন · বের হতে Esc
+
+Fai clic per catturare lo schermo · Esc per uscire
+স্ক্রিন ক্যাপচার করতে ক্লিক করুন · বের হতে Esc
+
+Ritaglio salvato
+স্নিপ সংরক্ষিত হয়েছে
+
+Ritaglio non salvato
+স্নিপ সংরক্ষিত হয়নি
+
+Batteria al {}%
+ব্যাটারি {}%
+
+Collega l'alimentatore
+চার্জার লাগান
+
+Pronti da installare
+ইনস্টলের জন্য প্রস্তুত
+
+Disco quasi pieno
+ডিস্ক প্রায় পূর্ণ
+
+Connesso
+সংযুক্ত
+
+Aggiungi widget
+উইজেট যোগ করুন
+
+Fine
+হয়ে গেছে
+
+Widget
+উইজেট
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+ডেস্কটপে আর জায়গা নেই: একটি উইজেট সরান বা ছোট করুন।
+
+Non si può espellere: qualcosa la sta usando.
+বের করা যাচ্ছে না: কিছু একটা এটি ব্যবহার করছে।
+
+Buongiorno
+সুপ্রভাত
+
+Buon pomeriggio
+শুভ অপরাহ্ন
+
+Buonasera
+শুভ সন্ধ্যা
+
+Buonanotte
+শুভ রাত্রি
+
+Prossimi eventi
+আসন্ন ইভেন্ট
+
+Nessun evento questa settimana
+এই সপ্তাহে কোনো ইভেন্ট নেই
+
+Memoria {} su {}
+মেমরি {} / {}
+
+Acceso da {} h {} min
+{} ঘণ্টা {} মিনিট ধরে চালু
+
+Con la batteria
+ব্যাটারিতে চলছে
+
+Collegata all'alimentatore
+প্লাগ ইন করা
+
+Quasi scarica
+প্রায় খালি
+
+Carica sufficiente
+চার্জ ঠিক আছে
+
+Alimentazione di rete
+মেইন পাওয়ার
+
+Spazio
+স্টোরেজ
+
+Niente in riproduzione
+কিছু বাজছে না
+
+Aggiungi un widget
+একটি উইজেট যোগ করুন
+
+Clic per aggiungerlo
+যোগ করতে ক্লিক করুন
+
+Sulla scrivania ci sono già tutti.
+সবগুলোই ইতিমধ্যে ডেস্কটপে আছে।
+
+Applicazioni
+অ্যাপ্লিকেশন
+
+Non installato: {}
+ইনস্টল করা নেই: {}
+
+Nessuna app può aprire questo tipo di file.
+কোনো অ্যাপ এই ধরনের ফাইল খুলতে পারে না।
+
+Non si è potuto avviare: {}
+চালু করা যায়নি: {}
+
+«{}» si è chiuso per un errore.
+একটি ত্রুটির কারণে “{}” বন্ধ হয়ে গেছে।
+
+Non si è avviato.
+এটি চালু হয়নি।
+
+non trovo la voce di avvio di Windows
+Windows বুট এন্ট্রি পাওয়া যাচ্ছে না
+
+Non riesco a riavviare in Windows
+Windows-এ রিস্টার্ট করা যাচ্ছে না
+
+Schermata salvata
+স্ক্রিনশট সংরক্ষিত হয়েছে
+
+Schermata non salvata
+স্ক্রিনশট সংরক্ষিত হয়নি
+
+Svuota cestino
+ট্র্যাশ খালি করুন
+
+Mostra
+দেখান
+
+Nuova finestra
+নতুন উইন্ডো
+
+Rimuovi dal dock
+ডক থেকে সরান
+
+Mantieni nel dock
+ডকে রাখুন
+
+Impostazioni del dock…
+ডক সেটিংস…
+
+Il Cestino è già vuoto.
+ট্র্যাশ আগে থেকেই খালি।
+
+Cestino svuotato
+ট্র্যাশ খালি করা হয়েছে
+
+Cestino non svuotato
+ট্র্যাশ খালি করা যায়নি
+
+Esci da schermo intero
+পূর্ণ স্ক্রিন থেকে বের হন
+
+Schermo intero
+পূর্ণ স্ক্রিন
+
+Riduci nel dock\tJust+M
+ডকে মিনিমাইজ করুন\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+কীবোর্ড শর্টকাট\tJust+K
+
+Chiudi la finestra\tJust+W
+উইন্ডো বন্ধ করুন\tJust+W
+
+Chiudi l'app\tJust+Q
+অ্যাপ ছেড়ে দিন\tJust+Q
+
+Non apre {}.
+{} খোলা যাচ্ছে না।
+
+Nessuna finestra su questo desktop
+এই ডেস্কটপে কোনো উইন্ডো নেই
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+বাছতে উইন্ডোতে ক্লিক করুন · সরাতে কোনো ডেস্কটপে টেনে আনুন · বের হতে Esc
+
+Nascondi i widget
+উইজেট লুকান
+
+Mostra i widget
+উইজেট দেখান
+
+Cambia sfondo
+ওয়ালপেপার বদলান
+
+Impostazioni Schermo…
+ডিসপ্লে সেটিংস…
+
+Info su justOS
+justOS সম্পর্কে
+
+Apri «Da Windows a justOS» con Just+Spazio
+Just+Space দিয়ে “Windows থেকে justOS-এ” খুলুন
+
+Finestra
+উইন্ডো
+
+Chiudi l'app
+অ্যাপ ছেড়ে দিন
+
+Riduci nel dock
+ডকে মিনিমাইজ করুন
+
+Affianca
+টাইল করুন
+
+Just+Su, Giù
+Just+উপরে, নিচে
+
+Il primo menu
+প্রথম মেনু
+
+Cerca e apri
+খুঁজুন ও খুলুন
+
+Desktop e finestre
+ডেস্কটপ ও উইন্ডো
+
+Finestra successiva
+পরের উইন্ডো
+
+Queste scorciatoie
+এই শর্টকাটগুলো
+
+Blocca
+লক করুন
+
+Mostra la scrivania
+ডেস্কটপ দেখান
+
+Emoji e simboli
+ইমোজি ও প্রতীক
+
+Cronologia degli appunti
+ক্লিপবোর্ডের ইতিহাস
+
+Istantanea dello schermo
+স্ক্রিনশট
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+এগুলো দেখতে Just চেপে ধরে রাখুন
+
+Saluto
+সম্ভাষণ
+
+Eventi
+ইভেন্ট
+
+Il saluto e la data
+সম্ভাষণ ও তারিখ
+
+Oggi, o tutto il mese
+আজ, অথবা পুরো মাস
+
+Memoria, rete e da quanto è acceso
+মেমরি, নেটওয়ার্ক ও চালু থাকার সময়
+
+Il brano che suona, con i comandi
+বাজতে থাকা গান, নিয়ন্ত্রণসহ
+
+L'ultima nota
+সর্বশেষ নোট
+
+Le cose da fare
+আপনার করণীয় কাজ
+
+La carica della batteria
+ব্যাটারির চার্জ
+
+Lo spazio libero dei dischi
+আপনার ডিস্কের খালি জায়গা
+
+Le app di una cartella del launchpad
+লঞ্চপ্যাডের একটি ফোল্ডারের অ্যাপ
+
+Piccolo
+ছোট
+
+Medio
+মাঝারি
+
+Grande
+বড়
+
+justOS si è dovuto fermare
+justOS-কে থামতে হয়েছে
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+এমন একটি সমস্যা হয়েছে যা সিস্টেম নিজে ঠিক করতে পারছে না।
+
+Spegni e riaccendi il computer.
+কম্পিউটার বন্ধ করে আবার চালু করুন।
+
+Tramonto
+সূর্যাস্ত
+
+Notte
+রাত
+
+giù
+নিচে
+
+paggiù
+pgdn
+
+Su
+উপরে
+
+Giù
+নিচে
+
+Sinistra
+বাঁয়ে
+
+Destra
+ডানে
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} কোনো ফোল্ডার নয়
+
+{}: non si può spostare un volume
+{}: ভলিউম সরানো যায় না
+
+{} non c'è più
+{} আর নেই
+
+{} non può andare dentro sé stessa
+{} নিজের ভেতরে যেতে পারে না
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+নোট
+
+Promemoria
+রিমাইন্ডার
+
+Foto
+ছবি
+
+Negozio
+স্টোর
+
+Impostazioni
+সেটিংস
+
+Gestione attività
+টাস্ক ম্যানেজার
+
+Terminale
+টার্মিনাল
+
+Tastiera su schermo
+অন-স্ক্রিন কীবোর্ড
+
+Lente d'ingrandimento
+ম্যাগনিফায়ার
+
+Strumento di cattura
+স্নিপিং টুল
+
+Registratore di suoni
+সাউন্ড রেকর্ডার
+
+Da Windows a justOS
+Windows থেকে justOS-এ
+
+Produttività
+উৎপাদনশীলতা
+
+Multimedia
+মাল্টিমিডিয়া
+
+Giochi
+গেম
+
+Sviluppatori
+ডেভেলপার
+
+Ufficio
+অফিস
+
+Creatività
+সৃজনশীলতা
+
+Internet
+ইন্টারনেট
+
+Strumenti
+টুল
+
+Altre
+অন্যান্য
+
+Le app per macOS non funzionano su justOS.
+macOS অ্যাপ justOS-এ চলে না।
+
+Si sta avviando: la finestra arriva tra poco.
+চালু হচ্ছে: উইন্ডোটি শিগগিরই দেখা যাবে।
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox আগে থেকেই খোলা: সেখান থেকে ঠিকানাটি খুলুন, অথবা এটি বন্ধ করে আবার চেষ্টা করুন।
+
+Serve Firefox per aprire le pagine web.
+ওয়েব পৃষ্ঠা খুলতে Firefox দরকার।
+
+Si avvia con Wine…
+Wine দিয়ে চালু হচ্ছে…
+
+Wine non è riuscito ad avviarlo.
+Wine এটি চালু করতে পারেনি।
+
+Un'altra installazione è ancora in corso.
+অন্য একটি ইনস্টলেশন এখনও চলছে।
+
+L'installazione non è riuscita (codice {}).
+ইনস্টলেশন ব্যর্থ হয়েছে (কোড {})।
+
+L'installazione non è partita.
+ইনস্টলেশন শুরু হয়নি।
+
+Installo «{}»…
+“{}” ইনস্টল হচ্ছে…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+এই Windows ফাইল খুলতে Wine দরকার, যা এই সিস্টেমে নেই।
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+এই ধরনের AppImage (প্রথমটি, এখন পুরনো) justOS-এ খোলে না।
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+AppImage খুলতে আগে এটি Home-এর কোনো ফোল্ডারে কপি করুন।
+
+Si estrae, ci vuole un po'…
+এক্সট্র্যাক্ট হচ্ছে, কিছুটা সময় লাগবে…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+এই AppImage চালু হয়নি: justOS-এর FUSE ছাড়া Wayland প্রোগ্রাম দরকার।
+
+Questo file .desktop non dice quale programma avviare.
+এই .desktop ফাইলে কোন প্রোগ্রাম চালু করতে হবে তা বলা নেই।
+
+Il programma «{}» non è in questo sistema.
+“{}” প্রোগ্রামটি এই সিস্টেমে নেই।
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox আগে থেকেই খোলা: সেখান থেকে পৃষ্ঠাটি খুলুন (Ctrl+O), অথবা এটি বন্ধ করে আবার চেষ্টা করুন।
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+.msp প্যাচ justOS-এ চলে না: যে প্রোগ্রাম আপডেট করতে হবে তার ইনস্টলারসহ সেটি দরকার।
+
+I pacchetti .msix non funzionano su justOS.
+.msix প্যাকেজ justOS-এ চলে না।
+
+Point
+Point
+
+Torrent
+টরেন্ট
+
+Appunti ricevuti da {}
+{} থেকে ক্লিপবোর্ড পাওয়া গেছে
+
+Link aperto da {}
+{} থেকে লিংক খোলা হয়েছে
+
+vuole collegarsi a questo computer
+এই কম্পিউটারে সংযোগ করতে চায়
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+ফোনে এই কোডটি লিখুন। আপনি না হয়ে থাকলে প্রত্যাখ্যান করুন।
+
+Scrivi lettere, tesi e documenti Word.
+চিঠি, থিসিস ও Word ডকুমেন্ট লিখুন।
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+LibreOffice-এর ওয়ার্ড প্রসেসর: স্টাইল, টেবিল, ছবি ও PDF-সহ Microsoft Word (.docx, .doc) ও OpenDocument ফাইল খোলে ও সংরক্ষণ করে। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Ritocca foto e disegna, come Photoshop.
+Photoshop-এর মতো ছবি রিটাচ করুন ও আঁকুন।
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 ফটো ও ছবি সম্পাদনা করে: লেয়ার, মাস্ক, ফিল্টার, ব্রাশ, লেখা; Photoshop ফাইল (.psd) খোলে। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+ভেক্টর গ্রাফিক্স: লোগো, আইকন, অলংকরণ।
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape ভেক্টর গ্রাফিক্স আঁকে এবং Illustrator-এর মতো SVG, PDF ও PNG সংরক্ষণ করে। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Modellazione, animazione e rendering in 3D.
+3D মডেলিং, অ্যানিমেশন ও রেন্ডারিং।
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS নোড, সিমুলেশন ও ভিডিও সম্পাদনাসহ 3D-তে মডেল, স্কাল্প্ট, অ্যানিমেট ও রেন্ডার করে (EEVEE ও Cycles)। এটি blender.org-এর অফিসিয়াল বিল্ড, SHA-256 যোগফল দিয়ে যাচাই করা; প্রসেসর দিয়ে আঁকে (Mesa llvmpipe), তাই গ্রাফিক্স কার্ড ছাড়াও চলে। EEVEE-এর জন্য অন্তত 4 GB মেমরি দরকার।
+
+Apre le app Android (.apk) con un doppio clic.
+ডাবল ক্লিকে Android অ্যাপ (.apk) খোলে।
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Android Translation Layer ইনস্টল করে: GTK 4-এর উপর নতুন করে লেখা ফ্রেমওয়ার্কসহ Android-এর রানটাইম (ART), তাই প্রতিটি Android অ্যাপ অন্যগুলোর মতো justOS উইন্ডোতে খোলে। ইনস্টল হলে .apk ফাইলে ডাবল ক্লিক করলে খোলে। এটি Alpine Linux-এর প্যাকেজ থেকে আসে, স্বাক্ষর যাচাই করা। অনেক অ্যাপ Android-এর এমন অংশ ব্যবহার করে যা এখনও নেই: সেগুলো একটি বার্তা দিয়ে বন্ধ হয়ে যায়।
+
+Cerca gli accordi, trasponili e suona.
+কর্ড খুঁজুন, ট্রান্সপোজ করুন ও বাজান।
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+justOS-এর জন্য সংগীতশিল্পীদের JustApps অ্যাপ: Ultimate Guitar ও Accordi e Spartiti-তে গানের কর্ড খোঁজে, গানের কথার উপরে দেখায়, ট্রান্সপোজ করে (কী ও ক্যাপো), C D E বা Do Re Mi হিসেবে লেখে এবং গানগুলো লাইব্রেরিতে রাখে। justScript-এ লেখা: স্টোর এটি তার রিপোজিটরির justos/ ফোল্ডার থেকে ডাউনলোড করে।
+
+Le clip migliori di una live, dalla chat.
+চ্যাট থেকে বাছা স্ট্রিমের সেরা ক্লিপ।
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+একটি Twitch ভিডিওর লিংক পেস্ট করুন: JustClip চ্যাট পড়ে, যেসব মুহূর্তে চ্যাট ফেটে পড়ে (হাসি, উচ্ছ্বাস, ইমোজি, বড় হাতের অক্ষর) তা খুঁজে FFmpeg দিয়ে সেগুলোর আনুভূমিক বা উল্লম্ব ক্লিপ বানায়, যা স্টোর ইনস্টল করে। justScript-এ লেখা: স্টোর এটি তার রিপোজিটরির justos/ ফোল্ডার থেকে ডাউনলোড করে।
+
+Converti video, audio, immagini e documenti.
+ভিডিও, অডিও, ছবি ও ডকুমেন্ট রূপান্তর করুন।
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+একটি ফাইল ও পছন্দের ফরম্যাট বাছুন: JustConvert অডিও ও ভিডিওর জন্য FFmpeg, ছবির জন্য ImageMagick, ডকুমেন্টের জন্য Pandoc ও LibreOffice ব্যবহার করে, আর JSON ও CSV নিজেই রূপান্তর করে। কোন প্রোগ্রাম নেই তা জানায় এবং স্টোর সেগুলো ইনস্টল করে। justScript-এ লেখা: স্টোর এটি তার রিপোজিটরির justos/ ফোল্ডার থেকে ডাউনলোড করে।
+
+Un assistente AI che lavora nei tuoi progetti.
+আপনার প্রজেক্টে কাজ করা একটি AI সহকারী।
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+JustCode-কে কোনো প্রজেক্টের ফাইল পড়তে, লিখতে বা ঠিক করতে বলুন: এটি আপনার কী দিয়ে আপনার পছন্দের মডেল (Gemini, Groq, OpenRouter, OpenAI বা সামঞ্জস্যপূর্ণ সার্ভার) ব্যবহার করে, আর প্রতিটি পরিবর্তন ও কমান্ড আগে আপনার অনুমোদন নেয়। justScript-এ লেখা: স্টোর এটি তার রিপোজিটরির justos/ ফোল্ডার থেকে ডাউনলোড করে।
+
+La posta elettronica, con calendario e rubrica.
+ইমেল, ক্যালেন্ডার ও পরিচিতিসহ।
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird যেকোনো অ্যাকাউন্টের (Gmail, Outlook, আপনার নিজের) মেল পড়ে ও লেখে, ফিল্টার, ক্যালেন্ডার ও পরিচিতিসহ। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Legge PDF e documenti da stampare.
+PDF ও মুদ্রণযোগ্য ডকুমেন্ট পড়ে।
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince অনুসন্ধান, বুকমার্ক ও টীকাসহ PDF, PostScript, DjVu ও কমিক বই (.cbz) খোলে। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Fogli di calcolo leggeri, apre i file Excel.
+হালকা স্প্রেডশিট; Excel ফাইল খোলে।
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric একটি দ্রুত স্প্রেডশিট: সূত্র, চার্ট; Excel ফাইল (.xlsx, .xls) খোলে ও সংরক্ষণ করে। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Appunti a mano e firme sui PDF.
+PDF-এ হাতে লেখা নোট ও স্বাক্ষর।
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ হাতে আঁকা নোট নেয় এবং PDF-এর উপর লেখে বা স্বাক্ষর করে। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Un editor di testo semplice e veloce.
+সহজ, দ্রুত টেক্সট এডিটর।
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad ট্যাব, অনুসন্ধান ও কোডের রঙসহ টেক্সট ফাইল খোলে ও সম্পাদনা করে। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Un ambiente per scrivere codice, leggero.
+কোড লেখার হালকা পরিবেশ।
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany রঙ, স্বয়ংসম্পূর্ণতা ও বিল্ডসহ বহু ভাষায় কোড লেখে। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Trasferisce file con FTP e SFTP.
+FTP ও SFTP দিয়ে ফাইল আদান-প্রদান করে।
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla কম্পিউটারকে FTP, FTPS বা SFTP সার্ভারে যুক্ত করে এবং দুই দিকেই ফাইল কপি করে। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Controlla da qui un altro computer.
+এখান থেকে অন্য কম্পিউটার নিয়ন্ত্রণ করুন।
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina RDP (Windows), VNC বা SSH দিয়ে অন্য কম্পিউটারের ডেস্কটপ খোলে। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Guarda le foto, veloce.
+দ্রুত ছবি দেখুন।
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto একটি ফোল্ডারের ছবি একটির পর একটি, পূর্ণ স্ক্রিনে বা থাম্বনেইল হিসেবে দেখায়। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Oltre ottanta solitari con le carte.
+আশিটিরও বেশি তাসের সলিটেয়ার খেলা।
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider ও আরও আশিটি সলিটেয়ার খেলা। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Cerca testo in migliaia di file, velocissimo.
+হাজার হাজার ফাইলে অতি দ্রুত লেখা খোঁজে।
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep .gitignore মেনে একটি ফোল্ডারের প্রতিটি ফাইলে রেগুলার এক্সপ্রেশন খোঁজে। উদাহরণ: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+নাম দিয়ে ফাইল ও ফোল্ডার খোঁজে।
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+find-এর সহজ, দ্রুত বিকল্প। উদাহরণ: fd .txt
+
+Mostra i file con i colori della sintassi.
+সিনট্যাক্স রঙসহ ফাইল দেখায়।
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+cat-এর মতো, তবে সিনট্যাক্স হাইলাইট ও লাইন নম্বরসহ। উদাহরণ: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+রঙিন হেক্স ভিউয়ার।
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+ফাইলের বাইনারি বিষয়বস্তু হেক্সাডেসিমেলে দেখায়, বাইটের ধরন অনুযায়ী রঙ করে।
+
+Trova e sostituisci, facile.
+সহজে খুঁজুন ও প্রতিস্থাপন করুন।
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+সহজ সিনট্যাক্সে ফাইলের লেখা প্রতিস্থাপন করে। উদাহরণ: sd old new file.txt
+
+Ricerca approssimata interattiva.
+ইন্টারঅ্যাকটিভ ফাজি ফাইন্ডার।
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+টাইপ করার সাথে সাথে লেখার তালিকা ফিল্টার করে। উদাহরণ: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+JSON-এর সুইস আর্মি নাইফ।
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+কমান্ড লাইন থেকে JSON ডেটা পড়ে, ফিল্টার করে ও রূপান্তর করে।
+
+jq per YAML, JSON e XML.
+YAML, JSON ও XML-এর জন্য jq।
+
+Legge e modifica file YAML, JSON, XML e TOML.
+YAML, JSON, XML ও TOML ফাইল পড়ে ও সম্পাদনা করে।
+
+Richieste web dal terminale.
+টার্মিনাল থেকে ওয়েব অনুরোধ।
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+একটি বন্ধুসুলভ HTTP ক্লায়েন্ট: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+টার্মিনালে Markdown পড়ুন।
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+শিরোনাম, তালিকা ও রঙসহ Markdown ফাইল দেখায়। উদাহরণ: glow README.md
+
+Quanto spazio occupano le cartelle.
+ফোল্ডার কতটা জায়গা নেয়।
+
+Un du più chiaro, con barre: dust sys:/home
+বার-সহ আরও স্পষ্ট du: dust sys:/home
+
+Conta le righe di codice.
+কোডের লাইন গোনে।
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+ভাষা অনুযায়ী প্রজেক্টের পরিসংখ্যান: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+আধুনিক ফাইল তালিকা।
+
+Come ls, con colori, icone e albero: eza --tree
+ls-এর মতো, রঙ, আইকন ও ট্রি-সহ: eza --tree
+
+Differenze tra file, leggibili.
+ফাইলের মধ্যে পাঠযোগ্য পার্থক্য।
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+রঙ ও হাইলাইটসহ দুটি ফাইলের পার্থক্য দেখায়।
+
+Esempi pratici dei comandi.
+কমান্ডের ব্যবহারিক উদাহরণ।
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+tldr পৃষ্ঠা: শত শত কমান্ডের ছোট উদাহরণ। উদাহরণ: tldr tar
+
+Un editor di testo nel terminale.
+টার্মিনালে একটি টেক্সট এডিটর।
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+মাউস সমর্থন ও পরিচিত শর্টকাট (Ctrl+S, Ctrl+Q)-সহ একটি আধুনিক এডিটর।
+
+Gestore di file nel terminale.
+টার্মিনালে একটি ফাইল ম্যানেজার।
+
+Sfoglia le cartelle con la tastiera.
+কীবোর্ড দিয়ে ফোল্ডার ব্রাউজ করুন।
+
+La versione Windows di jq.
+jq-এর Windows সংস্করণ।
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+একই jq, Windows-এর জন্য তৈরি: justOS এটি winrun দিয়ে চালায়।
+
+ripgrep compilato per Windows.
+Windows-এর জন্য তৈরি ripgrep।
+
+La versione Windows (MinGW) di ripgrep.
+ripgrep-এর Windows (MinGW) সংস্করণ।
+
+Registra e modifica l'audio, traccia per traccia.
+ট্র্যাক ধরে ধরে অডিও রেকর্ড ও সম্পাদনা করুন।
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity মাইক্রোফোন বা সাউন্ড কার্ড থেকে রেকর্ড করে, ট্র্যাক কাটে, জোড়ে ও মিশ্রিত করে, নয়েজ সরায়, গতি ও পিচ বদলায় এবং WAV, MP3, OGG ও FLAC সংরক্ষণ করে। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Scrivi spartiti e ascoltali.
+স্বরলিপি লিখুন ও শুনুন।
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore যেকোনো বাদ্যযন্ত্রের স্কোর লেখে: স্বর, কর্ড, গানের কথা, গিটার ট্যাবলেচার; নিজের সাউন্ড দিয়ে বাজায়, প্রিন্ট করে এবং PDF, MusicXML ও MIDI এক্সপোর্ট করে। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Converte e taglia audio e video.
+অডিও ও ভিডিও রূপান্তর করে ও কাটে।
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg প্রায় যেকোনো অডিও ও ভিডিও ফরম্যাট (MP4, MKV, WebM, MP3, WAV…) রূপান্তর করে, কাটে, আকার বদলায় এবং স্ট্রিম করা ভিডিও ডাউনলোড করে। এর কোনো উইন্ডো নেই: অ্যাপ (যেমন JustClip ও JustConvert) ও টার্মিনাল এটি ব্যবহার করে। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Converte e ridimensiona le immagini.
+ছবি রূপান্তর করে ও আকার বদলায়।
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick ছবিকে PNG, JPEG, WebP, GIF, TIFF ও অন্যান্য ফরম্যাটে রূপান্তর করে, আকার বদলায়, ঘোরায় ও সংকুচিত করে। এর কোনো উইন্ডো নেই: অ্যাপ (যেমন JustClip ও JustConvert) ও টার্মিনাল এটি ব্যবহার করে। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Converte i documenti tra Markdown, Word e HTML.
+Markdown, Word ও HTML-এর মধ্যে ডকুমেন্ট রূপান্তর করে।
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX ও আরও অনেক ফরম্যাটের মধ্যে ডকুমেন্ট রূপান্তর করে। এর কোনো উইন্ডো নেই: অ্যাপ (যেমন JustClip ও JustConvert) ও টার্মিনাল এটি ব্যবহার করে। Debian 13-এর আর্কাইভ থেকে, Debian-স্বাক্ষরিত: স্টোর প্রয়োজনীয় প্যাকেজও ডাউনলোড করে dpkg দিয়ে ইনস্টল করে।
+
+Scopri tutte le caselle senza far saltare una mina.
+কোনো মাইন না ফাটিয়ে সব ঘর খুলুন।
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+মাউস দিয়ে আঁকুন ও রং করুন: ব্রাশ, আকৃতি, রং ও পেইন্ট বাকেট।
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+বিখ্যাত সংখ্যার ধাঁধা: সমান টাইল মিলিয়ে 2048 পর্যন্ত যান।
+
+Mangia le mele e cresci, senza morderti la coda.
+আপেল খান আর বড় হোন, নিজের লেজ না কামড়ে।
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+প্রতিটি সারি, কলাম ও বাক্সে 1 থেকে 9 সংখ্যা।
+
+Il gioco del tris contro il computer.
+কম্পিউটারের বিরুদ্ধে কাটাকুটি।
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} আপনাকে {} পাঠাতে চেয়েছিল, কিন্তু যথেষ্ট জায়গা নেই
+
+Registrazione
+রেকর্ডিং
+
+Invia al telefono
+ফোনে পাঠান
+
+Invio a {}
+{}-এ পাঠানো হচ্ছে
+
+Roma
+রোম
+
+Londra
+লন্ডন
+
+Lisbona
+লিসবন
+
+Parigi
+প্যারিস
+
+Berlino
+বার্লিন
+
+Zurigo
+জুরিখ
+
+Atene
+এথেন্স
+
+Bucarest
+বুখারেস্ট
+
+Mosca
+মস্কো
+
+Il Cairo
+কায়রো
+
+Pechino
+বেইজিং
+
+San Paolo
+সাও পাওলো
+
+parola
+শব্দ
+
+parole
+শব্দ
+
+carattere
+অক্ষর
+
+caratteri
+অক্ষর
+
+riga
+লাইন
+
+righe
+লাইন
+
+processore
+প্রসেসর
+
+processori
+প্রসেসর
+
+volta
+মিল
+
+volte
+মিল
+
+brano
+গান
+
+brani
+গান
+
+Invia a {}
+{}-এ পাঠান
+
+Invia appunti
+ক্লিপবোর্ড পাঠান
+
+Appunti inviati al telefono
+ক্লিপবোর্ড ফোনে পাঠানো হয়েছে
+
+gli appunti sono vuoti
+ক্লিপবোর্ড খালি
+
+testo troppo lungo
+লেখা খুব দীর্ঘ
+
+CONNESSI
+সংযুক্ত
+
+ABBINATI
+পেয়ার করা
+
+batteria {}% in carica
+ব্যাটারি {}% চার্জ হচ্ছে
+
+batteria {}%
+ব্যাটারি {}%
+
+guarda lo schermo
+স্ক্রিন দেখছে
+
+elenca i comandi, o ne spiega uno
+কমান্ডের তালিকা দেয়, বা একটি ব্যাখ্যা করে
+
+elenca i file di una cartella (anche: dir)
+একটি ফোল্ডারের ফাইলের তালিকা দেয় (এটিও: dir)
+
+cambia la cartella corrente
+বর্তমান ফোল্ডার বদলায়
+
+mostra un file di testo (anche: type)
+টেক্সট ফাইল দেখায় (এটিও: type)
+
+mostra i byte di un file in esadecimale
+ফাইলের বাইট হেক্সাডেসিমেলে দেখায়
+
+riscrive un file con un testo
+একটি লেখা দিয়ে ফাইল প্রতিস্থাপন করে
+
+aggiunge una riga di testo a un file
+ফাইলে এক লাইন লেখা যোগ করে
+
+crea una cartella (anche quelle intermedie)
+ফোল্ডার তৈরি করে (মাঝের গুলোসহ)
+
+elimina un file o una cartella (anche: del)
+ফাইল বা ফোল্ডার মোছে (এটিও: del)
+
+rinomina o sposta dentro lo stesso volume
+একই ভলিউমের ভেতর নাম বদলায় বা সরায়
+
+copia un file
+ফাইল কপি করে
+
+elenca i volumi montati
+মাউন্ট করা ভলিউমের তালিকা দেয়
+
+elenca dischi e partizioni
+ডিস্ক ও পার্টিশনের তালিকা দেয়
+
+crea un volume JustFS su un disco
+ডিস্কে JustFS ভলিউম তৈরি করে
+
+cerca errori in un volume
+ভলিউমে ত্রুটি খোঁজে
+
+smonta un volume (prima di togliere il disco)
+ভলিউম আনমাউন্ট করে (ডিস্ক খোলার আগে)
+
+elenca i dispositivi e i loro driver
+ডিভাইস ও তাদের ড্রাইভারের তালিকা দেয়
+
+gestisce i driver
+ড্রাইভার পরিচালনা করে
+
+mostra o cambia il layout della tastiera
+কীবোর্ড লেআউট দেখায় বা বদলায়
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+ব্লুটুথ: অ্যাডাপ্টার, ডিভাইস, পেয়ারিং
+
+quanta memoria è in uso
+কতটা মেমরি ব্যবহৃত হচ্ছে
+
+programmi e thread in esecuzione
+চলমান প্রোগ্রাম ও থ্রেড
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+একটি Linux প্রোগ্রামের অপেক্ষমাণ সিগন্যাল ও থ্রেড মাস্ক (pid ছাড়া: অপেক্ষমাণ সিগন্যালযুক্ত প্রোগ্রাম)
+
+termina un programma
+প্রোগ্রাম শেষ করে
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+Ctrl+Z দিয়ে স্থগিত বা bg দিয়ে চালিয়ে যাওয়া প্রোগ্রাম
+
+riprende in primo piano un programma sospeso
+স্থগিত প্রোগ্রাম সামনে আবার চালু করে
+
+fa ripartire un programma sospeso senza aspettarlo
+স্থগিত প্রোগ্রাম অপেক্ষা না করে আবার চালু করে
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+প্রতিটি প্রসেসর কী চালাচ্ছে, এবং প্রোগ্রামগুলোর কারণে হওয়া TLB ফ্লাশ
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+কার্নেল কোথায় লকের জন্য অপেক্ষা করেছে, এবং কোথায় সবচেয়ে বেশিক্ষণ মিউটেক্স ধরে রেখেছে
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+Linux প্রোগ্রামের একটি থ্রেড কোথায় আছে (লাইব্রেরি+অফসেট), নমুনা নিয়ে; busy: সবচেয়ে ব্যস্ত চারটি
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+কয়েক সেকেন্ড (2) ধরে: প্রতিটি প্রসেসর কতক্ষণ অলস ছিল, সবচেয়ে ব্যস্ত থ্রেড, Linux প্রোগ্রামের সিস্টেম কল
+
+le porte di messaggi con un nome, e di chi sono
+নামযুক্ত মেসেজ পোর্ট, ও সেগুলো কার
+
+cosa possono usare le app fuori dalla loro sandbox
+স্যান্ডবক্সের বাইরে অ্যাপ কী ব্যবহার করতে পারে
+
+gli aggiornamenti delle app installate
+ইনস্টল করা অ্যাপের আপডেট
+
+gli aggiornamenti di justOS: i due slot di sistema
+justOS-এর আপডেট: দুটি সিস্টেম স্লট
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+UEFI ফার্মওয়্যারের বুট এন্ট্রি; next: পরের বার চালুর জন্য, একবার
+
+installa justOS su un disco di questo computer, cancellandolo
+এই কম্পিউটারের একটি ডিস্কে justOS ইনস্টল করে, ডিস্ক মুছে দিয়ে
+
+prova a spostare e copiare file come quando li trascini
+টেনে আনার মতো করে ফাইল সরানো ও কপি করা পরীক্ষা করে
+
+avvia un programma (basta anche: <programma>)
+প্রোগ্রাম চালু করে (শুধু <program>-ও চলে)
+
+le linee di interrupt e gli interrupt a messaggio
+ইন্টারাপ্ট লাইন ও মেসেজ-সিগন্যালড ইন্টারাপ্ট
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+নেটওয়ার্ক ইন্টারফেস ও ঠিকানা; ঠিকানা হাতে বা DHCP থেকে
+
+manda richieste ICMP echo
+ICMP ইকো অনুরোধ পাঠায়
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fi নেটওয়ার্ক: স্ক্যান, সংযোগ, ভুলে যাওয়া
+
+cerca l'indirizzo di un nome di host
+হোস্ট নামের ঠিকানা খোঁজে
+
+scarica dal web (http e https)
+ওয়েব থেকে ডাউনলোড করে (http ও https)
+
+la somma SHA-256 di un file
+ফাইলের SHA-256 যোগফল
+
+informazioni su questo computer
+এই কম্পিউটার সম্পর্কে তথ্য
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+ব্যাটারি, তাপমাত্রা ও ফার্মওয়্যার (ACPI); sim: ইন্টারফেস পরীক্ষার জন্য একটি নকল ব্যাটারি
+
+data e ora
+তারিখ ও সময়
+
+il fuso orario e l'ora dalla rete
+সময় অঞ্চল ও নেটওয়ার্ক থেকে সময়
+
+da quanto tempo il computer è acceso
+কম্পিউটার কতক্ষণ ধরে চালু
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+সিস্টেম লগ, আগের সেশন বা ক্র্যাশেরও; save এটি USB স্টিকে লেখে
+
+mostra sullo schermo i messaggi di debug
+স্ক্রিনে ডিবাগ বার্তা দেখায়
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+Linux প্রোগ্রামের সিস্টেম কল লগে লেখে: শুধু ব্যর্থগুলো, শুধু কিছু, শুধু একটি থ্রেডেরগুলো
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+এখন থেকে চালু হওয়া Linux প্রোগ্রামের পরিবেশ
+
+scrive un testo
+লেখা প্রিন্ট করে
+
+mostra una notifica sulla scrivania
+ডেস্কটপে বিজ্ঞপ্তি দেখায়
+
+rallenta le animazioni della barra (per filmarle)
+বারের অ্যানিমেশন ধীর করে (ভিডিও করার জন্য)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+ডেস্কটপে একটি নকল USB স্টিক (স্ক্রিনশটের জন্য)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+টাচপ্যাডে তিন আঙুলের মতো, dx ও dy µm সরিয়ে (ডান ও নিচ ধনাত্মক); end আঙুল তোলে
+
+mostra il testo degli appunti, o ci mette quello dato
+ক্লিপবোর্ডের লেখা দেখায়, বা দেওয়া লেখাটি সেখানে রাখে
+
+pulisce lo schermo (anche: cls)
+স্ক্রিন পরিষ্কার করে (এটিও: cls)
+
+riavvia il computer (anche: reboot)
+কম্পিউটার রিস্টার্ট করে (এটিও: reboot)
+
+spegne il computer (anche: off)
+কম্পিউটার বন্ধ করে (এটিও: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+স্থগিত করে, মেমরিতে বিদ্যুৎ রেখে (এটিও: sleep): RAM-এ (S3) বা বিদ্যুৎ চালু রেখে (s2idle); কী, পাওয়ার বোতাম বা দেওয়া সেকেন্ড পরে জেগে ওঠে
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+স্টোর থেকে প্রোগ্রাম ইনস্টল করে (এটিও: pkg); .deb যায় dpkg-এ
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debian প্যাকেজ: Debian-এর আর্কাইভ থেকে প্রয়োজনীয় সবসহ .deb ইনস্টল করে (apt-এর মতো), অথবা নাম দিয়ে প্যাকেজ; .deb-এ ডাবল ক্লিকও তাই করে, উইন্ডোসহ
+
+rimuove un programma installato dal Negozio
+স্টোর থেকে ইনস্টল করা প্রোগ্রাম সরায়
+
+riproduce un file audio
+অডিও ফাইল বাজায়
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+একটি স্বর বাজায় (মান ছাড়া: 440 Hz, 500 ms)
+
+mostra o cambia il volume
+ভলিউম দেখায় বা বদলায়
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+অডিও আউটপুট (স্পিকার, ব্লুটুথ হেডফোন): তালিকা দেয় বা সিস্টেম কোথায় বাজাবে তা বাছে
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: কাছের ডিভাইস, সেগুলোতে ফাইল ও লেখা, আসা জিনিস গ্রহণ বা প্রত্যাখ্যান
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: সংযুক্ত ও পেয়ার করা ফোন, পেয়ার করার কোড, ফোনে ফাইল ও রিং
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+কম্পিউটারের নাম: দেখায়, বদলায় বা এটি পাঠানো DHCP প্যাকেট যাচাই করে
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+আঁকা যেসব লেখা ইন্টারফেসের ভাষার ক্যাটালগে নেই (অনুবাদ পরীক্ষার জন্য)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+প্রথম চালুর সেটআপ: কতদূর হয়েছে, বা জিজ্ঞাসা না করেই সম্পন্ন চিহ্নিত করে (স্বয়ংক্রিয় পরীক্ষার জন্য)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+প্রোফাইল (Base, Studio, Dev Kit): কোনগুলো আছে ও কোনগুলো বাছা, সেগুলোর প্রোগ্রাম ইনস্টল কতদূর; একটি যোগ করে বা ব্যর্থ প্রোগ্রামগুলো আবার চেষ্টা করে
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+স্ক্রিন রেজোলিউশনের তালিকা দেয়, একটিতে বদলায়, ইন্টারফেসের আকার বা মনিটরের বিন্যাস পাল্টায়
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+গত এক সেকেন্ডে ইন্টারফেস কত ফ্রেম এঁকেছে; বা প্রতি সেকেন্ডে সর্বোচ্চ ঠিক করে
+
+<disco> <etichetta>
+<ডিস্ক> <লেবেল>
+
+<file> <testo>
+<ফাইল> <লেখা>
+
+<host> [numero]
+<হোস্ট> [সংখ্যা]
+
+<nome>
+<নাম>
+
+<percorso>
+<পাথ>
+
+<programma> [argomenti]
+<প্রোগ্রাম> [আর্গুমেন্ট]
+
+<testo>
+<লেখা>
+
+<tid>|busy [campioni]
+<tid>|busy [নমুনা]
+
+<titolo> <testo> [icona]
+<শিরোনাম> <লেখা> [আইকন]
+
+[-r] <percorso>
+[-r] <পাথ>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[নাম=মান | নাম=]
+
+[add <profilo> | retry]
+[add <প্রোফাইল> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[কমান্ড]
+
+[idle | ram] [secondi] | check
+[idle | ram] [সেকেন্ড] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <ডিস্ক> [--yes-erase <কোড>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <অঞ্চল> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <এন্ট্রি>]
+
+[nome | check]
+[নাম | check]
+
+[nome]
+[নাম]
+
+[numero]
+[সংখ্যা]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[পাথ]
+
+[righe]
+[লাইন]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[সেকেন্ড]
+
+[testo]
+[লেখা]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <বার> | normal
+
+usb <nome> | usb off
+usb <নাম> | usb off
+
+Menu Start
+স্টার্ট মেনু
+
+troppi file
+খুব বেশি ফাইল
+
+troppi processi
+খুব বেশি প্রসেস
+
+{} ({} file)
+{} ({}টি ফাইল)
+
+{} file
+{}টি ফাইল
+
+nessuna risposta
+কোনো সাড়া নেই
+
+file cambiato
+ফাইল বদলে গেছে
+
+niente da inviare
+পাঠানোর কিছু নেই
+
+non ricevuto
+পাওয়া যায়নি
+
+risposta strana
+অপ্রত্যাশিত উত্তর
+
+spazio esaurito
+জায়গা শেষ
+
+Scaricati pieno
+Downloads পূর্ণ
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, কম্পাইলার (C, C++, Rust, Go, Java, Python, JavaScript ও আরও: compila <file> এটি বিল্ড করে চালায়) এবং টার্মিনাল টুল (ripgrep, fd, delta, jq)। আসছে: ড্রপ-ডাউন টার্মিনাল, ইন্টারফেস ইন্সপেক্টর, Files ফোল্ডারে Git স্ট্যাটাস ও Settings-এ SSH কী।
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+justOS লোগো ও সিস্টেমের তথ্য (এটিও: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+কীবোর্ড ব্যাকলাইট, ফার্মওয়্যার সেটি সেট করতে দিলে
+
+[livello | on | off | up | down]
+[মাত্রা | on | off | up | down]
+
+Widget di {}
+{} উইজেট
+
+Il widget di un'app
+একটি অ্যাপের উইজেট
+
+L'app non lo mostra più
+অ্যাপটি আর এটি দেখায় না
+
+Pacchetti Debian: {}.
+Debian প্যাকেজ: {}।
+
+Pacchetti Debian: {} e altri {}.
+Debian প্যাকেজ: {} ও আরও {}টি।
+
+Pacchetti aggiornati
+প্যাকেজ আপডেট হয়েছে
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+নতুন সংস্করণওয়ালা Debian প্যাকেজ: {}। টার্মিনালে: deb upgrade।
+
+Cavo scollegato
+তার খোলা আছে
+
+[previous | crash] [righe] | save
+[previous | crash] [লাইন] | save
+
+justOS si era bloccato
+justOS ক্র্যাশ করেছিল
+
+justOS non è stato spento
+justOS ঠিকভাবে বন্ধ করা হয়নি
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+গতবারের লগ sys:/system/log/crash.log-এ আছে
+
+Non è un file audio che si può ascoltare
+এটি বাজানো যায় এমন সাউন্ড ফাইল নয়
+
+Questo tipo di file audio non è supportato
+এই ধরনের সাউন্ড ফাইল সমর্থিত নয়
+
+Il file audio è rovinato
+সাউন্ড ফাইলটি ক্ষতিগ্রস্ত
+
+programmi Linux sul disco di installazione: {}
+ইনস্টলেশন ডিস্কে Linux প্রোগ্রাম: {}
+
+i programmi Linux non sono aperti
+Linux প্রোগ্রামগুলো খোলা নেই
+
+programmi Linux: {}: {}
+Linux প্রোগ্রাম: {}: {}
+
+Del monitor principale: gli altri usano la loro
+প্রধান মনিটরের: অন্যগুলো নিজেরটা ব্যবহার করে
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+{} বাইটের সেক্টর: justOS 512 বা 4096 বাইট সেক্টরের ডিস্কে বসে
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+4096 বাইটের সেক্টর: কম্পিউটার এটি শুধু UEFI মোডে চালু করতে পারে, আর justOS এখন BIOS থেকে চালু হয়েছে
+
+justOS userà i primi {} dei {} del disco
+justOS ডিস্কের {2}-এর মধ্যে প্রথম {1} ব্যবহার করবে
+
+Panoramica
+সারসংক্ষেপ
+
+Memoria
+মেমরি
+
+Archiviazione
+স্টোরেজ
+
+Dispositivi
+ডিভাইস
+
+Aggiornamenti
+আপডেট
+
+Sistema
+সিস্টেম
+
+Processore
+প্রসেসর
+
+Schermo
+ডিসপ্লে
+
+Grafica
+গ্রাফিক্স
+
+Framebuffer del firmware
+ফার্মওয়্যার ফ্রেমবাফার
+
+Nessuno
+কিছু না
+
+Energia
+পাওয়ার
+
+Avvio sicuro
+সিকিউর বুট
+
+Spento
+বন্ধ
+
+Acceso da
+চালু আছে
+
+  {}: {} liberi su {} ({})\n
+  {}: {} খালি, মোট {} ({})\n
+
+Copiate
+কপি হয়েছে
+
+Copia le informazioni
+তথ্য কপি করুন
+
+Scritto da zero, in Rust · © just
+শূন্য থেকে Rust-এ লেখা · © just
+
+{} in tutto
+মোট {}
+
+In uso
+ব্যবহৃত
+
+Quello che il sistema e le app tengono.
+সিস্টেম ও অ্যাপ যা ধরে রেখেছে।
+
+Cache dei dischi
+ডিস্ক ক্যাশে
+
+File letti di recente: si libera da sola quando serve.
+সম্প্রতি পড়া ফাইল: দরকার হলে নিজেই খালি হয়।
+
+Libera
+খালি
+
+Pronta per le app.
+অ্যাপের জন্য প্রস্তুত।
+
+{} volumi · {} liberi su {}
+{}টি ভলিউম · {} খালি, মোট {}
+
+{} liberi su {}{}
+{} খালি, মোট {}{}
+
+In memoria: si svuota allo spegnimento
+মেমরিতে: বন্ধ করলে খালি হয়
+
+{} dispositivi, tutti con un driver
+{}টি ডিভাইস, সবগুলোর ড্রাইভার আছে
+
+Tutti
+সব
+
+Senza driver
+ড্রাইভার ছাড়া
+
+Tutti hanno un driver
+সবগুলোর ড্রাইভার আছে
+
+Ogni dispositivo di questo computer funziona con justOS.
+এই কম্পিউটারের প্রতিটি ডিভাইস justOS-এ কাজ করে।
+
+Classe
+শ্রেণি
+
+Revisione
+রিভিশন
+
+Nessun driver per questo dispositivo.
+এই ডিভাইসের কোনো ড্রাইভার নেই।
+
+gestito dal sistema
+সিস্টেম দ্বারা পরিচালিত
+
+Non ancora controllato
+এখনও পরীক্ষা করা হয়নি
+
+Cerca se c'è una versione nuova di justOS.
+justOS-এর নতুন সংস্করণ আছে কিনা দেখুন।
+
+justOS è aggiornato
+justOS হালনাগাদ আছে
+
+La {} è l'ultima versione.
+সংস্করণ {} সর্বশেষ।
+
+C'è una versione nuova
+একটি নতুন সংস্করণ উপলব্ধ
+
+justOS {} è pronto da installare.
+justOS {} ইনস্টলের জন্য প্রস্তুত।
+
+justOS {} è nelle release su GitHub.
+justOS {} GitHub-এর রিলিজে আছে।
+
+Scarico
+ডাউনলোড হচ্ছে
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} / {} ({}%)
+
+Installo
+ইনস্টল হচ্ছে
+
+Scrivo justOS {} accanto a questo sistema… {}%
+এই সিস্টেমের পাশে justOS {} লেখা হচ্ছে… {}%
+
+Pronto al riavvio
+রিস্টার্টের জন্য প্রস্তুত
+
+justOS {} parte al prossimo riavvio.
+পরের রিস্টার্টে justOS {} চালু হবে।
+
+Non riuscito
+ব্যর্থ
+
+Riavvia ora
+এখনই রিস্টার্ট করুন
+
+Cerca aggiornamenti
+আপডেট খুঁজুন
+
+Annulla
+বাতিল
+
+Passa a
+বদলে যান
+
+Torna a
+ফিরে যান
+
+Le due copie di justOS
+justOS-এর দুটি কপি
+
+ (in prova: se non parte, si torna indietro)
+ (পরীক্ষাধীন: চালু না হলে আগেরটিতে ফিরে যায়)
+
+L'altra
+অন্যটি
+
+Al riavvio
+রিস্টার্টে
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+আপডেট অন্য কপিতে লেখা হয়: ব্যবহৃতটি যেমন আছে তেমনই থাকে।
+
+Modifica
+সম্পাদনা
+
+Vista
+দেখুন
+
+Info sistema
+এই কম্পিউটার সম্পর্কে
+
+Associa solo se il dispositivo mostra lo stesso codice.
+ডিভাইসে একই কোড দেখালে তবেই পেয়ার করুন।
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+ডিভাইসে কোডটি লিখে সেখানে Enter চাপুন। এই উইন্ডো নিজেই বন্ধ হবে।
+
+Scrivi il codice che mostra il dispositivo.
+ডিভাইসে দেখানো কোডটি লিখুন।
+
+Associa
+পেয়ার করুন
+
+Errore
+ত্রুটি
+
+Troppo grande
+খুব বড়
+
+Non si divide per zero
+শূন্য দিয়ে ভাগ করা যায় না
+
+Solo interi da 0 a 40
+শুধু 0 থেকে 40 পর্যন্ত পূর্ণ সংখ্যা
+
+Base
+সাধারণ
+
+Scientifica
+বৈজ্ঞানিক
+
+Cronologia
+ইতিহাস
+
+un clic riprende il risultato.
+ফলটি আবার ব্যবহার করতে ক্লিক করুন।
+
+Cancella la cronologia
+ইতিহাস মুছুন
+
+Calcolatrice
+ক্যালকুলেটর
+
+Copia il risultato
+ফল কপি করুন
+
+Incolla
+পেস্ট
+
+Cancella
+মুছুন
+
+Lunedì
+সোমবার
+
+Martedì
+মঙ্গলবার
+
+Mercoledì
+বুধবার
+
+Giovedì
+বৃহস্পতিবার
+
+Venerdì
+শুক্রবার
+
+Sabato
+শনিবার
+
+Domenica
+রবিবার
+
+Blu
+নীল
+
+Verde
+সবুজ
+
+Arancio
+কমলা
+
+Viola
+বেগুনি
+
+Rosso
+লাল
+
+Giallo
+হলুদ
+
+Tutto il giorno
+সারাদিন
+
+Capodanno
+নববর্ষ
+
+Epifania
+এপিফ্যানি
+
+Festa della Liberazione
+মুক্তি দিবস
+
+Festa del Lavoro
+শ্রমিক দিবস
+
+Festa della Repubblica
+প্রজাতন্ত্র দিবস
+
+Ferragosto
+অ্যাসাম্পশন দিবস
+
+Ognissanti
+সর্ব সন্ত দিবস
+
+Immacolata
+ইম্যাকুলেট কনসেপশন
+
+Natale
+বড়দিন
+
+Pasqua
+ইস্টার
+
+Lunedì dell'Angelo
+ইস্টার সোমবার
+
+Oggi
+আজ
+
+Domani
+আগামীকাল
+
+Scrivi un titolo
+একটি শিরোনাম লিখুন
+
+L'ora d'inizio non va (es. 9:30)
+শুরুর সময় সঠিক নয় (যেমন 9:30)
+
+Nessun evento
+কোনো ইভেন্ট নেই
+
+Invio per aggiungerne uno
+একটি যোগ করতে Enter
+
+Nuovo evento
+নতুন ইভেন্ট
+
+Mese
+মাস
+
+Settimana
+সপ্তাহ
+
+Modifica evento
+ইভেন্ট সম্পাদনা
+
+Titolo
+শিরোনাম
+
+Giorno
+দিন
+
+A un'ora
+নির্দিষ্ট সময়ে
+
+Dura tutto il giorno, senza un orario.
+কোনো সময় ছাড়া সারাদিন চলে।
+
+Dalle
+শুরু
+
+Colore
+রং
+
+Elimina
+মুছুন
+
+Salva
+সংরক্ষণ করুন
+
+Evento
+ইভেন্ট
+
+Vai a oggi
+আজকে যান
+
+Calendario
+ক্যালেন্ডার
+
+Fotocamera
+ক্যামেরা
+
+Non salvata: {}
+সংরক্ষিত হয়নি: {}
+
+Usare la fotocamera?
+ক্যামেরা ব্যবহার করবেন?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+ক্যামেরা শুধু এর উইন্ডো খোলা থাকলেই এটি ব্যবহার করে।
+
+Consenti
+অনুমতি দিন
+
+Non consentire
+অনুমতি দেবেন না
+
+La fotocamera non è consentita
+ক্যামেরার অনুমতি নেই
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Settings › Privacy › Camera-তে এটি বদলাতে পারবেন।
+
+Nessuna fotocamera trovata
+কোনো ক্যামেরা পাওয়া যায়নি
+
+La fotocamera si sta avviando…
+ক্যামেরা চালু হচ্ছে…
+
+Collega una webcam USB: si accende da sola.
+একটি USB ওয়েবক্যাম লাগান: এটি নিজে থেকে চালু হয়।
+
+Sono le {}.
+এখন {}।
+
+Sveglia
+অ্যালার্ম
+
+Ora del mondo
+বিশ্ব ঘড়ি
+
+Sveglie
+অ্যালার্ম
+
+Cronometro
+স্টপওয়াচ
+
+Timer
+টাইমার
+
+lunedì
+সোমবার
+
+martedì
+মঙ্গলবার
+
+mercoledì
+বুধবার
+
+giovedì
+বৃহস্পতিবার
+
+venerdì
+শুক্রবার
+
+sabato
+শনিবার
+
+domenica
+রবিবার
+
+Una volta
+একবার
+
+Ogni giorno
+প্রতিদিন
+
+Giorni feriali
+কর্মদিবস
+
+Fine settimana
+সপ্তাহান্ত
+
+tra meno di un minuto
+এক মিনিটের কম সময়ে
+
+Il tempo è scaduto.
+সময় শেষ।
+
+Nessuna città
+কোনো শহর নেই
+
+1 città
+1টি শহর
+
+{} città
+{}টি শহর
+
+Aggiungi una città con il tasto + (o Ctrl+N).
++ বোতাম (বা Ctrl+N) দিয়ে একটি শহর যোগ করুন।
+
+Ieri
+গতকাল
+
+Aggiungi una città
+শহর যোগ করুন
+
+Cerca una città
+শহর খুঁজুন
+
+Nessuna città trovata
+কোনো শহর পাওয়া যায়নি
+
+La prossima suona alle {}, {}
+পরেরটি {}, {}-এ বাজবে
+
+Nessuna sveglia
+কোনো অ্যালার্ম নেই
+
+Nessuna sveglia attiva
+কোনো অ্যালার্ম চালু নেই
+
+Aggiungine una con il tasto + (o Ctrl+N).
++ বোতাম (বা Ctrl+N) দিয়ে একটি যোগ করুন।
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Clock খোলা থাকলে অ্যালার্ম বাজে, মিনিমাইজ করা থাকলেও।
+
+Modifica sveglia
+অ্যালার্ম সম্পাদনা
+
+Nuova sveglia
+নতুন অ্যালার্ম
+
+Ora non valida
+অবৈধ সময়
+
+Ora
+সময়
+
+Nome
+নাম
+
+Ripeti
+পুনরাবৃত্তি
+
+Ferma
+থামান
+
+In corso
+চলছে
+
+Premi Spazio per partire
+শুরু করতে Space চাপুন
+
+Fermo
+থেমে আছে
+
+Giro
+ল্যাপ
+
+Azzera
+রিসেট
+
+Stop
+থামান
+
+Avvia
+শুরু
+
+Tempo del giro
+ল্যাপের সময়
+
+Totale
+মোট
+
+Il tempo è scaduto
+সময় শেষ
+
+In pausa
+বিরতিতে
+
+Pausa
+বিরতি
+
+Riprendi
+আবার শুরু
+
+Non valido: prova 7:30 o 90
+সঠিক নয়: 7:30 বা 90 চেষ্টা করুন
+
+File
+ফাইল
+
+Aggiungi una città o una sveglia
+শহর বা অ্যালার্ম যোগ করুন
+
+Orologio
+ঘড়ি
+
+Spento: i telefoni non trovano questo computer
+বন্ধ: ফোন এই কম্পিউটার খুঁজে পায় না
+
+Codice per abbinare {}
+{} পেয়ার করার কোড
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+একই Wi-Fi নেটওয়ার্কে আপনার ফোনে JustOS Link খুলে এই কম্পিউটারে ট্যাপ করুন।
+
+Accendi Link per collegare un telefono.
+ফোন যুক্ত করতে Link চালু করুন।
+
+ · guarda lo schermo
+ · স্ক্রিন দেখুন
+
+Invia file
+ফাইল পাঠান
+
+Squilla
+রিং করুন
+
+{} {} · {} di {}
+{} {} · {} / {}
+
+Invio
+পাঠানো হচ্ছে
+
+Ricezione
+গ্রহণ করা হচ্ছে
+
+Dimentica
+ভুলে যান
+
+L'app per Android: justos.dev/link
+Android অ্যাপ: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+ব্রাউজারে: http://{}:{} · অ্যাপ: justos.dev/link
+
+telefono non connesso
+ফোন সংযুক্ত নয়
+
+percorso non valido
+অবৈধ পাথ
+
+file non trovato
+ফাইল পাওয়া যায়নি
+
+{} è connesso
+{} সংযুক্ত
+
+Codice per {}: {}
+{}-এর কোড: {}
+
+{} non inviato
+{} পাঠানো হয়নি
+
+{} non trovato
+{} পাওয়া যায়নি
+
+ci mette troppo
+খুব বেশি সময় নিচ্ছে
+
+non riesco a preparare la cartella di lavoro
+কাজের ফোল্ডার প্রস্তুত করা যাচ্ছে না
+
+dpkg non c'è in questo sistema
+dpkg এই সিস্টেমে নেই
+
+dpkg non parte: {}
+dpkg চালু হচ্ছে না: {}
+
+{}: non è una cartella dello store
+{}: স্টোর ফোল্ডার নয়
+
+non riesco a estrarre l'archivio: {}
+আর্কাইভ এক্সট্র্যাক্ট করা যাচ্ছে না: {}
+
+non riesco a togliere {}: {}
+{} সরানো যাচ্ছে না: {}
+
+Non riesco a leggere il pacchetto: {}.
+প্যাকেজটি পড়া যাচ্ছে না: {}।
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+ফাইলটি বৈধ Debian প্যাকেজ নয়, অথবা ক্ষতিগ্রস্ত।
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+এই প্যাকেজ 32-বিট প্রোগ্রামের (i386) জন্য: justOS শুধু amd64 বা “all” প্যাকেজ ইনস্টল করে।
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+এই প্যাকেজ অন্য ধরনের প্রসেসরের ({}) জন্য: justOS শুধু amd64 বা “all” প্যাকেজ ইনস্টল করে।
+
+nome di pacchetto non valido
+অবৈধ প্যাকেজ নাম
+
+«{}» fa parte del sistema: non si toglie
+“{}” সিস্টেমের অংশ: এটি সরানো যায় না
+
+«{}» non è installato
+“{}” ইনস্টল করা নেই
+
+un'altra installazione è in corso
+অন্য একটি ইনস্টলেশন চলছে
+
+dpkg è finito con {}: {}
+dpkg {} দিয়ে শেষ হয়েছে: {}
+
+Si scarica dall'archivio di Debian: {}
+Debian আর্কাইভ থেকে ডাউনলোড: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+আরও 1টি প্যাকেজ দরকার, {} ডাউনলোড
+
+Servono anche {} pacchetti, {} da scaricare
+আরও {}টি প্যাকেজ দরকার, {} ডাউনলোড
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+লাইভ CD-তে যথেষ্ট জায়গা নেই (প্রায় {} খালি দরকার): প্রোগ্রাম যোগ করতে ডিস্কে justOS ইনস্টল করুন।
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+যথেষ্ট জায়গা নেই: প্রায় {} খালি দরকার।
+
+«{}» è già installato, nella versione più recente ({})
+“{}” আগে থেকেই সর্বশেষ সংস্করণে ({}) ইনস্টল করা
+
+non riesco a creare la cartella dei pacchetti
+প্যাকেজ ফোল্ডার তৈরি করা যাচ্ছে না
+
+Scarico {} ({} di {})…
+{} ডাউনলোড হচ্ছে ({} / {})…
+
+Non riesco ad avviare l'installazione: {}.
+ইনস্টলেশন শুরু করা যাচ্ছে না: {}।
+
+Copio i file…
+ফাইল কপি হচ্ছে…
+
+Un'altra installazione è in corso: aspetta che finisca.
+অন্য একটি ইনস্টলেশন চলছে: শেষ হওয়া পর্যন্ত অপেক্ষা করুন।
+
+Lo scaricamento non è riuscito: {}.
+ডাউনলোড ব্যর্থ হয়েছে: {}।
+
+«{}» non risulta installato dopo dpkg.
+dpkg-এর পরে “{}” ইনস্টল করা হিসেবে দেখাচ্ছে না।
+
+Fatto
+হয়ে গেছে
+
+non trovo il file
+ফাইল পাওয়া যাচ্ছে না
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+প্যাকেজটি সিস্টেমে কপি করা যাচ্ছে না (জায়গা শেষ?)
+
+Scarico l'indice di {}: {} di {}
+{}-এর সূচি ডাউনলোড হচ্ছে: {} / {}
+
+Leggo l'indice dei pacchetti…
+প্যাকেজ সূচি পড়া হচ্ছে…
+
+un altro pacchetto
+অন্য একটি প্যাকেজ
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+এই প্যাকেজের একটি ফাইল ({}) আগে থেকেই “{}”-এর: আমি এটি প্রতিস্থাপন করব না।
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+ইনস্টল করা যাচ্ছে না: এটি {}-এর উপর নির্ভরশীল, যা এই সিস্টেমে মানায় না।
+
+Non va d'accordo con «{}», che è già installato.
+এটি আগে থেকে ইনস্টল করা “{}”-এর সাথে সংঘাত করে।
+
+Lo spazio è finito durante l'installazione.
+ইনস্টলেশনের সময় জায়গা শেষ হয়ে গেছে।
+
+Il pacchetto è per un altro tipo di processore.
+প্যাকেজটি অন্য ধরনের প্রসেসরের জন্য।
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+ইনস্টলেশনের একটি ধাপ (প্যাকেজের একটি স্ক্রিপ্ট) ব্যর্থ হয়েছে।
+
+L'installazione non è riuscita.
+ইনস্টলেশন ব্যর্থ হয়েছে।
+
+«{}» è installato
+“{}” ইনস্টল হয়েছে
+
+Lo trovi nel launcher.
+এটি লঞ্চারে পাবেন।
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+এর কোনো উইন্ডো নেই: টার্মিনাল থেকে “{}” কমান্ড দিয়ে ব্যবহার করুন।
+
+Non ha una finestra né un comando da avviare.
+এর কোনো উইন্ডো বা চালু করার কমান্ড নেই।
+
+«{}» è installato: lo trovi nel launcher.
+“{}” ইনস্টল হয়েছে: লঞ্চারে পাবেন।
+
+«{}» è installato. {}
+“{}” ইনস্টল হয়েছে। {}
+
+Reinstalla
+আবার ইনস্টল করুন
+
+Aggiorna
+আপডেট
+
+Installa
+ইনস্টল
+
+Chiudi
+বন্ধ করুন
+
+Apri
+খুলুন
+
+È già installato, nella stessa versione.
+এটি আগে থেকেই একই সংস্করণে ইনস্টল করা।
+
+Ora c'è la versione {}: verrà sostituita.
+এখন সংস্করণ {} ইনস্টল আছে: এটি প্রতিস্থাপিত হবে।
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Debian আর্কাইভ থেকে: স্বাক্ষরিত সূচি, যাচাই করা ফাইল।
+
+Installazione di «{}»
+“{}” ইনস্টল হচ্ছে
+
+Installazione
+ইনস্টলেশন
+
+Leggo il pacchetto…
+প্যাকেজ পড়া হচ্ছে…
+
+Cerco quello che gli serve…
+এর যা দরকার তা খোঁজা হচ্ছে…
+
+«{}» non si installa
+“{}” ইনস্টল করা যায় না
+
+Non posso aprire il pacchetto
+প্যাকেজটি খোলা যাচ্ছে না
+
+Un momento.
+এক মুহূর্ত।
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+কিছু প্রয়োজনীয় প্যাকেজ নেই: Debian আর্কাইভে খোঁজা হচ্ছে।
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+{}-এর সূচিতে তার কী-এর কোনো বৈধ স্বাক্ষর নেই: ব্যবহার করা হচ্ছে না
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+{}-এর সূচিতে কোনো বৈধ Debian স্বাক্ষর নেই: ব্যবহার করা হচ্ছে না
+
+l'indice di {} non è firmato: non lo uso
+{}-এর সূচি স্বাক্ষরিত নয়: ব্যবহার করা হচ্ছে না
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+{}-এর সূচির মেয়াদ শেষ (অথবা ঘড়ি এগিয়ে আছে)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+{}-এর প্যাকেজ সূচি স্বাক্ষরিতটির সাথে মেলে না
+
+l'indice di {} è danneggiato
+{}-এর সূচি ক্ষতিগ্রস্ত
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+Debian আর্কাইভের কী নেই (debian-archive-keyring): ডাউনলোড যাচাই করা যাচ্ছে না
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+“{}”-এর “{}” দরকার, যা সিস্টেমে বা Debian আর্কাইভে কোথাও নেই।
+
+, che è installato
+, যা ইনস্টল করা আছে
+
+non va d'accordo con
+সংঘাত করে
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+“{}” {} “{}”{}: এর জায়গা করতে আমি প্যাকেজ সরাব না।
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+“{}”-এর নতুন সংস্করণ দরকার, কিন্তু “{}”-এর ইনস্টল করা সংস্করণটি ({}) দরকার।
+
+«{}» è per un altro tipo di processore ({}).
+“{}” অন্য ধরনের প্রসেসরের ({}) জন্য।
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+“{}” একটি ভার্চুয়াল প্যাকেজ: কয়েকটি প্যাকেজ এটি দেয়, একটি বাছুন
+
+«{}» non c'è nell'archivio di Debian
+“{}” Debian আর্কাইভে নেই
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+সূচিতে “{}”-এর কোনো SHA-256 যোগফল নেই: ডাউনলোড করা হচ্ছে না
+
+«{}» scaricato non corrisponde all'indice firmato
+ডাউনলোড করা “{}” স্বাক্ষরিত সূচির সাথে মেলে না
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+ডাউনলোড করা প্যাকেজ সংরক্ষণ করা যাচ্ছে না (জায়গা শেষ?)
+
+Immagini
+ছবি
+
+Anteprima
+প্রিভিউ
+
+Pagine web
+ওয়েব পৃষ্ঠা
+
+Editor di testo
+টেক্সট এডিটর
+
+Apri con Anteprima
+প্রিভিউ দিয়ে খুলুন
+
+Apri con Paint
+Paint দিয়ে খুলুন
+
+Apri con Editor di testo
+টেক্সট এডিটর দিয়ে খুলুন
+
+Virtuale
+ভার্চুয়াল
+
+Nessuna
+কিছু না
+
+Gestione disco
+ডিস্ক ব্যবস্থাপনা
+
+Dischi
+ডিস্ক
+
+Nessun disco
+কোনো ডিস্ক নেই
+
+{} · {} · liberi {} su {}
+{} · {} · {} খালি, মোট {}
+
+Espelli
+বের করুন
+
+Sconosciuta
+অজানা
+
+{} · non montata
+{} · মাউন্ট করা নেই
+
+{}: non espulso ({})
+{}: বের করা হয়নি ({})
+
+Faccine
+স্মাইলি
+
+Persone
+মানুষ
+
+Cuori
+হৃদয়
+
+Natura
+প্রকৃতি
+
+Cibo
+খাবার
+
+Attività
+কার্যকলাপ
+
+Viaggi
+ভ্রমণ
+
+Oggetti
+বস্তু
+
+Simboli
+প্রতীক
+
+Le emoji che scegli compaiono qui
+আপনার বাছা ইমোজি এখানে দেখা যায়
+
+Niente negli appunti
+ক্লিপবোর্ডে কিছু নেই
+
+Quello che copi resta qui finché non spegni
+আপনি যা কপি করেন তা বন্ধ না করা পর্যন্ত এখানে থাকে
+
+Emoji e appunti
+ইমোজি ও ক্লিপবোর্ড
+
+Appunti
+ক্লিপবোর্ড
+
+Cancella tutto
+সব মুছুন
+
+Home
+হোম
+
+Scrivania
+ডেস্কটপ
+
+Documenti
+ডকুমেন্ট
+
+Scaricati
+ডাউনলোড
+
+Musica
+সঙ্গীত
+
+Video
+ভিডিও
+
+Cestino
+ট্র্যাশ
+
+Immagine
+ছবি
+
+Documento di testo
+টেক্সট ডকুমেন্ট
+
+Archivio
+আর্কাইভ
+
+Codice sorgente
+সোর্স কোড
+
+Applicazione
+অ্যাপ্লিকেশন
+
+Cartella
+ফোল্ডার
+
+Non si può spostare nel Cestino: {}
+ট্র্যাশে সরানো যাচ্ছে না: {}
+
+Non si può eliminare: {}
+মোছা যাচ্ছে না: {}
+
+Nuova cartella
+নতুন ফোল্ডার
+
+Nuova cartella {}
+নতুন ফোল্ডার {}
+
+Non si può creare: {}
+তৈরি করা যাচ্ছে না: {}
+
+Il file è vuoto
+ফাইলটি খালি
+
+Ovunque
+সবখানে
+
+Nessun risultato
+কোনো ফল নেই
+
+Cerca nei file
+ফাইল খুঁজুন
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+নাম দিয়ে, শুধু আদ্যক্ষর বা টাইপো থাকলেও। উদ্ধৃতি চিহ্নে, হুবহু শব্দ। টেক্সট ফাইল ভেতরের লেখা দিয়েও।
+
+Nulla si chiama così o lo dice, in nessun disco.
+কোনো ডিস্কে এই নামের বা এটি লেখা কিছু নেই।
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+“{}”-এ এই নামের বা এটি লেখা কিছু নেই। সবখানে খুঁজে দেখুন।
+
+Progetti
+প্রজেক্ট
+
+Nuova scheda
+নতুন ট্যাব
+
+Chiudi la scheda
+ট্যাব বন্ধ করুন
+
+Rinomina
+নাম বদলান
+
+Sposta nel cestino
+ট্র্যাশে সরান
+
+Seleziona tutto
+সব নির্বাচন করুন
+
+Cerca
+খুঁজুন
+
+Vai
+যান
+
+Cartella superiore
+ধারণকারী ফোল্ডার
+
+Scheda successiva
+পরের ট্যাব
+
+Risorse
+স্থান
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+আপনি যা মোছেন তা ট্র্যাশ খালি না করা পর্যন্ত এখানে থাকে।
+
+Il cestino è vuoto
+ট্র্যাশ খালি
+
+Trascina qui i file da copiare.
+কপি করতে ফাইল এখানে টেনে আনুন।
+
+La cartella è vuota
+ফোল্ডারটি খালি
+
+Elimina definitivamente
+স্থায়ীভাবে মুছুন
+
+Sposta nel Cestino
+ট্র্যাশে সরান
+
+Apri in una nuova scheda
+নতুন ট্যাবে খুলুন
+
+Mostra nella cartella
+ফোল্ডারে দেখান
+
+Svuota il Cestino
+ট্র্যাশ খালি করুন
+
+Tutti i tipi
+সব ধরন
+
+Cartelle
+ফোল্ডার
+
+Archivi
+আর্কাইভ
+
+Codice
+কোড
+
+Processi
+প্রসেস
+
+Rete
+নেটওয়ার্ক
+
+Disco
+ডিস্ক
+
+App
+অ্যাপ
+
+Programmi
+প্রোগ্রাম
+
+Termina
+শেষ করুন
+
+ (nel dock)
+ (ডকে)
+
+Niente si chiama «{}».
+“{}” নামের কিছু নেই।
+
+Nessun processo
+কোনো প্রসেস নেই
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · মেমরি {} / {} · নেটওয়ার্ক {}/s · ডিস্ক {}/s · চালু {} ঘণ্টা {} মিনিট
+
+Utilizzo
+ব্যবহার
+
+Del sistema
+সিস্টেম
+
+Cambi di contesto
+কনটেক্সট সুইচ
+
+Dei programmi
+প্রোগ্রাম
+
+Di justOS
+justOS
+
+Ne usa di più
+সবচেয়ে বেশি ব্যবহার করে
+
+Nessuna scheda di rete
+কোনো নেটওয়ার্ক অ্যাডাপ্টার নেই
+
+1 scheda di rete
+1টি নেটওয়ার্ক অ্যাডাপ্টার
+
+{} schede di rete
+{}টি নেটওয়ার্ক অ্যাডাপ্টার
+
+Ricevuti
+গৃহীত
+
+Inviati
+পাঠানো
+
+Stato
+অবস্থা
+
+Connessa
+সংযুক্ত
+
+Non connessa
+সংযুক্ত নয়
+
+Indirizzo fisico
+ফিজিক্যাল ঠিকানা
+
+Letti
+পড়া
+
+Scritti
+লেখা
+
+Lettura
+পড়া হচ্ছে
+
+Scrittura
+লেখা হচ্ছে
+
+Cache
+ক্যাশে
+
+Spazio in tutto
+মোট জায়গা
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+প্রোগ্রামটি সঙ্গে সঙ্গে বন্ধ হবে: সংরক্ষণ না করা সবকিছু হারিয়ে যাবে।
+
+Processo
+প্রসেস
+
+Passa all'app
+অ্যাপে যান
+
+Chiudi la finestra
+উইন্ডো বন্ধ করুন
+
+Termina il programma
+প্রোগ্রাম শেষ করুন
+
+Nascondi i thread
+থ্রেড লুকান
+
+Mostra i thread
+থ্রেড দেখান
+
+La mia musica
+আমার সঙ্গীত
+
+Suoni di justOS
+justOS সাউন্ড
+
+Tutti i brani
+সব গান
+
+Preferiti
+পছন্দের
+
+Nessuna scheda audio: collegane una per ascoltare
+কোনো সাউন্ড কার্ড নেই: শুনতে একটি লাগান
+
+Libreria
+লাইব্রেরি
+
+In riproduzione
+এখন বাজছে
+
+Riproduci
+চালান
+
+Casuale
+শাফল
+
+Cerca un brano
+গান খুঁজুন
+
+Nessun brano
+কোনো গান নেই
+
+Nessun preferito
+কোনো পছন্দের গান নেই
+
+Premi il cuore accanto a un brano (o L).
+গানের পাশের হার্টে চাপুন (বা L)।
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+আপনার MP3, FLAC বা WAV ফাইল Music ফোল্ডারে রাখুন।
+
+Scegli un brano
+একটি গান বাছুন
+
+Controlli
+নিয়ন্ত্রণ
+
+Riproduci o metti in pausa
+চালান বা থামান
+
+Brano successivo
+পরের গান
+
+Brano precedente
+আগের গান
+
+Avanti di 10 secondi
+10 সেকেন্ড সামনে
+
+Indietro di 10 secondi
+10 সেকেন্ড পেছনে
+
+Alza il volume
+ভলিউম বাড়ান
+
+Abbassa il volume
+ভলিউম কমান
+
+Brano
+গান
+
+Aggiungi ai preferiti
+পছন্দে যোগ করুন
+
+Nuova nota
+নতুন নোট
+
+Nessun altro testo
+আর কোনো লেখা নেই
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Notes-এ স্বাগতম\n\nএখানে আপনার ভাবনা লিখুন: প্রথম লাইনটি শিরোনাম হয়ে যায় এবং সবকিছু নিজে থেকেই সংরক্ষিত হয়।\n\nকিছু শর্টকাট:\n• Ctrl+N নতুন নোট\n• Ctrl+F সব নোটে খোঁজা\n• Ctrl+L বুলেট তালিকা বানায়\n• Ctrl+P নোট উপরে পিন করে\n
+
+Scrivi una nota…
+একটি নোট লিখুন…
+
+Fissate
+পিন করা
+
+Prima
+আগের
+
+Nota
+নোট
+
+Cerca nelle note
+নোট খুঁজুন
+
+Nessuna nota
+কোনো নোট নেই
+
+Premi Nuova nota per cominciare.
+শুরু করতে নতুন নোট চাপুন।
+
+Nessuna nota aperta
+কোনো নোট খোলা নেই
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+বাঁ দিকে একটি বাছুন, বা শুধু টাইপ করুন: নোট নিজে থেকেই তৈরি হবে।
+
+Nota fissata
+পিন করা নোট
+
+Ultima modifica
+শেষ সম্পাদনা
+
+Salvata
+সংরক্ষিত
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+নোটটি ট্র্যাশে যায়: সেখান থেকে ফেরানো যায়।
+
+Fissa in alto
+উপরে পিন করুন
+
+Elimina la nota
+নোট মুছুন
+
+Taglia
+কাটুন
+
+Copia
+কপি
+
+Elenco puntato
+বুলেট তালিকা
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+পেন্সিল
+
+Pennello
+ব্রাশ
+
+Evidenziatore
+হাইলাইটার
+
+Gomma
+ইরেজার
+
+Riempimento
+ভরাট
+
+Linea
+রেখা
+
+Rettangolo
+আয়তক্ষেত্র
+
+Ellisse
+উপবৃত্ত
+
+Contagocce
+আইড্রপার
+
+Impossibile aprire l'immagine
+ছবিটি খোলা যাচ্ছে না
+
+Non salvato: {}
+সংরক্ষিত হয়নি: {}
+
+Senza titolo
+শিরোনামহীন
+
+Nuovo
+নতুন
+
+Apri…
+খুলুন…
+
+Salva con nome…
+অন্য নামে সংরক্ষণ…
+
+Tutte le foto
+সব ফটো
+
+Preferite
+পছন্দের
+
+Le mie immagini
+আমার ছবি
+
+Sfondi
+ওয়ালপেপার
+
+È lo sfondo ora
+এটি এখন ওয়ালপেপার
+
+Sfondo
+ওয়ালপেপার
+
+Piccole
+ছোট
+
+Medie
+মাঝারি
+
+Grandi
+বড়
+
+Nessuna preferita
+কোনো পছন্দের ছবি নেই
+
+Apri una foto e premi il cuore (o F).
+একটি ফটো খুলে হার্টে চাপুন (বা F)।
+
+Nessuno sfondo
+কোনো ওয়ালপেপার নেই
+
+Gli sfondi di sistema non ci sono.
+সিস্টেমের ওয়ালপেপারগুলো নেই।
+
+Nessuna foto
+কোনো ফটো নেই
+
+{} di {}
+{} / {}
+
+Immagine non leggibile
+অপাঠযোগ্য ছবি
+
+Il file è rovinato o è troppo grande.
+ফাইলটি ক্ষতিগ্রস্ত বা খুব বড়।
+
+Tipo
+ধরন
+
+Pixel
+পিক্সেল
+
+Dimensione
+আকার
+
+Modificata
+পরিবর্তিত
+
+Dove
+কোথায়
+
+Dettagli
+বিস্তারিত
+
+Miniature più grandi
+বড় থাম্বনেইল
+
+Miniature più piccole
+ছোট থাম্বনেইল
+
+Aggiungi alle preferite
+পছন্দে যোগ করুন
+
+Informazioni
+তথ্য
+
+Chiudi la foto
+ফটো বন্ধ করুন
+
+Salva come
+অন্য নামে সংরক্ষণ
+
+Nome del file
+ফাইলের নাম
+
+Nessun file
+কোনো ফাইল নেই
+
+{}: salva
+{}: সংরক্ষণ করুন
+
+{}: apri
+{}: খুলুন
+
+Mai
+কখনো না
+
+Auto
+অটো
+
+Automatica
+স্বয়ংক্রিয়
+
+Non riuscito: {}
+ব্যর্থ: {}
+
+Il tuo nome
+আপনার নাম
+
+Nome del dispositivo
+ডিভাইসের নাম
+
+Configurazione iniziale
+প্রাথমিক সেটআপ
+
+Risoluzione
+রেজোলিউশন
+
+Fuso orario
+সময় অঞ্চল
+
+Indirizzo automatico
+স্বয়ংক্রিয় ঠিকানা
+
+Disposizione
+বিন্যাস
+
+Duplica
+মিরর
+
+Dimensione interfaccia
+ইন্টারফেসের আকার
+
+Disposizione dei tasti
+কীবোর্ড লেআউট
+
+Generale
+সাধারণ
+
+Aspetto
+চেহারা
+
+Suono
+সাউন্ড
+
+Tastiera
+কীবোর্ড
+
+Data e ora
+তারিখ ও সময়
+
+Blocco e password
+লক ও পাসওয়ার্ড
+
+Accessibilità
+অ্যাক্সেসিবিলিটি
+
+App predefinite
+ডিফল্ট অ্যাপ
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+তারহীন কীবোর্ড ও মাউস। ডিভাইসটিকে পেয়ারিং মোডে রেখে খুঁজুন (সাধারণত একটি বোতাম চেপে ধরে)।
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+আপনি অনুমতি না দেওয়া পর্যন্ত অ্যাপের কোনো অনুমতি থাকে না: প্রথমবার দরকার হলে তারা আপনাকে জিজ্ঞাসা করে। এখানে আপনি মত বদলাতে পারেন।
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+নেটওয়ার্ক থাকলে সময় নিজে থেকেই ঠিক থাকে, ডেলাইট সেভিং বদলালেও।
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+স্ক্রিন ভালোভাবে দেখতে এবং বাস্তব কীবোর্ড ছাড়া justOS ব্যবহার করতে।
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+আপডেট justOS-এর অন্য কপিতে লেখা হয়: রিস্টার্ট না করা পর্যন্ত ব্যবহৃতটি যেমন আছে তেমনই থাকে, আর নতুনটি চালু না হলে নিজে থেকেই আগেরটিতে ফিরে যায়।
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+ডাবল ক্লিকে প্রতিটি ফাইল ধরন যে অ্যাপ খোলে। শুধু একবারের জন্য: Files-এ ডান ক্লিক › যা দিয়ে খুলবেন।
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+আপনি যেসব নেটওয়ার্কে যোগ দেন তাদের পাসওয়ার্ড এই কম্পিউটারেই থাকে, যেখানে অ্যাপ পৌঁছাতে পারে না। সংযোগ না থাকলে justOS নিজেই সবচেয়ে শক্তিশালী পরিচিত নেটওয়ার্কে যোগ দেয়।
+
+Collega
+সংযোগ করুন
+
+Scollega
+সংযোগ বিচ্ছিন্ন করুন
+
+Neutro
+নিরপেক্ষ
+
+Turchese
+ফিরোজা
+
+Arancione
+কমলা
+
+Rosa
+গোলাপি
+
+Consentito
+অনুমোদিত
+
+Negato una volta: lo chiederà ancora una volta
+একবার প্রত্যাখ্যাত: আর একবার জিজ্ঞাসা করবে
+
+Negato
+প্রত্যাখ্যাত
+
+Non ancora chiesto: lo chiederà quando serve
+এখনও জিজ্ঞাসা করা হয়নি: দরকার হলে করবে
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+এই কম্পিউটারে থাকলেও justOS-এ এখনও এর ড্রাইভার নেই।
+
+{} a {} · in attesa di un indirizzo
+{} থেকে {} · ঠিকানার অপেক্ষায়
+
+Ricerca delle reti…
+নেটওয়ার্ক খোঁজা হচ্ছে…
+
+Rete conosciuta
+পরিচিত নেটওয়ার্ক
+
+Dal router: {}/{}
+রাউটার থেকে: {}/{}
+
+Lo chiede al router appena c'è la rete
+নেটওয়ার্ক পাওয়া মাত্র রাউটারের কাছে চায়
+
+Scritto a mano qui sotto
+নিচে হাতে লেখা
+
+Con il prefisso: 192.168.1.50/24
+প্রিফিক্সসহ: 192.168.1.50/24
+
+Il router della rete
+নেটওয়ার্কের রাউটার
+
+Vuoto: il router
+খালি: রাউটার
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+অবৈধ ঠিকানা: যেমন 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+লেখা ঠিকানার সাথে মানায় না
+
+Indirizzo salvato
+ঠিকানা সংরক্ষিত
+
+Come ti saluta justOS
+justOS আপনাকে কীভাবে সম্ভাষণ করে
+
+La rifai al prossimo avvio
+পরের চালুতে আবার চালান
+
+Versione
+সংস্করণ
+
+Tema
+থিম
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+উইন্ডো, ডক ও বার। স্বয়ংক্রিয়: সকাল 7টা থেকে সন্ধ্যা 7টা পর্যন্ত হালকা
+
+Colore d'accento
+অ্যাকসেন্ট রং
+
+Pulsanti, interruttori e ciò che è selezionato
+বোতাম, সুইচ ও নির্বাচিত জিনিস
+
+Barra
+বার
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+লুকায়: উইন্ডোর নিচে সরে যায়; পয়েন্টার নিচে গেলে ফিরে আসে
+
+Dietro le finestre e nella schermata di blocco
+উইন্ডোর পেছনে ও লক স্ক্রিনে
+
+Scelta dal firmware: nessun driver video la può cambiare.
+ফার্মওয়্যারের বাছা: কোনো ভিডিও ড্রাইভার এটি বদলাতে পারে না।
+
+Testo e finestre più grandi
+বড় লেখা ও উইন্ডো
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125%-এর জন্য অন্তত 1000 × 750 স্ক্রিন দরকার
+
+Fluidità
+মসৃণতা
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+প্রতি সেকেন্ডে সর্বোচ্চ ফ্রেম (স্বয়ংক্রিয়: {} Hz)
+
+Tutti mostrano la stessa scrivania
+সবগুলো একই ডেস্কটপ দেখায়
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+প্রধান করতে একটি মনিটরে ট্যাপ করুন: ঘড়ি ও ডক সেখানে থাকে
+
+Il monitor a sinistra passa a destra
+বাঁ দিকের মনিটর ডানে যায়
+
+Tutti i monitor mostrano la stessa cosa
+সব মনিটর একই জিনিস দেখায়
+
+Volume
+ভলিউম
+
+Suono di prova
+পরীক্ষামূলক শব্দ
+
+Un breve tono al volume scelto
+বাছা ভলিউমে একটি ছোট সুর
+
+Suono all'avvio
+স্টার্টআপ শব্দ
+
+Quando compare la scrivania
+ডেস্কটপ দেখা দিলে
+
+Scheda audio
+সাউন্ড কার্ড
+
+Volume e suoni compaiono quando ce n'è una.
+একটি থাকলে ভলিউম ও শব্দ দেখা যায়।
+
+Questa foto non si può modificare
+এই ফটো সম্পাদনা করা যায় না
+
+Gli sfondi di sistema non si eliminano
+সিস্টেমের ওয়ালপেপার মোছা যায় না
+
+Nel Cestino
+ট্র্যাশে সরানো হয়েছে
+
+Copia salvata
+কপি সংরক্ষিত
+
+Libero
+মুক্ত আকৃতি
+
+Luce
+আলো
+
+Contrasto
+কনট্রাস্ট
+
+Calore
+উষ্ণতা
+
+Salva una copia
+কপি সংরক্ষণ করুন
+
+manca la memoria
+যথেষ্ট মেমরি নেই
+
+Manca la memoria
+যথেষ্ট মেমরি নেই
+
+Ruota e specchia
+ঘোরান ও উল্টান
+
+Ritaglia
+ক্রপ
+
+Ripristina
+রিসেট
+
+la foto non si legge
+ফটো পড়া যাচ্ছে না
+
+la foto è cambiata nel frattempo
+ইতিমধ্যে ফটোটি বদলে গেছে
+
+modificata
+সম্পাদিত
+
+Riduci movimento
+মোশন কমান
+
+Finestre e barra cambiano subito, senza animazioni
+উইন্ডো ও বার অ্যানিমেশন ছাড়াই সঙ্গে সঙ্গে বদলায়
+
+Contrasto elevato
+উচ্চ কনট্রাস্ট
+
+Finestre opache, testo e bordi più netti
+অস্বচ্ছ উইন্ডো, আরও স্পষ্ট লেখা ও বর্ডার
+
+Segue il puntatore. Anche con Just + e Just -
+পয়েন্টার অনুসরণ করে। Just + ও Just - দিয়েও
+
+Scrivi con il mouse o con il tocco
+মাউস বা স্পর্শে টাইপ করুন
+
+Cerca se c'è una versione nuova di justOS
+justOS-এর নতুন সংস্করণ খুঁজুন
+
+Chiedo l'ultima versione
+সর্বশেষ সংস্করণ জানতে চাওয়া হচ্ছে
+
+La {} è l'ultima versione
+সংস্করণ {} সর্বশেষ
+
+justOS {} è pronto da installare
+justOS {} ইনস্টলের জন্য প্রস্তুত
+
+justOS {} è nelle release su GitHub
+justOS {} GitHub-এর রিলিজে আছে
+
+{}%, accanto a questo sistema
+{}%, এই সিস্টেমের পাশে
+
+justOS {} parte al prossimo riavvio
+পরের রিস্টার্টে justOS {} চালু হবে
+
+Le app del Negozio sono aggiornate
+স্টোরের অ্যাপ হালনাগাদ আছে
+
+1 app da aggiornare
+1টি অ্যাপ আপডেট বাকি
+
+{} app da aggiornare
+{}টি অ্যাপ আপডেট বাকি
+
+Copia in uso
+ব্যবহৃত কপি
+
+Quella che parte adesso
+যেটি এখন চালু হয়
+
+L'altra copia
+অন্য কপি
+
+Per tornare indietro: Info sistema › Aggiornamenti
+ফিরে যেতে: এই কম্পিউটার সম্পর্কে › আপডেট
+
+Firefox si installa dal Negozio
+Firefox স্টোর থেকে ইনস্টল হয়
+
+Si aprono con un doppio clic in File
+Files-এ ডাবল ক্লিকে খোলে
+
+Le lettere e i simboli dei tasti
+কী-গুলোর অক্ষর ও প্রতীক
+
+Presa dalla rete
+নেটওয়ার্ক থেকে
+
+Dalla rete, appena c'è la connessione
+সংযোগ পাওয়া মাত্র নেটওয়ার্ক থেকে
+
+Dall'orologio del computer
+কম্পিউটারের ঘড়ি থেকে
+
+Ora automatica
+স্বয়ংক্রিয়ভাবে সময় ঠিক করুন
+
+Con l'ora legale dove c'è
+যেখানে প্রযোজ্য ডেলাইট সেভিংসহ
+
+Orologio del computer in UTC
+কম্পিউটারের ঘড়ি UTC-তে
+
+Lascialo spento se sul computer c'è anche Windows
+এই কম্পিউটারে Windows-ও থাকলে বন্ধ রাখুন
+
+Chiesta per sbloccare il computer
+কম্পিউটার আনলক করতে চাওয়া হয়
+
+Nessuna: il computer si sblocca senza
+কোনোটি নয়: কম্পিউটার পাসওয়ার্ড ছাড়াই আনলক হয়
+
+Blocca dopo
+লক হবে
+
+Senza usare il computer
+কম্পিউটার ব্যবহার না করলে
+
+Compare qui quando justOS ne trova uno.
+justOS একটি খুঁজে পেলে এখানে দেখা যায়।
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+কয়েক সেকেন্ডের জন্য: কীবোর্ড, মাউস ও কাছের অন্য ডিভাইস
+
+Cerca dispositivi
+ডিভাইস খুঁজুন
+
+non associato
+পেয়ার করা নয়
+
+Nessuna app ha ancora chiesto qualcosa.
+কোনো অ্যাপ এখনও কিছু চায়নি।
+
+Quando un'app lo chiederà, la troverai qui.
+কোনো অ্যাপ চাইলে এখানে পাবেন।
+
+Tutti i permessi
+সব অনুমতি
+
+Nessuna app l'ha chiesto
+কোনো অ্যাপ এটি চায়নি
+
+{} app, non ancora chiesto
+{}টি অ্যাপ, এখনও জিজ্ঞাসা করা হয়নি
+
+Scuro
+গাঢ়
+
+Chiaro
+হালকা
+
+Automatico
+স্বয়ংক্রিয়
+
+Sempre visibile
+সবসময় দৃশ্যমান
+
+Si nasconde
+লুকায়
+
+Spenta
+বন্ধ
+
+Prova
+পরীক্ষা
+
+Chiedi di nuovo
+আবার জিজ্ঞাসা করুন
+
+Indietro
+পিছনে
+
+Apri il Negozio
+স্টোর খুলুন
+
+Scambia
+অদলবদল
+
+Disconnetti
+সংযোগ বিচ্ছিন্ন করুন
+
+Connetti
+সংযোগ করুন
+
+Risultati per “{}”
+“{}”-এর ফলাফল
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+যেসব অ্যাপ {} চাইতে পারে। বন্ধ থাকলে: প্রত্যাখ্যাত, আর কোনো প্রশ্ন নয়।
+
+Imposta
+সেট করুন
+
+Nuova password
+নতুন পাসওয়ার্ড
+
+Togli
+সরান
+
+Usa
+ব্যবহার করুন
+
+Password della rete
+নেটওয়ার্ক পাসওয়ার্ড
+
+Principale
+প্রধান
+
+Non si può cambiare ora
+এখন বদলানো যায় না
+
+Password tolta
+পাসওয়ার্ড সরানো হয়েছে
+
+Password impostata
+পাসওয়ার্ড সেট হয়েছে
+
+Nome salvato
+নাম সংরক্ষিত
+
+Al prossimo avvio
+পরের চালুতে
+
+Monitor principale cambiato
+প্রধান মনিটর বদলেছে
+
+Monitor scambiati
+মনিটর অদলবদল হয়েছে
+
+Monitor affiancati
+মনিটর পাশাপাশি
+
+Monitor duplicati
+মনিটর মিরর করা
+
+Risoluzione non disponibile
+রেজোলিউশন উপলব্ধ নয়
+
+Dimensione non disponibile
+আকার উপলব্ধ নয়
+
+Di nuovo dal router
+আবার রাউটার থেকে
+
+Fuso orario cambiato
+সময় অঞ্চল বদলেছে
+
+Tastiera cambiata
+কীবোর্ড বদলেছে
+
+Bluetooth spento
+ব্লুটুথ বন্ধ
+
+Bluetooth acceso
+ব্লুটুথ চালু
+
+Nessun dispositivo trovato
+কোনো ডিভাইস পাওয়া যায়নি
+
+Trovato un dispositivo
+একটি ডিভাইস পাওয়া গেছে
+
+Associato e collegato
+পেয়ার ও সংযুক্ত
+
+Collegato
+সংযুক্ত
+
+Scollegato
+সংযোগ বিচ্ছিন্ন
+
+Dimenticato: per usarlo di nuovo va associato
+ভুলে যাওয়া হয়েছে: ব্যবহার করতে আবার পেয়ার করুন
+
+Sezione precedente
+আগের বিভাগ
+
+Sezione successiva
+পরের বিভাগ
+
+Risoluzione dello schermo
+স্ক্রিন রেজোলিউশন
+
+Blocco automatico
+স্বয়ংক্রিয় লক
+
+Processi e uso del processore
+প্রসেস ও প্রসেসরের ব্যবহার
+
+App e aggiornamenti
+অ্যাপ ও আপডেট
+
+File eliminati
+মোছা ফাইল
+
+Calcolo
+হিসাব
+
+Invio per copiarlo
+কপি করতে Enter
+
+App di justOS
+justOS অ্যাপ
+
+Inizio
+হোম
+
+Contenuto
+বিষয়বস্তু
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+মাইক্রোফোনের অনুমতি নেই: Settings › Privacy-তে বদলান
+
+Nessun microfono collegato: si registra silenzio
+কোনো মাইক্রোফোন সংযুক্ত নেই: নীরবতা রেকর্ড হচ্ছে
+
+Non si sente: {}
+বাজানো যাচ্ছে না: {}
+
+Impossibile leggere la registrazione
+রেকর্ডিং পড়া যাচ্ছে না
+
+Registrazioni
+রেকর্ডিং
+
+Nessuna registrazione
+কোনো রেকর্ডিং নেই
+
+Premi il tasto rosso per cominciare.
+শুরু করতে লাল বোতামটি চাপুন।
+
+Usare il microfono?
+মাইক্রোফোন ব্যবহার করবেন?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+সাউন্ড রেকর্ডার শুধু বোতাম চেপে ধরে রাখলেই মাইক্রোফোন থেকে রেকর্ড করে।
+
+Interrompi
+থামান
+
+Registra
+রেকর্ড
+
+Senza il microfono non si registra
+মাইক্রোফোন ছাড়া রেকর্ড করা যায় না
+
+Programmati
+নির্ধারিত
+
+Contrassegnati
+ফ্ল্যাগ করা
+
+Completati
+সম্পন্ন
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+justOS অ্যাপগুলো চেষ্টা করুন\nSettings-এ একটি ওয়ালপেপার বাছুন\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+justOS অ্যাপগুলো চেষ্টা করুন\nSettings-এ একটি ওয়ালপেপার বাছুন\n[x] justOS চালু করুন\n
+
+Le mie liste
+আমার তালিকা
+
+Nome della lista
+তালিকার নাম
+
+Nuova lista
+নতুন তালিকা
+
+Niente da fare
+করার কিছু নেই
+
+1 da fare
+1টি কাজ বাকি
+
+{} da fare
+{}টি কাজ বাকি
+
+Nuovo promemoria (Invio per aggiungerlo)
+নতুন রিমাইন্ডার (যোগ করতে Enter)
+
+Nessuno completato
+কিছু সম্পন্ন হয়নি
+
+Quello che spunti finisce qui.
+যেগুলোতে টিক দেবেন সেগুলো এখানে আসবে।
+
+Niente per oggi
+আজকের জন্য কিছু নেই
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+আজ (বা আগে) যেসব রিমাইন্ডার বাকি তা এখানে থাকে।
+
+Niente in programma
+কিছু নির্ধারিত নেই
+
+Dai un giorno a un promemoria: compare qui.
+রিমাইন্ডারে একটি দিন দিন: এখানে দেখা যাবে।
+
+Nessun contrassegno
+কিছু ফ্ল্যাগ করা নেই
+
+Contrassegna un promemoria con F.
+F দিয়ে রিমাইন্ডার ফ্ল্যাগ করুন।
+
+Niente da fare. Ottimo!
+করার কিছু নেই। দারুণ!
+
+Scrivi sopra per aggiungere un promemoria.
+রিমাইন্ডার যোগ করতে উপরে টাইপ করুন।
+
+Nuovo promemoria
+নতুন রিমাইন্ডার
+
+Contrassegna
+ফ্ল্যাগ
+
+Scadenza
+বাকি তারিখ
+
+Tra una settimana
+এক সপ্তাহে
+
+Scopri
+আবিষ্কার
+
+Installate
+ইনস্টল করা
+
+Tutte
+সব
+
+Risultati
+ফলাফল
+
+In evidenza
+বিশেষ
+
+Tutte le app
+সব অ্যাপ
+
+Nessuna app installata dal Negozio
+স্টোর থেকে কোনো অ্যাপ ইনস্টল করা নেই
+
+Nessuna app
+কোনো অ্যাপ নেই
+
+Cerca «{}» su GitHub
+GitHub-এ “{}” খুঁজুন
+
+Aggiorno il catalogo…
+ক্যাটালগ আপডেট হচ্ছে…
+
+Ottieni
+নিন
+
+La trovi tra le applicazioni.
+এটি অ্যাপ্লিকেশনগুলোর মধ্যে পাবেন।
+
+Si usa nel Terminale.
+এটি টার্মিনালে ব্যবহার হয়।
+
+Installazione non riuscita: {}
+ইনস্টলেশন ব্যর্থ: {}
+
+Serve una connessione a internet.
+ইন্টারনেট সংযোগ দরকার।
+
+Controlla ora
+এখনই দেখুন
+
+Aggiorna tutte
+সব আপডেট করুন
+
+Aggiorna le app automaticamente
+অ্যাপ স্বয়ংক্রিয়ভাবে আপডেট করুন
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+প্রতি ছয় ঘণ্টায়; খোলা অ্যাপ বন্ধ করলে আপডেট হয়
+
+Le tue app sono aggiornate
+আপনার অ্যাপ হালনাগাদ আছে
+
+Chiede anche: {}
+আরও চায়: {}
+
+Si installa quando chiudi l'app
+অ্যাপ বন্ধ করলে ইনস্টল হয়
+
+Scaricato
+ডাউনলোড করা
+
+Aggiornata
+আপডেট হয়েছে
+
+Puoi installarla di nuovo quando vuoi.
+যখন ইচ্ছা আবার ইনস্টল করতে পারবেন।
+
+Non si è potuta rimuovere: {}
+সরানো যায়নি: {}
+
+Cerco su GitHub…
+GitHub-এ খোঁজা হচ্ছে…
+
+GitHub non risponde
+GitHub সাড়া দিচ্ছে না
+
+«{}» su GitHub
+GitHub-এ “{}”
+
+Nessun progetto trovato
+কোনো প্রজেক্ট পাওয়া যায়নি
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+এই রিলিজে justOS-এর জন্য কোনো সংস্করণ নেই (স্ট্যাটিক Linux, Windows x64 বা Android)।
+
+app per justOS
+justOS-এর জন্য অ্যাপ
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+GitHub অ্যাপ justOS যাচাই করে না: শুধু বিশ্বস্ত প্রজেক্ট ইনস্টল করুন।
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+কোনো প্রজেক্টের লিংক পেস্ট করুন: justOS সঠিক সংস্করণ খুঁজে ইনস্টল করবেন কিনা জিজ্ঞাসা করে।
+
+Incolla un link con Ctrl+V
+Ctrl+V দিয়ে একটি লিংক পেস্ট করুন
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+রিলিজ ফাইলে (স্ট্যাটিক) Linux প্রোগ্রাম, Windows x64 প্রোগ্রাম বা Android অ্যাপ থাকা দরকার।
+
+Questo non sembra un link di GitHub
+এটি GitHub লিংকের মতো দেখাচ্ছে না
+
+Un link è fatto così: github.com/autore/progetto
+লিংক দেখতে এমন: github.com/author/project
+
+Cerco una versione di {} per justOS…
+justOS-এর জন্য {}-এর সংস্করণ খোঁজা হচ্ছে…
+
+{} non ha ancora pubblicato release.
+{} এখনও কোনো রিলিজ প্রকাশ করেনি।
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+{}-এর কোনো রিলিজে (সর্বশেষ {}) স্ট্যাটিক Linux, Windows x64 বা Android-এর প্রোগ্রাম নেই।
+
+Nessuna versione per justOS
+justOS-এর জন্য কোনো সংস্করণ নেই
+
+Nessuna descrizione
+কোনো বর্ণনা নেই
+
+{} · app per justOS
+{} · justOS-এর জন্য অ্যাপ
+
+È installata.
+এটি ইনস্টল করা আছে।
+
+La sto installando…
+ইনস্টল হচ্ছে…
+
+Altri file di questa versione
+এই সংস্করণের অন্য ফাইল
+
+Rimuovi
+সরান
+
+{} · {} di {}
+{} · {} / {}
+
+Ultima
+সর্বশেষ
+
+Provenienza
+উৎস
+
+Fonte
+সোর্স
+
+Licenza
+লাইসেন্স
+
+Novità
+নতুন কী
+
+Descrizione
+বর্ণনা
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nঅনুমতি: এটি {} চাইতে পারে। প্রথমবার আপনি ঠিক করবেন, আর Settings-এ অ্যাপ গোপনীয়তায় বদলাতে পারবেন।
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nসংস্করণ {} উপলব্ধ (আপনার আছে {})।
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nএটি টার্মিনালে “{}” কমান্ড দিয়ে ব্যবহার হয়।
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nএটি একটি Windows প্রোগ্রাম: justOS এটি winrun দিয়ে চালায়, যা Windows-এর কিছু ফাংশন জানে।
+
+Controlla gli aggiornamenti
+আপডেট খুঁজুন
+
+Categorie
+বিভাগ
+
+Cerca app
+অ্যাপ খুঁজুন
+
+il catalogo non è disponibile ({})
+ক্যাটালগ উপলব্ধ নয় ({})
+
+il catalogo è danneggiato
+ক্যাটালগ ক্ষতিগ্রস্ত
+
+il catalogo è vuoto
+ক্যাটালগ খালি
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+আবার খোঁজার আগে GitHub একটু অপেক্ষা করতে বলছে
+
+GitHub ha mandato una risposta illeggibile
+GitHub অপাঠযোগ্য উত্তর পাঠিয়েছে
+
+la firma dell'indice è illeggibile
+সূচির স্বাক্ষর পড়া যাচ্ছে না
+
+la firma dell'indice non è valida
+সূচির স্বাক্ষর বৈধ নয়
+
+l'indice è illeggibile
+সূচি পড়া যাচ্ছে না
+
+l'indice ({}) è più vecchio di uno già visto ({})
+সূচিটি ({}) আগে দেখাটির ({}) চেয়ে পুরনো
+
+il file scaricato non corrisponde all'indice
+ডাউনলোড করা ফাইল সূচির সাথে মেলে না
+
+l'aggiornamento non è scaricato
+আপডেট ডাউনলোড হয়নি
+
+sto già controllando
+আগে থেকেই পরীক্ষা চলছে
+
+È disponibile una nuova versione di {}.
+{}-এর নতুন সংস্করণ উপলব্ধ।
+
+{} app hanno una nuova versione.
+{}টি অ্যাপের নতুন সংস্করণ আছে।
+
+Aggiornamenti disponibili
+আপডেট উপলব্ধ
+
+{} Apri il Negozio.
+{} স্টোর খুলুন।
+
+nessun aggiornamento per questa app
+এই অ্যাপের কোনো আপডেট নেই
+
+{} è aggiornata
+{} আপডেট হয়েছে
+
+Ora c'è la versione {}.
+এখন সংস্করণ {} ইনস্টল আছে।
+
+Aggiornamento non riuscito
+আপডেট ব্যর্থ
+
+solo il sistema può farlo
+শুধু সিস্টেমই তা করতে পারে
+
+scaricato, aspetta il tuo consenso
+ডাউনলোড করা, আপনার সম্মতির অপেক্ষায়
+
+scaricato, si installa alla chiusura
+ডাউনলোড করা, বন্ধ করলে ইনস্টল হবে
+
+non riuscito: {}
+ব্যর্থ: {}
+
+Altro
+অন্যান্য
+
+Copiato
+কপি হয়েছে
+
+Schermo copiato
+স্ক্রিন কপি হয়েছে
+
+Cerca un comando
+কমান্ড খুঁজুন
+
+Nessun comando trovato
+কোনো কমান্ড পাওয়া যায়নি
+
+Pulisci
+পরিষ্কার
+
+Copia tutto
+সব কপি করুন
+
+Pulisci lo schermo
+স্ক্রিন পরিষ্কার করুন
+
+Interrompi il comando
+কমান্ড থামান
+
+Non si può aprire: {}
+খোলা যাচ্ছে না: {}
+
+File troppo grande (limite: 4 MiB)
+ফাইল খুব বড় (সীমা: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+টেক্সট ফাইল নয় (অবৈধ UTF-8 বা NUL বাইট)
+
+Niente da sostituire
+প্রতিস্থাপনের কিছু নেই
+
+Testo più grande
+বড় লেখা
+
+Testo più piccolo
+ছোট লেখা
+
+Carattere monospaziato
+মনোস্পেস ফন্ট
+
+Numeri di riga
+লাইন নম্বর
+
+Recenti
+সাম্প্রতিক
+
+I file che apri o salvi compaiono qui.
+আপনি যেসব ফাইল খোলেন বা সংরক্ষণ করেন তা এখানে দেখা যায়।
+
+Apri un file…
+একটি ফাইল খুলুন…
+
+Non ancora salvato
+এখনও সংরক্ষিত হয়নি
+
+Vai alla riga (1–{})
+লাইনে যান (1–{})
+
+Trova
+খুঁজুন
+
+Sostituisci con
+প্রতিস্থাপন করুন দিয়ে
+
+Sostituisci
+প্রতিস্থাপন
+
+Modificato
+সম্পাদিত
+
+Salvato
+সংরক্ষিত
+
+Trova successivo
+পরেরটি খুঁজুন
+
+Vai alla riga…
+লাইনে যান…
+
+Ingrandisci il testo
+জুম ইন
+
+Riduci il testo
+জুম আউট
+
+Dimensione normale
+আসল আকার
+
+Il file non c'è più
+ফাইলটি আর নেই
+
+Il testo è stato salvato in Documenti come «{}».
+লেখাটি Documents-এ “{}” নামে সংরক্ষিত হয়েছে।
+
+ · {} di {}
+ · {} / {}
+
+Adatta
+ফিট করুন
+
+Il file è rovinato o in un formato che justOS non legge.
+ফাইলটি ক্ষতিগ্রস্ত বা এমন ফরম্যাটে যা justOS পড়তে পারে না।
+
+Dimensioni
+মাত্রা
+
+Sullo schermo
+স্ক্রিনে
+
+girata di {}°
+{}° ঘোরানো
+
+Peso
+ফাইলের আকার
+
+Adatta alla finestra
+উইন্ডোতে ফিট করুন
+
+Dimensioni reali
+আসল আকার
+
+Ingrandisci
+জুম ইন
+
+Riduci
+জুম আউট
+
+Ruota a destra
+ডানে ঘোরান
+
+Ruota a sinistra
+বাঁয়ে ঘোরান
+
+Immagine precedente
+আগের ছবি
+
+Immagine successiva
+পরের ছবি
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Just কী, বা খুঁজে খুলতে Just+Space
+
+Barra delle applicazioni
+টাস্কবার
+
+Il dock in basso: le app aperte e quelle che tieni
+নিচের ডক: খোলা অ্যাপ ও যেগুলো আপনি রাখেন
+
+Esplora file (Win+E)
+File Explorer (Win+E)
+
+File, con Just+E
+Files, Just+E দিয়ে
+
+Pannello di controllo
+কন্ট্রোল প্যানেল
+
+Impostazioni, con Just+,
+Settings, Just+, দিয়ে
+
+Gestione attività, con gli stessi tasti
+টাস্ক ম্যানেজার, একই কী দিয়ে
+
+Uguali: la finestra dopo, chiudi la finestra
+একই: পরের উইন্ডো, উইন্ডো বন্ধ
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D ডেস্কটপ দেখায়, Just+L লক করে
+
+Visualizzazione attività (Win+Tab)
+টাস্ক ভিউ (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: উইন্ডো ও ডেস্কটপ
+
+Strumento di cattura (Win+Maiusc+S)
+Snipping Tool (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; পুরো স্ক্রিনের জন্য PrtSc
+
+Si aprono con un doppio clic (Wine è già dentro)
+ডাবল ক্লিকে খোলে (Wine বিল্ট-ইন)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32 ও exFAT পড়া ও লেখা যায়
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Settings › অ্যাক্সেসিবিলিটি: ম্যাগনিফায়ার, কনট্রাস্ট, অন-স্ক্রিন কীবোর্ড
+
+Arrivi da Windows?
+Windows থেকে আসছেন?
+
+Ecco dove trovi quello che usavi.
+আপনি যা ব্যবহার করতেন তা কোথায় পাবেন।
+
+Ho capito
+বুঝেছি
+
+non parte: {}
+চালু হচ্ছে না: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot {} দিয়ে শেষ হয়েছে, প্রিফিক্স সম্পূর্ণ: {}
+
+meno di un minuto
+এক মিনিটের কম
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+ক্যামেরা ব্যবহার করতে
+
+Microfono
+মাইক্রোফোন
+
+usare il microfono
+মাইক্রোফোন ব্যবহার করতে
+
+Posizione
+অবস্থান
+
+conoscere la tua posizione
+আপনার অবস্থান জানতে
+
+usare la rete
+নেটওয়ার্ক ব্যবহার করতে
+
+usare il Bluetooth
+ব্লুটুথ ব্যবহার করতে
+
+Cartella {}
+ফোল্ডার {}
+
+accedere al disco {}:
+ডিস্ক {}: ব্যবহার করতে
+
+accedere alla cartella {}
+{} ফোল্ডার ব্যবহার করতে
+
+Consentire a {} di {}?
+{}-কে {} দেবেন?
+
+Potrà scattare foto e registrare video.
+এটি ছবি তুলতে ও ভিডিও রেকর্ড করতে পারবে।
+
+Potrà registrare l'audio.
+এটি অডিও রেকর্ড করতে পারবে।
+
+Potrà sapere dove si trova il computer.
+এটি জানতে পারবে কম্পিউটারটি কোথায়।
+
+Potrà collegarsi a Internet.
+এটি ইন্টারনেটে যুক্ত হতে পারবে।
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+এটি ব্লুটুথ ডিভাইস খুঁজতে, পেয়ার ও সংযুক্ত করতে পারবে।
+
+Potrà mostrarti avvisi sulla scrivania.
+এটি ডেস্কটপে আপনাকে সতর্কবার্তা দেখাতে পারবে।
+
+Potrà leggere e cambiare i file che ci sono.
+এটি সেখানকার ফাইল পড়তে ও বদলাতে পারবে।
+
+Ho capito, cancella questo disco
+বুঝেছি, এই ডিস্ক মুছুন
+
+la chiavetta
+USB স্টিক
+
+dal CD
+CD থেকে
+
+il CD
+CD
+
+dalla scheda di memoria
+মেমরি কার্ড থেকে
+
+la scheda
+কার্ড
+
+da un disco esterno
+একটি বাহ্যিক ডিস্ক থেকে
+
+il disco esterno
+বাহ্যিক ডিস্ক
+
+dal disco esterno
+বাহ্যিক ডিস্ক থেকে
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox আগে থেকেই ইনস্টল করা: প্রতিটি অ্যাপ, ফাইল বা সেটিংয়ের মতো Ctrl+Space দিয়ে খুঁজুন।
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space অ্যাপ, ফাইল ও সেটিংস খোঁজে, আর হিসাবও করে।
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Windows ও Linux অ্যাপ ডাবল ক্লিকে খোলে: Wine আগে থেকেই ইনস্টল করা।
+
+I programmi per Linux si aprono con un doppio clic.
+Linux প্রোগ্রাম ডাবল ক্লিকে খোলে।
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+justOS আপডেট সিস্টেমের দ্বিতীয় স্লটে যায়: নতুন সংস্করণ চালু না হলে কম্পিউটার নিজেই আগেরটিতে ফিরে যায়।
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+স্টোরে 2048 ও Sudoku-র মতো গেম, আর BusyBox ও Lua-র মতো টুল আছে।
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Settings-এ হালকা বা গাঢ় থিম বাছুন।
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 সব উইন্ডো ও ভার্চুয়াল ডেস্কটপ দেখায়।
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L স্ক্রিন লক করে; PrtSc Pictures-এ স্ক্রিনশট রাখে।
+
+Manca meno di un minuto
+এক মিনিটের কম বাকি
+
+Manca circa un minuto
+প্রায় এক মিনিট বাকি
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+“{}” ডিস্কটি বদলে গেছে: দেখে আবার বাছুন।
+
+Il disco «{}» non c'è più.
+“{}” ডিস্কটি আর নেই।
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+“{}” ডিস্কটি বদলে গেছে বা আর নেই: দেখে আবার বাছুন।
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS এখন {} চলছে। এই কম্পিউটারের একটি ডিস্কে ইনস্টল করুন: সেখান থেকে চালু হবে, আরও দ্রুত, আর {} আর লাগবে না।
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+কয়েক মিনিট লাগবে, তারপর {} খুলে রিস্টার্ট করুন।
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+অন্তত {}-এর একটি ডিস্ক দরকার। মোছার আগে আমি জিজ্ঞাসা করব।
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+শুধু চেষ্টা করে দেখতে চাইলে কোনো ডিস্কে হাত দেওয়া হবে না।
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+CD থেকে CD-র সিস্টেম ইনস্টল হয়, Firefox ও Wine ছাড়া।
+
+Scegli il disco
+ডিস্ক বাছুন
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+খালি জায়গা থাকা ডিস্কে যা আছে তার পাশে ইনস্টল করা যায়।
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+আপনার বাছা ডিস্কের সবকিছু মুছে যাবে।
+
+Non trovo dischi su cui installare justOS
+justOS ইনস্টল করার মতো কোনো ডিস্ক পাওয়া যাচ্ছে না
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+justOS যে ডিস্ক থেকে চলছে ({}) সেটি এখানে দেখানো হয় না। অন্য ডিস্ক লাগান: নিজে থেকেই দেখা যাবে।
+
+{} dischi: scorri per vederli tutti
+{}টি ডিস্ক: সব দেখতে স্ক্রল করুন
+
+Come installare justOS?
+justOS কীভাবে ইনস্টল করবেন?
+
+Sul disco «{}» · {} · {}
+“{}” ডিস্কে · {} · {}
+
+Accanto a quello che c'è
+যা আছে তার পাশে
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+কিছুই মুছবে না: justOS ডিস্কের খালি {} জায়গায় বসবে। চালুর সময় কোন সিস্টেম চালু করবেন তা বাছবেন।
+
+Su tutto il disco
+পুরো ডিস্কে
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+ডিস্ক {}: সবকিছু মুছে শুধু justOS থাকবে।
+
+Consigliato
+প্রস্তাবিত
+
+Cancellare questo disco?
+এই ডিস্ক মুছবেন?
+
+Questo disco {}.
+এই ডিস্কটি {}।
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS ডিস্কের {} খালি জায়গায়, নিজের পার্টিশনে বসবে: যা আছে তাতে হাত দেওয়া হবে না। রিস্টার্টে justOS খুলবে; এরপর কম্পিউটার আগের মতোই চালু হবে, আর বুট মেনু থেকে justOS বাছতে হবে (চালুর পরপরই F12, F11 বা Esc)।
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+চালিয়ে গেলে এই ডিস্কের সবকিছু চিরতরে মুছে যাবে: ফাইল, ছবি, প্রোগ্রাম ও অন্য অপারেটিং সিস্টেম। ফেরানো যাবে না।
+
+su «{}» · {}
+“{}”-এ · {}
+
+Passo {} di {}
+ধাপ {} / {}
+
+Lo sapevi?
+আপনি কি জানতেন?
+
+Non spegnere il computer e non togliere {}.
+কম্পিউটার বন্ধ করবেন না এবং {} খুলবেন না।
+
+justOS è installato
+justOS ইনস্টল হয়েছে
+
+il disco
+ডিস্ক
+
+Togli {} e riavvia: si aprirà justOS.
+{} খুলে রিস্টার্ট করুন: justOS খুলবে।
+
+Togli {} e riavvia: il computer partirà da {}.
+{} খুলে রিস্টার্ট করুন: কম্পিউটার {} থেকে চালু হবে।
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+এরপর কম্পিউটার আগের মতোই চালু হবে: justOS চালু করতে বুট মেনুতে এটি বাছুন, যা সাধারণত চালুর পরপরই F12, F11 বা Esc চাপলে খোলে।
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+{} আবার চালু হলে বা justOS না পাওয়া গেলে কম্পিউটারের বুট মেনুতে {} বাছুন: সাধারণত চালুর পরপরই F12, F11 বা Esc চাপলে খোলে।
+
+L'installazione non è riuscita
+ইনস্টলেশন ব্যর্থ হয়েছে
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+ডিস্কে যা ছিল তাতে হাত দেওয়া হয়নি। আবার চেষ্টা করতে পারেন।
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+{} ডিস্কটি আংশিক লেখা হয়েছে: আগের জিনিস হারিয়ে গেছে এবং এই অবস্থায় চালু হবে না। আবার চেষ্টা করতে পারেন।
+
+Sul disco non è stato scritto niente: è com'era prima.
+ডিস্কে কিছু লেখা হয়নি: আগের মতোই আছে।
+
+Cancella e installa
+মুছে ইনস্টল করুন
+
+Avanti
+পরবর্তী
+
+Prova senza installare
+ইনস্টল না করে চেষ্টা করুন
+
+Continua a provare
+চেষ্টা চালিয়ে যান
+
+Preparo il disco
+ডিস্ক প্রস্তুত হচ্ছে
+
+Copio il sistema
+সিস্টেম কপি হচ্ছে
+
+Copio le applicazioni
+অ্যাপ্লিকেশন কপি হচ্ছে
+
+Verifico la copia
+কপি যাচাই হচ্ছে
+
+Ultimi ritocchi
+শেষ ছোঁয়া
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: সেক্টর {} পড়া যাচ্ছে না (ত্রুটি {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: সেক্টর {} লেখা যাচ্ছে না (ত্রুটি {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: ডিস্ক লেখা নিশ্চিত করছে না (ত্রুটি {})
+
+è vuoto
+খালি
+
+contiene dati che justOS non riconosce
+এতে এমন ডেটা আছে যা justOS চেনে না
+
+Windows (cifrato con BitLocker)
+Windows (BitLocker দিয়ে এনক্রিপ্ট করা)
+
+dati di justOS («{}»)
+justOS ডেটা (“{}”)
+
+dati che justOS non riconosce
+justOS-এর অচেনা ডেটা
+
+contiene solo una partizione di avvio
+শুধু একটি বুট পার্টিশন আছে
+
+protetto da scrittura
+লেখা-সুরক্ষিত
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+{}-বাইটের সেক্টর: আপাতত justOS শুধু 512-বাইট সেক্টরের ডিস্কে বসে
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS ডিস্কের {}-এর মধ্যে প্রথম 2.2 TB ব্যবহার করবে
+
+Disco senza nome
+নামহীন ডিস্ক
+
+l'immagine del sistema non ha un'intestazione valida
+সিস্টেম ইমেজের কোনো বৈধ হেডার নেই
+
+l'immagine del sistema è danneggiata
+সিস্টেম ইমেজ ক্ষতিগ্রস্ত
+
+manca {}, che serve all'avvio sicuro
+{} নেই, যা সিকিউর বুটের দরকার
+
+i caricatori del disco di avvio non sono validi
+বুট ডিস্কের লোডার বৈধ নয়
+
+il disco di avvio non ha il caricatore BIOS di justOS
+বুট ডিস্কে justOS BIOS লোডার নেই
+
+la partizione di avvio finisce prima
+বুট পার্টিশন আগেই শেষ হয়ে যায়
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{} নেই: justOS-এর এই কপি নিজেকে ইনস্টল করতে পারে না
+
+{}: i caricatori non sono validi
+{}: লোডারগুলো বৈধ নয়
+
+il caricatore UEFI non è valido
+UEFI লোডার বৈধ নয়
+
+un'installazione è già in corso
+একটি ইনস্টলেশন আগে থেকেই চলছে
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} justOS ইনস্টল করার ডিস্ক নয় (চলমান সিস্টেমের ডিস্ক কখনো হয় না)
+
+{} non si può usare: {}
+{} ব্যবহার করা যায় না: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: ডিস্ক খুব ছোট: অন্তত {} দরকার
+
+la partizione di avvio non ha posto
+বুট পার্টিশনে জায়গা নেই
+
+non riesco a staccare il volume {}: dal disco: {}
+ভলিউম {}: ডিস্ক থেকে আলাদা করা যাচ্ছে না: {}
+
+inizio del disco
+ডিস্কের শুরু
+
+il disco è troppo piccolo
+ডিস্ক খুব ছোট
+
+partizione di avvio
+বুট পার্টিশন
+
+controllo della partizione di avvio
+বুট পার্টিশন যাচাই হচ্ছে
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+ফিরে পড়া BIOS লোডার মেলে না: ডিস্কে সমস্যা আছে
+
+volume di sistema
+সিস্টেম ভলিউম
+
+il volume scritto non si rilegge
+লেখা ভলিউম ফিরে পড়া যাচ্ছে না
+
+{}: riletto non è una cartella
+{}: ফিরে পড়লে এটি ফোল্ডার নয়
+
+{}: il collegamento riletto non corrisponde
+{}: ফিরে পড়া লিংক মেলে না
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: ডিস্ক থেকে ফিরে পড়া ফাইল মেলে না: ডিস্কে সমস্যা আছে
+
+controllo del volume
+ভলিউম যাচাই হচ্ছে
+
+il controllo del volume scritto ha trovato {} problemi
+লেখা ভলিউম যাচাইয়ে {}টি সমস্যা পাওয়া গেছে
+
+non riesco ad avviare l'installazione
+ইনস্টলেশন শুরু করা যাচ্ছে না
+
+il disco di avvio non ha la partizione EFI
+বুট ডিস্কে EFI পার্টিশন নেই
+
+la partizione EFI esce dal disco
+EFI পার্টিশন ডিস্কের বাইরে চলে গেছে
+
+nella partizione EFI manca {}
+EFI পার্টিশনে {} নেই
+
+{} non è valido
+{} বৈধ নয়
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+ডিস্কের পার্টিশন টেবিল (GPT) অক্ষত নয়: আমি এতে হাত দেব না
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+GPT ব্যাকআপ কপি মেলে না: আগে Windows (বা পার্টিশনিং প্রোগ্রাম) দিয়ে ঠিক করুন
+
+la GPT riletta non corrisponde: il disco ha problemi
+ফিরে পড়া GPT মেলে না: ডিস্কে সমস্যা আছে
+
+il disco è protetto da scrittura
+ডিস্কটি লেখা-সুরক্ষিত
+
+il disco ha settori da {} byte
+ডিস্কে {}-বাইটের সেক্টর আছে
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+ডিস্কে EFI পার্টিশন নেই: এতে যা আছে তা UEFI মোডে চালু হয় না
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+ডিস্কে খালি জায়গা নেই: একটি পার্টিশন ছোট করে জায়গা করুন (Windows-এ: Disk Management, “Shrink Volume”)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+ডিস্কে খালি জায়গা {}, অন্তত {} দরকার: একটি পার্টিশন ছোট করে জায়গা করুন (Windows-এ: Disk Management, “Shrink Volume”)
+
+{} non è un disco su cui installare justOS
+{} justOS ইনস্টল করার ডিস্ক নয়
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+{}-এর নিশ্চিতকরণ কোড {} নয়: ডিস্ক বদলেছে বা কোড ভুল
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS BIOS মোডে চালু হয়েছে: রিস্টার্ট করে USB স্টিকের UEFI এন্ট্রি বাছুন
+
+la partizione EFI è sparita
+EFI পার্টিশন উধাও হয়ে গেছে
+
+la partizione EFI supera il limite LBA a 32 bit
+EFI পার্টিশন 32-বিট LBA সীমার বাইরে
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: EFI পার্টিশনে {} খালি, প্রায় {} দরকার
+
+la GPT del disco non ha più posti per una partizione
+ডিস্কের GPT-তে আর পার্টিশনের জায়গা নেই
+
+lo spazio libero esce dal disco
+খালি জায়গা ডিস্কের বাইরে চলে গেছে
+
+controllo della partizione EFI
+EFI পার্টিশন যাচাই হচ্ছে
+
+{} non si ritrova nella partizione EFI
+EFI পার্টিশনে {} আবার পাওয়া যাচ্ছে না
+
+{}: la dimensione riletta non corrisponde
+{}: ফিরে পড়া আকার মেলে না
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+ফিরে পড়া UEFI লোডার মেলে না: ডিস্কে সমস্যা আছে
+
+{} riletto non corrisponde: il disco ha problemi
+ফিরে পড়া {} মেলে না: ডিস্কে সমস্যা আছে
+
+i caricatori BIOS riletti non corrispondono
+ফিরে পড়া BIOS লোডারগুলো মেলে না
+
+BOOT.CTL riletto non corrisponde
+ফিরে পড়া BOOT.CTL মেলে না
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+ফিরে পড়া একটি সিস্টেম স্লট মেলে না: ডিস্কে সমস্যা আছে
+
+tabella delle partizioni
+পার্টিশন টেবিল
+
+l'MBR riletto non corrisponde: il disco ha problemi
+ফিরে পড়া MBR মেলে না: ডিস্কে সমস্যা আছে
+
+voce di avvio
+বুট এন্ট্রি
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS ইনস্টল হয়েছে, কিন্তু ফার্মওয়্যার বুট এন্ট্রি ({}) গ্রহণ করেনি: কম্পিউটারের বুট মেনু থেকে {} ফাইল বেছে চালু করুন
+
+il disco «{}» è stato scollegato durante l'installazione
+ইনস্টলেশনের সময় “{}” ডিস্ক বিচ্ছিন্ন হয়েছে
+
+{}: non è un nome 8.3
+{}: 8.3 নাম নয়
+
+la partizione di avvio è piena
+বুট পার্টিশন পূর্ণ
+
+una partizione di avvio di {} MiB non può essere FAT16
+{} MiB বুট পার্টিশন FAT16 হতে পারে না
+
+troppi file nella partizione di avvio
+বুট পার্টিশনে খুব বেশি ফাইল
+
+la partizione di avvio non è FAT
+বুট পার্টিশন FAT নয়
+
+la partizione di avvio non è FAT16
+বুট পার্টিশন FAT16 নয়
+
+la FAT della partizione di avvio gira in tondo
+বুট পার্টিশনের FAT চক্রে ঘুরছে
+
+la FAT della partizione di avvio è danneggiata
+বুট পার্টিশনের FAT ক্ষতিগ্রস্ত
+
+un file della partizione di avvio ha meno dati della sua dimensione
+বুট পার্টিশনের একটি ফাইলে তার আকারের চেয়ে কম ডেটা আছে
+
+{} non c'è nella partizione di avvio
+বুট পার্টিশনে {} নেই
+
+{} è una cartella
+{} একটি ফোল্ডার
+
+{}: non è un nome breve FAT
+{}: FAT সংক্ষিপ্ত নাম নয়
+
+la partizione EFI non è FAT32
+EFI পার্টিশন FAT32 নয়
+
+la partizione EFI ha settori da {} byte
+EFI পার্টিশনে {}-বাইটের সেক্টর আছে
+
+la partizione EFI ha un settore di avvio non valido
+EFI পার্টিশনের বুট সেক্টর অবৈধ
+
+la partizione EFI ha una catena di cluster che gira in tondo
+EFI পার্টিশনে একটি ক্লাস্টার চেইন চক্রে ঘুরছে
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+EFI পার্টিশনে যথেষ্ট অবিচ্ছিন্ন খালি জায়গা নেই
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} আগে থেকেই EFI পার্টিশনে আছে, কিন্তু ফোল্ডার নয়
+
+{} c'è già nella partizione EFI
+{} আগে থেকেই EFI পার্টিশনে আছে
+
+la partizione EFI ha cartelle troppo annidate
+EFI পার্টিশনের ফোল্ডার খুব গভীরে
+
+{}: errore del disco ({})
+{}: ডিস্ক ত্রুটি ({})
+
+non c'è il volume di sistema
+কোনো সিস্টেম ভলিউম নেই
+
+il disco di sistema non c'è
+সিস্টেম ডিস্ক নেই
+
+il disco di sistema non ha settori da 512 byte
+সিস্টেম ডিস্কে 512-বাইটের সেক্টর নেই
+
+il disco di sistema non ha gli slot di justOS
+সিস্টেম ডিস্কে justOS স্লট নেই
+
+BOOT.CTL è danneggiato
+BOOT.CTL ক্ষতিগ্রস্ত
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL ডিস্কের সাথে মেলে না
+
+questo sistema non è partito da uno slot
+এই সিস্টেম কোনো স্লট থেকে চালু হয়নি
+
+lo slot in uso non ha un'intestazione valida
+ব্যবহৃত স্লটে কোনো বৈধ হেডার নেই
+
+lo slot in uso è più grande del suo spazio
+ব্যবহৃত স্লট তার জায়গার চেয়ে বড়
+
+lo slot in uso è danneggiato sul disco
+ব্যবহৃত স্লট ডিস্কে ক্ষতিগ্রস্ত
+
+sto già cambiando gli slot di sistema
+সিস্টেম স্লট আগে থেকেই বদলানো হচ্ছে
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+এই সিস্টেম কোনো স্লট থেকে চালু হয়নি (CD, বা স্লটহীন ডিস্ক)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+এই সংস্করণ এখনও পরীক্ষাধীন: কয়েক সেকেন্ড পরে আবার চেষ্টা করুন
+
+non è un'immagine di sistema di justOS
+justOS সিস্টেম ইমেজ নয়
+
+l'immagine di sistema è troncata
+সিস্টেম ইমেজ কাটা পড়েছে
+
+l'immagine di sistema è danneggiata
+সিস্টেম ইমেজ ক্ষতিগ্রস্ত
+
+l'immagine ({}) non entra nello slot ({})
+ইমেজ ({}) স্লটে ({}) আঁটে না
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+ডিস্ক থেকে ফিরে পড়া স্লট মেলে না: ডিস্কে সমস্যা আছে
+
+l'intestazione dello slot non si rilegge
+স্লট হেডার ফিরে পড়া যাচ্ছে না
+
+non c'è nessun cambio in attesa
+কোনো অপেক্ষমাণ পরিবর্তন নেই
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+এই সংস্করণ এখনও পরীক্ষাধীন: কাজ না করলে justOS নিজেই ফিরে যায়
+
+nell'altro slot non c'è una versione che ha funzionato
+অন্য স্লটে কাজ করা কোনো সংস্করণ নেই
+
+La nuova versione non è partita: justOS è tornato alla {}.
+নতুন সংস্করণ চালু হয়নি: justOS {}-এ ফিরে গেছে।
+
+Scegli la tastiera
+আপনার কীবোর্ড বাছুন
+
+Potrai cambiarla dopo nelle Impostazioni.
+পরে Settings-এ বদলাতে পারবেন।
+
+justOS cerca da solo la rete.
+justOS নিজেই নেটওয়ার্ক খোঁজে।
+
+Il tuo account
+আপনার অ্যাকাউন্ট
+
+Il nome compare sulla scrivania. La password è facoltativa.
+নামটি ডেস্কটপে দেখা যায়। পাসওয়ার্ড ঐচ্ছিক।
+
+Così il computer si chiama in casa e in rete.
+বাড়িতে ও নেটওয়ার্কে কম্পিউটারটির নাম।
+
+Controlla che l'orologio sia giusto.
+ঘড়ি ঠিক আছে কিনা দেখুন।
+
+Privacy e aggiornamenti
+গোপনীয়তা ও আপডেট
+
+Decidi che cosa può fare da solo.
+এটি নিজে কী করতে পারবে ঠিক করুন।
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+থিম, আকার, বার ও ওয়ালপেপার: পরেও বদলাতে পারবেন।
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+ফোন পেয়ার করুন: কম্পিউটারে ফাইল, বিজ্ঞপ্তি ও কল।
+
+Scegli i profili
+প্রোফাইল বাছুন
+
+Anche più d'uno: i programmi si installano da soli.
+একাধিক চলবে: প্রোগ্রাম নিজে থেকেই ইনস্টল হয়।
+
+Aggiornamenti automatici
+স্বয়ংক্রিয় আপডেট
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+প্রতিবার না জিজ্ঞাসা করে অ্যাপ নিজেই আপডেট হয়।
+
+Un breve suono quando appare la scrivania.
+ডেস্কটপ দেখা দিলে একটি ছোট শব্দ।
+
+Widget sulla scrivania
+ডেস্কটপ উইজেট
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+সম্ভাষণ, ক্যালেন্ডার ও সিস্টেম; ডেস্কটপ মেনু থেকে সাজান।
+
+Password debole: più lunga è meglio
+দুর্বল পাসওয়ার্ড: লম্বা হলে ভালো
+
+Password discreta
+মোটামুটি পাসওয়ার্ড
+
+Password buona
+ভালো পাসওয়ার্ড
+
+Nessuna risposta: il cavo è collegato?
+কোনো সাড়া নেই: তার লাগানো আছে কি?
+
+Cerco la rete…
+নেটওয়ার্ক খোঁজা হচ্ছে…
+
+Iniziamo
+শুরু করা যাক
+
+Inizia
+শুরু
+
+Continua senza rete
+নেটওয়ার্ক ছাড়া চালিয়ে যান
+
+Salta
+এড়িয়ে যান
+
+Prepariamo il computer in pochi passi.
+কয়েকটি ধাপে কম্পিউটার সেট আপ করা যাক।
+
+Ci vuole meno di un minuto.
+এক মিনিটের কম লাগে।
+
+Layout italiano
+ইতালীয় লেআউট
+
+Prova a scrivere qui
+এখানে টাইপ করে দেখুন
+
+Scrivi qualcosa
+কিছু টাইপ করুন
+
+Ripeti la password
+পাসওয়ার্ড আবার লিখুন
+
+Senza password: chiunque può aprire il computer.
+পাসওয়ার্ড ছাড়া: যে কেউ কম্পিউটার খুলতে পারবে।
+
+Le password non coincidono.
+পাসওয়ার্ড দুটি মেলে না।
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+উচ্চারণচিহ্ন ছাড়া অক্ষর, সংখ্যা ও হাইফেন। রাউটার, অন্য কম্পিউটার ও Linux প্রোগ্রাম এটি দেখে।
+
+Anno
+বছর
+
+Ore
+ঘণ্টা
+
+Minuti
+মিনিট
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+সময় দেখুন: ভুল হলে + ও - দিয়ে ঠিক করুন। Settings-এ সময় অঞ্চল বদলাতে পারবেন।
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+স্টোরের অ্যাপ শুধু নিজের ফোল্ডার দেখে: আরও দরকার হলে আপনার অনুমতি চায় (Settings, Privacy)।
+
+Tutto pronto, {}!
+সব প্রস্তুত, {}!
+
+Dispositivo
+ডিভাইস
+
+Impostata
+সেট করা
+
+Nessuna rete
+কোনো নেটওয়ার্ক নেই
+
+Telefono
+ফোন
+
+Non abbinato
+পেয়ার করা নয়
+
+Profili
+প্রোফাইল
+
+Normali
+স্বাভাবিক
+
+Resta in basso; le finestre si fermano sopra di lei.
+নিচে থাকে; উইন্ডো তার উপরে থামে।
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+উইন্ডোর নিচে সরে যায়: পয়েন্টার নিচে গেলে ফিরে আসে।
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+ফোন বাড়ির নেটওয়ার্কে কম্পিউটার খোঁজে: তার লাগিয়ে এখানে ফিরে আসুন।
+
+Scrivi questo codice su «{}»
+“{}”-এ এই কোডটি লিখুন
+
+Così il telefono sa che è proprio questo computer.
+যাতে ফোন জানে এটি সত্যিই এই কম্পিউটার।
+
+File, notifiche e chiamate del telefono arrivano qui.
+ফোনের ফাইল, বিজ্ঞপ্তি ও কল এখানে আসে।
+
+Apri JustOS Link sul telefono
+আপনার ফোনে JustOS Link খুলুন
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+কম্পিউটারের তালিকায় “{}”-এ ট্যাপ করুন: এখানে একটি কোড দেখা যাবে।
+
+Puoi farlo anche dopo, dalle Impostazioni.
+পরে Settings থেকেও করতে পারবেন।
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+ডিস্কে প্রোফাইল পাওয়া যাচ্ছে না: শুধু বেস সিস্টেম আছে।
+
+Sempre incluso
+সবসময় অন্তর্ভুক্ত
+
+Niente da scaricare: è già tutto sul computer.
+ডাউনলোডের কিছু নেই: সবকিছু ইতিমধ্যে কম্পিউটারে আছে।
+
+1 programma si installerà da solo, in sottofondo.
+1টি প্রোগ্রাম পটভূমিতে নিজেই ইনস্টল হবে।
+
+{} programmi si installeranno da soli, in sottofondo.
+{}টি প্রোগ্রাম পটভূমিতে নিজেই ইনস্টল হবে।
+
+{} Appena c'è la rete.
+{} নেটওয়ার্ক পাওয়া মাত্র।
+
+Manca il driver, oppure il computer non ne ha una.
+ড্রাইভার নেই, বা কম্পিউটারে এটি নেই।
+
+Nessuna connessione
+কোনো সংযোগ নেই
+
+Internet funziona
+ইন্টারনেট কাজ করছে
+
+Rete locale soltanto
+শুধু স্থানীয় নেটওয়ার্ক
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+নেটওয়ার্ক তার লাগান, বা Settings-এ একটি Wi-Fi নেটওয়ার্ক বাছুন।
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+নেটওয়ার্ক ছাড়াও চালিয়ে যেতে পারেন: পরে সংযোগ করুন।
+
+Configurazione
+সেটআপ
+
+Benvenuto
+স্বাগতম
+
+Account
+অ্যাকাউন্ট
+
+Profilo
+প্রোফাইল
+
+Scrivi il tuo nome.
+আপনার নাম লিখুন।
+
+Le due password non sono uguali.
+পাসওয়ার্ড দুটি একরকম নয়।
+
+Dai un nome al computer.
+কম্পিউটারের একটি নাম দিন।
+
+Profili pronti
+প্রোফাইল প্রস্তুত
+
+Un programma non si è installato
+একটি প্রোগ্রাম ইনস্টল হয়নি
+
+{} programmi non si sono installati
+{}টি প্রোগ্রাম ইনস্টল হয়নি
+
+Installo {} di {}
+{} / {} ইনস্টল হচ্ছে
+
+In attesa: {} di {}
+অপেক্ষা: {} / {}
+
+manca il segno =
+= চিহ্নটি নেই
+
+order non è un numero
+order কোনো সংখ্যা নয়
+
+nome di pacchetto non valido: {}
+অবৈধ প্যাকেজ নাম: {}
+
+id {} già usato
+id {} আগে থেকেই ব্যবহৃত
+
+serve un solo profilo con required=yes
+required=yes সহ ঠিক একটি প্রোফাইল দরকার
+
+Ricerca della rete…
+নেটওয়ার্ক খোঁজা হচ্ছে…
+
+Verifica della password…
+পাসওয়ার্ড যাচাই হচ্ছে…
+
+nome di rete non valido
+অবৈধ নেটওয়ার্ক নাম
+
+rete non trovata
+নেটওয়ার্ক পাওয়া যায়নি
+
+serve la password
+পাসওয়ার্ড দরকার
+
+tipo di rete non supportato
+নেটওয়ার্কের ধরন সমর্থিত নয়
+
+rifiutato dal router (stato {})
+রাউটার প্রত্যাখ্যান করেছে (স্ট্যাটাস {})
+
+la scheda Wi-Fi si è fermata
+Wi-Fi কার্ড কাজ করা বন্ধ করেছে
+
+Wi-Fi spento dal tasto del computer
+কম্পিউটারের কী দিয়ে Wi-Fi বন্ধ করা
+
+il router non risponde
+রাউটার সাড়া দিচ্ছে না
+
+disconnesso dal router (motivo {})
+রাউটার সংযোগ কেটেছে (কারণ {})
+
+il certificato del server non è quello atteso
+সার্ভার সার্টিফিকেট প্রত্যাশিতটি নয়
+
+il server di autenticazione non risponde come dovrebbe
+অথেনটিকেশন সার্ভার যেমন হওয়া উচিত তেমন সাড়া দিচ্ছে না
+
+un altro dispositivo audio è già collegato
+অন্য একটি অডিও ডিভাইস আগে থেকেই সংযুক্ত
+
+il dispositivo non riceve audio (A2DP)
+ডিভাইস অডিও গ্রহণ করে না (A2DP)
+
+il dispositivo non apre lo stream audio
+ডিভাইস অডিও স্ট্রিম খোলে না
+
+il dispositivo non elenca i suoi stream (codice {})
+ডিভাইস তার স্ট্রিমের তালিকা দেয় না (কোড {})
+
+il dispositivo non apre lo stream (codice {})
+ডিভাইস স্ট্রিম খোলে না (কোড {})
+
+il controller non si collega (codice {})
+কন্ট্রোলার সংযোগ করে না (কোড {})
+
+il dispositivo non risponde: è acceso e vicino?
+ডিভাইস সাড়া দিচ্ছে না: এটি চালু ও কাছে আছে কি?
+
+collegamento non riuscito (codice {})
+সংযোগ ব্যর্থ (কোড {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+কী প্রত্যাখ্যাত: ডিভাইস আবার পেয়ার করতে হবে
+
+associazione non riuscita (codice {})
+পেয়ারিং ব্যর্থ (কোড {})
+
+il dispositivo si è scollegato
+ডিভাইস বিচ্ছিন্ন হয়েছে
+
+cifratura non riuscita
+এনক্রিপশন ব্যর্থ
+
+il dispositivo non ha il servizio HID
+ডিভাইসে কোনো HID সার্ভিস নেই
+
+manca la mappa dei report HID
+HID রিপোর্ট ম্যাপ নেই
+
+mappa dei report illeggibile (codice {})
+অপাঠযোগ্য রিপোর্ট ম্যাপ (কোড {})
+
+il dispositivo non manda input
+ডিভাইস কোনো ইনপুট পাঠায় না
+
+il dispositivo non apre il canale
+ডিভাইস চ্যানেল খোলে না
+
+il dispositivo rifiuta il canale
+ডিভাইস চ্যানেল প্রত্যাখ্যান করে
+
+il dispositivo non configura il canale
+ডিভাইস চ্যানেল কনফিগার করে না
+
+configurazione del canale rifiutata
+চ্যানেল কনফিগারেশন প্রত্যাখ্যাত
+
+il controller non accetta la ricerca
+কন্ট্রোলার অনুসন্ধান গ্রহণ করে না
+
+Bluetooth è occupato con un'altra operazione
+ব্লুটুথ অন্য কাজে ব্যস্ত
+
+Bluetooth è spento
+ব্লুটুথ বন্ধ
+
+indirizzo non valido
+অবৈধ ঠিকানা
+
+dispositivo non trovato: cercalo prima
+ডিভাইস পাওয়া যায়নি: আগে খুঁজুন
+
+dispositivo non associato
+ডিভাইস পেয়ার করা নয়
+
+il dispositivo non risponde
+ডিভাইস সাড়া দিচ্ছে না
+
+il dispositivo non vuole associarsi
+ডিভাইস পেয়ার করতে চায় না
+
+conferma non valida
+অবৈধ নিশ্চিতকরণ
+
+il dispositivo non regge la sicurezza richiesta
+ডিভাইস প্রয়োজনীয় নিরাপত্তা সমর্থন করে না
+
+il dispositivo ha già troppe associazioni
+ডিভাইসে আগে থেকেই অনেক বেশি পেয়ারিং আছে
+
+i numeri non coincidono
+সংখ্যাগুলো মেলে না
+
+la crittografia non funziona su questo sistema
+এই সিস্টেমে ক্রিপ্টোগ্রাফি কাজ করে না
+
+chiave pubblica non valida
+অবৈধ পাবলিক কী
+
+verifica della chiave non riuscita
+কী যাচাই ব্যর্থ
+
+il dispositivo non dà una chiave
+ডিভাইস কোনো কী দেয় না
+
+cifratura non riuscita (codice {})
+এনক্রিপশন ব্যর্থ (কোড {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+কোনো কী নেই: ডিভাইস আবার পেয়ার করতে হবে
+
+Password
+পাসওয়ার্ড
+
+Router
+রাউটার
+
+Monitor
+মনিটর
+
+Privacy
+গোপনীয়তা
+
+Emoji
+ইমোজি
+
+Bus
+Bus
+
+Audio
+অডিও
+
+Thread
+থ্রেড
+
+Shell
+শেল
+
+Link
+Link
+
+Scorciatoie da tastiera
+কীবোর্ড শর্টকাট
+
+Mac
+Mac
+
+richiesta sconosciuta
+অজানা অনুরোধ
+
+scarico {}%
+ডাউনলোড {}%
+
+{}: solo indirizzi http e https
+{}: শুধু http ও https ঠিকানা
+
+archivio sconosciuto
+অজানা আর্কাইভ
+
+nessuno stream SBC libero sul dispositivo
+ডিভাইসে কোনো খালি SBC স্ট্রিম নেই
+
+configurazione audio rifiutata (codice {})
+অডিও কনফিগারেশন প্রত্যাখ্যাত (কোড {})
+
+collegamento audio perso
+অডিও সংযোগ হারিয়েছে
+
+Cuffie Bluetooth
+ব্লুটুথ হেডফোন
+
+autenticazione rifiutata (codice {})
+অথেনটিকেশন প্রত্যাখ্যাত (কোড {})
+
+tempo scaduto
+সময় শেষ
+
+cifratura rifiutata (codice {})
+এনক্রিপশন প্রত্যাখ্যাত (কোড {})
+
+collegamento perso
+সংযোগ হারিয়েছে
+
+tastiera e mouse
+কীবোর্ড ও মাউস
+
+cuffie o cassa
+হেডফোন বা স্পিকার
+
+nessun adattatore Bluetooth
+কোনো ব্লুটুথ অ্যাডাপ্টার নেই
+
+risposta inattesa ({})
+অপ্রত্যাশিত উত্তর ({})
+
+codice sbagliato
+ভুল কোড
+
+associazione rifiutata (codice {})
+পেয়ারিং প্রত্যাখ্যাত (কোড {})
+
+chiave troppo corta
+কী খুব ছোট
+
+associazione annullata
+পেয়ারিং বাতিল
+
+cifratura: tempo scaduto
+এনক্রিপশন: সময় শেষ
+
+nessun telefono connesso
+কোনো ফোন সংযুক্ত নেই
+
+{} inviato
+{} পাঠানো হয়েছে
+
+{} ({} libera)
+{} ({} খালি)
+
+Batteria {}%{}
+ব্যাটারি {}%{}
+
+, collegata
+, প্লাগ ইন করা
+
+Attivo (UEFI Secure Boot)
+চালু (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nডিভাইস: {}\n
+
+senza driver
+ড্রাইভার ছাড়া
+
+Versione {}
+সংস্করণ {}
+
+Dispositivo: {}
+ডিভাইস: {}
+
+ · sola lettura
+ · শুধু-পঠন
+
+{} dispositivi, 1 senza driver
+{}টি ডিভাইস, 1টি ড্রাইভার ছাড়া
+
+{} dispositivi, {} senza driver
+{}টি ডিভাইস, {}টি ড্রাইভার ছাড়া
+
+Nessun driver: {}
+কোনো ড্রাইভার নেই: {}
+
+Driver: {}
+ড্রাইভার: {}
+
+Controllo…
+পরীক্ষা হচ্ছে…
+
+Installa {}
+{} ইনস্টল করুন
+
+Scarico… {}%
+ডাউনলোড হচ্ছে… {}%
+
+Installo… {}%
+ইনস্টল হচ্ছে… {}%
+
+justOS {}, funzionante
+justOS {}, কাজ করছে
+
+Associare {}?
+{} পেয়ার করবেন?
+
+I calcoli fatti compaiono qui:
+আপনার হিসাব এখানে দেখা যায়:
+
+Aggiungi (M+)
+যোগ (M+)
+
+Sottrai (M−)
+বিয়োগ (M−)
+
+Richiama (MR)
+আনুন (MR)
+
+Santo Stefano
+সেন্ট স্টিফেন দিবস
+
+{} alle {}
+{}, {}-এ
+
+altri {}
+আরও {}টি
+
+stessa ora
+একই সময়
+
+tra {} min
+{} মিনিটে
+
+tra {} h
+{} ঘণ্টায়
+
+tra {} h {} min
+{} ঘণ্টা {} মিনিটে
+
+Qui · {}
+এখানে · {}
+
+Posticipa ({} min)
+স্নুজ ({} মিনিট)
+
+Fermo · {} giri
+থেমে আছে · {}টি ল্যাপ
+
+I giri compaiono qui (L o Invio mentre corre).
+ল্যাপ এখানে দেখা যায় (চলাকালীন L বা Enter)।
+
+Giro {}
+ল্যাপ {}
+
+Suona alle {}:{}
+{}:{}-এ বাজবে
+
+Scegli quanto e premi Avvia
+কতক্ষণ বাছুন ও শুরু চাপুন
+
+Altro: 7:30, 90 o 1:15:00
+অন্য: 7:30, 90 বা 1:15:00
+
+nessuna rete
+কোনো নেটওয়ার্ক নেই
+
+ · batteria {}%{}
+ · ব্যাটারি {}%{}
+
+{} (aggiornato)
+{} (আপডেট হয়েছে)
+
+Configuro…
+কনফিগার হচ্ছে…
+
+Leggo i pacchetti…
+প্যাকেজ পড়া হচ্ছে…
+
+altri pacchetti
+অন্য প্যাকেজ
+
+Memoria insufficiente.
+যথেষ্ট মেমরি নেই।
+
+Preparo…
+প্রস্তুত হচ্ছে…
+
+Installare «{}»?
+“{}” ইনস্টল করবেন?
+
+Versione {} · occupa {}
+সংস্করণ {} · {} নেয়
+
+Rimovibile (USB)
+অপসারণযোগ্য (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · পার্টিশন: {}
+
+{}: espulso, puoi scollegarlo
+{}: বের করা হয়েছে, খুলে নিতে পারেন
+
+Documento PDF
+PDF ডকুমেন্ট
+
+Programma Windows
+Windows প্রোগ্রাম
+
+Pacchetto Debian
+Debian প্যাকেজ
+
+Invio apre · Spazio chiude
+Enter খোলে · Space বন্ধ করে
+
+Cerco…
+খোঁজা হচ্ছে…
+
+{} trovati…
+{}টি পাওয়া গেছে…
+
+1 risultato
+1টি ফল
+
+{} risultati
+{}টি ফল
+
+1 elemento
+1টি আইটেম
+
+{} elementi
+{}টি আইটেম
+
+Installazione finita.
+ইনস্টলেশন শেষ।
+
+{} app · {} programmi
+{}টি অ্যাপ · {}টি প্রোগ্রাম
+
+{} app aperte · {} programmi · {} thread
+{}টি খোলা অ্যাপ · {}টি প্রোগ্রাম · {}টি থ্রেড
+
+1 disco
+1টি ডিস্ক
+
+{} dischi
+{}টি ডিস্ক
+
+Terminare «{}»?
+“{}” শেষ করবেন?
+
+1 minuto
+1 মিনিট
+
+{} ore e {} minuti
+{} ঘণ্টা {} মিনিট
+
+{} minuti
+{} মিনিট
+
+Nessun brano contiene «{}».
+কোনো গানে “{}” নেই।
+
+Ultimi 7 giorni
+গত 7 দিন
+
+Ultimi 30 giorni
+গত 30 দিন
+
+Nessuna nota contiene «{}».
+কোনো নোটে “{}” নেই।
+
+Salvataggio…
+সংরক্ষণ হচ্ছে…
+
+Eliminare «{}»?
+“{}” মুছবেন?
+
+Salvato: {}
+সংরক্ষিত: {}
+
+ — modificato
+ — সম্পাদিত
+
+{} × {} pixel
+{} × {} পিক্সেল
+
+Aggiunta alle Preferite
+পছন্দে যোগ হয়েছে
+
+Tolta dalle Preferite
+পছন্দ থেকে সরানো হয়েছে
+
+1 foto
+1টি ফটো
+
+{} foto
+{}টি ফটো
+
+Immagine {}
+ছবি {}
+
+Indirizzo IP
+IP ঠিকানা
+
+Rete e Wi-Fi
+নেটওয়ার্ক ও Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+কোনো Wi-Fi অ্যাডাপ্টার পাওয়া যায়নি।
+
+Connessa · {}
+সংযুক্ত · {}
+
+{} · conosciuta
+{} · পরিচিত
+
+Nessuna scheda audio trovata.
+কোনো সাউন্ড কার্ড পাওয়া যায়নি।
+
+Scarico justOS {}
+justOS {} ডাউনলোড হচ্ছে
+
+Installo justOS {}
+justOS {} ইনস্টল হচ্ছে
+
+Nessun adattatore Bluetooth trovato.
+কোনো ব্লুটুথ অ্যাডাপ্টার পাওয়া যায়নি।
+
+Nessun dispositivo.
+কোনো ডিভাইস নেই।
+
+Quelli associati e quelli trovati compaiono qui.
+পেয়ার করা ও খুঁজে পাওয়া ডিভাইস এখানে দেখা যায়।
+
+Nessuna app l'ha chiesto.
+কোনো অ্যাপ এটি চায়নি।
+
+Monitor {}
+মনিটর {}
+
+Spengo…
+বন্ধ হচ্ছে…
+
+Accendo…
+চালু হচ্ছে…
+
+Trovati {} dispositivi
+{}টি ডিভাইস পাওয়া গেছে
+
+Associo…
+পেয়ার হচ্ছে…
+
+Collego…
+সংযোগ হচ্ছে…
+
+Scollego…
+বিচ্ছিন্ন হচ্ছে…
+
+Dimentico…
+ভুলে যাওয়া হচ্ছে…
+
+Nessuna impostazione trovata.
+কোনো সেটিং পাওয়া যায়নি।
+
+1 completato
+1টি সম্পন্ন
+
+{} completati
+{}টি সম্পন্ন
+
+Tra 7 giorni
+7 দিনে
+
+Processore, memoria, versione
+প্রসেসর, মেমরি, সংস্করণ
+
+oggi alle {}:{}
+আজ {}:{}-এ
+
+{}/{} alle {}:{}
+{}/{} তারিখে {}:{}-এ
+
+{} installata
+{} ইনস্টল হয়েছে
+
+Ultimo controllo: {}
+শেষ পরীক্ষা: {}
+
+Versione {} (prima {})
+সংস্করণ {} (আগে {})
+
+Scarico…
+ডাউনলোড হচ্ছে…
+
+{} rimossa
+{} সরানো হয়েছে
+
+Ultima versione {}
+সর্বশেষ সংস্করণ {}
+
+Vuoi installarla?
+ইনস্টল করতে চান?
+
+justOS e justScript
+justOS ও justScript
+
+Scrivi qui…
+এখানে টাইপ করুন…
+
+Senza titolo.txt
+শিরোনামহীন.txt
+
+1 sostituzione
+1টি প্রতিস্থাপন
+
+{} sostituzioni
+{}টি প্রতিস্থাপন
+
+{} trovati
+{}টি পাওয়া গেছে
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+লাইন {}, কলাম {} · {} {} · {} {} · {} {}
+
+Trova…
+খুঁজুন…
+
+Sostituisci…
+প্রতিস্থাপন…
+
+{} — modificato
+{} — সম্পাদিত
+
+Immagine PNG
+PNG ছবি
+
+Immagine JPEG
+JPEG ছবি
+
+Immagine GIF
+GIF ছবি
+
+Immagine QOI
+QOI ছবি
+
+{} × {} pixel · 
+{} × {} পিক্সেল · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+টাস্ক ম্যানেজার (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+ক্লিপবোর্ডের ইতিহাস (Win+V)
+
+Programmi .exe
+.exe প্রোগ্রাম
+
+Dischi NTFS e chiavette
+NTFS ডিস্ক ও USB স্টিক
+
+sito web
+ওয়েবসাইট
+
+memoria insufficiente
+যথেষ্ট মেমরি নেই
+
+circa 1 minuto
+প্রায় 1 মিনিট
+
+circa {} minuti
+প্রায় {} মিনিট
+
+1 elemento eliminato.
+1টি আইটেম মোছা হয়েছে।
+
+{} elementi eliminati.
+{}টি আইটেম মোছা হয়েছে।
+
+Modifica i widget…
+উইজেট সম্পাদনা…
+
+Just+Sinistra, Destra
+Just+বাঁয়ে, ডানে
+
+Ingrandisci, ripristina
+ম্যাক্সিমাইজ, পুনরুদ্ধার
+
+Negozio…
+স্টোর…
+
+Desktop e finestre (F3)
+ডেস্কটপ ও উইন্ডো (F3)
+
+Riavvia…
+রিস্টার্ট…
+
+Spegni…
+শাট ডাউন…
+
+{} righe
+{}টি লাইন
+
+Invio incolla · Canc toglie
+Enter পেস্ট করে · Del সরায়
+
+{} copiato negli appunti.
+{} ক্লিপবোর্ডে কপি হয়েছে।
+
+1 app
+1টি অ্যাপ
+
+{} app
+{}টি অ্যাপ
+
+1 notifica · {}
+1টি বিজ্ঞপ্তি · {}
+
+{} notifiche · {}
+{}টি বিজ্ঞপ্তি · {}
+
+PIN errato
+ভুল PIN
+
+1 notifica
+1টি বিজ্ঞপ্তি
+
+{} notifiche
+{}টি বিজ্ঞপ্তি
+
+I miei dispositivi
+আমার ডিভাইস
+
+Nessun adattatore Wi-Fi
+কোনো Wi-Fi অ্যাডাপ্টার নেই
+
+Nessun adattatore Bluetooth
+কোনো ব্লুটুথ অ্যাডাপ্টার নেই
+
+Aggiorno i programmi Windows
+Windows প্রোগ্রাম আপডেট হচ্ছে
+
+Preparo i programmi Windows
+Windows প্রোগ্রাম প্রস্তুত হচ্ছে
+
+«{}» e altri {}
+“{}” ও আরও {}টি
+
+Puoi riprovare ({})
+আবার চেষ্টা করতে পারেন ({})
+
+Annullo…
+বাতিল হচ্ছে…
+
+Ultimi ritocchi…
+শেষ ছোঁয়া…
+
+{} rimasti
+{} বাকি
+
+Verso {}
+{}-এ
+
+Sveglia · {}
+অ্যালার্ম · {}
+
+Posticipa (9 min)
+স্নুজ (9 মিনিট)
+
+Chiavetta · {}
+USB স্টিক · {}
+
+1 aggiornamento
+1টি আপডেট
+
+{} aggiornamenti
+{}টি আপডেট
+
+Liberi {}
+{} খালি
+
+{} espulsa
+{} বের করা হয়েছে
+
+Ora puoi scollegarla.
+এখন খুলে নিতে পারেন।
+
+Rete {}
+নেটওয়ার্ক {}
+
+{} liberi
+{} খালি
+
+Altre {}
+আরও {}টি
+
+I prossimi eventi
+আসন্ন ইভেন্ট
+
+dalla chiavetta USB
+USB স্টিক থেকে
+
+dalla chiavetta
+USB স্টিক থেকে
+
+dalla scheda
+কার্ড থেকে
+
+nessuna partizione
+কোনো পার্টিশন নেই
+
+1 partizione
+1টি পার্টিশন
+
+{} partizioni
+{}টি পার্টিশন
+
+Mancano circa {} minuti
+প্রায় {} মিনিট বাকি
+
+scheda SD
+SD কার্ড
+
+Installa justOS sul computer
+কম্পিউটারে justOS ইনস্টল করুন
+
+{} · {} · {} liberi
+{} · {} · {} খালি
+
+Installare accanto?
+পাশে ইনস্টল করবেন?
+
+Installo justOS
+justOS ইনস্টল হচ্ছে
+
+Installa justOS
+justOS ইনস্টল করুন
+
+Rete cablata {}
+তারযুক্ত নেটওয়ার্ক {}
+
+Rete cablata · {}
+তারযুক্ত নেটওয়ার্ক · {}
+
+Connesso · indirizzo {} (DHCP)
+সংযুক্ত · ঠিকানা {} (DHCP)
+
+Lingua: Italiano
+ভাষা: ইতালীয়
+
+Password (facoltativa)
+পাসওয়ার্ড (ঐচ্ছিক)
+
+Sfondo · {}
+ওয়ালপেপার · {}
+
+Controllo Internet…
+ইন্টারনেট পরীক্ষা হচ্ছে…
+
+partizione EFI
+EFI পার্টিশন
+
+{}: percorso vuoto
+{}: খালি পাথ
+
+swap Linux
+Linux swap
+
+dati ({} «{}»)
+ডেটা ({} “{}”)
+
+dati ({})
+ডেটা ({})
+
+contiene {}
+{} আছে
+
+contiene {} e {}
+{} ও {} আছে
+
+troppo piccolo: servono almeno {}
+খুব ছোট: অন্তত {} দরকার
+
+caricatore BIOS
+BIOS লোডার
+
+Connessione…
+সংযোগ হচ্ছে…
+
+atteso {}
+{} প্রত্যাশিত ছিল
+
+inviarti notifiche
+আপনাকে বিজ্ঞপ্তি পাঠাতে
+
+Disco {}:
+ডিস্ক {}:
+
+GitHub ha risposto {}
+GitHub উত্তর দিয়েছে {}
+
+riga {}: {}
+লাইন {}: {}
+
+{} senza valore
+{} মান ছাড়া
+
+{} ripetuto
+{} পুনরাবৃত্ত
+
+order ripetuto
+order পুনরাবৃত্ত
+
+required ripetuto
+required পুনরাবৃত্ত
+
+funzione sconosciuta: {}
+অজানা ফাংশন: {}
+
+chiave sconosciuta: {}
+অজানা কী: {}
+
+manca {}
+{} নেই
+
+password errata
+ভুল পাসওয়ার্ড
+
+segnale perso
+সিগন্যাল হারিয়েছে
+
+Lingua
+ভাষা
+
+Menu, finestre e app di justOS
+justOS-এর মেনু, উইন্ডো ও অ্যাপ
+
+Lingua cambiata
+ভাষা বদলেছে
+
+\nDischi:\n
+\nডিস্ক:\n
+
+\nDispositivi:\n
+\nডিভাইস:\n
+
+Chiedo a GitHub l'ultima versione.
+GitHub-এর কাছে সর্বশেষ সংস্করণ চাওয়া হচ্ছে।
+
+Torna a Privacy
+গোপনীয়তায় ফিরুন
+
+Programmi Linux e Windows dai progetti open source
+ওপেন সোর্স প্রজেক্টের Linux ও Windows প্রোগ্রাম
+
+Just+Spazio
+Just+Space
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} বাইট
+
+required vale yes o no
+required অবশ্যই yes বা no হবে
+
+Salvata in Immagini › Rullino
+Pictures › Camera Roll-এ সংরক্ষিত
+
+In corso · {} giri
+চলছে · {}টি ল্যাপ
+
+ in carica
+ চার্জ হচ্ছে
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Pictures, Desktop বা Downloads-এ ছবি (PNG, JPEG, GIF, QOI) রাখুন।
+
+In rete: {}
+নেটওয়ার্কে: {}
+
+Salvata in Musica › Registrazioni
+Music › Recordings-এ সংরক্ষিত
+
+Installazione in corso…
+ইনস্টল হচ্ছে…
+
+Riavvia in Windows
+Windows-এ রিস্টার্ট
+
+1 in pausa
+1টি বিরতিতে
+
+In pausa · {}
+বিরতিতে · {}
+
+in carica
+চার্জ হচ্ছে
+
+Benvenuto in justOS
+justOS-এ স্বাগতম
+
+Nome in rete: {}
+নেটওয়ার্ক নাম: {}
+
+connessa
+সংযুক্ত
+
+assente
+কিছু না
+
+Layout tedesco
+জার্মান লেআউট
+
+Condividi
+শেয়ার
+
+In attesa…
+অপেক্ষা হচ্ছে…
+
+Da accettare
+গ্রহণ বাকি
+
+Invio…
+পাঠানো হচ্ছে…
+
+Inviato
+পাঠানো হয়েছে
+
+Ricevuto
+পাওয়া গেছে
+
+Rifiutato
+প্রত্যাখ্যাত
+
+Nessuna rete: collegati a una rete per condividere
+কোনো নেটওয়ার্ক নেই: শেয়ার করতে নেটওয়ার্কে যুক্ত হন
+
+Visibile come
+দৃশ্যমান নাম
+
+Nascosto: gli altri non vedono questo computer
+লুকানো: অন্যরা এই কম্পিউটার দেখতে পায় না
+
+Scegli un file, poi un dispositivo. O il contrario.
+একটি ফাইল বাছুন, তারপর ডিভাইস। বা উল্টোটা।
+
+Scegli file
+ফাইল বাছুন
+
+{} file pronti da inviare
+{}টি ফাইল পাঠানোর জন্য প্রস্তুত
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+কাছের ডিভাইস খোঁজা হচ্ছে… একই নেটওয়ার্কে আপনার ফোনে বা justOS থাকা অন্য কম্পিউটারে JustShare খুলুন।
+
+Computer
+কম্পিউটার
+
+Testo
+লেখা
+
+Codice {} {}
+কোড {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+Android ও ব্রাউজারের জন্য JustShare: share.justapps.it
+
+vuole condividere un testo
+একটি লেখা শেয়ার করতে চায়
+
+vuole condividere un file
+একটি ফাইল শেয়ার করতে চায়
+
+vuole condividere {} file
+{}টি ফাইল শেয়ার করতে চায়
+
+e altri {}
+ও আরও {}টি
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+অন্য ডিভাইসে একই কোড দেখালে তবেই গ্রহণ করুন। ফাইল Downloads-এ যায়।
+
+Rifiuta
+প্রত্যাখ্যান
+
+Accetta
+গ্রহণ
+
+VICINI
+কাছাকাছি
+
+TRASFERIMENTI
+স্থানান্তর
+
+{} vuole inviarti {}
+{} আপনাকে {} পাঠাতে চায়
+
+{} da {} è in Scaricati
+{2}-এর পাঠানো {1} Downloads-এ আছে
+
+{} file da {} sono in Scaricati
+{2}-এর {1}টি ফাইল Downloads-এ আছে
+
+Testo da {} copiato negli appunti
+{}-এর লেখা ক্লিপবোর্ডে কপি হয়েছে
+
+annullato
+বাতিল
+
+interrotto
+বাধাপ্রাপ্ত
+
+non raggiungibile
+পৌঁছানো যাচ্ছে না
+
+Cambia
+বদলান
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Firefox ফেরত পেতে: টার্মিনালে deb get firefox-esr
+
+Ricevuto {} in Scaricati
+Downloads-এ {} পাওয়া গেছে
+
+Layout persiano
+ফার্সি লেআউট
+
+Tastiera persiana
+ফার্সি কীবোর্ড
+
+Tastiera inglese
+ইংরেজি কীবোর্ড
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+আপনি লাতিন অক্ষর টাইপ করছেন: Alt+Shift ফার্সিতে ফেরে
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+আপনি ফার্সি টাইপ করছেন: Alt+Shift লাতিন অক্ষরে বদলায়
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+ডিস্কে পুরনো ধরনের পার্টিশন (MBR) আছে, GPT নয়
+
+altri dati
+অন্য ডেটা
+
+Accanto a quello che c'è: non si può
+যা আছে তার পাশে: সম্ভব নয়
+
+Resta com'è: {}
+যেমন আছে থাকবে: {}
+
+justOS prende {} di spazio libero
+justOS {} খালি জায়গা নেয়
+
+Linux (cifrato con LUKS)
+Linux (LUKS দিয়ে এনক্রিপ্ট করা)
+
+FreeBSD o Linux (ZFS)
+FreeBSD বা Linux (ZFS)
+
+Converti
+রূপান্তর
+
+Azioni
+কার্যকলাপ
+
+Dimezza
+অর্ধেক করুন
+
+Specchia
+মিরর করুন
+
+Bianco e nero
+সাদা-কালো
+
+Quadrata
+বর্গাকার
+
+Estrai
+এক্সট্র্যাক্ট
+
+Comprimi
+সংকুচিত করুন
+
+Copia percorso
+পাথ কপি করুন
+
+compressa
+সংকুচিত
+
+ruotata
+ঘোরানো
+
+specchiata
+মিরর করা
+
+quadrata
+বর্গাকার
+
+bianco e nero
+সাদা-কালো
+
+dimezzata
+অর্ধেক করা
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+রূপান্তরে Shift, টুলের জন্য Ctrl, কার্যকলাপের জন্য Alt চাপুন
+
+Niente per questi file
+এই ফাইলগুলোর জন্য কিছু নেই
+
+Percorso copiato
+পাথ কপি হয়েছে
+
+Non c'è abbastanza memoria.
+যথেষ্ট মেমরি নেই।
+
+il file non c'è più
+ফাইলটি আর নেই
+
+{} è nel cestino.
+{} ট্র্যাশে আছে।
+
+{} elementi sono nel cestino.
+{}টি আইটেম ট্র্যাশে আছে।
+
+{} ha una copia accanto.
+{}-এর পাশে একটি কপি আছে।
+
+{} copie accanto agli originali.
+মূলগুলোর পাশে {}টি কপি।
+
+Fatto: {}
+হয়ে গেছে: {}
+
+Fatti {} file.
+{}টি ফাইল তৈরি হয়েছে।
+
+l'audio non si legge
+শব্দ পড়া যাচ্ছে না
+
+è troppo lungo per la memoria libera
+খালি মেমরির তুলনায় এটি খুব দীর্ঘ
+
+il volume è già al massimo
+এটি আগে থেকেই সর্বোচ্চ জোরে
+
+non c'è testo da leggere
+পড়ার মতো কোনো লেখা নেই
+
+è già compatta così
+এটি আগে থেকেই যতটা ছোট হয়
+
+la foto è troppo grande
+ফটোটি খুব বড়
+
+la foto non si legge, o è troppo grande
+ফটোটি পড়া যাচ্ছে না, বা খুব বড়
+
+è troppo grande per la memoria libera
+খালি মেমরির তুলনায় এটি খুব বড়
+
+ci sono troppe cartelle una dentro l'altra
+একটির ভেতর আরেকটি অনেক বেশি ফোল্ডার আছে
+
+non è un archivio che si legge, o è troppo grande
+এটি পড়ার মতো আর্কাইভ নয়, বা খুব বড়
+
+Volume al massimo
+পূর্ণ ভলিউম
+
+Crea una copia
+একটি কপি তৈরি করুন
+
+ora
+এখন
+
+Troppe schede aperte
+খুব বেশি ট্যাব খোলা
+
+Un programma è in corso: chiudi ancora per fermarlo
+একটি প্রোগ্রাম চলছে: থামাতে আবার বন্ধ করুন
+
+Nuovo file
+নতুন ফাইল
+
+Serve un browser: Point è nel Negozio.
+একটি ব্রাউজার দরকার: Point স্টোরে আছে।
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+একটি ম্যাগনেট লিংক পেস্ট করুন, বা বিনামূল্যের চলচ্চিত্র, সঙ্গীত ও বই খুঁজুন
+
+La ricerca non risponde.
+অনুসন্ধান সাড়া দিচ্ছে না।
+
+La ricerca risponde con l'errore {}.
+অনুসন্ধান ত্রুটি {} দিয়ে সাড়া দিচ্ছে।
+
+La ricerca non risponde: {}
+অনুসন্ধান সাড়া দিচ্ছে না: {}
+
+Cerco chi ce l'ha… · {} connessi
+কার কাছে আছে খোঁজা হচ্ছে… · {}টি সংযুক্ত
+
+Controllo i file · {}
+ফাইল যাচাই হচ্ছে · {}
+
+ · {} min
+ · {} মিনিট
+
+ · {} ore
+ · {} ঘণ্টা
+
+Finito · {}
+সমাপ্ত · {}
+
+Nessun download
+কোনো ডাউনলোড নেই
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+ম্যাগনেট লিংক পেস্ট করুন বা .torrent ফাইল খুলুন: ফাইল Downloads-এ যায়।
+
+Libro
+বই
+
+Programma
+প্রোগ্রাম
+
+Scarica
+ডাউনলোড
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+অনুসন্ধান Internet Archive-এ হয়, যা বিনামূল্যের কাজের একটি গ্রন্থাগার।
+
+Apri Scaricati
+Downloads খুলুন
+
+Torna ai download
+ডাউনলোডে ফিরুন
+
+Dall'Internet Archive: materiale libero, per nome.
+Internet Archive থেকে: বিনামূল্যের কাজ, নাম অনুযায়ী।
+
+Scarica solo ciò che hai il diritto di avere.
+যা নেওয়ার অধিকার আছে শুধু তাই ডাউনলোড করুন।
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point হলো justOS-এর ব্রাউজার: হালকা ও বিজ্ঞাপনমুক্ত। Firefox স্টোরে আছে।
+
+Il browser completo, per i siti che chiedono JavaScript.
+যেসব সাইটে JavaScript দরকার তাদের জন্য পূর্ণ ব্রাউজার।
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR যেকোনো সাইট খোলে: ভিডিও, মেইল, ব্যাংকিং। এটি justOS-এর ব্রাউজার Point-এর চেয়ে ভারী: Point যে সাইট দেখাতে পারে না তার জন্য ব্যবহার করুন। লিংকও Firefox-এ খুলতে: Settings › ডিফল্ট অ্যাপ।
+
+Apre i programmi per Windows (.exe e .msi).
+Windows প্রোগ্রাম (.exe ও .msi) খোলে।
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Wine থাকলে .exe বা .msi ফাইলে ডাবল ক্লিকে প্রোগ্রাম বা তার সেটআপ খোলে। এটি Debian-এর Wine, শুধু 64-বিট প্রোগ্রামের জন্য: কিছু বড় প্রোগ্রাম চালু হয় না, আর 3D গেম ধীর।
+
+Un disegno al volo, o due frecce su una schermata.
+দ্রুত আঁকা, বা স্ক্রিনশটে দুটি তীর।
+
+Sfoglia, ordina e ritocca le foto.
+ছবি ব্রাউজ, সাজান ও টাচ আপ করুন।
+
+Sviluppa le foto RAW, come Lightroom.
+Lightroom-এর মতো RAW ছবি ডেভেলপ করুন।
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable মূল ফাইলে হাত না দিয়ে RAW ছবি তালিকাভুক্ত ও ডেভেলপ করে। অন্তত 4 GB মেমরির কম্পিউটার চায়।
+
+Lo sviluppo dei RAW, nei dettagli.
+RAW ডেভেলপমেন্ট, খুঁটিনাটি পর্যন্ত।
+
+Sceglie un colore e ne dà il codice.
+একটি রং বাছুন ও তার কোড পান।
+
+Guarda, confronta e gestisce i caratteri.
+ফন্ট দেখুন, তুলনা ও পরিচালনা করুন।
+
+Scrive documenti, leggerissimo.
+ডকুমেন্ট লিখুন, খুব হালকা।
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord চিঠি ও ডকুমেন্ট লেখে এবং .doc ও .odt ফাইল খোলে, যেসব কম্পিউটারে LibreOffice খুব ভারী।
+
+La contabilità di casa o di una piccola impresa.
+বাড়ি বা ছোট ব্যবসার হিসাব।
+
+Le spese di casa, con grafici chiari.
+পরিষ্কার চার্টসহ বাড়ির খরচ।
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank আয় ও ব্যয় লিখে রাখে এবং টাকা কোথায় যায় দেখায়। ব্যাংকের ফাইল (QIF, OFX, CSV) আমদানি করে।
+
+Appunti collegati tra loro, come un wiki.
+উইকির মতো পরস্পর যুক্ত নোট।
+
+Unisce, divide e riordina i PDF.
+PDF জোড়া, ভাগ ও ক্রম বদলান।
+
+L'albero genealogico di famiglia.
+বংশতালিকা।
+
+La posta elettronica, veloce e leggera.
+দ্রুত ও হালকা ইমেল।
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail IMAP ও POP মেইলবক্স পড়ে এবং পুরনো কম্পিউটারেও মুহূর্তে চালু হয়।
+
+Le notizie dei siti che segui (RSS).
+আপনি যেসব সাইট অনুসরণ করেন তাদের খবর (RSS)।
+
+Sistema titoli e copertine della musica.
+গানের শিরোনাম ও কভার ঠিক করুন।
+
+Converte la musica in un altro formato.
+গান অন্য ফরম্যাটে রূপান্তর করুন।
+
+Confronta file e cartelle, fianco a fianco.
+পাশাপাশি ফাইল ও ফোল্ডার তুলনা করুন।
+
+Guarda e cambia i byte di un file.
+ফাইলের বাইট দেখুন ও বদলান।
+
+La storia di un progetto Git, a colori.
+রঙে Git প্রজেক্টের ইতিহাস।
+
+Apre e modifica i database SQLite.
+SQLite ডেটাবেস খুলুন ও সম্পাদনা করুন।
+
+Il sudoku, da facile a molto difficile.
+সুডোকু, সহজ থেকে খুব কঠিন।
+
+Il campo minato.
+মাইনক্ষেত্র।
+
+Il solitario con le tessere del mahjong.
+মাহজং টাইল দিয়ে সলিটেয়ার।
+
+Gli scacchi, contro il computer o un amico.
+দাবা, কম্পিউটার বা বন্ধুর বিরুদ্ধে।
+
+I blocchi che cadono.
+পড়তে থাকা ব্লক।
+
+Il serpente che mangia e cresce.
+যে সাপ খায় আর বড় হয়।
+
+Forza quattro.
+একসারিতে চার।
+
+Il Reversi (Othello).
+Reversi (Othello)।
+
+Sposta i blocchi e libera quello giusto.
+ব্লক সরিয়ে সঠিকটিকে মুক্ত করুন।
+
+Svuota la tavola a gruppi di colore.
+রঙের দল ধরে বোর্ড খালি করুন।
+
+Le versioni del tuo codice.
+আপনার কোডের সংস্করণ।
+
+Il linguaggio Python 3.
+Python 3 ভাষা।
+
+JavaScript fuori dal browser, con npm.
+ব্রাউজারের বাইরে JavaScript, npm-সহ।
+
+I compilatori C e C++.
+C ও C++ কম্পাইলার।
+
+Il linguaggio Go.
+Go ভাষা।
+
+Il linguaggio Rust, lo stesso di justOS.
+Rust ভাষা, justOS-এর মতোই।
+
+Il linguaggio Ruby.
+Ruby ভাষা।
+
+Il linguaggio PHP, con un piccolo server.
+PHP ভাষা, ছোট সার্ভারসহ।
+
+Un database in un solo file.
+এক ফাইলে ডেটাবেস।
+
+L'editor Vim, rifatto.
+নতুন করে গড়া Vim এডিটর।
+
+Processi e memoria, nel Terminale.
+টার্মিনালে প্রসেস ও মেমরি।
+
+Più terminali in uno.
+একটিতে একাধিক টার্মিনাল।
+
+Due cartelle affiancate, nel Terminale.
+টার্মিনালে পাশাপাশি দুটি ফোল্ডার।
+
+Apre e crea archivi 7z, zip e molti altri.
+7z, zip ও আরও অনেক আর্কাইভ খোলে ও তৈরি করে।
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+টার্মিনালে: 7z x archive.7z খোলে, 7z a new.7z folder তৈরি করে।
+
+Copia solo ciò che è cambiato.
+শুধু যা বদলেছে তা কপি করুন।
+
+PDF dal Terminale: unire, dividere, togliere la password.
+টার্মিনাল থেকে PDF: জোড়া, ভাগ, পাসওয়ার্ড সরানো।
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+উদাহরণ: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+ছবির ভেতরের লেখা পড়ুন (OCR)।
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+উদাহরণ: tesseract photo.png text -l ita ছবিতে যা লেখা তা text.txt-এ লেখে।
+
+I dati nascosti nelle foto.
+ছবিতে লুকানো ডেটা।
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg ক্যামেরা, তারিখ ও স্থান জানায়; exiftool -all= photo.jpg সেগুলো সরায়।
+
+Scarica video e audio da molti siti.
+বহু সাইট থেকে ভিডিও ও অডিও ডাউনলোড করুন।
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+উদাহরণ: yt-dlp ঠিকানা। যা নেওয়ার অধিকার আছে শুধু তাই ডাউনলোড করুন।
+
+Cosa c'è sulla tua rete.
+আপনার নেটওয়ার্কে কী আছে।
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap কম্পিউটার ও খোলা পোর্টের তালিকা দেয়। শুধু নিজের নেটওয়ার্কে বা অনুমতি নিয়ে ব্যবহার করুন।
+
+Entra in un altro computer (SSH).
+অন্য কম্পিউটারে ঢুকুন (SSH)।
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computer অন্য কম্পিউটারে টার্মিনাল খোলে; scp সেখানে ফাইল কপি করে।
+
+Il tuo computer in una schermata.
+এক স্ক্রিনে আপনার কম্পিউটার।
+
+La pioggia di Matrix nel Terminale.
+টার্মিনালে Matrix-বৃষ্টি।
+
+Il browser di justOS: leggero e senza pubblicità.
+justOS-এর ব্রাউজার: হালকা ও বিজ্ঞাপনমুক্ত।
+
+Crea
+তৈরি করুন
+
+Metti
+যোগ করুন
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+ডেস্কটপে সরাতে উইজেট টেনে আনুন। এখানে নিজের উইজেট বানান: লেখা, কাউন্টডাউন, ফাইল, সময়।
+
+Calendario, sistema, note e i tuoi
+ক্যালেন্ডার, সিস্টেম, নোট ও আপনারগুলো
+
+Nuovo widget
+নতুন উইজেট
+
+Cosa mostra
+এটি কী দেখায়
+
+Il testo in grande
+বড় লেখা
+
+Il giorno: 30/6/2027
+দিন: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+ফাইল: /home/Documenti/lista.txt
+
+Simbolo
+প্রতীক
+
+Un clic apre
+ক্লিকে খোলে
+
+Un'app, un indirizzo o un file. Vuoto: niente
+অ্যাপ, ঠিকানা বা ফাইল। খালি: কিছু না
+
+Il widget non si può scrivere sul disco
+উইজেট ডিস্কে লেখা যাচ্ছে না
+
+Vacanze
+ছুটি
+
+calendario
+ক্যালেন্ডার
+
+Data
+তারিখ
+
+Conto alla rovescia
+কাউন্টডাউন
+
+File di testo
+টেক্সট ফাইল
+
+Scrivi il testo da mostrare
+দেখানোর লেখাটি লিখুন
+
+Scrivi una data, per esempio 30/6/2027
+একটি তারিখ লিখুন, যেমন 30/6/2027
+
+Questo file non c'è
+এই ফাইলটি নেই
+
+giorno che manca
+দিন বাকি
+
+giorni che mancano
+দিন বাকি
+
+giorno passato
+দিন আগে
+
+giorni passati
+দিন আগে
+
+di memoria in uso
+মেমরি ব্যবহৃত
+
+liberi
+খালি
+
+Creato da te
+আপনার তৈরি
+
+Non c'è un'app che si chiama {}
+{} নামে কোনো অ্যাপ নেই
+
+dice a un SSD quali blocchi sono liberi
+SSD-কে জানায় কোন ব্লক খালি
+
+Fa parte di justOS: non si può eliminare.
+এটি justOS-এর অংশ: সরানো যায় না।
+
+«{}» è aperta: chiudila e riprova.
+“{}” খোলা আছে: বন্ধ করে আবার চেষ্টা করুন।
+
+Non disinstallata: {}
+আনইনস্টল হয়নি: {}
+
+Disinstallata, con {} di dati.
+{} ডেটাসহ আনইনস্টল হয়েছে।
+
+Disinstallata.
+আনইনস্টল হয়েছে।
+
+Si apre il suo programma di disinstallazione.
+এর নিজের আনইনস্টলার খুলছে।
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+শর্টকাট সরানো হয়েছে: ফাইলগুলো এখনও Wine-এর C: ড্রাইভে আছে।
+
+Elimina app
+অ্যাপ মুছুন
+
+Spostare «{}» nel Cestino?
+“{}” ট্র্যাশে সরাবেন?
+
+Spostare {} app nel Cestino?
+{}টি অ্যাপ ট্র্যাশে সরাবেন?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+ট্র্যাশ খালি করলে এটি আনইনস্টল হয়। তার আগে পর্যন্ত ফেরানো যায়।
+
+Elimina anche i suoi dati
+এর ডেটাও মুছুন
+
+Impostazioni, salvataggi e cache
+সেটিংস, সেভ ও ক্যাশে
+
+Nessun dato trovato
+কোনো ডেটা পাওয়া যায়নি
+
+Impostazioni, salvataggi e cache: {}
+সেটিংস, সেভ ও ক্যাশে: {}
+
+Questa app non è più installata.
+এই অ্যাপ আর ইনস্টল করা নেই।
+
+Conferma nella finestra che si è aperta.
+যে উইন্ডো খুলেছে তাতে নিশ্চিত করুন।
+
+Rimetti a posto
+আগের জায়গায় রাখুন
+
+Scarica con BitTorrent: link magnet e file .torrent.
+BitTorrent দিয়ে ডাউনলোড: ম্যাগনেট লিংক ও .torrent ফাইল।
+
+Per aprirlo, installa Torrent dal Negozio.
+এটি খুলতে স্টোর থেকে Torrent ইনস্টল করুন।
+
+I siti vedono questo PC come
+ওয়েবসাইট এই PC-কে দেখে
+
+Dal prossimo avvio del browser
+ব্রাউজার পরের বার চালু হওয়া থেকে
+
+Cerca o indirizzo
+খুঁজুন বা ঠিকানা
+
+Ricarica
+রিলোড
+
+Segnalibro
+বুকমার্ক
+
+Segnalibri
+বুকমার্ক
+
+Apri con un altro browser
+অন্য ব্রাউজারে খুলুন
+
+Schede
+ট্যাব
+
+Chiudi scheda
+ট্যাব বন্ধ করুন
+
+Elementi bloccati: {}
+ব্লক করা উপাদান: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+হালকা ওয়েব: বিজ্ঞাপন লোড হওয়ার আগেই ব্লক হয়।
+
+Nessun segnalibro
+এখনও কোনো বুকমার্ক নেই
+
+Apri una pagina e premi la stella.
+একটি পৃষ্ঠা খুলে তারায় চাপুন।
+
+Nessuna pagina visitata
+এখনও কোনো পৃষ্ঠা দেখা হয়নি
+
+Cancella cronologia
+ইতিহাস মুছুন
+
+Mostra altro
+আরও দেখান
+
+Mostra tutto
+সব দেখান
+
+Esegue gli script delle pagine
+পৃষ্ঠার স্ক্রিপ্ট চালায়
+
+JavaScript non è disponibile su questo sistema.
+এই সিস্টেমে JavaScript উপলব্ধ নয়।
+
+Estensioni
+এক্সটেনশন
+
+Blocco pubblicità
+বিজ্ঞাপন ব্লকার
+
+Pubblicità, tracciamento e avvisi sui cookie
+বিজ্ঞাপন, ট্র্যাকার ও কুকি ব্যানার
+
+Aggiungi le tue in {}
+{}-এ নিজেরগুলো যোগ করুন
+
+Caricamento…
+লোড হচ্ছে…
+
+Impossibile aprire la pagina
+পৃষ্ঠাটি খোলা যায়নি
+
+È un file, non una pagina.
+এটি একটি ফাইল, পৃষ্ঠা নয়।
+
+Salva in Scaricati
+Downloads-এ সংরক্ষণ করুন
+
+Salvato in Scaricati: {}
+Downloads-এ সংরক্ষিত: {}
+
+Cerca nella pagina
+পৃষ্ঠায় খুঁজুন
+
+Solo il testo
+শুধু লেখা
+
+Tutta la pagina
+পুরো পৃষ্ঠা দেখান
+
+Risultati: {}
+ফলাফল: {}
+
+Niente da leggere
+পড়ার কিছু নেই
+
+Questa pagina non ha testo da leggere.
+এই পৃষ্ঠায় পড়ার মতো লেখা নেই।
+
+Il server ha risposto con l'errore {}.
+সার্ভার ত্রুটি {} দিয়ে সাড়া দিয়েছে।
+
+Point non apre i link {}:
+Point {}: লিংক খোলে না
+
+Schede in alto
+ট্যাব উপরে
+
+Schede di lato
+ট্যাব পাশে
+
+In una riga sopra la pagina, non nella barra laterale
+পৃষ্ঠার উপরে এক সারিতে, সাইডবারে নয়
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+কম্পিউটার এটি দেখছে, কিন্তু পড়তে গেলে সাড়া দেয় না। অন্য পোর্টে চেষ্টা করুন।
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+কম্পিউটার এটি দেখছে, কিন্তু এতে justOS-এর চেনা কোনো ফরম্যাট নেই।
+
+Barra laterale
+সাইডবার
+
+Hello
+হ্যালো
+
+giorno {} di 365
+365-এর মধ্যে দিন {}
+
+Mancano
+বাকি
+
+{} giorni
+{} দিন
+
+Messaggio
+বার্তা
+
+Riapri la scheda chiusa
+বন্ধ ট্যাব আবার খুলুন
+
+Salva la pagina
+পৃষ্ঠা সংরক্ষণ করুন
+
+Trova nella pagina
+পৃষ্ঠায় খুঁজুন
+
+Vista lettura
+রিডার ভিউ
+
+Rimpicciolisci
+জুম আউট
+
+Pagina iniziale
+হোম পেজ
+
+Impostazioni di Point
+Point সেটিংস
+
+Ci sono già 8 schede: chiudine una.
+আগে থেকেই 8টি ট্যাব আছে: একটি বন্ধ করুন।
+
+Aggiunta ai segnalibri
+বুকমার্কে যোগ হয়েছে
+
+Tolta dai segnalibri
+বুকমার্ক থেকে সরানো হয়েছে
+
+Niente apre questo collegamento.
+এই লিংক কিছুই খোলে না।
+
+Sto scaricando…
+ডাউনলোড হচ্ছে…
+
+Non scaricato: errore {}
+ডাউনলোড হয়নি: ত্রুটি {}
+
+Non scaricato: {}
+ডাউনলোড হয়নি: {}
+
+In Scaricati:
+Downloads-এ:
+
+Dati dei siti cancellati
+সাইটের ডেটা মোছা হয়েছে
+
+Copia l'indirizzo del collegamento
+লিংকের ঠিকানা কপি করুন
+
+Scarica il collegamento
+লিংক ডাউনলোড করুন
+
+Apri l'immagine
+ছবি খুলুন
+
+Salva l'immagine
+ছবি সংরক্ষণ করুন
+
+Cerca il testo sul web
+লেখাটি ওয়েবে খুঁজুন
+
+Cerca o scrivi un indirizzo
+খুঁজুন বা ঠিকানা লিখুন
+
+Point non ha il permesso di usare la rete.
+Point-এর নেটওয়ার্ক ব্যবহারের অনুমতি নেই।
+
+Il server non ha risposto in tempo.
+সার্ভার সময়মতো সাড়া দেয়নি।
+
+Il server non si raggiunge.
+সার্ভারে পৌঁছানো যাচ্ছে না।
+
+Il sito rimanda sempre a un altro indirizzo.
+সাইটটি বারবার অন্য ঠিকানায় পাঠাচ্ছে।
+
+Riapri le schede dell'ultima volta
+আগের সেশনের ট্যাব আবার খুলুন
+
+Scrivi un indirizzo o qualcosa da cercare.
+ঠিকানা বা খোঁজার কিছু লিখুন।
+
+Nessuna pagina visitata.
+কোনো পৃষ্ঠা দেখা হয়নি।
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+কোনো বুকমার্ক নেই: ঠিকানার পাশের তারা একটি যোগ করে।
+
+Pagine
+পৃষ্ঠা
+
+Senza, le pagine sono più leggere ma molte non funzionano
+এটি ছাড়া পৃষ্ঠা হালকা, কিন্তু অনেকগুলো কাজ করে না
+
+Blocco della pubblicità
+বিজ্ঞাপন ব্লকিং
+
+Dati
+ডেটা
+
+Cancella cookie, dati dei siti e cache
+কুকি, সাইটের ডেটা ও ক্যাশে মুছুন
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Point ওয়েবসাইটের কাছে নিজেকে কী বলে পরিচয় দেয় (justOS, Windows, Mac, Linux বা Android) তা সিস্টেম Settings-এ বাছা হয়।
+
+Pagina non aperta
+পৃষ্ঠা খোলা হয়নি
+
+La pagina non si apre
+পৃষ্ঠাটি খোলে না
+
+Lista di filtri
+ফিল্টার তালিকা
+
+Ad blocker
+বিজ্ঞাপন ব্লকার
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+বিজ্ঞাপন, ট্র্যাকিং ও কুকি ব্যানার থামায়
+
+Point non apre questo tipo di indirizzo.
+Point এই ধরনের ঠিকানা খোলে না।
+
+Questo sito non si lascia mostrare dentro un altro.
+এই সাইট অন্য সাইটের ভেতরে দেখানোর অনুমতি দেয় না।
+
+Il server ha risposto con l'errore
+সার্ভার ত্রুটি দিয়ে সাড়া দিয়েছে
+
+Non c'è abbastanza memoria per questa pagina.
+এই পৃষ্ঠার জন্য যথেষ্ট মেমরি নেই।
+
+La pagina continua a mandare altrove: fermata.
+পৃষ্ঠাটি বারবার অন্যত্র পাঠাচ্ছে: থামানো হয়েছে।
+
+Il file non si legge.
+ফাইলটি পড়া যাচ্ছে না।
+
+Il file è troppo grande per questa pagina.
+এই পৃষ্ঠার জন্য ফাইলটি খুব বড়।
+
+In questa pagina non c'è un testo da leggere.
+এই পৃষ্ঠায় পড়ার কোনো লেখা নেই।
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+justOS-এর ব্রাউজার: হালকা, দ্রুত ও বিজ্ঞাপনমুক্ত।
+
+Link è spento
+Link বন্ধ আছে
+
+Nessun telefono
+কোনো ফোন নেই
+
+Solo file, non cartelle
+শুধু ফাইল, ফোল্ডার নয়
+
+Niente da comprimere
+সংকুচিত করার কিছু নেই
+
+Niente da comprimere.
+সংকুচিত করার কিছু নেই।
+
+Estrai testo
+লেখা বের করুন
+
+Nessun testo
+কোনো লেখা নেই
+
+Nessun file da inviare.
+পাঠানোর কোনো ফাইল নেই।
+
+Non inviato: {}.
+পাঠানো হয়নি: {}।
+
+Il file va al telefono.
+ফাইলটি ফোনে যাচ্ছে।
+
+{} file vanno al telefono.
+{}টি ফাইল ফোনে যাচ্ছে।
+
+Troppi file per un archivio.
+একটি আর্কাইভের জন্য খুব বেশি ফাইল।
+
+Non si legge {}.
+{} পড়া যাচ্ছে না।
+
+Troppo grande per un archivio (oltre 512 MB).
+আর্কাইভের জন্য খুব বড় (512 MB-এর বেশি)।
+
+Non si scrive l'archivio qui.
+এখানে আর্কাইভ লেখা যাচ্ছে না।
+
+Nessun testo in questi file.
+এই ফাইলগুলোতে কোনো লেখা নেই।
+
+Troppo grande (oltre 512 MB).
+খুব বড় (512 MB-এর বেশি)।
+
+Nessun testo leggibile (forse è una scansione).
+পড়ার মতো লেখা নেই (হয়তো এটি স্ক্যান)।
+
+Testo copiato, ma non si salva qui.
+লেখা কপি হয়েছে, কিন্তু এখানে সংরক্ষণ করা যাচ্ছে না।
+
+{} parole copiate negli appunti e in {}.
+{}টি শব্দ ক্লিপবোর্ডে ও {}-এ কপি হয়েছে।
+
+{} parole copiate negli appunti.
+{}টি শব্দ ক্লিপবোর্ডে কপি হয়েছে।
+
+il sistema non si mette in pausa
+সিস্টেম থামানো যায় না
+
+il programma non c'è più
+প্রোগ্রামটি আর নেই
+
+Scrivi un nome
+একটি নাম লিখুন
+
+Al massimo 63 caratteri
+সর্বোচ্চ 63টি অক্ষর
+
+Non può iniziare o finire con un trattino
+হাইফেন দিয়ে শুরু বা শেষ হতে পারে না
+
+Solo lettere senza accenti, cifre e trattini
+শুধু উচ্চারণচিহ্নহীন অক্ষর, সংখ্যা ও হাইফেন
+
+dispositivo non trovato
+ডিভাইস পাওয়া যায়নি
+
+non si può scrivere in Scaricati
+Downloads-এ লেখা যাচ্ছে না
+
+disco pieno
+ডিস্ক পূর্ণ
+
+lettura non riuscita
+পড়া ব্যর্থ
+
+Sospensione non riuscita
+স্লিপে যাওয়া যায়নি
+
+L'app si è chiusa per un errore.
+একটি ত্রুটির কারণে অ্যাপটি বন্ধ হয়ে গেছে।
+
+Non è un file torrent valido.
+বৈধ টরেন্ট ফাইল নয়।
+
+Il link magnet non è valido.
+ম্যাগনেট লিংকটি বৈধ নয়।
+
+Non si scarica: {}
+ডাউনলোড করা যাচ্ছে না: {}
+
+Il server risponde con l'errore {}.
+সার্ভার ত্রুটি {} দিয়ে সাড়া দিচ্ছে।
+
+Un file scaricato è più corto di prima.
+একটি ডাউনলোড করা ফাইল আগের চেয়ে ছোট।
+
+Non si scrive sul disco: {}
+ডিস্কে লেখা যাচ্ছে না: {}
+
+Questo torrent non si può leggere.
+এই টরেন্ট পড়া যাচ্ছে না।
+
+Servono {} liberi sul disco, ce ne sono {}.
+ডিস্কে {} খালি দরকার, আছে {}।
+
+Il download è finito: è in Scaricati.
+ডাউনলোড শেষ: Downloads-এ আছে।
+
+{} · {} · {} connessi
+{} · {} · {}টি সংযুক্ত
+
+{} · {} · {} connessi{}
+{} · {} · {}টি সংযুক্ত{}
+
+Finito · {} · condivido a {}
+সমাপ্ত · {} · {}-এ শেয়ার হচ্ছে
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+justOS-এর টরেন্ট ক্লায়েন্ট। Internet Archive-এর বিনামূল্যের কাজ খোঁজে, ব্রাউজার থেকেও ম্যাগনেট লিংক ও .torrent ফাইল খোলে, আর রিস্টার্টের পরে ডাউনলোড আবার শুরু করে। ফাইল Downloads-এ যায়। এটি আগে থেকেই সিস্টেমের অংশ: ইনস্টল করলে কিছু ডাউনলোড না করেই চালু হয়। এটি এখনও ট্র্যাফিক এনক্রিপ্ট করে না এবং আগত সংযোগ গ্রহণ করে না।
+
+Aggiornamento disponibile
+আপডেট উপলব্ধ
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} বেরিয়েছে: GitHub-এর রিলিজে পাবেন।
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} বেরিয়েছে: এই কম্পিউটার স্লটযুক্ত ডিস্ক থেকে চালু হয়নি, তাই হাতে ইনস্টল করুন।
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} ইনস্টলের জন্য প্রস্তুত: এই কম্পিউটার সম্পর্কে-তে পাবেন।
+
+nessun aggiornamento di sistema
+কোনো সিস্টেম আপডেট নেই
+
+sto già aggiornando
+আগে থেকেই আপডেট হচ্ছে
+
+justOS {} è pronto
+justOS {} প্রস্তুত
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+পরের রিস্টার্টে চালু হবে: যখন ইচ্ছা রিস্টার্ট করুন।
+
+Aggiornamento di sistema non riuscito
+সিস্টেম আপডেট ব্যর্থ
+
+Campo minato
+মাইনসুইপার
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+একটি সংখ্যা বলে কতগুলো মাইন ঘরটিকে ছুঁয়ে আছে। খুলতে ক্লিক করুন, পতাকা দিতে ডান ক্লিক (বা F) করুন। তিনটি স্তর: সহজ, মাঝারি ও কঠিন। প্রথম চালে কখনো মাইন থাকে না।
+
+Partita
+খেলা
+
+Livello
+স্তর
+
+Nuova partita
+নতুন খেলা
+
+Metti o togli la bandierina
+পতাকা বসান বা সরান
+
+Facile
+সহজ
+
+Difficile
+কঠিন
+
+Hai vinto!
+আপনি জিতেছেন!
+
+Boom!
+বুম!
+
+In {} secondi
+{} সেকেন্ডে
+
+Mancavano {} celle
+{}টি ঘর বাকি ছিল
+
+Clic per un'altra partita
+আবার খেলতে ক্লিক করুন
+
+Disegno
+ড্রয়িং
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+তিন আকারে পেন্সিল, ব্রাশ ও ইরেজার, রেখা, আয়তক্ষেত্র ও বৃত্ত, এলাকা ভরাটের পেইন্ট বাকেট এবং চৌদ্দ রঙের প্যালেট। শেষ ধাপগুলো পূর্বাবস্থায় ফেরান এবং Pictures ফোল্ডারে আঁকা সংরক্ষণ করুন, যেখানে ছবি অ্যাপ সেগুলো খোলে।
+
+Cerchio
+বৃত্ত
+
+Riempi
+ভরাট
+
+ in Immagini
+ ছবিতে
+
+Salvato come «{}»
+“{}” নামে সংরক্ষিত
+
+Salvato{} come «{}»
+{} “{}” নামে সংরক্ষিত
+
+Aperto «{}»
+“{}” খোলা হয়েছে
+
+Non è un'immagine QOI
+QOI ছবি নয়
+
+Disegno apre le immagini QOI
+ড্রয়িং QOI ছবি খোলে
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+তীর কী দিয়ে সব টাইল সরান: একই সংখ্যার দুটি টাইল ছুঁলে তারা দ্বিগুণ মানের একটি হয়ে যায়। প্রতিটি চালে একটি নতুন টাইল আসে। 2048-এ পৌঁছাতে পারবেন? আপনার সেরা স্কোর সংরক্ষিত থাকে।
+
+PUNTI
+স্কোর
+
+RECORD
+সেরা
+
+Unisci le tessere fino a 2048
+2048 পর্যন্ত টাইল মেলান
+
+Continua per un punteggio più alto
+বেশি স্কোরের জন্য চালিয়ে যান
+
+Premi un tasto freccia
+একটি তীর কী চাপুন
+
+Fine partita
+খেলা শেষ
+
+{} punti
+{} পয়েন্ট
+
+Invio per ricominciare
+আবার শুরু করতে Enter
+
+Serpente
+সাপ
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+ক্লাসিক সাপের খেলা: তীর কী দিয়ে চালান, স্পেস বার থামায়। যত বেশি আপেল খাবেন, সাপ তত লম্বা ও দ্রুত হবে।
+
+Pronto?
+প্রস্তুত?
+
+Premi una freccia per partire
+শুরু করতে একটি তীর কী চাপুন
+
+Spazio per riprendere
+আবার শুরু করতে Space
+
+{} mele
+{}টি আপেল
+
+Invio o clic per ricominciare
+আবার শুরু করতে Enter বা ক্লিক
+
+Sudoku
+সুডোকু
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+প্রতিটি খেলা নতুন এবং একটিই সমাধান। তিনটি কঠিনতার স্তর, নোটের পেন্সিল, লালে চিহ্নিত ভুল এবং একটি চলমান টাইমার।
+
+TEMPO
+সময়
+
+Errori: {}
+ভুল: {}
+
+Matita: sì
+পেন্সিল: চালু
+
+Matita: no
+পেন্সিল: বন্ধ
+
+Risolto!
+সমাধান হয়েছে!
+
+In {}:{} con {} errori
+{}:{}-এ, {}টি ভুলসহ
+
+Clic per una nuova partita
+নতুন খেলার জন্য ক্লিক করুন
+
+Tris
+কাটাকুটি
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+justOS তিনটি O সাজানোর আগে তিনটি X সাজান। সহজে কম্পিউটার মাঝে মাঝে ভুল করে; কঠিনে কখনো হারে না।
+
+Pareggio
+ড্র
+
+Vince justOS
+justOS জিতেছে
+
+Tocca a te (X)
+আপনার পালা (X)
+
+justOS ci pensa…
+justOS ভাবছে…
+
+vuota
+খালি
+
+gestito
+পরিচালিত
+
+alle
+·
+
+ieri
+গতকাল
+
+oggi
+আজ
+
+collegato
+সংযুক্ত
+
+associato
+পেয়ার করা
+
+tastiera
+কীবোর্ড
+
+mouse
+মাউস
+
+dispositivo
+ডিভাইস
+
+cuffie
+হেডফোন
+
+Mouse
+মাউস
+
+Tastiera e mouse
+কীবোর্ড ও মাউস
+
+Cuffie o cassa
+হেডফোন বা স্পিকার
+
+aperta
+খোলা
+
+disponibile
+উপলব্ধ
+
+installato
+ইনস্টল করা
+
+scaricato
+ডাউনলোড করা
+
+scarico
+ডাউনলোড হচ্ছে
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+আপেল {}   ·   সেরা {}
+
+TEMPO DEL GIRO
+ল্যাপের সময়
+
+TOTALE
+মোট
+
+Ho guardato in {} cartelle.
+{}টি ফোল্ডারে খোঁজা হয়েছে।
+
+PIN
+PIN
+
+{} in pausa
+{}টি বিরতিতে
+
+memoria
+মেমরি
+
+batteria
+ব্যাটারি
+
+Abbinato a «{}»
+“{}”-এর সাথে পেয়ার করা
+
+romperebbe
+ভেঙে যাবে
+
+disco
+ডিস্ক
+
+altro
+অন্যান্য
+
+formattazione
+ফরম্যাট হচ্ছে
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+পরিচ্ছন্ন সিস্টেম: Point, Files ও ডিস্ক ব্যবস্থাপনা। আসছে: ডিস্ক জায়গার মানচিত্র, ফাইলের আগের সংস্করণ ও সম্পূর্ণ আনইনস্টল।
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+বাজানোর জন্য JustChords (কর্ড, টিউনার, মেট্রোনোম ও স্টেজ মোড), অডিও রেকর্ড ও সম্পাদনার জন্য Audacity, স্বরলিপি লেখার জন্য MuseScore।
+
+School Kit
+School Kit
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, ডকুমেন্ট ভিউয়ার, হাতে লেখা নোটের জন্য Xournal++ এবং ছবির লেখার জন্য Tesseract। আসছে: Pomodoro টাইমারসহ ফোকাস মোড, সেশন হিসেবে সংরক্ষিত ডেস্কটপ ও স্ক্রিনশটে টীকা।
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+সামনে যান
+
+India
+ভারত
+
+Mine {}
+মাইন {}
+
+Salvato in Immagini come «{}»
+Pictures-এ “{}” নামে সংরক্ষিত
+
+Tu {}  ·  Pari {}  ·  justOS {}
+আপনি {}  ·  ড্র {}  ·  justOS {}
+
+mai
+কখনো না
+
+consentita
+অনুমোদিত
+
+consentite
+অনুমোদিত
+
+negata
+প্রত্যাখ্যাত
+
+negate
+প্রত্যাখ্যাত
+
+telefono
+ফোন
+
+altri
+আরও
+
+{} · {} core
+{} · {}টি কোর
+
+{} × {} · {} monitor
+{} × {} · {}টি মনিটর
+
+{} min
+{} মিনিট
+
+{} min {} s
+{} মিনিট {} সেকেন্ড
+
+Aggiungo…
+যোগ হচ্ছে…
+
+In Immagini: {}
+Pictures-এ: {}
+
+In Immagini › Ritagli
+Pictures › Snips-এ
+
+l'id va scritto in minuscolo, senza spazi
+id ছোট হাতের অক্ষরে হতে হবে, ফাঁকা স্থান ছাড়া
+
+Alpe di Siusi
+আল্পে দি সিউসি
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+একই Wi-Fi নেটওয়ার্কে ফোনে JustOS Connect খুলে এই কম্পিউটারে ট্যাপ করুন।
+
+Accendi Connect per collegare un telefono.
+ফোন যুক্ত করতে Connect চালু করুন।
+
+L'app per Android: justos.dev/connect
+Android অ্যাপ: justos.dev/connect
+
+Bem-vindo.txt
+Welcome.txt
+
+Nessuna rete trovata.
+কোনো নেটওয়ার্ক পাওয়া যায়নি।
+
+chiavetta USB
+USB স্টিক
+
+scheda di memoria
+মেমরি কার্ড
+
+un disco esterno
+একটি বাহ্যিক ডিস্ক
+
+{}/Disegno {}.qoi
+{}/Drawing {}.qoi
+
+Disegno.qoi
+Drawing.qoi
+
+{} app consentita
+{}টি অ্যাপ অনুমোদিত
+
+{} app consentite
+{}টি অ্যাপ অনুমোদিত
+
+{} negata
+{}টি প্রত্যাখ্যাত
+
+{} negate
+{}টি প্রত্যাখ্যাত
+
+{} app consentita, {} negata
+{}টি অ্যাপ অনুমোদিত, {}টি প্রত্যাখ্যাত
+
+{} app consentita, {} negate
+{}টি অ্যাপ অনুমোদিত, {}টি প্রত্যাখ্যাত
+
+{} app consentite, {} negata
+{}টি অ্যাপ অনুমোদিত, {}টি প্রত্যাখ্যাত
+
+{} app consentite, {} negate
+{}টি অ্যাপ অনুমোদিত, {}টি প্রত্যাখ্যাত
+
+Visualizzatore di documenti
+ডকুমেন্ট ভিউয়ার
+
+Solitario
+সলিটেয়ার
+
+App Android
+Android অ্যাপ
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} এখান থেকে, GitHub-এর রিলিজ থেকে ইনস্টল হয়।
+
+Scarico {} di {}…
+{} / {} ডাউনলোড হচ্ছে…
+
+Aspetto l'altra installazione…
+অন্য ইনস্টলেশনের অপেক্ষায়…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} এখান থেকে, GitHub-এর রিলিজ থেকে ইনস্টল হয়
+
+Chiavetta: formato non letto
+USB স্টিক: অজানা ফরম্যাট
+
+La chiavetta non risponde
+USB স্টিক সাড়া দিচ্ছে না
+
+Il computer non è collegato a internet.
+কম্পিউটার ইন্টারনেটে যুক্ত নয়।
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+ঠিকানা খোঁজার সময় নেটওয়ার্ক সাড়া দেয় না (DNS)।
+
+Non esiste un sito con questo indirizzo.
+এই ঠিকানায় কোনো সাইট নেই।
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+নিরাপদ সংযোগ ব্যর্থ। তারিখ ও সময়ও দেখুন।
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} বেরিয়েছে: এই সিস্টেম সম্পর্কে থেকে ইনস্টল করুন।
+
+{}: in uso dal sistema
+{}: সিস্টেম ব্যবহার করছে
+
+Conferma MBR
+MBR নিশ্চিত করুন
+
+Conferma
+নিশ্চিত করুন
+
+Formatta
+ফরম্যাট
+
+Inizializza MBR
+MBR শুরু করুন
+
+Verifica
+যাচাই
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+সতর্কতা: এই ডিস্কের সব ডেটা মুছে যাবে (MBR টেবিল + JustFS)।
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+সতর্কতা: এই ডিস্কের সব ডেটা মুছে যাবে (নতুন JustFS ভলিউম)।
+
+Impossibile smontare: {}
+আনমাউন্ট করা যায়নি: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR তৈরি ও ফরম্যাট হয়েছে ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR তৈরি হয়েছে, ফরম্যাট ব্যর্থ ({})
+
+{}: tabella MBR creata
+{}: MBR টেবিল তৈরি হয়েছে
+
+{}: disco azzerato e montato come {}:
+{}: ডিস্ক মুছে {}: হিসেবে মাউন্ট করা হয়েছে
+
+{}: formattazione fallita ({})
+{}: ফরম্যাট ব্যর্থ ({})
+
+{}: nessun problema trovato
+{}: কোনো সমস্যা পাওয়া যায়নি
+
+{}: {} problemi trovati
+{}: {}টি সমস্যা পাওয়া গেছে
+
+{}: verifica non riuscita ({})
+{}: যাচাই ব্যর্থ ({})
+
+{}: ottimizzati {}
+{}: {} ট্রিম করা হয়েছে
+
+{}: TRIM non supportato
+{}: TRIM সমর্থিত নয়
+
+{}: TRIM non riuscito ({})
+{}: TRIM ব্যর্থ ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+বাছা ডিস্ক বদলে গেছে: কাজ বাতিল করা হয়েছে।
+
+Intro di avvio
+বুট ইন্ট্রো
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOS স্টার্টআপ স্ক্রিন (লোগো: sys:/system/boot/logo.qoi)
+
+Classico
+ক্লাসিক
+
+Minimale
+মিনিমাল
+
+Logo
+লোগো
+
+1 min
+1 মিনিট
+
+3 min
+3 মিনিট
+
+10 min
+10 মিনিট
+
+30 min
+30 মিনিট
+
+1 ora
+1 ঘণ্টা
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+নিষ্ক্রিয়তার পরে ডিসপ্লে বন্ধ করে ও কম্পিউটার স্লিপে পাঠায়, ব্যাটারি ও চার্জারে আলাদা টাইমারসহ।
+
+Alimentatore collegato
+পাওয়ার অ্যাডাপ্টার সংযুক্ত
+
+A batteria
+ব্যাটারিতে
+
+Rete elettrica
+মেইন পাওয়ার
+
+Stato attuale del computer
+বর্তমান পাওয়ার অবস্থা
+
+In scarica
+ডিসচার্জ হচ্ছে
+
+Carica
+চার্জ সম্পূর্ণ
+
+Batteria interna
+অভ্যন্তরীণ ব্যাটারি
+
+Salute batteria
+ব্যাটারির স্বাস্থ্য
+
+Capacità massima rispetto al nuovo
+নতুনের তুলনায় সর্বোচ্চ ধারণক্ষমতা
+
+Spegni schermo (batteria)
+ডিসপ্লে বন্ধ (ব্যাটারি)
+
+Senza attività a batteria
+ব্যাটারিতে নিষ্ক্রিয় থাকলে
+
+Sospendi (batteria)
+স্লিপ (ব্যাটারি)
+
+Mette il computer in sospensione
+কম্পিউটার স্লিপে পাঠায়
+
+Spegni schermo (corrente)
+ডিসপ্লে বন্ধ (চার্জার)
+
+Senza attività collegato alla rete
+চার্জারে নিষ্ক্রিয় থাকলে
+
+Sospendi (corrente)
+স্লিপ (চার্জার)
+
+Ripristina le impostazioni
+সেটিংস রিসেট করুন
+
+Inizializza justOS
+justOS মুছুন
+
+Cancella e riavvia
+মুছে রিস্টার্ট করুন
+
+Inizializza
+মুছুন
+
+File, app e reti restano
+ফাইল, অ্যাপ ও নেটওয়ার্ক থাকবে
+
+Cancella file, app installate, reti e impostazioni
+ফাইল, ইনস্টল করা অ্যাপ, নেটওয়ার্ক ও সেটিংস মোছে
+
+Non si può annullare: premi ancora
+এটি ফেরানো যাবে না: আবার চাপুন
+
+Premi ancora per confermare
+নিশ্চিত করতে আবার চাপুন
+
+Aggiornamento sulla chiavetta
+স্টিকে আপডেট
+
+Torna a {}
+{}-এ ফিরে যান
+
+Batteria {}%
+ব্যাটারি {}%
+
+justOS {} è cambiato
+justOS {} বদলে গেছে
+
+questo computer non è partito da un disco con le due copie del sistema
+এই কম্পিউটার সিস্টেমের দুটি কপিসহ ডিস্ক থেকে চালু হয়নি
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+সিকিউর বুট চালু থাকলে এই সংস্করণ USB স্টিক থেকে ইনস্টল হয়
+
+la release {} non ha i file per aggiornare da qui
+রিলিজ {}-এ এখান থেকে আপডেটের ফাইল নেই
+
+{}: il download non è riuscito ({})
+{}: ডাউনলোড ব্যর্থ ({})
+
+{} non corrisponde alla somma della release
+{} রিলিজের চেকসামের সাথে মেলে না
+
+l'archivio dei file è danneggiato
+ফাইল আর্কাইভ ক্ষতিগ্রস্ত
+
+non riesco a salvare {}: {}
+{} সংরক্ষণ করা যাচ্ছে না: {}

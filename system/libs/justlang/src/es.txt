@@ -7871,3 +7871,239 @@ Prueba las apps de justOS\nElige un fondo en Ajustes\n[x] Inicia justOS\n
 
 @notes welcome
 Te damos la bienvenida a Notas\n\nEscribe aquí tus ideas: la primera línea es el título y todo se guarda solo.\n\nAlgunos atajos:\n• Ctrl+N una nota nueva\n• Ctrl+F buscar en todas las notas\n• Ctrl+L una lista con viñetas\n• Ctrl+P fija la nota arriba\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} se instala desde aquí, desde las releases de GitHub.
+
+Scarico {} di {}…
+Descargando {} de {}…
+
+Aspetto l'altra installazione…
+Esperando a la otra instalación…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} se instala desde aquí, desde las releases de GitHub
+
+Chiavetta: formato non letto
+Memoria USB: formato desconocido
+
+La chiavetta non risponde
+La memoria USB no responde
+
+Il computer non è collegato a internet.
+El equipo no está conectado a internet.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+La red no responde al buscar la dirección (DNS).
+
+Non esiste un sito con questo indirizzo.
+No existe ningún sitio en esta dirección.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+La conexión segura falló. Comprueba también la fecha y la hora.
+
+È uscito justOS {}: si installa da Info sistema.
+Ha salido justOS {}: instálalo desde Acerca de este equipo.
+
+{}: in uso dal sistema
+{}: en uso por el sistema
+
+Conferma MBR
+Confirmar MBR
+
+Conferma
+Confirmar
+
+Formatta
+Formatear
+
+Inizializza MBR
+Inicializar MBR
+
+Verifica
+Verificar
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Atención: se borrarán todos los datos de este disco (tabla MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Atención: se borrarán todos los datos de este disco (nuevo volumen JustFS).
+
+Impossibile smontare: {}
+No se pudo desmontar: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR creado y formateado ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR creado, el formateo falló ({})
+
+{}: tabella MBR creata
+{}: tabla MBR creada
+
+{}: disco azzerato e montato come {}:
+{}: disco borrado y montado como {}:
+
+{}: formattazione fallita ({})
+{}: el formateo falló ({})
+
+{}: nessun problema trovato
+{}: no se encontraron problemas
+
+{}: {} problemi trovati
+{}: {} problemas encontrados
+
+{}: verifica non riuscita ({})
+{}: la verificación falló ({})
+
+{}: ottimizzati {}
+{}: {} optimizados
+
+{}: TRIM non supportato
+{}: TRIM no compatible
+
+{}: TRIM non riuscito ({})
+{}: TRIM falló ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+El disco seleccionado ha cambiado: operación cancelada.
+
+Intro di avvio
+Intro de arranque
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Pantalla de inicio de justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Clásica
+
+Minimale
+Minimalista
+
+Logo
+Logo
+
+1 min
+1 min
+
+3 min
+3 min
+
+10 min
+10 min
+
+30 min
+30 min
+
+1 ora
+1 hora
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Apaga la pantalla y suspende el equipo tras un periodo de inactividad, con tiempos distintos con batería y enchufado.
+
+Alimentatore collegato
+Cargador conectado
+
+A batteria
+Con batería
+
+Rete elettrica
+Red eléctrica
+
+Stato attuale del computer
+Estado actual de la alimentación
+
+In scarica
+Descargando
+
+Carica
+Cargada
+
+Batteria interna
+Batería interna
+
+Salute batteria
+Estado de la batería
+
+Capacità massima rispetto al nuovo
+Capacidad máxima respecto a cuando era nueva
+
+Spegni schermo (batteria)
+Apagar pantalla (batería)
+
+Senza attività a batteria
+Sin actividad con batería
+
+Sospendi (batteria)
+Suspender (batería)
+
+Mette il computer in sospensione
+Suspende el equipo
+
+Spegni schermo (corrente)
+Apagar pantalla (corriente)
+
+Senza attività collegato alla rete
+Sin actividad enchufado
+
+Sospendi (corrente)
+Suspender (corriente)
+
+Ripristina le impostazioni
+Restablecer los ajustes
+
+Inizializza justOS
+Inicializar justOS
+
+Cancella e riavvia
+Borrar y reiniciar
+
+Inizializza
+Inicializar
+
+File, app e reti restano
+Archivos, apps y redes se conservan
+
+Cancella file, app installate, reti e impostazioni
+Borra archivos, apps instaladas, redes y ajustes
+
+Non si può annullare: premi ancora
+No se puede deshacer: pulsa otra vez
+
+Premi ancora per confermare
+Pulsa otra vez para confirmar
+
+Aggiornamento sulla chiavetta
+Actualización en la memoria USB
+
+Torna a {}
+Volver a {}
+
+Batteria {}%
+Batería {}%
+
+justOS {} è cambiato
+justOS {} ha cambiado
+
+questo computer non è partito da un disco con le due copie del sistema
+este equipo no arrancó desde un disco con las dos copias del sistema
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+con el arranque seguro activado, esta versión se instala desde una memoria USB
+
+la release {} non ha i file per aggiornare da qui
+la release {} no tiene archivos para actualizar desde aquí
+
+{}: il download non è riuscito ({})
+{}: la descarga falló ({})
+
+{} non corrisponde alla somma della release
+{} no coincide con la suma de la release
+
+l'archivio dei file è danneggiato
+el archivo comprimido está dañado
+
+non riesco a salvare {}: {}
+no se puede guardar {}: {}

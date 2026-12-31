@@ -7871,3 +7871,239 @@ Próbálja ki a justOS alkalmazásait\nVálasszon háttérképet a Beállításo
 
 @notes welcome
 Üdv a Jegyzetekben\n\nÍrja ide ötleteit: az első sor lesz a cím, és minden magától mentődik.\n\nNéhány billentyűparancs:\n• Ctrl+N új jegyzet\n• Ctrl+F keresés minden jegyzetben\n• Ctrl+L felsorolás\n• Ctrl+P a jegyzet rögzítése felülre\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+A justOS {} innen telepíthető, a GitHub kiadásaiból.
+
+Scarico {} di {}…
+Letöltés: {} / {}…
+
+Aspetto l'altra installazione…
+Várakozás a másik telepítésre…
+
+justOS {} si installa da qui, dalle release su GitHub
+A justOS {} innen telepíthető, a GitHub kiadásaiból
+
+Chiavetta: formato non letto
+Pendrive: ismeretlen formátum
+
+La chiavetta non risponde
+A pendrive nem válaszol
+
+Il computer non è collegato a internet.
+A számítógép nem csatlakozik az internethez.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+A hálózat nem válaszol a címkeresésre (DNS).
+
+Non esiste un sito con questo indirizzo.
+Ezen a címen nincs webhely.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+A biztonságos kapcsolat nem sikerült. Ellenőrizze a dátumot és az időt is.
+
+È uscito justOS {}: si installa da Info sistema.
+Megjelent a justOS {}: telepítse A számítógép névjegye menüből.
+
+{}: in uso dal sistema
+{}: a rendszer használja
+
+Conferma MBR
+MBR megerősítése
+
+Conferma
+Megerősítés
+
+Formatta
+Formázás
+
+Inizializza MBR
+MBR inicializálása
+
+Verifica
+Ellenőrzés
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Figyelem: a lemez minden adata törlődik (MBR-tábla + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Figyelem: a lemez minden adata törlődik (új JustFS-kötet).
+
+Impossibile smontare: {}
+Nem sikerült leválasztani: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR létrehozva és formázva ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR létrehozva, a formázás nem sikerült ({})
+
+{}: tabella MBR creata
+{}: MBR-tábla létrehozva
+
+{}: disco azzerato e montato come {}:
+{}: a lemez törölve és csatolva mint {}:
+
+{}: formattazione fallita ({})
+{}: a formázás nem sikerült ({})
+
+{}: nessun problema trovato
+{}: nem található hiba
+
+{}: {} problemi trovati
+{}: {} hiba található
+
+{}: verifica non riuscita ({})
+{}: az ellenőrzés nem sikerült ({})
+
+{}: ottimizzati {}
+{}: TRIM elvégezve: {}
+
+{}: TRIM non supportato
+{}: a TRIM nem támogatott
+
+{}: TRIM non riuscito ({})
+{}: a TRIM nem sikerült ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+A kiválasztott lemez megváltozott: a művelet megszakítva.
+
+Intro di avvio
+Indítási intró
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+A justOS indítóképernyője (logó: sys:/system/boot/logo.qoi)
+
+Classico
+Klasszikus
+
+Minimale
+Minimális
+
+Logo
+Logó
+
+1 min
+1 perc
+
+3 min
+3 perc
+
+10 min
+10 perc
+
+30 min
+30 perc
+
+1 ora
+1 óra
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Tétlenség után kikapcsolja a kijelzőt és alvó állapotba helyezi a számítógépet, külön időkkel akkumulátorról és hálózatról.
+
+Alimentatore collegato
+Töltő csatlakoztatva
+
+A batteria
+Akkumulátorról
+
+Rete elettrica
+Elektromos hálózat
+
+Stato attuale del computer
+Jelenlegi energiaállapot
+
+In scarica
+Merül
+
+Carica
+Feltöltve
+
+Batteria interna
+Belső akkumulátor
+
+Salute batteria
+Akkumulátor állapota
+
+Capacità massima rispetto al nuovo
+Maximális kapacitás az újhoz képest
+
+Spegni schermo (batteria)
+Kijelző kikapcsolása (akku)
+
+Senza attività a batteria
+Tétlenség akkumulátorról
+
+Sospendi (batteria)
+Alvás (akku)
+
+Mette il computer in sospensione
+Alvó állapotba helyezi a számítógépet
+
+Spegni schermo (corrente)
+Kijelző kikapcsolása (hálózat)
+
+Senza attività collegato alla rete
+Tétlenség hálózati áramról
+
+Sospendi (corrente)
+Alvás (hálózat)
+
+Ripristina le impostazioni
+Beállítások visszaállítása
+
+Inizializza justOS
+justOS törlése
+
+Cancella e riavvia
+Törlés és újraindítás
+
+Inizializza
+Törlés
+
+File, app e reti restano
+A fájlok, appok és hálózatok megmaradnak
+
+Cancella file, app installate, reti e impostazioni
+Törli a fájlokat, telepített appokat, hálózatokat és beállításokat
+
+Non si può annullare: premi ancora
+Nem vonható vissza: nyomja meg újra
+
+Premi ancora per confermare
+A megerősítéshez nyomja meg újra
+
+Aggiornamento sulla chiavetta
+Frissítés a pendrive-on
+
+Torna a {}
+Vissza erre: {}
+
+Batteria {}%
+Akkumulátor {}%
+
+justOS {} è cambiato
+A justOS {} megváltozott
+
+questo computer non è partito da un disco con le due copie del sistema
+a számítógép nem a rendszer két példányát tartalmazó lemezről indult
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+bekapcsolt biztonságos rendszerindításnál ez a verzió pendrive-ról telepíthető
+
+la release {} non ha i file per aggiornare da qui
+a(z) {} kiadásban nincsenek fájlok az innen való frissítéshez
+
+{}: il download non è riuscito ({})
+{}: a letöltés nem sikerült ({})
+
+{} non corrisponde alla somma della release
+{} nem egyezik a kiadás ellenőrzőösszegével
+
+l'archivio dei file è danneggiato
+a fájlarchívum sérült
+
+non riesco a salvare {}: {}
+nem menthető: {}: {}

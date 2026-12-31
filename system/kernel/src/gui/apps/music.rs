@@ -858,6 +858,10 @@ impl App for Music {
                 Key::Right => self.skip(1),
                 Key::Up => self.set_volume(audio::volume() as i32 + 10),
                 Key::Down => self.set_volume(audio::volume() as i32 - 10),
+                _ if self.searching && ui::edit_text(&mut self.search, &ev, 40) => {
+                    self.sel = None;
+                    self.scroll = 0;
+                }
                 _ => return Action::None,
             }
             return Action::Redraw;

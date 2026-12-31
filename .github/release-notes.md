@@ -2,6 +2,57 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
 
+## justOS 1.0 beta
+
+La prima beta della 1.0. justOS si installa su un PC vero e ha la sua scrivania, i file, il Wi-Fi, l'audio, il Negozio, il browser Point, le app Android, i programmi Linux e, installando Wine dal Negozio, molti di quelli Windows. Si aggiorna da solo, con la versione di prima sempre pronta se qualcosa non va.
+
+Ha tutto quello che c'è nella 0.25.0 (qui sotto). In più justOS distingue una beta dalla versione definitiva: quando uscirà la 1.0, sarà proposta anche a chi ha la beta.
+
+### È una beta
+
+- L'abbiamo usata per lo più in macchina virtuale; il PC vero su cui la proviamo di più è un Dell Inspiron 1750. Molti driver, soprattutto di schede video e Wi-Fi recenti, sono scritti ma non ancora provati sull'hardware.
+- In Point mancano WebGL, WebAssembly e i video WebM: alcuni siti non funzionano. Nel Negozio ci sono altri browser.
+- La sospensione non parte se un dispositivo non sa riaccendersi da solo.
+- **Fai una copia dei tuoi file prima di installarla**, e se qualcosa non va [scrivicelo](https://github.com/justapps-it/justOS/issues).
+
+Dalla 0.24 in poi si aggiorna con *Installa* in *Info sistema*.
+
+## Novità della 0.25.0
+
+- **Taglia, copia e incolla dappertutto**: Ctrl+X, Ctrl+C e Ctrl+V valgono in File, anche fra cartelle e chiavette, e nei campi di testo di Impostazioni, Negozio, Musica, Note, Monitor e della configurazione iniziale. Le password si incollano ma non si copiano.
+- **Chiavette**: quando se ne collega una, la barra lo dice per qualche secondo e un clic la apre. Si espelle da File, accanto al suo nome.
+- **Ripristino**: in *Impostazioni › Generale* si rimettono le impostazioni come all'inizio, oppure si cancella tutto quello che è tuo (file, app installate, reti). Point, il Negozio e le altre app di justOS restano, e anche i programmi Linux già installati.
+- **Aggiornarsi da una chiavetta**: una chiavetta con il file `justos-….slot` di una versione più nuova viene riconosciuta, e il pulsante *Installa* di *Info sistema* la usa.
+- **CD, DVD e Blu-ray** si leggono in File.
+- **Gestione disco** crea partizioni MBR, inizializza e formatta i dischi, controlla i volumi e fa il TRIM.
+- **Energia**: lo schermo si spegne e il computer si sospende dopo il tempo scelto. All'inizio sono spenti.
+- **Luminosità e batteria**: sui portatili fatti per Windows 7 o prima la luminosità è quella vera dello schermo, se il firmware la offre. Vengono lette anche le Smart Battery, e due batterie che contano in modo diverso danno la percentuale giusta.
+- **Avvio**: l'animazione si sceglie fra Classico, Notte, Minimale o un proprio logo.
+- **Scorrere senza rotella**: tenendo premuto il tasto centrale e trascinando.
+- **GRUB**: `grub-cfg` nel Terminale scrive la voce di justOS per chi ha anche Linux (UEFI).
+
+### Da sapere
+
+**Queste novità sono state provate in QEMU, non ancora su un PC vero.** Luminosità e Smart Battery dipendono dal firmware di ogni portatile. L'aggiornamento da chiavetta parte solo quando lo chiedi tu e non funziona con l'avvio sicuro attivo.
+
+Dalla 0.24 si aggiorna con *Installa* in *Info sistema*.
+
+Grazie a chi ha contribuito con le proprie pull request.
+
+## Novità della 0.24.0
+
+- **justOS si aggiorna da solo, senza chiavetta**: quando esce una versione nuova, *Info sistema* la scarica da GitHub e la installa col pulsante *Installa*. Se non parte, al riavvio torna quella di prima.
+- **Chiavette USB**: le chiavette FAT32 con dati non proprio regolari ora si aprono lo stesso, quelle che si leggono a fatica si leggono a pezzi più piccoli, e tutte compaiono di lato in File.
+- **Negozio**: un'installazione si annulla premendo il cerchio che gira, e più app si scaricano insieme.
+- **Rete**: gli indirizzi dei siti si ricordano, e un errore passeggero del router non ferma più una pagina. Quando una pagina non si apre, Point dice perché.
+- **Widget**: il segno per ridimensionare sta sull'angolo e il nome nel saluto si legge bene.
+
+### Da sapere
+
+**Queste novità sono state provate in QEMU, non ancora su un PC vero.** L'aggiornamento da GitHub si fida della connessione sicura e delle somme SHA-256 pubblicate con la release, non di una firma: per questo parte solo quando lo chiedi tu. Il firmware dei dispositivi non viene aggiornato in questo modo.
+
+Dalla 0.23 il pulsante non c'è ancora: si passa alla 0.24 dal Terminale, come spiegato in [docs/avvio-sicuro.md](https://github.com/justapps-it/justOS/blob/main/docs/avvio-sicuro.md), o dalla chiavetta.
+
 ## Novità della 0.23.0
 
 - **Point ha un motore nuovo**, scritto per justOS, e l'aspetto delle altre app, con segnalibri, schede e pagine recenti in una barra di lato. I siti usano i propri caratteri, le animazioni, i disegni e i riquadri con altre pagine; si scrive testo formattato, si inviano file e ci sono `WebSocket`, `Worker` e `indexedDB`.

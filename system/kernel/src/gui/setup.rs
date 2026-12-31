@@ -103,10 +103,16 @@ struct Row {
     link: Link,
 }
 
+/// The width of a language on the first page.
+const LANG_W: i32 = 140;
+
 struct Setup {
     step: usize,
     /// A slide from step `.1` (direction .2: 1 forward, -1 back).
     trans: Option<(Anim, usize, i32)>,
+    /// What is typed to find a language, and the first row of them shown.
+    lang_query: String,
+    lang_top: usize,
     name: String,
     layout: Layout,
     test: String,
@@ -272,6 +278,37 @@ impl Setup {
         }
     }
 
+    /// The languages' columns and rows on the first page.
+    fn lang_grid(&self) -> (usize, usize) {
+        let card = self.card();
+        let cols = ((card.w - 40 + 6) / (LANG_W + 6)).clamp(1, 4);
+        let rows = ((self.buttons().0.y - 8 - (card.y + 340) + 6) / 38).max(1);
+        (cols as usize, rows as usize)
+    }
+
+    /// Moves the languages' page by `d` rows.
+    fn scroll_languages(&mut self, d: i32) {
+        let (cols, rows) = self.lang_grid();
+        let total = justlang::Lang::search(&self.lang_query).len().div_ceil(cols);
+        self.lang_top = (self.lang_top as i32 + d).clamp(0, total.saturating_sub(rows) as i32) as usize;
+    }
+
+    /// Chooses the language `d` places from the chosen one among those the
+    /// search leaves, and shows its row.
+    fn step_language(&mut self, d: i32) {
+        let found = justlang::Lang::search(&self.lang_query);
+        if found.is_empty() {
+            return;
+        }
+        let at = match found.iter().position(|l| *l == justlang::current()) {
+            Some(at) => (at as i32 + d).clamp(0, found.len() as i32 - 1) as usize,
+            None => 0,
+        };
+        self.set_language(found[at]);
+        let (cols, rows) = self.lang_grid();
+        self.lang_top = self.lang_top.clamp((at / cols).saturating_sub(rows - 1), at / cols);
+    }
+
     /// The pieces of step `step` that react to the pointer.
     fn parts(&self, step: usize) -> Vec<Rect> {
         let card = self.card();
@@ -279,14 +316,16 @@ impl Setup {
         let top = card.y + 142;
         let mut v = Vec::new();
         match step {
-            // The languages, in rows under the welcome.
+            // The search field, then the languages it leaves, a page of
+            // them.
             WELCOME => {
-                let n = justlang::Lang::ALL.len() as i32;
-                let w = 96;
-                let cols = ((card.w - 40 + 6) / (w + 6)).clamp(1, 6).min(n);
-                let x0 = cx - (cols * w + (cols - 1) * 6) / 2;
-                for i in 0..n {
-                    v.push(Rect::new(x0 + (i % cols) * (w + 6), top + 154 + (i / cols) * 32, w, 28));
+                v.push(Rect::new(cx - 180, card.y + 294, 360, 36));
+                let (cols, rows) = self.lang_grid();
+                let n = justlang::Lang::search(&self.lang_query).len();
+                let x0 = cx - (cols as i32 * (LANG_W + 6) - 6) / 2;
+                for i in 0..n.saturating_sub(self.lang_top * cols).min(cols * rows) {
+                    let (col, row) = ((i % cols) as i32, (i / cols) as i32);
+                    v.push(Rect::new(x0 + col * (LANG_W + 6), card.y + 340 + row * 38, LANG_W, 32));
                 }
             }
             KEYS => {
@@ -624,6 +663,23 @@ impl Setup {
     }
 
     fn key(&mut self, k: input::KeyEvent) {
+        if self.step == WELCOME && !self.lang_query.is_empty() {
+            match k.key {
+                // Enter takes the first found; once chosen, it goes on.
+                Key::Enter => {
+                    let found = justlang::Lang::search(&self.lang_query);
+                    if let Some(&first) = found.first().filter(|_| !found.contains(&justlang::current())) {
+                        return self.set_language(first);
+                    }
+                }
+                Key::Escape => {
+                    self.lang_query.clear();
+                    self.lang_top = 0;
+                    return;
+                }
+                _ => {}
+            }
+        }
         match k.key {
             Key::Enter => return self.next(),
             Key::Escape => return self.back(),
@@ -631,12 +687,19 @@ impl Setup {
         }
         match self.step {
             WELCOME => {
-                let all = justlang::Lang::ALL;
-                let at = all.iter().position(|l| *l == justlang::current()).unwrap_or(0);
+                let cols = self.lang_grid().0 as i32;
                 match k.key {
-                    Key::Left => self.set_language(all[(at + all.len() - 1) % all.len()]),
-                    Key::Right => self.set_language(all[(at + 1) % all.len()]),
-                    _ => {}
+                    Key::Left => self.step_language(-1),
+                    Key::Right => self.step_language(1),
+                    Key::Up => self.step_language(-cols),
+                    Key::Down => self.step_language(cols),
+                    Key::PageUp => self.scroll_languages(-(self.lang_grid().1 as i32)),
+                    Key::PageDown => self.scroll_languages(self.lang_grid().1 as i32),
+                    _ => {
+                        if ui::edit_text(&mut self.lang_query, &k, 24) {
+                            self.lang_top = 0;
+                        }
+                    }
                 }
             }
             KEYS => match k.key {
@@ -662,22 +725,14 @@ impl Setup {
                 Key::Tab | Key::Down => self.focus = (self.focus + 1) % 3,
                 Key::Up => self.focus = (self.focus + 2) % 3,
                 _ => {
+                    // The name is a text, the password twice a secret.
+                    let edit = if self.focus == 0 { ui::edit_text } else { ui::edit_secret };
                     let (f, max) = self.account_field();
-                    ui::edit_text(f, &k, max);
+                    edit(f, &k, max);
                 }
             },
             DEVICE => match k.key {
-                Key::Backspace => {
-                    self.device.pop();
-                    self.device_edited = true;
-                }
-                Key::Char(ch) if !k.ctrl && self.device.len() < host::MAX => {
-                    if let Some(ch) = host::name_char(ch) {
-                        self.device.push(ch);
-                        self.device_edited = true;
-                    }
-                }
-                _ => {}
+                _ => self.device_edited |= ui::edit_filtered(&mut self.device, &k, host::MAX, host::name_char),
             },
             CLOCK => match k.key {
                 Key::Left => self.clock_focus = (self.clock_focus + 4) % 5,
@@ -729,7 +784,12 @@ impl Setup {
         let hit = self.parts(self.step).iter().position(|r| r.contains(x, y));
         let Some(i) = hit else { return };
         match self.step {
-            WELCOME => self.set_language(justlang::Lang::ALL[i.min(justlang::Lang::ALL.len() - 1)]),
+            WELCOME => {
+                let at = self.lang_top * self.lang_grid().0 + i;
+                if let Some(&l) = justlang::Lang::search(&self.lang_query).get(at.wrapping_sub(1)).filter(|_| i > 0) {
+                    self.set_language(l);
+                }
+            }
             KEYS if i < KEY_LAYOUTS.len() => self.set_layout(KEY_LAYOUTS[i].0),
             NET => {
                 if Self::can_retry(&net_rows()) {
@@ -795,6 +855,10 @@ impl View for Setup {
             }
             Event::Press { x, y, .. } if self.trans.is_none() => {
                 self.press(x, y);
+                self.damage(l);
+            }
+            Event::Wheel { lines } if self.step == WELCOME && self.trans.is_none() => {
+                self.scroll_languages(lines.signum());
                 self.damage(l);
             }
             Event::Key(k) if self.trans.is_none() => {
@@ -920,15 +984,33 @@ impl Setup {
                 text::draw_centered(c, Font::Body, cx, y + 88, "Ci vuole meno di un minuto.", ui::text_dim());
                 // The language, each by its own name: the whole setup
                 // follows it at once.
+                if let Some(&field) = parts.first() {
+                    // What is typed is shown as typed.
+                    let _raw = (!self.lang_query.is_empty()).then(justlang::Raw::begin);
+                    ui::search_field(c, field, &self.lang_query, "Cerca", true);
+                }
+                let (cols, rows) = self.lang_grid();
+                let found = justlang::Lang::search(&self.lang_query);
+                if found.is_empty() {
+                    text::draw_centered(c, Font::Body, cx, card.y + 356, "Nessun risultato", ui::text_dim());
+                }
                 let now = justlang::current();
-                for (r, lang) in parts.iter().zip(justlang::Lang::ALL) {
+                for (r, &lang) in parts.iter().skip(1).zip(found.iter().skip(self.lang_top * cols)) {
                     let sel = lang == now;
-                    c.fill_round(*r, 14, if sel { ui::accent() } else { ui::well() });
+                    c.fill_round(*r, 16, if sel { ui::accent() } else { ui::well() });
                     if !sel {
-                        c.stroke_round(*r, 14, 1, ui::line());
+                        c.stroke_round(*r, 16, 1, ui::line());
                     }
                     let _raw = justlang::Raw::begin();
-                    text::draw_centered(c, Font::Small, r.x + r.w / 2, r.y + 6, lang.name(), if sel { justkit::color::on_accent() } else { ui::text_dim() });
+                    text::draw_centered(c, Font::Body, r.x + r.w / 2, r.y + 6, lang.name(), if sel { justkit::color::on_accent() } else { ui::text_dim() });
+                }
+                // Where the page is among them.
+                let total = found.len().div_ceil(cols);
+                if let Some(&last) = parts.last().filter(|_| total > rows) {
+                    let track = Rect::new(cx + (cols as i32 * (LANG_W + 6) - 6) / 2 + 8, card.y + 340, 4, last.bottom() - (card.y + 340));
+                    let h = (track.h * rows as i32 / total as i32).max(16);
+                    let y = track.y + (track.h - h) * self.lang_top as i32 / (total - rows).max(1) as i32;
+                    c.fill_round(Rect::new(track.x, y, track.w, h), 2, ui::text_faint());
                 }
             }
             KEYS => {
@@ -1356,6 +1438,8 @@ pub fn run(d: &mut Display) {
         trans: None,
         name: s.name.clone(),
         layout: s.layout,
+        lang_query: String::new(),
+        lang_top: 0,
         test: String::new(),
         password: String::new(),
         confirm: String::new(),

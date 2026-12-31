@@ -178,6 +178,8 @@ pub const HTTP_NEXT: &str = "justos-next";
 /// A header of the replies to Point: the `User-Agent` its request had, which
 /// is the one chosen in Impostazioni, for the scripts of the page.
 pub const HTTP_AGENT: &str = "justos-agent";
+/// In a reply to Point with status 0: why there is no answer.
+pub const HTTP_ERROR: &str = "justos-error";
 /// (buf, cap) -> length: the whole reply of the last `HTTP` that did not
 /// fit, copied once into a buffer large enough (`TooLarge` if it still
 /// isn't, `NotFound` if there is none).

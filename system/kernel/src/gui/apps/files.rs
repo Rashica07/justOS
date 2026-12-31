@@ -131,6 +131,9 @@ enum Do {
     Rename,
     ToBin,
     Delete,
+    Copy,
+    Cut,
+    Paste,
     NewFolder,
     NewFile,
     EmptyBin,
@@ -164,6 +167,8 @@ enum Up {
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Hot {
     Place(usize),
+    /// The button that takes a stick out (its place among the sticks).
+    Eject(usize),
     Tab(usize),
     Item(usize),
     Back,
@@ -215,6 +220,10 @@ pub struct Files {
     grid_at: Rect,
     /// Items whose thumbnail arrived since the last drawing.
     fresh: Vec<usize>,
+    /// Everything is to be drawn, not only the tiles in `fresh`.
+    all_new: bool,
+    /// The sticks and cards in, under the places: volume and shown name.
+    sticks: Vec<(String, String)>,
     /// The search, while open (the items are then what it found).
     search: Option<Search>,
     /// The quick look (the space bar on an item, as on macOS), while open.
@@ -354,6 +363,8 @@ impl Files {
             hot: None,
             grid_at: Rect::EMPTY,
             fresh: Vec::new(),
+            all_new: false,
+            sticks: sticks(),
             search: None,
             quick: None,
         };
@@ -519,8 +530,52 @@ impl Files {
         (col < cols && i < self.items.len()).then_some(i)
     }
 
+    /// The places, then the sticks under a small gap.
     fn place_rect(i: usize, area: Rect) -> Rect {
-        Rect::new(area.x + 12, area.y + 44 + i as i32 * PLACE_STEP, SIDEBAR - 26, PLACE_H)
+        let gap = if i >= PLACES.len() { 10 } else { 0 };
+        Rect::new(area.x + 12, area.y + 44 + gap + i as i32 * PLACE_STEP, SIDEBAR - 26, PLACE_H)
+    }
+
+    /// The place or the stick under a point of the window.
+    fn place_at(&self, ax: i32, ay: i32, area: Rect) -> Option<usize> {
+        let n = PLACES.len() + self.sticks.len();
+        (0..n).find(|&i| {
+            let r = Self::place_rect(i, area);
+            r.contains(ax, ay) && (i < PLACES.len() || r.bottom() <= area.bottom())
+        })
+    }
+
+    /// The eject button in a stick's row.
+    fn eject_rect(row: Rect) -> Rect {
+        Rect::new(row.right() - 6 - 26, row.y + (row.h - 26) / 2, 26, 26)
+    }
+
+    /// The stick whose eject button is under a point of place `i`.
+    fn eject_at(&self, i: usize, ax: i32, ay: i32, area: Rect) -> Option<usize> {
+        i.checked_sub(PLACES.len()).filter(|_| Self::eject_rect(Self::place_rect(i, area)).contains(ax, ay))
+    }
+
+    /// Takes stick `s` out: what is not written yet goes to it first.
+    fn eject(&mut self, s: usize) -> Action {
+        let Some((vol, name)) = self.sticks.get(s).cloned() else { return Action::None };
+        let (title, body) = match fs::unmount(&vol) {
+            Ok(()) => (format!("{name} espulsa"), "Ora puoi scollegarla."),
+            Err(_) => (name, "Non si può espellere: qualcosa la sta usando."),
+        };
+        Action::Notify(title, String::from(body), "disks")
+    }
+
+    /// The folder place `i` stands for, made if it is missing; a stick's is
+    /// its root.
+    fn place_dir(&self, i: usize) -> Option<Path> {
+        if let Some((vol, _)) = i.checked_sub(PLACES.len()).map(|s| self.sticks.get(s)).unwrap_or(None) {
+            return Some(Path::root(vol));
+        }
+        let p = fs::abs(PLACES.get(i)?.1).ok()?;
+        if !fs::exists(&p) {
+            let _ = fs::make_dir(&p);
+        }
+        Some(p)
     }
 
     /// The back button, in the folder's header.
@@ -531,7 +586,10 @@ impl Files {
 
     /// What is under a point of the window (absolute coordinates).
     fn hot_at(&self, ax: i32, ay: i32, area: Rect) -> Option<Hot> {
-        if let Some(i) = (0..PLACES.len()).find(|&i| Self::place_rect(i, area).contains(ax, ay)) {
+        if let Some(i) = self.place_at(ax, ay, area) {
+            if let Some(s) = self.eject_at(i, ax, ay, area) {
+                return Some(Hot::Eject(s));
+            }
             return Some(Hot::Place(i));
         }
         if self.tabs.len() > 1 {
@@ -572,7 +630,7 @@ impl Files {
         if self.trash {
             return (self.content(area).contains(ax, ay) || area.contains(ax, ay)).then_some(Target::Here);
         }
-        if let Some(i) = (0..PLACES.len()).find(|&i| Self::place_rect(i, area).contains(ax, ay)) {
+        if let Some(i) = self.place_at(ax, ay, area) {
             return Some(Target::Place(i));
         }
         if self.tabs.len() > 1 {
@@ -603,13 +661,7 @@ impl Files {
         match t {
             Target::Item(i) => self.items.get(i).map(|it| self.path_of(it)),
             Target::Here => Some(self.dir.clone()),
-            Target::Place(i) => {
-                let p = fs::abs(PLACES.get(i)?.1).ok()?;
-                if !fs::exists(&p) {
-                    let _ = fs::make_dir(&p);
-                }
-                Some(p)
-            }
+            Target::Place(i) => self.place_dir(i),
             Target::Tab(i) => self.tabs.get(i).cloned(),
         }
     }
@@ -668,6 +720,33 @@ impl Files {
                     if let Err(e) = r {
                         return Action::Notify(String::from("Cestino"), format!("Non si può spostare nel Cestino: {e}"), "trash");
                     }
+                }
+            }
+            Do::Copy | Do::Cut => {
+                let paths = self.selected_paths();
+                if paths.is_empty() {
+                    return Action::None;
+                }
+                dnd::clip(paths, act == Do::Cut);
+            }
+            Do::Paste => {
+                // What was found is in many folders, and into the bin things
+                // go by deleting them.
+                if self.results() || self.in_bin() || dnd::clipped().is_none() {
+                    return Action::None;
+                }
+                let had: Vec<String> = self.items.iter().map(|it| it.name.clone()).collect();
+                let r = dnd::paste(&self.dir);
+                self.refresh();
+                // What arrived is selected.
+                let new: Vec<usize> = (0..self.items.len()).filter(|&i| !had.contains(&self.items[i].name)).collect();
+                if let Some(&i) = new.first() {
+                    self.selected = Some(i);
+                    self.selection = new;
+                    self.show_item(i);
+                }
+                if let Err(e) = r {
+                    return Action::Notify(String::from(justlang::app_name("File")), e, "files");
                 }
             }
             Do::Delete => {
@@ -1054,6 +1133,9 @@ impl Files {
                     Do::Rename => "pencil",
                     Do::ToBin => "trash-2",
                     Do::Delete => "trash-2",
+                    Do::Copy => "copy",
+                    Do::Cut => "scissors",
+                    Do::Paste => "clipboard-paste",
                     Do::NewFolder => "folder-plus",
                     Do::NewFile => "file-plus",
                     Do::EmptyBin => "trash-2",
@@ -1406,7 +1488,7 @@ impl Files {
             None => {
                 let n = dir.name();
                 if n.is_empty() {
-                    format!("{}:", dir.volume)
+                    sticks().into_iter().find(|(v, _)| *v == dir.volume).map_or_else(|| format!("{}:", dir.volume), |(_, name)| name)
                 } else {
                     String::from(n)
                 }
@@ -1471,6 +1553,12 @@ fn place_symbol(name: &str) -> &'static str {
         "Progetti" => "folder-code",
         _ => "folder",
     }
+}
+
+/// The volumes on sticks and cards: name and what to call them.
+fn sticks() -> Vec<(String, String)> {
+    let named = |v: &fs::Volume| if v.label.is_empty() { v.name.clone() } else { v.label.clone() };
+    fs::volumes().iter().filter(|v| v.removable() && v.name != "sys").map(|v| (v.name.clone(), named(v))).collect()
 }
 
 /// The home folder.
@@ -1559,6 +1647,10 @@ impl App for Files {
             m::Menu::new(
                 "Modifica",
                 alloc::vec![
+                    m::item("Taglia", "scissors", m::ctrl(K::Char('x'))),
+                    m::item("Copia", "copy", m::ctrl(K::Char('c'))),
+                    m::item("Incolla", "clipboard-paste", m::ctrl(K::Char('v'))),
+                    m::line(),
                     m::item("Seleziona tutto", "text-select", m::ctrl(K::Char('a'))),
                     m::item("Cerca", "search", m::ctrl(K::Char('f')))
                 ]
@@ -1629,6 +1721,26 @@ impl App for Files {
                 c.stroke_round(r, PLACE_H / 2, 2, DROP_EDGE);
             }
         }
+        let on = self.sticks.iter().position(|(vol, _)| *vol == self.dir.volume);
+        for (s, (_, name)) in self.sticks.iter().enumerate() {
+            let i = PLACES.len() + s;
+            let r = Self::place_rect(i, area);
+            if r.bottom() > area.bottom() {
+                break;
+            }
+            let radii = justkit::group_corners(s, self.sticks.len(), on, 20, 6, false);
+            ui::nav_row(c, r, radii, "usb", ui::tint::GREEN, name, on == Some(s), self.hot == Some(Hot::Place(i)), 24);
+            let e = Self::eject_rect(r);
+            let lit = self.hot == Some(Hot::Eject(s));
+            if lit {
+                c.fill_circle(e.x + e.w / 2, e.y + e.h / 2, e.h / 2, ui::fg(0x1F));
+            }
+            ui::kit().icon_mid(c, "eject", 15, e.x + e.w / 2, e.y + e.h / 2, if lit { ui::text() } else { ui::text_dim() });
+            if self.drop_at == Some(Target::Place(i)) {
+                c.fill_round(r, PLACE_H / 2, DROP_FILL);
+                c.stroke_round(r, PLACE_H / 2, 2, DROP_EDGE);
+            }
+        }
         // The tabs: a ButtonGroup, the one shown a pill.
         if self.tabs.len() > 1 {
             let (rects, plus) = self.tab_rects(area);
@@ -1694,6 +1806,7 @@ impl App for Files {
             let r = Rect::new(grid.x + (grid.w - w) / 2, grid.y + 12, w, h);
             k.empty(c, r, ui::symbol(if self.trash { "trash-2" } else { "folder-open" }), title, Some(body));
         }
+        let cut = dnd::clipped().filter(|(_, cut)| *cut).map(|(paths, _)| paths).unwrap_or_default();
         for (i, item) in self.items.iter().enumerate() {
             let t = self.tile(grid, cols, i);
             if t.bottom() < grid.y || t.y > grid.bottom() {
@@ -1730,7 +1843,8 @@ impl App for Files {
                 _ => {
                     let parent = item.at.clone().unwrap_or_else(|| format!("{}", self.dir));
                     let shown = shown_name(&parent, &item.name, item.dir);
-                    let ink = ui::text();
+                    // What was cut waits, its name dimmed.
+                    let ink = if !cut.is_empty() && cut.contains(&format!("{}", self.path_of(item))) { ui::text_dim() } else { ui::text() };
                     justlang::raw(|| {
                         let label = text::fit(Font::Small, &shown, TILE_W - 12);
                         text::draw_centered(c, Font::Small, t.x + TILE_W / 2, t.y + 76, &label, ink);
@@ -1822,8 +1936,18 @@ impl App for Files {
             alloc::vec![("Svuota il Cestino", Do::EmptyBin)]
         } else {
             self.select_none();
-            alloc::vec![("Nuova cartella", Do::NewFolder)]
+            let mut v = alloc::vec![("Nuova cartella", Do::NewFolder)];
+            if dnd::clipped().is_some() {
+                v.push(("Incolla", Do::Paste));
+            }
+            v
         };
+        let mut items = items;
+        // On items, before what throws them away.
+        if !self.selection.is_empty() && self.item_at(ax, ay, area).is_some() {
+            let at = items.iter().position(|(_, d)| matches!(d, Do::ToBin | Do::Delete)).unwrap_or(items.len());
+            items.splice(at..at, [("Taglia", Do::Cut), ("Copia", Do::Copy)]);
+        }
         self.menu = Some((Self::menu_rect(ax, ay, items.len(), area), items));
         self.hover_menu = None;
         Action::Redraw
@@ -1916,16 +2040,14 @@ impl App for Files {
                 return Action::Redraw;
             }
         }
-        for (i, (_, path)) in PLACES.iter().enumerate() {
-            if Self::place_rect(i, area).contains(ax, ay) {
-                if let Ok(p) = fs::abs(path) {
-                    if !fs::exists(&p) {
-                        let _ = fs::make_dir(&p);
-                    }
-                    self.go(p);
-                }
-                return Action::Redraw;
+        if let Some(i) = self.place_at(ax, ay, area) {
+            if let Some(s) = self.eject_at(i, ax, ay, area) {
+                return self.eject(s);
             }
+            if let Some(p) = self.place_dir(i) {
+                self.go(p);
+            }
+            return Action::Redraw;
         }
         if self.back_btn(area).contains(ax, ay) {
             let parent = Path::parse("..", &self.dir).unwrap_or_else(|_| self.dir.clone());
@@ -2077,11 +2199,30 @@ impl App for Files {
             };
             self.items[i].preview = preview;
         }
-        !self.fresh.is_empty()
+        // A stick came or went; the folder shown may have been on it.
+        let now = sticks();
+        if now != self.sticks {
+            self.sticks = now;
+            self.hot = None;
+            for t in &mut self.tabs {
+                if fs::volume(&t.volume).is_none() {
+                    *t = home();
+                }
+            }
+            if fs::volume(&self.dir.volume).is_none() {
+                self.go(home());
+            }
+            self.all_new = true;
+        }
+        self.all_new || !self.fresh.is_empty()
     }
 
     /// Only the tiles that got their thumbnail.
     fn changed(&mut self, area: Rect) -> Option<Rect> {
+        if core::mem::take(&mut self.all_new) {
+            self.fresh.clear();
+            return None;
+        }
         let (grid, cols) = self.grid(area);
         let fresh = core::mem::take(&mut self.fresh);
         let r = fresh.into_iter().map(|i| self.tile(grid, cols, i)).reduce(|a, b| a.union(&b))?;
@@ -2144,7 +2285,9 @@ impl App for Files {
                     self.selected = n.checked_sub(1);
                 }
                 Key::Char('f' | 'F') if ev.ctrl => s.focus = true,
-                _ if ev.ctrl => return Action::None,
+                // The items chosen; without any, the text searched.
+                Key::Char('c' | 'C') if ev.ctrl && !self.selection.is_empty() => return self.do_action(Do::Copy),
+                Key::Char('x' | 'X') if ev.ctrl && !self.selection.is_empty() => return self.do_action(Do::Cut),
                 _ => {
                     s.focus = true;
                     if ui::edit_text(&mut s.text, &ev, 80) {
@@ -2167,6 +2310,14 @@ impl App for Files {
             self.selection = (0..n).collect();
             self.selected = n.checked_sub(1);
             return Action::Redraw;
+        }
+        if let Key::Char(ch) = ev.key {
+            match ch.to_ascii_lowercase() {
+                'c' if ev.ctrl => return self.do_action(Do::Copy),
+                'x' if ev.ctrl => return self.do_action(Do::Cut),
+                'v' if ev.ctrl => return self.do_action(Do::Paste),
+                _ => {}
+            }
         }
         if ev.ctrl && !self.trash {
             match ev.key {

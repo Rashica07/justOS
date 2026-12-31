@@ -74,6 +74,8 @@ pub enum BarState {
     Boot,
     Off,
     Charge,
+    /// A stick came in: its name and size, for a moment; a click opens it.
+    Stick,
     /// Wine's C: drive being made before a Windows program starts.
     Prep,
     /// A program asks for a permission: its icon, the question and three
@@ -125,6 +127,7 @@ impl BarState {
             Boot => (150.0, 96.0, 48.0),
             Off => (14.0, 14.0, 7.0),
             Charge => (330.0, 68.0, 34.0),
+            Stick => (360.0, 68.0, 34.0),
             Download | Transfer => (440.0, 68.0, 34.0),
             Prep => (520.0, 104.0, 38.0),
             Ask | Alarm => (560.0, 152.0, 31.0),
@@ -160,6 +163,7 @@ impl BarState {
             Self::Notify => Some(NOTIFY_MS),
             Self::Silent => Some(SILENT_MS),
             Self::Charge => Some(CHARGE_MS),
+            Self::Stick => Some(NOTIFY_MS),
             Self::Download => Some(DOWNLOAD_MS),
             _ => None,
         }
@@ -179,6 +183,7 @@ impl BarState {
             | Self::Notify
             | Self::Silent
             | Self::Charge
+            | Self::Stick
             | Self::Download
             | Self::Transfer
             | Self::Clips

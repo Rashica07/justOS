@@ -17,8 +17,26 @@ use crate::display::Io;
 use alloc::vec::Vec;
 
 pub const DEVICE: u16 = 0x2A42;
-/// Where the register window ends and the global GTT's 32-bit entries start.
+/// Crestline (GM965 / GL960 / GME965) primary display PCI IDs.
+pub const CRESTLINE_GM965: u16 = 0x2A02;
+pub const CRESTLINE_GME965: u16 = 0x2A12;
+/// Where the register window ends and the global GTT's 32-bit entries start (GM45).
 pub const GTT: u64 = 2 << 20;
+/// Crestline (Gen4) maps MMIO registers in 0..512 KiB and GTT at 512 KiB.
+pub const GTT_CRESTLINE: u64 = 512 << 10;
+
+/// Whether `device` uses the Gen4/GM45 LVDS laptop sleep & native-panel path.
+pub fn is_supported(device: u16) -> bool {
+    matches!(device, DEVICE | CRESTLINE_GM965 | CRESTLINE_GME965)
+}
+
+/// Byte offset of the global GTT inside BAR0 for `device`.
+pub fn gtt_offset(device: u16) -> u64 {
+    match device {
+        CRESTLINE_GM965 | CRESTLINE_GME965 => GTT_CRESTLINE,
+        _ => GTT,
+    }
+}
 
 const ON: u32 = 1 << 31;
 /// PIPECONF: the pipe is running (read only).

@@ -13,8 +13,9 @@
 //! Ctrl+Maiusc+T opens one, Ctrl+Maiusc+W closes it (its programs stop),
 //! Ctrl+Tab goes to the next. Closing the window closes none of them.
 //!
-//! On the cells the mouse selects text; Ctrl+Maiusc+C copies it,
-//! Ctrl+Maiusc+V pastes; Ctrl+Maiusc+F goes to the commands' field.
+//! On the cells the mouse selects text; Ctrl+C copies it (with nothing
+//! selected it stops the command), Ctrl+V pastes, and so do they with
+//! Maiusc; Ctrl+Maiusc+F goes to the commands' field.
 
 use crate::console::{self, session};
 use crate::dev::input::{self, Key, KeyEvent};
@@ -351,6 +352,15 @@ impl Terminal {
         Self::main(area).contains(ax, ay).then_some(Hot::Cells)
     }
 
+    /// Types what was copied. The new line at its end, which would run the
+    /// last command before it is read, is left out.
+    fn paste(&mut self) {
+        let t = ui::paste().replace("\r\n", "\n");
+        self.sel = None;
+        self.output_back = 0;
+        self.type_text(t.trim_end_matches('\n'));
+    }
+
     fn type_text(&mut self, s: &str) {
         self.output_back = 0;
         for ch in s.chars() {
@@ -502,7 +512,7 @@ impl App for Terminal {
                 "Modifica",
                 alloc::vec![
                     m::item("Copia", "copy", m::ctrl_shift(K::Char('c'))),
-                    m::item("Incolla", "clipboard", m::ctrl_shift(K::Char('v'))),
+                    m::item("Incolla", "clipboard", m::ctrl(K::Char('v'))),
                     m::line(),
                     m::item("Cerca un comando", "search", m::ctrl_shift(K::Char('f')))
                 ]
@@ -736,6 +746,10 @@ impl App for Terminal {
         changed
     }
 
+    fn takes_keys(&self) -> bool {
+        true
+    }
+
     fn scroll(&mut self, lines: i32) -> bool {
         let over_output = self.pointer.is_some_and(|(x, y)| Self::main(self.last).contains(x, y));
         if over_output {
@@ -773,10 +787,7 @@ impl App for Terminal {
                 Key::Char('t' | 'T') => self.new_tab(),
                 Key::Char('w' | 'W') => self.close_tab(self.tab),
                 Key::Char('c' | 'C') => self.copy_selection(),
-                Key::Char('v' | 'V') => {
-                    let t = ui::paste();
-                    self.type_text(&t);
-                }
+                Key::Char('v' | 'V') => self.paste(),
                 Key::Char('f' | 'F') => {
                     self.searching = true;
                     self.search.select_all();
@@ -812,6 +823,24 @@ impl App for Terminal {
             }
             self.full = true;
             return Action::Redraw;
+        }
+        // As in the other windows; Ctrl+C with nothing selected stops the
+        // command.
+        if ev.ctrl && !ev.alt {
+            match ev.key {
+                Key::Char('v' | 'V') => {
+                    self.paste();
+                    self.full = true;
+                    return Action::Redraw;
+                }
+                Key::Char('c' | 'C') if self.sel.is_some_and(|(a, b)| a != b) => {
+                    self.copy_selection();
+                    self.sel = None;
+                    self.full = true;
+                    return Action::Redraw;
+                }
+                _ => {}
+            }
         }
         if ev.shift && !ev.ctrl && !ev.alt && matches!(ev.key, Key::PageUp | Key::PageDown) {
             self.follow_output();

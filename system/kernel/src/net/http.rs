@@ -212,6 +212,20 @@ fn proxy() -> Option<(String, u16)> {
     Some((h.to_string(), port.parse().ok()?))
 }
 
+/// Connects to `host`: to the next of its addresses if one does not answer.
+fn connect(host: &str, port: u16) -> Result<tcp::Conn, String> {
+    let ips = super::resolve_all(host).map_err(|e| format!("{host}: {e}"))?;
+    let mut why = "";
+    let ms = if ips.len() > 1 { CONNECT_MS / 2 } else { CONNECT_MS };
+    for ip in ips.into_iter().take(3) {
+        match tcp::connect(ip, port, ms) {
+            Ok(c) => return Ok(c),
+            Err(e) => why = e,
+        }
+    }
+    Err(format!("{host}: {why}"))
+}
+
 fn resolve(host: &str) -> Result<Ip, String> {
     super::resolve(host).map_err(|e| format!("{host}: {e}"))
 }
@@ -234,7 +248,7 @@ impl Stream {
                 s
             }
             None => {
-                let conn = tcp::connect(resolve(&url.host)?, url.port, CONNECT_MS).map_err(|e| format!("{}: {e}", url.host))?;
+                let conn = connect(&url.host, url.port)?;
                 Stream { conn, tls: None, buf: Vec::new() }
             }
         };

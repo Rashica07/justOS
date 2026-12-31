@@ -7909,3 +7909,239 @@ PgDn
 
 @month11
 Δεκέμβριος
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+Το justOS {} εγκαθίσταται από εδώ, από τις εκδόσεις στο GitHub.
+
+Scarico {} di {}…
+Λήψη {} από {}…
+
+Aspetto l'altra installazione…
+Αναμονή για την άλλη εγκατάσταση…
+
+justOS {} si installa da qui, dalle release su GitHub
+Το justOS {} εγκαθίσταται από εδώ, από τις εκδόσεις στο GitHub
+
+Chiavetta: formato non letto
+Στικάκι USB: άγνωστη μορφή
+
+La chiavetta non risponde
+Το στικάκι USB δεν αποκρίνεται
+
+Il computer non è collegato a internet.
+Ο υπολογιστής δεν είναι συνδεδεμένος στο internet.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Το δίκτυο δεν απαντά στην αναζήτηση της διεύθυνσης (DNS).
+
+Non esiste un sito con questo indirizzo.
+Δεν υπάρχει ιστότοπος σε αυτή τη διεύθυνση.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Η ασφαλής σύνδεση απέτυχε. Ελέγξτε και ημερομηνία και ώρα.
+
+È uscito justOS {}: si installa da Info sistema.
+Κυκλοφόρησε το justOS {}: εγκαταστήστε το από τις Πληροφορίες συστήματος.
+
+{}: in uso dal sistema
+{}: σε χρήση από το σύστημα
+
+Conferma MBR
+Επιβεβαίωση MBR
+
+Conferma
+Επιβεβαίωση
+
+Formatta
+Διαμόρφωση
+
+Inizializza MBR
+Αρχικοποίηση MBR
+
+Verifica
+Έλεγχος
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Προσοχή: όλα τα δεδομένα του δίσκου θα διαγραφούν (πίνακας MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Προσοχή: όλα τα δεδομένα του δίσκου θα διαγραφούν (νέος τόμος JustFS).
+
+Impossibile smontare: {}
+Αδύνατη η αποπροσάρτηση: {}
+
+{}: MBR creata e formattata ({}:)
+{}: το MBR δημιουργήθηκε και διαμορφώθηκε ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: το MBR δημιουργήθηκε, η διαμόρφωση απέτυχε ({})
+
+{}: tabella MBR creata
+{}: ο πίνακας MBR δημιουργήθηκε
+
+{}: disco azzerato e montato come {}:
+{}: ο δίσκος διαγράφηκε και προσαρτήθηκε ως {}:
+
+{}: formattazione fallita ({})
+{}: η διαμόρφωση απέτυχε ({})
+
+{}: nessun problema trovato
+{}: δεν βρέθηκαν προβλήματα
+
+{}: {} problemi trovati
+{}: βρέθηκαν {} προβλήματα
+
+{}: verifica non riuscita ({})
+{}: ο έλεγχος απέτυχε ({})
+
+{}: ottimizzati {}
+{}: έγινε TRIM σε {}
+
+{}: TRIM non supportato
+{}: το TRIM δεν υποστηρίζεται
+
+{}: TRIM non riuscito ({})
+{}: το TRIM απέτυχε ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Ο επιλεγμένος δίσκος άλλαξε: η ενέργεια ακυρώθηκε.
+
+Intro di avvio
+Εισαγωγή εκκίνησης
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Οθόνη εκκίνησης του justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Κλασική
+
+Minimale
+Λιτή
+
+Logo
+Λογότυπο
+
+1 min
+1 λεπ.
+
+3 min
+3 λεπ.
+
+10 min
+10 λεπ.
+
+30 min
+30 λεπ.
+
+1 ora
+1 ώρα
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Σβήνει την οθόνη και θέτει τον υπολογιστή σε αναστολή μετά από αδράνεια, με χωριστούς χρόνους για μπαταρία και ρεύμα.
+
+Alimentatore collegato
+Ο φορτιστής είναι συνδεδεμένος
+
+A batteria
+Με μπαταρία
+
+Rete elettrica
+Ρεύμα δικτύου
+
+Stato attuale del computer
+Τρέχουσα κατάσταση τροφοδοσίας
+
+In scarica
+Αποφόρτιση
+
+Carica
+Φορτισμένη
+
+Batteria interna
+Εσωτερική μπαταρία
+
+Salute batteria
+Υγεία μπαταρίας
+
+Capacità massima rispetto al nuovo
+Μέγιστη χωρητικότητα σε σχέση με καινούργια
+
+Spegni schermo (batteria)
+Σβήσιμο οθόνης (μπαταρία)
+
+Senza attività a batteria
+Σε αδράνεια με μπαταρία
+
+Sospendi (batteria)
+Αναστολή (μπαταρία)
+
+Mette il computer in sospensione
+Θέτει τον υπολογιστή σε αναστολή
+
+Spegni schermo (corrente)
+Σβήσιμο οθόνης (ρεύμα)
+
+Senza attività collegato alla rete
+Σε αδράνεια με ρεύμα
+
+Sospendi (corrente)
+Αναστολή (ρεύμα)
+
+Ripristina le impostazioni
+Επαναφορά ρυθμίσεων
+
+Inizializza justOS
+Απαλοιφή justOS
+
+Cancella e riavvia
+Απαλοιφή και επανεκκίνηση
+
+Inizializza
+Απαλοιφή
+
+File, app e reti restano
+Αρχεία, εφαρμογές και δίκτυα μένουν
+
+Cancella file, app installate, reti e impostazioni
+Διαγράφει αρχεία, εγκατεστημένες εφαρμογές, δίκτυα και ρυθμίσεις
+
+Non si può annullare: premi ancora
+Δεν αναιρείται: πατήστε ξανά
+
+Premi ancora per confermare
+Πατήστε ξανά για επιβεβαίωση
+
+Aggiornamento sulla chiavetta
+Ενημέρωση στο στικάκι
+
+Torna a {}
+Επιστροφή σε {}
+
+Batteria {}%
+Μπαταρία {}%
+
+justOS {} è cambiato
+Το justOS {} άλλαξε
+
+questo computer non è partito da un disco con le due copie del sistema
+ο υπολογιστής δεν εκκίνησε από δίσκο με τα δύο αντίγραφα του συστήματος
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+με ενεργή την ασφαλή εκκίνηση, αυτή η έκδοση εγκαθίσταται από στικάκι USB
+
+la release {} non ha i file per aggiornare da qui
+η έκδοση {} δεν έχει αρχεία για ενημέρωση από εδώ
+
+{}: il download non è riuscito ({})
+{}: η λήψη απέτυχε ({})
+
+{} non corrisponde alla somma della release
+το {} δεν ταιριάζει με το άθροισμα ελέγχου της έκδοσης
+
+l'archivio dei file è danneggiato
+η αρχειοθήκη αρχείων είναι κατεστραμμένη
+
+non riesco a salvare {}: {}
+αδύνατη η αποθήκευση του {}: {}

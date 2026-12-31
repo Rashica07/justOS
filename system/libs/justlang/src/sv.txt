@@ -7871,3 +7871,239 @@ Prova justOS-apparna\nVälj en skrivbordsbild i Inställningar\n[x] Starta justO
 
 @notes welcome
 Välkommen till Anteckningar\n\nSkriv dina idéer här: första raden blir rubriken och allt sparas av sig självt.\n\nNågra kortkommandon:\n• Ctrl+N ny anteckning\n• Ctrl+F sök i alla anteckningar\n• Ctrl+L punktlista\n• Ctrl+P fäst anteckningen överst\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} installeras härifrån, från utgåvorna på GitHub.
+
+Scarico {} di {}…
+Hämtar {} av {}…
+
+Aspetto l'altra installazione…
+Väntar på den andra installationen…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} installeras härifrån, från utgåvorna på GitHub
+
+Chiavetta: formato non letto
+USB-minne: okänt format
+
+La chiavetta non risponde
+USB-minnet svarar inte
+
+Il computer non è collegato a internet.
+Datorn är inte ansluten till internet.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Nätverket svarar inte på adressuppslagningen (DNS).
+
+Non esiste un sito con questo indirizzo.
+Det finns ingen webbplats på den här adressen.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Den säkra anslutningen misslyckades. Kontrollera även datum och tid.
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} har kommit: installera från Om den här datorn.
+
+{}: in uso dal sistema
+{}: används av systemet
+
+Conferma MBR
+Bekräfta MBR
+
+Conferma
+Bekräfta
+
+Formatta
+Formatera
+
+Inizializza MBR
+Initiera MBR
+
+Verifica
+Verifiera
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Varning: all data på disken raderas (MBR-tabell + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Varning: all data på disken raderas (ny JustFS-volym).
+
+Impossibile smontare: {}
+Kunde inte avmontera: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR skapad och formaterad ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR skapad, formateringen misslyckades ({})
+
+{}: tabella MBR creata
+{}: MBR-tabell skapad
+
+{}: disco azzerato e montato come {}:
+{}: disken raderad och monterad som {}:
+
+{}: formattazione fallita ({})
+{}: formateringen misslyckades ({})
+
+{}: nessun problema trovato
+{}: inga problem hittades
+
+{}: {} problemi trovati
+{}: {} problem hittades
+
+{}: verifica non riuscita ({})
+{}: kontrollen misslyckades ({})
+
+{}: ottimizzati {}
+{}: trimmade {}
+
+{}: TRIM non supportato
+{}: TRIM stöds inte
+
+{}: TRIM non riuscito ({})
+{}: TRIM misslyckades ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Den valda disken har ändrats: åtgärden avbröts.
+
+Intro di avvio
+Startintro
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOS startskärm (logotyp: sys:/system/boot/logo.qoi)
+
+Classico
+Klassisk
+
+Minimale
+Minimal
+
+Logo
+Logotyp
+
+1 min
+1 min
+
+3 min
+3 min
+
+10 min
+10 min
+
+30 min
+30 min
+
+1 ora
+1 timme
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Stänger av skärmen och försätter datorn i vila vid inaktivitet, med separata tider för batteri och nätström.
+
+Alimentatore collegato
+Laddaren ansluten
+
+A batteria
+På batteri
+
+Rete elettrica
+Elnätet
+
+Stato attuale del computer
+Aktuellt strömläge
+
+In scarica
+Urladdas
+
+Carica
+Laddat
+
+Batteria interna
+Internt batteri
+
+Salute batteria
+Batterihälsa
+
+Capacità massima rispetto al nuovo
+Maximal kapacitet jämfört med nytt
+
+Spegni schermo (batteria)
+Stäng av skärmen (batteri)
+
+Senza attività a batteria
+Vid inaktivitet på batteri
+
+Sospendi (batteria)
+Vila (batteri)
+
+Mette il computer in sospensione
+Försätter datorn i vila
+
+Spegni schermo (corrente)
+Stäng av skärmen (nätström)
+
+Senza attività collegato alla rete
+Vid inaktivitet på nätström
+
+Sospendi (corrente)
+Vila (nätström)
+
+Ripristina le impostazioni
+Återställ inställningar
+
+Inizializza justOS
+Radera justOS
+
+Cancella e riavvia
+Radera och starta om
+
+Inizializza
+Radera
+
+File, app e reti restano
+Filer, appar och nätverk behålls
+
+Cancella file, app installate, reti e impostazioni
+Raderar filer, installerade appar, nätverk och inställningar
+
+Non si può annullare: premi ancora
+Kan inte ångras: tryck igen
+
+Premi ancora per confermare
+Tryck igen för att bekräfta
+
+Aggiornamento sulla chiavetta
+Uppdatering på USB-minnet
+
+Torna a {}
+Gå tillbaka till {}
+
+Batteria {}%
+Batteri {} %
+
+justOS {} è cambiato
+justOS {} har ändrats
+
+questo computer non è partito da un disco con le due copie del sistema
+datorn startade inte från en disk med två kopior av systemet
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+med Säker start på installeras den här versionen från ett USB-minne
+
+la release {} non ha i file per aggiornare da qui
+utgåvan {} saknar filer för uppdatering härifrån
+
+{}: il download non è riuscito ({})
+{}: hämtningen misslyckades ({})
+
+{} non corrisponde alla somma della release
+{} stämmer inte med utgåvans kontrollsumma
+
+l'archivio dei file è danneggiato
+filarkivet är skadat
+
+non riesco a salvare {}: {}
+kan inte spara {}: {}

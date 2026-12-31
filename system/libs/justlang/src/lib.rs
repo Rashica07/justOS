@@ -33,10 +33,34 @@ use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 use core::sync::atomic::{AtomicBool, AtomicPtr, AtomicU8, Ordering};
 
-/// The languages: variant, code, name in itself, Linux locale, catalog.
+include!("names.rs");
+
+/// `s` in lower case and without the accents of Latin letters, for the
+/// search.
+fn fold(s: &str) -> String {
+    s.chars()
+        .flat_map(char::to_lowercase)
+        .filter(|c| !matches!(c, '\u{300}'..='\u{36F}'))
+        .map(|c| match c {
+            'à' | 'á' | 'â' | 'ã' | 'ä' | 'å' | 'ā' | 'ă' | 'ą' | 'ạ' | 'ả' | 'ấ' | 'ầ' | 'ậ' | 'ắ' | 'ằ' | 'ặ' => 'a',
+            'ç' | 'ć' | 'č' => 'c',
+            'è' | 'é' | 'ê' | 'ë' | 'ē' | 'ė' | 'ę' | 'ě' | 'ẹ' | 'ế' | 'ề' | 'ể' | 'ệ' => 'e',
+            'ì' | 'í' | 'î' | 'ï' | 'ī' | 'į' | 'ị' => 'i',
+            'ñ' | 'ń' | 'ň' | 'ņ' => 'n',
+            'ò' | 'ó' | 'ô' | 'õ' | 'ö' | 'ø' | 'ō' | 'ő' | 'ơ' | 'ọ' | 'ố' | 'ồ' | 'ộ' | 'ớ' | 'ờ' | 'ợ' => 'o',
+            'ù' | 'ú' | 'û' | 'ü' | 'ū' | 'ů' | 'ű' | 'ų' | 'ư' | 'ụ' | 'ứ' | 'ừ' | 'ự' => 'u',
+            'š' | 'ś' | 'ș' | 'ş' => 's',
+            'ž' | 'ź' | 'ż' => 'z',
+            c => c,
+        })
+        .collect()
+}
+
+/// The languages: variant, code, name in itself, its names in English and
+/// Italian (for the search), Linux locale, catalog.
 /// A new language is a line here and its catalog next to this file.
 macro_rules! languages {
-    ($($v:ident $code:literal $name:literal $locale:literal $catalog:expr,)*) => {
+    ($($v:ident $code:literal $name:tt $others:literal $locale:literal $catalog:expr,)*) => {
         /// A language of the interface.
         #[derive(Clone, Copy, PartialEq, Eq, Debug)]
         pub enum Lang {
@@ -61,6 +85,13 @@ macro_rules! languages {
                 }
             }
 
+            /// Its names in English and in Italian.
+            fn other_names(self) -> &'static str {
+                match self {
+                    $(Lang::$v => $others,)*
+                }
+            }
+
             /// The locale Linux programs get (`LANG`).
             pub fn locale(self) -> &'static str {
                 match self {
@@ -68,7 +99,7 @@ macro_rules! languages {
                 }
             }
 
-            fn catalog_text(self) -> &'static str {
+            fn packed_catalog(self) -> &'static [u8] {
                 match self {
                     $(Lang::$v => $catalog,)*
                 }
@@ -77,46 +108,80 @@ macro_rules! languages {
     };
 }
 
+/// A catalog as `build.rs` compressed it.
+macro_rules! packed {
+    ($code:literal) => {
+        include_bytes!(concat!(env!("OUT_DIR"), "/", $code, ".z"))
+    };
+}
+
 languages! {
-    It "it" "Italiano" "it_IT.UTF-8" "",
-    En "en" "English" "en_US.UTF-8" include_str!("en.txt"),
-    De "de" "Deutsch" "de_DE.UTF-8" include_str!("de.txt"),
-    Pt "pt" "Português" "pt_BR.UTF-8" include_str!("pt.txt"),
-    Es "es" "Español" "es_ES.UTF-8" include_str!("es.txt"),
-    Fr "fr" "Français" "fr_FR.UTF-8" include_str!("fr.txt"),
-    Nl "nl" "Nederlands" "nl_NL.UTF-8" include_str!("nl.txt"),
-    Pl "pl" "Polski" "pl_PL.UTF-8" include_str!("pl.txt"),
-    Ro "ro" "Română" "ro_RO.UTF-8" include_str!("ro.txt"),
-    Tr "tr" "Türkçe" "tr_TR.UTF-8" include_str!("tr.txt"),
-    Id "id" "Indonesia" "id_ID.UTF-8" include_str!("id.txt"),
-    Vi "vi" "Tiếng Việt" "vi_VN.UTF-8" include_str!("vi.txt"),
-    El "el" "Ελληνικά" "el_GR.UTF-8" include_str!("el.txt"),
-    Ru "ru" "Русский" "ru_RU.UTF-8" include_str!("ru.txt"),
-    Uk "uk" "Українська" "uk_UA.UTF-8" include_str!("uk.txt"),
-    Ar "ar" "العربية" "ar_EG.UTF-8" include_str!("ar.txt"),
-    Da "da" "Dansk" "da_DK.UTF-8" include_str!("da.txt"),
-    Nb "nb" "Norsk bokmål" "nb_NO.UTF-8" include_str!("nb.txt"),
-    Bg "bg" "Български" "bg_BG.UTF-8" include_str!("bg.txt"),
-    Sr "sr" "Српски" "sr_RS.UTF-8" include_str!("sr.txt"),
-    Ca "ca" "Català" "ca_ES.UTF-8" include_str!("ca.txt"),
-    Cs "cs" "Čeština" "cs_CZ.UTF-8" include_str!("cs.txt"),
-    Sk "sk" "Slovenčina" "sk_SK.UTF-8" include_str!("sk.txt"),
-    Sv "sv" "Svenska" "sv_SE.UTF-8" include_str!("sv.txt"),
-    Fi "fi" "Suomi" "fi_FI.UTF-8" include_str!("fi.txt"),
-    Hu "hu" "Magyar" "hu_HU.UTF-8" include_str!("hu.txt"),
-    Hr "hr" "Hrvatski" "hr_HR.UTF-8" include_str!("hr.txt"),
-    Sl "sl" "Slovenščina" "sl_SI.UTF-8" include_str!("sl.txt"),
-    Lt "lt" "Lietuvių" "lt_LT.UTF-8" include_str!("lt.txt"),
-    Lv "lv" "Latviešu" "lv_LV.UTF-8" include_str!("lv.txt"),
-    Fa "fa" "فارسی" "fa_IR.UTF-8" include_str!("fa.txt"),
-    Et "et" "Eesti" "et_EE.UTF-8" include_str!("et.txt"),
+    It "it" "Italiano" "Italian italiano" "it_IT.UTF-8" &[],
+    En "en" "English" "English inglese" "en_US.UTF-8" packed!("en"),
+    De "de" "Deutsch" "German tedesco" "de_DE.UTF-8" packed!("de"),
+    Pt "pt" "Português" "Portuguese portoghese" "pt_BR.UTF-8" packed!("pt"),
+    Es "es" "Español" "Spanish spagnolo" "es_ES.UTF-8" packed!("es"),
+    Fr "fr" "Français" "French francese" "fr_FR.UTF-8" packed!("fr"),
+    Nl "nl" "Nederlands" "Dutch olandese neerlandese" "nl_NL.UTF-8" packed!("nl"),
+    Pl "pl" "Polski" "Polish polacco" "pl_PL.UTF-8" packed!("pl"),
+    Ro "ro" "Română" "Romanian romeno rumeno" "ro_RO.UTF-8" packed!("ro"),
+    Tr "tr" "Türkçe" "Turkish turco" "tr_TR.UTF-8" packed!("tr"),
+    Id "id" "Indonesia" "Indonesian Bahasa indonesiano" "id_ID.UTF-8" packed!("id"),
+    Vi "vi" "Tiếng Việt" "Vietnamese vietnamita" "vi_VN.UTF-8" packed!("vi"),
+    El "el" "Ελληνικά" "Greek greco" "el_GR.UTF-8" packed!("el"),
+    Ru "ru" "Русский" "Russian russo" "ru_RU.UTF-8" packed!("ru"),
+    Uk "uk" "Українська" "Ukrainian ucraino" "uk_UA.UTF-8" packed!("uk"),
+    Ar "ar" "العربية" "Arabic arabo" "ar_EG.UTF-8" packed!("ar"),
+    Da "da" "Dansk" "Danish danese" "da_DK.UTF-8" packed!("da"),
+    Nb "nb" "Norsk bokmål" "Norwegian norvegese" "nb_NO.UTF-8" packed!("nb"),
+    Bg "bg" "Български" "Bulgarian bulgaro" "bg_BG.UTF-8" packed!("bg"),
+    Sr "sr" "Српски" "Serbian serbo" "sr_RS.UTF-8" packed!("sr"),
+    Ca "ca" "Català" "Catalan catalano" "ca_ES.UTF-8" packed!("ca"),
+    Cs "cs" "Čeština" "Czech ceco" "cs_CZ.UTF-8" packed!("cs"),
+    Sk "sk" "Slovenčina" "Slovak slovacco" "sk_SK.UTF-8" packed!("sk"),
+    Sv "sv" "Svenska" "Swedish svedese" "sv_SE.UTF-8" packed!("sv"),
+    Fi "fi" "Suomi" "Finnish finlandese" "fi_FI.UTF-8" packed!("fi"),
+    Hu "hu" "Magyar" "Hungarian ungherese" "hu_HU.UTF-8" packed!("hu"),
+    Hr "hr" "Hrvatski" "Croatian croato" "hr_HR.UTF-8" packed!("hr"),
+    Sl "sl" "Slovenščina" "Slovenian sloveno" "sl_SI.UTF-8" packed!("sl"),
+    Lt "lt" "Lietuvių" "Lithuanian lituano" "lt_LT.UTF-8" packed!("lt"),
+    Lv "lv" "Latviešu" "Latvian lettone" "lv_LV.UTF-8" packed!("lv"),
+    Fa "fa" "فارسی" "Persian Farsi persiano" "fa_IR.UTF-8" packed!("fa"),
+    He "he" "עברית" "Hebrew ebraico" "he_IL.UTF-8" packed!("he"),
+    Hi "hi" NAME_HI "Hindi indiano" "hi_IN.UTF-8" packed!("hi"),
+    Bn "bn" NAME_BN "Bengali bengalese Bangla" "bn_BD.UTF-8" packed!("bn"),
+    Th "th" NAME_TH "Thai thailandese" "th_TH.UTF-8" packed!("th"),
+    Zh "zh" "简体中文" "Chinese Simplified cinese semplificato zhongwen" "zh_CN.UTF-8" packed!("zh"),
+    Tw "zh-tw" "繁體中文" "Chinese Traditional cinese tradizionale Taiwan" "zh_TW.UTF-8" packed!("zh-tw"),
+    Ja "ja" "日本語" "Japanese giapponese nihongo" "ja_JP.UTF-8" packed!("ja"),
+    Ko "ko" "한국어" "Korean coreano hangugeo" "ko_KR.UTF-8" packed!("ko"),
+    Et "et" "Eesti" "Estonian estone" "et_EE.UTF-8" packed!("et"),
 }
 
 const LANGS: usize = Lang::BY_NUMBER.len();
 
 impl Lang {
+    /// The catalog's text; Italian, the sources' own, has none.
+    fn catalog_text(self) -> String {
+        let packed = self.packed_catalog();
+        if packed.is_empty() {
+            return String::new();
+        }
+        let text = justzip::inflate_raw(packed).map(|(bytes, _)| bytes).unwrap_or_default();
+        String::from_utf8(text).unwrap_or_default()
+    }
+}
+
+impl Lang {
     /// As the pickers show them.
-    pub const ALL: [Lang; LANGS] = [Lang::En, Lang::It, Lang::De, Lang::Pt, Lang::Es, Lang::Fr, Lang::Nl, Lang::Pl, Lang::Ro, Lang::Tr, Lang::Id, Lang::Vi, Lang::El, Lang::Ru, Lang::Uk, Lang::Ar, Lang::Da, Lang::Nb, Lang::Bg, Lang::Sr, Lang::Ca, Lang::Cs, Lang::Sk, Lang::Sv, Lang::Fi, Lang::Hu, Lang::Hr, Lang::Sl, Lang::Lt, Lang::Lv, Lang::Fa, Lang::Et];
+    pub const ALL: [Lang; LANGS] = [Lang::En, Lang::It, Lang::De, Lang::Pt, Lang::Es, Lang::Fr, Lang::Nl, Lang::Pl, Lang::Ro, Lang::Tr, Lang::Id, Lang::Vi, Lang::El, Lang::Ru, Lang::Uk, Lang::Ar, Lang::Da, Lang::Nb, Lang::Bg, Lang::Sr, Lang::Ca, Lang::Cs, Lang::Sk, Lang::Sv, Lang::Fi, Lang::Hu, Lang::Hr, Lang::Sl, Lang::Lt, Lang::Lv, Lang::Fa, Lang::Et, Lang::He, Lang::Hi, Lang::Bn, Lang::Th, Lang::Zh, Lang::Tw, Lang::Ja, Lang::Ko];
+
+    /// The languages of [`ALL`](Self::ALL) whose own, English or Italian
+    /// name, or code, has `query`; capitals and accents do not count.
+    pub fn search(query: &str) -> Vec<Lang> {
+        let q = fold(query.trim());
+        Lang::ALL.into_iter().filter(|l| l.code() == q || fold(l.name()).contains(&q) || fold(l.other_names()).contains(&q)).collect()
+    }
 
     pub fn from_code(code: &str) -> Option<Lang> {
         Lang::ALL.into_iter().find(|l| l.code() == code)
@@ -181,7 +246,7 @@ struct Catalog {
 }
 
 /// Undoes the catalog's `\n` and `\t`.
-fn unescape(s: &'static str) -> Cow<'static, str> {
+fn unescape(s: &str) -> Cow<'_, str> {
     if s.contains("\\n") || s.contains("\\t") {
         Cow::Owned(s.replace("\\n", "\n").replace("\\t", "\t"))
     } else {
@@ -189,11 +254,8 @@ fn unescape(s: &'static str) -> Cow<'static, str> {
     }
 }
 
-fn leak(s: Cow<'static, str>) -> &'static str {
-    match s {
-        Cow::Borrowed(b) => b,
-        Cow::Owned(o) => Box::leak(o.into_boxed_str()),
-    }
+fn leak(s: Cow<'_, str>) -> &'static str {
+    Box::leak(s.into_owned().into_boxed_str())
 }
 
 /// The translation's pieces: text, then the number of the part (`{}` the
@@ -219,7 +281,7 @@ fn parse_out(t: &'static str) -> (Vec<(&'static str, usize)>, &'static str) {
     (out, rest)
 }
 
-fn parse(text: &'static str) -> Catalog {
+fn parse(text: &str) -> Catalog {
     let mut exact = BTreeMap::new();
     let mut patterns = Vec::new();
     let mut lines = text.lines().map(|l| l.trim_end_matches('\r')).filter(|l| !l.starts_with('#'));
@@ -256,7 +318,7 @@ fn catalog(lang: Lang) -> &'static Catalog {
         // SAFETY: set once below from a leaked Box, never freed.
         return unsafe { &*p };
     }
-    let new = Box::into_raw(Box::new(parse(lang.catalog_text())));
+    let new = Box::into_raw(Box::new(parse(&lang.catalog_text())));
     match slot.compare_exchange(core::ptr::null_mut(), new, Ordering::AcqRel, Ordering::Acquire) {
         // SAFETY: just leaked.
         Ok(_) => unsafe { &*new },
@@ -610,6 +672,27 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_language_is_found_by_any_of_its_names() {
+        let find = |q| Lang::search(q);
+        assert_eq!(find(""), Lang::ALL.to_vec());
+        assert_eq!(find("  "), Lang::ALL.to_vec());
+        // Its own name, the English one, the Italian one, its code.
+        assert_eq!(find("deut"), [Lang::De]);
+        assert_eq!(find("germ"), [Lang::De]);
+        assert_eq!(find("tedesco"), [Lang::De]);
+        assert_eq!(find("РУС"), [Lang::Ru]);
+        // Accents and capitals do not count.
+        assert_eq!(find("francais"), [Lang::Fr]);
+        assert_eq!(find("Turkce"), [Lang::Tr]);
+        assert_eq!(find("tieng viet"), [Lang::Vi]);
+        assert!(find("sv").contains(&Lang::Sv));
+        assert_eq!(find("chinese"), [Lang::Zh, Lang::Tw]);
+        assert_eq!(find("hindi"), [Lang::Hi]);
+        assert_eq!(find("日本"), [Lang::Ja]);
+        assert_eq!(find("xyzzy"), []);
+    }
+
+    #[test]
     fn exact_and_patterns() {
         let c = parse("# comment\nAnnulla\nCancel\n\nServono anche {} pacchetti, {} da scaricare\n{} more packages, {} to download\n\nDi {} su {}\n{2}: {1}\n\nRiga\\ndue\nLine\\ntwo\n\n{}\n{}\n");
         assert_eq!(c.exact.get("Annulla").map(String::as_str), Some("Cancel"));
@@ -643,7 +726,9 @@ mod tests {
     #[test]
     fn catalogs_parse() {
         for lang in Lang::ALL {
-            let c = parse(lang.catalog_text());
+            let text = lang.catalog_text();
+            assert_eq!(text.is_empty(), lang == Lang::It, "{lang:?}");
+            let c = parse(&text);
             // Every translation keeps the parts of its text.
             for p in &c.patterns {
                 let n = p.pieces.len() - 1;

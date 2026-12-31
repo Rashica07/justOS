@@ -69,6 +69,7 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("vol", "", "elenca i volumi montati"),
     ("disks", "", "elenca dischi e partizioni"),
     ("format", "<disco> <etichetta>", "crea un volume JustFS su un disco"),
+    ("part", "mbr|add <disco> [justfs|fat32|linux|empty]", "crea una tabella MBR o una partizione primaria"),
     ("check", "<volume>", "cerca errori in un volume"),
     ("trim", "<volume>", "dice a un SSD quali blocchi sono liberi"),
     ("unmount", "<volume>", "smonta un volume (prima di togliere il disco)"),
@@ -91,6 +92,8 @@ pub const COMMANDS: &[(&str, &str, &str)] = &[
     ("perms", "[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]", "cosa possono usare le app fuori dalla loro sandbox"),
     ("updates", "[check|install <app>|all|auto on|off]", "gli aggiornamenti delle app installate"),
     ("sysupdate", "[check|install [file]|rollback|cancel]", "gli aggiornamenti di justOS: i due slot di sistema"),
+    ("reset", "settings|all --yes", "le preferenze come all'inizio; all: cancella anche file, app installate e reti, al riavvio"),
+    ("grub-cfg", "", "la voce di justOS per il menu di GRUB, su un computer con Linux"),
     ("efi", "[next <voce>]", "le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta"),
     ("install-system", "[list | <disco> [--yes-erase <codice>]]", "installa justOS su un disco di questo computer, cancellandolo"),
     ("dnd", "test", "prova a spostare e copiare file come quando li trascini"),
@@ -599,6 +602,41 @@ impl Shell {
                         },
                         None => println!("{ERR}no disk named {}{RESET}", rest[0]),
                     }
+                }
+            }
+            "part" => {
+                let kind_of = |s: &str| match s {
+                    "justfs" => Some(Some(justpart::MBR_JUSTFS)),
+                    "fat32" => Some(Some(justpart::MBR_FAT32_LBA)),
+                    "linux" => Some(Some(justpart::MBR_LINUX)),
+                    "empty" => Some(None),
+                    _ => None,
+                };
+                match (rest.first().copied(), rest.get(1).copied(), rest.get(2).copied()) {
+                    (Some("mbr"), Some(name), kind_arg) => {
+                        let kind = kind_arg.unwrap_or("justfs");
+                        match (dev::block::find(name), kind_of(kind)) {
+                            (Some(d), Some(k)) => match dev::block::mbr_init(&d, k) {
+                                Ok(Some(p)) => println!("{OK}{}: MBR created with {} ({kind}){RESET}", d.name, p.name),
+                                Ok(None) => println!("{OK}{}: empty MBR table created{RESET}", d.name),
+                                Err(e) => println!("{ERR}{}: {e}{RESET}", d.name),
+                            },
+                            (None, _) => println!("{ERR}no disk named {name}{RESET}"),
+                            (_, None) => println!("{ERR}unknown partition type {kind} (use justfs, fat32, linux, or empty){RESET}"),
+                        }
+                    }
+                    (Some("add"), Some(name), kind_arg) => {
+                        let kind = kind_arg.unwrap_or("justfs");
+                        match (dev::block::find(name), kind_of(kind)) {
+                            (Some(d), Some(Some(k))) => match dev::block::mbr_add_partition(&d, k) {
+                                Ok(p) => println!("{OK}{}: added partition {} ({kind}){RESET}", d.name, p.name),
+                                Err(e) => println!("{ERR}{}: {e}{RESET}", d.name),
+                            },
+                            (None, _) => println!("{ERR}no disk named {name}{RESET}"),
+                            _ => println!("{ERR}unknown partition type {kind} (use justfs, fat32, or linux){RESET}"),
+                        }
+                    }
+                    _ => println!("usage: part mbr <disk> [justfs|fat32|linux|empty] | part add <disk> [justfs|fat32|linux]"),
                 }
             }
             "check" => {
@@ -1216,13 +1254,17 @@ impl Shell {
                     (Some("check"), None, _) => match crate::update::check_now(false) {
                         State::UpToDate => println!("justOS is up to date"),
                         State::Available(v) => println!("justOS {v} is available: sysupdate install"),
-                        State::Released(v) => println!("justOS {v} is released on GitHub (not in the update index yet)"),
+                        State::Released(v) => println!("justOS {v} is released on GitHub: sysupdate install"),
                         State::Staged(v) => println!("justOS {v} starts at the next restart"),
                         State::Failed(e) => println!("{ERR}sysupdate: {e}{RESET}"),
                         _ => println!("already busy"),
                     },
                     (Some("install"), None, _) => match crate::update::install() {
                         Ok(v) => println!("justOS {v} is installed in the other slot: it starts at the next restart"),
+                        Err(e) => println!("{ERR}sysupdate: {e}{RESET}"),
+                    },
+                    (Some("files"), None, _) => match crate::update::get_files() {
+                        Ok(()) => println!("the files of justOS {} are here: they go into place at the next restart", crate::VERSION),
                         Err(e) => println!("{ERR}sysupdate: {e}{RESET}"),
                     },
                     (Some("install"), Some(a), b) if (a == "--unsigned") == b.is_some() => {
@@ -1254,10 +1296,31 @@ impl Shell {
                         Ok(()) => println!("this version starts again at the next restart"),
                         Err(e) => println!("{ERR}sysupdate: {e}{RESET}"),
                     },
-                    _ => println!("usage: sysupdate | sysupdate check | sysupdate install [[--unsigned] <file>] | sysupdate rollback | sysupdate cancel"),
+                    _ => println!("usage: sysupdate | sysupdate check | sysupdate install [[--unsigned] <file>] | sysupdate files | sysupdate rollback | sysupdate cancel"),
                 }
             }
             "install-system" => self.install_system(&rest),
+            "reset" => match rest[..] {
+                ["settings", "--yes"] => {
+                    crate::reset::settings();
+                    println!("the settings are the first ones again");
+                }
+                ["all", "--yes"] => match crate::reset::ask() {
+                    Ok(()) => crate::acpi::reboot(),
+                    Err(e) => println!("{ERR}reset: {e}{RESET}"),
+                },
+                _ => println!("usage: reset settings --yes | reset all --yes (erases your files, installed apps and settings)"),
+            },
+            "grub-cfg" => {
+                println!("# in /etc/grub.d/40_custom, then update-grub (UEFI)");
+                println!("menuentry \"justOS\" {{");
+                println!("    insmod part_gpt");
+                println!("    insmod fat");
+                println!("    insmod chain");
+                println!("    search --no-floppy --file --set=root /EFI/JUSTOS/BOOTX64.EFI");
+                println!("    chainloader /EFI/JUSTOS/BOOTX64.EFI");
+                println!("}}");
+            }
             "efi" => {
                 if !crate::efi::available() {
                     println!("{DIM}no UEFI runtime services (started by BIOS, or by an older loader){RESET}");
@@ -2025,6 +2088,7 @@ impl Shell {
                 println!("{DIM}{doing}{RESET}");
                 last = String::from(doing);
             }
+            true
         });
         match r {
             Ok(log) => {

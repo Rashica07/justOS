@@ -137,6 +137,9 @@ pub fn fonts() -> justrt::Result<&'static Fonts> {
     justkit::letters::PERSIAN.extra.on_need(|| {
         justkit::letters::PERSIAN.load(file);
     });
+    justkit::letters::EAST.extra.on_need(|| {
+        justkit::letters::EAST.load(file);
+    });
     justkit::letters::OTHERS.extra.on_need(|| {
         justkit::letters::OTHERS.load(file);
     });

@@ -7871,3 +7871,239 @@ Coba aplikasi justOS\nPilih wallpaper di Pengaturan\n[x] Mulai justOS\n
 
 @notes welcome
 Selamat datang di Catatan\n\nTulis ide Anda di sini: baris pertama menjadi judul dan semuanya tersimpan sendiri.\n\nBeberapa pintasan:\n• Ctrl+N catatan baru\n• Ctrl+F cari semua catatan\n• Ctrl+L daftar berpoin\n• Ctrl+P sematkan catatan di atas\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} dipasang dari sini, dari rilis di GitHub.
+
+Scarico {} di {}…
+Mengunduh {} dari {}…
+
+Aspetto l'altra installazione…
+Menunggu pemasangan lain…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} dipasang dari sini, dari rilis di GitHub
+
+Chiavetta: formato non letto
+Stik USB: format tidak dikenal
+
+La chiavetta non risponde
+Stik USB tidak merespons
+
+Il computer non è collegato a internet.
+Komputer tidak terhubung ke internet.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Jaringan tidak merespons saat mencari alamat (DNS).
+
+Non esiste un sito con questo indirizzo.
+Tidak ada situs di alamat ini.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Sambungan aman gagal. Periksa juga tanggal dan waktu.
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} sudah terbit: pasang dari Tentang Komputer Ini.
+
+{}: in uso dal sistema
+{}: sedang dipakai sistem
+
+Conferma MBR
+Konfirmasi MBR
+
+Conferma
+Konfirmasi
+
+Formatta
+Format
+
+Inizializza MBR
+Inisialisasi MBR
+
+Verifica
+Periksa
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Peringatan: semua data di disk ini akan dihapus (tabel MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Peringatan: semua data di disk ini akan dihapus (volume JustFS baru).
+
+Impossibile smontare: {}
+Tidak bisa melepas: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR dibuat dan diformat ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR dibuat, pemformatan gagal ({})
+
+{}: tabella MBR creata
+{}: tabel MBR dibuat
+
+{}: disco azzerato e montato come {}:
+{}: disk dihapus dan dipasang sebagai {}:
+
+{}: formattazione fallita ({})
+{}: pemformatan gagal ({})
+
+{}: nessun problema trovato
+{}: tidak ada masalah
+
+{}: {} problemi trovati
+{}: {} masalah ditemukan
+
+{}: verifica non riuscita ({})
+{}: pemeriksaan gagal ({})
+
+{}: ottimizzati {}
+{}: {} di-trim
+
+{}: TRIM non supportato
+{}: TRIM tidak didukung
+
+{}: TRIM non riuscito ({})
+{}: TRIM gagal ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Disk yang dipilih berubah: operasi dibatalkan.
+
+Intro di avvio
+Intro saat mulai
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Layar pembuka justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klasik
+
+Minimale
+Minimal
+
+Logo
+Logo
+
+1 min
+1 mnt
+
+3 min
+3 mnt
+
+10 min
+10 mnt
+
+30 min
+30 mnt
+
+1 ora
+1 jam
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Mematikan layar dan menidurkan komputer saat tidak ada aktivitas, dengan waktu terpisah untuk baterai dan adaptor daya.
+
+Alimentatore collegato
+Adaptor daya terhubung
+
+A batteria
+Memakai baterai
+
+Rete elettrica
+Listrik PLN
+
+Stato attuale del computer
+Status daya saat ini
+
+In scarica
+Sedang terpakai
+
+Carica
+Terisi penuh
+
+Batteria interna
+Baterai internal
+
+Salute batteria
+Kesehatan baterai
+
+Capacità massima rispetto al nuovo
+Kapasitas maksimum dibanding saat baru
+
+Spegni schermo (batteria)
+Matikan layar (baterai)
+
+Senza attività a batteria
+Saat diam dengan baterai
+
+Sospendi (batteria)
+Tidur (baterai)
+
+Mette il computer in sospensione
+Menidurkan komputer
+
+Spegni schermo (corrente)
+Matikan layar (adaptor)
+
+Senza attività collegato alla rete
+Saat diam dengan adaptor daya
+
+Sospendi (corrente)
+Tidur (adaptor)
+
+Ripristina le impostazioni
+Atur ulang pengaturan
+
+Inizializza justOS
+Hapus justOS
+
+Cancella e riavvia
+Hapus dan mulai ulang
+
+Inizializza
+Hapus
+
+File, app e reti restano
+File, aplikasi, dan jaringan tetap ada
+
+Cancella file, app installate, reti e impostazioni
+Menghapus file, aplikasi terpasang, jaringan, dan pengaturan
+
+Non si può annullare: premi ancora
+Tidak bisa diurungkan: tekan lagi
+
+Premi ancora per confermare
+Tekan lagi untuk konfirmasi
+
+Aggiornamento sulla chiavetta
+Pembaruan di stik USB
+
+Torna a {}
+Kembali ke {}
+
+Batteria {}%
+Baterai {}%
+
+justOS {} è cambiato
+justOS {} telah berubah
+
+questo computer non è partito da un disco con le due copie del sistema
+komputer ini tidak mulai dari disk dengan dua salinan sistem
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+dengan Secure Boot aktif, versi ini dipasang dari stik USB
+
+la release {} non ha i file per aggiornare da qui
+rilis {} tidak punya file untuk memperbarui dari sini
+
+{}: il download non è riuscito ({})
+{}: unduhan gagal ({})
+
+{} non corrisponde alla somma della release
+{} tidak cocok dengan checksum rilis
+
+l'archivio dei file è danneggiato
+arsip file rusak
+
+non riesco a salvare {}: {}
+tidak bisa menyimpan {}: {}

@@ -504,7 +504,7 @@ Tramonto
 Sunset
 
 Notte
-Night
+Midnight
 
 giù
 down
@@ -7810,3 +7810,242 @@ Solitaire
 
 App Android
 Android apps
+
+# from main
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} installs from here, from the releases on GitHub.
+
+Scarico {} di {}…
+Downloading {} of {}…
+
+Aspetto l'altra installazione…
+Waiting for the other installation…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} installs from here, from the releases on GitHub
+
+Chiavetta: formato non letto
+USB stick: unknown format
+
+La chiavetta non risponde
+The USB stick does not answer
+
+Il computer non è collegato a internet.
+The computer is not connected to the internet.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+The network does not answer when looking up the address (DNS).
+
+Non esiste un sito con questo indirizzo.
+There is no site at this address.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+The secure connection failed. Check the date and time too.
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} is out: install it from About This System.
+
+{}: in uso dal sistema
+{}: in use by the system
+
+Conferma MBR
+Confirm MBR
+
+Conferma
+Confirm
+
+Formatta
+Format
+
+Inizializza MBR
+Initialize MBR
+
+Verifica
+Verify
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Warning: all data on this disk will be erased (MBR table + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Warning: all data on this disk will be erased (new JustFS volume).
+
+Impossibile smontare: {}
+Could not unmount: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR created and formatted ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR created, formatting failed ({})
+
+{}: tabella MBR creata
+{}: MBR table created
+
+{}: disco azzerato e montato come {}:
+{}: disk erased and mounted as {}:
+
+{}: formattazione fallita ({})
+{}: formatting failed ({})
+
+{}: nessun problema trovato
+{}: no problems found
+
+{}: {} problemi trovati
+{}: {} problems found
+
+{}: verifica non riuscita ({})
+{}: check failed ({})
+
+{}: ottimizzati {}
+{}: trimmed {}
+
+{}: TRIM non supportato
+{}: TRIM not supported
+
+{}: TRIM non riuscito ({})
+{}: TRIM failed ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+The selected disk changed: operation cancelled.
+
+Intro di avvio
+Boot intro
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOS startup screen (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Classic
+
+Minimale
+Minimal
+
+Logo
+Logo
+
+1 min
+1 min
+
+3 min
+3 min
+
+10 min
+10 min
+
+30 min
+30 min
+
+1 ora
+1 hour
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Turns off the display and puts the computer to sleep after inactivity, with separate timers on battery and on AC power.
+
+Alimentatore collegato
+Power adapter connected
+
+A batteria
+On battery
+
+Rete elettrica
+Mains power
+
+Stato attuale del computer
+Current power state
+
+In scarica
+Discharging
+
+Carica
+Charged
+
+Batteria interna
+Internal battery
+
+Salute batteria
+Battery health
+
+Capacità massima rispetto al nuovo
+Maximum capacity compared to new
+
+Spegni schermo (batteria)
+Turn off display (battery)
+
+Senza attività a batteria
+When idle on battery
+
+Sospendi (batteria)
+Sleep (battery)
+
+Mette il computer in sospensione
+Puts the computer to sleep
+
+Spegni schermo (corrente)
+Turn off display (AC power)
+
+Senza attività collegato alla rete
+When idle on AC power
+
+Sospendi (corrente)
+Sleep (AC power)
+
+Ripristina le impostazioni
+Reset settings
+
+Inizializza justOS
+Erase justOS
+
+Cancella e riavvia
+Erase and restart
+
+Inizializza
+Erase
+
+File, app e reti restano
+Files, apps and networks stay
+
+Cancella file, app installate, reti e impostazioni
+Erases files, installed apps, networks and settings
+
+Non si può annullare: premi ancora
+This cannot be undone: press again
+
+Premi ancora per confermare
+Press again to confirm
+
+Aggiornamento sulla chiavetta
+Update on the stick
+
+Torna a {}
+Go back to {}
+
+Batteria {}%
+Battery {}%
+
+# updates
+
+justOS {} è cambiato
+justOS {} has changed
+
+questo computer non è partito da un disco con le due copie del sistema
+this computer did not start from a disk with the two copies of the system
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+with Secure Boot on, this version is installed from a USB stick
+
+la release {} non ha i file per aggiornare da qui
+release {} has no files to update from here
+
+{}: il download non è riuscito ({})
+{}: the download failed ({})
+
+{} non corrisponde alla somma della release
+{} does not match the release checksum
+
+l'archivio dei file è danneggiato
+the file archive is damaged
+
+non riesco a salvare {}: {}
+cannot save {}: {}
+

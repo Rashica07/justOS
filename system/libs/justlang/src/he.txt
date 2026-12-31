@@ -1,0 +1,7939 @@
+# he: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+החשבון של מחשב זה
+
+Utente
+משתמש
+
+Togli dalla scrivania
+הסרה משולחן העבודה
+
+Aggiungi alla scrivania
+הוספה לשולחן העבודה
+
+Impostazioni di sistema…
+הגדרות המערכת…
+
+Schermata
+צילום מסך
+
+Blocca schermo
+נעילת המסך
+
+Sospendi
+שינה
+
+Rilascia qui
+שחרר כאן
+
+Con JustOS Link
+עם JustOS Link
+
+Zip accanto al file
+Zip ליד הקובץ
+
+Negli appunti
+אל לוח ההעתקה
+
+Cerca negli appunti
+חיפוש בלוח ההעתקה
+
+Quello che copi resta qui, anche dal telefono con Link.
+מה שמעתיקים נשמר כאן, גם מהטלפון עם Link.
+
+Prova con altre parole.
+נסו מילים אחרות.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter מדביק · Del מסיר · מסונכרן עם Link
+
+Sulla scrivania
+על שולחן העבודה
+
+Suggerite
+מוצעים
+
+Nessun risultato per “{}”
+אין תוצאות עבור “{}”
+
+Notifiche
+התראות
+
+Notifica silenziata
+התראה הושתקה
+
+premi un tasto per sbloccare
+הקישו על מקש לביטול הנעילה
+
+premi un tasto per entrare
+הקישו על מקש לכניסה
+
+Bentornato
+ברוכים השבים
+
+Password errata
+סיסמה שגויה
+
+Scrivi la password
+הזינו את הסיסמה
+
+Non connesso
+לא מחובר
+
+Nessun adattatore
+אין מתאם
+
+Disattivato
+כבוי
+
+Attivo
+פועל
+
+Non disturbare
+נא לא להפריע
+
+Nessuna musica
+אין מוזיקה
+
+Apri Musica
+פתיחת מוזיקה
+
+Riavvia
+הפעלה מחדש
+
+Spegni
+כיבוי
+
+In carica
+בטעינה
+
+Carica bassa
+סוללה חלשה
+
+Batteria
+סוללה
+
+Alimentazione
+צריכת חשמל
+
+Corrente
+מחובר לחשמל
+
+Nessuna batteria
+אין סוללה
+
+Programmi aperti · metti in pausa quelli che non usi
+תוכניות פתוחות · השהו את אלה שאינן בשימוש
+
+Nessun programma in esecuzione
+אין תוכניות פועלות
+
+Le app di sistema non si mettono in pausa.
+אי אפשר להשהות אפליקציות מערכת.
+
+Gestione attività…
+מנהל המשימות…
+
+Nessuna notifica
+אין התראות
+
+Le notifiche che arrivano restano qui.
+התראות שמתקבלות נשמרות כאן.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (גללו לעוד)
+
+Reti disponibili
+רשתות זמינות
+
+Nessuna rete trovata
+לא נמצאו רשתות
+
+Il Bluetooth è disattivato
+Bluetooth כבוי
+
+Nessun dispositivo
+אין מכשירים
+
+Impostazioni Wi-Fi…
+הגדרות Wi-Fi…
+
+Impostazioni Bluetooth…
+הגדרות Bluetooth…
+
+Spegnere il computer?
+לכבות את המחשב?
+
+Le app aperte verranno chiuse.
+אפליקציות פתוחות ייסגרו.
+
+Windows non è pronto
+Windows אינו מוכן
+
+{} si apre da solo
+{} ייפתח מעצמו
+
+Calcolo il tempo che manca…
+מחשב את הזמן שנותר…
+
+Riprova
+ניסיון חוזר
+
+Da {}
+מאת {}
+
+Installata
+מותקנת
+
+Download in corso
+בהורדה
+
+Solo questa volta
+רק הפעם
+
+Ancora
+שוב
+
+Trascina per scegliere un'area · Esc per uscire
+גררו לבחירת אזור · Esc ליציאה
+
+Fai clic su una finestra · Esc per uscire
+לחצו על חלון · Esc ליציאה
+
+Fai clic per catturare lo schermo · Esc per uscire
+לחצו לצילום המסך · Esc ליציאה
+
+Ritaglio salvato
+הגזירה נשמרה
+
+Ritaglio non salvato
+הגזירה לא נשמרה
+
+Batteria al {}%
+סוללה ב־{}%
+
+Collega l'alimentatore
+חברו את המטען
+
+Pronti da installare
+מוכנות להתקנה
+
+Disco quasi pieno
+הדיסק כמעט מלא
+
+Connesso
+מחובר
+
+Aggiungi widget
+הוספת ווידג'טים
+
+Fine
+סיום
+
+Widget
+ווידג'טים
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+אין עוד מקום על שולחן העבודה: הסירו ווידג'ט או הקטינו אותו.
+
+Non si può espellere: qualcosa la sta usando.
+לא ניתן להוציא: משהו משתמש בו.
+
+Buongiorno
+בוקר טוב
+
+Buon pomeriggio
+צהריים טובים
+
+Buonasera
+ערב טוב
+
+Buonanotte
+לילה טוב
+
+Prossimi eventi
+אירועים קרובים
+
+Nessun evento questa settimana
+אין אירועים השבוע
+
+Memoria {} su {}
+זיכרון {} מתוך {}
+
+Acceso da {} h {} min
+פועל כבר {} שע' {} דק'
+
+Con la batteria
+על סוללה
+
+Collegata all'alimentatore
+מחוברת לחשמל
+
+Quasi scarica
+כמעט ריקה
+
+Carica sufficiente
+הטעינה תקינה
+
+Alimentazione di rete
+חשמל מהרשת
+
+Spazio
+אחסון
+
+Niente in riproduzione
+דבר לא מתנגן
+
+Aggiungi un widget
+הוספת ווידג'ט
+
+Clic per aggiungerlo
+לחצו להוספה
+
+Sulla scrivania ci sono già tutti.
+כולם כבר על שולחן העבודה.
+
+Applicazioni
+יישומים
+
+Non installato: {}
+לא מותקן: {}
+
+Nessuna app può aprire questo tipo di file.
+אין אפליקציה שיכולה לפתוח קובץ מסוג זה.
+
+Non si è potuto avviare: {}
+לא ניתן היה להפעיל: {}
+
+«{}» si è chiuso per un errore.
+“{}” נסגר בגלל שגיאה.
+
+Non si è avviato.
+הוא לא הופעל.
+
+non trovo la voce di avvio di Windows
+לא נמצאה רשומת האתחול של Windows
+
+Non riesco a riavviare in Windows
+לא ניתן להפעיל מחדש אל Windows
+
+Schermata salvata
+צילום המסך נשמר
+
+Schermata non salvata
+צילום המסך לא נשמר
+
+Svuota cestino
+ריקון האשפה
+
+Mostra
+הצגה
+
+Nuova finestra
+חלון חדש
+
+Rimuovi dal dock
+הסרה מה־Dock
+
+Mantieni nel dock
+השארה ב־Dock
+
+Impostazioni del dock…
+הגדרות ה־Dock…
+
+Il Cestino è già vuoto.
+האשפה כבר ריקה.
+
+Cestino svuotato
+האשפה רוקנה
+
+Cestino non svuotato
+האשפה לא רוקנה
+
+Esci da schermo intero
+יציאה ממסך מלא
+
+Schermo intero
+מסך מלא
+
+Riduci nel dock\tJust+M
+מזעור ל־Dock\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+קיצורי מקשים\tJust+K
+
+Chiudi la finestra\tJust+W
+סגירת החלון\tJust+W
+
+Chiudi l'app\tJust+Q
+יציאה מהאפליקציה\tJust+Q
+
+Non apre {}.
+לא ניתן לפתוח את {}.
+
+Nessuna finestra su questo desktop
+אין חלונות בשולחן עבודה זה
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+לחצו על חלון לבחירתו · גררו אותו לשולחן עבודה להעברה · Esc ליציאה
+
+Nascondi i widget
+הסתרת ווידג'טים
+
+Mostra i widget
+הצגת ווידג'טים
+
+Cambia sfondo
+החלפת טפט
+
+Impostazioni Schermo…
+הגדרות תצוגה…
+
+Info su justOS
+אודות justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+פתחו את “מ־Windows ל־justOS” עם Just+Space
+
+Finestra
+חלון
+
+Chiudi l'app
+יציאה מהאפליקציה
+
+Riduci nel dock
+מזעור ל־Dock
+
+Affianca
+סידור זה לצד זה
+
+Just+Su, Giù
+Just+למעלה, למטה
+
+Il primo menu
+התפריט הראשון
+
+Cerca e apri
+חיפוש ופתיחה
+
+Desktop e finestre
+שולחנות עבודה וחלונות
+
+Finestra successiva
+החלון הבא
+
+Queste scorciatoie
+קיצורים אלה
+
+Blocca
+נעילה
+
+Mostra la scrivania
+הצגת שולחן העבודה
+
+Emoji e simboli
+אמוג'י וסמלים
+
+Cronologia degli appunti
+היסטוריית לוח ההעתקה
+
+Istantanea dello schermo
+צילום מסך
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+החזיקו את Just כדי לראות אותם
+
+Saluto
+ברכה
+
+Eventi
+אירועים
+
+Il saluto e la data
+הברכה והתאריך
+
+Oggi, o tutto il mese
+היום, או החודש כולו
+
+Memoria, rete e da quanto è acceso
+זיכרון, רשת וזמן פעולה
+
+Il brano che suona, con i comandi
+השיר המתנגן, עם פקדים
+
+L'ultima nota
+הפתק האחרון
+
+Le cose da fare
+המשימות שלך
+
+La carica della batteria
+טעינת הסוללה
+
+Lo spazio libero dei dischi
+שטח פנוי בדיסקים
+
+Le app di una cartella del launchpad
+האפליקציות של תיקייה ב־launchpad
+
+Piccolo
+קטן
+
+Medio
+בינוני
+
+Grande
+גדול
+
+justOS si è dovuto fermare
+justOS נאלץ לעצור
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+אירעה תקלה שהמערכת אינה יכולה לתקן בעצמה.
+
+Spegni e riaccendi il computer.
+כבו את המחשב והדליקו אותו מחדש.
+
+Tramonto
+שקיעה
+
+Notte
+לילה
+
+giù
+למטה
+
+paggiù
+pgdn
+
+Su
+למעלה
+
+Giù
+למטה
+
+Sinistra
+שמאלה
+
+Destra
+ימינה
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} אינו תיקייה
+
+{}: non si può spostare un volume
+{}: לא ניתן להעביר כרך
+
+{} non c'è più
+{} כבר לא קיים
+
+{} non può andare dentro sé stessa
+{} לא יכול להיכנס לתוך עצמו
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+פתקים
+
+Promemoria
+תזכורות
+
+Foto
+תמונות
+
+Negozio
+Store
+
+Impostazioni
+הגדרות
+
+Gestione attività
+מנהל המשימות
+
+Terminale
+מסוף
+
+Tastiera su schermo
+מקלדת על המסך
+
+Lente d'ingrandimento
+זכוכית מגדלת
+
+Strumento di cattura
+כלי החיתוך
+
+Registratore di suoni
+רשמקול
+
+Da Windows a justOS
+מ־Windows ל־justOS
+
+Produttività
+פרודוקטיביות
+
+Multimedia
+מולטימדיה
+
+Giochi
+משחקים
+
+Sviluppatori
+מפתחים
+
+Ufficio
+משרד
+
+Creatività
+יצירתיות
+
+Internet
+אינטרנט
+
+Strumenti
+כלים
+
+Altre
+אחרות
+
+Le app per macOS non funzionano su justOS.
+אפליקציות macOS אינן פועלות ב־justOS.
+
+Si sta avviando: la finestra arriva tra poco.
+מופעל: החלון יופיע בקרוב.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox כבר פתוח: פתחו את הכתובת משם, או סגרו אותו ונסו שוב.
+
+Serve Firefox per aprire le pagine web.
+Firefox נדרש לפתיחת דפי אינטרנט.
+
+Si avvia con Wine…
+מופעל עם Wine…
+
+Wine non è riuscito ad avviarlo.
+Wine לא הצליח להפעיל אותו.
+
+Un'altra installazione è ancora in corso.
+התקנה אחרת עדיין פועלת.
+
+L'installazione non è riuscita (codice {}).
+ההתקנה נכשלה (קוד {}).
+
+L'installazione non è partita.
+ההתקנה לא התחילה.
+
+Installo «{}»…
+מתקין את “{}”…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+לפתיחת קובץ Windows זה נדרש Wine, שאינו קיים במערכת זו.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+סוג זה של AppImage (הראשון, שכבר מיושן) אינו נפתח ב־justOS.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+כדי לפתוח AppImage, העתיקו אותו תחילה לתיקייה ב־Home.
+
+Si estrae, ci vuole un po'…
+מחלץ, זה ייקח זמן…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+AppImage זה לא הופעל: justOS זקוק לתוכניות Wayland, ללא FUSE.
+
+Questo file .desktop non dice quale programma avviare.
+קובץ .desktop זה אינו מציין איזו תוכנית להפעיל.
+
+Il programma «{}» non è in questo sistema.
+התוכנית “{}” אינה קיימת במערכת זו.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox כבר פתוח: פתחו את הדף משם (Ctrl+O), או סגרו אותו ונסו שוב.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+תיקוני .msp אינם פועלים ב־justOS: צריך את התוכנית לעדכון, עם המתקין שלה.
+
+I pacchetti .msix non funzionano su justOS.
+חבילות .msix אינן פועלות ב־justOS.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+לוח ההעתקה התקבל מ־{}
+
+Link aperto da {}
+קישור נפתח מ־{}
+
+vuole collegarsi a questo computer
+מבקש להתחבר למחשב זה
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+הקלידו את הקוד הזה בטלפון. אם זה לא אתם, דחו.
+
+Scrivi lettere, tesi e documenti Word.
+כתיבת מכתבים, עבודות ומסמכי Word.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+מעבד התמלילים של LibreOffice: פותח ושומר קובצי Microsoft Word ‏(.docx, ‎.doc) ו־OpenDocument, עם סגנונות, טבלאות, תמונות ו־PDF. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Ritocca foto e disegna, come Photoshop.
+ריטוש תמונות וציור, כמו Photoshop.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 עורך צילומים ותמונות: שכבות, מסכות, מסננים, מברשות, טקסט; הוא פותח קובצי Photoshop ‏(.psd). מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+גרפיקה וקטורית: לוגואים, סמלים, איורים.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape מצייר גרפיקה וקטורית ושומר SVG, PDF ו־PNG, כמו Illustrator. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Modellazione, animazione e rendering in 3D.
+מידול, אנימציה ועיבוד בתלת־ממד.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS ממדל, מפסל, מנפיש ומעבד בתלת־ממד (EEVEE ו־Cycles), עם צמתים, סימולציות ועריכת וידאו. זו הגרסה הרשמית מ־blender.org, שנבדקה מול סכום ה־SHA-256 שלה; היא מציירת בעזרת המעבד (Mesa llvmpipe), ולכן פועלת גם ללא כרטיס מסך. EEVEE זקוק ל־4 GB זיכרון לפחות.
+
+Apre le app Android (.apk) con un doppio clic.
+פותח אפליקציות Android ‏(.apk) בלחיצה כפולה.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+מתקין את Android Translation Layer: סביבת הריצה של Android‏ (ART) עם ה־framework שנכתב מחדש מעל GTK 4, כך שכל אפליקציית Android נפתחת בחלון justOS כמו השאר. לאחר ההתקנה, לחיצה כפולה על קובץ .apk פותחת אותו. הוא מגיע מהחבילות של Alpine Linux, שנבדקות לפי החתימות שלהן. אפליקציות רבות משתמשות בחלקים של Android שעדיין אינם קיימים: הן נסגרות עם הודעה.
+
+Cerca gli accordi, trasponili e suona.
+מציאת אקורדים, טרנספוזיציה ונגינה.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+האפליקציה של JustApps למוזיקאים, עבור justOS: היא מוצאת את האקורדים של שיר ב־Ultimate Guitar וב־Accordi e Spartiti, מציגה אותם מעל המילים, משנה סולם (טונליות וקאפו), כותבת אותם כ־C D E או Do Re Mi ושומרת את השירים בספרייה. כתובה ב־justScript: ה־Store מוריד אותה מהתיקייה justos/ של המאגר שלה.
+
+Le clip migliori di una live, dalla chat.
+הקטעים הטובים ביותר משידור חי, לפי הצ'אט.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+הדביקו קישור לסרטון Twitch: JustClip קורא את הצ'אט, מוצא את הרגעים שבהם הוא מתפוצץ (צחוקים, התלהבות, אמוג'י, אותיות גדולות) ויוצר מהם קטעים אופקיים או אנכיים עם FFmpeg, שה־Store מתקין. כתוב ב־justScript: ה־Store מוריד אותו מהתיקייה justos/ של המאגר שלו.
+
+Converti video, audio, immagini e documenti.
+המרת וידאו, שמע, תמונות ומסמכים.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+בחרו קובץ ואת הפורמט הרצוי: JustConvert משתמש ב־FFmpeg לשמע ולווידאו, ב־ImageMagick לתמונות, ב־Pandoc וב־LibreOffice למסמכים, וממיר JSON ו־CSV בעצמו. הוא מודיע אילו תוכניות חסרות וה־Store מתקין אותן. כתוב ב־justScript: ה־Store מוריד אותו מהתיקייה justos/ של המאגר שלו.
+
+Un assistente AI che lavora nei tuoi progetti.
+עוזר בינה מלאכותית שעובד בפרויקטים שלכם.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+בקשו מ־JustCode לקרוא, לכתוב או לתקן קבצים של פרויקט: הוא משתמש במודל שתבחרו (Gemini, Groq, OpenRouter, OpenAI או שרת תואם) עם המפתח שלכם, וכל שינוי ופקודה עוברים קודם דרככם. כתוב ב־justScript: ה־Store מוריד אותו מהתיקייה justos/ של המאגר שלו.
+
+La posta elettronica, con calendario e rubrica.
+דואר אלקטרוני, עם לוח שנה ואנשי קשר.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird קורא וכותב דואר מכל חשבון (Gmail, Outlook, משלכם), עם מסננים, לוח שנה ואנשי קשר. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Legge PDF e documenti da stampare.
+קורא קובצי PDF ומסמכים להדפסה.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince פותח PDF,‏ PostScript,‏ DjVu וחוברות קומיקס (.cbz), עם חיפוש, סימניות והערות. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Fogli di calcolo leggeri, apre i file Excel.
+גיליונות אלקטרוניים קלים; פותח קובצי Excel.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric הוא גיליון אלקטרוני מהיר: נוסחאות, תרשימים; הוא פותח ושומר קובצי Excel ‏(.xlsx, ‎.xls). מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Appunti a mano e firme sui PDF.
+פתקים בכתב יד וחתימות על PDF.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++‎ רושם פתקים ביד חופשית וכותב או חותם על גבי PDF. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Un editor di testo semplice e veloce.
+עורך טקסט פשוט ומהיר.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad פותח ועורך קובצי טקסט, עם לשוניות, חיפוש וצביעה לקוד. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Un ambiente per scrivere codice, leggero.
+סביבה קלה לכתיבת קוד.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany כותב קוד בעשרות שפות, עם צביעה, השלמה ובנייה. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Trasferisce file con FTP e SFTP.
+מעביר קבצים ב־FTP וב־SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla מחבר את המחשב לשרת FTP,‏ FTPS או SFTP ומעתיק קבצים בשני הכיוונים. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Controlla da qui un altro computer.
+שליטה במחשב אחר מכאן.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina פותח את שולחן העבודה של מחשב אחר דרך RDP ‏(Windows), ‏VNC או SSH. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Guarda le foto, veloce.
+צפייה מהירה בתמונות.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto מציג את התמונות שבתיקייה בזו אחר זו, במסך מלא או כתמונות ממוזערות. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Oltre ottanta solitari con le carte.
+יותר משמונים משחקי סוליטר בקלפים.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot:‏ Klondike,‏ FreeCell,‏ Spider ועוד שמונים משחקי סוליטר. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Cerca testo in migliaia di file, velocissimo.
+מחפש טקסט באלפי קבצים, מהר מאוד.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep מחפש ביטוי רגולרי בכל קובץ בתיקייה, תוך כיבוד .gitignore. דוגמה: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+מוצא קבצים ותיקיות לפי שם.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+חלופה פשוטה ומהירה ל־find. דוגמה: fd .txt
+
+Mostra i file con i colori della sintassi.
+מציג קבצים עם צביעת תחביר.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+כמו cat, אבל עם הדגשת תחביר ומספרי שורות. דוגמה: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+מציג הקסדצימלי בצבעים.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+מציג את התוכן הבינארי של קובץ בהקסדצימלי, צבוע לפי סוג הבית.
+
+Trova e sostituisci, facile.
+חיפוש והחלפה, בקלות.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+מחליף טקסט בקבצים בתחביר פשוט. דוגמה: sd old new file.txt
+
+Ricerca approssimata interattiva.
+מאתר מקורב אינטראקטיבי.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+מסנן רשימות טקסט תוך כדי הקלדה. דוגמה: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+האולר השוויצרי ל־JSON.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+קורא, מסנן וממיר נתוני JSON משורת הפקודה.
+
+jq per YAML, JSON e XML.
+jq עבור YAML,‏ JSON ו־XML.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+קורא ועורך קובצי YAML,‏ JSON,‏ XML ו־TOML.
+
+Richieste web dal terminale.
+בקשות רשת מהמסוף.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+לקוח HTTP ידידותי: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+קריאת Markdown במסוף.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+מציג קובצי Markdown עם כותרות, רשימות וצבעים. דוגמה: glow README.md
+
+Quanto spazio occupano le cartelle.
+כמה מקום תופסות התיקיות.
+
+Un du più chiaro, con barre: dust sys:/home
+du ברור יותר, עם עמודות: dust sys:/home
+
+Conta le righe di codice.
+ספירת שורות קוד.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+סטטיסטיקות של פרויקט לפי שפה: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+רשימת קבצים מודרנית.
+
+Come ls, con colori, icone e albero: eza --tree
+כמו ls, עם צבעים, סמלים ועץ: eza --tree
+
+Differenze tra file, leggibili.
+הבדלים קריאים בין קבצים.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+מציג את ההבדלים בין שני קבצים בצבעים ובהדגשה.
+
+Esempi pratici dei comandi.
+דוגמאות מעשיות לפקודות.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+דפי tldr: דוגמאות קצרות למאות פקודות. דוגמה: tldr tar
+
+Un editor di testo nel terminale.
+עורך טקסט במסוף.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+עורך מודרני עם תמיכה בעכבר וקיצורי מקשים מוכרים (Ctrl+S,‏ Ctrl+Q).
+
+Gestore di file nel terminale.
+מנהל קבצים במסוף.
+
+Sfoglia le cartelle con la tastiera.
+עיון בתיקיות עם המקלדת.
+
+La versione Windows di jq.
+גרסת Windows של jq.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+אותו jq, בנוי ל־Windows: ‏justOS מריץ אותו עם winrun.
+
+ripgrep compilato per Windows.
+ripgrep בנוי ל־Windows.
+
+La versione Windows (MinGW) di ripgrep.
+גרסת Windows ‏(MinGW) של ripgrep.
+
+Registra e modifica l'audio, traccia per traccia.
+הקלטה ועריכת שמע, רצועה אחר רצועה.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity מקליט מהמיקרופון או מכרטיס הקול, חותך, מחבר ומערבב רצועות, מסיר רעשים, משנה מהירות וגובה צליל ושומר WAV,‏ MP3,‏ OGG ו־FLAC. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Scrivi spartiti e ascoltali.
+כתיבת תווים והאזנה להם.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore כותב פרטיטורות לכל כלי: תווים, אקורדים, מילים וטבלטורות לגיטרה; מנגן אותם בצלילים שלו, מדפיס ומייצא PDF,‏ MusicXML ו־MIDI. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Converte e taglia audio e video.
+ממיר וחותך שמע ווידאו.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg ממיר כמעט כל פורמט שמע ווידאו (MP4,‏ MKV,‏ WebM,‏ MP3,‏ WAV…), חותך, משנה גודל ומוריד סרטונים מוזרמים. אין לו חלון: אפליקציות (כמו JustClip ו־JustConvert) והמסוף משתמשים בו. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Converte e ridimensiona le immagini.
+ממיר תמונות ומשנה את גודלן.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick ממיר תמונות בין PNG,‏ JPEG,‏ WebP,‏ GIF,‏ TIFF ופורמטים אחרים, משנה גודל, מסובב ודוחס. אין לו חלון: אפליקציות (כמו JustClip ו־JustConvert) והמסוף משתמשים בו. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Converte i documenti tra Markdown, Word e HTML.
+ממיר מסמכים בין Markdown,‏ Word ו־HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc ממיר מסמכים בין Markdown,‏ Word ‏(.docx), ‏OpenDocument,‏ HTML,‏ EPUB,‏ LaTeX ופורמטים רבים אחרים. אין לו חלון: אפליקציות (כמו JustClip ו־JustConvert) והמסוף משתמשים בו. מהארכיון של Debian 13, חתום על ידי Debian: ה־Store מוריד גם את החבילות הנדרשות ומתקין אותן עם dpkg.
+
+Scopri tutte le caselle senza far saltare una mina.
+גלו את כל המשבצות בלי לפוצץ מוקש.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+ציור וצביעה עם העכבר: מברשות, צורות, צבעים ודלי צבע.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+חידת המספרים המפורסמת: מזגו אריחים זהים עד 2048.
+
+Mangia le mele e cresci, senza morderti la coda.
+אכלו את התפוחים וגדלו, בלי לנשוך את הזנב.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+בכל שורה, עמודה וריבוע המספרים 1 עד 9.
+
+Il gioco del tris contro il computer.
+איקס עיגול מול המחשב.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} רצה לשלוח לכם את {}, אבל אין מספיק מקום
+
+Registrazione
+הקלטה
+
+Invia al telefono
+שליחה לטלפון
+
+Invio a {}
+שולח אל {}
+
+Roma
+רומא
+
+Londra
+לונדון
+
+Lisbona
+ליסבון
+
+Parigi
+פריז
+
+Berlino
+ברלין
+
+Zurigo
+ציריך
+
+Atene
+אתונה
+
+Bucarest
+בוקרשט
+
+Mosca
+מוסקבה
+
+Il Cairo
+קהיר
+
+Pechino
+בייג'ינג
+
+San Paolo
+סאו פאולו
+
+parola
+מילה
+
+parole
+מילים
+
+carattere
+תו
+
+caratteri
+תווים
+
+riga
+שורה
+
+righe
+שורות
+
+processore
+מעבד
+
+processori
+מעבדים
+
+volta
+התאמה
+
+volte
+התאמות
+
+brano
+שיר
+
+brani
+שירים
+
+Invia a {}
+שליחה אל {}
+
+Invia appunti
+שליחת לוח ההעתקה
+
+Appunti inviati al telefono
+לוח ההעתקה נשלח לטלפון
+
+gli appunti sono vuoti
+לוח ההעתקה ריק
+
+testo troppo lungo
+הטקסט ארוך מדי
+
+CONNESSI
+מחוברים
+
+ABBINATI
+מותאמים
+
+batteria {}% in carica
+סוללה {}% בטעינה
+
+batteria {}%
+סוללה {}%
+
+guarda lo schermo
+צופה במסך
+
+elenca i comandi, o ne spiega uno
+מציג את הפקודות, או מסביר אחת
+
+elenca i file di una cartella (anche: dir)
+מציג את הקבצים בתיקייה (גם: dir)
+
+cambia la cartella corrente
+מחליף את התיקייה הנוכחית
+
+mostra un file di testo (anche: type)
+מציג קובץ טקסט (גם: type)
+
+mostra i byte di un file in esadecimale
+מציג את הבתים של קובץ בהקסדצימלי
+
+riscrive un file con un testo
+כותב טקסט על קובץ ומחליף את תוכנו
+
+aggiunge una riga di testo a un file
+מוסיף שורת טקסט לקובץ
+
+crea una cartella (anche quelle intermedie)
+יוצר תיקייה (כולל תיקיות הביניים)
+
+elimina un file o una cartella (anche: del)
+מוחק קובץ או תיקייה (גם: del)
+
+rinomina o sposta dentro lo stesso volume
+משנה שם או מעביר בתוך אותו כרך
+
+copia un file
+מעתיק קובץ
+
+elenca i volumi montati
+מציג את הכרכים המחוברים
+
+elenca dischi e partizioni
+מציג דיסקים ומחיצות
+
+crea un volume JustFS su un disco
+יוצר כרך JustFS על דיסק
+
+cerca errori in un volume
+מחפש שגיאות בכרך
+
+smonta un volume (prima di togliere il disco)
+מנתק כרך (לפני הוצאת הדיסק)
+
+elenca i dispositivi e i loro driver
+מציג את ההתקנים והמנהלים שלהם
+
+gestisce i driver
+מנהל את מנהלי ההתקנים
+
+mostra o cambia il layout della tastiera
+מציג או משנה את פריסת המקלדת
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: המתאם, המכשירים, התאמה
+
+quanta memoria è in uso
+כמה זיכרון בשימוש
+
+programmi e thread in esecuzione
+תוכניות ותהליכונים פועלים
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+אותות ממתינים ומסכות תהליכונים של תוכנית Linux (ללא pid: התוכניות עם אותות ממתינים)
+
+termina un programma
+מסיים תוכנית
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+התוכניות שהושהו עם Ctrl+Z או שהומשכו עם bg
+
+riprende in primo piano un programma sospeso
+ממשיך תוכנית מושהית בחזית
+
+fa ripartire un programma sospeso senza aspettarlo
+ממשיך תוכנית מושהית בלי להמתין לה
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+מה כל מעבד מריץ, וניקויי ה־TLB שהתוכניות גורמות
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+היכן הליבה המתינה למנעולים, והיכן החזיקה ב־mutex שלה זמן רב ביותר
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+היכן נמצא תהליכון של תוכנית Linux ‏(ספרייה+היסט), בדגימה; busy: ארבעת העמוסים ביותר
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+במשך כמה שניות (2): כמה זמן כל מעבד היה בטל, התהליכונים העמוסים ביותר, קריאות המערכת של תוכניות Linux
+
+le porte di messaggi con un nome, e di chi sono
+יציאות ההודעות בעלות שם, ושל מי הן
+
+cosa possono usare le app fuori dalla loro sandbox
+מה אפליקציות רשאיות להשתמש מחוץ לארגז החול שלהן
+
+gli aggiornamenti delle app installate
+העדכונים של האפליקציות המותקנות
+
+gli aggiornamenti di justOS: i due slot di sistema
+העדכונים של justOS: שני חריצי המערכת
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+רשומות האתחול של קושחת UEFI;‏ next: זו שתשמש באתחול הבא, פעם אחת
+
+installa justOS su un disco di questo computer, cancellandolo
+מתקין את justOS על דיסק של מחשב זה, תוך מחיקתו
+
+prova a spostare e copiare file come quando li trascini
+בודק העברה והעתקה של קבצים כמו בגרירה
+
+avvia un programma (basta anche: <programma>)
+מפעיל תוכנית (גם <program> לבדו עובד)
+
+le linee di interrupt e gli interrupt a messaggio
+קווי הפסיקה ופסיקות מבוססות הודעות
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+ממשקי רשת וכתובות; הכתובת ידנית או מ־DHCP
+
+manda richieste ICMP echo
+שולח בקשות ICMP echo
+
+reti Wi-Fi: cerca, connetti, dimentica
+רשתות Wi-Fi: סריקה, התחברות, שכיחה
+
+cerca l'indirizzo di un nome di host
+מאתר את הכתובת של שם מארח
+
+scarica dal web (http e https)
+מוריד מהאינטרנט (http ו־https)
+
+la somma SHA-256 di un file
+סכום ה־SHA-256 של קובץ
+
+informazioni su questo computer
+מידע על מחשב זה
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+סוללה, טמפרטורות וקושחה (ACPI); ‏sim: סוללה מדומה לבדיקת הממשק
+
+data e ora
+תאריך ושעה
+
+il fuso orario e l'ora dalla rete
+אזור הזמן והשעה מהרשת
+
+da quanto tempo il computer è acceso
+כמה זמן המחשב פועל
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+יומן המערכת, גם של ההפעלה הקודמת או של קריסה; save כותב אותו להתקני USB
+
+mostra sullo schermo i messaggi di debug
+מציג את הודעות ניפוי השגיאות על המסך
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+כותב ליומן את קריאות המערכת של תוכניות Linux: רק הכושלות, רק חלק, רק של תהליכון מסוים
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+סביבת התוכניות של Linux שיופעלו מעתה
+
+scrive un testo
+מדפיס טקסט
+
+mostra una notifica sulla scrivania
+מציג התראה על שולחן העבודה
+
+rallenta le animazioni della barra (per filmarle)
+מאט את אנימציות הסרגל (כדי לצלם אותן)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+התקן USB מדומה על שולחן העבודה (לצילומי מסך)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+כמו שלוש אצבעות על משטח מגע, מוזזות ב־dx ו־dy µm (ימינה ולמטה חיובי); end מרים אותן
+
+mostra il testo degli appunti, o ci mette quello dato
+מציג את הטקסט שבלוח ההעתקה, או שם בו את הטקסט שניתן
+
+pulisce lo schermo (anche: cls)
+מנקה את המסך (גם: cls)
+
+riavvia il computer (anche: reboot)
+מפעיל מחדש את המחשב (גם: reboot)
+
+spegne il computer (anche: off)
+מכבה את המחשב (גם: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+משהה תוך שמירת הזיכרון מוזן (גם: sleep): ל־RAM ‏(S3) או עם חשמל פועל (s2idle); מתעורר עם מקש, כפתור ההפעלה או אחרי מספר השניות שניתן
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+מתקין תוכנית מה־Store ‏(גם: pkg); קובץ .deb עובר ל־dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+חבילות Debian: מתקין .deb עם מה שהוא צריך מהארכיון של Debian ‏(כמו apt), או חבילה לפי שם; לחיצה כפולה על .deb עושה אותו דבר, עם חלון
+
+rimuove un programma installato dal Negozio
+מסיר תוכנית שהותקנה מה־Store
+
+riproduce un file audio
+מנגן קובץ שמע
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+מנגן צליל (ללא ערכים: 440 Hz למשך 500 ms)
+
+mostra o cambia il volume
+מציג או משנה את עוצמת הקול
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+יציאות השמע (רמקולים, אוזניות Bluetooth): מציג אותן או בוחר היכן המערכת מנגנת
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: המכשירים בקרבת מקום, שליחת קבצים וטקסטים אליהם, קבלה או דחייה של מה שמגיע
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: הטלפונים המחוברים והמותאמים, הקוד להתאמה, קבצים וצלצולים לטלפון
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+שם המחשב: מציג, משנה או בודק את חבילת ה־DHCP ששולחת אותו
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+הטקסטים המצוירים שחסרים בקטלוג שפת הממשק (לבדיקת התרגום)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+ההגדרה בהפעלה הראשונה: עד היכן הגיעה, או סימונה כגמורה בלי לשאול (לבדיקות אוטומטיות)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+הפרופילים (Base,‏ Studio,‏ Dev Kit): אילו קיימים ואילו נבחרו, כמה התקדמה התקנת התוכניות שלהם; מוסיף אחד או מנסה שוב תוכניות שנכשלו
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+מציג את רזולוציות המסך, עובר לאחת מהן, משנה את גודל הממשק או את סידור המסכים
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+כמה פריימים צייר הממשק בשנייה האחרונה; או קובע את המקסימום לשנייה
+
+<disco> <etichetta>
+<disk> <label>
+
+<file> <testo>
+<file> <text>
+
+<host> [numero]
+<host> [count]
+
+<nome>
+<name>
+
+<percorso>
+<path>
+
+<programma> [argomenti]
+<program> [arguments]
+
+<testo>
+<text>
+
+<tid>|busy [campioni]
+<tid>|busy [samples]
+
+<titolo> <testo> [icona]
+<title> <text> [icon]
+
+[-r] <percorso>
+[-r] <path>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[NAME=value | NAME=]
+
+[add <profilo> | retry]
+[add <profile> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[command]
+
+[idle | ram] [secondi] | check
+[idle | ram] [seconds] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <disk> [--yes-erase <code>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <zone> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <entry>]
+
+[nome | check]
+[name | check]
+
+[nome]
+[name]
+
+[numero]
+[number]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[path]
+
+[righe]
+[lines]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[seconds]
+
+[testo]
+[text]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <times> | normal
+
+usb <nome> | usb off
+usb <name> | usb off
+
+Menu Start
+תפריט התחל
+
+troppi file
+יותר מדי קבצים
+
+troppi processi
+יותר מדי תהליכים
+
+{} ({} file)
+{} ({} קבצים)
+
+{} file
+{} קבצים
+
+nessuna risposta
+אין תשובה
+
+file cambiato
+הקובץ השתנה
+
+niente da inviare
+אין מה לשלוח
+
+non ricevuto
+לא התקבל
+
+risposta strana
+תשובה לא צפויה
+
+spazio esaurito
+אזל המקום
+
+Scaricati pieno
+תיקיית ההורדות מלאה
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git,‏ SSH,‏ Geany, המהדרים (C,‏ C++,‏ Rust,‏ Go,‏ Java,‏ Python,‏ JavaScript ועוד: compila <file> בונה ומריץ) וכלי מסוף (ripgrep,‏ fd,‏ delta,‏ jq). בקרוב: מסוף נפתח, בוחן ממשק, מצב Git בתיקיות ב־Files ומפתחות SSH בהגדרות.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+הלוגו של justOS ומידע המערכת (גם: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+תאורת המקלדת, אם הקושחה מאפשרת לקבוע אותה
+
+[livello | on | off | up | down]
+[level | on | off | up | down]
+
+Widget di {}
+ווידג'ט של {}
+
+Il widget di un'app
+ווידג'ט של אפליקציה
+
+L'app non lo mostra più
+האפליקציה כבר לא מציגה אותו
+
+Pacchetti Debian: {}.
+חבילות Debian: ‏{}.
+
+Pacchetti Debian: {} e altri {}.
+חבילות Debian: ‏{} ועוד {}.
+
+Pacchetti aggiornati
+החבילות עודכנו
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+חבילות Debian עם גרסה חדשה: {}. במסוף: deb upgrade.
+
+Cavo scollegato
+הכבל נותק
+
+[previous | crash] [righe] | save
+[previous | crash] [lines] | save
+
+justOS si era bloccato
+justOS קרס
+
+justOS non è stato spento
+justOS לא כובה
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+היומן מהפעם הקודמת נמצא ב־sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+זה לא קובץ שמע שניתן להשמיע
+
+Questo tipo di file audio non è supportato
+סוג קובץ שמע זה אינו נתמך
+
+Il file audio è rovinato
+קובץ השמע פגום
+
+programmi Linux sul disco di installazione: {}
+תוכניות Linux על דיסק ההתקנה: {}
+
+i programmi Linux non sono aperti
+תוכניות Linux אינן פתוחות
+
+programmi Linux: {}: {}
+תוכניות Linux: ‏{}: {}
+
+Del monitor principale: gli altri usano la loro
+של המסך הראשי: האחרים משתמשים בשלהם
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+מגזרים בגודל {} בתים: justOS מותקן על דיסקים עם מגזרים של 512 או 4096 בתים
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+מגזרים בגודל 4096 בתים: המחשב יכול להפעיל אותו רק במצב UEFI, ו־justOS הופעל כעת מה־BIOS
+
+justOS userà i primi {} dei {} del disco
+justOS ישתמש ב־{} הראשונים מתוך {} של הדיסק
+
+Panoramica
+סקירה כללית
+
+Memoria
+זיכרון
+
+Archiviazione
+אחסון
+
+Dispositivi
+התקנים
+
+Aggiornamenti
+עדכונים
+
+Sistema
+מערכת
+
+Processore
+מעבד
+
+Schermo
+תצוגה
+
+Grafica
+גרפיקה
+
+Framebuffer del firmware
+Framebuffer של הקושחה
+
+Nessuno
+ללא
+
+Energia
+צריכת חשמל
+
+Avvio sicuro
+אתחול מאובטח
+
+Spento
+כבוי
+
+Acceso da
+פועל כבר
+
+  {}: {} liberi su {} ({})\n
+  {}: {} פנוי מתוך {} ({})\n
+
+Copiate
+הועתק
+
+Copia le informazioni
+העתקת המידע
+
+Scritto da zero, in Rust · © just
+נכתב מאפס, ב־Rust · © just
+
+{} in tutto
+{} בסך הכול
+
+In uso
+בשימוש
+
+Quello che il sistema e le app tengono.
+מה שהמערכת והאפליקציות מחזיקות.
+
+Cache dei dischi
+מטמון דיסק
+
+File letti di recente: si libera da sola quando serve.
+קבצים שנקראו לאחרונה: משתחרר מעצמו בעת הצורך.
+
+Libera
+פנוי
+
+Pronta per le app.
+מוכן לאפליקציות.
+
+{} volumi · {} liberi su {}
+{} כרכים · {} פנוי מתוך {}
+
+{} liberi su {}{}
+{} פנוי מתוך {}{}
+
+In memoria: si svuota allo spegnimento
+בזיכרון: נמחק בכיבוי
+
+{} dispositivi, tutti con un driver
+{} התקנים, לכולם מנהל התקן
+
+Tutti
+הכול
+
+Senza driver
+ללא מנהל התקן
+
+Tutti hanno un driver
+לכולם יש מנהל התקן
+
+Ogni dispositivo di questo computer funziona con justOS.
+כל ההתקנים במחשב זה פועלים עם justOS.
+
+Classe
+מחלקה
+
+Revisione
+מהדורה
+
+Nessun driver per questo dispositivo.
+אין מנהל התקן להתקן זה.
+
+gestito dal sistema
+מנוהל על ידי המערכת
+
+Non ancora controllato
+עדיין לא נבדק
+
+Cerca se c'è una versione nuova di justOS.
+בדיקה אם יש גרסה חדשה של justOS.
+
+justOS è aggiornato
+justOS מעודכן
+
+La {} è l'ultima versione.
+גרסה {} היא העדכנית ביותר.
+
+C'è una versione nuova
+זמינה גרסה חדשה
+
+justOS {} è pronto da installare.
+justOS {} מוכן להתקנה.
+
+justOS {} è nelle release su GitHub.
+justOS {} נמצא בפרסומי הגרסאות ב־GitHub.
+
+Scarico
+מוריד
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} מתוך {} ({}%)
+
+Installo
+מתקין
+
+Scrivo justOS {} accanto a questo sistema… {}%
+כותב את justOS {} לצד מערכת זו… {}%
+
+Pronto al riavvio
+מוכן להפעלה מחדש
+
+justOS {} parte al prossimo riavvio.
+justOS {} יופעל באתחול הבא.
+
+Non riuscito
+נכשל
+
+Riavvia ora
+הפעלה מחדש כעת
+
+Cerca aggiornamenti
+בדיקת עדכונים
+
+Annulla
+ביטול
+
+Passa a
+מעבר אל
+
+Torna a
+חזרה אל
+
+Le due copie di justOS
+שני העותקים של justOS
+
+ (in prova: se non parte, si torna indietro)
+ (בניסיון: אם לא יופעל, המערכת תחזור)
+
+L'altra
+האחר
+
+Al riavvio
+באתחול
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+עדכון נכתב לעותק השני: זה שבשימוש נשאר כפי שהוא.
+
+Modifica
+עריכה
+
+Vista
+תצוגה
+
+Info sistema
+אודות מחשב זה
+
+Associa solo se il dispositivo mostra lo stesso codice.
+התאימו רק אם המכשיר מציג את אותו קוד.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+הקלידו את הקוד במכשיר, ואז הקישו שם Enter. חלון זה ייסגר מעצמו.
+
+Scrivi il codice che mostra il dispositivo.
+הזינו את הקוד שהמכשיר מציג.
+
+Associa
+התאמה
+
+Errore
+שגיאה
+
+Troppo grande
+גדול מדי
+
+Non si divide per zero
+לא ניתן לחלק באפס
+
+Solo interi da 0 a 40
+רק מספרים שלמים מ־0 עד 40
+
+Base
+בסיסי
+
+Scientifica
+מדעי
+
+Cronologia
+היסטוריה
+
+un clic riprende il risultato.
+לחצו לשימוש חוזר בתוצאה.
+
+Cancella la cronologia
+ניקוי ההיסטוריה
+
+Calcolatrice
+מחשבון
+
+Copia il risultato
+העתקת התוצאה
+
+Incolla
+הדבקה
+
+Cancella
+ניקוי
+
+Lunedì
+יום שני
+
+Martedì
+יום שלישי
+
+Mercoledì
+יום רביעי
+
+Giovedì
+יום חמישי
+
+Venerdì
+יום שישי
+
+Sabato
+שבת
+
+Domenica
+יום ראשון
+
+Blu
+כחול
+
+Verde
+ירוק
+
+Arancio
+כתום
+
+Viola
+סגול
+
+Rosso
+אדום
+
+Giallo
+צהוב
+
+Tutto il giorno
+כל היום
+
+Capodanno
+ראש השנה האזרחית
+
+Epifania
+חג ההתגלות
+
+Festa della Liberazione
+יום השחרור
+
+Festa del Lavoro
+חג העבודה
+
+Festa della Repubblica
+יום הרפובליקה
+
+Ferragosto
+חג עליית מרים
+
+Ognissanti
+יום כל הקדושים
+
+Immacolata
+חג ההתעברות ללא חטא
+
+Natale
+חג המולד
+
+Pasqua
+פסחא
+
+Lunedì dell'Angelo
+יום שני של פסחא
+
+Oggi
+היום
+
+Domani
+מחר
+
+Scrivi un titolo
+הזינו כותרת
+
+L'ora d'inizio non va (es. 9:30)
+שעת ההתחלה אינה תקינה (למשל 9:30)
+
+Nessun evento
+אין אירועים
+
+Invio per aggiungerne uno
+Enter להוספת אחד
+
+Nuovo evento
+אירוע חדש
+
+Mese
+חודש
+
+Settimana
+שבוע
+
+Modifica evento
+עריכת אירוע
+
+Titolo
+כותרת
+
+Giorno
+יום
+
+A un'ora
+בשעה
+
+Dura tutto il giorno, senza un orario.
+נמשך כל היום, ללא שעה.
+
+Dalle
+משעה
+
+Colore
+צבע
+
+Elimina
+מחיקה
+
+Salva
+שמירה
+
+Evento
+אירוע
+
+Vai a oggi
+מעבר להיום
+
+Calendario
+לוח שנה
+
+Fotocamera
+מצלמה
+
+Non salvata: {}
+לא נשמרה: {}
+
+Usare la fotocamera?
+להשתמש במצלמה?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+Camera משתמשת בה רק כשהחלון שלה פתוח.
+
+Consenti
+אישור
+
+Non consentire
+אל תאפשר
+
+La fotocamera non è consentita
+אין הרשאה למצלמה
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+אפשר לשנות זאת בהגדרות › פרטיות › מצלמה.
+
+Nessuna fotocamera trovata
+לא נמצאה מצלמה
+
+La fotocamera si sta avviando…
+המצלמה מופעלת…
+
+Collega una webcam USB: si accende da sola.
+חברו מצלמת רשת USB: היא נדלקת מעצמה.
+
+Sono le {}.
+השעה {}.
+
+Sveglia
+שעון מעורר
+
+Ora del mondo
+שעון עולמי
+
+Sveglie
+שעונים מעוררים
+
+Cronometro
+שעון עצר
+
+Timer
+טיימר
+
+lunedì
+יום שני
+
+martedì
+יום שלישי
+
+mercoledì
+יום רביעי
+
+giovedì
+יום חמישי
+
+venerdì
+יום שישי
+
+sabato
+שבת
+
+domenica
+יום ראשון
+
+Una volta
+פעם אחת
+
+Ogni giorno
+כל יום
+
+Giorni feriali
+ימי חול
+
+Fine settimana
+סופי שבוע
+
+tra meno di un minuto
+בעוד פחות מדקה
+
+Il tempo è scaduto.
+הזמן תם.
+
+Nessuna città
+אין ערים
+
+1 città
+עיר אחת
+
+{} città
+{} ערים
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+הוסיפו עיר עם כפתור + (או Ctrl+N).
+
+Ieri
+אתמול
+
+Aggiungi una città
+הוספת עיר
+
+Cerca una città
+חיפוש עיר
+
+Nessuna città trovata
+לא נמצאו ערים
+
+La prossima suona alle {}, {}
+הצלצול הבא בשעה {}, {}
+
+Nessuna sveglia
+אין שעונים מעוררים
+
+Nessuna sveglia attiva
+אין שעונים מעוררים פעילים
+
+Aggiungine una con il tasto + (o Ctrl+N).
+הוסיפו אחד עם כפתור + (או Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+שעונים מעוררים מצלצלים כל עוד Clock פתוח, גם ממוזער.
+
+Modifica sveglia
+עריכת שעון מעורר
+
+Nuova sveglia
+שעון מעורר חדש
+
+Ora non valida
+שעה לא תקינה
+
+Ora
+שעה
+
+Nome
+שם
+
+Ripeti
+חזרה
+
+Ferma
+עצירה
+
+In corso
+פועל
+
+Premi Spazio per partire
+הקישו רווח להתחלה
+
+Fermo
+עצור
+
+Giro
+הקפה
+
+Azzera
+איפוס
+
+Stop
+עצירה
+
+Avvia
+התחלה
+
+Tempo del giro
+זמן הקפה
+
+Totale
+סה"כ
+
+Il tempo è scaduto
+הזמן תם
+
+In pausa
+מושהה
+
+Pausa
+השהיה
+
+Riprendi
+המשך
+
+Non valido: prova 7:30 o 90
+לא תקין: נסו 7:30 או 90
+
+File
+קובץ
+
+Aggiungi una città o una sveglia
+הוספת עיר או שעון מעורר
+
+Orologio
+שעון
+
+Spento: i telefoni non trovano questo computer
+כבוי: טלפונים לא ימצאו מחשב זה
+
+Codice per abbinare {}
+קוד להתאמת {}
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+פתחו את JustOS Link בטלפון, באותה רשת Wi-Fi, והקישו על מחשב זה.
+
+Accendi Link per collegare un telefono.
+הפעילו את Link כדי לקשר טלפון.
+
+ · guarda lo schermo
+ · הביטו במסך
+
+Invia file
+שליחת קובץ
+
+Squilla
+צלצול
+
+{} {} · {} di {}
+{} {} · {} מתוך {}
+
+Invio
+שולח
+
+Ricezione
+מקבל
+
+Dimentica
+שכיחה
+
+L'app per Android: justos.dev/link
+אפליקציית Android:‏ justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+בדפדפן: http://{}:{} · אפליקציה: justos.dev/link
+
+telefono non connesso
+הטלפון לא מחובר
+
+percorso non valido
+נתיב לא חוקי
+
+file non trovato
+הקובץ לא נמצא
+
+{} è connesso
+{} מחובר
+
+Codice per {}: {}
+קוד עבור {}: {}
+
+{} non inviato
+{} לא נשלח
+
+{} non trovato
+{} לא נמצא
+
+ci mette troppo
+זה לוקח יותר מדי זמן
+
+non riesco a preparare la cartella di lavoro
+לא ניתן להכין את תיקיית העבודה
+
+dpkg non c'è in questo sistema
+dpkg אינו קיים במערכת זו
+
+dpkg non parte: {}
+dpkg לא מופעל: {}
+
+{}: non è una cartella dello store
+{}: אינה תיקיית Store
+
+non riesco a estrarre l'archivio: {}
+לא ניתן לחלץ את הארכיון: {}
+
+non riesco a togliere {}: {}
+לא ניתן להסיר את {}: {}
+
+Non riesco a leggere il pacchetto: {}.
+לא ניתן לקרוא את החבילה: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+הקובץ אינו חבילת Debian תקינה, או שהוא פגום.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+חבילה זו מיועדת לתוכניות 32 סיביות (i386): justOS מתקין רק חבילות amd64 או “all”.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+חבילה זו מיועדת לסוג מעבד אחר ({}): justOS מתקין רק חבילות amd64 או “all”.
+
+nome di pacchetto non valido
+שם חבילה לא חוקי
+
+«{}» fa parte del sistema: non si toglie
+“{}” הוא חלק מהמערכת: לא ניתן להסירו
+
+«{}» non è installato
+“{}” אינו מותקן
+
+un'altra installazione è in corso
+התקנה אחרת פועלת
+
+dpkg è finito con {}: {}
+dpkg הסתיים עם {}: {}
+
+Si scarica dall'archivio di Debian: {}
+מורד מהארכיון של Debian:‏ {}
+
+Serve anche 1 pacchetto, {} da scaricare
+נדרשת גם חבילה אחת, {} להורדה
+
+Servono anche {} pacchetti, {} da scaricare
+נדרשות גם {} חבילות, {} להורדה
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+בתקליטור החי אין מספיק מקום (נדרשים כ־{} פנויים): התקינו את justOS על דיסק כדי להוסיף תוכניות.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+אין מספיק מקום: נדרשים כ־{} פנויים.
+
+«{}» è già installato, nella versione più recente ({})
+“{}” כבר מותקן, בגרסה העדכנית ביותר ({})
+
+non riesco a creare la cartella dei pacchetti
+לא ניתן ליצור את תיקיית החבילות
+
+Scarico {} ({} di {})…
+מוריד את {} ‏({} מתוך {})…
+
+Non riesco ad avviare l'installazione: {}.
+לא ניתן להתחיל את ההתקנה: {}.
+
+Copio i file…
+מעתיק קבצים…
+
+Un'altra installazione è in corso: aspetta che finisca.
+התקנה אחרת פועלת: המתינו לסיומה.
+
+Lo scaricamento non è riuscito: {}.
+ההורדה נכשלה: {}.
+
+«{}» non risulta installato dopo dpkg.
+“{}” לא מופיע כמותקן אחרי dpkg.
+
+Fatto
+בוצע
+
+non trovo il file
+לא ניתן למצוא את הקובץ
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+לא ניתן להעתיק את החבילה למערכת (אזל המקום?)
+
+Scarico l'indice di {}: {} di {}
+מוריד את האינדקס של {}: {} מתוך {}
+
+Leggo l'indice dei pacchetti…
+קורא את אינדקס החבילות…
+
+un altro pacchetto
+חבילה אחרת
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+קובץ של חבילה זו ({}) כבר שייך ל־“{}”: הוא לא יוחלף.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+לא ניתן להתקין: הוא תלוי ב־{}, שאינם מתאימים למערכת זו.
+
+Non va d'accordo con «{}», che è già installato.
+יש התנגשות עם “{}”, שכבר מותקן.
+
+Lo spazio è finito durante l'installazione.
+המקום אזל במהלך ההתקנה.
+
+Il pacchetto è per un altro tipo di processore.
+החבילה מיועדת לסוג מעבד אחר.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+שלב בהתקנה (סקריפט של החבילה) נכשל.
+
+L'installazione non è riuscita.
+ההתקנה נכשלה.
+
+«{}» è installato
+“{}” הותקן
+
+Lo trovi nel launcher.
+תמצאו אותו ב־launcher.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+אין לו חלון: השתמשו בו מהמסוף, עם הפקודה “{}”.
+
+Non ha una finestra né un comando da avviare.
+אין לו חלון ואין פקודה להפעלה.
+
+«{}» è installato: lo trovi nel launcher.
+“{}” הותקן: תמצאו אותו ב־launcher.
+
+«{}» è installato. {}
+“{}” הותקן. {}
+
+Reinstalla
+התקנה מחדש
+
+Aggiorna
+עדכון
+
+Installa
+התקנה
+
+Chiudi
+סגירה
+
+Apri
+פתיחה
+
+È già installato, nella stessa versione.
+כבר מותקן, באותה גרסה.
+
+Ora c'è la versione {}: verrà sostituita.
+כרגע מותקנת גרסה {}: היא תוחלף.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+מהארכיון של Debian: אינדקס חתום, קבצים שנבדקו.
+
+Installazione di «{}»
+התקנת “{}”
+
+Installazione
+התקנה
+
+Leggo il pacchetto…
+קורא את החבילה…
+
+Cerco quello che gli serve…
+מחפש מה נדרש לו…
+
+«{}» non si installa
+לא ניתן להתקין את “{}”
+
+Non posso aprire il pacchetto
+לא ניתן לפתוח את החבילה
+
+Un momento.
+רק רגע.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+חסרות כמה חבילות נדרשות: מחפש אותן בארכיון של Debian.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+לאינדקס של {} אין חתימה תקפה מהמפתח שלו: הוא לא ישמש
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+לאינדקס של {} אין חתימת Debian תקפה: הוא לא ישמש
+
+l'indice di {} non è firmato: non lo uso
+האינדקס של {} אינו חתום: הוא לא ישמש
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+תוקף האינדקס של {} פג (או שהשעון מקדים)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+אינדקס החבילות של {} אינו תואם לאינדקס החתום
+
+l'indice di {} è danneggiato
+האינדקס של {} פגום
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+מפתחות הארכיון של Debian חסרים (debian-archive-keyring): לא ניתן לבדוק את מה שמורד
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+“{}” זקוק ל־“{}”, שאינו במערכת ואינו בארכיון של Debian.
+
+, che è installato
+, שמותקן
+
+non va d'accordo con
+מתנגש עם
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+“{}” {} “{}”{}: חבילות לא יוסרו כדי לפנות לו מקום.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+נדרשת גרסה חדשה יותר של “{}”, אבל “{}” זקוק לגרסה המותקנת ({}).
+
+«{}» è per un altro tipo di processore ({}).
+“{}” מיועד לסוג מעבד אחר ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+“{}” היא חבילה וירטואלית: כמה חבילות מספקות אותה, בחרו אחת
+
+«{}» non c'è nell'archivio di Debian
+“{}” אינו בארכיון של Debian
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+האינדקס לא נותן סכום SHA-256 עבור “{}”: הוא לא יורד
+
+«{}» scaricato non corrisponde all'indice firmato
+“{}” שהורד אינו תואם לאינדקס החתום
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+לא ניתן לשמור את החבילות שהורדו (אזל המקום?)
+
+Immagini
+תמונות
+
+Anteprima
+תצוגה מקדימה
+
+Pagine web
+דפי אינטרנט
+
+Editor di testo
+עורך טקסט
+
+Apri con Anteprima
+פתיחה בתצוגה מקדימה
+
+Apri con Paint
+פתיחה עם Paint
+
+Apri con Editor di testo
+פתיחה בעורך הטקסט
+
+Virtuale
+וירטואלי
+
+Nessuna
+ללא
+
+Gestione disco
+ניהול דיסקים
+
+Dischi
+דיסקים
+
+Nessun disco
+אין דיסקים
+
+{} · {} · liberi {} su {}
+{} · {} · {} פנוי מתוך {}
+
+Espelli
+הוצאה
+
+Sconosciuta
+לא ידועה
+
+{} · non montata
+{} · לא מחובר
+
+{}: non espulso ({})
+{}: לא הוצא ({})
+
+Faccine
+סמיילים
+
+Persone
+אנשים
+
+Cuori
+לבבות
+
+Natura
+טבע
+
+Cibo
+אוכל
+
+Attività
+פעילויות
+
+Viaggi
+נסיעות
+
+Oggetti
+חפצים
+
+Simboli
+סמלים
+
+Le emoji che scegli compaiono qui
+אמוג'י שתבחרו יופיעו כאן
+
+Niente negli appunti
+אין כלום בלוח ההעתקה
+
+Quello che copi resta qui finché non spegni
+מה שמעתיקים נשאר כאן עד לכיבוי
+
+Emoji e appunti
+אמוג'י ולוח העתקה
+
+Appunti
+לוח העתקה
+
+Cancella tutto
+ניקוי הכול
+
+Home
+Home
+
+Scrivania
+שולחן העבודה
+
+Documenti
+מסמכים
+
+Scaricati
+הורדות
+
+Musica
+מוזיקה
+
+Video
+סרטונים
+
+Cestino
+אשפה
+
+Immagine
+תמונה
+
+Documento di testo
+מסמך טקסט
+
+Archivio
+ארכיון
+
+Codice sorgente
+קוד מקור
+
+Applicazione
+יישום
+
+Cartella
+תיקייה
+
+Non si può spostare nel Cestino: {}
+לא ניתן להעביר לאשפה: {}
+
+Non si può eliminare: {}
+לא ניתן למחוק: {}
+
+Nuova cartella
+תיקייה חדשה
+
+Nuova cartella {}
+תיקייה חדשה {}
+
+Non si può creare: {}
+לא ניתן ליצור: {}
+
+Il file è vuoto
+הקובץ ריק
+
+Ovunque
+בכל מקום
+
+Nessun risultato
+אין תוצאות
+
+Cerca nei file
+חיפוש קבצים
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+לפי שם, גם לפי ראשי תיבות בלבד או עם שגיאת הקלדה. במירכאות, המילים המדויקות. קובצי טקסט גם לפי תוכנם.
+
+Nulla si chiama così o lo dice, in nessun disco.
+שום דבר לא נקרא כך ולא מזכיר זאת, באף דיסק.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+שום דבר ב־“{}” לא נקרא כך ולא מזכיר זאת. נסו לחפש בכל מקום.
+
+Progetti
+פרויקטים
+
+Nuova scheda
+לשונית חדשה
+
+Chiudi la scheda
+סגירת הלשונית
+
+Rinomina
+שינוי שם
+
+Sposta nel cestino
+העברה לאשפה
+
+Seleziona tutto
+בחירת הכול
+
+Cerca
+חיפוש
+
+Vai
+מעבר
+
+Cartella superiore
+התיקייה המכילה
+
+Scheda successiva
+הלשונית הבאה
+
+Risorse
+מיקומים
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+מה שנמחק נשאר כאן עד שמרוקנים את האשפה.
+
+Il cestino è vuoto
+האשפה ריקה
+
+Trascina qui i file da copiare.
+גררו לכאן קבצים כדי להעתיק אותם.
+
+La cartella è vuota
+התיקייה ריקה
+
+Elimina definitivamente
+מחיקה לצמיתות
+
+Sposta nel Cestino
+העברה לאשפה
+
+Apri in una nuova scheda
+פתיחה בלשונית חדשה
+
+Mostra nella cartella
+הצגה בתיקייה
+
+Svuota il Cestino
+ריקון האשפה
+
+Tutti i tipi
+כל הסוגים
+
+Cartelle
+תיקיות
+
+Archivi
+ארכיונים
+
+Codice
+קוד
+
+Processi
+תהליכים
+
+Rete
+רשת
+
+Disco
+דיסק
+
+App
+אפליקציות
+
+Programmi
+תוכניות
+
+Termina
+סיום
+
+ (nel dock)
+ (ב־Dock)
+
+Niente si chiama «{}».
+שום דבר לא נקרא “{}”.
+
+Nessun processo
+אין תהליכים
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · זיכרון {} מתוך {} · רשת {}/s · דיסק {}/s · פעיל {} שע' {} דק'
+
+Utilizzo
+ניצול
+
+Del sistema
+של המערכת
+
+Cambi di contesto
+החלפות הקשר
+
+Dei programmi
+של התוכניות
+
+Di justOS
+של justOS
+
+Ne usa di più
+צורך הכי הרבה
+
+Nessuna scheda di rete
+אין מתאמי רשת
+
+1 scheda di rete
+מתאם רשת אחד
+
+{} schede di rete
+{} מתאמי רשת
+
+Ricevuti
+התקבלו
+
+Inviati
+נשלחו
+
+Stato
+מצב
+
+Connessa
+מחוברת
+
+Non connessa
+לא מחוברת
+
+Indirizzo fisico
+כתובת פיזית
+
+Letti
+נקראו
+
+Scritti
+נכתבו
+
+Lettura
+קריאה
+
+Scrittura
+כתיבה
+
+Cache
+מטמון
+
+Spazio in tutto
+שטח כולל
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+התוכנית נסגרת מיד: כל מה שלא נשמר יאבד.
+
+Processo
+תהליך
+
+Passa all'app
+מעבר לאפליקציה
+
+Chiudi la finestra
+סגירת החלון
+
+Termina il programma
+סיום התוכנית
+
+Nascondi i thread
+הסתרת תהליכונים
+
+Mostra i thread
+הצגת תהליכונים
+
+La mia musica
+המוזיקה שלי
+
+Suoni di justOS
+הצלילים של justOS
+
+Tutti i brani
+כל השירים
+
+Preferiti
+מועדפים
+
+Nessuna scheda audio: collegane una per ascoltare
+אין כרטיס קול: חברו אחד כדי להאזין
+
+Libreria
+ספרייה
+
+In riproduzione
+מתנגן כעת
+
+Riproduci
+ניגון
+
+Casuale
+ניגון אקראי
+
+Cerca un brano
+חיפוש שיר
+
+Nessun brano
+אין שירים
+
+Nessun preferito
+אין מועדפים
+
+Premi il cuore accanto a un brano (o L).
+לחצו על הלב ליד שיר (או L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+שימו את קובצי MP3,‏ FLAC או WAV בתיקיית המוזיקה.
+
+Scegli un brano
+בחרו שיר
+
+Controlli
+פקדים
+
+Riproduci o metti in pausa
+ניגון או השהיה
+
+Brano successivo
+השיר הבא
+
+Brano precedente
+השיר הקודם
+
+Avanti di 10 secondi
+קדימה 10 שניות
+
+Indietro di 10 secondi
+אחורה 10 שניות
+
+Alza il volume
+הגברת עוצמת הקול
+
+Abbassa il volume
+הנמכת עוצמת הקול
+
+Brano
+שיר
+
+Aggiungi ai preferiti
+הוספה למועדפים
+
+Nuova nota
+פתק חדש
+
+Nessun altro testo
+אין טקסט נוסף
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+ברוכים הבאים לפתקים\n\nכתבו כאן את הרעיונות שלכם: השורה הראשונה הופכת לכותרת והכול נשמר מעצמו.\n\nכמה קיצורים:\n• Ctrl+N פתק חדש\n• Ctrl+F חיפוש בכל הפתקים\n• Ctrl+L יוצר רשימת תבליטים\n• Ctrl+P מצמיד את הפתק לראש\n
+
+Scrivi una nota…
+כתבו פתק…
+
+Fissate
+מוצמדים
+
+Prima
+קודמים
+
+Nota
+פתק
+
+Cerca nelle note
+חיפוש בפתקים
+
+Nessuna nota
+אין פתקים
+
+Premi Nuova nota per cominciare.
+לחצו על פתק חדש כדי להתחיל.
+
+Nessuna nota aperta
+אין פתק פתוח
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+בחרו אחד משמאל, או פשוט הקלידו: הפתק נוצר מעצמו.
+
+Nota fissata
+פתק מוצמד
+
+Ultima modifica
+עריכה אחרונה
+
+Salvata
+נשמר
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+הפתק עובר לאשפה: עדיין אפשר לשחזר אותו משם.
+
+Fissa in alto
+הצמדה לראש
+
+Elimina la nota
+מחיקת הפתק
+
+Taglia
+גזירה
+
+Copia
+העתקה
+
+Elenco puntato
+רשימת תבליטים
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+עיפרון
+
+Pennello
+מברשת
+
+Evidenziatore
+מדגש
+
+Gomma
+מחק
+
+Riempimento
+מילוי
+
+Linea
+קו
+
+Rettangolo
+מלבן
+
+Ellisse
+אליפסה
+
+Contagocce
+טפטפת
+
+Impossibile aprire l'immagine
+לא ניתן לפתוח את התמונה
+
+Non salvato: {}
+לא נשמר: {}
+
+Senza titolo
+ללא כותרת
+
+Nuovo
+חדש
+
+Apri…
+פתיחה…
+
+Salva con nome…
+שמירה בשם…
+
+Tutte le foto
+כל התמונות
+
+Preferite
+מועדפות
+
+Le mie immagini
+התמונות שלי
+
+Sfondi
+טפטים
+
+È lo sfondo ora
+זה עכשיו הטפט
+
+Sfondo
+טפט
+
+Piccole
+קטנות
+
+Medie
+בינוניות
+
+Grandi
+גדולות
+
+Nessuna preferita
+אין מועדפות
+
+Apri una foto e premi il cuore (o F).
+פתחו תמונה ולחצו על הלב (או F).
+
+Nessuno sfondo
+אין טפטים
+
+Gli sfondi di sistema non ci sono.
+טפטי המערכת חסרים.
+
+Nessuna foto
+אין תמונות
+
+{} di {}
+{} מתוך {}
+
+Immagine non leggibile
+תמונה לא קריאה
+
+Il file è rovinato o è troppo grande.
+הקובץ פגום או גדול מדי.
+
+Tipo
+סוג
+
+Pixel
+פיקסלים
+
+Dimensione
+גודל
+
+Modificata
+תאריך שינוי
+
+Dove
+מיקום
+
+Dettagli
+פרטים
+
+Miniature più grandi
+תמונות ממוזערות גדולות יותר
+
+Miniature più piccole
+תמונות ממוזערות קטנות יותר
+
+Aggiungi alle preferite
+הוספה למועדפות
+
+Informazioni
+מידע
+
+Chiudi la foto
+סגירת התמונה
+
+Salva come
+שמירה בשם
+
+Nome del file
+שם הקובץ
+
+Nessun file
+אין קבצים
+
+{}: salva
+{}: שמירה
+
+{}: apri
+{}: פתיחה
+
+Mai
+אף פעם
+
+Auto
+אוטומטי
+
+Automatica
+אוטומטית
+
+Non riuscito: {}
+נכשל: {}
+
+Il tuo nome
+שמך
+
+Nome del dispositivo
+שם המכשיר
+
+Configurazione iniziale
+הגדרה ראשונית
+
+Risoluzione
+רזולוציה
+
+Fuso orario
+אזור זמן
+
+Indirizzo automatico
+כתובת אוטומטית
+
+Disposizione
+סידור
+
+Duplica
+שכפול
+
+Dimensione interfaccia
+גודל הממשק
+
+Disposizione dei tasti
+פריסת מקלדת
+
+Generale
+כללי
+
+Aspetto
+מראה
+
+Suono
+צליל
+
+Tastiera
+מקלדת
+
+Data e ora
+תאריך ושעה
+
+Blocco e password
+נעילה וסיסמה
+
+Accessibilità
+נגישות
+
+App predefinite
+אפליקציות ברירת מחדל
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+מקלדות ועכברים אלחוטיים. חפשו את המכשיר אחרי שהעברתם אותו למצב התאמה (בדרך כלל בלחיצה ממושכת על כפתור).
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+לאפליקציות אין הרשאות עד שתאשרו אותן: בפעם הראשונה שהן זקוקות לאחת, הן שואלות אתכם. כאן אפשר לשנות את דעתכם.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+כשיש רשת השעה נשארת מדויקת מעצמה, גם כשעוברים לשעון קיץ.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+כדי לראות טוב יותר את המסך ולהשתמש ב־justOS בלי מקלדת פיזית.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+עדכון נכתב לעותק השני של justOS: זה שבשימוש נשאר כפי שהוא עד להפעלה מחדש, ואם החדש לא מופעל המערכת חוזרת אחורה מעצמה.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+האפליקציה שפותחת כל סוג קובץ בלחיצה כפולה. רק הפעם: ב־Files, לחיצה ימנית › פתיחה באמצעות.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+סיסמאות הרשתות שאליהן מתחברים נשארות במחשב זה, במקום שאפליקציות אינן יכולות להגיע אליו. ללא חיבור, justOS מתחבר מעצמו לרשת המוכרת החזקה ביותר.
+
+Collega
+חיבור
+
+Scollega
+ניתוק
+
+Neutro
+ניטרלי
+
+Turchese
+טורקיז
+
+Arancione
+כתום
+
+Rosa
+ורוד
+
+Consentito
+מותר
+
+Negato una volta: lo chiederà ancora una volta
+נדחה פעם אחת: יישאל שוב פעם אחת
+
+Negato
+נדחה
+
+Non ancora chiesto: lo chiederà quando serve
+עדיין לא נשאל: יישאל בעת הצורך
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+אם במחשב זה יש כזה, ל־justOS עדיין אין מנהל התקן עבורו.
+
+{} a {} · in attesa di un indirizzo
+{} אל {} · ממתין לכתובת
+
+Ricerca delle reti…
+מחפש רשתות…
+
+Rete conosciuta
+רשת מוכרת
+
+Dal router: {}/{}
+מהנתב: {}/{}
+
+Lo chiede al router appena c'è la rete
+מבקש מהנתב ברגע שיש רשת
+
+Scritto a mano qui sotto
+הוזן ידנית למטה
+
+Con il prefisso: 192.168.1.50/24
+עם התחילית: 192.168.1.50/24
+
+Il router della rete
+הנתב של הרשת
+
+Vuoto: il router
+ריק: הנתב
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+כתובת לא חוקית: למשל 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+לא מתאים לכתובת שהוזנה
+
+Indirizzo salvato
+הכתובת נשמרה
+
+Come ti saluta justOS
+איך justOS מברך אתכם
+
+La rifai al prossimo avvio
+להריץ שוב בהפעלה הבאה
+
+Versione
+גרסה
+
+Tema
+ערכת נושא
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+חלונות, ה־Dock והסרגל. אוטומטית: בהירה מ־7 בבוקר עד 7 בערב
+
+Colore d'accento
+צבע הדגשה
+
+Pulsanti, interruttori e ciò che è selezionato
+כפתורים, מתגים ומה שנבחר
+
+Barra
+סרגל
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+מוסתר: זז הצידה מתחת לחלון; חוזר כשהמצביע בתחתית
+
+Dietro le finestre e nella schermata di blocco
+מאחורי החלונות ובמסך הנעילה
+
+Scelta dal firmware: nessun driver video la può cambiare.
+נבחרה על ידי הקושחה: אף מנהל התקן וידאו לא יכול לשנות אותה.
+
+Testo e finestre più grandi
+טקסט וחלונות גדולים יותר
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125% דורש מסך של לפחות 1000 × 750
+
+Fluidità
+חלקות
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+מספר מרבי של פריימים בשנייה (אוטומטי: {} Hz)
+
+Tutti mostrano la stessa scrivania
+כולם מציגים את אותו שולחן עבודה
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+הקישו על מסך כדי להפוך אותו לראשי: שם נמצאים השעון וה־Dock
+
+Il monitor a sinistra passa a destra
+המסך השמאלי עובר לימין
+
+Tutti i monitor mostrano la stessa cosa
+כל המסכים מציגים את אותו הדבר
+
+Volume
+עוצמת קול
+
+Suono di prova
+צליל בדיקה
+
+Un breve tono al volume scelto
+צליל קצר בעוצמה שנבחרה
+
+Suono all'avvio
+צליל הפעלה
+
+Quando compare la scrivania
+כשמופיע שולחן העבודה
+
+Scheda audio
+כרטיס קול
+
+Volume e suoni compaiono quando ce n'è una.
+עוצמת הקול והצלילים מופיעים כשיש כזה.
+
+Questa foto non si può modificare
+לא ניתן לערוך תמונה זו
+
+Gli sfondi di sistema non si eliminano
+לא ניתן למחוק את טפטי המערכת
+
+Nel Cestino
+הועבר לאשפה
+
+Copia salvata
+העותק נשמר
+
+Libero
+חופשי
+
+Luce
+אור
+
+Contrasto
+ניגודיות
+
+Calore
+חמימות
+
+Salva una copia
+שמירת עותק
+
+manca la memoria
+אין מספיק זיכרון
+
+Manca la memoria
+אין מספיק זיכרון
+
+Ruota e specchia
+סיבוב והיפוך
+
+Ritaglia
+חיתוך
+
+Ripristina
+שחזור
+
+la foto non si legge
+לא ניתן לקרוא את התמונה
+
+la foto è cambiata nel frattempo
+התמונה השתנתה בינתיים
+
+modificata
+ערוכה
+
+Riduci movimento
+הפחתת תנועה
+
+Finestre e barra cambiano subito, senza animazioni
+חלונות והסרגל משתנים מיד, ללא אנימציות
+
+Contrasto elevato
+ניגודיות גבוהה
+
+Finestre opache, testo e bordi più netti
+חלונות אטומים, טקסט וגבולות חדים יותר
+
+Segue il puntatore. Anche con Just + e Just -
+עוקבת אחרי המצביע. גם עם Just + ו־Just -
+
+Scrivi con il mouse o con il tocco
+הקלדה עם העכבר או במגע
+
+Cerca se c'è una versione nuova di justOS
+בדיקה אם יש גרסה חדשה של justOS
+
+Chiedo l'ultima versione
+מבקש את הגרסה העדכנית
+
+La {} è l'ultima versione
+גרסה {} היא העדכנית ביותר
+
+justOS {} è pronto da installare
+justOS {} מוכן להתקנה
+
+justOS {} è nelle release su GitHub
+justOS {} נמצא בפרסומי הגרסאות ב־GitHub
+
+{}%, accanto a questo sistema
+{}%, לצד מערכת זו
+
+justOS {} parte al prossimo riavvio
+justOS {} יופעל באתחול הבא
+
+Le app del Negozio sono aggiornate
+אפליקציות ה־Store מעודכנות
+
+1 app da aggiornare
+אפליקציה אחת לעדכון
+
+{} app da aggiornare
+{} אפליקציות לעדכון
+
+Copia in uso
+העותק בשימוש
+
+Quella che parte adesso
+זה שמופעל כעת
+
+L'altra copia
+העותק השני
+
+Per tornare indietro: Info sistema › Aggiornamenti
+לחזרה: אודות מחשב זה › עדכונים
+
+Firefox si installa dal Negozio
+Firefox מותקן מה־Store
+
+Si aprono con un doppio clic in File
+נפתחים בלחיצה כפולה ב־Files
+
+Le lettere e i simboli dei tasti
+האותיות והסמלים של המקשים
+
+Presa dalla rete
+נלקח מהרשת
+
+Dalla rete, appena c'è la connessione
+מהרשת, ברגע שיש חיבור
+
+Dall'orologio del computer
+משעון המחשב
+
+Ora automatica
+הגדרת השעה אוטומטית
+
+Con l'ora legale dove c'è
+עם שעון קיץ היכן שנהוג
+
+Orologio del computer in UTC
+שעון המחשב ב־UTC
+
+Lascialo spento se sul computer c'è anche Windows
+השאירו כבוי אם יש במחשב גם Windows
+
+Chiesta per sbloccare il computer
+נדרשת לביטול נעילת המחשב
+
+Nessuna: il computer si sblocca senza
+ללא: ביטול נעילת המחשב ללא סיסמה
+
+Blocca dopo
+נעילה אחרי
+
+Senza usare il computer
+ללא שימוש במחשב
+
+Compare qui quando justOS ne trova uno.
+יופיע כאן כש־justOS ימצא אחד.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+למשך כמה שניות: מקלדות, עכברים ומכשירים קרובים אחרים
+
+Cerca dispositivi
+חיפוש מכשירים
+
+non associato
+לא מותאם
+
+Nessuna app ha ancora chiesto qualcosa.
+אף אפליקציה עדיין לא ביקשה דבר.
+
+Quando un'app lo chiederà, la troverai qui.
+כשאפליקציה תבקש, תמצאו זאת כאן.
+
+Tutti i permessi
+כל ההרשאות
+
+Nessuna app l'ha chiesto
+אף אפליקציה לא ביקשה
+
+{} app, non ancora chiesto
+{} אפליקציות, עדיין לא נשאלו
+
+Scuro
+כהה
+
+Chiaro
+בהיר
+
+Automatico
+אוטומטי
+
+Sempre visibile
+תמיד גלוי
+
+Si nasconde
+מוסתר
+
+Spenta
+כבויה
+
+Prova
+בדיקה
+
+Chiedi di nuovo
+לשאול שוב
+
+Indietro
+חזרה
+
+Apri il Negozio
+פתיחת ה־Store
+
+Scambia
+החלפה
+
+Disconnetti
+התנתקות
+
+Connetti
+התחברות
+
+Risultati per “{}”
+תוצאות עבור “{}”
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+אפליקציות שיכולות לבקש {}. כבוי: נדחה, בלי שאלות נוספות.
+
+Imposta
+הגדרה
+
+Nuova password
+סיסמה חדשה
+
+Togli
+הסרה
+
+Usa
+שימוש
+
+Password della rete
+סיסמת רשת
+
+Principale
+ראשי
+
+Non si può cambiare ora
+לא ניתן לשנות כעת
+
+Password tolta
+הסיסמה הוסרה
+
+Password impostata
+הסיסמה הוגדרה
+
+Nome salvato
+השם נשמר
+
+Al prossimo avvio
+בהפעלה הבאה
+
+Monitor principale cambiato
+המסך הראשי שונה
+
+Monitor scambiati
+המסכים הוחלפו
+
+Monitor affiancati
+מסכים זה לצד זה
+
+Monitor duplicati
+מסכים משוכפלים
+
+Risoluzione non disponibile
+הרזולוציה אינה זמינה
+
+Dimensione non disponibile
+הגודל אינו זמין
+
+Di nuovo dal router
+שוב מהנתב
+
+Fuso orario cambiato
+אזור הזמן שונה
+
+Tastiera cambiata
+המקלדת שונתה
+
+Bluetooth spento
+Bluetooth כבוי
+
+Bluetooth acceso
+Bluetooth פועל
+
+Nessun dispositivo trovato
+לא נמצאו מכשירים
+
+Trovato un dispositivo
+נמצא מכשיר
+
+Associato e collegato
+הותאם וחובר
+
+Collegato
+מחובר
+
+Scollegato
+מנותק
+
+Dimenticato: per usarlo di nuovo va associato
+נשכח: התאימו אותו מחדש כדי להשתמש בו
+
+Sezione precedente
+הסעיף הקודם
+
+Sezione successiva
+הסעיף הבא
+
+Risoluzione dello schermo
+רזולוציית מסך
+
+Blocco automatico
+נעילה אוטומטית
+
+Processi e uso del processore
+תהליכים וניצול המעבד
+
+App e aggiornamenti
+אפליקציות ועדכונים
+
+File eliminati
+קבצים שנמחקו
+
+Calcolo
+חישוב
+
+Invio per copiarlo
+Enter להעתקה
+
+App di justOS
+אפליקציות justOS
+
+Inizio
+בית
+
+Contenuto
+תוכן
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+אין הרשאה למיקרופון: שנו זאת בהגדרות › פרטיות
+
+Nessun microfono collegato: si registra silenzio
+לא מחובר מיקרופון: מוקלט שקט
+
+Non si sente: {}
+לא ניתן להשמיע: {}
+
+Impossibile leggere la registrazione
+לא ניתן לקרוא את ההקלטה
+
+Registrazioni
+הקלטות
+
+Nessuna registrazione
+אין הקלטות
+
+Premi il tasto rosso per cominciare.
+לחצו על הכפתור האדום כדי להתחיל.
+
+Usare il microfono?
+להשתמש במיקרופון?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+Sound Recorder מקליט מהמיקרופון רק בזמן שלוחצים על הכפתור.
+
+Interrompi
+עצירה
+
+Registra
+הקלטה
+
+Senza il microfono non si registra
+לא ניתן להקליט ללא המיקרופון
+
+Programmati
+מתוזמנות
+
+Contrassegnati
+מסומנות
+
+Completati
+שהושלמו
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+נסו את האפליקציות של justOS\nבחרו טפט בהגדרות\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+נסו את האפליקציות של justOS\nבחרו טפט בהגדרות\n[x] הפעלת justOS\n
+
+Le mie liste
+הרשימות שלי
+
+Nome della lista
+שם הרשימה
+
+Nuova lista
+רשימה חדשה
+
+Niente da fare
+אין מה לעשות
+
+1 da fare
+משימה אחת
+
+{} da fare
+{} משימות
+
+Nuovo promemoria (Invio per aggiungerlo)
+תזכורת חדשה (Enter להוספה)
+
+Nessuno completato
+אף אחת לא הושלמה
+
+Quello che spunti finisce qui.
+מה שמסמנים כבוצע מגיע לכאן.
+
+Niente per oggi
+אין כלום להיום
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+כאן התזכורות להיום (או לפני כן).
+
+Niente in programma
+אין כלום מתוזמן
+
+Dai un giorno a un promemoria: compare qui.
+תנו לתזכורת תאריך: היא תופיע כאן.
+
+Nessun contrassegno
+אין סימונים
+
+Contrassegna un promemoria con F.
+סמנו תזכורת עם F.
+
+Niente da fare. Ottimo!
+אין מה לעשות. מצוין!
+
+Scrivi sopra per aggiungere un promemoria.
+הקלידו למעלה כדי להוסיף תזכורת.
+
+Nuovo promemoria
+תזכורת חדשה
+
+Contrassegna
+סימון
+
+Scadenza
+מועד
+
+Tra una settimana
+בעוד שבוע
+
+Scopri
+גילוי
+
+Installate
+מותקנות
+
+Tutte
+הכול
+
+Risultati
+תוצאות
+
+In evidenza
+מומלצים
+
+Tutte le app
+כל האפליקציות
+
+Nessuna app installata dal Negozio
+לא הותקנו אפליקציות מה־Store
+
+Nessuna app
+אין אפליקציות
+
+Cerca «{}» su GitHub
+חיפוש “{}” ב־GitHub
+
+Aggiorno il catalogo…
+מעדכן את הקטלוג…
+
+Ottieni
+קבלה
+
+La trovi tra le applicazioni.
+תמצאו אותה בין היישומים.
+
+Si usa nel Terminale.
+משתמשים בה במסוף.
+
+Installazione non riuscita: {}
+ההתקנה נכשלה: {}
+
+Serve una connessione a internet.
+נדרש חיבור לאינטרנט.
+
+Controlla ora
+בדיקה עכשיו
+
+Aggiorna tutte
+עדכון הכול
+
+Aggiorna le app automaticamente
+עדכון אוטומטי של אפליקציות
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+כל שש שעות; אפליקציה פתוחה מתעדכנת כשסוגרים אותה
+
+Le tue app sono aggiornate
+האפליקציות שלכם מעודכנות
+
+Chiede anche: {}
+מבקשת גם: {}
+
+Si installa quando chiudi l'app
+תותקן כשתסגרו את האפליקציה
+
+Scaricato
+הורד
+
+Aggiornata
+עודכנה
+
+Puoi installarla di nuovo quando vuoi.
+תוכלו להתקין אותה שוב בכל עת.
+
+Non si è potuta rimuovere: {}
+לא ניתן היה להסיר אותה: {}
+
+Cerco su GitHub…
+מחפש ב־GitHub…
+
+GitHub non risponde
+GitHub לא מגיב
+
+«{}» su GitHub
+“{}” ב־GitHub
+
+Nessun progetto trovato
+לא נמצאו פרויקטים
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+אין בפרסום זה גרסה ל־justOS (Linux סטטי, Windows x64 או Android).
+
+app per justOS
+אפליקציה ל־justOS
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+אפליקציות מ־GitHub לא אומתו על ידי justOS: התקינו רק פרויקטים שאתם סומכים עליהם.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+הדביקו קישור של פרויקט: justOS מוצא את הגרסה המתאימה ושואל אם להתקין אותה.
+
+Incolla un link con Ctrl+V
+הדביקו קישור עם Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+קובצי הפרסום צריכים לכלול תוכניות Linux (סטטיות), תוכניות Windows x64 או אפליקציות Android.
+
+Questo non sembra un link di GitHub
+זה לא נראה כמו קישור של GitHub
+
+Un link è fatto così: github.com/autore/progetto
+קישור נראה כך: github.com/author/project
+
+Cerco una versione di {} per justOS…
+מחפש גרסה של {} ל־justOS…
+
+{} non ha ancora pubblicato release.
+{} עדיין לא פרסם גרסאות.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+באף פרסום של {} (האחרון הוא {}) אין תוכנית ל־Linux סטטי, Windows x64 או Android.
+
+Nessuna versione per justOS
+אין גרסה ל־justOS
+
+Nessuna descrizione
+אין תיאור
+
+{} · app per justOS
+{} · אפליקציה ל־justOS
+
+È installata.
+היא מותקנת.
+
+La sto installando…
+מתקין אותה…
+
+Altri file di questa versione
+קבצים נוספים של גרסה זו
+
+Rimuovi
+הסרה
+
+{} · {} di {}
+{} · {} מתוך {}
+
+Ultima
+אחרונה
+
+Provenienza
+מקור הגעה
+
+Fonte
+מקור
+
+Licenza
+רישיון
+
+Novità
+מה חדש
+
+Descrizione
+תיאור
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nהרשאות: היא עשויה לבקש {}. אתם מחליטים בפעם הראשונה, ואפשר לשנות בהגדרות, תחת פרטיות אפליקציות.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nגרסה {} זמינה (יש לכם {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nמשתמשים בה במסוף עם הפקודה “{}”.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nזו תוכנית Windows:‏ justOS מפעיל אותה עם winrun, שמכיר חלק מהפונקציות של Windows.
+
+Controlla gli aggiornamenti
+בדיקת עדכונים
+
+Categorie
+קטגוריות
+
+Cerca app
+חיפוש אפליקציות
+
+il catalogo non è disponibile ({})
+הקטלוג אינו זמין ({})
+
+il catalogo è danneggiato
+הקטלוג פגום
+
+il catalogo è vuoto
+הקטלוג ריק
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub מבקש להמתין מעט לפני חיפוש נוסף
+
+GitHub ha mandato una risposta illeggibile
+GitHub שלח תשובה לא קריאה
+
+la firma dell'indice è illeggibile
+חתימת האינדקס אינה קריאה
+
+la firma dell'indice non è valida
+חתימת האינדקס אינה תקפה
+
+l'indice è illeggibile
+האינדקס אינו קריא
+
+l'indice ({}) è più vecchio di uno già visto ({})
+האינדקס ({}) ישן מאחד שכבר נראה ({})
+
+il file scaricato non corrisponde all'indice
+הקובץ שהורד אינו תואם לאינדקס
+
+l'aggiornamento non è scaricato
+העדכון לא הורד
+
+sto già controllando
+כבר בודק
+
+È disponibile una nuova versione di {}.
+זמינה גרסה חדשה של {}.
+
+{} app hanno una nuova versione.
+ל־{} אפליקציות יש גרסה חדשה.
+
+Aggiornamenti disponibili
+עדכונים זמינים
+
+{} Apri il Negozio.
+{} פתחו את ה־Store.
+
+nessun aggiornamento per questa app
+אין עדכון לאפליקציה זו
+
+{} è aggiornata
+{} עודכנה
+
+Ora c'è la versione {}.
+כעת מותקנת גרסה {}.
+
+Aggiornamento non riuscito
+העדכון נכשל
+
+solo il sistema può farlo
+רק המערכת יכולה לעשות זאת
+
+scaricato, aspetta il tuo consenso
+הורד, ממתין לאישורכם
+
+scaricato, si installa alla chiusura
+הורד, יותקן בסגירה
+
+non riuscito: {}
+נכשל: {}
+
+Altro
+אחר
+
+Copiato
+הועתק
+
+Schermo copiato
+המסך הועתק
+
+Cerca un comando
+חיפוש פקודה
+
+Nessun comando trovato
+לא נמצאו פקודות
+
+Pulisci
+ניקוי
+
+Copia tutto
+העתקת הכול
+
+Pulisci lo schermo
+ניקוי המסך
+
+Interrompi il comando
+הפסקת הפקודה
+
+Non si può aprire: {}
+לא ניתן לפתוח: {}
+
+File troppo grande (limite: 4 MiB)
+הקובץ גדול מדי (מגבלה: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+לא קובץ טקסט (UTF-8 לא חוקי או בתי NUL)
+
+Niente da sostituire
+אין מה להחליף
+
+Testo più grande
+טקסט גדול יותר
+
+Testo più piccolo
+טקסט קטן יותר
+
+Carattere monospaziato
+גופן ברוחב קבוע
+
+Numeri di riga
+מספרי שורות
+
+Recenti
+אחרונים
+
+I file che apri o salvi compaiono qui.
+קבצים שפותחים או שומרים מופיעים כאן.
+
+Apri un file…
+פתיחת קובץ…
+
+Non ancora salvato
+עדיין לא נשמר
+
+Vai alla riga (1–{})
+מעבר לשורה (1–{})
+
+Trova
+חיפוש
+
+Sostituisci con
+החלפה ב־
+
+Sostituisci
+החלפה
+
+Modificato
+נערך
+
+Salvato
+נשמר
+
+Trova successivo
+חיפוש הבא
+
+Vai alla riga…
+מעבר לשורה…
+
+Ingrandisci il testo
+הגדלת הטקסט
+
+Riduci il testo
+הקטנת הטקסט
+
+Dimensione normale
+גודל רגיל
+
+Il file non c'è più
+הקובץ כבר לא קיים
+
+Il testo è stato salvato in Documenti come «{}».
+הטקסט נשמר במסמכים בשם “{}”.
+
+ · {} di {}
+ · {} מתוך {}
+
+Adatta
+התאמה
+
+Il file è rovinato o in un formato che justOS non legge.
+הקובץ פגום או בפורמט ש־justOS לא יכול לקרוא.
+
+Dimensioni
+ממדים
+
+Sullo schermo
+על המסך
+
+girata di {}°
+מסובבת ב־{}°
+
+Peso
+גודל קובץ
+
+Adatta alla finestra
+התאמה לחלון
+
+Dimensioni reali
+גודל אמיתי
+
+Ingrandisci
+הגדלה
+
+Riduci
+הקטנה
+
+Ruota a destra
+סיבוב ימינה
+
+Ruota a sinistra
+סיבוב שמאלה
+
+Immagine precedente
+התמונה הקודמת
+
+Immagine successiva
+התמונה הבאה
+
+Tasto Just, o Just+Spazio per cercare e aprire
+מקש Just, או Just+Space לחיפוש ופתיחה
+
+Barra delle applicazioni
+שורת המשימות
+
+Il dock in basso: le app aperte e quelle che tieni
+ה־Dock בתחתית: אפליקציות פתוחות ואלה שאתם שומרים
+
+Esplora file (Win+E)
+סייר הקבצים (Win+E)
+
+File, con Just+E
+Files, עם Just+E
+
+Pannello di controllo
+לוח הבקרה
+
+Impostazioni, con Just+,
+הגדרות, עם Just+,
+
+Gestione attività, con gli stessi tasti
+מנהל המשימות, עם אותם מקשים
+
+Uguali: la finestra dopo, chiudi la finestra
+זהים: החלון הבא, סגירת החלון
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D מציג את שולחן העבודה, Just+L נועל
+
+Visualizzazione attività (Win+Tab)
+תצוגת משימות (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: חלונות ושולחנות עבודה
+
+Strumento di cattura (Win+Maiusc+S)
+כלי החיתוך (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S;‏ PrtSc למסך כולו
+
+Si aprono con un doppio clic (Wine è già dentro)
+נפתחים בלחיצה כפולה (Wine כבר מובנה)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+אפשר לקרוא ולכתוב NTFS,‏ FAT32 ו־exFAT
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+הגדרות › נגישות: זכוכית מגדלת, ניגודיות, מקלדת על המסך
+
+Arrivi da Windows?
+מגיעים מ־Windows?
+
+Ecco dove trovi quello che usavi.
+כאן תמצאו את מה שהשתמשתם בו.
+
+Ho capito
+הבנתי
+
+non parte: {}
+לא מופעל: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot הסתיים עם {}, קידומת שלמה: {}
+
+meno di un minuto
+פחות מדקה
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+להשתמש במצלמה
+
+Microfono
+מיקרופון
+
+usare il microfono
+להשתמש במיקרופון
+
+Posizione
+מיקום
+
+conoscere la tua posizione
+לדעת את מיקומכם
+
+usare la rete
+להשתמש ברשת
+
+usare il Bluetooth
+להשתמש ב־Bluetooth
+
+Cartella {}
+תיקייה {}
+
+accedere al disco {}:
+לגשת לדיסק {}:
+
+accedere alla cartella {}
+לגשת לתיקייה {}
+
+Consentire a {} di {}?
+לאפשר ל־{} {}?
+
+Potrà scattare foto e registrare video.
+היא תוכל לצלם תמונות ולהקליט וידאו.
+
+Potrà registrare l'audio.
+היא תוכל להקליט שמע.
+
+Potrà sapere dove si trova il computer.
+היא תוכל לדעת היכן המחשב נמצא.
+
+Potrà collegarsi a Internet.
+היא תוכל להתחבר לאינטרנט.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+היא תוכל לחפש, להתאים ולחבר התקני Bluetooth.
+
+Potrà mostrarti avvisi sulla scrivania.
+היא תוכל להציג לכם התראות על שולחן העבודה.
+
+Potrà leggere e cambiare i file che ci sono.
+היא תוכל לקרוא ולשנות את הקבצים שם.
+
+Ho capito, cancella questo disco
+הבנתי, למחוק דיסק זה
+
+la chiavetta
+התקן ה־USB
+
+dal CD
+מהתקליטור
+
+il CD
+התקליטור
+
+dalla scheda di memoria
+מכרטיס הזיכרון
+
+la scheda
+הכרטיס
+
+da un disco esterno
+מדיסק חיצוני
+
+il disco esterno
+הדיסק החיצוני
+
+dal disco esterno
+מהדיסק החיצוני
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox כבר מותקן: מצאו אותו עם Ctrl+Space, כמו כל אפליקציה, קובץ או הגדרה.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space מחפש אפליקציות, קבצים והגדרות, וגם עושה חשבון.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+אפליקציות Windows ו־Linux נפתחות בלחיצה כפולה: Wine כבר מותקן.
+
+I programmi per Linux si aprono con un doppio clic.
+תוכניות Linux נפתחות בלחיצה כפולה.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+עדכוני justOS נכנסים לחריץ השני של המערכת: אם הגרסה החדשה לא מופעלת, המחשב חוזר לקודמת מעצמו.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+ב־Store יש משחקים כמו 2048 וסודוקו, וכלים כמו BusyBox ו־Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+בחרו ערכת נושא בהירה או כהה בהגדרות.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 מציג את כל החלונות ושולחנות העבודה הווירטואליים.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L נועל את המסך;‏ PrtSc שומר צילום מסך בתמונות.
+
+Manca meno di un minuto
+נותרה פחות מדקה
+
+Manca circa un minuto
+נותרה בערך דקה
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+הדיסק “{}” השתנה: בדקו ובחרו אותו שוב.
+
+Il disco «{}» non c'è più.
+הדיסק “{}” כבר לא קיים.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+הדיסק “{}” השתנה או נעלם: בדקו ובחרו שוב.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS פועל כעת {}. התקינו אותו על דיסק של מחשב זה: הוא יופעל משם, מהר יותר, ו{} כבר לא יידרש.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+זה אורך כמה דקות, ואז מוציאים את {} ומפעילים מחדש.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+נדרש דיסק בגודל {} לפחות. אשאל לפני מחיקתו.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+אם תבחרו רק לנסות, לא ייגעו באף דיסק.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+מהתקליטור מותקנת מערכת התקליטור, ללא Firefox ו־Wine.
+
+Scegli il disco
+בחרו את הדיסק
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+בדיסקים עם מקום פנוי אפשר להתקין לצד מה שכבר שם.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+כל מה שבדיסק שתבחרו יימחק.
+
+Non trovo dischi su cui installare justOS
+לא נמצא דיסק להתקנת justOS
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+הדיסק שממנו פועל justOS ‏({}) אינו מוצג כאן. חברו דיסק אחר: הוא יופיע מעצמו.
+
+{} dischi: scorri per vederli tutti
+{} דיסקים: גללו כדי לראות את כולם
+
+Come installare justOS?
+איך להתקין את justOS?
+
+Sul disco «{}» · {} · {}
+על הדיסק “{}” · {} · {}
+
+Accanto a quello che c'è
+לצד מה שכבר שם
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+דבר לא נמחק: justOS נכנס ל־{} הפנויים בדיסק. בהדלקה בוחרים איזו מערכת להפעיל.
+
+Su tutto il disco
+על כל הדיסק
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+הדיסק {}: הכול יימחק ורק justOS יהיה שם.
+
+Consigliato
+מומלץ
+
+Cancellare questo disco?
+למחוק דיסק זה?
+
+Questo disco {}.
+דיסק זה {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS נכנס ל־{} של שטח פנוי בדיסק, במחיצה משלו: מה שכבר שם לא ייפגע. בהפעלה מחדש נפתח justOS; לאחר מכן המחשב מופעל כרגיל, ואת justOS בוחרים מתפריט האתחול (F12,‏ F11 או Esc מיד אחרי ההדלקה).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+אם תמשיכו, כל מה שבדיסק זה יימחק לצמיתות: קבצים, תמונות, תוכניות ומערכות הפעלה אחרות. לא ניתן לשחזר זאת.
+
+su «{}» · {}
+על “{}” · {}
+
+Passo {} di {}
+שלב {} מתוך {}
+
+Lo sapevi?
+הידעתם?
+
+Non spegnere il computer e non togliere {}.
+אל תכבו את המחשב ואל תוציאו את {}.
+
+justOS è installato
+justOS הותקן
+
+il disco
+הדיסק
+
+Togli {} e riavvia: si aprirà justOS.
+הוציאו את {} והפעילו מחדש: justOS ייפתח.
+
+Togli {} e riavvia: il computer partirà da {}.
+הוציאו את {} והפעילו מחדש: המחשב יופעל מתוך {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+לאחר מכן המחשב מופעל כרגיל: כדי להפעיל את justOS בחרו אותו בתפריט האתחול, שנפתח בדרך כלל בלחיצה על F12,‏ F11 או Esc מיד אחרי ההדלקה.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+אם {} מופעל שוב או ש־justOS לא נמצא, בחרו את {} בתפריט האתחול של המחשב: הוא נפתח בדרך כלל בלחיצה על F12,‏ F11 או Esc מיד אחרי ההדלקה.
+
+L'installazione non è riuscita
+ההתקנה נכשלה
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+מה שהיה בדיסק לא נפגע. אפשר לנסות שוב.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+הדיסק {} נכתב חלקית: מה שהיה בו אבד ובמצבו הנוכחי הוא לא יופעל. אפשר לנסות שוב.
+
+Sul disco non è stato scritto niente: è com'era prima.
+דבר לא נכתב לדיסק: הוא כפי שהיה קודם.
+
+Cancella e installa
+מחיקה והתקנה
+
+Avanti
+הבא
+
+Prova senza installare
+ניסיון ללא התקנה
+
+Continua a provare
+להמשיך לנסות
+
+Preparo il disco
+מכין את הדיסק
+
+Copio il sistema
+מעתיק את המערכת
+
+Copio le applicazioni
+מעתיק את היישומים
+
+Verifico la copia
+מאמת את ההעתקה
+
+Ultimi ritocchi
+נגיעות אחרונות
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: לא ניתן לקרוא את מגזר {} (שגיאה {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: לא ניתן לכתוב את מגזר {} (שגיאה {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: הדיסק לא מאשר את הכתיבה (שגיאה {})
+
+è vuoto
+ריק
+
+contiene dati che justOS non riconosce
+מכיל נתונים ש־justOS לא מזהה
+
+Windows (cifrato con BitLocker)
+Windows (מוצפן עם BitLocker)
+
+dati di justOS («{}»)
+נתונים של justOS ‏(“{}”)
+
+dati che justOS non riconosce
+נתונים ש־justOS לא מזהה
+
+contiene solo una partizione di avvio
+מכיל רק מחיצת אתחול
+
+protetto da scrittura
+מוגן מפני כתיבה
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+מגזרים של {} בתים: כרגע justOS מותקן רק על דיסקים עם מגזרים של 512 בתים
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS ישתמש ב־2.2 TB הראשונים מתוך {} של הדיסק
+
+Disco senza nome
+דיסק ללא שם
+
+l'immagine del sistema non ha un'intestazione valida
+לתמונת המערכת אין כותרת תקפה
+
+l'immagine del sistema è danneggiata
+תמונת המערכת פגומה
+
+manca {}, che serve all'avvio sicuro
+חסר {}, שנדרש לאתחול מאובטח
+
+i caricatori del disco di avvio non sono validi
+טועני האתחול של דיסק האתחול אינם תקפים
+
+il disco di avvio non ha il caricatore BIOS di justOS
+בדיסק האתחול אין טוען ה־BIOS של justOS
+
+la partizione di avvio finisce prima
+מחיצת האתחול מסתיימת מוקדם מדי
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{} חסר: עותק זה של justOS לא יכול להתקין את עצמו
+
+{}: i caricatori non sono validi
+{}: טועני האתחול אינם תקפים
+
+il caricatore UEFI non è valido
+טוען ה־UEFI אינו תקף
+
+un'installazione è già in corso
+התקנה כבר פועלת
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} אינו דיסק שאפשר להתקין עליו את justOS (הדיסק של המערכת הפועלת אף פעם אינו כזה)
+
+{} non si può usare: {}
+לא ניתן להשתמש ב־{}: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: הדיסק קטן מדי: נדרשים לפחות {}
+
+la partizione di avvio non ha posto
+אין מקום במחיצת האתחול
+
+non riesco a staccare il volume {}: dal disco: {}
+לא ניתן לנתק את הכרך {}: מהדיסק: {}
+
+inizio del disco
+תחילת הדיסק
+
+il disco è troppo piccolo
+הדיסק קטן מדי
+
+partizione di avvio
+מחיצת אתחול
+
+controllo della partizione di avvio
+בודק את מחיצת האתחול
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+טוען ה־BIOS שנקרא בחזרה לא תואם: יש בעיות בדיסק
+
+volume di sistema
+כרך מערכת
+
+il volume scritto non si rilegge
+לא ניתן לקרוא בחזרה את הכרך שנכתב
+
+{}: riletto non è una cartella
+{}: בקריאה חוזרת זו לא תיקייה
+
+{}: il collegamento riletto non corrisponde
+{}: הקישור שנקרא בחזרה לא תואם
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: הקובץ שנקרא בחזרה מהדיסק לא תואם: יש בעיות בדיסק
+
+controllo del volume
+בודק את הכרך
+
+il controllo del volume scritto ha trovato {} problemi
+בדיקת הכרך שנכתב מצאה {} בעיות
+
+non riesco ad avviare l'installazione
+לא ניתן להתחיל את ההתקנה
+
+il disco di avvio non ha la partizione EFI
+בדיסק האתחול אין מחיצת EFI
+
+la partizione EFI esce dal disco
+מחיצת ה־EFI חורגת מהדיסק
+
+nella partizione EFI manca {}
+{} חסר במחיצת ה־EFI
+
+{} non è valido
+{} אינו תקף
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+טבלת המחיצות (GPT) של הדיסק אינה שלמה: היא לא תשתנה
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+עותק הגיבוי של ה־GPT לא תואם: תקנו אותו תחילה עם Windows (או תוכנת מחיצות)
+
+la GPT riletta non corrisponde: il disco ha problemi
+ה־GPT שנקרא בחזרה לא תואם: יש בעיות בדיסק
+
+il disco è protetto da scrittura
+הדיסק מוגן מפני כתיבה
+
+il disco ha settori da {} byte
+בדיסק יש מגזרים של {} בתים
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+בדיסק אין מחיצת EFI: מה שעליו לא מופעל במצב UEFI
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+אין שטח פנוי בדיסק: פנו מקום על ידי כיווץ מחיצה (ב־Windows: ניהול דיסקים, “כווץ אמצעי אחסון”)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+השטח הפנוי בדיסק הוא {}, נדרשים לפחות {}: פנו מקום על ידי כיווץ מחיצה (ב־Windows: ניהול דיסקים, “כווץ אמצעי אחסון”)
+
+{} non è un disco su cui installare justOS
+{} אינו דיסק שאפשר להתקין עליו את justOS
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+קוד האישור של {} אינו {}: הדיסק השתנה או שהקוד שגוי
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS הופעל במצב BIOS: הפעילו מחדש ובחרו ברשומת ה־UEFI של התקן ה־USB
+
+la partizione EFI è sparita
+מחיצת ה־EFI נעלמה
+
+la partizione EFI supera il limite LBA a 32 bit
+מחיצת ה־EFI חורגת ממגבלת LBA של 32 סיביות
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: במחיצת ה־EFI יש {} פנויים, נדרשים כ־{}
+
+la GPT del disco non ha più posti per una partizione
+ב־GPT של הדיסק אין עוד מקום למחיצה
+
+lo spazio libero esce dal disco
+השטח הפנוי חורג מהדיסק
+
+controllo della partizione EFI
+בודק את מחיצת ה־EFI
+
+{} non si ritrova nella partizione EFI
+{} לא נמצא שוב במחיצת ה־EFI
+
+{}: la dimensione riletta non corrisponde
+{}: הגודל שנקרא בחזרה לא תואם
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+טוען ה־UEFI שנקרא בחזרה לא תואם: יש בעיות בדיסק
+
+{} riletto non corrisponde: il disco ha problemi
+{} שנקרא בחזרה לא תואם: יש בעיות בדיסק
+
+i caricatori BIOS riletti non corrispondono
+טועני ה־BIOS שנקראו בחזרה לא תואמים
+
+BOOT.CTL riletto non corrisponde
+BOOT.CTL שנקרא בחזרה לא תואם
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+חריץ מערכת שנקרא בחזרה לא תואם: יש בעיות בדיסק
+
+tabella delle partizioni
+טבלת מחיצות
+
+l'MBR riletto non corrisponde: il disco ha problemi
+ה־MBR שנקרא בחזרה לא תואם: יש בעיות בדיסק
+
+voce di avvio
+רשומת אתחול
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS הותקן, אבל הקושחה לא קיבלה את רשומת האתחול ({}): הפעילו אותו מתפריט האתחול של המחשב בבחירת הקובץ {}
+
+il disco «{}» è stato scollegato durante l'installazione
+הדיסק “{}” נותק במהלך ההתקנה
+
+{}: non è un nome 8.3
+{}: אינו שם 8.3
+
+la partizione di avvio è piena
+מחיצת האתחול מלאה
+
+una partizione di avvio di {} MiB non può essere FAT16
+מחיצת אתחול של {} MiB לא יכולה להיות FAT16
+
+troppi file nella partizione di avvio
+יותר מדי קבצים במחיצת האתחול
+
+la partizione di avvio non è FAT
+מחיצת האתחול אינה FAT
+
+la partizione di avvio non è FAT16
+מחיצת האתחול אינה FAT16
+
+la FAT della partizione di avvio gira in tondo
+ה־FAT של מחיצת האתחול מסתובבת בלולאה
+
+la FAT della partizione di avvio è danneggiata
+ה־FAT של מחיצת האתחול פגומה
+
+un file della partizione di avvio ha meno dati della sua dimensione
+בקובץ במחיצת האתחול יש פחות נתונים מגודלו
+
+{} non c'è nella partizione di avvio
+{} אינו במחיצת האתחול
+
+{} è una cartella
+{} היא תיקייה
+
+{}: non è un nome breve FAT
+{}: אינו שם FAT קצר
+
+la partizione EFI non è FAT32
+מחיצת ה־EFI אינה FAT32
+
+la partizione EFI ha settori da {} byte
+במחיצת ה־EFI יש מגזרים של {} בתים
+
+la partizione EFI ha un settore di avvio non valido
+במחיצת ה־EFI יש מגזר אתחול לא חוקי
+
+la partizione EFI ha una catena di cluster che gira in tondo
+במחיצת ה־EFI יש שרשרת אשכולות בלולאה
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+במחיצת ה־EFI אין מספיק שטח פנוי רציף
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} כבר קיים במחיצת ה־EFI, אבל אינו תיקייה
+
+{} c'è già nella partizione EFI
+{} כבר קיים במחיצת ה־EFI
+
+la partizione EFI ha cartelle troppo annidate
+במחיצת ה־EFI יש תיקיות מקוננות עמוק מדי
+
+{}: errore del disco ({})
+{}: שגיאת דיסק ({})
+
+non c'è il volume di sistema
+אין כרך מערכת
+
+il disco di sistema non c'è
+דיסק המערכת חסר
+
+il disco di sistema non ha settori da 512 byte
+בדיסק המערכת אין מגזרים של 512 בתים
+
+il disco di sistema non ha gli slot di justOS
+בדיסק המערכת אין החריצים של justOS
+
+BOOT.CTL è danneggiato
+BOOT.CTL פגום
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL לא תואם לדיסק
+
+questo sistema non è partito da uno slot
+מערכת זו לא הופעלה מחריץ
+
+lo slot in uso non ha un'intestazione valida
+לחריץ שבשימוש אין כותרת תקפה
+
+lo slot in uso è più grande del suo spazio
+החריץ שבשימוש גדול מהמקום שלו
+
+lo slot in uso è danneggiato sul disco
+החריץ שבשימוש פגום בדיסק
+
+sto già cambiando gli slot di sistema
+חריצי המערכת כבר בשינוי
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+מערכת זו לא הופעלה מחריץ (תקליטור, או דיסק ללא חריצים)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+גרסה זו עדיין בניסיון: נסו שוב בעוד כמה שניות
+
+non è un'immagine di sistema di justOS
+אינה תמונת מערכת של justOS
+
+l'immagine di sistema è troncata
+תמונת המערכת קטועה
+
+l'immagine di sistema è danneggiata
+תמונת המערכת פגומה
+
+l'immagine ({}) non entra nello slot ({})
+התמונה ({}) לא נכנסת בחריץ ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+החריץ שנקרא בחזרה מהדיסק לא תואם: יש בעיות בדיסק
+
+l'intestazione dello slot non si rilegge
+לא ניתן לקרוא בחזרה את כותרת החריץ
+
+non c'è nessun cambio in attesa
+אין שינוי ממתין
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+גרסה זו עדיין בניסיון: אם היא לא פועלת, justOS חוזר אחורה מעצמו
+
+nell'altro slot non c'è una versione che ha funzionato
+בחריץ השני אין גרסה שפעלה
+
+La nuova versione non è partita: justOS è tornato alla {}.
+הגרסה החדשה לא הופעלה: justOS חזר ל־{}.
+
+Scegli la tastiera
+בחרו את המקלדת
+
+Potrai cambiarla dopo nelle Impostazioni.
+אפשר לשנות זאת אחר כך בהגדרות.
+
+justOS cerca da solo la rete.
+justOS מחפש את הרשת בעצמו.
+
+Il tuo account
+החשבון שלכם
+
+Il nome compare sulla scrivania. La password è facoltativa.
+השם מופיע על שולחן העבודה. הסיסמה אופציונלית.
+
+Così il computer si chiama in casa e in rete.
+כך נקרא המחשב בבית וברשת.
+
+Controlla che l'orologio sia giusto.
+בדקו שהשעון מדויק.
+
+Privacy e aggiornamenti
+פרטיות ועדכונים
+
+Decidi che cosa può fare da solo.
+החליטו מה הוא יכול לעשות בעצמו.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+ערכת נושא, גודל, סרגל וטפט: אפשר לשנות אותם גם אחר כך.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+התאימו את הטלפון: קבצים, התראות ושיחות במחשב.
+
+Scegli i profili
+בחרו פרופילים
+
+Anche più d'uno: i programmi si installano da soli.
+אפשר יותר מאחד: התוכניות מותקנות מעצמן.
+
+Aggiornamenti automatici
+עדכונים אוטומטיים
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+אפליקציות מתעדכנות מעצמן, בלי לשאול בכל פעם.
+
+Un breve suono quando appare la scrivania.
+צליל קצר כשמופיע שולחן העבודה.
+
+Widget sulla scrivania
+ווידג'טים על שולחן העבודה
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+ברכה, לוח שנה ומערכת; סדרו אותם מתפריט שולחן העבודה.
+
+Password debole: più lunga è meglio
+סיסמה חלשה: ארוכה יותר עדיף
+
+Password discreta
+סיסמה סבירה
+
+Password buona
+סיסמה טובה
+
+Nessuna risposta: il cavo è collegato?
+אין תשובה: האם הכבל מחובר?
+
+Cerco la rete…
+מחפש את הרשת…
+
+Iniziamo
+בואו נתחיל
+
+Inizia
+התחלה
+
+Continua senza rete
+להמשיך ללא רשת
+
+Salta
+דילוג
+
+Prepariamo il computer in pochi passi.
+נגדיר את המחשב בכמה צעדים.
+
+Ci vuole meno di un minuto.
+זה לוקח פחות מדקה.
+
+Layout italiano
+פריסה איטלקית
+
+Prova a scrivere qui
+נסו להקליד כאן
+
+Scrivi qualcosa
+הקלידו משהו
+
+Ripeti la password
+חזרו על הסיסמה
+
+Senza password: chiunque può aprire il computer.
+ללא סיסמה: כל אחד יכול לפתוח את המחשב.
+
+Le password non coincidono.
+הסיסמאות אינן תואמות.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+אותיות ללא סימנים דיאקריטיים, ספרות ומקפים. הנתב, מחשבים אחרים ותוכניות Linux רואים אותו.
+
+Anno
+שנה
+
+Ore
+שעות
+
+Minuti
+דקות
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+בדקו את השעה: אם היא שגויה, תקנו אותה עם + ו־-. אפשר לשנות את אזור הזמן בהגדרות.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+אפליקציות מה־Store רואות רק את התיקייה שלהן: הן מבקשות רשות כשהן צריכות יותר (הגדרות, פרטיות).
+
+Tutto pronto, {}!
+הכול מוכן, {}!
+
+Dispositivo
+מכשיר
+
+Impostata
+הוגדרה
+
+Nessuna rete
+אין רשת
+
+Telefono
+טלפון
+
+Non abbinato
+לא מותאם
+
+Profili
+פרופילים
+
+Normali
+רגילים
+
+Resta in basso; le finestre si fermano sopra di lei.
+נשאר בתחתית; חלונות נעצרים מעליו.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+זז הצידה מתחת לחלון: חוזר כשהמצביע בתחתית.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+הטלפון מחפש את המחשב ברשת הביתית: חברו את הכבל, ואז חזרו לכאן.
+
+Scrivi questo codice su «{}»
+הזינו את הקוד הזה ב־“{}”
+
+Così il telefono sa che è proprio questo computer.
+כך הטלפון יודע שזה באמת מחשב זה.
+
+File, notifiche e chiamate del telefono arrivano qui.
+הקבצים, ההתראות והשיחות של הטלפון מגיעים לכאן.
+
+Apri JustOS Link sul telefono
+פתחו את JustOS Link בטלפון
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+הקישו על “{}” ברשימת המחשבים: קוד יופיע כאן.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+אפשר לעשות זאת גם אחר כך, מההגדרות.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+הפרופילים לא נמצאו בדיסק: קיימת רק מערכת הבסיס.
+
+Sempre incluso
+כלול תמיד
+
+Niente da scaricare: è già tutto sul computer.
+אין מה להוריד: הכול כבר במחשב.
+
+1 programma si installerà da solo, in sottofondo.
+תוכנית אחת תותקן מעצמה, ברקע.
+
+{} programmi si installeranno da soli, in sottofondo.
+{} תוכניות יותקנו מעצמן, ברקע.
+
+{} Appena c'è la rete.
+{} ברגע שיש רשת.
+
+Manca il driver, oppure il computer non ne ha una.
+מנהל ההתקן חסר, או שאין במחשב כזה.
+
+Nessuna connessione
+אין חיבור
+
+Internet funziona
+האינטרנט פועל
+
+Rete locale soltanto
+רשת מקומית בלבד
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+חברו כבל רשת, או בחרו רשת Wi-Fi בהגדרות.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+אפשר להמשיך גם ללא רשת: תוכלו לחבר אותה אחר כך.
+
+Configurazione
+הגדרה
+
+Benvenuto
+ברוכים הבאים
+
+Account
+חשבון
+
+Profilo
+פרופיל
+
+Scrivi il tuo nome.
+הזינו את שמכם.
+
+Le due password non sono uguali.
+שתי הסיסמאות אינן זהות.
+
+Dai un nome al computer.
+תנו שם למחשב.
+
+Profili pronti
+הפרופילים מוכנים
+
+Un programma non si è installato
+תוכנית אחת לא הותקנה
+
+{} programmi non si sono installati
+{} תוכניות לא הותקנו
+
+Installo {} di {}
+מתקין {} מתוך {}
+
+In attesa: {} di {}
+בהמתנה: {} מתוך {}
+
+manca il segno =
+חסר הסימן =
+
+order non è un numero
+order אינו מספר
+
+nome di pacchetto non valido: {}
+שם חבילה לא חוקי: {}
+
+id {} già usato
+id {} כבר בשימוש
+
+serve un solo profilo con required=yes
+נדרש בדיוק פרופיל אחד עם required=yes
+
+Ricerca della rete…
+מחפש את הרשת…
+
+Verifica della password…
+בודק את הסיסמה…
+
+nome di rete non valido
+שם רשת לא חוקי
+
+rete non trovata
+הרשת לא נמצאה
+
+serve la password
+נדרשת סיסמה
+
+tipo di rete non supportato
+סוג רשת לא נתמך
+
+rifiutato dal router (stato {})
+נדחה על ידי הנתב (מצב {})
+
+la scheda Wi-Fi si è fermata
+כרטיס ה־Wi-Fi הפסיק לפעול
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi כובה עם מקש המחשב
+
+il router non risponde
+הנתב לא מגיב
+
+disconnesso dal router (motivo {})
+נותק על ידי הנתב (סיבה {})
+
+il certificato del server non è quello atteso
+אישור השרת אינו האישור הצפוי
+
+il server di autenticazione non risponde come dovrebbe
+שרת האימות לא מגיב כשורה
+
+un altro dispositivo audio è già collegato
+התקן שמע אחר כבר מחובר
+
+il dispositivo non riceve audio (A2DP)
+ההתקן לא מקבל שמע (A2DP)
+
+il dispositivo non apre lo stream audio
+ההתקן לא פותח את זרם השמע
+
+il dispositivo non elenca i suoi stream (codice {})
+ההתקן לא מציג את הזרמים שלו (קוד {})
+
+il dispositivo non apre lo stream (codice {})
+ההתקן לא פותח את הזרם (קוד {})
+
+il controller non si collega (codice {})
+הבקר לא מתחבר (קוד {})
+
+il dispositivo non risponde: è acceso e vicino?
+ההתקן לא מגיב: האם הוא פועל וקרוב?
+
+collegamento non riuscito (codice {})
+החיבור נכשל (קוד {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+המפתח נדחה: יש להתאים את ההתקן מחדש
+
+associazione non riuscita (codice {})
+ההתאמה נכשלה (קוד {})
+
+il dispositivo si è scollegato
+ההתקן התנתק
+
+cifratura non riuscita
+ההצפנה נכשלה
+
+il dispositivo non ha il servizio HID
+להתקן אין שירות HID
+
+manca la mappa dei report HID
+מפת דוחות ה־HID חסרה
+
+mappa dei report illeggibile (codice {})
+מפת דוחות לא קריאה (קוד {})
+
+il dispositivo non manda input
+ההתקן לא שולח קלט
+
+il dispositivo non apre il canale
+ההתקן לא פותח את הערוץ
+
+il dispositivo rifiuta il canale
+ההתקן מסרב לערוץ
+
+il dispositivo non configura il canale
+ההתקן לא מגדיר את הערוץ
+
+configurazione del canale rifiutata
+הגדרת הערוץ נדחתה
+
+il controller non accetta la ricerca
+הבקר לא מקבל את החיפוש
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth עסוק בפעולה אחרת
+
+Bluetooth è spento
+Bluetooth כבוי
+
+indirizzo non valido
+כתובת לא חוקית
+
+dispositivo non trovato: cercalo prima
+ההתקן לא נמצא: חפשו אותו תחילה
+
+dispositivo non associato
+ההתקן לא מותאם
+
+il dispositivo non risponde
+ההתקן לא מגיב
+
+il dispositivo non vuole associarsi
+ההתקן לא רוצה להתאים
+
+conferma non valida
+אישור לא חוקי
+
+il dispositivo non regge la sicurezza richiesta
+ההתקן לא תומך באבטחה הנדרשת
+
+il dispositivo ha già troppe associazioni
+להתקן כבר יש יותר מדי התאמות
+
+i numeri non coincidono
+המספרים אינם תואמים
+
+la crittografia non funziona su questo sistema
+ההצפנה לא פועלת במערכת זו
+
+chiave pubblica non valida
+מפתח ציבורי לא חוקי
+
+verifica della chiave non riuscita
+אימות המפתח נכשל
+
+il dispositivo non dà una chiave
+ההתקן לא נותן מפתח
+
+cifratura non riuscita (codice {})
+ההצפנה נכשלה (קוד {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+אין מפתח: יש להתאים את ההתקן מחדש
+
+Password
+סיסמה
+
+Router
+נתב
+
+Monitor
+מסך
+
+Privacy
+פרטיות
+
+Emoji
+אמוג'י
+
+Bus
+אפיק
+
+Audio
+שמע
+
+Thread
+תהליכונים
+
+Shell
+Shell
+
+Link
+Link
+
+Scorciatoie da tastiera
+קיצורי מקשים
+
+Mac
+Mac
+
+richiesta sconosciuta
+בקשה לא ידועה
+
+scarico {}%
+מוריד {}%
+
+{}: solo indirizzi http e https
+{}: רק כתובות http ו־https
+
+archivio sconosciuto
+ארכיון לא ידוע
+
+nessuno stream SBC libero sul dispositivo
+אין בהתקן זרם SBC פנוי
+
+configurazione audio rifiutata (codice {})
+הגדרת השמע נדחתה (קוד {})
+
+collegamento audio perso
+חיבור השמע אבד
+
+Cuffie Bluetooth
+אוזניות Bluetooth
+
+autenticazione rifiutata (codice {})
+האימות נדחה (קוד {})
+
+tempo scaduto
+תם הזמן
+
+cifratura rifiutata (codice {})
+ההצפנה נדחתה (קוד {})
+
+collegamento perso
+החיבור אבד
+
+tastiera e mouse
+מקלדת ועכבר
+
+cuffie o cassa
+אוזניות או רמקול
+
+nessun adattatore Bluetooth
+אין מתאם Bluetooth
+
+risposta inattesa ({})
+תשובה לא צפויה ({})
+
+codice sbagliato
+קוד שגוי
+
+associazione rifiutata (codice {})
+ההתאמה נדחתה (קוד {})
+
+chiave troppo corta
+מפתח קצר מדי
+
+associazione annullata
+ההתאמה בוטלה
+
+cifratura: tempo scaduto
+הצפנה: תם הזמן
+
+nessun telefono connesso
+אין טלפון מחובר
+
+{} inviato
+{} נשלח
+
+{} ({} libera)
+{} ({} פנויים)
+
+Batteria {}%{}
+סוללה {}%{}
+
+, collegata
+, מחוברת
+
+Attivo (UEFI Secure Boot)
+פועל (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nמכשיר: {}\n
+
+senza driver
+ללא מנהל התקן
+
+Versione {}
+גרסה {}
+
+Dispositivo: {}
+מכשיר: {}
+
+ · sola lettura
+ · לקריאה בלבד
+
+{} dispositivi, 1 senza driver
+{} התקנים, אחד ללא מנהל התקן
+
+{} dispositivi, {} senza driver
+{} התקנים, {} ללא מנהל התקן
+
+Nessun driver: {}
+ללא מנהל התקן: {}
+
+Driver: {}
+מנהל התקן: {}
+
+Controllo…
+בודק…
+
+Installa {}
+התקנת {}
+
+Scarico… {}%
+מוריד… {}%
+
+Installo… {}%
+מתקין… {}%
+
+justOS {}, funzionante
+justOS {}, פועל
+
+Associare {}?
+להתאים את {}?
+
+I calcoli fatti compaiono qui:
+החישובים שלכם מופיעים כאן:
+
+Aggiungi (M+)
+הוספה (M+)
+
+Sottrai (M−)
+חיסור (M−)
+
+Richiama (MR)
+שליפה (MR)
+
+Santo Stefano
+יום סטפנוס הקדוש
+
+{} alle {}
+{} בשעה {}
+
+altri {}
+עוד {}
+
+stessa ora
+אותה שעה
+
+tra {} min
+בעוד {} דק'
+
+tra {} h
+בעוד {} שע'
+
+tra {} h {} min
+בעוד {} שע' {} דק'
+
+Qui · {}
+כאן · {}
+
+Posticipa ({} min)
+נודניק ({} דק')
+
+Fermo · {} giri
+נעצר · {} הקפות
+
+I giri compaiono qui (L o Invio mentre corre).
+ההקפות מופיעות כאן (L או Enter בזמן ריצה).
+
+Giro {}
+הקפה {}
+
+Suona alle {}:{}
+יצלצל בשעה {}:{}
+
+Scegli quanto e premi Avvia
+בחרו כמה זמן ולחצו על התחלה
+
+Altro: 7:30, 90 o 1:15:00
+אחר: 7:30, 90 או 1:15:00
+
+nessuna rete
+אין רשת
+
+ · batteria {}%{}
+ · סוללה {}%{}
+
+{} (aggiornato)
+{} (עודכן)
+
+Configuro…
+מגדיר…
+
+Leggo i pacchetti…
+קורא את החבילות…
+
+altri pacchetti
+חבילות אחרות
+
+Memoria insufficiente.
+אין מספיק זיכרון.
+
+Preparo…
+מכין…
+
+Installare «{}»?
+להתקין את “{}”?
+
+Versione {} · occupa {}
+גרסה {} · תופסת {}
+
+Rimovibile (USB)
+נשלף (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · מחיצות: {}
+
+{}: espulso, puoi scollegarlo
+{}: הוצא, אפשר לנתק אותו
+
+Documento PDF
+מסמך PDF
+
+Programma Windows
+תוכנית Windows
+
+Pacchetto Debian
+חבילת Debian
+
+Invio apre · Spazio chiude
+Enter פותח · רווח סוגר
+
+Cerco…
+מחפש…
+
+{} trovati…
+{} נמצאו…
+
+1 risultato
+תוצאה אחת
+
+{} risultati
+{} תוצאות
+
+1 elemento
+פריט אחד
+
+{} elementi
+{} פריטים
+
+Installazione finita.
+ההתקנה הסתיימה.
+
+{} app · {} programmi
+{} אפליקציות · {} תוכניות
+
+{} app aperte · {} programmi · {} thread
+{} אפליקציות פתוחות · {} תוכניות · {} תהליכונים
+
+1 disco
+דיסק אחד
+
+{} dischi
+{} דיסקים
+
+Terminare «{}»?
+לסיים את “{}”?
+
+1 minuto
+דקה אחת
+
+{} ore e {} minuti
+{} שעות ו־{} דקות
+
+{} minuti
+{} דקות
+
+Nessun brano contiene «{}».
+אף שיר לא מכיל “{}”.
+
+Ultimi 7 giorni
+7 הימים האחרונים
+
+Ultimi 30 giorni
+30 הימים האחרונים
+
+Nessuna nota contiene «{}».
+אף פתק לא מכיל “{}”.
+
+Salvataggio…
+שומר…
+
+Eliminare «{}»?
+למחוק את “{}”?
+
+Salvato: {}
+נשמר: {}
+
+ — modificato
+ — נערך
+
+{} × {} pixel
+{} × {} פיקסלים
+
+Aggiunta alle Preferite
+נוספה למועדפות
+
+Tolta dalle Preferite
+הוסרה מהמועדפות
+
+1 foto
+תמונה אחת
+
+{} foto
+{} תמונות
+
+Immagine {}
+תמונה {}
+
+Indirizzo IP
+כתובת IP
+
+Rete e Wi-Fi
+רשת ו־Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+לא נמצא מתאם Wi-Fi.
+
+Connessa · {}
+מחוברת · {}
+
+{} · conosciuta
+{} · מוכרת
+
+Nessuna scheda audio trovata.
+לא נמצא כרטיס קול.
+
+Scarico justOS {}
+מוריד את justOS {}
+
+Installo justOS {}
+מתקין את justOS {}
+
+Nessun adattatore Bluetooth trovato.
+לא נמצא מתאם Bluetooth.
+
+Nessun dispositivo.
+אין מכשירים.
+
+Quelli associati e quelli trovati compaiono qui.
+מכשירים מותאמים ומכשירים שהתגלו מופיעים כאן.
+
+Nessuna app l'ha chiesto.
+אף אפליקציה לא ביקשה זאת.
+
+Monitor {}
+מסך {}
+
+Spengo…
+מכבה…
+
+Accendo…
+מפעיל…
+
+Trovati {} dispositivi
+נמצאו {} מכשירים
+
+Associo…
+מתאים…
+
+Collego…
+מתחבר…
+
+Scollego…
+מתנתק…
+
+Dimentico…
+שוכח…
+
+Nessuna impostazione trovata.
+לא נמצאו הגדרות.
+
+1 completato
+אחת הושלמה
+
+{} completati
+{} הושלמו
+
+Tra 7 giorni
+בעוד 7 ימים
+
+Processore, memoria, versione
+מעבד, זיכרון, גרסה
+
+oggi alle {}:{}
+היום בשעה {}:{}
+
+{}/{} alle {}:{}
+{}/{} בשעה {}:{}
+
+{} installata
+{} הותקנה
+
+Ultimo controllo: {}
+נבדק לאחרונה: {}
+
+Versione {} (prima {})
+גרסה {} (קודם {})
+
+Scarico…
+מוריד…
+
+{} rimossa
+{} הוסרה
+
+Ultima versione {}
+הגרסה האחרונה {}
+
+Vuoi installarla?
+להתקין אותה?
+
+justOS e justScript
+justOS ו־justScript
+
+Scrivi qui…
+הקלידו כאן…
+
+Senza titolo.txt
+ללא כותרת.txt
+
+1 sostituzione
+החלפה אחת
+
+{} sostituzioni
+{} החלפות
+
+{} trovati
+{} נמצאו
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+שורה {}, עמודה {} · {} {} · {} {} · {} {}
+
+Trova…
+חיפוש…
+
+Sostituisci…
+החלפה…
+
+{} — modificato
+{} — נערך
+
+Immagine PNG
+תמונת PNG
+
+Immagine JPEG
+תמונת JPEG
+
+Immagine GIF
+תמונת GIF
+
+Immagine QOI
+תמונת QOI
+
+{} × {} pixel · 
+{} × {} פיקסלים · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+מנהל המשימות (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+היסטוריית לוח ההעתקה (Win+V)
+
+Programmi .exe
+תוכניות .exe
+
+Dischi NTFS e chiavette
+דיסקים והתקני USB בפורמט NTFS
+
+sito web
+אתר
+
+memoria insufficiente
+אין מספיק זיכרון
+
+circa 1 minuto
+בערך דקה
+
+circa {} minuti
+בערך {} דקות
+
+1 elemento eliminato.
+פריט אחד נמחק.
+
+{} elementi eliminati.
+{} פריטים נמחקו.
+
+Modifica i widget…
+עריכת ווידג'טים…
+
+Just+Sinistra, Destra
+Just+שמאלה, ימינה
+
+Ingrandisci, ripristina
+הגדלה, שחזור
+
+Negozio…
+Store…
+
+Desktop e finestre (F3)
+שולחנות עבודה וחלונות (F3)
+
+Riavvia…
+הפעלה מחדש…
+
+Spegni…
+כיבוי…
+
+{} righe
+{} שורות
+
+Invio incolla · Canc toglie
+Enter מדביק · Del מסיר
+
+{} copiato negli appunti.
+{} הועתק ללוח ההעתקה.
+
+1 app
+אפליקציה אחת
+
+{} app
+{} אפליקציות
+
+1 notifica · {}
+התראה אחת · {}
+
+{} notifiche · {}
+{} התראות · {}
+
+PIN errato
+קוד PIN שגוי
+
+1 notifica
+התראה אחת
+
+{} notifiche
+{} התראות
+
+I miei dispositivi
+המכשירים שלי
+
+Nessun adattatore Wi-Fi
+אין מתאם Wi-Fi
+
+Nessun adattatore Bluetooth
+אין מתאם Bluetooth
+
+Aggiorno i programmi Windows
+מעדכן תוכניות Windows
+
+Preparo i programmi Windows
+מכין תוכניות Windows
+
+«{}» e altri {}
+“{}” ועוד {}
+
+Puoi riprovare ({})
+אפשר לנסות שוב ({})
+
+Annullo…
+מבטל…
+
+Ultimi ritocchi…
+נגיעות אחרונות…
+
+{} rimasti
+נותרו {}
+
+Verso {}
+אל {}
+
+Sveglia · {}
+שעון מעורר · {}
+
+Posticipa (9 min)
+נודניק (9 דק')
+
+Chiavetta · {}
+התקן USB · {}
+
+1 aggiornamento
+עדכון אחד
+
+{} aggiornamenti
+{} עדכונים
+
+Liberi {}
+{} פנויים
+
+{} espulsa
+{} הוצאה
+
+Ora puoi scollegarla.
+אפשר לנתק אותה עכשיו.
+
+Rete {}
+רשת {}
+
+{} liberi
+{} פנויים
+
+Altre {}
+עוד {}
+
+I prossimi eventi
+האירועים הקרובים
+
+dalla chiavetta USB
+מהתקן ה־USB
+
+dalla chiavetta
+מהתקן ה־USB
+
+dalla scheda
+מהכרטיס
+
+nessuna partizione
+אין מחיצות
+
+1 partizione
+מחיצה אחת
+
+{} partizioni
+{} מחיצות
+
+Mancano circa {} minuti
+נותרו בערך {} דקות
+
+scheda SD
+כרטיס SD
+
+Installa justOS sul computer
+התקנת justOS במחשב
+
+{} · {} · {} liberi
+{} · {} · {} פנויים
+
+Installare accanto?
+להתקין לצד?
+
+Installo justOS
+מתקין את justOS
+
+Installa justOS
+התקנת justOS
+
+Rete cablata {}
+רשת קווית {}
+
+Rete cablata · {}
+רשת קווית · {}
+
+Connesso · indirizzo {} (DHCP)
+מחובר · כתובת {} (DHCP)
+
+Lingua: Italiano
+שפה: איטלקית
+
+Password (facoltativa)
+סיסמה (אופציונלית)
+
+Sfondo · {}
+טפט · {}
+
+Controllo Internet…
+בודק את האינטרנט…
+
+partizione EFI
+מחיצת EFI
+
+{}: percorso vuoto
+{}: נתיב ריק
+
+swap Linux
+swap של Linux
+
+dati ({} «{}»)
+נתונים ({} “{}”)
+
+dati ({})
+נתונים ({})
+
+contiene {}
+מכיל {}
+
+contiene {} e {}
+מכיל {} ו{}
+
+troppo piccolo: servono almeno {}
+קטן מדי: נדרשים לפחות {}
+
+caricatore BIOS
+טוען BIOS
+
+Connessione…
+מתחבר…
+
+atteso {}
+צפוי {}
+
+inviarti notifiche
+לשלוח לכם התראות
+
+Disco {}:
+דיסק {}:
+
+GitHub ha risposto {}
+GitHub ענה {}
+
+riga {}: {}
+שורה {}: {}
+
+{} senza valore
+{} ללא ערך
+
+{} ripetuto
+{} חוזר
+
+order ripetuto
+order חוזר
+
+required ripetuto
+required חוזר
+
+funzione sconosciuta: {}
+פונקציה לא ידועה: {}
+
+chiave sconosciuta: {}
+מפתח לא ידוע: {}
+
+manca {}
+חסר {}
+
+password errata
+סיסמה שגויה
+
+segnale perso
+האות אבד
+
+Lingua
+שפה
+
+Menu, finestre e app di justOS
+תפריטים, חלונות ואפליקציות של justOS
+
+Lingua cambiata
+השפה שונתה
+
+\nDischi:\n
+\nדיסקים:\n
+
+\nDispositivi:\n
+\nהתקנים:\n
+
+Chiedo a GitHub l'ultima versione.
+מבקש מ־GitHub את הגרסה העדכנית.
+
+Torna a Privacy
+חזרה לפרטיות
+
+Programmi Linux e Windows dai progetti open source
+תוכניות Linux ו־Windows מפרויקטים בקוד פתוח
+
+Just+Spazio
+Just+Space
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} בתים
+
+required vale yes o no
+required חייב להיות yes או no
+
+Salvata in Immagini › Rullino
+נשמרה בתמונות › סרט צילום
+
+In corso · {} giri
+פועל · {} הקפות
+
+ in carica
+ בטעינה
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+שימו תמונות (PNG, JPEG, GIF, QOI) בתמונות, בשולחן העבודה או בהורדות.
+
+In rete: {}
+ברשת: {}
+
+Salvata in Musica › Registrazioni
+נשמר במוזיקה › הקלטות
+
+Installazione in corso…
+מתקין…
+
+Riavvia in Windows
+הפעלה מחדש אל Windows
+
+1 in pausa
+אחת מושהית
+
+In pausa · {}
+מושהות · {}
+
+in carica
+בטעינה
+
+Benvenuto in justOS
+ברוכים הבאים ל־justOS
+
+Nome in rete: {}
+שם ברשת: {}
+
+connessa
+מחוברת
+
+assente
+אין
+
+Layout tedesco
+פריסה גרמנית
+
+Condividi
+שיתוף
+
+In attesa…
+ממתין…
+
+Da accettare
+לאישור
+
+Invio…
+שולח…
+
+Inviato
+נשלח
+
+Ricevuto
+התקבל
+
+Rifiutato
+נדחה
+
+Nessuna rete: collegati a una rete per condividere
+אין רשת: התחברו לרשת כדי לשתף
+
+Visibile come
+גלוי בשם
+
+Nascosto: gli altri non vedono questo computer
+מוסתר: אחרים לא רואים מחשב זה
+
+Scegli un file, poi un dispositivo. O il contrario.
+בחרו קובץ ואז מכשיר. או להפך.
+
+Scegli file
+בחירת קובץ
+
+{} file pronti da inviare
+{} קבצים מוכנים לשליחה
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+מחפש מכשירים בקרבת מקום… פתחו את JustShare בטלפון או במחשב אחר עם justOS, באותה רשת.
+
+Computer
+מחשב
+
+Testo
+טקסט
+
+Codice {} {}
+קוד {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare ל־Android ולדפדפן: share.justapps.it
+
+vuole condividere un testo
+רוצה לשתף טקסט
+
+vuole condividere un file
+רוצה לשתף קובץ
+
+vuole condividere {} file
+רוצה לשתף {} קבצים
+
+e altri {}
+ועוד {}
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+אשרו רק אם המכשיר השני מציג את אותו קוד. קבצים נשמרים בהורדות.
+
+Rifiuta
+דחייה
+
+Accetta
+אישור
+
+VICINI
+בקרבת מקום
+
+TRASFERIMENTI
+העברות
+
+{} vuole inviarti {}
+{} רוצה לשלוח לכם {}
+
+{} da {} è in Scaricati
+{} מאת {} נמצא בהורדות
+
+{} file da {} sono in Scaricati
+{} קבצים מאת {} נמצאים בהורדות
+
+Testo da {} copiato negli appunti
+טקסט מאת {} הועתק ללוח ההעתקה
+
+annullato
+בוטל
+
+interrotto
+הופסק
+
+non raggiungibile
+לא ניתן להשגה
+
+Cambia
+שינוי
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+להחזרת Firefox:‏ deb get firefox-esr במסוף
+
+Ricevuto {} in Scaricati
+התקבל {} בהורדות
+
+Layout persiano
+פריסה פרסית
+
+Tastiera persiana
+מקלדת פרסית
+
+Tastiera inglese
+מקלדת אנגלית
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+אתם מקלידים אותיות לטיניות: Alt+Shift מחזיר לפרסית
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+אתם מקלידים פרסית: Alt+Shift עובר לאותיות לטיניות
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+בדיסק מחיצות בסגנון ישן (MBR), לא GPT
+
+altri dati
+נתונים אחרים
+
+Accanto a quello che c'è: non si può
+לצד מה שכבר שם: לא אפשרי
+
+Resta com'è: {}
+נשאר כפי שהוא: {}
+
+justOS prende {} di spazio libero
+justOS תופס {} של שטח פנוי
+
+Linux (cifrato con LUKS)
+Linux (מוצפן עם LUKS)
+
+FreeBSD o Linux (ZFS)
+FreeBSD או Linux ‏(ZFS)
+
+Converti
+המרה
+
+Azioni
+פעולות
+
+Dimezza
+הקטנה בחצי
+
+Specchia
+היפוך מראה
+
+Bianco e nero
+שחור־לבן
+
+Quadrata
+ריבועית
+
+Estrai
+חילוץ
+
+Comprimi
+דחיסה
+
+Copia percorso
+העתקת הנתיב
+
+compressa
+דחוסה
+
+ruotata
+מסובבת
+
+specchiata
+הפוכה
+
+quadrata
+ריבועית
+
+bianco e nero
+שחור־לבן
+
+dimezzata
+מוקטנת בחצי
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+הקישו Shift להמרה, Ctrl לכלים, Alt לפעולות
+
+Niente per questi file
+אין כלום לקבצים אלה
+
+Percorso copiato
+הנתיב הועתק
+
+Non c'è abbastanza memoria.
+אין מספיק זיכרון.
+
+il file non c'è più
+הקובץ כבר לא קיים
+
+{} è nel cestino.
+{} נמצא באשפה.
+
+{} elementi sono nel cestino.
+{} פריטים נמצאים באשפה.
+
+{} ha una copia accanto.
+ל־{} יש עותק לצדו.
+
+{} copie accanto agli originali.
+{} עותקים לצד המקוריים.
+
+Fatto: {}
+בוצע: {}
+
+Fatti {} file.
+נוצרו {} קבצים.
+
+l'audio non si legge
+לא ניתן לקרוא את השמע
+
+è troppo lungo per la memoria libera
+הוא ארוך מדי לזיכרון הפנוי
+
+il volume è già al massimo
+עוצמתו כבר מרבית
+
+non c'è testo da leggere
+אין טקסט לקריאה
+
+è già compatta così
+הוא כבר קטן ככל האפשר
+
+la foto è troppo grande
+התמונה גדולה מדי
+
+la foto non si legge, o è troppo grande
+לא ניתן לקרוא את התמונה, או שהיא גדולה מדי
+
+è troppo grande per la memoria libera
+הוא גדול מדי לזיכרון הפנוי
+
+ci sono troppe cartelle una dentro l'altra
+יש יותר מדי תיקיות זו בתוך זו
+
+non è un archivio che si legge, o è troppo grande
+זה לא ארכיון שניתן לקרוא, או שהוא גדול מדי
+
+Volume al massimo
+עוצמה מרבית
+
+Crea una copia
+יצירת עותק
+
+ora
+עכשיו
+
+Troppe schede aperte
+יותר מדי לשוניות פתוחות
+
+Un programma è in corso: chiudi ancora per fermarlo
+תוכנית פועלת: סגרו שוב כדי לעצור אותה
+
+Nuovo file
+קובץ חדש
+
+Serve un browser: Point è nel Negozio.
+נדרש דפדפן: Point נמצא ב־Store.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+הדביקו קישור magnet, או חפשו סרטים, מוזיקה וספרים חופשיים
+
+La ricerca non risponde.
+החיפוש לא מגיב.
+
+La ricerca risponde con l'errore {}.
+החיפוש מגיב בשגיאה {}.
+
+La ricerca non risponde: {}
+החיפוש לא מגיב: {}
+
+Cerco chi ce l'ha… · {} connessi
+מחפש למי יש את זה… · {} מחוברים
+
+Controllo i file · {}
+בודק את הקבצים · {}
+
+ · {} min
+ · {} דק'
+
+ · {} ore
+ · {} שעות
+
+Finito · {}
+הסתיים · {}
+
+Nessun download
+אין הורדות
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+הדביקו קישור magnet או פתחו קובץ .torrent: הקבצים נשמרים בהורדות.
+
+Libro
+ספר
+
+Programma
+תוכנית
+
+Scarica
+הורדה
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+החיפוש מתבצע ב־Internet Archive, ספרייה של יצירות חופשיות.
+
+Apri Scaricati
+פתיחת ההורדות
+
+Torna ai download
+חזרה להורדות
+
+Dall'Internet Archive: materiale libero, per nome.
+מתוך Internet Archive: יצירות חופשיות, לפי שם.
+
+Scarica solo ciò che hai il diritto di avere.
+הורידו רק מה שיש לכם זכות להחזיק.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point הוא הדפדפן של justOS: קל וללא פרסומות. Firefox נמצא ב־Store.
+
+Il browser completo, per i siti che chiedono JavaScript.
+הדפדפן המלא, לאתרים שזקוקים ל־JavaScript.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR פותח כל אתר: וידאו, דואר, בנק. הוא כבד יותר מ־Point, הדפדפן של justOS: השתמשו בו לאתרים ש־Point לא מצליח להציג. לפתיחת קישורים גם עם Firefox: הגדרות › אפליקציות ברירת מחדל.
+
+Apre i programmi per Windows (.exe e .msi).
+פותח תוכניות Windows ‏(.exe ו־.msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+עם Wine, לחיצה כפולה על קובץ .exe או .msi פותחת את התוכנית או את ההתקנה שלה. זה Wine של Debian, לתוכניות 64 סיביות בלבד: חלק מהתוכניות הגדולות לא מופעלות, ומשחקי תלת־ממד איטיים.
+
+Un disegno al volo, o due frecce su una schermata.
+ציור מהיר, או שני חצים על צילום מסך.
+
+Sfoglia, ordina e ritocca le foto.
+עיון, מיון וריטוש תמונות.
+
+Sviluppa le foto RAW, come Lightroom.
+פיתוח תמונות RAW, כמו Lightroom.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable מקטלג ומפתח תמונות RAW בלי לגעת במקור. הוא דורש מחשב עם 4 GB זיכרון לפחות.
+
+Lo sviluppo dei RAW, nei dettagli.
+פיתוח RAW, עד לפרטים.
+
+Sceglie un colore e ne dà il codice.
+בוחרים צבע ומקבלים את הקוד שלו.
+
+Guarda, confronta e gestisce i caratteri.
+צפייה, השוואה וניהול של גופנים.
+
+Scrive documenti, leggerissimo.
+כתיבת מסמכים, קל מאוד.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord כותב מכתבים ומסמכים ופותח קובצי .doc ו־.odt, במחשבים ש־LibreOffice כבד מדי עבורם.
+
+La contabilità di casa o di una piccola impresa.
+הנהלת חשבונות של בית או עסק קטן.
+
+Le spese di casa, con grafici chiari.
+הוצאות הבית, עם תרשימים ברורים.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank רושם הכנסות והוצאות ומראה לאן הכסף הולך. הוא מייבא קובצי בנק (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+פתקים המקושרים זה לזה, כמו ויקי.
+
+Unisce, divide e riordina i PDF.
+מיזוג, פיצול וסידור מחדש של PDF.
+
+L'albero genealogico di famiglia.
+אילן היוחסין המשפחתי.
+
+La posta elettronica, veloce e leggera.
+דואר אלקטרוני, מהיר וקל.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail קורא תיבות IMAP ו־POP ונפתח ברגע, גם במחשבים ישנים.
+
+Le notizie dei siti che segui (RSS).
+חדשות מהאתרים שאתם עוקבים אחריהם (RSS).
+
+Sistema titoli e copertine della musica.
+תיקון כותרות ועטיפות של מוזיקה.
+
+Converte la musica in un altro formato.
+המרת מוזיקה לפורמט אחר.
+
+Confronta file e cartelle, fianco a fianco.
+השוואת קבצים ותיקיות, זה לצד זה.
+
+Guarda e cambia i byte di un file.
+צפייה ושינוי של הבתים בקובץ.
+
+La storia di un progetto Git, a colori.
+ההיסטוריה של פרויקט Git, בצבעים.
+
+Apre e modifica i database SQLite.
+פתיחה ועריכה של מסדי נתונים SQLite.
+
+Il sudoku, da facile a molto difficile.
+סודוקו, מקל ועד קשה מאוד.
+
+Il campo minato.
+שדה המוקשים.
+
+Il solitario con le tessere del mahjong.
+סוליטר עם אריחי מהג'ונג.
+
+Gli scacchi, contro il computer o un amico.
+שחמט, מול המחשב או חבר.
+
+I blocchi che cadono.
+הקוביות הנופלות.
+
+Il serpente che mangia e cresce.
+הנחש שאוכל וגדל.
+
+Forza quattro.
+ארבע בשורה.
+
+Il Reversi (Othello).
+Reversi ‏(Othello).
+
+Sposta i blocchi e libera quello giusto.
+הזיזו את הקוביות ושחררו את הנכונה.
+
+Svuota la tavola a gruppi di colore.
+נקו את הלוח בקבוצות צבע.
+
+Le versioni del tuo codice.
+הגרסאות של הקוד שלכם.
+
+Il linguaggio Python 3.
+שפת Python 3.
+
+JavaScript fuori dal browser, con npm.
+JavaScript מחוץ לדפדפן, עם npm.
+
+I compilatori C e C++.
+המהדרים של C ו־C++.
+
+Il linguaggio Go.
+שפת Go.
+
+Il linguaggio Rust, lo stesso di justOS.
+שפת Rust, זו של justOS.
+
+Il linguaggio Ruby.
+שפת Ruby.
+
+Il linguaggio PHP, con un piccolo server.
+שפת PHP, עם שרת קטן.
+
+Un database in un solo file.
+מסד נתונים בקובץ אחד.
+
+L'editor Vim, rifatto.
+העורך Vim, מחודש.
+
+Processi e memoria, nel Terminale.
+תהליכים וזיכרון, במסוף.
+
+Più terminali in uno.
+כמה מסופים באחד.
+
+Due cartelle affiancate, nel Terminale.
+שתי תיקיות זו לצד זו, במסוף.
+
+Apre e crea archivi 7z, zip e molti altri.
+פתיחה ויצירה של 7z,‏ zip וארכיונים רבים אחרים.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+במסוף: 7z x archive.7z פותח, 7z a new.7z folder יוצר.
+
+Copia solo ciò che è cambiato.
+העתקת מה שהשתנה בלבד.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF מהמסוף: מיזוג, פיצול, הסרת סיסמה.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+דוגמה: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+קריאת טקסט מתמונות (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+דוגמה: tesseract photo.png text -l ita כותב את מה שכתוב בתמונה אל text.txt.
+
+I dati nascosti nelle foto.
+הנתונים החבויים בתמונות.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg מציג את המצלמה, התאריך והמקום; exiftool -all= photo.jpg מסיר אותם.
+
+Scarica video e audio da molti siti.
+הורדת וידאו ושמע מאתרים רבים.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+דוגמה: yt-dlp כתובת. הורידו רק מה שיש לכם זכות להחזיק.
+
+Cosa c'è sulla tua rete.
+מה יש ברשת שלכם.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap מציג מחשבים ופורטים פתוחים. השתמשו בו רק ברשתות שלכם או ברשות.
+
+Entra in un altro computer (SSH).
+כניסה למחשב אחר (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computer פותח מסוף במחשב אחר; scp מעתיק לשם קבצים.
+
+Il tuo computer in una schermata.
+המחשב שלכם במסך אחד.
+
+La pioggia di Matrix nel Terminale.
+גשם ה־Matrix במסוף.
+
+Il browser di justOS: leggero e senza pubblicità.
+הדפדפן של justOS: קל וללא פרסומות.
+
+Crea
+יצירה
+
+Metti
+הוספה
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+גררו ווידג'ט כדי להזיז אותו על שולחן העבודה. כאן יוצרים משלכם: טקסט, ספירה לאחור, קובץ, השעה.
+
+Calendario, sistema, note e i tuoi
+לוח שנה, מערכת, פתקים ושלכם
+
+Nuovo widget
+ווידג'ט חדש
+
+Cosa mostra
+מה הוא מציג
+
+Il testo in grande
+הטקסט הגדול
+
+Il giorno: 30/6/2027
+היום: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+הקובץ: /home/Documenti/lista.txt
+
+Simbolo
+סמל
+
+Un clic apre
+לחיצה פותחת
+
+Un'app, un indirizzo o un file. Vuoto: niente
+אפליקציה, כתובת או קובץ. ריק: כלום
+
+Il widget non si può scrivere sul disco
+לא ניתן לכתוב את הווידג'ט לדיסק
+
+Vacanze
+חופשה
+
+calendario
+לוח שנה
+
+Data
+תאריך
+
+Conto alla rovescia
+ספירה לאחור
+
+File di testo
+קובץ טקסט
+
+Scrivi il testo da mostrare
+כתבו את הטקסט להצגה
+
+Scrivi una data, per esempio 30/6/2027
+כתבו תאריך, למשל 30/6/2027
+
+Questo file non c'è
+קובץ זה אינו קיים
+
+giorno che manca
+יום שנותר
+
+giorni che mancano
+ימים שנותרו
+
+giorno passato
+יום שעבר
+
+giorni passati
+ימים שעברו
+
+di memoria in uso
+מהזיכרון בשימוש
+
+liberi
+פנויים
+
+Creato da te
+נוצר על ידיכם
+
+Non c'è un'app che si chiama {}
+אין אפליקציה בשם {}
+
+dice a un SSD quali blocchi sono liberi
+מודיע ל־SSD אילו בלוקים פנויים
+
+Fa parte di justOS: non si può eliminare.
+זה חלק מ־justOS: לא ניתן להסירו.
+
+«{}» è aperta: chiudila e riprova.
+“{}” פתוחה: סגרו אותה ונסו שוב.
+
+Non disinstallata: {}
+לא הוסרה: {}
+
+Disinstallata, con {} di dati.
+הוסרה, עם {} של נתונים.
+
+Disinstallata.
+הוסרה.
+
+Si apre il suo programma di disinstallazione.
+נפתח מסיר ההתקנה שלה.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+קיצור הדרך הוסר: הקבצים שלה עדיין בכונן C:‎ של Wine.
+
+Elimina app
+מחיקת אפליקציה
+
+Spostare «{}» nel Cestino?
+להעביר את “{}” לאשפה?
+
+Spostare {} app nel Cestino?
+להעביר {} אפליקציות לאשפה?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+היא תוסר כשתרוקנו את האשפה. עד אז אפשר לשחזר אותה.
+
+Elimina anche i suoi dati
+למחוק גם את הנתונים שלה
+
+Impostazioni, salvataggi e cache
+הגדרות, שמירות ומטמונים
+
+Nessun dato trovato
+לא נמצאו נתונים
+
+Impostazioni, salvataggi e cache: {}
+הגדרות, שמירות ומטמונים: {}
+
+Questa app non è più installata.
+אפליקציה זו כבר אינה מותקנת.
+
+Conferma nella finestra che si è aperta.
+אשרו בחלון שנפתח.
+
+Rimetti a posto
+החזרה למקום
+
+Scarica con BitTorrent: link magnet e file .torrent.
+מוריד עם BitTorrent: קישורי magnet וקובצי .torrent.
+
+Per aprirlo, installa Torrent dal Negozio.
+כדי לפתוח זאת, התקינו את Torrent מה־Store.
+
+I siti vedono questo PC come
+אתרים רואים מחשב זה בתור
+
+Dal prossimo avvio del browser
+מההפעלה הבאה של הדפדפן
+
+Cerca o indirizzo
+חיפוש או כתובת
+
+Ricarica
+טעינה מחדש
+
+Segnalibro
+סימנייה
+
+Segnalibri
+סימניות
+
+Apri con un altro browser
+פתיחה בדפדפן אחר
+
+Schede
+לשוניות
+
+Chiudi scheda
+סגירת לשונית
+
+Elementi bloccati: {}
+פריטים שנחסמו: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+הרשת, קלה: פרסומות נחסמות לפני שהן נטענות.
+
+Nessun segnalibro
+אין עדיין סימניות
+
+Apri una pagina e premi la stella.
+פתחו דף ולחצו על הכוכב.
+
+Nessuna pagina visitata
+עדיין לא בוקרו דפים
+
+Cancella cronologia
+ניקוי ההיסטוריה
+
+Mostra altro
+הצגת עוד
+
+Mostra tutto
+הצגת הכול
+
+Esegue gli script delle pagine
+מריץ את הסקריפטים של הדפים
+
+JavaScript non è disponibile su questo sistema.
+JavaScript אינו זמין במערכת זו.
+
+Estensioni
+הרחבות
+
+Blocco pubblicità
+חוסם פרסומות
+
+Pubblicità, tracciamento e avvisi sui cookie
+פרסומות, מעקב והודעות עוגיות
+
+Aggiungi le tue in {}
+הוסיפו משלכם ב־{}
+
+Caricamento…
+טוען…
+
+Impossibile aprire la pagina
+לא ניתן לפתוח את הדף
+
+È un file, non una pagina.
+זה קובץ, לא דף.
+
+Salva in Scaricati
+שמירה בהורדות
+
+Salvato in Scaricati: {}
+נשמר בהורדות: {}
+
+Cerca nella pagina
+חיפוש בדף
+
+Solo il testo
+טקסט בלבד
+
+Tutta la pagina
+הצגת הדף המלא
+
+Risultati: {}
+תוצאות: {}
+
+Niente da leggere
+אין מה לקרוא
+
+Questa pagina non ha testo da leggere.
+בדף זה אין טקסט קריא.
+
+Il server ha risposto con l'errore {}.
+השרת ענה בשגיאה {}.
+
+Point non apre i link {}:
+Point לא פותח קישורי {}:
+
+Schede in alto
+לשוניות למעלה
+
+Schede di lato
+לשוניות בצד
+
+In una riga sopra la pagina, non nella barra laterale
+בשורה מעל הדף, לא בסרגל הצד
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+המחשב רואה אותו, אבל הוא לא עונה בקריאה. נסו יציאה אחרת.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+המחשב רואה אותו, אבל אין בו פורמט ש־justOS מכיר.
+
+Barra laterale
+סרגל צד
+
+Hello
+שלום
+
+giorno {} di 365
+יום {} מתוך 365
+
+Mancano
+נותרו
+
+{} giorni
+{} ימים
+
+Messaggio
+הודעה
+
+Riapri la scheda chiusa
+פתיחה מחדש של לשונית שנסגרה
+
+Salva la pagina
+שמירת הדף
+
+Trova nella pagina
+חיפוש בדף
+
+Vista lettura
+תצוגת קריאה
+
+Rimpicciolisci
+הקטנה
+
+Pagina iniziale
+דף הבית
+
+Impostazioni di Point
+הגדרות Point
+
+Ci sono già 8 schede: chiudine una.
+כבר פתוחות 8 לשוניות: סגרו אחת.
+
+Aggiunta ai segnalibri
+נוסף לסימניות
+
+Tolta dai segnalibri
+הוסר מהסימניות
+
+Niente apre questo collegamento.
+אין דבר שפותח קישור זה.
+
+Sto scaricando…
+מוריד…
+
+Non scaricato: errore {}
+לא הורד: שגיאה {}
+
+Non scaricato: {}
+לא הורד: {}
+
+In Scaricati:
+בהורדות:
+
+Dati dei siti cancellati
+נתוני האתרים נמחקו
+
+Copia l'indirizzo del collegamento
+העתקת כתובת הקישור
+
+Scarica il collegamento
+הורדת הקישור
+
+Apri l'immagine
+פתיחת התמונה
+
+Salva l'immagine
+שמירת התמונה
+
+Cerca il testo sul web
+חיפוש הטקסט ברשת
+
+Cerca o scrivi un indirizzo
+חפשו או הזינו כתובת
+
+Point non ha il permesso di usare la rete.
+ל־Point אין הרשאה להשתמש ברשת.
+
+Il server non ha risposto in tempo.
+השרת לא ענה בזמן.
+
+Il server non si raggiunge.
+לא ניתן להגיע לשרת.
+
+Il sito rimanda sempre a un altro indirizzo.
+האתר ממשיך להפנות לכתובת אחרת.
+
+Riapri le schede dell'ultima volta
+פתיחה מחדש של לשוניות מהפעם הקודמת
+
+Scrivi un indirizzo o qualcosa da cercare.
+הקלידו כתובת או משהו לחיפוש.
+
+Nessuna pagina visitata.
+לא בוקרו דפים.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+אין סימניות: הכוכב ליד הכתובת מוסיף אחת.
+
+Pagine
+דפים
+
+Senza, le pagine sono più leggere ma molte non funzionano
+בלעדיו הדפים קלים יותר אבל רבים לא פועלים
+
+Blocco della pubblicità
+חסימת פרסומות
+
+Dati
+נתונים
+
+Cancella cookie, dati dei siti e cache
+ניקוי עוגיות, נתוני אתרים ומטמון
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+הזהות ש־Point מציג לאתרים (justOS, Windows, Mac, Linux או Android) נבחרת בהגדרות המערכת.
+
+Pagina non aperta
+הדף לא נפתח
+
+La pagina non si apre
+הדף לא נפתח
+
+Lista di filtri
+רשימת מסננים
+
+Ad blocker
+חוסם פרסומות
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+עוצר פרסומות, מעקב והודעות עוגיות
+
+Point non apre questo tipo di indirizzo.
+Point לא פותח כתובת מסוג זה.
+
+Questo sito non si lascia mostrare dentro un altro.
+אתר זה לא מאפשר להציג אותו בתוך אתר אחר.
+
+Il server ha risposto con l'errore
+השרת ענה בשגיאה
+
+Non c'è abbastanza memoria per questa pagina.
+אין מספיק זיכרון לדף זה.
+
+La pagina continua a mandare altrove: fermata.
+הדף ממשיך להפנות למקום אחר: נעצר.
+
+Il file non si legge.
+לא ניתן לקרוא את הקובץ.
+
+Il file è troppo grande per questa pagina.
+הקובץ גדול מדי לדף זה.
+
+In questa pagina non c'è un testo da leggere.
+אין בדף זה טקסט לקריאה.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+הדפדפן של justOS: קל, מהיר וללא פרסומות.
+
+Link è spento
+Link כבוי
+
+Nessun telefono
+אין טלפון
+
+Solo file, non cartelle
+קבצים בלבד, לא תיקיות
+
+Niente da comprimere
+אין מה לדחוס
+
+Niente da comprimere.
+אין מה לדחוס.
+
+Estrai testo
+חילוץ טקסט
+
+Nessun testo
+אין טקסט
+
+Nessun file da inviare.
+אין קבצים לשליחה.
+
+Non inviato: {}.
+לא נשלח: {}.
+
+Il file va al telefono.
+הקובץ בדרך לטלפון.
+
+{} file vanno al telefono.
+{} קבצים בדרך לטלפון.
+
+Troppi file per un archivio.
+יותר מדי קבצים לארכיון אחד.
+
+Non si legge {}.
+לא ניתן לקרוא את {}.
+
+Troppo grande per un archivio (oltre 512 MB).
+גדול מדי לארכיון (מעל 512 MB).
+
+Non si scrive l'archivio qui.
+לא ניתן לכתוב את הארכיון כאן.
+
+Nessun testo in questi file.
+אין טקסט בקבצים אלה.
+
+Troppo grande (oltre 512 MB).
+גדול מדי (מעל 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+אין טקסט קריא (אולי זו סריקה).
+
+Testo copiato, ma non si salva qui.
+הטקסט הועתק, אבל לא ניתן לשמור אותו כאן.
+
+{} parole copiate negli appunti e in {}.
+{} מילים הועתקו ללוח ההעתקה ול־{}.
+
+{} parole copiate negli appunti.
+{} מילים הועתקו ללוח ההעתקה.
+
+il sistema non si mette in pausa
+לא ניתן להשהות את המערכת
+
+il programma non c'è più
+התוכנית כבר לא קיימת
+
+Scrivi un nome
+הזינו שם
+
+Al massimo 63 caratteri
+63 תווים לכל היותר
+
+Non può iniziare o finire con un trattino
+לא יכול להתחיל או להסתיים במקף
+
+Solo lettere senza accenti, cifre e trattini
+רק אותיות ללא סימנים דיאקריטיים, ספרות ומקפים
+
+dispositivo non trovato
+ההתקן לא נמצא
+
+non si può scrivere in Scaricati
+לא ניתן לכתוב להורדות
+
+disco pieno
+הדיסק מלא
+
+lettura non riuscita
+הקריאה נכשלה
+
+Sospensione non riuscita
+לא ניתן היה לעבור למצב שינה
+
+L'app si è chiusa per un errore.
+האפליקציה נסגרה בגלל שגיאה.
+
+Non è un file torrent valido.
+לא קובץ torrent תקין.
+
+Il link magnet non è valido.
+קישור ה־magnet אינו תקין.
+
+Non si scarica: {}
+לא ניתן להוריד: {}
+
+Il server risponde con l'errore {}.
+השרת מגיב בשגיאה {}.
+
+Un file scaricato è più corto di prima.
+קובץ שהורד קצר מקודם.
+
+Non si scrive sul disco: {}
+לא ניתן לכתוב לדיסק: {}
+
+Questo torrent non si può leggere.
+לא ניתן לקרוא torrent זה.
+
+Servono {} liberi sul disco, ce ne sono {}.
+נדרשים {} פנויים בדיסק, יש {}.
+
+Il download è finito: è in Scaricati.
+ההורדה הסתיימה: היא בהורדות.
+
+{} · {} · {} connessi
+{} · {} · {} מחוברים
+
+{} · {} · {} connessi{}
+{} · {} · {} מחוברים{}
+
+Finito · {} · condivido a {}
+הסתיים · {} · משתף בקצב {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+לקוח ה־torrent של justOS. הוא מחפש יצירות חופשיות ב־Internet Archive, פותח קישורי magnet וקובצי .torrent, גם מהדפדפן, וממשיך הורדות לאחר הפעלה מחדש. קבצים נשמרים בהורדות. הוא כבר חלק מהמערכת: ההתקנה מפעילה אותו, בלי להוריד דבר. הוא עדיין לא מצפין תעבורה ולא מקבל חיבורים נכנסים.
+
+Aggiornamento disponibile
+עדכון זמין
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} יצא: תמצאו אותו בפרסומי הגרסאות ב־GitHub.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} יצא: מחשב זה לא הופעל מדיסק עם חריצים, לכן התקינו אותו ידנית.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} מוכן להתקנה: תמצאו אותו באודות מחשב זה.
+
+nessun aggiornamento di sistema
+אין עדכון מערכת
+
+sto già aggiornando
+כבר מעדכן
+
+justOS {} è pronto
+justOS {} מוכן
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+הוא יופעל באתחול הבא: הפעילו מחדש מתי שתרצו.
+
+Aggiornamento di sistema non riuscito
+עדכון המערכת נכשל
+
+Campo minato
+שולה המוקשים
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+מספר מציין כמה מוקשים נוגעים במשבצת. לחצו כדי לגלות, לחיצה ימנית (או F) להצבת דגל. שלוש רמות: קל, בינוני וקשה. המהלך הראשון לעולם אינו מוקש.
+
+Partita
+משחק
+
+Livello
+רמה
+
+Nuova partita
+משחק חדש
+
+Metti o togli la bandierina
+הצבה או הסרה של דגל
+
+Facile
+קל
+
+Difficile
+קשה
+
+Hai vinto!
+ניצחתם!
+
+Boom!
+בום!
+
+In {} secondi
+תוך {} שניות
+
+Mancavano {} celle
+נותרו {} משבצות
+
+Clic per un'altra partita
+לחצו למשחק נוסף
+
+Disegno
+ציור
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+עיפרון, מברשת ומחק בשלושה גדלים, קווים, מלבנים ומעגלים, דלי צבע למילוי אזורים ולוח של ארבעה־עשר צבעים. אפשר לבטל את הצעדים האחרונים ולשמור ציורים בתיקיית התמונות, שם אפליקציית התמונות פותחת אותם.
+
+Cerchio
+עיגול
+
+Riempi
+מילוי
+
+ in Immagini
+ בתמונות
+
+Salvato come «{}»
+נשמר בשם “{}”
+
+Salvato{} come «{}»
+נשמר{} בשם “{}”
+
+Aperto «{}»
+“{}” נפתח
+
+Non è un'immagine QOI
+לא תמונת QOI
+
+Disegno apre le immagini QOI
+ציור פותח תמונות QOI
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+החליקו את כל האריחים עם מקשי החצים: כששני אריחים עם אותו מספר נוגעים, הם הופכים לאחד בערך כפול. כל מהלך מביא אריח חדש. תצליחו להגיע ל־2048? התוצאה הטובה ביותר נשמרת.
+
+PUNTI
+ניקוד
+
+RECORD
+שיא
+
+Unisci le tessere fino a 2048
+מזגו אריחים עד 2048
+
+Continua per un punteggio più alto
+המשיכו לניקוד גבוה יותר
+
+Premi un tasto freccia
+הקישו על מקש חץ
+
+Fine partita
+המשחק נגמר
+
+{} punti
+{} נקודות
+
+Invio per ricominciare
+Enter להתחלה מחדש
+
+Serpente
+נחש
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+משחק הנחש הקלאסי: נווטו עם מקשי החצים, מקש הרווח משהה. ככל שתאכלו יותר תפוחים, הנחש נעשה ארוך ומהיר יותר.
+
+Pronto?
+מוכנים?
+
+Premi una freccia per partire
+הקישו על מקש חץ להתחלה
+
+Spazio per riprendere
+רווח להמשך
+
+{} mele
+{} תפוחים
+
+Invio o clic per ricominciare
+Enter או לחיצה להתחלה מחדש
+
+Sudoku
+סודוקו
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+כל משחק חדש ויש לו פתרון אחד בלבד. שלוש רמות קושי, עיפרון להערות, טעויות מסומנות באדום ושעון רץ.
+
+TEMPO
+זמן
+
+Errori: {}
+טעויות: {}
+
+Matita: sì
+עיפרון: פועל
+
+Matita: no
+עיפרון: כבוי
+
+Risolto!
+נפתר!
+
+In {}:{} con {} errori
+תוך {}:{} עם {} טעויות
+
+Clic per una nuova partita
+לחצו למשחק חדש
+
+Tris
+איקס עיגול
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+סדרו שלושה איקסים בשורה לפני ש־justOS יסדר שלושה עיגולים. ברמה קלה המחשב טועה מדי פעם; ברמה קשה הוא לעולם לא מפסיד.
+
+Pareggio
+תיקו
+
+Vince justOS
+justOS ניצח
+
+Tocca a te (X)
+תורכם (X)
+
+justOS ci pensa…
+justOS חושב…
+
+vuota
+ריקה
+
+gestito
+מנוהל
+
+alle
+בשעה
+
+ieri
+אתמול
+
+oggi
+היום
+
+collegato
+מחובר
+
+associato
+מותאם
+
+tastiera
+מקלדת
+
+mouse
+עכבר
+
+dispositivo
+התקן
+
+cuffie
+אוזניות
+
+Mouse
+עכבר
+
+Tastiera e mouse
+מקלדת ועכבר
+
+Cuffie o cassa
+אוזניות או רמקול
+
+aperta
+פתוחה
+
+disponibile
+זמין
+
+installato
+מותקן
+
+scaricato
+הורד
+
+scarico
+מוריד
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+תפוחים {}   ·   שיא {}
+
+TEMPO DEL GIRO
+זמן הקפה
+
+TOTALE
+סה"כ
+
+Ho guardato in {} cartelle.
+חיפשתי ב־{} תיקיות.
+
+PIN
+PIN
+
+{} in pausa
+{} מושהות
+
+memoria
+זיכרון
+
+batteria
+סוללה
+
+Abbinato a «{}»
+מותאם ל־“{}”
+
+romperebbe
+ישבור
+
+disco
+דיסק
+
+altro
+אחר
+
+formattazione
+פרמוט
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+המערכת הנקייה: Point,‏ Files וניהול דיסקים. בקרוב: מפת שטח הדיסק, גרסאות קודמות של קבצים והסרה מלאה.
+
+JustOS Music Kit
+ערכת המוזיקה של JustOS
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords לנגינה (אקורדים, מכוון, מטרונום ומצב במה), Audacity להקלטה ועריכת שמע, MuseScore לכתיבת תווים.
+
+School Kit
+ערכת בית הספר
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, מציג המסמכים, Xournal++‎ לפתקים בכתב יד ו־Tesseract לטקסט שבתמונות. בקרוב: מצב ריכוז עם טיימר פומודורו, שולחנות עבודה שנשמרים כהפעלות והערות על צילומי מסך.
+
+JustOS Dev Kit
+ערכת הפיתוח של JustOS
+
+Vai avanti
+קדימה
+
+India
+הודו
+
+Mine {}
+מוקשים {}
+
+Salvato in Immagini come «{}»
+נשמר בתמונות בשם “{}”
+
+Tu {}  ·  Pari {}  ·  justOS {}
+אתם {}  ·  תיקו {}  ·  justOS {}
+
+mai
+אף פעם
+
+consentita
+מותרת
+
+consentite
+מותרות
+
+negata
+נדחתה
+
+negate
+נדחו
+
+telefono
+טלפון
+
+altri
+עוד
+
+{} · {} core
+{} · {} ליבות
+
+{} × {} · {} monitor
+{} × {} · {} מסכים
+
+{} min
+{} דק'
+
+{} min {} s
+{} דק' {} שנ'
+
+Aggiungo…
+מוסיף…
+
+In Immagini: {}
+בתמונות: {}
+
+In Immagini › Ritagli
+בתמונות › גזירות
+
+l'id va scritto in minuscolo, senza spazi
+ה־id חייב להיות באותיות קטנות, ללא רווחים
+
+Alpe di Siusi
+אלפה די סיוזי
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+פתחו את JustOS Connect בטלפון, באותה רשת Wi-Fi, והקישו על מחשב זה.
+
+Accendi Connect per collegare un telefono.
+הפעילו את Connect כדי לקשר טלפון.
+
+L'app per Android: justos.dev/connect
+האפליקציה ל־Android:‏ justos.dev/connect
+
+Bem-vindo.txt
+ברוכים הבאים.txt
+
+Nessuna rete trovata.
+לא נמצאה רשת.
+
+chiavetta USB
+התקן USB
+
+scheda di memoria
+כרטיס זיכרון
+
+un disco esterno
+דיסק חיצוני
+
+{}/Disegno {}.qoi
+{}/ציור {}.qoi
+
+Disegno.qoi
+ציור.qoi
+
+{} app consentita
+{} אפליקציה מורשית
+
+{} app consentite
+{} אפליקציות מורשות
+
+{} negata
+{} נדחתה
+
+{} negate
+{} נדחו
+
+{} app consentita, {} negata
+{} אפליקציה מורשית, {} נדחתה
+
+{} app consentita, {} negate
+{} אפליקציה מורשית, {} נדחו
+
+{} app consentite, {} negata
+{} אפליקציות מורשות, {} נדחתה
+
+{} app consentite, {} negate
+{} אפליקציות מורשות, {} נדחו
+
+Visualizzatore di documenti
+מציג המסמכים
+
+Solitario
+סוליטר
+
+App Android
+אפליקציות Android
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} מותקן מכאן, מפרסומי הגרסאות ב־GitHub.
+
+Scarico {} di {}…
+מוריד {} מתוך {}…
+
+Aspetto l'altra installazione…
+ממתין להתקנה האחרת…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} מותקן מכאן, מפרסומי הגרסאות ב־GitHub
+
+Chiavetta: formato non letto
+התקן USB: פורמט לא מוכר
+
+La chiavetta non risponde
+התקן ה־USB לא מגיב
+
+Il computer non è collegato a internet.
+המחשב אינו מחובר לאינטרנט.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+הרשת לא מגיבה לחיפוש הכתובת (DNS).
+
+Non esiste un sito con questo indirizzo.
+אין אתר בכתובת זו.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+החיבור המאובטח נכשל. בדקו גם את התאריך והשעה.
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} יצא: התקינו אותו מ“אודות מערכת זו”.
+
+{}: in uso dal sistema
+{}: בשימוש המערכת
+
+Conferma MBR
+אישור MBR
+
+Conferma
+אישור
+
+Formatta
+פרמוט
+
+Inizializza MBR
+אתחול MBR
+
+Verifica
+אימות
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+אזהרה: כל הנתונים בדיסק זה יימחקו (טבלת MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+אזהרה: כל הנתונים בדיסק זה יימחקו (כרך JustFS חדש).
+
+Impossibile smontare: {}
+לא ניתן לנתק: {}
+
+{}: MBR creata e formattata ({}:)
+{}: ‏MBR נוצר ופורמט ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: ‏MBR נוצר, הפרמוט נכשל ({})
+
+{}: tabella MBR creata
+{}: טבלת MBR נוצרה
+
+{}: disco azzerato e montato come {}:
+{}: הדיסק נמחק וחובר כ־{}:
+
+{}: formattazione fallita ({})
+{}: הפרמוט נכשל ({})
+
+{}: nessun problema trovato
+{}: לא נמצאו בעיות
+
+{}: {} problemi trovati
+{}: נמצאו {} בעיות
+
+{}: verifica non riuscita ({})
+{}: הבדיקה נכשלה ({})
+
+{}: ottimizzati {}
+{}: בוצע TRIM על {}
+
+{}: TRIM non supportato
+{}: TRIM לא נתמך
+
+{}: TRIM non riuscito ({})
+{}: ‏TRIM נכשל ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+הדיסק שנבחר השתנה: הפעולה בוטלה.
+
+Intro di avvio
+פתיח אתחול
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+מסך הפתיחה של justOS ‏(לוגו: sys:/system/boot/logo.qoi)
+
+Classico
+קלאסי
+
+Minimale
+מינימלי
+
+Logo
+לוגו
+
+1 min
+דקה אחת
+
+3 min
+3 דק'
+
+10 min
+10 דק'
+
+30 min
+30 דק'
+
+1 ora
+שעה אחת
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+מכבה את המסך ומעביר את המחשב למצב שינה לאחר חוסר פעילות, עם טיימרים נפרדים לסוללה ולחשמל.
+
+Alimentatore collegato
+מטען מחובר
+
+A batteria
+על סוללה
+
+Rete elettrica
+חשמל מהרשת
+
+Stato attuale del computer
+מצב צריכת החשמל הנוכחי
+
+In scarica
+בפריקה
+
+Carica
+טעונה
+
+Batteria interna
+סוללה פנימית
+
+Salute batteria
+תקינות הסוללה
+
+Capacità massima rispetto al nuovo
+קיבולת מרבית בהשוואה לחדשה
+
+Spegni schermo (batteria)
+כיבוי המסך (סוללה)
+
+Senza attività a batteria
+בחוסר פעילות על סוללה
+
+Sospendi (batteria)
+שינה (סוללה)
+
+Mette il computer in sospensione
+מעביר את המחשב למצב שינה
+
+Spegni schermo (corrente)
+כיבוי המסך (חשמל)
+
+Senza attività collegato alla rete
+בחוסר פעילות בחיבור לחשמל
+
+Sospendi (corrente)
+שינה (חשמל)
+
+Ripristina le impostazioni
+איפוס ההגדרות
+
+Inizializza justOS
+אתחול justOS
+
+Cancella e riavvia
+מחיקה והפעלה מחדש
+
+Inizializza
+אתחול
+
+File, app e reti restano
+קבצים, אפליקציות ורשתות נשארים
+
+Cancella file, app installate, reti e impostazioni
+מוחק קבצים, אפליקציות מותקנות, רשתות והגדרות
+
+Non si può annullare: premi ancora
+לא ניתן לבטל: לחצו שוב
+
+Premi ancora per confermare
+לחצו שוב לאישור
+
+Aggiornamento sulla chiavetta
+עדכון בהתקן ה־USB
+
+Torna a {}
+חזרה ל־{}
+
+Batteria {}%
+סוללה {}%
+
+justOS {} è cambiato
+justOS {} השתנה
+
+questo computer non è partito da un disco con le due copie del sistema
+מחשב זה לא הופעל מדיסק עם שני העותקים של המערכת
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+כשהאתחול המאובטח פעיל, גרסה זו מותקנת מהתקן USB
+
+la release {} non ha i file per aggiornare da qui
+בגרסה {} אין קבצים לעדכון מכאן
+
+{}: il download non è riuscito ({})
+{}: ההורדה נכשלה ({})
+
+{} non corrisponde alla somma della release
+{} לא תואם לסכום הבדיקה של הגרסה
+
+l'archivio dei file è danneggiato
+ארכיון הקבצים פגום
+
+non riesco a salvare {}: {}
+לא ניתן לשמור את {}: {}

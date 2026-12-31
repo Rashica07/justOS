@@ -7670,3 +7670,242 @@ Seiser Alm
 
 Vai avanti
 Vorwärts
+
+# from main
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} lässt sich von hier installieren, aus den Releases auf GitHub.
+
+Scarico {} di {}…
+Lade {} von {}…
+
+Aspetto l'altra installazione…
+Warte auf die andere Installation…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} lässt sich von hier installieren, aus den Releases auf GitHub
+
+Chiavetta: formato non letto
+USB-Stick: unbekanntes Format
+
+La chiavetta non risponde
+Der USB-Stick antwortet nicht
+
+Il computer non è collegato a internet.
+Der Computer ist nicht mit dem Internet verbunden.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Das Netzwerk beantwortet die Adresssuche (DNS) nicht.
+
+Non esiste un sito con questo indirizzo.
+Unter dieser Adresse gibt es keine Website.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Die sichere Verbindung ist fehlgeschlagen. Prüfe auch Datum und Uhrzeit.
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {} ist da: Installation über Systeminfo.
+
+{}: in uso dal sistema
+{}: vom System verwendet
+
+Conferma MBR
+MBR bestätigen
+
+Conferma
+Bestätigen
+
+Formatta
+Formatieren
+
+Inizializza MBR
+MBR initialisieren
+
+Verifica
+Prüfen
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Warnung: Alle Daten auf diesem Datenträger werden gelöscht (MBR-Tabelle + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Warnung: Alle Daten auf diesem Datenträger werden gelöscht (neues JustFS-Volume).
+
+Impossibile smontare: {}
+Aushängen fehlgeschlagen: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR erstellt und formatiert ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR erstellt, Formatierung fehlgeschlagen ({})
+
+{}: tabella MBR creata
+{}: MBR-Tabelle erstellt
+
+{}: disco azzerato e montato come {}:
+{}: Datenträger gelöscht und als {}: eingehängt
+
+{}: formattazione fallita ({})
+{}: Formatierung fehlgeschlagen ({})
+
+{}: nessun problema trovato
+{}: keine Probleme gefunden
+
+{}: {} problemi trovati
+{}: {} Probleme gefunden
+
+{}: verifica non riuscita ({})
+{}: Prüfung fehlgeschlagen ({})
+
+{}: ottimizzati {}
+{}: {} getrimmt
+
+{}: TRIM non supportato
+{}: TRIM nicht unterstützt
+
+{}: TRIM non riuscito ({})
+{}: TRIM fehlgeschlagen ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Der ausgewählte Datenträger hat sich geändert: Vorgang abgebrochen.
+
+Intro di avvio
+Start-Intro
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Startbildschirm von justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klassisch
+
+Minimale
+Minimal
+
+Logo
+Logo
+
+1 min
+1 Min.
+
+3 min
+3 Min.
+
+10 min
+10 Min.
+
+30 min
+30 Min.
+
+1 ora
+1 Std.
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Schaltet den Bildschirm aus und versetzt den Computer nach Inaktivität in den Ruhezustand, getrennt für Akku- und Netzbetrieb.
+
+Alimentatore collegato
+Netzteil angeschlossen
+
+A batteria
+Akkubetrieb
+
+Rete elettrica
+Netzstrom
+
+Stato attuale del computer
+Aktueller Energiestatus
+
+In scarica
+Entlädt
+
+Carica
+Geladen
+
+Batteria interna
+Interner Akku
+
+Salute batteria
+Akkuzustand
+
+Capacità massima rispetto al nuovo
+Maximale Kapazität im Vergleich zum Neuzustand
+
+Spegni schermo (batteria)
+Bildschirm aus (Akku)
+
+Senza attività a batteria
+Bei Inaktivität im Akkubetrieb
+
+Sospendi (batteria)
+Ruhezustand (Akku)
+
+Mette il computer in sospensione
+Versetzt den Computer in den Ruhezustand
+
+Spegni schermo (corrente)
+Bildschirm aus (Netzbetrieb)
+
+Senza attività collegato alla rete
+Bei Inaktivität im Netzbetrieb
+
+Sospendi (corrente)
+Ruhezustand (Netzbetrieb)
+
+Ripristina le impostazioni
+Einstellungen zurücksetzen
+
+Inizializza justOS
+justOS zurücksetzen
+
+Cancella e riavvia
+Löschen und neu starten
+
+Inizializza
+Zurücksetzen
+
+File, app e reti restano
+Dateien, Apps und Netzwerke bleiben
+
+Cancella file, app installate, reti e impostazioni
+Löscht Dateien, installierte Apps, Netzwerke und Einstellungen
+
+Non si può annullare: premi ancora
+Nicht rückgängig zu machen: noch einmal drücken
+
+Premi ancora per confermare
+Zum Bestätigen noch einmal drücken
+
+Aggiornamento sulla chiavetta
+Update auf dem Stick
+
+Torna a {}
+Zurück zu {}
+
+Batteria {}%
+Akku {} %
+
+# updates
+
+justOS {} è cambiato
+justOS {} hat sich geändert
+
+questo computer non è partito da un disco con le due copie del sistema
+dieser Computer ist nicht von einer Festplatte mit den zwei Systemkopien gestartet
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+bei aktivem Secure Boot wird diese Version von einem USB-Stick installiert
+
+la release {} non ha i file per aggiornare da qui
+Release {} enthält keine Dateien für die Aktualisierung von hier
+
+{}: il download non è riuscito ({})
+{}: Download fehlgeschlagen ({})
+
+{} non corrisponde alla somma della release
+{} stimmt nicht mit der Prüfsumme des Releases überein
+
+l'archivio dei file è danneggiato
+das Dateiarchiv ist beschädigt
+
+non riesco a salvare {}: {}
+{} kann nicht gespeichert werden: {}
+

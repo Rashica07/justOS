@@ -32,6 +32,16 @@ pub struct Settings {
     pub pin: u32,
     /// Lock the screen after this many minutes without input (0: never).
     pub lock_after: u32,
+    /// Boot intro theme (0: classic orange glow, 1: midnight blue, 2: minimal black, 3: custom logo).
+    pub boot_intro: u32,
+    /// Turn off the display after this many minutes on battery (0: never).
+    pub display_off_battery: u32,
+    /// Turn off the display after this many minutes on AC power (0: never).
+    pub display_off_ac: u32,
+    /// Put the computer to sleep after this many minutes on battery (0: never).
+    pub sleep_after_battery: u32,
+    /// Put the computer to sleep after this many minutes on AC power (0: never).
+    pub sleep_after_ac: u32,
     /// The size of the interface: 0 chooses by the screen, 1 or 2 pixels
     /// per unit, or 125, 150 or 175 percent, as the user wants.
     pub scale: u32,
@@ -114,6 +124,11 @@ impl Default for Settings {
             password: String::new(),
             pin: 0,
             lock_after: 5,
+            boot_intro: 0,
+            display_off_battery: 0,
+            display_off_ac: 0,
+            sleep_after_battery: 0,
+            sleep_after_ac: 0,
             scale: 0,
             widgets: true,
             desk: None,
@@ -236,6 +251,11 @@ fn load() -> Settings {
             "password" => s.password = String::from(v),
             "pin" => s.pin = v.parse::<u32>().unwrap_or(0).min(8),
             "lock-after" => s.lock_after = v.parse().unwrap_or(5),
+            "boot-intro" => s.boot_intro = v.parse::<u32>().unwrap_or(0).min(3),
+            "display-off-battery" => s.display_off_battery = v.parse().unwrap_or(0),
+            "display-off-ac" => s.display_off_ac = v.parse().unwrap_or(0),
+            "sleep-after-battery" => s.sleep_after_battery = v.parse().unwrap_or(0),
+            "sleep-after-ac" => s.sleep_after_ac = v.parse().unwrap_or(0),
             "scale" => s.scale = v.parse::<u32>().ok().filter(|v| matches!(v, 0 | 1 | 2 | 125 | 150 | 175)).unwrap_or(0),
             "widgets" => s.widgets = v == "on",
             "desk" => s.desk = Some(String::from(v)),
@@ -370,6 +390,13 @@ pub fn update(f: impl FnOnce(&mut Settings)) {
     if s.pin != 0 {
         text.push_str(&format!("pin={}\n", s.pin));
     }
+    if s.boot_intro != 0 {
+        text.push_str(&format!("boot-intro={}\n", s.boot_intro));
+    }
+    text.push_str(&format!(
+        "display-off-battery={}\ndisplay-off-ac={}\nsleep-after-battery={}\nsleep-after-ac={}\n",
+        s.display_off_battery, s.display_off_ac, s.sleep_after_battery, s.sleep_after_ac
+    ));
     if let Some((w, h)) = s.resolution {
         text.push_str(&format!("resolution={w}x{h}\n"));
     }

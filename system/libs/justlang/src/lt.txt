@@ -7909,3 +7909,239 @@ Lapkritis
 
 @month11
 Gruodis
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} įdiegiama iš čia, iš GitHub laidų.
+
+Scarico {} di {}…
+Atsiunčiama {} iš {}…
+
+Aspetto l'altra installazione…
+Laukiama kito diegimo…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} įdiegiama iš čia, iš GitHub laidų
+
+Chiavetta: formato non letto
+USB atmintinė: nežinomas formatas
+
+La chiavetta non risponde
+USB atmintinė neatsako
+
+Il computer non è collegato a internet.
+Kompiuteris neprisijungęs prie interneto.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Tinklas neatsako ieškant adreso (DNS).
+
+Non esiste un sito con questo indirizzo.
+Šiuo adresu svetainės nėra.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Saugus ryšys nepavyko. Patikrinkite ir datą bei laiką.
+
+È uscito justOS {}: si installa da Info sistema.
+Išleista justOS {}: įdiekite ją skiltyje „Apie šį kompiuterį“.
+
+{}: in uso dal sistema
+{}: naudoja sistema
+
+Conferma MBR
+Patvirtinti MBR
+
+Conferma
+Patvirtinti
+
+Formatta
+Formatuoti
+
+Inizializza MBR
+Inicijuoti MBR
+
+Verifica
+Tikrinti
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Įspėjimas: visi disko duomenys bus ištrinti (MBR lentelė + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Įspėjimas: visi disko duomenys bus ištrinti (naujas JustFS tomas).
+
+Impossibile smontare: {}
+Nepavyko atjungti: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR sukurtas ir suformatuota ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR sukurtas, formatuoti nepavyko ({})
+
+{}: tabella MBR creata
+{}: sukurta MBR lentelė
+
+{}: disco azzerato e montato come {}:
+{}: diskas išvalytas ir prijungtas kaip {}:
+
+{}: formattazione fallita ({})
+{}: formatuoti nepavyko ({})
+
+{}: nessun problema trovato
+{}: problemų nerasta
+
+{}: {} problemi trovati
+{}: rasta problemų: {}
+
+{}: verifica non riuscita ({})
+{}: patikrinti nepavyko ({})
+
+{}: ottimizzati {}
+{}: atlaisvinta per TRIM: {}
+
+{}: TRIM non supportato
+{}: TRIM nepalaikomas
+
+{}: TRIM non riuscito ({})
+{}: TRIM nepavyko ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Pasirinktas diskas pasikeitė: veiksmas atšauktas.
+
+Intro di avvio
+Paleidimo įžanga
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOS paleidimo ekranas (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klasikinis
+
+Minimale
+Minimalus
+
+Logo
+Logotipas
+
+1 min
+1 min.
+
+3 min
+3 min.
+
+10 min
+10 min.
+
+30 min
+30 min.
+
+1 ora
+1 val.
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Po neveiklumo išjungia ekraną ir užmigdo kompiuterį, su atskirais laikais naudojant akumuliatorių ir maitinimą iš tinklo.
+
+Alimentatore collegato
+Maitinimo adapteris prijungtas
+
+A batteria
+Naudojamas akumuliatorius
+
+Rete elettrica
+Maitinimas iš tinklo
+
+Stato attuale del computer
+Dabartinė maitinimo būsena
+
+In scarica
+Išsikrauna
+
+Carica
+Įkrautas
+
+Batteria interna
+Vidinis akumuliatorius
+
+Salute batteria
+Akumuliatoriaus būklė
+
+Capacità massima rispetto al nuovo
+Didžiausia talpa, palyginti su nauju
+
+Spegni schermo (batteria)
+Išjungti ekraną (akumuliatorius)
+
+Senza attività a batteria
+Neveiklumas naudojant akumuliatorių
+
+Sospendi (batteria)
+Užmigdyti (akumuliatorius)
+
+Mette il computer in sospensione
+Užmigdo kompiuterį
+
+Spegni schermo (corrente)
+Išjungti ekraną (tinklas)
+
+Senza attività collegato alla rete
+Neveiklumas maitinant iš tinklo
+
+Sospendi (corrente)
+Užmigdyti (tinklas)
+
+Ripristina le impostazioni
+Atstatyti nuostatas
+
+Inizializza justOS
+Ištrinti justOS
+
+Cancella e riavvia
+Ištrinti ir paleisti iš naujo
+
+Inizializza
+Ištrinti
+
+File, app e reti restano
+Failai, programos ir tinklai lieka
+
+Cancella file, app installate, reti e impostazioni
+Ištrina failus, įdiegtas programas, tinklus ir nuostatas
+
+Non si può annullare: premi ancora
+To atšaukti negalima: paspauskite dar kartą
+
+Premi ancora per confermare
+Paspauskite dar kartą, kad patvirtintumėte
+
+Aggiornamento sulla chiavetta
+Naujinimas atmintinėje
+
+Torna a {}
+Grįžti į {}
+
+Batteria {}%
+Akumuliatorius {}%
+
+justOS {} è cambiato
+justOS {} pasikeitė
+
+questo computer non è partito da un disco con le due copie del sistema
+šis kompiuteris nebuvo paleistas iš disko su dviem sistemos kopijomis
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+įjungus saugų paleidimą ši versija diegiama iš USB atmintinės
+
+la release {} non ha i file per aggiornare da qui
+laidoje {} nėra failų naujinimui iš čia
+
+{}: il download non è riuscito ({})
+{}: atsiųsti nepavyko ({})
+
+{} non corrisponde alla somma della release
+{} neatitinka laidos kontrolinės sumos
+
+l'archivio dei file è danneggiato
+failų archyvas sugadintas
+
+non riesco a salvare {}: {}
+nepavyksta įrašyti {}: {}

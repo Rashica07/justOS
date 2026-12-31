@@ -1,9 +1,10 @@
 //! The partition tables of a disk, read from its sectors: MBR (with the
 //! logical partitions of an extended one) and GPT (its checksums checked,
-//! from the backup at the end of the disk when the first copy is damaged).
+//! from the backup at the end of the disk when the first copy is damaged),
+//! plus pure-Rust MBR table creation and primary partition allocation.
 //!
-//! Nothing here writes, and nothing trusts what the disk says: numbers out
-//! of the disk, chains that loop and tables too large are left out.
+//! Nothing trusts what the disk says: numbers out of the disk, chains that
+//! loop and tables too large are left out.
 
 #![cfg_attr(not(test), no_std)]
 
@@ -88,6 +89,110 @@ impl Table {
         }
         best
     }
+
+    /// The largest free run of an MBR disk, on 1 MiB bounds: (first sector,
+    /// sectors). None: not MBR, all 4 primary slots are used, or no free run
+    /// of at least 1 MiB fits within 32-bit LBA bounds.
+    pub fn mbr_free(&self, sector: usize, total_sectors: u64) -> Option<(u64, u64)> {
+        let Table::Mbr(parts) = self else { return None };
+        let primaries = parts.iter().filter(|p| (1..=4).contains(&p.index)).count();
+        if primaries >= 4 || sector < 512 {
+            return None;
+        }
+        let align = ((1usize << 20) / sector).max(1) as u64;
+        let end = total_sectors.min(u32::MAX as u64);
+        if end <= align {
+            return None;
+        }
+        let mut used: Vec<(u64, u64)> = parts.iter().map(|p| (p.start, p.start.saturating_add(p.sectors))).collect();
+        used.sort_unstable();
+        used.push((end, end));
+        let mut best: Option<(u64, u64)> = None;
+        let mut at = align;
+        for (a, b) in used {
+            let start = at.div_ceil(align).checked_mul(align)?;
+            let len = a.min(end).saturating_sub(start) / align * align;
+            if len >= align && best.is_none_or(|(_, l)| len > l) {
+                best = Some((start, len));
+            }
+            at = at.max(b);
+        }
+        best
+    }
+}
+
+/// Common MBR partition type bytes.
+pub const MBR_FAT32_LBA: u8 = 0x0C;
+pub const MBR_LINUX: u8 = 0x83;
+pub const MBR_JUSTFS: u8 = 0xAC;
+
+/// Builds a fresh 512-byte MBR sector with no partitions and the given disk signature.
+pub fn mbr_empty(disk_sig: u32) -> [u8; 512] {
+    let mut s = [0u8; 512];
+    s[0x1B8..0x1BC].copy_from_slice(&disk_sig.to_le_bytes());
+    s[510] = 0x55;
+    s[511] = 0xAA;
+    s
+}
+
+/// Adds a primary partition entry to an MBR sector, returning its 1-based slot (`1..=4`).
+pub fn mbr_add_partition(mbr: &mut [u8; 512], start: u64, sectors: u64, kind: u8, bootable: bool) -> Result<usize, &'static str> {
+    if kind == 0 || extended(kind) {
+        return Err("invalid MBR partition type");
+    }
+    if start == 0 || sectors == 0 || start > u32::MAX as u64 || sectors > u32::MAX as u64 {
+        return Err("partition does not fit 32-bit MBR LBA");
+    }
+    let Some(new_end) = start.checked_add(sectors) else {
+        return Err("partition range overflow");
+    };
+    if mbr[510] != 0x55 || mbr[511] != 0xAA {
+        return Err("sector is not an MBR");
+    }
+    let mut free_slot = None;
+    for i in 0..4 {
+        let e = &mbr[0x1BE + i * 16..0x1CE + i * 16];
+        let t = e[4];
+        if t == 0 {
+            if free_slot.is_none() {
+                free_slot = Some(i);
+            }
+            continue;
+        }
+        let s0 = le32(e, 8) as u64;
+        let len0 = le32(e, 12) as u64;
+        let e0 = s0.saturating_add(len0);
+        if start < e0 && s0 < new_end {
+            return Err("partition overlaps an existing MBR entry");
+        }
+    }
+    let slot = free_slot.ok_or("all 4 primary MBR slots are full")?;
+    let e = &mut mbr[0x1BE + slot * 16..0x1CE + slot * 16];
+    e.fill(0);
+    e[0] = if bootable { 0x80 } else { 0x00 };
+    // LBA-addressed sentinel CHS geometry (standard for modern MBR tools).
+    e[1..4].copy_from_slice(&[0xFE, 0xFF, 0xFF]);
+    e[4] = kind;
+    e[5..8].copy_from_slice(&[0xFE, 0xFF, 0xFF]);
+    e[8..12].copy_from_slice(&(start as u32).to_le_bytes());
+    e[12..16].copy_from_slice(&(sectors as u32).to_le_bytes());
+    Ok(slot + 1)
+}
+
+/// Creates a fresh MBR with one 1 MiB-aligned primary partition spanning the disk.
+pub fn mbr_single(total_sectors: u64, sector_size: usize, kind: u8, disk_sig: u32) -> Option<[u8; 512]> {
+    if sector_size < 512 {
+        return None;
+    }
+    let align = ((1usize << 20) / sector_size).max(1) as u64;
+    let end = total_sectors.min(u32::MAX as u64);
+    let len = end.checked_sub(align)? / align * align;
+    if len < align {
+        return None;
+    }
+    let mut mbr = mbr_empty(disk_sig);
+    mbr_add_partition(&mut mbr, align, len, kind, false).ok()?;
+    Some(mbr)
 }
 
 fn le32(b: &[u8], o: usize) -> u32 {
@@ -404,5 +509,27 @@ mod tests {
                 let _ = t.free(512);
             }
         }
+    }
+
+    #[test]
+    fn mbr_single_and_add_partition() {
+        let mbr = mbr_single(20_000, 512, MBR_JUSTFS, 0x1234_5678).expect("mbr_single should succeed");
+        let mut d = D::new(20_000, 512);
+        d.0[..512].copy_from_slice(&mbr);
+        let t = d.table().unwrap();
+        assert_eq!(short(&t), [(1, 2048, 16384)]);
+        assert_eq!(t.parts()[0].kind, Kind::Mbr(MBR_JUSTFS));
+        // Only 1568 sectors remain after 18432 (< 1 MiB), so mbr_free is None.
+        assert_eq!(t.mbr_free(512, 20_000), None);
+
+        // Two-partition MBR layout with room for a second partition.
+        let mut m2 = mbr_empty(0xAABB_CCDD);
+        assert_eq!(mbr_add_partition(&mut m2, 2048, 4096, MBR_JUSTFS, false), Ok(1));
+        assert!(mbr_add_partition(&mut m2, 4096, 2048, MBR_FAT32_LBA, false).is_err());
+        assert_eq!(mbr_add_partition(&mut m2, 6144, 4096, MBR_FAT32_LBA, false), Ok(2));
+        d.0[..512].copy_from_slice(&m2);
+        let t2 = d.table().unwrap();
+        assert_eq!(short(&t2), [(1, 2048, 4096), (2, 6144, 4096)]);
+        assert_eq!(t2.mbr_free(512, 20_000), Some((10240, 8192)));
     }
 }

@@ -7871,3 +7871,239 @@ PgDn
 
 @notes welcome
 مرحبًا بك في الملاحظات\n\nاكتب أفكارك هنا: السطر الأول يصبح العنوان ويُحفظ كل شيء تلقائيًا.\n\nبعض الاختصارات:\n• Ctrl+N ملاحظة جديدة\n• Ctrl+F البحث في كل الملاحظات\n• Ctrl+L قائمة نقطية\n• Ctrl+P تثبيت الملاحظة في الأعلى\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+يُثبَّت justOS {} من هنا، من الإصدارات على GitHub.
+
+Scarico {} di {}…
+جارٍ تنزيل {} من {}…
+
+Aspetto l'altra installazione…
+بانتظار انتهاء التثبيت الآخر…
+
+justOS {} si installa da qui, dalle release su GitHub
+يُثبَّت justOS {} من هنا، من الإصدارات على GitHub
+
+Chiavetta: formato non letto
+ذاكرة USB: تنسيق غير معروف
+
+La chiavetta non risponde
+ذاكرة USB لا تستجيب
+
+Il computer non è collegato a internet.
+الكمبيوتر غير متصل بالإنترنت.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+الشبكة لا تستجيب عند البحث عن العنوان (DNS).
+
+Non esiste un sito con questo indirizzo.
+لا يوجد موقع بهذا العنوان.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+فشل الاتصال الآمن. تحقّق أيضًا من التاريخ والوقت.
+
+È uscito justOS {}: si installa da Info sistema.
+صدر justOS {}: ثبّته من «حول هذا الكمبيوتر».
+
+{}: in uso dal sistema
+{}: قيد استخدام النظام
+
+Conferma MBR
+تأكيد MBR
+
+Conferma
+تأكيد
+
+Formatta
+تهيئة
+
+Inizializza MBR
+تجهيز MBR
+
+Verifica
+فحص
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+تحذير: ستُمسح كل البيانات على هذا القرص (جدول MBR + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+تحذير: ستُمسح كل البيانات على هذا القرص (وحدة تخزين JustFS جديدة).
+
+Impossibile smontare: {}
+تعذّر الفصل: {}
+
+{}: MBR creata e formattata ({}:)
+{}: أُنشئ MBR وتمت التهيئة ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: أُنشئ MBR وفشلت التهيئة ({})
+
+{}: tabella MBR creata
+{}: أُنشئ جدول MBR
+
+{}: disco azzerato e montato come {}:
+{}: مُسح القرص ووُصل باسم {}:
+
+{}: formattazione fallita ({})
+{}: فشلت التهيئة ({})
+
+{}: nessun problema trovato
+{}: لا توجد مشاكل
+
+{}: {} problemi trovati
+{}: عدد المشاكل: {}
+
+{}: verifica non riuscita ({})
+{}: فشل الفحص ({})
+
+{}: ottimizzati {}
+{}: تم تنفيذ TRIM على {}
+
+{}: TRIM non supportato
+{}: TRIM غير مدعوم
+
+{}: TRIM non riuscito ({})
+{}: فشل TRIM ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+تغيّر القرص المحدد: أُلغيت العملية.
+
+Intro di avvio
+مقدمة الإقلاع
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+شاشة بدء justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+كلاسيكية
+
+Minimale
+بسيطة
+
+Logo
+الشعار
+
+1 min
+دقيقة
+
+3 min
+3 دقائق
+
+10 min
+10 دقائق
+
+30 min
+30 دقيقة
+
+1 ora
+ساعة
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+يطفئ الشاشة ويُدخل الكمبيوتر في السكون عند الخمول، بمدد منفصلة للبطارية ولمحوّل الطاقة.
+
+Alimentatore collegato
+محوّل الطاقة موصول
+
+A batteria
+على البطارية
+
+Rete elettrica
+التيار الكهربائي
+
+Stato attuale del computer
+حالة الطاقة الحالية
+
+In scarica
+تُفرَّغ
+
+Carica
+مشحونة
+
+Batteria interna
+البطارية الداخلية
+
+Salute batteria
+صحة البطارية
+
+Capacità massima rispetto al nuovo
+السعة القصوى مقارنةً بالجديدة
+
+Spegni schermo (batteria)
+إطفاء الشاشة (البطارية)
+
+Senza attività a batteria
+عند الخمول على البطارية
+
+Sospendi (batteria)
+السكون (البطارية)
+
+Mette il computer in sospensione
+يُدخل الكمبيوتر في السكون
+
+Spegni schermo (corrente)
+إطفاء الشاشة (الكهرباء)
+
+Senza attività collegato alla rete
+عند الخمول مع توصيل الكهرباء
+
+Sospendi (corrente)
+السكون (الكهرباء)
+
+Ripristina le impostazioni
+إعادة ضبط الإعدادات
+
+Inizializza justOS
+مسح justOS
+
+Cancella e riavvia
+مسح وإعادة التشغيل
+
+Inizializza
+مسح
+
+File, app e reti restano
+تبقى الملفات والتطبيقات والشبكات
+
+Cancella file, app installate, reti e impostazioni
+يمسح الملفات والتطبيقات المثبتة والشبكات والإعدادات
+
+Non si può annullare: premi ancora
+لا يمكن التراجع: اضغط مجددًا
+
+Premi ancora per confermare
+اضغط مجددًا للتأكيد
+
+Aggiornamento sulla chiavetta
+التحديث على ذاكرة USB
+
+Torna a {}
+العودة إلى {}
+
+Batteria {}%
+البطارية {}%
+
+justOS {} è cambiato
+تغيّر justOS {}
+
+questo computer non è partito da un disco con le due copie del sistema
+لم يُقلع هذا الكمبيوتر من قرص يحوي نسختَي النظام
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+مع تفعيل Secure Boot يُثبَّت هذا الإصدار من ذاكرة USB
+
+la release {} non ha i file per aggiornare da qui
+الإصدار {} لا يحوي ملفات للتحديث من هنا
+
+{}: il download non è riuscito ({})
+{}: فشل التنزيل ({})
+
+{} non corrisponde alla somma della release
+{} لا يطابق المجموع الاختباري للإصدار
+
+l'archivio dei file è danneggiato
+أرشيف الملفات تالف
+
+non riesco a salvare {}: {}
+تعذّر حفظ {}: {}
