@@ -5,12 +5,14 @@
 #![no_std]
 #![no_main]
 
+mod synaptics;
+
 use justdrv::{port, DeviceInfo, IrqLock, Status, AXIS_WHEEL, AXIS_X, AXIS_Y, E_IO, E_NODEV, INPUT_BUTTON, INPUT_REL, OK};
 use core::ffi::c_void;
 
 justdrv::driver! {
     name: "ps2mouse",
-    version: "1.2.1",
+    version: "1.3.0",
     probe: probe,
     remove: remove,
 }
@@ -20,15 +22,27 @@ const STATUS: u16 = 0x64;
 
 struct State {
     device: u32,
-    packet: [u8; 4],
+    packet: [u8; 6],
     len: usize,
     size: usize,
     /// The fourth byte is the IntelliMouse Explorer's (id 4).
     explorer: bool,
+    /// True when the port is a Synaptics TouchPad in 6-byte absolute W-mode.
+    synaptics: bool,
+    tracker: synaptics::Tracker,
     buttons: u8,
 }
 
-static STATE: IrqLock<State> = IrqLock::new(State { device: 0, packet: [0; 4], len: 0, size: 3, explorer: false, buttons: 0 });
+static STATE: IrqLock<State> = IrqLock::new(State {
+    device: 0,
+    packet: [0; 6],
+    len: 0,
+    size: 3,
+    explorer: false,
+    synaptics: false,
+    tracker: synaptics::Tracker::new(),
+    buttons: 0,
+});
 
 /// The wheels in an IntelliMouse Explorer's fourth byte: (vertical,
 /// horizontal), both as the PS/2 mouse counts them (positive: towards the
@@ -78,6 +92,33 @@ fn reset() {
 }
 
 fn packet(s: &mut State) {
+    if s.synaptics {
+        let Some(pkt) = synaptics::decode(&s.packet) else {
+            return;
+        };
+        let out = s.tracker.feed(pkt);
+        let dev = s.device;
+        if out.dx != 0 {
+            justdrv::input_event(dev, INPUT_REL, AXIS_X, out.dx);
+        }
+        if out.dy != 0 {
+            justdrv::input_event(dev, INPUT_REL, AXIS_Y, out.dy);
+        }
+        if out.wheel != 0 {
+            justdrv::input_event(dev, INPUT_REL, AXIS_WHEEL, out.wheel);
+        }
+        if out.hwheel != 0 {
+            justdrv::input_event(dev, INPUT_REL, justdrv::AXIS_HWHEEL, out.hwheel);
+        }
+        let buttons = out.buttons & 3;
+        for (bit, code) in [(1u8, 0u32), (2, 1)] {
+            if (buttons ^ s.buttons) & bit != 0 {
+                justdrv::input_event(dev, INPUT_BUTTON, code, (buttons & bit != 0) as i32);
+            }
+        }
+        s.buttons = buttons;
+        return;
+    }
     let p = s.packet;
     if p[0] & 0xC0 != 0 {
         return; // overflow: drop the packet
@@ -123,7 +164,15 @@ unsafe extern "C" fn irq(_: *mut c_void) {
             continue; // keyboard data
         }
         let mut s = STATE.lock();
-        if s.len == 0 && byte & 0x08 == 0 {
+        if s.synaptics {
+            if s.len == 0 && (byte & 0xC8) != 0x80 {
+                continue;
+            }
+            if s.len == 3 && (byte & 0xC8) != 0xC0 {
+                s.len = 0;
+                continue;
+            }
+        } else if s.len == 0 && byte & 0x08 == 0 {
             continue; // out of sync: the first byte always has bit 3 set
         }
         let n = s.len;
@@ -152,16 +201,58 @@ fn knock(rates: [u8; 3]) -> Option<u8> {
     }
 }
 
-/// Defaults, the wheels if the mouse has them, reporting on. The packet
-/// size and whether it is an IntelliMouse Explorer, or None if no mouse
-/// answers.
-fn setup() -> Option<(usize, bool)> {
+/// Sends a Synaptics "sliced" command byte (four 2-bit resolution writes).
+fn synaptics_slice(cmd: u8) -> bool {
+    if write_mouse(0xE6) != Some(0xFA) {
+        return false;
+    }
+    for shift in [6u8, 4, 2, 0] {
+        let arg = (cmd >> shift) & 3;
+        if write_mouse(0xE8) != Some(0xFA) || write_mouse(arg) != Some(0xFA) {
+            return false;
+        }
+    }
+    true
+}
+
+/// Sends a Synaptics information query (`cmd`) and reads the 3-byte status reply.
+fn synaptics_query(cmd: u8) -> Option<[u8; 3]> {
+    if !synaptics_slice(cmd) || write_mouse(0xE9) != Some(0xFA) {
+        return None;
+    }
+    Some([read_byte(100)?, read_byte(100)?, read_byte(100)?])
+}
+
+/// Probes for a Synaptics PS/2 TouchPad and switches it to 6-byte absolute W-mode.
+/// Returns `Some(w_mode)` on success.
+fn try_synaptics() -> Option<bool> {
+    let ident = synaptics_query(0x00)?;
+    if ident[1] != 0x47 {
+        return None;
+    }
+    let caps = synaptics_query(0x02).unwrap_or([0, 0, 0]);
+    let w_mode = (caps[0] & 0x80) != 0;
+    // Mode byte: bit 7 = absolute mode, bit 6 = high rate (80/s), bit 0 = W-mode.
+    let mode = 0xC0 | u8::from(w_mode);
+    if !synaptics_slice(mode) || write_mouse(0xF3) != Some(0xFA) || write_mouse(20) != Some(0xFA) {
+        return None;
+    }
+    Some(w_mode)
+}
+
+/// Defaults, Synaptics absolute mode or IntelliMouse wheels, reporting on.
+/// Returns `(packet_size, explorer, synaptics, w_mode)`.
+fn setup() -> Option<(usize, bool, bool, bool)> {
     while port::inb(STATUS) & 1 != 0 {
         port::inb(DATA);
     }
     reset();
     if write_mouse(0xF6) != Some(0xFA) {
         return None;
+    }
+    if let Some(w_mode) = try_synaptics() {
+        write_mouse(0xF4); // start reporting
+        return Some((6, false, true, w_mode));
     }
     // IntelliMouse detection: sample rates 200, 100, 80, then read the id;
     // then the Explorer's: 200, 200, 80.
@@ -172,14 +263,14 @@ fn setup() -> Option<(usize, bool)> {
         explorer = knock([200, 200, 80]) == Some(4);
     }
     write_mouse(0xF4); // start reporting
-    Some((size, explorer))
+    Some((size, explorer, false, false))
 }
 
 fn probe(dev: &DeviceInfo) -> Status {
     if dev.name() != "ps2-mouse" {
         return E_NODEV;
     }
-    let Some((size, explorer)) = setup() else {
+    let Some((size, explorer, synaptics, w_mode)) = setup() else {
         return E_IO; // no mouse answers on the port
     };
     {
@@ -187,6 +278,9 @@ fn probe(dev: &DeviceInfo) -> Status {
         s.device = dev.id;
         s.size = size;
         s.explorer = explorer;
+        s.synaptics = synaptics;
+        s.tracker.w_mode = w_mode;
+        s.tracker.reset();
     }
     let st = justdrv::irq_attach(dev.id, dev.irq, irq, core::ptr::null_mut());
     if st != OK {
@@ -194,12 +288,14 @@ fn probe(dev: &DeviceInfo) -> Status {
     }
     drain();
     justdrv::power_hooks(dev.id, core::ptr::null_mut(), None, resume);
-    let wheels = match (size, explorer) {
-        (4, true) => ", with two wheels",
-        (4, false) => ", with wheel",
+    let kind = match (synaptics, w_mode, size, explorer) {
+        (true, true, _, _) => ", Synaptics touchpad (two-finger + edge scroll)",
+        (true, false, _, _) => ", Synaptics touchpad (edge scroll)",
+        (false, _, 4, true) => ", with two wheels",
+        (false, _, 4, false) => ", with wheel",
         _ => "",
     };
-    justdrv::info!("mouse ready on IRQ {}{wheels}", dev.irq);
+    justdrv::info!("mouse ready on IRQ {}{kind}", dev.irq);
     OK
 }
 
@@ -209,13 +305,16 @@ fn probe(dev: &DeviceInfo) -> Status {
 unsafe extern "C" fn resume(_: *mut c_void) -> Status {
     let device = STATE.lock().device;
     justdrv::irq_detach(device, 12);
-    let size = setup();
+    let cfg = setup();
     {
         let mut s = STATE.lock();
         s.len = 0;
-        if let Some((size, explorer)) = size {
+        s.tracker.reset();
+        if let Some((size, explorer, synaptics, w_mode)) = cfg {
             s.size = size;
             s.explorer = explorer;
+            s.synaptics = synaptics;
+            s.tracker.w_mode = w_mode;
         }
         if s.buttons != 0 {
             for (bit, code) in [(1u8, 0u32), (2, 1), (4, 2)] {
@@ -228,7 +327,7 @@ unsafe extern "C" fn resume(_: *mut c_void) -> Status {
     }
     justdrv::irq_attach(device, 12, irq, core::ptr::null_mut());
     drain();
-    if size.is_some() {
+    if cfg.is_some() {
         OK
     } else {
         E_IO
