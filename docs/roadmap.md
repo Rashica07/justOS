@@ -204,13 +204,12 @@ Manca: la firma anche per i programmi Linux e Windows (oggi solo HTTPS) e
 il ritorno alla versione precedente.
 
 **Pacchetti Debian.** Un `.deb` prende da solo quello che gli manca
-dall'archivio di Debian 13 (vedi `compat.md`, "Pacchetti Debian"). Manca:
-gli aggiornamenti dei pacchetti installati (un `deb upgrade`), il controllo
-delle autofirme e delle revoche delle chiavi, lo `.xz` (oggi `.gz` o
-l'indice non compresso: per questo `trixie-updates` e `trixie-security`,
-che hanno solo lo `.xz`, si saltano), gli altri componenti (`contrib`, `non-free`) se non
-aggiunti a mano, e il ritorno indietro del risolutore quando una scelta
-avida porta a un vicolo cieco.
+dall'archivio di Debian 13 (vedi `compat.md`, "Pacchetti Debian"), leggendo
+gli indici `.gz`, `.xz` (usati da `trixie-updates` e `trixie-security`) e non
+compressi. Manca: gli aggiornamenti dei pacchetti installati (un `deb upgrade`),
+il controllo delle autofirme e delle revoche delle chiavi, gli altri componenti
+(`contrib`, `non-free`) se non aggiunti a mano, e il ritorno indietro del
+risolutore quando una scelta avida porta a un vicolo cieco.
 ## 3. Plug and play
 
 | Cosa | Stato |
