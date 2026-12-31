@@ -2,20 +2,22 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
 
-## justOS 1.0 beta
+## justOS 0.26.0
 
-La prima beta della 1.0. justOS si installa su un PC vero e ha la sua scrivania, i file, il Wi-Fi, l'audio, il Negozio, il browser Point, le app Android, i programmi Linux e, installando Wine dal Negozio, molti di quelli Windows. Si aggiorna da solo, con la versione di prima sempre pronta se qualcosa non va.
+### Novità
 
-Ha tutto quello che c'è nella 0.25.0 (qui sotto). In più justOS distingue una beta dalla versione definitiva: quando uscirà la 1.0, sarà proposta anche a chi ha la beta.
+- **40 lingue.** Italiano, inglese, tedesco, portoghese, spagnolo, francese, olandese, polacco, romeno, turco, indonesiano, vietnamita, greco, russo, ucraino, arabo, danese, norvegese, bulgaro, serbo, catalano, ceco, slovacco, svedese, finlandese, ungherese, croato, sloveno, lituano, lettone, persiano, estone, ebraico, hindi, bengalese, thai, cinese semplificato e tradizionale, giapponese e coreano.
+- **Si cerca la lingua** scrivendo il suo nome (anche in inglese o italiano), nella configurazione iniziale e in *Impostazioni › Generale › Lingua*, che ora ha una pagina sua.
+- La ricerca delle Impostazioni trova le voci anche nella lingua che usi.
 
-### È una beta
+### Da sapere
 
-- L'abbiamo usata per lo più in macchina virtuale; il PC vero su cui la proviamo di più è un Dell Inspiron 1750. Molti driver, soprattutto di schede video e Wi-Fi recenti, sono scritti ma non ancora provati sull'hardware.
-- In Point mancano WebGL, WebAssembly e i video WebM: alcuni siti non funzionano. Nel Negozio ci sono altri browser.
-- La sospensione non parte se un dispositivo non sa riaccendersi da solo.
-- **Fai una copia dei tuoi file prima di installarla**, e se qualcosa non va [scrivicelo](https://github.com/justapps-it/justOS/issues).
+- **Le traduzioni sono fatte con l'AI e non sono state rilette da madrelingua.** Se qualcosa suona male, [scrivicelo](https://github.com/justapps-it/justOS/issues).
+- In thai, hindi e bengalese l'interfaccia si legge bene, ma il testo scritto da te non compone le sillabe. Di cinese, giapponese e coreano ci sono solo i caratteri usati dall'interfaccia: nei nomi dei file gli altri appaiono come «?».
+- Arabo, persiano ed ebraico si leggono da destra a sinistra, ma le finestre non sono specchiate.
+- Provata in macchina virtuale, non su un PC vero.
 
-Dalla 0.24 in poi si aggiorna con *Installa* in *Info sistema*.
+Dalla 0.24 si aggiorna con *Installa* in *Info sistema*.
 
 ## Novità della 0.25.0
 
