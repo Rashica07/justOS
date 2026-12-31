@@ -534,6 +534,95 @@ pub fn gpt_free(disk: &Arc<Disk>) -> Option<(u64, u64)> {
     read_table(disk)?.free(disk.sector_size as usize)
 }
 
+/// The largest free run of an MBR disk, 1 MiB aligned: (first sector,
+/// sectors). None: not MBR, all 4 primary slots are full, or no free run
+/// of at least 1 MiB.
+pub fn mbr_free(disk: &Arc<Disk>) -> Option<(u64, u64)> {
+    read_table(disk)?.mbr_free(disk.sector_size as usize, disk.sectors)
+}
+
+/// Initializes a whole writable disk with a fresh MBR partition table
+/// (clearing any leftover GPT headers). When `kind` is `Some(t)`, creates
+/// one 1 MiB-aligned primary partition of type `t` and returns it.
+pub fn mbr_init(disk: &Arc<Disk>, kind: Option<u8>) -> Result<Option<Arc<Disk>>, &'static str> {
+    if disk.parent.is_some() {
+        return Err("select a whole disk, not a partition");
+    }
+    if disk.readonly {
+        return Err("the disk is read only");
+    }
+    let mounted = crate::fs::volumes().iter().any(|v| v.disk().is_some_and(|d| d.overlaps(disk)));
+    if mounted {
+        return Err("a volume on this disk is in use");
+    }
+    let ss = disk.sector_size as usize;
+    if ss < 512 {
+        return Err("unsupported sector size");
+    }
+    let sig = 0x4A55_0000u32 ^ (crate::time::uptime_ms() as u32);
+    let mbr512 = match kind {
+        Some(t) => justpart::mbr_single(disk.sectors, ss, t, sig).ok_or("disk is too small for an MBR partition")?,
+        None => justpart::mbr_empty(sig),
+    };
+    let mut sector0 = alloc::vec![0u8; ss];
+    sector0[..512].copy_from_slice(&mbr512);
+    if disk.write(0, &sector0) != OK {
+        return Err("failed to write MBR");
+    }
+    // Clear any stale GPT primary header/entries (sectors 1..34) and backup header.
+    let zero = alloc::vec![0u8; ss];
+    for lba in 1..34u64.min(disk.sectors) {
+        let _ = disk.write(lba, &zero);
+    }
+    if disk.sectors > 34 {
+        let _ = disk.write(disk.sectors - 1, &zero);
+    }
+    if kind.is_some() {
+        let start = ((1usize << 20) / ss).max(1) as u64;
+        for off in 0..8u64 {
+            if start + off < disk.sectors {
+                let _ = disk.write(start + off, &zero);
+            }
+        }
+    }
+    let _ = disk.flush();
+    rescan(disk)?;
+    let part = kind.and_then(|_| find(&alloc::format!("{}p1", disk.name)));
+    Ok(part)
+}
+
+/// Adds a primary partition in the largest free 1 MiB-aligned gap of an MBR disk.
+pub fn mbr_add_partition(disk: &Arc<Disk>, kind: u8) -> Result<Arc<Disk>, &'static str> {
+    if disk.parent.is_some() {
+        return Err("select a whole disk, not a partition");
+    }
+    if disk.readonly {
+        return Err("the disk is read only");
+    }
+    let (start, sectors) = mbr_free(disk).ok_or("no free MBR space or all 4 primary slots are full")?;
+    let ss = disk.sector_size as usize;
+    let mut sector0 = alloc::vec![0u8; ss];
+    if disk.read(0, &mut sector0) != OK {
+        return Err("failed to read MBR");
+    }
+    let mut mbr512 = [0u8; 512];
+    mbr512.copy_from_slice(&sector0[..512]);
+    let index = justpart::mbr_add_partition(&mut mbr512, start, sectors, kind, false)?;
+    sector0[..512].copy_from_slice(&mbr512);
+    if disk.write(0, &sector0) != OK {
+        return Err("failed to write MBR");
+    }
+    let zero = alloc::vec![0u8; ss];
+    for off in 0..8u64 {
+        if start + off < disk.sectors {
+            let _ = disk.write(start + off, &zero);
+        }
+    }
+    let _ = disk.flush();
+    rescan(disk)?;
+    find(&alloc::format!("{}p{index}", disk.name)).ok_or("new partition did not appear after rescan")
+}
+
 /// The disk's partition table is a GPT.
 pub fn is_gpt(disk: &Arc<Disk>) -> bool {
     read_table(disk).is_some_and(|t| t.is_gpt())

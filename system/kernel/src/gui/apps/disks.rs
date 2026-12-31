@@ -27,6 +27,24 @@ enum Hot {
     Disk(usize),
     Eject(usize),
     Open(usize),
+    Check(usize),
+    Trim(usize),
+    InitMbr,
+    Erase,
+    ConfirmYes,
+    ConfirmNo,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ConfirmKind {
+    InitMbr,
+    Erase,
+}
+
+#[derive(Clone, PartialEq, Eq)]
+struct Confirm {
+    kind: ConfirmKind,
+    disk_name: String,
 }
 
 struct Part {
@@ -41,6 +59,7 @@ pub struct Disks {
     selected: usize,
     parts: Vec<Part>,
     hot: Option<Hot>,
+    confirm: Option<Confirm>,
     note: String,
     scroll: i32,
     seen: u64,
@@ -48,7 +67,7 @@ pub struct Disks {
 
 impl Disks {
     pub fn new() -> Disks {
-        let mut d = Disks { disks: Vec::new(), selected: 0, parts: Vec::new(), hot: None, note: String::new(), scroll: 0, seen: 0 };
+        let mut d = Disks { disks: Vec::new(), selected: 0, parts: Vec::new(), hot: None, confirm: None, note: String::new(), scroll: 0, seen: 0 };
         d.reload();
         d
     }
@@ -59,6 +78,11 @@ impl Disks {
         let name = self.disks.get(self.selected).map(|d| d.name.clone());
         self.disks = whole;
         self.selected = name.and_then(|n| self.disks.iter().position(|d| d.name == n)).unwrap_or(0).min(self.disks.len().saturating_sub(1));
+        if let Some(c) = &self.confirm {
+            if self.disks.get(self.selected).is_none_or(|d| d.name != c.disk_name) {
+                self.confirm = None;
+            }
+        }
         let vols = fs::volumes();
         let mut parts: Vec<Part> = match self.disks.get(self.selected) {
             Some(disk) => {
@@ -107,12 +131,58 @@ impl Disks {
     }
 
     fn eject_rect(part: Rect) -> Rect {
-        Rect::new(part.right() - 14 - 110, part.y + (part.h - 34) / 2, 110, 34)
+        Rect::new(part.right() - 14 - 104, part.y + (part.h - 34) / 2, 104, 34)
     }
 
-    fn open_rect(part: Rect) -> Rect {
-        let e = Self::eject_rect(part);
-        Rect::new(e.x - 8 - 90, e.y, 90, 34)
+    fn open_rect(part: Rect, removable: bool) -> Rect {
+        let right = if removable { Self::eject_rect(part).x - 8 } else { part.right() - 14 };
+        Rect::new(right - 84, part.y + (part.h - 34) / 2, 84, 34)
+    }
+
+    fn check_rect(part: Rect, removable: bool) -> Rect {
+        let o = Self::open_rect(part, removable);
+        Rect::new(o.x - 8 - 92, o.y, 92, 34)
+    }
+
+    fn trim_rect(part: Rect, removable: bool) -> Rect {
+        let c = Self::check_rect(part, removable);
+        Rect::new(c.x - 8 - 76, c.y, 76, 34)
+    }
+
+    fn disk_btn_right(area: Rect) -> Rect {
+        let m = Self::main(area);
+        Rect::new(m.right() - 144, m.y + 8, 144, 34)
+    }
+
+    fn disk_btn_left(area: Rect) -> Rect {
+        let r = Self::disk_btn_right(area);
+        Rect::new(r.x - 8 - 116, r.y, 116, 34)
+    }
+
+    fn is_system_disk(disk: &Arc<Disk>) -> bool {
+        fs::volumes().iter().any(|v| {
+            (v.name.eq_ignore_ascii_case("sys") || v.name.eq_ignore_ascii_case("boot"))
+                && v.disk().is_some_and(|d| d.overlaps(disk))
+        })
+    }
+
+    fn can_reset(&self) -> bool {
+        self.disks.get(self.selected).is_some_and(|d| !d.readonly && !Self::is_system_disk(d))
+    }
+
+    fn unmount_disk(disk: &Arc<Disk>) -> Result<(), String> {
+        let vols: Vec<String> = fs::volumes()
+            .into_iter()
+            .filter(|v| v.disk().is_some_and(|d| d.overlaps(disk)))
+            .map(|v| v.name.clone())
+            .collect();
+        for name in vols {
+            if name.eq_ignore_ascii_case("sys") || name.eq_ignore_ascii_case("boot") {
+                return Err(format!("{name}: in uso dal sistema"));
+            }
+            fs::unmount(&name).map_err(|e| format!("{name}: {e}"))?;
+        }
+        Ok(())
     }
 
     fn removable(&self) -> bool {
@@ -123,16 +193,43 @@ impl Disks {
         if let Some(i) = (0..self.disks.len()).find(|&i| Self::disk_rect(area, i).contains(x, y)) {
             return Some(Hot::Disk(i));
         }
+        if self.can_reset() {
+            if self.confirm.is_some() {
+                if Self::disk_btn_right(area).contains(x, y) {
+                    return Some(Hot::ConfirmNo);
+                }
+                if Self::disk_btn_left(area).contains(x, y) {
+                    return Some(Hot::ConfirmYes);
+                }
+            } else {
+                if Self::disk_btn_right(area).contains(x, y) {
+                    return Some(Hot::InitMbr);
+                }
+                if Self::disk_btn_left(area).contains(x, y) {
+                    return Some(Hot::Erase);
+                }
+            }
+        }
+        let rem = self.removable();
         for (i, p) in self.parts.iter().enumerate() {
             let r = self.part_rect(area, i);
-            if p.volume.is_none() || !r.contains(x, y) {
+            let Some((_, fs_kind, ..)) = &p.volume else { continue };
+            if !r.contains(x, y) {
                 continue;
             }
-            if self.removable() && Self::eject_rect(r).contains(x, y) {
+            if rem && Self::eject_rect(r).contains(x, y) {
                 return Some(Hot::Eject(i));
             }
-            if Self::open_rect(r).contains(x, y) {
+            if Self::open_rect(r, rem).contains(x, y) {
                 return Some(Hot::Open(i));
+            }
+            if *fs_kind == "JustFS" {
+                if Self::check_rect(r, rem).contains(x, y) {
+                    return Some(Hot::Check(i));
+                }
+                if p.disk.can_discard() && Self::trim_rect(r, rem).contains(x, y) {
+                    return Some(Hot::Trim(i));
+                }
             }
         }
         None
@@ -218,6 +315,19 @@ impl App for Disks {
         // The disk.
         let model = if disk.model.trim().is_empty() { disk.name.clone() } else { String::from(disk.model.trim()) };
         text::draw(c, Font::Heading, m.x, m.y + 4, &model, ui::text());
+        if self.can_reset() {
+            if let Some(what) = &self.confirm {
+                let yes = match what.kind {
+                    ConfirmKind::InitMbr => "Conferma MBR",
+                    ConfirmKind::Erase => "Conferma",
+                };
+                ui::button(c, Self::disk_btn_left(area), yes, true, self.hot == Some(Hot::ConfirmYes));
+                ui::button(c, Self::disk_btn_right(area), "Annulla", false, self.hot == Some(Hot::ConfirmNo));
+            } else {
+                ui::button(c, Self::disk_btn_left(area), "Formatta", false, self.hot == Some(Hot::Erase));
+                ui::button(c, Self::disk_btn_right(area), "Inizializza MBR", false, self.hot == Some(Hot::InitMbr));
+            }
+        }
         let mut facts = format!("{} · {} · {} · partizioni: {}", disk.name, Size(disk.size_bytes()), Self::kind_of(&disk), Self::table(&disk));
         if disk.readonly {
             facts.push_str(" · sola lettura");
@@ -270,8 +380,15 @@ impl App for Disks {
                         let full = f * 10 < *t;
                         c.fill_round(Rect::new(mr.x, mr.y, used, 5), 2, if full { 0xFFFF_3B30 } else { ui::accent() });
                     }
-                    ui::button(c, Self::open_rect(r), "Apri", false, self.hot == Some(Hot::Open(i)));
-                    if self.removable() {
+                    let rem = self.removable();
+                    if *fs_kind == "JustFS" {
+                        if p.disk.can_discard() {
+                            ui::button(c, Self::trim_rect(r, rem), "TRIM", false, self.hot == Some(Hot::Trim(i)));
+                        }
+                        ui::button(c, Self::check_rect(r, rem), "Verifica", false, self.hot == Some(Hot::Check(i)));
+                    }
+                    ui::button(c, Self::open_rect(r, rem), "Apri", false, self.hot == Some(Hot::Open(i)));
+                    if rem {
                         ui::button(c, Self::eject_rect(r), "Espelli", true, self.hot == Some(Hot::Eject(i)));
                     }
                 }
@@ -294,12 +411,76 @@ impl App for Disks {
             Some(Hot::Disk(i)) => {
                 self.selected = i;
                 self.scroll = 0;
+                self.confirm = None;
                 self.note.clear();
                 self.reload();
+            }
+            Some(Hot::InitMbr) => {
+                if let Some(disk) = self.disks.get(self.selected) {
+                    self.confirm = Some(Confirm { kind: ConfirmKind::InitMbr, disk_name: disk.name.clone() });
+                    self.note = String::from("Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).");
+                }
+            }
+            Some(Hot::Erase) => {
+                if let Some(disk) = self.disks.get(self.selected) {
+                    self.confirm = Some(Confirm { kind: ConfirmKind::Erase, disk_name: disk.name.clone() });
+                    self.note = String::from("Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).");
+                }
+            }
+            Some(Hot::ConfirmNo) => {
+                self.confirm = None;
+                self.note.clear();
+            }
+            Some(Hot::ConfirmYes) => {
+                let what = self.confirm.take();
+                if let (Some(what), Some(disk)) = (what, self.disks.get(self.selected).cloned()) {
+                    if disk.name != what.disk_name {
+                        self.note = String::from("Il disco selezionato è cambiato: operazione annullata.");
+                    } else if let Err(e) = Self::unmount_disk(&disk) {
+                        self.note = format!("Impossibile smontare: {e}");
+                    } else {
+                        self.note = match what.kind {
+                            ConfirmKind::InitMbr => match block::mbr_init(&disk, Some(justpart::MBR_JUSTFS)) {
+                                Ok(Some(part)) => match fs::format(&part, "Disco") {
+                                    Ok(name) => format!("{}: MBR creata e formattata ({name}:)", disk.name),
+                                    Err(e) => format!("{}: MBR creata, formattazione fallita ({e})", disk.name),
+                                },
+                                Ok(None) => format!("{}: tabella MBR creata", disk.name),
+                                Err(e) => format!("{}: {e}", disk.name),
+                            },
+                            ConfirmKind::Erase => match block::mbr_init(&disk, None) {
+                                Err(e) => format!("{}: {e}", disk.name),
+                                Ok(_) => match fs::format(&disk, "Disco") {
+                                    Ok(name) => format!("{}: disco azzerato e montato come {name}:", disk.name),
+                                    Err(e) => format!("{}: formattazione fallita ({e})", disk.name),
+                                },
+                            },
+                        };
+                        self.reload();
+                    }
+                }
             }
             Some(Hot::Open(i)) => {
                 if let Some((name, ..)) = self.parts.get(i).and_then(|p| p.volume.as_ref()) {
                     return Action::OpenFile(format!("{name}:/"));
+                }
+            }
+            Some(Hot::Check(i)) => {
+                if let Some((name, ..)) = self.parts.get(i).and_then(|p| p.volume.clone()) {
+                    self.note = match fs::check(&name) {
+                        Ok(0) => format!("{name}: nessun problema trovato"),
+                        Ok(n) => format!("{name}: {n} problemi trovati"),
+                        Err(e) => format!("{name}: verifica non riuscita ({e})"),
+                    };
+                }
+            }
+            Some(Hot::Trim(i)) => {
+                if let Some((name, ..)) = self.parts.get(i).and_then(|p| p.volume.clone()) {
+                    self.note = match fs::discard_free(&name) {
+                        Ok(Some(bytes)) => format!("{name}: ottimizzati {}", Size(bytes)),
+                        Ok(None) => format!("{name}: TRIM non supportato"),
+                        Err(e) => format!("{name}: TRIM non riuscito ({e})"),
+                    };
                 }
             }
             Some(Hot::Eject(i)) => {
