@@ -266,6 +266,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "ismbus"
+version = "0.1.0"
+dependencies = [
+ "justdrv",
+]
+
+[[package]]
 name = "iwlwifi"
 version = "0.2.0"
 dependencies = [
