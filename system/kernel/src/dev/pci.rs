@@ -208,23 +208,69 @@ fn function_info(loc: u32) -> Option<DeviceInfo> {
     Some(info)
 }
 
-/// Every PCI function on every bus.
-pub fn scan() -> Vec<DeviceInfo> {
-    let mut out = Vec::new();
-    for bus in 0..256u32 {
-        for slot in 0..32u32 {
-            let loc = bus << 8 | slot << 3;
-            let Some(first) = function_info(loc) else { continue };
-            let multi = read(loc, 0x0E, 1) & 0x80 != 0;
-            out.push(first);
-            if multi {
-                for func in 1..8 {
-                    if let Some(f) = function_info(loc | func) {
-                        out.push(f);
+/// Scans a single PCI bus, appending present functions to `out` and queuing
+/// any secondary/subordinate buses behind PCI-to-PCI or CardBus bridges.
+fn scan_bus(bus: u8, visited: &mut [bool; 256], queue: &mut Vec<u8>, out: &mut Vec<DeviceInfo>) {
+    for slot in 0..32u32 {
+        let base = u32::from(bus) << 8 | slot << 3;
+        let Some(first) = function_info(base) else { continue };
+        let header0 = read(base, 0x0E, 1);
+        let multi = header0 & 0x80 != 0;
+        let funcs = if multi { 8 } else { 1 };
+        for func in 0..funcs {
+            let loc = base | func;
+            let info = if func == 0 {
+                first
+            } else if let Some(f) = function_info(loc) {
+                f
+            } else {
+                continue;
+            };
+            let htype = read(loc, 0x0E, 1) & 0x7F;
+            if info.class == 0x06 && (htype == 1 || htype == 2) {
+                let sec = read(loc, 0x19, 1) as u8;
+                let sub = read(loc, 0x1A, 1) as u8;
+                if sec != 0 {
+                    let last = sub.max(sec);
+                    for child in sec..=last {
+                        if !visited[child as usize] {
+                            visited[child as usize] = true;
+                            queue.push(child);
+                        }
                     }
                 }
             }
+            out.push(info);
         }
+    }
+}
+
+/// Every PCI function reachable from the root host bridges and their
+/// PCI-to-PCI / CardBus bridges (avoids probing 256 buses on every periodic
+/// hotplug scan while preserving bridge and hotplug discovery).
+pub fn scan() -> Vec<DeviceInfo> {
+    let mut out = Vec::new();
+    let mut visited = [false; 256];
+    let mut queue = Vec::new();
+
+    // Bus 0 is always present; a multi-function host bridge at 00:00.x may
+    // expose additional root buses (one per present function).
+    visited[0] = true;
+    queue.push(0u8);
+    if read32(0, 0) & 0xFFFF != 0xFFFF && read(0, 0x0E, 1) & 0x80 != 0 {
+        for func in 1..8u8 {
+            if read32(u32::from(func), 0) & 0xFFFF != 0xFFFF && !visited[func as usize] {
+                visited[func as usize] = true;
+                queue.push(func);
+            }
+        }
+    }
+
+    let mut i = 0;
+    while i < queue.len() {
+        let bus = queue[i];
+        i += 1;
+        scan_bus(bus, &mut visited, &mut queue, &mut out);
     }
     out
 }
