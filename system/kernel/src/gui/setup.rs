@@ -282,11 +282,11 @@ impl Setup {
             // The languages, in rows under the welcome.
             WELCOME => {
                 let n = justlang::Lang::ALL.len() as i32;
-                let w = 124;
-                let cols = ((card.w - 40 + 8) / (w + 8)).clamp(1, 6).min(n);
-                let x0 = cx - (cols * w + (cols - 1) * 8) / 2;
+                let w = 96;
+                let cols = ((card.w - 40 + 6) / (w + 6)).clamp(1, 6).min(n);
+                let x0 = cx - (cols * w + (cols - 1) * 6) / 2;
                 for i in 0..n {
-                    v.push(Rect::new(x0 + (i % cols) * (w + 8), top + 156 + (i / cols) * 38, w, 32));
+                    v.push(Rect::new(x0 + (i % cols) * (w + 6), top + 154 + (i / cols) * 32, w, 28));
                 }
             }
             KEYS => {
@@ -923,12 +923,12 @@ impl Setup {
                 let now = justlang::current();
                 for (r, lang) in parts.iter().zip(justlang::Lang::ALL) {
                     let sel = lang == now;
-                    c.fill_round(*r, 18, if sel { ui::accent() } else { ui::well() });
+                    c.fill_round(*r, 14, if sel { ui::accent() } else { ui::well() });
                     if !sel {
-                        c.stroke_round(*r, 18, 1, ui::line());
+                        c.stroke_round(*r, 14, 1, ui::line());
                     }
                     let _raw = justlang::Raw::begin();
-                    text::draw_centered(c, Font::Small, r.x + r.w / 2, r.y + 8, lang.name(), if sel { justkit::color::on_accent() } else { ui::text_dim() });
+                    text::draw_centered(c, Font::Small, r.x + r.w / 2, r.y + 6, lang.name(), if sel { justkit::color::on_accent() } else { ui::text_dim() });
                 }
             }
             KEYS => {

@@ -88,7 +88,7 @@ languages! {
     Pl "pl" "Polski" "pl_PL.UTF-8" include_str!("pl.txt"),
     Ro "ro" "Română" "ro_RO.UTF-8" include_str!("ro.txt"),
     Tr "tr" "Türkçe" "tr_TR.UTF-8" include_str!("tr.txt"),
-    Id "id" "Bahasa Indonesia" "id_ID.UTF-8" include_str!("id.txt"),
+    Id "id" "Indonesia" "id_ID.UTF-8" include_str!("id.txt"),
     Vi "vi" "Tiếng Việt" "vi_VN.UTF-8" include_str!("vi.txt"),
     El "el" "Ελληνικά" "el_GR.UTF-8" include_str!("el.txt"),
     Ru "ru" "Русский" "ru_RU.UTF-8" include_str!("ru.txt"),
