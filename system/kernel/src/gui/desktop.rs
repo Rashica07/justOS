@@ -611,6 +611,10 @@ struct Desktop {
     quiet: bool,
     /// When the user last pressed a key or moved the pointer (uptime, ms).
     last_input: u64,
+    /// Idle power management: pre-dimmed, screen blanked, and last auto-sleep request.
+    dimmed: bool,
+    display_off: bool,
+    idle_sleep_at: u64,
     /// Where the window being dragged would snap if dropped now.
     snap_preview: Option<Rect>,
     /// The virtual desktop shown, and how many there are.
@@ -3506,12 +3510,76 @@ impl Desktop {
         }
     }
 
-    fn handle(&mut self, l: &mut Looper, ev: Event) -> bool {
-        if matches!(ev, Event::Press { .. } | Event::Key(_) | Event::Shortcut(_) | Event::Move { .. } | Event::Wheel { .. } | Event::HWheel { .. }) {
-            self.last_input = time::uptime_ms();
+    /// Automatic display dim, display-off, and system sleep after inactivity,
+    /// using separate timers for battery vs. AC power.
+    fn idle_power(&mut self, l: &mut Looper) {
+        if self.sh.ending.is_some() {
+            return;
         }
-        if matches!(ev, Event::Tick) && !self.sh.locked {
-            self.idle_lock(l);
+        let s = settings::get();
+        let on_ac = crate::acpi::power::battery().is_none_or(|(_, plugged)| plugged);
+        let off_min = if on_ac { s.display_off_ac } else { s.display_off_battery };
+        let sleep_min = if on_ac { s.sleep_after_ac } else { s.sleep_after_battery };
+        let now = time::uptime_ms();
+        let idle = now.saturating_sub(self.last_input);
+
+        if off_min > 0 {
+            let off_ms = u64::from(off_min) * 60_000;
+            if !self.display_off && idle >= off_ms {
+                self.display_off = true;
+                self.dimmed = false;
+                crate::gui::set_dimmed(false);
+                crate::gui::set_screen_off(true);
+            } else if !self.display_off && !self.dimmed && off_ms > 30_000 && idle >= off_ms - 30_000 {
+                self.dimmed = true;
+                crate::gui::set_dimmed(true);
+                l.damage(self.screen());
+            }
+        } else if self.dimmed || self.display_off {
+            self.dimmed = false;
+            self.display_off = false;
+            crate::gui::set_dimmed(false);
+            crate::gui::set_screen_off(false);
+            l.damage(self.screen());
+        }
+
+        if sleep_min > 0 {
+            let sleep_ms = u64::from(sleep_min) * 60_000;
+            let update_busy = matches!(
+                crate::update::state(),
+                crate::update::State::Downloading { .. } | crate::update::State::Installing { .. }
+            );
+            if idle >= sleep_ms && !update_busy && now >= self.idle_sleep_at.saturating_add(60_000) && crate::sleep::available().is_ok() {
+                self.idle_sleep_at = now;
+                crate::sleep::request("idle timeout");
+            }
+        }
+    }
+
+    fn handle(&mut self, l: &mut Looper, ev: Event) -> bool {
+        let is_input = matches!(ev, Event::Press { .. } | Event::Key(_) | Event::Shortcut(_) | Event::Move { .. } | Event::Wheel { .. } | Event::HWheel { .. });
+        if is_input {
+            self.last_input = time::uptime_ms();
+            if self.dimmed {
+                self.dimmed = false;
+                crate::gui::set_dimmed(false);
+                l.damage(self.screen());
+            }
+            if self.display_off {
+                self.display_off = false;
+                crate::gui::set_screen_off(false);
+                l.damage(self.screen());
+                // Consume the wake click/key so it does not trigger anything underneath.
+                if !matches!(ev, Event::Move { .. }) {
+                    return false;
+                }
+            }
+        }
+        if matches!(ev, Event::Tick) {
+            if !self.sh.locked {
+                self.idle_lock(l);
+            }
+            self.idle_power(l);
         }
         if self.sh.locked {
             // The keypad, the keys, the clock: nothing else.
@@ -4110,6 +4178,9 @@ pub fn run(d: &mut Display) {
         history: Vec::new(),
         quiet: false,
         last_input: time::uptime_ms(),
+        dimmed: false,
+        display_off: false,
+        idle_sleep_at: 0,
         snap_preview: None,
         space: 0,
         spaces: 1,

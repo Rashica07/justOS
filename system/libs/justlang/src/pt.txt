@@ -5653,3 +5653,70 @@ Escreva um endereço ou algo para procurar.
 
 È uscito justOS {}: si installa da Info sistema.
 Saiu o justOS {}: instala-se em Informações do sistema.
+
+# system/kernel/src/gui/apps/prefs.rs (Energia)
+1 min
+1 min
+
+3 min
+3 min
+
+10 min
+10 min
+
+30 min
+30 min
+
+1 ora
+1 hora
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Desliga a tela e coloca o computador em suspensão após inatividade, com tempos separados na bateria e na tomada.
+
+Alimentatore collegato
+Carregador conectado
+
+A batteria
+Na bateria
+
+Rete elettrica
+Energia elétrica
+
+Stato attuale del computer
+Estado atual de energia
+
+In scarica
+Descarregando
+
+Carica
+Carregada
+
+Batteria interna
+Bateria interna
+
+Salute batteria
+Saúde da bateria
+
+Capacità massima rispetto al nuovo
+Capacidade máxima em relação à nova
+
+Spegni schermo (batteria)
+Desligar tela (bateria)
+
+Senza attività a batteria
+Sem atividade na bateria
+
+Sospendi (batteria)
+Suspender (bateria)
+
+Mette il computer in sospensione
+Coloca o computador em suspensão
+
+Spegni schermo (corrente)
+Desligar tela (tomada)
+
+Senza attività collegato alla rete
+Sem atividade conectado à tomada
+
+Sospendi (corrente)
+Suspender (tomada)
