@@ -1,0 +1,11 @@
+# Broadcom AirForce 802.11b/g SoftMAC cards on SSB (BCM4311, BCM4312).
+# Stage 1-3 bring-up only: enumerates SSB cores, validates SPROM, reports
+# the 802.11 core revision and MAC address, and checks for firmware in
+# sys:/system/firmware/b43/. Does not register a Wi-Fi interface yet.
+name        = bwi
+version     = 0.1.0
+class       = network
+description = Broadcom 802.11g Wi-Fi probe (BCM4311, BCM4312)
+author      = justOS
+match       = pci 14e4:4311
+match       = pci 14e4:4312
