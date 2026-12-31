@@ -1,0 +1,7873 @@
+# vi: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+Tài khoản của máy tính này
+
+Utente
+Người dùng
+
+Togli dalla scrivania
+Xóa khỏi màn hình nền
+
+Aggiungi alla scrivania
+Thêm vào màn hình nền
+
+Impostazioni di sistema…
+Cài đặt hệ thống…
+
+Schermata
+Ảnh chụp màn hình
+
+Blocca schermo
+Khóa màn hình
+
+Sospendi
+Ngủ
+
+Rilascia qui
+Thả vào đây
+
+Con JustOS Link
+Bằng JustOS Link
+
+Zip accanto al file
+Nén zip cạnh tệp
+
+Negli appunti
+Vào bảng nhớ tạm
+
+Cerca negli appunti
+Tìm trong bảng nhớ tạm
+
+Quello che copi resta qui, anche dal telefono con Link.
+Nội dung bạn sao chép được lưu ở đây, kể cả từ điện thoại qua Link.
+
+Prova con altre parole.
+Hãy thử từ khác.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter để dán · Del để xóa · đồng bộ với Link
+
+Sulla scrivania
+Trên màn hình nền
+
+Suggerite
+Đề xuất
+
+Nessun risultato per “{}”
+Không có kết quả cho “{}”
+
+Notifiche
+Thông báo
+
+Notifica silenziata
+Đã tắt tiếng thông báo
+
+premi un tasto per sbloccare
+nhấn một phím để mở khóa
+
+premi un tasto per entrare
+nhấn một phím để đăng nhập
+
+Bentornato
+Chào mừng trở lại
+
+Password errata
+Sai mật khẩu
+
+Scrivi la password
+Nhập mật khẩu
+
+Non connesso
+Chưa kết nối
+
+Nessun adattatore
+Không có bộ điều hợp
+
+Disattivato
+Tắt
+
+Attivo
+Bật
+
+Non disturbare
+Không làm phiền
+
+Nessuna musica
+Không có nhạc
+
+Apri Musica
+Mở Nhạc
+
+Riavvia
+Khởi động lại
+
+Spegni
+Tắt máy
+
+In carica
+Đang sạc
+
+Carica bassa
+Pin yếu
+
+Batteria
+Pin
+
+Alimentazione
+Nguồn
+
+Corrente
+Đã cắm điện
+
+Nessuna batteria
+Không có pin
+
+Programmi aperti · metti in pausa quelli che non usi
+Chương trình đang mở · tạm dừng cái bạn không dùng
+
+Nessun programma in esecuzione
+Không có chương trình nào đang chạy
+
+Le app di sistema non si mettono in pausa.
+Không thể tạm dừng ứng dụng hệ thống.
+
+Gestione attività…
+Trình quản lý tác vụ…
+
+Nessuna notifica
+Không có thông báo
+
+Le notifiche che arrivano restano qui.
+Thông báo bạn nhận được sẽ nằm ở đây.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (cuộn để xem thêm)
+
+Reti disponibili
+Mạng hiện có
+
+Nessuna rete trovata
+Không tìm thấy mạng
+
+Il Bluetooth è disattivato
+Bluetooth đang tắt
+
+Nessun dispositivo
+Không có thiết bị
+
+Impostazioni Wi-Fi…
+Cài đặt Wi-Fi…
+
+Impostazioni Bluetooth…
+Cài đặt Bluetooth…
+
+Spegnere il computer?
+Tắt máy tính?
+
+Le app aperte verranno chiuse.
+Các ứng dụng đang mở sẽ bị đóng.
+
+Windows non è pronto
+Windows chưa sẵn sàng
+
+{} si apre da solo
+{} sẽ tự mở
+
+Calcolo il tempo che manca…
+Đang ước tính thời gian còn lại…
+
+Riprova
+Thử lại
+
+Da {}
+Từ {}
+
+Installata
+Đã cài đặt
+
+Download in corso
+Đang tải xuống
+
+Solo questa volta
+Chỉ lần này
+
+Ancora
+Lần nữa
+
+Trascina per scegliere un'area · Esc per uscire
+Kéo để chọn vùng · Esc để thoát
+
+Fai clic su una finestra · Esc per uscire
+Bấm vào một cửa sổ · Esc để thoát
+
+Fai clic per catturare lo schermo · Esc per uscire
+Bấm để chụp màn hình · Esc để thoát
+
+Ritaglio salvato
+Đã lưu ảnh cắt
+
+Ritaglio non salvato
+Chưa lưu được ảnh cắt
+
+Batteria al {}%
+Pin còn {}%
+
+Collega l'alimentatore
+Hãy cắm bộ sạc
+
+Pronti da installare
+Sẵn sàng cài đặt
+
+Disco quasi pieno
+Ổ đĩa gần đầy
+
+Connesso
+Đã kết nối
+
+Aggiungi widget
+Thêm tiện ích
+
+Fine
+Xong
+
+Widget
+Tiện ích
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Màn hình nền hết chỗ: hãy xóa bớt một tiện ích hoặc thu nhỏ nó.
+
+Non si può espellere: qualcosa la sta usando.
+Không thể đẩy ra: đang có chương trình sử dụng.
+
+Buongiorno
+Chào buổi sáng
+
+Buon pomeriggio
+Chào buổi chiều
+
+Buonasera
+Chào buổi tối
+
+Buonanotte
+Chúc ngủ ngon
+
+Prossimi eventi
+Sự kiện sắp tới
+
+Nessun evento questa settimana
+Không có sự kiện tuần này
+
+Memoria {} su {}
+Bộ nhớ {} / {}
+
+Acceso da {} h {} min
+Đã chạy {} giờ {} phút
+
+Con la batteria
+Đang dùng pin
+
+Collegata all'alimentatore
+Đã cắm điện
+
+Quasi scarica
+Gần cạn pin
+
+Carica sufficiente
+Pin còn đủ
+
+Alimentazione di rete
+Nguồn điện lưới
+
+Spazio
+Lưu trữ
+
+Niente in riproduzione
+Không có gì đang phát
+
+Aggiungi un widget
+Thêm tiện ích
+
+Clic per aggiungerlo
+Bấm để thêm
+
+Sulla scrivania ci sono già tutti.
+Tất cả đã có trên màn hình nền.
+
+Applicazioni
+Ứng dụng
+
+Non installato: {}
+Chưa cài đặt: {}
+
+Nessuna app può aprire questo tipo di file.
+Không ứng dụng nào mở được loại tệp này.
+
+Non si è potuto avviare: {}
+Không thể khởi động: {}
+
+«{}» si è chiuso per un errore.
+“{}” đã thoát do lỗi.
+
+Non si è avviato.
+Không khởi động được.
+
+non trovo la voce di avvio di Windows
+không tìm thấy mục khởi động Windows
+
+Non riesco a riavviare in Windows
+Không thể khởi động lại vào Windows
+
+Schermata salvata
+Đã lưu ảnh chụp màn hình
+
+Schermata non salvata
+Chưa lưu được ảnh chụp màn hình
+
+Svuota cestino
+Dọn sạch thùng rác
+
+Mostra
+Hiển thị
+
+Nuova finestra
+Cửa sổ mới
+
+Rimuovi dal dock
+Xóa khỏi Dock
+
+Mantieni nel dock
+Giữ trong Dock
+
+Impostazioni del dock…
+Cài đặt Dock…
+
+Il Cestino è già vuoto.
+Thùng rác đã trống.
+
+Cestino svuotato
+Đã dọn sạch thùng rác
+
+Cestino non svuotato
+Chưa dọn được thùng rác
+
+Esci da schermo intero
+Thoát toàn màn hình
+
+Schermo intero
+Toàn màn hình
+
+Riduci nel dock\tJust+M
+Thu nhỏ vào Dock\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Phím tắt\tJust+K
+
+Chiudi la finestra\tJust+W
+Đóng cửa sổ\tJust+W
+
+Chiudi l'app\tJust+Q
+Thoát ứng dụng\tJust+Q
+
+Non apre {}.
+Không thể mở {}.
+
+Nessuna finestra su questo desktop
+Không có cửa sổ nào trên màn hình này
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Bấm cửa sổ để chọn · kéo sang màn hình khác để chuyển · Esc để thoát
+
+Nascondi i widget
+Ẩn tiện ích
+
+Mostra i widget
+Hiện tiện ích
+
+Cambia sfondo
+Đổi hình nền
+
+Impostazioni Schermo…
+Cài đặt màn hình…
+
+Info su justOS
+Giới thiệu về justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+Mở “Từ Windows sang justOS” bằng Just+Space
+
+Finestra
+Cửa sổ
+
+Chiudi l'app
+Thoát ứng dụng
+
+Riduci nel dock
+Thu nhỏ vào Dock
+
+Affianca
+Xếp cạnh nhau
+
+Just+Su, Giù
+Just+Lên, Xuống
+
+Il primo menu
+Menu đầu tiên
+
+Cerca e apri
+Tìm và mở
+
+Desktop e finestre
+Màn hình ảo và cửa sổ
+
+Finestra successiva
+Cửa sổ kế tiếp
+
+Queste scorciatoie
+Các phím tắt này
+
+Blocca
+Khóa
+
+Mostra la scrivania
+Hiện màn hình nền
+
+Emoji e simboli
+Emoji và ký hiệu
+
+Cronologia degli appunti
+Lịch sử bảng nhớ tạm
+
+Istantanea dello schermo
+Chụp màn hình
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Giữ phím Just để xem
+
+Saluto
+Lời chào
+
+Eventi
+Sự kiện
+
+Il saluto e la data
+Lời chào và ngày tháng
+
+Oggi, o tutto il mese
+Hôm nay, hoặc cả tháng
+
+Memoria, rete e da quanto è acceso
+Bộ nhớ, mạng và thời gian chạy
+
+Il brano che suona, con i comandi
+Bài đang phát, kèm nút điều khiển
+
+L'ultima nota
+Ghi chú mới nhất
+
+Le cose da fare
+Việc cần làm
+
+La carica della batteria
+Mức pin
+
+Lo spazio libero dei dischi
+Dung lượng trống trên ổ đĩa
+
+Le app di una cartella del launchpad
+Ứng dụng trong một thư mục launchpad
+
+Piccolo
+Nhỏ
+
+Medio
+Vừa
+
+Grande
+Lớn
+
+justOS si è dovuto fermare
+justOS đã phải dừng
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+Đã xảy ra sự cố mà hệ thống không tự khắc phục được.
+
+Spegni e riaccendi il computer.
+Hãy tắt máy rồi bật lại.
+
+Tramonto
+Hoàng hôn
+
+Notte
+Đêm
+
+giù
+xuống
+
+paggiù
+pgdn
+
+Su
+Lên
+
+Giù
+Xuống
+
+Sinistra
+Trái
+
+Destra
+Phải
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} không phải là thư mục
+
+{}: non si può spostare un volume
+{}: không thể di chuyển ổ đĩa
+
+{} non c'è più
+{} không còn nữa
+
+{} non può andare dentro sé stessa
+{} không thể nằm trong chính nó
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Ghi chú
+
+Promemoria
+Lời nhắc
+
+Foto
+Ảnh
+
+Negozio
+Cửa hàng
+
+Impostazioni
+Cài đặt
+
+Gestione attività
+Trình quản lý tác vụ
+
+Terminale
+Terminal
+
+Tastiera su schermo
+Bàn phím ảo
+
+Lente d'ingrandimento
+Kính lúp
+
+Strumento di cattura
+Công cụ cắt
+
+Registratore di suoni
+Máy ghi âm
+
+Da Windows a justOS
+Từ Windows sang justOS
+
+Produttività
+Năng suất
+
+Multimedia
+Đa phương tiện
+
+Giochi
+Trò chơi
+
+Sviluppatori
+Lập trình viên
+
+Ufficio
+Văn phòng
+
+Creatività
+Sáng tạo
+
+Internet
+Internet
+
+Strumenti
+Công cụ
+
+Altre
+Khác
+
+Le app per macOS non funzionano su justOS.
+Ứng dụng macOS không chạy được trên justOS.
+
+Si sta avviando: la finestra arriva tra poco.
+Đang khởi động: cửa sổ sẽ hiện ra ngay.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox đang mở: hãy mở địa chỉ từ đó, hoặc đóng lại rồi thử lại.
+
+Serve Firefox per aprire le pagine web.
+Cần Firefox để mở trang web.
+
+Si avvia con Wine…
+Đang khởi động bằng Wine…
+
+Wine non è riuscito ad avviarlo.
+Wine không khởi động được.
+
+Un'altra installazione è ancora in corso.
+Một quá trình cài đặt khác vẫn đang chạy.
+
+L'installazione non è riuscita (codice {}).
+Cài đặt thất bại (mã {}).
+
+L'installazione non è partita.
+Trình cài đặt không khởi động.
+
+Installo «{}»…
+Đang cài đặt “{}”…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+Mở tệp Windows này cần Wine, nhưng hệ thống này không có.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Loại AppImage này (đời đầu, nay đã lỗi thời) không mở được trên justOS.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+Để mở AppImage, trước hết hãy chép nó vào một thư mục trong Thư mục riêng.
+
+Si estrae, ci vuole un po'…
+Đang giải nén, sẽ mất một lúc…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+AppImage này không khởi động: justOS cần chương trình Wayland, không dùng FUSE.
+
+Questo file .desktop non dice quale programma avviare.
+Tệp .desktop này không cho biết cần khởi động chương trình nào.
+
+Il programma «{}» non è in questo sistema.
+Hệ thống này không có chương trình “{}”.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox đang mở: hãy mở trang từ đó (Ctrl+O), hoặc đóng lại rồi thử lại.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+Bản vá .msp không chạy trên justOS: bạn cần chương trình cần cập nhật, kèm bộ cài của nó.
+
+I pacchetti .msix non funzionano su justOS.
+Gói .msix không chạy trên justOS.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+Đã nhận bảng nhớ tạm từ {}
+
+Link aperto da {}
+Liên kết được mở từ {}
+
+vuole collegarsi a questo computer
+muốn kết nối với máy tính này
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Nhập mã này trên điện thoại. Nếu không phải bạn, hãy từ chối.
+
+Scrivi lettere, tesi e documenti Word.
+Viết thư, luận văn và tài liệu Word.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Trình soạn thảo của LibreOffice: mở và lưu tệp Microsoft Word (.docx, .doc) và OpenDocument, có kiểu, bảng, ảnh và PDF. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Ritocca foto e disegna, come Photoshop.
+Chỉnh sửa ảnh và vẽ, như Photoshop.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 chỉnh sửa ảnh và hình: lớp, mặt nạ, bộ lọc, cọ, chữ; mở được tệp Photoshop (.psd). Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Đồ họa vector: logo, biểu tượng, minh họa.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape vẽ đồ họa vector và lưu SVG, PDF, PNG, như Illustrator. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Modellazione, animazione e rendering in 3D.
+Dựng mô hình 3D, hoạt hình và kết xuất.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS dựng mô hình, điêu khắc, làm hoạt hình và kết xuất 3D (EEVEE và Cycles), có node, mô phỏng và dựng video. Đây là bản chính thức từ blender.org, được kiểm tra bằng mã SHA-256; nó vẽ bằng bộ xử lý (Mesa llvmpipe) nên không cần card đồ họa. EEVEE cần ít nhất 4 GB bộ nhớ.
+
+Apre le app Android (.apk) con un doppio clic.
+Mở ứng dụng Android (.apk) bằng cách bấm đúp.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Cài Android Translation Layer: môi trường chạy của Android (ART) với framework viết lại trên GTK 4, nên mọi ứng dụng Android mở trong cửa sổ justOS như ứng dụng khác. Cài xong, bấm đúp vào tệp .apk để mở. Lấy từ các gói của Alpine Linux, được kiểm tra chữ ký. Nhiều ứng dụng dùng phần Android chưa có: chúng sẽ đóng kèm thông báo.
+
+Cerca gli accordi, trasponili e suona.
+Tìm hợp âm, dịch giọng và chơi.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Ứng dụng JustApps cho nhạc công, dành cho justOS: tìm hợp âm bài hát trên Ultimate Guitar và Accordi e Spartiti, hiện trên lời, dịch giọng (tông và capo), ghi dạng C D E hoặc Do Re Mi và lưu bài vào thư viện. Viết bằng justScript: Cửa hàng tải từ thư mục justos/ trong kho của nó.
+
+Le clip migliori di una live, dalla chat.
+Clip hay nhất của buổi phát, dựa vào khung chat.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Dán liên kết video Twitch: JustClip đọc chat, tìm những lúc bùng nổ (cười, hype, emoji, chữ hoa) và cắt thành clip ngang hoặc dọc bằng FFmpeg do Cửa hàng cài. Viết bằng justScript: Cửa hàng tải từ thư mục justos/ trong kho của nó.
+
+Converti video, audio, immagini e documenti.
+Chuyển đổi video, âm thanh, ảnh và tài liệu.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Chọn tệp và định dạng muốn đổi: JustConvert dùng FFmpeg cho âm thanh và video, ImageMagick cho ảnh, Pandoc và LibreOffice cho tài liệu, tự chuyển đổi JSON và CSV. Nó cho biết thiếu chương trình nào và Cửa hàng sẽ cài. Viết bằng justScript: Cửa hàng tải từ thư mục justos/ trong kho của nó.
+
+Un assistente AI che lavora nei tuoi progetti.
+Trợ lý AI làm việc trong dự án của bạn.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Nhờ JustCode đọc, viết hoặc sửa tệp của dự án: nó dùng mô hình bạn chọn (Gemini, Groq, OpenRouter, OpenAI hoặc máy chủ tương thích) với khóa của bạn, mọi thay đổi và lệnh đều phải qua bạn duyệt. Viết bằng justScript: Cửa hàng tải từ thư mục justos/ trong kho của nó.
+
+La posta elettronica, con calendario e rubrica.
+Thư điện tử, kèm lịch và danh bạ.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird đọc và viết thư của mọi tài khoản (Gmail, Outlook, riêng của bạn), có bộ lọc, lịch và danh bạ. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Legge PDF e documenti da stampare.
+Đọc PDF và tài liệu in.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince mở PDF, PostScript, DjVu và truyện tranh (.cbz), có tìm kiếm, dấu trang và chú thích. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Bảng tính nhẹ; mở được tệp Excel.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric là bảng tính nhanh: công thức, biểu đồ; mở và lưu tệp Excel (.xlsx, .xls). Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Appunti a mano e firme sui PDF.
+Ghi chú viết tay và chữ ký trên PDF.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ ghi chú tay tự do và viết hoặc ký lên PDF. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Un editor di testo semplice e veloce.
+Trình soạn thảo văn bản đơn giản, nhanh.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad mở và sửa tệp văn bản, có thẻ, tìm kiếm và tô màu mã. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Un ambiente per scrivere codice, leggero.
+Môi trường nhẹ để viết mã.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany viết mã bằng hàng chục ngôn ngữ, có tô màu, tự hoàn thành và biên dịch. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Trasferisce file con FTP e SFTP.
+Truyền tệp qua FTP và SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla kết nối máy tính với máy chủ FTP, FTPS hoặc SFTP và chép tệp hai chiều. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Controlla da qui un altro computer.
+Điều khiển máy tính khác từ đây.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina mở màn hình của máy tính khác qua RDP (Windows), VNC hoặc SSH. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Guarda le foto, veloce.
+Xem ảnh, thật nhanh.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto hiện ảnh trong thư mục lần lượt, toàn màn hình hoặc dạng hình thu nhỏ. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Oltre ottanta solitari con le carte.
+Hơn tám mươi trò xếp bài một người.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider và tám mươi trò xếp bài khác. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Cerca testo in migliaia di file, velocissimo.
+Tìm chữ trong hàng nghìn tệp, rất nhanh.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep tìm biểu thức chính quy trong mọi tệp của thư mục, tôn trọng .gitignore. Ví dụ: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Tìm tệp và thư mục theo tên.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+Lựa chọn đơn giản, nhanh thay cho find. Ví dụ: fd .txt
+
+Mostra i file con i colori della sintassi.
+Hiện tệp kèm tô màu cú pháp.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Giống cat, nhưng tô màu cú pháp và đánh số dòng. Ví dụ: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Trình xem thập lục phân có màu.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Hiện nội dung nhị phân của tệp ở dạng thập lục phân, tô màu theo loại byte.
+
+Trova e sostituisci, facile.
+Tìm và thay thế, thật dễ.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Thay chữ trong tệp bằng cú pháp đơn giản. Ví dụ: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Công cụ tìm mờ tương tác.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Lọc danh sách văn bản khi bạn gõ. Ví dụ: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+Con dao đa năng cho JSON.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Đọc, lọc và biến đổi dữ liệu JSON từ dòng lệnh.
+
+jq per YAML, JSON e XML.
+jq cho YAML, JSON và XML.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Đọc và sửa tệp YAML, JSON, XML và TOML.
+
+Richieste web dal terminale.
+Gửi yêu cầu web từ terminal.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Trình khách HTTP thân thiện: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Đọc Markdown trong terminal.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Hiện tệp Markdown với tiêu đề, danh sách và màu sắc. Ví dụ: glow README.md
+
+Quanto spazio occupano le cartelle.
+Thư mục chiếm bao nhiêu chỗ.
+
+Un du più chiaro, con barre: dust sys:/home
+Bản du rõ ràng hơn, có thanh đo: dust sys:/home
+
+Conta le righe di codice.
+Đếm số dòng mã.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Thống kê dự án theo ngôn ngữ: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+Danh sách tệp kiểu hiện đại.
+
+Come ls, con colori, icone e albero: eza --tree
+Như ls, có màu, biểu tượng và dạng cây: eza --tree
+
+Differenze tra file, leggibili.
+Khác biệt giữa các tệp, dễ đọc.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Hiện khác biệt giữa hai tệp bằng màu và tô sáng.
+
+Esempi pratici dei comandi.
+Ví dụ thực tế về các lệnh.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+Trang tldr: ví dụ ngắn cho hàng trăm lệnh. Ví dụ: tldr tar
+
+Un editor di testo nel terminale.
+Trình soạn thảo trong terminal.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Trình soạn thảo hiện đại, hỗ trợ chuột và phím tắt quen thuộc (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+Trình quản lý tệp trong terminal.
+
+Sfoglia le cartelle con la tastiera.
+Duyệt thư mục bằng bàn phím.
+
+La versione Windows di jq.
+Phiên bản Windows của jq.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+Vẫn là jq, biên dịch cho Windows: justOS chạy bằng winrun.
+
+ripgrep compilato per Windows.
+ripgrep biên dịch cho Windows.
+
+La versione Windows (MinGW) di ripgrep.
+Phiên bản Windows (MinGW) của ripgrep.
+
+Registra e modifica l'audio, traccia per traccia.
+Thu và chỉnh sửa âm thanh, từng rãnh.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity thu từ micrô hoặc card âm thanh, cắt, nối và trộn rãnh, khử nhiễu, đổi tốc độ và cao độ, lưu WAV, MP3, OGG và FLAC. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Scrivi spartiti e ascoltali.
+Viết bản nhạc và nghe lại.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore viết tổng phổ cho mọi nhạc cụ: nốt, hợp âm, lời, tab guitar; phát bằng âm thanh riêng, in và xuất PDF, MusicXML, MIDI. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Converte e taglia audio e video.
+Chuyển đổi và cắt âm thanh, video.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg chuyển đổi hầu hết định dạng âm thanh và video (MP4, MKV, WebM, MP3, WAV…), cắt, đổi cỡ và tải video phát trực tuyến. Nó không có cửa sổ: các ứng dụng (như JustClip và JustConvert) và Terminal dùng nó. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Converte e ridimensiona le immagini.
+Chuyển đổi và đổi cỡ ảnh.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick chuyển ảnh giữa PNG, JPEG, WebP, GIF, TIFF và các định dạng khác, đổi cỡ, xoay và nén. Nó không có cửa sổ: các ứng dụng (như JustClip và JustConvert) và Terminal dùng nó. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Converte i documenti tra Markdown, Word e HTML.
+Chuyển tài liệu giữa Markdown, Word và HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc chuyển tài liệu giữa Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX và nhiều định dạng khác. Nó không có cửa sổ: các ứng dụng (như JustClip và JustConvert) và Terminal dùng nó. Từ kho của Debian 13, do Debian ký: Cửa hàng cũng tải các gói cần thiết và cài bằng dpkg.
+
+Scopri tutte le caselle senza far saltare una mina.
+Mở hết các ô mà không kích nổ mìn.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Vẽ và tô bằng chuột: cọ, hình khối, màu và thùng sơn.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+Trò đố số nổi tiếng: ghép ô giống nhau đến 2048.
+
+Mangia le mele e cresci, senza morderti la coda.
+Ăn táo để dài ra, đừng cắn phải đuôi.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Mỗi hàng, cột và ô vuông có đủ số từ 1 đến 9.
+
+Il gioco del tris contro il computer.
+Cờ ca-rô 3x3 đấu với máy.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} muốn gửi cho bạn {}, nhưng không đủ dung lượng
+
+Registrazione
+Đang ghi âm
+
+Invia al telefono
+Gửi đến điện thoại
+
+Invio a {}
+Đang gửi đến {}
+
+Roma
+Rome
+
+Londra
+London
+
+Lisbona
+Lisbon
+
+Parigi
+Paris
+
+Berlino
+Berlin
+
+Zurigo
+Zurich
+
+Atene
+Athens
+
+Bucarest
+Bucharest
+
+Mosca
+Moskva
+
+Il Cairo
+Cairo
+
+Pechino
+Bắc Kinh
+
+San Paolo
+São Paulo
+
+parola
+từ
+
+parole
+từ
+
+carattere
+ký tự
+
+caratteri
+ký tự
+
+riga
+dòng
+
+righe
+dòng
+
+processore
+bộ xử lý
+
+processori
+bộ xử lý
+
+volta
+kết quả
+
+volte
+kết quả
+
+brano
+bài hát
+
+brani
+bài hát
+
+Invia a {}
+Gửi đến {}
+
+Invia appunti
+Gửi bảng nhớ tạm
+
+Appunti inviati al telefono
+Đã gửi bảng nhớ tạm đến điện thoại
+
+gli appunti sono vuoti
+bảng nhớ tạm đang trống
+
+testo troppo lungo
+văn bản quá dài
+
+CONNESSI
+ĐÃ KẾT NỐI
+
+ABBINATI
+ĐÃ GHÉP ĐÔI
+
+batteria {}% in carica
+pin {}% đang sạc
+
+batteria {}%
+pin {}%
+
+guarda lo schermo
+đang xem màn hình
+
+elenca i comandi, o ne spiega uno
+liệt kê các lệnh, hoặc giải thích một lệnh
+
+elenca i file di una cartella (anche: dir)
+liệt kê tệp trong thư mục (cũng dùng: dir)
+
+cambia la cartella corrente
+đổi thư mục hiện tại
+
+mostra un file di testo (anche: type)
+hiện tệp văn bản (cũng dùng: type)
+
+mostra i byte di un file in esadecimale
+hiện các byte của tệp ở dạng thập lục phân
+
+riscrive un file con un testo
+ghi đè tệp bằng một đoạn văn bản
+
+aggiunge una riga di testo a un file
+thêm một dòng văn bản vào tệp
+
+crea una cartella (anche quelle intermedie)
+tạo thư mục (cả các thư mục trung gian)
+
+elimina un file o una cartella (anche: del)
+xóa tệp hoặc thư mục (cũng dùng: del)
+
+rinomina o sposta dentro lo stesso volume
+đổi tên hoặc di chuyển trong cùng ổ đĩa
+
+copia un file
+chép tệp
+
+elenca i volumi montati
+liệt kê các ổ đĩa đã gắn
+
+elenca dischi e partizioni
+liệt kê đĩa và phân vùng
+
+crea un volume JustFS su un disco
+tạo ổ JustFS trên đĩa
+
+cerca errori in un volume
+tìm lỗi trong ổ đĩa
+
+smonta un volume (prima di togliere il disco)
+tháo gắn ổ đĩa (trước khi rút đĩa)
+
+elenca i dispositivi e i loro driver
+liệt kê thiết bị và trình điều khiển
+
+gestisce i driver
+quản lý trình điều khiển
+
+mostra o cambia il layout della tastiera
+xem hoặc đổi bố cục bàn phím
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: bộ điều hợp, thiết bị, ghép đôi
+
+quanta memoria è in uso
+bộ nhớ đang dùng bao nhiêu
+
+programmi e thread in esecuzione
+chương trình và luồng đang chạy
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+tín hiệu chờ và mặt nạ luồng của chương trình Linux (không có pid: các chương trình có tín hiệu chờ)
+
+termina un programma
+kết thúc một chương trình
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+chương trình bị tạm dừng bằng Ctrl+Z hoặc chạy tiếp bằng bg
+
+riprende in primo piano un programma sospeso
+tiếp tục chương trình bị tạm dừng ở tiền cảnh
+
+fa ripartire un programma sospeso senza aspettarlo
+tiếp tục chương trình bị tạm dừng mà không chờ nó
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+mỗi bộ xử lý đang chạy gì, và các lần xả TLB do chương trình gây ra
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+nơi nhân đã chờ khóa, và nơi giữ mutex lâu nhất
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+luồng của chương trình Linux đang ở đâu (thư viện+độ lệch), lấy mẫu; busy: bốn luồng bận nhất
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+trong vài giây (2): mỗi bộ xử lý rảnh bao lâu, luồng bận nhất, lời gọi hệ thống của chương trình Linux
+
+le porte di messaggi con un nome, e di chi sono
+các cổng thông điệp có tên, và của ai
+
+cosa possono usare le app fuori dalla loro sandbox
+những gì ứng dụng được dùng ngoài sandbox
+
+gli aggiornamenti delle app installate
+bản cập nhật của ứng dụng đã cài
+
+gli aggiornamenti di justOS: i due slot di sistema
+bản cập nhật justOS: hai khe hệ thống
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+mục khởi động của firmware UEFI; next: mục cho lần khởi động tới, một lần
+
+installa justOS su un disco di questo computer, cancellandolo
+cài justOS vào đĩa của máy này, xóa toàn bộ đĩa
+
+prova a spostare e copiare file come quando li trascini
+thử di chuyển và chép tệp như khi kéo thả
+
+avvia un programma (basta anche: <programma>)
+khởi động chương trình (chỉ gõ <chương trình> cũng được)
+
+le linee di interrupt e gli interrupt a messaggio
+các đường ngắt và ngắt bằng thông điệp
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+giao diện mạng và địa chỉ; đặt địa chỉ thủ công hoặc từ DHCP
+
+manda richieste ICMP echo
+gửi yêu cầu ICMP echo
+
+reti Wi-Fi: cerca, connetti, dimentica
+mạng Wi-Fi: quét, kết nối, quên
+
+cerca l'indirizzo di un nome di host
+tra địa chỉ của tên máy chủ
+
+scarica dal web (http e https)
+tải từ web (http và https)
+
+la somma SHA-256 di un file
+mã SHA-256 của tệp
+
+informazioni su questo computer
+thông tin về máy tính này
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+pin, nhiệt độ và firmware (ACPI); sim: pin giả để thử giao diện
+
+data e ora
+ngày và giờ
+
+il fuso orario e l'ora dalla rete
+múi giờ và giờ lấy từ mạng
+
+da quanto tempo il computer è acceso
+máy tính đã bật bao lâu
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+nhật ký hệ thống, cả của phiên trước hoặc của lần sập; save ghi vào USB
+
+mostra sullo schermo i messaggi di debug
+hiện thông điệp gỡ lỗi trên màn hình
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+ghi lời gọi hệ thống của chương trình Linux vào nhật ký: chỉ cái lỗi, chỉ một số, chỉ của một luồng
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+môi trường của chương trình Linux khởi động từ giờ trở đi
+
+scrive un testo
+in ra một đoạn văn bản
+
+mostra una notifica sulla scrivania
+hiện thông báo trên màn hình nền
+
+rallenta le animazioni della barra (per filmarle)
+làm chậm hoạt ảnh của thanh (để quay phim)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+USB giả trên màn hình nền (để chụp ảnh)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+như ba ngón trên touchpad, di chuyển dx và dy µm (sang phải và xuống là dương); end nhấc ngón
+
+mostra il testo degli appunti, o ci mette quello dato
+hiện văn bản trong bảng nhớ tạm, hoặc đưa văn bản đã cho vào đó
+
+pulisce lo schermo (anche: cls)
+xóa màn hình (cũng dùng: cls)
+
+riavvia il computer (anche: reboot)
+khởi động lại máy tính (cũng dùng: reboot)
+
+spegne il computer (anche: off)
+tắt máy tính (cũng dùng: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+ngủ, vẫn cấp điện cho bộ nhớ (cũng dùng: sleep): vào RAM (S3) hoặc vẫn bật nguồn (s2idle); thức dậy bằng phím, nút nguồn hoặc sau số giây đã đặt
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+cài chương trình từ Cửa hàng (cũng dùng: pkg); tệp .deb chuyển cho dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+gói Debian: cài .deb cùng những gì cần từ kho Debian (như apt), hoặc gói theo tên; bấm đúp .deb cũng vậy, có cửa sổ
+
+rimuove un programma installato dal Negozio
+gỡ chương trình đã cài từ Cửa hàng
+
+riproduce un file audio
+phát tệp âm thanh
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+phát một nốt (không có giá trị: 440 Hz trong 500 ms)
+
+mostra o cambia il volume
+xem hoặc đổi âm lượng
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+ngõ ra âm thanh (loa, tai nghe Bluetooth): liệt kê hoặc chọn nơi hệ thống phát
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: thiết bị ở gần, gửi tệp và văn bản đến đó, chấp nhận hoặc từ chối thứ nhận được
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: điện thoại đã kết nối và ghép đôi, mã ghép đôi, gửi tệp và đổ chuông điện thoại
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+tên máy tính: hiện, đổi tên hoặc kiểm tra gói DHCP gửi tên
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+chữ đã vẽ mà danh mục ngôn ngữ giao diện còn thiếu (để kiểm tra bản dịch)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+thiết lập lần đầu: đã đến đâu, hoặc đánh dấu xong mà không hỏi (cho kiểm thử tự động)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+các hồ sơ (Base, Studio, Dev Kit): có gì, đã chọn gì, cài chương trình đến đâu; thêm hồ sơ hoặc thử lại chương trình bị lỗi
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+liệt kê độ phân giải, chuyển sang một mức, đổi cỡ giao diện hoặc cách xếp màn hình
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+số khung hình giao diện vẽ trong giây vừa rồi; hoặc đặt mức tối đa mỗi giây
+
+<disco> <etichetta>
+<đĩa> <nhãn>
+
+<file> <testo>
+<tệp> <văn bản>
+
+<host> [numero]
+<máy chủ> [số lần]
+
+<nome>
+<tên>
+
+<percorso>
+<đường dẫn>
+
+<programma> [argomenti]
+<chương trình> [đối số]
+
+<testo>
+<văn bản>
+
+<tid>|busy [campioni]
+<tid>|busy [số mẫu]
+
+<titolo> <testo> [icona]
+<tiêu đề> <văn bản> [biểu tượng]
+
+[-r] <percorso>
+[-r] <đường dẫn>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[TÊN=giá trị | TÊN=]
+
+[add <profilo> | retry]
+[add <hồ sơ> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[lệnh]
+
+[idle | ram] [secondi] | check
+[idle | ram] [giây] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <đĩa> [--yes-erase <mã>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <múi> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <mục>]
+
+[nome | check]
+[tên | check]
+
+[nome]
+[tên]
+
+[numero]
+[số]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[đường dẫn]
+
+[righe]
+[số dòng]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[giây]
+
+[testo]
+[văn bản]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <số lần> | normal
+
+usb <nome> | usb off
+usb <tên> | usb off
+
+Menu Start
+Menu Start
+
+troppi file
+quá nhiều tệp
+
+troppi processi
+quá nhiều tiến trình
+
+{} ({} file)
+{} ({} tệp)
+
+{} file
+{} tệp
+
+nessuna risposta
+không phản hồi
+
+file cambiato
+tệp đã thay đổi
+
+niente da inviare
+không có gì để gửi
+
+non ricevuto
+chưa nhận được
+
+risposta strana
+phản hồi bất thường
+
+spazio esaurito
+hết dung lượng
+
+Scaricati pieno
+Thư mục Tải xuống đã đầy
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, trình biên dịch (C, C++, Rust, Go, Java, Python, JavaScript và hơn nữa: compila <file> biên dịch và chạy) và công cụ terminal (ripgrep, fd, delta, jq). Sắp có: terminal thả xuống, trình kiểm tra giao diện, trạng thái Git cho thư mục trong Tệp và khóa SSH trong Cài đặt.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+logo justOS và thông tin hệ thống (cũng dùng: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+đèn nền bàn phím, nếu firmware cho phép chỉnh
+
+[livello | on | off | up | down]
+[mức | on | off | up | down]
+
+Widget di {}
+Tiện ích {}
+
+Il widget di un'app
+Tiện ích của một ứng dụng
+
+L'app non lo mostra più
+Ứng dụng không còn hiển thị nó
+
+Pacchetti Debian: {}.
+Gói Debian: {}.
+
+Pacchetti Debian: {} e altri {}.
+Gói Debian: {} và {} gói khác.
+
+Pacchetti aggiornati
+Đã cập nhật gói
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Gói Debian có phiên bản mới: {}. Trong terminal: deb upgrade.
+
+Cavo scollegato
+Đã rút cáp
+
+[previous | crash] [righe] | save
+[previous | crash] [số dòng] | save
+
+justOS si era bloccato
+justOS đã bị sập
+
+justOS non è stato spento
+justOS chưa được tắt đúng cách
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+Nhật ký lần trước nằm ở sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+Không phải tệp âm thanh phát được
+
+Questo tipo di file audio non è supportato
+Loại tệp âm thanh này không được hỗ trợ
+
+Il file audio è rovinato
+Tệp âm thanh bị hỏng
+
+programmi Linux sul disco di installazione: {}
+chương trình Linux trên đĩa cài đặt: {}
+
+i programmi Linux non sono aperti
+chương trình Linux chưa được mở
+
+programmi Linux: {}: {}
+Chương trình Linux: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Của màn hình chính: các màn hình khác dùng hình riêng
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+sector {} byte: justOS cài trên đĩa có sector 512 hoặc 4096 byte
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+sector 4096 byte: máy chỉ khởi động được đĩa này ở chế độ UEFI, mà justOS hiện khởi động từ BIOS
+
+justOS userà i primi {} dei {} del disco
+justOS sẽ dùng {} đầu tiên trong {} của đĩa
+
+Panoramica
+Tổng quan
+
+Memoria
+Bộ nhớ
+
+Archiviazione
+Lưu trữ
+
+Dispositivi
+Thiết bị
+
+Aggiornamenti
+Cập nhật
+
+Sistema
+Hệ thống
+
+Processore
+Bộ xử lý
+
+Schermo
+Màn hình
+
+Grafica
+Đồ họa
+
+Framebuffer del firmware
+Framebuffer của firmware
+
+Nessuno
+Không có
+
+Energia
+Nguồn điện
+
+Avvio sicuro
+Khởi động an toàn
+
+Spento
+Tắt
+
+Acceso da
+Đã chạy
+
+  {}: {} liberi su {} ({})\n
+  {}: còn trống {} / {} ({})\n
+
+Copiate
+Đã chép
+
+Copia le informazioni
+Chép thông tin
+
+Scritto da zero, in Rust · © just
+Viết từ đầu bằng Rust · © just
+
+{} in tutto
+tổng {}
+
+In uso
+Đang dùng
+
+Quello che il sistema e le app tengono.
+Phần hệ thống và ứng dụng đang giữ.
+
+Cache dei dischi
+Bộ đệm đĩa
+
+File letti di recente: si libera da sola quando serve.
+Tệp vừa đọc: tự giải phóng khi cần.
+
+Libera
+Trống
+
+Pronta per le app.
+Sẵn cho ứng dụng.
+
+{} volumi · {} liberi su {}
+{} ổ đĩa · còn trống {} / {}
+
+{} liberi su {}{}
+còn trống {} / {}{}
+
+In memoria: si svuota allo spegnimento
+Trong bộ nhớ: xóa khi tắt máy
+
+{} dispositivi, tutti con un driver
+{} thiết bị, tất cả đều có trình điều khiển
+
+Tutti
+Tất cả
+
+Senza driver
+Thiếu trình điều khiển
+
+Tutti hanno un driver
+Tất cả đều có trình điều khiển
+
+Ogni dispositivo di questo computer funziona con justOS.
+Mọi thiết bị trong máy này đều hoạt động với justOS.
+
+Classe
+Lớp
+
+Revisione
+Bản sửa đổi
+
+Nessun driver per questo dispositivo.
+Không có trình điều khiển cho thiết bị này.
+
+gestito dal sistema
+do hệ thống quản lý
+
+Non ancora controllato
+Chưa kiểm tra
+
+Cerca se c'è una versione nuova di justOS.
+Kiểm tra phiên bản mới của justOS.
+
+justOS è aggiornato
+justOS đã mới nhất
+
+La {} è l'ultima versione.
+Phiên bản {} là mới nhất.
+
+C'è una versione nuova
+Có phiên bản mới
+
+justOS {} è pronto da installare.
+justOS {} đã sẵn sàng cài đặt.
+
+justOS {} è nelle release su GitHub.
+justOS {} có trong mục releases trên GitHub.
+
+Scarico
+Đang tải xuống
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} / {} ({}%)
+
+Installo
+Đang cài đặt
+
+Scrivo justOS {} accanto a questo sistema… {}%
+Đang ghi justOS {} bên cạnh hệ thống này… {}%
+
+Pronto al riavvio
+Sẵn sàng khởi động lại
+
+justOS {} parte al prossimo riavvio.
+justOS {} sẽ chạy ở lần khởi động tới.
+
+Non riuscito
+Thất bại
+
+Riavvia ora
+Khởi động lại ngay
+
+Cerca aggiornamenti
+Kiểm tra cập nhật
+
+Annulla
+Hủy
+
+Passa a
+Chuyển sang
+
+Torna a
+Quay về
+
+Le due copie di justOS
+Hai bản sao của justOS
+
+ (in prova: se non parte, si torna indietro)
+ (đang thử: nếu không khởi động được sẽ quay lại)
+
+L'altra
+Bản kia
+
+Al riavvio
+Khi khởi động lại
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+Bản cập nhật được ghi vào bản sao kia: bản đang dùng giữ nguyên.
+
+Modifica
+Sửa
+
+Vista
+Xem
+
+Info sistema
+Giới thiệu về máy tính này
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Chỉ ghép đôi nếu thiết bị hiện cùng một mã.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Nhập mã trên thiết bị rồi nhấn Enter trên đó. Cửa sổ này sẽ tự đóng.
+
+Scrivi il codice che mostra il dispositivo.
+Nhập mã hiện trên thiết bị.
+
+Associa
+Ghép đôi
+
+Errore
+Lỗi
+
+Troppo grande
+Quá lớn
+
+Non si divide per zero
+Không thể chia cho 0
+
+Solo interi da 0 a 40
+Chỉ số nguyên từ 0 đến 40
+
+Base
+Cơ bản
+
+Scientifica
+Khoa học
+
+Cronologia
+Lịch sử
+
+un clic riprende il risultato.
+bấm để dùng lại kết quả.
+
+Cancella la cronologia
+Xóa lịch sử
+
+Calcolatrice
+Máy tính
+
+Copia il risultato
+Chép kết quả
+
+Incolla
+Dán
+
+Cancella
+Xóa
+
+Lunedì
+Thứ Hai
+
+Martedì
+Thứ Ba
+
+Mercoledì
+Thứ Tư
+
+Giovedì
+Thứ Năm
+
+Venerdì
+Thứ Sáu
+
+Sabato
+Thứ Bảy
+
+Domenica
+Chủ Nhật
+
+Blu
+Xanh dương
+
+Verde
+Xanh lá
+
+Arancio
+Cam
+
+Viola
+Tím
+
+Rosso
+Đỏ
+
+Giallo
+Vàng
+
+Tutto il giorno
+Cả ngày
+
+Capodanno
+Tết Dương lịch
+
+Epifania
+Lễ Hiển Linh
+
+Festa della Liberazione
+Ngày Giải phóng
+
+Festa del Lavoro
+Quốc tế Lao động
+
+Festa della Repubblica
+Ngày Cộng hòa
+
+Ferragosto
+Lễ Đức Mẹ Lên Trời
+
+Ognissanti
+Lễ Các Thánh
+
+Immacolata
+Lễ Đức Mẹ Vô Nhiễm
+
+Natale
+Giáng Sinh
+
+Pasqua
+Lễ Phục Sinh
+
+Lunedì dell'Angelo
+Thứ Hai Phục Sinh
+
+Oggi
+Hôm nay
+
+Domani
+Ngày mai
+
+Scrivi un titolo
+Nhập tiêu đề
+
+L'ora d'inizio non va (es. 9:30)
+Giờ bắt đầu không hợp lệ (vd. 9:30)
+
+Nessun evento
+Không có sự kiện
+
+Invio per aggiungerne uno
+Enter để thêm
+
+Nuovo evento
+Sự kiện mới
+
+Mese
+Tháng
+
+Settimana
+Tuần
+
+Modifica evento
+Sửa sự kiện
+
+Titolo
+Tiêu đề
+
+Giorno
+Ngày
+
+A un'ora
+Theo giờ
+
+Dura tutto il giorno, senza un orario.
+Kéo dài cả ngày, không có giờ.
+
+Dalle
+Từ
+
+Colore
+Màu
+
+Elimina
+Xóa
+
+Salva
+Lưu
+
+Evento
+Sự kiện
+
+Vai a oggi
+Đến hôm nay
+
+Calendario
+Lịch
+
+Fotocamera
+Máy ảnh
+
+Non salvata: {}
+Chưa lưu: {}
+
+Usare la fotocamera?
+Dùng máy ảnh?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+Máy ảnh chỉ dùng camera khi cửa sổ của nó đang mở.
+
+Consenti
+Cho phép
+
+Non consentire
+Không cho phép
+
+La fotocamera non è consentita
+Máy ảnh chưa được cho phép
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Bạn có thể đổi trong Cài đặt › Quyền riêng tư › Máy ảnh.
+
+Nessuna fotocamera trovata
+Không tìm thấy camera
+
+La fotocamera si sta avviando…
+Camera đang khởi động…
+
+Collega una webcam USB: si accende da sola.
+Cắm webcam USB: nó sẽ tự bật.
+
+Sono le {}.
+Bây giờ là {}.
+
+Sveglia
+Báo thức
+
+Ora del mondo
+Giờ thế giới
+
+Sveglie
+Báo thức
+
+Cronometro
+Bấm giờ
+
+Timer
+Hẹn giờ
+
+lunedì
+thứ Hai
+
+martedì
+thứ Ba
+
+mercoledì
+thứ Tư
+
+giovedì
+thứ Năm
+
+venerdì
+thứ Sáu
+
+sabato
+thứ Bảy
+
+domenica
+Chủ Nhật
+
+Una volta
+Một lần
+
+Ogni giorno
+Hằng ngày
+
+Giorni feriali
+Ngày trong tuần
+
+Fine settimana
+Cuối tuần
+
+tra meno di un minuto
+trong chưa đầy một phút
+
+Il tempo è scaduto.
+Hết giờ.
+
+Nessuna città
+Không có thành phố
+
+1 città
+1 thành phố
+
+{} città
+{} thành phố
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+Thêm thành phố bằng nút + (hoặc Ctrl+N).
+
+Ieri
+Hôm qua
+
+Aggiungi una città
+Thêm thành phố
+
+Cerca una città
+Tìm thành phố
+
+Nessuna città trovata
+Không tìm thấy thành phố
+
+La prossima suona alle {}, {}
+Chuông tiếp theo reo lúc {}, {}
+
+Nessuna sveglia
+Không có báo thức
+
+Nessuna sveglia attiva
+Không có báo thức nào bật
+
+Aggiungine una con il tasto + (o Ctrl+N).
+Thêm bằng nút + (hoặc Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Báo thức reo khi Đồng hồ đang mở, kể cả khi thu nhỏ.
+
+Modifica sveglia
+Sửa báo thức
+
+Nuova sveglia
+Báo thức mới
+
+Ora non valida
+Giờ không hợp lệ
+
+Ora
+Giờ
+
+Nome
+Tên
+
+Ripeti
+Lặp lại
+
+Ferma
+Dừng
+
+In corso
+Đang chạy
+
+Premi Spazio per partire
+Nhấn Space để bắt đầu
+
+Fermo
+Đã dừng
+
+Giro
+Vòng
+
+Azzera
+Đặt lại
+
+Stop
+Dừng
+
+Avvia
+Bắt đầu
+
+Tempo del giro
+Thời gian vòng
+
+Totale
+Tổng
+
+Il tempo è scaduto
+Hết giờ
+
+In pausa
+Đã tạm dừng
+
+Pausa
+Tạm dừng
+
+Riprendi
+Tiếp tục
+
+Non valido: prova 7:30 o 90
+Không hợp lệ: thử 7:30 hoặc 90
+
+File
+Tệp
+
+Aggiungi una città o una sveglia
+Thêm thành phố hoặc báo thức
+
+Orologio
+Đồng hồ
+
+Spento: i telefoni non trovano questo computer
+Tắt: điện thoại không tìm thấy máy tính này
+
+Codice per abbinare {}
+Mã ghép đôi {}
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Mở JustOS Link trên điện thoại, cùng mạng Wi-Fi, rồi chạm vào máy tính này.
+
+Accendi Link per collegare un telefono.
+Bật Link để liên kết điện thoại.
+
+ · guarda lo schermo
+ · xem màn hình
+
+Invia file
+Gửi tệp
+
+Squilla
+Đổ chuông
+
+{} {} · {} di {}
+{} {} · {} / {}
+
+Invio
+Đang gửi
+
+Ricezione
+Đang nhận
+
+Dimentica
+Quên
+
+L'app per Android: justos.dev/link
+Ứng dụng Android: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+Trên trình duyệt: http://{}:{} · ứng dụng: justos.dev/link
+
+telefono non connesso
+điện thoại chưa kết nối
+
+percorso non valido
+đường dẫn không hợp lệ
+
+file non trovato
+không tìm thấy tệp
+
+{} è connesso
+{} đã kết nối
+
+Codice per {}: {}
+Mã cho {}: {}
+
+{} non inviato
+Chưa gửi được {}
+
+{} non trovato
+Không tìm thấy {}
+
+ci mette troppo
+mất quá nhiều thời gian
+
+non riesco a preparare la cartella di lavoro
+không chuẩn bị được thư mục làm việc
+
+dpkg non c'è in questo sistema
+hệ thống này không có dpkg
+
+dpkg non parte: {}
+dpkg không khởi động: {}
+
+{}: non è una cartella dello store
+{}: không phải thư mục của cửa hàng
+
+non riesco a estrarre l'archivio: {}
+không giải nén được tệp nén: {}
+
+non riesco a togliere {}: {}
+không xóa được {}: {}
+
+Non riesco a leggere il pacchetto: {}.
+Không đọc được gói: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+Tệp không phải gói Debian hợp lệ, hoặc bị hỏng.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Gói này dành cho chương trình 32 bit (i386): justOS chỉ cài gói amd64 hoặc “all”.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Gói này dành cho loại bộ xử lý khác ({}): justOS chỉ cài gói amd64 hoặc “all”.
+
+nome di pacchetto non valido
+tên gói không hợp lệ
+
+«{}» fa parte del sistema: non si toglie
+“{}” thuộc hệ thống: không thể gỡ
+
+«{}» non è installato
+“{}” chưa được cài đặt
+
+un'altra installazione è in corso
+một quá trình cài đặt khác đang chạy
+
+dpkg è finito con {}: {}
+dpkg kết thúc với {}: {}
+
+Si scarica dall'archivio di Debian: {}
+Tải từ kho Debian: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+Cần thêm 1 gói, phải tải {}
+
+Servono anche {} pacchetti, {} da scaricare
+Cần thêm {} gói, phải tải {}
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+Đĩa live không đủ chỗ (cần khoảng {} trống): hãy cài justOS vào đĩa để thêm chương trình.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Không đủ chỗ: cần khoảng {} trống.
+
+«{}» è già installato, nella versione più recente ({})
+“{}” đã được cài, đúng phiên bản mới nhất ({})
+
+non riesco a creare la cartella dei pacchetti
+không tạo được thư mục gói
+
+Scarico {} ({} di {})…
+Đang tải {} ({} / {})…
+
+Non riesco ad avviare l'installazione: {}.
+Không bắt đầu cài đặt được: {}.
+
+Copio i file…
+Đang chép tệp…
+
+Un'altra installazione è in corso: aspetta che finisca.
+Đang có quá trình cài đặt khác: hãy đợi nó xong.
+
+Lo scaricamento non è riuscito: {}.
+Tải xuống thất bại: {}.
+
+«{}» non risulta installato dopo dpkg.
+“{}” không hiện là đã cài sau khi chạy dpkg.
+
+Fatto
+Xong
+
+non trovo il file
+không tìm thấy tệp
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+không chép được gói vào hệ thống (hết chỗ?)
+
+Scarico l'indice di {}: {} di {}
+Đang tải chỉ mục của {}: {} / {}
+
+Leggo l'indice dei pacchetti…
+Đang đọc chỉ mục gói…
+
+un altro pacchetto
+một gói khác
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+Một tệp của gói này ({}) đã thuộc về “{}”: sẽ không ghi đè.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Không cài được: nó phụ thuộc vào {}, mà những thứ đó không hợp với hệ thống này.
+
+Non va d'accordo con «{}», che è già installato.
+Nó xung đột với “{}” đã cài sẵn.
+
+Lo spazio è finito durante l'installazione.
+Hết dung lượng trong khi cài đặt.
+
+Il pacchetto è per un altro tipo di processore.
+Gói dành cho loại bộ xử lý khác.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Một bước cài đặt (tập lệnh của gói) bị lỗi.
+
+L'installazione non è riuscita.
+Cài đặt thất bại.
+
+«{}» è installato
+Đã cài “{}”
+
+Lo trovi nel launcher.
+Bạn sẽ thấy nó trong launcher.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Nó không có cửa sổ: dùng từ Terminal bằng lệnh “{}”.
+
+Non ha una finestra né un comando da avviare.
+Nó không có cửa sổ và không có lệnh để chạy.
+
+«{}» è installato: lo trovi nel launcher.
+Đã cài “{}”: bạn sẽ thấy nó trong launcher.
+
+«{}» è installato. {}
+Đã cài “{}”. {}
+
+Reinstalla
+Cài lại
+
+Aggiorna
+Cập nhật
+
+Installa
+Cài đặt
+
+Chiudi
+Đóng
+
+Apri
+Mở
+
+È già installato, nella stessa versione.
+Đã cài sẵn đúng phiên bản này.
+
+Ora c'è la versione {}: verrà sostituita.
+Hiện đang có phiên bản {}: nó sẽ được thay thế.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Từ kho Debian: chỉ mục có chữ ký, tệp được kiểm tra.
+
+Installazione di «{}»
+Đang cài “{}”
+
+Installazione
+Cài đặt
+
+Leggo il pacchetto…
+Đang đọc gói…
+
+Cerco quello che gli serve…
+Đang tìm những gì nó cần…
+
+«{}» non si installa
+Không cài được “{}”
+
+Non posso aprire il pacchetto
+Không mở được gói
+
+Un momento.
+Chờ một chút.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Thiếu một số gói cần thiết: đang tìm trong kho Debian.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+chỉ mục của {} không có chữ ký hợp lệ từ khóa của nó: không dùng
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+chỉ mục của {} không có chữ ký Debian hợp lệ: không dùng
+
+l'indice di {} non è firmato: non lo uso
+chỉ mục của {} chưa được ký: không dùng
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+chỉ mục của {} đã hết hạn (hoặc đồng hồ chạy nhanh)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+chỉ mục gói của {} không khớp với bản đã ký
+
+l'indice di {} è danneggiato
+chỉ mục của {} bị hỏng
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+thiếu khóa kho Debian (debian-archive-keyring): không kiểm tra được dữ liệu tải về
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+“{}” cần “{}”, không có trên hệ thống và cũng không có trong kho Debian.
+
+, che è installato
+, đã được cài
+
+non va d'accordo con
+xung đột với
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+“{}” {} “{}”{}: sẽ không gỡ gói để lấy chỗ cho nó.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+Cần phiên bản “{}” mới hơn, nhưng “{}” cần bản đã cài ({}).
+
+«{}» è per un altro tipo di processore ({}).
+“{}” dành cho loại bộ xử lý khác ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+“{}” là gói ảo: nhiều gói cung cấp nó, hãy chọn một
+
+«{}» non c'è nell'archivio di Debian
+“{}” không có trong kho Debian
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+chỉ mục không có mã SHA-256 cho “{}”: không tải
+
+«{}» scaricato non corrisponde all'indice firmato
+“{}” tải về không khớp với chỉ mục đã ký
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+không lưu được các gói đã tải (hết chỗ?)
+
+Immagini
+Hình ảnh
+
+Anteprima
+Xem trước
+
+Pagine web
+Trang web
+
+Editor di testo
+Trình soạn văn bản
+
+Apri con Anteprima
+Mở bằng Xem trước
+
+Apri con Paint
+Mở bằng Paint
+
+Apri con Editor di testo
+Mở bằng Trình soạn văn bản
+
+Virtuale
+Ảo
+
+Nessuna
+Không có
+
+Gestione disco
+Quản lý ổ đĩa
+
+Dischi
+Ổ đĩa
+
+Nessun disco
+Không có ổ đĩa
+
+{} · {} · liberi {} su {}
+{} · {} · còn trống {} / {}
+
+Espelli
+Đẩy ra
+
+Sconosciuta
+Không rõ
+
+{} · non montata
+{} · chưa gắn
+
+{}: non espulso ({})
+{}: chưa đẩy ra được ({})
+
+Faccine
+Mặt cười
+
+Persone
+Con người
+
+Cuori
+Trái tim
+
+Natura
+Thiên nhiên
+
+Cibo
+Đồ ăn
+
+Attività
+Hoạt động
+
+Viaggi
+Du lịch
+
+Oggetti
+Đồ vật
+
+Simboli
+Ký hiệu
+
+Le emoji che scegli compaiono qui
+Emoji bạn chọn sẽ hiện ở đây
+
+Niente negli appunti
+Bảng nhớ tạm trống
+
+Quello che copi resta qui finché non spegni
+Nội dung bạn sao chép được giữ đến khi tắt máy
+
+Emoji e appunti
+Emoji và bảng nhớ tạm
+
+Appunti
+Bảng nhớ tạm
+
+Cancella tutto
+Xóa tất cả
+
+Home
+Thư mục riêng
+
+Scrivania
+Màn hình nền
+
+Documenti
+Tài liệu
+
+Scaricati
+Tải xuống
+
+Musica
+Nhạc
+
+Video
+Video
+
+Cestino
+Thùng rác
+
+Immagine
+Ảnh
+
+Documento di testo
+Tài liệu văn bản
+
+Archivio
+Tệp nén
+
+Codice sorgente
+Mã nguồn
+
+Applicazione
+Ứng dụng
+
+Cartella
+Thư mục
+
+Non si può spostare nel Cestino: {}
+Không chuyển được vào Thùng rác: {}
+
+Non si può eliminare: {}
+Không xóa được: {}
+
+Nuova cartella
+Thư mục mới
+
+Nuova cartella {}
+Thư mục mới {}
+
+Non si può creare: {}
+Không tạo được: {}
+
+Il file è vuoto
+Tệp trống
+
+Ovunque
+Mọi nơi
+
+Nessun risultato
+Không có kết quả
+
+Cerca nei file
+Tìm trong tệp
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+Theo tên, chỉ cần chữ cái đầu hoặc gõ sai cũng được. Trong ngoặc kép là đúng cụm từ. Tệp văn bản còn tìm theo nội dung.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Không có gì mang tên hay chứa nội dung đó, trên mọi ổ đĩa.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+Không có gì trong “{}” mang tên hay chứa nội dung đó. Hãy thử tìm Mọi nơi.
+
+Progetti
+Dự án
+
+Nuova scheda
+Thẻ mới
+
+Chiudi la scheda
+Đóng thẻ
+
+Rinomina
+Đổi tên
+
+Sposta nel cestino
+Chuyển vào Thùng rác
+
+Seleziona tutto
+Chọn tất cả
+
+Cerca
+Tìm kiếm
+
+Vai
+Đi
+
+Cartella superiore
+Thư mục chứa
+
+Scheda successiva
+Thẻ tiếp theo
+
+Risorse
+Vị trí
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+Những gì bạn xóa sẽ nằm ở đây đến khi dọn sạch Thùng rác.
+
+Il cestino è vuoto
+Thùng rác trống
+
+Trascina qui i file da copiare.
+Kéo tệp vào đây để chép.
+
+La cartella è vuota
+Thư mục trống
+
+Elimina definitivamente
+Xóa vĩnh viễn
+
+Sposta nel Cestino
+Chuyển vào Thùng rác
+
+Apri in una nuova scheda
+Mở trong thẻ mới
+
+Mostra nella cartella
+Hiện trong thư mục
+
+Svuota il Cestino
+Dọn sạch Thùng rác
+
+Tutti i tipi
+Mọi loại
+
+Cartelle
+Thư mục
+
+Archivi
+Tệp nén
+
+Codice
+Mã
+
+Processi
+Tiến trình
+
+Rete
+Mạng
+
+Disco
+Đĩa
+
+App
+Ứng dụng
+
+Programmi
+Chương trình
+
+Termina
+Kết thúc
+
+ (nel dock)
+ (trong dock)
+
+Niente si chiama «{}».
+Không có gì tên “{}”.
+
+Nessun processo
+Không có tiến trình
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · Bộ nhớ {} / {} · Mạng {}/s · Đĩa {}/s · đã chạy {} giờ {} phút
+
+Utilizzo
+Mức sử dụng
+
+Del sistema
+Của hệ thống
+
+Cambi di contesto
+Chuyển ngữ cảnh
+
+Dei programmi
+Của chương trình
+
+Di justOS
+Của justOS
+
+Ne usa di più
+Dùng nhiều nhất
+
+Nessuna scheda di rete
+Không có bộ điều hợp mạng
+
+1 scheda di rete
+1 bộ điều hợp mạng
+
+{} schede di rete
+{} bộ điều hợp mạng
+
+Ricevuti
+Đã nhận
+
+Inviati
+Đã gửi
+
+Stato
+Trạng thái
+
+Connessa
+Đã kết nối
+
+Non connessa
+Chưa kết nối
+
+Indirizzo fisico
+Địa chỉ vật lý
+
+Letti
+Đã đọc
+
+Scritti
+Đã ghi
+
+Lettura
+Đang đọc
+
+Scrittura
+Đang ghi
+
+Cache
+Bộ đệm
+
+Spazio in tutto
+Tổng dung lượng
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+Chương trình đóng ngay: mọi thứ chưa lưu sẽ mất.
+
+Processo
+Tiến trình
+
+Passa all'app
+Chuyển đến ứng dụng
+
+Chiudi la finestra
+Đóng cửa sổ
+
+Termina il programma
+Kết thúc chương trình
+
+Nascondi i thread
+Ẩn luồng
+
+Mostra i thread
+Hiện luồng
+
+La mia musica
+Nhạc của tôi
+
+Suoni di justOS
+Âm thanh justOS
+
+Tutti i brani
+Tất cả bài hát
+
+Preferiti
+Yêu thích
+
+Nessuna scheda audio: collegane una per ascoltare
+Không có card âm thanh: hãy cắm một card để nghe
+
+Libreria
+Thư viện
+
+In riproduzione
+Đang phát
+
+Riproduci
+Phát
+
+Casuale
+Trộn bài
+
+Cerca un brano
+Tìm bài hát
+
+Nessun brano
+Không có bài hát
+
+Nessun preferito
+Không có mục yêu thích
+
+Premi il cuore accanto a un brano (o L).
+Bấm trái tim cạnh bài hát (hoặc L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Đặt tệp MP3, FLAC hoặc WAV vào thư mục Nhạc.
+
+Scegli un brano
+Chọn một bài hát
+
+Controlli
+Điều khiển
+
+Riproduci o metti in pausa
+Phát hoặc tạm dừng
+
+Brano successivo
+Bài tiếp theo
+
+Brano precedente
+Bài trước
+
+Avanti di 10 secondi
+Tua tới 10 giây
+
+Indietro di 10 secondi
+Tua lùi 10 giây
+
+Alza il volume
+Tăng âm lượng
+
+Abbassa il volume
+Giảm âm lượng
+
+Brano
+Bài hát
+
+Aggiungi ai preferiti
+Thêm vào Yêu thích
+
+Nuova nota
+Ghi chú mới
+
+Nessun altro testo
+Không có thêm nội dung
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Chào mừng đến với Ghi chú\n\nViết ý tưởng của bạn ở đây: dòng đầu là tiêu đề và mọi thứ tự lưu.\n\nMột số phím tắt:\n• Ctrl+N ghi chú mới\n• Ctrl+F tìm mọi ghi chú\n• Ctrl+L tạo danh sách dấu đầu dòng\n• Ctrl+P ghim ghi chú lên đầu\n
+
+Scrivi una nota…
+Viết ghi chú…
+
+Fissate
+Đã ghim
+
+Prima
+Trước đó
+
+Nota
+Ghi chú
+
+Cerca nelle note
+Tìm ghi chú
+
+Nessuna nota
+Không có ghi chú
+
+Premi Nuova nota per cominciare.
+Bấm Ghi chú mới để bắt đầu.
+
+Nessuna nota aperta
+Chưa mở ghi chú nào
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Chọn một ghi chú bên trái, hoặc cứ gõ: ghi chú sẽ tự được tạo.
+
+Nota fissata
+Ghi chú đã ghim
+
+Ultima modifica
+Sửa lần cuối
+
+Salvata
+Đã lưu
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+Ghi chú chuyển vào Thùng rác: vẫn khôi phục được từ đó.
+
+Fissa in alto
+Ghim lên đầu
+
+Elimina la nota
+Xóa ghi chú
+
+Taglia
+Cắt
+
+Copia
+Sao chép
+
+Elenco puntato
+Danh sách dấu đầu dòng
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Bút chì
+
+Pennello
+Cọ vẽ
+
+Evidenziatore
+Bút dạ quang
+
+Gomma
+Tẩy
+
+Riempimento
+Tô màu
+
+Linea
+Đường thẳng
+
+Rettangolo
+Hình chữ nhật
+
+Ellisse
+Hình elip
+
+Contagocce
+Ống hút màu
+
+Impossibile aprire l'immagine
+Không mở được ảnh
+
+Non salvato: {}
+Chưa lưu: {}
+
+Senza titolo
+Chưa đặt tên
+
+Nuovo
+Mới
+
+Apri…
+Mở…
+
+Salva con nome…
+Lưu thành…
+
+Tutte le foto
+Tất cả ảnh
+
+Preferite
+Yêu thích
+
+Le mie immagini
+Ảnh của tôi
+
+Sfondi
+Hình nền
+
+È lo sfondo ora
+Đã đặt làm hình nền
+
+Sfondo
+Hình nền
+
+Piccole
+Nhỏ
+
+Medie
+Vừa
+
+Grandi
+Lớn
+
+Nessuna preferita
+Không có ảnh yêu thích
+
+Apri una foto e premi il cuore (o F).
+Mở một ảnh và bấm trái tim (hoặc F).
+
+Nessuno sfondo
+Không có hình nền
+
+Gli sfondi di sistema non ci sono.
+Thiếu hình nền hệ thống.
+
+Nessuna foto
+Không có ảnh
+
+{} di {}
+{} / {}
+
+Immagine non leggibile
+Không đọc được ảnh
+
+Il file è rovinato o è troppo grande.
+Tệp bị hỏng hoặc quá lớn.
+
+Tipo
+Loại
+
+Pixel
+Điểm ảnh
+
+Dimensione
+Kích thước
+
+Modificata
+Đã sửa
+
+Dove
+Vị trí
+
+Dettagli
+Chi tiết
+
+Miniature più grandi
+Hình thu nhỏ lớn hơn
+
+Miniature più piccole
+Hình thu nhỏ bé hơn
+
+Aggiungi alle preferite
+Thêm vào Yêu thích
+
+Informazioni
+Thông tin
+
+Chiudi la foto
+Đóng ảnh
+
+Salva come
+Lưu thành
+
+Nome del file
+Tên tệp
+
+Nessun file
+Không có tệp
+
+{}: salva
+{}: lưu
+
+{}: apri
+{}: mở
+
+Mai
+Không bao giờ
+
+Auto
+Tự động
+
+Automatica
+Tự động
+
+Non riuscito: {}
+Thất bại: {}
+
+Il tuo nome
+Tên của bạn
+
+Nome del dispositivo
+Tên thiết bị
+
+Configurazione iniziale
+Thiết lập ban đầu
+
+Risoluzione
+Độ phân giải
+
+Fuso orario
+Múi giờ
+
+Indirizzo automatico
+Địa chỉ tự động
+
+Disposizione
+Sắp xếp
+
+Duplica
+Phản chiếu
+
+Dimensione interfaccia
+Cỡ giao diện
+
+Disposizione dei tasti
+Bố cục bàn phím
+
+Generale
+Cài đặt chung
+
+Aspetto
+Giao diện
+
+Suono
+Âm thanh
+
+Tastiera
+Bàn phím
+
+Data e ora
+Ngày & giờ
+
+Blocco e password
+Khóa & mật khẩu
+
+Accessibilità
+Trợ năng
+
+App predefinite
+Ứng dụng mặc định
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Bàn phím và chuột không dây. Đặt thiết bị ở chế độ ghép đôi (thường bằng cách giữ một nút) rồi tìm.
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Ứng dụng không có quyền gì cho đến khi bạn cho phép: lần đầu cần, chúng sẽ hỏi bạn. Bạn có thể đổi ý tại đây.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+Giờ tự giữ đúng khi có mạng, kể cả khi đổi giờ mùa hè.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+Để nhìn màn hình rõ hơn và dùng justOS không cần bàn phím thật.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+Bản cập nhật được ghi vào bản sao justOS kia: bản đang dùng giữ nguyên đến khi khởi động lại, nếu bản mới không chạy sẽ tự quay lại.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+Ứng dụng mở mỗi loại tệp khi bấm đúp. Chỉ một lần: trong Tệp, bấm chuột phải › Mở bằng.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+Mật khẩu mạng bạn kết nối được giữ trên máy này, ứng dụng không đọc được. Khi mất kết nối, justOS tự vào mạng đã biết có sóng mạnh nhất.
+
+Collega
+Kết nối
+
+Scollega
+Ngắt kết nối
+
+Neutro
+Trung tính
+
+Turchese
+Xanh ngọc
+
+Arancione
+Cam
+
+Rosa
+Hồng
+
+Consentito
+Được phép
+
+Negato una volta: lo chiederà ancora una volta
+Đã từ chối một lần: sẽ hỏi lại một lần nữa
+
+Negato
+Đã từ chối
+
+Non ancora chiesto: lo chiederà quando serve
+Chưa hỏi: sẽ hỏi khi cần
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Nếu máy này có, justOS chưa có trình điều khiển cho nó.
+
+{} a {} · in attesa di un indirizzo
+{} đến {} · đang chờ địa chỉ
+
+Ricerca delle reti…
+Đang tìm mạng…
+
+Rete conosciuta
+Mạng đã biết
+
+Dal router: {}/{}
+Từ router: {}/{}
+
+Lo chiede al router appena c'è la rete
+Hỏi router ngay khi có mạng
+
+Scritto a mano qui sotto
+Nhập thủ công bên dưới
+
+Con il prefisso: 192.168.1.50/24
+Kèm tiền tố: 192.168.1.50/24
+
+Il router della rete
+Router của mạng
+
+Vuoto: il router
+Để trống: dùng router
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Địa chỉ không hợp lệ: ví dụ 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Không khớp với địa chỉ đã nhập
+
+Indirizzo salvato
+Đã lưu địa chỉ
+
+Come ti saluta justOS
+Cách justOS chào bạn
+
+La rifai al prossimo avvio
+Chạy lại ở lần khởi động tới
+
+Versione
+Phiên bản
+
+Tema
+Chủ đề
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Cửa sổ, dock và thanh. Tự động: sáng từ 7 giờ đến 19 giờ
+
+Colore d'accento
+Màu nhấn
+
+Pulsanti, interruttori e ciò che è selezionato
+Nút, công tắc và mục đang chọn
+
+Barra
+Thanh
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Ẩn: nhường chỗ khi có cửa sổ bên dưới; hiện lại khi đưa con trỏ xuống đáy
+
+Dietro le finestre e nella schermata di blocco
+Sau các cửa sổ và trên màn hình khóa
+
+Scelta dal firmware: nessun driver video la può cambiare.
+Do firmware chọn: không trình điều khiển video nào đổi được.
+
+Testo e finestre più grandi
+Chữ và cửa sổ lớn hơn
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125% cần màn hình tối thiểu 1000 × 750
+
+Fluidità
+Độ mượt
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Số khung hình tối đa mỗi giây (Tự động: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Tất cả hiện cùng một màn hình nền
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Chạm một màn hình để đặt làm chính: đồng hồ và dock nằm ở đó
+
+Il monitor a sinistra passa a destra
+Màn hình bên trái chuyển sang phải
+
+Tutti i monitor mostrano la stessa cosa
+Mọi màn hình hiện cùng nội dung
+
+Volume
+Âm lượng
+
+Suono di prova
+Thử âm thanh
+
+Un breve tono al volume scelto
+Một tiếng ngắn ở âm lượng đã chọn
+
+Suono all'avvio
+Âm thanh khởi động
+
+Quando compare la scrivania
+Khi màn hình nền xuất hiện
+
+Scheda audio
+Card âm thanh
+
+Volume e suoni compaiono quando ce n'è una.
+Âm lượng và âm thanh xuất hiện khi có card.
+
+Questa foto non si può modificare
+Không sửa được ảnh này
+
+Gli sfondi di sistema non si eliminano
+Không xóa được hình nền hệ thống
+
+Nel Cestino
+Đã chuyển vào Thùng rác
+
+Copia salvata
+Đã lưu bản sao
+
+Libero
+Tự do
+
+Luce
+Độ sáng
+
+Contrasto
+Tương phản
+
+Calore
+Độ ấm
+
+Salva una copia
+Lưu bản sao
+
+manca la memoria
+không đủ bộ nhớ
+
+Manca la memoria
+Không đủ bộ nhớ
+
+Ruota e specchia
+Xoay và lật
+
+Ritaglia
+Cắt xén
+
+Ripristina
+Khôi phục
+
+la foto non si legge
+không đọc được ảnh
+
+la foto è cambiata nel frattempo
+ảnh đã thay đổi trong lúc đó
+
+modificata
+đã sửa
+
+Riduci movimento
+Giảm chuyển động
+
+Finestre e barra cambiano subito, senza animazioni
+Cửa sổ và thanh đổi ngay, không hoạt ảnh
+
+Contrasto elevato
+Độ tương phản cao
+
+Finestre opache, testo e bordi più netti
+Cửa sổ đục, chữ và viền rõ nét hơn
+
+Segue il puntatore. Anche con Just + e Just -
+Đi theo con trỏ. Cũng dùng Just + và Just -
+
+Scrivi con il mouse o con il tocco
+Gõ bằng chuột hoặc cảm ứng
+
+Cerca se c'è una versione nuova di justOS
+Kiểm tra phiên bản mới của justOS
+
+Chiedo l'ultima versione
+Đang hỏi phiên bản mới nhất
+
+La {} è l'ultima versione
+Phiên bản {} là mới nhất
+
+justOS {} è pronto da installare
+justOS {} đã sẵn sàng cài đặt
+
+justOS {} è nelle release su GitHub
+justOS {} có trong mục releases trên GitHub
+
+{}%, accanto a questo sistema
+{}%, cạnh hệ thống này
+
+justOS {} parte al prossimo riavvio
+justOS {} sẽ chạy ở lần khởi động tới
+
+Le app del Negozio sono aggiornate
+Ứng dụng từ Cửa hàng đã mới nhất
+
+1 app da aggiornare
+1 ứng dụng cần cập nhật
+
+{} app da aggiornare
+{} ứng dụng cần cập nhật
+
+Copia in uso
+Bản đang dùng
+
+Quella che parte adesso
+Bản đang khởi động
+
+L'altra copia
+Bản sao kia
+
+Per tornare indietro: Info sistema › Aggiornamenti
+Để quay lại: Giới thiệu về máy tính này › Cập nhật
+
+Firefox si installa dal Negozio
+Cài Firefox từ Cửa hàng
+
+Si aprono con un doppio clic in File
+Mở bằng cách bấm đúp trong Tệp
+
+Le lettere e i simboli dei tasti
+Chữ cái và ký hiệu trên phím
+
+Presa dalla rete
+Lấy từ mạng
+
+Dalla rete, appena c'è la connessione
+Từ mạng, ngay khi có kết nối
+
+Dall'orologio del computer
+Từ đồng hồ máy tính
+
+Ora automatica
+Đặt giờ tự động
+
+Con l'ora legale dove c'è
+Có giờ mùa hè ở nơi áp dụng
+
+Orologio del computer in UTC
+Đồng hồ máy tính theo UTC
+
+Lascialo spento se sul computer c'è anche Windows
+Để tắt nếu máy này cũng có Windows
+
+Chiesta per sbloccare il computer
+Hỏi khi mở khóa máy
+
+Nessuna: il computer si sblocca senza
+Không có: máy mở khóa không cần mật khẩu
+
+Blocca dopo
+Khóa sau
+
+Senza usare il computer
+Khi không dùng máy
+
+Compare qui quando justOS ne trova uno.
+Hiện ở đây khi justOS tìm thấy.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+Trong vài giây: bàn phím, chuột và thiết bị khác ở gần
+
+Cerca dispositivi
+Tìm thiết bị
+
+non associato
+chưa ghép đôi
+
+Nessuna app ha ancora chiesto qualcosa.
+Chưa ứng dụng nào yêu cầu gì.
+
+Quando un'app lo chiederà, la troverai qui.
+Khi ứng dụng yêu cầu, bạn sẽ thấy ở đây.
+
+Tutti i permessi
+Mọi quyền
+
+Nessuna app l'ha chiesto
+Chưa ứng dụng nào yêu cầu
+
+{} app, non ancora chiesto
+{} ứng dụng, chưa hỏi
+
+Scuro
+Tối
+
+Chiaro
+Sáng
+
+Automatico
+Tự động
+
+Sempre visibile
+Luôn hiện
+
+Si nasconde
+Tự ẩn
+
+Spenta
+Tắt
+
+Prova
+Thử
+
+Chiedi di nuovo
+Hỏi lại
+
+Indietro
+Quay lại
+
+Apri il Negozio
+Mở Cửa hàng
+
+Scambia
+Hoán đổi
+
+Disconnetti
+Ngắt kết nối
+
+Connetti
+Kết nối
+
+Risultati per “{}”
+Kết quả cho “{}”
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Ứng dụng có thể yêu cầu {}. Tắt: bị từ chối, không hỏi nữa.
+
+Imposta
+Đặt
+
+Nuova password
+Mật khẩu mới
+
+Togli
+Xóa
+
+Usa
+Dùng
+
+Password della rete
+Mật khẩu mạng
+
+Principale
+Chính
+
+Non si può cambiare ora
+Hiện không đổi được
+
+Password tolta
+Đã xóa mật khẩu
+
+Password impostata
+Đã đặt mật khẩu
+
+Nome salvato
+Đã lưu tên
+
+Al prossimo avvio
+Ở lần khởi động tới
+
+Monitor principale cambiato
+Đã đổi màn hình chính
+
+Monitor scambiati
+Đã hoán đổi màn hình
+
+Monitor affiancati
+Màn hình đặt cạnh nhau
+
+Monitor duplicati
+Đã phản chiếu màn hình
+
+Risoluzione non disponibile
+Không có độ phân giải này
+
+Dimensione non disponibile
+Không có cỡ này
+
+Di nuovo dal router
+Lại lấy từ router
+
+Fuso orario cambiato
+Đã đổi múi giờ
+
+Tastiera cambiata
+Đã đổi bàn phím
+
+Bluetooth spento
+Bluetooth đã tắt
+
+Bluetooth acceso
+Bluetooth đã bật
+
+Nessun dispositivo trovato
+Không tìm thấy thiết bị
+
+Trovato un dispositivo
+Đã tìm thấy một thiết bị
+
+Associato e collegato
+Đã ghép đôi và kết nối
+
+Collegato
+Đã kết nối
+
+Scollegato
+Đã ngắt kết nối
+
+Dimenticato: per usarlo di nuovo va associato
+Đã quên: ghép đôi lại để dùng
+
+Sezione precedente
+Mục trước
+
+Sezione successiva
+Mục tiếp theo
+
+Risoluzione dello schermo
+Độ phân giải màn hình
+
+Blocco automatico
+Tự động khóa
+
+Processi e uso del processore
+Tiến trình và mức dùng bộ xử lý
+
+App e aggiornamenti
+Ứng dụng và cập nhật
+
+File eliminati
+Tệp đã xóa
+
+Calcolo
+Phép tính
+
+Invio per copiarlo
+Enter để chép
+
+App di justOS
+Ứng dụng justOS
+
+Inizio
+Trang chủ
+
+Contenuto
+Nội dung
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+Micrô chưa được cho phép: đổi trong Cài đặt › Quyền riêng tư
+
+Nessun microfono collegato: si registra silenzio
+Chưa cắm micrô: đang ghi im lặng
+
+Non si sente: {}
+Không phát được: {}
+
+Impossibile leggere la registrazione
+Không đọc được bản ghi
+
+Registrazioni
+Bản ghi âm
+
+Nessuna registrazione
+Không có bản ghi âm
+
+Premi il tasto rosso per cominciare.
+Bấm nút đỏ để bắt đầu.
+
+Usare il microfono?
+Dùng micrô?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+Máy ghi âm chỉ thu từ micrô khi bạn đang bấm nút.
+
+Interrompi
+Dừng
+
+Registra
+Ghi âm
+
+Senza il microfono non si registra
+Không thể ghi âm khi không có micrô
+
+Programmati
+Đã lên lịch
+
+Contrassegnati
+Đã gắn cờ
+
+Completati
+Đã hoàn thành
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Dùng thử ứng dụng justOS\nChọn hình nền trong Cài đặt\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Dùng thử ứng dụng justOS\nChọn hình nền trong Cài đặt\n[x] Khởi động justOS\n
+
+Le mie liste
+Danh sách của tôi
+
+Nome della lista
+Tên danh sách
+
+Nuova lista
+Danh sách mới
+
+Niente da fare
+Không có việc gì
+
+1 da fare
+1 việc cần làm
+
+{} da fare
+{} việc cần làm
+
+Nuovo promemoria (Invio per aggiungerlo)
+Lời nhắc mới (Enter để thêm)
+
+Nessuno completato
+Chưa hoàn thành việc nào
+
+Quello che spunti finisce qui.
+Những gì bạn đánh dấu xong sẽ nằm ở đây.
+
+Niente per oggi
+Hôm nay không có việc gì
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+Lời nhắc đến hạn hôm nay (hoặc trước đó) ở đây.
+
+Niente in programma
+Không có lịch nào
+
+Dai un giorno a un promemoria: compare qui.
+Đặt ngày cho lời nhắc: nó sẽ hiện ở đây.
+
+Nessun contrassegno
+Không có mục gắn cờ
+
+Contrassegna un promemoria con F.
+Nhấn F để gắn cờ lời nhắc.
+
+Niente da fare. Ottimo!
+Không còn việc gì. Tuyệt!
+
+Scrivi sopra per aggiungere un promemoria.
+Gõ ở trên để thêm lời nhắc.
+
+Nuovo promemoria
+Lời nhắc mới
+
+Contrassegna
+Gắn cờ
+
+Scadenza
+Đến hạn
+
+Tra una settimana
+Sau một tuần
+
+Scopri
+Khám phá
+
+Installate
+Đã cài đặt
+
+Tutte
+Tất cả
+
+Risultati
+Kết quả
+
+In evidenza
+Nổi bật
+
+Tutte le app
+Mọi ứng dụng
+
+Nessuna app installata dal Negozio
+Chưa cài ứng dụng nào từ Cửa hàng
+
+Nessuna app
+Không có ứng dụng
+
+Cerca «{}» su GitHub
+Tìm “{}” trên GitHub
+
+Aggiorno il catalogo…
+Đang cập nhật danh mục…
+
+Ottieni
+Nhận
+
+La trovi tra le applicazioni.
+Bạn sẽ thấy nó trong danh sách ứng dụng.
+
+Si usa nel Terminale.
+Dùng trong Terminal.
+
+Installazione non riuscita: {}
+Cài đặt thất bại: {}
+
+Serve una connessione a internet.
+Cần kết nối internet.
+
+Controlla ora
+Kiểm tra ngay
+
+Aggiorna tutte
+Cập nhật tất cả
+
+Aggiorna le app automaticamente
+Tự động cập nhật ứng dụng
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+Sáu giờ một lần; ứng dụng đang mở sẽ cập nhật khi bạn đóng
+
+Le tue app sono aggiornate
+Ứng dụng của bạn đã mới nhất
+
+Chiede anche: {}
+Còn yêu cầu: {}
+
+Si installa quando chiudi l'app
+Sẽ cài khi bạn đóng ứng dụng
+
+Scaricato
+Đã tải xuống
+
+Aggiornata
+Đã cập nhật
+
+Puoi installarla di nuovo quando vuoi.
+Bạn có thể cài lại bất cứ lúc nào.
+
+Non si è potuta rimuovere: {}
+Không gỡ được: {}
+
+Cerco su GitHub…
+Đang tìm trên GitHub…
+
+GitHub non risponde
+GitHub không phản hồi
+
+«{}» su GitHub
+“{}” trên GitHub
+
+Nessun progetto trovato
+Không tìm thấy dự án
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+Bản phát hành này không có phiên bản cho justOS (Linux tĩnh, Windows x64 hoặc Android).
+
+app per justOS
+ứng dụng cho justOS
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+Ứng dụng từ GitHub không được justOS xác minh: chỉ cài dự án bạn tin tưởng.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Dán liên kết dự án: justOS tìm phiên bản phù hợp và hỏi bạn có cài không.
+
+Incolla un link con Ctrl+V
+Dán liên kết bằng Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+Tệp phát hành cần có chương trình Linux (tĩnh), chương trình Windows x64 hoặc ứng dụng Android.
+
+Questo non sembra un link di GitHub
+Đây không giống liên kết GitHub
+
+Un link è fatto così: github.com/autore/progetto
+Liên kết có dạng: github.com/tác-giả/dự-án
+
+Cerco una versione di {} per justOS…
+Đang tìm phiên bản {} cho justOS…
+
+{} non ha ancora pubblicato release.
+{} chưa phát hành bản nào.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+Không bản phát hành nào của {} (mới nhất là {}) có chương trình cho Linux tĩnh, Windows x64 hoặc Android.
+
+Nessuna versione per justOS
+Không có phiên bản cho justOS
+
+Nessuna descrizione
+Không có mô tả
+
+{} · app per justOS
+{} · ứng dụng cho justOS
+
+È installata.
+Đã cài đặt.
+
+La sto installando…
+Đang cài đặt…
+
+Altri file di questa versione
+Tệp khác của phiên bản này
+
+Rimuovi
+Gỡ
+
+{} · {} di {}
+{} · {} / {}
+
+Ultima
+Mới nhất
+
+Provenienza
+Nguồn gốc
+
+Fonte
+Nguồn
+
+Licenza
+Giấy phép
+
+Novità
+Có gì mới
+
+Descrizione
+Mô tả
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nQuyền: ứng dụng có thể yêu cầu {}. Bạn quyết định lần đầu, và đổi được trong Cài đặt, mục Quyền riêng tư ứng dụng.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nĐã có phiên bản {} (bạn đang có {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nDùng trong Terminal bằng lệnh “{}”.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nĐây là chương trình Windows: justOS chạy bằng winrun, chỉ hỗ trợ một phần hàm Windows.
+
+Controlla gli aggiornamenti
+Kiểm tra cập nhật
+
+Categorie
+Danh mục
+
+Cerca app
+Tìm ứng dụng
+
+il catalogo non è disponibile ({})
+không có danh mục ({})
+
+il catalogo è danneggiato
+danh mục bị hỏng
+
+il catalogo è vuoto
+danh mục trống
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub yêu cầu đợi một chút rồi hãy tìm lại
+
+GitHub ha mandato una risposta illeggibile
+GitHub trả về dữ liệu không đọc được
+
+la firma dell'indice è illeggibile
+không đọc được chữ ký chỉ mục
+
+la firma dell'indice non è valida
+chữ ký chỉ mục không hợp lệ
+
+l'indice è illeggibile
+không đọc được chỉ mục
+
+l'indice ({}) è più vecchio di uno già visto ({})
+chỉ mục ({}) cũ hơn bản đã thấy ({})
+
+il file scaricato non corrisponde all'indice
+tệp tải về không khớp với chỉ mục
+
+l'aggiornamento non è scaricato
+bản cập nhật chưa được tải về
+
+sto già controllando
+đang kiểm tra rồi
+
+È disponibile una nuova versione di {}.
+Đã có phiên bản mới của {}.
+
+{} app hanno una nuova versione.
+{} ứng dụng có phiên bản mới.
+
+Aggiornamenti disponibili
+Có bản cập nhật
+
+{} Apri il Negozio.
+{} Hãy mở Cửa hàng.
+
+nessun aggiornamento per questa app
+không có bản cập nhật cho ứng dụng này
+
+{} è aggiornata
+{} đã được cập nhật
+
+Ora c'è la versione {}.
+Hiện đang là phiên bản {}.
+
+Aggiornamento non riuscito
+Cập nhật thất bại
+
+solo il sistema può farlo
+chỉ hệ thống mới làm được
+
+scaricato, aspetta il tuo consenso
+đã tải, chờ bạn đồng ý
+
+scaricato, si installa alla chiusura
+đã tải, cài khi đóng ứng dụng
+
+non riuscito: {}
+thất bại: {}
+
+Altro
+Khác
+
+Copiato
+Đã chép
+
+Schermo copiato
+Đã chép màn hình
+
+Cerca un comando
+Tìm lệnh
+
+Nessun comando trovato
+Không tìm thấy lệnh
+
+Pulisci
+Xóa
+
+Copia tutto
+Chép tất cả
+
+Pulisci lo schermo
+Xóa màn hình
+
+Interrompi il comando
+Ngắt lệnh
+
+Non si può aprire: {}
+Không mở được: {}
+
+File troppo grande (limite: 4 MiB)
+Tệp quá lớn (giới hạn: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+Không phải tệp văn bản (UTF-8 không hợp lệ hoặc có byte NUL)
+
+Niente da sostituire
+Không có gì để thay
+
+Testo più grande
+Chữ lớn hơn
+
+Testo più piccolo
+Chữ nhỏ hơn
+
+Carattere monospaziato
+Phông chữ đơn cách
+
+Numeri di riga
+Số dòng
+
+Recenti
+Gần đây
+
+I file che apri o salvi compaiono qui.
+Tệp bạn mở hoặc lưu sẽ hiện ở đây.
+
+Apri un file…
+Mở tệp…
+
+Non ancora salvato
+Chưa lưu
+
+Vai alla riga (1–{})
+Đến dòng (1–{})
+
+Trova
+Tìm
+
+Sostituisci con
+Thay bằng
+
+Sostituisci
+Thay
+
+Modificato
+Đã sửa
+
+Salvato
+Đã lưu
+
+Trova successivo
+Tìm tiếp
+
+Vai alla riga…
+Đến dòng…
+
+Ingrandisci il testo
+Phóng to
+
+Riduci il testo
+Thu nhỏ
+
+Dimensione normale
+Cỡ chuẩn
+
+Il file non c'è più
+Tệp không còn nữa
+
+Il testo è stato salvato in Documenti come «{}».
+Văn bản đã lưu trong Tài liệu với tên “{}”.
+
+ · {} di {}
+ · {} / {}
+
+Adatta
+Vừa khung
+
+Il file è rovinato o in un formato che justOS non legge.
+Tệp bị hỏng hoặc có định dạng justOS không đọc được.
+
+Dimensioni
+Kích thước ảnh
+
+Sullo schermo
+Trên màn hình
+
+girata di {}°
+đã xoay {}°
+
+Peso
+Dung lượng
+
+Adatta alla finestra
+Vừa cửa sổ
+
+Dimensioni reali
+Kích thước thật
+
+Ingrandisci
+Phóng to
+
+Riduci
+Thu nhỏ
+
+Ruota a destra
+Xoay phải
+
+Ruota a sinistra
+Xoay trái
+
+Immagine precedente
+Ảnh trước
+
+Immagine successiva
+Ảnh tiếp theo
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Phím Just, hoặc Just+Space để tìm và mở
+
+Barra delle applicazioni
+Thanh tác vụ
+
+Il dock in basso: le app aperte e quelle che tieni
+Dock ở đáy: ứng dụng đang mở và ứng dụng bạn giữ lại
+
+Esplora file (Win+E)
+File Explorer (Win+E)
+
+File, con Just+E
+Tệp, bằng Just+E
+
+Pannello di controllo
+Control Panel
+
+Impostazioni, con Just+,
+Cài đặt, bằng Just+,
+
+Gestione attività, con gli stessi tasti
+Trình quản lý tác vụ, cùng phím tắt
+
+Uguali: la finestra dopo, chiudi la finestra
+Như cũ: cửa sổ kế tiếp, đóng cửa sổ
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D hiện màn hình nền, Just+L khóa máy
+
+Visualizzazione attività (Win+Tab)
+Task View (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: cửa sổ và màn hình ảo
+
+Strumento di cattura (Win+Maiusc+S)
+Snipping Tool (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; PrtSc để chụp toàn màn hình
+
+Si aprono con un doppio clic (Wine è già dentro)
+Mở bằng cách bấm đúp (đã có sẵn Wine)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+Đọc và ghi được NTFS, FAT32 và exFAT
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Cài đặt › Trợ năng: kính lúp, tương phản, bàn phím ảo
+
+Arrivi da Windows?
+Bạn từng dùng Windows?
+
+Ecco dove trovi quello che usavi.
+Đây là nơi tìm những thứ bạn từng dùng.
+
+Ho capito
+Đã hiểu
+
+non parte: {}
+không khởi động: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot kết thúc với {}, prefix hoàn chỉnh: {}
+
+meno di un minuto
+chưa đầy một phút
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+dùng máy ảnh
+
+Microfono
+Micrô
+
+usare il microfono
+dùng micrô
+
+Posizione
+Vị trí
+
+conoscere la tua posizione
+biết vị trí của bạn
+
+usare la rete
+dùng mạng
+
+usare il Bluetooth
+dùng Bluetooth
+
+Cartella {}
+Thư mục {}
+
+accedere al disco {}:
+truy cập đĩa {}:
+
+accedere alla cartella {}
+truy cập thư mục {}
+
+Consentire a {} di {}?
+Cho phép {} {}?
+
+Potrà scattare foto e registrare video.
+Ứng dụng sẽ có thể chụp ảnh và quay video.
+
+Potrà registrare l'audio.
+Ứng dụng sẽ có thể ghi âm.
+
+Potrà sapere dove si trova il computer.
+Ứng dụng sẽ có thể biết máy tính đang ở đâu.
+
+Potrà collegarsi a Internet.
+Ứng dụng sẽ có thể kết nối Internet.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Ứng dụng sẽ có thể tìm, ghép đôi và kết nối thiết bị Bluetooth.
+
+Potrà mostrarti avvisi sulla scrivania.
+Ứng dụng sẽ có thể hiện cảnh báo trên màn hình nền.
+
+Potrà leggere e cambiare i file che ci sono.
+Ứng dụng sẽ có thể đọc và thay đổi tệp ở đó.
+
+Ho capito, cancella questo disco
+Tôi hiểu, xóa đĩa này
+
+la chiavetta
+USB
+
+dal CD
+từ CD
+
+il CD
+CD
+
+dalla scheda di memoria
+từ thẻ nhớ
+
+la scheda
+thẻ nhớ
+
+da un disco esterno
+từ đĩa ngoài
+
+il disco esterno
+đĩa ngoài
+
+dal disco esterno
+từ đĩa ngoài
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox đã được cài: tìm nó bằng Ctrl+Space, như mọi ứng dụng, tệp hay cài đặt.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space tìm ứng dụng, tệp và cài đặt, và còn làm phép tính.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Ứng dụng Windows và Linux mở bằng cách bấm đúp: Wine đã được cài sẵn.
+
+I programmi per Linux si aprono con un doppio clic.
+Chương trình Linux mở bằng cách bấm đúp.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+Bản cập nhật justOS vào khe thứ hai của hệ thống: nếu bản mới không khởi động, máy tự quay về bản trước.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+Cửa hàng có trò chơi như 2048 và Sudoku, cùng công cụ như BusyBox và Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Chọn chủ đề sáng hoặc tối trong Cài đặt.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 hiện mọi cửa sổ và màn hình ảo.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L khóa màn hình; PrtSc lưu ảnh chụp vào Hình ảnh.
+
+Manca meno di un minuto
+Còn chưa đầy một phút
+
+Manca circa un minuto
+Còn khoảng một phút
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+Đĩa “{}” đã thay đổi: hãy kiểm tra và chọn lại.
+
+Il disco «{}» non c'è più.
+Đĩa “{}” không còn nữa.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+Đĩa “{}” đã thay đổi hoặc không còn: hãy kiểm tra và chọn lại.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS đang chạy {}. Hãy cài vào đĩa của máy này: máy sẽ khởi động từ đó, nhanh hơn, và không cần {} nữa.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Mất vài phút, rồi bạn rút {} và khởi động lại.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+Cần đĩa tối thiểu {}. Sẽ hỏi trước khi xóa.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Nếu chỉ chọn dùng thử, không đĩa nào bị đụng đến.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+Cài từ CD sẽ cài hệ thống của CD, không có Firefox và Wine.
+
+Scegli il disco
+Chọn đĩa
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+Với đĩa còn chỗ trống, bạn có thể cài bên cạnh những gì đang có.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Mọi thứ trên đĩa bạn chọn sẽ bị xóa.
+
+Non trovo dischi su cui installare justOS
+Không tìm thấy đĩa nào để cài justOS
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+Đĩa mà justOS đang chạy ({}) không hiện ở đây. Cắm đĩa khác: nó sẽ tự xuất hiện.
+
+{} dischi: scorri per vederli tutti
+{} đĩa: cuộn để xem tất cả
+
+Come installare justOS?
+Cài justOS thế nào?
+
+Sul disco «{}» · {} · {}
+Trên đĩa “{}” · {} · {}
+
+Accanto a quello che c'è
+Bên cạnh những gì đang có
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Không xóa gì cả: justOS nằm trong {} còn trống trên đĩa. Khi bật máy, bạn chọn hệ thống để khởi động.
+
+Su tutto il disco
+Trên toàn bộ đĩa
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+Đĩa {}: mọi thứ sẽ bị xóa và chỉ còn justOS.
+
+Consigliato
+Khuyên dùng
+
+Cancellare questo disco?
+Xóa đĩa này?
+
+Questo disco {}.
+Đĩa này {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS nằm trong {} trống trên đĩa, ở phân vùng riêng: những gì đang có không bị đụng đến. Khi khởi động lại sẽ vào justOS; sau đó máy khởi động như thường, và chọn justOS từ menu khởi động (F12, F11 hoặc Esc ngay sau khi bật máy).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Nếu tiếp tục, mọi thứ trên đĩa này sẽ bị xóa vĩnh viễn: tệp, ảnh, chương trình và hệ điều hành khác. Không thể khôi phục.
+
+su «{}» · {}
+trên “{}” · {}
+
+Passo {} di {}
+Bước {} / {}
+
+Lo sapevi?
+Bạn có biết?
+
+Non spegnere il computer e non togliere {}.
+Đừng tắt máy và đừng rút {}.
+
+justOS è installato
+Đã cài đặt justOS
+
+il disco
+đĩa
+
+Togli {} e riavvia: si aprirà justOS.
+Rút {} và khởi động lại: justOS sẽ mở.
+
+Togli {} e riavvia: il computer partirà da {}.
+Rút {} và khởi động lại: máy sẽ khởi động từ {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Sau đó máy khởi động như thường: để vào justOS, chọn nó trong menu khởi động, thường mở bằng F12, F11 hoặc Esc ngay sau khi bật máy.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Nếu {} lại khởi động hoặc không tìm thấy justOS, hãy chọn {} trong menu khởi động: thường mở bằng F12, F11 hoặc Esc ngay sau khi bật máy.
+
+L'installazione non è riuscita
+Cài đặt thất bại
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+Dữ liệu trên đĩa không bị đụng đến. Bạn có thể thử lại.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+Đĩa {} đã bị ghi một phần: dữ liệu cũ đã mất và đĩa hiện không khởi động được. Bạn có thể thử lại.
+
+Sul disco non è stato scritto niente: è com'era prima.
+Chưa ghi gì vào đĩa: đĩa vẫn như trước.
+
+Cancella e installa
+Xóa và cài đặt
+
+Avanti
+Tiếp
+
+Prova senza installare
+Dùng thử không cài đặt
+
+Continua a provare
+Tiếp tục dùng thử
+
+Preparo il disco
+Đang chuẩn bị đĩa
+
+Copio il sistema
+Đang chép hệ thống
+
+Copio le applicazioni
+Đang chép ứng dụng
+
+Verifico la copia
+Đang xác minh bản chép
+
+Ultimi ritocchi
+Hoàn thiện cuối cùng
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: không đọc được sector {} (lỗi {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: không ghi được sector {} (lỗi {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: đĩa không xác nhận việc ghi (lỗi {})
+
+è vuoto
+đang trống
+
+contiene dati che justOS non riconosce
+chứa dữ liệu justOS không nhận ra
+
+Windows (cifrato con BitLocker)
+Windows (mã hóa bằng BitLocker)
+
+dati di justOS («{}»)
+dữ liệu justOS (“{}”)
+
+dati che justOS non riconosce
+dữ liệu justOS không nhận ra
+
+contiene solo una partizione di avvio
+chỉ chứa phân vùng khởi động
+
+protetto da scrittura
+chống ghi
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+sector {} byte: hiện justOS chỉ cài trên đĩa có sector 512 byte
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS sẽ dùng 2,2 TB đầu tiên trong {} của đĩa
+
+Disco senza nome
+Đĩa không tên
+
+l'immagine del sistema non ha un'intestazione valida
+ảnh hệ thống không có phần đầu hợp lệ
+
+l'immagine del sistema è danneggiata
+ảnh hệ thống bị hỏng
+
+manca {}, che serve all'avvio sicuro
+thiếu {}, cần cho Secure Boot
+
+i caricatori del disco di avvio non sono validi
+trình nạp của đĩa khởi động không hợp lệ
+
+il disco di avvio non ha il caricatore BIOS di justOS
+đĩa khởi động không có trình nạp BIOS của justOS
+
+la partizione di avvio finisce prima
+phân vùng khởi động kết thúc sớm
+
+manca {}/{}: questa copia di justOS non sa installarsi
+thiếu {}/{}: bản justOS này không tự cài đặt được
+
+{}: i caricatori non sono validi
+{}: trình nạp không hợp lệ
+
+il caricatore UEFI non è valido
+trình nạp UEFI không hợp lệ
+
+un'installazione è già in corso
+đang có một quá trình cài đặt
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} không phải đĩa để cài justOS (đĩa của hệ thống đang chạy không bao giờ là)
+
+{} non si può usare: {}
+không dùng được {}: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: đĩa quá nhỏ: cần ít nhất {}
+
+la partizione di avvio non ha posto
+phân vùng khởi động hết chỗ
+
+non riesco a staccare il volume {}: dal disco: {}
+không tách được ổ {}: khỏi đĩa: {}
+
+inizio del disco
+đầu đĩa
+
+il disco è troppo piccolo
+đĩa quá nhỏ
+
+partizione di avvio
+phân vùng khởi động
+
+controllo della partizione di avvio
+đang kiểm tra phân vùng khởi động
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+trình nạp BIOS đọc lại không khớp: đĩa có vấn đề
+
+volume di sistema
+ổ hệ thống
+
+il volume scritto non si rilegge
+không đọc lại được ổ đã ghi
+
+{}: riletto non è una cartella
+{}: đọc lại thì không phải thư mục
+
+{}: il collegamento riletto non corrisponde
+{}: liên kết đọc lại không khớp
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: tệp đọc lại từ đĩa không khớp: đĩa có vấn đề
+
+controllo del volume
+đang kiểm tra ổ đĩa
+
+il controllo del volume scritto ha trovato {} problemi
+kiểm tra ổ đã ghi thấy {} lỗi
+
+non riesco ad avviare l'installazione
+không bắt đầu cài đặt được
+
+il disco di avvio non ha la partizione EFI
+đĩa khởi động không có phân vùng EFI
+
+la partizione EFI esce dal disco
+phân vùng EFI vượt quá đĩa
+
+nella partizione EFI manca {}
+phân vùng EFI thiếu {}
+
+{} non è valido
+{} không hợp lệ
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+bảng phân vùng (GPT) của đĩa không nguyên vẹn: sẽ không đụng đến
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+bản sao lưu GPT không khớp: hãy sửa trước bằng Windows (hoặc phần mềm phân vùng)
+
+la GPT riletta non corrisponde: il disco ha problemi
+GPT đọc lại không khớp: đĩa có vấn đề
+
+il disco è protetto da scrittura
+đĩa được chống ghi
+
+il disco ha settori da {} byte
+đĩa có sector {} byte
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+đĩa không có phân vùng EFI: hệ thống trên đó không khởi động ở chế độ UEFI
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+đĩa không còn chỗ trống: hãy thu nhỏ một phân vùng (trong Windows: Quản lý ổ đĩa, “Shrink Volume”)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+chỗ trống trên đĩa là {}, cần ít nhất {}: hãy thu nhỏ một phân vùng (trong Windows: Quản lý ổ đĩa, “Shrink Volume”)
+
+{} non è un disco su cui installare justOS
+{} không phải đĩa để cài justOS
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+mã xác nhận của {} không phải {}: đĩa đã thay đổi hoặc mã sai
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS khởi động ở chế độ BIOS: hãy khởi động lại và chọn mục UEFI của USB
+
+la partizione EFI è sparita
+phân vùng EFI đã biến mất
+
+la partizione EFI supera il limite LBA a 32 bit
+phân vùng EFI vượt giới hạn LBA 32 bit
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: phân vùng EFI còn trống {}, cần khoảng {}
+
+la GPT del disco non ha più posti per una partizione
+GPT của đĩa không còn chỗ cho phân vùng
+
+lo spazio libero esce dal disco
+vùng trống vượt quá đĩa
+
+controllo della partizione EFI
+đang kiểm tra phân vùng EFI
+
+{} non si ritrova nella partizione EFI
+không tìm lại được {} trong phân vùng EFI
+
+{}: la dimensione riletta non corrisponde
+{}: kích thước đọc lại không khớp
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+trình nạp UEFI đọc lại không khớp: đĩa có vấn đề
+
+{} riletto non corrisponde: il disco ha problemi
+{} đọc lại không khớp: đĩa có vấn đề
+
+i caricatori BIOS riletti non corrispondono
+trình nạp BIOS đọc lại không khớp
+
+BOOT.CTL riletto non corrisponde
+BOOT.CTL đọc lại không khớp
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+một khe hệ thống đọc lại không khớp: đĩa có vấn đề
+
+tabella delle partizioni
+bảng phân vùng
+
+l'MBR riletto non corrisponde: il disco ha problemi
+MBR đọc lại không khớp: đĩa có vấn đề
+
+voce di avvio
+mục khởi động
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+Đã cài justOS, nhưng firmware không nhận mục khởi động ({}): hãy khởi động từ menu khởi động của máy bằng cách chọn tệp {}
+
+il disco «{}» è stato scollegato durante l'installazione
+đĩa “{}” bị ngắt trong khi cài đặt
+
+{}: non è un nome 8.3
+{}: không phải tên 8.3
+
+la partizione di avvio è piena
+phân vùng khởi động đầy
+
+una partizione di avvio di {} MiB non può essere FAT16
+phân vùng khởi động {} MiB không thể là FAT16
+
+troppi file nella partizione di avvio
+quá nhiều tệp trong phân vùng khởi động
+
+la partizione di avvio non è FAT
+phân vùng khởi động không phải FAT
+
+la partizione di avvio non è FAT16
+phân vùng khởi động không phải FAT16
+
+la FAT della partizione di avvio gira in tondo
+FAT của phân vùng khởi động bị lặp vòng
+
+la FAT della partizione di avvio è danneggiata
+FAT của phân vùng khởi động bị hỏng
+
+un file della partizione di avvio ha meno dati della sua dimensione
+một tệp trong phân vùng khởi động có ít dữ liệu hơn kích thước của nó
+
+{} non c'è nella partizione di avvio
+phân vùng khởi động không có {}
+
+{} è una cartella
+{} là thư mục
+
+{}: non è un nome breve FAT
+{}: không phải tên ngắn FAT
+
+la partizione EFI non è FAT32
+phân vùng EFI không phải FAT32
+
+la partizione EFI ha settori da {} byte
+phân vùng EFI có sector {} byte
+
+la partizione EFI ha un settore di avvio non valido
+phân vùng EFI có sector khởi động không hợp lệ
+
+la partizione EFI ha una catena di cluster che gira in tondo
+phân vùng EFI có chuỗi cluster bị lặp
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+phân vùng EFI không đủ chỗ trống liền nhau
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} đã có trong phân vùng EFI, nhưng không phải thư mục
+
+{} c'è già nella partizione EFI
+{} đã có trong phân vùng EFI
+
+la partizione EFI ha cartelle troppo annidate
+phân vùng EFI có thư mục lồng quá sâu
+
+{}: errore del disco ({})
+{}: lỗi đĩa ({})
+
+non c'è il volume di sistema
+không có ổ hệ thống
+
+il disco di sistema non c'è
+thiếu đĩa hệ thống
+
+il disco di sistema non ha settori da 512 byte
+đĩa hệ thống không có sector 512 byte
+
+il disco di sistema non ha gli slot di justOS
+đĩa hệ thống không có các khe của justOS
+
+BOOT.CTL è danneggiato
+BOOT.CTL bị hỏng
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL không khớp với đĩa
+
+questo sistema non è partito da uno slot
+hệ thống này không khởi động từ khe
+
+lo slot in uso non ha un'intestazione valida
+khe đang dùng không có phần đầu hợp lệ
+
+lo slot in uso è più grande del suo spazio
+khe đang dùng lớn hơn chỗ của nó
+
+lo slot in uso è danneggiato sul disco
+khe đang dùng bị hỏng trên đĩa
+
+sto già cambiando gli slot di sistema
+đang đổi khe hệ thống rồi
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+hệ thống này không khởi động từ khe (CD, hoặc đĩa không có khe)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+phiên bản này vẫn đang thử: thử lại sau vài giây
+
+non è un'immagine di sistema di justOS
+không phải ảnh hệ thống justOS
+
+l'immagine di sistema è troncata
+ảnh hệ thống bị cắt cụt
+
+l'immagine di sistema è danneggiata
+ảnh hệ thống bị hỏng
+
+l'immagine ({}) non entra nello slot ({})
+ảnh ({}) không vừa trong khe ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+khe đọc lại từ đĩa không khớp: đĩa có vấn đề
+
+l'intestazione dello slot non si rilegge
+không đọc lại được phần đầu của khe
+
+non c'è nessun cambio in attesa
+không có thay đổi nào đang chờ
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+phiên bản này vẫn đang thử: nếu không chạy, justOS tự quay lại
+
+nell'altro slot non c'è una versione che ha funzionato
+khe kia không có phiên bản nào từng chạy được
+
+La nuova versione non è partita: justOS è tornato alla {}.
+Phiên bản mới không khởi động: justOS đã quay về {}.
+
+Scegli la tastiera
+Chọn bàn phím
+
+Potrai cambiarla dopo nelle Impostazioni.
+Bạn có thể đổi sau trong Cài đặt.
+
+justOS cerca da solo la rete.
+justOS tự tìm mạng.
+
+Il tuo account
+Tài khoản của bạn
+
+Il nome compare sulla scrivania. La password è facoltativa.
+Tên hiện trên màn hình nền. Mật khẩu là tùy chọn.
+
+Così il computer si chiama in casa e in rete.
+Tên máy tính trong nhà và trên mạng.
+
+Controlla che l'orologio sia giusto.
+Kiểm tra đồng hồ có đúng không.
+
+Privacy e aggiornamenti
+Quyền riêng tư và cập nhật
+
+Decidi che cosa può fare da solo.
+Quyết định việc nó được tự làm.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Chủ đề, cỡ, thanh và hình nền: sau này vẫn đổi được.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Ghép đôi điện thoại: tệp, thông báo và cuộc gọi trên máy tính.
+
+Scegli i profili
+Chọn hồ sơ
+
+Anche più d'uno: i programmi si installano da soli.
+Chọn nhiều cũng được: chương trình tự cài.
+
+Aggiornamenti automatici
+Cập nhật tự động
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Ứng dụng tự cập nhật, không hỏi mỗi lần.
+
+Un breve suono quando appare la scrivania.
+Một âm thanh ngắn khi màn hình nền xuất hiện.
+
+Widget sulla scrivania
+Tiện ích màn hình nền
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Lời chào, lịch và hệ thống; sắp xếp từ menu màn hình nền.
+
+Password debole: più lunga è meglio
+Mật khẩu yếu: càng dài càng tốt
+
+Password discreta
+Mật khẩu tạm được
+
+Password buona
+Mật khẩu tốt
+
+Nessuna risposta: il cavo è collegato?
+Không phản hồi: đã cắm cáp chưa?
+
+Cerco la rete…
+Đang tìm mạng…
+
+Iniziamo
+Bắt đầu nào
+
+Inizia
+Bắt đầu
+
+Continua senza rete
+Tiếp tục không cần mạng
+
+Salta
+Bỏ qua
+
+Prepariamo il computer in pochi passi.
+Hãy thiết lập máy tính trong vài bước.
+
+Ci vuole meno di un minuto.
+Mất chưa đầy một phút.
+
+Layout italiano
+Bố cục tiếng Ý
+
+Prova a scrivere qui
+Gõ thử ở đây
+
+Scrivi qualcosa
+Gõ gì đó
+
+Ripeti la password
+Nhập lại mật khẩu
+
+Senza password: chiunque può aprire il computer.
+Không mật khẩu: ai cũng mở được máy.
+
+Le password non coincidono.
+Mật khẩu không khớp.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Chữ không dấu, chữ số và gạch nối. Router, máy khác và chương trình Linux thấy tên này.
+
+Anno
+Năm
+
+Ore
+Giờ
+
+Minuti
+Phút
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Kiểm tra giờ: nếu sai, sửa bằng + và -. Bạn có thể đổi múi giờ trong Cài đặt.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Ứng dụng từ Cửa hàng chỉ thấy thư mục riêng: cần thêm thì sẽ xin phép bạn (Cài đặt, Quyền riêng tư).
+
+Tutto pronto, {}!
+Xong hết rồi, {}!
+
+Dispositivo
+Thiết bị
+
+Impostata
+Đã đặt
+
+Nessuna rete
+Không có mạng
+
+Telefono
+Điện thoại
+
+Non abbinato
+Chưa ghép đôi
+
+Profili
+Hồ sơ
+
+Normali
+Thường
+
+Resta in basso; le finestre si fermano sopra di lei.
+Luôn ở đáy; cửa sổ dừng phía trên nó.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Nhường chỗ khi có cửa sổ bên dưới: hiện lại khi đưa con trỏ xuống đáy.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+Điện thoại tìm máy tính trên mạng nhà: cắm cáp rồi quay lại đây.
+
+Scrivi questo codice su «{}»
+Nhập mã này trên “{}”
+
+Così il telefono sa che è proprio questo computer.
+Để điện thoại biết đúng là máy tính này.
+
+File, notifiche e chiamate del telefono arrivano qui.
+Tệp, thông báo và cuộc gọi của điện thoại đến đây.
+
+Apri JustOS Link sul telefono
+Mở JustOS Link trên điện thoại
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Chạm “{}” trong danh sách máy tính: mã sẽ hiện ở đây.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+Bạn cũng có thể làm sau, từ Cài đặt.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Không tìm thấy hồ sơ trên đĩa: chỉ có hệ thống cơ bản.
+
+Sempre incluso
+Luôn đi kèm
+
+Niente da scaricare: è già tutto sul computer.
+Không cần tải gì: mọi thứ đã có trên máy.
+
+1 programma si installerà da solo, in sottofondo.
+1 chương trình sẽ tự cài ở chế độ nền.
+
+{} programmi si installeranno da soli, in sottofondo.
+{} chương trình sẽ tự cài ở chế độ nền.
+
+{} Appena c'è la rete.
+{} Ngay khi có mạng.
+
+Manca il driver, oppure il computer non ne ha una.
+Thiếu trình điều khiển, hoặc máy không có.
+
+Nessuna connessione
+Không có kết nối
+
+Internet funziona
+Internet hoạt động
+
+Rete locale soltanto
+Chỉ mạng nội bộ
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Cắm cáp mạng, hoặc chọn mạng Wi-Fi trong Cài đặt.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Bạn cũng có thể tiếp tục không cần mạng: kết nối sau.
+
+Configurazione
+Thiết lập
+
+Benvenuto
+Chào mừng
+
+Account
+Tài khoản
+
+Profilo
+Hồ sơ
+
+Scrivi il tuo nome.
+Nhập tên của bạn.
+
+Le due password non sono uguali.
+Hai mật khẩu không giống nhau.
+
+Dai un nome al computer.
+Đặt tên cho máy tính.
+
+Profili pronti
+Hồ sơ đã sẵn sàng
+
+Un programma non si è installato
+Một chương trình không cài được
+
+{} programmi non si sono installati
+{} chương trình không cài được
+
+Installo {} di {}
+Đang cài {} / {}
+
+In attesa: {} di {}
+Đang chờ: {} / {}
+
+manca il segno =
+thiếu dấu =
+
+order non è un numero
+order không phải là số
+
+nome di pacchetto non valido: {}
+tên gói không hợp lệ: {}
+
+id {} già usato
+id {} đã được dùng
+
+serve un solo profilo con required=yes
+cần đúng một hồ sơ có required=yes
+
+Ricerca della rete…
+Đang tìm mạng…
+
+Verifica della password…
+Đang kiểm tra mật khẩu…
+
+nome di rete non valido
+tên mạng không hợp lệ
+
+rete non trovata
+không tìm thấy mạng
+
+serve la password
+cần mật khẩu
+
+tipo di rete non supportato
+loại mạng không được hỗ trợ
+
+rifiutato dal router (stato {})
+router từ chối (trạng thái {})
+
+la scheda Wi-Fi si è fermata
+card Wi-Fi ngừng hoạt động
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi bị tắt bằng phím trên máy
+
+il router non risponde
+router không phản hồi
+
+disconnesso dal router (motivo {})
+router ngắt kết nối (lý do {})
+
+il certificato del server non è quello atteso
+chứng chỉ máy chủ không đúng như mong đợi
+
+il server di autenticazione non risponde come dovrebbe
+máy chủ xác thực không phản hồi đúng
+
+un altro dispositivo audio è già collegato
+đã có thiết bị âm thanh khác kết nối
+
+il dispositivo non riceve audio (A2DP)
+thiết bị không nhận âm thanh (A2DP)
+
+il dispositivo non apre lo stream audio
+thiết bị không mở luồng âm thanh
+
+il dispositivo non elenca i suoi stream (codice {})
+thiết bị không liệt kê luồng (mã {})
+
+il dispositivo non apre lo stream (codice {})
+thiết bị không mở luồng (mã {})
+
+il controller non si collega (codice {})
+bộ điều khiển không kết nối được (mã {})
+
+il dispositivo non risponde: è acceso e vicino?
+thiết bị không phản hồi: đã bật và ở gần chưa?
+
+collegamento non riuscito (codice {})
+kết nối thất bại (mã {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+khóa bị từ chối: phải ghép đôi lại thiết bị
+
+associazione non riuscita (codice {})
+ghép đôi thất bại (mã {})
+
+il dispositivo si è scollegato
+thiết bị đã ngắt kết nối
+
+cifratura non riuscita
+mã hóa thất bại
+
+il dispositivo non ha il servizio HID
+thiết bị không có dịch vụ HID
+
+manca la mappa dei report HID
+thiếu bản đồ báo cáo HID
+
+mappa dei report illeggibile (codice {})
+không đọc được bản đồ báo cáo (mã {})
+
+il dispositivo non manda input
+thiết bị không gửi dữ liệu nhập
+
+il dispositivo non apre il canale
+thiết bị không mở kênh
+
+il dispositivo rifiuta il canale
+thiết bị từ chối kênh
+
+il dispositivo non configura il canale
+thiết bị không cấu hình kênh
+
+configurazione del canale rifiutata
+cấu hình kênh bị từ chối
+
+il controller non accetta la ricerca
+bộ điều khiển không nhận lệnh tìm
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth đang bận thao tác khác
+
+Bluetooth è spento
+Bluetooth đang tắt
+
+indirizzo non valido
+địa chỉ không hợp lệ
+
+dispositivo non trovato: cercalo prima
+không tìm thấy thiết bị: hãy tìm trước
+
+dispositivo non associato
+thiết bị chưa ghép đôi
+
+il dispositivo non risponde
+thiết bị không phản hồi
+
+il dispositivo non vuole associarsi
+thiết bị không muốn ghép đôi
+
+conferma non valida
+xác nhận không hợp lệ
+
+il dispositivo non regge la sicurezza richiesta
+thiết bị không hỗ trợ mức bảo mật yêu cầu
+
+il dispositivo ha già troppe associazioni
+thiết bị đã có quá nhiều ghép đôi
+
+i numeri non coincidono
+các số không khớp
+
+la crittografia non funziona su questo sistema
+mật mã không hoạt động trên hệ thống này
+
+chiave pubblica non valida
+khóa công khai không hợp lệ
+
+verifica della chiave non riuscita
+xác minh khóa thất bại
+
+il dispositivo non dà una chiave
+thiết bị không đưa khóa
+
+cifratura non riuscita (codice {})
+mã hóa thất bại (mã {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+không có khóa: phải ghép đôi lại thiết bị
+
+Password
+Mật khẩu
+
+Router
+Router
+
+Monitor
+Màn hình
+
+Privacy
+Quyền riêng tư
+
+Emoji
+Emoji
+
+Bus
+Bus
+
+Audio
+Âm thanh
+
+Thread
+Luồng
+
+Shell
+Shell
+
+Link
+Link
+
+Scorciatoie da tastiera
+Phím tắt
+
+Mac
+Mac
+
+richiesta sconosciuta
+yêu cầu không xác định
+
+scarico {}%
+đang tải {}%
+
+{}: solo indirizzi http e https
+{}: chỉ địa chỉ http và https
+
+archivio sconosciuto
+tệp nén không xác định
+
+nessuno stream SBC libero sul dispositivo
+thiết bị không còn luồng SBC trống
+
+configurazione audio rifiutata (codice {})
+cấu hình âm thanh bị từ chối (mã {})
+
+collegamento audio perso
+mất kết nối âm thanh
+
+Cuffie Bluetooth
+Tai nghe Bluetooth
+
+autenticazione rifiutata (codice {})
+xác thực bị từ chối (mã {})
+
+tempo scaduto
+hết thời gian chờ
+
+cifratura rifiutata (codice {})
+mã hóa bị từ chối (mã {})
+
+collegamento perso
+mất kết nối
+
+tastiera e mouse
+bàn phím và chuột
+
+cuffie o cassa
+tai nghe hoặc loa
+
+nessun adattatore Bluetooth
+không có bộ điều hợp Bluetooth
+
+risposta inattesa ({})
+phản hồi bất thường ({})
+
+codice sbagliato
+sai mã
+
+associazione rifiutata (codice {})
+ghép đôi bị từ chối (mã {})
+
+chiave troppo corta
+khóa quá ngắn
+
+associazione annullata
+đã hủy ghép đôi
+
+cifratura: tempo scaduto
+mã hóa: hết thời gian chờ
+
+nessun telefono connesso
+không có điện thoại nào kết nối
+
+{} inviato
+Đã gửi {}
+
+{} ({} libera)
+{} (trống {})
+
+Batteria {}%{}
+Pin {}%{}
+
+, collegata
+, đã cắm điện
+
+Attivo (UEFI Secure Boot)
+Bật (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nThiết bị: {}\n
+
+senza driver
+thiếu trình điều khiển
+
+Versione {}
+Phiên bản {}
+
+Dispositivo: {}
+Thiết bị: {}
+
+ · sola lettura
+ · chỉ đọc
+
+{} dispositivi, 1 senza driver
+{} thiết bị, 1 thiếu trình điều khiển
+
+{} dispositivi, {} senza driver
+{} thiết bị, {} thiếu trình điều khiển
+
+Nessun driver: {}
+Không có trình điều khiển: {}
+
+Driver: {}
+Trình điều khiển: {}
+
+Controllo…
+Đang kiểm tra…
+
+Installa {}
+Cài {}
+
+Scarico… {}%
+Đang tải… {}%
+
+Installo… {}%
+Đang cài… {}%
+
+justOS {}, funzionante
+justOS {}, hoạt động tốt
+
+Associare {}?
+Ghép đôi {}?
+
+I calcoli fatti compaiono qui:
+Các phép tính của bạn hiện ở đây:
+
+Aggiungi (M+)
+Cộng (M+)
+
+Sottrai (M−)
+Trừ (M−)
+
+Richiama (MR)
+Gọi lại (MR)
+
+Santo Stefano
+Lễ Thánh Stêphanô
+
+{} alle {}
+{} lúc {}
+
+altri {}
+thêm {}
+
+stessa ora
+cùng giờ
+
+tra {} min
+sau {} phút
+
+tra {} h
+sau {} giờ
+
+tra {} h {} min
+sau {} giờ {} phút
+
+Qui · {}
+Ở đây · {}
+
+Posticipa ({} min)
+Báo lại ({} phút)
+
+Fermo · {} giri
+Đã dừng · {} vòng
+
+I giri compaiono qui (L o Invio mentre corre).
+Các vòng hiện ở đây (L hoặc Enter khi đang chạy).
+
+Giro {}
+Vòng {}
+
+Suona alle {}:{}
+Reo lúc {}:{}
+
+Scegli quanto e premi Avvia
+Chọn thời lượng rồi bấm Bắt đầu
+
+Altro: 7:30, 90 o 1:15:00
+Khác: 7:30, 90 hoặc 1:15:00
+
+nessuna rete
+không có mạng
+
+ · batteria {}%{}
+ · pin {}%{}
+
+{} (aggiornato)
+{} (đã cập nhật)
+
+Configuro…
+Đang cấu hình…
+
+Leggo i pacchetti…
+Đang đọc gói…
+
+altri pacchetti
+các gói khác
+
+Memoria insufficiente.
+Không đủ bộ nhớ.
+
+Preparo…
+Đang chuẩn bị…
+
+Installare «{}»?
+Cài “{}”?
+
+Versione {} · occupa {}
+Phiên bản {} · chiếm {}
+
+Rimovibile (USB)
+Tháo được (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · số phân vùng: {}
+
+{}: espulso, puoi scollegarlo
+{}: đã đẩy ra, có thể rút
+
+Documento PDF
+Tài liệu PDF
+
+Programma Windows
+Chương trình Windows
+
+Pacchetto Debian
+Gói Debian
+
+Invio apre · Spazio chiude
+Enter để mở · Space để đóng
+
+Cerco…
+Đang tìm…
+
+{} trovati…
+Đã thấy {}…
+
+1 risultato
+1 kết quả
+
+{} risultati
+{} kết quả
+
+1 elemento
+1 mục
+
+{} elementi
+{} mục
+
+Installazione finita.
+Đã cài xong.
+
+{} app · {} programmi
+{} ứng dụng · {} chương trình
+
+{} app aperte · {} programmi · {} thread
+{} ứng dụng đang mở · {} chương trình · {} luồng
+
+1 disco
+1 đĩa
+
+{} dischi
+{} đĩa
+
+Terminare «{}»?
+Kết thúc “{}”?
+
+1 minuto
+1 phút
+
+{} ore e {} minuti
+{} giờ {} phút
+
+{} minuti
+{} phút
+
+Nessun brano contiene «{}».
+Không bài nào chứa “{}”.
+
+Ultimi 7 giorni
+7 ngày qua
+
+Ultimi 30 giorni
+30 ngày qua
+
+Nessuna nota contiene «{}».
+Không ghi chú nào chứa “{}”.
+
+Salvataggio…
+Đang lưu…
+
+Eliminare «{}»?
+Xóa “{}”?
+
+Salvato: {}
+Đã lưu: {}
+
+ — modificato
+ — đã sửa
+
+{} × {} pixel
+{} × {} điểm ảnh
+
+Aggiunta alle Preferite
+Đã thêm vào Yêu thích
+
+Tolta dalle Preferite
+Đã bỏ khỏi Yêu thích
+
+1 foto
+1 ảnh
+
+{} foto
+{} ảnh
+
+Immagine {}
+Ảnh {}
+
+Indirizzo IP
+Địa chỉ IP
+
+Rete e Wi-Fi
+Mạng & Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Không tìm thấy bộ điều hợp Wi-Fi.
+
+Connessa · {}
+Đã kết nối · {}
+
+{} · conosciuta
+{} · đã biết
+
+Nessuna scheda audio trovata.
+Không tìm thấy card âm thanh.
+
+Scarico justOS {}
+Đang tải justOS {}
+
+Installo justOS {}
+Đang cài justOS {}
+
+Nessun adattatore Bluetooth trovato.
+Không tìm thấy bộ điều hợp Bluetooth.
+
+Nessun dispositivo.
+Không có thiết bị.
+
+Quelli associati e quelli trovati compaiono qui.
+Thiết bị đã ghép đôi và tìm thấy hiện ở đây.
+
+Nessuna app l'ha chiesto.
+Chưa ứng dụng nào yêu cầu.
+
+Monitor {}
+Màn hình {}
+
+Spengo…
+Đang tắt…
+
+Accendo…
+Đang bật…
+
+Trovati {} dispositivi
+Tìm thấy {} thiết bị
+
+Associo…
+Đang ghép đôi…
+
+Collego…
+Đang kết nối…
+
+Scollego…
+Đang ngắt kết nối…
+
+Dimentico…
+Đang quên…
+
+Nessuna impostazione trovata.
+Không tìm thấy cài đặt nào.
+
+1 completato
+1 việc đã hoàn thành
+
+{} completati
+{} việc đã hoàn thành
+
+Tra 7 giorni
+Sau 7 ngày
+
+Processore, memoria, versione
+Bộ xử lý, bộ nhớ, phiên bản
+
+oggi alle {}:{}
+hôm nay lúc {}:{}
+
+{}/{} alle {}:{}
+{}/{} lúc {}:{}
+
+{} installata
+Đã cài {}
+
+Ultimo controllo: {}
+Kiểm tra lần cuối: {}
+
+Versione {} (prima {})
+Phiên bản {} (trước là {})
+
+Scarico…
+Đang tải…
+
+{} rimossa
+Đã gỡ {}
+
+Ultima versione {}
+Phiên bản mới nhất {}
+
+Vuoi installarla?
+Bạn có muốn cài không?
+
+justOS e justScript
+justOS và justScript
+
+Scrivi qui…
+Gõ vào đây…
+
+Senza titolo.txt
+Chưa đặt tên.txt
+
+1 sostituzione
+1 chỗ đã thay
+
+{} sostituzioni
+{} chỗ đã thay
+
+{} trovati
+Thấy {}
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Dòng {}, cột {} · {} {} · {} {} · {} {}
+
+Trova…
+Tìm…
+
+Sostituisci…
+Thay…
+
+{} — modificato
+{} — đã sửa
+
+Immagine PNG
+Ảnh PNG
+
+Immagine JPEG
+Ảnh JPEG
+
+Immagine GIF
+Ảnh GIF
+
+Immagine QOI
+Ảnh QOI
+
+{} × {} pixel · 
+{} × {} điểm ảnh · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Task Manager (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+Lịch sử bảng nhớ tạm (Win+V)
+
+Programmi .exe
+Chương trình .exe
+
+Dischi NTFS e chiavette
+Đĩa và USB NTFS
+
+sito web
+trang web
+
+memoria insufficiente
+không đủ bộ nhớ
+
+circa 1 minuto
+khoảng 1 phút
+
+circa {} minuti
+khoảng {} phút
+
+1 elemento eliminato.
+Đã xóa 1 mục.
+
+{} elementi eliminati.
+Đã xóa {} mục.
+
+Modifica i widget…
+Sửa tiện ích…
+
+Just+Sinistra, Destra
+Just+Trái, Phải
+
+Ingrandisci, ripristina
+Phóng to, khôi phục
+
+Negozio…
+Cửa hàng…
+
+Desktop e finestre (F3)
+Màn hình ảo và cửa sổ (F3)
+
+Riavvia…
+Khởi động lại…
+
+Spegni…
+Tắt máy…
+
+{} righe
+{} dòng
+
+Invio incolla · Canc toglie
+Enter để dán · Del để xóa
+
+{} copiato negli appunti.
+Đã chép {} vào bảng nhớ tạm.
+
+1 app
+1 ứng dụng
+
+{} app
+{} ứng dụng
+
+1 notifica · {}
+1 thông báo · {}
+
+{} notifiche · {}
+{} thông báo · {}
+
+PIN errato
+Sai mã PIN
+
+1 notifica
+1 thông báo
+
+{} notifiche
+{} thông báo
+
+I miei dispositivi
+Thiết bị của tôi
+
+Nessun adattatore Wi-Fi
+Không có bộ điều hợp Wi-Fi
+
+Nessun adattatore Bluetooth
+Không có bộ điều hợp Bluetooth
+
+Aggiorno i programmi Windows
+Đang cập nhật chương trình Windows
+
+Preparo i programmi Windows
+Đang chuẩn bị chương trình Windows
+
+«{}» e altri {}
+“{}” và {} mục khác
+
+Puoi riprovare ({})
+Bạn có thể thử lại ({})
+
+Annullo…
+Đang hủy…
+
+Ultimi ritocchi…
+Hoàn thiện cuối cùng…
+
+{} rimasti
+còn {}
+
+Verso {}
+Đến {}
+
+Sveglia · {}
+Báo thức · {}
+
+Posticipa (9 min)
+Báo lại (9 phút)
+
+Chiavetta · {}
+USB · {}
+
+1 aggiornamento
+1 bản cập nhật
+
+{} aggiornamenti
+{} bản cập nhật
+
+Liberi {}
+Trống {}
+
+{} espulsa
+Đã đẩy {} ra
+
+Ora puoi scollegarla.
+Giờ bạn có thể rút.
+
+Rete {}
+Mạng {}
+
+{} liberi
+trống {}
+
+Altre {}
+Thêm {}
+
+I prossimi eventi
+Sự kiện sắp tới
+
+dalla chiavetta USB
+từ USB
+
+dalla chiavetta
+từ USB
+
+dalla scheda
+từ thẻ
+
+nessuna partizione
+không có phân vùng
+
+1 partizione
+1 phân vùng
+
+{} partizioni
+{} phân vùng
+
+Mancano circa {} minuti
+Còn khoảng {} phút
+
+scheda SD
+thẻ SD
+
+Installa justOS sul computer
+Cài justOS vào máy tính
+
+{} · {} · {} liberi
+{} · {} · trống {}
+
+Installare accanto?
+Cài bên cạnh?
+
+Installo justOS
+Đang cài justOS
+
+Installa justOS
+Cài justOS
+
+Rete cablata {}
+Mạng dây {}
+
+Rete cablata · {}
+Mạng dây · {}
+
+Connesso · indirizzo {} (DHCP)
+Đã kết nối · địa chỉ {} (DHCP)
+
+Lingua: Italiano
+Ngôn ngữ: Tiếng Ý
+
+Password (facoltativa)
+Mật khẩu (tùy chọn)
+
+Sfondo · {}
+Hình nền · {}
+
+Controllo Internet…
+Đang kiểm tra Internet…
+
+partizione EFI
+phân vùng EFI
+
+{}: percorso vuoto
+{}: đường dẫn trống
+
+swap Linux
+Linux swap
+
+dati ({} «{}»)
+dữ liệu ({} “{}”)
+
+dati ({})
+dữ liệu ({})
+
+contiene {}
+chứa {}
+
+contiene {} e {}
+chứa {} và {}
+
+troppo piccolo: servono almeno {}
+quá nhỏ: cần ít nhất {}
+
+caricatore BIOS
+trình nạp BIOS
+
+Connessione…
+Đang kết nối…
+
+atteso {}
+cần {}
+
+inviarti notifiche
+gửi thông báo cho bạn
+
+Disco {}:
+Đĩa {}:
+
+GitHub ha risposto {}
+GitHub trả lời {}
+
+riga {}: {}
+dòng {}: {}
+
+{} senza valore
+{} không có giá trị
+
+{} ripetuto
+{} bị lặp
+
+order ripetuto
+order bị lặp
+
+required ripetuto
+required bị lặp
+
+funzione sconosciuta: {}
+hàm không xác định: {}
+
+chiave sconosciuta: {}
+khóa không xác định: {}
+
+manca {}
+thiếu {}
+
+password errata
+sai mật khẩu
+
+segnale perso
+mất tín hiệu
+
+Lingua
+Ngôn ngữ
+
+Menu, finestre e app di justOS
+Menu, cửa sổ và ứng dụng của justOS
+
+Lingua cambiata
+Đã đổi ngôn ngữ
+
+\nDischi:\n
+\nĐĩa:\n
+
+\nDispositivi:\n
+\nThiết bị:\n
+
+Chiedo a GitHub l'ultima versione.
+Đang hỏi GitHub phiên bản mới nhất.
+
+Torna a Privacy
+Quay lại Quyền riêng tư
+
+Programmi Linux e Windows dai progetti open source
+Chương trình Linux và Windows từ các dự án mã nguồn mở
+
+Just+Spazio
+Just+Space
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} byte
+
+required vale yes o no
+required phải là yes hoặc no
+
+Salvata in Immagini › Rullino
+Đã lưu trong Hình ảnh › Camera Roll
+
+In corso · {} giri
+Đang chạy · {} vòng
+
+ in carica
+ đang sạc
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Đặt ảnh (PNG, JPEG, GIF, QOI) vào Hình ảnh, Màn hình nền hoặc Tải xuống.
+
+In rete: {}
+Trên mạng: {}
+
+Salvata in Musica › Registrazioni
+Đã lưu trong Nhạc › Bản ghi âm
+
+Installazione in corso…
+Đang cài đặt…
+
+Riavvia in Windows
+Khởi động lại vào Windows
+
+1 in pausa
+1 đang tạm dừng
+
+In pausa · {}
+Tạm dừng · {}
+
+in carica
+đang sạc
+
+Benvenuto in justOS
+Chào mừng đến với justOS
+
+Nome in rete: {}
+Tên mạng: {}
+
+connessa
+đã kết nối
+
+assente
+không có
+
+Layout tedesco
+Bố cục tiếng Đức
+
+Condividi
+Chia sẻ
+
+In attesa…
+Đang chờ…
+
+Da accettare
+Chờ chấp nhận
+
+Invio…
+Đang gửi…
+
+Inviato
+Đã gửi
+
+Ricevuto
+Đã nhận
+
+Rifiutato
+Đã từ chối
+
+Nessuna rete: collegati a una rete per condividere
+Không có mạng: kết nối mạng để chia sẻ
+
+Visibile come
+Hiển thị với tên
+
+Nascosto: gli altri non vedono questo computer
+Đang ẩn: người khác không thấy máy này
+
+Scegli un file, poi un dispositivo. O il contrario.
+Chọn tệp rồi chọn thiết bị. Hoặc ngược lại.
+
+Scegli file
+Chọn tệp
+
+{} file pronti da inviare
+{} tệp sẵn sàng gửi
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Đang tìm thiết bị ở gần… Mở JustShare trên điện thoại hoặc máy justOS khác cùng mạng.
+
+Computer
+Máy tính
+
+Testo
+Văn bản
+
+Codice {} {}
+Mã {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare cho Android và trình duyệt: share.justapps.it
+
+vuole condividere un testo
+muốn chia sẻ một văn bản
+
+vuole condividere un file
+muốn chia sẻ một tệp
+
+vuole condividere {} file
+muốn chia sẻ {} tệp
+
+e altri {}
+và {} mục khác
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Chỉ chấp nhận nếu thiết bị kia hiện cùng mã. Tệp vào mục Tải xuống.
+
+Rifiuta
+Từ chối
+
+Accetta
+Chấp nhận
+
+VICINI
+Ở GẦN
+
+TRASFERIMENTI
+TRUYỀN TỆP
+
+{} vuole inviarti {}
+{} muốn gửi cho bạn {}
+
+{} da {} è in Scaricati
+{} từ {} đã vào Tải xuống
+
+{} file da {} sono in Scaricati
+{} tệp từ {} đã vào Tải xuống
+
+Testo da {} copiato negli appunti
+Đã chép văn bản từ {} vào bảng nhớ tạm
+
+annullato
+đã hủy
+
+interrotto
+bị gián đoạn
+
+non raggiungibile
+không liên lạc được
+
+Cambia
+Đổi
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Để lấy lại Firefox: deb get firefox-esr trong Terminal
+
+Ricevuto {} in Scaricati
+Đã nhận {} vào Tải xuống
+
+Layout persiano
+Bố cục tiếng Ba Tư
+
+Tastiera persiana
+Bàn phím tiếng Ba Tư
+
+Tastiera inglese
+Bàn phím tiếng Anh
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Bạn đang gõ chữ Latinh: Alt+Shift để về tiếng Ba Tư
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Bạn đang gõ tiếng Ba Tư: Alt+Shift để đổi sang chữ Latinh
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+đĩa dùng bảng phân vùng kiểu cũ (MBR), không phải GPT
+
+altri dati
+dữ liệu khác
+
+Accanto a quello che c'è: non si può
+Bên cạnh những gì đang có: không thể
+
+Resta com'è: {}
+Giữ nguyên: {}
+
+justOS prende {} di spazio libero
+justOS lấy {} chỗ trống
+
+Linux (cifrato con LUKS)
+Linux (mã hóa bằng LUKS)
+
+FreeBSD o Linux (ZFS)
+FreeBSD hoặc Linux (ZFS)
+
+Converti
+Chuyển đổi
+
+Azioni
+Thao tác
+
+Dimezza
+Giảm nửa
+
+Specchia
+Lật gương
+
+Bianco e nero
+Đen trắng
+
+Quadrata
+Vuông
+
+Estrai
+Giải nén
+
+Comprimi
+Nén
+
+Copia percorso
+Chép đường dẫn
+
+compressa
+đã nén
+
+ruotata
+đã xoay
+
+specchiata
+đã lật
+
+quadrata
+vuông
+
+bianco e nero
+đen trắng
+
+dimezzata
+giảm nửa
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Nhấn Shift để chuyển đổi, Ctrl để mở công cụ, Alt để mở thao tác
+
+Niente per questi file
+Không có gì cho các tệp này
+
+Percorso copiato
+Đã chép đường dẫn
+
+Non c'è abbastanza memoria.
+Không đủ bộ nhớ.
+
+il file non c'è più
+tệp không còn nữa
+
+{} è nel cestino.
+{} đã nằm trong Thùng rác.
+
+{} elementi sono nel cestino.
+{} mục đã nằm trong Thùng rác.
+
+{} ha una copia accanto.
+{} có một bản sao bên cạnh.
+
+{} copie accanto agli originali.
+{} bản sao bên cạnh bản gốc.
+
+Fatto: {}
+Xong: {}
+
+Fatti {} file.
+Đã tạo {} tệp.
+
+l'audio non si legge
+không đọc được âm thanh
+
+è troppo lungo per la memoria libera
+quá dài so với bộ nhớ trống
+
+il volume è già al massimo
+âm lượng đã tối đa
+
+non c'è testo da leggere
+không có văn bản để đọc
+
+è già compatta così
+đã nhỏ hết mức
+
+la foto è troppo grande
+ảnh quá lớn
+
+la foto non si legge, o è troppo grande
+không đọc được ảnh, hoặc ảnh quá lớn
+
+è troppo grande per la memoria libera
+quá lớn so với bộ nhớ trống
+
+ci sono troppe cartelle una dentro l'altra
+có quá nhiều thư mục lồng nhau
+
+non è un archivio che si legge, o è troppo grande
+không phải tệp nén đọc được, hoặc quá lớn
+
+Volume al massimo
+Âm lượng tối đa
+
+Crea una copia
+Tạo bản sao
+
+ora
+bây giờ
+
+Troppe schede aperte
+Mở quá nhiều thẻ
+
+Un programma è in corso: chiudi ancora per fermarlo
+Một chương trình đang chạy: đóng lần nữa để dừng
+
+Nuovo file
+Tệp mới
+
+Serve un browser: Point è nel Negozio.
+Cần trình duyệt: Point có trong Cửa hàng.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Dán liên kết magnet, hoặc tìm phim, nhạc, sách miễn phí
+
+La ricerca non risponde.
+Tìm kiếm không phản hồi.
+
+La ricerca risponde con l'errore {}.
+Tìm kiếm trả về lỗi {}.
+
+La ricerca non risponde: {}
+Tìm kiếm không phản hồi: {}
+
+Cerco chi ce l'ha… · {} connessi
+Đang tìm nguồn có tệp… · đã kết nối {}
+
+Controllo i file · {}
+Đang kiểm tra tệp · {}
+
+ · {} min
+ · {} phút
+
+ · {} ore
+ · {} giờ
+
+Finito · {}
+Đã xong · {}
+
+Nessun download
+Không có mục tải xuống
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Dán liên kết magnet hoặc mở tệp .torrent: tệp vào mục Tải xuống.
+
+Libro
+Sách
+
+Programma
+Chương trình
+
+Scarica
+Tải xuống
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+Tìm kiếm trong Internet Archive, thư viện tác phẩm miễn phí.
+
+Apri Scaricati
+Mở mục Tải xuống
+
+Torna ai download
+Quay lại mục tải
+
+Dall'Internet Archive: materiale libero, per nome.
+Từ Internet Archive: tác phẩm miễn phí, theo tên.
+
+Scarica solo ciò che hai il diritto di avere.
+Chỉ tải những gì bạn có quyền sở hữu.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point là trình duyệt của justOS: nhẹ và không quảng cáo. Firefox có trong Cửa hàng.
+
+Il browser completo, per i siti che chiedono JavaScript.
+Trình duyệt đầy đủ, cho trang cần JavaScript.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR mở mọi trang: video, thư, ngân hàng. Nó nặng hơn Point, trình duyệt của justOS: dùng cho trang Point không hiện được. Để mở cả liên kết bằng Firefox: Cài đặt › Ứng dụng mặc định.
+
+Apre i programmi per Windows (.exe e .msi).
+Mở chương trình Windows (.exe và .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Có Wine, bấm đúp tệp .exe hoặc .msi sẽ mở chương trình hoặc trình cài đặt. Đây là Wine của Debian, chỉ cho chương trình 64 bit: một số chương trình lớn không chạy, game 3D chậm.
+
+Un disegno al volo, o due frecce su una schermata.
+Vẽ nhanh, hoặc thêm hai mũi tên lên ảnh chụp màn hình.
+
+Sfoglia, ordina e ritocca le foto.
+Duyệt, sắp xếp và chỉnh sửa ảnh.
+
+Sviluppa le foto RAW, come Lightroom.
+Xử lý ảnh RAW, như Lightroom.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable lập danh mục và xử lý ảnh RAW mà không đụng ảnh gốc. Cần máy có ít nhất 4 GB bộ nhớ.
+
+Lo sviluppo dei RAW, nei dettagli.
+Xử lý RAW, đến từng chi tiết.
+
+Sceglie un colore e ne dà il codice.
+Chọn màu và lấy mã màu.
+
+Guarda, confronta e gestisce i caratteri.
+Xem, so sánh và quản lý phông chữ.
+
+Scrive documenti, leggerissimo.
+Viết tài liệu, rất nhẹ.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord viết thư, tài liệu và mở tệp .doc, .odt, trên máy mà LibreOffice quá nặng.
+
+La contabilità di casa o di una piccola impresa.
+Sổ sách gia đình hoặc doanh nghiệp nhỏ.
+
+Le spese di casa, con grafici chiari.
+Chi tiêu gia đình, có biểu đồ rõ ràng.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank ghi thu chi và cho thấy tiền đi đâu. Nó nhập tệp của ngân hàng (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Ghi chú liên kết với nhau, như wiki.
+
+Unisce, divide e riordina i PDF.
+Ghép, tách và sắp lại PDF.
+
+L'albero genealogico di famiglia.
+Cây gia phả.
+
+La posta elettronica, veloce e leggera.
+Thư điện tử, nhanh và nhẹ.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail đọc hộp thư IMAP, POP và khởi động tức thì, cả trên máy cũ.
+
+Le notizie dei siti che segui (RSS).
+Tin từ các trang bạn theo dõi (RSS).
+
+Sistema titoli e copertine della musica.
+Sửa tên bài và ảnh bìa nhạc.
+
+Converte la musica in un altro formato.
+Chuyển nhạc sang định dạng khác.
+
+Confronta file e cartelle, fianco a fianco.
+So sánh tệp và thư mục, cạnh nhau.
+
+Guarda e cambia i byte di un file.
+Xem và sửa byte của tệp.
+
+La storia di un progetto Git, a colori.
+Lịch sử dự án Git, có màu.
+
+Apre e modifica i database SQLite.
+Mở và sửa cơ sở dữ liệu SQLite.
+
+Il sudoku, da facile a molto difficile.
+Sudoku, từ dễ đến rất khó.
+
+Il campo minato.
+Dò mìn.
+
+Il solitario con le tessere del mahjong.
+Xếp bài với quân mạt chược.
+
+Gli scacchi, contro il computer o un amico.
+Cờ vua, đấu với máy hoặc bạn bè.
+
+I blocchi che cadono.
+Trò xếp khối rơi.
+
+Il serpente che mangia e cresce.
+Con rắn ăn và dài ra.
+
+Forza quattro.
+Nối bốn.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Di chuyển khối để giải thoát khối đúng.
+
+Svuota la tavola a gruppi di colore.
+Dọn bảng theo nhóm màu.
+
+Le versioni del tuo codice.
+Các phiên bản mã của bạn.
+
+Il linguaggio Python 3.
+Ngôn ngữ Python 3.
+
+JavaScript fuori dal browser, con npm.
+JavaScript ngoài trình duyệt, kèm npm.
+
+I compilatori C e C++.
+Trình biên dịch C và C++.
+
+Il linguaggio Go.
+Ngôn ngữ Go.
+
+Il linguaggio Rust, lo stesso di justOS.
+Ngôn ngữ Rust, cùng ngôn ngữ của justOS.
+
+Il linguaggio Ruby.
+Ngôn ngữ Ruby.
+
+Il linguaggio PHP, con un piccolo server.
+Ngôn ngữ PHP, kèm máy chủ nhỏ.
+
+Un database in un solo file.
+Cơ sở dữ liệu trong một tệp.
+
+L'editor Vim, rifatto.
+Trình soạn thảo Vim, làm lại.
+
+Processi e memoria, nel Terminale.
+Tiến trình và bộ nhớ, trong Terminal.
+
+Più terminali in uno.
+Nhiều terminal trong một.
+
+Due cartelle affiancate, nel Terminale.
+Hai thư mục cạnh nhau, trong Terminal.
+
+Apre e crea archivi 7z, zip e molti altri.
+Mở và tạo 7z, zip và nhiều tệp nén khác.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+Trong Terminal: 7z x archive.7z để mở, 7z a new.7z folder để tạo.
+
+Copia solo ciò che è cambiato.
+Chỉ chép những gì đã thay đổi.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF từ Terminal: ghép, tách, bỏ mật khẩu.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Ví dụ: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Đọc chữ trong ảnh (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Ví dụ: tesseract photo.png text -l ita ghi nội dung trong ảnh vào text.txt.
+
+I dati nascosti nelle foto.
+Dữ liệu ẩn trong ảnh.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg cho biết máy ảnh, ngày và nơi chụp; exiftool -all= photo.jpg để xóa chúng.
+
+Scarica video e audio da molti siti.
+Tải video và âm thanh từ nhiều trang.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Ví dụ: yt-dlp địa-chỉ. Chỉ tải những gì bạn có quyền sở hữu.
+
+Cosa c'è sulla tua rete.
+Trên mạng của bạn có gì.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap liệt kê máy và cổng đang mở. Chỉ dùng trên mạng của bạn hoặc khi được phép.
+
+Entra in un altro computer (SSH).
+Vào máy tính khác (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh tên@máy mở terminal trên máy khác; scp chép tệp sang đó.
+
+Il tuo computer in una schermata.
+Máy tính của bạn trên một màn hình.
+
+La pioggia di Matrix nel Terminale.
+Mưa Matrix trong Terminal.
+
+Il browser di justOS: leggero e senza pubblicità.
+Trình duyệt của justOS: nhẹ và không quảng cáo.
+
+Crea
+Tạo
+
+Metti
+Thêm
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Kéo tiện ích để di chuyển trên màn hình nền. Ở đây bạn tự tạo: chữ, đếm ngược, tệp, giờ.
+
+Calendario, sistema, note e i tuoi
+Lịch, hệ thống, ghi chú và của bạn
+
+Nuovo widget
+Tiện ích mới
+
+Cosa mostra
+Nội dung hiển thị
+
+Il testo in grande
+Chữ lớn
+
+Il giorno: 30/6/2027
+Ngày: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+Tệp: /home/Documenti/lista.txt
+
+Simbolo
+Biểu tượng
+
+Un clic apre
+Bấm để mở
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Ứng dụng, địa chỉ hoặc tệp. Để trống: không làm gì
+
+Il widget non si può scrivere sul disco
+Không ghi được tiện ích vào đĩa
+
+Vacanze
+Kỳ nghỉ
+
+calendario
+lịch
+
+Data
+Ngày
+
+Conto alla rovescia
+Đếm ngược
+
+File di testo
+Tệp văn bản
+
+Scrivi il testo da mostrare
+Nhập chữ cần hiện
+
+Scrivi una data, per esempio 30/6/2027
+Nhập ngày, ví dụ 30/6/2027
+
+Questo file non c'è
+Tệp này không tồn tại
+
+giorno che manca
+ngày nữa
+
+giorni che mancano
+ngày nữa
+
+giorno passato
+ngày trước
+
+giorni passati
+ngày trước
+
+di memoria in uso
+bộ nhớ đang dùng
+
+liberi
+trống
+
+Creato da te
+Bạn tạo
+
+Non c'è un'app che si chiama {}
+Không có ứng dụng tên {}
+
+dice a un SSD quali blocchi sono liberi
+báo cho SSD khối nào còn trống
+
+Fa parte di justOS: non si può eliminare.
+Đây là một phần của justOS: không thể gỡ.
+
+«{}» è aperta: chiudila e riprova.
+“{}” đang mở: hãy đóng rồi thử lại.
+
+Non disinstallata: {}
+Chưa gỡ được: {}
+
+Disinstallata, con {} di dati.
+Đã gỡ, kèm {} dữ liệu.
+
+Disinstallata.
+Đã gỡ.
+
+Si apre il suo programma di disinstallazione.
+Trình gỡ cài đặt của nó đang mở.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Đã xóa lối tắt: tệp vẫn còn trong ổ C: của Wine.
+
+Elimina app
+Xóa ứng dụng
+
+Spostare «{}» nel Cestino?
+Chuyển “{}” vào Thùng rác?
+
+Spostare {} app nel Cestino?
+Chuyển {} ứng dụng vào Thùng rác?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+Ứng dụng được gỡ khi bạn dọn Thùng rác. Trước đó vẫn khôi phục được.
+
+Elimina anche i suoi dati
+Xóa cả dữ liệu
+
+Impostazioni, salvataggi e cache
+Cài đặt, dữ liệu lưu và bộ đệm
+
+Nessun dato trovato
+Không tìm thấy dữ liệu
+
+Impostazioni, salvataggi e cache: {}
+Cài đặt, dữ liệu lưu và bộ đệm: {}
+
+Questa app non è più installata.
+Ứng dụng này không còn được cài.
+
+Conferma nella finestra che si è aperta.
+Xác nhận trong cửa sổ vừa mở.
+
+Rimetti a posto
+Đặt lại chỗ cũ
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Tải bằng BitTorrent: liên kết magnet và tệp .torrent.
+
+Per aprirlo, installa Torrent dal Negozio.
+Cài Torrent từ Cửa hàng để mở.
+
+I siti vedono questo PC come
+Trang web thấy máy này là
+
+Dal prossimo avvio del browser
+Áp dụng từ lần mở trình duyệt tới
+
+Cerca o indirizzo
+Tìm hoặc nhập địa chỉ
+
+Ricarica
+Tải lại
+
+Segnalibro
+Dấu trang
+
+Segnalibri
+Dấu trang
+
+Apri con un altro browser
+Mở bằng trình duyệt khác
+
+Schede
+Thẻ
+
+Chiudi scheda
+Đóng thẻ
+
+Elementi bloccati: {}
+Số mục đã chặn: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Web nhẹ nhàng: quảng cáo bị chặn trước khi tải.
+
+Nessun segnalibro
+Chưa có dấu trang
+
+Apri una pagina e premi la stella.
+Mở trang rồi bấm ngôi sao.
+
+Nessuna pagina visitata
+Chưa xem trang nào
+
+Cancella cronologia
+Xóa lịch sử
+
+Mostra altro
+Hiện thêm
+
+Mostra tutto
+Hiện tất cả
+
+Esegue gli script delle pagine
+Chạy tập lệnh của trang
+
+JavaScript non è disponibile su questo sistema.
+Hệ thống này không có JavaScript.
+
+Estensioni
+Tiện ích mở rộng
+
+Blocco pubblicità
+Trình chặn quảng cáo
+
+Pubblicità, tracciamento e avvisi sui cookie
+Quảng cáo, trình theo dõi và thông báo cookie
+
+Aggiungi le tue in {}
+Thêm của bạn vào {}
+
+Caricamento…
+Đang tải…
+
+Impossibile aprire la pagina
+Không mở được trang
+
+È un file, non una pagina.
+Đây là tệp, không phải trang.
+
+Salva in Scaricati
+Lưu vào Tải xuống
+
+Salvato in Scaricati: {}
+Đã lưu vào Tải xuống: {}
+
+Cerca nella pagina
+Tìm trong trang
+
+Solo il testo
+Chỉ văn bản
+
+Tutta la pagina
+Hiện cả trang
+
+Risultati: {}
+Kết quả: {}
+
+Niente da leggere
+Không có gì để đọc
+
+Questa pagina non ha testo da leggere.
+Trang này không có văn bản đọc được.
+
+Il server ha risposto con l'errore {}.
+Máy chủ trả về lỗi {}.
+
+Point non apre i link {}:
+Point không mở liên kết {}:
+
+Schede in alto
+Thẻ ở trên
+
+Schede di lato
+Thẻ ở bên
+
+In una riga sopra la pagina, non nella barra laterale
+Thành một hàng trên trang, không ở thanh bên
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+Máy tính thấy nó, nhưng đọc thì không phản hồi. Hãy thử cổng khác.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+Máy tính thấy nó, nhưng nó không có định dạng nào justOS biết.
+
+Barra laterale
+Thanh bên
+
+Hello
+Xin chào
+
+giorno {} di 365
+ngày {} / 365
+
+Mancano
+Còn lại
+
+{} giorni
+{} ngày
+
+Messaggio
+Tin nhắn
+
+Riapri la scheda chiusa
+Mở lại thẻ đã đóng
+
+Salva la pagina
+Lưu trang
+
+Trova nella pagina
+Tìm trong trang
+
+Vista lettura
+Chế độ đọc
+
+Rimpicciolisci
+Thu nhỏ
+
+Pagina iniziale
+Trang chủ
+
+Impostazioni di Point
+Cài đặt Point
+
+Ci sono già 8 schede: chiudine una.
+Đã có 8 thẻ: hãy đóng một thẻ.
+
+Aggiunta ai segnalibri
+Đã thêm vào dấu trang
+
+Tolta dai segnalibri
+Đã xóa khỏi dấu trang
+
+Niente apre questo collegamento.
+Không có gì mở được liên kết này.
+
+Sto scaricando…
+Đang tải xuống…
+
+Non scaricato: errore {}
+Chưa tải được: lỗi {}
+
+Non scaricato: {}
+Chưa tải được: {}
+
+In Scaricati:
+Trong Tải xuống:
+
+Dati dei siti cancellati
+Đã xóa dữ liệu trang web
+
+Copia l'indirizzo del collegamento
+Chép địa chỉ liên kết
+
+Scarica il collegamento
+Tải liên kết
+
+Apri l'immagine
+Mở ảnh
+
+Salva l'immagine
+Lưu ảnh
+
+Cerca il testo sul web
+Tìm văn bản trên web
+
+Cerca o scrivi un indirizzo
+Tìm hoặc nhập địa chỉ
+
+Point non ha il permesso di usare la rete.
+Point chưa được phép dùng mạng.
+
+Il server non ha risposto in tempo.
+Máy chủ không phản hồi kịp.
+
+Il server non si raggiunge.
+Không liên lạc được máy chủ.
+
+Il sito rimanda sempre a un altro indirizzo.
+Trang cứ chuyển hướng sang địa chỉ khác.
+
+Riapri le schede dell'ultima volta
+Mở lại các thẻ của phiên trước
+
+Scrivi un indirizzo o qualcosa da cercare.
+Nhập địa chỉ hoặc nội dung cần tìm.
+
+Nessuna pagina visitata.
+Chưa xem trang nào.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Chưa có dấu trang: ngôi sao cạnh địa chỉ để thêm.
+
+Pagine
+Trang
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Tắt thì trang nhẹ hơn nhưng nhiều trang không chạy
+
+Blocco della pubblicità
+Chặn quảng cáo
+
+Dati
+Dữ liệu
+
+Cancella cookie, dati dei siti e cache
+Xóa cookie, dữ liệu trang và bộ đệm
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Cách Point xưng danh với trang web (justOS, Windows, Mac, Linux hay Android) được chọn trong Cài đặt hệ thống.
+
+Pagina non aperta
+Chưa mở được trang
+
+La pagina non si apre
+Trang không mở được
+
+Lista di filtri
+Danh sách lọc
+
+Ad blocker
+Trình chặn quảng cáo
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Chặn quảng cáo, theo dõi và thông báo cookie
+
+Point non apre questo tipo di indirizzo.
+Point không mở loại địa chỉ này.
+
+Questo sito non si lascia mostrare dentro un altro.
+Trang này không cho hiển thị bên trong trang khác.
+
+Il server ha risposto con l'errore
+Máy chủ trả về lỗi
+
+Non c'è abbastanza memoria per questa pagina.
+Không đủ bộ nhớ cho trang này.
+
+La pagina continua a mandare altrove: fermata.
+Trang cứ chuyển hướng đi nơi khác: đã dừng.
+
+Il file non si legge.
+Không đọc được tệp.
+
+Il file è troppo grande per questa pagina.
+Tệp quá lớn đối với trang này.
+
+In questa pagina non c'è un testo da leggere.
+Trang này không có văn bản để đọc.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+Trình duyệt của justOS: nhẹ, nhanh và không quảng cáo.
+
+Link è spento
+Link đang tắt
+
+Nessun telefono
+Không có điện thoại
+
+Solo file, non cartelle
+Chỉ tệp, không phải thư mục
+
+Niente da comprimere
+Không có gì để nén
+
+Niente da comprimere.
+Không có gì để nén.
+
+Estrai testo
+Trích văn bản
+
+Nessun testo
+Không có văn bản
+
+Nessun file da inviare.
+Không có tệp để gửi.
+
+Non inviato: {}.
+Chưa gửi: {}.
+
+Il file va al telefono.
+Tệp đang được gửi đến điện thoại.
+
+{} file vanno al telefono.
+{} tệp đang được gửi đến điện thoại.
+
+Troppi file per un archivio.
+Quá nhiều tệp cho một tệp nén.
+
+Non si legge {}.
+Không đọc được {}.
+
+Troppo grande per un archivio (oltre 512 MB).
+Quá lớn để nén (hơn 512 MB).
+
+Non si scrive l'archivio qui.
+Không ghi được tệp nén ở đây.
+
+Nessun testo in questi file.
+Các tệp này không có văn bản.
+
+Troppo grande (oltre 512 MB).
+Quá lớn (hơn 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+Không có văn bản đọc được (có thể là bản quét).
+
+Testo copiato, ma non si salva qui.
+Đã chép văn bản, nhưng không lưu được ở đây.
+
+{} parole copiate negli appunti e in {}.
+Đã chép {} từ vào bảng nhớ tạm và {}.
+
+{} parole copiate negli appunti.
+Đã chép {} từ vào bảng nhớ tạm.
+
+il sistema non si mette in pausa
+không thể tạm dừng hệ thống
+
+il programma non c'è più
+chương trình không còn nữa
+
+Scrivi un nome
+Nhập tên
+
+Al massimo 63 caratteri
+Tối đa 63 ký tự
+
+Non può iniziare o finire con un trattino
+Không được bắt đầu hay kết thúc bằng gạch nối
+
+Solo lettere senza accenti, cifre e trattini
+Chỉ chữ không dấu, chữ số và gạch nối
+
+dispositivo non trovato
+không tìm thấy thiết bị
+
+non si può scrivere in Scaricati
+không ghi được vào Tải xuống
+
+disco pieno
+đĩa đầy
+
+lettura non riuscita
+đọc thất bại
+
+Sospensione non riuscita
+Không ngủ được
+
+L'app si è chiusa per un errore.
+Ứng dụng đã thoát do lỗi.
+
+Non è un file torrent valido.
+Không phải tệp torrent hợp lệ.
+
+Il link magnet non è valido.
+Liên kết magnet không hợp lệ.
+
+Non si scarica: {}
+Không tải được: {}
+
+Il server risponde con l'errore {}.
+Máy chủ trả về lỗi {}.
+
+Un file scaricato è più corto di prima.
+Một tệp đã tải ngắn hơn trước.
+
+Non si scrive sul disco: {}
+Không ghi được vào đĩa: {}
+
+Questo torrent non si può leggere.
+Không đọc được torrent này.
+
+Servono {} liberi sul disco, ce ne sono {}.
+Cần {} trống trên đĩa, hiện có {}.
+
+Il download è finito: è in Scaricati.
+Đã tải xong: tệp nằm trong Tải xuống.
+
+{} · {} · {} connessi
+{} · {} · đã kết nối {}
+
+{} · {} · {} connessi{}
+{} · {} · đã kết nối {}{}
+
+Finito · {} · condivido a {}
+Đã xong · {} · chia sẻ ở {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+Trình khách torrent của justOS. Nó tìm tác phẩm miễn phí trên Internet Archive, mở liên kết magnet và tệp .torrent, cả từ trình duyệt, và tải tiếp sau khi khởi động lại. Tệp vào mục Tải xuống. Nó đã là một phần của hệ thống: cài chỉ là bật lên, không tải gì. Nó chưa mã hóa lưu lượng và chưa nhận kết nối đến.
+
+Aggiornamento disponibile
+Có bản cập nhật
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} đã ra mắt: xem trong mục releases trên GitHub.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} đã ra mắt: máy này không khởi động từ đĩa có khe, nên hãy cài thủ công.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} đã sẵn sàng cài đặt: xem trong Giới thiệu về máy tính này.
+
+nessun aggiornamento di sistema
+không có bản cập nhật hệ thống
+
+sto già aggiornando
+đang cập nhật rồi
+
+justOS {} è pronto
+justOS {} đã sẵn sàng
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Sẽ chạy ở lần khởi động tới: khởi động lại khi nào tùy bạn.
+
+Aggiornamento di sistema non riuscito
+Cập nhật hệ thống thất bại
+
+Campo minato
+Dò mìn
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Con số cho biết có bao nhiêu mìn chạm vào ô. Bấm để mở, bấm chuột phải (hoặc F) để cắm cờ. Ba cấp độ: Dễ, Trung bình và Khó. Nước đầu không bao giờ trúng mìn.
+
+Partita
+Ván chơi
+
+Livello
+Cấp độ
+
+Nuova partita
+Ván mới
+
+Metti o togli la bandierina
+Cắm hoặc gỡ cờ
+
+Facile
+Dễ
+
+Difficile
+Khó
+
+Hai vinto!
+Bạn thắng!
+
+Boom!
+Bùm!
+
+In {} secondi
+Trong {} giây
+
+Mancavano {} celle
+Còn {} ô
+
+Clic per un'altra partita
+Bấm để chơi ván khác
+
+Disegno
+Vẽ
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Bút chì, cọ và tẩy ba cỡ, đường thẳng, hình chữ nhật và hình tròn, thùng sơn tô vùng và bảng mười bốn màu. Hoàn tác các bước gần nhất và lưu tranh vào thư mục Hình ảnh, nơi ứng dụng Ảnh mở chúng.
+
+Cerchio
+Hình tròn
+
+Riempi
+Tô màu
+
+ in Immagini
+ trong Hình ảnh
+
+Salvato come «{}»
+Đã lưu với tên “{}”
+
+Salvato{} come «{}»
+Đã lưu{} với tên “{}”
+
+Aperto «{}»
+Đã mở “{}”
+
+Non è un'immagine QOI
+Không phải ảnh QOI
+
+Disegno apre le immagini QOI
+Vẽ mở được ảnh QOI
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Trượt mọi ô bằng phím mũi tên: hai ô cùng số chạm nhau sẽ gộp thành một ô gấp đôi. Mỗi nước đi thêm một ô mới. Bạn đạt được 2048 không? Điểm cao nhất được lưu lại.
+
+PUNTI
+ĐIỂM
+
+RECORD
+KỶ LỤC
+
+Unisci le tessere fino a 2048
+Gộp ô đến 2048
+
+Continua per un punteggio più alto
+Chơi tiếp để được điểm cao hơn
+
+Premi un tasto freccia
+Nhấn một phím mũi tên
+
+Fine partita
+Hết ván
+
+{} punti
+{} điểm
+
+Invio per ricominciare
+Enter để chơi lại
+
+Serpente
+Rắn săn mồi
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Trò rắn kinh điển: điều khiển bằng phím mũi tên, phím cách để tạm dừng. Ăn càng nhiều táo, rắn càng dài và nhanh.
+
+Pronto?
+Sẵn sàng?
+
+Premi una freccia per partire
+Nhấn phím mũi tên để bắt đầu
+
+Spazio per riprendere
+Space để tiếp tục
+
+{} mele
+{} quả táo
+
+Invio o clic per ricominciare
+Enter hoặc bấm để chơi lại
+
+Sudoku
+Sudoku
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Mỗi ván đều mới và chỉ có một lời giải. Ba mức khó, bút chì ghi nháp, lỗi đánh dấu đỏ và đồng hồ tính giờ.
+
+TEMPO
+THỜI GIAN
+
+Errori: {}
+Lỗi: {}
+
+Matita: sì
+Bút chì: bật
+
+Matita: no
+Bút chì: tắt
+
+Risolto!
+Đã giải xong!
+
+In {}:{} con {} errori
+Trong {}:{} với {} lỗi
+
+Clic per una nuova partita
+Bấm để chơi ván mới
+
+Tris
+Cờ ca-rô 3x3
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Xếp ba chữ X thẳng hàng trước khi justOS xếp được ba chữ O. Ở mức Dễ, máy thỉnh thoảng mắc lỗi; ở mức Khó, máy không bao giờ thua.
+
+Pareggio
+Hòa
+
+Vince justOS
+justOS thắng
+
+Tocca a te (X)
+Đến lượt bạn (X)
+
+justOS ci pensa…
+justOS đang nghĩ…
+
+vuota
+trống
+
+gestito
+được quản lý
+
+alle
+lúc
+
+ieri
+hôm qua
+
+oggi
+hôm nay
+
+collegato
+đã kết nối
+
+associato
+đã ghép đôi
+
+tastiera
+bàn phím
+
+mouse
+chuột
+
+dispositivo
+thiết bị
+
+cuffie
+tai nghe
+
+Mouse
+Chuột
+
+Tastiera e mouse
+Bàn phím và chuột
+
+Cuffie o cassa
+Tai nghe hoặc loa
+
+aperta
+đang mở
+
+disponibile
+có sẵn
+
+installato
+đã cài
+
+scaricato
+đã tải
+
+scarico
+đang tải
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Táo {}   ·   Kỷ lục {}
+
+TEMPO DEL GIRO
+THỜI GIAN VÒNG
+
+TOTALE
+TỔNG
+
+Ho guardato in {} cartelle.
+Đã tìm trong {} thư mục.
+
+PIN
+PIN
+
+{} in pausa
+{} đang tạm dừng
+
+memoria
+bộ nhớ
+
+batteria
+pin
+
+Abbinato a «{}»
+Đã ghép đôi với “{}”
+
+romperebbe
+sẽ làm hỏng
+
+disco
+đĩa
+
+altro
+khác
+
+formattazione
+định dạng
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Hệ thống sạch: Point, Tệp và Quản lý ổ đĩa. Sắp có: bản đồ dung lượng đĩa, các phiên bản trước của tệp và gỡ cài đặt triệt để.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords để chơi nhạc (hợp âm, lên dây, máy đếm nhịp và chế độ sân khấu), Audacity để thu và sửa âm thanh, MuseScore để viết bản nhạc.
+
+School Kit
+Bộ học đường
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, Trình xem tài liệu, Xournal++ để ghi chú tay và Tesseract để đọc chữ trong ảnh. Sắp có: chế độ Tập trung với đồng hồ Pomodoro, lưu màn hình nền thành phiên và chú thích trên ảnh chụp màn hình.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+Tiến tới
+
+India
+Ấn Độ
+
+Mine {}
+Mìn {}
+
+Salvato in Immagini come «{}»
+Đã lưu vào Hình ảnh với tên “{}”
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Bạn {}  ·  Hòa {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Nó có bộ máy riêng, viết bằng Rust cùng với hệ thống: kiểu dáng hiện đại, ảnh, biểu mẫu và tập lệnh của trang, cả ứng dụng web. Có thẻ, dấu trang, lịch sử, tìm trong trang, chế độ đọc, thu phóng và tải xuống; quảng cáo và thông báo cookie bị chặn trước khi tải. Video không phát trong trang: bấm một lần để tải xuống.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+không bao giờ
+
+consentita
+được phép
+
+consentite
+được phép
+
+negata
+bị từ chối
+
+negate
+bị từ chối
+
+telefono
+điện thoại
+
+altri
+khác
+
+{} · {} core
+{} · {} nhân
+
+{} × {} · {} monitor
+{} × {} · {} màn hình
+
+{} min
+{} phút
+
+{} min {} s
+{} phút {} giây
+
+Aggiungo…
+Đang thêm…
+
+In Immagini: {}
+Trong Hình ảnh: {}
+
+In Immagini › Ritagli
+Trong Hình ảnh › Ảnh cắt
+
+l'id va scritto in minuscolo, senza spazi
+id phải viết thường, không có khoảng trắng
+
+Alpe di Siusi
+Seiser Alm
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Mở JustOS Connect trên điện thoại, cùng mạng Wi-Fi, rồi chạm vào máy tính này.
+
+Accendi Connect per collegare un telefono.
+Bật Connect để liên kết điện thoại.
+
+L'app per Android: justos.dev/connect
+Ứng dụng Android: justos.dev/connect
+
+Bem-vindo.txt
+Chào mừng.txt
+
+Nessuna rete trovata.
+Không tìm thấy mạng.
+
+chiavetta USB
+USB
+
+scheda di memoria
+thẻ nhớ
+
+un disco esterno
+một đĩa ngoài
+
+{}/Disegno {}.qoi
+{}/Bản vẽ {}.qoi
+
+Disegno.qoi
+Bản vẽ.qoi
+
+{} app consentita
+{} ứng dụng được phép
+
+{} app consentite
+{} ứng dụng được phép
+
+{} negata
+{} bị từ chối
+
+{} negate
+{} bị từ chối
+
+{} app consentita, {} negata
+{} ứng dụng được phép, {} bị từ chối
+
+{} app consentita, {} negate
+{} ứng dụng được phép, {} bị từ chối
+
+{} app consentite, {} negata
+{} ứng dụng được phép, {} bị từ chối
+
+{} app consentite, {} negate
+{} ứng dụng được phép, {} bị từ chối
+
+Visualizzatore di documenti
+Trình xem tài liệu
+
+Solitario
+Xếp bài
+
+App Android
+Ứng dụng Android
+
+@Shift+
+Shift+
+
+@Space
+Space
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Lên
+
+@Down
+Xuống
+
+@Left
+Trái
+
+@Right
+Phải
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Đang gửi
+
+@Receiving
+Đang nhận
+
+@Sent
+Đã gửi
+
+@Latest
+Mới nhất
+
+@to
+với
+
+@app allowed
+ứng dụng được phép
+
+@apps allowed
+ứng dụng được phép
+
+@denied
+bị từ chối
+
+@First
+Đầu tiên
+
+@Last
+Cuối cùng
+
+@of
+trên
+
+@at
+lúc
+
+@lunedì
+Thứ Hai
+
+@martedì
+Thứ Ba
+
+@mercoledì
+Thứ Tư
+
+@giovedì
+Thứ Năm
+
+@venerdì
+Thứ Sáu
+
+@sabato
+Thứ Bảy
+
+@domenica
+Chủ Nhật
+
+@letter0
+T2
+
+@letter1
+T3
+
+@letter2
+T4
+
+@letter3
+T5
+
+@letter4
+T6
+
+@letter5
+T7
+
+@letter6
+CN
+
+@gennaio
+tháng 1
+
+@febbraio
+tháng 2
+
+@marzo
+tháng 3
+
+@aprile
+tháng 4
+
+@maggio
+tháng 5
+
+@giugno
+tháng 6
+
+@luglio
+tháng 7
+
+@agosto
+tháng 8
+
+@settembre
+tháng 9
+
+@ottobre
+tháng 10
+
+@novembre
+tháng 11
+
+@dicembre
+tháng 12
+
+@app File
+Tệp
+
+@reminders
+Dùng thử ứng dụng justOS\nChọn hình nền trong Cài đặt\n[x] Khởi động justOS\n
+
+@notes welcome
+Chào mừng đến với Ghi chú\n\nViết ý tưởng của bạn ở đây: dòng đầu là tiêu đề và mọi thứ tự lưu.\n\nVài phím tắt:\n• Ctrl+N ghi chú mới\n• Ctrl+F tìm mọi ghi chú\n• Ctrl+L danh sách dấu đầu dòng\n• Ctrl+P ghim ghi chú lên đầu\n

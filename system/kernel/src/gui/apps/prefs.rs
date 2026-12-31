@@ -524,7 +524,7 @@ const L_W_ARG: &str = "Contenuto";
 impl Ctl {
     /// Laid out under its label, the whole width of the card.
     fn block(&self) -> bool {
-        matches!(self, Ctl::Wallpapers | Ctl::Modes | Ctl::Monitors | Ctl::Zones | Ctl::WLive)
+        matches!(self, Ctl::Wallpapers | Ctl::Modes | Ctl::Monitors | Ctl::Zones | Ctl::Language | Ctl::WLive)
     }
 }
 
@@ -1506,7 +1506,7 @@ impl Prefs {
             }
             Ctl::Volume => (inner.min(300), 26),
             Ctl::Accent => (ACCENTS.len() as i32 * (DOT + DOT_GAP) - DOT_GAP, DOT + 8),
-            Ctl::Scale | Ctl::Layout | Ctl::Language | Ctl::LockAfter | Ctl::Fluidity | Ctl::Theme | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => (segmented_w(&Self::choices(ctl).0).min(inner), 36),
+            Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::Fluidity | Ctl::Theme | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => (segmented_w(&Self::choices(ctl).0).min(inner), 36),
             Ctl::Go(..) => (CHEVRON, CHEVRON),
             Ctl::WifiState => {
                 let connected = self.wifi.as_ref().is_some_and(|s| s.state != justwifi::sta::State::Idle);
@@ -1524,6 +1524,11 @@ impl Prefs {
             Ctl::Modes => {
                 let (cols, _) = mode_grid(inner);
                 let rows = (self.modes.len() as i32 + cols - 1) / cols;
+                (inner, rows * BUTTON_H + (rows - 1).max(0) * 8)
+            }
+            Ctl::Language => {
+                let (cols, _) = zone_grid(inner);
+                let rows = (justlang::Lang::ALL.len() as i32 + cols - 1) / cols;
                 (inner, rows * BUTTON_H + (rows - 1).max(0) * 8)
             }
             Ctl::Zones => {
@@ -1641,7 +1646,7 @@ impl Prefs {
             Ctl::Monitors => monitor_tiles(r).iter().map(|t| t.1).collect(),
             Ctl::Volume => vec![volume_bar(r).grow(8)],
             Ctl::Accent => (0..ACCENTS.len() as i32).map(|i| Rect::new(r.x + i * (DOT + DOT_GAP), r.y + (r.h - DOT) / 2, DOT, DOT)).collect(),
-            Ctl::Scale | Ctl::Layout | Ctl::Language | Ctl::LockAfter | Ctl::Fluidity | Ctl::Theme | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => ui::segments(r, Self::choices(&p.row.ctl).0.len()),
+            Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::Fluidity | Ctl::Theme | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => ui::segments(r, Self::choices(&p.row.ctl).0.len()),
             Ctl::Wallpapers => {
                 let (sh, _) = text::metrics(Font::Small);
                 let (cols, tw, th) = thumb_grid(r.w);
@@ -1652,6 +1657,12 @@ impl Prefs {
             Ctl::Modes => {
                 let (cols, bw) = mode_grid(r.w);
                 (0..self.modes.len() as i32)
+                    .map(|i| Rect::new(r.x + (i % cols) * (bw + 8), r.y + (i / cols) * (BUTTON_H + 8), bw, BUTTON_H))
+                    .collect()
+            }
+            Ctl::Language => {
+                let (cols, bw) = zone_grid(r.w);
+                (0..justlang::Lang::ALL.len() as i32)
                     .map(|i| Rect::new(r.x + (i % cols) * (bw + 8), r.y + (i / cols) * (BUTTON_H + 8), bw, BUTTON_H))
                     .collect()
             }
@@ -1995,7 +2006,7 @@ impl Prefs {
                 ui::kit().icon(c, icon, 18, r.x, r.y + (r.h - 18) / 2, ui::text_dim());
                 ui::slider(c, volume_bar(r), v * 10);
             }
-            Ctl::Scale | Ctl::Layout | Ctl::Language | Ctl::LockAfter | Ctl::Fluidity | Ctl::Theme | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => {
+            Ctl::Scale | Ctl::Layout | Ctl::LockAfter | Ctl::Fluidity | Ctl::Theme | Ctl::Bar | Ctl::WebAs | Ctl::Lens | Ctl::OpenKind(_) => {
                 let (labels, sel) = Self::choices(&p.row.ctl);
                 ui::segmented(c, r, &labels, sel);
             }
@@ -2048,6 +2059,14 @@ impl Prefs {
                 ui::button(c, b, "Salva", true, hot(1));
             }
             Ctl::RtcUtc => ui::toggle(c, r, settings::get().rtc_utc),
+            Ctl::Language => {
+                let current = settings::get().language;
+                for (k, (b, lang)) in self.parts(p).iter().zip(justlang::Lang::ALL).enumerate() {
+                    // Each by its own name, whatever the language now.
+                    let _raw = justlang::Raw::begin();
+                    ui::button(c, *b, lang.name(), lang == current, hot(k));
+                }
+            }
             Ctl::Zones => {
                 let current = settings::get().timezone;
                 for (k, b) in self.parts(p).iter().enumerate() {

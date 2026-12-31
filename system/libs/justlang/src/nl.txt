@@ -1,0 +1,7873 @@
+# nl: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+Account van deze computer
+
+Utente
+Gebruiker
+
+Togli dalla scrivania
+Van bureaublad verwijderen
+
+Aggiungi alla scrivania
+Aan bureaublad toevoegen
+
+Impostazioni di sistema…
+Systeeminstellingen…
+
+Schermata
+Schermafbeelding
+
+Blocca schermo
+Vergrendelen
+
+Sospendi
+Slaapstand
+
+Rilascia qui
+Hier neerzetten
+
+Con JustOS Link
+Met JustOS Link
+
+Zip accanto al file
+Zip naast het bestand
+
+Negli appunti
+Naar het klembord
+
+Cerca negli appunti
+Klembord doorzoeken
+
+Quello che copi resta qui, anche dal telefono con Link.
+Wat je kopieert blijft hier, ook vanaf je telefoon met Link.
+
+Prova con altre parole.
+Probeer andere woorden.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter plakt · Del verwijdert · gesynct met Link
+
+Sulla scrivania
+Op het bureaublad
+
+Suggerite
+Voorgesteld
+
+Nessun risultato per “{}”
+Geen resultaten voor “{}”
+
+Notifiche
+Meldingen
+
+Notifica silenziata
+Melding gedempt
+
+premi un tasto per sbloccare
+druk op een toets om te ontgrendelen
+
+premi un tasto per entrare
+druk op een toets om in te loggen
+
+Bentornato
+Welkom terug
+
+Password errata
+Onjuist wachtwoord
+
+Scrivi la password
+Voer je wachtwoord in
+
+Non connesso
+Niet verbonden
+
+Nessun adattatore
+Geen adapter
+
+Disattivato
+Uit
+
+Attivo
+Aan
+
+Non disturbare
+Niet storen
+
+Nessuna musica
+Geen muziek
+
+Apri Musica
+Muziek openen
+
+Riavvia
+Opnieuw opstarten
+
+Spegni
+Afsluiten
+
+In carica
+Opladen
+
+Carica bassa
+Accu bijna leeg
+
+Batteria
+Accu
+
+Alimentazione
+Energie
+
+Corrente
+Op netstroom
+
+Nessuna batteria
+Geen accu
+
+Programmi aperti · metti in pausa quelli che non usi
+Open programma's · pauzeer wat je niet gebruikt
+
+Nessun programma in esecuzione
+Geen actieve programma's
+
+Le app di sistema non si mettono in pausa.
+Systeemapps kun je niet pauzeren.
+
+Gestione attività…
+Taakbeheer…
+
+Nessuna notifica
+Geen meldingen
+
+Le notifiche che arrivano restano qui.
+Ontvangen meldingen blijven hier staan.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (scroll voor meer)
+
+Reti disponibili
+Beschikbare netwerken
+
+Nessuna rete trovata
+Geen netwerken gevonden
+
+Il Bluetooth è disattivato
+Bluetooth staat uit
+
+Nessun dispositivo
+Geen apparaten
+
+Impostazioni Wi-Fi…
+Wi-Fi-instellingen…
+
+Impostazioni Bluetooth…
+Bluetooth-instellingen…
+
+Spegnere il computer?
+De computer uitschakelen?
+
+Le app aperte verranno chiuse.
+Geopende apps worden gesloten.
+
+Windows non è pronto
+Windows is niet klaar
+
+{} si apre da solo
+{} wordt vanzelf geopend
+
+Calcolo il tempo che manca…
+Resterende tijd schatten…
+
+Riprova
+Opnieuw proberen
+
+Da {}
+Van {}
+
+Installata
+Geïnstalleerd
+
+Download in corso
+Downloaden
+
+Solo questa volta
+Alleen deze keer
+
+Ancora
+Opnieuw
+
+Trascina per scegliere un'area · Esc per uscire
+Sleep om een gebied te kiezen · Esc om te stoppen
+
+Fai clic su una finestra · Esc per uscire
+Klik op een venster · Esc om te stoppen
+
+Fai clic per catturare lo schermo · Esc per uscire
+Klik om het scherm vast te leggen · Esc om te stoppen
+
+Ritaglio salvato
+Knipsel bewaard
+
+Ritaglio non salvato
+Knipsel niet bewaard
+
+Batteria al {}%
+Accu op {}%
+
+Collega l'alimentatore
+Sluit de oplader aan
+
+Pronti da installare
+Klaar om te installeren
+
+Disco quasi pieno
+Schijf bijna vol
+
+Connesso
+Verbonden
+
+Aggiungi widget
+Widgets toevoegen
+
+Fine
+Gereed
+
+Widget
+Widgets
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Geen ruimte meer op het bureaublad: verwijder een widget of maak hem kleiner.
+
+Non si può espellere: qualcosa la sta usando.
+Kan niet uitwerpen: iets gebruikt het.
+
+Buongiorno
+Goedemorgen
+
+Buon pomeriggio
+Goedemiddag
+
+Buonasera
+Goedenavond
+
+Buonanotte
+Goedenacht
+
+Prossimi eventi
+Komende afspraken
+
+Nessun evento questa settimana
+Geen afspraken deze week
+
+Memoria {} su {}
+Geheugen {} van {}
+
+Acceso da {} h {} min
+{} u {} min aan
+
+Con la batteria
+Op accu
+
+Collegata all'alimentatore
+Op netstroom
+
+Quasi scarica
+Bijna leeg
+
+Carica sufficiente
+Voldoende geladen
+
+Alimentazione di rete
+Netstroom
+
+Spazio
+Opslag
+
+Niente in riproduzione
+Er speelt niets
+
+Aggiungi un widget
+Widget toevoegen
+
+Clic per aggiungerlo
+Klik om toe te voegen
+
+Sulla scrivania ci sono già tutti.
+Ze staan allemaal al op het bureaublad.
+
+Applicazioni
+Programma's
+
+Non installato: {}
+Niet geïnstalleerd: {}
+
+Nessuna app può aprire questo tipo di file.
+Geen app kan dit bestandstype openen.
+
+Non si è potuto avviare: {}
+Kan niet starten: {}
+
+«{}» si è chiuso per un errore.
+“{}” is gestopt door een fout.
+
+Non si è avviato.
+Niet gestart.
+
+non trovo la voce di avvio di Windows
+kan de Windows-opstartvermelding niet vinden
+
+Non riesco a riavviare in Windows
+Kan niet opnieuw opstarten in Windows
+
+Schermata salvata
+Schermafbeelding bewaard
+
+Schermata non salvata
+Schermafbeelding niet bewaard
+
+Svuota cestino
+Prullenbak legen
+
+Mostra
+Toon
+
+Nuova finestra
+Nieuw venster
+
+Rimuovi dal dock
+Uit Dock verwijderen
+
+Mantieni nel dock
+In Dock houden
+
+Impostazioni del dock…
+Dock-instellingen…
+
+Il Cestino è già vuoto.
+De prullenbak is al leeg.
+
+Cestino svuotato
+Prullenbak geleegd
+
+Cestino non svuotato
+Prullenbak niet geleegd
+
+Esci da schermo intero
+Volledig scherm verlaten
+
+Schermo intero
+Volledig scherm
+
+Riduci nel dock\tJust+M
+Minimaliseren naar Dock\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Sneltoetsen\tJust+K
+
+Chiudi la finestra\tJust+W
+Venster sluiten\tJust+W
+
+Chiudi l'app\tJust+Q
+App stoppen\tJust+Q
+
+Non apre {}.
+Kan {} niet openen.
+
+Nessuna finestra su questo desktop
+Geen vensters op dit bureaublad
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Klik op een venster om het te kiezen · sleep het naar een bureaublad om te verplaatsen · Esc om te stoppen
+
+Nascondi i widget
+Widgets verbergen
+
+Mostra i widget
+Widgets tonen
+
+Cambia sfondo
+Achtergrond wijzigen
+
+Impostazioni Schermo…
+Beeldscherminstellingen…
+
+Info su justOS
+Over justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+Open “Van Windows naar justOS” met Just+Space
+
+Finestra
+Venster
+
+Chiudi l'app
+App stoppen
+
+Riduci nel dock
+Minimaliseren naar Dock
+
+Affianca
+Naast elkaar
+
+Just+Su, Giù
+Just+Omhoog, Omlaag
+
+Il primo menu
+Het eerste menu
+
+Cerca e apri
+Zoeken en openen
+
+Desktop e finestre
+Bureaubladen en vensters
+
+Finestra successiva
+Volgend venster
+
+Queste scorciatoie
+Deze sneltoetsen
+
+Blocca
+Vergrendel
+
+Mostra la scrivania
+Bureaublad tonen
+
+Emoji e simboli
+Emoji en symbolen
+
+Cronologia degli appunti
+Klembordgeschiedenis
+
+Istantanea dello schermo
+Schermafbeelding
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Houd Just ingedrukt om ze te zien
+
+Saluto
+Begroeting
+
+Eventi
+Afspraken
+
+Il saluto e la data
+De begroeting en de datum
+
+Oggi, o tutto il mese
+Vandaag, of de hele maand
+
+Memoria, rete e da quanto è acceso
+Geheugen, netwerk en uptime
+
+Il brano che suona, con i comandi
+Het huidige nummer, met bediening
+
+L'ultima nota
+De laatste notitie
+
+Le cose da fare
+Je taken
+
+La carica della batteria
+Acculading
+
+Lo spazio libero dei dischi
+Vrije ruimte op je schijven
+
+Le app di una cartella del launchpad
+De apps van een launchpadmap
+
+Piccolo
+Klein
+
+Medio
+Middel
+
+Grande
+Groot
+
+justOS si è dovuto fermare
+justOS moest stoppen
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+Er trad een probleem op dat het systeem niet zelf kan herstellen.
+
+Spegni e riaccendi il computer.
+Zet de computer uit en weer aan.
+
+Tramonto
+Zonsondergang
+
+Notte
+Nacht
+
+giù
+omlaag
+
+paggiù
+pgdn
+
+Su
+Omhoog
+
+Giù
+Omlaag
+
+Sinistra
+Links
+
+Destra
+Rechts
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} is geen map
+
+{}: non si può spostare un volume
+{}: een volume kan niet worden verplaatst
+
+{} non c'è più
+{} is verdwenen
+
+{} non può andare dentro sé stessa
+{} kan niet in zichzelf
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Notities
+
+Promemoria
+Herinneringen
+
+Foto
+Foto's
+
+Negozio
+Store
+
+Impostazioni
+Instellingen
+
+Gestione attività
+Taakbeheer
+
+Terminale
+Terminal
+
+Tastiera su schermo
+Schermtoetsenbord
+
+Lente d'ingrandimento
+Vergrootglas
+
+Strumento di cattura
+Knipprogramma
+
+Registratore di suoni
+Geluidsrecorder
+
+Da Windows a justOS
+Van Windows naar justOS
+
+Produttività
+Productiviteit
+
+Multimedia
+Multimedia
+
+Giochi
+Spellen
+
+Sviluppatori
+Ontwikkelaars
+
+Ufficio
+Kantoor
+
+Creatività
+Creativiteit
+
+Internet
+Internet
+
+Strumenti
+Hulpmiddelen
+
+Altre
+Overig
+
+Le app per macOS non funzionano su justOS.
+macOS-apps werken niet op justOS.
+
+Si sta avviando: la finestra arriva tra poco.
+Starten: het venster verschijnt zo.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox is al geopend: open het adres daar, of sluit het en probeer opnieuw.
+
+Serve Firefox per aprire le pagine web.
+Firefox is nodig om webpagina's te openen.
+
+Si avvia con Wine…
+Starten met Wine…
+
+Wine non è riuscito ad avviarlo.
+Wine kon het niet starten.
+
+Un'altra installazione è ancora in corso.
+Er loopt nog een andere installatie.
+
+L'installazione non è riuscita (codice {}).
+De installatie is mislukt (code {}).
+
+L'installazione non è partita.
+De installatie is niet gestart.
+
+Installo «{}»…
+“{}” installeren…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+Voor dit Windows-bestand is Wine nodig, dat niet op dit systeem staat.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Dit soort AppImage (het eerste, nu verouderd) werkt niet op justOS.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+Kopieer een AppImage eerst naar een map in Home om hem te openen.
+
+Si estrae, ci vuole un po'…
+Uitpakken, dit duurt even…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+Deze AppImage is niet gestart: justOS heeft Wayland-programma's zonder FUSE nodig.
+
+Questo file .desktop non dice quale programma avviare.
+Dit .desktop-bestand zegt niet welk programma moet starten.
+
+Il programma «{}» non è in questo sistema.
+Het programma “{}” staat niet op dit systeem.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox is al geopend: open de pagina daar (Ctrl+O), of sluit het en probeer opnieuw.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+.msp-patches werken niet op justOS: je hebt het bij te werken programma met installatieprogramma nodig.
+
+I pacchetti .msix non funzionano su justOS.
+.msix-pakketten werken niet op justOS.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+Klembord ontvangen van {}
+
+Link aperto da {}
+Link geopend vanaf {}
+
+vuole collegarsi a questo computer
+wil verbinding maken met deze computer
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Typ deze code op de telefoon. Was jij dit niet, weiger dan.
+
+Scrivi lettere, tesi e documenti Word.
+Schrijf brieven, scripties en Word-documenten.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+De tekstverwerker van LibreOffice: opent en bewaart Microsoft Word- (.docx, .doc) en OpenDocument-bestanden, met stijlen, tabellen, afbeeldingen en PDF. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Ritocca foto e disegna, come Photoshop.
+Foto's bewerken en tekenen, zoals in Photoshop.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 bewerkt foto's en afbeeldingen: lagen, maskers, filters, penselen, tekst; het opent Photoshop-bestanden (.psd). Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Vectorafbeeldingen: logo's, pictogrammen, illustraties.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape tekent vectorafbeeldingen en bewaart SVG, PDF en PNG, net als Illustrator. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Modellazione, animazione e rendering in 3D.
+3D-modelleren, animeren en renderen.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS modelleert, boetseert, animeert en rendert in 3D (EEVEE en Cycles), met nodes, simulaties en videobewerking. Het is de officiële build van blender.org, gecontroleerd met de SHA-256-som; het tekent met de processor (Mesa llvmpipe) en werkt dus ook zonder grafische kaart. EEVEE vereist minstens 4 GB geheugen.
+
+Apre le app Android (.apk) con un doppio clic.
+Opent Android-apps (.apk) met een dubbelklik.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Installeert de Android Translation Layer: Androids runtime (ART) met het framework herschreven bovenop GTK 4, zodat elke Android-app in een justOS-venster opent zoals de andere. Eenmaal geïnstalleerd opent een dubbelklik op een .apk-bestand het. Het komt uit de pakketten van Alpine Linux, gecontroleerd op hun handtekeningen. Veel apps gebruiken delen van Android die er nog niet zijn: die sluiten met een bericht.
+
+Cerca gli accordi, trasponili e suona.
+Zoek akkoorden, transponeer ze en speel.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+De app van JustApps voor muzikanten, voor justOS: hij vindt de akkoorden van een nummer op Ultimate Guitar en Accordi e Spartiti, toont ze boven de tekst, transponeert ze (toonsoort en capo), schrijft ze als C D E of Do Re Mi en bewaart de nummers in een bibliotheek. Geschreven in justScript: de Store downloadt hem uit de map justos/ van zijn repository.
+
+Le clip migliori di una live, dalla chat.
+De beste clips van een stream, uit de chat.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Plak de link van een Twitch-video: JustClip leest de chat, vindt de momenten waarop die ontploft (gelach, hype, emoji, hoofdletters) en maakt er liggende of staande clips van met FFmpeg, dat de Store installeert. Geschreven in justScript: de Store downloadt het uit de map justos/ van zijn repository.
+
+Converti video, audio, immagini e documenti.
+Converteer video, audio, afbeeldingen en documenten.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Kies een bestand en het gewenste formaat: JustConvert gebruikt FFmpeg voor audio en video, ImageMagick voor afbeeldingen, Pandoc en LibreOffice voor documenten, en converteert JSON en CSV zelf. Het meldt welke programma's ontbreken en de Store installeert ze. Geschreven in justScript: de Store downloadt het uit de map justos/ van zijn repository.
+
+Un assistente AI che lavora nei tuoi progetti.
+Een AI-assistent die in je projecten werkt.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Vraag JustCode om de bestanden van een project te lezen, schrijven of herstellen: het gebruikt het model van jouw keuze (Gemini, Groq, OpenRouter, OpenAI of een compatibele server) met jouw sleutel, en elke wijziging en opdracht gaat eerst langs jou. Geschreven in justScript: de Store downloadt het uit de map justos/ van zijn repository.
+
+La posta elettronica, con calendario e rubrica.
+E-mail, met agenda en contacten.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird leest en schrijft de mail van elk account (Gmail, Outlook, je eigen), met filters, een agenda en contacten. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Legge PDF e documenti da stampare.
+Leest PDF's en afdrukbare documenten.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince opent PDF, PostScript, DjVu en stripboeken (.cbz), met zoeken, bladwijzers en aantekeningen. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Lichte spreadsheets; opent Excel-bestanden.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric is een snelle spreadsheet: formules, grafieken; opent en bewaart Excel-bestanden (.xlsx, .xls). Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Appunti a mano e firme sui PDF.
+Handgeschreven notities en handtekeningen op PDF's.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ maakt handgeschreven notities en schrijft of ondertekent op PDF's. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Un editor di testo semplice e veloce.
+Een eenvoudige, snelle teksteditor.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad opent en bewerkt tekstbestanden, met tabbladen, zoeken en kleuren voor code. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Un ambiente per scrivere codice, leggero.
+Een lichte omgeving om code te schrijven.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany schrijft code in tientallen talen, met kleuren, aanvullen en bouwen. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Trasferisce file con FTP e SFTP.
+Zet bestanden over via FTP en SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla verbindt de computer met een FTP-, FTPS- of SFTP-server en kopieert bestanden in beide richtingen. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Controlla da qui un altro computer.
+Bedien hiervandaan een andere computer.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina opent het bureaublad van een andere computer via RDP (Windows), VNC of SSH. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Guarda le foto, veloce.
+Snel foto's bekijken.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto toont de afbeeldingen van een map na elkaar, op volledig scherm of als miniaturen. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Oltre ottanta solitari con le carte.
+Meer dan tachtig patiencespellen.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider en nog tachtig patiencespellen. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Cerca testo in migliaia di file, velocissimo.
+Doorzoekt tekst in duizenden bestanden, razendsnel.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep zoekt een reguliere expressie in elk bestand van een map en houdt rekening met .gitignore. Voorbeeld: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Vindt bestanden en mappen op naam.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+Een eenvoudig, snel alternatief voor find. Voorbeeld: fd .txt
+
+Mostra i file con i colori della sintassi.
+Toont bestanden met syntaxiskleuren.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Als cat, maar met syntaxiskleuring en regelnummers. Voorbeeld: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Een hex-viewer in kleur.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Toont de binaire inhoud van een bestand hexadecimaal, gekleurd per soort byte.
+
+Trova e sostituisci, facile.
+Zoeken en vervangen, makkelijk.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Vervangt tekst in bestanden met een eenvoudige syntaxis. Voorbeeld: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Interactieve fuzzy zoeker.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Filtert lijsten tekst terwijl je typt. Voorbeeld: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+Het Zwitserse zakmes voor JSON.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Leest, filtert en transformeert JSON-gegevens vanaf de opdrachtregel.
+
+jq per YAML, JSON e XML.
+jq voor YAML, JSON en XML.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Leest en bewerkt YAML-, JSON-, XML- en TOML-bestanden.
+
+Richieste web dal terminale.
+Webverzoeken vanuit de terminal.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Een vriendelijke HTTP-client: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Markdown lezen in de terminal.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Toont Markdown-bestanden met koppen, lijsten en kleuren. Voorbeeld: glow README.md
+
+Quanto spazio occupano le cartelle.
+Hoeveel ruimte mappen innemen.
+
+Un du più chiaro, con barre: dust sys:/home
+Een duidelijkere du, met balken: dust sys:/home
+
+Conta le righe di codice.
+Telt regels code.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Statistieken van een project per taal: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+Een moderne bestandslijst.
+
+Come ls, con colori, icone e albero: eza --tree
+Als ls, met kleuren, pictogrammen en een boom: eza --tree
+
+Differenze tra file, leggibili.
+Leesbare verschillen tussen bestanden.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Toont de verschillen tussen twee bestanden met kleuren en markering.
+
+Esempi pratici dei comandi.
+Praktische voorbeelden van opdrachten.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+tldr-pagina's: korte voorbeelden voor honderden opdrachten. Voorbeeld: tldr tar
+
+Un editor di testo nel terminale.
+Een teksteditor in de terminal.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Een moderne editor met muisondersteuning en bekende sneltoetsen (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+Een bestandsbeheerder in de terminal.
+
+Sfoglia le cartelle con la tastiera.
+Door mappen bladeren met het toetsenbord.
+
+La versione Windows di jq.
+De Windows-versie van jq.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+Dezelfde jq, gebouwd voor Windows: justOS draait hem met winrun.
+
+ripgrep compilato per Windows.
+ripgrep gebouwd voor Windows.
+
+La versione Windows (MinGW) di ripgrep.
+De Windows-versie (MinGW) van ripgrep.
+
+Registra e modifica l'audio, traccia per traccia.
+Audio opnemen en bewerken, spoor voor spoor.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity neemt op van de microfoon of geluidskaart, knipt, voegt samen en mixt sporen, verwijdert ruis, verandert snelheid en toonhoogte en bewaart WAV, MP3, OGG en FLAC. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Scrivi spartiti e ascoltali.
+Schrijf bladmuziek en beluister die.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore schrijft partituren voor elk instrument: noten, akkoorden, teksten, gitaartabs; het speelt ze met eigen klanken, drukt ze af en exporteert PDF, MusicXML en MIDI. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Converte e taglia audio e video.
+Converteert en knipt audio en video.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg converteert bijna elk audio- en videoformaat (MP4, MKV, WebM, MP3, WAV…), knipt, verkleint en downloadt gestreamde video's. Het heeft geen venster: apps (zoals JustClip en JustConvert) en de Terminal gebruiken het. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Converte e ridimensiona le immagini.
+Converteert en verkleint afbeeldingen.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick converteert afbeeldingen tussen PNG, JPEG, WebP, GIF, TIFF en andere formaten, verkleint, draait en comprimeert ze. Het heeft geen venster: apps (zoals JustClip en JustConvert) en de Terminal gebruiken het. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Converte i documenti tra Markdown, Word e HTML.
+Converteert documenten tussen Markdown, Word en HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc zet documenten om tussen Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX en veel andere formaten. Het heeft geen venster: apps (zoals JustClip en JustConvert) en de Terminal gebruiken het. Uit het archief van Debian 13, ondertekend door Debian: de Store downloadt ook de benodigde pakketten en installeert ze met dpkg.
+
+Scopri tutte le caselle senza far saltare una mina.
+Open alle vakjes zonder op een mijn te stappen.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Teken en schilder met de muis: penselen, vormen, kleuren en een verfemmer.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+De bekende getallenpuzzel: voeg gelijke tegels samen tot 2048.
+
+Mangia le mele e cresci, senza morderti la coda.
+Eet de appels en groei, zonder in je staart te bijten.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Elke rij, kolom en blok met de cijfers 1 tot en met 9.
+
+Il gioco del tris contro il computer.
+Boter-kaas-en-eieren tegen de computer.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} wilde je {} sturen, maar er is niet genoeg ruimte
+
+Registrazione
+Opname
+
+Invia al telefono
+Naar telefoon sturen
+
+Invio a {}
+Verzenden naar {}
+
+Roma
+Rome
+
+Londra
+Londen
+
+Lisbona
+Lissabon
+
+Parigi
+Parijs
+
+Berlino
+Berlijn
+
+Zurigo
+Zürich
+
+Atene
+Athene
+
+Bucarest
+Boekarest
+
+Mosca
+Moskou
+
+Il Cairo
+Caïro
+
+Pechino
+Peking
+
+San Paolo
+São Paulo
+
+parola
+woord
+
+parole
+woorden
+
+carattere
+teken
+
+caratteri
+tekens
+
+riga
+regel
+
+righe
+regels
+
+processore
+processor
+
+processori
+processors
+
+volta
+treffer
+
+volte
+treffers
+
+brano
+nummer
+
+brani
+nummers
+
+Invia a {}
+Sturen naar {}
+
+Invia appunti
+Klembord verzenden
+
+Appunti inviati al telefono
+Klembord naar de telefoon verzonden
+
+gli appunti sono vuoti
+het klembord is leeg
+
+testo troppo lungo
+tekst te lang
+
+CONNESSI
+VERBONDEN
+
+ABBINATI
+GEKOPPELD
+
+batteria {}% in carica
+accu {}% laden
+
+batteria {}%
+accu {}%
+
+guarda lo schermo
+kijkt naar het scherm
+
+elenca i comandi, o ne spiega uno
+toont de opdrachten of legt er een uit
+
+elenca i file di una cartella (anche: dir)
+toont de bestanden van een map (ook: dir)
+
+cambia la cartella corrente
+verandert de huidige map
+
+mostra un file di testo (anche: type)
+toont een tekstbestand (ook: type)
+
+mostra i byte di un file in esadecimale
+toont de bytes van een bestand hexadecimaal
+
+riscrive un file con un testo
+overschrijft een bestand met een tekst
+
+aggiunge una riga di testo a un file
+voegt een regel tekst toe aan een bestand
+
+crea una cartella (anche quelle intermedie)
+maakt een map (ook de tussenliggende)
+
+elimina un file o una cartella (anche: del)
+verwijdert een bestand of map (ook: del)
+
+rinomina o sposta dentro lo stesso volume
+hernoemt of verplaatst binnen hetzelfde volume
+
+copia un file
+kopieert een bestand
+
+elenca i volumi montati
+toont de aangekoppelde volumes
+
+elenca dischi e partizioni
+toont schijven en partities
+
+crea un volume JustFS su un disco
+maakt een JustFS-volume op een schijf
+
+cerca errori in un volume
+zoekt fouten in een volume
+
+smonta un volume (prima di togliere il disco)
+ontkoppelt een volume (voor je de schijf verwijdert)
+
+elenca i dispositivi e i loro driver
+toont de apparaten en hun stuurprogramma's
+
+gestisce i driver
+beheert de stuurprogramma's
+
+mostra o cambia il layout della tastiera
+toont of wijzigt de toetsenbordindeling
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: de adapter, de apparaten, koppelen
+
+quanta memoria è in uso
+hoeveel geheugen in gebruik is
+
+programmi e thread in esecuzione
+actieve programma's en threads
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+wachtende signalen en threadmaskers van een Linux-programma (zonder pid: de programma's met wachtende signalen)
+
+termina un programma
+beëindigt een programma
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+de programma's onderbroken met Ctrl+Z of hervat met bg
+
+riprende in primo piano un programma sospeso
+hervat een onderbroken programma op de voorgrond
+
+fa ripartire un programma sospeso senza aspettarlo
+hervat een onderbroken programma zonder erop te wachten
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+wat elke processor uitvoert, en de TLB-flushes die de programma's veroorzaken
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+waar de kernel op locks wachtte en waar hij zijn mutexen het langst vasthield
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+waar een thread van een Linux-programma is (bibliotheek+offset), gesampled; busy: de vier drukste
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+gedurende enkele seconden (2): hoe lang elke processor inactief was, de drukste threads, de systeemaanroepen van Linux-programma's
+
+le porte di messaggi con un nome, e di chi sono
+de berichtpoorten met naam, en van wie ze zijn
+
+cosa possono usare le app fuori dalla loro sandbox
+wat apps buiten hun sandbox mogen gebruiken
+
+gli aggiornamenti delle app installate
+de updates van de geïnstalleerde apps
+
+gli aggiornamenti di justOS: i due slot di sistema
+de updates van justOS: de twee systeemslots
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+de opstartvermeldingen van de UEFI-firmware; next: die voor de volgende start, eenmalig
+
+installa justOS su un disco di questo computer, cancellandolo
+installeert justOS op een schijf van deze computer en wist die
+
+prova a spostare e copiare file come quando li trascini
+probeert bestanden te verplaatsen en kopiëren zoals bij slepen
+
+avvia un programma (basta anche: <programma>)
+start een programma (just <programma> werkt ook)
+
+le linee di interrupt e gli interrupt a messaggio
+de interruptlijnen en de message-signalled interrupts
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+netwerkinterfaces en adressen; het adres handmatig of via DHCP
+
+manda richieste ICMP echo
+verstuurt ICMP-echoverzoeken
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fi-netwerken: zoeken, verbinden, vergeten
+
+cerca l'indirizzo di un nome di host
+zoekt het adres van een hostnaam op
+
+scarica dal web (http e https)
+downloadt van het web (http en https)
+
+la somma SHA-256 di un file
+de SHA-256-som van een bestand
+
+informazioni su questo computer
+informatie over deze computer
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+accu, temperaturen en firmware (ACPI); sim: een nepaccu om de interface te testen
+
+data e ora
+datum en tijd
+
+il fuso orario e l'ora dalla rete
+de tijdzone en de tijd van het netwerk
+
+da quanto tempo il computer è acceso
+hoe lang de computer al aanstaat
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+het systeemlogboek, ook van de vorige sessie of een crash; save schrijft het naar de USB-sticks
+
+mostra sullo schermo i messaggi di debug
+toont de debugberichten op het scherm
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+schrijft de systeemaanroepen van Linux-programma's naar het logboek: alleen mislukte, alleen sommige, alleen die van een thread
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+de omgeving van de vanaf nu gestarte Linux-programma's
+
+scrive un testo
+drukt een tekst af
+
+mostra una notifica sulla scrivania
+toont een melding op het bureaublad
+
+rallenta le animazioni della barra (per filmarle)
+vertraagt de animaties van de balk (om te filmen)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+een nep-USB-stick op het bureaublad (voor schermafbeeldingen)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+als drie vingers op een touchpad, verplaatst met dx en dy µm (rechts en omlaag positief); end tilt ze op
+
+mostra il testo degli appunti, o ci mette quello dato
+toont de tekst van het klembord, of zet de opgegeven tekst erop
+
+pulisce lo schermo (anche: cls)
+wist het scherm (ook: cls)
+
+riavvia il computer (anche: reboot)
+start de computer opnieuw op (ook: reboot)
+
+spegne il computer (anche: off)
+sluit de computer af (ook: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+slaapstand met gevoed geheugen (ook: sleep): naar RAM (S3) of met stroom aan (s2idle); ontwaakt met een toets, de aan-uitknop of na de opgegeven seconden
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+installeert een programma uit de Store (ook: pkg); een .deb gaat naar dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debian-pakketten: installeert een .deb met wat het nodig heeft uit Debians archief (zoals apt), of een pakket op naam; dubbelklikken op een .deb doet hetzelfde, met een venster
+
+rimuove un programma installato dal Negozio
+verwijdert een programma dat uit de Store is geïnstalleerd
+
+riproduce un file audio
+speelt een audiobestand af
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+speelt een noot (zonder waarden: 440 Hz, 500 ms)
+
+mostra o cambia il volume
+toont of wijzigt het volume
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+de audio-uitgangen (luidsprekers, Bluetooth-koptelefoon): toont ze of kiest waar het systeem afspeelt
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: de apparaten in de buurt, bestanden en tekst ernaar, accepteert of weigert wat binnenkomt
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: de verbonden en gekoppelde telefoons, de koppelcode, bestanden en belsignalen naar de telefoon
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+de naam van de computer: toont, wijzigt of controleert het DHCP-pakket dat hem verstuurt
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+de getekende teksten die ontbreken in de catalogus van de interfacetaal (voor de vertaaltest)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+de eerste instelling: hoever die is, of markeert haar als klaar zonder te vragen (voor automatische tests)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+de profielen (Base, Studio, Dev Kit): welke er zijn en gekozen zijn, hoever de installatie van hun programma's is; voegt er een toe of probeert mislukte programma's opnieuw
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+toont de schermresoluties, schakelt over, wijzigt de grootte van de interface of de opstelling van de monitoren
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+hoeveel frames de interface in de laatste seconde tekende; of stelt het maximum per seconde in
+
+<disco> <etichetta>
+<schijf> <label>
+
+<file> <testo>
+<bestand> <tekst>
+
+<host> [numero]
+<host> [aantal]
+
+<nome>
+<naam>
+
+<percorso>
+<pad>
+
+<programma> [argomenti]
+<programma> [argumenten]
+
+<testo>
+<tekst>
+
+<tid>|busy [campioni]
+<tid>|busy [monsters]
+
+<titolo> <testo> [icona]
+<titel> <tekst> [pictogram]
+
+[-r] <percorso>
+[-r] <pad>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[NAAM=waarde | NAAM=]
+
+[add <profilo> | retry]
+[add <profiel> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[opdracht]
+
+[idle | ram] [secondi] | check
+[idle | ram] [seconden] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <schijf> [--yes-erase <code>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <zone> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <vermelding>]
+
+[nome | check]
+[naam | check]
+
+[nome]
+[naam]
+
+[numero]
+[aantal]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[pad]
+
+[righe]
+[regels]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[seconden]
+
+[testo]
+[tekst]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <keer> | normal
+
+usb <nome> | usb off
+usb <naam> | usb off
+
+Menu Start
+Startmenu
+
+troppi file
+te veel bestanden
+
+troppi processi
+te veel processen
+
+{} ({} file)
+{} ({} bestanden)
+
+{} file
+{} bestanden
+
+nessuna risposta
+geen antwoord
+
+file cambiato
+bestand gewijzigd
+
+niente da inviare
+niets te verzenden
+
+non ricevuto
+niet ontvangen
+
+risposta strana
+onverwacht antwoord
+
+spazio esaurito
+geen ruimte meer
+
+Scaricati pieno
+Downloads is vol
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, de compilers (C, C++, Rust, Go, Java, Python, JavaScript en meer: compila <file> bouwt en draait het) en terminaltools (ripgrep, fd, delta, jq). Binnenkort: uitklapterminal, interface-inspector, Git-status in mappen van Bestanden en SSH-sleutels in Instellingen.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+het justOS-logo en de systeeminformatie (ook: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+de toetsenbordverlichting, als de firmware die laat instellen
+
+[livello | on | off | up | down]
+[niveau | on | off | up | down]
+
+Widget di {}
+Widget van {}
+
+Il widget di un'app
+Widget van een app
+
+L'app non lo mostra più
+De app toont hem niet meer
+
+Pacchetti Debian: {}.
+Debian-pakketten: {}.
+
+Pacchetti Debian: {} e altri {}.
+Debian-pakketten: {} en nog {}.
+
+Pacchetti aggiornati
+Pakketten bijgewerkt
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Debian-pakketten met een nieuwe versie: {}. In de terminal: deb upgrade.
+
+Cavo scollegato
+Kabel losgekoppeld
+
+[previous | crash] [righe] | save
+[previous | crash] [regels] | save
+
+justOS si era bloccato
+justOS was gecrasht
+
+justOS non è stato spento
+justOS is niet afgesloten
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+Het logboek van de vorige keer staat in sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+Geen afspeelbaar geluidsbestand
+
+Questo tipo di file audio non è supportato
+Dit soort geluidsbestand wordt niet ondersteund
+
+Il file audio è rovinato
+Het geluidsbestand is beschadigd
+
+programmi Linux sul disco di installazione: {}
+Linux-programma's op de installatieschijf: {}
+
+i programmi Linux non sono aperti
+de Linux-programma's zijn niet open
+
+programmi Linux: {}: {}
+Linux-programma's: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Van de hoofdmonitor: de andere gebruiken hun eigen
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+sectoren van {} bytes: justOS kan op schijven met sectoren van 512 of 4096 bytes
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+sectoren van 4096 bytes: de computer kan het alleen in UEFI-modus starten, en justOS is nu vanuit de BIOS gestart
+
+justOS userà i primi {} dei {} del disco
+justOS gebruikt de eerste {} van de {} van de schijf
+
+Panoramica
+Overzicht
+
+Memoria
+Geheugen
+
+Archiviazione
+Opslag
+
+Dispositivi
+Apparaten
+
+Aggiornamenti
+Updates
+
+Sistema
+Systeem
+
+Processore
+Processor
+
+Schermo
+Beeldscherm
+
+Grafica
+Grafisch
+
+Framebuffer del firmware
+Firmware-framebuffer
+
+Nessuno
+Geen
+
+Energia
+Energie
+
+Avvio sicuro
+Secure Boot
+
+Spento
+Uit
+
+Acceso da
+Aan sinds
+
+  {}: {} liberi su {} ({})\n
+  {}: {} vrij van {} ({})\n
+
+Copiate
+Gekopieerd
+
+Copia le informazioni
+Gegevens kopiëren
+
+Scritto da zero, in Rust · © just
+Vanaf nul geschreven, in Rust · © just
+
+{} in tutto
+{} in totaal
+
+In uso
+In gebruik
+
+Quello che il sistema e le app tengono.
+Wat het systeem en de apps gebruiken.
+
+Cache dei dischi
+Schijfcache
+
+File letti di recente: si libera da sola quando serve.
+Recent gelezen bestanden: komt vanzelf vrij indien nodig.
+
+Libera
+Vrij
+
+Pronta per le app.
+Klaar voor apps.
+
+{} volumi · {} liberi su {}
+{} volumes · {} vrij van {}
+
+{} liberi su {}{}
+{} vrij van {}{}
+
+In memoria: si svuota allo spegnimento
+In geheugen: geleegd bij afsluiten
+
+{} dispositivi, tutti con un driver
+{} apparaten, allemaal met stuurprogramma
+
+Tutti
+Alle
+
+Senza driver
+Zonder stuurprogramma
+
+Tutti hanno un driver
+Alle hebben een stuurprogramma
+
+Ogni dispositivo di questo computer funziona con justOS.
+Elk apparaat in deze computer werkt met justOS.
+
+Classe
+Klasse
+
+Revisione
+Revisie
+
+Nessun driver per questo dispositivo.
+Geen stuurprogramma voor dit apparaat.
+
+gestito dal sistema
+beheerd door het systeem
+
+Non ancora controllato
+Nog niet gecontroleerd
+
+Cerca se c'è una versione nuova di justOS.
+Controleer op een nieuwe versie van justOS.
+
+justOS è aggiornato
+justOS is up-to-date
+
+La {} è l'ultima versione.
+Versie {} is de nieuwste.
+
+C'è una versione nuova
+Er is een nieuwe versie
+
+justOS {} è pronto da installare.
+justOS {} is klaar om te installeren.
+
+justOS {} è nelle release su GitHub.
+justOS {} staat bij de releases op GitHub.
+
+Scarico
+Downloaden
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} van {} ({}%)
+
+Installo
+Installeren
+
+Scrivo justOS {} accanto a questo sistema… {}%
+justOS {} naast dit systeem schrijven… {}%
+
+Pronto al riavvio
+Klaar om opnieuw op te starten
+
+justOS {} parte al prossimo riavvio.
+justOS {} start bij de volgende herstart.
+
+Non riuscito
+Mislukt
+
+Riavvia ora
+Nu herstarten
+
+Cerca aggiornamenti
+Zoek naar updates
+
+Annulla
+Annuleer
+
+Passa a
+Wissel naar
+
+Torna a
+Terug naar
+
+Le due copie di justOS
+De twee kopieën van justOS
+
+ (in prova: se non parte, si torna indietro)
+ (op proef: start hij niet, dan gaat het terug)
+
+L'altra
+De andere
+
+Al riavvio
+Bij herstart
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+Een update wordt naar de andere kopie geschreven: die in gebruik blijft zoals hij is.
+
+Modifica
+Bewerk
+
+Vista
+Weergave
+
+Info sistema
+Over deze computer
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Koppel alleen als het apparaat dezelfde code toont.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Typ de code op het apparaat en druk daar op Enter. Dit venster sluit vanzelf.
+
+Scrivi il codice che mostra il dispositivo.
+Voer de code in die het apparaat toont.
+
+Associa
+Koppel
+
+Errore
+Fout
+
+Troppo grande
+Te groot
+
+Non si divide per zero
+Delen door nul kan niet
+
+Solo interi da 0 a 40
+Alleen gehele getallen van 0 tot 40
+
+Base
+Standaard
+
+Scientifica
+Wetenschappelijk
+
+Cronologia
+Geschiedenis
+
+un clic riprende il risultato.
+klik om het resultaat te hergebruiken.
+
+Cancella la cronologia
+Geschiedenis wissen
+
+Calcolatrice
+Rekenmachine
+
+Copia il risultato
+Resultaat kopiëren
+
+Incolla
+Plak
+
+Cancella
+Wis
+
+Lunedì
+Maandag
+
+Martedì
+Dinsdag
+
+Mercoledì
+Woensdag
+
+Giovedì
+Donderdag
+
+Venerdì
+Vrijdag
+
+Sabato
+Zaterdag
+
+Domenica
+Zondag
+
+Blu
+Blauw
+
+Verde
+Groen
+
+Arancio
+Oranje
+
+Viola
+Paars
+
+Rosso
+Rood
+
+Giallo
+Geel
+
+Tutto il giorno
+Hele dag
+
+Capodanno
+Nieuwjaarsdag
+
+Epifania
+Driekoningen
+
+Festa della Liberazione
+Bevrijdingsdag
+
+Festa del Lavoro
+Dag van de Arbeid
+
+Festa della Repubblica
+Dag van de Republiek
+
+Ferragosto
+Maria-Tenhemelopneming
+
+Ognissanti
+Allerheiligen
+
+Immacolata
+Onbevlekte Ontvangenis
+
+Natale
+Kerstmis
+
+Pasqua
+Pasen
+
+Lunedì dell'Angelo
+Tweede paasdag
+
+Oggi
+Vandaag
+
+Domani
+Morgen
+
+Scrivi un titolo
+Voer een titel in
+
+L'ora d'inizio non va (es. 9:30)
+De begintijd is ongeldig (bijv. 9:30)
+
+Nessun evento
+Geen afspraken
+
+Invio per aggiungerne uno
+Enter om er een toe te voegen
+
+Nuovo evento
+Nieuwe afspraak
+
+Mese
+Maand
+
+Settimana
+Week
+
+Modifica evento
+Afspraak bewerken
+
+Titolo
+Titel
+
+Giorno
+Dag
+
+A un'ora
+Op een tijdstip
+
+Dura tutto il giorno, senza un orario.
+Duurt de hele dag, zonder tijd.
+
+Dalle
+Van
+
+Colore
+Kleur
+
+Elimina
+Verwijder
+
+Salva
+Bewaar
+
+Evento
+Afspraak
+
+Vai a oggi
+Ga naar vandaag
+
+Calendario
+Agenda
+
+Fotocamera
+Camera
+
+Non salvata: {}
+Niet bewaard: {}
+
+Usare la fotocamera?
+Camera gebruiken?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+Camera gebruikt hem alleen als het venster open is.
+
+Consenti
+Sta toe
+
+Non consentire
+Sta niet toe
+
+La fotocamera non è consentita
+De camera is niet toegestaan
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Je kunt dit wijzigen in Instellingen › Privacy › Camera.
+
+Nessuna fotocamera trovata
+Geen camera gevonden
+
+La fotocamera si sta avviando…
+De camera wordt gestart…
+
+Collega una webcam USB: si accende da sola.
+Sluit een USB-webcam aan: hij gaat vanzelf aan.
+
+Sono le {}.
+Het is {}.
+
+Sveglia
+Wekker
+
+Ora del mondo
+Wereldklok
+
+Sveglie
+Wekkers
+
+Cronometro
+Stopwatch
+
+Timer
+Timer
+
+lunedì
+maandag
+
+martedì
+dinsdag
+
+mercoledì
+woensdag
+
+giovedì
+donderdag
+
+venerdì
+vrijdag
+
+sabato
+zaterdag
+
+domenica
+zondag
+
+Una volta
+Eenmalig
+
+Ogni giorno
+Elke dag
+
+Giorni feriali
+Werkdagen
+
+Fine settimana
+Weekends
+
+tra meno di un minuto
+over minder dan een minuut
+
+Il tempo è scaduto.
+De tijd is om.
+
+Nessuna città
+Geen steden
+
+1 città
+1 stad
+
+{} città
+{} steden
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+Voeg een stad toe met de knop + (of Ctrl+N).
+
+Ieri
+Gisteren
+
+Aggiungi una città
+Stad toevoegen
+
+Cerca una città
+Zoek een stad
+
+Nessuna città trovata
+Geen steden gevonden
+
+La prossima suona alle {}, {}
+De volgende gaat af om {}, {}
+
+Nessuna sveglia
+Geen wekkers
+
+Nessuna sveglia attiva
+Geen wekkers aan
+
+Aggiungine una con il tasto + (o Ctrl+N).
+Voeg er een toe met de knop + (of Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Wekkers gaan af zolang Klok open is, ook geminimaliseerd.
+
+Modifica sveglia
+Wekker bewerken
+
+Nuova sveglia
+Nieuwe wekker
+
+Ora non valida
+Ongeldige tijd
+
+Ora
+Tijd
+
+Nome
+Naam
+
+Ripeti
+Herhaal
+
+Ferma
+Stop
+
+In corso
+Loopt
+
+Premi Spazio per partire
+Druk op de spatiebalk om te starten
+
+Fermo
+Gestopt
+
+Giro
+Ronde
+
+Azzera
+Herstel
+
+Stop
+Stop
+
+Avvia
+Start
+
+Tempo del giro
+Rondetijd
+
+Totale
+Totaal
+
+Il tempo è scaduto
+De tijd is om
+
+In pausa
+Gepauzeerd
+
+Pausa
+Pauze
+
+Riprendi
+Hervat
+
+Non valido: prova 7:30 o 90
+Ongeldig: probeer 7:30 of 90
+
+File
+Bestand
+
+Aggiungi una città o una sveglia
+Stad of wekker toevoegen
+
+Orologio
+Klok
+
+Spento: i telefoni non trovano questo computer
+Uit: telefoons kunnen deze computer niet vinden
+
+Codice per abbinare {}
+Code om {} te koppelen
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Open JustOS Link op je telefoon, op hetzelfde Wi-Fi-netwerk, en tik op deze computer.
+
+Accendi Link per collegare un telefono.
+Zet Link aan om een telefoon te koppelen.
+
+ · guarda lo schermo
+ · kijk naar het scherm
+
+Invia file
+Bestand sturen
+
+Squilla
+Laat rinkelen
+
+{} {} · {} di {}
+{} {} · {} van {}
+
+Invio
+Verzenden
+
+Ricezione
+Ontvangen
+
+Dimentica
+Vergeet
+
+L'app per Android: justos.dev/link
+De Android-app: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+In een browser: http://{}:{} · app: justos.dev/link
+
+telefono non connesso
+telefoon niet verbonden
+
+percorso non valido
+ongeldig pad
+
+file non trovato
+bestand niet gevonden
+
+{} è connesso
+{} is verbonden
+
+Codice per {}: {}
+Code voor {}: {}
+
+{} non inviato
+{} niet verzonden
+
+{} non trovato
+{} niet gevonden
+
+ci mette troppo
+het duurt te lang
+
+non riesco a preparare la cartella di lavoro
+kan de werkmap niet voorbereiden
+
+dpkg non c'è in questo sistema
+dpkg staat niet op dit systeem
+
+dpkg non parte: {}
+dpkg start niet: {}
+
+{}: non è una cartella dello store
+{}: geen store-map
+
+non riesco a estrarre l'archivio: {}
+kan het archief niet uitpakken: {}
+
+non riesco a togliere {}: {}
+kan {} niet verwijderen: {}
+
+Non riesco a leggere il pacchetto: {}.
+Kan het pakket niet lezen: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+Het bestand is geen geldig Debian-pakket of het is beschadigd.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Dit pakket is voor 32-bits programma's (i386): justOS installeert alleen amd64- of “all”-pakketten.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Dit pakket is voor een ander soort processor ({}): justOS installeert alleen amd64- of “all”-pakketten.
+
+nome di pacchetto non valido
+ongeldige pakketnaam
+
+«{}» fa parte del sistema: non si toglie
+“{}” hoort bij het systeem: het kan niet worden verwijderd
+
+«{}» non è installato
+“{}” is niet geïnstalleerd
+
+un'altra installazione è in corso
+er loopt een andere installatie
+
+dpkg è finito con {}: {}
+dpkg eindigde met {}: {}
+
+Si scarica dall'archivio di Debian: {}
+Gedownload uit het Debian-archief: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+Heeft ook 1 pakket nodig, {} te downloaden
+
+Servono anche {} pacchetti, {} da scaricare
+Heeft ook {} pakketten nodig, {} te downloaden
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+De live-cd heeft te weinig ruimte (ongeveer {} vrij nodig): installeer justOS op een schijf om programma's toe te voegen.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Niet genoeg ruimte: ongeveer {} vrij nodig.
+
+«{}» è già installato, nella versione più recente ({})
+“{}” is al geïnstalleerd, in de nieuwste versie ({})
+
+non riesco a creare la cartella dei pacchetti
+kan de pakkettenmap niet maken
+
+Scarico {} ({} di {})…
+{} downloaden ({} van {})…
+
+Non riesco ad avviare l'installazione: {}.
+Kan de installatie niet starten: {}.
+
+Copio i file…
+Bestanden kopiëren…
+
+Un'altra installazione è in corso: aspetta che finisca.
+Er loopt een andere installatie: wacht tot die klaar is.
+
+Lo scaricamento non è riuscito: {}.
+Het downloaden is mislukt: {}.
+
+«{}» non risulta installato dopo dpkg.
+“{}” staat na dpkg niet als geïnstalleerd vermeld.
+
+Fatto
+Gereed
+
+non trovo il file
+kan het bestand niet vinden
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+kan het pakket niet naar het systeem kopiëren (geen ruimte meer?)
+
+Scarico l'indice di {}: {} di {}
+Index van {} downloaden: {} van {}
+
+Leggo l'indice dei pacchetti…
+Pakketindex lezen…
+
+un altro pacchetto
+een ander pakket
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+Een bestand van dit pakket ({}) is al van “{}”: ik overschrijf het niet.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Kan het niet installeren: het hangt af van {}, die niet in dit systeem passen.
+
+Non va d'accordo con «{}», che è già installato.
+Het botst met “{}”, dat al geïnstalleerd is.
+
+Lo spazio è finito durante l'installazione.
+Tijdens de installatie raakte de ruimte op.
+
+Il pacchetto è per un altro tipo di processore.
+Het pakket is voor een ander soort processor.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Een stap van de installatie (een script van het pakket) is mislukt.
+
+L'installazione non è riuscita.
+De installatie is mislukt.
+
+«{}» è installato
+“{}” is geïnstalleerd
+
+Lo trovi nel launcher.
+Je vindt het in de launcher.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Het heeft geen venster: gebruik het vanuit de Terminal, met de opdracht “{}”.
+
+Non ha una finestra né un comando da avviare.
+Het heeft geen venster en geen opdracht om te starten.
+
+«{}» è installato: lo trovi nel launcher.
+“{}” is geïnstalleerd: je vindt het in de launcher.
+
+«{}» è installato. {}
+“{}” is geïnstalleerd. {}
+
+Reinstalla
+Installeer opnieuw
+
+Aggiorna
+Werk bij
+
+Installa
+Installeer
+
+Chiudi
+Sluit
+
+Apri
+Open
+
+È già installato, nella stessa versione.
+Het is al geïnstalleerd, in dezelfde versie.
+
+Ora c'è la versione {}: verrà sostituita.
+Versie {} is nu geïnstalleerd: die wordt vervangen.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Uit het Debian-archief: ondertekende index, gecontroleerde bestanden.
+
+Installazione di «{}»
+“{}” installeren
+
+Installazione
+Installatie
+
+Leggo il pacchetto…
+Pakket lezen…
+
+Cerco quello che gli serve…
+Zoeken wat het nodig heeft…
+
+«{}» non si installa
+“{}” kan niet worden geïnstalleerd
+
+Non posso aprire il pacchetto
+Kan het pakket niet openen
+
+Un momento.
+Een ogenblik.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Er ontbreken benodigde pakketten: ze worden in het Debian-archief gezocht.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+de index van {} heeft geen geldige handtekening van zijn sleutel: niet gebruikt
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+de index van {} heeft geen geldige Debian-handtekening: niet gebruikt
+
+l'indice di {} non è firmato: non lo uso
+de index van {} is niet ondertekend: niet gebruikt
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+de index van {} is verlopen (of de klok loopt voor)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+de pakketindex van {} komt niet overeen met de ondertekende
+
+l'indice di {} è danneggiato
+de index van {} is beschadigd
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+de sleutels van het Debian-archief ontbreken (debian-archive-keyring): kan niet controleren wat ik download
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+“{}” heeft “{}” nodig, dat niet op het systeem en niet in het Debian-archief staat.
+
+, che è installato
+, dat geïnstalleerd is
+
+non va d'accordo con
+botst met
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+“{}” {} “{}”{}: ik verwijder geen pakketten om er plaats voor te maken.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+Er is een nieuwere versie van “{}” nodig, maar “{}” heeft de geïnstalleerde nodig ({}).
+
+«{}» è per un altro tipo di processore ({}).
+“{}” is voor een ander soort processor ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+“{}” is een virtueel pakket: meerdere pakketten leveren het, kies er een
+
+«{}» non c'è nell'archivio di Debian
+“{}” staat niet in het Debian-archief
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+de index geeft geen SHA-256-som voor “{}”: niet gedownload
+
+«{}» scaricato non corrisponde all'indice firmato
+de gedownloade “{}” komt niet overeen met de ondertekende index
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+kan de gedownloade pakketten niet bewaren (geen ruimte meer?)
+
+Immagini
+Afbeeldingen
+
+Anteprima
+Voorvertoning
+
+Pagine web
+Webpagina's
+
+Editor di testo
+Teksteditor
+
+Apri con Anteprima
+Open met Voorvertoning
+
+Apri con Paint
+Open met Paint
+
+Apri con Editor di testo
+Open met Teksteditor
+
+Virtuale
+Virtueel
+
+Nessuna
+Geen
+
+Gestione disco
+Schijfbeheer
+
+Dischi
+Schijven
+
+Nessun disco
+Geen schijven
+
+{} · {} · liberi {} su {}
+{} · {} · {} vrij van {}
+
+Espelli
+Uitwerpen
+
+Sconosciuta
+Onbekend
+
+{} · non montata
+{} · niet aangekoppeld
+
+{}: non espulso ({})
+{}: niet uitgeworpen ({})
+
+Faccine
+Smileys
+
+Persone
+Mensen
+
+Cuori
+Harten
+
+Natura
+Natuur
+
+Cibo
+Eten
+
+Attività
+Activiteiten
+
+Viaggi
+Reizen
+
+Oggetti
+Voorwerpen
+
+Simboli
+Symbolen
+
+Le emoji che scegli compaiono qui
+Gekozen emoji verschijnen hier
+
+Niente negli appunti
+Niets op het klembord
+
+Quello che copi resta qui finché non spegni
+Wat je kopieert blijft hier tot je afsluit
+
+Emoji e appunti
+Emoji en klembord
+
+Appunti
+Klembord
+
+Cancella tutto
+Wis alles
+
+Home
+Home
+
+Scrivania
+Bureaublad
+
+Documenti
+Documenten
+
+Scaricati
+Downloads
+
+Musica
+Muziek
+
+Video
+Video's
+
+Cestino
+Prullenbak
+
+Immagine
+Afbeelding
+
+Documento di testo
+Tekstdocument
+
+Archivio
+Archief
+
+Codice sorgente
+Broncode
+
+Applicazione
+Toepassing
+
+Cartella
+Map
+
+Non si può spostare nel Cestino: {}
+Kan niet naar de prullenbak verplaatsen: {}
+
+Non si può eliminare: {}
+Kan niet verwijderen: {}
+
+Nuova cartella
+Nieuwe map
+
+Nuova cartella {}
+Nieuwe map {}
+
+Non si può creare: {}
+Kan niet maken: {}
+
+Il file è vuoto
+Het bestand is leeg
+
+Ovunque
+Overal
+
+Nessun risultato
+Geen resultaten
+
+Cerca nei file
+Bestanden zoeken
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+Op naam, ook alleen de initialen of met een typfout. Tussen aanhalingstekens de exacte woorden. Tekstbestanden ook op inhoud.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Niets heet zo of vermeldt het, op geen enkele schijf.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+Niets in “{}” heet zo of vermeldt het. Probeer Overal te zoeken.
+
+Progetti
+Projecten
+
+Nuova scheda
+Nieuw tabblad
+
+Chiudi la scheda
+Tabblad sluiten
+
+Rinomina
+Wijzig naam
+
+Sposta nel cestino
+Naar prullenbak
+
+Seleziona tutto
+Selecteer alles
+
+Cerca
+Zoek
+
+Vai
+Ga
+
+Cartella superiore
+Bovenliggende map
+
+Scheda successiva
+Volgend tabblad
+
+Risorse
+Locaties
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+Wat je verwijdert blijft hier tot je de prullenbak leegt.
+
+Il cestino è vuoto
+De prullenbak is leeg
+
+Trascina qui i file da copiare.
+Sleep bestanden hierheen om ze te kopiëren.
+
+La cartella è vuota
+De map is leeg
+
+Elimina definitivamente
+Verwijder definitief
+
+Sposta nel Cestino
+Naar prullenbak
+
+Apri in una nuova scheda
+Open in nieuw tabblad
+
+Mostra nella cartella
+Toon in map
+
+Svuota il Cestino
+Prullenbak legen
+
+Tutti i tipi
+Alle typen
+
+Cartelle
+Mappen
+
+Archivi
+Archieven
+
+Codice
+Code
+
+Processi
+Processen
+
+Rete
+Netwerk
+
+Disco
+Schijf
+
+App
+Apps
+
+Programmi
+Programma's
+
+Termina
+Beëindig
+
+ (nel dock)
+ (in het Dock)
+
+Niente si chiama «{}».
+Niets heet “{}”.
+
+Nessun processo
+Geen processen
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · Geheugen {} van {} · Netwerk {}/s · Schijf {}/s · {} u {} min aan
+
+Utilizzo
+Gebruik
+
+Del sistema
+Systeem
+
+Cambi di contesto
+Contextwisselingen
+
+Dei programmi
+Programma's
+
+Di justOS
+justOS
+
+Ne usa di più
+Gebruikt het meest
+
+Nessuna scheda di rete
+Geen netwerkadapters
+
+1 scheda di rete
+1 netwerkadapter
+
+{} schede di rete
+{} netwerkadapters
+
+Ricevuti
+Ontvangen
+
+Inviati
+Verzonden
+
+Stato
+Status
+
+Connessa
+Verbonden
+
+Non connessa
+Niet verbonden
+
+Indirizzo fisico
+Fysiek adres
+
+Letti
+Gelezen
+
+Scritti
+Geschreven
+
+Lettura
+Lezen
+
+Scrittura
+Schrijven
+
+Cache
+Cache
+
+Spazio in tutto
+Totale ruimte
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+Het programma sluit meteen: niet-bewaarde gegevens gaan verloren.
+
+Processo
+Proces
+
+Passa all'app
+Ga naar app
+
+Chiudi la finestra
+Venster sluiten
+
+Termina il programma
+Programma beëindigen
+
+Nascondi i thread
+Threads verbergen
+
+Mostra i thread
+Threads tonen
+
+La mia musica
+Mijn muziek
+
+Suoni di justOS
+justOS-geluiden
+
+Tutti i brani
+Alle nummers
+
+Preferiti
+Favorieten
+
+Nessuna scheda audio: collegane una per ascoltare
+Geen geluidskaart: sluit er een aan om te luisteren
+
+Libreria
+Bibliotheek
+
+In riproduzione
+Speelt nu
+
+Riproduci
+Speel af
+
+Casuale
+Willekeurig
+
+Cerca un brano
+Zoek een nummer
+
+Nessun brano
+Geen nummers
+
+Nessun preferito
+Geen favorieten
+
+Premi il cuore accanto a un brano (o L).
+Klik op het hartje naast een nummer (of L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Zet je MP3-, FLAC- of WAV-bestanden in de map Muziek.
+
+Scegli un brano
+Kies een nummer
+
+Controlli
+Bediening
+
+Riproduci o metti in pausa
+Afspelen of pauzeren
+
+Brano successivo
+Volgend nummer
+
+Brano precedente
+Vorig nummer
+
+Avanti di 10 secondi
+10 seconden vooruit
+
+Indietro di 10 secondi
+10 seconden terug
+
+Alza il volume
+Volume omhoog
+
+Abbassa il volume
+Volume omlaag
+
+Brano
+Nummer
+
+Aggiungi ai preferiti
+Aan favorieten toevoegen
+
+Nuova nota
+Nieuwe notitie
+
+Nessun altro testo
+Geen verdere tekst
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Welkom bij Notities\n\nSchrijf hier je ideeën: de eerste regel wordt de titel en alles wordt vanzelf bewaard.\n\nEnkele sneltoetsen:\n• Ctrl+N nieuwe notitie\n• Ctrl+F alle notities doorzoeken\n• Ctrl+L maakt een lijst met opsommingstekens\n• Ctrl+P zet de notitie bovenaan vast\n
+
+Scrivi una nota…
+Schrijf een notitie…
+
+Fissate
+Vastgezet
+
+Prima
+Eerder
+
+Nota
+Notitie
+
+Cerca nelle note
+Notities doorzoeken
+
+Nessuna nota
+Geen notities
+
+Premi Nuova nota per cominciare.
+Druk op Nieuwe notitie om te beginnen.
+
+Nessuna nota aperta
+Geen notitie geopend
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Kies er links een, of typ gewoon: de notitie wordt vanzelf gemaakt.
+
+Nota fissata
+Vastgezette notitie
+
+Ultima modifica
+Laatst bewerkt
+
+Salvata
+Bewaard
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+De notitie gaat naar de prullenbak: je kunt haar daaruit nog terugzetten.
+
+Fissa in alto
+Bovenaan vastzetten
+
+Elimina la nota
+Notitie verwijderen
+
+Taglia
+Knip
+
+Copia
+Kopieer
+
+Elenco puntato
+Opsommingslijst
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Potlood
+
+Pennello
+Penseel
+
+Evidenziatore
+Markeerstift
+
+Gomma
+Gum
+
+Riempimento
+Vullen
+
+Linea
+Lijn
+
+Rettangolo
+Rechthoek
+
+Ellisse
+Ellips
+
+Contagocce
+Pipet
+
+Impossibile aprire l'immagine
+Kan de afbeelding niet openen
+
+Non salvato: {}
+Niet bewaard: {}
+
+Senza titolo
+Naamloos
+
+Nuovo
+Nieuw
+
+Apri…
+Open…
+
+Salva con nome…
+Bewaar als…
+
+Tutte le foto
+Alle foto's
+
+Preferite
+Favorieten
+
+Le mie immagini
+Mijn afbeeldingen
+
+Sfondi
+Achtergronden
+
+È lo sfondo ora
+Nu is dit de achtergrond
+
+Sfondo
+Achtergrond
+
+Piccole
+Klein
+
+Medie
+Middel
+
+Grandi
+Groot
+
+Nessuna preferita
+Geen favorieten
+
+Apri una foto e premi il cuore (o F).
+Open een foto en klik op het hartje (of F).
+
+Nessuno sfondo
+Geen achtergronden
+
+Gli sfondi di sistema non ci sono.
+De systeemachtergronden ontbreken.
+
+Nessuna foto
+Geen foto's
+
+{} di {}
+{} van {}
+
+Immagine non leggibile
+Onleesbare afbeelding
+
+Il file è rovinato o è troppo grande.
+Het bestand is beschadigd of te groot.
+
+Tipo
+Type
+
+Pixel
+Pixels
+
+Dimensione
+Grootte
+
+Modificata
+Gewijzigd
+
+Dove
+Waar
+
+Dettagli
+Details
+
+Miniature più grandi
+Grotere miniaturen
+
+Miniature più piccole
+Kleinere miniaturen
+
+Aggiungi alle preferite
+Aan favorieten toevoegen
+
+Informazioni
+Info
+
+Chiudi la foto
+Foto sluiten
+
+Salva come
+Bewaren als
+
+Nome del file
+Bestandsnaam
+
+Nessun file
+Geen bestanden
+
+{}: salva
+{}: bewaren
+
+{}: apri
+{}: openen
+
+Mai
+Nooit
+
+Auto
+Auto
+
+Automatica
+Automatisch
+
+Non riuscito: {}
+Mislukt: {}
+
+Il tuo nome
+Je naam
+
+Nome del dispositivo
+Apparaatnaam
+
+Configurazione iniziale
+Eerste instelling
+
+Risoluzione
+Resolutie
+
+Fuso orario
+Tijdzone
+
+Indirizzo automatico
+Automatisch adres
+
+Disposizione
+Opstelling
+
+Duplica
+Dupliceren
+
+Dimensione interfaccia
+Interfacegrootte
+
+Disposizione dei tasti
+Toetsenbordindeling
+
+Generale
+Algemeen
+
+Aspetto
+Uiterlijk
+
+Suono
+Geluid
+
+Tastiera
+Toetsenbord
+
+Data e ora
+Datum en tijd
+
+Blocco e password
+Vergrendeling en wachtwoord
+
+Accessibilità
+Toegankelijkheid
+
+App predefinite
+Standaardapps
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Draadloze toetsenborden en muizen. Zoek het apparaat nadat je het in de koppelstand hebt gezet (meestal door een knop ingedrukt te houden).
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Apps hebben geen rechten tot je ze toestaat: de eerste keer dat ze er een nodig hebben, vragen ze het. Hier kun je je bedenken.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+De tijd blijft vanzelf kloppen als er een netwerk is, ook bij de zomertijd.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+Om het scherm beter te zien en justOS zonder fysiek toetsenbord te gebruiken.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+Een update wordt naar de andere kopie van justOS geschreven: die in gebruik blijft zoals ze is tot je herstart, en start de nieuwe niet, dan gaat het vanzelf terug.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+De app die elk bestandstype met een dubbelklik opent. Eenmalig: in Bestanden, rechtsklik › Openen met.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+Wachtwoorden van netwerken waarmee je verbindt blijven op deze computer, waar apps er niet bij kunnen. Zonder verbinding verbindt justOS vanzelf met het sterkste bekende netwerk.
+
+Collega
+Verbind
+
+Scollega
+Verbreek
+
+Neutro
+Neutraal
+
+Turchese
+Turkoois
+
+Arancione
+Oranje
+
+Rosa
+Roze
+
+Consentito
+Toegestaan
+
+Negato una volta: lo chiederà ancora una volta
+Eén keer geweigerd: vraagt het nog één keer
+
+Negato
+Geweigerd
+
+Non ancora chiesto: lo chiederà quando serve
+Nog niet gevraagd: vraagt het wanneer nodig
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Als deze computer er een heeft, heeft justOS er nog geen stuurprogramma voor.
+
+{} a {} · in attesa di un indirizzo
+{} naar {} · wachten op een adres
+
+Ricerca delle reti…
+Netwerken zoeken…
+
+Rete conosciuta
+Bekend netwerk
+
+Dal router: {}/{}
+Van de router: {}/{}
+
+Lo chiede al router appena c'è la rete
+Vraagt het de router zodra er netwerk is
+
+Scritto a mano qui sotto
+Hieronder handmatig ingevoerd
+
+Con il prefisso: 192.168.1.50/24
+Met het voorvoegsel: 192.168.1.50/24
+
+Il router della rete
+De router van het netwerk
+
+Vuoto: il router
+Leeg: de router
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Ongeldig adres: bijvoorbeeld 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Past niet bij het ingevoerde adres
+
+Indirizzo salvato
+Adres bewaard
+
+Come ti saluta justOS
+Hoe justOS je begroet
+
+La rifai al prossimo avvio
+Bij de volgende start opnieuw uitvoeren
+
+Versione
+Versie
+
+Tema
+Thema
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Vensters, Dock en balk. Automatisch: licht van 7 tot 19 uur
+
+Colore d'accento
+Accentkleur
+
+Pulsanti, interruttori e ciò che è selezionato
+Knoppen, schakelaars en wat geselecteerd is
+
+Barra
+Balk
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Verbergen: schuift opzij onder een venster; komt terug met de aanwijzer onderaan
+
+Dietro le finestre e nella schermata di blocco
+Achter de vensters en op het vergrendelscherm
+
+Scelta dal firmware: nessun driver video la può cambiare.
+Gekozen door de firmware: geen videostuurprogramma kan het wijzigen.
+
+Testo e finestre più grandi
+Grotere tekst en vensters
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125% vereist een scherm van minstens 1000 × 750
+
+Fluidità
+Vloeiendheid
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Maximaal aantal frames per seconde (Automatisch: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Alle tonen hetzelfde bureaublad
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Tik op een monitor om die de hoofdmonitor te maken: daar staan de klok en het Dock
+
+Il monitor a sinistra passa a destra
+De linkermonitor gaat naar rechts
+
+Tutti i monitor mostrano la stessa cosa
+Alle monitoren tonen hetzelfde
+
+Volume
+Volume
+
+Suono di prova
+Testgeluid
+
+Un breve tono al volume scelto
+Een korte toon op het gekozen volume
+
+Suono all'avvio
+Opstartgeluid
+
+Quando compare la scrivania
+Wanneer het bureaublad verschijnt
+
+Scheda audio
+Geluidskaart
+
+Volume e suoni compaiono quando ce n'è una.
+Volume en geluiden verschijnen als er een is.
+
+Questa foto non si può modificare
+Deze foto kan niet worden bewerkt
+
+Gli sfondi di sistema non si eliminano
+De systeemachtergronden kunnen niet worden verwijderd
+
+Nel Cestino
+Naar prullenbak verplaatst
+
+Copia salvata
+Kopie bewaard
+
+Libero
+Vrij
+
+Luce
+Licht
+
+Contrasto
+Contrast
+
+Calore
+Warmte
+
+Salva una copia
+Bewaar kopie
+
+manca la memoria
+niet genoeg geheugen
+
+Manca la memoria
+Niet genoeg geheugen
+
+Ruota e specchia
+Draaien en spiegelen
+
+Ritaglia
+Bijsnijden
+
+Ripristina
+Herstel
+
+la foto non si legge
+de foto kan niet worden gelezen
+
+la foto è cambiata nel frattempo
+de foto is intussen veranderd
+
+modificata
+bewerkt
+
+Riduci movimento
+Beweging verminderen
+
+Finestre e barra cambiano subito, senza animazioni
+Vensters en balk veranderen direct, zonder animaties
+
+Contrasto elevato
+Hoog contrast
+
+Finestre opache, testo e bordi più netti
+Ondoorzichtige vensters, scherpere tekst en randen
+
+Segue il puntatore. Anche con Just + e Just -
+Volgt de aanwijzer. Ook met Just + en Just -
+
+Scrivi con il mouse o con il tocco
+Typ met de muis of door aanraking
+
+Cerca se c'è una versione nuova di justOS
+Controleer op een nieuwe versie van justOS
+
+Chiedo l'ultima versione
+De nieuwste versie opvragen
+
+La {} è l'ultima versione
+Versie {} is de nieuwste
+
+justOS {} è pronto da installare
+justOS {} is klaar om te installeren
+
+justOS {} è nelle release su GitHub
+justOS {} staat bij de releases op GitHub
+
+{}%, accanto a questo sistema
+{}%, naast dit systeem
+
+justOS {} parte al prossimo riavvio
+justOS {} start bij de volgende herstart
+
+Le app del Negozio sono aggiornate
+Store-apps zijn up-to-date
+
+1 app da aggiornare
+1 app bij te werken
+
+{} app da aggiornare
+{} apps bij te werken
+
+Copia in uso
+Kopie in gebruik
+
+Quella che parte adesso
+Die nu start
+
+L'altra copia
+De andere kopie
+
+Per tornare indietro: Info sistema › Aggiornamenti
+Teruggaan: Over deze computer › Updates
+
+Firefox si installa dal Negozio
+Firefox installeer je via de Store
+
+Si aprono con un doppio clic in File
+Openen met een dubbelklik in Bestanden
+
+Le lettere e i simboli dei tasti
+De letters en symbolen van de toetsen
+
+Presa dalla rete
+Van het netwerk
+
+Dalla rete, appena c'è la connessione
+Van het netwerk, zodra er verbinding is
+
+Dall'orologio del computer
+Van de computerklok
+
+Ora automatica
+Tijd automatisch instellen
+
+Con l'ora legale dove c'è
+Met zomertijd waar die geldt
+
+Orologio del computer in UTC
+Computerklok in UTC
+
+Lascialo spento se sul computer c'è anche Windows
+Laat uit als Windows ook op deze computer staat
+
+Chiesta per sbloccare il computer
+Gevraagd om de computer te ontgrendelen
+
+Nessuna: il computer si sblocca senza
+Geen: de computer ontgrendelt zonder
+
+Blocca dopo
+Vergrendel na
+
+Senza usare il computer
+Zonder de computer te gebruiken
+
+Compare qui quando justOS ne trova uno.
+Verschijnt hier als justOS er een vindt.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+Enkele seconden: toetsenborden, muizen en andere apparaten in de buurt
+
+Cerca dispositivi
+Zoek apparaten
+
+non associato
+niet gekoppeld
+
+Nessuna app ha ancora chiesto qualcosa.
+Nog geen app heeft iets gevraagd.
+
+Quando un'app lo chiederà, la troverai qui.
+Vraagt een app erom, dan vind je hem hier.
+
+Tutti i permessi
+Alle rechten
+
+Nessuna app l'ha chiesto
+Geen app heeft erom gevraagd
+
+{} app, non ancora chiesto
+{} apps, nog niet gevraagd
+
+Scuro
+Donker
+
+Chiaro
+Licht
+
+Automatico
+Automatisch
+
+Sempre visibile
+Altijd zichtbaar
+
+Si nasconde
+Verbergen
+
+Spenta
+Uit
+
+Prova
+Test
+
+Chiedi di nuovo
+Vraag opnieuw
+
+Indietro
+Terug
+
+Apri il Negozio
+Open de Store
+
+Scambia
+Wissel
+
+Disconnetti
+Verbreek
+
+Connetti
+Verbind
+
+Risultati per “{}”
+Resultaten voor “{}”
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Apps die mogen vragen om {}. Uit: geweigerd, zonder verdere vragen.
+
+Imposta
+Stel in
+
+Nuova password
+Nieuw wachtwoord
+
+Togli
+Verwijder
+
+Usa
+Gebruik
+
+Password della rete
+Netwerkwachtwoord
+
+Principale
+Primair
+
+Non si può cambiare ora
+Kan nu niet worden gewijzigd
+
+Password tolta
+Wachtwoord verwijderd
+
+Password impostata
+Wachtwoord ingesteld
+
+Nome salvato
+Naam bewaard
+
+Al prossimo avvio
+Bij volgende start
+
+Monitor principale cambiato
+Hoofdmonitor gewijzigd
+
+Monitor scambiati
+Monitoren gewisseld
+
+Monitor affiancati
+Monitoren naast elkaar
+
+Monitor duplicati
+Monitoren gedupliceerd
+
+Risoluzione non disponibile
+Resolutie niet beschikbaar
+
+Dimensione non disponibile
+Grootte niet beschikbaar
+
+Di nuovo dal router
+Weer van de router
+
+Fuso orario cambiato
+Tijdzone gewijzigd
+
+Tastiera cambiata
+Toetsenbord gewijzigd
+
+Bluetooth spento
+Bluetooth uit
+
+Bluetooth acceso
+Bluetooth aan
+
+Nessun dispositivo trovato
+Geen apparaten gevonden
+
+Trovato un dispositivo
+Apparaat gevonden
+
+Associato e collegato
+Gekoppeld en verbonden
+
+Collegato
+Verbonden
+
+Scollegato
+Verbinding verbroken
+
+Dimenticato: per usarlo di nuovo va associato
+Vergeten: koppel opnieuw om te gebruiken
+
+Sezione precedente
+Vorige sectie
+
+Sezione successiva
+Volgende sectie
+
+Risoluzione dello schermo
+Schermresolutie
+
+Blocco automatico
+Automatisch vergrendelen
+
+Processi e uso del processore
+Processen en processorgebruik
+
+App e aggiornamenti
+Apps en updates
+
+File eliminati
+Verwijderde bestanden
+
+Calcolo
+Berekening
+
+Invio per copiarlo
+Enter om te kopiëren
+
+App di justOS
+justOS-apps
+
+Inizio
+Home
+
+Contenuto
+Inhoud
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+De microfoon is niet toegestaan: wijzig dit in Instellingen › Privacy
+
+Nessun microfono collegato: si registra silenzio
+Geen microfoon aangesloten: er wordt stilte opgenomen
+
+Non si sente: {}
+Kan niet afspelen: {}
+
+Impossibile leggere la registrazione
+Kan de opname niet lezen
+
+Registrazioni
+Opnamen
+
+Nessuna registrazione
+Geen opnamen
+
+Premi il tasto rosso per cominciare.
+Druk op de rode knop om te beginnen.
+
+Usare il microfono?
+Microfoon gebruiken?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+Geluidsrecorder neemt alleen op zolang je op de knop drukt.
+
+Interrompi
+Stop
+
+Registra
+Neem op
+
+Senza il microfono non si registra
+Kan niet opnemen zonder microfoon
+
+Programmati
+Gepland
+
+Contrassegnati
+Gemarkeerd
+
+Completati
+Voltooid
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Probeer de justOS-apps\nKies een achtergrond in Instellingen\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Probeer de justOS-apps\nKies een achtergrond in Instellingen\n[x] justOS starten\n
+
+Le mie liste
+Mijn lijsten
+
+Nome della lista
+Lijstnaam
+
+Nuova lista
+Nieuwe lijst
+
+Niente da fare
+Niets te doen
+
+1 da fare
+1 te doen
+
+{} da fare
+{} te doen
+
+Nuovo promemoria (Invio per aggiungerlo)
+Nieuwe herinnering (Enter om toe te voegen)
+
+Nessuno completato
+Niets voltooid
+
+Quello che spunti finisce qui.
+Wat je afvinkt komt hier terecht.
+
+Niente per oggi
+Niets voor vandaag
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+Herinneringen voor vandaag (of eerder) staan hier.
+
+Niente in programma
+Niets gepland
+
+Dai un giorno a un promemoria: compare qui.
+Geef een herinnering een dag: dan verschijnt ze hier.
+
+Nessun contrassegno
+Niets gemarkeerd
+
+Contrassegna un promemoria con F.
+Markeer een herinnering met F.
+
+Niente da fare. Ottimo!
+Niets te doen. Top!
+
+Scrivi sopra per aggiungere un promemoria.
+Typ hierboven om een herinnering toe te voegen.
+
+Nuovo promemoria
+Nieuwe herinnering
+
+Contrassegna
+Markeer
+
+Scadenza
+Vervaldatum
+
+Tra una settimana
+Over een week
+
+Scopri
+Ontdek
+
+Installate
+Geïnstalleerd
+
+Tutte
+Alle
+
+Risultati
+Resultaten
+
+In evidenza
+Uitgelicht
+
+Tutte le app
+Alle apps
+
+Nessuna app installata dal Negozio
+Geen apps uit de Store geïnstalleerd
+
+Nessuna app
+Geen apps
+
+Cerca «{}» su GitHub
+Zoek “{}” op GitHub
+
+Aggiorno il catalogo…
+Catalogus bijwerken…
+
+Ottieni
+Download
+
+La trovi tra le applicazioni.
+Je vindt hem bij de programma's.
+
+Si usa nel Terminale.
+Wordt in de Terminal gebruikt.
+
+Installazione non riuscita: {}
+Installatie mislukt: {}
+
+Serve una connessione a internet.
+Er is een internetverbinding nodig.
+
+Controlla ora
+Controleer nu
+
+Aggiorna tutte
+Werk alle bij
+
+Aggiorna le app automaticamente
+Apps automatisch bijwerken
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+Elke zes uur; een geopende app wordt bijgewerkt als je hem sluit
+
+Le tue app sono aggiornate
+Je apps zijn up-to-date
+
+Chiede anche: {}
+Vraagt ook: {}
+
+Si installa quando chiudi l'app
+Installeert als je de app sluit
+
+Scaricato
+Gedownload
+
+Aggiornata
+Bijgewerkt
+
+Puoi installarla di nuovo quando vuoi.
+Je kunt hem altijd opnieuw installeren.
+
+Non si è potuta rimuovere: {}
+Kan niet verwijderen: {}
+
+Cerco su GitHub…
+GitHub doorzoeken…
+
+GitHub non risponde
+GitHub reageert niet
+
+«{}» su GitHub
+“{}” op GitHub
+
+Nessun progetto trovato
+Geen projecten gevonden
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+Geen versie voor justOS (statisch Linux, Windows x64 of Android) in deze release.
+
+app per justOS
+app voor justOS
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+GitHub-apps worden niet door justOS gecontroleerd: installeer alleen projecten die je vertrouwt.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Plak de link van een project: justOS vindt de juiste versie en vraagt of je die wilt installeren.
+
+Incolla un link con Ctrl+V
+Plak een link met Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+De releasebestanden moeten (statische) Linux-programma's, Windows x64-programma's of Android-apps bevatten.
+
+Questo non sembra un link di GitHub
+Dit lijkt geen GitHub-link
+
+Un link è fatto così: github.com/autore/progetto
+Een link ziet er zo uit: github.com/auteur/project
+
+Cerco una versione di {} per justOS…
+Zoeken naar een versie van {} voor justOS…
+
+{} non ha ancora pubblicato release.
+{} heeft nog geen releases gepubliceerd.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+Geen release van {} (de nieuwste is {}) heeft een programma voor statisch Linux, Windows x64 of Android.
+
+Nessuna versione per justOS
+Geen versie voor justOS
+
+Nessuna descrizione
+Geen beschrijving
+
+{} · app per justOS
+{} · app voor justOS
+
+È installata.
+Geïnstalleerd.
+
+La sto installando…
+Bezig met installeren…
+
+Altri file di questa versione
+Andere bestanden van deze versie
+
+Rimuovi
+Verwijder
+
+{} · {} di {}
+{} · {} van {}
+
+Ultima
+Nieuwste
+
+Provenienza
+Herkomst
+
+Fonte
+Bron
+
+Licenza
+Licentie
+
+Novità
+Wat is nieuw
+
+Descrizione
+Beschrijving
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nRechten: hij kan vragen om {}. Jij beslist de eerste keer, en je kunt het wijzigen in Instellingen, onder Appprivacy.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nVersie {} is beschikbaar (je hebt {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nWordt in de Terminal gebruikt met de opdracht “{}”.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nHet is een Windows-programma: justOS start het met winrun, dat een deel van de Windows-functies kent.
+
+Controlla gli aggiornamenti
+Controleer op updates
+
+Categorie
+Categorieën
+
+Cerca app
+Zoek apps
+
+il catalogo non è disponibile ({})
+de catalogus is niet beschikbaar ({})
+
+il catalogo è danneggiato
+de catalogus is beschadigd
+
+il catalogo è vuoto
+de catalogus is leeg
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub vraagt even te wachten voor je opnieuw zoekt
+
+GitHub ha mandato una risposta illeggibile
+GitHub stuurde een onleesbaar antwoord
+
+la firma dell'indice è illeggibile
+de handtekening van de index is onleesbaar
+
+la firma dell'indice non è valida
+de handtekening van de index is ongeldig
+
+l'indice è illeggibile
+de index is onleesbaar
+
+l'indice ({}) è più vecchio di uno già visto ({})
+de index ({}) is ouder dan een al eerder geziene ({})
+
+il file scaricato non corrisponde all'indice
+het gedownloade bestand komt niet overeen met de index
+
+l'aggiornamento non è scaricato
+de update is niet gedownload
+
+sto già controllando
+er wordt al gecontroleerd
+
+È disponibile una nuova versione di {}.
+Er is een nieuwe versie van {} beschikbaar.
+
+{} app hanno una nuova versione.
+{} apps hebben een nieuwe versie.
+
+Aggiornamenti disponibili
+Updates beschikbaar
+
+{} Apri il Negozio.
+{} Open de Store.
+
+nessun aggiornamento per questa app
+geen update voor deze app
+
+{} è aggiornata
+{} is bijgewerkt
+
+Ora c'è la versione {}.
+Versie {} is nu geïnstalleerd.
+
+Aggiornamento non riuscito
+Bijwerken mislukt
+
+solo il sistema può farlo
+alleen het systeem kan dat
+
+scaricato, aspetta il tuo consenso
+gedownload, wacht op je toestemming
+
+scaricato, si installa alla chiusura
+gedownload, installeert bij sluiten
+
+non riuscito: {}
+mislukt: {}
+
+Altro
+Overig
+
+Copiato
+Gekopieerd
+
+Schermo copiato
+Scherm gekopieerd
+
+Cerca un comando
+Zoek een opdracht
+
+Nessun comando trovato
+Geen opdrachten gevonden
+
+Pulisci
+Wis
+
+Copia tutto
+Kopieer alles
+
+Pulisci lo schermo
+Wis scherm
+
+Interrompi il comando
+Onderbreek opdracht
+
+Non si può aprire: {}
+Kan niet openen: {}
+
+File troppo grande (limite: 4 MiB)
+Bestand te groot (limiet: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+Geen tekstbestand (ongeldige UTF-8 of NUL-bytes)
+
+Niente da sostituire
+Niets te vervangen
+
+Testo più grande
+Grotere tekst
+
+Testo più piccolo
+Kleinere tekst
+
+Carattere monospaziato
+Niet-proportioneel lettertype
+
+Numeri di riga
+Regelnummers
+
+Recenti
+Recent
+
+I file che apri o salvi compaiono qui.
+Bestanden die je opent of bewaart verschijnen hier.
+
+Apri un file…
+Open een bestand…
+
+Non ancora salvato
+Nog niet bewaard
+
+Vai alla riga (1–{})
+Ga naar regel (1–{})
+
+Trova
+Zoek
+
+Sostituisci con
+Vervang door
+
+Sostituisci
+Vervang
+
+Modificato
+Bewerkt
+
+Salvato
+Bewaard
+
+Trova successivo
+Zoek volgende
+
+Vai alla riga…
+Ga naar regel…
+
+Ingrandisci il testo
+Inzoomen
+
+Riduci il testo
+Uitzoomen
+
+Dimensione normale
+Normale grootte
+
+Il file non c'è più
+Het bestand is verdwenen
+
+Il testo è stato salvato in Documenti come «{}».
+De tekst is in Documenten bewaard als “{}”.
+
+ · {} di {}
+ · {} van {}
+
+Adatta
+Passend
+
+Il file è rovinato o in un formato che justOS non legge.
+Het bestand is beschadigd of heeft een indeling die justOS niet kan lezen.
+
+Dimensioni
+Afmetingen
+
+Sullo schermo
+Op het scherm
+
+girata di {}°
+{}° gedraaid
+
+Peso
+Bestandsgrootte
+
+Adatta alla finestra
+Aan venster aanpassen
+
+Dimensioni reali
+Ware grootte
+
+Ingrandisci
+Inzoomen
+
+Riduci
+Uitzoomen
+
+Ruota a destra
+Rechtsom draaien
+
+Ruota a sinistra
+Linksom draaien
+
+Immagine precedente
+Vorige afbeelding
+
+Immagine successiva
+Volgende afbeelding
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Just-toets, of Just+Space om te zoeken en te openen
+
+Barra delle applicazioni
+Taakbalk
+
+Il dock in basso: le app aperte e quelle che tieni
+Het Dock onderaan: geopende apps en de apps die je houdt
+
+Esplora file (Win+E)
+Verkenner (Win+E)
+
+File, con Just+E
+Bestanden, met Just+E
+
+Pannello di controllo
+Configuratiescherm
+
+Impostazioni, con Just+,
+Instellingen, met Just+,
+
+Gestione attività, con gli stessi tasti
+Taakbeheer, met dezelfde toetsen
+
+Uguali: la finestra dopo, chiudi la finestra
+Hetzelfde: volgend venster, venster sluiten
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D toont het bureaublad, Just+L vergrendelt
+
+Visualizzazione attività (Win+Tab)
+Taakweergave (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: vensters en bureaubladen
+
+Strumento di cattura (Win+Maiusc+S)
+Knipprogramma (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; PrtSc voor het hele scherm
+
+Si aprono con un doppio clic (Wine è già dentro)
+Openen met een dubbelklik (Wine is ingebouwd)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32 en exFAT kun je lezen en schrijven
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Instellingen › Toegankelijkheid: vergrootglas, contrast, schermtoetsenbord
+
+Arrivi da Windows?
+Kom je van Windows?
+
+Ecco dove trovi quello che usavi.
+Hier vind je wat je gebruikte.
+
+Ho capito
+Begrepen
+
+non parte: {}
+start niet: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot eindigde met {}, prefix compleet: {}
+
+meno di un minuto
+minder dan een minuut
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+de camera gebruiken
+
+Microfono
+Microfoon
+
+usare il microfono
+de microfoon gebruiken
+
+Posizione
+Locatie
+
+conoscere la tua posizione
+je locatie te kennen
+
+usare la rete
+het netwerk gebruiken
+
+usare il Bluetooth
+Bluetooth gebruiken
+
+Cartella {}
+Map {}
+
+accedere al disco {}:
+toegang tot schijf {}:
+
+accedere alla cartella {}
+toegang tot de map {}
+
+Consentire a {} di {}?
+{} toestaan om {}?
+
+Potrà scattare foto e registrare video.
+Hij kan foto's maken en video opnemen.
+
+Potrà registrare l'audio.
+Hij kan audio opnemen.
+
+Potrà sapere dove si trova il computer.
+Hij kan weten waar de computer is.
+
+Potrà collegarsi a Internet.
+Hij kan verbinding maken met internet.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Hij kan Bluetooth-apparaten zoeken, koppelen en verbinden.
+
+Potrà mostrarti avvisi sulla scrivania.
+Hij kan je meldingen op het bureaublad tonen.
+
+Potrà leggere e cambiare i file che ci sono.
+Hij kan de bestanden daar lezen en wijzigen.
+
+Ho capito, cancella questo disco
+Ik begrijp het, wis deze schijf
+
+la chiavetta
+de USB-stick
+
+dal CD
+van de cd
+
+il CD
+de cd
+
+dalla scheda di memoria
+van de geheugenkaart
+
+la scheda
+de kaart
+
+da un disco esterno
+van een externe schijf
+
+il disco esterno
+de externe schijf
+
+dal disco esterno
+van de externe schijf
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox is al geïnstalleerd: vind het met Ctrl+Space, net als elke app, bestand of instelling.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space zoekt apps, bestanden en instellingen, en rekent ook.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Windows- en Linux-apps openen met een dubbelklik: Wine is al geïnstalleerd.
+
+I programmi per Linux si aprono con un doppio clic.
+Linux-programma's openen met een dubbelklik.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+justOS-updates gaan naar het tweede systeemslot: start de nieuwe versie niet, dan gaat de computer vanzelf terug naar de vorige.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+De Store heeft spellen als 2048 en Sudoku, en tools als BusyBox en Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Kies het lichte of donkere thema in Instellingen.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 toont alle vensters en virtuele bureaubladen.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L vergrendelt het scherm; PrtSc bewaart een schermafbeelding in Afbeeldingen.
+
+Manca meno di un minuto
+Minder dan een minuut te gaan
+
+Manca circa un minuto
+Ongeveer een minuut te gaan
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+De schijf “{}” is veranderd: controleer en kies hem opnieuw.
+
+Il disco «{}» non c'è più.
+De schijf “{}” is verdwenen.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+De schijf “{}” is veranderd of verdwenen: controleer en kies opnieuw.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS draait nu vanaf {}. Installeer het op een schijf van deze computer: dan start het van daar, sneller, en is {} niet meer nodig.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Het duurt een paar minuten, daarna verwijder je {} en herstart je.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+Er is een schijf van minstens {} nodig. Ik vraag het voor ik hem wis.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Kies je alleen uitproberen, dan wordt geen schijf aangeraakt.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+Vanaf de cd wordt het systeem van de cd geïnstalleerd, zonder Firefox en Wine.
+
+Scegli il disco
+Kies de schijf
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+Op schijven met vrije ruimte kun je het naast het bestaande installeren.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Alles op de gekozen schijf wordt gewist.
+
+Non trovo dischi su cui installare justOS
+Geen schijf gevonden om justOS op te installeren
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+De schijf waarvanaf justOS draait ({}) staat hier niet. Sluit een andere schijf aan: die verschijnt vanzelf.
+
+{} dischi: scorri per vederli tutti
+{} schijven: scroll om ze allemaal te zien
+
+Come installare justOS?
+Hoe justOS installeren?
+
+Sul disco «{}» · {} · {}
+Op de schijf “{}” · {} · {}
+
+Accanto a quello che c'è
+Naast wat er staat
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Niets wordt gewist: justOS komt in de {} vrije ruimte op de schijf. Bij het aanzetten kies je welk systeem start.
+
+Su tutto il disco
+Op de hele schijf
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+De schijf {}: alles wordt gewist en er komt alleen justOS op te staan.
+
+Consigliato
+Aanbevolen
+
+Cancellare questo disco?
+Deze schijf wissen?
+
+Questo disco {}.
+Deze schijf {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS komt in de {} vrije ruimte op de schijf, in een eigen partitie: wat er staat blijft onaangeroerd. Na herstart opent justOS; daarna start de computer zoals altijd, en kies je justOS in het opstartmenu (F12, F11 of Esc direct na het aanzetten).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Als je doorgaat, wordt alles op deze schijf voorgoed gewist: bestanden, foto's, programma's en andere besturingssystemen. Het kan niet worden hersteld.
+
+su «{}» · {}
+op “{}” · {}
+
+Passo {} di {}
+Stap {} van {}
+
+Lo sapevi?
+Wist je dat?
+
+Non spegnere il computer e non togliere {}.
+Zet de computer niet uit en verwijder {} niet.
+
+justOS è installato
+justOS is geïnstalleerd
+
+il disco
+de schijf
+
+Togli {} e riavvia: si aprirà justOS.
+Verwijder {} en herstart: justOS opent.
+
+Togli {} e riavvia: il computer partirà da {}.
+Verwijder {} en herstart: de computer start vanaf {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Daarna start de computer zoals altijd: kies justOS in het opstartmenu, dat meestal opent met F12, F11 of Esc direct na het aanzetten.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Als {} weer start of justOS niet wordt gevonden, kies dan {} in het opstartmenu van de computer: dat opent meestal met F12, F11 of Esc direct na het aanzetten.
+
+L'installazione non è riuscita
+De installatie is mislukt
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+Wat op de schijf stond is niet aangeraakt. Je kunt het opnieuw proberen.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+De schijf {} is deels beschreven: de oude inhoud is weg en zo start hij niet. Je kunt het opnieuw proberen.
+
+Sul disco non è stato scritto niente: è com'era prima.
+Er is niets naar de schijf geschreven: hij is zoals voorheen.
+
+Cancella e installa
+Wissen en installeren
+
+Avanti
+Volgende
+
+Prova senza installare
+Probeer zonder installeren
+
+Continua a provare
+Blijf uitproberen
+
+Preparo il disco
+Schijf voorbereiden
+
+Copio il sistema
+Systeem kopiëren
+
+Copio le applicazioni
+Programma's kopiëren
+
+Verifico la copia
+Kopie controleren
+
+Ultimi ritocchi
+Laatste afwerking
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: kan sector {} niet lezen (fout {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: kan sector {} niet schrijven (fout {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: de schijf bevestigt het schrijven niet (fout {})
+
+è vuoto
+is leeg
+
+contiene dati che justOS non riconosce
+bevat gegevens die justOS niet herkent
+
+Windows (cifrato con BitLocker)
+Windows (versleuteld met BitLocker)
+
+dati di justOS («{}»)
+justOS-gegevens (“{}”)
+
+dati che justOS non riconosce
+gegevens die justOS niet herkent
+
+contiene solo una partizione di avvio
+bevat alleen een opstartpartitie
+
+protetto da scrittura
+schrijfbeveiligd
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+sectoren van {} bytes: justOS kan nu alleen op schijven met sectoren van 512 bytes
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS gebruikt de eerste 2,2 TB van de {} van de schijf
+
+Disco senza nome
+Naamloze schijf
+
+l'immagine del sistema non ha un'intestazione valida
+de systeemimage heeft geen geldige header
+
+l'immagine del sistema è danneggiata
+de systeemimage is beschadigd
+
+manca {}, che serve all'avvio sicuro
+{} ontbreekt, nodig voor Secure Boot
+
+i caricatori del disco di avvio non sono validi
+de laders van de opstartschijf zijn ongeldig
+
+il disco di avvio non ha il caricatore BIOS di justOS
+de opstartschijf heeft de BIOS-lader van justOS niet
+
+la partizione di avvio finisce prima
+de opstartpartitie eindigt te vroeg
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{} ontbreekt: deze kopie van justOS kan zichzelf niet installeren
+
+{}: i caricatori non sono validi
+{}: de laders zijn ongeldig
+
+il caricatore UEFI non è valido
+de UEFI-lader is ongeldig
+
+un'installazione è già in corso
+er loopt al een installatie
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+op {} kan justOS niet worden geïnstalleerd (de schijf van het draaiende systeem nooit)
+
+{} non si può usare: {}
+{} kan niet worden gebruikt: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: de schijf is te klein: minstens {} nodig
+
+la partizione di avvio non ha posto
+de opstartpartitie heeft geen ruimte
+
+non riesco a staccare il volume {}: dal disco: {}
+kan volume {} niet loskoppelen: van de schijf: {}
+
+inizio del disco
+begin van de schijf
+
+il disco è troppo piccolo
+de schijf is te klein
+
+partizione di avvio
+opstartpartitie
+
+controllo della partizione di avvio
+opstartpartitie controleren
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+de teruggelezen BIOS-lader komt niet overeen: de schijf heeft problemen
+
+volume di sistema
+systeemvolume
+
+il volume scritto non si rilegge
+het geschreven volume kan niet worden teruggelezen
+
+{}: riletto non è una cartella
+{}: teruggelezen is het geen map
+
+{}: il collegamento riletto non corrisponde
+{}: de teruggelezen link komt niet overeen
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: het van de schijf teruggelezen bestand komt niet overeen: de schijf heeft problemen
+
+controllo del volume
+volume controleren
+
+il controllo del volume scritto ha trovato {} problemi
+de controle van het geschreven volume vond {} problemen
+
+non riesco ad avviare l'installazione
+kan de installatie niet starten
+
+il disco di avvio non ha la partizione EFI
+de opstartschijf heeft geen EFI-partitie
+
+la partizione EFI esce dal disco
+de EFI-partitie loopt voorbij de schijf
+
+nella partizione EFI manca {}
+{} ontbreekt in de EFI-partitie
+
+{} non è valido
+{} is ongeldig
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+de partitietabel (GPT) van de schijf is niet intact: ik raak hem niet aan
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+de GPT-reservekopie komt niet overeen: herstel die eerst met Windows (of een partitieprogramma)
+
+la GPT riletta non corrisponde: il disco ha problemi
+de teruggelezen GPT komt niet overeen: de schijf heeft problemen
+
+il disco è protetto da scrittura
+de schijf is schrijfbeveiligd
+
+il disco ha settori da {} byte
+de schijf heeft sectoren van {} bytes
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+de schijf heeft geen EFI-partitie: wat erop staat start niet in UEFI-modus
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+er is geen vrije ruimte op de schijf: maak die door een partitie te verkleinen (in Windows: Schijfbeheer, “Volume verkleinen”)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+de vrije ruimte op de schijf is {}, minstens {} nodig: maak ruimte door een partitie te verkleinen (in Windows: Schijfbeheer, “Volume verkleinen”)
+
+{} non è un disco su cui installare justOS
+op {} kan justOS niet worden geïnstalleerd
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+de bevestigingscode voor {} is niet {}: de schijf is veranderd of de code is fout
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS is in BIOS-modus gestart: herstart en kies de UEFI-vermelding van de USB-stick
+
+la partizione EFI è sparita
+de EFI-partitie is verdwenen
+
+la partizione EFI supera il limite LBA a 32 bit
+de EFI-partitie ligt voorbij de 32-bits LBA-grens
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: de EFI-partitie heeft {} vrij, ongeveer {} nodig
+
+la GPT del disco non ha più posti per una partizione
+de GPT van de schijf heeft geen plaats voor nog een partitie
+
+lo spazio libero esce dal disco
+de vrije ruimte loopt voorbij de schijf
+
+controllo della partizione EFI
+EFI-partitie controleren
+
+{} non si ritrova nella partizione EFI
+{} wordt niet teruggevonden in de EFI-partitie
+
+{}: la dimensione riletta non corrisponde
+{}: de teruggelezen grootte komt niet overeen
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+de teruggelezen UEFI-lader komt niet overeen: de schijf heeft problemen
+
+{} riletto non corrisponde: il disco ha problemi
+{} komt teruggelezen niet overeen: de schijf heeft problemen
+
+i caricatori BIOS riletti non corrispondono
+de teruggelezen BIOS-laders komen niet overeen
+
+BOOT.CTL riletto non corrisponde
+teruggelezen BOOT.CTL komt niet overeen
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+een teruggelezen systeemslot komt niet overeen: de schijf heeft problemen
+
+tabella delle partizioni
+partitietabel
+
+l'MBR riletto non corrisponde: il disco ha problemi
+de teruggelezen MBR komt niet overeen: de schijf heeft problemen
+
+voce di avvio
+opstartvermelding
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS is geïnstalleerd, maar de firmware nam de opstartvermelding niet aan ({}): start het via het opstartmenu van de computer door het bestand {} te kiezen
+
+il disco «{}» è stato scollegato durante l'installazione
+de schijf “{}” is tijdens de installatie losgekoppeld
+
+{}: non è un nome 8.3
+{}: geen 8.3-naam
+
+la partizione di avvio è piena
+de opstartpartitie is vol
+
+una partizione di avvio di {} MiB non può essere FAT16
+een opstartpartitie van {} MiB kan niet FAT16 zijn
+
+troppi file nella partizione di avvio
+te veel bestanden in de opstartpartitie
+
+la partizione di avvio non è FAT
+de opstartpartitie is geen FAT
+
+la partizione di avvio non è FAT16
+de opstartpartitie is geen FAT16
+
+la FAT della partizione di avvio gira in tondo
+de FAT van de opstartpartitie loopt in een lus
+
+la FAT della partizione di avvio è danneggiata
+de FAT van de opstartpartitie is beschadigd
+
+un file della partizione di avvio ha meno dati della sua dimensione
+een bestand in de opstartpartitie heeft minder gegevens dan zijn grootte
+
+{} non c'è nella partizione di avvio
+{} staat niet in de opstartpartitie
+
+{} è una cartella
+{} is een map
+
+{}: non è un nome breve FAT
+{}: geen korte FAT-naam
+
+la partizione EFI non è FAT32
+de EFI-partitie is geen FAT32
+
+la partizione EFI ha settori da {} byte
+de EFI-partitie heeft sectoren van {} bytes
+
+la partizione EFI ha un settore di avvio non valido
+de EFI-partitie heeft een ongeldige opstartsector
+
+la partizione EFI ha una catena di cluster che gira in tondo
+de EFI-partitie heeft een clusterketen die in een lus loopt
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+de EFI-partitie heeft niet genoeg aaneengesloten vrije ruimte
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} staat al in de EFI-partitie, maar is geen map
+
+{} c'è già nella partizione EFI
+{} staat al in de EFI-partitie
+
+la partizione EFI ha cartelle troppo annidate
+de EFI-partitie heeft te diep geneste mappen
+
+{}: errore del disco ({})
+{}: schijffout ({})
+
+non c'è il volume di sistema
+er is geen systeemvolume
+
+il disco di sistema non c'è
+de systeemschijf ontbreekt
+
+il disco di sistema non ha settori da 512 byte
+de systeemschijf heeft geen sectoren van 512 bytes
+
+il disco di sistema non ha gli slot di justOS
+de systeemschijf heeft de justOS-slots niet
+
+BOOT.CTL è danneggiato
+BOOT.CTL is beschadigd
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL komt niet overeen met de schijf
+
+questo sistema non è partito da uno slot
+dit systeem is niet vanaf een slot gestart
+
+lo slot in uso non ha un'intestazione valida
+het slot in gebruik heeft geen geldige header
+
+lo slot in uso è più grande del suo spazio
+het slot in gebruik is groter dan zijn ruimte
+
+lo slot in uso è danneggiato sul disco
+het slot in gebruik is op de schijf beschadigd
+
+sto già cambiando gli slot di sistema
+de systeemslots worden al gewijzigd
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+dit systeem is niet vanaf een slot gestart (een cd of een schijf zonder slots)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+deze versie is nog op proef: probeer het over een paar seconden opnieuw
+
+non è un'immagine di sistema di justOS
+geen justOS-systeemimage
+
+l'immagine di sistema è troncata
+de systeemimage is afgekapt
+
+l'immagine di sistema è danneggiata
+de systeemimage is beschadigd
+
+l'immagine ({}) non entra nello slot ({})
+de image ({}) past niet in het slot ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+het van de schijf teruggelezen slot komt niet overeen: de schijf heeft problemen
+
+l'intestazione dello slot non si rilegge
+de slotheader kan niet worden teruggelezen
+
+non c'è nessun cambio in attesa
+er is geen wijziging in afwachting
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+deze versie is nog op proef: werkt ze niet, dan gaat justOS vanzelf terug
+
+nell'altro slot non c'è una versione che ha funzionato
+het andere slot heeft geen versie die werkte
+
+La nuova versione non è partita: justOS è tornato alla {}.
+De nieuwe versie startte niet: justOS is teruggegaan naar {}.
+
+Scegli la tastiera
+Kies je toetsenbord
+
+Potrai cambiarla dopo nelle Impostazioni.
+Je kunt het later wijzigen in Instellingen.
+
+justOS cerca da solo la rete.
+justOS zoekt zelf het netwerk.
+
+Il tuo account
+Je account
+
+Il nome compare sulla scrivania. La password è facoltativa.
+De naam verschijnt op het bureaublad. Het wachtwoord is optioneel.
+
+Così il computer si chiama in casa e in rete.
+Zo heet de computer thuis en op het netwerk.
+
+Controlla che l'orologio sia giusto.
+Controleer of de klok juist is.
+
+Privacy e aggiornamenti
+Privacy en updates
+
+Decidi che cosa può fare da solo.
+Bepaal wat het zelf mag doen.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Thema, grootte, balk en achtergrond: later ook te wijzigen.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Koppel je telefoon: bestanden, meldingen en oproepen op de computer.
+
+Scegli i profili
+Kies profielen
+
+Anche più d'uno: i programmi si installano da soli.
+Meer dan één mag: de programma's installeren zichzelf.
+
+Aggiornamenti automatici
+Automatische updates
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Apps werken zichzelf bij, zonder elke keer te vragen.
+
+Un breve suono quando appare la scrivania.
+Een kort geluid wanneer het bureaublad verschijnt.
+
+Widget sulla scrivania
+Bureaubladwidgets
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Begroeting, agenda en systeem; schik ze via het bureaubladmenu.
+
+Password debole: più lunga è meglio
+Zwak wachtwoord: langer is beter
+
+Password discreta
+Redelijk wachtwoord
+
+Password buona
+Goed wachtwoord
+
+Nessuna risposta: il cavo è collegato?
+Geen antwoord: zit de kabel erin?
+
+Cerco la rete…
+Netwerk zoeken…
+
+Iniziamo
+Aan de slag
+
+Inizia
+Start
+
+Continua senza rete
+Doorgaan zonder netwerk
+
+Salta
+Overslaan
+
+Prepariamo il computer in pochi passi.
+Laten we de computer in enkele stappen instellen.
+
+Ci vuole meno di un minuto.
+Het duurt minder dan een minuut.
+
+Layout italiano
+Italiaanse indeling
+
+Prova a scrivere qui
+Typ hier om te testen
+
+Scrivi qualcosa
+Typ iets
+
+Ripeti la password
+Herhaal het wachtwoord
+
+Senza password: chiunque può aprire il computer.
+Zonder wachtwoord: iedereen kan de computer openen.
+
+Le password non coincidono.
+De wachtwoorden komen niet overeen.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Letters zonder accenten, cijfers en koppeltekens. De router, andere computers en Linux-programma's zien dit.
+
+Anno
+Jaar
+
+Ore
+Uren
+
+Minuti
+Minuten
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Controleer de tijd: klopt die niet, pas aan met + en -. De tijdzone wijzig je in Instellingen.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Store-apps zien alleen hun eigen map: ze vragen toestemming als ze meer nodig hebben (Instellingen, Privacy).
+
+Tutto pronto, {}!
+Alles klaar, {}!
+
+Dispositivo
+Apparaat
+
+Impostata
+Ingesteld
+
+Nessuna rete
+Geen netwerk
+
+Telefono
+Telefoon
+
+Non abbinato
+Niet gekoppeld
+
+Profili
+Profielen
+
+Normali
+Normaal
+
+Resta in basso; le finestre si fermano sopra di lei.
+Blijft onderaan; vensters stoppen erboven.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Schuift opzij onder een venster: komt terug met de aanwijzer onderaan.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+De telefoon zoekt de computer op het thuisnetwerk: sluit de kabel aan en kom dan hier terug.
+
+Scrivi questo codice su «{}»
+Voer deze code in op “{}”
+
+Così il telefono sa che è proprio questo computer.
+Zo weet de telefoon dat het echt deze computer is.
+
+File, notifiche e chiamate del telefono arrivano qui.
+Bestanden, meldingen en oproepen van de telefoon komen hier binnen.
+
+Apri JustOS Link sul telefono
+Open JustOS Link op je telefoon
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Tik op “{}” in de lijst met computers: hier verschijnt een code.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+Kan ook later, via Instellingen.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Profielen niet gevonden op de schijf: alleen het basissysteem.
+
+Sempre incluso
+Altijd inbegrepen
+
+Niente da scaricare: è già tutto sul computer.
+Niets te downloaden: alles staat al op de computer.
+
+1 programma si installerà da solo, in sottofondo.
+1 programma wordt vanzelf geïnstalleerd, op de achtergrond.
+
+{} programmi si installeranno da soli, in sottofondo.
+{} programma's worden vanzelf geïnstalleerd, op de achtergrond.
+
+{} Appena c'è la rete.
+{} Zodra er netwerk is.
+
+Manca il driver, oppure il computer non ne ha una.
+Het stuurprogramma ontbreekt, of de computer heeft er geen.
+
+Nessuna connessione
+Geen verbinding
+
+Internet funziona
+Internet werkt
+
+Rete locale soltanto
+Alleen lokaal netwerk
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Sluit een netwerkkabel aan of kies een Wi-Fi-netwerk in Instellingen.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Je kunt ook zonder netwerk doorgaan: verbind later.
+
+Configurazione
+Instellen
+
+Benvenuto
+Welkom
+
+Account
+Account
+
+Profilo
+Profiel
+
+Scrivi il tuo nome.
+Voer je naam in.
+
+Le due password non sono uguali.
+De twee wachtwoorden zijn niet gelijk.
+
+Dai un nome al computer.
+Geef de computer een naam.
+
+Profili pronti
+Profielen klaar
+
+Un programma non si è installato
+Eén programma is niet geïnstalleerd
+
+{} programmi non si sono installati
+{} programma's zijn niet geïnstalleerd
+
+Installo {} di {}
+{} van {} installeren
+
+In attesa: {} di {}
+Wachten: {} van {}
+
+manca il segno =
+het teken = ontbreekt
+
+order non è un numero
+order is geen getal
+
+nome di pacchetto non valido: {}
+ongeldige pakketnaam: {}
+
+id {} già usato
+id {} al gebruikt
+
+serve un solo profilo con required=yes
+precies één profiel met required=yes is nodig
+
+Ricerca della rete…
+Netwerk zoeken…
+
+Verifica della password…
+Wachtwoord controleren…
+
+nome di rete non valido
+ongeldige netwerknaam
+
+rete non trovata
+netwerk niet gevonden
+
+serve la password
+een wachtwoord is nodig
+
+tipo di rete non supportato
+netwerktype niet ondersteund
+
+rifiutato dal router (stato {})
+geweigerd door de router (status {})
+
+la scheda Wi-Fi si è fermata
+de Wi-Fi-kaart werkt niet meer
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi uitgezet met de toets van de computer
+
+il router non risponde
+de router reageert niet
+
+disconnesso dal router (motivo {})
+verbroken door de router (reden {})
+
+il certificato del server non è quello atteso
+het servercertificaat is niet het verwachte
+
+il server di autenticazione non risponde come dovrebbe
+de authenticatieserver reageert niet zoals het hoort
+
+un altro dispositivo audio è già collegato
+er is al een ander audioapparaat verbonden
+
+il dispositivo non riceve audio (A2DP)
+het apparaat ontvangt geen audio (A2DP)
+
+il dispositivo non apre lo stream audio
+het apparaat opent de audiostream niet
+
+il dispositivo non elenca i suoi stream (codice {})
+het apparaat geeft zijn streams niet (code {})
+
+il dispositivo non apre lo stream (codice {})
+het apparaat opent de stream niet (code {})
+
+il controller non si collega (codice {})
+de controller maakt geen verbinding (code {})
+
+il dispositivo non risponde: è acceso e vicino?
+het apparaat reageert niet: staat het aan en is het dichtbij?
+
+collegamento non riuscito (codice {})
+verbinding mislukt (code {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+sleutel geweigerd: koppel het apparaat opnieuw
+
+associazione non riuscita (codice {})
+koppelen mislukt (code {})
+
+il dispositivo si è scollegato
+het apparaat verbrak de verbinding
+
+cifratura non riuscita
+versleuteling mislukt
+
+il dispositivo non ha il servizio HID
+het apparaat heeft geen HID-service
+
+manca la mappa dei report HID
+de HID-reportmap ontbreekt
+
+mappa dei report illeggibile (codice {})
+onleesbare reportmap (code {})
+
+il dispositivo non manda input
+het apparaat stuurt geen invoer
+
+il dispositivo non apre il canale
+het apparaat opent het kanaal niet
+
+il dispositivo rifiuta il canale
+het apparaat weigert het kanaal
+
+il dispositivo non configura il canale
+het apparaat configureert het kanaal niet
+
+configurazione del canale rifiutata
+kanaalconfiguratie geweigerd
+
+il controller non accetta la ricerca
+de controller accepteert het zoeken niet
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth is bezig met een andere bewerking
+
+Bluetooth è spento
+Bluetooth staat uit
+
+indirizzo non valido
+ongeldig adres
+
+dispositivo non trovato: cercalo prima
+apparaat niet gevonden: zoek het eerst
+
+dispositivo non associato
+apparaat niet gekoppeld
+
+il dispositivo non risponde
+het apparaat reageert niet
+
+il dispositivo non vuole associarsi
+het apparaat wil niet koppelen
+
+conferma non valida
+ongeldige bevestiging
+
+il dispositivo non regge la sicurezza richiesta
+het apparaat ondersteunt de vereiste beveiliging niet
+
+il dispositivo ha già troppe associazioni
+het apparaat heeft al te veel koppelingen
+
+i numeri non coincidono
+de cijfers komen niet overeen
+
+la crittografia non funziona su questo sistema
+cryptografie werkt niet op dit systeem
+
+chiave pubblica non valida
+ongeldige openbare sleutel
+
+verifica della chiave non riuscita
+sleutelcontrole mislukt
+
+il dispositivo non dà una chiave
+het apparaat geeft geen sleutel
+
+cifratura non riuscita (codice {})
+versleuteling mislukt (code {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+geen sleutel: koppel het apparaat opnieuw
+
+Password
+Wachtwoord
+
+Router
+Router
+
+Monitor
+Monitor
+
+Privacy
+Privacy
+
+Emoji
+Emoji
+
+Bus
+Bus
+
+Audio
+Audio
+
+Thread
+Threads
+
+Shell
+Shell
+
+Link
+Link
+
+Scorciatoie da tastiera
+Sneltoetsen
+
+Mac
+Mac
+
+richiesta sconosciuta
+onbekend verzoek
+
+scarico {}%
+{}% downloaden
+
+{}: solo indirizzi http e https
+{}: alleen http- en https-adressen
+
+archivio sconosciuto
+onbekend archief
+
+nessuno stream SBC libero sul dispositivo
+geen vrije SBC-stream op het apparaat
+
+configurazione audio rifiutata (codice {})
+audioconfiguratie geweigerd (code {})
+
+collegamento audio perso
+audioverbinding verbroken
+
+Cuffie Bluetooth
+Bluetooth-koptelefoon
+
+autenticazione rifiutata (codice {})
+verificatie geweigerd (code {})
+
+tempo scaduto
+time-out
+
+cifratura rifiutata (codice {})
+versleuteling geweigerd (code {})
+
+collegamento perso
+verbinding verbroken
+
+tastiera e mouse
+toetsenbord en muis
+
+cuffie o cassa
+koptelefoon of speaker
+
+nessun adattatore Bluetooth
+geen Bluetooth-adapter
+
+risposta inattesa ({})
+onverwacht antwoord ({})
+
+codice sbagliato
+verkeerde code
+
+associazione rifiutata (codice {})
+koppelen geweigerd (code {})
+
+chiave troppo corta
+sleutel te kort
+
+associazione annullata
+koppelen geannuleerd
+
+cifratura: tempo scaduto
+versleuteling: time-out
+
+nessun telefono connesso
+geen telefoon verbonden
+
+{} inviato
+{} verzonden
+
+{} ({} libera)
+{} ({} vrij)
+
+Batteria {}%{}
+Accu {}%{}
+
+, collegata
+, op netstroom
+
+Attivo (UEFI Secure Boot)
+Aan (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nApparaat: {}\n
+
+senza driver
+zonder stuurprogramma
+
+Versione {}
+Versie {}
+
+Dispositivo: {}
+Apparaat: {}
+
+ · sola lettura
+ · alleen-lezen
+
+{} dispositivi, 1 senza driver
+{} apparaten, 1 zonder stuurprogramma
+
+{} dispositivi, {} senza driver
+{} apparaten, {} zonder stuurprogramma
+
+Nessun driver: {}
+Geen stuurprogramma: {}
+
+Driver: {}
+Stuurprogramma: {}
+
+Controllo…
+Controleren…
+
+Installa {}
+Installeer {}
+
+Scarico… {}%
+Downloaden… {}%
+
+Installo… {}%
+Installeren… {}%
+
+justOS {}, funzionante
+justOS {}, werkt
+
+Associare {}?
+{} koppelen?
+
+I calcoli fatti compaiono qui:
+Je berekeningen verschijnen hier:
+
+Aggiungi (M+)
+Optellen (M+)
+
+Sottrai (M−)
+Aftrekken (M−)
+
+Richiama (MR)
+Oproepen (MR)
+
+Santo Stefano
+Tweede kerstdag
+
+{} alle {}
+{} om {}
+
+altri {}
+nog {}
+
+stessa ora
+zelfde tijd
+
+tra {} min
+over {} min
+
+tra {} h
+over {} u
+
+tra {} h {} min
+over {} u {} min
+
+Qui · {}
+Hier · {}
+
+Posticipa ({} min)
+Snooze ({} min)
+
+Fermo · {} giri
+Gestopt · {} ronden
+
+I giri compaiono qui (L o Invio mentre corre).
+Ronden verschijnen hier (L of Enter terwijl hij loopt).
+
+Giro {}
+Ronde {}
+
+Suona alle {}:{}
+Gaat af om {}:{}
+
+Scegli quanto e premi Avvia
+Kies de duur en druk op Start
+
+Altro: 7:30, 90 o 1:15:00
+Anders: 7:30, 90 of 1:15:00
+
+nessuna rete
+geen netwerk
+
+ · batteria {}%{}
+ · accu {}%{}
+
+{} (aggiornato)
+{} (bijgewerkt)
+
+Configuro…
+Configureren…
+
+Leggo i pacchetti…
+Pakketten lezen…
+
+altri pacchetti
+andere pakketten
+
+Memoria insufficiente.
+Niet genoeg geheugen.
+
+Preparo…
+Voorbereiden…
+
+Installare «{}»?
+“{}” installeren?
+
+Versione {} · occupa {}
+Versie {} · neemt {} in
+
+Rimovibile (USB)
+Verwisselbaar (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · partities: {}
+
+{}: espulso, puoi scollegarlo
+{}: uitgeworpen, je kunt hem loskoppelen
+
+Documento PDF
+PDF-document
+
+Programma Windows
+Windows-programma
+
+Pacchetto Debian
+Debian-pakket
+
+Invio apre · Spazio chiude
+Enter opent · Spatie sluit
+
+Cerco…
+Zoeken…
+
+{} trovati…
+{} gevonden…
+
+1 risultato
+1 resultaat
+
+{} risultati
+{} resultaten
+
+1 elemento
+1 item
+
+{} elementi
+{} items
+
+Installazione finita.
+Installatie voltooid.
+
+{} app · {} programmi
+{} apps · {} programma's
+
+{} app aperte · {} programmi · {} thread
+{} geopende apps · {} programma's · {} threads
+
+1 disco
+1 schijf
+
+{} dischi
+{} schijven
+
+Terminare «{}»?
+“{}” beëindigen?
+
+1 minuto
+1 minuut
+
+{} ore e {} minuti
+{} uur en {} minuten
+
+{} minuti
+{} minuten
+
+Nessun brano contiene «{}».
+Geen nummer bevat “{}”.
+
+Ultimi 7 giorni
+Afgelopen 7 dagen
+
+Ultimi 30 giorni
+Afgelopen 30 dagen
+
+Nessuna nota contiene «{}».
+Geen notitie bevat “{}”.
+
+Salvataggio…
+Bewaren…
+
+Eliminare «{}»?
+“{}” verwijderen?
+
+Salvato: {}
+Bewaard: {}
+
+ — modificato
+ — bewerkt
+
+{} × {} pixel
+{} × {} pixels
+
+Aggiunta alle Preferite
+Aan favorieten toegevoegd
+
+Tolta dalle Preferite
+Uit favorieten verwijderd
+
+1 foto
+1 foto
+
+{} foto
+{} foto's
+
+Immagine {}
+Afbeelding {}
+
+Indirizzo IP
+IP-adres
+
+Rete e Wi-Fi
+Netwerk en Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Geen Wi-Fi-adapter gevonden.
+
+Connessa · {}
+Verbonden · {}
+
+{} · conosciuta
+{} · bekend
+
+Nessuna scheda audio trovata.
+Geen geluidskaart gevonden.
+
+Scarico justOS {}
+justOS {} downloaden
+
+Installo justOS {}
+justOS {} installeren
+
+Nessun adattatore Bluetooth trovato.
+Geen Bluetooth-adapter gevonden.
+
+Nessun dispositivo.
+Geen apparaten.
+
+Quelli associati e quelli trovati compaiono qui.
+Gekoppelde en gevonden apparaten verschijnen hier.
+
+Nessuna app l'ha chiesto.
+Geen app heeft erom gevraagd.
+
+Monitor {}
+Monitor {}
+
+Spengo…
+Uitzetten…
+
+Accendo…
+Aanzetten…
+
+Trovati {} dispositivi
+{} apparaten gevonden
+
+Associo…
+Koppelen…
+
+Collego…
+Verbinden…
+
+Scollego…
+Verbinding verbreken…
+
+Dimentico…
+Vergeten…
+
+Nessuna impostazione trovata.
+Geen instellingen gevonden.
+
+1 completato
+1 voltooid
+
+{} completati
+{} voltooid
+
+Tra 7 giorni
+Over 7 dagen
+
+Processore, memoria, versione
+Processor, geheugen, versie
+
+oggi alle {}:{}
+vandaag om {}:{}
+
+{}/{} alle {}:{}
+{}/{} om {}:{}
+
+{} installata
+{} geïnstalleerd
+
+Ultimo controllo: {}
+Laatst gecontroleerd: {}
+
+Versione {} (prima {})
+Versie {} (eerder {})
+
+Scarico…
+Downloaden…
+
+{} rimossa
+{} verwijderd
+
+Ultima versione {}
+Nieuwste versie {}
+
+Vuoi installarla?
+Wil je hem installeren?
+
+justOS e justScript
+justOS en justScript
+
+Scrivi qui…
+Typ hier…
+
+Senza titolo.txt
+Naamloos.txt
+
+1 sostituzione
+1 vervanging
+
+{} sostituzioni
+{} vervangingen
+
+{} trovati
+{} gevonden
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Regel {}, kolom {} · {} {} · {} {} · {} {}
+
+Trova…
+Zoek…
+
+Sostituisci…
+Vervang…
+
+{} — modificato
+{} — bewerkt
+
+Immagine PNG
+PNG-afbeelding
+
+Immagine JPEG
+JPEG-afbeelding
+
+Immagine GIF
+GIF-afbeelding
+
+Immagine QOI
+QOI-afbeelding
+
+{} × {} pixel · 
+{} × {} pixels · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Taakbeheer (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+Klembordgeschiedenis (Win+V)
+
+Programmi .exe
+.exe-programma's
+
+Dischi NTFS e chiavette
+NTFS-schijven en USB-sticks
+
+sito web
+website
+
+memoria insufficiente
+niet genoeg geheugen
+
+circa 1 minuto
+ongeveer 1 minuut
+
+circa {} minuti
+ongeveer {} minuten
+
+1 elemento eliminato.
+1 item verwijderd.
+
+{} elementi eliminati.
+{} items verwijderd.
+
+Modifica i widget…
+Widgets bewerken…
+
+Just+Sinistra, Destra
+Just+Links, Rechts
+
+Ingrandisci, ripristina
+Maximaliseren, herstellen
+
+Negozio…
+Store…
+
+Desktop e finestre (F3)
+Bureaubladen en vensters (F3)
+
+Riavvia…
+Opnieuw opstarten…
+
+Spegni…
+Afsluiten…
+
+{} righe
+{} regels
+
+Invio incolla · Canc toglie
+Enter plakt · Del verwijdert
+
+{} copiato negli appunti.
+{} gekopieerd naar het klembord.
+
+1 app
+1 app
+
+{} app
+{} apps
+
+1 notifica · {}
+1 melding · {}
+
+{} notifiche · {}
+{} meldingen · {}
+
+PIN errato
+Onjuiste pincode
+
+1 notifica
+1 melding
+
+{} notifiche
+{} meldingen
+
+I miei dispositivi
+Mijn apparaten
+
+Nessun adattatore Wi-Fi
+Geen Wi-Fi-adapter
+
+Nessun adattatore Bluetooth
+Geen Bluetooth-adapter
+
+Aggiorno i programmi Windows
+Windows-programma's bijwerken
+
+Preparo i programmi Windows
+Windows-programma's voorbereiden
+
+«{}» e altri {}
+“{}” en nog {}
+
+Puoi riprovare ({})
+Je kunt het opnieuw proberen ({})
+
+Annullo…
+Annuleren…
+
+Ultimi ritocchi…
+Laatste afwerking…
+
+{} rimasti
+nog {}
+
+Verso {}
+Naar {}
+
+Sveglia · {}
+Wekker · {}
+
+Posticipa (9 min)
+Snooze (9 min)
+
+Chiavetta · {}
+USB-stick · {}
+
+1 aggiornamento
+1 update
+
+{} aggiornamenti
+{} updates
+
+Liberi {}
+{} vrij
+
+{} espulsa
+{} uitgeworpen
+
+Ora puoi scollegarla.
+Je kunt hem nu loskoppelen.
+
+Rete {}
+Netwerk {}
+
+{} liberi
+{} vrij
+
+Altre {}
+Nog {}
+
+I prossimi eventi
+Komende afspraken
+
+dalla chiavetta USB
+van de USB-stick
+
+dalla chiavetta
+van de USB-stick
+
+dalla scheda
+van de kaart
+
+nessuna partizione
+geen partities
+
+1 partizione
+1 partitie
+
+{} partizioni
+{} partities
+
+Mancano circa {} minuti
+Nog ongeveer {} minuten
+
+scheda SD
+SD-kaart
+
+Installa justOS sul computer
+justOS op de computer installeren
+
+{} · {} · {} liberi
+{} · {} · {} vrij
+
+Installare accanto?
+Ernaast installeren?
+
+Installo justOS
+justOS installeren
+
+Installa justOS
+Installeer justOS
+
+Rete cablata {}
+Bedraad netwerk {}
+
+Rete cablata · {}
+Bedraad netwerk · {}
+
+Connesso · indirizzo {} (DHCP)
+Verbonden · adres {} (DHCP)
+
+Lingua: Italiano
+Taal: Italiaans
+
+Password (facoltativa)
+Wachtwoord (optioneel)
+
+Sfondo · {}
+Achtergrond · {}
+
+Controllo Internet…
+Internet controleren…
+
+partizione EFI
+EFI-partitie
+
+{}: percorso vuoto
+{}: leeg pad
+
+swap Linux
+Linux-swap
+
+dati ({} «{}»)
+gegevens ({} “{}”)
+
+dati ({})
+gegevens ({})
+
+contiene {}
+bevat {}
+
+contiene {} e {}
+bevat {} en {}
+
+troppo piccolo: servono almeno {}
+te klein: minstens {} nodig
+
+caricatore BIOS
+BIOS-lader
+
+Connessione…
+Verbinden…
+
+atteso {}
+verwacht {}
+
+inviarti notifiche
+je meldingen sturen
+
+Disco {}:
+Schijf {}:
+
+GitHub ha risposto {}
+GitHub antwoordde {}
+
+riga {}: {}
+regel {}: {}
+
+{} senza valore
+{} zonder waarde
+
+{} ripetuto
+{} herhaald
+
+order ripetuto
+order herhaald
+
+required ripetuto
+required herhaald
+
+funzione sconosciuta: {}
+onbekende functie: {}
+
+chiave sconosciuta: {}
+onbekende sleutel: {}
+
+manca {}
+{} ontbreekt
+
+password errata
+onjuist wachtwoord
+
+segnale perso
+signaal verloren
+
+Lingua
+Taal
+
+Menu, finestre e app di justOS
+Menu's, vensters en apps van justOS
+
+Lingua cambiata
+Taal gewijzigd
+
+\nDischi:\n
+\nSchijven:\n
+
+\nDispositivi:\n
+\nApparaten:\n
+
+Chiedo a GitHub l'ultima versione.
+De nieuwste versie bij GitHub opvragen.
+
+Torna a Privacy
+Terug naar Privacy
+
+Programmi Linux e Windows dai progetti open source
+Linux- en Windows-programma's van opensourceprojecten
+
+Just+Spazio
+Just+Space
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} bytes
+
+required vale yes o no
+required moet yes of no zijn
+
+Salvata in Immagini › Rullino
+Bewaard in Afbeeldingen › Filmrol
+
+In corso · {} giri
+Loopt · {} ronden
+
+ in carica
+ laadt op
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Zet afbeeldingen (PNG, JPEG, GIF, QOI) in Afbeeldingen, Bureaublad of Downloads.
+
+In rete: {}
+Op het netwerk: {}
+
+Salvata in Musica › Registrazioni
+Bewaard in Muziek › Opnamen
+
+Installazione in corso…
+Installeren…
+
+Riavvia in Windows
+Herstart in Windows
+
+1 in pausa
+1 gepauzeerd
+
+In pausa · {}
+Gepauzeerd · {}
+
+in carica
+opladen
+
+Benvenuto in justOS
+Welkom bij justOS
+
+Nome in rete: {}
+Netwerknaam: {}
+
+connessa
+verbonden
+
+assente
+geen
+
+Layout tedesco
+Duitse indeling
+
+Condividi
+Deel
+
+In attesa…
+Wachten…
+
+Da accettare
+Te accepteren
+
+Invio…
+Verzenden…
+
+Inviato
+Verzonden
+
+Ricevuto
+Ontvangen
+
+Rifiutato
+Geweigerd
+
+Nessuna rete: collegati a una rete per condividere
+Geen netwerk: maak verbinding met een netwerk om te delen
+
+Visibile come
+Zichtbaar als
+
+Nascosto: gli altri non vedono questo computer
+Verborgen: anderen zien deze computer niet
+
+Scegli un file, poi un dispositivo. O il contrario.
+Kies een bestand en dan een apparaat. Of andersom.
+
+Scegli file
+Bestand kiezen
+
+{} file pronti da inviare
+{} bestanden klaar om te verzenden
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Zoeken naar apparaten in de buurt… Open JustShare op je telefoon of op een andere computer met justOS, op hetzelfde netwerk.
+
+Computer
+Computer
+
+Testo
+Tekst
+
+Codice {} {}
+Code {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare voor Android en de browser: share.justapps.it
+
+vuole condividere un testo
+wil een tekst delen
+
+vuole condividere un file
+wil een bestand delen
+
+vuole condividere {} file
+wil {} bestanden delen
+
+e altri {}
+en nog {}
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Accepteer alleen als het andere apparaat dezelfde code toont. Bestanden gaan naar Downloads.
+
+Rifiuta
+Weiger
+
+Accetta
+Accepteer
+
+VICINI
+IN DE BUURT
+
+TRASFERIMENTI
+OVERDRACHTEN
+
+{} vuole inviarti {}
+{} wil je {} sturen
+
+{} da {} è in Scaricati
+{} van {} staat in Downloads
+
+{} file da {} sono in Scaricati
+{} bestanden van {} staan in Downloads
+
+Testo da {} copiato negli appunti
+Tekst van {} naar het klembord gekopieerd
+
+annullato
+geannuleerd
+
+interrotto
+onderbroken
+
+non raggiungibile
+onbereikbaar
+
+Cambia
+Wijzig
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Firefox terugkrijgen: deb get firefox-esr in de Terminal
+
+Ricevuto {} in Scaricati
+{} ontvangen in Downloads
+
+Layout persiano
+Perzische indeling
+
+Tastiera persiana
+Perzisch toetsenbord
+
+Tastiera inglese
+Engels toetsenbord
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Je typt Latijnse letters: Alt+Shift gaat terug naar Perzisch
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Je typt Perzisch: Alt+Shift schakelt naar Latijnse letters
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+de schijf heeft partities in oude stijl (MBR), niet GPT
+
+altri dati
+andere gegevens
+
+Accanto a quello che c'è: non si può
+Naast het bestaande: niet mogelijk
+
+Resta com'è: {}
+Blijft zoals het is: {}
+
+justOS prende {} di spazio libero
+justOS neemt {} vrije ruimte in
+
+Linux (cifrato con LUKS)
+Linux (versleuteld met LUKS)
+
+FreeBSD o Linux (ZFS)
+FreeBSD of Linux (ZFS)
+
+Converti
+Converteer
+
+Azioni
+Acties
+
+Dimezza
+Halveren
+
+Specchia
+Spiegelen
+
+Bianco e nero
+Zwart-wit
+
+Quadrata
+Vierkant
+
+Estrai
+Uitpakken
+
+Comprimi
+Comprimeren
+
+Copia percorso
+Pad kopiëren
+
+compressa
+gecomprimeerd
+
+ruotata
+gedraaid
+
+specchiata
+gespiegeld
+
+quadrata
+vierkant
+
+bianco e nero
+zwart-wit
+
+dimezzata
+gehalveerd
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Tik op Shift om te converteren, Ctrl voor hulpmiddelen, Alt voor acties
+
+Niente per questi file
+Niets voor deze bestanden
+
+Percorso copiato
+Pad gekopieerd
+
+Non c'è abbastanza memoria.
+Er is niet genoeg geheugen.
+
+il file non c'è più
+het bestand is verdwenen
+
+{} è nel cestino.
+{} staat in de prullenbak.
+
+{} elementi sono nel cestino.
+{} items staan in de prullenbak.
+
+{} ha una copia accanto.
+{} heeft een kopie ernaast.
+
+{} copie accanto agli originali.
+{} kopieën naast de originelen.
+
+Fatto: {}
+Gereed: {}
+
+Fatti {} file.
+{} bestanden gemaakt.
+
+l'audio non si legge
+het geluid kan niet worden gelezen
+
+è troppo lungo per la memoria libera
+het is te lang voor het vrije geheugen
+
+il volume è già al massimo
+het staat al op het hoogste volume
+
+non c'è testo da leggere
+er is geen tekst om te lezen
+
+è già compatta così
+het is al zo klein mogelijk
+
+la foto è troppo grande
+de foto is te groot
+
+la foto non si legge, o è troppo grande
+de foto kan niet worden gelezen of is te groot
+
+è troppo grande per la memoria libera
+het is te groot voor het vrije geheugen
+
+ci sono troppe cartelle una dentro l'altra
+er zitten te veel mappen in elkaar
+
+non è un archivio che si legge, o è troppo grande
+het is geen leesbaar archief, of het is te groot
+
+Volume al massimo
+Maximaal volume
+
+Crea una copia
+Maak een kopie
+
+ora
+nu
+
+Troppe schede aperte
+Te veel tabbladen open
+
+Un programma è in corso: chiudi ancora per fermarlo
+Er draait een programma: sluit nogmaals om het te stoppen
+
+Nuovo file
+Nieuw bestand
+
+Serve un browser: Point è nel Negozio.
+Een browser is nodig: Point staat in de Store.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Plak een magnetlink of zoek vrije films, muziek en boeken
+
+La ricerca non risponde.
+De zoekopdracht reageert niet.
+
+La ricerca risponde con l'errore {}.
+De zoekopdracht antwoordt met fout {}.
+
+La ricerca non risponde: {}
+De zoekopdracht reageert niet: {}
+
+Cerco chi ce l'ha… · {} connessi
+Zoeken wie het heeft… · {} verbonden
+
+Controllo i file · {}
+Bestanden controleren · {}
+
+ · {} min
+ · {} min
+
+ · {} ore
+ · {} uur
+
+Finito · {}
+Voltooid · {}
+
+Nessun download
+Geen downloads
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Plak een magnetlink of open een .torrent-bestand: de bestanden gaan naar Downloads.
+
+Libro
+Boek
+
+Programma
+Programma
+
+Scarica
+Download
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+Er wordt gezocht in het Internet Archive, een bibliotheek met vrije werken.
+
+Apri Scaricati
+Downloads openen
+
+Torna ai download
+Terug naar de downloads
+
+Dall'Internet Archive: materiale libero, per nome.
+Uit het Internet Archive: vrije werken, op naam.
+
+Scarica solo ciò che hai il diritto di avere.
+Download alleen wat je mag hebben.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point is de browser van justOS: licht en zonder reclame. Firefox staat in de Store.
+
+Il browser completo, per i siti che chiedono JavaScript.
+De volledige browser, voor sites die JavaScript nodig hebben.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR opent elke site: video, mail, bankieren. Het is zwaarder dan Point, de browser van justOS: gebruik het voor sites die Point niet kan tonen. Ook links met Firefox openen: Instellingen › Standaardapps.
+
+Apre i programmi per Windows (.exe e .msi).
+Opent Windows-programma's (.exe en .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Met Wine opent een dubbelklik op een .exe- of .msi-bestand het programma of de installatie. Dit is de Wine van Debian, alleen voor 64-bits programma's: sommige grote programma's starten niet, en 3D-spellen zijn traag.
+
+Un disegno al volo, o due frecce su una schermata.
+Een snelle tekening, of twee pijlen op een schermafbeelding.
+
+Sfoglia, ordina e ritocca le foto.
+Foto's bekijken, ordenen en bijwerken.
+
+Sviluppa le foto RAW, come Lightroom.
+RAW-foto's ontwikkelen, zoals in Lightroom.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable catalogiseert en ontwikkelt RAW-foto's zonder de originelen aan te raken. Het wil een computer met minstens 4 GB geheugen.
+
+Lo sviluppo dei RAW, nei dettagli.
+RAW ontwikkelen, tot in de details.
+
+Sceglie un colore e ne dà il codice.
+Kies een kleur en krijg de code.
+
+Guarda, confronta e gestisce i caratteri.
+Lettertypen bekijken, vergelijken en beheren.
+
+Scrive documenti, leggerissimo.
+Documenten schrijven, heel licht.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord schrijft brieven en documenten en opent .doc- en .odt-bestanden, op computers waarvoor LibreOffice te zwaar is.
+
+La contabilità di casa o di una piccola impresa.
+De boekhouding van een huishouden of klein bedrijf.
+
+Le spese di casa, con grafici chiari.
+Huishoudelijke uitgaven, met duidelijke grafieken.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank houdt inkomsten en uitgaven bij en toont waar het geld heen gaat. Het importeert bankbestanden (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Onderling gelinkte notities, als een wiki.
+
+Unisce, divide e riordina i PDF.
+PDF's samenvoegen, splitsen en herordenen.
+
+L'albero genealogico di famiglia.
+De stamboom.
+
+La posta elettronica, veloce e leggera.
+E-mail, snel en licht.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail leest IMAP- en POP-mailboxen en start in een oogwenk, ook op oude computers.
+
+Le notizie dei siti che segui (RSS).
+Nieuws van de sites die je volgt (RSS).
+
+Sistema titoli e copertine della musica.
+Titels en hoezen van muziek corrigeren.
+
+Converte la musica in un altro formato.
+Muziek naar een ander formaat omzetten.
+
+Confronta file e cartelle, fianco a fianco.
+Bestanden en mappen naast elkaar vergelijken.
+
+Guarda e cambia i byte di un file.
+De bytes van een bestand bekijken en wijzigen.
+
+La storia di un progetto Git, a colori.
+De geschiedenis van een Git-project, in kleur.
+
+Apre e modifica i database SQLite.
+SQLite-databases openen en bewerken.
+
+Il sudoku, da facile a molto difficile.
+Sudoku, van makkelijk tot heel moeilijk.
+
+Il campo minato.
+Het mijnenveld.
+
+Il solitario con le tessere del mahjong.
+Patience met mahjongstenen.
+
+Gli scacchi, contro il computer o un amico.
+Schaken, tegen de computer of een vriend.
+
+I blocchi che cadono.
+De vallende blokken.
+
+Il serpente che mangia e cresce.
+De slang die eet en groeit.
+
+Forza quattro.
+Vier op een rij.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Schuif de blokken en bevrijd het juiste.
+
+Svuota la tavola a gruppi di colore.
+Maak het bord leeg per kleurgroep.
+
+Le versioni del tuo codice.
+De versies van je code.
+
+Il linguaggio Python 3.
+De taal Python 3.
+
+JavaScript fuori dal browser, con npm.
+JavaScript buiten de browser, met npm.
+
+I compilatori C e C++.
+De C- en C++-compilers.
+
+Il linguaggio Go.
+De taal Go.
+
+Il linguaggio Rust, lo stesso di justOS.
+De taal Rust, dezelfde als die van justOS.
+
+Il linguaggio Ruby.
+De taal Ruby.
+
+Il linguaggio PHP, con un piccolo server.
+De taal PHP, met een kleine server.
+
+Un database in un solo file.
+Een database in één bestand.
+
+L'editor Vim, rifatto.
+De editor Vim, opnieuw gemaakt.
+
+Processi e memoria, nel Terminale.
+Processen en geheugen, in de Terminal.
+
+Più terminali in uno.
+Meerdere terminals in één.
+
+Due cartelle affiancate, nel Terminale.
+Twee mappen naast elkaar, in de Terminal.
+
+Apre e crea archivi 7z, zip e molti altri.
+7z, zip en veel andere archieven openen en maken.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+In de Terminal: 7z x archive.7z opent het, 7z a new.7z folder maakt het.
+
+Copia solo ciò che è cambiato.
+Alleen kopiëren wat veranderd is.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF's vanuit de Terminal: samenvoegen, splitsen, wachtwoord verwijderen.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Voorbeeld: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Tekst in afbeeldingen lezen (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Voorbeeld: tesseract photo.png text -l ita schrijft wat de foto zegt naar text.txt.
+
+I dati nascosti nelle foto.
+De gegevens verborgen in foto's.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg toont camera, datum en plaats; exiftool -all= photo.jpg verwijdert ze.
+
+Scarica video e audio da molti siti.
+Video en audio van veel sites downloaden.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Voorbeeld: yt-dlp adres. Download alleen wat je mag hebben.
+
+Cosa c'è sulla tua rete.
+Wat er op je netwerk zit.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap toont computers en open poorten. Gebruik het alleen op je eigen netwerken of met toestemming.
+
+Entra in un altro computer (SSH).
+Ga een andere computer binnen (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh naam@computer opent een terminal op een andere computer; scp kopieert er bestanden heen.
+
+Il tuo computer in una schermata.
+Je computer in één scherm.
+
+La pioggia di Matrix nel Terminale.
+De Matrix-regen in de Terminal.
+
+Il browser di justOS: leggero e senza pubblicità.
+De browser van justOS: licht en zonder reclame.
+
+Crea
+Maken
+
+Metti
+Voeg toe
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Sleep een widget om hem op het bureaublad te verplaatsen. Hier maak je je eigen: een tekst, aftelling, bestand, de tijd.
+
+Calendario, sistema, note e i tuoi
+Agenda, systeem, notities en de jouwe
+
+Nuovo widget
+Nieuwe widget
+
+Cosa mostra
+Wat hij toont
+
+Il testo in grande
+De grote tekst
+
+Il giorno: 30/6/2027
+De dag: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+Het bestand: /home/Documenti/lista.txt
+
+Simbolo
+Symbool
+
+Un clic apre
+Een klik opent
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Een app, adres of bestand. Leeg: niets
+
+Il widget non si può scrivere sul disco
+De widget kan niet naar de schijf worden geschreven
+
+Vacanze
+Vakantie
+
+calendario
+agenda
+
+Data
+Datum
+
+Conto alla rovescia
+Aftellen
+
+File di testo
+Tekstbestand
+
+Scrivi il testo da mostrare
+Schrijf de te tonen tekst
+
+Scrivi una data, per esempio 30/6/2027
+Schrijf een datum, bijvoorbeeld 30/6/2027
+
+Questo file non c'è
+Dit bestand bestaat niet
+
+giorno che manca
+dag te gaan
+
+giorni che mancano
+dagen te gaan
+
+giorno passato
+dag geleden
+
+giorni passati
+dagen geleden
+
+di memoria in uso
+van het geheugen in gebruik
+
+liberi
+vrij
+
+Creato da te
+Door jou gemaakt
+
+Non c'è un'app che si chiama {}
+Er is geen app met de naam {}
+
+dice a un SSD quali blocchi sono liberi
+vertelt een SSD welke blokken vrij zijn
+
+Fa parte di justOS: non si può eliminare.
+Het is onderdeel van justOS: het kan niet worden verwijderd.
+
+«{}» è aperta: chiudila e riprova.
+“{}” is geopend: sluit het en probeer opnieuw.
+
+Non disinstallata: {}
+Niet verwijderd: {}
+
+Disinstallata, con {} di dati.
+Verwijderd, met {} aan gegevens.
+
+Disinstallata.
+Verwijderd.
+
+Si apre il suo programma di disinstallazione.
+Zijn eigen verwijderprogramma wordt geopend.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Snelkoppeling verwijderd: de bestanden staan nog op station C: van Wine.
+
+Elimina app
+App verwijderen
+
+Spostare «{}» nel Cestino?
+“{}” naar de prullenbak verplaatsen?
+
+Spostare {} app nel Cestino?
+{} apps naar de prullenbak verplaatsen?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+Wordt verwijderd als je de prullenbak leegt. Tot dan kun je het terugzetten.
+
+Elimina anche i suoi dati
+Ook de gegevens verwijderen
+
+Impostazioni, salvataggi e cache
+Instellingen, opgeslagen spellen en caches
+
+Nessun dato trovato
+Geen gegevens gevonden
+
+Impostazioni, salvataggi e cache: {}
+Instellingen, opgeslagen spellen en caches: {}
+
+Questa app non è più installata.
+Deze app is niet meer geïnstalleerd.
+
+Conferma nella finestra che si è aperta.
+Bevestig in het geopende venster.
+
+Rimetti a posto
+Zet terug
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Downloadt met BitTorrent: magnetlinks en .torrent-bestanden.
+
+Per aprirlo, installa Torrent dal Negozio.
+Installeer Torrent uit de Store om dit te openen.
+
+I siti vedono questo PC come
+Websites zien deze pc als
+
+Dal prossimo avvio del browser
+Vanaf de volgende start van de browser
+
+Cerca o indirizzo
+Zoek of adres
+
+Ricarica
+Vernieuwen
+
+Segnalibro
+Bladwijzer
+
+Segnalibri
+Bladwijzers
+
+Apri con un altro browser
+Open in andere browser
+
+Schede
+Tabbladen
+
+Chiudi scheda
+Tabblad sluiten
+
+Elementi bloccati: {}
+Geblokkeerde items: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Het web, licht: reclame wordt geblokkeerd voor het laadt.
+
+Nessun segnalibro
+Nog geen bladwijzers
+
+Apri una pagina e premi la stella.
+Open een pagina en klik op de ster.
+
+Nessuna pagina visitata
+Nog geen pagina's bezocht
+
+Cancella cronologia
+Geschiedenis wissen
+
+Mostra altro
+Meer tonen
+
+Mostra tutto
+Alles tonen
+
+Esegue gli script delle pagine
+Voert de scripts van pagina's uit
+
+JavaScript non è disponibile su questo sistema.
+JavaScript is niet beschikbaar op dit systeem.
+
+Estensioni
+Extensies
+
+Blocco pubblicità
+Reclameblokker
+
+Pubblicità, tracciamento e avvisi sui cookie
+Reclame, trackers en cookiebanners
+
+Aggiungi le tue in {}
+Voeg de jouwe toe in {}
+
+Caricamento…
+Laden…
+
+Impossibile aprire la pagina
+Kan de pagina niet openen
+
+È un file, non una pagina.
+Dit is een bestand, geen pagina.
+
+Salva in Scaricati
+Bewaar in Downloads
+
+Salvato in Scaricati: {}
+Bewaard in Downloads: {}
+
+Cerca nella pagina
+Zoeken op pagina
+
+Solo il testo
+Alleen tekst
+
+Tutta la pagina
+Volledige pagina
+
+Risultati: {}
+Resultaten: {}
+
+Niente da leggere
+Niets te lezen
+
+Questa pagina non ha testo da leggere.
+Deze pagina heeft geen leesbare tekst.
+
+Il server ha risposto con l'errore {}.
+De server antwoordde met fout {}.
+
+Point non apre i link {}:
+Point opent geen {}:-links
+
+Schede in alto
+Tabbladen bovenaan
+
+Schede di lato
+Tabbladen opzij
+
+In una riga sopra la pagina, non nella barra laterale
+Op een rij boven de pagina, niet in de zijbalk
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+De computer ziet het, maar het antwoordt niet bij lezen. Probeer een andere poort.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+De computer ziet het, maar het heeft geen indeling die justOS kent.
+
+Barra laterale
+Zijbalk
+
+Hello
+Hallo
+
+giorno {} di 365
+dag {} van 365
+
+Mancano
+Resterend
+
+{} giorni
+{} dagen
+
+Messaggio
+Bericht
+
+Riapri la scheda chiusa
+Gesloten tabblad heropenen
+
+Salva la pagina
+Pagina bewaren
+
+Trova nella pagina
+Zoeken op pagina
+
+Vista lettura
+Leesweergave
+
+Rimpicciolisci
+Uitzoomen
+
+Pagina iniziale
+Startpagina
+
+Impostazioni di Point
+Point-instellingen
+
+Ci sono già 8 schede: chiudine una.
+Er zijn al 8 tabbladen: sluit er een.
+
+Aggiunta ai segnalibri
+Aan bladwijzers toegevoegd
+
+Tolta dai segnalibri
+Uit bladwijzers verwijderd
+
+Niente apre questo collegamento.
+Niets opent deze link.
+
+Sto scaricando…
+Downloaden…
+
+Non scaricato: errore {}
+Niet gedownload: fout {}
+
+Non scaricato: {}
+Niet gedownload: {}
+
+In Scaricati:
+In Downloads:
+
+Dati dei siti cancellati
+Sitegegevens gewist
+
+Copia l'indirizzo del collegamento
+Linkadres kopiëren
+
+Scarica il collegamento
+Link downloaden
+
+Apri l'immagine
+Afbeelding openen
+
+Salva l'immagine
+Afbeelding bewaren
+
+Cerca il testo sul web
+Zoek tekst op het web
+
+Cerca o scrivi un indirizzo
+Zoek of voer een adres in
+
+Point non ha il permesso di usare la rete.
+Point mag het netwerk niet gebruiken.
+
+Il server non ha risposto in tempo.
+De server antwoordde niet op tijd.
+
+Il server non si raggiunge.
+De server is onbereikbaar.
+
+Il sito rimanda sempre a un altro indirizzo.
+De site blijft doorverwijzen naar een ander adres.
+
+Riapri le schede dell'ultima volta
+Tabbladen van vorige sessie heropenen
+
+Scrivi un indirizzo o qualcosa da cercare.
+Typ een adres of iets om te zoeken.
+
+Nessuna pagina visitata.
+Geen pagina's bezocht.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Geen bladwijzers: de ster naast het adres voegt er een toe.
+
+Pagine
+Pagina's
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Zonder dit zijn pagina's lichter, maar veel werken niet
+
+Blocco della pubblicità
+Reclame blokkeren
+
+Dati
+Gegevens
+
+Cancella cookie, dati dei siti e cache
+Cookies, sitegegevens en cache wissen
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Hoe Point zich aan websites voorstelt (justOS, Windows, Mac, Linux of Android) kies je in de systeeminstellingen.
+
+Pagina non aperta
+Pagina niet geopend
+
+La pagina non si apre
+De pagina opent niet
+
+Lista di filtri
+Filterlijst
+
+Ad blocker
+Reclameblokker
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Stopt reclame, tracking en cookiebanners
+
+Point non apre questo tipo di indirizzo.
+Point opent dit soort adres niet.
+
+Questo sito non si lascia mostrare dentro un altro.
+Deze site staat niet toe binnen een andere te worden getoond.
+
+Il server ha risposto con l'errore
+De server antwoordde met fout
+
+Non c'è abbastanza memoria per questa pagina.
+Er is niet genoeg geheugen voor deze pagina.
+
+La pagina continua a mandare altrove: fermata.
+De pagina blijft elders heen verwijzen: gestopt.
+
+Il file non si legge.
+Het bestand kan niet worden gelezen.
+
+Il file è troppo grande per questa pagina.
+Het bestand is te groot voor deze pagina.
+
+In questa pagina non c'è un testo da leggere.
+Er is geen tekst om te lezen op deze pagina.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+De browser van justOS: licht, snel en zonder reclame.
+
+Link è spento
+Link staat uit
+
+Nessun telefono
+Geen telefoon
+
+Solo file, non cartelle
+Alleen bestanden, geen mappen
+
+Niente da comprimere
+Niets te comprimeren
+
+Niente da comprimere.
+Niets te comprimeren.
+
+Estrai testo
+Tekst uithalen
+
+Nessun testo
+Geen tekst
+
+Nessun file da inviare.
+Geen bestanden te verzenden.
+
+Non inviato: {}.
+Niet verzonden: {}.
+
+Il file va al telefono.
+Het bestand is onderweg naar de telefoon.
+
+{} file vanno al telefono.
+{} bestanden zijn onderweg naar de telefoon.
+
+Troppi file per un archivio.
+Te veel bestanden voor één archief.
+
+Non si legge {}.
+Kan {} niet lezen.
+
+Troppo grande per un archivio (oltre 512 MB).
+Te groot voor een archief (meer dan 512 MB).
+
+Non si scrive l'archivio qui.
+Kan het archief hier niet schrijven.
+
+Nessun testo in questi file.
+Geen tekst in deze bestanden.
+
+Troppo grande (oltre 512 MB).
+Te groot (meer dan 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+Geen leesbare tekst (misschien een scan).
+
+Testo copiato, ma non si salva qui.
+Tekst gekopieerd, maar kan hier niet worden bewaard.
+
+{} parole copiate negli appunti e in {}.
+{} woorden gekopieerd naar het klembord en naar {}.
+
+{} parole copiate negli appunti.
+{} woorden gekopieerd naar het klembord.
+
+il sistema non si mette in pausa
+het systeem kan niet worden gepauzeerd
+
+il programma non c'è più
+het programma is verdwenen
+
+Scrivi un nome
+Voer een naam in
+
+Al massimo 63 caratteri
+Maximaal 63 tekens
+
+Non può iniziare o finire con un trattino
+Mag niet met een koppelteken beginnen of eindigen
+
+Solo lettere senza accenti, cifre e trattini
+Alleen letters zonder accenten, cijfers en koppeltekens
+
+dispositivo non trovato
+apparaat niet gevonden
+
+non si può scrivere in Scaricati
+kan niet naar Downloads schrijven
+
+disco pieno
+schijf vol
+
+lettura non riuscita
+lezen mislukt
+
+Sospensione non riuscita
+Slaapstand mislukt
+
+L'app si è chiusa per un errore.
+De app is gestopt door een fout.
+
+Non è un file torrent valido.
+Geen geldig torrentbestand.
+
+Il link magnet non è valido.
+De magnetlink is ongeldig.
+
+Non si scarica: {}
+Kan niet downloaden: {}
+
+Il server risponde con l'errore {}.
+De server antwoordt met fout {}.
+
+Un file scaricato è più corto di prima.
+Een gedownload bestand is korter dan eerder.
+
+Non si scrive sul disco: {}
+Kan niet naar de schijf schrijven: {}
+
+Questo torrent non si può leggere.
+Deze torrent kan niet worden gelezen.
+
+Servono {} liberi sul disco, ce ne sono {}.
+Er is {} vrij nodig op de schijf, er is {}.
+
+Il download è finito: è in Scaricati.
+De download is voltooid: hij staat in Downloads.
+
+{} · {} · {} connessi
+{} · {} · {} verbonden
+
+{} · {} · {} connessi{}
+{} · {} · {} verbonden{}
+
+Finito · {} · condivido a {}
+Voltooid · {} · delen met {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+De torrentclient van justOS. Zoekt in de vrije werken van het Internet Archive, opent magnetlinks en .torrent-bestanden, ook vanuit de browser, en hervat downloads na een herstart. Bestanden gaan naar Downloads. Hij hoort al bij het systeem: installeren zet hem aan, zonder iets te downloaden. Hij versleutelt het verkeer niet en accepteert nog geen inkomende verbindingen.
+
+Aggiornamento disponibile
+Update beschikbaar
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {} is uit: je vindt het bij de releases op GitHub.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {} is uit: deze computer is niet gestart vanaf een schijf met slots, dus installeer het handmatig.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} is klaar om te installeren: kijk in Over deze computer.
+
+nessun aggiornamento di sistema
+geen systeemupdate
+
+sto già aggiornando
+er wordt al bijgewerkt
+
+justOS {} è pronto
+justOS {} is klaar
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Start bij de volgende herstart: herstart wanneer je wilt.
+
+Aggiornamento di sistema non riuscito
+Systeemupdate mislukt
+
+Campo minato
+Mijnenveger
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Een getal geeft aan hoeveel mijnen het vakje raken. Klik om te openen, rechtsklik (of F) om een vlag te zetten. Drie niveaus: Makkelijk, Gemiddeld en Moeilijk. De eerste zet is nooit een mijn.
+
+Partita
+Spel
+
+Livello
+Niveau
+
+Nuova partita
+Nieuw spel
+
+Metti o togli la bandierina
+Vlag zetten of weghalen
+
+Facile
+Makkelijk
+
+Difficile
+Moeilijk
+
+Hai vinto!
+Gewonnen!
+
+Boom!
+Boem!
+
+In {} secondi
+In {} seconden
+
+Mancavano {} celle
+Er waren nog {} vakjes
+
+Clic per un'altra partita
+Klik om opnieuw te spelen
+
+Disegno
+Tekenen
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Potlood, penseel en gum in drie diktes, lijnen, rechthoeken en cirkels, een verfemmer om vlakken te vullen en een palet van veertien kleuren. Maak je laatste stappen ongedaan en bewaar tekeningen in de map Afbeeldingen, waar de app Foto's ze opent.
+
+Cerchio
+Cirkel
+
+Riempi
+Vullen
+
+ in Immagini
+ in Afbeeldingen
+
+Salvato come «{}»
+Bewaard als “{}”
+
+Salvato{} come «{}»
+Bewaard{} als “{}”
+
+Aperto «{}»
+“{}” geopend
+
+Non è un'immagine QOI
+Geen QOI-afbeelding
+
+Disegno apre le immagini QOI
+Tekenen opent QOI-afbeeldingen
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Schuif alle tegels met de pijltjestoetsen: raken twee tegels met hetzelfde getal elkaar, dan worden ze er één van het dubbele. Elke zet brengt een nieuwe tegel. Haal jij 2048? Je beste score wordt bewaard.
+
+PUNTI
+SCORE
+
+RECORD
+RECORD
+
+Unisci le tessere fino a 2048
+Voeg tegels samen tot 2048
+
+Continua per un punteggio più alto
+Ga door voor een hogere score
+
+Premi un tasto freccia
+Druk op een pijltjestoets
+
+Fine partita
+Spel voorbij
+
+{} punti
+{} punten
+
+Invio per ricominciare
+Enter om opnieuw te beginnen
+
+Serpente
+Snake
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Het klassieke slangenspel: stuur met de pijltjestoetsen, de spatiebalk pauzeert. Hoe meer appels je eet, hoe langer en sneller de slang wordt.
+
+Pronto?
+Klaar?
+
+Premi una freccia per partire
+Druk op een pijltjestoets om te starten
+
+Spazio per riprendere
+Spatie om te hervatten
+
+{} mele
+{} appels
+
+Invio o clic per ricominciare
+Enter of klik om opnieuw te beginnen
+
+Sudoku
+Sudoku
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Elk spel is nieuw en heeft maar één oplossing. Drie moeilijkheidsgraden, een potlood voor notities, fouten in rood en een lopende timer.
+
+TEMPO
+TIJD
+
+Errori: {}
+Fouten: {}
+
+Matita: sì
+Potlood: aan
+
+Matita: no
+Potlood: uit
+
+Risolto!
+Opgelost!
+
+In {}:{} con {} errori
+In {}:{} met {} fouten
+
+Clic per una nuova partita
+Klik voor een nieuw spel
+
+Tris
+Boter-kaas-en-eieren
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Zet drie X'en op een rij voordat justOS drie O's op een rij zet. Op Makkelijk maakt de computer af en toe een fout; op Moeilijk verliest hij nooit.
+
+Pareggio
+Gelijkspel
+
+Vince justOS
+justOS wint
+
+Tocca a te (X)
+Jij bent aan zet (X)
+
+justOS ci pensa…
+justOS denkt na…
+
+vuota
+leeg
+
+gestito
+beheerd
+
+alle
+om
+
+ieri
+gisteren
+
+oggi
+vandaag
+
+collegato
+verbonden
+
+associato
+gekoppeld
+
+tastiera
+toetsenbord
+
+mouse
+muis
+
+dispositivo
+apparaat
+
+cuffie
+koptelefoon
+
+Mouse
+Muis
+
+Tastiera e mouse
+Toetsenbord en muis
+
+Cuffie o cassa
+Koptelefoon of speaker
+
+aperta
+geopend
+
+disponibile
+beschikbaar
+
+installato
+geïnstalleerd
+
+scaricato
+gedownload
+
+scarico
+downloaden
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Appels {}   ·   Record {}
+
+TEMPO DEL GIRO
+RONDETIJD
+
+TOTALE
+TOTAAL
+
+Ho guardato in {} cartelle.
+In {} mappen gekeken.
+
+PIN
+Pincode
+
+{} in pausa
+{} gepauzeerd
+
+memoria
+geheugen
+
+batteria
+accu
+
+Abbinato a «{}»
+Gekoppeld met “{}”
+
+romperebbe
+zou breken
+
+disco
+schijf
+
+altro
+overig
+
+formattazione
+formatteren
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Het schone systeem: Point, Bestanden en Schijfbeheer. Binnenkort: de schijfruimtekaart, eerdere versies van bestanden en volledig verwijderen.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords om te spelen (akkoorden, stemapparaat, metronoom en podiummodus), Audacity om audio op te nemen en te bewerken, MuseScore om bladmuziek te schrijven.
+
+School Kit
+School Kit
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, de Documentweergave, Xournal++ voor handgeschreven notities en Tesseract voor tekst in afbeeldingen. Binnenkort: Focusmodus met Pomodoro-timer, bureaubladen bewaard als sessies en aantekeningen op schermafbeeldingen.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+Vooruit
+
+India
+India
+
+Mine {}
+Mijnen {}
+
+Salvato in Immagini come «{}»
+Bewaard in Afbeeldingen als “{}”
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Jij {}  ·  Gelijk {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Het heeft een eigen engine, samen met het systeem in Rust geschreven: moderne stijlen, afbeeldingen, formulieren en de scripts van pagina's, ook van webapps. Met tabbladen, bladwijzers, geschiedenis, zoeken op de pagina, leesweergave, zoom en downloads; reclame en cookiemeldingen worden geblokkeerd voor ze laden. Video's spelen niet in de pagina: één klik downloadt ze.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+nooit
+
+consentita
+toegestaan
+
+consentite
+toegestaan
+
+negata
+geweigerd
+
+negate
+geweigerd
+
+telefono
+telefoon
+
+altri
+meer
+
+{} · {} core
+{} · {} cores
+
+{} × {} · {} monitor
+{} × {} · {} monitoren
+
+{} min
+{} min
+
+{} min {} s
+{} min {} s
+
+Aggiungo…
+Toevoegen…
+
+In Immagini: {}
+In Afbeeldingen: {}
+
+In Immagini › Ritagli
+In Afbeeldingen › Knipsels
+
+l'id va scritto in minuscolo, senza spazi
+de id moet in kleine letters, zonder spaties
+
+Alpe di Siusi
+Seiser Alm
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Open JustOS Connect op de telefoon, op hetzelfde Wi-Fi-netwerk, en tik op deze computer.
+
+Accendi Connect per collegare un telefono.
+Zet Connect aan om een telefoon te verbinden.
+
+L'app per Android: justos.dev/connect
+De Android-app: justos.dev/connect
+
+Bem-vindo.txt
+Welkom.txt
+
+Nessuna rete trovata.
+Geen netwerken gevonden.
+
+chiavetta USB
+USB-stick
+
+scheda di memoria
+geheugenkaart
+
+un disco esterno
+een externe schijf
+
+{}/Disegno {}.qoi
+{}/Tekening {}.qoi
+
+Disegno.qoi
+Tekening.qoi
+
+{} app consentita
+{} app toegestaan
+
+{} app consentite
+{} apps toegestaan
+
+{} negata
+{} geweigerd
+
+{} negate
+{} geweigerd
+
+{} app consentita, {} negata
+{} app toegestaan, {} geweigerd
+
+{} app consentita, {} negate
+{} app toegestaan, {} geweigerd
+
+{} app consentite, {} negata
+{} apps toegestaan, {} geweigerd
+
+{} app consentite, {} negate
+{} apps toegestaan, {} geweigerd
+
+Visualizzatore di documenti
+Documentweergave
+
+Solitario
+Patience
+
+App Android
+Android-apps
+
+@Shift+
+Shift+
+
+@Space
+Spatie
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Omhoog
+
+@Down
+Omlaag
+
+@Left
+Links
+
+@Right
+Rechts
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Verzenden
+
+@Receiving
+Ontvangen
+
+@Sent
+Verzonden
+
+@Latest
+Nieuwste
+
+@to
+naar
+
+@app allowed
+app toegestaan
+
+@apps allowed
+apps toegestaan
+
+@denied
+geweigerd
+
+@First
+Eerste
+
+@Last
+Laatste
+
+@of
+van
+
+@at
+om
+
+@lunedì
+maandag
+
+@martedì
+dinsdag
+
+@mercoledì
+woensdag
+
+@giovedì
+donderdag
+
+@venerdì
+vrijdag
+
+@sabato
+zaterdag
+
+@domenica
+zondag
+
+@letter0
+ma
+
+@letter1
+di
+
+@letter2
+wo
+
+@letter3
+do
+
+@letter4
+vr
+
+@letter5
+za
+
+@letter6
+zo
+
+@gennaio
+januari
+
+@febbraio
+februari
+
+@marzo
+maart
+
+@aprile
+april
+
+@maggio
+mei
+
+@giugno
+juni
+
+@luglio
+juli
+
+@agosto
+augustus
+
+@settembre
+september
+
+@ottobre
+oktober
+
+@novembre
+november
+
+@dicembre
+december
+
+@app File
+Bestanden
+
+@reminders
+Probeer de apps van justOS\nKies een achtergrond in Instellingen\n[x] justOS starten\n
+
+@notes welcome
+Welkom bij Notities\n\nSchrijf hier je ideeën: de eerste regel wordt de titel en alles wordt vanzelf bewaard.\n\nEnkele sneltoetsen:\n• Ctrl+N nieuwe notitie\n• Ctrl+F alle notities doorzoeken\n• Ctrl+L een lijst met opsommingstekens\n• Ctrl+P zet de notitie bovenaan vast\n

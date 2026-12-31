@@ -1,0 +1,7873 @@
+# ro: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+Contul acestui computer
+
+Utente
+Utilizator
+
+Togli dalla scrivania
+Elimină de pe desktop
+
+Aggiungi alla scrivania
+Adaugă pe desktop
+
+Impostazioni di sistema…
+Setări sistem…
+
+Schermata
+Captură de ecran
+
+Blocca schermo
+Blochează ecranul
+
+Sospendi
+Repaus
+
+Rilascia qui
+Trage aici
+
+Con JustOS Link
+Cu JustOS Link
+
+Zip accanto al file
+Zip lângă fișier
+
+Negli appunti
+În clipboard
+
+Cerca negli appunti
+Caută în clipboard
+
+Quello che copi resta qui, anche dal telefono con Link.
+Ce copiezi rămâne aici, chiar și de pe telefon cu Link.
+
+Prova con altre parole.
+Încearcă alte cuvinte.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter lipește · Del șterge · sincronizat cu Link
+
+Sulla scrivania
+Pe desktop
+
+Suggerite
+Sugerate
+
+Nessun risultato per “{}”
+Niciun rezultat pentru „{}”
+
+Notifiche
+Notificări
+
+Notifica silenziata
+Notificare dezactivată
+
+premi un tasto per sbloccare
+apasă o tastă pentru deblocare
+
+premi un tasto per entrare
+apasă o tastă pentru conectare
+
+Bentornato
+Bine ai revenit
+
+Password errata
+Parolă greșită
+
+Scrivi la password
+Introdu parola
+
+Non connesso
+Neconectat
+
+Nessun adattatore
+Niciun adaptor
+
+Disattivato
+Dezactivat
+
+Attivo
+Activat
+
+Non disturbare
+Nu deranja
+
+Nessuna musica
+Nicio muzică
+
+Apri Musica
+Deschide Muzică
+
+Riavvia
+Repornește
+
+Spegni
+Închide
+
+In carica
+Se încarcă
+
+Carica bassa
+Baterie descărcată
+
+Batteria
+Baterie
+
+Alimentazione
+Alimentare
+
+Corrente
+Alimentat
+
+Nessuna batteria
+Fără baterie
+
+Programmi aperti · metti in pausa quelli che non usi
+Programe deschise · suspendă-le pe cele nefolosite
+
+Nessun programma in esecuzione
+Niciun program în execuție
+
+Le app di sistema non si mettono in pausa.
+Aplicațiile de sistem nu pot fi suspendate.
+
+Gestione attività…
+Manager de activități…
+
+Nessuna notifica
+Nicio notificare
+
+Le notifiche che arrivano restano qui.
+Notificările primite rămân aici.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (derulează pentru mai multe)
+
+Reti disponibili
+Rețele disponibile
+
+Nessuna rete trovata
+Nicio rețea găsită
+
+Il Bluetooth è disattivato
+Bluetooth este dezactivat
+
+Nessun dispositivo
+Niciun dispozitiv
+
+Impostazioni Wi-Fi…
+Setări Wi-Fi…
+
+Impostazioni Bluetooth…
+Setări Bluetooth…
+
+Spegnere il computer?
+Închizi computerul?
+
+Le app aperte verranno chiuse.
+Aplicațiile deschise vor fi închise.
+
+Windows non è pronto
+Windows nu este pregătit
+
+{} si apre da solo
+{} se va deschide singur
+
+Calcolo il tempo che manca…
+Se estimează timpul rămas…
+
+Riprova
+Încearcă din nou
+
+Da {}
+De la {}
+
+Installata
+Instalată
+
+Download in corso
+Se descarcă
+
+Solo questa volta
+Doar de data aceasta
+
+Ancora
+Din nou
+
+Trascina per scegliere un'area · Esc per uscire
+Trage pentru a selecta o zonă · Esc pentru ieșire
+
+Fai clic su una finestra · Esc per uscire
+Clic pe o fereastră · Esc pentru ieșire
+
+Fai clic per catturare lo schermo · Esc per uscire
+Clic pentru a captura ecranul · Esc pentru ieșire
+
+Ritaglio salvato
+Decupaj salvat
+
+Ritaglio non salvato
+Decupaj nesalvat
+
+Batteria al {}%
+Baterie la {}%
+
+Collega l'alimentatore
+Conectează încărcătorul
+
+Pronti da installare
+Gata de instalare
+
+Disco quasi pieno
+Disc aproape plin
+
+Connesso
+Conectat
+
+Aggiungi widget
+Adaugă widgeturi
+
+Fine
+Gata
+
+Widget
+Widgeturi
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Nu mai e loc pe desktop: elimină un widget sau micșorează-l.
+
+Non si può espellere: qualcosa la sta usando.
+Nu se poate scoate: este folosit.
+
+Buongiorno
+Bună dimineața
+
+Buon pomeriggio
+Bună ziua
+
+Buonasera
+Bună seara
+
+Buonanotte
+Noapte bună
+
+Prossimi eventi
+Evenimente viitoare
+
+Nessun evento questa settimana
+Niciun eveniment săptămâna aceasta
+
+Memoria {} su {}
+Memorie {} din {}
+
+Acceso da {} h {} min
+Pornit de {} h {} min
+
+Con la batteria
+Pe baterie
+
+Collegata all'alimentatore
+La priză
+
+Quasi scarica
+Aproape descărcată
+
+Carica sufficiente
+Încărcare OK
+
+Alimentazione di rete
+Alimentare de la rețea
+
+Spazio
+Stocare
+
+Niente in riproduzione
+Nu se redă nimic
+
+Aggiungi un widget
+Adaugă un widget
+
+Clic per aggiungerlo
+Clic pentru a-l adăuga
+
+Sulla scrivania ci sono già tutti.
+Sunt deja toate pe desktop.
+
+Applicazioni
+Aplicații
+
+Non installato: {}
+Neinstalat: {}
+
+Nessuna app può aprire questo tipo di file.
+Nicio aplicație nu poate deschide acest tip de fișier.
+
+Non si è potuto avviare: {}
+Nu s-a putut porni: {}
+
+«{}» si è chiuso per un errore.
+„{}” s-a închis din cauza unei erori.
+
+Non si è avviato.
+Nu a pornit.
+
+non trovo la voce di avvio di Windows
+nu găsesc intrarea de pornire Windows
+
+Non riesco a riavviare in Windows
+Nu se poate reporni în Windows
+
+Schermata salvata
+Captură de ecran salvată
+
+Schermata non salvata
+Captură de ecran nesalvată
+
+Svuota cestino
+Golește coșul
+
+Mostra
+Afișează
+
+Nuova finestra
+Fereastră nouă
+
+Rimuovi dal dock
+Elimină din Dock
+
+Mantieni nel dock
+Păstrează în Dock
+
+Impostazioni del dock…
+Setări Dock…
+
+Il Cestino è già vuoto.
+Coșul este deja gol.
+
+Cestino svuotato
+Coș golit
+
+Cestino non svuotato
+Coșul nu a fost golit
+
+Esci da schermo intero
+Ieși din ecran complet
+
+Schermo intero
+Ecran complet
+
+Riduci nel dock\tJust+M
+Minimizează în Dock\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Comenzi rapide\tJust+K
+
+Chiudi la finestra\tJust+W
+Închide fereastra\tJust+W
+
+Chiudi l'app\tJust+Q
+Închide aplicația\tJust+Q
+
+Non apre {}.
+Nu se poate deschide {}.
+
+Nessuna finestra su questo desktop
+Nicio fereastră pe acest desktop
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Clic pe o fereastră pentru a o alege · trage-o pe un desktop pentru a o muta · Esc pentru ieșire
+
+Nascondi i widget
+Ascunde widgeturile
+
+Mostra i widget
+Afișează widgeturile
+
+Cambia sfondo
+Schimbă fundalul
+
+Impostazioni Schermo…
+Setări afișaj…
+
+Info su justOS
+Despre justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+Deschide „De la Windows la justOS” cu Just+Spațiu
+
+Finestra
+Fereastră
+
+Chiudi l'app
+Închide aplicația
+
+Riduci nel dock
+Minimizează în Dock
+
+Affianca
+Alăturare
+
+Just+Su, Giù
+Just+Sus, Jos
+
+Il primo menu
+Primul meniu
+
+Cerca e apri
+Caută și deschide
+
+Desktop e finestre
+Desktopuri și ferestre
+
+Finestra successiva
+Fereastra următoare
+
+Queste scorciatoie
+Aceste comenzi
+
+Blocca
+Blocare
+
+Mostra la scrivania
+Afișează desktopul
+
+Emoji e simboli
+Emoji și simboluri
+
+Cronologia degli appunti
+Istoric clipboard
+
+Istantanea dello schermo
+Captură de ecran
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Ține apăsat Just pentru a le vedea
+
+Saluto
+Salut
+
+Eventi
+Evenimente
+
+Il saluto e la data
+Salutul și data
+
+Oggi, o tutto il mese
+Astăzi sau toată luna
+
+Memoria, rete e da quanto è acceso
+Memorie, rețea și timp de funcționare
+
+Il brano che suona, con i comandi
+Melodia redată, cu comenzi
+
+L'ultima nota
+Ultima notiță
+
+Le cose da fare
+Sarcinile tale
+
+La carica della batteria
+Nivelul bateriei
+
+Lo spazio libero dei dischi
+Spațiul liber pe discuri
+
+Le app di una cartella del launchpad
+Aplicațiile dintr-un dosar Launchpad
+
+Piccolo
+Mic
+
+Medio
+Mediu
+
+Grande
+Mare
+
+justOS si è dovuto fermare
+justOS a trebuit să se oprească
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+A apărut o problemă pe care sistemul nu o poate rezolva singur.
+
+Spegni e riaccendi il computer.
+Oprește și repornește computerul.
+
+Tramonto
+Apus
+
+Notte
+Noapte
+
+giù
+jos
+
+paggiù
+pgdn
+
+Su
+Sus
+
+Giù
+Jos
+
+Sinistra
+Stânga
+
+Destra
+Dreapta
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} nu este un dosar
+
+{}: non si può spostare un volume
+{}: un volum nu poate fi mutat
+
+{} non c'è più
+{} nu mai există
+
+{} non può andare dentro sé stessa
+{} nu poate fi mutat în sine
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Notițe
+
+Promemoria
+Mementouri
+
+Foto
+Fotografii
+
+Negozio
+Magazin
+
+Impostazioni
+Setări
+
+Gestione attività
+Manager de activități
+
+Terminale
+Terminal
+
+Tastiera su schermo
+Tastatură pe ecran
+
+Lente d'ingrandimento
+Lupă
+
+Strumento di cattura
+Instrument de decupare
+
+Registratore di suoni
+Reportofon
+
+Da Windows a justOS
+De la Windows la justOS
+
+Produttività
+Productivitate
+
+Multimedia
+Multimedia
+
+Giochi
+Jocuri
+
+Sviluppatori
+Dezvoltatori
+
+Ufficio
+Birou
+
+Creatività
+Creativitate
+
+Internet
+Internet
+
+Strumenti
+Instrumente
+
+Altre
+Altele
+
+Le app per macOS non funzionano su justOS.
+Aplicațiile macOS nu funcționează pe justOS.
+
+Si sta avviando: la finestra arriva tra poco.
+Se pornește: fereastra va apărea în curând.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox este deja deschis: deschide adresa de acolo sau închide-l și încearcă din nou.
+
+Serve Firefox per aprire le pagine web.
+E nevoie de Firefox pentru a deschide pagini web.
+
+Si avvia con Wine…
+Se pornește cu Wine…
+
+Wine non è riuscito ad avviarlo.
+Wine nu l-a putut porni.
+
+Un'altra installazione è ancora in corso.
+O altă instalare este încă în curs.
+
+L'installazione non è riuscita (codice {}).
+Instalarea a eșuat (cod {}).
+
+L'installazione non è partita.
+Instalarea nu a pornit.
+
+Installo «{}»…
+Se instalează „{}”…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+Pentru a deschide acest fișier Windows e nevoie de Wine, care nu există pe acest sistem.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Acest tip de AppImage (primul, acum depășit) nu se deschide pe justOS.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+Pentru a deschide un AppImage, copiază-l mai întâi într-un dosar din Acasă.
+
+Si estrae, ci vuole un po'…
+Se extrage, durează puțin…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+Acest AppImage nu a pornit: justOS are nevoie de programe Wayland, fără FUSE.
+
+Questo file .desktop non dice quale programma avviare.
+Acest fișier .desktop nu spune ce program să pornească.
+
+Il programma «{}» non è in questo sistema.
+Programul „{}” nu există pe acest sistem.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox este deja deschis: deschide pagina de acolo (Ctrl+O) sau închide-l și încearcă din nou.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+Patch-urile .msp nu funcționează pe justOS: ai nevoie de programul de actualizat, cu installerul său.
+
+I pacchetti .msix non funzionano su justOS.
+Pachetele .msix nu funcționează pe justOS.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+Clipboard primit de la {}
+
+Link aperto da {}
+Link deschis de pe {}
+
+vuole collegarsi a questo computer
+vrea să se conecteze la acest computer
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Introdu acest cod pe telefon. Dacă nu ai fost tu, refuză.
+
+Scrivi lettere, tesi e documenti Word.
+Scrie scrisori, lucrări și documente Word.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Procesorul de texte LibreOffice: deschide și salvează fișiere Microsoft Word (.docx, .doc) și OpenDocument, cu stiluri, tabele, imagini și PDF. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Ritocca foto e disegna, come Photoshop.
+Retușează fotografii și desenează, ca în Photoshop.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 editează fotografii și imagini: straturi, măști, filtre, pensule, text; deschide fișiere Photoshop (.psd). Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Grafică vectorială: logouri, pictograme, ilustrații.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape desenează grafică vectorială și salvează SVG, PDF și PNG, ca Illustrator. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Modellazione, animazione e rendering in 3D.
+Modelare, animație și randare 3D.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS modelează, sculptează, animează și randează în 3D (EEVEE și Cycles), cu noduri, simulări și editare video. Este versiunea oficială de pe blender.org, verificată cu suma SHA-256; desenează cu procesorul (Mesa llvmpipe), deci funcționează și fără placă grafică. EEVEE are nevoie de cel puțin 4 GB de memorie.
+
+Apre le app Android (.apk) con un doppio clic.
+Deschide aplicații Android (.apk) cu dublu clic.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Instalează Android Translation Layer: mediul de execuție Android (ART) cu frameworkul rescris peste GTK 4, astfel că fiecare aplicație Android se deschide într-o fereastră justOS, ca celelalte. După instalare, un dublu clic pe un fișier .apk o deschide. Provine din pachetele Alpine Linux, verificate cu semnăturile lor. Multe aplicații folosesc părți din Android care încă lipsesc: acelea se închid cu un mesaj.
+
+Cerca gli accordi, trasponili e suona.
+Găsește acorduri, transpune-le și cântă.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Aplicația JustApps pentru muzicieni, pentru justOS: găsește acordurile unei melodii pe Ultimate Guitar și Accordi e Spartiti, le afișează deasupra versurilor, le transpune (tonalitate și capodastru), le scrie ca C D E sau Do Re Mi și păstrează melodiile într-o bibliotecă. Scrisă în justScript: Magazinul o descarcă din dosarul justos/ al depozitului său.
+
+Le clip migliori di una live, dalla chat.
+Cele mai bune clipuri dintr-un stream, după chat.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Lipește linkul unui videoclip Twitch: JustClip citește chatul, găsește momentele în care explodează (râsete, hype, emoji, majuscule) și face din ele clipuri orizontale sau verticale cu FFmpeg, pe care îl instalează Magazinul. Scrisă în justScript: Magazinul o descarcă din dosarul justos/ al depozitului său.
+
+Converti video, audio, immagini e documenti.
+Convertește videoclipuri, audio, imagini și documente.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Alege un fișier și formatul dorit: JustConvert folosește FFmpeg pentru audio și video, ImageMagick pentru imagini, Pandoc și LibreOffice pentru documente și convertește singură JSON și CSV. Îți spune ce programe lipsesc, iar Magazinul le instalează. Scrisă în justScript: Magazinul o descarcă din dosarul justos/ al depozitului său.
+
+Un assistente AI che lavora nei tuoi progetti.
+Un asistent AI care lucrează în proiectele tale.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Cere-i lui JustCode să citească, să scrie sau să repare fișierele unui proiect: folosește modelul preferat (Gemini, Groq, OpenRouter, OpenAI sau un server compatibil) cu cheia ta, iar fiecare modificare și comandă trece mai întâi pe la tine. Scrisă în justScript: Magazinul o descarcă din dosarul justos/ al depozitului său.
+
+La posta elettronica, con calendario e rubrica.
+E-mail, cu calendar și contacte.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird citește și scrie e-mailuri pentru orice cont (Gmail, Outlook, al tău), cu filtre, calendar și contacte. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Legge PDF e documenti da stampare.
+Citește PDF-uri și documente pentru tipărire.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince deschide PDF, PostScript, DjVu și benzi desenate (.cbz), cu căutare, semne de carte și adnotări. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Foi de calcul ușoare; deschide fișiere Excel.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric este o foaie de calcul rapidă: formule, diagrame; deschide și salvează fișiere Excel (.xlsx, .xls). Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Appunti a mano e firme sui PDF.
+Notițe de mână și semnături pe PDF-uri.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ ia notițe de mână liberă și scrie sau semnează peste PDF-uri. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Un editor di testo semplice e veloce.
+Un editor de text simplu și rapid.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad deschide și editează fișiere text, cu file, căutare și culori pentru cod. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Un ambiente per scrivere codice, leggero.
+Un mediu ușor pentru scris cod.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany scrie cod în zeci de limbaje, cu culori, completare și compilare. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Trasferisce file con FTP e SFTP.
+Transferă fișiere prin FTP și SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla conectează computerul la un server FTP, FTPS sau SFTP și copiază fișiere în ambele sensuri. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Controlla da qui un altro computer.
+Controlează alt computer de aici.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina deschide desktopul altui computer prin RDP (Windows), VNC sau SSH. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Guarda le foto, veloce.
+Privește fotografii, rapid.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto afișează imaginile dintr-un dosar una după alta, pe ecran complet sau ca miniaturi. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Oltre ottanta solitari con le carte.
+Peste optzeci de pasiențe cu cărți.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider și încă optzeci de pasiențe. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Cerca testo in migliaia di file, velocissimo.
+Caută text în mii de fișiere, foarte rapid.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep caută o expresie regulată în toate fișierele dintr-un dosar, respectând .gitignore. Exemplu: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Găsește fișiere și dosare după nume.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+O alternativă simplă și rapidă la find. Exemplu: fd .txt
+
+Mostra i file con i colori della sintassi.
+Afișează fișiere cu evidențiere de sintaxă.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Ca cat, dar cu evidențiere de sintaxă și numere de linie. Exemplu: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Un vizualizator hexazecimal color.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Afișează conținutul binar al unui fișier în hexazecimal, colorat după tipul de octet.
+
+Trova e sostituisci, facile.
+Găsește și înlocuiește, ușor.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Înlocuiește text în fișiere cu o sintaxă simplă. Exemplu: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Căutare aproximativă interactivă.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Filtrează liste de text pe măsură ce tastezi. Exemplu: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+Briceagul elvețian pentru JSON.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Citește, filtrează și transformă date JSON din linia de comandă.
+
+jq per YAML, JSON e XML.
+jq pentru YAML, JSON și XML.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Citește și editează fișiere YAML, JSON, XML și TOML.
+
+Richieste web dal terminale.
+Cereri web din terminal.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Un client HTTP prietenos: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Citește Markdown în terminal.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Afișează fișiere Markdown cu titluri, liste și culori. Exemplu: glow README.md
+
+Quanto spazio occupano le cartelle.
+Cât spațiu ocupă dosarele.
+
+Un du più chiaro, con barre: dust sys:/home
+Un du mai clar, cu bare: dust sys:/home
+
+Conta le righe di codice.
+Numără liniile de cod.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Statisticile unui proiect pe limbaje: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+O listare modernă a fișierelor.
+
+Come ls, con colori, icone e albero: eza --tree
+Ca ls, cu culori, pictograme și arbore: eza --tree
+
+Differenze tra file, leggibili.
+Diferențe lizibile între fișiere.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Afișează diferențele dintre două fișiere cu culori și evidențiere.
+
+Esempi pratici dei comandi.
+Exemple practice de comenzi.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+Pagini tldr: exemple scurte pentru sute de comenzi. Exemplu: tldr tar
+
+Un editor di testo nel terminale.
+Un editor de text în terminal.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Un editor modern cu suport pentru mouse și comenzi familiare (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+Un manager de fișiere în terminal.
+
+Sfoglia le cartelle con la tastiera.
+Răsfoiește dosarele cu tastatura.
+
+La versione Windows di jq.
+Versiunea Windows a jq.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+Același jq, compilat pentru Windows: justOS îl rulează cu winrun.
+
+ripgrep compilato per Windows.
+ripgrep compilat pentru Windows.
+
+La versione Windows (MinGW) di ripgrep.
+Versiunea Windows (MinGW) a ripgrep.
+
+Registra e modifica l'audio, traccia per traccia.
+Înregistrează și editează audio, pistă cu pistă.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity înregistrează de la microfon sau placa de sunet, taie, unește și mixează piste, elimină zgomotul, schimbă viteza și înălțimea și salvează WAV, MP3, OGG și FLAC. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Scrivi spartiti e ascoltali.
+Scrie partituri și ascultă-le.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore scrie partituri pentru orice instrument: note, acorduri, versuri, tabulatură de chitară; le redă cu propriile sunete, le tipărește și exportă PDF, MusicXML și MIDI. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Converte e taglia audio e video.
+Convertește și taie audio și video.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg convertește aproape orice format audio și video (MP4, MKV, WebM, MP3, WAV…), taie, redimensionează și descarcă videoclipuri transmise online. Nu are fereastră: îl folosesc aplicații (ca JustClip și JustConvert) și Terminalul. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Converte e ridimensiona le immagini.
+Convertește și redimensionează imagini.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick convertește imagini între PNG, JPEG, WebP, GIF, TIFF și alte formate, le redimensionează, rotește și comprimă. Nu are fereastră: îl folosesc aplicații (ca JustClip și JustConvert) și Terminalul. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Converte i documenti tra Markdown, Word e HTML.
+Convertește documente între Markdown, Word și HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc transformă documente între Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX și multe alte formate. Nu are fereastră: îl folosesc aplicații (ca JustClip și JustConvert) și Terminalul. Din arhiva Debian 13, semnată de Debian: Magazinul descarcă și pachetele necesare și le instalează cu dpkg.
+
+Scopri tutte le caselle senza far saltare una mina.
+Descoperă toate pătratele fără să detonezi vreo mină.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Desenează și pictează cu mouse-ul: pensule, forme, culori și găleată de umplere.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+Faimosul puzzle cu numere: unește plăcuțele egale până la 2048.
+
+Mangia le mele e cresci, senza morderti la coda.
+Mănâncă merele și crește, fără să-ți muști coada.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Fiecare rând, coloană și careu cu numerele de la 1 la 9.
+
+Il gioco del tris contro il computer.
+X și 0 împotriva computerului.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} a vrut să-ți trimită {}, dar nu este destul spațiu
+
+Registrazione
+Înregistrare
+
+Invia al telefono
+Trimite pe telefon
+
+Invio a {}
+Se trimite la {}
+
+Roma
+Roma
+
+Londra
+Londra
+
+Lisbona
+Lisabona
+
+Parigi
+Paris
+
+Berlino
+Berlin
+
+Zurigo
+Zürich
+
+Atene
+Atena
+
+Bucarest
+București
+
+Mosca
+Moscova
+
+Il Cairo
+Cairo
+
+Pechino
+Beijing
+
+San Paolo
+São Paulo
+
+parola
+cuvânt
+
+parole
+cuvinte
+
+carattere
+caracter
+
+caratteri
+caractere
+
+riga
+linie
+
+righe
+linii
+
+processore
+procesor
+
+processori
+procesoare
+
+volta
+potrivire
+
+volte
+potriviri
+
+brano
+melodie
+
+brani
+melodii
+
+Invia a {}
+Trimite la {}
+
+Invia appunti
+Trimite clipboardul
+
+Appunti inviati al telefono
+Clipboard trimis pe telefon
+
+gli appunti sono vuoti
+clipboardul este gol
+
+testo troppo lungo
+text prea lung
+
+CONNESSI
+CONECTATE
+
+ABBINATI
+ASOCIATE
+
+batteria {}% in carica
+baterie {}% în încărcare
+
+batteria {}%
+baterie {}%
+
+guarda lo schermo
+privește ecranul
+
+elenca i comandi, o ne spiega uno
+afișează comenzile sau explică una
+
+elenca i file di una cartella (anche: dir)
+afișează fișierele unui dosar (și: dir)
+
+cambia la cartella corrente
+schimbă dosarul curent
+
+mostra un file di testo (anche: type)
+afișează un fișier text (și: type)
+
+mostra i byte di un file in esadecimale
+afișează octeții unui fișier în hexazecimal
+
+riscrive un file con un testo
+suprascrie un fișier cu un text
+
+aggiunge una riga di testo a un file
+adaugă o linie de text la un fișier
+
+crea una cartella (anche quelle intermedie)
+creează un dosar (și pe cele intermediare)
+
+elimina un file o una cartella (anche: del)
+șterge un fișier sau un dosar (și: del)
+
+rinomina o sposta dentro lo stesso volume
+redenumește sau mută în același volum
+
+copia un file
+copiază un fișier
+
+elenca i volumi montati
+afișează volumele montate
+
+elenca dischi e partizioni
+afișează discurile și partițiile
+
+crea un volume JustFS su un disco
+creează un volum JustFS pe un disc
+
+cerca errori in un volume
+caută erori într-un volum
+
+smonta un volume (prima di togliere il disco)
+demontează un volum (înainte de a scoate discul)
+
+elenca i dispositivi e i loro driver
+afișează dispozitivele și driverele lor
+
+gestisce i driver
+gestionează driverele
+
+mostra o cambia il layout della tastiera
+afișează sau schimbă aspectul tastaturii
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: adaptorul, dispozitivele, asocierea
+
+quanta memoria è in uso
+câtă memorie este folosită
+
+programmi e thread in esecuzione
+programe și fire de execuție active
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+semnale în așteptare și măști de fire ale unui program Linux (fără pid: programele cu semnale în așteptare)
+
+termina un programma
+închide un program
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+programele suspendate cu Ctrl+Z sau continuate cu bg
+
+riprende in primo piano un programma sospeso
+reia în prim-plan un program suspendat
+
+fa ripartire un programma sospeso senza aspettarlo
+reia un program suspendat fără a-l aștepta
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+ce rulează fiecare procesor și golirile TLB cauzate de programe
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+unde a așteptat nucleul după blocări și unde a ținut mutexurile cel mai mult
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+unde se află un fir al unui program Linux (bibliotecă+offset), eșantionat; busy: cele mai ocupate patru
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+timp de câteva secunde (2): cât a stat inactiv fiecare procesor, cele mai ocupate fire, apelurile de sistem ale programelor Linux
+
+le porte di messaggi con un nome, e di chi sono
+porturile de mesaje cu nume și ale cui sunt
+
+cosa possono usare le app fuori dalla loro sandbox
+ce pot folosi aplicațiile în afara sandboxului lor
+
+gli aggiornamenti delle app installate
+actualizările aplicațiilor instalate
+
+gli aggiornamenti di justOS: i due slot di sistema
+actualizările justOS: cele două sloturi de sistem
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+intrările de pornire ale firmware-ului UEFI; next: cea pentru următoarea pornire, o singură dată
+
+installa justOS su un disco di questo computer, cancellandolo
+instalează justOS pe un disc al acestui computer, ștergându-l
+
+prova a spostare e copiare file come quando li trascini
+încearcă mutarea și copierea fișierelor ca atunci când le tragi
+
+avvia un programma (basta anche: <programma>)
+pornește un program (merge și doar <program>)
+
+le linee di interrupt e gli interrupt a messaggio
+liniile de întrerupere și întreruperile semnalate prin mesaje
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+interfețe de rețea și adrese; adresa manual sau prin DHCP
+
+manda richieste ICMP echo
+trimite cereri ICMP echo
+
+reti Wi-Fi: cerca, connetti, dimentica
+rețele Wi-Fi: scanare, conectare, uitare
+
+cerca l'indirizzo di un nome di host
+caută adresa unui nume de gazdă
+
+scarica dal web (http e https)
+descarcă de pe web (http și https)
+
+la somma SHA-256 di un file
+suma SHA-256 a unui fișier
+
+informazioni su questo computer
+informații despre acest computer
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+baterie, temperaturi și firmware (ACPI); sim: o baterie falsă pentru testarea interfeței
+
+data e ora
+data și ora
+
+il fuso orario e l'ora dalla rete
+fusul orar și ora din rețea
+
+da quanto tempo il computer è acceso
+de cât timp este pornit computerul
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+jurnalul de sistem, și al ultimei sesiuni sau al unei căderi; save îl scrie pe stickurile USB
+
+mostra sullo schermo i messaggi di debug
+afișează pe ecran mesajele de depanare
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+scrie în jurnal apelurile de sistem ale programelor Linux: doar cele eșuate, doar unele, doar ale unui fir
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+mediul programelor Linux pornite de acum înainte
+
+scrive un testo
+afișează un text
+
+mostra una notifica sulla scrivania
+afișează o notificare pe desktop
+
+rallenta le animazioni della barra (per filmarle)
+încetinește animațiile barei (pentru filmare)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+un stick USB fals pe desktop (pentru capturi de ecran)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+ca trei degete pe touchpad, deplasate cu dx și dy µm (dreapta și jos pozitiv); end le ridică
+
+mostra il testo degli appunti, o ci mette quello dato
+afișează textul din clipboard sau pune acolo textul dat
+
+pulisce lo schermo (anche: cls)
+șterge ecranul (și: cls)
+
+riavvia il computer (anche: reboot)
+repornește computerul (și: reboot)
+
+spegne il computer (anche: off)
+închide computerul (și: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+suspendă păstrând memoria alimentată (și: sleep): în RAM (S3) sau cu alimentarea pornită (s2idle); se trezește cu o tastă, butonul de pornire sau după secundele date
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+instalează un program din Magazin (și: pkg); un .deb merge la dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+pachete Debian: instalează un .deb cu tot ce îi trebuie din arhiva Debian (ca apt) sau un pachet după nume; dublu clic pe un .deb face la fel, cu o fereastră
+
+rimuove un programma installato dal Negozio
+elimină un program instalat din Magazin
+
+riproduce un file audio
+redă un fișier audio
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+cântă o notă (fără valori: 440 Hz timp de 500 ms)
+
+mostra o cambia il volume
+afișează sau schimbă volumul
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+ieșirile audio (difuzoare, căști Bluetooth): le afișează sau alege unde redă sistemul
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: dispozitivele din apropiere, trimite fișiere și texte, acceptă sau refuză ce sosește
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: telefoanele conectate și asociate, codul de asociere, fișiere și apeluri către telefon
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+numele computerului: îl afișează, îl schimbă sau verifică pachetul DHCP care îl trimite
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+textele desenate care lipsesc din catalogul limbii interfeței (pentru testul de traducere)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+configurarea la prima pornire: unde a ajuns sau o marchează ca făcută fără întrebări (pentru teste automate)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+profilurile (Base, Studio, Dev Kit): care există și care sunt alese, progresul instalării programelor lor; adaugă unul sau reîncearcă programele eșuate
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+afișează rezoluțiile ecranului, comută la una, schimbă dimensiunea interfeței sau aranjarea monitoarelor
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+câte cadre a desenat interfața în ultima secundă; sau setează maximul pe secundă
+
+<disco> <etichetta>
+<disc> <etichetă>
+
+<file> <testo>
+<fișier> <text>
+
+<host> [numero]
+<gazdă> [număr]
+
+<nome>
+<nume>
+
+<percorso>
+<cale>
+
+<programma> [argomenti]
+<program> [argumente]
+
+<testo>
+<text>
+
+<tid>|busy [campioni]
+<tid>|busy [eșantioane]
+
+<titolo> <testo> [icona]
+<titlu> <text> [pictogramă]
+
+[-r] <percorso>
+[-r] <cale>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[NUME=valoare | NUME=]
+
+[add <profilo> | retry]
+[add <profil> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[comandă]
+
+[idle | ram] [secondi] | check
+[idle | ram] [secunde] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <disc> [--yes-erase <cod>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <fus> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <intrare>]
+
+[nome | check]
+[nume | check]
+
+[nome]
+[nume]
+
+[numero]
+[număr]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[cale]
+
+[righe]
+[linii]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[secunde]
+
+[testo]
+[text]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <ori> | normal
+
+usb <nome> | usb off
+usb <nume> | usb off
+
+Menu Start
+Meniu Start
+
+troppi file
+prea multe fișiere
+
+troppi processi
+prea multe procese
+
+{} ({} file)
+{} ({} fișiere)
+
+{} file
+{} fișiere
+
+nessuna risposta
+niciun răspuns
+
+file cambiato
+fișier modificat
+
+niente da inviare
+nimic de trimis
+
+non ricevuto
+neprimit
+
+risposta strana
+răspuns neașteptat
+
+spazio esaurito
+spațiu insuficient
+
+Scaricati pieno
+Descărcări este plin
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, compilatoarele (C, C++, Rust, Go, Java, Python, JavaScript și altele: compila <file> compilează și rulează) și instrumente de terminal (ripgrep, fd, delta, jq). În curând: terminal derulant, inspector de interfață, starea Git în dosarele din Fișiere și chei SSH în Setări.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+sigla justOS și informațiile sistemului (și: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+iluminarea tastaturii, dacă firmware-ul permite reglarea ei
+
+[livello | on | off | up | down]
+[nivel | on | off | up | down]
+
+Widget di {}
+Widget {}
+
+Il widget di un'app
+Widgetul unei aplicații
+
+L'app non lo mostra più
+Aplicația nu îl mai afișează
+
+Pacchetti Debian: {}.
+Pachete Debian: {}.
+
+Pacchetti Debian: {} e altri {}.
+Pachete Debian: {} și încă {}.
+
+Pacchetti aggiornati
+Pachete actualizate
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Pachete Debian cu versiune nouă: {}. În terminal: deb upgrade.
+
+Cavo scollegato
+Cablu deconectat
+
+[previous | crash] [righe] | save
+[previous | crash] [linii] | save
+
+justOS si era bloccato
+justOS se blocase
+
+justOS non è stato spento
+justOS nu a fost închis corect
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+Jurnalul de data trecută este în sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+Nu este un fișier audio care poate fi redat
+
+Questo tipo di file audio non è supportato
+Acest tip de fișier audio nu este acceptat
+
+Il file audio è rovinato
+Fișierul audio este deteriorat
+
+programmi Linux sul disco di installazione: {}
+programe Linux pe discul de instalare: {}
+
+i programmi Linux non sono aperti
+programele Linux nu sunt deschise
+
+programmi Linux: {}: {}
+programe Linux: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Al monitorului principal: celelalte îl folosesc pe al lor
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+sectoare de {} octeți: justOS se instalează pe discuri cu sectoare de 512 sau 4096 octeți
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+sectoare de 4096 octeți: computerul îl poate porni doar în modul UEFI, iar justOS a pornit acum din BIOS
+
+justOS userà i primi {} dei {} del disco
+justOS va folosi primii {} din cei {} ai discului
+
+Panoramica
+Prezentare
+
+Memoria
+Memorie
+
+Archiviazione
+Stocare
+
+Dispositivi
+Dispozitive
+
+Aggiornamenti
+Actualizări
+
+Sistema
+Sistem
+
+Processore
+Procesor
+
+Schermo
+Afișaj
+
+Grafica
+Grafică
+
+Framebuffer del firmware
+Framebuffer firmware
+
+Nessuno
+Niciunul
+
+Energia
+Alimentare
+
+Avvio sicuro
+Pornire securizată
+
+Spento
+Dezactivată
+
+Acceso da
+Pornit de
+
+  {}: {} liberi su {} ({})\n
+  {}: {} liberi din {} ({})\n
+
+Copiate
+Copiate
+
+Copia le informazioni
+Copiază informațiile
+
+Scritto da zero, in Rust · © just
+Scris de la zero, în Rust · © just
+
+{} in tutto
+{} în total
+
+In uso
+Utilizată
+
+Quello che il sistema e le app tengono.
+Ce ocupă sistemul și aplicațiile.
+
+Cache dei dischi
+Cache disc
+
+File letti di recente: si libera da sola quando serve.
+Fișiere citite recent: eliberată automat la nevoie.
+
+Libera
+Liberă
+
+Pronta per le app.
+Gata pentru aplicații.
+
+{} volumi · {} liberi su {}
+{} volume · {} liberi din {}
+
+{} liberi su {}{}
+{} liberi din {}{}
+
+In memoria: si svuota allo spegnimento
+În memorie: se golește la închidere
+
+{} dispositivi, tutti con un driver
+{} dispozitive, toate cu driver
+
+Tutti
+Toate
+
+Senza driver
+Fără driver
+
+Tutti hanno un driver
+Toate au driver
+
+Ogni dispositivo di questo computer funziona con justOS.
+Toate dispozitivele acestui computer funcționează cu justOS.
+
+Classe
+Clasă
+
+Revisione
+Revizie
+
+Nessun driver per questo dispositivo.
+Niciun driver pentru acest dispozitiv.
+
+gestito dal sistema
+gestionat de sistem
+
+Non ancora controllato
+Încă neverificat
+
+Cerca se c'è una versione nuova di justOS.
+Caută o versiune nouă de justOS.
+
+justOS è aggiornato
+justOS este actualizat
+
+La {} è l'ultima versione.
+Versiunea {} este cea mai recentă.
+
+C'è una versione nuova
+Este disponibilă o versiune nouă
+
+justOS {} è pronto da installare.
+justOS {} este gata de instalare.
+
+justOS {} è nelle release su GitHub.
+justOS {} este în versiunile publicate pe GitHub.
+
+Scarico
+Se descarcă
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} din {} ({}%)
+
+Installo
+Se instalează
+
+Scrivo justOS {} accanto a questo sistema… {}%
+Se scrie justOS {} lângă acest sistem… {}%
+
+Pronto al riavvio
+Gata de repornire
+
+justOS {} parte al prossimo riavvio.
+justOS {} va porni la următoarea repornire.
+
+Non riuscito
+Eșuat
+
+Riavvia ora
+Repornește acum
+
+Cerca aggiornamenti
+Caută actualizări
+
+Annulla
+Anulare
+
+Passa a
+Treci la
+
+Torna a
+Revino la
+
+Le due copie di justOS
+Cele două copii justOS
+
+ (in prova: se non parte, si torna indietro)
+ (de probă: dacă nu pornește, revine)
+
+L'altra
+Cealaltă
+
+Al riavvio
+La repornire
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+O actualizare se scrie pe cealaltă copie: cea în uz rămâne neschimbată.
+
+Modifica
+Editare
+
+Vista
+Vizualizare
+
+Info sistema
+Despre acest computer
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Asociază doar dacă dispozitivul afișează același cod.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Tastează codul pe dispozitiv, apoi apasă Enter acolo. Fereastra se închide singură.
+
+Scrivi il codice che mostra il dispositivo.
+Introdu codul afișat de dispozitiv.
+
+Associa
+Asociază
+
+Errore
+Eroare
+
+Troppo grande
+Prea mare
+
+Non si divide per zero
+Nu se poate împărți la zero
+
+Solo interi da 0 a 40
+Doar numere întregi de la 0 la 40
+
+Base
+De bază
+
+Scientifica
+Științific
+
+Cronologia
+Istoric
+
+un clic riprende il risultato.
+clic pentru a refolosi rezultatul.
+
+Cancella la cronologia
+Șterge istoricul
+
+Calcolatrice
+Calculator
+
+Copia il risultato
+Copiază rezultatul
+
+Incolla
+Lipește
+
+Cancella
+Șterge
+
+Lunedì
+Luni
+
+Martedì
+Marți
+
+Mercoledì
+Miercuri
+
+Giovedì
+Joi
+
+Venerdì
+Vineri
+
+Sabato
+Sâmbătă
+
+Domenica
+Duminică
+
+Blu
+Albastru
+
+Verde
+Verde
+
+Arancio
+Portocaliu
+
+Viola
+Violet
+
+Rosso
+Roșu
+
+Giallo
+Galben
+
+Tutto il giorno
+Toată ziua
+
+Capodanno
+Anul Nou
+
+Epifania
+Boboteaza
+
+Festa della Liberazione
+Ziua Eliberării
+
+Festa del Lavoro
+Ziua Muncii
+
+Festa della Repubblica
+Ziua Republicii
+
+Ferragosto
+Adormirea Maicii Domnului
+
+Ognissanti
+Ziua Tuturor Sfinților
+
+Immacolata
+Imaculata Concepție
+
+Natale
+Crăciun
+
+Pasqua
+Paște
+
+Lunedì dell'Angelo
+A doua zi de Paște
+
+Oggi
+Astăzi
+
+Domani
+Mâine
+
+Scrivi un titolo
+Introdu un titlu
+
+L'ora d'inizio non va (es. 9:30)
+Ora de început nu este validă (ex. 9:30)
+
+Nessun evento
+Niciun eveniment
+
+Invio per aggiungerne uno
+Enter pentru a adăuga unul
+
+Nuovo evento
+Eveniment nou
+
+Mese
+Lună
+
+Settimana
+Săptămână
+
+Modifica evento
+Editează evenimentul
+
+Titolo
+Titlu
+
+Giorno
+Zi
+
+A un'ora
+La o oră
+
+Dura tutto il giorno, senza un orario.
+Durează toată ziua, fără oră.
+
+Dalle
+De la
+
+Colore
+Culoare
+
+Elimina
+Șterge
+
+Salva
+Salvează
+
+Evento
+Eveniment
+
+Vai a oggi
+Salt la azi
+
+Calendario
+Calendar
+
+Fotocamera
+Cameră
+
+Non salvata: {}
+Nesalvată: {}
+
+Usare la fotocamera?
+Folosești camera?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+Camera o folosește doar cât timp fereastra ei este deschisă.
+
+Consenti
+Permite
+
+Non consentire
+Nu permite
+
+La fotocamera non è consentita
+Camera nu este permisă
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+Poți schimba asta în Setări › Confidențialitate › Cameră.
+
+Nessuna fotocamera trovata
+Nicio cameră găsită
+
+La fotocamera si sta avviando…
+Camera pornește…
+
+Collega una webcam USB: si accende da sola.
+Conectează o cameră web USB: pornește singură.
+
+Sono le {}.
+Este ora {}.
+
+Sveglia
+Alarmă
+
+Ora del mondo
+Ceas mondial
+
+Sveglie
+Alarme
+
+Cronometro
+Cronometru
+
+Timer
+Temporizator
+
+lunedì
+luni
+
+martedì
+marți
+
+mercoledì
+miercuri
+
+giovedì
+joi
+
+venerdì
+vineri
+
+sabato
+sâmbătă
+
+domenica
+duminică
+
+Una volta
+O dată
+
+Ogni giorno
+Zilnic
+
+Giorni feriali
+Zile lucrătoare
+
+Fine settimana
+Weekenduri
+
+tra meno di un minuto
+în mai puțin de un minut
+
+Il tempo è scaduto.
+Timpul a expirat.
+
+Nessuna città
+Niciun oraș
+
+1 città
+1 oraș
+
+{} città
+{} orașe
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+Adaugă un oraș cu butonul + (sau Ctrl+N).
+
+Ieri
+Ieri
+
+Aggiungi una città
+Adaugă un oraș
+
+Cerca una città
+Caută un oraș
+
+Nessuna città trovata
+Niciun oraș găsit
+
+La prossima suona alle {}, {}
+Următoarea sună la {}, {}
+
+Nessuna sveglia
+Nicio alarmă
+
+Nessuna sveglia attiva
+Nicio alarmă activă
+
+Aggiungine una con il tasto + (o Ctrl+N).
+Adaugă una cu butonul + (sau Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Alarmele sună cât timp Ceasul este deschis, chiar și minimizat.
+
+Modifica sveglia
+Editează alarma
+
+Nuova sveglia
+Alarmă nouă
+
+Ora non valida
+Oră nevalidă
+
+Ora
+Ora
+
+Nome
+Nume
+
+Ripeti
+Repetare
+
+Ferma
+Oprește
+
+In corso
+În curs
+
+Premi Spazio per partire
+Apasă Spațiu pentru a porni
+
+Fermo
+Oprit
+
+Giro
+Tur
+
+Azzera
+Resetează
+
+Stop
+Stop
+
+Avvia
+Start
+
+Tempo del giro
+Timp pe tur
+
+Totale
+Total
+
+Il tempo è scaduto
+Timpul a expirat
+
+In pausa
+În pauză
+
+Pausa
+Pauză
+
+Riprendi
+Reia
+
+Non valido: prova 7:30 o 90
+Nevalid: încearcă 7:30 sau 90
+
+File
+Fișier
+
+Aggiungi una città o una sveglia
+Adaugă un oraș sau o alarmă
+
+Orologio
+Ceas
+
+Spento: i telefoni non trovano questo computer
+Oprit: telefoanele nu găsesc acest computer
+
+Codice per abbinare {}
+Cod de asociere {}
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Deschide JustOS Link pe telefon, în aceeași rețea Wi-Fi, și atinge acest computer.
+
+Accendi Link per collegare un telefono.
+Activează Link pentru a conecta un telefon.
+
+ · guarda lo schermo
+ · privește ecranul
+
+Invia file
+Trimite fișier
+
+Squilla
+Sună
+
+{} {} · {} di {}
+{} {} · {} din {}
+
+Invio
+Se trimite
+
+Ricezione
+Se primește
+
+Dimentica
+Uită
+
+L'app per Android: justos.dev/link
+Aplicația Android: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+În browser: http://{}:{} · aplicație: justos.dev/link
+
+telefono non connesso
+telefon neconectat
+
+percorso non valido
+cale nevalidă
+
+file non trovato
+fișier negăsit
+
+{} è connesso
+{} este conectat
+
+Codice per {}: {}
+Cod pentru {}: {}
+
+{} non inviato
+{} netrimis
+
+{} non trovato
+{} negăsit
+
+ci mette troppo
+durează prea mult
+
+non riesco a preparare la cartella di lavoro
+nu pot pregăti dosarul de lucru
+
+dpkg non c'è in questo sistema
+dpkg nu există pe acest sistem
+
+dpkg non parte: {}
+dpkg nu pornește: {}
+
+{}: non è una cartella dello store
+{}: nu este un dosar al magazinului
+
+non riesco a estrarre l'archivio: {}
+nu pot extrage arhiva: {}
+
+non riesco a togliere {}: {}
+nu pot elimina {}: {}
+
+Non riesco a leggere il pacchetto: {}.
+Nu pot citi pachetul: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+Fișierul nu este un pachet Debian valid sau este deteriorat.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Acest pachet este pentru programe pe 32 de biți (i386): justOS instalează doar pachete amd64 sau „all”.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Acest pachet este pentru alt tip de procesor ({}): justOS instalează doar pachete amd64 sau „all”.
+
+nome di pacchetto non valido
+nume de pachet nevalid
+
+«{}» fa parte del sistema: non si toglie
+„{}” face parte din sistem: nu poate fi eliminat
+
+«{}» non è installato
+„{}” nu este instalat
+
+un'altra installazione è in corso
+o altă instalare este în curs
+
+dpkg è finito con {}: {}
+dpkg s-a încheiat cu {}: {}
+
+Si scarica dall'archivio di Debian: {}
+Descărcat din arhiva Debian: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+Mai e nevoie de 1 pachet, {} de descărcat
+
+Servono anche {} pacchetti, {} da scaricare
+Mai sunt necesare {} pachete, {} de descărcat
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+CD-ul live nu are spațiu suficient (e nevoie de aproximativ {} liberi): instalează justOS pe un disc pentru a adăuga programe.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Spațiu insuficient: e nevoie de aproximativ {} liberi.
+
+«{}» è già installato, nella versione più recente ({})
+„{}” este deja instalat, în cea mai recentă versiune ({})
+
+non riesco a creare la cartella dei pacchetti
+nu pot crea dosarul pachetelor
+
+Scarico {} ({} di {})…
+Se descarcă {} ({} din {})…
+
+Non riesco ad avviare l'installazione: {}.
+Nu pot porni instalarea: {}.
+
+Copio i file…
+Se copiază fișierele…
+
+Un'altra installazione è in corso: aspetta che finisca.
+O altă instalare este în curs: așteaptă să se termine.
+
+Lo scaricamento non è riuscito: {}.
+Descărcarea a eșuat: {}.
+
+«{}» non risulta installato dopo dpkg.
+„{}” nu apare ca instalat după dpkg.
+
+Fatto
+Gata
+
+non trovo il file
+nu găsesc fișierul
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+nu pot copia pachetul în sistem (lipsă de spațiu?)
+
+Scarico l'indice di {}: {} di {}
+Se descarcă indexul {}: {} din {}
+
+Leggo l'indice dei pacchetti…
+Se citește indexul pachetelor…
+
+un altro pacchetto
+alt pachet
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+Un fișier din acest pachet ({}) aparține deja lui „{}”: nu îl voi suprascrie.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Nu îl pot instala: depinde de {}, care nu se potrivesc cu acest sistem.
+
+Non va d'accordo con «{}», che è già installato.
+Intră în conflict cu „{}”, care este deja instalat.
+
+Lo spazio è finito durante l'installazione.
+Spațiul s-a epuizat în timpul instalării.
+
+Il pacchetto è per un altro tipo di processore.
+Pachetul este pentru alt tip de procesor.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Un pas al instalării (un script al pachetului) a eșuat.
+
+L'installazione non è riuscita.
+Instalarea a eșuat.
+
+«{}» è installato
+„{}” este instalat
+
+Lo trovi nel launcher.
+Îl găsești în lansator.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Nu are fereastră: folosește-l din Terminal, cu comanda „{}”.
+
+Non ha una finestra né un comando da avviare.
+Nu are fereastră și nicio comandă de pornire.
+
+«{}» è installato: lo trovi nel launcher.
+„{}” este instalat: îl găsești în lansator.
+
+«{}» è installato. {}
+„{}” este instalat. {}
+
+Reinstalla
+Reinstalează
+
+Aggiorna
+Actualizează
+
+Installa
+Instalează
+
+Chiudi
+Închide
+
+Apri
+Deschide
+
+È già installato, nella stessa versione.
+Este deja instalat, în aceeași versiune.
+
+Ora c'è la versione {}: verrà sostituita.
+Versiunea {} este instalată acum: va fi înlocuită.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Din arhiva Debian: index semnat, fișiere verificate.
+
+Installazione di «{}»
+Se instalează „{}”
+
+Installazione
+Instalare
+
+Leggo il pacchetto…
+Se citește pachetul…
+
+Cerco quello che gli serve…
+Se caută ce îi trebuie…
+
+«{}» non si installa
+„{}” nu poate fi instalat
+
+Non posso aprire il pacchetto
+Nu pot deschide pachetul
+
+Un momento.
+Un moment.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Lipsesc unele pachete necesare: le caut în arhiva Debian.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+indexul {} nu are o semnătură validă de la cheia sa: nu îl folosesc
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+indexul {} nu are o semnătură Debian validă: nu îl folosesc
+
+l'indice di {} non è firmato: non lo uso
+indexul {} nu este semnat: nu îl folosesc
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+indexul {} a expirat (sau ceasul este în avans)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+indexul pachetelor {} nu corespunde celui semnat
+
+l'indice di {} è danneggiato
+indexul {} este deteriorat
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+lipsesc cheile arhivei Debian (debian-archive-keyring): nu pot verifica ce descarc
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+„{}” are nevoie de „{}”, care nu este nici în sistem, nici în arhiva Debian.
+
+, che è installato
+, care este instalat
+
+non va d'accordo con
+intră în conflict cu
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+„{}” {} „{}”{}: nu voi elimina pachete ca să-i fac loc.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+Ar fi nevoie de o versiune mai nouă a „{}”, dar „{}” cere versiunea instalată ({}).
+
+«{}» è per un altro tipo di processore ({}).
+„{}” este pentru alt tip de procesor ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+„{}” este un pachet virtual: îl oferă mai multe pachete, alege unul
+
+«{}» non c'è nell'archivio di Debian
+„{}” nu este în arhiva Debian
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+indexul nu oferă suma SHA-256 pentru „{}”: nu îl descarc
+
+«{}» scaricato non corrisponde all'indice firmato
+„{}” descărcat nu corespunde indexului semnat
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+nu pot salva pachetele descărcate (lipsă de spațiu?)
+
+Immagini
+Imagini
+
+Anteprima
+Previzualizare
+
+Pagine web
+Pagini web
+
+Editor di testo
+Editor de text
+
+Apri con Anteprima
+Deschide cu Previzualizare
+
+Apri con Paint
+Deschide cu Paint
+
+Apri con Editor di testo
+Deschide cu Editor de text
+
+Virtuale
+Virtual
+
+Nessuna
+Niciuna
+
+Gestione disco
+Gestionare discuri
+
+Dischi
+Discuri
+
+Nessun disco
+Niciun disc
+
+{} · {} · liberi {} su {}
+{} · {} · {} liberi din {}
+
+Espelli
+Scoate
+
+Sconosciuta
+Necunoscut
+
+{} · non montata
+{} · nemontat
+
+{}: non espulso ({})
+{}: nescos ({})
+
+Faccine
+Fețe zâmbitoare
+
+Persone
+Persoane
+
+Cuori
+Inimi
+
+Natura
+Natură
+
+Cibo
+Mâncare
+
+Attività
+Activități
+
+Viaggi
+Călătorii
+
+Oggetti
+Obiecte
+
+Simboli
+Simboluri
+
+Le emoji che scegli compaiono qui
+Emoji-urile alese apar aici
+
+Niente negli appunti
+Nimic în clipboard
+
+Quello che copi resta qui finché non spegni
+Ce copiezi rămâne aici până închizi computerul
+
+Emoji e appunti
+Emoji și clipboard
+
+Appunti
+Clipboard
+
+Cancella tutto
+Șterge tot
+
+Home
+Acasă
+
+Scrivania
+Desktop
+
+Documenti
+Documente
+
+Scaricati
+Descărcări
+
+Musica
+Muzică
+
+Video
+Videoclipuri
+
+Cestino
+Coș
+
+Immagine
+Imagine
+
+Documento di testo
+Document text
+
+Archivio
+Arhivă
+
+Codice sorgente
+Cod sursă
+
+Applicazione
+Aplicație
+
+Cartella
+Dosar
+
+Non si può spostare nel Cestino: {}
+Nu se poate muta în Coș: {}
+
+Non si può eliminare: {}
+Nu se poate șterge: {}
+
+Nuova cartella
+Dosar nou
+
+Nuova cartella {}
+Dosar nou {}
+
+Non si può creare: {}
+Nu se poate crea: {}
+
+Il file è vuoto
+Fișierul este gol
+
+Ovunque
+Peste tot
+
+Nessun risultato
+Niciun rezultat
+
+Cerca nei file
+Caută fișiere
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+După nume, chiar și doar inițialele sau cu o greșeală de scriere. Între ghilimele, cuvintele exacte. Fișierele text și după conținut.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Nimic nu se numește așa și nu conține asta, pe niciun disc.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+Nimic din „{}” nu se numește așa și nu conține asta. Încearcă să cauți Peste tot.
+
+Progetti
+Proiecte
+
+Nuova scheda
+Filă nouă
+
+Chiudi la scheda
+Închide fila
+
+Rinomina
+Redenumește
+
+Sposta nel cestino
+Mută în Coș
+
+Seleziona tutto
+Selectează tot
+
+Cerca
+Caută
+
+Vai
+Salt
+
+Cartella superiore
+Dosarul părinte
+
+Scheda successiva
+Fila următoare
+
+Risorse
+Locații
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+Ce ștergi rămâne aici până golești Coșul.
+
+Il cestino è vuoto
+Coșul este gol
+
+Trascina qui i file da copiare.
+Trage fișiere aici pentru a le copia.
+
+La cartella è vuota
+Dosarul este gol
+
+Elimina definitivamente
+Șterge definitiv
+
+Sposta nel Cestino
+Mută în Coș
+
+Apri in una nuova scheda
+Deschide într-o filă nouă
+
+Mostra nella cartella
+Afișează în dosar
+
+Svuota il Cestino
+Golește Coșul
+
+Tutti i tipi
+Toate tipurile
+
+Cartelle
+Dosare
+
+Archivi
+Arhive
+
+Codice
+Cod
+
+Processi
+Procese
+
+Rete
+Rețea
+
+Disco
+Disc
+
+App
+Aplicații
+
+Programmi
+Programe
+
+Termina
+Termină
+
+ (nel dock)
+ (în Dock)
+
+Niente si chiama «{}».
+Nimic nu se numește „{}”.
+
+Nessun processo
+Niciun proces
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · Memorie {} din {} · Rețea {}/s · Disc {}/s · pornit de {} h {} min
+
+Utilizzo
+Utilizare
+
+Del sistema
+Sistem
+
+Cambi di contesto
+Comutări de context
+
+Dei programmi
+Programe
+
+Di justOS
+justOS
+
+Ne usa di più
+Consumă cel mai mult
+
+Nessuna scheda di rete
+Niciun adaptor de rețea
+
+1 scheda di rete
+1 adaptor de rețea
+
+{} schede di rete
+{} adaptoare de rețea
+
+Ricevuti
+Primiți
+
+Inviati
+Trimiși
+
+Stato
+Stare
+
+Connessa
+Conectată
+
+Non connessa
+Neconectată
+
+Indirizzo fisico
+Adresă fizică
+
+Letti
+Citiți
+
+Scritti
+Scriși
+
+Lettura
+Citire
+
+Scrittura
+Scriere
+
+Cache
+Cache
+
+Spazio in tutto
+Spațiu total
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+Programul se închide imediat: tot ce nu e salvat se pierde.
+
+Processo
+Proces
+
+Passa all'app
+Treci la aplicație
+
+Chiudi la finestra
+Închide fereastra
+
+Termina il programma
+Termină programul
+
+Nascondi i thread
+Ascunde firele
+
+Mostra i thread
+Afișează firele
+
+La mia musica
+Muzica mea
+
+Suoni di justOS
+Sunete justOS
+
+Tutti i brani
+Toate melodiile
+
+Preferiti
+Favorite
+
+Nessuna scheda audio: collegane una per ascoltare
+Nicio placă de sunet: conectează una ca să asculți
+
+Libreria
+Bibliotecă
+
+In riproduzione
+În redare
+
+Riproduci
+Redare
+
+Casuale
+Aleatoriu
+
+Cerca un brano
+Caută o melodie
+
+Nessun brano
+Nicio melodie
+
+Nessun preferito
+Niciun favorit
+
+Premi il cuore accanto a un brano (o L).
+Apasă inima de lângă o melodie (sau L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Pune fișierele MP3, FLAC sau WAV în dosarul Muzică.
+
+Scegli un brano
+Alege o melodie
+
+Controlli
+Controale
+
+Riproduci o metti in pausa
+Redare sau pauză
+
+Brano successivo
+Melodia următoare
+
+Brano precedente
+Melodia anterioară
+
+Avanti di 10 secondi
+Înainte 10 secunde
+
+Indietro di 10 secondi
+Înapoi 10 secunde
+
+Alza il volume
+Mărește volumul
+
+Abbassa il volume
+Micșorează volumul
+
+Brano
+Melodie
+
+Aggiungi ai preferiti
+Adaugă la favorite
+
+Nuova nota
+Notiță nouă
+
+Nessun altro testo
+Niciun text suplimentar
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Bun venit în Notițe\n\nScrie-ți ideile aici: prima linie devine titlu și totul se salvează singur.\n\nCâteva comenzi rapide:\n• Ctrl+N notiță nouă\n• Ctrl+F caută în toate notițele\n• Ctrl+L face o listă cu marcatori\n• Ctrl+P fixează notița sus\n
+
+Scrivi una nota…
+Scrie o notiță…
+
+Fissate
+Fixate
+
+Prima
+Mai vechi
+
+Nota
+Notiță
+
+Cerca nelle note
+Caută în notițe
+
+Nessuna nota
+Nicio notiță
+
+Premi Nuova nota per cominciare.
+Apasă Notiță nouă pentru a începe.
+
+Nessuna nota aperta
+Nicio notiță deschisă
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Alege una din stânga sau începe să scrii: notița se creează singură.
+
+Nota fissata
+Notiță fixată
+
+Ultima modifica
+Ultima modificare
+
+Salvata
+Salvată
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+Notița ajunge în Coș: de acolo poate fi restaurată.
+
+Fissa in alto
+Fixează sus
+
+Elimina la nota
+Șterge notița
+
+Taglia
+Decupează
+
+Copia
+Copiază
+
+Elenco puntato
+Listă cu marcatori
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Creion
+
+Pennello
+Pensulă
+
+Evidenziatore
+Evidențiator
+
+Gomma
+Radieră
+
+Riempimento
+Umplere
+
+Linea
+Linie
+
+Rettangolo
+Dreptunghi
+
+Ellisse
+Elipsă
+
+Contagocce
+Pipetă
+
+Impossibile aprire l'immagine
+Nu se poate deschide imaginea
+
+Non salvato: {}
+Nesalvat: {}
+
+Senza titolo
+Fără titlu
+
+Nuovo
+Nou
+
+Apri…
+Deschide…
+
+Salva con nome…
+Salvează ca…
+
+Tutte le foto
+Toate fotografiile
+
+Preferite
+Favorite
+
+Le mie immagini
+Imaginile mele
+
+Sfondi
+Imagini de fundal
+
+È lo sfondo ora
+Acum este fundalul
+
+Sfondo
+Fundal
+
+Piccole
+Mici
+
+Medie
+Medii
+
+Grandi
+Mari
+
+Nessuna preferita
+Niciun favorit
+
+Apri una foto e premi il cuore (o F).
+Deschide o fotografie și apasă inima (sau F).
+
+Nessuno sfondo
+Niciun fundal
+
+Gli sfondi di sistema non ci sono.
+Lipsesc fundalurile de sistem.
+
+Nessuna foto
+Nicio fotografie
+
+{} di {}
+{} din {}
+
+Immagine non leggibile
+Imagine ilizibilă
+
+Il file è rovinato o è troppo grande.
+Fișierul este deteriorat sau prea mare.
+
+Tipo
+Tip
+
+Pixel
+Pixeli
+
+Dimensione
+Dimensiune
+
+Modificata
+Modificată
+
+Dove
+Locație
+
+Dettagli
+Detalii
+
+Miniature più grandi
+Miniaturi mai mari
+
+Miniature più piccole
+Miniaturi mai mici
+
+Aggiungi alle preferite
+Adaugă la favorite
+
+Informazioni
+Informații
+
+Chiudi la foto
+Închide fotografia
+
+Salva come
+Salvare ca
+
+Nome del file
+Nume fișier
+
+Nessun file
+Niciun fișier
+
+{}: salva
+{}: salvare
+
+{}: apri
+{}: deschidere
+
+Mai
+Niciodată
+
+Auto
+Auto
+
+Automatica
+Automată
+
+Non riuscito: {}
+Eșuat: {}
+
+Il tuo nome
+Numele tău
+
+Nome del dispositivo
+Numele dispozitivului
+
+Configurazione iniziale
+Configurare inițială
+
+Risoluzione
+Rezoluție
+
+Fuso orario
+Fus orar
+
+Indirizzo automatico
+Adresă automată
+
+Disposizione
+Aranjare
+
+Duplica
+Oglindire
+
+Dimensione interfaccia
+Dimensiune interfață
+
+Disposizione dei tasti
+Aspect tastatură
+
+Generale
+General
+
+Aspetto
+Aspect
+
+Suono
+Sunet
+
+Tastiera
+Tastatură
+
+Data e ora
+Data și ora
+
+Blocco e password
+Blocare și parolă
+
+Accessibilità
+Accesibilitate
+
+App predefinite
+Aplicații implicite
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Tastaturi și mouse-uri fără fir. Caută dispozitivul după ce l-ai pus în modul de asociere (de obicei ținând apăsat un buton).
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Aplicațiile nu au permisiuni până nu le acorzi: prima dată când au nevoie, te întreabă. Aici te poți răzgândi.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+Ora rămâne corectă singură când există rețea, chiar și la trecerea la ora de vară.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+Pentru a vedea mai bine ecranul și a folosi justOS fără tastatură fizică.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+O actualizare se scrie pe cealaltă copie a justOS: cea în uz rămâne neschimbată până repornești, iar dacă cea nouă nu pornește, revine singură.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+Aplicația care deschide fiecare tip de fișier cu dublu clic. Doar o dată: în Fișiere, clic dreapta › Deschide cu.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+Parolele rețelelor la care te conectezi rămân pe acest computer, unde aplicațiile nu ajung. Fără conexiune, justOS se conectează singur la cea mai puternică rețea cunoscută.
+
+Collega
+Conectează
+
+Scollega
+Deconectează
+
+Neutro
+Neutru
+
+Turchese
+Turcoaz
+
+Arancione
+Portocaliu
+
+Rosa
+Roz
+
+Consentito
+Permis
+
+Negato una volta: lo chiederà ancora una volta
+Refuzat o dată: va mai întreba o dată
+
+Negato
+Refuzat
+
+Non ancora chiesto: lo chiederà quando serve
+Încă necerut: va întreba la nevoie
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Dacă acest computer are unul, justOS nu are încă driverul.
+
+{} a {} · in attesa di un indirizzo
+{} la {} · se așteaptă o adresă
+
+Ricerca delle reti…
+Se caută rețele…
+
+Rete conosciuta
+Rețea cunoscută
+
+Dal router: {}/{}
+De la router: {}/{}
+
+Lo chiede al router appena c'è la rete
+O cere routerului imediat ce există rețea
+
+Scritto a mano qui sotto
+Introdusă manual mai jos
+
+Con il prefisso: 192.168.1.50/24
+Cu prefix: 192.168.1.50/24
+
+Il router della rete
+Routerul rețelei
+
+Vuoto: il router
+Gol: routerul
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Adresă nevalidă: de exemplu 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Nu se potrivește cu adresa introdusă
+
+Indirizzo salvato
+Adresă salvată
+
+Come ti saluta justOS
+Cum te salută justOS
+
+La rifai al prossimo avvio
+O refaci la următoarea pornire
+
+Versione
+Versiune
+
+Tema
+Temă
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Ferestre, Dock și bară. Automat: deschisă de la 7 la 19
+
+Colore d'accento
+Culoare de accent
+
+Pulsanti, interruttori e ciò che è selezionato
+Butoane, comutatoare și ce este selectat
+
+Barra
+Bară
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Se ascunde: se dă la o parte sub o fereastră; revine cu cursorul jos
+
+Dietro le finestre e nella schermata di blocco
+În spatele ferestrelor și pe ecranul de blocare
+
+Scelta dal firmware: nessun driver video la può cambiare.
+Aleasă de firmware: niciun driver video nu o poate schimba.
+
+Testo e finestre più grandi
+Text și ferestre mai mari
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125% necesită un ecran de cel puțin 1000 × 750
+
+Fluidità
+Fluiditate
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Număr maxim de cadre pe secundă (Automat: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Toate afișează același desktop
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Atinge un monitor pentru a-l face principal: acolo sunt ceasul și Dock-ul
+
+Il monitor a sinistra passa a destra
+Monitorul din stânga trece în dreapta
+
+Tutti i monitor mostrano la stessa cosa
+Toate monitoarele afișează același lucru
+
+Volume
+Volum
+
+Suono di prova
+Sunet de test
+
+Un breve tono al volume scelto
+Un ton scurt la volumul ales
+
+Suono all'avvio
+Sunet la pornire
+
+Quando compare la scrivania
+Când apare desktopul
+
+Scheda audio
+Placă de sunet
+
+Volume e suoni compaiono quando ce n'è una.
+Volumul și sunetele apar când există una.
+
+Questa foto non si può modificare
+Această fotografie nu poate fi editată
+
+Gli sfondi di sistema non si eliminano
+Fundalurile de sistem nu pot fi șterse
+
+Nel Cestino
+Mutată în Coș
+
+Copia salvata
+Copie salvată
+
+Libero
+Liber
+
+Luce
+Luminozitate
+
+Contrasto
+Contrast
+
+Calore
+Căldură
+
+Salva una copia
+Salvează o copie
+
+manca la memoria
+memorie insuficientă
+
+Manca la memoria
+Memorie insuficientă
+
+Ruota e specchia
+Rotire și răsturnare
+
+Ritaglia
+Decupare
+
+Ripristina
+Resetare
+
+la foto non si legge
+fotografia nu poate fi citită
+
+la foto è cambiata nel frattempo
+fotografia s-a schimbat între timp
+
+modificata
+editată
+
+Riduci movimento
+Reducere mișcare
+
+Finestre e barra cambiano subito, senza animazioni
+Ferestrele și bara se schimbă instantaneu, fără animații
+
+Contrasto elevato
+Contrast ridicat
+
+Finestre opache, testo e bordi più netti
+Ferestre opace, text și margini mai clare
+
+Segue il puntatore. Anche con Just + e Just -
+Urmează cursorul. Și cu Just + și Just -
+
+Scrivi con il mouse o con il tocco
+Scrie cu mouse-ul sau prin atingere
+
+Cerca se c'è una versione nuova di justOS
+Caută o versiune nouă de justOS
+
+Chiedo l'ultima versione
+Se cere cea mai recentă versiune
+
+La {} è l'ultima versione
+Versiunea {} este cea mai recentă
+
+justOS {} è pronto da installare
+justOS {} este gata de instalare
+
+justOS {} è nelle release su GitHub
+justOS {} este în versiunile publicate pe GitHub
+
+{}%, accanto a questo sistema
+{}%, lângă acest sistem
+
+justOS {} parte al prossimo riavvio
+justOS {} va porni la următoarea repornire
+
+Le app del Negozio sono aggiornate
+Aplicațiile din Magazin sunt actualizate
+
+1 app da aggiornare
+1 aplicație de actualizat
+
+{} app da aggiornare
+{} aplicații de actualizat
+
+Copia in uso
+Copia în uz
+
+Quella che parte adesso
+Cea care pornește acum
+
+L'altra copia
+Cealaltă copie
+
+Per tornare indietro: Info sistema › Aggiornamenti
+Pentru a reveni: Despre acest computer › Actualizări
+
+Firefox si installa dal Negozio
+Firefox se instalează din Magazin
+
+Si aprono con un doppio clic in File
+Se deschid cu dublu clic în Fișiere
+
+Le lettere e i simboli dei tasti
+Literele și simbolurile tastelor
+
+Presa dalla rete
+Din rețea
+
+Dalla rete, appena c'è la connessione
+Din rețea, imediat ce există conexiune
+
+Dall'orologio del computer
+De la ceasul computerului
+
+Ora automatica
+Setare automată a orei
+
+Con l'ora legale dove c'è
+Cu ora de vară unde se aplică
+
+Orologio del computer in UTC
+Ceasul computerului în UTC
+
+Lascialo spento se sul computer c'è anche Windows
+Lasă dezactivat dacă pe computer există și Windows
+
+Chiesta per sbloccare il computer
+Cerută pentru deblocarea computerului
+
+Nessuna: il computer si sblocca senza
+Niciuna: computerul se deblochează fără
+
+Blocca dopo
+Blochează după
+
+Senza usare il computer
+Fără a folosi computerul
+
+Compare qui quando justOS ne trova uno.
+Apare aici când justOS găsește unul.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+Câteva secunde: tastaturi, mouse-uri și alte dispozitive din apropiere
+
+Cerca dispositivi
+Caută dispozitive
+
+non associato
+neasociat
+
+Nessuna app ha ancora chiesto qualcosa.
+Nicio aplicație nu a cerut încă nimic.
+
+Quando un'app lo chiederà, la troverai qui.
+Când o aplicație o va cere, o vei găsi aici.
+
+Tutti i permessi
+Toate permisiunile
+
+Nessuna app l'ha chiesto
+Nicio aplicație nu a cerut-o
+
+{} app, non ancora chiesto
+{} aplicații, încă neîntrebate
+
+Scuro
+Întunecată
+
+Chiaro
+Deschisă
+
+Automatico
+Automat
+
+Sempre visibile
+Mereu vizibilă
+
+Si nasconde
+Se ascunde
+
+Spenta
+Dezactivat
+
+Prova
+Test
+
+Chiedi di nuovo
+Întreabă din nou
+
+Indietro
+Înapoi
+
+Apri il Negozio
+Deschide Magazinul
+
+Scambia
+Inversează
+
+Disconnetti
+Deconectează
+
+Connetti
+Conectează
+
+Risultati per “{}”
+Rezultate pentru „{}”
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Aplicațiile care pot cere să {}. Dezactivat: refuzat, fără alte întrebări.
+
+Imposta
+Setează
+
+Nuova password
+Parolă nouă
+
+Togli
+Elimină
+
+Usa
+Folosește
+
+Password della rete
+Parola rețelei
+
+Principale
+Principal
+
+Non si può cambiare ora
+Nu se poate schimba acum
+
+Password tolta
+Parolă eliminată
+
+Password impostata
+Parolă setată
+
+Nome salvato
+Nume salvat
+
+Al prossimo avvio
+La următoarea pornire
+
+Monitor principale cambiato
+Monitorul principal a fost schimbat
+
+Monitor scambiati
+Monitoare inversate
+
+Monitor affiancati
+Monitoare alăturate
+
+Monitor duplicati
+Monitoare oglindite
+
+Risoluzione non disponibile
+Rezoluție indisponibilă
+
+Dimensione non disponibile
+Dimensiune indisponibilă
+
+Di nuovo dal router
+Din nou de la router
+
+Fuso orario cambiato
+Fus orar schimbat
+
+Tastiera cambiata
+Tastatură schimbată
+
+Bluetooth spento
+Bluetooth dezactivat
+
+Bluetooth acceso
+Bluetooth activat
+
+Nessun dispositivo trovato
+Niciun dispozitiv găsit
+
+Trovato un dispositivo
+S-a găsit un dispozitiv
+
+Associato e collegato
+Asociat și conectat
+
+Collegato
+Conectat
+
+Scollegato
+Deconectat
+
+Dimenticato: per usarlo di nuovo va associato
+Uitat: asociază-l din nou ca să îl folosești
+
+Sezione precedente
+Secțiunea anterioară
+
+Sezione successiva
+Secțiunea următoare
+
+Risoluzione dello schermo
+Rezoluția ecranului
+
+Blocco automatico
+Blocare automată
+
+Processi e uso del processore
+Procese și utilizarea procesorului
+
+App e aggiornamenti
+Aplicații și actualizări
+
+File eliminati
+Fișiere șterse
+
+Calcolo
+Calcul
+
+Invio per copiarlo
+Enter pentru a-l copia
+
+App di justOS
+Aplicații justOS
+
+Inizio
+Acasă
+
+Contenuto
+Conținut
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+Microfonul nu este permis: schimbă în Setări › Confidențialitate
+
+Nessun microfono collegato: si registra silenzio
+Niciun microfon conectat: se înregistrează liniște
+
+Non si sente: {}
+Nu se poate reda: {}
+
+Impossibile leggere la registrazione
+Nu se poate citi înregistrarea
+
+Registrazioni
+Înregistrări
+
+Nessuna registrazione
+Nicio înregistrare
+
+Premi il tasto rosso per cominciare.
+Apasă butonul roșu pentru a începe.
+
+Usare il microfono?
+Folosești microfonul?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+Reportofonul înregistrează de la microfon doar cât apeși butonul.
+
+Interrompi
+Oprește
+
+Registra
+Înregistrează
+
+Senza il microfono non si registra
+Fără microfon nu se poate înregistra
+
+Programmati
+Programate
+
+Contrassegnati
+Marcate
+
+Completati
+Finalizate
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Încearcă aplicațiile justOS\nAlege un fundal în Setări\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Încearcă aplicațiile justOS\nAlege un fundal în Setări\n[x] Pornește justOS\n
+
+Le mie liste
+Listele mele
+
+Nome della lista
+Numele listei
+
+Nuova lista
+Listă nouă
+
+Niente da fare
+Nimic de făcut
+
+1 da fare
+1 de făcut
+
+{} da fare
+{} de făcut
+
+Nuovo promemoria (Invio per aggiungerlo)
+Memento nou (Enter pentru adăugare)
+
+Nessuno completato
+Niciunul finalizat
+
+Quello che spunti finisce qui.
+Ce bifezi ajunge aici.
+
+Niente per oggi
+Nimic pentru azi
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+Aici apar mementourile scadente azi (sau mai devreme).
+
+Niente in programma
+Nimic programat
+
+Dai un giorno a un promemoria: compare qui.
+Dă o zi unui memento: apare aici.
+
+Nessun contrassegno
+Nimic marcat
+
+Contrassegna un promemoria con F.
+Marchează un memento cu F.
+
+Niente da fare. Ottimo!
+Nimic de făcut. Super!
+
+Scrivi sopra per aggiungere un promemoria.
+Scrie mai sus pentru a adăuga un memento.
+
+Nuovo promemoria
+Memento nou
+
+Contrassegna
+Marchează
+
+Scadenza
+Scadență
+
+Tra una settimana
+Peste o săptămână
+
+Scopri
+Descoperă
+
+Installate
+Instalate
+
+Tutte
+Toate
+
+Risultati
+Rezultate
+
+In evidenza
+Recomandate
+
+Tutte le app
+Toate aplicațiile
+
+Nessuna app installata dal Negozio
+Nicio aplicație instalată din Magazin
+
+Nessuna app
+Nicio aplicație
+
+Cerca «{}» su GitHub
+Caută „{}” pe GitHub
+
+Aggiorno il catalogo…
+Se actualizează catalogul…
+
+Ottieni
+Obține
+
+La trovi tra le applicazioni.
+O găsești printre aplicații.
+
+Si usa nel Terminale.
+Se folosește în Terminal.
+
+Installazione non riuscita: {}
+Instalare eșuată: {}
+
+Serve una connessione a internet.
+E nevoie de o conexiune la internet.
+
+Controlla ora
+Verifică acum
+
+Aggiorna tutte
+Actualizează tot
+
+Aggiorna le app automaticamente
+Actualizează aplicațiile automat
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+La fiecare șase ore; o aplicație deschisă se actualizează când o închizi
+
+Le tue app sono aggiornate
+Aplicațiile tale sunt actualizate
+
+Chiede anche: {}
+Cere și: {}
+
+Si installa quando chiudi l'app
+Se instalează când închizi aplicația
+
+Scaricato
+Descărcată
+
+Aggiornata
+Actualizată
+
+Puoi installarla di nuovo quando vuoi.
+O poți instala din nou oricând.
+
+Non si è potuta rimuovere: {}
+Nu s-a putut elimina: {}
+
+Cerco su GitHub…
+Se caută pe GitHub…
+
+GitHub non risponde
+GitHub nu răspunde
+
+«{}» su GitHub
+„{}” pe GitHub
+
+Nessun progetto trovato
+Niciun proiect găsit
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+Nicio versiune pentru justOS (Linux static, Windows x64 sau Android) în această lansare.
+
+app per justOS
+aplicație pentru justOS
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+Aplicațiile GitHub nu sunt verificate de justOS: instalează doar proiecte în care ai încredere.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Lipește linkul unui proiect: justOS găsește versiunea potrivită și întreabă dacă să o instaleze.
+
+Incolla un link con Ctrl+V
+Lipește un link cu Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+Fișierele lansării trebuie să includă programe Linux (statice), programe Windows x64 sau aplicații Android.
+
+Questo non sembra un link di GitHub
+Acesta nu pare a fi un link GitHub
+
+Un link è fatto così: github.com/autore/progetto
+Un link arată așa: github.com/autor/proiect
+
+Cerco una versione di {} per justOS…
+Se caută o versiune a {} pentru justOS…
+
+{} non ha ancora pubblicato release.
+{} nu a publicat încă nicio lansare.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+Nicio lansare a {} (cea mai recentă este {}) nu are un program pentru Linux static, Windows x64 sau Android.
+
+Nessuna versione per justOS
+Nicio versiune pentru justOS
+
+Nessuna descrizione
+Fără descriere
+
+{} · app per justOS
+{} · aplicație pentru justOS
+
+È installata.
+Este instalată.
+
+La sto installando…
+O instalez…
+
+Altri file di questa versione
+Alte fișiere ale acestei versiuni
+
+Rimuovi
+Elimină
+
+{} · {} di {}
+{} · {} din {}
+
+Ultima
+Cea mai recentă
+
+Provenienza
+Proveniență
+
+Fonte
+Sursă
+
+Licenza
+Licență
+
+Novità
+Noutăți
+
+Descrizione
+Descriere
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nPermisiuni: poate cere să {}. Decizi tu prima dată și poți schimba în Setări, la Confidențialitatea aplicațiilor.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nEste disponibilă versiunea {} (ai {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nSe folosește în Terminal cu comanda „{}”.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nEste un program Windows: justOS îl pornește cu winrun, care cunoaște o parte din funcțiile Windows.
+
+Controlla gli aggiornamenti
+Caută actualizări
+
+Categorie
+Categorii
+
+Cerca app
+Caută aplicații
+
+il catalogo non è disponibile ({})
+catalogul nu este disponibil ({})
+
+il catalogo è danneggiato
+catalogul este deteriorat
+
+il catalogo è vuoto
+catalogul este gol
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub cere să aștepți puțin înainte de a căuta din nou
+
+GitHub ha mandato una risposta illeggibile
+GitHub a trimis un răspuns ilizibil
+
+la firma dell'indice è illeggibile
+semnătura indexului este ilizibilă
+
+la firma dell'indice non è valida
+semnătura indexului nu este validă
+
+l'indice è illeggibile
+indexul este ilizibil
+
+l'indice ({}) è più vecchio di uno già visto ({})
+indexul ({}) este mai vechi decât unul deja văzut ({})
+
+il file scaricato non corrisponde all'indice
+fișierul descărcat nu corespunde indexului
+
+l'aggiornamento non è scaricato
+actualizarea nu este descărcată
+
+sto già controllando
+se verifică deja
+
+È disponibile una nuova versione di {}.
+Este disponibilă o versiune nouă a {}.
+
+{} app hanno una nuova versione.
+{} aplicații au o versiune nouă.
+
+Aggiornamenti disponibili
+Actualizări disponibile
+
+{} Apri il Negozio.
+{} Deschide Magazinul.
+
+nessun aggiornamento per questa app
+nicio actualizare pentru această aplicație
+
+{} è aggiornata
+{} este actualizată
+
+Ora c'è la versione {}.
+Acum este instalată versiunea {}.
+
+Aggiornamento non riuscito
+Actualizare eșuată
+
+solo il sistema può farlo
+doar sistemul poate face asta
+
+scaricato, aspetta il tuo consenso
+descărcată, așteaptă acordul tău
+
+scaricato, si installa alla chiusura
+descărcată, se instalează la închidere
+
+non riuscito: {}
+eșuat: {}
+
+Altro
+Altele
+
+Copiato
+Copiat
+
+Schermo copiato
+Ecran copiat
+
+Cerca un comando
+Caută o comandă
+
+Nessun comando trovato
+Nicio comandă găsită
+
+Pulisci
+Golește
+
+Copia tutto
+Copiază tot
+
+Pulisci lo schermo
+Golește ecranul
+
+Interrompi il comando
+Întrerupe comanda
+
+Non si può aprire: {}
+Nu se poate deschide: {}
+
+File troppo grande (limite: 4 MiB)
+Fișier prea mare (limită: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+Nu este un fișier text (UTF-8 nevalid sau octeți NUL)
+
+Niente da sostituire
+Nimic de înlocuit
+
+Testo più grande
+Text mai mare
+
+Testo più piccolo
+Text mai mic
+
+Carattere monospaziato
+Font monospațiat
+
+Numeri di riga
+Numere de linie
+
+Recenti
+Recente
+
+I file che apri o salvi compaiono qui.
+Fișierele pe care le deschizi sau salvezi apar aici.
+
+Apri un file…
+Deschide un fișier…
+
+Non ancora salvato
+Încă nesalvat
+
+Vai alla riga (1–{})
+Salt la linia (1–{})
+
+Trova
+Găsește
+
+Sostituisci con
+Înlocuiește cu
+
+Sostituisci
+Înlocuiește
+
+Modificato
+Modificat
+
+Salvato
+Salvat
+
+Trova successivo
+Găsește următorul
+
+Vai alla riga…
+Salt la linie…
+
+Ingrandisci il testo
+Mărește textul
+
+Riduci il testo
+Micșorează textul
+
+Dimensione normale
+Dimensiune normală
+
+Il file non c'è più
+Fișierul nu mai există
+
+Il testo è stato salvato in Documenti come «{}».
+Textul a fost salvat în Documente ca „{}”.
+
+ · {} di {}
+ · {} din {}
+
+Adatta
+Potrivește
+
+Il file è rovinato o in un formato che justOS non legge.
+Fișierul este deteriorat sau într-un format pe care justOS nu îl poate citi.
+
+Dimensioni
+Dimensiuni
+
+Sullo schermo
+Pe ecran
+
+girata di {}°
+rotită cu {}°
+
+Peso
+Dimensiune fișier
+
+Adatta alla finestra
+Potrivește în fereastră
+
+Dimensioni reali
+Dimensiune reală
+
+Ingrandisci
+Mărește
+
+Riduci
+Micșorează
+
+Ruota a destra
+Rotește la dreapta
+
+Ruota a sinistra
+Rotește la stânga
+
+Immagine precedente
+Imaginea anterioară
+
+Immagine successiva
+Imaginea următoare
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Tasta Just sau Just+Spațiu pentru a căuta și deschide
+
+Barra delle applicazioni
+Bara de activități
+
+Il dock in basso: le app aperte e quelle che tieni
+Dock-ul de jos: aplicațiile deschise și cele păstrate
+
+Esplora file (Win+E)
+Explorator de fișiere (Win+E)
+
+File, con Just+E
+Fișiere, cu Just+E
+
+Pannello di controllo
+Panou de control
+
+Impostazioni, con Just+,
+Setări, cu Just+,
+
+Gestione attività, con gli stessi tasti
+Manager de activități, cu aceleași taste
+
+Uguali: la finestra dopo, chiudi la finestra
+La fel: fereastra următoare, închide fereastra
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D afișează desktopul, Just+L blochează
+
+Visualizzazione attività (Win+Tab)
+Vizualizare activități (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: ferestre și desktopuri
+
+Strumento di cattura (Win+Maiusc+S)
+Instrument de decupare (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; PrtSc pentru tot ecranul
+
+Si aprono con un doppio clic (Wine è già dentro)
+Se deschid cu dublu clic (Wine este inclus)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32 și exFAT pot fi citite și scrise
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Setări › Accesibilitate: lupă, contrast, tastatură pe ecran
+
+Arrivi da Windows?
+Vii de la Windows?
+
+Ecco dove trovi quello che usavi.
+Iată unde găsești ce foloseai.
+
+Ho capito
+Am înțeles
+
+non parte: {}
+nu pornește: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot s-a încheiat cu {}, prefix complet: {}
+
+meno di un minuto
+mai puțin de un minut
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+folosească camera
+
+Microfono
+Microfon
+
+usare il microfono
+folosească microfonul
+
+Posizione
+Locație
+
+conoscere la tua posizione
+afle locația ta
+
+usare la rete
+folosească rețeaua
+
+usare il Bluetooth
+folosească Bluetooth
+
+Cartella {}
+Dosar {}
+
+accedere al disco {}:
+acceseze discul {}:
+
+accedere alla cartella {}
+acceseze dosarul {}
+
+Consentire a {} di {}?
+Permiți ca {} să {}?
+
+Potrà scattare foto e registrare video.
+Va putea să facă fotografii și să înregistreze videoclipuri.
+
+Potrà registrare l'audio.
+Va putea să înregistreze audio.
+
+Potrà sapere dove si trova il computer.
+Va putea să știe unde se află computerul.
+
+Potrà collegarsi a Internet.
+Va putea să se conecteze la internet.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Va putea să caute, să asocieze și să conecteze dispozitive Bluetooth.
+
+Potrà mostrarti avvisi sulla scrivania.
+Va putea să îți afișeze alerte pe desktop.
+
+Potrà leggere e cambiare i file che ci sono.
+Va putea să citească și să modifice fișierele de acolo.
+
+Ho capito, cancella questo disco
+Am înțeles, șterge acest disc
+
+la chiavetta
+stickul USB
+
+dal CD
+de pe CD
+
+il CD
+CD-ul
+
+dalla scheda di memoria
+de pe cardul de memorie
+
+la scheda
+cardul
+
+da un disco esterno
+de pe un disc extern
+
+il disco esterno
+discul extern
+
+dal disco esterno
+de pe discul extern
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox este deja instalat: găsește-l cu Ctrl+Space, ca orice aplicație, fișier sau setare.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space caută aplicații, fișiere și setări și face și calcule.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Aplicațiile Windows și Linux se deschid cu dublu clic: Wine este deja instalat.
+
+I programmi per Linux si aprono con un doppio clic.
+Programele Linux se deschid cu dublu clic.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+Actualizările justOS se instalează în al doilea slot al sistemului: dacă versiunea nouă nu pornește, computerul revine singur la cea anterioară.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+Magazinul are jocuri precum 2048 și Sudoku și instrumente precum BusyBox și Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Alege tema deschisă sau întunecată în Setări.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 afișează toate ferestrele și desktopurile virtuale.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L blochează ecranul; PrtSc salvează o captură în Imagini.
+
+Manca meno di un minuto
+A mai rămas mai puțin de un minut
+
+Manca circa un minuto
+A mai rămas cam un minut
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+Discul „{}” s-a schimbat: verifică-l și alege-l din nou.
+
+Il disco «{}» non c'è più.
+Discul „{}” nu mai există.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+Discul „{}” s-a schimbat sau nu mai există: verifică și alege din nou.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS rulează acum {}. Instalează-l pe un disc al acestui computer: va porni de acolo, mai repede, iar {} nu va mai fi necesar.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Durează câteva minute, apoi scoți {} și repornești.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+E nevoie de un disc de cel puțin {}. Te voi întreba înainte de a-l șterge.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Dacă alegi doar să încerci, niciun disc nu este atins.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+De pe CD se instalează sistemul de pe CD, fără Firefox și Wine.
+
+Scegli il disco
+Alege discul
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+Pe discurile cu spațiu liber îl poți instala lângă ce există.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Tot ce este pe discul ales va fi șters.
+
+Non trovo dischi su cui installare justOS
+Nu găsesc niciun disc pe care să instalez justOS
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+Discul de pe care rulează justOS ({}) nu apare aici. Conectează alt disc: va apărea singur.
+
+{} dischi: scorri per vederli tutti
+{} discuri: derulează pentru a le vedea pe toate
+
+Come installare justOS?
+Cum instalăm justOS?
+
+Sul disco «{}» · {} · {}
+Pe discul „{}” · {} · {}
+
+Accanto a quello che c'è
+Lângă ce există
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Nimic nu se șterge: justOS ocupă cei {} liberi de pe disc. La pornire alegi ce sistem să pornești.
+
+Su tutto il disco
+Pe tot discul
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+Discul {}: totul va fi șters și va rămâne doar justOS.
+
+Consigliato
+Recomandat
+
+Cancellare questo disco?
+Ștergi acest disc?
+
+Questo disco {}.
+Acest disc {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS ocupă cei {} de spațiu liber de pe disc, în propria partiție: ce există nu este atins. La repornire se deschide justOS; apoi computerul pornește ca de obicei, iar justOS se alege din meniul de pornire (F12, F11 sau Esc imediat după pornire).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Dacă continui, tot ce este pe acest disc va fi șters definitiv: fișiere, fotografii, programe și alte sisteme de operare. Nu poate fi recuperat.
+
+su «{}» · {}
+pe „{}” · {}
+
+Passo {} di {}
+Pasul {} din {}
+
+Lo sapevi?
+Știai că?
+
+Non spegnere il computer e non togliere {}.
+Nu închide computerul și nu scoate {}.
+
+justOS è installato
+justOS este instalat
+
+il disco
+discul
+
+Togli {} e riavvia: si aprirà justOS.
+Scoate {} și repornește: se va deschide justOS.
+
+Togli {} e riavvia: il computer partirà da {}.
+Scoate {} și repornește: computerul va porni de pe {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Apoi computerul pornește ca de obicei: pentru justOS alege-l din meniul de pornire, care se deschide de obicei apăsând F12, F11 sau Esc imediat după pornire.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Dacă pornește din nou {} sau justOS nu este găsit, alege {} în meniul de pornire al computerului: se deschide de obicei apăsând F12, F11 sau Esc imediat după pornire.
+
+L'installazione non è riuscita
+Instalarea a eșuat
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+Ce era pe disc nu a fost atins. Poți încerca din nou.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+Discul {} a fost scris parțial: ce conținea s-a pierdut și în starea actuală nu pornește. Poți încerca din nou.
+
+Sul disco non è stato scritto niente: è com'era prima.
+Nimic nu a fost scris pe disc: e ca înainte.
+
+Cancella e installa
+Șterge și instalează
+
+Avanti
+Înainte
+
+Prova senza installare
+Încearcă fără instalare
+
+Continua a provare
+Continuă să încerci
+
+Preparo il disco
+Se pregătește discul
+
+Copio il sistema
+Se copiază sistemul
+
+Copio le applicazioni
+Se copiază aplicațiile
+
+Verifico la copia
+Se verifică copia
+
+Ultimi ritocchi
+Ultimele retușuri
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: nu se poate citi sectorul {} (eroare {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: nu se poate scrie sectorul {} (eroare {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: discul nu confirmă scrierea (eroare {})
+
+è vuoto
+este gol
+
+contiene dati che justOS non riconosce
+conține date pe care justOS nu le recunoaște
+
+Windows (cifrato con BitLocker)
+Windows (criptat cu BitLocker)
+
+dati di justOS («{}»)
+date justOS („{}”)
+
+dati che justOS non riconosce
+date pe care justOS nu le recunoaște
+
+contiene solo una partizione di avvio
+conține doar o partiție de pornire
+
+protetto da scrittura
+protejat la scriere
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+sectoare de {} octeți: deocamdată justOS se instalează doar pe discuri cu sectoare de 512 octeți
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS va folosi primii 2,2 TB din cei {} ai discului
+
+Disco senza nome
+Disc fără nume
+
+l'immagine del sistema non ha un'intestazione valida
+imaginea de sistem nu are un antet valid
+
+l'immagine del sistema è danneggiata
+imaginea de sistem este deteriorată
+
+manca {}, che serve all'avvio sicuro
+lipsește {}, necesar pentru Secure Boot
+
+i caricatori del disco di avvio non sono validi
+încărcătoarele discului de pornire nu sunt valide
+
+il disco di avvio non ha il caricatore BIOS di justOS
+discul de pornire nu are încărcătorul BIOS justOS
+
+la partizione di avvio finisce prima
+partiția de pornire se termină prea devreme
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{} lipsește: această copie justOS nu se poate instala
+
+{}: i caricatori non sono validi
+{}: încărcătoarele nu sunt valide
+
+il caricatore UEFI non è valido
+încărcătorul UEFI nu este valid
+
+un'installazione è già in corso
+o instalare este deja în curs
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} nu este un disc pe care să instalezi justOS (discul sistemului care rulează nu este niciodată)
+
+{} non si può usare: {}
+{} nu poate fi folosit: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: discul este prea mic: e nevoie de cel puțin {}
+
+la partizione di avvio non ha posto
+partiția de pornire nu mai are loc
+
+non riesco a staccare il volume {}: dal disco: {}
+nu pot detașa volumul {}: de pe disc: {}
+
+inizio del disco
+începutul discului
+
+il disco è troppo piccolo
+discul este prea mic
+
+partizione di avvio
+partiția de pornire
+
+controllo della partizione di avvio
+se verifică partiția de pornire
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+încărcătorul BIOS recitit nu corespunde: discul are probleme
+
+volume di sistema
+volum de sistem
+
+il volume scritto non si rilegge
+volumul scris nu poate fi recitit
+
+{}: riletto non è una cartella
+{}: recitit, nu este un dosar
+
+{}: il collegamento riletto non corrisponde
+{}: legătura recitită nu corespunde
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: fișierul recitit de pe disc nu corespunde: discul are probleme
+
+controllo del volume
+se verifică volumul
+
+il controllo del volume scritto ha trovato {} problemi
+verificarea volumului scris a găsit {} probleme
+
+non riesco ad avviare l'installazione
+nu pot porni instalarea
+
+il disco di avvio non ha la partizione EFI
+discul de pornire nu are partiție EFI
+
+la partizione EFI esce dal disco
+partiția EFI depășește discul
+
+nella partizione EFI manca {}
+{} lipsește din partiția EFI
+
+{} non è valido
+{} nu este valid
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+tabela de partiții (GPT) a discului nu este intactă: nu o voi atinge
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+copia de rezervă GPT nu corespunde: repar-o mai întâi cu Windows (sau un program de partiționare)
+
+la GPT riletta non corrisponde: il disco ha problemi
+GPT recitit nu corespunde: discul are probleme
+
+il disco è protetto da scrittura
+discul este protejat la scriere
+
+il disco ha settori da {} byte
+discul are sectoare de {} octeți
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+discul nu are partiție EFI: ce este pe el nu pornește în modul UEFI
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+nu există spațiu liber pe disc: eliberează micșorând o partiție (în Windows: Gestionare disc, „Micșorare volum”)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+spațiul liber pe disc este {}, e nevoie de cel puțin {}: eliberează micșorând o partiție (în Windows: Gestionare disc, „Micșorare volum”)
+
+{} non è un disco su cui installare justOS
+{} nu este un disc pe care să instalezi justOS
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+codul de confirmare pentru {} nu este {}: discul s-a schimbat sau codul e greșit
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS a pornit în modul BIOS: repornește și alege intrarea UEFI a stickului USB
+
+la partizione EFI è sparita
+partiția EFI a dispărut
+
+la partizione EFI supera il limite LBA a 32 bit
+partiția EFI depășește limita LBA pe 32 de biți
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: partiția EFI are {} liberi, e nevoie de aproximativ {}
+
+la GPT del disco non ha più posti per una partizione
+GPT-ul discului nu mai are loc pentru o partiție
+
+lo spazio libero esce dal disco
+spațiul liber depășește discul
+
+controllo della partizione EFI
+se verifică partiția EFI
+
+{} non si ritrova nella partizione EFI
+{} nu mai este găsit în partiția EFI
+
+{}: la dimensione riletta non corrisponde
+{}: dimensiunea recitită nu corespunde
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+încărcătorul UEFI recitit nu corespunde: discul are probleme
+
+{} riletto non corrisponde: il disco ha problemi
+{} recitit nu corespunde: discul are probleme
+
+i caricatori BIOS riletti non corrispondono
+încărcătoarele BIOS recitite nu corespund
+
+BOOT.CTL riletto non corrisponde
+BOOT.CTL recitit nu corespunde
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+un slot de sistem recitit nu corespunde: discul are probleme
+
+tabella delle partizioni
+tabela de partiții
+
+l'MBR riletto non corrisponde: il disco ha problemi
+MBR-ul recitit nu corespunde: discul are probleme
+
+voce di avvio
+intrare de pornire
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS este instalat, dar firmware-ul nu a acceptat intrarea de pornire ({}): pornește-l din meniul de pornire al computerului alegând fișierul {}
+
+il disco «{}» è stato scollegato durante l'installazione
+discul „{}” a fost deconectat în timpul instalării
+
+{}: non è un nome 8.3
+{}: nu este un nume 8.3
+
+la partizione di avvio è piena
+partiția de pornire este plină
+
+una partizione di avvio di {} MiB non può essere FAT16
+o partiție de pornire de {} MiB nu poate fi FAT16
+
+troppi file nella partizione di avvio
+prea multe fișiere în partiția de pornire
+
+la partizione di avvio non è FAT
+partiția de pornire nu este FAT
+
+la partizione di avvio non è FAT16
+partiția de pornire nu este FAT16
+
+la FAT della partizione di avvio gira in tondo
+FAT-ul partiției de pornire formează o buclă
+
+la FAT della partizione di avvio è danneggiata
+FAT-ul partiției de pornire este deteriorat
+
+un file della partizione di avvio ha meno dati della sua dimensione
+un fișier din partiția de pornire are mai puține date decât dimensiunea sa
+
+{} non c'è nella partizione di avvio
+{} nu este în partiția de pornire
+
+{} è una cartella
+{} este un dosar
+
+{}: non è un nome breve FAT
+{}: nu este un nume scurt FAT
+
+la partizione EFI non è FAT32
+partiția EFI nu este FAT32
+
+la partizione EFI ha settori da {} byte
+partiția EFI are sectoare de {} octeți
+
+la partizione EFI ha un settore di avvio non valido
+partiția EFI are un sector de pornire nevalid
+
+la partizione EFI ha una catena di cluster che gira in tondo
+partiția EFI are un lanț de clustere în buclă
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+partiția EFI nu are destul spațiu liber contiguu
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} există deja în partiția EFI, dar nu este un dosar
+
+{} c'è già nella partizione EFI
+{} există deja în partiția EFI
+
+la partizione EFI ha cartelle troppo annidate
+partiția EFI are dosare imbricate prea adânc
+
+{}: errore del disco ({})
+{}: eroare de disc ({})
+
+non c'è il volume di sistema
+nu există volum de sistem
+
+il disco di sistema non c'è
+discul de sistem lipsește
+
+il disco di sistema non ha settori da 512 byte
+discul de sistem nu are sectoare de 512 octeți
+
+il disco di sistema non ha gli slot di justOS
+discul de sistem nu are sloturile justOS
+
+BOOT.CTL è danneggiato
+BOOT.CTL este deteriorat
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL nu corespunde discului
+
+questo sistema non è partito da uno slot
+acest sistem nu a pornit dintr-un slot
+
+lo slot in uso non ha un'intestazione valida
+slotul în uz nu are un antet valid
+
+lo slot in uso è più grande del suo spazio
+slotul în uz este mai mare decât spațiul său
+
+lo slot in uso è danneggiato sul disco
+slotul în uz este deteriorat pe disc
+
+sto già cambiando gli slot di sistema
+sloturile de sistem sunt deja în curs de modificare
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+acest sistem nu a pornit dintr-un slot (un CD sau un disc fără sloturi)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+această versiune este încă de probă: încearcă din nou în câteva secunde
+
+non è un'immagine di sistema di justOS
+nu este o imagine de sistem justOS
+
+l'immagine di sistema è troncata
+imaginea de sistem este trunchiată
+
+l'immagine di sistema è danneggiata
+imaginea de sistem este deteriorată
+
+l'immagine ({}) non entra nello slot ({})
+imaginea ({}) nu încape în slot ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+slotul recitit de pe disc nu corespunde: discul are probleme
+
+l'intestazione dello slot non si rilegge
+antetul slotului nu poate fi recitit
+
+non c'è nessun cambio in attesa
+nu există nicio modificare în așteptare
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+această versiune este încă de probă: dacă nu funcționează, justOS revine singur
+
+nell'altro slot non c'è una versione che ha funzionato
+celălalt slot nu are o versiune care să fi funcționat
+
+La nuova versione non è partita: justOS è tornato alla {}.
+Versiunea nouă nu a pornit: justOS a revenit la {}.
+
+Scegli la tastiera
+Alege tastatura
+
+Potrai cambiarla dopo nelle Impostazioni.
+O poți schimba mai târziu în Setări.
+
+justOS cerca da solo la rete.
+justOS caută singur rețeaua.
+
+Il tuo account
+Contul tău
+
+Il nome compare sulla scrivania. La password è facoltativa.
+Numele apare pe desktop. Parola este opțională.
+
+Così il computer si chiama in casa e in rete.
+Cum se numește computerul acasă și în rețea.
+
+Controlla che l'orologio sia giusto.
+Verifică dacă ceasul este corect.
+
+Privacy e aggiornamenti
+Confidențialitate și actualizări
+
+Decidi che cosa può fare da solo.
+Decide ce poate face singur.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Temă, dimensiune, bară și fundal: le poți schimba și mai târziu.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Asociază telefonul: fișiere, notificări și apeluri pe computer.
+
+Scegli i profili
+Alege profilurile
+
+Anche più d'uno: i programmi si installano da soli.
+Poți alege mai multe: programele se instalează singure.
+
+Aggiornamenti automatici
+Actualizări automate
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Aplicațiile se actualizează singure, fără să te întrebe de fiecare dată.
+
+Un breve suono quando appare la scrivania.
+Un scurt sunet când apare desktopul.
+
+Widget sulla scrivania
+Widgeturi pe desktop
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Salut, calendar și sistem; aranjează-le din meniul desktopului.
+
+Password debole: più lunga è meglio
+Parolă slabă: mai lungă e mai bine
+
+Password discreta
+Parolă acceptabilă
+
+Password buona
+Parolă bună
+
+Nessuna risposta: il cavo è collegato?
+Niciun răspuns: cablul este conectat?
+
+Cerco la rete…
+Se caută rețeaua…
+
+Iniziamo
+Să începem
+
+Inizia
+Începe
+
+Continua senza rete
+Continuă fără rețea
+
+Salta
+Omite
+
+Prepariamo il computer in pochi passi.
+Să pregătim computerul în câțiva pași.
+
+Ci vuole meno di un minuto.
+Durează mai puțin de un minut.
+
+Layout italiano
+Aspect italian
+
+Prova a scrivere qui
+Încearcă să tastezi aici
+
+Scrivi qualcosa
+Scrie ceva
+
+Ripeti la password
+Repetă parola
+
+Senza password: chiunque può aprire il computer.
+Fără parolă: oricine poate deschide computerul.
+
+Le password non coincidono.
+Parolele nu coincid.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Litere fără diacritice, cifre și cratime. Numele este văzut de router, alte computere și programele Linux.
+
+Anno
+An
+
+Ore
+Ore
+
+Minuti
+Minute
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Verifică ora: dacă e greșită, corecteaz-o cu + și -. Poți schimba fusul orar în Setări.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Aplicațiile din Magazin văd doar propriul dosar: îți cer permisiunea când au nevoie de mai mult (Setări, Confidențialitate).
+
+Tutto pronto, {}!
+Totul e gata, {}!
+
+Dispositivo
+Dispozitiv
+
+Impostata
+Setată
+
+Nessuna rete
+Fără rețea
+
+Telefono
+Telefon
+
+Non abbinato
+Neasociat
+
+Profili
+Profiluri
+
+Normali
+Normală
+
+Resta in basso; le finestre si fermano sopra di lei.
+Rămâne jos; ferestrele se opresc deasupra.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Se dă la o parte sub o fereastră: revine cu cursorul jos.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+Telefonul caută computerul în rețeaua de acasă: conectează cablul, apoi revino aici.
+
+Scrivi questo codice su «{}»
+Introdu acest cod pe „{}”
+
+Così il telefono sa che è proprio questo computer.
+Ca telefonul să știe că este chiar acest computer.
+
+File, notifiche e chiamate del telefono arrivano qui.
+Fișierele, notificările și apelurile telefonului ajung aici.
+
+Apri JustOS Link sul telefono
+Deschide JustOS Link pe telefon
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Atinge „{}” în lista de computere: aici apare un cod.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+Poți face asta și mai târziu, din Setări.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Nu găsesc profilurile pe disc: există doar sistemul de bază.
+
+Sempre incluso
+Inclus mereu
+
+Niente da scaricare: è già tutto sul computer.
+Nimic de descărcat: totul este deja pe computer.
+
+1 programma si installerà da solo, in sottofondo.
+1 program se va instala singur, în fundal.
+
+{} programmi si installeranno da soli, in sottofondo.
+{} programe se vor instala singure, în fundal.
+
+{} Appena c'è la rete.
+{} Imediat ce există rețea.
+
+Manca il driver, oppure il computer non ne ha una.
+Driverul lipsește sau computerul nu are unul.
+
+Nessuna connessione
+Fără conexiune
+
+Internet funziona
+Internetul funcționează
+
+Rete locale soltanto
+Doar rețea locală
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Conectează un cablu de rețea sau alege o rețea Wi-Fi în Setări.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Poți continua și fără rețea: conecteaz-o mai târziu.
+
+Configurazione
+Configurare
+
+Benvenuto
+Bun venit
+
+Account
+Cont
+
+Profilo
+Profil
+
+Scrivi il tuo nome.
+Introdu numele tău.
+
+Le due password non sono uguali.
+Cele două parole nu sunt identice.
+
+Dai un nome al computer.
+Dă un nume computerului.
+
+Profili pronti
+Profiluri gata
+
+Un programma non si è installato
+Un program nu s-a instalat
+
+{} programmi non si sono installati
+{} programe nu s-au instalat
+
+Installo {} di {}
+Se instalează {} din {}
+
+In attesa: {} di {}
+În așteptare: {} din {}
+
+manca il segno =
+lipsește semnul =
+
+order non è un numero
+order nu este un număr
+
+nome di pacchetto non valido: {}
+nume de pachet nevalid: {}
+
+id {} già usato
+id {} deja folosit
+
+serve un solo profilo con required=yes
+e nevoie de exact un profil cu required=yes
+
+Ricerca della rete…
+Se caută rețeaua…
+
+Verifica della password…
+Se verifică parola…
+
+nome di rete non valido
+nume de rețea nevalid
+
+rete non trovata
+rețea negăsită
+
+serve la password
+e nevoie de parolă
+
+tipo di rete non supportato
+tip de rețea neacceptat
+
+rifiutato dal router (stato {})
+refuzat de router (stare {})
+
+la scheda Wi-Fi si è fermata
+placa Wi-Fi nu mai funcționează
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi oprit din tasta computerului
+
+il router non risponde
+routerul nu răspunde
+
+disconnesso dal router (motivo {})
+deconectat de router (motiv {})
+
+il certificato del server non è quello atteso
+certificatul serverului nu este cel așteptat
+
+il server di autenticazione non risponde come dovrebbe
+serverul de autentificare nu răspunde cum ar trebui
+
+un altro dispositivo audio è già collegato
+alt dispozitiv audio este deja conectat
+
+il dispositivo non riceve audio (A2DP)
+dispozitivul nu primește audio (A2DP)
+
+il dispositivo non apre lo stream audio
+dispozitivul nu deschide fluxul audio
+
+il dispositivo non elenca i suoi stream (codice {})
+dispozitivul nu își listează fluxurile (cod {})
+
+il dispositivo non apre lo stream (codice {})
+dispozitivul nu deschide fluxul (cod {})
+
+il controller non si collega (codice {})
+controlerul nu se conectează (cod {})
+
+il dispositivo non risponde: è acceso e vicino?
+dispozitivul nu răspunde: e pornit și în apropiere?
+
+collegamento non riuscito (codice {})
+conectare eșuată (cod {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+cheie refuzată: dispozitivul trebuie asociat din nou
+
+associazione non riuscita (codice {})
+asociere eșuată (cod {})
+
+il dispositivo si è scollegato
+dispozitivul s-a deconectat
+
+cifratura non riuscita
+criptare eșuată
+
+il dispositivo non ha il servizio HID
+dispozitivul nu are serviciul HID
+
+manca la mappa dei report HID
+lipsește harta rapoartelor HID
+
+mappa dei report illeggibile (codice {})
+harta rapoartelor este ilizibilă (cod {})
+
+il dispositivo non manda input
+dispozitivul nu trimite date de intrare
+
+il dispositivo non apre il canale
+dispozitivul nu deschide canalul
+
+il dispositivo rifiuta il canale
+dispozitivul refuză canalul
+
+il dispositivo non configura il canale
+dispozitivul nu configurează canalul
+
+configurazione del canale rifiutata
+configurarea canalului refuzată
+
+il controller non accetta la ricerca
+controlerul nu acceptă căutarea
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth este ocupat cu altă operațiune
+
+Bluetooth è spento
+Bluetooth este dezactivat
+
+indirizzo non valido
+adresă nevalidă
+
+dispositivo non trovato: cercalo prima
+dispozitiv negăsit: caută-l mai întâi
+
+dispositivo non associato
+dispozitiv neasociat
+
+il dispositivo non risponde
+dispozitivul nu răspunde
+
+il dispositivo non vuole associarsi
+dispozitivul nu vrea să se asocieze
+
+conferma non valida
+confirmare nevalidă
+
+il dispositivo non regge la sicurezza richiesta
+dispozitivul nu acceptă securitatea cerută
+
+il dispositivo ha già troppe associazioni
+dispozitivul are deja prea multe asocieri
+
+i numeri non coincidono
+numerele nu coincid
+
+la crittografia non funziona su questo sistema
+criptografia nu funcționează pe acest sistem
+
+chiave pubblica non valida
+cheie publică nevalidă
+
+verifica della chiave non riuscita
+verificarea cheii a eșuat
+
+il dispositivo non dà una chiave
+dispozitivul nu oferă o cheie
+
+cifratura non riuscita (codice {})
+criptare eșuată (cod {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+nicio cheie: dispozitivul trebuie asociat din nou
+
+Password
+Parolă
+
+Router
+Router
+
+Monitor
+Monitor
+
+Privacy
+Confidențialitate
+
+Emoji
+Emoji
+
+Bus
+Bus
+
+Audio
+Audio
+
+Thread
+Fire
+
+Shell
+Shell
+
+Link
+Link
+
+Scorciatoie da tastiera
+Comenzi rapide
+
+Mac
+Mac
+
+richiesta sconosciuta
+cerere necunoscută
+
+scarico {}%
+se descarcă {}%
+
+{}: solo indirizzi http e https
+{}: doar adrese http și https
+
+archivio sconosciuto
+arhivă necunoscută
+
+nessuno stream SBC libero sul dispositivo
+niciun flux SBC liber pe dispozitiv
+
+configurazione audio rifiutata (codice {})
+configurație audio refuzată (cod {})
+
+collegamento audio perso
+conexiune audio pierdută
+
+Cuffie Bluetooth
+Căști Bluetooth
+
+autenticazione rifiutata (codice {})
+autentificare refuzată (cod {})
+
+tempo scaduto
+timp expirat
+
+cifratura rifiutata (codice {})
+criptare refuzată (cod {})
+
+collegamento perso
+conexiune pierdută
+
+tastiera e mouse
+tastatură și mouse
+
+cuffie o cassa
+căști sau difuzor
+
+nessun adattatore Bluetooth
+niciun adaptor Bluetooth
+
+risposta inattesa ({})
+răspuns neașteptat ({})
+
+codice sbagliato
+cod greșit
+
+associazione rifiutata (codice {})
+asociere refuzată (cod {})
+
+chiave troppo corta
+cheie prea scurtă
+
+associazione annullata
+asociere anulată
+
+cifratura: tempo scaduto
+criptare: timp expirat
+
+nessun telefono connesso
+niciun telefon conectat
+
+{} inviato
+{} trimis
+
+{} ({} libera)
+{} ({} liberi)
+
+Batteria {}%{}
+Baterie {}%{}
+
+, collegata
+, la priză
+
+Attivo (UEFI Secure Boot)
+Activată (UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nDispozitiv: {}\n
+
+senza driver
+fără driver
+
+Versione {}
+Versiunea {}
+
+Dispositivo: {}
+Dispozitiv: {}
+
+ · sola lettura
+ · doar citire
+
+{} dispositivi, 1 senza driver
+{} dispozitive, 1 fără driver
+
+{} dispositivi, {} senza driver
+{} dispozitive, {} fără driver
+
+Nessun driver: {}
+Niciun driver: {}
+
+Driver: {}
+Driver: {}
+
+Controllo…
+Se verifică…
+
+Installa {}
+Instalează {}
+
+Scarico… {}%
+Se descarcă… {}%
+
+Installo… {}%
+Se instalează… {}%
+
+justOS {}, funzionante
+justOS {}, funcțional
+
+Associare {}?
+Asociezi {}?
+
+I calcoli fatti compaiono qui:
+Calculele tale apar aici:
+
+Aggiungi (M+)
+Adaugă (M+)
+
+Sottrai (M−)
+Scade (M−)
+
+Richiama (MR)
+Rechemare (MR)
+
+Santo Stefano
+Sfântul Ștefan
+
+{} alle {}
+{} la {}
+
+altri {}
+încă {}
+
+stessa ora
+aceeași oră
+
+tra {} min
+în {} min
+
+tra {} h
+în {} h
+
+tra {} h {} min
+în {} h {} min
+
+Qui · {}
+Aici · {}
+
+Posticipa ({} min)
+Amână ({} min)
+
+Fermo · {} giri
+Oprit · {} tururi
+
+I giri compaiono qui (L o Invio mentre corre).
+Tururile apar aici (L sau Enter în timp ce rulează).
+
+Giro {}
+Turul {}
+
+Suona alle {}:{}
+Sună la {}:{}
+
+Scegli quanto e premi Avvia
+Alege durata și apasă Start
+
+Altro: 7:30, 90 o 1:15:00
+Altul: 7:30, 90 sau 1:15:00
+
+nessuna rete
+fără rețea
+
+ · batteria {}%{}
+ · baterie {}%{}
+
+{} (aggiornato)
+{} (actualizat)
+
+Configuro…
+Se configurează…
+
+Leggo i pacchetti…
+Se citesc pachetele…
+
+altri pacchetti
+alte pachete
+
+Memoria insufficiente.
+Memorie insuficientă.
+
+Preparo…
+Se pregătește…
+
+Installare «{}»?
+Instalezi „{}”?
+
+Versione {} · occupa {}
+Versiunea {} · ocupă {}
+
+Rimovibile (USB)
+Amovibil (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · partiții: {}
+
+{}: espulso, puoi scollegarlo
+{}: scos, îl poți deconecta
+
+Documento PDF
+Document PDF
+
+Programma Windows
+Program Windows
+
+Pacchetto Debian
+Pachet Debian
+
+Invio apre · Spazio chiude
+Enter deschide · Spațiu închide
+
+Cerco…
+Se caută…
+
+{} trovati…
+{} găsite…
+
+1 risultato
+1 rezultat
+
+{} risultati
+{} rezultate
+
+1 elemento
+1 element
+
+{} elementi
+{} elemente
+
+Installazione finita.
+Instalare finalizată.
+
+{} app · {} programmi
+{} aplicații · {} programe
+
+{} app aperte · {} programmi · {} thread
+{} aplicații deschise · {} programe · {} fire
+
+1 disco
+1 disc
+
+{} dischi
+{} discuri
+
+Terminare «{}»?
+Închizi „{}”?
+
+1 minuto
+1 minut
+
+{} ore e {} minuti
+{} ore și {} minute
+
+{} minuti
+{} minute
+
+Nessun brano contiene «{}».
+Nicio melodie nu conține „{}”.
+
+Ultimi 7 giorni
+Ultimele 7 zile
+
+Ultimi 30 giorni
+Ultimele 30 de zile
+
+Nessuna nota contiene «{}».
+Nicio notiță nu conține „{}”.
+
+Salvataggio…
+Se salvează…
+
+Eliminare «{}»?
+Ștergi „{}”?
+
+Salvato: {}
+Salvat: {}
+
+ — modificato
+ — modificat
+
+{} × {} pixel
+{} × {} pixeli
+
+Aggiunta alle Preferite
+Adăugată la favorite
+
+Tolta dalle Preferite
+Eliminată din favorite
+
+1 foto
+1 fotografie
+
+{} foto
+{} fotografii
+
+Immagine {}
+Imaginea {}
+
+Indirizzo IP
+Adresă IP
+
+Rete e Wi-Fi
+Rețea și Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Nu s-a găsit niciun adaptor Wi-Fi.
+
+Connessa · {}
+Conectată · {}
+
+{} · conosciuta
+{} · cunoscută
+
+Nessuna scheda audio trovata.
+Nu s-a găsit nicio placă de sunet.
+
+Scarico justOS {}
+Se descarcă justOS {}
+
+Installo justOS {}
+Se instalează justOS {}
+
+Nessun adattatore Bluetooth trovato.
+Nu s-a găsit niciun adaptor Bluetooth.
+
+Nessun dispositivo.
+Niciun dispozitiv.
+
+Quelli associati e quelli trovati compaiono qui.
+Dispozitivele asociate și găsite apar aici.
+
+Nessuna app l'ha chiesto.
+Nicio aplicație nu a cerut-o.
+
+Monitor {}
+Monitor {}
+
+Spengo…
+Se dezactivează…
+
+Accendo…
+Se activează…
+
+Trovati {} dispositivi
+S-au găsit {} dispozitive
+
+Associo…
+Se asociază…
+
+Collego…
+Se conectează…
+
+Scollego…
+Se deconectează…
+
+Dimentico…
+Se uită…
+
+Nessuna impostazione trovata.
+Nicio setare găsită.
+
+1 completato
+1 finalizat
+
+{} completati
+{} finalizate
+
+Tra 7 giorni
+În 7 zile
+
+Processore, memoria, versione
+Procesor, memorie, versiune
+
+oggi alle {}:{}
+azi la {}:{}
+
+{}/{} alle {}:{}
+{}/{} la {}:{}
+
+{} installata
+{} instalată
+
+Ultimo controllo: {}
+Ultima verificare: {}
+
+Versione {} (prima {})
+Versiunea {} (înainte {})
+
+Scarico…
+Se descarcă…
+
+{} rimossa
+{} eliminată
+
+Ultima versione {}
+Ultima versiune {}
+
+Vuoi installarla?
+Vrei să o instalezi?
+
+justOS e justScript
+justOS și justScript
+
+Scrivi qui…
+Scrie aici…
+
+Senza titolo.txt
+Fără titlu.txt
+
+1 sostituzione
+1 înlocuire
+
+{} sostituzioni
+{} înlocuiri
+
+{} trovati
+{} găsite
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Linia {}, coloana {} · {} {} · {} {} · {} {}
+
+Trova…
+Găsește…
+
+Sostituisci…
+Înlocuiește…
+
+{} — modificato
+{} — modificat
+
+Immagine PNG
+Imagine PNG
+
+Immagine JPEG
+Imagine JPEG
+
+Immagine GIF
+Imagine GIF
+
+Immagine QOI
+Imagine QOI
+
+{} × {} pixel · 
+{} × {} pixeli · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Manager de activități (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+Istoric clipboard (Win+V)
+
+Programmi .exe
+Programe .exe
+
+Dischi NTFS e chiavette
+Discuri și stickuri USB NTFS
+
+sito web
+site web
+
+memoria insufficiente
+memorie insuficientă
+
+circa 1 minuto
+aproximativ 1 minut
+
+circa {} minuti
+aproximativ {} minute
+
+1 elemento eliminato.
+1 element șters.
+
+{} elementi eliminati.
+{} elemente șterse.
+
+Modifica i widget…
+Editează widgeturile…
+
+Just+Sinistra, Destra
+Just+Stânga, Dreapta
+
+Ingrandisci, ripristina
+Maximizare, restaurare
+
+Negozio…
+Magazin…
+
+Desktop e finestre (F3)
+Desktopuri și ferestre (F3)
+
+Riavvia…
+Repornește…
+
+Spegni…
+Închide computerul…
+
+{} righe
+{} linii
+
+Invio incolla · Canc toglie
+Enter lipește · Del șterge
+
+{} copiato negli appunti.
+{} copiat în clipboard.
+
+1 app
+1 aplicație
+
+{} app
+{} aplicații
+
+1 notifica · {}
+1 notificare · {}
+
+{} notifiche · {}
+{} notificări · {}
+
+PIN errato
+PIN greșit
+
+1 notifica
+1 notificare
+
+{} notifiche
+{} notificări
+
+I miei dispositivi
+Dispozitivele mele
+
+Nessun adattatore Wi-Fi
+Niciun adaptor Wi-Fi
+
+Nessun adattatore Bluetooth
+Niciun adaptor Bluetooth
+
+Aggiorno i programmi Windows
+Se actualizează programele Windows
+
+Preparo i programmi Windows
+Se pregătesc programele Windows
+
+«{}» e altri {}
+„{}” și încă {}
+
+Puoi riprovare ({})
+Poți încerca din nou ({})
+
+Annullo…
+Se anulează…
+
+Ultimi ritocchi…
+Ultimele retușuri…
+
+{} rimasti
+{} rămase
+
+Verso {}
+Către {}
+
+Sveglia · {}
+Alarmă · {}
+
+Posticipa (9 min)
+Amână (9 min)
+
+Chiavetta · {}
+Stick USB · {}
+
+1 aggiornamento
+1 actualizare
+
+{} aggiornamenti
+{} actualizări
+
+Liberi {}
+{} liberi
+
+{} espulsa
+{} scoasă
+
+Ora puoi scollegarla.
+O poți deconecta acum.
+
+Rete {}
+Rețea {}
+
+{} liberi
+{} liberi
+
+Altre {}
+Încă {}
+
+I prossimi eventi
+Evenimente viitoare
+
+dalla chiavetta USB
+de pe stickul USB
+
+dalla chiavetta
+de pe stick
+
+dalla scheda
+de pe card
+
+nessuna partizione
+nicio partiție
+
+1 partizione
+1 partiție
+
+{} partizioni
+{} partiții
+
+Mancano circa {} minuti
+Au mai rămas aproximativ {} minute
+
+scheda SD
+card SD
+
+Installa justOS sul computer
+Instalează justOS pe computer
+
+{} · {} · {} liberi
+{} · {} · {} liberi
+
+Installare accanto?
+Instalezi alături?
+
+Installo justOS
+Se instalează justOS
+
+Installa justOS
+Instalează justOS
+
+Rete cablata {}
+Rețea cablată {}
+
+Rete cablata · {}
+Rețea cablată · {}
+
+Connesso · indirizzo {} (DHCP)
+Conectat · adresă {} (DHCP)
+
+Lingua: Italiano
+Limbă: italiană
+
+Password (facoltativa)
+Parolă (opțională)
+
+Sfondo · {}
+Fundal · {}
+
+Controllo Internet…
+Se verifică internetul…
+
+partizione EFI
+partiția EFI
+
+{}: percorso vuoto
+{}: cale goală
+
+swap Linux
+swap Linux
+
+dati ({} «{}»)
+date ({} „{}”)
+
+dati ({})
+date ({})
+
+contiene {}
+conține {}
+
+contiene {} e {}
+conține {} și {}
+
+troppo piccolo: servono almeno {}
+prea mic: e nevoie de cel puțin {}
+
+caricatore BIOS
+încărcător BIOS
+
+Connessione…
+Se conectează…
+
+atteso {}
+se aștepta {}
+
+inviarti notifiche
+îți trimită notificări
+
+Disco {}:
+Disc {}:
+
+GitHub ha risposto {}
+GitHub a răspuns {}
+
+riga {}: {}
+linia {}: {}
+
+{} senza valore
+{} fără valoare
+
+{} ripetuto
+{} repetat
+
+order ripetuto
+order repetat
+
+required ripetuto
+required repetat
+
+funzione sconosciuta: {}
+funcție necunoscută: {}
+
+chiave sconosciuta: {}
+cheie necunoscută: {}
+
+manca {}
+{} lipsește
+
+password errata
+parolă greșită
+
+segnale perso
+semnal pierdut
+
+Lingua
+Limbă
+
+Menu, finestre e app di justOS
+Meniurile, ferestrele și aplicațiile justOS
+
+Lingua cambiata
+Limbă schimbată
+
+\nDischi:\n
+\nDiscuri:\n
+
+\nDispositivi:\n
+\nDispozitive:\n
+
+Chiedo a GitHub l'ultima versione.
+Se cere de la GitHub cea mai recentă versiune.
+
+Torna a Privacy
+Înapoi la Confidențialitate
+
+Programmi Linux e Windows dai progetti open source
+Programe Linux și Windows din proiecte open-source
+
+Just+Spazio
+Just+Spațiu
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} octeți
+
+required vale yes o no
+required trebuie să fie yes sau no
+
+Salvata in Immagini › Rullino
+Salvată în Imagini › Rolă foto
+
+In corso · {} giri
+În curs · {} tururi
+
+ in carica
+ în încărcare
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Pune imagini (PNG, JPEG, GIF, QOI) în Imagini, Desktop sau Descărcări.
+
+In rete: {}
+În rețea: {}
+
+Salvata in Musica › Registrazioni
+Salvată în Muzică › Înregistrări
+
+Installazione in corso…
+Se instalează…
+
+Riavvia in Windows
+Repornește în Windows
+
+1 in pausa
+1 în pauză
+
+In pausa · {}
+În pauză · {}
+
+in carica
+se încarcă
+
+Benvenuto in justOS
+Bun venit la justOS
+
+Nome in rete: {}
+Nume în rețea: {}
+
+connessa
+conectată
+
+assente
+niciunul
+
+Layout tedesco
+Aspect german
+
+Condividi
+Partajează
+
+In attesa…
+În așteptare…
+
+Da accettare
+De acceptat
+
+Invio…
+Se trimite…
+
+Inviato
+Trimis
+
+Ricevuto
+Primit
+
+Rifiutato
+Refuzat
+
+Nessuna rete: collegati a una rete per condividere
+Fără rețea: conectează-te la o rețea pentru a partaja
+
+Visibile come
+Vizibil ca
+
+Nascosto: gli altri non vedono questo computer
+Ascuns: ceilalți nu văd acest computer
+
+Scegli un file, poi un dispositivo. O il contrario.
+Alege un fișier, apoi un dispozitiv. Sau invers.
+
+Scegli file
+Alege fișier
+
+{} file pronti da inviare
+{} fișiere gata de trimis
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Se caută dispozitive în apropiere… Deschide JustShare pe telefon sau pe alt computer cu justOS, în aceeași rețea.
+
+Computer
+Computer
+
+Testo
+Text
+
+Codice {} {}
+Cod {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare pentru Android și browser: share.justapps.it
+
+vuole condividere un testo
+vrea să partajeze un text
+
+vuole condividere un file
+vrea să partajeze un fișier
+
+vuole condividere {} file
+vrea să partajeze {} fișiere
+
+e altri {}
+și încă {}
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Acceptă doar dacă celălalt dispozitiv afișează același cod. Fișierele ajung în Descărcări.
+
+Rifiuta
+Refuză
+
+Accetta
+Acceptă
+
+VICINI
+ÎN APROPIERE
+
+TRASFERIMENTI
+TRANSFERURI
+
+{} vuole inviarti {}
+{} vrea să îți trimită {}
+
+{} da {} è in Scaricati
+{} de la {} este în Descărcări
+
+{} file da {} sono in Scaricati
+{} fișiere de la {} sunt în Descărcări
+
+Testo da {} copiato negli appunti
+Text de la {} copiat în clipboard
+
+annullato
+anulat
+
+interrotto
+întrerupt
+
+non raggiungibile
+inaccesibil
+
+Cambia
+Schimbă
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Pentru a recupera Firefox: deb get firefox-esr în Terminal
+
+Ricevuto {} in Scaricati
+{} primit în Descărcări
+
+Layout persiano
+Aspect persan
+
+Tastiera persiana
+Tastatură persană
+
+Tastiera inglese
+Tastatură engleză
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Scrii cu litere latine: Alt+Shift revine la persană
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Scrii în persană: Alt+Shift trece la litere latine
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+discul are partiții de tip vechi (MBR), nu GPT
+
+altri dati
+alte date
+
+Accanto a quello che c'è: non si può
+Lângă ce există: imposibil
+
+Resta com'è: {}
+Rămâne așa: {}
+
+justOS prende {} di spazio libero
+justOS ocupă {} de spațiu liber
+
+Linux (cifrato con LUKS)
+Linux (criptat cu LUKS)
+
+FreeBSD o Linux (ZFS)
+FreeBSD sau Linux (ZFS)
+
+Converti
+Convertește
+
+Azioni
+Acțiuni
+
+Dimezza
+Înjumătățește
+
+Specchia
+Oglindește
+
+Bianco e nero
+Alb-negru
+
+Quadrata
+Pătrată
+
+Estrai
+Extrage
+
+Comprimi
+Comprimă
+
+Copia percorso
+Copiază calea
+
+compressa
+comprimată
+
+ruotata
+rotită
+
+specchiata
+oglindită
+
+quadrata
+pătrată
+
+bianco e nero
+alb-negru
+
+dimezzata
+înjumătățită
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Atinge Shift pentru conversie, Ctrl pentru instrumente, Alt pentru acțiuni
+
+Niente per questi file
+Nimic pentru aceste fișiere
+
+Percorso copiato
+Cale copiată
+
+Non c'è abbastanza memoria.
+Nu este destulă memorie.
+
+il file non c'è più
+fișierul nu mai există
+
+{} è nel cestino.
+{} este în Coș.
+
+{} elementi sono nel cestino.
+{} elemente sunt în Coș.
+
+{} ha una copia accanto.
+{} are o copie alături.
+
+{} copie accanto agli originali.
+{} copii lângă originale.
+
+Fatto: {}
+Gata: {}
+
+Fatti {} file.
+{} fișiere create.
+
+l'audio non si legge
+sunetul nu poate fi citit
+
+è troppo lungo per la memoria libera
+este prea lung pentru memoria liberă
+
+il volume è già al massimo
+volumul este deja la maxim
+
+non c'è testo da leggere
+nu există text de citit
+
+è già compatta così
+este deja cât se poate de mic
+
+la foto è troppo grande
+fotografia este prea mare
+
+la foto non si legge, o è troppo grande
+fotografia nu poate fi citită sau este prea mare
+
+è troppo grande per la memoria libera
+este prea mare pentru memoria liberă
+
+ci sono troppe cartelle una dentro l'altra
+sunt prea multe dosare unul în altul
+
+non è un archivio che si legge, o è troppo grande
+nu este o arhivă care poate fi citită sau este prea mare
+
+Volume al massimo
+Volum la maxim
+
+Crea una copia
+Creează o copie
+
+ora
+acum
+
+Troppe schede aperte
+Prea multe file deschise
+
+Un programma è in corso: chiudi ancora per fermarlo
+Un program rulează: închide din nou pentru a-l opri
+
+Nuovo file
+Fișier nou
+
+Serve un browser: Point è nel Negozio.
+E nevoie de un browser: Point este în Magazin.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Lipește un link magnet sau caută filme, muzică și cărți libere
+
+La ricerca non risponde.
+Căutarea nu răspunde.
+
+La ricerca risponde con l'errore {}.
+Căutarea răspunde cu eroarea {}.
+
+La ricerca non risponde: {}
+Căutarea nu răspunde: {}
+
+Cerco chi ce l'ha… · {} connessi
+Caut cine îl are… · {} conectați
+
+Controllo i file · {}
+Se verifică fișierele · {}
+
+ · {} min
+ · {} min
+
+ · {} ore
+ · {} ore
+
+Finito · {}
+Finalizat · {}
+
+Nessun download
+Nicio descărcare
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Lipește un link magnet sau deschide un fișier .torrent: fișierele ajung în Descărcări.
+
+Libro
+Carte
+
+Programma
+Program
+
+Scarica
+Descarcă
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+Căutarea se face în Internet Archive, o bibliotecă de opere libere.
+
+Apri Scaricati
+Deschide Descărcări
+
+Torna ai download
+Înapoi la descărcări
+
+Dall'Internet Archive: materiale libero, per nome.
+Din Internet Archive: opere libere, după nume.
+
+Scarica solo ciò che hai il diritto di avere.
+Descarcă doar ce ai dreptul să ai.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point este browserul justOS: ușor și fără reclame. Firefox este în Magazin.
+
+Il browser completo, per i siti che chiedono JavaScript.
+Browserul complet, pentru site-urile care au nevoie de JavaScript.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR deschide orice site: video, e-mail, bancă. Este mai greu decât Point, browserul justOS: folosește-l pentru site-urile pe care Point nu le poate afișa. Pentru a deschide și linkurile cu Firefox: Setări › Aplicații implicite.
+
+Apre i programmi per Windows (.exe e .msi).
+Deschide programe Windows (.exe și .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Cu Wine, un dublu clic pe un fișier .exe sau .msi deschide programul sau instalarea lui. Este Wine din Debian, doar pentru programe pe 64 de biți: unele programe mari nu pornesc, iar jocurile 3D sunt lente.
+
+Un disegno al volo, o due frecce su una schermata.
+Un desen rapid sau două săgeți pe o captură de ecran.
+
+Sfoglia, ordina e ritocca le foto.
+Răsfoiește, ordonează și retușează fotografii.
+
+Sviluppa le foto RAW, come Lightroom.
+Developează fotografii RAW, ca Lightroom.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable cataloghează și developează fotografii RAW fără a atinge originalele. Vrea un computer cu cel puțin 4 GB de memorie.
+
+Lo sviluppo dei RAW, nei dettagli.
+Developare RAW, până în detaliu.
+
+Sceglie un colore e ne dà il codice.
+Alege o culoare și obține codul ei.
+
+Guarda, confronta e gestisce i caratteri.
+Privește, compară și gestionează fonturi.
+
+Scrive documenti, leggerissimo.
+Scrie documente, foarte ușor.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord scrie scrisori și documente și deschide fișiere .doc și .odt, pe computere unde LibreOffice e prea greu.
+
+La contabilità di casa o di una piccola impresa.
+Contabilitatea casei sau a unei mici firme.
+
+Le spese di casa, con grafici chiari.
+Cheltuielile casei, cu grafice clare.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank înregistrează veniturile și cheltuielile și arată unde se duc banii. Importă fișierele băncii (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Notițe legate între ele, ca un wiki.
+
+Unisce, divide e riordina i PDF.
+Unește, împarte și reordonează PDF-uri.
+
+L'albero genealogico di famiglia.
+Arborele genealogic.
+
+La posta elettronica, veloce e leggera.
+E-mail, rapid și ușor.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail citește căsuțe poștale IMAP și POP și pornește într-o clipă, chiar și pe computere vechi.
+
+Le notizie dei siti che segui (RSS).
+Știrile de pe site-urile pe care le urmărești (RSS).
+
+Sistema titoli e copertine della musica.
+Repară titlurile și coperțile muzicii.
+
+Converte la musica in un altro formato.
+Convertește muzica în alt format.
+
+Confronta file e cartelle, fianco a fianco.
+Compară fișiere și dosare, alăturat.
+
+Guarda e cambia i byte di un file.
+Privește și modifică octeții unui fișier.
+
+La storia di un progetto Git, a colori.
+Istoricul unui proiect Git, în culori.
+
+Apre e modifica i database SQLite.
+Deschide și editează baze de date SQLite.
+
+Il sudoku, da facile a molto difficile.
+Sudoku, de la ușor la foarte greu.
+
+Il campo minato.
+Câmpul de mine.
+
+Il solitario con le tessere del mahjong.
+Pasiența cu piese de mahjong.
+
+Gli scacchi, contro il computer o un amico.
+Șah, împotriva computerului sau a unui prieten.
+
+I blocchi che cadono.
+Blocurile care cad.
+
+Il serpente che mangia e cresce.
+Șarpele care mănâncă și crește.
+
+Forza quattro.
+Patru în linie.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Mută blocurile și eliberează-l pe cel potrivit.
+
+Svuota la tavola a gruppi di colore.
+Golește tabla pe grupuri de culoare.
+
+Le versioni del tuo codice.
+Versiunile codului tău.
+
+Il linguaggio Python 3.
+Limbajul Python 3.
+
+JavaScript fuori dal browser, con npm.
+JavaScript în afara browserului, cu npm.
+
+I compilatori C e C++.
+Compilatoarele C și C++.
+
+Il linguaggio Go.
+Limbajul Go.
+
+Il linguaggio Rust, lo stesso di justOS.
+Limbajul Rust, același ca al justOS.
+
+Il linguaggio Ruby.
+Limbajul Ruby.
+
+Il linguaggio PHP, con un piccolo server.
+Limbajul PHP, cu un mic server.
+
+Un database in un solo file.
+O bază de date într-un singur fișier.
+
+L'editor Vim, rifatto.
+Editorul Vim, refăcut.
+
+Processi e memoria, nel Terminale.
+Procese și memorie, în Terminal.
+
+Più terminali in uno.
+Mai multe terminale într-unul.
+
+Due cartelle affiancate, nel Terminale.
+Două dosare alăturate, în Terminal.
+
+Apre e crea archivi 7z, zip e molti altri.
+Deschide și creează arhive 7z, zip și multe altele.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+În Terminal: 7z x archive.7z o deschide, 7z a new.7z folder o creează.
+
+Copia solo ciò che è cambiato.
+Copiază doar ce s-a schimbat.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF-uri din Terminal: unire, împărțire, eliminarea parolei.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Exemplu: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Citește textul din imagini (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Exemplu: tesseract photo.png text -l ita scrie în text.txt ce spune fotografia.
+
+I dati nascosti nelle foto.
+Datele ascunse în fotografii.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg arată camera, data și locul; exiftool -all= photo.jpg le elimină.
+
+Scarica video e audio da molti siti.
+Descarcă video și audio de pe multe site-uri.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Exemplu: yt-dlp adresă. Descarcă doar ce ai dreptul să ai.
+
+Cosa c'è sulla tua rete.
+Ce se află în rețeaua ta.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap afișează computerele și porturile deschise. Folosește-l doar în rețelele tale sau cu permisiune.
+
+Entra in un altro computer (SSH).
+Intră în alt computer (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computer deschide un terminal pe alt computer; scp copiază fișiere acolo.
+
+Il tuo computer in una schermata.
+Computerul tău într-un singur ecran.
+
+La pioggia di Matrix nel Terminale.
+Ploaia din Matrix în Terminal.
+
+Il browser di justOS: leggero e senza pubblicità.
+Browserul justOS: ușor și fără reclame.
+
+Crea
+Creează
+
+Metti
+Adaugă
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Trage un widget pentru a-l muta pe desktop. Aici îți creezi propriul widget: un text, o numărătoare inversă, un fișier, ora.
+
+Calendario, sistema, note e i tuoi
+Calendar, sistem, notițe și ale tale
+
+Nuovo widget
+Widget nou
+
+Cosa mostra
+Ce afișează
+
+Il testo in grande
+Textul mare
+
+Il giorno: 30/6/2027
+Ziua: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+Fișierul: /home/Documenti/lista.txt
+
+Simbolo
+Simbol
+
+Un clic apre
+Un clic deschide
+
+Un'app, un indirizzo o un file. Vuoto: niente
+O aplicație, o adresă sau un fișier. Gol: nimic
+
+Il widget non si può scrivere sul disco
+Widgetul nu poate fi scris pe disc
+
+Vacanze
+Vacanță
+
+calendario
+calendar
+
+Data
+Dată
+
+Conto alla rovescia
+Numărătoare inversă
+
+File di testo
+Fișier text
+
+Scrivi il testo da mostrare
+Scrie textul de afișat
+
+Scrivi una data, per esempio 30/6/2027
+Scrie o dată, de exemplu 30/6/2027
+
+Questo file non c'è
+Acest fișier nu există
+
+giorno che manca
+zi rămasă
+
+giorni che mancano
+zile rămase
+
+giorno passato
+zi în urmă
+
+giorni passati
+zile în urmă
+
+di memoria in uso
+de memorie utilizată
+
+liberi
+liberi
+
+Creato da te
+Creat de tine
+
+Non c'è un'app che si chiama {}
+Nu există o aplicație numită {}
+
+dice a un SSD quali blocchi sono liberi
+spune unui SSD ce blocuri sunt libere
+
+Fa parte di justOS: non si può eliminare.
+Face parte din justOS: nu poate fi eliminată.
+
+«{}» è aperta: chiudila e riprova.
+„{}” este deschisă: închide-o și încearcă din nou.
+
+Non disinstallata: {}
+Nedezinstalată: {}
+
+Disinstallata, con {} di dati.
+Dezinstalată, cu {} de date.
+
+Disinstallata.
+Dezinstalată.
+
+Si apre il suo programma di disinstallazione.
+Se deschide programul său de dezinstalare.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Scurtătură eliminată: fișierele ei sunt încă pe unitatea C: din Wine.
+
+Elimina app
+Șterge aplicația
+
+Spostare «{}» nel Cestino?
+Muți „{}” în Coș?
+
+Spostare {} app nel Cestino?
+Muți {} aplicații în Coș?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+Se dezinstalează când golești Coșul. Până atunci o poți restaura.
+
+Elimina anche i suoi dati
+Șterge și datele ei
+
+Impostazioni, salvataggi e cache
+Setări, salvări și cache
+
+Nessun dato trovato
+Nu s-au găsit date
+
+Impostazioni, salvataggi e cache: {}
+Setări, salvări și cache: {}
+
+Questa app non è più installata.
+Această aplicație nu mai este instalată.
+
+Conferma nella finestra che si è aperta.
+Confirmă în fereastra deschisă.
+
+Rimetti a posto
+Pune la loc
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Descărcări cu BitTorrent: linkuri magnet și fișiere .torrent.
+
+Per aprirlo, installa Torrent dal Negozio.
+Instalează Torrent din Magazin pentru a deschide asta.
+
+I siti vedono questo PC come
+Site-urile văd acest PC ca
+
+Dal prossimo avvio del browser
+De la următoarea pornire a browserului
+
+Cerca o indirizzo
+Căutare sau adresă
+
+Ricarica
+Reîncarcă
+
+Segnalibro
+Marcaj
+
+Segnalibri
+Marcaje
+
+Apri con un altro browser
+Deschide în alt browser
+
+Schede
+File
+
+Chiudi scheda
+Închide fila
+
+Elementi bloccati: {}
+Elemente blocate: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Webul, ușor: reclamele sunt blocate înainte de încărcare.
+
+Nessun segnalibro
+Niciun marcaj încă
+
+Apri una pagina e premi la stella.
+Deschide o pagină și apasă steaua.
+
+Nessuna pagina visitata
+Nicio pagină vizitată încă
+
+Cancella cronologia
+Șterge istoricul
+
+Mostra altro
+Afișează mai mult
+
+Mostra tutto
+Afișează tot
+
+Esegue gli script delle pagine
+Rulează scripturile paginilor
+
+JavaScript non è disponibile su questo sistema.
+JavaScript nu este disponibil pe acest sistem.
+
+Estensioni
+Extensii
+
+Blocco pubblicità
+Blocare reclame
+
+Pubblicità, tracciamento e avvisi sui cookie
+Reclame, trackere și bannere cookie
+
+Aggiungi le tue in {}
+Adaugă-le pe ale tale în {}
+
+Caricamento…
+Se încarcă…
+
+Impossibile aprire la pagina
+Pagina nu a putut fi deschisă
+
+È un file, non una pagina.
+Acesta este un fișier, nu o pagină.
+
+Salva in Scaricati
+Salvează în Descărcări
+
+Salvato in Scaricati: {}
+Salvat în Descărcări: {}
+
+Cerca nella pagina
+Caută în pagină
+
+Solo il testo
+Doar text
+
+Tutta la pagina
+Pagina completă
+
+Risultati: {}
+Rezultate: {}
+
+Niente da leggere
+Nimic de citit
+
+Questa pagina non ha testo da leggere.
+Această pagină nu are text lizibil.
+
+Il server ha risposto con l'errore {}.
+Serverul a răspuns cu eroarea {}.
+
+Point non apre i link {}:
+Point nu deschide linkurile {}:
+
+Schede in alto
+File sus
+
+Schede di lato
+File în lateral
+
+In una riga sopra la pagina, non nella barra laterale
+Într-un rând deasupra paginii, nu în bara laterală
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+Computerul îl vede, dar nu răspunde la citire. Încearcă alt port.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+Computerul îl vede, dar nu conține niciun format cunoscut de justOS.
+
+Barra laterale
+Bară laterală
+
+Hello
+Salut
+
+giorno {} di 365
+ziua {} din 365
+
+Mancano
+Rămase
+
+{} giorni
+{} zile
+
+Messaggio
+Mesaj
+
+Riapri la scheda chiusa
+Redeschide fila închisă
+
+Salva la pagina
+Salvează pagina
+
+Trova nella pagina
+Caută în pagină
+
+Vista lettura
+Vizualizare de citire
+
+Rimpicciolisci
+Micșorează
+
+Pagina iniziale
+Pagina de pornire
+
+Impostazioni di Point
+Setări Point
+
+Ci sono già 8 schede: chiudine una.
+Sunt deja 8 file: închide una.
+
+Aggiunta ai segnalibri
+Adăugată la marcaje
+
+Tolta dai segnalibri
+Eliminată din marcaje
+
+Niente apre questo collegamento.
+Nimic nu deschide acest link.
+
+Sto scaricando…
+Se descarcă…
+
+Non scaricato: errore {}
+Nedescărcat: eroare {}
+
+Non scaricato: {}
+Nedescărcat: {}
+
+In Scaricati:
+În Descărcări:
+
+Dati dei siti cancellati
+Datele site-urilor au fost șterse
+
+Copia l'indirizzo del collegamento
+Copiază adresa linkului
+
+Scarica il collegamento
+Descarcă linkul
+
+Apri l'immagine
+Deschide imaginea
+
+Salva l'immagine
+Salvează imaginea
+
+Cerca il testo sul web
+Caută textul pe web
+
+Cerca o scrivi un indirizzo
+Caută sau introdu o adresă
+
+Point non ha il permesso di usare la rete.
+Point nu are permisiunea de a folosi rețeaua.
+
+Il server non ha risposto in tempo.
+Serverul nu a răspuns la timp.
+
+Il server non si raggiunge.
+Serverul nu poate fi accesat.
+
+Il sito rimanda sempre a un altro indirizzo.
+Site-ul redirecționează mereu către altă adresă.
+
+Riapri le schede dell'ultima volta
+Redeschide filele din sesiunea trecută
+
+Scrivi un indirizzo o qualcosa da cercare.
+Scrie o adresă sau ceva de căutat.
+
+Nessuna pagina visitata.
+Nicio pagină vizitată.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Niciun marcaj: steaua de lângă adresă adaugă unul.
+
+Pagine
+Pagini
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Fără el, paginile sunt mai ușoare, dar multe nu funcționează
+
+Blocco della pubblicità
+Blocarea reclamelor
+
+Dati
+Date
+
+Cancella cookie, dati dei siti e cache
+Șterge cookie-urile, datele site-urilor și memoria cache
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Cum se prezintă Point site-urilor (justOS, Windows, Mac, Linux sau Android) se alege în Setările sistemului.
+
+Pagina non aperta
+Pagină nedeschisă
+
+La pagina non si apre
+Pagina nu se deschide
+
+Lista di filtri
+Lista de filtre
+
+Ad blocker
+Blocare reclame
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Oprește reclamele, urmărirea și bannerele cookie
+
+Point non apre questo tipo di indirizzo.
+Point nu deschide acest tip de adresă.
+
+Questo sito non si lascia mostrare dentro un altro.
+Acest site nu permite afișarea în interiorul altuia.
+
+Il server ha risposto con l'errore
+Serverul a răspuns cu eroarea
+
+Non c'è abbastanza memoria per questa pagina.
+Nu este destulă memorie pentru această pagină.
+
+La pagina continua a mandare altrove: fermata.
+Pagina redirecționează mereu în altă parte: oprită.
+
+Il file non si legge.
+Fișierul nu poate fi citit.
+
+Il file è troppo grande per questa pagina.
+Fișierul este prea mare pentru această pagină.
+
+In questa pagina non c'è un testo da leggere.
+Nu există text de citit pe această pagină.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+Browserul justOS: ușor, rapid și fără reclame.
+
+Link è spento
+Link este dezactivat
+
+Nessun telefono
+Niciun telefon
+
+Solo file, non cartelle
+Doar fișiere, nu dosare
+
+Niente da comprimere
+Nimic de comprimat
+
+Niente da comprimere.
+Nimic de comprimat.
+
+Estrai testo
+Extrage text
+
+Nessun testo
+Niciun text
+
+Nessun file da inviare.
+Niciun fișier de trimis.
+
+Non inviato: {}.
+Netrimis: {}.
+
+Il file va al telefono.
+Fișierul este în drum spre telefon.
+
+{} file vanno al telefono.
+{} fișiere sunt în drum spre telefon.
+
+Troppi file per un archivio.
+Prea multe fișiere pentru o singură arhivă.
+
+Non si legge {}.
+Nu se poate citi {}.
+
+Troppo grande per un archivio (oltre 512 MB).
+Prea mare pentru o arhivă (peste 512 MB).
+
+Non si scrive l'archivio qui.
+Nu se poate scrie arhiva aici.
+
+Nessun testo in questi file.
+Niciun text în aceste fișiere.
+
+Troppo grande (oltre 512 MB).
+Prea mare (peste 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+Niciun text lizibil (poate e o scanare).
+
+Testo copiato, ma non si salva qui.
+Text copiat, dar nu poate fi salvat aici.
+
+{} parole copiate negli appunti e in {}.
+{} cuvinte copiate în clipboard și în {}.
+
+{} parole copiate negli appunti.
+{} cuvinte copiate în clipboard.
+
+il sistema non si mette in pausa
+sistemul nu poate fi suspendat
+
+il programma non c'è più
+programul nu mai există
+
+Scrivi un nome
+Introdu un nume
+
+Al massimo 63 caratteri
+Cel mult 63 de caractere
+
+Non può iniziare o finire con un trattino
+Nu poate începe sau se termina cu cratimă
+
+Solo lettere senza accenti, cifre e trattini
+Doar litere fără diacritice, cifre și cratime
+
+dispositivo non trovato
+dispozitiv negăsit
+
+non si può scrivere in Scaricati
+nu se poate scrie în Descărcări
+
+disco pieno
+disc plin
+
+lettura non riuscita
+citire eșuată
+
+Sospensione non riuscita
+Nu s-a putut intra în repaus
+
+L'app si è chiusa per un errore.
+Aplicația s-a închis din cauza unei erori.
+
+Non è un file torrent valido.
+Nu este un fișier torrent valid.
+
+Il link magnet non è valido.
+Linkul magnet nu este valid.
+
+Non si scarica: {}
+Nu se poate descărca: {}
+
+Il server risponde con l'errore {}.
+Serverul răspunde cu eroarea {}.
+
+Un file scaricato è più corto di prima.
+Un fișier descărcat este mai scurt decât înainte.
+
+Non si scrive sul disco: {}
+Nu se poate scrie pe disc: {}
+
+Questo torrent non si può leggere.
+Acest torrent nu poate fi citit.
+
+Servono {} liberi sul disco, ce ne sono {}.
+E nevoie de {} liberi pe disc, sunt {}.
+
+Il download è finito: è in Scaricati.
+Descărcarea s-a încheiat: e în Descărcări.
+
+{} · {} · {} connessi
+{} · {} · {} conectați
+
+{} · {} · {} connessi{}
+{} · {} · {} conectați{}
+
+Finito · {} · condivido a {}
+Finalizat · {} · partajare la {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+Clientul torrent al justOS. Caută opere libere din Internet Archive, deschide linkuri magnet și fișiere .torrent, și din browser, și reia descărcările după repornire. Fișierele ajung în Descărcări. Face deja parte din sistem: instalarea îl activează, fără să descarce nimic. Nu criptează încă traficul și nu acceptă conexiuni de intrare.
+
+Aggiornamento disponibile
+Actualizare disponibilă
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+A apărut justOS {}: îl găsești în versiunile publicate pe GitHub.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+A apărut justOS {}: acest computer nu a pornit de pe un disc cu sloturi, deci instalează-l manual.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} este gata de instalare: îl găsești în Despre acest computer.
+
+nessun aggiornamento di sistema
+nicio actualizare de sistem
+
+sto già aggiornando
+se actualizează deja
+
+justOS {} è pronto
+justOS {} este gata
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Pornește la următoarea repornire: repornește când vrei.
+
+Aggiornamento di sistema non riuscito
+Actualizarea sistemului a eșuat
+
+Campo minato
+Mine
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Un număr arată câte mine ating pătratul. Clic pentru a descoperi, clic dreapta (sau F) pentru a pune un steag. Trei niveluri: Ușor, Mediu și Greu. Prima mutare nu este niciodată o mină.
+
+Partita
+Joc
+
+Livello
+Nivel
+
+Nuova partita
+Joc nou
+
+Metti o togli la bandierina
+Pune sau scoate steagul
+
+Facile
+Ușor
+
+Difficile
+Greu
+
+Hai vinto!
+Ai câștigat!
+
+Boom!
+Bum!
+
+In {} secondi
+În {} secunde
+
+Mancavano {} celle
+Au rămas {} pătrate
+
+Clic per un'altra partita
+Clic pentru a juca din nou
+
+Disegno
+Desen
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Creion, pensulă și radieră în trei mărimi, linii, dreptunghiuri și cercuri, găleată de umplere și o paletă de paisprezece culori. Anulează ultimii pași și salvează desenele în dosarul Imagini, unde le deschide aplicația Fotografii.
+
+Cerchio
+Cerc
+
+Riempi
+Umple
+
+ in Immagini
+ în Imagini
+
+Salvato come «{}»
+Salvat ca „{}”
+
+Salvato{} come «{}»
+Salvat{} ca „{}”
+
+Aperto «{}»
+„{}” deschis
+
+Non è un'immagine QOI
+Nu este o imagine QOI
+
+Disegno apre le immagini QOI
+Desen deschide imagini QOI
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Glisează toate plăcuțele cu tastele săgeată: când două plăcuțe cu același număr se ating, devin una cu valoare dublă. Fiecare mutare aduce o plăcuță nouă. Poți ajunge la 2048? Cel mai bun scor se salvează.
+
+PUNTI
+SCOR
+
+RECORD
+RECORD
+
+Unisci le tessere fino a 2048
+Unește plăcuțele până la 2048
+
+Continua per un punteggio più alto
+Continuă pentru un scor mai mare
+
+Premi un tasto freccia
+Apasă o săgeată
+
+Fine partita
+Joc terminat
+
+{} punti
+{} puncte
+
+Invio per ricominciare
+Enter pentru a reîncepe
+
+Serpente
+Șarpe
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Jocul clasic cu șarpele: conduci cu săgețile, bara de spațiu pune pauză. Cu cât mănânci mai multe mere, cu atât șarpele e mai lung și mai rapid.
+
+Pronto?
+Gata?
+
+Premi una freccia per partire
+Apasă o săgeată pentru a porni
+
+Spazio per riprendere
+Spațiu pentru reluare
+
+{} mele
+{} mere
+
+Invio o clic per ricominciare
+Enter sau clic pentru a reîncepe
+
+Sudoku
+Sudoku
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Fiecare joc este nou și are o singură soluție. Trei niveluri de dificultate, creion pentru notițe, greșeli marcate cu roșu și cronometru.
+
+TEMPO
+TIMP
+
+Errori: {}
+Greșeli: {}
+
+Matita: sì
+Creion: activ
+
+Matita: no
+Creion: inactiv
+
+Risolto!
+Rezolvat!
+
+In {}:{} con {} errori
+În {}:{} cu {} greșeli
+
+Clic per una nuova partita
+Clic pentru un joc nou
+
+Tris
+X și 0
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Aliniază trei X înainte ca justOS să alinieze trei 0. La Ușor computerul mai greșește; la Greu nu pierde niciodată.
+
+Pareggio
+Remiză
+
+Vince justOS
+Câștigă justOS
+
+Tocca a te (X)
+E rândul tău (X)
+
+justOS ci pensa…
+justOS se gândește…
+
+vuota
+gol
+
+gestito
+gestionat
+
+alle
+la
+
+ieri
+ieri
+
+oggi
+azi
+
+collegato
+conectat
+
+associato
+asociat
+
+tastiera
+tastatură
+
+mouse
+mouse
+
+dispositivo
+dispozitiv
+
+cuffie
+căști
+
+Mouse
+Mouse
+
+Tastiera e mouse
+Tastatură și mouse
+
+Cuffie o cassa
+Căști sau difuzor
+
+aperta
+deschisă
+
+disponibile
+disponibil
+
+installato
+instalat
+
+scaricato
+descărcat
+
+scarico
+se descarcă
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Mere {}   ·   Record {}
+
+TEMPO DEL GIRO
+TIMP PE TUR
+
+TOTALE
+TOTAL
+
+Ho guardato in {} cartelle.
+Am căutat în {} dosare.
+
+PIN
+PIN
+
+{} in pausa
+{} în pauză
+
+memoria
+memorie
+
+batteria
+baterie
+
+Abbinato a «{}»
+Asociat cu „{}”
+
+romperebbe
+ar strica
+
+disco
+disc
+
+altro
+altele
+
+formattazione
+formatare
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Sistemul curat: Point, Fișiere și Gestionare disc. În curând: harta spațiului pe disc, versiuni anterioare ale fișierelor și dezinstalare completă.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords pentru cântat (acorduri, acordor, metronom și mod de scenă), Audacity pentru înregistrare și editare audio, MuseScore pentru scris partituri.
+
+School Kit
+Kit pentru școală
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, Vizualizatorul de documente, Xournal++ pentru notițe de mână și Tesseract pentru textul din imagini. În curând: modul Concentrare cu cronometru Pomodoro, desktopuri salvate ca sesiuni și adnotări pe capturi de ecran.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+Înainte
+
+India
+India
+
+Mine {}
+Mine {}
+
+Salvato in Immagini come «{}»
+Salvat în Imagini ca „{}”
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Tu {}  ·  Remize {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Are propriul motor, scris în Rust împreună cu sistemul: stiluri moderne, imagini, formulare și scripturile paginilor, inclusiv ale aplicațiilor web. Cu file, marcaje, istoric, căutare în pagină, vizualizare de citire, zoom și descărcări; reclamele și avizele despre cookie-uri sunt blocate înainte de încărcare. Videoclipurile nu rulează în pagină: un clic le descarcă.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+niciodată
+
+consentita
+permisă
+
+consentite
+permise
+
+negata
+refuzată
+
+negate
+refuzate
+
+telefono
+telefon
+
+altri
+altele
+
+{} · {} core
+{} · {} nuclee
+
+{} × {} · {} monitor
+{} × {} · {} monitoare
+
+{} min
+{} min
+
+{} min {} s
+{} min {} s
+
+Aggiungo…
+Se adaugă…
+
+In Immagini: {}
+În Imagini: {}
+
+In Immagini › Ritagli
+În Imagini › Decupaje
+
+l'id va scritto in minuscolo, senza spazi
+ID-ul trebuie scris cu litere mici, fără spații
+
+Alpe di Siusi
+Alpe di Siusi
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Deschide JustOS Connect pe telefon, în aceeași rețea Wi-Fi, și atinge acest computer.
+
+Accendi Connect per collegare un telefono.
+Activează Connect pentru a conecta un telefon.
+
+L'app per Android: justos.dev/connect
+Aplicația Android: justos.dev/connect
+
+Bem-vindo.txt
+Bun venit.txt
+
+Nessuna rete trovata.
+Nicio rețea găsită.
+
+chiavetta USB
+stick USB
+
+scheda di memoria
+card de memorie
+
+un disco esterno
+un disc extern
+
+{}/Disegno {}.qoi
+{}/Desen {}.qoi
+
+Disegno.qoi
+Desen.qoi
+
+{} app consentita
+{} aplicație permisă
+
+{} app consentite
+{} aplicații permise
+
+{} negata
+{} refuzată
+
+{} negate
+{} refuzate
+
+{} app consentita, {} negata
+{} aplicație permisă, {} refuzată
+
+{} app consentita, {} negate
+{} aplicație permisă, {} refuzate
+
+{} app consentite, {} negata
+{} aplicații permise, {} refuzată
+
+{} app consentite, {} negate
+{} aplicații permise, {} refuzate
+
+Visualizzatore di documenti
+Vizualizator de documente
+
+Solitario
+Pasiență
+
+App Android
+Aplicații Android
+
+@Shift+
+Shift+
+
+@Space
+Spațiu
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Sus
+
+@Down
+Jos
+
+@Left
+Stânga
+
+@Right
+Dreapta
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Se trimite
+
+@Receiving
+Se primește
+
+@Sent
+Trimis
+
+@Latest
+Cea mai recentă
+
+@to
+la
+
+@app allowed
+aplicație permisă
+
+@apps allowed
+aplicații permise
+
+@denied
+refuzate
+
+@First
+Prima
+
+@Last
+Ultima
+
+@of
+din
+
+@at
+la
+
+@lunedì
+luni
+
+@martedì
+marți
+
+@mercoledì
+miercuri
+
+@giovedì
+joi
+
+@venerdì
+vineri
+
+@sabato
+sâmbătă
+
+@domenica
+duminică
+
+@letter0
+L
+
+@letter1
+Ma
+
+@letter2
+Mi
+
+@letter3
+J
+
+@letter4
+V
+
+@letter5
+S
+
+@letter6
+D
+
+@gennaio
+ianuarie
+
+@febbraio
+februarie
+
+@marzo
+martie
+
+@aprile
+aprilie
+
+@maggio
+mai
+
+@giugno
+iunie
+
+@luglio
+iulie
+
+@agosto
+august
+
+@settembre
+septembrie
+
+@ottobre
+octombrie
+
+@novembre
+noiembrie
+
+@dicembre
+decembrie
+
+@app File
+Fișiere
+
+@reminders
+Încearcă aplicațiile justOS\nAlege un fundal în Setări\n[x] Pornește justOS\n
+
+@notes welcome
+Bun venit în Notițe\n\nScrie-ți ideile aici: prima linie devine titlu și totul se salvează singur.\n\nCâteva comenzi rapide:\n• Ctrl+N notiță nouă\n• Ctrl+F caută în toate notițele\n• Ctrl+L listă cu marcatori\n• Ctrl+P fixează notița sus\n

@@ -279,13 +279,14 @@ impl Setup {
         let top = card.y + 142;
         let mut v = Vec::new();
         match step {
-            // The languages, side by side under the welcome.
+            // The languages, in rows under the welcome.
             WELCOME => {
                 let n = justlang::Lang::ALL.len() as i32;
                 let w = 124;
-                let x0 = cx - (n * w + (n - 1) * 8) / 2;
+                let cols = ((card.w - 40 + 8) / (w + 8)).clamp(1, 6).min(n);
+                let x0 = cx - (cols * w + (cols - 1) * 8) / 2;
                 for i in 0..n {
-                    v.push(Rect::new(x0 + i * (w + 8), top + 168, w, 36));
+                    v.push(Rect::new(x0 + (i % cols) * (w + 8), top + 156 + (i / cols) * 38, w, 32));
                 }
             }
             KEYS => {
@@ -516,7 +517,7 @@ impl Setup {
             justlang::Lang::It => Layout::It,
             justlang::Lang::En => Layout::Us,
             justlang::Lang::De => Layout::De,
-            justlang::Lang::Pt => Layout::Us,
+            _ => Layout::Us,
         });
     }
 
@@ -927,7 +928,7 @@ impl Setup {
                         c.stroke_round(*r, 18, 1, ui::line());
                     }
                     let _raw = justlang::Raw::begin();
-                    text::draw_centered(c, Font::Small, r.x + r.w / 2, r.y + 10, lang.name(), if sel { justkit::color::on_accent() } else { ui::text_dim() });
+                    text::draw_centered(c, Font::Small, r.x + r.w / 2, r.y + 8, lang.name(), if sel { justkit::color::on_accent() } else { ui::text_dim() });
                 }
             }
             KEYS => {
@@ -1317,6 +1318,8 @@ fn welcome_in_language() {
         justlang::Lang::En => "en",
         justlang::Lang::De => "de",
         justlang::Lang::Pt => "pt",
+        // No welcome of its own: the English one.
+        _ => "en",
     };
     let (Ok(home), Ok(src)) = (fs::abs("sys:/home/welcome.txt"), fs::abs(&format!("sys:/system/welcome/{lang}.txt"))) else { return };
     let Ok(text) = fs::read_file(&src) else { return };

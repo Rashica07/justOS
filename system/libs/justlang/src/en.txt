@@ -7685,3 +7685,128 @@ JustOS Dev Kit
 
 Vai avanti
 Forward
+
+# texts the English catalog lacked
+
+India
+India
+
+Mine {}
+Mines {}
+
+Salvato in Immagini come «{}»
+Saved in Pictures as “{}”
+
+Tu {}  ·  Pari {}  ·  justOS {}
+You {}  ·  Draws {}  ·  justOS {}
+
+mai
+never
+
+consentita
+allowed
+
+consentite
+allowed
+
+negata
+denied
+
+negate
+denied
+
+telefono
+phone
+
+altri
+more
+
+{} · {} core
+{} · {} cores
+
+{} × {} · {} monitor
+{} × {} · {} monitors
+
+{} min
+{} min
+
+{} min {} s
+{} min {} s
+
+Aggiungo…
+Adding…
+
+In Immagini: {}
+In Pictures: {}
+
+In Immagini › Ritagli
+In Pictures › Snips
+
+l'id va scritto in minuscolo, senza spazi
+the id must be lower case, without spaces
+
+Alpe di Siusi
+Alpe di Siusi
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Open JustOS Connect on the phone, on the same Wi-Fi network, and tap this computer.
+
+Accendi Connect per collegare un telefono.
+Turn on Connect to link a phone.
+
+L'app per Android: justos.dev/connect
+The app for Android: justos.dev/connect
+
+Bem-vindo.txt
+Welcome.txt
+
+Nessuna rete trovata.
+No network found.
+
+chiavetta USB
+USB stick
+
+scheda di memoria
+memory card
+
+un disco esterno
+an external disk
+
+{}/Disegno {}.qoi
+{}/Drawing {}.qoi
+
+Disegno.qoi
+Drawing.qoi
+
+{} app consentita
+{} app allowed
+
+{} app consentite
+{} apps allowed
+
+{} negata
+{} denied
+
+{} negate
+{} denied
+
+{} app consentita, {} negata
+{} app allowed, {} denied
+
+{} app consentita, {} negate
+{} app allowed, {} denied
+
+{} app consentite, {} negata
+{} apps allowed, {} denied
+
+{} app consentite, {} negate
+{} apps allowed, {} denied
+
+Visualizzatore di documenti
+Document viewer
+
+Solitario
+Solitaire
+
+App Android
+Android apps

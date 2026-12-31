@@ -33,59 +33,77 @@ use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 use core::sync::atomic::{AtomicBool, AtomicPtr, AtomicU8, Ordering};
 
-/// A language of the interface.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Lang {
-    It,
-    En,
-    De,
-    Pt,
+/// The languages: variant, code, name in itself, Linux locale, catalog.
+/// A new language is a line here and its catalog next to this file.
+macro_rules! languages {
+    ($($v:ident $code:literal $name:literal $locale:literal $catalog:expr,)*) => {
+        /// A language of the interface.
+        #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+        pub enum Lang {
+            $($v,)*
+        }
+
+        impl Lang {
+            /// Every language, by its number.
+            const BY_NUMBER: [Lang; [$(Lang::$v),*].len()] = [$(Lang::$v),*];
+
+            /// Its code in the settings and in Linux's locale names ("en").
+            pub fn code(self) -> &'static str {
+                match self {
+                    $(Lang::$v => $code,)*
+                }
+            }
+
+            /// Its name in itself ("English", "Italiano", "Deutsch").
+            pub fn name(self) -> &'static str {
+                match self {
+                    $(Lang::$v => $name,)*
+                }
+            }
+
+            /// The locale Linux programs get (`LANG`).
+            pub fn locale(self) -> &'static str {
+                match self {
+                    $(Lang::$v => $locale,)*
+                }
+            }
+
+            fn catalog_text(self) -> &'static str {
+                match self {
+                    $(Lang::$v => $catalog,)*
+                }
+            }
+        }
+    };
 }
 
-impl Lang {
-    pub const ALL: [Lang; 4] = [Lang::En, Lang::It, Lang::De, Lang::Pt];
+languages! {
+    It "it" "Italiano" "it_IT.UTF-8" "",
+    En "en" "English" "en_US.UTF-8" include_str!("en.txt"),
+    De "de" "Deutsch" "de_DE.UTF-8" include_str!("de.txt"),
+    Pt "pt" "Português" "pt_BR.UTF-8" include_str!("pt.txt"),
+    Es "es" "Español" "es_ES.UTF-8" include_str!("es.txt"),
+    Fr "fr" "Français" "fr_FR.UTF-8" include_str!("fr.txt"),
+    Nl "nl" "Nederlands" "nl_NL.UTF-8" include_str!("nl.txt"),
+    Pl "pl" "Polski" "pl_PL.UTF-8" include_str!("pl.txt"),
+    Ro "ro" "Română" "ro_RO.UTF-8" include_str!("ro.txt"),
+    Tr "tr" "Türkçe" "tr_TR.UTF-8" include_str!("tr.txt"),
+    Id "id" "Bahasa Indonesia" "id_ID.UTF-8" include_str!("id.txt"),
+    Vi "vi" "Tiếng Việt" "vi_VN.UTF-8" include_str!("vi.txt"),
+    El "el" "Ελληνικά" "el_GR.UTF-8" include_str!("el.txt"),
+    Ru "ru" "Русский" "ru_RU.UTF-8" include_str!("ru.txt"),
+    Uk "uk" "Українська" "uk_UA.UTF-8" include_str!("uk.txt"),
+    Ar "ar" "العربية" "ar_EG.UTF-8" include_str!("ar.txt"),
+}
 
-    /// Its code in the settings and in Linux's locale names ("en").
-    pub fn code(self) -> &'static str {
-        match self {
-            Lang::It => "it",
-            Lang::En => "en",
-            Lang::De => "de",
-            Lang::Pt => "pt",
-        }
-    }
+const LANGS: usize = Lang::BY_NUMBER.len();
+
+impl Lang {
+    /// As the pickers show them.
+    pub const ALL: [Lang; LANGS] = [Lang::En, Lang::It, Lang::De, Lang::Pt, Lang::Es, Lang::Fr, Lang::Nl, Lang::Pl, Lang::Ro, Lang::Tr, Lang::Id, Lang::Vi, Lang::El, Lang::Ru, Lang::Uk, Lang::Ar];
 
     pub fn from_code(code: &str) -> Option<Lang> {
         Lang::ALL.into_iter().find(|l| l.code() == code)
-    }
-
-    /// Its name in itself ("English", "Italiano", "Deutsch").
-    pub fn name(self) -> &'static str {
-        match self {
-            Lang::It => "Italiano",
-            Lang::En => "English",
-            Lang::De => "Deutsch",
-            Lang::Pt => "Português",
-        }
-    }
-
-    /// The locale Linux programs get (`LANG`).
-    pub fn locale(self) -> &'static str {
-        match self {
-            Lang::It => "it_IT.UTF-8",
-            Lang::En => "en_US.UTF-8",
-            Lang::De => "de_DE.UTF-8",
-            Lang::Pt => "pt_BR.UTF-8",
-        }
-    }
-
-    fn catalog_text(self) -> &'static str {
-        match self {
-            Lang::It => "",
-            Lang::En => include_str!("en.txt"),
-            Lang::De => include_str!("de.txt"),
-            Lang::Pt => include_str!("pt.txt"),
-        }
     }
 
     fn index(self) -> usize {
@@ -95,16 +113,11 @@ impl Lang {
 
 static CURRENT: AtomicU8 = AtomicU8::new(Lang::It as u8);
 static RAW: AtomicBool = AtomicBool::new(false);
-static CATALOGS: [AtomicPtr<Catalog>; 4] = [AtomicPtr::new(core::ptr::null_mut()), AtomicPtr::new(core::ptr::null_mut()), AtomicPtr::new(core::ptr::null_mut()), AtomicPtr::new(core::ptr::null_mut())];
+static CATALOGS: [AtomicPtr<Catalog>; LANGS] = [const { AtomicPtr::new(core::ptr::null_mut()) }; LANGS];
 
 /// The language of the interface now.
 pub fn current() -> Lang {
-    match CURRENT.load(Ordering::Relaxed) {
-        1 => Lang::En,
-        2 => Lang::De,
-        3 => Lang::Pt,
-        _ => Lang::It,
-    }
+    Lang::BY_NUMBER.get(CURRENT.load(Ordering::Relaxed) as usize).copied().unwrap_or(Lang::It)
 }
 
 /// Chooses the language of the interface.
@@ -306,7 +319,20 @@ pub fn pick(it: &'static str, en: &'static str, de: &'static str, pt: &'static s
         Lang::En => en,
         Lang::De => de,
         Lang::Pt => pt,
+        other => word(other, en).unwrap_or(en),
     }
+}
+
+/// A word the code composes, in a catalog as "@key": the key is the English
+/// word for [`pick`], the Italian name for a day or a month.
+fn word(lang: Lang, key: &str) -> Option<&'static str> {
+    catalog(lang).exact.get(alloc::format!("@{key}").as_str()).map(String::as_str)
+}
+
+/// A text the code composes and the catalog holds under "@key", in the
+/// language of the interface; None where it has none.
+pub fn composed(key: &str) -> Option<&'static str> {
+    word(current(), key)
 }
 
 /// "di" in "3 di 10".
@@ -314,15 +340,30 @@ pub fn of() -> &'static str {
     pick("di", "of", "von", "de")
 }
 
+fn days(lang: Lang) -> [&'static str; 7] {
+    match lang {
+        Lang::It => IT_DAYS,
+        Lang::En => EN_DAYS,
+        Lang::De => DE_DAYS,
+        Lang::Pt => PT_DAYS,
+        other => core::array::from_fn(|i| word(other, IT_DAYS[i]).unwrap_or(EN_DAYS[i])),
+    }
+}
+
+fn months(lang: Lang) -> [&'static str; 12] {
+    match lang {
+        Lang::It => IT_MONTHS,
+        Lang::En => EN_MONTHS,
+        Lang::De => DE_MONTHS,
+        Lang::Pt => PT_MONTHS,
+        other => core::array::from_fn(|i| word(other, IT_MONTHS[i]).unwrap_or(EN_MONTHS[i])),
+    }
+}
+
 /// The name of a day of the week (0 Monday) in the language of the
 /// interface, lower case in Italian as the sources write it.
 pub fn weekday(i: usize) -> &'static str {
-    match current() {
-        Lang::It => IT_DAYS[i % 7],
-        Lang::En => EN_DAYS[i % 7],
-        Lang::De => DE_DAYS[i % 7],
-        Lang::Pt => PT_DAYS[i % 7],
-    }
+    days(current())[i % 7]
 }
 
 /// The initial of a day of the week (0 Monday), capital: "L" in
@@ -332,28 +373,21 @@ pub fn weekday_letter(i: usize) -> &'static str {
     let end = d.char_indices().nth(1).map_or(d.len(), |(e, _)| e);
     match current() {
         Lang::It => ["L", "M", "M", "G", "V", "S", "D"][i % 7],
-        _ => &d[..end],
+        Lang::En | Lang::De | Lang::Pt => &d[..end],
+        // Where a name's first letter does not tell the days apart, the
+        // catalog says what to write.
+        other => word(other, &alloc::format!("letter{}", i % 7)).unwrap_or(&d[..end]),
     }
 }
 
 /// The word between a date and a time in file names ("alle", "at", "um").
 pub fn at() -> &'static str {
-    match current() {
-        Lang::It => "alle",
-        Lang::En => "at",
-        Lang::De => "um",
-        Lang::Pt => "às",
-    }
+    pick("alle", "at", "um", "às")
 }
 
 /// The name of a month (0 January) in the language of the interface.
 pub fn month(i: usize) -> &'static str {
-    match current() {
-        Lang::It => IT_MONTHS[i % 12],
-        Lang::En => EN_MONTHS[i % 12],
-        Lang::De => DE_MONTHS[i % 12],
-        Lang::Pt => PT_MONTHS[i % 12],
-    }
+    months(current())[i % 12]
 }
 
 /// Apps whose Italian name is also a word the catalog translates otherwise:
@@ -370,6 +404,7 @@ pub fn app_name(it: &str) -> &str {
             Lang::En => a.1,
             Lang::De => a.2,
             Lang::Pt => a.3,
+            other => word(other, "app File").unwrap_or(a.1),
         },
         None => it,
     }
@@ -386,12 +421,10 @@ fn short(s: &str) -> &str {
 /// name ("mar" is both martedì and marzo) is a day before a number, a
 /// month after one, and a day in a list of short names only.
 fn dates(lang: Lang, s: &str) -> Option<String> {
-    let (days, months) = match lang {
-        Lang::It => return None,
-        Lang::En => (&EN_DAYS, &EN_MONTHS),
-        Lang::De => (&DE_DAYS, &DE_MONTHS),
-        Lang::Pt => (&PT_DAYS, &PT_MONTHS),
-    };
+    if lang == Lang::It {
+        return None;
+    }
+    let (days, months) = (days(lang), months(lang));
     // The words and what is between them.
     let mut tokens: Vec<(&str, bool)> = Vec::new();
     let mut start = 0;
@@ -588,7 +621,7 @@ mod tests {
 
     #[test]
     fn catalogs_parse() {
-        for lang in [Lang::En, Lang::De, Lang::Pt] {
+        for lang in Lang::ALL {
             let c = parse(lang.catalog_text());
             // Every translation keeps the parts of its text.
             for p in &c.patterns {
