@@ -174,7 +174,7 @@ Windows non è pronto
 Windows isn't ready
 
 {} si apre da solo
-{} opens by itself
+{} will open by itself
 
 Calcolo il tempo che manca…
 Estimating time left…
@@ -539,6 +539,15 @@ PgDn
 {} non può andare dentro sé stessa
 {} can't go inside itself
 
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
 
 # Apps
 
@@ -665,6 +674,12 @@ Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il
 I pacchetti .msix non funzionano su justOS.
 .msix packages don't work on justOS.
 
+Point
+Point
+
+Torrent
+Torrent
+
 
 # Connect
 
@@ -702,7 +717,7 @@ Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall
 Inkscape draws vector graphics and saves SVG, PDF and PNG, like Illustrator. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
 
 Modellazione, animazione e rendering in 3D.
-3D modelling, animation and rendering.
+3D modeling, animation and rendering.
 
 Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
 Blender 5.2 LTS models, sculpts, animates and renders in 3D (EEVEE and Cycles), with nodes, simulations and video editing. It is the official build from blender.org, checked against its SHA-256 sum; it draws with the processor (Mesa llvmpipe), so it works without a graphics card too. EEVEE needs at least 4 GB of memory.
@@ -765,13 +780,13 @@ Un editor di testo semplice e veloce.
 A simple, fast text editor.
 
 Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
-Mousepad opens and edits text files, with tabs, search and colours for code. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+Mousepad opens and edits text files, with tabs, search and colors for code. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
 
 Un ambiente per scrivere codice, leggero.
 A light environment for writing code.
 
 Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
-Geany writes code in dozens of languages, with colours, completion and building. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
+Geany writes code in dozens of languages, with colors, completion and building. From Debian 13's archive, signed by Debian: the Store also downloads the packages it needs and installs them with dpkg.
 
 Trasferisce file con FTP e SFTP.
 Transfers files over FTP and SFTP.
@@ -801,7 +816,7 @@ Cerca testo in migliaia di file, velocissimo.
 Searches text in thousands of files, very fast.
 
 ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
-ripgrep searches a regular expression in every file of a folder, respecting .gitignore. Example: rg TODO sys:/home
+ripgrep searches for a regular expression in every file of a folder, respecting .gitignore. Example: rg TODO sys:/home
 
 Trova file e cartelle per nome.
 Finds files and folders by name.
@@ -810,16 +825,16 @@ Un'alternativa semplice e veloce a find. Esempio: fd .txt
 A simple, fast alternative to find. Example: fd .txt
 
 Mostra i file con i colori della sintassi.
-Shows files with syntax colours.
+Shows files with syntax colors.
 
 Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
 Like cat, but with syntax highlighting and line numbers. Example: bat --paging never file.rs
 
 Visualizzatore esadecimale a colori.
-A hex viewer in colour.
+A hex viewer in color.
 
 Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
-Shows a file's binary content in hexadecimal, coloured by kind of byte.
+Shows a file's binary content in hexadecimal, colored by kind of byte.
 
 Trova e sostituisci, facile.
 Find and replace, made easy.
@@ -855,7 +870,7 @@ Leggi il Markdown nel terminale.
 Read Markdown in the terminal.
 
 Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
-Shows Markdown files with headings, lists and colours. Example: glow README.md
+Shows Markdown files with headings, lists and colors. Example: glow README.md
 
 Quanto spazio occupano le cartelle.
 How much space folders take.
@@ -873,13 +888,13 @@ Un elenco dei file moderno.
 A modern file listing.
 
 Come ls, con colori, icone e albero: eza --tree
-Like ls, with colours, icons and a tree: eza --tree
+Like ls, with colors, icons and a tree: eza --tree
 
 Differenze tra file, leggibili.
 Readable differences between files.
 
 Mostra le differenze tra due file con colori ed evidenziazione.
-Shows the differences between two files with colours and highlighting.
+Shows the differences between two files with colors and highlighting.
 
 Esempi pratici dei comandi.
 Practical examples of commands.
@@ -945,7 +960,7 @@ Scopri tutte le caselle senza far saltare una mina.
 Uncover every square without setting off a mine.
 
 Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
-Draw and paint with the mouse: brushes, shapes, colours and a paint bucket.
+Draw and paint with the mouse: brushes, shapes, colors and a paint bucket.
 
 Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
 The famous number puzzle: merge equal tiles up to 2048.
@@ -1089,7 +1104,7 @@ mostra i byte di un file in esadecimale
 shows the bytes of a file in hexadecimal
 
 riscrive un file con un testo
-rewrites a file with a text
+overwrites a file with a text
 
 aggiunge una riga di testo a un file
 adds a line of text to a file
@@ -1146,13 +1161,13 @@ termina un programma
 ends a program
 
 i programmi sospesi con Ctrl+Z o mandati avanti con bg
-the programs suspended with Ctrl+Z or sent on with bg
+the programs suspended with Ctrl+Z or continued with bg
 
 riprende in primo piano un programma sospeso
 resumes a suspended program in the foreground
 
 fa ripartire un programma sospeso senza aspettarlo
-restarts a suspended program without waiting for it
+resumes a suspended program without waiting for it
 
 cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
 what each processor runs, and the TLB flushes the programs cause
@@ -1164,7 +1179,7 @@ dove si trova un thread di un programma Linux (libreria+offset), a campione; bus
 where a thread of a Linux program is (library+offset), sampled; busy: the four busiest
 
 in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
-in a few seconds (2): how idle each processor was, the busiest threads, the system calls of Linux programs
+over a few seconds (2): how long each processor was idle, the busiest threads, the system calls of Linux programs
 
 le porte di messaggi con un nome, e di chi sono
 the named message ports, and whose they are
@@ -1239,7 +1254,7 @@ l'ambiente dei programmi Linux avviati da adesso in poi
 the environment of the Linux programs started from now on
 
 scrive un testo
-writes a text
+prints a text
 
 mostra una notifica sulla scrivania
 shows a notification on the desktop
@@ -1266,7 +1281,7 @@ spegne il computer (anche: off)
 shuts the computer down (also: off)
 
 sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
-suspends with the memory on (also: sleep): to RAM (S3) or with power on (s2idle); wakes with a key, the button or after the seconds given
+suspends, keeping the memory powered (also: sleep): to RAM (S3) or with the power on (s2idle); wakes with a key, the power button or after the seconds given
 
 installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
 installs a program from the Store (also: pkg); a .deb goes to dpkg
@@ -1419,13 +1434,13 @@ usb <nome> | usb off
 usb <name> | usb off
 
 Menu Start
-Start menu
+Start Menu
 
 troppi file
 too many files
 
 troppi processi
-too many transfers
+too many processes
 
 {} ({} file)
 {} ({} files)
@@ -1503,7 +1518,7 @@ justOS non è stato spento
 justOS was not shut down
 
 Il giornale dell'ultima volta è in sys:/system/log/crash.log
-The log of last time is in sys:/system/log/crash.log
+The log from last time is in sys:/system/log/crash.log
 
 Non è un file audio che si può ascoltare
 Not a sound file that can be played
@@ -1662,7 +1677,7 @@ justOS è aggiornato
 justOS is up to date
 
 La {} è l'ultima versione.
-{} is the latest version.
+Version {} is the latest.
 
 C'è una versione nuova
 A new version is available
@@ -1845,13 +1860,13 @@ Festa della Liberazione
 Liberation Day
 
 Festa del Lavoro
-Labour Day
+Labor Day
 
 Festa della Repubblica
 Republic Day
 
 Ferragosto
-Ferragosto
+Assumption Day
 
 Ognissanti
 All Saints' Day
@@ -2262,7 +2277,7 @@ Servono anche {} pacchetti, {} da scaricare
 Also needs {} packages, {} to download
 
 Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
-The live CD does not have enough space (about {} free is needed): install justOS on a disk to add programs.
+The live CD doesn't have enough space (about {} free is needed): install justOS on a disk to add programs.
 
 Non c'è abbastanza spazio: servono circa {} liberi.
 Not enough space: about {} free is needed.
@@ -2972,6 +2987,9 @@ Bulleted List
 Canc
 Del
 
+Alt Gr
+Alt Gr
+
 
 # Paint
 
@@ -3249,7 +3267,7 @@ justOS ha il driver delle Realtek RTL8852BE; le altre schede non ancora.
 justOS has a driver for the Realtek RTL8852BE; other adapters not yet.
 
 {} a {} · in attesa di un indirizzo
-{} at {} · waiting for an address
+{} to {} · waiting for an address
 
 Ricerca delle reti…
 Searching for networks…
@@ -3363,10 +3381,10 @@ Volume e suoni compaiono quando ce n'è una.
 Volume and sounds appear when there is one.
 
 Questa foto non si può modificare
-This photo cannot be edited
+This photo can't be edited
 
 Gli sfondi di sistema non si eliminano
-The system wallpapers cannot be deleted
+The system wallpapers can't be deleted
 
 Nel Cestino
 Moved to Trash
@@ -3375,7 +3393,7 @@ Copia salvata
 Copy saved
 
 Libero
-Free
+Freeform
 
 Luce
 Light
@@ -3387,7 +3405,7 @@ Calore
 Warmth
 
 Salva una copia
-Save a copy
+Save a Copy
 
 manca la memoria
 not enough memory
@@ -3405,7 +3423,7 @@ Ripristina
 Reset
 
 la foto non si legge
-the photo cannot be read
+the photo can't be read
 
 la foto è cambiata nel frattempo
 the photo has changed in the meantime
@@ -3438,7 +3456,7 @@ Chiedo l'ultima versione
 Asking for the latest version
 
 La {} è l'ultima versione
-{} is the latest version
+Version {} is the latest
 
 justOS {} è pronto da installare
 justOS {} is ready to install
@@ -4095,7 +4113,7 @@ failed: {}
 # Terminal
 
 Altro
-More
+Other
 
 Copiato
 Copied
@@ -4318,6 +4336,9 @@ wineboot ended with {}, prefix complete: {}
 
 meno di un minuto
 less than a minute
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
 
 
 # Permissions
@@ -4734,13 +4755,13 @@ il disco ha settori da {} byte
 the disk has {}-byte sectors
 
 il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
-the disk has no EFI partition: what is on it does not start in UEFI mode
+the disk has no EFI partition: what is on it doesn't start in UEFI mode
 
 sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
-there is no free space on the disk: make some by shrinking a partition (in Windows: Disk Management, "Shrink Volume")
+there is no free space on the disk: make some by shrinking a partition (in Windows: Disk Management, “Shrink Volume”)
 
 lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
-the free space on the disk is {}, at least {} is needed: make some by shrinking a partition (in Windows: Disk Management, "Shrink Volume")
+the free space on the disk is {}, at least {} is needed: make some by shrinking a partition (in Windows: Disk Management, “Shrink Volume”)
 
 {} non è un disco su cui installare justOS
 {} isn't a disk to install justOS on
@@ -5232,7 +5253,7 @@ la scheda Wi-Fi si è fermata
 the Wi-Fi card stopped working
 
 Wi-Fi spento dal tasto del computer
-Wi-Fi is off: use the computer's Wi-Fi key or switch
+Wi-Fi turned off with the computer's key
 
 il router non risponde
 the router isn't responding
@@ -5398,6 +5419,9 @@ Link
 
 Scorciatoie da tastiera
 Keyboard Shortcuts
+
+Mac
+Mac
 
 
 # More texts
@@ -6192,7 +6216,7 @@ Shift+
 {} bytes
 
 required vale yes o no
-required is yes or no
+required must be yes or no
 
 Salvata in Immagini › Rullino
 Saved in Pictures › Camera Roll
@@ -6279,7 +6303,7 @@ Scegli un file, poi un dispositivo. O il contrario.
 Choose a file, then a device. Or the other way round.
 
 Scegli file
-Choose file
+Choose File
 
 {} file pronti da inviare
 {} files ready to send
@@ -6419,7 +6443,7 @@ Comprimi
 Compress
 
 Copia percorso
-Copy path
+Copy Path
 
 compressa
 compressed
@@ -6455,10 +6479,10 @@ il file non c'è più
 the file is gone
 
 {} è nel cestino.
-{} is in the bin.
+{} is in the Trash.
 
 {} elementi sono nel cestino.
-{} items are in the bin.
+{} items are in the Trash.
 
 {} ha una copia accanto.
 {} has a copy beside it.
@@ -6473,7 +6497,7 @@ Fatti {} file.
 {} files made.
 
 l'audio non si legge
-the sound cannot be read
+the sound can't be read
 
 è troppo lungo per la memoria libera
 it is too long for the free memory
@@ -6491,7 +6515,7 @@ la foto è troppo grande
 the photo is too large
 
 la foto non si legge, o è troppo grande
-the photo cannot be read, or is too large
+the photo can't be read, or is too large
 
 è troppo grande per la memoria libera
 it is too large for the free memory
@@ -6506,7 +6530,7 @@ Volume al massimo
 Full volume
 
 Crea una copia
-Make a copy
+Make a Copy
 
 ora
 now
@@ -6518,7 +6542,7 @@ Un programma è in corso: chiudi ancora per fermarlo
 A program is running: close again to stop it
 
 Nuovo file
-New file
+New File
 
 Serve un browser: Point è nel Negozio.
 A browser is needed: Point is in the Store.
@@ -6527,13 +6551,13 @@ Incolla un link magnet, o cerca film, musica e libri liberi
 Paste a magnet link, or search free films, music and books
 
 La ricerca non risponde.
-The search does not answer.
+The search doesn't answer.
 
 La ricerca risponde con l'errore {}.
 The search answers with error {}.
 
 La ricerca non risponde: {}
-The search does not answer: {}
+The search doesn't answer: {}
 
 Cerco chi ce l'ha… · {} connessi
 Looking for who has it… · {} connected
@@ -6587,13 +6611,13 @@ Il browser completo, per i siti che chiedono JavaScript.
 The full browser, for the sites that need JavaScript.
 
 Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
-Firefox ESR opens any site: video, mail, banking. It is heavier than Point, justOS's browser: use it for the sites Point cannot show. To open links with Firefox too: Settings › Default apps.
+Firefox ESR opens any site: video, mail, banking. It is heavier than Point, justOS's browser: use it for the sites Point can't show. To open links with Firefox too: Settings › Default apps.
 
 Apre i programmi per Windows (.exe e .msi).
 Opens Windows programs (.exe and .msi).
 
 Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
-With Wine a double click on an .exe or .msi file opens the program or its setup. This is Debian's Wine, for 64-bit programs only: some large programs do not start, and 3D games are slow.
+With Wine a double click on an .exe or .msi file opens the program or its setup. This is Debian's Wine, for 64-bit programs only: some large programs don't start, and 3D games are slow.
 
 Un disegno al volo, o due frecce su una schermata.
 A quick drawing, or two arrows on a screenshot.
@@ -6605,13 +6629,13 @@ Sviluppa le foto RAW, come Lightroom.
 Develop RAW photos, like Lightroom.
 
 darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
-darktable catalogues and develops RAW photos without touching the originals. It wants a computer with at least 4 GB of memory.
+darktable catalogs and develops RAW photos without touching the originals. It wants a computer with at least 4 GB of memory.
 
 Lo sviluppo dei RAW, nei dettagli.
 RAW development, down to the details.
 
 Sceglie un colore e ne dà il codice.
-Pick a colour and get its code.
+Pick a color and get its code.
 
 Guarda, confronta e gestisce i caratteri.
 Look at, compare and manage fonts.
@@ -6662,7 +6686,7 @@ Guarda e cambia i byte di un file.
 Look at and change the bytes of a file.
 
 La storia di un progetto Git, a colori.
-The history of a Git project, in colour.
+The history of a Git project, in color.
 
 Apre e modifica i database SQLite.
 Open and edit SQLite databases.
@@ -6695,7 +6719,7 @@ Sposta i blocchi e libera quello giusto.
 Move the blocks and free the right one.
 
 Svuota la tavola a gruppi di colore.
-Clear the board by groups of colour.
+Clear the board by groups of color.
 
 Le versioni del tuo codice.
 The versions of your code.
@@ -6755,7 +6779,7 @@ Legge il testo dalle immagini (OCR).
 Read the text in images (OCR).
 
 Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
-Example: tesseract photo.png text -l ita writes in text.txt what the photo says.
+Example: tesseract photo.png text -l ita writes what the photo says to text.txt.
 
 I dati nascosti nelle foto.
 The data hidden in photos.
@@ -6794,7 +6818,7 @@ Crea
 Create
 
 Metti
-Place
+Add
 
 Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
 Drag a widget to move it on the desktop. Here you make your own: a text, a countdown, a file, the time.
@@ -6827,7 +6851,7 @@ Un'app, un indirizzo o un file. Vuoto: niente
 An app, an address or a file. Empty: nothing
 
 Il widget non si può scrivere sul disco
-The widget cannot be written to the disk
+The widget can't be written to the disk
 
 Vacanze
 Holidays
@@ -6851,7 +6875,7 @@ Scrivi una data, per esempio 30/6/2027
 Write a date, for example 30/6/2027
 
 Questo file non c'è
-This file does not exist
+This file doesn't exist
 
 giorno che manca
 day to go
@@ -6881,7 +6905,7 @@ dice a un SSD quali blocchi sono liberi
 tells an SSD which blocks are free
 
 Fa parte di justOS: non si può eliminare.
-It is part of justOS: it cannot be removed.
+It is part of justOS: it can't be removed.
 
 «{}» è aperta: chiudila e riprova.
 “{}” is open: close it and try again.
@@ -6902,7 +6926,7 @@ Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
 Shortcut removed: its files are still on Wine's C: drive.
 
 Elimina app
-Delete app
+Delete App
 
 Spostare «{}» nel Cestino?
 Move “{}” to the Trash?
@@ -6959,7 +6983,7 @@ Open in another browser
 Schede
 Tabs
 Chiudi scheda
-Close tab
+Close Tab
 Elementi bloccati: {}
 Items blocked: {}
 Il web, leggero: la pubblicità è bloccata prima di arrivare.
@@ -6971,7 +6995,7 @@ Open a page and press the star.
 Nessuna pagina visitata
 No pages visited yet
 Cancella cronologia
-Clear history
+Clear History
 Mostra altro
 Show more
 Mostra tutto
@@ -7013,7 +7037,7 @@ This page has no readable text.
 Il server ha risposto con l'errore {}.
 The server answered with error {}.
 Point non apre i link {}:
-Point does not open {}: links
+Point doesn't open {}: links
 Schede in alto
 Tabs on top
 Schede di lato
@@ -7021,7 +7045,7 @@ Tabs on the side
 In una riga sopra la pagina, non nella barra laterale
 In a row over the page, not in the sidebar
 Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
-The computer sees it, but it does not answer when read. Try another port.
+The computer sees it, but it doesn't answer when read. Try another port.
 Il computer la vede, ma non contiene un formato che justOS conosce.
 The computer sees it, but it holds no format justOS knows.
 Barra laterale

@@ -5,7 +5,7 @@ Für den Anfang:
   - Das Dock unten öffnet die Apps: Dateien, Texteditor, Notizen,
     Kalender, Fotos, Musik, Rechner, den Store und die Einstellungen.
   - Just+Leertaste (oder das Symbol Programme) zeigt alle Apps, mit Suche.
-  - Im Store findest du Spiele und Apps, mit einem Klick installiert.
+  - Im Store findest du Spiele und Apps, die du mit einem Klick installierst.
   - Lautstärke und Netzwerk sind im Kontrollzentrum, unten rechts.
   - Alt+Tab wechselt zwischen Fenstern, Just+Q schließt das vorderste.
   - Just+K zeigt alle Tastenkürzel.
