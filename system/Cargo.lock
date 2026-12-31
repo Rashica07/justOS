@@ -281,7 +281,7 @@ dependencies = [
 
 [[package]]
 name = "just-kernel"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justaml",
  "justaudio",
@@ -309,15 +309,15 @@ dependencies = [
 
 [[package]]
 name = "justaml"
-version = "0.22.0"
+version = "0.23.0"
 
 [[package]]
 name = "justaudio"
-version = "0.22.0"
+version = "0.23.0"
 
 [[package]]
 name = "justconv"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justaudio",
  "justgfx",
@@ -327,7 +327,7 @@ dependencies = [
 
 [[package]]
 name = "justdeb"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justtls",
 ]
@@ -342,18 +342,18 @@ dependencies = [
 
 [[package]]
 name = "justdk"
-version = "0.22.0"
+version = "0.23.0"
 
 [[package]]
 name = "justdrv"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justdk",
 ]
 
 [[package]]
 name = "justext"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justfs",
  "justzip",
@@ -361,7 +361,7 @@ dependencies = [
 
 [[package]]
 name = "justfat"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justfs",
  "justzip",
@@ -369,7 +369,7 @@ dependencies = [
 
 [[package]]
 name = "justfont"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justmath",
  "justzip",
@@ -377,11 +377,11 @@ dependencies = [
 
 [[package]]
 name = "justfs"
-version = "0.22.0"
+version = "0.23.0"
 
 [[package]]
 name = "justgfx"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justlang",
  "justmath",
@@ -389,18 +389,18 @@ dependencies = [
 
 [[package]]
 name = "justhttp"
-version = "0.22.0"
+version = "0.23.0"
 
 [[package]]
 name = "justi2c"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justdk",
 ]
 
 [[package]]
 name = "justimage"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justgfx",
  "justmath",
@@ -410,18 +410,18 @@ dependencies = [
 
 [[package]]
 name = "justjs"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justrt",
 ]
 
 [[package]]
 name = "justjson"
-version = "0.22.0"
+version = "0.23.0"
 
 [[package]]
 name = "justkit"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justgfx",
  "justlang",
@@ -430,15 +430,15 @@ dependencies = [
 
 [[package]]
 name = "justlang"
-version = "0.22.0"
+version = "0.23.0"
 
 [[package]]
 name = "justmath"
-version = "0.22.0"
+version = "0.23.0"
 
 [[package]]
 name = "justmedia"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justaudio",
  "justmath",
@@ -446,14 +446,14 @@ dependencies = [
 
 [[package]]
 name = "justnic"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
 name = "justntfs"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justfs",
  "justzip",
@@ -461,7 +461,7 @@ dependencies = [
 
 [[package]]
 name = "justpage"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justfont",
  "justgfx",
@@ -472,21 +472,21 @@ dependencies = [
 
 [[package]]
 name = "justpart"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justzip",
 ]
 
 [[package]]
 name = "justrt"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justdk",
 ]
 
 [[package]]
 name = "justsbc"
-version = "0.22.0"
+version = "0.23.0"
 
 [[package]]
 name = "justscript"
@@ -506,29 +506,29 @@ dependencies = [
 
 [[package]]
 name = "justscsi"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
 name = "justsetup"
-version = "0.22.0"
+version = "0.23.0"
 
 [[package]]
 name = "justshell"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justmath",
 ]
 
 [[package]]
 name = "justtls"
-version = "0.22.0"
+version = "0.23.0"
 
 [[package]]
 name = "justtorrent"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justjson",
  "justwifi",
@@ -536,7 +536,7 @@ dependencies = [
 
 [[package]]
 name = "justui"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justdk",
  "justgfx",
@@ -546,32 +546,32 @@ dependencies = [
 
 [[package]]
 name = "justusb"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
 name = "justvirtio"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justdrv",
 ]
 
 [[package]]
 name = "justwebp"
-version = "0.22.0"
+version = "0.23.0"
 
 [[package]]
 name = "justwifi"
-version = "0.22.0"
+version = "0.23.0"
 dependencies = [
  "justtls",
 ]
 
 [[package]]
 name = "justzip"
-version = "0.22.0"
+version = "0.23.0"
 
 [[package]]
 name = "msk"

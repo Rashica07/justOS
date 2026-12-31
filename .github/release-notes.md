@@ -2,6 +2,21 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 ![La scrivania di justOS](https://raw.githubusercontent.com/justapps-it/justOS/main/docs/screenshots/scrivania.png)
 
+## Novità della 0.23.0
+
+- **Point ha un motore nuovo**, scritto per justOS, e l'aspetto delle altre app, con segnalibri, schede e pagine recenti in una barra di lato. I siti usano i propri caratteri, le animazioni, i disegni e i riquadri con altre pagine; si scrive testo formattato, si inviano file e ci sono `WebSocket`, `Worker` e `indexedDB`.
+- **Video e audio nelle pagine**: MP4 con H.264 e AAC, anche a tutto schermo.
+- **Riconoscimento del PC**: in *Impostazioni* si sceglie se i siti vedono justOS come Windows, Mac, Linux o Android.
+- **Chiavette USB**: il driver aspetta la chiavetta e la legge in un altro modo; se non si può aprire, un avviso dice perché.
+- **Dischi Linux**: i volumi ext2, ext3 ed ext4 compaiono in File, in sola lettura.
+- **Processori**: justOS ne usa fino a 64, prima 16.
+
+### Da sapere
+
+**Queste novità sono state provate in QEMU, non ancora su un PC vero.** Sul Dell Inspiron 1750 le chiavette USB non comparivano con la 0.22.0: la correzione è da confermare lì. Se qualcosa va storto, `sysupdate rollback` nel Terminale rimette la versione precedente del sistema.
+
+In Point mancano WebGL, WebAssembly, i video WebM e l'audio creato dalle pagine: i siti che li usano possono non funzionare. La parte alta di justos.dev, nodejs.org, pypi.org e ubuntu.com si vede quasi come in Chromium; altri siti possono vedersi male. Per quelli ci sono altri browser nel Negozio.
+
 ## Novità della 0.22.0
 
 - **Point, un solo browser**: ora mostra le pagine come sono, con stili, immagini, moduli e JavaScript, e ferma la pubblicità prima che si carichi. Ha schede, segnalibri, cronologia, accesso ai siti con i cookie (finché resta aperto), download ed estensioni; la vista di lettura mostra solo il testo, con la ricerca nella pagina. Non riproduce video e molte grandi app web non funzionano: per quelle c'è Firefox, nel Negozio.
