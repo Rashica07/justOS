@@ -206,6 +206,12 @@ fn mount(name: &str, source: &str, disk: Option<Arc<Disk>>, fs: VolFs) -> Arc<Vo
         source,
         if v.read_only() { ", read only" } else { "" }
     );
+    if !matches!(v.name.as_str(), "sys" | "boot" | "ram") {
+        let vol_name = v.name.clone();
+        let _ = crate::task::spawn("usb-update-scan", move || {
+            crate::update::on_volume_mounted(&vol_name);
+        });
+    }
     v
 }
 

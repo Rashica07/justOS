@@ -1258,7 +1258,23 @@ impl Shell {
                         Ok(()) => println!("this version starts again at the next restart"),
                         Err(e) => println!("{ERR}sysupdate: {e}{RESET}"),
                     },
-                    _ => println!("usage: sysupdate | sysupdate check | sysupdate install [[--unsigned] <file>] | sysupdate files | sysupdate rollback | sysupdate cancel"),
+                    (Some("source"), None, _) => {
+                        let src = crate::appupdate::Source::system();
+                        println!("update index: {}", src.index);
+                    }
+                    (Some("source"), Some(url), None) => {
+                        let r = fs::abs("sys:/system/updates")
+                            .and_then(|dir| {
+                                let _ = fs::make_dir(&dir);
+                                fs::abs("sys:/system/updates/source")
+                            })
+                            .and_then(|p| fs::write_file(&p, url.as_bytes()));
+                        match r {
+                            Ok(()) => println!("update index set to {url}"),
+                            Err(e) => println!("{ERR}sysupdate: {e}{RESET}"),
+                        }
+                    }
+                    _ => println!("usage: sysupdate | sysupdate check | sysupdate install [[--unsigned] <file>] | sysupdate source [<url>] | sysupdate files | sysupdate rollback | sysupdate cancel"),
                 }
             }
             "install-system" => self.install_system(&rest),

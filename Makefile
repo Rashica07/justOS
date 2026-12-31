@@ -229,7 +229,7 @@ ifeq ($(PROFILE),release)
 CARGO_PROFILE := --release
 endif
 
-.PHONY: photos all uefi system tools justwl live-root root linux-root image wine-image test-image iso run-iso test-iso run run-q35 run-nvme run-uefi test test-uefi test-drivers test-windisks test-compat test-audio test-display test-acpi test-bt test-cam test-touch test-touchpad test-modeswitch test-usbnet test-usbaudio test-net test-firefox-net test-linux test-wayland test-winprep test-wine-audio test-gtk test-update shots assets check updates clean $(PACKAGES) shots-install test-install test-secureboot test-wifi test-win3d
+.PHONY: photos all uefi system tools justwl live-root root linux-root image wine-image test-image iso run-iso test-iso run run-q35 run-nvme run-uefi test test-uefi test-drivers test-windisks test-compat test-audio test-display test-acpi test-bt test-cam test-touch test-touchpad test-modeswitch test-usbnet test-usbaudio test-net test-firefox-net test-linux test-wayland test-winprep test-wine-audio test-gtk test-update update-file update-img serve-updates shots assets check updates clean $(PACKAGES) shots-install test-install test-secureboot test-wifi test-win3d
 
 all: image
 
@@ -554,6 +554,16 @@ updates: live-root tools $(BUILD)/justos-$(VERSION).slot
 	rm -rf $(BUILD)/updates
 	$(JUSTTOOL) updates $(LIVE_ROOT)/store $(BUILD)/updates --key $(UPDATES_KEY) --base-url $(UPDATES_URL) --system $(VERSION) \
 		--slot $(BUILD)/justos-$(VERSION).slot
+
+update-file: $(BUILD)/justos-$(VERSION).slot
+	cp $(BUILD)/justos-$(VERSION).slot $(BUILD)/justos.slot
+
+update-img: $(BUILD)/justos-$(VERSION).slot tools
+	$(JUSTTOOL) update-img $(BUILD)/justos-update.img --slot $(BUILD)/justos-$(VERSION).slot
+
+UPDATES_PORT ?= 8080
+serve-updates: updates
+	python3 -m http.server $(UPDATES_PORT) -d $(BUILD)/updates
 
 clean:
 	rm -rf $(BUILD)

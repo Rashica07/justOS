@@ -289,6 +289,27 @@ pub fn status() -> Result<Status, String> {
     })
 }
 
+/// Summary of a `.slot` image header (`ARCSLOT1`).
+pub struct SlotHeaderInfo {
+    pub version: String,
+    pub total_bytes: u64,
+    pub sha256: [u8; 32],
+}
+
+/// Parses the 512-byte header of a `.slot` update image.
+pub fn parse_slot_header(head: &[u8]) -> Option<SlotHeaderInfo> {
+    let h = Header::parse(head)?;
+    Some(SlotHeaderInfo { version: h.version, total_bytes: h.total * SECTOR as u64, sha256: h.sha256 })
+}
+
+/// SHA-256 of the currently running slot payload, if booted from a slot.
+pub fn running_sha256() -> Option<[u8; 32]> {
+    let me = booted()?;
+    let l = layout().ok()?;
+    let c = l.control().ok()?;
+    l.header(&c, me).map(|h| h.sha256)
+}
+
 /// For the installer: the disk this system started from, the slot image it
 /// runs (read back and checked against its SHA-256) and the sectors of a
 /// slot there.

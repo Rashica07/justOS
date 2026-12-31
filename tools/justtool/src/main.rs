@@ -8,6 +8,7 @@
 //!               [--efi <BOOTX64.efi>] [--size 256M] [--files <dir>] [--version <v>] [--slot-size 24M]
 //! justtool iso <out.iso> (the same, --efi required) [--size 16M]   a live CD
 //! justtool slot <out.slot> --kernel <elf> --drivers <dir> [--version <v>]   a system update
+//! justtool update-img <out.img> --slot <file.slot> [--key <file>] [--size 16M]   a flashable USB update image
 //! justtool fs <image> ls [path] | cat <path> | put <local> <path> | get <path> <local>
 //!               | mkdir <path> | rm <path> | check
 //! justtool updates <store dir> <out dir> --key <file> --base-url <url> [--slot <file>]   the signed index of updates
@@ -52,6 +53,7 @@ fn main() -> ExitCode {
         Some("image") => cmd_image(&args[1..]),
         Some("iso") => cmd_iso(&args[1..]),
         Some("slot") => cmd_slot(&args[1..]),
+        Some("update-img") => cmd_update_img(&args[1..]),
         Some("fs") => cmd_fs(&args[1..]),
         Some("mkfs") => cmd_mkfs(&args[1..]),
         Some("updates") => updates::cmd_updates(&args[1..]),
@@ -601,6 +603,12 @@ fn cmd_image(args: &[String]) -> Result<()> {
     let dev = FileBlocks { file, offset: part_lba * SECTOR, blocks: part_sectors * SECTOR / BLOCK_SIZE as u64 };
     let mut fs = Fs::format(dev, "System", &CLOCK).map_err(|e| format!("system volume: {e}"))?;
     inputs.fill_system(&mut fs)?;
+    // Also store the slot image in system/install/justos.slot so a full-flash
+    // USB stick can update an already-installed justOS system when plugged in.
+    let fserr = |e: justfs::Error| format!("system volume: system/install: {e}");
+    fs.create_dirs("system/install").map_err(fserr)?;
+    fs.write_file("system/install/justos.slot", &slot_image).map_err(fserr)?;
+    fs.sync().map_err(fserr)?;
     println!(
         "{out}: {} MiB, {} — {}; slots of {} MiB, {} KiB used",
         size >> 20,
@@ -622,6 +630,69 @@ fn cmd_slot(args: &[String]) -> Result<()> {
     }
     fs::write(&inputs.out, &image).map_err(|e| format!("{}: {e}", inputs.out))?;
     println!("{}: {} KiB — {}", inputs.out, image.len() >> 10, inputs.summary());
+    Ok(())
+}
+
+/// A small flashable MBR + FAT16 USB update image containing `JUSTOS.UPD`
+/// (and `JUSTOS.SIG` if `--key` is given), so flashing it to a USB stick
+/// lets a running justOS detect and install the update automatically.
+fn cmd_update_img(args: &[String]) -> Result<()> {
+    let usage = "usage: justtool update-img <out.img> --slot <file.slot> [--key <file>] [--size 16M]";
+    let (mut out, mut slot_path, mut key_path, mut size) = (None, None, None, None);
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        match a.as_str() {
+            "--slot" => slot_path = it.next().cloned(),
+            "--key" => key_path = it.next().cloned(),
+            "--size" => {
+                let s = it.next().ok_or(usage)?;
+                size = Some(parse_size(s)?);
+            }
+            s if s.starts_with('-') => return Err(format!("unknown flag: {s}\n{usage}")),
+            _ if out.is_none() => out = Some(a.clone()),
+            _ => return Err(usage.into()),
+        }
+    }
+    let (Some(out), Some(slot_path)) = (out, slot_path) else { return Err(usage.into()) };
+    let slot_data = fs::read(&slot_path).map_err(|e| format!("{slot_path}: {e}"))?;
+    let header = slot::parse(&slot_data).ok_or_else(|| format!("{slot_path}: not a valid .slot image"))?;
+
+    let mut files = vec![("JUSTOS.UPD", slot_data.clone())];
+    if let Some(key) = &key_path {
+        let seed = updates::read_key(key)?;
+        let sig = justtls::ed25519::sign(&seed, &slot_data);
+        let sig_hex: String = sig.iter().map(|b| format!("{b:02x}")).collect();
+        files.push(("JUSTOS.SIG", format!("{sig_hex}\n").into_bytes()));
+    }
+
+    let min_fat = (slot_data.len() as u64 + (4 << 20)).div_ceil(1 << 20) * (1 << 20);
+    let img_size = size.unwrap_or_else(|| (min_fat + (1 << 20)).max(8 << 20));
+    let part_lba = ESP_LBA;
+    let total_sectors = img_size / SECTOR;
+    if total_sectors <= part_lba + 2048 {
+        return Err("update image size is too small".into());
+    }
+    let part_sectors = total_sectors - part_lba;
+    let fat_bytes = part_sectors * SECTOR;
+    let (fat_img, _) = fat::build(fat_bytes, part_lba, files)?;
+
+    let mut f = OpenOptions::new().read(true).write(true).create(true).truncate(true).open(&out).map_err(|e| format!("{out}: {e}"))?;
+    f.set_len(img_size).map_err(|e| format!("{out}: {e}"))?;
+
+    let mut mbr = vec![0u8; SECTOR as usize];
+    let entry = &mut mbr[0x1BE..0x1CE];
+    entry[1..4].copy_from_slice(&chs(part_lba));
+    entry[4] = 0x06; // FAT16
+    entry[5..8].copy_from_slice(&chs(part_lba + part_sectors - 1));
+    entry[8..12].copy_from_slice(&(part_lba as u32).to_le_bytes());
+    entry[12..16].copy_from_slice(&(part_sectors as u32).to_le_bytes());
+    mbr[510] = 0x55;
+    mbr[511] = 0xAA;
+
+    f.seek(SeekFrom::Start(0)).and_then(|_| f.write_all(&mbr)).map_err(|e| format!("{out}: {e}"))?;
+    f.seek(SeekFrom::Start(part_lba * SECTOR)).and_then(|_| f.write_all(&fat_img)).map_err(|e| format!("{out}: {e}"))?;
+
+    println!("{out}: {} MiB — justOS {} ({} KiB slot)", img_size >> 20, header.version, slot_data.len() >> 10);
     Ok(())
 }
 

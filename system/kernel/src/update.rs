@@ -22,10 +22,26 @@ use crate::net::http;
 use crate::sync::IrqLock;
 use alloc::format;
 use alloc::string::String;
+use alloc::vec;
 use alloc::vec::Vec;
+use justtls::sha2::Sha256;
 
 /// Where justOS is released.
 pub const REPO: &str = "justapps-it/justOS";
+
+/// A local `.slot` update image detected on a mounted USB or removable volume.
+#[derive(Clone)]
+pub struct LocalOffer {
+    pub volume: String,
+    pub path: String,
+    pub version: String,
+    pub size: u64,
+    pub sha256: [u8; 32],
+    pub signed: bool,
+}
+
+/// Upper bound on a local `.slot` file read into memory.
+const MAX_SLOT_BYTES: u64 = 64 * 1024 * 1024;
 
 /// The list of a release's files for updating: "<sha256> <bytes> <name>".
 const LIST: &str = "justos-update.txt";
@@ -58,6 +74,7 @@ impl State {
 
 static STATE: IrqLock<State> = IrqLock::new(State::NotChecked);
 static OFFER: IrqLock<Option<SystemOffer>> = IrqLock::new(None);
+static LOCAL_OFFER: IrqLock<Option<LocalOffer>> = IrqLock::new(None);
 
 pub fn state() -> State {
     let s = STATE.lock().clone();
@@ -94,7 +111,122 @@ fn notify(title: &str, text: &str) {
     crate::gui::notify(title, text, "update");
 }
 
-/// Asks the index (and GitHub) in this thread; `announce` shows a
+fn sig_path_for(path_str: &str) -> Option<String> {
+    let dot_sig = format!("{path_str}.sig");
+    if fs::abs(&dot_sig).and_then(|p| fs::read_file(&p)).is_ok() {
+        return Some(dot_sig);
+    }
+    if let Some((vol, _)) = path_str.split_once(":/") {
+        let short_sig = format!("{vol}:/justos.sig");
+        if fs::abs(&short_sig).and_then(|p| fs::read_file(&p)).is_ok() {
+            return Some(short_sig);
+        }
+    }
+    None
+}
+
+/// Probes a candidate `.slot` file on `vol_name` and returns a `LocalOffer`
+/// if it is valid and either newer than `VERSION` or a different build than
+/// the currently running slot.
+fn probe_slot_file(vol_name: &str, path_str: &str) -> Option<LocalOffer> {
+    let path = fs::abs(path_str).ok()?;
+    let mut head = [0u8; 512];
+    if fs::read_at(&path, 0, &mut head).ok()? < 512 {
+        return None;
+    }
+    let info = crate::sysupdate::parse_slot_header(&head)?;
+    if info.total_bytes < 1024 || info.total_bytes > MAX_SLOT_BYTES {
+        return None;
+    }
+    let is_newer = newer(&info.version, crate::VERSION);
+    let is_different = crate::sysupdate::running_sha256().is_some_and(|s| s != info.sha256);
+    if !is_newer && !is_different {
+        return None;
+    }
+    let signed = sig_path_for(path_str).is_some();
+    Some(LocalOffer {
+        volume: String::from(vol_name),
+        path: String::from(path_str),
+        version: info.version,
+        size: info.total_bytes,
+        sha256: info.sha256,
+        signed,
+    })
+}
+
+/// Scans a mounted removable/external volume for a `.slot` update image
+/// (`justos.slot`, `justos.upd` on 8.3 FAT16 update sticks,
+/// `system/install/justos.slot` on full-flash media, or `justos-*.slot`).
+pub fn scan_volume(vol_name: &str) -> Option<LocalOffer> {
+    if matches!(vol_name, "sys" | "boot" | "ram") {
+        return None;
+    }
+    for fixed in [
+        format!("{vol_name}:/justos.slot"),
+        format!("{vol_name}:/justos.upd"),
+        format!("{vol_name}:/system/install/justos.slot"),
+    ] {
+        if let Some(offer) = probe_slot_file(vol_name, &fixed) {
+            return Some(offer);
+        }
+    }
+    let root = fs::abs(&format!("{vol_name}:/")).ok()?;
+    let entries = fs::list_dir(&root).ok()?;
+    for (entry, _) in entries {
+        if entry.name.starts_with("justos-") && entry.name.ends_with(".slot") {
+            let candidate = format!("{vol_name}:/{}", entry.name);
+            if let Some(offer) = probe_slot_file(vol_name, &candidate) {
+                return Some(offer);
+            }
+        }
+    }
+    None
+}
+
+/// Scans all mounted non-system volumes for a local `.slot` update.
+pub fn scan_all_volumes() -> Option<LocalOffer> {
+    for v in fs::volumes() {
+        if let Some(offer) = scan_volume(&v.name) {
+            return Some(offer);
+        }
+    }
+    None
+}
+
+/// Called in the background when a new volume is mounted (e.g. a USB stick).
+pub fn on_volume_mounted(vol_name: &str) {
+    if let Some(offer) = scan_volume(vol_name) {
+        crate::info!("update", "found local update {} on {} ({})", offer.version, offer.path, crate::util::Size(offer.size));
+        offered_local(offer, true);
+    }
+}
+
+/// Offers a local `.slot` update found on a mounted volume.
+pub fn offered_local(o: LocalOffer, announce: bool) {
+    let v = o.version.clone();
+    let vol = o.volume.clone();
+    match state() {
+        State::Staged(x) | State::Downloading { version: x, .. } | State::Installing { version: x, .. } if x == v => return,
+        s if s.busy() && s != State::Checking => return,
+        _ => {}
+    }
+    let signed = o.signed;
+    *OFFER.lock() = None;
+    *LOCAL_OFFER.lock() = Some(o);
+    set(State::Available(v.clone()));
+    let tag = if signed { "" } else { " (non firmato)" };
+    if !crate::sysupdate::supported() {
+        if announce {
+            notify("Aggiornamento USB trovato", &format!("justOS {v}{tag} su {vol}: — questo computer non è partito da uno slot."));
+        }
+        return;
+    }
+    if announce {
+        notify("Aggiornamento USB trovato", &format!("justOS {v}{tag} su {vol}: è pronto da installare in Info sistema."));
+    }
+}
+
+/// Asks mounted USB volumes, the index (and GitHub) in this thread; `announce` shows a
 /// notification for what is new.
 pub fn check_now(announce: bool) -> State {
     {
@@ -103,6 +235,11 @@ pub fn check_now(announce: bool) -> State {
             return s.clone();
         }
         *s = State::Checking;
+    }
+    if let Some(local) = scan_all_volumes() {
+        set(State::NotChecked);
+        offered_local(local, announce);
+        return state();
     }
     let indexed = crate::appupdate::system_offer();
     if let Ok(Some(o)) = indexed {
@@ -148,6 +285,7 @@ pub fn offered(o: SystemOffer, announce: bool) {
         s if s.busy() && s != State::Checking => return,
         _ => {}
     }
+    *LOCAL_OFFER.lock() = None;
     *OFFER.lock() = Some(o);
     set(State::Available(v.clone()));
     if !crate::sysupdate::supported() {
@@ -164,26 +302,68 @@ pub fn offered(o: SystemOffer, announce: bool) {
     }
 }
 
-/// Downloads the new justOS, the index's or else GitHub's, and writes it
-/// into the other slot (in this thread). Returns its version.
+/// Reads a local `.slot` update image with progress and verifies its SHA-256
+/// (and optional `.sig` file).
+fn fetch_local(o: &LocalOffer) -> Result<Vec<u8>, String> {
+    if o.size < 1024 || o.size > MAX_SLOT_BYTES {
+        return Err(String::from("l'immagine di aggiornamento ha una dimensione non valida"));
+    }
+    let path = fs::abs(&o.path).map_err(|e| format!("{}: {e}", o.path))?;
+    let total = o.size as usize;
+    let mut buf = vec![0u8; total];
+    let mut done = 0usize;
+    while done < total {
+        let chunk = (total - done).min(64 * 1024);
+        let n = fs::read_at(&path, done as u64, &mut buf[done..done + chunk]).map_err(|e| format!("{}: {e}", o.path))?;
+        if n == 0 {
+            return Err(format!("{}: file troncato", o.path));
+        }
+        done += n;
+        set(State::Downloading { version: o.version.clone(), done: done as u64, total: o.size });
+    }
+    if buf.len() < 512 || Sha256::digest(&buf[512..]) != o.sha256 {
+        return Err(String::from("il file di aggiornamento è danneggiato"));
+    }
+    if o.signed {
+        let sig_str = sig_path_for(&o.path).ok_or_else(|| format!("{}.sig: mancante", o.path))?;
+        let sig_path = fs::abs(&sig_str).map_err(|e| format!("{sig_str}: {e}"))?;
+        let sig = fs::read_file(&sig_path).map_err(|e| format!("{sig_str}: {e}"))?;
+        if !crate::appupdate::signed(&buf, &sig) {
+            return Err(String::from("la firma dell'aggiornamento non corrisponde"));
+        }
+    }
+    Ok(buf)
+}
+
+/// Downloads the new justOS (from the index, a mounted USB volume, or GitHub)
+/// and writes it into the other slot (in this thread). Returns its version.
 pub fn install() -> Result<String, String> {
     if let State::Released(v) = state() {
         return install_release(&v);
     }
-    let o = OFFER.lock().clone().ok_or_else(|| String::from("nessun aggiornamento di sistema"))?;
-    let v = o.version.clone();
+    let net_offer = OFFER.lock().clone();
+    let local_offer = if net_offer.is_none() { LOCAL_OFFER.lock().clone() } else { None };
+    let (v, total) = match (&net_offer, &local_offer) {
+        (Some(o), _) => (o.version.clone(), o.size()),
+        (None, Some(l)) => (l.version.clone(), l.size),
+        (None, None) => return Err(String::from("nessun aggiornamento di sistema")),
+    };
     {
         let mut s = STATE.lock();
         if matches!(*s, State::Downloading { .. } | State::Installing { .. }) {
             return Err(String::from("sto già aggiornando"));
         }
-        *s = State::Downloading { version: v.clone(), done: 0, total: o.size() };
+        *s = State::Downloading { version: v.clone(), done: 0, total };
     }
-    let result = crate::appupdate::fetch_system(&o, &mut |done, total| {
-        set(State::Downloading { version: v.clone(), done, total: total.unwrap_or(o.size()) });
-        true
-    })
-    .and_then(|image| {
+    let fetched = match (net_offer, local_offer) {
+        (Some(o), _) => crate::appupdate::fetch_system(&o, &mut |done, got| {
+            set(State::Downloading { version: v.clone(), done, total: got.unwrap_or(o.size()) });
+            true
+        }),
+        (None, Some(l)) => fetch_local(&l),
+        (None, None) => unreachable!(),
+    };
+    let result = fetched.and_then(|image| {
         set(State::Installing { version: v.clone(), done: 0, total: 1 });
         crate::sysupdate::install(&image, &mut |done, total| set(State::Installing { version: v.clone(), done, total }))
     });
