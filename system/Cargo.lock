@@ -304,6 +304,7 @@ dependencies = [
  "justshell",
  "justtls",
  "justtorrent",
+ "justudf",
  "justwifi",
  "justzip",
 ]
@@ -540,6 +541,13 @@ version = "1.0.0-beta"
 dependencies = [
  "justjson",
  "justwifi",
+]
+
+[[package]]
+name = "justudf"
+version = "0.24.0"
+dependencies = [
+ "justfs",
 ]
 
 [[package]]
