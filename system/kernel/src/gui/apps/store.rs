@@ -815,7 +815,7 @@ impl Store {
             text::draw(c, Font::Strong16, r.x + 86, r.y + 14, &text::fit(Font::Strong16, &u.name, r.w - 240), ui::text());
             text::draw(c, Font::Small, r.x + 86, r.y + 38, &format!("Versione {} (prima {})", u.version, u.current), ui::text_dim());
             let note = if !u.new_permissions.is_empty() && u.state != appupdate::State::Installed {
-                let what: Vec<String> = u.new_permissions.iter().map(|p| crate::sandbox::describe(p)).collect();
+                let what: Vec<String> = u.new_permissions.iter().map(|p| justlang::tr(&crate::sandbox::describe(p)).into_owned()).collect();
                 format!("Chiede anche: {}", what.join(", "))
             } else {
                 match &u.state {
@@ -1289,7 +1289,7 @@ impl Store {
         if let Some(j) = store::job(it.id()).filter(|j| j.result.is_none()) {
             let what = match j.total {
                 Some(_) if j.permille => format!("{} · {} %", j.phase, j.done / 10),
-                Some(t) => format!("{} · {} di {}", j.phase, Size(j.done), Size(t)),
+                Some(t) => format!("{} · {} {} {}", justlang::tr(&j.phase), Size(j.done), justlang::of(), Size(t)),
                 None if j.done > 0 => format!("{} · {}", j.phase, Size(j.done)),
                 None => String::from(j.phase),
             };
@@ -1305,7 +1305,7 @@ impl Store {
                 String::from(if p.gui { "App" } else { "Terminale" }),
             ),
             Item::Remote(a) => (
-                installed.as_ref().map(|p| p.version.clone()).filter(|v| !v.is_empty()).unwrap_or_else(|| String::from("Ultima")),
+                installed.as_ref().map(|p| p.version.clone()).filter(|v| !v.is_empty()).unwrap_or_else(|| String::from(justlang::pick("Ultima", "Latest", "Neueste", "Mais recente"))),
                 String::from(if a.github.is_empty() { "—" } else { "GitHub" }),
                 if a.license.is_empty() { String::from("—") } else { a.license.clone() },
                 // Programs with a window: justScript's, Windows' and Android's,
@@ -1417,8 +1417,8 @@ impl Store {
             Item::Remote(_) => Vec::new(),
         };
         if !declared.is_empty() {
-            let what: Vec<String> = declared.iter().map(|p| crate::sandbox::describe(p)).collect();
-            body.push_str(&format!("\n\nPermessi: può chiederti di usare {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.", what.join(", ")));
+            let what: Vec<String> = declared.iter().map(|p| justlang::tr(&crate::sandbox::describe(p)).into_owned()).collect();
+            body.push_str(&format!("\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.", what.join(", ")));
         }
         if let Some(u) = update_for(it.id()) {
             body.push_str(&format!("\n\nÈ disponibile la versione {} (hai la {}).", u.version, u.current));
@@ -1426,7 +1426,7 @@ impl Store {
         if let Item::Remote(a) = it {
             body.push_str(&format!("\n\nSi usa nel Terminale con il comando «{}».", a.command));
             if a.platform == Platform::Windows {
-                body.push_str(" È un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.");
+                body.push_str("\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.");
             }
         }
         y += 32;

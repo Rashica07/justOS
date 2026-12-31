@@ -1,0 +1,244 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+/* World in justOS units, scaled by the camera. */
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.win { position: absolute; border-radius: 26px; color: #fff;
+  background: rgba(30,30,36,.78); backdrop-filter: blur(30px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 30px 80px -24px rgba(0,0,0,.55), 0 8px 24px -12px rgba(0,0,0,.3);
+  display: flex; flex-direction: column; overflow: hidden; }
+.title { height: 60px; flex: none; display: flex; align-items: center; padding: 0 12px 0 22px; gap: 26px; font-size: 15px; font-weight: 450; }
+.title .sp { flex: 1; }
+.pill { display: flex; gap: 8px; padding: 6px; border-radius: 22px; background: rgba(0,0,0,.22);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.pill .c { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); }
+.pill .x { background: #ff5a1f; }
+.tools { display: flex; align-items: center; padding: 0 22px; height: 52px; flex: none; }
+.tools .meta small { display: block; font-size: 12px; color: rgba(255,255,255,.5); }
+.tools .meta b { display: block; font-size: 14px; font-weight: 600; margin-top: 1px; }
+.tools .sp { flex: 1; }
+.tools .b { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; margin-left: 8px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.paper { flex: 1; margin: 6px 16px 0; border-radius: 16px; background: rgba(0,0,0,.16);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); padding: 12px 16px; font-size: 16px; line-height: 23px; overflow: hidden; }
+.paper p { margin: 0 0 23px; }
+.foot { height: 40px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 22px;
+  font-size: 12px; color: rgba(255,255,255,.5); }
+#cur { position: absolute; left: 0; top: 0; }
+/* frosted band behind the caption, so the window never fights the text */
+#capbg { position: absolute; left: 0; right: 0; top: 0; height: 560px;
+  backdrop-filter: blur(26px) saturate(1.3) brightness(.85);
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
+</style>
+</head>
+<body>
+<script src="common.js"></script>
+<script>
+buildStage();
+// ------------------------------------------------------------------ the window
+const world = el('div', null, document.body); world.id = 'world';
+el('div', null, document.body).id = 'capbg';
+document.body.appendChild(document.getElementById('caption'));    // caption and url above the world
+document.body.appendChild(document.getElementById('url'));
+const win = el('div', 'win', world);
+{ const t = el('div', 'title', win);
+  ['Nota', 'Modifica', 'Finestra'].forEach(s => el('span', null, t, s));
+  el('div', 'sp', t);
+  const p = el('div', 'pill', t);
+  const a = el('div', 'c', p); ico('chevron-down', 16, a);
+  const b = el('div', 'c', p); ico('maximize-2', 14, b);
+  const c = el('div', 'c x', p); ico('x', 16, c);
+  const tl = el('div', 'tools', win);
+  const m = el('div', 'meta', tl); el('small', null, m, 'Ultima modifica'); el('b', null, m, '9 dicembre 2026, 19:48');
+  el('div', 'sp', tl);
+  ['list', 'pin', 'trash-2', 'square-pen'].forEach(i => { const d = el('div', 'b', tl); ico(i, 16, d); });
+  const pa = el('div', 'paper', win);
+  el('p', null, pa, 'Benvenuto in Note');
+  el('p', null, pa, 'Scrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.');
+  const q = el('p', null, pa); q.innerHTML = 'Qualche scorciatoia:<br>• Ctrl+N una nota nuova<br>• Ctrl+F cerca in tutte le note<br>• Ctrl+L fa un elenco puntato<br>• Ctrl+P fissa la nota in cima';
+  const f = el('div', 'foot', win); el('span', null, f, '47 parole · 240 caratteri'); el('span', null, f, 'Salvata');
+}
+
+// ------------------------------------------------------------------ the pointer (system/kernel/src/gui/cursor.rs)
+const ARROW = [[21,52],[20,49],[19,46],[19,42],[19,38],[20,35],[22,32],[24,29],[26,26],[29,24],[32,22],[35,20],[38,19],[42,19],[46,19],[49,20],[52,21],[169,66],[172,67],[175,69],[178,71],[183,76],[185,79],[186,82],[188,86],[188,89],[189,93],[189,96],[189,100],[188,103],[187,107],[185,110],[183,113],[181,116],[179,119],[176,121],[173,123],[170,124],[166,126],[161,127],[158,129],[155,130],[152,132],[149,134],[146,136],[143,138],[141,141],[138,143],[136,146],[134,149],[132,152],[130,155],[129,158],[127,161],[126,165],[124,170],[123,173],[121,176],[119,179],[116,181],[113,183],[110,185],[107,187],[103,188],[100,189],[96,189],[93,189],[89,188],[86,188],[82,186],[79,185],[76,183],[73,180],[69,175],[67,172],[66,169]]
+  .map(([x, y]) => [(x - 20) / 10, (y - 20) / 10]);           // units, tip on the pointer
+const EDGE = 1.7, LINE = 2.0, SIDE = 15, ROUND = 26, LEG = 4, RS = 56;
+const COS = [1000,996,985,966,940,906,866,819,766,707,643,574,500,423,342,259,174,87,0];
+const OUT = { N: [0,-1], S: [0,1], E: [1,0], W: [-1,0], NE: [1,-1], NW: [-1,-1], SE: [1,1], SW: [-1,1] };
+
+function stroke(handle, dir) {                 // tenths of a unit, as in the kernel
+  const out = OUT[handle];
+  let line = [];
+  const way = out[0] === 0 ? [0, dir[1]] : out[1] === 0 ? [dir[0], 0] : [dir[0], dir[1]];
+  if (out[0] === 0) line = [[-SIDE * 10, 0], [SIDE * 10, 0]];
+  else if (out[1] === 0) line = [[0, -SIDE * 10], [0, SIDE * 10]];
+  else {
+    const R = ROUND * 10, L = LEG * 10, c = Math.trunc(R * 707 / 1000);
+    line.push([c - R, c + L]);
+    for (let k = 0; k < COS.length; k++) line.push([c - Math.trunc(R * COS[k] / 1000), c - Math.trunc(R * COS[COS.length - 1 - k] / 1000)]);
+    line.push([c + L, c - R]);
+    line = line.map(([x, y]) => [-out[0] * x, -out[1] * y]);
+  }
+  let tri = null;
+  if (way[0] !== 0 || way[1] !== 0) {
+    const n = way[0] !== 0 && way[1] !== 0 ? 707 : 1000, ux = way[0] * n, uy = way[1] * n;
+    const at = (d, s) => [(ux * d - uy * s) / 1000, (uy * d + ux * s) / 1000];
+    tri = [at(85, -55), at(170, 0), at(85, 55)];
+  }
+  const u = p => [p[0] / 10, p[1] / 10];
+  return { line: line.map(u), tri: tri && tri.map(u) };
+}
+
+function segD2(x, y, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay, len = dx * dx + dy * dy;
+  const t = len === 0 ? 0 : clamp(((x - ax) * dx + (y - ay) * dy) / len);
+  const px = ax + dx * t - x, py = ay + dy * t - y;
+  return px * px + py * py;
+}
+function inside(poly, x, y) {
+  let odd = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) odd = !odd;
+  }
+  return odd;
+}
+function polyDist(poly, x, y) {
+  let best = Infinity;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) best = Math.min(best, segD2(x, y, poly[j][0], poly[j][1], poly[i][0], poly[i][1]));
+  const d = Math.sqrt(best);
+  return inside(poly, x, y) ? -d : d;
+}
+function shapeOf(s) {                           // {dist(x, y) in units, mid}
+  if (s.kind === 'arrow') return { dist: (x, y) => polyDist(ARROW, x, y), mid: [6, 6] };
+  const { line, tri } = stroke(s.handle, s.dir);
+  return { mid: [0, 0], dist: (x, y) => {
+    let best = Infinity;
+    for (let i = 0; i + 1 < line.length; i++) best = Math.min(best, segD2(x, y, line[i][0], line[i][1], line[i + 1][0], line[i + 1][1]));
+    let v = Math.sqrt(best) - LINE;
+    if (tri) v = Math.min(v, polyDist(tri, x, y));
+    return v;
+  } };
+}
+
+const cv = el('canvas', null, document.body); cv.id = 'cur';
+const ctx = cv.getContext('2d');
+function drawPointer(sx, sy, S, a, b, t) {     // a -> b, t 0..1 (eased)
+  const n = Math.ceil(RS * S), half = n / 2;
+  cv.width = n; cv.height = n;
+  cv.style.transform = `translate(${px(sx - half)}, ${px(sy - half)})`;
+  // shadow: the shape moved 1 unit down and blurred about 1 unit, alpha 110/255
+  cv.style.filter = `drop-shadow(0px ${px(S)} ${px(S * .9)} rgba(0,0,0,.43))`;
+  const img = ctx.createImageData(n, n), d = img.data;
+  const mid = [lerp(a.mid[0], b.mid[0], t), lerp(a.mid[1], b.mid[1], t)];
+  const oa = [mid[0] - a.mid[0], mid[1] - a.mid[1]], ob = [mid[0] - b.mid[0], mid[1] - b.mid[1]];
+  const pix = 1 / S;
+  for (let j = 0; j < n; j++) {
+    const y = (j + .5 - half) / S;
+    for (let i = 0; i < n; i++) {
+      const x = (i + .5 - half) / S;
+      let v;
+      if (t >= 1) v = b.dist(x - ob[0], y - ob[1]);
+      else if (t <= 0) v = a.dist(x - oa[0], y - oa[1]);
+      else v = a.dist(x - oa[0], y - oa[1]) * (1 - t) + b.dist(x - ob[0], y - ob[1]) * t;
+      if (v > EDGE + pix) continue;
+      const cover = clamp(.5 - (v - EDGE) / pix), white = clamp(.5 - v / pix);
+      const light = 14 + (white / Math.max(cover, 1e-4)) * (255 - 14);
+      const k = (j * n + i) * 4;
+      d[k] = d[k + 1] = d[k + 2] = Math.min(255, light); d[k + 3] = cover * 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+// ------------------------------------------------------------------ the script
+// pointer path in units: [time, x, y]; the window starts at 0,0 480x560
+const BASE = { x: 0, y: 0, w: 480, h: 560 };
+const arc = 26 - 26 * Math.SQRT1_2;            // the corner curve's middle, in from the corner
+const PATH = [
+  [0.0, 150, 700], [1.6, 480, 300], [2.05, 480, 300], [3.0, 580, 300], [3.2, 580, 300], [3.9, 540, 300], [4.2, 540, 300],
+  [5.4, 540 - arc, 560 - arc], [5.85, 540 - arc, 560 - arc], [6.8, 600 - arc, 620 - arc], [7.0, 600 - arc, 620 - arc],
+  [7.6, 570 - arc, 590 - arc], [7.9, 570 - arc, 590 - arc], [9.0, 430, 420], [9.3, 430, 420],
+  [10.6, 285, 590], [11.05, 285, 590], [12.0, 285, 500], [12.5, 285, 500], [13.4, arc, 500 - arc], [13.85, arc, 500 - arc],
+  [14.6, arc - 50, 550 - arc], [14.9, arc - 50, 550 - arc], [16.0, 150, 720],
+];
+// mouse down: [from, to, handle]
+const DRAGS = [[2.05, 4.1, 'E'], [5.85, 7.8, 'SE'], [11.05, 12.4, 'S'], [13.85, 14.8, 'SW']];
+// pointer shapes: [time, shape]
+const R = (h, dx = 0, dy = 0) => ({ kind: 'resize', handle: h, dir: [dx, dy] }), A = { kind: 'arrow' };
+const SHAPES = [[0, A], [1.5, R('E')], [2.1, R('E', 1, 0)], [3.25, R('E', -1, 0)], [4.1, R('E')], [4.3, A],
+  [5.3, R('SE')], [5.9, R('SE', 1, 1)], [7.05, R('SE', -1, -1)], [7.8, R('SE')], [8.0, A],
+  [10.5, R('S')], [11.1, R('S', 0, -1)], [12.4, R('S')], [12.6, A], [13.3, R('SW')], [13.9, R('SW', -1, 1)],
+  [14.8, R('SW')], [15.0, A]];
+// camera zoom: 0 = the whole window, 1 = close on the pointer
+const ZOOM = [[0, 0], [.7, 0], [1.8, 1], [8.0, 1], [9.1, 0], [9.5, 0], [10.6, 1], [14.9, 1], [16.0, 0]];
+
+function track(keys, t, ease) {
+  if (t <= keys[0][0]) return keys[0].slice(1);
+  for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) {
+    const [t0, ...a] = keys[i - 1], [t1, ...b] = keys[i];
+    const e = ease((t - t0) / (t1 - t0));
+    return a.map((v, k) => lerp(v, b[k], e));
+  }
+  return keys[keys.length - 1].slice(1);
+}
+const pointerAt = t => track(PATH, t, INOUT);
+function rectAt(t) {
+  const r = { ...BASE };
+  for (const [t0, t1, h] of DRAGS) {
+    if (t < t0) break;
+    const [x0, y0] = pointerAt(t0), [x1, y1] = pointerAt(Math.min(t, t1));
+    const dx = x1 - x0, dy = y1 - y0;
+    if (h.includes('E')) r.w += dx;
+    if (h.includes('W')) { r.x += dx; r.w -= dx; }
+    if (h.includes('S')) r.h += dy;
+    if (h.includes('N')) { r.y += dy; r.h -= dy; }
+  }
+  return r;
+}
+const S_WIDE = 1.9, S_CLOSE = 3.5, ANCHOR = [540, 1080];
+function camera(t) {
+  const z = track(ZOOM, t, INOUT)[0];
+  const r0 = BASE;
+  const centre = [r0.x + r0.w / 2, r0.y + r0.h / 2];
+  // the pointer, smoothed a little so the camera glides behind it
+  let p = [0, 0];
+  for (let k = 0; k < 7; k++) { const q = pointerAt(t - k * .05); p[0] += q[0] / 7; p[1] += q[1] / 7; }
+  const S = lerp(S_WIDE, S_CLOSE, z);
+  return { S, f: [lerp(centre[0], p[0], z), lerp(centre[1], p[1], z)] };
+}
+const toScreen = (c, x, y) => [ANCHOR[0] + (x - c.f[0]) * c.S, ANCHOR[1] + (y - c.f[1]) * c.S];
+
+const shapeCache = new Map();
+const shapeFn = s => { const k = JSON.stringify(s); if (!shapeCache.has(k)) shapeCache.set(k, shapeOf(s)); return shapeCache.get(k); };
+function pointerShape(t) {
+  let i = 0;
+  for (let k = 0; k < SHAPES.length; k++) if (t >= SHAPES[k][0]) i = k;
+  const [ts, b] = SHAPES[i], a = i > 0 ? SHAPES[i - 1][1] : b;
+  const u = clamp((t - ts) / .16), e = 1 - Math.pow(1 - u, 3);   // MORPH_MS 160, ease out
+  return { a: shapeFn(a), b: shapeFn(b), e: i > 0 ? e : 1 };
+}
+
+window.subframes = t => {
+  const c0 = camera(t), c1 = camera(t + 1 / 60);
+  const [x0, y0] = toScreen(c0, ...pointerAt(t)), [x1, y1] = toScreen(c1, ...pointerAt(t + 1 / 60));
+  const sp = Math.hypot(x1 - x0, y1 - y0);
+  return sp > 5 ? Math.min(6, 2 + Math.floor(sp / 6)) : 1;
+};
+
+window.render = function (t) {
+  renderStage(t);
+  const c = camera(t), r = rectAt(t);
+  world.style.transform = `translate(${px(ANCHOR[0] - c.f[0] * c.S)}, ${px(ANCHOR[1] - c.f[1] * c.S)}) scale(${c.S.toFixed(5)})`;
+  win.style.left = r.x + 'px'; win.style.top = r.y + 'px'; win.style.width = r.w + 'px'; win.style.height = r.h + 'px';
+  const [sx, sy] = toScreen(c, ...pointerAt(t));
+  const p = pointerShape(t);
+  drawPointer(sx, sy, c.S, p.a, p.b, p.e);
+};
+window.ready = Promise.all([document.fonts.load('20px Allo'), document.fonts.load('20px Lucide'), document.fonts.ready]);
+</script>
+</body>
+</html>

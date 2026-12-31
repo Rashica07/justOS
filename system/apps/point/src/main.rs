@@ -46,7 +46,7 @@ const STRIP: i32 = 36;
 const SIDE: i32 = 224;
 const LINE: i32 = 34;
 const ZOOMS: [i32; 11] = [50, 67, 80, 90, 100, 110, 125, 150, 175, 200, 250];
-const MENUS: &str = "# File\nNuova scheda\tCtrl+T\tplus\nChiudi la scheda\tCtrl+W\tx\nRiapri la scheda chiusa\tCtrl+Shift+T\trotate-ccw\n-\nSalva la pagina\tCtrl+S\tdownload\n# Modifica\nTaglia\tCtrl+X\tscissors\nCopia\tCtrl+C\tcopy\nIncolla\tCtrl+V\tclipboard-paste\n-\nTrova nella pagina\tCtrl+F\tsearch\n# Vista\nRicarica\tCtrl+R\trotate-cw\nBarra laterale\t\tpanel-left\nVista lettura\tCtrl+Shift+R\tbook-open\n-\nIngrandisci\tCtrl++\tzoom-in\nRimpicciolisci\tCtrl+-\tzoom-out\nDimensione normale\tCtrl+0\tscan\n# Vai\nIndietro\tAlt+Left\tarrow-left\nAvanti\tAlt+Right\tarrow-right\nPagina iniziale\tAlt+Home\thouse\n-\nSegnalibri\tCtrl+B\tbookmark\nCronologia\tCtrl+H\thistory\nImpostazioni di Point\tCtrl+,\tsettings\n";
+const MENUS: &str = "# File\nNuova scheda\tCtrl+T\tplus\nChiudi la scheda\tCtrl+W\tx\nRiapri la scheda chiusa\tCtrl+Shift+T\trotate-ccw\n-\nSalva la pagina\tCtrl+S\tdownload\n# Modifica\nTaglia\tCtrl+X\tscissors\nCopia\tCtrl+C\tcopy\nIncolla\tCtrl+V\tclipboard-paste\n-\nTrova nella pagina\tCtrl+F\tsearch\n# Vista\nRicarica\tCtrl+R\trotate-cw\nBarra laterale\t\tpanel-left\nVista lettura\tCtrl+Shift+R\tbook-open\n-\nIngrandisci\tCtrl++\tzoom-in\nRimpicciolisci\tCtrl+-\tzoom-out\nDimensione normale\tCtrl+0\tscan\n# Vai\nIndietro\tAlt+Left\tarrow-left\nVai avanti\tAlt+Right\tarrow-right\nPagina iniziale\tAlt+Home\thouse\n-\nSegnalibri\tCtrl+B\tbookmark\nCronologia\tCtrl+H\thistory\nImpostazioni di Point\tCtrl+,\tsettings\n";
 
 static mut VIEW: (i32, i32) = (1000, 600);
 
@@ -478,7 +478,7 @@ impl App {
             "Rimpicciolisci" => self.zoom(-1),
             "Dimensione normale" => self.zoom(0),
             "Indietro" => self.act(Do::Back),
-            "Avanti" => self.act(Do::Forward),
+            "Vai avanti" => self.act(Do::Forward),
             "Pagina iniziale" => self.act(Do::Home),
             "Segnalibri" => self.go("about:bookmarks"),
             "Cronologia" => self.go("about:history"),
@@ -639,7 +639,7 @@ impl App {
             items.push(one("Incolla", "clipboard-paste", Pick::Command("Incolla")));
         }
         if items.is_empty() {
-            for (n, i) in [("Indietro", "arrow-left"), ("Avanti", "arrow-right"), ("Ricarica", "rotate-cw"), ("Trova nella pagina", "search"), ("Vista lettura", "book-open"), ("Salva la pagina", "download")] {
+            for (n, i) in [("Indietro", "arrow-left"), ("Vai avanti", "arrow-right"), ("Ricarica", "rotate-cw"), ("Trova nella pagina", "search"), ("Vista lettura", "book-open"), ("Salva la pagina", "download")] {
                 items.push(one(n, i, Pick::Command(n)));
             }
         }

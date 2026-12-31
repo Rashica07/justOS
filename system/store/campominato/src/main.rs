@@ -261,6 +261,7 @@ impl Game {
 const MENUS: &str = "# Partita\nNuova partita\tN\tplus\nMetti o togli la bandierina\tF\tflag\n# Livello\nFacile\nMedio\nDifficile\n";
 
 fn main(_args: &str) -> i32 {
+    justui::use_system_language();
     let mut level = 0;
     let (w, h) = size(level);
     let Ok(mut win) = Window::new("Campo minato", w, h) else { return 1 };

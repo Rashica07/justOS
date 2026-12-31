@@ -183,6 +183,7 @@ impl Game {
 }
 
 fn main(_args: &str) -> i32 {
+    justui::use_system_language();
     let best = justrt::fs::read_to_string(&best_file()).ok().and_then(|s| s.trim().parse().ok()).unwrap_or(0);
     let Ok(mut win) = Window::new("Serpente", W, H) else { return 1 };
     let mut game = Game::new(best);

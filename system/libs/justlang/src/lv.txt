@@ -1,0 +1,8109 @@
+# lv: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+Šī datora konts
+
+Utente
+Lietotājs
+
+Togli dalla scrivania
+Noņemt no darbvirsmas
+
+Aggiungi alla scrivania
+Pievienot darbvirsmai
+
+Impostazioni di sistema…
+Sistēmas iestatījumi…
+
+Schermata
+Ekrānuzņēmums
+
+Blocca schermo
+Bloķēt ekrānu
+
+Sospendi
+Miega režīms
+
+Rilascia qui
+Nometiet šeit
+
+Con JustOS Link
+Ar JustOS Link
+
+Zip accanto al file
+Zip blakus failam
+
+Negli appunti
+Starpliktuvē
+
+Cerca negli appunti
+Meklēt starpliktuvē
+
+Quello che copi resta qui, anche dal telefono con Link.
+Kopētais paliek šeit, arī no tālruņa ar Link.
+
+Prova con altre parole.
+Mēģiniet citus vārdus.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter ielīmē · Del noņem · sinhronizēts ar Link
+
+Sulla scrivania
+Uz darbvirsmas
+
+Suggerite
+Ieteiktās
+
+Nessun risultato per “{}”
+Nav rezultātu vaicājumam “{}”
+
+Notifiche
+Paziņojumi
+
+Notifica silenziata
+Paziņojums izslēgts
+
+premi un tasto per sbloccare
+nospiediet taustiņu, lai atbloķētu
+
+premi un tasto per entrare
+nospiediet taustiņu, lai pierakstītos
+
+Bentornato
+Laipni lūdzam atpakaļ
+
+Password errata
+Nepareiza parole
+
+Scrivi la password
+Ievadiet paroli
+
+Non connesso
+Nav savienojuma
+
+Nessun adattatore
+Nav adaptera
+
+Disattivato
+Izslēgts
+
+Attivo
+Ieslēgts
+
+Non disturbare
+Netraucēt
+
+Nessuna musica
+Nav mūzikas
+
+Apri Musica
+Atvērt Mūziku
+
+Riavvia
+Restartēt
+
+Spegni
+Izslēgt
+
+In carica
+Notiek uzlāde
+
+Carica bassa
+Zems akumulatora līmenis
+
+Batteria
+Akumulators
+
+Alimentazione
+Barošana
+
+Corrente
+Pievienots strāvai
+
+Nessuna batteria
+Nav akumulatora
+
+Programmi aperti · metti in pausa quelli che non usi
+Atvērtās programmas · pauzējiet neizmantotās
+
+Nessun programma in esecuzione
+Nedarbojas neviena programma
+
+Le app di sistema non si mettono in pausa.
+Sistēmas lietotnes nevar pauzēt.
+
+Gestione attività…
+Uzdevumu pārvaldnieks…
+
+Nessuna notifica
+Nav paziņojumu
+
+Le notifiche che arrivano restano qui.
+Saņemtie paziņojumi paliek šeit.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (ritiniet, lai redzētu vairāk)
+
+Reti disponibili
+Pieejamie tīkli
+
+Nessuna rete trovata
+Tīkli nav atrasti
+
+Il Bluetooth è disattivato
+Bluetooth ir izslēgts
+
+Nessun dispositivo
+Nav ierīču
+
+Impostazioni Wi-Fi…
+Wi-Fi iestatījumi…
+
+Impostazioni Bluetooth…
+Bluetooth iestatījumi…
+
+Spegnere il computer?
+Vai izslēgt datoru?
+
+Le app aperte verranno chiuse.
+Atvērtās lietotnes tiks aizvērtas.
+
+Windows non è pronto
+Windows nav gatavs
+
+{} si apre da solo
+{} atvērsies pats
+
+Calcolo il tempo che manca…
+Aprēķina atlikušo laiku…
+
+Riprova
+Mēģināt vēlreiz
+
+Da {}
+No {}
+
+Installata
+Instalēta
+
+Download in corso
+Lejupielādē
+
+Solo questa volta
+Tikai šoreiz
+
+Ancora
+Vēlreiz
+
+Trascina per scegliere un'area · Esc per uscire
+Velciet, lai atlasītu apgabalu · Esc, lai izietu
+
+Fai clic su una finestra · Esc per uscire
+Noklikšķiniet uz loga · Esc, lai izietu
+
+Fai clic per catturare lo schermo · Esc per uscire
+Noklikšķiniet, lai uzņemtu ekrānu · Esc, lai izietu
+
+Ritaglio salvato
+Izgriezums saglabāts
+
+Ritaglio non salvato
+Izgriezums nav saglabāts
+
+Batteria al {}%
+Akumulators: {}%
+
+Collega l'alimentatore
+Pievienojiet lādētāju
+
+Pronti da installare
+Gatavi instalēšanai
+
+Disco quasi pieno
+Disks gandrīz pilns
+
+Connesso
+Savienots
+
+Aggiungi widget
+Pievienot logrīkus
+
+Fine
+Gatavs
+
+Widget
+Logrīki
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+Uz darbvirsmas vairs nav vietas: noņemiet logrīku vai samaziniet to.
+
+Non si può espellere: qualcosa la sta usando.
+Nevar izgrūst: kaut kas to izmanto.
+
+Buongiorno
+Labrīt
+
+Buon pomeriggio
+Labdien
+
+Buonasera
+Labvakar
+
+Buonanotte
+Ar labunakti
+
+Prossimi eventi
+Gaidāmie notikumi
+
+Nessun evento questa settimana
+Šonedēļ nav notikumu
+
+Memoria {} su {}
+Atmiņa: {} no {}
+
+Acceso da {} h {} min
+Darbojas {} h {} min
+
+Con la batteria
+No akumulatora
+
+Collegata all'alimentatore
+Pievienots strāvai
+
+Quasi scarica
+Gandrīz tukšs
+
+Carica sufficiente
+Uzlāde pietiekama
+
+Alimentazione di rete
+Tīkla strāva
+
+Spazio
+Krātuve
+
+Niente in riproduzione
+Nekas netiek atskaņots
+
+Aggiungi un widget
+Pievienot logrīku
+
+Clic per aggiungerlo
+Noklikšķiniet, lai pievienotu
+
+Sulla scrivania ci sono già tutti.
+Visi jau ir uz darbvirsmas.
+
+Applicazioni
+Lietojumprogrammas
+
+Non installato: {}
+Nav instalēts: {}
+
+Nessuna app può aprire questo tipo di file.
+Neviena lietotne nevar atvērt šāda veida failu.
+
+Non si è potuto avviare: {}
+Neizdevās palaist: {}
+
+«{}» si è chiuso per un errore.
+“{}” tika aizvērts kļūdas dēļ.
+
+Non si è avviato.
+Tā netika palaista.
+
+non trovo la voce di avvio di Windows
+nevar atrast Windows sāknēšanas ierakstu
+
+Non riesco a riavviare in Windows
+Nevar restartēt Windows sistēmā
+
+Schermata salvata
+Ekrānuzņēmums saglabāts
+
+Schermata non salvata
+Ekrānuzņēmums nav saglabāts
+
+Svuota cestino
+Iztukšot atkritni
+
+Mostra
+Rādīt
+
+Nuova finestra
+Jauns logs
+
+Rimuovi dal dock
+Noņemt no dokjoslas
+
+Mantieni nel dock
+Paturēt dokjoslā
+
+Impostazioni del dock…
+Dokjoslas iestatījumi…
+
+Il Cestino è già vuoto.
+Atkritne jau ir tukša.
+
+Cestino svuotato
+Atkritne iztukšota
+
+Cestino non svuotato
+Atkritne nav iztukšota
+
+Esci da schermo intero
+Iziet no pilnekrāna
+
+Schermo intero
+Pilnekrāns
+
+Riduci nel dock\tJust+M
+Minimizēt dokjoslā\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+Īsinājumtaustiņi\tJust+K
+
+Chiudi la finestra\tJust+W
+Aizvērt logu\tJust+W
+
+Chiudi l'app\tJust+Q
+Iziet no lietotnes\tJust+Q
+
+Non apre {}.
+Nevar atvērt {}.
+
+Nessuna finestra su questo desktop
+Šajā darbvirsmā nav logu
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+Klikšķiniet uz loga, lai izvēlētos · velciet uz darbvirsmu, lai pārvietotu · Esc, lai izietu
+
+Nascondi i widget
+Paslēpt logrīkus
+
+Mostra i widget
+Rādīt logrīkus
+
+Cambia sfondo
+Mainīt fonu
+
+Impostazioni Schermo…
+Displeja iestatījumi…
+
+Info su justOS
+Par justOS
+
+Apri «Da Windows a justOS» con Just+Spazio
+Atveriet “No Windows uz justOS” ar Just+Atstarpe
+
+Finestra
+Logs
+
+Chiudi l'app
+Iziet no lietotnes
+
+Riduci nel dock
+Minimizēt dokjoslā
+
+Affianca
+Kārtot blakus
+
+Just+Su, Giù
+Just+Augšup, Lejup
+
+Il primo menu
+Pirmā izvēlne
+
+Cerca e apri
+Meklēt un atvērt
+
+Desktop e finestre
+Darbvirsmas un logi
+
+Finestra successiva
+Nākamais logs
+
+Queste scorciatoie
+Šie īsinājumtaustiņi
+
+Blocca
+Bloķēt
+
+Mostra la scrivania
+Rādīt darbvirsmu
+
+Emoji e simboli
+Emocijzīmes un simboli
+
+Cronologia degli appunti
+Starpliktuves vēsture
+
+Istantanea dello schermo
+Ekrāna momentuzņēmums
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Turiet Just, lai tos redzētu
+
+Saluto
+Sveiciens
+
+Eventi
+Notikumi
+
+Il saluto e la data
+Sveiciens un datums
+
+Oggi, o tutto il mese
+Šodiena vai viss mēnesis
+
+Memoria, rete e da quanto è acceso
+Atmiņa, tīkls un darbības laiks
+
+Il brano che suona, con i comandi
+Atskaņotā dziesma ar vadīklām
+
+L'ultima nota
+Jaunākā piezīme
+
+Le cose da fare
+Jūsu uzdevumi
+
+La carica della batteria
+Akumulatora uzlāde
+
+Lo spazio libero dei dischi
+Brīvā vieta diskos
+
+Le app di una cartella del launchpad
+Palaišanas paneļa mapes lietotnes
+
+Piccolo
+Mazs
+
+Medio
+Vidējs
+
+Grande
+Liels
+
+justOS si è dovuto fermare
+justOS bija jāaptur
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+Radās problēma, ko sistēma nevar novērst pati.
+
+Spegni e riaccendi il computer.
+Izslēdziet un atkal ieslēdziet datoru.
+
+Tramonto
+Saulriets
+
+Notte
+Nakts
+
+giù
+lejup
+
+paggiù
+pgdn
+
+Su
+Augšup
+
+Giù
+Lejup
+
+Sinistra
+Pa kreisi
+
+Destra
+Pa labi
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{} nav mape
+
+{}: non si può spostare un volume
+{}: sējumu nevar pārvietot
+
+{} non c'è più
+{} vairs nav
+
+{} non può andare dentro sé stessa
+{} nevar ievietot sevī
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+Piezīmes
+
+Promemoria
+Atgādinājumi
+
+Foto
+Fotoattēli
+
+Negozio
+Veikals
+
+Impostazioni
+Iestatījumi
+
+Gestione attività
+Uzdevumu pārvaldnieks
+
+Terminale
+Terminālis
+
+Tastiera su schermo
+Ekrāna tastatūra
+
+Lente d'ingrandimento
+Lupa
+
+Strumento di cattura
+Izgriešanas rīks
+
+Registratore di suoni
+Skaņas ierakstītājs
+
+Da Windows a justOS
+No Windows uz justOS
+
+Produttività
+Produktivitāte
+
+Multimedia
+Multivide
+
+Giochi
+Spēles
+
+Sviluppatori
+Izstrādātājiem
+
+Ufficio
+Birojs
+
+Creatività
+Radošums
+
+Internet
+Internets
+
+Strumenti
+Rīki
+
+Altre
+Citas
+
+Le app per macOS non funzionano su justOS.
+macOS lietotnes justOS sistēmā nedarbojas.
+
+Si sta avviando: la finestra arriva tra poco.
+Palaiž: logs drīz parādīsies.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox jau ir atvērts: atveriet adresi tajā vai aizveriet to un mēģiniet vēlreiz.
+
+Serve Firefox per aprire le pagine web.
+Lai atvērtu tīmekļa lapas, nepieciešams Firefox.
+
+Si avvia con Wine…
+Palaiž ar Wine…
+
+Wine non è riuscito ad avviarlo.
+Wine neizdevās to palaist.
+
+Un'altra installazione è ancora in corso.
+Joprojām notiek cita instalēšana.
+
+L'installazione non è riuscita (codice {}).
+Instalēšana neizdevās (kods {}).
+
+L'installazione non è partita.
+Instalēšana netika sākta.
+
+Installo «{}»…
+Instalē “{}”…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+Lai atvērtu šo Windows failu, nepieciešams Wine, kura šajā sistēmā nav.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+Šāda veida AppImage (pirmā, tagad novecojusī) justOS sistēmā neatveras.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+Lai atvērtu AppImage, vispirms nokopējiet to mājas mapē kādā mapē.
+
+Si estrae, ci vuole un po'…
+Atspiež, tas aizņems brīdi…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+Šī AppImage netika palaista: justOS vajag Wayland programmas, bez FUSE.
+
+Questo file .desktop non dice quale programma avviare.
+Šajā .desktop failā nav norādīts, kuru programmu palaist.
+
+Il programma «{}» non è in questo sistema.
+Programmas “{}” šajā sistēmā nav.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox jau ir atvērts: atveriet lapu tajā (Ctrl+O) vai aizveriet to un mēģiniet vēlreiz.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+.msp ielāpi justOS nedarbojas: nepieciešama atjaunināmā programma ar tās instalētāju.
+
+I pacchetti .msix non funzionano su justOS.
+.msix pakotnes justOS nedarbojas.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+Starpliktuve saņemta no {}
+
+Link aperto da {}
+Saite atvērta no {}
+
+vuole collegarsi a questo computer
+vēlas izveidot savienojumu ar šo datoru
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+Ierakstiet šo kodu tālrunī. Ja tas nebijāt jūs, noraidiet.
+
+Scrivi lettere, tesi e documenti Word.
+Rakstiet vēstules, diplomdarbus un Word dokumentus.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+LibreOffice teksta redaktors: atver un saglabā Microsoft Word (.docx, .doc) un OpenDocument failus ar stiliem, tabulām, attēliem un PDF. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Ritocca foto e disegna, come Photoshop.
+Retušējiet fotoattēlus un zīmējiet kā Photoshop.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3 rediģē fotoattēlus un attēlus: slāņi, maskas, filtri, otas, teksts; atver Photoshop failus (.psd). No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+Vektorgrafika: logotipi, ikonas, ilustrācijas.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape zīmē vektorgrafiku un saglabā SVG, PDF un PNG, līdzīgi kā Illustrator. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Modellazione, animazione e rendering in 3D.
+3D modelēšana, animācija un renderēšana.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS modelē, veido skulptūras, animē un renderē 3D (EEVEE un Cycles), ar mezgliem, simulācijām un video montāžu. Tā ir oficiālā blender.org versija, pārbaudīta ar SHA-256 summu; zīmē ar procesoru (Mesa llvmpipe), tāpēc darbojas arī bez grafiskās kartes. EEVEE vajag vismaz 4 GB atmiņas.
+
+Apre le app Android (.apk) con un doppio clic.
+Atver Android lietotnes (.apk) ar dubultklikšķi.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Instalē Android Translation Layer: Android izpildvidi (ART) ar satvaru, kas pārrakstīts virs GTK 4, tāpēc katra Android lietotne atveras justOS logā kā pārējās. Pēc instalēšanas dubultklikšķis uz .apk faila to atver. Tas nāk no Alpine Linux pakotnēm, pārbaudītām ar to parakstiem. Daudzas lietotnes izmanto Android daļas, kuru vēl nav: tās aizveras ar ziņojumu.
+
+Cerca gli accordi, trasponili e suona.
+Atrodiet akordus, transponējiet un spēlējiet.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+JustApps lietotne mūziķiem, justOS sistēmai: atrod dziesmas akordus Ultimate Guitar un Accordi e Spartiti, parāda tos virs vārdiem, transponē (tonalitāte un kapo), pieraksta kā C D E vai Do Re Mi un glabā dziesmas bibliotēkā. Rakstīta justScript: Veikals to lejupielādē no tās repozitorija justos/ mapes.
+
+Le clip migliori di una live, dalla chat.
+Straumes labākie klipi, no tās tērzēšanas.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Ielīmējiet Twitch video saiti: JustClip nolasa tērzēšanu, atrod brīžus, kad tā uzsprāgst (smiekli, sajūsma, emocijzīmes, lielie burti), un ar FFmpeg, ko instalē Veikals, izveido no tiem horizontālus vai vertikālus klipus. Rakstīta justScript: Veikals to lejupielādē no tās repozitorija justos/ mapes.
+
+Converti video, audio, immagini e documenti.
+Konvertējiet video, audio, attēlus un dokumentus.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Izvēlieties failu un vajadzīgo formātu: JustConvert izmanto FFmpeg audio un video, ImageMagick attēliem, Pandoc un LibreOffice dokumentiem, bet JSON un CSV konvertē pats. Tas norāda, kuru programmu trūkst, un Veikals tās instalē. Rakstīta justScript: Veikals to lejupielādē no tās repozitorija justos/ mapes.
+
+Un assistente AI che lavora nei tuoi progetti.
+MI asistents, kas strādā jūsu projektos.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Lūdziet JustCode nolasīt, uzrakstīt vai labot projekta failus: tas izmanto jūsu izvēlēto modeli (Gemini, Groq, OpenRouter, OpenAI vai saderīgu serveri) ar jūsu atslēgu, un katra izmaiņa un komanda vispirms jāapstiprina jums. Rakstīta justScript: Veikals to lejupielādē no tās repozitorija justos/ mapes.
+
+La posta elettronica, con calendario e rubrica.
+E-pasts ar kalendāru un kontaktiem.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird lasa un raksta jebkura konta pastu (Gmail, Outlook, savu), ar filtriem, kalendāru un kontaktiem. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Legge PDF e documenti da stampare.
+Lasa PDF un drukājamus dokumentus.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince atver PDF, PostScript, DjVu un komiksus (.cbz), ar meklēšanu, grāmatzīmēm un anotācijām. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Fogli di calcolo leggeri, apre i file Excel.
+Viegli izklājlapu rīki; atver Excel failus.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric ir ātra izklājlapu programma: formulas, diagrammas; atver un saglabā Excel failus (.xlsx, .xls). No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Appunti a mano e firme sui PDF.
+Rokraksta piezīmes un paraksti uz PDF.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++ ļauj veikt piezīmes ar roku un rakstīt vai parakstīties uz PDF. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Un editor di testo semplice e veloce.
+Vienkāršs, ātrs teksta redaktors.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad atver un rediģē teksta failus ar cilnēm, meklēšanu un koda krāsojumu. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Un ambiente per scrivere codice, leggero.
+Viegla vide koda rakstīšanai.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany raksta kodu desmitiem valodu, ar krāsojumu, pabeigšanu un būvēšanu. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Trasferisce file con FTP e SFTP.
+Pārsūta failus ar FTP un SFTP.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla savieno datoru ar FTP, FTPS vai SFTP serveri un kopē failus abos virzienos. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Controlla da qui un altro computer.
+Vadiet citu datoru no šejienes.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina atver cita datora darbvirsmu, izmantojot RDP (Windows), VNC vai SSH. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Guarda le foto, veloce.
+Skatiet fotoattēlus, ātri.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto rāda mapes attēlus vienu pēc otra, pilnekrānā vai kā sīktēlus. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Oltre ottanta solitari con le carte.
+Vairāk nekā astoņdesmit pasjansi.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider un vēl astoņdesmit pasjansi. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Cerca testo in migliaia di file, velocissimo.
+Meklē tekstu tūkstošos failu, ļoti ātri.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep meklē regulāru izteiksmi katrā mapes failā, ņemot vērā .gitignore. Piemērs: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+Atrod failus un mapes pēc nosaukuma.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+Vienkārša, ātra alternatīva komandai find. Piemērs: fd .txt
+
+Mostra i file con i colori della sintassi.
+Rāda failus ar sintakses krāsām.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+Kā cat, bet ar sintakses izcelšanu un rindu numuriem. Piemērs: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+Krāsains heksadecimālais skatītājs.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+Rāda faila bināro saturu heksadecimāli, iekrāsotu pēc baita veida.
+
+Trova e sostituisci, facile.
+Atrašana un aizstāšana, vienkārši.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+Aizstāj tekstu failos ar vienkāršu sintaksi. Piemērs: sd old new file.txt
+
+Ricerca approssimata interattiva.
+Interaktīva aptuvenā meklēšana.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+Filtrē teksta sarakstus rakstīšanas laikā. Piemērs: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+Šveices armijas nazis JSON datiem.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+Nolasa, filtrē un pārveido JSON datus no komandrindas.
+
+jq per YAML, JSON e XML.
+jq YAML, JSON un XML datiem.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+Nolasa un rediģē YAML, JSON, XML un TOML failus.
+
+Richieste web dal terminale.
+Tīmekļa pieprasījumi no termināļa.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+Draudzīgs HTTP klients: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+Lasiet Markdown terminālī.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+Rāda Markdown failus ar virsrakstiem, sarakstiem un krāsām. Piemērs: glow README.md
+
+Quanto spazio occupano le cartelle.
+Cik daudz vietas aizņem mapes.
+
+Un du più chiaro, con barre: dust sys:/home
+Uzskatāmāks du ar joslām: dust sys:/home
+
+Conta le righe di codice.
+Saskaita koda rindas.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+Projekta statistika pa valodām: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+Mūsdienīgs failu saraksts.
+
+Come ls, con colori, icone e albero: eza --tree
+Kā ls, ar krāsām, ikonām un koku: eza --tree
+
+Differenze tra file, leggibili.
+Salasāmas atšķirības starp failiem.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+Rāda atšķirības starp diviem failiem ar krāsām un izcelšanu.
+
+Esempi pratici dei comandi.
+Praktiski komandu piemēri.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+tldr lapas: īsi piemēri simtiem komandu. Piemērs: tldr tar
+
+Un editor di testo nel terminale.
+Teksta redaktors terminālī.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+Mūsdienīgs redaktors ar peles atbalstu un pazīstamiem īsinājumtaustiņiem (Ctrl+S, Ctrl+Q).
+
+Gestore di file nel terminale.
+Failu pārvaldnieks terminālī.
+
+Sfoglia le cartelle con la tastiera.
+Pārlūkojiet mapes ar tastatūru.
+
+La versione Windows di jq.
+jq Windows versija.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+Tas pats jq, kompilēts Windows: justOS to palaiž ar winrun.
+
+ripgrep compilato per Windows.
+ripgrep, kompilēts Windows.
+
+La versione Windows (MinGW) di ripgrep.
+ripgrep Windows (MinGW) versija.
+
+Registra e modifica l'audio, traccia per traccia.
+Ierakstiet un rediģējiet audio, celiņu pa celiņam.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity ieraksta no mikrofona vai skaņas kartes, griež, savieno un miksē celiņus, noņem troksni, maina ātrumu un augstumu un saglabā WAV, MP3, OGG un FLAC. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Scrivi spartiti e ascoltali.
+Rakstiet notis un klausieties tās.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore raksta partitūras jebkuram instrumentam: notis, akordus, vārdus, ģitāras tabulatūru; atskaņo tās ar savām skaņām, drukā un eksportē PDF, MusicXML un MIDI. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Converte e taglia audio e video.
+Konvertē un griež audio un video.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg konvertē gandrīz jebkuru audio un video formātu (MP4, MKV, WebM, MP3, WAV…), griež, maina izmēru un lejupielādē straumētus video. Tam nav loga: to izmanto lietotnes (piemēram, JustClip un JustConvert) un Terminālis. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Converte e ridimensiona le immagini.
+Konvertē attēlus un maina to izmēru.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick konvertē attēlus starp PNG, JPEG, WebP, GIF, TIFF un citiem formātiem, maina izmēru, pagriež un saspiež. Tam nav loga: to izmanto lietotnes (piemēram, JustClip un JustConvert) un Terminālis. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Converte i documenti tra Markdown, Word e HTML.
+Konvertē dokumentus starp Markdown, Word un HTML.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc pārveido dokumentus starp Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX un daudziem citiem formātiem. Tam nav loga: to izmanto lietotnes (piemēram, JustClip un JustConvert) un Terminālis. No Debian 13 arhīva, Debian parakstīts: Veikals lejupielādē arī vajadzīgās pakotnes un instalē tās ar dpkg.
+
+Scopri tutte le caselle senza far saltare una mina.
+Atklājiet visus lauciņus, neuzsprāgstot uz mīnas.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+Zīmējiet un gleznojiet ar peli: otas, figūras, krāsas un krāsas spainītis.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+Slavenā skaitļu mīkla: apvienojiet vienādas flīzes līdz 2048.
+
+Mangia le mele e cresci, senza morderti la coda.
+Ēdiet ābolus un augiet, neiekožot sev astē.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+Katrā rindā, kolonnā un kvadrātā skaitļi no 1 līdz 9.
+
+Il gioco del tris contro il computer.
+Krustiņi un nullītes pret datoru.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{} gribēja jums nosūtīt {}, bet nepietiek vietas
+
+Registrazione
+Ieraksta
+
+Invia al telefono
+Sūtīt uz tālruni
+
+Invio a {}
+Sūta uz {}
+
+Roma
+Roma
+
+Londra
+Londona
+
+Lisbona
+Lisabona
+
+Parigi
+Parīze
+
+Berlino
+Berlīne
+
+Zurigo
+Cīrihe
+
+Atene
+Atēnas
+
+Bucarest
+Bukareste
+
+Mosca
+Maskava
+
+Il Cairo
+Kaira
+
+Pechino
+Pekina
+
+San Paolo
+Sanpaulu
+
+parola
+vārds
+
+parole
+vārdi
+
+carattere
+rakstzīme
+
+caratteri
+rakstzīmes
+
+riga
+rinda
+
+righe
+rindas
+
+processore
+procesors
+
+processori
+procesori
+
+volta
+reize
+
+volte
+reizes
+
+brano
+dziesma
+
+brani
+dziesmas
+
+Invia a {}
+Sūtīt uz {}
+
+Invia appunti
+Sūtīt starpliktuvi
+
+Appunti inviati al telefono
+Starpliktuve nosūtīta uz tālruni
+
+gli appunti sono vuoti
+starpliktuve ir tukša
+
+testo troppo lungo
+teksts pārāk garš
+
+CONNESSI
+SAVIENOTI
+
+ABBINATI
+SAPĀROTI
+
+batteria {}% in carica
+akumulators {}%, uzlādē
+
+batteria {}%
+akumulators {}%
+
+guarda lo schermo
+skatās ekrānu
+
+elenca i comandi, o ne spiega uno
+uzskaita komandas vai izskaidro vienu
+
+elenca i file di una cartella (anche: dir)
+uzskaita mapes failus (arī: dir)
+
+cambia la cartella corrente
+maina pašreizējo mapi
+
+mostra un file di testo (anche: type)
+rāda teksta failu (arī: type)
+
+mostra i byte di un file in esadecimale
+rāda faila baitus heksadecimāli
+
+riscrive un file con un testo
+pārraksta failu ar tekstu
+
+aggiunge una riga di testo a un file
+pievieno failam teksta rindu
+
+crea una cartella (anche quelle intermedie)
+izveido mapi (arī starpmapes)
+
+elimina un file o una cartella (anche: del)
+dzēš failu vai mapi (arī: del)
+
+rinomina o sposta dentro lo stesso volume
+pārdēvē vai pārvieto tajā pašā sējumā
+
+copia un file
+kopē failu
+
+elenca i volumi montati
+uzskaita pievienotos sējumus
+
+elenca dischi e partizioni
+uzskaita diskus un nodalījumus
+
+crea un volume JustFS su un disco
+izveido diskā JustFS sējumu
+
+cerca errori in un volume
+meklē kļūdas sējumā
+
+smonta un volume (prima di togliere il disco)
+atvieno sējumu (pirms diska izņemšanas)
+
+elenca i dispositivi e i loro driver
+uzskaita ierīces un to draiverus
+
+gestisce i driver
+pārvalda draiverus
+
+mostra o cambia il layout della tastiera
+rāda vai maina tastatūras izkārtojumu
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: adapteris, ierīces, savienošana pārī
+
+quanta memoria è in uso
+cik daudz atmiņas tiek izmantots
+
+programmi e thread in esecuzione
+palaistās programmas un pavedieni
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+Linux programmas gaidošie signāli un pavedienu maskas (bez pid: programmas ar gaidošiem signāliem)
+
+termina un programma
+pārtrauc programmu
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+programmas, kas apturētas ar Ctrl+Z vai turpinātas ar bg
+
+riprende in primo piano un programma sospeso
+atsāk apturētu programmu priekšplānā
+
+fa ripartire un programma sospeso senza aspettarlo
+atsāk apturētu programmu, negaidot tās beigas
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+ko izpilda katrs procesors un programmu izraisītās TLB iztīrīšanas
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+kur kodols gaidīja slēdzenes un kur visilgāk turēja mutex
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+kur atrodas Linux programmas pavediens (bibliotēka+nobīde), paraugos; busy: četri noslogotākie
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+dažas sekundes (2): cik ilgi katrs procesors bija dīkstāvē, noslogotākie pavedieni, Linux programmu sistēmas izsaukumi
+
+le porte di messaggi con un nome, e di chi sono
+nosauktie ziņojumu porti un to īpašnieki
+
+cosa possono usare le app fuori dalla loro sandbox
+ko lietotnes drīkst izmantot ārpus smilškastes
+
+gli aggiornamenti delle app installate
+instalēto lietotņu atjauninājumi
+
+gli aggiornamenti di justOS: i due slot di sistema
+justOS atjauninājumi: divas sistēmas vietas
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+UEFI aparātprogrammatūras sāknēšanas ieraksti; next: ieraksts nākamajai palaišanai, vienreiz
+
+installa justOS su un disco di questo computer, cancellandolo
+instalē justOS šī datora diskā, to izdzēšot
+
+prova a spostare e copiare file come quando li trascini
+izmēģina failu pārvietošanu un kopēšanu kā velkot
+
+avvia un programma (basta anche: <programma>)
+palaiž programmu (der arī <program>)
+
+le linee di interrupt e gli interrupt a messaggio
+pārtraukumu līnijas un ziņojumu pārtraukumi
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+tīkla saskarnes un adreses; adrese ar roku vai no DHCP
+
+manda richieste ICMP echo
+sūta ICMP echo pieprasījumus
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fi tīkli: meklēt, savienot, aizmirst
+
+cerca l'indirizzo di un nome di host
+uzmeklē resursdatora nosaukuma adresi
+
+scarica dal web (http e https)
+lejupielādē no tīmekļa (http un https)
+
+la somma SHA-256 di un file
+faila SHA-256 summa
+
+informazioni su questo computer
+informācija par šo datoru
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+akumulators, temperatūras un aparātprogrammatūra (ACPI); sim: viltus akumulators saskarnes pārbaudei
+
+data e ora
+datums un laiks
+
+il fuso orario e l'ora dalla rete
+laika josla un laiks no tīkla
+
+da quanto tempo il computer è acceso
+cik ilgi dators ir ieslēgts
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+sistēmas žurnāls, arī no pēdējās sesijas vai avārijas; save ieraksta to USB atmiņās
+
+mostra sullo schermo i messaggi di debug
+rāda atkļūdošanas ziņojumus ekrānā
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+ieraksta žurnālā Linux programmu sistēmas izsaukumus: tikai neizdevušos, tikai dažus vai tikai viena pavediena
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+vide Linux programmām, kas tiks palaistas turpmāk
+
+scrive un testo
+izdrukā tekstu
+
+mostra una notifica sulla scrivania
+rāda paziņojumu uz darbvirsmas
+
+rallenta le animazioni della barra (per filmarle)
+palēnina joslas animācijas (lai tās filmētu)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+viltus USB atmiņa uz darbvirsmas (ekrānuzņēmumiem)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+kā trīs pirksti uz skārienpaliktņa, pārvietoti par dx un dy µm (pa labi un lejup pozitīvi); end tos paceļ
+
+mostra il testo degli appunti, o ci mette quello dato
+rāda starpliktuves tekstu vai ievieto tajā norādīto
+
+pulisce lo schermo (anche: cls)
+notīra ekrānu (arī: cls)
+
+riavvia il computer (anche: reboot)
+restartē datoru (arī: reboot)
+
+spegne il computer (anche: off)
+izslēdz datoru (arī: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+iemidzina, saglabājot atmiņas barošanu (arī: sleep): RAM (S3) vai ar ieslēgtu strāvu (s2idle); pamostas ar taustiņu, barošanas pogu vai pēc norādītajām sekundēm
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+instalē programmu no Veikala (arī: pkg); .deb tiek nodots dpkg
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debian pakotnes: instalē .deb ar vajadzīgo no Debian arhīva (kā apt) vai pakotni pēc nosaukuma; dubultklikšķis uz .deb dara to pašu ar logu
+
+rimuove un programma installato dal Negozio
+noņem no Veikala instalētu programmu
+
+riproduce un file audio
+atskaņo audio failu
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+nospēlē noti (bez vērtībām: 440 Hz 500 ms)
+
+mostra o cambia il volume
+rāda vai maina skaļumu
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+audio izvades (skaļruņi, Bluetooth austiņas): uzskaita vai izvēlas, kur sistēma atskaņo
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: tuvumā esošās ierīces, failu un tekstu sūtīšana tām, ienākošā pieņemšana vai noraidīšana
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: savienotie un sapārotie tālruņi, savienošanas kods, failu un zvanu sūtīšana tālrunim
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+datora nosaukums: rāda, maina vai pārbauda DHCP paketi, kas to sūta
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+uzzīmētie teksti, kuru trūkst saskarnes valodas katalogā (tulkojuma testam)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+pirmās palaišanas iestatīšana: cik tālu tā ir, vai atzīmē kā pabeigtu bez jautāšanas (automātiskiem testiem)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+profili (Base, Studio, Dev Kit): kādi ir un kuri izvēlēti, cik tālu ir to programmu instalēšana; pievieno vienu vai atkārto neizdevušās programmas
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+uzskaita ekrāna izšķirtspējas, pārslēdz uz kādu, maina saskarnes izmēru vai monitoru izvietojumu
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+cik kadrus saskarne uzzīmēja pēdējā sekundē; vai iestata maksimumu sekundē
+
+<disco> <etichetta>
+<disks> <etiķete>
+
+<file> <testo>
+<fails> <teksts>
+
+<host> [numero]
+<resursdators> [skaits]
+
+<nome>
+<nosaukums>
+
+<percorso>
+<ceļš>
+
+<programma> [argomenti]
+<programma> [argumenti]
+
+<testo>
+<teksts>
+
+<tid>|busy [campioni]
+<tid>|busy [paraugi]
+
+<titolo> <testo> [icona]
+<virsraksts> <teksts> [ikona]
+
+[-r] <percorso>
+[-r] <ceļš>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[NOSAUKUMS=vērtība | NOSAUKUMS=]
+
+[add <profilo> | retry]
+[add <profils> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <lietotne> <atļauja> | who <programma> | prompt <nosaukums> <atļauja>]
+
+[comando]
+[komanda]
+
+[idle | ram] [secondi] | check
+[idle | ram] [sekundes] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <disks> [--yes-erase <kods>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <fails.deb> | get [-y] <nosaukums> | update | remove <nosaukums>]
+
+[list | set <zona> | sync | test]
+[list | set <josla> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <adrese>/<prefikss> <maršrutētājs> [dns] | auto | test]
+
+[next <voce>]
+[next <ieraksts>]
+
+[nome | check]
+[nosaukums | check]
+
+[nome]
+[nosaukums]
+
+[numero]
+[skaitlis]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <fails> | ring | forget <tālrunis>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <ierīce> <fails> | text <ierīce> <teksts> | accept | decline]
+
+[percorso]
+[ceļš]
+
+[righe]
+[rindas]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <tīkls> [parole] | disconnect | forget <tīkls> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <ierīce>|on|off]
+
+[secondi]
+[sekundes]
+
+[testo]
+[teksts]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [ceļš] | eval <ceļš> [n...] | sim <procenti> [charging] | off]
+
+slow <volte> | normal
+slow <reizes> | normal
+
+usb <nome> | usb off
+usb <nosaukums> | usb off
+
+Menu Start
+Izvēlne Sākt
+
+troppi file
+pārāk daudz failu
+
+troppi processi
+pārāk daudz procesu
+
+{} ({} file)
+{} ({} faili)
+
+{} file
+{} faili
+
+nessuna risposta
+nav atbildes
+
+file cambiato
+fails mainīts
+
+niente da inviare
+nav ko sūtīt
+
+non ricevuto
+nav saņemts
+
+risposta strana
+negaidīta atbilde
+
+spazio esaurito
+nav vietas
+
+Scaricati pieno
+Lejupielādes ir pilnas
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, kompilatori (C, C++, Rust, Go, Java, Python, JavaScript un citi: compila <file> uzbūvē un palaiž) un termināļa rīki (ripgrep, fd, delta, jq). Drīzumā: nolaižamais terminālis, saskarnes inspektors, Git statuss Failu mapēs un SSH atslēgas Iestatījumos.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+justOS logotips un sistēmas informācija (arī: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+tastatūras izgaismojums, ja aparātprogrammatūra ļauj to iestatīt
+
+[livello | on | off | up | down]
+[līmenis | on | off | up | down]
+
+Widget di {}
+{} logrīks
+
+Il widget di un'app
+Lietotnes logrīks
+
+L'app non lo mostra più
+Lietotne to vairs nerāda
+
+Pacchetti Debian: {}.
+Debian pakotnes: {}.
+
+Pacchetti Debian: {} e altri {}.
+Debian pakotnes: {} un vēl {}.
+
+Pacchetti aggiornati
+Pakotnes atjauninātas
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <fails.deb> | get [-y] <nosaukums> | update | upgrade [-y] | remove <nosaukums>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+Debian pakotnes ar jaunu versiju: {}. Terminālī: deb upgrade.
+
+Cavo scollegato
+Kabelis atvienots
+
+[previous | crash] [righe] | save
+[previous | crash] [rindas] | save
+
+justOS si era bloccato
+justOS bija avarējis
+
+justOS non è stato spento
+justOS netika izslēgts
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+Iepriekšējās reizes žurnāls ir sys:/system/log/crash.log
+
+Non è un file audio che si può ascoltare
+Tas nav atskaņojams skaņas fails
+
+Questo tipo di file audio non è supportato
+Šāda veida skaņas fails netiek atbalstīts
+
+Il file audio è rovinato
+Skaņas fails ir bojāts
+
+programmi Linux sul disco di installazione: {}
+Linux programmas instalācijas diskā: {}
+
+i programmi Linux non sono aperti
+Linux programmas nav atvērtas
+
+programmi Linux: {}: {}
+Linux programmas: {}: {}
+
+Del monitor principale: gli altri usano la loro
+Galvenā monitora: pārējie izmanto savu
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+sektori pa {} baitiem: justOS jāinstalē diskos ar 512 vai 4096 baitu sektoriem
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+4096 baitu sektori: dators to var palaist tikai UEFI režīmā, bet justOS tagad palaists no BIOS
+
+justOS userà i primi {} dei {} del disco
+justOS izmantos pirmos {} no diska {}
+
+Panoramica
+Pārskats
+
+Memoria
+Atmiņa
+
+Archiviazione
+Krātuve
+
+Dispositivi
+Ierīces
+
+Aggiornamenti
+Atjauninājumi
+
+Sistema
+Sistēma
+
+Processore
+Procesors
+
+Schermo
+Displejs
+
+Grafica
+Grafika
+
+Framebuffer del firmware
+Aparātprogrammatūras kadru buferis
+
+Nessuno
+Nav
+
+Energia
+Barošana
+
+Avvio sicuro
+Drošā sāknēšana
+
+Spento
+Izslēgts
+
+Acceso da
+Darbojas
+
+  {}: {} liberi su {} ({})\n
+  {}: {} brīvi no {} ({})\n
+
+Copiate
+Nokopēts
+
+Copia le informazioni
+Kopēt informāciju
+
+Scritto da zero, in Rust · © just
+Rakstīts no nulles, Rust valodā · © just
+
+{} in tutto
+{} kopā
+
+In uso
+Aizņemts
+
+Quello che il sistema e le app tengono.
+To, ko tur sistēma un lietotnes.
+
+Cache dei dischi
+Diska kešatmiņa
+
+File letti di recente: si libera da sola quando serve.
+Nesen lasītie faili: atbrīvojas paši, kad vajag.
+
+Libera
+Brīva
+
+Pronta per le app.
+Gatava lietotnēm.
+
+{} volumi · {} liberi su {}
+{} sējumi · {} brīvi no {}
+
+{} liberi su {}{}
+{} brīvi no {}{}
+
+In memoria: si svuota allo spegnimento
+Atmiņā: iztukšojas, izslēdzot datoru
+
+{} dispositivi, tutti con un driver
+{} ierīces, visām ir draiveris
+
+Tutti
+Visas
+
+Senza driver
+Bez draivera
+
+Tutti hanno un driver
+Visām ir draiveris
+
+Ogni dispositivo di questo computer funziona con justOS.
+Visas šī datora ierīces darbojas ar justOS.
+
+Classe
+Klase
+
+Revisione
+Pārskatījums
+
+Nessun driver per questo dispositivo.
+Šai ierīcei nav draivera.
+
+gestito dal sistema
+pārvalda sistēma
+
+Non ancora controllato
+Vēl nav pārbaudīts
+
+Cerca se c'è una versione nuova di justOS.
+Pārbaudiet, vai ir jauna justOS versija.
+
+justOS è aggiornato
+justOS ir atjaunināts
+
+La {} è l'ultima versione.
+Versija {} ir jaunākā.
+
+C'è una versione nuova
+Pieejama jauna versija
+
+justOS {} è pronto da installare.
+justOS {} ir gatavs instalēšanai.
+
+justOS {} è nelle release su GitHub.
+justOS {} ir GitHub laidienos.
+
+Scarico
+Lejupielādē
+
+justOS {}: {} di {} ({}%)
+justOS {}: {} no {} ({}%)
+
+Installo
+Instalē
+
+Scrivo justOS {} accanto a questo sistema… {}%
+Raksta justOS {} blakus šai sistēmai… {}%
+
+Pronto al riavvio
+Gatavs restartēšanai
+
+justOS {} parte al prossimo riavvio.
+justOS {} sāksies pēc nākamās restartēšanas.
+
+Non riuscito
+Neizdevās
+
+Riavvia ora
+Restartēt tagad
+
+Cerca aggiornamenti
+Meklēt atjauninājumus
+
+Annulla
+Atcelt
+
+Passa a
+Pārslēgties uz
+
+Torna a
+Atgriezties uz
+
+Le due copie di justOS
+Divas justOS kopijas
+
+ (in prova: se non parte, si torna indietro)
+ (izmēģinājumā: ja nepalaižas, atgriežas atpakaļ)
+
+L'altra
+Otra
+
+Al riavvio
+Pēc restartēšanas
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+Atjauninājums tiek ierakstīts otrā kopijā: izmantotā paliek nemainīta.
+
+Modifica
+Rediģēt
+
+Vista
+Skats
+
+Info sistema
+Par šo datoru
+
+Associa solo se il dispositivo mostra lo stesso codice.
+Savienojiet pārī tikai tad, ja ierīce rāda to pašu kodu.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+Ierakstiet kodu ierīcē un tur nospiediet Enter. Šis logs aizvērsies pats.
+
+Scrivi il codice che mostra il dispositivo.
+Ievadiet kodu, ko rāda ierīce.
+
+Associa
+Savienot pārī
+
+Errore
+Kļūda
+
+Troppo grande
+Pārāk liels
+
+Non si divide per zero
+Nevar dalīt ar nulli
+
+Solo interi da 0 a 40
+Tikai veseli skaitļi no 0 līdz 40
+
+Base
+Pamata
+
+Scientifica
+Zinātniskais
+
+Cronologia
+Vēsture
+
+un clic riprende il risultato.
+noklikšķiniet, lai izmantotu rezultātu.
+
+Cancella la cronologia
+Notīrīt vēsturi
+
+Calcolatrice
+Kalkulators
+
+Copia il risultato
+Kopēt rezultātu
+
+Incolla
+Ielīmēt
+
+Cancella
+Notīrīt
+
+Lunedì
+Pirmdiena
+
+Martedì
+Otrdiena
+
+Mercoledì
+Trešdiena
+
+Giovedì
+Ceturtdiena
+
+Venerdì
+Piektdiena
+
+Sabato
+Sestdiena
+
+Domenica
+Svētdiena
+
+Blu
+Zila
+
+Verde
+Zaļa
+
+Arancio
+Oranža
+
+Viola
+Violeta
+
+Rosso
+Sarkana
+
+Giallo
+Dzeltena
+
+Tutto il giorno
+Visu dienu
+
+Capodanno
+Jaungada diena
+
+Epifania
+Zvaigznes diena
+
+Festa della Liberazione
+Atbrīvošanas diena
+
+Festa del Lavoro
+Darba svētki
+
+Festa della Repubblica
+Republikas diena
+
+Ferragosto
+Vissvētās Jaunavas debesīs uzņemšana
+
+Ognissanti
+Visu svēto diena
+
+Immacolata
+Vissvētākās Jaunavas bezvainīgā ieņemšana
+
+Natale
+Ziemassvētki
+
+Pasqua
+Lieldienas
+
+Lunedì dell'Angelo
+Otrās Lieldienas
+
+Oggi
+Šodien
+
+Domani
+Rīt
+
+Scrivi un titolo
+Ievadiet nosaukumu
+
+L'ora d'inizio non va (es. 9:30)
+Sākuma laiks nav derīgs (piem., 9:30)
+
+Nessun evento
+Nav notikumu
+
+Invio per aggiungerne uno
+Enter, lai pievienotu
+
+Nuovo evento
+Jauns notikums
+
+Mese
+Mēnesis
+
+Settimana
+Nedēļa
+
+Modifica evento
+Rediģēt notikumu
+
+Titolo
+Nosaukums
+
+Giorno
+Diena
+
+A un'ora
+Noteiktā laikā
+
+Dura tutto il giorno, senza un orario.
+Ilgst visu dienu, bez laika.
+
+Dalle
+No
+
+Colore
+Krāsa
+
+Elimina
+Dzēst
+
+Salva
+Saglabāt
+
+Evento
+Notikums
+
+Vai a oggi
+Doties uz šodienu
+
+Calendario
+Kalendārs
+
+Fotocamera
+Kamera
+
+Non salvata: {}
+Nav saglabāts: {}
+
+Usare la fotocamera?
+Vai izmantot kameru?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+Kamera to izmanto tikai, kamēr ir atvērts tās logs.
+
+Consenti
+Atļaut
+
+Non consentire
+Neatļaut
+
+La fotocamera non è consentita
+Kamera nav atļauta
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+To var mainīt sadaļā Iestatījumi › Privātums › Kamera.
+
+Nessuna fotocamera trovata
+Kamera nav atrasta
+
+La fotocamera si sta avviando…
+Kamera tiek palaista…
+
+Collega una webcam USB: si accende da sola.
+Pievienojiet USB tīmekļa kameru: tā ieslēgsies pati.
+
+Sono le {}.
+Pulkstenis ir {}.
+
+Sveglia
+Modinātājs
+
+Ora del mondo
+Pasaules pulkstenis
+
+Sveglie
+Modinātāji
+
+Cronometro
+Hronometrs
+
+Timer
+Taimeris
+
+lunedì
+pirmdiena
+
+martedì
+otrdiena
+
+mercoledì
+trešdiena
+
+giovedì
+ceturtdiena
+
+venerdì
+piektdiena
+
+sabato
+sestdiena
+
+domenica
+svētdiena
+
+Una volta
+Vienreiz
+
+Ogni giorno
+Katru dienu
+
+Giorni feriali
+Darbdienās
+
+Fine settimana
+Nedēļas nogalēs
+
+tra meno di un minuto
+pēc mazāk nekā minūtes
+
+Il tempo è scaduto.
+Laiks ir beidzies.
+
+Nessuna città
+Nav pilsētu
+
+1 città
+1 pilsēta
+
+{} città
+Pilsētas: {}
+
+Aggiungi una città con il tasto + (o Ctrl+N).
+Pievienojiet pilsētu ar pogu + (vai Ctrl+N).
+
+Ieri
+Vakar
+
+Aggiungi una città
+Pievienot pilsētu
+
+Cerca una città
+Meklēt pilsētu
+
+Nessuna città trovata
+Pilsētas nav atrastas
+
+La prossima suona alle {}, {}
+Nākamais zvanīs {}, {}
+
+Nessuna sveglia
+Nav modinātāju
+
+Nessuna sveglia attiva
+Nav ieslēgtu modinātāju
+
+Aggiungine una con il tasto + (o Ctrl+N).
+Pievienojiet ar pogu + (vai Ctrl+N).
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+Modinātāji zvana, kamēr Pulkstenis ir atvērts, arī minimizēts.
+
+Modifica sveglia
+Rediģēt modinātāju
+
+Nuova sveglia
+Jauns modinātājs
+
+Ora non valida
+Nederīgs laiks
+
+Ora
+Laiks
+
+Nome
+Nosaukums
+
+Ripeti
+Atkārtot
+
+Ferma
+Apturēt
+
+In corso
+Darbojas
+
+Premi Spazio per partire
+Nospiediet Atstarpe, lai sāktu
+
+Fermo
+Apturēts
+
+Giro
+Aplis
+
+Azzera
+Atiestatīt
+
+Stop
+Apturēt
+
+Avvia
+Sākt
+
+Tempo del giro
+Apļa laiks
+
+Totale
+Kopā
+
+Il tempo è scaduto
+Laiks ir beidzies
+
+In pausa
+Pauzēts
+
+Pausa
+Pauze
+
+Riprendi
+Turpināt
+
+Non valido: prova 7:30 o 90
+Nederīgs: mēģiniet 7:30 vai 90
+
+File
+Fails
+
+Aggiungi una città o una sveglia
+Pievienot pilsētu vai modinātāju
+
+Orologio
+Pulkstenis
+
+Spento: i telefoni non trovano questo computer
+Izslēgts: tālruņi nevar atrast šo datoru
+
+Codice per abbinare {}
+Kods {} savienošanai pārī
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Atveriet JustOS Link tālrunī tajā pašā Wi-Fi tīklā un pieskarieties šim datoram.
+
+Accendi Link per collegare un telefono.
+Ieslēdziet Link, lai piesaistītu tālruni.
+
+ · guarda lo schermo
+ · skatieties ekrānu
+
+Invia file
+Sūtīt failu
+
+Squilla
+Zvanīt
+
+{} {} · {} di {}
+{} {} · {} no {}
+
+Invio
+Sūta
+
+Ricezione
+Saņem
+
+Dimentica
+Aizmirst
+
+L'app per Android: justos.dev/link
+Android lietotne: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+Pārlūkā: http://{}:{} · lietotne: justos.dev/link
+
+telefono non connesso
+tālrunis nav savienots
+
+percorso non valido
+nederīgs ceļš
+
+file non trovato
+fails nav atrasts
+
+{} è connesso
+{} ir savienots
+
+Codice per {}: {}
+Kods {}: {}
+
+{} non inviato
+{} nav nosūtīts
+
+{} non trovato
+{} nav atrasts
+
+ci mette troppo
+tas aizņem pārāk ilgi
+
+non riesco a preparare la cartella di lavoro
+nevar sagatavot darba mapi
+
+dpkg non c'è in questo sistema
+šajā sistēmā nav dpkg
+
+dpkg non parte: {}
+dpkg nepalaižas: {}
+
+{}: non è una cartella dello store
+{}: nav veikala mape
+
+non riesco a estrarre l'archivio: {}
+nevar atspiest arhīvu: {}
+
+non riesco a togliere {}: {}
+nevar noņemt {}: {}
+
+Non riesco a leggere il pacchetto: {}.
+Nevar nolasīt pakotni: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+Fails nav derīga Debian pakotne vai ir bojāts.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+Šī pakotne ir 32 bitu programmām (i386): justOS instalē tikai amd64 vai “all” pakotnes.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+Šī pakotne ir cita veida procesoram ({}): justOS instalē tikai amd64 vai “all” pakotnes.
+
+nome di pacchetto non valido
+nederīgs pakotnes nosaukums
+
+«{}» fa parte del sistema: non si toglie
+“{}” ir daļa no sistēmas: to nevar noņemt
+
+«{}» non è installato
+“{}” nav instalēts
+
+un'altra installazione è in corso
+notiek cita instalēšana
+
+dpkg è finito con {}: {}
+dpkg beidza darbu ar {}: {}
+
+Si scarica dall'archivio di Debian: {}
+Lejupielādē no Debian arhīva: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+Vajag vēl 1 pakotni, jālejupielādē {}
+
+Servono anche {} pacchetti, {} da scaricare
+Vajag vēl pakotnes: {}, jālejupielādē {}
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+Tiešraides kompaktdiskā nepietiek vietas (vajag apmēram {} brīvas): instalējiet justOS diskā, lai pievienotu programmas.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+Nepietiek vietas: vajag apmēram {} brīvas.
+
+«{}» è già installato, nella versione più recente ({})
+“{}” jau ir instalēts, jaunākajā versijā ({})
+
+non riesco a creare la cartella dei pacchetti
+nevar izveidot pakotņu mapi
+
+Scarico {} ({} di {})…
+Lejupielādē {} ({} no {})…
+
+Non riesco ad avviare l'installazione: {}.
+Nevar sākt instalēšanu: {}.
+
+Copio i file…
+Kopē failus…
+
+Un'altra installazione è in corso: aspetta che finisca.
+Notiek cita instalēšana: pagaidiet, līdz tā beigsies.
+
+Lo scaricamento non è riuscito: {}.
+Lejupielāde neizdevās: {}.
+
+«{}» non risulta installato dopo dpkg.
+“{}” pēc dpkg neparādās kā instalēts.
+
+Fatto
+Gatavs
+
+non trovo il file
+nevar atrast failu
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+nevar nokopēt pakotni sistēmā (nav vietas?)
+
+Scarico l'indice di {}: {} di {}
+Lejupielādē {} indeksu: {} no {}
+
+Leggo l'indice dei pacchetti…
+Nolasa pakotņu indeksu…
+
+un altro pacchetto
+cita pakotne
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+Šīs pakotnes fails ({}) jau pieder “{}”: tas netiks pārrakstīts.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+Nevar instalēt: atkarīga no {}, kas neder šai sistēmai.
+
+Non va d'accordo con «{}», che è già installato.
+Ir konflikts ar “{}”, kas jau ir instalēts.
+
+Lo spazio è finito durante l'installazione.
+Instalēšanas laikā beidzās vieta.
+
+Il pacchetto è per un altro tipo di processore.
+Pakotne ir cita veida procesoram.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+Instalēšanas solis (pakotnes skripts) neizdevās.
+
+L'installazione non è riuscita.
+Instalēšana neizdevās.
+
+«{}» è installato
+“{}” ir instalēts
+
+Lo trovi nel launcher.
+To atradīsiet palaidējā.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+Tam nav loga: izmantojiet to no Termināļa ar komandu “{}”.
+
+Non ha una finestra né un comando da avviare.
+Tam nav ne loga, ne palaišanas komandas.
+
+«{}» è installato: lo trovi nel launcher.
+“{}” ir instalēts: to atradīsiet palaidējā.
+
+«{}» è installato. {}
+“{}” ir instalēts. {}
+
+Reinstalla
+Pārinstalēt
+
+Aggiorna
+Atjaunināt
+
+Installa
+Instalēt
+
+Chiudi
+Aizvērt
+
+Apri
+Atvērt
+
+È già installato, nella stessa versione.
+Jau ir instalēta tā pati versija.
+
+Ora c'è la versione {}: verrà sostituita.
+Pašlaik ir versija {}: tā tiks aizstāta.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+No Debian arhīva: parakstīts indekss, pārbaudīti faili.
+
+Installazione di «{}»
+“{}” instalēšana
+
+Installazione
+Instalēšana
+
+Leggo il pacchetto…
+Nolasa pakotni…
+
+Cerco quello che gli serve…
+Meklē, kas tai vajadzīgs…
+
+«{}» non si installa
+“{}” nevar instalēt
+
+Non posso aprire il pacchetto
+Nevar atvērt pakotni
+
+Un momento.
+Mirkli.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+Trūkst dažu vajadzīgo pakotņu: meklē tās Debian arhīvā.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+{} indeksam nav derīga paraksta no tā atslēgas: netiek izmantots
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+{} indeksam nav derīga Debian paraksta: netiek izmantots
+
+l'indice di {} non è firmato: non lo uso
+{} indekss nav parakstīts: netiek izmantots
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+{} indeksa derīgums beidzies (vai pulkstenis steidzas)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+{} pakotņu indekss neatbilst parakstītajam
+
+l'indice di {} è danneggiato
+{} indekss ir bojāts
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+trūkst Debian arhīva atslēgu (debian-archive-keyring): nevar pārbaudīt lejupielādēto
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+“{}” vajag “{}”, kura nav ne sistēmā, ne Debian arhīvā.
+
+, che è installato
+, kas ir instalēts
+
+non va d'accordo con
+ir konfliktā ar
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+“{}” {} “{}”{}: pakotnes netiks noņemtas, lai atbrīvotu tam vietu.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+Vajadzētu jaunāku “{}” versiju, bet “{}” vajag instalēto ({}).
+
+«{}» è per un altro tipo di processore ({}).
+“{}” ir cita veida procesoram ({}).
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+“{}” ir virtuāla pakotne: to nodrošina vairākas pakotnes, izvēlieties vienu
+
+«{}» non c'è nell'archivio di Debian
+“{}” nav Debian arhīvā
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+indeksā nav SHA-256 summas priekš “{}”: netiek lejupielādēts
+
+«{}» scaricato non corrisponde all'indice firmato
+lejupielādētais “{}” neatbilst parakstītajam indeksam
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+nevar saglabāt lejupielādētās pakotnes (nav vietas?)
+
+Immagini
+Attēli
+
+Anteprima
+Priekšskatījums
+
+Pagine web
+Tīmekļa lapas
+
+Editor di testo
+Teksta redaktors
+
+Apri con Anteprima
+Atvērt ar Priekšskatījumu
+
+Apri con Paint
+Atvērt ar Paint
+
+Apri con Editor di testo
+Atvērt ar Teksta redaktoru
+
+Virtuale
+Virtuāls
+
+Nessuna
+Neviena
+
+Gestione disco
+Disku pārvaldība
+
+Dischi
+Diski
+
+Nessun disco
+Nav disku
+
+{} · {} · liberi {} su {}
+{} · {} · {} brīvi no {}
+
+Espelli
+Izgrūst
+
+Sconosciuta
+Nezināma
+
+{} · non montata
+{} · nav pievienots
+
+{}: non espulso ({})
+{}: nav izgrūsts ({})
+
+Faccine
+Smaidiņi
+
+Persone
+Cilvēki
+
+Cuori
+Sirdis
+
+Natura
+Daba
+
+Cibo
+Ēdiens
+
+Attività
+Aktivitātes
+
+Viaggi
+Ceļojumi
+
+Oggetti
+Priekšmeti
+
+Simboli
+Simboli
+
+Le emoji che scegli compaiono qui
+Šeit parādīsies jūsu izvēlētās emocijzīmes
+
+Niente negli appunti
+Starpliktuvē nekā nav
+
+Quello che copi resta qui finché non spegni
+Kopētais paliek šeit, līdz izslēdzat datoru
+
+Emoji e appunti
+Emocijzīmes un starpliktuve
+
+Appunti
+Starpliktuve
+
+Cancella tutto
+Notīrīt visu
+
+Home
+Mājas
+
+Scrivania
+Darbvirsma
+
+Documenti
+Dokumenti
+
+Scaricati
+Lejupielādes
+
+Musica
+Mūzika
+
+Video
+Video
+
+Cestino
+Atkritne
+
+Immagine
+Attēls
+
+Documento di testo
+Teksta dokuments
+
+Archivio
+Arhīvs
+
+Codice sorgente
+Pirmkods
+
+Applicazione
+Lietojumprogramma
+
+Cartella
+Mape
+
+Non si può spostare nel Cestino: {}
+Nevar pārvietot uz atkritni: {}
+
+Non si può eliminare: {}
+Nevar izdzēst: {}
+
+Nuova cartella
+Jauna mape
+
+Nuova cartella {}
+Jauna mape {}
+
+Non si può creare: {}
+Nevar izveidot: {}
+
+Il file è vuoto
+Fails ir tukšs
+
+Ovunque
+Visur
+
+Nessun risultato
+Nav rezultātu
+
+Cerca nei file
+Meklēt failos
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+Pēc nosaukuma, arī pēc iniciāļiem vai ar pārrakstīšanās kļūdu. Pēdiņās — precīzi vārdi. Teksta failus arī pēc satura.
+
+Nulla si chiama così o lo dice, in nessun disco.
+Nevienā diskā nekas tā nesaucas un to nesatur.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+Mapē “{}” nekas tā nesaucas un to nesatur. Mēģiniet meklēt Visur.
+
+Progetti
+Projekti
+
+Nuova scheda
+Jauna cilne
+
+Chiudi la scheda
+Aizvērt cilni
+
+Rinomina
+Pārdēvēt
+
+Sposta nel cestino
+Pārvietot uz atkritni
+
+Seleziona tutto
+Atlasīt visu
+
+Cerca
+Meklēt
+
+Vai
+Doties
+
+Cartella superiore
+Vecākmape
+
+Scheda successiva
+Nākamā cilne
+
+Risorse
+Vietas
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+Izdzēstais paliek šeit, līdz iztukšojat atkritni.
+
+Il cestino è vuoto
+Atkritne ir tukša
+
+Trascina qui i file da copiare.
+Velciet failus šurp, lai tos kopētu.
+
+La cartella è vuota
+Mape ir tukša
+
+Elimina definitivamente
+Dzēst neatgriezeniski
+
+Sposta nel Cestino
+Pārvietot uz atkritni
+
+Apri in una nuova scheda
+Atvērt jaunā cilnē
+
+Mostra nella cartella
+Rādīt mapē
+
+Svuota il Cestino
+Iztukšot atkritni
+
+Tutti i tipi
+Visi veidi
+
+Cartelle
+Mapes
+
+Archivi
+Arhīvi
+
+Codice
+Kods
+
+Processi
+Procesi
+
+Rete
+Tīkls
+
+Disco
+Disks
+
+App
+Lietotnes
+
+Programmi
+Programmas
+
+Termina
+Beigt
+
+ (nel dock)
+ (dokjoslā)
+
+Niente si chiama «{}».
+Nekas nesaucas “{}”.
+
+Nessun processo
+Nav procesu
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · atmiņa {} no {} · tīkls {}/s · disks {}/s · darbojas {} h {} min
+
+Utilizzo
+Noslodze
+
+Del sistema
+Sistēma
+
+Cambi di contesto
+Konteksta pārslēgšanas
+
+Dei programmi
+Programmas
+
+Di justOS
+justOS
+
+Ne usa di più
+Izmanto visvairāk
+
+Nessuna scheda di rete
+Nav tīkla adapteru
+
+1 scheda di rete
+1 tīkla adapteris
+
+{} schede di rete
+Tīkla adapteri: {}
+
+Ricevuti
+Saņemts
+
+Inviati
+Nosūtīts
+
+Stato
+Statuss
+
+Connessa
+Savienots
+
+Non connessa
+Nav savienots
+
+Indirizzo fisico
+Fiziskā adrese
+
+Letti
+Nolasīts
+
+Scritti
+Ierakstīts
+
+Lettura
+Nolasīšana
+
+Scrittura
+Ierakstīšana
+
+Cache
+Kešatmiņa
+
+Spazio in tutto
+Kopējā vieta
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+Programma tiek aizvērta uzreiz: viss nesaglabātais tiks zaudēts.
+
+Processo
+Process
+
+Passa all'app
+Pārslēgties uz lietotni
+
+Chiudi la finestra
+Aizvērt logu
+
+Termina il programma
+Beigt programmu
+
+Nascondi i thread
+Paslēpt pavedienus
+
+Mostra i thread
+Rādīt pavedienus
+
+La mia musica
+Mana mūzika
+
+Suoni di justOS
+justOS skaņas
+
+Tutti i brani
+Visas dziesmas
+
+Preferiti
+Izlase
+
+Nessuna scheda audio: collegane una per ascoltare
+Nav skaņas kartes: pievienojiet, lai klausītos
+
+Libreria
+Bibliotēka
+
+In riproduzione
+Pašlaik skan
+
+Riproduci
+Atskaņot
+
+Casuale
+Jaukt
+
+Cerca un brano
+Meklēt dziesmu
+
+Nessun brano
+Nav dziesmu
+
+Nessun preferito
+Nav izlases dziesmu
+
+Premi il cuore accanto a un brano (o L).
+Nospiediet sirsniņu pie dziesmas (vai L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+Ievietojiet savus MP3, FLAC vai WAV failus mapē Mūzika.
+
+Scegli un brano
+Izvēlieties dziesmu
+
+Controlli
+Vadīklas
+
+Riproduci o metti in pausa
+Atskaņot vai pauzēt
+
+Brano successivo
+Nākamā dziesma
+
+Brano precedente
+Iepriekšējā dziesma
+
+Avanti di 10 secondi
+Uz priekšu 10 sekundes
+
+Indietro di 10 secondi
+Atpakaļ 10 sekundes
+
+Alza il volume
+Palielināt skaļumu
+
+Abbassa il volume
+Samazināt skaļumu
+
+Brano
+Dziesma
+
+Aggiungi ai preferiti
+Pievienot izlasei
+
+Nuova nota
+Jauna piezīme
+
+Nessun altro testo
+Nav cita teksta
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+Laipni lūdzam Piezīmēs\n\nRakstiet šeit savas idejas: pirmā rinda kļūst par virsrakstu, un viss saglabājas pats.\n\nDaži īsinājumtaustiņi:\n• Ctrl+N jauna piezīme\n• Ctrl+F meklēt visās piezīmēs\n• Ctrl+L izveido sarakstu ar aizzīmēm\n• Ctrl+P piesprauž piezīmi augšpusē\n
+
+Scrivi una nota…
+Rakstiet piezīmi…
+
+Fissate
+Piespraustās
+
+Prima
+Agrāk
+
+Nota
+Piezīme
+
+Cerca nelle note
+Meklēt piezīmēs
+
+Nessuna nota
+Nav piezīmju
+
+Premi Nuova nota per cominciare.
+Nospiediet Jauna piezīme, lai sāktu.
+
+Nessuna nota aperta
+Nav atvērtas piezīmes
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+Izvēlieties kādu pa kreisi vai vienkārši rakstiet: piezīme tiek izveidota pati.
+
+Nota fissata
+Piesprausta piezīme
+
+Ultima modifica
+Pēdējoreiz rediģēta
+
+Salvata
+Saglabāta
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+Piezīme nonāk atkritnē: no turienes to vēl var atjaunot.
+
+Fissa in alto
+Piespraust augšpusē
+
+Elimina la nota
+Dzēst piezīmi
+
+Taglia
+Izgriezt
+
+Copia
+Kopēt
+
+Elenco puntato
+Saraksts ar aizzīmēm
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+Zīmulis
+
+Pennello
+Ota
+
+Evidenziatore
+Marķieris
+
+Gomma
+Dzēšgumija
+
+Riempimento
+Aizpildīšana
+
+Linea
+Līnija
+
+Rettangolo
+Taisnstūris
+
+Ellisse
+Elipse
+
+Contagocce
+Pipete
+
+Impossibile aprire l'immagine
+Nevar atvērt attēlu
+
+Non salvato: {}
+Nav saglabāts: {}
+
+Senza titolo
+Bez nosaukuma
+
+Nuovo
+Jauns
+
+Apri…
+Atvērt…
+
+Salva con nome…
+Saglabāt kā…
+
+Tutte le foto
+Visi fotoattēli
+
+Preferite
+Izlase
+
+Le mie immagini
+Mani attēli
+
+Sfondi
+Fona attēli
+
+È lo sfondo ora
+Tagad tas ir fons
+
+Sfondo
+Fons
+
+Piccole
+Mazi
+
+Medie
+Vidēji
+
+Grandi
+Lieli
+
+Nessuna preferita
+Nav izlases attēlu
+
+Apri una foto e premi il cuore (o F).
+Atveriet fotoattēlu un nospiediet sirsniņu (vai F).
+
+Nessuno sfondo
+Nav fona attēlu
+
+Gli sfondi di sistema non ci sono.
+Trūkst sistēmas fona attēlu.
+
+Nessuna foto
+Nav fotoattēlu
+
+{} di {}
+{} no {}
+
+Immagine non leggibile
+Nelasāms attēls
+
+Il file è rovinato o è troppo grande.
+Fails ir bojāts vai pārāk liels.
+
+Tipo
+Veids
+
+Pixel
+Pikseļi
+
+Dimensione
+Lielums
+
+Modificata
+Mainīts
+
+Dove
+Atrašanās vieta
+
+Dettagli
+Informācija
+
+Miniature più grandi
+Lielāki sīktēli
+
+Miniature più piccole
+Mazāki sīktēli
+
+Aggiungi alle preferite
+Pievienot izlasei
+
+Informazioni
+Informācija
+
+Chiudi la foto
+Aizvērt fotoattēlu
+
+Salva come
+Saglabāt kā
+
+Nome del file
+Faila nosaukums
+
+Nessun file
+Nav failu
+
+{}: salva
+{}: saglabāt
+
+{}: apri
+{}: atvērt
+
+Mai
+Nekad
+
+Auto
+Auto
+
+Automatica
+Automātiska
+
+Non riuscito: {}
+Neizdevās: {}
+
+Il tuo nome
+Jūsu vārds
+
+Nome del dispositivo
+Ierīces nosaukums
+
+Configurazione iniziale
+Sākotnējā iestatīšana
+
+Risoluzione
+Izšķirtspēja
+
+Fuso orario
+Laika josla
+
+Indirizzo automatico
+Automātiskā adrese
+
+Disposizione
+Izvietojums
+
+Duplica
+Dublēt
+
+Dimensione interfaccia
+Saskarnes izmērs
+
+Disposizione dei tasti
+Tastatūras izkārtojums
+
+Generale
+Vispārīgi
+
+Aspetto
+Izskats
+
+Suono
+Skaņa
+
+Tastiera
+Tastatūra
+
+Data e ora
+Datums un laiks
+
+Blocco e password
+Bloķēšana un parole
+
+Accessibilità
+Pieejamība
+
+App predefinite
+Noklusējuma lietotnes
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+Bezvadu tastatūras un peles. Meklējiet ierīci, kad tā ir savienošanas režīmā (parasti turot pogu).
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+Lietotnēm nav atļauju, kamēr tās neesat devis: kad pirmoreiz vajag, tās jums pajautā. Šeit varat mainīt lēmumu.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+Laiks pats paliek precīzs, kad ir tīkls, arī mainoties vasaras laikam.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+Lai labāk redzētu ekrānu un izmantotu justOS bez fiziskas tastatūras.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+Atjauninājums tiek ierakstīts otrā justOS kopijā: izmantotā paliek nemainīta līdz restartēšanai, un, ja jaunā nepalaižas, sistēma pati atgriežas atpakaļ.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+Lietotne, kas ar dubultklikšķi atver katru failu veidu. Tikai šoreiz: lietotnē Faili labais klikšķis › Atvērt ar.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+Tīklu, kuriem pievienojaties, paroles paliek šajā datorā, kur lietotnes tām netiek klāt. Bez savienojuma justOS pats pievienojas stiprākajam zināmajam tīklam.
+
+Collega
+Savienot
+
+Scollega
+Atvienot
+
+Neutro
+Neitrāls
+
+Turchese
+Tirkīza
+
+Arancione
+Oranža
+
+Rosa
+Rozā
+
+Consentito
+Atļauts
+
+Negato una volta: lo chiederà ancora una volta
+Vienreiz noraidīts: pajautās vēl vienreiz
+
+Negato
+Noraidīts
+
+Non ancora chiesto: lo chiederà quando serve
+Vēl nav jautāts: pajautās, kad vajadzēs
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+Ja šim datoram tāds ir, justOS vēl nav tā draivera.
+
+{} a {} · in attesa di un indirizzo
+{} uz {} · gaida adresi
+
+Ricerca delle reti…
+Meklē tīklus…
+
+Rete conosciuta
+Zināms tīkls
+
+Dal router: {}/{}
+No maršrutētāja: {}/{}
+
+Lo chiede al router appena c'è la rete
+Pieprasa maršrutētājam, tiklīdz ir tīkls
+
+Scritto a mano qui sotto
+Ievadīts ar roku zemāk
+
+Con il prefisso: 192.168.1.50/24
+Ar prefiksu: 192.168.1.50/24
+
+Il router della rete
+Tīkla maršrutētājs
+
+Vuoto: il router
+Tukšs: maršrutētājs
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+Nederīga adrese: piemēram, 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+Neatbilst ievadītajai adresei
+
+Indirizzo salvato
+Adrese saglabāta
+
+Come ti saluta justOS
+Kā justOS jūs sveicina
+
+La rifai al prossimo avvio
+Palaist vēlreiz nākamajā palaišanā
+
+Versione
+Versija
+
+Tema
+Motīvs
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+Logi, dokjosla un josla. Automātiski: gaišs no 7.00 līdz 19.00
+
+Colore d'accento
+Izcēluma krāsa
+
+Pulsanti, interruttori e ciò che è selezionato
+Pogas, slēdži un atlasītais
+
+Barra
+Josla
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+Paslēpjas: pavirzās malā zem loga; atgriežas, kad rādītājs ir apakšā
+
+Dietro le finestre e nella schermata di blocco
+Aiz logiem un bloķēšanas ekrānā
+
+Scelta dal firmware: nessun driver video la può cambiare.
+Izvēlējusies aparātprogrammatūra: neviens video draiveris to nevar mainīt.
+
+Testo e finestre più grandi
+Lielāks teksts un logi
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125% vajag vismaz 1000 × 750 ekrānu
+
+Fluidità
+Plūdenums
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+Maksimālais kadru skaits sekundē (Automātiski: {} Hz)
+
+Tutti mostrano la stessa scrivania
+Visos ir viena darbvirsma
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+Pieskarieties monitoram, lai to padarītu par galveno: tur ir pulkstenis un dokjosla
+
+Il monitor a sinistra passa a destra
+Kreisais monitors pāriet pa labi
+
+Tutti i monitor mostrano la stessa cosa
+Visos monitoros redzams viens un tas pats
+
+Volume
+Skaļums
+
+Suono di prova
+Skaņas pārbaude
+
+Un breve tono al volume scelto
+Īss signāls izvēlētajā skaļumā
+
+Suono all'avvio
+Palaišanas skaņa
+
+Quando compare la scrivania
+Kad parādās darbvirsma
+
+Scheda audio
+Skaņas karte
+
+Volume e suoni compaiono quando ce n'è una.
+Skaļums un skaņas parādās, kad tāda ir.
+
+Questa foto non si può modificare
+Šo fotoattēlu nevar rediģēt
+
+Gli sfondi di sistema non si eliminano
+Sistēmas fona attēlus nevar dzēst
+
+Nel Cestino
+Pārvietots uz atkritni
+
+Copia salvata
+Kopija saglabāta
+
+Libero
+Brīvi
+
+Luce
+Gaisma
+
+Contrasto
+Kontrasts
+
+Calore
+Siltums
+
+Salva una copia
+Saglabāt kopiju
+
+manca la memoria
+nepietiek atmiņas
+
+Manca la memoria
+Nepietiek atmiņas
+
+Ruota e specchia
+Pagriezt un apmest
+
+Ritaglia
+Apgriezt
+
+Ripristina
+Atiestatīt
+
+la foto non si legge
+fotoattēlu nevar nolasīt
+
+la foto è cambiata nel frattempo
+fotoattēls pa šo laiku ir mainījies
+
+modificata
+rediģēts
+
+Riduci movimento
+Samazināt kustības
+
+Finestre e barra cambiano subito, senza animazioni
+Logi un josla mainās uzreiz, bez animācijām
+
+Contrasto elevato
+Augsts kontrasts
+
+Finestre opache, testo e bordi più netti
+Necaurspīdīgi logi, asāks teksts un malas
+
+Segue il puntatore. Anche con Just + e Just -
+Seko rādītājam. Arī ar Just + un Just -
+
+Scrivi con il mouse o con il tocco
+Rakstiet ar peli vai pieskārienu
+
+Cerca se c'è una versione nuova di justOS
+Pārbaudīt, vai ir jauna justOS versija
+
+Chiedo l'ultima versione
+Pieprasa jaunāko versiju
+
+La {} è l'ultima versione
+Versija {} ir jaunākā
+
+justOS {} è pronto da installare
+justOS {} ir gatavs instalēšanai
+
+justOS {} è nelle release su GitHub
+justOS {} ir GitHub laidienos
+
+{}%, accanto a questo sistema
+{}%, blakus šai sistēmai
+
+justOS {} parte al prossimo riavvio
+justOS {} sāksies nākamajā restartēšanā
+
+Le app del Negozio sono aggiornate
+Veikala lietotnes ir atjauninātas
+
+1 app da aggiornare
+1 atjaunināma lietotne
+
+{} app da aggiornare
+Atjaunināmas lietotnes: {}
+
+Copia in uso
+Izmantotā kopija
+
+Quella che parte adesso
+Tā, kas palaižas tagad
+
+L'altra copia
+Otra kopija
+
+Per tornare indietro: Info sistema › Aggiornamenti
+Lai atgrieztos: Par šo datoru › Atjauninājumi
+
+Firefox si installa dal Negozio
+Firefox instalē no Veikala
+
+Si aprono con un doppio clic in File
+Tos atver ar dubultklikšķi lietotnē Faili
+
+Le lettere e i simboli dei tasti
+Taustiņu burti un simboli
+
+Presa dalla rete
+No tīkla
+
+Dalla rete, appena c'è la connessione
+No tīkla, tiklīdz ir savienojums
+
+Dall'orologio del computer
+No datora pulksteņa
+
+Ora automatica
+Iestatīt laiku automātiski
+
+Con l'ora legale dove c'è
+Ar vasaras laiku, kur tas ir
+
+Orologio del computer in UTC
+Datora pulkstenis UTC
+
+Lascialo spento se sul computer c'è anche Windows
+Atstājiet izslēgtu, ja datorā ir arī Windows
+
+Chiesta per sbloccare il computer
+Jāievada datora atbloķēšanai
+
+Nessuna: il computer si sblocca senza
+Nav: dators atbloķējas bez tās
+
+Blocca dopo
+Bloķēt pēc
+
+Senza usare il computer
+Nelietojot datoru
+
+Compare qui quando justOS ne trova uno.
+Parādīsies šeit, kad justOS tādu atradīs.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+Dažas sekundes: tastatūras, peles un citas tuvumā esošas ierīces
+
+Cerca dispositivi
+Meklēt ierīces
+
+non associato
+nav sapārots
+
+Nessuna app ha ancora chiesto qualcosa.
+Neviena lietotne vēl neko nav prasījusi.
+
+Quando un'app lo chiederà, la troverai qui.
+Kad lietotne to prasīs, tā būs šeit.
+
+Tutti i permessi
+Visas atļaujas
+
+Nessuna app l'ha chiesto
+Neviena lietotne to nav prasījusi
+
+{} app, non ancora chiesto
+Lietotnes: {}, vēl nav jautāts
+
+Scuro
+Tumšs
+
+Chiaro
+Gaišs
+
+Automatico
+Automātiski
+
+Sempre visibile
+Vienmēr redzama
+
+Si nasconde
+Paslēpjas
+
+Spenta
+Izslēgta
+
+Prova
+Pārbaudīt
+
+Chiedi di nuovo
+Jautāt vēlreiz
+
+Indietro
+Atpakaļ
+
+Apri il Negozio
+Atvērt Veikalu
+
+Scambia
+Apmainīt
+
+Disconnetti
+Atvienot
+
+Connetti
+Savienot
+
+Risultati per “{}”
+Rezultāti vaicājumam “{}”
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+Lietotnes, kas drīkst prasīt: {}. Izslēgts: noraidīts bez turpmākiem jautājumiem.
+
+Imposta
+Iestatīt
+
+Nuova password
+Jauna parole
+
+Togli
+Noņemt
+
+Usa
+Izmantot
+
+Password della rete
+Tīkla parole
+
+Principale
+Galvenais
+
+Non si può cambiare ora
+Pašlaik nevar mainīt
+
+Password tolta
+Parole noņemta
+
+Password impostata
+Parole iestatīta
+
+Nome salvato
+Nosaukums saglabāts
+
+Al prossimo avvio
+Nākamajā palaišanā
+
+Monitor principale cambiato
+Galvenais monitors mainīts
+
+Monitor scambiati
+Monitori apmainīti
+
+Monitor affiancati
+Monitori blakus
+
+Monitor duplicati
+Monitori dublēti
+
+Risoluzione non disponibile
+Izšķirtspēja nav pieejama
+
+Dimensione non disponibile
+Izmērs nav pieejams
+
+Di nuovo dal router
+Atkal no maršrutētāja
+
+Fuso orario cambiato
+Laika josla mainīta
+
+Tastiera cambiata
+Tastatūra mainīta
+
+Bluetooth spento
+Bluetooth izslēgts
+
+Bluetooth acceso
+Bluetooth ieslēgts
+
+Nessun dispositivo trovato
+Ierīces nav atrastas
+
+Trovato un dispositivo
+Atrasta ierīce
+
+Associato e collegato
+Sapārots un savienots
+
+Collegato
+Savienots
+
+Scollegato
+Atvienots
+
+Dimenticato: per usarlo di nuovo va associato
+Aizmirsts: lai izmantotu, sapārojiet vēlreiz
+
+Sezione precedente
+Iepriekšējā sadaļa
+
+Sezione successiva
+Nākamā sadaļa
+
+Risoluzione dello schermo
+Ekrāna izšķirtspēja
+
+Blocco automatico
+Automātiskā bloķēšana
+
+Processi e uso del processore
+Procesi un procesora noslodze
+
+App e aggiornamenti
+Lietotnes un atjauninājumi
+
+File eliminati
+Dzēstie faili
+
+Calcolo
+Aprēķins
+
+Invio per copiarlo
+Enter, lai kopētu
+
+App di justOS
+justOS lietotnes
+
+Inizio
+Sākums
+
+Contenuto
+Saturs
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+Mikrofons nav atļauts: mainiet sadaļā Iestatījumi › Privātums
+
+Nessun microfono collegato: si registra silenzio
+Nav pievienots mikrofons: ieraksta klusumu
+
+Non si sente: {}
+Nevar atskaņot: {}
+
+Impossibile leggere la registrazione
+Nevar nolasīt ierakstu
+
+Registrazioni
+Ieraksti
+
+Nessuna registrazione
+Nav ierakstu
+
+Premi il tasto rosso per cominciare.
+Nospiediet sarkano pogu, lai sāktu.
+
+Usare il microfono?
+Vai izmantot mikrofonu?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+Skaņas ierakstītājs ieraksta no mikrofona tikai, kamēr turat nospiestu pogu.
+
+Interrompi
+Apturēt
+
+Registra
+Ierakstīt
+
+Senza il microfono non si registra
+Bez mikrofona nevar ierakstīt
+
+Programmati
+Ieplānotie
+
+Contrassegnati
+Atzīmētie
+
+Completati
+Pabeigtie
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+Izmēģiniet justOS lietotnes\nIzvēlieties fonu Iestatījumos\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+Izmēģiniet justOS lietotnes\nIzvēlieties fonu Iestatījumos\n[x] Palaist justOS\n
+
+Le mie liste
+Mani saraksti
+
+Nome della lista
+Saraksta nosaukums
+
+Nuova lista
+Jauns saraksts
+
+Niente da fare
+Nav ko darīt
+
+1 da fare
+1 darāms
+
+{} da fare
+Darāmie: {}
+
+Nuovo promemoria (Invio per aggiungerlo)
+Jauns atgādinājums (Enter, lai pievienotu)
+
+Nessuno completato
+Nav pabeigtu
+
+Quello che spunti finisce qui.
+Atzīmētais kā paveikts nonāk šeit.
+
+Niente per oggi
+Šodienai nekā
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+Šeit ir šodien (vai agrāk) veicamie atgādinājumi.
+
+Niente in programma
+Nekas nav ieplānots
+
+Dai un giorno a un promemoria: compare qui.
+Piešķiriet atgādinājumam dienu: tas parādīsies šeit.
+
+Nessun contrassegno
+Nav atzīmētu
+
+Contrassegna un promemoria con F.
+Atzīmējiet atgādinājumu ar F.
+
+Niente da fare. Ottimo!
+Nav ko darīt. Lieliski!
+
+Scrivi sopra per aggiungere un promemoria.
+Rakstiet augšā, lai pievienotu atgādinājumu.
+
+Nuovo promemoria
+Jauns atgādinājums
+
+Contrassegna
+Atzīmēt
+
+Scadenza
+Termiņš
+
+Tra una settimana
+Pēc nedēļas
+
+Scopri
+Atklāt
+
+Installate
+Instalētās
+
+Tutte
+Visas
+
+Risultati
+Rezultāti
+
+In evidenza
+Ieteiktās
+
+Tutte le app
+Visas lietotnes
+
+Nessuna app installata dal Negozio
+Nav no Veikala instalētu lietotņu
+
+Nessuna app
+Nav lietotņu
+
+Cerca «{}» su GitHub
+Meklēt “{}” GitHub
+
+Aggiorno il catalogo…
+Atjaunina katalogu…
+
+Ottieni
+Iegūt
+
+La trovi tra le applicazioni.
+To atradīsiet lietotņu sarakstā.
+
+Si usa nel Terminale.
+To izmanto Terminālī.
+
+Installazione non riuscita: {}
+Instalēšana neizdevās: {}
+
+Serve una connessione a internet.
+Nepieciešams interneta savienojums.
+
+Controlla ora
+Pārbaudīt tagad
+
+Aggiorna tutte
+Atjaunināt visas
+
+Aggiorna le app automaticamente
+Atjaunināt lietotnes automātiski
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+Ik pēc sešām stundām; atvērta lietotne atjaunināsies, kad to aizvērsiet
+
+Le tue app sono aggiornate
+Jūsu lietotnes ir atjauninātas
+
+Chiede anche: {}
+Prasa arī: {}
+
+Si installa quando chiudi l'app
+Instalēsies, kad aizvērsiet lietotni
+
+Scaricato
+Lejupielādēts
+
+Aggiornata
+Atjaunināta
+
+Puoi installarla di nuovo quando vuoi.
+Varat to instalēt atkal, kad vien vēlaties.
+
+Non si è potuta rimuovere: {}
+Neizdevās noņemt: {}
+
+Cerco su GitHub…
+Meklē GitHub…
+
+GitHub non risponde
+GitHub neatbild
+
+«{}» su GitHub
+“{}” GitHub vietnē
+
+Nessun progetto trovato
+Projekti nav atrasti
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+Šajā laidienā nav versijas justOS (statiska Linux, Windows x64 vai Android).
+
+app per justOS
+lietotne justOS
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+justOS nepārbauda GitHub lietotnes: instalējiet tikai projektus, kuriem uzticaties.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+Ielīmējiet projekta saiti: justOS atrod pareizo versiju un pajautā, vai to instalēt.
+
+Incolla un link con Ctrl+V
+Ielīmējiet saiti ar Ctrl+V
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+Laidiena failos jābūt (statiskām) Linux programmām, Windows x64 programmām vai Android lietotnēm.
+
+Questo non sembra un link di GitHub
+Šī neizskatās pēc GitHub saites
+
+Un link è fatto così: github.com/autore/progetto
+Saite izskatās šādi: github.com/autors/projekts
+
+Cerco una versione di {} per justOS…
+Meklē {} versiju justOS…
+
+{} non ha ancora pubblicato release.
+{} vēl nav publicējis nevienu laidienu.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+Nevienā {} laidienā (jaunākais ir {}) nav programmas statiskam Linux, Windows x64 vai Android.
+
+Nessuna versione per justOS
+Nav versijas justOS
+
+Nessuna descrizione
+Nav apraksta
+
+{} · app per justOS
+{} · lietotne justOS
+
+È installata.
+Tā ir instalēta.
+
+La sto installando…
+Instalē…
+
+Altri file di questa versione
+Citi šīs versijas faili
+
+Rimuovi
+Noņemt
+
+{} · {} di {}
+{} · {} no {}
+
+Ultima
+Jaunākā
+
+Provenienza
+Izcelsme
+
+Fonte
+Avots
+
+Licenza
+Licence
+
+Novità
+Kas jauns
+
+Descrizione
+Apraksts
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\nAtļaujas: tā var lūgt atļauju {}. Pirmoreiz izlemjat jūs, un to var mainīt Iestatījumos, sadaļā Lietotņu privātums.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\nPieejama versija {} (jums ir {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\nTerminālī to izmanto ar komandu “{}”.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nTā ir Windows programma: justOS to palaiž ar winrun, kas pārzina daļu Windows funkciju.
+
+Controlla gli aggiornamenti
+Meklēt atjauninājumus
+
+Categorie
+Kategorijas
+
+Cerca app
+Meklēt lietotnes
+
+il catalogo non è disponibile ({})
+katalogs nav pieejams ({})
+
+il catalogo è danneggiato
+katalogs ir bojāts
+
+il catalogo è vuoto
+katalogs ir tukšs
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub lūdz mazliet pagaidīt pirms nākamās meklēšanas
+
+GitHub ha mandato una risposta illeggibile
+GitHub atsūtīja nelasāmu atbildi
+
+la firma dell'indice è illeggibile
+indeksa paraksts ir nelasāms
+
+la firma dell'indice non è valida
+indeksa paraksts nav derīgs
+
+l'indice è illeggibile
+indekss ir nelasāms
+
+l'indice ({}) è più vecchio di uno già visto ({})
+indekss ({}) ir vecāks par jau redzēto ({})
+
+il file scaricato non corrisponde all'indice
+lejupielādētais fails neatbilst indeksam
+
+l'aggiornamento non è scaricato
+atjauninājums nav lejupielādēts
+
+sto già controllando
+pārbaude jau notiek
+
+È disponibile una nuova versione di {}.
+Pieejama jauna {} versija.
+
+{} app hanno una nuova versione.
+Lietotnes ar jaunu versiju: {}.
+
+Aggiornamenti disponibili
+Pieejami atjauninājumi
+
+{} Apri il Negozio.
+{} Atveriet Veikalu.
+
+nessun aggiornamento per questa app
+šai lietotnei nav atjauninājuma
+
+{} è aggiornata
+{} ir atjaunināts
+
+Ora c'è la versione {}.
+Tagad ir versija {}.
+
+Aggiornamento non riuscito
+Atjaunināšana neizdevās
+
+solo il sistema può farlo
+to var darīt tikai sistēma
+
+scaricato, aspetta il tuo consenso
+lejupielādēts, gaida jūsu piekrišanu
+
+scaricato, si installa alla chiusura
+lejupielādēts, instalēsies pēc aizvēršanas
+
+non riuscito: {}
+neizdevās: {}
+
+Altro
+Cits
+
+Copiato
+Nokopēts
+
+Schermo copiato
+Ekrāns nokopēts
+
+Cerca un comando
+Meklēt komandu
+
+Nessun comando trovato
+Komandas nav atrastas
+
+Pulisci
+Notīrīt
+
+Copia tutto
+Kopēt visu
+
+Pulisci lo schermo
+Notīrīt ekrānu
+
+Interrompi il comando
+Pārtraukt komandu
+
+Non si può aprire: {}
+Nevar atvērt: {}
+
+File troppo grande (limite: 4 MiB)
+Fails pārāk liels (ierobežojums: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+Nav teksta fails (nederīgs UTF-8 vai NUL baiti)
+
+Niente da sostituire
+Nav ko aizstāt
+
+Testo più grande
+Lielāks teksts
+
+Testo più piccolo
+Mazāks teksts
+
+Carattere monospaziato
+Vienplatuma fonts
+
+Numeri di riga
+Rindu numuri
+
+Recenti
+Nesenie
+
+I file che apri o salvi compaiono qui.
+Šeit parādās atvērtie un saglabātie faili.
+
+Apri un file…
+Atvērt failu…
+
+Non ancora salvato
+Vēl nav saglabāts
+
+Vai alla riga (1–{})
+Doties uz rindu (1–{})
+
+Trova
+Atrast
+
+Sostituisci con
+Aizstāt ar
+
+Sostituisci
+Aizstāt
+
+Modificato
+Rediģēts
+
+Salvato
+Saglabāts
+
+Trova successivo
+Atrast nākamo
+
+Vai alla riga…
+Doties uz rindu…
+
+Ingrandisci il testo
+Tuvināt
+
+Riduci il testo
+Tālināt
+
+Dimensione normale
+Faktiskais izmērs
+
+Il file non c'è più
+Faila vairs nav
+
+Il testo è stato salvato in Documenti come «{}».
+Teksts saglabāts mapē Dokumenti kā “{}”.
+
+ · {} di {}
+ · {} no {}
+
+Adatta
+Ietilpināt
+
+Il file è rovinato o in un formato che justOS non legge.
+Fails ir bojāts vai formātā, ko justOS nevar nolasīt.
+
+Dimensioni
+Izmēri
+
+Sullo schermo
+Ekrānā
+
+girata di {}°
+pagriezts par {}°
+
+Peso
+Faila lielums
+
+Adatta alla finestra
+Ietilpināt logā
+
+Dimensioni reali
+Faktiskais izmērs
+
+Ingrandisci
+Tuvināt
+
+Riduci
+Tālināt
+
+Ruota a destra
+Pagriezt pa labi
+
+Ruota a sinistra
+Pagriezt pa kreisi
+
+Immagine precedente
+Iepriekšējais attēls
+
+Immagine successiva
+Nākamais attēls
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Taustiņš Just vai Just+Atstarpe, lai meklētu un atvērtu
+
+Barra delle applicazioni
+Uzdevumjosla
+
+Il dock in basso: le app aperte e quelle che tieni
+Dokjosla apakšā: atvērtās un paturētās lietotnes
+
+Esplora file (Win+E)
+Failu pārlūks (Win+E)
+
+File, con Just+E
+Faili, ar Just+E
+
+Pannello di controllo
+Vadības panelis
+
+Impostazioni, con Just+,
+Iestatījumi, ar Just+,
+
+Gestione attività, con gli stessi tasti
+Uzdevumu pārvaldnieks ar tiem pašiem taustiņiem
+
+Uguali: la finestra dopo, chiudi la finestra
+Tāpat: nākamais logs, aizvērt logu
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D rāda darbvirsmu, Just+L bloķē
+
+Visualizzazione attività (Win+Tab)
+Uzdevumu skats (Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: logi un darbvirsmas
+
+Strumento di cattura (Win+Maiusc+S)
+Izgriešanas rīks (Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; PrtSc visam ekrānam
+
+Si aprono con un doppio clic (Wine è già dentro)
+Tie atveras ar dubultklikšķi (Wine ir iebūvēts)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32 un exFAT var lasīt un rakstīt
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+Iestatījumi › Pieejamība: lupa, kontrasts, ekrāna tastatūra
+
+Arrivi da Windows?
+Nākat no Windows?
+
+Ecco dove trovi quello che usavi.
+Lūk, kur atrast to, ko izmantojāt.
+
+Ho capito
+Sapratu
+
+non parte: {}
+nepalaižas: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot beidza darbu ar {}, prefikss pilnīgs: {}
+
+meno di un minuto
+mazāk par minūti
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+izmantot kameru
+
+Microfono
+Mikrofons
+
+usare il microfono
+izmantot mikrofonu
+
+Posizione
+Atrašanās vieta
+
+conoscere la tua posizione
+uzzināt jūsu atrašanās vietu
+
+usare la rete
+izmantot tīklu
+
+usare il Bluetooth
+izmantot Bluetooth
+
+Cartella {}
+Mape {}
+
+accedere al disco {}:
+piekļūt diskam {}:
+
+accedere alla cartella {}
+piekļūt mapei {}
+
+Consentire a {} di {}?
+Vai atļaut lietotnei {} {}?
+
+Potrà scattare foto e registrare video.
+Tā varēs fotografēt un ierakstīt video.
+
+Potrà registrare l'audio.
+Tā varēs ierakstīt audio.
+
+Potrà sapere dove si trova il computer.
+Tā varēs uzzināt, kur atrodas dators.
+
+Potrà collegarsi a Internet.
+Tā varēs izveidot savienojumu ar internetu.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Tā varēs meklēt, sapārot un savienot Bluetooth ierīces.
+
+Potrà mostrarti avvisi sulla scrivania.
+Tā varēs rādīt brīdinājumus uz darbvirsmas.
+
+Potrà leggere e cambiare i file che ci sono.
+Tā varēs nolasīt un mainīt tur esošos failus.
+
+Ho capito, cancella questo disco
+Saprotu, dzēst šo disku
+
+la chiavetta
+USB atmiņa
+
+dal CD
+no CD
+
+il CD
+CD
+
+dalla scheda di memoria
+no atmiņas kartes
+
+la scheda
+atmiņas karte
+
+da un disco esterno
+no ārējā diska
+
+il disco esterno
+ārējais disks
+
+dal disco esterno
+no ārējā diska
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox jau ir instalēts: atrodiet to ar Ctrl+Space, tāpat kā katru lietotni, failu vai iestatījumu.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space meklē lietotnes, failus un iestatījumus, kā arī rēķina.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Windows un Linux lietotnes atveras ar dubultklikšķi: Wine jau ir instalēts.
+
+I programmi per Linux si aprono con un doppio clic.
+Linux programmas atveras ar dubultklikšķi.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+justOS atjauninājumi nonāk sistēmas otrajā vietā: ja jaunā versija nepalaižas, dators pats atgriežas pie iepriekšējās.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+Veikalā ir spēles, piemēram, 2048 un Sudoku, un rīki, piemēram, BusyBox un Lua.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+Izvēlieties gaišo vai tumšo motīvu Iestatījumos.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3 rāda visus logus un virtuālās darbvirsmas.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L bloķē ekrānu; PrtSc saglabā ekrānuzņēmumu mapē Attēli.
+
+Manca meno di un minuto
+Atlikusi mazāk nekā minūte
+
+Manca circa un minuto
+Atlikusi apmēram minūte
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+Disks “{}” ir mainījies: pārbaudiet to un izvēlieties vēlreiz.
+
+Il disco «{}» non c'è più.
+Diska “{}” vairs nav.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+Disks “{}” ir mainījies vai pazudis: pārbaudiet un izvēlieties vēlreiz.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+justOS pašlaik darbojas {}. Instalējiet to šī datora diskā: tas palaidīsies no turienes, ātrāk, un {} vairs nevajadzēs.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+Tas aizņem dažas minūtes, pēc tam noņemiet datu nesēju ({}) un restartējiet.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+Nepieciešams vismaz {} liels disks. Pirms dzēšanas pajautāšu.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+Ja izvēlēsieties tikai izmēģināt, neviens disks netiks aiztikts.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+No CD tiek instalēta CD sistēma, bez Firefox un Wine.
+
+Scegli il disco
+Izvēlieties disku
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+Diskos ar brīvu vietu to var instalēt blakus esošajam.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+Viss izvēlētajā diskā tiks izdzēsts.
+
+Non trovo dischi su cui installare justOS
+Nav atrasts neviens disks justOS instalēšanai
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+Disks, no kura darbojas justOS ({}), šeit netiek rādīts. Pievienojiet citu disku: tas parādīsies pats.
+
+{} dischi: scorri per vederli tutti
+Diski: {}; ritiniet, lai redzētu visus
+
+Come installare justOS?
+Kā instalēt justOS?
+
+Sul disco «{}» · {} · {}
+Diskā “{}” · {} · {}
+
+Accanto a quello che c'è
+Blakus esošajam
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+Nekas netiek dzēsts: justOS tiek likts diska brīvajā vietā ({}). Ieslēdzot datoru, izvēlaties, kuru sistēmu palaist.
+
+Su tutto il disco
+Visā diskā
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+Disks {}: viss tiks izdzēsts, un tajā būs tikai justOS.
+
+Consigliato
+Ieteicams
+
+Cancellare questo disco?
+Vai dzēst šo disku?
+
+Questo disco {}.
+Šis disks {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS tiek likts diska brīvajā vietā ({}), savā nodalījumā: esošais netiek aiztikts. Pēc restartēšanas atveras justOS; pēc tam dators palaižas kā vienmēr, un justOS izvēlas sāknēšanas izvēlnē (F12, F11 vai Esc uzreiz pēc ieslēgšanas).
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+Ja turpināsiet, viss šajā diskā tiks neatgriezeniski izdzēsts: faili, fotoattēli, programmas un citas operētājsistēmas. To nevarēs atgūt.
+
+su «{}» · {}
+uz “{}” · {}
+
+Passo {} di {}
+{}. solis no {}
+
+Lo sapevi?
+Vai zinājāt?
+
+Non spegnere il computer e non togliere {}.
+Neizslēdziet datoru un neizņemiet datu nesēju ({}).
+
+justOS è installato
+justOS ir instalēts
+
+il disco
+disks
+
+Togli {} e riavvia: si aprirà justOS.
+Noņemiet datu nesēju ({}) un restartējiet: atvērsies justOS.
+
+Togli {} e riavvia: il computer partirà da {}.
+Noņemiet datu nesēju ({}) un restartējiet: dators palaidīsies no šejienes: {}.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Pēc tam dators palaižas kā vienmēr: lai palaistu justOS, izvēlieties to sāknēšanas izvēlnē, ko parasti atver ar F12, F11 vai Esc uzreiz pēc ieslēgšanas.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+Ja atkal palaižas datu nesējs ({}) vai justOS netiek atrasts, datora sāknēšanas izvēlnē izvēlieties {}: to parasti atver ar F12, F11 vai Esc uzreiz pēc ieslēgšanas.
+
+L'installazione non è riuscita
+Instalēšana neizdevās
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+Diskā esošais netika aiztikts. Varat mēģināt vēlreiz.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+Disks {} tika daļēji pārrakstīts: tā saturs ir zudis, un šādā stāvoklī tas nepalaidīsies. Varat mēģināt vēlreiz.
+
+Sul disco non è stato scritto niente: è com'era prima.
+Diskā nekas netika ierakstīts: tas ir tāds kā iepriekš.
+
+Cancella e installa
+Dzēst un instalēt
+
+Avanti
+Tālāk
+
+Prova senza installare
+Izmēģināt bez instalēšanas
+
+Continua a provare
+Turpināt izmēģināt
+
+Preparo il disco
+Sagatavo disku
+
+Copio il sistema
+Kopē sistēmu
+
+Copio le applicazioni
+Kopē lietojumprogrammas
+
+Verifico la copia
+Pārbauda kopiju
+
+Ultimi ritocchi
+Pēdējie pieskārieni
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: nevar nolasīt sektoru {} (kļūda {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: nevar ierakstīt sektoru {} (kļūda {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: disks neapstiprina ierakstīšanu (kļūda {})
+
+è vuoto
+ir tukšs
+
+contiene dati che justOS non riconosce
+satur datus, ko justOS neatpazīst
+
+Windows (cifrato con BitLocker)
+Windows (šifrēts ar BitLocker)
+
+dati di justOS («{}»)
+justOS dati (“{}”)
+
+dati che justOS non riconosce
+dati, ko justOS neatpazīst
+
+contiene solo una partizione di avvio
+satur tikai sāknēšanas nodalījumu
+
+protetto da scrittura
+ir aizsargāts pret rakstīšanu
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+{} baitu sektori: pagaidām justOS var instalēt tikai diskos ar 512 baitu sektoriem
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS izmantos pirmos 2,2 TB no diska {}
+
+Disco senza nome
+Disks bez nosaukuma
+
+l'immagine del sistema non ha un'intestazione valida
+sistēmas attēlam nav derīgas galvenes
+
+l'immagine del sistema è danneggiata
+sistēmas attēls ir bojāts
+
+manca {}, che serve all'avvio sicuro
+trūkst {}, kas vajadzīgs drošajai sāknēšanai
+
+i caricatori del disco di avvio non sono validi
+sāknēšanas diska ielādētāji nav derīgi
+
+il disco di avvio non ha il caricatore BIOS di justOS
+sāknēšanas diskā nav justOS BIOS ielādētāja
+
+la partizione di avvio finisce prima
+sāknēšanas nodalījums beidzas pārāk agri
+
+manca {}/{}: questa copia di justOS non sa installarsi
+trūkst {}/{}: šī justOS kopija nevar sevi instalēt
+
+{}: i caricatori non sono validi
+{}: ielādētāji nav derīgi
+
+il caricatore UEFI non è valido
+UEFI ielādētājs nav derīgs
+
+un'installazione è già in corso
+instalēšana jau notiek
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{} nav disks, kurā instalēt justOS (darbojošās sistēmas disks tāds nekad nav)
+
+{} non si può usare: {}
+{} nevar izmantot: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: disks ir pārāk mazs: vajag vismaz {}
+
+la partizione di avvio non ha posto
+sāknēšanas nodalījumā nav vietas
+
+non riesco a staccare il volume {}: dal disco: {}
+nevar atvienot sējumu {}: no diska: {}
+
+inizio del disco
+diska sākums
+
+il disco è troppo piccolo
+disks ir pārāk mazs
+
+partizione di avvio
+sāknēšanas nodalījums
+
+controllo della partizione di avvio
+pārbauda sāknēšanas nodalījumu
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+nolasītais BIOS ielādētājs neatbilst: diskam ir problēmas
+
+volume di sistema
+sistēmas sējums
+
+il volume scritto non si rilegge
+ierakstīto sējumu nevar nolasīt atpakaļ
+
+{}: riletto non è una cartella
+{}: nolasot atpakaļ, tā nav mape
+
+{}: il collegamento riletto non corrisponde
+{}: nolasītā saite neatbilst
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: no diska nolasītais fails neatbilst: diskam ir problēmas
+
+controllo del volume
+pārbauda sējumu
+
+il controllo del volume scritto ha trovato {} problemi
+ierakstītā sējuma pārbaudē atrastas problēmas: {}
+
+non riesco ad avviare l'installazione
+nevar sākt instalēšanu
+
+il disco di avvio non ha la partizione EFI
+sāknēšanas diskā nav EFI nodalījuma
+
+la partizione EFI esce dal disco
+EFI nodalījums sniedzas ārpus diska
+
+nella partizione EFI manca {}
+EFI nodalījumā trūkst {}
+
+{} non è valido
+{} nav derīgs
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+diska nodalījumu tabula (GPT) nav vesela: tā netiks aiztikta
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+GPT rezerves kopija neatbilst: vispirms salabojiet to ar Windows (vai nodalījumu programmu)
+
+la GPT riletta non corrisponde: il disco ha problemi
+nolasītā GPT neatbilst: diskam ir problēmas
+
+il disco è protetto da scrittura
+disks ir aizsargāts pret rakstīšanu
+
+il disco ha settori da {} byte
+diska sektori ir {} baiti
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+diskā nav EFI nodalījuma: tajā esošais nepalaižas UEFI režīmā
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+diskā nav brīvas vietas: atbrīvojiet, samazinot nodalījumu (Windows: Disk Management, “Shrink Volume”)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+brīvā vieta diskā ir {}, vajag vismaz {}: atbrīvojiet, samazinot nodalījumu (Windows: Disk Management, “Shrink Volume”)
+
+{} non è un disco su cui installare justOS
+{} nav disks, kurā instalēt justOS
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+apstiprinājuma kods diskam {} nav {}: disks ir mainījies vai kods ir nepareizs
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS ir palaists BIOS režīmā: restartējiet un izvēlieties USB atmiņas UEFI ierakstu
+
+la partizione EFI è sparita
+EFI nodalījums ir pazudis
+
+la partizione EFI supera il limite LBA a 32 bit
+EFI nodalījums pārsniedz 32 bitu LBA robežu
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: EFI nodalījumā brīvi {}, vajag apmēram {}
+
+la GPT del disco non ha più posti per una partizione
+diska GPT vairs nav vietas nodalījumam
+
+lo spazio libero esce dal disco
+brīvā vieta sniedzas ārpus diska
+
+controllo della partizione EFI
+pārbauda EFI nodalījumu
+
+{} non si ritrova nella partizione EFI
+{} EFI nodalījumā vairs nav atrodams
+
+{}: la dimensione riletta non corrisponde
+{}: nolasītais lielums neatbilst
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+nolasītais UEFI ielādētājs neatbilst: diskam ir problēmas
+
+{} riletto non corrisponde: il disco ha problemi
+nolasītais {} neatbilst: diskam ir problēmas
+
+i caricatori BIOS riletti non corrispondono
+nolasītie BIOS ielādētāji neatbilst
+
+BOOT.CTL riletto non corrisponde
+nolasītais BOOT.CTL neatbilst
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+nolasītā sistēmas vieta neatbilst: diskam ir problēmas
+
+tabella delle partizioni
+nodalījumu tabula
+
+l'MBR riletto non corrisponde: il disco ha problemi
+nolasītā MBR neatbilst: diskam ir problēmas
+
+voce di avvio
+sāknēšanas ieraksts
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS ir instalēts, bet aparātprogrammatūra nepieņēma sāknēšanas ierakstu ({}): palaidiet to no datora sāknēšanas izvēlnes, izvēloties failu {}
+
+il disco «{}» è stato scollegato durante l'installazione
+disks “{}” instalēšanas laikā tika atvienots
+
+{}: non è un nome 8.3
+{}: nav 8.3 nosaukums
+
+la partizione di avvio è piena
+sāknēšanas nodalījums ir pilns
+
+una partizione di avvio di {} MiB non può essere FAT16
+{} MiB sāknēšanas nodalījums nevar būt FAT16
+
+troppi file nella partizione di avvio
+sāknēšanas nodalījumā pārāk daudz failu
+
+la partizione di avvio non è FAT
+sāknēšanas nodalījums nav FAT
+
+la partizione di avvio non è FAT16
+sāknēšanas nodalījums nav FAT16
+
+la FAT della partizione di avvio gira in tondo
+sāknēšanas nodalījuma FAT veido cilpu
+
+la FAT della partizione di avvio è danneggiata
+sāknēšanas nodalījuma FAT ir bojāta
+
+un file della partizione di avvio ha meno dati della sua dimensione
+failam sāknēšanas nodalījumā ir mazāk datu nekā tā lielums
+
+{} non c'è nella partizione di avvio
+{} nav sāknēšanas nodalījumā
+
+{} è una cartella
+{} ir mape
+
+{}: non è un nome breve FAT
+{}: nav FAT īsais nosaukums
+
+la partizione EFI non è FAT32
+EFI nodalījums nav FAT32
+
+la partizione EFI ha settori da {} byte
+EFI nodalījuma sektori ir {} baiti
+
+la partizione EFI ha un settore di avvio non valido
+EFI nodalījumam ir nederīgs sāknēšanas sektors
+
+la partizione EFI ha una catena di cluster che gira in tondo
+EFI nodalījumā ir klasteru ķēde, kas veido cilpu
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+EFI nodalījumā nepietiek nepārtrauktas brīvas vietas
+
+{} c'è già nella partizione EFI, ma non è una cartella
+{} jau ir EFI nodalījumā, bet tā nav mape
+
+{} c'è già nella partizione EFI
+{} jau ir EFI nodalījumā
+
+la partizione EFI ha cartelle troppo annidate
+EFI nodalījumā mapes ir pārāk dziļi ligzdotas
+
+{}: errore del disco ({})
+{}: diska kļūda ({})
+
+non c'è il volume di sistema
+nav sistēmas sējuma
+
+il disco di sistema non c'è
+trūkst sistēmas diska
+
+il disco di sistema non ha settori da 512 byte
+sistēmas diskam nav 512 baitu sektoru
+
+il disco di sistema non ha gli slot di justOS
+sistēmas diskā nav justOS vietu
+
+BOOT.CTL è danneggiato
+BOOT.CTL ir bojāts
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL neatbilst diskam
+
+questo sistema non è partito da uno slot
+šī sistēma netika palaista no sistēmas vietas
+
+lo slot in uso non ha un'intestazione valida
+izmantotajai vietai nav derīgas galvenes
+
+lo slot in uso è più grande del suo spazio
+izmantotā vieta ir lielāka par tai atvēlēto
+
+lo slot in uso è danneggiato sul disco
+izmantotā vieta diskā ir bojāta
+
+sto già cambiando gli slot di sistema
+sistēmas vietas jau tiek mainītas
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+šī sistēma netika palaista no sistēmas vietas (CD vai disks bez vietām)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+šī versija vēl ir izmēģinājumā: mēģiniet pēc dažām sekundēm
+
+non è un'immagine di sistema di justOS
+nav justOS sistēmas attēls
+
+l'immagine di sistema è troncata
+sistēmas attēls ir aprauts
+
+l'immagine di sistema è danneggiata
+sistēmas attēls ir bojāts
+
+l'immagine ({}) non entra nello slot ({})
+attēls ({}) neietilpst vietā ({})
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+no diska nolasītā vieta neatbilst: diskam ir problēmas
+
+l'intestazione dello slot non si rilegge
+vietas galveni nevar nolasīt atpakaļ
+
+non c'è nessun cambio in attesa
+nav gaidošu izmaiņu
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+šī versija vēl ir izmēģinājumā: ja tā nedarbojas, justOS pats atgriežas atpakaļ
+
+nell'altro slot non c'è una versione che ha funzionato
+otrā vietā nav versijas, kas būtu darbojusies
+
+La nuova versione non è partita: justOS è tornato alla {}.
+Jaunā versija nepalaidās: justOS atgriezās pie {}.
+
+Scegli la tastiera
+Izvēlieties tastatūru
+
+Potrai cambiarla dopo nelle Impostazioni.
+To vēlāk var mainīt Iestatījumos.
+
+justOS cerca da solo la rete.
+justOS pats meklē tīklu.
+
+Il tuo account
+Jūsu konts
+
+Il nome compare sulla scrivania. La password è facoltativa.
+Vārds parādās uz darbvirsmas. Parole nav obligāta.
+
+Così il computer si chiama in casa e in rete.
+Kā datoru sauc mājās un tīklā.
+
+Controlla che l'orologio sia giusto.
+Pārbaudiet, vai pulkstenis ir pareizs.
+
+Privacy e aggiornamenti
+Privātums un atjauninājumi
+
+Decidi che cosa può fare da solo.
+Izlemiet, ko tas drīkst darīt pats.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+Motīvs, izmērs, josla un fons: tos var mainīt arī vēlāk.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+Savienojiet pārī tālruni: faili, paziņojumi un zvani datorā.
+
+Scegli i profili
+Izvēlieties profilus
+
+Anche più d'uno: i programmi si installano da soli.
+Var vairākus: programmas instalējas pašas.
+
+Aggiornamenti automatici
+Automātiskie atjauninājumi
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+Lietotnes atjauninās pašas, nejautājot jums katru reizi.
+
+Un breve suono quando appare la scrivania.
+Īsa skaņa, kad parādās darbvirsma.
+
+Widget sulla scrivania
+Darbvirsmas logrīki
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+Sveiciens, kalendārs un sistēma; izkārtojiet tos no darbvirsmas izvēlnes.
+
+Password debole: più lunga è meglio
+Vāja parole: garāka ir labāka
+
+Password discreta
+Viduvēja parole
+
+Password buona
+Laba parole
+
+Nessuna risposta: il cavo è collegato?
+Nav atbildes: vai kabelis ir pievienots?
+
+Cerco la rete…
+Meklē tīklu…
+
+Iniziamo
+Sāksim
+
+Inizia
+Sākt
+
+Continua senza rete
+Turpināt bez tīkla
+
+Salta
+Izlaist
+
+Prepariamo il computer in pochi passi.
+Iestatīsim datoru dažos soļos.
+
+Ci vuole meno di un minuto.
+Tas aizņem mazāk par minūti.
+
+Layout italiano
+Itāļu izkārtojums
+
+Prova a scrivere qui
+Pamēģiniet rakstīt šeit
+
+Scrivi qualcosa
+Uzrakstiet kaut ko
+
+Ripeti la password
+Atkārtojiet paroli
+
+Senza password: chiunque può aprire il computer.
+Bez paroles: datoru var atvērt jebkurš.
+
+Le password non coincidono.
+Paroles nesakrīt.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+Burti bez diakritiskajām zīmēm, cipari un defises. To redz maršrutētājs, citi datori un Linux programmas.
+
+Anno
+Gads
+
+Ore
+Stundas
+
+Minuti
+Minūtes
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+Pārbaudiet laiku: ja nepareizs, labojiet ar + un -. Laika joslu var mainīt Iestatījumos.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+Veikala lietotnes redz tikai savu mapi: ja vajag vairāk, tās prasa atļauju (Iestatījumi, Privātums).
+
+Tutto pronto, {}!
+Viss gatavs, {}!
+
+Dispositivo
+Ierīce
+
+Impostata
+Iestatīta
+
+Nessuna rete
+Nav tīkla
+
+Telefono
+Tālrunis
+
+Non abbinato
+Nav sapārots
+
+Profili
+Profili
+
+Normali
+Parasti
+
+Resta in basso; le finestre si fermano sopra di lei.
+Paliek apakšā; logi apstājas virs tās.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+Pavirzās malā zem loga: atgriežas, kad rādītājs ir apakšā.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+Tālrunis meklē datoru mājas tīklā: pievienojiet kabeli un atgriezieties šeit.
+
+Scrivi questo codice su «{}»
+Ievadiet šo kodu ierīcē “{}”
+
+Così il telefono sa che è proprio questo computer.
+Lai tālrunis zinātu, ka tas tiešām ir šis dators.
+
+File, notifiche e chiamate del telefono arrivano qui.
+Šeit nonāk tālruņa faili, paziņojumi un zvani.
+
+Apri JustOS Link sul telefono
+Atveriet JustOS Link tālrunī
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+Datoru sarakstā pieskarieties “{}”: šeit parādīsies kods.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+To var izdarīt arī vēlāk, Iestatījumos.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+Diskā nav atrasti profili: ir tikai pamatsistēma.
+
+Sempre incluso
+Vienmēr iekļauts
+
+Niente da scaricare: è già tutto sul computer.
+Nekas nav jālejupielādē: viss jau ir datorā.
+
+1 programma si installerà da solo, in sottofondo.
+1 programma instalēsies pati, fonā.
+
+{} programmi si installeranno da soli, in sottofondo.
+Programmas, kas instalēsies pašas fonā: {}.
+
+{} Appena c'è la rete.
+{} Tiklīdz būs tīkls.
+
+Manca il driver, oppure il computer non ne ha una.
+Trūkst draivera, vai datoram tādas nav.
+
+Nessuna connessione
+Nav savienojuma
+
+Internet funziona
+Internets darbojas
+
+Rete locale soltanto
+Tikai lokālais tīkls
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+Pievienojiet tīkla kabeli vai izvēlieties Wi-Fi tīklu Iestatījumos.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+Varat turpināt arī bez tīkla: pievienojiet to vēlāk.
+
+Configurazione
+Iestatīšana
+
+Benvenuto
+Laipni lūdzam
+
+Account
+Konts
+
+Profilo
+Profils
+
+Scrivi il tuo nome.
+Ievadiet savu vārdu.
+
+Le due password non sono uguali.
+Abas paroles nesakrīt.
+
+Dai un nome al computer.
+Piešķiriet datoram nosaukumu.
+
+Profili pronti
+Profili gatavi
+
+Un programma non si è installato
+Viena programma neinstalējās
+
+{} programmi non si sono installati
+Programmas, kas neinstalējās: {}
+
+Installo {} di {}
+Instalē {} no {}
+
+In attesa: {} di {}
+Gaida: {} no {}
+
+manca il segno =
+trūkst zīmes =
+
+order non è un numero
+order nav skaitlis
+
+nome di pacchetto non valido: {}
+nederīgs pakotnes nosaukums: {}
+
+id {} già usato
+id {} jau izmantots
+
+serve un solo profilo con required=yes
+vajadzīgs tieši viens profils ar required=yes
+
+Ricerca della rete…
+Meklē tīklu…
+
+Verifica della password…
+Pārbauda paroli…
+
+nome di rete non valido
+nederīgs tīkla nosaukums
+
+rete non trovata
+tīkls nav atrasts
+
+serve la password
+vajadzīga parole
+
+tipo di rete non supportato
+tīkla veids netiek atbalstīts
+
+rifiutato dal router (stato {})
+maršrutētājs noraidīja (statuss {})
+
+la scheda Wi-Fi si è fermata
+Wi-Fi karte pārstāja darboties
+
+Wi-Fi spento dal tasto del computer
+Wi-Fi izslēgts ar datora taustiņu
+
+il router non risponde
+maršrutētājs neatbild
+
+disconnesso dal router (motivo {})
+maršrutētājs atvienoja (iemesls {})
+
+il certificato del server non è quello atteso
+servera sertifikāts nav gaidītais
+
+il server di autenticazione non risponde come dovrebbe
+autentifikācijas serveris neatbild, kā vajadzētu
+
+un altro dispositivo audio è già collegato
+jau ir pievienota cita audio ierīce
+
+il dispositivo non riceve audio (A2DP)
+ierīce neuztver audio (A2DP)
+
+il dispositivo non apre lo stream audio
+ierīce neatver audio straumi
+
+il dispositivo non elenca i suoi stream (codice {})
+ierīce neuzskaita savas straumes (kods {})
+
+il dispositivo non apre lo stream (codice {})
+ierīce neatver straumi (kods {})
+
+il controller non si collega (codice {})
+kontrolieris neizveido savienojumu (kods {})
+
+il dispositivo non risponde: è acceso e vicino?
+ierīce neatbild: vai tā ir ieslēgta un tuvumā?
+
+collegamento non riuscito (codice {})
+savienojums neizdevās (kods {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+atslēga noraidīta: ierīce jāsapāro vēlreiz
+
+associazione non riuscita (codice {})
+savienošana pārī neizdevās (kods {})
+
+il dispositivo si è scollegato
+ierīce atvienojās
+
+cifratura non riuscita
+šifrēšana neizdevās
+
+il dispositivo non ha il servizio HID
+ierīcei nav HID pakalpojuma
+
+manca la mappa dei report HID
+trūkst HID atskaišu kartes
+
+mappa dei report illeggibile (codice {})
+nelasāma atskaišu karte (kods {})
+
+il dispositivo non manda input
+ierīce nesūta ievadi
+
+il dispositivo non apre il canale
+ierīce neatver kanālu
+
+il dispositivo rifiuta il canale
+ierīce atsaka kanālu
+
+il dispositivo non configura il canale
+ierīce nekonfigurē kanālu
+
+configurazione del canale rifiutata
+kanāla konfigurācija noraidīta
+
+il controller non accetta la ricerca
+kontrolieris nepieņem meklēšanu
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth ir aizņemts ar citu darbību
+
+Bluetooth è spento
+Bluetooth ir izslēgts
+
+indirizzo non valido
+nederīga adrese
+
+dispositivo non trovato: cercalo prima
+ierīce nav atrasta: vispirms sameklējiet to
+
+dispositivo non associato
+ierīce nav sapārota
+
+il dispositivo non risponde
+ierīce neatbild
+
+il dispositivo non vuole associarsi
+ierīce nevēlas savienoties pārī
+
+conferma non valida
+nederīgs apstiprinājums
+
+il dispositivo non regge la sicurezza richiesta
+ierīce neatbalsta nepieciešamo drošību
+
+il dispositivo ha già troppe associazioni
+ierīcei jau ir pārāk daudz savienojumu pārī
+
+i numeri non coincidono
+skaitļi nesakrīt
+
+la crittografia non funziona su questo sistema
+kriptogrāfija šajā sistēmā nedarbojas
+
+chiave pubblica non valida
+nederīga publiskā atslēga
+
+verifica della chiave non riuscita
+atslēgas pārbaude neizdevās
+
+il dispositivo non dà una chiave
+ierīce nedod atslēgu
+
+cifratura non riuscita (codice {})
+šifrēšana neizdevās (kods {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+nav atslēgas: ierīce jāsapāro vēlreiz
+
+Password
+Parole
+
+Router
+Maršrutētājs
+
+Monitor
+Monitors
+
+Privacy
+Privātums
+
+Emoji
+Emocijzīmes
+
+Bus
+Kopne
+
+Audio
+Audio
+
+Thread
+Pavedieni
+
+Shell
+Čaula
+
+Link
+Link
+
+Scorciatoie da tastiera
+Īsinājumtaustiņi
+
+Mac
+Mac
+
+richiesta sconosciuta
+nezināms pieprasījums
+
+scarico {}%
+lejupielādē {}%
+
+{}: solo indirizzi http e https
+{}: tikai http un https adreses
+
+archivio sconosciuto
+nezināms arhīvs
+
+nessuno stream SBC libero sul dispositivo
+ierīcē nav brīvas SBC straumes
+
+configurazione audio rifiutata (codice {})
+audio konfigurācija noraidīta (kods {})
+
+collegamento audio perso
+audio savienojums pazaudēts
+
+Cuffie Bluetooth
+Bluetooth austiņas
+
+autenticazione rifiutata (codice {})
+autentifikācija noraidīta (kods {})
+
+tempo scaduto
+iestājās noildze
+
+cifratura rifiutata (codice {})
+šifrēšana noraidīta (kods {})
+
+collegamento perso
+savienojums pazaudēts
+
+tastiera e mouse
+tastatūra un pele
+
+cuffie o cassa
+austiņas vai skaļrunis
+
+nessun adattatore Bluetooth
+nav Bluetooth adaptera
+
+risposta inattesa ({})
+negaidīta atbilde ({})
+
+codice sbagliato
+nepareizs kods
+
+associazione rifiutata (codice {})
+savienošana pārī noraidīta (kods {})
+
+chiave troppo corta
+pārāk īsa atslēga
+
+associazione annullata
+savienošana pārī atcelta
+
+cifratura: tempo scaduto
+šifrēšana: iestājās noildze
+
+nessun telefono connesso
+nav savienota tālruņa
+
+{} inviato
+{} nosūtīts
+
+{} ({} libera)
+{} ({} brīvi)
+
+Batteria {}%{}
+Akumulators {}%{}
+
+, collegata
+, pievienots strāvai
+
+Attivo (UEFI Secure Boot)
+Ieslēgts (UEFI drošā sāknēšana)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\nIerīce: {}\n
+
+senza driver
+bez draivera
+
+Versione {}
+Versija {}
+
+Dispositivo: {}
+Ierīce: {}
+
+ · sola lettura
+ · tikai lasāms
+
+{} dispositivi, 1 senza driver
+Ierīces: {}, 1 bez draivera
+
+{} dispositivi, {} senza driver
+Ierīces: {}, bez draivera: {}
+
+Nessun driver: {}
+Nav draivera: {}
+
+Driver: {}
+Draiveris: {}
+
+Controllo…
+Pārbauda…
+
+Installa {}
+Instalēt {}
+
+Scarico… {}%
+Lejupielādē… {}%
+
+Installo… {}%
+Instalē… {}%
+
+justOS {}, funzionante
+justOS {}, darbojas
+
+Associare {}?
+Vai savienot pārī ar {}?
+
+I calcoli fatti compaiono qui:
+Šeit parādīsies jūsu aprēķini:
+
+Aggiungi (M+)
+Pieskaitīt (M+)
+
+Sottrai (M−)
+Atņemt (M−)
+
+Richiama (MR)
+Izsaukt (MR)
+
+Santo Stefano
+Otrie Ziemassvētki
+
+{} alle {}
+{} plkst. {}
+
+altri {}
+vēl {}
+
+stessa ora
+tas pats laiks
+
+tra {} min
+pēc {} min
+
+tra {} h
+pēc {} h
+
+tra {} h {} min
+pēc {} h {} min
+
+Qui · {}
+Šeit · {}
+
+Posticipa ({} min)
+Atlikt ({} min)
+
+Fermo · {} giri
+Apturēts · apļi: {}
+
+I giri compaiono qui (L o Invio mentre corre).
+Šeit parādās apļi (L vai Enter, kamēr darbojas).
+
+Giro {}
+Aplis {}
+
+Suona alle {}:{}
+Zvanīs {}:{}
+
+Scegli quanto e premi Avvia
+Izvēlieties ilgumu un nospiediet Sākt
+
+Altro: 7:30, 90 o 1:15:00
+Cits: 7:30, 90 vai 1:15:00
+
+nessuna rete
+nav tīkla
+
+ · batteria {}%{}
+ · akumulators {}%{}
+
+{} (aggiornato)
+{} (atjaunināts)
+
+Configuro…
+Konfigurē…
+
+Leggo i pacchetti…
+Nolasa pakotnes…
+
+altri pacchetti
+citas pakotnes
+
+Memoria insufficiente.
+Nepietiek atmiņas.
+
+Preparo…
+Sagatavo…
+
+Installare «{}»?
+Vai instalēt “{}”?
+
+Versione {} · occupa {}
+Versija {} · aizņem {}
+
+Rimovibile (USB)
+Noņemams (USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · nodalījumi: {}
+
+{}: espulso, puoi scollegarlo
+{}: izgrūsts, varat to atvienot
+
+Documento PDF
+PDF dokuments
+
+Programma Windows
+Windows programma
+
+Pacchetto Debian
+Debian pakotne
+
+Invio apre · Spazio chiude
+Enter atver · Atstarpe aizver
+
+Cerco…
+Meklē…
+
+{} trovati…
+Atrasti: {}…
+
+1 risultato
+1 rezultāts
+
+{} risultati
+Rezultāti: {}
+
+1 elemento
+1 vienums
+
+{} elementi
+Vienumi: {}
+
+Installazione finita.
+Instalēšana pabeigta.
+
+{} app · {} programmi
+Lietotnes: {} · programmas: {}
+
+{} app aperte · {} programmi · {} thread
+Atvērtās lietotnes: {} · programmas: {} · pavedieni: {}
+
+1 disco
+1 disks
+
+{} dischi
+Diski: {}
+
+Terminare «{}»?
+Vai beigt “{}”?
+
+1 minuto
+1 minūte
+
+{} ore e {} minuti
+{} h un {} min
+
+{} minuti
+{} min
+
+Nessun brano contiene «{}».
+Nevienā dziesmā nav “{}”.
+
+Ultimi 7 giorni
+Pēdējās 7 dienas
+
+Ultimi 30 giorni
+Pēdējās 30 dienas
+
+Nessuna nota contiene «{}».
+Nevienā piezīmē nav “{}”.
+
+Salvataggio…
+Saglabā…
+
+Eliminare «{}»?
+Vai dzēst “{}”?
+
+Salvato: {}
+Saglabāts: {}
+
+ — modificato
+ — rediģēts
+
+{} × {} pixel
+{} × {} pikseļi
+
+Aggiunta alle Preferite
+Pievienots izlasei
+
+Tolta dalle Preferite
+Noņemts no izlases
+
+1 foto
+1 fotoattēls
+
+{} foto
+Fotoattēli: {}
+
+Immagine {}
+Attēls {}
+
+Indirizzo IP
+IP adrese
+
+Rete e Wi-Fi
+Tīkls un Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Wi-Fi adapteris nav atrasts.
+
+Connessa · {}
+Savienots · {}
+
+{} · conosciuta
+{} · zināms
+
+Nessuna scheda audio trovata.
+Skaņas karte nav atrasta.
+
+Scarico justOS {}
+Lejupielādē justOS {}
+
+Installo justOS {}
+Instalē justOS {}
+
+Nessun adattatore Bluetooth trovato.
+Bluetooth adapteris nav atrasts.
+
+Nessun dispositivo.
+Nav ierīču.
+
+Quelli associati e quelli trovati compaiono qui.
+Šeit parādās sapārotās un atrastās ierīces.
+
+Nessuna app l'ha chiesto.
+Neviena lietotne to nav prasījusi.
+
+Monitor {}
+Monitors {}
+
+Spengo…
+Izslēdz…
+
+Accendo…
+Ieslēdz…
+
+Trovati {} dispositivi
+Atrastas ierīces: {}
+
+Associo…
+Savieno pārī…
+
+Collego…
+Savieno…
+
+Scollego…
+Atvieno…
+
+Dimentico…
+Aizmirst…
+
+Nessuna impostazione trovata.
+Iestatījumi nav atrasti.
+
+1 completato
+1 pabeigts
+
+{} completati
+Pabeigti: {}
+
+Tra 7 giorni
+Pēc 7 dienām
+
+Processore, memoria, versione
+Procesors, atmiņa, versija
+
+oggi alle {}:{}
+šodien plkst. {}:{}
+
+{}/{} alle {}:{}
+{}/{} plkst. {}:{}
+
+{} installata
+{} ir instalēts
+
+Ultimo controllo: {}
+Pēdējā pārbaude: {}
+
+Versione {} (prima {})
+Versija {} (iepriekš {})
+
+Scarico…
+Lejupielādē…
+
+{} rimossa
+{} ir noņemts
+
+Ultima versione {}
+Jaunākā versija {}
+
+Vuoi installarla?
+Vai instalēt to?
+
+justOS e justScript
+justOS un justScript
+
+Scrivi qui…
+Rakstiet šeit…
+
+Senza titolo.txt
+Bez nosaukuma.txt
+
+1 sostituzione
+1 aizstāšana
+
+{} sostituzioni
+Aizstāšanas: {}
+
+{} trovati
+Atrasti: {}
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+Rinda {}, kolonna {} · {} {} · {} {} · {} {}
+
+Trova…
+Atrast…
+
+Sostituisci…
+Aizstāt…
+
+{} — modificato
+{} — rediģēts
+
+Immagine PNG
+PNG attēls
+
+Immagine JPEG
+JPEG attēls
+
+Immagine GIF
+GIF attēls
+
+Immagine QOI
+QOI attēls
+
+{} × {} pixel · 
+{} × {} pikseļi · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+Uzdevumu pārvaldnieks (Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+Starpliktuves vēsture (Win+V)
+
+Programmi .exe
+.exe programmas
+
+Dischi NTFS e chiavette
+NTFS diski un USB atmiņas
+
+sito web
+tīmekļa vietne
+
+memoria insufficiente
+nepietiek atmiņas
+
+circa 1 minuto
+apmēram 1 minūte
+
+circa {} minuti
+apmēram {} min
+
+1 elemento eliminato.
+Izdzēsts 1 vienums.
+
+{} elementi eliminati.
+Izdzēsti vienumi: {}.
+
+Modifica i widget…
+Rediģēt logrīkus…
+
+Just+Sinistra, Destra
+Just+Pa kreisi, Pa labi
+
+Ingrandisci, ripristina
+Maksimizēt, atjaunot
+
+Negozio…
+Veikals…
+
+Desktop e finestre (F3)
+Darbvirsmas un logi (F3)
+
+Riavvia…
+Restartēt…
+
+Spegni…
+Izslēgt…
+
+{} righe
+{} rindas
+
+Invio incolla · Canc toglie
+Enter ielīmē · Del noņem
+
+{} copiato negli appunti.
+Nokopēts starpliktuvē: {}.
+
+1 app
+1 lietotne
+
+{} app
+Lietotnes: {}
+
+1 notifica · {}
+1 paziņojums · {}
+
+{} notifiche · {}
+Paziņojumi: {} · {}
+
+PIN errato
+Nepareizs PIN
+
+1 notifica
+1 paziņojums
+
+{} notifiche
+Paziņojumi: {}
+
+I miei dispositivi
+Manas ierīces
+
+Nessun adattatore Wi-Fi
+Nav Wi-Fi adaptera
+
+Nessun adattatore Bluetooth
+Nav Bluetooth adaptera
+
+Aggiorno i programmi Windows
+Atjaunina Windows programmas
+
+Preparo i programmi Windows
+Sagatavo Windows programmas
+
+«{}» e altri {}
+“{}” un vēl {}
+
+Puoi riprovare ({})
+Varat mēģināt vēlreiz ({})
+
+Annullo…
+Atceļ…
+
+Ultimi ritocchi…
+Pēdējie pieskārieni…
+
+{} rimasti
+Atlicis: {}
+
+Verso {}
+Uz {}
+
+Sveglia · {}
+Modinātājs · {}
+
+Posticipa (9 min)
+Atlikt (9 min)
+
+Chiavetta · {}
+USB atmiņa · {}
+
+1 aggiornamento
+1 atjauninājums
+
+{} aggiornamenti
+Atjauninājumi: {}
+
+Liberi {}
+Brīvi {}
+
+{} espulsa
+{} izgrūsts
+
+Ora puoi scollegarla.
+Tagad varat to atvienot.
+
+Rete {}
+Tīkls {}
+
+{} liberi
+{} brīvi
+
+Altre {}
+Vēl {}
+
+I prossimi eventi
+Gaidāmie notikumi
+
+dalla chiavetta USB
+no USB atmiņas
+
+dalla chiavetta
+no USB atmiņas
+
+dalla scheda
+no kartes
+
+nessuna partizione
+nav nodalījumu
+
+1 partizione
+1 nodalījums
+
+{} partizioni
+Nodalījumi: {}
+
+Mancano circa {} minuti
+Atlikušas apmēram {} min
+
+scheda SD
+SD karte
+
+Installa justOS sul computer
+Instalēt justOS datorā
+
+{} · {} · {} liberi
+{} · {} · {} brīvi
+
+Installare accanto?
+Vai instalēt blakus?
+
+Installo justOS
+Instalē justOS
+
+Installa justOS
+Instalēt justOS
+
+Rete cablata {}
+Vadu tīkls {}
+
+Rete cablata · {}
+Vadu tīkls · {}
+
+Connesso · indirizzo {} (DHCP)
+Savienots · adrese {} (DHCP)
+
+Lingua: Italiano
+Valoda: itāļu
+
+Password (facoltativa)
+Parole (neobligāta)
+
+Sfondo · {}
+Fons · {}
+
+Controllo Internet…
+Pārbauda internetu…
+
+partizione EFI
+EFI nodalījums
+
+{}: percorso vuoto
+{}: tukšs ceļš
+
+swap Linux
+Linux mijmaiņas nodalījums
+
+dati ({} «{}»)
+dati ({} “{}”)
+
+dati ({})
+dati ({})
+
+contiene {}
+satur {}
+
+contiene {} e {}
+satur {} un {}
+
+troppo piccolo: servono almeno {}
+pārāk mazs: vajag vismaz {}
+
+caricatore BIOS
+BIOS ielādētājs
+
+Connessione…
+Savieno…
+
+atteso {}
+gaidīts {}
+
+inviarti notifiche
+sūtīt jums paziņojumus
+
+Disco {}:
+Disks {}:
+
+GitHub ha risposto {}
+GitHub atbildēja {}
+
+riga {}: {}
+{}. rinda: {}
+
+{} senza valore
+{} bez vērtības
+
+{} ripetuto
+{} atkārtojas
+
+order ripetuto
+order atkārtojas
+
+required ripetuto
+required atkārtojas
+
+funzione sconosciuta: {}
+nezināma funkcija: {}
+
+chiave sconosciuta: {}
+nezināma atslēga: {}
+
+manca {}
+trūkst {}
+
+password errata
+nepareiza parole
+
+segnale perso
+signāls pazaudēts
+
+Lingua
+Valoda
+
+Menu, finestre e app di justOS
+justOS izvēlnes, logi un lietotnes
+
+Lingua cambiata
+Valoda mainīta
+
+\nDischi:\n
+\nDiski:\n
+
+\nDispositivi:\n
+\nIerīces:\n
+
+Chiedo a GitHub l'ultima versione.
+Pieprasa GitHub jaunāko versiju.
+
+Torna a Privacy
+Atpakaļ uz Privātumu
+
+Programmi Linux e Windows dai progetti open source
+Linux un Windows programmas no atvērtā pirmkoda projektiem
+
+Just+Spazio
+Just+Atstarpe
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{} baiti
+
+required vale yes o no
+required jābūt yes vai no
+
+Salvata in Immagini › Rullino
+Saglabāts mapē Attēli › Kameras rullītis
+
+In corso · {} giri
+Darbojas · apļi: {}
+
+ in carica
+ uzlādē
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+Ievietojiet attēlus (PNG, JPEG, GIF, QOI) mapēs Attēli, Darbvirsma vai Lejupielādes.
+
+In rete: {}
+Tīklā: {}
+
+Salvata in Musica › Registrazioni
+Saglabāts mapē Mūzika › Ieraksti
+
+Installazione in corso…
+Instalē…
+
+Riavvia in Windows
+Restartēt Windows sistēmā
+
+1 in pausa
+1 pauzēta
+
+In pausa · {}
+Pauzēts · {}
+
+in carica
+uzlādē
+
+Benvenuto in justOS
+Laipni lūdzam justOS
+
+Nome in rete: {}
+Nosaukums tīklā: {}
+
+connessa
+savienots
+
+assente
+nav
+
+Layout tedesco
+Vācu izkārtojums
+
+Condividi
+Kopīgot
+
+In attesa…
+Gaida…
+
+Da accettare
+Jāpieņem
+
+Invio…
+Sūta…
+
+Inviato
+Nosūtīts
+
+Ricevuto
+Saņemts
+
+Rifiutato
+Noraidīts
+
+Nessuna rete: collegati a una rete per condividere
+Nav tīkla: izveidojiet savienojumu ar tīklu, lai kopīgotu
+
+Visibile come
+Redzams kā
+
+Nascosto: gli altri non vedono questo computer
+Paslēpts: citi šo datoru neredz
+
+Scegli un file, poi un dispositivo. O il contrario.
+Izvēlieties failu un tad ierīci. Vai otrādi.
+
+Scegli file
+Izvēlēties failu
+
+{} file pronti da inviare
+Sūtīšanai gatavi faili: {}
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+Meklē tuvumā esošas ierīces… Atveriet JustShare tālrunī vai citā datorā ar justOS tajā pašā tīklā.
+
+Computer
+Dators
+
+Testo
+Teksts
+
+Codice {} {}
+Kods {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+JustShare Android un pārlūkam: share.justapps.it
+
+vuole condividere un testo
+vēlas kopīgot tekstu
+
+vuole condividere un file
+vēlas kopīgot failu
+
+vuole condividere {} file
+vēlas kopīgot failus: {}
+
+e altri {}
+un vēl {}
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+Pieņemiet tikai tad, ja otra ierīce rāda to pašu kodu. Faili nonāk Lejupielādēs.
+
+Rifiuta
+Noraidīt
+
+Accetta
+Pieņemt
+
+VICINI
+TUVUMĀ
+
+TRASFERIMENTI
+PĀRSŪTĪŠANA
+
+{} vuole inviarti {}
+{} vēlas jums nosūtīt {}
+
+{} da {} è in Scaricati
+{} no {} ir Lejupielādēs
+
+{} file da {} sono in Scaricati
+{} faili no {} ir Lejupielādēs
+
+Testo da {} copiato negli appunti
+Teksts no {} nokopēts starpliktuvē
+
+annullato
+atcelts
+
+interrotto
+pārtraukts
+
+non raggiungibile
+nesasniedzams
+
+Cambia
+Mainīt
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Lai atgūtu Firefox: Terminālī deb get firefox-esr
+
+Ricevuto {} in Scaricati
+Saņemts {} mapē Lejupielādes
+
+Layout persiano
+Persiešu izkārtojums
+
+Tastiera persiana
+Persiešu tastatūra
+
+Tastiera inglese
+Angļu tastatūra
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+Jūs rakstāt latīņu burtiem: Alt+Shift atgriežas uz persiešu valodu
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+Jūs rakstāt persiski: Alt+Shift pārslēdz uz latīņu burtiem
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+diskā ir vecā tipa nodalījumi (MBR), nevis GPT
+
+altri dati
+citi dati
+
+Accanto a quello che c'è: non si può
+Blakus esošajam: nav iespējams
+
+Resta com'è: {}
+Paliek kā ir: {}
+
+justOS prende {} di spazio libero
+justOS aizņem {} brīvās vietas
+
+Linux (cifrato con LUKS)
+Linux (šifrēts ar LUKS)
+
+FreeBSD o Linux (ZFS)
+FreeBSD vai Linux (ZFS)
+
+Converti
+Konvertēt
+
+Azioni
+Darbības
+
+Dimezza
+Samazināt uz pusi
+
+Specchia
+Apmest
+
+Bianco e nero
+Melnbalts
+
+Quadrata
+Kvadrāts
+
+Estrai
+Atspiest
+
+Comprimi
+Saspiest
+
+Copia percorso
+Kopēt ceļu
+
+compressa
+saspiests
+
+ruotata
+pagriezts
+
+specchiata
+apmests
+
+quadrata
+kvadrātveida
+
+bianco e nero
+melnbalts
+
+dimezzata
+samazināts uz pusi
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Pieskarieties Shift, lai konvertētu, Ctrl — rīkiem, Alt — darbībām
+
+Niente per questi file
+Šiem failiem nekā nav
+
+Percorso copiato
+Ceļš nokopēts
+
+Non c'è abbastanza memoria.
+Nepietiek atmiņas.
+
+il file non c'è più
+faila vairs nav
+
+{} è nel cestino.
+{} ir atkritnē.
+
+{} elementi sono nel cestino.
+Atkritnē ir vienumi: {}.
+
+{} ha una copia accanto.
+{} blakus ir kopija.
+
+{} copie accanto agli originali.
+Kopijas blakus oriģināliem: {}.
+
+Fatto: {}
+Gatavs: {}
+
+Fatti {} file.
+Izveidoti faili: {}.
+
+l'audio non si legge
+skaņu nevar nolasīt
+
+è troppo lungo per la memoria libera
+tas ir pārāk garš brīvajai atmiņai
+
+il volume è già al massimo
+tas jau ir maksimāli skaļš
+
+non c'è testo da leggere
+nav teksta, ko nolasīt
+
+è già compatta così
+mazāku to vairs nevar padarīt
+
+la foto è troppo grande
+fotoattēls ir pārāk liels
+
+la foto non si legge, o è troppo grande
+fotoattēlu nevar nolasīt, vai tas ir pārāk liels
+
+è troppo grande per la memoria libera
+tas ir pārāk liels brīvajai atmiņai
+
+ci sono troppe cartelle una dentro l'altra
+pārāk daudz mapju cita citā
+
+non è un archivio che si legge, o è troppo grande
+tas nav nolasāms arhīvs, vai tas ir pārāk liels
+
+Volume al massimo
+Pilns skaļums
+
+Crea una copia
+Izveidot kopiju
+
+ora
+tagad
+
+Troppe schede aperte
+Atvērts pārāk daudz ciļņu
+
+Un programma è in corso: chiudi ancora per fermarlo
+Darbojas programma: aizveriet vēlreiz, lai to apturētu
+
+Nuovo file
+Jauns fails
+
+Serve un browser: Point è nel Negozio.
+Nepieciešams pārlūks: Point ir Veikalā.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+Ielīmējiet magnētsaiti vai meklējiet brīvas filmas, mūziku un grāmatas
+
+La ricerca non risponde.
+Meklēšana neatbild.
+
+La ricerca risponde con l'errore {}.
+Meklēšana atbild ar kļūdu {}.
+
+La ricerca non risponde: {}
+Meklēšana neatbild: {}
+
+Cerco chi ce l'ha… · {} connessi
+Meklē, kam tas ir… · savienoti: {}
+
+Controllo i file · {}
+Pārbauda failus · {}
+
+ · {} min
+ · {} min
+
+ · {} ore
+ · {} h
+
+Finito · {}
+Pabeigts · {}
+
+Nessun download
+Nav lejupielāžu
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+Ielīmējiet magnētsaiti vai atveriet .torrent failu: faili nonāk Lejupielādēs.
+
+Libro
+Grāmata
+
+Programma
+Programma
+
+Scarica
+Lejupielādēt
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+Meklēšana notiek Internet Archive, brīvu darbu bibliotēkā.
+
+Apri Scaricati
+Atvērt Lejupielādes
+
+Torna ai download
+Atpakaļ pie lejupielādēm
+
+Dall'Internet Archive: materiale libero, per nome.
+No Internet Archive: brīvi darbi, pēc nosaukuma.
+
+Scarica solo ciò che hai il diritto di avere.
+Lejupielādējiet tikai to, uz ko jums ir tiesības.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point ir justOS pārlūks: viegls un bez reklāmām. Firefox ir Veikalā.
+
+Il browser completo, per i siti che chiedono JavaScript.
+Pilnvērtīgs pārlūks vietnēm, kurām vajag JavaScript.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR atver jebkuru vietni: video, pastu, banku. Tas ir smagāks par justOS pārlūku Point: izmantojiet to vietnēm, ko Point nevar parādīt. Lai saites atvērtu ar Firefox: Iestatījumi › Noklusējuma lietotnes.
+
+Apre i programmi per Windows (.exe e .msi).
+Atver Windows programmas (.exe un .msi).
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Ar Wine dubultklikšķis uz .exe vai .msi faila atver programmu vai tās instalētāju. Tas ir Debian Wine tikai 64 bitu programmām: dažas lielas programmas nepalaižas, un 3D spēles ir lēnas.
+
+Un disegno al volo, o due frecce su una schermata.
+Ātra skice vai divas bultas uz ekrānuzņēmuma.
+
+Sfoglia, ordina e ritocca le foto.
+Pārlūkojiet, kārtojiet un retušējiet fotoattēlus.
+
+Sviluppa le foto RAW, come Lightroom.
+Attīstiet RAW fotoattēlus kā Lightroom.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable kataloģizē un attīsta RAW fotoattēlus, neaiztiekot oriģinālus. Tam vajag datoru ar vismaz 4 GB atmiņas.
+
+Lo sviluppo dei RAW, nei dettagli.
+RAW attīstīšana līdz pēdējai detaļai.
+
+Sceglie un colore e ne dà il codice.
+Izvēlieties krāsu un iegūstiet tās kodu.
+
+Guarda, confronta e gestisce i caratteri.
+Skatiet, salīdziniet un pārvaldiet fontus.
+
+Scrive documenti, leggerissimo.
+Rakstiet dokumentus, ļoti viegls.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord raksta vēstules un dokumentus un atver .doc un .odt failus datoros, kuriem LibreOffice ir par smagu.
+
+La contabilità di casa o di una piccola impresa.
+Mājas vai maza uzņēmuma grāmatvedība.
+
+Le spese di casa, con grafici chiari.
+Mājas tēriņi ar pārskatāmām diagrammām.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank reģistrē ienākumus un tēriņus un parāda, kur aiziet nauda. Tas importē bankas failus (QIF, OFX, CSV).
+
+Appunti collegati tra loro, come un wiki.
+Savstarpēji saistītas piezīmes, kā viki.
+
+Unisce, divide e riordina i PDF.
+Apvienojiet, sadaliet un pārkārtojiet PDF.
+
+L'albero genealogico di famiglia.
+Dzimtas koks.
+
+La posta elettronica, veloce e leggera.
+E-pasts, ātrs un viegls.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail lasa IMAP un POP pastkastes un palaižas vienā mirklī pat vecos datoros.
+
+Le notizie dei siti che segui (RSS).
+Jaunumi no vietnēm, kurām sekojat (RSS).
+
+Sistema titoli e copertine della musica.
+Sakārtojiet mūzikas nosaukumus un vākus.
+
+Converte la musica in un altro formato.
+Konvertējiet mūziku citā formātā.
+
+Confronta file e cartelle, fianco a fianco.
+Salīdziniet failus un mapes blakus.
+
+Guarda e cambia i byte di un file.
+Skatiet un mainiet faila baitus.
+
+La storia di un progetto Git, a colori.
+Git projekta vēsture krāsās.
+
+Apre e modifica i database SQLite.
+Atveriet un rediģējiet SQLite datubāzes.
+
+Il sudoku, da facile a molto difficile.
+Sudoku, no viegla līdz ļoti grūtam.
+
+Il campo minato.
+Mīnu lauks.
+
+Il solitario con le tessere del mahjong.
+Pasjanss ar madžonga kauliņiem.
+
+Gli scacchi, contro il computer o un amico.
+Šahs pret datoru vai draugu.
+
+I blocchi che cadono.
+Krītošie bloki.
+
+Il serpente che mangia e cresce.
+Čūska, kas ēd un aug.
+
+Forza quattro.
+Četri rindā.
+
+Il Reversi (Othello).
+Reversi (Othello).
+
+Sposta i blocchi e libera quello giusto.
+Pārbīdiet klučus un atbrīvojiet īsto.
+
+Svuota la tavola a gruppi di colore.
+Notīriet laukumu pa krāsu grupām.
+
+Le versioni del tuo codice.
+Jūsu koda versijas.
+
+Il linguaggio Python 3.
+Python 3 valoda.
+
+JavaScript fuori dal browser, con npm.
+JavaScript ārpus pārlūka, ar npm.
+
+I compilatori C e C++.
+C un C++ kompilatori.
+
+Il linguaggio Go.
+Go valoda.
+
+Il linguaggio Rust, lo stesso di justOS.
+Rust valoda, tā pati, kurā rakstīts justOS.
+
+Il linguaggio Ruby.
+Ruby valoda.
+
+Il linguaggio PHP, con un piccolo server.
+PHP valoda ar mazu serveri.
+
+Un database in un solo file.
+Datubāze vienā failā.
+
+L'editor Vim, rifatto.
+Redaktors Vim, pārtaisīts.
+
+Processi e memoria, nel Terminale.
+Procesi un atmiņa Terminālī.
+
+Più terminali in uno.
+Vairāki termināļi vienā.
+
+Due cartelle affiancate, nel Terminale.
+Divas mapes blakus, Terminālī.
+
+Apre e crea archivi 7z, zip e molti altri.
+Atveriet un veidojiet 7z, zip un daudzus citus arhīvus.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+Terminālī: 7z x archive.7z atver to, 7z a new.7z folder to izveido.
+
+Copia solo ciò che è cambiato.
+Kopējiet tikai mainīto.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+PDF no Termināļa: apvienot, sadalīt, noņemt paroli.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+Piemērs: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+Nolasiet tekstu attēlos (OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+Piemērs: tesseract photo.png text -l ita ieraksta failā text.txt to, kas rakstīts fotoattēlā.
+
+I dati nascosti nelle foto.
+Fotoattēlos paslēptie dati.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg parāda kameru, datumu un vietu; exiftool -all= photo.jpg tos noņem.
+
+Scarica video e audio da molti siti.
+Lejupielādējiet video un audio no daudzām vietnēm.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+Piemērs: yt-dlp adrese. Lejupielādējiet tikai to, uz ko jums ir tiesības.
+
+Cosa c'è sulla tua rete.
+Kas ir jūsu tīklā.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap uzskaita datorus un atvērtos portus. Izmantojiet to tikai savos tīklos vai ar atļauju.
+
+Entra in un altro computer (SSH).
+Pieslēdzieties citam datoram (SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computer atver termināli citā datorā; scp kopē failus turp.
+
+Il tuo computer in una schermata.
+Jūsu dators vienā ekrānā.
+
+La pioggia di Matrix nel Terminale.
+Matrix lietus Terminālī.
+
+Il browser di justOS: leggero e senza pubblicità.
+justOS pārlūks: viegls un bez reklāmām.
+
+Crea
+Izveidot
+
+Metti
+Pievienot
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+Velciet logrīku, lai to pārvietotu pa darbvirsmu. Šeit veidojat savu: tekstu, atpakaļskaitīšanu, failu, laiku.
+
+Calendario, sistema, note e i tuoi
+Kalendārs, sistēma, piezīmes un jūsējie
+
+Nuovo widget
+Jauns logrīks
+
+Cosa mostra
+Ko tas rāda
+
+Il testo in grande
+Lielais teksts
+
+Il giorno: 30/6/2027
+Diena: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+Fails: /home/Documenti/lista.txt
+
+Simbolo
+Simbols
+
+Un clic apre
+Klikšķis atver
+
+Un'app, un indirizzo o un file. Vuoto: niente
+Lietotne, adrese vai fails. Tukšs: nekas
+
+Il widget non si può scrivere sul disco
+Logrīku nevar ierakstīt diskā
+
+Vacanze
+Brīvdienas
+
+calendario
+kalendārs
+
+Data
+Datums
+
+Conto alla rovescia
+Atpakaļskaitīšana
+
+File di testo
+Teksta fails
+
+Scrivi il testo da mostrare
+Uzrakstiet rādāmo tekstu
+
+Scrivi una data, per esempio 30/6/2027
+Ierakstiet datumu, piemēram, 30/6/2027
+
+Questo file non c'è
+Šāda faila nav
+
+giorno che manca
+diena atlikusi
+
+giorni che mancano
+dienas atlikušas
+
+giorno passato
+diena pagājusi
+
+giorni passati
+dienas pagājušas
+
+di memoria in uso
+atmiņas aizņemts
+
+liberi
+brīvi
+
+Creato da te
+Jūsu veidoti
+
+Non c'è un'app che si chiama {}
+Nav lietotnes ar nosaukumu {}
+
+dice a un SSD quali blocchi sono liberi
+paziņo SSD, kuri bloki ir brīvi
+
+Fa parte di justOS: non si può eliminare.
+Tā ir daļa no justOS: to nevar noņemt.
+
+«{}» è aperta: chiudila e riprova.
+“{}” ir atvērta: aizveriet to un mēģiniet vēlreiz.
+
+Non disinstallata: {}
+Nav atinstalēta: {}
+
+Disinstallata, con {} di dati.
+Atinstalēta kopā ar datiem ({}).
+
+Disinstallata.
+Atinstalēta.
+
+Si apre il suo programma di disinstallazione.
+Atveras tās atinstalētājs.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+Saīsne noņemta: tās faili vēl ir Wine C: diskā.
+
+Elimina app
+Dzēst lietotni
+
+Spostare «{}» nel Cestino?
+Vai pārvietot “{}” uz atkritni?
+
+Spostare {} app nel Cestino?
+Vai pārvietot lietotnes ({}) uz atkritni?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+Tā tiek atinstalēta, kad iztukšojat atkritni. Līdz tam varat to atjaunot.
+
+Elimina anche i suoi dati
+Dzēst arī tās datus
+
+Impostazioni, salvataggi e cache
+Iestatījumi, saglabājumi un kešatmiņa
+
+Nessun dato trovato
+Dati nav atrasti
+
+Impostazioni, salvataggi e cache: {}
+Iestatījumi, saglabājumi un kešatmiņa: {}
+
+Questa app non è più installata.
+Šī lietotne vairs nav instalēta.
+
+Conferma nella finestra che si è aperta.
+Apstipriniet atvērtajā logā.
+
+Rimetti a posto
+Atlikt atpakaļ
+
+Scarica con BitTorrent: link magnet e file .torrent.
+Lejupielādes ar BitTorrent: magnētsaites un .torrent faili.
+
+Per aprirlo, installa Torrent dal Negozio.
+Lai to atvērtu, instalējiet Torrent no Veikala.
+
+I siti vedono questo PC come
+Vietnes redz šo datoru kā
+
+Dal prossimo avvio del browser
+No nākamās pārlūka palaišanas
+
+Cerca o indirizzo
+Meklēt vai adrese
+
+Ricarica
+Pārlādēt
+
+Segnalibro
+Grāmatzīme
+
+Segnalibri
+Grāmatzīmes
+
+Apri con un altro browser
+Atvērt citā pārlūkā
+
+Schede
+Cilnes
+
+Chiudi scheda
+Aizvērt cilni
+
+Elementi bloccati: {}
+Bloķētie elementi: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+Tīmeklis, viegli: reklāmas tiek bloķētas pirms ielādes.
+
+Nessun segnalibro
+Vēl nav grāmatzīmju
+
+Apri una pagina e premi la stella.
+Atveriet lapu un nospiediet zvaigznīti.
+
+Nessuna pagina visitata
+Vēl nav apmeklētu lapu
+
+Cancella cronologia
+Notīrīt vēsturi
+
+Mostra altro
+Rādīt vairāk
+
+Mostra tutto
+Rādīt visu
+
+Esegue gli script delle pagine
+Izpilda lapu skriptus
+
+JavaScript non è disponibile su questo sistema.
+JavaScript šajā sistēmā nav pieejams.
+
+Estensioni
+Paplašinājumi
+
+Blocco pubblicità
+Reklāmu bloķētājs
+
+Pubblicità, tracciamento e avvisi sui cookie
+Reklāmas, izsekotāji un sīkdatņu paziņojumi
+
+Aggiungi le tue in {}
+Pievienojiet savus failā {}
+
+Caricamento…
+Ielādē…
+
+Impossibile aprire la pagina
+Neizdevās atvērt lapu
+
+È un file, non una pagina.
+Šis ir fails, nevis lapa.
+
+Salva in Scaricati
+Saglabāt Lejupielādēs
+
+Salvato in Scaricati: {}
+Saglabāts Lejupielādēs: {}
+
+Cerca nella pagina
+Meklēt lapā
+
+Solo il testo
+Tikai teksts
+
+Tutta la pagina
+Rādīt visu lapu
+
+Risultati: {}
+Rezultāti: {}
+
+Niente da leggere
+Nav ko lasīt
+
+Questa pagina non ha testo da leggere.
+Šajā lapā nav lasāma teksta.
+
+Il server ha risposto con l'errore {}.
+Serveris atbildēja ar kļūdu {}.
+
+Point non apre i link {}:
+Point neatver {}: saites
+
+Schede in alto
+Cilnes augšā
+
+Schede di lato
+Cilnes sānos
+
+In una riga sopra la pagina, non nella barra laterale
+Rindā virs lapas, nevis sānjoslā
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+Dators to redz, bet tā neatbild, kad to lasa. Mēģiniet citu pieslēgvietu.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+Dators to redz, bet tajā nav neviena justOS pazīstama formāta.
+
+Barra laterale
+Sānjosla
+
+Hello
+Sveiki
+
+giorno {} di 365
+{}. diena no 365
+
+Mancano
+Atlicis
+
+{} giorni
+Dienas: {}
+
+Messaggio
+Ziņojums
+
+Riapri la scheda chiusa
+Atvērt aizvērto cilni
+
+Salva la pagina
+Saglabāt lapu
+
+Trova nella pagina
+Meklēt lapā
+
+Vista lettura
+Lasīšanas skats
+
+Rimpicciolisci
+Tālināt
+
+Pagina iniziale
+Sākumlapa
+
+Impostazioni di Point
+Point iestatījumi
+
+Ci sono già 8 schede: chiudine una.
+Jau ir 8 cilnes: aizveriet kādu.
+
+Aggiunta ai segnalibri
+Pievienots grāmatzīmēm
+
+Tolta dai segnalibri
+Noņemts no grāmatzīmēm
+
+Niente apre questo collegamento.
+Šo saiti nekas neatver.
+
+Sto scaricando…
+Lejupielādē…
+
+Non scaricato: errore {}
+Nav lejupielādēts: kļūda {}
+
+Non scaricato: {}
+Nav lejupielādēts: {}
+
+In Scaricati:
+Lejupielādēs:
+
+Dati dei siti cancellati
+Vietņu dati notīrīti
+
+Copia l'indirizzo del collegamento
+Kopēt saites adresi
+
+Scarica il collegamento
+Lejupielādēt saiti
+
+Apri l'immagine
+Atvērt attēlu
+
+Salva l'immagine
+Saglabāt attēlu
+
+Cerca il testo sul web
+Meklēt tekstu tīmeklī
+
+Cerca o scrivi un indirizzo
+Meklējiet vai ievadiet adresi
+
+Point non ha il permesso di usare la rete.
+Point nav atļauts izmantot tīklu.
+
+Il server non ha risposto in tempo.
+Serveris neatbildēja laikā.
+
+Il server non si raggiunge.
+Serveri nevar sasniegt.
+
+Il sito rimanda sempre a un altro indirizzo.
+Vietne nemitīgi pāradresē uz citu adresi.
+
+Riapri le schede dell'ultima volta
+Atvērt pēdējās sesijas cilnes
+
+Scrivi un indirizzo o qualcosa da cercare.
+Ierakstiet adresi vai meklējamo.
+
+Nessuna pagina visitata.
+Nav apmeklētu lapu.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+Nav grāmatzīmju: zvaigznīte blakus adresei pievieno.
+
+Pagine
+Lapas
+
+Senza, le pagine sono più leggere ma molte non funzionano
+Bez tā lapas ir vieglākas, bet daudzas nedarbojas
+
+Blocco della pubblicità
+Reklāmu bloķēšana
+
+Dati
+Dati
+
+Cancella cookie, dati dei siti e cache
+Notīrīt sīkdatnes, vietņu datus un kešatmiņu
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+To, kā Point sevi piesaka vietnēm (justOS, Windows, Mac, Linux vai Android), izvēlas sistēmas Iestatījumos.
+
+Pagina non aperta
+Lapa netika atvērta
+
+La pagina non si apre
+Lapa neatveras
+
+Lista di filtri
+Filtru saraksts
+
+Ad blocker
+Reklāmu bloķētājs
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+Aptur reklāmas, izsekošanu un sīkdatņu paziņojumus
+
+Point non apre questo tipo di indirizzo.
+Point neatver šāda veida adreses.
+
+Questo sito non si lascia mostrare dentro un altro.
+Šī vietne neatļauj sevi rādīt citā vietnē.
+
+Il server ha risposto con l'errore
+Serveris atbildēja ar kļūdu
+
+Non c'è abbastanza memoria per questa pagina.
+Šai lapai nepietiek atmiņas.
+
+La pagina continua a mandare altrove: fermata.
+Lapa nemitīgi pāradresē citur: apturēta.
+
+Il file non si legge.
+Failu nevar nolasīt.
+
+Il file è troppo grande per questa pagina.
+Fails ir pārāk liels šai lapai.
+
+In questa pagina non c'è un testo da leggere.
+Šajā lapā nav lasāma teksta.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+justOS pārlūks: viegls, ātrs un bez reklāmām.
+
+Link è spento
+Link ir izslēgts
+
+Nessun telefono
+Nav tālruņa
+
+Solo file, non cartelle
+Tikai faili, ne mapes
+
+Niente da comprimere
+Nav ko saspiest
+
+Niente da comprimere.
+Nav ko saspiest.
+
+Estrai testo
+Izvilkt tekstu
+
+Nessun testo
+Nav teksta
+
+Nessun file da inviare.
+Nav sūtāmu failu.
+
+Non inviato: {}.
+Nav nosūtīts: {}.
+
+Il file va al telefono.
+Fails tiek sūtīts uz tālruni.
+
+{} file vanno al telefono.
+Uz tālruni tiek sūtīti faili: {}.
+
+Troppi file per un archivio.
+Pārāk daudz failu vienam arhīvam.
+
+Non si legge {}.
+Nevar nolasīt {}.
+
+Troppo grande per un archivio (oltre 512 MB).
+Pārāk liels arhīvam (vairāk nekā 512 MB).
+
+Non si scrive l'archivio qui.
+Šeit nevar ierakstīt arhīvu.
+
+Nessun testo in questi file.
+Šajos failos nav teksta.
+
+Troppo grande (oltre 512 MB).
+Pārāk liels (vairāk nekā 512 MB).
+
+Nessun testo leggibile (forse è una scansione).
+Nav lasāma teksta (varbūt tas ir skenējums).
+
+Testo copiato, ma non si salva qui.
+Teksts nokopēts, bet šeit to nevar saglabāt.
+
+{} parole copiate negli appunti e in {}.
+Vārdi ({}) nokopēti starpliktuvē un failā {}.
+
+{} parole copiate negli appunti.
+Starpliktuvē nokopēti vārdi: {}.
+
+il sistema non si mette in pausa
+sistēmu nevar pauzēt
+
+il programma non c'è più
+programmas vairs nav
+
+Scrivi un nome
+Ievadiet nosaukumu
+
+Al massimo 63 caratteri
+Ne vairāk kā 63 rakstzīmes
+
+Non può iniziare o finire con un trattino
+Nevar sākties vai beigties ar defisi
+
+Solo lettere senza accenti, cifre e trattini
+Tikai burti bez diakritiskajām zīmēm, cipari un defises
+
+dispositivo non trovato
+ierīce nav atrasta
+
+non si può scrivere in Scaricati
+nevar ierakstīt Lejupielādēs
+
+disco pieno
+disks pilns
+
+lettura non riuscita
+nolasīšana neizdevās
+
+Sospensione non riuscita
+Neizdevās pāriet miega režīmā
+
+L'app si è chiusa per un errore.
+Lietotne tika aizvērta kļūdas dēļ.
+
+Non è un file torrent valido.
+Nav derīgs torrent fails.
+
+Il link magnet non è valido.
+Magnētsaite nav derīga.
+
+Non si scarica: {}
+Nevar lejupielādēt: {}
+
+Il server risponde con l'errore {}.
+Serveris atbild ar kļūdu {}.
+
+Un file scaricato è più corto di prima.
+Lejupielādētais fails ir īsāks nekā iepriekš.
+
+Non si scrive sul disco: {}
+Nevar rakstīt diskā: {}
+
+Questo torrent non si può leggere.
+Šo torrent failu nevar nolasīt.
+
+Servono {} liberi sul disco, ce ne sono {}.
+Diskā vajag {} brīvas vietas, ir {}.
+
+Il download è finito: è in Scaricati.
+Lejupielāde pabeigta: tā ir Lejupielādēs.
+
+{} · {} · {} connessi
+{} · {} · savienoti: {}
+
+{} · {} · {} connessi{}
+{} · {} · savienoti: {}{}
+
+Finito · {} · condivido a {}
+Pabeigts · {} · kopīgo ar {}
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+justOS torrentu klients. Tas meklē Internet Archive brīvos darbus, atver magnētsaites un .torrent failus, arī no pārlūka, un pēc restartēšanas turpina lejupielādes. Faili nonāk Lejupielādēs. Tas jau ir sistēmas daļa: instalējot to tikai ieslēdz, neko nelejupielādējot. Tas vēl nešifrē datplūsmu un nepieņem ienākošos savienojumus.
+
+Aggiornamento disponibile
+Pieejams atjauninājums
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+Iznākusi justOS {}: atrodiet to GitHub laidienos.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+Iznākusi justOS {}: šis dators netika palaists no diska ar sistēmas vietām, tāpēc instalējiet to manuāli.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {} ir gatavs instalēšanai: atrodiet to sadaļā Par šo datoru.
+
+nessun aggiornamento di sistema
+nav sistēmas atjauninājuma
+
+sto già aggiornando
+atjaunināšana jau notiek
+
+justOS {} è pronto
+justOS {} ir gatavs
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+Tas sāksies nākamajā restartēšanā: restartējiet, kad vēlaties.
+
+Aggiornamento di sistema non riuscito
+Sistēmas atjaunināšana neizdevās
+
+Campo minato
+Mīnu meklētājs
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+Skaitlis rāda, cik mīnu pieskaras lauciņam. Klikšķis atklāj, labais klikšķis (vai F) liek karodziņu. Trīs līmeņi: viegls, vidējs un grūts. Pirmais gājiens nekad nav mīna.
+
+Partita
+Spēle
+
+Livello
+Līmenis
+
+Nuova partita
+Jauna spēle
+
+Metti o togli la bandierina
+Likt vai noņemt karodziņu
+
+Facile
+Viegls
+
+Difficile
+Grūts
+
+Hai vinto!
+Uzvara!
+
+Boom!
+Bum!
+
+In {} secondi
+Pēc {} sekundēm
+
+Mancavano {} celle
+Bija atlikuši lauciņi: {}
+
+Clic per un'altra partita
+Noklikšķiniet, lai spēlētu vēlreiz
+
+Disegno
+Zīmēšana
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+Zīmulis, ota un dzēšgumija trīs izmēros, līnijas, taisnstūri un apļi, krāsas spainītis laukumu aizpildīšanai un četrpadsmit krāsu palete. Atsauciet pēdējos soļus un saglabājiet zīmējumus mapē Attēli, kur tos atver lietotne Fotoattēli.
+
+Cerchio
+Aplis
+
+Riempi
+Aizpildīt
+
+ in Immagini
+ mapē Attēli
+
+Salvato come «{}»
+Saglabāts kā “{}”
+
+Salvato{} come «{}»
+Saglabāts{} kā “{}”
+
+Aperto «{}»
+Atvērts “{}”
+
+Non è un'immagine QOI
+Nav QOI attēls
+
+Disegno apre le immagini QOI
+Zīmēšana atver QOI attēlus
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+Bīdiet visas flīzes ar bulttaustiņiem: kad saskaras divas flīzes ar vienādu skaitli, tās kļūst par vienu ar divkāršu vērtību. Katrs gājiens rada jaunu flīzi. Vai tiksiet līdz 2048? Labākais rezultāts tiek saglabāts.
+
+PUNTI
+PUNKTI
+
+RECORD
+REKORDS
+
+Unisci le tessere fino a 2048
+Apvienojiet flīzes līdz 2048
+
+Continua per un punteggio più alto
+Turpiniet, lai iegūtu vairāk punktu
+
+Premi un tasto freccia
+Nospiediet bulttaustiņu
+
+Fine partita
+Spēle beigusies
+
+{} punti
+Punkti: {}
+
+Invio per ricominciare
+Enter, lai sāktu no jauna
+
+Serpente
+Čūska
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+Klasiskā čūskas spēle: vadiet ar bulttaustiņiem, atstarpes taustiņš pauzē. Jo vairāk ābolu apēdat, jo garāka un ātrāka kļūst čūska.
+
+Pronto?
+Gatavs?
+
+Premi una freccia per partire
+Nospiediet bulttaustiņu, lai sāktu
+
+Spazio per riprendere
+Atstarpe, lai turpinātu
+
+{} mele
+Āboli: {}
+
+Invio o clic per ricominciare
+Enter vai klikšķis, lai sāktu no jauna
+
+Sudoku
+Sudoku
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+Katra spēle ir jauna, un tai ir tikai viens atrisinājums. Trīs grūtības līmeņi, zīmulis piezīmēm, kļūdas sarkanā un laika skaitītājs.
+
+TEMPO
+LAIKS
+
+Errori: {}
+Kļūdas: {}
+
+Matita: sì
+Zīmulis: ieslēgts
+
+Matita: no
+Zīmulis: izslēgts
+
+Risolto!
+Atrisināts!
+
+In {}:{} con {} errori
+Laiks {}:{}, kļūdas: {}
+
+Clic per una nuova partita
+Noklikšķiniet jaunai spēlei
+
+Tris
+Krustiņi un nullītes
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+Salieciet trīs X rindā, pirms justOS saliek trīs O. Vieglajā līmenī dators reizēm kļūdās; grūtajā tas nekad nezaudē.
+
+Pareggio
+Neizšķirts
+
+Vince justOS
+Uzvar justOS
+
+Tocca a te (X)
+Jūsu gājiens (X)
+
+justOS ci pensa…
+justOS domā…
+
+vuota
+tukša
+
+gestito
+pārvaldīts
+
+alle
+plkst.
+
+ieri
+vakar
+
+oggi
+šodien
+
+collegato
+savienots
+
+associato
+sapārots
+
+tastiera
+tastatūra
+
+mouse
+pele
+
+dispositivo
+ierīce
+
+cuffie
+austiņas
+
+Mouse
+Pele
+
+Tastiera e mouse
+Tastatūra un pele
+
+Cuffie o cassa
+Austiņas vai skaļrunis
+
+aperta
+atvērta
+
+disponibile
+pieejams
+
+installato
+instalēts
+
+scaricato
+lejupielādēts
+
+scarico
+lejupielādē
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+Āboli {}   ·   Rekords {}
+
+TEMPO DEL GIRO
+APĻA LAIKS
+
+TOTALE
+KOPĀ
+
+Ho guardato in {} cartelle.
+Pārbaudītas mapes: {}.
+
+PIN
+PIN
+
+{} in pausa
+Pauzētas: {}
+
+memoria
+atmiņa
+
+batteria
+akumulators
+
+Abbinato a «{}»
+Sapārots ar “{}”
+
+romperebbe
+salauztu
+
+disco
+disks
+
+altro
+cits
+
+formattazione
+formatēšana
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+Tīra sistēma: Point, Faili un Disku pārvaldība. Drīzumā: diska vietas karte, failu iepriekšējās versijas un pilnīga atinstalēšana.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+JustChords spēlēšanai (akordi, skaņotājs, metronoms un skatuves režīms), Audacity audio ierakstīšanai un rediģēšanai, MuseScore nošu rakstīšanai.
+
+School Kit
+School Kit
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, dokumentu skatītājs, Xournal++ rokraksta piezīmēm un Tesseract tekstam attēlos. Drīzumā: fokusēšanās režīms ar Pomodoro taimeri, darbvirsmas, kas saglabātas kā sesijas, un anotācijas ekrānuzņēmumos.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+Uz priekšu
+
+India
+Indija
+
+Mine {}
+Mīnas: {}
+
+Salvato in Immagini come «{}»
+Saglabāts mapē Attēli kā “{}”
+
+Tu {}  ·  Pari {}  ·  justOS {}
+Jūs {}  ·  Neizšķirti {}  ·  justOS {}
+
+Ha un motore tutto suo, scritto in Rust insieme al sistema: stili moderni, immagini, moduli e gli script delle pagine, anche delle app web. Ha schede, segnalibri, cronologia, ricerca nella pagina, vista di lettura, zoom, download, e ferma pubblicità e avvisi dei cookie prima che si carichino. I video non si vedono nella pagina: un clic li scarica.
+Tam ir savs dzinis, kas rakstīts Rust kopā ar sistēmu: mūsdienīgi stili, attēli, veidlapas un lapu skripti, arī tīmekļa lietotņu. Ar cilnēm, grāmatzīmēm, vēsturi, meklēšanu lapā, lasīšanas skatu, tālummaiņu un lejupielādēm; reklāmas un sīkdatņu paziņojumi tiek bloķēti pirms ielādes. Video neatskaņojas lapā: ar klikšķi tos lejupielādē.
+
+{}; {}
+{}; {}
+
+justOS {}: {}
+justOS {}: {}
+
+mai
+nekad
+
+consentita
+atļauta
+
+consentite
+atļautas
+
+negata
+noraidīta
+
+negate
+noraidītas
+
+telefono
+tālrunis
+
+altri
+vēl
+
+{} · {} core
+{} · {} kodoli
+
+{} × {} · {} monitor
+{} × {} · {} monitori
+
+{} min
+{} min
+
+{} min {} s
+{} min {} s
+
+Aggiungo…
+Pievieno…
+
+In Immagini: {}
+Mapē Attēli: {}
+
+In Immagini › Ritagli
+Mapē Attēli › Izgriezumi
+
+l'id va scritto in minuscolo, senza spazi
+id jāraksta ar mazajiem burtiem, bez atstarpēm
+
+Alpe di Siusi
+Alpe di Siusi
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+Atveriet JustOS Connect tālrunī tajā pašā Wi-Fi tīklā un pieskarieties šim datoram.
+
+Accendi Connect per collegare un telefono.
+Ieslēdziet Connect, lai piesaistītu tālruni.
+
+L'app per Android: justos.dev/connect
+Android lietotne: justos.dev/connect
+
+Bem-vindo.txt
+Laipni lūdzam.txt
+
+Nessuna rete trovata.
+Tīkls nav atrasts.
+
+chiavetta USB
+USB atmiņa
+
+scheda di memoria
+atmiņas karte
+
+un disco esterno
+ārējais disks
+
+{}/Disegno {}.qoi
+{}/Zīmējums {}.qoi
+
+Disegno.qoi
+Zīmējums.qoi
+
+{} app consentita
+Atļautas lietotnes: {}
+
+{} app consentite
+Atļautas lietotnes: {}
+
+{} negata
+Noraidītas: {}
+
+{} negate
+Noraidītas: {}
+
+{} app consentita, {} negata
+Lietotnes: atļautas {}, noraidītas {}
+
+{} app consentita, {} negate
+Lietotnes: atļautas {}, noraidītas {}
+
+{} app consentite, {} negata
+Lietotnes: atļautas {}, noraidītas {}
+
+{} app consentite, {} negate
+Lietotnes: atļautas {}, noraidītas {}
+
+Visualizzatore di documenti
+Dokumentu skatītājs
+
+Solitario
+Pasjanss
+
+App Android
+Android lietotnes
+
+@Shift+
+Shift+
+
+@Space
+Atstarpe
+
+@Enter
+Enter
+
+@Del
+Del
+
+@Up
+Augšup
+
+@Down
+Lejup
+
+@Left
+Pa kreisi
+
+@Right
+Pa labi
+
+@Home
+Home
+
+@End
+End
+
+@PgUp
+PgUp
+
+@PgDn
+PgDn
+
+@Sending
+Sūta
+
+@Receiving
+Saņem
+
+@Sent
+Nosūtīts
+
+@Latest
+Jaunākā
+
+@to
+uz
+
+@app allowed
+lietotne atļauta
+
+@apps allowed
+lietotnes atļautas
+
+@denied
+noraidīta
+
+@First
+Pirmā
+
+@Last
+Pēdējā
+
+@of
+no
+
+@at
+plkst.
+
+@lunedì
+pirmdiena
+
+@martedì
+otrdiena
+
+@mercoledì
+trešdiena
+
+@giovedì
+ceturtdiena
+
+@venerdì
+piektdiena
+
+@sabato
+sestdiena
+
+@domenica
+svētdiena
+
+@letter0
+P
+
+@letter1
+O
+
+@letter2
+T
+
+@letter3
+C
+
+@letter4
+Pk
+
+@letter5
+S
+
+@letter6
+Sv
+
+@gennaio
+janvāris
+
+@febbraio
+februāris
+
+@marzo
+marts
+
+@aprile
+aprīlis
+
+@maggio
+maijs
+
+@giugno
+jūnijs
+
+@luglio
+jūlijs
+
+@agosto
+augusts
+
+@settembre
+septembris
+
+@ottobre
+oktobris
+
+@novembre
+novembris
+
+@dicembre
+decembris
+
+@app File
+Faili
+
+@reminders
+Izmēģiniet justOS lietotnes\nIzvēlieties fonu Iestatījumos\n[x] Palaist justOS\n
+
+@notes welcome
+Laipni lūdzam Piezīmēs\n\nRakstiet šeit savas idejas: pirmā rinda kļūst par virsrakstu, un viss saglabājas pats.\n\nDaži īsinājumtaustiņi:\n• Ctrl+N jauna piezīme\n• Ctrl+F meklēt visās piezīmēs\n• Ctrl+L saraksts ar aizzīmēm\n• Ctrl+P piespraust piezīmi augšpusē\n
+
+# 0.26
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {} instalē no šejienes, no GitHub laidieniem.
+
+Scarico {} di {}…
+Lejupielādē {} no {}…
+
+Aspetto l'altra installazione…
+Gaida citu instalēšanu…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {} instalē no šejienes, no GitHub laidieniem
+
+Chiavetta: formato non letto
+USB atmiņa: nezināms formāts
+
+La chiavetta non risponde
+USB atmiņa neatbild
+
+Il computer non è collegato a internet.
+Dators nav savienots ar internetu.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+Tīkls neatbild, meklējot adresi (DNS).
+
+Non esiste un sito con questo indirizzo.
+Šajā adresē nav vietnes.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+Drošais savienojums neizdevās. Pārbaudiet arī datumu un laiku.
+
+È uscito justOS {}: si installa da Info sistema.
+Iznācis justOS {}: instalējiet to sadaļā Par šo datoru.
+
+{}: in uso dal sistema
+{}: izmanto sistēma
+
+Conferma MBR
+Apstiprināt MBR
+
+Conferma
+Apstiprināt
+
+Formatta
+Formatēt
+
+Inizializza MBR
+Inicializēt MBR
+
+Verifica
+Pārbaudīt
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+Brīdinājums: visi diska dati tiks dzēsti (MBR tabula + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+Brīdinājums: visi diska dati tiks dzēsti (jauns JustFS sējums).
+
+Impossibile smontare: {}
+Neizdevās atmontēt: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR izveidots un formatēts ({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR izveidots, formatēšana neizdevās ({})
+
+{}: tabella MBR creata
+{}: izveidota MBR tabula
+
+{}: disco azzerato e montato come {}:
+{}: disks notīrīts un piemontēts kā {}:
+
+{}: formattazione fallita ({})
+{}: formatēšana neizdevās ({})
+
+{}: nessun problema trovato
+{}: problēmas nav atrastas
+
+{}: {} problemi trovati
+{}: atrastas problēmas: {}
+
+{}: verifica non riuscita ({})
+{}: pārbaude neizdevās ({})
+
+{}: ottimizzati {}
+{}: ar TRIM atbrīvots: {}
+
+{}: TRIM non supportato
+{}: TRIM netiek atbalstīts
+
+{}: TRIM non riuscito ({})
+{}: TRIM neizdevās ({})
+
+Il disco selezionato è cambiato: operazione annullata.
+Atlasītais disks mainījās: darbība atcelta.
+
+Intro di avvio
+Sāknēšanas ievads
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOS startēšanas ekrāns (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klasisks
+
+Minimale
+Minimāls
+
+Logo
+Logotips
+
+1 min
+1 min
+
+3 min
+3 min
+
+10 min
+10 min
+
+30 min
+30 min
+
+1 ora
+1 stunda
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Pēc dīkstāves izslēdz displeju un pārslēdz datoru miega režīmā, ar atsevišķiem laikiem darbībai no akumulatora un no tīkla.
+
+Alimentatore collegato
+Strāvas adapteris pievienots
+
+A batteria
+No akumulatora
+
+Rete elettrica
+Elektrotīkls
+
+Stato attuale del computer
+Pašreizējais barošanas stāvoklis
+
+In scarica
+Izlādējas
+
+Carica
+Uzlādēts
+
+Batteria interna
+Iekšējais akumulators
+
+Salute batteria
+Akumulatora veselība
+
+Capacità massima rispetto al nuovo
+Maksimālā ietilpība salīdzinājumā ar jaunu
+
+Spegni schermo (batteria)
+Izslēgt displeju (akumulators)
+
+Senza attività a batteria
+Dīkstāvē, darbojoties no akumulatora
+
+Sospendi (batteria)
+Miega režīms (akumulators)
+
+Mette il computer in sospensione
+Pārslēdz datoru miega režīmā
+
+Spegni schermo (corrente)
+Izslēgt displeju (tīkls)
+
+Senza attività collegato alla rete
+Dīkstāvē, darbojoties no tīkla
+
+Sospendi (corrente)
+Miega režīms (tīkls)
+
+Ripristina le impostazioni
+Atiestatīt iestatījumus
+
+Inizializza justOS
+Dzēst justOS
+
+Cancella e riavvia
+Dzēst un restartēt
+
+Inizializza
+Dzēst
+
+File, app e reti restano
+Faili, lietotnes un tīkli paliek
+
+Cancella file, app installate, reti e impostazioni
+Dzēš failus, instalētās lietotnes, tīklus un iestatījumus
+
+Non si può annullare: premi ancora
+To nevar atsaukt: nospiediet vēlreiz
+
+Premi ancora per confermare
+Nospiediet vēlreiz, lai apstiprinātu
+
+Aggiornamento sulla chiavetta
+Atjauninājums USB atmiņā
+
+Torna a {}
+Atgriezties uz {}
+
+Batteria {}%
+Akumulators {}%
+
+justOS {} è cambiato
+justOS {} ir mainījies
+
+questo computer non è partito da un disco con le due copie del sistema
+šis dators netika startēts no diska ar divām sistēmas kopijām
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+ja ir ieslēgta drošā sāknēšana, šo versiju instalē no USB atmiņas
+
+la release {} non ha i file per aggiornare da qui
+laidienā {} nav failu atjaunināšanai no šejienes
+
+{}: il download non è riuscito ({})
+{}: lejupielāde neizdevās ({})
+
+{} non corrisponde alla somma della release
+{} neatbilst laidiena kontrolsummai
+
+l'archivio dei file è danneggiato
+failu arhīvs ir bojāts
+
+non riesco a salvare {}: {}
+neizdodas saglabāt {}: {}

@@ -1,0 +1,26 @@
+/* Shared look of the sneak-peek scenes: blurred justOS wallpaper, Allo caption, url. */
+@font-face { font-family: Allo; src: url("../../fonts/Allo.ttf"); font-weight: 100 900; }
+@font-face { font-family: Lucide; src: url("../../fonts/Lucide.ttf"); }
+:root {
+  --glass: rgba(18,18,22,.62);
+  --line: rgba(255,255,255,.08);
+  --fill: rgba(255,255,255,.07);
+  --t2: rgba(255,255,255,.62);
+  --t3: rgba(255,255,255,.42);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #1a0f0c; }
+body { font-family: Allo, sans-serif; color: #fff; -webkit-font-smoothing: antialiased;
+  font-variation-settings: "opsz" 14; }
+.ico { font-family: Lucide; font-style: normal; line-height: 1; display: inline-block; }
+
+#wall { position: absolute; inset: -120px; background: center / cover no-repeat;
+  filter: blur(46px) saturate(1.25) brightness(.92); transform: scale(1.08); }
+#shade { position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,.06) 38%, rgba(0,0,0,.10) 70%, rgba(0,0,0,.34) 100%); }
+#caption { position: absolute; left: 0; right: 0; text-align: center;
+  font-weight: 800; font-size: 82px; line-height: 92px; letter-spacing: -.025em;
+  font-variation-settings: "opsz" 32; text-shadow: 0 2px 30px rgba(0,0,0,.18); }
+#caption .w { display: inline-block; }
+#url { position: absolute; left: 0; right: 0; text-align: center; font-weight: 600; font-size: 44px;
+  letter-spacing: -.01em; color: rgba(255,255,255,.78); font-variation-settings: "opsz" 32; }

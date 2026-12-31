@@ -81,7 +81,7 @@ pub fn load(progress: impl Fn(u32)) {
 /// when some came, and what is on the screen must be drawn again.
 pub fn load_letters() -> bool {
     let mut any = false;
-    for set in [&justkit::letters::PERSIAN, &justkit::letters::OTHERS] {
+    for set in [&justkit::letters::PERSIAN, &justkit::letters::OTHERS, &justkit::letters::EAST] {
         if !set.extra.wanted() {
             continue;
         }

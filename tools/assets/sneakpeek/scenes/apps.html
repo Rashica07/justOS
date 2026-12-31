@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+.card { position: absolute; left: 50px; width: 980px; border-radius: 26px; overflow: hidden;
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,.14), 0 40px 100px -30px rgba(0,0,0,.65); transform-origin: 50% 50%; }
+.card img { display: block; width: 100%; height: auto; transform-origin: 50% 40%; }
+.label { position: absolute; left: 0; right: 0; text-align: center; }
+.label b { display: block; font-size: 60px; font-weight: 750; letter-spacing: -.02em; font-variation-settings: "opsz" 32; }
+.label span { display: block; font-size: 34px; font-weight: 500; color: rgba(255,255,255,.72); margin-top: 6px;
+  font-variation-settings: "opsz" 32; }
+</style>
+</head>
+<body>
+<script src="common.js"></script>
+<script>
+buildStage();
+const CY = 960, SLOT = CFG.duration / CFG.apps.length;
+const items = CFG.apps.map(a => {
+  const card = el('div', 'card', document.body);
+  const img = el('img', null, card); img.src = a.src;
+  const label = el('div', 'label', document.body);
+  const b = el('b', null, label, a.name), s = el('span', null, label, a.sub);
+  return { card, img, label, b, s };
+});
+
+window.subframes = t => ((t % SLOT) < .7 ? 5 : 1);
+
+window.render = function (t) {
+  renderStage(t);
+  const k = Math.min(items.length - 1, Math.floor(t / SLOT));
+  items.forEach((it, i) => {
+    const h = it.img.naturalHeight / it.img.naturalWidth * 980;
+    const top = CY - h / 2;
+    it.card.style.top = px(top);
+    it.label.style.top = px(top + h + 56);
+    let op = 0, sc = 1, y = 0, bl = 0, lab = 0, labBlur = 0, labY = 0;
+    if (i === k) {                                     // entering, then a slow push-in
+      const u = t - k * SLOT;
+      const z = springTo1(u, 1.9, .55, 1.0);
+      const far = clamp((z - 1) / .9);
+      op = smooth(u / .28); sc = z; bl = 26 * Math.pow(far, 1.2); y = 60 * far;
+      it.img.style.transform = `scale(${(1 + .045 * smooth(u / SLOT)).toFixed(5)})`;
+      const e = expo((u - .3) / .8);
+      lab = smooth((u - .3) / .4); labBlur = 12 * (1 - e); labY = 28 * (1 - e);
+    } else if (i === k - 1) {                          // leaving: drops back and fades
+      const p = t - k * SLOT, e = EASE(p / .45);
+      op = 1 - smooth(p / .3); sc = lerp(1, .86, e); y = lerp(0, -70, e); bl = 10 * e;
+      lab = op; labBlur = 10 * e; labY = -20 * e;
+    }
+    it.card.style.display = op > .001 ? 'block' : 'none';
+    it.label.style.display = lab > .001 ? 'block' : 'none';
+    it.card.style.opacity = op;
+    it.card.style.transform = `translateY(${px(y)}) scale(${sc.toFixed(5)})`;
+    setBlur(it.card, bl);
+    it.label.style.opacity = lab;
+    it.label.style.transform = `translateY(${px(labY)})`;
+    setBlur(it.label, labBlur);
+  });
+};
+window.ready = Promise.all([document.fonts.load('20px Allo'), document.fonts.ready,
+  ...[...document.images].map(im => im.decode().catch(() => {}))]);
+</script>
+</body>
+</html>

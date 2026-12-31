@@ -6,7 +6,7 @@ justOS: un sistema operativo per PC x86-64 scritto da zero in Rust, su cui giran
 
 La prima beta della 1.0. justOS si installa su un PC vero e ha la sua scrivania, i file, il Wi-Fi, l'audio, il Negozio, il browser Point, le app Android, i programmi Linux e, installando Wine dal Negozio, molti di quelli Windows. Si aggiorna da solo, con la versione di prima sempre pronta se qualcosa non va.
 
-Ha tutto quello che c'è nella 0.25.0 (qui sotto). In più justOS distingue una beta dalla versione definitiva: quando uscirà la 1.0, sarà proposta anche a chi ha la beta.
+Ha tutto quello che c'è nella 0.27.0 (qui sotto): anche le 40 lingue e l'avvio dalle chiavette che si bloccavano. In più justOS distingue una beta dalla versione definitiva: quando uscirà la 1.0, sarà proposta anche a chi ha la beta.
 
 ### È una beta
 
@@ -16,6 +16,32 @@ Ha tutto quello che c'è nella 0.25.0 (qui sotto). In più justOS distingue una 
 - **Fai una copia dei tuoi file prima di installarla**, e se qualcosa non va [scrivicelo](https://github.com/justapps-it/justOS/issues).
 
 Dalla 0.24 in poi si aggiorna con *Installa* in *Info sistema*.
+
+## Novità della 0.27.0
+
+- **Avvio da chiavetta**: dalla 0.21 justOS leggeva i file a pezzi fino a 256 KB, e certe chiavette economiche smettono di rispondere a richieste così grandi: l'avvio poteva fermarsi a metà ([#60](https://github.com/justapps-it/justOS/issues/60)). Ora legge 32 KB alla volta, come la 0.20.
+- **USB 3**: il controller riceve la misura giusta dei trasferimenti divisi in più parti, e se un comando non finisce il registro dice in che stato è.
+
+Provata in macchina virtuale, da chiavetta USB 2 e USB 3; non ancora sul PC della segnalazione. Se da chiavetta non parte, [scrivicelo](https://github.com/justapps-it/justOS/issues): all'avvio il tasto D mostra la console con gli errori.
+
+Dalla 0.24 si aggiorna con *Installa* in *Info sistema*.
+
+## Novità della 0.26.0
+
+### Novità
+
+- **40 lingue.** Italiano, inglese, tedesco, portoghese, spagnolo, francese, olandese, polacco, romeno, turco, indonesiano, vietnamita, greco, russo, ucraino, arabo, danese, norvegese, bulgaro, serbo, catalano, ceco, slovacco, svedese, finlandese, ungherese, croato, sloveno, lituano, lettone, persiano, estone, ebraico, hindi, bengalese, thai, cinese semplificato e tradizionale, giapponese e coreano.
+- **Si cerca la lingua** scrivendo il suo nome (anche in inglese o italiano), nella configurazione iniziale e in *Impostazioni › Generale › Lingua*, che ora ha una pagina sua.
+- La ricerca delle Impostazioni trova le voci anche nella lingua che usi.
+
+### Da sapere
+
+- **Le traduzioni sono fatte con l'AI e non sono state rilette da madrelingua.** Se qualcosa suona male, [scrivicelo](https://github.com/justapps-it/justOS/issues).
+- In thai, hindi e bengalese l'interfaccia si legge bene, ma il testo scritto da te non compone le sillabe. Di cinese, giapponese e coreano ci sono solo i caratteri usati dall'interfaccia: nei nomi dei file gli altri appaiono come «?».
+- Arabo, persiano ed ebraico si leggono da destra a sinistra, ma le finestre non sono specchiate.
+- Provata in macchina virtuale, non su un PC vero.
+
+Dalla 0.24 si aggiorna con *Installa* in *Info sistema*.
 
 ## Novità della 0.25.0
 

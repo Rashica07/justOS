@@ -583,7 +583,7 @@ impl Photos {
         let x = m.x + 66;
         let first = self.btn(area, if p.wallpaper { Btn::Edit } else { Btn::Bin });
         k.text_fit(c, Font::Strong18, x, m.y + 28, first.x - 16 - x, &p.name, ui::text());
-        let mut sub = format!("{} di {}", at + 1, shown.len());
+        let mut sub = format!("{} {} {}", at + 1, justlang::of(), shown.len());
         if let Some((w, h)) = p.dims {
             sub.push_str(&format!(" · {w} × {h}"));
         }

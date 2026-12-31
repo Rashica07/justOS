@@ -201,6 +201,7 @@ impl Game {
 }
 
 fn main(_args: &str) -> i32 {
+    justui::use_system_language();
     let Ok(mut win) = Window::new("Tris", W, H) else { return 1 };
     let mut g = Game::new();
     loop {

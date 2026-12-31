@@ -76,6 +76,11 @@ pub fn font(size: i32, weight: Weight) -> Font {
 /// Draws `s` with `spacing` extra units after each letter (the uppercase
 /// captions of just UI); returns the width.
 pub fn draw_spaced(fonts: &Fonts, c: &mut Canvas, font: Font, x: i32, y: i32, s: &str, spacing: i32, color: u32) -> i32 {
+    // Arabic letters join their neighbours: a word is not spaced out.
+    if justgfx::rtl::has(s) {
+        fonts.draw(c, font, x, y, s, color);
+        return fonts.width(font, s);
+    }
     let mut pen = x;
     let mut buf = [0u8; 4];
     for ch in s.chars() {
@@ -87,7 +92,7 @@ pub fn draw_spaced(fonts: &Fonts, c: &mut Canvas, font: Font, x: i32, y: i32, s:
 
 /// The width of [`draw_spaced`]'s text.
 pub fn spaced_width(fonts: &Fonts, font: Font, s: &str, spacing: i32) -> i32 {
-    let n = s.chars().count() as i32;
+    let n = if justgfx::rtl::has(s) { 1 } else { s.chars().count() as i32 };
     (fonts.width(font, s) + spacing * (n - 1)).max(0)
 }
 

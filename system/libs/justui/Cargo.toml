@@ -14,6 +14,7 @@ bench = false
 justdk.workspace = true
 justgfx.workspace = true
 justkit.workspace = true
+justlang.workspace = true
 justrt.workspace = true
 
 [lints]

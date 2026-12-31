@@ -1,0 +1,7939 @@
+# ko: Italian text (or "@word" the code composes), then its translation.
+
+Account di questo computer
+이 컴퓨터의 계정
+
+Utente
+사용자
+
+Togli dalla scrivania
+바탕 화면에서 제거
+
+Aggiungi alla scrivania
+바탕 화면에 추가
+
+Impostazioni di sistema…
+시스템 설정…
+
+Schermata
+스크린샷
+
+Blocca schermo
+화면 잠금
+
+Sospendi
+잠자기
+
+Rilascia qui
+여기에 놓기
+
+Con JustOS Link
+JustOS Link로
+
+Zip accanto al file
+파일 옆에 Zip 만들기
+
+Negli appunti
+클립보드로
+
+Cerca negli appunti
+클립보드 검색
+
+Quello che copi resta qui, anche dal telefono con Link.
+복사한 항목은 여기에 보관됩니다. Link를 사용하면 휴대폰에서 복사한 것도 보관됩니다.
+
+Prova con altre parole.
+다른 단어를 입력해 보세요.
+
+Invio incolla · Canc toglie · in sync con Link
+Enter 붙여넣기 · Del 삭제 · Link와 동기화됨
+
+Sulla scrivania
+바탕 화면
+
+Suggerite
+추천
+
+Nessun risultato per “{}”
+“{}”에 대한 결과 없음
+
+Notifiche
+알림
+
+Notifica silenziata
+알림 음소거됨
+
+premi un tasto per sbloccare
+아무 키나 눌러 잠금 해제
+
+premi un tasto per entrare
+아무 키나 눌러 로그인
+
+Bentornato
+다시 오신 것을 환영합니다
+
+Password errata
+잘못된 암호
+
+Scrivi la password
+암호를 입력하세요
+
+Non connesso
+연결 안 됨
+
+Nessun adattatore
+어댑터 없음
+
+Disattivato
+끔
+
+Attivo
+켬
+
+Non disturbare
+방해 금지
+
+Nessuna musica
+음악 없음
+
+Apri Musica
+음악 열기
+
+Riavvia
+다시 시작
+
+Spegni
+시스템 종료
+
+In carica
+충전 중
+
+Carica bassa
+배터리 부족
+
+Batteria
+배터리
+
+Alimentazione
+전원
+
+Corrente
+전원 연결됨
+
+Nessuna batteria
+배터리 없음
+
+Programmi aperti · metti in pausa quelli che non usi
+열린 프로그램 · 쓰지 않는 것은 일시 정지
+
+Nessun programma in esecuzione
+실행 중인 프로그램 없음
+
+Le app di sistema non si mettono in pausa.
+시스템 앱은 일시 정지할 수 없습니다.
+
+Gestione attività…
+작업 관리자…
+
+Nessuna notifica
+알림 없음
+
+Le notifiche che arrivano restano qui.
+받은 알림은 여기에 남습니다.
+
+{} · {}–{} (rotella per le altre)
+{} · {}–{} (스크롤하여 더 보기)
+
+Reti disponibili
+사용 가능한 네트워크
+
+Nessuna rete trovata
+네트워크 없음
+
+Il Bluetooth è disattivato
+Bluetooth가 꺼져 있음
+
+Nessun dispositivo
+기기 없음
+
+Impostazioni Wi-Fi…
+Wi-Fi 설정…
+
+Impostazioni Bluetooth…
+Bluetooth 설정…
+
+Spegnere il computer?
+컴퓨터를 종료할까요?
+
+Le app aperte verranno chiuse.
+열린 앱이 모두 닫힙니다.
+
+Windows non è pronto
+Windows가 준비되지 않았습니다
+
+{} si apre da solo
+{}이(가) 자동으로 열립니다
+
+Calcolo il tempo che manca…
+남은 시간 계산 중…
+
+Riprova
+다시 시도
+
+Da {}
+{}에서
+
+Installata
+설치됨
+
+Download in corso
+다운로드 중
+
+Solo questa volta
+이번만
+
+Ancora
+다시
+
+Trascina per scegliere un'area · Esc per uscire
+드래그하여 영역 선택 · Esc로 나가기
+
+Fai clic su una finestra · Esc per uscire
+창을 클릭 · Esc로 나가기
+
+Fai clic per catturare lo schermo · Esc per uscire
+클릭하여 화면 캡처 · Esc로 나가기
+
+Ritaglio salvato
+캡처 저장됨
+
+Ritaglio non salvato
+캡처가 저장되지 않음
+
+Batteria al {}%
+배터리 {}%
+
+Collega l'alimentatore
+충전기를 연결하세요
+
+Pronti da installare
+설치 준비 완료
+
+Disco quasi pieno
+디스크 공간 거의 없음
+
+Connesso
+연결됨
+
+Aggiungi widget
+위젯 추가
+
+Fine
+완료
+
+Widget
+위젯
+
+Non c'è più spazio sulla scrivania: togli un widget o rimpiccioliscilo.
+바탕 화면에 공간이 없습니다. 위젯을 제거하거나 작게 만드세요.
+
+Non si può espellere: qualcosa la sta usando.
+꺼낼 수 없음: 사용 중입니다.
+
+Buongiorno
+좋은 아침이에요
+
+Buon pomeriggio
+좋은 오후예요
+
+Buonasera
+좋은 저녁이에요
+
+Buonanotte
+안녕히 주무세요
+
+Prossimi eventi
+다가오는 일정
+
+Nessun evento questa settimana
+이번 주 일정 없음
+
+Memoria {} su {}
+메모리 {}/{}
+
+Acceso da {} h {} min
+가동 시간 {}시간 {}분
+
+Con la batteria
+배터리 사용 중
+
+Collegata all'alimentatore
+전원 연결됨
+
+Quasi scarica
+거의 방전
+
+Carica sufficiente
+충전 상태 양호
+
+Alimentazione di rete
+주 전원
+
+Spazio
+저장 공간
+
+Niente in riproduzione
+재생 중인 항목 없음
+
+Aggiungi un widget
+위젯 추가
+
+Clic per aggiungerlo
+클릭하여 추가
+
+Sulla scrivania ci sono già tutti.
+모두 이미 바탕 화면에 있습니다.
+
+Applicazioni
+응용 프로그램
+
+Non installato: {}
+설치되지 않음: {}
+
+Nessuna app può aprire questo tipo di file.
+이 유형의 파일을 열 수 있는 앱이 없습니다.
+
+Non si è potuto avviare: {}
+시작할 수 없음: {}
+
+«{}» si è chiuso per un errore.
+“{}”이(가) 오류로 종료되었습니다.
+
+Non si è avviato.
+시작되지 않았습니다.
+
+non trovo la voce di avvio di Windows
+Windows 부팅 항목을 찾을 수 없음
+
+Non riesco a riavviare in Windows
+Windows로 다시 시작할 수 없음
+
+Schermata salvata
+스크린샷 저장됨
+
+Schermata non salvata
+스크린샷이 저장되지 않음
+
+Svuota cestino
+휴지통 비우기
+
+Mostra
+보기
+
+Nuova finestra
+새 창
+
+Rimuovi dal dock
+Dock에서 제거
+
+Mantieni nel dock
+Dock에 유지
+
+Impostazioni del dock…
+Dock 설정…
+
+Il Cestino è già vuoto.
+휴지통이 이미 비어 있습니다.
+
+Cestino svuotato
+휴지통을 비웠습니다
+
+Cestino non svuotato
+휴지통을 비우지 못함
+
+Esci da schermo intero
+전체 화면 종료
+
+Schermo intero
+전체 화면
+
+Riduci nel dock\tJust+M
+Dock으로 최소화\tJust+M
+
+Scorciatoie da tastiera\tJust+K
+키보드 단축키\tJust+K
+
+Chiudi la finestra\tJust+W
+창 닫기\tJust+W
+
+Chiudi l'app\tJust+Q
+앱 종료\tJust+Q
+
+Non apre {}.
+{}을(를) 열 수 없습니다.
+
+Nessuna finestra su questo desktop
+이 데스크톱에 창 없음
+
+Clic su una finestra per sceglierla · trascinala su un desktop per spostarla · Esc per uscire
+창을 클릭하여 선택 · 데스크톱으로 끌어 이동 · Esc로 나가기
+
+Nascondi i widget
+위젯 숨기기
+
+Mostra i widget
+위젯 보기
+
+Cambia sfondo
+배경 화면 변경
+
+Impostazioni Schermo…
+디스플레이 설정…
+
+Info su justOS
+justOS 정보
+
+Apri «Da Windows a justOS» con Just+Spazio
+Just+Space로 “Windows에서 justOS로” 열기
+
+Finestra
+창
+
+Chiudi l'app
+앱 종료
+
+Riduci nel dock
+Dock으로 최소화
+
+Affianca
+바둑판식 배열
+
+Just+Su, Giù
+Just+위, 아래
+
+Il primo menu
+첫 번째 메뉴
+
+Cerca e apri
+검색 및 열기
+
+Desktop e finestre
+데스크톱과 창
+
+Finestra successiva
+다음 창
+
+Queste scorciatoie
+이 단축키
+
+Blocca
+잠금
+
+Mostra la scrivania
+바탕 화면 보기
+
+Emoji e simboli
+이모지 및 기호
+
+Cronologia degli appunti
+클립보드 기록
+
+Istantanea dello schermo
+스크린샷
+
+Stamp
+PrtSc
+
+Tieni premuto Just per vederle
+Just를 길게 눌러 보기
+
+Saluto
+인사말
+
+Eventi
+일정
+
+Il saluto e la data
+인사말과 날짜
+
+Oggi, o tutto il mese
+오늘 또는 한 달 전체
+
+Memoria, rete e da quanto è acceso
+메모리, 네트워크, 가동 시간
+
+Il brano che suona, con i comandi
+재생 중인 곡과 컨트롤
+
+L'ultima nota
+최근 메모
+
+Le cose da fare
+할 일
+
+La carica della batteria
+배터리 잔량
+
+Lo spazio libero dei dischi
+디스크의 여유 공간
+
+Le app di una cartella del launchpad
+런치패드 폴더의 앱
+
+Piccolo
+작게
+
+Medio
+중간
+
+Grande
+크게
+
+justOS si è dovuto fermare
+justOS를 중지해야 했습니다
+
+Si è verificato un problema che il sistema non può risolvere da solo.
+시스템이 스스로 해결할 수 없는 문제가 발생했습니다.
+
+Spegni e riaccendi il computer.
+컴퓨터를 껐다가 다시 켜세요.
+
+Tramonto
+해질녘
+
+Notte
+밤
+
+giù
+아래
+
+paggiù
+pgdn
+
+Su
+위
+
+Giù
+아래
+
+Sinistra
+왼쪽
+
+Destra
+오른쪽
+
+PagGiù
+PgDn
+
+{} non è una cartella
+{}은(는) 폴더가 아닙니다
+
+{}: non si può spostare un volume
+{}: 볼륨은 이동할 수 없습니다
+
+{} non c'è più
+{}이(가) 더 이상 없습니다
+
+{} non può andare dentro sé stessa
+{}을(를) 자기 자신 안으로 옮길 수 없습니다
+
+Alt+Tab
+Alt+Tab
+
+Alt+F4
+Alt+F4
+
+Alt+
+Alt+
+
+Note
+메모
+
+Promemoria
+미리 알림
+
+Foto
+사진
+
+Negozio
+스토어
+
+Impostazioni
+설정
+
+Gestione attività
+작업 관리자
+
+Terminale
+터미널
+
+Tastiera su schermo
+화상 키보드
+
+Lente d'ingrandimento
+돋보기
+
+Strumento di cattura
+캡처 도구
+
+Registratore di suoni
+녹음기
+
+Da Windows a justOS
+Windows에서 justOS로
+
+Produttività
+생산성
+
+Multimedia
+멀티미디어
+
+Giochi
+게임
+
+Sviluppatori
+개발자
+
+Ufficio
+오피스
+
+Creatività
+창작
+
+Internet
+인터넷
+
+Strumenti
+도구
+
+Altre
+기타
+
+Le app per macOS non funzionano su justOS.
+macOS 앱은 justOS에서 작동하지 않습니다.
+
+Si sta avviando: la finestra arriva tra poco.
+시작 중: 창이 곧 나타납니다.
+
+Firefox è già aperto: apri l'indirizzo da lì, oppure chiudilo e riprova.
+Firefox가 이미 열려 있습니다. 거기에서 주소를 열거나, 닫고 다시 시도하세요.
+
+Serve Firefox per aprire le pagine web.
+웹 페이지를 열려면 Firefox가 필요합니다.
+
+Si avvia con Wine…
+Wine으로 시작 중…
+
+Wine non è riuscito ad avviarlo.
+Wine에서 시작할 수 없습니다.
+
+Un'altra installazione è ancora in corso.
+다른 설치가 아직 진행 중입니다.
+
+L'installazione non è riuscita (codice {}).
+설치에 실패했습니다(코드 {}).
+
+L'installazione non è partita.
+설치가 시작되지 않았습니다.
+
+Installo «{}»…
+“{}” 설치 중…
+
+Per aprire questo file di Windows serve Wine, che non è in questo sistema.
+이 Windows 파일을 열려면 Wine이 필요하지만 이 시스템에는 없습니다.
+
+Questo tipo di AppImage (il primo, ormai superato) non si apre su justOS.
+이 유형의 AppImage(지금은 쓰지 않는 첫 번째 형식)는 justOS에서 열리지 않습니다.
+
+Per aprire un'AppImage, copiala prima in una cartella di Inizio.
+AppImage를 열려면 먼저 홈의 폴더에 복사하세요.
+
+Si estrae, ci vuole un po'…
+압축을 푸는 중, 시간이 조금 걸립니다…
+
+Questa AppImage non si è avviata: su justOS servono i programmi per Wayland, senza FUSE.
+이 AppImage가 시작되지 않았습니다. justOS에는 FUSE 없이 작동하는 Wayland 프로그램이 필요합니다.
+
+Questo file .desktop non dice quale programma avviare.
+이 .desktop 파일에는 시작할 프로그램이 지정되어 있지 않습니다.
+
+Il programma «{}» non è in questo sistema.
+“{}” 프로그램이 이 시스템에 없습니다.
+
+Firefox è già aperto: apri la pagina da lì (Ctrl+O), oppure chiudilo e riprova.
+Firefox가 이미 열려 있습니다. 거기에서 페이지를 열거나(Ctrl+O), 닫고 다시 시도하세요.
+
+Le patch .msp non funzionano su justOS: serve il programma da aggiornare, con il suo installatore.
+.msp 패치는 justOS에서 작동하지 않습니다. 업데이트할 프로그램의 설치 프로그램이 필요합니다.
+
+I pacchetti .msix non funzionano su justOS.
+.msix 패키지는 justOS에서 작동하지 않습니다.
+
+Point
+Point
+
+Torrent
+Torrent
+
+Appunti ricevuti da {}
+{}에서 클립보드를 받음
+
+Link aperto da {}
+{}에서 링크를 열었음
+
+vuole collegarsi a questo computer
+님이 이 컴퓨터에 연결하려고 합니다
+
+Scrivi questo codice sul telefono. Se non sei stato tu, rifiuta.
+휴대폰에 이 코드를 입력하세요. 본인이 아니면 거절하세요.
+
+Scrivi lettere, tesi e documenti Word.
+편지, 논문, Word 문서를 작성합니다.
+
+Il programma di videoscrittura di LibreOffice: apre e salva i documenti di Microsoft Word (.docx, .doc) e OpenDocument, con stili, tabelle, immagini e PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+LibreOffice의 워드 프로세서: Microsoft Word(.docx, .doc) 및 OpenDocument 파일을 열고 저장하며 스타일, 표, 그림, PDF를 지원합니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Ritocca foto e disegna, come Photoshop.
+Photoshop처럼 사진을 보정하고 그립니다.
+
+GIMP 3 modifica foto e immagini: livelli, maschere, filtri, pennelli, testo; apre i file di Photoshop (.psd). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+GIMP 3는 레이어, 마스크, 필터, 브러시, 텍스트로 사진과 그림을 편집하며 Photoshop 파일(.psd)을 엽니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Grafica vettoriale: loghi, icone, illustrazioni.
+벡터 그래픽: 로고, 아이콘, 일러스트.
+
+Inkscape disegna in vettoriale e salva in SVG, PDF e PNG, come Illustrator. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Inkscape는 Illustrator처럼 벡터 그래픽을 그리고 SVG, PDF, PNG로 저장합니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Modellazione, animazione e rendering in 3D.
+3D 모델링, 애니메이션, 렌더링.
+
+Blender 5.2 LTS modella, scolpisce, anima e fa il rendering in 3D (EEVEE e Cycles), con nodi, simulazioni e montaggio video. È la versione ufficiale di blender.org, controllata con la sua somma SHA-256; disegna con il processore (Mesa llvmpipe), quindi va anche senza scheda grafica. Con EEVEE servono almeno 4 GB di memoria.
+Blender 5.2 LTS는 노드, 시뮬레이션, 비디오 편집과 함께 3D 모델링, 스컬프팅, 애니메이션, 렌더링(EEVEE와 Cycles)을 합니다. blender.org의 공식 빌드이며 SHA-256 해시로 확인합니다. 프로세서로 그리므로(Mesa llvmpipe) 그래픽 카드 없이도 작동합니다. EEVEE는 메모리가 4 GB 이상 필요합니다.
+
+Apre le app Android (.apk) con un doppio clic.
+Android 앱(.apk)을 두 번 클릭으로 엽니다.
+
+Installa l'Android Translation Layer: il runtime di Android (ART) con il framework riscritto sopra GTK 4, così ogni app Android si apre in una finestra di justOS come le altre. Dopo l'installazione un doppio clic su un file .apk lo apre. Viene dai pacchetti di Alpine Linux, controllati con le loro firme. Molte app usano parti di Android che non ci sono ancora: quelle si chiudono con un messaggio.
+Android Translation Layer를 설치합니다. GTK 4 위에 프레임워크를 다시 작성한 Android 런타임(ART)으로, 모든 Android 앱이 다른 앱처럼 justOS 창에서 열립니다. 설치 후 .apk 파일을 두 번 클릭하면 열립니다. Alpine Linux 패키지를 사용하며 서명을 확인합니다. 많은 앱은 아직 없는 Android 기능을 사용하므로 메시지를 띄우고 종료됩니다.
+
+Cerca gli accordi, trasponili e suona.
+코드를 찾아 조옮김하고 연주합니다.
+
+L'app di JustApps per chi suona, per justOS: cerca gli accordi di una canzone su Ultimate Guitar e Accordi e Spartiti, li mostra sopra il testo, li traspone (tono e capotasto), li scrive in C D E o in Do Re Mi e tiene le canzoni in una libreria. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+justOS용 JustApps의 음악가 앱: Ultimate Guitar와 Accordi e Spartiti에서 곡의 코드를 찾아 가사 위에 표시하고, 조옮김(키와 카포)하고, C D E 또는 Do Re Mi로 적어 보관함에 저장합니다. justScript로 작성되었으며 스토어가 저장소의 justos/ 폴더에서 내려받습니다.
+
+Le clip migliori di una live, dalla chat.
+채팅을 바탕으로 방송의 최고 장면을 클립으로.
+
+Incolla il link di un video di Twitch: JustClip legge la chat, trova i momenti in cui esplode (risate, hype, emoji, maiuscole) e ne fa clip orizzontali o verticali con FFmpeg, che il Negozio installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+Twitch 영상 링크를 붙여 넣으세요. JustClip이 채팅을 읽고 반응이 폭발하는 순간(웃음, 환호, 이모지, 대문자)을 찾아, 스토어가 설치하는 FFmpeg로 가로 또는 세로 클립을 만듭니다. justScript로 작성되었으며 스토어가 저장소의 justos/ 폴더에서 내려받습니다.
+
+Converti video, audio, immagini e documenti.
+동영상, 오디오, 그림, 문서를 변환합니다.
+
+Scegli un file e il formato che vuoi: JustConvert usa FFmpeg per audio e video, ImageMagick per le immagini, Pandoc e LibreOffice per i documenti, e converte da sé JSON e CSV. Ti dice quali programmi mancano e il Negozio li installa. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+파일과 원하는 형식을 고르세요. JustConvert는 오디오와 비디오에는 FFmpeg, 그림에는 ImageMagick, 문서에는 Pandoc과 LibreOffice를 사용하고 JSON과 CSV는 직접 변환합니다. 없는 프로그램을 알려 주면 스토어가 설치합니다. justScript로 작성되었으며 스토어가 저장소의 justos/ 폴더에서 내려받습니다.
+
+Un assistente AI che lavora nei tuoi progetti.
+프로젝트에서 일하는 AI 도우미.
+
+Chiedi a JustCode di leggere, scrivere o correggere i file di un progetto: usa il modello che preferisci (Gemini, Groq, OpenRouter, OpenAI o un server compatibile) con la tua chiave, e ogni modifica e comando passa prima da te. È scritta in justScript: il Negozio la scarica dalla cartella justos/ della sua repo.
+JustCode에게 프로젝트 파일을 읽고, 쓰고, 고치게 하세요. 원하는 모델(Gemini, Groq, OpenRouter, OpenAI 또는 호환 서버)을 본인 키로 사용하며, 모든 변경과 명령은 먼저 확인을 받습니다. justScript로 작성되었으며 스토어가 저장소의 justos/ 폴더에서 내려받습니다.
+
+La posta elettronica, con calendario e rubrica.
+이메일, 캘린더, 연락처.
+
+Thunderbird legge e scrive la posta di qualsiasi casella (Gmail, Outlook, la tua), con filtri, calendario e rubrica. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Thunderbird는 필터, 캘린더, 연락처와 함께 모든 계정(Gmail, Outlook, 자체 계정)의 메일을 읽고 씁니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Legge PDF e documenti da stampare.
+PDF와 인쇄용 문서를 읽습니다.
+
+Evince apre PDF, PostScript, DjVu e fumetti (.cbz), con ricerca, segnalibri e annotazioni. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Evince는 검색, 책갈피, 주석 기능으로 PDF, PostScript, DjVu, 만화책(.cbz)을 엽니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Fogli di calcolo leggeri, apre i file Excel.
+가벼운 스프레드시트, Excel 파일 지원.
+
+Gnumeric è un foglio di calcolo veloce: formule, grafici, apre e salva i file di Excel (.xlsx, .xls). Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Gnumeric은 수식과 차트를 갖춘 빠른 스프레드시트로 Excel 파일(.xlsx, .xls)을 열고 저장합니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Appunti a mano e firme sui PDF.
+손글씨 메모와 PDF 서명.
+
+Xournal++ prende appunti a mano libera e scrive o firma sopra i PDF. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Xournal++는 자유롭게 필기하고 PDF 위에 쓰거나 서명합니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Un editor di testo semplice e veloce.
+간단하고 빠른 텍스트 편집기.
+
+Mousepad apre e modifica file di testo, con schede, ricerca e colori per il codice. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Mousepad는 탭, 검색, 코드 색상 표시로 텍스트 파일을 열고 편집합니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Un ambiente per scrivere codice, leggero.
+가벼운 코드 작성 환경.
+
+Geany scrive codice in decine di linguaggi, con colori, completamento e compilazione. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Geany는 색상 표시, 자동 완성, 빌드 기능으로 수십 가지 언어의 코드를 작성합니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Trasferisce file con FTP e SFTP.
+FTP와 SFTP로 파일을 전송합니다.
+
+FileZilla collega il computer a un server FTP, FTPS o SFTP e copia i file nei due sensi. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FileZilla는 컴퓨터를 FTP, FTPS, SFTP 서버에 연결해 양방향으로 파일을 복사합니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Controlla da qui un altro computer.
+여기에서 다른 컴퓨터를 제어합니다.
+
+Remmina apre il desktop di un altro computer con RDP (Windows), VNC o SSH. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Remmina는 RDP(Windows), VNC, SSH로 다른 컴퓨터의 데스크톱을 엽니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Guarda le foto, veloce.
+사진을 빠르게 봅니다.
+
+Ristretto mostra le immagini di una cartella una dopo l'altra, a tutto schermo o in miniatura. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Ristretto는 폴더의 그림을 하나씩, 전체 화면이나 섬네일로 보여 줍니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Oltre ottanta solitari con le carte.
+80가지가 넘는 카드 솔리테어 게임.
+
+AisleRiot: Klondike, FreeCell, Spider e altri ottanta solitari. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+AisleRiot: Klondike, FreeCell, Spider 등 80가지가 넘는 솔리테어 게임. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Cerca testo in migliaia di file, velocissimo.
+수천 개 파일에서 텍스트를 매우 빠르게 검색.
+
+ripgrep cerca un'espressione regolare in tutti i file di una cartella, rispettando .gitignore. Esempio: rg TODO sys:/home
+ripgrep은 .gitignore를 따르며 폴더의 모든 파일에서 정규식을 검색합니다. 예: rg TODO sys:/home
+
+Trova file e cartelle per nome.
+이름으로 파일과 폴더를 찾습니다.
+
+Un'alternativa semplice e veloce a find. Esempio: fd .txt
+find를 대신하는 간단하고 빠른 도구. 예: fd .txt
+
+Mostra i file con i colori della sintassi.
+구문 색상으로 파일을 보여 줍니다.
+
+Come cat, ma con evidenziazione della sintassi e numeri di riga. Esempio: bat --paging never file.rs
+cat과 비슷하지만 구문 강조와 줄 번호가 있습니다. 예: bat --paging never file.rs
+
+Visualizzatore esadecimale a colori.
+색상으로 보는 16진수 뷰어.
+
+Mostra il contenuto binario di un file in esadecimale, con colori per tipo di byte.
+파일의 이진 내용을 바이트 종류별 색상과 함께 16진수로 보여 줍니다.
+
+Trova e sostituisci, facile.
+손쉬운 찾아 바꾸기.
+
+Sostituisce testo nei file con una sintassi semplice. Esempio: sd vecchio nuovo file.txt
+간단한 문법으로 파일의 텍스트를 바꿉니다. 예: sd old new file.txt
+
+Ricerca approssimata interattiva.
+대화형 퍼지 검색기.
+
+Filtra liste di testo mentre scrivi. Esempio: fzf --filter nota < elenco.txt
+입력하는 대로 텍스트 목록을 걸러 줍니다. 예: fzf --filter note < list.txt
+
+Il coltellino svizzero per il JSON.
+JSON용 만능 도구.
+
+Legge, filtra e trasforma dati JSON dalla riga di comando.
+명령줄에서 JSON 데이터를 읽고, 거르고, 변환합니다.
+
+jq per YAML, JSON e XML.
+YAML, JSON, XML용 jq.
+
+Legge e modifica file YAML, JSON, XML e TOML.
+YAML, JSON, XML, TOML 파일을 읽고 편집합니다.
+
+Richieste web dal terminale.
+터미널에서 웹 요청.
+
+Un client HTTP amichevole: xh https://api.github.com/zen
+사용하기 편한 HTTP 클라이언트: xh https://api.github.com/zen
+
+Leggi il Markdown nel terminale.
+터미널에서 Markdown 읽기.
+
+Mostra file Markdown con titoli, elenchi e colori. Esempio: glow README.md
+제목, 목록, 색상과 함께 Markdown 파일을 보여 줍니다. 예: glow README.md
+
+Quanto spazio occupano le cartelle.
+폴더가 차지하는 공간.
+
+Un du più chiaro, con barre: dust sys:/home
+막대로 더 보기 쉬운 du: dust sys:/home
+
+Conta le righe di codice.
+코드 줄 수를 셉니다.
+
+Statistiche per linguaggio di un progetto: tokei sys:/home/Progetti
+언어별 프로젝트 통계: tokei sys:/home/Progetti
+
+Un elenco dei file moderno.
+현대적인 파일 목록.
+
+Come ls, con colori, icone e albero: eza --tree
+색상, 아이콘, 트리를 갖춘 ls: eza --tree
+
+Differenze tra file, leggibili.
+읽기 쉬운 파일 비교.
+
+Mostra le differenze tra due file con colori ed evidenziazione.
+두 파일의 차이를 색상과 강조로 보여 줍니다.
+
+Esempi pratici dei comandi.
+명령어 실용 예제.
+
+Pagine tldr: esempi brevi per centinaia di comandi. Esempio: tldr tar
+tldr 페이지: 수백 가지 명령어의 짧은 예제. 예: tldr tar
+
+Un editor di testo nel terminale.
+터미널 텍스트 편집기.
+
+Editor moderno con mouse e scorciatoie familiari (Ctrl+S, Ctrl+Q).
+마우스와 익숙한 단축키(Ctrl+S, Ctrl+Q)를 지원하는 현대적인 편집기.
+
+Gestore di file nel terminale.
+터미널 파일 관리자.
+
+Sfoglia le cartelle con la tastiera.
+키보드로 폴더를 탐색합니다.
+
+La versione Windows di jq.
+jq의 Windows 버전.
+
+Lo stesso jq, compilato per Windows: justOS lo esegue con winrun.
+Windows용으로 빌드한 같은 jq입니다. justOS는 winrun으로 실행합니다.
+
+ripgrep compilato per Windows.
+Windows용으로 빌드한 ripgrep.
+
+La versione Windows (MinGW) di ripgrep.
+ripgrep의 Windows(MinGW) 버전.
+
+Registra e modifica l'audio, traccia per traccia.
+트랙별로 오디오를 녹음하고 편집합니다.
+
+Audacity registra dal microfono o dalla scheda audio, taglia, unisce e mescola più tracce, toglie il rumore, cambia velocità e tono e salva in WAV, MP3, OGG e FLAC. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Audacity는 마이크나 사운드 카드에서 녹음하고, 트랙을 자르고 잇고 믹싱하며, 잡음을 제거하고, 속도와 음높이를 바꾸고, WAV, MP3, OGG, FLAC으로 저장합니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Scrivi spartiti e ascoltali.
+악보를 쓰고 들어 보세요.
+
+MuseScore scrive partiture per qualsiasi strumento: note, accordi, testi, intavolature per chitarra; le suona con i suoi suoni, le stampa e le esporta in PDF, MusicXML e MIDI. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+MuseScore는 모든 악기의 악보(음표, 코드, 가사, 기타 타브 악보)를 작성하고, 자체 음색으로 연주하며, 인쇄하고 PDF, MusicXML, MIDI로 내보냅니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Converte e taglia audio e video.
+오디오와 비디오를 변환하고 자릅니다.
+
+FFmpeg converte quasi ogni formato audio e video (MP4, MKV, WebM, MP3, WAV…), taglia, ridimensiona e scarica i video in streaming. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+FFmpeg는 거의 모든 오디오·비디오 형식(MP4, MKV, WebM, MP3, WAV 등)을 변환하고, 자르고, 크기를 바꾸고, 스트리밍 영상을 내려받습니다. 창은 없으며 앱(JustClip, JustConvert 등)과 터미널에서 사용합니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Converte e ridimensiona le immagini.
+그림을 변환하고 크기를 조절합니다.
+
+ImageMagick converte le immagini tra PNG, JPEG, WebP, GIF, TIFF e altri formati, le ridimensiona, le ruota e le comprime. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+ImageMagick은 PNG, JPEG, WebP, GIF, TIFF 등의 형식 사이에서 그림을 변환하고 크기 조절, 회전, 압축을 합니다. 창은 없으며 앱(JustClip, JustConvert 등)과 터미널에서 사용합니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Converte i documenti tra Markdown, Word e HTML.
+Markdown, Word, HTML 간 문서 변환.
+
+Pandoc trasforma i documenti tra Markdown, Word (.docx), OpenDocument, HTML, EPUB, LaTeX e molti altri formati. Non ha una finestra: lo usano le app (come JustClip e JustConvert) e il Terminale. Dall'archivio di Debian 13, con le firme di Debian: lo store scarica anche i pacchetti che servono e li installa con dpkg.
+Pandoc은 Markdown, Word(.docx), OpenDocument, HTML, EPUB, LaTeX 등 여러 형식 사이에서 문서를 변환합니다. 창은 없으며 앱(JustClip, JustConvert 등)과 터미널에서 사용합니다. Debian 13 저장소에서 Debian 서명과 함께 제공됩니다. 스토어가 필요한 패키지도 내려받아 dpkg로 설치합니다.
+
+Scopri tutte le caselle senza far saltare una mina.
+지뢰를 터뜨리지 말고 모든 칸을 여세요.
+
+Disegna e dipingi con il mouse: pennelli, forme, colori e secchiello.
+마우스로 그림 그리기: 브러시, 도형, 색상, 채우기 통.
+
+Il celebre rompicapo dei numeri: unisci le tessere uguali fino a 2048.
+유명한 숫자 퍼즐: 같은 타일을 합쳐 2048까지.
+
+Mangia le mele e cresci, senza morderti la coda.
+꼬리를 물지 않고 사과를 먹으며 자라세요.
+
+Ogni riga, colonna e riquadro con i numeri da 1 a 9.
+모든 가로줄, 세로줄, 상자에 1부터 9까지.
+
+Il gioco del tris contro il computer.
+컴퓨터와 겨루는 틱택토.
+
+{} voleva inviarti {}, ma non c'è abbastanza spazio
+{}이(가) {}을(를) 보내려 했지만 공간이 부족합니다
+
+Registrazione
+녹음 중
+
+Invia al telefono
+휴대폰으로 보내기
+
+Invio a {}
+{}(으)로 보내는 중
+
+Roma
+로마
+
+Londra
+런던
+
+Lisbona
+리스본
+
+Parigi
+파리
+
+Berlino
+베를린
+
+Zurigo
+취리히
+
+Atene
+아테네
+
+Bucarest
+부쿠레슈티
+
+Mosca
+모스크바
+
+Il Cairo
+카이로
+
+Pechino
+베이징
+
+San Paolo
+상파울루
+
+parola
+단어
+
+parole
+단어
+
+carattere
+자
+
+caratteri
+자
+
+riga
+줄
+
+righe
+줄
+
+processore
+프로세서
+
+processori
+프로세서
+
+volta
+회
+
+volte
+회
+
+brano
+곡
+
+brani
+곡
+
+Invia a {}
+{}(으)로 보내기
+
+Invia appunti
+클립보드 보내기
+
+Appunti inviati al telefono
+클립보드를 휴대폰으로 보냈습니다
+
+gli appunti sono vuoti
+클립보드가 비어 있음
+
+testo troppo lungo
+텍스트가 너무 김
+
+CONNESSI
+연결됨
+
+ABBINATI
+페어링됨
+
+batteria {}% in carica
+배터리 {}% 충전 중
+
+batteria {}%
+배터리 {}%
+
+guarda lo schermo
+화면을 보는 중
+
+elenca i comandi, o ne spiega uno
+명령어를 나열하거나 하나를 설명
+
+elenca i file di una cartella (anche: dir)
+폴더의 파일 나열(또는: dir)
+
+cambia la cartella corrente
+현재 폴더 변경
+
+mostra un file di testo (anche: type)
+텍스트 파일 표시(또는: type)
+
+mostra i byte di un file in esadecimale
+파일의 바이트를 16진수로 표시
+
+riscrive un file con un testo
+파일을 텍스트로 덮어쓰기
+
+aggiunge una riga di testo a un file
+파일에 텍스트 한 줄 추가
+
+crea una cartella (anche quelle intermedie)
+폴더 만들기(중간 폴더 포함)
+
+elimina un file o una cartella (anche: del)
+파일이나 폴더 삭제(또는: del)
+
+rinomina o sposta dentro lo stesso volume
+같은 볼륨 안에서 이름 변경 또는 이동
+
+copia un file
+파일 복사
+
+elenca i volumi montati
+마운트된 볼륨 나열
+
+elenca dischi e partizioni
+디스크와 파티션 나열
+
+crea un volume JustFS su un disco
+디스크에 JustFS 볼륨 만들기
+
+cerca errori in un volume
+볼륨의 오류 검사
+
+smonta un volume (prima di togliere il disco)
+볼륨 마운트 해제(디스크를 빼기 전에)
+
+elenca i dispositivi e i loro driver
+장치와 드라이버 나열
+
+gestisce i driver
+드라이버 관리
+
+mostra o cambia il layout della tastiera
+키보드 배열 표시 또는 변경
+
+Bluetooth: l'adattatore, i dispositivi, l'associazione
+Bluetooth: 어댑터, 기기, 페어링
+
+quanta memoria è in uso
+사용 중인 메모리
+
+programmi e thread in esecuzione
+실행 중인 프로그램과 스레드
+
+segnali in attesa e maschere dei thread di un programma Linux (senza pid: i programmi con segnali in attesa)
+Linux 프로그램의 대기 중인 시그널과 스레드 마스크(pid 없이: 대기 시그널이 있는 프로그램)
+
+termina un programma
+프로그램 종료
+
+i programmi sospesi con Ctrl+Z o mandati avanti con bg
+Ctrl+Z로 일시 중단했거나 bg로 계속한 프로그램
+
+riprende in primo piano un programma sospeso
+일시 중단된 프로그램을 포그라운드에서 다시 시작
+
+fa ripartire un programma sospeso senza aspettarlo
+일시 중단된 프로그램을 기다리지 않고 다시 시작
+
+cosa esegue ogni processore, e gli svuotamenti della TLB causati dai programmi
+각 프로세서가 실행 중인 것과 프로그램이 일으키는 TLB 플러시
+
+dove il kernel ha aspettato i lock, e dove ha tenuto più a lungo i suoi mutex
+커널이 잠금을 기다린 곳과 뮤텍스를 가장 오래 쥔 곳
+
+dove si trova un thread di un programma Linux (libreria+offset), a campione; busy: i quattro più occupati
+Linux 프로그램의 스레드 위치(라이브러리+오프셋) 표본; busy: 가장 바쁜 4개
+
+in pochi secondi (2): quanto è rimasto inattivo ogni processore, i thread più occupati, le chiamate di sistema dei programmi Linux
+몇 초(2) 동안: 각 프로세서의 유휴 시간, 가장 바쁜 스레드, Linux 프로그램의 시스템 호출
+
+le porte di messaggi con un nome, e di chi sono
+이름 있는 메시지 포트와 소유자
+
+cosa possono usare le app fuori dalla loro sandbox
+앱이 샌드박스 밖에서 사용할 수 있는 것
+
+gli aggiornamenti delle app installate
+설치된 앱의 업데이트
+
+gli aggiornamenti di justOS: i due slot di sistema
+justOS 업데이트: 두 개의 시스템 슬롯
+
+le voci di avvio del firmware UEFI; next: quella del prossimo avvio, una volta
+UEFI 펌웨어의 부팅 항목; next: 다음 시작에 한 번 사용할 항목
+
+installa justOS su un disco di questo computer, cancellandolo
+이 컴퓨터의 디스크를 지우고 justOS 설치
+
+prova a spostare e copiare file come quando li trascini
+끌 때처럼 파일 이동과 복사를 시도
+
+avvia un programma (basta anche: <programma>)
+프로그램 시작(<program>만 입력해도 됨)
+
+le linee di interrupt e gli interrupt a messaggio
+인터럽트 라인과 메시지 신호 인터럽트
+
+interfacce di rete e indirizzi; l'indirizzo a mano o da DHCP
+네트워크 인터페이스와 주소; 수동 주소 또는 DHCP
+
+manda richieste ICMP echo
+ICMP 에코 요청 보내기
+
+reti Wi-Fi: cerca, connetti, dimentica
+Wi-Fi 네트워크: 검색, 연결, 삭제
+
+cerca l'indirizzo di un nome di host
+호스트 이름의 주소 조회
+
+scarica dal web (http e https)
+웹에서 다운로드(http 및 https)
+
+la somma SHA-256 di un file
+파일의 SHA-256 해시
+
+informazioni su questo computer
+이 컴퓨터 정보
+
+batteria, temperature e firmware (ACPI); sim: una batteria finta per provare l'interfaccia
+배터리, 온도, 펌웨어(ACPI); sim: 인터페이스 시험용 가짜 배터리
+
+data e ora
+날짜와 시간
+
+il fuso orario e l'ora dalla rete
+시간대와 네트워크 시간
+
+da quanto tempo il computer è acceso
+컴퓨터가 켜져 있던 시간
+
+il giornale di sistema, anche dell'ultima sessione o di un blocco; save lo scrive sulle chiavette USB
+시스템 로그(지난 세션이나 충돌 로그 포함); save는 USB 메모리에 저장
+
+mostra sullo schermo i messaggi di debug
+디버그 메시지를 화면에 표시
+
+scrive nel giornale le chiamate di sistema dei programmi Linux: solo quelle fallite, solo alcune, solo quelle di un thread
+Linux 프로그램의 시스템 호출을 로그에 기록: 실패한 것만, 일부만, 스레드 하나의 것만
+
+l'ambiente dei programmi Linux avviati da adesso in poi
+지금부터 시작하는 Linux 프로그램의 환경
+
+scrive un testo
+텍스트 출력
+
+mostra una notifica sulla scrivania
+바탕 화면에 알림 표시
+
+rallenta le animazioni della barra (per filmarle)
+바 애니메이션을 느리게(촬영용)
+
+una chiavetta USB finta sulla scrivania (per le schermate)
+바탕 화면에 가짜 USB 메모리(스크린샷용)
+
+come tre dita su un touchpad, andate di dx e dy µm (destra e giù positivi); end le alza
+터치패드의 세 손가락처럼 dx, dy µm만큼 이동(오른쪽과 아래가 양수); end로 손가락 떼기
+
+mostra il testo degli appunti, o ci mette quello dato
+클립보드 텍스트를 표시하거나 지정한 텍스트 넣기
+
+pulisce lo schermo (anche: cls)
+화면 지우기(또는: cls)
+
+riavvia il computer (anche: reboot)
+컴퓨터 다시 시작(또는: reboot)
+
+spegne il computer (anche: off)
+컴퓨터 종료(또는: off)
+
+sospende con la memoria accesa (anche: sleep): in RAM (S3) o a corrente accesa (s2idle); si risveglia con un tasto, con il pulsante o dopo i secondi dati
+메모리 전원을 유지한 채 일시 중단(또는: sleep): RAM(S3) 또는 전원 켠 채(s2idle); 키, 전원 버튼, 지정한 초 후에 깨어남
+
+installa un programma dal Negozio (anche: pkg); un .deb lo passa a dpkg
+스토어에서 프로그램 설치(또는: pkg); .deb는 dpkg로 처리
+
+i pacchetti Debian: installa un .deb con quello che gli serve dall'archivio di Debian (come apt), o un pacchetto per nome; il doppio clic su un .deb fa lo stesso, con una finestra
+Debian 패키지: .deb를 Debian 저장소의 필요한 것과 함께 설치(apt처럼), 또는 이름으로 패키지 설치; .deb 더블 클릭도 창과 함께 같은 작업
+
+rimuove un programma installato dal Negozio
+스토어에서 설치한 프로그램 제거
+
+riproduce un file audio
+오디오 파일 재생
+
+suona una nota (senza valori: 440 Hz per 500 ms)
+음 재생(값 없으면: 440 Hz로 500 ms)
+
+mostra o cambia il volume
+음량 표시 또는 변경
+
+le uscite audio (casse, cuffie Bluetooth): le elenca o sceglie dove suona il sistema
+오디오 출력(스피커, Bluetooth 헤드폰): 목록을 보거나 시스템 출력 선택
+
+JustShare: i dispositivi vicini, file e testi verso di loro, accetta o rifiuta ciò che arriva
+JustShare: 근처 기기에 파일과 텍스트 보내기, 받은 것 수락 또는 거절
+
+JustOS Connect: i telefoni connessi e abbinati, il codice per abbinarne uno, file e squilli verso il telefono
+JustOS Connect: 연결·페어링된 휴대폰, 페어링 코드, 휴대폰에 파일 보내기와 벨 울리기
+
+il nome del computer: lo mostra, lo cambia o controlla il pacchetto DHCP che lo manda
+컴퓨터 이름: 표시, 변경, 또는 이름을 보내는 DHCP 패킷 확인
+
+i testi disegnati che il catalogo della lingua dell'interfaccia non ha (per il test delle traduzioni)
+인터페이스 언어 카탈로그에 없는 화면 텍스트(번역 시험용)
+
+la configurazione del primo avvio: a che punto è, o la segna come fatta senza chiedere (per i test automatici)
+첫 시작 설정: 진행 정도, 또는 묻지 않고 완료로 표시(자동 시험용)
+
+i profili (Base, Studio, Dev Kit): quali ci sono e quali sono scelti, a che punto è l'installazione dei loro programmi; ne aggiunge uno o riprova i programmi non riusciti
+프로필(Base, Studio, Dev Kit): 종류와 선택 상태, 프로그램 설치 진행 정도; 프로필 추가 또는 실패한 프로그램 재시도
+
+elenca le risoluzioni dello schermo, passa a una di loro, cambia la dimensione dell'interfaccia o la disposizione dei monitor
+화면 해상도 나열, 전환, 인터페이스 크기 또는 모니터 배열 변경
+
+quanti fotogrammi l'interfaccia ha disegnato nell'ultimo secondo; o ne imposta il massimo al secondo
+지난 1초 동안 그린 프레임 수; 또는 초당 최대치 설정
+
+<disco> <etichetta>
+<디스크> <레이블>
+
+<file> <testo>
+<파일> <텍스트>
+
+<host> [numero]
+<호스트> [횟수]
+
+<nome>
+<이름>
+
+<percorso>
+<경로>
+
+<programma> [argomenti]
+<프로그램> [인수]
+
+<testo>
+<텍스트>
+
+<tid>|busy [campioni]
+<tid>|busy [표본 수]
+
+<titolo> <testo> [icona]
+<제목> <텍스트> [아이콘]
+
+[-r] <percorso>
+[-r] <경로>
+
+[LxA | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+[WxH | scale auto|100|125|150|175|200 | primary N | mirror on|off | order N,N...]
+
+[NOME=valore | NOME=]
+[이름=값 | 이름=]
+
+[add <profilo> | retry]
+[add <프로필> | retry]
+
+[allow|deny|ask <app> <permesso> | who <programma> | prompt <nome> <permesso>]
+[allow|deny|ask <app> <permission> | who <program> | prompt <name> <permission>]
+
+[comando]
+[명령]
+
+[idle | ram] [secondi] | check
+[idle | ram] [초] | check
+
+[list | <disco> [--yes-erase <codice>]]
+[list | <디스크> [--yes-erase <코드>]]
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | remove <name>]
+
+[list | set <zona> | sync | test]
+[list | set <시간대> | sync | test]
+
+[manual <indirizzo>/<prefisso> <router> [dns] | auto | test]
+[manual <address>/<prefix> <router> [dns] | auto | test]
+
+[next <voce>]
+[next <항목>]
+
+[nome | check]
+[이름 | check]
+
+[nome]
+[이름]
+
+[numero]
+[번호]
+
+[on | off | code | send <file> | ring | forget <telefono>]
+[on | off | code | send <file> | ring | forget <phone>]
+
+[on | off | send <dispositivo> <file> | text <dispositivo> <testo> | accept | decline]
+[on | off | send <device> <file> | text <device> <text> | accept | decline]
+
+[percorso]
+[경로]
+
+[righe]
+[줄 수]
+
+[scan | connect <rete> [password] | disconnect | forget <rete> | saved | sim <netN>]
+[scan | connect <network> [password] | disconnect | forget <network> | saved | sim <netN>]
+
+[scan|pair|connect|disconnect|forget <dispositivo>|on|off]
+[scan|pair|connect|disconnect|forget <device>|on|off]
+
+[secondi]
+[초]
+
+[testo]
+[텍스트]
+
+[tree [percorso] | eval <percorso> [n...] | sim <percento> [charging] | off]
+[tree [path] | eval <path> [n...] | sim <percent> [charging] | off]
+
+slow <volte> | normal
+slow <배수> | normal
+
+usb <nome> | usb off
+usb <이름> | usb off
+
+Menu Start
+시작 메뉴
+
+troppi file
+파일이 너무 많음
+
+troppi processi
+프로세스가 너무 많음
+
+{} ({} file)
+{} ({}개 파일)
+
+{} file
+파일 {}개
+
+nessuna risposta
+응답 없음
+
+file cambiato
+파일이 변경됨
+
+niente da inviare
+보낼 것 없음
+
+non ricevuto
+받지 못함
+
+risposta strana
+예상치 못한 응답
+
+spazio esaurito
+공간 부족
+
+Scaricati pieno
+다운로드 폴더가 가득 참
+
+Git, SSH, Geany, i compilatori (C, C++, Rust, Go, Java, Python, JavaScript e altri: compila <file> li compila ed esegue) e gli strumenti da terminale (ripgrep, fd, delta, jq). In arrivo: terminale a discesa, ispettore dell'interfaccia, stato Git nelle cartelle di File e chiavi SSH nelle Impostazioni.
+Git, SSH, Geany, 컴파일러(C, C++, Rust, Go, Java, Python, JavaScript 등: compila <file>로 빌드하고 실행), 터미널 도구(ripgrep, fd, delta, jq). 출시 예정: 드롭다운 터미널, 인터페이스 검사기, 파일 폴더의 Git 상태, 설정의 SSH 키.
+
+il logo di justOS e le informazioni del sistema (anche: neofetch)
+justOS 로고와 시스템 정보(또는: neofetch)
+
+la retroilluminazione della tastiera, se il firmware la fa regolare
+키보드 백라이트(펌웨어가 설정을 허용하는 경우)
+
+[livello | on | off | up | down]
+[단계 | on | off | up | down]
+
+Widget di {}
+{} 위젯
+
+Il widget di un'app
+앱의 위젯
+
+L'app non lo mostra più
+앱이 더 이상 표시하지 않음
+
+Pacchetti Debian: {}.
+Debian 패키지: {}.
+
+Pacchetti Debian: {} e altri {}.
+Debian 패키지: {} 외 {}개.
+
+Pacchetti aggiornati
+패키지를 업데이트했습니다
+
+[list | install [-y] <file.deb> | get [-y] <nome> | update | upgrade [-y] | remove <nome>]
+[list | install [-y] <file.deb> | get [-y] <name> | update | upgrade [-y] | remove <name>]
+
+Pacchetti Debian con una nuova versione: {}. Nel terminale: deb upgrade.
+새 버전이 있는 Debian 패키지: {}. 터미널에서: deb upgrade.
+
+Cavo scollegato
+케이블이 분리됨
+
+[previous | crash] [righe] | save
+[previous | crash] [줄 수] | save
+
+justOS si era bloccato
+justOS가 충돌했습니다
+
+justOS non è stato spento
+justOS가 정상적으로 종료되지 않았습니다
+
+Il giornale dell'ultima volta è in sys:/system/log/crash.log
+지난번 로그는 sys:/system/log/crash.log에 있습니다
+
+Non è un file audio che si può ascoltare
+재생할 수 있는 사운드 파일이 아닙니다
+
+Questo tipo di file audio non è supportato
+지원하지 않는 유형의 사운드 파일입니다
+
+Il file audio è rovinato
+사운드 파일이 손상되었습니다
+
+programmi Linux sul disco di installazione: {}
+설치 디스크의 Linux 프로그램: {}
+
+i programmi Linux non sono aperti
+Linux 프로그램이 열려 있지 않습니다
+
+programmi Linux: {}: {}
+Linux 프로그램: {}: {}
+
+Del monitor principale: gli altri usano la loro
+주 모니터의 것: 다른 모니터는 각자의 것을 사용
+
+settori da {} byte: justOS va su dischi con settori da 512 o 4096 byte
+{}바이트 섹터: justOS는 512 또는 4096바이트 섹터 디스크에 설치됩니다
+
+settori da 4096 byte: il computer può avviarlo solo in modalità UEFI, e ora justOS è partito dal BIOS
+4096바이트 섹터: 컴퓨터는 UEFI 모드에서만 시작할 수 있는데, 지금 justOS는 BIOS에서 시작되었습니다
+
+justOS userà i primi {} dei {} del disco
+justOS는 디스크의 {2} 중 처음 {1}을(를) 사용합니다
+
+Panoramica
+개요
+
+Memoria
+메모리
+
+Archiviazione
+저장 공간
+
+Dispositivi
+장치
+
+Aggiornamenti
+업데이트
+
+Sistema
+시스템
+
+Processore
+프로세서
+
+Schermo
+디스플레이
+
+Grafica
+그래픽
+
+Framebuffer del firmware
+펌웨어 프레임버퍼
+
+Nessuno
+없음
+
+Energia
+전원
+
+Avvio sicuro
+보안 부팅
+
+Spento
+끔
+
+Acceso da
+가동 시간
+
+  {}: {} liberi su {} ({})\n
+  {1}: {3} 중 {2} 사용 가능 ({4})\n
+
+Copiate
+복사됨
+
+Copia le informazioni
+정보 복사
+
+Scritto da zero, in Rust · © just
+Rust로 처음부터 작성 · © just
+
+{} in tutto
+총 {}
+
+In uso
+사용 중
+
+Quello che il sistema e le app tengono.
+시스템과 앱이 점유한 메모리.
+
+Cache dei dischi
+디스크 캐시
+
+File letti di recente: si libera da sola quando serve.
+최근에 읽은 파일: 필요하면 자동으로 비워집니다.
+
+Libera
+여유
+
+Pronta per le app.
+앱에서 쓸 수 있습니다.
+
+{} volumi · {} liberi su {}
+볼륨 {1}개 · {3} 중 {2} 사용 가능
+
+{} liberi su {}{}
+{2} 중 {1} 사용 가능{3}
+
+In memoria: si svuota allo spegnimento
+메모리에 있음: 종료하면 비워짐
+
+{} dispositivi, tutti con un driver
+장치 {}개, 모두 드라이버 있음
+
+Tutti
+모두
+
+Senza driver
+드라이버 없음
+
+Tutti hanno un driver
+모두 드라이버가 있음
+
+Ogni dispositivo di questo computer funziona con justOS.
+이 컴퓨터의 모든 장치가 justOS에서 작동합니다.
+
+Classe
+클래스
+
+Revisione
+리비전
+
+Nessun driver per questo dispositivo.
+이 장치의 드라이버가 없습니다.
+
+gestito dal sistema
+시스템에서 관리
+
+Non ancora controllato
+아직 확인하지 않음
+
+Cerca se c'è una versione nuova di justOS.
+justOS의 새 버전이 있는지 확인합니다.
+
+justOS è aggiornato
+justOS가 최신 상태입니다
+
+La {} è l'ultima versione.
+버전 {}이(가) 최신입니다.
+
+C'è una versione nuova
+새 버전을 사용할 수 있습니다
+
+justOS {} è pronto da installare.
+justOS {}을(를) 설치할 준비가 되었습니다.
+
+justOS {} è nelle release su GitHub.
+justOS {}이(가) GitHub 릴리스에 있습니다.
+
+Scarico
+다운로드 중
+
+justOS {}: {} di {} ({}%)
+justOS {}: {}/{} ({}%)
+
+Installo
+설치 중
+
+Scrivo justOS {} accanto a questo sistema… {}%
+이 시스템 옆에 justOS {}을(를) 쓰는 중… {}%
+
+Pronto al riavvio
+다시 시작 준비 완료
+
+justOS {} parte al prossimo riavvio.
+justOS {}은(는) 다음에 다시 시작하면 적용됩니다.
+
+Non riuscito
+실패
+
+Riavvia ora
+지금 다시 시작
+
+Cerca aggiornamenti
+업데이트 확인
+
+Annulla
+취소
+
+Passa a
+전환:
+
+Torna a
+되돌아가기:
+
+Le due copie di justOS
+justOS의 두 사본
+
+ (in prova: se non parte, si torna indietro)
+ (시험 중: 시작되지 않으면 되돌아감)
+
+L'altra
+다른 사본
+
+Al riavvio
+다시 시작 시
+
+Un aggiornamento si scrive nell'altra copia: quella in uso resta com'è.
+업데이트는 다른 사본에 기록됩니다. 사용 중인 사본은 그대로 유지됩니다.
+
+Modifica
+편집
+
+Vista
+보기
+
+Info sistema
+이 컴퓨터에 관하여
+
+Associa solo se il dispositivo mostra lo stesso codice.
+기기에 같은 코드가 표시될 때만 페어링하세요.
+
+Scrivi il codice sul dispositivo, poi premi Invio lì. La finestra si chiude da sola.
+기기에 코드를 입력한 다음 기기에서 Enter를 누르세요. 이 창은 자동으로 닫힙니다.
+
+Scrivi il codice che mostra il dispositivo.
+기기에 표시된 코드를 입력하세요.
+
+Associa
+페어링
+
+Errore
+오류
+
+Troppo grande
+너무 큼
+
+Non si divide per zero
+0으로 나눌 수 없음
+
+Solo interi da 0 a 40
+0에서 40까지의 정수만 가능
+
+Base
+기본
+
+Scientifica
+공학용
+
+Cronologia
+기록
+
+un clic riprende il risultato.
+클릭하면 결과를 다시 사용합니다.
+
+Cancella la cronologia
+기록 지우기
+
+Calcolatrice
+계산기
+
+Copia il risultato
+결과 복사
+
+Incolla
+붙여넣기
+
+Cancella
+지우기
+
+Lunedì
+월요일
+
+Martedì
+화요일
+
+Mercoledì
+수요일
+
+Giovedì
+목요일
+
+Venerdì
+금요일
+
+Sabato
+토요일
+
+Domenica
+일요일
+
+Blu
+파랑
+
+Verde
+초록
+
+Arancio
+주황
+
+Viola
+보라
+
+Rosso
+빨강
+
+Giallo
+노랑
+
+Tutto il giorno
+하루 종일
+
+Capodanno
+새해 첫날
+
+Epifania
+주현절
+
+Festa della Liberazione
+해방 기념일
+
+Festa del Lavoro
+노동절
+
+Festa della Repubblica
+공화국의 날
+
+Ferragosto
+성모 승천 대축일
+
+Ognissanti
+모든 성인 대축일
+
+Immacolata
+원죄 없는 잉태 대축일
+
+Natale
+성탄절
+
+Pasqua
+부활절
+
+Lunedì dell'Angelo
+부활절 월요일
+
+Oggi
+오늘
+
+Domani
+내일
+
+Scrivi un titolo
+제목을 입력하세요
+
+L'ora d'inizio non va (es. 9:30)
+시작 시간이 올바르지 않습니다(예: 9:30)
+
+Nessun evento
+일정 없음
+
+Invio per aggiungerne uno
+Enter를 눌러 추가
+
+Nuovo evento
+새로운 일정
+
+Mese
+월
+
+Settimana
+주
+
+Modifica evento
+일정 편집
+
+Titolo
+제목
+
+Giorno
+일
+
+A un'ora
+특정 시간
+
+Dura tutto il giorno, senza un orario.
+시간 없이 하루 종일 지속됩니다.
+
+Dalle
+시작
+
+Colore
+색상
+
+Elimina
+삭제
+
+Salva
+저장
+
+Evento
+일정
+
+Vai a oggi
+오늘로 이동
+
+Calendario
+캘린더
+
+Fotocamera
+카메라
+
+Non salvata: {}
+저장되지 않음: {}
+
+Usare la fotocamera?
+카메라를 사용할까요?
+
+Fotocamera la usa solo mentre la finestra è aperta.
+카메라 앱은 창이 열려 있는 동안에만 사용합니다.
+
+Consenti
+허용
+
+Non consentire
+허용 안 함
+
+La fotocamera non è consentita
+카메라가 허용되지 않음
+
+Puoi cambiarlo in Impostazioni › Privacy › Fotocamera.
+설정 › 개인정보 보호 › 카메라에서 바꿀 수 있습니다.
+
+Nessuna fotocamera trovata
+카메라를 찾을 수 없음
+
+La fotocamera si sta avviando…
+카메라 시작 중…
+
+Collega una webcam USB: si accende da sola.
+USB 웹캠을 연결하세요. 자동으로 켜집니다.
+
+Sono le {}.
+지금은 {}입니다.
+
+Sveglia
+알람
+
+Ora del mondo
+세계 시계
+
+Sveglie
+알람
+
+Cronometro
+스톱워치
+
+Timer
+타이머
+
+lunedì
+월요일
+
+martedì
+화요일
+
+mercoledì
+수요일
+
+giovedì
+목요일
+
+venerdì
+금요일
+
+sabato
+토요일
+
+domenica
+일요일
+
+Una volta
+한 번
+
+Ogni giorno
+매일
+
+Giorni feriali
+평일
+
+Fine settimana
+주말
+
+tra meno di un minuto
+1분 이내
+
+Il tempo è scaduto.
+시간이 다 되었습니다.
+
+Nessuna città
+도시 없음
+
+1 città
+도시 1개
+
+{} città
+도시 {}개
+
+Aggiungi una città con il tasto + (o Ctrl+N).
++ 버튼(또는 Ctrl+N)으로 도시를 추가하세요.
+
+Ieri
+어제
+
+Aggiungi una città
+도시 추가
+
+Cerca una città
+도시 검색
+
+Nessuna città trovata
+도시를 찾을 수 없음
+
+La prossima suona alle {}, {}
+다음 알람: {}, {}
+
+Nessuna sveglia
+알람 없음
+
+Nessuna sveglia attiva
+켜진 알람 없음
+
+Aggiungine una con il tasto + (o Ctrl+N).
++ 버튼(또는 Ctrl+N)으로 추가하세요.
+
+Le sveglie suonano con l'Orologio aperto, anche ridotto a icona.
+시계가 열려 있는 동안(최소화해도) 알람이 울립니다.
+
+Modifica sveglia
+알람 편집
+
+Nuova sveglia
+새로운 알람
+
+Ora non valida
+잘못된 시간
+
+Ora
+시간
+
+Nome
+이름
+
+Ripeti
+반복
+
+Ferma
+중지
+
+In corso
+실행 중
+
+Premi Spazio per partire
+Space를 눌러 시작
+
+Fermo
+중지됨
+
+Giro
+랩
+
+Azzera
+재설정
+
+Stop
+중지
+
+Avvia
+시작
+
+Tempo del giro
+랩 타임
+
+Totale
+합계
+
+Il tempo è scaduto
+시간 종료
+
+In pausa
+일시 정지됨
+
+Pausa
+일시 정지
+
+Riprendi
+재개
+
+Non valido: prova 7:30 o 90
+잘못된 값: 7:30 또는 90을 입력해 보세요
+
+File
+파일
+
+Aggiungi una città o una sveglia
+도시 또는 알람 추가
+
+Orologio
+시계
+
+Spento: i telefoni non trovano questo computer
+꺼짐: 휴대폰에서 이 컴퓨터를 찾을 수 없음
+
+Codice per abbinare {}
+{} 페어링 코드
+
+Apri JustOS Link sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+같은 Wi-Fi 네트워크에서 휴대폰의 JustOS Link를 열고 이 컴퓨터를 탭하세요.
+
+Accendi Link per collegare un telefono.
+휴대폰을 연결하려면 Link를 켜세요.
+
+ · guarda lo schermo
+ · 화면을 보세요
+
+Invia file
+파일 보내기
+
+Squilla
+벨 울리기
+
+{} {} · {} di {}
+{} {} · {}/{}
+
+Invio
+보내는 중
+
+Ricezione
+받는 중
+
+Dimentica
+삭제
+
+L'app per Android: justos.dev/link
+Android 앱: justos.dev/link
+
+Dal browser: http://{}:{} · app: justos.dev/link
+브라우저: http://{}:{} · 앱: justos.dev/link
+
+telefono non connesso
+휴대폰이 연결되지 않음
+
+percorso non valido
+잘못된 경로
+
+file non trovato
+파일을 찾을 수 없음
+
+{} è connesso
+{}이(가) 연결됨
+
+Codice per {}: {}
+{} 코드: {}
+
+{} non inviato
+{}을(를) 보내지 못함
+
+{} non trovato
+{}을(를) 찾을 수 없음
+
+ci mette troppo
+시간이 너무 오래 걸림
+
+non riesco a preparare la cartella di lavoro
+작업 폴더를 준비할 수 없음
+
+dpkg non c'è in questo sistema
+이 시스템에는 dpkg가 없음
+
+dpkg non parte: {}
+dpkg를 시작할 수 없음: {}
+
+{}: non è una cartella dello store
+{}: 스토어 폴더가 아님
+
+non riesco a estrarre l'archivio: {}
+압축 파일을 풀 수 없음: {}
+
+non riesco a togliere {}: {}
+{}을(를) 제거할 수 없음: {}
+
+Non riesco a leggere il pacchetto: {}.
+패키지를 읽을 수 없음: {}.
+
+Il file non è un pacchetto Debian valido, o è danneggiato.
+올바른 Debian 패키지가 아니거나 손상되었습니다.
+
+Questo pacchetto è per programmi a 32 bit (i386): justOS installa solo pacchetti amd64 o «all».
+이 패키지는 32비트 프로그램(i386)용입니다. justOS는 amd64 또는 “all” 패키지만 설치합니다.
+
+Questo pacchetto è per un altro tipo di processore ({}): justOS installa solo pacchetti amd64 o «all».
+이 패키지는 다른 종류의 프로세서({})용입니다. justOS는 amd64 또는 “all” 패키지만 설치합니다.
+
+nome di pacchetto non valido
+잘못된 패키지 이름
+
+«{}» fa parte del sistema: non si toglie
+“{}”은(는) 시스템의 일부여서 제거할 수 없음
+
+«{}» non è installato
+“{}”이(가) 설치되어 있지 않음
+
+un'altra installazione è in corso
+다른 설치가 진행 중
+
+dpkg è finito con {}: {}
+dpkg가 {}(으)로 종료됨: {}
+
+Si scarica dall'archivio di Debian: {}
+Debian 저장소에서 내려받음: {}
+
+Serve anche 1 pacchetto, {} da scaricare
+패키지 1개가 더 필요하며 {}을(를) 내려받아야 합니다
+
+Servono anche {} pacchetti, {} da scaricare
+패키지 {}개가 더 필요하며 {}을(를) 내려받아야 합니다
+
+Il CD di prova non ha abbastanza spazio (servono circa {} liberi): installa justOS su un disco per aggiungere programmi.
+라이브 CD에 공간이 부족합니다(약 {} 여유 필요). 프로그램을 추가하려면 justOS를 디스크에 설치하세요.
+
+Non c'è abbastanza spazio: servono circa {} liberi.
+공간 부족: 약 {}의 여유 공간이 필요합니다.
+
+«{}» è già installato, nella versione più recente ({})
+“{}”은(는) 이미 최신 버전({})으로 설치되어 있음
+
+non riesco a creare la cartella dei pacchetti
+패키지 폴더를 만들 수 없음
+
+Scarico {} ({} di {})…
+{} 다운로드 중({}/{})…
+
+Non riesco ad avviare l'installazione: {}.
+설치를 시작할 수 없음: {}.
+
+Copio i file…
+파일 복사 중…
+
+Un'altra installazione è in corso: aspetta che finisca.
+다른 설치가 진행 중입니다. 끝날 때까지 기다리세요.
+
+Lo scaricamento non è riuscito: {}.
+다운로드 실패: {}.
+
+«{}» non risulta installato dopo dpkg.
+dpkg 실행 후에도 “{}”이(가) 설치된 것으로 표시되지 않습니다.
+
+Fatto
+완료
+
+non trovo il file
+파일을 찾을 수 없음
+
+non riesco a copiare il pacchetto nel sistema (spazio?)
+패키지를 시스템에 복사할 수 없음(공간 부족?)
+
+Scarico l'indice di {}: {} di {}
+{} 색인 다운로드 중: {}/{}
+
+Leggo l'indice dei pacchetti…
+패키지 색인 읽는 중…
+
+un altro pacchetto
+다른 패키지
+
+Un file di questo pacchetto ({}) appartiene già a «{}»: non lo sovrascrivo.
+이 패키지의 파일({})은 이미 “{}”의 것이므로 덮어쓰지 않습니다.
+
+Non posso installarlo: dipende da {}, che non vanno bene in questo sistema.
+설치할 수 없음: 이 시스템에 맞지 않는 {}에 의존합니다.
+
+Non va d'accordo con «{}», che è già installato.
+이미 설치된 “{}”과(와) 충돌합니다.
+
+Lo spazio è finito durante l'installazione.
+설치 중 공간이 부족해졌습니다.
+
+Il pacchetto è per un altro tipo di processore.
+다른 종류의 프로세서용 패키지입니다.
+
+Un passo dell'installazione (uno script del pacchetto) non è riuscito.
+설치 단계(패키지의 스크립트)가 실패했습니다.
+
+L'installazione non è riuscita.
+설치에 실패했습니다.
+
+«{}» è installato
+“{}” 설치됨
+
+Lo trovi nel launcher.
+런처에서 찾을 수 있습니다.
+
+Non ha una finestra: si usa dal Terminale, con il comando «{}».
+창이 없습니다. 터미널에서 “{}” 명령으로 사용하세요.
+
+Non ha una finestra né un comando da avviare.
+창도 실행할 명령도 없습니다.
+
+«{}» è installato: lo trovi nel launcher.
+“{}” 설치됨: 런처에서 찾을 수 있습니다.
+
+«{}» è installato. {}
+“{}” 설치됨. {}
+
+Reinstalla
+다시 설치
+
+Aggiorna
+업데이트
+
+Installa
+설치
+
+Chiudi
+닫기
+
+Apri
+열기
+
+È già installato, nella stessa versione.
+같은 버전이 이미 설치되어 있습니다.
+
+Ora c'è la versione {}: verrà sostituita.
+현재 버전 {}이(가) 설치되어 있습니다. 교체됩니다.
+
+Dall'archivio di Debian: indice firmato, file controllati.
+Debian 저장소: 서명된 색인, 검증된 파일.
+
+Installazione di «{}»
+“{}” 설치 중
+
+Installazione
+설치
+
+Leggo il pacchetto…
+패키지 읽는 중…
+
+Cerco quello che gli serve…
+필요한 항목 확인 중…
+
+«{}» non si installa
+“{}”을(를) 설치할 수 없음
+
+Non posso aprire il pacchetto
+패키지를 열 수 없음
+
+Un momento.
+잠시만 기다리세요.
+
+Mancano dei pacchetti di cui ha bisogno: li cerco nell'archivio di Debian.
+필요한 패키지 일부가 없어 Debian 저장소에서 찾는 중입니다.
+
+l'indice di {} non ha una firma valida della sua chiave: non lo uso
+{}의 색인에 해당 키의 올바른 서명이 없어 사용하지 않음
+
+l'indice di {} non ha una firma valida di Debian: non lo uso
+{}의 색인에 올바른 Debian 서명이 없어 사용하지 않음
+
+l'indice di {} non è firmato: non lo uso
+{}의 색인에 서명이 없어 사용하지 않음
+
+l'indice di {} è scaduto (o l'orologio è avanti)
+{}의 색인이 만료됨(또는 시계가 빠름)
+
+l'indice dei pacchetti di {} non corrisponde a quello firmato
+{}의 패키지 색인이 서명된 것과 일치하지 않음
+
+l'indice di {} è danneggiato
+{}의 색인이 손상됨
+
+mancano le chiavi dell'archivio di Debian (debian-archive-keyring): non posso controllare cosa scarico
+Debian 저장소 키(debian-archive-keyring)가 없어 다운로드를 확인할 수 없음
+
+«{}» ha bisogno di «{}», che non c'è né nel sistema né nell'archivio di Debian.
+“{}”에는 “{}”이(가) 필요하지만 시스템에도 Debian 저장소에도 없습니다.
+
+, che è installato
+(설치됨)
+
+non va d'accordo con
+충돌 대상:
+
+«{}» {} «{}»{}: non tolgo pacchetti per fargli posto.
+“{1}” {2} “{3}”{4}: 공간을 만들기 위해 패키지를 제거하지는 않습니다.
+
+Servirebbe una versione più nuova di «{}», ma «{}» ha bisogno di quella che c'è ({}).
+“{}”의 더 새로운 버전이 필요하지만 “{}”에는 설치된 버전({})이 필요합니다.
+
+«{}» è per un altro tipo di processore ({}).
+“{}”은(는) 다른 종류의 프로세서({})용입니다.
+
+«{}» è un pacchetto virtuale: lo danno più pacchetti, scegline uno
+“{}”은(는) 가상 패키지입니다. 여러 패키지가 제공하므로 하나를 고르세요
+
+«{}» non c'è nell'archivio di Debian
+“{}”은(는) Debian 저장소에 없음
+
+l'indice non dà la somma SHA-256 di «{}»: non lo scarico
+색인에 “{}”의 SHA-256 해시가 없어 다운로드하지 않음
+
+«{}» scaricato non corrisponde all'indice firmato
+내려받은 “{}”이(가) 서명된 색인과 일치하지 않음
+
+non riesco a salvare i pacchetti scaricati (spazio?)
+내려받은 패키지를 저장할 수 없음(공간 부족?)
+
+Immagini
+그림
+
+Anteprima
+미리보기
+
+Pagine web
+웹 페이지
+
+Editor di testo
+텍스트 편집기
+
+Apri con Anteprima
+미리보기로 열기
+
+Apri con Paint
+Paint로 열기
+
+Apri con Editor di testo
+텍스트 편집기로 열기
+
+Virtuale
+가상
+
+Nessuna
+없음
+
+Gestione disco
+디스크 관리
+
+Dischi
+디스크
+
+Nessun disco
+디스크 없음
+
+{} · {} · liberi {} su {}
+{1} · {2} · {4} 중 {3} 사용 가능
+
+Espelli
+꺼내기
+
+Sconosciuta
+알 수 없음
+
+{} · non montata
+{} · 마운트되지 않음
+
+{}: non espulso ({})
+{}: 꺼내지 못함({})
+
+Faccine
+표정
+
+Persone
+사람
+
+Cuori
+하트
+
+Natura
+자연
+
+Cibo
+음식
+
+Attività
+활동
+
+Viaggi
+여행
+
+Oggetti
+사물
+
+Simboli
+기호
+
+Le emoji che scegli compaiono qui
+선택한 이모지가 여기에 표시됩니다
+
+Niente negli appunti
+클립보드가 비어 있음
+
+Quello che copi resta qui finché non spegni
+복사한 항목은 종료할 때까지 여기에 남습니다
+
+Emoji e appunti
+이모지 및 클립보드
+
+Appunti
+클립보드
+
+Cancella tutto
+모두 지우기
+
+Home
+홈
+
+Scrivania
+바탕 화면
+
+Documenti
+문서
+
+Scaricati
+다운로드
+
+Musica
+음악
+
+Video
+동영상
+
+Cestino
+휴지통
+
+Immagine
+이미지
+
+Documento di testo
+텍스트 문서
+
+Archivio
+압축 파일
+
+Codice sorgente
+소스 코드
+
+Applicazione
+응용 프로그램
+
+Cartella
+폴더
+
+Non si può spostare nel Cestino: {}
+휴지통으로 이동할 수 없음: {}
+
+Non si può eliminare: {}
+삭제할 수 없음: {}
+
+Nuova cartella
+새 폴더
+
+Nuova cartella {}
+새 폴더 {}
+
+Non si può creare: {}
+만들 수 없음: {}
+
+Il file è vuoto
+파일이 비어 있음
+
+Ovunque
+모든 위치
+
+Nessun risultato
+결과 없음
+
+Cerca nei file
+파일 검색
+
+Per nome, anche solo con le iniziali o con una lettera sbagliata. Tra virgolette, le parole esatte. I file di testo anche per quello che dicono.
+이름으로 검색하며 첫 글자만 입력하거나 오타가 있어도 됩니다. 따옴표로 묶으면 정확히 일치하는 단어를 찾습니다. 텍스트 파일은 내용으로도 검색합니다.
+
+Nulla si chiama così o lo dice, in nessun disco.
+어느 디스크에도 이름이나 내용에 해당하는 항목이 없습니다.
+
+Nulla in «{}» si chiama così o lo dice. Prova a cercare Ovunque.
+“{}”에는 이름이나 내용에 해당하는 항목이 없습니다. 모든 위치에서 검색해 보세요.
+
+Progetti
+프로젝트
+
+Nuova scheda
+새 탭
+
+Chiudi la scheda
+탭 닫기
+
+Rinomina
+이름 변경
+
+Sposta nel cestino
+휴지통으로 이동
+
+Seleziona tutto
+모두 선택
+
+Cerca
+검색
+
+Vai
+이동
+
+Cartella superiore
+상위 폴더
+
+Scheda successiva
+다음 탭
+
+Risorse
+위치
+
+Ciò che elimini resta qui finché non svuoti il cestino.
+삭제한 항목은 휴지통을 비울 때까지 여기에 남습니다.
+
+Il cestino è vuoto
+휴지통이 비어 있음
+
+Trascina qui i file da copiare.
+복사할 파일을 여기로 끌어 놓으세요.
+
+La cartella è vuota
+폴더가 비어 있음
+
+Elimina definitivamente
+영구 삭제
+
+Sposta nel Cestino
+휴지통으로 이동
+
+Apri in una nuova scheda
+새 탭에서 열기
+
+Mostra nella cartella
+폴더에서 보기
+
+Svuota il Cestino
+휴지통 비우기
+
+Tutti i tipi
+모든 유형
+
+Cartelle
+폴더
+
+Archivi
+압축 파일
+
+Codice
+코드
+
+Processi
+프로세스
+
+Rete
+네트워크
+
+Disco
+디스크
+
+App
+앱
+
+Programmi
+프로그램
+
+Termina
+종료
+
+ (nel dock)
+ (Dock에 있음)
+
+Niente si chiama «{}».
+“{}”(이)라는 항목이 없습니다.
+
+Nessun processo
+프로세스 없음
+
+CPU {} · Memoria {} di {} · Rete {}/s · Disco {}/s · acceso da {} h {} min
+CPU {} · 메모리 {}/{} · 네트워크 {}/s · 디스크 {}/s · 가동 {}시간 {}분
+
+Utilizzo
+사용량
+
+Del sistema
+시스템
+
+Cambi di contesto
+컨텍스트 전환
+
+Dei programmi
+프로그램
+
+Di justOS
+justOS
+
+Ne usa di più
+가장 많이 사용
+
+Nessuna scheda di rete
+네트워크 어댑터 없음
+
+1 scheda di rete
+네트워크 어댑터 1개
+
+{} schede di rete
+네트워크 어댑터 {}개
+
+Ricevuti
+받음
+
+Inviati
+보냄
+
+Stato
+상태
+
+Connessa
+연결됨
+
+Non connessa
+연결 안 됨
+
+Indirizzo fisico
+물리적 주소
+
+Letti
+읽음
+
+Scritti
+씀
+
+Lettura
+읽기
+
+Scrittura
+쓰기
+
+Cache
+캐시
+
+Spazio in tutto
+전체 공간
+
+Il programma si chiude subito: quello che non ha salvato va perso.
+프로그램이 바로 닫힙니다. 저장하지 않은 내용은 사라집니다.
+
+Processo
+프로세스
+
+Passa all'app
+앱으로 전환
+
+Chiudi la finestra
+창 닫기
+
+Termina il programma
+프로그램 끝내기
+
+Nascondi i thread
+스레드 숨기기
+
+Mostra i thread
+스레드 보기
+
+La mia musica
+내 음악
+
+Suoni di justOS
+justOS 사운드
+
+Tutti i brani
+모든 곡
+
+Preferiti
+즐겨찾기
+
+Nessuna scheda audio: collegane una per ascoltare
+사운드 카드 없음: 연결해야 들을 수 있음
+
+Libreria
+보관함
+
+In riproduzione
+지금 재생 중
+
+Riproduci
+재생
+
+Casuale
+임의 재생
+
+Cerca un brano
+곡 검색
+
+Nessun brano
+곡 없음
+
+Nessun preferito
+즐겨찾기 없음
+
+Premi il cuore accanto a un brano (o L).
+곡 옆의 하트를 누르세요(또는 L).
+
+Metti i tuoi MP3, FLAC o WAV nella cartella Musica.
+음악 폴더에 MP3, FLAC, WAV 파일을 넣으세요.
+
+Scegli un brano
+곡을 선택하세요
+
+Controlli
+컨트롤
+
+Riproduci o metti in pausa
+재생 또는 일시 정지
+
+Brano successivo
+다음 곡
+
+Brano precedente
+이전 곡
+
+Avanti di 10 secondi
+10초 앞으로
+
+Indietro di 10 secondi
+10초 뒤로
+
+Alza il volume
+음량 높이기
+
+Abbassa il volume
+음량 낮추기
+
+Brano
+곡
+
+Aggiungi ai preferiti
+즐겨찾기에 추가
+
+Nuova nota
+새 메모
+
+Nessun altro testo
+추가 텍스트 없음
+
+Benvenuto in Note\n\nScrivi qui le tue idee: la prima riga diventa il titolo e tutto si salva da solo.\n\nQualche scorciatoia:\n• Ctrl+N una nota nuova\n• Ctrl+F cerca in tutte le note\n• Ctrl+L fa un elenco puntato\n• Ctrl+P fissa la nota in cima\n
+메모에 오신 것을 환영합니다\n\n여기에 아이디어를 적으세요. 첫 줄이 제목이 되고 모든 내용은 자동으로 저장됩니다.\n\n몇 가지 단축키:\n• Ctrl+N 새 메모\n• Ctrl+F 모든 메모 검색\n• Ctrl+L 글머리 기호 목록 만들기\n• Ctrl+P 메모를 맨 위에 고정\n
+
+Scrivi una nota…
+메모를 작성하세요…
+
+Fissate
+고정됨
+
+Prima
+이전
+
+Nota
+메모
+
+Cerca nelle note
+메모 검색
+
+Nessuna nota
+메모 없음
+
+Premi Nuova nota per cominciare.
+새 메모를 눌러 시작하세요.
+
+Nessuna nota aperta
+열린 메모 없음
+
+Scegline una a sinistra, o scrivi: la nota nasce da sola.
+왼쪽에서 고르거나 바로 입력하세요. 메모가 자동으로 만들어집니다.
+
+Nota fissata
+고정된 메모
+
+Ultima modifica
+마지막 수정
+
+Salvata
+저장됨
+
+La nota va nel Cestino: da lì si può ancora rimettere a posto.
+메모는 휴지통으로 이동하며 거기에서 복원할 수 있습니다.
+
+Fissa in alto
+맨 위에 고정
+
+Elimina la nota
+메모 삭제
+
+Taglia
+잘라내기
+
+Copia
+복사
+
+Elenco puntato
+글머리 기호 목록
+
+Canc
+Del
+
+Alt Gr
+Alt Gr
+
+Matita
+연필
+
+Pennello
+브러시
+
+Evidenziatore
+형광펜
+
+Gomma
+지우개
+
+Riempimento
+채우기
+
+Linea
+선
+
+Rettangolo
+사각형
+
+Ellisse
+타원
+
+Contagocce
+스포이트
+
+Impossibile aprire l'immagine
+이미지를 열 수 없음
+
+Non salvato: {}
+저장되지 않음: {}
+
+Senza titolo
+제목 없음
+
+Nuovo
+새로 만들기
+
+Apri…
+열기…
+
+Salva con nome…
+다른 이름으로 저장…
+
+Tutte le foto
+모든 사진
+
+Preferite
+즐겨찾기
+
+Le mie immagini
+내 그림
+
+Sfondi
+배경 화면
+
+È lo sfondo ora
+이제 배경 화면입니다
+
+Sfondo
+배경 화면
+
+Piccole
+작게
+
+Medie
+중간
+
+Grandi
+크게
+
+Nessuna preferita
+즐겨찾기 없음
+
+Apri una foto e premi il cuore (o F).
+사진을 열고 하트를 누르세요(또는 F).
+
+Nessuno sfondo
+배경 화면 없음
+
+Gli sfondi di sistema non ci sono.
+시스템 배경 화면이 없습니다.
+
+Nessuna foto
+사진 없음
+
+{} di {}
+{}/{}
+
+Immagine non leggibile
+읽을 수 없는 이미지
+
+Il file è rovinato o è troppo grande.
+파일이 손상되었거나 너무 큽니다.
+
+Tipo
+종류
+
+Pixel
+픽셀
+
+Dimensione
+크기
+
+Modificata
+수정한 날짜
+
+Dove
+위치
+
+Dettagli
+세부 정보
+
+Miniature più grandi
+섬네일 크게
+
+Miniature più piccole
+섬네일 작게
+
+Aggiungi alle preferite
+즐겨찾기에 추가
+
+Informazioni
+정보
+
+Chiudi la foto
+사진 닫기
+
+Salva come
+다른 이름으로 저장
+
+Nome del file
+파일 이름
+
+Nessun file
+파일 없음
+
+{}: salva
+{}: 저장
+
+{}: apri
+{}: 열기
+
+Mai
+안 함
+
+Auto
+자동
+
+Automatica
+자동
+
+Non riuscito: {}
+실패: {}
+
+Il tuo nome
+내 이름
+
+Nome del dispositivo
+기기 이름
+
+Configurazione iniziale
+초기 설정
+
+Risoluzione
+해상도
+
+Fuso orario
+시간대
+
+Indirizzo automatico
+자동 주소
+
+Disposizione
+배열
+
+Duplica
+복제
+
+Dimensione interfaccia
+인터페이스 크기
+
+Disposizione dei tasti
+키보드 배열
+
+Generale
+일반
+
+Aspetto
+모양
+
+Suono
+소리
+
+Tastiera
+키보드
+
+Data e ora
+날짜 및 시간
+
+Blocco e password
+잠금 및 암호
+
+Accessibilità
+손쉬운 사용
+
+App predefinite
+기본 앱
+
+Tastiere e mouse senza filo. Cerca il dispositivo dopo averlo messo in associazione (di solito tenendo premuto un tasto).
+무선 키보드와 마우스. 기기를 페어링 모드로 전환한 뒤(보통 버튼을 길게 누름) 검색하세요.
+
+Le app non hanno nessun permesso finché non lo consenti tu: la prima volta che ne serve uno, te lo chiedono. Qui cambi idea.
+앱은 허용하기 전까지 권한이 없으며 처음 필요할 때 물어봅니다. 여기에서 결정을 바꿀 수 있습니다.
+
+L'ora resta giusta da sola quando c'è la rete, anche al cambio dell'ora legale.
+네트워크가 있으면 서머타임이 바뀌어도 시간이 자동으로 맞춰집니다.
+
+Per vedere meglio lo schermo e usare justOS senza tastiera fisica.
+화면을 더 잘 보고 실제 키보드 없이 justOS를 사용합니다.
+
+Un aggiornamento si scrive nell'altra copia di justOS: quella in uso resta com'è finché non riavvii, e se la nuova non parte si torna indietro da soli.
+업데이트는 justOS의 다른 사본에 기록됩니다. 사용 중인 사본은 다시 시작할 때까지 그대로이며, 새 버전이 시작되지 않으면 자동으로 되돌아갑니다.
+
+L'app che apre ogni tipo di file con un doppio clic. Per una volta sola: in File, tasto destro › Apri con.
+각 파일 유형을 두 번 클릭할 때 여는 앱. 한 번만 다른 앱으로 열려면 파일에서 마우스 오른쪽 클릭 › 다른 앱으로 열기.
+
+Le password delle reti a cui ti colleghi restano su questo computer, dove le app non arrivano. Senza connessione, justOS si collega da solo alla rete conosciuta più forte.
+연결한 네트워크의 암호는 이 컴퓨터에만 저장되며 앱은 접근할 수 없습니다. 연결이 없으면 justOS가 아는 네트워크 중 신호가 가장 강한 곳에 자동으로 연결합니다.
+
+Collega
+연결
+
+Scollega
+연결 해제
+
+Neutro
+중립
+
+Turchese
+청록
+
+Arancione
+주황
+
+Rosa
+분홍
+
+Consentito
+허용됨
+
+Negato una volta: lo chiederà ancora una volta
+한 번 거부됨: 한 번 더 물어봄
+
+Negato
+거부됨
+
+Non ancora chiesto: lo chiederà quando serve
+아직 묻지 않음: 필요할 때 물어봄
+
+Se il computer ne ha una, justOS non ha ancora il suo driver.
+이 컴퓨터에 있다면 justOS에 아직 드라이버가 없는 것입니다.
+
+{} a {} · in attesa di un indirizzo
+{} → {} · 주소를 기다리는 중
+
+Ricerca delle reti…
+네트워크 검색 중…
+
+Rete conosciuta
+알고 있는 네트워크
+
+Dal router: {}/{}
+라우터에서: {}/{}
+
+Lo chiede al router appena c'è la rete
+네트워크가 연결되면 바로 라우터에 요청
+
+Scritto a mano qui sotto
+아래에 직접 입력
+
+Con il prefisso: 192.168.1.50/24
+접두사 포함: 192.168.1.50/24
+
+Il router della rete
+네트워크의 라우터
+
+Vuoto: il router
+비우면: 라우터
+
+Indirizzo non valido: per esempio 192.168.1.50/24
+잘못된 주소: 예를 들면 192.168.1.50/24
+
+Non va con l'indirizzo scritto
+입력한 주소와 맞지 않음
+
+Indirizzo salvato
+주소가 저장됨
+
+Come ti saluta justOS
+justOS의 인사 방식
+
+La rifai al prossimo avvio
+다음 시작 때 다시 실행
+
+Versione
+버전
+
+Tema
+테마
+
+Le finestre, il dock e la barra. Automatico: chiaro dalle 7 alle 19
+창, Dock, 바. 자동: 오전 7시부터 오후 7시까지 밝게
+
+Colore d'accento
+강조 색상
+
+Pulsanti, interruttori e ciò che è selezionato
+버튼, 스위치, 선택한 항목
+
+Barra
+바
+
+Si nasconde: sotto una finestra si fa da parte; torna col puntatore in basso
+숨기기: 창 아래에 가려지면 비키고, 포인터를 아래로 가져가면 돌아옴
+
+Dietro le finestre e nella schermata di blocco
+창 뒤와 잠금 화면
+
+Scelta dal firmware: nessun driver video la può cambiare.
+펌웨어가 선택함: 비디오 드라이버가 바꿀 수 없습니다.
+
+Testo e finestre più grandi
+더 큰 텍스트와 창
+
+Il 125% vuole uno schermo di almeno 1000 × 750
+125%는 최소 1000 × 750 화면이 필요
+
+Fluidità
+부드러움
+
+Fotogrammi al secondo al massimo (Automatica: {} Hz)
+초당 최대 프레임(자동: {} Hz)
+
+Tutti mostrano la stessa scrivania
+모두 같은 바탕 화면 표시
+
+Tocca un monitor per renderlo principale: lì stanno orologio e dock
+모니터를 탭하면 주 모니터가 됨: 시계와 Dock이 거기에 표시
+
+Il monitor a sinistra passa a destra
+왼쪽 모니터가 오른쪽으로 이동
+
+Tutti i monitor mostrano la stessa cosa
+모든 모니터에 같은 화면 표시
+
+Volume
+음량
+
+Suono di prova
+소리 테스트
+
+Un breve tono al volume scelto
+선택한 음량의 짧은 신호음
+
+Suono all'avvio
+시작 소리
+
+Quando compare la scrivania
+바탕 화면이 나타날 때
+
+Scheda audio
+사운드 카드
+
+Volume e suoni compaiono quando ce n'è una.
+사운드 카드가 있으면 음량과 소리가 표시됩니다.
+
+Questa foto non si può modificare
+이 사진은 편집할 수 없습니다
+
+Gli sfondi di sistema non si eliminano
+시스템 배경 화면은 삭제할 수 없습니다
+
+Nel Cestino
+휴지통으로 이동됨
+
+Copia salvata
+사본 저장됨
+
+Libero
+자유 형식
+
+Luce
+밝기
+
+Contrasto
+대비
+
+Calore
+색온도
+
+Salva una copia
+사본 저장
+
+manca la memoria
+메모리 부족
+
+Manca la memoria
+메모리 부족
+
+Ruota e specchia
+회전 및 뒤집기
+
+Ritaglia
+자르기
+
+Ripristina
+재설정
+
+la foto non si legge
+사진을 읽을 수 없음
+
+la foto è cambiata nel frattempo
+그사이에 사진이 변경됨
+
+modificata
+편집됨
+
+Riduci movimento
+동작 줄이기
+
+Finestre e barra cambiano subito, senza animazioni
+창과 바가 애니메이션 없이 바로 바뀜
+
+Contrasto elevato
+고대비
+
+Finestre opache, testo e bordi più netti
+불투명한 창, 더 선명한 글자와 테두리
+
+Segue il puntatore. Anche con Just + e Just -
+포인터를 따라감. Just + 및 Just -로도 가능
+
+Scrivi con il mouse o con il tocco
+마우스나 터치로 입력
+
+Cerca se c'è una versione nuova di justOS
+justOS 새 버전 확인
+
+Chiedo l'ultima versione
+최신 버전 확인 중
+
+La {} è l'ultima versione
+버전 {}이(가) 최신입니다
+
+justOS {} è pronto da installare
+justOS {} 설치 준비 완료
+
+justOS {} è nelle release su GitHub
+justOS {}이(가) GitHub 릴리스에 있습니다
+
+{}%, accanto a questo sistema
+{}%, 이 시스템 옆에
+
+justOS {} parte al prossimo riavvio
+justOS {}은(는) 다음에 다시 시작하면 적용됩니다
+
+Le app del Negozio sono aggiornate
+스토어 앱이 최신 상태입니다
+
+1 app da aggiornare
+업데이트할 앱 1개
+
+{} app da aggiornare
+업데이트할 앱 {}개
+
+Copia in uso
+사용 중인 사본
+
+Quella che parte adesso
+지금 시작되는 사본
+
+L'altra copia
+다른 사본
+
+Per tornare indietro: Info sistema › Aggiornamenti
+되돌아가려면: 이 컴퓨터에 관하여 › 업데이트
+
+Firefox si installa dal Negozio
+Firefox는 스토어에서 설치합니다
+
+Si aprono con un doppio clic in File
+파일에서 두 번 클릭하면 열림
+
+Le lettere e i simboli dei tasti
+키의 글자와 기호
+
+Presa dalla rete
+네트워크에서 가져옴
+
+Dalla rete, appena c'è la connessione
+연결되는 즉시 네트워크에서
+
+Dall'orologio del computer
+컴퓨터 시계에서
+
+Ora automatica
+자동으로 시간 설정
+
+Con l'ora legale dove c'è
+서머타임이 적용되는 지역에서는 반영
+
+Orologio del computer in UTC
+컴퓨터 시계를 UTC로 사용
+
+Lascialo spento se sul computer c'è anche Windows
+이 컴퓨터에 Windows도 있으면 끄세요
+
+Chiesta per sbloccare il computer
+컴퓨터 잠금을 해제할 때 입력
+
+Nessuna: il computer si sblocca senza
+없음: 암호 없이 잠금 해제
+
+Blocca dopo
+다음 시간 후 잠금
+
+Senza usare il computer
+컴퓨터를 사용하지 않을 때
+
+Compare qui quando justOS ne trova uno.
+justOS가 기기를 찾으면 여기에 표시됩니다.
+
+Per qualche secondo: tastiere, mouse e altri dispositivi vicini
+몇 초 동안: 키보드, 마우스 등 근처 기기
+
+Cerca dispositivi
+기기 검색
+
+non associato
+페어링되지 않음
+
+Nessuna app ha ancora chiesto qualcosa.
+아직 아무 앱도 요청하지 않았습니다.
+
+Quando un'app lo chiederà, la troverai qui.
+앱이 요청하면 여기에 표시됩니다.
+
+Tutti i permessi
+모든 권한
+
+Nessuna app l'ha chiesto
+요청한 앱 없음
+
+{} app, non ancora chiesto
+앱 {}개, 아직 묻지 않음
+
+Scuro
+다크
+
+Chiaro
+라이트
+
+Automatico
+자동
+
+Sempre visibile
+항상 표시
+
+Si nasconde
+숨김
+
+Spenta
+끔
+
+Prova
+테스트
+
+Chiedi di nuovo
+다시 묻기
+
+Indietro
+뒤로
+
+Apri il Negozio
+스토어 열기
+
+Scambia
+맞바꾸기
+
+Disconnetti
+연결 끊기
+
+Connetti
+연결
+
+Risultati per “{}”
+“{}” 검색 결과
+
+Le app che possono chiedere di {}. Spento: negato, senza più domande.
+“{}” 권한을 요청할 수 있는 앱. 끄면 더 묻지 않고 거부합니다.
+
+Imposta
+설정
+
+Nuova password
+새 암호
+
+Togli
+제거
+
+Usa
+사용
+
+Password della rete
+네트워크 암호
+
+Principale
+주
+
+Non si può cambiare ora
+지금은 변경할 수 없음
+
+Password tolta
+암호가 제거됨
+
+Password impostata
+암호가 설정됨
+
+Nome salvato
+이름이 저장됨
+
+Al prossimo avvio
+다음 시작 시
+
+Monitor principale cambiato
+주 모니터가 변경됨
+
+Monitor scambiati
+모니터를 맞바꿈
+
+Monitor affiancati
+모니터를 나란히 배치
+
+Monitor duplicati
+모니터를 복제함
+
+Risoluzione non disponibile
+사용할 수 없는 해상도
+
+Dimensione non disponibile
+사용할 수 없는 크기
+
+Di nuovo dal router
+다시 라우터에서
+
+Fuso orario cambiato
+시간대가 변경됨
+
+Tastiera cambiata
+키보드가 변경됨
+
+Bluetooth spento
+Bluetooth 꺼짐
+
+Bluetooth acceso
+Bluetooth 켜짐
+
+Nessun dispositivo trovato
+기기를 찾을 수 없음
+
+Trovato un dispositivo
+기기를 찾음
+
+Associato e collegato
+페어링되고 연결됨
+
+Collegato
+연결됨
+
+Scollegato
+연결 끊김
+
+Dimenticato: per usarlo di nuovo va associato
+삭제됨: 다시 사용하려면 다시 페어링하세요
+
+Sezione precedente
+이전 섹션
+
+Sezione successiva
+다음 섹션
+
+Risoluzione dello schermo
+화면 해상도
+
+Blocco automatico
+자동 잠금
+
+Processi e uso del processore
+프로세스 및 프로세서 사용량
+
+App e aggiornamenti
+앱과 업데이트
+
+File eliminati
+삭제한 파일
+
+Calcolo
+계산
+
+Invio per copiarlo
+Enter를 눌러 복사
+
+App di justOS
+justOS 앱
+
+Inizio
+홈
+
+Contenuto
+콘텐츠
+
+Il microfono non è consentito: cambialo in Impostazioni › Privacy
+마이크가 허용되지 않음: 설정 › 개인정보 보호에서 바꾸세요
+
+Nessun microfono collegato: si registra silenzio
+연결된 마이크 없음: 무음이 녹음됨
+
+Non si sente: {}
+재생할 수 없음: {}
+
+Impossibile leggere la registrazione
+녹음 파일을 읽을 수 없음
+
+Registrazioni
+녹음
+
+Nessuna registrazione
+녹음 없음
+
+Premi il tasto rosso per cominciare.
+빨간 버튼을 눌러 시작하세요.
+
+Usare il microfono?
+마이크를 사용할까요?
+
+Registratore di suoni registra dal microfono solo mentre premi il tasto.
+녹음기는 버튼을 누르고 있는 동안에만 마이크로 녹음합니다.
+
+Interrompi
+중지
+
+Registra
+녹음
+
+Senza il microfono non si registra
+마이크 없이는 녹음할 수 없음
+
+Programmati
+예정
+
+Contrassegnati
+깃발 표시
+
+Completati
+완료됨
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n
+justOS 앱 사용해 보기\n설정에서 배경 화면 고르기\n
+
+Prova le app di justOS\nScegli uno sfondo nelle Impostazioni\n[x] Avvia justOS\n
+justOS 앱 사용해 보기\n설정에서 배경 화면 고르기\n[x] justOS 시작하기\n
+
+Le mie liste
+내 목록
+
+Nome della lista
+목록 이름
+
+Nuova lista
+새 목록
+
+Niente da fare
+할 일 없음
+
+1 da fare
+할 일 1개
+
+{} da fare
+할 일 {}개
+
+Nuovo promemoria (Invio per aggiungerlo)
+새 미리 알림(Enter로 추가)
+
+Nessuno completato
+완료한 항목 없음
+
+Quello che spunti finisce qui.
+체크한 항목이 여기에 쌓입니다.
+
+Niente per oggi
+오늘 할 일 없음
+
+I promemoria con il giorno di oggi (o passato) sono qui.
+오늘(또는 그 전)이 기한인 미리 알림이 여기에 표시됩니다.
+
+Niente in programma
+예정된 항목 없음
+
+Dai un giorno a un promemoria: compare qui.
+미리 알림에 날짜를 지정하면 여기에 표시됩니다.
+
+Nessun contrassegno
+깃발 표시 항목 없음
+
+Contrassegna un promemoria con F.
+F 키로 미리 알림에 깃발을 표시하세요.
+
+Niente da fare. Ottimo!
+할 일이 없어요. 좋아요!
+
+Scrivi sopra per aggiungere un promemoria.
+위에 입력하여 미리 알림을 추가하세요.
+
+Nuovo promemoria
+새 미리 알림
+
+Contrassegna
+깃발 표시
+
+Scadenza
+기한
+
+Tra una settimana
+일주일 후
+
+Scopri
+둘러보기
+
+Installate
+설치됨
+
+Tutte
+전체
+
+Risultati
+결과
+
+In evidenza
+추천
+
+Tutte le app
+모든 앱
+
+Nessuna app installata dal Negozio
+스토어에서 설치한 앱 없음
+
+Nessuna app
+앱 없음
+
+Cerca «{}» su GitHub
+GitHub에서 “{}” 검색
+
+Aggiorno il catalogo…
+카탈로그 업데이트 중…
+
+Ottieni
+받기
+
+La trovi tra le applicazioni.
+응용 프로그램에서 찾을 수 있습니다.
+
+Si usa nel Terminale.
+터미널에서 사용합니다.
+
+Installazione non riuscita: {}
+설치 실패: {}
+
+Serve una connessione a internet.
+인터넷 연결이 필요합니다.
+
+Controlla ora
+지금 확인
+
+Aggiorna tutte
+모두 업데이트
+
+Aggiorna le app automaticamente
+앱 자동 업데이트
+
+Ogni sei ore; un'app aperta si aggiorna quando la chiudi
+6시간마다 확인하며, 열려 있는 앱은 닫을 때 업데이트
+
+Le tue app sono aggiornate
+앱이 최신 상태입니다
+
+Chiede anche: {}
+추가 요청 권한: {}
+
+Si installa quando chiudi l'app
+앱을 닫으면 설치됨
+
+Scaricato
+다운로드됨
+
+Aggiornata
+업데이트됨
+
+Puoi installarla di nuovo quando vuoi.
+언제든지 다시 설치할 수 있습니다.
+
+Non si è potuta rimuovere: {}
+제거할 수 없음: {}
+
+Cerco su GitHub…
+GitHub 검색 중…
+
+GitHub non risponde
+GitHub가 응답하지 않음
+
+«{}» su GitHub
+GitHub의 “{}”
+
+Nessun progetto trovato
+프로젝트를 찾을 수 없음
+
+Nessuna versione per justOS (Linux statico, Windows x64 o Android) in questa release.
+이 릴리스에는 justOS용 버전(정적 Linux, Windows x64, Android)이 없습니다.
+
+app per justOS
+justOS용 앱
+
+Le app di GitHub non sono verificate da justOS: installa solo progetti di cui ti fidi.
+GitHub 앱은 justOS가 검증하지 않습니다. 신뢰하는 프로젝트만 설치하세요.
+
+Incolla il link di un progetto: justOS trova la versione giusta e ti chiede se installarla.
+프로젝트 링크를 붙여 넣으면 justOS가 알맞은 버전을 찾아 설치할지 묻습니다.
+
+Incolla un link con Ctrl+V
+Ctrl+V로 링크를 붙여 넣으세요
+
+Servono programmi per Linux (statici), Windows x64 o app Android tra i file delle release.
+릴리스 파일에 (정적) Linux 프로그램, Windows x64 프로그램 또는 Android 앱이 있어야 합니다.
+
+Questo non sembra un link di GitHub
+GitHub 링크가 아닌 것 같습니다
+
+Un link è fatto così: github.com/autore/progetto
+링크 형식: github.com/작성자/프로젝트
+
+Cerco una versione di {} per justOS…
+justOS용 {} 버전 찾는 중…
+
+{} non ha ancora pubblicato release.
+{}은(는) 아직 릴리스를 게시하지 않았습니다.
+
+Nessuna release di {} (l'ultima è {}) ha un programma per Linux statico, Windows x64 o Android.
+{}의 어떤 릴리스(최신: {})에도 정적 Linux, Windows x64, Android용 프로그램이 없습니다.
+
+Nessuna versione per justOS
+justOS용 버전 없음
+
+Nessuna descrizione
+설명 없음
+
+{} · app per justOS
+{} · justOS용 앱
+
+È installata.
+설치되었습니다.
+
+La sto installando…
+설치하는 중…
+
+Altri file di questa versione
+이 버전의 다른 파일
+
+Rimuovi
+제거
+
+{} · {} di {}
+{} · {}/{}
+
+Ultima
+최신
+
+Provenienza
+출처
+
+Fonte
+소스
+
+Licenza
+라이선스
+
+Novità
+새로운 기능
+
+Descrizione
+설명
+
+\n\nPermessi: può chiederti di {}. Lo decidi tu la prima volta, e puoi cambiarlo in Impostazioni, alla voce Privacy delle app.
+\n\n권한: {} 권한을 요청할 수 있습니다. 처음에 결정하며, 설정의 앱 개인정보 보호에서 바꿀 수 있습니다.
+
+\n\nÈ disponibile la versione {} (hai la {}).
+\n\n버전 {}을(를) 사용할 수 있습니다(현재 {}).
+
+\n\nSi usa nel Terminale con il comando «{}».
+\n\n터미널에서 “{}” 명령으로 사용합니다.
+
+\n\nÈ un programma per Windows: justOS lo avvia con winrun, che conosce una parte delle funzioni di Windows.
+\n\nWindows 프로그램입니다. justOS는 Windows 기능 일부를 지원하는 winrun으로 실행합니다.
+
+Controlla gli aggiornamenti
+업데이트 확인
+
+Categorie
+카테고리
+
+Cerca app
+앱 검색
+
+il catalogo non è disponibile ({})
+카탈로그를 사용할 수 없음({})
+
+il catalogo è danneggiato
+카탈로그가 손상됨
+
+il catalogo è vuoto
+카탈로그가 비어 있음
+
+GitHub chiede di aspettare un po' prima di cercare di nuovo
+GitHub에서 잠시 후 다시 검색하라고 합니다
+
+GitHub ha mandato una risposta illeggibile
+GitHub가 읽을 수 없는 응답을 보냄
+
+la firma dell'indice è illeggibile
+색인 서명을 읽을 수 없음
+
+la firma dell'indice non è valida
+색인 서명이 올바르지 않음
+
+l'indice è illeggibile
+색인을 읽을 수 없음
+
+l'indice ({}) è più vecchio di uno già visto ({})
+색인({})이 이미 본 색인({})보다 오래됨
+
+il file scaricato non corrisponde all'indice
+내려받은 파일이 색인과 일치하지 않음
+
+l'aggiornamento non è scaricato
+업데이트가 다운로드되지 않음
+
+sto già controllando
+이미 확인 중
+
+È disponibile una nuova versione di {}.
+{}의 새 버전을 사용할 수 있습니다.
+
+{} app hanno una nuova versione.
+앱 {}개에 새 버전이 있습니다.
+
+Aggiornamenti disponibili
+업데이트 가능
+
+{} Apri il Negozio.
+{} 스토어를 여세요.
+
+nessun aggiornamento per questa app
+이 앱의 업데이트 없음
+
+{} è aggiornata
+{}이(가) 업데이트됨
+
+Ora c'è la versione {}.
+이제 버전 {}이(가) 설치되어 있습니다.
+
+Aggiornamento non riuscito
+업데이트 실패
+
+solo il sistema può farlo
+시스템만 할 수 있는 작업
+
+scaricato, aspetta il tuo consenso
+다운로드됨, 동의 대기 중
+
+scaricato, si installa alla chiusura
+다운로드됨, 닫으면 설치
+
+non riuscito: {}
+실패: {}
+
+Altro
+기타
+
+Copiato
+복사됨
+
+Schermo copiato
+화면이 복사됨
+
+Cerca un comando
+명령 검색
+
+Nessun comando trovato
+명령을 찾을 수 없음
+
+Pulisci
+지우기
+
+Copia tutto
+모두 복사
+
+Pulisci lo schermo
+화면 지우기
+
+Interrompi il comando
+명령 중단
+
+Non si può aprire: {}
+열 수 없음: {}
+
+File troppo grande (limite: 4 MiB)
+파일이 너무 큼(제한: 4 MiB)
+
+File non testuale (UTF-8 non valido o byte NUL)
+텍스트 파일이 아님(잘못된 UTF-8 또는 NUL 바이트)
+
+Niente da sostituire
+바꿀 항목 없음
+
+Testo più grande
+글자 크게
+
+Testo più piccolo
+글자 작게
+
+Carattere monospaziato
+고정폭 글꼴
+
+Numeri di riga
+줄 번호
+
+Recenti
+최근 항목
+
+I file che apri o salvi compaiono qui.
+열거나 저장한 파일이 여기에 표시됩니다.
+
+Apri un file…
+파일 열기…
+
+Non ancora salvato
+아직 저장되지 않음
+
+Vai alla riga (1–{})
+줄 이동(1–{})
+
+Trova
+찾기
+
+Sostituisci con
+바꿀 내용
+
+Sostituisci
+바꾸기
+
+Modificato
+수정됨
+
+Salvato
+저장됨
+
+Trova successivo
+다음 찾기
+
+Vai alla riga…
+줄 이동…
+
+Ingrandisci il testo
+확대
+
+Riduci il testo
+축소
+
+Dimensione normale
+원래 크기
+
+Il file non c'è più
+파일이 더 이상 없음
+
+Il testo è stato salvato in Documenti come «{}».
+텍스트가 문서에 “{}”(으)로 저장되었습니다.
+
+ · {} di {}
+ · {}/{}
+
+Adatta
+맞춤
+
+Il file è rovinato o in un formato che justOS non legge.
+파일이 손상되었거나 justOS가 읽을 수 없는 형식입니다.
+
+Dimensioni
+가로세로 크기
+
+Sullo schermo
+화면 표시
+
+girata di {}°
+{}° 회전됨
+
+Peso
+파일 크기
+
+Adatta alla finestra
+창에 맞춤
+
+Dimensioni reali
+실제 크기
+
+Ingrandisci
+확대
+
+Riduci
+축소
+
+Ruota a destra
+오른쪽으로 회전
+
+Ruota a sinistra
+왼쪽으로 회전
+
+Immagine precedente
+이전 이미지
+
+Immagine successiva
+다음 이미지
+
+Tasto Just, o Just+Spazio per cercare e aprire
+Just 키, 또는 Just+Space로 검색하고 열기
+
+Barra delle applicazioni
+작업 표시줄
+
+Il dock in basso: le app aperte e quelle che tieni
+아래쪽 Dock: 열린 앱과 고정한 앱
+
+Esplora file (Win+E)
+파일 탐색기(Win+E)
+
+File, con Just+E
+파일, Just+E
+
+Pannello di controllo
+제어판
+
+Impostazioni, con Just+,
+설정, Just+,
+
+Gestione attività, con gli stessi tasti
+작업 관리자, 같은 키
+
+Uguali: la finestra dopo, chiudi la finestra
+동일: 다음 창, 창 닫기
+
+Just+D mostra la scrivania, Just+L blocca
+Just+D는 바탕 화면 보기, Just+L은 잠금
+
+Visualizzazione attività (Win+Tab)
+작업 보기(Win+Tab)
+
+Just+Tab: le finestre e le scrivanie
+Just+Tab: 창과 데스크톱
+
+Strumento di cattura (Win+Maiusc+S)
+캡처 도구(Win+Shift+S)
+
+Just+Maiusc+S; Stamp per tutto lo schermo
+Just+Shift+S; 전체 화면은 PrtSc
+
+Si aprono con un doppio clic (Wine è già dentro)
+두 번 클릭하면 열림(Wine 내장)
+
+NTFS, FAT32 ed exFAT si leggono e scrivono
+NTFS, FAT32, exFAT 읽기 및 쓰기 가능
+
+Impostazioni › Accessibilità: lente, contrasto, tastiera su schermo
+설정 › 손쉬운 사용: 돋보기, 대비, 화상 키보드
+
+Arrivi da Windows?
+Windows에서 오셨나요?
+
+Ecco dove trovi quello che usavi.
+쓰던 기능을 찾는 곳을 알려 드립니다.
+
+Ho capito
+알겠습니다
+
+non parte: {}
+시작할 수 없음: {}
+
+wineboot è finito con {}, prefisso completo: {}
+wineboot가 {}(으)로 종료됨, 프리픽스 완료: {}
+
+meno di un minuto
+1분 미만
+
+Alt+Tab, Alt+F4
+Alt+Tab, Alt+F4
+
+usare la fotocamera
+카메라 사용
+
+Microfono
+마이크
+
+usare il microfono
+마이크 사용
+
+Posizione
+위치
+
+conoscere la tua posizione
+위치 확인
+
+usare la rete
+네트워크 사용
+
+usare il Bluetooth
+Bluetooth 사용
+
+Cartella {}
+{} 폴더
+
+accedere al disco {}:
+{}: 디스크 접근
+
+accedere alla cartella {}
+{} 폴더 접근
+
+Consentire a {} di {}?
+{}에 {}을(를) 허용할까요?
+
+Potrà scattare foto e registrare video.
+사진을 찍고 동영상을 녹화할 수 있게 됩니다.
+
+Potrà registrare l'audio.
+오디오를 녹음할 수 있게 됩니다.
+
+Potrà sapere dove si trova il computer.
+컴퓨터의 위치를 알 수 있게 됩니다.
+
+Potrà collegarsi a Internet.
+인터넷에 연결할 수 있게 됩니다.
+
+Potrà cercare, associare e collegare dispositivi Bluetooth.
+Bluetooth 기기를 검색, 페어링, 연결할 수 있게 됩니다.
+
+Potrà mostrarti avvisi sulla scrivania.
+바탕 화면에 알림을 표시할 수 있게 됩니다.
+
+Potrà leggere e cambiare i file che ci sono.
+거기 있는 파일을 읽고 변경할 수 있게 됩니다.
+
+Ho capito, cancella questo disco
+이해했습니다, 이 디스크 지우기
+
+la chiavetta
+USB 메모리
+
+dal CD
+CD에서
+
+il CD
+CD
+
+dalla scheda di memoria
+메모리 카드에서
+
+la scheda
+카드
+
+da un disco esterno
+외장 디스크에서
+
+il disco esterno
+외장 디스크
+
+dal disco esterno
+외장 디스크에서
+
+Firefox è già installato: cercalo con Ctrl+Spazio, come ogni app, file o impostazione.
+Firefox는 이미 설치되어 있습니다. 모든 앱, 파일, 설정처럼 Ctrl+Space로 찾으세요.
+
+Ctrl+Spazio cerca app, file e impostazioni, e fa anche i conti.
+Ctrl+Space는 앱, 파일, 설정을 검색하고 계산도 합니다.
+
+Le app di Windows e di Linux si aprono con un doppio clic: Wine è già installato.
+Windows와 Linux 앱은 두 번 클릭으로 열립니다. Wine은 이미 설치되어 있습니다.
+
+I programmi per Linux si aprono con un doppio clic.
+Linux 프로그램은 두 번 클릭으로 열립니다.
+
+Gli aggiornamenti di justOS vanno nel secondo slot del sistema: se la nuova versione non parte, il computer torna da solo a quella di prima.
+justOS 업데이트는 시스템의 두 번째 슬롯에 설치됩니다. 새 버전이 시작되지 않으면 컴퓨터가 자동으로 이전 버전으로 돌아갑니다.
+
+Nel Negozio ci sono giochi come 2048 e Sudoku, e strumenti come BusyBox e Lua.
+스토어에는 2048, 스도쿠 같은 게임과 BusyBox, Lua 같은 도구가 있습니다.
+
+Il tema chiaro o scuro si sceglie nelle Impostazioni.
+설정에서 라이트 또는 다크 테마를 고르세요.
+
+F3 mostra tutte le finestre e i desktop virtuali.
+F3으로 모든 창과 가상 데스크톱을 볼 수 있습니다.
+
+Ctrl+Maiusc+L blocca lo schermo; Stamp salva una schermata in Immagini.
+Ctrl+Shift+L로 화면을 잠그고, PrtSc로 스크린샷을 그림 폴더에 저장합니다.
+
+Manca meno di un minuto
+1분 미만 남음
+
+Manca circa un minuto
+약 1분 남음
+
+Il disco «{}» è cambiato: controllalo e sceglilo di nuovo.
+“{}” 디스크가 변경되었습니다. 확인하고 다시 선택하세요.
+
+Il disco «{}» non c'è più.
+“{}” 디스크가 더 이상 없습니다.
+
+Il disco «{}» è cambiato o non c'è più: controlla e scegli di nuovo.
+“{}” 디스크가 변경되었거나 없어졌습니다. 확인하고 다시 선택하세요.
+
+Ora justOS funziona {}. Installalo su un disco di questo computer: partirà da lì, più veloce, e {} non servirà più.
+지금 justOS는 {} 실행 중입니다. 이 컴퓨터의 디스크에 설치하면 거기에서 더 빠르게 시작되고 {}은(는) 더 이상 필요하지 않습니다.
+
+Ci vogliono pochi minuti, poi togli {} e riavvii.
+몇 분 걸립니다. 그런 다음 {}을(를) 빼고 다시 시작하세요.
+
+Serve un disco da almeno {}. Prima di cancellarlo chiedo conferma.
+최소 {} 크기의 디스크가 필요합니다. 지우기 전에 확인합니다.
+
+Se scegli di provare soltanto, nessun disco viene toccato.
+체험만 선택하면 어떤 디스크도 건드리지 않습니다.
+
+Dal CD si installa il sistema del CD, senza Firefox e Wine.
+CD에서는 Firefox와 Wine이 없는 CD의 시스템이 설치됩니다.
+
+Scegli il disco
+디스크 선택
+
+Sui dischi con spazio libero puoi installarlo accanto a quello che c'è.
+여유 공간이 있는 디스크에는 기존 내용 옆에 설치할 수 있습니다.
+
+Tutto quello che c'è sul disco che scegli verrà cancellato.
+선택한 디스크의 모든 내용이 지워집니다.
+
+Non trovo dischi su cui installare justOS
+justOS를 설치할 디스크를 찾을 수 없음
+
+Il disco da cui funziona justOS ({}) non compare qui. Collega un altro disco: comparirà da solo.
+justOS가 실행 중인 디스크({})는 여기에 표시되지 않습니다. 다른 디스크를 연결하면 자동으로 나타납니다.
+
+{} dischi: scorri per vederli tutti
+디스크 {}개: 스크롤하여 모두 보기
+
+Come installare justOS?
+justOS를 어떻게 설치할까요?
+
+Sul disco «{}» · {} · {}
+“{}” 디스크에 · {} · {}
+
+Accanto a quello che c'è
+기존 내용 옆에
+
+Non si cancella niente: justOS va nei {} liberi del disco. All'accensione scegli quale sistema avviare.
+아무것도 지우지 않습니다. justOS는 디스크의 남는 공간 {}에 설치됩니다. 전원을 켤 때 시작할 시스템을 고릅니다.
+
+Su tutto il disco
+디스크 전체에
+
+Il disco {}: verrà cancellato tutto e ci sarà solo justOS.
+{} 디스크: 모든 내용이 지워지고 justOS만 남습니다.
+
+Consigliato
+권장
+
+Cancellare questo disco?
+이 디스크를 지울까요?
+
+Questo disco {}.
+이 디스크: {}.
+
+justOS va nei {} di spazio libero del disco, in una partizione sua: quello che c'è non si tocca. Al riavvio si apre justOS; le volte dopo il computer parte come sempre, e justOS si sceglie dal menu di avvio (F12, F11 o Esc appena lo accendi).
+justOS는 디스크의 여유 공간 {}에 자체 파티션으로 설치되며 기존 내용은 건드리지 않습니다. 다시 시작하면 justOS가 열리고, 이후에는 컴퓨터가 평소대로 시작됩니다. justOS는 부팅 메뉴(전원을 켠 직후 F12, F11 또는 Esc)에서 선택합니다.
+
+Se continui, tutto quello che c'è su questo disco verrà cancellato per sempre: file, foto, programmi e altri sistemi operativi. Non si potrà recuperare.
+계속하면 이 디스크의 모든 것이 영구히 지워집니다: 파일, 사진, 프로그램, 다른 운영 체제. 복구할 수 없습니다.
+
+su «{}» · {}
+“{}” · {}
+
+Passo {} di {}
+{}/{}단계
+
+Lo sapevi?
+알고 계셨나요?
+
+Non spegnere il computer e non togliere {}.
+컴퓨터를 끄지 말고 {}을(를) 빼지 마세요.
+
+justOS è installato
+justOS가 설치되었습니다
+
+il disco
+디스크
+
+Togli {} e riavvia: si aprirà justOS.
+{}을(를) 빼고 다시 시작하면 justOS가 열립니다.
+
+Togli {} e riavvia: il computer partirà da {}.
+{}을(를) 빼고 다시 시작하면 컴퓨터가 {}에서 시작합니다.
+
+Le volte dopo il computer parte come sempre: per avviare justOS sceglilo nel menu di avvio, che di solito si apre premendo F12, F11 o Esc appena lo accendi.
+이후에는 컴퓨터가 평소대로 시작됩니다. justOS를 시작하려면 부팅 메뉴에서 선택하세요. 보통 전원을 켠 직후 F12, F11 또는 Esc를 누르면 열립니다.
+
+Se riparte {} o non trova justOS, scegli {} nel menu di avvio del computer: di solito si apre premendo F12, F11 o Esc appena lo accendi.
+{}이(가) 다시 시작되거나 justOS를 찾을 수 없으면 컴퓨터의 부팅 메뉴에서 {}을(를) 고르세요. 보통 전원을 켠 직후 F12, F11 또는 Esc를 누르면 열립니다.
+
+L'installazione non è riuscita
+설치 실패
+
+Quello che c'era sul disco non è stato toccato. Puoi riprovare.
+디스크의 기존 내용은 건드리지 않았습니다. 다시 시도할 수 있습니다.
+
+Il disco {} è stato scritto in parte: quello che conteneva non c'è più e così com'è non parte. Puoi riprovare.
+{} 디스크에 일부가 기록되었습니다. 기존 내용은 사라졌고 이 상태로는 시작되지 않습니다. 다시 시도할 수 있습니다.
+
+Sul disco non è stato scritto niente: è com'era prima.
+디스크에 아무것도 기록되지 않았습니다. 이전 그대로입니다.
+
+Cancella e installa
+지우고 설치
+
+Avanti
+다음
+
+Prova senza installare
+설치하지 않고 체험
+
+Continua a provare
+계속 체험
+
+Preparo il disco
+디스크 준비 중
+
+Copio il sistema
+시스템 복사 중
+
+Copio le applicazioni
+응용 프로그램 복사 중
+
+Verifico la copia
+복사본 확인 중
+
+Ultimi ritocchi
+마무리 작업
+
+{}: non riesco a leggere il settore {} (errore {})
+{}: 섹터 {}을(를) 읽을 수 없음(오류 {})
+
+{}: non riesco a scrivere il settore {} (errore {})
+{}: 섹터 {}에 쓸 수 없음(오류 {})
+
+{}: il disco non conferma la scrittura (errore {})
+{}: 디스크가 쓰기를 확인하지 않음(오류 {})
+
+è vuoto
+비어 있음
+
+contiene dati che justOS non riconosce
+justOS가 인식하지 못하는 데이터 있음
+
+Windows (cifrato con BitLocker)
+Windows(BitLocker로 암호화됨)
+
+dati di justOS («{}»)
+justOS 데이터(“{}”)
+
+dati che justOS non riconosce
+justOS가 인식하지 못하는 데이터
+
+contiene solo una partizione di avvio
+부팅 파티션만 있음
+
+protetto da scrittura
+쓰기 방지됨
+
+settori da {} byte: per ora justOS va solo su dischi con settori da 512 byte
+{}바이트 섹터: 지금은 justOS를 512바이트 섹터 디스크에만 설치할 수 있습니다
+
+justOS userà i primi 2,2 TB dei {} del disco
+justOS는 디스크의 {} 중 처음 2.2 TB를 사용합니다
+
+Disco senza nome
+이름 없는 디스크
+
+l'immagine del sistema non ha un'intestazione valida
+시스템 이미지에 올바른 헤더가 없음
+
+l'immagine del sistema è danneggiata
+시스템 이미지가 손상됨
+
+manca {}, che serve all'avvio sicuro
+보안 부팅에 필요한 {}이(가) 없음
+
+i caricatori del disco di avvio non sono validi
+부팅 디스크의 로더가 올바르지 않음
+
+il disco di avvio non ha il caricatore BIOS di justOS
+부팅 디스크에 justOS BIOS 로더가 없음
+
+la partizione di avvio finisce prima
+부팅 파티션이 일찍 끝남
+
+manca {}/{}: questa copia di justOS non sa installarsi
+{}/{}이(가) 없음: 이 justOS 사본은 자신을 설치할 수 없음
+
+{}: i caricatori non sono validi
+{}: 로더가 올바르지 않음
+
+il caricatore UEFI non è valido
+UEFI 로더가 올바르지 않음
+
+un'installazione è già in corso
+이미 설치가 진행 중
+
+{} non è un disco su cui installare justOS (il disco del sistema in uso non lo è mai)
+{}은(는) justOS를 설치할 디스크가 아님(실행 중인 시스템의 디스크는 절대 안 됨)
+
+{} non si può usare: {}
+{}을(를) 사용할 수 없음: {}
+
+{}: il disco è troppo piccolo: servono almeno {}
+{}: 디스크가 너무 작음: 최소 {} 필요
+
+la partizione di avvio non ha posto
+부팅 파티션에 공간이 없음
+
+non riesco a staccare il volume {}: dal disco: {}
+디스크에서 {} 볼륨을 분리할 수 없음: {}
+
+inizio del disco
+디스크 시작
+
+il disco è troppo piccolo
+디스크가 너무 작음
+
+partizione di avvio
+부팅 파티션
+
+controllo della partizione di avvio
+부팅 파티션 확인 중
+
+il caricatore BIOS riletto non corrisponde: il disco ha problemi
+다시 읽은 BIOS 로더가 일치하지 않음: 디스크에 문제가 있음
+
+volume di sistema
+시스템 볼륨
+
+il volume scritto non si rilegge
+기록한 볼륨을 다시 읽을 수 없음
+
+{}: riletto non è una cartella
+{}: 다시 읽으니 폴더가 아님
+
+{}: il collegamento riletto non corrisponde
+{}: 다시 읽은 링크가 일치하지 않음
+
+{}: il file riletto dal disco non corrisponde: il disco ha problemi
+{}: 디스크에서 다시 읽은 파일이 일치하지 않음: 디스크에 문제가 있음
+
+controllo del volume
+볼륨 확인 중
+
+il controllo del volume scritto ha trovato {} problemi
+기록한 볼륨 확인에서 문제 {}개 발견
+
+non riesco ad avviare l'installazione
+설치를 시작할 수 없음
+
+il disco di avvio non ha la partizione EFI
+부팅 디스크에 EFI 파티션이 없음
+
+la partizione EFI esce dal disco
+EFI 파티션이 디스크를 벗어남
+
+nella partizione EFI manca {}
+EFI 파티션에 {}이(가) 없음
+
+{} non è valido
+{}이(가) 올바르지 않음
+
+la tabella delle partizioni (GPT) del disco non è integra: non la tocco
+디스크의 파티션 테이블(GPT)이 손상되어 건드리지 않습니다
+
+la copia di riserva della GPT non corrisponde: sistemala prima con Windows (o con un programma per le partizioni)
+GPT 백업본이 일치하지 않음: 먼저 Windows(또는 파티션 프로그램)로 고치세요
+
+la GPT riletta non corrisponde: il disco ha problemi
+다시 읽은 GPT가 일치하지 않음: 디스크에 문제가 있음
+
+il disco è protetto da scrittura
+디스크가 쓰기 방지됨
+
+il disco ha settori da {} byte
+디스크의 섹터가 {}바이트
+
+il disco non ha una partizione EFI: quello che c'è non parte in modalità UEFI
+디스크에 EFI 파티션이 없음: 디스크의 내용은 UEFI 모드에서 시작되지 않음
+
+sul disco non c'è spazio libero: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+디스크에 여유 공간이 없음: 파티션을 줄여 만드세요(Windows: 디스크 관리, “볼륨 축소”)
+
+lo spazio libero sul disco è {}, ne servono almeno {}: creane riducendo una partizione (in Windows: Gestione disco, «Riduci volume»)
+디스크의 여유 공간은 {}이며 최소 {} 필요: 파티션을 줄여 만드세요(Windows: 디스크 관리, “볼륨 축소”)
+
+{} non è un disco su cui installare justOS
+{}은(는) justOS를 설치할 디스크가 아님
+
+il codice di conferma per {} non è {}: il disco è cambiato o il codice è sbagliato
+{}의 확인 코드는 {}이(가) 아님: 디스크가 변경되었거나 코드가 잘못됨
+
+ora justOS è partito in modalità BIOS: riavvia e scegli la voce UEFI della chiavetta
+justOS가 BIOS 모드로 시작됨: 다시 시작하고 USB 메모리의 UEFI 항목을 고르세요
+
+la partizione EFI è sparita
+EFI 파티션이 사라짐
+
+la partizione EFI supera il limite LBA a 32 bit
+EFI 파티션이 32비트 LBA 한계를 넘음
+
+{}: la partizione EFI ha {} liberi, ne servono circa {}
+{}: EFI 파티션의 여유 공간은 {}이며 약 {} 필요
+
+la GPT del disco non ha più posti per una partizione
+디스크의 GPT에 파티션을 추가할 자리가 없음
+
+lo spazio libero esce dal disco
+여유 공간이 디스크를 벗어남
+
+controllo della partizione EFI
+EFI 파티션 확인 중
+
+{} non si ritrova nella partizione EFI
+EFI 파티션에서 {}을(를) 다시 찾을 수 없음
+
+{}: la dimensione riletta non corrisponde
+{}: 다시 읽은 크기가 일치하지 않음
+
+il caricatore UEFI riletto non corrisponde: il disco ha problemi
+다시 읽은 UEFI 로더가 일치하지 않음: 디스크에 문제가 있음
+
+{} riletto non corrisponde: il disco ha problemi
+다시 읽은 {}이(가) 일치하지 않음: 디스크에 문제가 있음
+
+i caricatori BIOS riletti non corrispondono
+다시 읽은 BIOS 로더가 일치하지 않음
+
+BOOT.CTL riletto non corrisponde
+다시 읽은 BOOT.CTL이 일치하지 않음
+
+uno slot di sistema riletto non corrisponde: il disco ha problemi
+다시 읽은 시스템 슬롯이 일치하지 않음: 디스크에 문제가 있음
+
+tabella delle partizioni
+파티션 테이블
+
+l'MBR riletto non corrisponde: il disco ha problemi
+다시 읽은 MBR이 일치하지 않음: 디스크에 문제가 있음
+
+voce di avvio
+부팅 항목
+
+justOS è installato, ma il firmware non ha accettato la voce di avvio ({}): avvialo dal menu di avvio del computer scegliendo il file {}
+justOS는 설치되었지만 펌웨어가 부팅 항목을 받아들이지 않았습니다({}). 컴퓨터의 부팅 메뉴에서 {} 파일을 골라 시작하세요
+
+il disco «{}» è stato scollegato durante l'installazione
+설치 중에 “{}” 디스크의 연결이 끊김
+
+{}: non è un nome 8.3
+{}: 8.3 이름이 아님
+
+la partizione di avvio è piena
+부팅 파티션이 가득 참
+
+una partizione di avvio di {} MiB non può essere FAT16
+{} MiB 부팅 파티션은 FAT16일 수 없음
+
+troppi file nella partizione di avvio
+부팅 파티션에 파일이 너무 많음
+
+la partizione di avvio non è FAT
+부팅 파티션이 FAT가 아님
+
+la partizione di avvio non è FAT16
+부팅 파티션이 FAT16이 아님
+
+la FAT della partizione di avvio gira in tondo
+부팅 파티션의 FAT가 순환함
+
+la FAT della partizione di avvio è danneggiata
+부팅 파티션의 FAT가 손상됨
+
+un file della partizione di avvio ha meno dati della sua dimensione
+부팅 파티션의 파일 데이터가 크기보다 적음
+
+{} non c'è nella partizione di avvio
+부팅 파티션에 {}이(가) 없음
+
+{} è una cartella
+{}은(는) 폴더임
+
+{}: non è un nome breve FAT
+{}: FAT 짧은 이름이 아님
+
+la partizione EFI non è FAT32
+EFI 파티션이 FAT32가 아님
+
+la partizione EFI ha settori da {} byte
+EFI 파티션의 섹터가 {}바이트
+
+la partizione EFI ha un settore di avvio non valido
+EFI 파티션의 부팅 섹터가 올바르지 않음
+
+la partizione EFI ha una catena di cluster che gira in tondo
+EFI 파티션에 순환하는 클러스터 체인이 있음
+
+nella partizione EFI non c'è abbastanza spazio libero di seguito
+EFI 파티션에 연속된 여유 공간이 부족함
+
+{} c'è già nella partizione EFI, ma non è una cartella
+EFI 파티션에 이미 {}이(가) 있지만 폴더가 아님
+
+{} c'è già nella partizione EFI
+EFI 파티션에 이미 {}이(가) 있음
+
+la partizione EFI ha cartelle troppo annidate
+EFI 파티션의 폴더가 너무 깊게 중첩됨
+
+{}: errore del disco ({})
+{}: 디스크 오류({})
+
+non c'è il volume di sistema
+시스템 볼륨이 없음
+
+il disco di sistema non c'è
+시스템 디스크가 없음
+
+il disco di sistema non ha settori da 512 byte
+시스템 디스크의 섹터가 512바이트가 아님
+
+il disco di sistema non ha gli slot di justOS
+시스템 디스크에 justOS 슬롯이 없음
+
+BOOT.CTL è danneggiato
+BOOT.CTL이 손상됨
+
+BOOT.CTL non corrisponde al disco
+BOOT.CTL이 디스크와 일치하지 않음
+
+questo sistema non è partito da uno slot
+이 시스템은 슬롯에서 시작되지 않았음
+
+lo slot in uso non ha un'intestazione valida
+사용 중인 슬롯에 올바른 헤더가 없음
+
+lo slot in uso è più grande del suo spazio
+사용 중인 슬롯이 할당된 공간보다 큼
+
+lo slot in uso è danneggiato sul disco
+사용 중인 슬롯이 디스크에서 손상됨
+
+sto già cambiando gli slot di sistema
+이미 시스템 슬롯을 변경 중
+
+questo sistema non è partito da uno slot (un CD, o un disco senza slot)
+이 시스템은 슬롯에서 시작되지 않았음(CD 또는 슬롯 없는 디스크)
+
+questa versione è ancora in prova: riprova tra qualche secondo
+이 버전은 아직 시험 중: 몇 초 후에 다시 시도하세요
+
+non è un'immagine di sistema di justOS
+justOS 시스템 이미지가 아님
+
+l'immagine di sistema è troncata
+시스템 이미지가 잘림
+
+l'immagine di sistema è danneggiata
+시스템 이미지가 손상됨
+
+l'immagine ({}) non entra nello slot ({})
+이미지({})가 슬롯({})에 들어가지 않음
+
+lo slot riletto dal disco non corrisponde: il disco ha problemi
+디스크에서 다시 읽은 슬롯이 일치하지 않음: 디스크에 문제가 있음
+
+l'intestazione dello slot non si rilegge
+슬롯 헤더를 다시 읽을 수 없음
+
+non c'è nessun cambio in attesa
+대기 중인 변경 없음
+
+questa versione è ancora in prova: se non funziona, justOS torna indietro da solo
+이 버전은 아직 시험 중: 작동하지 않으면 justOS가 자동으로 되돌아감
+
+nell'altro slot non c'è una versione che ha funzionato
+다른 슬롯에 작동했던 버전이 없음
+
+La nuova versione non è partita: justOS è tornato alla {}.
+새 버전이 시작되지 않아 justOS가 {}(으)로 되돌아갔습니다.
+
+Scegli la tastiera
+키보드 선택
+
+Potrai cambiarla dopo nelle Impostazioni.
+나중에 설정에서 바꿀 수 있습니다.
+
+justOS cerca da solo la rete.
+justOS가 네트워크를 자동으로 찾습니다.
+
+Il tuo account
+내 계정
+
+Il nome compare sulla scrivania. La password è facoltativa.
+이름은 바탕 화면에 표시됩니다. 암호는 선택 사항입니다.
+
+Così il computer si chiama in casa e in rete.
+집과 네트워크에서 컴퓨터를 부르는 이름.
+
+Controlla che l'orologio sia giusto.
+시계가 맞는지 확인하세요.
+
+Privacy e aggiornamenti
+개인정보 보호 및 업데이트
+
+Decidi che cosa può fare da solo.
+컴퓨터가 스스로 할 수 있는 일을 정하세요.
+
+Tema, dimensioni, barra e sfondo: si cambiano anche dopo.
+테마, 크기, 바, 배경 화면: 나중에도 바꿀 수 있습니다.
+
+Abbina il telefono: file, notifiche e chiamate sul computer.
+휴대폰 페어링: 컴퓨터에서 파일, 알림, 전화를 받으세요.
+
+Scegli i profili
+프로필 선택
+
+Anche più d'uno: i programmi si installano da soli.
+여러 개를 골라도 됩니다. 프로그램은 자동으로 설치됩니다.
+
+Aggiornamenti automatici
+자동 업데이트
+
+Le app si aggiornano da sole, senza chiederti ogni volta.
+매번 묻지 않고 앱이 스스로 업데이트됩니다.
+
+Un breve suono quando appare la scrivania.
+바탕 화면이 나타날 때 짧은 소리.
+
+Widget sulla scrivania
+바탕 화면 위젯
+
+Saluto, calendario e sistema; li sistemi dal menu della scrivania.
+인사말, 캘린더, 시스템. 바탕 화면 메뉴에서 배치하세요.
+
+Password debole: più lunga è meglio
+약한 암호: 길수록 좋습니다
+
+Password discreta
+보통 암호
+
+Password buona
+좋은 암호
+
+Nessuna risposta: il cavo è collegato?
+응답 없음: 케이블이 연결되어 있나요?
+
+Cerco la rete…
+네트워크 찾는 중…
+
+Iniziamo
+시작해 볼까요
+
+Inizia
+시작
+
+Continua senza rete
+네트워크 없이 계속
+
+Salta
+건너뛰기
+
+Prepariamo il computer in pochi passi.
+몇 단계로 컴퓨터를 설정합니다.
+
+Ci vuole meno di un minuto.
+1분도 걸리지 않습니다.
+
+Layout italiano
+이탈리아어 배열
+
+Prova a scrivere qui
+여기에 입력해 보세요
+
+Scrivi qualcosa
+아무 글자나 입력하세요
+
+Ripeti la password
+암호 다시 입력
+
+Senza password: chiunque può aprire il computer.
+암호 없음: 누구나 컴퓨터를 열 수 있습니다.
+
+Le password non coincidono.
+암호가 일치하지 않습니다.
+
+Lettere senza accenti, cifre e trattini. Lo vedono il router, gli altri computer e i programmi Linux.
+악센트 없는 글자, 숫자, 하이픈. 라우터, 다른 컴퓨터, Linux 프로그램에서 보입니다.
+
+Anno
+년
+
+Ore
+시
+
+Minuti
+분
+
+Controlla l'ora: se è sbagliata, correggila con + e -. Il fuso orario si cambia nelle Impostazioni.
+시간을 확인하세요. 틀렸으면 +와 -로 고치세요. 시간대는 설정에서 바꿀 수 있습니다.
+
+Le app del Negozio vedono solo la propria cartella: ti chiedono il permesso quando serve altro (Impostazioni, Privacy).
+스토어 앱은 자기 폴더만 볼 수 있으며 더 필요하면 권한을 요청합니다(설정, 개인정보 보호).
+
+Tutto pronto, {}!
+{}님, 준비가 끝났습니다!
+
+Dispositivo
+기기
+
+Impostata
+설정됨
+
+Nessuna rete
+네트워크 없음
+
+Telefono
+휴대폰
+
+Non abbinato
+페어링되지 않음
+
+Profili
+프로필
+
+Normali
+보통
+
+Resta in basso; le finestre si fermano sopra di lei.
+아래에 고정되며 창은 그 위에서 멈춥니다.
+
+Si fa da parte sotto una finestra: torna col puntatore in basso.
+창 아래에 가려지면 비키고, 포인터를 아래로 가져가면 돌아옵니다.
+
+Il telefono cerca il computer nella rete di casa: collega il cavo, poi torna qui.
+휴대폰이 홈 네트워크에서 컴퓨터를 찾습니다. 케이블을 연결한 뒤 여기로 돌아오세요.
+
+Scrivi questo codice su «{}»
+“{}”에서 이 코드를 입력하세요
+
+Così il telefono sa che è proprio questo computer.
+휴대폰이 진짜 이 컴퓨터인지 알 수 있도록 합니다.
+
+File, notifiche e chiamate del telefono arrivano qui.
+휴대폰의 파일, 알림, 전화가 여기에 도착합니다.
+
+Apri JustOS Link sul telefono
+휴대폰에서 JustOS Link를 여세요
+
+Tocca «{}» nell'elenco dei computer: qui compare un codice.
+컴퓨터 목록에서 “{}”을(를) 탭하면 여기에 코드가 표시됩니다.
+
+Puoi farlo anche dopo, dalle Impostazioni.
+나중에 설정에서 해도 됩니다.
+
+Non trovo i profili sul disco: c'è solo il sistema di base.
+디스크에서 프로필을 찾을 수 없음: 기본 시스템만 있습니다.
+
+Sempre incluso
+항상 포함
+
+Niente da scaricare: è già tutto sul computer.
+내려받을 것 없음: 모두 이미 컴퓨터에 있습니다.
+
+1 programma si installerà da solo, in sottofondo.
+프로그램 1개가 백그라운드에서 자동으로 설치됩니다.
+
+{} programmi si installeranno da soli, in sottofondo.
+프로그램 {}개가 백그라운드에서 자동으로 설치됩니다.
+
+{} Appena c'è la rete.
+{} 네트워크가 연결되는 즉시.
+
+Manca il driver, oppure il computer non ne ha una.
+드라이버가 없거나 컴퓨터에 장치가 없습니다.
+
+Nessuna connessione
+연결 없음
+
+Internet funziona
+인터넷 연결됨
+
+Rete locale soltanto
+로컬 네트워크만
+
+Collega un cavo di rete, o scegli il Wi-Fi nelle Impostazioni.
+네트워크 케이블을 연결하거나 설정에서 Wi-Fi 네트워크를 선택하세요.
+
+Puoi continuare anche senza rete: la colleghi più tardi.
+네트워크 없이도 계속할 수 있습니다. 나중에 연결하세요.
+
+Configurazione
+설정
+
+Benvenuto
+환영합니다
+
+Account
+계정
+
+Profilo
+프로필
+
+Scrivi il tuo nome.
+이름을 입력하세요.
+
+Le due password non sono uguali.
+두 암호가 서로 다릅니다.
+
+Dai un nome al computer.
+컴퓨터 이름을 지정하세요.
+
+Profili pronti
+프로필 준비 완료
+
+Un programma non si è installato
+프로그램 1개가 설치되지 않음
+
+{} programmi non si sono installati
+프로그램 {}개가 설치되지 않음
+
+Installo {} di {}
+설치 중 {}/{}
+
+In attesa: {} di {}
+대기 중: {}/{}
+
+manca il segno =
+= 기호가 없음
+
+order non è un numero
+order가 숫자가 아님
+
+nome di pacchetto non valido: {}
+잘못된 패키지 이름: {}
+
+id {} già usato
+id {}은(는) 이미 사용 중
+
+serve un solo profilo con required=yes
+required=yes인 프로필이 정확히 하나 필요
+
+Ricerca della rete…
+네트워크 찾는 중…
+
+Verifica della password…
+암호 확인 중…
+
+nome di rete non valido
+잘못된 네트워크 이름
+
+rete non trovata
+네트워크를 찾을 수 없음
+
+serve la password
+암호가 필요함
+
+tipo di rete non supportato
+지원하지 않는 네트워크 유형
+
+rifiutato dal router (stato {})
+라우터가 거부함(상태 {})
+
+la scheda Wi-Fi si è fermata
+Wi-Fi 카드가 작동을 멈춤
+
+Wi-Fi spento dal tasto del computer
+컴퓨터의 키로 Wi-Fi를 끔
+
+il router non risponde
+라우터가 응답하지 않음
+
+disconnesso dal router (motivo {})
+라우터가 연결을 끊음(이유 {})
+
+il certificato del server non è quello atteso
+서버 인증서가 예상한 것과 다름
+
+il server di autenticazione non risponde come dovrebbe
+인증 서버가 정상적으로 응답하지 않음
+
+un altro dispositivo audio è già collegato
+이미 다른 오디오 기기가 연결됨
+
+il dispositivo non riceve audio (A2DP)
+기기가 오디오를 받지 않음(A2DP)
+
+il dispositivo non apre lo stream audio
+기기가 오디오 스트림을 열지 않음
+
+il dispositivo non elenca i suoi stream (codice {})
+기기가 스트림 목록을 주지 않음(코드 {})
+
+il dispositivo non apre lo stream (codice {})
+기기가 스트림을 열지 않음(코드 {})
+
+il controller non si collega (codice {})
+컨트롤러가 연결되지 않음(코드 {})
+
+il dispositivo non risponde: è acceso e vicino?
+기기가 응답하지 않음: 켜져 있고 가까이 있나요?
+
+collegamento non riuscito (codice {})
+연결 실패(코드 {})
+
+chiave rifiutata: il dispositivo va associato di nuovo
+키가 거부됨: 기기를 다시 페어링해야 함
+
+associazione non riuscita (codice {})
+페어링 실패(코드 {})
+
+il dispositivo si è scollegato
+기기의 연결이 끊김
+
+cifratura non riuscita
+암호화 실패
+
+il dispositivo non ha il servizio HID
+기기에 HID 서비스가 없음
+
+manca la mappa dei report HID
+HID 리포트 맵이 없음
+
+mappa dei report illeggibile (codice {})
+읽을 수 없는 리포트 맵(코드 {})
+
+il dispositivo non manda input
+기기가 입력을 보내지 않음
+
+il dispositivo non apre il canale
+기기가 채널을 열지 않음
+
+il dispositivo rifiuta il canale
+기기가 채널을 거부함
+
+il dispositivo non configura il canale
+기기가 채널을 구성하지 않음
+
+configurazione del canale rifiutata
+채널 구성이 거부됨
+
+il controller non accetta la ricerca
+컨트롤러가 검색을 받아들이지 않음
+
+Bluetooth è occupato con un'altra operazione
+Bluetooth가 다른 작업 중
+
+Bluetooth è spento
+Bluetooth가 꺼져 있음
+
+indirizzo non valido
+잘못된 주소
+
+dispositivo non trovato: cercalo prima
+기기를 찾을 수 없음: 먼저 검색하세요
+
+dispositivo non associato
+페어링되지 않은 기기
+
+il dispositivo non risponde
+기기가 응답하지 않음
+
+il dispositivo non vuole associarsi
+기기가 페어링을 원하지 않음
+
+conferma non valida
+잘못된 확인
+
+il dispositivo non regge la sicurezza richiesta
+기기가 필요한 보안 수준을 지원하지 않음
+
+il dispositivo ha già troppe associazioni
+기기에 페어링이 이미 너무 많음
+
+i numeri non coincidono
+숫자가 일치하지 않음
+
+la crittografia non funziona su questo sistema
+이 시스템에서 암호화 기능이 작동하지 않음
+
+chiave pubblica non valida
+잘못된 공개 키
+
+verifica della chiave non riuscita
+키 검증 실패
+
+il dispositivo non dà una chiave
+기기가 키를 주지 않음
+
+cifratura non riuscita (codice {})
+암호화 실패(코드 {})
+
+nessuna chiave: il dispositivo va associato di nuovo
+키 없음: 기기를 다시 페어링해야 함
+
+Password
+암호
+
+Router
+라우터
+
+Monitor
+모니터
+
+Privacy
+개인정보 보호
+
+Emoji
+이모지
+
+Bus
+버스
+
+Audio
+오디오
+
+Thread
+스레드
+
+Shell
+셸
+
+Link
+Link
+
+Scorciatoie da tastiera
+키보드 단축키
+
+Mac
+Mac
+
+richiesta sconosciuta
+알 수 없는 요청
+
+scarico {}%
+다운로드 중 {}%
+
+{}: solo indirizzi http e https
+{}: http 및 https 주소만 가능
+
+archivio sconosciuto
+알 수 없는 압축 파일
+
+nessuno stream SBC libero sul dispositivo
+기기에 남는 SBC 스트림이 없음
+
+configurazione audio rifiutata (codice {})
+오디오 구성이 거부됨(코드 {})
+
+collegamento audio perso
+오디오 연결이 끊김
+
+Cuffie Bluetooth
+Bluetooth 헤드폰
+
+autenticazione rifiutata (codice {})
+인증이 거부됨(코드 {})
+
+tempo scaduto
+시간 초과
+
+cifratura rifiutata (codice {})
+암호화가 거부됨(코드 {})
+
+collegamento perso
+연결이 끊김
+
+tastiera e mouse
+키보드 및 마우스
+
+cuffie o cassa
+헤드폰 또는 스피커
+
+nessun adattatore Bluetooth
+Bluetooth 어댑터 없음
+
+risposta inattesa ({})
+예상치 못한 응답({})
+
+codice sbagliato
+잘못된 코드
+
+associazione rifiutata (codice {})
+페어링이 거부됨(코드 {})
+
+chiave troppo corta
+키가 너무 짧음
+
+associazione annullata
+페어링 취소됨
+
+cifratura: tempo scaduto
+암호화: 시간 초과
+
+nessun telefono connesso
+연결된 휴대폰 없음
+
+{} inviato
+{} 보냄
+
+{} ({} libera)
+{} ({} 사용 가능)
+
+Batteria {}%{}
+배터리 {}%{}
+
+, collegata
+, 전원 연결됨
+
+Attivo (UEFI Secure Boot)
+켬(UEFI Secure Boot)
+
+justOS {}\nDispositivo: {}\n
+justOS {}\n기기: {}\n
+
+senza driver
+드라이버 없음
+
+Versione {}
+버전 {}
+
+Dispositivo: {}
+기기: {}
+
+ · sola lettura
+ · 읽기 전용
+
+{} dispositivi, 1 senza driver
+장치 {}개, 1개는 드라이버 없음
+
+{} dispositivi, {} senza driver
+장치 {}개, {}개는 드라이버 없음
+
+Nessun driver: {}
+드라이버 없음: {}
+
+Driver: {}
+드라이버: {}
+
+Controllo…
+확인 중…
+
+Installa {}
+{} 설치
+
+Scarico… {}%
+다운로드 중… {}%
+
+Installo… {}%
+설치 중… {}%
+
+justOS {}, funzionante
+justOS {}, 정상 작동
+
+Associare {}?
+{}와(과) 페어링할까요?
+
+I calcoli fatti compaiono qui:
+계산 결과가 여기에 표시됩니다:
+
+Aggiungi (M+)
+더하기(M+)
+
+Sottrai (M−)
+빼기(M−)
+
+Richiama (MR)
+불러오기(MR)
+
+Santo Stefano
+성 스테파노 축일
+
+{} alle {}
+{} {}
+
+altri {}
+{}개 더
+
+stessa ora
+같은 시간
+
+tra {} min
+{}분 후
+
+tra {} h
+{}시간 후
+
+tra {} h {} min
+{}시간 {}분 후
+
+Qui · {}
+현지 · {}
+
+Posticipa ({} min)
+다시 알림({}분)
+
+Fermo · {} giri
+중지됨 · 랩 {}개
+
+I giri compaiono qui (L o Invio mentre corre).
+랩은 여기에 표시됩니다(실행 중 L 또는 Enter).
+
+Giro {}
+랩 {}
+
+Suona alle {}:{}
+{}:{}에 울림
+
+Scegli quanto e premi Avvia
+시간을 고르고 시작을 누르세요
+
+Altro: 7:30, 90 o 1:15:00
+기타: 7:30, 90 또는 1:15:00
+
+nessuna rete
+네트워크 없음
+
+ · batteria {}%{}
+ · 배터리 {}%{}
+
+{} (aggiornato)
+{}(업데이트됨)
+
+Configuro…
+구성 중…
+
+Leggo i pacchetti…
+패키지 읽는 중…
+
+altri pacchetti
+다른 패키지
+
+Memoria insufficiente.
+메모리가 부족합니다.
+
+Preparo…
+준비 중…
+
+Installare «{}»?
+“{}”을(를) 설치할까요?
+
+Versione {} · occupa {}
+버전 {} · {} 사용
+
+Rimovibile (USB)
+이동식(USB)
+
+{} · {} · {} · partizioni: {}
+{} · {} · {} · 파티션: {}
+
+{}: espulso, puoi scollegarlo
+{}: 꺼냈습니다. 뽑아도 됩니다
+
+Documento PDF
+PDF 문서
+
+Programma Windows
+Windows 프로그램
+
+Pacchetto Debian
+Debian 패키지
+
+Invio apre · Spazio chiude
+Enter 열기 · Space 닫기
+
+Cerco…
+검색 중…
+
+{} trovati…
+{}개 찾음…
+
+1 risultato
+결과 1개
+
+{} risultati
+결과 {}개
+
+1 elemento
+항목 1개
+
+{} elementi
+항목 {}개
+
+Installazione finita.
+설치가 끝났습니다.
+
+{} app · {} programmi
+앱 {}개 · 프로그램 {}개
+
+{} app aperte · {} programmi · {} thread
+열린 앱 {}개 · 프로그램 {}개 · 스레드 {}개
+
+1 disco
+디스크 1개
+
+{} dischi
+디스크 {}개
+
+Terminare «{}»?
+“{}”을(를) 끝낼까요?
+
+1 minuto
+1분
+
+{} ore e {} minuti
+{}시간 {}분
+
+{} minuti
+{}분
+
+Nessun brano contiene «{}».
+“{}”이(가) 포함된 곡이 없습니다.
+
+Ultimi 7 giorni
+지난 7일
+
+Ultimi 30 giorni
+지난 30일
+
+Nessuna nota contiene «{}».
+“{}”이(가) 포함된 메모가 없습니다.
+
+Salvataggio…
+저장 중…
+
+Eliminare «{}»?
+“{}”을(를) 삭제할까요?
+
+Salvato: {}
+저장됨: {}
+
+ — modificato
+ — 편집됨
+
+{} × {} pixel
+{} × {} 픽셀
+
+Aggiunta alle Preferite
+즐겨찾기에 추가됨
+
+Tolta dalle Preferite
+즐겨찾기에서 제거됨
+
+1 foto
+사진 1장
+
+{} foto
+사진 {}장
+
+Immagine {}
+이미지 {}
+
+Indirizzo IP
+IP 주소
+
+Rete e Wi-Fi
+네트워크 및 Wi-Fi
+
+Nessuna scheda Wi-Fi trovata.
+Wi-Fi 어댑터를 찾을 수 없습니다.
+
+Connessa · {}
+연결됨 · {}
+
+{} · conosciuta
+{} · 알고 있음
+
+Nessuna scheda audio trovata.
+사운드 카드를 찾을 수 없습니다.
+
+Scarico justOS {}
+justOS {} 다운로드 중
+
+Installo justOS {}
+justOS {} 설치 중
+
+Nessun adattatore Bluetooth trovato.
+Bluetooth 어댑터를 찾을 수 없습니다.
+
+Nessun dispositivo.
+기기가 없습니다.
+
+Quelli associati e quelli trovati compaiono qui.
+페어링한 기기와 발견한 기기가 여기에 표시됩니다.
+
+Nessuna app l'ha chiesto.
+요청한 앱이 없습니다.
+
+Monitor {}
+모니터 {}
+
+Spengo…
+끄는 중…
+
+Accendo…
+켜는 중…
+
+Trovati {} dispositivi
+기기 {}개 찾음
+
+Associo…
+페어링 중…
+
+Collego…
+연결 중…
+
+Scollego…
+연결 해제 중…
+
+Dimentico…
+삭제 중…
+
+Nessuna impostazione trovata.
+설정을 찾을 수 없습니다.
+
+1 completato
+1개 완료
+
+{} completati
+{}개 완료
+
+Tra 7 giorni
+7일 후
+
+Processore, memoria, versione
+프로세서, 메모리, 버전
+
+oggi alle {}:{}
+오늘 {}:{}
+
+{}/{} alle {}:{}
+{2}/{1} {3}:{4}
+
+{} installata
+{} 설치됨
+
+Ultimo controllo: {}
+마지막 확인: {}
+
+Versione {} (prima {})
+버전 {}(이전 {})
+
+Scarico…
+다운로드 중…
+
+{} rimossa
+{} 제거됨
+
+Ultima versione {}
+최신 버전 {}
+
+Vuoi installarla?
+설치할까요?
+
+justOS e justScript
+justOS와 justScript
+
+Scrivi qui…
+여기에 입력…
+
+Senza titolo.txt
+제목 없음.txt
+
+1 sostituzione
+1개 바꿈
+
+{} sostituzioni
+{}개 바꿈
+
+{} trovati
+{}개 찾음
+
+Riga {}, colonna {} · {} {} · {} {} · {} {}
+{}행, {}열 · {} {} · {} {} · {} {}
+
+Trova…
+찾기…
+
+Sostituisci…
+바꾸기…
+
+{} — modificato
+{} — 편집됨
+
+Immagine PNG
+PNG 이미지
+
+Immagine JPEG
+JPEG 이미지
+
+Immagine GIF
+GIF 이미지
+
+Immagine QOI
+QOI 이미지
+
+{} × {} pixel · 
+{} × {} 픽셀 · 
+
+Task Manager (Ctrl+Maiusc+Esc)
+작업 관리자(Ctrl+Shift+Esc)
+
+Cronologia appunti (Win+V)
+클립보드 기록(Win+V)
+
+Programmi .exe
+.exe 프로그램
+
+Dischi NTFS e chiavette
+NTFS 디스크와 USB 메모리
+
+sito web
+웹사이트
+
+memoria insufficiente
+메모리 부족
+
+circa 1 minuto
+약 1분
+
+circa {} minuti
+약 {}분
+
+1 elemento eliminato.
+항목 1개를 삭제했습니다.
+
+{} elementi eliminati.
+항목 {}개를 삭제했습니다.
+
+Modifica i widget…
+위젯 편집…
+
+Just+Sinistra, Destra
+Just+왼쪽, 오른쪽
+
+Ingrandisci, ripristina
+최대화, 복원
+
+Negozio…
+스토어…
+
+Desktop e finestre (F3)
+데스크톱과 창(F3)
+
+Riavvia…
+다시 시작…
+
+Spegni…
+시스템 종료…
+
+{} righe
+{}줄
+
+Invio incolla · Canc toglie
+Enter 붙여넣기 · Del 삭제
+
+{} copiato negli appunti.
+{}이(가) 클립보드에 복사되었습니다.
+
+1 app
+앱 1개
+
+{} app
+앱 {}개
+
+1 notifica · {}
+알림 1개 · {}
+
+{} notifiche · {}
+알림 {}개 · {}
+
+PIN errato
+잘못된 PIN
+
+1 notifica
+알림 1개
+
+{} notifiche
+알림 {}개
+
+I miei dispositivi
+내 기기
+
+Nessun adattatore Wi-Fi
+Wi-Fi 어댑터 없음
+
+Nessun adattatore Bluetooth
+Bluetooth 어댑터 없음
+
+Aggiorno i programmi Windows
+Windows 프로그램 업데이트 중
+
+Preparo i programmi Windows
+Windows 프로그램 준비 중
+
+«{}» e altri {}
+“{}” 외 {}개
+
+Puoi riprovare ({})
+다시 시도할 수 있습니다({})
+
+Annullo…
+취소 중…
+
+Ultimi ritocchi…
+마무리 중…
+
+{} rimasti
+{} 남음
+
+Verso {}
+{}(으)로
+
+Sveglia · {}
+알람 · {}
+
+Posticipa (9 min)
+다시 알림(9분)
+
+Chiavetta · {}
+USB 메모리 · {}
+
+1 aggiornamento
+업데이트 1개
+
+{} aggiornamenti
+업데이트 {}개
+
+Liberi {}
+여유 {}
+
+{} espulsa
+{} 꺼냄
+
+Ora puoi scollegarla.
+이제 뽑아도 됩니다.
+
+Rete {}
+네트워크 {}
+
+{} liberi
+{} 남음
+
+Altre {}
+{}개 더
+
+I prossimi eventi
+다가오는 일정
+
+dalla chiavetta USB
+USB 메모리에서
+
+dalla chiavetta
+USB 메모리에서
+
+dalla scheda
+카드에서
+
+nessuna partizione
+파티션 없음
+
+1 partizione
+파티션 1개
+
+{} partizioni
+파티션 {}개
+
+Mancano circa {} minuti
+약 {}분 남음
+
+scheda SD
+SD 카드
+
+Installa justOS sul computer
+컴퓨터에 justOS 설치
+
+{} · {} · {} liberi
+{} · {} · {} 여유
+
+Installare accanto?
+옆에 설치할까요?
+
+Installo justOS
+justOS 설치 중
+
+Installa justOS
+justOS 설치
+
+Rete cablata {}
+유선 네트워크 {}
+
+Rete cablata · {}
+유선 네트워크 · {}
+
+Connesso · indirizzo {} (DHCP)
+연결됨 · 주소 {}(DHCP)
+
+Lingua: Italiano
+언어: 이탈리아어
+
+Password (facoltativa)
+암호(선택 사항)
+
+Sfondo · {}
+배경 화면 · {}
+
+Controllo Internet…
+인터넷 확인 중…
+
+partizione EFI
+EFI 파티션
+
+{}: percorso vuoto
+{}: 빈 경로
+
+swap Linux
+Linux 스왑
+
+dati ({} «{}»)
+데이터({} “{}”)
+
+dati ({})
+데이터({})
+
+contiene {}
+{} 포함
+
+contiene {} e {}
+{} 및 {} 포함
+
+troppo piccolo: servono almeno {}
+너무 작음: 최소 {} 필요
+
+caricatore BIOS
+BIOS 로더
+
+Connessione…
+연결 중…
+
+atteso {}
+예상: {}
+
+inviarti notifiche
+알림 보내기
+
+Disco {}:
+{}: 디스크
+
+GitHub ha risposto {}
+GitHub 응답: {}
+
+riga {}: {}
+{}행: {}
+
+{} senza valore
+{}에 값이 없음
+
+{} ripetuto
+{} 중복
+
+order ripetuto
+order 중복
+
+required ripetuto
+required 중복
+
+funzione sconosciuta: {}
+알 수 없는 함수: {}
+
+chiave sconosciuta: {}
+알 수 없는 키: {}
+
+manca {}
+{}이(가) 없음
+
+password errata
+잘못된 암호
+
+segnale perso
+신호 끊김
+
+Lingua
+언어
+
+Menu, finestre e app di justOS
+justOS 메뉴, 창, 앱
+
+Lingua cambiata
+언어가 변경됨
+
+\nDischi:\n
+\n디스크:\n
+
+\nDispositivi:\n
+\n장치:\n
+
+Chiedo a GitHub l'ultima versione.
+GitHub에 최신 버전을 확인하는 중.
+
+Torna a Privacy
+개인정보 보호로 돌아가기
+
+Programmi Linux e Windows dai progetti open source
+오픈 소스 프로젝트의 Linux 및 Windows 프로그램
+
+Just+Spazio
+Just+Space
+
+Ctrl+Maiusc+Esc
+Ctrl+Shift+Esc
+
+Just+Maiusc+S
+Just+Shift+S
+
+Maiusc+
+Shift+
+
+{} byte
+{}바이트
+
+required vale yes o no
+required는 yes 또는 no여야 함
+
+Salvata in Immagini › Rullino
+그림 › 카메라 롤에 저장됨
+
+In corso · {} giri
+실행 중 · 랩 {}개
+
+ in carica
+ 충전 중
+
+Metti immagini (PNG, JPEG, GIF, QOI) in Immagini, Scrivania o Scaricati.
+그림, 바탕 화면, 다운로드 폴더에 이미지(PNG, JPEG, GIF, QOI)를 넣으세요.
+
+In rete: {}
+네트워크에서: {}
+
+Salvata in Musica › Registrazioni
+음악 › 녹음에 저장됨
+
+Installazione in corso…
+설치 중…
+
+Riavvia in Windows
+Windows로 다시 시작
+
+1 in pausa
+1개 일시 정지됨
+
+In pausa · {}
+일시 정지됨 · {}
+
+in carica
+충전 중
+
+Benvenuto in justOS
+justOS에 오신 것을 환영합니다
+
+Nome in rete: {}
+네트워크 이름: {}
+
+connessa
+연결됨
+
+assente
+없음
+
+Layout tedesco
+독일어 배열
+
+Condividi
+공유
+
+In attesa…
+대기 중…
+
+Da accettare
+수락 대기
+
+Invio…
+보내는 중…
+
+Inviato
+보냄
+
+Ricevuto
+받음
+
+Rifiutato
+거절됨
+
+Nessuna rete: collegati a una rete per condividere
+네트워크 없음: 공유하려면 네트워크에 연결하세요
+
+Visibile come
+표시 이름
+
+Nascosto: gli altri non vedono questo computer
+숨김: 다른 기기에서 이 컴퓨터를 볼 수 없음
+
+Scegli un file, poi un dispositivo. O il contrario.
+파일을 고른 다음 기기를 고르세요. 반대 순서도 됩니다.
+
+Scegli file
+파일 선택
+
+{} file pronti da inviare
+파일 {}개 보낼 준비 완료
+
+Cerco dispositivi vicini… Apri JustShare sul telefono o su un altro computer con justOS, sulla stessa rete.
+근처 기기를 찾는 중… 같은 네트워크에서 휴대폰이나 justOS가 있는 다른 컴퓨터의 JustShare를 여세요.
+
+Computer
+컴퓨터
+
+Testo
+텍스트
+
+Codice {} {}
+코드 {} {}
+
+JustShare per Android e per il browser: share.justapps.it
+Android 및 브라우저용 JustShare: share.justapps.it
+
+vuole condividere un testo
+님이 텍스트를 공유하려고 합니다
+
+vuole condividere un file
+님이 파일을 공유하려고 합니다
+
+vuole condividere {} file
+님이 파일 {}개를 공유하려고 합니다
+
+e altri {}
+외 {}개
+
+Accetta solo se l'altro dispositivo mostra lo stesso codice. I file vanno in Scaricati.
+상대 기기에 같은 코드가 표시될 때만 수락하세요. 파일은 다운로드 폴더에 저장됩니다.
+
+Rifiuta
+거절
+
+Accetta
+수락
+
+VICINI
+근처
+
+TRASFERIMENTI
+전송
+
+{} vuole inviarti {}
+{}이(가) {}을(를) 보내려고 합니다
+
+{} da {} è in Scaricati
+{2}에서 보낸 {1}이(가) 다운로드에 있습니다
+
+{} file da {} sono in Scaricati
+{2}에서 보낸 파일 {1}개가 다운로드에 있습니다
+
+Testo da {} copiato negli appunti
+{}에서 보낸 텍스트가 클립보드에 복사됨
+
+annullato
+취소됨
+
+interrotto
+중단됨
+
+non raggiungibile
+연결할 수 없음
+
+Cambia
+변경
+
+Per riavere Firefox: deb get firefox-esr nel Terminale
+Firefox를 다시 설치하려면: 터미널에서 deb get firefox-esr
+
+Ricevuto {} in Scaricati
+다운로드에 {} 받음
+
+Layout persiano
+페르시아어 배열
+
+Tastiera persiana
+페르시아어 키보드
+
+Tastiera inglese
+영어 키보드
+
+Ora scrivi in lettere latine: Alt+Maiusc torna al persiano
+라틴 문자를 입력 중입니다. Alt+Shift를 누르면 페르시아어로 돌아갑니다
+
+Ora scrivi in persiano: Alt+Maiusc passa alle lettere latine
+페르시아어를 입력 중입니다. Alt+Shift를 누르면 라틴 문자로 바뀝니다
+
+il disco ha partizioni di vecchio tipo (MBR), non GPT
+디스크의 파티션이 GPT가 아닌 구형(MBR)임
+
+altri dati
+기타 데이터
+
+Accanto a quello che c'è: non si può
+기존 내용 옆에 설치: 불가
+
+Resta com'è: {}
+그대로 유지: {}
+
+justOS prende {} di spazio libero
+justOS가 여유 공간 {}을(를) 사용
+
+Linux (cifrato con LUKS)
+Linux(LUKS로 암호화됨)
+
+FreeBSD o Linux (ZFS)
+FreeBSD 또는 Linux(ZFS)
+
+Converti
+변환
+
+Azioni
+작업
+
+Dimezza
+절반 크기
+
+Specchia
+좌우 반전
+
+Bianco e nero
+흑백
+
+Quadrata
+정사각형
+
+Estrai
+압축 풀기
+
+Comprimi
+압축
+
+Copia percorso
+경로 복사
+
+compressa
+압축됨
+
+ruotata
+회전됨
+
+specchiata
+반전됨
+
+quadrata
+정사각형
+
+bianco e nero
+흑백
+
+dimezzata
+절반 크기
+
+Tocca Maiusc per convertire, Ctrl per gli strumenti, Alt per le azioni
+Shift를 누르면 변환, Ctrl은 도구, Alt는 작업
+
+Niente per questi file
+이 파일에 가능한 작업 없음
+
+Percorso copiato
+경로가 복사됨
+
+Non c'è abbastanza memoria.
+메모리가 부족합니다.
+
+il file non c'è più
+파일이 더 이상 없음
+
+{} è nel cestino.
+{}을(를) 휴지통으로 옮겼습니다.
+
+{} elementi sono nel cestino.
+항목 {}개를 휴지통으로 옮겼습니다.
+
+{} ha una copia accanto.
+{} 옆에 사본이 생겼습니다.
+
+{} copie accanto agli originali.
+원본 옆에 사본 {}개가 생겼습니다.
+
+Fatto: {}
+완료: {}
+
+Fatti {} file.
+파일 {}개를 만들었습니다.
+
+l'audio non si legge
+소리를 읽을 수 없음
+
+è troppo lungo per la memoria libera
+남은 메모리에 비해 너무 김
+
+il volume è già al massimo
+음량이 이미 최대임
+
+non c'è testo da leggere
+읽을 텍스트가 없음
+
+è già compatta così
+이미 최대한 작은 크기임
+
+la foto è troppo grande
+사진이 너무 큼
+
+la foto non si legge, o è troppo grande
+사진을 읽을 수 없거나 너무 큼
+
+è troppo grande per la memoria libera
+남은 메모리에 비해 너무 큼
+
+ci sono troppe cartelle una dentro l'altra
+폴더가 너무 깊게 중첩됨
+
+non è un archivio che si legge, o è troppo grande
+읽을 수 있는 압축 파일이 아니거나 너무 큼
+
+Volume al massimo
+최대 음량
+
+Crea una copia
+사본 만들기
+
+ora
+지금
+
+Troppe schede aperte
+열린 탭이 너무 많음
+
+Un programma è in corso: chiudi ancora per fermarlo
+프로그램이 실행 중: 중지하려면 다시 닫으세요
+
+Nuovo file
+새 파일
+
+Serve un browser: Point è nel Negozio.
+브라우저가 필요합니다. 스토어에 Point가 있습니다.
+
+Incolla un link magnet, o cerca film, musica e libri liberi
+마그넷 링크를 붙여 넣거나 무료 영화, 음악, 책을 검색하세요
+
+La ricerca non risponde.
+검색이 응답하지 않습니다.
+
+La ricerca risponde con l'errore {}.
+검색이 오류 {}(으)로 응답했습니다.
+
+La ricerca non risponde: {}
+검색이 응답하지 않음: {}
+
+Cerco chi ce l'ha… · {} connessi
+파일을 가진 사람 찾는 중… · {}명 연결됨
+
+Controllo i file · {}
+파일 확인 중 · {}
+
+ · {} min
+ · {}분
+
+ · {} ore
+ · {}시간
+
+Finito · {}
+완료 · {}
+
+Nessun download
+다운로드 없음
+
+Incolla un link magnet o apri un file .torrent: i file finiscono in Scaricati.
+마그넷 링크를 붙여 넣거나 .torrent 파일을 여세요. 파일은 다운로드 폴더에 저장됩니다.
+
+Libro
+책
+
+Programma
+프로그램
+
+Scarica
+다운로드
+
+La ricerca guarda nell'Internet Archive, una biblioteca di opere libere.
+검색은 자유 이용 작품의 도서관인 Internet Archive에서 합니다.
+
+Apri Scaricati
+다운로드 폴더 열기
+
+Torna ai download
+다운로드 목록으로 돌아가기
+
+Dall'Internet Archive: materiale libero, per nome.
+Internet Archive의 자유 이용 작품을 이름으로 검색.
+
+Scarica solo ciò che hai il diritto di avere.
+내려받을 권리가 있는 것만 다운로드하세요.
+
+Point è il browser di justOS: leggero e senza pubblicità. Firefox è nel Negozio.
+Point는 justOS의 브라우저입니다. 가볍고 광고가 없습니다. Firefox는 스토어에 있습니다.
+
+Il browser completo, per i siti che chiedono JavaScript.
+JavaScript가 필요한 사이트를 위한 완전한 브라우저.
+
+Firefox ESR apre qualsiasi sito: video, posta, banca. È più pesante di Point, il browser di justOS: usalo per i siti che Point non mostra. Per aprire con Firefox anche i link: Impostazioni › App predefinite.
+Firefox ESR은 동영상, 메일, 뱅킹 등 모든 사이트를 엽니다. justOS 브라우저 Point보다 무거우므로 Point로 볼 수 없는 사이트에 사용하세요. 링크도 Firefox로 열려면: 설정 › 기본 앱.
+
+Apre i programmi per Windows (.exe e .msi).
+Windows 프로그램(.exe, .msi)을 엽니다.
+
+Con Wine un doppio clic su un file .exe o .msi apre il programma o la sua installazione. È Wine di Debian, solo per i programmi a 64 bit: alcuni programmi grandi non partono, e i giochi in 3D vanno piano.
+Wine이 있으면 .exe나 .msi 파일을 두 번 클릭해 프로그램이나 설치 프로그램을 엽니다. 64비트 프로그램 전용인 Debian의 Wine입니다. 일부 큰 프로그램은 시작되지 않고 3D 게임은 느립니다.
+
+Un disegno al volo, o due frecce su una schermata.
+간단한 그림, 또는 스크린샷에 화살표 두 개.
+
+Sfoglia, ordina e ritocca le foto.
+사진을 보고 정리하고 보정합니다.
+
+Sviluppa le foto RAW, come Lightroom.
+Lightroom처럼 RAW 사진을 현상합니다.
+
+darktable cataloga e sviluppa le foto RAW senza toccare gli originali. Chiede un computer con almeno 4 GB di memoria.
+darktable은 원본을 건드리지 않고 RAW 사진을 분류하고 현상합니다. 메모리가 4 GB 이상인 컴퓨터가 필요합니다.
+
+Lo sviluppo dei RAW, nei dettagli.
+세밀한 RAW 현상.
+
+Sceglie un colore e ne dà il codice.
+색상을 골라 코드를 얻습니다.
+
+Guarda, confronta e gestisce i caratteri.
+글꼴을 보고 비교하고 관리합니다.
+
+Scrive documenti, leggerissimo.
+아주 가벼운 문서 작성.
+
+AbiWord scrive lettere e documenti e apre i .doc e .odt, su computer dove LibreOffice pesa troppo.
+AbiWord는 LibreOffice가 버거운 컴퓨터에서 편지와 문서를 작성하고 .doc, .odt 파일을 엽니다.
+
+La contabilità di casa o di una piccola impresa.
+가정이나 소규모 사업의 회계.
+
+Le spese di casa, con grafici chiari.
+보기 쉬운 차트로 관리하는 가계 지출.
+
+HomeBank segna entrate e uscite e mostra dove vanno i soldi. Importa i file della banca (QIF, OFX, CSV).
+HomeBank는 수입과 지출을 기록하고 돈이 어디에 쓰이는지 보여 줍니다. 은행 파일(QIF, OFX, CSV)을 가져옵니다.
+
+Appunti collegati tra loro, come un wiki.
+위키처럼 서로 연결되는 메모.
+
+Unisce, divide e riordina i PDF.
+PDF를 합치고 나누고 순서를 바꿉니다.
+
+L'albero genealogico di famiglia.
+가계도.
+
+La posta elettronica, veloce e leggera.
+빠르고 가벼운 이메일.
+
+Claws Mail legge caselle IMAP e POP e parte in un attimo, anche su computer vecchi.
+Claws Mail은 IMAP과 POP 메일함을 읽으며 오래된 컴퓨터에서도 금방 시작됩니다.
+
+Le notizie dei siti che segui (RSS).
+구독한 사이트의 뉴스(RSS).
+
+Sistema titoli e copertine della musica.
+음악의 제목과 표지를 정리합니다.
+
+Converte la musica in un altro formato.
+음악을 다른 형식으로 변환합니다.
+
+Confronta file e cartelle, fianco a fianco.
+파일과 폴더를 나란히 비교합니다.
+
+Guarda e cambia i byte di un file.
+파일의 바이트를 보고 바꿉니다.
+
+La storia di un progetto Git, a colori.
+Git 프로젝트의 이력을 색상으로.
+
+Apre e modifica i database SQLite.
+SQLite 데이터베이스를 열고 편집합니다.
+
+Il sudoku, da facile a molto difficile.
+쉬움부터 아주 어려움까지 스도쿠.
+
+Il campo minato.
+지뢰 찾기.
+
+Il solitario con le tessere del mahjong.
+마작 패로 하는 솔리테어.
+
+Gli scacchi, contro il computer o un amico.
+컴퓨터나 친구와 두는 체스.
+
+I blocchi che cadono.
+떨어지는 블록.
+
+Il serpente che mangia e cresce.
+먹고 자라는 뱀.
+
+Forza quattro.
+사목.
+
+Il Reversi (Othello).
+리버시(오셀로).
+
+Sposta i blocchi e libera quello giusto.
+블록을 옮겨 정해진 블록을 빼내세요.
+
+Svuota la tavola a gruppi di colore.
+같은 색 묶음을 없애 판을 비우세요.
+
+Le versioni del tuo codice.
+코드의 버전 관리.
+
+Il linguaggio Python 3.
+Python 3 언어.
+
+JavaScript fuori dal browser, con npm.
+브라우저 밖의 JavaScript, npm 포함.
+
+I compilatori C e C++.
+C와 C++ 컴파일러.
+
+Il linguaggio Go.
+Go 언어.
+
+Il linguaggio Rust, lo stesso di justOS.
+justOS를 만든 것과 같은 Rust 언어.
+
+Il linguaggio Ruby.
+Ruby 언어.
+
+Il linguaggio PHP, con un piccolo server.
+작은 서버를 갖춘 PHP 언어.
+
+Un database in un solo file.
+파일 하나로 된 데이터베이스.
+
+L'editor Vim, rifatto.
+새로 만든 Vim 편집기.
+
+Processi e memoria, nel Terminale.
+터미널에서 보는 프로세스와 메모리.
+
+Più terminali in uno.
+여러 터미널을 하나에.
+
+Due cartelle affiancate, nel Terminale.
+터미널에서 두 폴더를 나란히.
+
+Apre e crea archivi 7z, zip e molti altri.
+7z, zip 등 여러 압축 파일을 열고 만듭니다.
+
+Nel Terminale: 7z x archivio.7z lo apre, 7z a nuovo.7z cartella lo crea.
+터미널에서: 7z x archive.7z는 풀기, 7z a new.7z folder는 만들기.
+
+Copia solo ciò che è cambiato.
+바뀐 것만 복사합니다.
+
+PDF dal Terminale: unire, dividere, togliere la password.
+터미널의 PDF 도구: 합치기, 나누기, 암호 제거.
+
+Esempio: qpdf --empty --pages uno.pdf due.pdf -- insieme.pdf
+예: qpdf --empty --pages one.pdf two.pdf -- together.pdf
+
+Legge il testo dalle immagini (OCR).
+이미지 속 글자를 읽습니다(OCR).
+
+Esempio: tesseract foto.png testo -l ita scrive in testo.txt ciò che c'è scritto nella foto.
+예: tesseract photo.png text -l ita는 사진의 글자를 text.txt에 씁니다.
+
+I dati nascosti nelle foto.
+사진에 숨은 데이터.
+
+exiftool foto.jpg dice macchina, data e luogo; exiftool -all= foto.jpg li toglie.
+exiftool photo.jpg는 카메라, 날짜, 장소를 알려 주고, exiftool -all= photo.jpg는 지웁니다.
+
+Scarica video e audio da molti siti.
+여러 사이트에서 동영상과 오디오를 내려받습니다.
+
+Esempio: yt-dlp indirizzo. Scarica solo ciò che hai il diritto di avere.
+예: yt-dlp 주소. 내려받을 권리가 있는 것만 다운로드하세요.
+
+Cosa c'è sulla tua rete.
+네트워크에 있는 것 보기.
+
+nmap elenca computer e porte aperte. Usalo solo sulle reti tue o con il permesso.
+nmap은 컴퓨터와 열린 포트를 나열합니다. 자신의 네트워크나 허락받은 곳에서만 사용하세요.
+
+Entra in un altro computer (SSH).
+다른 컴퓨터에 접속(SSH).
+
+ssh nome@computer apre un terminale su un altro computer; scp ci copia i file.
+ssh name@computer는 다른 컴퓨터의 터미널을 열고 scp는 파일을 복사합니다.
+
+Il tuo computer in una schermata.
+내 컴퓨터를 한 화면에.
+
+La pioggia di Matrix nel Terminale.
+터미널에 내리는 Matrix의 비.
+
+Il browser di justOS: leggero e senza pubblicità.
+justOS의 브라우저: 가볍고 광고가 없습니다.
+
+Crea
+만들기
+
+Metti
+추가
+
+Trascina un widget per spostarlo sulla scrivania. Qui ne crei di tuoi: un testo, un conto alla rovescia, un file, l'ora.
+위젯을 끌어 바탕 화면에서 옮기세요. 여기에서 텍스트, 카운트다운, 파일, 시간 등 나만의 위젯을 만듭니다.
+
+Calendario, sistema, note e i tuoi
+캘린더, 시스템, 메모, 내 위젯
+
+Nuovo widget
+새 위젯
+
+Cosa mostra
+표시 내용
+
+Il testo in grande
+큰 글자
+
+Il giorno: 30/6/2027
+날짜: 30/6/2027
+
+Il file: /home/Documenti/lista.txt
+파일: /home/Documenti/lista.txt
+
+Simbolo
+기호
+
+Un clic apre
+클릭하면 열 항목
+
+Un'app, un indirizzo o un file. Vuoto: niente
+앱, 주소 또는 파일. 비우면 없음
+
+Il widget non si può scrivere sul disco
+위젯을 디스크에 쓸 수 없음
+
+Vacanze
+휴일
+
+calendario
+캘린더
+
+Data
+날짜
+
+Conto alla rovescia
+카운트다운
+
+File di testo
+텍스트 파일
+
+Scrivi il testo da mostrare
+표시할 텍스트를 입력하세요
+
+Scrivi una data, per esempio 30/6/2027
+날짜를 입력하세요. 예: 30/6/2027
+
+Questo file non c'è
+이 파일은 존재하지 않음
+
+giorno che manca
+일 남음
+
+giorni che mancano
+일 남음
+
+giorno passato
+일 지남
+
+giorni passati
+일 지남
+
+di memoria in uso
+메모리 사용 중
+
+liberi
+여유
+
+Creato da te
+직접 만듦
+
+Non c'è un'app che si chiama {}
+{}(이)라는 앱이 없습니다
+
+dice a un SSD quali blocchi sono liberi
+SSD에 비어 있는 블록을 알려 줌
+
+Fa parte di justOS: non si può eliminare.
+justOS의 일부여서 제거할 수 없습니다.
+
+«{}» è aperta: chiudila e riprova.
+“{}”이(가) 열려 있습니다. 닫고 다시 시도하세요.
+
+Non disinstallata: {}
+제거하지 못함: {}
+
+Disinstallata, con {} di dati.
+제거했습니다(데이터 {} 포함).
+
+Disinstallata.
+제거했습니다.
+
+Si apre il suo programma di disinstallazione.
+프로그램의 제거 도구가 열립니다.
+
+Tolto il collegamento: i suoi file sono ancora nel disco C: di Wine.
+바로 가기를 제거했습니다. 파일은 Wine의 C: 드라이브에 남아 있습니다.
+
+Elimina app
+앱 삭제
+
+Spostare «{}» nel Cestino?
+“{}”을(를) 휴지통으로 옮길까요?
+
+Spostare {} app nel Cestino?
+앱 {}개를 휴지통으로 옮길까요?
+
+Si disinstalla quando svuoti il Cestino. Fino ad allora puoi ripristinarla.
+휴지통을 비우면 제거됩니다. 그전까지는 복원할 수 있습니다.
+
+Elimina anche i suoi dati
+데이터도 삭제
+
+Impostazioni, salvataggi e cache
+설정, 저장 파일, 캐시
+
+Nessun dato trovato
+데이터를 찾을 수 없음
+
+Impostazioni, salvataggi e cache: {}
+설정, 저장 파일, 캐시: {}
+
+Questa app non è più installata.
+이 앱은 더 이상 설치되어 있지 않습니다.
+
+Conferma nella finestra che si è aperta.
+열린 창에서 확인하세요.
+
+Rimetti a posto
+원래 위치로
+
+Scarica con BitTorrent: link magnet e file .torrent.
+BitTorrent로 다운로드: 마그넷 링크와 .torrent 파일.
+
+Per aprirlo, installa Torrent dal Negozio.
+열려면 스토어에서 Torrent를 설치하세요.
+
+I siti vedono questo PC come
+웹사이트에 이 PC를 다음으로 알림
+
+Dal prossimo avvio del browser
+브라우저를 다음에 시작할 때부터
+
+Cerca o indirizzo
+검색어 또는 주소
+
+Ricarica
+새로 고침
+
+Segnalibro
+책갈피
+
+Segnalibri
+책갈피
+
+Apri con un altro browser
+다른 브라우저로 열기
+
+Schede
+탭
+
+Chiudi scheda
+탭 닫기
+
+Elementi bloccati: {}
+차단한 항목: {}
+
+Il web, leggero: la pubblicità è bloccata prima di arrivare.
+가벼운 웹: 광고는 불러오기 전에 차단됩니다.
+
+Nessun segnalibro
+책갈피 없음
+
+Apri una pagina e premi la stella.
+페이지를 열고 별을 누르세요.
+
+Nessuna pagina visitata
+방문한 페이지 없음
+
+Cancella cronologia
+방문 기록 삭제
+
+Mostra altro
+더 보기
+
+Mostra tutto
+모두 보기
+
+Esegue gli script delle pagine
+페이지의 스크립트 실행
+
+JavaScript non è disponibile su questo sistema.
+이 시스템에서는 JavaScript를 사용할 수 없습니다.
+
+Estensioni
+확장 프로그램
+
+Blocco pubblicità
+광고 차단기
+
+Pubblicità, tracciamento e avvisi sui cookie
+광고, 추적기, 쿠키 배너
+
+Aggiungi le tue in {}
+{}에 직접 추가하세요
+
+Caricamento…
+불러오는 중…
+
+Impossibile aprire la pagina
+페이지를 열 수 없음
+
+È un file, non una pagina.
+페이지가 아니라 파일입니다.
+
+Salva in Scaricati
+다운로드에 저장
+
+Salvato in Scaricati: {}
+다운로드에 저장됨: {}
+
+Cerca nella pagina
+페이지에서 찾기
+
+Solo il testo
+텍스트만
+
+Tutta la pagina
+전체 페이지 보기
+
+Risultati: {}
+결과: {}
+
+Niente da leggere
+읽을 내용 없음
+
+Questa pagina non ha testo da leggere.
+이 페이지에는 읽을 수 있는 텍스트가 없습니다.
+
+Il server ha risposto con l'errore {}.
+서버가 오류 {}(으)로 응답했습니다.
+
+Point non apre i link {}:
+Point는 {}: 링크를 열지 않음
+
+Schede in alto
+위쪽에 탭
+
+Schede di lato
+옆쪽에 탭
+
+In una riga sopra la pagina, non nella barra laterale
+사이드바가 아닌 페이지 위에 한 줄로
+
+Il computer la vede, ma lei non risponde quando viene letta. Prova un'altra porta.
+컴퓨터가 인식하지만 읽을 때 응답하지 않습니다. 다른 포트에 꽂아 보세요.
+
+Il computer la vede, ma non contiene un formato che justOS conosce.
+컴퓨터가 인식하지만 justOS가 아는 형식이 없습니다.
+
+Barra laterale
+사이드바
+
+Hello
+안녕하세요
+
+giorno {} di 365
+365일 중 {}일째
+
+Mancano
+남은 기간
+
+{} giorni
+{}일
+
+Messaggio
+메시지
+
+Riapri la scheda chiusa
+닫은 탭 다시 열기
+
+Salva la pagina
+페이지 저장
+
+Trova nella pagina
+페이지에서 찾기
+
+Vista lettura
+읽기 모드
+
+Rimpicciolisci
+축소
+
+Pagina iniziale
+홈 페이지
+
+Impostazioni di Point
+Point 설정
+
+Ci sono già 8 schede: chiudine una.
+탭이 이미 8개입니다. 하나를 닫으세요.
+
+Aggiunta ai segnalibri
+책갈피에 추가됨
+
+Tolta dai segnalibri
+책갈피에서 제거됨
+
+Niente apre questo collegamento.
+이 링크를 열 수 있는 것이 없습니다.
+
+Sto scaricando…
+다운로드 중…
+
+Non scaricato: errore {}
+다운로드하지 못함: 오류 {}
+
+Non scaricato: {}
+다운로드하지 못함: {}
+
+In Scaricati:
+다운로드 폴더에:
+
+Dati dei siti cancellati
+사이트 데이터가 삭제됨
+
+Copia l'indirizzo del collegamento
+링크 주소 복사
+
+Scarica il collegamento
+링크 다운로드
+
+Apri l'immagine
+이미지 열기
+
+Salva l'immagine
+이미지 저장
+
+Cerca il testo sul web
+웹에서 텍스트 검색
+
+Cerca o scrivi un indirizzo
+검색어 또는 주소 입력
+
+Point non ha il permesso di usare la rete.
+Point는 네트워크 사용이 허용되지 않았습니다.
+
+Il server non ha risposto in tempo.
+서버가 제때 응답하지 않았습니다.
+
+Il server non si raggiunge.
+서버에 연결할 수 없습니다.
+
+Il sito rimanda sempre a un altro indirizzo.
+사이트가 계속 다른 주소로 리디렉션합니다.
+
+Riapri le schede dell'ultima volta
+지난 세션의 탭 다시 열기
+
+Scrivi un indirizzo o qualcosa da cercare.
+주소나 검색어를 입력하세요.
+
+Nessuna pagina visitata.
+방문한 페이지가 없습니다.
+
+Nessun segnalibro: la stella accanto all'indirizzo ne aggiunge uno.
+책갈피 없음: 주소 옆의 별을 누르면 추가됩니다.
+
+Pagine
+페이지
+
+Senza, le pagine sono più leggere ma molte non funzionano
+끄면 페이지가 가벼워지지만 많은 페이지가 작동하지 않음
+
+Blocco della pubblicità
+광고 차단
+
+Dati
+데이터
+
+Cancella cookie, dati dei siti e cache
+쿠키, 사이트 데이터, 캐시 삭제
+
+Come Point si presenta ai siti (justOS, Windows, Mac, Linux o Android) si sceglie nelle Impostazioni del sistema.
+Point가 웹사이트에 자신을 알리는 방식(justOS, Windows, Mac, Linux, Android)은 시스템 설정에서 선택합니다.
+
+Pagina non aperta
+페이지를 열지 못함
+
+La pagina non si apre
+페이지가 열리지 않음
+
+Lista di filtri
+필터 목록
+
+Ad blocker
+광고 차단기
+
+Ferma pubblicità, tracciamento e avvisi dei cookie
+광고, 추적, 쿠키 배너 차단
+
+Point non apre questo tipo di indirizzo.
+Point는 이 유형의 주소를 열지 않습니다.
+
+Questo sito non si lascia mostrare dentro un altro.
+이 사이트는 다른 사이트 안에 표시되는 것을 허용하지 않습니다.
+
+Il server ha risposto con l'errore
+서버 오류 응답
+
+Non c'è abbastanza memoria per questa pagina.
+이 페이지를 표시할 메모리가 부족합니다.
+
+La pagina continua a mandare altrove: fermata.
+페이지가 계속 다른 곳으로 이동해 중지했습니다.
+
+Il file non si legge.
+파일을 읽을 수 없습니다.
+
+Il file è troppo grande per questa pagina.
+이 페이지에서 처리하기에는 파일이 너무 큽니다.
+
+In questa pagina non c'è un testo da leggere.
+이 페이지에는 읽을 텍스트가 없습니다.
+
+Il browser di justOS: leggero, veloce e senza pubblicità.
+justOS의 브라우저: 가볍고 빠르며 광고가 없습니다.
+
+Link è spento
+Link가 꺼져 있음
+
+Nessun telefono
+휴대폰 없음
+
+Solo file, non cartelle
+폴더는 안 되고 파일만 가능
+
+Niente da comprimere
+압축할 항목 없음
+
+Niente da comprimere.
+압축할 항목이 없습니다.
+
+Estrai testo
+텍스트 추출
+
+Nessun testo
+텍스트 없음
+
+Nessun file da inviare.
+보낼 파일이 없습니다.
+
+Non inviato: {}.
+보내지 못함: {}.
+
+Il file va al telefono.
+파일을 휴대폰으로 보내는 중입니다.
+
+{} file vanno al telefono.
+파일 {}개를 휴대폰으로 보내는 중입니다.
+
+Troppi file per un archivio.
+하나의 압축 파일에 담기에는 파일이 너무 많습니다.
+
+Non si legge {}.
+{}을(를) 읽을 수 없습니다.
+
+Troppo grande per un archivio (oltre 512 MB).
+압축 파일로 만들기에는 너무 큽니다(512 MB 초과).
+
+Non si scrive l'archivio qui.
+여기에는 압축 파일을 쓸 수 없습니다.
+
+Nessun testo in questi file.
+이 파일에는 텍스트가 없습니다.
+
+Troppo grande (oltre 512 MB).
+너무 큼(512 MB 초과).
+
+Nessun testo leggibile (forse è una scansione).
+읽을 수 있는 텍스트가 없습니다(스캔본일 수 있음).
+
+Testo copiato, ma non si salva qui.
+텍스트를 복사했지만 여기에 저장할 수는 없습니다.
+
+{} parole copiate negli appunti e in {}.
+단어 {}개를 클립보드와 {}에 복사했습니다.
+
+{} parole copiate negli appunti.
+단어 {}개를 클립보드에 복사했습니다.
+
+il sistema non si mette in pausa
+시스템은 일시 정지할 수 없음
+
+il programma non c'è più
+프로그램이 더 이상 없음
+
+Scrivi un nome
+이름을 입력하세요
+
+Al massimo 63 caratteri
+최대 63자
+
+Non può iniziare o finire con un trattino
+하이픈으로 시작하거나 끝날 수 없음
+
+Solo lettere senza accenti, cifre e trattini
+악센트 없는 글자, 숫자, 하이픈만 가능
+
+dispositivo non trovato
+기기를 찾을 수 없음
+
+non si può scrivere in Scaricati
+다운로드 폴더에 쓸 수 없음
+
+disco pieno
+디스크가 가득 참
+
+lettura non riuscita
+읽기 실패
+
+Sospensione non riuscita
+잠자기 실패
+
+L'app si è chiusa per un errore.
+오류로 앱이 종료되었습니다.
+
+Non è un file torrent valido.
+올바른 torrent 파일이 아닙니다.
+
+Il link magnet non è valido.
+마그넷 링크가 올바르지 않습니다.
+
+Non si scarica: {}
+다운로드할 수 없음: {}
+
+Il server risponde con l'errore {}.
+서버가 오류 {}(으)로 응답합니다.
+
+Un file scaricato è più corto di prima.
+내려받은 파일이 이전보다 짧습니다.
+
+Non si scrive sul disco: {}
+디스크에 쓸 수 없음: {}
+
+Questo torrent non si può leggere.
+이 torrent는 읽을 수 없습니다.
+
+Servono {} liberi sul disco, ce ne sono {}.
+디스크에 {}의 여유 공간이 필요하지만 {}만 있습니다.
+
+Il download è finito: è in Scaricati.
+다운로드가 끝났습니다. 다운로드 폴더에 있습니다.
+
+{} · {} · {} connessi
+{} · {} · {}명 연결됨
+
+{} · {} · {} connessi{}
+{} · {} · {}명 연결됨{}
+
+Finito · {} · condivido a {}
+완료 · {} · {}로 공유 중
+
+Il client torrent di justOS. Cerca tra le opere libere dell’Internet Archive, apre link magnet e file .torrent, anche dal browser, e riprende i download dopo un riavvio. I file finiscono in Scaricati. Fa già parte del sistema: installarla la accende, senza scaricare niente. Non cifra il traffico e non accetta ancora connessioni in arrivo.
+justOS의 torrent 클라이언트. Internet Archive의 자유 이용 작품을 검색하고, 브라우저에서도 마그넷 링크와 .torrent 파일을 열며, 다시 시작한 뒤에도 다운로드를 이어받습니다. 파일은 다운로드 폴더에 저장됩니다. 이미 시스템에 포함되어 있어 설치하면 내려받지 않고 켜지기만 합니다. 아직 트래픽을 암호화하지 않으며 들어오는 연결도 받지 않습니다.
+
+Aggiornamento disponibile
+업데이트 가능
+
+È uscito justOS {}: lo trovi nelle release su GitHub.
+justOS {}이(가) 출시되었습니다. GitHub 릴리스에서 받으세요.
+
+È uscito justOS {}: questo computer non è partito da un disco con gli slot, va installato a mano.
+justOS {}이(가) 출시되었습니다. 이 컴퓨터는 슬롯이 있는 디스크에서 시작되지 않았으므로 직접 설치하세요.
+
+justOS {} è pronto da installare: trovalo in Info sistema.
+justOS {}을(를) 설치할 준비가 되었습니다. 이 컴퓨터에 관하여에서 확인하세요.
+
+nessun aggiornamento di sistema
+시스템 업데이트 없음
+
+sto già aggiornando
+이미 업데이트 중
+
+justOS {} è pronto
+justOS {} 준비 완료
+
+Parte al prossimo riavvio: riavvia quando vuoi.
+다음에 다시 시작하면 적용됩니다. 원할 때 다시 시작하세요.
+
+Aggiornamento di sistema non riuscito
+시스템 업데이트 실패
+
+Campo minato
+지뢰 찾기
+
+Un numero dice quante mine toccano la casella. Clic per scoprire, clic destro (o F) per mettere una bandierina. Tre livelli: Facile, Medio e Difficile. La prima mossa non è mai una mina.
+숫자는 그 칸에 인접한 지뢰 수입니다. 클릭해 열고, 마우스 오른쪽 클릭(또는 F)으로 깃발을 꽂으세요. 난이도는 초급, 중급, 고급 세 가지이며 첫 번째 칸은 절대 지뢰가 아닙니다.
+
+Partita
+게임
+
+Livello
+난이도
+
+Nuova partita
+새 게임
+
+Metti o togli la bandierina
+깃발 꽂기/제거
+
+Facile
+쉬움
+
+Difficile
+어려움
+
+Hai vinto!
+승리!
+
+Boom!
+펑!
+
+In {} secondi
+{}초 만에
+
+Mancavano {} celle
+남은 칸 {}개
+
+Clic per un'altra partita
+클릭하여 다시 하기
+
+Disegno
+그리기
+
+Matita, pennello e gomma in tre misure, linee, rettangoli e cerchi, il secchiello per riempire le aree e una tavolozza di quattordici colori. Annulla gli ultimi passi e salva i disegni nella cartella Immagini, dove li apre l'app Foto.
+세 가지 크기의 연필, 브러시, 지우개, 선, 사각형, 원, 영역을 채우는 페인트 통, 14색 팔레트. 최근 작업을 실행 취소하고 그림을 그림 폴더에 저장하면 사진 앱에서 열립니다.
+
+Cerchio
+원
+
+Riempi
+채우기
+
+ in Immagini
+ 그림 폴더에
+
+Salvato come «{}»
+“{}”(으)로 저장됨
+
+Salvato{} come «{}»
+“{2}”(으)로{1} 저장됨
+
+Aperto «{}»
+“{}” 열림
+
+Non è un'immagine QOI
+QOI 이미지가 아님
+
+Disegno apre le immagini QOI
+그리기 앱은 QOI 이미지를 엽니다
+
+2048
+2048
+
+Sposta tutte le tessere con le frecce: quando due tessere con lo stesso numero si toccano diventano una sola, del valore doppio. Ogni mossa porta una tessera nuova. Riesci ad arrivare a 2048? Il record resta salvato.
+화살표 키로 모든 타일을 밀어 보세요. 같은 숫자의 타일이 만나면 두 배 값의 타일 하나가 됩니다. 움직일 때마다 새 타일이 나옵니다. 2048을 만들 수 있을까요? 최고 점수는 저장됩니다.
+
+PUNTI
+점수
+
+RECORD
+최고
+
+Unisci le tessere fino a 2048
+타일을 합쳐 2048 만들기
+
+Continua per un punteggio più alto
+더 높은 점수를 위해 계속하기
+
+Premi un tasto freccia
+화살표 키를 누르세요
+
+Fine partita
+게임 오버
+
+{} punti
+{}점
+
+Invio per ricominciare
+Enter를 눌러 다시 시작
+
+Serpente
+스네이크
+
+Il classico gioco del serpente: si guida con le frecce, la barra spaziatrice mette in pausa. Più mele mangi, più il serpente diventa lungo e veloce.
+고전 뱀 게임: 화살표 키로 조종하고 스페이스 바로 일시 정지합니다. 사과를 먹을수록 뱀이 길어지고 빨라집니다.
+
+Pronto?
+준비됐나요?
+
+Premi una freccia per partire
+화살표 키를 눌러 시작
+
+Spazio per riprendere
+Space를 눌러 계속
+
+{} mele
+사과 {}개
+
+Invio o clic per ricominciare
+Enter 또는 클릭하여 다시 시작
+
+Sudoku
+스도쿠
+
+Ogni partita è nuova e ha una sola soluzione. Tre livelli di difficoltà, la matita per gli appunti, gli errori segnati in rosso e il tempo che scorre.
+매번 새로운 게임이며 정답은 하나뿐입니다. 세 가지 난이도, 메모용 연필, 빨간색 오답 표시, 타이머.
+
+TEMPO
+시간
+
+Errori: {}
+실수: {}
+
+Matita: sì
+연필: 켬
+
+Matita: no
+연필: 끔
+
+Risolto!
+해결!
+
+In {}:{} con {} errori
+{}:{}, 실수 {}회
+
+Clic per una nuova partita
+클릭하여 새 게임
+
+Tris
+틱택토
+
+Allinea tre X prima che justOS allinei tre O. In Facile il computer ogni tanto sbaglia; in Difficile non perde mai.
+justOS가 O 세 개를 놓기 전에 X 세 개를 한 줄로 놓으세요. 쉬움에서는 컴퓨터가 가끔 실수하고, 어려움에서는 절대 지지 않습니다.
+
+Pareggio
+무승부
+
+Vince justOS
+justOS 승리
+
+Tocca a te (X)
+내 차례(X)
+
+justOS ci pensa…
+justOS가 생각 중…
+
+vuota
+비어 있음
+
+gestito
+관리됨
+
+alle
+·
+
+ieri
+어제
+
+oggi
+오늘
+
+collegato
+연결됨
+
+associato
+페어링됨
+
+tastiera
+키보드
+
+mouse
+마우스
+
+dispositivo
+기기
+
+cuffie
+헤드폰
+
+Mouse
+마우스
+
+Tastiera e mouse
+키보드 및 마우스
+
+Cuffie o cassa
+헤드폰 또는 스피커
+
+aperta
+열림
+
+disponibile
+사용 가능
+
+installato
+설치됨
+
+scaricato
+다운로드됨
+
+scarico
+다운로드 중
+
+JavaScript
+JavaScript
+
+Mele {}   ·   Record {}
+사과 {}   ·   최고 {}
+
+TEMPO DEL GIRO
+랩 타임
+
+TOTALE
+합계
+
+Ho guardato in {} cartelle.
+폴더 {}개를 확인했습니다.
+
+PIN
+PIN
+
+{} in pausa
+{}개 일시 정지됨
+
+memoria
+메모리
+
+batteria
+배터리
+
+Abbinato a «{}»
+“{}”와(과) 페어링됨
+
+romperebbe
+손상 유발 대상:
+
+disco
+디스크
+
+altro
+기타
+
+formattazione
+포맷
+
+Il sistema pulito: Point, File e Gestione disco. In arrivo: la mappa dello spazio su disco, le versioni precedenti dei file e la disinstallazione completa.
+깔끔한 시스템: Point, 파일, 디스크 관리. 출시 예정: 디스크 공간 지도, 파일의 이전 버전, 완전 제거.
+
+JustOS Music Kit
+JustOS Music Kit
+
+JustChords per suonare (accordi, accordatore, metronomo e modalità palco), Audacity per registrare e montare l'audio, MuseScore per scrivere gli spartiti.
+연주용 JustChords(코드, 튜너, 메트로놈, 무대 모드), 오디오 녹음·편집용 Audacity, 악보 작성용 MuseScore.
+
+School Kit
+School Kit
+
+LibreOffice, il Visualizzatore di documenti, Xournal++ per gli appunti a mano e Tesseract per il testo nelle immagini. In arrivo: modalità Focus con timer Pomodoro, scrivanie salvate come sessioni e annotazioni sulle catture.
+LibreOffice, 문서 뷰어, 손글씨 메모용 Xournal++, 이미지 속 글자 인식용 Tesseract. 출시 예정: 포모도로 타이머가 있는 집중 모드, 세션으로 저장하는 데스크톱, 스크린샷 주석.
+
+JustOS Dev Kit
+JustOS Dev Kit
+
+Vai avanti
+앞으로
+
+India
+인도
+
+Mine {}
+지뢰 {}
+
+Salvato in Immagini come «{}»
+그림에 “{}”(으)로 저장됨
+
+Tu {}  ·  Pari {}  ·  justOS {}
+나 {}  ·  무승부 {}  ·  justOS {}
+
+mai
+안 함
+
+consentita
+허용됨
+
+consentite
+허용됨
+
+negata
+거부됨
+
+negate
+거부됨
+
+telefono
+휴대폰
+
+altri
+더
+
+{} · {} core
+{} · 코어 {}개
+
+{} × {} · {} monitor
+{} × {} · 모니터 {}대
+
+{} min
+{}분
+
+{} min {} s
+{}분 {}초
+
+Aggiungo…
+추가 중…
+
+In Immagini: {}
+그림 폴더에: {}
+
+In Immagini › Ritagli
+그림 › 캡처
+
+l'id va scritto in minuscolo, senza spazi
+id는 공백 없이 소문자로 써야 함
+
+Alpe di Siusi
+알페 디 시우시
+
+Apri JustOS Connect sul telefono, sulla stessa rete Wi-Fi, e tocca questo computer.
+같은 Wi-Fi 네트워크에서 휴대폰의 JustOS Connect를 열고 이 컴퓨터를 탭하세요.
+
+Accendi Connect per collegare un telefono.
+휴대폰을 연결하려면 Connect를 켜세요.
+
+L'app per Android: justos.dev/connect
+Android 앱: justos.dev/connect
+
+Bem-vindo.txt
+환영합니다.txt
+
+Nessuna rete trovata.
+네트워크를 찾을 수 없습니다.
+
+chiavetta USB
+USB 메모리
+
+scheda di memoria
+메모리 카드
+
+un disco esterno
+외장 디스크
+
+{}/Disegno {}.qoi
+{}/그림 {}.qoi
+
+Disegno.qoi
+그림.qoi
+
+{} app consentita
+앱 {}개 허용
+
+{} app consentite
+앱 {}개 허용
+
+{} negata
+{}개 거부
+
+{} negate
+{}개 거부
+
+{} app consentita, {} negata
+앱 {}개 허용, {}개 거부
+
+{} app consentita, {} negate
+앱 {}개 허용, {}개 거부
+
+{} app consentite, {} negata
+앱 {}개 허용, {}개 거부
+
+{} app consentite, {} negate
+앱 {}개 허용, {}개 거부
+
+Visualizzatore di documenti
+문서 뷰어
+
+Solitario
+솔리테어
+
+App Android
+Android 앱
+
+justOS {} si installa da qui, dalle release su GitHub.
+justOS {}은(는) GitHub 릴리스에서 받아 여기에서 설치합니다.
+
+Scarico {} di {}…
+{}/{} 다운로드 중…
+
+Aspetto l'altra installazione…
+다른 설치가 끝나기를 기다리는 중…
+
+justOS {} si installa da qui, dalle release su GitHub
+justOS {}은(는) GitHub 릴리스에서 받아 여기에서 설치합니다
+
+Chiavetta: formato non letto
+USB 메모리: 알 수 없는 형식
+
+La chiavetta non risponde
+USB 메모리가 응답하지 않음
+
+Il computer non è collegato a internet.
+컴퓨터가 인터넷에 연결되어 있지 않습니다.
+
+La rete non risponde alla ricerca dell'indirizzo (DNS).
+주소를 조회할 때 네트워크가 응답하지 않습니다(DNS).
+
+Non esiste un sito con questo indirizzo.
+이 주소에는 사이트가 없습니다.
+
+La connessione sicura non è riuscita. Controlla anche data e ora.
+보안 연결에 실패했습니다. 날짜와 시간도 확인하세요.
+
+È uscito justOS {}: si installa da Info sistema.
+justOS {}이(가) 출시되었습니다. 시스템 정보에서 설치하세요.
+
+{}: in uso dal sistema
+{}: 시스템에서 사용 중
+
+Conferma MBR
+MBR 확인
+
+Conferma
+확인
+
+Formatta
+포맷
+
+Inizializza MBR
+MBR 초기화
+
+Verifica
+검사
+
+Attenzione: tutti i dati sul disco saranno cancellati (tabella MBR + JustFS).
+경고: 이 디스크의 모든 데이터가 지워집니다(MBR 테이블 + JustFS).
+
+Attenzione: tutti i dati sul disco saranno cancellati (nuovo volume JustFS).
+경고: 이 디스크의 모든 데이터가 지워집니다(새 JustFS 볼륨).
+
+Impossibile smontare: {}
+마운트 해제할 수 없음: {}
+
+{}: MBR creata e formattata ({}:)
+{}: MBR을 만들고 포맷함({}:)
+
+{}: MBR creata, formattazione fallita ({})
+{}: MBR은 만들었으나 포맷 실패({})
+
+{}: tabella MBR creata
+{}: MBR 테이블을 만듦
+
+{}: disco azzerato e montato come {}:
+{}: 디스크를 지우고 {}:(으)로 마운트함
+
+{}: formattazione fallita ({})
+{}: 포맷 실패({})
+
+{}: nessun problema trovato
+{}: 문제 없음
+
+{}: {} problemi trovati
+{}: 문제 {}개 발견
+
+{}: verifica non riuscita ({})
+{}: 검사 실패({})
+
+{}: ottimizzati {}
+{}: TRIM 완료 {}
+
+{}: TRIM non supportato
+{}: TRIM 미지원
+
+{}: TRIM non riuscito ({})
+{}: TRIM 실패({})
+
+Il disco selezionato è cambiato: operazione annullata.
+선택한 디스크가 변경되어 작업을 취소했습니다.
+
+Intro di avvio
+부팅 인트로
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOS 시작 화면(로고: sys:/system/boot/logo.qoi)
+
+Classico
+클래식
+
+Minimale
+미니멀
+
+Logo
+로고
+
+1 min
+1분
+
+3 min
+3분
+
+10 min
+10분
+
+30 min
+30분
+
+1 ora
+1시간
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+일정 시간 사용하지 않으면 화면을 끄고 컴퓨터를 잠자기 상태로 전환합니다. 배터리와 전원 연결 시간은 따로 설정합니다.
+
+Alimentatore collegato
+전원 어댑터 연결됨
+
+A batteria
+배터리 사용 중
+
+Rete elettrica
+주 전원
+
+Stato attuale del computer
+현재 전원 상태
+
+In scarica
+방전 중
+
+Carica
+충전 완료
+
+Batteria interna
+내장 배터리
+
+Salute batteria
+배터리 상태
+
+Capacità massima rispetto al nuovo
+새 배터리 대비 최대 용량
+
+Spegni schermo (batteria)
+화면 끄기(배터리)
+
+Senza attività a batteria
+배터리에서 사용하지 않을 때
+
+Sospendi (batteria)
+잠자기(배터리)
+
+Mette il computer in sospensione
+컴퓨터를 잠자기 상태로 전환
+
+Spegni schermo (corrente)
+화면 끄기(전원 연결)
+
+Senza attività collegato alla rete
+전원 연결 상태에서 사용하지 않을 때
+
+Sospendi (corrente)
+잠자기(전원 연결)
+
+Ripristina le impostazioni
+설정 재설정
+
+Inizializza justOS
+justOS 초기화
+
+Cancella e riavvia
+지우고 다시 시작
+
+Inizializza
+초기화
+
+File, app e reti restano
+파일, 앱, 네트워크는 유지
+
+Cancella file, app installate, reti e impostazioni
+파일, 설치한 앱, 네트워크, 설정을 지움
+
+Non si può annullare: premi ancora
+되돌릴 수 없습니다. 다시 누르세요
+
+Premi ancora per confermare
+다시 눌러 확인
+
+Aggiornamento sulla chiavetta
+USB 메모리의 업데이트
+
+Torna a {}
+{}(으)로 되돌아가기
+
+Batteria {}%
+배터리 {}%
+
+justOS {} è cambiato
+justOS {}이(가) 변경되었습니다
+
+questo computer non è partito da un disco con le due copie del sistema
+이 컴퓨터는 시스템 사본이 두 개 있는 디스크에서 시작되지 않았습니다
+
+con l'avvio sicuro attivo questa versione si installa da una chiavetta
+보안 부팅이 켜져 있으면 이 버전은 USB 메모리에서 설치합니다
+
+la release {} non ha i file per aggiornare da qui
+릴리스 {}에는 여기에서 업데이트할 파일이 없습니다
+
+{}: il download non è riuscito ({})
+{}: 다운로드 실패({})
+
+{} non corrisponde alla somma della release
+{}이(가) 릴리스 체크섬과 일치하지 않음
+
+l'archivio dei file è danneggiato
+파일 아카이브가 손상됨
+
+non riesco a salvare {}: {}
+{}을(를) 저장할 수 없음: {}

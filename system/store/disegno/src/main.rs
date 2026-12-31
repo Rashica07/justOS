@@ -361,6 +361,7 @@ impl App {
 }
 
 fn main(_args: &str) -> i32 {
+    justui::use_system_language();
     let Ok(mut win) = Window::with_flags("Disegno", W, H, justui::DROPS) else { return 1 };
     let mut app = App::new();
     let mut dirty = true;

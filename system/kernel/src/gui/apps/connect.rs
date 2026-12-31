@@ -154,7 +154,7 @@ impl App for Connect {
                 c.fill_round(bar, 4, ui::line());
                 let filled = if *size > 0 { (bar.w as u64 * done.min(size) / size) as i32 } else { 0 };
                 c.fill_round(Rect::new(bar.x, bar.y, filled.max(8), bar.h), 4, ui::ACCENT);
-                let what = format!("{} {name} · {} di {}", if *out { "Invio" } else { "Ricezione" }, Size(*done), Size(*size));
+                let what = format!("{} {name} · {} {} {}", if *out { justlang::pick("Invio", "Sending", "Senden", "Enviando") } else { justlang::pick("Ricezione", "Receiving", "Empfangen", "Recebendo") }, Size(*done), justlang::of(), Size(*size));
                 text::draw(c, Font::Small, card.x + 16, card.y + 84, &text::fit(Font::Small, &what, w - 32), ui::text_dim());
             }
             y += card.h + 10;
