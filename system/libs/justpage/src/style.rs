@@ -369,7 +369,11 @@ pub struct Style {
     pub border: [f32; 4],
     pub border_on: [bool; 4],
     pub border_color: [u32; 4],
-    pub dashed: bool,
+    /// Its children hang from a part of its own, that the page's rules do
+    /// not reach (`details`).
+    pub slotted: bool,
+    /// How each border is drawn: `line_kind`.
+    pub lines_of: [u8; 4],
     pub radius: [Len; 4],
     pub outline: f32,
     pub outline_on: bool,
@@ -493,7 +497,8 @@ impl Default for Style {
             border: [3.0; 4],
             border_on: [false; 4],
             border_color: [CURRENT; 4],
-            dashed: false,
+            lines_of: [0; 4],
+            slotted: false,
             radius: [ZERO; 4],
             outline: 3.0,
             outline_on: false,
@@ -786,7 +791,7 @@ impl Style {
             P::Position => take!(pos),
             P::Float => take!(float),
             P::Clear => take!(clear),
-            P::BoxSizing => take!(border_box),
+            P::BoxSizing => self.border_box = s.border_box && !s.slotted,
             P::Width => take!(w),
             P::Height => take!(h),
             P::MinWidth => take!(min_w),
@@ -812,9 +817,9 @@ impl Style {
             P::Right => side!(inset, 1),
             P::Bottom => side!(inset, 2),
             P::Left => side!(inset, 3),
-            P::Border => take!(border, border_on, border_color),
+            P::Border => take!(border, border_on, lines_of, border_color),
             P::BorderColor => take!(border_color),
-            P::BorderStyle => take!(border_on),
+            P::BorderStyle => take!(border_on, lines_of),
             P::BorderWidth => take!(border),
             P::BorderRadius => take!(radius),
             P::Outline => take!(outline, outline_on, outline_color),
@@ -1013,8 +1018,7 @@ impl Style {
                 }
             }),
             P::BorderStyle => {
-                self.dashed = v.contains("dash") || v.contains("dott");
-                four(v, |i, w| self.border_on[i] = line_style(w));
+                four(v, |i, w| (self.border_on[i], self.lines_of[i]) = (line_style(w), line_kind(w)));
             }
             P::BorderColor => four(v, |i, w| {
                 if let Some(c) = color(w) {
@@ -1026,7 +1030,10 @@ impl Style {
                     self.border[one_of(prop, P::BorderTopWidth)] = x;
                 }
             }
-            P::BorderTopStyle | P::BorderRightStyle | P::BorderBottomStyle | P::BorderLeftStyle => self.border_on[one_of(prop, P::BorderTopStyle)] = line_style(v),
+            P::BorderTopStyle | P::BorderRightStyle | P::BorderBottomStyle | P::BorderLeftStyle => {
+                let i = one_of(prop, P::BorderTopStyle);
+                (self.border_on[i], self.lines_of[i]) = (line_style(v), line_kind(v));
+            }
             P::BorderTopColor | P::BorderRightColor | P::BorderBottomColor | P::BorderLeftColor => color!(self.border_color[one_of(prop, P::BorderTopColor)]),
             P::BorderInlineWidth | P::BorderBlockWidth => {
                 if let Some(x) = width(v, u) {
@@ -1037,8 +1044,9 @@ impl Style {
             }
             P::BorderInlineStyle | P::BorderBlockStyle => {
                 let i = usize::from(prop == P::BorderInlineStyle);
-                self.border_on[i] = line_style(v);
-                self.border_on[i + 2] = line_style(v);
+                for i in [i, i + 2] {
+                    (self.border_on[i], self.lines_of[i]) = (line_style(v), line_kind(v));
+                }
             }
             P::BorderInlineColor | P::BorderBlockColor => {
                 let i = usize::from(prop == P::BorderInlineColor);
@@ -1354,8 +1362,7 @@ impl Style {
                 } else if let Some(c) = color(w) {
                     self.border_color[i] = c;
                 } else {
-                    self.border_on[i] = line_style(w);
-                    self.dashed = w.starts_with("da") || w.starts_with("dot");
+                    (self.border_on[i], self.lines_of[i]) = (line_style(w), line_kind(w));
                 }
             }
         }
@@ -1531,6 +1538,13 @@ fn width(v: &str, u: &Units) -> Option<f32> {
 
 fn line_style(v: &str) -> bool {
     !matches!(v, "none" | "hidden")
+}
+
+/// The ways a border is drawn, the plain one first.
+pub const LINES: [&str; 8] = ["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset"];
+
+fn line_kind(v: &str) -> u8 {
+    LINES.iter().position(|l| l.eq_ignore_ascii_case(v)).unwrap_or(0) as u8
 }
 
 fn flow(v: &str) -> Flow {
@@ -1995,8 +2009,8 @@ pub fn resolve(v: &str, vars: Option<&Vars>, initial: &BTreeMap<Atom, Rc<str>>, 
             Some((n, f)) => (n.trim(), Some(f.trim())),
             None => (body[..end].trim(), None),
         };
-        let known = if rest[i..].starts_with("var(") { vars.and_then(|s| s.get(atoms.find(name))).or_else(|| initial.get(&atoms.find(name))) } else { None };
-        match known.filter(|k| !k.is_empty() || fallback.is_none()) {
+        let known = if rest[i..].starts_with("var(") { vars.and_then(|s| s.get(atoms.find(name))).filter(|k| &***k != NONE).or_else(|| initial.get(&atoms.find(name))) } else { None };
+        match known {
             Some(k) if k.contains("var(") => out.push_str(&resolve(k, vars, initial, atoms, deep + 1)?),
             Some(k) => out.push_str(k),
             None => match fallback {
@@ -2011,6 +2025,10 @@ pub fn resolve(v: &str, vars: Option<&Vars>, initial: &BTreeMap<Atom, Rc<str>>, 
     Some(out)
 }
 
+/// The value of a custom property that has none: not the same as an empty
+/// one, which is a value.
+pub const NONE: &str = "\0";
+
 /// Gives `s` the custom properties among `all`.
 pub fn define(s: &mut Style, all: &[&Decl], initial: &BTreeMap<Atom, Rc<str>>, atoms: &Atoms) {
     let mut own: Vec<(Atom, Rc<str>)> = Vec::new();
@@ -2020,8 +2038,12 @@ pub fn define(s: &mut Style, all: &[&Decl], initial: &BTreeMap<Atom, Rc<str>>, a
             Err(i) => own.insert(i, (d.var, d.value.clone())),
         }
     }
+    own.retain(|(_, v)| !matches!(&**v, "inherit" | "unset"));
     if own.is_empty() {
         return;
+    }
+    for (_, v) in own.iter_mut().filter(|(_, v)| &**v == "initial") {
+        *v = Rc::from(NONE);
     }
     let parent = s.vars.0.clone();
     // The same rule on every element: one set for all of them.
@@ -2032,13 +2054,11 @@ pub fn define(s: &mut Style, all: &[&Decl], initial: &BTreeMap<Atom, Rc<str>>, a
     if own.iter().any(|(_, v)| v.contains("var(")) {
         let raw = Vars { own: own.clone(), parent: parent.clone() };
         for (name, v) in &mut own {
-            if &**v == "initial" {
-                *v = Rc::from("");
-            } else if v.contains("var(") {
+            if v.contains("var(") {
                 // One that names itself means the parent's.
                 let me = v.contains(atoms.name(*name)) && v.split("var(").skip(1).any(|p| p.trim_start().starts_with(atoms.name(*name)) && !p.trim_start()[atoms.name(*name).len()..].starts_with(|c: char| c.is_ascii_alphanumeric() || c == '-' || c == '_'));
                 let from = if me { parent.as_deref() } else { Some(&raw) };
-                *v = Rc::from(resolve(v, from, initial, atoms, 0).unwrap_or_default().as_str());
+                *v = Rc::from(resolve(v, from, initial, atoms, 0).as_deref().unwrap_or(NONE));
             }
         }
     }
@@ -2093,6 +2113,7 @@ pub fn ua(tag: &str, s: &mut Style) {
             s.margin = [px(8.0), px(8.0), px(8.0), px(8.0)];
         }
         "div" | "section" | "article" | "main" | "header" | "footer" | "nav" | "aside" | "address" | "form" | "hgroup" | "search" | "details" | "legend" | "frameset" => {
+            s.slotted = tag == "details";
             s.display = Display::Block;
             if tag == "address" {
                 s.italic = true;

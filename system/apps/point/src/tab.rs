@@ -166,6 +166,9 @@ pub struct Tab {
     painted: Option<(f32, f32)>,
     paint_ms: u64,
     places: bool,
+    woken: bool,
+    /// The size of the window, and whether it is dark, as the page knows it.
+    told: (i32, i32, bool),
     jumps: u8,
     /// Where to scroll once the page is tall enough.
     restore: Option<(f32, f32)>,
@@ -285,6 +288,8 @@ impl Tab {
             painted: None,
             paint_ms: 0,
             places: false,
+            woken: false,
+            told: (0, 0, false),
             jumps: 0,
             restore: None,
             fresh: false,
@@ -765,10 +770,14 @@ impl Tab {
         let (w, h) = self.view();
         let look = Look { area: Rect::new(0, 0, w, h), scroll: self.scroll, caret: None, chosen: None };
         let url = if self.own { OWN } else { self.url.as_str() };
-        let mut near = Near { page: &mut self.page, shelf: &mut self.shelf, boards: &mut self.boards, url, origin: &self.origin, look, changed: false, places: None, hits: None };
+        let mut near = Near { page: &mut self.page, shelf: &mut self.shelf, boards: &mut self.boards, url, origin: &self.origin, look, changed: false, woken: false, places: None, hits: None };
         near.page.clock(now_ms() as f64);
         let got = self.js.as_mut()?.eval_with(code, &mut |what, said, data| near.asked(what, said, data));
         self.turned |= near.changed;
+        if near.woken {
+            self.woken = true;
+            self.next = 0;
+        }
         self.boards_shown();
         match got {
             Ok(s) => Some(s),
@@ -880,7 +889,11 @@ impl Tab {
     /// Takes what the page's scripts did.
     fn turn(&mut self, what: &str, net: &mut Net, store: &Store) {
         let start = now_ms();
-        let Some(v) = self.call(&format!("__page.{what}()")).and_then(|t| justjson::parse(&t)) else {
+        if what == "tick" {
+            self.call("__page.run()");
+        }
+        self.woken = false;
+        let Some(v) = self.call("__page.state()").and_then(|t| justjson::parse(&t)) else {
             self.next = u64::MAX;
             return;
         };
@@ -989,14 +1002,16 @@ impl Tab {
         if v.get("places").as_bool() == Some(true) {
             self.places = true;
         }
-        let s = v.get("scroll");
-        if !s.is_null() {
+        for s in v.get("scroll").as_array() {
             self.scroll_to(s);
         }
         let wait = v.get("next").as_f64().unwrap_or(0.0);
         // A page whose turns are slow gets fewer: the computer stays free.
         let took = now_ms() - start;
         self.next = if wait > 0.0 { now_ms() + (wait as u64).max(took * 2) } else { u64::MAX };
+        if core::mem::take(&mut self.woken) {
+            self.next = now_ms() + took * 2;
+        }
         let post = v.get("post");
         if !post.is_null() {
             let url = String::from(post.at(0).str());
@@ -1159,7 +1174,9 @@ impl Tab {
         }
         self.scroll = (self.scroll.0.clamp(0.0, most.0), self.scroll.1.clamp(0.0, most.1));
         self.aim = self.aim.clamp(0.0, most.1);
-        if laid && self.places && self.reader.is_none() {
+        let told = (w, h, dark);
+        let other = self.phase == Phase::Live && core::mem::replace(&mut self.told, told) != told;
+        if (laid && self.places || other) && self.reader.is_none() {
             self.measure(w, h, dark);
         }
         if core::mem::take(&mut self.show_mark) {
@@ -1423,6 +1440,7 @@ impl Tab {
         let (id, x, y) = (s.at(0).as_i64().unwrap_or(0) as u32, s.at(1).as_f64().unwrap_or(0.0) as f32, s.at(2).as_f64().unwrap_or(0.0) as f32);
         if id == 0 {
             self.scroll = (x, y);
+            self.aim = y;
             self.restore = Some((x, y));
         } else if !s.at(3).is_null() {
             self.page.scrolls.insert(id, (x, y));
@@ -2018,6 +2036,8 @@ struct Near<'a> {
     origin: &'a str,
     look: Look,
     changed: bool,
+    /// Timers of the page ran after it was last asked what it did.
+    woken: bool,
     places: Option<Vec<(u32, f32, f32, f32, f32)>>,
     hits: Option<Vec<Hit>>,
 }
@@ -2025,7 +2045,11 @@ struct Near<'a> {
 impl Near<'_> {
     fn asked(&mut self, what: u32, said: &str, data: &[u8]) -> Option<Vec<u8>> {
         match what {
-            4..=9 => self.look(what, said).map(String::into_bytes),
+            24 => {
+                self.woken = true;
+                None
+            }
+            4..=9 | 22 | 23 => self.look(what, said).map(String::into_bytes),
             10 => net::wait(said, self.url, self.origin),
             11 | 12 => net::data(what, said, self.origin),
             13..=21 => self.drawn(what, said, data),
@@ -2099,7 +2123,7 @@ impl Near<'_> {
             5 => {
                 let key = num() as u32;
                 let page = &*self.page;
-                let all = self.places.get_or_insert_with(|| page.places());
+                let all = self.places.get_or_insert_with(|| page.places(self.look.scroll));
                 all.binary_search_by_key(&key, |p| p.0).map_or_else(|_| String::new(), |i| format!("{:.2},{:.2},{:.2},{:.2}", all[i].1, all[i].2, all[i].3, all[i].4))
             }
             6 => {
@@ -2110,6 +2134,37 @@ impl Near<'_> {
                 let key = num() as u32;
                 let v = self.page.inside(key)?;
                 format!("{:.2},{:.2},{:.2},{:.2},{:.2},{:.2},{:.2},{:.2},{}", v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], self.page.holder(key).unwrap_or(0))
+            }
+            // A script scrolls the page, or an element of it.
+            22 => {
+                let (key, x, y) = (num() as u32, num(), num());
+                if key == 0 {
+                    self.look.scroll = (x, y);
+                } else {
+                    self.page.scrolls.insert(key, (x, y));
+                    self.changed = true;
+                }
+                (self.places, self.hits) = (None, None);
+                String::new()
+            }
+            // What is seen of some elements: "root 8 numbers|keys".
+            23 => {
+                let (how, keys) = said.split_once('|')?;
+                let v: Vec<f32> = how.split(' ').map(|w| w.parse().unwrap_or(0.0)).collect();
+                let more = core::array::from_fn(|i| (v.get(1 + 2 * i).copied().unwrap_or(0.0), v.get(2 + 2 * i).copied().unwrap_or(0.0)));
+                let keys: Vec<u32> = keys.split(' ').filter_map(|k| k.parse().ok()).collect();
+                let page = &*self.page;
+                let all = self.places.get_or_insert_with(|| page.places(self.look.scroll));
+                let mut out = String::new();
+                for one in page.seen_of(all, self.look.scroll, v[0] as u32, more, &keys) {
+                    if let Some((r, part)) = one {
+                        for x in r.iter().chain(part.iter().flatten()) {
+                            out.push_str(&format!("{x:.2} "));
+                        }
+                    }
+                    out.push('|');
+                }
+                out
             }
             8 => {
                 let (x, y) = (num() as i32, num() as i32);

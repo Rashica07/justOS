@@ -134,9 +134,69 @@ impl Page {
         let e = [0, 1, 2, 3].map(|i| s.edge(i));
         let (w, h) = (b.w - e[1] - e[3], b.h - e[0] - e[2]);
         // What it does not clip sticks out of it all the same.
-        let (iw, ih) = if b.scrolls() { b.inside } else { (b.reach[2] - e[3], b.reach[3] - e[0]) };
+        let (iw, ih) = if b.scrolls() { (b.inside.0 - e[1] - e[3], b.inside.1 - e[0] - e[2]) } else { (b.reach[2] - e[3], b.reach[3] - e[0]) };
         let (x, y) = self.scrolls.get(&key).copied().unwrap_or((0.0, 0.0));
         Some([e[0], e[1], e[2], e[3], iw.max(w), ih.max(h), x, y])
+    }
+
+    /// How much of an element `root`, or the window, shows: for each of
+    /// `keys` where it is and the part that is seen, from the window's
+    /// corner. The first is `root` itself, larger by `more` (pixels and
+    /// hundredths, from the top).
+    pub fn seen_of(&self, places: &[crate::paint::Place], scroll: (f32, f32), root: u32, more: [(f32, f32); 4], keys: &[u32]) -> Vec<Option<([f32; 4], Option<[f32; 4]>)>> {
+        let at = |key: u32| {
+            let i = places.binary_search_by_key(&key, |p| p.0).ok()?;
+            let p = places[i];
+            Some([p.1 - scroll.0, p.2 - scroll.1, p.1 + p.3 - scroll.0, p.2 + p.4 - scroll.1])
+        };
+        // What an element clips: up to its borders.
+        let hole = |n: NodeId| {
+            let r = at(self.dom.node(n).key)?;
+            let s = &self.dom.node(n).looks.as_ref()?.own;
+            s.clips().then(|| [r[0] + s.edge(3), r[1] + s.edge(0), r[2] - s.edge(1), r[3] - s.edge(2)])
+        };
+        let meet = |a: [f32; 4], b: [f32; 4]| [a[0].max(b[0]), a[1].max(b[1]), a[2].min(b[2]), a[3].min(b[3])];
+        let root = if root == 0 { None } else { self.dom.by_key(root) };
+        let r = match root {
+            Some(n) => hole(n).or_else(|| at(self.dom.node(n).key)),
+            None => Some([0.0, 0.0, self.env.w, self.env.h]),
+        };
+        let grown = r.map(|r| {
+            let (w, h) = (r[2] - r[0], r[3] - r[1]);
+            let by = |i: usize| more[i].0 + more[i].1 / 100.0 * if i % 2 == 0 { h } else { w };
+            [r[0] - by(3), r[1] - by(0), r[2] + by(1), r[3] + by(2)]
+        });
+        let mut out = alloc::vec![grown.map(|r| (r, None))];
+        for key in keys {
+            let one = || {
+                let node = self.dom.by_key(*key)?;
+                let own = at(*key)?;
+                let mut part = own;
+                let mut pos = self.dom.node(node).looks.as_ref()?.own.pos;
+                let (mut n, mut found) = (node, root.is_none());
+                while let Some(p) = self.dom.parent(n) {
+                    if Some(p) == root {
+                        found = true;
+                        break;
+                    }
+                    if let Some(l) = &self.dom.node(p).looks {
+                        // What is out of the flow is clipped by what holds it.
+                        let holds = l.own.pos != Pos::Static || l.own.moved();
+                        if pos != Pos::Fixed && (pos != Pos::Absolute || holds) {
+                            if let Some(h) = hole(p).filter(|_| !matches!(self.dom.tag(p), "html" | "body")) {
+                                part = meet(part, h);
+                            }
+                            pos = l.own.pos;
+                        }
+                    }
+                    n = p;
+                }
+                let part = grown.filter(|_| found).map(|r| meet(part, r)).filter(|p| p[0] <= p[2] && p[1] <= p[3]);
+                Some((own, part))
+            };
+            out.push(one());
+        }
+        out
     }
 
     /// The element that `offsetTop` of another is counted from.
@@ -181,7 +241,7 @@ impl Page {
         let hold = b.map(|b| &self.boxes.all[b.parent]);
         // What a share is of, for paddings and margins.
         let across = hold.map_or(0.0, |p| p.w - p.edge[1] - p.edge[3]);
-        let line_style = |i: usize| str(if !s.border_on[i] { "none" } else if s.dashed { "dashed" } else { "solid" });
+        let line_style = |i: usize| str(if !s.border_on[i] { "none" } else { LINES[s.lines_of[i] as usize] });
         Some(match name {
             "display" => str(match s.display {
                 Display::None => "none",

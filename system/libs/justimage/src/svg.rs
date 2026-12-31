@@ -286,6 +286,19 @@ fn color(s: &str) -> Option<Color> {
         let a = parts.next().and_then(|p| length(p, 1.0)).unwrap_or(1.0);
         return Some(Color { rgb, a: a.clamp(0.0, 1.0) });
     }
+    if let Some(args) = s.strip_prefix("hsla(").or_else(|| s.strip_prefix("hsl(")) {
+        let mut parts = args.trim_end_matches(')').split([',', ' ', '/']).filter(|p| !p.is_empty());
+        let hue = length(parts.next()?.trim_end_matches("deg"), 360.0)? / 30.0;
+        let mut part = || parts.next().and_then(|p| length(p.trim_end_matches('%'), 1.0)).map(|v| (v / 100.0).clamp(0.0, 1.0));
+        let (sat, light) = (part()?, part()?);
+        let a = parts.next().and_then(|p| length(p, 1.0)).unwrap_or(1.0);
+        let channel = |n: f64| {
+            let k = n + hue;
+            let k = k - justmath::floor(k / 12.0) * 12.0;
+            ((light - sat * light.min(1.0 - light) * (k - 3.0).min(9.0 - k).clamp(-1.0, 1.0)) * 255.0 + 0.5) as u32
+        };
+        return Some(Color { rgb: channel(0.0) << 16 | channel(8.0) << 8 | channel(4.0), a: a.clamp(0.0, 1.0) });
+    }
     if s.eq_ignore_ascii_case("transparent") {
         return Some(Color { rgb: 0, a: 0.0 });
     }

@@ -17,7 +17,7 @@
   let pageURL = 'about:blank';
   let baseURL = '';
   let view = { width: 1000, height: 700 };
-  let scroll = null;                // where the page asked to be scrolled: [element, x, y]
+  const scrolls = [];              // where the page asked to be scrolled: [element, x, y]
   let above = null;                // the page this one is in
   let windows = [];                // addresses to open in tabs of their own
   let said = [];                   // what alert() said
@@ -672,10 +672,24 @@
     // Its borders from the top, how large what is in it is, how much it
     // scrolled, what it hangs from.
     _inner() { const got = this.isConnected && ask(7, this._id); return got ? got.split(',').map(Number) : [0, 0, 0, 0, 0, 0, 0, 0, 0]; }
-    getBoundingClientRect() { const [x, y, w, h] = this._box(); return new DOMRect(x, y - (view.scroll || 0), w, h); }
+    getBoundingClientRect() { const [x, y, w, h] = this._box(); return new DOMRect(x - (view.left || 0), y - (view.scroll || 0), w, h); }
     getClientRects() { const r = this.getBoundingClientRect(); return list(r.width || r.height ? [r] : []); }
     checkVisibility() { return this.isConnected; }
-    scrollIntoView() { scroll = [this._id, 0, 0]; }
+    scrollIntoView(how) {
+      if (!this.isConnected) return;
+      const o = how === false ? { block: 'end' } : how && typeof how === 'object' ? how : {}, block = o.block || 'start', inline = o.inline || 'nearest';
+      // How far to go so that a-b is seen in c-d.
+      const by = (k, a, b, c, d) => k === 'start' ? a - c : k === 'end' ? b - d : k === 'center' ? (a + b - c - d) / 2 : a < c && b > d ? 0 : a < c === b - a < d - c ? a - c : b > d || a < c ? b - d : 0;
+      for (let p = this.parentElement; p; p = p.parentElement) {
+        if (rootOf(p)) continue;
+        const k = p._inner(), wide = k[4] > within(p, 0) + 0.5, tall = k[5] > within(p, 1) + 0.5;
+        if (!wide && !tall || !/auto|scroll|hidden/.test(getComputedStyle(p).overflow)) continue;
+        const r = this.getBoundingClientRect(), q = p.getBoundingClientRect(), x = q.left + k[3], y = q.top + k[0];
+        scrollElement(p, p.scrollLeft + (wide ? by(inline, r.left, r.right, x, x + within(p, 0)) : 0), p.scrollTop + (tall ? by(block, r.top, r.bottom, y, y + within(p, 1)) : 0));
+      }
+      const r = this.getBoundingClientRect(), m = k => parseFloat(getComputedStyle(this).getPropertyValue(k)) || 0;
+      window.scrollTo((view.left || 0) + by(inline, r.left, r.right, 0, view.width), (view.scroll || 0) + by(block, r.top - m('scroll-margin-top'), r.bottom + m('scroll-margin-bottom'), 0, view.height));
+    }
     scrollTo(x, y) { const o = typeof x === 'object' && x ? x : { left: x, top: y }; scrollElement(this, o.left, o.top); }
     scroll(x, y) { this.scrollTo(x, y); }
     scrollBy(x, y) { const o = typeof x === 'object' && x ? x : { left: x, top: y }; scrollElement(this, this.scrollLeft + (+o.left || 0), this.scrollTop + (+o.top || 0)); }
@@ -860,14 +874,35 @@
   function scrollElement(el, x, y) {
     if (rootOf(el)) return window.scrollTo(x, y);
     const at = tops.get(el._id) || [0, 0];
-    const to = [x === undefined ? at[0] : Math.max(0, +x || 0), y === undefined ? at[1] : Math.max(0, +y || 0)];
+    const k = (+x > 0 || +y > 0) && el.isConnected ? el._inner() : null, most = i => k && k[4 + i] ? Math.max(0, k[4 + i] - within(el, i)) : Infinity;
+    const to = [x === undefined ? at[0] : Math.min(most(0), Math.max(0, +x || 0)), y === undefined ? at[1] : Math.min(most(1), Math.max(0, +y || 0))];
     if (to[0] === at[0] && to[1] === at[1]) return;
     tops.set(el._id, to);
-    scroll = [el._id, ...to, 1];
+    goes(el._id, to[0], to[1], 1);
   }
+  // The page, or an element, is scrolled now; Point shows it and the page
+  // hears of it later.
+  const goers = new Set();
+  function goes(id, x, y, plain) {
+    const i = scrolls.findIndex(s => s[0] === id && s.length > 3 === !!plain);
+    if (i >= 0) scrolls.splice(i, 1);
+    scrolls.push(plain ? [id, x, y, 1] : [id, x, y]);
+    if (id && !plain) return;
+    ask(22, id + ' ' + x + ' ' + y);
+    if (!goers.size) timer(() => { const all = [...goers]; goers.clear(); all.forEach(tellScroll); }, 0, false, []);
+    goers.add(id);
+  }
+  function tellScroll(id) {
+    const el = id ? byId.get(id) : document;
+    if (el) el.dispatchEvent(new Event('scroll', { bubbles: !id }));
+    watch();
+    clearTimer(ended);
+    ended = timer(() => { if (el) el.dispatchEvent(new Event('scrollend', { bubbles: !id })); }, 120, false, []);
+  }
+  let ended = 0;
   for (const [n, i] of [['scrollLeft', 0], ['scrollTop', 1]])
     Object.defineProperty(Element.prototype, n, {
-      get() { return rootOf(this) ? (i ? view.scroll || 0 : 0) : (tops.get(this._id) || [0, 0])[i]; },
+      get() { return rootOf(this) ? (i ? view.scroll : view.left) || 0 : (tops.get(this._id) || [0, 0])[i]; },
       set(v) { if (i) scrollElement(this, undefined, v); else scrollElement(this, v, undefined); }, configurable: true,
     });
   Object.defineProperty(Element.prototype, 'offsetParent', { get() { return this.localName === 'body' || !this.isConnected ? null : byId.get(this._inner()[8]) || null; }, configurable: true });
@@ -3514,6 +3549,8 @@
     for (const t of timers) if (t.at <= at && (!due || t.at < due.at)) due = t;
     if (!due) return false;
     runOne(due);
+    // Point is to look at the page again.
+    host(24, '');
     return true;
   }
   // For an engine that does not call `turn` by itself.
@@ -4338,19 +4375,51 @@
     static fromRect(r) { r = r || {}; return new DOMRect(r.x, r.y, r.width, r.height); }
   }
   // Point draws the page in full: everything is in view.
+  // What is seen of an element, told when it goes past a threshold.
+  const lookouts = new Set();
+  const watch = () => { for (const w of [...lookouts]) w._look(); };
+  class IntersectionObserverEntry { constructor(o) { Object.assign(this, o); } }
   class IntersectionObserver {
-    constructor(fn, o) { this.fn = fn; this.seen = new Set(); this.root = o && o.root || null; this.rootMargin = '0px'; this.thresholds = [0]; }
-    observe(el) {
-      this.seen.add(el);
-      timer(() => {
-        if (!this.seen.has(el)) return;
-        const r = el.getBoundingClientRect();
-        this.fn([{ target: el, isIntersecting: true, intersectionRatio: 1, boundingClientRect: r, intersectionRect: r, rootBounds: new DOMRect(0, 0, view.width, view.height), time: now() }], this);
-      }, 1, false, []);
+    constructor(fn, o) {
+      if (typeof fn !== 'function') throw new TypeError('not a function');
+      o = o || {};
+      this._fn = fn; this._seen = new Map(); this._late = [];
+      this.root = o.root || null;
+      const m = String(o.rootMargin || '0px').trim().split(/\s+/).map(v => { const k = /^(-?[\d.]+)(px|%)?$/.exec(v); if (!k || !k[2] && +k[1]) throw new DOMException('rootMargin must be specified in pixels or percent', 'SyntaxError'); return k[2] === '%' ? '0 ' + k[1] : k[1] + ' 0'; });
+      this._more = [m[0], m[1] || m[0], m[2] || m[0], m[3] || m[1] || m[0]].join(' ');
+      this.rootMargin = this._more.split(' ').reduce((l, v, i, all) => i % 2 ? l : [...l, +v || !+all[i + 1] ? +v + 'px' : +all[i + 1] + '%'], []).join(' ');
+      this.scrollMargin = '0px 0px 0px 0px'; this.delay = 0; this.trackVisibility = false;
+      const t = (o.threshold === undefined ? [0] : [].concat(o.threshold)).map(Number).sort((a, b) => a - b);
+      if (t.some(v => !(v >= 0 && v <= 1))) throw new RangeError('Threshold values must be numbers between 0 and 1');
+      this.thresholds = Object.freeze(t.length ? t : [0]);
     }
-    unobserve(el) { this.seen.delete(el); }
-    disconnect() { this.seen.clear(); }
-    takeRecords() { return []; }
+    observe(el) {
+      if (!(el instanceof Element)) throw new TypeError('not an element');
+      if (this._seen.has(el)) return;
+      this._seen.set(el, -1); lookouts.add(this);
+      if (!this._soon) this._soon = timer(() => { this._soon = 0; this._look(); }, 0, false, []);
+    }
+    unobserve(el) { this._seen.delete(el); if (!this._seen.size) lookouts.delete(this); }
+    disconnect() { this._seen.clear(); this._late = []; lookouts.delete(this); }
+    takeRecords() { return this._late.splice(0); }
+    _look() {
+      if (!this._seen.size) return;
+      const all = [...this._seen], root = this.root instanceof Element ? this.root._id : 0;
+      const got = ask(23, root + ' ' + this._more + '|' + all.map(([e]) => e.isConnected ? e._id : 0).join(' '));
+      const lines = got === null ? null : got.split('|').map(l => l.trim().split(' ').map(Number));
+      const rect = (l, i) => l.length >= i + 4 ? new DOMRect(l[i], l[i + 1], l[i + 2] - l[i], l[i + 3] - l[i + 1]) : null;
+      const bounds = lines ? rect(lines[0], 0) : new DOMRect(0, 0, view.width, view.height), time = now(), none = new DOMRect(0, 0, 0, 0);
+      all.forEach(([el, was], i) => {
+        const at = lines ? rect(lines[i + 1], 0) : el.getBoundingClientRect(), part = lines ? rect(lines[i + 1], 4) : at;
+        const whole = at ? at.width * at.height : 0, ratio = part ? whole ? Math.min(1, part.width * part.height / whole) : 1 : 0;
+        let k = 0;
+        if (part) { k = this.thresholds.findIndex(t => t > ratio); if (k < 0) k = this.thresholds.length; }
+        if (k === was) return;
+        this._seen.set(el, k);
+        this._late.push(new IntersectionObserverEntry({ target: el, isIntersecting: k > 0, isVisible: false, intersectionRatio: ratio, boundingClientRect: at || none, intersectionRect: part || none, rootBounds: bounds, time }));
+      });
+      if (this._late.length) try { this._fn.call(this, this.takeRecords(), this); } catch (e) { uncaught(e); }
+    }
   }
   const resizers = new Set();
   class ResizeObserver {
@@ -4405,7 +4474,7 @@
     const old = pageURL, url = old.split('#')[0] + (String(v).startsWith('#') ? v : '#' + v);
     const name = decodeURIComponent(url.split('#').slice(1).join('#').replace(/%(?![0-9a-f]{2})/gi, '%25'));
     const to = name && (document.getElementById(name) || gather(document, e => e.localName === 'a' && e.attrs.name === name, true)[0]);
-    scroll = to ? [to._id, 0, 0] : name && name !== 'top' ? scroll : [0, 0, 0];
+    if (to) goes(to._id, 0, 0); else if (!name || name === 'top') window.scrollTo(0, 0);
     if (url === old) return;
     pageURL = url; visits.splice(++visit, visits.length, { url, state: null }); moved = true;
     timer(() => { window.dispatchEvent(new PopStateEvent('popstate', { state: null })); window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL: old, newURL: url })); }, 0, false, []);
@@ -4778,7 +4847,7 @@
     if (errands.length) out.errands = errands.splice(0);
     if (post) { out.post = post; post = null; }
     if (choosing) { out.choose = [choosing.multiple, choosing.attrs.accept || '']; chooser = choosing; choosing = null; }
-    if (scroll) { out.scroll = scroll; scroll = null; }
+    if (scrolls.length) out.scroll = scrolls.splice(0);
     if (windows.length) { out.open = windows; windows = []; }
     if (said.length) { out.say = said; said = []; }
     if (moved) { out.url = pageURL; out.at = visit; out.of = visits.length; moved = false; }
@@ -5477,8 +5546,24 @@
         if (p === '' || p === 'all' || p === 'screen') return true;
         const range = /^(width|height)\s*(<=|>=|<|>|=)\s*(.+)$/.exec(p);
         if (range) { const a = view[range[1]], b = pixels(range[3]); return { '<=': a <= b, '>=': a >= b, '<': a < b, '>': a > b, '=': a === b }[range[2]]; }
+        const twice = /^([^<>=]+)(<=?)\s*(width|height)\s*(<=?)(.+)$/.exec(p);
+        if (twice) { const a = pixels(twice[1]), b = view[twice[3]], c = pixels(twice[5]); return (twice[2] === '<' ? a < b : a <= b) && (twice[4] === '<' ? b < c : b <= c); }
         const [k, v] = p.split(':').map(x => x.trim());
+        const dense = v && /^([\d.]+)(dppx|x|dpi|dpcm)$/.exec(v), sharp = dense ? dense[1] / { dppx: 1, x: 1, dpi: 96, dpcm: 96 / 2.54 }[dense[2]] : +v;
+        const ratio = v && /^([\d.]+)(?:\s*\/\s*([\d.]+))?$/.exec(v), shape = ratio ? ratio[1] / (ratio[2] || 1) : 0, now = view.width / view.height;
         switch (k) {
+          case 'min-resolution': case '-webkit-min-device-pixel-ratio': return 1 >= sharp;
+          case 'max-resolution': case '-webkit-max-device-pixel-ratio': return 1 <= sharp;
+          case 'resolution': case '-webkit-device-pixel-ratio': return sharp === 1;
+          case 'min-aspect-ratio': return now >= shape;
+          case 'max-aspect-ratio': return now <= shape;
+          case 'width': case 'height': return v === undefined || view[k] === pixels(v);
+          case 'color': return true;
+          case 'prefers-contrast': case 'forced-colors': case 'prefers-reduced-transparency': case 'inverted-colors': return v === 'no-preference' || v === 'none';
+          case 'display-mode': return v === 'browser';
+          case 'scripting': return v === 'enabled';
+          case 'update': return v === 'fast';
+          case 'color-gamut': return v === 'srgb';
           case 'min-width': return view.width >= pixels(v);
           case 'max-width': return view.width <= pixels(v);
           case 'min-height': return view.height >= pixels(v);
@@ -5494,7 +5579,27 @@
       return ok !== not;
     });
   }
-  const matchMedia = q => Object.assign(new EventTarget(), { media: q, matches: mediaMatches(q), onchange: null, addListener() { }, removeListener() { } });
+  // Those that someone listens to.
+  const queries = new Set();
+  const MediaQueryListEvent = kind('MediaQueryListEvent', Event, { media: '', matches: false });
+  class MediaQueryList extends EventTarget {
+    constructor(q) { super(); this.media = q; this._was = mediaMatches(q); this._chg = null; }
+    get matches() { return mediaMatches(this.media); }
+    get onchange() { return this._chg; }
+    set onchange(f) { this._chg = typeof f === 'function' ? f : null; queries.add(this); }
+    addEventListener(...a) { super.addEventListener(...a); queries.add(this); }
+    addListener(f) { this.addEventListener('change', f); }
+    removeListener(f) { this.removeEventListener('change', f); }
+    _look() {
+      const is = this.matches;
+      if (is === this._was) return;
+      this._was = is;
+      const e = new MediaQueryListEvent('change', { media: this.media, matches: is });
+      this.dispatchEvent(e);
+      if (this._chg) try { this._chg.call(this, e); } catch (x) { uncaught(x); }
+    }
+  }
+  const matchMedia = q => new MediaQueryList(String(q));
   const INLINE = new Set(words('a abbr b bdi bdo br cite code data dfn em i kbd label mark q s samp small span strong sub sup time u var'));
   const USUAL = { position: 'static', opacity: '1', overflow: 'visible', 'overflow-x': 'visible', 'overflow-y': 'visible', visibility: 'visible', float: 'none', transform: 'none', 'font-size': '16px', 'line-height': 'normal', 'z-index': 'auto', 'transition-duration': '0s', 'transition-delay': '0s', 'transition-property': 'all', 'animation-duration': '0s', 'animation-delay': '0s', 'animation-name': 'none', 'box-sizing': 'border-box', direction: 'ltr', color: 'rgb(0, 0, 0)', 'background-color': 'rgba(0, 0, 0, 0)', 'pointer-events': 'auto', cursor: 'auto', 'text-align': 'start' };
   // Point works the styles out by itself: here is what the element says of
@@ -5658,7 +5763,7 @@
   // Called without the window before them, too.
   for (const n of ['addEventListener', 'removeEventListener', 'dispatchEvent']) window[n] = EventTarget.prototype[n].bind(window);
   Object.defineProperty(window, 'location', { get: () => loc, set: leave, configurable: true });
-  for (const [n, get] of Object.entries({ localStorage: () => local.proxy, sessionStorage: () => session.proxy, innerWidth: () => view.width, innerHeight: () => view.height, outerWidth: () => view.width, outerHeight: () => view.height, scrollX: () => 0, scrollY: () => view.scroll || 0, pageYOffset: () => view.scroll || 0, pageXOffset: () => 0, scrollY: () => view.scroll || 0, pageYOffset: () => view.scroll || 0, screen: () => ({ width: view.width, height: view.height, availWidth: view.width, availHeight: view.height, colorDepth: 24, pixelDepth: 24, orientation: { type: 'landscape-primary', angle: 0, addEventListener() { } } }) }))
+  for (const [n, get] of Object.entries({ localStorage: () => local.proxy, sessionStorage: () => session.proxy, innerWidth: () => view.width, innerHeight: () => view.height, outerWidth: () => view.width, outerHeight: () => view.height, scrollX: () => view.left || 0, scrollY: () => view.scroll || 0, pageYOffset: () => view.scroll || 0, pageXOffset: () => view.left || 0, scrollY: () => view.scroll || 0, pageYOffset: () => view.scroll || 0, screen: () => ({ width: view.width, height: view.height, availWidth: view.width, availHeight: view.height, colorDepth: 24, pixelDepth: 24, orientation: { type: 'landscape-primary', angle: 0, addEventListener() { } } }) }))
     Object.defineProperty(window, n, { get, set() { }, configurable: true, enumerable: true });
   class Navigator { }
   const phone = /Android/.test(AGENT_NAME);
@@ -5694,7 +5799,8 @@
     document, EventTarget, Animation, KeyframeEffect, AnimationEffect: KeyframeEffect, DocumentTimeline: class DocumentTimeline { }, Window, Node, Element, HTMLElement, SVGElement, SVGSVGElement: SVGElement, SVGGraphicsElement: SVGElement, SVGPathElement: SVGElement, MathMLElement: SVGElement, CharacterData, Text, Comment, CDATASection: Text, DocumentFragment: Fragment, ShadowRoot, Document, HTMLDocument: Document, XMLDocument: Document, DocumentType: class DocumentType { }, Attr, XPathEvaluator, XPathResult: { ORDERED_NODE_ITERATOR_TYPE: 5, ORDERED_NODE_SNAPSHOT_TYPE: 7, FIRST_ORDERED_NODE_TYPE: 9 }, NodeList, HTMLCollection, NamedNodeMap: class NamedNodeMap { }, DOMTokenList, DOMException, DOMRect, DOMRectReadOnly: DOMRect, DOMParser, XMLSerializer, Range, Selection, DataTransfer, DataTransferItem, DataTransferItemList, StaticRange: Range, NodeFilter, TreeWalker, NodeIterator: TreeWalker,
     CSSStyleDeclaration, CSSStyleSheet, StyleSheet: CSSStyleSheet, CSSRule: class CSSRule { }, CSS, customElements, CustomElementRegistry: class CustomElementRegistry { },
     MediaSource, SourceBuffer, MediaError, TextTrack, CanvasRenderingContext2D, OffscreenCanvasRenderingContext2D, ImageBitmapRenderingContext, CanvasGradient, CanvasPattern, TextMetrics, Path2D, ImageData, ImageBitmap, createImageBitmap, OffscreenCanvas, MediaStream, DOMMatrix, DOMMatrixReadOnly: DOMMatrix, WebKitCSSMatrix: DOMMatrix, DOMPoint, DOMPointReadOnly: DOMPoint, DOMQuad, Image, Audio, Option,
-    MutationObserver, IntersectionObserver, ResizeObserver, PerformanceObserver, IntersectionObserverEntry: class IntersectionObserverEntry { get isIntersecting() { return true; } get intersectionRatio() { return 1; } },
+    visualViewport: Object.defineProperties(new EventTarget(), { width: { get: () => view.width }, height: { get: () => view.height }, pageTop: { get: () => view.scroll || 0 }, pageLeft: { get: () => view.left || 0 }, offsetTop: { value: 0 }, offsetLeft: { value: 0 }, scale: { value: 1 } }),
+    MutationObserver, IntersectionObserver, ResizeObserver, PerformanceObserver, IntersectionObserverEntry, MediaQueryList, MediaQueryListEvent,
     setTimeout: (f, ms, ...a) => timer(f, ms, false, a), setInterval: (f, ms, ...a) => timer(f, ms, true, a), clearTimeout: clearTimer, clearInterval: clearTimer,
     requestAnimationFrame: frame, cancelAnimationFrame: clearTimer,
     requestIdleCallback: f => timer(() => f({ didTimeout: false, timeRemaining: () => 10 }), 1, false, []), cancelIdleCallback: clearTimer,
@@ -5703,9 +5809,15 @@
     TextEncoder, TextDecoder, TextEncoderStream, TextDecoderStream, ReadableStream, WritableStream, TransformStream, btoa, atob, structuredClone: v => structuredClone(v), MessageChannel, MessagePort, BroadcastChannel, Worker, SharedWorker,
     indexedDB, IDBFactory, IDBDatabase, IDBTransaction, IDBObjectStore, IDBIndex, IDBCursor, IDBCursorWithValue, IDBRequest, IDBOpenDBRequest, IDBKeyRange, IDBVersionChangeEvent,
     Storage, History, Location, Navigator, navigator, history, performance, crypto, Crypto, SubtleCrypto, CryptoKey, matchMedia, getComputedStyle, getSelection: () => selection,
-    scrollTo(x, y) { const o = typeof x === 'object' && x ? x : { left: x, top: y }; if (o.top !== undefined) scroll = [0, +o.left || 0, Math.max(0, +o.top || 0)]; },
+    scrollTo(x, y) { const o = typeof x === 'object' && x ? x : { left: x, top: y }; const el = document.documentElement, most = i => el ? Math.max(0, el._box()[2 + i] - (i ? view.height : view.width)) : 0;
+      const to = (v, old, i) => v === undefined ? old || 0 : +v > 0 ? Math.min(+v, el && host(5, String(el._id)) ? most(i) : +v) : 0;
+      const left = to(o.left, view.left, 0), top = to(o.top, view.scroll, 1);
+      if (left === (view.left || 0) && top === (view.scroll || 0)) return;
+      view.left = left; view.scroll = top;
+      goes(0, left, top);
+    },
     scroll(x, y) { window.scrollTo(x, y); },
-    scrollBy(x, y) { const o = typeof x === 'object' && x ? x : { left: x, top: y }; window.scrollTo(0, (view.scroll || 0) + (+o.top || 0)); },
+    scrollBy(x, y) { const o = typeof x === 'object' && x ? x : { left: x, top: y }; window.scrollTo((view.left || 0) + (+o.left || 0), (view.scroll || 0) + (+o.top || 0)); },
     focus() { }, blur() { }, close() { }, stop() { }, print() { }, moveTo() { }, resizeTo() { }, postMessage(data) { timer(() => window.dispatchEvent(new MessageEvent('message', { data, origin: parseURL(pageURL).origin, source: window })), 0, false, []); },
     open(url, name) { if (url) { if (name === '_self') leave(url); else windows.push(resolve(String(url))); }
       const w = { closed: false, focus() { }, blur() { }, close() { w.closed = true; }, postMessage() { }, opener: window };
@@ -5777,7 +5889,8 @@
     keep(url, code) { sources.set(url, code); return ''; },
     ready() { modules = modules.then(loaded); return ''; },
     run(code, name) { runCode(code, name); return ''; },
-    state, tick() { runTimers(); return state(); },
+    // `state` after `run`: what waited for a timer has gone on meanwhile.
+    state, run() { runTimers(); return ''; }, tick() { runTimers(); return state(); },
     pictured(url, w, h, open) { pictured(url, w, h, open); return ''; },
     blobPicture(url) { blobPicture(url); return ''; },
     // Without `body`, its bytes are in `__in`.
@@ -5912,9 +6025,8 @@
     // How far the page, or an element of it, was scrolled.
     scrolled(id, x, y) {
       frames = 0;
-      if (id) { tops.set(id, [x, y]); const el = byId.get(id); if (el) el.dispatchEvent(new Event('scroll')); return ''; }
-      view.scroll = y;
-      document.dispatchEvent(new Event('scroll', { bubbles: true }));
+      if (id) tops.set(id, [x, y]); else { view.scroll = y; view.left = x; }
+      tellScroll(id);
       return '';
     },
     blur() { frames = 0; focus(null); return ''; },
@@ -5973,8 +6085,19 @@
     frameFull(id, on) { const e = aimed.get(id); if (e && on) setFull(e); else if (document.fullscreenElement === e) setFull(null); return ''; },
     body(id) { window.__out = bodies.get(id); bodies.delete(id); return ''; },
     boxes(more) {
+      const { width, height, dark } = view;
       Object.assign(view, more);
+      if (width !== view.width || height !== view.height || dark !== view.dark) {
+        frames = 0;
+        for (const q of [...queries]) q._look();
+        if (width !== view.width || height !== view.height) {
+          window.dispatchEvent(new UIEvent('resize', { view: window }));
+          window.visualViewport.dispatchEvent(new Event('resize'));
+          for (const e of gather(document, e => e.localName === 'img' && e.isConnected && (e.attrs.srcset || e.parentNode && e.parentNode.localName === 'picture'), false)) { const was = e._pic && e._pic.url; e._load(); if (e._pic.url !== was) touch(e); }
+        }
+      }
       for (const r of resizers) { try { r._look(); } catch (e) { uncaught(e); } }
+      watch();
       return '';
     },
     scriptDone(id, code) {

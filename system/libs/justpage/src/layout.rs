@@ -1148,6 +1148,7 @@ impl Lay<'_> {
             || !matches!(s.display, Display::Block | Display::ListItem | Display::Inline)
             || s.columns > 1
             || id <= 1
+            || matches!(self.b[b.parent].kind, Kind::Flex | Kind::Grid)
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -2709,7 +2710,9 @@ fn finish(b: &mut [Bx]) {
     let mut layers = Vec::new();
     measure(b, 0, &mut layers);
     let z = |b: &[Bx], i: &Id| b[*i].style.z.unwrap_or(0);
-    layers.sort_by_key(|i| z(b, i));
+    // Those at the same height, as the page has them: boxes are made in that
+    // order, while an absolute one hangs after its siblings.
+    layers.sort_by_key(|i| (z(b, i), *i));
     b[0].layers = layers;
 }
 
@@ -2771,7 +2774,8 @@ fn measure(b: &mut [Bx], id: Id, layers: &mut Vec<Id>) {
             far[3] = far[3].max(l.y + l.h);
         }
     }
-    b[id].inside = (far[2].max(b[id].w), far[3].max(b[id].h));
+    // The far border comes after all that is inside.
+    b[id].inside = ((far[2] + s.edge(1)).max(b[id].w), (far[3] + s.edge(2)).max(b[id].h));
     if b[id].inside.1 > b[id].h {
         b[id].inside.1 += s.padding[2].px(0.0);
     }
@@ -2801,7 +2805,7 @@ fn measure(b: &mut [Bx], id: Id, layers: &mut Vec<Id>) {
     b[id].reach = r;
     b[id].spill = grow.max(if s.clips() { 0.0 } else { deep });
     if context && id != 0 {
-        own.sort_by_key(|i| b[*i].style.z.unwrap_or(0));
+        own.sort_by_key(|i| (b[*i].style.z.unwrap_or(0), *i));
         b[id].layers = own;
     } else if id == 0 {
         layers.append(&mut own);

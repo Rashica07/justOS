@@ -4,6 +4,7 @@ use crate::inline::{Run, What};
 use crate::layout::{held, Bx, Control, Id, Kind};
 use crate::style::{Align, Family, Fit, Flow, Fx, Img, Pos, Stop, Style};
 use crate::text::{Face, Meter};
+use justimage::svg;
 use crate::value::{self, Len, CLEAR, CURRENT};
 use crate::{Dom, NodeId, Page, Pictures};
 use alloc::collections::BTreeMap;
@@ -90,6 +91,39 @@ fn rect(x: f32, y: f32, w: f32, h: f32) -> Rect {
 
 fn thick(c: u32) -> bool {
     c >> 24 != 0 && c != CURRENT
+}
+
+/// Left, top, and either right and bottom or width and height.
+type Side4 = (f32, f32, f32, f32);
+type Placed = BTreeMap<u32, Side4>;
+/// An element and where it is: key, x, y, w, h.
+pub type Place = (u32, f32, f32, f32, f32);
+
+/// Where the sticky `b` goes, that is at `(x, y)` in `hold`, itself at
+/// `(hx, hy)`, when `view` is what is seen of its scroller.
+fn stuck(hold: &Bx, b: &Bx, (hx, hy): (f32, f32), (mut x, mut y): (f32, f32), view: Side4) -> (f32, f32) {
+    let s = &b.style;
+    if let Some(t) = s.inset[0].at_opt(Some(view.3)) {
+        let most = hy + hold.h - hold.edge[2] - b.h;
+        y = y.max((view.1 + t).min(most.max(y)));
+    } else if let Some(v) = s.inset[2].at_opt(Some(view.3)) {
+        let least = hy + hold.edge[0];
+        y = y.min((view.1 + view.3 - v - b.h).max(least.min(y)));
+    }
+    if let Some(l) = s.inset[3].at_opt(Some(view.2)) {
+        let most = hx + hold.w.max(hold.inside.0) - b.w;
+        x = x.max((view.0 + l).min(most.max(x)));
+    }
+    (x, y)
+}
+
+/// How long the marks of a dashed or dotted line are, and what is between.
+fn pieces(kind: u8, w: f32) -> (f32, f32) {
+    match kind {
+        2 => (w, w),
+        _ if w >= 3.0 => (w * 2.0, w),
+        _ => (w * 3.0, w * 2.0),
+    }
 }
 
 impl Page {
@@ -260,18 +294,22 @@ impl Page {
         false
     }
 
-    /// Where every element is in the page: `(key, x, y, w, h)`.
-    pub fn places(&self) -> Vec<(u32, f32, f32, f32, f32)> {
-        let mut out: BTreeMap<u32, (f32, f32, f32, f32)> = BTreeMap::new();
+    /// Where every element is in the page scrolled by `scroll`:
+    /// `(key, x, y, w, h)`.
+    pub fn places(&self, scroll: (f32, f32)) -> Vec<Place> {
+        let mut out = Placed::new();
         if !self.boxes.all.is_empty() {
-            self.place(0, 0.0, 0.0, &mut out);
+            let view = (scroll.0, scroll.1, self.env.w, self.env.h);
+            self.place(0, 0.0, 0.0, view, view, &mut out);
         }
         out.into_iter().filter(|(k, _)| *k != 0).map(|(k, r)| (k, r.0, r.1, r.2 - r.0, r.3 - r.1)).collect()
     }
 
-    fn place(&self, id: Id, x: f32, y: f32, out: &mut BTreeMap<u32, (f32, f32, f32, f32)>) {
+    /// `window` is what the window shows, `view` what the nearest scroller
+    /// does: x, y, w, h.
+    fn place(&self, id: Id, x: f32, y: f32, window: Side4, view: Side4, out: &mut Placed) {
         let b = &self.boxes.all[id];
-        let mut add = |n: Option<NodeId>, r: (f32, f32, f32, f32)| {
+        let mut add = |n: Option<NodeId>, r: Side4| {
             if let Some(n) = n {
                 out.entry(self.dom.node(n).key).and_modify(|o| *o = (o.0.min(r.0), o.1.min(r.1), o.2.max(r.2), o.3.max(r.3))).or_insert(r);
             }
@@ -288,20 +326,46 @@ impl Page {
                 }
             }
         }
+        let view = if id != 0 && b.scrolls() { (x, y, b.w, b.h) } else { view };
+        let (x, y) = (x - sx, y - sy);
         for k in held(&self.boxes.all, id) {
             let c = &self.boxes.all[k];
-            let (mut dx, mut dy) = (0.0, 0.0);
-            if c.style.moved() {
-                (_, dx, dy) = c.style.transform(c.w, c.h);
+            let s = &c.style;
+            let (mut cx, mut cy) = (x + c.x, y + c.y);
+            if s.pos == Pos::Fixed {
+                (cx, cy) = (window.0 + c.x, window.1 + c.y);
+            } else if s.pos == Pos::Sticky {
+                (cx, cy) = stuck(b, c, (x, y), (cx, cy), view);
             }
-            self.place(k, x + c.x + dx - sx, y + c.y + dy - sy, out);
+            if !s.moved() {
+                self.place(k, cx, cy, window, view, out);
+                continue;
+            }
+            let (m, dx, dy) = s.transform(c.w, c.h);
+            if m == [1.0, 0.0, 0.0, 1.0] {
+                self.place(k, cx + dx, cy + dy, window, view, out);
+                continue;
+            }
+            // Turned or resized around a point: what is around the result.
+            let mut own = Placed::new();
+            self.place(k, cx, cy, window, view, &mut own);
+            let (ox, oy) = (cx + s.origin.0.px(c.w), cy + s.origin.1.px(c.h));
+            for (key, r) in own {
+                let mut to = (f32::MAX, f32::MAX, f32::MIN, f32::MIN);
+                for (px, py) in [(r.0, r.1), (r.2, r.1), (r.0, r.3), (r.2, r.3)] {
+                    let (px, py) = (px - ox, py - oy);
+                    let (qx, qy) = (ox + dx + m[0] * px + m[2] * py, oy + dy + m[1] * px + m[3] * py);
+                    to = (to.0.min(qx), to.1.min(qy), to.2.max(qx), to.3.max(qy));
+                }
+                out.entry(key).and_modify(|o| *o = (o.0.min(to.0), o.1.min(to.1), o.2.max(to.2), o.3.max(to.3))).or_insert(to);
+            }
         }
     }
 
     /// Where `n` is in the page, if it is shown.
     pub fn place_of(&self, n: NodeId) -> Option<(f32, f32, f32, f32)> {
         let key = self.dom.node(n).key;
-        self.places().into_iter().find(|p| p.0 == key).map(|p| (p.1, p.2, p.3, p.4))
+        self.places((0.0, 0.0)).into_iter().find(|p| p.0 == key).map(|p| (p.1, p.2, p.3, p.4))
     }
 
     /// The letter of the field `n` nearest to a point of the canvas.
@@ -627,19 +691,8 @@ impl Painter<'_> {
                 px += b[k].x;
                 py += b[k].y;
                 if b[k].style.pos == Pos::Sticky {
-                    let s = &b[k].style;
-                    let (h, hold) = (b[k].h, &b[from]);
-                    if let Some(t) = s.inset[0].at_opt(Some(view.h as f32)) {
-                        let most = hy + hold.h - hold.edge[2] - h;
-                        py = py.max((view.y as f32 + t).min(most.max(py)));
-                    } else if let Some(v) = s.inset[2].at_opt(Some(view.h as f32)) {
-                        let least = hy + hold.edge[0];
-                        py = py.min((view.bottom() as f32 - v - h).max(least.min(py)));
-                    }
-                    if let Some(l) = s.inset[3].at_opt(Some(view.w as f32)) {
-                        let most = hx + hold.w.max(hold.inside.0) - b[k].w;
-                        px = px.max((view.x as f32 + l).min(most.max(px)));
-                    }
+                    let v = (view.x as f32, view.y as f32, view.w as f32, view.h as f32);
+                    (px, py) = stuck(&b[from], &b[k], (hx, hy), (px, py), v);
                 } else if k != i && b[k].style.moved() {
                     let (_, dx, dy) = b[k].style.transform(b[k].w, b[k].h);
                     px += dx;
@@ -828,7 +881,12 @@ impl Painter<'_> {
             return;
         }
         let same = w.iter().all(|x| *x == w[0]) && color.iter().all(|x| *x == color[0]);
-        if same && !s.dashed {
+        let kind = s.lines_of;
+        if kind != [0; 4] && r.w > 0 && r.h > 0 {
+            self.border_lines(c, r, rads, w, color, kind, same);
+            return;
+        }
+        if same {
             if thick(color[0]) {
                 c.stroke_round_corners(r, rads, w[0], color[0]);
             }
@@ -845,25 +903,135 @@ impl Painter<'_> {
                 if w[i] == 0 || !thick(color[i]) {
                     continue;
                 }
-                if !s.dashed {
-                    c.fill(bars[i], color[i]);
-                    continue;
-                }
-                let (b, step) = (bars[i], (w[i] * 3).max(3));
-                let mut at = 0;
-                while at < b.w.max(b.h) {
-                    let d = if i % 2 == 0 { Rect::new(b.x + at, b.y, step, b.h) } else { Rect::new(b.x, b.y + at, b.w, step) };
-                    c.fill(d.intersect(&b), color[i]);
-                    at += step * 2;
-                }
+                c.fill(bars[i], color[i]);
             }
         };
         if rads == [0; 4] {
             draw(c);
-        } else if s.dashed {
-            c.with_round_corners(r, rads, draw);
         } else {
             c.ring(r, rads, w, color);
+        }
+    }
+
+    /// Borders that are not all plain.
+    #[allow(clippy::too_many_arguments)]
+    fn border_lines(&self, c: &mut Canvas, r: Rect, rads: [i32; 4], w: [i32; 4], color: [u32; 4], kind: [u8; 4], same: bool) {
+        // The light comes from the top left: what is lit, what is not.
+        let shade = |c: u32, up: bool| {
+            let most = f32::from((c >> 16 & 255).max(c >> 8 & 255).max(c & 255) as u8) / 255.0;
+            if most == 0.0 {
+                return if up { c | 0x54_5454 } else { c };
+            }
+            let k = if up { (most + 0.33).min(1.0) / most } else { ((most - 0.33) / most).max(0.0) };
+            [16, 8, 0].iter().fold(c & 0xFF00_0000, |o, s| o | (((c >> s & 255) as f32 * k + 0.5) as u32).min(255) << s)
+        };
+        let inner = |r: Rect, w: [i32; 4]| Rect::new(r.x + w[3], r.y + w[0], r.w - w[1] - w[3], r.h - w[0] - w[2]);
+        if kind.iter().all(|k| *k >= 3) {
+            // Two lines, one in the other.
+            let out = w.map(|w| if kind[0] == 3 { (w + 1) / 3 } else { (w + 1) / 2 });
+            let lit = |outside: bool| {
+                [0, 1, 2, 3].map(|i| match kind[i] {
+                    3 => color[i],
+                    k => shade(color[i], (matches!(i, 1 | 2) != (k == 5 || k == 7)) == (outside || k >= 6)),
+                })
+            };
+            let whole = kind.iter().all(|k| *k >= 6) || w.iter().all(|w| *w < 2);
+            if whole {
+                c.ring(r, rads, w, lit(true));
+                return;
+            }
+            c.ring(r, rads, if kind[0] == 3 && w[0].max(w[1]).max(w[2]).max(w[3]) < 3 { w } else { out }, lit(true));
+            let gap = [0, 1, 2, 3].map(|i| if kind[i] == 3 { w[i] - out[i] } else { out[i] });
+            let rads = [0, 1, 2, 3].map(|i| (rads[i] - gap[i].max(gap[(i + 3) % 4])).max(0));
+            c.ring(inner(r, gap), rads, [0, 1, 2, 3].map(|i| w[i] - gap[i]), lit(false));
+            return;
+        }
+        if same && kind.iter().all(|k| *k == kind[0]) && rads != [0; 4] {
+            // Around the corners: the middle of the line, in pieces.
+            let (h, t) = (w[0] as f32 / 2.0, w[0] as f32);
+            let q = [r.x as f32 + h, r.y as f32 + h, r.right() as f32 - h, r.bottom() as f32 - h];
+            let k = rads.map(|v| (v.min(r.w / 2).min(r.h / 2) as f32 - h).max(0.0));
+            let mut line: Vec<(f32, f32)> = Vec::new();
+            for (i, (x, y)) in [(q[0] + k[0], q[1] + k[0]), (q[2] - k[1], q[1] + k[1]), (q[2] - k[2], q[3] - k[2]), (q[0] + k[3], q[3] - k[3])].into_iter().enumerate() {
+                for n in 0..=8 {
+                    let a = core::f64::consts::FRAC_PI_2 * (i as f64 + 2.0 + f64::from(n) / 8.0);
+                    line.push((x + k[i] * justmath::cos(a) as f32, y + k[i] * justmath::sin(a) as f32));
+                }
+            }
+            line.push(line[0]);
+            let far = |a: (f32, f32), b: (f32, f32)| justmath::sqrt(f64::from((a.0 - b.0) * (a.0 - b.0) + (a.1 - b.1) * (a.1 - b.1))) as f32;
+            let long: f32 = line.windows(2).map(|p| far(p[0], p[1])).sum();
+            let (on, off) = pieces(kind[0], t);
+            let n = ((long / (on + off) + 0.5) as i32).max(1);
+            let step = long / n as f32;
+            // A point on the line, as far as `d` along it.
+            let point = |mut d: f32| {
+                for p in line.windows(2) {
+                    let l = far(p[0], p[1]);
+                    if d <= l && l > 0.0 {
+                        return (p[0].0 + (p[1].0 - p[0].0) * d / l, p[0].1 + (p[1].1 - p[0].1) * d / l);
+                    }
+                    d -= l;
+                }
+                line[0]
+            };
+            let k = f64::from(c.scale());
+            let mut path = svg::Path::new(0.1);
+            for i in 0..n {
+                let from = i as f32 * step;
+                let dots = if kind[0] == 2 { 1 } else { (on / 2.0) as i32 + 1 };
+                for j in 0..=dots {
+                    let (x, y) = point(from + if kind[0] == 2 { 0.0 } else { on * j as f32 / dots as f32 });
+                    let p = ((f64::from(x) - f64::from(r.x)) * k, (f64::from(y) - f64::from(r.y)) * k);
+                    if j == 0 { path.move_to(p) } else { path.line_to((p.0 + 0.01, p.1)) }
+                }
+            }
+            let all = svg::stroke(&path, f64::from(t) * k, if kind[0] == 2 { svg::Cap::Round } else { svg::Cap::Butt }, svg::Join::Round);
+            let mut own = Canvas::new_at(r.w, r.h, 0, c.scale());
+            let (pw, ph) = (own.pixel_width() as usize, own.pixel_height() as usize);
+            svg::scan(pw, ph, &all, false, &mut |y, x, cover| {
+                for (p, v) in own.px[y * pw + x..].iter_mut().zip(cover) {
+                    *p = value::fade(color[0], *v);
+                }
+            });
+            c.draw_image(&own, r.x, r.y, 255);
+            return;
+        }
+        // One side at a time.
+        for i in 0..4 {
+            if w[i] == 0 || !thick(color[i]) {
+                continue;
+            }
+            let b = match i {
+                0 => Rect::new(r.x, r.y, r.w, w[0]),
+                1 => Rect::new(r.right() - w[1], r.y, w[1], r.h),
+                2 => Rect::new(r.x, r.bottom() - w[2], r.w, w[2]),
+                _ => Rect::new(r.x, r.y, w[3], r.h),
+            };
+            let along = i % 2 == 0;
+            match kind[i] {
+                1 | 2 => {
+                    let long = if along { b.w } else { b.h } as f32;
+                    let (on, off) = pieces(kind[i], w[i] as f32);
+                    let n = (((long - on) / (on + off) + 0.5) as i32).max(1);
+                    for k in 0..=n {
+                        let (x0, x1) = ((long - on) * k as f32 / n as f32, on);
+                        let d = if along { rect(b.x as f32 + x0, b.y as f32, x1, b.h as f32) } else { rect(b.x as f32, b.y as f32 + x0, b.w as f32, x1) };
+                        if kind[i] == 2 && w[i] > 2 {
+                            c.fill_round(d, w[i] / 2, color[i]);
+                        } else {
+                            c.fill(d, color[i]);
+                        }
+                    }
+                }
+                3 if w[i] > 2 => {
+                    let t = (w[i] + 1) / 3;
+                    for at in [0, w[i] - t] {
+                        c.fill(if along { Rect::new(b.x, b.y + at, b.w, t) } else { Rect::new(b.x + at, b.y, t, b.h) }, color[i]);
+                    }
+                }
+                _ => c.fill(b, color[i]),
+            }
         }
     }
 
@@ -1421,7 +1589,7 @@ impl Painter<'_> {
                 let base = (line - f.ascent - f.descent) / 2.0 + f.ascent;
                 if text.is_empty() {
                     if let Some(p) = d.get(n, "placeholder") {
-                        let tone = d.node(n).looks.as_ref().and_then(|l| l.placeholder).unwrap_or(value::fade(s.color, 0.55));
+                        let tone = d.node(n).looks.as_ref().and_then(|l| l.placeholder).unwrap_or(0xFF75_7575);
                         self.word(c, &s, &f, p, left, top + base, tone);
                     }
                 }
