@@ -10,6 +10,7 @@
 extern crate alloc;
 
 mod gif;
+mod ico;
 mod jpeg;
 mod jpeg_enc;
 mod png;
@@ -38,6 +39,8 @@ pub fn decode(data: &[u8]) -> Option<Canvas> {
         gif::decode(data)
     } else if data.starts_with(b"RIFF") && data.get(8..12) == Some(b"WEBP") {
         webp::decode(data)
+    } else if ico::sniff(data) {
+        ico::decode(data)
     } else if svg::sniff(data) {
         svg::decode(data)
     } else {
@@ -56,6 +59,9 @@ pub fn size(data: &[u8]) -> Option<(u32, u32)> {
     }
     if data.starts_with(&[0xFF, 0xD8]) {
         return jpeg::size(data);
+    }
+    if ico::sniff(data) {
+        return ico::size(data);
     }
     None
 }
