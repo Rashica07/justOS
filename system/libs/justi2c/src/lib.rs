@@ -17,6 +17,7 @@
 
 extern crate alloc;
 
+pub mod ddcci;
 pub mod dw;
 pub mod hid;
 pub mod touch;
