@@ -7147,3 +7147,70 @@ Minimal
 
 Logo
 Logo
+
+# system/kernel/src/gui/apps/prefs.rs (Energia)
+1 min
+1 Min.
+
+3 min
+3 Min.
+
+10 min
+10 Min.
+
+30 min
+30 Min.
+
+1 ora
+1 Std.
+
+Spegne lo schermo e mette il computer in sospensione dopo un periodo senza attività, con tempi separati a batteria e collegato alla corrente.
+Schaltet den Bildschirm aus und versetzt den Computer nach Inaktivität in den Ruhezustand, getrennt für Akku- und Netzbetrieb.
+
+Alimentatore collegato
+Netzteil angeschlossen
+
+A batteria
+Akkubetrieb
+
+Rete elettrica
+Netzstrom
+
+Stato attuale del computer
+Aktueller Energiestatus
+
+In scarica
+Entlädt
+
+Carica
+Geladen
+
+Batteria interna
+Interner Akku
+
+Salute batteria
+Akkuzustand
+
+Capacità massima rispetto al nuovo
+Maximale Kapazität im Vergleich zum Neuzustand
+
+Spegni schermo (batteria)
+Bildschirm aus (Akku)
+
+Senza attività a batteria
+Bei Inaktivität im Akkubetrieb
+
+Sospendi (batteria)
+Ruhezustand (Akku)
+
+Mette il computer in sospensione
+Versetzt den Computer in den Ruhezustand
+
+Spegni schermo (corrente)
+Bildschirm aus (Netzbetrieb)
+
+Senza attività collegato alla rete
+Bei Inaktivität im Netzbetrieb
+
+Sospendi (corrente)
+Ruhezustand (Netzbetrieb)
