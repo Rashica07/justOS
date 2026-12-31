@@ -2573,6 +2573,25 @@ impl Desktop {
             }
             if let Some(win) = self.window_mut(id) {
                 let action = win.app.key(k);
+                if matches!(action, Action::None) {
+                    // Driver-free keyboard scrolling fallback when the focused
+                    // app did not consume the key itself.
+                    let scrolled = match k.key {
+                        Key::PageUp if !k.ctrl && !k.alt => win.app.scroll(-6),
+                        Key::PageDown if !k.ctrl && !k.alt => win.app.scroll(6),
+                        Key::Home if !k.ctrl && !k.alt && !k.shift => win.app.scroll(-1000),
+                        Key::End if !k.ctrl && !k.alt && !k.shift => win.app.scroll(1000),
+                        Key::Up if k.alt && !k.ctrl => win.app.scroll(-2),
+                        Key::Down if k.alt && !k.ctrl => win.app.scroll(2),
+                        Key::Left if k.alt && !k.ctrl => win.app.hscroll(-2),
+                        Key::Right if k.alt && !k.ctrl => win.app.hscroll(2),
+                        _ => false,
+                    };
+                    if scrolled {
+                        l.damage(win.bounds());
+                        return;
+                    }
+                }
                 self.act(l, Some(id), action);
             }
         }

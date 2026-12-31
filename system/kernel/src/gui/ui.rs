@@ -1237,19 +1237,37 @@ pub struct Looper {
     long_touch: bool,
     /// When the left button (a finger) last went down.
     pressed_at: u64,
+    /// Driver-free drag-to-scroll active (middle button, Alt+left, or left+right chord).
+    scroll_drag: bool,
+    /// Sub-line pixel accumulator `(dx, dy)` while `scroll_drag` is active.
+    scroll_acc: (i32, i32),
 }
 
 /// A finger held still this long (ms) is the right button, as on Windows.
 const LONG_TOUCH_MS: u64 = 550;
 /// How far (pixels) a held finger may drift and still be held still.
 const TOUCH_SLOP: i32 = 12;
+/// Pointer pixels per scroll notch during driver-free drag-to-scroll.
+const SCROLL_STEP: i32 = 14;
 
 impl Looper {
     pub fn new(d: &Display) -> Looper {
         let (w, h) = (d.width(), d.height());
         input::set_capture(true);
         input::take_clicks();
-        Looper { cursor: Cursor::new(w, h, d.scale()), dirty: Rect::EMPTY, changed: Rect::EMPTY, last_click: (0, -100, -100), last_tick: 0, lens: Rect::EMPTY, hold: None, long_touch: false, pressed_at: 0 }
+        Looper {
+            cursor: Cursor::new(w, h, d.scale()),
+            dirty: Rect::EMPTY,
+            changed: Rect::EMPTY,
+            last_click: (0, -100, -100),
+            last_tick: 0,
+            lens: Rect::EMPTY,
+            hold: None,
+            long_touch: false,
+            pressed_at: 0,
+            scroll_drag: false,
+            scroll_acc: (0, 0),
+        }
     }
 
     /// Marks part of the screen to be drawn again.
@@ -1337,6 +1355,8 @@ impl Looper {
                 self.cursor.hidden = locked;
             }
             if locked {
+                self.scroll_drag = false;
+                self.scroll_acc = (0, 0);
                 let (dx, dy) = self.cursor.poll_still();
                 if (dx, dy) != (0, 0) {
                     events.push(Event::Relative { dx, dy });
@@ -1368,7 +1388,31 @@ impl Looper {
             }
             let (x, y) = (self.cursor.x, self.cursor.y);
             let b = self.cursor.buttons;
-            if moved {
+            let alt_held = input::mods().1;
+            // Safety reset if all mouse buttons were released.
+            if self.scroll_drag && (b & 7) == 0 {
+                self.scroll_drag = false;
+                self.scroll_acc = (0, 0);
+            }
+            if self.scroll_drag && moved {
+                let dx = x - at.0;
+                let dy = y - at.1;
+                // Keep pointer anchored over the scrollable target while drag-scrolling.
+                self.cursor.x = at.0;
+                self.cursor.y = at.1;
+                self.scroll_acc.0 += dx;
+                self.scroll_acc.1 += dy;
+                let cols = self.scroll_acc.0 / SCROLL_STEP;
+                let lines = self.scroll_acc.1 / SCROLL_STEP;
+                if lines != 0 {
+                    self.scroll_acc.1 -= lines * SCROLL_STEP;
+                    events.push(Event::Wheel { lines });
+                }
+                if cols != 0 {
+                    self.scroll_acc.0 -= cols * SCROLL_STEP;
+                    events.push(Event::HWheel { cols });
+                }
+            } else if moved {
                 events.push(Event::Move { x, y, held: b & 1 != 0 });
             }
             // Clicks in the order they happened, even if quicker than a frame.
@@ -1377,6 +1421,18 @@ impl Looper {
             for (button, down, rx, ry) in input::take_clicks() {
                 let (cx, cy) = self.cursor.click_at(rx, ry, w, h);
                 match (button, down) {
+                    (2, true) => {
+                        self.scroll_drag = true;
+                        self.scroll_acc = (0, 0);
+                    }
+                    (2, false) => {
+                        self.scroll_drag = false;
+                        self.scroll_acc = (0, 0);
+                    }
+                    (0, true) if alt_held || (b & 2 != 0) => {
+                        self.scroll_drag = true;
+                        self.scroll_acc = (0, 0);
+                    }
                     (0, true) => {
                         let now = crate::time::uptime_ms();
                         let (t, px, py) = self.last_click;
@@ -1389,6 +1445,10 @@ impl Looper {
                         self.long_touch = false;
                         events.push(Event::Press { x: cx, y: cy, double });
                     }
+                    (0, false) if self.scroll_drag => {
+                        self.scroll_drag = false;
+                        self.scroll_acc = (0, 0);
+                    }
                     (0, false) => {
                         self.hold = None;
                         if core::mem::take(&mut self.long_touch) {
@@ -1397,7 +1457,16 @@ impl Looper {
                         events.push(Event::Release);
                         tapped |= touch;
                     }
+                    (1, true) if b & 1 != 0 => {
+                        self.scroll_drag = true;
+                        self.scroll_acc = (0, 0);
+                        events.push(Event::Release);
+                    }
                     (1, true) => events.push(Event::Menu { x: cx, y: cy }),
+                    (1, false) if self.scroll_drag && (b & 4 == 0) => {
+                        self.scroll_drag = false;
+                        self.scroll_acc = (0, 0);
+                    }
                     _ => {}
                 }
             }
