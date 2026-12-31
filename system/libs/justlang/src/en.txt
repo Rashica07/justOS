@@ -7125,3 +7125,22 @@ Could not unmount: {}
 
 Il disco selezionato è cambiato: operazione annullata.
 The selected disk changed: operation cancelled.
+
+# system/kernel/src/gui/apps/prefs.rs (Intro di avvio)
+Intro di avvio
+Boot intro
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+justOS startup screen (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Classic
+
+Notte
+Midnight
+
+Minimale
+Minimal
+
+Logo
+Logo

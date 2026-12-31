@@ -5717,3 +5717,22 @@ Não foi possível desmontar: {}
 
 Il disco selezionato è cambiato: operazione annullata.
 O disco selecionado mudou: operação cancelada.
+
+# system/kernel/src/gui/apps/prefs.rs (Intro di avvio)
+Intro di avvio
+Intro de inicialização
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Tela inicial do justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Clássico
+
+Notte
+Noite
+
+Minimale
+Minimalista
+
+Logo
+Logo

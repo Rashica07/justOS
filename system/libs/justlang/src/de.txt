@@ -7128,3 +7128,22 @@ Aushängen fehlgeschlagen: {}
 
 Il disco selezionato è cambiato: operazione annullata.
 Der ausgewählte Datenträger hat sich geändert: Vorgang abgebrochen.
+
+# system/kernel/src/gui/apps/prefs.rs (Intro di avvio)
+Intro di avvio
+Start-Intro
+
+Schermata iniziale di justOS (Logo: sys:/system/boot/logo.qoi)
+Startbildschirm von justOS (Logo: sys:/system/boot/logo.qoi)
+
+Classico
+Klassisch
+
+Notte
+Nacht
+
+Minimale
+Minimal
+
+Logo
+Logo
