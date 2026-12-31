@@ -3062,7 +3062,7 @@ fn http_request(req: &[u8], agent: Option<String>, going: &mut dyn FnMut() -> bo
     let res = match send(&request, &mut |_, _| going()) {
         Ok(r) => r,
         Err(e) => {
-            crate::warn!("http", "{url}: {e}", url = url.split('?').next().unwrap_or(""));
+            crate::warn!("http", "{method}: {e}");
             // Point tells the user why.
             if agent.is_some() {
                 return Ok(alloc::format!("0\n{}: {}\n\n", sys::HTTP_ERROR, e.replace('\n', " ")).into_bytes());
