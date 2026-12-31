@@ -44,7 +44,7 @@ fn main() {
     let whole = out.join("justjs_all.o");
     run(Command::new("ld").args(["-r", "-o"]).arg(&whole).args(&objects).arg(format!("{lib}/libc.a")));
     let mut keep = Command::new("objcopy");
-    for symbol in ["justjs_new", "justjs_eval", "justjs_result", "justjs_free"] {
+    for symbol in ["justjs_new", "justjs_eval", "justjs_result", "justjs_free", "justjs_put", "justjs_take"] {
         keep.arg(format!("--keep-global-symbol={symbol}"));
     }
     run(keep.arg(&whole));

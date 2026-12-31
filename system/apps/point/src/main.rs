@@ -6,6 +6,7 @@
 
 extern crate alloc;
 
+mod film;
 mod line;
 mod net;
 mod pages;
@@ -185,6 +186,8 @@ enum Held {
 
 struct App {
     win: Window,
+    /// The page has the whole window: no bars.
+    full: bool,
     symbols: Option<&'static Symbols>,
     net: Net,
     store: Store,
@@ -234,6 +237,7 @@ fn main(args: &str) -> i32 {
     let (w, h) = (win.width(), win.height());
     let mut app = App {
         win,
+        full: false,
         symbols: symbols(),
         net,
         store,
@@ -277,6 +281,9 @@ impl App {
     }
 
     fn top(&self) -> i32 {
+        if self.full {
+            return 0;
+        }
         BAR + if self.tabs.len() > 1 { STRIP } else { 0 } + if self.find.is_some() { 44 } else { 0 }
     }
 
@@ -1030,7 +1037,10 @@ impl App {
             Key::Home => (0.0, -all),
             Key::End => (0.0, all),
             Key::Escape => {
-                if t.loading() {
+                if t.full {
+                    t.call("__page.leaveFull()");
+                    t.hurry();
+                } else if t.loading() {
                     t.stop(&mut self.net);
                 }
                 (0.0, 0.0)
@@ -1048,6 +1058,9 @@ impl App {
         let top = self.top();
         let (px, py) = self.pointer;
         self.spots.clear();
+        if self.full {
+            return;
+        }
         // The glass of the window shows under the bar.
         let old = self.win.canvas.clip();
         self.win.canvas.set_clip(Rect::new(0, 0, w, top));
@@ -1217,7 +1230,23 @@ impl App {
             }
             self.draw_over(area);
         }
-        if paint || self.bar {
+        let mut films = false;
+        if !paint && self.tabs[self.at].films.dirty() {
+            let area = Rect::new(0, top, vw, vh);
+            let lone = self.popup.is_none() && self.toast.is_none();
+            if let Some((at, p)) = self.tabs[self.at].draw_films() {
+                films = !at.is_empty();
+                for r in at.iter().filter(|_| lone) {
+                    let to = r.offset(0, top).intersect(&area);
+                    self.win.canvas.blit_opaque(p, to.x, to.y - top, to);
+                }
+                if films && !lone {
+                    self.win.canvas.blit_opaque(p, 0, 0, area);
+                    self.draw_over(area);
+                }
+            }
+        }
+        if paint || self.bar || films {
             self.win.present();
         }
         self.bar = false;
@@ -1290,6 +1319,9 @@ impl App {
                 let at = t.wakes().saturating_add(if n == i { 0 } else { 1000 });
                 wait = wait.min(at.saturating_sub(now));
             }
+            for t in &self.tabs {
+                wait = wait.min(t.films.wakes().saturating_sub(now));
+            }
             let t = &self.tabs[i];
             if t.aim != t.scroll.1 {
                 wait = wait.min(10);
@@ -1300,7 +1332,7 @@ impl App {
             if let Some(t) = &self.toast {
                 wait = wait.min(t.until.saturating_sub(now));
             }
-            if self.bar || self.over || t.dirty() {
+            if self.bar || self.over || t.dirty() || t.films.dirty() {
                 wait = 1;
             }
             let phase = |now: u64, b: u64| (now - b) / 500 % 2;
@@ -1348,10 +1380,15 @@ impl App {
             let mut more = false;
             for n in 0..self.tabs.len() {
                 let front = n == self.at;
+                self.tabs[n].play_films(&mut self.net, front);
                 more |= self.tabs[n].work(front, &mut self.net, &self.store);
                 self.tabs[n].save_now_and_then(&self.store);
             }
             self.acts();
+            if self.full != self.tabs[self.at].full {
+                self.full = !self.full;
+                self.arrange();
+            }
             let t = &mut self.tabs[self.at];
             let gliding = t.glide();
             if !gliding {
@@ -1382,7 +1419,6 @@ impl App {
                     Act::Own(w) if n == self.at => self.own(&w),
                     Act::Own(_) => {}
                     Act::Magnet(u) => self.desktop(&u),
-                    Act::Save(u) => self.save(&u),
                     Act::Choose => {
                         let file = justrt::app::pick_open();
                         let paths: Vec<String> = file.into_iter().collect();

@@ -431,6 +431,7 @@ version = "0.22.0"
 name = "justmedia"
 version = "0.22.0"
 dependencies = [
+ "justaudio",
  "justmath",
 ]
 
@@ -624,6 +625,7 @@ dependencies = [
  "justjson",
  "justkit",
  "justlang",
+ "justmedia",
  "justpage",
  "justrt",
  "justui",

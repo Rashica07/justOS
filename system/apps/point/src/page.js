@@ -659,7 +659,8 @@
     setPointerCapture() { }
     releasePointerCapture() { }
     hasPointerCapture() { return false; }
-    requestFullscreen() { return Promise.reject(new TypeError('Fullscreen is not available')); }
+    requestFullscreen() { return enterFull(this); }
+    webkitRequestFullscreen() { enterFull(this); }
     animate(frames) {
       // The end of the animation, at once.
       const last = Array.isArray(frames) ? frames[frames.length - 1] : null;
@@ -1064,34 +1065,292 @@
   tag('HTMLProgressElement', 'progress'); tag('HTMLMeterElement', 'meter');
   for (const n of ['Progress', 'Meter']) Object.defineProperties(C(n).prototype, { value: { get() { return parseFloat(this.attrs.value) || 0; }, set(v) { this.setAttribute('value', v); }, configurable: true }, max: { get() { return parseFloat(this.attrs.max) || 1; }, set(v) { this.setAttribute('max', v); }, configurable: true } });
 
-  // ---- Sound and video: Point opens them in the system's player ----
+  // ---- Sound and video: Point plays them, and is told what to do ----
 
-  class HTMLMediaElement extends HTMLElement {
-    get src() { const v = this.attrs.src; return v === undefined ? '' : resolve(v.trim()); }
-    set src(v) { this.setAttribute('src', v); }
-    get currentSrc() { const s = this.src || (gather(this, e => e.localName === 'source' && e.attrs.src, true)[0] || {}).src; return s || ''; }
-    get paused() { return true; }
-    get ended() { return false; }
-    get duration() { return NaN; }
-    get readyState() { return 0; }
-    get networkState() { return 0; }
-    get buffered() { return { length: 0, start: () => 0, end: () => 0 }; }
-    get played() { return this.buffered; }
-    get seekable() { return this.buffered; }
-    get textTracks() { return list([]); }
-    canPlayType(t) { return /mp3|mpeg|wav|flac/.test(t) && !/video/.test(t) ? 'probably' : ''; }
-    play() { return Promise.reject(new DOMException('The page cannot start sound by itself', 'NotAllowedError')); }
-    pause() { }
-    load() { }
-    addTextTrack() { return { addCue() { }, cues: [] }; }
+  // An element over the whole window.
+  let fullTurn = null;
+  const setFull = el => {
+    const old = document.fullscreenElement;
+    document.fullscreenElement = document.webkitFullscreenElement = el;
+    for (const e of [old, el]) if (e) touch(e);
+    fullTurn = !!el;
+    timer(() => { for (const t of ['fullscreenchange', 'webkitfullscreenchange']) (el || old).dispatchEvent(new Event(t, { bubbles: true, composed: true })); }, 0, false, []);
+  };
+  function enterFull(el) {
+    if (!touched || !el.isConnected) return Promise.reject(new TypeError('Fullscreen needs a click'));
+    setFull(el);
+    return Promise.resolve();
   }
+  function leaveFull() { if (document.fullscreenElement) setFull(null); return Promise.resolve(); }
+  const medias = new Set(), films = []; // the commands, until Point takes them
+  let touched = false, packets = 0; // whether the user did something here
+  const film = (el, what, more) => films.push(Object.assign({ id: el._id, do: what }, more));
+  const parcel = b => { const id = -(++packets); bodies.set(id, b); return id; };
+  const ranges = all => ({ length: all.length, start(i) { if (!(i in all)) throw new DOMException('No such range', 'IndexSizeError'); return all[i][0]; }, end(i) { if (!(i in all)) throw new DOMException('No such range', 'IndexSizeError'); return all[i][1]; } });
+  // Which files Point can play: "" for those it cannot.
+  function plays(type) {
+    const [, kind, rest] = /^\s*([\w./+-]+)\s*(.*)$/.exec(String(type).toLowerCase()) || [];
+    const codecs = (/codecs\s*=\s*"?([^";]*)/.exec(rest || '') || [])[1];
+    if (/^audio\/(mpeg|mp3|wav|x-wav|wave|flac|x-flac)$/.test(kind)) return codecs && !/^(mp3|flac|1)$/.test(codecs.trim()) ? '' : 'probably';
+    if (!/^(video|audio)\/(mp4|x-m4a|x-m4v|quicktime)$/.test(kind)) return '';
+    if (!codecs) return 'maybe';
+    return codecs.split(',').every(c => /^(avc[13]\.(42|4d|58|64)|avc[13]$|mp4a\.40\.(2|5|29)$|mp4a\.67$|mp4a$)/.test(c.trim())) ? 'probably' : '';
+  }
+  class MediaError { constructor(code) { this.code = code; this.message = ''; } }
+  Object.assign(MediaError, { MEDIA_ERR_ABORTED: 1, MEDIA_ERR_NETWORK: 2, MEDIA_ERR_DECODE: 3, MEDIA_ERR_SRC_NOT_SUPPORTED: 4 });
+  class TextTrack extends EventTarget {
+    constructor(kind, label, language) { super(); Object.assign(this, { kind: kind || 'subtitles', label: label || '', language: language || '', id: '', mode: 'disabled', cues: [], activeCues: [] }); }
+    addCue(c) { this.cues.push(c); }
+    removeCue(c) { this.cues = this.cues.filter(x => x !== c); }
+  }
+  const state0 = { url: '', known: false, ready: 0, length: NaN, time: 0, at: 0, runs: false, width: 0, height: 0, have: [], net: 0, seeking: false, ended: false, first: true };
+  class HTMLMediaElement extends HTMLElement {
+    constructor(tag) { super(tag); this._m = Object.assign({}, state0, { paused: true, volume: 1, muted: null, rate: 1, waits: [], tracks: [] }); this._bad = new Set(); medias.add(this); }
+    get src() { const v = this.attrs.src; return v === undefined ? '' : resolve(v.trim()); }
+    set src(v) { this.setAttribute('src', v); this._m.url = ''; this._bad.clear(); }
+    get srcObject() { return this._object || null; }
+    set srcObject(v) { this._object = v; this._m.url = ''; }
+    // What it is to play, of the several files it may name.
+    _choose() {
+      if (this.src) return this.src;
+      const all = gather(this, e => e.localName === 'source' && e.attrs.src).filter(e => !(e.attrs.type && !plays(e.attrs.type)) && !this._bad.has(e.src));
+      return all.length ? all[0].src : '';
+    }
+    get currentSrc() { return this._m.url || this._choose(); }
+    get error() { return this._m.error || null; }
+    get paused() { return this._m.paused; }
+    get ended() { return this._m.ended; }
+    get seeking() { return this._m.seeking; }
+    get duration() { return this._object instanceof MediaSource ? this._object.duration : this._m.length; }
+    get readyState() { return this._m.ready; }
+    get networkState() { return this._m.net; }
+    get videoWidth() { return this._m.width; }
+    get videoHeight() { return this._m.height; }
+    get buffered() { return this._source ? this._source._buffered() : ranges(this._m.have); }
+    get played() { return ranges(this._m.time > 0 ? [[0, this._m.time]] : []); }
+    get seekable() { const d = this.duration; return ranges(d > 0 ? [[0, d]] : []); }
+    get textTracks() { return Object.assign(this._m.tracks, { addEventListener() { }, removeEventListener() { } }); }
+    get audioTracks() { return list([]); }
+    get videoTracks() { return list([]); }
+    get currentTime() {
+      const m = this._m;
+      const t = m.runs ? m.time + (performance.now() - m.at) / 1000 * m.rate : m.time;
+      return m.length > 0 ? Math.min(t, m.length) : t;
+    }
+    set currentTime(t) {
+      t = Math.max(0, +t || 0);
+      const m = this._m;
+      m.time = t; m.at = performance.now(); m.ended = false;
+      if (!m.url) { m.start = t; return; }
+      m.seeking = true;
+      if (m.ready > 1 && !this._source) m.ready = 1;
+      film(this, 'seek', { t });
+      later(this, 'seeking');
+    }
+    fastSeek(t) { this.currentTime = t; }
+    get volume() { return this._m.volume; }
+    set volume(v) { if (!(v >= 0 && v <= 1)) throw new DOMException('The volume is not between 0 and 1', 'IndexSizeError'); this._m.volume = +v; this._loud(); later(this, 'volumechange'); }
+    get muted() { return this._m.muted === null ? this.attrs.muted !== undefined : this._m.muted; }
+    set muted(v) { v = !!v; if (v === this.muted) return; this._m.muted = v; this._loud(); later(this, 'volumechange'); }
+    get defaultMuted() { return this.attrs.muted !== undefined; }
+    set defaultMuted(v) { this.toggleAttribute('muted', !!v); }
+    _loud() { if (this._m.url) film(this, 'volume', { v: this.muted ? 0 : this._m.volume, muted: this.muted }); }
+    get playbackRate() { return this._m.rate; }
+    set playbackRate(v) { const m = this._m; m.time = this.currentTime; m.at = performance.now(); m.rate = +v || 1; if (m.url) film(this, 'speed', { v: m.rate }); later(this, 'ratechange'); }
+    canPlayType(t) { return plays(t); }
+    play() {
+      const m = this._m;
+      if (!touched && !this.muted && !m.allowed) return Promise.reject(new DOMException('The page cannot start sound before the user does something', 'NotAllowedError'));
+      m.allowed = true;
+      this._sync(true);
+      if (m.net === 3) return Promise.reject(new DOMException('Point cannot play this', 'NotSupportedError'));
+      if (m.ended) { m.ended = false; m.time = 0; }
+      const wasStill = m.paused;
+      if (wasStill) { m.paused = false; later(this, 'play'); }
+      m.wanted = true;
+      if (m.url) film(this, 'play');
+      if (m.runs) return Promise.resolve();
+      return new Promise((done, fail) => m.waits.push({ done, fail }));
+    }
+    pause() {
+      const m = this._m;
+      m.wanted = false;
+      if (m.paused) return;
+      m.time = this.currentTime; m.runs = false; m.paused = true;
+      if (m.url) film(this, 'pause');
+      later(this, 'timeupdate'); later(this, 'pause');
+      this._fail(new DOMException('The play() request was interrupted by a call to pause()', 'AbortError'));
+    }
+    _fail(e) { for (const w of this._m.waits.splice(0)) w.fail(e); }
+    load() { this._bad.clear(); this._m.url = ''; this._sync(true); }
+    // Goes along with what the page says it plays.
+    _sync(now) {
+      const m = this._m, o = this._object;
+      const to = o instanceof MediaSource ? 'source:' + o._id : this._choose();
+      if (m.connected && !this.isConnected && !m.paused) this.pause();
+      m.connected = this.isConnected;
+      if (to === m.url || m.net === 3 && !now && to === m.failed) return;
+      if (!to) { if (m.url) this._close(); return; }
+      const auto = this.attrs.autoplay !== undefined;
+      if (!now && !auto && this.attrs.preload === 'none' || !now && !this.isConnected && this.attrs.preload === undefined && this.localName === 'video') return;
+      const start = m.start || 0, was = m.paused;
+      this._close();
+      Object.assign(m, state0, { url: to, start: 0, time: start, net: 2, error: null, paused: was });
+      later(this, 'loadstart');
+      const source = o instanceof MediaSource ? o : (b => b instanceof MediaSource ? b : null)(blobs.get(to));
+      this._source = source;
+      if (source) { film(this, 'source'); source._join(this); }
+      else if (blobs.has(to)) film(this, 'open', { raw: parcel(blobs.get(to)._held.bytes) });
+      else film(this, 'open', { url: to });
+      this._loud();
+      if (m.rate !== 1) film(this, 'speed', { v: m.rate });
+      if (start) film(this, 'seek', { t: start });
+      if (!was || m.wanted) film(this, 'play');
+    }
+    _close() {
+      const m = this._m;
+      if (!m.url) return;
+      film(this, 'close');
+      if (this._source) this._source._leave();
+      this._source = null;
+      const shown = m.shown;
+      m.url = ''; m.runs = false; m.shown = false; m.ready = 0;
+      if (shown) touch(this);
+      later(this, 'emptied');
+    }
+    _event(e) {
+      const m = this._m;
+      const say = t => this.dispatchEvent(new Event(t));
+      if (e.t !== undefined && !m.seeking) { m.time = e.t; m.at = performance.now(); }
+      if (e.have) m.have = e.have;
+      switch (e.e) {
+        case 'known': {
+          const first = !m.known;
+          if (m.length !== e.length) { m.length = e.length; m.known = true; say('durationchange'); }
+          const size = m.width !== e.w || m.height !== e.h;
+          m.width = e.w; m.height = e.h;
+          if (size && this.localName === 'video') { if (!first) say('resize'); touch(this); }
+          if (first) { m.ready = 1; m.net = 1; say('loadedmetadata'); }
+          break;
+        }
+        case 'ready':
+          m.ready = 4; m.shown = true; touch(this);
+          say('loadeddata'); say('canplay'); say('canplaythrough'); say('progress');
+          if (this.attrs.autoplay !== undefined && m.paused && m.wanted !== false && (this.muted || touched)) this.play().catch(() => { });
+          break;
+        case 'playing':
+          if (m.paused) break;
+          m.runs = true; m.ready = 4; m.shown = true; m.at = performance.now();
+          say('playing');
+          for (const w of m.waits.splice(0)) w.done();
+          break;
+        case 'waiting': m.runs = false; m.ready = 2; say('waiting'); break;
+        case 'sought': m.seeking = false; if (m.known) m.ready = 4; m.shown = true; m.time = e.t; m.at = performance.now(); say('timeupdate'); say('seeked'); say('canplay'); break;
+        case 'tick': say('timeupdate'); if (e.have) say('progress'); break;
+        case 'ended':
+          m.runs = false; say('timeupdate');
+          if (this.attrs.loop !== undefined) { this.currentTime = 0; film(this, 'play'); break; }
+          m.ended = true; m.paused = true; say('pause'); say('ended');
+          break;
+        case 'failed': {
+          const old = m.url;
+          m.runs = false; m.shown = false;
+          film(this, 'close');
+          const from = gather(this, x => x.localName === 'source' && x.src === old, true)[0];
+          if (from) { this._bad.add(old); from.dispatchEvent(new Event('error')); }
+          m.url = '';
+          if (from && this._choose()) { this._sync(true); break; }
+          Object.assign(m, { net: 3, failed: old, ready: 0, paused: true, error: new MediaError(m.known ? 3 : 4) });
+          this._fail(new DOMException('Point cannot play this', 'NotSupportedError'));
+          touch(this); say('error');
+          break;
+        }
+      }
+    }
+    addTextTrack(kind, label, language) { const t = new TextTrack(kind, label, language); this._m.tracks.push(t); return t; }
+    captureStream() { throw new DOMException('Not available', 'NotSupportedError'); }
+    setSinkId() { return Promise.resolve(); }
+  }
+  Object.assign(HTMLMediaElement, { NETWORK_EMPTY: 0, NETWORK_IDLE: 1, NETWORK_LOADING: 2, NETWORK_NO_SOURCE: 3, HAVE_NOTHING: 0, HAVE_METADATA: 1, HAVE_CURRENT_DATA: 2, HAVE_FUTURE_DATA: 3, HAVE_ENOUGH_DATA: 4 });
+  Object.assign(HTMLMediaElement.prototype, { defaultPlaybackRate: 1, preservesPitch: true, disableRemotePlayback: true, mediaKeys: null, sinkId: '', NETWORK_EMPTY: 0, NETWORK_IDLE: 1, NETWORK_LOADING: 2, NETWORK_NO_SOURCE: 3, HAVE_NOTHING: 0, HAVE_METADATA: 1, HAVE_CURRENT_DATA: 2, HAVE_FUTURE_DATA: 3, HAVE_ENOUGH_DATA: 4 });
   interfaces.HTMLMediaElement = HTMLMediaElement;
-  Object.assign(HTMLMediaElement.prototype, { currentTime: 0, volume: 1, muted: false, playbackRate: 1, defaultPlaybackRate: 1, error: null });
   props(HTMLMediaElement, flag('controls'), flag('autoplay'), flag('loop'), text('preload', 'preload'), text('crossOrigin', 'crossorigin'));
-  tag('HTMLVideoElement', 'video', HTMLMediaElement); tag('HTMLAudioElement', 'audio', HTMLMediaElement);
+  class HTMLVideoElement extends HTMLMediaElement {
+    getVideoPlaybackQuality() { return { creationTime: performance.now(), totalVideoFrames: this._m.frames || 0, droppedVideoFrames: 0, corruptedVideoFrames: 0 }; }
+    requestVideoFrameCallback(f) { return requestAnimationFrame(t => f(t, { mediaTime: this.currentTime, presentationTime: t, expectedDisplayTime: t, width: this.videoWidth, height: this.videoHeight, presentedFrames: 0 })); }
+    cancelVideoFrameCallback(n) { cancelAnimationFrame(n); }
+    requestPictureInPicture() { return Promise.reject(new DOMException('Not available', 'NotSupportedError')); }
+  }
+  tag('HTMLVideoElement', 'video', null, HTMLVideoElement); tag('HTMLAudioElement', 'audio', HTMLMediaElement);
   props(C('Video'), link('poster'), number('width'), number('height'), flag('playsInline', 'playsinline'));
   tag('HTMLSourceElement', 'source'); tag('HTMLTrackElement', 'track'); tag('HTMLEmbedElement', 'embed');
   props(C('Source'), link('src'), text('srcset', 'srcset'), text('type', 'type'), text('media', 'media'));
+
+  // Films a page puts together itself, from pieces it fetches.
+  let sourceCount = 0;
+  class SourceBuffer extends EventTarget {
+    constructor(owner, part, type) { super(); Object.assign(this, { _owner: owner, _part: part, _type: type, _have: [], _offset: 0, updating: false, mode: 'segments', appendWindowStart: 0, appendWindowEnd: Infinity, audioTracks: [], videoTracks: [], textTracks: [] }); }
+    get buffered() { return ranges(this._have); }
+    get timestampOffset() { return this._offset; }
+    set timestampOffset(v) { if (this.updating) throw new DOMException('Still updating', 'InvalidStateError'); this._offset = +v; }
+    _do(what, more) {
+      const o = this._owner;
+      if (!o || !o._el) throw new DOMException('It was removed', 'InvalidStateError');
+      if (this.updating) throw new DOMException('Still updating', 'InvalidStateError');
+      if (o.readyState === 'ended') o._open();
+      this.updating = true;
+      film(o._el, what, Object.assign({ part: this._part }, more));
+      later(this, 'updatestart');
+    }
+    appendBuffer(d) { this._do('append', { raw: parcel(bytesOf(d).slice()), offset: this._offset }); }
+    remove(a, b) { this._do('cut', { a: +a || 0, b: b === Infinity ? 1e9 : +b }); }
+    abort() { if (this._owner && this._owner._el) film(this._owner._el, 'abort', { part: this._part }); if (this.updating) { this.updating = false; this._skip = (this._skip || 0) + 1; later(this, 'abort'); later(this, 'updateend'); } }
+    changeType(t) { if (!plays(t)) throw new DOMException('Not supported', 'NotSupportedError'); }
+    _done(e) {
+      this._have = e.have;
+      if (this._skip) { this._skip--; return; }
+      this.updating = false;
+      this.dispatchEvent(new Event(e.bad ? 'error' : 'update'));
+      this.dispatchEvent(new Event('updateend'));
+    }
+  }
+  class MediaSource extends EventTarget {
+    constructor() { super(); this._id = ++sourceCount; this.readyState = 'closed'; this.sourceBuffers = this._list(); this.activeSourceBuffers = this.sourceBuffers; this._length = NaN; this._el = null; this._count = 0; }
+    _list() { const l = []; const t = new EventTarget(); l.addEventListener = (...a) => t.addEventListener(...a); l.removeEventListener = (...a) => t.removeEventListener(...a); l.item = i => l[i] || null; return l; }
+    static isTypeSupported(t) { return /^(video|audio)\/mp4/i.test(t) && plays(t) !== ''; }
+    _join(el) { this._el = el; timer(() => { if (this._el === el && this.readyState === 'closed') { this.readyState = 'open'; this.dispatchEvent(new Event('sourceopen')); } }, 0, false, []); }
+    _leave() { this._el = null; this.readyState = 'closed'; for (const b of this.sourceBuffers) b._owner = null; this.sourceBuffers.length = 0; later(this, 'sourceclose'); }
+    _open() { this.readyState = 'open'; film(this._el, 'more'); later(this, 'sourceopen'); }
+    get duration() { return this.readyState === 'closed' ? NaN : this._length; }
+    set duration(v) { this._length = +v; if (this._el) { film(this._el, 'length', { v: v === Infinity ? -1 : +v }); later(this._el, 'durationchange'); } }
+    addSourceBuffer(type) {
+      if (!MediaSource.isTypeSupported(type)) throw new DOMException('Not supported', 'NotSupportedError');
+      if (this.readyState !== 'open') throw new DOMException('Not open', 'InvalidStateError');
+      const b = new SourceBuffer(this, this._count++, type);
+      this.sourceBuffers.push(b); film(this._el, 'part');
+      return b;
+    }
+    removeSourceBuffer(b) { const i = this.sourceBuffers.indexOf(b); if (i >= 0) { this.sourceBuffers.splice(i, 1); film(this._el, 'cut', { part: b._part, a: 0, b: 1e9, still: true }); b._owner = null; } }
+    endOfStream(why) {
+      if (this.readyState !== 'open') throw new DOMException('Not open', 'InvalidStateError');
+      this.readyState = 'ended';
+      if (why) this._el._event({ e: 'failed' });
+      else { film(this._el, 'end'); const b = this._buffered(); if (b.length) { const e = b.end(b.length - 1); if (!(this._length === e)) { this._length = e; later(this._el, 'durationchange'); } } }
+      later(this, 'sourceended');
+    }
+    setLiveSeekableRange() { }
+    clearLiveSeekableRange() { }
+    _buffered() {
+      let all = null;
+      const end = this.readyState === 'ended';
+      const most = Math.max(0, ...this.sourceBuffers.map(b => b._have.length ? b._have[b._have.length - 1][1] : 0));
+      for (const b of this.sourceBuffers) {
+        const h = b._have.map((r, i) => end && i === b._have.length - 1 ? [r[0], most] : r);
+        all = all ? all.flatMap(x => h.map(y => [Math.max(x[0], y[0]), Math.min(x[1], y[1])]).filter(r => r[0] < r[1])) : h;
+      }
+      return ranges(all || []);
+    }
+  }
 
   // ---- Canvas: what is drawn on it is kept as an SVG picture ----
 
@@ -1400,11 +1659,12 @@
     getSelection() { return selection; }
     getAnimations() { return []; }
     startViewTransition(f) { const d = Promise.resolve(typeof f === 'function' ? f() : f && f.update && f.update()); return { finished: d, ready: d, updateCallbackDone: d, skipTransition() { } }; }
-    exitFullscreen() { return Promise.resolve(); }
+    exitFullscreen() { return leaveFull(); }
+    webkitExitFullscreen() { leaveFull(); }
     _copy() { const d = new Document(); return d; }
   }
   const ids = new Map();
-  Object.assign(Document.prototype, { compatMode: 'CSS1Compat', characterSet: 'UTF-8', charset: 'UTF-8', contentType: 'text/html', visibilityState: 'visible', hidden: false, designMode: 'off', fullscreenElement: null, pictureInPictureElement: null, currentScript: null, readyState: 'complete', dir: '', prerendering: false, wasDiscarded: false });
+  Object.assign(Document.prototype, { compatMode: 'CSS1Compat', characterSet: 'UTF-8', charset: 'UTF-8', contentType: 'text/html', visibilityState: 'visible', hidden: false, designMode: 'off', fullscreenElement: null, webkitFullscreenElement: null, fullscreenEnabled: true, webkitFullscreenEnabled: true, pictureInPictureElement: null, currentScript: null, readyState: 'complete', dir: '', prerendering: false, wasDiscarded: false });
   // Typefaces scripts make: they become rules of the page.
   const DESCR = { style: 'font-style', weight: 'font-weight', stretch: 'font-stretch', unicodeRange: 'unicode-range', display: 'font-display' };
   class FontFace {
@@ -2658,6 +2918,7 @@
     if (tag === 'script' || tag === 'template' || tag === 'noscript') return [tag, {}, [], 0];
     const attrs = {};
     for (const k in node.attrs) if (!(k[0] === 'o' && k[1] === 'n') && k !== 'data-jc' && k !== 'srcdoc') attrs[k] = node.attrs[k];
+    if (node === document.fullscreenElement) attrs['data-full'] = '';
     const id = node._id;
     sent.add(id); byId.set(id, node);
     const own = clickable(node);
@@ -2669,7 +2930,7 @@
     else if (tag === 'textarea') return [tag, attrs, [node.value], id];
     else if (tag === 'option') { if (node.selected) attrs.selected = ''; else delete attrs.selected; }
     else if (tag === 'style') return [tag, attrs, [node._sheet && node.sheet ? node._sheet.text : node.textContent], id];
-    else if (tag === 'video' || tag === 'audio') { attrs.src = node.currentSrc; return [tag, attrs, [], id]; }
+    else if (tag === 'video' || tag === 'audio') { delete attrs.src; if (node._m.shown || node._m.known && !attrs.poster) attrs['data-film'] = 'film:' + id; return [tag, attrs, [], id]; }
     const deep = inside || (own && node.parentNode !== document.body);
     if (node.shadow) {
       attrs['data-shadow'] = '';
@@ -2735,6 +2996,9 @@
   function state(whole) {
     const out = { fetch: fetches, errors: errors.splice(0), go, next: 0, title: document.title };
     fetches = []; go = null;
+    for (const m of medias) m._sync();
+    if (fullTurn !== null) { out.full = fullTurn; fullTurn = null; }
+    if (films.length) out.films = films.splice(0);
     if (post) { out.post = post; post = null; }
     if (choosing) { out.choose = [choosing.multiple, choosing.attrs.accept || '']; chooser = choosing; choosing = null; }
     if (scroll) { out.scroll = scroll; scroll = null; }
@@ -3056,7 +3320,7 @@
     window, self: window, top: window, parent: window, frames: window, globalThis: window, closed: false, opener: null, name: '', length: 0, origin: '', isSecureContext: true, crossOriginIsolated: false, frameElement: null, event: undefined, devicePixelRatio: 1, screenX: 0, screenY: 0, screenLeft: 0, screenTop: 0,
     document, EventTarget, Window, Node, Element, HTMLElement, SVGElement, SVGSVGElement: SVGElement, SVGGraphicsElement: SVGElement, SVGPathElement: SVGElement, MathMLElement: SVGElement, CharacterData, Text, Comment, CDATASection: Text, DocumentFragment: Fragment, ShadowRoot, Document, HTMLDocument: Document, XMLDocument: Document, DocumentType: class DocumentType { }, Attr, XPathEvaluator, XPathResult: { ORDERED_NODE_ITERATOR_TYPE: 5, ORDERED_NODE_SNAPSHOT_TYPE: 7, FIRST_ORDERED_NODE_TYPE: 9 }, NodeList, HTMLCollection, NamedNodeMap: class NamedNodeMap { }, DOMTokenList, DOMException, DOMRect, DOMRectReadOnly: DOMRect, DOMParser, XMLSerializer, Range, Selection: class Selection { }, NodeFilter, TreeWalker, NodeIterator: TreeWalker,
     CSSStyleDeclaration, CSSStyleSheet, StyleSheet: CSSStyleSheet, CSSRule: class CSSRule { }, CSS, customElements, CustomElementRegistry: class CustomElementRegistry { },
-    CanvasRenderingContext2D, CanvasGradient, Path2D, ImageData, Image, Audio, Option,
+    MediaSource, SourceBuffer, MediaError, TextTrack, CanvasRenderingContext2D, CanvasGradient, Path2D, ImageData, Image, Audio, Option,
     MutationObserver, IntersectionObserver, ResizeObserver, PerformanceObserver, IntersectionObserverEntry: class IntersectionObserverEntry { get isIntersecting() { return true; } get intersectionRatio() { return 1; } },
     setTimeout: (f, ms, ...a) => timer(f, ms, false, a), setInterval: (f, ms, ...a) => timer(f, ms, true, a), clearTimeout: clearTimer, clearInterval: clearTimer,
     requestAnimationFrame: frame, cancelAnimationFrame: clearTimer,
@@ -3151,6 +3415,7 @@
     },
     click(id) {
       const el = byId.get(id);
+      touched = true;
       let proceed = true;
       frames = 0;
       if (el && !(isControl(el) && el.disabled)) {
@@ -3211,11 +3476,30 @@
       if (to) { to.dispatchEvent(mouse('pointermove')); to.dispatchEvent(mouse('mousemove')); }
       return '';
     },
+    // What happened to a film; what its controls are used for.
+    film(id, e) {
+      for (const m of medias) if (m._id === id) {
+        if (e.e === 'part') { const b = m._source && m._source.sourceBuffers.find(b => b._part === e.part); if (b) b._done(e); } else m._event(e);
+      }
+      return '';
+    },
+    filmDo(id, what, v) {
+      touched = true;
+      for (const m of medias) if (m._id === id) {
+        if (what === 'play') { if (m.paused) m.play().catch(() => { }); else m.pause(); }
+        else if (what === 'seek') m.currentTime = v * (m.duration || 0);
+        else if (what === 'mute') m.muted = !m.muted;
+        else if (what === 'full') { if (document.fullscreenElement) document.exitFullscreen(); else m.requestFullscreen(); }
+      }
+      return '';
+    },
+    leaveFull() { document.exitFullscreen(); return ''; },
     // A key that no field takes. False when the page used it.
     key(name, code, mods) {
       const el = document._focus && document._focus.isConnected ? document._focus : document.body || document.documentElement;
       frames = 0;
       if (!el) return 'true';
+      touched = true;
       const [on, up] = key(el, name, Object.assign({ code }, mods));
       up();
       return String(on);

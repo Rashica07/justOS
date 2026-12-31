@@ -678,7 +678,8 @@ impl Lay<'_> {
                 Kind::Picture(Rc::from(format!("svg:{text}").as_str()), attr("width"), attr("height"), ratio.or(attr("width").zip(attr("height")).map(|(w, h)| w / h.max(1.0))))
             }
             "video" | "canvas" | "iframe" | "embed" | "object" | "audio" => {
-                let poster = d.get(n, if tag == "canvas" { "data-picture" } else { "poster" }).filter(|p| !p.is_empty()).map(|p| if p.starts_with("data:") { String::from(p) } else { crate::absolute(self.base, p) }).unwrap_or_default();
+                let film = d.get(n, "data-film").map(String::from);
+                let poster = film.or_else(|| d.get(n, if tag == "canvas" { "data-picture" } else { "poster" }).filter(|p| !p.is_empty()).map(|p| if p.starts_with("data:") { String::from(p) } else { crate::absolute(self.base, p) })).unwrap_or_default();
                 let size = if tag == "video" { self.size_of(&poster) } else { None };
                 let (w, h) = (attr("width").or(size.map(|s| s.0)).unwrap_or(300.0), attr("height").or(size.map(|s| s.1)).unwrap_or(if tag == "audio" { 40.0 } else { 150.0 }));
                 if tag == "audio" && !d.has(n, "controls") {

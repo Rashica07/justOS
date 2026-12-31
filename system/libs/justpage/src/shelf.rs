@@ -1,5 +1,6 @@
 //! The pictures a page shows, kept at the sizes it shows them.
 
+use crate::player::Film;
 use crate::Pictures;
 use alloc::collections::BTreeMap;
 use alloc::rc::Rc;
@@ -30,6 +31,8 @@ pub struct Shelf {
     copies: RefCell<Copies>,
     /// Asked for while laying out or painting, and not here.
     missing: RefCell<Vec<String>>,
+    /// What plays in the page, by the key of its element.
+    pub films: BTreeMap<u32, Rc<dyn Film>>,
 }
 
 impl Shelf {
@@ -75,8 +78,20 @@ impl Shelf {
     }
 }
 
+/// The film of a name, "film:" and its key.
+fn film_key(name: &str) -> Option<u32> {
+    name.strip_prefix("film:")?.parse().ok()
+}
+
 impl Pictures for Shelf {
+    fn film(&self, key: u32) -> Option<&dyn Film> {
+        self.films.get(&key).map(|f| &**f)
+    }
+
     fn size(&self, name: &str) -> Option<(f32, f32)> {
+        if let Some(k) = film_key(name) {
+            return self.films.get(&k)?.size();
+        }
         match self.kept.get(name) {
             Some(Kept::Raster(c)) => Some((c.w as f32, c.h as f32)),
             Some(Kept::Vector(_, s)) => Some(*s),
@@ -91,7 +106,7 @@ impl Pictures for Shelf {
     }
 
     fn get(&self, name: &str, w: i32, h: i32) -> Option<Rc<Canvas>> {
-        if w <= 0 || h <= 0 {
+        if w <= 0 || h <= 0 || name.starts_with("film:") {
             return None;
         }
         let whole = match self.kept.get(name) {

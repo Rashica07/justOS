@@ -38,6 +38,8 @@ pub enum Want {
     Font,
     Icon,
     Save,
+    /// A piece of a film, by the key of its element and its number.
+    Film(u32, u64),
 }
 
 impl Want {
@@ -47,7 +49,7 @@ impl Want {
             Want::Doc => 0,
             Want::Css => 1,
             Want::Script | Want::Added(_) => 2,
-            Want::Fetch(_) | Want::Save => 3,
+            Want::Fetch(_) | Want::Save | Want::Film(..) => 3,
             Want::Font => 3,
             Want::Picture => 4,
             Want::Icon => 5,
@@ -55,7 +57,7 @@ impl Want {
     }
 
     fn kept(self) -> bool {
-        !matches!(self, Want::Doc | Want::Fetch(_) | Want::Save)
+        !matches!(self, Want::Doc | Want::Fetch(_) | Want::Save | Want::Film(..))
     }
 }
 

@@ -2000,6 +2000,28 @@ pub fn define(s: &mut Style, all: &[&Decl], initial: &BTreeMap<Atom, Rc<str>>, a
 // ------------------------------------------------------------ how tags look
 
 /// What `tag` looks like before any rule of the page.
+impl Style {
+    /// Of an element that takes the whole window.
+    pub fn over_all(&mut self) {
+        let all = Len::Lin(0.0, 100.0);
+        self.display = if self.display == Display::Flex { Display::Flex } else { Display::Block };
+        self.pos = Pos::Fixed;
+        self.border_box = true;
+        (self.w, self.h, self.min_w, self.min_h) = (all.clone(), all.clone(), all.clone(), all);
+        (self.max_w, self.max_h) = (Len::Auto, Len::Auto);
+        self.margin = [const { ZERO }; 4];
+        self.inset = [const { ZERO }; 4];
+        self.radius = [const { ZERO }; 4];
+        self.border = [0.0; 4];
+        self.border_on = [false; 4];
+        self.z = Some(i32::MAX);
+        if self.bg >> 24 == 0 {
+            self.bg = 0xFF00_0000;
+        }
+        self.fit = Align::Center;
+    }
+}
+
 pub fn ua(tag: &str, s: &mut Style) {
     let px = |v: f32| Len::Lin(v, 0.0);
     let em = |s: &Style, v: f32| Len::Lin(s.size * v, 0.0);

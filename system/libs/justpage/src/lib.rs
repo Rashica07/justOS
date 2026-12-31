@@ -13,6 +13,7 @@ pub mod css;
 mod inline;
 mod layout;
 mod paint;
+pub mod player;
 pub mod shelf;
 pub mod style;
 pub mod text;
@@ -39,6 +40,10 @@ pub trait Pictures {
     fn size(&self, name: &str) -> Option<(f32, f32)>;
     /// The picture, for a place `w` by `h`.
     fn get(&self, name: &str, w: i32, h: i32) -> Option<Rc<Canvas>>;
+    /// The film that plays in the element with this key.
+    fn film(&self, _key: u32) -> Option<&dyn player::Film> {
+        None
+    }
 }
 
 #[derive(Default)]
@@ -633,6 +638,9 @@ impl Page {
         list.extend(collect(Part::Itself));
         let mut own = self.computed(&list, base, parent, root);
         self.settle(n, &mut own, parent);
+        if self.dom.has(n, "data-full") {
+            own.over_all();
+        }
         let own = Rc::new(own);
         let extra = |part: Part| {
             let l = collect(part);

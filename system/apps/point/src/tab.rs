@@ -1,5 +1,6 @@
 //! A tab: the page in it, its scripts, and what both are waiting for.
 
+use crate::film::Films;
 use crate::line::{Did, Line};
 use crate::net::{self, is_text, Ask, Done, Got, Net, Want};
 use crate::pages::{self, OWN};
@@ -81,7 +82,6 @@ pub enum Act {
     /// A link of Point's own pages.
     Own(String),
     Magnet(String),
-    Save(String),
 }
 
 enum Source {
@@ -112,6 +112,9 @@ pub struct Tab {
     pub acts: Vec<Act>,
     pub hits: Vec<Hit>,
     hits_old: bool,
+    pub films: Films,
+    /// An element of the page takes the whole window.
+    pub full: bool,
     js: Option<Sandbox>,
     phase: Phase,
     since: u64,
@@ -199,6 +202,8 @@ impl Tab {
             acts: Vec::new(),
             hits: Vec::new(),
             hits_old: true,
+            films: Films::default(),
+            full: false,
             js: None,
             phase: Phase::Still,
             since: 0,
@@ -412,6 +417,8 @@ impl Tab {
         self.places = false;
         self.painted = None;
         self.shelf.clear();
+        self.films.clear();
+        self.full = false;
         // The old one first: two would take twice the memory.
         self.js = None;
         self.page = crate::blank_page();
@@ -454,13 +461,17 @@ impl Tab {
     // ---------------------------------------------------------------- files
 
     fn ask(&mut self, want: Want, url: &str, net: &mut Net) {
+        self.ask_with(want, url, Vec::new(), net);
+    }
+
+    pub fn ask_with(&mut self, want: Want, url: &str, headers: Vec<(String, String)>, net: &mut Net) {
         self.asked_count += 1;
         net.ask(Ask {
             tab: self.id,
             want,
             method: String::from("GET"),
             url: String::from(url),
-            headers: Vec::new(),
+            headers,
             body: Vec::new(),
             origin: String::new(),
             page: if self.own { String::new() } else { self.url.clone() },
@@ -577,6 +588,7 @@ impl Tab {
                     }
                 }
             }
+            Want::Film(id, piece) => self.film_came(id, piece, d),
             Want::Save => {}
         }
     }
@@ -593,7 +605,12 @@ impl Tab {
 
     // -------------------------------------------------------------- scripts
 
-    fn call(&mut self, code: &str) -> Option<String> {
+    /// The scripts have something to do now.
+    pub fn hurry(&mut self) {
+        self.next = 0;
+    }
+
+    pub fn call(&mut self, code: &str) -> Option<String> {
         match self.js.as_mut()?.eval(code) {
             Ok(s) => Some(s),
             Err(e) => {
@@ -764,6 +781,13 @@ impl Tab {
             self.styles(net, store);
             self.sync();
         }
+        for c in v.get("films").as_array() {
+            self.film(c);
+        }
+        if let Some(on) = v.get("full").as_bool() {
+            self.full = on;
+            self.painted = None;
+        }
         if v.get("places").as_bool() == Some(true) {
             self.places = true;
         }
@@ -797,7 +821,7 @@ impl Tab {
     }
 
     /// The bytes that request `id` of the scripts sends (0: a form).
-    fn body(&mut self, id: i64) -> Vec<u8> {
+    pub fn body(&mut self, id: i64) -> Vec<u8> {
         self.call(&format!("__page.body({id})"));
         self.js.as_mut().map_or_else(Vec::new, |js| js.take().to_vec())
     }
@@ -957,6 +981,24 @@ impl Tab {
         self.canvas.as_ref()
     }
 
+    /// Paints the films again and nothing else: where they are, and the
+    /// canvas of the page.
+    pub fn draw_films(&mut self) -> Option<(Vec<Rect>, &Canvas)> {
+        if self.reader.is_some() || self.hits_old {
+            return None;
+        }
+        let at = self.films.take_dirty(&self.page, &self.hits);
+        let c = self.canvas.as_mut()?;
+        let look = Look { area: Rect::new(0, 0, c.w, c.h), scroll: self.scroll, caret: None, chosen: self.chosen };
+        let old = c.clip();
+        for r in &at {
+            c.set_clip(*r);
+            self.page.paint(c, &self.shelf, look);
+        }
+        c.set_clip(old);
+        Some((at, c))
+    }
+
     /// How long the page takes to paint: a slow one does not glide.
     pub fn slow(&self) -> bool {
         self.paint_ms > 45
@@ -1110,6 +1152,9 @@ impl Tab {
     /// The pointer is somewhere else. True when the page looks different.
     pub fn over(&mut self, at: Option<(i32, i32)>) -> bool {
         let n = at.and_then(|(x, y)| self.node_at(x, y)).map(|h| h.0);
+        if let Some(n) = n.filter(|_| self.reader.is_none()) {
+            self.film_pointed(n);
+        }
         let changed = n != self.page.dom.hover.first().copied();
         if self.reader.is_some() || !changed {
             return false;
@@ -1240,19 +1285,6 @@ impl Tab {
             return;
         }
         let d = &self.page.dom;
-        // What Point does not play itself is fetched for the player.
-        if let Some(m) = self.up(n, |d, x| matches!(d.tag(x), "video" | "audio")) {
-            let mut src = d.get(m, "src").map(String::from);
-            d.gather(m, &mut |d, k| {
-                if src.is_none() && d.tag(k) == "source" {
-                    src = d.get(k, "src").map(String::from);
-                }
-            });
-            if let Some(s) = src.filter(|s| !s.is_empty() && !s.starts_with("blob:")) {
-                self.acts.push(Act::Save(absolute(&self.page.base, &s)));
-                return;
-            }
-        }
         if let Some(f) = self.up(n, |d, x| d.tag(x) == "iframe") {
             if let Some(s) = d.get(f, "src").filter(|s| !s.is_empty()) {
                 self.acts.push(Act::Open(absolute(&self.page.base, s)));
@@ -1270,6 +1302,7 @@ impl Tab {
             }
         }
         let key = self.key_of(n);
+        self.film_press(n, x, y);
         if key != 0 {
             self.call(&format!("__page.press({key},{x},{y},{apart})"));
             self.settle(net, store);

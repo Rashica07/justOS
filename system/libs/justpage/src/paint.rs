@@ -877,7 +877,13 @@ impl Painter<'_> {
         if to.is_empty() || !to.overlaps(&self.clip) {
             return;
         }
-        let Some(img) = self.pics.get(name, to.w, to.h) else { return };
+        let film = name.strip_prefix("film:").and_then(|k| self.pics.film(k.parse().ok()?));
+        let img = match film {
+            Some(_) if self.ghost => None,
+            Some(f) => f.show(to.w, to.h, c.scale()),
+            None => self.pics.get(name, to.w, to.h),
+        };
+        let Some(img) = img else { return };
         if img.w == to.w && img.h == to.h {
             c.draw_image(&img, to.x, to.y, 255);
         } else {
@@ -1285,8 +1291,10 @@ impl Painter<'_> {
             return;
         }
         let old = self.clip_to(c, r);
+        let film = b.node.and_then(|n| self.pics.film(self.dom.node(n).key));
+        let controls = matches!(tag, "video" | "audio") && b.node.is_some_and(|n| self.dom.has(n, "controls"));
         let size = if name.is_empty() { None } else { self.pics.size(name) };
-        if tag == "video" && size.is_none() {
+        if tag == "video" && size.is_none() && controls {
             c.fill(r, 0xFF10_1014);
         }
         if let Some((w, h)) = size.or(if name.starts_with("svg:") { Some((r.w as f32, r.h as f32)) } else { None }) {
@@ -1316,16 +1324,11 @@ impl Painter<'_> {
             }
         }
         match tag {
-            "video" => {
-                let (cx, cy, k) = (r.x + r.w / 2, r.y + r.h / 2, (r.w.min(r.h) / 6).clamp(8, 32));
-                c.fill_circle(cx, cy, k, 0xB000_0000);
-                c.triangle([(cx - k / 3, cy - k / 2), (cx - k / 3, cy + k / 2), (cx + k / 2, cy)], 0xFFFF_FFFF);
-            }
-            "audio" => {
-                c.fill_round(r, r.h / 2, 0xFFF1_F3F4);
-                let (cx, cy) = (r.x + 22, r.y + r.h / 2);
-                c.triangle([(cx - 4, cy - 7), (cx - 4, cy + 7), (cx + 7, cy)], 0xFF20_2124);
-                c.fill_round(Rect::new(cx + 22, cy - 2, (r.right() - cx - 40).max(0), 4), 2, 0xFFC0_C4C8);
+            "video" | "audio" if controls => {
+                let state = film.map(|f| f.state()).unwrap_or_default();
+                if let Some(fonts) = self.meter.fonts.filter(|_| !state.bare) {
+                    crate::player::draw(c, fonts, r, tag == "audio", state);
+                }
             }
             "iframe" | "embed" | "object" => {
                 c.fill(r, 0xFFF6_F6F8);
